@@ -24,7 +24,8 @@
     86,
     94
    ],
-   "cast": "rhea"
+   "cast": "rhea",
+   "hp": 50
   },
   {
    "id": "ash",
@@ -48,7 +49,7 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "pounce"
+    "nip"
    ],
    "at": [
     168,
@@ -65,7 +66,7 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "pounce"
+    "nip"
    ],
    "at": [
     192,
@@ -82,15 +83,15 @@
    "side": "foe",
    "row": "back",
    "skills": [
-    "pounce"
+    "nip"
    ],
    "at": [
     222,
     104
    ],
-   "hp": 20,
+   "hp": 18,
    "kith": true,
-   "level": 2
+   "level": 1
   }
  ]
 }

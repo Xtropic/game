@@ -78,7 +78,7 @@ t.rect(24, 15, 29, 16, "o")
 # paths
 t.rect(5, 8, 5, 10, "."); t.rect(5, 8, 11, 8, "."); t.rect(11, 6, 11, 8, ".")
 t.rect(16, 6, 16, 8, "."); t.rect(16, 6, 26, 6, "."); t.put(20, 6, "."); t.put(26, 6, ".")
-t.rect(14, 15, 15, 17, ".")
+t.rect(14, 15, 15, 17, "."); t.put(16, 17, "x")  # the flour cart at the top of the harbour steps
 t.rect(23, 12, 30, 12, "."); t.rect(5, 14, 10, 14, "."); t.put(6, 14, "."); t.rect(10, 14, 10, 14, ".")
 t.rect(30, 11, 31, 13, "."); t.put(31, 12, "e")
 save("gl-puddlebrook", "Puddlebrook", "town", LEGEND_TOWN, t, (11, 7))

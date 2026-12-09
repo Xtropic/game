@@ -1,0 +1,97 @@
+{
+ "id": "gl-scouts",
+ "name": "Gloom scouts in the square",
+ "backdrop": "yard",
+ "intro": [
+  "Gloom scouts: grey armour, humming batons.",
+  "Lee's pop-bang blinds a scout so it loses its move, and blinded foes take ambush hits."
+ ],
+ "won": "The scouts are beaten",
+ "lost": "Knocked down in the square",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "strike",
+    "sing",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "sc1",
+   "name": "Gloom scout",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "cast": "warden",
+   "hp": 16,
+   "level": 1
+  },
+  {
+   "id": "sc2",
+   "name": "Gloom scout",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    192,
+    118
+   ],
+   "cast": "warden",
+   "hp": 16,
+   "level": 1
+  },
+  {
+   "id": "sc3",
+   "name": "Gloom scout",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    102
+   ],
+   "cast": "warden",
+   "hp": 14,
+   "level": 1
+  }
+ ]
+}

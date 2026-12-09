@@ -1,4 +1,4 @@
-import { HERO, PARTNER } from "../edition/edition";
+import { GODLEE, HERO, PARTNER } from "../edition/edition";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
 // HD on top. What happens here comes from the story data: who is where, what they say, what stepping on a door
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
@@ -768,7 +768,7 @@ export class ExploreScene implements Scene, StoryHost {
       health: this.health(),
       pack: Object.fromEntries(Object.keys(ITEMS).filter((k) => ITEMS[k].battle).map((k) => [k, Number(this.game.flags[`have.${k}`] ?? 0)])),
       escape: typeof which !== "string", // chance meetings on the road; never a fight the story needs
-      songBoost: this.flags.spireSongs ? 1.35 : 1,
+      songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0,
       onDone: (r, s) => {
         for (const [k, n] of Object.entries(s.used)) this.game.flags[`have.${k}`] = Math.max(0, Number(this.game.flags[`have.${k}`] ?? 0) - n);
         this.setHealth(afterBattle(s));

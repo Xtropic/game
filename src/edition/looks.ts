@@ -2,7 +2,7 @@
 // and in battle. Paintings, when there are any, come from public-godlee/ instead. Does nothing in The Lull.
 import { GODLEE } from "./edition";
 import { BEAST, LOOKS } from "../art/people";
-import { CAST } from "../battle/art";
+import { CAST, LOOK_TOP } from "../battle/art";
 import { BODIES } from "../art/bodies";
 
 /** Lee: small, messy brown hair, orange hoodie with a gold trim, blue jeans. (Until his photo says otherwise.) */
@@ -30,6 +30,14 @@ export function applyEditionLooks(): void {
   Object.assign(CAST.rhea, { skin: LEE.skin, skinS: LEE.skinShade, hair: LEE.hair, hairL: LEE.hairLight, coat: LEE.coat, coatS: LEE.coatShade,
     pants: LEE.legs, boot: LEE.boots, eye: "#4a7ab0", style: "short", scarf: LEE.accent, weapon: "none", lash: false });
   BODIES.rhea = "small";
+  // God Lee: the same boy with his hair gone gold and his eyes lit (battle look "godlee", used while transformed)
+  CAST.godlee = { ...CAST.rhea, hair: "#ffd23a", hairL: "#fff4a8", eye: "#ffe680", scarf: "#fff4a8" };
+  BODIES.godlee = "small";
+  // the Gloom Armada: grey armour that drinks colour, a purple sash
+  CAST.scout = { skin: "#e6c8b0", skinS: "#c4a48c", hair: "#2b2b30", hairL: "#4a4a52", coat: "#6a6e78", coatS: "#4e525a", pants: "#3a3c44", boot: "#1e1e24", eye: "#7a6a9a", style: "helm", scarf: "#6a3a9a", weapon: "staff", long: true };
+  CAST.skarra = { skin: "#ecd2c0", skinS: "#c8ac98", hair: "#d8dce4", hairL: "#f4f6fa", coat: "#545862", coatS: "#3c4048", pants: "#2c2e36", boot: "#16161c", eye: "#8a5ac8", style: "braid", scarf: "#7a3ab0", weapon: "staff", long: true };
+  BODIES.skarra = "tall";
+  LOOK_TOP.scout = LOOK_TOP.warden; LOOK_TOP.skarra = Math.round((LOOK_TOP.warden ?? 51) * 1.08); LOOK_TOP.rhea = Math.round((LOOK_TOP.warden ?? 51) * 0.82); LOOK_TOP.godlee = LOOK_TOP.rhea;
   BEAST.ash = { body: "#e0a858", dark: "#b07a3a", light: "#f6e2b8", horn: "#7a4a26" }; // Charlee on the flat map: golden, dark floppy ears
 }
 

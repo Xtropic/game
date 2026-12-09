@@ -14,7 +14,7 @@ import { Container, Graphics, Sprite, Text, Texture, type FederatedPointerEvent 
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import {
-  ART_COST, FOCUS_FULL, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
+  ART_COST, FOCUS_FULL, transformed, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
   type BattleDef, type BattleEvent, type BattleState, type Grade, type Rng, type SkillBook, type Unit,
   autoChoice, canRelease, fleeChance, release, tryFlee } from "./rules";
 import { paintedHeight, paintedLook } from "./painted";
@@ -38,7 +38,7 @@ interface Qte { target: string; lead: number; t: number; mode: "hit" | "brace" |
 type Co = Generator<number | Qte, void, unknown>;
 
 export type BattleResult = "won" | "lost" | "fled" | "released";
-export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; }
+export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; }
 
 const readAuto = (): boolean => settings.get("autoTiming");
 
@@ -104,7 +104,7 @@ export class BattleScene implements Scene {
   constructor(private def: BattleDef, private book: SkillBook, private opts: BattleOptions = {}) {
     this.rng = opts.rng ?? Math.random;
     this.autoTiming = opts.autoTiming ?? readAuto();
-    this.s = createBattle(def, book, this.rng, opts.levels, opts.gear, opts.kith, opts.health, opts.pack); this.s.songBoost = opts.songBoost;
+    this.s = createBattle(def, book, this.rng, opts.levels, opts.gear, opts.kith, opts.health, opts.pack); this.s.songBoost = opts.songBoost; this.light();
     // each fighter's look follows their attributes (cast and owned kith); the rest are drawn as designed
     for (const u of this.s.units) {
       const k = u.kith ? opts.kith?.[u.id] : undefined, start = u.cast ? person(u.cast)?.level : undefined;
@@ -112,6 +112,9 @@ export class BattleScene implements Scene {
       else if (u.stats && u.cast && start) this.builds[u.id] = buildOf(u.stats, { level: u.level, baseline: attrsAt(u.cast, start) });
     }
   }
+
+  /** God Lee: the Old Light in Lee, if he has it yet. */
+  private light(): void { const st = this.opts.spark ?? 0; if (st > 0 && this.s.units.some((u) => u.id === "rhea")) this.s.spark = { stage: st, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; }
 
   enter(game: Game): void {
     this.game = game;
@@ -128,7 +131,7 @@ export class BattleScene implements Scene {
   private reset(): void {
     // after a loss the party falls back and binds its wounds: the retry starts as hurt as they came in, but never below half
     const back = Object.fromEntries(Object.entries(this.opts.health ?? {}).map(([k, v]) => [k, Math.max(RETRY_FLOOR, v)]));
-    this.s = createBattle(this.def, this.book, this.rng, this.opts.levels, this.opts.gear, this.opts.kith, back, this.opts.pack); this.s.songBoost = this.opts.songBoost;
+    this.s = createBattle(this.def, this.book, this.rng, this.opts.levels, this.opts.gear, this.opts.kith, back, this.opts.pack); this.s.songBoost = this.opts.songBoost; this.light();
     this.vis.clear(); this.fx = [];
     for (const u of this.s.units) this.vis.set(u.id, { ox: u.side === "ally" ? -70 : 80, oy: 0, kx: 0, hop: 0, fall: 0, flash: 0, pose: "run", run: 0, flee: false, out: false, fade: 1 });
     this.mode = "busy"; this.choice = null; this.qte = null;
@@ -472,6 +475,13 @@ export class BattleScene implements Scene {
         const t = unit(this.s, e.target), [x] = this.pos(t);
         this.addFx({ kind: "grade", x, y: this.top(t) - 4, text: e.left ? "Calmed" : `Calming ${Math.round(e.calm)}%`, col: "#ffe6a8", dur: 1.3, size: 6 });
         if (e.left) { const v = this.vis.get(t.id)!; v.flee = true; this.co2.push(this.moveTo(t.id, t.at[0] + 150, t.at[1], 0.9)); }
+      } else if (e.t === "sparkReady") {
+        const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 6 });
+      } else if (e.t === "transform") {
+        const r = unit(this.s, e.id), [x, y] = this.pos(r); this.shake = 6; sfx.heal();
+        this.addFx({ kind: "grade", x: CW / 2, y: 36, text: "GOD LEE!", col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
+      } else if (e.t === "dizzy") {
+        const r = unit(this.s, e.id); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 6, text: "Dizzy", col: "#c8c8e8", dur: 1.2, size: 6 });
       } else if (e.t === "bondReady") {
         const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: "Call ready: Ash will come", col: "#ffd890", dur: 1.6, size: 6 });
       } else if (e.t === "rout") {
@@ -628,7 +638,8 @@ export class BattleScene implements Scene {
       const flip = paint ? (u.side === "foe" ? !v.flee : v.flee) : lk === "ash" ? v.flee : lk === "loftbuck" ? (u.side === "foe" ? !v.flee : v.flee) : lk === "reedcat" ? v.flee : u.side === "foe" ? !v.flee : v.flee;
       const pose = { t: T + x * 0.1, run: v.pose === "run" ? v.run : 0, lunge: v.pose === "lunge", brace: v.pose === "brace" || v.pose === "guard" || (this.qte?.mode === "brace" && this.qte.target === u.id), bow: v.pose === "aim" && u.look === "archer" ? 1 : undefined, cast: v.pose === "cast" || v.pose === "aim" && u.look !== "archer" || v.pose === "cheer", shout: v.pose === "cheer", flash: v.flash, flip, fall: v.fall };
       g.save(); g.globalAlpha = v.fade;
-      withFlash(g, x, y, v.flash, (gg, xx, yy) => drawLook(gg, paint ?? u.look, xx, yy, pose, this.builds[u.id]));
+      if (s.spark && s.spark.hero === u.id && (transformed(s, u.id) || (s.spark.stage === 1 && s.spark.meter >= 100))) godAura(g, x, y, T, transformed(s, u.id) ? 1 : 0.35 + 0.25 * Math.sin(T * 20), k);
+      withFlash(g, x, y, v.flash, (gg, xx, yy) => drawLook(gg, transformed(s, u.id) ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]));
       g.restore();
     }
     // foe HP bars and intents
@@ -727,7 +738,8 @@ export class BattleScene implements Scene {
       t.text = `${a.name}${a.gone ? " (away)" : ""}`; t.style.fill = on ? "#ffe39a" : alive(a) ? "#e8dcc2" : "#7a7060"; t.x = this.party.x; t.y = this.party.y + yy;
       p.roundRect(bx, yy + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (a.hp > 0) p.roundRect(bx, yy + 5, (bw * a.hp) / a.maxHp, 9, 4).fill({ color: a.hp / a.maxHp < 0.3 ? 0xd06a5a : 0x7fb069 });
       // focus: a thin bar under the health; gold when the finisher is ready
-      if (!a.bonded) { const f = (s.focus[a.id] ?? 0) / FOCUS_FULL; p.roundRect(bx, yy + 16, bw, 3, 1.5).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 3, 1.5).fill({ color: f >= 1 ? 0xffd060 : 0x8ab0d0 }); }
+      if (s.spark && s.spark.hero === a.id) { const sp = s.spark, f = transformed(s, a.id) ? 1 : sp.meter / 100, on = f >= 1 && ((this.time * 4) | 0) % 2 === 0; p.roundRect(bx, yy + 16, bw, 4, 2).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 4, 2).fill({ color: on ? 0xfff4b0 : 0xffd23a }); }
+      else if (!a.bonded) { const f = (s.focus[a.id] ?? 0) / FOCUS_FULL; p.roundRect(bx, yy + 16, bw, 3, 1.5).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 3, 1.5).fill({ color: f >= 1 ? 0xffd060 : 0x8ab0d0 }); }
     });
     const ct = this.partyText[rows.length]; ct.text = s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
@@ -801,4 +813,14 @@ export class BattleScene implements Scene {
       units: this.s.units.map((x) => ({ id: x.id, hp: x.hp, gone: x.gone })), log: this.s.log.slice(-3), presses: pressesFor(this.book, u ? skillsFor(this.s, u, this.book)[this.cursor] ?? "strike" : "strike"),
     };
   }
+}
+
+/** God Lee's light: a gold glow round him and sparks rising off. a is 0..1. */
+function godAura(g: CanvasRenderingContext2D, x: number, y: number, t: number, a: number, k: number): void {
+  g.save(); g.globalCompositeOperation = "lighter";
+  const r = 34 + Math.sin(t * 6) * 3, gr = g.createRadialGradient(x * k, (y - 22) * k, 2 * k, x * k, (y - 22) * k, r * k);
+  gr.addColorStop(0, `rgba(255,236,140,${0.55 * a})`); gr.addColorStop(0.5, `rgba(255,200,60,${0.25 * a})`); gr.addColorStop(1, "rgba(255,180,40,0)");
+  g.fillStyle = gr; g.fillRect((x - r) * k, (y - 22 - r) * k, r * 2 * k, r * 2 * k);
+  for (let i = 0; i < 10; i++) { const ph = (t * 0.9 + i * 0.37) % 1, sx = x + Math.sin(i * 7.3 + t * 2) * 12, sy = y - ph * 54; g.fillStyle = `rgba(255,240,170,${(1 - ph) * a})`; g.fillRect(sx * k, sy * k, 1.2 * k, 2.4 * k); }
+  g.restore();
 }

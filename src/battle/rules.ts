@@ -99,6 +99,27 @@ export interface BattleState {
   songBoost?: number;
   /** Ended without a win: the party got away, or let much weaker foes go. */
   escaped?: "fled" | "released";
+  /** God Lee only: the Old Light in the hero (see SPARK below). Absent in The Lull. */
+  spark?: Spark;
+}
+
+/**
+ * God Lee's power (God Lee build only; The Lull never sets s.spark).
+ * stage 1 Burst: the meter fills only from danger (the hero or his partner hurt, the hero nearly down, the partner
+ *   driven off). Full, it takes over: the hero can do nothing but God blast for 2 turns, then he is dizzy for a turn.
+ * stage 2 Spark: full meter offers God rise when the player chooses; 3 turns of God moves; still dizzy afterwards.
+ *   Good timing fills it too.
+ * stage 3 Blaze: 4 turns, no dizziness; clever play (smoke, gadgets, perfect timing) fills it faster.
+ * stage 4 God Lee: always transformed. God strike is an everyday move; a full meter offers God wave.
+ */
+export interface Spark { stage: number; meter: number; burst: number; dizzy: boolean; hero: string; }
+export const SPARK_TURNS = [0, 2, 3, 4, 0];
+const god = (k: string) => k.startsWith("god.");
+export const transformed = (s: BattleState, id: string): boolean => !!s.spark && s.spark.hero === id && (s.spark.burst > 0 || s.spark.stage >= 4);
+function addSpark(s: BattleState, n: number, ev: BattleEvent[]): void {
+  const sp = s.spark; if (!sp || sp.stage < 1 || n <= 0 || sp.burst > 0) return;
+  const was = sp.meter; sp.meter = Math.min(100, sp.meter + n);
+  if (was < 100 && sp.meter >= 100) { ev.push({ t: "sparkReady" }); s.log.push(sp.stage === 1 ? "Something is building inside Lee. His hands are shaking." : "The Light is ready."); }
 }
 
 export type BattleEvent =
@@ -115,6 +136,9 @@ export type BattleEvent =
   | { t: "stumble"; id: string }
   | { t: "dodge"; by: string; target: string }
   | { t: "bondReady" }
+  | { t: "sparkReady" }
+  | { t: "transform"; id: string }
+  | { t: "dizzy"; id: string }
   | { t: "rout"; ids: string[] }
   | { t: "end"; result: "won" | "lost" };
 
@@ -249,6 +273,13 @@ export function artOf(book: SkillBook, kin: Unit): string {
 export function skillsFor(s: BattleState, u: Unit, book?: SkillBook): string[] {
   const ks = u.skills.slice();
   if (u.side !== "ally") return ks;
+  const sp = s.spark;
+  if (sp && sp.hero === u.id && sp.stage >= 1) {
+    if (sp.stage === 1 && (sp.burst > 0 || sp.meter >= 100)) return ["god.blast"]; // the Light takes over: he can only aim it
+    if (sp.burst > 0) return sp.stage >= 3 ? ["god.strike", "god.wave", "god.guard"] : ["god.strike", "god.wave"];
+    if (sp.stage >= 4) { ks.unshift("god.strike"); if (sp.meter >= 100) ks.unshift("god.wave"); }
+    else if (sp.meter >= 100) ks.unshift("god.rise");
+  }
   const kin = kithOf(s, u);
   if (book && kin && s.bond >= ART_COST) ks.unshift(artOf(book, kin));
   if (s.bond >= 100 && kin) ks.unshift("call");
@@ -359,6 +390,11 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   else if (t.guardedBy) { const gd = unit(s, t.guardedBy); if (alive(gd)) { t = gd; redirected = "guard"; s.log.push(`${gd.name} takes the blow for ${target.name}.`); } }
   if (!t.stunned && rng() < party.dodge(statsOf(t), statsOf(by))) { ev.push({ t: "dodge", by: by.id, target: t.id }); s.log.push(`${t.name} slips ${by.name}'s blow.`); return t; }
   t.hp = Math.max(0, t.hp - amt);
+  const sp = s.spark;
+  if (sp && t.side === "ally" && by.side === "foe" && (t.id === sp.hero || t.bonded === sp.hero)) {
+    const dire = t.id === sp.hero ? t.hp < t.maxHp * 0.35 : t.hp === 0;
+    addSpark(s, dire ? 100 : Math.round((amt / t.maxHp) * (sp.stage === 1 ? 150 : 110) * (t.bonded ? 1.3 : 1)), ev);
+  }
   deed(s, by.id, "strike"); deed(s, t.id, redirected === "cover" ? "cover" : "struck");
   ev.push({ t: "hit", by: by.id, target: t.id, amt, tags, redirected, was: redirected ? target.id : undefined });
   if (t.side === "foe") s.resolve = Math.max(0, s.resolve - (amt * 1.05 * party.shake(statsOf(by)) + (t.hp === 0 ? 15 : 0)) * (s.nerve ?? 1));
@@ -374,7 +410,15 @@ export function act(s: BattleState, book: SkillBook, actorId: string, k: string,
   if (s.phase !== "ally" || acting(s) !== u) throw new Error(`not ${actorId}'s turn`);
   if (!skillsFor(s, u, book).includes(k)) throw new Error(`${actorId} can't use ${k}`);
   if (!targetsFor(s, book, u, k).includes(t)) throw new Error(`${targetId} is not a target for ${k}`);
+  const sp = s.spark;
+  if (sp && sp.hero === u.id && god(k) && sp.stage < 4 && sp.burst === 0) { // the change: light pours out of him
+    sp.burst = SPARK_TURNS[sp.stage]; sp.meter = 0; ev.push({ t: "transform", id: u.id });
+    s.log.push(sp.stage === 1 ? "Light pours out of Lee. His hair turns gold. He can't stop it." : "Lee lets the Light in. God Lee!");
+  }
+  if (sp && sp.hero === u.id && god(k) && k === "god.wave" && sp.stage >= 4) sp.meter = 0;
   perform(s, book, u, k, t, grades, rng, ev);
+  if (sp && sp.hero === u.id && god(k) && sp.burst > 0) { sp.burst--; if (sp.burst === 0) { sp.dizzy = sp.stage <= 2; s.log.push(sp.dizzy ? "The light goes out of Lee all at once. He sways." : "The light settles back inside Lee."); } }
+  if (sp && sp.hero === u.id && !god(k)) { const g = grades[0] ?? "none"; addSpark(s, sp.stage >= 2 ? (g === "perfect" ? 14 : g === "good" ? 7 : 0) + (sp.stage >= 3 && book[k]?.kind !== "melee" ? 12 : 0) : 0, ev); }
   if (!checkEnd(s, ev)) {
     s.turn++;
     if (s.turn >= fighters(s, "ally").length) { s.phase = "foe"; s.turn = 0; }
@@ -385,8 +429,9 @@ export function act(s: BattleState, book: SkillBook, actorId: string, k: string,
 
 /** An ally blinded by a foe's smoke loses their turn (and the smoke clears). */
 function skipBlinded(s: BattleState): void {
-  for (let u = acting(s); u?.stunned; u = acting(s)) {
-    u.stunned = false; s.log.push(`${u.name} is blinded by smoke and loses the turn.`);
+  for (let u = acting(s); u?.stunned || (u && s.spark?.dizzy && s.spark.hero === u.id); u = acting(s)) {
+    if (u.stunned) { u.stunned = false; s.log.push(`${u.name} is blinded by smoke and loses the turn.`); }
+    else { s.spark!.dizzy = false; s.log.push(`${u.name} is dizzy and seeing stars. He loses the turn.`); }
     s.turn++;
     if (s.turn >= fighters(s, "ally").length) { s.phase = "foe"; s.turn = 0; }
   }

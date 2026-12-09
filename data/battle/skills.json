@@ -451,5 +451,82 @@
    15
   ],
   "icon": "paw"
+ },
+ "god.blast": {
+  "name": "God blast",
+  "note": "The Light takes over! You can only aim it.",
+  "kind": "finisher",
+  "area": "front",
+  "dmg": [
+   30,
+   40
+  ],
+  "shake": 3
+ },
+ "god.rise": {
+  "name": "God Lee!",
+  "note": "Let the Light in: God moves for a few turns",
+  "kind": "finisher",
+  "area": "one",
+  "dmg": [
+   16,
+   22
+  ]
+ },
+ "god.strike": {
+  "name": "God strike",
+  "note": "A golden blow; brains make it hit harder",
+  "kind": "finisher",
+  "area": "one",
+  "dmg": [
+   14,
+   19
+  ]
+ },
+ "god.wave": {
+  "name": "God wave",
+  "note": "A wave of light over every foe",
+  "kind": "finisher",
+  "area": "all",
+  "dmg": [
+   12,
+   16
+  ],
+  "shake": 1.6
+ },
+ "god.guard": {
+  "name": "Light shield",
+  "note": "Stand glowing in front of a friend",
+  "kind": "guard"
+ },
+ "nip": {
+  "name": "Nip",
+  "note": "Melee",
+  "kind": "melee",
+  "dmg": [
+   3,
+   6
+  ],
+  "icon": "paw"
+ },
+ "baton": {
+  "name": "Hum-baton",
+  "note": "Melee",
+  "kind": "melee",
+  "dmg": [
+   4,
+   7
+  ],
+  "icon": "sword"
+ },
+ "greystrike": {
+  "name": "Grey strike",
+  "note": "Melee",
+  "kind": "melee",
+  "dmg": [
+   8,
+   12
+  ],
+  "icon": "sword"
  }
 }

@@ -30,7 +30,8 @@ LEE, CHARLEE = "rhea", "ash"
 
 cast = {
     LEE: "Lee", CHARLEE: "Charlee", "mum": "Mum", "dad": "Dad", "jude": "Jude", "loughlan": "Loughlan",
-    "mayor": "Mayor Pennyworth", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl",
+    "mayor": "Mayor Pennyworth",
+    "scout": "Gloom scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl",
 }
 
 objectives = {
@@ -41,7 +42,10 @@ objectives = {
     "g5": "Charlee has the scent. Keep going east to the old quarry.",
     "g6": "Something came down in the middle of the quarry. Go and look.",
     "g7": "Go home. Your bed is in the shed.",
-    "g8": "Morning. Mum is calling from the house.",
+    "g8": "Help Mrs Crumb at the bakery (north of the square), and see what Mo wants (east side of the square).",
+    "g9": "That's the jobs done. Go back to the square.",
+    "g12": "Rest.",
+    "g13": "Pack for Cloudspire.",
 }
 
 S = {}
@@ -253,9 +257,142 @@ S["bed"] = [
         sett(light="day"),
         stage("g8"),
         goto("gl-shed", 4, 4, "down"),
-        {"end": "gl-part1a"},
-    ], [n("It's the middle of the day. There's far too much to do.")]),
+        run("morning"),
+    ], [
+        iff({"stage": "g12"}, [run("wakeAfter")], [n("It's the middle of the day. There's far too much to do.")]),
+    ]),
 ]
+
+# ---------------- the next day: town life ----------------
+S["morning"] = [
+    mood("home"),
+    n("Charlee is sitting on Lee's chest, the grey stone in his mouth, tail going like a windmill."),
+    say(LEE, "Morning. You're heavy. Have you been eating stones?"),
+    n("Charlee drops the stone on Lee's nose. It's cold. Just a stone."),
+    say("mum", "Lee! Mrs Crumb needs a hand at the bakery, and Mo's been knocking since dawn!"),
+]
+S["crumbJob"] = [
+    iff({"stage": "g8", "not": "glFlour"}, [
+        say("baker", "Lee, love, my flour cart's stuck at the harbour steps and my back's not what it was. Would you fetch me a sack?"),
+        say(LEE, "On it."),
+        sett(glFlourAsked=True),
+    ], [
+        iff({"flag": "glFlour", "not": "glFlourDone"}, [
+            say("baker", "You star! Here, a lantern bun, still warm. One for the hound too, before he takes it."),
+            n("Charlee has already taken it."),
+            sett(glFlourDone=True), run("dayCheck"),
+        ], [say("baker", "Off you go, I've buns in the oven.")]),
+    ]),
+]
+S["flourCart"] = [
+    iff({"flag": "glFlourAsked", "not": "glFlour"}, [
+        n("The cart's wheel is jammed against a step. Lee jams a plank under it, leans on the end, and the cart pops free."),
+        say(LEE, "Levers. Always levers."),
+        n("He heaves a sack of flour onto his shoulder and nearly falls over."),
+        sett(glFlour=True),
+    ], [n("Crates of this and that.")]),
+]
+S["moJob"] = [
+    iff({"stage": "g8", "not": "glMo"}, [
+        say("mo", "Lee! The springy boots! You said I could test them!"),
+        say(LEE, "I said maybe. They only jump left."),
+        say("mo", "So I'll jump left. Please please please."),
+        choose("Let Mo try the springy boots?",
+               opt("\"Go on then.\"", [
+                   n("Mo straps them on, bends her knees, and boings sideways straight into the hay cart. She comes out the other side, straw in her hair, beaming."),
+                   say("mo", "Best. Day. EVER."),
+                   sett(glMoBoots=True),
+               ]),
+               opt("\"Not till they can turn right.\"", [
+                   say("mo", "Fine. But when they can, I'm first."),
+               ])),
+        sett(glMo=True), run("dayCheck"),
+    ], [say("mo", "When you build rocket boots, I'm first. I've decided.")]),
+]
+S["dayCheck"] = [
+    iff({"flag": ["glFlourDone", "glMo"]}, [stage("g9")]),
+]
+
+# ---------------- the grey ship ----------------
+S["greyShip"] = [
+    mood("dread"),
+    n("A shadow slides over the square. Everyone looks up."),
+    n("A ship is hanging in the sky over Puddlebrook. Not a sailing ship. A long grey hull with no sails at all, humming, held up by nothing."),
+    say("fisher", "Now that's not a lantern."),
+    n("Three figures drop from it on ropes and land in the square. Grey armour, grey cloaks. Where their boots touch the cobbles, the colour runs out of the stones like water out of a sponge."),
+    sett(light="ash"),
+    say("scout", "By order of the Gloom Armada! A star fell on this town last night. Hand it over, and nobody needs to go grey."),
+    n("The bunting on the stalls fades from red to grey. Mrs Crumb's geraniums go grey. A little girl's yellow coat goes grey, and she starts to cry."),
+    say(LEE, "Charlee. Don't. Move."),
+    n("Charlee, the grey stone still in his mouth, slowly backs behind Lee's legs."),
+    say("scout", "You. Boy. What's the dog got?"),
+    choose("The scout is walking toward Charlee.",
+           opt("\"Just a stone. He likes stones.\"", [say("scout", "Then he won't mind giving it to me.")]),
+           opt("\"Leave my dog alone!\"", [say("scout", "Brave. Stupid, but brave.")])),
+    say(LEE, "Mo! Remember my pop-bangs? Top shelf, red box. Throw me the box!"),
+    n("Mo runs. The scouts draw grey batons that hum like angry bees."),
+    {"battle": "gl-scouts", "win": [
+        n("The last scout sits down hard in the horse trough, spluttering."),
+        say(LEE, "Ha! Brains beat batons!"),
+        run("skarra"),
+    ]},
+]
+S["skarra"] = [
+    mood("tension"),
+    n("A fourth figure drops from the ship and lands without a sound. Taller. A long grey coat, a silver mask pushed up on her forehead, and eyes that look bored by everything."),
+    say("skarra", "Three scouts. Beaten by a boy and a mop with ears."),
+    say(LEE, "He's not a mop!"),
+    say("skarra", "I'm Commander Skarra. I've crossed half the world for that star, little inventor, and I'm very, very tired. Give it to me."),
+    n("Charlee growls round the stone. It's the first time Lee has ever heard him growl like that."),
+    say("skarra", "Very well. Then I'll take the dog."),
+    n("Mo skids back across the square and stuffs a lantern bun into Lee's hand. He eats it in two bites. Charlee eats the other one in one."),
+    {"set": {"glLight": 1, "health.rhea": 1, "health.ash": 1}},
+    {"battle": "gl-skarra", "win": [run("afterBurst")]},
+]
+S["afterBurst"] = [
+    mood("dread"),
+    n("Lee doesn't remember the next part. Not properly."),
+    n("He remembers Charlee yelping. He remembers something huge and hot and gold coming up out of his chest like a sunrise. He remembers Skarra's face, for one second, looking scared."),
+    n("Then light. Everywhere. The grey ship lurching away into the clouds, smoking. The scouts running."),
+    n("And the lantern tower in the middle of the square, a hundred years old, cracking straight down the middle and falling, slowly, into the street."),
+    sett(light="dusk"),
+    n("The colour comes creeping back into the cobbles. Somewhere a dog is licking Lee's face. Then nothing."),
+    fade("Later."),
+    sett(light="night"),
+    goto("gl-shed", 2, 4, "down"),
+    stage("g12"),
+    run("wakeAfter"),
+]
+S["wakeAfter"] = [
+    mood("tender"),
+    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Mum is sitting on the crate. Dad is standing in the doorway."),
+    say("mum", "There he is."),
+    say(LEE, "Is Charlee okay?"),
+    say("dad", "Charlee is fine. Charlee has eaten a whole pie to calm his nerves. Lee... what happened out there?"),
+    say(LEE, "I don't know. I was so scared she'd hurt him, and then it was like... like being a lightbulb. I couldn't stop it."),
+    say("mum", "The tower's gone, love. Nobody was hurt. But people are frightened."),
+    say("dad", "The Mayor's asking questions. About the star."),
+    choose("What does Lee tell the town?",
+           opt("The truth: the star, the light, everything", [
+               say(LEE, "I'll tell them. All of it. I don't want to lie."),
+               say("mum", "That's my boy. Some of them won't like it. We'll stand with you."),
+               sett(glTruth=True),
+           ]),
+           opt("Keep it secret", [
+               say(LEE, "Can we just... not say? Please? Not till I know what it is."),
+               say("dad", "...All right. We'll say the ship's engine blew. It's not the worst fib ever told in Puddlebrook."),
+               sett(glSecret=True),
+           ])),
+    n("When they've gone, Lee lies awake. His hands still tingle. On the floor, Charlee is chewing something that isn't the stone: an old, yellowed piece of paper."),
+    say(LEE, "Where did you get that? Give."),
+    n("It's a drawing, very old, of a person standing on a cliff with light pouring out of them, just like... just like that. Under it, in faded ink: Cloudspire. Ask for the tea."),
+    say(LEE, "Ask for the tea? What's that supposed to mean?"),
+    n("Charlee sneezes. A tiny gold spark pops out of his nose and fizzles away."),
+    say(LEE, "...Okay. Okay. We're going to Cloudspire."),
+    stage("g13"),
+    {"end": "gl-part1"},
+]
+
 
 # ---------------- who stands where ----------------
 def actor(id, map, x, y, look, talk, when=None, name=None):
@@ -264,19 +401,22 @@ def actor(id, map, x, y, look, talk, when=None, name=None):
     if name: a["name"] = name
     return a
 
-DAY = {"stage": ["g1", "g2", "g3"]}
+DAY = {"stage": ["g1", "g2", "g3", "g8", "g9"]}
 actors = [
     actor("mum", "gl-puddlebrook", 6, 6, "mum", [run("mum")], {"stage": ["g1", "g2", "g3", "g4"]}),
     actor("dad", "gl-puddlebrook", 8, 9, "dad", [run("dad")], DAY),
     actor("jude", "gl-puddlebrook", 14, 8, "jude", [run("jude")], {"stage": ["g2", "g3"]}),
     actor("loughlan", "gl-puddlebrook", 15, 8, "loughlan", [run("jude")], {"stage": ["g2", "g3"]}),
     actor("mayor", "gl-puddlebrook", 17, 10, "mayor", [run("mayor")], {"stage": ["g2", "g3"]}),
-    actor("baker", "gl-puddlebrook", 20, 7, "baker", [run("baker")], DAY),
+    actor("baker", "gl-puddlebrook", 20, 7, "baker", [run("baker")], {"stage": ["g1", "g2", "g3", "g9"]}),
     actor("fisher", "gl-puddlebrook", 15, 16, "fisher", [run("fisher")], DAY),
-    actor("mo", "gl-puddlebrook", 22, 12, "mo", [run("mo")], DAY),
+    actor("mo", "gl-puddlebrook", 22, 12, "mo", [run("mo")], {"stage": ["g1", "g2", "g3"]}),
+    actor("mo2", "gl-puddlebrook", 22, 12, "mo", [run("moJob")], {"stage": ["g8", "g9"]}),
+    actor("baker2", "gl-puddlebrook", 20, 7, "baker", [run("crumbJob")], {"stage": ["g8"]}),
     actor("kid", "gl-puddlebrook", 12, 12, "kid", [run("kid")], DAY),
 ]
 
+looks_cart = {"map": "gl-puddlebrook", "tile": "crate", "do": [run("flourCart")]}
 steps = [
     {"map": "gl-shed", "at": [4, 6], "do": [run("shedDoor")]},
     {"map": "gl-puddlebrook", "at": [11, 5], "do": [goto("gl-shed", 4, 5, "up")]},
@@ -286,12 +426,14 @@ steps = [
     {"map": "gl-quarry", "at": [0, 7], "do": [run("fromQuarry")]},
 ]
 zones = [
+    {"map": "gl-puddlebrook", "area": [11, 9, 22, 14], "when": {"stage": "g9"}, "do": [stage("g10"), run("greyShip")]},
     {"map": "gl-cliffpath", "area": [12, 4, 14, 8], "when": {"stage": "g4", "not": "glPups"}, "do": [run("pathFight")]},
     {"map": "gl-quarry", "area": [2, 5, 4, 9], "when": {"stage": "g5"}, "do": [run("quarryEnter")]},
     {"map": "gl-quarry", "area": [8, 6, 13, 11], "when": {"stage": "g6"}, "do": [run("star")]},
     {"map": "gl-shed", "area": [2, 5, 2, 5], "do": [run("bed")]},
 ]
 looks = [
+    looks_cart,
     {"map": "gl-shed", "tile": "table", "do": [run("shedLook")]},
     {"map": "gl-shed", "tile": "shelf", "do": [run("shedLook")]},
 ]
@@ -300,8 +442,8 @@ story = {
     "id": "godlee",
     "title": "God Lee",
     "voiced": ["opening", "contest", "star"],
-    "moods": {"scenes": {"opening": "tender", "mum": "home", "contest": "hope", "pathFight": "skirmish", "quarryEnter": "dread", "star": "lull", "bed": "home"},
-              "stages": {"g1": "home", "g2": "town", "g3": "town", "g4": "road", "g5": "road", "g6": "dread", "g7": "night", "g8": "home"}},
+    "moods": {"scenes": {"opening": "tender", "mum": "home", "contest": "hope", "pathFight": "skirmish", "quarryEnter": "dread", "star": "lull", "bed": "home", "greyShip": "dread", "skarra": "tension", "afterBurst": "dread", "wakeAfter": "tender", "morning": "home"},
+              "stages": {"g1": "home", "g2": "town", "g3": "town", "g4": "road", "g5": "road", "g6": "dread", "g7": "night", "g8": "town", "g9": "town", "g10": "dread", "g12": "tender", "g13": "home"}},
     "start": {"map": "gl-shed", "x": 4, "y": 4, "facing": "up", "stage": "g1", "hero": LEE, "set": {"light": "day", "notes": 0}},
     "cast": cast, "objectives": objectives, "actors": actors, "steps": steps, "zones": zones, "looks": looks,
     "songs": [], "hazards": [], "scripts": S,
@@ -317,7 +459,7 @@ def unit(id, name, look, side, row, at, skills, **kw):
     u.update(kw)
     return u
 
-LEE_U = unit(LEE, "Lee", LEE, "ally", "front", [86, 94], ["strike", "sing", "smoke"], cast=LEE)
+LEE_U = unit(LEE, "Lee", LEE, "ally", "front", [86, 94], ["strike", "sing", "smoke"], cast=LEE, hp=50)
 CHARLEE_U = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=30, kith=True, bonded=LEE)
 battles = {
     "gl-thornpups": {
@@ -325,9 +467,25 @@ battles = {
         "intro": ["Thornpups: prickly, hungry and very rude.", "Charlee fights beside Lee. Time your hits as the ring closes."],
         "won": "The thornpups run for it", "lost": "Chased back down the path",
         "units": [LEE_U, CHARLEE_U,
-                  unit("tp1", "Thornpup", "reedcat:#b8864a", "foe", "front", [168, 100], ["pounce"], hp=14, kith=True, level=1),
-                  unit("tp2", "Thornpup", "reedcat:#a8764a", "foe", "front", [192, 120], ["pounce"], hp=14, kith=True, level=1),
-                  unit("tp3", "Big thornpup", "reedcat:#8a5a32", "foe", "back", [222, 104], ["pounce"], hp=20, kith=True, level=2)],
+                  unit("tp1", "Thornpup", "reedcat:#b8864a", "foe", "front", [168, 100], ["nip"], hp=14, kith=True, level=1),
+                  unit("tp2", "Thornpup", "reedcat:#a8764a", "foe", "front", [192, 120], ["nip"], hp=14, kith=True, level=1),
+                  unit("tp3", "Big thornpup", "reedcat:#8a5a32", "foe", "back", [222, 104], ["nip"], hp=18, kith=True, level=1)],
+    },
+    "gl-scouts": {
+        "id": "gl-scouts", "name": "Gloom scouts in the square", "backdrop": "yard",
+        "intro": ["Gloom scouts: grey armour, humming batons.", "Lee's pop-bang blinds a scout so it loses its move, and blinded foes take ambush hits."],
+        "won": "The scouts are beaten", "lost": "Knocked down in the square",
+        "units": [LEE_U, CHARLEE_U,
+                  unit("sc1", "Gloom scout", "scout", "foe", "front", [168, 96], ["baton"], cast="warden", hp=16, level=1),
+                  unit("sc2", "Gloom scout", "scout", "foe", "front", [192, 118], ["baton"], cast="warden", hp=16, level=1),
+                  unit("sc3", "Gloom scout", "scout", "foe", "back", [222, 102], ["baton"], cast="warden", hp=14, level=1)],
+    },
+    "gl-skarra": {
+        "id": "gl-skarra", "name": "Commander Skarra", "backdrop": "yard",
+        "intro": ["Commander Skarra. Far stronger than Lee.", "She wants Charlee."],
+        "won": "The Armada flees", "lost": "Skarra is too strong",
+        "units": [LEE_U, CHARLEE_U,
+                  unit("skarra", "Commander Skarra", "skarra", "foe", "front", [180, 104], ["baton"], cast="warden", hp=140, level=8)],
     },
 }
 for id, b in battles.items():

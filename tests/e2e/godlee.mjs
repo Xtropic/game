@@ -81,6 +81,36 @@ await expect("home after the star", (s) => s.stage === "g7" && s.map === "gl-pud
 await page.screenshot({ path: "test-results/godlee-night.png" });
 await put(11, 6, "up"); await walk("ArrowUp", 400);
 await put(3, 5, "left"); await walk("ArrowLeft", 300); await read();
-await expect("the first evening ends", (s) => s.ended || s.stage === "g8");
+await expect("the next morning", (s) => s.stage === "g8" && s.map === "gl-shed");
+// ---- the next day: jobs, then the grey ship ----
+await put(4, 5, "down"); await walk("ArrowDown", 400);
+await put(20, 8, "up"); await tap("Enter"); await read();
+await put(16, 16, "down"); await tap("Enter"); await read();
+if (!(await page.evaluate(() => window.__lull.game.flags.glFlour))) fail("the flour cart was not freed");
+await put(20, 8, "up"); await tap("Enter"); await read();
+await put(21, 12, "right"); await tap("Enter"); await choose(0);
+await expect("jobs done", (s) => s.stage === "g9");
+await put(13, 12, "right"); await walk("ArrowRight", 300); await choose(1);
+/** Reads lines until a battle is up, then fights it with auto battle. Returns whether Lee burst. */
+async function nextFight(name) {
+  for (let i = 0; i < 120 && !(await page.evaluate(() => !!window.__lull.battle())); i++) { const s = await ex(); if (s.dialog && !s.choosing) await tap("Enter", 60); else await page.waitForTimeout(120); }
+  await page.waitForFunction(() => window.__lull.battle()?.debug().mode === "menu", null, { timeout: 15000 });
+  console.log("fight:", await page.evaluate(() => window.__lull.battle().s.def.id));
+  await page.keyboard.press("KeyT");
+  let burst = false;
+  for (let i = 0; i < 1500; i++) {
+    const b = await page.evaluate(() => { const bt = window.__lull.battle(); return bt ? { mode: bt.debug().mode, burst: bt.s.spark?.burst ?? 0 } : null; });
+    if (!b) break;
+    if (b.burst > 0 && !burst) { burst = true; await page.waitForTimeout(500); await page.screenshot({ path: `test-results/godlee-${name}-burst.png` }); }
+    if (b.mode === "over") { const ph = await page.evaluate(() => window.__lull.battle().s.phase); if (ph !== "won") fail(`${name} was lost`); await tap("Enter"); break; }
+    if (b.mode === "menu") { await tap("Enter", 10); await tap("Enter", 10); }
+    await page.waitForTimeout(100);
+  }
+  return burst;
+}
+await nextFight("scouts");
+if (!(await nextFight("skarra"))) fail("Lee never burst into God Lee against Skarra");
+await choose(0); await read();
+await expect("Part 1 ends: off to Cloudspire", (s) => s.ended || s.stage === "g13");
 if (errors.length) fail("page errors: " + errors.slice(0, 5).join(" | "));
 await browser.close(); server.close();

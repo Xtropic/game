@@ -1,0 +1,63 @@
+{
+ "id": "gl-skarra",
+ "name": "Commander Skarra",
+ "backdrop": "yard",
+ "intro": [
+  "Commander Skarra. Far stronger than Lee.",
+  "She wants Charlee."
+ ],
+ "won": "The Armada flees",
+ "lost": "Skarra is too strong",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "strike",
+    "sing",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "skarra",
+   "name": "Commander Skarra",
+   "look": "skarra",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    180,
+    104
+   ],
+   "cast": "warden",
+   "hp": 140,
+   "level": 8
+  }
+ ]
+}

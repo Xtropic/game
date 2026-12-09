@@ -14,7 +14,12 @@
    "pathFight": "skirmish",
    "quarryEnter": "dread",
    "star": "lull",
-   "bed": "home"
+   "bed": "home",
+   "greyShip": "dread",
+   "skarra": "tension",
+   "afterBurst": "dread",
+   "wakeAfter": "tender",
+   "morning": "home"
   },
   "stages": {
    "g1": "home",
@@ -24,7 +29,11 @@
    "g5": "road",
    "g6": "dread",
    "g7": "night",
-   "g8": "home"
+   "g8": "town",
+   "g9": "town",
+   "g10": "dread",
+   "g12": "tender",
+   "g13": "home"
   }
  },
  "start": {
@@ -47,6 +56,8 @@
   "jude": "Jude",
   "loughlan": "Loughlan",
   "mayor": "Mayor Pennyworth",
+  "scout": "Gloom scout",
+  "skarra": "Commander Skarra",
   "baker": "Mrs Crumb",
   "fisher": "Old Salt",
   "mo": "Mo",
@@ -60,7 +71,10 @@
   "g5": "Charlee has the scent. Keep going east to the old quarry.",
   "g6": "Something came down in the middle of the quarry. Go and look.",
   "g7": "Go home. Your bed is in the shed.",
-  "g8": "Morning. Mum is calling from the house."
+  "g8": "Help Mrs Crumb at the bakery (north of the square), and see what Mo wants (east side of the square).",
+  "g9": "That's the jobs done. Go back to the square.",
+  "g12": "Rest.",
+  "g13": "Pack for Cloudspire."
  },
  "actors": [
   {
@@ -98,7 +112,9 @@
     "stage": [
      "g1",
      "g2",
-     "g3"
+     "g3",
+     "g8",
+     "g9"
     ]
    }
   },
@@ -171,7 +187,8 @@
     "stage": [
      "g1",
      "g2",
-     "g3"
+     "g3",
+     "g9"
     ]
    }
   },
@@ -190,7 +207,9 @@
     "stage": [
      "g1",
      "g2",
-     "g3"
+     "g3",
+     "g8",
+     "g9"
     ]
    }
   },
@@ -214,6 +233,41 @@
    }
   },
   {
+   "id": "mo2",
+   "map": "gl-puddlebrook",
+   "x": 22,
+   "y": 12,
+   "look": "mo",
+   "talk": [
+    {
+     "run": "moJob"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g8",
+     "g9"
+    ]
+   }
+  },
+  {
+   "id": "baker2",
+   "map": "gl-puddlebrook",
+   "x": 20,
+   "y": 7,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "crumbJob"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g8"
+    ]
+   }
+  },
+  {
    "id": "kid",
    "map": "gl-puddlebrook",
    "x": 12,
@@ -228,7 +282,9 @@
     "stage": [
      "g1",
      "g2",
-     "g3"
+     "g3",
+     "g8",
+     "g9"
     ]
    }
   }
@@ -327,6 +383,26 @@
  ],
  "zones": [
   {
+   "map": "gl-puddlebrook",
+   "area": [
+    11,
+    9,
+    22,
+    14
+   ],
+   "when": {
+    "stage": "g9"
+   },
+   "do": [
+    {
+     "stage": "g10"
+    },
+    {
+     "run": "greyShip"
+    }
+   ]
+  },
+  {
    "map": "gl-cliffpath",
    "area": [
     12,
@@ -394,6 +470,15 @@
   }
  ],
  "looks": [
+  {
+   "map": "gl-puddlebrook",
+   "tile": "crate",
+   "do": [
+    {
+     "run": "flourCart"
+    }
+   ]
+  },
   {
    "map": "gl-shed",
    "tile": "table",
@@ -1155,15 +1240,516 @@
       }
      },
      {
-      "end": "gl-part1a"
+      "run": "morning"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g12"
+      },
+      "then": [
+       {
+        "run": "wakeAfter"
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "It's the middle of the day. There's far too much to do."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "morning": [
+   {
+    "mood": "home"
+   },
+   {
+    "say": "",
+    "text": "Charlee is sitting on Lee's chest, the grey stone in his mouth, tail going like a windmill."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Morning. You're heavy. Have you been eating stones?\""
+   },
+   {
+    "say": "",
+    "text": "Charlee drops the stone on Lee's nose. It's cold. Just a stone."
+   },
+   {
+    "say": "mum",
+    "text": "\"Lee! Mrs Crumb needs a hand at the bakery, and Mo's been knocking since dawn!\""
+   }
+  ],
+  "crumbJob": [
+   {
+    "if": {
+     "stage": "g8",
+     "not": "glFlour"
+    },
+    "then": [
+     {
+      "say": "baker",
+      "text": "\"Lee, love, my flour cart's stuck at the harbour steps and my back's not what it was. Would you fetch me a sack?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"On it.\""
+     },
+     {
+      "set": {
+       "glFlourAsked": true
+      }
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "glFlour",
+       "not": "glFlourDone"
+      },
+      "then": [
+       {
+        "say": "baker",
+        "text": "\"You star! Here, a lantern bun, still warm. One for the hound too, before he takes it.\""
+       },
+       {
+        "say": "",
+        "text": "Charlee has already taken it."
+       },
+       {
+        "set": {
+         "glFlourDone": true
+        }
+       },
+       {
+        "run": "dayCheck"
+       }
+      ],
+      "else": [
+       {
+        "say": "baker",
+        "text": "\"Off you go, I've buns in the oven.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "flourCart": [
+   {
+    "if": {
+     "flag": "glFlourAsked",
+     "not": "glFlour"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The cart's wheel is jammed against a step. Lee jams a plank under it, leans on the end, and the cart pops free."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Levers. Always levers.\""
+     },
+     {
+      "say": "",
+      "text": "He heaves a sack of flour onto his shoulder and nearly falls over."
+     },
+     {
+      "set": {
+       "glFlour": true
+      }
      }
     ],
     "else": [
      {
       "say": "",
-      "text": "It's the middle of the day. There's far too much to do."
+      "text": "Crates of this and that."
      }
     ]
+   }
+  ],
+  "moJob": [
+   {
+    "if": {
+     "stage": "g8",
+     "not": "glMo"
+    },
+    "then": [
+     {
+      "say": "mo",
+      "text": "\"Lee! The springy boots! You said I could test them!\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"I said maybe. They only jump left.\""
+     },
+     {
+      "say": "mo",
+      "text": "\"So I'll jump left. Please please please.\""
+     },
+     {
+      "choose": "Let Mo try the springy boots?",
+      "options": [
+       {
+        "label": "\"Go on then.\"",
+        "do": [
+         {
+          "say": "",
+          "text": "Mo straps them on, bends her knees, and boings sideways straight into the hay cart. She comes out the other side, straw in her hair, beaming."
+         },
+         {
+          "say": "mo",
+          "text": "\"Best. Day. EVER.\""
+         },
+         {
+          "set": {
+           "glMoBoots": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "\"Not till they can turn right.\"",
+        "do": [
+         {
+          "say": "mo",
+          "text": "\"Fine. But when they can, I'm first.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "set": {
+       "glMo": true
+      }
+     },
+     {
+      "run": "dayCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "mo",
+      "text": "\"When you build rocket boots, I'm first. I've decided.\""
+     }
+    ]
+   }
+  ],
+  "dayCheck": [
+   {
+    "if": {
+     "flag": [
+      "glFlourDone",
+      "glMo"
+     ]
+    },
+    "then": [
+     {
+      "stage": "g9"
+     }
+    ]
+   }
+  ],
+  "greyShip": [
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "A shadow slides over the square. Everyone looks up."
+   },
+   {
+    "say": "",
+    "text": "A ship is hanging in the sky over Puddlebrook. Not a sailing ship. A long grey hull with no sails at all, humming, held up by nothing."
+   },
+   {
+    "say": "fisher",
+    "text": "\"Now that's not a lantern.\""
+   },
+   {
+    "say": "",
+    "text": "Three figures drop from it on ropes and land in the square. Grey armour, grey cloaks. Where their boots touch the cobbles, the colour runs out of the stones like water out of a sponge."
+   },
+   {
+    "set": {
+     "light": "ash"
+    }
+   },
+   {
+    "say": "scout",
+    "text": "\"By order of the Gloom Armada! A star fell on this town last night. Hand it over, and nobody needs to go grey.\""
+   },
+   {
+    "say": "",
+    "text": "The bunting on the stalls fades from red to grey. Mrs Crumb's geraniums go grey. A little girl's yellow coat goes grey, and she starts to cry."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Charlee. Don't. Move.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee, the grey stone still in his mouth, slowly backs behind Lee's legs."
+   },
+   {
+    "say": "scout",
+    "text": "\"You. Boy. What's the dog got?\""
+   },
+   {
+    "choose": "The scout is walking toward Charlee.",
+    "options": [
+     {
+      "label": "\"Just a stone. He likes stones.\"",
+      "do": [
+       {
+        "say": "scout",
+        "text": "\"Then he won't mind giving it to me.\""
+       }
+      ]
+     },
+     {
+      "label": "\"Leave my dog alone!\"",
+      "do": [
+       {
+        "say": "scout",
+        "text": "\"Brave. Stupid, but brave.\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "rhea",
+    "text": "\"Mo! Remember my pop-bangs? Top shelf, red box. Throw me the box!\""
+   },
+   {
+    "say": "",
+    "text": "Mo runs. The scouts draw grey batons that hum like angry bees."
+   },
+   {
+    "battle": "gl-scouts",
+    "win": [
+     {
+      "say": "",
+      "text": "The last scout sits down hard in the horse trough, spluttering."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Ha! Brains beat batons!\""
+     },
+     {
+      "run": "skarra"
+     }
+    ]
+   }
+  ],
+  "skarra": [
+   {
+    "mood": "tension"
+   },
+   {
+    "say": "",
+    "text": "A fourth figure drops from the ship and lands without a sound. Taller. A long grey coat, a silver mask pushed up on her forehead, and eyes that look bored by everything."
+   },
+   {
+    "say": "skarra",
+    "text": "\"Three scouts. Beaten by a boy and a mop with ears.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"He's not a mop!\""
+   },
+   {
+    "say": "skarra",
+    "text": "\"I'm Commander Skarra. I've crossed half the world for that star, little inventor, and I'm very, very tired. Give it to me.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee growls round the stone. It's the first time Lee has ever heard him growl like that."
+   },
+   {
+    "say": "skarra",
+    "text": "\"Very well. Then I'll take the dog.\""
+   },
+   {
+    "say": "",
+    "text": "Mo skids back across the square and stuffs a lantern bun into Lee's hand. He eats it in two bites. Charlee eats the other one in one."
+   },
+   {
+    "set": {
+     "glLight": 1,
+     "health.rhea": 1,
+     "health.ash": 1
+    }
+   },
+   {
+    "battle": "gl-skarra",
+    "win": [
+     {
+      "run": "afterBurst"
+     }
+    ]
+   }
+  ],
+  "afterBurst": [
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "Lee doesn't remember the next part. Not properly."
+   },
+   {
+    "say": "",
+    "text": "He remembers Charlee yelping. He remembers something huge and hot and gold coming up out of his chest like a sunrise. He remembers Skarra's face, for one second, looking scared."
+   },
+   {
+    "say": "",
+    "text": "Then light. Everywhere. The grey ship lurching away into the clouds, smoking. The scouts running."
+   },
+   {
+    "say": "",
+    "text": "And the lantern tower in the middle of the square, a hundred years old, cracking straight down the middle and falling, slowly, into the street."
+   },
+   {
+    "set": {
+     "light": "dusk"
+    }
+   },
+   {
+    "say": "",
+    "text": "The colour comes creeping back into the cobbles. Somewhere a dog is licking Lee's face. Then nothing."
+   },
+   {
+    "fade": "Later."
+   },
+   {
+    "set": {
+     "light": "night"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-shed",
+     "x": 2,
+     "y": 4,
+     "facing": "down"
+    }
+   },
+   {
+    "stage": "g12"
+   },
+   {
+    "run": "wakeAfter"
+   }
+  ],
+  "wakeAfter": [
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Mum is sitting on the crate. Dad is standing in the doorway."
+   },
+   {
+    "say": "mum",
+    "text": "\"There he is.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Is Charlee okay?\""
+   },
+   {
+    "say": "dad",
+    "text": "\"Charlee is fine. Charlee has eaten a whole pie to calm his nerves. Lee... what happened out there?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"I don't know. I was so scared she'd hurt him, and then it was like... like being a lightbulb. I couldn't stop it.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"The tower's gone, love. Nobody was hurt. But people are frightened.\""
+   },
+   {
+    "say": "dad",
+    "text": "\"The Mayor's asking questions. About the star.\""
+   },
+   {
+    "choose": "What does Lee tell the town?",
+    "options": [
+     {
+      "label": "The truth: the star, the light, everything",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'll tell them. All of it. I don't want to lie.\""
+       },
+       {
+        "say": "mum",
+        "text": "\"That's my boy. Some of them won't like it. We'll stand with you.\""
+       },
+       {
+        "set": {
+         "glTruth": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "Keep it secret",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Can we just... not say? Please? Not till I know what it is.\""
+       },
+       {
+        "say": "dad",
+        "text": "\"...All right. We'll say the ship's engine blew. It's not the worst fib ever told in Puddlebrook.\""
+       },
+       {
+        "set": {
+         "glSecret": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "When they've gone, Lee lies awake. His hands still tingle. On the floor, Charlee is chewing something that isn't the stone: an old, yellowed piece of paper."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Where did you get that? Give.\""
+   },
+   {
+    "say": "",
+    "text": "It's a drawing, very old, of a person standing on a cliff with light pouring out of them, just like... just like that. Under it, in faded ink: Cloudspire. Ask for the tea."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Ask for the tea? What's that supposed to mean?\""
+   },
+   {
+    "say": "",
+    "text": "Charlee sneezes. A tiny gold spark pops out of his nose and fizzles away."
+   },
+   {
+    "say": "rhea",
+    "text": "\"...Okay. Okay. We're going to Cloudspire.\""
+   },
+   {
+    "stage": "g13"
+   },
+   {
+    "end": "gl-part1"
    }
   ]
  }
