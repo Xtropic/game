@@ -1,6 +1,5 @@
 import { Application, Container } from "pixi.js";
-import { Input, padState } from "./input";
-import { settings } from "./settings";
+import { Input } from "./input";
 import { Gamepads } from "./gamepad";
 import type { TouchControls } from "./touch";
 import { SceneStack } from "./scene";
@@ -16,8 +15,6 @@ import { GODLEE, PARTNER } from "../edition/edition";
 import { EVEN, buildOf, type Build } from "../art/build";
 
 export const STEP = 1 / 60; // fixed logic step in seconds
-
-export const TV_SCALE = 1.35;
 
 export class Game {
   readonly app = new Application();
@@ -74,26 +71,41 @@ export class Game {
   }
   private acc = 0;
 
-  /** TV text (God Lee): everything drawn 1.35x bigger, as if the screen were smaller. On by default once a controller is used. */
-  uiScale = 1;
-  private wantScale(): number { if (!GODLEE) return 1; const tv = settings.get("tvText"); return (tv ?? padState.used) ? TV_SCALE : 1; }
-  get width(): number { return this.app.screen.width / this.uiScale; }
-  get height(): number { return this.app.screen.height / this.uiScale; }
+  get width(): number { return this.app.screen.width; }
+  get height(): number { return this.app.screen.height; }
+
+  private host?: HTMLElement;
+  private baseRes = 1;
+  private zoomKey = "";
+  /**
+   * Draws everything `z` times bigger (a TV across the room): the host is laid out `z` times smaller and scaled
+   * back up, so every screen lays out as on a smaller screen, and the renderers draw `z` times finer to stay sharp.
+   */
+  setZoom(z: number): void {
+    const host = this.host; if (!host) return;
+    z = Math.max(1, z);
+    const key = `${z}:${innerWidth}x${innerHeight}`; if (key === this.zoomKey) return; this.zoomKey = key; device.zoom = z;
+    Object.assign(host.style, z === 1 ? { width: "", height: "", right: "", bottom: "", transform: "", transformOrigin: "" }
+      : { width: `${innerWidth / z}px`, height: `${innerHeight / z}px`, right: "auto", bottom: "auto", transform: `scale(${z})`, transformOrigin: "0 0" });
+    this.app.renderer.resolution = Math.min(4, this.baseRes * z);
+    this.app.resize();
+  }
 
   async init(host: HTMLElement): Promise<void> {
-    await this.app.init({ resizeTo: host, background: "#0c0f12", backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: Math.min(device.touch ? 2 : 3, window.devicePixelRatio || 1), roundPixels: true });
+    this.host = host;
+    this.baseRes = Math.min(device.touch ? 2 : 3, window.devicePixelRatio || 1);
+    await this.app.init({ resizeTo: host, background: "#0c0f12", backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: this.baseRes, roundPixels: true });
     host.appendChild(this.app.canvas);
     Object.assign(this.app.canvas.style, { position: "absolute", inset: "0" }); // over the 3D world's canvas
     this.app.stage.addChild(this.stage);
     this.input.attach(window);
-    this.app.renderer.on("resize", (w: number, h: number) => this.scenes.resize(w / this.uiScale, h / this.uiScale));
+    this.app.renderer.on("resize", (w: number, h: number) => this.scenes.resize(w, h));
     this.app.ticker.add((t) => this.frame(t.deltaMS / 1000));
   }
 
   /** Advance by real elapsed seconds: fixed-step updates, then one render pass. */
   frame(elapsed: number): void {
     this.pads.poll(Math.min(elapsed, 0.1));
-    { const k = this.wantScale(); if (k !== this.uiScale) { this.uiScale = k; this.stage.scale.set(k); this.scenes.resize(this.width, this.height); } }
     this.touch?.poll();
     this.acc += Math.min(elapsed, 0.25);
     while (this.acc >= STEP) {

@@ -19,6 +19,7 @@ import { skinAllText } from "./edition/skinText";
 import { applyEditionLooks } from "./edition/looks";
 import { loadPaintedIndex } from "./world/painted";
 import { GODLEE } from "./edition/edition";
+import { setupTv } from "./core/tv";
 
 async function boot(): Promise<void> {
   document.title = TITLE; skinAllText(); applyEditionLooks();
@@ -40,6 +41,12 @@ async function boot(): Promise<void> {
   // settings from the menu: levels, voices, always run
   const apply = (s: Settings) => { audio.setLevels(s.music, s.effects); game.voices.volume = s.voices; if (s.voices <= 0) game.voices.stop(); game.input.runToggle = s.alwaysRun; };
   apply(settings.value); settings.onChange(apply);
+  // screen size: bigger on a TV (Edge on Xbox) so words read from the sofa; the menu can change it
+  const zoomNow = () => game.setZoom(settings.get("screenSize") || device.autoZoom());
+  zoomNow(); settings.onChange(zoomNow); window.addEventListener("resize", zoomNow);
+  setupTv(game, scene);
+  // a controller picked up (or put down for the keyboard or a finger): redraw, so every prompt names the right buttons
+  device.onChange(() => game.scenes.resize(game.width, game.height));
   audio.onChange((on) => { game.voices.muted = !on; if (!on) game.voices.stop(); scene.toast(on ? "Sound on (N)" : "Sound off (N)"); });
   setInterval(() => {
     const top = [...game.scenes.all].reverse().find((s) => s.id !== "guide"); // the Guide keeps the music of whatever it's over

@@ -31,13 +31,14 @@ export interface Settings {
   moveCutIns: boolean;
   /** God Lee: 0 Story, 1 Normal, 2 Hard (see setDifficulty in battle/rules.ts). */
   difficulty: number;
-  /** Bigger text for playing on a TV across the room. Undefined until chosen: on by default with a controller. */
-  tvText: boolean | null;
   /** Fewer particles and glows, for slower machines (the Xbox's browser). */
   reduceFx: boolean;
+  /** How big the game is drawn: 0 = auto (bigger on a TV), else a multiplier (1 = as the browser lays it out). */
+  screenSize: number;
 }
 
-export const DEFAULTS: Settings = { music: 0.8, effects: 0.8, voices: 1, textSpeed: 1, battleSpeed: 1, autoTiming: false, autoBattle: false, alwaysRun: false, world3d: true, tilt: true, tutorials: true, cutscenes: true, moveCutIns: true, difficulty: 1, tvText: null, reduceFx: false };
+export const DEFAULTS: Settings = { music: 0.8, effects: 0.8, voices: 1, textSpeed: 1, battleSpeed: 1, autoTiming: false, autoBattle: false, alwaysRun: false, world3d: true, tilt: true, tutorials: true, cutscenes: true, moveCutIns: true, difficulty: 1, reduceFx: false, screenSize: 0 };
+export const SCREEN_SIZES = [0, 1, 1.25, 1.5, 1.75, 2];
 export const TEXT_SPEEDS = [0.6, 1, 1.6, 3];
 export const BATTLE_SPEEDS = [1, 1.5, 2];
 
@@ -66,8 +67,8 @@ export function parseSettings(raw: string | null, oldAuto: string | null = null)
     cutscenes: typeof o.cutscenes === "boolean" ? o.cutscenes : DEFAULTS.cutscenes,
     moveCutIns: typeof o.moveCutIns === "boolean" ? o.moveCutIns : DEFAULTS.moveCutIns,
     difficulty: o.difficulty === 0 || o.difficulty === 1 || o.difficulty === 2 ? o.difficulty : DEFAULTS.difficulty,
-    tvText: typeof o.tvText === "boolean" ? o.tvText : DEFAULTS.tvText,
     reduceFx: typeof o.reduceFx === "boolean" ? o.reduceFx : DEFAULTS.reduceFx,
+    screenSize: oneOf(o.screenSize, SCREEN_SIZES, DEFAULTS.screenSize),
   };
 }
 

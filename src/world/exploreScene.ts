@@ -376,7 +376,7 @@ export class ExploreScene implements Scene, StoryHost {
     return findsNow(this.flags, this.map.file.id).map((f) => ({
       id: `find.${f.id}`, map: this.map.file.id, x: f.x, y: f.y, look: "glint", pickup: true,
       talk: [{ set: { [`found.${f.id}`]: true }, add: { [`have.${f.item ?? f.fitting}`]: f.count ?? 1 } }, { say: "", text: f.text },
-        { toast: f.item ? `Found: ${ITEMS[f.item]?.name ?? f.item}. In the pack now (Tab or M).` : `Found: ${FITTINGS[f.fitting!]?.name ?? f.fitting}. A fitting for a weapon (Tab or M).` }],
+        { toast: f.item ? `Found: ${ITEMS[f.item]?.name ?? f.item}. In the pack now (${keyFor("menu")}).` : `Found: ${FITTINGS[f.fitting!]?.name ?? f.fitting}. A fitting for a weapon (${keyFor("menu")}).` }],
     }));
   }
 
@@ -1133,7 +1133,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
-    if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); return; }
+    if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); else if (inp.wasPressed("up")) this.company.scroll(-1); else if (inp.wasPressed("down")) this.company.scroll(1); return; }
     if (this.notes.open) { if (!this.notes.update(inp)) this.toggleNotes(); return; }
     if (this.menu.open) { if (!this.menu.update(inp)) this.settle = true; return; }
     if (this.base.open) { if (!this.base.update(inp)) this.settle = true; return; }
@@ -1161,6 +1161,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (inp.wasPressed("notes")) { this.toggleNotes(); return; }
     if (inp.wasPressed("menu")) { this.openMenu(); return; }
     if (inp.wasPressed("ledger")) { const why = this.openLedger(); if (why) this.toast(why); return; }
+    if (inp.wasPressed("cancel")) { this.openMenu(); return; } // B on the open world: the menu (Edge on Xbox may keep the Menu button for itself)
     const a = inp.axis();
     if (this.settle) { if (a.x || a.y) return; this.settle = false; }
     this.player.moving = a.x !== 0 || a.y !== 0;
@@ -1321,6 +1322,12 @@ export class ExploreScene implements Scene, StoryHost {
     w3.figures(figs, "hero");
     w3.frame(t, dt, { x: p.x + 6, y: p.y + 17 });
     return true;
+  }
+
+  /** Back (Edge on Xbox, Android): on the open world (nothing else showing) it opens the menu; anywhere else it is Esc. */
+  backOpensMenu(): boolean {
+    return this.game.scenes.top === this && !this.fading && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open
+      && !this.base.open && !this.shop.open && !this.ring.open && !this.ended && !this.dialog.open && !this.runner.busy;
   }
 
   /** Read-only view for tests and debugging. */

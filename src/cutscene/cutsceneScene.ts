@@ -74,7 +74,7 @@ export class CutsceneScene implements Scene {
 
   resize(w: number, h: number): void {
     this.w = w; this.h = h;
-    const res = Math.min(2, window.devicePixelRatio || 1), pw = Math.min(2200, Math.round(w * res)), ph = Math.round((pw * h) / w);
+    const res = Math.min(2, (window.devicePixelRatio || 1) * (device.zoom || 1)), pw = Math.min(2200, Math.round(w * res)), ph = Math.round((pw * h) / w);
     this.cv.width = pw; this.cv.height = ph; this.prev.width = pw; this.prev.height = ph;
     this.tex?.destroy(true); this.tex = Texture.from(this.cv); this.sprite.texture = this.tex;
     this.sprite.width = w; this.sprite.height = h;
