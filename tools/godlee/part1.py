@@ -426,6 +426,21 @@ S["wakeAfter"] = [
     say(LEE, "I don't know. I was so scared she'd hurt him, and then it was like... like being a lightbulb. I couldn't stop it."),
     say("mum", "The tower's gone, love. Nobody was hurt. But people are frightened."),
     say("dad", "The Mayor's asking questions. About the star."),
+    n("Mum shifts baby Loughlan on her shoulder. He is wearing a brown tweed flat cap that comes down over his eyes."),
+    say(LEE, "Is that... my cap? I lost it when I... when the light..."),
+    say("mum", "Found it in the square. He wouldn't let go of it. He's been collecting all morning. That's the Mayor's spare top hat in the pram, and I don't know whose that bobble hat is."),
+    say("dad", "Three weeks old and already the best hat thief in Puddlebrook."),
+    n("Loughlan grips the brim with both fists, very pleased with himself."),
+    choose("Loughlan has Lee's cap.",
+           opt("\"Keep it, little man. It suits you.\"", [
+               say(LEE, "Keep it, little man. You can give it back when I'm home."),
+               n("Loughlan makes a small, satisfied noise. The cap is his now. Everyone knows this."),
+               sett(glCapToLoughlan=True),
+           ]),
+           opt("Swap him for the bobble hat", [
+               n("Lee carefully swaps the flat cap for the bobble hat. Loughlan considers this, decides a hat is a hat, and goes back to sleep."),
+               sett(glCapKept=True),
+           ])),
     choose("What does Lee tell the town?",
            opt("The truth: the star, the light, everything", [
                say(LEE, "I'll tell them. All of it. I don't want to lie."),

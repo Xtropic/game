@@ -1907,6 +1907,63 @@
     "text": "\"The Mayor's asking questions. About the star.\""
    },
    {
+    "say": "",
+    "text": "Mum shifts baby Loughlan on her shoulder. He is wearing a brown tweed flat cap that comes down over his eyes."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Is that... my cap? I lost it when I... when the light...\""
+   },
+   {
+    "say": "mum",
+    "text": "\"Found it in the square. He wouldn't let go of it. He's been collecting all morning. That's the Mayor's spare top hat in the pram, and I don't know whose that bobble hat is.\""
+   },
+   {
+    "say": "dad",
+    "text": "\"Three weeks old and already the best hat thief in Puddlebrook.\""
+   },
+   {
+    "say": "",
+    "text": "Loughlan grips the brim with both fists, very pleased with himself."
+   },
+   {
+    "choose": "Loughlan has Lee's cap.",
+    "options": [
+     {
+      "label": "\"Keep it, little man. It suits you.\"",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Keep it, little man. You can give it back when I'm home.\""
+       },
+       {
+        "say": "",
+        "text": "Loughlan makes a small, satisfied noise. The cap is his now. Everyone knows this."
+       },
+       {
+        "set": {
+         "glCapToLoughlan": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "Swap him for the bobble hat",
+      "do": [
+       {
+        "say": "",
+        "text": "Lee carefully swaps the flat cap for the bobble hat. Loughlan considers this, decides a hat is a hat, and goes back to sleep."
+       },
+       {
+        "set": {
+         "glCapKept": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
     "choose": "What does Lee tell the town?",
     "options": [
      {
