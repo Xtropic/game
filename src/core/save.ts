@@ -1,3 +1,4 @@
+import { EDITION } from "../edition/edition";
 import type { Kith } from "../kith/kith";
 // Saves: versioned JSON in slots. Storage is injected so tests can run without a browser.
 export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem(k: string): void; }
@@ -36,7 +37,7 @@ export function migrate(raw: { version?: number } & Record<string, unknown>): Sa
 }
 
 export class SaveStore {
-  constructor(private kv: KV, private prefix = "lull.save.") {}
+  constructor(private kv: KV, private prefix = EDITION === "godlee" ? "godlee.save." : "lull.save.") {}
 
   write(slot: Slot, data: Omit<SaveData, "version" | "savedAt">, now = new Date()): SaveData {
     const full: SaveData = { ...data, version: SAVE_VERSION, savedAt: now.toISOString() };
