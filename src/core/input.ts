@@ -7,7 +7,7 @@ export const DEFAULT_KEYS: Record<string, Action> = {
   ArrowLeft: "left", KeyA: "left",
   ArrowRight: "right", KeyD: "right",
   Enter: "confirm", Space: "confirm", KeyE: "confirm",
-  Escape: "cancel", Backspace: "cancel",
+  Escape: "cancel", Backspace: "cancel", BrowserBack: "cancel", GamepadB: "cancel", GamepadA: "confirm",
   ShiftLeft: "run", ShiftRight: "run",
   Tab: "menu", KeyM: "menu",
   KeyT: "timing",
@@ -20,9 +20,11 @@ export const DEFAULT_KEYS: Record<string, Action> = {
 };
 
 /** Set once a game pad has been used, so on-screen prompts name pad buttons instead of keys. */
-export const padState = { used: false };
+export const padState = { used: false, listeners: [] as (() => void)[] };
+/** A pad button was pressed: prompts switch to pad words (listeners redraw anything already on screen). */
+export const markPad = (): void => { if (padState.used) return; padState.used = true; for (const l of padState.listeners) l(); };
 const NAMES: Record<string, [string, string]> = {
-  confirm: ["Enter", "A"], space: ["Space", "A"], cancel: ["Esc", "B"], timing: ["T", "LT"], auto: ["B", "View"], company: ["R", "Y"],
+  confirm: ["Enter", "A"], space: ["Space", "A"], cancel: ["Esc", "B"], timing: ["T", "LT"], auto: ["B", "LB"], company: ["R", "Y"],
   notes: ["J", "LB"], ledger: ["L", "RB"], menu: ["Tab", "Menu"], sing: ["Q", "X"], hold: ["H", "Y"], run: ["Shift", "RT"], guide: ["G", "Menu > Guide"],
 };
 /** On a touch screen: the on-screen button (or the gesture) for an action. */
@@ -32,6 +34,24 @@ const TAPS: Record<string, string> = {
 };
 /** Set by the device module: true while the player is using a touch screen and no pad. */
 export const touchState = { taps: false };
+/**
+ * Rewrites keyboard words in a prompt into Xbox pad words ("Enter" -> "A", "Esc" -> "B", "Tab or M" -> "Menu"),
+ * so a prompt written for the keyboard still reads right on a controller. Longer phrases go first.
+ */
+const PAD_WORDS: [RegExp, string][] = [
+  [/\b(?:Tab or M|Tab\/M|M or Tab)\b/g, "Menu"],
+  [/\b(?:the )?arrow keys or WASD\b/gi, "the left stick or D-pad"],
+  [/\b(?:the )?arrow keys\b/gi, "the left stick or D-pad"],
+  [/\bArrows\b/g, "D-pad"], [/\barrows\b/g, "D-pad"],
+  [/\bUp \/ Down\b/g, "D-pad Up / Down"], [/\bLeft\/Right\b/g, "D-pad Left/Right"], [/\bUp\/Down\b/g, "D-pad Up/Down"],
+  [/\bLeft and Right\b/g, "D-pad Left and Right"], [/\bUp and Down\b/g, "D-pad Up and Down"],
+  [/\bEnter\b/g, "A"], [/\bSpace\b/g, "A"], [/\bEsc(?:ape)?\b/g, "B"], [/\bBackspace\b/g, "B"],
+  [/\bShift\b/g, "RT"], [/\bTab\b/g, "Menu"],
+  [/\(G\)/g, "(Menu > Guide)"], [/\bT in a fight\b/g, "LT in a fight"], [/\bN switches it any time\b/g, "N on a keyboard switches it any time"],
+  [/\b[Cc]lick(?:ing|s)?\b/g, "point with the right stick and press A on"],
+];
+export const padWords = (t: string): string => PAD_WORDS.reduce((s, [re, w]) => s.replace(re, w), t);
+
 /** The key or pad button to name in a prompt for an action. */
 export const keyFor = (a: keyof typeof NAMES | string): string => (touchState.taps && !padState.used && TAPS[a] ? TAPS[a] : (NAMES[a] ?? [a, a])[padState.used ? 1 : 0]);
 
@@ -46,12 +66,12 @@ export class Input {
   /** Wire to the window. Returns a function that removes the listeners. */
   attach(target: Window): () => void {
     const down = (e: KeyboardEvent) => {
-      const a = this.keys[e.code];
+      const a = this.keys[e.code] ?? this.keys[e.key];
       if (!a) return;
       e.preventDefault();
       if (!e.repeat) this.press(a);
     };
-    const up = (e: KeyboardEvent) => { const a = this.keys[e.code]; if (a) this.release(a); };
+    const up = (e: KeyboardEvent) => { const a = this.keys[e.code] ?? this.keys[e.key]; if (a) this.release(a); };
     const blur = () => this.held.clear();
     target.addEventListener("keydown", down);
     target.addEventListener("keyup", up);
