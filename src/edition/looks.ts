@@ -40,6 +40,6 @@ export function applyEditionLooks(): void {
   CAST.skarra = { skin: "#ecd2c0", skinS: "#c8ac98", hair: "#d8dce4", hairL: "#f4f6fa", coat: "#545862", coatS: "#3c4048", pants: "#2c2e36", boot: "#16161c", eye: "#8a5ac8", style: "braid", scarf: "#7a3ab0", weapon: "staff", long: true };
   BODIES.skarra = "tall";
   LOOK_TOP.scout = LOOK_TOP.warden; LOOK_TOP.skarra = Math.round((LOOK_TOP.warden ?? 51) * 1.08); LOOK_TOP.rhea = Math.round((LOOK_TOP.warden ?? 51) * 0.9); LOOK_TOP.godlee = LOOK_TOP.rhea;
-  BEAST.ash = { body: "#f0dcb0", dark: "#d08a48", light: "#fbf4e6", horn: "#a8642e" }; // Charlee (from his photo): cream coat, ginger-tan floppy ears and back, white muzzle and paws
+  BEAST.ash = { body: "#e8bf6c", dark: "#c98f3e", light: "#fbf1dc", horn: "#b07a34" }; // Charlee (from his photo, golden in real life): golden coat, deeper gold floppy ears and back, white muzzle and paws
 }
 

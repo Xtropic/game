@@ -301,7 +301,7 @@ export function drawCat(g: CanvasRenderingContext2D, x: number, y: number, o: Po
 /** God Lee's Charlee: a scruffy golden puffhound, round body, short legs, huge floppy ears and a wagging tail. */
 export function drawCharlee(g: CanvasRenderingContext2D, x: number, y: number, o: Pose): void {
   const t = o.t, gait = o.run || 0, bob = o.run ? -Math.abs(Math.sin(gait)) * 1.2 : Math.sin(t * 2.2) * 0.25;
-  const coat = "#f0dcb0", coatS = "#d08a48", cream = "#fbf4e6", ear = "#a8642e";
+  const coat = "#e8bf6c", coatS = "#c98f3e", cream = "#fbf1dc", ear = "#b07a34";
   g.save(); g.translate(U(x), U(y)); g.scale(K * 1.25 * (o.flip ? -1 : 1), K * 1.25);
   ell(g, 0, 0, 9, 1.5, "rgba(5,5,15,.45)");
   g.translate(0, bob); if (o.lunge) g.rotate(0.12);
