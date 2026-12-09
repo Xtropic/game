@@ -341,11 +341,18 @@ export function drawLook(g: CanvasRenderingContext2D, look: string, x: number, y
 
 // A hit flash: draw the figure offscreen, wash it white with source-atop, then blit. (Canvas filters were far too slow.)
 const [flashCv, flashG] = makeCanvas(8, 8);
-export function withFlash(g: CanvasRenderingContext2D, x: number, y: number, flash: number, draw: (gg: CanvasRenderingContext2D, xx: number, yy: number) => void): void {
-  if (!(flash > 0.02)) return draw(g, x, y);
+export function withFlash(g: CanvasRenderingContext2D, x: number, y: number, flash: number, draw: (gg: CanvasRenderingContext2D, xx: number, yy: number) => void, glow?: [string, number]): void {
+  const hit = flash > 0.02;
+  if (!hit && !(glow && glow[1] > 0.01)) return draw(g, x, y);
   const w = Math.ceil(U(84)), h = Math.ceil(U(76));
   if (flashCv.width !== w || flashCv.height !== h) { flashCv.width = w; flashCv.height = h; } else flashG.clearRect(0, 0, w, h);
   draw(flashG, 42, 70);
+  if (!hit) { // a glow: the figure as it is, then its silhouette in light added over it
+    g.drawImage(flashCv, U(x - 42), U(y - 70));
+    flashG.save(); flashG.globalCompositeOperation = "source-atop"; flashG.fillStyle = glow![0]; flashG.fillRect(0, 0, w, h); flashG.restore();
+    g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = glow![1]; g.drawImage(flashCv, U(x - 42), U(y - 70)); g.restore();
+    return;
+  }
   flashG.save(); flashG.globalCompositeOperation = "source-atop"; flashG.fillStyle = `rgba(255,252,240,${Math.min(0.9, flash * 1.1)})`; flashG.fillRect(0, 0, w, h); flashG.restore();
   g.drawImage(flashCv, U(x - 42), U(y - 70));
 }

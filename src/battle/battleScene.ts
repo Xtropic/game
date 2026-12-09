@@ -14,7 +14,7 @@ import { Container, Graphics, Sprite, Text, Texture, type FederatedPointerEvent 
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import {
-  ART_COST, FOCUS_FULL, transformed, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
+  ART_COST, FOCUS_FULL, FORMS, formOf, transformed, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
   type BattleDef, type BattleEvent, type BattleState, type Grade, type Rng, type SkillBook, type Unit,
   autoChoice, canRelease, fleeChance, release, tryFlee } from "./rules";
 import { paintedHeight, paintedLook } from "./painted";
@@ -498,7 +498,7 @@ export class BattleScene implements Scene {
         const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 6 });
       } else if (e.t === "transform") {
         const r = unit(this.s, e.id), [x, y] = this.pos(r); this.shake = 6; sfx.heal();
-        this.addFx({ kind: "grade", x: CW / 2, y: 36, text: "GOD LEE!", col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 36, text: `${FORMS[formOf(this.s, e.id)]?.name || "GOD LEE"}!`, col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
       } else if (e.t === "dizzy") {
         const r = unit(this.s, e.id); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 6, text: "Dizzy", col: "#c8c8e8", dur: 1.2, size: 6 });
       } else if (e.t === "bondReady") {
@@ -680,10 +680,12 @@ export class BattleScene implements Scene {
       const flip = paint ? (u.side === "foe" ? !v.flee : v.flee) : lk === "ash" ? v.flee : lk === "loftbuck" ? (u.side === "foe" ? !v.flee : v.flee) : lk === "reedcat" ? v.flee : u.side === "foe" ? !v.flee : v.flee;
       const pose = { t: T + x * 0.1, run: v.pose === "run" ? v.run : 0, lunge: v.pose === "lunge", brace: v.pose === "brace" || v.pose === "guard" || (this.qte?.mode === "brace" && this.qte.target === u.id), bow: v.pose === "aim" && u.look === "archer" ? 1 : undefined, cast: v.pose === "cast" || v.pose === "aim" && u.look !== "archer" || v.pose === "cheer", shout: v.pose === "cheer", flash: v.flash, flip, fall: v.fall };
       g.save(); g.globalAlpha = v.fade;
-      if (s.spark && s.spark.hero === u.id && (transformed(s, u.id) || (s.spark.stage === 1 && s.spark.meter >= 100))) godAura(g, x, y, T, transformed(s, u.id) ? 1 : 0.35 + 0.25 * Math.sin(T * 20), k);
-      const st = u.states ?? {}, lift = st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0, wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
+      const form = formOf(s, u.id), building = !form && s.spark?.hero === u.id && s.spark.stage === 1 && s.spark.meter >= 100;
+      const st = u.states ?? {}, lift = (st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0) + (form === 3 ? 4 + Math.sin(T * 2.5) : form === 4 ? 10 + Math.sin(T * 1.6) * 2 : 0), wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
+      if (form || building) formAura(g, x, y, lift, T, building ? 1 : form, building ? 0.35 + 0.25 * Math.sin(T * 20) : 1, k, false);
       if (lift) { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x * k, y * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); }
-      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, transformed(s, u.id) ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]));
+      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form >= 2 ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
+      if (form) formAura(g, x, y, lift, T, form, 1, k, true);
       if (u.states) for (const k2 of Object.keys(u.states)) stateFX(g, k2, x, y - lift, T);
       g.restore();
     }
@@ -864,13 +866,82 @@ export class BattleScene implements Scene {
   }
 }
 
-/** God Lee's light: a gold glow round him and sparks rising off. a is 0..1. */
-function godAura(g: CanvasRenderingContext2D, x: number, y: number, t: number, a: number, k: number): void {
+/** How each form washes the painting: Burst flickers white, Spark is lit gold, Blaze burns warmer, God Lee shines. */
+function FORM_TINT(form: number, t: number): [string, number] | undefined {
+  if (form === 1) return ["#fff4c0", 0.05 + 0.3 * Math.abs(Math.sin(t * 23) * Math.sin(t * 7))];
+  if (form === 2) return ["#ffc840", 0.14];
+  if (form === 3) return ["#ff9a30", 0.22];
+  if (form === 4) return ["#fff0b8", 0.48 + 0.06 * Math.sin(t * 3)];
+  return undefined;
+}
+
+const SPECTRUM = ["#ff4a4a", "#ff9a2a", "#ffe23a", "#5ae05a", "#3ab4ff", "#5a5aff", "#b45aff"];
+/**
+ * God Lee's forms, each a clear step up (see FORMS in rules.ts). front = the half drawn over the figure.
+ *  1 Burst: raw light he can't hold: it flickers and crackles off him in jagged arcs.
+ *  2 Spark: light focused, like a lens: a steady gold glow and three lens-bright motes circling his hands.
+ *  3 Blaze: light split like a prism: a rising flame of light with a rainbow edge, prism shards, he lifts off the ground.
+ *  4 God Lee: all the light there is: he floats in a pillar of light, a sun-disc halo with turning rays behind his head,
+ *    a ring of every colour round him, a tiny world in orbit, and stars glinting in his glow.
+ */
+function formAura(g: CanvasRenderingContext2D, x: number, y: number, lift: number, t: number, form: number, a: number, k: number, front: boolean): void {
   g.save(); g.globalCompositeOperation = "lighter";
-  const r = 34 + Math.sin(t * 6) * 3, gr = g.createRadialGradient(x * k, (y - 22) * k, 2 * k, x * k, (y - 22) * k, r * k);
-  gr.addColorStop(0, `rgba(255,236,140,${0.55 * a})`); gr.addColorStop(0.5, `rgba(255,200,60,${0.25 * a})`); gr.addColorStop(1, "rgba(255,180,40,0)");
-  g.fillStyle = gr; g.fillRect((x - r) * k, (y - 22 - r) * k, r * 2 * k, r * 2 * k);
-  for (let i = 0; i < 10; i++) { const ph = (t * 0.9 + i * 0.37) % 1, sx = x + Math.sin(i * 7.3 + t * 2) * 12, sy = y - ph * 54; g.fillStyle = `rgba(255,240,170,${(1 - ph) * a})`; g.fillRect(sx * k, sy * k, 1.2 * k, 2.4 * k); }
+  const cy = y - lift - 24, P = (v: number) => v * k;
+  const glow = (r: number, c0: string, c1: string, al: number, yy = cy) => { const gr = g.createRadialGradient(P(x), P(yy), P(2), P(x), P(yy), P(r)); gr.addColorStop(0, c0.replace("A", String(al))); gr.addColorStop(0.5, c1.replace("A", String(al * 0.45))); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(P(x - r), P(yy - r), P(r * 2), P(r * 2)); };
+  const orbit = (i: number, n: number, speed: number, rx: number, ry: number, yy: number): [number, number, boolean] => { const ang = t * speed + (i / n) * Math.PI * 2; return [x + Math.cos(ang) * rx, yy + Math.sin(ang) * ry, Math.sin(ang) > 0]; };
+  if (form === 1) {
+    if (!front) { const fl = a * (0.55 + 0.45 * Math.abs(Math.sin(t * 31))); glow(30 + Math.sin(t * 17) * 5, "rgba(255,250,220,A)", "rgba(255,220,120,A)", 0.5 * fl); }
+    else { // jagged arcs crackle off him, new ones every few frames
+      const seed = Math.floor(t * 12); g.strokeStyle = `rgba(255,252,230,${0.85 * a})`; g.lineWidth = P(0.6); g.shadowColor = "#fff0a0"; g.shadowBlur = P(3);
+      for (let i = 0; i < 3; i++) { const r0 = (n: number) => Math.abs(Math.sin(seed * 12.9898 + i * 78.233 + n * 37.719) * 43758.5453) % 1; if (r0(0) < 0.35) continue;
+        let px = x + (r0(1) - 0.5) * 10, py = cy + (r0(2) - 0.5) * 30; const dx = (r0(3) - 0.5) * 2, dy = (r0(4) - 0.5) * 2; g.beginPath(); g.moveTo(P(px), P(py));
+        for (let j = 0; j < 5; j++) { px += dx * 5 + (r0(5 + j) - 0.5) * 6; py += dy * 5 + (r0(9 + j) - 0.5) * 6; g.lineTo(P(px), P(py)); } g.stroke(); }
+      for (let i = 0; i < 6; i++) { const ph = (t * 1.6 + i * 0.29) % 1, sx = x + Math.sin(i * 5.1 + t * 9) * 14 * ph, sy = cy + 10 - ph * 40; g.fillStyle = `rgba(255,246,200,${(1 - ph) * a})`; g.fillRect(P(sx), P(sy), P(1.2), P(1.2)); }
+    }
+  } else if (form === 2) {
+    if (!front) { glow(34 + Math.sin(t * 6) * 3, "rgba(255,236,140,A)", "rgba(255,200,60,A)", 0.55); for (let i = 0; i < 10; i++) { const ph = (t * 0.9 + i * 0.37) % 1, sx = x + Math.sin(i * 7.3 + t * 2) * 12, sy = y - lift - ph * 54; g.fillStyle = `rgba(255,240,170,${1 - ph})`; g.fillRect(P(sx), P(sy), P(1.2), P(2.4)); } }
+    for (let i = 0; i < 3; i++) { const [ox, oy, near] = orbit(i, 3, 2.4, 13, 4, cy + 2); if (near !== front) continue; glow(4, "rgba(255,255,240,A)", "rgba(255,220,120,A)", 0.9, oy); g.fillStyle = "#fffbe8"; g.beginPath(); g.ellipse(P(ox), P(oy), P(1.6), P(1), 0, 0, 7); g.fill(); }
+  } else if (form === 3) {
+    if (!front) {
+      glow(40, "rgba(255,210,110,A)", "rgba(255,150,40,A)", 0.55);
+      // a flame of light: each colour of the spectrum a little wider, so the edge shows a rainbow (light split by a prism)
+      for (let c = SPECTRUM.length - 1; c >= -1; c--) {
+        const w = 13 + c * 0.9, base = y - lift + 2, top = y - lift - 62 - c * 1.2, col = c < 0 ? "255,246,216" : SPECTRUM[c].slice(1).match(/../g)!.map((h) => parseInt(h, 16)).join(",");
+        const fg = g.createLinearGradient(0, P(top), 0, P(base)); fg.addColorStop(0, `rgba(${col},0)`); fg.addColorStop(0.3, `rgba(${col},${c < 0 ? 0.2 : 0.11})`); fg.addColorStop(0.75, `rgba(${col},${c < 0 ? 0.12 : 0.06})`); fg.addColorStop(1, `rgba(${col},0.02)`);
+        g.fillStyle = fg; g.beginPath(); g.moveTo(P(x - w), P(base));
+        // three licking tongues of light: the side ones shorter, all of them flickering
+        const tips: [number, number][] = [[-0.55, 0.62], [0, 1], [0.55, 0.7]];
+        let px = x - w;
+        for (const [o, hgt] of tips) { const tx = x + o * w + Math.sin(t * 7 + o * 5) * 2.5, ty = base - (base - top) * hgt * (0.9 + 0.1 * Math.sin(t * 11 + o * 3)); g.quadraticCurveTo(P((px + tx) / 2 - 2), P(base - (base - ty) * 0.55), P(tx), P(ty)); px = tx; g.quadraticCurveTo(P(tx + 3), P(base - (base - ty) * 0.5), P(tx + w * 0.28), P(base - (base - ty) * 0.35)); px = tx + w * 0.28; }
+        g.quadraticCurveTo(P(x + w + 2), P(base - 20), P(x + w), P(base)); g.closePath(); g.fill();
+      }
+      g.globalAlpha = 1;
+      for (let i = 0; i < 14; i++) { const ph = (t * 1.2 + i * 0.23) % 1, sx = x + Math.sin(i * 7.3 + t * 3) * 16, sy = y - lift - ph * 66; g.fillStyle = SPECTRUM[i % 7]; g.globalAlpha = 1 - ph; g.fillRect(P(sx), P(sy), P(1.3), P(1.3)); }
+      g.globalAlpha = 1;
+    }
+    for (let i = 0; i < 5; i++) { const [ox, oy, near] = orbit(i, 5, 1.6, 17, 6, cy); if (near !== front) continue; const sp = t * 3 + i; g.fillStyle = SPECTRUM[(i * 2) % 7]; g.globalAlpha = 0.9; g.beginPath(); g.moveTo(P(ox + Math.cos(sp) * 2.4), P(oy + Math.sin(sp) * 2.4)); g.lineTo(P(ox + Math.cos(sp + 2.1) * 2.4), P(oy + Math.sin(sp + 2.1) * 2.4)); g.lineTo(P(ox + Math.cos(sp + 4.2) * 2.4), P(oy + Math.sin(sp + 4.2) * 2.4)); g.closePath(); g.fill(); }
+    g.globalAlpha = 1;
+  } else if (form >= 4) {
+    const hy = y - lift - 54; // behind and just above his head
+    if (!front) {
+      // a pillar of light from the ground, and the ground lit beneath him
+      const pg = g.createLinearGradient(0, P(y - 90), 0, P(y)); pg.addColorStop(0, "rgba(255,250,220,0)"); pg.addColorStop(0.6, "rgba(255,246,200,0.14)"); pg.addColorStop(1, "rgba(255,240,180,0.28)");
+      g.fillStyle = pg; g.fillRect(P(x - 11), P(y - 90), P(22), P(90));
+      g.fillStyle = "rgba(255,240,170,0.35)"; g.beginPath(); g.ellipse(P(x), P(y), P(20), P(4.5), 0, 0, 7); g.fill();
+      glow(52, "rgba(255,255,240,A)", "rgba(255,220,120,A)", 0.38);
+      // the sun-disc halo: a bright ring and slowly turning rays
+      glow(13, "rgba(255,250,220,A)", "rgba(255,220,120,A)", 0.5, hy);
+      g.strokeStyle = "rgba(255,248,210,0.9)"; g.lineWidth = P(0.9); g.shadowColor = "#fff4b0"; g.shadowBlur = P(4); g.beginPath(); g.arc(P(x), P(hy), P(10), 0, 7); g.stroke(); g.shadowBlur = 0;
+      for (let i = 0; i < 16; i++) { const ang = t * 0.4 + (i / 16) * Math.PI * 2, r1 = 11.5, r2 = i % 2 ? 16 : 19; g.strokeStyle = `rgba(255,240,180,${i % 2 ? 0.45 : 0.75})`; g.beginPath(); g.moveTo(P(x + Math.cos(ang) * r1), P(hy + Math.sin(ang) * r1)); g.lineTo(P(x + Math.cos(ang) * r2), P(hy + Math.sin(ang) * r2)); g.stroke(); }
+      // stars glinting in his glow, like a sky map
+      for (let i = 0; i < 9; i++) { const sx = x + Math.sin(i * 12.7) * 22, sy = cy + Math.cos(i * 5.3) * 22, tw = 0.5 + 0.5 * Math.sin(t * 3 + i * 2); g.fillStyle = `rgba(255,255,255,${tw})`; g.fillRect(P(sx - 0.4), P(sy - 1.4), P(0.8), P(2.8)); g.fillRect(P(sx - 1.4), P(sy - 0.4), P(2.8), P(0.8)); }
+    }
+    // a ring of every colour round him, tilted, half behind and half in front
+    for (let c = 0; c < SPECTRUM.length; c++) { g.strokeStyle = SPECTRUM[c]; g.globalAlpha = 0.55; g.lineWidth = P(0.55); const rx = 22 + c * 0.7, ry = 5.5 + c * 0.18; g.beginPath(); g.ellipse(P(x), P(cy + 6), P(rx), P(ry), -0.12, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); g.stroke(); }
+    g.globalAlpha = 1;
+    // a tiny world in orbit: blue sea, green land
+    { const [ox, oy, near] = orbit(0, 1, 0.9, 25, 6, cy + 6); if (near === front) { g.globalCompositeOperation = "source-over"; g.fillStyle = "#3a8ae0"; g.beginPath(); g.arc(P(ox), P(oy), P(2.6), 0, 7); g.fill(); g.fillStyle = "#5ac85a"; g.beginPath(); g.ellipse(P(ox - 0.6 + Math.sin(t) * 0.8), P(oy - 0.5), P(1.1), P(0.8), 0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(P(ox + 1 + Math.sin(t) * 0.8), P(oy + 1), P(0.7), P(0.5), 0, 0, 7); g.fill(); g.globalCompositeOperation = "lighter"; glow(4, "rgba(160,210,255,A)", "rgba(80,150,255,A)", 0.5, oy); } }
+  }
   g.restore();
 }
 

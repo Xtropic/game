@@ -128,6 +128,19 @@ export interface Spark { stage: number; meter: number; burst: number; dizzy: boo
 export const SPARK_TURNS = [0, 2, 3, 4, 0];
 const god = (k: string) => k.startsWith("god.");
 export const transformed = (s: BattleState, id: string): boolean => !!s.spark && s.spark.hero === id && (s.spark.burst > 0 || s.spark.stage >= 4);
+/**
+ * Each stage is its own form, a clear step up from the last. pow multiplies the hero's hits, guard takes that share off
+ * blows he takes, heal is what God Lee's light gives every friend back each round, sight means every foe's plan is read.
+ */
+export const FORMS = [
+  { name: "", pow: 1, guard: 0, heal: 0, sight: false },
+  { name: "BURST", pow: 1, guard: 0, heal: 0, sight: false }, // raw light, uncontrolled
+  { name: "SPARK", pow: 1.1, guard: 0.1, heal: 0, sight: false }, // light focused, like a lens
+  { name: "BLAZE", pow: 1.25, guard: 0.2, heal: 0, sight: false }, // light split into every colour, like a prism
+  { name: "GOD LEE", pow: 1.5, guard: 0.35, heal: 0.06, sight: true }, // all the light there is: a small sun
+];
+/** The form the hero is in right now (0 = himself). */
+export const formOf = (s: BattleState, id: string): number => (s.spark && transformed(s, id) ? Math.min(4, s.spark.stage) : 0);
 function addSpark(s: BattleState, n: number, ev: BattleEvent[]): void {
   const sp = s.spark; if (!sp || sp.stage < 1 || n <= 0 || sp.burst > 0) return;
   const was = sp.meter; sp.meter = Math.min(100, sp.meter + n);
@@ -255,7 +268,7 @@ const quickestFirst = (us: Unit[]): Unit[] => us.map((u, i) => ({ u, i })).sort(
 /** Units that take their own turns, quickest first: bonded kith act off their partner's turns instead. */
 export const fighters = (s: BattleState, side: Side): Unit[] => quickestFirst(sideOf(s, side).filter((u) => alive(u) && !u.bonded));
 /** How much of a foe's next move the party can see (party.read). */
-export const intentRead = (s: BattleState, f: Unit): 0 | 1 | 2 => party.read(Math.max(0, ...fighters(s, "ally").map((u) => statsOf(u).wits)), statsOf(f));
+export const intentRead = (s: BattleState, f: Unit): 0 | 1 | 2 => s.spark && FORMS[formOf(s, s.spark.hero)].sight ? 2 : party.read(Math.max(0, ...fighters(s, "ally").map((u) => statsOf(u).wits)), statsOf(f));
 /** How far ahead a foe must be on initiative to strike before the whole party. */
 export const FIRST_STRIKE_MARGIN = 3;
 
@@ -408,8 +421,9 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   if (k && !k.covered && by.side === "foe") { k.covered = true; t = k; redirected = "cover"; s.log.push(`${k.name} shoulders in front of ${target.name} and takes the blow.`); }
   else if (t.guardedBy) { const gd = unit(s, t.guardedBy); if (alive(gd)) { t = gd; redirected = "guard"; s.log.push(`${gd.name} takes the blow for ${target.name}.`); } }
   if (!t.stunned && rng() < party.dodge(statsOf(t), statsOf(by))) { ev.push({ t: "dodge", by: by.id, target: t.id }); s.log.push(`${t.name} slips ${by.name}'s blow.`); return t; }
-  t.hp = Math.max(0, t.hp - amt);
   const sp = s.spark;
+  if (sp) { const fb = formOf(s, by.id), ft = formOf(s, t.id); if (fb) amt = Math.round(amt * FORMS[fb].pow); if (ft) amt = Math.max(1, Math.round(amt * (1 - FORMS[ft].guard))); }
+  t.hp = Math.max(0, t.hp - amt);
   if (sp && s.def.mustBurst && t.side === "foe" && sp.burst === 0 && sp.stage < 4 && t.hp < t.maxHp / 3) {
     t.hp = Math.ceil(t.maxHp / 3);
     if (sp.meter < 100) { s.log.push(`${t.name} shrugs it off, and grabs for Charlee.`); addSpark(s, 100, ev); }
@@ -436,7 +450,7 @@ export function act(s: BattleState, book: SkillBook, actorId: string, k: string,
   const sp = s.spark;
   if (sp && sp.hero === u.id && god(k) && sp.stage < 4 && sp.burst === 0) { // the change: light pours out of him
     sp.burst = SPARK_TURNS[sp.stage]; sp.meter = 0; ev.push({ t: "transform", id: u.id });
-    s.log.push(sp.stage === 1 ? "Light pours out of Lee. His hair turns gold. He can't stop it." : "Lee lets the Light in. God Lee!");
+    s.log.push(sp.stage === 1 ? "Light pours out of Lee. His hair turns gold. He can't stop it." : sp.stage === 2 ? "Lee focuses the Light. Spark!" : "Lee splits the Light into every colour. Blaze!");
   }
   if (sp && sp.hero === u.id && god(k) && k === "god.wave" && sp.stage >= 4) sp.meter = 0;
   perform(s, book, u, k, t, grades, rng, ev);
@@ -592,6 +606,8 @@ export function endRound(s: BattleState, book: SkillBook, rng: Rng): void {
     if (u.brittle) u.brittle--;
     if (u.states) for (const k of Object.keys(u.states) as SciState[]) if (--u.states[k]! <= 0) delete u.states[k];
   }
+  const fh = s.spark ? formOf(s, s.spark.hero) : 0;
+  if (fh && FORMS[fh].heal) { for (const u of sideOf(s, "ally")) if (alive(u)) u.hp = Math.min(u.maxHp, u.hp + Math.ceil(u.maxHp * FORMS[fh].heal)); s.log.push("God Lee's light warms everyone on his side."); }
   s.round++; s.turn = 0; s.phase = "ally"; s.log.push(`Round ${s.round}.`);
   planIntents(s, book, rng);
   startRound(s);
