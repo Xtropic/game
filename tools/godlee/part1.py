@@ -59,7 +59,7 @@ S["opening"] = [
     say(CHARLEE, "Wuff."),
     say(LEE, "It throws a lantern higher than the church spire. Probably. Unless it blows up. It won't blow up."),
     n("Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly walks behind the crate."),
-    say(LEE, "Fine. You'll see. Tonight's Lantern Night, and this year somebody from Puddlebrook wins who isn't twice my size."),
+    say(LEE, "Fine. You'll see. Tonight's Lantern Night, and this year somebody wins with their brains instead of their biceps."),
     say("mum", "Le-ee! Breakfast! And bring that dog, he's eaten the washing line again!"),
     toast("Walk with the arrow keys, WASD or the left stick. Press Enter or A to talk. Your goal is at the top left."),
 ]
@@ -239,7 +239,7 @@ S["star"] = [
     say("loughlan", "If you're dead, can I have your shed?"),
     n("Jude and Loughlan come skidding down the quarry slope, out of breath and covered in gorse."),
     say(LEE, "You followed me?"),
-    say("jude", "Obviously. You can't carry that thing home on your own. You've got arms like string."),
+    say("jude", "Obviously. You can't carry that thing home on your own. You'd stop every ten steps to work out a better way of carrying it."),
     say("loughlan", "And... we're sorry. About the fuse. It was meant to be funny."),
     iff({"flag": "glAngry"}, [
         say(LEE, "It wasn't funny."),
