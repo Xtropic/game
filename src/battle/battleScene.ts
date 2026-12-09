@@ -775,6 +775,11 @@ export class BattleScene implements Scene {
     this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} or tap to go on` : `Press ${keyFor("confirm")} or tap to try again`) : ks.length ? this.entry(ks[this.cursor]).note + (this.mode === "target" && !this.touchHud ? "   ·   Esc to go back" : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
+    if (!this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it
+      const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), right = x + 20 + Math.ceil(ks.length / per) * 180, col3 = Math.max(170, Math.min(280, this.hudRect.w * 0.3)), end = x + this.hudRect.w - col3 - 36;
+      const lx = Math.max(x + Math.max(220, Math.min(340, this.hudRect.w * 0.34)) + 24, right + 8);
+      this.logText.x = lx; this.logText.style.wordWrapWidth = Math.max(0, end - lx); this.logText.visible = end - lx >= 140;
+    }
     // party
     const p = this.party; p.clear();
     const rows = s.units.filter((a) => a.side === "ally");
