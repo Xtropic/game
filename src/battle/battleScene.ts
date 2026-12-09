@@ -879,8 +879,8 @@ const SPECTRUM = ["#ff4a4a", "#ff9a2a", "#ffe23a", "#5ae05a", "#3ab4ff", "#5a5af
 /**
  * God Lee's forms, each a clear step up (see FORMS in rules.ts). front = the half drawn over the figure.
  *  1 Burst: raw light he can't hold: it flickers and crackles off him in jagged arcs.
- *  2 Spark: light focused, like a lens: a steady gold glow and three lens-bright motes circling his hands.
- *  3 Blaze: light split like a prism: a rising flame of light with a rainbow edge, prism shards, he lifts off the ground.
+ *  2 Spark: light gathered like a mirror (reflection): a steady gold glow and three bright glints circling his hands.
+ *  3 Blaze: light focused like a lens (refraction): a rising flame of light with a rainbow edge, prism shards, he lifts off the ground.
  *  4 God Lee: all the light there is: he floats in a pillar of light, a sun-disc halo with turning rays behind his head,
  *    a ring of every colour round him, a tiny world in orbit, and stars glinting in his glow.
  */

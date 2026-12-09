@@ -135,9 +135,9 @@ export const transformed = (s: BattleState, id: string): boolean => !!s.spark &&
 export const FORMS = [
   { name: "", pow: 1, guard: 0, heal: 0, sight: false },
   { name: "BURST", pow: 1, guard: 0, heal: 0, sight: false }, // raw light, uncontrolled
-  { name: "SPARK", pow: 1.1, guard: 0.1, heal: 0, sight: false }, // light focused, like a lens
-  { name: "BLAZE", pow: 1.25, guard: 0.2, heal: 0, sight: false }, // light split into every colour, like a prism
-  { name: "GOD LEE", pow: 1.5, guard: 0.35, heal: 0.06, sight: true }, // all the light there is: a small sun
+  { name: "SPARK", pow: 1.1, guard: 0.1, heal: 0, sight: false }, // light gathered and bounced, like a mirror (reflection)
+  { name: "BLAZE", pow: 1.25, guard: 0.2, heal: 0, sight: false }, // light focused to a point, like a lens (refraction)
+  { name: "GOD LEE", pow: 1.5, guard: 0.35, heal: 0.06, sight: true }, // every colour of white light at once (the spectrum): a small sun
 ];
 /** The form the hero is in right now (0 = himself). */
 export const formOf = (s: BattleState, id: string): number => (s.spark && transformed(s, id) ? Math.min(4, s.spark.stage) : 0);
