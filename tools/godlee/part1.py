@@ -72,6 +72,7 @@ S["shedDoor"] = [
 # ---------------- Puddlebrook in the morning ----------------
 S["mum"] = [
     iff({"stage": "g1"}, [
+        n("Mum is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."),
         say("mum", "There he is. The inventor. Did you sleep in that shed again?"),
         say(LEE, "A bit. It's finished, Mum. The Launcher."),
         say("mum", "Is it the one that set fire to your father's eyebrows?"),
@@ -79,6 +80,7 @@ S["mum"] = [
         say("mum", "Then go on, take it to the Mayor before the square fills up. And Lee? Whatever happens tonight, I'm proud of you."),
         say(LEE, "Mum. Nothing's happened yet."),
         say("mum", "I'm getting it in early."),
+        n("Loughlan grabs Lee's finger and won't let go. It takes a whole minute to get it back."),
         n("Charlee steals a slice of toast from the windowsill on the way past."),
         stage("g2"),
     ], [
@@ -87,25 +89,25 @@ S["mum"] = [
 ]
 
 S["dad"] = [
-    say("dad", "Lantern Night! Your brothers have been up since dawn. Which worries me."),
-    say(LEE, "Where are they?"),
-    say("dad", "No idea. That also worries me."),
+    say("dad", "Lantern Night! Jude's been up since five. He says he's 'helping'. Which worries me."),
+    say(LEE, "Helping with what?"),
+    say("dad", "He won't say. That also worries me."),
+    say("dad", "And Loughlan's been up since three, but he's three weeks old, so that's just his job."),
 ]
 
 S["jude"] = [
     iff({"stage": "g2"}, [
-        say("jude", "Is that it? The famous Launcher? It's smaller than you said."),
-        say("loughlan", "Everything's smaller than Lee says."),
-        say(LEE, "Don't touch it."),
-        say("jude", "We weren't going to touch it."),
-        say("loughlan", "We were going to look at it very closely with our hands."),
-        n("Charlee growls, very softly, at Loughlan's pocket. Loughlan puts his hand over it."),
-        say("jude", "Good luck tonight, little brother-genius. You'll need it."),
+        say("jude", "Lee! LEE! Is that your rocket? Is it going to the moon?"),
+        say(LEE, "It's a launcher, Jude. It throws lanterns. Don't touch it."),
+        say("jude", "I'm not touching it. I'm just holding it."),
+        say(LEE, "Holding is touching."),
+        say("jude", "...I'm just holding it a tiny bit."),
+        n("Charlee sniffs at Jude's pocket. Something in there smells of sparklers. Jude puts both hands over it."),
+        say("jude", "It's a secret. A HELPING secret."),
     ], [
         iff({"stage": "g3"}, [
-            say("loughlan", "We're not up to anything."),
-            say("jude", "He means we're definitely not up to anything."),
-        ], [say("jude", "What? We're just standing here.")]),
+            say("jude", "I didn't do anything. I did a help."),
+        ], [say("jude", "Wheeeee!")]),
     ]),
 ]
 
@@ -169,20 +171,20 @@ S["contest"] = [
     say(LEE, "That's not my fuse."),
     n("The Launcher leaps off the stage sideways, bounces off the well, ricochets off a stall full of buns and rockets away east over the rooftops, trailing sparks and one very surprised paper lantern."),
     mood("tension"),
-    n("Somewhere at the back of the crowd, two people are laughing much louder than everyone else."),
-    say("jude", "It went really far though."),
-    say("loughlan", "You can't say it didn't go far."),
-    say(LEE, "You swapped my fuse! That was Loughlan's sparkler fuse!"),
-    say("loughlan", "It was a joke! It was supposed to go 'fzzz' and make green smoke! It wasn't supposed to... leave."),
+    n("At the back of the crowd, on Dad's shoulders, a small voice shouts louder than everyone else."),
+    say("jude", "IT'S GOING TO THE MOON! I MADE IT GREEN! I HELPED!"),
+    say(LEE, "You swapped my fuse? For one of the sparklers?"),
+    say("dad", "He found them in the lantern box. He wanted it to be pretty for you."),
+    say("jude", "Pretty and green. For you, Lee."),
     choose("Lee is furious.",
            opt("\"You've ruined everything!\"", [
                say(LEE, "A whole year I built that! You've ruined everything!"),
-               n("Jude opens his mouth for a joke, then closes it again. Loughlan stares at his shoes."),
+               n("Jude's bottom lip wobbles. He hides his face in Dad's hair."),
                {"set": {"glAngry": True}},
            ]),
            opt("\"Just help me find it.\"", [
-               say(LEE, "I don't care whose joke it was. Just help me find it."),
-               say("jude", "...Yeah. Okay. Sorry, Lee."),
+               say(LEE, "It was very green, Jude. Now I need to go and find it."),
+               say("jude", "SO green. Sorry, Lee."),
                {"set": {"glCalm": True}},
            ])),
     n("Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square toward the east road."),
@@ -235,21 +237,20 @@ S["star"] = [
     say(CHARLEE, "...Wuff?"),
     say(LEE, "Must have been a dud. Typical. First star I ever find and it's broken."),
     mood("tender"),
-    say("jude", "LEE! Are you down there? Are you dead?"),
-    say("loughlan", "If you're dead, can I have your shed?"),
-    n("Jude and Loughlan come skidding down the quarry slope, out of breath and covered in gorse."),
-    say(LEE, "You followed me?"),
-    say("jude", "Obviously. You can't carry that thing home on your own. You'd stop every ten steps to work out a better way of carrying it."),
-    say("loughlan", "And... we're sorry. About the fuse. It was meant to be funny."),
+    say("dad", "LEE! Are you down there?"),
+    n("A lantern bobs down the quarry slope. It's Dad, out of breath, with Jude on his shoulders in his pyjamas and wellies."),
+    say(LEE, "You came all this way?"),
+    say("dad", "He wouldn't go to bed until we'd found you. I tried. Your mum tried. Loughlan cried at him."),
+    say("jude", "I'm sorry I made your rocket go away, Lee."),
     iff({"flag": "glAngry"}, [
-        say(LEE, "It wasn't funny."),
-        say("loughlan", "I know. It was a bit funny when it hit the buns though."),
-        n("Lee tries very hard not to smile, and fails."),
+        say(LEE, "I'm sorry I shouted, Jude. It wasn't your fault. Not really."),
+        n("Jude holds out a squashed lantern bun from his pyjama pocket. It's been in there a long time. Lee eats it anyway."),
     ], [
-        say(LEE, "It was a bit funny when it hit the buns."),
-        say("loughlan", "Right? RIGHT?"),
+        say(LEE, "It's okay. It found its own way here. Look, not even a dent."),
+        say("jude", "Because it was GREEN."),
+        n("Lee tries very hard not to laugh, and fails."),
     ]),
-    n("The three of them carry the Launcher home between them in the dark, arguing about who's carrying the most. Charlee carries the grey stone in his mouth, and won't give it back."),
+    n("Dad carries the Launcher, Lee carries the lantern, and Jude is asleep on Dad's shoulders before they're halfway home. Charlee carries the grey stone in his mouth, and won't give it back."),
     fade("Home."),
     sett(light="night"),
     goto("gl-puddlebrook", 11, 6, "up"),
@@ -415,7 +416,6 @@ actors = [
     actor("mum", "gl-puddlebrook", 6, 6, "mum", [run("mum")], {"stage": ["g1", "g2", "g3", "g4"]}),
     actor("dad", "gl-puddlebrook", 8, 9, "dad", [run("dad")], DAY),
     actor("jude", "gl-puddlebrook", 14, 8, "jude", [run("jude")], {"stage": ["g2", "g3"]}),
-    actor("loughlan", "gl-puddlebrook", 15, 8, "loughlan", [run("jude")], {"stage": ["g2", "g3"]}),
     actor("mayor", "gl-puddlebrook", 17, 10, "mayor", [run("mayor")], {"stage": ["g2", "g3"]}),
     actor("baker", "gl-puddlebrook", 20, 7, "baker", [run("baker")], {"stage": ["g1", "g2", "g3", "g9"]}),
     actor("fisher", "gl-puddlebrook", 15, 16, "fisher", [run("fisher")], DAY),
