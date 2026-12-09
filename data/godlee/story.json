@@ -61,7 +61,8 @@
   "baker": "Mrs Crumb",
   "fisher": "Old Salt",
   "mo": "Mo",
-  "kid": "A small girl"
+  "kid": "A small girl",
+  "pottle": "Mr Pottle"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Mum.",
@@ -258,6 +259,27 @@
    "talk": [
     {
      "run": "kid"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3",
+     "g8",
+     "g9"
+    ]
+   }
+  },
+  {
+   "id": "pottle",
+   "map": "gl-puddlebrook",
+   "x": 25,
+   "y": 9,
+   "look": "pottle",
+   "talk": [
+    {
+     "run": "pottle"
     }
    ],
    "when": {
@@ -475,12 +497,47 @@
    "tile": "shelf",
    "do": [
     {
-     "run": "shedLook"
+     "run": "tanks"
     }
    ]
   }
  ],
- "songs": [],
+ "songs": [
+  {
+   "near": "jude",
+   "range": 3,
+   "do": [
+    {
+     "say": "",
+     "text": "Lee does the Bap Banap dance. Jude does it too, much faster and much worse, and falls over laughing."
+    },
+    {
+     "say": "jude",
+     "text": "\"AGAIN!\""
+    }
+   ]
+  },
+  {
+   "near": "pottle",
+   "range": 3,
+   "do": [
+    {
+     "say": "",
+     "text": "Lee does the Bap Banap dance. Mr Pottle watches with great seriousness, then does exactly the same dance, perfectly, without smiling once."
+    }
+   ]
+  },
+  {
+   "near": "mayor",
+   "range": 3,
+   "do": [
+    {
+     "say": "mayor",
+     "text": "\"Is that... is that what young people do now? Splendid. Splendid!\""
+    }
+   ]
+  }
+ ],
  "hazards": [],
  "scripts": {
   "opening": [
@@ -530,6 +587,48 @@
    {
     "say": "",
     "text": "Half-built gadgets: a self-buttering toaster, a sock sorter, a pair of springy boots that only jump left."
+   },
+   {
+    "say": "",
+    "text": "Lee's sketchbook lies open: made-up creatures for a made-up future. A lizard with ears like Charlee's. A fish with legs, captioned: \"If the pond dried up, the fish that could gulp air would win. That's evolution!\""
+   },
+   {
+    "say": "",
+    "text": "On the shelf, Lee's globe, with a gold star stuck on Mongolia. Favourite country. No sea at all, and more horses than people."
+   }
+  ],
+  "tanks": [
+   {
+    "say": "",
+    "text": "Two tanks by the window. In the first, a colony of rubber ducky isopods trundles over a mossy log. Each one has a tiny face like a bath duck."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Morning, ducks. Don't tell anyone, but you're my favourite crustaceans.\""
+   },
+   {
+    "say": "",
+    "text": "In the second tank, Mango the baby turtle is asleep on her rock, wearing a bit of lettuce like a hat."
+   },
+   {
+    "if": {
+     "not": "glMango"
+    },
+    "then": [
+     {
+      "say": "rhea",
+      "text": "\"People think turtles can climb out of their shells. They can't. The shell is part of her skeleton, ribs and all.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee presses his nose to the glass. Mango opens one eye, decides he isn't food, and closes it again."
+     },
+     {
+      "set": {
+       "glMango": true
+      }
+     }
+    ]
    }
   ],
   "shedDoor": [
@@ -686,12 +785,24 @@
        {
         "say": "jude",
         "text": "\"I didn't do anything. I did a help.\""
+       },
+       {
+        "say": "jude",
+        "text": "\"Bap banap! Bap bap banap!\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"Jude, what does that even mean?\""
+       },
+       {
+        "say": "jude",
+        "text": "\"It means bap banap.\""
        }
       ],
       "else": [
        {
         "say": "jude",
-        "text": "\"Wheeeee!\""
+        "text": "\"Wheeeee! Bap banap!\""
        }
       ]
      }
@@ -840,6 +951,84 @@
     "text": "\"They were already broken. I just found out first.\""
    }
   ],
+  "pottle": [
+   {
+    "if": {
+     "stage": [
+      "g1",
+      "g2",
+      "g3"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Mr Pottle never says a word. He is up a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."
+     },
+     {
+      "say": "pottle",
+      "text": "\"Hmm.\""
+     },
+     {
+      "choose": "The ladder wobbles.",
+      "options": [
+       {
+        "label": "Hold the ladder",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee holds the ladder. Mr Pottle unties his ankles, hangs the bunting perfectly, climbs down, and solemnly hands Lee one jelly bean from his top pocket."
+         },
+         {
+          "say": "pottle",
+          "text": "\"Ah!\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"Er. Thanks, Mr Pottle.\""
+         }
+        ]
+       },
+       {
+        "label": "Watch what happens",
+        "do": [
+         {
+          "say": "",
+          "text": "Mr Pottle leans. The ladder leans. Mr Pottle leans the other way. The ladder thinks about it, then walks itself slowly across the square with him on top, like a very tall, very polite giraffe."
+         },
+         {
+          "say": "",
+          "text": "It stops exactly by the flower stall. He climbs down into a barrow of geraniums, stands up, brushes himself off, and bows."
+         },
+         {
+          "say": "pottle",
+          "text": "\"Hmm!\""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Mr Pottle is fighting a deckchair. The deckchair is winning. It has folded him up like a sandwich."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Hold on. It's a scissor hinge. Push that bar down... there.\""
+     },
+     {
+      "say": "",
+      "text": "The chair pops open. Mr Pottle sits in it, sighs happily, and the chair folds him up again."
+     },
+     {
+      "say": "pottle",
+      "text": "\"...Hmm.\""
+     }
+    ]
+   }
+  ],
   "kid": [
    {
     "say": "kid",
@@ -883,8 +1072,20 @@
     "text": "Big Bertram Hobb steps up, rolls his huge shoulders, and hurls his lantern straight up. The crowd gasps. It's very high."
    },
    {
+    "say": "",
+    "text": "Next, Mr Pottle. He doesn't throw his lantern. He ties it to a balloon, lets go of the lantern, and floats gently up on tiptoe holding the balloon instead."
+   },
+   {
+    "say": "",
+    "text": "He hangs there for a moment, a little above the crowd, looking very pleased with himself. Then the balloon pops. He lands neatly on the Mayor's hat."
+   },
+   {
+    "say": "pottle",
+    "text": "\"Hmm.\""
+   },
+   {
     "say": "mayor",
-    "text": "\"Higher than the bakery chimney! Can anyone beat that? Young Lee?\""
+    "text": "\"Higher than the bakery chimney for Bertram! Er, and Mr Pottle has... landed. Can anyone beat that? Young Lee?\""
    },
    {
     "say": "rhea",
@@ -1292,6 +1493,9 @@
    {
     "say": "rhea",
     "text": "\"Morning. You're heavy. Have you been eating stones?\""
+   },
+   {
+    "toast": "Press Q (or X on a controller) any time to do a silly dance. Try it near people."
    },
    {
     "say": "",

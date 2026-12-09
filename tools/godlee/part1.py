@@ -31,7 +31,7 @@ LEE, CHARLEE = "rhea", "ash"
 cast = {
     LEE: "Lee", CHARLEE: "Charlee", "mum": "Mum", "dad": "Dad", "jude": "Jude", "loughlan": "Loughlan",
     "mayor": "Mayor Pennyworth",
-    "scout": "Gloom scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl",
+    "scout": "Gloom scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl", "pottle": "Mr Pottle",
 }
 
 objectives = {
@@ -64,7 +64,21 @@ S["opening"] = [
     toast("Walk with the arrow keys, WASD or the left stick. Press Enter or A to talk. Your goal is at the top left."),
 ]
 
-S["shedLook"] = [n("Half-built gadgets: a self-buttering toaster, a sock sorter, a pair of springy boots that only jump left.")]
+S["shedLook"] = [
+    n("Half-built gadgets: a self-buttering toaster, a sock sorter, a pair of springy boots that only jump left."),
+    n("Lee's sketchbook lies open: made-up creatures for a made-up future. A lizard with ears like Charlee's. A fish with legs, captioned: \"If the pond dried up, the fish that could gulp air would win. That's evolution!\""),
+    n("On the shelf, Lee's globe, with a gold star stuck on Mongolia. Favourite country. No sea at all, and more horses than people."),
+]
+S["tanks"] = [
+    n("Two tanks by the window. In the first, a colony of rubber ducky isopods trundles over a mossy log. Each one has a tiny face like a bath duck."),
+    say(LEE, "Morning, ducks. Don't tell anyone, but you're my favourite crustaceans."),
+    n("In the second tank, Mango the baby turtle is asleep on her rock, wearing a bit of lettuce like a hat."),
+    iff({"not": "glMango"}, [
+        say(LEE, "People think turtles can climb out of their shells. They can't. The shell is part of her skeleton, ribs and all."),
+        n("Charlee presses his nose to the glass. Mango opens one eye, decides he isn't food, and closes it again."),
+        sett(glMango=True),
+    ]),
+]
 S["shedDoor"] = [
     iff({"stage": "g1"}, [goto("gl-puddlebrook", 11, 6)], [goto("gl-puddlebrook", 11, 6)]),
 ]
@@ -107,7 +121,10 @@ S["jude"] = [
     ], [
         iff({"stage": "g3"}, [
             say("jude", "I didn't do anything. I did a help."),
-        ], [say("jude", "Wheeeee!")]),
+            say("jude", "Bap banap! Bap bap banap!"),
+            say(LEE, "Jude, what does that even mean?"),
+            say("jude", "It means bap banap."),
+        ], [say("jude", "Wheeeee! Bap banap!")]),
     ]),
 ]
 
@@ -151,6 +168,29 @@ S["mo"] = [
     say(LEE, "You broke my last three gadgets, Mo."),
     say("mo", "They were already broken. I just found out first."),
 ]
+S["pottle"] = [
+    iff({"stage": ["g1", "g2", "g3"]}, [
+        n("Mr Pottle never says a word. He is up a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."),
+        say("pottle", "Hmm."),
+        choose("The ladder wobbles.",
+               opt("Hold the ladder", [
+                   n("Lee holds the ladder. Mr Pottle unties his ankles, hangs the bunting perfectly, climbs down, and solemnly hands Lee one jelly bean from his top pocket."),
+                   say("pottle", "Ah!"),
+                   say(LEE, "Er. Thanks, Mr Pottle."),
+               ]),
+               opt("Watch what happens", [
+                   n("Mr Pottle leans. The ladder leans. Mr Pottle leans the other way. The ladder thinks about it, then walks itself slowly across the square with him on top, like a very tall, very polite giraffe."),
+                   n("It stops exactly by the flower stall. He climbs down into a barrow of geraniums, stands up, brushes himself off, and bows."),
+                   say("pottle", "Hmm!"),
+               ])),
+    ], [
+        n("Mr Pottle is fighting a deckchair. The deckchair is winning. It has folded him up like a sandwich."),
+        say(LEE, "Hold on. It's a scissor hinge. Push that bar down... there."),
+        n("The chair pops open. Mr Pottle sits in it, sighs happily, and the chair folds him up again."),
+        say("pottle", "...Hmm."),
+    ]),
+]
+
 S["kid"] = [
     say("kid", "Is your dog a dog? His ears are bigger than my whole head."),
     say(LEE, "He's mostly a dog. The ears are a mystery."),
@@ -165,7 +205,10 @@ S["contest"] = [
     n("The whole of Puddlebrook is crammed into the square. Paper lanterns hang from every window."),
     say("mayor", "Welcome, welcome, to Lantern Night! The highest lantern wins the Golden Wick!"),
     n("Big Bertram Hobb steps up, rolls his huge shoulders, and hurls his lantern straight up. The crowd gasps. It's very high."),
-    say("mayor", "Higher than the bakery chimney! Can anyone beat that? Young Lee?"),
+    n("Next, Mr Pottle. He doesn't throw his lantern. He ties it to a balloon, lets go of the lantern, and floats gently up on tiptoe holding the balloon instead."),
+    n("He hangs there for a moment, a little above the crowd, looking very pleased with himself. Then the balloon pops. He lands neatly on the Mayor's hat."),
+    say("pottle", "Hmm."),
+    say("mayor", "Higher than the bakery chimney for Bertram! Er, and Mr Pottle has... landed. Can anyone beat that? Young Lee?"),
     say(LEE, "Okay. Okay. Fuse lit. Three... two..."),
     n("The fuse fizzes green. Fuses aren't supposed to fizz green."),
     say(LEE, "That's not my fuse."),
@@ -277,6 +320,7 @@ S["morning"] = [
     mood("home"),
     n("Charlee is sitting on Lee's chest, the grey stone in his mouth, tail going like a windmill."),
     say(LEE, "Morning. You're heavy. Have you been eating stones?"),
+    toast("Press Q (or X on a controller) any time to do a silly dance. Try it near people."),
     n("Charlee drops the stone on Lee's nose. It's cold. Just a stone."),
     say("mum", "Lee! Mrs Crumb needs a hand at the bakery, and Mo's been knocking since dawn!"),
 ]
@@ -423,6 +467,7 @@ actors = [
     actor("mo2", "gl-puddlebrook", 22, 12, "mo", [run("moJob")], {"stage": ["g8", "g9"]}),
     actor("baker2", "gl-puddlebrook", 20, 7, "baker", [run("crumbJob")], {"stage": ["g8"]}),
     actor("kid", "gl-puddlebrook", 12, 12, "kid", [run("kid")], DAY),
+    actor("pottle", "gl-puddlebrook", 25, 9, "pottle", [run("pottle")], DAY),
 ]
 
 looks_cart = {"map": "gl-puddlebrook", "tile": "crate", "do": [run("flourCart")]}
@@ -444,7 +489,7 @@ zones = [
 looks = [
     looks_cart,
     {"map": "gl-shed", "tile": "table", "do": [run("shedLook")]},
-    {"map": "gl-shed", "tile": "shelf", "do": [run("shedLook")]},
+    {"map": "gl-shed", "tile": "shelf", "do": [run("tanks")]},
 ]
 
 story = {
@@ -455,7 +500,11 @@ story = {
               "stages": {"g1": "home", "g2": "town", "g3": "town", "g4": "road", "g5": "road", "g6": "dread", "g7": "night", "g8": "town", "g9": "town", "g10": "dread", "g12": "tender", "g13": "home"}},
     "start": {"map": "gl-shed", "x": 4, "y": 4, "facing": "up", "stage": "g1", "hero": LEE, "set": {"light": "day", "notes": 0}},
     "cast": cast, "objectives": objectives, "actors": actors, "steps": steps, "zones": zones, "looks": looks,
-    "songs": [], "hazards": [], "scripts": S,
+    "songs": [
+        {"near": "jude", "range": 3, "do": [n("Lee does the Bap Banap dance. Jude does it too, much faster and much worse, and falls over laughing."), say("jude", "AGAIN!")]},
+        {"near": "pottle", "range": 3, "do": [n("Lee does the Bap Banap dance. Mr Pottle watches with great seriousness, then does exactly the same dance, perfectly, without smiling once.")]},
+        {"near": "mayor", "range": 3, "do": [say("mayor", "Is that... is that what young people do now? Splendid. Splendid!")]},
+    ], "hazards": [], "scripts": S,
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w") as f:

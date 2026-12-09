@@ -981,6 +981,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (s.near) { const a = this.shown.find((x) => x.a.id === s.near); if (!a || Math.hypot(a.a.x * TILE + 8 - px, a.a.y * TILE + 8 - py) > (s.range ?? 3) * TILE) continue; }
       this.runner.run(s.do); return;
     }
+    if (GODLEE) { this.toast(DANCES[Math.floor(Math.random() * DANCES.length)]); sfx.sing(); return; }
     this.toast("Rhea sings the foal song."); sfx.sing();
   }
 
@@ -1237,3 +1238,11 @@ export class ExploreScene implements Scene, StoryHost {
       region: this.map.regionAt(...this.feetTile()), stage: String(this.flags.stage ?? ""), objective: this.objective.text, followers: this.followers.map((f) => f.id), seen: this.followers.filter((f) => f.sprite.visible).map((f) => f.id), busy: this.runner.busy, fading: !!this.fading, ended: !!this.ended, hp: this.hp, joining: this.joins.showing };
   }
 }
+
+/** God Lee: the whistle button off-story is Lee's silly dance (his own "bap banap" joke). */
+const DANCES = [
+  "Lee does the Bap Banap dance. Charlee spins in a circle and sneezes.",
+  "Lee does the Bap Banap dance. Bap. Banap. Nobody knows why. It's perfect.",
+  "Lee does the Silly Billy shuffle. Charlee flops over and shows his tummy.",
+  "Lee does the Bap Banap dance at maximum speed. Charlee's ears flap like flags.",
+];
