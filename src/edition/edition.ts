@@ -1,0 +1,35 @@
+// Which game this build is. The same engine plays two stories:
+//   "lull"   The Lull (default build: npm run build)
+//   "godlee" God Lee, a brighter story for Lee (npm run build:godlee; own public folder public-godlee/)
+// Inside the engine the hero keeps the id "rhea" and the bonded partner the id "ash", so every system written for
+// The Lull works unchanged; this file gives them their God Lee names and looks, and swaps Lull words in the UI.
+export type Edition = "lull" | "godlee";
+export const EDITION: Edition = (import.meta.env?.VITE_EDITION === "godlee" ? "godlee" : "lull");
+export const GODLEE = EDITION === "godlee";
+
+/** The hero's and the bonded partner's names as the player sees them. */
+export const HERO = GODLEE ? "Lee" : "Rhea";
+export const PARTNER = GODLEE ? "Charlee" : "Ash";
+export const TITLE = GODLEE ? "God Lee" : "The Lull";
+
+/** Lull words still written into the engine's UI, and what God Lee calls them. Whole words, longest first. */
+const SWAPS: [RegExp, string][] = GODLEE ? [
+  [/\bRhea sings the foal song\b/g, "Lee whistles for Charlee"],
+  [/\bthe foal song\b/g, "Lee's whistle"], [/\bfoal song\b/g, "whistle"], [/\bFoal song\b/g, "Whistle"],
+  [/\bRhea's\b/g, "Lee's"], [/\bRhea\b/g, "Lee"],
+  [/\bAsh's\b/g, "Charlee's"], [/\bAsh\b/g, "Charlee"],
+  [/\bThornwick's\b/g, "the Lighthouse's"], [/\bThornwick\b/g, "the Lighthouse"],
+  [/\bOstrel\b/g, "Haloria"],
+  [/\ba kith\b/g, "a critter"], [/\bA kith\b/g, "A critter"], [/\bkith's\b/g, "critter's"],
+  [/\bkith\b/g, "critters"], [/\bKith\b/g, "Critters"],
+  [/\bShe always goes\b/g, "He always goes"], [/\bwith her\b/g, "with him"], [/\bat her side\b/g, "at his side"],
+  [/\bwhile she's\b/g, "while he's"], [/\bshe first\b/g, "he first"],
+  [/\bSing\b/g, "Whistle"], [/\bsing\b/g, "whistle"],
+] : [];
+
+/** God Lee's words for a piece of engine UI text (unchanged in The Lull). */
+export function skin(s: string): string {
+  if (!SWAPS.length || !s) return s;
+  for (const [re, to] of SWAPS) s = s.replace(re, to);
+  return s;
+}

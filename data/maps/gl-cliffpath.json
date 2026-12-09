@@ -1,0 +1,38 @@
+{
+ "id": "gl-cliffpath",
+ "name": "The cliff path",
+ "music": "road",
+ "legend": {
+  "T": "tree",
+  ",": "grass",
+  ".": "path",
+  "R": "rock",
+  "m": "flowers",
+  "c": "cliff",
+  "~": "water",
+  "e": "exit",
+  "P": "pines"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  ",,,,,,,,,,,m,,,,,,,,,R,,,,PPPPPPPP",
+  ",,,,R,,,,,,,,R,,m,,,,,,,m,PPPPPPPP",
+  ",,,,,,,,,,,,,,,,,,,,,,......,,,,,e",
+  "e.......,,,,,,,,..................",
+  "......................,,,,,,......",
+  ",,,,,,,,........,,,,,,,,,R,,,,,,,,",
+  ",,,,,,m,,R,,,,,,,,R,,,,,,,,m,,,R,,",
+  "cccccccccccccccccccccccccccccccccc",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 5
+  }
+ ]
+}

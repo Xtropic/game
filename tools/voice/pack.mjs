@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 
-const dir = new URL("../../dist/vo/", import.meta.url).pathname;
+const dir = process.env.VO_DIR ? new URL("../../" + process.env.VO_DIR.replace(/\/?$/, "/"), import.meta.url).pathname : new URL("../../dist/vo/", import.meta.url).pathname;
 const PACK = 4 * 1024 * 1024;
 const files = readdirSync(dir).filter((f) => /^[0-9a-f]{8}\.mp3$/.test(f)).sort();
 const map = {}; let pack = 0, parts = [], size = 0;

@@ -1,3 +1,4 @@
+import { HERO, PARTNER } from "../edition/edition";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
 // HD on top. What happens here comes from the story data: who is where, what they say, what stepping on a door
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
@@ -906,7 +907,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
   /** A small line in the corner while anyone is hurt, so the player knows to rest. */
   private drawWounds(): void {
-    const h = this.health(), names: Record<string, string> = { rhea: "Rhea", tam: "Tamsin", ash: "Ash", brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
+    const h = this.health(), names: Record<string, string> = { rhea: HERO, tam: "Tamsin", ash: PARTNER, brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
     const parts = Object.entries(h).map(([id, v]) => `${names[id] ?? id} ${Math.round(v * 100)}%`);
     this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\nRest in a town or camp to heal fully.` : "";
   }

@@ -1,3 +1,4 @@
+import { GODLEE } from "../edition/edition";
 // Battle art. The backdrop is pixel art (256 x 144, scaled up crisp); the fighters and effects are drawn
 // at full resolution as clean cel-shaded figures (about 6 heads tall, small heads, equal realistic eyes, fine outlines).
 // Everything is laid out in 256 x 144 "stage units"; setScale() sets how many screen pixels one unit is.
@@ -297,12 +298,42 @@ export function drawCat(g: CanvasRenderingContext2D, x: number, y: number, o: Po
   g.restore();
 }
 
+/** God Lee's Charlee: a scruffy golden puffhound, round body, short legs, huge floppy ears and a wagging tail. */
+export function drawCharlee(g: CanvasRenderingContext2D, x: number, y: number, o: Pose): void {
+  const t = o.t, gait = o.run || 0, bob = o.run ? -Math.abs(Math.sin(gait)) * 1.2 : Math.sin(t * 2.2) * 0.25;
+  const coat = "#e0a858", coatS = "#b07a3a", cream = "#f6e2b8", ear = "#7a4a26";
+  g.save(); g.translate(U(x), U(y)); g.scale(K * 1.25 * (o.flip ? -1 : 1), K * 1.25);
+  ell(g, 0, 0, 9, 1.5, "rgba(5,5,15,.45)");
+  g.translate(0, bob); if (o.lunge) g.rotate(0.12);
+  const legs = (near: boolean) => { for (const [lx, ph] of [[-5, 0], [5, Math.PI]]) { const sw = o.run ? Math.sin(gait + ph + (near ? Math.PI / 2 : 0)) : 0, n = near ? 0.6 : -0.6; limb(g, [lx + n, -6.5, lx + sw * 1.8 + n, -3.4, lx + sw * 2.6 + n, -0.5], 2.1, near ? coat : coatS); ell(g, lx + sw * 2.6 + n + 0.4, -0.4, 1.3, 0.7, cream); } };
+  legs(false);
+  // tail: a fluffy plume that wags
+  const wag = Math.sin(t * (o.run ? 14 : 7)) * 0.5;
+  g.save(); g.translate(-8.5, -9.5); g.rotate(-0.9 + wag); g.beginPath(); g.ellipse(0, -3, 1.6, 3.6, 0, 0, 7); inkPath(g, coat, 0.3); ell(g, 0, -5.6, 1.1, 1.2, cream); g.restore();
+  // body
+  g.beginPath(); g.ellipse(0, -8.6, 8.4, 4.6, 0, 0, 7); inkPath(g, coat);
+  g.save(); g.clip(); g.fillStyle = coatS; g.fillRect(-10, -6.4, 20, 3); ell(g, 3.5, -6.5, 4, 2.2, cream); g.restore();
+  // head
+  const hx = 9.2, hy = -14.2 + Math.sin(t * 2.2 + 1) * 0.2;
+  g.beginPath(); g.ellipse(hx, hy, 4.6, 4.1, 0, 0, 7); inkPath(g, coat);
+  g.beginPath(); g.ellipse(hx + 3.6, hy + 1.4, 2.6, 1.8, 0.1, 0, 7); inkPath(g, cream, 0.3); // muzzle
+  ell(g, hx + 5.9, hy + 0.7, 0.9, 0.7, "#2a1a12"); // nose
+  if ((o.flash ?? 0) > 0.2) { g.lineWidth = 0.35; g.strokeStyle = INK; g.beginPath(); g.moveTo(hx + 0.8, hy - 1); g.lineTo(hx + 2.4, hy - 1); g.stroke(); }
+  else { ell(g, hx + 1.6, hy - 1, 0.9, 1, INK); ell(g, hx + 1.9, hy - 1.3, 0.32, 0.32, "rgba(255,255,255,.9)"); }
+  // the ears: enormous, floppy, swinging with every step
+  const flop = o.run ? Math.sin(gait * 2) * 0.35 : Math.sin(t * 1.6) * 0.08;
+  for (const [dx, col, rot] of [[-1.6, coatS, 0.5], [-0.4, ear, 0.25]] as [number, string, number][]) { g.save(); g.translate(hx + dx, hy - 2.6); g.rotate(rot + flop); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-4.4, 1, -4.2, 7.2); g.quadraticCurveTo(-2.2, 8.8, -0.6, 6.4); g.quadraticCurveTo(0.4, 3, 1.4, 0.4); g.closePath(); inkPath(g, col, 0.3); g.restore(); }
+  if (o.shout) { g.lineWidth = 0.4; g.strokeStyle = INK; g.beginPath(); g.moveTo(hx + 4, hy + 2.6); g.lineTo(hx + 5.8, hy + 3.2); g.stroke(); }
+  legs(true);
+  g.restore();
+}
+
 const DRAWN_BEASTS = new Set(["ash", "loftbuck", "reedcat"]);
 export function drawLook(g: CanvasRenderingContext2D, look: string, x: number, y: number, o: Pose, b: Build = EVEN, painted = true): void {
   const kind = lookKind(look), coat = lookCoat(look);
   // painted = false asks for the drawn rig (the world uses it so everyone walks alike); kith with no drawn rig keep their painting
   if (hasPaintedFig(kind) && (painted || (paintedRig(kind) === "beast" && !DRAWN_BEASTS.has(kind)))) drawPainted(g, kind, x, y, o, K, coat);
-  else if (kind === "ash") drawAsh(g, x, y, o, b);
+  else if (kind === "ash") (GODLEE ? drawCharlee(g, x, y, o) : drawAsh(g, x, y, o, b));
   else if (kind === "loftbuck") drawAsh(g, x, y, o, b, coat ?? "#9a8a70", false);
   else if (kind === "reedcat") drawCat(g, x, y, o, b, coat);
   else drawFig(g, kind, x, y, o, b);

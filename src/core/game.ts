@@ -11,6 +11,7 @@ import type { Loadout } from "../gear/weapons";
 import { PEOPLE, attrsAt } from "../cast/attributes";
 import { addKithXp, kithAttrs, kithBaseline, type Kith } from "../kith/kith";
 import { learnFromBattle, readKith, starterAsh } from "../kith/upbringing";
+import { GODLEE, PARTNER } from "../edition/edition";
 import { EVEN, buildOf, type Build } from "../art/build";
 
 export const STEP = 1 / 60; // fixed logic step in seconds
@@ -34,7 +35,7 @@ export class Game {
   gear: Record<string, Loadout> = {};
   coin = 0;
   /** Owned kith by id. Ash is with Rhea from the start. */
-  kith: Record<string, Kith> = { ash: starterAsh() };
+  kith: Record<string, Kith> = { ash: GODLEE ? { ...starterAsh(), name: PARTNER } : starterAsh() };
 
   /** Attribute mods in force for a character, from the story flags ("mods.corran" = "lull" or "raw,weaning"). */
   modsOf(id: string): string[] { const m = this.flags[`mods.${id}`]; return typeof m === "string" && m ? m.split(",") : []; }

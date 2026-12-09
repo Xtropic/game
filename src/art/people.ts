@@ -224,7 +224,7 @@ export function personSheet(look: Look, body: BodyKind = "average", tone: Tone =
 }
 
 // Kith and small things on the map. Quadrupeds are 16 x 12, two frames per facing.
-const BEAST: Record<string, { body: string; dark: string; light: string; horn?: string; small?: boolean }> = {
+export const BEAST: Record<string, { body: string; dark: string; light: string; horn?: string; small?: boolean }> = {
   loftbuck: { body: "#8a7a64", dark: "#5e5242", light: "#b8a88e", horn: "#d8ccb0" },
   foal: { body: "#9a8a72", dark: "#6a5e4c", light: "#c8b89e", small: true },
   reedcat: { body: "#6a6a48", dark: "#44442e", light: "#9a9a6a" },

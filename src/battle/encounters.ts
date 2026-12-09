@@ -1,3 +1,4 @@
+import { HERO, PARTNER } from "../edition/edition";
 // Fights that aren't written into the story: wild kith on the world map, and Guild patrols on its roads.
 // The party is whoever is travelling with the hero; the foes come from the region (its native kith, how
 // dangerous it is) and the ground underfoot (which also picks the scenery behind the fight).
@@ -69,9 +70,9 @@ const STYLE: Record<string, { skills: string[]; row: "front" | "back" }> = {
 export function partyUnits(hero: string, party: Traveller[]): UnitDef[] {
   const front = [...ALLY_FRONT], back = [...ALLY_BACK], out: UnitDef[] = [];
   const add = (u: Omit<UnitDef, "at">, row: "front" | "back") => { const at = (row === "front" ? front : back).shift() ?? (row === "front" ? back : front).shift(); if (at) out.push({ ...u, row, at }); };
-  if (hero === "rhea") add({ id: "rhea", name: "Rhea", look: "rhea", side: "ally", row: "front", cast: "rhea", skills: ["strike", "sing", "rally"] }, "front");
+  if (hero === "rhea") add({ id: "rhea", name: HERO, look: "rhea", side: "ally", row: "front", cast: "rhea", skills: ["strike", "sing", "rally"] }, "front");
   for (const p of party) {
-    if (p.id === "ash") out.push({ id: "ash", name: "Ash", look: "ash", side: "ally", row: "front", hp: 30, skills: [], kith: true, bonded: "rhea", at: [62, 124] });
+    if (p.id === "ash") out.push({ id: "ash", name: PARTNER, look: "ash", side: "ally", row: "front", hp: 30, skills: [], kith: true, bonded: "rhea", at: [62, 124] });
     if (p.id === "tamsin") add({ id: "tam", name: "Tamsin", look: "tamsin", side: "ally", row: "back", cast: "tamsin", skills: ["sling", "smoke"] }, "back");
     if (p.id === "brannoc") add({ id: "brannoc", name: "Brannoc", look: "brannoc", side: "ally", row: "front", cast: "brannoc", skills: ["strike", "guard"] }, "front");
     if (p.id === "ferris") add({ id: "ferris", name: "Ferris", look: "ferris", side: "ally", row: "back", cast: "ferris", skills: ["bow", "smoke"] }, "back");

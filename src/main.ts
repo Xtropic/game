@@ -14,8 +14,12 @@ import { TRACK_NAMES, attachSound, audio } from "./audio/music";
 import { settings, type Settings } from "./core/settings";
 import { TouchControls } from "./core/touch";
 import { device } from "./core/device";
+import { TITLE } from "./edition/edition";
+import { skinAllText } from "./edition/skinText";
+import { applyEditionLooks } from "./edition/looks";
 
 async function boot(): Promise<void> {
+  document.title = TITLE; skinAllText(); applyEditionLooks();
   device.attach(window);
   const game = new Game();
   await game.init(document.getElementById("game")!);

@@ -1,0 +1,1170 @@
+{
+ "id": "godlee",
+ "title": "God Lee",
+ "voiced": [
+  "opening",
+  "contest",
+  "star"
+ ],
+ "moods": {
+  "scenes": {
+   "opening": "tender",
+   "mum": "home",
+   "contest": "hope",
+   "pathFight": "skirmish",
+   "quarryEnter": "dread",
+   "star": "lull",
+   "bed": "home"
+  },
+  "stages": {
+   "g1": "home",
+   "g2": "town",
+   "g3": "town",
+   "g4": "road",
+   "g5": "road",
+   "g6": "dread",
+   "g7": "night",
+   "g8": "home"
+  }
+ },
+ "start": {
+  "map": "gl-shed",
+  "x": 4,
+  "y": 4,
+  "facing": "up",
+  "stage": "g1",
+  "hero": "rhea",
+  "set": {
+   "light": "day",
+   "notes": 0
+  }
+ },
+ "cast": {
+  "rhea": "Lee",
+  "ash": "Charlee",
+  "mum": "Mum",
+  "dad": "Dad",
+  "jude": "Jude",
+  "loughlan": "Loughlan",
+  "mayor": "Mayor Pennyworth",
+  "baker": "Mrs Crumb",
+  "fisher": "Old Salt",
+  "mo": "Mo",
+  "kid": "A small girl"
+ },
+ "objectives": {
+  "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Mum.",
+  "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
+  "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
+  "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
+  "g5": "Charlee has the scent. Keep going east to the old quarry.",
+  "g6": "Something came down in the middle of the quarry. Go and look.",
+  "g7": "Go home. Your bed is in the shed.",
+  "g8": "Morning. Mum is calling from the house."
+ },
+ "actors": [
+  {
+   "id": "mum",
+   "map": "gl-puddlebrook",
+   "x": 6,
+   "y": 6,
+   "look": "mum",
+   "talk": [
+    {
+     "run": "mum"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3",
+     "g4"
+    ]
+   }
+  },
+  {
+   "id": "dad",
+   "map": "gl-puddlebrook",
+   "x": 8,
+   "y": 9,
+   "look": "dad",
+   "talk": [
+    {
+     "run": "dad"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3"
+    ]
+   }
+  },
+  {
+   "id": "jude",
+   "map": "gl-puddlebrook",
+   "x": 14,
+   "y": 8,
+   "look": "jude",
+   "talk": [
+    {
+     "run": "jude"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g2",
+     "g3"
+    ]
+   }
+  },
+  {
+   "id": "loughlan",
+   "map": "gl-puddlebrook",
+   "x": 15,
+   "y": 8,
+   "look": "loughlan",
+   "talk": [
+    {
+     "run": "jude"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g2",
+     "g3"
+    ]
+   }
+  },
+  {
+   "id": "mayor",
+   "map": "gl-puddlebrook",
+   "x": 17,
+   "y": 10,
+   "look": "mayor",
+   "talk": [
+    {
+     "run": "mayor"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g2",
+     "g3"
+    ]
+   }
+  },
+  {
+   "id": "baker",
+   "map": "gl-puddlebrook",
+   "x": 20,
+   "y": 7,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "baker"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3"
+    ]
+   }
+  },
+  {
+   "id": "fisher",
+   "map": "gl-puddlebrook",
+   "x": 15,
+   "y": 16,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "fisher"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3"
+    ]
+   }
+  },
+  {
+   "id": "mo",
+   "map": "gl-puddlebrook",
+   "x": 22,
+   "y": 12,
+   "look": "mo",
+   "talk": [
+    {
+     "run": "mo"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3"
+    ]
+   }
+  },
+  {
+   "id": "kid",
+   "map": "gl-puddlebrook",
+   "x": 12,
+   "y": 12,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "kid"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "map": "gl-shed",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "run": "shedDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    11,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-shed",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    31,
+    12
+   ],
+   "when": {
+    "stage": [
+     "g4",
+     "g5",
+     "g6"
+    ]
+   },
+   "do": [
+    {
+     "run": "leaveTown"
+    }
+   ]
+  },
+  {
+   "map": "gl-cliffpath",
+   "at": [
+    0,
+    5
+   ],
+   "do": [
+    {
+     "run": "backToTown"
+    }
+   ]
+  },
+  {
+   "map": "gl-cliffpath",
+   "at": [
+    33,
+    4
+   ],
+   "when": {
+    "stage": [
+     "g5",
+     "g6"
+    ]
+   },
+   "do": [
+    {
+     "run": "toQuarry"
+    }
+   ]
+  },
+  {
+   "map": "gl-quarry",
+   "at": [
+    0,
+    7
+   ],
+   "do": [
+    {
+     "run": "fromQuarry"
+    }
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "map": "gl-cliffpath",
+   "area": [
+    12,
+    4,
+    14,
+    8
+   ],
+   "when": {
+    "stage": "g4",
+    "not": "glPups"
+   },
+   "do": [
+    {
+     "run": "pathFight"
+    }
+   ]
+  },
+  {
+   "map": "gl-quarry",
+   "area": [
+    2,
+    5,
+    4,
+    9
+   ],
+   "when": {
+    "stage": "g5"
+   },
+   "do": [
+    {
+     "run": "quarryEnter"
+    }
+   ]
+  },
+  {
+   "map": "gl-quarry",
+   "area": [
+    8,
+    6,
+    13,
+    11
+   ],
+   "when": {
+    "stage": "g6"
+   },
+   "do": [
+    {
+     "run": "star"
+    }
+   ]
+  },
+  {
+   "map": "gl-shed",
+   "area": [
+    2,
+    5,
+    2,
+    5
+   ],
+   "do": [
+    {
+     "run": "bed"
+    }
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "map": "gl-shed",
+   "tile": "table",
+   "do": [
+    {
+     "run": "shedLook"
+    }
+   ]
+  },
+  {
+   "map": "gl-shed",
+   "tile": "shelf",
+   "do": [
+    {
+     "run": "shedLook"
+    }
+   ]
+  }
+ ],
+ "songs": [],
+ "hazards": [],
+ "scripts": {
+  "opening": [
+   {
+    "mood": "tender"
+   },
+   {
+    "join": "ash"
+   },
+   {
+    "say": "",
+    "text": "Lee's shed smells of oil, toast and dog."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Last bolt... and... done. Charlee, look. The Lantern Launcher. It's finished.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee lifts one enormous floppy ear, then the other, and thumps his tail on the floor."
+   },
+   {
+    "say": "ash",
+    "text": "\"Wuff.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"It throws a lantern higher than the church spire. Probably. Unless it blows up. It won't blow up.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly walks behind the crate."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Fine. You'll see. Tonight's Lantern Night, and this year somebody from Puddlebrook wins who isn't twice my size.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"Le-ee! Breakfast! And bring that dog, he's eaten the washing line again!\""
+   },
+   {
+    "toast": "Walk with the arrow keys, WASD or the left stick. Press Enter or A to talk. Your goal is at the top left."
+   }
+  ],
+  "shedLook": [
+   {
+    "say": "",
+    "text": "Half-built gadgets: a self-buttering toaster, a sock sorter, a pair of springy boots that only jump left."
+   }
+  ],
+  "shedDoor": [
+   {
+    "if": {
+     "stage": "g1"
+    },
+    "then": [
+     {
+      "goto": {
+       "map": "gl-puddlebrook",
+       "x": 11,
+       "y": 6,
+       "facing": "down"
+      }
+     }
+    ],
+    "else": [
+     {
+      "goto": {
+       "map": "gl-puddlebrook",
+       "x": 11,
+       "y": 6,
+       "facing": "down"
+      }
+     }
+    ]
+   }
+  ],
+  "mum": [
+   {
+    "if": {
+     "stage": "g1"
+    },
+    "then": [
+     {
+      "say": "mum",
+      "text": "\"There he is. The inventor. Did you sleep in that shed again?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"A bit. It's finished, Mum. The Launcher.\""
+     },
+     {
+      "say": "mum",
+      "text": "\"Is it the one that set fire to your father's eyebrows?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"That was the old one. This one has a safety fuse.\""
+     },
+     {
+      "say": "mum",
+      "text": "\"Then go on, take it to the Mayor before the square fills up. And Lee? Whatever happens tonight, I'm proud of you.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Mum. Nothing's happened yet.\""
+     },
+     {
+      "say": "mum",
+      "text": "\"I'm getting it in early.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee steals a slice of toast from the windowsill on the way past."
+     },
+     {
+      "stage": "g2"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stagePrefix": "g"
+      },
+      "then": [
+       {
+        "say": "mum",
+        "text": "\"Go on, you'll be late. And keep that dog off the bunting.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "dad": [
+   {
+    "say": "dad",
+    "text": "\"Lantern Night! Your brothers have been up since dawn. Which worries me.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Where are they?\""
+   },
+   {
+    "say": "dad",
+    "text": "\"No idea. That also worries me.\""
+   }
+  ],
+  "jude": [
+   {
+    "if": {
+     "stage": "g2"
+    },
+    "then": [
+     {
+      "say": "jude",
+      "text": "\"Is that it? The famous Launcher? It's smaller than you said.\""
+     },
+     {
+      "say": "loughlan",
+      "text": "\"Everything's smaller than Lee says.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Don't touch it.\""
+     },
+     {
+      "say": "jude",
+      "text": "\"We weren't going to touch it.\""
+     },
+     {
+      "say": "loughlan",
+      "text": "\"We were going to look at it very closely with our hands.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee growls, very softly, at Loughlan's pocket. Loughlan puts his hand over it."
+     },
+     {
+      "say": "jude",
+      "text": "\"Good luck tonight, little brother-genius. You'll need it.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g3"
+      },
+      "then": [
+       {
+        "say": "loughlan",
+        "text": "\"We're not up to anything.\""
+       },
+       {
+        "say": "jude",
+        "text": "\"He means we're definitely not up to anything.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "jude",
+        "text": "\"What? We're just standing here.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "mayor": [
+   {
+    "if": {
+     "stage": "g2"
+    },
+    "then": [
+     {
+      "say": "mayor",
+      "text": "\"Ah! Young Lee! And what is... that?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"The Lantern Launcher, Mayor. It throws a lantern higher than anyone's ever thrown one. By about four houses.\""
+     },
+     {
+      "say": "mayor",
+      "text": "\"Splendid, splendid. Leave it by the stage with the other entries. Big Bertram Hobb has entered his arms again, of course.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"His arms?\""
+     },
+     {
+      "say": "mayor",
+      "text": "\"He throws the lantern. With his arms. He's won six years running. Sundown, Lee. Don't be late.\""
+     },
+     {
+      "stage": "g3"
+     },
+     {
+      "toast": "Talk to people around town. When you're ready, talk to the Mayor again."
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g3"
+      },
+      "then": [
+       {
+        "say": "mayor",
+        "text": "\"Ready to start, Lee? Once it begins there's no stopping it.\""
+       },
+       {
+        "choose": "Start the contest?",
+        "options": [
+         {
+          "label": "Start the contest",
+          "do": [
+           {
+            "run": "contest"
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "mayor",
+            "text": "\"Don't dawdle. The sun won't wait, and neither will Bertram.\""
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "mayor",
+        "text": "\"What a night. What a night!\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "baker": [
+   {
+    "say": "baker",
+    "text": "\"Lantern buns, Lee! Two for you and one for that hound before he takes it anyway.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee has already taken it."
+   }
+  ],
+  "fisher": [
+   {
+    "say": "fisher",
+    "text": "\"Clear sky tonight. Good for lanterns. Good for falling stars too, my old mum used to say.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Have you ever seen one land?\""
+   },
+   {
+    "say": "fisher",
+    "text": "\"Seen one? Lad, I've seen nothing but fish for sixty years.\""
+   }
+  ],
+  "mo": [
+   {
+    "say": "mo",
+    "text": "\"Lee! Is that the Launcher? Can I press the button? Can I? I won't break it.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"You broke my last three gadgets, Mo.\""
+   },
+   {
+    "say": "mo",
+    "text": "\"They were already broken. I just found out first.\""
+   }
+  ],
+  "kid": [
+   {
+    "say": "kid",
+    "text": "\"Is your dog a dog? His ears are bigger than my whole head.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"He's mostly a dog. The ears are a mystery.\""
+   }
+  ],
+  "contest": [
+   {
+    "fade": "Sundown."
+   },
+   {
+    "set": {
+     "light": "dusk"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-puddlebrook",
+     "x": 16,
+     "y": 12,
+     "facing": "up"
+    }
+   },
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "",
+    "text": "The whole of Puddlebrook is crammed into the square. Paper lanterns hang from every window."
+   },
+   {
+    "say": "mayor",
+    "text": "\"Welcome, welcome, to Lantern Night! The highest lantern wins the Golden Wick!\""
+   },
+   {
+    "say": "",
+    "text": "Big Bertram Hobb steps up, rolls his huge shoulders, and hurls his lantern straight up. The crowd gasps. It's very high."
+   },
+   {
+    "say": "mayor",
+    "text": "\"Higher than the bakery chimney! Can anyone beat that? Young Lee?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Okay. Okay. Fuse lit. Three... two...\""
+   },
+   {
+    "say": "",
+    "text": "The fuse fizzes green. Fuses aren't supposed to fizz green."
+   },
+   {
+    "say": "rhea",
+    "text": "\"That's not my fuse.\""
+   },
+   {
+    "say": "",
+    "text": "The Launcher leaps off the stage sideways, bounces off the well, ricochets off a stall full of buns and rockets away east over the rooftops, trailing sparks and one very surprised paper lantern."
+   },
+   {
+    "mood": "tension"
+   },
+   {
+    "say": "",
+    "text": "Somewhere at the back of the crowd, two people are laughing much louder than everyone else."
+   },
+   {
+    "say": "jude",
+    "text": "\"It went really far though.\""
+   },
+   {
+    "say": "loughlan",
+    "text": "\"You can't say it didn't go far.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"You swapped my fuse! That was Loughlan's sparkler fuse!\""
+   },
+   {
+    "say": "loughlan",
+    "text": "\"It was a joke! It was supposed to go 'fzzz' and make green smoke! It wasn't supposed to... leave.\""
+   },
+   {
+    "choose": "Lee is furious.",
+    "options": [
+     {
+      "label": "\"You've ruined everything!\"",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"A whole year I built that! You've ruined everything!\""
+       },
+       {
+        "say": "",
+        "text": "Jude opens his mouth for a joke, then closes it again. Loughlan stares at his shoes."
+       },
+       {
+        "set": {
+         "glAngry": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "\"Just help me find it.\"",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I don't care whose joke it was. Just help me find it.\""
+       },
+       {
+        "say": "jude",
+        "text": "\"...Yeah. Okay. Sorry, Lee.\""
+       },
+       {
+        "set": {
+         "glCalm": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square toward the east road."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Charlee! Wait for me!\""
+   },
+   {
+    "stage": "g4"
+   }
+  ],
+  "leaveTown": [
+   {
+    "goto": {
+     "map": "gl-cliffpath",
+     "x": 1,
+     "y": 5,
+     "facing": "right"
+    }
+   }
+  ],
+  "backToTown": [
+   {
+    "goto": {
+     "map": "gl-puddlebrook",
+     "x": 30,
+     "y": 12,
+     "facing": "left"
+    }
+   }
+  ],
+  "pathFight": [
+   {
+    "say": "",
+    "text": "Something rustles in the gorse. Three pairs of yellow eyes. Thornpups, all prickles and bad temper, and they want Lee's buns."
+   },
+   {
+    "battle": "gl-thornpups",
+    "win": [
+     {
+      "say": "",
+      "text": "The last thornpup squeaks and scrambles back into the gorse with half a bun."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Good boy, Charlee. Which way did it go?\""
+     },
+     {
+      "say": "",
+      "text": "Charlee sneezes, points his nose east, and trots on."
+     },
+     {
+      "set": {
+       "glPups": true
+      }
+     },
+     {
+      "stage": "g5"
+     }
+    ]
+   }
+  ],
+  "toQuarry": [
+   {
+    "goto": {
+     "map": "gl-quarry",
+     "x": 1,
+     "y": 7,
+     "facing": "right"
+    }
+   }
+  ],
+  "fromQuarry": [
+   {
+    "goto": {
+     "map": "gl-cliffpath",
+     "x": 32,
+     "y": 4,
+     "facing": "left"
+    }
+   }
+  ],
+  "quarryEnter": [
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "The old quarry. Nobody has cut stone here since Grandma was little. The Launcher lies on its side by the rim, still smoking, still in one piece."
+   },
+   {
+    "say": "rhea",
+    "text": "\"There you are! Not even a dent. I am a genius.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee isn't looking at the Launcher. He's looking up."
+   },
+   {
+    "stage": "g6"
+   }
+  ],
+  "star": [
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "A light is falling out of the sky. Not a lantern. Too bright, too white, too fast."
+   },
+   {
+    "say": "",
+    "text": "It comes down in the middle of the quarry with a sound like a giant bell being rung underwater. The ground shivers. Then everything goes very still."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Charlee... stay behind me.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee does not stay behind Lee. Charlee never stays behind Lee."
+   },
+   {
+    "say": "",
+    "text": "In a little crater lies a stone the size of an apple, glowing gold, humming softly, warm as bread."
+   },
+   {
+    "say": "rhea",
+    "text": "\"It's a star. It's an actual star. Charlee, a real star fell out of the sky and nobody saw it but us.\""
+   },
+   {
+    "choose": "The star is humming.",
+    "options": [
+     {
+      "label": "Pick it up",
+      "do": [
+       {
+        "say": "",
+        "text": "Lee picks it up."
+       }
+      ]
+     },
+     {
+      "label": "Poke it with a stick first",
+      "do": [
+       {
+        "say": "",
+        "text": "Lee pokes it with a stick. Nothing happens. He picks it up."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "For one heartbeat the light runs up Lee's arms like warm water. His hair stands on end. Charlee's ears stand on end."
+   },
+   {
+    "say": "",
+    "text": "Then it's gone. The stone in his hand is grey and cold and ordinary."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Oh. It went out.\""
+   },
+   {
+    "say": "ash",
+    "text": "\"...Wuff?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Must have been a dud. Typical. First star I ever find and it's broken.\""
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "jude",
+    "text": "\"LEE! Are you down there? Are you dead?\""
+   },
+   {
+    "say": "loughlan",
+    "text": "\"If you're dead, can I have your shed?\""
+   },
+   {
+    "say": "",
+    "text": "Jude and Loughlan come skidding down the quarry slope, out of breath and covered in gorse."
+   },
+   {
+    "say": "rhea",
+    "text": "\"You followed me?\""
+   },
+   {
+    "say": "jude",
+    "text": "\"Obviously. You can't carry that thing home on your own. You've got arms like string.\""
+   },
+   {
+    "say": "loughlan",
+    "text": "\"And... we're sorry. About the fuse. It was meant to be funny.\""
+   },
+   {
+    "if": {
+     "flag": "glAngry"
+    },
+    "then": [
+     {
+      "say": "rhea",
+      "text": "\"It wasn't funny.\""
+     },
+     {
+      "say": "loughlan",
+      "text": "\"I know. It was a bit funny when it hit the buns though.\""
+     },
+     {
+      "say": "",
+      "text": "Lee tries very hard not to smile, and fails."
+     }
+    ],
+    "else": [
+     {
+      "say": "rhea",
+      "text": "\"It was a bit funny when it hit the buns.\""
+     },
+     {
+      "say": "loughlan",
+      "text": "\"Right? RIGHT?\""
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "The three of them carry the Launcher home between them in the dark, arguing about who's carrying the most. Charlee carries the grey stone in his mouth, and won't give it back."
+   },
+   {
+    "fade": "Home."
+   },
+   {
+    "set": {
+     "light": "night"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-puddlebrook",
+     "x": 11,
+     "y": 6,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g7"
+   }
+  ],
+  "bed": [
+   {
+    "if": {
+     "stage": "g7"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Lee lies awake for a long time. His fingertips tingle, the way they do after a bad shock off the toaster."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Night, Charlee.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee is asleep already, curled round the grey stone, snoring."
+     },
+     {
+      "fade": "Morning."
+     },
+     {
+      "set": {
+       "light": "day"
+      }
+     },
+     {
+      "stage": "g8"
+     },
+     {
+      "goto": {
+       "map": "gl-shed",
+       "x": 4,
+       "y": 4,
+       "facing": "down"
+      }
+     },
+     {
+      "end": "gl-part1a"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "It's the middle of the day. There's far too much to do."
+     }
+    ]
+   }
+  ]
+ }
+}

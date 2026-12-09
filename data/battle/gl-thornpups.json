@@ -1,0 +1,96 @@
+{
+ "id": "gl-thornpups",
+ "name": "Thornpups on the cliff path",
+ "backdrop": "meadow",
+ "intro": [
+  "Thornpups: prickly, hungry and very rude.",
+  "Charlee fights beside Lee. Time your hits as the ring closes."
+ ],
+ "won": "The thornpups run for it",
+ "lost": "Chased back down the path",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "strike",
+    "sing",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea"
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "tp1",
+   "name": "Thornpup",
+   "look": "reedcat:#b8864a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "pounce"
+   ],
+   "at": [
+    168,
+    100
+   ],
+   "hp": 14,
+   "kith": true,
+   "level": 1
+  },
+  {
+   "id": "tp2",
+   "name": "Thornpup",
+   "look": "reedcat:#a8764a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "pounce"
+   ],
+   "at": [
+    192,
+    120
+   ],
+   "hp": 14,
+   "kith": true,
+   "level": 1
+  },
+  {
+   "id": "tp3",
+   "name": "Big thornpup",
+   "look": "reedcat:#8a5a32",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "pounce"
+   ],
+   "at": [
+    222,
+    104
+   ],
+   "hp": 20,
+   "kith": true,
+   "level": 2
+  }
+ ]
+}

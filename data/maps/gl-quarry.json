@@ -1,0 +1,41 @@
+{
+ "id": "gl-quarry",
+ "name": "The old quarry",
+ "music": "caves",
+ "legend": {
+  "P": "pines",
+  "R": "rock",
+  ",": "grass",
+  ".": "path",
+  "-": "cavefloor",
+  "m": "flowers",
+  "e": "exit",
+  "x": "crate"
+ },
+ "rows": [
+  "PPPPPPPPPPPPPPPPPPPPPP",
+  "PPPPPPPPPPPPPPPPPPPPPP",
+  "PPPPPPPPPPPPPPPPPPPPPP",
+  "PPPRRRRRRRRRRRRRRRRPPP",
+  "PPPRRRRRRR--RRRRRRRPPP",
+  "PPPRRR----------RRRPPP",
+  ",,,RR-x----------RRPPP",
+  "e,,..-------------RPPP",
+  ",,,..-------------RPPP",
+  ",,,R--------------RPPP",
+  "PPPR-m------------RPPP",
+  "PPPRR----------x-RRPPP",
+  "PPPRRR----------RRRPPP",
+  "PPPRRRRRRRRRRRRRRRRPPP",
+  "PPPPPPPPPPPPPPPPPPPPPP",
+  "PPPPPPPPPPPPPPPPPPPPPP"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 7
+  }
+ ]
+}

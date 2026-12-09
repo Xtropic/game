@@ -1,0 +1,57 @@
+{
+ "id": "gl-puddlebrook",
+ "name": "Puddlebrook",
+ "music": "town",
+ "legend": {
+  "T": "tree",
+  ",": "grass",
+  ".": "path",
+  ":": "cobble",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "m": "flowers",
+  "w": "well",
+  "L": "stall",
+  "p": "flag",
+  "f": "fence",
+  "c": "cliff",
+  "~": "water",
+  "s": "steps",
+  "x": "crate",
+  "e": "exit",
+  "o": "tree"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T",
+  "T,,HHHHHH,,,,,,,,,HHHHH,HHHHH,,T",
+  "T,,HHHHHH,HHH,,,,,HHHHH,HHHHH,,T",
+  "T,,HHHHHH,HHHx,,,,HHHHH,HHHHH,,T",
+  "T,,hhdhhh,hdh,,,,,hhdhh,hhdhh,,T",
+  "T,,mmmmmm,,.,,,,...........mm,,T",
+  "T,fff,fffff.ff,,.,,,,,,,,,,,,,,T",
+  "T,,,,.......,,,,.,,,,,,,,,,,,,,T",
+  "T,,,,.,,,,,:::ssssss:::,,,,,,,,T",
+  "T,,,,.,,,,,::p::::::p::,,,,,,,,T",
+  "T,,HHHHH,,,:::::w::::::,HHHHH,..",
+  "T,,HHHHH,,,::::::::::::........e",
+  "T,,hhdhh,,,:L::::::::L:,hhdhh,..",
+  "T,,,,......::::::::::::,,,,,,,,T",
+  "T,,,HHHH,,,,,,..,,,,,,,,oooooo,T",
+  "T,,,HHHH,,,,,,..,,,,,,,,oooooo,T",
+  "T,,,hhdh,,,,,,..,,,,,,,,,,,,,,,T",
+  "ccccccccccccccsscccccccccccccccc",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 11,
+   "y": 7
+  }
+ ]
+}

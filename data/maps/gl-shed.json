@@ -1,0 +1,32 @@
+{
+ "id": "gl-shed",
+ "name": "Lee's shed",
+ "music": "home",
+ "rest": true,
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "x": "crate",
+  "k": "shelf",
+  "b": "bed",
+  "e": "exit"
+ },
+ "rows": [
+  "##########",
+  "#kkkkkkkk#",
+  "#______x_#",
+  "#_ttt____#",
+  "#_______x#",
+  "#b_______#",
+  "####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 5
+  }
+ ]
+}
