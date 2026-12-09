@@ -5,13 +5,14 @@ import { BEAST, LOOKS } from "../art/people";
 import { CAST, LOOK_TOP } from "../battle/art";
 import { BODIES } from "../art/bodies";
 
-/** Lee: an ordinary-sized kid (not the smallest; he just thinks first), messy brown hair, orange hoodie with a gold trim, blue jeans. (Until his photo says otherwise.) */
-export const LEE = { hair: "#4a2e1c", hairLight: "#7a5232", skin: "#f0caa8", skinShade: "#cc9e80", coat: "#e8742a", coatShade: "#b85a1e", accent: "#f2c640", legs: "#3a5a8a", boots: "#2a2a30" };
+/** Lee (from Mathew's photos, stylised): 13, ordinary height, spiky dirty-blond hair, blue-grey eyes, brown tweed flat cap,
+ *  charcoal hoodie with a gold trim, dark trousers. */
+export const LEE = { hair: "#b89660", hairLight: "#dcc08a", skin: "#f4d2b8", skinShade: "#d0a88e", coat: "#34343c", coatShade: "#24242a", accent: "#f2a630", legs: "#2c2e38", boots: "#1e1e24", cap: "#6a4a2c" };
 
 /** Puddlebrook's people: bright, sunny colours (placeholders until the photos and portraits come). */
 const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "bun" | "bald" | "cap"; beardStyle?: "full" | "moustache"; beard?: string; cap?: string }> = {
-  jude: { hair: "#6a4428", hairLight: "#8e6040", coat: "#2a8a5a", coatShade: "#1e6a44", accent: "#f0e060", legs: "#3a4a6a" },
-  loughlan: { hair: "#a8622a", hairLight: "#c88044", coat: "#c83a3a", coatShade: "#9a2a2a", accent: "#40a0e0", legs: "#4a4a5a", style: "cap", cap: "#2a6ac8" },
+  jude: { hair: "#d8601e", hairLight: "#f0843a", coat: "#d02a2a", coatShade: "#a01e1e", accent: "#f0e060", legs: "#2a2e4a" },
+  loughlan: { hair: "#c8a070", hairLight: "#e0c090", coat: "#f4f4f0", coatShade: "#d4d4cc", accent: "#8ac4e8", legs: "#f4f4f0", style: "cap", cap: "#8ac4e8" },
   mum: { hair: "#5a3420", hairLight: "#7a4a30", coat: "#7a5ab0", coatShade: "#5c4290", accent: "#f0d0e0", legs: "#4a3a5a", style: "bun" },
   dad: { hair: "#3a2818", hairLight: "#5a4028", coat: "#3a6aa0", coatShade: "#2a5080", accent: "#e8c060", legs: "#3a3a42", beardStyle: "full", beard: "#3a2818" },
   mayor: { hair: "#d8d8d0", hairLight: "#f0f0ea", coat: "#a02a40", coatShade: "#7a1e30", accent: "#f2c640", legs: "#2a2a34", beardStyle: "moustache", beard: "#e0e0d8", style: "bald" },
@@ -27,12 +28,12 @@ export function applyEditionLooks(): void {
   if (!GODLEE) return;
   for (const [id, l] of Object.entries(TOWN)) LOOKS[id] = { ...LEE, ...SKIN, style: "short", ...l } as (typeof LOOKS)[string];
   Object.assign(BODIES, { jude: "small", loughlan: "small", mum: "slim", dad: "broad", mayor: "heavy", baker: "short", fisher: "average", mo: "small", kid: "small", pottle: "tall" });
-  Object.assign(LOOKS.rhea, LEE, { style: "short" });
+  Object.assign(LOOKS.rhea, LEE, { style: "cap" });
   Object.assign(CAST.rhea, { skin: LEE.skin, skinS: LEE.skinShade, hair: LEE.hair, hairL: LEE.hairLight, coat: LEE.coat, coatS: LEE.coatShade,
-    pants: LEE.legs, boot: LEE.boots, eye: "#4a7ab0", style: "short", scarf: LEE.accent, weapon: "none", lash: false });
+    pants: LEE.legs, boot: LEE.boots, eye: "#5a86b0", style: "cap", cap: LEE.cap, scarf: LEE.accent, weapon: "none", lash: false });
   BODIES.rhea = "average";
-  // God Lee: the same boy with his hair gone gold and his eyes lit (battle look "godlee", used while transformed)
-  CAST.godlee = { ...CAST.rhea, hair: "#ffd23a", hairL: "#fff4a8", eye: "#ffe680", scarf: "#fff4a8" };
+  // God Lee: the same boy, cap blown off, hair gone gold and spiky, eyes lit (battle look "godlee", used while transformed)
+  CAST.godlee = { ...CAST.rhea, style: "short", hair: "#ffd23a", hairL: "#fff4a8", eye: "#ffe680", scarf: "#fff4a8" };
   BODIES.godlee = "average";
   // the Gloom Armada: grey armour that drinks colour, a purple sash
   CAST.scout = { skin: "#e6c8b0", skinS: "#c4a48c", hair: "#2b2b30", hairL: "#4a4a52", coat: "#6a6e78", coatS: "#4e525a", pants: "#3a3c44", boot: "#1e1e24", eye: "#7a6a9a", style: "helm", scarf: "#6a3a9a", weapon: "staff", long: true };
