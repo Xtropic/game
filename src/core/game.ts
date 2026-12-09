@@ -73,8 +73,27 @@ export class Game {
   get width(): number { return this.app.screen.width; }
   get height(): number { return this.app.screen.height; }
 
+  private host?: HTMLElement;
+  private baseRes = 1;
+  private zoomKey = "";
+  /**
+   * Draws everything `z` times bigger (a TV across the room): the host is laid out `z` times smaller and scaled
+   * back up, so every screen lays out as on a smaller screen, and the renderers draw `z` times finer to stay sharp.
+   */
+  setZoom(z: number): void {
+    const host = this.host; if (!host) return;
+    z = Math.max(1, z);
+    const key = `${z}:${innerWidth}x${innerHeight}`; if (key === this.zoomKey) return; this.zoomKey = key; device.zoom = z;
+    Object.assign(host.style, z === 1 ? { width: "", height: "", right: "", bottom: "", transform: "", transformOrigin: "" }
+      : { width: `${innerWidth / z}px`, height: `${innerHeight / z}px`, right: "auto", bottom: "auto", transform: `scale(${z})`, transformOrigin: "0 0" });
+    this.app.renderer.resolution = Math.min(4, this.baseRes * z);
+    this.app.resize();
+  }
+
   async init(host: HTMLElement): Promise<void> {
-    await this.app.init({ resizeTo: host, background: "#0c0f12", backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: Math.min(device.touch ? 2 : 3, window.devicePixelRatio || 1), roundPixels: true });
+    this.host = host;
+    this.baseRes = Math.min(device.touch ? 2 : 3, window.devicePixelRatio || 1);
+    await this.app.init({ resizeTo: host, background: "#0c0f12", backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: this.baseRes, roundPixels: true });
     host.appendChild(this.app.canvas);
     Object.assign(this.app.canvas.style, { position: "absolute", inset: "0" }); // over the 3D world's canvas
     this.app.stage.addChild(this.stage);

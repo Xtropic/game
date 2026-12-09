@@ -6,7 +6,7 @@
 //   View  auto battle                        Menu  the menu
 // The right stick moves an on-screen pointer for anything you would otherwise click or tap (army orders,
 // on-screen buttons); while the pointer shows, A clicks where it points. It hides again after a few seconds.
-import { padState, type Action, type Input } from "./input";
+import { markPad, type Action, type Input } from "./input";
 
 const BUTTONS: Partial<Record<number, Action>> = { 0: "confirm", 1: "cancel", 2: "sing", 3: "company", 4: "notes", 5: "ledger", 6: "timing", 7: "run", 8: "auto", 9: "menu", 12: "up", 13: "down", 14: "left", 15: "right" };
 const DIRS: Action[] = ["up", "down", "left", "right"];
@@ -34,7 +34,8 @@ export class Gamepads {
   /** Read every connected pad. Call once per rendered frame with the seconds since the last call. */
   poll(dt: number): void {
     this.clock += dt;
-    const pads = typeof navigator !== "undefined" && navigator.getGamepads ? [...navigator.getGamepads()].filter((p): p is Gamepad => !!p && p.connected) : [];
+    let pads: Gamepad[] = [];
+    try { pads = typeof navigator !== "undefined" && navigator.getGamepads ? [...navigator.getGamepads()].filter((p): p is Gamepad => !!p && p.connected) : []; } catch { /* a page that may not read pads (a frame's permissions) */ }
     if (!pads.length) { if (this.down.size) this.releaseAll(); return; }
     const want = new Map<string, boolean>();
     let rx = 0, ry = 0, rsClick = false;
@@ -48,7 +49,7 @@ export class Gamepads {
     }
     // right stick: the pointer
     if (rx || ry) {
-      const c = this.target(); const w = c?.clientWidth ?? innerWidth, h = c?.clientHeight ?? innerHeight;
+      const r = this.target()?.getBoundingClientRect(); const w = r?.width || innerWidth, h = r?.height || innerHeight; // screen pixels, so a zoomed screen moves the same
       if (this.clock - this.pointerSeen > POINTER_SHOWS) { this.px = w / 2; this.py = h / 2; }
       const m = Math.hypot(rx, ry), sp = 1100 * Math.pow(Math.min(1, (m - DEAD) / (1 - DEAD)), 2) * dt / m;
       this.px = Math.max(0, Math.min(w - 1, this.px + rx * sp)); this.py = Math.max(0, Math.min(h - 1, this.py + ry * sp));
@@ -58,7 +59,7 @@ export class Gamepads {
     if (this.pointer) this.pointer.style.opacity = pointing ? "1" : "0";
     // A (or a right stick click) clicks while the pointer shows
     const click = (want.get("b0") && pointing) || rsClick;
-    if (click) padState.used = true;
+    if (click) markPad();
     if (click && !this.down.get("click")) { this.send("pointerdown"); this.pointerSeen = this.clock; }
     if (!click && this.down.get("click")) this.send("pointerup");
     if (click) want.set("click", true);
@@ -71,7 +72,7 @@ export class Gamepads {
     const before = new Set<Action>();
     for (const k of this.down.keys()) { const a = k[0] === "b" ? BUTTONS[Number(k.slice(1))] : k[0] === "s" ? (k.slice(1) as Action) : undefined; if (a) before.add(a); }
     for (const a of actions) {
-      if (!before.has(a)) { this.input.press(a); this.heldFor.set(a, 0); this.used = true; padState.used = true; continue; }
+      if (!before.has(a)) { this.input.press(a); this.heldFor.set(a, 0); this.used = true; markPad(); continue; }
       if (!DIRS.includes(a)) continue;
       // held direction repeats, so menus and battle lists can be scrolled
       const t = (this.heldFor.get(a) ?? 0) + dt; this.heldFor.set(a, t);

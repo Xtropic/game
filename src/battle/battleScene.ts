@@ -145,7 +145,7 @@ export class BattleScene implements Scene {
     if (h > w * 1.2) { // tall phone: stage near the top, the HUD takes the rest of the screen
       this.sy = Math.round(Math.min(h * (this.touchHud ? 0.06 : 0.12), this.touchHud ? 50 : 90)); hudH = Math.max(hudH, Math.round(h - this.sy - this.sh - 8));
     }
-    const res = Math.min(2, window.devicePixelRatio || 1);
+    const res = Math.min(2, (window.devicePixelRatio || 1) * (device.zoom || 1));
     const pw = Math.min(1800, Math.round(this.sw * res)), ph = Math.round((pw * 9) / 16);
     this.cv.width = pw; this.cv.height = ph; this.k = pw / CW;
     this.bg.width = pw; this.bg.height = ph;
@@ -557,7 +557,7 @@ export class BattleScene implements Scene {
     if (inp.wasPressed("guide") && !this.qte) { openGuide(this.game, "battles"); return; }
     this.dt = dt; this.time += dt;
     if (inp.wasPressed("timing")) this.toggleAuto();
-    if (inp.wasPressed("auto")) this.toggleAutoBattle();
+    if (inp.wasPressed("auto") || inp.wasPressed("notes")) this.toggleAutoBattle(); // View or LB on a pad
     // a cut-in runs on real time; a press cuts it short
     if (this.cut) { this.cut.t += dt; if (inp.wasPressed("confirm")) this.cut.t = 99; }
     if (this.impact) { this.impact.t += dt; if (this.impact.t > IMPACT_LENGTH) this.impact = null; }
@@ -710,7 +710,7 @@ export class BattleScene implements Scene {
       t.x = x + 20 + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
-    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} or tap to go on` : `Press ${keyFor("confirm")} or tap to try again`) : ks.length ? this.entry(ks[this.cursor]).note + (this.mode === "target" && !this.touchHud ? "   ·   Esc to go back" : "") : "";
+    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} or tap to go on` : `Press ${keyFor("confirm")} or tap to try again`) : ks.length ? this.entry(ks[this.cursor]).note + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
     // party
