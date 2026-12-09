@@ -112,5 +112,8 @@ await nextFight("scouts");
 if (!(await nextFight("skarra"))) fail("Lee never burst into God Lee against Skarra");
 await choose(0); await read();
 await expect("Part 1 ends: off to Cloudspire", (s) => s.ended || s.stage === "g13");
+const notes = await page.evaluate(() => Object.keys(window.__lull.game.flags).filter((k) => k.startsWith("learned.")));
+console.log("field notes:", notes.join(", "));
+if (!notes.includes("learned.meteorite") || !notes.includes("learned.lever")) fail("field notes for the meteorite and the lever were not written");
 if (errors.length) fail("page errors: " + errors.slice(0, 5).join(" | "));
 await browser.close(); server.close();

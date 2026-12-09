@@ -471,7 +471,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.lineDone = done;
     // the story itself explains new words as they come up; Rhea's notebook (J) quietly keeps a note of each one
     const t = newTerm(text, (id) => !!this.flags[`learned.${id}`]);
-    if (t) this.flags[`learned.${t.id}`] = true;
+    if (t) { this.flags[`learned.${t.id}`] = true; if (GODLEE) this.toast(`New page in Lee's field notes: ${t.name} (${keyFor("notes")})`); }
     this.dialog.show({ who, name, text });
   }
   choose(prompt: string, options: { label: string; hint?: string }[], done: (i: number) => void): void { this.choiceDone = done; this.dialog.choose({ who: "narrator", name: "", text: prompt }, options); }

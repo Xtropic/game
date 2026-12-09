@@ -24,6 +24,7 @@ const SWAPS: [RegExp, string][] = GODLEE ? [
   [/\bkith\b/g, "critters"], [/\bKith\b/g, "Critters"],
   [/\bShe always goes\b/g, "He always goes"], [/\bwith her\b/g, "with him"], [/\bat her side\b/g, "at his side"],
   [/\bwhile she's\b/g, "while he's"], [/\bshe first\b/g, "he first"],
+  [/^Notes$/, "Lee's field notes"],
   [/\bSing\b/g, "Whistle"], [/\bsing\b/g, "whistle"],
 ] : [];
 

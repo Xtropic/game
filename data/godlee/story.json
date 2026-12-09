@@ -801,11 +801,39 @@
    },
    {
     "say": "rhea",
-    "text": "\"Have you ever seen one land?\""
+    "text": "\"They're not really stars. They're bits of space rock burning up in the air. Have you ever seen one land?\""
    },
    {
     "say": "fisher",
-    "text": "\"Seen one? Lad, I've seen nothing but fish for sixty years.\""
+    "text": "\"Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning, the Moon's pulling it away.\""
+   },
+   {
+    "if": {
+     "not": "glWater"
+    },
+    "then": [
+     {
+      "say": "fisher",
+      "text": "\"See them sea cliffs? Hard rock. And the sea's only water. But it's winning. The cliffs are always falling, a bit every winter.\""
+     },
+     {
+      "say": "fisher",
+      "text": "\"There was a wise old fellow, Laozi, a long way off and a long time ago. Said nothing's softer than water, and nothing beats it at wearing down the hard things.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"So soft can beat hard. If it keeps going.\""
+     },
+     {
+      "say": "fisher",
+      "text": "\"Now you're thinking like the sea.\""
+     },
+     {
+      "set": {
+       "glWater": true
+      }
+     }
+    ]
    }
   ],
   "mo": [
@@ -954,7 +982,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"Charlee! Wait for me!\""
+    "text": "\"It went east. The sun sets in the west, so east is... away from the sunset. Charlee! Wait for me!\""
    },
    {
     "stage": "g4"
@@ -1077,7 +1105,11 @@
    },
    {
     "say": "rhea",
-    "text": "\"It's a star. It's an actual star. Charlee, a real star fell out of the sky and nobody saw it but us.\""
+    "text": "\"It's a meteorite. A real one! Look, that black skin is fusion crust. It melts like that coming down through the air, it's going so fast.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Charlee, a piece of space fell out of the sky and nobody saw it but us.\""
    },
    {
     "choose": "The star is humming.",
@@ -1352,7 +1384,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"Levers. Always levers.\""
+      "text": "\"A lever. Push the long end, and the short end does the heavy work. Give me a long enough plank and I could shift the whole harbour.\""
      },
      {
       "say": "",
@@ -1525,7 +1557,11 @@
    },
    {
     "say": "rhea",
-    "text": "\"Mo! Remember my pop-bangs? Top shelf, red box. Throw me the box!\""
+    "text": "\"Mo! My pop-bangs! Top shelf, red box. Throw me the box!\""
+   },
+   {
+    "say": "",
+    "text": "Pop-bangs: a little bottle, baking soda, vinegar and a cork. Shake it, and the gas has nowhere to go but out, all at once."
    },
    {
     "say": "",

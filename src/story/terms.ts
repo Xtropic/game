@@ -1,9 +1,11 @@
+import { GODLEE } from "../edition/edition";
+import { FIELD_NOTES } from "../edition/fieldNotes";
 // Words a new player can't be expected to know. The first time one turns up in a line, a short note explains it
 // under the dialogue box, and it goes into the notes (J) for later. A note only says what Rhea knows at that
 // point: nothing about where the story goes.
 export interface Term { id: string; name: string; match: RegExp; note: string; }
 
-export const TERMS: Term[] = [
+const LULL_TERMS: Term[] = [
   { id: "lull", name: "Lull", match: /\blulls?\b/i, note: "A small leech-like creature worn on the side of the neck. While it feeds, it numbs pain. The Guild sells them, and each one dies after about a month, so you need another." },
   { id: "raw", name: "The raw", match: /\bthe raw\b/i, note: "The sickness that comes when a lull drops off and isn't replaced: shaking, sweats and pain, for days." },
   { id: "rings", name: "Rings", match: /\b(round scars|lull rings?|rings on (his|her|the|your) neck|ring scars?|leaves its ring|(eight|nine|ten|eleven|twelve|\d+) rings)\b/i, note: "Each lull leaves a small round scar on the neck when it falls off. People can tell how long someone has worn lulls by counting them." },
@@ -38,6 +40,9 @@ export const TERMS: Term[] = [
   { id: "college", name: "The College of Physicians", match: /\bCollege\b/, note: "Ostrel's doctors, at Hollin. They license who may treat the sick, and advise the Crown on medicine." },
   { id: "pennylull", name: "Penny lull", match: /\bpenny lulls?\b/i, note: "A small, cheap lull the Guild sells to workers in yards and mills, so they don't feel what the work does to them." },
 ];
+
+/** God Lee has Lee's field notes instead of The Lull's words. */
+export const TERMS: Term[] = GODLEE ? FIELD_NOTES : LULL_TERMS;
 
 /** The first term in `text` the player hasn't been told about yet. */
 export function newTerm(text: string, seen: (id: string) => boolean): Term | undefined {

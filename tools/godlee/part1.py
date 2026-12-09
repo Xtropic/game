@@ -134,8 +134,15 @@ S["baker"] = [
 ]
 S["fisher"] = [
     say("fisher", "Clear sky tonight. Good for lanterns. Good for falling stars too, my old mum used to say."),
-    say(LEE, "Have you ever seen one land?"),
-    say("fisher", "Seen one? Lad, I've seen nothing but fish for sixty years."),
+    say(LEE, "They're not really stars. They're bits of space rock burning up in the air. Have you ever seen one land?"),
+    say("fisher", "Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning, the Moon's pulling it away."),
+    iff({"not": "glWater"}, [
+        say("fisher", "See them sea cliffs? Hard rock. And the sea's only water. But it's winning. The cliffs are always falling, a bit every winter."),
+        say("fisher", "There was a wise old fellow, Laozi, a long way off and a long time ago. Said nothing's softer than water, and nothing beats it at wearing down the hard things."),
+        say(LEE, "So soft can beat hard. If it keeps going."),
+        say("fisher", "Now you're thinking like the sea."),
+        sett(glWater=True),
+    ]),
 ]
 S["mo"] = [
     say("mo", "Lee! Is that the Launcher? Can I press the button? Can I? I won't break it."),
@@ -179,7 +186,7 @@ S["contest"] = [
                {"set": {"glCalm": True}},
            ])),
     n("Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square toward the east road."),
-    say(LEE, "Charlee! Wait for me!"),
+    say(LEE, "It went east. The sun sets in the west, so east is... away from the sunset. Charlee! Wait for me!"),
     stage("g4"),
 ]
 
@@ -217,7 +224,8 @@ S["star"] = [
     say(LEE, "Charlee... stay behind me."),
     n("Charlee does not stay behind Lee. Charlee never stays behind Lee."),
     n("In a little crater lies a stone the size of an apple, glowing gold, humming softly, warm as bread."),
-    say(LEE, "It's a star. It's an actual star. Charlee, a real star fell out of the sky and nobody saw it but us."),
+    say(LEE, "It's a meteorite. A real one! Look, that black skin is fusion crust. It melts like that coming down through the air, it's going so fast."),
+    say(LEE, "Charlee, a piece of space fell out of the sky and nobody saw it but us."),
     choose("The star is humming.",
            opt("Pick it up", [n("Lee picks it up.")]),
            opt("Poke it with a stick first", [n("Lee pokes it with a stick. Nothing happens. He picks it up.")])),
@@ -287,7 +295,7 @@ S["crumbJob"] = [
 S["flourCart"] = [
     iff({"flag": "glFlourAsked", "not": "glFlour"}, [
         n("The cart's wheel is jammed against a step. Lee jams a plank under it, leans on the end, and the cart pops free."),
-        say(LEE, "Levers. Always levers."),
+        say(LEE, "A lever. Push the long end, and the short end does the heavy work. Give me a long enough plank and I could shift the whole harbour."),
         n("He heaves a sack of flour onto his shoulder and nearly falls over."),
         sett(glFlour=True),
     ], [n("Crates of this and that.")]),
@@ -329,7 +337,8 @@ S["greyShip"] = [
     choose("The scout is walking toward Charlee.",
            opt("\"Just a stone. He likes stones.\"", [say("scout", "Then he won't mind giving it to me.")]),
            opt("\"Leave my dog alone!\"", [say("scout", "Brave. Stupid, but brave.")])),
-    say(LEE, "Mo! Remember my pop-bangs? Top shelf, red box. Throw me the box!"),
+    say(LEE, "Mo! My pop-bangs! Top shelf, red box. Throw me the box!"),
+    n("Pop-bangs: a little bottle, baking soda, vinegar and a cork. Shake it, and the gas has nowhere to go but out, all at once."),
     n("Mo runs. The scouts draw grey batons that hum like angry bees."),
     {"battle": "gl-scouts", "win": [
         n("The last scout sits down hard in the horse trough, spluttering."),
