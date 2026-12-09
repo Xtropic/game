@@ -1908,55 +1908,63 @@
    },
    {
     "say": "",
-    "text": "Mum shifts baby Loughlan on her shoulder. He is wearing a brown tweed flat cap that comes down over his eyes."
+    "text": "Mum shifts baby Loughlan on her shoulder. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."
    },
    {
     "say": "rhea",
-    "text": "\"Is that... my cap? I lost it when I... when the light...\""
+    "text": "\"Whose hat is that?\""
    },
    {
     "say": "mum",
-    "text": "\"Found it in the square. He wouldn't let go of it. He's been collecting all morning. That's the Mayor's spare top hat in the pram, and I don't know whose that bobble hat is.\""
+    "text": "\"Mrs Crumb's. And the green one in the pram is Old Salt's, and the stripy one is the Mayor's winter hat. He's been collecting all morning.\""
    },
    {
     "say": "dad",
-    "text": "\"Three weeks old and already the best hat thief in Puddlebrook.\""
+    "text": "\"Everyone came round to see if you were all right. Nobody left with their hat.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"He just doesn't like a cold head. Do you, my love?\""
    },
    {
     "say": "",
-    "text": "Loughlan grips the brim with both fists, very pleased with himself."
+    "text": "Loughlan grips the bobble with both fists, very pleased with himself, and refuses to discuss it."
    },
    {
-    "choose": "Loughlan has Lee's cap.",
+    "choose": "Loughlan has a pram full of other people's hats.",
     "options": [
      {
-      "label": "\"Keep it, little man. It suits you.\"",
+      "label": "\"Let him keep them. He's cold.\"",
       "do": [
        {
         "say": "rhea",
-        "text": "\"Keep it, little man. You can give it back when I'm home.\""
+        "text": "\"Let him keep them. He's three weeks old. He needs them more than the Mayor does.\""
        },
        {
         "say": "",
-        "text": "Loughlan makes a small, satisfied noise. The cap is his now. Everyone knows this."
+        "text": "Loughlan makes a small, satisfied noise. The hats are his now. Everyone in Puddlebrook knows this."
        },
        {
         "set": {
-         "glCapToLoughlan": true
+         "glHatsKept": true
         }
        }
       ]
      },
      {
-      "label": "Swap him for the bobble hat",
+      "label": "\"I'll take them back later.\"",
       "do": [
        {
+        "say": "rhea",
+        "text": "\"I'll take them back later. Probably. If he lets go.\""
+       },
+       {
         "say": "",
-        "text": "Lee carefully swaps the flat cap for the bobble hat. Loughlan considers this, decides a hat is a hat, and goes back to sleep."
+        "text": "Loughlan does not let go."
        },
        {
         "set": {
-         "glCapKept": true
+         "glHatsBack": true
         }
        }
       ]
