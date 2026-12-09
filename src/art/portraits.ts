@@ -8,12 +8,15 @@
 import { CAST, drawFig, setScale } from "../battle/art";
 import { EVEN, pickPortrait, portraitKeys, type Build } from "./build";
 import { recruit } from "../cast/recruits";
+import { GODLEE } from "../edition/edition";
 
 /** Faces are kept for people who matter (Mathew 2026-11-27): the party, every recruit, recruited kith and the story's
  * named principals and rulers. Townsfolk, soldiers, runners and other passing speakers talk with no portrait. */
 const OF_NOTE = new Set(["rhea", "ash", "maren", "rook", "halloran", "varro", "davin", "hessa", "tobin", "tam", "wren", "child",
   "reeve", "provost", "speaker", "councillor", "king"]);
-export const ofNote = (id: string): boolean => OF_NOTE.has(id) || !!recruit(id) || id.startsWith("kith-");
+/** God Lee: the family and the story's named people all have faces. */
+const GL_NOTE = new Set(["rhea", "ash", "jude", "loughlan", "mum", "dad", "mo", "mayor", "baker", "fisher", "pottle", "skarra"]);
+export const ofNote = (id: string): boolean => (GODLEE ? GL_NOTE.has(id) : OF_NOTE.has(id)) || !!recruit(id) || id.startsWith("kith-");
 
 const BG: Record<string, [string, string]> = {
   rhea: ["#3a2a22", "#8a5a40"],
