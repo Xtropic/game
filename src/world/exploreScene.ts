@@ -1231,6 +1231,12 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** Read-only view for tests and debugging. */
+  /** Android's Back button: on the open world (nothing else showing) it opens the menu; anywhere else it is Esc. */
+  backOpensMenu(): boolean {
+    return this.game.scenes.top === this && !this.fading && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open
+      && !this.base.open && !this.shop.open && !this.ring.open && !this.ended && !this.dialog.open && !this.runner.busy;
+  }
+
   debug() {
     return { three: this.w3 && !this.world.visible ? this.w3.moodNow : null, map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing, dialog: this.dialog.text, note: this.dialog.noteShown, choosing: this.dialog.choosing, speaking: this.dialog.speaking, zoom: this.zoom,
       region: this.map.regionAt(...this.feetTile()), stage: String(this.flags.stage ?? ""), objective: this.objective.text, followers: this.followers.map((f) => f.id), seen: this.followers.filter((f) => f.sprite.visible).map((f) => f.id), busy: this.runner.busy, fading: !!this.fading, ended: !!this.ended, hp: this.hp, joining: this.joins.showing };
