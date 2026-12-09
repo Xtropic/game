@@ -4,7 +4,9 @@
  "backdrop": "meadow",
  "intro": [
   "Thornpups: prickly, hungry and very rude.",
-  "Charlee fights beside Lee. Time your hits as the ring closes."
+  "Wrench combo: press in time as each ring closes, and the string keeps going.",
+  "Squirt a thornpup (Wet), then Zap it. Water carries electricity!",
+  "Uppercut one into the air, and Charlee will leap for it."
  ],
  "won": "The thornpups run for it",
  "lost": "Chased back down the path",
@@ -16,9 +18,11 @@
    "side": "ally",
    "row": "front",
    "skills": [
-    "strike",
-    "sing",
-    "smoke"
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
    ],
    "at": [
     86,

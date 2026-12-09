@@ -534,12 +534,14 @@ def unit(id, name, look, side, row, at, skills, **kw):
     u.update(kw)
     return u
 
-LEE_U = unit(LEE, "Lee", LEE, "ally", "front", [86, 94], ["strike", "sing", "smoke"], cast=LEE, hp=50)
+LEE_U = unit(LEE, "Lee", LEE, "ally", "front", [86, 94], ["gl.combo", "gl.launch", "gl.squirt", "gl.zap", "sing"], cast=LEE, hp=50)
+# Battles 2.0: the scouts are where Lee's Lantern Night gadget bag opens up
+LEE_U2 = dict(LEE_U, skills=["gl.combo", "gl.launch", "gl.sweep", "gl.shove", "gl.squirt", "gl.zap", "gl.popbang", "gl.lantern", "smoke"])
 CHARLEE_U = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=30, kith=True, bonded=LEE)
 battles = {
     "gl-thornpups": {
         "id": "gl-thornpups", "name": "Thornpups on the cliff path", "backdrop": "meadow",
-        "intro": ["Thornpups: prickly, hungry and very rude.", "Charlee fights beside Lee. Time your hits as the ring closes."],
+        "intro": ["Thornpups: prickly, hungry and very rude.", "Wrench combo: press in time as each ring closes, and the string keeps going.", "Squirt a thornpup (Wet), then Zap it. Water carries electricity!", "Uppercut one into the air, and Charlee will leap for it."],
         "won": "The thornpups run for it", "lost": "Chased back down the path",
         "units": [LEE_U, CHARLEE_U,
                   unit("tp1", "Thornpup", "reedcat:#b8864a", "foe", "front", [168, 100], ["nip"], hp=14, kith=True, level=1),
@@ -548,9 +550,9 @@ battles = {
     },
     "gl-scouts": {
         "id": "gl-scouts", "name": "Gloom scouts in the square", "backdrop": "yard",
-        "intro": ["Gloom scouts: grey armour, humming batons.", "Lee's pop-bang blinds a scout so it loses its move, and blinded foes take ambush hits."],
+        "intro": ["Gloom scouts: grey armour, humming batons.", "New gadgets! Pop-bang (Fizzy) plus Lantern flick (Hot) makes gas burst: Pop!", "Sweep a scout's legs (Wobbly), then Shove it into the next one.", "Block perfectly when they swing, and Lee hits straight back."],
         "won": "The scouts are beaten", "lost": "Knocked down in the square",
-        "units": [LEE_U, CHARLEE_U,
+        "units": [LEE_U2, CHARLEE_U,
                   unit("sc1", "Gloom scout", "scout", "foe", "front", [168, 96], ["baton"], cast="warden", hp=16, level=1),
                   unit("sc2", "Gloom scout", "scout", "foe", "front", [192, 118], ["baton"], cast="warden", hp=16, level=1),
                   unit("sc3", "Gloom scout", "scout", "foe", "back", [222, 102], ["baton"], cast="warden", hp=14, level=1)],
@@ -559,7 +561,8 @@ battles = {
         "id": "gl-skarra", "name": "Commander Skarra", "backdrop": "yard",
         "intro": ["Commander Skarra. Far stronger than Lee.", "She wants Charlee."],
         "won": "The Armada flees", "lost": "Skarra is too strong",
-        "units": [LEE_U, CHARLEE_U,
+        "mustBurst": True,
+        "units": [LEE_U2, CHARLEE_U,
                   unit("skarra", "Commander Skarra", "skarra", "foe", "front", [180, 104], ["baton"], cast="warden", hp=140, level=8)],
     },
 }

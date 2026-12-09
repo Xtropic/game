@@ -1,4 +1,17 @@
 {
- "rhea": { "file": "rhea.webp", "rig": "person", "h": 54 },
- "godlee": { "file": "godlee.webp", "rig": "person", "h": 54 }
+ "rhea": {
+  "file": "rhea.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "godlee": {
+  "file": "godlee.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "ash": {
+  "file": "ash.webp",
+  "rig": "beast",
+  "h": 40
+ }
 }

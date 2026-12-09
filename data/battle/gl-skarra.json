@@ -8,6 +8,7 @@
  ],
  "won": "The Armada flees",
  "lost": "Skarra is too strong",
+ "mustBurst": true,
  "units": [
   {
    "id": "rhea",
@@ -16,8 +17,14 @@
    "side": "ally",
    "row": "front",
    "skills": [
-    "strike",
-    "sing",
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
     "smoke"
    ],
    "at": [

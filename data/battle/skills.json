@@ -528,5 +528,104 @@
    12
   ],
   "icon": "sword"
+ },
+ "gl.combo": {
+  "name": "Wrench combo",
+  "note": "A 3-hit string: keep hitting in time to keep it going",
+  "kind": "melee",
+  "dmg": [
+   7,
+   10
+  ],
+  "beat": [
+   3,
+   5
+  ],
+  "hits": 3,
+  "icon": "sword"
+ },
+ "gl.launch": {
+  "name": "Gadget uppercut",
+  "note": "2 hits; knocks the foe up into the air (Airborne). Charlee loves an airborne foe",
+  "kind": "melee",
+  "dmg": [
+   4,
+   6
+  ],
+  "beat": [
+   3,
+   4
+  ],
+  "hits": 2,
+  "apply": "airborne"
+ },
+ "gl.sweep": {
+  "name": "Leg sweep",
+  "note": "2 hits; leaves the foe Wobbly. Then shove it",
+  "kind": "melee",
+  "dmg": [
+   4,
+   6
+  ],
+  "beat": [
+   2,
+   3
+  ],
+  "hits": 2,
+  "apply": "wobbly"
+ },
+ "gl.shove": {
+  "name": "Shove kick",
+  "note": "Knocks a foe back. Into whoever is behind it, if it's wobbly",
+  "kind": "melee",
+  "dmg": [
+   5,
+   7
+  ],
+  "knock": true
+ },
+ "gl.squirt": {
+  "name": "Squirt bottle",
+  "note": "Soaks a foe (Wet). Water carries electricity...",
+  "kind": "ranged",
+  "dmg": [
+   2,
+   3
+  ],
+  "proj": "drop",
+  "apply": "wet"
+ },
+ "gl.zap": {
+  "name": "Zap glove",
+  "note": "A static zap (Charged). Try it on something wet",
+  "kind": "ranged",
+  "dmg": [
+   4,
+   6
+  ],
+  "proj": "zap",
+  "apply": "charged"
+ },
+ "gl.popbang": {
+  "name": "Pop-bang",
+  "note": "Baking soda and vinegar: covers a foe in fizz (Fizzy). Add heat...",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "pot",
+  "apply": "fizzy"
+ },
+ "gl.lantern": {
+  "name": "Lantern flick",
+  "note": "Flicks hot lantern oil (Hot)",
+  "kind": "ranged",
+  "dmg": [
+   4,
+   6
+  ],
+  "proj": "ember",
+  "apply": "hot"
  }
 }

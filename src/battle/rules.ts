@@ -39,7 +39,13 @@ export type SkillKind = "melee" | "ranged" | "pounce" | "heal" | "stun" | "guard
 export interface SkillDef { name: string; note: string; kind: SkillKind; dmg?: [number, number]; amt?: number; ally?: boolean; proj?: string; icon?: string;
   /** Finishers, arts and crafted arts: who they reach (the chosen foe, the front line, or every foe), whether the
    *  chosen foe also loses its move, and how much harder they shake the foes' nerve. */
-  area?: "one" | "front" | "all"; stun?: boolean; shake?: number; }
+  area?: "one" | "front" | "all"; stun?: boolean; shake?: number;
+  /** God Lee only (Battles 2.0): the science state this move leaves on a foe, how many timed beats its combo
+   *  string has (each beat after the first lands only if the one before was good), the damage of the later beats,
+   *  and whether it knocks a foe back. */
+  apply?: SciState; hits?: number; beat?: [number, number]; knock?: boolean; }
+/** Science states (God Lee only). Two that meet set off a reaction (REACTIONS). */
+export type SciState = "wet" | "charged" | "hot" | "cold" | "fizzy" | "sticky" | "dazzled" | "airborne" | "wobbly";
 export type SkillBook = Record<string, SkillDef>;
 
 /** A fighter. `cast` links a character's attributes (data/cast/attributes.json); without one (kith), it counts
@@ -48,7 +54,10 @@ export interface UnitDef { id: string; name: string; look: string; side: Side; r
   /** A wild kith's kind and temperament: the song reaches each temperament differently, and a calmed one may be won over. */
   species?: string; temperament?: Temperament; }
 export interface BattleDef { id: string; name: string; backdrop: string; intro: string[]; units: UnitDef[]; /** Banner when the fight is won, and when the party is driven back. */ won?: string; lost?: string;
-  /** The hero and whoever travels with them fight it; only the foes in `units` are used. */ party?: boolean; }
+  /** The hero and whoever travels with them fight it; only the foes in `units` are used. */ party?: boolean;
+  /** God Lee: a story fight the hero can't win until the Light bursts out of him. The foes can't be brought below
+   *  a third of their health or broken before that; the first time they would be, the Light is forced. */
+  mustBurst?: boolean; }
 
 export interface Intent { skill: string; target: string; }
 export interface Unit extends UnitDef {
@@ -70,6 +79,9 @@ export interface Unit extends UnitDef {
   intent: Intent | null;
   /** The move this foe used last, so it doesn't repeat a trick every round. */
   lastSkill?: string;
+  /** God Lee only: science states left on this fighter (rounds left), and rounds it stays cracked (takes x1.5). */
+  states?: Partial<Record<SciState, number>>;
+  brittle?: number;
 }
 
 export type Phase = "ally" | "foe" | "won" | "lost";
@@ -140,6 +152,10 @@ export type BattleEvent =
   | { t: "transform"; id: string }
   | { t: "dizzy"; id: string }
   | { t: "rout"; ids: string[] }
+  | { t: "state"; target: string; state: SciState }
+  | { t: "reaction"; target: string; name: string; note: string }
+  | { t: "combo"; by: string; n: number }
+  | { t: "counter"; by: string; target: string }
   | { t: "end"; result: "won" | "lost" };
 
 export type Rng = () => number;
@@ -308,6 +324,7 @@ export function targetsFor(s: BattleState, book: SkillBook, u: Unit, k: string):
 /** How many timed presses a move asks for (0 means it just happens). */
 export function pressesFor(book: SkillBook, k: string): number {
   const kind = book[k].kind;
+  if (book[k].hits) return book[k].hits!;
   return kind === "song" ? 3 : kind === "melee" || kind === "ranged" || kind === "pounce" || kind === "call" || kind === "finisher" || kind === "art" || kind === "craft" ? 1 : 0;
 }
 
@@ -352,12 +369,13 @@ function addBond(s: BattleState, n: number, ev: BattleEvent[]): void {
   if (was < 100 && s.bond >= 100) ev.push({ t: "bondReady" });
 }
 
-function damage(book: SkillBook, u: Unit, k: string, t: Unit, g: Grade, rng: Rng): { amt: number; tags: string[] } {
+function damage(book: SkillBook, u: Unit, k: string, t: Unit, g: Grade, rng: Rng, range?: [number, number]): { amt: number; tags: string[] } {
   let m = gradeMult(g); const tags: string[] = [];
   m *= party.power(statsOf(u), statsOf(t), book[k].kind === "ranged" ? "ranged" : "melee") * u.weapon;
   if (t.stunned) { m *= u.stats ? party.ambush(u.stats) : 1.4; tags.push("Ambush"); }
   if (u.steady) { m *= 1.5; u.steady = false; tags.push("Steadied"); }
-  return { amt: Math.round(roll(rng, book[k].dmg ?? [1, 1]) * m), tags };
+  if (t.brittle) { m *= 1.5; tags.push("Cracked"); }
+  return { amt: Math.round(roll(rng, range ?? book[k].dmg ?? [1, 1]) * m), tags };
 }
 
 /** Who a finisher, art or crafted art reaches: the chosen foe, the chosen foe's row, or every foe. */
@@ -377,6 +395,7 @@ function bigDamage(sk: SkillDef, u: Unit, t: Unit, g: Grade, rng: Rng, weapon: n
   let m = gradeMult(g) * Math.max(0.6, Math.min(2.6, (artStat(sk, a) + 12) / ((sk.kind === "art" ? tg.nerve : tg.grit) + 12)));
   if (sk.kind === "finisher") m *= weapon;
   if (t.stunned) { m *= party.ambush(a); tags.push("Ambush"); }
+  if (t.brittle) { m *= 1.5; tags.push("Cracked"); }
   return { amt: Math.round(roll(rng, sk.dmg ?? [10, 14]) * m), tags };
 }
 
@@ -391,13 +410,17 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   if (!t.stunned && rng() < party.dodge(statsOf(t), statsOf(by))) { ev.push({ t: "dodge", by: by.id, target: t.id }); s.log.push(`${t.name} slips ${by.name}'s blow.`); return t; }
   t.hp = Math.max(0, t.hp - amt);
   const sp = s.spark;
+  if (sp && s.def.mustBurst && t.side === "foe" && sp.burst === 0 && sp.stage < 4 && t.hp < t.maxHp / 3) {
+    t.hp = Math.ceil(t.maxHp / 3);
+    if (sp.meter < 100) { s.log.push(`${t.name} shrugs it off, and grabs for Charlee.`); addSpark(s, 100, ev); }
+  }
   if (sp && t.side === "ally" && by.side === "foe" && (t.id === sp.hero || t.bonded === sp.hero)) {
     const dire = t.id === sp.hero ? t.hp < t.maxHp * 0.35 : t.hp === 0;
     addSpark(s, dire ? 100 : Math.round((amt / t.maxHp) * (sp.stage === 1 ? 150 : 110) * (t.bonded ? 1.3 : 1)), ev);
   }
   deed(s, by.id, "strike"); deed(s, t.id, redirected === "cover" ? "cover" : "struck");
   ev.push({ t: "hit", by: by.id, target: t.id, amt, tags, redirected, was: redirected ? target.id : undefined });
-  if (t.side === "foe") s.resolve = Math.max(0, s.resolve - (amt * 1.05 * party.shake(statsOf(by)) + (t.hp === 0 ? 15 : 0)) * (s.nerve ?? 1));
+  if (t.side === "foe") s.resolve = Math.max(sp && s.def.mustBurst && sp.burst === 0 && sp.stage < 4 ? 30 : 0, s.resolve - (amt * 1.05 * party.shake(statsOf(by)) + (t.hp === 0 ? 15 : 0)) * (s.nerve ?? 1));
   s.log.push(`${by.name} hits ${t.name} for ${amt}.${t.hp === 0 ? ` ${t.name} goes down.` : ""}`);
   if (t.hp === 0 && t.bonded) { t.gone = true; ev.push({ t: "bolt", id: t.id }); s.log.push(`${t.name} bolts back up the trail. He'll find you after.`); }
   else if (t.hp === 0) { t.intent = null; ev.push({ t: "down", id: t.id }); }
@@ -443,14 +466,37 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
     case "melee": case "ranged": case "pounce": {
       if (ally) {
         const d = damage(book, u, k, t, g, rng);
-        const landed = hit(s, u, t, d.amt, d.tags, ev, rng);
-        addBond(s, g === "perfect" ? 25 : g === "good" ? 10 : 0, ev);
-        addFocus(s, u, focusFor(g, 30, 15));
-        const kin = isGood(g) && alive(landed) && sk.kind === "melee" ? kithOf(s, u) : undefined;
-        if (kin) { ev.push({ t: "follow", by: kin.id, target: landed.id }); const f = damage(book, kin, "follow", landed, "none", rng); hit(s, kin, landed, f.amt, ["Follow-up", ...f.tags], ev, rng); }
+        let landed = hit(s, u, t, d.amt, d.tags, ev, rng), last = g;
+        if (sk.hits && sk.hits > 1) { // a combo string: every beat after the first lands only if the one before was good
+          let n = 1;
+          for (let i = 1; i < sk.hits && isGood(grades[i - 1] ?? "none") && alive(landed); i++) {
+            const gi = grades[i] ?? "none", b = damage(book, u, k, landed, gi, rng, sk.beat);
+            landed = hit(s, u, landed, Math.max(1, b.amt), [], ev, rng); n++; last = gi;
+          }
+          if (n > 1) ev.push({ t: "combo", by: u.id, n });
+        }
+        science(s, book, u, landed, k, ev, rng);
+        addBond(s, last === "perfect" ? 25 : last === "good" ? 10 : 0, ev);
+        addFocus(s, u, focusFor(last, 30, 15));
+        const kin = isGood(last) && alive(landed) && (sk.kind === "melee" || (s.spark && sk.kind === "ranged")) ? kithOf(s, u) : undefined;
+        if (kin) {
+          ev.push({ t: "follow", by: kin.id, target: landed.id });
+          const f = damage(book, kin, "follow", landed, "none", rng);
+          if (s.spark && landed.states?.airborne) { // team-up: Charlee glides up on his ears and brings them down
+            delete landed.states.airborne;
+            ev.push({ t: "reaction", target: landed.id, name: "Ear Glide Drop", note: "Charlee glides up on his ears and body-slams them down." });
+            hit(s, kin, landed, f.amt * 3, ["Team-up!", ...f.tags], ev, rng);
+          } else if (s.spark && sk.kind === "ranged") {
+            hit(s, kin, landed, f.amt + 2, ["Fetch and Fling", ...f.tags], ev, rng);
+          } else hit(s, kin, landed, f.amt, ["Follow-up", ...f.tags], ev, rng);
+        }
       } else {
         const brace = braceMult(g) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
-        hit(s, u, t, Math.max(1, Math.round(roll(rng, sk.dmg ?? [1, 1]) * brace * u.weapon * party.power(statsOf(u), statsOf(t), sk.kind === "ranged" ? "ranged" : "melee"))), [], ev, rng);
+        const struck = hit(s, u, t, Math.max(1, Math.round(roll(rng, sk.dmg ?? [1, 1]) * brace * u.weapon * party.power(statsOf(u), statsOf(t), sk.kind === "ranged" ? "ranged" : "melee"))), [], ev, rng);
+        if (s.spark && g === "perfect" && alive(struck) && !struck.bonded && alive(u) && sk.kind !== "ranged") { // God Lee: a perfect block turns straight into a counter
+          ev.push({ t: "counter", by: struck.id, target: u.id });
+          hit(s, struck, u, roll(rng, [3, 6]), ["Counter!"], ev, rng);
+        }
         addBond(s, g === "perfect" ? 20 : g === "good" ? 8 : 0, ev);
         addFocus(s, t, focusFor(g, 25, 12));
       }
@@ -481,6 +527,10 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
       s.bond = 0; deed(s, kin.id, "call"); ev.push({ t: "call", by: u.id, kith: kin.id }); s.log.push(`${u.name} calls. ${kin.name} comes.`);
       const line = targetsFor(s, book, u, "call");
       line.forEach((t2, i) => { if (!alive(t2)) return; const d = damage(book, kin, "call", t2, g, rng); hit(s, kin, t2, d.amt, i === 0 ? ["Call", ...d.tags] : d.tags, ev, rng); });
+      if (s.spark) { // God Lee: Charlee shakes himself dry over everyone (Puddle Shake)
+        ev.push({ t: "reaction", target: line[0]?.id ?? kin.id, name: "Puddle Shake", note: "Charlee shakes himself dry all over them. Everyone is wet." });
+        for (const t2 of line) if (alive(t2)) addState(t2, "wet", ev);
+      }
       break;
     }
     case "finisher": case "art": case "craft": {
@@ -496,6 +546,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
         const d = bigDamage(sk, u, t2, g, rng, by.weapon);
         const landed = hit(s, by, t2, d.amt, i === 0 ? [tag, ...d.tags] : d.tags, ev, rng);
         if (sk.stun && landed === t2 && alive(t2) && t2.id === t.id) { t2.stunned = true; ev.push({ t: "stun", by: by.id, target: t2.id }); }
+        if (i === 0) science(s, book, by, landed, k, ev, rng);
       }
       if (sk.shake) s.resolve = Math.max(0, s.resolve - (shakeWas - s.resolve) * (sk.shake - 1));
       break;
@@ -536,7 +587,11 @@ export function foeAct(s: BattleState, book: SkillBook, foeId: string, grade: Gr
 export function endRound(s: BattleState, book: SkillBook, rng: Rng): void {
   if (s.phase === "won" || s.phase === "lost") return;
   if (s.firstStrike) { s.firstStrike = false; s.phase = "ally"; s.turn = 0; skipBlinded(s); return; }
-  for (const u of s.units) { u.guardedBy = null; u.covered = false; }
+  for (const u of s.units) {
+    u.guardedBy = null; u.covered = false;
+    if (u.brittle) u.brittle--;
+    if (u.states) for (const k of Object.keys(u.states) as SciState[]) if (--u.states[k]! <= 0) delete u.states[k];
+  }
   s.round++; s.turn = 0; s.phase = "ally"; s.log.push(`Round ${s.round}.`);
   planIntents(s, book, rng);
   startRound(s);
@@ -629,4 +684,57 @@ export function autoChoice(s: BattleState, book: SkillBook, u: Unit): { skill: s
   }
   for (const k of ks) { const c = pick(k, foeFirst); if (c) return c; }
   return null;
+}
+
+// ---------------- Battles 2.0 (God Lee only): science states and reactions ----------------
+/** How long a state stays on a fighter, in rounds (it wears off at the end of each round). */
+export const STATE_ROUNDS = 2;
+export interface Reaction { name: string; on: SciState; add: SciState | "light" | "knock"; note: string; science: string; }
+/** Every reaction is real science; the Combo Book explains each one. */
+export const REACTIONS: Reaction[] = [
+  { name: "Shock Chain", on: "wet", add: "charged", note: "The zap jumps through every wet foe.", science: "Water with salts in it carries electricity, so a shock spreads through everything that's wet." },
+  { name: "Flash Freeze", on: "wet", add: "cold", note: "Frozen solid. It loses its move.", science: "Water freezes at 0 \u00b0C. Splash it, chill it, and it locks up." },
+  { name: "Thermal Crack", on: "hot", add: "cold", note: "Its armour cracks. It takes half as much again.", science: "Heating then suddenly cooling something hard makes it crack: thermal shock." },
+  { name: "Thermal Crack", on: "cold", add: "hot", note: "Its armour cracks. It takes half as much again.", science: "Heating then suddenly cooling something hard makes it crack: thermal shock." },
+  { name: "Pop!", on: "fizzy", add: "hot", note: "The gas bursts over the whole row.", science: "Heat makes gas expand. Trapped gas builds pressure until it bursts." },
+  { name: "Pop!", on: "hot", add: "fizzy", note: "The gas bursts over the whole row.", science: "Heat makes gas expand. Trapped gas builds pressure until it bursts." },
+  { name: "Sticky Slam", on: "airborne", add: "sticky", note: "It lands stuck fast and loses its move.", science: "Glue works by adhesion: it grips both surfaces and won't let go." },
+  { name: "Domino", on: "wobbly", add: "knock", note: "Knocked flying into the one behind it.", science: "Momentum passes on: a moving body pushes the next one along, like dominoes." },
+  { name: "Rainbow Glare", on: "dazzled", add: "light", note: "The Light splits into colours and blinds the whole row.", science: "A prism splits white light into all the colours of the rainbow." },
+  { name: "Overcharge", on: "charged", add: "light", note: "The Light rides the charge for a huge hit.", science: "Light and electricity are both forms of energy, and energy can change from one form to another." },
+];
+
+function addState(t: Unit, st: SciState, ev: BattleEvent[]): void {
+  (t.states ??= {})[st] = STATE_ROUNDS;
+  ev.push({ t: "state", target: t.id, state: st });
+}
+
+/** After a move lands: sets off a reaction if it meets a state already on the foe, else leaves its own state. */
+function science(s: BattleState, book: SkillBook, by: Unit, t: Unit, k: string, ev: BattleEvent[], rng: Rng): void {
+  if (!s.spark || !alive(t) || t.side === by.side) return;
+  const sk = book[k], adds: (SciState | "light" | "knock")[] = [];
+  if (sk.apply) adds.push(sk.apply);
+  if (sk.knock) adds.push("knock");
+  if (god(k)) adds.push("light");
+  for (const add of adds) {
+    const r = REACTIONS.find((x) => x.add === add && t.states?.[x.on]);
+    if (r) { react(s, by, t, r, ev, rng); return; }
+  }
+  if (sk.apply) addState(t, sk.apply, ev);
+}
+
+function react(s: BattleState, by: Unit, t: Unit, r: Reaction, ev: BattleEvent[], rng: Rng): void {
+  delete t.states![r.on];
+  ev.push({ t: "reaction", target: t.id, name: r.name, note: r.note });
+  s.log.push(`${r.name}! ${r.note}`);
+  const foes = sideOf(s, t.side).filter((x) => alive(x) && !x.bonded);
+  switch (r.name) {
+    case "Shock Chain": for (const x of [t, ...foes.filter((x) => x !== t && x.states?.wet)]) { if (x.states) delete x.states.wet; if (alive(x)) hit(s, by, x, roll(rng, [6, 9]), ["Shock Chain"], ev, rng); } break;
+    case "Flash Freeze": case "Sticky Slam": t.stunned = true; ev.push({ t: "stun", by: by.id, target: t.id }); break;
+    case "Thermal Crack": t.brittle = 3; break;
+    case "Pop!": for (const x of [t, ...foes.filter((x) => x !== t && x.row === t.row)]) if (alive(x)) hit(s, by, x, roll(rng, [7, 11]), ["Pop!"], ev, rng); break;
+    case "Domino": { const next = foes.find((x) => x !== t); hit(s, by, t, roll(rng, [3, 5]), ["Domino"], ev, rng); if (next && alive(next)) hit(s, by, next, roll(rng, [6, 9]), ["Domino"], ev, rng); break; }
+    case "Rainbow Glare": for (const x of foes.filter((x) => x.row === t.row)) { x.stunned = true; ev.push({ t: "stun", by: by.id, target: x.id }); } break;
+    case "Overcharge": hit(s, by, t, roll(rng, [10, 14]), ["Overcharge"], ev, rng); break;
+  }
 }

@@ -4,7 +4,9 @@
  "backdrop": "yard",
  "intro": [
   "Gloom scouts: grey armour, humming batons.",
-  "Lee's pop-bang blinds a scout so it loses its move, and blinded foes take ambush hits."
+  "New gadgets! Pop-bang (Fizzy) plus Lantern flick (Hot) makes gas burst: Pop!",
+  "Sweep a scout's legs (Wobbly), then Shove it into the next one.",
+  "Block perfectly when they swing, and Lee hits straight back."
  ],
  "won": "The scouts are beaten",
  "lost": "Knocked down in the square",
@@ -16,8 +18,14 @@
    "side": "ally",
    "row": "front",
    "skills": [
-    "strike",
-    "sing",
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
     "smoke"
    ],
    "at": [

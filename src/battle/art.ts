@@ -301,7 +301,7 @@ export function drawCat(g: CanvasRenderingContext2D, x: number, y: number, o: Po
 /** God Lee's Charlee: a scruffy golden puffhound, round body, short legs, huge floppy ears and a wagging tail. */
 export function drawCharlee(g: CanvasRenderingContext2D, x: number, y: number, o: Pose): void {
   const t = o.t, gait = o.run || 0, bob = o.run ? -Math.abs(Math.sin(gait)) * 1.2 : Math.sin(t * 2.2) * 0.25;
-  const coat = "#e0a858", coatS = "#b07a3a", cream = "#f6e2b8", ear = "#7a4a26";
+  const coat = "#f0dcb0", coatS = "#d08a48", cream = "#fbf4e6", ear = "#a8642e";
   g.save(); g.translate(U(x), U(y)); g.scale(K * 1.25 * (o.flip ? -1 : 1), K * 1.25);
   ell(g, 0, 0, 9, 1.5, "rgba(5,5,15,.45)");
   g.translate(0, bob); if (o.lunge) g.rotate(0.12);
@@ -382,6 +382,9 @@ export function dustFX(g: CanvasRenderingContext2D, x: number, y: number, v: num
 export function projFX(g: CanvasRenderingContext2D, type: string, x: number, y: number, ang: number) {
   g.save(); g.translate(U(x), U(y)); g.rotate(ang);
   if (type === "arrow") { g.lineCap = "round"; g.strokeStyle = "#e8e0d0"; g.lineWidth = U(0.45); g.beginPath(); g.moveTo(-U(9), 0); g.lineTo(0, 0); g.stroke(); g.fillStyle = "#cfd6dc"; g.beginPath(); g.moveTo(U(1.6), 0); g.lineTo(-U(0.4), -U(0.8)); g.lineTo(-U(0.4), U(0.8)); g.closePath(); g.fill(); g.fillStyle = "#b05040"; g.fillRect(-U(9.6), -U(0.9), U(1.6), U(0.6)); g.fillRect(-U(9.6), U(0.3), U(1.6), U(0.6)); }
+  else if (type === "drop") { g.fillStyle = INK; g.beginPath(); g.ellipse(0, 0, U(1.7), U(1.2), 0, 0, 7); g.fill(); g.fillStyle = "#5ab4ff"; g.beginPath(); g.ellipse(0, 0, U(1.3), U(0.9), 0, 0, 7); g.fill(); g.fillStyle = "rgba(160,215,255,.6)"; for (let i = 1; i < 4; i++) { g.beginPath(); g.arc(-U(i * 2), U((i % 2) * 0.5), U(0.5), 0, 7); g.fill(); } }
+  else if (type === "zap") { g.strokeStyle = "#fff6a0"; g.shadowColor = "#ffe23a"; g.shadowBlur = U(3); g.lineWidth = U(0.7); g.beginPath(); g.moveTo(-U(7), 0); g.lineTo(-U(4.5), -U(1.2)); g.lineTo(-U(2.5), U(1)); g.lineTo(0, -U(0.6)); g.lineTo(U(1.6), 0); g.stroke(); }
+  else if (type === "ember") { g.shadowColor = "#ff8a2a"; g.shadowBlur = U(3); ell(g, 0, 0, U(1.4), U(1.4), "#ff8a2a"); ell(g, 0, 0, U(0.8), U(0.8), "#ffe08a"); g.fillStyle = "rgba(255,140,40,.45)"; g.beginPath(); g.arc(-U(2.4), 0, U(0.9), 0, 7); g.arc(-U(4.2), 0, U(0.6), 0, 7); g.fill(); }
   else if (type === "pot") { ell(g, 0, 0, U(1.6), U(1.6), INK); ell(g, 0, 0, U(1.2), U(1.2), "#8a7a5a"); ell(g, -U(0.4), -U(0.4), U(0.4), U(0.4), "#c8b890"); }
   else { ell(g, 0, 0, U(1.1), U(1.1), INK); ell(g, 0, 0, U(0.8), U(0.8), "#9a9488"); g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = U(0.4); g.beginPath(); g.moveTo(-U(1.4), 0); g.lineTo(-U(7), 0); g.stroke(); }
   g.restore();
@@ -405,3 +408,32 @@ export function intentFX(g: CanvasRenderingContext2D, kind: string, x: number, y
 export function markerFX(g: CanvasRenderingContext2D, x: number, y: number, col = "#ffe39a") {
   g.fillStyle = col; g.strokeStyle = INK; g.lineWidth = U(0.4); g.beginPath(); g.moveTo(U(x - 2), U(y)); g.lineTo(U(x + 2), U(y)); g.lineTo(U(x), U(y + 2.4)); g.closePath(); g.fill(); g.stroke();
 }
+
+/** Battles 2.0 (God Lee): what each science state looks like on a fighter, and its short label. */
+export const STATE_LOOK: Record<string, { label: string; col: string }> = {
+  wet: { label: "WET", col: "#5ab4ff" }, charged: { label: "ZAP", col: "#ffe23a" }, hot: { label: "HOT", col: "#ff7a2a" }, cold: { label: "COLD", col: "#bfefff" },
+  fizzy: { label: "FIZZ", col: "#b8f0a0" }, sticky: { label: "STUCK", col: "#d8a8f0" }, dazzled: { label: "DAZZLE", col: "#fff4c0" }, airborne: { label: "UP", col: "#ffffff" }, wobbly: { label: "WOBBLE", col: "#ffb8d8" },
+};
+/** Little particles that keep playing while a state is on a fighter (x, y = feet). */
+export function stateFX(g: CanvasRenderingContext2D, st: string, x: number, y: number, t: number) {
+  g.save();
+  for (let i = 0; i < 4; i++) {
+    const ph = (t * 1.3 + i * 0.25) % 1, ox = (hash2(i, 3) - 0.5) * 14;
+    if (st === "wet") { g.fillStyle = `rgba(90,180,255,${0.9 - ph * 0.8})`; g.beginPath(); g.ellipse(U(x + ox), U(y - 26 + ph * 24), U(0.6), U(0.9), 0, 0, 7); g.fill(); }
+    else if (st === "charged") { if (((t * 12 + i) | 0) % 3) continue; g.strokeStyle = "#fff6a0"; g.shadowColor = "#ffe23a"; g.shadowBlur = U(3); g.lineWidth = U(0.5); const yy = y - 10 - hash2(i, (t * 8) | 0) * 22; g.beginPath(); g.moveTo(U(x + ox), U(yy)); g.lineTo(U(x + ox + 2), U(yy - 2)); g.lineTo(U(x + ox), U(yy - 3)); g.lineTo(U(x + ox + 2.5), U(yy - 5.5)); g.stroke(); }
+    else if (st === "hot") { g.fillStyle = `rgba(255,${120 + ph * 100},40,${0.85 - ph * 0.85})`; g.beginPath(); g.arc(U(x + ox * 0.7), U(y - 4 - ph * 26), U(1.4 - ph), 0, 7); g.fill(); }
+    else if (st === "cold") { g.fillStyle = `rgba(220,248,255,${0.9 - ph * 0.6})`; const yy = y - 6 - hash2(i, 7) * 26; g.fillRect(U(x + ox - 0.3), U(yy - 1.2), U(0.6), U(2.4)); g.fillRect(U(x + ox - 1.2), U(yy - 0.3), U(2.4), U(0.6)); }
+    else if (st === "fizzy") { g.strokeStyle = `rgba(190,245,170,${0.9 - ph * 0.9})`; g.lineWidth = U(0.4); g.beginPath(); g.arc(U(x + ox), U(y - 8 - ph * 24), U(0.6 + ph * 1.2), 0, 7); g.stroke(); }
+    else if (st === "sticky") { g.fillStyle = "rgba(216,168,240,.7)"; g.beginPath(); g.ellipse(U(x + ox * 0.6), U(y), U(2.2), U(0.7), 0, 0, 7); g.fill(); }
+    else if (st === "dazzled" || st === "wobbly") { const a = t * 3 + i * Math.PI / 2; g.fillStyle = st === "dazzled" ? "#fff4c0" : "#ffb8d8"; g.beginPath(); g.arc(U(x + Math.cos(a) * 6), U(y - 34 + Math.sin(a) * 1.6), U(0.8), 0, 7); g.fill(); }
+    else if (st === "airborne") { g.strokeStyle = `rgba(255,255,255,${0.6 - ph * 0.6})`; g.lineWidth = U(0.4); g.beginPath(); g.moveTo(U(x + ox * 0.6), U(y + 6 + ph * 8)); g.lineTo(U(x + ox * 0.6), U(y + 10 + ph * 8)); g.stroke(); }
+  }
+  g.restore();
+}
+/** A jagged bolt from one point to another (Shock Chain). */
+export function boltFX(g: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, v: number) {
+  g.save(); g.globalAlpha = 1 - v; g.strokeStyle = "#fff6a0"; g.shadowColor = "#ffe23a"; g.shadowBlur = U(4); g.lineWidth = U(0.9);
+  g.beginPath(); g.moveTo(U(x1), U(y1)); for (let i = 1; i < 6; i++) { const f = i / 6; g.lineTo(U(x1 + (x2 - x1) * f + (hash2(i, (v * 20) | 0) - 0.5) * 6), U(y1 + (y2 - y1) * f + (hash2((v * 20) | 0, i) - 0.5) * 6)); } g.lineTo(U(x2), U(y2)); g.stroke(); g.restore();
+}
+/** A full-width flash of colour for a reaction. */
+export function flashFX(g: CanvasRenderingContext2D, w: number, h: number, col: string, v: number) { g.save(); g.globalAlpha = 0.35 * (1 - v); g.fillStyle = col; g.fillRect(0, 0, U(w), U(h)); g.restore(); }

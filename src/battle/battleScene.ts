@@ -22,7 +22,7 @@ import { IMPACT_LENGTH, cutInColour, cutInLength, drawCutIn, drawImpact, type Cu
 import { portraitCut } from "../cutscene/kit";
 import {
   CH, CW, HUD_FONT, LOOK_TOP, lookKind, backdrop, barFX, drawLook, dustFX, healFX, intentFX, markerFX, noteFX, projFX, ringFX, setScale, shieldFX,
-  slashFX, smokeFX, sparkFX, textFX, withFlash,
+  slashFX, smokeFX, sparkFX, textFX, withFlash, STATE_LOOK, stateFX, boltFX, flashFX,
 } from "./art";
 
 /** The story's hardest fights: the Old Mother, the Broodhouse yard, the palace guards, the gallery. */
@@ -281,7 +281,26 @@ export class BattleScene implements Scene {
   private *allyMove(u: Unit, k: string, tid: string): Co {
     const sk = this.book[k], t = unit(this.s, tid), dir = this.dirOf(u), v = this.vis.get(u.id)!;
     const run = (grades: Grade[]) => this.play(act(this.s, this.book, u.id, k, tid, grades, this.rng));
-    if (sk.kind === "melee") {
+    if (sk.kind === "melee" && sk.hits && sk.hits > 1) {
+      // a combo string: a beat per hit, each one only if the last was in time
+      const [tx, ty] = this.pos(t);
+      yield* this.moveTo(u.id, tx - dir * 17, ty + 1, 0.3);
+      const grades: Grade[] = [];
+      for (let i = 0; i < sk.hits; i++) {
+        v.pose = i % 2 ? "cast" : "lunge";
+        const g = yield* this.timed(tid, i === 0 ? 0.46 : 0.32, "hit"); grades.push(g);
+        const [hx, hy] = this.pos(t), good = g === "perfect" || g === "good";
+        this.addFx({ kind: "slash", x: hx, y: hy - i * 3, dir: i % 2 ? -dir : dir, dur: 0.24, big: g === "perfect" });
+        this.addFx({ kind: "spark", x: hx, y: hy - 16 - i * 3, dur: 0.25, big: g === "perfect" });
+        if (i < sk.hits - 1) this.addFx({ kind: "grade", x: hx, y: this.top(t) - 10 - i * 7, text: good ? `${i + 1} HIT${i ? "S" : ""}!` : "Combo dropped", col: good ? "#ffe39a" : "#c8b8a8", dur: 0.7, size: good ? 6 + i : 5.5 });
+        sfx.hit(); this.vis.get(tid)!.kx = dir * 5;
+        if (g === "perfect") { this.shake = 2.5; yield 0.06; }
+        if (!good) break;
+      }
+      if (sk.apply === "airborne") { this.vis.get(tid)!.kx = 0; }
+      yield* run(grades);
+      yield 0.26; yield* this.goHome(u.id);
+    } else if (sk.kind === "melee") {
       const [tx, ty] = this.pos(t);
       yield* this.moveTo(u.id, tx - dir * 17, ty + 1, 0.38);
       v.pose = "lunge";
@@ -487,6 +506,29 @@ export class BattleScene implements Scene {
       } else if (e.t === "rout") {
         this.addFx({ kind: "grade", x: CW / 2, y: 40, text: "NERVE BROKEN", col: "#ffd890", dur: 1.8, size: 10 });
         for (const id of e.ids) { const u = unit(this.s, id), v = this.vis.get(id)!; v.flee = true; this.co2.push(this.moveTo(id, u.at[0] + 160, u.at[1], 0.8)); }
+      } else if (e.t === "state") {
+        const t = unit(this.s, e.target), [x, y] = this.pos(t), look = STATE_LOOK[e.state];
+        this.addFx({ kind: "grade", x, y: this.top(t) - 6, text: `${look.label}!`, col: look.col, dur: 1, size: 7 });
+        this.addFx({ kind: "state", text: e.state, x, y, dur: 0.6, big: true });
+        yield 0.1;
+      } else if (e.t === "reaction") {
+        // the big moment: the stage freezes, flashes, and the reaction's name slams in
+        const t = unit(this.s, e.target), [x, y] = this.pos(t), col = REACT_COL[e.name] ?? "#ffe39a";
+        this.look(x, y - 16, 1.25);
+        this.addFx({ kind: "flash", x: 0, y: 0, col, dur: 0.45 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 30, text: e.name.toUpperCase() + "!", col, dur: 1.6, size: 13 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 42, text: e.note, col: "#f2e3c4", dur: 1.8, size: 5 });
+        if (e.name === "Shock Chain") for (const o of this.s.units) if (o.side === t.side && o !== t && alive(o) && o.states?.wet) { const [ox, oy] = this.pos(o); this.addFx({ kind: "bolt", x, y: y - 16, x2: ox, y2: oy - 16, dur: 0.6 }); }
+        yield* this.punch(x, y - 16, col);
+        this.shake = 6; sfx.hit(); yield 0.32; this.look(CW / 2, CH / 2, 1);
+      } else if (e.t === "combo") {
+        const by = unit(this.s, e.by), [x] = this.pos(by);
+        this.addFx({ kind: "grade", x, y: this.top(by) - 12, text: `${e.n} HIT COMBO!`, col: e.n >= 3 ? "#ffd23a" : "#ffe39a", dur: 1.3, size: 8 + e.n });
+      } else if (e.t === "counter") {
+        const by = unit(this.s, e.by), t = unit(this.s, e.target), [x, y] = this.pos(t);
+        this.vis.get(by.id)!.pose = "lunge"; this.addFx({ kind: "slash", x, y, dir: -this.dirOf(t), dur: 0.3, big: true });
+        this.addFx({ kind: "grade", x: this.pos(by)[0], y: this.top(by) - 8, text: "COUNTER!", col: "#9ad0ff", dur: 1.1, size: 8 });
+        yield 0.15;
       } else if (e.t === "stumble") {
         /* shown by foeMove */
       }
@@ -639,7 +681,10 @@ export class BattleScene implements Scene {
       const pose = { t: T + x * 0.1, run: v.pose === "run" ? v.run : 0, lunge: v.pose === "lunge", brace: v.pose === "brace" || v.pose === "guard" || (this.qte?.mode === "brace" && this.qte.target === u.id), bow: v.pose === "aim" && u.look === "archer" ? 1 : undefined, cast: v.pose === "cast" || v.pose === "aim" && u.look !== "archer" || v.pose === "cheer", shout: v.pose === "cheer", flash: v.flash, flip, fall: v.fall };
       g.save(); g.globalAlpha = v.fade;
       if (s.spark && s.spark.hero === u.id && (transformed(s, u.id) || (s.spark.stage === 1 && s.spark.meter >= 100))) godAura(g, x, y, T, transformed(s, u.id) ? 1 : 0.35 + 0.25 * Math.sin(T * 20), k);
-      withFlash(g, x, y, v.flash, (gg, xx, yy) => drawLook(gg, transformed(s, u.id) ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]));
+      const st = u.states ?? {}, lift = st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0, wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
+      if (lift) { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x * k, y * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); }
+      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, transformed(s, u.id) ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]));
+      if (u.states) for (const k2 of Object.keys(u.states)) stateFX(g, k2, x, y - lift, T);
       g.restore();
     }
     // foe HP bars and intents
@@ -648,6 +693,7 @@ export class BattleScene implements Scene {
       const [x, y] = this.pos(u), v = this.vis.get(u.id)!; if (v.flee) continue;
       barFX(g, x - 7, y + 3, 14, u.hp / u.maxHp, "#d06a5a", 1.4);
       if (u.kith && u.calm > 0) barFX(g, x - 7, y + 5.6, 14, u.calm / 100, "#ffe6a8", 0.9);
+      { const sts = Object.keys(u.states ?? {}); if (u.brittle) sts.push("cracked"); sts.forEach((st, i) => { const l = STATE_LOOK[st] ?? { label: "CRACKED", col: "#e8d8c8" }; textFX(g, l.label, x - (sts.length - 1) * 7 + i * 14, y + 9 + (u.kith && u.calm > 0 ? 2 : 0), l.col, 4); }); }
       if (s.phase === "ally" && u.intent) {
         // how much the party can read depends on their sharpest wits against this foe's
         const sk = this.book[u.intent.skill], tgt = unit(s, u.intent.target), read = intentRead(s, u);
@@ -676,6 +722,9 @@ export class BattleScene implements Scene {
       else if (f.kind === "shield") shieldFX(g, f.x, f.y, p);
       else if (f.kind === "ring") ringFX(g, f.x, f.y, 6 + p * 10, `rgba(168,232,154,${1 - p})`);
       else if (f.kind === "dust") dustFX(g, f.x, f.y, p);
+      else if (f.kind === "state") { g.save(); g.globalAlpha = 1 - p; stateFX(g, f.text ?? "", f.x, f.y, p * 3); stateFX(g, f.text ?? "", f.x + 3, f.y - 2, p * 3 + 0.5); g.restore(); }
+      else if (f.kind === "bolt") boltFX(g, f.x, f.y, f.x2 ?? f.x, f.y2 ?? f.y, p);
+      else if (f.kind === "flash") flashFX(g, CW, CH, f.col ?? "#fff", p);
       else if (f.kind === "note") { const e = p; noteFX(g, f.x + ((f.x2 ?? f.x) - f.x) * e, f.y + ((f.y2 ?? f.y) - f.y) * e - Math.sin(e * Math.PI) * 10, p); }
       else if (f.kind === "proj") { const x2 = f.x2 ?? f.x, y2 = f.y2 ?? f.y, arc = f.proj === "pot" ? 16 : f.proj === "stone" ? 6 : 3, x = f.x + (x2 - f.x) * p, y = f.y + (y2 - f.y) * p - Math.sin(p * Math.PI) * arc; const dy = (y2 - f.y) / Math.max(1, x2 - f.x) - Math.cos(p * Math.PI) * arc * Math.PI / Math.max(1, Math.abs(x2 - f.x)); projFX(g, f.proj ?? "stone", x, y, x2 >= f.x ? Math.atan(dy) : Math.PI + Math.atan(-dy)); }
       else if (f.kind === "num") textFX(g, f.text ?? "", f.x, f.y - p * 10, f.col ?? "#fff", f.big ? 10 : 8, p > 0.75 ? (1 - p) * 4 : 1);
@@ -824,3 +873,6 @@ function godAura(g: CanvasRenderingContext2D, x: number, y: number, t: number, a
   for (let i = 0; i < 10; i++) { const ph = (t * 0.9 + i * 0.37) % 1, sx = x + Math.sin(i * 7.3 + t * 2) * 12, sy = y - ph * 54; g.fillStyle = `rgba(255,240,170,${(1 - ph) * a})`; g.fillRect(sx * k, sy * k, 1.2 * k, 2.4 * k); }
   g.restore();
 }
+
+/** Battles 2.0: each reaction's colour. */
+const REACT_COL: Record<string, string> = { "Shock Chain": "#ffe23a", "Flash Freeze": "#bfefff", "Thermal Crack": "#ff9a5a", "Pop!": "#b8f0a0", "Sticky Slam": "#d8a8f0", "Domino": "#ffb8d8", "Rainbow Glare": "#fff4c0", "Overcharge": "#ffe680", "Ear Glide Drop": "#ffd890", "Puddle Shake": "#5ab4ff" };
