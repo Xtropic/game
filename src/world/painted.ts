@@ -1,0 +1,195 @@
+// God Lee: painted places. A map listed in public-godlee/painted/index.json is drawn from one big painting
+// (laid exactly over the tile map, which still decides where you can walk) instead of baked tiles, with:
+//   - "fronts": crops of the same painting (roofs, trees) drawn over anyone standing behind them (walk-behind),
+//   - props as sprites (the well, waving flags), swaying foliage, a shimmering sea with sparkles and surf,
+//     chimney smoke, cloud shadows, butterflies,
+//   - painted cut-out figures for whoever has one (Lee, Charlee, some townsfolk): a puppet whose legs walk.
+// Positions in the index are in "painting space" (the painting's own layout size, e.g. 1152 x 768); fronts and
+// foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
+import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
+
+export interface PaintedDef {
+  dir: string; space: [number, number]; S: number; ground: string;
+  fronts?: string; foliage?: string; rig?: string;
+  sea?: number; foamY?: number; well?: [number, number]; flags?: [number, number][];
+  chimneys?: [number, number][]; flowers?: [number, number][];
+  /** look id -> painting file and height in painting-space units. */
+  figs?: Record<string, { file: string; h: number; dog?: boolean }>;
+}
+interface RigInfo { w: number; h: number; crotch: number; knee: number; split: number; bot: number; stance?: { hipL?: number; hipR?: number; L?: number; R?: number; flip?: number } }
+
+let INDEX: Record<string, PaintedDef> = {};
+let BASE = "painted/";
+export async function loadPaintedIndex(base = "painted/"): Promise<void> {
+  BASE = base;
+  try { const r = await fetch(base + "index.json"); if (r.ok) INDEX = await r.json(); } catch { /* no paintings: tiles it is */ }
+}
+export const paintedMap = (id: string): PaintedDef | undefined => INDEX[id];
+
+const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): Texture => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); return Texture.from(c); };
+let TEX: Record<string, Texture> | null = null;
+function fxTextures(): Record<string, Texture> {
+  if (TEX) return TEX;
+  const radial = (r: number, stops: [number, string][]) => canvasTex(r * 2, r * 2, (x) => { const g = x.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, c]) => g.addColorStop(o, c)); x.fillStyle = g; x.fillRect(0, 0, r * 2, r * 2); });
+  const noise = canvasTex(256, 256, (nx) => { for (let i = 0; i < 900; i++) { const r = 6 + Math.random() * 26; const g = nx.createRadialGradient(0, 0, 0, 0, 0, r); const v = (Math.random() * 255) | 0; g.addColorStop(0, `rgba(${v},${255 - v},128,.55)`); g.addColorStop(1, "rgba(128,128,128,0)"); nx.save(); nx.translate(Math.random() * 256, Math.random() * 256); nx.fillStyle = g; nx.fillRect(-r, -r, 2 * r, 2 * r); nx.restore(); } });
+  noise.source.addressMode = "repeat";
+  TEX = {
+    shadow: canvasTex(64, 32, (x) => { const g = x.createRadialGradient(32, 16, 0, 32, 16, 30); g.addColorStop(0, "rgba(20,25,10,.55)"); g.addColorStop(1, "rgba(20,25,10,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 32); }),
+    smoke: radial(32, [[0, "rgba(235,235,240,.75)"], [1, "rgba(235,235,240,0)"]]),
+    spark: canvasTex(32, 32, (x) => { const g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.25, "rgba(255,250,220,.6)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 32, 32); x.fillStyle = "rgba(255,255,255,.9)"; x.fillRect(15, 2, 2, 28); x.fillRect(2, 15, 28, 2); }),
+    cloud: canvasTex(512, 320, (x) => { for (let i = 0; i < 14; i++) { const cx = 120 + Math.random() * 272, cy = 100 + Math.random() * 120, r = 60 + Math.random() * 70; const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, "rgba(10,30,60,.5)"); g.addColorStop(1, "rgba(10,30,60,0)"); x.fillStyle = g; x.fillRect(0, 0, 512, 320); } }),
+    fly0: canvasTex(16, 12, (x) => { x.fillStyle = "#ffe066"; x.beginPath(); x.ellipse(4, 6, 4, 5, -0.3, 0, 7); x.ellipse(12, 6, 4, 5, 0.3, 0, 7); x.fill(); x.fillStyle = "#333"; x.fillRect(7, 3, 2, 7); }),
+    fly1: canvasTex(16, 12, (x) => { x.fillStyle = "#ff9ecb"; x.beginPath(); x.ellipse(4, 6, 4, 5, -0.3, 0, 7); x.ellipse(12, 6, 4, 5, 0.3, 0, 7); x.fill(); x.fillStyle = "#333"; x.fillRect(7, 3, 2, 7); }),
+    noise,
+  };
+  return TEX;
+}
+
+/** A walking cut-out: torso + two legs (thigh and shin), knees bend, hips shift over the planted foot. */
+export interface Puppet extends Container { pose(ph: number, amt: number): void; }
+function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
+  const c = new Container() as Puppet; const W = tex.width, H = tex.height;
+  if (!rig) { c.addChild(new Sprite(tex)); c.pivot.set(W / 2, H * 0.97); c.pose = () => {}; return c; }
+  const fr = (x: number, y: number, w: number, h: number) => new Texture({ source: tex.source, frame: new Rectangle(tex.frame.x + x, tex.frame.y + y, w, h) });
+  const top = Math.max(0, rig.crotch - 8), sp = Math.round(rig.split);
+  type Leg = Container & { shin: Container };
+  const leg = (x0: number, x1: number, hx?: number): Leg => {
+    const hipX = hx ?? (x0 + x1) / 2;
+    const thigh = new Container() as Leg; thigh.position.set(hipX, top);
+    const ts = new Sprite(fr(x0, top, x1 - x0, rig.knee + 3 - top)); ts.x = x0 - hipX; thigh.addChild(ts);
+    const shin = new Container(); shin.position.set(0, rig.knee - top);
+    const ss = new Sprite(fr(x0, rig.knee, x1 - x0, H - rig.knee)); ss.x = x0 - hipX; shin.addChild(ss); thigh.addChild(shin); thigh.shin = shin; return thigh;
+  };
+  const st = rig.stance ?? {}; const L = leg(0, sp, st.hipL), R = leg(sp, W, st.hipR); const L0 = st.L ?? 0, R0 = st.R ?? 0;
+  const torso = new Container(); torso.addChild(new Sprite(fr(0, 0, W, rig.crotch + 2)));
+  torso.pivot.set(W / 2, rig.crotch); torso.position.set(W / 2, rig.crotch);
+  c.addChild(R, L, torso); c.pivot.set(W / 2, rig.bot);
+  const legLen = rig.bot - rig.crotch, longLeg = legLen > H * 0.25;
+  c.pose = (ph, amt) => {
+    const a = Math.max(0, Math.sin(ph)) * amt, b = Math.max(0, -Math.sin(ph)) * amt, sw = Math.sin(ph) * (longLeg ? 0.16 : 0.1) * amt;
+    L.rotation = L0 + sw * 0.6; R.rotation = R0 - sw * 0.6;
+    L.y = top - a * legLen * 0.1; R.y = top - b * legLen * 0.1;
+    L.shin.rotation = a * 0.55 * (longLeg ? 1 : 0.4); R.shin.rotation = -b * 0.55 * (longLeg ? 1 : 0.4);
+    L.shin.scale.y = 1 - a * 0.12; R.shin.scale.y = 1 - b * 0.12;
+    torso.rotation = Math.sin(ph) * 0.02 * amt; torso.x = W / 2 + Math.sin(ph) * W * 0.015 * amt;
+    torso.y = rig.crotch - Math.abs(Math.cos(ph)) * legLen * 0.035 * amt;
+  };
+  return c;
+}
+/** Charlee: a side-on dog; front and back leg pairs swing in opposition. */
+function makeDog(tex: Texture): Puppet {
+  const c = new Container() as Puppet; const W = tex.width, H = tex.height, top = Math.round(H * 0.7);
+  const fr = (x: number, y: number, w: number, h: number) => new Texture({ source: tex.source, frame: new Rectangle(tex.frame.x + x, tex.frame.y + y, w, h) });
+  const pair = (x0: number, x1: number) => { const k = new Container(); k.position.set((x0 + x1) / 2, top); const s = new Sprite(fr(x0, top, x1 - x0, H - top)); s.x = x0 - (x0 + x1) / 2; k.addChild(s); return k; };
+  const back = pair(0, Math.round(W * 0.5)), front = pair(Math.round(W * 0.5), W), body = new Sprite(fr(0, 0, W, top + 4));
+  c.addChild(back, front, body); c.pivot.set(W / 2, H);
+  c.pose = (ph, amt) => { back.rotation = Math.sin(ph) * 0.22 * amt; front.rotation = -Math.sin(ph) * 0.22 * amt; body.y = -Math.abs(Math.sin(ph)) * H * 0.025 * amt; body.rotation = Math.sin(ph * 2) * 0.01 * amt; };
+  return c;
+}
+
+/** A painted figure standing in the world: container whose origin is the feet. */
+export interface Fig { view: Container; body: Puppet; flip: number; base: number; face: number; walk: number; amt: number; }
+
+/** Something that sorts by depth with the people: its feet (or base line) in world y. */
+export interface Depth { view: Container; feet: number; }
+
+export class PaintedPlace {
+  readonly under = new Container(); // ground, sea, sway: drawn below people
+  readonly over = new Container();  // smoke, clouds, butterflies: above people
+  readonly depth: Depth[] = [];      // fronts and props: sorted with people
+  private anim: ((dt: number, t: number) => void)[] = [];
+  private figTex: Record<string, Texture> = {};
+  private rig: Record<string, RigInfo> = {};
+  ready = false;
+  private sx = 1; private sy = 1;
+  constructor(readonly def: PaintedDef, private mw: number, private mh: number) { this.sx = mw / def.space[0]; this.sy = mh / def.space[1]; }
+
+  /** Loads every picture; until then the scene keeps its tiles. */
+  async load(): Promise<void> {
+    const d = this.def, base = BASE + d.dir, T = fxTextures();
+    const [ground, fronts, foliage, rig] = await Promise.all([
+      Assets.load<Texture>(base + d.ground),
+      d.fronts ? fetch(base + d.fronts).then((r) => r.json() as Promise<{ f: string; x: number; y: number; base: number; k: number }[]>) : Promise.resolve([]),
+      d.foliage ? fetch(base + d.foliage).then((r) => r.json() as Promise<{ f: string; x: number; y: number; k: number }[]>) : Promise.resolve([]),
+      d.rig ? fetch(base + d.rig).then((r) => r.json() as Promise<Record<string, RigInfo>>) : Promise.resolve({} as Record<string, RigInfo>),
+    ]);
+    this.rig = rig;
+    const figs = Object.values(d.figs ?? {}), files = [...new Set(figs.map((f) => f.file))];
+    const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => Assets.load<Texture>(base + f)),
+      d.well ? Assets.load<Texture>(base + "well.webp") : Promise.resolve(null), d.flags?.length ? Assets.load<Texture>(base + "flag.webp") : Promise.resolve(null)]);
+    const frontTex = loaded.slice(0, fronts.length) as Texture[], folTex = loaded.slice(fronts.length, fronts.length + foliage.length) as Texture[];
+    files.forEach((f, i) => { this.figTex[f] = loaded[fronts.length + foliage.length + i] as Texture; });
+    const wellTex = loaded[loaded.length - 2] as Texture | null, flagTex = loaded[loaded.length - 1] as Texture | null;
+    const { sx, sy, mw, mh } = this, wx = sx / d.S, wy = sy / d.S; // demo world units -> map px
+
+    const g = new Sprite(ground); g.scale.set(mw / ground.width, mh / ground.height); this.under.addChild(g);
+    // swaying foliage (a slow displacement wobble)
+    if (folTex.length) {
+      const sway = new Container(); const disp = new Sprite(T.noise); disp.renderable = false; disp.scale.set(0.6); this.under.addChild(disp);
+      sway.filters = [new DisplacementFilter({ sprite: disp, scale: 1.2 })];
+      foliage.forEach((o, i) => { const f = new Sprite(folTex[i]); f.x = o.x * wx; f.y = o.y * wy; f.scale.set(o.k * wx, o.k * wy); sway.addChild(f); });
+      this.under.addChild(sway); this.anim.push((dt) => { disp.x += dt * 4; disp.y += dt * 2; });
+    }
+    // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
+    if (d.sea) {
+      const top = d.sea * sy, cut = (d.sea / d.space[1]) * ground.height;
+      const sea = new Sprite(new Texture({ source: ground.source, frame: new Rectangle(0, cut, ground.width, ground.height - cut) }));
+      sea.scale.set(mw / ground.width, mh / ground.height); sea.y = top;
+      const disp = new Sprite(T.noise); disp.renderable = false; disp.scale.set(0.5); this.under.addChild(disp);
+      sea.filters = [new DisplacementFilter({ sprite: disp, scale: 2.2 })];
+      const m = new Graphics().rect(0, top, mw, mh - top).fill(0xffffff); this.under.addChild(sea, m); sea.mask = m;
+      this.anim.push((dt) => { disp.x += dt * 6; disp.y += dt * 3; });
+      for (let i = 0; i < 30; i++) {
+        const s = new Sprite(T.spark); s.anchor.set(0.5); s.blendMode = "add"; this.under.addChild(s);
+        const o = { t: Math.random() * 3, d: 1, x: 0, y: 0 }; const place = () => { o.x = Math.random() * mw; o.y = top + 5 + Math.random() * (mh - top - 7); o.t = 0; o.d = 1 + Math.random() * 1.5; }; place();
+        this.anim.push((dt) => { o.t += dt; const k = o.t / o.d; s.position.set(o.x, o.y); s.alpha = Math.sin(Math.min(1, k) * Math.PI) * 0.9; s.scale.set((0.3 + 0.4 * Math.sin(Math.min(1, k) * Math.PI)) * 0.25); if (k >= 1) place(); });
+      }
+      for (let i = 0; i < 26; i++) {
+        const s = new Sprite(T.smoke); s.anchor.set(0.5); s.scale.set(1.6, 0.16); s.x = ((i + 0.5) * mw) / 26; const ph = Math.random() * 7; this.under.addChild(s);
+        this.anim.push((_dt, t) => { const k = (Math.sin(t * 0.9 + ph) + 1) / 2; s.y = (d.foamY ?? d.sea!) * sy + 1.5 + k * 3; s.alpha = 0.18 + k * 0.3; });
+      }
+    }
+    // fronts: the painting again, over whoever stands behind
+    fronts.forEach((f, i) => { const s = new Sprite(frontTex[i]); s.x = f.x * wx; s.y = f.y * wy; s.scale.set(f.k * wx, f.k * wy); this.depth.push({ view: s, feet: f.base * wy }); });
+    if (d.well && wellTex) { const w = new Sprite(wellTex); w.anchor.set(0.5, 1); w.scale.set((76 / wellTex.width) * sx); w.position.set(d.well[0] * sx, d.well[1] * sy); this.depth.push({ view: w, feet: w.y }); }
+    if (flagTex) (d.flags ?? []).forEach(([fx, fy], i) => {
+      const plane = new MeshPlane({ texture: flagTex, verticesX: 12, verticesY: 8 }); const sc = (46 / flagTex.width) * sx;
+      plane.scale.set(sc); plane.x = fx * sx - 23 * sx; plane.y = fy * sy - flagTex.height * sc; this.depth.push({ view: plane, feet: fy * sy });
+      const buf = plane.geometry.getBuffer("aPosition"), orig = Float32Array.from(buf.data as Float32Array), W = flagTex.width, H = flagTex.height;
+      this.anim.push((_dt, t) => { const dd = buf.data as Float32Array; for (let k = 0; k < dd.length; k += 2) { const u = orig[k] / W, v = orig[k + 1] / H, wg = Math.max(0, Math.min(1, (u - 0.33) / 0.6)) * (v < 0.5 ? 1 : 0); dd[k + 1] = orig[k + 1] + Math.sin(t * 5 + u * 7 + i) * 6 * wg; dd[k] = orig[k] - wg * (1 - Math.cos(t * 5 + u * 7 + i)) * 2.5; } buf.update(); });
+    });
+    // chimney smoke, cloud shadows, butterflies
+    (d.chimneys ?? []).forEach(([cx, cy]) => { const puffs: { s: Sprite; t: number }[] = []; for (let i = 0; i < 9; i++) { const s = new Sprite(T.smoke); s.anchor.set(0.5); this.over.addChild(s); puffs.push({ s, t: (i / 9) * 4 }); }
+      this.anim.push((dt) => puffs.forEach((p) => { p.t = (p.t + dt) % 4; const k = p.t / 4; p.s.x = cx * sx + Math.sin(k * 5 + cx) * 2 + k * 10; p.s.y = cy * sy - k * 26; p.s.scale.set((0.5 + k * 2.2) * 0.22); p.s.alpha = (1 - k) * 0.55 * Math.min(1, k * 8); })); });
+    for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
+      this.anim.push((dt) => { s.x += dt * 3.2; s.y += dt * 0.8; if (s.x > mw) { s.x = -s.width; s.y = Math.random() * mh - 100; } }); }
+    (d.flowers ?? []).forEach(([bx, by], i) => { const s = new Sprite(i % 2 ? T.fly1 : T.fly0); s.anchor.set(0.5); this.over.addChild(s);
+      this.anim.push((_dt, t) => { s.x = bx * sx + Math.sin(t * 0.7 + i) * 14 + Math.sin(t * 2.3 + i) * 3; s.y = by * sy + Math.cos(t * 0.9 + i * 2) * 7 - 7; s.scale.x = (1.4 * Math.abs(Math.sin(t * 14 + i)) + 0.2) * 0.3; s.scale.y = 0.42; }); });
+    this.ready = true;
+  }
+
+  /** A painted figure for this look, or null (then the pixel sprite stays). */
+  figure(look: string): Fig | null {
+    const f = this.def.figs?.[look], tex = f && this.figTex[f.file]; if (!f || !tex) return null;
+    const rig = this.rig[f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
+    const hh = rig ? rig.bot - 0 : tex.height, scale = (f.h * this.sy) / hh;
+    const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set((f.h * this.sy) / (f.dog ? 40 : 90), (f.h * this.sy) / (f.dog ? 90 : 180)); sh.alpha = 0.8;
+    body.scale.set(scale); view.addChild(sh, body);
+    return { view, body, flip: rig?.stance?.flip ?? 1, base: scale, face: 1, walk: 0, amt: 0 };
+  }
+
+  update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
+
+  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true }); }
+}
+
+/** Moves a figure: feet at x, y; facing -1 left / 1 right; moving (0..1). Legs cycle with distance (no sliding). */
+export function poseFig(f: Fig, x: number, y: number, dist: number, moving: boolean, face: number, dt: number): void {
+  f.view.position.set(x, y);
+  if (face) f.face = face;
+  f.amt += ((moving ? 1 : 0) - f.amt) * Math.min(1, dt * 10);
+  f.walk += dist / 3.2; // one stride per ~6 px of ground
+  f.body.scale.x = Math.abs(f.body.scale.x) * f.face * f.flip;
+  f.body.pose(f.walk, f.amt);
+}
+

@@ -17,13 +17,15 @@ import { device } from "./core/device";
 import { TITLE } from "./edition/edition";
 import { skinAllText } from "./edition/skinText";
 import { applyEditionLooks } from "./edition/looks";
+import { loadPaintedIndex } from "./world/painted";
+import { GODLEE } from "./edition/edition";
 
 async function boot(): Promise<void> {
   document.title = TITLE; skinAllText(); applyEditionLooks();
   device.attach(window);
   const game = new Game();
   await game.init(document.getElementById("game")!);
-  await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt()]);
+  await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt(), GODLEE ? loadPaintedIndex() : Promise.resolve()]);
   const saved = game.saves.read("auto");
   if (saved?.place.map === "ostrel") { const at = fromOldWorld(saved.place.x, saved.place.y, MAPS); if (at) saved.place = at; }
   const scene = new ExploreScene(STORY, MAPS, saved && MAPS[saved.place.map] && saved.flags.stage ? saved.place : undefined);

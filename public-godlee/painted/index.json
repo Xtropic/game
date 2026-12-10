@@ -1,0 +1,105 @@
+{
+ "gl-puddlebrook": {
+  "dir": "puddlebrook/",
+  "space": [
+   1152,
+   768
+  ],
+  "S": 2,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "foliage": "foliage.json",
+  "rig": "rig.json",
+  "sea": 680,
+  "foamY": 676,
+  "well": [
+   596,
+   428
+  ],
+  "flags": [
+   [
+    485,
+    382
+   ],
+   [
+    737,
+    382
+   ]
+  ],
+  "chimneys": [
+   [
+    148,
+    28
+   ],
+   [
+    283,
+    8
+   ],
+   [
+    786,
+    16
+   ],
+   [
+    1003,
+    255
+   ],
+   [
+    268,
+    322
+   ],
+   [
+    253,
+    498
+   ]
+  ],
+  "flowers": [
+   [
+    110,
+    245
+   ],
+   [
+    470,
+    150
+   ],
+   [
+    1000,
+    200
+   ],
+   [
+    960,
+    520
+   ],
+   [
+    300,
+    160
+   ]
+  ],
+  "figs": {
+   "rhea": {
+    "file": "lee.webp",
+    "h": 58
+   },
+   "ash": {
+    "file": "charlee.webp",
+    "h": 29,
+    "dog": true
+   },
+   "fisher": {
+    "file": "npc1.webp",
+    "h": 58
+   },
+   "baker": {
+    "file": "npc0.webp",
+    "h": 54
+   },
+   "kid": {
+    "file": "npc2.webp",
+    "h": 42
+   },
+   "pottle": {
+    "file": "npc3.webp",
+    "h": 64
+   }
+  }
+ }
+}

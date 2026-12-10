@@ -62,7 +62,7 @@ t.rect(0, 18, 31, 18, "c"); t.rect(0, 19, 31, 21, "~")
 t.rect(14, 18, 15, 18, "s")                      # harbour steps down the cliff
 # Lee's house and his shed
 house(t, 3, 2, 6, 4, 5); house(t, 10, 3, 3, 3, 11)
-t.rect(2, 7, 13, 7, "f"); t.put(5, 7, ","); t.put(11, 7, ",")
+t.rect(2, 7, 4, 7, "f"); t.rect(12, 7, 13, 7, "f")  # garden fence and the fence by the shed path, as painted
 t.rect(3, 6, 8, 6, "m")
 t.rect(10, 6, 12, 6, ","); t.put(13, 4, "x")
 # the square: cobbles, the well, the lantern stage (flag poles), market stalls

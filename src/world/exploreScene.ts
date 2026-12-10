@@ -48,6 +48,7 @@ import { World3D, type Around, type Fig } from "../three/world3d";
 import { BasePanel } from "../ui/basePanel";
 import { TrainingScene } from "../ui/trainingScene";
 import { DerbyScene } from "../ui/derbyScene";
+import { PaintedPlace, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
@@ -117,6 +118,11 @@ export class ExploreScene implements Scene, StoryHost {
   readonly view = new Container();
   private world = new Container();
   private ground = new Sprite();
+  /** God Lee: the painted version of this place, when it has one (src/world/painted.ts). */
+  private painted: PaintedPlace | null = null;
+  /** Painted figures standing in for pixel sprites, by the sprite they replace. */
+  private figs = new Map<Sprite, PaintFig>();
+  private paintedAt = 0;
   private people = new Container();
   private overlay = new Graphics();
   /** A small gold needle by the objective that points at the goal tile on this map. */
@@ -280,6 +286,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (facing) this.player.facing = facing;
     this.ground.texture?.destroy(true);
     this.ground.texture = pixelTexture(bakeMap(this.map, { burnt: id === "larkfold" && !!this.flags.ash }));
+    this.setPainted(id);
     this.trail = []; this.steam.clear(); this.hp = 100; this.zonesIn.clear(); this.settle = true;
     this.regionNow = this.currentRegion();
     if (file.world && this.game?.flags) this.showBanner(file.name);
@@ -289,6 +296,32 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); }
     for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; }
     this.refresh();
+  }
+
+  /** God Lee: swap the baked tiles for the place's painting once its pictures have loaded. */
+  private setPainted(id: string): void {
+    this.clearFigs();
+    if (this.painted) { this.painted.destroy(); this.painted = null; }
+    this.ground.visible = true;
+    const def = GODLEE ? paintedMap(id) : undefined; if (!def) return;
+    const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE); this.painted = place;
+    void place.load().then(() => {
+      if (this.painted !== place) { place.destroy(); return; }
+      this.ground.visible = false;
+      this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
+      this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
+      for (const d of place.depth) this.people.addChild(d.view);
+      this.refresh();
+    }).catch(() => { if (this.painted === place) this.painted = null; });
+  }
+  private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
+  private clearFigs(): void { for (const [sp, f] of this.figs) { f.view.destroy({ children: true }); sp.renderable = true; } this.figs.clear(); }
+  /** The painted figure for a pixel sprite, made on first use; null if this look has no painting here. */
+  private figFor(sprite: Sprite, look: string): PaintFig | null {
+    if (!this.painted?.ready) return null;
+    let f = this.figs.get(sprite);
+    if (!f) { const made = this.painted.figure(look); if (!made) return null; f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
+    sprite.renderable = false; return f;
   }
 
   /** True if the player's feet box overlaps tile tx, ty (a door shut behind them must not trap them). */
@@ -312,7 +345,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Re-reads the story: who is on this map now, the objective, the light, the HUD. */
   refresh(): void {
-    for (const s of this.shown) s.sprite.destroy();
+    for (const s of this.shown) { this.dropFig(s.sprite); s.sprite.destroy(); }
     this.shown = [];
     const staged = new Set<string>(); // party members a scene has placed somewhere on this map (brannoc-dawn): their follower steps aside
     for (const a of [...this.story.actors, ...this.findActors()]) {
@@ -664,7 +697,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   follow(ids: string[]): void {
-    for (const f of this.followers) f.sprite.destroy();
+    for (const f of this.followers) { this.dropFig(f.sprite); f.sprite.destroy(); }
     this.followers = ids.map((id) => {
       const a = this.story.actors.find((x) => x.id === id);
       const look = a?.look ?? id;
@@ -767,7 +800,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Starts a new run of the story from the top. */
   restart(): void {
     this.ended?.destroy(); this.ended = null; this.cover.alpha = 0; this.cover.eventMode = "none"; this.cover.removeAllListeners("pointertap");
-    for (const f of this.followers) f.sprite.destroy(); this.followers = [];
+    for (const f of this.followers) { this.dropFig(f.sprite); f.sprite.destroy(); } this.followers = [];
     this.beginStory();
     const s = this.start!;
     this.load(s.map!, s.x, s.y, s.facing);
@@ -988,7 +1021,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   private interact(): void {
     const s = this.facingActor();
-    if (s) { if (s.a.pickup) { s.sprite.destroy(); this.shown = this.shown.filter((x) => x !== s); } this.runner.run(s.a.talk!); return; }
+    if (s) { if (s.a.pickup) { this.dropFig(s.sprite); s.sprite.destroy(); this.shown = this.shown.filter((x) => x !== s); } this.runner.run(s.a.talk!); return; }
     const k = this.facingTile().kind;
     const look = this.story.looks.find((l) => l.tile === k && (!l.map || l.map === this.map.file.id) && holds(l.when, this.where()));
     if (look) this.runner.run(look.do);
@@ -1175,8 +1208,24 @@ export class ExploreScene implements Scene, StoryHost {
     const t = this.game.playSeconds;
     for (const s of this.shown) if (isBeast(s.a.look)) s.sprite.texture = s.frames.down[Math.floor(t * 1.5 + s.a.x) % 2];
     // depth: things lower on screen draw in front
-    const kids = [p.sprite, ...this.shown.map((n) => n.sprite), ...this.followers.map((f) => f.sprite)].sort((s1, s2) => (s1.y + s1.height) - (s2.y + s2.height));
-    kids.forEach((s, i) => this.people.setChildIndex(s, i));
+    const feetOf = (x: number, y: number): [number, number] => [x + BOX.ox + BOX.w / 2, y + BOX.oy + BOX.h];
+    const depth: { o: Container; k: number }[] = [p.sprite, ...this.shown.map((n) => n.sprite), ...this.followers.map((f) => f.sprite)].map((o) => ({ o, k: o.y + o.height }));
+    if (this.painted?.ready) {
+      const dt = Math.max(0, Math.min(0.1, t - this.paintedAt)); this.paintedAt = t;
+      this.painted.update(dt, t);
+      const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
+        const f = this.figFor(sp, look); if (!f) return;
+        f.view.visible = sp.visible;
+        const dist = Math.hypot(fx - f.view.x, fy - f.view.y), first = f.view.x === 0 && f.view.y === 0;
+        poseFig(f, fx, fy, first || dist > 12 ? 0 : dist, moving && dist > 0.01, facing === "left" ? -1 : facing === "right" ? 1 : 0, dt);
+        depth.push({ o: f.view, k: fy });
+      };
+      const [px, py] = feetOf(p.x, p.y); place(p.sprite, this.hero(), px, py, p.facing, p.moving);
+      for (const f of this.followers) { const beast = isBeast(f.look), [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0)); place(f.sprite, f.look, fx, fy, f.facing, p.moving); }
+      for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
+      for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
+    }
+    depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });
     // camera: centre on the player, clamped to the map, whole pixels only
     const vw = this.game.width / this.zoom, vh = this.game.height / this.zoom;
     const mw = this.map.width * TILE, mh = this.map.height * TILE;

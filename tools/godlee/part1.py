@@ -595,7 +595,7 @@ actors = [
     actor("mo", "gl-puddlebrook", 22, 12, "mo", [run("mo")], {"stage": ["g1", "g2", "g3"]}),
     actor("mo2", "gl-puddlebrook", 22, 12, "mo", [run("moJob")], {"stage": ["g8", "g9"]}),
     actor("baker2", "gl-puddlebrook", 20, 7, "baker", [run("crumbJob")], {"stage": ["g8"]}),
-    actor("kid", "gl-puddlebrook", 12, 12, "kid", [run("kid")], DAY),
+    actor("kid", "gl-puddlebrook", 14, 12, "kid", [run("kid")], DAY),
     actor("pottle", "gl-puddlebrook", 25, 9, "pottle", [run("pottle")], DAY),
     # finds: a glint until picked up
     actor("f-salt", "gl-puddlebrook", 18, 17, "glint", [run("findSalt")], {"not": "hat.salt"}, "Something woolly"),
