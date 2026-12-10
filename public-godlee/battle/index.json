@@ -13,5 +13,15 @@
   "file": "ash.webp",
   "rig": "beast",
   "h": 40
+ },
+ "glblaze": {
+  "file": "glblaze.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "glgod": {
+  "file": "glgod.webp",
+  "rig": "person",
+  "h": 54
  }
 }

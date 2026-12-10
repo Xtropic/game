@@ -185,7 +185,7 @@ export class BattleScene implements Scene {
 
   // ---------------- positions ----------------
   private pos(u: Unit): [number, number] { const v = this.vis.get(u.id)!; return [u.at[0] + v.ox + v.kx, u.at[1] + v.oy - v.hop]; }
-  private top(u: Unit): number { return this.pos(u)[1] - (paintedHeight(lookKind(paintedLook(u.look, u.species) ?? "")) ?? LOOK_TOP[lookKind(u.look)] ?? 40); }
+  private top(u: Unit): number { const f = formOf(this.s, u.id); return this.pos(u)[1] - (paintedHeight(lookKind(paintedLook(u.look, u.species) ?? "")) ?? LOOK_TOP[lookKind(u.look)] ?? 40) - (f === 4 ? 30 : f === 3 ? 8 : 0); } // God Lee floats with a halo: markers go above it
   private dirOf(u: Unit): number { return u.side === "ally" ? 1 : -1; }
 
   // ---------------- coroutines ----------------
@@ -684,7 +684,7 @@ export class BattleScene implements Scene {
       const st = u.states ?? {}, lift = (st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0) + (form === 3 ? 4 + Math.sin(T * 2.5) : form === 4 ? 10 + Math.sin(T * 1.6) * 2 : 0), wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
       if (form || building) formAura(g, x, y, lift, T, building ? 1 : form, building ? 0.35 + 0.25 * Math.sin(T * 20) : 1, k, false);
       if (lift) { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x * k, y * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); }
-      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form >= 2 ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
+      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form === 4 ? "glgod" : form === 3 ? "glblaze" : form === 2 ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
       if (form) formAura(g, x, y, lift, T, form, 1, k, true);
       if (u.states) for (const k2 of Object.keys(u.states)) stateFX(g, k2, x, y - lift, T);
       g.restore();
@@ -876,7 +876,7 @@ function FORM_TINT(form: number, t: number): [string, number] | undefined {
   if (form === 1) return ["#fff4c0", 0.05 + 0.3 * Math.abs(Math.sin(t * 23) * Math.sin(t * 7))];
   if (form === 2) return ["#ffc840", 0.14];
   if (form === 3) return ["#ff9a30", 0.22];
-  if (form === 4) return ["#fff0b8", 0.48 + 0.06 * Math.sin(t * 3)];
+  if (form === 4) return ["#fff0b8", 0.16 + 0.04 * Math.sin(t * 3)];
   return undefined;
 }
 
@@ -927,17 +927,16 @@ function formAura(g: CanvasRenderingContext2D, x: number, y: number, lift: numbe
     for (let i = 0; i < 5; i++) { const [ox, oy, near] = orbit(i, 5, 1.6, 17, 6, cy); if (near !== front) continue; const sp = t * 3 + i; g.fillStyle = SPECTRUM[(i * 2) % 7]; g.globalAlpha = 0.9; g.beginPath(); g.moveTo(P(ox + Math.cos(sp) * 2.4), P(oy + Math.sin(sp) * 2.4)); g.lineTo(P(ox + Math.cos(sp + 2.1) * 2.4), P(oy + Math.sin(sp + 2.1) * 2.4)); g.lineTo(P(ox + Math.cos(sp + 4.2) * 2.4), P(oy + Math.sin(sp + 4.2) * 2.4)); g.closePath(); g.fill(); }
     g.globalAlpha = 1;
   } else if (form >= 4) {
-    const hy = y - lift - 54; // behind and just above his head
+    const hy = y - lift - 49; // behind the crown of his head, so his face stays clear
     if (!front) {
       // a pillar of light from the ground, and the ground lit beneath him
       const pg = g.createLinearGradient(0, P(y - 90), 0, P(y)); pg.addColorStop(0, "rgba(255,250,220,0)"); pg.addColorStop(0.6, "rgba(255,246,200,0.14)"); pg.addColorStop(1, "rgba(255,240,180,0.28)");
       g.fillStyle = pg; g.fillRect(P(x - 11), P(y - 90), P(22), P(90));
       g.fillStyle = "rgba(255,240,170,0.35)"; g.beginPath(); g.ellipse(P(x), P(y), P(20), P(4.5), 0, 0, 7); g.fill();
-      glow(52, "rgba(255,255,240,A)", "rgba(255,220,120,A)", 0.38);
+      glow(52, "rgba(255,255,240,A)", "rgba(255,220,120,A)", 0.3, cy + 6);
       // the sun-disc halo: a bright ring and slowly turning rays
-      glow(13, "rgba(255,250,220,A)", "rgba(255,220,120,A)", 0.5, hy);
-      g.strokeStyle = "rgba(255,248,210,0.9)"; g.lineWidth = P(0.9); g.shadowColor = "#fff4b0"; g.shadowBlur = P(4); g.beginPath(); g.arc(P(x), P(hy), P(10), 0, 7); g.stroke(); g.shadowBlur = 0;
-      for (let i = 0; i < 16; i++) { const ang = t * 0.4 + (i / 16) * Math.PI * 2, r1 = 11.5, r2 = i % 2 ? 16 : 19; g.strokeStyle = `rgba(255,240,180,${i % 2 ? 0.45 : 0.75})`; g.beginPath(); g.moveTo(P(x + Math.cos(ang) * r1), P(hy + Math.sin(ang) * r1)); g.lineTo(P(x + Math.cos(ang) * r2), P(hy + Math.sin(ang) * r2)); g.stroke(); }
+      g.strokeStyle = "rgba(255,248,210,0.9)"; g.lineWidth = P(0.9); g.shadowColor = "#fff4b0"; g.shadowBlur = P(4); g.beginPath(); g.arc(P(x), P(hy), P(9), Math.PI * 0.95, Math.PI * 2.05); g.stroke(); g.shadowBlur = 0;
+      for (let i = 0; i < 16; i++) { const ang = t * 0.4 + (i / 16) * Math.PI * 2; if (Math.sin(ang) > 0.25) continue; const r1 = 11, r2 = i % 2 ? 15.5 : 18.5; g.strokeStyle = `rgba(255,240,180,${i % 2 ? 0.45 : 0.75})`; g.beginPath(); g.moveTo(P(x + Math.cos(ang) * r1), P(hy + Math.sin(ang) * r1)); g.lineTo(P(x + Math.cos(ang) * r2), P(hy + Math.sin(ang) * r2)); g.stroke(); }
       // stars glinting in his glow, like a sky map
       for (let i = 0; i < 9; i++) { const sx = x + Math.sin(i * 12.7) * 22, sy = cy + Math.cos(i * 5.3) * 22, tw = 0.5 + 0.5 * Math.sin(t * 3 + i * 2); g.fillStyle = `rgba(255,255,255,${tw})`; g.fillRect(P(sx - 0.4), P(sy - 1.4), P(0.8), P(2.8)); g.fillRect(P(sx - 1.4), P(sy - 0.4), P(2.8), P(0.8)); }
     }

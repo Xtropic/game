@@ -35,11 +35,15 @@ export function applyEditionLooks(): void {
   // God Lee: the same boy, cap blown off, hair gone gold and spiky, eyes lit (battle look "godlee", used while transformed)
   CAST.godlee = { ...CAST.rhea, style: "short", hair: "#ffd23a", hairL: "#fff4a8", eye: "#ffe680", scarf: "#fff4a8" };
   BODIES.godlee = "average";
+  // Blaze and God Lee wear their own outfits (paintings glblaze/glgod): ember-red, then robe-white and gold
+  CAST.glblaze = { ...CAST.godlee, coat: "#a8321a", coatS: "#7a2010", pants: "#8a2a14" };
+  CAST.glgod = { ...CAST.godlee, hair: "#fff4c8", coat: "#f4ecd8", coatS: "#d8ccb0", pants: "#efe6d0", boot: "#e8dcc0" };
+  BODIES.glblaze = BODIES.glgod = "average";
   // the Gloom Armada: grey armour that drinks colour, a purple sash
   CAST.scout = { skin: "#e6c8b0", skinS: "#c4a48c", hair: "#2b2b30", hairL: "#4a4a52", coat: "#6a6e78", coatS: "#4e525a", pants: "#3a3c44", boot: "#1e1e24", eye: "#7a6a9a", style: "helm", scarf: "#6a3a9a", weapon: "staff", long: true };
   CAST.skarra = { skin: "#ecd2c0", skinS: "#c8ac98", hair: "#d8dce4", hairL: "#f4f6fa", coat: "#545862", coatS: "#3c4048", pants: "#2c2e36", boot: "#16161c", eye: "#8a5ac8", style: "braid", scarf: "#7a3ab0", weapon: "staff", long: true };
   BODIES.skarra = "tall";
-  LOOK_TOP.scout = LOOK_TOP.warden; LOOK_TOP.skarra = Math.round((LOOK_TOP.warden ?? 51) * 1.08); LOOK_TOP.rhea = Math.round((LOOK_TOP.warden ?? 51) * 0.9); LOOK_TOP.godlee = LOOK_TOP.rhea;
+  LOOK_TOP.scout = LOOK_TOP.warden; LOOK_TOP.skarra = Math.round((LOOK_TOP.warden ?? 51) * 1.08); LOOK_TOP.rhea = Math.round((LOOK_TOP.warden ?? 51) * 0.9); LOOK_TOP.godlee = LOOK_TOP.glblaze = LOOK_TOP.glgod = LOOK_TOP.rhea;
   BEAST.ash = { body: "#e8bf6c", dark: "#c98f3e", light: "#fbf1dc", horn: "#b07a34" }; // Charlee (from his photo, golden in real life): golden coat, deeper gold floppy ears and back, white muzzle and paws
 }
 
