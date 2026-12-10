@@ -3,7 +3,7 @@
 // version in scenes.ts plays, so a missing file never leaves a hole in the story.
 import type { CutDef, Layer } from "./cutsceneScene";
 import { sfx } from "../audio/music";
-import { figure, fire, flakes, glow, smoke, smooth as sm } from "./kit";
+import { figure, fire, flakes, focusLines, glow, smoke, smooth as sm, VH, VW } from "./kit";
 import { blaze, plateImg, sparks, birds, chimney, dawnGrade, dew, hasPlates, mist, motes, onPlate, plate, px, py, ripples, steam, sun, PS } from "./plates";
 import { CUTSCENES } from "./scenes";
 
@@ -241,7 +241,142 @@ const torches: CutDef & { plates: string[] } = {
   ],
 };
 
-const PAINTED: (CutDef & { plates: string[] })[] = [larkfoldDawn, lampSignal, larkfoldAsh, rookGone, cloudColumn, torches];
+// ------------------------------------------------------------------ batch 2: the Commons, Thornwick, the bridge
+/** One raised hand: the painted arm swung up from its shoulder point (plate px), `len` long, side +1 swings in from
+ *  the left, -1 from the right; `far` ones are lit from the front by the fire rather than from behind. */
+let armCv: HTMLCanvasElement | null = null;
+function raiseArm(g: CanvasRenderingContext2D, x: number, y: number, k: number, side: number, len: number, t: number, far = false): void {
+  const src = plateImg("hu-arm"); if (!src || k <= 0) return;
+  if (!armCv) { // once: warm the cold sleeve and fade its cut end, so the arm grows out of the shoulder
+    armCv = document.createElement("canvas"); armCv.width = src.width; armCv.height = src.height; const a = armCv.getContext("2d")!;
+    a.drawImage(src, 0, 0); a.globalCompositeOperation = "source-atop"; a.fillStyle = "rgba(40,18,8,.35)"; a.fillRect(0, 0, src.width, src.height);
+    a.globalCompositeOperation = "destination-in"; const gr = a.createLinearGradient(0, 0, 0, src.height); gr.addColorStop(0, "#000"); gr.addColorStop(0.62, "#000"); gr.addColorStop(0.95, "rgba(0,0,0,0)");
+    a.fillStyle = gr; a.fillRect(0, 0, src.width, src.height);
+  }
+  const im = armCv;
+  const w = len * (im.width / im.height), ang = side * (1 - k) * 2.1 + Math.sin(t * 1.1 + x) * 0.03 - side * 0.06;
+  g.save(); g.translate(x, y); g.rotate(ang); g.globalAlpha = Math.min(1, k * 2.5);
+  if (far) g.filter = "brightness(1.7) saturate(1.2)";
+  if (side < 0) g.scale(-1, 1);
+  g.drawImage(im, -w / 2, -len, w, len); g.restore();
+}
+const handsUp: CutDef & { plates: string[] } = {
+  id: "hands-up", music: "tender",
+  plates: ["hu-circle", "hu-arm"],
+  shots: [
+    { dur: 6.4, from: C(160, 96, 1.06), to: C(160, 92, 1.2), vignette: 0.6, layers: [
+      L(1, (g, f) => {
+        plate(g, "hu-circle");
+        onPlate(g, () => {
+          // the fire breathing light over the circle, sparks lifting
+          g.save(); g.globalCompositeOperation = "lighter"; const fl = 0.07 + 0.04 * Math.sin(f.T * 7) + 0.03 * Math.sin(f.T * 13.1);
+          const gr = g.createRadialGradient(1000, 700, 0, 1000, 700, 900); gr.addColorStop(0, `rgba(255,140,60,${fl})`); gr.addColorStop(1, "rgba(255,120,40,0)"); g.fillStyle = gr; g.fillRect(100, -200, 1800, 1400); g.restore();
+          sparks(g, f.T, 36, 860, 1180, 600, 520, 30);
+          // one hand goes up, then another, then enough
+          const ups: [number, number, number, number, number, boolean][] = [[0.5, 600, 730, 1, 520, false], [1.2, 1478, 500, -1, 250, true], [2.0, 1190, 712, -1, 540, false], [2.5, 615, 380, 1, 230, true], [3.1, 1470, 712, -1, 520, false], [3.7, 1185, 400, 1, 240, true], [4.2, 160, 520, 1, 300, true]];
+          for (const [at, x, y, side, len, far] of ups) raiseArm(g, x, y, sm(at, at + 0.55, f.t), side, len, f.T, far);
+        });
+      }),
+    ] },
+  ],
+};
+
+/** Redraws the plate below `y` (plate px) over what is already drawn: water in front of whatever is rising from it. */
+function waterOver(g: CanvasRenderingContext2D, id: string, y: number, a: number): void {
+  const im = plateImg(id); if (!im) return;
+  const wx0 = -VW * 0.025, ww = VW * 1.05, band = 36, n = 12;
+  const draw = (y0: number, y1: number, al: number) => { const sy0 = (y0 / 1080) * im.height, sy1 = (y1 / 1080) * im.height; g.globalAlpha = al; g.drawImage(im, 0, sy0, im.width, sy1 - sy0, wx0, py(y0), ww, py(y1) - py(y0)); };
+  g.save();
+  for (let i = 0; i < n; i++) draw(y - band + (i * band) / n, y - band + ((i + 1) * band) / n + 0.5, (a * (i + 0.5)) / n); // a soft waterline
+  draw(y, 1080, a); g.restore();
+}
+const oldMother: CutDef & { plates: string[] } = {
+  id: "old-mother", music: "boss",
+  plates: ["om-hall", "om-ledge"],
+  shots: [
+    { dur: 3, from: C(160, 96, 1.04), to: C(160, 92, 1.14), vignette: 0.6, layers: [
+      L(1, (g, f) => { plate(g, "om-hall"); onPlate(g, () => { lamp(g, 185, 200, f.T, 30); lamp(g, 1730, 205, f.T + 1, 28); ripples(g, f.T, [500, 640, 900, 300]); mist(g, f.T, 520, 760, -100, 2100, 0.14, "200,214,224"); }); }),
+    ] },
+    { dur: 3.6, from: C(160, 96, 1.1), to: C(160, 80, 1.4), into: "cut", shake: (p) => (p > 0.62 && p < 0.8 ? 3 : 0), cues: [[2.2, () => sfx.hit()], [2.25, () => sfx.miss()]], vignette: 0.6, layers: [
+      L(1, (g, f) => {
+        plate(g, "om-ledge");
+        onPlate(g, () => lamp(g, 235, 130, f.T, 34));
+        figure(g, "reedcat", px(470), py(515), (130 * PS) / 38, { t: f.T + 2 });
+        const rise = sm(0.1, 0.7, f.p);
+        figure(g, "old-mother", px(980), py(1060 - rise * 230), (560 * PS) / 38, { t: f.T, brace: rise < 0.6 });
+        waterOver(g, "om-ledge", 712, 0.82 - rise * 0.25);
+        onPlate(g, () => { ripples(g, f.T * 1.6, [500, 720, 1000, 260]); mist(g, f.T, 620, 900, -100, 2100, 0.16, "200,214,224"); });
+      }),
+    ] },
+    { dur: 1.7, from: C(212, 104, 1.9), to: C(214, 102, 2.15), into: "white", over: (g, f) => focusLines(g, VW / 2, VH / 2, f.T, "rgba(255,250,240,1)", 70, 50), layers: [
+      L(1, (g, f) => { plate(g, "om-ledge"); figure(g, "old-mother", px(980), py(830), (560 * PS) / 38, { t: f.T }); waterOver(g, "om-ledge", 712, 0.6); }),
+    ] },
+  ],
+};
+
+const springRuns: CutDef & { plates: string[] } = {
+  id: "spring-runs", music: "hope",
+  plates: ["sr-yard", "sr-falls"],
+  shots: [
+    // the basin brimming over, the channel running to the edge, Rhea and Tamsin watching it go
+    { dur: 5.2, from: C(140, 100, 1.25), to: C(178, 98, 1.2), ease: "inout", bloom: 0.3, vignette: 0.4, layers: [
+      L(1, (g, f) => {
+        plate(g, "sr-yard");
+        onPlate(g, () => { sun(g, 1838, 295, f.T, 260); ripples(g, f.T, [40, 480, 520, 90]); steam(g, f.T, 520, 600, 840, 0.18); dew(g, f.T, 14, [600, 640, 1150, 220]); });
+        figure(g, "tamsin-calm", px(1130), py(690), (330 * PS) / 52, { t: f.T });
+        figure(g, "rhea-calm", px(1310), py(705), (345 * PS) / 52, { t: f.T + 1 });
+        onPlate(g, () => motes(g, f.T, 40, 0.7, [200, 100, 1700, 800]));
+      }),
+    ] },
+    // Thornwick on its hill, the water going over the edge and falling into the cloud
+    { dur: 4.8, from: C(166, 92, 1.06), to: C(170, 88, 1.14), into: "dissolve", bloom: 0.3, vignette: 0.4, layers: [
+      L(1, (g, f) => {
+        plate(g, "sr-falls");
+        onPlate(g, () => {
+          sun(g, 236, 438, f.T, 280);
+          g.save(); g.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 40; i++) { const k = (f.T * 0.9 + i / 40) % 1, x = 1062 + (i % 5) * 4 - 6 + k * 18, y = 440 + k * 520; g.fillStyle = `rgba(255,255,255,${0.35 * Math.sin(k * Math.PI)})`; g.fillRect(x, y, 3, 26); }
+          g.restore();
+          mist(g, f.T, 900, 1060, 900, 1300, 0.3, "255,255,255");
+          birds(g, f.T, 300, 260, 3, 1, 36);
+        });
+        smokeP(g, [[1572, 60]], f.T, [240, 236, 230], 0.2, 240);
+      }),
+    ] },
+  ],
+};
+
+const bridgeHood: CutDef & { plates: string[] } = {
+  id: "bridge-hood",
+  plates: ["bh-bridge", "bh-finch", "bh-sack"],
+  shots: [
+    // on the bridge at sunset: the grey stops, turns, and comes back toward her, dragging him
+    { dur: 4.2, from: C(160, 92, 1.12), to: C(172, 88, 1.38), vignette: 0.5, layers: [
+      L(1, (g, f) => {
+        plate(g, "bh-bridge");
+        onPlate(g, () => { sun(g, 960, 370, f.T, 300); ripples(g, f.T, [700, 640, 520, 300]); });
+        const turn = f.p > 0.35, back = sm(0.4, 1, f.p) * 110;
+        figure(g, "loftbuck", px(1080 - back), py(432), (78 * PS) / 33, { t: f.T, flip: !turn, run: turn ? f.T * 7 : 0, stride: 0.4 }, { tint: "#1a0c08", tintAmt: 0.9 });
+        figure(g, "finch", px(1130 - back * 0.8), py(432), (74 * PS) / 52 * 0.6 / 0.6, { t: f.T, lunge: turn }, { tint: "#1a0c08", tintAmt: 0.94 });
+        const [hx, hy] = W(1132 - back * 0.8, 380); g.fillStyle = "#1a0c08"; g.beginPath(); g.ellipse(hx, hy, 1.5, 1.8, 0, 0, 7); g.fill(); // the sack over his head
+      }),
+    ] },
+    // the sack comes off: Finch, in the low sun
+    { dur: 2.6, from: C(160, 90, 1.02), to: C(160, 88, 1.07), into: "cut", vignette: 0.6, cues: [[0.6, () => sfx.door()]], layers: [
+      L(1, (g, f) => {
+        plate(g, "bh-finch");
+        const sack = plateImg("bh-sack"); if (!sack) return;
+        const k = sm(0.2, 0.85, f.p);
+        onPlate(g, () => { g.save(); g.translate(930 + k * 380, 330 + k * 1300); g.rotate(k * 0.45); const w = 980, h = w * (sack.height / sack.width); g.filter = "sepia(0.5) saturate(1.5) brightness(1.05)"; g.drawImage(sack, -w / 2, -h * 0.55, w, h); g.restore(); });
+      }),
+    ] },
+    { dur: 2.8, from: C(152, 52, 1.8), to: C(152, 52, 1.95), into: "white", bars: 0.36, layers: [
+      L(1, (g) => plate(g, "bh-finch")),
+    ] },
+  ],
+};
+
+const PAINTED: (CutDef & { plates: string[] })[] = [larkfoldDawn, lampSignal, larkfoldAsh, rookGone, cloudColumn, torches, handsUp, oldMother, springRuns, bridgeHood];
 const byId: Record<string, CutDef & { plates: string[] }> = Object.fromEntries(PAINTED.map((d) => [d.id, d]));
 
 /** The scene to play for `id`: its painted version when that is ready, else the drawn one. */

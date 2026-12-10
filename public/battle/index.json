@@ -123,5 +123,10 @@
   "file": "warden-walk.webp",
   "rig": "person",
   "h": 52
+ },
+ "tamsin-calm": {
+  "file": "tamsin-calm.webp",
+  "rig": "person",
+  "h": 52
  }
 }
