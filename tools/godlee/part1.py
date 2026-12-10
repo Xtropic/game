@@ -29,7 +29,7 @@ def choose(prompt, *options): return {"choose": prompt, "options": list(options)
 LEE, CHARLEE = "rhea", "ash"
 
 cast = {
-    LEE: "Lee", CHARLEE: "Charlee", "mum": "Mum", "dad": "Dad", "jude": "Jude", "loughlan": "Loughlan",
+    LEE: "Lee", CHARLEE: "Charlee", "mum": "Mum", "dad": "Daddy", "jude": "Jude", "loughlan": "Loughlan",
     "mayor": "Mayor Pennyworth",
     "scout": "Gloom scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl", "pottle": "Mr Pottle",
 }
@@ -89,11 +89,14 @@ S["mum"] = [
         n("Mum is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."),
         say("mum", "There he is. The inventor. Did you sleep in that shed again?"),
         say(LEE, "A bit. It's finished, Mum. The Launcher."),
-        say("mum", "Is it the one that set fire to your father's eyebrows?"),
+        say("mum", "Is it the one that set fire to Daddy's eyebrows?"),
         say(LEE, "That was the old one. This one has a safety fuse."),
         say("mum", "Then go on, take it to the Mayor before the square fills up. And Lee? Whatever happens tonight, I'm proud of you."),
         say(LEE, "Mum. Nothing's happened yet."),
         say("mum", "I'm getting it in early."),
+        n("Mum checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."),
+        say("mum", "A solicitor reads the small print, Lee. So: safety fuse. Charlee nowhere near it. Promise?"),
+        say(LEE, "Promise."),
         n("Loughlan grabs Lee's finger and won't let go. It takes a whole minute to get it back."),
         n("Charlee steals a slice of toast from the windowsill on the way past."),
         stage("g2"),
@@ -107,6 +110,10 @@ S["dad"] = [
     say(LEE, "Helping with what?"),
     say("dad", "He won't say. That also worries me."),
     say("dad", "And Loughlan's been up since three, but he's three weeks old, so that's just his job."),
+    n("Daddy lets out a burp so long and so loud that a pigeon falls off the roof."),
+    say("dad", "Pardon me. That was the bacon. Don't tell your mum."),
+    say("mum", "I HEARD THAT."),
+    n("Charlee looks at Daddy with deep respect."),
 ]
 
 S["jude"] = [
@@ -216,7 +223,7 @@ S["contest"] = [
     say(LEE, "That's not my fuse."),
     n("The Launcher leaps off the stage sideways, bounces off the well, ricochets off a stall full of buns and rockets away east over the rooftops, trailing sparks and one very surprised paper lantern."),
     mood("tension"),
-    n("At the back of the crowd, on Dad's shoulders, a small voice shouts louder than everyone else."),
+    n("At the back of the crowd, on Daddy's shoulders, a small voice shouts louder than everyone else."),
     say("jude", "IT'S GOING TO THE MOON! I MADE IT GREEN! I HELPED!"),
     say(LEE, "You swapped my fuse? For one of the sparklers?"),
     say("dad", "He found them in the lantern box. He wanted it to be pretty for you."),
@@ -224,7 +231,7 @@ S["contest"] = [
     choose("Lee is furious.",
            opt("\"You've ruined everything!\"", [
                say(LEE, "A whole year I built that! You've ruined everything!"),
-               n("Jude's bottom lip wobbles. He hides his face in Dad's hair."),
+               n("Jude's bottom lip wobbles. He hides his face in Daddy's hair."),
                {"set": {"glAngry": True}},
            ]),
            opt("\"Just help me find it.\"", [
@@ -284,8 +291,11 @@ S["star"] = [
     say(LEE, "Must have been a dud. Typical. First star I ever find and it's broken."),
     mood("tender"),
     say("dad", "LEE! Are you down there?"),
-    n("A lantern bobs down the quarry slope. It's Dad, out of breath, with Jude on his shoulders in his pyjamas and wellies."),
+    n("A lantern bobs down the quarry slope. It's Daddy, out of breath, with Jude on his shoulders in his pyjamas and wellies."),
     say(LEE, "You came all this way?"),
+    n("Daddy bends over to get his breath back, and a loud, rumbling trump echoes round the whole quarry. Something small flaps away into the dark."),
+    say("dad", "...That was the quarry. Old quarries make noises."),
+    say("jude", "It was DADDY."),
     say("dad", "He wouldn't go to bed until we'd found you. I tried. Your mum tried. Loughlan cried at him."),
     say("jude", "I'm sorry I made your rocket go away, Lee."),
     iff({"flag": "glAngry"}, [
@@ -296,7 +306,7 @@ S["star"] = [
         say("jude", "Because it was GREEN."),
         n("Lee tries very hard not to laugh, and fails."),
     ]),
-    n("Dad carries the Launcher, Lee carries the lantern, and Jude is asleep on Dad's shoulders before they're halfway home. Charlee carries the grey stone in his mouth, and won't give it back."),
+    n("Daddy carries the Launcher, Lee carries the lantern, and Jude is asleep on Daddy's shoulders before they're halfway home. Charlee carries the grey stone in his mouth, and won't give it back."),
     fade("Home."),
     sett(light="night"),
     goto("gl-puddlebrook", 11, 6, "up"),
@@ -422,13 +432,14 @@ S["afterBurst"] = [
 ]
 S["wakeAfter"] = [
     mood("tender"),
-    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Mum is sitting on the crate. Dad is standing in the doorway."),
+    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Mum is sitting on the crate. Daddy is standing in the doorway."),
     say("mum", "There he is."),
     say(LEE, "Is Charlee okay?"),
     say("dad", "Charlee is fine. Charlee has eaten a whole pie to calm his nerves. Lee... what happened out there?"),
     say(LEE, "I don't know. I was so scared she'd hurt him, and then it was like... like being a lightbulb. I couldn't stop it."),
     say("mum", "The tower's gone, love. Nobody was hurt. But people are frightened."),
     say("dad", "The Mayor's asking questions. About the star."),
+    say("mum", "And nobody is answering any questions without their solicitor present. Which is me. So the Mayor can wait."),
     n("Mum shifts baby Loughlan on her shoulder. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."),
     say(LEE, "Whose hat is that?"),
     say("mum", "Mrs Crumb's. And the green one in the pram is Old Salt's, and the stripy one is the Mayor's winter hat. He's been collecting all morning."),
@@ -449,7 +460,7 @@ S["wakeAfter"] = [
     choose("What does Lee tell the town?",
            opt("The truth: the star, the light, everything", [
                say(LEE, "I'll tell them. All of it. I don't want to lie."),
-               say("mum", "That's my boy. Some of them won't like it. We'll stand with you."),
+               say("mum", "That's my boy. Some of them won't like it. We'll stand with you. And I'll do the talking if anyone gets silly."),
                sett(glTruth=True),
            ]),
            opt("Keep it secret", [

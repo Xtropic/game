@@ -52,7 +52,7 @@
   "rhea": "Lee",
   "ash": "Charlee",
   "mum": "Mum",
-  "dad": "Dad",
+  "dad": "Daddy",
   "jude": "Jude",
   "loughlan": "Loughlan",
   "mayor": "Mayor Pennyworth",
@@ -678,7 +678,7 @@
      },
      {
       "say": "mum",
-      "text": "\"Is it the one that set fire to your father's eyebrows?\""
+      "text": "\"Is it the one that set fire to Daddy's eyebrows?\""
      },
      {
       "say": "rhea",
@@ -695,6 +695,18 @@
      {
       "say": "mum",
       "text": "\"I'm getting it in early.\""
+     },
+     {
+      "say": "",
+      "text": "Mum checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."
+     },
+     {
+      "say": "mum",
+      "text": "\"A solicitor reads the small print, Lee. So: safety fuse. Charlee nowhere near it. Promise?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Promise.\""
      },
      {
       "say": "",
@@ -739,6 +751,22 @@
    {
     "say": "dad",
     "text": "\"And Loughlan's been up since three, but he's three weeks old, so that's just his job.\""
+   },
+   {
+    "say": "",
+    "text": "Daddy lets out a burp so long and so loud that a pigeon falls off the roof."
+   },
+   {
+    "say": "dad",
+    "text": "\"Pardon me. That was the bacon. Don't tell your mum.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"I HEARD THAT.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee looks at Daddy with deep respect."
    }
   ],
   "jude": [
@@ -1118,7 +1146,7 @@
    },
    {
     "say": "",
-    "text": "At the back of the crowd, on Dad's shoulders, a small voice shouts louder than everyone else."
+    "text": "At the back of the crowd, on Daddy's shoulders, a small voice shouts louder than everyone else."
    },
    {
     "say": "jude",
@@ -1148,7 +1176,7 @@
        },
        {
         "say": "",
-        "text": "Jude's bottom lip wobbles. He hides his face in Dad's hair."
+        "text": "Jude's bottom lip wobbles. He hides his face in Daddy's hair."
        },
        {
         "set": {
@@ -1369,11 +1397,23 @@
    },
    {
     "say": "",
-    "text": "A lantern bobs down the quarry slope. It's Dad, out of breath, with Jude on his shoulders in his pyjamas and wellies."
+    "text": "A lantern bobs down the quarry slope. It's Daddy, out of breath, with Jude on his shoulders in his pyjamas and wellies."
    },
    {
     "say": "rhea",
     "text": "\"You came all this way?\""
+   },
+   {
+    "say": "",
+    "text": "Daddy bends over to get his breath back, and a loud, rumbling trump echoes round the whole quarry. Something small flaps away into the dark."
+   },
+   {
+    "say": "dad",
+    "text": "\"...That was the quarry. Old quarries make noises.\""
+   },
+   {
+    "say": "jude",
+    "text": "\"It was DADDY.\""
    },
    {
     "say": "dad",
@@ -1414,7 +1454,7 @@
    },
    {
     "say": "",
-    "text": "Dad carries the Launcher, Lee carries the lantern, and Jude is asleep on Dad's shoulders before they're halfway home. Charlee carries the grey stone in his mouth, and won't give it back."
+    "text": "Daddy carries the Launcher, Lee carries the lantern, and Jude is asleep on Daddy's shoulders before they're halfway home. Charlee carries the grey stone in his mouth, and won't give it back."
    },
    {
     "fade": "Home."
@@ -1895,7 +1935,7 @@
    },
    {
     "say": "",
-    "text": "Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Mum is sitting on the crate. Dad is standing in the doorway."
+    "text": "Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Mum is sitting on the crate. Daddy is standing in the doorway."
    },
    {
     "say": "mum",
@@ -1920,6 +1960,10 @@
    {
     "say": "dad",
     "text": "\"The Mayor's asking questions. About the star.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"And nobody is answering any questions without their solicitor present. Which is me. So the Mayor can wait.\""
    },
    {
     "say": "",
@@ -1998,7 +2042,7 @@
        },
        {
         "say": "mum",
-        "text": "\"That's my boy. Some of them won't like it. We'll stand with you.\""
+        "text": "\"That's my boy. Some of them won't like it. We'll stand with you. And I'll do the talking if anyone gets silly.\""
        },
        {
         "set": {
