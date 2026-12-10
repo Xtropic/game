@@ -138,16 +138,16 @@ export function blaze(g: G, x0: number, x1: number, y: number, h: number, t: num
   const wash = g.createRadialGradient(mid, cy, 0, mid, cy, R);
   wash.addColorStop(0, `rgba(255,120,40,${0.32 * heat})`); wash.addColorStop(1, "rgba(255,90,20,0)");
   g.fillStyle = wash; g.fillRect(mid - R, cy - R, R * 2, R * 2);
-  const n = Math.round((w / Math.max(18, h * 0.16)) * 9 * density);
+  const n = Math.round((w / Math.max(18, h * 0.16)) * 12 * density);
   for (let i = 0; i < n; i++) {
     const life = 0.9 + rnd(i, 1) * 0.9, age = (t * (0.8 + rnd(i, 2) * 0.5) + rnd(i, 3) * life) % life, a = age / life;
     const bx = x0 + rnd(i, 4) * w, edge = Math.min(1, (bx - x0) / (w * 0.08 + 1), (x1 - bx) / (w * 0.12 + 1)), rise = h * (0.25 + rnd(i, 5) * 0.85) * heat * (0.35 + 0.65 * edge);
     const x = bx + Math.sin(t * 3 + i) * h * 0.05 * a + a * a * h * 0.12, yy = y - a * rise;
     const r = h * (0.13 + rnd(i, 6) * 0.1) * (1 - a * 0.7) * (0.5 + 0.5 * edge);
-    const al = Math.sin(Math.min(1, a * 3) * Math.PI * 0.5) * (1 - a) * 0.55 * heat;
+    const al = Math.sin(Math.min(1, a * 3) * Math.PI * 0.5) * (1 - a) * 0.42 * heat;
     const c = a < 0.25 ? "255,236,170" : a < 0.55 ? "255,170,70" : "230,80,30";
     // each puff is a tall, leaning tongue of soft light, not a ball
-    g.save(); g.translate(x, yy); g.rotate(Math.sin(t * 2 + i) * 0.12); g.scale(0.6, 1.5);
+    g.save(); g.translate(x, yy); g.rotate(Math.sin(t * 2 + i) * 0.12); g.scale(0.48, 1.7);
     const gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, `rgba(${c},${al})`); gr.addColorStop(0.5, `rgba(${c},${al * 0.45})`); gr.addColorStop(1, `rgba(${c},0)`);
     g.fillStyle = gr; g.fillRect(-r, -r, r * 2, r * 2); g.restore();
   }

@@ -376,7 +376,98 @@ const bridgeHood: CutDef & { plates: string[] } = {
   ],
 };
 
-const PAINTED: (CutDef & { plates: string[] })[] = [larkfoldDawn, lampSignal, larkfoldAsh, rookGone, cloudColumn, torches, handsUp, oldMother, springRuns, bridgeHood];
+// ------------------------------------------------------------------ batch 3: the end of it
+/** The lull in its tin, drawn over the painted moss (plate px): a short, wet, dark-red ringed body that turns,
+ *  slowly, toward the warmth of the hand. `S` scales it, `sq` flattens it to the tin's angle. */
+function lullP(g: CanvasRenderingContext2D, x: number, y: number, t: number, S: number, sq: number): void {
+  const a = Math.sin(t * 0.5) * 0.35 + t * 0.12;
+  // it lies in the moss: a soft wet shadow under it first
+  g.save(); g.filter = "blur(10px)"; g.fillStyle = "rgba(0,0,0,.55)"; g.beginPath(); g.ellipse(x, y + 4 * S, 19 * S, 19 * S * sq, 0, 0, 7); g.fill(); g.restore();
+  for (let i = 0; i < 26; i++) {
+    const k = i / 25, ang = a + k * 3.9, r = (17 - k * 12) * S, sx = x + Math.cos(ang) * r, sy = y - 2 * S + Math.sin(ang) * r * sq - Math.sin(k * Math.PI) * 3 * S;
+    const sz = (5.4 - Math.abs(k - 0.35) * 4.6 + Math.sin(t * 2 + k * 9) * 0.15) * S, rot = ang + 1.4;
+    const gr = g.createRadialGradient(sx - sz * 0.3, sy - sz * 0.3, sz * 0.1, sx, sy, sz * 1.2);
+    gr.addColorStop(0, `rgb(${62 + 22 * Math.sin(k * Math.PI)},${26 + 6 * Math.sin(k * 7)},20)`); gr.addColorStop(0.7, "#22100c"); gr.addColorStop(1, "#0e0605");
+    g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, sz * 1.15, sz * 0.72, rot, 0, 7); g.fill();
+    g.strokeStyle = "rgba(10,2,4,.6)"; g.lineWidth = S * 0.35; g.beginPath(); g.ellipse(sx, sy, sz * 1.15, sz * 0.72, rot, 0.3, 2.6); g.stroke(); // the ring between segments
+    g.fillStyle = `rgba(255,214,170,${0.3 * (1 - k * 0.6)})`; g.beginPath(); g.ellipse(sx - sz * 0.25, sy - sz * 0.4, sz * 0.3, sz * 0.07, rot, 0, 7); g.fill(); // wet highlight from the lamp
+  }
+}
+const tinInHand: CutDef & { plates: string[] } = {
+  id: "tin-in-hand", music: "lull",
+  plates: ["tin-hand"],
+  shots: [
+    { dur: 5.6, from: C(160, 92, 1.04), to: C(162, 84, 1.38), vignette: 0.9, cues: [[0.4, () => sfx.beat(false)], [1.4, () => sfx.beat(false)], [2.4, () => sfx.beat(false)], [3.3, () => sfx.beat(true)], [4.2, () => sfx.beat(true)]], layers: [
+      L(1, (g, f) => {
+        plate(g, "tin-hand");
+        onPlate(g, () => {
+          lamp(g, 172, 60, f.T, 50);
+          g.save(); g.beginPath(); g.ellipse(930, 455, 312, 205, 0, 0, 7); g.clip(); lullP(g, 930, 470, f.T, 7.5, 0.72); g.restore();
+        });
+      }),
+    ] },
+  ],
+};
+
+const halloranFalls: CutDef & { plates: string[] } = {
+  id: "halloran-falls", music: "sombre",
+  plates: ["hf-yard", "hf-ruins", "hf-kneel"],
+  shots: [
+    { dur: 3.4, from: C(170, 90, 1.55), to: C(172, 100, 1.8), ease: "out", vignette: 0.6, shake: (p) => (p > 0.5 && p < 0.58 ? 1.4 : 0), layers: [
+      L(1, (g, f) => {
+        plate(g, "hf-yard");
+        onPlate(g, () => { blaze(g, 40, 460, 470, 220, f.T, 0.7, 0.6); sparks(g, f.T, 24, 60, 440, 420, 380, 40); });
+        smokeP(g, [[250, 300], [900, 480]], f.T, [40, 34, 32], 0.45, 600);
+        // he stands, sways, and goes down onto his knees
+        const down = sm(0.47, 0.53, f.p);
+        if (down < 1) figure(g, "halloran", px(1040), py(760), (390 * PS) / 52, { t: f.T * 0.3, fall: sm(0.25, 0.5, f.p) * 0.12 }, { tint: "#2a140c", tintAmt: 0.5, alpha: 1 - down });
+        const kn = plateImg("hf-kneel");
+        if (kn && down > 0) onPlate(g, () => { const h = 250, w = h * (kn.width / kn.height); g.save(); g.globalAlpha = down; g.filter = "sepia(0.55) brightness(0.62) saturate(1.2)";
+          g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(1050, 752, w * 0.4, 14, 0, 0, 7); g.fill();
+          g.drawImage(kn, 1040 - w * 0.5, 765 - h, w, h); g.restore(); });
+      }),
+    ] },
+    // smoke over what is left, the sky going on above it
+    { dur: 3.8, from: C(160, 100, 1.02), to: C(160, -150, 1.02), into: "dissolve", layers: [
+      L(1, (g, f) => {
+        const im = plateImg("hf-ruins"); if (!im) return;
+        const w = VW * 1.05, h = w * (im.height / im.width); g.drawImage(im, -VW * 0.025, VH * 1.025 - h, w, h);
+        smoke(g, [[60, 170], [150, 175], [250, 168]], f.T, [50, 44, 44], 0.35, 220);
+      }),
+    ] },
+  ],
+};
+
+// the halls' window rows (plate px): x from, x to, and the two rows of window heights
+const HALLS: [number, number][] = [[30, 368], [450, 780], [855, 1140], [1215, 1500], [1590, 1860]];
+const hallsBurn: CutDef & { plates: string[] } = {
+  id: "halls-burn", music: "fire",
+  plates: ["hb-halls", "hb-door"],
+  shots: [
+    { dur: 5.4, from: C(160, 96, 1.3), to: C(160, 94, 1.03), ease: "out", shake: () => 0.5, layers: [
+      L(1, (g, f) => {
+        plate(g, "hb-halls");
+        onPlate(g, () => {
+          g.save(); g.globalCompositeOperation = "lighter";
+          HALLS.forEach(([x0, x1], h) => { for (const wy of [560, 660]) for (let x = x0 + 25; x < x1 - 10; x += 57) { const fl = 0.55 + 0.45 * Math.sin(f.T * (7 + h) + x * 0.1); const gr = g.createRadialGradient(x, wy, 0, x, wy, 38); const R = 38; gr.addColorStop(0, `rgba(255,170,70,${0.3 * fl})`); gr.addColorStop(1, "rgba(255,120,40,0)"); g.fillStyle = gr; g.fillRect(x - R, wy - R, R * 2, R * 2); } });
+          g.restore();
+          HALLS.forEach(([x0, x1], h) => { const start = 0.05 + h * 0.12, k = sm(start, start + 0.5, f.p); if (k > 0) blaze(g, x0 + 30, x1 - 30, 470 - (h % 2) * 10, 260 * k, f.T + h * 3, k, 0.7); });
+          sparks(g, f.T, 90, 0, 1920, 450, 500, 70);
+        });
+        smokeP(g, [[200, 380], [620, 390], [1000, 420], [1360, 430], [1730, 440]], f.T, [26, 14, 12], 0.7, 700);
+      }),
+    ] },
+    { dur: 3.4, from: C(160, 92, 1.08), to: C(160, 92, 1.3), into: "dissolve", layers: [
+      L(1, (g, f) => {
+        plate(g, "hb-door");
+        onPlate(g, () => { blaze(g, 740, 1170, 940, 380, f.T, 1); blaze(g, 880, 1040, 720, 200, f.T + 2, 0.8, 0.6); sparks(g, f.T, 50, 740, 1170, 700, 600, 20); });
+        smokeP(g, [[960, 140], [860, 120], [1060, 130]], f.T, [20, 12, 10], 0.8, 500);
+      }),
+    ] },
+  ],
+};
+
+const PAINTED: (CutDef & { plates: string[] })[] = [larkfoldDawn, lampSignal, larkfoldAsh, rookGone, cloudColumn, torches, handsUp, oldMother, springRuns, bridgeHood, tinInHand, halloranFalls, hallsBurn];
 const byId: Record<string, CutDef & { plates: string[] }> = Object.fromEntries(PAINTED.map((d) => [d.id, d]));
 
 /** The scene to play for `id`: its painted version when that is ready, else the drawn one. */

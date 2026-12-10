@@ -128,5 +128,10 @@
   "file": "tamsin-calm.webp",
   "rig": "person",
   "h": 52
+ },
+ "halloran": {
+  "file": "halloran.webp",
+  "rig": "person",
+  "h": 52
  }
 }
