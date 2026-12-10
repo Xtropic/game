@@ -3,7 +3,7 @@
 import type { Term } from "../story/terms";
 
 export const FIELD_NOTES: Term[] = [
-  { id: "meteorite", name: "Meteorites", match: /\bmeteorites?\b/i, note: "A meteorite is a piece of rock or metal from space that survives the fall to the ground. Coming down through the air at tens of kilometres a second, its outside melts into a thin black skin called a fusion crust." },
+  { id: "meteorite", name: "Meteorites", match: /\bmeteorites?\b/i, note: "A meteorite is a piece of rock or metal from space that survives the fall to the ground. Coming down through the air at tens of kilometres a second, its outside melts into a thin black skin called a fusion crust. Only that thin skin gets hot: the inside is still as cold as space, so most meteorites land cool or cold." },
   { id: "shootingstar", name: "Shooting stars", match: /\b(shooting|falling) stars?\b/i, note: "A shooting star isn't a star at all. It's a speck of space dust or rock burning up as it hits the air, high above the ground. Most are smaller than a grain of sand." },
   { id: "lever", name: "Levers", match: /\blevers?\b/i, note: "A lever is a bar that turns on a point called the fulcrum. Push on the long end and the short end moves with much more force. Seesaws, crowbars and scissors are all levers." },
   { id: "popbang", name: "Baking soda and vinegar", match: /\bbaking soda\b/i, note: "Baking soda (a base) and vinegar (an acid) react and make carbon dioxide gas. Shut the gas in a bottle and the pressure builds until the cork pops." },

@@ -1,5 +1,5 @@
 // Plays God Lee's first evening in a real browser (build with npm run build:godlee first): the shed, Puddlebrook,
-// the Lantern Night contest, the thornpups on the cliff path, the star in the quarry, and bed.
+// the gulls at the bun stall, the Lantern Night contest, the thornpups on the cliff path, the star in the quarry, and bed.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http";
@@ -61,7 +61,8 @@ await put(7, 6, "left"); await tap("Enter"); await read();
 await expect("Mum sends Lee to the Mayor", (s) => s.stage === "g2");
 await page.screenshot({ path: "test-results/godlee-town.png" });
 await put(14, 9, "up"); await tap("Enter"); await read();
-await put(17, 11, "up"); await tap("Enter"); await read();
+await put(17, 11, "up"); await tap("Enter"); await read(); await fight(); await read();
+if (!(await page.evaluate(() => window.__lull.game.flags.glGulls))) fail("the gulls were not seen off");
 await expect("entered in the contest", (s) => s.stage === "g3");
 await put(17, 11, "up"); await tap("Enter"); await choose(0); await choose(1);
 await expect("the Launcher flies off east", (s) => s.stage === "g4");
@@ -88,7 +89,6 @@ await put(20, 8, "up"); await tap("Enter"); await read();
 await put(16, 16, "down"); await tap("Enter"); await read();
 if (!(await page.evaluate(() => window.__lull.game.flags.glFlour))) fail("the flour cart was not freed");
 await put(20, 8, "up"); await tap("Enter"); await read();
-await put(21, 12, "right"); await tap("Enter"); await choose(0);
 await expect("jobs done", (s) => s.stage === "g9");
 await put(13, 12, "right"); await walk("ArrowRight", 300); await choose(1);
 /** Reads lines until a battle is up, then fights it with auto battle. Returns whether Lee burst. */

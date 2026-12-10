@@ -43,8 +43,8 @@ objectives = {
     "g5": "Charlee has the scent. Keep going east to the old quarry.",
     "g6": "Something came down in the middle of the quarry. Go and look.",
     "g7": "Go home. Your bed is in the shed.",
-    "g8": "Help Mrs Crumb at the bakery (north of the square), and see what Mo wants (east side of the square).",
-    "g9": "That's the jobs done. Go back to the square.",
+    "g8": "Help Mrs Crumb at the bakery (north of the square).",
+    "g9": "Job done. Go back to the square.",
     "g12": "Rest.",
     "g13": "Pack for Cloudspire.",
 }
@@ -145,6 +145,15 @@ S["mayor"] = [
         say("mayor", "Splendid, splendid. Leave it by the stage with the other entries. Big Bertram Hobb has entered his arms again, of course."),
         say(LEE, "His arms?"),
         say("mayor", "He throws the lantern. With his arms. He's won six years running. Sundown, Lee. Don't be late."),
+        n("A shriek from the bakery stall. A gang of gulls has landed on Mrs Crumb's lantern buns, and the biggest one has a whole bun in its beak."),
+        say("baker", "GULLS! My Lantern Night buns! Lee, do something!"),
+        say(LEE, "Charlee! Buns in danger!"),
+        n("Charlee has never heard more important words."),
+        {"battle": "gl-gulls", "win": [
+            n("The gulls flap off over the harbour, shrieking rude things. The big one drops its bun. Charlee catches it before it lands."),
+            say("baker", "My hero! Both of you! Well. One of you. The other one's eating my stock."),
+            sett(glGulls=True),
+        ]},
         stage("g3"),
         toast("Talk to people around town. When you're ready, talk to the Mayor again."),
     ], [
@@ -162,6 +171,11 @@ S["baker"] = [
     n("Charlee has already taken it."),
 ]
 S["fisher"] = [
+  iff({"stage": ["g8", "g9"]}, [
+    say("fisher", "You see it last night, lad? A light, coming down over the old quarry. Bright as noon for a second."),
+    say("fisher", "Half the harbour saw it. Mrs Crumb says it's a sign. The Mayor says it's a firework. I say I've seen nothing like it in sixty years."),
+    n("Charlee, the grey stone still in his mouth, looks at the sky and then very hard at nothing."),
+  ], [
     say("fisher", "Clear sky tonight. Good for lanterns. Good for falling stars too, my old mum used to say."),
     say(LEE, "They're not really stars. They're bits of space rock burning up in the air. Have you ever seen one land?"),
     say("fisher", "Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning, the Moon's pulling it away."),
@@ -172,6 +186,7 @@ S["fisher"] = [
         say("fisher", "Now you're thinking like the sea."),
         sett(glWater=True),
     ]),
+  ]),
 ]
 S["mo"] = [
     say("mo", "Lee! Is that the Launcher? Can I press the button? Can I? I won't break it."),
@@ -228,7 +243,7 @@ S["contest"] = [
     n("Big Bertram, the strongest man in Puddlebrook, watches it go. His chin starts to wobble. Then his shoulders. Then all of him."),
     say("bertram", "Six years. SIX Golden Wicks. And now it's gone to the moon."),
     n("He sinks slowly to his knees in the middle of the square, like a very sad tent."),
-    say("bertram", "I've got... nothing. Not a wick. Not a lantern. NOTHING!"),
+    say("bertram", "Not a wick. Not a lantern. I've got... I've got... nothing left!"),
     sfx("squeal"),
     n("And then a noise comes out of him that nobody in Puddlebrook will ever forget. High. Long. Wobbly. Like a kettle that has just been told some very bad news."),
     n("Mr Pottle pats him on the head."),
@@ -292,6 +307,7 @@ S["star"] = [
     n("In a little crater lies a stone the size of an apple, glowing gold, humming softly, warm as bread."),
     say(LEE, "It's a meteorite. A real one! Look, that black skin is fusion crust. It melts like that coming down through the air, it's going so fast."),
     say(LEE, "Charlee, a piece of space fell out of the sky and nobody saw it but us."),
+    say(LEE, "Hang on. Real ones land cold. Only the outside melts on the way down; the inside is still freezing from space. So why is this one warm?"),
     choose("The star is humming.",
            opt("Pick it up", [n("Lee picks it up.")]),
            opt("Poke it with a stick first", [n("Lee pokes it with a stick. Nothing happens. He picks it up.")])),
@@ -347,8 +363,8 @@ S["morning"] = [
     n("Charlee is sitting on Lee's chest, the grey stone in his mouth, tail going like a windmill."),
     say(LEE, "Morning. You're heavy. Have you been eating stones?"),
     toast("Press Q (or X on a controller) any time to do a silly dance. Try it near people."),
-    n("Charlee drops the stone on Lee's nose. It's cold. Just a stone."),
-    say("mum", "Lee! Mrs Crumb needs a hand at the bakery, and Mo's been knocking since dawn!"),
+    n("Lee tries to take the stone. Charlee growls, very politely, and won't let go. It's cold now. Just a stone. Charlee doesn't care."),
+    say("mum", "Lee! Mrs Crumb needs a hand at the bakery! And Mo's been knocking since dawn, if you've got time."),
 ]
 S["crumbJob"] = [
     iff({"stage": "g8", "not": "glFlour"}, [
@@ -365,9 +381,11 @@ S["crumbJob"] = [
 ]
 S["flourCart"] = [
     iff({"flag": "glFlourAsked", "not": "glFlour"}, [
-        n("The cart's wheel is jammed against a step. Lee jams a plank under it, leans on the end, and the cart pops free."),
-        say(LEE, "A lever. Push the long end, and the short end does the heavy work. Give me a long enough plank and I could shift the whole harbour."),
-        n("He heaves a sack of flour onto his shoulder and nearly falls over."),
+        n("The cart's wheel is jammed against a step. Lee jams a plank under it and leans on the end, gently."),
+        n("The cart doesn't pop free. It LEAPS. It bounces up the steps, rolls right across the harbour, and stops, very politely, outside the bakery door."),
+        say(LEE, "A lever. Push the long end, and the short end does the heavy work. That's how levers work."),
+        say(LEE, "But they don't work like THAT."),
+        n("Lee looks at his hands. His fingertips are tingling again."),
         sett(glFlour=True),
     ], [n("Crates of this and that.")]),
 ]
@@ -389,7 +407,7 @@ S["moJob"] = [
     ], [say("mo", "When you build rocket boots, I'm first. I've decided.")]),
 ]
 S["dayCheck"] = [
-    iff({"flag": ["glFlourDone", "glMo"]}, [stage("g9")]),
+    iff({"flag": "glFlourDone"}, [stage("g9")]),
 ]
 
 # ---------------- the grey ship ----------------
@@ -398,6 +416,8 @@ S["greyShip"] = [
     n("A shadow slides over the square. Everyone looks up."),
     n("A ship is hanging in the sky over Puddlebrook. Not a sailing ship. A long grey hull with no sails at all, humming, held up by nothing."),
     say("fisher", "Now that's not a lantern."),
+    n("On the ship's nose a huge grey needle swings round and round, like a compass looking for north. Then it stops, and points straight down at the square."),
+    say(LEE, "That's a compass needle. But it isn't pointing north. It's pointing at us."),
     n("Three figures drop from it on ropes and land in the square. Grey armour, grey cloaks. Where their boots touch the cobbles, the colour runs out of the stones like water out of a sponge."),
     sett(light="ash"),
     say("scout", "By order of the Gloom Armada! A star fell on this town last night. Hand it over, and nobody needs to go grey."),
@@ -470,22 +490,35 @@ S["wakeAfter"] = [
                n("Loughlan does not let go."),
                sett(glHatsBack=True),
            ])),
-    choose("What does Lee tell the town?",
+    say("dad", "And there's this. Charlee dug it out of the tower rubble. It was sealed inside the old foundation stone."),
+    n("It's a drawing, very old, of a person standing on a cliff with light pouring out of them, just like... just like that. Under it, in faded ink: Cloudspire. Ask for the tea."),
+    say("mum", "The foundation stone says the tower was built by 'the Keepers of the Light'. Nobody in Puddlebrook has known what that meant for a hundred years."),
+    say(LEE, "Ask for the tea? What's that supposed to mean?"),
+    n("Charlee sneezes. A tiny gold spark pops out of his nose and fizzles away."),
+    choose("What does Lee tell the town about the star?",
            opt("The truth: the star, the light, everything", [
                say(LEE, "I'll tell them. All of it. I don't want to lie."),
                say("mum", "That's my boy. Some of them won't like it. We'll stand with you. And I'll do the talking if anyone gets silly."),
                sett(glTruth=True),
            ]),
-           opt("Keep it secret", [
-               say(LEE, "Can we just... not say? Please? Not till I know what it is."),
-               say("dad", "...All right. We'll say the ship's engine blew. It's not the worst fib ever told in Puddlebrook."),
+           opt("That he doesn't know what happened", [
+               say(LEE, "I'll tell them I don't know what happened. Because I don't."),
+               say("dad", "That's true enough. And it's more than the Mayor knows."),
                sett(glSecret=True),
            ])),
-    n("When they've gone, Lee lies awake. His hands still tingle. On the floor, Charlee is chewing something that isn't the stone: an old, yellowed piece of paper."),
-    say(LEE, "Where did you get that? Give."),
-    n("It's a drawing, very old, of a person standing on a cliff with light pouring out of them, just like... just like that. Under it, in faded ink: Cloudspire. Ask for the tea."),
-    say(LEE, "Ask for the tea? What's that supposed to mean?"),
-    n("Charlee sneezes. A tiny gold spark pops out of his nose and fizzles away."),
+    say("mum", "Lee. That woman will come back. Not for the star this time. For you. And next time half the town might be standing in the way."),
+    say("dad", "Then he can't be here when she does. And whoever drew this might know what's happening to him. Nobody here does."),
+    n("Mum looks at Daddy for a long time. Then she looks at Lee, the way she looks at papers she's about to sign."),
+    say("mum", "Terms. You write home every week. You eat something green. You do NOT fly anything you built yourself. And Daddy takes you on the sky-ferry and hands you to whoever drew this, personally."),
+    say(LEE, "...Deal."),
+    say("dad", "I'll pack the snacks. And the dog's snacks. And the snacks for the dog's snacks."),
+    iff({"flag": "glTruth"}, [
+        n("Later, through the shed window, Lee hears people in the lane. 'Lit up like a lantern, he did.' 'Saved the town, though.' 'Smashed the tower, though.' Some curtains twitch shut as he looks out."),
+        n("On the step is a bag of warm buns, with a note in Mrs Crumb's writing: FOR THE HERO. AND THE HOUND."),
+    ], [
+        n("Later, on the step, there's a bag of warm buns, with a note in Mrs Crumb's writing: GET WELL SOON, LOVE. NOBODY KNOWS WHAT HAPPENED. Lee does, a little bit. He feels worse, somehow."),
+    ]),
+    n("Charlee pushes the grey stone deep under Lee's pillow, where nobody will find it, and looks very pleased with himself."),
     say(LEE, "...Okay. Okay. We're going to Cloudspire."),
     stage("g13"),
     {"end": "gl-part1"},
@@ -566,9 +599,18 @@ LEE_U = unit(LEE, "Lee", LEE, "ally", "front", [86, 94], ["gl.combo", "gl.launch
 LEE_U2 = dict(LEE_U, skills=["gl.combo", "gl.launch", "gl.sweep", "gl.shove", "gl.squirt", "gl.zap", "gl.popbang", "gl.lantern", "smoke"])
 CHARLEE_U = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=30, kith=True, bonded=LEE)
 battles = {
+    "gl-gulls": {
+        "id": "gl-gulls", "name": "Gulls at the bun stall", "backdrop": "yard",
+        "intro": ["Gulls! Loud, greedy and after Mrs Crumb's buns.", "Wrench combo: press in time as each ring closes, and the string keeps going.", "When a gull dives at Lee, press as the ring closes to block it."],
+        "won": "The gulls give up", "lost": "The gulls win the buns",
+        "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
+                  unit("gu1", "Gull", "gull", "foe", "front", [170, 98], ["peck"], hp=10, kith=True, level=1),
+                  unit("gu2", "Gull", "gull", "foe", "front", [194, 120], ["peck"], hp=10, kith=True, level=1),
+                  unit("gu3", "Big gull", "gull:#8a949e", "foe", "back", [222, 104], ["peck"], hp=14, kith=True, level=1)],
+    },
     "gl-thornpups": {
         "id": "gl-thornpups", "name": "Thornpups on the cliff path", "backdrop": "meadow",
-        "intro": ["Thornpups: prickly, hungry and very rude.", "Wrench combo: press in time as each ring closes, and the string keeps going.", "Squirt a thornpup (Wet), then Zap it. Water carries electricity!", "Uppercut one into the air, and Charlee will leap for it."],
+        "intro": ["Thornpups: prickly, hungry and very rude.", "New gadgets! Squirt a thornpup (Wet), then Zap it. Water carries electricity!", "Uppercut one into the air, and Charlee will leap for it."],
         "won": "The thornpups run for it", "lost": "Chased back down the path",
         "units": [LEE_U, CHARLEE_U,
                   unit("tp1", "Thornpup", "reedcat:#b8864a", "foe", "front", [168, 100], ["nip"], hp=14, kith=True, level=1),

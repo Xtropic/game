@@ -627,5 +627,15 @@
   ],
   "proj": "ember",
   "apply": "hot"
+ },
+ "peck": {
+  "name": "Peck",
+  "note": "Melee",
+  "kind": "melee",
+  "dmg": [
+   2,
+   5
+  ],
+  "icon": "paw"
  }
 }

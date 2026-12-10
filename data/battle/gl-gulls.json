@@ -1,0 +1,97 @@
+{
+ "id": "gl-gulls",
+ "name": "Gulls at the bun stall",
+ "backdrop": "yard",
+ "intro": [
+  "Gulls! Loud, greedy and after Mrs Crumb's buns.",
+  "Wrench combo: press in time as each ring closes, and the string keeps going.",
+  "When a gull dives at Lee, press as the ring closes to block it."
+ ],
+ "won": "The gulls give up",
+ "lost": "The gulls win the buns",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "gu1",
+   "name": "Gull",
+   "look": "gull",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    170,
+    98
+   ],
+   "hp": 10,
+   "kith": true,
+   "level": 1
+  },
+  {
+   "id": "gu2",
+   "name": "Gull",
+   "look": "gull",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    194,
+    120
+   ],
+   "hp": 10,
+   "kith": true,
+   "level": 1
+  },
+  {
+   "id": "gu3",
+   "name": "Big gull",
+   "look": "gull:#8a949e",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    222,
+    104
+   ],
+   "hp": 14,
+   "kith": true,
+   "level": 1
+  }
+ ]
+}

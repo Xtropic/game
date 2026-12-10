@@ -91,7 +91,7 @@ export const CAST: Record<string, CastLook> = {
   cartwarden: { skin: "#e6c0a0", skinS: "#c29878", hair: "#3a3a3a", hairL: "#606060", coat: "#6a7076", coatS: "#4c5258", pants: "#34373a", boot: "#1a1a1a", eye: "#5a6470", style: "helm", scarf: "#8a2a24", weapon: "spear", lantern: true, long: true },
 };
 /** Height of each look above its feet, in stage units: where to put intent badges and the turn marker. */
-export const LOOK_TOP: Record<string, number> = { ash: 32, loftbuck: 32, reedcat: 22, ...Object.fromEntries(Object.keys(CAST).map((id) => [id, Math.round(51 * BODY_SHAPE[bodyOf(id)].h)])) };
+export const LOOK_TOP: Record<string, number> = { ash: 32, loftbuck: 32, reedcat: 22, gull: 16, ...Object.fromEntries(Object.keys(CAST).map((id) => [id, Math.round(51 * BODY_SHAPE[bodyOf(id)].h)])) };
 /** People who can join you are drawn in brighter colours than anyone else, in battle as on the map. */
 const VIVID = new Set([...RECRUITS.map((r) => r.id), "rhea"]);
 const COLOURS: (keyof CastLook)[] = ["hair", "hairL", "coat", "coatS", "pants", "scarf", "cap", "beard", "eye"];
@@ -328,7 +328,32 @@ export function drawCharlee(g: CanvasRenderingContext2D, x: number, y: number, o
   g.restore();
 }
 
-const DRAWN_BEASTS = new Set(["ash", "loftbuck", "reedcat"]);
+/** A herring gull: white head and body, grey back and wings with black tips, yellow beak with a red spot, pink legs. It hovers and flaps when it moves. Faces left. */
+export function drawGull(g: CanvasRenderingContext2D, x: number, y: number, o: Pose, coatHex?: string): void {
+  const t = o.t, flap = Math.sin(t * (o.run ? 14 : 5)), hop = o.fall ? 0 : 2.4 + Math.sin(t * 2.2) * 0.8;
+  const back = coatHex ?? "#9aa4ae", white = "#f6f6f2";
+  g.save(); g.translate(U(x), U(y)); g.scale(-K * 1.3 * (o.flip ? -1 : 1), K * 1.3);
+  ell(g, 0, 0, 3.6, 0.8, "rgba(5,5,15,.35)");
+  if (o.fall) { g.rotate(-o.fall * 0.9); }
+  g.translate(0, -hop);
+  limb(g, [-0.6, -3, -0.9, -0.2], 0.45, "#e8a0a0"); limb(g, [0.8, -3, 1.1, -0.2], 0.45, "#e8a0a0");
+  // far wing
+  g.save(); g.translate(-0.5, -6.2); g.rotate(-0.9 - flap * 0.6); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-3, -3.5, -7.5, -2.4); g.quadraticCurveTo(-4, -0.4, 0, 0.8); g.closePath(); inkPath(g, shadeHex(back, -0.2), 0.3); g.restore();
+  // body and tail
+  g.beginPath(); g.moveTo(-5.2, -5.6); g.lineTo(-3, -4.2); g.quadraticCurveTo(0, -2.4, 3, -4.6); g.quadraticCurveTo(3.6, -7.4, 0.6, -7.8); g.quadraticCurveTo(-2.6, -7.6, -5.2, -5.6); g.closePath(); inkPath(g, white, 0.35);
+  g.beginPath(); g.moveTo(-5.4, -5.8); g.quadraticCurveTo(-2, -8, 1.6, -7.2); g.quadraticCurveTo(-1, -5.6, -5.4, -5.8); g.closePath(); inkPath(g, back, 0.3);
+  // head
+  const hx = 3.4, hy = -8.4; ell(g, hx, hy, 2, 1.8, INK); ell(g, hx, hy, 1.8, 1.6, white);
+  g.beginPath(); g.moveTo(hx + 1.4, hy - 0.2); g.lineTo(hx + 4.2, hy + 0.3); g.lineTo(hx + 1.4, hy + 0.9); g.closePath(); inkPath(g, "#f2c230", 0.25); ell(g, hx + 3, hy + 0.55, 0.3, 0.25, "#d8302a");
+  ell(g, hx + 0.6, hy - 0.5, 0.42, 0.42, "#f6e27a"); ell(g, hx + 0.7, hy - 0.5, 0.2, 0.3, INK);
+  g.lineWidth = 0.35; g.strokeStyle = INK; g.beginPath(); g.moveTo(hx - 0.2, hy - 1.2); g.lineTo(hx + 1.3, hy - 0.8); g.stroke(); // a cross brow: this gull means business
+  // near wing, black tips
+  g.save(); g.translate(0.4, -5.8); g.rotate(-0.5 - flap * 0.7); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-3.4, -3.2, -8.4, -2); g.quadraticCurveTo(-4.2, 0, 0, 1); g.closePath(); inkPath(g, back, 0.3);
+  g.beginPath(); g.moveTo(-6.6, -2.6); g.lineTo(-8.4, -2); g.lineTo(-6.4, -1.2); g.closePath(); inkPath(g, "#1e1e22", 0.2); g.restore();
+  g.restore();
+}
+
+const DRAWN_BEASTS = new Set(["ash", "loftbuck", "reedcat", "gull"]);
 export function drawLook(g: CanvasRenderingContext2D, look: string, x: number, y: number, o: Pose, b: Build = EVEN, painted = true): void {
   const kind = lookKind(look), coat = lookCoat(look);
   // painted = false asks for the drawn rig (the world uses it so everyone walks alike); kith with no drawn rig keep their painting
@@ -336,6 +361,7 @@ export function drawLook(g: CanvasRenderingContext2D, look: string, x: number, y
   else if (kind === "ash") (GODLEE ? drawCharlee(g, x, y, o) : drawAsh(g, x, y, o, b));
   else if (kind === "loftbuck") drawAsh(g, x, y, o, b, coat ?? "#9a8a70", false);
   else if (kind === "reedcat") drawCat(g, x, y, o, b, coat);
+  else if (kind === "gull") drawGull(g, x, y, o, coat);
   else drawFig(g, kind, x, y, o, b);
 }
 
