@@ -7,6 +7,14 @@
   "lark-spring-bg": "lark-spring-bg.jpg",
   "lark-spring-fg": "lark-spring-fg.webp",
   "cc-path": "cc-path.jpg",
-  "cc-face": "cc-face.jpg"
+  "cc-face": "cc-face.jpg",
+  "ls-ridge": "ls-ridge.jpg",
+  "ls-crag": "ls-crag.jpg",
+  "ash-wide": "ash-wide.jpg",
+  "ash-lane": "ash-lane.jpg",
+  "rook-pole": "rook-pole.jpg",
+  "tor-lane": "tor-lane.jpg",
+  "tor-house": "tor-house.jpg",
+  "rook-flag": "rook-flag.webp"
  }
 }

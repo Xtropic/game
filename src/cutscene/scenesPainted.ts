@@ -2,8 +2,9 @@
 // painted cast standing in them. A painted scene plays when all its plates have loaded; otherwise the drawn
 // version in scenes.ts plays, so a missing file never leaves a hole in the story.
 import type { CutDef, Layer } from "./cutsceneScene";
-import { figure } from "./kit";
-import { birds, chimney, dawnGrade, dew, hasPlates, mist, motes, onPlate, plate, px, py, ripples, steam, sun, PS } from "./plates";
+import { sfx } from "../audio/music";
+import { figure, fire, flakes, glow, smoke, smooth as sm } from "./kit";
+import { blaze, plateImg, sparks, birds, chimney, dawnGrade, dew, hasPlates, mist, motes, onPlate, plate, px, py, ripples, steam, sun, PS } from "./plates";
 import { CUTSCENES } from "./scenes";
 
 const L = (pf: number, draw: Layer["draw"]): Layer => ({ pf, draw });
@@ -118,7 +119,129 @@ const cloudColumn: CutDef & { plates: string[] } = {
   ],
 };
 
-const PAINTED: (CutDef & { plates: string[] })[] = [larkfoldDawn, cloudColumn];
+
+// ------------------------------------------------------------------ batch 1: the lamp, the ash, the flag, the torches
+/** Plate point to world point. */
+const W = (x: number, y: number): [number, number] => [px(x), py(y)];
+/** Smoke rising from plate points (heights in plate pixels). */
+const smokeP = (g: CanvasRenderingContext2D, at: [number, number][], t: number, col: [number, number, number], a: number, hpx: number) => smoke(g, at.map(([x, y]) => W(x, y)), t, col, a, hpx * PS);
+/** Flames along plate x0..x1 at plate ground y, hpx tall. */
+const fireP = (g: CanvasRenderingContext2D, x0: number, x1: number, y: number, hpx: number, t: number, heat = 1) => fire(g, px(x0), px(x1), py(y), hpx * PS, t, heat);
+
+const lampSignal: CutDef & { plates: string[] } = {
+  id: "lamp-signal",
+  plates: ["ls-ridge", "ls-crag"],
+  shots: [
+    // Rhea and Tamsin, black against the cloud, watching the dark crag
+    { dur: 3.6, from: C(150, 96, 1.03), to: C(176, 86, 1.14), vignette: 0.6, over: nightGrade, layers: [
+      L(1, (g, f) => { plate(g, "ls-ridge"); onPlate(g, () => mist(g, f.T, 480, 760, -100, 2100, 0.1, "140,160,210")); }),
+      L(1.3, (g, f) => onPlate(g, () => mist(g, f.T * 1.4, 880, 1100, -200, 2100, 0.1, "60,70,110"))),
+    ] },
+    // the crag: once, twice, three times; then it goes out
+    { dur: 4.4, from: C(160, 70, 1.25), to: C(160, 68, 1.4), into: "cut", vignette: 0.8, over: nightGrade, layers: [
+      L(1, (g, f) => {
+        plate(g, "ls-crag");
+        const t = f.t, on = [0.6, 1.4, 2.2].some((a) => t > a && t < a + 0.45);
+        onPlate(g, () => { if (on) lamp(g, 962, 372, f.T, 26); mist(g, f.T, 420, 900, -100, 2100, 0.12, "140,160,210"); });
+      }),
+    ] },
+  ],
+};
+
+const larkfoldAsh: CutDef & { plates: string[] } = {
+  id: "larkfold-ash", music: "ash",
+  plates: ["ash-wide", "ash-lane"],
+  shots: [
+    // Larkfold from across the valley, burnt out, still smoking
+    { dur: 5.4, from: C(170, 92, 1.2), to: C(162, 90, 1.03), ease: "out", vignette: 0.5, layers: [
+      L(1, (g, f) => {
+        plate(g, "ash-wide");
+        onPlate(g, () => { sun(g, 225, 350, f.T, 220); mist(g, f.T, 520, 900, -100, 2100, 0.1, "200,170,160"); });
+        smokeP(g, [[1010, 520], [1290, 360], [1560, 470], [1750, 380]], f.T, [70, 64, 64], 0.4, 600);
+      }),
+      L(1.25, (g, f) => flakes(g, 90, f.T, "#c8c0b8", 7, 0.4, 3)),
+    ] },
+    // Rhea alone in the lane between the burnt houses
+    { dur: 4.2, from: C(160, 104, 1.3), to: C(160, 102, 1.42), into: "fade", vignette: 0.6, layers: [
+      L(1, (g, f) => {
+        plate(g, "ash-lane");
+        smokeP(g, [[630, 320], [1035, 440], [1500, 270], [1660, 250]], f.T, [60, 56, 56], 0.35, 500);
+        figure(g, "rhea-calm", px(960), py(860), (330 * PS) / 52, { t: f.T }, { tint: "#4a3a36", tintAmt: 0.42 });
+      }),
+      L(1.4, (g, f) => flakes(g, 70, f.T, "#d8d0c8", 6, 0.45, 2)),
+    ] },
+  ],
+};
+
+let flagCv: HTMLCanvasElement | null = null;
+const rookGone: CutDef & { plates: string[] } = {
+  id: "rook-gone", music: "grief",
+  plates: ["rook-pole", "rook-flag"],
+  shots: [
+    { dur: 6.5, from: C(160, 128, 1.3), to: C(160, 60, 1.12), layers: [
+      L(1, (g, f) => {
+        plate(g, "rook-pole");
+        smokeP(g, [[300, 900], [1650, 900]], f.T, [80, 74, 74], 0.3, 900);
+        // the torn flag at the top of the pole: the painted cloth drawn in thin upright strips, each lifted by
+        // a wave that grows toward the fly end and shaded by which way its fold faces
+        const img = plateImg("rook-flag");
+        if (img) {
+          const [x0, y0] = W(960, 92), fw = 34, k = fw / img.width, pad = 40;
+          if (!flagCv) { flagCv = document.createElement("canvas"); flagCv.width = img.width; flagCv.height = img.height + pad * 2; }
+          const fg = flagCv.getContext("2d")!, n = 60, sw = img.width / n;
+          fg.clearRect(0, 0, flagCv.width, flagCv.height);
+          for (let i = 0; i < n; i++) {
+            const u = i / n, ph = f.T * 2.2 - u * 5, amp = u * pad * 0.8, dy = Math.sin(ph) * amp, slope = Math.cos(ph) * Math.min(1, u * 4);
+            const sx = i * sw * (1 - 0.03 * (1 + Math.sin(f.T * 1.3)) * u);
+            fg.globalCompositeOperation = "source-over"; fg.drawImage(img, i * sw, 0, sw, img.height, sx, pad + dy, sw + 1, img.height * (1 - u * 0.05));
+            fg.globalCompositeOperation = "source-atop";
+            fg.fillStyle = slope > 0 ? `rgba(255,215,180,${0.16 * slope})` : `rgba(18,6,6,${-0.42 * slope})`; fg.fillRect(sx, 0, sw + 1, flagCv.height);
+          }
+          fg.globalCompositeOperation = "source-over";
+          g.drawImage(flagCv, x0, y0 - pad * k, flagCv.width * k, flagCv.height * k);
+        }
+        // one bird, going
+        const bx = 120 + f.T * 14, by = 40 - f.T * 2; g.strokeStyle = "rgba(30,26,28,.8)"; g.lineWidth = 0.6; g.beginPath(); g.moveTo(bx - 3, by - 1 + Math.sin(f.T * 9)); g.lineTo(bx, by); g.lineTo(bx + 3, by - 1 + Math.sin(f.T * 9)); g.stroke();
+      }),
+      L(1.3, (g, f) => flakes(g, 60, f.T, "#cfc8c0", 4, 0.4, 1)),
+    ] },
+  ],
+};
+
+// torch posts along the lane, far to near: plate point at the post top and flame height
+const TORCHES: [number, number, number][] = [[1080, 760, 26], [1035, 748, 28], [1358, 718, 40], [878, 688, 46], [776, 672, 58], [1403, 708, 60], [1538, 706, 72], [548, 670, 84], [1823, 766, 100]];
+const torches: CutDef & { plates: string[] } = {
+  id: "torches", music: "fire",
+  plates: ["tor-lane", "tor-house"],
+  shots: [
+    { dur: 3.4, from: C(160, 96, 1.06), to: C(160, 94, 1.16), vignette: 0.6, cues: [[0.4, () => sfx.door()], [1.1, () => sfx.door()], [1.8, () => sfx.door()]], over: nightGrade, layers: [
+      L(1, (g, f) => {
+        plate(g, "tor-lane");
+        // torches catching, one after another, up the lane toward us
+        TORCHES.forEach(([x, y, h], i) => {
+          const at = 0.3 + i * 0.28; if (f.t < at) return;
+          const k = sm(0, 1, (f.t - at) / 0.3);
+          g.save(); g.globalCompositeOperation = "lighter"; const [wx, wy] = W(x, y); glow(g, wx, wy - h * PS * 0.4, h * PS * 4 * k, `rgba(255,130,50,${0.22 * k})`); g.restore();
+          fireP(g, x - h * 0.22, x + h * 0.22, y, h * k, f.T + i, 1);
+        });
+      }),
+    ] },
+    { dur: 5, from: C(160, 96, 1.05), to: C(160, 92, 1.25), into: "cut", shake: (p) => p * 1.2, cues: [[0.2, () => sfx.door()], [1.4, () => sfx.hit()]], vignette: 0.6, layers: [
+      L(1, (g, f) => {
+        plate(g, "tor-house");
+        smokeP(g, [[300, 560], [700, 500], [1100, 420]], f.T, [30, 16, 14], 0.6, 700);
+        const reach = 200 + 1450 * sm(0, 0.85, f.p);
+        onPlate(g, () => {
+          blaze(g, 170, reach, 560, 260 + f.p * 260, f.T, 1);
+          blaze(g, 180, Math.min(1640, reach), 745, 140, f.T + 3, 0.85, 0.7);
+          sparks(g, f.T, 70, 170, reach, 520, 520);
+        });
+      }),
+    ] },
+  ],
+};
+
+const PAINTED: (CutDef & { plates: string[] })[] = [larkfoldDawn, lampSignal, larkfoldAsh, rookGone, cloudColumn, torches];
 const byId: Record<string, CutDef & { plates: string[] }> = Object.fromEntries(PAINTED.map((d) => [d.id, d]));
 
 /** The scene to play for `id`: its painted version when that is ready, else the drawn one. */

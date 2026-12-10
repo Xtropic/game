@@ -28,6 +28,8 @@ export const py = (y: number): number => y * SY - OY;
 /** World units per plate pixel. */
 export const PS = SX;
 
+/** The loaded picture for a plate id (props like a flag are plates too). */
+export const plateImg = (id: string): HTMLImageElement | undefined => plates[id];
 /** Draws a plate over the whole world. */
 export function plate(g: G, id: string): void {
   const im = plates[id]; if (!im) return;
@@ -123,3 +125,47 @@ export function dawnGrade(g: G, top = "rgba(255,190,140,.35)", bottom = "rgba(60
   g.fillStyle = gr; g.fillRect(-40, -40, VW + 80, VH + 80); g.restore();
 }
 export { smooth };
+
+/** A big fire in plate pixels, painted from soft rising puffs rather than hard tongues: along x0..x1 at ground y,
+ *  flames up to h tall. Each puff is born at the base, rises, shrinks and cools from white-gold to deep red, all
+ *  added light; a warm wash lights whatever is behind. Keep inside onPlate. */
+export function blaze(g: G, x0: number, x1: number, y: number, h: number, t: number, heat = 1, density = 1): void {
+  if (x1 <= x0 || h <= 0) return;
+  g.save(); g.globalCompositeOperation = "lighter";
+  const w = x1 - x0, mid = (x0 + x1) / 2;
+  // the light it throws
+  const R = Math.max(w * 0.75, h * 1.6), cy = y - h * 0.5;
+  const wash = g.createRadialGradient(mid, cy, 0, mid, cy, R);
+  wash.addColorStop(0, `rgba(255,120,40,${0.32 * heat})`); wash.addColorStop(1, "rgba(255,90,20,0)");
+  g.fillStyle = wash; g.fillRect(mid - R, cy - R, R * 2, R * 2);
+  const n = Math.round((w / Math.max(18, h * 0.16)) * 9 * density);
+  for (let i = 0; i < n; i++) {
+    const life = 0.9 + rnd(i, 1) * 0.9, age = (t * (0.8 + rnd(i, 2) * 0.5) + rnd(i, 3) * life) % life, a = age / life;
+    const bx = x0 + rnd(i, 4) * w, edge = Math.min(1, (bx - x0) / (w * 0.08 + 1), (x1 - bx) / (w * 0.12 + 1)), rise = h * (0.25 + rnd(i, 5) * 0.85) * heat * (0.35 + 0.65 * edge);
+    const x = bx + Math.sin(t * 3 + i) * h * 0.05 * a + a * a * h * 0.12, yy = y - a * rise;
+    const r = h * (0.13 + rnd(i, 6) * 0.1) * (1 - a * 0.7) * (0.5 + 0.5 * edge);
+    const al = Math.sin(Math.min(1, a * 3) * Math.PI * 0.5) * (1 - a) * 0.55 * heat;
+    const c = a < 0.25 ? "255,236,170" : a < 0.55 ? "255,170,70" : "230,80,30";
+    // each puff is a tall, leaning tongue of soft light, not a ball
+    g.save(); g.translate(x, yy); g.rotate(Math.sin(t * 2 + i) * 0.12); g.scale(0.6, 1.5);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, `rgba(${c},${al})`); gr.addColorStop(0.5, `rgba(${c},${al * 0.45})`); gr.addColorStop(1, `rgba(${c},0)`);
+    g.fillStyle = gr; g.fillRect(-r, -r, r * 2, r * 2); g.restore();
+  }
+  // the hot base, uneven, flickering
+  for (let i = 0; i < Math.max(3, w / 40); i++) {
+    const x = x0 + ((i + 0.5) / Math.max(3, w / 40)) * w, k = 0.7 + 0.3 * Math.sin(t * 9 + i * 2.3), r = h * 0.2 * k;
+    const gr = g.createRadialGradient(x, y - r * 0.3, 0, x, y - r * 0.3, r); gr.addColorStop(0, `rgba(255,220,140,${0.35 * heat})`); gr.addColorStop(1, "rgba(255,140,50,0)");
+    g.fillStyle = gr; g.fillRect(x - r, y - r * 1.3, r * 2, r * 2);
+  }
+  g.restore();
+}
+/** Sparks lifting off a fire, in plate pixels: small bright streaks with a little wind. */
+export function sparks(g: G, t: number, n: number, x0: number, x1: number, y: number, rise: number, wind = 60): void {
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < n; i++) {
+    const life = 1.6 + rnd(i, 3) * 2, age = (t + rnd(i, 4) * life) % life, a = age / life;
+    const x = x0 + rnd(i, 1) * (x1 - x0) + Math.sin(age * 3 + i) * 14 + wind * a, yy = y - a * rise * (0.6 + rnd(i, 2) * 0.6);
+    g.fillStyle = `rgba(255,${170 + (i % 4) * 20},80,${(1 - a) * 0.9})`; g.beginPath(); g.ellipse(x, yy, 2.2, 3.4, 0.3, 0, 7); g.fill();
+  }
+  g.restore();
+}
