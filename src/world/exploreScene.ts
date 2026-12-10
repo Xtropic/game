@@ -62,7 +62,7 @@ import { baseDay, baseOpen, coinForFoe, raidCheck, raidDue, raidOver } from "../
 import { keepsake } from "../gear/weapons";
 import { settings } from "../core/settings";
 import { CutsceneScene } from "../cutscene/cutsceneScene";
-import { CUTSCENES } from "../cutscene/scenes";
+import { cutsceneFor } from "../cutscene/scenesPainted";
 import { newTerm } from "../story/terms";
 import { NotesPanel } from "../ui/notesPanel";
 import { GameMenu } from "../ui/gameMenu";
@@ -476,7 +476,7 @@ export class ExploreScene implements Scene, StoryHost {
   choose(prompt: string, options: { label: string; hint?: string }[], done: (i: number) => void): void { this.choiceDone = done; this.dialog.choose({ who: "narrator", name: "", text: prompt }, options); }
   /** Plays a cut scene over the world (unless they're switched off, or automated tests are driving without ?cut). */
   cutscene(id: string, done: () => void): void {
-    const def = CUTSCENES[id];
+    const def = cutsceneFor(id);
     const off = !settings.get("cutscenes") || (navigator.webdriver && !location.search.includes("cut"));
     if (!def || off) { done(); return; }
     this.flags[`seen.cut.${id}`] = true;

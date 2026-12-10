@@ -5,6 +5,7 @@ import { DuelScene } from "./battle/duelScene";
 import { ArmyScene } from "./army/armyScene";
 import { drawPortrait, loadPortraits } from "./art/portraits";
 import { loadBattleArt } from "./battle/painted";
+import { loadCutArt } from "./cutscene/plates";
 import { castSheet, looksSheet } from "./art/gallery";
 import { MAPS, STORY } from "./world/content";
 import { bakeWorld } from "./art/worldTiles";
@@ -20,7 +21,7 @@ async function boot(): Promise<void> {
   device.attach(window);
   const game = new Game();
   await game.init(document.getElementById("game")!);
-  await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt()]);
+  await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt(), loadCutArt()]);
   const saved = game.saves.read("auto");
   if (saved?.place.map === "ostrel") { const at = fromOldWorld(saved.place.x, saved.place.y, MAPS); if (at) saved.place = at; }
   const scene = new ExploreScene(STORY, MAPS, saved && MAPS[saved.place.map] && saved.flags.stage ? saved.place : undefined);

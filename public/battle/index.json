@@ -93,5 +93,25 @@
   "file": "reedcat.webp",
   "rig": "beast",
   "h": 38
+ },
+ "rhea-calm": {
+  "file": "rhea-calm.webp",
+  "rig": "person",
+  "h": 52
+ },
+ "rhea-calm-dawn": {
+  "file": "rhea-calm-dawn.webp",
+  "rig": "person",
+  "h": 52
+ },
+ "loftbuck-dawn": {
+  "file": "loftbuck-dawn.webp",
+  "rig": "beast",
+  "h": 33
+ },
+ "drove-loftbuck-dawn": {
+  "file": "drove-loftbuck-dawn.webp",
+  "rig": "beast",
+  "h": 33
  }
 }

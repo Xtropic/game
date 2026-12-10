@@ -1,0 +1,10 @@
+{
+ "plates": {
+  "lark-wide-bg": "lark-wide-bg.jpg",
+  "lark-wide-fg": "lark-wide-fg.webp",
+  "lark-terrace-bg": "lark-terrace-bg.jpg",
+  "lark-terrace-fg": "lark-terrace-fg.webp",
+  "lark-spring-bg": "lark-spring-bg.jpg",
+  "lark-spring-fg": "lark-spring-fg.webp"
+ }
+}
