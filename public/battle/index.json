@@ -133,5 +133,10 @@
   "file": "halloran.webp",
   "rig": "person",
   "h": 52
+ },
+ "rhea-grief": {
+  "file": "rhea-grief.webp",
+  "rig": "person",
+  "h": 52
  }
 }

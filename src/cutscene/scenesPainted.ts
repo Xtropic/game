@@ -3,15 +3,25 @@
 // version in scenes.ts plays, so a missing file never leaves a hole in the story.
 import type { CutDef, Layer } from "./cutsceneScene";
 import { sfx } from "../audio/music";
+import { setGroundShadow } from "../battle/painted";
 import { figure, fire, flakes, focusLines, glow, smoke, smooth as sm, VH, VW } from "./kit";
 import { blaze, plateImg, sparks, birds, chimney, dawnGrade, dew, hasPlates, mist, motes, onPlate, plate, px, py, ripples, steam, sun, PS } from "./plates";
 import { CUTSCENES } from "./scenes";
 
 const L = (pf: number, draw: Layer["draw"]): Layer => ({ pf, draw });
 const C = (x: number, y: number, z = 1, r = 0) => ({ x, y, z, r });
-/** A painted figure `hpx` plate pixels tall standing with its feet at plate point (x, y). */
-const stand = (g: CanvasRenderingContext2D, look: string, x: number, y: number, hpx: number, h: number, pose: Parameters<typeof figure>[5]) =>
-  figure(g, look, px(x), py(y), (hpx * PS) / h, pose);
+
+/** A painted figure standing in a plate: feet at plate (x, y), `hpx` plate px tall, on a soft contact shadow that
+ *  spreads away from the light (`lean` > 0 casts it to the right), in place of the battle stage's hard ellipse. */
+function fig(g: CanvasRenderingContext2D, look: string, x: number, y: number, hpx: number, pose: Parameters<typeof figure>[5], opts: Parameters<typeof figure>[6] = {}, lean = 0.4, dark = 0.62, h = 52): void {
+  onPlate(g, () => {
+    g.save(); g.filter = `blur(${Math.max(2, hpx * 0.02)}px)`;
+    const gr = g.createRadialGradient(x + lean * hpx * 0.12, y, 0, x + lean * hpx * 0.12, y, hpx * 0.3); gr.addColorStop(0, `rgba(8,5,10,${dark})`); gr.addColorStop(1, "rgba(8,5,10,0)");
+    g.fillStyle = gr; g.save(); g.translate(x + lean * hpx * 0.12, y); g.scale(1 + Math.abs(lean) * 0.8, 0.09); g.translate(-x - lean * hpx * 0.12, -y); g.fillRect(x - hpx * 0.6, y - hpx * 0.4, hpx * 1.2, hpx * 0.8); g.restore();
+    g.restore();
+  });
+  setGroundShadow(false); figure(g, look, px(x), py(y), (hpx * PS) / h, pose, opts); setGroundShadow(true);
+}
 
 // ------------------------------------------------------------------ the prologue: Larkfold at dawn
 const larkfoldDawn: CutDef & { plates: string[] } = {
@@ -35,8 +45,8 @@ const larkfoldDawn: CutDef & { plates: string[] } = {
       L(1, (g, f) => {
         plate(g, "lark-terrace-fg");
         onPlate(g, () => { chimney(g, 931, 245, f.T, 0.34, 0.8); chimney(g, 1165, 112, f.T, 0.3, 0.6); dew(g, f.T, 8, [1060, 480, 800, 130]); });
-        stand(g, "drove-loftbuck-dawn", 1262, 434, 82, 33, { t: f.T + 1 });
-        stand(g, "loftbuck-dawn", 600, 868, 236, 33, { t: f.T });
+        fig(g, "drove-loftbuck-dawn", 1262, 434, 82, { t: f.T + 1 }, { tint: "#8a6a5a", tintAmt: 0.35 }, -0.4, 0.4, 33);
+        fig(g, "loftbuck-dawn", 600, 868, 236, { t: f.T }, {}, -0.4, 0.5, 33);
         onPlate(g, () => motes(g, f.T, 40, 0.7, [0, 100, 1920, 800]));
       }),
     ] },
@@ -46,7 +56,7 @@ const larkfoldDawn: CutDef & { plates: string[] } = {
       L(1, (g, f) => {
         plate(g, "lark-spring-fg");
         onPlate(g, () => { ripples(g, f.T, [220, 610, 520, 70]); steam(g, f.T, 160, 820, 690); });
-        stand(g, "rhea-calm-dawn", 1000, 880, 520, 52, { t: f.T });
+        fig(g, "rhea-calm-dawn", 1000, 880, 520, { t: f.T }, {}, -0.5, 0.45);
         onPlate(g, () => motes(g, f.T, 46, 0.8, [200, 80, 1700, 820]));
       }),
     ] },
@@ -100,12 +110,12 @@ const cloudColumn: CutDef & { plates: string[] } = {
         onPlate(g, () => mist(g, f.T, 330, 640, -100, 1500, 0.1, "150,170,215"));
         const lead = 2.3 + f.t * 0.42;
         for (let i = 0; i <= 4; i++) {
-          const [x, y] = onPath(lead - i * 0.55), h = manH(y), ph = f.T * 5.2 - i * 1.7;
+          const [x, y] = onPath(lead - [0, 0.5, 1.12, 1.6, 2.25][i]), h = manH(y), ph = f.T * 5.2 - i * 1.7;
           if (i === 0) {
             figure(g, "corran-walk", px(x), py(y), (h * PS) / 52, { t: f.T, run: ph, stride: 0.3 }, { tint: "#1a2440", tintAmt: 0.25 });
-            onPlate(g, () => lamp(g, x + h * 0.095, y - h * 0.62, f.T, h * 0.08));
+            onPlate(g, () => { lamp(g, x + h * 0.095, y - h * 0.62, f.T, h * 0.08); g.save(); g.globalCompositeOperation = "lighter"; g.translate(x + h * 0.1, y); g.scale(1, 0.35); const gr = g.createRadialGradient(0, 0, 0, 0, 0, h * 0.9); gr.addColorStop(0, "rgba(255,150,70,.22)"); gr.addColorStop(1, "rgba(255,150,70,0)"); g.fillStyle = gr; g.fillRect(-h, -h, h * 2, h * 2); g.restore(); });
           } else {
-            figure(g, "warden-walk", px(x), py(y), (h * 1.02 * PS) / 52, { t: f.T + i, run: ph, stride: 0.3 }, { tint: "#0a0e1a", tintAmt: 0.6 });
+            figure(g, "warden-walk", px(x + [0, 14, -10, 18, -6][i] * h / 300), py(y), (h * [1, 1.04, 0.97, 1.06, 0.99][i] * PS) / 52, { t: f.T + i, run: ph * [1, 1.03, 0.97, 1.05, 0.98][i] + i * 0.9, stride: [0.3, 0.34, 0.27, 0.32, 0.29][i] }, { tint: "#0e1528", tintAmt: 0.62 });
           }
         }
       }),
@@ -142,7 +152,7 @@ const lampSignal: CutDef & { plates: string[] } = {
       L(1, (g, f) => {
         plate(g, "ls-crag");
         const t = f.t, on = [0.6, 1.4, 2.2].some((a) => t > a && t < a + 0.45);
-        onPlate(g, () => { if (on) lamp(g, 962, 372, f.T, 26); mist(g, f.T, 420, 900, -100, 2100, 0.12, "140,160,210"); });
+        onPlate(g, () => { if (on) { lamp(g, 962, 372, f.T, 40); lamp(g, 962, 372, f.T, 14); } mist(g, f.T, 420, 900, -100, 2100, 0.12, "140,160,210"); });
       }),
     ] },
   ],
@@ -166,7 +176,7 @@ const larkfoldAsh: CutDef & { plates: string[] } = {
       L(1, (g, f) => {
         plate(g, "ash-lane");
         smokeP(g, [[630, 320], [1035, 440], [1500, 270], [1660, 250]], f.T, [60, 56, 56], 0.35, 500);
-        figure(g, "rhea-calm", px(960), py(860), (330 * PS) / 52, { t: f.T }, { tint: "#4a3a36", tintAmt: 0.42 });
+        fig(g, "rhea-grief", 960, 860, 330, { t: f.T }, { tint: "#5a4038", tintAmt: 0.3 }, -0.5, 0.45);
       }),
       L(1.4, (g, f) => flakes(g, 70, f.T, "#d8d0c8", 6, 0.45, 2)),
     ] },
@@ -178,7 +188,7 @@ const rookGone: CutDef & { plates: string[] } = {
   id: "rook-gone", music: "grief",
   plates: ["rook-pole", "rook-flag"],
   shots: [
-    { dur: 6.5, from: C(160, 128, 1.3), to: C(160, 60, 1.12), layers: [
+    { dur: 6.5, from: C(160, 118, 1.1), to: C(160, 56, 1.1), layers: [
       L(1, (g, f) => {
         plate(g, "rook-pole");
         smokeP(g, [[300, 900], [1650, 900]], f.T, [80, 74, 74], 0.3, 900);
@@ -229,11 +239,11 @@ const torches: CutDef & { plates: string[] } = {
     { dur: 5, from: C(160, 96, 1.05), to: C(160, 92, 1.25), into: "cut", shake: (p) => p * 1.2, cues: [[0.2, () => sfx.door()], [1.4, () => sfx.hit()]], vignette: 0.6, layers: [
       L(1, (g, f) => {
         plate(g, "tor-house");
-        smokeP(g, [[300, 560], [700, 500], [1100, 420]], f.T, [30, 16, 14], 0.6, 700);
+        smokeP(g, ([[300, 380], [600, 330], [900, 280], [1200, 230], [1450, 200]] as [number, number][]).filter(([x]) => x < 200 + 1450 * sm(0, 0.85, f.p)), f.T, [30, 16, 14], 0.75, 800);
         const reach = 200 + 1450 * sm(0, 0.85, f.p);
         onPlate(g, () => {
           blaze(g, 170, reach, 560, 260 + f.p * 260, f.T, 1);
-          blaze(g, 180, Math.min(1640, reach), 745, 140, f.T + 3, 0.85, 0.7);
+          blaze(g, 180, Math.min(1640, reach), 745, 90, f.T + 3, 0.55, 0.45);
           sparks(g, f.T, 70, 170, reach, 520, 520);
         });
       }),
@@ -273,7 +283,7 @@ const handsUp: CutDef & { plates: string[] } = {
           const gr = g.createRadialGradient(1000, 700, 0, 1000, 700, 900); gr.addColorStop(0, `rgba(255,140,60,${fl})`); gr.addColorStop(1, "rgba(255,120,40,0)"); g.fillStyle = gr; g.fillRect(100, -200, 1800, 1400); g.restore();
           sparks(g, f.T, 36, 860, 1180, 600, 520, 30);
           // one hand goes up, then another, then enough
-          const ups: [number, number, number, number, number, boolean][] = [[0.5, 600, 730, 1, 520, false], [1.2, 1478, 500, -1, 250, true], [2.0, 1190, 712, -1, 540, false], [2.5, 615, 380, 1, 230, true], [3.1, 1470, 712, -1, 520, false], [3.7, 1185, 400, 1, 240, true], [4.2, 160, 520, 1, 300, true]];
+          const ups: [number, number, number, number, number, boolean][] = [[0.5, 560, 760, 1, 420, false], [1.2, 1478, 500, -1, 170, true], [2.0, 1150, 740, -1, 430, false], [2.5, 615, 380, 1, 160, true], [3.1, 1500, 740, -1, 420, false], [3.7, 1185, 400, 1, 165, true], [4.2, 160, 520, 1, 200, true]];
           for (const [at, x, y, side, len, far] of ups) raiseArm(g, x, y, sm(at, at + 0.55, f.t), side, len, f.T, far);
         });
       }),
@@ -282,13 +292,18 @@ const handsUp: CutDef & { plates: string[] } = {
 };
 
 /** Redraws the plate below `y` (plate px) over what is already drawn: water in front of whatever is rising from it. */
+const waterCache: Record<string, HTMLCanvasElement> = {};
 function waterOver(g: CanvasRenderingContext2D, id: string, y: number, a: number): void {
   const im = plateImg(id); if (!im) return;
-  const wx0 = -VW * 0.025, ww = VW * 1.05, band = 36, n = 12;
-  const draw = (y0: number, y1: number, al: number) => { const sy0 = (y0 / 1080) * im.height, sy1 = (y1 / 1080) * im.height; g.globalAlpha = al; g.drawImage(im, 0, sy0, im.width, sy1 - sy0, wx0, py(y0), ww, py(y1) - py(y0)); };
-  g.save();
-  for (let i = 0; i < n; i++) draw(y - band + (i * band) / n, y - band + ((i + 1) * band) / n + 0.5, (a * (i + 0.5)) / n); // a soft waterline
-  draw(y, 1080, a); g.restore();
+  const key = id + y;
+  if (!waterCache[key]) { // once: the plate below the waterline, its top edge feathered so no line shows
+    const sy = Math.floor((y / 1080) * im.height) - 40, cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height - sy;
+    const c = cv.getContext("2d")!; c.drawImage(im, 0, sy, im.width, cv.height, 0, 0, im.width, cv.height);
+    c.globalCompositeOperation = "destination-in"; const gr = c.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "#000");
+    c.fillStyle = gr; c.fillRect(0, 0, cv.width, cv.height); waterCache[key] = cv;
+  }
+  const cv = waterCache[key], top = y - (40 * 1080) / im.height;
+  g.save(); g.globalAlpha = a; g.drawImage(cv, -VW * 0.025, py(top), VW * 1.05, py(1080) - py(top) + VH * 0.025); g.restore();
 }
 const oldMother: CutDef & { plates: string[] } = {
   id: "old-mother", music: "boss",
@@ -304,8 +319,12 @@ const oldMother: CutDef & { plates: string[] } = {
         figure(g, "reedcat", px(470), py(515), (130 * PS) / 38, { t: f.T + 2 });
         const rise = sm(0.1, 0.7, f.p);
         figure(g, "old-mother", px(980), py(1060 - rise * 230), (560 * PS) / 38, { t: f.T, brace: rise < 0.6 });
-        waterOver(g, "om-ledge", 712, 0.82 - rise * 0.25);
-        onPlate(g, () => { ripples(g, f.T * 1.6, [500, 720, 1000, 260]); mist(g, f.T, 620, 900, -100, 2100, 0.16, "200,214,224"); });
+        waterOver(g, "om-ledge", 712, 0.92 - rise * 0.12);
+        onPlate(g, () => {
+          g.save(); g.strokeStyle = "rgba(220,235,240,.35)"; g.lineWidth = 3; g.setLineDash([26, 18, 8, 22]); g.filter = "blur(1.5px)";
+          for (const [lx, ph] of [[760, 0], [900, 0.4], [1150, 0.2], [1290, 0.7]]) for (let r = 0; r < 3; r++) { const k = (f.T * 0.7 + ph + r / 3) % 1; g.globalAlpha = (1 - k) * (0.4 + rise * 0.6); g.beginPath(); g.ellipse(lx, 735, 30 + k * 160, 6 + k * 26, 0, 0, 7); g.stroke(); }
+          g.restore(); ripples(g, f.T * 1.6, [500, 720, 1000, 260]); mist(g, f.T, 620, 900, -100, 2100, 0.16, "200,214,224");
+        });
       }),
     ] },
     { dur: 1.7, from: C(212, 104, 1.9), to: C(214, 102, 2.15), into: "white", over: (g, f) => focusLines(g, VW / 2, VH / 2, f.T, "rgba(255,250,240,1)", 70, 50), layers: [
@@ -323,8 +342,8 @@ const springRuns: CutDef & { plates: string[] } = {
       L(1, (g, f) => {
         plate(g, "sr-yard");
         onPlate(g, () => { sun(g, 1838, 295, f.T, 260); ripples(g, f.T, [40, 480, 520, 90]); steam(g, f.T, 520, 600, 840, 0.18); dew(g, f.T, 14, [600, 640, 1150, 220]); });
-        figure(g, "tamsin-calm", px(1130), py(690), (330 * PS) / 52, { t: f.T });
-        figure(g, "rhea-calm", px(1310), py(705), (345 * PS) / 52, { t: f.T + 1 });
+        fig(g, "tamsin-calm", 1130, 690, 330, { t: f.T }, {}, -1.4, 0.55);
+        fig(g, "rhea-calm", 1310, 705, 345, { t: f.T + 1 }, {}, -1.4, 0.55);
         onPlate(g, () => motes(g, f.T, 40, 0.7, [200, 100, 1700, 800]));
       }),
     ] },
@@ -420,10 +439,10 @@ const halloranFalls: CutDef & { plates: string[] } = {
         smokeP(g, [[250, 300], [900, 480]], f.T, [40, 34, 32], 0.45, 600);
         // he stands, sways, and goes down onto his knees
         const down = sm(0.47, 0.53, f.p);
-        if (down < 1) figure(g, "halloran", px(1040), py(760), (390 * PS) / 52, { t: f.T * 0.3, fall: sm(0.25, 0.5, f.p) * 0.12 }, { tint: "#2a140c", tintAmt: 0.5, alpha: 1 - down });
+        if (down < 1) fig(g, "halloran", 1040, 760, 390, { t: f.T * 0.6, fall: sm(0.25, 0.5, f.p) * 0.12 + Math.sin(f.T * 2.2) * 0.012 }, { tint: "#2a140c", tintAmt: 0.5, alpha: 1 - down }, 0.5, 0.45 * (1 - down));
         const kn = plateImg("hf-kneel");
         if (kn && down > 0) onPlate(g, () => { const h = 250, w = h * (kn.width / kn.height); g.save(); g.globalAlpha = down; g.filter = "sepia(0.55) brightness(0.62) saturate(1.2)";
-          g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(1050, 752, w * 0.4, 14, 0, 0, 7); g.fill();
+          g.filter = "blur(10px)"; g.fillStyle = "rgba(0,0,0,.4)"; g.beginPath(); g.ellipse(1060, 758, w * 0.42, 16, 0, 0, 7); g.fill(); g.filter = "sepia(0.55) brightness(0.62) saturate(1.2)";
           g.drawImage(kn, 1040 - w * 0.5, 765 - h, w, h); g.restore(); });
       }),
     ] },
@@ -439,6 +458,8 @@ const halloranFalls: CutDef & { plates: string[] } = {
 };
 
 // the halls' window rows (plate px): x from, x to, and the two rows of window heights
+// the roof line across all five halls (plate px): flames are clipped to above it, so they come out of the roofs
+const ROOF: [number, number][] = [[-100, 450], [0, 450], [172, 375], [405, 525], [600, 393], [825, 548], [967, 428], [1178, 563], [1345, 443], [1545, 578], [1710, 465], [1905, 590], [2100, 590]];
 const HALLS: [number, number][] = [[30, 368], [450, 780], [855, 1140], [1215, 1500], [1590, 1860]];
 const hallsBurn: CutDef & { plates: string[] } = {
   id: "halls-burn", music: "fire",
@@ -451,7 +472,9 @@ const hallsBurn: CutDef & { plates: string[] } = {
           g.save(); g.globalCompositeOperation = "lighter";
           HALLS.forEach(([x0, x1], h) => { for (const wy of [560, 660]) for (let x = x0 + 25; x < x1 - 10; x += 57) { const fl = 0.55 + 0.45 * Math.sin(f.T * (7 + h) + x * 0.1); const gr = g.createRadialGradient(x, wy, 0, x, wy, 38); const R = 38; gr.addColorStop(0, `rgba(255,170,70,${0.3 * fl})`); gr.addColorStop(1, "rgba(255,120,40,0)"); g.fillStyle = gr; g.fillRect(x - R, wy - R, R * 2, R * 2); } });
           g.restore();
-          HALLS.forEach(([x0, x1], h) => { const start = 0.05 + h * 0.12, k = sm(start, start + 0.5, f.p); if (k > 0) blaze(g, x0 + 30, x1 - 30, 470 - (h % 2) * 10, 260 * k, f.T + h * 3, k, 0.7); });
+          g.save(); g.beginPath(); g.moveTo(-100, -100); for (const [rx, ry] of ROOF) g.lineTo(rx, ry); g.lineTo(2100, -100); g.closePath(); g.clip();
+          HALLS.forEach(([x0, x1], h) => { const start = 0.05 + h * 0.12, k = sm(start, start + 0.5, f.p); if (k > 0) blaze(g, x0 + 30, x1 - 30, 520 - (h % 2) * 10, 300 * k, f.T + h * 3, k, 0.7); });
+          g.restore();
           sparks(g, f.T, 90, 0, 1920, 450, 500, 70);
         });
         smokeP(g, [[200, 380], [620, 390], [1000, 420], [1360, 430], [1730, 440]], f.T, [26, 14, 12], 0.7, 700);

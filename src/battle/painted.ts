@@ -124,6 +124,9 @@ function field(rig: Rig, u: number, v: number, o: Pose, lean: number, aspect: nu
 
 const COLS = 12, ROWS = 18;
 
+/** Cut scenes paint their own soft contact shadows; they switch the battle ground ellipse off while they draw. */
+let groundShadow = true;
+export const setGroundShadow = (on: boolean): void => { groundShadow = on; };
 /** Draws painted figure `look` with its feet at (x, y) in stage units, facing right unless flipped. */
 export function drawPainted(g: CanvasRenderingContext2D, look: string, x: number, y: number, o: Pose, K: number, coat?: string): void {
   const p = painted[look]; if (!p) return;
@@ -159,7 +162,7 @@ export function drawPainted(g: CanvasRenderingContext2D, look: string, x: number
   g.translate(x * K, y * K);
   if (o.flip) g.scale(-1, 1);
   // ground shadow
-  if (o.stride == null) { g.fillStyle = "rgba(5,5,15,.45)"; g.beginPath(); g.ellipse(0, 0, W * (rig === "beast" ? 0.42 : 0.3), H * 0.03, 0, 0, 7); g.fill(); }
+  if (o.stride == null && groundShadow) { g.fillStyle = "rgba(5,5,15,.45)"; g.beginPath(); g.ellipse(0, 0, W * (rig === "beast" ? 0.42 : 0.3), H * 0.03, 0, 0, 7); g.fill(); }
   if (o.fall) { g.rotate(-o.fall * 1.45); g.globalAlpha *= 1 - o.fall * 0.25; }
   const bob = o.run && o.stride == null ? -Math.abs(Math.cos(o.run)) * 0.02 : 0;
   g.translate((o.lunge ? 0.06 : 0) * H - flash * 0.03 * H, bob * H);
