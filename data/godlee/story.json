@@ -78,6 +78,116 @@
   "g12": "Rest.",
   "g13": "Pack for Cloudspire."
  },
+ "goals": {
+  "g1": {
+   "gl-shed": [
+    4,
+    6
+   ],
+   "gl-puddlebrook": [
+    6,
+    6
+   ]
+  },
+  "g2": {
+   "gl-shed": [
+    4,
+    6
+   ],
+   "gl-puddlebrook": [
+    17,
+    10
+   ]
+  },
+  "g3": {
+   "gl-shed": [
+    4,
+    6
+   ],
+   "gl-puddlebrook": [
+    17,
+    10
+   ]
+  },
+  "g4": {
+   "gl-puddlebrook": [
+    31,
+    12
+   ],
+   "gl-cliffpath": [
+    33,
+    4
+   ]
+  },
+  "g5": {
+   "gl-puddlebrook": [
+    31,
+    12
+   ],
+   "gl-cliffpath": [
+    33,
+    4
+   ],
+   "gl-quarry": [
+    10,
+    8
+   ]
+  },
+  "g6": {
+   "gl-quarry": [
+    10,
+    8
+   ]
+  },
+  "g7": {
+   "gl-quarry": [
+    0,
+    7
+   ],
+   "gl-cliffpath": [
+    0,
+    5
+   ],
+   "gl-puddlebrook": [
+    11,
+    5
+   ],
+   "gl-shed": [
+    2,
+    5
+   ]
+  },
+  "g8": {
+   "gl-shed": [
+    4,
+    6
+   ],
+   "gl-puddlebrook": [
+    20,
+    7
+   ],
+   "gl-puddlebrook?glFlourAsked": [
+    16,
+    16
+   ]
+  },
+  "g9": {
+   "gl-shed": [
+    4,
+    6
+   ],
+   "gl-puddlebrook": [
+    16,
+    12
+   ]
+  },
+  "g12": {
+   "gl-shed": [
+    2,
+    5
+   ]
+  }
+ },
  "actors": [
   {
    "id": "mum",
@@ -292,6 +402,86 @@
      "g9"
     ]
    }
+  },
+  {
+   "id": "f-salt",
+   "map": "gl-puddlebrook",
+   "x": 18,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findSalt"
+    }
+   ],
+   "when": {
+    "not": "hat.salt"
+   },
+   "name": "Something woolly"
+  },
+  {
+   "id": "f-pottle",
+   "map": "gl-puddlebrook",
+   "x": 27,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findPottle"
+    }
+   ],
+   "when": {
+    "not": "hat.pottle"
+   },
+   "name": "Behind the ladder"
+  },
+  {
+   "id": "f-scarecrow",
+   "map": "gl-cliffpath",
+   "x": 6,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findScarecrow"
+    }
+   ],
+   "when": {
+    "not": "hat.scarecrow"
+   },
+   "name": "A scarecrow"
+  },
+  {
+   "id": "f-fossil",
+   "map": "gl-quarry",
+   "x": 14,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findFossil"
+    }
+   ],
+   "when": {
+    "not": "glFossil"
+   },
+   "name": "A ribbed stone"
+  },
+  {
+   "id": "f-balaclava",
+   "map": "gl-quarry",
+   "x": 6,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findBalaclava"
+    }
+   ],
+   "when": {
+    "not": "hat.quarry"
+   },
+   "name": "Something woolly"
   }
  ],
  "steps": [
@@ -581,7 +771,7 @@
     "text": "\"Le-ee! Breakfast! And bring that dog, he's eaten the washing line again!\""
    },
    {
-    "toast": "Walk with the arrow keys, WASD or the left stick. Press Enter or A to talk. Your goal is at the top left."
+    "toast": "Walk with the arrow keys or WASD, hold Shift to run, and press Enter to talk. Your goal is at the top left, and the gold needle points the way."
    }
   ],
   "shedLook": [
@@ -628,6 +818,38 @@
       "set": {
        "glMango": true
       }
+     }
+    ]
+   },
+   {
+    "choose": "The ducks are restless.",
+    "options": [
+     {
+      "label": "Race them (Isopod Derby)",
+      "do": [
+       {
+        "if": {
+         "not": "found.derby"
+        },
+        "then": [
+         {
+          "say": "rhea",
+          "text": "\"Bap, you're up. Plank track, three rivals. Mo's lent us Speedy, the small girl's got Crumpet, and Mr Pottle has entered... Gerald.\""
+         },
+         {
+          "say": "",
+          "text": "From over the fence, very quietly: \"Hmm.\""
+         }
+        ]
+       },
+       {
+        "minigame": "derby"
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
      }
     ]
    }
@@ -2270,6 +2492,133 @@
    },
    {
     "end": "gl-part1"
+   }
+  ],
+  "findSalt": [
+   {
+    "say": "",
+    "text": "A woolly fishing beanie is snagged on a lobster pot by the harbour steps. It smells powerfully of fish."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Old Salt's spare. He's got about nine.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.salt": true
+    }
+   },
+   {
+    "toast": "Hat found for Loughlan: Old Salt's fishing beanie. (Notebook > Hats)"
+   }
+  ],
+  "findPottle": [
+   {
+    "say": "",
+    "text": "Behind Mr Pottle's ladder: a knitted tea cosy, and a fat coil spring off an old mattress."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A spring like that stores energy when you squash it, and gives it all back at once. That's going in a gadget.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"And the tea cosy is... basically a hat.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "say": "",
+    "text": "From somewhere above, very quietly: \"Hmm.\""
+   },
+   {
+    "set": {
+     "hat.pottle": true,
+     "glSpring": true
+    }
+   },
+   {
+    "toast": "Found a coil spring (a gadget part) and a hat for Loughlan: Mr Pottle's tea cosy."
+   }
+  ],
+  "findScarecrow": [
+   {
+    "say": "",
+    "text": "A scarecrow guards a patch of cliff-top cabbages. It is wearing a really excellent knitted hat."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Sorry, mate. You don't feel the cold.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee growls at the scarecrow, just in case."
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.scarecrow": true
+    }
+   },
+   {
+    "toast": "Hat found for Loughlan: a scarecrow's knitted hat."
+   }
+  ],
+  "findFossil": [
+   {
+    "say": "",
+    "text": "A grey stone on the quarry floor has a perfect coil pressed into it, ribbed like a snail shell."
+   },
+   {
+    "say": "rhea",
+    "text": "\"An ammonite! This was alive in the sea, millions and millions of years ago. This quarry used to be the bottom of an ocean.\""
+   },
+   {
+    "say": "ash",
+    "text": "\"Wuff?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"No, you can't eat it. It's rock now.\""
+   },
+   {
+    "set": {
+     "glFossil": true
+    }
+   },
+   {
+    "toast": "Found an ammonite fossil. It's in Lee's pocket."
+   }
+  ],
+  "findBalaclava": [
+   {
+    "say": "",
+    "text": "A woolly balaclava lies on a ledge, grey with quarry dust. Someone lost it years ago."
+   },
+   {
+    "say": "rhea",
+    "text": "\"It's got a hole for your face. Loughlan's going to look like a tiny bank robber.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.quarry": true
+    }
+   },
+   {
+    "toast": "Hat found for Loughlan: a quarryman's balaclava."
    }
   ]
  }

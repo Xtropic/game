@@ -49,6 +49,21 @@ objectives = {
     "g13": "Pack for Cloudspire.",
 }
 
+# Where the compass needle points, per stage and map ("map?flag" wins while the flag is set).
+SH, PB, CP, QY = "gl-shed", "gl-puddlebrook", "gl-cliffpath", "gl-quarry"
+goals = {
+    "g1": {SH: [4, 6], PB: [6, 6]},
+    "g2": {SH: [4, 6], PB: [17, 10]},
+    "g3": {SH: [4, 6], PB: [17, 10]},
+    "g4": {PB: [31, 12], CP: [33, 4]},
+    "g5": {PB: [31, 12], CP: [33, 4], QY: [10, 8]},
+    "g6": {QY: [10, 8]},
+    "g7": {QY: [0, 7], CP: [0, 5], PB: [11, 5], SH: [2, 5]},
+    "g8": {SH: [4, 6], PB: [20, 7], PB + "?glFlourAsked": [16, 16]},
+    "g9": {SH: [4, 6], PB: [16, 12]},
+    "g12": {SH: [2, 5]},
+}
+
 S = {}
 
 # ---------------- the shed: a new game starts here ----------------
@@ -62,7 +77,7 @@ S["opening"] = [
     n("Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly walks behind the crate."),
     say(LEE, "Fine. You'll see. Tonight's Lantern Night, and this year somebody wins with their brains instead of their biceps."),
     say("mum", "Le-ee! Breakfast! And bring that dog, he's eaten the washing line again!"),
-    toast("Walk with the arrow keys, WASD or the left stick. Press Enter or A to talk. Your goal is at the top left."),
+    toast("Walk with the arrow keys or WASD, hold Shift to run, and press Enter to talk. Your goal is at the top left, and the gold needle points the way."),
 ]
 
 S["shedLook"] = [
@@ -79,6 +94,11 @@ S["tanks"] = [
         n("Charlee presses his nose to the glass. Mango opens one eye, decides he isn't food, and closes it again."),
         sett(glMango=True),
     ]),
+    choose("The ducks are restless.",
+        opt("Race them (Isopod Derby)", [
+            iff({"not": "found.derby"}, [say(LEE, "Bap, you're up. Plank track, three rivals. Mo's lent us Speedy, the small girl's got Crumpet, and Mr Pottle has entered... Gerald."), n("From over the fence, very quietly: \"Hmm.\"")]),
+            {"minigame": "derby"}]),
+        opt("Leave them be", [])),
 ]
 S["shedDoor"] = [
     iff({"stage": "g1"}, [goto("gl-puddlebrook", 11, 6)], [goto("gl-puddlebrook", 11, 6)]),
@@ -525,6 +545,38 @@ S["wakeAfter"] = [
 ]
 
 
+# ---------------- finds: little things to pick up on each map ----------------
+HAT = "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+S["findSalt"] = [
+    n("A woolly fishing beanie is snagged on a lobster pot by the harbour steps. It smells powerfully of fish."),
+    say(LEE, "Old Salt's spare. He's got about nine."), n(HAT),
+    sett(**{"hat.salt": True}), toast("Hat found for Loughlan: Old Salt's fishing beanie. (Notebook > Hats)"),
+]
+S["findPottle"] = [
+    n("Behind Mr Pottle's ladder: a knitted tea cosy, and a fat coil spring off an old mattress."),
+    say(LEE, "A spring like that stores energy when you squash it, and gives it all back at once. That's going in a gadget."),
+    say(LEE, "And the tea cosy is... basically a hat."), n(HAT),
+    n("From somewhere above, very quietly: \"Hmm.\""),
+    sett(**{"hat.pottle": True, "glSpring": True}),
+    toast("Found a coil spring (a gadget part) and a hat for Loughlan: Mr Pottle's tea cosy."),
+]
+S["findScarecrow"] = [
+    n("A scarecrow guards a patch of cliff-top cabbages. It is wearing a really excellent knitted hat."),
+    say(LEE, "Sorry, mate. You don't feel the cold."), n("Charlee growls at the scarecrow, just in case."), n(HAT),
+    sett(**{"hat.scarecrow": True}), toast("Hat found for Loughlan: a scarecrow's knitted hat."),
+]
+S["findFossil"] = [
+    n("A grey stone on the quarry floor has a perfect coil pressed into it, ribbed like a snail shell."),
+    say(LEE, "An ammonite! This was alive in the sea, millions and millions of years ago. This quarry used to be the bottom of an ocean."),
+    say(CHARLEE, "Wuff?"), say(LEE, "No, you can't eat it. It's rock now."),
+    sett(glFossil=True), toast("Found an ammonite fossil. It's in Lee's pocket."),
+]
+S["findBalaclava"] = [
+    n("A woolly balaclava lies on a ledge, grey with quarry dust. Someone lost it years ago."),
+    say(LEE, "It's got a hole for your face. Loughlan's going to look like a tiny bank robber."), n(HAT),
+    sett(**{"hat.quarry": True}), toast("Hat found for Loughlan: a quarryman's balaclava."),
+]
+
 # ---------------- who stands where ----------------
 def actor(id, map, x, y, look, talk, when=None, name=None):
     a = {"id": id, "map": map, "x": x, "y": y, "look": look, "talk": talk}
@@ -545,6 +597,12 @@ actors = [
     actor("baker2", "gl-puddlebrook", 20, 7, "baker", [run("crumbJob")], {"stage": ["g8"]}),
     actor("kid", "gl-puddlebrook", 12, 12, "kid", [run("kid")], DAY),
     actor("pottle", "gl-puddlebrook", 25, 9, "pottle", [run("pottle")], DAY),
+    # finds: a glint until picked up
+    actor("f-salt", "gl-puddlebrook", 18, 17, "glint", [run("findSalt")], {"not": "hat.salt"}, "Something woolly"),
+    actor("f-pottle", "gl-puddlebrook", 27, 8, "glint", [run("findPottle")], {"not": "hat.pottle"}, "Behind the ladder"),
+    actor("f-scarecrow", "gl-cliffpath", 6, 7, "glint", [run("findScarecrow")], {"not": "hat.scarecrow"}, "A scarecrow"),
+    actor("f-fossil", "gl-quarry", 14, 10, "glint", [run("findFossil")], {"not": "glFossil"}, "A ribbed stone"),
+    actor("f-balaclava", "gl-quarry", 6, 9, "glint", [run("findBalaclava")], {"not": "hat.quarry"}, "Something woolly"),
 ]
 
 looks_cart = {"map": "gl-puddlebrook", "tile": "crate", "do": [run("flourCart")]}
@@ -576,7 +634,7 @@ story = {
     "moods": {"scenes": {"opening": "tender", "mum": "home", "contest": "hope", "pathFight": "skirmish", "quarryEnter": "dread", "star": "lull", "bed": "home", "greyShip": "dread", "skarra": "tension", "afterBurst": "dread", "wakeAfter": "tender", "morning": "home"},
               "stages": {"g1": "home", "g2": "town", "g3": "town", "g4": "road", "g5": "road", "g6": "dread", "g7": "night", "g8": "town", "g9": "town", "g10": "dread", "g12": "tender", "g13": "home"}},
     "start": {"map": "gl-shed", "x": 4, "y": 4, "facing": "up", "stage": "g1", "hero": LEE, "set": {"light": "day", "notes": 0}},
-    "cast": cast, "objectives": objectives, "actors": actors, "steps": steps, "zones": zones, "looks": looks,
+    "cast": cast, "objectives": objectives, "goals": goals, "actors": actors, "steps": steps, "zones": zones, "looks": looks,
     "songs": [
         {"near": "jude", "range": 3, "do": [n("Lee does the Bap Banap dance. Jude does it too, much faster and much worse, and falls over laughing."), say("jude", "AGAIN!")]},
         {"near": "pottle", "range": 3, "do": [n("Lee does the Bap Banap dance. Mr Pottle watches with great seriousness, then does exactly the same dance, perfectly, without smiling once.")]},

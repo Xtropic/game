@@ -55,6 +55,14 @@ async function fight() {
 await read();
 await expect("starts in Lee's shed with Charlee", (s) => s.map === "gl-shed" && s.stage === "g1" && s.followers.includes("ash"));
 await page.screenshot({ path: "test-results/godlee-shed.png" });
+// the isopod tanks: the Derby opens, plays a few seconds, and Esc leaves it
+await put(3, 2, "up"); await tap("Enter"); await choose(0); await page.waitForTimeout(300);
+if ((await page.evaluate(() => window.__lull.game.scenes.top.id)) !== "derby") fail("the Isopod Derby didn't open"); else console.log("ok: Isopod Derby opens");
+await tap("Enter", 3600); await tap("ArrowUp", 1500); await page.screenshot({ path: "test-results/godlee-derby.png" });
+await tap("Escape", 400); await read();
+if ((await page.evaluate(() => window.__lull.game.scenes.top.id)) === "derby") fail("Esc didn't leave the Derby");
+// the notebook: tabs switch with left/right
+await tap("KeyJ", 200); await tap("ArrowRight"); await tap("ArrowRight", 200); await page.screenshot({ path: "test-results/godlee-notebook.png" }); await tap("Escape", 200);
 await put(4, 5, "down"); await walk("ArrowDown", 400);
 await expect("out into Puddlebrook", (s) => s.map === "gl-puddlebrook");
 await put(7, 6, "left"); await tap("Enter"); await read();

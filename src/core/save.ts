@@ -57,6 +57,19 @@ export class SaveStore {
     return out;
   }
 
+  /** A slot as text, for a backup file. */
+  exportText(slot: Slot): string | null { return this.kv.getItem(this.prefix + slot); }
+
+  /** Puts a backup file into a slot. Returns false (and changes nothing) if the text is not a save. */
+  importText(slot: Slot, text: string): boolean {
+    try {
+      const d = migrate(JSON.parse(text));
+      if (!d.place || typeof d.place.map !== "string" || typeof d.flags !== "object") return false;
+      this.kv.setItem(this.prefix + slot, JSON.stringify(d));
+      return true;
+    } catch { return false; }
+  }
+
   remove(slot: Slot): void { this.kv.removeItem(this.prefix + slot); }
 }
 

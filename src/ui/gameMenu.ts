@@ -463,6 +463,24 @@ export class GameMenu {
     for (const s of ["1", "2", "3", "auto"] as Slot[]) if (list.some((x) => x.slot === s)) rows.push({ label: s === "auto" ? "Load the last autosave" : `Load slot ${s}`, sub: info(s), act: () => {
       this.confirm = { text: `Load ${s === "auto" ? "the autosave" : `slot ${s}`}? Anything since your last save is lost.${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
     } });
+    // Backups: a save kept in the browser can be lost if site data is cleared, so it can go to a file too.
+    if (typeof document !== "undefined") {
+      rows.push({ label: "Back up to a file", sub: "Saves now, then downloads the save as a file", act: () => {
+        this.host.save("auto");
+        const text = g.saves.exportText("auto"); if (!text) { sfx.bump(); return; }
+        const a = document.createElement("a"), stamp = new Date().toISOString().slice(0, 10);
+        a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = `${GODLEE ? "god-lee" : "the-lull"}-save-${stamp}.json`;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        this.msg = "Backup downloaded."; sfx.pickup();
+      } });
+      rows.push({ label: "Restore from a file", sub: "Puts a backup file into slot 3", act: () => {
+        const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+        inp.onchange = () => { const f = inp.files?.[0]; if (!f) return; void f.text().then((t) => {
+          if (g.saves.importText("3", t)) { this.msg = "Backup put into slot 3. Choose Load slot 3 to play it."; sfx.pickup(); } else { this.msg = "That file isn't a save."; sfx.bump(); }
+        }); };
+        inp.click();
+      } });
+    }
     return rows;
   }
 

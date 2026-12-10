@@ -61,7 +61,9 @@ export type Step =
   /** Spends coin from the purse: then runs if there was enough (and it's spent), else runs if there wasn't. A negative amount is coin paid to the company. */
   | { pay: number; then: Step[]; else?: Step[] }
   /** A short cinematic scene (src/cutscene/scenes.ts). Usually woven in at load from src/cutscene/hooks.ts. */
-  | { cut: string };
+  | { cut: string }
+  /** God Lee: play a minigame (src/edition/minigames.ts); the script waits until it's over. */
+  | { minigame: string };
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
@@ -79,6 +81,8 @@ export interface Story {
   start: { map: string; x: number; y: number; facing: "up" | "down" | "left" | "right"; stage: string; hero: string; set?: Flags };
   cast: Record<string, string>;
   objectives: Record<string, string>;
+  /** Where the goal needle points: stage -> map id (or "map?flag", which wins while the flag is set) -> tile. */
+  goals?: Record<string, Record<string, [number, number]>>;
   actors: Actor[];
   steps: StepTrigger[];
   zones: Zone[];
@@ -141,6 +145,8 @@ export interface StoryHost {
   pay?(coin: number): boolean;
   /** Plays a cut scene over the world; done when it ends or is skipped. */
   cutscene?(id: string, done: () => void): void;
+  /** Plays a minigame; done when it ends. */
+  minigame?(id: string, done: () => void): void;
 }
 
 export class StoryRunner {
@@ -211,6 +217,7 @@ export class StoryRunner {
     if ("tourney" in st) { this.host.openPage?.(`tourney:${st.tourney}`); return; }
     if ("loseKith" in st) { this.host.loseKith?.(st.loseKith); f[`lost.${st.loseKith}`] = true; this.host.changed(); return; }
     if ("kith" in st) { this.host.addKith?.(st.kith); f[`kith.${st.kith.id}`] = true; this.host.changed(); return; }
+    if ("minigame" in st) { if (!this.host.minigame) return; this.block(); this.host.minigame(st.minigame, this.resume); return; }
     if ("cut" in st) { if (!this.host.cutscene) return; this.block(); this.host.cutscene(st.cut, this.resume); return; }
     if ("set" in st || "add" in st) {
       for (const [k, v] of Object.entries(st.set ?? {})) f[k] = v;
@@ -231,7 +238,7 @@ export function mergeStories(parts: Story[]): Story {
   const out: Story = { ...first, cast: {}, objectives: {}, scripts: {}, actors: [], steps: [], zones: [], looks: [], songs: [], hazards: [], voiced: [], moods: { scenes: {}, stages: {} } };
   for (const p of parts) {
     for (const k of Object.keys(p.scripts)) if (k in out.scripts) throw new Error(`script ${k} is in two story files`);
-    Object.assign(out.cast, p.cast); Object.assign(out.objectives, p.objectives); Object.assign(out.scripts, p.scripts);
+    Object.assign(out.cast, p.cast); Object.assign(out.objectives, p.objectives); if (p.goals) Object.assign(out.goals ??= {}, p.goals); Object.assign(out.scripts, p.scripts);
     out.actors.push(...p.actors); out.hazards.push(...p.hazards); out.voiced!.push(...(p.voiced ?? [])); Object.assign(out.moods!.scenes, p.moods?.scenes); Object.assign(out.moods!.stages, p.moods?.stages);
   }
   for (const p of later) { out.steps.push(...p.steps); out.zones.push(...p.zones); out.looks.push(...p.looks); out.songs.push(...p.songs); }

@@ -47,6 +47,7 @@ import { Atmosphere } from "./atmosphere";
 import { World3D, type Around, type Fig } from "../three/world3d";
 import { BasePanel } from "../ui/basePanel";
 import { TrainingScene } from "../ui/trainingScene";
+import { DerbyScene } from "../ui/derbyScene";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
@@ -118,6 +119,8 @@ export class ExploreScene implements Scene, StoryHost {
   private ground = new Sprite();
   private people = new Container();
   private overlay = new Graphics();
+  /** A small gold needle by the objective that points at the goal tile on this map. */
+  private needle = new Graphics();
   private steamLayer = new Graphics();
   /** Light and air: lamps in the dark, embers, steam, snow, the vignette. */
   private atmos = new Atmosphere();
@@ -215,7 +218,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.world.addChild(this.ground, this.steamLayer, this.people, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
-    this.hud.addChild(this.atmos.vignette, this.wounds, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
+    this.hud.addChild(this.atmos.vignette, this.wounds, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
     this.menuButton.eventMode = "static"; this.menuButton.cursor = "pointer"; this.menuButton.alpha = 0.8;
     this.menuButton.on("pointertap", () => { if (this.free()) this.openMenu(); });
     this.guideButton.addChild(this.guideButtonBg, this.guideButtonLabel); this.guideButtonLabel.x = 12; this.guideButtonLabel.y = 6;
@@ -232,7 +235,7 @@ export class ExploreScene implements Scene, StoryHost {
     // (a ledger row, a menu item, the Daily button) went to the HUD and did nothing; the buttons themselves are static
     this.hud.eventMode = "passive";
     // full-screen overlays (the fade cover, the vignette, wounds) must never swallow taps meant for the dialogue box
-    for (const o of [this.cover, this.atmos.vignette, this.wounds, this.caption, this.banner, this.ledgerMark, this.ledgerSign, this.toastLabel, this.objective, this.placeLabel]) o.eventMode = "none";
+    for (const o of [this.cover, this.atmos.vignette, this.wounds, this.caption, this.banner, this.ledgerMark, this.ledgerSign, this.toastLabel, this.objective, this.needle, this.placeLabel]) o.eventMode = "none";
     this.dialog.view.eventMode = "static";
     this.company.onTap = () => this.toggleCompany(); this.notes.onTap = () => this.toggleNotes();
     this.dialog.view.on("pointertap", (e) => this.tapDialog(e.global.x, e.global.y));
@@ -478,6 +481,18 @@ export class ExploreScene implements Scene, StoryHost {
   }
   choose(prompt: string, options: { label: string; hint?: string }[], done: (i: number) => void): void { this.choiceDone = done; this.dialog.choose({ who: "narrator", name: "", text: prompt }, options); }
   /** Plays a cut scene over the world (unless they're switched off, or automated tests are driving without ?cut). */
+  minigame(id: string, done: () => void): void {
+    if (id !== "derby") { done(); return; }
+    const best = Number(this.flags["rank.derby"] ?? 0);
+    this.flags["found.derby"] = true;
+    this.game.scenes.push(new DerbyScene(this.rng, best, (rank) => {
+      const names = ["", "Rookie", "Pro", "Expert", "Master", "Legend"];
+      if (rank > best) { this.flags["rank.derby"] = rank; this.toast(`Isopod Derby: new best rank, ${names[rank]}! (Notebook > Ranks)`); }
+      if (rank >= 4 && !this.flags.glCapDucky) this.flags.glCapDucky = true;
+      this.refresh(); this.save("auto"); done();
+    }));
+  }
+
   cutscene(id: string, done: () => void): void {
     const def = CUTSCENES[id];
     const off = !settings.get("cutscenes") || (navigator.webdriver && !location.search.includes("cut"));
@@ -492,7 +507,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   toast(t: string): void {
     if (this.game.touch && t.startsWith("Walk with the arrow keys")) t = "Tilt the screen to walk (or drag on the left half), lean further to run, and tap A to talk. Your goal is at the top left.";
-    else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Walk with the left stick or D-pad, hold RT to run, and press A to talk. Your goal is at the top left.";
+    else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Walk with the left stick or D-pad, hold RT to run, and press A to talk. Your goal is at the top left, and the gold needle points the way.";
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
   changed(): void { if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
@@ -611,7 +626,7 @@ export class ExploreScene implements Scene, StoryHost {
     }, this.screen.w, this.screen.h);
   }
 
-  private toggleNotes(): void { this.notes.toggle((id) => !!this.flags[`learned.${id}`], this.screen.w, this.screen.h); }
+  private toggleNotes(): void { this.notes.toggle((id) => !!this.flags[`learned.${id}`], this.screen.w, this.screen.h, this.flags); }
 
   /** Whoever is walking with the hero now, as battle sees them: kith carry their species and level. */
   private travellers(): Traveller[] {
@@ -773,6 +788,7 @@ export class ExploreScene implements Scene, StoryHost {
       pack: Object.fromEntries(Object.keys(ITEMS).filter((k) => ITEMS[k].battle).map((k) => [k, Number(this.game.flags[`have.${k}`] ?? 0)])),
       escape: typeof which !== "string", // chance meetings on the road; never a fight the story needs
       songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0, cap: GODLEE ? capWorn(this.flags).id : undefined,
+      onReaction: (name) => { this.game.flags[`combo.${name}`] = true; },
       onDone: (r, s) => {
         for (const [k, n] of Object.entries(s.used)) this.game.flags[`have.${k}`] = Math.max(0, Number(this.game.flags[`have.${k}`] ?? 0) - n);
         this.setHealth(afterBattle(s));
@@ -990,6 +1006,27 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   private tileKey(): string { const [tx, ty] = this.feetTile(); return `${this.map.file.id}:${tx},${ty}`; }
+  /** The goal tile for this stage on this map, if the story names one. */
+  private goalTile(): [number, number] | null {
+    const g = this.story.goals?.[String(this.flags.stage ?? "")]; if (!g) return null;
+    const id = this.map.file.id;
+    for (const [k, v] of Object.entries(g)) { const [m, flag] = k.split("?"); if (m === id && flag && this.flags[flag]) return v; }
+    return g[id] ?? null;
+  }
+  private drawNeedle(): void {
+    const n = this.needle; n.clear();
+    const goal = this.objective.text && !this.runner.busy ? this.goalTile() : null;
+    if (!goal) { this.objective.x = 16; return; }
+    this.objective.x = 46;
+    const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
+    const cx = 26, cy = 12 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
+    n.circle(cx, cy, r + 2).fill({ color: 0x1a1612, alpha: 0.75 }).stroke({ color: 0xc8a050, width: 1.5 });
+    if (near) { n.circle(cx, cy, 4 + Math.sin(performance.now() / 180) * 1.5).fill(0xf2c94c); n.position.set(0, 0); n.rotation = 0; return; }
+    const a = Math.atan2(dy, dx), ux = Math.cos(a), uy = Math.sin(a), px = -uy, py = ux;
+    n.poly([cx + ux * r, cy + uy * r, cx + px * 4, cy + py * 4, cx - ux * r * 0.55, cy - uy * r * 0.55, cx - px * 4, cy - py * 4]).fill(0xf2c94c);
+    n.poly([cx - ux * r * 0.55, cy - uy * r * 0.55, cx + px * 4, cy + py * 4, cx - px * 4, cy - py * 4]).fill(0x8a6a2a);
+    n.circle(cx, cy, 1.8).fill(0x1a1612);
+  }
   private feetTile(): [number, number] { return [Math.floor((this.player.x + BOX.ox + BOX.w / 2) / TILE), Math.floor((this.player.y + BOX.oy + BOX.h / 2) / TILE)]; }
 
   /** After moving: doors and other step triggers, zones, and anyone the player has walked into. */
@@ -1050,6 +1087,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
     if (this.toastTime > 0) { this.toastTime -= dt; if (this.toastTime <= 0) this.toastLabel.text = ""; }
     if (this.bannerTime > 0) { this.bannerTime -= dt; this.banner.alpha = Math.min(1, this.bannerTime / 0.6); if (this.bannerTime <= 0) this.banner.text = ""; }
+    this.drawNeedle();
     this.player.moving = false;
     if (this.fading) {
       const f = this.fading; f.t += dt;
@@ -1063,7 +1101,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
     if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); return; }
-    if (this.notes.open) { if (inp.wasPressed("cancel") || inp.wasPressed("notes")) this.toggleNotes(); return; }
+    if (this.notes.open) { if (!this.notes.update(inp)) this.toggleNotes(); return; }
     if (this.menu.open) { if (!this.menu.update(inp)) this.settle = true; return; }
     if (this.base.open) { if (!this.base.update(inp)) this.settle = true; return; }
     if (this.shop.open) { if (!this.shop.update(inp)) this.settle = true; return; }

@@ -1,0 +1,17 @@
+// God Lee: Loughlan's hat collection. He hates a cold head, so he "borrows" other people's woolly hats.
+// Pure comedy (Mathew 2026-12-10): no story role. Each hat is a find or a story moment; the Notebook's Hats tab lists them.
+
+export interface Hat { id: string; name: string; from: string; got: (f: Record<string, unknown>) => boolean; }
+
+const has = (k: string) => (f: Record<string, unknown>) => !!f[k];
+
+export const HATS: Hat[] = [
+  { id: "mayor", name: "The Mayor's ceremonial bobble hat", from: "Puddlebrook, Lantern Night: in the pram", got: has("glHatsKept") },
+  { id: "crumb", name: "Mrs Crumb's flour-dusted beret", from: "Puddlebrook, Lantern Night: in the pram", got: has("glHatsKept") },
+  { id: "salt", name: "Old Salt's fishing beanie (smells of fish)", from: "Puddlebrook harbour", got: has("hat.salt") },
+  { id: "pottle", name: "Mr Pottle's knitted tea cosy (close enough)", from: "Behind Mr Pottle's ladder", got: has("hat.pottle") },
+  { id: "scarecrow", name: "A scarecrow's knitted hat", from: "The cliff path", got: has("hat.scarecrow") },
+  { id: "quarry", name: "A quarryman's lost balaclava", from: "The old quarry", got: has("hat.quarry") },
+];
+
+export const hatsOwned = (f: Record<string, unknown>): Hat[] => HATS.filter((h) => h.got(f));
