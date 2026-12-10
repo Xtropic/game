@@ -13,8 +13,9 @@ export const LEE = { hair: "#b89660", hairLight: "#dcc08a", skin: "#f4d2b8", ski
 const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "bun" | "bald" | "cap"; beardStyle?: "full" | "moustache"; beard?: string; cap?: string }> = {
   jude: { hair: "#d8601e", hairLight: "#f0843a", coat: "#d02a2a", coatShade: "#a01e1e", accent: "#f0e060", legs: "#2a2e4a" },
   loughlan: { hair: "#c8a070", hairLight: "#e0c090", coat: "#f4f4f0", coatShade: "#d4d4cc", accent: "#8ac4e8", legs: "#f4f4f0", style: "cap", cap: "#8ac4e8" },
-  mum: { hair: "#5a3420", hairLight: "#7a4a30", coat: "#7a5ab0", coatShade: "#5c4290", accent: "#f0d0e0", legs: "#4a3a5a", style: "bun" },
-  dad: { hair: "#3a2818", hairLight: "#5a4028", coat: "#3a6aa0", coatShade: "#2a5080", accent: "#e8c060", legs: "#3a3a42", beardStyle: "full", beard: "#3a2818" },
+  // Orla and Daddy, from Mathew's photos (stylised): Orla long wavy blonde, Daddy short ginger, clean-shaven, bottle-green jacket
+  mum: { hair: "#e8cf8e", hairLight: "#f6e6b8", coat: "#8ab0c8", coatShade: "#6a90a8", accent: "#ffffff", legs: "#3a4a5a", style: "braid" },
+  dad: { hair: "#c8642a", hairLight: "#e08a48", coat: "#1e4a34", coatShade: "#143626", accent: "#f2f2ec", legs: "#22242a" },
   mayor: { hair: "#d8d8d0", hairLight: "#f0f0ea", coat: "#a02a40", coatShade: "#7a1e30", accent: "#f2c640", legs: "#2a2a34", beardStyle: "moustache", beard: "#e0e0d8", style: "bald" },
   baker: { hair: "#c8a070", hairLight: "#e0bc90", coat: "#f0e8d8", coatShade: "#c8beac", accent: "#e88a8a", legs: "#6a5a4a", style: "bun" },
   fisher: { hair: "#e8e8e4", hairLight: "#ffffff", coat: "#e0a030", coatShade: "#b07c20", accent: "#2a4a6a", legs: "#3a4a5a", beardStyle: "full", beard: "#f0f0ec", style: "cap", cap: "#2a4a6a" },

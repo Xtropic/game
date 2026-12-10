@@ -637,5 +637,69 @@
    5
   ],
   "icon": "paw"
+ },
+ "god.mirror": {
+  "name": "Mirror Bounce",
+  "note": "Spark only: a flash of reflected light (Dazzled), and the next blow on Lee bounces back",
+  "kind": "finisher",
+  "area": "one",
+  "dmg": [
+   10,
+   14
+  ],
+  "apply": "dazzled"
+ },
+ "god.lens": {
+  "name": "Lens Beam",
+  "note": "Blaze only: the Light focused through a lens into one huge hit (Hot)",
+  "kind": "finisher",
+  "area": "one",
+  "dmg": [
+   26,
+   34
+  ],
+  "apply": "hot"
+ },
+ "god.spectrum": {
+  "name": "Spectrum",
+  "note": "God Lee only: every colour at once sets off every reaction on every foe, and breaks every shield",
+  "kind": "finisher",
+  "area": "all",
+  "dmg": [
+   8,
+   12
+  ],
+  "shake": 1.4
+ },
+ "ch.sniff": {
+  "name": "Charlee: Sniff",
+  "note": "Once a fight. Charlee finds the weak spot: no shield, and every foe's plan shows",
+  "kind": "partner",
+  "icon": "paw"
+ },
+ "ch.glide": {
+  "name": "Charlee: Ear Glide",
+  "note": "Once a fight. Charlee glides up on his ears and body-slams a foe",
+  "kind": "partner",
+  "icon": "paw"
+ },
+ "ch.fetch": {
+  "name": "Charlee: Fetch",
+  "note": "Once a fight. Charlee snatches a foe's weapon: it loses its move",
+  "kind": "partner",
+  "icon": "paw"
+ },
+ "gl.drain": {
+  "name": "Grey drain",
+  "note": "Goes past Charlee and drains away every trick Lee set up",
+  "kind": "ranged",
+  "dmg": [
+   7,
+   10
+  ],
+  "proj": "zap",
+  "pierce": true,
+  "wipe": true,
+  "icon": "bolt"
  }
 }

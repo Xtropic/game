@@ -1,3 +1,4 @@
+import { DIFFICULTY_NAMES } from "../battle/rules";
 // The menu (Tab or M, or the Menu button): six pages.
 //   Party     everyone in the company: level, experience, health, the seven attributes, weapon; kith too.
 //             Enter picks who travels with Rhea (the party picker); the rest wait at camp
@@ -415,6 +416,11 @@ export class GameMenu {
     return [
       { label: "Sound", value: () => (audio.on ? "On" : "Off"), change: () => audio.setOn(!audio.on) },
       level("music", "Music"), level("effects", "Effects"), level("voices", "Voices"),
+      ...(GODLEE ? [
+        { label: "Difficulty", value: () => DIFFICULTY_NAMES[settings.get("difficulty")] ?? "Normal", change: (d: number) => settings.set("difficulty", (settings.get("difficulty") + d + 3) % 3) },
+        { label: "TV text", value: () => { const v = settings.get("tvText"); return v === null ? "Auto (on with a controller)" : v ? "On" : "Off"; }, change: () => { const v = settings.get("tvText"); settings.set("tvText", v === null ? false : v ? false : true); } },
+        { label: "Reduce effects", value: () => (settings.get("reduceFx") ? "On" : "Off"), change: () => settings.set("reduceFx", !settings.get("reduceFx")) },
+      ] as SettingRow[] : []),
       { label: "Text speed", value: () => TEXT_LABEL[settings.get("textSpeed")] ?? "Normal", change: (d) => settings.set("textSpeed", cycle(TEXT_SPEEDS, settings.get("textSpeed"), d)) },
       { label: "Battle speed", value: () => `x${settings.get("battleSpeed")}`, change: (d) => settings.set("battleSpeed", cycle(BATTLE_SPEEDS, settings.get("battleSpeed"), d)) },
       { label: "Auto timing", value: () => (settings.get("autoTiming") ? "On" : "Off"), change: () => settings.set("autoTiming", !settings.get("autoTiming")) },
@@ -430,6 +436,9 @@ export class GameMenu {
   }
   private static SETTING_NOTES: Record<string, string> = {
     Sound: "Everything at once. N switches it any time.",
+    Difficulty: "Story: gentler foes, for enjoying the tale. Normal: as designed. Hard: tougher, harder-hitting foes, and every one is shielded.",
+    "TV text": "Draws everything bigger, for playing on a TV across the room. Auto turns it on once a controller is used.",
+    "Reduce effects": "Fewer sparkles and glows, if the game runs slowly (for example on a games console's browser).",
     Music: "How loud the music plays.",
     Effects: "Footsteps, blows, doors and the rest.",
     Voices: "Spoken lines. Off shows the words only.",

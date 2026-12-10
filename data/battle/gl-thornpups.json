@@ -5,7 +5,8 @@
  "intro": [
   "Thornpups: prickly, hungry and very rude.",
   "New gadgets! Squirt a thornpup (Wet), then Zap it. Water carries electricity!",
-  "Uppercut one into the air, and Charlee will leap for it."
+  "Uppercut one into the air, and Charlee will leap for it.",
+  "The big one's prickles are a SHIELD: blows barely hurt it until a reaction (like Wet + Zap) breaks it."
  ],
  "won": "The thornpups run for it",
  "lost": "Chased back down the path",
@@ -58,7 +59,7 @@
     168,
     100
    ],
-   "hp": 14,
+   "hp": 16,
    "kith": true,
    "level": 1
   },
@@ -75,7 +76,7 @@
     192,
     120
    ],
-   "hp": 14,
+   "hp": 16,
    "kith": true,
    "level": 1
   },
@@ -92,9 +93,10 @@
     222,
     104
    ],
-   "hp": 18,
+   "hp": 22,
    "kith": true,
-   "level": 1
+   "level": 1,
+   "shield": true
   }
  ]
 }

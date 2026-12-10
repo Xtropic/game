@@ -1,5 +1,6 @@
 import { Application, Container } from "pixi.js";
-import { Input } from "./input";
+import { Input, padState } from "./input";
+import { settings } from "./settings";
 import { Gamepads } from "./gamepad";
 import type { TouchControls } from "./touch";
 import { SceneStack } from "./scene";
@@ -15,6 +16,8 @@ import { GODLEE, PARTNER } from "../edition/edition";
 import { EVEN, buildOf, type Build } from "../art/build";
 
 export const STEP = 1 / 60; // fixed logic step in seconds
+
+export const TV_SCALE = 1.35;
 
 export class Game {
   readonly app = new Application();
@@ -71,8 +74,11 @@ export class Game {
   }
   private acc = 0;
 
-  get width(): number { return this.app.screen.width; }
-  get height(): number { return this.app.screen.height; }
+  /** TV text (God Lee): everything drawn 1.35x bigger, as if the screen were smaller. On by default once a controller is used. */
+  uiScale = 1;
+  private wantScale(): number { if (!GODLEE) return 1; const tv = settings.get("tvText"); return (tv ?? padState.used) ? TV_SCALE : 1; }
+  get width(): number { return this.app.screen.width / this.uiScale; }
+  get height(): number { return this.app.screen.height / this.uiScale; }
 
   async init(host: HTMLElement): Promise<void> {
     await this.app.init({ resizeTo: host, background: "#0c0f12", backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: Math.min(device.touch ? 2 : 3, window.devicePixelRatio || 1), roundPixels: true });
@@ -80,13 +86,14 @@ export class Game {
     Object.assign(this.app.canvas.style, { position: "absolute", inset: "0" }); // over the 3D world's canvas
     this.app.stage.addChild(this.stage);
     this.input.attach(window);
-    this.app.renderer.on("resize", (w: number, h: number) => this.scenes.resize(w, h));
+    this.app.renderer.on("resize", (w: number, h: number) => this.scenes.resize(w / this.uiScale, h / this.uiScale));
     this.app.ticker.add((t) => this.frame(t.deltaMS / 1000));
   }
 
   /** Advance by real elapsed seconds: fixed-step updates, then one render pass. */
   frame(elapsed: number): void {
     this.pads.poll(Math.min(elapsed, 0.1));
+    { const k = this.wantScale(); if (k !== this.uiScale) { this.uiScale = k; this.stage.scale.set(k); this.scenes.resize(this.width, this.height); } }
     this.touch?.poll();
     this.acc += Math.min(elapsed, 0.25);
     while (this.acc >= STEP) {

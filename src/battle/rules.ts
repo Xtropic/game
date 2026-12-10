@@ -34,7 +34,7 @@ import { SPECIES } from "../kith/kith";
 export type Side = "ally" | "foe";
 export type Row = "front" | "back";
 export type Grade = "perfect" | "good" | "early" | "late" | "none";
-export type SkillKind = "melee" | "ranged" | "pounce" | "heal" | "stun" | "guard" | "song" | "call" | "finisher" | "art" | "craft";
+export type SkillKind = "melee" | "ranged" | "pounce" | "heal" | "stun" | "guard" | "song" | "call" | "finisher" | "art" | "craft" | "partner";
 
 export interface SkillDef { name: string; note: string; kind: SkillKind; dmg?: [number, number]; amt?: number; ally?: boolean; proj?: string; icon?: string;
   /** Finishers, arts and crafted arts: who they reach (the chosen foe, the front line, or every foe), whether the
@@ -43,7 +43,9 @@ export interface SkillDef { name: string; note: string; kind: SkillKind; dmg?: [
   /** God Lee only (Battles 2.0): the science state this move leaves on a foe, how many timed beats its combo
    *  string has (each beat after the first lands only if the one before was good), the damage of the later beats,
    *  and whether it knocks a foe back. */
-  apply?: SciState; hits?: number; beat?: [number, number]; knock?: boolean; }
+  apply?: SciState; hits?: number; beat?: [number, number]; knock?: boolean;
+  /** God Lee: a foe's blow that goes past the partner's cover, and one that drains every science state off its own side. */
+  pierce?: boolean; wipe?: boolean; }
 /** Science states (God Lee only). Two that meet set off a reaction (REACTIONS). */
 export type SciState = "wet" | "charged" | "hot" | "cold" | "fizzy" | "sticky" | "dazzled" | "airborne" | "wobbly";
 export type SkillBook = Record<string, SkillDef>;
@@ -52,7 +54,9 @@ export type SkillBook = Record<string, SkillDef>;
  *  as an average person. `hp` may be left out for cast members: it then comes from grit and level. */
 export interface UnitDef { id: string; name: string; look: string; side: Side; row: Row; hp?: number; skills: string[]; kith?: boolean; bonded?: string; at: [number, number]; cast?: string; level?: number;
   /** A wild kith's kind and temperament: the song reaches each temperament differently, and a calmed one may be won over. */
-  species?: string; temperament?: Temperament; }
+  species?: string; temperament?: Temperament;
+  /** God Lee: a shield that soaks up most of each blow until a reaction (or Charlee's sniff) breaks it. */
+  shield?: boolean; }
 export interface BattleDef { id: string; name: string; backdrop: string; intro: string[]; units: UnitDef[]; /** Banner when the fight is won, and when the party is driven back. */ won?: string; lost?: string;
   /** The hero and whoever travels with them fight it; only the foes in `units` are used. */ party?: boolean;
   /** God Lee: a story fight the hero can't win until the Light bursts out of him. The foes can't be brought below
@@ -82,6 +86,8 @@ export interface Unit extends UnitDef {
   /** God Lee only: science states left on this fighter (rounds left), and rounds it stays cracked (takes x1.5). */
   states?: Partial<Record<SciState, number>>;
   brittle?: number;
+  /** God Lee: Spark's Mirror Bounce is up, and the next blow on him bounces back. */
+  mirror?: boolean;
 }
 
 export type Phase = "ally" | "foe" | "won" | "lost";
@@ -113,6 +119,8 @@ export interface BattleState {
   escaped?: "fled" | "released";
   /** God Lee only: the Old Light in the hero (see SPARK below). Absent in The Lull. */
   spark?: Spark;
+  /** God Lee: how hard foes hit (difficulty), whether Charlee's once-a-fight move is spent, and whether he sniffed out their plans. */
+  foeDmg?: number; partnerUsed?: boolean; sniffed?: boolean;
 }
 
 /**
@@ -126,6 +134,19 @@ export interface BattleState {
  */
 export interface Spark { stage: number; meter: number; burst: number; dizzy: boolean; hero: string; }
 export const SPARK_TURNS = [0, 2, 3, 4, 0];
+
+/** God Lee's difficulty: Story softens foes, Hard toughens them and shields every one that isn't a boss. */
+export type Difficulty = 0 | 1 | 2;
+export const DIFFICULTY_NAMES = ["Story", "Normal", "Hard"];
+export function setDifficulty(s: BattleState, d: Difficulty): void {
+  if (d === 1) return;
+  const hp = d === 0 ? 0.65 : 1.3;
+  s.foeDmg = d === 0 ? 0.7 : 1.25;
+  for (const f of sideOf(s, "foe")) {
+    f.maxHp = Math.max(1, Math.round(f.maxHp * hp)); f.hp = f.maxHp;
+    if (d === 0) f.shield = false; else if (!s.def.mustBurst) f.shield = true;
+  }
+}
 const god = (k: string) => k.startsWith("god.");
 export const transformed = (s: BattleState, id: string): boolean => !!s.spark && s.spark.hero === id && (s.spark.burst > 0 || s.spark.stage >= 4);
 /**
@@ -268,7 +289,7 @@ const quickestFirst = (us: Unit[]): Unit[] => us.map((u, i) => ({ u, i })).sort(
 /** Units that take their own turns, quickest first: bonded kith act off their partner's turns instead. */
 export const fighters = (s: BattleState, side: Side): Unit[] => quickestFirst(sideOf(s, side).filter((u) => alive(u) && !u.bonded));
 /** How much of a foe's next move the party can see (party.read). */
-export const intentRead = (s: BattleState, f: Unit): 0 | 1 | 2 => s.spark && FORMS[formOf(s, s.spark.hero)].sight ? 2 : party.read(Math.max(0, ...fighters(s, "ally").map((u) => statsOf(u).wits)), statsOf(f));
+export const intentRead = (s: BattleState, f: Unit): 0 | 1 | 2 => s.sniffed || s.spark && FORMS[formOf(s, s.spark.hero)].sight ? 2 : party.read(Math.max(0, ...fighters(s, "ally").map((u) => statsOf(u).wits)), statsOf(f));
 /** How far ahead a foe must be on initiative to strike before the whole party. */
 export const FIRST_STRIKE_MARGIN = 3;
 
@@ -305,8 +326,8 @@ export function skillsFor(s: BattleState, u: Unit, book?: SkillBook): string[] {
   const sp = s.spark;
   if (sp && sp.hero === u.id && sp.stage >= 1) {
     if (sp.stage === 1 && (sp.burst > 0 || sp.meter >= 100)) return ["god.blast"]; // the Light takes over: he can only aim it
-    if (sp.burst > 0) return sp.stage >= 3 ? ["god.strike", "god.wave", "god.guard"] : ["god.strike", "god.wave"];
-    if (sp.stage >= 4) { ks.unshift("god.strike"); if (sp.meter >= 100) ks.unshift("god.wave"); }
+    if (sp.burst > 0) return sp.stage >= 3 ? ["god.strike", "god.lens", "god.wave", "god.guard"] : ["god.strike", "god.mirror", "god.wave"];
+    if (sp.stage >= 4) { ks.unshift("god.strike"); if (sp.meter >= 100) ks.unshift("god.spectrum", "god.wave"); }
     else if (sp.meter >= 100) ks.unshift("god.rise");
   }
   const kin = kithOf(s, u);
@@ -314,6 +335,7 @@ export function skillsFor(s: BattleState, u: Unit, book?: SkillBook): string[] {
   if (s.bond >= 100 && kin) ks.unshift("call");
   if (book && (s.focus[u.id] ?? 0) >= FOCUS_FULL) ks.unshift(finisherOf(book, u));
   if (book) for (const [k, n] of Object.entries(s.pack)) if (n > 0) ks.push(k);
+  if (sp && kin && alive(kin) && !s.partnerUsed) ks.push(...PARTNER_MOVES);
   return ks;
 }
 
@@ -415,14 +437,20 @@ function bigDamage(sk: SkillDef, u: Unit, t: Unit, g: Grade, rng: Rng, weapon: n
 function deed(s: BattleState, id: string, kind: string): void { const d = (s.deeds[id] ??= {}); d[kind] = (d[kind] ?? 0) + 1; }
 
 /** Deals damage, applying a kith's cover or a guard. Returns the unit actually hit. */
-function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[], ev: BattleEvent[], rng: Rng): Unit {
+function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[], ev: BattleEvent[], rng: Rng, pierce = false): Unit {
   let t = target, redirected: "cover" | "guard" | undefined;
+  if (s.spark && t.mirror && by.side !== t.side && alive(by)) { // Spark's Mirror Bounce: the blow goes straight back
+    t.mirror = false; ev.push({ t: "reaction", target: by.id, name: "Mirror Bounce", note: "Lee's light works like a mirror. The blow bounces back." });
+    s.log.push(`Mirror Bounce! ${by.name}'s blow bounces off Lee's light.`);
+    return hit(s, t, by, amt, ["Mirror Bounce"], ev, rng);
+  }
   const k = t.side === "ally" && !t.bonded ? kithOf(s, t) : undefined;
-  if (k && !k.covered && by.side === "foe") { k.covered = true; t = k; redirected = "cover"; s.log.push(`${k.name} shoulders in front of ${target.name} and takes the blow.`); }
+  if (k && !k.covered && by.side === "foe" && !pierce) { k.covered = true; t = k; redirected = "cover"; s.log.push(`${k.name} shoulders in front of ${target.name} and takes the blow.`); }
   else if (t.guardedBy) { const gd = unit(s, t.guardedBy); if (alive(gd)) { t = gd; redirected = "guard"; s.log.push(`${gd.name} takes the blow for ${target.name}.`); } }
   if (!t.stunned && rng() < party.dodge(statsOf(t), statsOf(by))) { ev.push({ t: "dodge", by: by.id, target: t.id }); s.log.push(`${t.name} slips ${by.name}'s blow.`); return t; }
   const sp = s.spark;
   if (sp) { const fb = formOf(s, by.id), ft = formOf(s, t.id); if (fb) amt = Math.round(amt * FORMS[fb].pow); if (ft) amt = Math.max(1, Math.round(amt * (1 - FORMS[ft].guard))); }
+  if (sp && t.shield && by.side !== t.side) { amt = Math.max(1, Math.round(amt * SHIELD_SOAK)); tags = [...tags, "Shielded"]; }
   t.hp = Math.max(0, t.hp - amt);
   if (sp && s.def.mustBurst && t.side === "foe" && sp.burst === 0 && sp.stage < 4 && t.hp < t.maxHp / 3) {
     t.hp = Math.ceil(t.maxHp / 3);
@@ -454,6 +482,8 @@ export function act(s: BattleState, book: SkillBook, actorId: string, k: string,
   }
   if (sp && sp.hero === u.id && god(k) && k === "god.wave" && sp.stage >= 4) sp.meter = 0;
   perform(s, book, u, k, t, grades, rng, ev);
+  if (sp && k === "god.mirror" && alive(u)) { u.mirror = true; s.log.push("Lee's light turns to a mirror. The next blow on him will bounce."); }
+  if (sp && k === "god.spectrum") spectrum(s, u, ev, rng);
   if (sp && sp.hero === u.id && god(k) && sp.burst > 0) { sp.burst--; if (sp.burst === 0) { sp.dizzy = sp.stage <= 2; s.log.push(sp.dizzy ? "The light goes out of Lee all at once. He sways." : "The light settles back inside Lee."); } }
   if (sp && sp.hero === u.id && !god(k)) { const g = grades[0] ?? "none"; addSpark(s, sp.stage >= 2 ? (g === "perfect" ? 14 : g === "good" ? 7 : 0) + (sp.stage >= 3 && book[k]?.kind !== "melee" ? 12 : 0) : 0, ev); }
   if (!checkEnd(s, ev)) {
@@ -506,7 +536,8 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
         }
       } else {
         const brace = braceMult(g) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
-        const struck = hit(s, u, t, Math.max(1, Math.round(roll(rng, sk.dmg ?? [1, 1]) * brace * u.weapon * party.power(statsOf(u), statsOf(t), sk.kind === "ranged" ? "ranged" : "melee"))), [], ev, rng);
+        const struck = hit(s, u, t, Math.max(1, Math.round(roll(rng, sk.dmg ?? [1, 1]) * brace * u.weapon * (s.foeDmg ?? 1) * party.power(statsOf(u), statsOf(t), sk.kind === "ranged" ? "ranged" : "melee"))), [], ev, rng, !!(s.spark && sk.pierce));
+        if (s.spark && sk.wipe) { let any = false; for (const x of sideOf(s, u.side)) { if (x.states && Object.keys(x.states).length) any = true; delete x.states; x.brittle = 0; } if (any) { ev.push({ t: "reaction", target: u.id, name: "Grey Drain", note: "The grey soaks up the colour of everything Lee set up." }); s.log.push("The grey drains every trick Lee set up."); } }
         if (s.spark && g === "perfect" && alive(struck) && !struck.bonded && alive(u) && sk.kind !== "ranged") { // God Lee: a perfect block turns straight into a counter
           ev.push({ t: "counter", by: struck.id, target: u.id });
           hit(s, struck, u, roll(rng, [3, 6]), ["Counter!"], ev, rng);
@@ -544,6 +575,22 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
       if (s.spark) { // God Lee: Charlee shakes himself dry over everyone (Puddle Shake)
         ev.push({ t: "reaction", target: line[0]?.id ?? kin.id, name: "Puddle Shake", note: "Charlee shakes himself dry all over them. Everyone is wet." });
         for (const t2 of line) if (alive(t2)) addState(t2, "wet", ev);
+      }
+      break;
+    }
+    case "partner": { // God Lee: Charlee's own move, once a fight
+      const kin = kithOf(s, u); if (!kin || !alive(kin)) break;
+      s.partnerUsed = true; deed(s, kin.id, "call");
+      if (k === "ch.sniff") {
+        t.shield = false; s.sniffed = true;
+        ev.push({ t: "reaction", target: t.id, name: "Sniff!", note: `${kin.name} sniffs out the weak spot. Its shield is no use now, and every foe's plan shows.` });
+        s.log.push(`${kin.name} sniffs out ${t.name}'s weak spot.`);
+      } else if (k === "ch.glide") {
+        ev.push({ t: "reaction", target: t.id, name: "Ear Glide Drop", note: `${kin.name} spreads his ears, glides up and body-slams it.` });
+        const f = damage(book, kin, "follow", t, g, rng); hit(s, kin, t, f.amt * 3 + 4, ["Ear Glide Drop", ...f.tags], ev, rng);
+      } else {
+        ev.push({ t: "reaction", target: t.id, name: "Fetch!", note: `${kin.name} snatches its weapon and runs off with it. It loses its move.` });
+        hit(s, kin, t, roll(rng, [2, 3]), ["Fetch"], ev, rng); if (alive(t)) { t.stunned = true; t.intent = null; ev.push({ t: "stun", by: kin.id, target: t.id }); }
       }
       break;
     }
@@ -691,6 +738,16 @@ export function autoChoice(s: BattleState, book: SkillBook, u: Unit): { skill: s
     return { skill: k, target: ts.slice().sort((a, b) => prefer(a) - prefer(b))[0].id };
   };
   const foeFirst = (t: Unit) => (t.side === u.side ? 1e6 : 0) + t.hp;
+  if (s.spark) { // God Lee: play it smart. Set off a reaction if one is waiting, and work on the shields
+    const foes = sideOf(s, "foe").filter((f) => alive(f) && !f.bonded);
+    for (const k of ks) for (const t of targetsFor(s, book, u, k)) if (t.side !== u.side && previewReaction(s, book, k, t)) return { skill: k, target: t.id };
+    const shielded = foes.find((f) => f.shield);
+    if (shielded) {
+      if (ks.includes("ch.sniff")) return { skill: "ch.sniff", target: shielded.id };
+      const adds = new Set(ks.flatMap((k) => [book[k].apply, book[k].knock ? "knock" : undefined]));
+      for (const k of ks) { const st = book[k].apply; if (st && !shielded.states?.[st] && REACTIONS.some((r) => r.on === st && adds.has(r.add)) && targetsFor(s, book, u, k).includes(shielded)) return { skill: k, target: shielded.id }; }
+    }
+  }
   const hurt = fighters(s, "ally").some((a) => a.hp < a.maxHp * 0.35);
   const heal = ks.find((k) => book[k].kind === "heal");
   if (hurt && heal) { const c = pick(heal, (t) => (t.side === u.side ? t.hp / t.maxHp : 9)); if (c) return c; }
@@ -741,8 +798,9 @@ function science(s: BattleState, book: SkillBook, by: Unit, t: Unit, k: string, 
 
 function react(s: BattleState, by: Unit, t: Unit, r: Reaction, ev: BattleEvent[], rng: Rng): void {
   delete t.states![r.on];
-  ev.push({ t: "reaction", target: t.id, name: r.name, note: r.note });
-  s.log.push(`${r.name}! ${r.note}`);
+  const broke = !!t.shield; t.shield = false;
+  ev.push({ t: "reaction", target: t.id, name: r.name, note: broke ? `Shield broken! ${r.note}` : r.note });
+  s.log.push(`${r.name}! ${broke ? `${t.name}'s shield shatters. ` : ""}${r.note}`);
   const foes = sideOf(s, t.side).filter((x) => alive(x) && !x.bonded);
   switch (r.name) {
     case "Shock Chain": for (const x of [t, ...foes.filter((x) => x !== t && x.states?.wet)]) { if (x.states) delete x.states.wet; if (alive(x)) hit(s, by, x, roll(rng, [6, 9]), ["Shock Chain"], ev, rng); } break;
@@ -752,5 +810,33 @@ function react(s: BattleState, by: Unit, t: Unit, r: Reaction, ev: BattleEvent[]
     case "Domino": { const next = foes.find((x) => x !== t); hit(s, by, t, roll(rng, [3, 5]), ["Domino"], ev, rng); if (next && alive(next)) hit(s, by, next, roll(rng, [6, 9]), ["Domino"], ev, rng); break; }
     case "Rainbow Glare": for (const x of foes.filter((x) => x.row === t.row)) { x.stunned = true; ev.push({ t: "stun", by: by.id, target: x.id }); } break;
     case "Overcharge": hit(s, by, t, roll(rng, [10, 14]), ["Overcharge"], ev, rng); break;
+  }
+}
+
+/** How much of a blow a shield lets through. */
+export const SHIELD_SOAK = 0.35;
+/** Charlee's once-a-fight moves (God Lee): sniff out a weak spot, glide in, or fetch a foe's weapon. */
+export const PARTNER_MOVES = ["ch.sniff", "ch.glide", "ch.fetch"];
+
+/** What a move would set off on this foe, if anything: the reaction preview over a target (God Lee). */
+export function previewReaction(s: BattleState, book: SkillBook, k: string, t: Unit): Reaction | null {
+  if (!s.spark || !t.states) return null;
+  const sk = book[k]; if (!sk) return null;
+  const adds: (SciState | "light" | "knock")[] = [];
+  if (sk.apply) adds.push(sk.apply);
+  if (sk.knock) adds.push("knock");
+  if (god(k)) adds.push("light");
+  for (const add of adds) { const r = REACTIONS.find((x) => x.add === add && t.states?.[x.on]); if (r) return r; }
+  return null;
+}
+
+/** God Lee's Spectrum: every colour at once sets off every reaction waiting on every foe, and breaks every shield. */
+function spectrum(s: BattleState, by: Unit, ev: BattleEvent[], rng: Rng): void {
+  for (const f of sideOf(s, "foe")) {
+    if (!alive(f)) continue;
+    for (const st of Object.keys(f.states ?? {}) as SciState[]) {
+      const r = REACTIONS.find((x) => x.on === st); if (r && alive(f) && f.states?.[st]) react(s, by, f, r, ev, rng);
+    }
+    f.shield = false;
   }
 }

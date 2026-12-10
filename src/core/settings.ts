@@ -29,9 +29,15 @@ export interface Settings {
   cutscenes: boolean;
   /** A flash of the fighter and the move's name when a finisher, kith art or Call lands. */
   moveCutIns: boolean;
+  /** God Lee: 0 Story, 1 Normal, 2 Hard (see setDifficulty in battle/rules.ts). */
+  difficulty: number;
+  /** Bigger text for playing on a TV across the room. Undefined until chosen: on by default with a controller. */
+  tvText: boolean | null;
+  /** Fewer particles and glows, for slower machines (the Xbox's browser). */
+  reduceFx: boolean;
 }
 
-export const DEFAULTS: Settings = { music: 0.8, effects: 0.8, voices: 1, textSpeed: 1, battleSpeed: 1, autoTiming: false, autoBattle: false, alwaysRun: false, world3d: true, tilt: true, tutorials: true, cutscenes: true, moveCutIns: true };
+export const DEFAULTS: Settings = { music: 0.8, effects: 0.8, voices: 1, textSpeed: 1, battleSpeed: 1, autoTiming: false, autoBattle: false, alwaysRun: false, world3d: true, tilt: true, tutorials: true, cutscenes: true, moveCutIns: true, difficulty: 1, tvText: null, reduceFx: false };
 export const TEXT_SPEEDS = [0.6, 1, 1.6, 3];
 export const BATTLE_SPEEDS = [1, 1.5, 2];
 
@@ -59,6 +65,9 @@ export function parseSettings(raw: string | null, oldAuto: string | null = null)
     tutorials: typeof o.tutorials === "boolean" ? o.tutorials : DEFAULTS.tutorials,
     cutscenes: typeof o.cutscenes === "boolean" ? o.cutscenes : DEFAULTS.cutscenes,
     moveCutIns: typeof o.moveCutIns === "boolean" ? o.moveCutIns : DEFAULTS.moveCutIns,
+    difficulty: o.difficulty === 0 || o.difficulty === 1 || o.difficulty === 2 ? o.difficulty : DEFAULTS.difficulty,
+    tvText: typeof o.tvText === "boolean" ? o.tvText : DEFAULTS.tvText,
+    reduceFx: typeof o.reduceFx === "boolean" ? o.reduceFx : DEFAULTS.reduceFx,
   };
 }
 

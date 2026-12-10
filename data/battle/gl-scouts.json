@@ -6,7 +6,9 @@
   "Gloom scouts: grey armour, humming batons.",
   "New gadgets! Pop-bang (Fizzy) plus Lantern flick (Hot) makes gas burst: Pop!",
   "Sweep a scout's legs (Wobbly), then Shove it into the next one.",
-  "Block perfectly when they swing, and Lee hits straight back."
+  "Block perfectly when they swing, and Lee hits straight back.",
+  "Grey shields soak up blows. Set off a reaction on a shielded scout to shatter it, or let Charlee sniff out the weak spot (once a fight).",
+  "Left and right switch between Attack, Gadgets, Charlee and Light."
  ],
  "won": "The scouts are beaten",
  "lost": "Knocked down in the square",
@@ -64,8 +66,9 @@
     96
    ],
    "cast": "warden",
-   "hp": 16,
-   "level": 1
+   "hp": 18,
+   "level": 1,
+   "shield": true
   },
   {
    "id": "sc2",
@@ -81,7 +84,7 @@
     118
    ],
    "cast": "warden",
-   "hp": 16,
+   "hp": 18,
    "level": 1
   },
   {

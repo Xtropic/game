@@ -15,7 +15,7 @@ import { Container, Graphics, Sprite, Text, Texture, type FederatedPointerEvent 
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import {
-  ART_COST, FOCUS_FULL, FORMS, formOf, transformed, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
+  ART_COST, FOCUS_FULL, FORMS, formOf, setDifficulty, previewReaction, PARTNER_MOVES, type Difficulty, transformed, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
   type BattleDef, type BattleEvent, type BattleState, type Grade, type Rng, type SkillBook, type Unit,
   autoChoice, canRelease, fleeChance, release, tryFlee } from "./rules";
 import { paintedHeight, paintedLook } from "./painted";
@@ -115,7 +115,10 @@ export class BattleScene implements Scene {
   }
 
   /** God Lee: the Old Light in Lee, if he has it yet. */
-  private light(): void { const st = this.opts.spark ?? 0; if (st > 0 && this.s.units.some((u) => u.id === "rhea")) this.s.spark = { stage: st, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; }
+  private light(): void {
+    const st = this.opts.spark ?? 0; if (st > 0 && this.s.units.some((u) => u.id === "rhea")) this.s.spark = { stage: st, meter: 0, burst: 0, dizzy: false, hero: "rhea" };
+    if (this.s.spark) setDifficulty(this.s, settings.get("difficulty") as Difficulty);
+  }
 
   enter(game: Game): void {
     this.game = game;
@@ -221,6 +224,7 @@ export class BattleScene implements Scene {
       if (this.s.phase === "ally") {
         const u = acting(this.s)!;
         this.say(`${u.name}'s turn`, true);
+        if (this.s.spark) { const gs = this.groups(u), li = gs.findIndex((g) => g.name === "Light"); if (li >= 0 && gs[li].ks.some((k) => k === "god.blast" || k === "god.rise" || k === "god.wave" || k === "god.spectrum") && this.s.spark.hero === u.id) { if (this.group !== li) this.cursor = 0; this.group = li; } }
         this.mode = "menu"; this.cursor = Math.min(this.cursor, this.cmds(u).length - 1); this.choice = null;
         let waited = 0;
         while (!this.choice) { if (this.autoBattle && (waited += this.dt) > 0.35) this.choice = autoChoice(this.s, this.book, u); yield 0; }
@@ -265,9 +269,24 @@ export class BattleScene implements Scene {
 
   /** What the acting ally can choose: their skills, then Run and Let them go in fights the story doesn't need. */
   private cmds(u: Unit): string[] {
-    const ks = skillsFor(this.s, u, this.book);
+    let ks = skillsFor(this.s, u, this.book);
+    if (this.s.spark) { // God Lee: moves come in groups (Attack, Gadgets, Charlee, Light); left and right switch group
+      const gs = this.groups(u); if (!gs.length) return ks;
+      if (this.group >= gs.length) this.group = 0;
+      ks = gs[this.group].ks;
+    }
     if (!this.opts.escape) return ks;
     return [...ks, "run", ...(canRelease(this.s) ? ["release"] : [])];
+  }
+  /** God Lee's move groups that have something in them right now. */
+  private group = 0;
+  private groups(u: Unit): { name: string; ks: string[] }[] {
+    const all = skillsFor(this.s, u, this.book), kindOf = (k: string) => this.book[k]?.kind;
+    const light = all.filter((k) => k.startsWith("god.") || kindOf(k) === "finisher");
+    const charlee = all.filter((k) => !light.includes(k) && (PARTNER_MOVES.includes(k) || kindOf(k) === "call" || kindOf(k) === "art" || kindOf(k) === "song"));
+    const gadgets = all.filter((k) => !light.includes(k) && !charlee.includes(k) && (kindOf(k) === "ranged" || kindOf(k) === "craft" || kindOf(k) === "stun"));
+    const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k));
+    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: "Charlee", ks: charlee }, { name: "Light", ks: light }].filter((g) => g.ks.length);
   }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };
@@ -378,6 +397,14 @@ export class BattleScene implements Scene {
       yield* run([g]);
       this.charging = null;
       yield 0.3; this.look(CW / 2, CH / 2, 1); yield* this.goHome(kin.id);
+    } else if (sk.kind === "partner") {
+      const kin = kithOf(this.s, u)!;
+      v.pose = "cheer"; const [ux] = this.pos(u); this.addFx({ kind: "grade", x: ux, y: this.top(u) - 6, text: "Charlee!", col: "#ffd890", dur: 0.9, size: 8 });
+      yield 0.3; v.pose = "idle";
+      const [fx0, fy0] = this.pos(t); yield* this.moveTo(kin.id, fx0 - 26, fy0 + 4, 0.34);
+      if (k === "ch.glide") { const [hx, hy] = this.pos(t); yield* this.punch(hx, hy - 14, "#ffe39a"); }
+      this.charging = kin.id; yield* run(["good"]); this.charging = null;
+      yield 0.3; yield* this.goHome(kin.id);
     } else if (sk.kind === "call") {
       const kin = kithOf(this.s, u)!, first = targetsFor(this.s, this.book, u, "call")[0];
       { const [tx0, ty0] = this.pos(first); this.look(tx0 - 14, ty0 - 16, 1.25); yield* this.cutIn(u, k); }
@@ -624,6 +651,7 @@ export class BattleScene implements Scene {
     } else if (this.mode === "menu" || this.mode === "target") {
       const u = acting(this.s)!, ks = this.cmds(u);
       if (this.mode === "menu") {
+        if (this.s.spark && (inp.wasPressed("left") || inp.wasPressed("right"))) { const n = this.groups(u).length; if (n > 1) { this.group = (this.group + (inp.wasPressed("left") ? n - 1 : 1)) % n; this.cursor = 0; sfx.bump(); } }
         if (inp.wasPressed("up")) this.cursor = (this.cursor + ks.length - 1) % ks.length;
         if (inp.wasPressed("down")) this.cursor = (this.cursor + 1) % ks.length;
         if (inp.wasPressed("confirm") && this.isCmd(ks[this.cursor])) this.choice = { skill: ks[this.cursor], target: "" };
@@ -686,7 +714,7 @@ export class BattleScene implements Scene {
       if (form || building) formAura(g, x, y, lift, T, building ? 1 : form, building ? 0.35 + 0.25 * Math.sin(T * 20) : 1, k, false, CAP(this.opts.cap));
       if (lift) { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x * k, y * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); }
       withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form === 4 ? "glgod" : form === 3 ? "glblaze" : form === 2 ? "glspark" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
-      if (form) formAura(g, x, y, lift, T, form, 1, k, true, CAP(this.opts.cap));
+      if (form && !settings.get("reduceFx")) formAura(g, x, y, lift, T, form, 1, k, true, CAP(this.opts.cap));
       if (u.states) for (const k2 of Object.keys(u.states)) stateFX(g, k2, x, y - lift, T);
       g.restore();
     }
@@ -696,6 +724,7 @@ export class BattleScene implements Scene {
       const [x, y] = this.pos(u), v = this.vis.get(u.id)!; if (v.flee) continue;
       barFX(g, x - 7, y + 3, 14, u.hp / u.maxHp, "#d06a5a", 1.4);
       if (u.kith && u.calm > 0) barFX(g, x - 7, y + 5.6, 14, u.calm / 100, "#ffe6a8", 0.9);
+      if (u.shield && alive(u) && this.mode !== "target") textFX(g, "SHIELD", x, y + 14, "#9ad0ff", 4);
       { const sts = Object.keys(u.states ?? {}); if (u.brittle) sts.push("cracked"); sts.forEach((st, i) => { const l = STATE_LOOK[st] ?? { label: "CRACKED", col: "#e8d8c8" }; textFX(g, l.label, x - (sts.length - 1) * 7 + i * 14, y + 9 + (u.kith && u.calm > 0 ? 2 : 0), l.col, 4); }); }
       if (s.phase === "ally" && u.intent) {
         // how much the party can read depends on their sharpest wits against this foe's
@@ -711,8 +740,13 @@ export class BattleScene implements Scene {
     if (u && (this.mode === "menu" || this.mode === "target")) {
       const [ax] = this.pos(u); markerFX(g, ax, this.top(u) - 8 + Math.sin(T * 5) * 0.8);
       if (this.mode === "target") {
-        const ts = targetsFor(s, this.book, u, skillsFor(s, u, this.book)[this.cursor]);
-        ts.forEach((t, i) => { const [tx, ty] = this.pos(t); if (i === this.tcursor) { ringFX(g, tx, ty, 8 + Math.sin(T * 6) * 0.6, "#ffe39a"); markerFX(g, tx, this.top(t) - 8 + Math.sin(T * 5) * 0.8, "#fff2c8"); } else ringFX(g, tx, ty, 7, "rgba(255,227,154,.35)", true); });
+        const k = this.cmds(u)[this.cursor], ts = k && !this.isCmd(k) ? targetsFor(s, this.book, u, k) : [];
+        ts.forEach((t, i) => {
+          const [tx, ty] = this.pos(t), r = previewReaction(s, this.book, k, t);
+          if (i === this.tcursor) { ringFX(g, tx, ty, 8 + Math.sin(T * 6) * 0.6, "#ffe39a"); markerFX(g, tx, this.top(t) - 8 + Math.sin(T * 5) * 0.8, "#fff2c8"); } else ringFX(g, tx, ty, 7, "rgba(255,227,154,.35)", true);
+          if (r) textFX(g, `${r.name.toUpperCase()}!`, tx, this.top(t) - 14 + Math.sin(T * 5) * 0.6, REACT_COL[r.name] ?? "#ffe39a", i === this.tcursor ? 6 : 4.5); // the reaction preview: what this move would set off
+          if (t.shield) textFX(g, "SHIELD", tx, ty + 14, "#9ad0ff", 4);
+        });
       }
     }
     // effects
@@ -757,7 +791,8 @@ export class BattleScene implements Scene {
     const s = this.s, u = acting(s), { x, y } = this.hudRect;
     // commands
     const ks = u && (this.mode === "menu" || this.mode === "target") ? this.cmds(u) : [];
-    this.cmdTitle.text = this.mode === "over" ? (s.escaped === "fled" ? "Got away" : s.escaped === "released" ? "Let go" : s.phase === "won" ? "Victory" : "Defeat") : u && ks.length ? `${this.mode === "target" ? (this.narrow ? "Choose a target" : `${u.name}: choose a target`) : u.name}` : this.qte ? (this.qte.mode === "brace" ? "Brace!" : "Time it!") : s.phase === "foe" ? "Their move" : "";
+    const gs = u && s.spark && (this.mode === "menu" || this.mode === "target") ? this.groups(u) : [];
+    this.cmdTitle.text = gs.length > 1 && this.mode === "menu" ? `${u!.name}:  ${gs.map((g2, i) => (i === this.group ? `[ ${g2.name} ]` : g2.name)).join("   ")}   ${this.narrow || this.touchHud ? "" : "◀ ▶"}` : this.mode === "over" ? (s.escaped === "fled" ? "Got away" : s.escaped === "released" ? "Let go" : s.phase === "won" ? "Victory" : "Defeat") : u && ks.length ? `${this.mode === "target" ? (this.narrow ? "Choose a target" : `${u.name}: choose a target`) : u.name}` : this.qte ? (this.qte.mode === "brace" ? "Brace!" : "Time it!") : s.phase === "foe" ? "Their move" : "";
     while (this.cmdItems.length < ks.length) {
       const i = this.cmdItems.length, t = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 17, fill: "#e8dcc2" } });
       t.eventMode = "static"; t.cursor = "pointer";
@@ -768,7 +803,8 @@ export class BattleScene implements Scene {
       t.visible = i < ks.length; if (!t.visible) return;
       const sk = this.entry(ks[i]), on = i === this.cursor;
       const big = ks[i] === "call" || sk.kind === "finisher" || sk.kind === "art";
-      t.text = `${on ? "▸ " : "   "}${sk.name}${sk.kind === "craft" ? ` ×${s.pack[ks[i]] ?? 0}` : ""}`; t.style.fill = big ? "#ffd890" : this.isCmd(ks[i]) ? (on ? "#bfe0ff" : "#9ab8d0") : on ? "#ffe39a" : "#cfc3aa";
+      const ap = (sk as { apply?: string }).apply, stc = s.spark && ap ? STATE_LOOK[ap]?.col : undefined;
+      t.text = `${on ? "▸ " : "   "}${sk.name}${sk.kind === "craft" ? ` ×${s.pack[ks[i]] ?? 0}` : ""}`; t.style.fill = big ? "#ffd890" : this.isCmd(ks[i]) ? (on ? "#bfe0ff" : "#9ab8d0") : stc ? (on ? "#ffffff" : stc) : on ? "#ffe39a" : "#cfc3aa";
       const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), col = Math.floor(i / per);
       t.x = x + 20 + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
@@ -792,7 +828,8 @@ export class BattleScene implements Scene {
     for (const t of this.partyText) t.style.fontSize = step < 22 ? 13 : 15;
     rows.forEach((a, i) => {
       const t = this.partyText[i], yy = i * step, on = a === u;
-      t.text = `${a.name}${a.gone ? " (away)" : ""}`; t.style.fill = on ? "#ffe39a" : alive(a) ? "#e8dcc2" : "#7a7060"; t.x = this.party.x; t.y = this.party.y + yy;
+      const spk = s.spark && s.spark.hero === a.id ? s.spark : null, fm = spk ? FORMS[Math.min(4, spk.stage)].name : "";
+      t.text = `${a.name}${a.gone ? " (away)" : ""}${spk ? `  ${transformed(s, a.id) ? `${FORMS[formOf(s, a.id)].name}!` : spk.meter >= 100 ? (spk.stage === 1 ? "BURST!" : `${fm} READY`) : `${fm} ${Math.round(spk.meter)}%`}` : ""}`; t.style.fill = on ? "#ffe39a" : alive(a) ? "#e8dcc2" : "#7a7060"; t.x = this.party.x; t.y = this.party.y + yy;
       p.roundRect(bx, yy + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (a.hp > 0) p.roundRect(bx, yy + 5, (bw * a.hp) / a.maxHp, 9, 4).fill({ color: a.hp / a.maxHp < 0.3 ? 0xd06a5a : 0x7fb069 });
       // focus: a thin bar under the health; gold when the finisher is ready
       if (s.spark && s.spark.hero === a.id) { const sp = s.spark, f = transformed(s, a.id) ? 1 : sp.meter / 100, on = f >= 1 && ((this.time * 4) | 0) % 2 === 0; p.roundRect(bx, yy + 16, bw, 4, 2).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 4, 2).fill({ color: on ? 0xfff4b0 : 0xffd23a }); }
@@ -973,4 +1010,4 @@ function capHalo(g: CanvasRenderingContext2D, x: number, headTop: number, form: 
 }
 
 /** Battles 2.0: each reaction's colour. */
-const REACT_COL: Record<string, string> = { "Shock Chain": "#ffe23a", "Flash Freeze": "#bfefff", "Thermal Crack": "#ff9a5a", "Pop!": "#b8f0a0", "Sticky Slam": "#d8a8f0", "Domino": "#ffb8d8", "Rainbow Glare": "#fff4c0", "Overcharge": "#ffe680", "Ear Glide Drop": "#ffd890", "Puddle Shake": "#5ab4ff" };
+const REACT_COL: Record<string, string> = { "Shock Chain": "#ffe23a", "Flash Freeze": "#bfefff", "Thermal Crack": "#ff9a5a", "Pop!": "#b8f0a0", "Sticky Slam": "#d8a8f0", "Domino": "#ffb8d8", "Rainbow Glare": "#fff4c0", "Overcharge": "#ffe680", "Ear Glide Drop": "#ffd890", "Puddle Shake": "#5ab4ff", "Mirror Bounce": "#dff4ff", "Grey Drain": "#a8a8b0", "Sniff!": "#ffd890", "Fetch!": "#ffd890" };
