@@ -124,6 +124,7 @@ S["jude"] = [
             say("jude", "Bap banap! Bap bap banap!"),
             say(LEE, "Jude, what does that even mean?"),
             say("jude", "It means bap banap."),
+            sett(glBap=True),
         ], [say("jude", "Wheeeee! Bap banap!")]),
     ]),
 ]
@@ -177,6 +178,7 @@ S["pottle"] = [
                    n("Lee holds the ladder. Mr Pottle unties his ankles, hangs the bunting perfectly, climbs down, and solemnly hands Lee one jelly bean from his top pocket."),
                    say("pottle", "Ah!"),
                    say(LEE, "Er. Thanks, Mr Pottle."),
+                   sett(glPottleHelp=True),
                ]),
                opt("Watch what happens", [
                    n("Mr Pottle leans. The ladder leans. Mr Pottle leans the other way. The ladder thinks about it, then walks itself slowly across the square with him on top, like a very tall, very polite giraffe."),
@@ -276,6 +278,7 @@ S["star"] = [
            opt("Poke it with a stick first", [n("Lee pokes it with a stick. Nothing happens. He picks it up.")])),
     n("For one heartbeat the light runs up Lee's arms like warm water. His hair stands on end. Charlee's ears stand on end."),
     n("Then it's gone. The stone in his hand is grey and cold and ordinary."),
+    sett(glStar=True),
     say(LEE, "Oh. It went out."),
     say(CHARLEE, "...Wuff?"),
     say(LEE, "Must have been a dud. Typical. First star I ever find and it's broken."),

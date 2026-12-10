@@ -10,7 +10,9 @@
 // Everything can also be tapped.
 import { device, say } from "../core/device";
 import { DragScroll, type Rect } from "./scroll";
-import { Container, Graphics, Text } from "pixi.js";
+import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import { GODLEE } from "../edition/edition";
+import { CAPS, capWorn, drawCap } from "../edition/caps";
 import type { Game } from "../core/game";
 import { TOPICS, type GuideTopic } from "../guide/topics";
 import { keys, met, teach } from "../guide/guideScene";
@@ -58,9 +60,11 @@ export interface MenuHost {
 
 interface Member { id: string; name: string; kith: boolean; unit: string; travelling: boolean; /** In the party the player picked (may be waiting at camp while a scene has Rhea alone). */ party: boolean; }
 
-const TABS = ["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Settings", "Save"] as const;
+const CAP_TEX = new Map<string, Texture>();
+// God Lee has no Thornwick or nations; it has Lee's cap, the halo he wears in his God Lee forms
+const TABS: readonly string[] = GODLEE ? ["Party", "Gear", "Items", "Cap", "Guide", "Settings", "Save"] : ["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Settings", "Save"];
 /** Pages with a list to pick from (they get the band on a narrow upright screen). */
-const LISTED = new Set<string>(["Party", "Gear", "Items", "Thornwick", "Command", "Guide"]);
+const LISTED = new Set<string>(["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Cap"]);
 const ACTIONS = ["Send an envoy", "Send a gift", "Make demands", "Seal the pact", "March on them"] as const;
 type Focus = "tabs" | "list" | "slots" | "pick" | "target" | "confirm";
 
@@ -197,6 +201,7 @@ export class GameMenu {
       case "Thornwick": return 1;
       case "Command": return 1 + knownNations(this.host.game.flags).length;
       case "Guide": return this.guideTopics().length;
+      case "Cap": return CAPS.length;
       case "Settings": return this.settingRows().length;
       default: return this.saveRows().length;
     }
@@ -221,6 +226,11 @@ export class GameMenu {
       if (ITEMS[id].battle) { this.msg = "That one is for fights: choose it on someone's turn."; return; }
       if (ITEMS[id].who === "all") this.useOn(-1); else { this.focus = "target"; this.pick = 0; }
     } else if (tab === "Guide") { const t = this.guideTopics()[this.i]; this.host.guide(t?.id); }
+    else if (tab === "Cap") {
+      const c = CAPS[this.i], f = this.host.game.flags; if (!c) return;
+      if (!c.got(f)) { this.msg = `Not yet. ${c.how}`; return; }
+      f.glCap = c.id; this.msg = `Lee's halo is now his ${c.name.toLowerCase()} cap.`; sfx.pickup();
+    }
     else if (tab === "Thornwick") { const why = this.host.ledger(); if (why) this.msg = why; }
     else if (tab === "Command") {
       if (this.i === 0) return;
@@ -293,6 +303,32 @@ export class GameMenu {
     line(`Coin ${this.host.game.coin}  ·  Supplies ${Number(f.supplies ?? 0)}`, fs - 1, "#e0c070");
     line(`${say(`Press ${keyFor("confirm")} here, or ${keyFor("ledger")} anywhere,`, "Tap it again here, or tap the Ledger button,")} to open it. At Thornwick it also lies on the crates in the yard, marked with a sign.`, fs - 2, "#9a8e78");
     if (this.focus !== "tabs" && !this.msg) this.msg = say("Enter opens Thornwick's ledger.", "Tap it again to open Thornwick's ledger.");
+  }
+
+  /** God Lee: pick the cap that floats over Lee as a halo once the Light is in him. */
+  private drawCaps(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
+    const f = this.host.game.flags, worn = capWorn(f);
+    this.list(CAPS.map((c) => (c.got(f) ? { label: c.name, sub: c.id === worn.id ? "Wearing" : "Yours" } : { label: "???", sub: "Not found yet" })), b, listW, fs, "");
+    const x = b.x + listW + 18, w = b.w - listW - 18;
+    let y = b.y;
+    const line = (t: string, size: number, fill: string, bold = false, gap = 6) => { y += this.text(t, x, y, size, fill, bold, w).height + gap; };
+    const c = this.focus === "tabs" ? worn : CAPS[this.i] ?? worn, got = c.got(f);
+    line(got ? c.name : "A cap still to find", fs + 6, "#fff4dc", true, 8);
+    if (got) { // a picture of it, glowing as it does over his head (drawn once per cap)
+      let tex = CAP_TEX.get(c.id);
+      if (!tex) {
+      const cv = document.createElement("canvas"); cv.width = 240; cv.height = 120; const g = cv.getContext("2d")!;
+      g.translate(104, 66); const gl = g.createRadialGradient(0, 0, 0, 0, 0, 100); gl.addColorStop(0, "rgba(255,230,140,0.45)"); gl.addColorStop(1, "rgba(255,210,100,0)"); g.fillStyle = gl; g.fillRect(-120, -66, 240, 120);
+      g.strokeStyle = "rgba(255,240,170,0.9)"; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 6, 88, 22, 0, Math.PI, Math.PI * 2); g.stroke();
+      drawCap(g, c, 11, 1);
+      g.strokeStyle = "rgba(255,240,170,0.9)"; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 6, 88, 22, 0, 0, Math.PI); g.stroke();
+      tex = Texture.from(cv); CAP_TEX.set(c.id, tex);
+      }
+      const sp = new Sprite(tex); sp.x = x; sp.y = y; sp.width = Math.min(240, w); sp.height = sp.width / 2; this.view.addChild(sp); y += sp.height + 10;
+    }
+    line(got ? c.how : `How to find it: ${c.how}`, fs - 1, "#d8ccb4", false, 10);
+    line("Lee wears his cap as a halo once the Light is in him. It grows with every form: Spark, Blaze, God Lee.", fs - 2, "#9a8e78");
+    if (!this.msg && this.focus !== "tabs") this.msg = got ? say(`${keyFor("confirm")} puts it on.`, "Tap it again to put it on.") : "Not found yet.";
   }
 
   private guideTopics(): GuideTopic[] { return TOPICS.filter((t) => met(this.host.game.flags, t.id)); }
@@ -473,6 +509,7 @@ export class GameMenu {
       case "Thornwick": this.drawThornwick(body, listW, fs); break;
       case "Command": this.drawCommand(body, listW, fs); break;
       case "Guide": this.drawGuide(body, listW, fs); break;
+      case "Cap": this.drawCaps(body, listW, fs); break;
       case "Settings": this.drawSettings(body, fs); break;
       default: this.drawSave(body, fs);
     }

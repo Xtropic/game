@@ -1,4 +1,5 @@
 import { GODLEE, HERO, PARTNER } from "../edition/edition";
+import { capWorn, newCaps } from "../edition/caps";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
 // HD on top. What happens here comes from the story data: who is where, what they say, what stepping on a door
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
@@ -472,6 +473,7 @@ export class ExploreScene implements Scene, StoryHost {
     // the story itself explains new words as they come up; Rhea's notebook (J) quietly keeps a note of each one
     const t = newTerm(text, (id) => !!this.flags[`learned.${id}`]);
     if (t) { this.flags[`learned.${t.id}`] = true; if (GODLEE) this.toast(`New page in Lee's field notes: ${t.name} (${keyFor("notes")})`); }
+    else if (GODLEE) { const c = newCaps(this.flags); if (c.length) this.toast(`New cap for Lee's halo: ${c.map((x) => x.name).join(", ")} (Menu > Cap)`); }
     this.dialog.show({ who, name, text });
   }
   choose(prompt: string, options: { label: string; hint?: string }[], done: (i: number) => void): void { this.choiceDone = done; this.dialog.choose({ who: "narrator", name: "", text: prompt }, options); }
@@ -768,7 +770,7 @@ export class ExploreScene implements Scene, StoryHost {
       health: this.health(),
       pack: Object.fromEntries(Object.keys(ITEMS).filter((k) => ITEMS[k].battle).map((k) => [k, Number(this.game.flags[`have.${k}`] ?? 0)])),
       escape: typeof which !== "string", // chance meetings on the road; never a fight the story needs
-      songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0,
+      songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0, cap: GODLEE ? capWorn(this.flags).id : undefined,
       onDone: (r, s) => {
         for (const [k, n] of Object.entries(s.used)) this.game.flags[`have.${k}`] = Math.max(0, Number(this.game.flags[`have.${k}`] ?? 0) - n);
         this.setHealth(afterBattle(s));

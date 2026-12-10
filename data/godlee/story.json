@@ -797,6 +797,11 @@
        {
         "say": "jude",
         "text": "\"It means bap banap.\""
+       },
+       {
+        "set": {
+         "glBap": true
+        }
        }
       ],
       "else": [
@@ -986,6 +991,11 @@
          {
           "say": "rhea",
           "text": "\"Er. Thanks, Mr Pottle.\""
+         },
+         {
+          "set": {
+           "glPottleHelp": true
+          }
          }
         ]
        },
@@ -1332,6 +1342,11 @@
    {
     "say": "",
     "text": "Then it's gone. The stone in his hand is grey and cold and ordinary."
+   },
+   {
+    "set": {
+     "glStar": true
+    }
    },
    {
     "say": "rhea",

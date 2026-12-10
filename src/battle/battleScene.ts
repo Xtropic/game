@@ -1,6 +1,7 @@
 // The battle scene: a stage where every move is animated, timed presses (hits, braces, song notes) are graded,
 // and the rules engine (rules.ts) decides the outcome. Flow is written as generator coroutines driven by the
 // fixed-step update, so animations, waits and timing windows read top to bottom.
+import { CAP, drawCap, type Cap } from "../edition/caps";
 import { keyFor, padState } from "../core/input";
 import { device } from "../core/device";
 import type { Loadout } from "../gear/weapons";
@@ -38,7 +39,7 @@ interface Qte { target: string; lead: number; t: number; mode: "hit" | "brace" |
 type Co = Generator<number | Qte, void, unknown>;
 
 export type BattleResult = "won" | "lost" | "fled" | "released";
-export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; }
+export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; /** God Lee: which cap floats over him as a halo (see edition/caps.ts). */ cap?: string; }
 
 const readAuto = (): boolean => settings.get("autoTiming");
 
@@ -682,10 +683,10 @@ export class BattleScene implements Scene {
       g.save(); g.globalAlpha = v.fade;
       const form = formOf(s, u.id), building = !form && s.spark?.hero === u.id && s.spark.stage === 1 && s.spark.meter >= 100;
       const st = u.states ?? {}, lift = (st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0) + (form === 3 ? 4 + Math.sin(T * 2.5) : form === 4 ? 10 + Math.sin(T * 1.6) * 2 : 0), wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
-      if (form || building) formAura(g, x, y, lift, T, building ? 1 : form, building ? 0.35 + 0.25 * Math.sin(T * 20) : 1, k, false);
+      if (form || building) formAura(g, x, y, lift, T, building ? 1 : form, building ? 0.35 + 0.25 * Math.sin(T * 20) : 1, k, false, CAP(this.opts.cap));
       if (lift) { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x * k, y * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); }
       withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form === 4 ? "glgod" : form === 3 ? "glblaze" : form === 2 ? "glspark" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
-      if (form) formAura(g, x, y, lift, T, form, 1, k, true);
+      if (form) formAura(g, x, y, lift, T, form, 1, k, true, CAP(this.opts.cap));
       if (u.states) for (const k2 of Object.keys(u.states)) stateFX(g, k2, x, y - lift, T);
       g.restore();
     }
@@ -889,7 +890,7 @@ const SPECTRUM = ["#ff4a4a", "#ff9a2a", "#ffe23a", "#5ae05a", "#3ab4ff", "#5a5af
  *  4 God Lee: all the light there is: he floats in a pillar of light, a sun-disc halo with turning rays behind his head,
  *    a ring of every colour round him, a tiny world in orbit, and stars glinting in his glow.
  */
-function formAura(g: CanvasRenderingContext2D, x: number, y: number, lift: number, t: number, form: number, a: number, k: number, front: boolean): void {
+function formAura(g: CanvasRenderingContext2D, x: number, y: number, lift: number, t: number, form: number, a: number, k: number, front: boolean, cap: Cap): void {
   g.save(); g.globalCompositeOperation = "lighter";
   const cy = y - lift - 24, P = (v: number) => v * k;
   const glow = (r: number, c0: string, c1: string, al: number, yy = cy) => { const gr = g.createRadialGradient(P(x), P(yy), P(2), P(x), P(yy), P(r)); gr.addColorStop(0, c0.replace("A", String(al))); gr.addColorStop(0.5, c1.replace("A", String(al * 0.45))); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(P(x - r), P(yy - r), P(r * 2), P(r * 2)); };
@@ -942,7 +943,7 @@ function formAura(g: CanvasRenderingContext2D, x: number, y: number, lift: numbe
     // a tiny world in orbit: blue sea, green land
     { const [ox, oy, near] = orbit(0, 1, 0.9, 25, 6, cy + 6); if (near === front) { g.globalCompositeOperation = "source-over"; g.fillStyle = "#3a8ae0"; g.beginPath(); g.arc(P(ox), P(oy), P(2.6), 0, 7); g.fill(); g.fillStyle = "#5ac85a"; g.beginPath(); g.ellipse(P(ox - 0.6 + Math.sin(t) * 0.8), P(oy - 0.5), P(1.1), P(0.8), 0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(P(ox + 1 + Math.sin(t) * 0.8), P(oy + 1), P(0.7), P(0.5), 0, 0, 7); g.fill(); g.globalCompositeOperation = "lighter"; glow(4, "rgba(160,210,255,A)", "rgba(80,150,255,A)", 0.5, oy); } }
   }
-  if (form >= 2 && !front) capHalo(g, x, y - lift - 54, form, t, k);
+  if (form >= 2 && !front) capHalo(g, x, y - lift - 54, form, t, k, cap);
   g.restore();
 }
 
@@ -950,14 +951,13 @@ function formAura(g: CanvasRenderingContext2D, x: number, y: number, lift: numbe
  * Lee's flat cap, floating above his head as a halo (Mathew's idea): it grows with every form.
  * Spark: a small tweed cap with a gold glow. Blaze: bigger, its rim burning. God Lee: biggest, turned to gold, with rays.
  */
-function capHalo(g: CanvasRenderingContext2D, x: number, headTop: number, form: number, t: number, k: number): void {
-  const sc = form === 2 ? 1 : form === 3 ? 1.45 : 2.1, P = (v: number) => v * k;
+function capHalo(g: CanvasRenderingContext2D, x: number, headTop: number, form: number, t: number, k: number, cap: Cap): void {
+  const sc = form === 2 ? 1 : form === 3 ? 1.45 : 2.1, P = (v: number) => v * k, gold = form >= 4;
   const cy = headTop + 1 - 1.6 * sc + Math.sin(t * 2.2) * 0.7, tilt = -0.08 + Math.sin(t * 1.3) * 0.05;
-  const gold = form >= 4, body = gold ? "#f0c03c" : "#6e4c2c", lite = gold ? "#ffe890" : "#93714a", dark = gold ? "#b8841a" : "#40291a";
   const rim = form === 3 ? "rgba(255,160,60,0.95)" : "rgba(255,240,170,0.95)";
   g.save(); g.translate(P(x), P(cy)); g.rotate(tilt);
   const ring = (from: number, to: number) => { g.globalCompositeOperation = "lighter"; g.strokeStyle = rim; g.shadowColor = form === 3 ? "#ff9a30" : "#ffe680"; g.shadowBlur = P(2 + form); g.lineWidth = P(0.5 + 0.3 * form); g.beginPath(); g.ellipse(0, P(0.4 * sc), P(8 * sc), P(2.2 * sc), 0, from, to); g.stroke(); g.shadowBlur = 0; g.globalCompositeOperation = "source-over"; };
-  if (gold) { // rays turning behind the gold cap
+  if (gold) { // rays turning behind the cap
     g.globalCompositeOperation = "lighter";
     for (let i = 0; i < 14; i++) { const ang = t * 0.4 + (i / 14) * Math.PI * 2; if (Math.sin(ang) > 0.2) continue; const r1 = 6 * sc, r2 = (i % 2 ? 9 : 11) * sc; g.strokeStyle = `rgba(255,240,180,${i % 2 ? 0.45 : 0.75})`; g.lineWidth = P(0.8); g.beginPath(); g.moveTo(P(Math.cos(ang) * r1), P(Math.sin(ang) * r1 * 0.75)); g.lineTo(P(Math.cos(ang) * r2), P(Math.sin(ang) * r2 * 0.75)); g.stroke(); }
     g.globalCompositeOperation = "source-over";
@@ -965,15 +965,9 @@ function capHalo(g: CanvasRenderingContext2D, x: number, headTop: number, form: 
   const gl = g.createRadialGradient(0, 0, 0, 0, 0, P(9 * sc)); gl.addColorStop(0, `rgba(255,230,140,${0.3 + 0.1 * form})`); gl.addColorStop(1, "rgba(255,210,100,0)");
   g.globalCompositeOperation = "lighter"; g.fillStyle = gl; g.fillRect(P(-9 * sc), P(-9 * sc), P(18 * sc), P(18 * sc)); g.globalCompositeOperation = "source-over";
   ring(Math.PI, Math.PI * 2); // the back of the halo ring
-  // the peak (snap brim), jutting out at the front toward the foes
-  g.fillStyle = dark; g.beginPath(); g.moveTo(P(2 * sc), P(-0.2 * sc)); g.quadraticCurveTo(P(8.2 * sc), P(-0.4 * sc), P(8.4 * sc), P(0.6 * sc)); g.quadraticCurveTo(P(6 * sc), P(1.6 * sc), P(1.5 * sc), P(1 * sc)); g.closePath(); g.fill();
-  // the crown: a low, flat dome that slopes forward onto the peak, like a real flat cap
-  g.fillStyle = body; g.beginPath(); g.moveTo(P(-5.6 * sc), P(0.9 * sc)); g.quadraticCurveTo(P(-5.8 * sc), P(-2.6 * sc), P(-1 * sc), P(-2.8 * sc)); g.quadraticCurveTo(P(4.6 * sc), P(-2.6 * sc), P(6.2 * sc), P(0.2 * sc)); g.quadraticCurveTo(P(1 * sc), P(1.8 * sc), P(-5.6 * sc), P(0.9 * sc)); g.fill();
-  g.fillStyle = lite; g.beginPath(); g.ellipse(P(-1.4 * sc), P(-1.7 * sc), P(3.2 * sc), P(0.8 * sc), -0.05, 0, Math.PI * 2); g.fill();
-  // tweed flecks (gold glints on the gold cap) and the seam down to the peak
-  g.fillStyle = gold ? "rgba(255,255,230,0.85)" : "rgba(30,18,8,0.5)";
-  for (let i = 0; i < 12; i++) g.fillRect(P(Math.sin(i * 9.1) * 4.4 * sc - 0.3), P(-1.2 * sc + Math.cos(i * 4.7) * 1.1 * sc - 0.3), P(0.6), P(0.6));
-  g.strokeStyle = gold ? "#fff4c0" : "#2e1d10"; g.lineWidth = P(0.35); g.beginPath(); g.moveTo(P(-1 * sc), P(-2.7 * sc)); g.quadraticCurveTo(P(3 * sc), P(-1.8 * sc), P(5.6 * sc), P(0.2 * sc)); g.stroke();
+  g.shadowColor = form === 3 ? "#ff9a30" : "#ffe680"; g.shadowBlur = P(1 + form);
+  drawCap(g, cap, sc, k, gold); // whichever cap Lee has chosen (Menu > Cap)
+  g.shadowBlur = 0;
   ring(0, Math.PI); // the front of the ring, over the cap's brim
   g.restore();
 }
