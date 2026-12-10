@@ -684,7 +684,7 @@ export class BattleScene implements Scene {
       const st = u.states ?? {}, lift = (st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0) + (form === 3 ? 4 + Math.sin(T * 2.5) : form === 4 ? 10 + Math.sin(T * 1.6) * 2 : 0), wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
       if (form || building) formAura(g, x, y, lift, T, building ? 1 : form, building ? 0.35 + 0.25 * Math.sin(T * 20) : 1, k, false);
       if (lift) { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x * k, y * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); }
-      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form === 4 ? "glgod" : form === 3 ? "glblaze" : form === 2 ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
+      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form === 4 ? "glgod" : form === 3 ? "glblaze" : form === 2 ? "glspark" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
       if (form) formAura(g, x, y, lift, T, form, 1, k, true);
       if (u.states) for (const k2 of Object.keys(u.states)) stateFX(g, k2, x, y - lift, T);
       g.restore();

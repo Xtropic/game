@@ -23,5 +23,10 @@
   "file": "glgod.webp",
   "rig": "person",
   "h": 54
+ },
+ "glspark": {
+  "file": "glspark.webp",
+  "rig": "person",
+  "h": 54
  }
 }
