@@ -6,7 +6,7 @@ import { capWorn, newCaps } from "../edition/caps";
 import { keyFor, padState } from "../core/input";
 import { device, say } from "../core/device";
 import { Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
-import { sfx, trackFor } from "../audio/music";
+import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
@@ -488,6 +488,8 @@ export class ExploreScene implements Scene, StoryHost {
   }
   fade(caption: string, done: () => void): void { this.fading = { t: 0, done }; this.caption.text = caption; }
   goto(map: string, x: number, y: number, facing: Facing | undefined, done: () => void): void { this.load(map, x * TILE + 2, y * TILE - 2, facing); this.save("auto"); done(); }
+  sound(name: string): void { const f = (FUNNY as Record<string, (() => void) | undefined>)[name]; f?.(); }
+
   toast(t: string): void {
     if (this.game.touch && t.startsWith("Walk with the arrow keys")) t = "Tilt the screen to walk (or drag on the left half), lean further to run, and tap A to talk. Your goal is at the top left.";
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Walk with the left stick or D-pad, hold RT to run, and press A to talk. Your goal is at the top left.";

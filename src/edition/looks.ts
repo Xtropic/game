@@ -20,6 +20,7 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   fisher: { hair: "#e8e8e4", hairLight: "#ffffff", coat: "#e0a030", coatShade: "#b07c20", accent: "#2a4a6a", legs: "#3a4a5a", beardStyle: "full", beard: "#f0f0ec", style: "cap", cap: "#2a4a6a" },
   mo: { hair: "#1a1412", hairLight: "#3a2e28", coat: "#f0a020", coatShade: "#c07c14", accent: "#6a2ac8", legs: "#3a3a5a", style: "braid" },
   pottle: { hair: "#2a2420", hairLight: "#4a3e36", coat: "#e8c428", coatShade: "#b8981c", accent: "#2a8a4a", legs: "#2a5a3a", style: "cap", cap: "#2a8a4a" },
+  bertram: { hair: "#8a3a1a", hairLight: "#b05a2a", coat: "#2a8a8a", coatShade: "#1e6a6a", accent: "#f2d040", legs: "#3a2e28", beardStyle: "full", beard: "#8a3a1a", style: "bald" },
   kid: { hair: "#e8c060", hairLight: "#f8dc90", coat: "#e86aa0", coatShade: "#c04a80", accent: "#ffffff", legs: "#5a6aa0", style: "braid" },
 };
 const SKIN = { skin: "#f0caa8", skinShade: "#cc9e80", boots: "#2a2a30" };
@@ -27,7 +28,7 @@ const SKIN = { skin: "#f0caa8", skinShade: "#cc9e80", boots: "#2a2a30" };
 export function applyEditionLooks(): void {
   if (!GODLEE) return;
   for (const [id, l] of Object.entries(TOWN)) LOOKS[id] = { ...LEE, ...SKIN, style: "short", ...l } as (typeof LOOKS)[string];
-  Object.assign(BODIES, { jude: "small", loughlan: "small", mum: "slim", dad: "broad", mayor: "heavy", baker: "short", fisher: "average", mo: "small", kid: "small", pottle: "tall" });
+  Object.assign(BODIES, { jude: "small", loughlan: "small", mum: "slim", dad: "broad", mayor: "heavy", baker: "short", fisher: "average", mo: "small", kid: "small", pottle: "tall", bertram: "huge" });
   Object.assign(LOOKS.rhea, LEE, { style: "cap" });
   Object.assign(CAST.rhea, { skin: LEE.skin, skinS: LEE.skinShade, hair: LEE.hair, hairL: LEE.hairLight, coat: LEE.coat, coatS: LEE.coatShade,
     pants: LEE.legs, boot: LEE.boots, eye: "#5a86b0", style: "cap", cap: LEE.cap, scarf: LEE.accent, weapon: "none", lash: false });

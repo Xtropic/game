@@ -365,6 +365,36 @@ export const TRACK_NAMES = (): string[] => Object.keys(TRACKS);
 
 /** Which track plays: the scene's mood first (set by the story while a scene plays), then the mood of the story
  *  at this stage, then the place's own music. The music always says how the moment should feel. */
+/** Comedy noises for story scenes: a slide-whistle squeal, a burp, a trump. Synthesised, no recordings. */
+export const FUNNY = {
+  /** A big man's wobble ending in a long, high, wavering kettle squeal. */
+  squeal(): void {
+    const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(1500, t + 0.35); o.frequency.setValueAtTime(1500, t + 1.2); o.frequency.exponentialRampToValueAtTime(1100, t + 1.6);
+    v.frequency.value = 9; vg.gain.setValueAtTime(10, t); vg.gain.linearRampToValueAtTime(45, t + 1.5); v.connect(vg); vg.connect(o.frequency);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.12); g.gain.setValueAtTime(0.09, t + 1.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+    o.connect(g); g.connect(audio.sfxBus); o.start(t); v.start(t); o.stop(t + 1.75); v.stop(t + 1.75);
+  },
+  /** A long, low, wobbling burp. */
+  burp(): void {
+    const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter(), v = a.createOscillator(), vg = a.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(110, t); o.frequency.linearRampToValueAtTime(80, t + 0.9);
+    v.frequency.value = 23; vg.gain.value = 18; v.connect(vg); vg.connect(o.frequency);
+    f.type = "lowpass"; f.frequency.setValueAtTime(700, t); f.frequency.linearRampToValueAtTime(350, t + 0.9); f.Q.value = 6;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.06); g.gain.setValueAtTime(0.14, t + 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + 1);
+    o.connect(f); f.connect(g); g.connect(audio.sfxBus); o.start(t); v.start(t); o.stop(t + 1.05); v.stop(t + 1.05);
+  },
+  /** A rumbling, fluttering trump. */
+  trump(): void {
+    const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter(), fl = a.createOscillator(), fg = a.createGain();
+    o.type = "square"; o.frequency.setValueAtTime(75, t); o.frequency.linearRampToValueAtTime(58, t + 0.8); o.frequency.linearRampToValueAtTime(90, t + 0.95);
+    f.type = "lowpass"; f.frequency.value = 420; f.Q.value = 3;
+    fl.frequency.value = 31; fg.gain.value = 0.06; fl.connect(fg); fg.connect(g.gain);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.1, t + 0.04); g.gain.setValueAtTime(0.1, t + 0.85); g.gain.exponentialRampToValueAtTime(0.0001, t + 1);
+    o.connect(f); f.connect(g); g.connect(audio.sfxBus); o.start(t); fl.start(t); o.stop(t + 1.05); fl.stop(t + 1.05);
+  },
+};
+
 export function trackFor(map: string, music: string | undefined, sceneMood?: string, stageMood?: string): string {
   if (sceneMood && TRACKS[sceneMood]) return sceneMood;
   if (stageMood && TRACKS[stageMood]) return stageMood;

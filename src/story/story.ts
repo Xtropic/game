@@ -33,6 +33,8 @@ export type Step =
   /** Changes the music's mood partway through a scene ("" goes back to the stage's mood). */
   | { mood: string }
   | { toast: string }
+  /** Plays a one-off comedy sound effect (squeal, burp, trump). */
+  | { sfx: string }
   /** Weeks of road and drilling: everyone in the company (people and kith) below this level is brought up to it. */
   | { drill: number }
   | { fade: string }
@@ -122,6 +124,8 @@ export interface StoryHost {
   battle(id: string, done: () => void): void;
   follow(ids: string[]): void;
   toast(text: string): void;
+  /** Plays a named comedy sound effect, if the host has one. */
+  sound?(name: string): void;
   changed(): void;
   end(id: string): void;
   /** Adds a kith to the company. */
@@ -190,6 +194,7 @@ export class StoryRunner {
     if ("alone" in st) { this.host.follow([]); return; }
     if ("regroup" in st) { this.host.follow(partyOf(f)); return; }
     if ("toast" in st) { this.host.toast(st.toast); return; }
+    if ("sfx" in st) { this.host.sound?.(st.sfx); return; }
     if ("drill" in st) { this.host.drill?.(st.drill); return; }
     if ("fade" in st) { this.block(); this.host.fade(st.fade, this.resume); return; }
     if ("goto" in st) { this.block(); const g = st.goto; this.host.goto(g.map, g.x, g.y, g.facing, this.resume); return; }

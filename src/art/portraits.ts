@@ -15,7 +15,7 @@ import { GODLEE } from "../edition/edition";
 const OF_NOTE = new Set(["rhea", "ash", "maren", "rook", "halloran", "varro", "davin", "hessa", "tobin", "tam", "wren", "child",
   "reeve", "provost", "speaker", "councillor", "king"]);
 /** God Lee: the family and the story's named people all have faces. */
-const GL_NOTE = new Set(["rhea", "ash", "jude", "loughlan", "mum", "dad", "mo", "mayor", "baker", "fisher", "pottle", "skarra"]);
+const GL_NOTE = new Set(["rhea", "ash", "jude", "loughlan", "mum", "dad", "mo", "mayor", "baker", "fisher", "pottle", "bertram", "skarra"]);
 export const ofNote = (id: string): boolean => (GODLEE ? GL_NOTE.has(id) : OF_NOTE.has(id)) || !!recruit(id) || id.startsWith("kith-");
 
 const BG: Record<string, [string, string]> = {

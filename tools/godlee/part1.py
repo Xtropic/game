@@ -18,6 +18,7 @@ def fade(c): return {"fade": c}
 def goto(m, x, y, facing="down"): return {"goto": {"map": m, "x": x, "y": y, "facing": facing}}
 def sett(**kw): return {"set": kw}
 def toast(t): return {"toast": t}
+def sfx(name): return {"sfx": name}
 def mood(m): return {"mood": m}
 def iff(cond, then, els=None):
     s = {"if": cond, "then": then}
@@ -30,7 +31,7 @@ LEE, CHARLEE = "rhea", "ash"
 
 cast = {
     LEE: "Lee", CHARLEE: "Charlee", "mum": "Mum", "dad": "Daddy", "jude": "Jude", "loughlan": "Loughlan",
-    "mayor": "Mayor Pennyworth",
+    "mayor": "Mayor Pennyworth", "bertram": "Big Bertram",
     "scout": "Gloom scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl", "pottle": "Mr Pottle",
 }
 
@@ -110,6 +111,7 @@ S["dad"] = [
     say(LEE, "Helping with what?"),
     say("dad", "He won't say. That also worries me."),
     say("dad", "And Loughlan's been up since three, but he's three weeks old, so that's just his job."),
+    sfx("burp"),
     n("Daddy lets out a burp so long and so loud that a pigeon falls off the roof."),
     say("dad", "Pardon me. That was the bacon. Don't tell your mum."),
     say("mum", "I HEARD THAT."),
@@ -222,6 +224,16 @@ S["contest"] = [
     n("The fuse fizzes green. Fuses aren't supposed to fizz green."),
     say(LEE, "That's not my fuse."),
     n("The Launcher leaps off the stage sideways, bounces off the well, ricochets off a stall full of buns and rockets away east over the rooftops, trailing sparks and one very surprised paper lantern."),
+    n("It's Big Bertram's lantern. The winning one. Six years running."),
+    n("Big Bertram, the strongest man in Puddlebrook, watches it go. His chin starts to wobble. Then his shoulders. Then all of him."),
+    say("bertram", "Six years. SIX Golden Wicks. And now it's gone to the moon."),
+    n("He sinks slowly to his knees in the middle of the square, like a very sad tent."),
+    say("bertram", "I've got... nothing. Not a wick. Not a lantern. NOTHING!"),
+    sfx("squeal"),
+    n("And then a noise comes out of him that nobody in Puddlebrook will ever forget. High. Long. Wobbly. Like a kettle that has just been told some very bad news."),
+    n("Mr Pottle pats him on the head."),
+    say("pottle", "Hmm."),
+    n("Charlee throws his head back and joins in. On Daddy's shoulders, Jude does a tiny squeak of his own, very pleased with it. He will be doing that squeak for the next three weeks."),
     mood("tension"),
     n("At the back of the crowd, on Daddy's shoulders, a small voice shouts louder than everyone else."),
     say("jude", "IT'S GOING TO THE MOON! I MADE IT GREEN! I HELPED!"),
@@ -293,6 +305,7 @@ S["star"] = [
     say("dad", "LEE! Are you down there?"),
     n("A lantern bobs down the quarry slope. It's Daddy, out of breath, with Jude on his shoulders in his pyjamas and wellies."),
     say(LEE, "You came all this way?"),
+    sfx("trump"),
     n("Daddy bends over to get his breath back, and a loud, rumbling trump echoes round the whole quarry. Something small flaps away into the dark."),
     say("dad", "...That was the quarry. Old quarries make noises."),
     say("jude", "It was DADDY."),

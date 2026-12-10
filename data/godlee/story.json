@@ -56,6 +56,7 @@
   "jude": "Jude",
   "loughlan": "Loughlan",
   "mayor": "Mayor Pennyworth",
+  "bertram": "Big Bertram",
   "scout": "Gloom scout",
   "skarra": "Commander Skarra",
   "baker": "Mrs Crumb",
@@ -753,6 +754,9 @@
     "text": "\"And Loughlan's been up since three, but he's three weeks old, so that's just his job.\""
    },
    {
+    "sfx": "burp"
+   },
+   {
     "say": "",
     "text": "Daddy lets out a burp so long and so loud that a pigeon falls off the roof."
    },
@@ -1142,6 +1146,45 @@
     "text": "The Launcher leaps off the stage sideways, bounces off the well, ricochets off a stall full of buns and rockets away east over the rooftops, trailing sparks and one very surprised paper lantern."
    },
    {
+    "say": "",
+    "text": "It's Big Bertram's lantern. The winning one. Six years running."
+   },
+   {
+    "say": "",
+    "text": "Big Bertram, the strongest man in Puddlebrook, watches it go. His chin starts to wobble. Then his shoulders. Then all of him."
+   },
+   {
+    "say": "bertram",
+    "text": "\"Six years. SIX Golden Wicks. And now it's gone to the moon.\""
+   },
+   {
+    "say": "",
+    "text": "He sinks slowly to his knees in the middle of the square, like a very sad tent."
+   },
+   {
+    "say": "bertram",
+    "text": "\"I've got... nothing. Not a wick. Not a lantern. NOTHING!\""
+   },
+   {
+    "sfx": "squeal"
+   },
+   {
+    "say": "",
+    "text": "And then a noise comes out of him that nobody in Puddlebrook will ever forget. High. Long. Wobbly. Like a kettle that has just been told some very bad news."
+   },
+   {
+    "say": "",
+    "text": "Mr Pottle pats him on the head."
+   },
+   {
+    "say": "pottle",
+    "text": "\"Hmm.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee throws his head back and joins in. On Daddy's shoulders, Jude does a tiny squeak of his own, very pleased with it. He will be doing that squeak for the next three weeks."
+   },
+   {
     "mood": "tension"
    },
    {
@@ -1402,6 +1445,9 @@
    {
     "say": "rhea",
     "text": "\"You came all this way?\""
+   },
+   {
+    "sfx": "trump"
    },
    {
     "say": "",
