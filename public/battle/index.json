@@ -113,5 +113,15 @@
   "file": "drove-loftbuck-dawn.webp",
   "rig": "beast",
   "h": 33
+ },
+ "corran-walk": {
+  "file": "corran-walk.webp",
+  "rig": "person",
+  "h": 52
+ },
+ "warden-walk": {
+  "file": "warden-walk.webp",
+  "rig": "person",
+  "h": 52
  }
 }

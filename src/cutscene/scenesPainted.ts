@@ -52,7 +52,73 @@ const larkfoldDawn: CutDef & { plates: string[] } = {
   ],
 };
 
-const PAINTED: (CutDef & { plates: string[] })[] = [larkfoldDawn];
+// ------------------------------------------------------------------ the cloud path at night: Corran leads the Wardens
+/** A night grade: cold blue over the top, deep shadow at the foot of the frame. */
+function nightGrade(g: CanvasRenderingContext2D): void {
+  g.save(); g.globalCompositeOperation = "soft-light";
+  const gr = g.createLinearGradient(0, 0, 0, 180); gr.addColorStop(0, "rgba(70,100,170,.35)"); gr.addColorStop(0.6, "rgba(30,40,80,.2)"); gr.addColorStop(1, "rgba(5,6,16,.45)");
+  g.fillStyle = gr; g.fillRect(-40, -40, 400, 260); g.restore();
+}
+/** A lamp flame's glow in plate pixels: a hot core and a wide warm spill that breathes with the flame. */
+function lamp(g: CanvasRenderingContext2D, x: number, y: number, t: number, size: number): void {
+  const k = 1 + Math.sin(t * 11) * 0.05 + Math.sin(t * 17.3) * 0.04;
+  g.save(); g.globalCompositeOperation = "screen";
+  for (const [r, a, c] of [[size * 3.2 * k, 0.28, "255,150,60"], [size * 1.2 * k, 0.5, "255,190,110"], [size * 0.32 * k, 0.95, "255,240,200"]] as const) {
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`);
+    g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  g.restore();
+}
+// The path as painted (plate pixels, near to far) and how tall a man stands at each depth.
+const CC_PATH: [number, number][] = [[412, 1037], [600, 900], [750, 800], [950, 681], [1125, 600], [1250, 556], [1375, 481], [1500, 412], [1550, 381]];
+const manH = (y: number): number => Math.max(60, 95 + (y - 440) * 0.92);
+/** The path measured in "man heights", so a steady walk looks steady at any distance: [u, x, y] every few pixels. */
+const CC_U: [number, number, number][] = (() => {
+  const out: [number, number, number][] = [[0, ...CC_PATH[0]]]; let u = 0;
+  for (let i = 1; i < CC_PATH.length; i++) {
+    const [x0, y0] = CC_PATH[i - 1], [x1, y1] = CC_PATH[i], n = 20;
+    for (let k = 1; k <= n; k++) {
+      const x = x0 + ((x1 - x0) * k) / n, y = y0 + ((y1 - y0) * k) / n, [, px0, py0] = out[out.length - 1];
+      u += Math.hypot(x - px0, y - py0) / manH((y + py0) / 2); out.push([u, x, y]);
+    }
+  }
+  return out;
+})();
+const onPath = (u: number): [number, number] => {
+  const i = Math.max(1, CC_U.findIndex((p) => p[0] >= u)); const a = CC_U[i - 1], b = CC_U[i] ?? a;
+  const k = b[0] > a[0] ? (u - a[0]) / (b[0] - a[0]) : 0; return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+};
+const cloudColumn: CutDef & { plates: string[] } = {
+  id: "cloud-column",
+  plates: ["cc-path", "cc-face"],
+  shots: [
+    // the cairn path over the cloud at night: Corran first, with the lamp, four Wardens behind him
+    { dur: 5.6, from: C(160, 108, 1.3), to: C(182, 96, 1.38), ease: "linear", vignette: 0.7, over: nightGrade, layers: [
+      L(1, (g, f) => {
+        plate(g, "cc-path");
+        onPlate(g, () => mist(g, f.T, 330, 640, -100, 1500, 0.1, "150,170,215"));
+        const lead = 2.3 + f.t * 0.42;
+        for (let i = 0; i <= 4; i++) {
+          const [x, y] = onPath(lead - i * 0.55), h = manH(y), ph = f.T * 5.2 - i * 1.7;
+          if (i === 0) {
+            figure(g, "corran-walk", px(x), py(y), (h * PS) / 52, { t: f.T, run: ph, stride: 0.3 }, { tint: "#1a2440", tintAmt: 0.25 });
+            onPlate(g, () => lamp(g, x + h * 0.095, y - h * 0.62, f.T, h * 0.08));
+          } else {
+            figure(g, "warden-walk", px(x), py(y), (h * 1.02 * PS) / 52, { t: f.T + i, run: ph, stride: 0.3 }, { tint: "#0a0e1a", tintAmt: 0.6 });
+          }
+        }
+      }),
+      L(1.35, (g, f) => onPlate(g, () => mist(g, f.T * 1.6, 820, 1100, -200, 2100, 0.16, "120,140,190"))),
+    ] },
+    // close on Corran's face in the lamp light, the Wardens dark behind him
+    { dur: 4.2, from: C(164, 92, 1.02), to: C(170, 91, 1.08), into: "dissolve", vignette: 0.85, over: nightGrade, layers: [
+      L(1, (g, f) => { plate(g, "cc-face"); onPlate(g, () => { lamp(g, 1815, 800, f.T, 120); mist(g, f.T, 80, 500, -100, 1500, 0.08, "120,140,190"); }); }),
+      L(1.3, (g, f) => onPlate(g, () => mist(g, f.T * 1.4, 760, 1080, -200, 2100, 0.12, "90,110,160"))),
+    ] },
+  ],
+};
+
+const PAINTED: (CutDef & { plates: string[] })[] = [larkfoldDawn, cloudColumn];
 const byId: Record<string, CutDef & { plates: string[] }> = Object.fromEntries(PAINTED.map((d) => [d.id, d]));
 
 /** The scene to play for `id`: its painted version when that is ready, else the drawn one. */
