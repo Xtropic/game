@@ -100,6 +100,158 @@
     "file": "npc3.webp",
     "h": 64
    }
-  }
+  },
+  "lanterns": [
+   [
+    485,
+    336,
+    737,
+    336
+   ],
+   [
+    485,
+    336,
+    330,
+    212
+   ],
+   [
+    737,
+    336,
+    880,
+    262
+   ],
+   [
+    485,
+    336,
+    700,
+    190
+   ],
+   [
+    737,
+    336,
+    700,
+    190
+   ],
+   [
+    485,
+    336,
+    250,
+    335
+   ]
+  ],
+  "crowd": [
+   {
+    "file": "npc0.webp",
+    "x": 420,
+    "y": 505,
+    "h": 49,
+    "flip": true,
+    "tint": "#ffe8d8"
+   },
+   {
+    "file": "npc1.webp",
+    "x": 470,
+    "y": 512,
+    "h": 51,
+    "flip": true,
+    "tint": "#ffffff"
+   },
+   {
+    "file": "npc2.webp",
+    "x": 525,
+    "y": 508,
+    "h": 40,
+    "flip": true,
+    "tint": "#e0f0ff"
+   },
+   {
+    "file": "npc3.webp",
+    "x": 650,
+    "y": 512,
+    "h": 52,
+    "flip": false,
+    "tint": "#ffffff"
+   },
+   {
+    "file": "npc0.webp",
+    "x": 700,
+    "y": 506,
+    "h": 49,
+    "flip": false,
+    "tint": "#e0f0ff"
+   },
+   {
+    "file": "npc1.webp",
+    "x": 755,
+    "y": 510,
+    "h": 52,
+    "flip": false,
+    "tint": "#ffffff"
+   },
+   {
+    "file": "npc2.webp",
+    "x": 800,
+    "y": 500,
+    "h": 38,
+    "flip": true,
+    "tint": "#ffffff"
+   },
+   {
+    "file": "npc3.webp",
+    "x": 395,
+    "y": 400,
+    "h": 52,
+    "flip": false,
+    "tint": "#e0f0ff"
+   },
+   {
+    "file": "npc0.webp",
+    "x": 400,
+    "y": 450,
+    "h": 44,
+    "flip": true,
+    "tint": "#f0e0ff"
+   },
+   {
+    "file": "npc1.webp",
+    "x": 832,
+    "y": 405,
+    "h": 52,
+    "flip": true,
+    "tint": "#e0f0ff"
+   },
+   {
+    "file": "npc2.webp",
+    "x": 828,
+    "y": 452,
+    "h": 40,
+    "flip": false,
+    "tint": "#e0f0ff"
+   },
+   {
+    "file": "npc3.webp",
+    "x": 445,
+    "y": 540,
+    "h": 53,
+    "flip": true,
+    "tint": "#f0e0ff"
+   },
+   {
+    "file": "npc0.webp",
+    "x": 590,
+    "y": 545,
+    "h": 49,
+    "flip": true,
+    "tint": "#e0f0ff"
+   },
+   {
+    "file": "npc1.webp",
+    "x": 720,
+    "y": 545,
+    "h": 54,
+    "flip": false,
+    "tint": "#e8ffe0"
+   }
+  ]
  }
 }

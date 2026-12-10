@@ -1214,6 +1214,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.painted?.ready) {
       const dt = Math.max(0, Math.min(0.1, t - this.paintedAt)); this.paintedAt = t;
       this.painted.update(dt, t);
+      const stage = String(this.flags.stage ?? ""), lit = this.flags.light === "dusk" || this.flags.light === "night";
+      this.painted.setFestival(lit && ["g3", "g4", "g5", "g6", "g7"].includes(stage), lit && stage === "g3");
       const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
         const f = this.figFor(sp, look); if (!f) return;
         f.view.visible = sp.visible;

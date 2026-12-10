@@ -15,6 +15,9 @@ export interface PaintedDef {
   chimneys?: [number, number][]; flowers?: [number, number][];
   /** look id -> painting file and height in painting-space units. */
   figs?: Record<string, { file: string; h: number; dog?: boolean }>;
+  /** Festival dressing (Lantern Night): strings of paper lanterns between these points, and a crowd. */
+  lanterns?: [number, number, number, number][];
+  crowd?: { file: string; x: number; y: number; h: number; flip?: boolean; tint?: string }[];
 }
 interface RigInfo { w: number; h: number; crotch: number; knee: number; split: number; bot: number; stance?: { hipL?: number; hipR?: number; L?: number; R?: number; flip?: number } }
 
@@ -101,6 +104,8 @@ export class PaintedPlace {
   private figTex: Record<string, Texture> = {};
   private rig: Record<string, RigInfo> = {};
   ready = false;
+  private festive = new Container();
+  private crowd: Container[] = [];
   private sx = 1; private sy = 1;
   constructor(readonly def: PaintedDef, private mw: number, private mh: number) { this.sx = mw / def.space[0]; this.sy = mh / def.space[1]; }
 
@@ -165,8 +170,39 @@ export class PaintedPlace {
       this.anim.push((dt) => { s.x += dt * 3.2; s.y += dt * 0.8; if (s.x > mw) { s.x = -s.width; s.y = Math.random() * mh - 100; } }); }
     (d.flowers ?? []).forEach(([bx, by], i) => { const s = new Sprite(i % 2 ? T.fly1 : T.fly0); s.anchor.set(0.5); this.over.addChild(s);
       this.anim.push((_dt, t) => { s.x = bx * sx + Math.sin(t * 0.7 + i) * 14 + Math.sin(t * 2.3 + i) * 3; s.y = by * sy + Math.cos(t * 0.9 + i * 2) * 7 - 7; s.scale.x = (1.4 * Math.abs(Math.sin(t * 14 + i)) + 0.2) * 0.3; s.scale.y = 0.42; }); });
+    // Lantern Night: paper lanterns on strings (glowing), and the town crowded into the square
+    const glow = canvasTex(64, 64, (x) => { const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,200,110,.9)"); gr.addColorStop(0.35, "rgba(255,170,70,.4)"); gr.addColorStop(1, "rgba(255,150,50,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); });
+    const cols = [0xe8442a, 0xf2a020, 0xf2d040, 0xd83a7a, 0x3aa0d8];
+    let n = 0;
+    for (const [x1, y1, x2, y2] of d.lanterns ?? []) {
+      const ax = x1 * sx, ay = y1 * sy, bx = x2 * sx, by = y2 * sy, sag = Math.hypot(bx - ax, by - ay) * 0.12;
+      const at = (k: number): [number, number] => [ax + (bx - ax) * k, ay + (by - ay) * k + Math.sin(k * Math.PI) * sag];
+      const line = new Graphics(); line.moveTo(ax, ay); for (let k = 0.05; k <= 1.001; k += 0.05) line.lineTo(...at(k)); line.stroke({ color: 0x2a1e14, width: 0.35, alpha: 0.8 });
+      this.festive.addChild(line);
+      const count = Math.max(3, Math.round(Math.hypot(bx - ax, by - ay) / 9));
+      for (let i = 1; i < count; i++) {
+        const [lx, ly] = at(i / count), col = cols[n++ % cols.length], ph = n * 1.7;
+        const g2 = new Sprite(glow); g2.anchor.set(0.5); g2.blendMode = "add"; g2.scale.set(0.28); g2.position.set(lx, ly + 2.2);
+        const lan = new Graphics().roundRect(-1.3, 0, 2.6, 3.2, 1.1).fill(col).rect(-0.8, -0.4, 1.6, 0.5).fill(0x2a1e14); lan.position.set(lx, ly);
+        this.festive.addChild(g2, lan);
+        this.anim.push((_dt, t) => { lan.rotation = Math.sin(t * 1.6 + ph) * 0.12; g2.alpha = 0.75 + Math.sin(t * 7 + ph) * 0.15; });
+      }
+    }
+    this.festive.visible = false; this.over.addChild(this.festive);
+    for (const c of d.crowd ?? []) {
+      const tex = this.figTex[c.file] ?? (await Assets.load<Texture>(base + c.file)); this.figTex[c.file] = tex;
+      const body = makePuppet(tex, this.rig[c.file]), hh = this.rig[c.file]?.bot ?? tex.height, k = (c.h * sy) / hh;
+      body.scale.set(c.flip ? -k : k, k); if (c.tint) for (const ch of body.children) (ch as Container).tint = Number.parseInt(c.tint.slice(1), 16);
+      const v = new Container(), sh = new Sprite(T.shadow); sh.anchor.set(0.5); sh.scale.set((c.h * sy) / 90, (c.h * sy) / 180); sh.alpha = 0.7; v.addChild(sh, body);
+      v.position.set(c.x * sx, c.y * sy); v.visible = false; const ph = Math.random() * 7;
+      this.anim.push((_dt, t) => { body.y = -Math.max(0, Math.sin(t * 3 + ph)) * 0.6; }); // bobbing, cheering
+      this.crowd.push(v); this.depth.push({ view: v, feet: v.y });
+    }
     this.ready = true;
   }
+
+  /** Lantern Night: lanterns lit (from sundown that night), and the crowd while the contest is on. */
+  setFestival(lanterns: boolean, crowd: boolean): void { this.festive.visible = lanterns; for (const c of this.crowd) c.visible = crowd; }
 
   /** A painted figure for this look, or null (then the pixel sprite stays). */
   figure(look: string): Fig | null {
