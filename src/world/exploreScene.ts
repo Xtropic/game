@@ -187,7 +187,11 @@ export class ExploreScene implements Scene, StoryHost {
   private settle = false;
   private screen = { w: 0, h: 0 };
   /** Whole-number zoom; the world map is shown one step further out, so more of the country is in view. */
-  private zoomFor(w: number, h: number): number { const z = h > w ? Math.max(1, Math.round(w / 190)) : Math.max(1, Math.floor(Math.min(w / VIEW_W, h / VIEW_H))); return this.map?.file.world ? Math.max(1, z - 1) : z; }
+  private zoomFor(w: number, h: number): number {
+    // God Lee's painted maps are high-definition art, so the zoom needn't be a whole number: show about 9 tiles
+    // of height in landscape and about 7 tiles of width in portrait, so Lee stays big on a phone as well as a TV.
+    if (GODLEE && !this.map?.file.world) return Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : 9) * TILE)); // a phone on its side: closer still
+    const z = h > w ? Math.max(1, Math.round(w / 190)) : Math.max(1, Math.floor(Math.min(w / VIEW_W, h / VIEW_H))); return this.map?.file.world ? Math.max(1, z - 1) : z; }
   private regionNow: string | null = null;
   private untilEncounter = 0;
   private fog = new Graphics();
