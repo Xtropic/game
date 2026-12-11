@@ -72,6 +72,31 @@
    "granny": {
     "file": "granny.webp",
     "h": 1.8
+   },
+   "nan": {
+    "file": "nan.webp",
+    "h": 1.4,
+    "still": true
+   },
+   "kade": {
+    "file": "kade.webp",
+    "h": 1.5
+   },
+   "pip": {
+    "file": "pip.webp",
+    "h": 0.95
+   },
+   "brakk": {
+    "file": "brakk.webp",
+    "h": 2.5
+   },
+   "wren": {
+    "file": "wren.webp",
+    "h": 2.05
+   },
+   "fen": {
+    "file": "fen.webp",
+    "h": 1.55
    }
   }
  },
