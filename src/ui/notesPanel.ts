@@ -2,7 +2,7 @@
 // God Lee's notebook has tabs (Notes, Big ideas, Combo Book, Hats, Ranks): left/right (or LB/RB) switch, up/down scroll.
 import { keyFor, type Input } from "../core/input";
 import { device } from "../core/device";
-import { Container, Graphics, Text } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
 import { TERMS } from "../story/terms";
 import { GODLEE } from "../edition/edition";
 import { REACTIONS } from "../battle/rules";
@@ -10,7 +10,7 @@ import { HATS } from "../edition/hats";
 import { MINIGAMES, RANK_NAMES } from "../edition/minigames";
 
 interface Entry { title: string; text: string; dim?: boolean; }
-interface Tab { name: string; empty: string; entries: Entry[]; }
+interface Tab { name: string; empty: string; entries: Entry[]; /** A picture page (Lee's map): image layers, bottom first. */ image?: string[]; }
 
 /** Partner and form moves that also count as reactions in the Combo Book. */
 const EXTRA_COMBOS: { name: string; science: string }[] = [
@@ -51,6 +51,17 @@ export class NotesPanel {
     return true;
   }
 
+  private drawImage(tab: Tab, x: number, y: number, w: number, h: number): void {
+    const want = this.tab, layers = tab.image ?? [];
+    Promise.all(layers.map((u) => Assets.load<Texture>(u))).then((texs) => {
+      if (!this.open || this.tab !== want) return;
+      for (const t of texs) {
+        const sp = new Sprite(t), k = Math.min(w / t.width, h / t.height);
+        sp.scale.set(k); sp.x = x + (w - t.width * k) / 2; sp.y = y + (h - t.height * k) / 2; this.view.addChild(sp);
+      }
+    }).catch(() => { /* the map didn't load: the page just stays empty */ });
+  }
+
   private draw(): void {
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
     const { w, h } = this, tab = this.tabs[this.tab];
@@ -73,6 +84,7 @@ export class NotesPanel {
       });
       y += 36;
     }
+    if (tab.image) { this.drawImage(tab, x0 + 12, y, W - 24, y0 + H - y - 12); return; }
     if (!tab.entries.length) { const e = new Text({ text: tab.empty, style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#a89a80", wordWrap: true, wordWrapWidth: W - 40 } }); e.x = x0 + 20; e.y = y; this.view.addChild(e); return; }
     if (this.scroll > 0) { const more = new Text({ text: "▲ more above", style: { fontFamily: "Georgia, serif", fontSize: 12, fill: "#a89a80" } }); more.x = x0 + W - more.width - 20; more.y = y - 16; this.view.addChild(more); }
     let shown = this.scroll;
@@ -85,10 +97,17 @@ export class NotesPanel {
   }
 }
 
+// Lee's map of Haloria (public-godlee/map, made by tools: see /mnt/project-files/god-lee/world-map/map.py):
+// the base sheet, plus a layer inked on for each hidden realm Lee has found (flag realm.<id>).
+const HIDDEN_REALMS = ["underroot", "skyreef", "sunken"];
+const mapUrl = (n: string): string => `${import.meta.env.BASE_URL}map/${n}.webp`;
+
+
 function godleeTabs(learned: (id: string) => boolean, f: Record<string, unknown>): Tab[] {
   const known = TERMS.filter((t) => learned(t.id));
   const combos = [...REACTIONS.map((r) => ({ name: r.name, science: r.science })), ...EXTRA_COMBOS];
   return [
+    { name: "Map", empty: "", entries: [], image: [mapUrl("haloria"), ...HIDDEN_REALMS.filter((r) => f[`realm.${r}`]).map((r) => mapUrl(`found-${r}`))] },
     { name: "Notes", empty: "Nothing yet. Pages fill in as Lee learns things.", entries: known.filter((t) => !t.name.startsWith("Big idea")).map((t) => ({ title: t.name, text: t.note })) },
     { name: "Big ideas", empty: "No big ideas yet. The great thinkers turn up as the story goes on.", entries: known.filter((t) => t.name.startsWith("Big idea")).map((t) => ({ title: t.name.replace(/^Big idea: /, ""), text: t.note })) },
     { name: "Combo Book", empty: "", entries: combos.map((c) => f[`combo.${c.name}`] ? { title: c.name, text: c.science } : { title: "???", text: "Not found yet. Mix two tricks on one foe and see what happens.", dim: true }) },
