@@ -330,5 +330,50 @@
   ],
   "S": 1,
   "ground": "ground.webp"
+ },
+ "gl-cloudspire": {
+  "dir": "cloudspire/",
+  "space": [
+   34,
+   24
+  ],
+  "S": 1,
+  "ground": "ground.webp"
+ },
+ "gl-skytrail": {
+  "dir": "skytrail/",
+  "space": [
+   32,
+   14
+  ],
+  "S": 1,
+  "ground": "ground.webp"
+ },
+ "gl-arena": {
+  "dir": "arena/",
+  "space": [
+   22,
+   16
+  ],
+  "S": 1,
+  "ground": "ground.webp"
+ },
+ "gl-ferry": {
+  "dir": "ferry/",
+  "space": [
+   18,
+   10
+  ],
+  "S": 1,
+  "ground": "ground.webp"
+ },
+ "gl-teashop": {
+  "dir": "teashop/",
+  "space": [
+   11,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp"
  }
 }
