@@ -1,4 +1,72 @@
 {
+ "_people": {
+  "dir": "people/",
+  "rig": "rig.json",
+  "figs": {
+   "rhea": {
+    "file": "lee.webp",
+    "h": 1.66
+   },
+   "ash": {
+    "file": "charlee.webp",
+    "h": 0.83,
+    "dog": true
+   },
+   "fisher": {
+    "file": "npc1.webp",
+    "h": 1.66
+   },
+   "baker": {
+    "file": "npc0.webp",
+    "h": 1.55
+   },
+   "kid": {
+    "file": "npc2.webp",
+    "h": 1.2
+   },
+   "pottle": {
+    "file": "npc3.webp",
+    "h": 1.83
+   },
+   "mum": {
+    "file": "mum.webp",
+    "h": 1.62
+   },
+   "dad": {
+    "file": "dad.webp",
+    "h": 1.8
+   },
+   "jude": {
+    "file": "jude.webp",
+    "h": 1.05
+   },
+   "loughlan": {
+    "file": "loughlan.webp",
+    "h": 1.15,
+    "still": true
+   },
+   "mayor": {
+    "file": "mayor.webp",
+    "h": 1.75
+   },
+   "mo": {
+    "file": "mo.webp",
+    "h": 1.3
+   },
+   "bertram": {
+    "file": "bertram.webp",
+    "h": 2.05
+   },
+   "scout": {
+    "file": "scout.webp",
+    "h": 1.75
+   },
+   "skarra": {
+    "file": "skarra.webp",
+    "h": 1.9
+   }
+  }
+ },
  "gl-puddlebrook": {
   "dir": "puddlebrook/",
   "space": [
@@ -9,7 +77,6 @@
   "ground": "ground.webp",
   "fronts": "fronts.json",
   "foliage": "foliage.json",
-  "rig": "rig.json",
   "sea": 680,
   "foamY": 676,
   "well": [
@@ -74,33 +141,6 @@
     160
    ]
   ],
-  "figs": {
-   "rhea": {
-    "file": "lee.webp",
-    "h": 58
-   },
-   "ash": {
-    "file": "charlee.webp",
-    "h": 29,
-    "dog": true
-   },
-   "fisher": {
-    "file": "npc1.webp",
-    "h": 58
-   },
-   "baker": {
-    "file": "npc0.webp",
-    "h": 54
-   },
-   "kid": {
-    "file": "npc2.webp",
-    "h": 42
-   },
-   "pottle": {
-    "file": "npc3.webp",
-    "h": 64
-   }
-  },
   "lanterns": [
    [
     485,
@@ -253,5 +293,34 @@
     "tint": "#e8ffe0"
    }
   ]
+ },
+ "gl-cliffpath": {
+  "dir": "cliffpath/",
+  "space": [
+   34,
+   12
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "sea": 9.75,
+  "foamY": 9.6
+ },
+ "gl-quarry": {
+  "dir": "quarry/",
+  "space": [
+   22,
+   16
+  ],
+  "S": 1,
+  "ground": "ground.webp"
+ },
+ "gl-shed": {
+  "dir": "shed/",
+  "space": [
+   10,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp"
  }
 }

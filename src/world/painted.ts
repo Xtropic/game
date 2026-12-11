@@ -10,23 +10,33 @@ import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, Dis
 
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
-  fronts?: string; foliage?: string; rig?: string;
+  fronts?: string; foliage?: string;
   sea?: number; foamY?: number; well?: [number, number]; flags?: [number, number][];
   chimneys?: [number, number][]; flowers?: [number, number][];
-  /** look id -> painting file and height in painting-space units. */
-  figs?: Record<string, { file: string; h: number; dog?: boolean }>;
   /** Festival dressing (Lantern Night): strings of paper lanterns between these points, and a crowd. */
   lanterns?: [number, number, number, number][];
   crowd?: { file: string; x: number; y: number; h: number; flip?: boolean; tint?: string }[];
 }
 interface RigInfo { w: number; h: number; crotch: number; knee: number; split: number; bot: number; stance?: { hipL?: number; hipR?: number; L?: number; R?: number; flip?: number } }
 
+/** The painted cast, shared by every place: look id -> painting (in people/), height in tiles; a dog walks on
+ *  leg pairs, a still figure (the pram) doesn't walk. */
+interface PeopleDef { dir: string; rig: string; figs: Record<string, { file: string; h: number; dog?: boolean; still?: boolean }>; }
+let PEOPLE: PeopleDef = { dir: "people/", rig: "rig.json", figs: {} };
+let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
 let BASE = "painted/";
 export async function loadPaintedIndex(base = "painted/"): Promise<void> {
   BASE = base;
-  try { const r = await fetch(base + "index.json"); if (r.ok) INDEX = await r.json(); } catch { /* no paintings: tiles it is */ }
+  try {
+    const r = await fetch(base + "index.json"); if (!r.ok) return;
+    const all = await r.json() as Record<string, unknown>;
+    if (all._people) PEOPLE = all._people as PeopleDef; delete all._people; INDEX = all as Record<string, PaintedDef>;
+    const rr = await fetch(base + PEOPLE.dir + PEOPLE.rig); if (rr.ok) RIGS = await rr.json();
+  } catch { /* no paintings: tiles it is */ }
 }
+const peopleTex: Record<string, Promise<Texture>> = {};
+const personTex = (file: string): Promise<Texture> => (peopleTex[file] ??= Assets.load<Texture>(BASE + PEOPLE.dir + file));
 export const paintedMap = (id: string): PaintedDef | undefined => INDEX[id];
 
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): Texture => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); return Texture.from(c); };
@@ -112,15 +122,14 @@ export class PaintedPlace {
   /** Loads every picture; until then the scene keeps its tiles. */
   async load(): Promise<void> {
     const d = this.def, base = BASE + d.dir, T = fxTextures();
-    const [ground, fronts, foliage, rig] = await Promise.all([
+    const [ground, fronts, foliage] = await Promise.all([
       Assets.load<Texture>(base + d.ground),
       d.fronts ? fetch(base + d.fronts).then((r) => r.json() as Promise<{ f: string; x: number; y: number; base: number; k: number }[]>) : Promise.resolve([]),
       d.foliage ? fetch(base + d.foliage).then((r) => r.json() as Promise<{ f: string; x: number; y: number; k: number }[]>) : Promise.resolve([]),
-      d.rig ? fetch(base + d.rig).then((r) => r.json() as Promise<Record<string, RigInfo>>) : Promise.resolve({} as Record<string, RigInfo>),
     ]);
-    this.rig = rig;
-    const figs = Object.values(d.figs ?? {}), files = [...new Set(figs.map((f) => f.file))];
-    const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => Assets.load<Texture>(base + f)),
+    this.rig = RIGS;
+    const files = [...new Set([...Object.values(PEOPLE.figs).map((f) => f.file), ...(d.crowd ?? []).map((c) => c.file)])];
+    const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => personTex(f)),
       d.well ? Assets.load<Texture>(base + "well.webp") : Promise.resolve(null), d.flags?.length ? Assets.load<Texture>(base + "flag.webp") : Promise.resolve(null)]);
     const frontTex = loaded.slice(0, fronts.length) as Texture[], folTex = loaded.slice(fronts.length, fronts.length + foliage.length) as Texture[];
     files.forEach((f, i) => { this.figTex[f] = loaded[fronts.length + foliage.length + i] as Texture; });
@@ -190,7 +199,7 @@ export class PaintedPlace {
     }
     this.festive.visible = false; this.over.addChild(this.festive);
     for (const c of d.crowd ?? []) {
-      const tex = this.figTex[c.file] ?? (await Assets.load<Texture>(base + c.file)); this.figTex[c.file] = tex;
+      const tex = this.figTex[c.file];
       const body = makePuppet(tex, this.rig[c.file]), hh = this.rig[c.file]?.bot ?? tex.height, k = (c.h * sy) / hh;
       body.scale.set(c.flip ? -k : k, k); if (c.tint) for (const ch of body.children) (ch as Container).tint = Number.parseInt(c.tint.slice(1), 16);
       const v = new Container(), sh = new Sprite(T.shadow); sh.anchor.set(0.5); sh.scale.set((c.h * sy) / 90, (c.h * sy) / 180); sh.alpha = 0.7; v.addChild(sh, body);
@@ -206,10 +215,10 @@ export class PaintedPlace {
 
   /** A painted figure for this look, or null (then the pixel sprite stays). */
   figure(look: string): Fig | null {
-    const f = this.def.figs?.[look], tex = f && this.figTex[f.file]; if (!f || !tex) return null;
-    const rig = this.rig[f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
-    const hh = rig ? rig.bot - 0 : tex.height, scale = (f.h * this.sy) / hh;
-    const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set((f.h * this.sy) / (f.dog ? 40 : 90), (f.h * this.sy) / (f.dog ? 90 : 180)); sh.alpha = 0.8;
+    const f = PEOPLE.figs[look], tex = f && this.figTex[f.file]; if (!f || !tex) return null;
+    const rig = f.still ? undefined : this.rig[f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
+    const px = f.h * 16, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
+    const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set(px / (f.dog ? 40 : 90), px / (f.dog ? 90 : 180)); sh.alpha = 0.8;
     body.scale.set(scale); view.addChild(sh, body);
     return { view, body, flip: rig?.stance?.flip ?? 1, base: scale, face: 1, walk: 0, amt: 0 };
   }
