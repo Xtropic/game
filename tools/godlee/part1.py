@@ -264,7 +264,7 @@ S["contest"] = [
     say("bertram", "Six years. SIX Golden Wicks. And now it's gone to the moon."),
     n("He sinks slowly to his knees in the middle of the square, like a very sad tent."),
     say("bertram", "Not a wick. Not a lantern. I've got... I've got... nothing left!"),
-    sfx("squeal"),
+    sfx("nothingleft"),
     n("And then a noise comes out of him that nobody in Puddlebrook will ever forget. High. Long. Wobbly. Like a kettle that has just been told some very bad news."),
     n("Mr Pottle pats him on the head."),
     say("pottle", "Hmm."),

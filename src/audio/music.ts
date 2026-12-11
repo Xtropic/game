@@ -366,7 +366,22 @@ export const TRACK_NAMES = (): string[] => Object.keys(TRACKS);
 /** Which track plays: the scene's mood first (set by the story while a scene plays), then the mood of the story
  *  at this stage, then the place's own music. The music always says how the moment should feel. */
 /** Comedy noises for story scenes: a slide-whistle squeal, a burp, a trump. Synthesised, no recordings. */
+/** God Lee's private build: Mathew's own clip for Big Bertram's wobble (public-godlee/sfx). Played through the
+ *  effects bus so sound on/off and the effects level apply; falls back to the synth squeal if it can't load.
+ *  CLIP_FROM/CLIP_TO trim it (seconds; 0 = the whole clip). */
+const CLIP_FROM = 0, CLIP_TO = 0;
+let clipEl: HTMLAudioElement | undefined;
 export const FUNNY = {
+  nothingleft(): void {
+    const a = audio.ctx; if (!a) return;
+    try {
+      if (!clipEl) { clipEl = new Audio(import.meta.env.BASE_URL + "sfx/nothing-left.mp3"); clipEl.preload = "auto"; a.createMediaElementSource(clipEl).connect(audio.sfxBus); }
+      const el = clipEl; el.currentTime = CLIP_FROM;
+      el.onerror = () => FUNNY.squeal();
+      el.ontimeupdate = CLIP_TO ? () => { if (el.currentTime >= CLIP_TO) el.pause(); } : null;
+      el.play().catch(() => FUNNY.squeal());
+    } catch { FUNNY.squeal(); }
+  },
   /** A big man's wobble ending in a long, high, wavering kettle squeal. */
   squeal(): void {
     const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();

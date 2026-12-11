@@ -7,3 +7,4 @@ tools/voice/refs/.done/
 __pycache__/
 .vo-new/
 dist-godlee
+public-godlee/sfx/nothing-left.mp3
