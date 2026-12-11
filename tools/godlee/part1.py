@@ -30,13 +30,13 @@ def choose(prompt, *options): return {"choose": prompt, "options": list(options)
 LEE, CHARLEE = "rhea", "ash"
 
 cast = {
-    LEE: "Lee", CHARLEE: "Charlee", "mum": "Mum", "dad": "Daddy", "jude": "Jude", "loughlan": "Loughlan",
+    LEE: "Lee", CHARLEE: "Charlee", "mum": "Orla", "dad": "Daddy", "jude": "Jude", "loughlan": "Loughlan",
     "mayor": "Mayor Pennyworth", "bertram": "Big Bertram",
     "scout": "Gloom scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl", "pottle": "Mr Pottle",
 }
 
 objectives = {
-    "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Mum.",
+    "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla (Mum).",
     "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
     "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
     "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
@@ -107,7 +107,7 @@ S["shedDoor"] = [
 # ---------------- Puddlebrook in the morning ----------------
 S["mum"] = [
     iff({"stage": "g1"}, [
-        n("Mum is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."),
+        n("Orla is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."),
         say("mum", "There he is. The inventor. Did you sleep in that shed again?"),
         say(LEE, "A bit. It's finished, Mum. The Launcher."),
         say("mum", "Is it the one that set fire to Daddy's eyebrows?"),
@@ -115,7 +115,7 @@ S["mum"] = [
         say("mum", "Then go on, take it to the Mayor before the square fills up. And Lee? Whatever happens tonight, I'm proud of you."),
         say(LEE, "Mum. Nothing's happened yet."),
         say("mum", "I'm getting it in early."),
-        n("Mum checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."),
+        n("Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."),
         say("mum", "A solicitor reads the small print, Lee. So: safety fuse. Charlee nowhere near it. Promise?"),
         say(LEE, "Promise."),
         n("Loughlan grabs Lee's finger and won't let go. It takes a whole minute to get it back."),
@@ -485,7 +485,7 @@ S["afterBurst"] = [
 ]
 S["wakeAfter"] = [
     mood("tender"),
-    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Mum is sitting on the crate. Daddy is standing in the doorway."),
+    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Orla is sitting on the crate. Daddy is standing in the doorway."),
     say("mum", "There he is."),
     say(LEE, "Is Charlee okay?"),
     say("dad", "Charlee is fine. Charlee has eaten a whole pie to calm his nerves. Lee... what happened out there?"),
@@ -493,7 +493,7 @@ S["wakeAfter"] = [
     say("mum", "The tower's gone, love. Nobody was hurt. But people are frightened."),
     say("dad", "The Mayor's asking questions. About the star."),
     say("mum", "And nobody is answering any questions without their solicitor present. Which is me. So the Mayor can wait."),
-    n("Mum shifts baby Loughlan on her shoulder. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."),
+    n("Orla shifts baby Loughlan on her shoulder. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."),
     say(LEE, "Whose hat is that?"),
     say("mum", "Mrs Crumb's. And the green one in the pram is Old Salt's, and the stripy one is the Mayor's winter hat. He's been collecting all morning."),
     say("dad", "Everyone came round to see if you were all right. Nobody left with their hat."),
@@ -528,7 +528,7 @@ S["wakeAfter"] = [
            ])),
     say("mum", "Lee. That woman will come back. Not for the star this time. For you. And next time half the town might be standing in the way."),
     say("dad", "Then he can't be here when she does. And whoever drew this might know what's happening to him. Nobody here does."),
-    n("Mum looks at Daddy for a long time. Then she looks at Lee, the way she looks at papers she's about to sign."),
+    n("Orla looks at Daddy for a long time. Then she looks at Lee, the way she looks at papers she's about to sign."),
     say("mum", "Terms. You write home every week. You eat something green. You do NOT fly anything you built yourself. And Daddy takes you on the sky-ferry and hands you to whoever drew this, personally."),
     say(LEE, "...Deal."),
     say("dad", "I'll pack the snacks. And the dog's snacks. And the snacks for the dog's snacks."),

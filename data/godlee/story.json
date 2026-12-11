@@ -51,7 +51,7 @@
  "cast": {
   "rhea": "Lee",
   "ash": "Charlee",
-  "mum": "Mum",
+  "mum": "Orla",
   "dad": "Daddy",
   "jude": "Jude",
   "loughlan": "Loughlan",
@@ -66,7 +66,7 @@
   "pottle": "Mr Pottle"
  },
  "objectives": {
-  "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Mum.",
+  "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla (Mum).",
   "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
   "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
   "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
@@ -889,7 +889,7 @@
     "then": [
      {
       "say": "",
-      "text": "Mum is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."
+      "text": "Orla is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."
      },
      {
       "say": "mum",
@@ -921,7 +921,7 @@
      },
      {
       "say": "",
-      "text": "Mum checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."
+      "text": "Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."
      },
      {
       "say": "mum",
@@ -2278,7 +2278,7 @@
    },
    {
     "say": "",
-    "text": "Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Mum is sitting on the crate. Daddy is standing in the doorway."
+    "text": "Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Orla is sitting on the crate. Daddy is standing in the doorway."
    },
    {
     "say": "mum",
@@ -2310,7 +2310,7 @@
    },
    {
     "say": "",
-    "text": "Mum shifts baby Loughlan on her shoulder. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."
+    "text": "Orla shifts baby Loughlan on her shoulder. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."
    },
    {
     "say": "rhea",
@@ -2444,7 +2444,7 @@
    },
    {
     "say": "",
-    "text": "Mum looks at Daddy for a long time. Then she looks at Lee, the way she looks at papers she's about to sign."
+    "text": "Orla looks at Daddy for a long time. Then she looks at Lee, the way she looks at papers she's about to sign."
    },
    {
     "say": "mum",
