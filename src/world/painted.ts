@@ -18,6 +18,7 @@ export interface PaintedDef {
   crowd?: { file: string; x: number; y: number; h: number; flip?: boolean; tint?: string }[];
 }
 interface RigInfo { w: number; h: number; crotch: number; knee: number; split: number; bot: number; stance?: { hipL?: number; hipR?: number; L?: number; R?: number; flip?: number;
+  /** A leg the painting has shorter (its sole above the other's): its thigh is drawn this many px longer. */ extendL?: number; extendR?: number;
   /** A foot the painting has pointing backwards (a 3/4 pose): below y it is mirrored about the ankle's x, so both toes lead. */ turnFoot?: { leg: "L" | "R"; y: number; ankle: number } } }
 
 /** The painted cast, shared by every place: look id -> painting (in people/), height in tiles; a dog walks on
@@ -78,8 +79,9 @@ function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
   const leg = (x0: number, x1: number, hx?: number, which?: "L" | "R"): Leg => {
     const hipX = hx ?? (x0 + x1) / 2;
     const thigh = new Container() as Leg; thigh.position.set(hipX, top);
-    const ts = new Sprite(fr(x0, top, x1 - x0, rig.knee + 3 - top)); ts.x = x0 - hipX; thigh.addChild(ts);
-    const shin = new Container(); shin.position.set(0, rig.knee - top);
+    const ext = (which === "L" ? st.extendL : which === "R" ? st.extendR : 0) ?? 0;
+    const ts = new Sprite(fr(x0, top, x1 - x0, rig.knee + 3 - top)); ts.x = x0 - hipX; ts.scale.y = (rig.knee + 3 - top + ext) / (rig.knee + 3 - top); thigh.addChild(ts);
+    const shin = new Container(); shin.position.set(0, rig.knee - top + ext);
     const tf = st.turnFoot && st.turnFoot.leg === which && st.turnFoot.y > rig.knee && st.turnFoot.y < H ? st.turnFoot : undefined;
     const cut = tf ? tf.y : H;
     const ss = new Sprite(fr(x0, rig.knee, x1 - x0, Math.min(H, cut + 2) - rig.knee)); ss.x = x0 - hipX; shin.addChild(ss);

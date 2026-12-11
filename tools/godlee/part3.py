@@ -1,0 +1,585 @@
+"""God Lee, Part 3 "The lighthouse": lighting the old lamp, a visit home (Grandad and Granny), Greyford gone grey and
+Hetty on the swing, the map room, Clanghammer's great engine and the battle for the pass, Brakk's three trials,
+Captain Marisol Lost in the fog, and the first meeting of the Lantern Council.
+Called from part1.py with its globals. Facts must be true. Nothing here explains what comes later (Kade's lies are
+shown, never explained; Charlee's warm stone is only a warm stone)."""
+
+
+def add(G):
+    say, n, stage, run, fade, goto, sett, toast, mood, iff, opt, choose, sfx = (G[k] for k in (
+        "say", "n", "stage", "run", "fade", "goto", "sett", "toast", "mood", "iff", "opt", "choose", "sfx"))
+    actor, unit = G["actor"], G["unit"]
+    S, actors, steps, zones, objectives, goals, cast = (G[k] for k in ("S", "actors", "steps", "zones", "objectives", "goals", "cast"))
+    LEE = G["LEE"]
+    LH, LAMP, PB, GV, CH = "gl-lighthouse", "gl-lamproom", "gl-puddlebrook", "gl-greyvillage", "gl-clanghammer"
+    chair = lambda who: sett(**{"chair." + who: True})
+    def when(o, cond): o = dict(o); o["when"] = cond; return o
+
+    cast.update({"grandad": "Grandad", "granny": "Granny", "snooze": "Forewoman Snooze", "marisol": "Captain Marisol Lost",
+                 "hetty": "Hetty", "hettymum": "Hetty's mum", "riveter": "A riveter", "greyfolk": "A villager"})
+
+    objectives.update({
+        "g30": "Light the old lighthouse lamp (the tower, top left).",
+        "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
+        "g32": "Greyford has gone grey. Find out why.",
+        "g33": "Look through the map room shelves, top of the tower.",
+        "g34": "Fly to Clanghammer and get the great engine going.",
+        "g35": "Fog on the harbour. Someone's ringing a ship's bell (the jetty).",
+        "g36": "The council is gathering at the round table, top of the tower.",
+    })
+    goals.update({
+        "g30": {LH: [6, 6], LAMP: [8, 2]},
+        "g31": {LH: [17, 18], LAMP: [6, 9], PB: [31, 12]},
+        "g32": {GV: [11, 8]},
+        "g33": {GV: [23, 8], LH: [6, 6], LAMP: [2, 2]},
+        "g34": {LH: [17, 18], LAMP: [6, 9], CH: [15, 8]},
+        "g35": {CH: [0, 11], LH: [16, 17], LAMP: [6, 9]},
+        "g36": {LH: [6, 6], LAMP: [6, 6]},
+    })
+
+    # ---------------- the lighthouse ----------------
+    S["toLighthouse"] = [
+        fade("The far edge of Cloudspire."),
+        sett(light="day"),
+        goto(LH, 6, 8, "up"),
+        stage("g30"),
+        mood("hope"),
+        n("The lighthouse stands on a grassy headland at the very end of the mountain, where the clouds wash against the cliffs like surf. Its paint has peeled. Its windows are thick with salt."),
+        say("nan", "Built by Lightkeepers, three hundred years ago. A light for ships, and for anyone else who's lost. Dark for a hundred years now."),
+        n("Kade ties his sky-boat to the old jetty. He hasn't said much since the Clash."),
+        say("kade", "I'll stay. If that's all right. I can fly you anywhere you need."),
+        say("nan", "Of course it's all right. The more the merrier. Lee, the lamp's at the top of the tower. Go and see what you make of it."),
+    ]
+    S["lamp"] = [
+        iff({"stage": "g30"}, [
+            mood("lull"),
+            n("At the top of the tower sits the great lamp. Round it is a huge glass cage, taller than Lee, made of rings and rings of glass like a giant beehive."),
+            say(LEE, "It's a Fresnel lens! A Frenchman called Augustin Fresnel worked it out two hundred years ago."),
+            say(LEE, "A normal lens that strong would be as thick as a wall. He cut it into thin rings, each one bending the light a little, so it all comes out in one beam."),
+            say("nan", "Clever man. But a lens can't make light. It needs a flame in the middle."),
+            n("Lee looks at his hand. Then at the empty lamp."),
+            choose("How does Lee light the lamp?",
+                   opt("Hold a small, steady Spark in the middle", [
+                       n("He stands inside the lens and holds out his palm. A little golden Spark, steady as a candle."),
+                       n("The lens catches it, bends it, gathers it. A beam of gold shoots out across the clouds, so bright that birds turn to look."),
+                   ]),
+                   opt("Pour everything in, as bright as he can", [
+                       n("Lee screws up his face and pushes. The light flares, wild and white. The lens flings it everywhere and nowhere, a great useless glare."),
+                       n("He stops. Breathes. Remembers the mirror. It's not about making more light; it's about pointing it. A small, steady Spark."),
+                       n("The lens gathers it into one beam of gold that shoots out across the clouds, so bright that birds turn to look."),
+                   ])),
+            n("All along the edge of Cloudspire, people come out of their houses to look. The lighthouse is lit."),
+            say("nan", "Well. Look at that."),
+            n("She turns to the round table in the middle of the room. Seven old chairs stand round it, thick with dust. She wipes one with her sleeve and sits."),
+            say("nan", "The Lantern Council. Once, seven people sat here and looked after all of Haloria. A keeper, a guard captain, a strategist, a quartermaster, a spymaster, a herald and a healer."),
+            say("nan", "This one's the keeper's chair. I'll take it. The other six are empty. Fill them, Lee. Find people worth having."),
+            chair("nan"),
+            toast("The Lantern Council: fill its seven chairs."),
+            fade("That night."),
+            sett(light="night"),
+            n("Lee falls asleep at the top of the tower, under the slow turning of the light."),
+            n("Charlee has carried something all the way from Puddlebrook in his mouth: a smooth, egg-shaped stone from the quarry. He curls round it on the rug, the way he does with his favourite things. It's warm. Warmer than a stone has any right to be."),
+            fade("Morning."),
+            sett(light="day"),
+            say("kade", "Lee! Nan says you've earned a day off. Want me to fly you home? Just for a visit?"),
+            mood(""),
+            stage("g31"),
+        ], [n("The great lamp turns slowly, throwing its beam far out over the clouds.")]),
+    ]
+    S["islandMaker"] = [
+        n("A stone basin of clear water stands by the window. In the middle is a tiny island, no bigger than a dinner plate, with one tiny tree."),
+        n("Carved round the rim, in old letters: MAKE."),
+        n("Lee pokes the island. Nothing happens. Charlee sniffs the water and sneezes."),
+    ]
+    S["mapRoom"] = [
+        iff({"stage": "g33"}, [
+            mood("hope"),
+            n("The shelves are crammed with rolled-up maps: hundreds of them, brown and crackly, tied with faded ribbon."),
+            n("Lee unrolls the torn page from Nan's journal next to them. In Nan's handwriting, it lists three places, each with a little star."),
+            say(LEE, "\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\""),
+            say("nan", "Lightwells. Places where the Old Light pools, like rainwater in a dip. I wrote that list fifty years ago."),
+            say(LEE, "And they've got your journal. They're going down the list. Greyford was first."),
+            n("Lee finds an old map of the mountains below Cloudspire. A road zig-zags down to a town built into a cliff, all chimneys: Clanghammer."),
+            say(LEE, "Then Clanghammer's next. Kade, can your boat get there?"),
+            say("kade", "My boat can get anywhere. Probably."),
+            sett(glPassChart=True, **{"found.clanghammer": True}),
+            stage("g34"),
+            mood(""),
+        ], [n("Old maps of Haloria, hundreds of them. Lee could look at them for hours.")]),
+    ]
+    S["nanLH"] = [
+        iff({"stage": "g31"}, [say("nan", "Go home, dear. Hug everybody. Twice.")], [
+            iff({"stage": "g34"}, [say("nan", "Clanghammer's full of engineers. Stubborn as bolts. You'll fit right in.")], [
+                iff({"stage": "g35"}, [say("nan", "Can you hear that bell? Somebody's lost in the fog.")],
+                    [say("nan", "Kettle's on. Even here.")]),
+            ]),
+        ]),
+    ]
+    S["boat"] = [
+        iff({"stage": "g30"}, [say("kade", "Light the lamp first. Nan's orders. I'm not getting told off by Nan.")], [
+            choose("Kade's sky-boat. Where to?",
+                   when(opt("Home to Puddlebrook", [run("homeVisit")]), {"stage": "g31"}),
+                   when(opt("Clanghammer", [run("toClang")]), {"stage": "g34"}),
+                   opt("Nowhere just now", [say("kade", "I'll be here. I'm always here.")])),
+        ]),
+    ]
+
+    # ---------------- a visit home ----------------
+    S["homeVisit"] = [
+        fade("Puddlebrook."),
+        sett(light="day"),
+        goto(PB, 29, 12, "left"),
+        mood("home"),
+        n("Puddlebrook looks exactly the same, and somehow smaller. The square smells of Mrs Crumb's buns."),
+        n("Orla sees him first. She drops a whole basket of washing and runs."),
+        say("mum", "LEE!"),
+        n("She hugs him so hard his cap falls off. Daddy hugs both of them. Loughlan, squashed in the middle in his sling, makes a noise like a cross kitten."),
+        iff({"flag": "glFamilyCome"}, [
+            n("Jude hides behind Orla's legs. He was at the Clash. He saw the grey ships. He looks at Lee's hands, in case they start glowing."),
+        ], [
+            n("Jude hides behind Orla's legs. He's heard the stories. He looks at Lee's hands, in case they start glowing."),
+        ]),
+        say(LEE, "Jude. It's still me. Look."),
+        n("Lee holds out his palm and makes the tiniest Spark, the size of a sweet. It hops from finger to finger."),
+        say("jude", "...Again. AGAIN. Do it on Charlee!"),
+        n("And then Jude is climbing him like a tree, and everything is all right."),
+        n("Grandad and Granny are there too. They come for Sunday dinner every week."),
+        say("granny", "Look at you! You've grown! Has he grown? He's grown."),
+        say("grandad", "Who's this, then?"),
+        say("granny", "It's Lee, love."),
+        say("grandad", "Lee! I know it's Lee. I'd know Lee anywhere. That's my cap."),
+        n("Grandad forgets nearly everything these days: his keys, his glasses, what day it is. He never forgets Lee. And the cap on Lee's head really was his, once, a long time ago."),
+        say("grandad", "Did I tell you about my hole in one? Fourteenth hole. Wind behind me."),
+        say("granny", "Every Sunday since nineteen-eighty, love."),
+        n("Granny laughs, a huge laugh that makes the pigeons take off, and goes back to peeling about a thousand potatoes."),
+        n("Kade hangs back by the boat. Orla spots him."),
+        say("mum", "And who's this? You'll stay for dinner. That's not a question. Small print."),
+        say("kade", "I... yes. Thank you."),
+        fade("Sunday dinner."),
+        n("Dinner is loud and long and wonderful. Jude puts a pea up his nose. Loughlan is passed round the table like a parcel and falls asleep in the gravy boat's general direction."),
+        n("Daddy lets out an enormous burp. Everyone pretends it didn't happen."),
+        say("jude", "DADDY DID A TRUMP AS WELL."),
+        say("dad", "Jude, we talked about this."),
+        n("Kade doesn't say much. He watches the table: the noise, the arguing, Orla wiping Jude's face, Grandad telling the hole-in-one story again. He looks like someone looking through a window at a fire."),
+        n("Charlee lays his head on Kade's knee and leaves it there."),
+        fade("After dinner."),
+        n("Jude pushes a crumpled piece of paper into Lee's hand. It's covered in brown and green crayon squiggles."),
+        say("jude", "It's a map. Of the whole world. For you."),
+        say("mum", "I helped with the writing. He told me what to put."),
+        n("Across the middle, in Orla's neat letters, is an arrow pointing at nothing in particular. It says: SECRET WAY IN."),
+        say("jude", "It's secret."),
+        say(LEE, "I'll keep it safe. Promise."),
+        sett(glCrayonMap=True, glHomeDone=True),
+        n("The square's still full. Lee could say goodbye properly before Kade's boat leaves from the east road."),
+        mood(""),
+    ]
+    S["homeLeave"] = [
+        iff({"flag": "glHomeDone"}, [
+            mood("tender"),
+            n("Orla walks him to the boat. She tucks a fresh folded note into his top pocket, the one with the button."),
+            say("mum", "Same rules. Small print."),
+            n("Jude waves until the boat is a dot. Grandad waves too, at a cloud, slightly the wrong way."),
+            fade("Kade's sky-boat, heading back up the mountain."),
+            run("greyArrive"),
+        ]),
+    ]
+    S["mayorHerald"] = [
+        iff({"not": "chair.mayor"}, [
+            say("mayor", "Lee! Our hero! I've written a speech about you. Forty pages. Nobody can hear a word of it. It's the wind, you see. It blows the words away."),
+            n("The mayor booms out a line. The breeze snatches it off across the square, and two ducks look round."),
+            choose("How can Lee help the mayor be heard?",
+                   opt("Roll a poster into a cone", [
+                       n("Lee rolls up a poster into a big cone and hands it over, narrow end first."),
+                       say(LEE, "Sound spreads out in all directions, like ripples. A cone sends more of it one way, straight ahead. It's a speaking trumpet."),
+                   ]),
+                   opt("Tell him to just shout louder", [
+                       say("mayor", "LOUDER? I AM SHOUTING!"),
+                       n("Lee thinks again, rolls up a poster into a cone and hands it over, narrow end first."),
+                       say(LEE, "Sound spreads out in all directions, like ripples. A cone sends more of it straight ahead."),
+                   ])),
+            say("mayor", "PEOPLE OF PUDDLEBROOK!"),
+            n("Every window in the square rattles. Mr Pottle drops his hammer."),
+            say("mayor", "Splendid! SPLENDID! Lee, my boy, does your council need someone to announce things? Loudly? I could be your herald. Puddlebrook can spare me. Puddlebrook would quite like a rest, actually."),
+            say(LEE, "Mr Mayor, you're hired."),
+            chair("mayor"),
+            toast("The Mayor takes the herald's chair."),
+        ], [say("mayor", "I'll be at the lighthouse by Tuesday! I'm packing my trumpet!")]),
+    ]
+    S["pottleV"] = [
+        n("Mr Pottle is mending his fence. He looks up at Lee, and then away to the east, where a faint grey smudge hangs on the horizon."),
+        say("pottle", "Hmm."),
+        n("He goes indoors and comes back with a flask of soup, and puts it in Lee's hands, and goes back to his fence."),
+    ]
+
+    # ---------------- Greyford ----------------
+    S["greyArrive"] = [
+        n("Halfway home, Kade leans over the side of the boat and points."),
+        say("kade", "That's Greyford. It wasn't grey last week."),
+        n("Down in a little valley, a whole village has gone the colour of ash: grey roofs, grey trees, grey washing on a grey line."),
+        say(LEE, "Take us down."),
+        goto(GV, 1, 7, "right"),
+        sett(light="ash"),
+        mood("dread"),
+        stage("g32"),
+        n("Nothing moves. The villagers sit on their doorsteps, grey as statues, staring at nothing."),
+        say(LEE, "Colour isn't really in things. It's in the light they bounce back. If the light's been drained away, there's nothing left to bounce."),
+        n("In the middle of the village, something stands in the well: a long grey needle, humming."),
+    ]
+    S["greyNeedle"] = [
+        iff({"stage": "g32", "not": "glNeedle"}, [
+            n("Lee walks towards the needle. Things uncurl out of the shadows round the well: thornpups, grey all over, eyes dull. And an Armada trooper left on guard."),
+            {"battle": "gl-greyford", "win": [
+                mood("lull"),
+                n("Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."),
+                n("The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
+                sett(light="day"),
+                n("People blink, and stretch, and look at each other. Somebody starts crying with relief. A dog barks."),
+                n("By the well, the trooper dropped a satchel. Inside: a torn page in Nan's handwriting. And a crayon drawing of a golden cloud with a face."),
+                say(LEE, "Kade. This is Pip's. She drew Charlee like this at the docks."),
+                n("Kade takes it. His hands aren't steady."),
+                say("kade", "She draws loads of those. It... must have blown here."),
+                say(LEE, "All the way from Cloudspire?"),
+                say("kade", "It's very windy up there."),
+                n("Charlee looks at Kade for a long time."),
+                sett(glNeedle=True, glJournalPage=True),
+                n("But not everything has its colour back. By the swing, a little girl is still sitting, grey from head to toe."),
+                mood(""),
+            ]},
+        ], [n("The broken needle lies in two pieces in the well. Someone has already planted a flower in the bucket.")]),
+    ]
+    S["hettyMum"] = [
+        iff({"flag": "glNeedle"}, [
+            mood("tender"),
+            say("hettymum", "That's my Hetty. When the needle came, I started going grey. I could feel it, cold, from my toes up."),
+            say("hettymum", "Hetty held both my hands and wouldn't let go. And the grey stopped. In me. But she..."),
+            say(LEE, "She gave you her light."),
+            say("hettymum", "Everyone else got theirs back when you broke the needle. Not her. She gave hers away. You can't drain back something that was given."),
+            mood(""),
+        ], [n("A woman stands frozen by her door, grey as a statue.")]),
+    ]
+    S["hetty"] = [
+        iff({"flag": "glNeedle", "not": "glHettyDone"}, [
+            mood("tender"),
+            n("Hetty sits on the swing, not swinging. She doesn't look up."),
+            say(LEE, "Hi. I'm Lee. That was brave, what you did for your mum."),
+            n("Nothing. The swing creaks."),
+            n("Lee remembers what Nan told him. A person can only give their light away. Nobody can take it."),
+            choose("Lee could give Hetty some of his own light. What does he do?",
+                   opt("Give her some of his light", [
+                       n("Lee takes Hetty's cold grey hands, the way she held her mum's. He lets some of his light go. Not a burst. A gift."),
+                       n("The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."),
+                       say("hetty", "Push me?"),
+                       n("Lee pushes her, high, higher. Hetty shrieks with laughter. Her mum runs out of the house with her apron over her face."),
+                       n("Lee feels cold for a moment, and a bit thin, like the end of a candle."),
+                       n("Then Charlee leans against him, warm all down one side, and the cold goes away. On the way home, Charlee sleeps the whole trip."),
+                       sett(glGaveHetty=True),
+                   ]),
+                   opt("Keep his light for the fight ahead", [
+                       say(LEE, "Hetty, I need my light. There's a whole list of places they're going to drain next. But I'll find a way to get yours back. I promise."),
+                       n("Hetty doesn't answer. The swing creaks. Her mum puts a blanket round her shoulders."),
+                       n("Lee looks back at the swing all the way to the edge of the village."),
+                       sett(glKeptLight=True),
+                   ])),
+            sett(glHettyDone=True),
+            stage("g33"),
+            mood(""),
+        ], [
+            iff({"flag": "glGaveHetty"}, [say("hetty", "Higher! HIGHER!")],
+                [iff({"flag": "glNeedle"}, [n("Hetty sits on the swing, grey and still.")], [n("A little girl sits on a swing, grey and still.")])]),
+        ]),
+    ]
+    S["greyLeave"] = [
+        iff({"stage": "g33"}, [
+            fade("Back to the lighthouse."),
+            goto(LH, 16, 15, "up"),
+            say("nan", "A page from my journal? Show me. Then go and look in the map room. If they're following my old notes, I want to know where they're going."),
+        ], [n("Not yet. Something's wrong with this village.")]),
+    ]
+
+    # ---------------- Clanghammer ----------------
+    S["toClang"] = [
+        fade("Down the mountain. Clanghammer."),
+        sett(light="day"),
+        goto(CH, 2, 11, "right"),
+        mood("dread"),
+        n("Clanghammer is a town built into a cliff: chimneys, pipes, ladders, and an enormous engine hall in the middle. It should be roaring. It's silent."),
+        n("It's cold, too. Frost on the pipes. Children are wrapped in three coats each."),
+        n("A broad woman in a leather apron strides up, carrying a spanner as long as Lee's leg."),
+        say("snooze", "Forewoman Snooze. Don't laugh. I haven't slept a wink in forty years. Who are you, and can you fix an engine?"),
+        say(LEE, "I'm Lee. And yes. Probably. What happened?"),
+        say("snooze", "Grey ships came over yesterday. Tried to drill down to the hot spring under the engine. We drove them off, but they jammed the engine first. No engine, no heat, no gate. And the Armada's marching up the pass to finish the job."),
+        say("snooze", "Engine hall's the big one. Mind the steps."),
+    ]
+    S["engine"] = [
+        iff({"stage": "g34", "not": "glGears"}, [
+            n("Inside, the great engine fills the hall: wheels taller than houses, pistons like tree trunks, all still."),
+            n("A big gear wheel has been knocked off its axle. Beside it lie two spares: a small one with ten teeth, and a big one with forty."),
+            say("snooze", "The small one goes on the motor. The big one turns the gate winch. Question is, which way round?"),
+            choose("The small gear drives the big one. What happens?",
+                   opt("The big gear turns 4 times slower, but 4 times stronger", [
+                       say(LEE, "Ten teeth push forty teeth, so the big gear turns once for every four turns of the small one. Slower, but with four times the turning force. Perfect for a heavy gate."),
+                   ]),
+                   opt("The big gear turns 4 times faster", [
+                       say(LEE, "Wait, no. The small gear has to go round four times to push all forty teeth past. So the big one turns four times slower. But four times stronger! Perfect for a heavy gate."),
+                   ])),
+            n("Lee and Snooze heave the gears onto their axles. They mesh with a satisfying clunk."),
+            say("snooze", "Good. Now the boiler. They emptied it. Smashed the pump. There's meltwater in the pool by the south houses, if you've got a bucket and a strong back."),
+            sett(glGears=True),
+        ], [
+            iff({"flag": "glWater", "not": "glEngine"}, [run("engineGo")], [
+                iff({"not": "glEngine"}, [say("snooze", "Water first. The pool by the south houses. Buckets by the door.")],
+                    [n("The great engine thunders away. Clanghammer is warm again.")]),
+            ]),
+        ]),
+    ]
+    S["fetchWater"] = [
+        iff({"flag": "glGears", "not": "glWater"}, [
+            n("Lee fills bucket after bucket from the icy pool and hauls them back up to the boiler. Charlee carries one in his mouth and only spills half."),
+            say(LEE, "When water boils, it turns into about seventeen hundred times as much steam. That's what pushes the pistons. A bucket of water makes a whole room of steam."),
+            sett(glWater=True),
+            n("The boiler's full. Back to the engine hall."),
+        ], [n("Cold, clear meltwater, straight off the mountain.")]),
+    ]
+    S["engineGo"] = [
+        n("One thing left: the main valve is rusted shut. Snooze heaves on the little handle until her face goes purple. It doesn't budge."),
+        choose("How does Lee shift the stuck valve?",
+               opt("Slide a long pipe over the handle", [
+                   say(LEE, "A lever! The longer the handle, the less force you need. Archimedes said: give me a place to stand, and I will move the Earth."),
+               ]),
+               opt("Pull harder, together", [
+                   n("They pull together until their arms shake. Nothing. Lee looks at a long pipe on the floor."),
+                   say(LEE, "Of course. A longer handle means less force. Archimedes said: give me a place to stand, and I will move the Earth."),
+               ])),
+        n("Lee slides the pipe over the handle and leans on the far end. The valve shrieks, and turns."),
+        n("Lee holds a Spark under the boiler to get it started. Steam hisses. The pistons shudder, and push, and the great wheels begin to turn. BOOM-hiss, BOOM-hiss. Clanghammer roars back to life."),
+        n("Warm air rushes through every pipe in town. Cheering echoes off the cliff."),
+        sett(glEngine=True),
+        say("snooze", "Hah! Now we can shut the gate. Just in time, too. Look."),
+        n("Down the pass, a long grey column is marching up the road."),
+        run("passPrep"),
+    ]
+    S["passPrep"] = [
+        mood("tension"),
+        say("snooze", "Four companies, maybe five. I've got my riveters, the pipe gang and every kid who can throw a rivet. And you."),
+        n("Lee pats his pocket. Jude's crayon map crackles inside. SECRET WAY IN."),
+        choose("An Armada scout is creeping round the rocks below the wall. Lee has an idea.",
+               opt("Let the scout 'steal' Jude's map", [
+                   n("Lee leaves Jude's map on the wall, weighed down with a stone, and walks away whistling. The scout snatches it and scurries off."),
+                   say(LEE, "SECRET WAY IN. It doesn't point anywhere. Let's see where they go."),
+                   sett(glCrayonTrick=True),
+               ]),
+               opt("Keep Jude's map safe", [
+                   say(LEE, "No. I promised Jude I'd keep it safe."),
+                   n("He buttons it into his top pocket, next to Orla's note."),
+               ])),
+        {"army": "gl-pass", "win": [run("passWon")], "lose": [
+            n("The riveters drag the gate shut just in time. Everyone's bruised and puffing, but nobody's badly hurt."),
+            say("snooze", "They'll come again. Catch your breath, then talk to me when you're ready."),
+        ]},
+    ]
+    S["passWon"] = [
+        mood("hope"),
+        iff({"flag": "glCrayonTrick"}, [
+            n("Afterwards, a riveter comes up from the gully, grinning."),
+            say("riveter", "Their whole flanking column went the wrong way! Followed a crayon map into the slag pits. They're still trying to climb out."),
+            n("Lee laughs so hard he has to sit down. Jude is never, ever going to believe this."),
+        ]),
+        n("The Armada limps back down the pass. Clanghammer's gate holds, and its engine roars."),
+        say("snooze", "Lee. You fixed my engine and saved my town. Nan Tilly's lighthouse needs a quartermaster? Someone to keep the stores, feed everyone and make sure nobody runs out of bolts?"),
+        say(LEE, "It does."),
+        say("snooze", "Then I'm your woman. I'll bring the riveters. And a lot of bolts."),
+        chair("snooze"),
+        toast("Forewoman Snooze takes the quartermaster's chair."),
+        stage("g35"),
+        mood(""),
+    ]
+    S["snoozeTalk"] = [
+        iff({"stage": "g34", "flag": "glEngine"}, [say("snooze", "Ready to try them again?"), run("passPrep")], [
+            iff({"stage": "g34"}, [say("snooze", "Engine hall. Gears, water, valve. Go!")],
+                [say("snooze", "Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.")]),
+        ]),
+    ]
+    S["clangLeave"] = [
+        iff({"stage": ["g35", "g36"]}, [fade("Back to the lighthouse."), goto(LH, 16, 15, "up")],
+            [n("Kade's boat is tied up here. Not until Clanghammer's safe.")]),
+    ]
+
+    # ---------------- Captain Marisol Lost ----------------
+    S["fog"] = [
+        sett(light="fog"),
+        mood("lull"),
+        n("Fog rolls in over the harbour, thick and white. Somewhere out in it, a ship's bell is clanging. Clang. Clang. Then a voice, very cross."),
+        say("marisol", "Hello? HELLO? Is that a lighthouse? Why is it so fuzzy?"),
+        say(LEE, "Hello! You're near the rocks! Steer north!"),
+        say("marisol", "I would LOVE to steer north! My compass went over the side in a squall! Which way IS north?"),
+        n("Lee looks around. A sewing needle in Nan's mending basket. A fridge magnet shaped like a teapot. A cork. A bowl of water."),
+        say(LEE, "If you stroke a needle with a magnet, the same way, lots of times, the needle becomes a tiny magnet. Float it on a cork, and it turns until it lines up with the Earth's magnetism. North and south."),
+        n("The needle spins on its cork, wobbles, and settles."),
+        n("Pinned to the wall is one of Nan's old sea charts. In the corner it says: VARIATION 11 DEGREES EAST."),
+        choose("The chart's drawn to true north. The needle points to magnetic north. How should Lee steer her?",
+               opt("Allow for the variation", [
+                   say(LEE, "Magnetic north isn't at the top of the world. Here, the needle points eleven degrees east of true north. Variation east, magnetic least: take eleven off the compass reading."),
+               ]),
+               opt("Straight by the needle", [
+                   n("Lee calls out the needle's heading. The bell gets closer, and then there's a horrible scraping noise."),
+                   say("marisol", "ROCKS! Those are ROCKS!"),
+                   say(LEE, "The variation! Magnetic north isn't true north. Here it's eleven degrees east. Variation east, magnetic least: take eleven off!"),
+               ])),
+        say(LEE, "Left a bit! Bit more! Now straight!"),
+        n("Out of the fog glides a ship, tall and blue, with patched sails. It slides up to the jetty as neatly as a cat onto a cushion."),
+        sett(light="day"),
+        n("A woman in a long blue coat jumps down. She has a telescope on her belt and three maps sticking out of every pocket."),
+        say("marisol", "Captain Marisol Lost. Finest navigator in Haloria."),
+        say("kade", "Your name is LOST?"),
+        say("marisol", "Old family. We've been getting lost with enormous confidence for three hundred years."),
+        say("marisol", "And you, young man, just navigated me through fog with a sewing needle and a teapot magnet. I've been looking for a crew worth sailing for. What is this place?"),
+        say(LEE, "The Lantern Council. We need a strategist. Someone who can read maps and plan ahead."),
+        say("marisol", "Plan ahead? I never know where I am. But I always know where I'm going. That's what a strategist is. I'm in."),
+        chair("marisol"),
+        toast("Captain Marisol Lost takes the strategist's chair."),
+        say("nan", "Council's gathering, Lee. Top of the tower. Bring everyone."),
+        stage("g36"),
+        mood(""),
+    ]
+
+    # ---------------- Brakk's three trials ----------------
+    S["brakkLH"] = [
+        iff({"flag": "glBrakkFair", "not": "chair.brakk"}, [
+            mood("hope"),
+            say("brakk", "Lightbulb! I hear you need a guard captain. You beat me fair at the Clash. But the champion of Cloudspire doesn't follow just anybody."),
+            say("brakk", "Three trials. Beat me in two and I'm yours."),
+            n("Trial one: arm-wrestling. Lee puts his elbow on the barrel. Brakk puts his elbow on the barrel. There is a short, sad thump."),
+            say("brakk", "One to me. Trial two: move that boulder off the path. I can do it. Can you?"),
+            choose("The boulder's twice Lee's size. What does he do?",
+                   opt("A long plank over a small rock", [
+                       n("Lee wedges a long plank under the boulder, over a small rock, and hangs off the far end."),
+                   ]),
+                   opt("Push it with his shoulder", [
+                       n("Lee pushes until his trainers skid. Nothing. He looks at a long plank lying in the grass."),
+                   ])),
+            say(LEE, "A lever. The little rock's the pivot. The further from it I push, the less force I need. Archimedes reckoned with a long enough lever he could move the Earth."),
+            n("The boulder rolls over with a thud. Brakk scratches his head."),
+            say("brakk", "One each. Trial three: tug of war. Just you and me. Here's the rope."),
+            choose("Brakk is three times Lee's weight. How does Lee win a tug of war?",
+                   opt("Rig the rope through pulleys", [
+                       n("Lee runs the rope round two old pulley blocks from the jetty, back and forth, so four lengths of rope run between them."),
+                   ]),
+                   opt("Dig his heels in and hope", [
+                       n("Brakk tugs once, gently. Lee flies across the grass on his tummy. Spitting out grass, he spots two old pulley blocks by the jetty."),
+                       n("He runs the rope round them, back and forth, so four lengths of rope run between them."),
+                   ])),
+            say(LEE, "A block and tackle. Four ropes share the load, so I only need to pull with about a quarter of the force. I just have to pull four times as far."),
+            n("Brakk heaves. Lee pulls, and pulls, and pulls, a very long way. And Brakk, very slowly and very surprised, slides across the line."),
+            n("He sits down in the grass and laughs his huge rumbly laugh."),
+            say("brakk", "Two to one. Science beats muscles. Don't tell Midge."),
+            say("brakk", "Guard captain, then. Anyone who wants to hurt the people in this lighthouse goes through me first."),
+            chair("brakk"),
+            toast("Brakk takes the guard captain's chair."),
+            mood(""),
+        ], [
+            iff({"flag": "glBrakkTrick"}, [
+                say("brakk", "You tricked me at the Clash, lightbulb. With a rope. In front of everyone."),
+                n("He folds his arms and looks out at the clouds."),
+                say("brakk", "I'm not working for someone who wins like that. Not yet, anyway."),
+            ], [say("brakk", "Nobody gets past me. Nobody. Unless they've got pulleys.")]),
+        ]),
+    ]
+
+    # ---------------- the first council ----------------
+    S["council"] = [
+        iff({"stage": "g36"}, [
+            mood("hope"),
+            n("For the first time in a hundred years, people sit round the Lantern Council's table."),
+            say("nan", "Keeper's chair: me."),
+            iff({"flag": "chair.snooze"}, [say("snooze", "Quartermaster. Forewoman Snooze. I've already counted the spoons.")]),
+            iff({"flag": "chair.marisol"}, [say("marisol", "Strategist. Captain Marisol Lost. I've already lost the spoons.")]),
+            iff({"flag": "chair.brakk"}, [say("brakk", "Guard captain. Brakk. Nobody touches the spoons.")]),
+            iff({"flag": "chair.mayor"}, [say("mayor", "HERALD!"), n("Everyone jumps. The mayor puts his trumpet away, pleased.")]),
+            n("The empty chairs wait. Spymaster. Healer. Someday."),
+            say("nan", "Lee. Show them the page."),
+            n("Lee spreads Nan's torn journal page on the table."),
+            say(LEE, "The Armada's going down Nan's old list of Lightwells. Greyford. Clanghammer. And next..."),
+            say("marisol", "Tidewhistle. The town on the shell. Down south, among the islands. Three days' sail."),
+            iff({"flag": "glClue"}, [
+                n("Lee takes out the scrap of map he tore from Skarra at the Clash. A coastline, and a ring drawn round a town on a shell."),
+                say(LEE, "Skarra had it circled. That's where she's going."),
+            ]),
+            say("nan", "Then that's where we're going too. Can your ship take us, Captain?"),
+            say("marisol", "My ship can take you anywhere. Finding it again afterwards is the tricky part."),
+            n("Everyone laughs. Even Kade, for a second."),
+            n("Then he goes quiet again, and looks at the map, at the far south, for a long time. Charlee watches him."),
+            say(LEE, "We sail in the morning."),
+            stage("g39"),
+            {"end": "gl-part3"},
+        ]),
+    ]
+
+    # ---------------- who stands where ----------------
+    LATE = ["g31", "g32", "g33", "g34", "g35", "g36"]
+    actors.extend([
+        actor("lamp", LAMP, 8, 1, "glint", [run("lamp")], None, "The great lamp"),
+        actor("nan-lh", LH, 10, 7, "nan", [run("nanLH")], {"stage": ["g30"] + LATE}),
+        actor("kade-boat", LH, 17, 19, "kade", [run("boat")], {"stage": ["g30", "g31", "g33", "g34", "g35", "g36"]}),
+        actor("mayor-lh", LH, 14, 8, "mayor", [say("mayor", "ANNOUNCING... the weather! It's nice!")], {"flag": "chair.mayor"}),
+        actor("snooze-lh", LH, 19, 7, "snooze", [run("snoozeTalk")], {"flag": "chair.snooze"}),
+        actor("marisol-lh", LH, 14, 19, "marisol", [say("marisol", "The sea's that way. Probably.")], {"flag": "chair.marisol"}),
+        actor("brakk-lh", LH, 21, 9, "brakk", [run("brakkLH")], {"stage": ["g35", "g36"]}),
+        # home
+        actor("mum-v", PB, 13, 12, "mum", [say("mum", "Eat something green. I'll know if you don't.")], {"stage": "g31"}),
+        actor("dad-v", PB, 19, 12, "dad", [say("dad", "Any giant eggs up there? Asking for a friend. The friend is me.")], {"stage": "g31"}),
+        actor("jude-v", PB, 15, 13, "jude", [say("jude", "Do the light! Do it on my head!"), n("Lee makes a tiny Spark hop onto Jude's hair. Jude screams with joy.")], {"stage": "g31"}),
+        actor("loughlan-v", PB, 14, 13, "loughlan", [n("Loughlan is wearing Granny's woolly hat. Nobody knows how he got it. Granny hasn't noticed.")], {"stage": "g31"}),
+        actor("grandad-v", PB, 12, 14, "grandad", [say("grandad", "Lee! That's my cap you've got. Suits you better than it ever suited me."), say("grandad", "Did I tell you about the fourteenth hole?")], {"stage": "g31"}),
+        actor("granny-v", PB, 13, 14, "granny", [say("granny", "Has he told you about the hole in one? Course he has."), n("Granny laughs so loud a pigeon falls off the roof.")], {"stage": "g31"}),
+        actor("mayor-v", PB, 17, 10, "mayor", [run("mayorHerald")], {"stage": "g31"}),
+        actor("pottle-v", PB, 25, 9, "pottle", [run("pottleV")], {"stage": "g31"}),
+        # Greyford
+        actor("hetty", GV, 15, 12, "hetty", [run("hetty")], {"stage": ["g32", "g33"]}),
+        actor("hettymum", GV, 12, 11, "hettymum", [run("hettyMum")], {"stage": ["g32", "g33"]}),
+        actor("grey1", GV, 7, 8, "baker", [iff({"flag": "glNeedle"}, [say("greyfolk", "Was I asleep? I feel like I've been asleep for a week.")], [n("A villager sits grey and still, staring at nothing.")])], {"stage": ["g32", "g33"]}, "A villager"),
+        actor("grey2", GV, 18, 6, "fisher", [iff({"flag": "glNeedle"}, [say("greyfolk", "My washing's blue again! I'd forgotten it was blue!")], [n("A villager stands grey and still by her washing line.")])], {"stage": ["g32", "g33"]}, "A villager"),
+        actor("kade-gv", GV, 2, 8, "kade", [say("kade", "I'll mind the boat.")], {"stage": ["g32", "g33"]}),
+        # Clanghammer
+        actor("snooze", CH, 14, 9, "snooze", [run("snoozeTalk")], {"stage": ["g34", "g35", "g36"], "not": "chair.snooze"}),
+        actor("riveter1", CH, 6, 12, "riveter", [say("riveter", "Engine's the heart of the town. No engine, no nothing.")], {"stage": ["g34", "g35", "g36"]}),
+        actor("riveter2", CH, 22, 14, "riveter", [say("riveter", "Forewoman Snooze? Forty years and never a nap. We think she sleeps standing up, like a horse.")], {"stage": ["g34", "g35", "g36"]}),
+    ])
+    steps.extend([
+        {"map": LH, "at": [6, 6], "do": [goto(LAMP, 6, 8, "up")]},
+        {"map": LAMP, "at": [6, 9], "do": [goto(LH, 6, 7, "down")]},
+        {"map": LH, "at": [12, 5], "do": [n("Nan's cottage. It smells of toast and old books. Her kettle is already on.")]},
+        {"map": LH, "at": [29, 10], "do": [n("The bridge back to Cloudspire town is down for mending after the raid.")]},
+        {"map": PB, "at": [31, 12], "when": {"stage": "g31"}, "do": [run("homeLeave")]},
+        {"map": GV, "at": [0, 7], "do": [run("greyLeave")]},
+        {"map": GV, "at": [23, 8], "do": [run("greyLeave")]},
+        {"map": CH, "at": [15, 7], "do": [run("engine")]},
+        {"map": CH, "at": [16, 7], "do": [run("engine")]},
+        {"map": CH, "at": [0, 11], "do": [run("clangLeave")]},
+        {"map": CH, "at": [31, 11], "do": [n("The road down the pass. Armada country. Not that way.")]},
+        {"map": CH, "at": [5, 17], "do": [n("A riveter's cottage. Through the window, a family is huddled round a stove.")]},
+        {"map": CH, "at": [25, 17], "do": [n("Locked. A sign says: GONE TO FIX THINGS.")]},
+    ])
+    G["looks"].extend([
+        {"map": LAMP, "tile": "shelf", "do": [run("mapRoom")]},
+        {"map": LAMP, "tile": "well", "do": [run("islandMaker")]},
+        {"map": LH, "tile": "crate", "do": [n("A square of ground marked out with string. Nan's sign says: SOMETHING USEFUL GOES HERE.")]},
+        {"map": GV, "tile": "well", "do": [run("greyNeedle")]},
+        {"map": CH, "tile": "water", "do": [run("fetchWater")]},
+        {"map": CH, "tile": "stall", "do": [n("Racks of bolts, nuts and springs, sorted by size. Somebody here really loves sorting.")]},
+    ])
+    zones.extend([
+        {"map": LH, "area": [15, 16, 17, 18], "when": {"stage": "g35"}, "do": [run("fog")]},
+        {"map": LAMP, "area": [4, 2, 8, 6], "when": {"stage": "g36"}, "do": [run("council")]},
+    ])
+
+    # ---------------- battles ----------------
+    LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
+    battles["gl-greyford"] = {
+        "id": "gl-greyford", "name": "The grey needle", "backdrop": "meadow",
+        "intro": ["Drained thornpups and a trooper guard the needle."],
+        "won": "The needle is yours", "lost": "Driven out of Greyford",
+        "units": [LEE_U2, CHARLEE_U,
+                  unit("gp1", "Grey thornpup", "reedcat:#8a8a8a", "foe", "front", [168, 100], ["nip"], hp=26, kith=True, level=4),
+                  unit("gp2", "Grey thornpup", "reedcat:#7a7a7a", "foe", "front", [192, 120], ["nip"], hp=26, kith=True, level=4),
+                  unit("gt", "Needle guard", "scout", "foe", "back", [222, 102], ["baton", "gl.drain"], cast="warden", hp=40, level=5, shield=True)],
+    }

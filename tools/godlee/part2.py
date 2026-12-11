@@ -475,7 +475,7 @@ def add(G):
         say("nan", "The Gloom's not going to stop, Lee. Not now they know about you. We need somewhere to stand. Somewhere with a light in it."),
         say(LEE, "Like what?"),
         say("nan", "There's an old lighthouse on the far edge of Cloudspire. Nobody's lit it in a hundred years. Pack your things."),
-        {"end": "gl-part2"},
+        run("toLighthouse"),
     ]
 
     # ---------------- wild creatures on the sky trail ----------------

@@ -72,7 +72,15 @@
   "fen": "Fen Spindle",
   "liftman": "The lift keeper",
   "herald": "The Clash herald",
-  "trooper": "Armada trooper"
+  "trooper": "Armada trooper",
+  "grandad": "Grandad",
+  "granny": "Granny",
+  "snooze": "Forewoman Snooze",
+  "marisol": "Captain Marisol Lost",
+  "hetty": "Hetty",
+  "hettymum": "Hetty's mum",
+  "riveter": "A riveter",
+  "greyfolk": "A villager"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -94,7 +102,14 @@
   "g25": "Nan wants you at the far end of the sky trail.",
   "g26": "Go back to the tea shop for the night.",
   "g27": "The Grand Clash! Go to the arena (north).",
-  "g29": "Rest at the tea shop."
+  "g29": "Rest at the tea shop.",
+  "g30": "Light the old lighthouse lamp (the tower, top left).",
+  "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
+  "g32": "Greyford has gone grey. Find out why.",
+  "g33": "Look through the map room shelves, top of the tower.",
+  "g34": "Fly to Clanghammer and get the great engine going.",
+  "g35": "Fog on the harbour. Someone's ringing a ship's bell (the jetty).",
+  "g36": "The council is gathering at the round table, top of the tower."
  },
  "goals": {
   "g1": {
@@ -305,6 +320,88 @@
    "gl-teashop": [
     2,
     5
+   ]
+  },
+  "g30": {
+   "gl-lighthouse": [
+    6,
+    6
+   ],
+   "gl-lamproom": [
+    8,
+    2
+   ]
+  },
+  "g31": {
+   "gl-lighthouse": [
+    17,
+    18
+   ],
+   "gl-lamproom": [
+    6,
+    9
+   ],
+   "gl-puddlebrook": [
+    31,
+    12
+   ]
+  },
+  "g32": {
+   "gl-greyvillage": [
+    11,
+    8
+   ]
+  },
+  "g33": {
+   "gl-greyvillage": [
+    23,
+    8
+   ],
+   "gl-lighthouse": [
+    6,
+    6
+   ],
+   "gl-lamproom": [
+    2,
+    2
+   ]
+  },
+  "g34": {
+   "gl-lighthouse": [
+    17,
+    18
+   ],
+   "gl-lamproom": [
+    6,
+    9
+   ],
+   "gl-clanghammer": [
+    15,
+    8
+   ]
+  },
+  "g35": {
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-lighthouse": [
+    16,
+    17
+   ],
+   "gl-lamproom": [
+    6,
+    9
+   ]
+  },
+  "g36": {
+   "gl-lighthouse": [
+    6,
+    6
+   ],
+   "gl-lamproom": [
+    6,
+    6
    ]
   }
  },
@@ -866,6 +963,448 @@
     "stage": "g29"
    },
    "name": "A helmet"
+  },
+  {
+   "id": "lamp",
+   "map": "gl-lamproom",
+   "x": 8,
+   "y": 1,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "lamp"
+    }
+   ],
+   "name": "The great lamp"
+  },
+  {
+   "id": "nan-lh",
+   "map": "gl-lighthouse",
+   "x": 10,
+   "y": 7,
+   "look": "nan",
+   "talk": [
+    {
+     "run": "nanLH"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36"
+    ]
+   }
+  },
+  {
+   "id": "kade-boat",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 19,
+   "look": "kade",
+   "talk": [
+    {
+     "run": "boat"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g33",
+     "g34",
+     "g35",
+     "g36"
+    ]
+   }
+  },
+  {
+   "id": "mayor-lh",
+   "map": "gl-lighthouse",
+   "x": 14,
+   "y": 8,
+   "look": "mayor",
+   "talk": [
+    {
+     "say": "mayor",
+     "text": "\"ANNOUNCING... the weather! It's nice!\""
+    }
+   ],
+   "when": {
+    "flag": "chair.mayor"
+   }
+  },
+  {
+   "id": "snooze-lh",
+   "map": "gl-lighthouse",
+   "x": 19,
+   "y": 7,
+   "look": "snooze",
+   "talk": [
+    {
+     "run": "snoozeTalk"
+    }
+   ],
+   "when": {
+    "flag": "chair.snooze"
+   }
+  },
+  {
+   "id": "marisol-lh",
+   "map": "gl-lighthouse",
+   "x": 14,
+   "y": 19,
+   "look": "marisol",
+   "talk": [
+    {
+     "say": "marisol",
+     "text": "\"The sea's that way. Probably.\""
+    }
+   ],
+   "when": {
+    "flag": "chair.marisol"
+   }
+  },
+  {
+   "id": "brakk-lh",
+   "map": "gl-lighthouse",
+   "x": 21,
+   "y": 9,
+   "look": "brakk",
+   "talk": [
+    {
+     "run": "brakkLH"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g35",
+     "g36"
+    ]
+   }
+  },
+  {
+   "id": "mum-v",
+   "map": "gl-puddlebrook",
+   "x": 13,
+   "y": 12,
+   "look": "mum",
+   "talk": [
+    {
+     "say": "mum",
+     "text": "\"Eat something green. I'll know if you don't.\""
+    }
+   ],
+   "when": {
+    "stage": "g31"
+   }
+  },
+  {
+   "id": "dad-v",
+   "map": "gl-puddlebrook",
+   "x": 19,
+   "y": 12,
+   "look": "dad",
+   "talk": [
+    {
+     "say": "dad",
+     "text": "\"Any giant eggs up there? Asking for a friend. The friend is me.\""
+    }
+   ],
+   "when": {
+    "stage": "g31"
+   }
+  },
+  {
+   "id": "jude-v",
+   "map": "gl-puddlebrook",
+   "x": 15,
+   "y": 13,
+   "look": "jude",
+   "talk": [
+    {
+     "say": "jude",
+     "text": "\"Do the light! Do it on my head!\""
+    },
+    {
+     "say": "",
+     "text": "Lee makes a tiny Spark hop onto Jude's hair. Jude screams with joy."
+    }
+   ],
+   "when": {
+    "stage": "g31"
+   }
+  },
+  {
+   "id": "loughlan-v",
+   "map": "gl-puddlebrook",
+   "x": 14,
+   "y": 13,
+   "look": "loughlan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Loughlan is wearing Granny's woolly hat. Nobody knows how he got it. Granny hasn't noticed."
+    }
+   ],
+   "when": {
+    "stage": "g31"
+   }
+  },
+  {
+   "id": "grandad-v",
+   "map": "gl-puddlebrook",
+   "x": 12,
+   "y": 14,
+   "look": "grandad",
+   "talk": [
+    {
+     "say": "grandad",
+     "text": "\"Lee! That's my cap you've got. Suits you better than it ever suited me.\""
+    },
+    {
+     "say": "grandad",
+     "text": "\"Did I tell you about the fourteenth hole?\""
+    }
+   ],
+   "when": {
+    "stage": "g31"
+   }
+  },
+  {
+   "id": "granny-v",
+   "map": "gl-puddlebrook",
+   "x": 13,
+   "y": 14,
+   "look": "granny",
+   "talk": [
+    {
+     "say": "granny",
+     "text": "\"Has he told you about the hole in one? Course he has.\""
+    },
+    {
+     "say": "",
+     "text": "Granny laughs so loud a pigeon falls off the roof."
+    }
+   ],
+   "when": {
+    "stage": "g31"
+   }
+  },
+  {
+   "id": "mayor-v",
+   "map": "gl-puddlebrook",
+   "x": 17,
+   "y": 10,
+   "look": "mayor",
+   "talk": [
+    {
+     "run": "mayorHerald"
+    }
+   ],
+   "when": {
+    "stage": "g31"
+   }
+  },
+  {
+   "id": "pottle-v",
+   "map": "gl-puddlebrook",
+   "x": 25,
+   "y": 9,
+   "look": "pottle",
+   "talk": [
+    {
+     "run": "pottleV"
+    }
+   ],
+   "when": {
+    "stage": "g31"
+   }
+  },
+  {
+   "id": "hetty",
+   "map": "gl-greyvillage",
+   "x": 15,
+   "y": 12,
+   "look": "hetty",
+   "talk": [
+    {
+     "run": "hetty"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g32",
+     "g33"
+    ]
+   }
+  },
+  {
+   "id": "hettymum",
+   "map": "gl-greyvillage",
+   "x": 12,
+   "y": 11,
+   "look": "hettymum",
+   "talk": [
+    {
+     "run": "hettyMum"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g32",
+     "g33"
+    ]
+   }
+  },
+  {
+   "id": "grey1",
+   "map": "gl-greyvillage",
+   "x": 7,
+   "y": 8,
+   "look": "baker",
+   "talk": [
+    {
+     "if": {
+      "flag": "glNeedle"
+     },
+     "then": [
+      {
+       "say": "greyfolk",
+       "text": "\"Was I asleep? I feel like I've been asleep for a week.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A villager sits grey and still, staring at nothing."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g32",
+     "g33"
+    ]
+   },
+   "name": "A villager"
+  },
+  {
+   "id": "grey2",
+   "map": "gl-greyvillage",
+   "x": 18,
+   "y": 6,
+   "look": "fisher",
+   "talk": [
+    {
+     "if": {
+      "flag": "glNeedle"
+     },
+     "then": [
+      {
+       "say": "greyfolk",
+       "text": "\"My washing's blue again! I'd forgotten it was blue!\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A villager stands grey and still by her washing line."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g32",
+     "g33"
+    ]
+   },
+   "name": "A villager"
+  },
+  {
+   "id": "kade-gv",
+   "map": "gl-greyvillage",
+   "x": 2,
+   "y": 8,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "kade",
+     "text": "\"I'll mind the boat.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g32",
+     "g33"
+    ]
+   }
+  },
+  {
+   "id": "snooze",
+   "map": "gl-clanghammer",
+   "x": 14,
+   "y": 9,
+   "look": "snooze",
+   "talk": [
+    {
+     "run": "snoozeTalk"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g34",
+     "g35",
+     "g36"
+    ],
+    "not": "chair.snooze"
+   }
+  },
+  {
+   "id": "riveter1",
+   "map": "gl-clanghammer",
+   "x": 6,
+   "y": 12,
+   "look": "riveter",
+   "talk": [
+    {
+     "say": "riveter",
+     "text": "\"Engine's the heart of the town. No engine, no nothing.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g34",
+     "g35",
+     "g36"
+    ]
+   }
+  },
+  {
+   "id": "riveter2",
+   "map": "gl-clanghammer",
+   "x": 22,
+   "y": 14,
+   "look": "riveter",
+   "talk": [
+    {
+     "say": "riveter",
+     "text": "\"Forewoman Snooze? Forty years and never a nap. We think she sleeps standing up, like a horse.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g34",
+     "g35",
+     "g36"
+    ]
+   }
   }
  ],
  "steps": [
@@ -1124,6 +1663,180 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "at": [
+    6,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lamproom",
+      "x": 6,
+      "y": 8,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lamproom",
+   "at": [
+    6,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 6,
+      "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "at": [
+    12,
+    5
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "at": [
+    29,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The bridge back to Cloudspire town is down for mending after the raid."
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    31,
+    12
+   ],
+   "when": {
+    "stage": "g31"
+   },
+   "do": [
+    {
+     "run": "homeLeave"
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "at": [
+    0,
+    7
+   ],
+   "do": [
+    {
+     "run": "greyLeave"
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "at": [
+    23,
+    8
+   ],
+   "do": [
+    {
+     "run": "greyLeave"
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    15,
+    7
+   ],
+   "do": [
+    {
+     "run": "engine"
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    16,
+    7
+   ],
+   "do": [
+    {
+     "run": "engine"
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    0,
+    11
+   ],
+   "do": [
+    {
+     "run": "clangLeave"
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    31,
+    11
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The road down the pass. Armada country. Not that way."
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    5,
+    17
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A riveter's cottage. Through the window, a family is huddled round a stove."
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    25,
+    17
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Locked. A sign says: GONE TO FIX THINGS."
+    }
+   ]
   }
  ],
  "zones": [
@@ -1297,6 +2010,40 @@
      "run": "clash"
     }
    ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "when": {
+    "stage": "g35"
+   },
+   "do": [
+    {
+     "run": "fog"
+    }
+   ]
+  },
+  {
+   "map": "gl-lamproom",
+   "area": [
+    4,
+    2,
+    8,
+    6
+   ],
+   "when": {
+    "stage": "g36"
+   },
+   "do": [
+    {
+     "run": "council"
+    }
+   ]
   }
  ],
  "looks": [
@@ -1354,6 +2101,62 @@
        "text": "The arena gates are chained. A poster says: THE GRAND CLASH. SOON."
       }
      ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lamproom",
+   "tile": "shelf",
+   "do": [
+    {
+     "run": "mapRoom"
+    }
+   ]
+  },
+  {
+   "map": "gl-lamproom",
+   "tile": "well",
+   "do": [
+    {
+     "run": "islandMaker"
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "tile": "crate",
+   "do": [
+    {
+     "say": "",
+     "text": "A square of ground marked out with string. Nan's sign says: SOMETHING USEFUL GOES HERE."
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "tile": "well",
+   "do": [
+    {
+     "run": "greyNeedle"
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "tile": "water",
+   "do": [
+    {
+     "run": "fetchWater"
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "tile": "stall",
+   "do": [
+    {
+     "say": "",
+     "text": "Racks of bolts, nuts and springs, sorted by size. Somebody here really loves sorting."
     }
    ]
   }
@@ -4963,7 +5766,7 @@
     "text": "\"There's an old lighthouse on the far edge of Cloudspire. Nobody's lit it in a hundred years. Pack your things.\""
    },
    {
-    "end": "gl-part2"
+    "run": "toLighthouse"
    }
   ],
   "wildTrail": [
@@ -5011,6 +5814,1832 @@
         }
        }
       ]
+     }
+    ]
+   }
+  ],
+  "toLighthouse": [
+   {
+    "fade": "The far edge of Cloudspire."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 6,
+     "y": 8,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g30"
+   },
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "",
+    "text": "The lighthouse stands on a grassy headland at the very end of the mountain, where the clouds wash against the cliffs like surf. Its paint has peeled. Its windows are thick with salt."
+   },
+   {
+    "say": "nan",
+    "text": "\"Built by Lightkeepers, three hundred years ago. A light for ships, and for anyone else who's lost. Dark for a hundred years now.\""
+   },
+   {
+    "say": "",
+    "text": "Kade ties his sky-boat to the old jetty. He hasn't said much since the Clash."
+   },
+   {
+    "say": "kade",
+    "text": "\"I'll stay. If that's all right. I can fly you anywhere you need.\""
+   },
+   {
+    "say": "nan",
+    "text": "\"Of course it's all right. The more the merrier. Lee, the lamp's at the top of the tower. Go and see what you make of it.\""
+   }
+  ],
+  "lamp": [
+   {
+    "if": {
+     "stage": "g30"
+    },
+    "then": [
+     {
+      "mood": "lull"
+     },
+     {
+      "say": "",
+      "text": "At the top of the tower sits the great lamp. Round it is a huge glass cage, taller than Lee, made of rings and rings of glass like a giant beehive."
+     },
+     {
+      "say": "rhea",
+      "text": "\"It's a Fresnel lens! A Frenchman called Augustin Fresnel worked it out two hundred years ago.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"A normal lens that strong would be as thick as a wall. He cut it into thin rings, each one bending the light a little, so it all comes out in one beam.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"Clever man. But a lens can't make light. It needs a flame in the middle.\""
+     },
+     {
+      "say": "",
+      "text": "Lee looks at his hand. Then at the empty lamp."
+     },
+     {
+      "choose": "How does Lee light the lamp?",
+      "options": [
+       {
+        "label": "Hold a small, steady Spark in the middle",
+        "do": [
+         {
+          "say": "",
+          "text": "He stands inside the lens and holds out his palm. A little golden Spark, steady as a candle."
+         },
+         {
+          "say": "",
+          "text": "The lens catches it, bends it, gathers it. A beam of gold shoots out across the clouds, so bright that birds turn to look."
+         }
+        ]
+       },
+       {
+        "label": "Pour everything in, as bright as he can",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee screws up his face and pushes. The light flares, wild and white. The lens flings it everywhere and nowhere, a great useless glare."
+         },
+         {
+          "say": "",
+          "text": "He stops. Breathes. Remembers the mirror. It's not about making more light; it's about pointing it. A small, steady Spark."
+         },
+         {
+          "say": "",
+          "text": "The lens gathers it into one beam of gold that shoots out across the clouds, so bright that birds turn to look."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "All along the edge of Cloudspire, people come out of their houses to look. The lighthouse is lit."
+     },
+     {
+      "say": "nan",
+      "text": "\"Well. Look at that.\""
+     },
+     {
+      "say": "",
+      "text": "She turns to the round table in the middle of the room. Seven old chairs stand round it, thick with dust. She wipes one with her sleeve and sits."
+     },
+     {
+      "say": "nan",
+      "text": "\"The Lantern Council. Once, seven people sat here and looked after all of Haloria. A keeper, a guard captain, a strategist, a quartermaster, a spymaster, a herald and a healer.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"This one's the keeper's chair. I'll take it. The other six are empty. Fill them, Lee. Find people worth having.\""
+     },
+     {
+      "set": {
+       "chair.nan": true
+      }
+     },
+     {
+      "toast": "The Lantern Council: fill its seven chairs."
+     },
+     {
+      "fade": "That night."
+     },
+     {
+      "set": {
+       "light": "night"
+      }
+     },
+     {
+      "say": "",
+      "text": "Lee falls asleep at the top of the tower, under the slow turning of the light."
+     },
+     {
+      "say": "",
+      "text": "Charlee has carried something all the way from Puddlebrook in his mouth: a smooth, egg-shaped stone from the quarry. He curls round it on the rug, the way he does with his favourite things. It's warm. Warmer than a stone has any right to be."
+     },
+     {
+      "fade": "Morning."
+     },
+     {
+      "set": {
+       "light": "day"
+      }
+     },
+     {
+      "say": "kade",
+      "text": "\"Lee! Nan says you've earned a day off. Want me to fly you home? Just for a visit?\""
+     },
+     {
+      "mood": ""
+     },
+     {
+      "stage": "g31"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "The great lamp turns slowly, throwing its beam far out over the clouds."
+     }
+    ]
+   }
+  ],
+  "islandMaker": [
+   {
+    "say": "",
+    "text": "A stone basin of clear water stands by the window. In the middle is a tiny island, no bigger than a dinner plate, with one tiny tree."
+   },
+   {
+    "say": "",
+    "text": "Carved round the rim, in old letters: MAKE."
+   },
+   {
+    "say": "",
+    "text": "Lee pokes the island. Nothing happens. Charlee sniffs the water and sneezes."
+   }
+  ],
+  "mapRoom": [
+   {
+    "if": {
+     "stage": "g33"
+    },
+    "then": [
+     {
+      "mood": "hope"
+     },
+     {
+      "say": "",
+      "text": "The shelves are crammed with rolled-up maps: hundreds of them, brown and crackly, tied with faded ribbon."
+     },
+     {
+      "say": "",
+      "text": "Lee unrolls the torn page from Nan's journal next to them. In Nan's handwriting, it lists three places, each with a little star."
+     },
+     {
+      "say": "rhea",
+      "text": "\"\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\"\""
+     },
+     {
+      "say": "nan",
+      "text": "\"Lightwells. Places where the Old Light pools, like rainwater in a dip. I wrote that list fifty years ago.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"And they've got your journal. They're going down the list. Greyford was first.\""
+     },
+     {
+      "say": "",
+      "text": "Lee finds an old map of the mountains below Cloudspire. A road zig-zags down to a town built into a cliff, all chimneys: Clanghammer."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Then Clanghammer's next. Kade, can your boat get there?\""
+     },
+     {
+      "say": "kade",
+      "text": "\"My boat can get anywhere. Probably.\""
+     },
+     {
+      "set": {
+       "glPassChart": true,
+       "found.clanghammer": true
+      }
+     },
+     {
+      "stage": "g34"
+     },
+     {
+      "mood": ""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Old maps of Haloria, hundreds of them. Lee could look at them for hours."
+     }
+    ]
+   }
+  ],
+  "nanLH": [
+   {
+    "if": {
+     "stage": "g31"
+    },
+    "then": [
+     {
+      "say": "nan",
+      "text": "\"Go home, dear. Hug everybody. Twice.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g34"
+      },
+      "then": [
+       {
+        "say": "nan",
+        "text": "\"Clanghammer's full of engineers. Stubborn as bolts. You'll fit right in.\""
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "stage": "g35"
+        },
+        "then": [
+         {
+          "say": "nan",
+          "text": "\"Can you hear that bell? Somebody's lost in the fog.\""
+         }
+        ],
+        "else": [
+         {
+          "say": "nan",
+          "text": "\"Kettle's on. Even here.\""
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "boat": [
+   {
+    "if": {
+     "stage": "g30"
+    },
+    "then": [
+     {
+      "say": "kade",
+      "text": "\"Light the lamp first. Nan's orders. I'm not getting told off by Nan.\""
+     }
+    ],
+    "else": [
+     {
+      "choose": "Kade's sky-boat. Where to?",
+      "options": [
+       {
+        "label": "Home to Puddlebrook",
+        "do": [
+         {
+          "run": "homeVisit"
+         }
+        ],
+        "when": {
+         "stage": "g31"
+        }
+       },
+       {
+        "label": "Clanghammer",
+        "do": [
+         {
+          "run": "toClang"
+         }
+        ],
+        "when": {
+         "stage": "g34"
+        }
+       },
+       {
+        "label": "Nowhere just now",
+        "do": [
+         {
+          "say": "kade",
+          "text": "\"I'll be here. I'm always here.\""
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "homeVisit": [
+   {
+    "fade": "Puddlebrook."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-puddlebrook",
+     "x": 29,
+     "y": 12,
+     "facing": "left"
+    }
+   },
+   {
+    "mood": "home"
+   },
+   {
+    "say": "",
+    "text": "Puddlebrook looks exactly the same, and somehow smaller. The square smells of Mrs Crumb's buns."
+   },
+   {
+    "say": "",
+    "text": "Orla sees him first. She drops a whole basket of washing and runs."
+   },
+   {
+    "say": "mum",
+    "text": "\"LEE!\""
+   },
+   {
+    "say": "",
+    "text": "She hugs him so hard his cap falls off. Daddy hugs both of them. Loughlan, squashed in the middle in his sling, makes a noise like a cross kitten."
+   },
+   {
+    "if": {
+     "flag": "glFamilyCome"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Jude hides behind Orla's legs. He was at the Clash. He saw the grey ships. He looks at Lee's hands, in case they start glowing."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Jude hides behind Orla's legs. He's heard the stories. He looks at Lee's hands, in case they start glowing."
+     }
+    ]
+   },
+   {
+    "say": "rhea",
+    "text": "\"Jude. It's still me. Look.\""
+   },
+   {
+    "say": "",
+    "text": "Lee holds out his palm and makes the tiniest Spark, the size of a sweet. It hops from finger to finger."
+   },
+   {
+    "say": "jude",
+    "text": "\"...Again. AGAIN. Do it on Charlee!\""
+   },
+   {
+    "say": "",
+    "text": "And then Jude is climbing him like a tree, and everything is all right."
+   },
+   {
+    "say": "",
+    "text": "Grandad and Granny are there too. They come for Sunday dinner every week."
+   },
+   {
+    "say": "granny",
+    "text": "\"Look at you! You've grown! Has he grown? He's grown.\""
+   },
+   {
+    "say": "grandad",
+    "text": "\"Who's this, then?\""
+   },
+   {
+    "say": "granny",
+    "text": "\"It's Lee, love.\""
+   },
+   {
+    "say": "grandad",
+    "text": "\"Lee! I know it's Lee. I'd know Lee anywhere. That's my cap.\""
+   },
+   {
+    "say": "",
+    "text": "Grandad forgets nearly everything these days: his keys, his glasses, what day it is. He never forgets Lee. And the cap on Lee's head really was his, once, a long time ago."
+   },
+   {
+    "say": "grandad",
+    "text": "\"Did I tell you about my hole in one? Fourteenth hole. Wind behind me.\""
+   },
+   {
+    "say": "granny",
+    "text": "\"Every Sunday since nineteen-eighty, love.\""
+   },
+   {
+    "say": "",
+    "text": "Granny laughs, a huge laugh that makes the pigeons take off, and goes back to peeling about a thousand potatoes."
+   },
+   {
+    "say": "",
+    "text": "Kade hangs back by the boat. Orla spots him."
+   },
+   {
+    "say": "mum",
+    "text": "\"And who's this? You'll stay for dinner. That's not a question. Small print.\""
+   },
+   {
+    "say": "kade",
+    "text": "\"I... yes. Thank you.\""
+   },
+   {
+    "fade": "Sunday dinner."
+   },
+   {
+    "say": "",
+    "text": "Dinner is loud and long and wonderful. Jude puts a pea up his nose. Loughlan is passed round the table like a parcel and falls asleep in the gravy boat's general direction."
+   },
+   {
+    "say": "",
+    "text": "Daddy lets out an enormous burp. Everyone pretends it didn't happen."
+   },
+   {
+    "say": "jude",
+    "text": "\"DADDY DID A TRUMP AS WELL.\""
+   },
+   {
+    "say": "dad",
+    "text": "\"Jude, we talked about this.\""
+   },
+   {
+    "say": "",
+    "text": "Kade doesn't say much. He watches the table: the noise, the arguing, Orla wiping Jude's face, Grandad telling the hole-in-one story again. He looks like someone looking through a window at a fire."
+   },
+   {
+    "say": "",
+    "text": "Charlee lays his head on Kade's knee and leaves it there."
+   },
+   {
+    "fade": "After dinner."
+   },
+   {
+    "say": "",
+    "text": "Jude pushes a crumpled piece of paper into Lee's hand. It's covered in brown and green crayon squiggles."
+   },
+   {
+    "say": "jude",
+    "text": "\"It's a map. Of the whole world. For you.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"I helped with the writing. He told me what to put.\""
+   },
+   {
+    "say": "",
+    "text": "Across the middle, in Orla's neat letters, is an arrow pointing at nothing in particular. It says: SECRET WAY IN."
+   },
+   {
+    "say": "jude",
+    "text": "\"It's secret.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"I'll keep it safe. Promise.\""
+   },
+   {
+    "set": {
+     "glCrayonMap": true,
+     "glHomeDone": true
+    }
+   },
+   {
+    "say": "",
+    "text": "The square's still full. Lee could say goodbye properly before Kade's boat leaves from the east road."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "homeLeave": [
+   {
+    "if": {
+     "flag": "glHomeDone"
+    },
+    "then": [
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "",
+      "text": "Orla walks him to the boat. She tucks a fresh folded note into his top pocket, the one with the button."
+     },
+     {
+      "say": "mum",
+      "text": "\"Same rules. Small print.\""
+     },
+     {
+      "say": "",
+      "text": "Jude waves until the boat is a dot. Grandad waves too, at a cloud, slightly the wrong way."
+     },
+     {
+      "fade": "Kade's sky-boat, heading back up the mountain."
+     },
+     {
+      "run": "greyArrive"
+     }
+    ]
+   }
+  ],
+  "mayorHerald": [
+   {
+    "if": {
+     "not": "chair.mayor"
+    },
+    "then": [
+     {
+      "say": "mayor",
+      "text": "\"Lee! Our hero! I've written a speech about you. Forty pages. Nobody can hear a word of it. It's the wind, you see. It blows the words away.\""
+     },
+     {
+      "say": "",
+      "text": "The mayor booms out a line. The breeze snatches it off across the square, and two ducks look round."
+     },
+     {
+      "choose": "How can Lee help the mayor be heard?",
+      "options": [
+       {
+        "label": "Roll a poster into a cone",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee rolls up a poster into a big cone and hands it over, narrow end first."
+         },
+         {
+          "say": "rhea",
+          "text": "\"Sound spreads out in all directions, like ripples. A cone sends more of it one way, straight ahead. It's a speaking trumpet.\""
+         }
+        ]
+       },
+       {
+        "label": "Tell him to just shout louder",
+        "do": [
+         {
+          "say": "mayor",
+          "text": "\"LOUDER? I AM SHOUTING!\""
+         },
+         {
+          "say": "",
+          "text": "Lee thinks again, rolls up a poster into a cone and hands it over, narrow end first."
+         },
+         {
+          "say": "rhea",
+          "text": "\"Sound spreads out in all directions, like ripples. A cone sends more of it straight ahead.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "mayor",
+      "text": "\"PEOPLE OF PUDDLEBROOK!\""
+     },
+     {
+      "say": "",
+      "text": "Every window in the square rattles. Mr Pottle drops his hammer."
+     },
+     {
+      "say": "mayor",
+      "text": "\"Splendid! SPLENDID! Lee, my boy, does your council need someone to announce things? Loudly? I could be your herald. Puddlebrook can spare me. Puddlebrook would quite like a rest, actually.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Mr Mayor, you're hired.\""
+     },
+     {
+      "set": {
+       "chair.mayor": true
+      }
+     },
+     {
+      "toast": "The Mayor takes the herald's chair."
+     }
+    ],
+    "else": [
+     {
+      "say": "mayor",
+      "text": "\"I'll be at the lighthouse by Tuesday! I'm packing my trumpet!\""
+     }
+    ]
+   }
+  ],
+  "pottleV": [
+   {
+    "say": "",
+    "text": "Mr Pottle is mending his fence. He looks up at Lee, and then away to the east, where a faint grey smudge hangs on the horizon."
+   },
+   {
+    "say": "pottle",
+    "text": "\"Hmm.\""
+   },
+   {
+    "say": "",
+    "text": "He goes indoors and comes back with a flask of soup, and puts it in Lee's hands, and goes back to his fence."
+   }
+  ],
+  "greyArrive": [
+   {
+    "say": "",
+    "text": "Halfway home, Kade leans over the side of the boat and points."
+   },
+   {
+    "say": "kade",
+    "text": "\"That's Greyford. It wasn't grey last week.\""
+   },
+   {
+    "say": "",
+    "text": "Down in a little valley, a whole village has gone the colour of ash: grey roofs, grey trees, grey washing on a grey line."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Take us down.\""
+   },
+   {
+    "goto": {
+     "map": "gl-greyvillage",
+     "x": 1,
+     "y": 7,
+     "facing": "right"
+    }
+   },
+   {
+    "set": {
+     "light": "ash"
+    }
+   },
+   {
+    "mood": "dread"
+   },
+   {
+    "stage": "g32"
+   },
+   {
+    "say": "",
+    "text": "Nothing moves. The villagers sit on their doorsteps, grey as statues, staring at nothing."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Colour isn't really in things. It's in the light they bounce back. If the light's been drained away, there's nothing left to bounce.\""
+   },
+   {
+    "say": "",
+    "text": "In the middle of the village, something stands in the well: a long grey needle, humming."
+   }
+  ],
+  "greyNeedle": [
+   {
+    "if": {
+     "stage": "g32",
+     "not": "glNeedle"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Lee walks towards the needle. Things uncurl out of the shadows round the well: thornpups, grey all over, eyes dull. And an Armada trooper left on guard."
+     },
+     {
+      "battle": "gl-greyford",
+      "win": [
+       {
+        "mood": "lull"
+       },
+       {
+        "say": "",
+        "text": "Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."
+       },
+       {
+        "say": "",
+        "text": "The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."
+       },
+       {
+        "set": {
+         "light": "day"
+        }
+       },
+       {
+        "say": "",
+        "text": "People blink, and stretch, and look at each other. Somebody starts crying with relief. A dog barks."
+       },
+       {
+        "say": "",
+        "text": "By the well, the trooper dropped a satchel. Inside: a torn page in Nan's handwriting. And a crayon drawing of a golden cloud with a face."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Kade. This is Pip's. She drew Charlee like this at the docks.\""
+       },
+       {
+        "say": "",
+        "text": "Kade takes it. His hands aren't steady."
+       },
+       {
+        "say": "kade",
+        "text": "\"She draws loads of those. It... must have blown here.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"All the way from Cloudspire?\""
+       },
+       {
+        "say": "kade",
+        "text": "\"It's very windy up there.\""
+       },
+       {
+        "say": "",
+        "text": "Charlee looks at Kade for a long time."
+       },
+       {
+        "set": {
+         "glNeedle": true,
+         "glJournalPage": true
+        }
+       },
+       {
+        "say": "",
+        "text": "But not everything has its colour back. By the swing, a little girl is still sitting, grey from head to toe."
+       },
+       {
+        "mood": ""
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "The broken needle lies in two pieces in the well. Someone has already planted a flower in the bucket."
+     }
+    ]
+   }
+  ],
+  "hettyMum": [
+   {
+    "if": {
+     "flag": "glNeedle"
+    },
+    "then": [
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "hettymum",
+      "text": "\"That's my Hetty. When the needle came, I started going grey. I could feel it, cold, from my toes up.\""
+     },
+     {
+      "say": "hettymum",
+      "text": "\"Hetty held both my hands and wouldn't let go. And the grey stopped. In me. But she...\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"She gave you her light.\""
+     },
+     {
+      "say": "hettymum",
+      "text": "\"Everyone else got theirs back when you broke the needle. Not her. She gave hers away. You can't drain back something that was given.\""
+     },
+     {
+      "mood": ""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "A woman stands frozen by her door, grey as a statue."
+     }
+    ]
+   }
+  ],
+  "hetty": [
+   {
+    "if": {
+     "flag": "glNeedle",
+     "not": "glHettyDone"
+    },
+    "then": [
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "",
+      "text": "Hetty sits on the swing, not swinging. She doesn't look up."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Hi. I'm Lee. That was brave, what you did for your mum.\""
+     },
+     {
+      "say": "",
+      "text": "Nothing. The swing creaks."
+     },
+     {
+      "say": "",
+      "text": "Lee remembers what Nan told him. A person can only give their light away. Nobody can take it."
+     },
+     {
+      "choose": "Lee could give Hetty some of his own light. What does he do?",
+      "options": [
+       {
+        "label": "Give her some of his light",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee takes Hetty's cold grey hands, the way she held her mum's. He lets some of his light go. Not a burst. A gift."
+         },
+         {
+          "say": "",
+          "text": "The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."
+         },
+         {
+          "say": "hetty",
+          "text": "\"Push me?\""
+         },
+         {
+          "say": "",
+          "text": "Lee pushes her, high, higher. Hetty shrieks with laughter. Her mum runs out of the house with her apron over her face."
+         },
+         {
+          "say": "",
+          "text": "Lee feels cold for a moment, and a bit thin, like the end of a candle."
+         },
+         {
+          "say": "",
+          "text": "Then Charlee leans against him, warm all down one side, and the cold goes away. On the way home, Charlee sleeps the whole trip."
+         },
+         {
+          "set": {
+           "glGaveHetty": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "Keep his light for the fight ahead",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Hetty, I need my light. There's a whole list of places they're going to drain next. But I'll find a way to get yours back. I promise.\""
+         },
+         {
+          "say": "",
+          "text": "Hetty doesn't answer. The swing creaks. Her mum puts a blanket round her shoulders."
+         },
+         {
+          "say": "",
+          "text": "Lee looks back at the swing all the way to the edge of the village."
+         },
+         {
+          "set": {
+           "glKeptLight": true
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "set": {
+       "glHettyDone": true
+      }
+     },
+     {
+      "stage": "g33"
+     },
+     {
+      "mood": ""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "glGaveHetty"
+      },
+      "then": [
+       {
+        "say": "hetty",
+        "text": "\"Higher! HIGHER!\""
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "flag": "glNeedle"
+        },
+        "then": [
+         {
+          "say": "",
+          "text": "Hetty sits on the swing, grey and still."
+         }
+        ],
+        "else": [
+         {
+          "say": "",
+          "text": "A little girl sits on a swing, grey and still."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "greyLeave": [
+   {
+    "if": {
+     "stage": "g33"
+    },
+    "then": [
+     {
+      "fade": "Back to the lighthouse."
+     },
+     {
+      "goto": {
+       "map": "gl-lighthouse",
+       "x": 16,
+       "y": 15,
+       "facing": "up"
+      }
+     },
+     {
+      "say": "nan",
+      "text": "\"A page from my journal? Show me. Then go and look in the map room. If they're following my old notes, I want to know where they're going.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Not yet. Something's wrong with this village."
+     }
+    ]
+   }
+  ],
+  "toClang": [
+   {
+    "fade": "Down the mountain. Clanghammer."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-clanghammer",
+     "x": 2,
+     "y": 11,
+     "facing": "right"
+    }
+   },
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "Clanghammer is a town built into a cliff: chimneys, pipes, ladders, and an enormous engine hall in the middle. It should be roaring. It's silent."
+   },
+   {
+    "say": "",
+    "text": "It's cold, too. Frost on the pipes. Children are wrapped in three coats each."
+   },
+   {
+    "say": "",
+    "text": "A broad woman in a leather apron strides up, carrying a spanner as long as Lee's leg."
+   },
+   {
+    "say": "snooze",
+    "text": "\"Forewoman Snooze. Don't laugh. I haven't slept a wink in forty years. Who are you, and can you fix an engine?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"I'm Lee. And yes. Probably. What happened?\""
+   },
+   {
+    "say": "snooze",
+    "text": "\"Grey ships came over yesterday. Tried to drill down to the hot spring under the engine. We drove them off, but they jammed the engine first. No engine, no heat, no gate. And the Armada's marching up the pass to finish the job.\""
+   },
+   {
+    "say": "snooze",
+    "text": "\"Engine hall's the big one. Mind the steps.\""
+   }
+  ],
+  "engine": [
+   {
+    "if": {
+     "stage": "g34",
+     "not": "glGears"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Inside, the great engine fills the hall: wheels taller than houses, pistons like tree trunks, all still."
+     },
+     {
+      "say": "",
+      "text": "A big gear wheel has been knocked off its axle. Beside it lie two spares: a small one with ten teeth, and a big one with forty."
+     },
+     {
+      "say": "snooze",
+      "text": "\"The small one goes on the motor. The big one turns the gate winch. Question is, which way round?\""
+     },
+     {
+      "choose": "The small gear drives the big one. What happens?",
+      "options": [
+       {
+        "label": "The big gear turns 4 times slower, but 4 times stronger",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Ten teeth push forty teeth, so the big gear turns once for every four turns of the small one. Slower, but with four times the turning force. Perfect for a heavy gate.\""
+         }
+        ]
+       },
+       {
+        "label": "The big gear turns 4 times faster",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Wait, no. The small gear has to go round four times to push all forty teeth past. So the big one turns four times slower. But four times stronger! Perfect for a heavy gate.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "Lee and Snooze heave the gears onto their axles. They mesh with a satisfying clunk."
+     },
+     {
+      "say": "snooze",
+      "text": "\"Good. Now the boiler. They emptied it. Smashed the pump. There's meltwater in the pool by the south houses, if you've got a bucket and a strong back.\""
+     },
+     {
+      "set": {
+       "glGears": true
+      }
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "glWater",
+       "not": "glEngine"
+      },
+      "then": [
+       {
+        "run": "engineGo"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "not": "glEngine"
+        },
+        "then": [
+         {
+          "say": "snooze",
+          "text": "\"Water first. The pool by the south houses. Buckets by the door.\""
+         }
+        ],
+        "else": [
+         {
+          "say": "",
+          "text": "The great engine thunders away. Clanghammer is warm again."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fetchWater": [
+   {
+    "if": {
+     "flag": "glGears",
+     "not": "glWater"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Lee fills bucket after bucket from the icy pool and hauls them back up to the boiler. Charlee carries one in his mouth and only spills half."
+     },
+     {
+      "say": "rhea",
+      "text": "\"When water boils, it turns into about seventeen hundred times as much steam. That's what pushes the pistons. A bucket of water makes a whole room of steam.\""
+     },
+     {
+      "set": {
+       "glWater": true
+      }
+     },
+     {
+      "say": "",
+      "text": "The boiler's full. Back to the engine hall."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Cold, clear meltwater, straight off the mountain."
+     }
+    ]
+   }
+  ],
+  "engineGo": [
+   {
+    "say": "",
+    "text": "One thing left: the main valve is rusted shut. Snooze heaves on the little handle until her face goes purple. It doesn't budge."
+   },
+   {
+    "choose": "How does Lee shift the stuck valve?",
+    "options": [
+     {
+      "label": "Slide a long pipe over the handle",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"A lever! The longer the handle, the less force you need. Archimedes said: give me a place to stand, and I will move the Earth.\""
+       }
+      ]
+     },
+     {
+      "label": "Pull harder, together",
+      "do": [
+       {
+        "say": "",
+        "text": "They pull together until their arms shake. Nothing. Lee looks at a long pipe on the floor."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Of course. A longer handle means less force. Archimedes said: give me a place to stand, and I will move the Earth.\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "Lee slides the pipe over the handle and leans on the far end. The valve shrieks, and turns."
+   },
+   {
+    "say": "",
+    "text": "Lee holds a Spark under the boiler to get it started. Steam hisses. The pistons shudder, and push, and the great wheels begin to turn. BOOM-hiss, BOOM-hiss. Clanghammer roars back to life."
+   },
+   {
+    "say": "",
+    "text": "Warm air rushes through every pipe in town. Cheering echoes off the cliff."
+   },
+   {
+    "set": {
+     "glEngine": true
+    }
+   },
+   {
+    "say": "snooze",
+    "text": "\"Hah! Now we can shut the gate. Just in time, too. Look.\""
+   },
+   {
+    "say": "",
+    "text": "Down the pass, a long grey column is marching up the road."
+   },
+   {
+    "run": "passPrep"
+   }
+  ],
+  "passPrep": [
+   {
+    "mood": "tension"
+   },
+   {
+    "say": "snooze",
+    "text": "\"Four companies, maybe five. I've got my riveters, the pipe gang and every kid who can throw a rivet. And you.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pats his pocket. Jude's crayon map crackles inside. SECRET WAY IN."
+   },
+   {
+    "choose": "An Armada scout is creeping round the rocks below the wall. Lee has an idea.",
+    "options": [
+     {
+      "label": "Let the scout 'steal' Jude's map",
+      "do": [
+       {
+        "say": "",
+        "text": "Lee leaves Jude's map on the wall, weighed down with a stone, and walks away whistling. The scout snatches it and scurries off."
+       },
+       {
+        "say": "rhea",
+        "text": "\"SECRET WAY IN. It doesn't point anywhere. Let's see where they go.\""
+       },
+       {
+        "set": {
+         "glCrayonTrick": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "Keep Jude's map safe",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"No. I promised Jude I'd keep it safe.\""
+       },
+       {
+        "say": "",
+        "text": "He buttons it into his top pocket, next to Orla's note."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "army": "gl-pass",
+    "win": [
+     {
+      "run": "passWon"
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The riveters drag the gate shut just in time. Everyone's bruised and puffing, but nobody's badly hurt."
+     },
+     {
+      "say": "snooze",
+      "text": "\"They'll come again. Catch your breath, then talk to me when you're ready.\""
+     }
+    ]
+   }
+  ],
+  "passWon": [
+   {
+    "mood": "hope"
+   },
+   {
+    "if": {
+     "flag": "glCrayonTrick"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Afterwards, a riveter comes up from the gully, grinning."
+     },
+     {
+      "say": "riveter",
+      "text": "\"Their whole flanking column went the wrong way! Followed a crayon map into the slag pits. They're still trying to climb out.\""
+     },
+     {
+      "say": "",
+      "text": "Lee laughs so hard he has to sit down. Jude is never, ever going to believe this."
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "The Armada limps back down the pass. Clanghammer's gate holds, and its engine roars."
+   },
+   {
+    "say": "snooze",
+    "text": "\"Lee. You fixed my engine and saved my town. Nan Tilly's lighthouse needs a quartermaster? Someone to keep the stores, feed everyone and make sure nobody runs out of bolts?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"It does.\""
+   },
+   {
+    "say": "snooze",
+    "text": "\"Then I'm your woman. I'll bring the riveters. And a lot of bolts.\""
+   },
+   {
+    "set": {
+     "chair.snooze": true
+    }
+   },
+   {
+    "toast": "Forewoman Snooze takes the quartermaster's chair."
+   },
+   {
+    "stage": "g35"
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "snoozeTalk": [
+   {
+    "if": {
+     "stage": "g34",
+     "flag": "glEngine"
+    },
+    "then": [
+     {
+      "say": "snooze",
+      "text": "\"Ready to try them again?\""
+     },
+     {
+      "run": "passPrep"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g34"
+      },
+      "then": [
+       {
+        "say": "snooze",
+        "text": "\"Engine hall. Gears, water, valve. Go!\""
+       }
+      ],
+      "else": [
+       {
+        "say": "snooze",
+        "text": "\"Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "clangLeave": [
+   {
+    "if": {
+     "stage": [
+      "g35",
+      "g36"
+     ]
+    },
+    "then": [
+     {
+      "fade": "Back to the lighthouse."
+     },
+     {
+      "goto": {
+       "map": "gl-lighthouse",
+       "x": 16,
+       "y": 15,
+       "facing": "up"
+      }
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Kade's boat is tied up here. Not until Clanghammer's safe."
+     }
+    ]
+   }
+  ],
+  "fog": [
+   {
+    "set": {
+     "light": "fog"
+    }
+   },
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "Fog rolls in over the harbour, thick and white. Somewhere out in it, a ship's bell is clanging. Clang. Clang. Then a voice, very cross."
+   },
+   {
+    "say": "marisol",
+    "text": "\"Hello? HELLO? Is that a lighthouse? Why is it so fuzzy?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Hello! You're near the rocks! Steer north!\""
+   },
+   {
+    "say": "marisol",
+    "text": "\"I would LOVE to steer north! My compass went over the side in a squall! Which way IS north?\""
+   },
+   {
+    "say": "",
+    "text": "Lee looks around. A sewing needle in Nan's mending basket. A fridge magnet shaped like a teapot. A cork. A bowl of water."
+   },
+   {
+    "say": "rhea",
+    "text": "\"If you stroke a needle with a magnet, the same way, lots of times, the needle becomes a tiny magnet. Float it on a cork, and it turns until it lines up with the Earth's magnetism. North and south.\""
+   },
+   {
+    "say": "",
+    "text": "The needle spins on its cork, wobbles, and settles."
+   },
+   {
+    "say": "",
+    "text": "Pinned to the wall is one of Nan's old sea charts. In the corner it says: VARIATION 11 DEGREES EAST."
+   },
+   {
+    "choose": "The chart's drawn to true north. The needle points to magnetic north. How should Lee steer her?",
+    "options": [
+     {
+      "label": "Allow for the variation",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Magnetic north isn't at the top of the world. Here, the needle points eleven degrees east of true north. Variation east, magnetic least: take eleven off the compass reading.\""
+       }
+      ]
+     },
+     {
+      "label": "Straight by the needle",
+      "do": [
+       {
+        "say": "",
+        "text": "Lee calls out the needle's heading. The bell gets closer, and then there's a horrible scraping noise."
+       },
+       {
+        "say": "marisol",
+        "text": "\"ROCKS! Those are ROCKS!\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"The variation! Magnetic north isn't true north. Here it's eleven degrees east. Variation east, magnetic least: take eleven off!\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "rhea",
+    "text": "\"Left a bit! Bit more! Now straight!\""
+   },
+   {
+    "say": "",
+    "text": "Out of the fog glides a ship, tall and blue, with patched sails. It slides up to the jetty as neatly as a cat onto a cushion."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "say": "",
+    "text": "A woman in a long blue coat jumps down. She has a telescope on her belt and three maps sticking out of every pocket."
+   },
+   {
+    "say": "marisol",
+    "text": "\"Captain Marisol Lost. Finest navigator in Haloria.\""
+   },
+   {
+    "say": "kade",
+    "text": "\"Your name is LOST?\""
+   },
+   {
+    "say": "marisol",
+    "text": "\"Old family. We've been getting lost with enormous confidence for three hundred years.\""
+   },
+   {
+    "say": "marisol",
+    "text": "\"And you, young man, just navigated me through fog with a sewing needle and a teapot magnet. I've been looking for a crew worth sailing for. What is this place?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"The Lantern Council. We need a strategist. Someone who can read maps and plan ahead.\""
+   },
+   {
+    "say": "marisol",
+    "text": "\"Plan ahead? I never know where I am. But I always know where I'm going. That's what a strategist is. I'm in.\""
+   },
+   {
+    "set": {
+     "chair.marisol": true
+    }
+   },
+   {
+    "toast": "Captain Marisol Lost takes the strategist's chair."
+   },
+   {
+    "say": "nan",
+    "text": "\"Council's gathering, Lee. Top of the tower. Bring everyone.\""
+   },
+   {
+    "stage": "g36"
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "brakkLH": [
+   {
+    "if": {
+     "flag": "glBrakkFair",
+     "not": "chair.brakk"
+    },
+    "then": [
+     {
+      "mood": "hope"
+     },
+     {
+      "say": "brakk",
+      "text": "\"Lightbulb! I hear you need a guard captain. You beat me fair at the Clash. But the champion of Cloudspire doesn't follow just anybody.\""
+     },
+     {
+      "say": "brakk",
+      "text": "\"Three trials. Beat me in two and I'm yours.\""
+     },
+     {
+      "say": "",
+      "text": "Trial one: arm-wrestling. Lee puts his elbow on the barrel. Brakk puts his elbow on the barrel. There is a short, sad thump."
+     },
+     {
+      "say": "brakk",
+      "text": "\"One to me. Trial two: move that boulder off the path. I can do it. Can you?\""
+     },
+     {
+      "choose": "The boulder's twice Lee's size. What does he do?",
+      "options": [
+       {
+        "label": "A long plank over a small rock",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee wedges a long plank under the boulder, over a small rock, and hangs off the far end."
+         }
+        ]
+       },
+       {
+        "label": "Push it with his shoulder",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee pushes until his trainers skid. Nothing. He looks at a long plank lying in the grass."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "rhea",
+      "text": "\"A lever. The little rock's the pivot. The further from it I push, the less force I need. Archimedes reckoned with a long enough lever he could move the Earth.\""
+     },
+     {
+      "say": "",
+      "text": "The boulder rolls over with a thud. Brakk scratches his head."
+     },
+     {
+      "say": "brakk",
+      "text": "\"One each. Trial three: tug of war. Just you and me. Here's the rope.\""
+     },
+     {
+      "choose": "Brakk is three times Lee's weight. How does Lee win a tug of war?",
+      "options": [
+       {
+        "label": "Rig the rope through pulleys",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee runs the rope round two old pulley blocks from the jetty, back and forth, so four lengths of rope run between them."
+         }
+        ]
+       },
+       {
+        "label": "Dig his heels in and hope",
+        "do": [
+         {
+          "say": "",
+          "text": "Brakk tugs once, gently. Lee flies across the grass on his tummy. Spitting out grass, he spots two old pulley blocks by the jetty."
+         },
+         {
+          "say": "",
+          "text": "He runs the rope round them, back and forth, so four lengths of rope run between them."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "rhea",
+      "text": "\"A block and tackle. Four ropes share the load, so I only need to pull with about a quarter of the force. I just have to pull four times as far.\""
+     },
+     {
+      "say": "",
+      "text": "Brakk heaves. Lee pulls, and pulls, and pulls, a very long way. And Brakk, very slowly and very surprised, slides across the line."
+     },
+     {
+      "say": "",
+      "text": "He sits down in the grass and laughs his huge rumbly laugh."
+     },
+     {
+      "say": "brakk",
+      "text": "\"Two to one. Science beats muscles. Don't tell Midge.\""
+     },
+     {
+      "say": "brakk",
+      "text": "\"Guard captain, then. Anyone who wants to hurt the people in this lighthouse goes through me first.\""
+     },
+     {
+      "set": {
+       "chair.brakk": true
+      }
+     },
+     {
+      "toast": "Brakk takes the guard captain's chair."
+     },
+     {
+      "mood": ""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "glBrakkTrick"
+      },
+      "then": [
+       {
+        "say": "brakk",
+        "text": "\"You tricked me at the Clash, lightbulb. With a rope. In front of everyone.\""
+       },
+       {
+        "say": "",
+        "text": "He folds his arms and looks out at the clouds."
+       },
+       {
+        "say": "brakk",
+        "text": "\"I'm not working for someone who wins like that. Not yet, anyway.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "brakk",
+        "text": "\"Nobody gets past me. Nobody. Unless they've got pulleys.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "council": [
+   {
+    "if": {
+     "stage": "g36"
+    },
+    "then": [
+     {
+      "mood": "hope"
+     },
+     {
+      "say": "",
+      "text": "For the first time in a hundred years, people sit round the Lantern Council's table."
+     },
+     {
+      "say": "nan",
+      "text": "\"Keeper's chair: me.\""
+     },
+     {
+      "if": {
+       "flag": "chair.snooze"
+      },
+      "then": [
+       {
+        "say": "snooze",
+        "text": "\"Quartermaster. Forewoman Snooze. I've already counted the spoons.\""
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "chair.marisol"
+      },
+      "then": [
+       {
+        "say": "marisol",
+        "text": "\"Strategist. Captain Marisol Lost. I've already lost the spoons.\""
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "chair.brakk"
+      },
+      "then": [
+       {
+        "say": "brakk",
+        "text": "\"Guard captain. Brakk. Nobody touches the spoons.\""
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "chair.mayor"
+      },
+      "then": [
+       {
+        "say": "mayor",
+        "text": "\"HERALD!\""
+       },
+       {
+        "say": "",
+        "text": "Everyone jumps. The mayor puts his trumpet away, pleased."
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "The empty chairs wait. Spymaster. Healer. Someday."
+     },
+     {
+      "say": "nan",
+      "text": "\"Lee. Show them the page.\""
+     },
+     {
+      "say": "",
+      "text": "Lee spreads Nan's torn journal page on the table."
+     },
+     {
+      "say": "rhea",
+      "text": "\"The Armada's going down Nan's old list of Lightwells. Greyford. Clanghammer. And next...\""
+     },
+     {
+      "say": "marisol",
+      "text": "\"Tidewhistle. The town on the shell. Down south, among the islands. Three days' sail.\""
+     },
+     {
+      "if": {
+       "flag": "glClue"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Lee takes out the scrap of map he tore from Skarra at the Clash. A coastline, and a ring drawn round a town on a shell."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Skarra had it circled. That's where she's going.\""
+       }
+      ]
+     },
+     {
+      "say": "nan",
+      "text": "\"Then that's where we're going too. Can your ship take us, Captain?\""
+     },
+     {
+      "say": "marisol",
+      "text": "\"My ship can take you anywhere. Finding it again afterwards is the tricky part.\""
+     },
+     {
+      "say": "",
+      "text": "Everyone laughs. Even Kade, for a second."
+     },
+     {
+      "say": "",
+      "text": "Then he goes quiet again, and looks at the map, at the far south, for a long time. Charlee watches him."
+     },
+     {
+      "say": "rhea",
+      "text": "\"We sail in the morning.\""
+     },
+     {
+      "stage": "g39"
+     },
+     {
+      "end": "gl-part3"
      }
     ]
    }

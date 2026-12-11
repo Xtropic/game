@@ -20,6 +20,7 @@ const DARK: Record<string, { color: number; alpha: number }> = {
 const TINT: Record<string, { color: number; alpha: number }> = {
   ash: { color: 0x2a2624, alpha: 0.14 },
   snow: { color: 0xe8f0fa, alpha: 0.2 },
+  fog: { color: 0xdfe6ea, alpha: 0.38 },
 };
 /** Maps that are dark whatever the hour: caves, tunnels, the undercroft. */
 const UNDER = new Set(["caves", "culvert", "undercroft"]);
