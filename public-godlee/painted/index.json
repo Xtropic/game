@@ -1,326 +1,326 @@
 {
- "_people": {
-  "dir": "people/",
-  "rig": "rig.json",
-  "figs": {
-   "rhea": {
-    "file": "lee.webp",
-    "h": 1.66
-   },
-   "ash": {
-    "file": "charlee.webp",
-    "h": 0.83,
-    "dog": true
-   },
-   "fisher": {
-    "file": "npc1.webp",
-    "h": 1.66
-   },
-   "baker": {
-    "file": "npc0.webp",
-    "h": 1.55
-   },
-   "kid": {
-    "file": "npc2.webp",
-    "h": 1.2
-   },
-   "pottle": {
-    "file": "npc3.webp",
-    "h": 1.83
-   },
-   "mum": {
-    "file": "mum.webp",
-    "h": 1.62
-   },
-   "dad": {
-    "file": "dad.webp",
-    "h": 1.8
-   },
-   "jude": {
-    "file": "jude.webp",
-    "h": 1.05
-   },
-   "loughlan": {
-    "file": "loughlan.webp",
-    "h": 1.15,
-    "still": true
-   },
-   "mayor": {
-    "file": "mayor.webp",
-    "h": 1.75
-   },
-   "mo": {
-    "file": "mo.webp",
-    "h": 1.3
-   },
-   "bertram": {
-    "file": "bertram.webp",
-    "h": 2.05
-   },
-   "scout": {
-    "file": "scout.webp",
-    "h": 1.75
-   },
-   "skarra": {
-    "file": "skarra.webp",
-    "h": 1.9
-   }
+  "_people": {
+    "dir": "people/",
+    "rig": "rig.json",
+    "figs": {
+      "rhea": {
+        "file": "lee.webp",
+        "h": 1.5
+      },
+      "ash": {
+        "file": "charlee.webp",
+        "h": 0.8,
+        "dog": true
+      },
+      "fisher": {
+        "file": "npc1.webp",
+        "h": 1.9
+      },
+      "baker": {
+        "file": "npc0.webp",
+        "h": 1.85
+      },
+      "kid": {
+        "file": "npc2.webp",
+        "h": 1.15
+      },
+      "pottle": {
+        "file": "npc3.webp",
+        "h": 2.0
+      },
+      "mum": {
+        "file": "mum.webp",
+        "h": 1.88
+      },
+      "dad": {
+        "file": "dad.webp",
+        "h": 2.0
+      },
+      "jude": {
+        "file": "jude.webp",
+        "h": 1.0
+      },
+      "loughlan": {
+        "file": "loughlan.webp",
+        "h": 1.05,
+        "still": true
+      },
+      "mayor": {
+        "file": "mayor.webp",
+        "h": 1.95
+      },
+      "mo": {
+        "file": "mo.webp",
+        "h": 1.35
+      },
+      "bertram": {
+        "file": "bertram.webp",
+        "h": 2.3
+      },
+      "scout": {
+        "file": "scout.webp",
+        "h": 1.95
+      },
+      "skarra": {
+        "file": "skarra.webp",
+        "h": 2.05
+      }
+    }
+  },
+  "gl-puddlebrook": {
+    "dir": "puddlebrook/",
+    "space": [
+      1152,
+      768
+    ],
+    "S": 2,
+    "ground": "ground.webp",
+    "fronts": "fronts.json",
+    "foliage": "foliage.json",
+    "sea": 680,
+    "foamY": 676,
+    "well": [
+      596,
+      428
+    ],
+    "flags": [
+      [
+        485,
+        382
+      ],
+      [
+        737,
+        382
+      ]
+    ],
+    "chimneys": [
+      [
+        148,
+        28
+      ],
+      [
+        283,
+        8
+      ],
+      [
+        786,
+        16
+      ],
+      [
+        1003,
+        255
+      ],
+      [
+        268,
+        322
+      ],
+      [
+        253,
+        498
+      ]
+    ],
+    "flowers": [
+      [
+        110,
+        245
+      ],
+      [
+        470,
+        150
+      ],
+      [
+        1000,
+        200
+      ],
+      [
+        960,
+        520
+      ],
+      [
+        300,
+        160
+      ]
+    ],
+    "lanterns": [
+      [
+        485,
+        336,
+        737,
+        336
+      ],
+      [
+        485,
+        336,
+        330,
+        212
+      ],
+      [
+        737,
+        336,
+        880,
+        262
+      ],
+      [
+        485,
+        336,
+        700,
+        190
+      ],
+      [
+        737,
+        336,
+        700,
+        190
+      ],
+      [
+        485,
+        336,
+        250,
+        335
+      ]
+    ],
+    "crowd": [
+      {
+        "file": "npc0.webp",
+        "x": 420,
+        "y": 505,
+        "h": 49,
+        "flip": true,
+        "tint": "#ffe8d8"
+      },
+      {
+        "file": "npc1.webp",
+        "x": 470,
+        "y": 512,
+        "h": 51,
+        "flip": true,
+        "tint": "#ffffff"
+      },
+      {
+        "file": "npc2.webp",
+        "x": 525,
+        "y": 508,
+        "h": 40,
+        "flip": true,
+        "tint": "#e0f0ff"
+      },
+      {
+        "file": "npc3.webp",
+        "x": 650,
+        "y": 512,
+        "h": 52,
+        "flip": false,
+        "tint": "#ffffff"
+      },
+      {
+        "file": "npc0.webp",
+        "x": 700,
+        "y": 506,
+        "h": 49,
+        "flip": false,
+        "tint": "#e0f0ff"
+      },
+      {
+        "file": "npc1.webp",
+        "x": 755,
+        "y": 510,
+        "h": 52,
+        "flip": false,
+        "tint": "#ffffff"
+      },
+      {
+        "file": "npc2.webp",
+        "x": 800,
+        "y": 500,
+        "h": 38,
+        "flip": true,
+        "tint": "#ffffff"
+      },
+      {
+        "file": "npc3.webp",
+        "x": 395,
+        "y": 400,
+        "h": 52,
+        "flip": false,
+        "tint": "#e0f0ff"
+      },
+      {
+        "file": "npc0.webp",
+        "x": 400,
+        "y": 450,
+        "h": 44,
+        "flip": true,
+        "tint": "#f0e0ff"
+      },
+      {
+        "file": "npc1.webp",
+        "x": 832,
+        "y": 405,
+        "h": 52,
+        "flip": true,
+        "tint": "#e0f0ff"
+      },
+      {
+        "file": "npc2.webp",
+        "x": 828,
+        "y": 452,
+        "h": 40,
+        "flip": false,
+        "tint": "#e0f0ff"
+      },
+      {
+        "file": "npc3.webp",
+        "x": 445,
+        "y": 540,
+        "h": 53,
+        "flip": true,
+        "tint": "#f0e0ff"
+      },
+      {
+        "file": "npc0.webp",
+        "x": 590,
+        "y": 545,
+        "h": 49,
+        "flip": true,
+        "tint": "#e0f0ff"
+      },
+      {
+        "file": "npc1.webp",
+        "x": 720,
+        "y": 545,
+        "h": 54,
+        "flip": false,
+        "tint": "#e8ffe0"
+      }
+    ]
+  },
+  "gl-cliffpath": {
+    "dir": "cliffpath/",
+    "space": [
+      34,
+      12
+    ],
+    "S": 1,
+    "ground": "ground.webp",
+    "sea": 9.75,
+    "foamY": 9.6
+  },
+  "gl-quarry": {
+    "dir": "quarry/",
+    "space": [
+      22,
+      16
+    ],
+    "S": 1,
+    "ground": "ground.webp"
+  },
+  "gl-shed": {
+    "dir": "shed/",
+    "space": [
+      10,
+      7
+    ],
+    "S": 1,
+    "ground": "ground.webp"
   }
- },
- "gl-puddlebrook": {
-  "dir": "puddlebrook/",
-  "space": [
-   1152,
-   768
-  ],
-  "S": 2,
-  "ground": "ground.webp",
-  "fronts": "fronts.json",
-  "foliage": "foliage.json",
-  "sea": 680,
-  "foamY": 676,
-  "well": [
-   596,
-   428
-  ],
-  "flags": [
-   [
-    485,
-    382
-   ],
-   [
-    737,
-    382
-   ]
-  ],
-  "chimneys": [
-   [
-    148,
-    28
-   ],
-   [
-    283,
-    8
-   ],
-   [
-    786,
-    16
-   ],
-   [
-    1003,
-    255
-   ],
-   [
-    268,
-    322
-   ],
-   [
-    253,
-    498
-   ]
-  ],
-  "flowers": [
-   [
-    110,
-    245
-   ],
-   [
-    470,
-    150
-   ],
-   [
-    1000,
-    200
-   ],
-   [
-    960,
-    520
-   ],
-   [
-    300,
-    160
-   ]
-  ],
-  "lanterns": [
-   [
-    485,
-    336,
-    737,
-    336
-   ],
-   [
-    485,
-    336,
-    330,
-    212
-   ],
-   [
-    737,
-    336,
-    880,
-    262
-   ],
-   [
-    485,
-    336,
-    700,
-    190
-   ],
-   [
-    737,
-    336,
-    700,
-    190
-   ],
-   [
-    485,
-    336,
-    250,
-    335
-   ]
-  ],
-  "crowd": [
-   {
-    "file": "npc0.webp",
-    "x": 420,
-    "y": 505,
-    "h": 49,
-    "flip": true,
-    "tint": "#ffe8d8"
-   },
-   {
-    "file": "npc1.webp",
-    "x": 470,
-    "y": 512,
-    "h": 51,
-    "flip": true,
-    "tint": "#ffffff"
-   },
-   {
-    "file": "npc2.webp",
-    "x": 525,
-    "y": 508,
-    "h": 40,
-    "flip": true,
-    "tint": "#e0f0ff"
-   },
-   {
-    "file": "npc3.webp",
-    "x": 650,
-    "y": 512,
-    "h": 52,
-    "flip": false,
-    "tint": "#ffffff"
-   },
-   {
-    "file": "npc0.webp",
-    "x": 700,
-    "y": 506,
-    "h": 49,
-    "flip": false,
-    "tint": "#e0f0ff"
-   },
-   {
-    "file": "npc1.webp",
-    "x": 755,
-    "y": 510,
-    "h": 52,
-    "flip": false,
-    "tint": "#ffffff"
-   },
-   {
-    "file": "npc2.webp",
-    "x": 800,
-    "y": 500,
-    "h": 38,
-    "flip": true,
-    "tint": "#ffffff"
-   },
-   {
-    "file": "npc3.webp",
-    "x": 395,
-    "y": 400,
-    "h": 52,
-    "flip": false,
-    "tint": "#e0f0ff"
-   },
-   {
-    "file": "npc0.webp",
-    "x": 400,
-    "y": 450,
-    "h": 44,
-    "flip": true,
-    "tint": "#f0e0ff"
-   },
-   {
-    "file": "npc1.webp",
-    "x": 832,
-    "y": 405,
-    "h": 52,
-    "flip": true,
-    "tint": "#e0f0ff"
-   },
-   {
-    "file": "npc2.webp",
-    "x": 828,
-    "y": 452,
-    "h": 40,
-    "flip": false,
-    "tint": "#e0f0ff"
-   },
-   {
-    "file": "npc3.webp",
-    "x": 445,
-    "y": 540,
-    "h": 53,
-    "flip": true,
-    "tint": "#f0e0ff"
-   },
-   {
-    "file": "npc0.webp",
-    "x": 590,
-    "y": 545,
-    "h": 49,
-    "flip": true,
-    "tint": "#e0f0ff"
-   },
-   {
-    "file": "npc1.webp",
-    "x": 720,
-    "y": 545,
-    "h": 54,
-    "flip": false,
-    "tint": "#e8ffe0"
-   }
-  ]
- },
- "gl-cliffpath": {
-  "dir": "cliffpath/",
-  "space": [
-   34,
-   12
-  ],
-  "S": 1,
-  "ground": "ground.webp",
-  "sea": 9.75,
-  "foamY": 9.6
- },
- "gl-quarry": {
-  "dir": "quarry/",
-  "space": [
-   22,
-   16
-  ],
-  "S": 1,
-  "ground": "ground.webp"
- },
- "gl-shed": {
-  "dir": "shed/",
-  "space": [
-   10,
-   7
-  ],
-  "S": 1,
-  "ground": "ground.webp"
- }
 }
