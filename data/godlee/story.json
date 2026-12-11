@@ -889,7 +889,7 @@
     "then": [
      {
       "say": "",
-      "text": "Orla is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."
+      "text": "Orla is rocking baby Loughlan on her shoulder. He's brand new and mostly made of yawns."
      },
      {
       "say": "mum",
@@ -973,7 +973,7 @@
    },
    {
     "say": "dad",
-    "text": "\"And Loughlan's been up since three, but he's three weeks old, so that's just his job.\""
+    "text": "\"And Loughlan's been up since three, but he's a baby, so that's just his job.\""
    },
    {
     "sfx": "burp"
@@ -2340,7 +2340,7 @@
       "do": [
        {
         "say": "rhea",
-        "text": "\"Let him keep them. He's three weeks old. He needs them more than the Mayor does.\""
+        "text": "\"Let him keep them. He's a baby. He needs them more than the Mayor does.\""
        },
        {
         "say": "",

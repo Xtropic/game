@@ -107,7 +107,7 @@ S["shedDoor"] = [
 # ---------------- Puddlebrook in the morning ----------------
 S["mum"] = [
     iff({"stage": "g1"}, [
-        n("Orla is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."),
+        n("Orla is rocking baby Loughlan on her shoulder. He's brand new and mostly made of yawns."),
         say("mum", "There he is. The inventor. Did you sleep in that shed again?"),
         say(LEE, "A bit. It's finished, Orla. The Launcher."),
         say("mum", "Is it the one that set fire to Daddy's eyebrows?"),
@@ -130,7 +130,7 @@ S["dad"] = [
     say("dad", "Lantern Night! Jude's been up since five. He says he's 'helping'. Which worries me."),
     say(LEE, "Helping with what?"),
     say("dad", "He won't say. That also worries me."),
-    say("dad", "And Loughlan's been up since three, but he's three weeks old, so that's just his job."),
+    say("dad", "And Loughlan's been up since three, but he's a baby, so that's just his job."),
     sfx("burp"),
     n("Daddy lets out a burp so long and so loud that a pigeon falls off the roof."),
     say("dad", "Pardon me. That was the bacon. Don't tell Orla."),
@@ -501,7 +501,7 @@ S["wakeAfter"] = [
     n("Loughlan grips the bobble with both fists, very pleased with himself, and refuses to discuss it."),
     choose("Loughlan has a pram full of other people's hats.",
            opt("\"Let him keep them. He's cold.\"", [
-               say(LEE, "Let him keep them. He's three weeks old. He needs them more than the Mayor does."),
+               say(LEE, "Let him keep them. He's a baby. He needs them more than the Mayor does."),
                n("Loughlan makes a small, satisfied noise. The hats are his now. Everyone in Puddlebrook knows this."),
                sett(glHatsKept=True),
            ]),
