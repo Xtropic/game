@@ -6,12 +6,14 @@
 
 /** touch / touchHead: the same page for a phone or tablet, where there are no keys. */
 /** pad / padHead: the same page while a controller is in use (otherwise the keyboard text, with pad words). */
+import { GODLEE } from "../edition/edition";
+
 export interface GuidePage { head: string; text: string; touch?: string; touchHead?: string; pad?: string; padHead?: string; }
 export interface GuideTopic { id: string; group: string; title: string; pages: GuidePage[]; }
 
 export const GROUPS = ["Basics", "Battles", "Your company", "Thornwick", "Kith", "Command"] as const;
 
-export const TOPICS: GuideTopic[] = [
+const LULL_TOPICS: GuideTopic[] = [
   // ---------------------------------------------------------------- Basics
   { id: "basics", group: "Basics", title: "Getting around", pages: [
     { head: "Walking and talking", text: "Walk with the arrow keys or WASD. Hold {run} to run (Settings can make running the default). Walk up to someone or something and press {confirm} to talk or look. The objective line on screen always says what you're working towards now.",
@@ -133,5 +135,56 @@ export const TOPICS: GuideTopic[] = [
     { head: "Winning", text: "Each battle says what it takes: hold out until dark, or break them before the daylight runs out. The faint red arrows on the field are what you know of the enemy's plan." },
   ] },
 ];
+
+// God Lee: the same topics, cut to one or two short lines a page (Mathew: keep tutorials very concise).
+const GL_TOPICS: GuideTopic[] = [
+  { id: "basics", group: "Basics", title: "Getting around", pages: [
+    { head: "Moving", text: "Arrows/WASD: walk. {run}: run. {confirm}: talk or look. Follow the gold needle.",
+      touch: "Tilt or drag on the left to walk. Tap A to talk. Follow the gold needle.",
+      pad: "Left stick: walk. RT: run. A: talk. Follow the gold needle." },
+    { head: "Handy keys", text: "{menu}: menu. {guide}: this Guide. {notes}: notebook. Q: dance.",
+      touchHead: "Handy buttons", touch: "Menu: everything. Guide: this Guide. B: back.",
+      pad: "Menu: menu. LB: notebook. X: dance. B: back." },
+    { head: "On Xbox", text: "In Edge, hold Menu and pick Use game controls. Settings > Screen size makes text bigger." },
+    { head: "Saving", text: "The game saves itself on every new map and after fights. Menu > Save has 3 slots too." },
+  ] },
+  { id: "wounds", group: "Basics", title: "Getting hurt", pages: [
+    { head: "Wounds", text: "After a win you heal a third of what you lost. Rest in town to heal fully." },
+  ] },
+  { id: "levels", group: "Basics", title: "Levels", pages: [
+    { head: "Levels", text: "Fights give experience. Each level makes you stronger. Menu > Party shows how." },
+  ] },
+  { id: "battles", group: "Battles", title: "Battles", pages: [
+    { head: "Turns", text: "Pick a move, then a target. Quick fighters go first." },
+    { head: "Timing", text: "Press {space} as the ring closes: a perfect hit does 1.5x. Do it on a blue ring to block.", touch: "Tap as the ring closes: a perfect hit does 1.5x. Tap on a blue ring to block." },
+    { head: "Winning", text: "The mark over a foe shows its next move. Break their NERVE (top right) and they run." },
+    { head: "Help", text: "{timing}: auto timing. {auto}: auto battle. Both are in Settings." },
+  ] },
+  { id: "kithcall", group: "Battles", title: "Charlee's Call", pages: [
+    { head: "Call", text: "Good hits fill CALL. At 40, Charlee can do a big move. When it's full, pick Call." },
+  ] },
+  { id: "focus", group: "Battles", title: "Finishers", pages: [
+    { head: "Focus", text: "Good timing fills the thin bar. When it's gold, pick your finisher at the top." },
+  ] },
+  { id: "thrown", group: "Battles", title: "Throwing things", pages: [
+    { head: "From the pack", text: "Things in your pack sit at the end of the move list. Each is used up when thrown." },
+  ] },
+  { id: "leaving", group: "Battles", title: "Leaving a fight", pages: [
+    { head: "Run", text: "Run is at the end of the move list. If it fails, they get a free turn." },
+  ] },
+  { id: "items", group: "Your company", title: "Items", pages: [
+    { head: "Items", text: "Menu > Items: heal between fights. Stalls sell more." },
+  ] },
+  { id: "company", group: "Your company", title: "Your team", pages: [
+    { head: "Team", text: "{company}: everyone who joined. Menu > Party picks who comes along." },
+  ] },
+  { id: "gear", group: "Your company", title: "Gear", pages: [
+    { head: "Gear", text: "Menu > Gear: add fittings to make your kit stronger." },
+  ] },
+];
+
+export const TOPICS: GuideTopic[] = GODLEE
+  ? [...GL_TOPICS, ...LULL_TOPICS.filter((t) => !GL_TOPICS.some((g) => g.id === t.id))]
+  : LULL_TOPICS;
 
 export const topic = (id: string): GuideTopic | undefined => TOPICS.find((t) => t.id === id);

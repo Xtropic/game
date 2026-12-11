@@ -512,8 +512,8 @@ export class ExploreScene implements Scene, StoryHost {
     this.lineDone = done;
     // the story itself explains new words as they come up; Rhea's notebook (J) quietly keeps a note of each one
     const t = newTerm(text, (id) => !!this.flags[`learned.${id}`]);
-    if (t) { this.flags[`learned.${t.id}`] = true; if (GODLEE) this.toast(`New page in Lee's field notes: ${t.name} (${keyFor("notes")})`); }
-    else if (GODLEE) { const c = newCaps(this.flags); if (c.length) this.toast(`New cap for Lee's halo: ${c.map((x) => x.name).join(", ")} (Menu > Cap)`); }
+    if (t) { this.flags[`learned.${t.id}`] = true; if (GODLEE) this.toast(`New field note: ${t.name}`); }
+    else if (GODLEE) { const c = newCaps(this.flags); if (c.length) this.toast(`New cap: ${c.map((x) => x.name).join(", ")}!`); }
     this.dialog.show({ who, name, text });
   }
   choose(prompt: string, options: { label: string; hint?: string }[], done: (i: number) => void): void { this.choiceDone = done; this.dialog.choose({ who: "narrator", name: "", text: prompt }, options); }
@@ -524,7 +524,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.flags["found.derby"] = true;
     this.game.scenes.push(new DerbyScene(this.rng, best, (rank) => {
       const names = ["", "Rookie", "Pro", "Expert", "Master", "Legend"];
-      if (rank > best) { this.flags["rank.derby"] = rank; this.toast(`Isopod Derby: new best rank, ${names[rank]}! (Notebook > Ranks)`); }
+      if (rank > best) { this.flags["rank.derby"] = rank; this.toast(`Isopod Derby: ${names[rank]}!`); }
       if (rank >= 4 && !this.flags.glCapDucky) this.flags.glCapDucky = true;
       this.refresh(); this.save("auto"); done();
     }));
@@ -543,8 +543,8 @@ export class ExploreScene implements Scene, StoryHost {
   sound(name: string): void { const f = (FUNNY as Record<string, (() => void) | undefined>)[name]; f?.(); }
 
   toast(t: string): void {
-    if (this.game.touch && t.startsWith("Walk with the arrow keys")) t = "Tilt the screen to walk (or drag on the left half), lean further to run, and tap A to talk. Your goal is at the top left.";
-    else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Walk with the left stick or D-pad, hold RT to run, and press A to talk. Your goal is at the top left, and the gold needle points the way.";
+    if (this.game.touch && t.startsWith("Walk with the arrow keys")) t = "Tilt or drag to walk. Tap A to talk. Follow the gold needle.";
+    else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
   changed(): void { if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
@@ -955,7 +955,7 @@ export class ExploreScene implements Scene, StoryHost {
   private rest(where: string): void {
     const h = this.health(), hurt = Object.keys(h).length; if (!hurt) return;
     const id = this.map?.file.id ?? "";
-    if (FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); this.toast(`The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
+    if (FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); this.toast(GODLEE ? `Rested in ${where}. All healed.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
     const cost = INN_COST * hurt;
     if (this.game.coin >= cost) { this.game.coin -= cost; this.setHealth({}); this.toast(`Beds and a surgeon in ${where}: ${cost} coin. Wounds are cleaned and bound.`); sfx.heal(); return; }
     this.setHealth(Object.fromEntries(Object.entries(h).filter(([, v]) => v < BARN_REST).map(([k]) => [k, BARN_REST])));

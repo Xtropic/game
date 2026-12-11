@@ -771,7 +771,7 @@
     "text": "\"Le-ee! Breakfast! And bring that dog, he's eaten the washing line again!\""
    },
    {
-    "toast": "Walk with the arrow keys or WASD, hold Shift to run, and press Enter to talk. Your goal is at the top left, and the gold needle points the way."
+    "toast": "Walk with the arrow keys or WASD, Shift to run, Enter to talk. Follow the gold needle."
    }
   ],
   "shedLook": [
@@ -1132,7 +1132,7 @@
       "stage": "g3"
      },
      {
-      "toast": "Talk to people around town. When you're ready, talk to the Mayor again."
+      "toast": "Chat around town, then see the Mayor."
      }
     ],
     "else": [
@@ -1880,7 +1880,7 @@
     "text": "\"Morning. You're heavy. Have you been eating stones?\""
    },
    {
-    "toast": "Press Q (or X on a controller) any time to do a silly dance. Try it near people."
+    "toast": "Q (X on a controller): silly dance. Try it near people."
    },
    {
     "say": "",
@@ -2513,7 +2513,7 @@
     }
    },
    {
-    "toast": "Hat found for Loughlan: Old Salt's fishing beanie. (Notebook > Hats)"
+    "toast": "Hat for Loughlan: Old Salt's beanie!"
    }
   ],
   "findPottle": [
@@ -2544,7 +2544,7 @@
     }
    },
    {
-    "toast": "Found a coil spring (a gadget part) and a hat for Loughlan: Mr Pottle's tea cosy."
+    "toast": "Found a coil spring, and a hat for Loughlan: a tea cosy!"
    }
   ],
   "findScarecrow": [
@@ -2570,7 +2570,7 @@
     }
    },
    {
-    "toast": "Hat found for Loughlan: a scarecrow's knitted hat."
+    "toast": "Hat for Loughlan: a scarecrow's hat!"
    }
   ],
   "findFossil": [
@@ -2596,7 +2596,7 @@
     }
    },
    {
-    "toast": "Found an ammonite fossil. It's in Lee's pocket."
+    "toast": "Found an ammonite fossil!"
    }
   ],
   "findBalaclava": [
@@ -2618,7 +2618,7 @@
     }
    },
    {
-    "toast": "Hat found for Loughlan: a quarryman's balaclava."
+    "toast": "Hat for Loughlan: a balaclava!"
    }
   ]
  }

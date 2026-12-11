@@ -77,7 +77,7 @@ S["opening"] = [
     n("Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly walks behind the crate."),
     say(LEE, "Fine. You'll see. Tonight's Lantern Night, and this year somebody wins with their brains instead of their biceps."),
     say("mum", "Le-ee! Breakfast! And bring that dog, he's eaten the washing line again!"),
-    toast("Walk with the arrow keys or WASD, hold Shift to run, and press Enter to talk. Your goal is at the top left, and the gold needle points the way."),
+    toast("Walk with the arrow keys or WASD, Shift to run, Enter to talk. Follow the gold needle."),
 ]
 
 S["shedLook"] = [
@@ -175,7 +175,7 @@ S["mayor"] = [
             sett(glGulls=True),
         ]},
         stage("g3"),
-        toast("Talk to people around town. When you're ready, talk to the Mayor again."),
+        toast("Chat around town, then see the Mayor."),
     ], [
         iff({"stage": "g3"}, [
             say("mayor", "Ready to start, Lee? Once it begins there's no stopping it."),
@@ -382,7 +382,7 @@ S["morning"] = [
     mood("home"),
     n("Charlee is sitting on Lee's chest, the grey stone in his mouth, tail going like a windmill."),
     say(LEE, "Morning. You're heavy. Have you been eating stones?"),
-    toast("Press Q (or X on a controller) any time to do a silly dance. Try it near people."),
+    toast("Q (X on a controller): silly dance. Try it near people."),
     n("Lee tries to take the stone. Charlee growls, very politely, and won't let go. It's cold now. Just a stone. Charlee doesn't care."),
     say("mum", "Lee! Mrs Crumb needs a hand at the bakery! And Mo's been knocking since dawn, if you've got time."),
 ]
@@ -550,7 +550,7 @@ HAT = "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
 S["findSalt"] = [
     n("A woolly fishing beanie is snagged on a lobster pot by the harbour steps. It smells powerfully of fish."),
     say(LEE, "Old Salt's spare. He's got about nine."), n(HAT),
-    sett(**{"hat.salt": True}), toast("Hat found for Loughlan: Old Salt's fishing beanie. (Notebook > Hats)"),
+    sett(**{"hat.salt": True}), toast("Hat for Loughlan: Old Salt's beanie!"),
 ]
 S["findPottle"] = [
     n("Behind Mr Pottle's ladder: a knitted tea cosy, and a fat coil spring off an old mattress."),
@@ -558,23 +558,23 @@ S["findPottle"] = [
     say(LEE, "And the tea cosy is... basically a hat."), n(HAT),
     n("From somewhere above, very quietly: \"Hmm.\""),
     sett(**{"hat.pottle": True, "glSpring": True}),
-    toast("Found a coil spring (a gadget part) and a hat for Loughlan: Mr Pottle's tea cosy."),
+    toast("Found a coil spring, and a hat for Loughlan: a tea cosy!"),
 ]
 S["findScarecrow"] = [
     n("A scarecrow guards a patch of cliff-top cabbages. It is wearing a really excellent knitted hat."),
     say(LEE, "Sorry, mate. You don't feel the cold."), n("Charlee growls at the scarecrow, just in case."), n(HAT),
-    sett(**{"hat.scarecrow": True}), toast("Hat found for Loughlan: a scarecrow's knitted hat."),
+    sett(**{"hat.scarecrow": True}), toast("Hat for Loughlan: a scarecrow's hat!"),
 ]
 S["findFossil"] = [
     n("A grey stone on the quarry floor has a perfect coil pressed into it, ribbed like a snail shell."),
     say(LEE, "An ammonite! This was alive in the sea, millions and millions of years ago. This quarry used to be the bottom of an ocean."),
     say(CHARLEE, "Wuff?"), say(LEE, "No, you can't eat it. It's rock now."),
-    sett(glFossil=True), toast("Found an ammonite fossil. It's in Lee's pocket."),
+    sett(glFossil=True), toast("Found an ammonite fossil!"),
 ]
 S["findBalaclava"] = [
     n("A woolly balaclava lies on a ledge, grey with quarry dust. Someone lost it years ago."),
     say(LEE, "It's got a hole for your face. Loughlan's going to look like a tiny bank robber."), n(HAT),
-    sett(**{"hat.quarry": True}), toast("Hat found for Loughlan: a quarryman's balaclava."),
+    sett(**{"hat.quarry": True}), toast("Hat for Loughlan: a balaclava!"),
 ]
 
 # ---------------- who stands where ----------------
