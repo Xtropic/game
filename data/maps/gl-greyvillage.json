@@ -1,0 +1,44 @@
+{
+ "id": "gl-greyvillage",
+ "name": "Greyford",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  ".": "path",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "T": "tree",
+  "p": "flag",
+  "f": "fence",
+  "w": "well",
+  "e": "exit",
+  "R": "rock"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "T,,,,,,,,,,,,,,,,,,,,,,T",
+  "T,,HHHHH,,,,,,,HHHHH,,,T",
+  "T,,HHHHH,,,,,,,HHHHH,,,T",
+  "T,,hhdhh,,,,,,,hhdhh,,,T",
+  "T,,,,,,,,,,..,,,,,,,,,,T",
+  "T,,,,,,,,,,..,,,,,,,,,,T",
+  "e..........w...........T",
+  "T......................e",
+  "T,,,,,,,,,,..,,,,,,,,,,T",
+  "T,,,HHHH,,,..,,,HHHH,,,T",
+  "T,,,HHHH,,,..,,,HHHH,,,T",
+  "T,,,hdhh,,,..,p,hdhh,,,T",
+  "T,,,,,,,,,,..fff,,,,,,,T",
+  "T,,,,,,,,,,,,,,,,,,,,,,T",
+  "TTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 7
+  }
+ ]
+}

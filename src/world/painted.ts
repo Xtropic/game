@@ -17,7 +17,8 @@ export interface PaintedDef {
   lanterns?: [number, number, number, number][];
   crowd?: { file: string; x: number; y: number; h: number; flip?: boolean; tint?: string }[];
 }
-interface RigInfo { w: number; h: number; crotch: number; knee: number; split: number; bot: number; stance?: { hipL?: number; hipR?: number; L?: number; R?: number; flip?: number } }
+interface RigInfo { w: number; h: number; crotch: number; knee: number; split: number; bot: number; stance?: { hipL?: number; hipR?: number; L?: number; R?: number; flip?: number;
+  /** A foot the painting has pointing backwards (a 3/4 pose): below y it is mirrored about the ankle's x, so both toes lead. */ turnFoot?: { leg: "L" | "R"; y: number; ankle: number } } }
 
 /** The painted cast, shared by every place: look id -> painting (in people/), height in tiles; a dog walks on
  *  leg pairs, a still figure (the pram) doesn't walk. */
@@ -73,14 +74,21 @@ function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
   const fr = (x: number, y: number, w: number, h: number) => new Texture({ source: tex.source, frame: new Rectangle(tex.frame.x + x, tex.frame.y + y, w, h) });
   const top = Math.max(0, rig.crotch - 8), sp = Math.round(rig.split);
   type Leg = Container & { shin: Container };
-  const leg = (x0: number, x1: number, hx?: number): Leg => {
+  const st = rig.stance ?? {};
+  const leg = (x0: number, x1: number, hx?: number, which?: "L" | "R"): Leg => {
     const hipX = hx ?? (x0 + x1) / 2;
     const thigh = new Container() as Leg; thigh.position.set(hipX, top);
     const ts = new Sprite(fr(x0, top, x1 - x0, rig.knee + 3 - top)); ts.x = x0 - hipX; thigh.addChild(ts);
     const shin = new Container(); shin.position.set(0, rig.knee - top);
-    const ss = new Sprite(fr(x0, rig.knee, x1 - x0, H - rig.knee)); ss.x = x0 - hipX; shin.addChild(ss); thigh.addChild(shin); thigh.shin = shin; return thigh;
+    const tf = st.turnFoot && st.turnFoot.leg === which && st.turnFoot.y > rig.knee && st.turnFoot.y < H ? st.turnFoot : undefined;
+    const cut = tf ? tf.y : H;
+    const ss = new Sprite(fr(x0, rig.knee, x1 - x0, Math.min(H, cut + 2) - rig.knee)); ss.x = x0 - hipX; shin.addChild(ss);
+    if (tf) { // the turned foot: mirrored about the ankle, so its toe points the way he walks
+      const fs = new Sprite(fr(x0, cut, x1 - x0, H - cut)); fs.scale.x = -1; fs.x = 2 * tf.ankle - hipX - x0; fs.y = cut - rig.knee; shin.addChild(fs);
+    }
+    thigh.addChild(shin); thigh.shin = shin; return thigh;
   };
-  const st = rig.stance ?? {}; const L = leg(0, sp, st.hipL), R = leg(sp, W, st.hipR); const L0 = st.L ?? 0, R0 = st.R ?? 0;
+  const L = leg(0, sp, st.hipL, "L"), R = leg(sp, W, st.hipR, "R"); const L0 = st.L ?? 0, R0 = st.R ?? 0;
   const torso = new Container(); torso.addChild(new Sprite(fr(0, 0, W, rig.crotch + 2)));
   torso.pivot.set(W / 2, rig.crotch); torso.position.set(W / 2, rig.crotch);
   c.addChild(R, L, torso); c.pivot.set(W / 2, rig.bot);

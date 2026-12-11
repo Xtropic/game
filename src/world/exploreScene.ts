@@ -306,17 +306,23 @@ export class ExploreScene implements Scene, StoryHost {
   private setPainted(id: string): void {
     this.clearFigs();
     if (this.painted) { this.painted.destroy(); this.painted = null; }
-    this.ground.visible = true;
+    this.ground.visible = true; this.world.renderable = true;
     const def = GODLEE ? paintedMap(id) : undefined; if (!def) return;
     const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE); this.painted = place;
+    // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
+    // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
+    this.world.renderable = false;
+    const giveUp = setTimeout(() => { if (this.painted === place && !place.ready) this.world.renderable = true; }, 12000);
     void place.load().then(() => {
+      clearTimeout(giveUp);
       if (this.painted !== place) { place.destroy(); return; }
+      this.world.renderable = true;
       this.ground.visible = false;
       this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
       for (const d of place.depth) this.people.addChild(d.view);
       this.refresh();
-    }).catch(() => { if (this.painted === place) this.painted = null; });
+    }).catch(() => { clearTimeout(giveUp); if (this.painted === place) { this.painted = null; this.world.renderable = true; } });
   }
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
   private clearFigs(): void { for (const [sp, f] of this.figs) { f.view.destroy({ children: true }); sp.renderable = true; } this.figs.clear(); }

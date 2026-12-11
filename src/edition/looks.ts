@@ -29,6 +29,15 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   brakk: { hair: "#d0a050", hairLight: "#f0c878", coat: "#b03a2a", coatShade: "#8a2a1e", accent: "#f2f2ec", legs: "#3a3028", style: "braid" },
   wren: { hair: "#7a4a2a", hairLight: "#a0683e", coat: "#4a7a3a", coatShade: "#3a5e2c", accent: "#d8c070", legs: "#4a3a2a", style: "braid" },
   fen: { hair: "#1a3a2a", hairLight: "#2e5a42", coat: "#8a8a2a", coatShade: "#6a6a1e", accent: "#2a2a2a", legs: "#3a3a2a", style: "short" },
+  // Grandad and Granny (stylised from Mathew's photos): silver-white hair under the brown tweed flat cap Lee's is passed down from; wavy strawberry-blonde, pink top
+  grandad: { hair: "#e4e4e0", hairLight: "#ffffff", coat: "#1e1e22", coatShade: "#141418", accent: "#8a8a90", legs: "#4a4a50", style: "cap", cap: "#6a4a2c" },
+  granny: { hair: "#e0a070", hairLight: "#f2c49a", coat: "#e888a8", coatShade: "#c06888", accent: "#ffffff", legs: "#4a4a5a", style: "bun" },
+  // Part 3: the lighthouse, Greyford, Clanghammer
+  snooze: { hair: "#3a2a22", hairLight: "#5a4436", coat: "#c86a1e", coatShade: "#9a5014", accent: "#3a3a3a", legs: "#3a3430", style: "bun" },
+  marisol: { hair: "#1a1a2a", hairLight: "#3a3a52", coat: "#1e3a6a", coatShade: "#142a4e", accent: "#f2d040", legs: "#2a2a34", style: "braid" },
+  hetty: { hair: "#8a8a8a", hairLight: "#a8a8a8", coat: "#9a9a9a", coatShade: "#7a7a7a", accent: "#b0b0b0", legs: "#6a6a6a", style: "braid" },
+  hettymum: { hair: "#b07a3a", hairLight: "#d09a5a", coat: "#5a8a6a", coatShade: "#3e6a4e", accent: "#f0e0a0", legs: "#3a3a3a", style: "bun" },
+  riveter: { hair: "#2a2420", hairLight: "#4a3e36", coat: "#6a5a4a", coatShade: "#4a3e32", accent: "#c86a1e", legs: "#2a2a2a", style: "cap", cap: "#3a3a3a" },
   kid: { hair: "#e8c060", hairLight: "#f8dc90", coat: "#e86aa0", coatShade: "#c04a80", accent: "#ffffff", legs: "#5a6aa0", style: "braid" },
 };
 const SKIN = { skin: "#f0caa8", skinShade: "#cc9e80", boots: "#2a2a30" };
@@ -37,7 +46,8 @@ export function applyEditionLooks(): void {
   if (!GODLEE) return;
   for (const [id, l] of Object.entries(TOWN)) LOOKS[id] = { ...LEE, ...SKIN, style: "short", ...l } as (typeof LOOKS)[string];
   Object.assign(BODIES, { jude: "small", loughlan: "small", mum: "slim", dad: "broad", mayor: "heavy", baker: "short", fisher: "average", mo: "small", kid: "small", pottle: "tall", bertram: "huge",
-    nan: "short", kade: "average", pip: "small", brakk: "huge", wren: "tall", fen: "slim" });
+    nan: "short", kade: "average", pip: "small", brakk: "huge", wren: "tall", fen: "slim",
+    grandad: "average", granny: "short", snooze: "broad", marisol: "tall", hetty: "small", hettymum: "slim", riveter: "broad" });
   Object.assign(LOOKS.rhea, LEE, { style: "cap" });
   Object.assign(CAST.rhea, { skin: LEE.skin, skinS: LEE.skinShade, hair: LEE.hair, hairL: LEE.hairLight, coat: LEE.coat, coatS: LEE.coatShade,
     pants: LEE.legs, boot: LEE.boots, eye: "#5a86b0", style: "cap", cap: LEE.cap, scarf: LEE.accent, weapon: "none", lash: false });

@@ -256,8 +256,10 @@ export function suggestOfficers(def: ArmyDef, pool: { id: string; attrs: Attrs }
 
 /** Companies whose `unless` flag is set stay off the field, with any stratagem that moves or hides them. */
 export function withoutAbsent(def: ArmyDef, flags: Record<string, unknown>): ArmyDef {
-  const gone = new Set(def.ours.filter((c) => c.unless && flags[c.unless]).map((c) => c.id));
+  const gone = new Set([...def.ours, ...def.theirs].filter((c) => c.unless && flags[c.unless]).map((c) => c.id));
   if (!gone.size) return def;
   const uses = (st: ArmyDef["stratagems"][number]) => [...(st.effect.hide ?? []), ...Object.keys(st.effect.move ?? {})].some((id) => gone.has(id));
-  return { ...def, ours: def.ours.filter((c) => !gone.has(c.id)), stratagems: def.stratagems.filter((st) => !uses(st)) };
+  // an enemy company that never came takes its orders with it
+  const plan = def.plan.map((p) => ({ ...p, orders: p.orders.filter((o) => !gone.has(o.company)) })).filter((p) => p.orders.length);
+  return { ...def, ours: def.ours.filter((c) => !gone.has(c.id)), theirs: def.theirs.filter((c) => !gone.has(c.id)), plan, stratagems: def.stratagems.filter((st) => !uses(st)) };
 }

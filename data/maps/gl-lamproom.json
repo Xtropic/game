@@ -1,0 +1,37 @@
+{
+ "id": "gl-lamproom",
+ "name": "The lamp room",
+ "music": "home",
+ "rest": true,
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "x": "crate",
+  "w": "well",
+  "b": "bed",
+  "e": "exit",
+  "m": "flowers"
+ },
+ "rows": [
+  "#############",
+  "#kkk________#",
+  "#_____x___w_#",
+  "#___xtttx___#",
+  "#____ttt____#",
+  "#___xtttx___#",
+  "#____x_x____#",
+  "#b_________m#",
+  "#___________#",
+  "######e######"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 6,
+   "y": 8
+  }
+ ]
+}

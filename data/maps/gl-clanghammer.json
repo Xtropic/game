@@ -1,0 +1,54 @@
+{
+ "id": "gl-clanghammer",
+ "name": "Clanghammer",
+ "music": "caves",
+ "legend": {
+  "R": "rock",
+  ",": "grass",
+  ".": "path",
+  ":": "cobble",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "S": "stonewall",
+  "o": "boiler",
+  "x": "crate",
+  "s": "steps",
+  "e": "exit",
+  "L": "stall",
+  "~": "water",
+  "_": "plank"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRR::::::::::RRRRRRRRRRR",
+  "RRRRRRRR::SSSSSSSSSSSS::RRRRRRRR",
+  "RRRRRR::::SooooooooooS::::RRRRRR",
+  "RRRRR:::::SooooooooooS:::::RRRRR",
+  "RRRR::::::SooooooooooS::::::RRRR",
+  "RRR:::::::SooooooooooS:::::::RRR",
+  "RR::::::::SSSSSddSSSSS::::::::RR",
+  "RR::::::::::::....::::::::::::RR",
+  "R::HHHHH::::::....::::::HHHHH::R",
+  "R::HHHHH::::::....::::::HHHHH::R",
+  "e..............................e",
+  "R:::::::::::L:....:L:::::::::::R",
+  "R:::::::::::::....:::::::::::::R",
+  "RR:::::::::::x....x:::::::::::RR",
+  "RR::HHHH::::::....:::::HHHHH::RR",
+  "RRR:HHHH::::::....:::::HHHHH:RRR",
+  "RRRRhdhh::::::....:::::hhdhhRRRR",
+  "RRRRR:::::::::....::::::::~~~~RR",
+  "RRRRRR::::::::....::::::::~~~~RR",
+  "RRRRRRRR::::::....::::::RRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 11
+  }
+ ]
+}

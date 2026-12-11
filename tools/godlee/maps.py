@@ -184,4 +184,63 @@ for y in range(3, 14):
         if ((x - 10.5) / 7.4) ** 2 + ((y - 8) / 5.0) ** 2 < 1: ar.put(x, y, "-")
 ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(18, 13, "x"); ar.put(10, 15, "e"); ar.put(11, 15, "e")
 save("gl-arena", "The Grand Clash", "town", LEGEND_ARENA, ar, (10, 14))
+
+# ================= Part 3: the lighthouse and Clanghammer =================
+# ---------------- the lighthouse headland: Lee's HQ ----------------
+# 30 x 22. The lighthouse tower on the point (north-west), Nan's cottage, the harbour (south) with a jetty,
+# empty building plots (marked by crates) that fill as the Lantern Council grows, a path east to the mountain pass.
+LEGEND_LH = {"~": "water", ",": "grass", ".": "path", "S": "stonewall", "d": "door", "H": "roof", "h": "wall", "c": "cliff",
+             "_": "plank", "x": "crate", "R": "rock", "m": "flowers", "s": "steps", "e": "exit", "T": "tree", "f": "fence"}
+lh = G(30, 22, "~")
+for y in range(22):
+    for x in range(30):
+        if ((x - 16) / 15.5) ** 2 + ((y - 9.5) / 9.8) ** 2 < 1 and y < 17: lh.put(x, y, ",")
+for x in range(30):
+    for y in range(22):
+        if lh.g[y][x] == "," and (y + 1 >= 22 or lh.g[y + 1][x] == "~"): lh.put(x, y, "c")
+lh.rect(4, 2, 8, 6, "S"); lh.put(6, 6, "d")                                   # the tower
+house(lh, 11, 3, 4, 3, 12)                                                     # Nan's cottage
+lh.rect(6, 7, 6, 10, "."); lh.rect(6, 10, 26, 10, "."); lh.rect(12, 6, 12, 10, ".")
+lh.rect(16, 11, 16, 15, "."); lh.rect(15, 16, 17, 16, "s"); lh.rect(16, 17, 16, 20, "_"); lh.rect(13, 19, 19, 20, "_")  # harbour jetty
+for (x, y) in [(19, 6), (23, 6), (20, 13), (24, 13), (9, 13)]: lh.put(x, y, "x")  # building plots
+for (x, y) in [(27, 6), (3, 11), (25, 3)]: lh.put(x, y, "T")
+for (x, y) in [(10, 15), (22, 15)]: lh.put(x, y, "R")
+lh.rect(17, 2, 20, 3, "m")
+lh.put(29, 10, "e"); lh.put(28, 10, ".")
+save("gl-lighthouse", "The old lighthouse", "home", LEGEND_LH, lh, (6, 8))
+
+# ---------------- the lamp room: the Lantern Council's round table, the map room, the Island Maker ----------------
+LEGEND_LAMP = {"#": "iwall", "_": "plank", "t": "table", "k": "shelf", "x": "crate", "w": "well", "b": "bed", "e": "exit", "m": "flowers"}
+lp = G(13, 10, "_")
+lp.rect(0, 0, 12, 0, "#"); lp.rect(0, 0, 0, 9, "#"); lp.rect(12, 0, 12, 9, "#"); lp.rect(0, 9, 12, 9, "#")
+lp.rect(5, 3, 7, 5, "t")                                                       # the round table
+for (x, y) in [(4, 3), (8, 3), (4, 5), (8, 5), (5, 6), (7, 6), (6, 2)]: lp.put(x, y, "x")  # seven chairs
+lp.rect(1, 1, 3, 1, "k")                                                       # the map room shelves
+lp.put(10, 2, "w")                                                             # the Island Maker
+lp.put(1, 7, "b"); lp.put(11, 7, "m"); lp.put(6, 9, "e")
+save("gl-lamproom", "The lamp room", "home", LEGEND_LAMP, lp, (6, 8), rest=True)
+
+# ---------------- the grey village ----------------
+LEGEND_GREY = {",": "grass", ".": "path", "H": "roof", "h": "wall", "d": "door", "T": "tree", "p": "flag", "f": "fence", "w": "well", "e": "exit", "R": "rock"}
+gv = G(24, 16, ",")
+gv.rect(0, 0, 23, 0, "T"); gv.rect(0, 15, 23, 15, "T"); gv.rect(0, 0, 0, 15, "T"); gv.rect(23, 0, 23, 15, "T")
+house(gv, 3, 2, 5, 3, 5); house(gv, 15, 2, 5, 3, 17); house(gv, 4, 10, 4, 3, 5); house(gv, 16, 10, 4, 3, 17)
+gv.rect(1, 7, 22, 8, "."); gv.rect(11, 5, 12, 13, "."); gv.put(11, 7, "w")
+gv.put(14, 12, "p")                                                            # the swing
+gv.rect(13, 13, 15, 13, "f"); gv.put(0, 7, "e"); gv.put(23, 8, "e")
+save("gl-greyvillage", "Greyford", "town", LEGEND_GREY, gv, (1, 7))
+
+# ---------------- Clanghammer: a forge town in the mountains ----------------
+LEGEND_CH = {"R": "rock", ",": "grass", ".": "path", ":": "cobble", "H": "roof", "h": "wall", "d": "door", "S": "stonewall",
+             "o": "boiler", "x": "crate", "s": "steps", "e": "exit", "L": "stall", "~": "water", "_": "plank"}
+ch = G(32, 22, "R")
+for y in range(1, 21):
+    for x in range(1, 31):
+        if ((x - 15.5) / 15) ** 2 + ((y - 11) / 10.5) ** 2 < 1: ch.put(x, y, ":")
+ch.rect(10, 2, 21, 7, "S"); ch.rect(11, 3, 20, 6, "o"); ch.put(15, 7, "d"); ch.put(16, 7, "d")  # the engine hall
+house(ch, 3, 9, 5, 3, 5); house(ch, 24, 9, 5, 3, 26); house(ch, 4, 15, 4, 3, 5); house(ch, 23, 15, 5, 3, 25)
+ch.put(12, 12, "L"); ch.put(19, 12, "L"); ch.rect(13, 14, 18, 14, "x")
+ch.rect(14, 8, 17, 20, "."); ch.rect(1, 11, 30, 11, "."); ch.rect(26, 18, 29, 19, "~")
+ch.put(0, 11, "e"); ch.put(31, 11, "e")
+save("gl-clanghammer", "Clanghammer", "caves", LEGEND_CH, ch, (1, 11))
 print("God Lee maps written")
