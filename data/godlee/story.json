@@ -66,7 +66,7 @@
   "pottle": "Mr Pottle"
  },
  "objectives": {
-  "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla (Mum).",
+  "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
   "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
   "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
   "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
@@ -897,7 +897,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"A bit. It's finished, Mum. The Launcher.\""
+      "text": "\"A bit. It's finished, Orla. The Launcher.\""
      },
      {
       "say": "mum",
@@ -913,7 +913,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"Mum. Nothing's happened yet.\""
+      "text": "\"Orla. Nothing's happened yet.\""
      },
      {
       "say": "mum",
@@ -984,7 +984,7 @@
    },
    {
     "say": "dad",
-    "text": "\"Pardon me. That was the bacon. Don't tell your mum.\""
+    "text": "\"Pardon me. That was the bacon. Don't tell Orla.\""
    },
    {
     "say": "mum",
@@ -1747,7 +1747,7 @@
    },
    {
     "say": "dad",
-    "text": "\"He wouldn't go to bed until we'd found you. I tried. Your mum tried. Loughlan cried at him.\""
+    "text": "\"He wouldn't go to bed until we'd found you. I tried. Orla tried. Loughlan cried at him.\""
    },
    {
     "say": "jude",
@@ -2405,7 +2405,7 @@
        },
        {
         "say": "mum",
-        "text": "\"That's my boy. Some of them won't like it. We'll stand with you. And I'll do the talking if anyone gets silly.\""
+        "text": "\"That's our Lee. Some of them won't like it. We'll stand with you. And I'll do the talking if anyone gets silly.\""
        },
        {
         "set": {

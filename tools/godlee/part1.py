@@ -36,7 +36,7 @@ cast = {
 }
 
 objectives = {
-    "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla (Mum).",
+    "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
     "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
     "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
     "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
@@ -109,11 +109,11 @@ S["mum"] = [
     iff({"stage": "g1"}, [
         n("Orla is rocking baby Loughlan on her shoulder. He's three weeks old and mostly made of yawns."),
         say("mum", "There he is. The inventor. Did you sleep in that shed again?"),
-        say(LEE, "A bit. It's finished, Mum. The Launcher."),
+        say(LEE, "A bit. It's finished, Orla. The Launcher."),
         say("mum", "Is it the one that set fire to Daddy's eyebrows?"),
         say(LEE, "That was the old one. This one has a safety fuse."),
         say("mum", "Then go on, take it to the Mayor before the square fills up. And Lee? Whatever happens tonight, I'm proud of you."),
-        say(LEE, "Mum. Nothing's happened yet."),
+        say(LEE, "Orla. Nothing's happened yet."),
         say("mum", "I'm getting it in early."),
         n("Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."),
         say("mum", "A solicitor reads the small print, Lee. So: safety fuse. Charlee nowhere near it. Promise?"),
@@ -133,7 +133,7 @@ S["dad"] = [
     say("dad", "And Loughlan's been up since three, but he's three weeks old, so that's just his job."),
     sfx("burp"),
     n("Daddy lets out a burp so long and so loud that a pigeon falls off the roof."),
-    say("dad", "Pardon me. That was the bacon. Don't tell your mum."),
+    say("dad", "Pardon me. That was the bacon. Don't tell Orla."),
     say("mum", "I HEARD THAT."),
     n("Charlee looks at Daddy with deep respect."),
 ]
@@ -345,7 +345,7 @@ S["star"] = [
     n("Daddy bends over to get his breath back, and a loud, rumbling trump echoes round the whole quarry. Something small flaps away into the dark."),
     say("dad", "...That was the quarry. Old quarries make noises."),
     say("jude", "It was DADDY."),
-    say("dad", "He wouldn't go to bed until we'd found you. I tried. Your mum tried. Loughlan cried at him."),
+    say("dad", "He wouldn't go to bed until we'd found you. I tried. Orla tried. Loughlan cried at him."),
     say("jude", "I'm sorry I made your rocket go away, Lee."),
     iff({"flag": "glAngry"}, [
         say(LEE, "I'm sorry I shouted, Jude. It wasn't your fault. Not really."),
@@ -518,7 +518,7 @@ S["wakeAfter"] = [
     choose("What does Lee tell the town about the star?",
            opt("The truth: the star, the light, everything", [
                say(LEE, "I'll tell them. All of it. I don't want to lie."),
-               say("mum", "That's my boy. Some of them won't like it. We'll stand with you. And I'll do the talking if anyone gets silly."),
+               say("mum", "That's our Lee. Some of them won't like it. We'll stand with you. And I'll do the talking if anyone gets silly."),
                sett(glTruth=True),
            ]),
            opt("That he doesn't know what happened", [
