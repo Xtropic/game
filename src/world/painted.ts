@@ -59,10 +59,17 @@ function fxTextures(): Record<string, Texture> {
 }
 
 /** A walking cut-out: torso + two legs (thigh and shin), knees bend, hips shift over the planted foot. */
-export interface Puppet extends Container { pose(ph: number, amt: number): void; }
+export interface Puppet extends Container { /** side 0..1: how much of the movement is sideways (feet sweep only for that part) */ pose(ph: number, amt: number, side?: number): void; /** how far a planted foot reaches forward of (and back behind) its hip, in texture px */ reach: number; }
+/** Where one foot is in its step at walk phase ph: half the cycle planted, sliding back from +1 to -1 at an even
+ *  speed (so a body moving at an even speed never drags it), half the cycle swinging forward again, lifted. */
+function stepAt(ph: number): { x: number; lift: number } {
+  const q = ((ph % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  if (q < Math.PI) return { x: 1 - (2 * q) / Math.PI, lift: 0 };
+  const u = (q - Math.PI) / Math.PI; return { x: -Math.cos(Math.PI * u), lift: Math.sin(Math.PI * u) };
+}
 function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
   const c = new Container() as Puppet; const W = tex.width, H = tex.height;
-  if (!rig) { c.addChild(new Sprite(tex)); c.pivot.set(W / 2, H * 0.97); c.pose = () => {}; return c; }
+  if (!rig) { c.addChild(new Sprite(tex)); c.pivot.set(W / 2, H * 0.97); c.pose = () => {}; c.reach = 0; return c; }
   const fr = (x: number, y: number, w: number, h: number) => new Texture({ source: tex.source, frame: new Rectangle(tex.frame.x + x, tex.frame.y + y, w, h) });
   const top = Math.max(0, rig.crotch - 8), sp = Math.round(rig.split);
   type Leg = Container & { shin: Container };
@@ -77,13 +84,28 @@ function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
   const torso = new Container(); torso.addChild(new Sprite(fr(0, 0, W, rig.crotch + 2)));
   torso.pivot.set(W / 2, rig.crotch); torso.position.set(W / 2, rig.crotch);
   c.addChild(R, L, torso); c.pivot.set(W / 2, rig.bot);
-  const legLen = rig.bot - rig.crotch, longLeg = legLen > H * 0.25;
-  c.pose = (ph, amt) => {
-    const a = Math.max(0, Math.sin(ph)) * amt, b = Math.max(0, -Math.sin(ph)) * amt, sw = Math.sin(ph) * (longLeg ? 0.16 : 0.1) * amt;
-    L.rotation = L0 + sw * 0.6; R.rotation = R0 - sw * 0.6;
+  const legLen = rig.bot - rig.crotch, longLeg = legLen > H * 0.25, fwd = st.flip ?? 1; // fwd: which way is forward in the painting
+  const r = rig.bot - top; // hip pivot to sole
+  const dxL = sp / 2 - (st.hipL ?? sp / 2), dxR = (sp + W) / 2 - (st.hipR ?? (sp + W) / 2); // sole (leg's middle) off its hip
+  const A = longLeg ? 0.55 : 0.35; c.reach = r * Math.sin(A); // town walking is brisk: long, quick strides
+  const dx2y = (dx: number, t: number) => dx * Math.sin(t) + r * Math.cos(t); // sole's depth below the hip at turn t
+  c.pose = (ph, amt, side = 1) => {
+    const l = stepAt(ph), rr = stepAt(ph + Math.PI), a = l.lift * amt, b = rr.lift * amt;
+    // each leg turns about its hip so its sole sits x * reach ahead of where the painting has it (a clockwise turn
+    // swings the sole back: its offset is -r sin(rotation))
+    // the sole sits off the hip's line by dx (the painting's wide stance): solve dx cos t - r sin t = target exactly
+    const turn = (rest: number, dx: number, x: number) => {
+      const R2 = Math.hypot(dx, r), phi = Math.atan2(dx, r), target = dx * Math.cos(rest) - r * Math.sin(rest) + fwd * x * c.reach * amt * side;
+      return phi - Math.asin(Math.max(-0.95, Math.min(0.95, target / R2)));
+    };
+    L.rotation = turn(L0, dxL, l.x); R.rotation = turn(R0, dxR, rr.x);
     L.y = top - a * legLen * 0.1; R.y = top - b * legLen * 0.1;
-    L.shin.rotation = a * 0.55 * (longLeg ? 1 : 0.4); R.shin.rotation = -b * 0.55 * (longLeg ? 1 : 0.4);
+    L.shin.rotation = a * 0.55 * (longLeg ? 1 : 0.4) * fwd; R.shin.rotation = b * 0.55 * (longLeg ? 1 : 0.4) * fwd;
     L.shin.scale.y = 1 - a * 0.12; R.shin.scale.y = 1 - b * 0.12;
+    // the planted foot stays on the ground: a leg turned out from straight down is shorter, so the body dips with it
+    const [pr, p0] = l.lift === 0 ? [L.rotation, L0] : [R.rotation, R0];
+    const [pdx] = l.lift === 0 ? [dxL] : [dxR], soleY = (t: number) => dx2y(pdx, t);
+    c.pivot.y = rig.bot - (soleY(p0) - soleY(pr));
     torso.rotation = Math.sin(ph) * 0.02 * amt; torso.x = W / 2 + Math.sin(ph) * W * 0.015 * amt;
     torso.y = rig.crotch - Math.abs(Math.cos(ph)) * legLen * 0.035 * amt;
   };
@@ -96,12 +118,14 @@ function makeDog(tex: Texture): Puppet {
   const pair = (x0: number, x1: number) => { const k = new Container(); k.position.set((x0 + x1) / 2, top); const s = new Sprite(fr(x0, top, x1 - x0, H - top)); s.x = x0 - (x0 + x1) / 2; k.addChild(s); return k; };
   const back = pair(0, Math.round(W * 0.5)), front = pair(Math.round(W * 0.5), W), body = new Sprite(fr(0, 0, W, top + 4));
   c.addChild(back, front, body); c.pivot.set(W / 2, H);
-  c.pose = (ph, amt) => { back.rotation = Math.sin(ph) * 0.22 * amt; front.rotation = -Math.sin(ph) * 0.22 * amt; body.y = -Math.abs(Math.sin(ph)) * H * 0.025 * amt; body.rotation = Math.sin(ph * 2) * 0.01 * amt; };
+  const legH = H - top; c.reach = legH * Math.sin(0.45);
+  const turn = (x: number, amt: number) => -Math.asin(Math.max(-0.9, Math.min(0.9, (x * c.reach * amt) / legH)));
+  c.pose = (ph, amt, side = 1) => { const bk = stepAt(ph); back.rotation = turn(bk.x, amt * side); front.rotation = turn(stepAt(ph + Math.PI).x, amt * side); c.pivot.y = H - legH * (1 - Math.cos(bk.lift === 0 ? back.rotation : front.rotation)); body.y = -Math.abs(Math.sin(ph)) * H * 0.025 * amt; body.rotation = Math.sin(ph * 2) * 0.01 * amt; };
   return c;
 }
 
 /** A painted figure standing in the world: container whose origin is the feet. */
-export interface Fig { view: Container; body: Puppet; flip: number; base: number; face: number; walk: number; amt: number; }
+export interface Fig { view: Container; body: Puppet; flip: number; base: number; face: number; walk: number; amt: number; side?: number; /** height in world px */ hpx?: number; dog?: boolean; }
 
 /** Something that sorts by depth with the people: its feet (or base line) in world y. */
 export interface Depth { view: Container; feet: number; }
@@ -220,7 +244,7 @@ export class PaintedPlace {
     const px = f.h * 16, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
     const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set(px / (f.dog ? 40 : 90), px / (f.dog ? 90 : 180)); sh.alpha = 0.8;
     body.scale.set(scale); view.addChild(sh, body);
-    return { view, body, flip: rig?.stance?.flip ?? 1, base: scale, face: 1, walk: 0, amt: 0 };
+    return { view, body, flip: rig?.stance?.flip ?? 1, base: scale, face: 1, walk: 0, amt: 0, hpx: px, dog: !!f.dog };
   }
 
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
@@ -230,11 +254,16 @@ export class PaintedPlace {
 
 /** Moves a figure: feet at x, y; facing -1 left / 1 right; moving (0..1). Legs cycle with distance (no sliding). */
 export function poseFig(f: Fig, x: number, y: number, dist: number, moving: boolean, face: number, dt: number): void {
+  // sideways share of this move: walking up or down the screen the feet step in place instead of sweeping
+  if (dist > 0.01) f.side = (f.side ?? 1) + (Math.abs(x - f.view.x) / dist - (f.side ?? 1)) * Math.min(1, dt * 12);
   f.view.position.set(x, y);
   if (face) f.face = face;
   f.amt += ((moving ? 1 : 0) - f.amt) * Math.min(1, dt * 10);
-  f.walk += dist / 3.2; // one stride per ~6 px of ground
+  // legs turn exactly as fast as the ground goes by: a planted foot sweeps 2 x reach (scaled) per half cycle
+  // (short or hidden legs, a robe or a long coat, can't sweep far: keep their steps from turning into a blur)
+  const sweep = Math.max((2 * f.body.reach * f.base) / Math.PI, ((f.hpx ?? 24) * (f.dog ? 0.15 : 0.3)) / Math.PI);
+  f.walk += sweep > 0.05 ? dist / sweep : 0;
   f.body.scale.x = Math.abs(f.body.scale.x) * f.face * f.flip;
-  f.body.pose(f.walk, f.amt);
+  f.body.pose(f.walk, f.amt, f.side ?? 1);
 }
 

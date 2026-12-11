@@ -174,44 +174,49 @@ const rot = (p: [number, number], o: [number, number], a: number): [number, numb
   return [o[0] + dx * c - dy * s, o[1] + dx * s + dy * c];
 };
 
-type Placed = { hip: [number, number]; thighA: number; shinA: number; leg: Leg; foot: [number, number] };
+type Placed = { hip: [number, number]; thighA: number; shinA: number; leg: Leg; foot: [number, number]; k: number; stance: boolean };
 /** Where each leg's hip, thigh, shin and foot sit at this gait phase (image pixels). */
-function placeLegs(pp: Puppet, phase: number | undefined, st: number): Placed[] {
+export function placeLegs(pp: Puppet, phase: number | undefined, st: number): Placed[] {
   const walking = phase !== undefined, midHip = (pp.legs[0].hip[0] + pp.legs[1].hip[0]) / 2;
   const hipGap = Math.min(Math.abs(pp.legs[1].hip[0] - pp.legs[0].hip[0]), pp.w * 0.16) * 0.55;
+  const Lmin = legLen(pp);
   return pp.legs.map((leg, i) => {
     const hip: [number, number] = [midHip + (i === 0 ? -hipGap / 2 : hipGap / 2), leg.hip[1]];
     // the angle that turns the painted leg (hip to foot) straight down
     const a0 = Math.atan2(leg.foot[0] - leg.hip[0], leg.foot[1] - leg.hip[1]);
+    // painted legs differ in length (one is further from the eye mid-stride): draw both at the shorter length
+    const Li = Math.hypot(leg.foot[0] - leg.hip[0], leg.foot[1] - leg.hip[1]), k = Lmin / Li;
+    let stance = i === 0;
     let thighA = a0, shinA = 0; // canvas rotation: positive turns the lower end towards -x (backwards, figure faces +x); a0 brings the leg straight down
     if (walking) {
-      const ph = phase! + (i === 0 ? Math.PI : 0), s = Math.sin(ph), c = Math.cos(ph);
-      thighA += -s * 0.42 * st; // forward of the hip on the way through, behind it on the push-off
-      shinA = Math.max(0, c) * 0.85 * st; // the knee folds as the leg swings through, so the foot clears the ground
+      // stance (half the cycle): the foot slides back along the ground at an even speed, so the body, moving at an
+      // even speed, never drags it; swing (the other half): it eases forward again with the knee folded to clear the ground
+      const reach = stepReach(pp, st);
+      const ph = (((phase! + (i === 0 ? Math.PI : 0) - Math.PI / 2) % TAU) + TAU) % TAU; // 0..pi stance, pi..2pi swing
+      let x: number;
+      stance = ph < Math.PI;
+      if (stance) x = reach * (1 - (2 * ph) / Math.PI);
+      else { const q = (ph - Math.PI) / Math.PI; x = -reach * Math.cos(Math.PI * q); shinA = Math.sin(Math.PI * q) * 0.85 * st; }
+      thighA -= Math.asin(Math.max(-0.95, Math.min(0.95, x / Lmin))); // positive rotation swings the foot back (-x)
     } else thighA += i === 0 ? 0.05 : -0.05; // standing: feet a touch apart
     // where the foot ends up: shin hangs from the knee
     const kneeP = rot(leg.knee, leg.hip, thighA), dKnee: [number, number] = [kneeP[0] - leg.hip[0] + hip[0], kneeP[1] - leg.hip[1] + hip[1]];
     const footRel = rot(leg.foot, leg.knee, thighA + shinA);
-    const foot: [number, number] = [footRel[0] - leg.knee[0] + dKnee[0], footRel[1] - leg.knee[1] + dKnee[1]];
-    return { hip, thighA, shinA, leg, foot };
+    const raw: [number, number] = [footRel[0] - leg.knee[0] + dKnee[0], footRel[1] - leg.knee[1] + dKnee[1]];
+    const foot: [number, number] = [hip[0] + (raw[0] - hip[0]) * k, hip[1] + (raw[1] - hip[1]) * k];
+    return { hip, thighA, shinA, leg, foot, k, stance };
   });
 }
 
-const gaitCache = new Map<string, number>();
-/** How far this puppet's body travels per radian of gait phase, in its own image heights, at this stride:
- *  measured by stepping the walk cycle and adding up how far the planted (lowest) foot sweeps back. */
+const TAU = Math.PI * 2;
+/** How far a planted foot reaches forward of (and back behind) its hip at this stride, in image pixels. */
+function stepReach(pp: Puppet, st: number): number { return Math.sin(0.42 * st) * legLen(pp); }
+/** The shorter painted leg, hip to foot: both legs are drawn at this length. */
+function legLen(pp: Puppet): number { return Math.min(...pp.legs.map((l) => Math.hypot(l.foot[0] - l.hip[0], l.foot[1] - l.hip[1]))); }
+/** How far this puppet's body travels per radian of gait phase, in its own image heights, at this stride: the
+ *  planted foot sweeps back 2 x reach over half a cycle (pi radians) at an even speed, so this is exact. */
 export function puppetGait(pp: Puppet, stride: number): number {
-  const st = Math.max(0.35, stride), key = pp.h + "|" + pp.w + "|" + st.toFixed(2);
-  const hit = gaitCache.get(key); if (hit) return hit;
-  const N = 256; let sum = 0, prev: Placed[] | null = null, prevLow = -1;
-  for (let k = 0; k <= N; k++) {
-    const pl = placeLegs(pp, (k / N) * Math.PI * 2, st), low = pl[0].foot[1] >= pl[1].foot[1] ? 0 : 1;
-    if (prev && low === prevLow) sum += Math.abs(pl[low].foot[0] - prev[low].foot[0]);
-    prev = pl; prevLow = low;
-  }
-  const g = Math.max(1e-4, sum / (Math.PI * 2) / pp.h);
-  gaitCache.set(key, g);
-  return g;
+  return (2 * stepReach(pp, Math.max(0.35, stride))) / Math.PI / pp.h;
 }
 
 /**
@@ -226,8 +231,9 @@ export function drawPuppet(g: CanvasRenderingContext2D, pp: Puppet, phase: numbe
   // hips sit a little apart; each leg hangs straight under its own hip
   const placed = placeLegs(pp, phase, st);
   // the lowest foot stands on the ground; the body rides with it
-  const ground = Math.max(pp.legs[0].foot[1], pp.legs[1].foot[1]);
-  const low = Math.max(placed[0].foot[1], placed[1].foot[1]);
+  // the stance foot stands on the ground (the walk cycle says which one; standing, the lower one)
+  const ground = Math.max(pp.legs[0].hip[1], pp.legs[1].hip[1]) + legLen(pp);
+  const low = phase !== undefined ? (placed[0].stance ? placed[0] : placed[1]).foot[1] : Math.max(placed[0].foot[1], placed[1].foot[1]);
   const lift = ground - low; // positive: everything moves down to put the planted foot on the ground
   const breathe = Math.sin(t * 2.2) * pp.h * 0.003;
   g.save();
@@ -236,7 +242,7 @@ export function drawPuppet(g: CanvasRenderingContext2D, pp: Puppet, phase: numbe
     const L = p.leg;
     // thigh: rotate about the hip; shin: about the knee, which rides on the thigh
     g.save();
-    g.translate(p.hip[0], p.hip[1]); g.rotate(p.thighA);
+    g.translate(p.hip[0], p.hip[1]); g.scale(p.k, p.k); g.rotate(p.thighA);
     g.drawImage(L.thigh, L.thighAt[0] - L.hip[0], L.thighAt[1] - L.hip[1]);
     g.translate(L.knee[0] - L.hip[0], L.knee[1] - L.hip[1]); g.rotate(p.shinA);
     g.drawImage(L.shin, L.shinAt[0] - L.knee[0], L.shinAt[1] - L.knee[1]);
