@@ -428,7 +428,7 @@ export class GameMenu {
       { label: "Cut scenes", value: () => (settings.get("cutscenes") ? "On" : "Off"), change: () => settings.set("cutscenes", !settings.get("cutscenes")) },
       { label: "Move cut-ins", value: () => (settings.get("moveCutIns") ? "On" : "Off"), change: () => settings.set("moveCutIns", !settings.get("moveCutIns")) },
       { label: "Always run", value: () => (settings.get("alwaysRun") ? "On" : "Off"), change: () => settings.set("alwaysRun", !settings.get("alwaysRun")) },
-      { label: "3D world", value: () => (settings.get("world3d") ? "On" : "Off"), change: () => settings.set("world3d", !settings.get("world3d")) },
+      ...(GODLEE ? [] : [{ label: "3D world", value: () => (settings.get("world3d") ? "On" : "Off"), change: () => settings.set("world3d", !settings.get("world3d")) }]),
       { label: "Tilt to walk", value: () => (settings.get("tilt") ? "On" : "Off"), change: () => settings.set("tilt", !settings.get("tilt")) },
       { label: "Screen size", value: () => { const z = settings.get("screenSize"); return z ? `${Math.round(z * 100)}%` : `Auto (${Math.round(device.autoZoom() * 100)}%)`; }, change: (d) => settings.set("screenSize", cycle(SCREEN_SIZES, settings.get("screenSize"), d)) },
       { label: "Full screen", value: () => (typeof document !== "undefined" && document.fullscreenElement ? "On" : "Off"), change: () => { toggleFullscreen(); setTimeout(() => this.open && this.draw(), 300); } },

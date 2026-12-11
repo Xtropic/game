@@ -1295,7 +1295,8 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Draws the world in 3D when it is switched on (the default) and the browser can. Returns false to fall back to 2D. */
   private render3d(dt: number, t: number): boolean {
-    const want = settings.get("world3d") && this.game.scenes.top === this;
+    // God Lee is drawn from paintings: the old 3D mode (extruded tiles) would cover them, so it never runs there
+    const want = !GODLEE && settings.get("world3d") && this.game.scenes.top === this;
     if (!want || (!this.w3 && !World3D.available())) { this.world.visible = true; this.atmos.vignette.visible = !navigator.webdriver; return false; }
     if (!this.w3) {
       const host = this.game.app.canvas.parentElement; if (!host) { this.world.visible = true; return false; }
