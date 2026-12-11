@@ -5,7 +5,7 @@
 //   { "rhea": { "file": "rhea.png", "rig": "person", "h": 51 } }
 // where h is the height in stage units. A look with no painting falls back to the drawn figure.
 import type { Pose } from "./art";
-import { drawPuppet, puppetOf } from "./puppet";
+import { drawPuppet, puppetGait, puppetOf } from "./puppet";
 
 export type Rig = "person" | "beast";
 interface Painted { img: HTMLImageElement; rig: Rig; h: number; }
@@ -130,6 +130,8 @@ export function drawPainted(g: CanvasRenderingContext2D, look: string, x: number
   const { rig } = p, img = coat ? tintedImage(look, coat) : p.img, iw = p.img.width, ih = p.img.height, H = p.h * K, W = H * iw / ih;
   // out in the world a person walks as a cut-out puppet: legs apart from the body, swinging from the hips
   const pp = o.stride != null && rig === "person" && !o.fall ? puppetOf(img as HTMLImageElement) : null;
+  // a walker given the distance it has covered: turn the legs to match it, so the planted foot stays put
+  if (pp && o.walked != null) o = { ...o, run: o.walked / puppetGait(pp, o.stride ?? 0.5) };
   if (pp) {
     g.save();
     g.translate(x * K, y * K);

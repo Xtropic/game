@@ -113,7 +113,7 @@ function fromMapLook(id: string): CastLook {
 export const lookKind = (look: string): string => look.split(":")[0];
 const lookCoat = (look: string): string | undefined => look.split(":")[1];
 
-export interface Pose { t: number; run?: number; lunge?: boolean; brace?: boolean; bow?: number; shout?: boolean; cast?: boolean; flash?: number; flip?: boolean; fall?: number; /** 0..1 how long the stride is when `run` is set: 1 is a battle charge, ~0.5 an easy walk */ stride?: number; /** 0..1 mouth opening while speaking */ talk?: number; }
+export interface Pose { t: number; run?: number; lunge?: boolean; brace?: boolean; bow?: number; shout?: boolean; cast?: boolean; flash?: number; flip?: boolean; fall?: number; /** 0..1 how long the stride is when `run` is set: 1 is a battle charge, ~0.5 an easy walk */ stride?: number; /** distance walked so far, in the figure's own heights: when set, the legs turn exactly as fast as the ground passes (no foot sliding) and `run` is ignored */ walked?: number; /** 0..1 mouth opening while speaking */ talk?: number; }
 
 function inkPath(g: CanvasRenderingContext2D, fill: string, lw = 0.28) { g.fillStyle = fill; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); }
 function limb(g: CanvasRenderingContext2D, pts: number[], w: number, col: string) {

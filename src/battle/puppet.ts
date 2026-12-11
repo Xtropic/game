@@ -174,19 +174,12 @@ const rot = (p: [number, number], o: [number, number], a: number): [number, numb
   return [o[0] + dx * c - dy * s, o[1] + dx * s + dy * c];
 };
 
-/**
- * Draws the puppet into g with the image's own pixel units, its feet's ground at the image bottom and centred
- * on x = w/2 (the caller scales and places it). `phase` is the walk cycle (2 pi per two steps) or undefined when
- * standing; `stride` 0..1 how long the steps are; `t` the clock for breathing. `drawBody` draws the body picture
- * (so the caller can still warp it for breath and sway).
- */
-export function drawPuppet(g: CanvasRenderingContext2D, pp: Puppet, phase: number | undefined, stride: number, t: number, drawBody: (dy: number, hipX: number) => void): void {
-  const walking = phase !== undefined, st = walking ? Math.max(0.35, stride) : 0;
-  const midHip = (pp.legs[0].hip[0] + pp.legs[1].hip[0]) / 2;
-  // hips sit a little apart; each leg hangs straight under its own hip
+type Placed = { hip: [number, number]; thighA: number; shinA: number; leg: Leg; foot: [number, number] };
+/** Where each leg's hip, thigh, shin and foot sit at this gait phase (image pixels). */
+function placeLegs(pp: Puppet, phase: number | undefined, st: number): Placed[] {
+  const walking = phase !== undefined, midHip = (pp.legs[0].hip[0] + pp.legs[1].hip[0]) / 2;
   const hipGap = Math.min(Math.abs(pp.legs[1].hip[0] - pp.legs[0].hip[0]), pp.w * 0.16) * 0.55;
-  type Placed = { hip: [number, number]; thighA: number; shinA: number; leg: Leg; foot: [number, number] };
-  const placed: Placed[] = pp.legs.map((leg, i) => {
+  return pp.legs.map((leg, i) => {
     const hip: [number, number] = [midHip + (i === 0 ? -hipGap / 2 : hipGap / 2), leg.hip[1]];
     // the angle that turns the painted leg (hip to foot) straight down
     const a0 = Math.atan2(leg.foot[0] - leg.hip[0], leg.foot[1] - leg.hip[1]);
@@ -202,6 +195,36 @@ export function drawPuppet(g: CanvasRenderingContext2D, pp: Puppet, phase: numbe
     const foot: [number, number] = [footRel[0] - leg.knee[0] + dKnee[0], footRel[1] - leg.knee[1] + dKnee[1]];
     return { hip, thighA, shinA, leg, foot };
   });
+}
+
+const gaitCache = new Map<string, number>();
+/** How far this puppet's body travels per radian of gait phase, in its own image heights, at this stride:
+ *  measured by stepping the walk cycle and adding up how far the planted (lowest) foot sweeps back. */
+export function puppetGait(pp: Puppet, stride: number): number {
+  const st = Math.max(0.35, stride), key = pp.h + "|" + pp.w + "|" + st.toFixed(2);
+  const hit = gaitCache.get(key); if (hit) return hit;
+  const N = 256; let sum = 0, prev: Placed[] | null = null, prevLow = -1;
+  for (let k = 0; k <= N; k++) {
+    const pl = placeLegs(pp, (k / N) * Math.PI * 2, st), low = pl[0].foot[1] >= pl[1].foot[1] ? 0 : 1;
+    if (prev && low === prevLow) sum += Math.abs(pl[low].foot[0] - prev[low].foot[0]);
+    prev = pl; prevLow = low;
+  }
+  const g = Math.max(1e-4, sum / (Math.PI * 2) / pp.h);
+  gaitCache.set(key, g);
+  return g;
+}
+
+/**
+ * Draws the puppet into g with the image's own pixel units, its feet's ground at the image bottom and centred
+ * on x = w/2 (the caller scales and places it). `phase` is the walk cycle (2 pi per two steps) or undefined when
+ * standing; `stride` 0..1 how long the steps are; `t` the clock for breathing. `drawBody` draws the body picture
+ * (so the caller can still warp it for breath and sway).
+ */
+export function drawPuppet(g: CanvasRenderingContext2D, pp: Puppet, phase: number | undefined, stride: number, t: number, drawBody: (dy: number, hipX: number) => void): void {
+  const st = phase !== undefined ? Math.max(0.35, stride) : 0;
+  const midHip = (pp.legs[0].hip[0] + pp.legs[1].hip[0]) / 2;
+  // hips sit a little apart; each leg hangs straight under its own hip
+  const placed = placeLegs(pp, phase, st);
   // the lowest foot stands on the ground; the body rides with it
   const ground = Math.max(pp.legs[0].foot[1], pp.legs[1].foot[1]);
   const low = Math.max(placed[0].foot[1], placed[1].foot[1]);
