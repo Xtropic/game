@@ -1,0 +1,69 @@
+{
+ "id": "gl-skarra-chase",
+ "name": "Skarra on the run",
+ "backdrop": "steppe",
+ "intro": [
+  "Skarra's escaping. Shake her nerve and grab what you can."
+ ],
+ "won": "Skarra flees",
+ "lost": "Skarra's too strong",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "skarra",
+   "name": "Commander Skarra",
+   "look": "skarra",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton",
+    "gl.drain"
+   ],
+   "at": [
+    180,
+    104
+   ],
+   "cast": "warden",
+   "hp": 90,
+   "level": 6
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "gl-clash1",
+ "name": "Grand Clash: Fen Spindle",
+ "backdrop": "steppe",
+ "intro": [
+  "Round one: Fen Spindle and his fighting beetle."
+ ],
+ "won": "Through to the next round",
+ "lost": "Knocked out of the Clash",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "fen",
+   "name": "Fen Spindle",
+   "look": "fen",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    214,
+    100
+   ],
+   "cast": "fen",
+   "hp": 30,
+   "level": 3
+  },
+  {
+   "id": "beetle",
+   "name": "Fighting beetle",
+   "look": "glass-delver:#3a5a3a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    176,
+    108
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 3,
+   "shield": true
+  }
+ ]
+}

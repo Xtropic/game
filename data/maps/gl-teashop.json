@@ -1,0 +1,34 @@
+{
+ "id": "gl-teashop",
+ "name": "Nan Tilly's tea shop",
+ "music": "home",
+ "rest": true,
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "x": "crate",
+  "b": "bed",
+  "e": "exit",
+  "m": "flowers"
+ },
+ "rows": [
+  "###########",
+  "#kkkkkkkkk#",
+  "#________m#",
+  "#__tt_____#",
+  "#_____tt__#",
+  "#b_______x#",
+  "#_________#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 6
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "gl-armada",
+ "name": "Troopers in the stands",
+ "backdrop": "steppe",
+ "intro": [
+  "Armada troopers! Keep them off the crowd."
+ ],
+ "won": "The crowd gets out",
+ "lost": "Driven back",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "tr1",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "cast": "warden",
+   "hp": 24,
+   "level": 3,
+   "shield": true
+  },
+  {
+   "id": "tr2",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    192,
+    118
+   ],
+   "cast": "warden",
+   "hp": 24,
+   "level": 3
+  },
+  {
+   "id": "tr3",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    102
+   ],
+   "cast": "warden",
+   "hp": 20,
+   "level": 3,
+   "shield": true
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "gl-wild-cloud",
+ "name": "Puffwings on the sky trail",
+ "backdrop": "scree",
+ "intro": [
+  "Puffwings! Fluffy, cross and territorial."
+ ],
+ "won": "The puffwings back off",
+ "lost": "Chased off the trail",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "pw1",
+   "name": "Puffwing",
+   "look": "mistwing",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 16,
+   "kith": true,
+   "level": 2
+  },
+  {
+   "id": "pw2",
+   "name": "Puffwing",
+   "look": "mistwing",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    192,
+    118
+   ],
+   "hp": 16,
+   "kith": true,
+   "level": 2
+  },
+  {
+   "id": "pw3",
+   "name": "Big puffwing",
+   "look": "mistwing",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    222,
+    102
+   ],
+   "hp": 22,
+   "kith": true,
+   "level": 2,
+   "shield": true
+  }
+ ]
+}

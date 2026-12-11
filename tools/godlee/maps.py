@@ -1,6 +1,6 @@
 """God Lee maps, Part 1: Puddlebrook (Lee's cliff town), Lee's shed, the cliff path and the old quarry.
 Painted onto a grid so every row comes out the right width. Map ids start "gl-" so they never meet The Lull's."""
-import json, os
+import json, math, os
 
 
 class G:
@@ -116,4 +116,72 @@ for y in range(4, 13):
 q.rect(0, 7, 4, 8, "."); q.rect(0, 6, 2, 9, ","); q.put(0, 7, "e")
 q.put(6, 6, "x"); q.put(15, 11, "x"); q.put(5, 10, "m")
 save("gl-quarry", "The old quarry", "caves", LEGEND_Q, q, (1, 7))
+
+# ================= Part 2: Cloudspire =================
+# ---------------- the sky-ferry: a deck over the clouds ----------------
+LEGEND_FERRY = {"~": "cloud", "_": "plank", "f": "fence", "x": "crate", "p": "flag", "e": "exit"}
+fy = G(18, 10, "~")
+fy.rect(2, 2, 15, 7, "_"); fy.rect(2, 2, 15, 2, "f"); fy.rect(2, 7, 15, 7, "f"); fy.rect(2, 2, 2, 7, "f"); fy.rect(15, 2, 15, 7, "f")
+fy.put(8, 4, "p"); fy.put(4, 3, "x"); fy.put(4, 6, "x"); fy.put(13, 3, "x"); fy.put(15, 4, "e"); fy.put(15, 5, "e")
+save("gl-ferry", "The sky-ferry", "road", LEGEND_FERRY, fy, (6, 5))
+
+# ---------------- Cloudspire: a town on a mountain top above the clouds ----------------
+# 34 x 24. The lift arrives at the bottom middle. Nan Tilly's tea shop (west), the creature garden (far west),
+# the sky-boat docks (east, planks out over the cloud), the Grand Clash arena (north), the sky trail (south-west exit).
+LEGEND_SPIRE = {"~": "cloud", ",": "grass", ".": "path", ":": "cobble", "H": "roof", "h": "wall", "d": "door", "R": "rock",
+                "m": "flowers", "f": "fence", "_": "plank", "s": "steps", "S": "stonewall", "g": "gate", "x": "crate",
+                "p": "flag", "L": "stall", "e": "exit", "T": "tree", "w": "well"}
+cs = G(34, 24, "~")
+for y in range(24):
+    for x in range(34):
+        if ((x - 16.5) / 15.5) ** 2 + ((y - 12) / 11.2) ** 2 < 1: cs.put(x, y, ",")
+cs.rect(10, 1, 22, 7, "S"); cs.rect(11, 2, 21, 6, ":"); cs.put(16, 7, "g")          # the arena wall and its gate
+cs.rect(12, 3, 12, 3, "p"); cs.rect(20, 3, 20, 3, "p")
+cs.rect(16, 8, 16, 21, "."); cs.rect(8, 12, 26, 12, "."); cs.rect(8, 12, 8, 12, ".")                           # high street and cross street
+cs.rect(13, 10, 19, 14, ":"); cs.put(16, 12, "w"); cs.put(14, 10, "L"); cs.put(18, 10, "L")
+house(cs, 6, 8, 5, 4, 8)                                                           # Nan Tilly's tea shop
+house(cs, 20, 14, 4, 3, 21); house(cs, 10, 15, 4, 3, 11)
+cs.rect(2, 12, 4, 16, "m"); cs.rect(2, 11, 5, 11, "f"); cs.rect(2, 17, 5, 17, "f"); cs.rect(5, 12, 7, 12, ".")  # creature garden
+cs.rect(27, 11, 33, 13, "_"); cs.rect(28, 9, 30, 10, "_"); cs.put(33, 12, "x"); cs.put(29, 9, "p")    # sky-boat docks
+cs.rect(15, 22, 17, 22, "s"); cs.put(16, 23, "e")                                 # the lift
+for (x, y) in [(4, 6), (25, 6), (27, 17), (6, 19), (24, 20), (9, 5)]: cs.put(x, y, "T")
+for (x, y) in [(8, 20), (25, 9), (3, 8)]: cs.put(x, y, "R")
+cs.rect(3, 18, 8, 18, "."); cs.rect(3, 18, 3, 20, "."); cs.put(3, 21, "e")       # the sky trail, down the south-west
+cs.rect(8, 12, 8, 18, ".")
+save("gl-cloudspire", "Cloudspire", "town", LEGEND_SPIRE, cs, (16, 21))
+
+# ---------------- Nan Tilly's tea shop ----------------
+LEGEND_TEA = {"#": "iwall", "_": "plank", "t": "table", "k": "shelf", "x": "crate", "b": "bed", "e": "exit", "m": "flowers"}
+ts = G(11, 8, "_")
+ts.rect(0, 0, 10, 0, "#"); ts.rect(0, 0, 0, 7, "#"); ts.rect(10, 0, 10, 7, "#"); ts.rect(0, 7, 10, 7, "#")
+ts.rect(1, 1, 9, 1, "k"); ts.rect(3, 3, 4, 3, "t"); ts.rect(6, 4, 7, 4, "t"); ts.put(1, 5, "b"); ts.put(9, 5, "x"); ts.put(9, 2, "m")
+ts.put(5, 7, "e")
+save("gl-teashop", "Nan Tilly's tea shop", "home", LEGEND_TEA, ts, (5, 6), rest=True)
+
+# ---------------- The sky trail: ledges, wind-bent pines and falling leaves ----------------
+LEGEND_TRAIL = {"~": "cloud", ",": "grass", ".": "path", "R": "rock", "P": "pines", "m": "flowers", "c": "cliff", "e": "exit", "T": "tree"}
+tr = G(32, 14, "~")
+for x in range(32):
+    top = 2 + int(1.5 * math.sin(x / 4.0)); bot = 10 + int(1.2 * math.sin(x / 3.0 + 1))
+    for y in range(top, bot + 1): tr.put(x, y, ",")
+    tr.put(x, bot + 1, "c")
+for x in range(32):
+    y = 6 + int(1.6 * math.sin(x / 5.0)); tr.put(x, y, "."); tr.put(x, y + 1, ".")
+for (x, y) in [(3, 3), (8, 4), (12, 3), (19, 4), (23, 3), (27, 4), (5, 9), (15, 9), (21, 9)]: tr.put(x, y, "T")
+for (x, y) in [(10, 9), (17, 3), (25, 9)]: tr.put(x, y, "R")
+for (x, y) in [(6, 8), (13, 8), (24, 5)]: tr.put(x, y, "m")
+tr.rect(28, 3, 31, 4, "P")
+tr.put(0, 6, "e")
+save("gl-skytrail", "The sky trail", "road", LEGEND_TRAIL, tr, (1, 6))
+
+# ---------------- The Grand Clash arena ----------------
+LEGEND_ARENA = {"S": "stonewall", ":": "cobble", "-": "sand", "s": "steps", "p": "flag", "e": "exit", "x": "crate"}
+ar = G(22, 16, ":")
+ar.rect(0, 0, 21, 2, "s"); ar.rect(0, 0, 1, 15, "s"); ar.rect(20, 0, 21, 15, "s")  # the stands
+ar.rect(0, 0, 21, 0, "S"); ar.rect(0, 0, 0, 15, "S"); ar.rect(21, 0, 21, 15, "S"); ar.rect(0, 15, 21, 15, "S")
+for y in range(3, 14):
+    for x in range(3, 19):
+        if ((x - 10.5) / 7.4) ** 2 + ((y - 8) / 5.0) ** 2 < 1: ar.put(x, y, "-")
+ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(18, 13, "x"); ar.put(10, 15, "e"); ar.put(11, 15, "e")
+save("gl-arena", "The Grand Clash", "town", LEGEND_ARENA, ar, (10, 14))
 print("God Lee maps written")

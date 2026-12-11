@@ -22,6 +22,13 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   mo: { hair: "#1a1412", hairLight: "#3a2e28", coat: "#f0a020", coatShade: "#c07c14", accent: "#6a2ac8", legs: "#3a3a5a", style: "braid" },
   pottle: { hair: "#2a2420", hairLight: "#4a3e36", coat: "#e8c428", coatShade: "#b8981c", accent: "#2a8a4a", legs: "#2a5a3a", style: "cap", cap: "#2a8a4a" },
   bertram: { hair: "#8a3a1a", hairLight: "#b05a2a", coat: "#2a8a8a", coatShade: "#1e6a6a", accent: "#f2d040", legs: "#3a2e28", beardStyle: "full", beard: "#8a3a1a", style: "bald" },
+  // Part 2, Cloudspire
+  nan: { hair: "#f2f2f0", hairLight: "#ffffff", coat: "#6a3a7a", coatShade: "#4e2a5a", accent: "#f2c640", legs: "#3a2a4a", style: "bun" },
+  kade: { hair: "#2a1a12", hairLight: "#5a3a2a", coat: "#2a6ab0", coatShade: "#1e4e86", accent: "#f08a2a", legs: "#3a3a44", style: "short" },
+  pip: { hair: "#2a1a12", hairLight: "#5a3a2a", coat: "#f2d040", coatShade: "#c8a828", accent: "#e84a6a", legs: "#3a5aa0", style: "braid" },
+  brakk: { hair: "#d0a050", hairLight: "#f0c878", coat: "#b03a2a", coatShade: "#8a2a1e", accent: "#f2f2ec", legs: "#3a3028", style: "braid" },
+  wren: { hair: "#7a4a2a", hairLight: "#a0683e", coat: "#4a7a3a", coatShade: "#3a5e2c", accent: "#d8c070", legs: "#4a3a2a", style: "braid" },
+  fen: { hair: "#1a3a2a", hairLight: "#2e5a42", coat: "#8a8a2a", coatShade: "#6a6a1e", accent: "#2a2a2a", legs: "#3a3a2a", style: "short" },
   kid: { hair: "#e8c060", hairLight: "#f8dc90", coat: "#e86aa0", coatShade: "#c04a80", accent: "#ffffff", legs: "#5a6aa0", style: "braid" },
 };
 const SKIN = { skin: "#f0caa8", skinShade: "#cc9e80", boots: "#2a2a30" };
@@ -29,7 +36,8 @@ const SKIN = { skin: "#f0caa8", skinShade: "#cc9e80", boots: "#2a2a30" };
 export function applyEditionLooks(): void {
   if (!GODLEE) return;
   for (const [id, l] of Object.entries(TOWN)) LOOKS[id] = { ...LEE, ...SKIN, style: "short", ...l } as (typeof LOOKS)[string];
-  Object.assign(BODIES, { jude: "small", loughlan: "small", mum: "slim", dad: "broad", mayor: "heavy", baker: "short", fisher: "average", mo: "small", kid: "small", pottle: "tall", bertram: "huge" });
+  Object.assign(BODIES, { jude: "small", loughlan: "small", mum: "slim", dad: "broad", mayor: "heavy", baker: "short", fisher: "average", mo: "small", kid: "small", pottle: "tall", bertram: "huge",
+    nan: "short", kade: "average", pip: "small", brakk: "huge", wren: "tall", fen: "slim" });
   Object.assign(LOOKS.rhea, LEE, { style: "cap" });
   Object.assign(CAST.rhea, { skin: LEE.skin, skinS: LEE.skinShade, hair: LEE.hair, hairL: LEE.hairLight, coat: LEE.coat, coatS: LEE.coatShade,
     pants: LEE.legs, boot: LEE.boots, eye: "#5a86b0", style: "cap", cap: LEE.cap, scarf: LEE.accent, weapon: "none", lash: false });
@@ -46,6 +54,10 @@ export function applyEditionLooks(): void {
   CAST.scout = { skin: "#e6c8b0", skinS: "#c4a48c", hair: "#2b2b30", hairL: "#4a4a52", coat: "#6a6e78", coatS: "#4e525a", pants: "#3a3c44", boot: "#1e1e24", eye: "#7a6a9a", style: "helm", scarf: "#6a3a9a", weapon: "staff", long: true };
   CAST.skarra = { skin: "#ecd2c0", skinS: "#c8ac98", hair: "#d8dce4", hairL: "#f4f6fa", coat: "#545862", coatS: "#3c4048", pants: "#2c2e36", boot: "#16161c", eye: "#8a5ac8", style: "braid", scarf: "#7a3ab0", weapon: "staff", long: true };
   BODIES.skarra = "tall";
+  // Grand Clash fighters (battle figures until their paintings come)
+  CAST.brakk = { skin: "#e6c0a0", skinS: "#c29878", hair: "#d0a050", hairL: "#f0c878", coat: "#b03a2a", coatS: "#8a2a1e", pants: "#3a3028", boot: "#221a14", eye: "#4a6a3a", style: "braid", weapon: "none", long: false } as (typeof CAST)[string];
+  CAST.fen = { skin: "#f0d0b8", skinS: "#cca890", hair: "#1a3a2a", hairL: "#2e5a42", coat: "#8a8a2a", coatS: "#6a6a1e", pants: "#3a3a2a", boot: "#222", eye: "#3a5a3a", style: "short", weapon: "dart" } as (typeof CAST)[string];
+  BODIES.brakk = "huge"; BODIES.fen = "slim";
   LOOK_TOP.scout = LOOK_TOP.warden; LOOK_TOP.skarra = Math.round((LOOK_TOP.warden ?? 51) * 1.08); LOOK_TOP.rhea = Math.round((LOOK_TOP.warden ?? 51) * 0.9); LOOK_TOP.godlee = LOOK_TOP.glspark = LOOK_TOP.glblaze = LOOK_TOP.glgod = LOOK_TOP.rhea;
   BEAST.ash = { body: "#e8bf6c", dark: "#c98f3e", light: "#fbf1dc", horn: "#b07a34" }; // Charlee (from his photo, golden in real life): golden coat, deeper gold floppy ears and back, white muzzle and paws
 }

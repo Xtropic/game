@@ -1,0 +1,33 @@
+{
+ "id": "gl-ferry",
+ "name": "The sky-ferry",
+ "music": "road",
+ "legend": {
+  "~": "cloud",
+  "_": "plank",
+  "f": "fence",
+  "x": "crate",
+  "p": "flag",
+  "e": "exit"
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~",
+  "~~ffffffffffffff~~",
+  "~~f_x________x_f~~",
+  "~~f_____p______e~~",
+  "~~f____________e~~",
+  "~~f_x__________f~~",
+  "~~ffffffffffffff~~",
+  "~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 6,
+   "y": 5
+  }
+ ]
+}

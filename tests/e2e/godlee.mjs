@@ -119,7 +119,7 @@ async function nextFight(name) {
 await nextFight("scouts");
 if (!(await nextFight("skarra"))) fail("Lee never burst into God Lee against Skarra");
 await choose(0); await choose(0); await read();
-await expect("Part 1 ends: off to Cloudspire", (s) => s.ended || s.stage === "g13");
+await expect("Part 1 ends: off to Cloudspire", (s) => s.ended || s.stage === "g13" || s.stage === "g20");
 const notes = await page.evaluate(() => Object.keys(window.__lull.game.flags).filter((k) => k.startsWith("learned.")));
 console.log("field notes:", notes.join(", "));
 if (!notes.includes("learned.meteorite") || !notes.includes("learned.lever")) fail("field notes for the meteorite and the lever were not written");

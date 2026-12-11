@@ -17,9 +17,14 @@ COL = {  # flat paint colours, close to the tile kit
     "grass": (104, 160, 72), "flowers": (104, 160, 72), "path": (214, 190, 140), "cobble": (176, 170, 160),
     "cavefloor": (120, 104, 88), "rock": (98, 92, 86), "cliff": (150, 150, 160), "water": (70, 130, 190),
     "tree": (60, 120, 50), "pines": (40, 96, 52), "exit": (214, 190, 140), "crate": (120, 104, 88), "steps": (176, 170, 160),
+    "cloud": (232, 238, 246), "sand": (226, 204, 150),
 }
+# built things stay crisp (never warped): drawn as flat blocks over the ground, which under them is grass (or planks indoors)
+SOLID = {"roof": (196, 84, 60), "wall": (236, 224, 200), "door": (110, 70, 40), "stonewall": (150, 146, 140), "gate": (90, 70, 50),
+         "plank": (170, 128, 84), "iwall": (120, 90, 64), "table": (140, 96, 60), "shelf": (120, 84, 54), "bed": (200, 90, 90),
+         "fence": (150, 110, 70), "stall": (220, 120, 90), "well": (120, 120, 130), "flag": (210, 60, 60), "crate": (150, 110, 70)}
 # ground layers, lowest first; things later win where masks overlap
-ORDER = ["water", "cliff", "grass", "cavefloor", "path", "cobble", "rock", "pines", "tree"]
+ORDER = ["cloud", "water", "cliff", "sand", "grass", "cavefloor", "path", "cobble", "rock", "pines", "tree"]
 GROUND = {"flowers": "grass", "exit": "path", "crate": "cavefloor", "steps": "cobble", "m": "grass"}
 
 
@@ -35,7 +40,10 @@ def render(map_id, out):
     rows, legend = d["rows"], d["legend"]
     th, tw = len(rows), len(rows[0])
     H, W = th * P, tw * P
-    kinds = [[GROUND.get(legend.get(c, "grass"), legend.get(c, "grass")) for c in r] for r in rows]
+    raw = [[legend.get(c, "grass") for c in r] for r in rows]
+    kinds = [[GROUND.get(k, k) for k in r] for r in raw]
+    solid = [[k if k in SOLID else None for k in r] for r in raw]
+    kinds = [["grass" if solid[y][x] else kinds[y][x] for x in range(tw)] for y in range(th)]
     # the cliff band reads as ground, not rock blocks, in natural maps; boulders ('rock' single tiles) drawn as sprites
     boulder = np.zeros((th, tw), bool)
     for y in range(th):
@@ -78,6 +86,13 @@ def render(map_id, out):
                     base = np.array(COL[k]); dark = tuple((base * 0.6).astype(int)); light = tuple(np.clip(base * 1.25, 0, 255).astype(int))
                     dr.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=tuple(base), outline=dark, width=2)
                     dr.ellipse([cx - rad * 0.55, cy - rad * 0.7, cx + rad * 0.15, cy - rad * 0.05], fill=light)
+    # built things: crisp blocks (planks fill whole cells, so decks and floors join up)
+    for y in range(th):
+        for x in range(tw):
+            k = solid[y][x]
+            if not k: continue
+            c = SOLID[k]; inset = 0 if k in ("plank", "roof", "wall", "stonewall", "iwall") else P * 0.12
+            dr.rectangle([x * P + inset, y * P + inset, (x + 1) * P - 1 - inset, (y + 1) * P - 1 - inset], fill=c, outline=tuple(int(v * 0.7) for v in c) if inset else None)
     # boulders: irregular rounded stones, not squares
     for y, x in zip(*np.nonzero(boulder)):
         cx, cy = (x + 0.5) * P, (y + 0.55) * P

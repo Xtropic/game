@@ -541,7 +541,7 @@ S["wakeAfter"] = [
     n("Charlee pushes the grey stone deep under Lee's pillow, where nobody will find it, and looks very pleased with himself."),
     say(LEE, "...Okay. Okay. We're going to Cloudspire."),
     stage("g13"),
-    {"end": "gl-part1"},
+    run("toFerry"),
 ]
 
 
@@ -627,25 +627,6 @@ looks = [
     {"map": "gl-shed", "tile": "shelf", "do": [run("tanks")]},
 ]
 
-story = {
-    "id": "godlee",
-    "title": "God Lee",
-    "voiced": ["opening", "contest", "star"],
-    "moods": {"scenes": {"opening": "tender", "mum": "home", "contest": "hope", "pathFight": "skirmish", "quarryEnter": "dread", "star": "lull", "bed": "home", "greyShip": "dread", "skarra": "tension", "afterBurst": "dread", "wakeAfter": "tender", "morning": "home"},
-              "stages": {"g1": "home", "g2": "town", "g3": "town", "g4": "road", "g5": "road", "g6": "dread", "g7": "night", "g8": "town", "g9": "town", "g10": "dread", "g12": "tender", "g13": "home"}},
-    "start": {"map": "gl-shed", "x": 4, "y": 4, "facing": "up", "stage": "g1", "hero": LEE, "set": {"light": "day", "notes": 0}},
-    "cast": cast, "objectives": objectives, "goals": goals, "actors": actors, "steps": steps, "zones": zones, "looks": looks,
-    "songs": [
-        {"near": "jude", "range": 3, "do": [n("Lee does the Bap Banap dance. Jude does it too, much faster and much worse, and falls over laughing."), say("jude", "AGAIN!")]},
-        {"near": "pottle", "range": 3, "do": [n("Lee does the Bap Banap dance. Mr Pottle watches with great seriousness, then does exactly the same dance, perfectly, without smiling once.")]},
-        {"near": "mayor", "range": 3, "do": [say("mayor", "Is that... is that what young people do now? Splendid. Splendid!")]},
-    ], "hazards": [], "scripts": S,
-}
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-with open(OUT, "w") as f:
-    json.dump(story, f, indent=1, ensure_ascii=False)
-    f.write("\n")
-
 # ---------------- battles ----------------
 def unit(id, name, look, side, row, at, skills, **kw):
     u = {"id": id, "name": name, "look": look, "side": side, "row": row, "skills": skills, "at": at}
@@ -693,6 +674,31 @@ battles = {
                   unit("skarra", "Commander Skarra", "skarra", "foe", "front", [180, 104], ["baton", "gl.drain"], cast="warden", hp=140, level=8)],
     },
 }
+import sys
+sys.path.insert(0, os.path.dirname(__file__))
+import part2
+part2.add(globals())
+
+story = {
+    "id": "godlee",
+    "title": "God Lee",
+    "voiced": ["opening", "contest", "star"],
+    "moods": {"scenes": {"opening": "tender", "mum": "home", "contest": "hope", "pathFight": "skirmish", "quarryEnter": "dread", "star": "lull", "bed": "home", "greyShip": "dread", "skarra": "tension", "afterBurst": "dread", "wakeAfter": "tender", "morning": "home"},
+              "stages": {"g1": "home", "g2": "town", "g3": "town", "g4": "road", "g5": "road", "g6": "dread", "g7": "night", "g8": "town", "g9": "town", "g10": "dread", "g12": "tender", "g13": "home"}},
+    "start": {"map": "gl-shed", "x": 4, "y": 4, "facing": "up", "stage": "g1", "hero": LEE, "set": {"light": "day", "notes": 0}},
+    "cast": cast, "objectives": objectives, "goals": goals, "actors": actors, "steps": steps, "zones": zones, "looks": looks,
+    "songs": [
+        {"near": "jude", "range": 3, "do": [n("Lee does the Bap Banap dance. Jude does it too, much faster and much worse, and falls over laughing."), say("jude", "AGAIN!")]},
+        {"near": "pottle", "range": 3, "do": [n("Lee does the Bap Banap dance. Mr Pottle watches with great seriousness, then does exactly the same dance, perfectly, without smiling once.")]},
+        {"near": "mayor", "range": 3, "do": [say("mayor", "Is that... is that what young people do now? Splendid. Splendid!")]},
+    ], "hazards": [], "scripts": S,
+}
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+with open(OUT, "w") as f:
+    json.dump(story, f, indent=1, ensure_ascii=False)
+    f.write("\n")
+
+
 for id, b in battles.items():
     with open(os.path.join(BATTLES, id + ".json"), "w") as f:
         json.dump(b, f, indent=1, ensure_ascii=False)

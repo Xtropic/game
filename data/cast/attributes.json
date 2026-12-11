@@ -74,6 +74,8 @@
     "halloran":    { "arch": "commander",  "up": ["might", "nerve"], "down": ["heart"], "level": 28, "note": "Foe; duel in Act IV." },
     "maren":       { "arch": "healer",     "up": ["presence"], "down": ["finesse"], "level": 10 },
     "rook":        { "arch": "talker",     "up": ["nerve"], "down": ["heart"], "level": 10 },
+    "brakk":       { "arch": "vanguard",   "up": ["might", "grit"], "down": ["wits"], "level": 4, "note": "God Lee: the Grand Clash champion." },
+    "fen":         { "arch": "vanguard",   "up": ["wits"], "down": ["might"], "level": 3, "note": "God Lee: Fen Spindle, rival bug breeder." },
     "warden":      { "arch": "vanguard",   "up": [], "down": ["heart"], "level": 3, "note": "Generic Warden foot soldier." },
     "slagtam":    { "arch": "vanguard",   "up": ["might", "grit"], "down": ["wits"], "level": 5, "note": "Foundry ring, first rung." },
     "hesketh":    { "arch": "skirmisher", "up": ["finesse", "wits"], "down": ["grit"], "level": 9, "note": "Foundry ring, second rung: a feinter." },

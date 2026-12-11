@@ -1,0 +1,40 @@
+{
+ "id": "gl-arena",
+ "name": "The Grand Clash",
+ "music": "town",
+ "legend": {
+  "S": "stonewall",
+  ":": "cobble",
+  "-": "sand",
+  "s": "steps",
+  "p": "flag",
+  "e": "exit",
+  "x": "crate"
+ },
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSS",
+  "SssssssssssssssssssssS",
+  "SssssssssssssssssssssS",
+  "Ss:p::::::::::::::p:sS",
+  "Ss:::::--------:::::sS",
+  "Ss:::------------:::sS",
+  "Ss::--------------::sS",
+  "Ss::--------------::sS",
+  "Ss::--------------::sS",
+  "Ss::--------------::sS",
+  "Ss::--------------::sS",
+  "Ss:::------------:::sS",
+  "Ss:::::--------:::::sS",
+  "Ss::::::::::::::::x:sS",
+  "Ss::::::::::::::::::sS",
+  "SSSSSSSSSSeeSSSSSSSSSS"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 10,
+   "y": 14
+  }
+ ]
+}

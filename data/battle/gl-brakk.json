@@ -1,0 +1,70 @@
+{
+ "id": "gl-brakk",
+ "name": "Grand Clash: Brakk",
+ "backdrop": "steppe",
+ "intro": [
+  "Brakk, the champion. Huge, strong, and fair.",
+  "His guard is a shield: break it with a reaction."
+ ],
+ "won": "Lee beats the champion",
+ "lost": "Brakk wins",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "brakk",
+   "name": "Brakk",
+   "look": "brakk",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    180,
+    104
+   ],
+   "cast": "brakk",
+   "hp": 96,
+   "level": 4,
+   "shield": true
+  }
+ ]
+}
