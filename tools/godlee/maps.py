@@ -305,4 +305,53 @@ sc = G(14, 10, "_")
 sc.rect(0, 0, 13, 0, "#"); sc.rect(0, 0, 0, 9, "#"); sc.rect(13, 0, 13, 9, "#"); sc.rect(0, 9, 13, 9, "#")
 sc.rect(4, 3, 9, 5, "~"); sc.rect(5, 1, 8, 1, "o"); sc.put(2, 6, "x"); sc.put(11, 6, "x"); sc.put(7, 9, "e")
 save("gl-springcave", "The spring cave", "caves", LEGEND_SC, sc, (7, 8))
+
+# ---------------- Part 6: Sunmarch (desert town), its qanat, Frostmoor (steppe camp) and the ice gorge ----------------
+# Sunmarch: mudbrick houses with wind towers, the dry qanat well in the square, a caravanserai, carpet stalls, palms.
+LEGEND_SM = {"R": "rock", "s": "sand", ".": "trail", ":": "cobble", "H": "roof", "h": "wall", "d": "door", "S": "stonewall",
+             "w": "well", "L": "stall", "T": "tree", "e": "exit", "x": "crate", "c": "cave"}
+sm = G(32, 22, "s")
+sm.rect(0, 0, 31, 0, "R"); sm.rect(0, 21, 31, 21, "R"); sm.rect(0, 0, 0, 21, "R"); sm.rect(31, 0, 31, 21, "R")
+for (x, y) in [(3, 2), (8, 1), (27, 3), (29, 17), (2, 18), (22, 20), (12, 20)]: sm.put(x, y, "R")   # gravel and rock, not dunes
+sm.rect(12, 8, 19, 13, ":"); sm.put(15, 10, "w")                                                   # the square and its qanat well
+house(sm, 3, 4, 5, 3, 5); sm.put(3, 3, "S"); house(sm, 3, 13, 5, 3, 5); sm.put(7, 12, "S")         # houses with wind towers
+house(sm, 23, 4, 5, 3, 25); sm.put(27, 3, "S"); house(sm, 23, 13, 5, 3, 25); sm.put(23, 12, "S")
+sm.rect(10, 2, 21, 5, "S"); sm.rect(11, 3, 20, 4, "x"); sm.put(15, 5, "d"); sm.put(16, 5, "d")     # the caravanserai
+for x in (11, 13, 18, 20): sm.put(x, 14, "L")                                                      # carpet stalls
+for (x, y) in [(10, 9), (21, 9), (10, 12), (21, 12)]: sm.put(x, y, "T")                            # date palms
+sm.rect(15, 14, 15, 17, "."); sm.rect(1, 10, 30, 10, "."); sm.put(15, 10, "w"); sm.put(16, 15, ".")
+sm.put(15, 18, "c"); sm.put(0, 10, "e"); sm.put(31, 10, "e")
+save("gl-sunmarch", "Sunmarch", "town", LEGEND_SM, sm, (1, 10))
+
+LEGEND_QN = {"#": "rock", "_": "cavefloor", "~": "water", "e": "exit", "x": "crate", "S": "stonewall"}
+qn = G(16, 8, "#")
+qn.rect(1, 3, 14, 4, "_"); qn.rect(2, 5, 13, 5, "~"); qn.rect(12, 1, 14, 2, "_"); qn.put(13, 1, "S"); qn.put(1, 2, "e")
+qn.put(1, 3, "_"); qn.put(5, 3, "x")
+save("gl-qanat", "The qanat", "caves", LEGEND_QN, qn, (1, 3))
+
+# Frostmoor: a herders' camp of felt gers (every door faces south), log storehouses on legs, kennels, a frozen lake.
+LEGEND_FM = {"*": "snow", ".": "trail", "t": "tent", "d": "door", "T": "tree", "R": "rock", "~": "water", "f": "fence",
+             "x": "crate", "o": "campfire", "e": "exit", "h": "hay", "S": "stonewall"}
+fm = G(32, 22, "*")
+fm.rect(0, 0, 31, 0, "T"); fm.rect(0, 0, 0, 21, "T"); fm.rect(31, 0, 31, 21, "R"); fm.rect(0, 21, 31, 21, "T")
+def ger(g, x, y):
+    g.rect(x, y, x + 2, y + 1, "t"); g.put(x + 1, y + 2, "d")
+for (x, y) in [(4, 3), (10, 2), (18, 3), (5, 10), (22, 9)]: ger(fm, x, y)
+fm.put(15, 8, "o")                                                                          # the camp fire
+fm.rect(25, 3, 27, 4, "S"); fm.rect(25, 15, 27, 16, "S")                                   # storehouses on legs
+fm.rect(4, 15, 10, 15, "f"); fm.rect(4, 16, 4, 18, "f"); fm.rect(10, 16, 10, 18, "f"); fm.put(7, 17, "h")  # the empty kennels
+fm.rect(14, 14, 20, 18, "~")                                                                # the frozen lake
+fm.rect(1, 12, 30, 12, "."); fm.rect(15, 9, 15, 11, ".")
+fm.put(15, 21, "e"); fm.rect(15, 13, 15, 13, "."); fm.rect(13, 13, 13, 20, "."); fm.put(14, 20, "."); fm.put(15, 20, ".")
+fm.put(31, 12, "e")
+save("gl-frostmoor", "Frostmoor", "town", LEGEND_FM, fm, (15, 20))
+
+# the ice gorge: a narrow ice bridge over a deep crack in the tundra
+LEGEND_IG = {"*": "snow", "R": "rock", "b": "bridge", ".": "trail", "e": "exit", "T": "tree"}
+ig = G(28, 14, "*")
+ig.rect(0, 0, 27, 0, "R"); ig.rect(0, 13, 27, 13, "R")
+ig.rect(12, 1, 15, 12, "R"); ig.rect(12, 6, 15, 7, "b")                                     # the gorge and its ice bridge
+for (x, y) in [(3, 3), (6, 10), (22, 2), (24, 10), (19, 4)]: ig.put(x, y, "T")
+ig.rect(1, 6, 11, 6, "."); ig.rect(16, 6, 26, 6, "."); ig.put(0, 6, "e")
+save("gl-icegorge", "The ice gorge", "road", LEGEND_IG, ig, (1, 6))
 print("God Lee maps written")

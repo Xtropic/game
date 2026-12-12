@@ -1,0 +1,105 @@
+{
+ "id": "gl-gorge",
+ "name": "The ice gorge",
+ "backdrop": "snow",
+ "intro": [
+  "Sergeant Sunny and her sledge crew. The hounds are behind them."
+ ],
+ "won": "The hounds are free",
+ "lost": "Driven back over the snow",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "sunny",
+   "name": "Sergeant Sunny",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton",
+    "gl.drain"
+   ],
+   "at": [
+    182,
+    104
+   ],
+   "cast": "warden",
+   "hp": 84,
+   "level": 9,
+   "shield": true
+  },
+  {
+   "id": "gt1",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    160,
+    124
+   ],
+   "cast": "warden",
+   "hp": 40,
+   "level": 9
+  },
+  {
+   "id": "gt2",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    100
+   ],
+   "cast": "warden",
+   "hp": 38,
+   "level": 9,
+   "shield": true
+  }
+ ]
+}

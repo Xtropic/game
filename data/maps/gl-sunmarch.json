@@ -1,0 +1,53 @@
+{
+ "id": "gl-sunmarch",
+ "name": "Sunmarch",
+ "music": "town",
+ "legend": {
+  "R": "rock",
+  "s": "sand",
+  ".": "trail",
+  ":": "cobble",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "S": "stonewall",
+  "w": "well",
+  "L": "stall",
+  "T": "tree",
+  "e": "exit",
+  "x": "crate",
+  "c": "cave"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RsssssssRssssssssssssssssssssssR",
+  "RssRssssssSSSSSSSSSSSSsssssssssR",
+  "RssSssssssSxxxxxxxxxxSsssssSsssR",
+  "RssHHHHHssSxxxxxxxxxxSsHHHHHsssR",
+  "RssHHHHHssSSSSSddSSSSSsHHHHHsssR",
+  "RsshhdhhssssssssssssssshhdhhsssR",
+  "RssssssssssssssssssssssssssssssR",
+  "Rsssssssssss::::::::sssssssssssR",
+  "RsssssssssTs::::::::sTsssssssssR",
+  "e..............w...............e",
+  "Rsssssssssss::::::::sssssssssssR",
+  "RssssssSssTs::::::::sTsSsssssssR",
+  "RssHHHHHssss::::::::sssHHHHHsssR",
+  "RssHHHHHsssLsLs.ssLsLssHHHHHsssR",
+  "Rsshhdhhsssssss..sssssshhdhhsssR",
+  "Rssssssssssssss.sssssssssssssssR",
+  "Rssssssssssssss.sssssssssssssRsR",
+  "RsRsssssssssssscsssssssssssssssR",
+  "RssssssssssssssssssssssssssssssR",
+  "RsssssssssssRsssssssssRssssssssR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 10
+  }
+ ]
+}

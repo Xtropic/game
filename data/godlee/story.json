@@ -90,7 +90,14 @@
   "grimma": "Chief Grimma of Ashfell",
   "bolli": "Chief Bolli of Steamrift",
   "slag": "Sergeant Slag",
-  "emberfolk": "An Emberglen kid"
+  "emberfolk": "An Emberglen kid",
+  "azar": "Speedy Azar",
+  "grit": "Corporal Grit",
+  "oyun": "Grandmother Oyun",
+  "aslak": "Aslak",
+  "sunny": "Sergeant Sunny",
+  "sunfolk": "A Sunmarcher",
+  "frostfolk": "A herder"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -130,7 +137,14 @@
   "g53": "The debate: the Speaking Rock (north).",
   "g54": "The great spring has gone cold. Find out why: the lava field (north-east).",
   "g55": "Something is glinting in the cooling lava.",
-  "g59": ""
+  "g59": "",
+  "g60": "Build a water still, then find Speedy Azar's caravan (the jetty).",
+  "g61": "Sunmarch's well is dry. Go down the qanat (south of the square).",
+  "g62": "Water's back. Tell Speedy Azar at the caravanserai (north).",
+  "g64": "The sled-hounds are lost. Ask Grandmother Oyun (the fire), then find which way they went.",
+  "g65": "Follow Charlee's nose east, to the ice gorge.",
+  "g67": "Back at camp. Talk to Kade.",
+  "g69": ""
  },
  "goals": {
   "g1": {
@@ -469,6 +483,40 @@
    "gl-emberglen": [
     24,
     5
+   ]
+  },
+  "g61": {
+   "gl-sunmarch": [
+    15,
+    17
+   ]
+  },
+  "g62": {
+   "gl-sunmarch": [
+    15,
+    6
+   ]
+  },
+  "g64": {
+   "gl-frostmoor": [
+    16,
+    9
+   ]
+  },
+  "g65": {
+   "gl-frostmoor": [
+    30,
+    12
+   ],
+   "gl-icegorge": [
+    11,
+    6
+   ]
+  },
+  "g67": {
+   "gl-frostmoor": [
+    9,
+    13
    ]
   }
  },
@@ -1813,6 +1861,192 @@
     "flag": "chair.panic",
     "stage": "g59"
    }
+  },
+  {
+   "id": "still",
+   "map": "gl-lighthouse",
+   "x": 9,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "still"
+    }
+   ],
+   "when": {
+    "stage": "g60",
+    "not": "glStill"
+   },
+   "name": "Lee's workshop crate"
+  },
+  {
+   "id": "azar",
+   "map": "gl-sunmarch",
+   "x": 15,
+   "y": 7,
+   "look": "azar",
+   "talk": [
+    {
+     "run": "azarGo"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g61",
+     "g62"
+    ]
+   },
+   "name": "Speedy Azar"
+  },
+  {
+   "id": "kade-sm",
+   "map": "gl-sunmarch",
+   "x": 3,
+   "y": 11,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "kade",
+     "text": "\"It's so hot my eyebrows are sweating.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g61",
+     "g62"
+    ]
+   }
+  },
+  {
+   "id": "sm1",
+   "map": "gl-sunmarch",
+   "x": 13,
+   "y": 12,
+   "look": "fisher",
+   "talk": [
+    {
+     "say": "sunfolk",
+     "text": "\"The towers catch the wind at the top and send it down into the house. Cool as a cave inside.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g61",
+     "g62"
+    ]
+   },
+   "name": "A Sunmarcher"
+  },
+  {
+   "id": "sm2",
+   "map": "gl-sunmarch",
+   "x": 18,
+   "y": 12,
+   "look": "kid",
+   "talk": [
+    {
+     "say": "sunfolk",
+     "text": "\"Want a carpet? It's magic. No it isn't. It's wool. Want one?\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g61",
+     "g62"
+    ]
+   },
+   "name": "A Sunmarcher"
+  },
+  {
+   "id": "oyun",
+   "map": "gl-frostmoor",
+   "x": 16,
+   "y": 8,
+   "look": "oyun",
+   "talk": [
+    {
+     "run": "oyun"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65"
+    ]
+   }
+  },
+  {
+   "id": "aslak",
+   "map": "gl-frostmoor",
+   "x": 7,
+   "y": 14,
+   "look": "aslak",
+   "talk": [
+    {
+     "say": "aslak",
+     "text": "\"My hounds. All of them. Even old Birch, who's never run off in his life.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65"
+    ]
+   }
+  },
+  {
+   "id": "kade-fm",
+   "map": "gl-frostmoor",
+   "x": 9,
+   "y": 12,
+   "look": "kade",
+   "talk": [
+    {
+     "run": "kadeHurt"
+    }
+   ],
+   "when": {
+    "stage": "g67"
+   }
+  },
+  {
+   "id": "kade-fm2",
+   "map": "gl-frostmoor",
+   "x": 16,
+   "y": 13,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "kade",
+     "text": "\"Brr. Is your dog wearing a hat? Can I have a hat?\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65"
+    ]
+   }
+  },
+  {
+   "id": "fm1",
+   "map": "gl-frostmoor",
+   "x": 21,
+   "y": 12,
+   "look": "fisher",
+   "talk": [
+    {
+     "say": "frostfolk",
+     "text": "\"In winter the reindeer's eyes turn from gold to blue. It helps them see in the long dark.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65"
+    ]
+   },
+   "name": "A herder"
   }
  ],
  "steps": [
@@ -2519,6 +2753,290 @@
      "text": "A turf house. Somebody inside is sneezing grey, very politely."
     }
    ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "at": [
+    16,
+    17
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": "g60"
+     },
+     "then": [
+      {
+       "run": "caravan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    15,
+    18
+   ],
+   "do": [
+    {
+     "run": "qanatIn"
+    }
+   ]
+  },
+  {
+   "map": "gl-qanat",
+   "at": [
+    1,
+    2
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 15,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    0,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The road back to Emberglen. Not now."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    31,
+    10
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": "g62"
+     },
+     "then": [
+      {
+       "run": "azarGo"
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The open desert. Nobody crosses it alone."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    15,
+    5
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The caravanserai: a courtyard full of camels, bales and sleeping drivers."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    16,
+    5
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The caravanserai: a courtyard full of camels, bales and sleeping drivers."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    5,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A mudbrick house. Inside, it's surprisingly cool. The wind tower hums above."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    25,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A house with a blue door. Someone inside is playing a long-necked lute."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    5,
+    15
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A brass-maker's house, full of lanterns with star-shaped holes."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    25,
+    15
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Locked. A sign: GONE TO THE WELL."
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    31,
+    12
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": "g65"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-icegorge",
+        "x": 1,
+        "y": 6,
+        "facing": "right"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Endless white tundra, east."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-icegorge",
+   "at": [
+    0,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 30,
+      "y": 12,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    15,
+    21
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The pass, back down to the desert. Not yet."
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    5,
+    5
+   ],
+   "do": [
+    {
+     "run": "gerDoors"
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    11,
+    4
+   ],
+   "do": [
+    {
+     "run": "gerDoors"
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    19,
+    5
+   ],
+   "do": [
+    {
+     "run": "gerDoors"
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    6,
+    12
+   ],
+   "do": [
+    {
+     "run": "gerDoors"
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    23,
+    11
+   ],
+   "do": [
+    {
+     "run": "gerDoors"
+    }
+   ]
   }
  ],
  "zones": [
@@ -2834,6 +3352,58 @@
      "run": "wildSteam"
     }
    ]
+  },
+  {
+   "map": "gl-qanat",
+   "area": [
+    10,
+    1,
+    14,
+    4
+   ],
+   "when": {
+    "stage": "g61"
+   },
+   "do": [
+    {
+     "run": "qanat"
+    }
+   ]
+  },
+  {
+   "map": "gl-icegorge",
+   "area": [
+    9,
+    5,
+    11,
+    7
+   ],
+   "when": {
+    "stage": "g65"
+   },
+   "do": [
+    {
+     "run": "gorge"
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "area": [
+    2,
+    17,
+    8,
+    20
+   ],
+   "when": {
+    "flag": "glKind",
+    "not": "glWild6"
+   },
+   "do": [
+    {
+     "run": "wildDunes"
+    }
+   ]
   }
  ],
  "looks": [
@@ -3037,6 +3607,147 @@
     {
      "say": "",
      "text": "A red glow far below, through the cracks. Magma, heating the rock from underneath."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "tile": "well",
+   "do": [
+    {
+     "if": {
+      "flag": "glQanat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The well brims with cold qanat water."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The well is dry, all the way down."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "tile": "stonewall",
+   "do": [
+    {
+     "say": "",
+     "text": "A wind tower. Slits at the top catch the breeze and send it down into the house."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "tile": "stall",
+   "do": [
+    {
+     "say": "",
+     "text": "Carpets in red, indigo and gold, every one hand-knotted."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "tile": "crate",
+   "do": [
+    {
+     "if": {
+      "not": "hat.sunmarch"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Among the bales: a camel driver's wool cap. Loughlan would want it. Into the bag it goes."
+      },
+      {
+       "set": {
+        "hat.sunmarch": true
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Bales of wool and salt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "tile": "tent",
+   "do": [
+    {
+     "run": "gerDoors"
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "tile": "stonewall",
+   "do": [
+    {
+     "if": {
+      "not": "hat.frostmoor"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A log storehouse on legs, out of reach of hungry animals. A fur-lined hat hangs by the steps. Loughlan, again. Into the bag."
+      },
+      {
+       "set": {
+        "hat.frostmoor": true
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A log storehouse on legs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "tile": "water",
+   "do": [
+    {
+     "say": "",
+     "text": "The lake is frozen solid. Under the ice, something silver flicks past."
+    }
+   ]
+  },
+  {
+   "map": "gl-qanat",
+   "tile": "water",
+   "do": [
+    {
+     "if": {
+      "flag": "glQanat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Cold water chuckles down the channel to town."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A dry stone channel."
+      }
+     ]
     }
    ]
   }
@@ -10576,7 +11287,7 @@
     "stage": "g59"
    },
    {
-    "end": "gl-part5"
+    "run": "toSunmarch"
    }
   ],
   "wildSteam": [
@@ -10613,6 +11324,1006 @@
        {
         "set": {
          "glWild5": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "toSunmarch": [
+   {
+    "fade": "A week later."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 12,
+     "y": 10,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g60"
+   },
+   {
+    "if": {
+     "flag": "chair.clatter"
+    },
+    "then": [
+     {
+      "say": "clatter",
+      "text": "\"Spymaster's report. Grey ships over Sunmarch, east of Emberglen. Its wells are failing. And north of that, in Frostmoor, the herders' sled-hounds have all gone missing in one night.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "marisol",
+      "text": "\"News from the east. Grey ships over Sunmarch: its wells are failing. And in Frostmoor, north of it, every sled-hound vanished in one night.\""
+     }
+    ]
+   },
+   {
+    "say": "nan",
+    "text": "\"The eastern road. Sunmarch first, then over the pass to Frostmoor. The caravans cross the desert from Emberglen's far side.\""
+   },
+   {
+    "say": "marisol",
+    "text": "\"Speedy Azar's caravan leaves tomorrow. But she won't take anyone who can't make their own water. Desert rule.\""
+   },
+   {
+    "say": "",
+    "text": "Nan presses a small wooden box into Lee's hands. It's tied shut with string."
+   },
+   {
+    "say": "nan",
+    "text": "\"For the road. Don't open it unless you're frightened. Of yourself, I mean. You'll know.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"...Okay. That's not ominous at all.\""
+   }
+  ],
+  "still": [
+   {
+    "if": {
+     "stage": "g60",
+     "not": "glStill"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Lee empties his workshop crate: a bowl, a cup, a clear sheet of glass-thin oilcloth, a pebble."
+     },
+     {
+      "choose": "How does a water still make clean water?",
+      "options": [
+       {
+        "label": "The sun turns water to vapour; it drips off the cool sheet",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Sunshine goes through the clear sheet and warms the wet stuff underneath. Water evaporates and leaves the salt and dirt behind. The vapour hits the cooler sheet, turns back into drops, runs down to the pebble, and drips in the cup.\""
+         }
+        ]
+       },
+       {
+        "label": "The sheet filters the dirt out",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Not a filter. Sunshine warms the water under the sheet so it evaporates. Salt and dirt get left behind. The vapour turns back into drops on the cooler sheet and drips into the cup. Clean water.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "Lee fills the bowl with seawater and sets it in the sun. An hour later there's a puddle in the cup. He tastes it."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Not salty! It works!\""
+     },
+     {
+      "say": "kade",
+      "text": "\"That's about four sips.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Four sips more than nothing.\""
+     },
+     {
+      "set": {
+       "glStill": true
+      }
+     },
+     {
+      "toast": "Water still made."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Lee's solar still, ticking in the sun."
+     }
+    ]
+   }
+  ],
+  "caravan": [
+   {
+    "if": {
+     "flag": "glStill"
+    },
+    "then": [
+     {
+      "fade": "Across the sea, through Emberglen, and out the far side, to where the green stops."
+     },
+     {
+      "goto": {
+       "map": "gl-sunmarch",
+       "x": 2,
+       "y": 10,
+       "facing": "right"
+      }
+     },
+     {
+      "stage": "g61"
+     },
+     {
+      "mood": "dread"
+     },
+     {
+      "say": "",
+      "text": "Sunmarch rises out of the desert: houses of sun-baked mud, domes, and tall square towers with slits at the top. Palm trees. A market of carpets in every colour."
+     },
+     {
+      "say": "",
+      "text": "And in the middle of the square, a deep stone well, with a crowd round it holding empty jugs."
+     },
+     {
+      "say": "",
+      "text": "A small woman in an indigo scarf strolls over, very, very slowly."
+     },
+     {
+      "say": "azar",
+      "text": "\"Speedy Azar. Fastest caravan in Sunmarch. We leave when the camels say so. You brought a water still? Show me.\""
+     },
+     {
+      "say": "",
+      "text": "Lee shows her. She sniffs the cup, sips, and nods once."
+     },
+     {
+      "say": "azar",
+      "text": "\"Good. Because there's no water here to give you. The well's dry. It's fed by a qanat, an underground channel from the mountains, older than anyone remembers. A grey ship sat over the mountain end of it for a week. Then the water stopped.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Then I'll go down and look.\""
+     },
+     {
+      "say": "azar",
+      "text": "\"The shaft's south of the square. Mind your head.\""
+     },
+     {
+      "mood": ""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Desert rule: no water still, no caravan."
+     }
+    ]
+   }
+  ],
+  "qanatIn": [
+   {
+    "if": {
+     "stage": [
+      "g61",
+      "g62"
+     ]
+    },
+    "then": [
+     {
+      "goto": {
+       "map": "gl-qanat",
+       "x": 1,
+       "y": 3,
+       "facing": "right"
+      }
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "The qanat shaft. Cool air breathes out of it."
+     }
+    ]
+   }
+  ],
+  "qanat": [
+   {
+    "if": {
+     "stage": "g61"
+    },
+    "then": [
+     {
+      "mood": "tension"
+     },
+     {
+      "say": "",
+      "text": "The qanat tunnel runs on and on, sloping very gently uphill towards the mountains. Every so often, a shaft of daylight drops from far above."
+     },
+     {
+      "say": "rhea",
+      "text": "\"It slopes downhill all the way to town, so the water runs on its own. No pumps. People were digging these thousands of years ago.\""
+     },
+     {
+      "say": "",
+      "text": "At the far end, where the water should come in, a grey needle has been driven into the rock. The channel below it is bone dry. Three troopers in grey are sitting round it, playing cards."
+     },
+     {
+      "say": "grit",
+      "text": "\"Corporal Grit. Water collection. Nobody's supposed to come down here. How did you even find it?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"I followed the tunnel. That's what tunnels are for.\""
+     },
+     {
+      "battle": "gl-qanat",
+      "win": [
+       {
+        "run": "qanatWon"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "qanatWon": [
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "Lee wrenches the needle out of the rock. For a moment, nothing. Then a gurgle. Then cold, clear water comes chuckling down the channel, past his boots, towards the town."
+   },
+   {
+    "fade": "Up in the square."
+   },
+   {
+    "goto": {
+     "map": "gl-sunmarch",
+     "x": 15,
+     "y": 11,
+     "facing": "up"
+    }
+   },
+   {
+    "say": "",
+    "text": "The well fills. People shout and laugh and splash each other. A little girl pours a whole jug over her own head."
+   },
+   {
+    "say": "sunfolk",
+    "text": "\"Water! Look! WATER!\""
+   },
+   {
+    "set": {
+     "glQanat": true
+    }
+   },
+   {
+    "stage": "g62"
+   }
+  ],
+  "azarGo": [
+   {
+    "if": {
+     "stage": "g62"
+    },
+    "then": [
+     {
+      "say": "azar",
+      "text": "\"You fixed the qanat. Then you can ride with my caravan. Over the desert tonight, to the foot of the Frostmoor pass by morning.\""
+     },
+     {
+      "say": "azar",
+      "text": "\"We travel at night. Cooler. And the stars show the way.\""
+     },
+     {
+      "run": "crossing"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g61"
+      },
+      "then": [
+       {
+        "say": "azar",
+        "text": "\"The well first. Then we talk.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "azar",
+        "text": "\"We leave when the camels say so.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "crossing": [
+   {
+    "fade": "Night. The crossing."
+   },
+   {
+    "set": {
+     "light": "night"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-sunmarch",
+     "x": 30,
+     "y": 10,
+     "facing": "right"
+    }
+   },
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "",
+    "text": "The caravan winds out into the desert under a sky so full of stars it looks spilled. The camels sway. Charlee rides on top of the baggage like a king."
+   },
+   {
+    "say": "kade",
+    "text": "\"Where's all the sand? I thought deserts were sand. This is all stones.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Most deserts are mostly rock and gravel. In the Sahara, only about a quarter is sand dunes. The films just like dunes.\""
+   },
+   {
+    "say": "azar",
+    "text": "\"And camels' humps are full of fat, not water, before you ask. Everyone asks.\""
+   },
+   {
+    "choose": "Azar hands Lee the lead rope. \"Which way is north, star boy?\"",
+    "options": [
+     {
+      "label": "Follow the star that doesn't move",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"The North Star. It sits almost exactly above the North Pole, so while the whole sky turns round it, it stays put. Face it, and that's north.\""
+       },
+       {
+        "say": "azar",
+        "text": "\"Hm. Not bad.\""
+       },
+       {
+        "add": {
+         "glStars": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Follow the brightest star",
+      "do": [
+       {
+        "say": "azar",
+        "text": "\"The brightest star rises and sets like the others. Follow that and we'll be walking in circles by dawn.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"Oh! The North Star. It's not the brightest, but it's the one that doesn't move. The whole sky turns round it.\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "fade": "Dawn, nearly."
+   },
+   {
+    "set": {
+     "light": "dusk"
+    }
+   },
+   {
+    "say": "",
+    "text": "As the sky goes pink, a shining lake appears ahead, wobbling in the distance. Kade whoops and starts running."
+   },
+   {
+    "choose": "Should they head for the lake?",
+    "options": [
+     {
+      "label": "No. It's a mirage.",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Kade, stop! It's not water. The ground's heating up, and hot air near the ground bends the light from the sky. You're seeing a piece of sky lying on the ground.\""
+       },
+       {
+        "say": "kade",
+        "text": "\"...That's the most disappointing thing anyone has ever said to me.\""
+       },
+       {
+        "add": {
+         "glStars": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Yes! Water!",
+      "do": [
+       {
+        "say": "",
+        "text": "They run for twenty minutes. The lake runs away from them just as fast, and then melts into nothing."
+       },
+       {
+        "say": "rhea",
+        "text": "\"A mirage. Hot air near the ground bends the light from the sky. We were chasing a piece of sky.\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "Then, from behind a ridge of black rock, come three grey sand-sledges, sails up, skimming over the gravel. Troopers on every one."
+   },
+   {
+    "say": "azar",
+    "text": "\"Raiders! Protect the water!\""
+   },
+   {
+    "battle": "gl-raiders",
+    "win": [
+     {
+      "run": "passFoot"
+     }
+    ]
+   }
+  ],
+  "passFoot": [
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "The sand-sledges tip over in a heap of sails. The troopers run off across the gravel, waving their arms."
+   },
+   {
+    "fade": "Morning. The foot of the Frostmoor pass."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "say": "",
+    "text": "The desert ends at a wall of mountains. A path zigzags up into snow. The wind coming down it is freezing."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Last night in the desert was cold too. Dry air and clear skies let the heat escape straight up into space.\""
+   },
+   {
+    "say": "azar",
+    "text": "\"Which is why nobody crosses my desert without these.\""
+   },
+   {
+    "say": "",
+    "text": "She hands out felt hats, thick as a sheep. Lee's is pointed, with flaps. Charlee gets one too, with holes cut out for his ears."
+   },
+   {
+    "if": {
+     "atLeast": {
+      "glStars": 2
+     }
+    },
+    "then": [
+     {
+      "say": "azar",
+      "text": "\"You read the stars and saw through the mirage. You'd make a caravan master one day. A slow one, I hope. Slow is how you get there.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "glCapDune": true,
+     "glCrossed": true
+    }
+   },
+   {
+    "run": "toFrostmoor"
+   }
+  ],
+  "toFrostmoor": [
+   {
+    "fade": "Up the snowed pass to Frostmoor."
+   },
+   {
+    "goto": {
+     "map": "gl-frostmoor",
+     "x": 15,
+     "y": 20,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g64"
+   },
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "Frostmoor is a wide white plain under an enormous sky. Round felt tents called gers sit in the snow, their doors painted red and blue. Smoke curls up from each one. A frozen lake shines in the middle."
+   },
+   {
+    "say": "",
+    "text": "It is very quiet. The kennels are empty. A row of little sleds stands with no one to pull them."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "oyun": [
+   {
+    "if": {
+     "stage": "g64",
+     "not": "glOyun"
+    },
+    "then": [
+     {
+      "say": "oyun",
+      "text": "\"Grandmother Oyun. Sit by the fire, child, you're blue. And your dog has a hat. Good.\""
+     },
+     {
+      "say": "oyun",
+      "text": "\"Three nights ago a grey blizzard came. Not white snow: grey. In the morning every sled-hound was gone. Aslak's hounds, my hounds, all of them. No tracks. The wind filled them in.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Which way did the blizzard come from?\""
+     },
+     {
+      "say": "oyun",
+      "text": "\"Who could tell? It was night. It was grey. There's no sun to steer by in a blizzard.\""
+     },
+     {
+      "set": {
+       "glOyun": true
+      }
+     }
+    ],
+    "else": [
+     {
+      "say": "oyun",
+      "text": "\"Warm your hands. Then find our hounds.\""
+     }
+    ]
+   }
+  ],
+  "gerDoors": [
+   {
+    "if": {
+     "stage": "g64",
+     "flag": "glOyun",
+     "not": "glNorth"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Lee looks round the camp. Something about the gers is odd. Every single door is facing the same way."
+     },
+     {
+      "choose": "Why do all the doors face the same way?",
+      "options": [
+       {
+        "label": "They face south, towards the sun",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Ger doors face south! Away from the cold north wind, and towards the sun. So in a blizzard, with no sun, the doors are a compass.\""
+         }
+        ]
+       },
+       {
+        "label": "Coincidence",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Nobody lines up five doors by accident. They face south, away from the cold north wind and towards the sun. The doors are a compass!\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "oyun",
+      "text": "\"My grandmother's grandmother put her door to the south. You're quick, lightbulb.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee is nose-down in the snow by the kennels, snuffling. He sneezes, then sets off towards the east edge of camp, tail straight out."
+     },
+     {
+      "say": "rhea",
+      "text": "\"A dog's nose has hundreds of millions of smell receptors. Ours has a few million. If anyone can find them under snow, it's Charlee.\""
+     },
+     {
+      "set": {
+       "glNorth": true
+      }
+     },
+     {
+      "stage": "g65"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "A felt ger, its painted door facing south."
+     }
+    ]
+   }
+  ],
+  "gorge": [
+   {
+    "if": {
+     "stage": "g65"
+    },
+    "then": [
+     {
+      "mood": "tension"
+     },
+     {
+      "say": "",
+      "text": "East of camp the tundra splits open into a deep gorge. Across it runs a bridge of blue ice, thin as a plank."
+     },
+     {
+      "say": "",
+      "text": "On the far side: the sled-hounds, roped to grey sledges. A whole team of them, howling. Grey troopers are loading crates."
+     },
+     {
+      "say": "sunny",
+      "text": "\"Sergeant Sunny. Never smiled in my life. Those dogs pull our sledges to the Gloam now. Come and get them, if you can.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Charlee, stay close. Kade, stay back.\""
+     },
+     {
+      "battle": "gl-gorge",
+      "win": [
+       {
+        "run": "bridge"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "bridge": [
+   {
+    "say": "",
+    "text": "The troopers scatter. Lee cuts the hounds loose, and they bound away over the snow, towards home."
+   },
+   {
+    "say": "",
+    "text": "But one pup is still tangled on the far side, yelping. Kade is already running out across the ice bridge."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Kade, NO! Ice is strong when you squeeze it, but it snaps when it bends!\""
+   },
+   {
+    "say": "",
+    "text": "Kade grabs the pup. The bridge creaks. Then it groans. A crack runs along it, white and zig-zag."
+   },
+   {
+    "say": "",
+    "text": "Sergeant Sunny, running, swings her baton back, and hits the ice."
+   },
+   {
+    "say": "",
+    "text": "The bridge drops a hand's width. Kade slips, falls onto a ledge below, and cries out. He clutches his leg. The pup is safe, wriggling inside his coat."
+   },
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "Lee's whole body goes hot. The Light comes out of him on its own, the way it did that very first time on Lantern Night. White. Wild. He can't stop it."
+   },
+   {
+    "say": "",
+    "text": "The burst hits the ice bridge, and the whole thing shatters into a thousand glittering pieces."
+   },
+   {
+    "say": "",
+    "text": "Charlee leaps. He catches Kade's hood in his teeth and hauls him up the side of the gorge. A slab of falling ice catches Charlee's back leg. He yelps, once."
+   },
+   {
+    "say": "",
+    "text": "Then it is quiet. Snow drifts down. Sunny and her troopers are gone."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Charlee? Kade? Are you okay? Are you OKAY?\""
+   },
+   {
+    "say": "kade",
+    "text": "\"My leg. I think it's just twisted. The pup's fine. Lee... what WAS that?\""
+   },
+   {
+    "say": "",
+    "text": "Lee looks at his own hands. They are shaking."
+   },
+   {
+    "set": {
+     "glBurstAccident": true
+    }
+   },
+   {
+    "fade": "Back to camp, slowly."
+   },
+   {
+    "set": {
+     "light": "dusk"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-frostmoor",
+     "x": 9,
+     "y": 13,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g67"
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "Grandmother Oyun binds Kade's leg. Charlee lies by the fire, licking his back paw. When he gets up, he limps."
+   },
+   {
+    "if": {
+     "flag": "chair.panic"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Dr Tansy Panic arrives by sky-boat at sunset, calm as ever, and checks them both. A twisted knee for Kade. A badly bruised leg for Charlee. Rest, she says. No running for either of them."
+     }
+    ]
+   }
+  ],
+  "kadeHurt": [
+   {
+    "if": {
+     "stage": "g67",
+     "not": "glBox"
+    },
+    "then": [
+     {
+      "say": "kade",
+      "text": "\"It's fine. Honest. I've had worse falling out of sky-boats.\""
+     },
+     {
+      "say": "",
+      "text": "He won't look at Lee. He keeps turning his compass over and over in his hands."
+     },
+     {
+      "say": "kade",
+      "text": "\"You didn't mean it. Everybody knows you didn't mean it.\""
+     },
+     {
+      "say": "",
+      "text": "Lee sits by the fire with Charlee's head on his knee. In the firelight, he notices something he's never noticed before."
+     },
+     {
+      "say": "",
+      "text": "The gold on Charlee's muzzle has gone pale. Almost white. Like an old dog's."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Charlee? When did that happen?\""
+     },
+     {
+      "say": "",
+      "text": "Charlee thumps his tail, and yawns, and goes to sleep."
+     },
+     {
+      "say": "",
+      "text": "Lee is frightened. Not of the Armada. Of himself."
+     },
+     {
+      "say": "",
+      "text": "He remembers Nan's box. He unties the string."
+     },
+     {
+      "say": "",
+      "text": "Inside is a bracelet of smooth grey stone, and a note in Nan's handwriting: IT SEALS THE LIGHT AWAY. TAKE IT OFF WHENEVER YOU LIKE. NOBODY CAN TAKE IT OFF YOU BUT YOU."
+     },
+     {
+      "choose": "Does Lee put on Nan's bracelet?",
+      "options": [
+       {
+        "label": "Wear it, and seal the Light away",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"No more bursts. Not till I know I can control it. I'll fight with my gadgets.\""
+         },
+         {
+          "say": "",
+          "text": "The bracelet is cold, then warm. Inside him, the Light goes quiet, like a fire banked down for the night."
+         },
+         {
+          "set": {
+           "glSealed": true,
+           "glBracelet": true
+          }
+         },
+         {
+          "toast": "Light sealed: gadgets only."
+         }
+        ]
+       },
+       {
+        "label": "Keep training, and keep the Light",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"If I hide from it, I'll never learn to control it. I'll keep training. Harder.\""
+         },
+         {
+          "say": "",
+          "text": "He puts the bracelet back in its box, and the box in his bag. Just in case."
+         },
+         {
+          "set": {
+           "glKeepTraining": true
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "set": {
+       "glBox": true
+      }
+     },
+     {
+      "run": "frostEnd"
+     }
+    ]
+   }
+  ],
+  "frostEnd": [
+   {
+    "fade": "The next morning."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "say": "",
+    "text": "Every sled-hound is home. They pile on Charlee in a big furry heap, and he lets them, limp and all."
+   },
+   {
+    "say": "aslak",
+    "text": "\"You brought them home. Frostmoor owes you. Take this.\""
+   },
+   {
+    "say": "",
+    "text": "Aslak gives Lee a cap of thick yak wool, cream and brown, softer than anything."
+   },
+   {
+    "say": "oyun",
+    "text": "\"Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you.\""
+   },
+   {
+    "say": "",
+    "text": "The realms have joined together at last. Lee should feel like a hero. He doesn't. He looks at Charlee, limping, and at Kade, limping, and he doesn't feel like one at all."
+   },
+   {
+    "set": {
+     "glCapYak": true,
+     "glHounds": true
+    }
+   },
+   {
+    "fade": "The long way home to the lighthouse."
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 6,
+     "y": 8,
+     "facing": "down"
+    }
+   },
+   {
+    "stage": "g69"
+   },
+   {
+    "say": "nan",
+    "text": "\"You're home. Come here.\""
+   },
+   {
+    "say": "",
+    "text": "Nan hugs him, hard, and doesn't ask anything. She looks at his wrist, and then at his face, and pours the tea."
+   },
+   {
+    "end": "gl-part6"
+   }
+  ],
+  "wildDunes": [
+   {
+    "if": {
+     "flag": "glKind",
+     "not": "glWild6"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Beetles with bumpy backs are standing on their heads on the dunes' edge, very still. They don't like being stared at."
+     },
+     {
+      "battle": "gl-dunebeetles",
+      "win": [
+       {
+        "say": "",
+        "text": "Two scuttle off into the gravel. The third climbs onto Lee's boot and stands on its head again."
+       },
+       {
+        "say": "rhea",
+        "text": "\"It does that to catch fog! The drops gather on the bumps on its back and roll down into its mouth.\""
+       },
+       {
+        "kith": {
+         "species": "glass-delver",
+         "level": 8,
+         "id": "gl-fogbeetle",
+         "name": "Foggy",
+         "temperament": "steady"
+        }
+       },
+       {
+        "say": "",
+        "text": "Foggy joins Lee's team."
+       },
+       {
+        "set": {
+         "glWild6": true
         }
        }
       ]

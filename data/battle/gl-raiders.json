@@ -1,0 +1,121 @@
+{
+ "id": "gl-raiders",
+ "name": "Sand-sledge raiders",
+ "backdrop": "sand",
+ "intro": [
+  "Grey sand-sledges, sails up. Protect the water!"
+ ],
+ "won": "The raiders scatter",
+ "lost": "The caravan turns back",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "rd1",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    168,
+    100
+   ],
+   "cast": "warden",
+   "hp": 42,
+   "level": 9,
+   "shield": true
+  },
+  {
+   "id": "rd2",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    192,
+    122
+   ],
+   "cast": "warden",
+   "hp": 40,
+   "level": 9
+  },
+  {
+   "id": "rd3",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    100
+   ],
+   "cast": "warden",
+   "hp": 40,
+   "level": 9
+  },
+  {
+   "id": "rd4",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    214,
+    128
+   ],
+   "cast": "warden",
+   "hp": 38,
+   "level": 9,
+   "shield": true
+  }
+ ]
+}

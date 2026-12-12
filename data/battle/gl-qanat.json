@@ -1,0 +1,105 @@
+{
+ "id": "gl-qanat",
+ "name": "The qanat needle",
+ "backdrop": "cistern",
+ "intro": [
+  "Corporal Grit guards the needle in the dark."
+ ],
+ "won": "The water flows",
+ "lost": "Chased up the shaft",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "grit",
+   "name": "Corporal Grit",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton",
+    "gl.drain"
+   ],
+   "at": [
+    182,
+    104
+   ],
+   "cast": "warden",
+   "hp": 80,
+   "level": 9,
+   "shield": true
+  },
+  {
+   "id": "qt1",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    160,
+    124
+   ],
+   "cast": "warden",
+   "hp": 38,
+   "level": 8
+  },
+  {
+   "id": "qt2",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    100
+   ],
+   "cast": "warden",
+   "hp": 36,
+   "level": 8,
+   "shield": true
+  }
+ ]
+}

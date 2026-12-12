@@ -1,0 +1,37 @@
+{
+ "id": "gl-icegorge",
+ "name": "The ice gorge",
+ "music": "road",
+ "legend": {
+  "*": "snow",
+  "R": "rock",
+  "b": "bridge",
+  ".": "trail",
+  "e": "exit",
+  "T": "tree"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "************RRRR************",
+  "************RRRR******T*****",
+  "***T********RRRR************",
+  "************RRRR***T********",
+  "************RRRR************",
+  "e...........bbbb...........*",
+  "************bbbb************",
+  "************RRRR************",
+  "************RRRR************",
+  "******T*****RRRR********T***",
+  "************RRRR************",
+  "************RRRR************",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 6
+  }
+ ]
+}

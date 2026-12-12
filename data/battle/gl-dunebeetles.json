@@ -1,0 +1,103 @@
+{
+ "id": "gl-dunebeetles",
+ "name": "Fog beetles",
+ "backdrop": "sand",
+ "intro": [
+  "Head-standing beetles. Grumpy ones."
+ ],
+ "won": "The beetles settle",
+ "lost": "Nipped off the dunes",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "db1",
+   "name": "Fog beetle",
+   "look": "glass-delver:#3a2e26",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    168,
+    100
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 8
+  },
+  {
+   "id": "db2",
+   "name": "Fog beetle",
+   "look": "glass-delver:#3a2e26",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    192,
+    120
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 8
+  },
+  {
+   "id": "db3",
+   "name": "Big fog beetle",
+   "look": "glass-delver:#2a201a",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    222,
+    104
+   ],
+   "hp": 46,
+   "kith": true,
+   "level": 8,
+   "shield": true
+  }
+ ]
+}

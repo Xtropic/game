@@ -366,7 +366,7 @@ def add(G):
         ]),
         mood(""),
         stage("g59"),
-        {"end": "gl-part5"},
+        run("toSunmarch"),
     ]
 
     # ---------------- wild creatures over the hot pools ----------------

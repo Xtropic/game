@@ -103,7 +103,7 @@ await put(22, 7, "up"); await walk("ArrowUp", 300);
 await fightNow("vent"); await read(); await read();
 await expect("the feast", (s) => s.stage === "g55");
 await put(23, 5, "right"); await tap("Enter"); await choose(0); await read(); await read();
-await expect("end of Part 5", (s) => s.stage === "g59");
+await expect("end of Part 5, on to Sunmarch", (s) => s.stage === "g60");
 const f = await page.evaluate(() => window.__lull.game.flags);
 if (!f.glPageSon || !f.glToldNan || !f.glNanCourage || !f.glCapLava) fail("Part 5 flags missing: " + JSON.stringify({ son: f.glPageSon, told: f.glToldNan, courage: f.glNanCourage, cap: f.glCapLava }));
 await page.screenshot({ path: "test-results/godlee5-end.png" });

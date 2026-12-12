@@ -132,7 +132,7 @@ export interface BattleState {
  * stage 3 Blaze: 4 turns, no dizziness; clever play (smoke, gadgets, perfect timing) fills it faster.
  * stage 4 God Lee: always transformed. God strike is an everyday move; a full meter offers God wave.
  */
-export interface Spark { stage: number; meter: number; burst: number; dizzy: boolean; hero: string; }
+export interface Spark { stage: number; meter: number; burst: number; dizzy: boolean; hero: string; /** Nan's sealing bracelet: the Light can't build at all (gadgets only). */ sealed?: boolean; }
 export const SPARK_TURNS = [0, 2, 3, 4, 0];
 
 /** God Lee's difficulty: Story softens foes, Hard toughens them and shields every one that isn't a boss. */
@@ -163,7 +163,7 @@ export const FORMS = [
 /** The form the hero is in right now (0 = himself). */
 export const formOf = (s: BattleState, id: string): number => (s.spark && transformed(s, id) ? Math.min(4, s.spark.stage) : 0);
 function addSpark(s: BattleState, n: number, ev: BattleEvent[]): void {
-  const sp = s.spark; if (!sp || sp.stage < 1 || n <= 0 || sp.burst > 0) return;
+  const sp = s.spark; if (!sp || sp.sealed || sp.stage < 1 || n <= 0 || sp.burst > 0) return;
   const was = sp.meter; sp.meter = Math.min(100, sp.meter + n);
   if (was < 100 && sp.meter >= 100) { ev.push({ t: "sparkReady" }); s.log.push(sp.stage === 1 ? "Something is building inside Lee. His hands are shaking." : "The Light is ready."); }
 }
@@ -452,7 +452,7 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   if (sp) { const fb = formOf(s, by.id), ft = formOf(s, t.id); if (fb) amt = Math.round(amt * FORMS[fb].pow); if (ft) amt = Math.max(1, Math.round(amt * (1 - FORMS[ft].guard))); }
   if (sp && t.shield && by.side !== t.side) { amt = Math.max(1, Math.round(amt * SHIELD_SOAK)); tags = [...tags, "Shielded"]; }
   t.hp = Math.max(0, t.hp - amt);
-  if (sp && s.def.mustBurst && t.side === "foe" && sp.burst === 0 && sp.stage < 4 && t.hp < t.maxHp / 3) {
+  if (sp && !sp.sealed && s.def.mustBurst && t.side === "foe" && sp.burst === 0 && sp.stage < 4 && t.hp < t.maxHp / 3) {
     t.hp = Math.ceil(t.maxHp / 3);
     if (sp.meter < 100) { s.log.push(`${t.name} shrugs it off, and grabs for Charlee.`); addSpark(s, 100, ev); }
   }
@@ -462,7 +462,7 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   }
   deed(s, by.id, "strike"); deed(s, t.id, redirected === "cover" ? "cover" : "struck");
   ev.push({ t: "hit", by: by.id, target: t.id, amt, tags, redirected, was: redirected ? target.id : undefined });
-  if (t.side === "foe") s.resolve = Math.max(sp && s.def.mustBurst && sp.burst === 0 && sp.stage < 4 ? 30 : 0, s.resolve - (amt * 1.05 * party.shake(statsOf(by)) + (t.hp === 0 ? 15 : 0)) * (s.nerve ?? 1));
+  if (t.side === "foe") s.resolve = Math.max(sp && !sp.sealed && s.def.mustBurst && sp.burst === 0 && sp.stage < 4 ? 30 : 0, s.resolve - (amt * 1.05 * party.shake(statsOf(by)) + (t.hp === 0 ? 15 : 0)) * (s.nerve ?? 1));
   s.log.push(`${by.name} hits ${t.name} for ${amt}.${t.hp === 0 ? ` ${t.name} goes down.` : ""}`);
   if (t.hp === 0 && t.bonded) { t.gone = true; ev.push({ t: "bolt", id: t.id }); s.log.push(`${t.name} bolts back up the trail. He'll find you after.`); }
   else if (t.hp === 0) { t.intent = null; ev.push({ t: "down", id: t.id }); }
