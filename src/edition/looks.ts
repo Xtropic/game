@@ -37,6 +37,9 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   marisol: { hair: "#1a1a2a", hairLight: "#3a3a52", coat: "#1e3a6a", coatShade: "#142a4e", accent: "#f2d040", legs: "#2a2a34", style: "braid" },
   hetty: { hair: "#8a8a8a", hairLight: "#a8a8a8", coat: "#9a9a9a", coatShade: "#7a7a7a", accent: "#b0b0b0", legs: "#6a6a6a", style: "braid" },
   hettymum: { hair: "#b07a3a", hairLight: "#d09a5a", coat: "#5a8a6a", coatShade: "#3e6a4e", accent: "#f0e0a0", legs: "#3a3a3a", style: "bun" },
+  // Part 4, Tidewhistle
+  doldrum: { hair: "#3a2418", hairLight: "#5a3a26", coat: "#e88a6a", coatShade: "#c06a4e", accent: "#3ab0b0", legs: "#2a4a5a", style: "bun" },
+  clatter: { hair: "#e8e0d0", hairLight: "#ffffff", coat: "#3ab0b0", coatShade: "#2a8a8a", accent: "#e0e0e8", legs: "#e88a9a", style: "braid" },
   riveter: { hair: "#2a2420", hairLight: "#4a3e36", coat: "#6a5a4a", coatShade: "#4a3e32", accent: "#c86a1e", legs: "#2a2a2a", style: "cap", cap: "#3a3a3a" },
   kid: { hair: "#e8c060", hairLight: "#f8dc90", coat: "#e86aa0", coatShade: "#c04a80", accent: "#ffffff", legs: "#5a6aa0", style: "braid" },
 };
@@ -47,7 +50,7 @@ export function applyEditionLooks(): void {
   for (const [id, l] of Object.entries(TOWN)) LOOKS[id] = { ...LEE, ...SKIN, style: "short", ...l } as (typeof LOOKS)[string];
   Object.assign(BODIES, { jude: "small", loughlan: "small", mum: "slim", dad: "broad", mayor: "heavy", baker: "short", fisher: "average", mo: "small", kid: "small", pottle: "tall", bertram: "huge",
     nan: "short", kade: "average", pip: "small", brakk: "huge", wren: "tall", fen: "slim",
-    grandad: "average", granny: "short", snooze: "broad", marisol: "tall", hetty: "small", hettymum: "slim", riveter: "broad" });
+    grandad: "average", granny: "short", snooze: "broad", marisol: "tall", hetty: "small", hettymum: "slim", riveter: "broad", doldrum: "slim", clatter: "small" });
   Object.assign(LOOKS.rhea, LEE, { style: "cap" });
   Object.assign(CAST.rhea, { skin: LEE.skin, skinS: LEE.skinShade, hair: LEE.hair, hairL: LEE.hairLight, coat: LEE.coat, coatS: LEE.coatShade,
     pants: LEE.legs, boot: LEE.boots, eye: "#5a86b0", style: "cap", cap: LEE.cap, scarf: LEE.accent, weapon: "none", lash: false });

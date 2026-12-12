@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import skills from "../../data/battle/skills.json";
+import b0 from "../../data/battle/gl-clash1.json";
+import b1 from "../../data/battle/gl-brakk.json";
+import b2 from "../../data/battle/gl-armada.json";
+import b3 from "../../data/battle/gl-greyford.json";
+import b4 from "../../data/battle/gl-bell.json";
+import b5 from "../../data/battle/gl-flood.json";
+import b6 from "../../data/battle/gl-crabs.json";
+import { act, acting, autoChoice, createBattle, endRound, foeAct, foeQueue, seeded, setDifficulty, type BattleDef, type SkillBook } from "../../src/battle/rules";
+
+const book = skills as unknown as SkillBook;
+const DEFS: Record<string, unknown> = { "gl-clash1": b0, "gl-brakk": b1, "gl-armada": b2, "gl-greyford": b3, "gl-bell": b4, "gl-flood": b5, "gl-crabs": b6 };
+const def = (id: string) => DEFS[id] as BattleDef;
+function play(d: BattleDef, level: number, seed: number) {
+  const rng = seeded(seed), s = createBattle(d, book, rng, { rhea: level, ash: level });
+  s.spark = { stage: 2, meter: 0, burst: 0, dizzy: false, hero: "rhea" };
+  setDifficulty(s, 1);
+  for (let i = 0; i < 600 && s.phase !== "won" && s.phase !== "lost"; i++) {
+    if (s.phase === "ally") { const u = acting(s)!; const c = autoChoice(s, book, u)!; act(s, book, u.id, c.skill, c.target, ["good", "good", "good"], rng); }
+    else if (s.phase === "foe") { for (const f of foeQueue(s)) { if (s.phase !== "foe") break; foeAct(s, book, f.id, "good", rng); } endRound(s, book, rng); }
+  }
+  return s;
+}
+// the level Lee is likely to be at each fight, from the experience of the fights before it
+const AT: [string, number][] = [["gl-clash1", 3], ["gl-brakk", 4], ["gl-armada", 4], ["gl-greyford", 5], ["gl-bell", 6], ["gl-flood", 6], ["gl-crabs", 6]];
+describe("God Lee's later fights", () => {
+  for (const [id, lvl] of AT) it(`${id} can be won with good timing at about level ${lvl}`, () => {
+    const won = [1, 2, 3, 4, 5, 6].filter((seed) => play(def(id), lvl, seed).phase === "won").length;
+    console.log(id, "level", lvl, "won", won, "of 6");
+    expect(won).toBeGreaterThanOrEqual(5);
+  });
+});

@@ -1,0 +1,104 @@
+{
+ "id": "gl-flood",
+ "name": "The flooding ship",
+ "backdrop": "marsh",
+ "intro": [
+  "Panicking shell crabs block the hatch. Quick, the water's rising!"
+ ],
+ "won": "The crew is out",
+ "lost": "Swept back",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "fc1",
+   "name": "Panicking shell crab",
+   "look": "glass-delver:#c8583a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    168,
+    100
+   ],
+   "hp": 36,
+   "kith": true,
+   "level": 7,
+   "shield": true
+  },
+  {
+   "id": "fc2",
+   "name": "Panicking shell crab",
+   "look": "glass-delver:#c8583a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    192,
+    120
+   ],
+   "hp": 36,
+   "kith": true,
+   "level": 7
+  },
+  {
+   "id": "fc3",
+   "name": "Huge shell crab",
+   "look": "glass-delver:#a8482a",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    222,
+    104
+   ],
+   "hp": 52,
+   "kith": true,
+   "level": 7,
+   "shield": true
+  }
+ ]
+}

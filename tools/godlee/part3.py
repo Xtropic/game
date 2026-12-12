@@ -510,7 +510,7 @@ def add(G):
             n("Then he goes quiet again, and looks at the map, at the far south, for a long time. Charlee watches him."),
             say(LEE, "We sail in the morning."),
             stage("g39"),
-            {"end": "gl-part3"},
+            run("toTidewhistle"),
         ]),
     ]
 

@@ -80,7 +80,12 @@
   "hetty": "Hetty",
   "hettymum": "Hetty's mum",
   "riveter": "A riveter",
-  "greyfolk": "A villager"
+  "greyfolk": "A villager",
+  "doldrum": "Harbourmistress Doldrum",
+  "clatter": "Clatter",
+  "grisle": "Lieutenant Grisle",
+  "sailor": "A grey sailor",
+  "shellfolk": "A Tidewhistler"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -109,7 +114,11 @@
   "g33": "Look through the map room shelves, top of the tower.",
   "g34": "Fly to Clanghammer and get the great engine going.",
   "g35": "Fog on the harbour. Someone's ringing a ship's bell (the jetty).",
-  "g36": "The council is gathering at the round table, top of the tower."
+  "g36": "The council is gathering at the round table, top of the tower.",
+  "g40": "Talk to Captain Marisol on deck.",
+  "g41": "Tidewhistle is sinking. Lighten the shell (the float house, south), read the tide clock (the square) and find whoever knows the bell tower's secrets (the bell market).",
+  "g43": "Clatter's back way: into the bell tower (north).",
+  "g49": ""
  },
  "goals": {
   "g1": {
@@ -402,6 +411,28 @@
    "gl-lamproom": [
     6,
     6
+   ]
+  },
+  "g40": {
+   "gl-ship": [
+    9,
+    5
+   ]
+  },
+  "g41": {
+   "gl-tidewhistle": [
+    16,
+    11
+   ]
+  },
+  "g43": {
+   "gl-tidewhistle": [
+    16,
+    7
+   ],
+   "gl-bellhall": [
+    6,
+    5
    ]
   }
  },
@@ -1405,6 +1436,170 @@
      "g36"
     ]
    }
+  },
+  {
+   "id": "marisol-ship",
+   "map": "gl-ship",
+   "x": 9,
+   "y": 4,
+   "look": "marisol",
+   "talk": [
+    {
+     "run": "voyage"
+    }
+   ],
+   "when": {
+    "stage": "g40"
+   }
+  },
+  {
+   "id": "kade-ship",
+   "map": "gl-ship",
+   "x": 13,
+   "y": 5,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "kade",
+     "text": "\"I'm fine. I'm absolutely fine. Is it meant to go up AND down?\""
+    }
+   ],
+   "when": {
+    "stage": "g40"
+   }
+  },
+  {
+   "id": "doldrum",
+   "map": "gl-tidewhistle",
+   "x": 4,
+   "y": 11,
+   "look": "doldrum",
+   "talk": [
+    {
+     "say": "doldrum",
+     "text": "\"Float house south, tide clock in the square, bell market for the spy. Go, go, go!\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g41",
+     "g43"
+    ]
+   },
+   "name": "Harbourmistress Doldrum"
+  },
+  {
+   "id": "clatter-stall",
+   "map": "gl-tidewhistle",
+   "x": 12,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "clatterHunt"
+    }
+   ],
+   "when": {
+    "stage": "g41",
+    "not": "chair.clatter"
+   },
+   "name": "The bell market"
+  },
+  {
+   "id": "clatter",
+   "map": "gl-tidewhistle",
+   "x": 13,
+   "y": 12,
+   "look": "clatter",
+   "talk": [
+    {
+     "say": "clatter",
+     "text": "\"Jingle jingle. The back way's up the rope shaft. You never saw me.\""
+    }
+   ],
+   "when": {
+    "flag": "chair.clatter",
+    "stage": [
+     "g41",
+     "g43"
+    ]
+   }
+  },
+  {
+   "id": "kade-tw",
+   "map": "gl-tidewhistle",
+   "x": 3,
+   "y": 13,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "kade",
+     "text": "\"I'll keep the boat ready.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g41",
+     "g43"
+    ]
+   }
+  },
+  {
+   "id": "tw1",
+   "map": "gl-tidewhistle",
+   "x": 9,
+   "y": 7,
+   "look": "fisher",
+   "talk": [
+    {
+     "say": "shellfolk",
+     "text": "\"The bell used to ring every high tide. You could set your tea by it.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g41",
+     "g43"
+    ]
+   },
+   "name": "A Tidewhistler"
+  },
+  {
+   "id": "tw2",
+   "map": "gl-tidewhistle",
+   "x": 21,
+   "y": 13,
+   "look": "baker",
+   "talk": [
+    {
+     "say": "shellfolk",
+     "text": "\"My front step's underwater. My FRONT step.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g41",
+     "g43"
+    ]
+   },
+   "name": "A Tidewhistler"
+  },
+  {
+   "id": "clatter-lh",
+   "map": "gl-lighthouse",
+   "x": 12,
+   "y": 9,
+   "look": "clatter",
+   "talk": [
+    {
+     "say": "clatter",
+     "text": "\"Spymaster's report: Snooze sleeps standing up. Nobody believe her.\""
+    }
+   ],
+   "when": {
+    "flag": "chair.clatter",
+    "stage": "g49"
+   }
   }
  ],
  "steps": [
@@ -1837,6 +2032,152 @@
      "text": "Locked. A sign says: GONE TO FIX THINGS."
     }
    ]
+  },
+  {
+   "map": "gl-ship",
+   "at": [
+    17,
+    4
+   ],
+   "do": [
+    {
+     "run": "landTW"
+    }
+   ]
+  },
+  {
+   "map": "gl-ship",
+   "at": [
+    17,
+    5
+   ],
+   "do": [
+    {
+     "run": "landTW"
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    0,
+    12
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g41",
+       "g43"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Not yet. Tidewhistle needs you."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Marisol's ship rocks at the jetty."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    16,
+    6
+   ],
+   "do": [
+    {
+     "run": "towerDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-bellhall",
+   "at": [
+    6,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 16,
+      "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    12,
+    19
+   ],
+   "do": [
+    {
+     "run": "floatHouse"
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    6,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A stilt house. Wet socks are drying on every bell."
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    25,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A stilt house. Someone inside is bailing out water with a teapot."
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    7,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Locked. A sign says: GONE UP THE RIDGE. TAKE A BELL."
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    24,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A net-maker's house, nets hanging everywhere like cobwebs."
+    }
+   ]
   }
  ],
  "zones": [
@@ -2044,6 +2385,41 @@
      "run": "council"
     }
    ]
+  },
+  {
+   "map": "gl-bellhall",
+   "area": [
+    4,
+    5,
+    8,
+    6
+   ],
+   "when": {
+    "stage": "g43"
+   },
+   "do": [
+    {
+     "run": "bell"
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "area": [
+    24,
+    17,
+    27,
+    19
+   ],
+   "when": {
+    "flag": "glKind",
+    "not": "glWild4"
+   },
+   "do": [
+    {
+     "run": "wildShell"
+    }
+   ]
   }
  ],
  "looks": [
@@ -2157,6 +2533,58 @@
     {
      "say": "",
      "text": "Racks of bolts, nuts and springs, sorted by size. Somebody here really loves sorting."
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "tile": "flag",
+   "do": [
+    {
+     "run": "tideClock"
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "tile": "stall",
+   "do": [
+    {
+     "if": {
+      "stage": "g41",
+      "not": "chair.clatter"
+     },
+     "then": [
+      {
+       "run": "clatterHunt"
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Bells of every size, all tinkling in the breeze."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "tile": "crate",
+   "do": [
+    {
+     "say": "",
+     "text": "Ballast stones, heavy as anything."
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "tile": "stonewall",
+   "do": [
+    {
+     "say": "",
+     "text": "The grey ship's hull, cold and smooth, humming faintly."
     }
    ]
   }
@@ -7639,7 +8067,805 @@
       "stage": "g39"
      },
      {
-      "end": "gl-part3"
+      "run": "toTidewhistle"
+     }
+    ]
+   }
+  ],
+  "toTidewhistle": [
+   {
+    "fade": "Three days at sea, on the Wandering Gull."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-ship",
+     "x": 6,
+     "y": 5,
+     "facing": "right"
+    }
+   },
+   {
+    "stage": "g40"
+   },
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "",
+    "text": "The Wandering Gull rolls south over a bright green sea. Lee has been sick twice. Charlee has been sick once, on Kade."
+   }
+  ],
+  "voyage": [
+   {
+    "if": {
+     "stage": "g40",
+     "not": "glVoyage"
+    },
+    "then": [
+     {
+      "say": "marisol",
+      "text": "\"Tidewhistle! Somewhere over there. Or there. The stars say there, and I trust the stars. It's the land I can never find.\""
+     },
+     {
+      "say": "",
+      "text": "Marisol points at a rock sticking out of the sea. An hour later it's underwater. An hour after that, it's sticking out again."
+     },
+     {
+      "say": "kade",
+      "text": "\"That rock keeps sinking.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"It's not sinking. The sea's going up and down. That's the tide.\""
+     },
+     {
+      "choose": "What makes the tide go up and down?",
+      "options": [
+       {
+        "label": "The Moon's gravity pulling on the sea",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"The Moon's gravity tugs on the oceans and pulls them into a bulge. There's another bulge on the far side of the world, too. As the Earth turns through them, most coasts get two high tides a day, about twelve and a half hours apart.\""
+         }
+        ]
+       },
+       {
+        "label": "The wind pushing the water about",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Wind makes waves, but not tides. Tides are the Moon. Its gravity pulls the oceans into a bulge, and there's another on the far side of the world. Most coasts get two high tides a day, about twelve and a half hours apart.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "rhea",
+      "text": "\"And when the Sun and the Moon pull in a line, at full moon and new moon, the tides are biggest of all. Spring tides. Nothing to do with the season.\""
+     },
+     {
+      "say": "marisol",
+      "text": "\"You're wasted on land, boy. Tidewhistle's tide bell used to ring by itself at every high tide. They say you could hear it ten miles out.\""
+     },
+     {
+      "say": "",
+      "text": "Everyone listens. There's nothing. Just the wind, and gulls."
+     },
+     {
+      "say": "marisol",
+      "text": "\"...It used to.\""
+     },
+     {
+      "set": {
+       "glVoyage": true
+      }
+     },
+     {
+      "say": "",
+      "text": "Ahead, out of the haze, rises a town built on the back of an enormous seashell, as big as a hill. Marisol stares at it, amazed."
+     },
+     {
+      "say": "marisol",
+      "text": "\"Found it! First go! Nobody tell my mother.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "marisol",
+      "text": "\"Land ho. I think. Is that land? It's land.\""
+     }
+    ]
+   }
+  ],
+  "landTW": [
+   {
+    "if": {
+     "flag": "glVoyage"
+    },
+    "then": [
+     {
+      "run": "arriveTW"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Nothing out there but sea. Talk to Marisol first."
+     }
+    ]
+   }
+  ],
+  "arriveTW": [
+   {
+    "fade": "Tidewhistle."
+   },
+   {
+    "goto": {
+     "map": "gl-tidewhistle",
+     "x": 2,
+     "y": 12,
+     "facing": "right"
+    }
+   },
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "Tidewhistle is all stilts and rope bridges and coral-pink shutters, perched on the ridged back of a shell bigger than Puddlebrook. Bells hang from every porch: hundreds of them."
+   },
+   {
+    "say": "",
+    "text": "Not one is ringing. And the sea is lapping at doorsteps that are plainly meant to be high and dry."
+   },
+   {
+    "say": "",
+    "text": "A woman with a clipboard comes hurrying down the jetty. She does not stop moving the whole time she talks."
+   },
+   {
+    "say": "doldrum",
+    "text": "\"Harbourmistress Doldrum. Don't laugh, I've never sat still in my life. You're the lighthouse lot? Thank goodness. We're sinking.\""
+   },
+   {
+    "say": "doldrum",
+    "text": "\"A grey ship came. Its drill cracked the float chambers under the shell, and they're filling with water. Its troopers locked themselves in the bell tower, and the bell's gone silent. We go down a finger's width every day.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Then we lighten the shell, and we find a high tide big enough to float it off whatever it's sitting on. And we get that bell back.\""
+   },
+   {
+    "say": "doldrum",
+    "text": "\"The float house is south. The tide clock's in the square. And as for the bell tower... ask in the bell market. Somebody there knows everything. Nobody knows who.\""
+   },
+   {
+    "stage": "g41"
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "floatHouse": [
+   {
+    "if": {
+     "stage": "g41",
+     "not": "glBallast"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Inside the float house, steps lead down into the shell. Below, seawater slops round huge hollow chambers. A crack in the wall is trickling."
+     },
+     {
+      "say": "",
+      "text": "Lee and Kade stuff the crack with tarry rope, and it slows to a drip. But the shell still sits low in the water."
+     },
+     {
+      "choose": "How can they make the shell float higher?",
+      "options": [
+       {
+        "label": "Throw out the heavy ballast stones",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Archimedes worked it out. A floating thing pushes aside water that weighs exactly as much as it does. Make the shell lighter, and it needs to push aside less water, so it rides higher.\""
+         }
+        ]
+       },
+       {
+        "label": "Pump air into the chambers",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Air would help if we could pump the water out. But a lighter shell is quicker. Archimedes: a floating thing pushes aside water that weighs exactly as much as it does. Lighter shell, less water, rides higher.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "Everyone in Tidewhistle forms a chain, passing ballast stones hand to hand and over the side. Splash. Splash. Splash. Charlee barks at every one."
+     },
+     {
+      "say": "",
+      "text": "Slowly, the doorsteps come up out of the sea."
+     },
+     {
+      "set": {
+       "glBallast": true
+      }
+     },
+     {
+      "add": {
+       "glTide": 1
+      }
+     },
+     {
+      "run": "tideCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "The float chambers drip, but they're holding."
+     }
+    ]
+   }
+  ],
+  "tideClock": [
+   {
+    "if": {
+     "stage": "g41",
+     "not": "glTideClock"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The tide clock is a great brass dial on a post. One hand shows the hour; a second dial shows the Moon, from new to full and back."
+     },
+     {
+      "say": "rhea",
+      "text": "\"The Moon hand's on full. Full moon tonight. That means a spring tide, the biggest of the fortnight.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"And high water's marked at midnight. The shell's sitting on a reef. If it's light enough at midnight, the spring tide should lift it right off.\""
+     },
+     {
+      "say": "doldrum",
+      "text": "\"Midnight. Tonight. Oh good. Lovely. No pressure.\""
+     },
+     {
+      "set": {
+       "glTideClock": true
+      }
+     },
+     {
+      "add": {
+       "glTide": 1
+      }
+     },
+     {
+      "run": "tideCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "The tide clock: full moon, high water at midnight."
+     }
+    ]
+   }
+  ],
+  "clatterHunt": [
+   {
+    "if": {
+     "stage": "g41",
+     "not": "chair.clatter"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The bell market is crammed with stalls of bells, big ones and tiny ones, and a soft wind keeps them all tinkling at once."
+     },
+     {
+      "say": "",
+      "text": "Somewhere in all that tinkling is one jingle that's moving. Following them."
+     },
+     {
+      "choose": "How does Lee find one moving jingle in a market full of bells?",
+      "options": [
+       {
+        "label": "Close his eyes and turn his head",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"A sound reaches the nearer ear a tiny fraction of a second sooner, and a bit louder. Your brain uses the difference to work out where it is. So I turn my head until it's the same in both ears, and then it's straight in front of me.\""
+         }
+        ]
+       },
+       {
+        "label": "Look really, really hard",
+        "do": [
+         {
+          "say": "",
+          "text": "There's nothing to see. Lee shuts his eyes instead."
+         },
+         {
+          "say": "rhea",
+          "text": "\"Sound reaches the nearer ear a fraction sooner, and louder. Turn until it's the same in both ears, and it's straight ahead.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "He turns, slowly, and points. Under a stall, behind a curtain of seashell chimes, sits a girl covered from head to toe in tiny silver bells."
+     },
+     {
+      "say": "clatter",
+      "text": "\"Nobody's EVER done that. I'm Clatter. Best spy in Tidewhistle. In a town full of bells, who notices one more jingle?\""
+     },
+     {
+      "say": "clatter",
+      "text": "\"I know everything that happens here. For instance: the bell tower has a back way. Up the old rope shaft, from the cellar. The troopers don't know about it.\""
+     },
+     {
+      "say": "clatter",
+      "text": "\"And I read the grey ship's papers last night. I read everything I'm not supposed to.\""
+     },
+     {
+      "say": "",
+      "text": "She pulls out a crumpled sheet. Most of it is lists of barrels. But one line says: ONE PASSENGER, SMALL, YELLOW COAT. TO THE GLOAM."
+     },
+     {
+      "say": "",
+      "text": "Kade has gone completely still."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Kade. Yellow coat. Pip's got a yellow coat.\""
+     },
+     {
+      "say": "kade",
+      "text": "\"Lots of kids have yellow coats. Pip's at our aunt's. I told you.\""
+     },
+     {
+      "say": "",
+      "text": "He walks off down the jetty. Charlee goes after him."
+     },
+     {
+      "say": "clatter",
+      "text": "\"Your lighthouse. It has a council, I hear. With a chair for a spymaster.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"How do you know that?\""
+     },
+     {
+      "say": "clatter",
+      "text": "\"I'm a spy. Keep up.\""
+     },
+     {
+      "set": {
+       "chair.clatter": true
+      }
+     },
+     {
+      "toast": "Clatter takes the spymaster's chair."
+     },
+     {
+      "add": {
+       "glTide": 1
+      }
+     },
+     {
+      "run": "tideCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "clatter",
+      "text": "\"Jingle jingle. You never saw me.\""
+     }
+    ]
+   }
+  ],
+  "tideCheck": [
+   {
+    "if": {
+     "atLeast": {
+      "glTide": 3
+     }
+    },
+    "then": [
+     {
+      "say": "doldrum",
+      "text": "\"Shell's lighter, tide's tonight, and you've found our spy? Then it's the bell. Before midnight.\""
+     },
+     {
+      "stage": "g43"
+     }
+    ]
+   }
+  ],
+  "towerDoor": [
+   {
+    "if": {
+     "stage": "g43"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Clatter leads them down into a cellar, behind a barrel, and up an old rope shaft worn smooth by a hundred years of bell ropes."
+     },
+     {
+      "goto": {
+       "map": "gl-bellhall",
+       "x": 6,
+       "y": 8,
+       "facing": "up"
+      }
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": [
+        "g44",
+        "g45",
+        "g49"
+       ]
+      },
+      "then": [
+       {
+        "goto": {
+         "map": "gl-bellhall",
+         "x": 6,
+         "y": 8,
+         "facing": "up"
+        }
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "Two grey troopers guard the bell tower door, very still. They don't look like they're going anywhere."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "bell": [
+   {
+    "if": {
+     "stage": "g43"
+    },
+    "then": [
+     {
+      "mood": "tension"
+     },
+     {
+      "say": "",
+      "text": "The great tide bell hangs in the tower, green with age and as big as a garden shed. A grey needle has been driven into its side, humming, and the bell has gone the colour of ash."
+     },
+     {
+      "say": "grisle",
+      "text": "\"The lighthouse brat. Skarra said you'd come. She said you'd fight like a lightbulb. I said, a lightbulb? How hard can that be?\""
+     },
+     {
+      "battle": "gl-bell",
+      "win": [
+       {
+        "run": "bellFreed"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "bellFreed": [
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "Lee grips the needle with both hands, points a steady Spark down into it, and pulls."
+   },
+   {
+    "say": "",
+    "text": "It comes out with a shriek. Light floods back into the bronze, green and gold, and the great bell swings, all by itself, and rings."
+   },
+   {
+    "say": "",
+    "text": "BONNNNG. The sound rolls out over the town, the sea, the islands. Every little bell in Tidewhistle answers it at once."
+   },
+   {
+    "say": "",
+    "text": "Down in the town, people come out of their houses with their hands over their mouths."
+   },
+   {
+    "set": {
+     "glBellRung": true
+    }
+   },
+   {
+    "stage": "g44"
+   },
+   {
+    "run": "springTide"
+   }
+  ],
+  "springTide": [
+   {
+    "fade": "Midnight. The spring tide."
+   },
+   {
+    "set": {
+     "light": "night"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-tidewhistle",
+     "x": 16,
+     "y": 8,
+     "facing": "down"
+    }
+   },
+   {
+    "mood": "tension"
+   },
+   {
+    "say": "",
+    "text": "The full moon is huge over the sea. The water climbs the stilts, and climbs, and climbs."
+   },
+   {
+    "say": "",
+    "text": "Then, with a groan like a whale waking up, the whole shell shifts. It lifts off the reef. Tidewhistle is floating."
+   },
+   {
+    "say": "",
+    "text": "But the grey ship is still tied to the shell's east side, and as the shell tilts and rolls, it drags the ship over. Water pours in through its hatches."
+   },
+   {
+    "say": "",
+    "text": "From inside comes banging. Fists on a hatch. Voices. Skarra's own sailors, trapped below deck."
+   },
+   {
+    "say": "kade",
+    "text": "\"Lee, leave them! They drained the bell! The shell's rolling, we have to get everyone to the high side, NOW!\""
+   },
+   {
+    "choose": "Skarra's crew are trapped in the flooding ship. What does Lee do?",
+    "options": [
+     {
+      "label": "Go back for them",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"They're still people. Charlee, with me!\""
+       },
+       {
+        "set": {
+         "glSavedCrew": true
+        }
+       },
+       {
+        "battle": "gl-flood",
+        "win": [
+         {
+          "run": "crewSaved"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Get the town to safety",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Everyone up the ridge! Hold on to something!\""
+       },
+       {
+        "say": "",
+        "text": "Lee and Kade and Marisol herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under. The banging stops."
+       },
+       {
+        "say": "",
+        "text": "Lee tells himself that they had boats. That they got out. He hopes so. He doesn't know."
+       },
+       {
+        "set": {
+         "glLeftCrew": true
+        }
+       },
+       {
+        "run": "tideAfter"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "crewSaved": [
+   {
+    "say": "",
+    "text": "Lee wrenches the hatch open. Water and grey sailors spill out together, coughing, gasping. Charlee drags the last one out by his collar."
+   },
+   {
+    "say": "",
+    "text": "Behind them, the grey ship rolls and slides under, and takes half of Tidewhistle's market stalls with it, and the old treasure chest from the harbour office."
+   },
+   {
+    "set": {
+     "glTreasureLost": true
+    }
+   },
+   {
+    "say": "sailor",
+    "text": "\"You came back. Why did you come back? We're the enemy.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"You were drowning.\""
+   },
+   {
+    "say": "",
+    "text": "The sailor looks at him for a long time."
+   },
+   {
+    "say": "sailor",
+    "text": "\"There's a little girl on the flagship. Yellow coat. She sings to the troopers at night, so she doesn't get scared. Some of them have started humming along.\""
+   },
+   {
+    "say": "sailor",
+    "text": "\"I thought you should know. Seeing as you came back.\""
+   },
+   {
+    "say": "",
+    "text": "Kade turns away and stares at the sea."
+   },
+   {
+    "run": "tideAfter"
+   }
+  ],
+  "tideAfter": [
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "On the cliff of a nearby island, a tall figure in grey stands alone against the moon, holding a telescope."
+   },
+   {
+    "say": "",
+    "text": "Skarra. Watching. She has seen everything."
+   },
+   {
+    "if": {
+     "flag": "glSavedCrew"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Very slowly, she lowers the telescope. One of the rescued sailors waves to her. She doesn't wave back. But she doesn't turn away, either, for a long time."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "She lowers the telescope, turns on her heel, and is gone."
+     }
+    ]
+   },
+   {
+    "fade": "Dawn."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "say": "",
+    "text": "Tidewhistle floats free on a calm sea, ringing with bells. Harbourmistress Doldrum sits down for the first time in living memory, and falls asleep."
+   },
+   {
+    "say": "",
+    "text": "A page comes tumbling along the wind and flattens itself against Lee's chest. Nan's handwriting again, from her stolen journal."
+   },
+   {
+    "say": "rhea",
+    "text": "\"\"He has my eyes. He has his father's laugh.\"\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Who has? Whose eyes?\""
+   },
+   {
+    "say": "",
+    "text": "Nobody answers. The bells ring on."
+   },
+   {
+    "set": {
+     "glPageEyes": true
+    }
+   },
+   {
+    "say": "marisol",
+    "text": "\"Home, then? I'll find the lighthouse. Probably. It's got a big light on it. That helps.\""
+   },
+   {
+    "fade": "Home to the lighthouse."
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 16,
+     "y": 15,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g49"
+   },
+   {
+    "say": "nan",
+    "text": "\"You're back! Tea. Sit. Tell me everything.\""
+   },
+   {
+    "end": "gl-part4"
+   }
+  ],
+  "wildShell": [
+   {
+    "if": {
+     "flag": "glKind",
+     "not": "glWild4"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Something clicks among the rocks: shell crabs, as big as dinner plates, very cross about the ballast stones."
+     },
+     {
+      "battle": "gl-crabs",
+      "win": [
+       {
+        "say": "",
+        "text": "Two scuttle off sideways. The third stays, waving one big claw at Lee in what might be a greeting."
+       },
+       {
+        "kith": {
+         "species": "glass-delver",
+         "level": 5,
+         "id": "gl-crab",
+         "name": "Pinch",
+         "temperament": "bold"
+        }
+       },
+       {
+        "say": "",
+        "text": "Pinch joins Lee's team."
+       },
+       {
+        "set": {
+         "glWild4": true
+        }
+       }
+      ]
      }
     ]
    }

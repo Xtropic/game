@@ -1,0 +1,103 @@
+{
+ "id": "gl-crabs",
+ "name": "Shell crabs",
+ "backdrop": "marsh",
+ "intro": [
+  "Shell crabs! Cross about the ballast stones."
+ ],
+ "won": "The crabs back off",
+ "lost": "Pinched off the rocks",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "cr1",
+   "name": "Shell crab",
+   "look": "glass-delver:#c8583a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    168,
+    100
+   ],
+   "hp": 26,
+   "kith": true,
+   "level": 5
+  },
+  {
+   "id": "cr2",
+   "name": "Shell crab",
+   "look": "glass-delver:#c8583a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    192,
+    120
+   ],
+   "hp": 26,
+   "kith": true,
+   "level": 5
+  },
+  {
+   "id": "cr3",
+   "name": "Big shell crab",
+   "look": "glass-delver:#a8482a",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    222,
+    104
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "shield": true
+  }
+ ]
+}

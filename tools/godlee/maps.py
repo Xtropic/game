@@ -243,4 +243,39 @@ ch.put(12, 12, "L"); ch.put(19, 12, "L"); ch.rect(13, 14, 18, 14, "x")
 ch.rect(14, 8, 17, 20, "."); ch.rect(1, 11, 30, 11, "."); ch.rect(26, 18, 29, 19, "~")
 ch.put(0, 11, "e"); ch.put(31, 11, "e")
 save("gl-clanghammer", "Clanghammer", "caves", LEGEND_CH, ch, (1, 11))
+# ---------------- Part 4: Marisol's ship, Tidewhistle on its shell, the bell hall ----------------
+LEGEND_SEA = {"~": "water", "_": "plank", "x": "crate", "p": "flag", "e": "exit", "S": "stonewall", "b": "bed"}
+sh = G(20, 10, "~")
+for y in range(2, 8):
+    for x in range(2, 18):
+        if ((x - 9.5) / 8.2) ** 2 + ((y - 4.5) / 3.2) ** 2 < 1: sh.put(x, y, "_")
+sh.put(9, 3, "p"); sh.put(9, 6, "p"); sh.put(5, 4, "x"); sh.put(14, 6, "x"); sh.put(15, 4, "b")
+sh.put(17, 4, "e"); sh.put(17, 5, "e")
+save("gl-ship", "The Wandering Gull", "road", LEGEND_SEA, sh, (6, 5))
+
+LEGEND_TW = {"~": "water", ":": "cobble", ",": "grass", ".": "path", "_": "plank", "H": "roof", "h": "wall", "d": "door",
+             "S": "stonewall", "L": "stall", "x": "crate", "p": "flag", "T": "tree", "R": "rock", "e": "exit", "w": "well"}
+tw = G(34, 24, "~")
+for y in range(1, 23):
+    for x in range(2, 32):
+        if ((x - 16.5) / 14) ** 2 + ((y - 12) / 10) ** 2 < 1: tw.put(x, y, ":")       # the shell's back
+for (x, y) in [(5, 6), (27, 6), (4, 18), (28, 18), (16, 21)]: tw.put(x, y, "R")    # its ridges
+house(tw, 5, 8, 4, 3, 6); house(tw, 24, 8, 4, 3, 25); house(tw, 6, 14, 4, 3, 7); house(tw, 23, 14, 4, 3, 24)
+tw.rect(15, 2, 18, 6, "S"); tw.put(16, 6, "d")                                       # the bell tower
+for x in (11, 13, 20, 22): tw.put(x, 11, "L")                                        # the bell market
+tw.put(16, 10, "p")                                                                  # the tide clock
+house(tw, 10, 17, 4, 3, 12)                                                          # the float house
+tw.rect(13, 20, 15, 20, "x")                                                         # ballast stones
+tw.rect(0, 12, 3, 12, "_"); tw.put(0, 12, "e")                                       # Marisol's jetty, west
+tw.rect(30, 12, 33, 12, "_"); tw.rect(31, 13, 33, 16, "S")                           # the grey ship, moored east
+for (x, y) in [(9, 4), (24, 4), (3, 11), (30, 9)]: tw.put(x, y, "T")
+tw.rect(4, 12, 29, 12, "."); tw.rect(16, 7, 16, 21, ".")
+tw.put(16, 10, "p"); tw.put(16, 21, "R")
+save("gl-tidewhistle", "Tidewhistle", "town", LEGEND_TW, tw, (1, 12))
+
+LEGEND_BELL = {"#": "iwall", "_": "plank", "o": "boiler", "k": "shelf", "e": "exit", "x": "crate"}
+bh = G(13, 10, "_")
+bh.rect(0, 0, 12, 0, "#"); bh.rect(0, 0, 0, 9, "#"); bh.rect(12, 0, 12, 9, "#"); bh.rect(0, 9, 12, 9, "#")
+bh.rect(5, 2, 7, 4, "o"); bh.rect(1, 1, 3, 1, "k"); bh.put(10, 7, "x"); bh.put(2, 7, "x"); bh.put(6, 9, "e")
+save("gl-bellhall", "The Bell Tower", "home", LEGEND_BELL, bh, (6, 8))
 print("God Lee maps written")
