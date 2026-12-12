@@ -14,7 +14,7 @@ def add(G):
     chair = lambda who: sett(**{"chair." + who: True})
 
     cast.update({"doldrum": "Harbourmistress Doldrum", "clatter": "Clatter", "grisle": "Lieutenant Grisle", "sailor": "A grey sailor",
-                 "shellfolk": "A Tidewhistler"})
+                 "shellfolk": "A Tidewhistler", "shellfolk2": "A Tidewhistler"})
 
     objectives.update({
         "g40": "Talk to Captain Marisol on deck.",
@@ -250,7 +250,7 @@ def add(G):
         actor("clatter", TW, 13, 12, "clatter", [say("clatter", "Jingle jingle. The back way's up the rope shaft. You never saw me.")], {"flag": "chair.clatter", "stage": ["g41", "g43"]}),
         actor("kade-tw", TW, 3, 13, "kade", [say("kade", "I'll keep the boat ready.")], {"stage": ["g41", "g43"]}),
         actor("tw1", TW, 9, 7, "tidewhistler1", [say("shellfolk", "The bell used to ring every high tide. You could set your tea by it.")], {"stage": ["g41", "g43"]}, "A Tidewhistler"),
-        actor("tw2", TW, 21, 13, "tidewhistler2", [say("shellfolk", "My front step's underwater. My FRONT step.")], {"stage": ["g41", "g43"]}, "A Tidewhistler"),
+        actor("tw2", TW, 21, 13, "tidewhistler2", [say("shellfolk2", "My front step's underwater. My FRONT step.")], {"stage": ["g41", "g43"]}, "A Tidewhistler"),
         actor("grisle", BH, 8, 4, "grisle", [run("bell")], {"stage": "g43"}, "Lieutenant Grisle"),
         actor("clatter-lh", LH, 12, 9, "clatter", [say("clatter", "Spymaster's report: Snooze sleeps standing up. Nobody believe her.")], {"flag": "chair.clatter", "stage": "g49"}),
     ])

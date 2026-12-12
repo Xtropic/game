@@ -86,6 +86,7 @@
   "grisle": "Lieutenant Grisle",
   "sailor": "A grey sailor",
   "shellfolk": "A Tidewhistler",
+  "shellfolk2": "A Tidewhistler",
   "tansy": "Dr Tansy Panic",
   "grimma": "Chief Grimma of Ashfell",
   "bolli": "Chief Bolli of Steamrift",
@@ -1787,7 +1788,7 @@
    "look": "tidewhistler2",
    "talk": [
     {
-     "say": "shellfolk",
+     "say": "shellfolk2",
      "text": "\"My front step's underwater. My FRONT step.\""
     }
    ],
