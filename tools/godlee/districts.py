@@ -11,7 +11,9 @@ def add(G):
     LEE, HAT = G["LEE"], G["HAT"]
     PB, HB, BS = "gl-puddlebrook", "gl-harbour", "gl-brookside"
 
-    cast.update({"grandad": "Grandad", "granny": "Granny", "miller": "Miller Dunn"})
+    cast.update({"grandad": "Grandad", "granny": "Granny", "miller": "Miller Dunn", "monk": "Brother Lungten", "picker": "Sonam, a tea picker",
+                 "herder": "Dorji the yak herder", "archer": "Champion Tashi", "kiteboy": "Pema"})
+    CS, TE, KM = "gl-cloudspire", "gl-terraces", "gl-kitemeadow"
 
     # ---------------- ways in and out ----------------
     steps.extend([
@@ -21,6 +23,11 @@ def add(G):
         {"map": HB, "at": [17, 0], "do": [goto(PB, 15, 17, "up")]},
         {"map": PB, "at": [0, 8], "do": [goto(BS, 32, 8, "left")]},
         {"map": BS, "at": [33, 8], "do": [goto(PB, 1, 8, "right")]},
+        {"map": CS, "at": [30, 6], "do": [goto(TE, 1, 11, "right")]},
+        {"map": TE, "at": [0, 11], "do": [goto(CS, 29, 6, "left")]},
+        {"map": CS, "at": [6, 2], "do": [goto(KM, 15, 17, "up")]},
+        {"map": KM, "at": [15, 19], "do": [goto(CS, 6, 3, "down")]},
+        {"map": KM, "at": [16, 19], "do": [goto(CS, 6, 3, "down")]},
     ])
 
     # ---------------- the Harbour ----------------
@@ -141,7 +148,99 @@ def add(G):
         sett(**{"hat.golf": True}), toast("Hat for Loughlan: Grandad's golf hat!"),
     ]
 
+    # ---------------- Cloudspire: the Terraces ----------------
+    S["teMonk"] = [
+        iff({"flag": "glMonk"}, [say("monk", "Walk round the wheel as often as you like. It turns on its own. That's rather the point.")], [
+            say("monk", "Welcome, little lightkeeper's helper. You've come a long way up."),
+            say(LEE, "Is that wheel turning by itself?"),
+            say("monk", "The stream turns it. Water flows down the mountain, the paddles catch it, the wheel goes round, day and night, and the bell on top rings every turn."),
+            say(LEE, "A water wheel. Like the mill at home, but instead of grinding flour it just... turns."),
+            say("monk", "Some things are worth doing for their own sake. Walk round it with your right hand to the wheel, that's the custom: clockwise, with the Sun."),
+            n("Lee walks round the wheel. Charlee walks round it the other way. The monk decides not to mention it."),
+            sett(glMonk=True),
+        ]),
+    ]
+    S["tePicker"] = [
+        iff({"flag": "glTea"}, [say("picker", "Two leaves and a bud. Always two leaves and a bud.")], [
+            say("picker", "Two leaves and a bud, that's what we pick. The youngest, softest tips."),
+            say(LEE, "And all tea comes from this one plant? Green tea, black tea, all of it?"),
+            say("picker", "All of it. Leave the leaves to wither and darken in the air and you get black tea. Heat them quickly to stop that, and you get green."),
+            say(LEE, "And the terraces stop the soil washing down the mountain when it rains. Each step catches it."),
+            say("picker", "My great-great-grandmother built that wall. It's still holding. Take some leaves to Nan Tilly, she'll know what to do with them."),
+            sett(glTea=True), toast("Fresh tea leaves for Nan"),
+        ]),
+    ]
+    S["teYak"] = [
+        iff({"flag": "glYak"}, [say("herder", "The big one likes you. Don't let it know I said so.")], [
+            say("herder", "Mind Norbu, he sits on people he likes."),
+            n("An enormous shaggy yak looks at Charlee. Charlee looks at the yak. Neither blinks."),
+            say(LEE, "Yaks have bigger lungs and hearts than cattle, for the thin air. And their fur's so thick they're happier in snow than in summer."),
+            say("herder", "That's why we live up here. Him, not me. I'd move to the beach tomorrow."),
+            n("Norbu sits down next to Charlee. Charlee is now technically being sat near by a yak. He handles it with great dignity."),
+            sett(glYak=True),
+        ]),
+    ]
+    S["teWindow"] = [
+        n("At the Cloud Window, the mountain drops away. The Sun is behind Lee, and a sea of white cloud stretches out below him."),
+        n("On the cloud, far below, there's a shadow: Lee's own, huge, with a perfect ring of rainbow round its head."),
+        say(LEE, "A glory! The sunlight bounces back off the tiny water drops in the cloud, and they split it into colours, all round your shadow's head."),
+        say(LEE, "Everyone sees the ring round their OWN head. If Charlee looks, he'll see it round his."),
+        n("Charlee looks. Charlee sees a giant dog in the clouds with a rainbow on its head. Charlee barks at it for some time."),
+    ]
+    S["findYakHat"] = [
+        n("Hung on the pasture fence: a thick knitted hat of yak wool, soft as anything, with ear flaps."),
+        say("herder", "Oh, take it. Yak wool's warmer than sheep's. My wife knits one a week, I've got forty."), n(HAT),
+        sett(**{"hat.yak": True}), toast("Hat for Loughlan: a yak-wool hat!"),
+    ]
+    S["teBoil"] = [
+        n("A monk is boiling water in a big copper kettle on a fire. It's bubbling hard, but when Lee holds his hand near, the steam isn't as scalding as he expected."),
+        say(LEE, "Up here the air's thinner, so it presses down on the water less. Water boils at a lower temperature on a mountain. Not quite as hot."),
+        say("monk", "Which is why Nan Tilly lets her tea brew longer up here than she did down below. She's very particular."),
+    ]
+
+    # ---------------- Cloudspire: the Kite Meadow ----------------
+    S["kmArcher"] = [
+        iff({"flag": "glArchery"}, [say("archer", "Still standing! You've a steady eye, Lee. Come back when the wind's down.")], [
+            say("archer", "One hundred and forty-five metres, target to target. Think you can hit it?"),
+            say(LEE, "That's further than a football pitch is long."),
+            n("Lee draws the bow. His arms shake. He aims high, because the arrow will fall as it flies, and lets go."),
+            n("The arrow sails, curves down, and thunks into the very edge of the target. The archers on the far end dance and sing, as they do for any hit."),
+            say("archer", "A hit! On your first try! They're singing for you."),
+            say(LEE, "Gravity pulls it down the whole way, so you aim above. And the wind pushes it sideways."),
+            sett(glArchery=True), toast("A hit at 145 metres!"),
+        ]),
+    ]
+    S["kmKite"] = [
+        say("kiteboy", "My kite's the highest! Look! It's a speck!"),
+        say(LEE, "The wind's stronger higher up. Down here the ground and the grass slow the air down. Up there nothing's in the way."),
+        say("kiteboy", "So if I had a longer string..."),
+        say(LEE, "You'd need a lot of string."),
+        say("kiteboy", "I'll ask my nan for all of hers."),
+    ]
+    S["kmChorten"] = [
+        n("A small white shrine stands on the hillside, with strings of coloured prayer flags snapping in the wind."),
+        n("Each flag is printed with words. The wind takes them, the old belief goes, and carries the good wishes out across the world."),
+        n("Charlee sits in front of the shrine for a quiet moment, then sneezes."),
+    ]
+    S["kmHerder"] = [
+        say("herder", "Thin air up here. Walk up from the town too fast and your head spins. Your body makes more red blood cells if you stay a few weeks, to carry more oxygen."),
+        say(LEE, "So people who live high up can run further than us up here."),
+        say("herder", "And we're terrible at swimming. Everybody's good at something."),
+    ]
+
     actors.extend([
+        # the Terraces
+        actor("te-monk", TE, 22, 13, "fisher", [run("teMonk")], None, "Brother Lungten"),
+        actor("te-picker", TE, 10, 16, "baker", [run("tePicker")], None, "Sonam, a tea picker"),
+        actor("te-yak", TE, 26, 6, "fisher", [run("teYak")], None, "Dorji the yak herder"),
+        actor("te-window", TE, 31, 16, "glint", [run("teWindow")], None, "The Cloud Window"),
+        actor("te-hat", TE, 28, 9, "glint", [run("findYakHat")], {"not": "hat.yak"}, "Something on the fence"),
+        actor("te-boil", TE, 15, 10, "fisher", [run("teBoil")], None, "A monk with a kettle"),
+        # the Kite Meadow
+        actor("km-archer", KM, 8, 6, "fisher", [run("kmArcher")], None, "Champion Tashi"),
+        actor("km-kite", KM, 9, 8, "kid", [run("kmKite")], None, "Pema"),
+        actor("km-chorten", KM, 22, 7, "glint", [run("kmChorten")], None, "The little white shrine"),
+        actor("km-herder", KM, 26, 15, "baker", [run("kmHerder")], None, "A herder"),
         # the Harbour
         actor("hb-salt", HB, 4, 6, "fisher", [run("hbSalt")], None, "Old Salt"),
         actor("hb-pools", HB, 28, 10, "glint", [run("hbPools")], None, "A rock pool"),

@@ -105,7 +105,12 @@
   "skye": "Skye",
   "greyone": "A grey person",
   "crumb": "Mrs Crumb",
-  "miller": "Miller Dunn"
+  "miller": "Miller Dunn",
+  "monk": "Brother Lungten",
+  "picker": "Sonam, a tea picker",
+  "herder": "Dorji the yak herder",
+  "archer": "Champion Tashi",
+  "kiteboy": "Pema"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -2499,6 +2504,139 @@
    }
   },
   {
+   "id": "te-monk",
+   "map": "gl-terraces",
+   "x": 22,
+   "y": 13,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "teMonk"
+    }
+   ],
+   "name": "Brother Lungten"
+  },
+  {
+   "id": "te-picker",
+   "map": "gl-terraces",
+   "x": 10,
+   "y": 16,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "tePicker"
+    }
+   ],
+   "name": "Sonam, a tea picker"
+  },
+  {
+   "id": "te-yak",
+   "map": "gl-terraces",
+   "x": 26,
+   "y": 6,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "teYak"
+    }
+   ],
+   "name": "Dorji the yak herder"
+  },
+  {
+   "id": "te-window",
+   "map": "gl-terraces",
+   "x": 31,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "teWindow"
+    }
+   ],
+   "name": "The Cloud Window"
+  },
+  {
+   "id": "te-hat",
+   "map": "gl-terraces",
+   "x": 28,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findYakHat"
+    }
+   ],
+   "when": {
+    "not": "hat.yak"
+   },
+   "name": "Something on the fence"
+  },
+  {
+   "id": "te-boil",
+   "map": "gl-terraces",
+   "x": 15,
+   "y": 10,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "teBoil"
+    }
+   ],
+   "name": "A monk with a kettle"
+  },
+  {
+   "id": "km-archer",
+   "map": "gl-kitemeadow",
+   "x": 8,
+   "y": 6,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "kmArcher"
+    }
+   ],
+   "name": "Champion Tashi"
+  },
+  {
+   "id": "km-kite",
+   "map": "gl-kitemeadow",
+   "x": 9,
+   "y": 8,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "kmKite"
+    }
+   ],
+   "name": "Pema"
+  },
+  {
+   "id": "km-chorten",
+   "map": "gl-kitemeadow",
+   "x": 22,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "kmChorten"
+    }
+   ],
+   "name": "The little white shrine"
+  },
+  {
+   "id": "km-herder",
+   "map": "gl-kitemeadow",
+   "x": 26,
+   "y": 15,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "kmHerder"
+    }
+   ],
+   "name": "A herder"
+  },
+  {
    "id": "hb-salt",
    "map": "gl-harbour",
    "x": 4,
@@ -4116,6 +4254,91 @@
       "x": 1,
       "y": 8,
       "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-cloudspire",
+   "at": [
+    30,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-terraces",
+      "x": 1,
+      "y": 11,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-terraces",
+   "at": [
+    0,
+    11
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-cloudspire",
+      "x": 29,
+      "y": 6,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-cloudspire",
+   "at": [
+    6,
+    2
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-kitemeadow",
+      "x": 15,
+      "y": 17,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-kitemeadow",
+   "at": [
+    15,
+    19
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-cloudspire",
+      "x": 6,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-kitemeadow",
+   "at": [
+    16,
+    19
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-cloudspire",
+      "x": 6,
+      "y": 3,
+      "facing": "down"
      }
     }
    ]
@@ -16744,6 +16967,288 @@
    },
    {
     "toast": "Hat for Loughlan: Grandad's golf hat!"
+   }
+  ],
+  "teMonk": [
+   {
+    "if": {
+     "flag": "glMonk"
+    },
+    "then": [
+     {
+      "say": "monk",
+      "text": "\"Walk round the wheel as often as you like. It turns on its own. That's rather the point.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "monk",
+      "text": "\"Welcome, little lightkeeper's helper. You've come a long way up.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Is that wheel turning by itself?\""
+     },
+     {
+      "say": "monk",
+      "text": "\"The stream turns it. Water flows down the mountain, the paddles catch it, the wheel goes round, day and night, and the bell on top rings every turn.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"A water wheel. Like the mill at home, but instead of grinding flour it just... turns.\""
+     },
+     {
+      "say": "monk",
+      "text": "\"Some things are worth doing for their own sake. Walk round it with your right hand to the wheel, that's the custom: clockwise, with the Sun.\""
+     },
+     {
+      "say": "",
+      "text": "Lee walks round the wheel. Charlee walks round it the other way. The monk decides not to mention it."
+     },
+     {
+      "set": {
+       "glMonk": true
+      }
+     }
+    ]
+   }
+  ],
+  "tePicker": [
+   {
+    "if": {
+     "flag": "glTea"
+    },
+    "then": [
+     {
+      "say": "picker",
+      "text": "\"Two leaves and a bud. Always two leaves and a bud.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "picker",
+      "text": "\"Two leaves and a bud, that's what we pick. The youngest, softest tips.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"And all tea comes from this one plant? Green tea, black tea, all of it?\""
+     },
+     {
+      "say": "picker",
+      "text": "\"All of it. Leave the leaves to wither and darken in the air and you get black tea. Heat them quickly to stop that, and you get green.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"And the terraces stop the soil washing down the mountain when it rains. Each step catches it.\""
+     },
+     {
+      "say": "picker",
+      "text": "\"My great-great-grandmother built that wall. It's still holding. Take some leaves to Nan Tilly, she'll know what to do with them.\""
+     },
+     {
+      "set": {
+       "glTea": true
+      }
+     },
+     {
+      "toast": "Fresh tea leaves for Nan"
+     }
+    ]
+   }
+  ],
+  "teYak": [
+   {
+    "if": {
+     "flag": "glYak"
+    },
+    "then": [
+     {
+      "say": "herder",
+      "text": "\"The big one likes you. Don't let it know I said so.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "herder",
+      "text": "\"Mind Norbu, he sits on people he likes.\""
+     },
+     {
+      "say": "",
+      "text": "An enormous shaggy yak looks at Charlee. Charlee looks at the yak. Neither blinks."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Yaks have bigger lungs and hearts than cattle, for the thin air. And their fur's so thick they're happier in snow than in summer.\""
+     },
+     {
+      "say": "herder",
+      "text": "\"That's why we live up here. Him, not me. I'd move to the beach tomorrow.\""
+     },
+     {
+      "say": "",
+      "text": "Norbu sits down next to Charlee. Charlee is now technically being sat near by a yak. He handles it with great dignity."
+     },
+     {
+      "set": {
+       "glYak": true
+      }
+     }
+    ]
+   }
+  ],
+  "teWindow": [
+   {
+    "say": "",
+    "text": "At the Cloud Window, the mountain drops away. The Sun is behind Lee, and a sea of white cloud stretches out below him."
+   },
+   {
+    "say": "",
+    "text": "On the cloud, far below, there's a shadow: Lee's own, huge, with a perfect ring of rainbow round its head."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A glory! The sunlight bounces back off the tiny water drops in the cloud, and they split it into colours, all round your shadow's head.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Everyone sees the ring round their OWN head. If Charlee looks, he'll see it round his.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee looks. Charlee sees a giant dog in the clouds with a rainbow on its head. Charlee barks at it for some time."
+   }
+  ],
+  "findYakHat": [
+   {
+    "say": "",
+    "text": "Hung on the pasture fence: a thick knitted hat of yak wool, soft as anything, with ear flaps."
+   },
+   {
+    "say": "herder",
+    "text": "\"Oh, take it. Yak wool's warmer than sheep's. My wife knits one a week, I've got forty.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.yak": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: a yak-wool hat!"
+   }
+  ],
+  "teBoil": [
+   {
+    "say": "",
+    "text": "A monk is boiling water in a big copper kettle on a fire. It's bubbling hard, but when Lee holds his hand near, the steam isn't as scalding as he expected."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Up here the air's thinner, so it presses down on the water less. Water boils at a lower temperature on a mountain. Not quite as hot.\""
+   },
+   {
+    "say": "monk",
+    "text": "\"Which is why Nan Tilly lets her tea brew longer up here than she did down below. She's very particular.\""
+   }
+  ],
+  "kmArcher": [
+   {
+    "if": {
+     "flag": "glArchery"
+    },
+    "then": [
+     {
+      "say": "archer",
+      "text": "\"Still standing! You've a steady eye, Lee. Come back when the wind's down.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "archer",
+      "text": "\"One hundred and forty-five metres, target to target. Think you can hit it?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"That's further than a football pitch is long.\""
+     },
+     {
+      "say": "",
+      "text": "Lee draws the bow. His arms shake. He aims high, because the arrow will fall as it flies, and lets go."
+     },
+     {
+      "say": "",
+      "text": "The arrow sails, curves down, and thunks into the very edge of the target. The archers on the far end dance and sing, as they do for any hit."
+     },
+     {
+      "say": "archer",
+      "text": "\"A hit! On your first try! They're singing for you.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Gravity pulls it down the whole way, so you aim above. And the wind pushes it sideways.\""
+     },
+     {
+      "set": {
+       "glArchery": true
+      }
+     },
+     {
+      "toast": "A hit at 145 metres!"
+     }
+    ]
+   }
+  ],
+  "kmKite": [
+   {
+    "say": "kiteboy",
+    "text": "\"My kite's the highest! Look! It's a speck!\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"The wind's stronger higher up. Down here the ground and the grass slow the air down. Up there nothing's in the way.\""
+   },
+   {
+    "say": "kiteboy",
+    "text": "\"So if I had a longer string...\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"You'd need a lot of string.\""
+   },
+   {
+    "say": "kiteboy",
+    "text": "\"I'll ask my nan for all of hers.\""
+   }
+  ],
+  "kmChorten": [
+   {
+    "say": "",
+    "text": "A small white shrine stands on the hillside, with strings of coloured prayer flags snapping in the wind."
+   },
+   {
+    "say": "",
+    "text": "Each flag is printed with words. The wind takes them, the old belief goes, and carries the good wishes out across the world."
+   },
+   {
+    "say": "",
+    "text": "Charlee sits in front of the shrine for a quiet moment, then sneezes."
+   }
+  ],
+  "kmHerder": [
+   {
+    "say": "herder",
+    "text": "\"Thin air up here. Walk up from the town too fast and your head spins. Your body makes more red blood cells if you stay a few weeks, to carry more oxygen.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"So people who live high up can run further than us up here.\""
+   },
+   {
+    "say": "herder",
+    "text": "\"And we're terrible at swimming. Everybody's good at something.\""
    }
   ]
  }

@@ -149,6 +149,8 @@ for (x, y) in [(4, 6), (25, 6), (27, 17), (6, 19), (24, 20), (9, 5)]: cs.put(x, 
 for (x, y) in [(8, 20), (25, 9), (3, 8)]: cs.put(x, y, "R")
 cs.rect(3, 18, 8, 18, "."); cs.rect(3, 18, 3, 20, "."); cs.put(3, 21, "e")       # the sky trail, down the south-west
 cs.rect(8, 12, 8, 18, ".")
+cs.rect(26, 6, 29, 6, "."); cs.put(30, 6, "e")                                    # the rope bridge east to the Terraces
+cs.rect(6, 4, 9, 4, "."); cs.put(6, 3, "."); cs.put(6, 2, "e"); cs.put(7, 3, ",")  # the cliff stair north-west to the Kite Meadow
 save("gl-cloudspire", "Cloudspire", "town", LEGEND_SPIRE, cs, (16, 21))
 
 # ---------------- Nan Tilly's tea shop ----------------
@@ -474,4 +476,47 @@ bs.rect(24, 3, 29, 5, "P"); bs.put(25, 6, "x")                  # the old log at
 bs.put(16, 16, "R"); bs.put(17, 18, "R"); bs.rect(22, 12, 30, 18, "T"); bs.rect(23, 13, 29, 17, ",")  # a little clearing in the trees
 bs.rect(26, 9, 26, 12, ".")
 save("gl-brookside", "Brookside", "town", LEGEND_BS, bs, (32, 8))
+
+# ---------------- Cloudspire's districts ----------------
+# The Terraces: across the rope bridge east. Tea terraces stepping down the mountain, the water-driven prayer wheel
+# on the stream, the monastery (dzong) with its white walls, the yak pasture, and the Cloud Window viewpoint.
+LEGEND_TER = {"~": "cloud", ",": "grass", ".": "path", ":": "cobble", "H": "roof", "h": "wall", "d": "door", "R": "rock",
+              "m": "flowers", "f": "fence", "b": "bridge", "s": "steps", "S": "stonewall", "p": "flag", "x": "crate",
+              "e": "exit", "T": "tree", "w": "well", "-": "water", "P": "pines"}
+te = G(36, 24, "~")
+te.rect(4, 2, 33, 21, ",")
+te.rect(0, 11, 4, 11, "b"); te.put(0, 11, "e")                       # the rope bridge back to Cloudspire
+te.rect(5, 11, 30, 11, ".")
+for i, y in enumerate([13, 15, 17, 19]):                              # tea terraces: low stone walls, rows of bushes
+    te.rect(6, y, 18, y, "S"); te.rect(6, y + 1, 18, y + 1, "m"); te.put(8 + i * 3, y, "s")
+te.rect(20, 2, 20, 20, "-"); te.rect(20, 11, 20, 11, "b")             # the stream down the mountain
+te.put(21, 14, "w")                                                   # the water-driven prayer wheel
+te.rect(9, 3, 18, 3, "S"); te.rect(9, 3, 9, 8, "S"); te.rect(18, 3, 18, 8, "S")   # the monastery's white walls
+te.rect(11, 4, 16, 7, "H"); te.rect(11, 8, 16, 8, "h"); te.put(13, 8, "d"); te.rect(10, 9, 17, 9, ":"); te.put(13, 9, "s")
+te.rect(13, 10, 13, 10, "."); te.put(10, 4, "p"); te.put(17, 4, "p")
+te.rect(23, 3, 31, 9, ","); te.rect(23, 3, 31, 3, "f"); te.rect(23, 9, 26, 9, "f"); te.rect(28, 9, 31, 9, "f")
+te.rect(23, 3, 23, 9, "f"); te.rect(31, 3, 31, 9, "f"); te.put(27, 9, ".")     # the yak pasture
+te.rect(22, 13, 31, 20, ","); te.rect(30, 15, 33, 17, ":"); te.put(33, 16, "p")  # the Cloud Window: a ledge over the clouds
+for (x, y) in [(5, 3), (6, 6), (32, 4), (27, 12), (24, 19), (5, 20)]: te.put(x, y, "P")
+for (x, y) in [(29, 13), (22, 18)]: te.put(x, y, "R")
+save("gl-terraces", "The Terraces", "town", LEGEND_TER, te, (2, 11))
+
+# The Kite Meadow: up the cliff stair north-west. A windy shoulder of the mountain: the kite field, the archery
+# range with its two targets far apart, a chorten (a little white shrine) and a herder's stone hut.
+LEGEND_KM = {"~": "cloud", ",": "grass", ".": "path", "H": "roof", "h": "wall", "d": "door", "R": "rock", "m": "flowers",
+             "f": "fence", "s": "steps", "S": "stonewall", "p": "flag", "x": "crate", "e": "exit", "T": "tree", "w": "well"}
+km = G(34, 20, "~")
+km.rect(3, 2, 30, 17, ",")
+km.rect(15, 18, 16, 19, "s"); km.put(15, 19, "e"); km.put(16, 19, "e")   # down the stair to Cloudspire
+km.rect(15, 10, 16, 17, ".")
+km.rect(4, 4, 13, 4, "."); km.put(5, 4, "x"); km.put(12, 4, "x")         # the archery range: two targets a long way apart
+km.rect(4, 3, 13, 3, "f"); km.rect(4, 5, 13, 5, "f")
+km.put(22, 6, "w")                                                       # the chorten
+km.rect(20, 5, 24, 5, "p")                                               # prayer flags strung on poles
+house(km, 25, 11, 4, 3, 26)                                              # the herder's stone hut
+km.rect(5, 9, 13, 15, "m")                                               # the kite field: long grass and flowers
+km.rect(16, 10, 26, 10, "."); km.rect(4, 6, 15, 6, "."); km.rect(15, 6, 15, 10, ".")
+for (x, y) in [(29, 3), (3, 16), (30, 16), (19, 15)]: km.put(x, y, "R")
+for (x, y) in [(28, 6), (4, 12)]: km.put(x, y, "T")
+save("gl-kitemeadow", "The Kite Meadow", "town", LEGEND_KM, km, (15, 17))
 print("God Lee maps written")

@@ -68,5 +68,23 @@ if (!f2.g || !f2.hat) fail("brookside: " + JSON.stringify(f2)); else console.log
 await page.screenshot({ path: "test-results/districts-brookside.png" });
 await put(32, 8, "right"); await walk("ArrowRight", 600); await settle(); await read();
 await expect("back east to Puddlebrook", (s) => s.map === "gl-puddlebrook");
+// Cloudspire: the rope bridge east to the Terraces, the cliff stair north-west to the Kite Meadow
+await flags({ stage: "g22" });
+await goto("gl-cloudspire", 29, 6); await settle(); await read();
+await walk("ArrowRight", 500); await settle(); await read();
+await expect("the rope bridge leads to the Terraces", (s) => s.map === "gl-terraces");
+await talkAt(10, 15, "down"); await read();
+await talkAt(28, 8, "down"); await read();
+const f3 = await page.evaluate(() => ({ tea: window.__lull.game.flags.glTea, hat: window.__lull.game.flags["hat.yak"] }));
+if (!f3.tea || !f3.hat) fail("terraces: " + JSON.stringify(f3)); else console.log("ok: tea leaves and the yak hat");
+await put(1, 11, "left"); await walk("ArrowLeft", 500); await settle(); await read();
+await expect("back over the bridge to Cloudspire", (s) => s.map === "gl-cloudspire");
+await put(6, 3, "up"); await walk("ArrowUp", 500); await settle(); await read();
+await expect("the cliff stair leads to the Kite Meadow", (s) => s.map === "gl-kitemeadow");
+await talkAt(8, 7, "up"); await read();
+const f4 = await page.evaluate(() => window.__lull.game.flags.glArchery);
+if (!f4) fail("archery"); else console.log("ok: a hit at the archery range");
+await put(15, 18, "down"); await walk("ArrowDown", 500); await settle(); await read();
+await expect("down the stair to Cloudspire", (s) => s.map === "gl-cloudspire");
 if (errors.length) fail("page errors: " + errors.slice(0, 3).join(" | "));
 await browser.close(); server.close();
