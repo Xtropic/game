@@ -97,6 +97,26 @@
    "fen": {
     "file": "fen.webp",
     "h": 1.55
+   },
+   "snooze": {
+    "file": "snooze.webp",
+    "h": 1.85
+   },
+   "marisol": {
+    "file": "marisol.webp",
+    "h": 2.0
+   },
+   "hetty": {
+    "file": "hetty.webp",
+    "h": 1.0
+   },
+   "hettymum": {
+    "file": "hettymum.webp",
+    "h": 1.85
+   },
+   "riveter": {
+    "file": "riveter.webp",
+    "h": 1.9
    }
   }
  },
