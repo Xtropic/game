@@ -1,0 +1,41 @@
+{
+ "id": "gl-spirecamp",
+ "name": "The realms' camp",
+ "music": "camp",
+ "legend": {
+  ":": "cobble",
+  ",": "grass",
+  "t": "tent",
+  "o": "campfire",
+  "p": "flag",
+  "S": "stonewall",
+  "e": "exit",
+  "x": "crate",
+  "w": "well",
+  ".": "path"
+ },
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "S::::::::::::::::::::::::S",
+  "S:tt::tt:::::::::tt::tt::S",
+  "S:tt::tt:::::::::tt::tt::S",
+  "S::::::::::::::::::::::::S",
+  "S::::p::p::p::p::p::p::p:S",
+  "S:::::::::::o::::::::::::S",
+  "S........................e",
+  "S::::::::::::::::::::::::S",
+  "S:tt:::::::::::::::::tt::S",
+  "S:tt:::www:::::::::::tt::S",
+  "S::::::www:::::::::::::::S",
+  "S::::::::::::::::::::::::S",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 2,
+   "y": 7
+  }
+ ]
+}

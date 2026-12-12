@@ -676,7 +676,7 @@ battles = {
 }
 import sys
 sys.path.insert(0, os.path.dirname(__file__))
-import part2, part3, part4, part5, part6, part7, part8, part9
+import part2, part3, part4, part5, part6, part7, part8, part9, part10
 part2.add(globals())
 part3.add(globals())
 part4.add(globals())
@@ -685,6 +685,7 @@ part6.add(globals())
 part7.add(globals())
 part8.add(globals())
 part9.add(globals())
+part10.add(globals())
 
 story = {
     "id": "godlee",

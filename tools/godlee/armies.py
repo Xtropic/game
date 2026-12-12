@@ -23,6 +23,21 @@ def pass_field(g):
         if g[y][16] not in "=~": g[y][16] = ":"
 
 
+def spire_field(g):
+    """Before the Grey Spire: the realms' camp on a low ridge at the top, open grey plain, two slab outcrops, a dry
+    channel with one crossing, and the Spire's wall and gate at the bottom."""
+    W, H = len(g[0]), len(g)
+    _fill(g, 1, 0, W - 2, 1, "y")                       # the realms' camp
+    _fill(g, 2, 2, W - 3, 3, "^")                       # the low ridge
+    _fill(g, 15, 2, 18, 3, ":")
+    _fill(g, 4, 8, 8, 11, "^"); _fill(g, W - 9, 8, W - 5, 11, "^")   # slab outcrops
+    _fill(g, 0, 14, W - 1, 14, "~"); _fill(g, 15, 14, 18, 14, "=")   # the dry channel (grey sludge) and its crossing
+    _fill(g, 0, H - 2, W - 1, H - 2, "#"); _fill(g, 15, H - 2, 18, H - 2, "g")   # the Spire's wall and gate
+    for y in range(4, H - 2):
+        for x in (16, 17):
+            if g[y][x] not in "=~": g[y][x] = ":"
+
+
 ARMIES = {
     "gl-pass": dict(
         name="The Clanghammer pass", hold=150,
@@ -64,5 +79,50 @@ ARMIES = {
         ],
         won="The Armada falls back down the pass", lost="Pushed back from the gate",
         wonNote="Clanghammer's gate holds.", lostNote="Snooze's riveters drag the gate shut just in time. Try again.",
+    ),
+    "gl-spire": dict(
+        name="The Grey Spire", hold=170,
+        intro=["Every realm has come. Before the Grey Spire, the Gloam's last army is waiting.",
+               "Break their army, or hold the ridge until they give up."],
+        terrain=None,
+        field=(34, 24, spire_field),
+        commander=dict(name="The Spire's warden", cast="warden", level=14),
+        ours=[
+            dict(id="hq", name="God Lee and Charlee", kind="foot", at=[16.5, 1]),
+            dict(id="clang", name="Clanghammer riveters", kind="foot", at=[12, 2.5]),
+            dict(id="ember", name="Emberglen's two clans", kind="foot", at=[21, 2.5]),
+            dict(id="tide", name="Tidewhistle sailors", kind="pike", at=[16.5, 3.5]),
+            dict(id="frost", name="Frostmoor sled-hounds", kind="horse", at=[5, 1.5]),
+            dict(id="sun", name="Sunmarch caravan riders", kind="horse", at=[28, 1.5]),
+            dict(id="cloud", name="Cloudspire sky-slingers", kind="bow", at=[9, 1]),
+            dict(id="root", name="Underroot seed-slingers", kind="bow", at=[24, 1]),
+        ],
+        theirs=[
+            dict(id="g-foot1", name="Gloam guards", kind="foot", at=[13, 18], officer="warden", level=13),
+            dict(id="g-foot2", name="Gloam guards", kind="foot", at=[20, 18], officer="warden", level=13),
+            dict(id="g-pikes", name="Grey pikes", kind="pike", at=[16.5, 19.5], officer="warden", level=14),
+            dict(id="g-bows", name="Needle crossbows", kind="bow", at=[10, 20], officer="archer", level=13),
+            dict(id="g-bows2", name="Needle crossbows", kind="bow", at=[23, 20], officer="archer", level=13, unless="glSkyeHome"),
+            dict(id="g-horse", name="Slab riders", kind="horse", at=[28, 19], officer="warden", level=14, unless="glSkyeHome"),
+        ],
+        plan=[
+            dict(at=3, note="The guards cross the channel and climb for the ridge; the pikes follow up the road.", orders=[
+                dict(company="g-foot1", via=[16, 14], to=[13, 5]), dict(company="g-foot2", via=[17, 14], to=[20, 5]),
+                dict(company="g-pikes", via=[16.5, 14], to=[16.5, 6]), dict(company="g-bows", via=[16, 14], to=[11, 9])]),
+            dict(at=18, note="The slab riders sweep round the right outcrop at the camp's flank.", orders=[
+                dict(company="g-horse", via=[29, 12], to=[27, 3]), dict(company="g-bows2", via=[17, 14], to=[22, 9])]),
+            dict(when="half", note="When the attack stalls, the pikes drive for God Lee himself.", orders=[
+                dict(company="g-pikes", to=[16.5, 2])]),
+        ],
+        stratagems=[
+            dict(id="lanterns", name="Seven lanterns", text="The Lantern Council lights seven lanterns along the ridge. Every company in their glow fights braver.",
+                 opinions={"hero": "\"Light travels about three hundred thousand kilometres a second. They'll see it before they hear us.\""},
+                 effect=dict(enemyMorale=15)),
+            dict(id="steam", name="Snooze's steam carts", text="Clanghammer's steam carts roll out and fog the crossing. Anyone fighting at the channel fights slower.",
+                 opinions={"hero": "\"Fog at the crossing. They'll have to come through it to reach us.\""},
+                 effect=dict(stakes=[13, 12, 21, 16])),
+        ],
+        won="The Gloam's army breaks", lost="Pushed back off the ridge",
+        wonNote="The way to the Spire is open.", lostNote="The realms regroup on the ridge. Try again.",
     ),
 }

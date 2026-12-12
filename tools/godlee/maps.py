@@ -414,4 +414,20 @@ kp = G(15, 12, "_")
 kp.rect(0, 0, 14, 0, "#"); kp.rect(0, 11, 14, 11, "#"); kp.rect(0, 0, 0, 11, "#"); kp.rect(14, 0, 14, 11, "#")
 kp.rect(6, 2, 8, 2, "t"); kp.put(7, 6, "w"); kp.put(3, 3, "S"); kp.put(11, 3, "S"); kp.put(3, 8, "S"); kp.put(11, 8, "S"); kp.put(7, 11, "e")
 save("gl-keep", "The grey keep", "sombre", LEGEND_KP, kp, (7, 10))
+
+# ---------------- Part 10: the realms' camp before the Grey Spire, the top of the Spire ----------------
+LEGEND_SC10 = {":": "cobble", ",": "grass", "t": "tent", "o": "campfire", "p": "flag", "S": "stonewall", "e": "exit", "x": "crate", "w": "well", ".": "path"}
+cp10 = G(26, 14, ":")
+cp10.rect(0, 0, 25, 0, "S"); cp10.rect(0, 13, 25, 13, "S"); cp10.rect(0, 0, 0, 13, "S"); cp10.rect(25, 0, 25, 13, "S")
+for (x, y) in [(2, 2), (6, 2), (17, 2), (21, 2), (2, 9), (21, 9)]: cp10.rect(x, y, x + 1, y + 1, "t")   # every realm's tents
+cp10.put(12, 6, "o"); cp10.rect(7, 10, 9, 11, "w")                                                   # the camp fire; the giant omelette pan
+for x in (5, 8, 11, 14, 17, 20, 23): cp10.put(x, 5, "p")                                              # seven lanterns
+cp10.rect(1, 7, 24, 7, "."); cp10.put(25, 7, "e")
+save("gl-spirecamp", "The realms' camp", "camp", LEGEND_SC10, cp10, (2, 7))
+
+LEGEND_ST = {"#": "iwall", "_": "plank", "w": "well", "e": "exit", "S": "stonewall", "p": "flag"}
+st = G(15, 12, "_")
+st.rect(0, 0, 14, 0, "#"); st.rect(0, 11, 14, 11, "#"); st.rect(0, 0, 0, 11, "#"); st.rect(14, 0, 14, 11, "#")
+st.put(7, 3, "w"); st.put(4, 2, "p"); st.put(10, 2, "p"); st.put(2, 6, "S"); st.put(12, 6, "S"); st.put(7, 11, "e")
+save("gl-spiretop", "The top of the Grey Spire", "sombre", LEGEND_ST, st, (7, 10))
 print("God Lee maps written")

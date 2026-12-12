@@ -103,7 +103,8 @@
   "patrol": "Armada patrol leader",
   "umbrax": "Lord Umbrax",
   "skye": "Skye",
-  "greyone": "A grey person"
+  "greyone": "A grey person",
+  "crumb": "Mrs Crumb"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -164,7 +165,11 @@
   "g91": "Get through the Hall of Doors.",
   "g93": "Cross the grey bridge (east).",
   "g95": "Into the grey keep (east).",
-  "g99": ""
+  "g99": "",
+  "g100": "The night before the battle. When you're ready, talk to Nan by the fire.",
+  "g103": "The top of the Grey Spire. Face Lord Umbrax.",
+  "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
+  "g109": "Something is happening in the old quarry."
  },
  "goals": {
   "g1": {
@@ -603,6 +608,30 @@
    "gl-gloam": [
     30,
     11
+   ]
+  },
+  "g100": {
+   "gl-spirecamp": [
+    12,
+    7
+   ]
+  },
+  "g103": {
+   "gl-spiretop": [
+    7,
+    5
+   ]
+  },
+  "g108": {
+   "gl-puddlebrook": [
+    16,
+    11
+   ]
+  },
+  "g109": {
+   "gl-quarry": [
+    9,
+    8
    ]
   }
  },
@@ -2290,6 +2319,149 @@
     ]
    },
    "name": "A grey person"
+  },
+  {
+   "id": "dad-camp",
+   "map": "gl-spirecamp",
+   "x": 9,
+   "y": 9,
+   "look": "dad",
+   "talk": [
+    {
+     "run": "omelette"
+    }
+   ],
+   "when": {
+    "stage": "g100"
+   }
+  },
+  {
+   "id": "nan-camp",
+   "map": "gl-spirecamp",
+   "x": 12,
+   "y": 5,
+   "look": "nan",
+   "talk": [
+    {
+     "run": "council10"
+    }
+   ],
+   "when": {
+    "stage": "g100"
+   }
+  },
+  {
+   "id": "brakk-camp",
+   "map": "gl-spirecamp",
+   "x": 18,
+   "y": 6,
+   "look": "brakk",
+   "talk": [
+    {
+     "say": "brakk",
+     "text": "\"Tomorrow, I'm going to hit SO many slabs.\""
+    }
+   ],
+   "when": {
+    "stage": "g100"
+   }
+  },
+  {
+   "id": "kade-camp",
+   "map": "gl-spirecamp",
+   "x": 15,
+   "y": 8,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "kade",
+     "text": "\"Pip's with Orla. She's teaching her about small print. Pip loves it. Pip's going to be a solicitor.\""
+    }
+   ],
+   "when": {
+    "stage": "g100",
+    "flag": "glKadeWith"
+   }
+  },
+  {
+   "id": "umbrax-top",
+   "map": "gl-spiretop",
+   "x": 7,
+   "y": 4,
+   "look": "scout",
+   "talk": [
+    {
+     "run": "umbraxLast"
+    }
+   ],
+   "when": {
+    "stage": "g103"
+   },
+   "name": "Lord Umbrax"
+  },
+  {
+   "id": "bertram-ln2",
+   "map": "gl-puddlebrook",
+   "x": 16,
+   "y": 10,
+   "look": "bertram",
+   "talk": [
+    {
+     "run": "bertram2"
+    }
+   ],
+   "when": {
+    "stage": "g108"
+   },
+   "name": "Big Bertram"
+  },
+  {
+   "id": "mum-wall",
+   "map": "gl-puddlebrook",
+   "x": 15,
+   "y": 17,
+   "look": "mum",
+   "talk": [
+    {
+     "run": "orlaWall"
+    }
+   ],
+   "when": {
+    "stage": "g108"
+   }
+  },
+  {
+   "id": "hetty-ln2",
+   "map": "gl-puddlebrook",
+   "x": 13,
+   "y": 12,
+   "look": "kid",
+   "talk": [
+    {
+     "say": "hetty",
+     "text": "\"I'm not grey! Look! I'm PINK!\""
+    }
+   ],
+   "when": {
+    "stage": "g108"
+   },
+   "name": "Hetty"
+  },
+  {
+   "id": "jude-ln2",
+   "map": "gl-puddlebrook",
+   "x": 19,
+   "y": 12,
+   "look": "jude",
+   "talk": [
+    {
+     "say": "jude",
+     "text": "\"Bap banap! BAP BANAP!\""
+    }
+   ],
+   "when": {
+    "stage": "g108"
+   }
   }
  ],
  "steps": [
@@ -3609,6 +3781,19 @@
      "run": "trickDoor"
     }
    ]
+  },
+  {
+   "map": "gl-spirecamp",
+   "at": [
+    25,
+    7
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Beyond the camp, the grey plain and the Spire. Talk to Nan when you're ready."
+    }
+   ]
   }
  ],
  "zones": [
@@ -4060,6 +4245,23 @@
    "do": [
     {
      "run": "bridge9"
+    }
+   ]
+  },
+  {
+   "map": "gl-spiretop",
+   "area": [
+    6,
+    5,
+    8,
+    6
+   ],
+   "when": {
+    "stage": "g103"
+   },
+   "do": [
+    {
+     "run": "umbraxLast"
     }
    ]
   }
@@ -15161,9 +15363,640 @@
       "stage": "g99"
      },
      {
-      "end": "gl-part9"
+      "run": "toSpire"
      }
     ]
+   }
+  ],
+  "toSpire": [
+   {
+    "fade": "The edge of the Gloam. The night before the battle."
+   },
+   {
+    "set": {
+     "light": "night"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-spirecamp",
+     "x": 2,
+     "y": 7,
+     "facing": "right"
+    }
+   },
+   {
+    "stage": "g100"
+   },
+   {
+    "if": {
+     "flag": [
+      "glForgaveKade"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "glKadeWith": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "glWentBack"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "glKadeWith": true
+      }
+     }
+    ]
+   },
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "",
+    "text": "They came. All of them. Sky-boats from Cloudspire. Riveters from Clanghammer. Sailors from Tidewhistle, both clans from Emberglen, Azar's caravan, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+   },
+   {
+    "say": "",
+    "text": "Tents in every colour stand on the grey ridge, and the Gloam can't make a single one of them grey."
+   },
+   {
+    "if": {
+     "flag": "glSkyeHome"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "And at the edge of the camp, in borrowed colours, stand half of the old Armada, with Skye Pottle at their head. Her father has knitted her a hat."
+     }
+    ]
+   }
+  ],
+  "omelette": [
+   {
+    "if": {
+     "stage": "g100",
+     "not": "glOmelette"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Behind the tents, Daddy and the cooks of The Crumb café have built a fire under a frying pan the size of a pond."
+     },
+     {
+      "say": "dad",
+      "text": "\"Eight thousand eggs, Lee. Eight THOUSAND. Biggest omelette anyone has ever made.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"That's amazing, Daddy.\""
+     },
+     {
+      "say": "dad",
+      "text": "\"It doesn't count, though.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Doesn't count for what?\""
+     },
+     {
+      "say": "dad",
+      "text": "\"It's lots of eggs. Not one big egg. A man has dreams, Lee.\""
+     },
+     {
+      "say": "",
+      "text": "He flips the omelette with a garden spade. The whole army cheers."
+     },
+     {
+      "set": {
+       "glOmelette": true
+      }
+     }
+    ],
+    "else": [
+     {
+      "say": "dad",
+      "text": "\"Seconds? There's seven thousand eggs' worth left.\""
+     }
+    ]
+   }
+  ],
+  "council10": [
+   {
+    "if": {
+     "stage": "g100"
+    },
+    "then": [
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "",
+      "text": "By the fire, Nan has lit seven lanterns in a row along the ridge. One for each chair at the round table."
+     },
+     {
+      "say": "nan",
+      "text": "\"When you were small, the Light was a scary thing that happened to you. Now look at you. You decide what it does.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"Whatever happens up there, I'm proud of you. Go on. They're waiting.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Ready, Charlee?\""
+     },
+     {
+      "say": "",
+      "text": "Charlee sneezes, decisively."
+     },
+     {
+      "army": "gl-spire",
+      "win": [
+       {
+        "run": "armyWon"
+       }
+      ],
+      "lose": [
+       {
+        "say": "",
+        "text": "The realms fall back to the ridge and regroup. Nan relights the lanterns. Try again."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "armyWon": [
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "",
+    "text": "The Gloam's army breaks and scatters across the grey plain. The gate of the Grey Spire swings open."
+   },
+   {
+    "fade": "Up the Grey Spire."
+   },
+   {
+    "goto": {
+     "map": "gl-spiretop",
+     "x": 7,
+     "y": 10,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g103"
+   }
+  ],
+  "umbraxLast": [
+   {
+    "if": {
+     "stage": "g103"
+    },
+    "then": [
+     {
+      "mood": "dread"
+     },
+     {
+      "say": "",
+      "text": "At the very top of the Spire, beside a pool of grey light, Lord Umbrax is waiting."
+     },
+     {
+      "say": "umbrax",
+      "text": "\"Orla. Daddy. Jude. Loughlan. Granny. Grandad. Nan Tilly. I know all their names, boy. Every one of them, I can turn grey.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"You can't. Light can only be given. You taught me that, really. You and Nan.\""
+     },
+     {
+      "say": "",
+      "text": "Behind Lee, one by one, the seven lanterns of the council float up the stairs. And a golden dog stands at his side."
+     },
+     {
+      "if": {
+       "flag": "glKadeWith"
+      },
+      "then": [
+       {
+        "battle": "gl-umbrax-k",
+        "win": [
+         {
+          "run": "umbraxEnd"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "battle": "gl-umbrax",
+        "win": [
+         {
+          "run": "umbraxEnd"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "umbraxEnd": [
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "Lord Umbrax kneels on the grey floor. There's no fight left in him. He looks very small, and very tired."
+   },
+   {
+    "if": {
+     "flag": "glUmbraxSpark"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The tiny speck of colour Nan gave back to him is still there, in his eyes."
+     }
+    ]
+   },
+   {
+    "choose": "How does it end for Lord Umbrax?",
+    "options": [
+     {
+      "label": "Give him a spark of light, to start again",
+      "do": [
+       {
+        "say": "",
+        "text": "God Lee kneels down and holds out one hand. In it, a spark, no bigger than a firefly."
+       },
+       {
+        "say": "rhea",
+        "text": "\"It's given. So nobody can take it off you. Not even you.\""
+       },
+       {
+        "say": "",
+        "text": "Umbrax takes it. His fingers turn pink. He stares at them as if he's never seen a hand before."
+       },
+       {
+        "set": {
+         "glEndSpark": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "Seal him somewhere quiet, where he can't hurt anyone",
+      "do": [
+       {
+        "say": "",
+        "text": "God Lee draws a circle of light round him. It hardens into a little round room with one window, on a quiet island far out at sea, with a bed and a kettle and a shelf of books."
+       },
+       {
+        "say": "rhea",
+        "text": "\"You'll be safe there. And so will everyone else.\""
+       },
+       {
+        "set": {
+         "glEndSeal": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "Leave him alone in the grey",
+      "do": [
+       {
+        "say": "",
+        "text": "God Lee turns away. Behind him, Lord Umbrax sits alone in the grey, with nothing at all."
+       },
+       {
+        "set": {
+         "glEndGrey": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "All across the Gloam, the needle spires crack and crumble. Colour comes flooding back into the land like a tide coming in: green, then gold, then blue."
+   },
+   {
+    "if": {
+     "flag": "glEndSpark"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Much later, people say, there was a quiet grey-haired man who helped out in a tea shop on Cloudspire. He washed the cups very carefully. Sometimes Nan Tilly sat with him, and they didn't say much, and that was enough."
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "glEndSeal"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Far out at sea, a little round room glows on a rock. Every week, a boat leaves tea and books on its step. Every week, the empty cups are washed and waiting."
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "glEndGrey"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Somewhere at the heart of the old Gloam, one patch of grey never quite goes away. Nobody goes there. Nan visits once, and comes back very quiet."
+     }
+    ]
+   },
+   {
+    "say": "rhea",
+    "text": "\"Nan. Hold out your hand.\""
+   },
+   {
+    "say": "",
+    "text": "God Lee puts a spark of light into Nan Tilly's palm. Her own light, the colour of tea and toast."
+   },
+   {
+    "say": "",
+    "text": "Nan looks at it. Then she looks at the cold kettle by the door. The kettle starts to whistle."
+   },
+   {
+    "say": "nan",
+    "text": "\"Oh, that's MUCH better.\""
+   },
+   {
+    "fade": "Home."
+   },
+   {
+    "run": "lanternNight2"
+   }
+  ],
+  "lanternNight2": [
+   {
+    "set": {
+     "light": "night"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-puddlebrook",
+     "x": 16,
+     "y": 13,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g108"
+   },
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "",
+    "text": "Puddlebrook holds a second Lantern Night. The bunting is up. The square is packed. The grey has gone from Mrs Crumb's blue door, and she's painted it again anyway, bluer than ever."
+   },
+   {
+    "say": "",
+    "text": "Hetty from Greyford is here, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."
+   },
+   {
+    "if": {
+     "flag": "glSkyeHome"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "At his gate, Mr Pottle and his daughter do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "At his gate, Mr Pottle sits by his daughter's chair. Her eyes flicker open. She looks at him. Then, slowly, she tips a hat that isn't there."
+     },
+     {
+      "say": "",
+      "text": "Then they do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""
+     }
+    ]
+   }
+  ],
+  "bertram2": [
+   {
+    "if": {
+     "stage": "g108",
+     "not": "glBertramLit"
+    },
+    "then": [
+     {
+      "say": "bertram",
+      "text": "\"Lee. I mean... God Lee. Would you... would you light my lantern? Only if it's no trouble. I'll understand if it's trouble.\""
+     },
+     {
+      "say": "",
+      "text": "God Lee touches the lantern. It lights gold. Then every lantern in Puddlebrook lights at once, every colour there is."
+     },
+     {
+      "say": "bertram",
+      "text": "\"Oh. Oh, it's beautiful. I'm not crying. I'm a bit crying.\""
+     },
+     {
+      "sfx": "squeal"
+     },
+     {
+      "set": {
+       "glBertramLit": true
+      }
+     }
+    ],
+    "else": [
+     {
+      "say": "bertram",
+      "text": "\"Still a bit crying.\""
+     }
+    ]
+   }
+  ],
+  "orlaWall": [
+   {
+    "if": {
+     "stage": "g108",
+     "flag": "glBertramLit"
+    },
+    "then": [
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "",
+      "text": "Orla is sitting on the harbour wall, in the same spot as before. Lee sits down next to her."
+     },
+     {
+      "say": "",
+      "text": "She hands him a note, folded very small. In her neat solicitor's handwriting:"
+     },
+     {
+      "say": "",
+      "text": "\"SMALL PRINT. One: told you to come home. Two: you did.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Clause three?\""
+     },
+     {
+      "say": "mum",
+      "text": "\"Bring the dog. You did that too.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee puts his head on both their laps at once."
+     },
+     {
+      "say": "",
+      "text": "Then, from the old quarry, comes a sound like a great big crack."
+     },
+     {
+      "stage": "g109"
+     },
+     {
+      "mood": ""
+     },
+     {
+      "fade": "The old quarry."
+     },
+     {
+      "goto": {
+       "map": "gl-quarry",
+       "x": 4,
+       "y": 8,
+       "facing": "right"
+      }
+     },
+     {
+      "run": "hatch"
+     }
+    ],
+    "else": [
+     {
+      "say": "mum",
+      "text": "\"Go and light Bertram's lantern first. He's been waiting all year.\""
+     }
+    ]
+   }
+  ],
+  "hatch": [
+   {
+    "say": "",
+    "text": "In the middle of the quarry sits the star-stone, where Charlee always used to lie. It isn't grey any more. It's glowing. And it has a crack running right round it."
+   },
+   {
+    "say": "",
+    "text": "It was never a stone at all. It was an egg. Kept warm all this time under a golden dog's paws. The biggest egg in the world."
+   },
+   {
+    "say": "",
+    "text": "Everyone comes running down the quarry path. Daddy gets there first. He is holding a frying pan."
+   },
+   {
+    "say": "jude",
+    "text": "\"DADDY, NO!\""
+   },
+   {
+    "say": "",
+    "text": "The egg splits open. Out climbs something shining and new, with wings like stained glass. It shakes itself, blinks at everyone, and sings one clear note that makes every lantern in Puddlebrook glow brighter."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A Starwing.\""
+   },
+   {
+    "kith": {
+     "species": "mistwing",
+     "level": 20,
+     "id": "gl-starwing",
+     "name": "Starwing",
+     "temperament": "bold"
+    }
+   },
+   {
+    "say": "",
+    "text": "Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had turned into a bird."
+   },
+   {
+    "say": "",
+    "text": "He sits down on a rock and cries like his heart would break. Granny pats his back. Grandad tells him about golf."
+   },
+   {
+    "say": "",
+    "text": "Then Big Bertram comes puffing down the quarry path, looking for everyone. It's a warm night. He takes off his hat to mop his brow. Underneath, he is as bald as an egg."
+   },
+   {
+    "say": "",
+    "text": "Daddy stops crying. Instantly. He wipes his nose on his sleeve. He stands up, very slowly, and watches that shining head go by, the way Charlee watches a sausage."
+   },
+   {
+    "say": "",
+    "text": "Lee sees his face, and knows exactly what's about to happen. Daddy had two dreams. One has just hatched. The other is walking past."
+   },
+   {
+    "say": "dad",
+    "text": "\"Bertram. Could I ask you a small favour?\""
+   },
+   {
+    "say": "",
+    "text": "The slap rings out across the quarry like a dinner gong. Every lantern in Puddlebrook flickers."
+   },
+   {
+    "say": "bertram",
+    "text": "\"...Thank you. I think I needed that.\""
+   },
+   {
+    "say": "",
+    "text": "Daddy looks up at the stars, perfectly happy."
+   },
+   {
+    "say": "jude",
+    "text": "\"Do it AGAIN!\""
+   },
+   {
+    "say": "dad",
+    "text": "\"No. Just once in my life. That was the dream.\""
+   },
+   {
+    "set": {
+     "glFinale": true
+    }
+   },
+   {
+    "fade": "THE END"
+   },
+   {
+    "say": "loughlan",
+    "text": "\"Ba!\""
+   },
+   {
+    "say": "",
+    "text": "Thank you for playing God Lee."
+   },
+   {
+    "end": "gl-finale"
    }
   ]
  }

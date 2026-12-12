@@ -237,7 +237,7 @@ def add(G):
             say("nan", "The Spire. That's where he'll make his last stand. And he'll bring everything he has."),
             say(LEE, "Then so will we."),
             stage("g99"),
-            {"end": "gl-part9"},
+            run("toSpire"),
         ]),
     ]
 

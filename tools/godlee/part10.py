@@ -1,0 +1,217 @@
+"""God Lee, Part 10 "The Last Light": every realm marches; Daddy's giant omelette; the battle before the Grey Spire;
+the last fight with Lord Umbrax and how it ends for him; Nan's spark; the second Lantern Night in Puddlebrook; Orla's
+small print; the star-stone hatches; Daddy's two dreams. Called from part1.py with its globals. Facts must be true."""
+
+
+def add(G):
+    say, n, stage, run, fade, goto, sett, toast, mood, iff, opt, choose, sfx = (G[k] for k in (
+        "say", "n", "stage", "run", "fade", "goto", "sett", "toast", "mood", "iff", "opt", "choose", "sfx"))
+    actor, unit = G["actor"], G["unit"]
+    S, actors, steps, zones, objectives, goals, cast = (G[k] for k in ("S", "actors", "steps", "zones", "objectives", "goals", "cast"))
+    LEE, CHARLEE = G["LEE"], G["CHARLEE"]
+    CAMP, TOP, PB, QY = "gl-spirecamp", "gl-spiretop", "gl-puddlebrook", "gl-quarry"
+    KADE_WITH = {"flag": "glKadeWith"}
+
+    cast.update({"crumb": "Mrs Crumb"})
+    objectives.update({
+        "g100": "The night before the battle. When you're ready, talk to Nan by the fire.",
+        "g103": "The top of the Grey Spire. Face Lord Umbrax.",
+        "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
+        "g109": "Something is happening in the old quarry.",
+    })
+    goals.update({"g100": {CAMP: [12, 7]}, "g103": {TOP: [7, 5]}, "g108": {PB: [16, 11]}, "g109": {QY: [9, 8]}})
+
+    # ---------------- the night before ----------------
+    S["toSpire"] = [
+        fade("The edge of the Gloam. The night before the battle."),
+        sett(light="night"),
+        goto(CAMP, 2, 7, "right"),
+        stage("g100"),
+        iff({"flag": ["glForgaveKade"]}, [sett(glKadeWith=True)]),
+        iff({"flag": ["glWentBack"]}, [sett(glKadeWith=True)]),
+        mood("hope"),
+        n("They came. All of them. Sky-boats from Cloudspire. Riveters from Clanghammer. Sailors from Tidewhistle, both clans from Emberglen, Azar's caravan, Frostmoor's hounds, and the Root Warden with a sack of seeds."),
+        n("Tents in every colour stand on the grey ridge, and the Gloam can't make a single one of them grey."),
+        iff({"flag": "glSkyeHome"}, [
+            n("And at the edge of the camp, in borrowed colours, stand half of the old Armada, with Skye Pottle at their head. Her father has knitted her a hat."),
+        ]),
+    ]
+    S["omelette"] = [
+        iff({"stage": "g100", "not": "glOmelette"}, [
+            n("Behind the tents, Daddy and the cooks of The Crumb café have built a fire under a frying pan the size of a pond."),
+            say("dad", "Eight thousand eggs, Lee. Eight THOUSAND. Biggest omelette anyone has ever made."),
+            say(LEE, "That's amazing, Daddy."),
+            say("dad", "It doesn't count, though."),
+            say(LEE, "Doesn't count for what?"),
+            say("dad", "It's lots of eggs. Not one big egg. A man has dreams, Lee."),
+            n("He flips the omelette with a garden spade. The whole army cheers."),
+            sett(glOmelette=True),
+        ], [say("dad", "Seconds? There's seven thousand eggs' worth left.")]),
+    ]
+    S["council10"] = [
+        iff({"stage": "g100"}, [
+            mood("tender"),
+            n("By the fire, Nan has lit seven lanterns in a row along the ridge. One for each chair at the round table."),
+            say("nan", "When you were small, the Light was a scary thing that happened to you. Now look at you. You decide what it does."),
+            say("nan", "Whatever happens up there, I'm proud of you. Go on. They're waiting."),
+            say(LEE, "Ready, Charlee?"),
+            n("Charlee sneezes, decisively."),
+            {"army": "gl-spire", "win": [run("armyWon")], "lose": [n("The realms fall back to the ridge and regroup. Nan relights the lanterns. Try again.")]},
+        ]),
+    ]
+    S["armyWon"] = [
+        mood("hope"),
+        n("The Gloam's army breaks and scatters across the grey plain. The gate of the Grey Spire swings open."),
+        fade("Up the Grey Spire."),
+        goto(TOP, 7, 10, "up"),
+        stage("g103"),
+    ]
+
+    # ---------------- Lord Umbrax ----------------
+    S["umbraxLast"] = [
+        iff({"stage": "g103"}, [
+            mood("dread"),
+            n("At the very top of the Spire, beside a pool of grey light, Lord Umbrax is waiting."),
+            say("umbrax", "Orla. Daddy. Jude. Loughlan. Granny. Grandad. Nan Tilly. I know all their names, boy. Every one of them, I can turn grey."),
+            say(LEE, "You can't. Light can only be given. You taught me that, really. You and Nan."),
+            n("Behind Lee, one by one, the seven lanterns of the council float up the stairs. And a golden dog stands at his side."),
+            iff(KADE_WITH, [{"battle": "gl-umbrax-k", "win": [run("umbraxEnd")]}], [{"battle": "gl-umbrax", "win": [run("umbraxEnd")]}]),
+        ]),
+    ]
+    S["umbraxEnd"] = [
+        mood("tender"),
+        n("Lord Umbrax kneels on the grey floor. There's no fight left in him. He looks very small, and very tired."),
+        iff({"flag": "glUmbraxSpark"}, [n("The tiny speck of colour Nan gave back to him is still there, in his eyes.")]),
+        choose("How does it end for Lord Umbrax?",
+               opt("Give him a spark of light, to start again", [
+                   n("God Lee kneels down and holds out one hand. In it, a spark, no bigger than a firefly."),
+                   say(LEE, "It's given. So nobody can take it off you. Not even you."),
+                   n("Umbrax takes it. His fingers turn pink. He stares at them as if he's never seen a hand before."),
+                   sett(glEndSpark=True),
+               ]),
+               opt("Seal him somewhere quiet, where he can't hurt anyone", [
+                   n("God Lee draws a circle of light round him. It hardens into a little round room with one window, on a quiet island far out at sea, with a bed and a kettle and a shelf of books."),
+                   say(LEE, "You'll be safe there. And so will everyone else."),
+                   sett(glEndSeal=True),
+               ]),
+               opt("Leave him alone in the grey", [
+                   n("God Lee turns away. Behind him, Lord Umbrax sits alone in the grey, with nothing at all."),
+                   sett(glEndGrey=True),
+               ])),
+        n("All across the Gloam, the needle spires crack and crumble. Colour comes flooding back into the land like a tide coming in: green, then gold, then blue."),
+        iff({"flag": "glEndSpark"}, [
+            n("Much later, people say, there was a quiet grey-haired man who helped out in a tea shop on Cloudspire. He washed the cups very carefully. Sometimes Nan Tilly sat with him, and they didn't say much, and that was enough."),
+        ]),
+        iff({"flag": "glEndSeal"}, [
+            n("Far out at sea, a little round room glows on a rock. Every week, a boat leaves tea and books on its step. Every week, the empty cups are washed and waiting."),
+        ]),
+        iff({"flag": "glEndGrey"}, [
+            n("Somewhere at the heart of the old Gloam, one patch of grey never quite goes away. Nobody goes there. Nan visits once, and comes back very quiet."),
+        ]),
+        say(LEE, "Nan. Hold out your hand."),
+        n("God Lee puts a spark of light into Nan Tilly's palm. Her own light, the colour of tea and toast."),
+        n("Nan looks at it. Then she looks at the cold kettle by the door. The kettle starts to whistle."),
+        say("nan", "Oh, that's MUCH better."),
+        fade("Home."),
+        run("lanternNight2"),
+    ]
+
+    # ---------------- the second Lantern Night ----------------
+    S["lanternNight2"] = [
+        sett(light="night"),
+        goto(PB, 16, 13, "up"),
+        stage("g108"),
+        mood("hope"),
+        n("Puddlebrook holds a second Lantern Night. The bunting is up. The square is packed. The grey has gone from Mrs Crumb's blue door, and she's painted it again anyway, bluer than ever."),
+        n("Hetty from Greyford is here, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."),
+        iff({"flag": "glSkyeHome"}, [
+            n("At his gate, Mr Pottle and his daughter do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""),
+        ], [
+            n("At his gate, Mr Pottle sits by his daughter's chair. Her eyes flicker open. She looks at him. Then, slowly, she tips a hat that isn't there."),
+            n("Then they do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""),
+        ]),
+    ]
+    S["bertram2"] = [
+        iff({"stage": "g108", "not": "glBertramLit"}, [
+            say("bertram", "Lee. I mean... God Lee. Would you... would you light my lantern? Only if it's no trouble. I'll understand if it's trouble."),
+            n("God Lee touches the lantern. It lights gold. Then every lantern in Puddlebrook lights at once, every colour there is."),
+            say("bertram", "Oh. Oh, it's beautiful. I'm not crying. I'm a bit crying."),
+            sfx("squeal"),
+            sett(glBertramLit=True),
+        ], [say("bertram", "Still a bit crying.")]),
+    ]
+    S["orlaWall"] = [
+        iff({"stage": "g108", "flag": "glBertramLit"}, [
+            mood("tender"),
+            n("Orla is sitting on the harbour wall, in the same spot as before. Lee sits down next to her."),
+            n("She hands him a note, folded very small. In her neat solicitor's handwriting:"),
+            n("\"SMALL PRINT. One: told you to come home. Two: you did.\""),
+            say(LEE, "Clause three?"),
+            say("mum", "Bring the dog. You did that too."),
+            n("Charlee puts his head on both their laps at once."),
+            n("Then, from the old quarry, comes a sound like a great big crack."),
+            stage("g109"),
+            mood(""),
+            fade("The old quarry."),
+            goto(QY, 4, 8, "right"),
+            run("hatch"),
+        ], [say("mum", "Go and light Bertram's lantern first. He's been waiting all year.")]),
+    ]
+
+    # ---------------- the egg ----------------
+    S["hatch"] = [
+        n("In the middle of the quarry sits the star-stone, where Charlee always used to lie. It isn't grey any more. It's glowing. And it has a crack running right round it."),
+        n("It was never a stone at all. It was an egg. Kept warm all this time under a golden dog's paws. The biggest egg in the world."),
+        n("Everyone comes running down the quarry path. Daddy gets there first. He is holding a frying pan."),
+        say("jude", "DADDY, NO!"),
+        n("The egg splits open. Out climbs something shining and new, with wings like stained glass. It shakes itself, blinks at everyone, and sings one clear note that makes every lantern in Puddlebrook glow brighter."),
+        say(LEE, "A Starwing."),
+        {"kith": {"species": "mistwing", "level": 20, "id": "gl-starwing", "name": "Starwing", "temperament": "bold"}},
+        n("Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had turned into a bird."),
+        n("He sits down on a rock and cries like his heart would break. Granny pats his back. Grandad tells him about golf."),
+        n("Then Big Bertram comes puffing down the quarry path, looking for everyone. It's a warm night. He takes off his hat to mop his brow. Underneath, he is as bald as an egg."),
+        n("Daddy stops crying. Instantly. He wipes his nose on his sleeve. He stands up, very slowly, and watches that shining head go by, the way Charlee watches a sausage."),
+        n("Lee sees his face, and knows exactly what's about to happen. Daddy had two dreams. One has just hatched. The other is walking past."),
+        say("dad", "Bertram. Could I ask you a small favour?"),
+        n("The slap rings out across the quarry like a dinner gong. Every lantern in Puddlebrook flickers."),
+        say("bertram", "...Thank you. I think I needed that."),
+        n("Daddy looks up at the stars, perfectly happy."),
+        say("jude", "Do it AGAIN!"),
+        say("dad", "No. Just once in my life. That was the dream."),
+        sett(glFinale=True),
+        fade("THE END"),
+        say("loughlan", "Ba!"),
+        n("Thank you for playing God Lee."),
+        {"end": "gl-finale"},
+    ]
+
+    # ---------------- who stands where ----------------
+    actors.extend([
+        actor("dad-camp", CAMP, 9, 9, "dad", [run("omelette")], {"stage": "g100"}),
+        actor("nan-camp", CAMP, 12, 5, "nan", [run("council10")], {"stage": "g100"}),
+        actor("brakk-camp", CAMP, 18, 6, "brakk", [say("brakk", "Tomorrow, I'm going to hit SO many slabs.")], {"stage": "g100"}),
+        actor("kade-camp", CAMP, 15, 8, "kade", [say("kade", "Pip's with Orla. She's teaching her about small print. Pip loves it. Pip's going to be a solicitor.")], {"stage": "g100", "flag": "glKadeWith"}),
+        actor("umbrax-top", TOP, 7, 4, "scout", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
+        actor("bertram-ln2", PB, 16, 10, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
+        actor("mum-wall", PB, 15, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
+        actor("hetty-ln2", PB, 13, 12, "kid", [say("hetty", "I'm not grey! Look! I'm PINK!")], {"stage": "g108"}, "Hetty"),
+        actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "Bap banap! BAP BANAP!")], {"stage": "g108"}),
+    ])
+    steps.extend([
+        {"map": CAMP, "at": [25, 7], "do": [n("Beyond the camp, the grey plain and the Spire. Talk to Nan when you're ready.")]},
+    ])
+    zones.extend([
+        {"map": TOP, "area": [6, 5, 8, 6], "when": {"stage": "g103"}, "do": [run("umbraxLast")]},
+    ])
+
+    # ---------------- battles ----------------
+    LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
+    KADE_U = unit("kade", "Kade", "kade", "ally", "back", [104, 120], ["baton", "strike"], cast="kade", hp=90, level=17)
+    UMBRAX = lambda: [unit("umbrax", "Lord Umbrax", "scout", "foe", "front", [186, 100], ["baton", "gl.drain"], cast="warden", hp=280, level=19, shield=True),
+                      unit("ug1", "Grey shade", "scout", "foe", "back", [222, 124], ["baton"], cast="warden", hp=60, level=17)]
+    battles.update({
+        "gl-umbrax": {"id": "gl-umbrax", "name": "Lord Umbrax", "backdrop": "yard", "intro": ["Lord Umbrax. The last of the grey."],
+                      "won": "Umbrax kneels", "lost": "The grey closes in", "units": [LEE_U2, CHARLEE_U] + UMBRAX()},
+        "gl-umbrax-k": {"id": "gl-umbrax-k", "name": "Lord Umbrax", "backdrop": "yard", "intro": ["Lord Umbrax. Lee, Charlee and Kade."],
+                        "won": "Umbrax kneels", "lost": "The grey closes in", "units": [LEE_U2, CHARLEE_U, KADE_U] + UMBRAX()},
+    })

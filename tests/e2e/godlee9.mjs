@@ -92,7 +92,7 @@ await expect("together again, over the bridge next", (s) => s.map === "gl-gloam"
 await put(18, 8, "right"); await walk("ArrowRight", 300); await choose(0); await read();
 await expect("Skye goes home; the keep", (s) => s.stage === "g95");
 await put(30, 11, "up"); await walk("ArrowUp", 300); await choose(1); await read(); await read();
-await expect("end of Part 9", (s) => s.stage === "g99");
+await expect("end of Part 9, on to the last battle", (s) => s.stage === "g100");
 const f = await page.evaluate(() => window.__lull.game.flags);
 if (f.glLight !== 4 || !f.glGodLee || !f.glSkyeHome || !f.glUmbraxSpark || !f.glForgaveKade || !f.glGaveAll) fail("Part 9 flags wrong: " + JSON.stringify({ light: f.glLight, god: f.glGodLee, skye: f.glSkyeHome, spark: f.glUmbraxSpark, kade: f.glForgaveKade, all: f.glGaveAll }));
 if (errors.length) fail("page errors: " + errors.slice(0, 5).join(" | "));
