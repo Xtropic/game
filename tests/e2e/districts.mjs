@@ -86,5 +86,22 @@ const f4 = await page.evaluate(() => window.__lull.game.flags.glArchery);
 if (!f4) fail("archery"); else console.log("ok: a hit at the archery range");
 await put(15, 18, "down"); await walk("ArrowDown", 500); await settle(); await read();
 await expect("down the stair to Cloudspire", (s) => s.map === "gl-cloudspire");
+// Greyford's Orchards, Clanghammer's Lower Works, Tidewhistle's Mangrove Walk
+for (const [stage, town, from, dir, district, back, hatAt, hat] of [
+  ["g33", "gl-greyvillage", [11, 1], "ArrowUp", "gl-orchard", [15, 20], [23, 5, "up"], "hat.orchard"],
+  ["g34", "gl-clanghammer", [15, 20], "ArrowDown", "gl-lowerworks", [15, 1], [29, 17, "up"], "hat.foundry"],
+  ["g42", "gl-tidewhistle", [32, 12], "ArrowRight", "gl-mangroves", [1, 10], [27, 10, "left"], "hat.tidewhistle"],
+]) {
+  await flags({ stage, glNeedle: true });
+  await goto(town, from[0], from[1]); await settle(); await read();
+  await walk(dir, 500); await settle(); await read();
+  await expect(`${town} leads to ${district}`, (s) => s.map === district);
+  const [hx, hy, hf] = hatAt; await talkAt(hx + (hf === "left" ? 1 : 0), hy, hf); await read();
+  const got = await page.evaluate((h) => window.__lull.game.flags[h], hat);
+  if (!got) fail(`${district}: ${hat} not found`); else console.log("ok:", hat);
+  const opp = { ArrowUp: "ArrowDown", ArrowDown: "ArrowUp", ArrowRight: "ArrowLeft" }[dir];
+  await put(back[0], back[1], "down"); await walk(opp, 500); await settle(); await read();
+  await expect(`back to ${town}`, (s) => s.map === town);
+}
 if (errors.length) fail("page errors: " + errors.slice(0, 3).join(" | "));
 await browser.close(); server.close();

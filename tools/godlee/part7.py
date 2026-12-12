@@ -100,11 +100,11 @@ def add(G):
         ], [say("mum", "He likes the lamp. Look at him. He likes YOU.")]),
     ]
     S["visitCheck"] = [
-        iff({"atLeast": {"glVisit": 3}}, [run("raid")]),
+        iff({"atLeast": {"glVisit": 3}}, [run("lhRaid")]),
     ]
 
     # ---------------- the raid: the Blaze ----------------
-    S["raid"] = [
+    S["lhRaid"] = [
         fade("Later. The picnic."),
         goto(LH, 12, 9, "down"),
         n("They have the picnic on the grass. Daddy falls asleep in the deckchair with a sandwich on his chest. The sun sparkles on the sea."),

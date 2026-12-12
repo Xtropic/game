@@ -1,0 +1,49 @@
+{
+ "id": "gl-mangroves",
+ "name": "The Mangrove Walk",
+ "music": "town",
+ "legend": {
+  "~": "water",
+  "_": "plank",
+  "T": "tree",
+  "-": "sand",
+  "R": "rock",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "x": "crate",
+  "e": "exit",
+  "p": "flag",
+  ",": "grass"
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~TTTTTTTTT~~~~~~~~~~~~~",
+  "~~TTTTTTTT~~TTTTTTTTT~~~TTTTTTTTT~",
+  "~~TTTTTTTT~~TTTTTTTTT~~~TTTTTTTTT~",
+  "~~TTTTTTTT~~TTTTTTTTT~~~TTTTTTTTT~",
+  "~~TTTTTTTT~~TTTTTTTTT~~~TTTTTTTTT~",
+  "~~TTTTTTTT~~TTTTTTTTT~~~TTTTTTTTT~",
+  "~~TTTTTTTT~~~~~~~~~~~~~~TTTTTTTTT~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~HHHH~~~~",
+  "e_________________________hdhh____",
+  "e________________________________p",
+  "~~~~~~~~~~~~~~_~~~~~__~~~~~~~~~~~~",
+  "~~~~~~~~~~~~--------~_~~~~~~~~~~~~",
+  "~~~TTTTTTTT~--------~_TTTTTTTTTT~~",
+  "~~~TTTTTTTT~--------~~TTTTTTTTTT~~",
+  "~~~TTTTTTTT~-----R--~~TTTTTTTTTT~~",
+  "~~~TTTTTTTT~--------~~TTTTTTTTTT~~",
+  "~~~TTTTTTTT~--------~~TTTTTTTTTT~~",
+  "~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTT~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 10
+  }
+ ]
+}

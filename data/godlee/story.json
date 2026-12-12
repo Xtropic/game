@@ -110,7 +110,12 @@
   "picker": "Sonam, a tea picker",
   "herder": "Dorji the yak herder",
   "archer": "Champion Tashi",
-  "kiteboy": "Pema"
+  "kiteboy": "Pema",
+  "beekeeper": "Old Mother Hesketh",
+  "farmer": "Farmer Pike",
+  "lockkeeper": "Lock-keeper Nell",
+  "founder": "Big Ada the founder",
+  "reefkeeper": "Reef keeper Kai"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -2504,6 +2509,184 @@
    }
   },
   {
+   "id": "or-bees",
+   "map": "gl-orchard",
+   "x": 6,
+   "y": 13,
+   "look": "granny",
+   "talk": [
+    {
+     "run": "orBees"
+    }
+   ],
+   "name": "Old Mother Hesketh"
+  },
+  {
+   "id": "or-farmer",
+   "map": "gl-orchard",
+   "x": 13,
+   "y": 7,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "orFarmer"
+    }
+   ],
+   "name": "Farmer Pike"
+  },
+  {
+   "id": "or-pond",
+   "map": "gl-orchard",
+   "x": 23,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "orPond"
+    }
+   ],
+   "name": "The duck pond"
+  },
+  {
+   "id": "or-hat",
+   "map": "gl-orchard",
+   "x": 23,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findOrchardHat"
+    }
+   ],
+   "when": {
+    "not": "hat.orchard"
+   },
+   "name": "A peg in the cider barn"
+  },
+  {
+   "id": "lw-lock",
+   "map": "gl-lowerworks",
+   "x": 15,
+   "y": 10,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "lwLock"
+    }
+   ],
+   "name": "Lock-keeper Nell"
+  },
+  {
+   "id": "lw-screw",
+   "map": "gl-lowerworks",
+   "x": 27,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "lwScrew"
+    }
+   ],
+   "name": "The giant screw"
+  },
+  {
+   "id": "lw-foundry",
+   "map": "gl-lowerworks",
+   "x": 7,
+   "y": 9,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "lwFoundry"
+    }
+   ],
+   "name": "Big Ada the founder"
+  },
+  {
+   "id": "lw-gears",
+   "map": "gl-lowerworks",
+   "x": 24,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "lwGears"
+    }
+   ],
+   "name": "A workbench"
+  },
+  {
+   "id": "lw-hat",
+   "map": "gl-lowerworks",
+   "x": 29,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findFoundryHat"
+    }
+   ],
+   "when": {
+    "not": "hat.foundry"
+   },
+   "name": "A hook by the canal"
+  },
+  {
+   "id": "mg-kai",
+   "map": "gl-mangroves",
+   "x": 10,
+   "y": 10,
+   "look": "tidewhistler1",
+   "talk": [
+    {
+     "run": "mgKai"
+    }
+   ],
+   "name": "Reef keeper Kai"
+  },
+  {
+   "id": "mg-mud",
+   "map": "gl-mangroves",
+   "x": 14,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "mgMud"
+    }
+   ],
+   "name": "The mudflat"
+  },
+  {
+   "id": "mg-seagrass",
+   "map": "gl-mangroves",
+   "x": 21,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "mgSeagrass"
+    }
+   ],
+   "name": "Something in the seagrass"
+  },
+  {
+   "id": "mg-hat",
+   "map": "gl-mangroves",
+   "x": 27,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findBellCap"
+    }
+   ],
+   "when": {
+    "not": "hat.tidewhistle"
+   },
+   "name": "The reef keeper's door"
+  },
+  {
    "id": "te-monk",
    "map": "gl-terraces",
    "x": 22,
@@ -4339,6 +4522,193 @@
       "x": 6,
       "y": 3,
       "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "at": [
+    11,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-orchard",
+      "x": 15,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "at": [
+    12,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-orchard",
+      "x": 16,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-orchard",
+   "at": [
+    15,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-greyvillage",
+      "x": 11,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-orchard",
+   "at": [
+    16,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-greyvillage",
+      "x": 12,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    15,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lowerworks",
+      "x": 15,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    16,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lowerworks",
+      "x": 16,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lowerworks",
+   "at": [
+    15,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-clanghammer",
+      "x": 15,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lowerworks",
+   "at": [
+    16,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-clanghammer",
+      "x": 16,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    33,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mangroves",
+      "x": 1,
+      "y": 10,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mangroves",
+   "at": [
+    0,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 32,
+      "y": 12,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mangroves",
+   "at": [
+    0,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 32,
+      "y": 12,
+      "facing": "left"
      }
     }
    ]
@@ -8520,26 +8890,15 @@
   ],
   "raid": [
    {
-    "fade": "Later. The picnic."
-   },
-   {
-    "goto": {
-     "map": "gl-lighthouse",
-     "x": 12,
-     "y": 9,
-     "facing": "down"
-    }
+    "mood": "dread"
    },
    {
     "say": "",
-    "text": "They have the picnic on the grass. Daddy falls asleep in the deckchair with a sandwich on his chest. The sun sparkles on the sea."
+    "text": "The cheering stops. A shadow slides over the arena. Then another, and another."
    },
    {
     "say": "",
-    "text": "Then the sun goes behind something. Not a cloud. A grey ship, coming out of the haze. Then another. Then four more."
-   },
-   {
-    "mood": "tension"
+    "text": "Grey ships. Five of them, humming, hanging over the stands. Where their shadows fall, the flags go grey, the crowd's coats go grey, the sand goes grey."
    },
    {
     "set": {
@@ -8547,19 +8906,101 @@
     }
    },
    {
-    "say": "",
-    "text": "Grey troopers pour off the ships and up the cliff path. Nan runs out of her cottage with a frying pan."
-   },
-   {
-    "say": "nan",
-    "text": "\"Everyone into the tower! NOW!\""
+    "say": "skarra",
+    "text": "\"There you are, little inventor. Puddlebrook's very proud of you. They told everyone who'd listen where you'd gone.\""
    },
    {
     "say": "",
-    "text": "Orla grabs Jude. Daddy grabs the picnic basket, then drops it and grabs the deckchair, then drops that and grabs Jude too. But the pram, with Loughlan in it, is still on the grass."
+    "text": "Troopers drop on ropes into the stands. People scream and run."
    },
    {
-    "stage": "g72"
+    "if": {
+     "flag": "glFamilyCome"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "And Jude, who has never been scared of anything in his life, climbs straight over the barrier and toddles into the middle of the arena shouting 'LEAVE MY LEE ALONE!'"
+     },
+     {
+      "say": "",
+      "text": "Skarra looks down at Jude. Then up at Orla, white-faced in the front row with the baby. Then back at Lee. Something clicks behind her eyes."
+     },
+     {
+      "say": "skarra",
+      "text": "\"Well. Now I know what matters to you.\""
+     },
+     {
+      "say": "",
+      "text": "Daddy vaults the barrier, scoops Jude up under one arm like a rugby ball, and runs."
+     }
+    ]
+   },
+   {
+    "choose": "Troopers are in the stands, and Skarra is heading for her ship. What does Lee do?",
+    "options": [
+     {
+      "label": "Save the crowd",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Charlee! The stands!\""
+       },
+       {
+        "set": {
+         "glSaveCrowd": true
+        }
+       },
+       {
+        "battle": "gl-armada",
+        "win": [
+         {
+          "say": "",
+          "text": "The troopers are tangled in their own ropes. Families are getting out by the far gate. Above, Skarra's ship turns away into the clouds."
+         },
+         {
+          "run": "nanShield"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Chase Skarra",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"She's getting away! Charlee, come on!\""
+       },
+       {
+        "set": {
+         "glChaseSkarra": true
+        }
+       },
+       {
+        "battle": "gl-skarra-chase",
+        "win": [
+         {
+          "say": "",
+          "text": "Skarra leaps for a rope ladder and is hauled up into her ship. But a scrap of map tears off in Lee's hand: a coastline, and a ring drawn round a town on a shell."
+         },
+         {
+          "set": {
+           "glClue": true
+          }
+         },
+         {
+          "say": "rhea",
+          "text": "\"A clue! But the crowd...\""
+         },
+         {
+          "run": "nanShield"
+         }
+        ]
+       }
+      ]
+     }
+    ]
    }
   ],
   "nanShield": [
@@ -14060,9 +14501,53 @@
     },
     "then": [
      {
-      "run": "raid"
+      "run": "lhRaid"
      }
     ]
+   }
+  ],
+  "lhRaid": [
+   {
+    "fade": "Later. The picnic."
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 12,
+     "y": 9,
+     "facing": "down"
+    }
+   },
+   {
+    "say": "",
+    "text": "They have the picnic on the grass. Daddy falls asleep in the deckchair with a sandwich on his chest. The sun sparkles on the sea."
+   },
+   {
+    "say": "",
+    "text": "Then the sun goes behind something. Not a cloud. A grey ship, coming out of the haze. Then another. Then four more."
+   },
+   {
+    "mood": "tension"
+   },
+   {
+    "set": {
+     "light": "ash"
+    }
+   },
+   {
+    "say": "",
+    "text": "Grey troopers pour off the ships and up the cliff path. Nan runs out of her cottage with a frying pan."
+   },
+   {
+    "say": "nan",
+    "text": "\"Everyone into the tower! NOW!\""
+   },
+   {
+    "say": "",
+    "text": "Orla grabs Jude. Daddy grabs the picnic basket, then drops it and grabs the deckchair, then drops that and grabs Jude too. But the pram, with Loughlan in it, is still on the grass."
+   },
+   {
+    "stage": "g72"
    }
   ],
   "pram": [
@@ -17249,6 +17734,385 @@
    {
     "say": "herder",
     "text": "\"And we're terrible at swimming. Everybody's good at something.\""
+   }
+  ],
+  "orBees": [
+   {
+    "if": {
+     "stage": "g32",
+     "not": "glNeedle"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The beehives hum. The orchard is green here, though the village below has gone grey."
+     },
+     {
+      "say": "beekeeper",
+      "text": "\"The bees won't fly down to the village. They know something's wrong. Bees always know.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "glBees"
+      },
+      "then": [
+       {
+        "say": "beekeeper",
+        "text": "\"Back again? Watch the one by the door. She's doing her dance.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "beekeeper",
+        "text": "\"Come and see, but slowly. Bees don't like quick.\""
+       },
+       {
+        "say": "",
+        "text": "On the comb, one bee is running in a little figure of eight, waggling her body hard on the straight part. Others crowd round her."
+       },
+       {
+        "say": "rhea",
+        "text": "\"The waggle dance! She's telling the others where the flowers are. The direction of the straight run, compared to straight up, is the direction to fly compared to the Sun.\""
+       },
+       {
+        "say": "beekeeper",
+        "text": "\"And the longer she waggles, the further away the flowers. A map, in a dance, in the dark.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"Bees can see ultraviolet, too. Lots of flowers have stripes we can't see that point the bees to the middle, like landing lights.\""
+       },
+       {
+        "set": {
+         "glBees": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "orFarmer": [
+   {
+    "if": {
+     "stage": "g32",
+     "not": "glNeedle"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Farmer Pike stands among his apple trees, grey and still, a basket in his hands."
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "glApple"
+      },
+      "then": [
+       {
+        "say": "farmer",
+        "text": "\"Every tree in this orchard's a copy of an older one. Some of them go back hundreds of years.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "farmer",
+        "text": "\"Have an apple, young man. Go on. Bramleys, best for pies.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"If I planted a pip from this, I wouldn't get the same apple, would I? Every pip's a new mix, like brothers and sisters.\""
+       },
+       {
+        "say": "farmer",
+        "text": "\"Sharp lad. Plant a pip and you'll get something new and usually sour. To get the same apple you take a cutting and graft it onto another tree's roots. Every tree of one kind of apple is a copy of the very first.\""
+       },
+       {
+        "say": "",
+        "text": "Charlee gets an apple too. He carries it around very carefully for a while, then buries it."
+       },
+       {
+        "say": "farmer",
+        "text": "\"And that's how you get a wild apple tree, in about ten years.\""
+       },
+       {
+        "set": {
+         "glApple": true
+        }
+       },
+       {
+        "toast": "An apple for the road"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "orPond": [
+   {
+    "say": "",
+    "text": "Ducks paddle on the pond, and their feet go round under the water like little orange propellers."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Duck feet never feel the cold. The warm blood going down to them passes the cold blood coming back up, and warms it on the way, so hardly any heat gets lost.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee puts one paw in the pond, takes it out, and gives the ducks a look of deep respect."
+   }
+  ],
+  "findOrchardHat": [
+   {
+    "say": "",
+    "text": "In the cider barn, on a peg beside the apple press: a big red bobble hat, knitted from scratchy farm wool."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Farmer Pike's got another one on. He won't miss it.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.orchard": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: the farmer's bobble hat!"
+   }
+  ],
+  "lwLock": [
+   {
+    "if": {
+     "flag": "glLock"
+    },
+    "then": [
+     {
+      "say": "lockkeeper",
+      "text": "\"Up she goes, down she goes. Water does all the lifting.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "lockkeeper",
+      "text": "\"Watch this, lad. Barge coming up.\""
+     },
+     {
+      "say": "",
+      "text": "A barge floats into the lock between the two great gates. The bottom gate swings shut behind it. The lock-keeper opens a little sluice in the top gate."
+     },
+     {
+      "say": "",
+      "text": "Water pours in. Slowly, the barge rises, up and up, until it's level with the higher canal. The top gate swings open, and the barge floats out."
+     },
+     {
+      "say": "rhea",
+      "text": "\"A lock! Boats can't go up a hill, so you bring the hill to the boat. Fill the box with water and the boat floats up with it.\""
+     },
+     {
+      "say": "lockkeeper",
+      "text": "\"Never needs a single horse. Just patience, and two good gates.\""
+     },
+     {
+      "set": {
+       "glLock": true
+      }
+     }
+    ]
+   }
+  ],
+  "lwScrew": [
+   {
+    "say": "",
+    "text": "A giant screw, wider than a cart, turns slowly inside a long tube. At the bottom, it dips into the canal. At the top, water spills out into a channel."
+   },
+   {
+    "say": "rhea",
+    "text": "\"An Archimedes screw! Every turn scoops up a bit of water and carries it up the thread. It's named after Archimedes, who wrote about it over two thousand years ago.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Farms still use them to lift water. And some rivers have them running backwards, turned by the water to make electricity. They turn so slowly that fish can swim down through them and come out fine.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee watches the water climb the screw for a very long time, as if it's cheating."
+   }
+  ],
+  "lwFoundry": [
+   {
+    "if": {
+     "flag": "glFoundry"
+    },
+    "then": [
+     {
+      "say": "founder",
+      "text": "\"Mind the sparks! Bronze today, it's bell week.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "founder",
+      "text": "\"Into the foundry, quick, before you let the heat out!\""
+     },
+     {
+      "say": "",
+      "text": "Inside, it's hotter than summer. A crucible of molten metal glows orange-white, and Big Ada pours it into a mould shaped like a bell."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Is that bronze? Copper and tin melted together?\""
+     },
+     {
+      "say": "founder",
+      "text": "\"Nine parts copper, one part tin, near enough. Copper on its own's too soft. A bit of tin and it's hard and it rings. That's why bells are bronze.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"People found that out over five thousand years ago. There's a whole age named after it.\""
+     },
+     {
+      "say": "founder",
+      "text": "\"The Bronze Age. My great-great-great-great-great-grandad probably started it. He was always mixing things.\""
+     },
+     {
+      "set": {
+       "glFoundry": true
+      }
+     }
+    ]
+   }
+  ],
+  "lwGears": [
+   {
+    "say": "",
+    "text": "On the workbench: two gears, one big, one small, meshed together. Lee turns the big one once. The small one whizzes round four times."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Big gear has four times the teeth, so the little one goes four times as fast. Swap them over and you go slower, but much stronger. That's how a bike's gears work.\""
+   }
+  ],
+  "findFoundryHat": [
+   {
+    "say": "",
+    "text": "Hung on a hook by the canal: a thick grey knitted cap, a bit singed at the edges."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A foundry cap. Wool doesn't catch fire easily, it just chars. That's why they wear it.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.foundry": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: a singed foundry cap!"
+   }
+  ],
+  "mgKai": [
+   {
+    "if": {
+     "flag": "glMangrove"
+    },
+    "then": [
+     {
+      "say": "reefkeeper",
+      "text": "\"Mind the mudskippers. They've got right of way.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "reefkeeper",
+      "text": "\"Welcome to the mangroves! Trees that live in the sea. Nothing else would dare.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"They stand on their roots like stilts, like the houses in Tidewhistle. And see those little spikes sticking up out of the mud? They're roots too. They breathe for the tree, because the mud has hardly any air in it.\""
+     },
+     {
+      "say": "reefkeeper",
+      "text": "\"And they drink sea water, and keep the salt out. The roots slow the waves down, too. The mangroves protect Tidewhistle from storms. Nobody thanks them.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Thank you, mangroves.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee barks at a mangrove, politely."
+     },
+     {
+      "set": {
+       "glMangrove": true
+      }
+     }
+    ]
+   }
+  ],
+  "mgMud": [
+   {
+    "say": "",
+    "text": "On the mudflat, little fish are walking. Actually walking, on their front fins, and one has climbed onto a root to look about."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Mudskippers! Fish that come out of the water. They breathe through their skin and the lining of their mouth, as long as they stay wet. They roll in puddles to keep damp.\""
+   },
+   {
+    "say": "",
+    "text": "A tiny crab is waving one enormous claw, much bigger than the other, at nobody in particular."
+   },
+   {
+    "say": "rhea",
+    "text": "\"And a fiddler crab! The males wave the big claw to show off. It's half its body weight.\""
+   }
+  ],
+  "mgSeagrass": [
+   {
+    "say": "",
+    "text": "Through the clear water, in the waving seagrass, something tiny and curly is holding on with its tail."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A seahorse! And it's the dad who has the babies. The mum gives him the eggs and he carries them in a pouch until they hatch.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Daddy would love this. He'd want a pouch.\""
+   }
+  ],
+  "findBellCap": [
+   {
+    "say": "",
+    "text": "Hanging from the reef keeper's door: a knitted cap with tiny bells sewn round the brim. It jingles."
+   },
+   {
+    "say": "reefkeeper",
+    "text": "\"Take it. In the fog, people wear them so they don't bump into each other.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.tidewhistle": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: a jingling bell cap!"
    }
   ]
  }

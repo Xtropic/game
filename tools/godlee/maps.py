@@ -231,6 +231,7 @@ house(gv, 3, 2, 5, 3, 5); house(gv, 15, 2, 5, 3, 17); house(gv, 4, 10, 4, 3, 5);
 gv.rect(1, 7, 22, 8, "."); gv.rect(11, 5, 12, 13, "."); gv.put(11, 7, "w")
 gv.put(14, 12, "p")                                                            # the swing
 gv.rect(13, 13, 15, 13, "f"); gv.put(0, 7, "e"); gv.put(23, 8, "e")
+gv.rect(11, 1, 12, 4, "."); gv.put(11, 0, "e"); gv.put(12, 0, "e")   # the lane north to the orchards
 save("gl-greyvillage", "Greyford", "town", LEGEND_GREY, gv, (1, 7))
 
 # ---------------- Clanghammer: a forge town in the mountains ----------------
@@ -245,6 +246,7 @@ house(ch, 3, 9, 5, 3, 5); house(ch, 24, 9, 5, 3, 26); house(ch, 4, 15, 4, 3, 5);
 ch.put(12, 12, "L"); ch.put(19, 12, "L"); ch.rect(13, 14, 18, 14, "x")
 ch.rect(14, 8, 17, 20, "."); ch.rect(1, 11, 30, 11, "."); ch.rect(26, 18, 29, 19, "~")
 ch.put(0, 11, "e"); ch.put(31, 11, "e")
+ch.rect(14, 20, 17, 20, ":"); ch.put(15, 21, "e"); ch.put(16, 21, "e")   # the stair down to the Lower Works
 save("gl-clanghammer", "Clanghammer", "caves", LEGEND_CH, ch, (1, 11))
 # ---------------- Part 4: Marisol's ship, Tidewhistle on its shell, the bell hall ----------------
 LEGEND_SEA = {"~": "water", "_": "plank", "x": "crate", "p": "flag", "e": "exit", "S": "stonewall", "b": "bed"}
@@ -274,6 +276,7 @@ tw.rect(30, 12, 33, 12, "_"); tw.rect(31, 13, 33, 16, "S")                      
 for (x, y) in [(9, 4), (24, 4), (3, 11), (30, 9)]: tw.put(x, y, "T")
 tw.rect(4, 12, 29, 12, "."); tw.rect(16, 7, 16, 21, ".")
 tw.put(16, 10, "p"); tw.put(16, 21, "R")
+tw.put(33, 12, "e")                                                  # the boardwalk east to the mangroves
 save("gl-tidewhistle", "Tidewhistle", "town", LEGEND_TW, tw, (1, 12))
 
 LEGEND_BELL = {"#": "iwall", "_": "plank", "o": "boiler", "k": "shelf", "e": "exit", "x": "crate"}
@@ -519,4 +522,50 @@ km.rect(16, 10, 26, 10, "."); km.rect(4, 6, 15, 6, "."); km.rect(15, 6, 15, 10, 
 for (x, y) in [(29, 3), (3, 16), (30, 16), (19, 15)]: km.put(x, y, "R")
 for (x, y) in [(28, 6), (4, 12)]: km.put(x, y, "T")
 save("gl-kitemeadow", "The Kite Meadow", "town", LEGEND_KM, km, (15, 17))
+
+# ---------------- Greyford's Orchards: up the lane north. Apple rows, the beehives, the cider barn, the duck pond ----------------
+LEGEND_OR = {"T": "tree", ",": "grass", ".": "path", "H": "roof", "h": "wall", "d": "door", "f": "fence", "x": "crate",
+             "m": "flowers", "~": "water", "e": "exit", "R": "rock", "o": "tree"}
+orc = G(32, 22, ",")
+orc.rect(0, 0, 31, 0, "T"); orc.rect(0, 0, 0, 21, "T"); orc.rect(31, 0, 31, 21, "T"); orc.rect(0, 21, 31, 21, "T")
+orc.rect(15, 21, 16, 21, "e"); orc.rect(15, 3, 16, 20, ".")
+for y in range(3, 19, 3):                       # apple trees in rows
+    for x in range(3, 13, 3): orc.put(x, y, "o")
+    for x in range(19, 29, 3): orc.put(x, y, "o")
+house(orc, 20, 1, 6, 3, 22); orc.rect(20, 4, 25, 4, ",")       # the cider barn
+orc.rect(4, 15, 8, 15, "x")                                   # the beehives in a row
+orc.rect(3, 14, 9, 14, "f"); orc.rect(3, 16, 9, 16, "f")
+orc.rect(21, 15, 26, 18, "~"); orc.put(23, 14, "R")           # the duck pond
+orc.rect(17, 10, 29, 10, "."); orc.rect(2, 10, 14, 10, "."); orc.rect(22, 4, 22, 9, ".")
+orc.rect(2, 19, 6, 20, "m")
+save("gl-orchard", "Greyford Orchards", "town", LEGEND_OR, orc, (15, 19))
+
+# ---------------- Clanghammer's Lower Works: down the stair. The canal and its lock, the Archimedes screw, the foundry ----------------
+LEGEND_LW = {"R": "rock", ":": "cobble", ".": "path", "H": "roof", "h": "wall", "d": "door", "S": "stonewall", "o": "boiler",
+             "x": "crate", "s": "steps", "e": "exit", "~": "water", "_": "plank", "L": "stall"}
+lw = G(32, 20, ":")
+lw.rect(0, 0, 31, 0, "R"); lw.rect(0, 19, 31, 19, "R"); lw.rect(0, 0, 0, 19, "R"); lw.rect(31, 0, 31, 19, "R")
+lw.rect(14, 0, 17, 1, "s"); lw.put(15, 0, "e"); lw.put(16, 0, "e")
+lw.rect(1, 12, 30, 15, "~")                                    # the canal
+lw.rect(12, 12, 12, 15, "S"); lw.rect(19, 12, 19, 15, "S")      # the lock gates
+lw.rect(13, 11, 18, 11, "_"); lw.put(15, 13, "x")               # the lock-keeper's walk; a barge in the lock
+lw.rect(3, 3, 10, 7, "H"); lw.rect(3, 8, 10, 8, "h"); lw.put(6, 8, "d"); lw.rect(4, 4, 9, 6, "o")  # the foundry
+lw.rect(3, 4, 3, 7, "S"); lw.rect(10, 4, 10, 7, "S")
+lw.rect(26, 3, 26, 11, "o"); lw.put(26, 12, "~")                # the great Archimedes screw, lifting water from the canal
+house(lw, 21, 3, 4, 3, 22); lw.put(24, 9, "L"); lw.put(8, 10, "x"); lw.put(9, 10, "x"); lw.put(28, 17, "x")
+lw.rect(1, 16, 30, 18, ":"); lw.rect(13, 16, 18, 16, "_")
+save("gl-lowerworks", "The Lower Works", "caves", LEGEND_LW, lw, (15, 2))
+
+# ---------------- Tidewhistle's Mangrove Walk: the boardwalk east. Mangroves on their stilt roots, mudflats, seagrass ----------------
+LEGEND_MG = {"~": "water", "_": "plank", "T": "tree", "-": "sand", "R": "rock", "H": "roof", "h": "wall", "d": "door",
+             "x": "crate", "e": "exit", "p": "flag", ",": "grass"}
+mg = G(34, 20, "~")
+mg.rect(0, 9, 33, 10, "_"); mg.put(0, 9, "e"); mg.put(0, 10, "e")   # the boardwalk
+for (x0, y0, x1, y1) in [(2, 2, 9, 7), (12, 1, 20, 6), (24, 2, 32, 7), (3, 13, 10, 17), (22, 13, 31, 18)]:
+    mg.rect(x0, y0, x1, y1, "T")                                   # mangrove thickets
+mg.rect(12, 12, 19, 17, "-"); mg.rect(14, 11, 14, 11, "_")          # the mudflat
+mg.rect(20, 11, 21, 11, "_"); mg.rect(21, 12, 21, 13, "_")
+house(mg, 26, 8, 4, 2, 27); mg.rect(26, 8, 29, 8, "H")               # the reef keeper's stilt hut, over the boardwalk end
+mg.put(33, 10, "p"); mg.put(17, 15, "R")
+save("gl-mangroves", "The Mangrove Walk", "town", LEGEND_MG, mg, (1, 10))
 print("God Lee maps written")

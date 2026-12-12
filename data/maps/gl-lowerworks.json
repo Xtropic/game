@@ -1,0 +1,51 @@
+{
+ "id": "gl-lowerworks",
+ "name": "The Lower Works",
+ "music": "caves",
+ "legend": {
+  "R": "rock",
+  ":": "cobble",
+  ".": "path",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "S": "stonewall",
+  "o": "boiler",
+  "x": "crate",
+  "s": "steps",
+  "e": "exit",
+  "~": "water",
+  "_": "plank",
+  "L": "stall"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRseesRRRRRRRRRRRRRR",
+  "R:::::::::::::ssss:::::::::::::R",
+  "R::::::::::::::::::::::::::::::R",
+  "R::HHHHHHHH::::::::::HHHH:o::::R",
+  "R::SooooooS::::::::::HHHH:o::::R",
+  "R::SooooooS::::::::::hdhh:o::::R",
+  "R::SooooooS:::::::::::::::o::::R",
+  "R::SHHHHHHS:::::::::::::::o::::R",
+  "R::hhhdhhhh:::::::::::::::o::::R",
+  "R:::::::::::::::::::::::L:o::::R",
+  "R:::::::xx::::::::::::::::o::::R",
+  "R::::::::::::______:::::::o::::R",
+  "R~~~~~~~~~~~S~~~~~~S~~~~~~~~~~~R",
+  "R~~~~~~~~~~~S~~x~~~S~~~~~~~~~~~R",
+  "R~~~~~~~~~~~S~~~~~~S~~~~~~~~~~~R",
+  "R~~~~~~~~~~~S~~~~~~S~~~~~~~~~~~R",
+  "R::::::::::::______::::::::::::R",
+  "R::::::::::::::::::::::::::::::R",
+  "R::::::::::::::::::::::::::::::R",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 15,
+   "y": 2
+  }
+ ]
+}

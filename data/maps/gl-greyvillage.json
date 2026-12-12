@@ -16,11 +16,11 @@
   "R": "rock"
  },
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
-  "T,,,,,,,,,,,,,,,,,,,,,,T",
-  "T,,HHHHH,,,,,,,HHHHH,,,T",
-  "T,,HHHHH,,,,,,,HHHHH,,,T",
-  "T,,hhdhh,,,,,,,hhdhh,,,T",
+  "TTTTTTTTTTTeeTTTTTTTTTTT",
+  "T,,,,,,,,,,..,,,,,,,,,,T",
+  "T,,HHHHH,,,..,,HHHHH,,,T",
+  "T,,HHHHH,,,..,,HHHHH,,,T",
+  "T,,hhdhh,,,..,,hhdhh,,,T",
   "T,,,,,,,,,,..,,,,,,,,,,T",
   "T,,,,,,,,,,..,,,,,,,,,,T",
   "e..........w...........T",

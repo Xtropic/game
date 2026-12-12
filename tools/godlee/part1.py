@@ -64,7 +64,13 @@ goals = {
     "g12": {SH: [2, 5]},
 }
 
-S = {}
+class Scripts(dict):
+    """Scripts by name. Two parts defining the same name would silently replace one another (Part 7's "raid" once
+    replaced Part 2's), so a repeated name is an error."""
+    def __setitem__(self, k, v):
+        assert k not in self, f"script {k!r} defined twice"
+        super().__setitem__(k, v)
+S = Scripts()
 
 # ---------------- the shed: a new game starts here ----------------
 S["opening"] = [

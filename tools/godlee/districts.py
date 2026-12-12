@@ -14,6 +14,9 @@ def add(G):
     cast.update({"grandad": "Grandad", "granny": "Granny", "miller": "Miller Dunn", "monk": "Brother Lungten", "picker": "Sonam, a tea picker",
                  "herder": "Dorji the yak herder", "archer": "Champion Tashi", "kiteboy": "Pema"})
     CS, TE, KM = "gl-cloudspire", "gl-terraces", "gl-kitemeadow"
+    GV, OR, CH, LW, TW, MG = "gl-greyvillage", "gl-orchard", "gl-clanghammer", "gl-lowerworks", "gl-tidewhistle", "gl-mangroves"
+    cast.update({"beekeeper": "Old Mother Hesketh", "farmer": "Farmer Pike", "lockkeeper": "Lock-keeper Nell", "founder": "Big Ada the founder",
+                 "reefkeeper": "Reef keeper Kai"})
 
     # ---------------- ways in and out ----------------
     steps.extend([
@@ -28,6 +31,17 @@ def add(G):
         {"map": CS, "at": [6, 2], "do": [goto(KM, 15, 17, "up")]},
         {"map": KM, "at": [15, 19], "do": [goto(CS, 6, 3, "down")]},
         {"map": KM, "at": [16, 19], "do": [goto(CS, 6, 3, "down")]},
+        {"map": GV, "at": [11, 0], "do": [goto(OR, 15, 20, "up")]},
+        {"map": GV, "at": [12, 0], "do": [goto(OR, 16, 20, "up")]},
+        {"map": OR, "at": [15, 21], "do": [goto(GV, 11, 1, "down")]},
+        {"map": OR, "at": [16, 21], "do": [goto(GV, 12, 1, "down")]},
+        {"map": CH, "at": [15, 21], "do": [goto(LW, 15, 2, "down")]},
+        {"map": CH, "at": [16, 21], "do": [goto(LW, 16, 2, "down")]},
+        {"map": LW, "at": [15, 0], "do": [goto(CH, 15, 20, "up")]},
+        {"map": LW, "at": [16, 0], "do": [goto(CH, 16, 20, "up")]},
+        {"map": TW, "at": [33, 12], "do": [goto(MG, 1, 10, "right")]},
+        {"map": MG, "at": [0, 9], "do": [goto(TW, 32, 12, "left")]},
+        {"map": MG, "at": [0, 10], "do": [goto(TW, 32, 12, "left")]},
     ])
 
     # ---------------- the Harbour ----------------
@@ -228,7 +242,129 @@ def add(G):
         say("herder", "And we're terrible at swimming. Everybody's good at something."),
     ]
 
+    # ---------------- Greyford: the Orchards ----------------
+    GREY = {"stage": "g32", "not": "glNeedle"}
+    S["orBees"] = [
+        iff(GREY, [
+            n("The beehives hum. The orchard is green here, though the village below has gone grey."),
+            say("beekeeper", "The bees won't fly down to the village. They know something's wrong. Bees always know."),
+        ], [
+            iff({"flag": "glBees"}, [say("beekeeper", "Back again? Watch the one by the door. She's doing her dance.")], [
+                say("beekeeper", "Come and see, but slowly. Bees don't like quick."),
+                n("On the comb, one bee is running in a little figure of eight, waggling her body hard on the straight part. Others crowd round her."),
+                say(LEE, "The waggle dance! She's telling the others where the flowers are. The direction of the straight run, compared to straight up, is the direction to fly compared to the Sun."),
+                say("beekeeper", "And the longer she waggles, the further away the flowers. A map, in a dance, in the dark."),
+                say(LEE, "Bees can see ultraviolet, too. Lots of flowers have stripes we can't see that point the bees to the middle, like landing lights."),
+                sett(glBees=True),
+            ]),
+        ]),
+    ]
+    S["orFarmer"] = [
+        iff(GREY, [n("Farmer Pike stands among his apple trees, grey and still, a basket in his hands.")], [
+            iff({"flag": "glApple"}, [say("farmer", "Every tree in this orchard's a copy of an older one. Some of them go back hundreds of years.")], [
+                say("farmer", "Have an apple, young man. Go on. Bramleys, best for pies."),
+                say(LEE, "If I planted a pip from this, I wouldn't get the same apple, would I? Every pip's a new mix, like brothers and sisters."),
+                say("farmer", "Sharp lad. Plant a pip and you'll get something new and usually sour. To get the same apple you take a cutting and graft it onto another tree's roots. Every tree of one kind of apple is a copy of the very first."),
+                n("Charlee gets an apple too. He carries it around very carefully for a while, then buries it."),
+                say("farmer", "And that's how you get a wild apple tree, in about ten years."),
+                sett(glApple=True), toast("An apple for the road"),
+            ]),
+        ]),
+    ]
+    S["orPond"] = [
+        n("Ducks paddle on the pond, and their feet go round under the water like little orange propellers."),
+        say(LEE, "Duck feet never feel the cold. The warm blood going down to them passes the cold blood coming back up, and warms it on the way, so hardly any heat gets lost."),
+        n("Charlee puts one paw in the pond, takes it out, and gives the ducks a look of deep respect."),
+    ]
+    S["findOrchardHat"] = [
+        n("In the cider barn, on a peg beside the apple press: a big red bobble hat, knitted from scratchy farm wool."),
+        say(LEE, "Farmer Pike's got another one on. He won't miss it."), n(HAT),
+        sett(**{"hat.orchard": True}), toast("Hat for Loughlan: the farmer's bobble hat!"),
+    ]
+
+    # ---------------- Clanghammer: the Lower Works ----------------
+    S["lwLock"] = [
+        iff({"flag": "glLock"}, [say("lockkeeper", "Up she goes, down she goes. Water does all the lifting.")], [
+            say("lockkeeper", "Watch this, lad. Barge coming up."),
+            n("A barge floats into the lock between the two great gates. The bottom gate swings shut behind it. The lock-keeper opens a little sluice in the top gate."),
+            n("Water pours in. Slowly, the barge rises, up and up, until it's level with the higher canal. The top gate swings open, and the barge floats out."),
+            say(LEE, "A lock! Boats can't go up a hill, so you bring the hill to the boat. Fill the box with water and the boat floats up with it."),
+            say("lockkeeper", "Never needs a single horse. Just patience, and two good gates."),
+            sett(glLock=True),
+        ]),
+    ]
+    S["lwScrew"] = [
+        n("A giant screw, wider than a cart, turns slowly inside a long tube. At the bottom, it dips into the canal. At the top, water spills out into a channel."),
+        say(LEE, "An Archimedes screw! Every turn scoops up a bit of water and carries it up the thread. It's named after Archimedes, who wrote about it over two thousand years ago."),
+        say(LEE, "Farms still use them to lift water. And some rivers have them running backwards, turned by the water to make electricity. They turn so slowly that fish can swim down through them and come out fine."),
+        n("Charlee watches the water climb the screw for a very long time, as if it's cheating."),
+    ]
+    S["lwFoundry"] = [
+        iff({"flag": "glFoundry"}, [say("founder", "Mind the sparks! Bronze today, it's bell week.")], [
+            say("founder", "Into the foundry, quick, before you let the heat out!"),
+            n("Inside, it's hotter than summer. A crucible of molten metal glows orange-white, and Big Ada pours it into a mould shaped like a bell."),
+            say(LEE, "Is that bronze? Copper and tin melted together?"),
+            say("founder", "Nine parts copper, one part tin, near enough. Copper on its own's too soft. A bit of tin and it's hard and it rings. That's why bells are bronze."),
+            say(LEE, "People found that out over five thousand years ago. There's a whole age named after it."),
+            say("founder", "The Bronze Age. My great-great-great-great-great-grandad probably started it. He was always mixing things."),
+            sett(glFoundry=True),
+        ]),
+    ]
+    S["lwGears"] = [
+        n("On the workbench: two gears, one big, one small, meshed together. Lee turns the big one once. The small one whizzes round four times."),
+        say(LEE, "Big gear has four times the teeth, so the little one goes four times as fast. Swap them over and you go slower, but much stronger. That's how a bike's gears work."),
+    ]
+    S["findFoundryHat"] = [
+        n("Hung on a hook by the canal: a thick grey knitted cap, a bit singed at the edges."),
+        say(LEE, "A foundry cap. Wool doesn't catch fire easily, it just chars. That's why they wear it."), n(HAT),
+        sett(**{"hat.foundry": True}), toast("Hat for Loughlan: a singed foundry cap!"),
+    ]
+
+    # ---------------- Tidewhistle: the Mangrove Walk ----------------
+    S["mgKai"] = [
+        iff({"flag": "glMangrove"}, [say("reefkeeper", "Mind the mudskippers. They've got right of way.")], [
+            say("reefkeeper", "Welcome to the mangroves! Trees that live in the sea. Nothing else would dare."),
+            say(LEE, "They stand on their roots like stilts, like the houses in Tidewhistle. And see those little spikes sticking up out of the mud? They're roots too. They breathe for the tree, because the mud has hardly any air in it."),
+            say("reefkeeper", "And they drink sea water, and keep the salt out. The roots slow the waves down, too. The mangroves protect Tidewhistle from storms. Nobody thanks them."),
+            say(LEE, "Thank you, mangroves."),
+            n("Charlee barks at a mangrove, politely."),
+            sett(glMangrove=True),
+        ]),
+    ]
+    S["mgMud"] = [
+        n("On the mudflat, little fish are walking. Actually walking, on their front fins, and one has climbed onto a root to look about."),
+        say(LEE, "Mudskippers! Fish that come out of the water. They breathe through their skin and the lining of their mouth, as long as they stay wet. They roll in puddles to keep damp."),
+        n("A tiny crab is waving one enormous claw, much bigger than the other, at nobody in particular."),
+        say(LEE, "And a fiddler crab! The males wave the big claw to show off. It's half its body weight."),
+    ]
+    S["mgSeagrass"] = [
+        n("Through the clear water, in the waving seagrass, something tiny and curly is holding on with its tail."),
+        say(LEE, "A seahorse! And it's the dad who has the babies. The mum gives him the eggs and he carries them in a pouch until they hatch."),
+        say(LEE, "Daddy would love this. He'd want a pouch."),
+    ]
+    S["findBellCap"] = [
+        n("Hanging from the reef keeper's door: a knitted cap with tiny bells sewn round the brim. It jingles."),
+        say("reefkeeper", "Take it. In the fog, people wear them so they don't bump into each other."), n(HAT),
+        sett(**{"hat.tidewhistle": True}), toast("Hat for Loughlan: a jingling bell cap!"),
+    ]
+
     actors.extend([
+        # Greyford's Orchards
+        actor("or-bees", OR, 6, 13, "granny", [run("orBees")], None, "Old Mother Hesketh"),
+        actor("or-farmer", OR, 13, 7, "fisher", [run("orFarmer")], None, "Farmer Pike"),
+        actor("or-pond", OR, 23, 13, "glint", [run("orPond")], None, "The duck pond"),
+        actor("or-hat", OR, 23, 4, "glint", [run("findOrchardHat")], {"not": "hat.orchard"}, "A peg in the cider barn"),
+        # Clanghammer's Lower Works
+        actor("lw-lock", LW, 15, 10, "riveter", [run("lwLock")], None, "Lock-keeper Nell"),
+        actor("lw-screw", LW, 27, 10, "glint", [run("lwScrew")], None, "The giant screw"),
+        actor("lw-foundry", LW, 7, 9, "riveter", [run("lwFoundry")], None, "Big Ada the founder"),
+        actor("lw-gears", LW, 24, 8, "glint", [run("lwGears")], None, "A workbench"),
+        actor("lw-hat", LW, 29, 16, "glint", [run("findFoundryHat")], {"not": "hat.foundry"}, "A hook by the canal"),
+        # Tidewhistle's Mangrove Walk
+        actor("mg-kai", MG, 10, 10, "tidewhistler1", [run("mgKai")], None, "Reef keeper Kai"),
+        actor("mg-mud", MG, 14, 13, "glint", [run("mgMud")], None, "The mudflat"),
+        actor("mg-seagrass", MG, 21, 13, "glint", [run("mgSeagrass")], None, "Something in the seagrass"),
+        actor("mg-hat", MG, 27, 10, "glint", [run("findBellCap")], {"not": "hat.tidewhistle"}, "The reef keeper's door"),
         # the Terraces
         actor("te-monk", TE, 22, 13, "fisher", [run("teMonk")], None, "Brother Lungten"),
         actor("te-picker", TE, 10, 16, "baker", [run("tePicker")], None, "Sonam, a tea picker"),
