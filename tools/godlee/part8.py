@@ -209,7 +209,7 @@ def add(G):
         ]),
         sett(glThroughWall=True),
         stage("g89"),
-        {"end": "gl-part8"},
+        run("toGloam"),
     ]
 
     # ---------------- who stands where ----------------

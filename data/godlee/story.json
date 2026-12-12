@@ -100,7 +100,10 @@
   "frostfolk": "A herder",
   "hask": "Captain Hask",
   "rootwarden": "The Root Warden",
-  "patrol": "Armada patrol leader"
+  "patrol": "Armada patrol leader",
+  "umbrax": "Lord Umbrax",
+  "skye": "Skye",
+  "greyone": "A grey person"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -156,7 +159,12 @@
   "g82": "Follow the trail east. Something is buried by the old mound.",
   "g83": "On to the grey wall (east).",
   "g85": "The grey wall. Find a way through.",
-  "g89": ""
+  "g89": "",
+  "g90": "Find the Hall of Doors (the grey building, north of the path).",
+  "g91": "Get through the Hall of Doors.",
+  "g93": "Cross the grey bridge (east).",
+  "g95": "Into the grey keep (east).",
+  "g99": ""
  },
  "goals": {
   "g1": {
@@ -571,6 +579,30 @@
    "gl-greywall": [
     17,
     6
+   ]
+  },
+  "g90": {
+   "gl-gloam": [
+    10,
+    8
+   ]
+  },
+  "g91": {
+   "gl-doors": [
+    13,
+    4
+   ]
+  },
+  "g93": {
+   "gl-gloam": [
+    20,
+    8
+   ]
+  },
+  "g95": {
+   "gl-gloam": [
+    30,
+    11
    ]
   }
  },
@@ -2215,6 +2247,49 @@
     "not": "glWallGuard"
    },
    "name": "A slab guardian"
+  },
+  {
+   "id": "grey1",
+   "map": "gl-gloam",
+   "x": 6,
+   "y": 10,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "greyPerson"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g90",
+     "g91",
+     "g93",
+     "g95"
+    ]
+   },
+   "name": "A grey person"
+  },
+  {
+   "id": "grey2",
+   "map": "gl-gloam",
+   "x": 15,
+   "y": 12,
+   "look": "kid",
+   "talk": [
+    {
+     "say": "",
+     "text": "A grey girl, holding a grey teddy bear. She doesn't blink."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g90",
+     "g91",
+     "g93",
+     "g95"
+    ]
+   },
+   "name": "A grey person"
   }
  ],
  "steps": [
@@ -3311,6 +3386,229 @@
      ]
     }
    ]
+  },
+  {
+   "map": "gl-gloam",
+   "at": [
+    10,
+    7
+   ],
+   "do": [
+    {
+     "run": "hallIn"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    0,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gloam",
+      "x": 10,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    14,
+    4
+   ],
+   "do": [
+    {
+     "run": "lastDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-gloam",
+   "at": [
+    0,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The crack in the wall is behind you. There's no going back now."
+    }
+   ]
+  },
+  {
+   "map": "gl-gloam",
+   "at": [
+    30,
+    10
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": "g95"
+     },
+     "then": [
+      {
+       "run": "umbrax"
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The grey keep. Its door is shut tight."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    4,
+    1
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    6,
+    1
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    8,
+    1
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    10,
+    1
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    12,
+    1
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    7,
+    7
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    9,
+    7
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    11,
+    7
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "at": [
+    13,
+    7
+   ],
+   "do": [
+    {
+     "run": "trickDoor"
+    }
+   ]
   }
  ],
  "zones": [
@@ -3747,6 +4045,23 @@
      "run": "guardian"
     }
    ]
+  },
+  {
+   "map": "gl-gloam",
+   "area": [
+    19,
+    7,
+    20,
+    9
+   ],
+   "when": {
+    "stage": "g93"
+   },
+   "do": [
+    {
+     "run": "bridge9"
+    }
+   ]
   }
  ],
  "looks": [
@@ -4130,6 +4445,36 @@
     {
      "say": "",
      "text": "Smooth, cold, grey. It hums very faintly, like a fridge."
+    }
+   ]
+  },
+  {
+   "map": "gl-gloam",
+   "tile": "flag",
+   "do": [
+    {
+     "say": "",
+     "text": "A needle spire, humming. The grey seems to pour out of it."
+    }
+   ]
+  },
+  {
+   "map": "gl-gloam",
+   "tile": "stonewall",
+   "do": [
+    {
+     "say": "",
+     "text": "A smooth grey slab. No windows. No doors. No point."
+    }
+   ]
+  },
+  {
+   "map": "gl-doors",
+   "tile": "crate",
+   "do": [
+    {
+     "say": "",
+     "text": "An empty cage."
     }
    ]
   }
@@ -12678,6 +13023,14 @@
     "text": "Charlee bounds down the steps and knocks Jude flat, licking his face. Jude screams with joy."
    },
    {
+    "say": "",
+    "text": "Jude scrambles up, tips an imaginary hat, hops twice, spins round once and says, very seriously: \"Hmm.\""
+   },
+   {
+    "say": "jude",
+    "text": "\"That's what Mr Pottle does at his gate. Every morning. Every SINGLE morning.\""
+   },
+   {
     "say": "mum",
     "text": "\"Hello, love. Look at you. You look taller. Do you look taller? Daddy, does he look taller?\""
    },
@@ -13995,7 +14348,822 @@
     "stage": "g89"
    },
    {
-    "end": "gl-part8"
+    "run": "toGloam"
+   }
+  ],
+  "toGloam": [
+   {
+    "fade": "The Gloam."
+   },
+   {
+    "set": {
+     "light": "ash"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-gloam",
+     "x": 1,
+     "y": 8,
+     "facing": "right"
+    }
+   },
+   {
+    "stage": "g90"
+   },
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "There is no colour in the Gloam. None. The ground is grey, the sky is grey, the towers are smooth grey slabs with needles on top that hum. Even the air tastes grey."
+   },
+   {
+    "say": "",
+    "text": "Grey people stand here and there, very still, looking at nothing. They don't move when you pass. One of them is holding a grey teddy bear."
+   },
+   {
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Charlee keeps his nose down. Under all the nothing, faint but certain: nuggets, geosmin, old books. Lee is here. Somewhere close."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Lee holds Kade's compass. The needle points straight ahead, towards a grey building with a hundred doors."
+     }
+    ]
+   }
+  ],
+  "greyPerson": [
+   {
+    "say": "",
+    "text": "A grey man stands staring at nothing. When you come close, his mouth moves, very slowly."
+   },
+   {
+    "say": "greyone",
+    "text": "\"...Was there... a colour called... blue?\""
+   }
+  ],
+  "hallIn": [
+   {
+    "if": {
+     "stage": [
+      "g90",
+      "g91"
+     ]
+    },
+    "then": [
+     {
+      "stage": "g91"
+     },
+     {
+      "goto": {
+       "map": "gl-doors",
+       "x": 1,
+       "y": 4,
+       "facing": "right"
+      }
+     }
+    ],
+    "else": [
+     {
+      "goto": {
+       "map": "gl-doors",
+       "x": 1,
+       "y": 4,
+       "facing": "right"
+      }
+     }
+    ]
+   }
+  ],
+  "trickDoor": [
+   {
+    "if": {
+     "stage": "g91"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The door creaks open onto... a cupboard. Inside the cupboard is a smaller door. Behind that is a smaller one. Behind that, a tiny door with a tiny sign: NOPE."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Another door. Probably another cupboard."
+     }
+    ]
+   }
+  ],
+  "lastDoor": [
+   {
+    "if": {
+     "stage": "g91"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "At the end of the hall stands one last door, with no handle and no lock. Carved into it, in grey letters:"
+     },
+     {
+      "say": "",
+      "text": "\"ONLY THOSE WHO KNOW THE MORNING WAY.\""
+     },
+     {
+      "choose": "The morning way. What could it mean?",
+      "options": [
+       {
+        "label": "Tip your hat, hop twice, spin, and say \"Hmm.\"",
+        "do": [
+         {
+          "if": {
+           "flag": "glWentWithKade"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "Charlee tips one floppy ear. He hops twice. He spins round once, chasing his tail. And he says, as clearly as a dog can: \"Hmf.\""
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "Lee tips his flat cap. He hops twice. He spins round once. And he says: \"Hmm.\""
+           }
+          ]
+         },
+         {
+          "say": "",
+          "text": "The door swings open without a sound."
+         },
+         {
+          "if": {
+           "flag": "glWentWithKade"
+          },
+          "then": [],
+          "else": [
+           {
+            "say": "rhea",
+            "text": "\"That's Mr Pottle's routine. The one he does at his gate every morning. Why would the Gloam know that?\""
+           }
+          ]
+         },
+         {
+          "run": "cages"
+         }
+        ]
+       },
+       {
+        "label": "Knock three times",
+        "do": [
+         {
+          "say": "",
+          "text": "Knock. Knock. Knock. The door knocks back, four times, rudely. Nothing opens."
+         },
+         {
+          "goto": {
+           "map": "gl-doors",
+           "x": 12,
+           "y": 4,
+           "facing": "left"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Say please",
+        "do": [
+         {
+          "say": "",
+          "text": "\"Please?\" The door says nothing. It is a door."
+         },
+         {
+          "goto": {
+           "map": "gl-doors",
+           "x": 12,
+           "y": 4,
+           "facing": "left"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cages": [
+   {
+    "goto": {
+     "map": "gl-doors",
+     "x": 16,
+     "y": 4,
+     "facing": "right"
+    }
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Behind the door are cages. In the biggest one, curled up asleep with his flat cap over his face, is Lee."
+     },
+     {
+      "say": "",
+      "text": "Charlee barks once. Lee sits bolt upright. They look at each other through the bars."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Charlee? CHARLEE?\""
+     },
+     {
+      "hero": "rhea"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Behind the door are cages. In the biggest one, a golden dog lifts his head. He sees Lee. He stands up so fast he bangs his head on the bars, and doesn't care."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Charlee!\""
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "Footsteps. Someone is coming down the hall behind them. Kade, limping, out of breath. He pulls off his boot, and tips out a key."
+   },
+   {
+    "say": "kade",
+    "text": "\"I've had it for weeks. I was waiting for the right moment. This is the right moment.\""
+   },
+   {
+    "say": "",
+    "text": "He unlocks the big cage. Lee and Charlee crash into each other in a heap on the floor. Lee holds on to him for a very long time. Charlee licks every bit of his face he can reach."
+   },
+   {
+    "follow": [
+     "ash"
+    ]
+   },
+   {
+    "say": "",
+    "text": "Then Kade unlocks the smallest cage. A little grey girl in a yellow coat runs out, straight into his arms."
+   },
+   {
+    "say": "pip",
+    "text": "\"Kade! You came! I knew you'd come!\""
+   },
+   {
+    "say": "",
+    "text": "Kade holds her and looks at Lee over the top of her head. He opens his mouth. Nothing comes out at all."
+   },
+   {
+    "choose": "Kade lied to you. Kade came back. What does Lee do?",
+    "options": [
+     {
+      "label": "Forgive him",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"You did it for Pip. I'd have done anything for Jude. Or Loughlan.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"You're still my friend, Kade. You're an idiot. But you're my friend.\""
+       },
+       {
+        "say": "",
+        "text": "Kade laughs, and it comes out as a sob. Pip hugs both of them."
+       },
+       {
+        "say": "kade",
+        "text": "\"Then I'm with you. All the way to the end.\""
+       },
+       {
+        "set": {
+         "glForgaveKade": true
+        }
+       },
+       {
+        "follow": [
+         "ash",
+         "kade"
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Turn him away",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"You let them take everything. I can't. Not now.\""
+       },
+       {
+        "say": "",
+        "text": "Kade nods slowly, like he expected it. He gives Pip to Charlee to look after."
+       },
+       {
+        "say": "kade",
+        "text": "\"Then I'll go after Umbrax myself. It's the least I owe you.\""
+       },
+       {
+        "say": "",
+        "text": "He limps away down the hall, alone."
+       },
+       {
+        "set": {
+         "glTurnedKade": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mood": "tension"
+   },
+   {
+    "say": "",
+    "text": "A grey alarm starts to hum. Boots in the corridor."
+   },
+   {
+    "if": {
+     "flag": "glForgaveKade"
+    },
+    "then": [
+     {
+      "battle": "gl-cages-k",
+      "win": [
+       {
+        "run": "afterCages"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "battle": "gl-cages",
+      "win": [
+       {
+        "run": "afterCages"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "afterCages": [
+   {
+    "mood": ""
+   },
+   {
+    "say": "",
+    "text": "The guards scatter. Pip hides behind Charlee, who looks enormously proud to be hidden behind."
+   },
+   {
+    "set": {
+     "glReunited": true
+    }
+   },
+   {
+    "stage": "g93"
+   },
+   {
+    "goto": {
+     "map": "gl-gloam",
+     "x": 10,
+     "y": 8,
+     "facing": "right"
+    }
+   }
+  ],
+  "bridge9": [
+   {
+    "if": {
+     "stage": "g93"
+    },
+    "then": [
+     {
+      "mood": "tension"
+     },
+     {
+      "say": "",
+      "text": "Across the grey bridge, over a drop with no bottom, stands Commander Skarra. Alone. Waiting."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Every time we've met, you've fought me. Not this time.\""
+     },
+     {
+      "say": "",
+      "text": "Lee doesn't raise his fists. He tips his hat. He hops twice. He spins round once."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Hmm.\""
+     },
+     {
+      "say": "",
+      "text": "Skarra stops. Her baton lowers, just a little. Something flickers in her flat grey eyes, like a light in a window far away."
+     },
+     {
+      "say": "",
+      "text": "Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam: Nan, Brakk, Marisol, Snooze, Clatter, the Mayor. And at the front, in his good coat, Mr Pottle."
+     },
+     {
+      "say": "",
+      "text": "Mr Pottle walks past Lee, onto the bridge. He takes off his hat. And for the first time in twenty years, he speaks."
+     },
+     {
+      "say": "pottle",
+      "text": "\"Skye.\""
+     },
+     {
+      "say": "",
+      "text": "Commander Skarra goes completely still."
+     },
+     {
+      "say": "pottle",
+      "text": "\"Skye. It's Dad. You used to copy me at the gate. Every morning. Do you remember? Tip, hop, hop, spin.\""
+     },
+     {
+      "choose": "Skarra is shaking. What does Lee do?",
+      "options": [
+       {
+        "label": "Talk to her",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Skye. In Tidewhistle, your sailors were drowning. I went back for them. You saw. You were watching.\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"You don't have to be grey. You were a girl at a garden gate. You still are.\""
+         },
+         {
+          "say": "",
+          "text": "Skarra's hands are shaking. Then, very slowly, she tips a hat that isn't there. She hops twice. She spins."
+         },
+         {
+          "say": "skye",
+          "text": "\"...Hmm.\""
+         },
+         {
+          "say": "",
+          "text": "Colour floods into her face: pink cheeks, freckles, red hair. She walks across the bridge into her father's arms, and they hold on like they will never let go."
+         },
+         {
+          "say": "",
+          "text": "Behind her, troopers lower their batons one by one. Half the Armada steps across the bridge after her."
+         },
+         {
+          "set": {
+           "glSkyeHome": true
+          }
+         },
+         {
+          "run": "toKeep"
+         }
+        ],
+        "when": {
+         "flag": "glSavedCrew"
+        }
+       },
+       {
+        "label": "She'll never listen. Fight.",
+        "do": [
+         {
+          "say": "",
+          "text": "Skarra's eyes go flat again. She raises her baton."
+         },
+         {
+          "battle": "gl-skarra9",
+          "win": [
+           {
+            "say": "",
+            "text": "Skarra sinks to her knees on the bridge, and her eyes close. She's not hurt: she's asleep, like someone who hasn't slept for twenty years."
+           },
+           {
+            "say": "",
+            "text": "Mr Pottle picks her up as if she weighs nothing at all, and carries her back across the bridge."
+           },
+           {
+            "set": {
+             "glSkyeAsleep": true
+            }
+           },
+           {
+            "run": "toKeep"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "toKeep": [
+   {
+    "stage": "g95"
+   },
+   {
+    "mood": ""
+   },
+   {
+    "goto": {
+     "map": "gl-gloam",
+     "x": 26,
+     "y": 8,
+     "facing": "right"
+    }
+   },
+   {
+    "say": "nan",
+    "text": "\"The keep. He's in there. I can feel him.\""
+   },
+   {
+    "if": {
+     "flag": "glTurnedKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "By the keep door, someone is slumped against the wall. Kade. He tried to go in alone. He's hurt, and grey is creeping up his arms."
+     },
+     {
+      "choose": "Kade tried to face Umbrax alone. Does Lee go back for him?",
+      "options": [
+       {
+        "label": "Go back for him",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee kneels and pulls Kade's arm over his shoulder. The grey stops creeping."
+         },
+         {
+          "say": "kade",
+          "text": "\"You came back. Why'd you come back?\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"Because you'd have come back for me. You did, actually.\""
+         },
+         {
+          "set": {
+           "glWentBack": true
+          }
+         },
+         {
+          "follow": [
+           "ash",
+           "kade"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Leave him with the council",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Nan, look after him. I have to finish this.\""
+         },
+         {
+          "say": "",
+          "text": "Nan wraps her coat round Kade. He doesn't look up as Lee goes in."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "umbrax": [
+   {
+    "if": {
+     "stage": "g95"
+    },
+    "then": [
+     {
+      "goto": {
+       "map": "gl-keep",
+       "x": 7,
+       "y": 9,
+       "facing": "up"
+      }
+     },
+     {
+      "mood": "dread"
+     },
+     {
+      "say": "",
+      "text": "At the end of a long grey hall, by a grey pool, sits Lord Umbrax."
+     },
+     {
+      "say": "",
+      "text": "He is not a monster. He is a grey, tired man in a grey coat, thin as a winter tree. And he has Nan Tilly's eyes."
+     },
+     {
+      "say": "umbrax",
+      "text": "\"The lightbulb boy. You've come a long way to give me what I need.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"You can't take it. Light can only be given.\""
+     },
+     {
+      "say": "umbrax",
+      "text": "\"I know. Nobody knows that better than I do.\""
+     },
+     {
+      "say": "",
+      "text": "Umbrax reaches down and lays his cold hand on Charlee's paw. Charlee whimpers. His gold begins to drain away, grey creeping up his legs, his ears, his muzzle."
+     },
+     {
+      "say": "umbrax",
+      "text": "\"So give it to me. Give me your light, and the dog lives bright.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Charlee! CHARLEE!\""
+     },
+     {
+      "say": "",
+      "text": "Lee remembers everything. Nan's words: a person can only give their light away. Charlee yawning after every fight, his muzzle going white. A story by a thinker called Plato, about prisoners in a cave who only ever see shadows, and the one who is set free and goes back down into the dark for the others."
+     },
+     {
+      "choose": "The last great choice. What does Lee do with his light?",
+      "options": [
+       {
+        "label": "Give it all to Charlee",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee kneels and puts both hands on Charlee's head, and gives him all of it. Every last bit. The Light pours out of him, and he goes grey, and still."
+         },
+         {
+          "say": "",
+          "text": "And then Charlee, who has been giving his light to Lee since the night the star fell, gives it all straight back. And more. Because that is what love does."
+         },
+         {
+          "set": {
+           "glGaveCharlee": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "Give it to all the grey people",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee turns away from Umbrax, to the window. Out there are the grey people of the Gloam, thousands of them, standing still, looking at nothing. Like prisoners in a cave, who have never seen the sun."
+         },
+         {
+          "say": "rhea",
+          "text": "\"Plato said that when you get out of the cave, you have to go back for the others.\""
+         },
+         {
+          "say": "",
+          "text": "He opens his arms and gives his light to all of them at once. Every last bit. He goes grey, and still."
+         },
+         {
+          "say": "",
+          "text": "And then, all across the Gloam and far beyond it, every grey person gives a little back. Hetty on her swing. Skye on her bridge. The man who asked about blue. Charlee, most of all."
+         },
+         {
+          "set": {
+           "glGaveAll": true
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the colours no eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."
+     },
+     {
+      "say": "",
+      "text": "It pours out of Lee like a sunrise. His flat cap rises over his head, huge and golden, ringed with rays. His feet leave the floor."
+     },
+     {
+      "say": "",
+      "text": "Lee has become God Lee. Not for a moment. For good."
+     },
+     {
+      "set": {
+       "glLight": 4,
+       "glGodLee": true
+      }
+     },
+     {
+      "toast": "GOD LEE!"
+     },
+     {
+      "say": "",
+      "text": "Charlee is gold again, every hair of him. Even his muzzle."
+     },
+     {
+      "if": {
+       "flag": "glToldNan"
+      },
+      "then": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "",
+        "text": "Nan Tilly walks past Lee, past Charlee, right up to the grey man by the pool. He flinches."
+       },
+       {
+        "say": "",
+        "text": "She puts her old hand on his grey face."
+       },
+       {
+        "say": "nan",
+        "text": "\"I know what you gave me. I know.\""
+       },
+       {
+        "say": "",
+        "text": "For a long moment, nothing. Then, deep in Lord Umbrax's eyes, there's a tiny spark. A speck of colour. The first in fifty years."
+       },
+       {
+        "set": {
+         "glUmbraxSpark": true
+        }
+       },
+       {
+        "say": "umbrax",
+        "text": "\"...Mum?\""
+       },
+       {
+        "say": "",
+        "text": "Then he pulls away, and the grey closes round him like a cloak, and he is gone, up through the roof, towards the Grey Spire in the far east of the Gloam."
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "Nan Tilly stands in the doorway. Umbrax looks at her. She looks at him, puzzled, the way you look at a stranger who seems to know you."
+       },
+       {
+        "say": "umbrax",
+        "text": "\"You still don't know. Do you, Mother?\""
+       },
+       {
+        "say": "",
+        "text": "Nan's hand goes to her mouth. Lee closes his eyes. This is the worst possible moment, and he could have spared her it."
+       },
+       {
+        "say": "",
+        "text": "Then the grey closes round Umbrax like a cloak, and he is gone, up through the roof, towards the Grey Spire in the far east of the Gloam."
+       },
+       {
+        "set": {
+         "glNanLearned": true
+        }
+       }
+      ]
+     },
+     {
+      "mood": ""
+     },
+     {
+      "say": "nan",
+      "text": "\"The Spire. That's where he'll make his last stand. And he'll bring everything he has.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Then so will we.\""
+     },
+     {
+      "stage": "g99"
+     },
+     {
+      "end": "gl-part9"
+     }
+    ]
    }
   ]
  }

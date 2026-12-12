@@ -31,6 +31,8 @@ def add(G):
         n("A little boat bumps against the jetty. Out climbs Orla, with Loughlan in a sling. Then Daddy, carrying the pram, a picnic basket and a deckchair. And then Jude, who is already running."),
         say("jude", "LEE! Is this your HOUSE? Is that a LIGHTHOUSE? Why is it so TALL? Can I go up it? Why not?"),
         n("Charlee bounds down the steps and knocks Jude flat, licking his face. Jude screams with joy."),
+        n("Jude scrambles up, tips an imaginary hat, hops twice, spins round once and says, very seriously: \"Hmm.\""),
+        say("jude", "That's what Mr Pottle does at his gate. Every morning. Every SINGLE morning."),
         say("mum", "Hello, love. Look at you. You look taller. Do you look taller? Daddy, does he look taller?"),
         say("dad", "He looks like he needs a sandwich."),
         n("Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Marisol's. Nobody can work out how."),

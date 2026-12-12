@@ -384,4 +384,34 @@ for (x, y) in [(8, 6), (13, 2)]: gw.put(x, y, "R")
 gw.rect(20, 0, 23, 11, "R")
 gw.rect(0, 6, 17, 6, "."); gw.put(0, 6, "e")
 save("gl-greywall", "The grey wall", "road", LEGEND_GW, gw, (1, 6))
+
+# ---------------- Part 9: the Gloam, the Hall of Doors, Umbrax's keep ----------------
+LEGEND_GL = {":": "cobble", "S": "stonewall", "d": "door", "R": "rock", "b": "bridge", ".": "path", "e": "exit", "p": "flag", "w": "well"}
+gl = G(34, 18, ":")
+gl.rect(0, 0, 33, 0, "S"); gl.rect(0, 17, 33, 17, "S")
+for (x, y) in [(3, 3), (6, 13), (12, 2), (14, 14), (18, 3), (4, 8)]: gl.rect(x, y, x + 1, y + 1, "S")   # slab towers
+gl.rect(8, 3, 13, 7, "S"); gl.put(10, 7, "d")                                                       # the Hall of Doors
+for (x, y) in [(16, 7), (16, 11), (9, 12)]: gl.put(x, y, "p")                                       # needle spires
+gl.rect(21, 1, 24, 16, "R"); gl.rect(21, 8, 24, 8, "b")                                             # the grey bridge over nothing
+gl.rect(28, 5, 32, 10, "S"); gl.put(30, 10, "d")                                                    # Umbrax's keep
+gl.put(26, 13, "w")
+gl.rect(0, 8, 20, 8, "."); gl.rect(25, 8, 27, 8, "."); gl.rect(27, 8, 27, 11, "."); gl.rect(28, 11, 30, 11, ".")
+gl.put(0, 8, "e")
+save("gl-gloam", "The Gloam", "sombre", LEGEND_GL, gl, (1, 8))
+
+LEGEND_HD = {"#": "iwall", "_": "plank", "d": "door", "S": "stonewall", "x": "crate", "e": "exit"}
+hd = G(22, 9, "_")
+hd.rect(0, 0, 21, 0, "#"); hd.rect(0, 8, 21, 8, "#"); hd.rect(0, 0, 0, 8, "#"); hd.rect(21, 0, 21, 8, "#")
+hd.rect(0, 1, 21, 1, "#"); hd.rect(0, 7, 21, 7, "#")
+for x in (2, 4, 6, 8, 10, 12): hd.put(x, 1, "d"); hd.put(x + 1, 7, "d")                           # door after door after door
+hd.rect(14, 2, 14, 6, "S"); hd.put(14, 4, "d")                                                      # the last door
+for (x, y) in [(17, 2), (19, 2), (18, 6)]: hd.put(x, y, "x")                                        # cages
+hd.put(0, 4, "e")
+save("gl-doors", "The Hall of Doors", "night", LEGEND_HD, hd, (1, 4))
+
+LEGEND_KP = {"#": "iwall", "_": "plank", "t": "table", "w": "well", "e": "exit", "S": "stonewall"}
+kp = G(15, 12, "_")
+kp.rect(0, 0, 14, 0, "#"); kp.rect(0, 11, 14, 11, "#"); kp.rect(0, 0, 0, 11, "#"); kp.rect(14, 0, 14, 11, "#")
+kp.rect(6, 2, 8, 2, "t"); kp.put(7, 6, "w"); kp.put(3, 3, "S"); kp.put(11, 3, "S"); kp.put(3, 8, "S"); kp.put(11, 8, "S"); kp.put(7, 11, "e")
+save("gl-keep", "The grey keep", "sombre", LEGEND_KP, kp, (7, 10))
 print("God Lee maps written")

@@ -1,0 +1,44 @@
+{
+ "id": "gl-gloam",
+ "name": "The Gloam",
+ "music": "sombre",
+ "legend": {
+  ":": "cobble",
+  "S": "stonewall",
+  "d": "door",
+  "R": "rock",
+  "b": "bridge",
+  ".": "path",
+  "e": "exit",
+  "p": "flag",
+  "w": "well"
+ },
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  ":::::::::::::::::::::RRRR:::::::::",
+  "::::::::::::SS:::::::RRRR:::::::::",
+  ":::SS:::SSSSSS::::SS:RRRR:::::::::",
+  ":::SS:::SSSSSS::::SS:RRRR:::::::::",
+  "::::::::SSSSSS:::::::RRRR:::SSSSS:",
+  "::::::::SSSSSS:::::::RRRR:::SSSSS:",
+  "::::::::SSdSSS::p::::RRRR:::SSSSS:",
+  "e....................bbbb...SSSSS:",
+  "::::SS:::::::::::::::RRRR::.SSSSS:",
+  ":::::::::::::::::::::RRRR::.SSdSS:",
+  "::::::::::::::::p::::RRRR::....:::",
+  ":::::::::p:::::::::::RRRR:::::::::",
+  "::::::SS:::::::::::::RRRR:w:::::::",
+  "::::::SS::::::SS:::::RRRR:::::::::",
+  "::::::::::::::SS:::::RRRR:::::::::",
+  ":::::::::::::::::::::RRRR:::::::::",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 8
+  }
+ ]
+}

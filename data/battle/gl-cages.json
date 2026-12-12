@@ -1,0 +1,104 @@
+{
+ "id": "gl-cages",
+ "name": "The cage guards",
+ "backdrop": "yard",
+ "intro": [
+  "Gloam guards! Together again, Lee and Charlee."
+ ],
+ "won": "The guards scatter",
+ "lost": "Back in the cages",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "cg1",
+   "name": "Gloam guard",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    168,
+    100
+   ],
+   "cast": "warden",
+   "hp": 52,
+   "level": 14,
+   "shield": true
+  },
+  {
+   "id": "cg2",
+   "name": "Gloam guard",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    192,
+    122
+   ],
+   "cast": "warden",
+   "hp": 50,
+   "level": 14
+  },
+  {
+   "id": "cg3",
+   "name": "Gloam guard",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    104
+   ],
+   "cast": "warden",
+   "hp": 50,
+   "level": 14,
+   "shield": true
+  }
+ ]
+}

@@ -85,6 +85,7 @@ export function applyEditionLooks(): void {
   // Grand Clash fighters (battle figures until their paintings come)
   CAST.brakk = { skin: "#e6c0a0", skinS: "#c29878", hair: "#d0a050", hairL: "#f0c878", coat: "#b03a2a", coatS: "#8a2a1e", pants: "#3a3028", boot: "#221a14", eye: "#4a6a3a", style: "braid", weapon: "none", long: false } as (typeof CAST)[string];
   CAST.fen = { skin: "#f0d0b8", skinS: "#cca890", hair: "#1a3a2a", hairL: "#2e5a42", coat: "#8a8a2a", coatS: "#6a6a1e", pants: "#3a3a2a", boot: "#222", eye: "#3a5a3a", style: "short", weapon: "dart" } as (typeof CAST)[string];
+  CAST.kade = { skin: "#e8c4a4", skinS: "#c49c7c", hair: "#2a1a12", hairL: "#5a3a2a", coat: "#2a6ab0", coatS: "#1e4e86", pants: "#3a3a44", boot: "#222", eye: "#5a4a3a", style: "short", weapon: "dart" } as (typeof CAST)[string];
   BODIES.brakk = "huge"; BODIES.fen = "slim";
   LOOK_TOP.scout = LOOK_TOP.warden; LOOK_TOP.skarra = Math.round((LOOK_TOP.warden ?? 51) * 1.08); LOOK_TOP.rhea = Math.round((LOOK_TOP.warden ?? 51) * 0.9); LOOK_TOP.godlee = LOOK_TOP.glspark = LOOK_TOP.glblaze = LOOK_TOP.glgod = LOOK_TOP.rhea;
   BEAST.ash = { body: "#e8bf6c", dark: "#c98f3e", light: "#fbf1dc", horn: "#b07a34" }; // Charlee (from his photo, golden in real life): golden coat, deeper gold floppy ears and back, white muzzle and paws

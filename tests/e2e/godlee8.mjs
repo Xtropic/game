@@ -97,7 +97,7 @@ await put(38, 6, "right"); await walk("ArrowRight", 300); await read();
 await expect("the grey wall", (s) => s.map === "gl-greywall" && s.stage === "g85");
 await put(11, 6, "right"); await walk("ArrowRight", 300);
 await fightNow("slab guardian"); await read(); await read();
-await expect("end of Part 8", (s) => s.stage === "g89");
+await expect("end of Part 8, into the Gloam", (s) => s.stage === "g90");
 const f = await page.evaluate(() => window.__lull.game.flags);
 if (!f["realm.underroot"] || !f.glThroughWall) fail("Part 8 flags missing");
 if (errors.length) fail("page errors: " + errors.slice(0, 5).join(" | "));
