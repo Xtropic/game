@@ -117,6 +117,30 @@
    "riveter": {
     "file": "riveter.webp",
     "h": 1.9
+   },
+   "doldrum": {
+    "file": "doldrum.webp",
+    "h": 1.9
+   },
+   "clatter": {
+    "file": "clatter.webp",
+    "h": 1.2
+   },
+   "grisle": {
+    "file": "grisle.webp",
+    "h": 2.0
+   },
+   "greysailor": {
+    "file": "greysailor.webp",
+    "h": 1.95
+   },
+   "tidewhistler1": {
+    "file": "tidewhistler1.webp",
+    "h": 1.85
+   },
+   "tidewhistler2": {
+    "file": "tidewhistler2.webp",
+    "h": 1.85
    }
   }
  },
@@ -421,5 +445,35 @@
   ],
   "S": 1,
   "ground": "ground.webp"
+ },
+ "gl-greyvillage": {
+  "dir": "greyvillage/",
+  "space": [
+   24,
+   16
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json"
+ },
+ "gl-clanghammer": {
+  "dir": "clanghammer/",
+  "space": [
+   32,
+   22
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json"
+ },
+ "gl-lighthouse": {
+  "dir": "lighthouse/",
+  "space": [
+   30,
+   22
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json"
  }
 }

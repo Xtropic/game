@@ -48,5 +48,10 @@
   "file": "fen.webp",
   "rig": "person",
   "h": 54
+ },
+ "glcrab": {
+  "file": "glcrab.webp",
+  "rig": "beast",
+  "h": 26
  }
 }

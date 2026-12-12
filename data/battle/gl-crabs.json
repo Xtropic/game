@@ -50,7 +50,7 @@
   {
    "id": "cr1",
    "name": "Shell crab",
-   "look": "glass-delver:#c8583a",
+   "look": "glcrab",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -67,7 +67,7 @@
   {
    "id": "cr2",
    "name": "Shell crab",
-   "look": "glass-delver:#c8583a",
+   "look": "glcrab",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -84,7 +84,7 @@
   {
    "id": "cr3",
    "name": "Big shell crab",
-   "look": "glass-delver:#a8482a",
+   "look": "glcrab",
    "side": "foe",
    "row": "back",
    "skills": [

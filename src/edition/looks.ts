@@ -39,6 +39,10 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   hettymum: { hair: "#b07a3a", hairLight: "#d09a5a", coat: "#5a8a6a", coatShade: "#3e6a4e", accent: "#f0e0a0", legs: "#3a3a3a", style: "bun" },
   // Part 4, Tidewhistle
   doldrum: { hair: "#3a2418", hairLight: "#5a3a26", coat: "#e88a6a", coatShade: "#c06a4e", accent: "#3ab0b0", legs: "#2a4a5a", style: "bun" },
+  tidewhistler1: { hair: "#1e1410", hairLight: "#3a2a20", coat: "#e8a090", coatShade: "#c07a6a", accent: "#d8b878", legs: "#8ac0a0", style: "cap" },
+  tidewhistler2: { hair: "#d8d8d8", hairLight: "#f0f0f0", coat: "#8ab89a", coatShade: "#6a987a", accent: "#c8a060", legs: "#8ab89a", style: "bun" },
+  grisle: { hair: "#2a2420", hairLight: "#4a3e36", coat: "#7a7e86", coatShade: "#5a5e66", accent: "#3a3a40", legs: "#4a4e56", style: "cap" },
+  greysailor: { hair: "#1e2028", hairLight: "#3a3c46", coat: "#c8c8cc", coatShade: "#a0a0a6", accent: "#6a5a8a", legs: "#b8b8bc", style: "cap" },
   clatter: { hair: "#e8e0d0", hairLight: "#ffffff", coat: "#3ab0b0", coatShade: "#2a8a8a", accent: "#e0e0e8", legs: "#e88a9a", style: "braid" },
   // Part 5, Emberglen: Dr Tansy Panic (calm healer), the two clan chiefs (patterned wool jumpers), an Armada sergeant
   tansy: { hair: "#c8c8d0", hairLight: "#e8e8f0", coat: "#f2f2ea", coatShade: "#c8c8bc", accent: "#3a8a6a", legs: "#3a4a5a", style: "bun" },

@@ -50,7 +50,7 @@
   {
    "id": "fc1",
    "name": "Panicking shell crab",
-   "look": "glass-delver:#c8583a",
+   "look": "glcrab",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -68,7 +68,7 @@
   {
    "id": "fc2",
    "name": "Panicking shell crab",
-   "look": "glass-delver:#c8583a",
+   "look": "glcrab",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -85,7 +85,7 @@
   {
    "id": "fc3",
    "name": "Huge shell crab",
-   "look": "glass-delver:#a8482a",
+   "look": "glcrab",
    "side": "foe",
    "row": "back",
    "skills": [

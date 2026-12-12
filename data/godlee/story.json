@@ -1748,7 +1748,7 @@
    "map": "gl-tidewhistle",
    "x": 9,
    "y": 7,
-   "look": "fisher",
+   "look": "tidewhistler1",
    "talk": [
     {
      "say": "shellfolk",
@@ -1768,7 +1768,7 @@
    "map": "gl-tidewhistle",
    "x": 21,
    "y": 13,
-   "look": "baker",
+   "look": "tidewhistler2",
    "talk": [
     {
      "say": "shellfolk",
@@ -1782,6 +1782,22 @@
     ]
    },
    "name": "A Tidewhistler"
+  },
+  {
+   "id": "grisle",
+   "map": "gl-bellhall",
+   "x": 8,
+   "y": 4,
+   "look": "grisle",
+   "talk": [
+    {
+     "run": "bell"
+    }
+   ],
+   "when": {
+    "stage": "g43"
+   },
+   "name": "Lieutenant Grisle"
   },
   {
    "id": "clatter-lh",
