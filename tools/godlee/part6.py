@@ -331,7 +331,7 @@ def add(G):
         {"map": SM, "at": [25, 6], "do": [n("A house with a blue door. Someone inside is playing a long-necked lute.")]},
         {"map": SM, "at": [5, 15], "do": [n("A brass-maker's house, full of lanterns with star-shaped holes.")]},
         {"map": SM, "at": [25, 15], "do": [n("Locked. A sign: GONE TO THE WELL.")]},
-        {"map": FM, "at": [31, 12], "do": [iff({"stage": "g65"}, [goto(IG, 1, 6, "right")], [n("Endless white tundra, east.")])]},
+        {"map": FM, "at": [31, 12], "do": [iff({"stage": "g65"}, [goto(IG, 1, 6, "right")], [n("East, the tundra runs on to the sea cliffs and the gorge. Not yet.")])]},
         {"map": IG, "at": [0, 6], "do": [goto(FM, 30, 12, "left")]},
         {"map": FM, "at": [15, 21], "do": [n("The pass, back down to the desert. Not yet.")]},
         {"map": FM, "at": [5, 5], "do": [run("gerDoors")]},

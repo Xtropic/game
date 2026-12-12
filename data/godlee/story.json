@@ -121,7 +121,9 @@
   "farmer": "Farmer Pike",
   "lockkeeper": "Lock-keeper Nell",
   "founder": "Big Ada the founder",
-  "reefkeeper": "Reef keeper Kai"
+  "reefkeeper": "Reef keeper Kai",
+  "haldis": "Haldis the ropewalker",
+  "moss": "Moss"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -3216,6 +3218,158 @@
     "not": "hat.golf"
    },
    "name": "Something on a branch"
+  },
+  {
+   "id": "hd-cliff",
+   "map": "gl-frostmoor",
+   "x": 29,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "cliffEdge"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65"
+    ],
+    "flag": "glOyun"
+   },
+   "name": "The cliff edge"
+  },
+  {
+   "id": "haldis",
+   "map": "gl-skyreef",
+   "x": 15,
+   "y": 8,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "haldis"
+    }
+   ],
+   "name": "Haldis the ropewalker"
+  },
+  {
+   "id": "hd-rope",
+   "map": "gl-skyreef",
+   "x": 22,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "haldis"
+    }
+   ],
+   "when": {
+    "not": "glSkyBridge"
+   },
+   "name": "A snapped bridge rope"
+  },
+  {
+   "id": "moss",
+   "map": "gl-skyreef",
+   "x": 25,
+   "y": 13,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "moss"
+    }
+   ],
+   "name": "Moss"
+  },
+  {
+   "id": "hd-fulmar",
+   "map": "gl-skyreef",
+   "x": 27,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "fulmar"
+    }
+   ],
+   "name": "A grumpy seabird on a ledge"
+  },
+  {
+   "id": "hd-guille",
+   "map": "gl-skyreef",
+   "x": 24,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "guillemots"
+    }
+   ],
+   "name": "Little burrows"
+  },
+  {
+   "id": "hd-skyhat",
+   "map": "gl-skyreef",
+   "x": 26,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "skyHat"
+    }
+   ],
+   "when": {
+    "not": "hat.skyreef"
+   },
+   "name": "A post by the bird stack"
+  },
+  {
+   "id": "hd-ice",
+   "map": "gl-frozenlake",
+   "x": 18,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "clearIce"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65"
+    ]
+   },
+   "name": "Clear ice"
+  },
+  {
+   "id": "hd-atlas",
+   "map": "gl-sunken",
+   "x": 10,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "atlas"
+    }
+   ],
+   "name": "The reading table"
+  },
+  {
+   "id": "hd-sunkhat",
+   "map": "gl-sunken",
+   "x": 3,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "sunkHat"
+    }
+   ],
+   "when": {
+    "not": "hat.sunken"
+   },
+   "name": "A jar on the bottom shelf"
   }
  ],
  "steps": [
@@ -4123,7 +4277,7 @@
      "else": [
       {
        "say": "",
-       "text": "Endless white tundra, east."
+       "text": "East, the tundra runs on to the sea cliffs and the gorge. Not yet."
       }
      ]
     }
@@ -5041,6 +5195,30 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-skyreef",
+   "at": [
+    5,
+    17
+   ],
+   "do": [
+    {
+     "run": "skyDown"
+    }
+   ]
+  },
+  {
+   "map": "gl-sunken",
+   "at": [
+    13,
+    12
+   ],
+   "do": [
+    {
+     "run": "sunkUp"
+    }
+   ]
   }
  ],
  "zones": [
@@ -5924,6 +6102,35 @@
     {
      "say": "",
      "text": "An empty cage."
+    }
+   ]
+  },
+  {
+   "map": "gl-sunken",
+   "tile": "shelf",
+   "do": [
+    {
+     "run": "jars"
+    }
+   ]
+  },
+  {
+   "map": "gl-sunken",
+   "tile": "water",
+   "do": [
+    {
+     "say": "",
+     "text": "The pool where the bell came up. The water is dark, and very, very still."
+    }
+   ]
+  },
+  {
+   "map": "gl-skyreef",
+   "tile": "flowers",
+   "do": [
+    {
+     "say": "",
+     "text": "Dry tufts of sea thrift, and crusts of yellow lichen."
     }
    ]
   }
@@ -18826,6 +19033,683 @@
    },
    {
     "toast": "Hat for Loughlan: an ice-fishing hat!"
+   }
+  ],
+  "cliffEdge": [
+   {
+    "if": {
+     "flag": "realm.skyreef"
+    },
+    "then": [
+     {
+      "choose": "The kite is still rigged. Fly up to Skyreef?",
+      "options": [
+       {
+        "label": "Fly up",
+        "do": [
+         {
+          "say": "",
+          "text": "Oyun takes the rope. Up Lee goes, through the fog and into the sunshine."
+         },
+         {
+          "goto": {
+           "map": "gl-skyreef",
+           "x": 5,
+           "y": 16,
+           "facing": "up"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Not now",
+        "do": [
+         {
+          "say": "",
+          "text": "The gulls hang in the wind, waiting."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "mood": "lull"
+     },
+     {
+      "say": "",
+      "text": "At the edge of the cliffs the wind is so strong that Lee has to lean into it. Below him, a white sea of fog hides the real sea."
+     },
+     {
+      "say": "",
+      "text": "Right in front of his face, gulls hang in the air with their wings spread. Not flapping. Not falling. Just hanging there."
+     },
+     {
+      "say": "rhea",
+      "text": "\"The wind hits the cliff and has nowhere to go but up. That's ridge lift. The gulls are just sitting on it, like a chair.\""
+     },
+     {
+      "say": "",
+      "text": "Out past the edge, three flat-topped towers of rock poke up through the fog, bright in the sunshine. There are little huts on the middle one. And a thin line of smoke."
+     },
+     {
+      "say": "kade",
+      "text": "\"Somebody lives up there? How do they even get home?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"With wind like this, you could fly a kite big enough to carry a person. People really did, about a hundred and twenty years ago: a train of big box kites, lifting a man up to look out over the hills.\""
+     },
+     {
+      "choose": "Build a kite big enough to lift Lee?",
+      "options": [
+       {
+        "label": "Build it",
+        "do": [
+         {
+          "run": "kiteBuild"
+         }
+        ]
+       },
+       {
+        "label": "Not now",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee watches the gulls a while longer, working out the knots in his head."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "mood": ""
+     }
+    ]
+   }
+  ],
+  "kiteBuild": [
+   {
+    "say": "",
+    "text": "Oyun lends an old felt cover and a bundle of birch poles. Lee and Kade lash together three box kites, one behind the other, on one long rope."
+   },
+   {
+    "say": "oyun",
+    "text": "\"I hold the rope. When I pull twice, you come down. Two pulls. Say it.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Two pulls.\""
+   },
+   {
+    "say": "",
+    "text": "The wind grabs the kites. The rope sings. Lee's boots leave the snow."
+   },
+   {
+    "say": "",
+    "text": "Charlee doesn't wait to be asked. He runs to the edge, spreads his big floppy ears, and glides up after Lee, looking extremely pleased with himself."
+   },
+   {
+    "say": "",
+    "text": "Up through the fog, cold and grey and wet. Then, all at once, sunshine."
+   },
+   {
+    "say": "",
+    "text": "Hands catch the rope and haul Lee in onto the grass. The middle tower. Skyreef."
+   },
+   {
+    "set": {
+     "realm.skyreef": true
+    }
+   },
+   {
+    "toast": "Hidden realm found: Skyreef!"
+   },
+   {
+    "goto": {
+     "map": "gl-skyreef",
+     "x": 5,
+     "y": 16,
+     "facing": "up"
+    }
+   },
+   {
+    "run": "skyLanding"
+   }
+  ],
+  "skyLanding": [
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "The top of the rock tower is a meadow of short winter grass and dry tufts of sea thrift, in bright sunshine. In every direction there's nothing but fog, flat and white, like a tablecloth laid over the sea."
+   },
+   {
+    "say": "",
+    "text": "A tall woman with a coil of rope over each shoulder walks across a rope bridge without holding on."
+   },
+   {
+    "say": "haldis",
+    "text": "\"A kite! Nobody's come up by kite since my great-grandmother's day. I'm Haldis. Welcome to Skyreef. Mind the edges. They're very edgy.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Why is it sunny up here, and all foggy down there?\""
+   },
+   {
+    "say": "haldis",
+    "text": "\"You tell me, kite boy.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Cold sea air, stuck under a layer of warm air. An inversion. The fog can't rise through the warm bit. It's soup under a lid.\""
+   },
+   {
+    "say": "haldis",
+    "text": "\"We call it the Lid. The Lid's down most days in winter, and up here the sun keeps us snug. Come up to the huts when you're ready. I could use clever hands.\""
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "haldis": [
+   {
+    "if": {
+     "flag": "glSkyBridge"
+    },
+    "then": [
+     {
+      "say": "haldis",
+      "text": "\"Go and see the birds. Don't let the fulmars get you. They will try.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "haldis",
+      "text": "\"The bridge to the bird stack. One of its ropes snapped in the last gale. I need it tied round the anchor stone, and it has to hold, because I'm walking on it.\""
+     },
+     {
+      "choose": "Which knot should Lee tie round the anchor stone?",
+      "options": [
+       {
+        "label": "A bowline",
+        "do": [
+         {
+          "run": "skyBowline"
+         }
+        ]
+       },
+       {
+        "label": "A reef knot",
+        "do": [
+         {
+          "say": "haldis",
+          "text": "\"A reef knot? That's for tying a bandage. Pull hard on one end and it can slip, or flip into a slip-knot. Try again.\""
+         },
+         {
+          "run": "haldis"
+         }
+        ]
+       },
+       {
+        "label": "A granny knot",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee ties it. Haldis gives it one tug. The whole thing slithers apart and drops in a heap."
+         },
+         {
+          "say": "haldis",
+          "text": "\"Your granny can keep that one.\""
+         },
+         {
+          "run": "haldis"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "skyBowline": [
+   {
+    "say": "",
+    "text": "Lee makes a little loop, brings the end up through it, round the back of the rope, and down through the loop again. The rabbit comes out of the hole, round the tree, and back down the hole."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A bowline. It makes a loop that doesn't slip or tighten, even when you pull hard on it. Sailors and climbers use it.\""
+   },
+   {
+    "say": "",
+    "text": "Haldis bounces on the bridge. It holds."
+   },
+   {
+    "say": "haldis",
+    "text": "\"Ha! You're not just a kite on legs. Here. Every ropewalker on Skyreef has one.\""
+   },
+   {
+    "say": "",
+    "text": "She hands Lee a flat cap knitted in fog-white and sky-blue."
+   },
+   {
+    "set": {
+     "glSkyBridge": true,
+     "glCapSkyreef": true
+    }
+   },
+   {
+    "toast": "Cap unlocked: Skyreef fog"
+   }
+  ],
+  "moss": [
+   {
+    "if": {
+     "flag": "glMoss"
+    },
+    "then": [
+     {
+      "say": "moss",
+      "text": "\"Remember: nobody steps on the yellow. Not even dogs.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "moss",
+      "text": "\"STOP! Don't step on the yellow crust!\""
+     },
+     {
+      "say": "",
+      "text": "Lee freezes with one boot in the air. Under it, the rock is covered in crinkly yellow and grey patches."
+     },
+     {
+      "say": "moss",
+      "text": "\"That's lichen. I look after it. It's two living things in one: a fungus, and a tiny green alga living inside it. The fungus makes the house. The alga makes food from sunlight. They share.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Some lichens only grow about a millimetre a year. So a patch this big...\""
+     },
+     {
+      "say": "moss",
+      "text": "\"...is hundreds of years old. Older than anyone. That's why nobody steps on the yellow.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee, who had been about to sit on it, very carefully sits somewhere else."
+     },
+     {
+      "set": {
+       "glMoss": true
+      }
+     }
+    ]
+   }
+  ],
+  "fulmar": [
+   {
+    "if": {
+     "flag": "glFulmar"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The fulmar glares at Charlee. Charlee does not go near it again."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "On a ledge sits a fat grey-and-white seabird, puffed up like a cushion against the cold. Charlee goes over for a friendly sniff."
+     },
+     {
+      "say": "",
+      "text": "The bird opens its beak and spits a jet of stinky orange oil, all over Charlee's nose."
+     },
+     {
+      "say": "rhea",
+      "text": "\"A fulmar! They spit fishy stomach oil at anything that comes too close. The name comes from Old Norse: foul gull.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee sneezes. Then he sneezes again. He will be sneezing, on and off, for about an hour."
+     },
+     {
+      "set": {
+       "glFulmar": true
+      }
+     }
+    ]
+   }
+  ],
+  "guillemots": [
+   {
+    "say": "",
+    "text": "Rows and rows of empty burrows dot the turf at the edge of the stack, like little front doors."
+   },
+   {
+    "say": "moss",
+    "text": "\"Puffin burrows. The puffins have all gone out to sea for the winter. Months on the open ocean, bobbing on the waves, and never once coming ashore. They'll be back in spring.\""
+   }
+  ],
+  "skyHat": [
+   {
+    "say": "",
+    "text": "Tied to a post by the bird stack, flapping in the wind like a flag: a woolly hat knitted with little puffins."
+   },
+   {
+    "say": "haldis",
+    "text": "\"The birds' scarecrow wore that. The birds were not scared. Take it.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.skyreef": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: a puffin hat from Skyreef!"
+   }
+  ],
+  "skyDown": [
+   {
+    "say": "",
+    "text": "Lee clips onto the kite line, and zips down through the fog to the cliffs. Charlee glides after him, still sneezing a little."
+   },
+   {
+    "goto": {
+     "map": "gl-frostmoor",
+     "x": 28,
+     "y": 6,
+     "facing": "left"
+    }
+   }
+  ],
+  "clearIce": [
+   {
+    "if": {
+     "flag": "realm.sunken"
+    },
+    "then": [
+     {
+      "choose": "The diving bell is still on its tripod. Go down to the library?",
+      "options": [
+       {
+        "label": "Go down",
+        "do": [
+         {
+          "say": "",
+          "text": "Down goes the bell, into the blue-green dark."
+         },
+         {
+          "goto": {
+           "map": "gl-sunken",
+           "x": 13,
+           "y": 11,
+           "facing": "up"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Not now",
+        "do": [
+         {
+          "say": "",
+          "text": "The library's dome sits far below, under the clear ice."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "mood": "lull"
+     },
+     {
+      "say": "",
+      "text": "In the middle of the lake the ice is perfectly clear, like a window. Lee lies down on his tummy and looks through it."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Clear ice. It froze slowly, so the air bubbles had time to escape. White ice is full of tiny bubbles.\""
+     },
+     {
+      "say": "",
+      "text": "Far below, in the blue-green gloom, there's a roof. A domed stone roof, with a stone owl on the very top."
+     },
+     {
+      "say": "fisherwoman",
+      "text": "\"The old library. Long ago, before my grandmother's grandmother, the river backed up and the valley filled, and the lake came up over the town. Nobody's ever been down. Too deep. Too cold.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Unless we take our own air down with us.\""
+     },
+     {
+      "choose": "Build a diving bell?",
+      "options": [
+       {
+        "label": "Build it",
+        "do": [
+         {
+          "run": "sunkBell"
+         }
+        ]
+       },
+       {
+        "label": "Not now",
+        "do": [
+         {
+          "say": "",
+          "text": "Lee taps the ice twice, as if knocking on the library door. Later."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "mood": ""
+     }
+    ]
+   }
+  ],
+  "sunkBell": [
+   {
+    "say": "",
+    "text": "The camp's biggest cooking pot, turned upside down, weighted with stones, with a little bench lashed inside. Kade and Old Saran cut a big square hole in the ice and rig a tripod over it."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Push a cup upside down into water and the air stays trapped inside it. This is the same thing, only bigger. Edmond Halley, the comet man, built a diving bell more than three hundred years ago, and sent barrels of fresh air down to it.\""
+   },
+   {
+    "say": "kade",
+    "text": "\"And if it all goes wrong?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Then you pull me up. Fast. Three tugs.\""
+   },
+   {
+    "say": "",
+    "text": "Down goes the bell, with Lee on the bench and Charlee squashed in beside him, not at all happy about it. As they sink, the water creeps up inside, and their little pocket of air gets smaller."
+   },
+   {
+    "say": "rhea",
+    "text": "\"The water's squeezing our air smaller, the deeper we go. About ten metres down, it's squashed to half. That's Boyle's law.\""
+   },
+   {
+    "say": "",
+    "text": "Everything turns blue-green. The orange trim on Lee's hoodie looks brown."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Water soaks up red light first. Deep down, everything looks blue.\""
+   },
+   {
+    "say": "",
+    "text": "The bell settles on the stones beside the library's great dome. There's a round doorway, open. Lee holds his breath, ducks under the bell's rim with Charlee, and comes up inside the dome."
+   },
+   {
+    "say": "",
+    "text": "The ground floor is flooded. But up on the gallery, where the shelves are, it's dry: a pocket of air was trapped under the dome when the valley flooded, squashed small, just like theirs. The whole library is one big diving bell."
+   },
+   {
+    "choose": "The air in here is very old. Before breathing it...",
+    "options": [
+     {
+      "label": "Light a candle and see if it burns",
+      "do": [
+       {
+        "run": "sunkCandle"
+       }
+      ]
+     },
+     {
+      "label": "Just breathe. It's fine.",
+      "do": [
+       {
+        "say": "",
+        "text": "Charlee sits down in the doorway and won't come in. Lee thinks again."
+       },
+       {
+        "run": "sunkCandle"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "sunkCandle": [
+   {
+    "say": "",
+    "text": "Lee lights a stub of candle from his tool belt. The flame stands up tall and steady."
+   },
+   {
+    "say": "rhea",
+    "text": "\"If the air had no good left in it, the flame would shrink and go out. It's burning fine. A candle's not a perfect test, though. We won't stay long.\""
+   },
+   {
+    "set": {
+     "realm.sunken": true
+    }
+   },
+   {
+    "toast": "Hidden realm found: the Sunken Library!"
+   },
+   {
+    "goto": {
+     "map": "gl-sunken",
+     "x": 13,
+     "y": 11,
+     "facing": "up"
+    }
+   },
+   {
+    "say": "",
+    "text": "Shelves and shelves, all the way round the dome. And on the shelves, not books but jars: thousands of fat clay jars, every lid sealed with wax."
+   }
+  ],
+  "jars": [
+   {
+    "say": "rhea",
+    "text": "\"Every book sealed in a jar. And look at the shelves. The wood's perfect.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Cold, dark, fresh water. Nothing much rots down here. The shipworms that eat old wrecks in the sea can't live in fresh water.\""
+   }
+  ],
+  "atlas": [
+   {
+    "if": {
+     "flag": "glAtlas"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The old atlas lies open on the reading table, exactly where Lee left it."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "On the reading table, one jar has been opened, long ago, and sealed again with a plug of wax. Inside, rolled tight: an atlas of Haloria, drawn by hand."
+     },
+     {
+      "say": "",
+      "text": "The rivers are in blue ink, the mountains in little brown hills, and in the corner there's a compass rose with an owl in the middle."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Somebody drew every bend of every river. This must have taken years.\""
+     },
+     {
+      "say": "",
+      "text": "At the bottom of the jar, wrapped in oilcloth: a tiny brass owl, made to pin on a cap."
+     },
+     {
+      "set": {
+       "glAtlas": true,
+       "glCapSunken": true
+      }
+     },
+     {
+      "toast": "Cap unlocked: Library owl"
+     }
+    ]
+   }
+  ],
+  "sunkHat": [
+   {
+    "say": "",
+    "text": "One jar on the bottom shelf is labelled, in neat old writing: KNITTING, VARIOUS. Inside, bone dry after all this time: a soft grey woolly hat with a bobble."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Loughlan is going to lose his mind.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.sunken": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: the librarian's hat!"
+   }
+  ],
+  "sunkUp": [
+   {
+    "say": "",
+    "text": "Three tugs on the rope. Up goes the bell, out of the blue, into the white, and Kade hauls them out onto the ice."
+   },
+   {
+    "say": "kade",
+    "text": "\"You were down there ages! Was it worth it?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Kade. It was a library. Under a lake.\""
+   },
+   {
+    "goto": {
+     "map": "gl-frozenlake",
+     "x": 18,
+     "y": 13,
+     "facing": "up"
+    }
    }
   ]
  }

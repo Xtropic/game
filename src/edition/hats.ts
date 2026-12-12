@@ -18,6 +18,8 @@ export const HATS: Hat[] = [
   { id: "emberglen", name: "A patterned mountain hat", from: "Emberglen, the Black Sand Beach", got: has("hat.emberglen") },
   { id: "garden", name: "The night watchman's star cap", from: "Sunmarch, the Garden of Four Streams", got: has("hat.garden") },
   { id: "lake", name: "An ice-fishing hat with ear flaps", from: "Frostmoor, the Frozen Lake", got: has("hat.lake") },
+  { id: "skyreef", name: "A puffin hat from the birds' scarecrow", from: "Skyreef, by the bird stack", got: has("hat.skyreef") },
+  { id: "sunken", name: "The librarian's grey bobble hat (bone dry)", from: "The Sunken Library, a jar on the bottom shelf", got: has("hat.sunken") },
   { id: "pottle", name: "Mr Pottle's knitted tea cosy (close enough)", from: "Behind Mr Pottle's ladder", got: has("hat.pottle") },
   { id: "scarecrow", name: "A scarecrow's knitted hat", from: "The cliff path", got: has("hat.scarecrow") },
   { id: "sunmarch", name: "A camel driver's wool cap", from: "Sunmarch, among the caravanserai bales", got: has("hat.sunmarch") },

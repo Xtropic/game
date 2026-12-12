@@ -35,6 +35,8 @@ export const CAPS: Cap[] = [
   { id: "lava", name: "Emberglen lava", body: "#3a1a14", lite: "#5a2a1a", dark: "#1a0a08", pattern: "crust", mark: "#ff6a20", how: "End the Emberglen feud.", got: has("glCapLava") },
   { id: "yak", name: "Frostmoor yak wool", body: "#e8e0d0", lite: "#fffaf0", dark: "#a89c88", pattern: "tweed", mark: "#8a7c68", how: "Find Frostmoor's lost sled-hounds.", got: has("glCapYak") },
   { id: "dune", name: "Sunmarch dune", body: "#d8a860", lite: "#f0cc88", dark: "#9a7038", pattern: "stripe", mark: "#a86a2a", how: "Cross the Sunmarch desert with the caravan.", got: has("glCapDune") },
+  { id: "skyreef", name: "Skyreef fog", body: "#eef2f6", lite: "#ffffff", dark: "#9ab4cc", pattern: "stripe", mark: "#6aa8e0", how: "Help a ropewalker, high above the fog.", got: has("glCapSkyreef") },
+  { id: "owl", name: "Library owl", body: "#1e4a4a", lite: "#3a6e6a", dark: "#0e2a2a", pattern: "plain", mark: "#c8a040", how: "Find a library nobody has read in for a very long time.", got: has("glCapSunken") },
   { id: "starmap", name: "Star map", body: "#141a3a", lite: "#2a3466", dark: "#0a0e20", pattern: "stars", mark: "#ffffff", how: "Fill every page of Lee's field notes.", got: has("glCapStarmap") },
   { id: "professor", name: "Professor Lee", body: "#5a2a6a", lite: "#8a4a9a", dark: "#2a1234", pattern: "check", mark: "#f2c440", how: "Reach Master rank in every minigame.", got: has("glCapProf") },
 ];

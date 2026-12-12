@@ -616,4 +616,32 @@ fl.rect(9, 7, 15, 7, "."); fl.rect(15, 5, 15, 7, "."); fl.rect(16, 5, 28, 5, "."
 for (x, y) in [(4, 15), (7, 18), (29, 17), (30, 11), (2, 12)]: fl.put(x, y, "T")
 fl.put(25, 19, "R"); fl.put(6, 13, "R")
 save("gl-frozenlake", "The Frozen Lake", "night", LEGEND_FL, fl, (32, 5))
+
+# ---------------- hidden realms: Skyreef (sea stacks above the fog, off Frostmoor's cliffs) and the Sunken Library ----------------
+LEGEND_SR = {"~": "cloud", ",": "grass", ".": "path", "_": "plank", "R": "rock", "H": "roof", "h": "wall", "d": "door",
+             "m": "flowers", "x": "crate", "p": "flag", "e": "exit"}
+sr = G(30, 20, "~")
+sr.rect(2, 11, 9, 17, ","); sr.rect(12, 3, 21, 11, ","); sr.rect(23, 11, 28, 17, ",")      # three stack tops
+for (x0, y0, x1, y1) in [(2, 11, 9, 17), (12, 3, 21, 11), (23, 11, 28, 17)]:
+    sr.rect(x0, y0, x1, y0, "R"); sr.rect(x0, y1, x1, y1, "R"); sr.rect(x0, y0, x0, y1, "R"); sr.rect(x1, y0, x1, y1, "R")
+sr.rect(10, 13, 11, 13, "_"); sr.put(9, 13, "_"); sr.put(12, 10, "."); sr.rect(12, 11, 12, 13, "_")   # bridge: landing -> village
+sr.rect(21, 9, 22, 9, "_"); sr.rect(23, 9, 23, 12, "_")                                    # bridge: village -> bird stack
+sr.rect(14, 4, 16, 5, "H"); sr.rect(14, 6, 16, 6, "h"); sr.put(15, 6, "d")                  # Haldis's hut
+sr.rect(18, 4, 20, 5, "H"); sr.rect(18, 6, 20, 6, "h"); sr.put(19, 6, "d")
+sr.rect(13, 7, 20, 7, "."); sr.rect(16, 8, 16, 10, ".")
+for (x, y) in [(13, 9), (19, 9), (4, 12), (7, 16), (25, 15), (27, 12)]: sr.put(x, y, "m")   # thrift and lichen
+sr.put(3, 16, "p"); sr.put(26, 13, "x")
+sr.put(5, 17, "e")                                                                          # the kite line, back down
+save("gl-skyreef", "Skyreef", "lull", LEGEND_SR, sr, (5, 16))
+
+LEGEND_SL = {"#": "iwall", ":": "cobble", "k": "shelf", "~": "water", "t": "table", "x": "crate", "e": "exit"}
+sl = G(22, 14, ":")
+sl.rect(0, 0, 21, 0, "#"); sl.rect(0, 13, 21, 13, "#"); sl.rect(0, 0, 0, 13, "#"); sl.rect(21, 0, 21, 13, "#")
+for y in (2, 5, 8): sl.rect(2, y, 8, y, "k"); sl.rect(13, y, 19, y, "k")                   # shelves of sealed jars
+sl.rect(9, 10, 12, 12, "~")                                                                 # the pool where the bell came up
+sl.put(10, 4, "t"); sl.put(11, 4, "t")                                                      # the reading table
+sl.put(3, 11, "x"); sl.put(18, 11, "x")
+sl.put(13, 12, "e")
+save("gl-sunken", "The Sunken Library", "caves", LEGEND_SL, sl, (13, 11))
+
 print("God Lee maps written")
