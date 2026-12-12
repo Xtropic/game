@@ -81,6 +81,7 @@ t.rect(16, 6, 16, 8, "."); t.rect(16, 6, 26, 6, "."); t.put(20, 6, "."); t.put(2
 t.rect(14, 15, 15, 17, "."); t.put(16, 17, "x")  # the flour cart at the top of the harbour steps
 t.rect(23, 12, 30, 12, "."); t.rect(5, 14, 10, 14, "."); t.put(6, 14, "."); t.rect(10, 14, 10, 14, ".")
 t.rect(30, 11, 31, 13, "."); t.put(31, 12, "e")
+t.rect(0, 8, 4, 8, "."); t.put(0, 8, "e")          # the lane west to Brookside (the harbour is down the steps)
 save("gl-puddlebrook", "Puddlebrook", "town", LEGEND_TOWN, t, (11, 7))
 
 # ---------------- Lee's shed: half-built gadgets everywhere ----------------
@@ -430,4 +431,47 @@ st = G(15, 12, "_")
 st.rect(0, 0, 14, 0, "#"); st.rect(0, 11, 14, 11, "#"); st.rect(0, 0, 0, 11, "#"); st.rect(14, 0, 14, 11, "#")
 st.put(7, 3, "w"); st.put(4, 2, "p"); st.put(10, 2, "p"); st.put(2, 6, "S"); st.put(12, 6, "S"); st.put(7, 11, "e")
 save("gl-spiretop", "The top of the Grey Spire", "sombre", LEGEND_ST, st, (7, 10))
+
+# ---------------- Puddlebrook's districts (Mathew 2026-12-12: towns must be big enough for an adventure) ----------------
+# The Harbour: down the cliff steps. Sand, the quay and two piers, Old Salt's hut, the net loft, the fish market,
+# rock pools and a sea arch to the east.
+LEGEND_HB = {"c": "cliff", "s": "steps", "-": "sand", ",": "grass", ":": "cobble", "_": "plank", "~": "water", "H": "roof",
+             "h": "wall", "d": "door", "R": "rock", "x": "crate", "f": "fence", "p": "flag", "e": "exit"}
+hb = G(34, 20, "-")
+hb.rect(0, 0, 33, 1, "c"); hb.rect(16, 0, 17, 1, "s")
+hb.rect(0, 2, 5, 2, ","); hb.rect(28, 2, 33, 2, ",")
+house(hb, 2, 2, 5, 3, 4)          # Old Salt's hut
+house(hb, 9, 2, 4, 3, 10)         # the net loft
+house(hb, 21, 2, 5, 3, 23)        # the fish market
+hb.rect(0, 9, 22, 10, ":")        # the quay
+hb.rect(0, 11, 33, 19, "~")
+hb.rect(6, 11, 7, 16, "_"); hb.rect(14, 11, 15, 17, "_")   # two piers
+hb.put(5, 13, "x"); hb.put(8, 15, "x"); hb.put(13, 14, "x"); hb.put(16, 12, "x")   # boats tied up
+hb.put(7, 16, "p"); hb.put(15, 17, "p")
+hb.rect(23, 9, 33, 10, "-")
+for (x, y) in [(25, 8), (27, 9), (29, 8), (31, 9), (26, 11), (30, 11), (28, 12)]:
+    hb.put(x, y, "R")
+hb.put(27, 11, "~"); hb.put(29, 10, "~")  # rock pools among the rocks
+hb.rect(31, 3, 33, 6, "R"); hb.rect(32, 4, 32, 6, "-")   # the sea arch: you can walk under it
+hb.put(1, 6, "x"); hb.put(12, 6, "x"); hb.rect(17, 5, 19, 5, "f")
+save("gl-harbour", "Puddlebrook Harbour", "town", LEGEND_HB, hb, (16, 2))
+
+# Brookside: the lane west of the square. The brook runs north to south with a footbridge; the water mill;
+# Grandad and Granny's cottage with its allotment; the old log by the woods; the heron's shallows.
+LEGEND_BS = {"T": "tree", ",": "grass", ".": "path", "~": "water", "b": "bridge", "H": "roof", "h": "wall", "d": "door",
+             "m": "flowers", "f": "fence", "x": "crate", "R": "rock", "e": "exit", "P": "pines"}
+bs = G(34, 22, ",")
+bs.rect(0, 0, 33, 0, "T"); bs.rect(0, 21, 33, 21, "T"); bs.rect(0, 0, 0, 21, "T"); bs.rect(0, 0, 3, 5, "P")
+bs.rect(33, 0, 33, 21, "T"); bs.rect(33, 7, 33, 9, ","); bs.put(33, 8, "e")
+bs.rect(14, 1, 15, 20, "~"); bs.rect(13, 13, 13, 16, "~")       # the brook, with a bend
+house(bs, 16, 2, 6, 4, 18); bs.put(16, 6, "x")                  # the water mill; its wheel turns in the brook
+house(bs, 5, 3, 6, 4, 7); bs.rect(5, 2, 10, 2, "m")             # Grandad and Granny's cottage
+bs.rect(3, 11, 10, 11, "f"); bs.rect(3, 11, 3, 16, "f"); bs.rect(10, 11, 10, 16, "f"); bs.rect(4, 12, 9, 16, "m")  # the allotment
+bs.put(7, 11, "."); bs.rect(7, 9, 7, 10, ".")                   # the allotment gate
+bs.rect(1, 8, 32, 8, "."); bs.put(7, 7, "."); bs.rect(18, 6, 18, 7, ".")
+bs.rect(14, 8, 15, 8, "b")
+bs.rect(24, 3, 29, 5, "P"); bs.put(25, 6, "x")                  # the old log at the edge of the woods
+bs.put(16, 16, "R"); bs.put(17, 18, "R"); bs.rect(22, 12, 30, 18, "T"); bs.rect(23, 13, 29, 17, ",")  # a little clearing in the trees
+bs.rect(26, 9, 26, 12, ".")
+save("gl-brookside", "Brookside", "town", LEGEND_BS, bs, (32, 8))
 print("God Lee maps written")

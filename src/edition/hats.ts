@@ -9,6 +9,8 @@ export const HATS: Hat[] = [
   { id: "mayor", name: "The Mayor's ceremonial bobble hat", from: "Puddlebrook, Lantern Night: in the pram", got: has("glHatsKept") },
   { id: "crumb", name: "Mrs Crumb's flour-dusted beret", from: "Puddlebrook, Lantern Night: in the pram", got: has("glHatsKept") },
   { id: "salt", name: "Old Salt's fishing beanie (smells of fish)", from: "Puddlebrook harbour", got: has("hat.salt") },
+  { id: "lifeboat", name: "A lifeboat crew's yellow hat", from: "Puddlebrook Harbour, the net loft", got: has("hat.lifeboat") },
+  { id: "golf", name: "Grandad's golf hat (stolen by a squirrel)", from: "Brookside, up a tree", got: has("hat.golf") },
   { id: "pottle", name: "Mr Pottle's knitted tea cosy (close enough)", from: "Behind Mr Pottle's ladder", got: has("hat.pottle") },
   { id: "scarecrow", name: "A scarecrow's knitted hat", from: "The cliff path", got: has("hat.scarecrow") },
   { id: "sunmarch", name: "A camel driver's wool cap", from: "Sunmarch, among the caravanserai bales", got: has("hat.sunmarch") },

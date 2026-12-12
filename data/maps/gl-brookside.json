@@ -1,0 +1,53 @@
+{
+ "id": "gl-brookside",
+ "name": "Brookside",
+ "music": "town",
+ "legend": {
+  "T": "tree",
+  ",": "grass",
+  ".": "path",
+  "~": "water",
+  "b": "bridge",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "m": "flowers",
+  "f": "fence",
+  "x": "crate",
+  "R": "rock",
+  "e": "exit",
+  "P": "pines"
+ },
+ "rows": [
+  "PPPPTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "PPPP,,,,,,,,,,~~,,,,,,,,,,,,,,,,,T",
+  "PPPP,mmmmmm,,,~~HHHHHH,,,,,,,,,,,T",
+  "PPPP,HHHHHH,,,~~HHHHHH,,PPPPPP,,,T",
+  "PPPP,HHHHHH,,,~~HHHHHH,,PPPPPP,,,T",
+  "PPPP,HHHHHH,,,~~hhdhhh,,PPPPPP,,,T",
+  "T,,,,hhdhhh,,,~~x,.,,,,,,x,,,,,,,T",
+  "T,,,,,,.,,,,,,~~,,.,,,,,,,,,,,,,,,",
+  "T.............bb.................e",
+  "T,,,,,,.,,,,,,~~,,,,,,,,,,.,,,,,,,",
+  "T,,,,,,.,,,,,,~~,,,,,,,,,,.,,,,,,T",
+  "T,,ffff.fff,,,~~,,,,,,,,,,.,,,,,,T",
+  "T,,fmmmmmmf,,,~~,,,,,,TTTT.TTTT,,T",
+  "T,,fmmmmmmf,,~~~,,,,,,T,,,,,,,T,,T",
+  "T,,fmmmmmmf,,~~~,,,,,,T,,,,,,,T,,T",
+  "T,,fmmmmmmf,,~~~,,,,,,T,,,,,,,T,,T",
+  "T,,fmmmmmmf,,~~~R,,,,,T,,,,,,,T,,T",
+  "T,,,,,,,,,,,,,~~,,,,,,T,,,,,,,T,,T",
+  "T,,,,,,,,,,,,,~~,R,,,,TTTTTTTTT,,T",
+  "T,,,,,,,,,,,,,~~,,,,,,,,,,,,,,,,,T",
+  "T,,,,,,,,,,,,,~~,,,,,,,,,,,,,,,,,T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 32,
+   "y": 8
+  }
+ ]
+}

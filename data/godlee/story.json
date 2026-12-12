@@ -104,7 +104,8 @@
   "umbrax": "Lord Umbrax",
   "skye": "Skye",
   "greyone": "A grey person",
-  "crumb": "Mrs Crumb"
+  "crumb": "Mrs Crumb",
+  "miller": "Miller Dunn"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -2496,6 +2497,194 @@
    "when": {
     "stage": "g108"
    }
+  },
+  {
+   "id": "hb-salt",
+   "map": "gl-harbour",
+   "x": 4,
+   "y": 6,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "hbSalt"
+    }
+   ],
+   "name": "Old Salt"
+  },
+  {
+   "id": "hb-pools",
+   "map": "gl-harbour",
+   "x": 28,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "hbPools"
+    }
+   ],
+   "name": "A rock pool"
+  },
+  {
+   "id": "hb-arch",
+   "map": "gl-harbour",
+   "x": 32,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "hbArch"
+    }
+   ],
+   "name": "The sea arch"
+  },
+  {
+   "id": "hb-mo",
+   "map": "gl-harbour",
+   "x": 15,
+   "y": 16,
+   "look": "mo",
+   "talk": [
+    {
+     "run": "hbMo"
+    }
+   ],
+   "name": "Mo"
+  },
+  {
+   "id": "hb-pottle",
+   "map": "gl-harbour",
+   "x": 7,
+   "y": 15,
+   "look": "pottle",
+   "talk": [
+    {
+     "run": "hbPottle"
+    }
+   ],
+   "name": "Mr Pottle"
+  },
+  {
+   "id": "hb-hat",
+   "map": "gl-harbour",
+   "x": 10,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findLifeboat"
+    }
+   ],
+   "when": {
+    "not": "hat.lifeboat"
+   },
+   "name": "A peg in the net loft"
+  },
+  {
+   "id": "hb-market",
+   "map": "gl-harbour",
+   "x": 23,
+   "y": 5,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "hbMarket"
+    }
+   ],
+   "name": "The fish market"
+  },
+  {
+   "id": "bs-grandad",
+   "map": "gl-brookside",
+   "x": 9,
+   "y": 7,
+   "look": "grandad",
+   "talk": [
+    {
+     "run": "bsGrandad"
+    }
+   ],
+   "name": "Grandad"
+  },
+  {
+   "id": "bs-granny",
+   "map": "gl-brookside",
+   "x": 5,
+   "y": 13,
+   "look": "granny",
+   "talk": [
+    {
+     "run": "bsGranny"
+    }
+   ],
+   "name": "Granny"
+  },
+  {
+   "id": "bs-mill",
+   "map": "gl-brookside",
+   "x": 19,
+   "y": 6,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "bsMill"
+    }
+   ],
+   "name": "Miller Dunn"
+  },
+  {
+   "id": "bs-heron",
+   "map": "gl-brookside",
+   "x": 16,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "bsHeron"
+    }
+   ],
+   "name": "A heron"
+  },
+  {
+   "id": "bs-log",
+   "map": "gl-brookside",
+   "x": 25,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "bsLog"
+    }
+   ],
+   "name": "The old log"
+  },
+  {
+   "id": "bs-bend",
+   "map": "gl-brookside",
+   "x": 12,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "bsBend"
+    }
+   ],
+   "name": "The bend in the brook"
+  },
+  {
+   "id": "bs-hat",
+   "map": "gl-brookside",
+   "x": 26,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findGolf"
+    }
+   ],
+   "when": {
+    "not": "hat.golf"
+   },
+   "name": "Something on a branch"
   }
  ],
  "steps": [
@@ -3826,6 +4015,108 @@
     {
      "say": "",
      "text": "Beyond the camp, the grey plain and the Spire. Talk to Nan when you're ready."
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    14,
+    18
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-harbour",
+      "x": 16,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    15,
+    18
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-harbour",
+      "x": 17,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-harbour",
+   "at": [
+    16,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-puddlebrook",
+      "x": 14,
+      "y": 17,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-harbour",
+   "at": [
+    17,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-puddlebrook",
+      "x": 15,
+      "y": 17,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    0,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-brookside",
+      "x": 32,
+      "y": 8,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-brookside",
+   "at": [
+    33,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-puddlebrook",
+      "x": 1,
+      "y": 8,
+      "facing": "right"
+     }
     }
    ]
   }
@@ -16031,6 +16322,428 @@
    },
    {
     "end": "gl-finale"
+   }
+  ],
+  "hbSalt": [
+   {
+    "if": {
+     "flag": "glHbSalt"
+    },
+    "then": [
+     {
+      "say": "fisher",
+      "text": "\"Back again? The tide's turning. Two high tides a day, near enough, and each one comes about fifty minutes later than yesterday's. The Moon's late every day too. Same reason.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "fisher",
+      "text": "\"Lee! Come to see a proper harbour? Mind the nets.\""
+     },
+     {
+      "say": "fisher",
+      "text": "\"See the weed on the harbour wall, way up high? That's where the sea was this morning. Now look at it.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"The Moon pulls the sea into a bulge on the side facing it. And there's another bulge on the far side of the Earth. We turn through both every day.\""
+     },
+     {
+      "say": "fisher",
+      "text": "\"Two high tides. Clever lad. My grandad said the sea was breathing. I prefer your version. It's got the Moon in it.\""
+     },
+     {
+      "set": {
+       "glHbSalt": true
+      }
+     }
+    ]
+   }
+  ],
+  "hbPools": [
+   {
+    "if": {
+     "flag": "glPools"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The rock pool is busy as a market. The barnacles are still kicking."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Lee crouches by a rock pool. A whole tiny world: weed waving, a crab sidling, shells clamped tight to the rock."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Barnacles! People think they're shellfish, but they're crustaceans, like crabs. A barnacle glues its head to a rock and kicks food into its mouth with its feet.\""
+     },
+     {
+      "say": "",
+      "text": "Under the water, feathery legs flick out of each shell, sweep, and pull back in."
+     },
+     {
+      "say": "rhea",
+      "text": "\"And that orange starfish has only got four arms. It'll grow the fifth back. Give it a year.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee puts his nose to the water. A crab nips it. Charlee sits down very fast and pretends it didn't happen."
+     },
+     {
+      "set": {
+       "glPools": true
+      }
+     },
+     {
+      "toast": "Rock pools: barnacles, starfish"
+     }
+    ]
+   }
+  ],
+  "hbArch": [
+   {
+    "say": "",
+    "text": "The sea has bored right through the headland: a great stone arch, with waves booming underneath."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Waves hammer cracks in a headland into caves. When two caves meet in the middle, you get an arch.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"One day the top falls in, and the end's left standing alone in the sea. That's called a stack.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee looks at the arch, then at Lee, and slowly backs away from it."
+   }
+  ],
+  "hbMo": [
+   {
+    "say": "mo",
+    "text": "\"I'm catching a crab. I've caught this one four times. He's called Gerald.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Gerald's going to grow out of his shell soon. Crabs crawl out of the old one and puff up while the new one's still soft.\""
+   },
+   {
+    "say": "mo",
+    "text": "\"So next time I catch him, he'll be BIGGER Gerald.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"If he lets you.\""
+   }
+  ],
+  "hbPottle": [
+   {
+    "say": "",
+    "text": "Mr Pottle is fishing off the end of the pier. His bucket is empty. He doesn't seem to mind."
+   },
+   {
+    "say": "pottle",
+    "text": "\"Hmm.\""
+   },
+   {
+    "say": "",
+    "text": "He reels in. On the hook: a single wellington boot. He pours the water out of it, nods at it with respect, and puts it on the pier beside the other one."
+   },
+   {
+    "say": "",
+    "text": "He now has a matching pair."
+   },
+   {
+    "say": "pottle",
+    "text": "\"Hmm!\""
+   }
+  ],
+  "findLifeboat": [
+   {
+    "say": "",
+    "text": "Hung on a peg in the net loft: a thick yellow woolly hat with LIFEBOAT knitted round the brim."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Spare hats are for emergencies. Loughlan having a cold head is an emergency.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.lifeboat": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: the lifeboat hat!"
+   }
+  ],
+  "hbMarket": [
+   {
+    "say": "",
+    "text": "The fish market smells exactly how you'd think. Ice glitters on the slabs."
+   },
+   {
+    "say": "rhea",
+    "text": "\"They pack the fish in ice because cold slows down the bacteria that make it go off. Same reason we have fridges.\""
+   }
+  ],
+  "bsGrandad": [
+   {
+    "if": {
+     "flag": "glGrandad"
+    },
+    "then": [
+     {
+      "say": "grandad",
+      "text": "\"Lee! There he is. Have I told you about the golf?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Yes, Grandad.\""
+     },
+     {
+      "say": "grandad",
+      "text": "\"Seventh hole. Ball went in a pond. A duck stood on it. A DUCK, Lee.\""
+     },
+     {
+      "say": "granny",
+      "text": "\"He's told the duck story nine times today. It gets a bit bigger every time. This morning it was a swan.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "grandad",
+      "text": "\"Lee! My favourite. Don't tell the others.\""
+     },
+     {
+      "say": "grandad",
+      "text": "\"Now. What was I doing? I came out here for something. Was it the golf?\""
+     },
+     {
+      "say": "granny",
+      "text": "\"You came out for the post. You're holding it.\""
+     },
+     {
+      "say": "grandad",
+      "text": "\"So I am. Who's it from?\""
+     },
+     {
+      "say": "granny",
+      "text": "\"You. You wrote yourself a note to remember the post.\""
+     },
+     {
+      "say": "grandad",
+      "text": "\"Clever chap.\""
+     },
+     {
+      "say": "",
+      "text": "He looks at Lee's cap and beams."
+     },
+     {
+      "say": "grandad",
+      "text": "\"Still wearing it, then. That cap's been up more mountains than you've had hot dinners. It looks better on you. Don't tell your Granny I said anything looked better on anyone than on me.\""
+     },
+     {
+      "say": "granny",
+      "text": "\"I heard that.\""
+     },
+     {
+      "say": "",
+      "text": "Granny laughs so hard she has to lean on the gate. It's a huge laugh. A bird flies out of the hedge."
+     },
+     {
+      "set": {
+       "glGrandad": true
+      }
+     }
+    ]
+   }
+  ],
+  "bsGranny": [
+   {
+    "if": {
+     "flag": "glGrannyVeg"
+    },
+    "then": [
+     {
+      "say": "granny",
+      "text": "\"The beans are climbing up the poles all by themselves. Twisting round anticlockwise, every one. Some plants only twist one way. Ask your grandad which way. Actually, don't, we'll be here till Tuesday.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "granny",
+      "text": "\"Lee, love. Help me with these carrots, your grandad's gone to look for the post again.\""
+     },
+     {
+      "say": "",
+      "text": "Lee pulls up a carrot. It's purple."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Carrots used to be all sorts of colours, purple and yellow and white. Orange ones only became the usual ones a few hundred years ago, bred by farmers in the Netherlands.\""
+     },
+     {
+      "say": "granny",
+      "text": "\"Well I never. Take a bunch home for Orla. And one for Charlee, he's been staring at them for five minutes.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee takes his carrot very seriously, lies down with it between his paws, and doesn't eat it. He just guards it."
+     },
+     {
+      "set": {
+       "glGrannyVeg": true
+      }
+     },
+     {
+      "toast": "Purple carrots for Orla"
+     }
+    ]
+   }
+  ],
+  "bsMill": [
+   {
+    "if": {
+     "flag": "glMill"
+    },
+    "then": [
+     {
+      "say": "miller",
+      "text": "\"Still turning! Mrs Crumb's flour for the week. Mind the dust, you'll sneeze for an hour.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "miller",
+      "text": "\"Hello, young Lee! Come to see the wheel? Mind your fingers.\""
+     },
+     {
+      "say": "",
+      "text": "Inside, the great wheel turns slow and steady, and two huge round stones grind against each other with a sound like distant thunder."
+     },
+     {
+      "say": "rhea",
+      "text": "\"It's an overshot wheel. The water pours in over the top and fills the buckets, and the weight pulls the wheel round. It wastes far less of the water's power than a wheel that just dips its paddles in the stream.\""
+     },
+     {
+      "say": "miller",
+      "text": "\"Exactly so. And see the grooves cut in the millstones? They cut the grain like scissors, then the flour works its way out to the edge.\""
+     },
+     {
+      "say": "miller",
+      "text": "\"Every loaf in Puddlebrook starts here. Mrs Crumb comes down every Monday and argues with me about the price.\""
+     },
+     {
+      "set": {
+       "glMill": true
+      }
+     }
+    ]
+   }
+  ],
+  "bsHeron": [
+   {
+    "say": "",
+    "text": "A grey heron stands in the shallows on one leg, so still it could be a statue."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Herons can stand like that for ages, waiting. Then their neck shoots out like a spring. That S-bend in their neck is how they strike so fast.\""
+   },
+   {
+    "say": "",
+    "text": "The heron's head snaps down. When it comes up, there's a fish in its beak. It gulps, and goes back to being a statue."
+   },
+   {
+    "say": "",
+    "text": "Charlee tries standing on one leg. He falls in the brook."
+   }
+  ],
+  "bsLog": [
+   {
+    "if": {
+     "flag": "glLog"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The old log. The woodlice are still busy, eating the rotten wood."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Lee rolls the old log over. Underneath: dozens of woodlice, which scatter in every direction like spilled beads."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Isopods! Like the ones in my tanks at home. They're crustaceans too: cousins of crabs that moved onto land.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"They still breathe with something like gills, so they have to stay where it's damp. That's why they love it under logs.\""
+     },
+     {
+      "say": "",
+      "text": "He rolls the log back gently, so their roof is back where it was."
+     },
+     {
+      "set": {
+       "glLog": true
+      }
+     }
+    ]
+   }
+  ],
+  "bsBend": [
+   {
+    "say": "",
+    "text": "The brook swings in a wide bend here. On the outside of the bend the bank is steep and raw; on the inside, a little beach of gravel."
+   },
+   {
+    "say": "rhea",
+    "text": "\"The water runs fastest round the outside of the bend, so it eats into that bank. On the inside it's slow and drops its gravel. Bit by bit the bend gets bendier. It's called a meander.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Some rivers meander so much the loops nearly touch. Then one day the river cuts straight through and leaves the old loop behind as a lake.\""
+   }
+  ],
+  "findGolf": [
+   {
+    "say": "",
+    "text": "In the clearing, hung on a branch like a Christmas decoration: a woolly golf hat with an enormous bobble."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Grandad's golf hat! He said a squirrel took it.\""
+   },
+   {
+    "say": "",
+    "text": "Lee looks up. A squirrel looks down at him from the branch above, holding a golf ball."
+   },
+   {
+    "say": "rhea",
+    "text": "\"...A squirrel did take it.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.golf": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: Grandad's golf hat!"
    }
   ]
  }
