@@ -28,5 +28,25 @@
   "file": "glspark.webp",
   "rig": "person",
   "h": 54
+ },
+ "mistwing": {
+  "file": "mistwing.webp",
+  "rig": "beast",
+  "h": 30
+ },
+ "glass-delver": {
+  "file": "glass-delver.webp",
+  "rig": "beast",
+  "h": 28
+ },
+ "brakk": {
+  "file": "brakk.webp",
+  "rig": "person",
+  "h": 66
+ },
+ "fen": {
+  "file": "fen.webp",
+  "rig": "person",
+  "h": 54
  }
 }

@@ -363,7 +363,8 @@
    24
   ],
   "S": 1,
-  "ground": "ground.webp"
+  "ground": "ground.webp",
+  "fronts": "fronts.json"
  },
  "gl-skytrail": {
   "dir": "skytrail/",
