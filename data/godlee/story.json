@@ -97,7 +97,8 @@
   "aslak": "Aslak",
   "sunny": "Sergeant Sunny",
   "sunfolk": "A Sunmarcher",
-  "frostfolk": "A herder"
+  "frostfolk": "A herder",
+  "hask": "Captain Hask"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -144,7 +145,10 @@
   "g64": "The sled-hounds are lost. Ask Grandmother Oyun (the fire), then find which way they went.",
   "g65": "Follow Charlee's nose east, to the ice gorge.",
   "g67": "Back at camp. Talk to Kade.",
-  "g69": ""
+  "g69": "",
+  "g70": "Visiting day! Show everyone round: Jude, Daddy and Orla.",
+  "g72": "The Armada! Get to Loughlan's pram.",
+  "g79": ""
  },
  "goals": {
   "g1": {
@@ -517,6 +521,18 @@
    "gl-frostmoor": [
     9,
     13
+   ]
+  },
+  "g70": {
+   "gl-lighthouse": [
+    20,
+    12
+   ]
+  },
+  "g72": {
+   "gl-lighthouse": [
+    10,
+    9
    ]
   }
  },
@@ -2047,6 +2063,84 @@
     ]
    },
    "name": "A herder"
+  },
+  {
+   "id": "jude-lh",
+   "map": "gl-lighthouse",
+   "x": 20,
+   "y": 11,
+   "look": "jude",
+   "talk": [
+    {
+     "run": "judeWhy"
+    }
+   ],
+   "when": {
+    "stage": "g70"
+   }
+  },
+  {
+   "id": "dad-lh",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 12,
+   "look": "dad",
+   "talk": [
+    {
+     "run": "dadVisit"
+    }
+   ],
+   "when": {
+    "stage": "g70"
+   }
+  },
+  {
+   "id": "mum-lh",
+   "map": "gl-lighthouse",
+   "x": 9,
+   "y": 8,
+   "look": "mum",
+   "talk": [
+    {
+     "run": "orlaVisit"
+    }
+   ],
+   "when": {
+    "stage": "g70"
+   }
+  },
+  {
+   "id": "pram-lh",
+   "map": "gl-lighthouse",
+   "x": 10,
+   "y": 8,
+   "look": "loughlan",
+   "talk": [
+    {
+     "say": "loughlan",
+     "text": "\"Ba!\""
+    }
+   ],
+   "when": {
+    "stage": "g70"
+   },
+   "name": "Loughlan"
+  },
+  {
+   "id": "pram-raid",
+   "map": "gl-lighthouse",
+   "x": 10,
+   "y": 8,
+   "look": "loughlan",
+   "talk": [
+    {
+     "run": "pram"
+    }
+   ],
+   "when": {
+    "stage": "g72"
+   },
+   "name": "Loughlan"
   }
  ],
  "steps": [
@@ -3402,6 +3496,23 @@
    "do": [
     {
      "run": "wildDunes"
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    9,
+    9,
+    11,
+    9
+   ],
+   "when": {
+    "stage": "g72"
+   },
+   "do": [
+    {
+     "run": "pram"
     }
    ]
   }
@@ -7043,15 +7154,26 @@
   ],
   "raid": [
    {
-    "mood": "dread"
+    "fade": "Later. The picnic."
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 12,
+     "y": 9,
+     "facing": "down"
+    }
    },
    {
     "say": "",
-    "text": "The cheering stops. A shadow slides over the arena. Then another, and another."
+    "text": "They have the picnic on the grass. Daddy falls asleep in the deckchair with a sandwich on his chest. The sun sparkles on the sea."
    },
    {
     "say": "",
-    "text": "Grey ships. Five of them, humming, hanging over the stands. Where their shadows fall, the flags go grey, the crowd's coats go grey, the sand goes grey."
+    "text": "Then the sun goes behind something. Not a cloud. A grey ship, coming out of the haze. Then another. Then four more."
+   },
+   {
+    "mood": "tension"
    },
    {
     "set": {
@@ -7059,101 +7181,19 @@
     }
    },
    {
-    "say": "skarra",
-    "text": "\"There you are, little inventor. Puddlebrook's very proud of you. They told everyone who'd listen where you'd gone.\""
+    "say": "",
+    "text": "Grey troopers pour off the ships and up the cliff path. Nan runs out of her cottage with a frying pan."
+   },
+   {
+    "say": "nan",
+    "text": "\"Everyone into the tower! NOW!\""
    },
    {
     "say": "",
-    "text": "Troopers drop on ropes into the stands. People scream and run."
+    "text": "Orla grabs Jude. Daddy grabs the picnic basket, then drops it and grabs the deckchair, then drops that and grabs Jude too. But the pram, with Loughlan in it, is still on the grass."
    },
    {
-    "if": {
-     "flag": "glFamilyCome"
-    },
-    "then": [
-     {
-      "say": "",
-      "text": "And Jude, who has never been scared of anything in his life, climbs straight over the barrier and toddles into the middle of the arena shouting 'LEAVE MY LEE ALONE!'"
-     },
-     {
-      "say": "",
-      "text": "Skarra looks down at Jude. Then up at Orla, white-faced in the front row with the baby. Then back at Lee. Something clicks behind her eyes."
-     },
-     {
-      "say": "skarra",
-      "text": "\"Well. Now I know what matters to you.\""
-     },
-     {
-      "say": "",
-      "text": "Daddy vaults the barrier, scoops Jude up under one arm like a rugby ball, and runs."
-     }
-    ]
-   },
-   {
-    "choose": "Troopers are in the stands, and Skarra is heading for her ship. What does Lee do?",
-    "options": [
-     {
-      "label": "Save the crowd",
-      "do": [
-       {
-        "say": "rhea",
-        "text": "\"Charlee! The stands!\""
-       },
-       {
-        "set": {
-         "glSaveCrowd": true
-        }
-       },
-       {
-        "battle": "gl-armada",
-        "win": [
-         {
-          "say": "",
-          "text": "The troopers are tangled in their own ropes. Families are getting out by the far gate. Above, Skarra's ship turns away into the clouds."
-         },
-         {
-          "run": "nanShield"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "label": "Chase Skarra",
-      "do": [
-       {
-        "say": "rhea",
-        "text": "\"She's getting away! Charlee, come on!\""
-       },
-       {
-        "set": {
-         "glChaseSkarra": true
-        }
-       },
-       {
-        "battle": "gl-skarra-chase",
-        "win": [
-         {
-          "say": "",
-          "text": "Skarra leaps for a rope ladder and is hauled up into her ship. But a scrap of map tears off in Lee's hand: a coastline, and a ring drawn round a town on a shell."
-         },
-         {
-          "set": {
-           "glClue": true
-          }
-         },
-         {
-          "say": "rhea",
-          "text": "\"A clue! But the crowd...\""
-         },
-         {
-          "run": "nanShield"
-         }
-        ]
-       }
-      ]
-     }
-    ]
+    "stage": "g72"
    }
   ],
   "nanShield": [
@@ -12283,7 +12323,7 @@
     "text": "Nan hugs him, hard, and doesn't ask anything. She looks at his wrist, and then at his face, and pours the tea."
    },
    {
-    "end": "gl-part6"
+    "run": "toVisit"
    }
   ],
   "wildDunes": [
@@ -12329,6 +12369,654 @@
       ]
      }
     ]
+   }
+  ],
+  "toVisit": [
+   {
+    "fade": "Two weeks later. Visiting day."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 16,
+     "y": 15,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g70"
+   },
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "",
+    "text": "A little boat bumps against the jetty. Out climbs Orla, with Loughlan in a sling. Then Daddy, carrying the pram, a picnic basket and a deckchair. And then Jude, who is already running."
+   },
+   {
+    "say": "jude",
+    "text": "\"LEE! Is this your HOUSE? Is that a LIGHTHOUSE? Why is it so TALL? Can I go up it? Why not?\""
+   },
+   {
+    "say": "",
+    "text": "Charlee bounds down the steps and knocks Jude flat, licking his face. Jude screams with joy."
+   },
+   {
+    "say": "mum",
+    "text": "\"Hello, love. Look at you. You look taller. Do you look taller? Daddy, does he look taller?\""
+   },
+   {
+    "say": "dad",
+    "text": "\"He looks like he needs a sandwich.\""
+   },
+   {
+    "say": "",
+    "text": "Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Marisol's. Nobody can work out how."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "judeWhy": [
+   {
+    "if": {
+     "stage": "g70",
+     "not": "glWhyChain"
+    },
+    "then": [
+     {
+      "say": "jude",
+      "text": "\"Lee. Why is the sea salty?\""
+     },
+     {
+      "choose": "Why is the sea salty?",
+      "options": [
+       {
+        "label": "Rivers wash salt out of rocks into the sea",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Rain wears away rocks, very slowly, and rivers carry the salts down to the sea.\""
+         }
+        ]
+       },
+       {
+        "label": "Because fish are salty",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Ha. No. Rain wears away rocks, and rivers carry tiny bits of salt down to the sea.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "jude",
+      "text": "\"Why doesn't the river get salty, then?\""
+     },
+     {
+      "choose": "Why isn't the river salty?",
+      "options": [
+       {
+        "label": "The river keeps flowing; the sea collects it all",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"The river keeps moving, so the salt never builds up. But it all ends up in the sea. And there it stays.\""
+         }
+        ]
+       },
+       {
+        "label": "Rivers are a different kind of water",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"It's the same water. But the river keeps flowing, so the salt never builds up. It all ends up in the sea, and there it stays.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "jude",
+      "text": "\"Why does it stay?\""
+     },
+     {
+      "choose": "Why does the salt stay in the sea?",
+      "options": [
+       {
+        "label": "The sun lifts the water out, but not the salt",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"The sun warms the sea and the water evaporates into clouds. But salt can't evaporate. So the water leaves, and the salt stays behind. For millions of years. Like my water still!\""
+         }
+        ]
+       },
+       {
+        "label": "The salt is too heavy to swim",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Close-ish. The sun evaporates the water into clouds, but salt can't evaporate. So the water leaves, and the salt stays. Like my water still!\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "jude",
+      "text": "\"Why?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"...Because that's how evaporation works.\""
+     },
+     {
+      "say": "jude",
+      "text": "\"Why?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Jude, I swear...\""
+     },
+     {
+      "say": "jude",
+      "text": "\"Bap banap.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Bap banap.\""
+     },
+     {
+      "say": "",
+      "text": "They both fall over laughing."
+     },
+     {
+      "set": {
+       "glWhyChain": true
+      }
+     },
+     {
+      "add": {
+       "glVisit": 1
+      }
+     },
+     {
+      "run": "visitCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "jude",
+      "text": "\"Why is Charlee so FLUFFY? Why? WHY?\""
+     }
+    ]
+   }
+  ],
+  "dadVisit": [
+   {
+    "if": {
+     "stage": "g70",
+     "not": "glDadTour"
+    },
+    "then": [
+     {
+      "say": "dad",
+      "text": "\"Right, Lee. Give me the tour. What's the most impressive thing in this whole lighthouse?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"The lens. It's made of rings of glass, like a bullseye. It bends all the light from one small lamp into a beam you can see from miles out at sea.\""
+     },
+     {
+      "say": "dad",
+      "text": "\"Very nice. Very nice. Does it echo up there?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"...Why?\""
+     },
+     {
+      "say": "",
+      "text": "Daddy climbs halfway up the tower stairs. There is a pause. Then:"
+     },
+     {
+      "sfx": "burp"
+     },
+     {
+      "say": "",
+      "text": "The burp booms up the stone tower, round and round, getting louder all the way to the top. Somewhere far out at sea, a ship answers with its foghorn."
+     },
+     {
+      "say": "dad",
+      "text": "\"Magnificent acoustics.\""
+     },
+     {
+      "say": "jude",
+      "text": "\"DADDY DID A BURP! DADDY! DID! A! BURP!\""
+     },
+     {
+      "set": {
+       "glDadTour": true
+      }
+     },
+     {
+      "add": {
+       "glVisit": 1
+      }
+     },
+     {
+      "run": "visitCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "dad",
+      "text": "\"Is there a café? There should be a café.\""
+     }
+    ]
+   }
+  ],
+  "orlaVisit": [
+   {
+    "if": {
+     "stage": "g70",
+     "not": "glOrlaVisit"
+    },
+    "then": [
+     {
+      "say": "mum",
+      "text": "\"Sit with me a minute. Just a minute. You've been everywhere, haven't you? Deserts. Volcanoes. I read every letter twice.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"I'm sorry I didn't write more.\""
+     },
+     {
+      "say": "mum",
+      "text": "\"Don't be sorry. Be careful.\""
+     },
+     {
+      "say": "",
+      "text": "She hands him a note, folded very small. On it, in her neat solicitor's handwriting:"
+     },
+     {
+      "say": "",
+      "text": "\"SMALL PRINT. Clause one: come home. Clause two: in one piece. Clause three: bring the dog.\""
+     },
+     {
+      "say": "",
+      "text": "Loughlan reaches out and grabs Lee's finger. He holds on tight, gurgling, staring at the great lamp at the top of the tower."
+     },
+     {
+      "set": {
+       "glOrlaVisit": true
+      }
+     },
+     {
+      "add": {
+       "glVisit": 1
+      }
+     },
+     {
+      "run": "visitCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "mum",
+      "text": "\"He likes the lamp. Look at him. He likes YOU.\""
+     }
+    ]
+   }
+  ],
+  "visitCheck": [
+   {
+    "if": {
+     "atLeast": {
+      "glVisit": 3
+     }
+    },
+    "then": [
+     {
+      "run": "raid"
+     }
+    ]
+   }
+  ],
+  "pram": [
+   {
+    "if": {
+     "stage": "g72"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "A trooper reaches the pram first. He points a humming grey needle straight at it. Loughlan looks up at him, and laughs."
+     },
+     {
+      "say": "",
+      "text": "Lee doesn't think. He throws himself between the needle and the pram."
+     },
+     {
+      "if": {
+       "flag": "glSealed"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Nan's bracelet is cold on his wrist. NOBODY CAN TAKE IT OFF YOU BUT YOU."
+       },
+       {
+        "say": "",
+        "text": "Lee pulls it off and throws it on the grass."
+       },
+       {
+        "set": {
+         "glSealed": false,
+         "glBraceletOff": true
+        }
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "And the Light comes. But not like before. Not white and wild and frightening."
+     },
+     {
+      "say": "",
+      "text": "It comes warm. Golden. It gathers in his chest and sharpens, the way sunlight gathers through a magnifying glass, down to one bright, fierce point."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Not anger. I'm not angry. I'm protecting him.\""
+     },
+     {
+      "say": "",
+      "text": "He remembers an idea from a thinker called Aristotle. Courage sits in the middle. Too little, and you're a coward. Too much, and you're reckless. Courage is the bit in between."
+     },
+     {
+      "say": "rhea",
+      "text": "\"A convex lens bends light to one point. The focal point. That's where it burns.\""
+     },
+     {
+      "say": "",
+      "text": "Flame wraps round Lee like a cloak, gold at the heart and every colour at the edges. His flat cap rises and spins above his head, ringed with embers."
+     },
+     {
+      "set": {
+       "glLight": 3,
+       "glBlaze": true
+      }
+     },
+     {
+      "toast": "BLAZE! Lee's Light is focused."
+     },
+     {
+      "say": "hask",
+      "text": "\"Captain Hask! Take the baby's pram! Take EVERYTHING!\""
+     },
+     {
+      "battle": "gl-lhraid",
+      "win": [
+       {
+        "run": "afterRaid"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "afterRaid": [
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "The troopers tumble back down the cliff, singed and shouting. Lee scoops up Loughlan, pram and all, and carries him into the tower."
+   },
+   {
+    "say": "",
+    "text": "Loughlan is still laughing. He hasn't stopped the whole time."
+   },
+   {
+    "fade": "The lamp room."
+   },
+   {
+    "goto": {
+     "map": "gl-lamproom",
+     "x": 6,
+     "y": 7,
+     "facing": "up"
+    }
+   },
+   {
+    "say": "",
+    "text": "Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table."
+   },
+   {
+    "run": "stair"
+   }
+  ],
+  "stair": [
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "Behind the map shelves, a panel in the floor creaks. Then it lifts. A secret stair, winding down into the rock. Nobody knew it was there."
+   },
+   {
+    "say": "nan",
+    "text": "\"The old stair. Only my journal knew about that...\""
+   },
+   {
+    "say": "",
+    "text": "Up the stair, slowly, comes Kade. Behind him, tall and grey and silent, comes Commander Skarra."
+   },
+   {
+    "say": "",
+    "text": "Kade's face is wet."
+   },
+   {
+    "say": "kade",
+    "text": "\"They've got Pip. They've had her since the Grand Clash. She was never at our aunt's. I'm so sorry. I'm so sorry, Lee.\""
+   },
+   {
+    "say": "kade",
+    "text": "\"It's you they want. Come with me, and I swear nobody else gets hurt. Not your family. Not Charlee. Nobody.\""
+   },
+   {
+    "say": "",
+    "text": "Skarra says nothing. Her eyes are flat and grey, like windows with nobody behind them."
+   },
+   {
+    "choose": "Kade holds out his hand. What does Lee do?",
+    "options": [
+     {
+      "label": "Go with Kade, to keep everyone safe",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Okay. I'll come.\""
+       },
+       {
+        "say": "mum",
+        "text": "\"Lee, NO!\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"Clause one: come home. I will. I promise.\""
+       },
+       {
+        "say": "",
+        "text": "Lee kneels and puts his forehead against Charlee's. Charlee whines and pushes against him."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Stay, boy. Look after them. You're the best boy in the whole world.\""
+       },
+       {
+        "say": "",
+        "text": "Then Lee follows Kade down the secret stair, and Skarra follows him. Charlee howls."
+       },
+       {
+        "set": {
+         "glWentWithKade": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "Refuse",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"No. I'm not going anywhere with you.\""
+       },
+       {
+        "say": "",
+        "text": "Skarra moves faster than anyone has ever seen anyone move. She grabs Charlee by the scruff, and the star-stone from Lee's bag, and is down the stair before Lee can blink."
+       },
+       {
+        "say": "kade",
+        "text": "\"Lee, I'm sorry! She'll give him back when you give up the Light yourself! That's what they said! I'm SORRY!\""
+       },
+       {
+        "say": "",
+        "text": "Kade runs down after her. Charlee's barking gets fainter, and fainter, and stops."
+       },
+       {
+        "set": {
+         "glRefusedKade": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "run": "greyLighthouse"
+   }
+  ],
+  "greyLighthouse": [
+   {
+    "say": "",
+    "text": "From the lamp room window, everyone watches the grey ship pull away from the cliff. And through one round window of the ship, for a moment, there is a face."
+   },
+   {
+    "say": "",
+    "text": "A small girl. Grey from head to toe, in a yellow coat. Waving."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Pip.\""
+   },
+   {
+    "say": "",
+    "text": "Then the ship's needle swings round and points at the lighthouse. The great lamp flickers, and dims, and goes out. Grey creeps up the walls, over the floor, over the round table."
+   },
+   {
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "On the deck of the ship, Kade grabs Skarra's arm. \"You PROMISED!\" Skarra shakes him off without a word."
+     }
+    ]
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "fade": "Night. The grey lighthouse."
+   },
+   {
+    "set": {
+     "light": "night"
+    }
+   },
+   {
+    "say": "",
+    "text": "Nobody talks much. Daddy makes everybody tea. It is terrible tea. Everybody drinks it."
+   },
+   {
+    "say": "jude",
+    "text": "\"I never liked Kade anyway.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"Jude.\""
+   },
+   {
+    "say": "jude",
+    "text": "\"His smile is a pretend one.\""
+   },
+   {
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Charlee won't eat. He lies at the top of the secret stair, nose pressed to the crack, breathing in Lee's scent."
+     },
+     {
+      "say": "",
+      "text": "Then he sneezes, and noses something out of the grey dust. A small brass compass. Kade's. Kade never goes anywhere without it."
+     },
+     {
+      "say": "nan",
+      "text": "\"Inside the lid. There's writing. Scratched in.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Lee sits at the top of the secret stair, alone. No warm dog leaning against him. He has never been this alone in his whole life."
+     },
+     {
+      "say": "",
+      "text": "In the grey dust on the step, something glints. A small brass compass. Kade's. Kade never goes anywhere without it."
+     },
+     {
+      "say": "",
+      "text": "Lee opens the lid. Scratched inside, in Kade's handwriting:"
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "\"DUE EAST. 320 LEAGUES.\""
+   },
+   {
+    "say": "",
+    "text": "On the map room table, the line runs east from the lighthouse, over Emberglen, over Sunmarch, past Frostmoor, and on into the grey. It ends right in the middle of the Gloam."
+   },
+   {
+    "say": "nan",
+    "text": "\"He left it on purpose.\""
+   },
+   {
+    "set": {
+     "glCompass": true,
+     "realm.gloam": true
+    }
+   },
+   {
+    "stage": "g79"
+   },
+   {
+    "end": "gl-part7"
    }
   ]
  }

@@ -1,0 +1,122 @@
+{
+ "id": "gl-lhraid",
+ "name": "The lighthouse raid",
+ "backdrop": "road",
+ "intro": [
+  "Captain Hask's raiders. Protect Loughlan!"
+ ],
+ "won": "The raiders fall back",
+ "lost": "Driven into the tower",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "hask",
+   "name": "Captain Hask",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton",
+    "gl.drain"
+   ],
+   "at": [
+    182,
+    104
+   ],
+   "cast": "warden",
+   "hp": 110,
+   "level": 11,
+   "shield": true
+  },
+  {
+   "id": "lt1",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    160,
+    124
+   ],
+   "cast": "warden",
+   "hp": 44,
+   "level": 10
+  },
+  {
+   "id": "lt2",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    100
+   ],
+   "cast": "warden",
+   "hp": 42,
+   "level": 10,
+   "shield": true
+  },
+  {
+   "id": "lt3",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    214,
+    128
+   ],
+   "cast": "warden",
+   "hp": 42,
+   "level": 10
+  }
+ ]
+}

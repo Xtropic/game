@@ -105,7 +105,7 @@ await put(8, 6, "right"); await walk("ArrowRight", 300);
 await fightNow("gorge"); await read();
 await expect("back at camp", (s) => s.map === "gl-frostmoor" && s.stage === "g67");
 await put(9, 13, "up"); await tap("Enter"); await choose(0); await read(); await read();
-await expect("end of Part 6", (s) => s.stage === "g69");
+await expect("end of Part 6, on to visiting day", (s) => s.stage === "g70");
 const f = await page.evaluate(() => window.__lull.game.flags);
 if (!f.glSealed || !f.glCapDune || !f.glCapYak || !f.glBurstAccident) fail("Part 6 flags missing: " + JSON.stringify({ sealed: f.glSealed, dune: f.glCapDune, yak: f.glCapYak, burst: f.glBurstAccident }));
 if (errors.length) fail("page errors: " + errors.slice(0, 5).join(" | "));

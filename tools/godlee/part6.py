@@ -289,7 +289,7 @@ def add(G):
         stage("g69"),
         say("nan", "You're home. Come here."),
         n("Nan hugs him, hard, and doesn't ask anything. She looks at his wrist, and then at his face, and pours the tea."),
-        {"end": "gl-part6"},
+        run("toVisit"),
     ]
 
     # ---------------- wild creatures in the desert ----------------
