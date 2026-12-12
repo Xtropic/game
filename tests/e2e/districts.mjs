@@ -91,6 +91,9 @@ for (const [stage, town, from, dir, district, back, hatAt, hat] of [
   ["g33", "gl-greyvillage", [11, 1], "ArrowUp", "gl-orchard", [15, 20], [23, 5, "up"], "hat.orchard"],
   ["g34", "gl-clanghammer", [15, 20], "ArrowDown", "gl-lowerworks", [15, 1], [29, 17, "up"], "hat.foundry"],
   ["g42", "gl-tidewhistle", [32, 12], "ArrowRight", "gl-mangroves", [1, 10], [27, 10, "left"], "hat.tidewhistle"],
+  ["g51", "gl-emberglen", [32, 11], "ArrowRight", "gl-blacksand", [1, 10], [31, 12, "down"], "hat.emberglen"],
+  ["g61", "gl-sunmarch", [29, 1], "ArrowUp", "gl-garden", [14, 20], [26, 16, "down"], "hat.garden"],
+  ["g64", "gl-frostmoor", [1, 12], "ArrowLeft", "gl-frozenlake", [32, 5], [13, 10, "down"], "hat.lake"],
 ]) {
   await flags({ stage, glNeedle: true });
   await goto(town, from[0], from[1]); await settle(); await read();
@@ -99,7 +102,7 @@ for (const [stage, town, from, dir, district, back, hatAt, hat] of [
   const [hx, hy, hf] = hatAt; await talkAt(hx + (hf === "left" ? 1 : 0), hy, hf); await read();
   const got = await page.evaluate((h) => window.__lull.game.flags[h], hat);
   if (!got) fail(`${district}: ${hat} not found`); else console.log("ok:", hat);
-  const opp = { ArrowUp: "ArrowDown", ArrowDown: "ArrowUp", ArrowRight: "ArrowLeft" }[dir];
+  const opp = { ArrowUp: "ArrowDown", ArrowDown: "ArrowUp", ArrowRight: "ArrowLeft", ArrowLeft: "ArrowRight" }[dir];
   await put(back[0], back[1], "down"); await walk(opp, 500); await settle(); await read();
   await expect(`back to ${town}`, (s) => s.map === town);
 }

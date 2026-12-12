@@ -1,0 +1,53 @@
+{
+ "id": "gl-garden",
+ "name": "The Garden of Four Streams",
+ "music": "town",
+ "legend": {
+  "R": "rock",
+  "s": "sand",
+  ".": "trail",
+  ":": "cobble",
+  "S": "stonewall",
+  "~": "water",
+  "T": "tree",
+  "m": "flowers",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "e": "exit",
+  "x": "crate",
+  "w": "well"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RssssssssssssssssssssssssssssssR",
+  "RssssssssssssssssssssssssssssssR",
+  "RsssSSSSSSSSSSSSSSSSSSSSSSSSsssR",
+  "RsssSmmmmmmmmm:~mmmmmmmmmmmSsssR",
+  "RsssSmmmmmmmmm:~mmmmmmmmmmmSsssR",
+  "RsSSSmmTmmmTmm:~mmmTmmmTmmmSsssR",
+  "RsSSSmmmmmmmmm:~mmmmmmmmmmmSsssR",
+  "RsSSSmmmmmmmmm:~mmmmmmmmmmmSsssR",
+  "RsSSSmmmmmmmmm:~mmmmmmmmmmmSsssR",
+  "RsSSS~~~~~~~~~:w~~~~~~~~~~~SsssR",
+  "RsssS::::::::::::::::::::::SsssR",
+  "RsssSmmmmmmmmm:~mmmmmmmmmmmSHHsR",
+  "RsssSmmmmmmmmm:~mmmmmmmmmmmSHHsR",
+  "RsssSmmTmmmTmm:~mmmTmmmTmmmSHHsR",
+  "RsssSmmmmmmmmm:~mmmmmmmmmmmSHHsR",
+  "RsssSmmmmmmmmm:~mmmmmmmmmmmSdhsR",
+  "RsssSmmmmmmmmm:~mmmmmmmmmmmSsssR",
+  "RsssSSSSSSSSSS::SSSSSSSSSSSSsssR",
+  "Rsssssssssssss..sssssssssssssssR",
+  "Rsssssssssssss..sssssssssssssssR",
+  "RRRRRRRRRRRRRReeRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 14,
+   "y": 20
+  }
+ ]
+}

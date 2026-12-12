@@ -304,6 +304,7 @@ em.rect(16, 5, 16, 8, "."); em.rect(16, 13, 16, 22, "."); em.rect(5, 11, 28, 11,
 em.rect(13, 11, 20, 11, "."); em.rect(14, 11, 19, 11, "~"); em.rect(6, 4, 6, 10, ".")
 em.put(21, 17, "x"); em.put(22, 17, "x")
 em.put(16, 23, "e"); em.put(16, 22, ".")
+em.rect(29, 11, 32, 11, "."); em.put(33, 11, "e")                     # the path east to the black sand beach
 save("gl-emberglen", "Emberglen", "town", LEGEND_EM, em, (16, 21))
 
 LEGEND_SC = {"#": "rock", "_": "cavefloor", "~": "water", "o": "boiler", "e": "exit", "x": "crate"}
@@ -327,6 +328,7 @@ for x in (11, 13, 18, 20): sm.put(x, 14, "L")                                   
 for (x, y) in [(10, 9), (21, 9), (10, 12), (21, 12)]: sm.put(x, y, "T")                            # date palms
 sm.rect(15, 14, 15, 17, "."); sm.rect(1, 10, 30, 10, "."); sm.put(15, 10, "w"); sm.put(16, 15, ".")
 sm.put(15, 18, "c"); sm.put(0, 10, "e"); sm.put(31, 10, "e")
+sm.rect(29, 1, 29, 7, "."); sm.put(29, 0, "e")                       # the gate north-east to the gardens
 save("gl-sunmarch", "Sunmarch", "town", LEGEND_SM, sm, (1, 10))
 
 LEGEND_QN = {"#": "rock", "_": "cavefloor", "~": "water", "e": "exit", "x": "crate", "S": "stonewall"}
@@ -350,6 +352,7 @@ fm.rect(14, 14, 20, 18, "~")                                                    
 fm.rect(1, 12, 30, 12, "."); fm.rect(15, 9, 15, 11, ".")
 fm.put(15, 21, "e"); fm.rect(15, 13, 15, 13, "."); fm.rect(13, 13, 13, 20, "."); fm.put(14, 20, "."); fm.put(15, 20, ".")
 fm.put(31, 12, "e")
+fm.put(0, 12, "e")                                                   # the trail west to the frozen lake
 save("gl-frostmoor", "Frostmoor", "town", LEGEND_FM, fm, (15, 20))
 
 # the ice gorge: a narrow ice bridge over a deep crack in the tundra
@@ -568,4 +571,49 @@ mg.rect(20, 11, 21, 11, "_"); mg.rect(21, 12, 21, 13, "_")
 house(mg, 26, 8, 4, 2, 27); mg.rect(26, 8, 29, 8, "H")               # the reef keeper's stilt hut, over the boardwalk end
 mg.put(33, 10, "p"); mg.put(17, 15, "R")
 save("gl-mangroves", "The Mangrove Walk", "town", LEGEND_MG, mg, (1, 10))
+
+# ---------------- Emberglen's Black Sand Beach: east. Basalt columns, sea stacks, puffin cliffs, the glacier lagoon ----------------
+LEGEND_BB = {"R": "rock", "-": "sand", "~": "water", ",": "grass", "S": "stonewall", "e": "exit", "x": "crate", "c": "cliff", ".": "path"}
+bb = G(34, 20, "-")
+bb.rect(0, 0, 33, 2, "c"); bb.rect(0, 3, 33, 4, ",")
+bb.rect(0, 9, 0, 11, "-"); bb.put(0, 10, "e")
+bb.rect(3, 5, 9, 8, "S")                                   # the basalt columns, like giant steps
+bb.rect(0, 15, 33, 19, "~"); bb.put(10, 16, "R"); bb.put(12, 17, "R"); bb.put(11, 16, "R")   # sea stacks off the shore
+bb.rect(22, 3, 32, 4, "R"); bb.put(26, 2, "c")             # the puffin cliffs
+bb.rect(20, 8, 30, 13, "~"); bb.put(24, 10, "x"); bb.put(27, 11, "x"); bb.put(22, 9, "x")   # the lagoon and its icebergs
+bb.rect(1, 10, 18, 10, "."); bb.rect(14, 5, 14, 10, ".")
+save("gl-blacksand", "The Black Sand Beach", "road", LEGEND_BB, bb, (1, 10))
+
+# ---------------- Sunmarch's Garden of Four Streams: north-east. A walled garden, the ice house, the pigeon tower, date palms ----------------
+LEGEND_GD = {"R": "rock", "s": "sand", ".": "trail", ":": "cobble", "S": "stonewall", "~": "water", "T": "tree", "m": "flowers",
+             "H": "roof", "h": "wall", "d": "door", "e": "exit", "x": "crate", "w": "well"}
+gd = G(32, 22, "s")
+gd.rect(0, 0, 31, 0, "R"); gd.rect(0, 21, 31, 21, "R"); gd.rect(0, 0, 0, 21, "R"); gd.rect(31, 0, 31, 21, "R")
+gd.rect(14, 21, 15, 21, "e")
+gd.rect(4, 3, 27, 3, "S"); gd.rect(4, 18, 27, 18, "S"); gd.rect(4, 3, 4, 18, "S"); gd.rect(27, 3, 27, 18, "S")   # the garden wall
+gd.rect(14, 18, 15, 18, ":"); gd.rect(14, 19, 15, 20, ".")
+gd.rect(5, 4, 26, 17, "m")
+gd.rect(15, 4, 15, 17, "~"); gd.rect(5, 10, 26, 10, "~")       # four streams, meeting in the middle
+gd.put(15, 10, "w")                                           # the fountain where they meet
+gd.rect(14, 4, 14, 17, ":"); gd.rect(5, 11, 26, 11, ":"); gd.put(15, 11, ":"); gd.put(14, 10, ":")    # walks beside the streams
+for (x, y) in [(7, 6), (11, 6), (19, 6), (23, 6), (7, 14), (11, 14), (19, 14), (23, 14)]: gd.put(x, y, "T")  # date palms
+gd.rect(2, 6, 3, 10, "S"); gd.put(2, 11, "s")                 # the ice house: a tall domed store outside the wall
+gd.rect(28, 12, 29, 15, "H"); gd.rect(28, 16, 29, 16, "h"); gd.put(28, 16, "d")   # the pigeon tower
+gd.rect(1, 19, 13, 20, "s"); gd.rect(16, 19, 30, 20, "s")
+save("gl-garden", "The Garden of Four Streams", "town", LEGEND_GD, gd, (14, 20))
+
+# ---------------- Frostmoor's Frozen Lake: south. The ice-fishing holes, the reindeer herd, the eagle hunter's ger ----------------
+LEGEND_FL = {"*": "snow", ".": "trail", "t": "tent", "d": "door", "T": "tree", "R": "rock", "-": "plank", "f": "fence",
+             "o": "campfire", "e": "exit", "x": "crate", "~": "water"}
+fl = G(34, 22, "*")
+fl.rect(0, 0, 33, 0, "T"); fl.rect(0, 21, 33, 21, "T"); fl.rect(0, 0, 0, 21, "T"); fl.rect(33, 0, 33, 21, "T")
+fl.rect(29, 5, 32, 5, "."); fl.put(33, 5, "e")
+fl.rect(10, 8, 26, 17, "-")                                    # the frozen lake (ice you can walk on)
+for (x, y) in [(13, 10), (18, 12), (22, 15), (15, 15)]: fl.put(x, y, "~")   # fishing holes
+fl.rect(3, 4, 8, 4, "f"); fl.rect(3, 9, 8, 9, "f"); fl.rect(3, 4, 3, 9, "f"); fl.rect(8, 4, 8, 6, "f"); fl.rect(8, 8, 8, 9, "f")  # the reindeer pen
+fl.rect(27, 3, 29, 4, "t"); fl.put(28, 5, "d"); fl.put(28, 6, "o")       # the eagle hunter's ger
+fl.rect(9, 7, 15, 7, "."); fl.rect(15, 5, 15, 7, "."); fl.rect(16, 5, 28, 5, ".")
+for (x, y) in [(4, 15), (7, 18), (29, 17), (30, 11), (2, 12)]: fl.put(x, y, "T")
+fl.put(25, 19, "R"); fl.put(6, 13, "R")
+save("gl-frozenlake", "The Frozen Lake", "night", LEGEND_FL, fl, (32, 5))
 print("God Lee maps written")

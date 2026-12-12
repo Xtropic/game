@@ -15,6 +15,8 @@ def add(G):
                  "herder": "Dorji the yak herder", "archer": "Champion Tashi", "kiteboy": "Pema"})
     CS, TE, KM = "gl-cloudspire", "gl-terraces", "gl-kitemeadow"
     GV, OR, CH, LW, TW, MG = "gl-greyvillage", "gl-orchard", "gl-clanghammer", "gl-lowerworks", "gl-tidewhistle", "gl-mangroves"
+    EM, BB, SM, GD, FM, FL = "gl-emberglen", "gl-blacksand", "gl-sunmarch", "gl-garden", "gl-frostmoor", "gl-frozenlake"
+    cast.update({"gardener": "Gardener Roya", "icekeeper": "The ice-keeper", "eagler": "Bolat the eagle hunter", "fisherwoman": "Old Saran", "beachkid": "Hekla"})
     cast.update({"beekeeper": "Old Mother Hesketh", "farmer": "Farmer Pike", "lockkeeper": "Lock-keeper Nell", "founder": "Big Ada the founder",
                  "reefkeeper": "Reef keeper Kai"})
 
@@ -42,6 +44,13 @@ def add(G):
         {"map": TW, "at": [33, 12], "do": [goto(MG, 1, 10, "right")]},
         {"map": MG, "at": [0, 9], "do": [goto(TW, 32, 12, "left")]},
         {"map": MG, "at": [0, 10], "do": [goto(TW, 32, 12, "left")]},
+        {"map": EM, "at": [33, 11], "do": [goto(BB, 1, 10, "right")]},
+        {"map": BB, "at": [0, 10], "do": [goto(EM, 32, 11, "left")]},
+        {"map": SM, "at": [29, 0], "do": [goto(GD, 14, 20, "up")]},
+        {"map": GD, "at": [14, 21], "do": [goto(SM, 29, 1, "down")]},
+        {"map": GD, "at": [15, 21], "do": [goto(SM, 29, 1, "down")]},
+        {"map": FM, "at": [0, 12], "do": [goto(FL, 32, 5, "left")]},
+        {"map": FL, "at": [33, 5], "do": [goto(FM, 1, 12, "right")]},
     ])
 
     # ---------------- the Harbour ----------------
@@ -348,7 +357,133 @@ def add(G):
         sett(**{"hat.tidewhistle": True}), toast("Hat for Loughlan: a jingling bell cap!"),
     ]
 
+    # ---------------- Emberglen: the Black Sand Beach ----------------
+    S["bbColumns"] = [
+        n("Dark stone columns stand packed together like a giant's pencils, most of them with six sides, stepping up the cliff."),
+        say(LEE, "Basalt! Thick lava cooled slowly, and as it cooled it shrank and cracked. Cracks in shrinking things like to meet at about a third of a turn, so you get six-sided columns. Mud does the same when it dries in a puddle."),
+        n("Charlee climbs the columns like stairs, and sits at the top looking pleased, like he built them."),
+    ]
+    S["bbSand"] = [
+        say("beachkid", "Why's the sand black? Everyone asks. I've lived here forever and I still ask."),
+        say(LEE, "It's lava. When hot lava hits the cold sea it shatters into tiny bits of black glass and rock. The waves grind them into sand."),
+        say("beachkid", "So I'm standing on a volcano."),
+        say(LEE, "A very small, very crumbly bit of one."),
+    ]
+    S["bbPuffins"] = [
+        iff({"flag": "glPuffins"}, [n("The puffins whirr in and out of their burrows, beaks full of fish.")], [
+            n("Up on the cliff, little black-and-white birds with bright orange beaks pop in and out of burrows in the grass."),
+            say(LEE, "Puffins! They dig burrows like rabbits. And look: that one's got about ten fish in its beak at once."),
+            say(LEE, "Their tongue has little spines, and the inside of the beak too, so they can hold the fish they've caught while they open their mouth to catch the next one."),
+            n("A puffin lands next to Charlee, looks at him, and drops a fish at his feet. Then it flies off, very busy."),
+            n("Charlee does not know what to do with this honour."),
+            sett(glPuffins=True), toast("A puffin gave Charlee a fish"),
+        ]),
+    ]
+    S["bbIce"] = [
+        n("In the lagoon, icebergs drift: some white, some a deep glassy blue. Chunks have washed up on the black beach, glittering like diamonds."),
+        say(LEE, "They break off a glacier. Old glacier ice is squashed so hard the bubbles are squeezed out, so it soaks up the red in sunlight and looks blue."),
+        say(LEE, "And most of an iceberg is under the water. Ice is only a bit lighter than water, so only about a tenth of it floats above the top."),
+    ]
+    S["findBeachHat"] = [
+        n("Snagged on a rock among the ice: a thick patterned wool hat with mountains knitted round the brim."),
+        say("beachkid", "That's my uncle's! He lost it in the wind last winter. Keep it, he's got a new one now with a bigger bobble."), n(HAT),
+        sett(**{"hat.emberglen": True}), toast("Hat for Loughlan: a patterned mountain hat!"),
+    ]
+
+    # ---------------- Sunmarch: the Garden of Four Streams ----------------
+    S["gdGardener"] = [
+        iff({"flag": "glGarden"}, [say("gardener", "Sit in the shade. Listen to the water. That's what a garden is for.")], [
+            say("gardener", "Welcome to the garden. Out there, the desert. In here, paradise. Our word for a walled garden is where your word paradise comes from."),
+            say(LEE, "Four streams, crossing in the middle. Where does the water come from, in the middle of a desert?"),
+            say("gardener", "From the mountains, through the qanats, the tunnels under the sand. It runs downhill all the way, slow and cool, and nobody has to pump it."),
+            say(LEE, "And the walls keep out the hot wind. And the trees shade the water so less of it dries up."),
+            say("gardener", "Clever boy. Take some dates. Eat them slowly, they're the best you'll ever have."),
+            sett(glGarden=True), toast("Dates from the garden"),
+        ]),
+    ]
+    S["gdPalms"] = [
+        n("A gardener is climbing a date palm with a rope round his waist, carrying a little bundle of fluffy flowers."),
+        say(LEE, "He's pollinating it by hand! Date palms are either boy trees or girl trees. Only the girl trees grow dates, so farmers keep just a few boy trees and carry the pollen up themselves."),
+        say(LEE, "People have been doing that for thousands of years. There are pictures of it carved in stone from ancient Mesopotamia."),
+    ]
+    S["gdIce"] = [
+        iff({"flag": "glIceHouse"}, [say("icekeeper", "Still frozen in there. I check every hour. I don't need to. I like the cold.")], [
+            say("icekeeper", "Want to see some ice? In the desert? Come in, come in."),
+            n("Inside the tall dome it's cold. Properly cold. Deep in a pit, wrapped in straw, are great blocks of ice."),
+            say(LEE, "An ice house! How do you get ice here?"),
+            say("icekeeper", "Desert nights are cold, clear and dry. In winter we let water into shallow pools in the shade of a wall, and the night sky freezes it. We cut the ice and store it here. The thick walls keep the heat out all summer."),
+            say(LEE, "Heat escapes up into a clear sky at night, so the ground and the water get colder than the air. Sand doesn't hold warmth like the sea does, either."),
+            say("icekeeper", "Exactly! Have a frozen sherbet. Made with ice from last January."),
+            sett(glIceHouse=True), toast("A frozen sherbet, in the desert"),
+        ]),
+    ]
+    S["gdPigeons"] = [
+        n("A tall round tower, its walls riddled with thousands of little holes. Pigeons coo and flutter in and out."),
+        say(LEE, "A pigeon tower. Farmers built them to collect the droppings. Pigeon droppings make brilliant fertiliser for melons."),
+        n("A pigeon lands on Charlee's head. Charlee closes his eyes and waits for it to be over."),
+    ]
+    S["findGardenHat"] = [
+        n("Folded on the garden wall: a soft woollen cap, embroidered with tiny stars."),
+        say("gardener", "Oh, the night watchman's. He has a spare. Take it, the desert gets cold at night."), n(HAT),
+        sett(**{"hat.garden": True}), toast("Hat for Loughlan: the night watchman's star cap!"),
+    ]
+
+    # ---------------- Frostmoor: the Frozen Lake ----------------
+    S["flFish"] = [
+        iff({"flag": "glIceFish"}, [say("fisherwoman", "The fish are still down there, swimming about in the dark, not cold at all. Lucky things.")], [
+            say("fisherwoman", "Sit on the box, drop the line down the hole. Wait."),
+            say(LEE, "Why doesn't the whole lake freeze solid? The fish would be stuck."),
+            say("fisherwoman", "You tell me, clever one."),
+            say(LEE, "Water's heaviest at four degrees. So the coldest water floats up to the top and freezes, and the ice floats too, like a lid. Underneath, it stays four degrees all winter."),
+            n("The line twitches. Lee pulls up a small silver fish. Charlee gets it. Charlee is now very good friends with Old Saran."),
+            sett(glIceFish=True), toast("A fish through the ice"),
+        ]),
+    ]
+    S["flEagle"] = [
+        iff({"flag": "glEagle"}, [say("eagler", "She's watching you. That means she likes you. Or she's hungry.")], [
+            n("Outside the ger, a man in a fox-fur hat holds a huge golden eagle on his thick leather glove. The eagle turns its head and looks straight at Lee."),
+            say("eagler", "This is Altyn. She's six. We hunt foxes together in winter. In a few years I'll let her go free, to have chicks of her own."),
+            say(LEE, "Golden eagles can see a hare from more than a kilometre away. They've got far more light-detecting cells in their eyes than we do."),
+            say("eagler", "And she can see you thinking about touching her. Don't."),
+            n("Charlee, who was thinking about it, stops thinking about it."),
+            sett(glEagle=True),
+        ]),
+    ]
+    S["flReindeer"] = [
+        n("In the pen, reindeer shuffle and steam. As they walk, there's a strange clicking sound, click, click, click."),
+        say(LEE, "Their knees click! It's a tendon sliding over a bone in their foot. In a blizzard, the herd can hear where everyone is."),
+        say(LEE, "And both the boys and the girls grow antlers. They're the only deer where that happens."),
+    ]
+    S["flSing"] = [
+        n("By the fire, an old herder is singing. Two notes come out of him at once: a low drone, and a high whistle above it, like a flute."),
+        say(LEE, "Throat singing! He's shaping his throat and mouth so one of the hidden high notes inside his voice gets loud enough to hear on its own."),
+        n("Charlee tilts his head, and tries. One note comes out. It's a howl."),
+    ]
+    S["findLakeHat"] = [
+        n("Left on the ice-fishing box: a fur-lined hat with long ear flaps that tie under the chin."),
+        say("fisherwoman", "That's for whoever sits on the box. You sat on the box. It's yours now."), n(HAT),
+        sett(**{"hat.lake": True}), toast("Hat for Loughlan: an ice-fishing hat!"),
+    ]
+
     actors.extend([
+        # Emberglen's Black Sand Beach
+        actor("bb-columns", BB, 10, 6, "glint", [run("bbColumns")], None, "The stone columns"),
+        actor("bb-kid", BB, 16, 12, "kid", [run("bbSand")], None, "Hekla"),
+        actor("bb-puffins", BB, 26, 5, "glint", [run("bbPuffins")], None, "The puffin cliffs"),
+        actor("bb-ice", BB, 19, 10, "glint", [run("bbIce")], None, "The ice lagoon"),
+        actor("bb-hat", BB, 31, 13, "glint", [run("findBeachHat")], {"not": "hat.emberglen"}, "Something on a rock"),
+        # Sunmarch's Garden
+        actor("gd-gardener", GD, 13, 12, "azar", [run("gdGardener")], None, "Gardener Roya"),
+        actor("gd-palms", GD, 8, 7, "glint", [run("gdPalms")], None, "A date palm"),
+        actor("gd-ice", GD, 2, 12, "fisher", [run("gdIce")], None, "The ice-keeper"),
+        actor("gd-pigeons", GD, 30, 15, "glint", [run("gdPigeons")], None, "The pigeon tower"),
+        actor("gd-hat", GD, 26, 17, "glint", [run("findGardenHat")], {"not": "hat.garden"}, "Something on the wall"),
+        # Frostmoor's Frozen Lake
+        actor("fl-fish", FL, 14, 10, "oyun", [run("flFish")], None, "Old Saran"),
+        actor("fl-eagle", FL, 26, 6, "fisher", [run("flEagle")], None, "Bolat the eagle hunter"),
+        actor("fl-reindeer", FL, 9, 6, "glint", [run("flReindeer")], None, "The reindeer pen"),
+        actor("fl-sing", FL, 29, 7, "baker", [run("flSing")], None, "A herder by the fire"),
+        actor("fl-hat", FL, 13, 11, "glint", [run("findLakeHat")], {"not": "hat.lake"}, "The fishing box"),
         # Greyford's Orchards
         actor("or-bees", OR, 6, 13, "granny", [run("orBees")], None, "Old Mother Hesketh"),
         actor("or-farmer", OR, 13, 7, "fisher", [run("orFarmer")], None, "Farmer Pike"),

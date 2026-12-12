@@ -111,6 +111,11 @@
   "herder": "Dorji the yak herder",
   "archer": "Champion Tashi",
   "kiteboy": "Pema",
+  "gardener": "Gardener Roya",
+  "icekeeper": "The ice-keeper",
+  "eagler": "Bolat the eagle hunter",
+  "fisherwoman": "Old Saran",
+  "beachkid": "Hekla",
   "beekeeper": "Old Mother Hesketh",
   "farmer": "Farmer Pike",
   "lockkeeper": "Lock-keeper Nell",
@@ -2509,6 +2514,210 @@
    }
   },
   {
+   "id": "bb-columns",
+   "map": "gl-blacksand",
+   "x": 10,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "bbColumns"
+    }
+   ],
+   "name": "The stone columns"
+  },
+  {
+   "id": "bb-kid",
+   "map": "gl-blacksand",
+   "x": 16,
+   "y": 12,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "bbSand"
+    }
+   ],
+   "name": "Hekla"
+  },
+  {
+   "id": "bb-puffins",
+   "map": "gl-blacksand",
+   "x": 26,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "bbPuffins"
+    }
+   ],
+   "name": "The puffin cliffs"
+  },
+  {
+   "id": "bb-ice",
+   "map": "gl-blacksand",
+   "x": 19,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "bbIce"
+    }
+   ],
+   "name": "The ice lagoon"
+  },
+  {
+   "id": "bb-hat",
+   "map": "gl-blacksand",
+   "x": 31,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findBeachHat"
+    }
+   ],
+   "when": {
+    "not": "hat.emberglen"
+   },
+   "name": "Something on a rock"
+  },
+  {
+   "id": "gd-gardener",
+   "map": "gl-garden",
+   "x": 13,
+   "y": 12,
+   "look": "azar",
+   "talk": [
+    {
+     "run": "gdGardener"
+    }
+   ],
+   "name": "Gardener Roya"
+  },
+  {
+   "id": "gd-palms",
+   "map": "gl-garden",
+   "x": 8,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "gdPalms"
+    }
+   ],
+   "name": "A date palm"
+  },
+  {
+   "id": "gd-ice",
+   "map": "gl-garden",
+   "x": 2,
+   "y": 12,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "gdIce"
+    }
+   ],
+   "name": "The ice-keeper"
+  },
+  {
+   "id": "gd-pigeons",
+   "map": "gl-garden",
+   "x": 30,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "gdPigeons"
+    }
+   ],
+   "name": "The pigeon tower"
+  },
+  {
+   "id": "gd-hat",
+   "map": "gl-garden",
+   "x": 26,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findGardenHat"
+    }
+   ],
+   "when": {
+    "not": "hat.garden"
+   },
+   "name": "Something on the wall"
+  },
+  {
+   "id": "fl-fish",
+   "map": "gl-frozenlake",
+   "x": 14,
+   "y": 10,
+   "look": "oyun",
+   "talk": [
+    {
+     "run": "flFish"
+    }
+   ],
+   "name": "Old Saran"
+  },
+  {
+   "id": "fl-eagle",
+   "map": "gl-frozenlake",
+   "x": 26,
+   "y": 6,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "flEagle"
+    }
+   ],
+   "name": "Bolat the eagle hunter"
+  },
+  {
+   "id": "fl-reindeer",
+   "map": "gl-frozenlake",
+   "x": 9,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "flReindeer"
+    }
+   ],
+   "name": "The reindeer pen"
+  },
+  {
+   "id": "fl-sing",
+   "map": "gl-frozenlake",
+   "x": 29,
+   "y": 7,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "flSing"
+    }
+   ],
+   "name": "A herder by the fire"
+  },
+  {
+   "id": "fl-hat",
+   "map": "gl-frozenlake",
+   "x": 13,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "findLakeHat"
+    }
+   ],
+   "when": {
+    "not": "hat.lake"
+   },
+   "name": "The fishing box"
+  },
+  {
    "id": "or-bees",
    "map": "gl-orchard",
    "x": 6,
@@ -4709,6 +4918,125 @@
       "x": 32,
       "y": 12,
       "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    33,
+    11
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-blacksand",
+      "x": 1,
+      "y": 10,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-blacksand",
+   "at": [
+    0,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 32,
+      "y": 11,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    29,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-garden",
+      "x": 14,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    14,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 29,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    15,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 29,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    0,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frozenlake",
+      "x": 32,
+      "y": 5,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-frozenlake",
+   "at": [
+    33,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 1,
+      "y": 12,
+      "facing": "right"
      }
     }
    ]
@@ -18113,6 +18441,390 @@
    },
    {
     "toast": "Hat for Loughlan: a jingling bell cap!"
+   }
+  ],
+  "bbColumns": [
+   {
+    "say": "",
+    "text": "Dark stone columns stand packed together like a giant's pencils, most of them with six sides, stepping up the cliff."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Basalt! Thick lava cooled slowly, and as it cooled it shrank and cracked. Cracks in shrinking things like to meet at about a third of a turn, so you get six-sided columns. Mud does the same when it dries in a puddle.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee climbs the columns like stairs, and sits at the top looking pleased, like he built them."
+   }
+  ],
+  "bbSand": [
+   {
+    "say": "beachkid",
+    "text": "\"Why's the sand black? Everyone asks. I've lived here forever and I still ask.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"It's lava. When hot lava hits the cold sea it shatters into tiny bits of black glass and rock. The waves grind them into sand.\""
+   },
+   {
+    "say": "beachkid",
+    "text": "\"So I'm standing on a volcano.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"A very small, very crumbly bit of one.\""
+   }
+  ],
+  "bbPuffins": [
+   {
+    "if": {
+     "flag": "glPuffins"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The puffins whirr in and out of their burrows, beaks full of fish."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Up on the cliff, little black-and-white birds with bright orange beaks pop in and out of burrows in the grass."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Puffins! They dig burrows like rabbits. And look: that one's got about ten fish in its beak at once.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Their tongue has little spines, and the inside of the beak too, so they can hold the fish they've caught while they open their mouth to catch the next one.\""
+     },
+     {
+      "say": "",
+      "text": "A puffin lands next to Charlee, looks at him, and drops a fish at his feet. Then it flies off, very busy."
+     },
+     {
+      "say": "",
+      "text": "Charlee does not know what to do with this honour."
+     },
+     {
+      "set": {
+       "glPuffins": true
+      }
+     },
+     {
+      "toast": "A puffin gave Charlee a fish"
+     }
+    ]
+   }
+  ],
+  "bbIce": [
+   {
+    "say": "",
+    "text": "In the lagoon, icebergs drift: some white, some a deep glassy blue. Chunks have washed up on the black beach, glittering like diamonds."
+   },
+   {
+    "say": "rhea",
+    "text": "\"They break off a glacier. Old glacier ice is squashed so hard the bubbles are squeezed out, so it soaks up the red in sunlight and looks blue.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"And most of an iceberg is under the water. Ice is only a bit lighter than water, so only about a tenth of it floats above the top.\""
+   }
+  ],
+  "findBeachHat": [
+   {
+    "say": "",
+    "text": "Snagged on a rock among the ice: a thick patterned wool hat with mountains knitted round the brim."
+   },
+   {
+    "say": "beachkid",
+    "text": "\"That's my uncle's! He lost it in the wind last winter. Keep it, he's got a new one now with a bigger bobble.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.emberglen": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: a patterned mountain hat!"
+   }
+  ],
+  "gdGardener": [
+   {
+    "if": {
+     "flag": "glGarden"
+    },
+    "then": [
+     {
+      "say": "gardener",
+      "text": "\"Sit in the shade. Listen to the water. That's what a garden is for.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "gardener",
+      "text": "\"Welcome to the garden. Out there, the desert. In here, paradise. Our word for a walled garden is where your word paradise comes from.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Four streams, crossing in the middle. Where does the water come from, in the middle of a desert?\""
+     },
+     {
+      "say": "gardener",
+      "text": "\"From the mountains, through the qanats, the tunnels under the sand. It runs downhill all the way, slow and cool, and nobody has to pump it.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"And the walls keep out the hot wind. And the trees shade the water so less of it dries up.\""
+     },
+     {
+      "say": "gardener",
+      "text": "\"Clever boy. Take some dates. Eat them slowly, they're the best you'll ever have.\""
+     },
+     {
+      "set": {
+       "glGarden": true
+      }
+     },
+     {
+      "toast": "Dates from the garden"
+     }
+    ]
+   }
+  ],
+  "gdPalms": [
+   {
+    "say": "",
+    "text": "A gardener is climbing a date palm with a rope round his waist, carrying a little bundle of fluffy flowers."
+   },
+   {
+    "say": "rhea",
+    "text": "\"He's pollinating it by hand! Date palms are either boy trees or girl trees. Only the girl trees grow dates, so farmers keep just a few boy trees and carry the pollen up themselves.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"People have been doing that for thousands of years. There are pictures of it carved in stone from ancient Mesopotamia.\""
+   }
+  ],
+  "gdIce": [
+   {
+    "if": {
+     "flag": "glIceHouse"
+    },
+    "then": [
+     {
+      "say": "icekeeper",
+      "text": "\"Still frozen in there. I check every hour. I don't need to. I like the cold.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "icekeeper",
+      "text": "\"Want to see some ice? In the desert? Come in, come in.\""
+     },
+     {
+      "say": "",
+      "text": "Inside the tall dome it's cold. Properly cold. Deep in a pit, wrapped in straw, are great blocks of ice."
+     },
+     {
+      "say": "rhea",
+      "text": "\"An ice house! How do you get ice here?\""
+     },
+     {
+      "say": "icekeeper",
+      "text": "\"Desert nights are cold, clear and dry. In winter we let water into shallow pools in the shade of a wall, and the night sky freezes it. We cut the ice and store it here. The thick walls keep the heat out all summer.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Heat escapes up into a clear sky at night, so the ground and the water get colder than the air. Sand doesn't hold warmth like the sea does, either.\""
+     },
+     {
+      "say": "icekeeper",
+      "text": "\"Exactly! Have a frozen sherbet. Made with ice from last January.\""
+     },
+     {
+      "set": {
+       "glIceHouse": true
+      }
+     },
+     {
+      "toast": "A frozen sherbet, in the desert"
+     }
+    ]
+   }
+  ],
+  "gdPigeons": [
+   {
+    "say": "",
+    "text": "A tall round tower, its walls riddled with thousands of little holes. Pigeons coo and flutter in and out."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A pigeon tower. Farmers built them to collect the droppings. Pigeon droppings make brilliant fertiliser for melons.\""
+   },
+   {
+    "say": "",
+    "text": "A pigeon lands on Charlee's head. Charlee closes his eyes and waits for it to be over."
+   }
+  ],
+  "findGardenHat": [
+   {
+    "say": "",
+    "text": "Folded on the garden wall: a soft woollen cap, embroidered with tiny stars."
+   },
+   {
+    "say": "gardener",
+    "text": "\"Oh, the night watchman's. He has a spare. Take it, the desert gets cold at night.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.garden": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: the night watchman's star cap!"
+   }
+  ],
+  "flFish": [
+   {
+    "if": {
+     "flag": "glIceFish"
+    },
+    "then": [
+     {
+      "say": "fisherwoman",
+      "text": "\"The fish are still down there, swimming about in the dark, not cold at all. Lucky things.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "fisherwoman",
+      "text": "\"Sit on the box, drop the line down the hole. Wait.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Why doesn't the whole lake freeze solid? The fish would be stuck.\""
+     },
+     {
+      "say": "fisherwoman",
+      "text": "\"You tell me, clever one.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Water's heaviest at four degrees. So the coldest water floats up to the top and freezes, and the ice floats too, like a lid. Underneath, it stays four degrees all winter.\""
+     },
+     {
+      "say": "",
+      "text": "The line twitches. Lee pulls up a small silver fish. Charlee gets it. Charlee is now very good friends with Old Saran."
+     },
+     {
+      "set": {
+       "glIceFish": true
+      }
+     },
+     {
+      "toast": "A fish through the ice"
+     }
+    ]
+   }
+  ],
+  "flEagle": [
+   {
+    "if": {
+     "flag": "glEagle"
+    },
+    "then": [
+     {
+      "say": "eagler",
+      "text": "\"She's watching you. That means she likes you. Or she's hungry.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Outside the ger, a man in a fox-fur hat holds a huge golden eagle on his thick leather glove. The eagle turns its head and looks straight at Lee."
+     },
+     {
+      "say": "eagler",
+      "text": "\"This is Altyn. She's six. We hunt foxes together in winter. In a few years I'll let her go free, to have chicks of her own.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Golden eagles can see a hare from more than a kilometre away. They've got far more light-detecting cells in their eyes than we do.\""
+     },
+     {
+      "say": "eagler",
+      "text": "\"And she can see you thinking about touching her. Don't.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee, who was thinking about it, stops thinking about it."
+     },
+     {
+      "set": {
+       "glEagle": true
+      }
+     }
+    ]
+   }
+  ],
+  "flReindeer": [
+   {
+    "say": "",
+    "text": "In the pen, reindeer shuffle and steam. As they walk, there's a strange clicking sound, click, click, click."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Their knees click! It's a tendon sliding over a bone in their foot. In a blizzard, the herd can hear where everyone is.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"And both the boys and the girls grow antlers. They're the only deer where that happens.\""
+   }
+  ],
+  "flSing": [
+   {
+    "say": "",
+    "text": "By the fire, an old herder is singing. Two notes come out of him at once: a low drone, and a high whistle above it, like a flute."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Throat singing! He's shaping his throat and mouth so one of the hidden high notes inside his voice gets loud enough to hear on its own.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee tilts his head, and tries. One note comes out. It's a howl."
+   }
+  ],
+  "findLakeHat": [
+   {
+    "say": "",
+    "text": "Left on the ice-fishing box: a fur-lined hat with long ear flaps that tie under the chin."
+   },
+   {
+    "say": "fisherwoman",
+    "text": "\"That's for whoever sits on the box. You sat on the box. It's yours now.\""
+   },
+   {
+    "say": "",
+    "text": "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+   },
+   {
+    "set": {
+     "hat.lake": true
+    }
+   },
+   {
+    "toast": "Hat for Loughlan: an ice-fishing hat!"
    }
   ]
  }
