@@ -171,6 +171,7 @@ def add(G):
                    say("kade", "Lee, I'm sorry! She'll give him back when you give up the Light yourself! That's what they said! I'm SORRY!"),
                    n("Kade runs down after her. Charlee's barking gets fainter, and fainter, and stops."),
                    sett(glRefusedKade=True),
+                   {"alone": True},
                ])),
         run("greyLighthouse"),
     ]
@@ -203,7 +204,7 @@ def add(G):
         say("nan", "He left it on purpose."),
         sett(glCompass=True, **{"realm.gloam": True}),
         stage("g79"),
-        {"end": "gl-part7"},
+        run("toLonely"),
     ]
 
     # ---------------- who stands where ----------------

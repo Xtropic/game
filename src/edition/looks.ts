@@ -51,6 +51,8 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   oyun: { hair: "#d8d8d8", hairLight: "#f0f0f0", coat: "#b8282a", coatShade: "#8a1a1c", accent: "#2a4a8a", legs: "#3a2a22", style: "braid" },
   aslak: { hair: "#2a1a12", hairLight: "#4a3222", coat: "#1e3a8a", coatShade: "#142a6a", accent: "#d8322a", legs: "#3a3a3a", style: "cap", cap: "#d8322a" },
   sunny: { hair: "#3a3a3a", hairLight: "#5a5a5a", coat: "#5a5e66", coatShade: "#3e4248", accent: "#a0c0d8", legs: "#2a2c30", style: "cap", cap: "#3a3c42" },
+  // Part 8: Underroot
+  rootwarden: { hair: "#5a7a3a", hairLight: "#7a9a5a", coat: "#6a4a2a", coatShade: "#4a321c", accent: "#5ad8c8", legs: "#3a2a1a", style: "bun" },
   riveter: { hair: "#2a2420", hairLight: "#4a3e36", coat: "#6a5a4a", coatShade: "#4a3e32", accent: "#c86a1e", legs: "#2a2a2a", style: "cap", cap: "#3a3a3a" },
   kid: { hair: "#e8c060", hairLight: "#f8dc90", coat: "#e86aa0", coatShade: "#c04a80", accent: "#ffffff", legs: "#5a6aa0", style: "braid" },
 };
@@ -63,7 +65,7 @@ export function applyEditionLooks(): void {
     nan: "short", kade: "average", pip: "small", brakk: "huge", wren: "tall", fen: "slim",
     grandad: "average", granny: "short", snooze: "broad", marisol: "tall", hetty: "small", hettymum: "slim", riveter: "broad", doldrum: "slim", clatter: "small",
     tansy: "slim", grimma: "broad", bolli: "heavy", slag: "broad",
-    azar: "short", grit: "broad", oyun: "short", aslak: "tall", sunny: "broad" });
+    azar: "short", grit: "broad", oyun: "short", aslak: "tall", sunny: "broad", rootwarden: "short" });
   Object.assign(LOOKS.rhea, LEE, { style: "cap" });
   Object.assign(CAST.rhea, { skin: LEE.skin, skinS: LEE.skinShade, hair: LEE.hair, hairL: LEE.hairLight, coat: LEE.coat, coatS: LEE.coatShade,
     pants: LEE.legs, boot: LEE.boots, eye: "#5a86b0", style: "cap", cap: LEE.cap, scarf: LEE.accent, weapon: "none", lash: false });

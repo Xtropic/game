@@ -1,0 +1,36 @@
+{
+ "id": "gl-greywall",
+ "name": "The grey wall",
+ "music": "road",
+ "legend": {
+  "*": "snow",
+  ".": "trail",
+  "S": "stonewall",
+  "d": "door",
+  "R": "rock",
+  "e": "exit",
+  "T": "tree"
+ },
+ "rows": [
+  "******************SSRRRR",
+  "******************SSRRRR",
+  "***T*********R****SSRRRR",
+  "**********T*******SSRRRR",
+  "******************SSRRRR",
+  "******************SSRRRR",
+  "e.................dSRRRR",
+  "******************SSRRRR",
+  "******************SSRRRR",
+  "******T*******T***SSRRRR",
+  "******************SSRRRR",
+  "******************SSRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 6
+  }
+ ]
+}

@@ -354,4 +354,34 @@ ig.rect(12, 1, 15, 12, "R"); ig.rect(12, 6, 15, 7, "b")                         
 for (x, y) in [(3, 3), (6, 10), (22, 2), (24, 10), (19, 4)]: ig.put(x, y, "T")
 ig.rect(1, 6, 11, 6, "."); ig.rect(16, 6, 26, 6, "."); ig.put(0, 6, "e")
 save("gl-icegorge", "The ice gorge", "road", LEGEND_IG, ig, (1, 6))
+
+# ---------------- Part 8: the eastern road, Underroot (hidden), the grey wall of the Gloam ----------------
+LEGEND_ER = {"*": "snow", ",": "grass", ".": "trail", "T": "tree", "R": "rock", "x": "crate", "e": "exit", "~": "water", "b": "bridge"}
+er = G(40, 14, ",")
+er.rect(0, 0, 39, 0, "T"); er.rect(0, 13, 39, 13, "T")
+for x in range(20, 40):
+    for y in range(1, 13):
+        if (x * 7 + y * 3) % 11 < (x - 18) // 2: er.put(x, y, "*")                      # snow creeping in from the east
+for (x, y) in [(4, 3), (7, 10), (11, 2), (14, 11), (17, 4), (23, 10), (26, 2), (29, 11), (33, 3), (36, 10), (9, 6), (31, 8)]: er.put(x, y, "T")
+for (x, y) in [(13, 4), (21, 3), (27, 9), (35, 5)]: er.put(x, y, "R")
+er.rect(18, 1, 19, 12, "~"); er.rect(18, 6, 19, 7, "b")                                  # a cold river
+er.put(30, 4, "x")                                                                      # the old dig mound
+er.rect(0, 6, 39, 6, "."); er.rect(18, 6, 19, 6, "b"); er.put(0, 6, "e"); er.put(39, 6, "e")
+save("gl-eastroad", "The eastern road", "road", LEGEND_ER, er, (1, 6))
+
+LEGEND_UR = {"#": "rock", "_": "cavefloor", "k": "shelf", "w": "well", "e": "exit", "T": "tree", "x": "crate"}
+ur = G(16, 10, "_")
+ur.rect(0, 0, 15, 0, "#"); ur.rect(0, 9, 15, 9, "#"); ur.rect(0, 0, 0, 9, "#"); ur.rect(15, 0, 15, 9, "#")
+for (x, y) in [(3, 3), (12, 3), (3, 6), (12, 6)]: ur.put(x, y, "T")                      # living root pillars
+ur.rect(5, 1, 10, 1, "k"); ur.put(7, 5, "w"); ur.put(2, 8, "x"); ur.put(13, 8, "x"); ur.put(7, 9, "e")
+save("gl-underroot", "Underroot", "caves", LEGEND_UR, ur, (7, 8))
+
+LEGEND_GW = {"*": "snow", ".": "trail", "S": "stonewall", "d": "door", "R": "rock", "e": "exit", "T": "tree"}
+gw = G(24, 12, "*")
+gw.rect(18, 0, 19, 11, "S"); gw.put(18, 6, "d")                                         # the grey wall and its crack
+for (x, y) in [(3, 2), (6, 9), (10, 3), (14, 9)]: gw.put(x, y, "T")
+for (x, y) in [(8, 6), (13, 2)]: gw.put(x, y, "R")
+gw.rect(20, 0, 23, 11, "R")
+gw.rect(0, 6, 17, 6, "."); gw.put(0, 6, "e")
+save("gl-greywall", "The grey wall", "road", LEGEND_GW, gw, (1, 6))
 print("God Lee maps written")

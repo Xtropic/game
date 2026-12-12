@@ -1,0 +1,98 @@
+{
+ "id": "gl-road8c",
+ "name": "The river crossing",
+ "backdrop": "forest",
+ "intro": [
+  "An Armada patrol. Brakk and Charlee."
+ ],
+ "won": "The patrol scatters",
+ "lost": "Driven back up the road",
+ "units": [
+  {
+   "id": "brakk",
+   "name": "Brakk",
+   "look": "brakk",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "baton",
+    "strike",
+    "guard"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "brakk",
+   "hp": 130,
+   "level": 14
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 40,
+   "kith": true,
+   "bonded": "brakk"
+  },
+  {
+   "id": "pt1",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    168,
+    100
+   ],
+   "cast": "warden",
+   "hp": 46,
+   "level": 11,
+   "shield": true
+  },
+  {
+   "id": "pt2",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    192,
+    122
+   ],
+   "cast": "warden",
+   "hp": 44,
+   "level": 11
+  },
+  {
+   "id": "pt3",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    104
+   ],
+   "cast": "warden",
+   "hp": 44,
+   "level": 11
+  }
+ ]
+}

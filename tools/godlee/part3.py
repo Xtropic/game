@@ -548,7 +548,7 @@ def add(G):
         {"map": LH, "at": [6, 6], "do": [goto(LAMP, 6, 8, "up")]},
         {"map": LAMP, "at": [6, 9], "do": [goto(LH, 6, 7, "down")]},
         {"map": LH, "at": [12, 5], "do": [n("Nan's cottage. It smells of toast and old books. Her kettle is already on.")]},
-        {"map": LH, "at": [29, 10], "do": [n("The bridge back to Cloudspire town is down for mending after the raid.")]},
+        {"map": LH, "at": [29, 10], "do": [iff({"stage": "g80"}, [run("roadStart")], [n("The bridge back to Cloudspire town is down for mending after the raid.")])]},
         {"map": PB, "at": [31, 12], "when": {"stage": "g31"}, "do": [run("homeLeave")]},
         {"map": GV, "at": [0, 7], "do": [run("greyLeave")]},
         {"map": GV, "at": [23, 8], "do": [run("greyLeave")]},

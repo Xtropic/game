@@ -98,7 +98,9 @@
   "sunny": "Sergeant Sunny",
   "sunfolk": "A Sunmarcher",
   "frostfolk": "A herder",
-  "hask": "Captain Hask"
+  "hask": "Captain Hask",
+  "rootwarden": "The Root Warden",
+  "patrol": "Armada patrol leader"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -148,7 +150,13 @@
   "g69": "",
   "g70": "Visiting day! Show everyone round: Jude, Daddy and Orla.",
   "g72": "The Armada! Get to Loughlan's pram.",
-  "g79": ""
+  "g79": "",
+  "g80": "Set off east (the cliff path, east edge).",
+  "g81": "Follow the trail east.",
+  "g82": "Follow the trail east. Something is buried by the old mound.",
+  "g83": "On to the grey wall (east).",
+  "g85": "The grey wall. Find a way through.",
+  "g89": ""
  },
  "goals": {
   "g1": {
@@ -533,6 +541,36 @@
    "gl-lighthouse": [
     10,
     9
+   ]
+  },
+  "g80": {
+   "gl-lighthouse": [
+    29,
+    10
+   ]
+  },
+  "g81": {
+   "gl-eastroad": [
+    38,
+    6
+   ]
+  },
+  "g82": {
+   "gl-eastroad": [
+    30,
+    5
+   ]
+  },
+  "g83": {
+   "gl-eastroad": [
+    38,
+    6
+   ]
+  },
+  "g85": {
+   "gl-greywall": [
+    17,
+    6
    ]
   }
  },
@@ -2141,6 +2179,42 @@
     "stage": "g72"
    },
    "name": "Loughlan"
+  },
+  {
+   "id": "rootwarden",
+   "map": "gl-underroot",
+   "x": 7,
+   "y": 3,
+   "look": "rootwarden",
+   "talk": [
+    {
+     "run": "underroot"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g82",
+     "g83"
+    ]
+   },
+   "name": "The Root Warden"
+  },
+  {
+   "id": "guardian",
+   "map": "gl-greywall",
+   "x": 14,
+   "y": 6,
+   "look": "scout",
+   "talk": [
+    {
+     "run": "guardian"
+    }
+   ],
+   "when": {
+    "stage": "g85",
+    "not": "glWallGuard"
+   },
+   "name": "A slab guardian"
   }
  ],
  "steps": [
@@ -2455,8 +2529,20 @@
    ],
    "do": [
     {
-     "say": "",
-     "text": "The bridge back to Cloudspire town is down for mending after the raid."
+     "if": {
+      "stage": "g80"
+     },
+     "then": [
+      {
+       "run": "roadStart"
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The bridge back to Cloudspire town is down for mending after the raid."
+      }
+     ]
     }
    ]
   },
@@ -3131,6 +3217,100 @@
      "run": "gerDoors"
     }
    ]
+  },
+  {
+   "map": "gl-eastroad",
+   "at": [
+    39,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": "g83"
+     },
+     "then": [
+      {
+       "run": "toWall"
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The road goes on east, into the snow. Not yet."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-eastroad",
+   "at": [
+    0,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Back west is home. Not without Lee. Not without Charlee."
+    }
+   ]
+  },
+  {
+   "map": "gl-underroot",
+   "at": [
+    7,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eastroad",
+      "x": 30,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-greywall",
+   "at": [
+    0,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Back is the long road home. Not now."
+    }
+   ]
+  },
+  {
+   "map": "gl-greywall",
+   "at": [
+    18,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "glWallGuard"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The crack in the wall."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A hairline crack in the wall. The guardian is watching."
+      }
+     ]
+    }
+   ]
   }
  ],
  "zones": [
@@ -3515,6 +3695,58 @@
      "run": "pram"
     }
    ]
+  },
+  {
+   "map": "gl-eastroad",
+   "area": [
+    16,
+    5,
+    17,
+    7
+   ],
+   "when": {
+    "stage": "g81"
+   },
+   "do": [
+    {
+     "run": "patrol"
+    }
+   ]
+  },
+  {
+   "map": "gl-eastroad",
+   "area": [
+    29,
+    5,
+    31,
+    5
+   ],
+   "when": {
+    "stage": "g82"
+   },
+   "do": [
+    {
+     "run": "mound"
+    }
+   ]
+  },
+  {
+   "map": "gl-greywall",
+   "area": [
+    12,
+    5,
+    13,
+    7
+   ],
+   "when": {
+    "stage": "g85",
+    "not": "glWallGuard"
+   },
+   "do": [
+    {
+     "run": "guardian"
+    }
+   ]
   }
  ],
  "looks": [
@@ -3859,6 +4091,45 @@
        "text": "A dry stone channel."
       }
      ]
+    }
+   ]
+  },
+  {
+   "map": "gl-eastroad",
+   "tile": "crate",
+   "do": [
+    {
+     "run": "mound"
+    }
+   ]
+  },
+  {
+   "map": "gl-underroot",
+   "tile": "shelf",
+   "do": [
+    {
+     "say": "",
+     "text": "Thousands of seed jars, every one labelled in tiny root-ink writing."
+    }
+   ]
+  },
+  {
+   "map": "gl-underroot",
+   "tile": "well",
+   "do": [
+    {
+     "say": "",
+     "text": "A pool lit from below by glowing mushrooms."
+    }
+   ]
+  },
+  {
+   "map": "gl-greywall",
+   "tile": "stonewall",
+   "do": [
+    {
+     "say": "",
+     "text": "Smooth, cold, grey. It hums very faintly, like a fridge."
     }
    ]
   }
@@ -12897,6 +13168,9 @@
         "set": {
          "glRefusedKade": true
         }
+       },
+       {
+        "alone": true
        }
       ]
      }
@@ -13016,7 +13290,712 @@
     "stage": "g79"
    },
    {
-    "end": "gl-part7"
+    "run": "toLonely"
+   }
+  ],
+  "toLonely": [
+   {
+    "fade": "The next morning. The grey lighthouse."
+   },
+   {
+    "set": {
+     "light": "ash"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 12,
+     "y": 9,
+     "facing": "down"
+    }
+   },
+   {
+    "stage": "g80"
+   },
+   {
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "hero": "ash"
+     },
+     {
+      "follow": [
+       "brakk"
+      ]
+     },
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "",
+      "text": "Charlee hasn't slept. He's been at the top of the secret stair all night, nose to the crack, breathing in Lee's smell."
+     },
+     {
+      "say": "",
+      "text": "Brakk crouches down beside him with a backpack the size of a wardrobe."
+     },
+     {
+      "say": "brakk",
+      "text": "\"Right, Charlee. You and me. You've got the nose. I've got the arms. Let's go and get our lightbulb back.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"Follow the bearing on that compass: due east. And Charlee? Follow your nose. It's better than any compass.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee sneezes once, decisively, and sets off for the cliff path."
+     }
+    ],
+    "else": [
+     {
+      "alone": true
+     },
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "",
+      "text": "Lee packs his bag. Gadgets. Water still. Jude's crayon map. Kade's compass. He keeps reaching down to pat a golden head that isn't there."
+     },
+     {
+      "say": "nan",
+      "text": "\"Sit with me a moment before you go. There's something I should have seen a long time ago.\""
+     },
+     {
+      "say": "",
+      "text": "Nan takes both his hands and looks into his eyes, the way she does when she's looking at the Light."
+     },
+     {
+      "say": "nan",
+      "text": "\"Your light has two colours in it, Lee. White, which is yours. And gold. Warm, dog-coloured gold.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Gold?\""
+     },
+     {
+      "say": "nan",
+      "text": "\"The night the star fell, who got to it first?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"...Charlee. Charlee did. He had his paws on it before I'd even climbed down.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"Then half the Light went into him. And every time you've burst since, every time you've been hurt, he's been giving you his share. A little at a time. Without anyone asking.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"A person can only give their light away. And so can a dog.\""
+     },
+     {
+      "say": "",
+      "text": "Lee thinks of Charlee yawning after every fight. Of his golden muzzle, gone white."
+     },
+     {
+      "say": "rhea",
+      "text": "\"He's been giving me his light. All this time.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"That's why you were so strong with him beside you. And that's why it's going to be so hard without him.\""
+     },
+     {
+      "set": {
+       "glCharleeTruth": true
+      }
+     },
+     {
+      "say": "rhea",
+      "text": "\"Then I'll be strong enough on my own until I get him back.\""
+     }
+    ]
+   }
+  ],
+  "roadStart": [
+   {
+    "if": {
+     "stage": "g80"
+    },
+    "then": [
+     {
+      "fade": "East, past Emberglen and Sunmarch and Frostmoor, into the cold country beyond."
+     },
+     {
+      "goto": {
+       "map": "gl-eastroad",
+       "x": 1,
+       "y": 6,
+       "facing": "right"
+      }
+     },
+     {
+      "stage": "g81"
+     },
+     {
+      "if": {
+       "flag": "glWentWithKade"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "The road runs into pine woods, and the air turns sharp. Charlee puts his nose down, and the world lights up."
+       },
+       {
+        "say": "",
+        "text": "To a dog, Lee's trail isn't a smell. It's three bright strands, twisted together like a rope, glowing all along the road."
+       },
+       {
+        "choose": "The first strand is warm and salty and golden. What is it?",
+        "options": [
+         {
+          "label": "Chicken nuggets",
+          "do": [
+           {
+            "say": "",
+            "text": "Chicken nuggets. Obviously. Lee has had chicken nuggets in his pockets since Puddlebrook. Charlee's tail goes round like a propeller."
+           }
+          ]
+         },
+         {
+          "label": "Seaweed",
+          "do": [
+           {
+            "say": "",
+            "text": "Not seaweed. Sniff again. Warm, salty, golden... chicken nuggets! Lee's pockets are full of them. Charlee's tail goes round like a propeller."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": "The second strand smells like rain on dry ground. What is it?",
+        "options": [
+         {
+          "label": "Geosmin, from soil bacteria",
+          "do": [
+           {
+            "say": "brakk",
+            "text": "\"What's that face? Rain? It's not raining.\""
+           },
+           {
+            "say": "",
+            "text": "It's geosmin: the smell tiny soil bacteria make, the smell of rain on dry earth. People can smell a few parts in a trillion. A dog can smell it from a mountain away. Lee is always covered in soil."
+           }
+          ]
+         },
+         {
+          "label": "Actual rain",
+          "do": [
+           {
+            "say": "",
+            "text": "No rain. It's geosmin, the smell tiny soil bacteria make: the smell of rain on dry earth. People can smell a few parts in a trillion. Lee's always covered in soil."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": "The third strand is sweet and dusty, a bit like vanilla. What is it?",
+        "options": [
+         {
+          "label": "Old books",
+          "do": [
+           {
+            "say": "",
+            "text": "Old books. Old paper slowly breaks down, and one of the things in it, lignin, gives off a smell that's a chemical cousin of vanilla. Lee reads everything he can find."
+           }
+          ]
+         },
+         {
+          "label": "Ice cream",
+          "do": [
+           {
+            "say": "",
+            "text": "Not ice cream. Old books: as old paper breaks down, its lignin gives off a smell that's a chemical cousin of vanilla. Lee reads everything."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "say": "",
+        "text": "Nuggets, geosmin, old books. That's Lee. Unmistakable. Charlee sets off at a trot."
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "The road runs into pine woods, and the air turns sharp. Lee walks alone. There's nobody to talk to, so he talks to the compass."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Due east. The sun comes up in the east, so in the morning I walk towards it. At noon it's south of me, so it should be on my right.\""
+       },
+       {
+        "say": "",
+        "text": "He checks the compass. Then the sun. They agree. It doesn't make him feel any less alone."
+       },
+       {
+        "say": "",
+        "text": "When he makes camp, he puts out two bowls without thinking. Then he puts one back."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "patrol": [
+   {
+    "if": {
+     "stage": "g81"
+    },
+    "then": [
+     {
+      "mood": "tension"
+     },
+     {
+      "say": "",
+      "text": "An Armada patrol is waiting at the river crossing, troopers in grey with humming batons."
+     },
+     {
+      "say": "patrol",
+      "text": "\"Halt! Nobody goes east. Commander's orders.\""
+     },
+     {
+      "if": {
+       "flag": "glWentWithKade"
+      },
+      "then": [
+       {
+        "say": "brakk",
+        "text": "\"We're going east. Charlee's orders.\""
+       },
+       {
+        "battle": "gl-road8c",
+        "win": [
+         {
+          "run": "patrolWon"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "rhea",
+        "text": "\"I'm going east. My orders.\""
+       },
+       {
+        "battle": "gl-road8",
+        "win": [
+         {
+          "run": "patrolWon"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "patrolWon": [
+   {
+    "mood": ""
+   },
+   {
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The patrol scatters into the trees. Brakk dusts off his hands. Charlee is already sniffing round an old mound of earth just off the road, digging."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "The patrol scatters into the trees. Lee sits down on the bridge, shaking. It took everything he had. Without Charlee, every fight takes everything he has."
+     },
+     {
+      "say": "",
+      "text": "Something rustles in his bag. His creature box. The little creature inside is scratching at the lid, pointing, as well as it can, at an old mound of earth just off the road."
+     }
+    ]
+   },
+   {
+    "run": "kadeEyes"
+   }
+  ],
+  "kadeEyes": [
+   {
+    "fade": "Far away, on a grey ship."
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "Kade sits in the dark hold with his knees pulled up. Nobody on the ship talks to him. He doesn't blame them."
+   },
+   {
+    "say": "",
+    "text": "When the cook isn't looking, he slips the bread from his own supper into his coat. Later, down in the hold, he pushes it through the bars of a small cage."
+   },
+   {
+    "say": "",
+    "text": "Pip takes it with grey fingers. She's lost all her colour now. But she still smiles at him. That's the worst part."
+   },
+   {
+    "say": "pip",
+    "text": "\"Are you eating too, Kade?\""
+   },
+   {
+    "say": "kade",
+    "text": "\"Course I am. Loads.\""
+   },
+   {
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "In the next cage, Lee is asleep with his flat cap over his face. Kade looks at him for a long time."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "In the next cage, a golden dog lies with his chin on his paws, watching the door. He hasn't eaten since they took him. Kade tries. Charlee won't take food from him."
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "When the guard changes, Kade takes a key off its hook, and pushes it deep down inside his boot. He doesn't know when. But one day."
+   },
+   {
+    "say": "",
+    "text": "He whispers to nobody: \"I'm sorry.\""
+   },
+   {
+    "fade": "Back on the eastern road."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-eastroad",
+     "x": 21,
+     "y": 6,
+     "facing": "right"
+    }
+   },
+   {
+    "stage": "g82"
+   }
+  ],
+  "mound": [
+   {
+    "if": {
+     "stage": "g82",
+     "not": "realm.underroot"
+    },
+    "then": [
+     {
+      "if": {
+       "flag": "glWentWithKade"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Charlee digs like a dog possessed. Earth flies everywhere, mostly onto Brakk."
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "Lee digs with his hands, and his little creature digs beside him."
+       }
+      ]
+     },
+     {
+      "say": "",
+      "text": "Under the mound is a round wooden door, set into the root of a pine so huge it looks like a hill. Moss in the cracks. A carved sign: UNDERROOT. KNOCK. WIPE YOUR FEET."
+     },
+     {
+      "set": {
+       "realm.underroot": true
+      }
+     },
+     {
+      "toast": "Hidden realm found: Underroot!"
+     },
+     {
+      "goto": {
+       "map": "gl-underroot",
+       "x": 7,
+       "y": 8,
+       "facing": "up"
+      }
+     },
+     {
+      "run": "underroot"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "realm.underroot"
+      },
+      "then": [
+       {
+        "goto": {
+         "map": "gl-underroot",
+         "x": 7,
+         "y": 8,
+         "facing": "up"
+        }
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "An old mound of earth, under a huge pine."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "underroot": [
+   {
+    "if": {
+     "not": "glRootWarden"
+    },
+    "then": [
+     {
+      "mood": "lull"
+     },
+     {
+      "say": "",
+      "text": "Underroot is a whole village, carved inside the roots of the giant trees. Mushrooms glow blue-green along every wall, bright enough to read by."
+     },
+     {
+      "say": "rootwarden",
+      "text": "\"Visitors! We haven't had visitors since the old Lightkeeper. Wipe your feet. I'm the Root Warden. Welcome.\""
+     },
+     {
+      "say": "rootwarden",
+      "text": "\"The mushrooms glow by themselves, you know. Living light. Foxfire, the old folk called it.\""
+     },
+     {
+      "say": "rootwarden",
+      "text": "\"And see these threads in the walls, finer than hair? Fungus. It wraps round the tree roots and swaps water and minerals for the sugar the trees make in their leaves. The whole forest is joined up underground.\""
+     },
+     {
+      "say": "",
+      "text": "Shelves line the back wall: thousands of little jars, every one full of seeds."
+     },
+     {
+      "say": "rootwarden",
+      "text": "\"Our seed vault. A seed from every plant in Haloria, kept cold and dry. If the grey ever drains a forest, we can plant it again.\""
+     },
+     {
+      "if": {
+       "flag": "glWentWithKade"
+      },
+      "then": [
+       {
+        "say": "brakk",
+        "text": "\"Charlee's sniffing the jars. He's found one that smells of Lee.\""
+       },
+       {
+        "say": "rootwarden",
+        "text": "\"Ah. Your boy came through here a few days ago, in a grey cage on a grey cart. He dropped this through the bars.\""
+       },
+       {
+        "say": "",
+        "text": "A chicken nugget. Slightly squashed. Charlee eats it, very solemnly."
+       }
+      ],
+      "else": [
+       {
+        "say": "rootwarden",
+        "text": "\"A golden dog went by in a grey cage a few days ago. He barked at our door the whole way past. Like he wanted someone to know he'd been.\""
+       },
+       {
+        "say": "",
+        "text": "Lee has to turn away for a moment."
+       }
+      ]
+     },
+     {
+      "say": "rootwarden",
+      "text": "\"The grey wall is a day east. When this is over, the lighthouse will always have a friend down here.\""
+     },
+     {
+      "set": {
+       "glRootWarden": true,
+       "chair.root": true
+      }
+     },
+     {
+      "toast": "Underroot will stand with the lighthouse."
+     },
+     {
+      "stage": "g83"
+     },
+     {
+      "mood": ""
+     }
+    ],
+    "else": [
+     {
+      "say": "rootwarden",
+      "text": "\"Wipe your feet. The mushrooms don't like mud.\""
+     }
+    ]
+   }
+  ],
+  "toWall": [
+   {
+    "if": {
+     "stage": "g83"
+    },
+    "then": [
+     {
+      "fade": "A day east. The edge of the Gloam."
+     },
+     {
+      "set": {
+       "light": "ash"
+      }
+     },
+     {
+      "goto": {
+       "map": "gl-greywall",
+       "x": 1,
+       "y": 6,
+       "facing": "right"
+      }
+     },
+     {
+      "stage": "g85"
+     },
+     {
+      "mood": "dread"
+     },
+     {
+      "say": "",
+      "text": "The snow stops at a wall. A smooth, grey wall, taller than the lighthouse, running from one end of the world to the other. No gate. No handholds. Beyond it, the sky is the colour of old dishwater."
+     },
+     {
+      "say": "",
+      "text": "Something big moves at the foot of the wall: a grey guardian, a heap of slabs shaped roughly like a bear."
+     }
+    ]
+   }
+  ],
+  "guardian": [
+   {
+    "if": {
+     "stage": "g85",
+     "not": "glWallGuard"
+    },
+    "then": [
+     {
+      "mood": "tension"
+     },
+     {
+      "if": {
+       "flag": "glWentWithKade"
+      },
+      "then": [
+       {
+        "battle": "gl-wallc",
+        "win": [
+         {
+          "run": "crack"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "battle": "gl-wall",
+        "win": [
+         {
+          "run": "crack"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "crack": [
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "The slab guardian crumbles into a pile of grey gravel, and is still."
+   },
+   {
+    "set": {
+     "glWallGuard": true
+    }
+   },
+   {
+    "say": "",
+    "text": "Kade's compass is twitching. The needle isn't pointing north at all now. It's pointing at one particular spot in the wall, and quivering."
+   },
+   {
+    "say": "",
+    "text": "There, low down, almost invisible: a hairline crack, just wide enough for one person. Or one dog."
+   },
+   {
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "say": "brakk",
+      "text": "\"I'm not fitting through that. Go on, Charlee. I'll go round and find another way. Bring him back.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee looks back at Brakk once. Then he puts his nose to the crack, and squeezes through into the grey."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Lee takes a breath, and squeezes sideways through the crack, into the grey."
+     }
+    ]
+   },
+   {
+    "set": {
+     "glThroughWall": true
+    }
+   },
+   {
+    "stage": "g89"
+   },
+   {
+    "end": "gl-part8"
    }
   ]
  }

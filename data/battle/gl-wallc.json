@@ -1,0 +1,65 @@
+{
+ "id": "gl-wallc",
+ "name": "The slab guardian",
+ "backdrop": "snow",
+ "intro": [
+  "A guardian of grey slabs."
+ ],
+ "won": "The guardian crumbles",
+ "lost": "Thrown back into the snow",
+ "units": [
+  {
+   "id": "brakk",
+   "name": "Brakk",
+   "look": "brakk",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "baton",
+    "strike",
+    "guard"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "brakk",
+   "hp": 130,
+   "level": 14
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 40,
+   "kith": true,
+   "bonded": "brakk"
+  },
+  {
+   "id": "slab",
+   "name": "Slab guardian",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton",
+    "gl.drain"
+   ],
+   "at": [
+    186,
+    104
+   ],
+   "cast": "warden",
+   "hp": 120,
+   "level": 12,
+   "shield": true
+  }
+ ]
+}

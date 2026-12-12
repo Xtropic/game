@@ -1,0 +1,88 @@
+{
+ "id": "gl-road8",
+ "name": "The river crossing",
+ "backdrop": "forest",
+ "intro": [
+  "An Armada patrol. Lee is on his own."
+ ],
+ "won": "The patrol scatters",
+ "lost": "Driven back up the road",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "pt1",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    168,
+    100
+   ],
+   "cast": "warden",
+   "hp": 46,
+   "level": 11,
+   "shield": true
+  },
+  {
+   "id": "pt2",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    192,
+    122
+   ],
+   "cast": "warden",
+   "hp": 44,
+   "level": 11
+  },
+  {
+   "id": "pt3",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    104
+   ],
+   "cast": "warden",
+   "hp": 44,
+   "level": 11
+  }
+ ]
+}

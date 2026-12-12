@@ -89,7 +89,7 @@ await expect("the raid", (s) => s.stage === "g72");
 await put(12, 9, "left"); await walk("ArrowLeft", 300);
 await fightNow("lighthouse raid"); await read();
 await choose(1); await read(); await read();
-await expect("end of Part 7", (s) => s.stage === "g79");
+await expect("end of Part 7, the lonely road begins", (s) => s.stage === "g80");
 const f = await page.evaluate(() => window.__lull.game.flags);
 if (f.glLight !== 3 || f.glSealed || !f.glRefusedKade || !f.glCompass) fail("Part 7 flags wrong: " + JSON.stringify({ light: f.glLight, sealed: f.glSealed, refused: f.glRefusedKade, compass: f.glCompass }));
 await page.screenshot({ path: "test-results/godlee7-end.png" });
