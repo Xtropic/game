@@ -4,8 +4,8 @@
   "rig": "rig.json",
   "figs": {
    "rhea": {
-    "file": "lee.webp",
-    "h": 1.5
+    "file": "lee-walk.webp",
+    "h": 1.56
    },
    "ash": {
     "file": "charlee.webp",

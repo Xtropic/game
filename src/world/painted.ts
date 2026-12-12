@@ -72,18 +72,19 @@ function stepAt(ph: number): { x: number; lift: number } {
   if (q < Math.PI) return { x: 1 - (2 * q) / Math.PI, lift: 0 };
   const u = (q - Math.PI) / Math.PI; return { x: -Math.cos(Math.PI * u), lift: Math.sin(Math.PI * u) };
 }
-function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
+export function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
   const c = new Container() as Puppet; const W = tex.width, H = tex.height;
   if (!rig) { c.addChild(new Sprite(tex)); c.pivot.set(W / 2, H * 0.97); c.pose = () => {}; c.reach = 0; return c; }
   const fr = (x: number, y: number, w: number, h: number) => new Texture({ source: tex.source, frame: new Rectangle(tex.frame.x + x, tex.frame.y + y, w, h) });
   const top = Math.max(0, rig.crotch - 8), sp = Math.round(rig.split);
-  type Leg = Container & { shin: Container };
+  type Leg = Container & { shin: Container; hipX: number };
   const st = rig.stance ?? {};
   const leg = (x0: number, x1: number, hx?: number, which?: "L" | "R"): Leg => {
     const hipX = hx ?? (x0 + x1) / 2;
     const thigh = new Container() as Leg; thigh.position.set(hipX, top);
     const ext = (which === "L" ? st.extendL : which === "R" ? st.extendR : 0) ?? 0;
-    const ts = new Sprite(fr(x0, top, x1 - x0, rig.knee + 3 - top)); ts.x = x0 - hipX; ts.scale.y = (rig.knee + 3 - top + ext) / (rig.knee + 3 - top); thigh.addChild(ts);
+    const UP = Math.min(12, top); // the thigh's top runs up under the torso, so a turned leg never opens a gap at the hip
+    const ts = new Sprite(fr(x0, top - UP, x1 - x0, rig.knee + 3 - top + UP)); ts.x = x0 - hipX; ts.y = -UP; ts.scale.y = (rig.knee + 3 - top + ext) / (rig.knee + 3 - top); thigh.addChild(ts);
     const shin = new Container(); shin.position.set(0, rig.knee - top + ext);
     const tf = st.turnFoot && st.turnFoot.leg === which && st.turnFoot.y > rig.knee && st.turnFoot.y < H ? st.turnFoot : undefined;
     const cut = tf ? tf.y : H;
@@ -91,7 +92,7 @@ function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
     if (tf) { // the turned foot: mirrored about the ankle, so its toe points the way he walks
       const fs = new Sprite(fr(x0, cut, x1 - x0, H - cut)); fs.scale.x = -1; fs.x = 2 * tf.ankle - hipX - x0; fs.y = cut - rig.knee; shin.addChild(fs);
     }
-    thigh.addChild(shin); thigh.shin = shin; return thigh;
+    thigh.addChild(shin); thigh.shin = shin; thigh.hipX = hipX; return thigh;
   };
   const L = leg(0, sp, st.hipL, "L"), R = leg(sp, W, st.hipR, "R"); const L0 = st.L ?? 0, R0 = st.R ?? 0;
   const torso = new Container(); torso.addChild(new Sprite(fr(0, 0, W, rig.crotch + 2)));
@@ -100,7 +101,9 @@ function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
   const legLen = rig.bot - rig.crotch, longLeg = legLen > H * 0.25, fwd = st.flip ?? 1; // fwd: which way is forward in the painting
   const r = rig.bot - top; // hip pivot to sole
   const dxL = sp / 2 - (st.hipL ?? sp / 2), dxR = (sp + W) / 2 - (st.hipR ?? (sp + W) / 2); // sole (leg's middle) off its hip
-  const A = longLeg ? 0.55 : 0.35; c.reach = r * Math.sin(A); // town walking is brisk: long, quick strides
+  // a planted foot sweeps back exactly as far as the ground goes by: poseFig's cadence floor is 0.3 x height per step,
+  // so a foot reaching further than 0.15 x height would slide (and a front-facing figure's legs would cross)
+  const A = longLeg ? 0.55 : 0.35; c.reach = Math.min(r * Math.sin(A), H * 0.15);
   const dx2y = (dx: number, t: number) => dx * Math.sin(t) + r * Math.cos(t); // sole's depth below the hip at turn t
   c.pose = (ph, amt, side = 1) => {
     const l = stepAt(ph), rr = stepAt(ph + Math.PI), a = l.lift * amt, b = rr.lift * amt;
@@ -112,9 +115,14 @@ function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
       return phi - Math.asin(Math.max(-0.95, Math.min(0.95, target / R2)));
     };
     L.rotation = turn(L0, dxL, l.x); R.rotation = turn(R0, dxR, rr.x);
-    L.y = top - a * legLen * 0.1; R.y = top - b * legLen * 0.1;
-    L.shin.rotation = a * 0.55 * (longLeg ? 1 : 0.4) * fwd; R.shin.rotation = b * 0.55 * (longLeg ? 1 : 0.4) * fwd;
-    L.shin.scale.y = 1 - a * 0.12; R.shin.scale.y = 1 - b * 0.12;
+    // walking across the screen the hips draw together (seen side-on, the legs pass one behind the other instead
+    // of crossing into an X); walking up or down they stay apart
+    const mid = (L.hipX + R.hipX) / 2; L.x = L.hipX + (mid - L.hipX) * side * amt; R.x = R.hipX + (mid - R.hipX) * side * amt;
+    // walking across the screen the lifted heel swings back (knee bends); walking up or down it lifts straight up
+    const up = 1 - side, kb = 0.2 * (longLeg ? 1 : 0.4) * fwd * side;
+    L.y = top - a * legLen * (0.1 + 0.08 * up); R.y = top - b * legLen * (0.1 + 0.08 * up);
+    L.shin.rotation = a * kb; R.shin.rotation = b * kb;
+    L.shin.scale.y = 1 - a * (0.12 + 0.18 * up); R.shin.scale.y = 1 - b * (0.12 + 0.18 * up);
     // the planted foot stays on the ground: a leg turned out from straight down is shorter, so the body dips with it
     const [pr, p0] = l.lift === 0 ? [L.rotation, L0] : [R.rotation, R0];
     const [pdx] = l.lift === 0 ? [dxL] : [dxR], soleY = (t: number) => dx2y(pdx, t);
@@ -125,15 +133,26 @@ function makePuppet(tex: Texture, rig?: RigInfo): Puppet {
   return c;
 }
 /** Charlee: a side-on dog; front and back leg pairs swing in opposition. */
-function makeDog(tex: Texture): Puppet {
+export function makeDog(tex: Texture): Puppet {
   const c = new Container() as Puppet; const W = tex.width, H = tex.height, top = Math.round(H * 0.7);
   const fr = (x: number, y: number, w: number, h: number) => new Texture({ source: tex.source, frame: new Rectangle(tex.frame.x + x, tex.frame.y + y, w, h) });
-  const pair = (x0: number, x1: number) => { const k = new Container(); k.position.set((x0 + x1) / 2, top); const s = new Sprite(fr(x0, top, x1 - x0, H - top)); s.x = x0 - (x0 + x1) / 2; k.addChild(s); return k; };
-  const back = pair(0, Math.round(W * 0.5)), front = pair(Math.round(W * 0.5), W), body = new Sprite(fr(0, 0, W, top + 4));
-  c.addChild(back, front, body); c.pivot.set(W / 2, H);
+  const pair = (x0: number, x1: number) => { const k = new Container(); k.position.set((x0 + x1) / 2, top); const s = new Sprite(fr(x0, top - 20, x1 - x0, H - top + 20)); s.x = x0 - (x0 + x1) / 2; s.y = -20; k.addChild(s); return k; };
+  const back = pair(0, Math.round(W * 0.5)), front = pair(Math.round(W * 0.5), W), body = new Sprite(fr(0, 0, W, top + 12));
+  // the tops of the legs, still, behind the swinging legs: no background shows between belly and legs as they turn
+  const belly = new Sprite(fr(0, top, W, Math.round((H - top) * 0.3))); belly.y = top;
+  c.addChild(belly, back, front, body); c.pivot.set(W / 2, H);
   const legH = H - top; c.reach = legH * Math.sin(0.45);
   const turn = (x: number, amt: number) => -Math.asin(Math.max(-0.9, Math.min(0.9, (x * c.reach * amt) / legH)));
-  c.pose = (ph, amt, side = 1) => { const bk = stepAt(ph); back.rotation = turn(bk.x, amt * side); front.rotation = turn(stepAt(ph + Math.PI).x, amt * side); c.pivot.y = H - legH * (1 - Math.cos(bk.lift === 0 ? back.rotation : front.rotation)); body.y = -Math.abs(Math.sin(ph)) * H * 0.025 * amt; body.rotation = Math.sin(ph * 2) * 0.01 * amt; };
+  // walking up or down the screen a side-on dog can't sweep its legs across the ground, so it trots on the spot:
+  // each pair lifts in turn (and still swings a little), as Lee's feet do
+  c.pose = (ph, amt, side = 1) => {
+    const bk = stepAt(ph), ft = stepAt(ph + Math.PI), sw = amt * side, up = 1 - side * 0.6;
+    back.rotation = turn(bk.x, sw); front.rotation = turn(ft.x, sw);
+    back.y = top - bk.lift * amt * up * legH * 0.45; front.y = top - ft.lift * amt * up * legH * 0.45;
+    back.scale.y = 1 - bk.lift * amt * up * 0.3; front.scale.y = 1 - ft.lift * amt * up * 0.3; // paws tuck up as they lift
+    c.pivot.y = H - legH * (1 - Math.cos(bk.lift === 0 ? back.rotation : front.rotation));
+    body.y = -Math.abs(Math.sin(ph)) * H * 0.025 * amt; body.rotation = Math.sin(ph * 2) * 0.01 * amt;
+  };
   return c;
 }
 
