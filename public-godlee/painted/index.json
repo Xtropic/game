@@ -141,6 +141,22 @@
    "tidewhistler2": {
     "file": "tidewhistler2.webp",
     "h": 1.85
+   },
+   "tansy": {
+    "file": "tansy.webp",
+    "h": 1.85
+   },
+   "grimma": {
+    "file": "grimma.webp",
+    "h": 1.95
+   },
+   "bolli": {
+    "file": "bolli.webp",
+    "h": 1.9
+   },
+   "slag": {
+    "file": "slag.webp",
+    "h": 2.0
    }
   }
  },
