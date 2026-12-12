@@ -101,18 +101,24 @@ def silhouette(crop):
     return np.array(m)
 
 
-def wire(mid):
+def wire(mid, apron=None):
     m = json.load(open(f"data/maps/{mid}.json"))
     tw, th = len(m["rows"][0]), len(m["rows"])
     src = Image.open(f"{SRC}/{mid}/ground.png").convert("RGBA")
-    sx, sy = src.width / tw, src.height / th  # painting px per tile
+    # apron: the painting may show N tiles of surrounding land past the map on every side (meta.json {"apron": N}
+    # beside ground.png, or --apron N); boxes stay in map tiles and are shifted onto the painting
+    if apron is None:
+        meta = f"{SRC}/{mid}/meta.json"; apron = json.load(open(meta)).get("apron", 0) if os.path.exists(meta) else 0
+    A = apron
+    sx, sy = src.width / (tw + 2 * A), src.height / (th + 2 * A)  # painting px per tile
     d = mid.replace("gl-", "")
     os.makedirs(f"{OUT}/{d}", exist_ok=True)
-    src.convert("RGB").resize((tw * PX, th * PX), Image.LANCZOS).save(f"{OUT}/{d}/ground.webp", quality=88, method=6)
+    src.convert("RGB").resize(((tw + 2 * A) * PX, (th + 2 * A) * PX), Image.LANCZOS).save(f"{OUT}/{d}/ground.webp", quality=88, method=6)
     arr = np.array(src)
     G = np.asarray(src.convert("RGB").resize((src.width // D, src.height // D), Image.BILINEAR)).astype(float)
     fronts = []
     for i, (x0, x1, y0, y1) in enumerate(BOXES.get(mid, [])):
+        x0, x1, y0, y1 = x0 + A, x1 + A, y0 + A, y1 + A  # onto the painting
         best = min(((match(G, (x0, x1, y0, y1), p, sx, sy), p) for p in PROPS.get(mid, [])), key=lambda c: c[0][0], default=None)
         if best and best[0][0] ** 0.5 < 60:
             (v, flip, f, X, Y, W, H, bb), p = best
@@ -142,17 +148,20 @@ def wire(mid):
         cut = cut.resize((max(1, round(cut.width * k)), max(1, round(cut.height * PX / sy))), Image.LANCZOS)
         name = f"front{len(fronts)}.webp"
         cut.save(f"{OUT}/{d}/{name}", quality=88, method=6)
-        fx, fy = (X0 + bx0) / sx, (Y0 + by0) / sy
-        base = (Y0 + by1) / sy - 0.25  # feet just above the building's bottom edge count as behind it
+        fx, fy = (X0 + bx0) / sx - A, (Y0 + by0) / sy - A  # back to map tiles
+        base = (Y0 + by1) / sy - A - 0.25  # feet just above the building's bottom edge count as behind it
         fronts.append({"f": name, "x": round(fx, 3), "y": round(fy, 3), "base": round(base, 3), "k": round(1 / PX, 6)})
         cut.save(f"/tmp/{mid}-{name}.png")
     json.dump(fronts, open(f"{OUT}/{d}/fronts.json", "w"))
     idx = json.load(open(f"{OUT}/index.json"))
-    idx[mid] = {"dir": d + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "fronts": "fronts.json"}
+    idx[mid] = {"dir": d + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "fronts": "fronts.json", **({"apron": A} if A else {})}
     json.dump(idx, open(f"{OUT}/index.json", "w"), indent=1)
     print(mid, tw, th, "fronts", len(fronts))
 
 
 if __name__ == "__main__":
-    for mid in sys.argv[1:]:
-        wire(mid)
+    args = sys.argv[1:]; ap = None
+    if "--apron" in args:
+        i = args.index("--apron"); ap = int(args[i + 1]); del args[i:i + 2]
+    for mid in args:
+        wire(mid, ap)
