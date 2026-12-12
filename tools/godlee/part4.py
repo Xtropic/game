@@ -219,13 +219,13 @@ def add(G):
         say(LEE, "\"He has my eyes. He has his father's laugh.\""),
         say(LEE, "Who has? Whose eyes?"),
         n("Nobody answers. The bells ring on."),
-        sett(glPageEyes=True),
+        sett(glPageEyes=True, glCapSailor=True),
         say("marisol", "Home, then? I'll find the lighthouse. Probably. It's got a big light on it. That helps."),
         fade("Home to the lighthouse."),
         goto(LH, 16, 15, "up"),
         stage("g49"),
         say("nan", "You're back! Tea. Sit. Tell me everything."),
-        {"end": "gl-part4"},
+        run("toEmberglen"),
     ]
 
     # ---------------- wild creatures on the shell's edge ----------------

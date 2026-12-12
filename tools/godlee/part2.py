@@ -251,7 +251,7 @@ def add(G):
                    n("The dark rock has been soaking up sunshine all morning. It warms the air above it, the warm air rises, and Lee's boat rides up on it like a lift."),
                    say(LEE, "A thermal! Warm air rises. Birds use them to soar without flapping!"),
                    n("Lee floats over Kade's head and wins by a nose. Charlee howls the whole way."),
-                   sett(glRaceWon=True),
+                   sett(glRaceWon=True, glCapCloud=True),
                ]),
                opt("Through the cool, shady valley", [
                    n("The shady air is cold and heavy, and it sinks. Lee's boat sinks with it. Kade sails past on a warm updraft off the sunny rocks, laughing."),
@@ -348,7 +348,7 @@ def add(G):
             say("fen", "Bugs are science, you know. Proper science. My beetle's going to science you right off the sand."),
             {"battle": "gl-clash1", "win": [
                 say("fen", "Beaten. By a dog. I'm writing this down in my bug journal. Under 'humiliations'."),
-                sett(glClash1=True), run("backstage"),
+                sett(glClash1=True, glCapClash=True), run("backstage"),
             ]},
         ], [
             iff({"flag": "glClash1", "not": "glClashDone"}, [run("backstage")]),

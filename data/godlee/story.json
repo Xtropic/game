@@ -85,7 +85,12 @@
   "clatter": "Clatter",
   "grisle": "Lieutenant Grisle",
   "sailor": "A grey sailor",
-  "shellfolk": "A Tidewhistler"
+  "shellfolk": "A Tidewhistler",
+  "tansy": "Dr Tansy Panic",
+  "grimma": "Chief Grimma of Ashfell",
+  "bolli": "Chief Bolli of Steamrift",
+  "slag": "Sergeant Slag",
+  "emberfolk": "An Emberglen kid"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -118,7 +123,14 @@
   "g40": "Talk to Captain Marisol on deck.",
   "g41": "Tidewhistle is sinking. Lighten the shell (the float house, south), read the tide clock (the square) and find whoever knows the bell tower's secrets (the bell market).",
   "g43": "Clatter's back way: into the bell tower (north).",
-  "g49": ""
+  "g49": "",
+  "g50": "Hear both chiefs: Grimma (west) and Bolli (east).",
+  "g51": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
+  "g52": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
+  "g53": "The debate: the Speaking Rock (north).",
+  "g54": "The great spring has gone cold. Find out why: the lava field (north-east).",
+  "g55": "Something is glinting in the cooling lava.",
+  "g59": ""
  },
  "goals": {
   "g1": {
@@ -432,6 +444,30 @@
    ],
    "gl-bellhall": [
     6,
+    5
+   ]
+  },
+  "g50": {
+   "gl-emberglen": [
+    6,
+    9
+   ]
+  },
+  "g53": {
+   "gl-emberglen": [
+    16,
+    5
+   ]
+  },
+  "g54": {
+   "gl-emberglen": [
+    24,
+    4
+   ]
+  },
+  "g55": {
+   "gl-emberglen": [
+    24,
     5
    ]
   }
@@ -1600,6 +1636,183 @@
     "flag": "chair.clatter",
     "stage": "g49"
    }
+  },
+  {
+   "id": "grimma",
+   "map": "gl-emberglen",
+   "x": 7,
+   "y": 11,
+   "look": "grimma",
+   "talk": [
+    {
+     "run": "grimma"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53"
+    ]
+   }
+  },
+  {
+   "id": "bolli",
+   "map": "gl-emberglen",
+   "x": 25,
+   "y": 11,
+   "look": "bolli",
+   "talk": [
+    {
+     "run": "bolli"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53"
+    ]
+   }
+  },
+  {
+   "id": "tansy",
+   "map": "gl-emberglen",
+   "x": 12,
+   "y": 17,
+   "look": "tansy",
+   "talk": [
+    {
+     "run": "tansy"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55"
+    ]
+   }
+  },
+  {
+   "id": "kade-em",
+   "map": "gl-emberglen",
+   "x": 18,
+   "y": 20,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "kade",
+     "text": "\"Shouting, sneezing and eggs. Best trip yet.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53"
+    ]
+   }
+  },
+  {
+   "id": "brakk-em",
+   "map": "gl-emberglen",
+   "x": 14,
+   "y": 20,
+   "look": "brakk",
+   "talk": [
+    {
+     "say": "brakk",
+     "text": "\"Gran says Bolli's buns can stop an argument. Never seen one try.\""
+    }
+   ],
+   "when": {
+    "flag": "chair.brakk",
+    "stage": [
+     "g50",
+     "g51",
+     "g52"
+    ]
+   }
+  },
+  {
+   "id": "horn",
+   "map": "gl-emberglen",
+   "x": 17,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "callDebate"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52"
+    ],
+    "not": "glDebateCalled"
+   },
+   "name": "The old horn"
+  },
+  {
+   "id": "emkid",
+   "map": "gl-emberglen",
+   "x": 20,
+   "y": 15,
+   "look": "kid",
+   "talk": [
+    {
+     "say": "emberfolk",
+     "text": "\"My dad's Ashfell and my mum's Steamrift. Dinner's been really quiet.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52"
+    ]
+   },
+   "name": "An Emberglen kid"
+  },
+  {
+   "id": "lump",
+   "map": "gl-emberglen",
+   "x": 24,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "page"
+    }
+   ],
+   "when": {
+    "stage": "g55"
+   },
+   "name": "A cooling lump of lava"
+  },
+  {
+   "id": "tansy-lh",
+   "map": "gl-lighthouse",
+   "x": 13,
+   "y": 9,
+   "look": "tansy",
+   "talk": [
+    {
+     "say": "tansy",
+     "text": "\"One cup of glowing water a day. Don't panic.\""
+    }
+   ],
+   "when": {
+    "flag": "chair.panic",
+    "stage": "g59"
+   }
   }
  ],
  "steps": [
@@ -2178,6 +2391,134 @@
      "text": "A net-maker's house, nets hanging everywhere like cobwebs."
     }
    ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    16,
+    23
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": "g59"
+     },
+     "then": [],
+     "else": [
+      {
+       "say": "",
+       "text": "The tide road home. Not yet: Emberglen still needs you."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    6,
+    3
+   ],
+   "do": [
+    {
+     "run": "caveIn"
+    }
+   ]
+  },
+  {
+   "map": "gl-springcave",
+   "at": [
+    7,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 6,
+      "y": 4,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    4,
+    9
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A turf house. Inside, a grandmother is knitting a jumper with a pattern of mountains round the neck."
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    9,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Chief Grimma's house. A sign on the door: NO STEAMRIFTS. Someone has added: OR BUNS."
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    5,
+    15
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A turf house, warm as toast. The floor is heated by pipes of hot spring water."
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    24,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A bakery dug into the hot ground. It smells wonderful, then eggy, then wonderful again."
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    28,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Chief Bolli's house. A sign on the door: NO ASHFELLS. Unless they want a bun."
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    26,
+    15
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A turf house. Somebody inside is sneezing grey, very politely."
+    }
+   ]
   }
  ],
  "zones": [
@@ -2420,6 +2761,79 @@
      "run": "wildShell"
     }
    ]
+  },
+  {
+   "map": "gl-emberglen",
+   "area": [
+    14,
+    4,
+    18,
+    6
+   ],
+   "when": {
+    "stage": "g53"
+   },
+   "do": [
+    {
+     "run": "debate"
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "area": [
+    22,
+    3,
+    25,
+    6
+   ],
+   "when": {
+    "stage": "g54"
+   },
+   "do": [
+    {
+     "run": "vent"
+    }
+   ]
+  },
+  {
+   "map": "gl-springcave",
+   "area": [
+    3,
+    6,
+    10,
+    7
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52"
+    ],
+    "not": "glDye"
+   },
+   "do": [
+    {
+     "run": "reservoir"
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "area": [
+    8,
+    19,
+    15,
+    21
+   ],
+   "when": {
+    "flag": "glKind",
+    "not": "glWild5"
+   },
+   "do": [
+    {
+     "run": "wildSteam"
+    }
+   ]
   }
  ],
  "looks": [
@@ -2585,6 +2999,44 @@
     {
      "say": "",
      "text": "The grey ship's hull, cold and smooth, humming faintly."
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "tile": "boiler",
+   "do": [
+    {
+     "say": "",
+     "text": "Lava, crusted black on top and glowing underneath. It cools into basalt, the dark rock the whole valley is made of."
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "tile": "flag",
+   "do": [
+    {
+     "run": "callDebate"
+    }
+   ]
+  },
+  {
+   "map": "gl-springcave",
+   "tile": "water",
+   "do": [
+    {
+     "run": "reservoir"
+    }
+   ]
+  },
+  {
+   "map": "gl-springcave",
+   "tile": "boiler",
+   "do": [
+    {
+     "say": "",
+     "text": "A red glow far below, through the cracks. Magma, heating the rock from underneath."
     }
    ]
   }
@@ -5393,7 +5845,8 @@
        },
        {
         "set": {
-         "glRaceWon": true
+         "glRaceWon": true,
+         "glCapCloud": true
         }
        }
       ]
@@ -5738,7 +6191,8 @@
        },
        {
         "set": {
-         "glClash1": true
+         "glClash1": true,
+         "glCapClash": true
         }
        },
        {
@@ -7461,7 +7915,8 @@
    },
    {
     "set": {
-     "glEngine": true
+     "glEngine": true,
+     "glCapBrass": true
     }
    },
    {
@@ -8800,7 +9255,8 @@
    },
    {
     "set": {
-     "glPageEyes": true
+     "glPageEyes": true,
+     "glCapSailor": true
     }
    },
    {
@@ -8826,7 +9282,7 @@
     "text": "\"You're back! Tea. Sit. Tell me everything.\""
    },
    {
-    "end": "gl-part4"
+    "run": "toEmberglen"
    }
   ],
   "wildShell": [
@@ -8863,6 +9319,1300 @@
        {
         "set": {
          "glWild4": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "toEmberglen": [
+   {
+    "say": "",
+    "text": "A letter is waiting on the table, sealed with black wax that smells faintly of rotten eggs."
+   },
+   {
+    "say": "nan",
+    "text": "\"From Emberglen. Two clans, one hot spring, and they've been shouting across it for a month. And now the whole town's sneezing grey. They want the council's help.\""
+   },
+   {
+    "say": "nan",
+    "text": "\"There's a tide road. A stone causeway over the sand. Twice a day the sea covers it.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Then we cross at low water. The tide clock said low water's at noon.\""
+   },
+   {
+    "if": {
+     "flag": "chair.brakk"
+    },
+    "then": [
+     {
+      "say": "brakk",
+      "text": "\"Emberglen? My gran's from Emberglen. I'm coming. Somebody has to tell you which food is too spicy.\""
+     }
+    ]
+   },
+   {
+    "fade": "Noon. Low water. The tide road to Emberglen."
+   },
+   {
+    "set": {
+     "light": "day"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-emberglen",
+     "x": 16,
+     "y": 21,
+     "facing": "up"
+    }
+   },
+   {
+    "stage": "g50"
+   },
+   {
+    "mood": "dread"
+   },
+   {
+    "say": "",
+    "text": "Emberglen sits in a valley of black rock and bright green moss. Steam drifts up from a dozen pools. Turf grows on every roof, like each house is wearing a grass hat."
+   },
+   {
+    "say": "",
+    "text": "It smells like a hundred boiled eggs. Charlee sneezes, and looks offended."
+   },
+   {
+    "say": "rhea",
+    "text": "\"That smell is hydrogen sulphide. It comes up with the hot water. Rotten eggs.\""
+   },
+   {
+    "say": "",
+    "text": "In the middle of the valley is a great steaming spring, with a fence straight down the middle of it. On each side, a crowd is shouting at the other one."
+   },
+   {
+    "say": "kade",
+    "text": "\"Lovely. Very welcoming.\""
+   },
+   {
+    "say": "",
+    "text": "Everyone in both crowds is sneezing. Little grey puffs come out with every sneeze."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "grimma": [
+   {
+    "if": {
+     "stage": "g50",
+     "not": "glHeardAsh"
+    },
+    "then": [
+     {
+      "say": "grimma",
+      "text": "\"Chief Grimma, clan Ashfell. You're the lighthouse lot? Good. Tell those Steamrift thieves to stop stealing our heat.\""
+     },
+     {
+      "say": "grimma",
+      "text": "\"Our spring's warmed by our mountain, Old Smoulder, in the west. Then Steamrift dug a new well in the east, and the spring went lukewarm. Coincidence? I think NOT.\""
+     },
+     {
+      "set": {
+       "glHeardAsh": true
+      }
+     },
+     {
+      "run": "chiefsHeard"
+     }
+    ],
+    "else": [
+     {
+      "say": "grimma",
+      "text": "\"Old Smoulder warms that spring. Everybody knows it.\""
+     }
+    ]
+   }
+  ],
+  "bolli": [
+   {
+    "if": {
+     "stage": "g50",
+     "not": "glHeardSteam"
+    },
+    "then": [
+     {
+      "say": "bolli",
+      "text": "\"Bolli. Chief of Steamrift. Want a bun? Baked in the hot ground. Takes all day. Worth it.\""
+     },
+     {
+      "say": "bolli",
+      "text": "\"That spring's warmed by OUR mountain, the Kettle, in the east. Ashfell dug a new channel last spring, and since then the water's been going cold. They're stealing it.\""
+     },
+     {
+      "set": {
+       "glHeardSteam": true
+      }
+     },
+     {
+      "run": "chiefsHeard"
+     }
+    ],
+    "else": [
+     {
+      "say": "bolli",
+      "text": "\"The Kettle warms that spring. Everybody knows it. Bun?\""
+     }
+    ]
+   }
+  ],
+  "chiefsHeard": [
+   {
+    "if": {
+     "flag": [
+      "glHeardAsh",
+      "glHeardSteam"
+     ]
+    },
+    "then": [
+     {
+      "say": "rhea",
+      "text": "\"They can't both be right. Unless... they're both a bit right.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"We need proof, not shouting. Where does the hot water actually come from?\""
+     },
+     {
+      "say": "kade",
+      "text": "\"There's a cave up in the north-west. The kids say you can hear water rushing in it.\""
+     },
+     {
+      "stage": "g51"
+     }
+    ]
+   }
+  ],
+  "caveIn": [
+   {
+    "if": {
+     "stage": [
+      "g51",
+      "g52"
+     ]
+    },
+    "then": [
+     {
+      "goto": {
+       "map": "gl-springcave",
+       "x": 7,
+       "y": 8,
+       "facing": "up"
+      }
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g50"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "A dark cave mouth, breathing warm air. Hear the chiefs first."
+       }
+      ],
+      "else": [
+       {
+        "goto": {
+         "map": "gl-springcave",
+         "x": 7,
+         "y": 8,
+         "facing": "up"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "reservoir": [
+   {
+    "if": {
+     "stage": [
+      "g51",
+      "g52"
+     ],
+     "not": "glDye"
+    },
+    "then": [
+     {
+      "mood": "lull"
+     },
+     {
+      "say": "",
+      "text": "Deep in the cave, a pool of hot water lies very still and very dark. Far below, a red glow pulses through the cracks."
+     },
+     {
+      "choose": "Why is this water hot?",
+      "options": [
+       {
+        "label": "Rain soaks down and hot rock heats it",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"Rain and snow soak down through cracks in the rock. Deep down, the rock is hot, because there's magma underneath. The water heats up and rises back to the surface. That's a hot spring.\""
+         }
+        ]
+       },
+       {
+        "label": "Someone's boiling it in a big pot",
+        "do": [
+         {
+          "say": "",
+          "text": "Charlee looks for the big pot. There is no big pot."
+         },
+         {
+          "say": "rhea",
+          "text": "\"No pot. Rain soaks down through cracks to hot rock, heated by magma underneath. The water warms up and rises again. That's a hot spring.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": "rhea",
+      "text": "\"And look. Channels running off both ways. West, and east.\""
+     },
+     {
+      "say": "",
+      "text": "Lee takes a little bottle from his bag. Inside is a powder the colour of orange squash."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Tracer dye. Fluorescein. A pinch of this turns a whole river glowing green. Whatever comes out green is the same water.\""
+     },
+     {
+      "say": "",
+      "text": "He tips it in. The pool flares bright, glowing green, and the green slides away down both channels into the dark."
+     },
+     {
+      "fade": "An hour later."
+     },
+     {
+      "goto": {
+       "map": "gl-emberglen",
+       "x": 16,
+       "y": 13,
+       "facing": "up"
+      }
+     },
+     {
+      "say": "",
+      "text": "In the great spring, the water on BOTH sides of the fence turns glowing green at once."
+     },
+     {
+      "say": "",
+      "text": "Both crowds stop shouting. Somebody's mouth drops open. A sneeze comes out of it."
+     },
+     {
+      "say": "rhea",
+      "text": "\"It's one reservoir. One pool of hot water underground, over one magma chamber. It feeds the Ashfell side and the Steamrift side. It's all the same water.\""
+     },
+     {
+      "say": "grimma",
+      "text": "\"...That proves nothing.\""
+     },
+     {
+      "say": "bolli",
+      "text": "\"It proves a bit.\""
+     },
+     {
+      "set": {
+       "glDye": true
+      }
+     },
+     {
+      "add": {
+       "glEmber": 1
+      }
+     },
+     {
+      "run": "emberCheck"
+     },
+     {
+      "mood": ""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "The hot pool in the cave lies dark and still. A faint green glow is still in it."
+     }
+    ]
+   }
+  ],
+  "tansy": [
+   {
+    "if": {
+     "stage": [
+      "g51",
+      "g52"
+     ],
+     "not": "chair.panic"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "A woman in a white coat is sitting on a rock with a notebook, perfectly still, while three sneezing people run round her in circles."
+     },
+     {
+      "say": "tansy",
+      "text": "\"Dr Tansy Panic. Yes, really. No, I don't. I never have. Somebody has to stay calm.\""
+     },
+     {
+      "say": "tansy",
+      "text": "\"The Gloom sniffles. Everyone's got them. Grey sneezes, then grey moods, then you just want to lie down and stare at the ceiling. People swear by the springs, but which spring? Everyone says a different one.\""
+     },
+     {
+      "say": "",
+      "text": "She points at three little steaming springs: one smells of eggs, one tastes of salt, and one glows faintly, even in daylight."
+     },
+     {
+      "choose": "How should they find out which spring helps?",
+      "options": [
+       {
+        "label": "Give each spring to its own group of patients, the same way",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"A fair test. Same size cups, same time of day, same sort of patients. Only ONE thing changes: which spring. Then whatever works, we know it was the spring.\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"And one more group gets plain boiled water, so we can tell if anyone just gets better by themselves.\""
+         },
+         {
+          "say": "tansy",
+          "text": "\"A control group! Somebody finally said it. I could kiss you. I won't. But I could.\""
+         }
+        ]
+       },
+       {
+        "label": "Drink from all three and see if you feel better",
+        "do": [
+         {
+          "say": "tansy",
+          "text": "\"And if you feel better, which spring did it?\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"...I wouldn't know. Okay. A fair test. Change only one thing: which spring. Keep everything else the same. Plus a control group on plain boiled water.\""
+         },
+         {
+          "say": "tansy",
+          "text": "\"A control group! Now we're talking.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "fade": "The next morning."
+     },
+     {
+      "say": "",
+      "text": "Tansy reads her notebook out loud, calm as a pond."
+     },
+     {
+      "say": "tansy",
+      "text": "\"Egg spring: still sneezing. Salt spring: still sneezing. Plain water: still sneezing. Glowing spring: every one of them better. Pink cheeks. Asking for breakfast.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"The glowing one has the Old Light in it. Just a trace. The Gloom can't stand it.\""
+     },
+     {
+      "say": "tansy",
+      "text": "\"Then we'll carry it round in buckets. Calmly.\""
+     },
+     {
+      "say": "",
+      "text": "By the evening, the sneezing has stopped on both sides of the fence. Nobody on either side admits the other clan helped carry the buckets. Both did."
+     },
+     {
+      "say": "tansy",
+      "text": "\"Your lighthouse council. I hear it has no healer.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"It doesn't. Would you...?\""
+     },
+     {
+      "say": "tansy",
+      "text": "\"I would. Calmly.\""
+     },
+     {
+      "set": {
+       "chair.panic": true
+      }
+     },
+     {
+      "toast": "Dr Tansy Panic takes the healer's chair."
+     },
+     {
+      "set": {
+       "glFairTest": true
+      }
+     },
+     {
+      "add": {
+       "glEmber": 1
+      }
+     },
+     {
+      "run": "emberCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "tansy",
+      "text": "\"Glowing spring, one cup a day. Don't panic. I never do.\""
+     }
+    ]
+   }
+  ],
+  "callDebate": [
+   {
+    "if": {
+     "stage": [
+      "g51",
+      "g52"
+     ],
+     "not": "glDebateCalled"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "At the Speaking Rock, an old horn hangs on a post. A carved sign says: WHO BLOWS THE HORN MAY SPEAK, AND ALL MUST LISTEN."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Then everybody listens to everybody. That's how it should be.\""
+     },
+     {
+      "say": "",
+      "text": "Lee blows the horn. It makes a noise like a cow with a cold. Across the valley, every head turns."
+     },
+     {
+      "set": {
+       "glDebateCalled": true
+      }
+     },
+     {
+      "add": {
+       "glEmber": 1
+      }
+     },
+     {
+      "run": "emberCheck"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "The old horn of the Speaking Rock."
+     }
+    ]
+   }
+  ],
+  "emberCheck": [
+   {
+    "if": {
+     "atLeast": {
+      "glEmber": 3
+     }
+    },
+    "then": [
+     {
+      "say": "rhea",
+      "text": "\"Proof, a cure, and a debate. Tonight, at the Speaking Rock.\""
+     },
+     {
+      "stage": "g53"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g51"
+      },
+      "then": [
+       {
+        "stage": "g52"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "debate": [
+   {
+    "if": {
+     "stage": "g53",
+     "not": "glDebateDone"
+    },
+    "then": [
+     {
+      "fade": "Evening. The Speaking Rock."
+     },
+     {
+      "set": {
+       "light": "dusk"
+      }
+     },
+     {
+      "goto": {
+       "map": "gl-emberglen",
+       "x": 16,
+       "y": 5,
+       "facing": "up"
+      }
+     },
+     {
+      "say": "",
+      "text": "Both clans crowd round the Speaking Rock, Ashfell on the left, Steamrift on the right. Torches crackle."
+     },
+     {
+      "if": {
+       "flag": "glBrakkTrick"
+      },
+      "then": [
+       {
+        "run": "brakkRival"
+       }
+      ],
+      "else": [
+       {
+        "run": "brakkFriend"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "brakkRival": [
+   {
+    "mood": "tension"
+   },
+   {
+    "say": "",
+    "text": "A huge figure shoulders through the Steamrift crowd. Brakk."
+   },
+   {
+    "say": "brakk",
+    "text": "\"You. The lightbulb. The one who tricked me with a rope in front of the whole Grand Clash.\""
+   },
+   {
+    "say": "brakk",
+    "text": "\"My gran is Steamrift. I'm their champion now. In Emberglen the old way is: champions fight, and the winner's clan gets the spring.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Brakk, I'm sorry about the rope. Really. I'd rather talk.\""
+   },
+   {
+    "say": "brakk",
+    "text": "\"Talk after. Fight now.\""
+   },
+   {
+    "battle": "gl-brakk2",
+    "win": [
+     {
+      "say": "",
+      "text": "Brakk goes down on one knee, breathing hard. Nobody tricked him this time. He knows it."
+     },
+     {
+      "say": "brakk",
+      "text": "\"Fair. That one was fair.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"So's this. The spring isn't won by a fight. Will you listen?\""
+     },
+     {
+      "say": "",
+      "text": "Brakk glares at him for a long time. Then he sits down on the grass, arms folded."
+     },
+     {
+      "say": "brakk",
+      "text": "\"Fine. Talk. I'm listening. I'm not happy about it.\""
+     },
+     {
+      "set": {
+       "glBrakkSoft": true
+      }
+     },
+     {
+      "run": "socratic"
+     }
+    ]
+   }
+  ],
+  "brakkFriend": [
+   {
+    "if": {
+     "flag": "chair.brakk"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Brakk stands behind Lee, arms folded, looking enormous. Nobody heckles."
+     },
+     {
+      "say": "brakk",
+      "text": "\"My gran's Steamrift. Bolli used to give me buns. If anyone shouts at you, they shout at me.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "At the back of the Steamrift crowd stands someone huge. Brakk. He sees Lee and grins, and gives him a big thumbs up."
+     },
+     {
+      "say": "brakk",
+      "text": "\"My gran's Steamrift. Didn't know you'd be here, lightbulb. Go on. I've got your back.\""
+     }
+    ]
+   },
+   {
+    "run": "socratic"
+   }
+  ],
+  "socratic": [
+   {
+    "mood": "hope"
+   },
+   {
+    "say": "rhea",
+    "text": "\"I'm not going to tell anyone they're wrong. I'm just going to ask some questions. There was a thinker called Socrates who did that. He said the wisest person is the one who knows they don't know everything.\""
+   },
+   {
+    "say": "grimma",
+    "text": "\"Ask, then. Ashfell has nothing to hide.\""
+   },
+   {
+    "choose": "First question, to Chief Grimma.",
+    "options": [
+     {
+      "label": "\"Where does the spring's heat come from?\"",
+      "do": [
+       {
+        "say": "grimma",
+        "text": "\"From Old Smoulder, our mountain.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"And today, when we put the green dye in the cave, which side went green?\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"...Both.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"So is it only your water?\""
+       },
+       {
+        "say": "",
+        "text": "Grimma opens her mouth. Then shuts it again. Then opens it again."
+       },
+       {
+        "say": "grimma",
+        "text": "\"It might be... a shared sort of water.\""
+       },
+       {
+        "add": {
+         "glAsk": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "\"You're wrong, it's shared.\"",
+      "do": [
+       {
+        "say": "grimma",
+        "text": "\"I am NOT wrong!\""
+       },
+       {
+        "say": "",
+        "text": "The Ashfell crowd boos. Grimma folds her arms. Telling someone they're wrong only makes them dig in."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Sorry. Let me ask instead. When we put the dye in, which side went green?\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"...Both. Fine. Both.\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": "Next, to Chief Bolli.",
+    "options": [
+     {
+      "label": "\"When did your side go cold?\"",
+      "do": [
+       {
+        "say": "bolli",
+        "text": "\"A month ago. Right after Ashfell dug their channel.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"And when did Ashfell's side go cold?\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"A month ago. Right after Steamrift dug their well.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"So both sides went cold on the same day. Did either of you dig on that day?\""
+       },
+       {
+        "say": "",
+        "text": "Silence. Grimma and Bolli look at each other properly, for the first time."
+       },
+       {
+        "say": "bolli",
+        "text": "\"No. We dug in spring. It went cold a month ago. Same day for both of us.\""
+       },
+       {
+        "add": {
+         "glAsk": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "\"You're stealing the heat, admit it.\"",
+      "do": [
+       {
+        "say": "bolli",
+        "text": "\"I am NOT!\""
+       },
+       {
+        "say": "",
+        "text": "Now Steamrift boos. Lee winces. Questions work better than blame."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Sorry. Let me ask it differently. When did each side go cold?\""
+       },
+       {
+        "say": "bolli",
+        "text": "\"A month ago. Same day for both of us. ...Huh.\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": "Last question, to everybody.",
+    "options": [
+     {
+      "label": "\"If neither clan took the heat, who did?\"",
+      "do": [
+       {
+        "say": "",
+        "text": "The whole valley goes quiet. Then a kid at the front points north-east, towards the lava field."
+       },
+       {
+        "say": "emberfolk",
+        "text": "\"The grey ship came a month ago. It landed up there, by the old lava.\""
+       },
+       {
+        "add": {
+         "glAsk": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "\"Can everybody please just be friends?\"",
+      "do": [
+       {
+        "say": "",
+        "text": "Both crowds look at their shoes. It's a nice idea. It doesn't explain anything."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Sorry. Real question: if neither clan took the heat, who did?\""
+       },
+       {
+        "say": "emberfolk",
+        "text": "\"The grey ship came a month ago. It landed by the old lava.\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "atLeast": {
+      "glAsk": 3
+     }
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Grimma and Bolli step down off the Speaking Rock, and shake hands across the fence. Then Bolli gives Grimma a bun. Then Grimma eats it."
+     },
+     {
+      "say": "grimma",
+      "text": "\"Three questions. Not one insult. Where did they find you?\""
+     },
+     {
+      "toast": "Three good questions! Socrates would be proud."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Grimma and Bolli step down and, a bit stiffly, shake hands across the fence."
+     }
+    ]
+   },
+   {
+    "set": {
+     "glDebateDone": true
+    }
+   },
+   {
+    "say": "",
+    "text": "And right then, the great spring stops steaming. Within a minute the water has gone cold and grey, on both sides of the fence."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Something's draining it. Right now. The lava field!\""
+   },
+   {
+    "stage": "g54"
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "vent": [
+   {
+    "if": {
+     "stage": "g54"
+    },
+    "then": [
+     {
+      "mood": "tension"
+     },
+     {
+      "say": "",
+      "text": "On the lava field, crusted black rock still glows red in the cracks. In the middle, a grey drill as tall as a house has been bored deep into the ground. Grey pipes snake down into it, humming. Every few seconds, a gulp of red heat goes up the pipe and turns grey."
+     },
+     {
+      "say": "slag",
+      "text": "\"Sergeant Slag. Heat collection. Don't mind us, we'll be done by morning. Then your little valley can freeze.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"You turned two clans against each other so they'd blame each other instead of you.\""
+     },
+     {
+      "say": "slag",
+      "text": "\"Clever, isn't it? Wasn't my idea. Skarra's. She's clever.\""
+     },
+     {
+      "if": {
+       "flag": "glBrakkSoft"
+      },
+      "then": [
+       {
+        "say": "brakk",
+        "text": "\"I fight for Emberglen. Not for you, lightbulb. Just so we're clear.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "brakk",
+        "text": "\"Together, lightbulb? Like the old days. Well, like last month.\""
+       }
+      ]
+     },
+     {
+      "battle": "gl-vent",
+      "win": [
+       {
+        "run": "ventWon"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ventWon": [
+   {
+    "mood": "lull"
+   },
+   {
+    "say": "",
+    "text": "Lee jams a Spark into the drill's grey heart. It shudders, coughs out one great grey cloud, and stops. Heat rushes back down into the ground."
+   },
+   {
+    "say": "",
+    "text": "Down in the valley, the great spring starts to steam again. Then it bubbles. Then, with a WHOOMPH, a column of hot water shoots twenty metres into the air, and rains down on both clans at once."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A geyser! The pressure built up underground and burst out!\""
+   },
+   {
+    "say": "",
+    "text": "Both clans are soaked, and screaming with laughter. Somebody pulls the fence down. Nobody puts it back."
+   },
+   {
+    "set": {
+     "glVent": true,
+     "glCapLava": true
+    }
+   },
+   {
+    "stage": "g55"
+   },
+   {
+    "run": "feast"
+   }
+  ],
+  "feast": [
+   {
+    "fade": "That night: the feast."
+   },
+   {
+    "set": {
+     "light": "night"
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-emberglen",
+     "x": 16,
+     "y": 13,
+     "facing": "up"
+    }
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "They cook a feast in the hot ground: Bolli's all-day buns, Grimma's smoked fish, potatoes that come out of the earth already steaming. Both clans sit at one long table."
+   },
+   {
+    "if": {
+     "flag": "glBrakkSoft"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Brakk sits at the very end of the table. After a while, he slides a bun along to Lee without looking at him."
+     },
+     {
+      "say": "brakk",
+      "text": "\"Doesn't mean we're friends.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Course not.\""
+     },
+     {
+      "say": "brakk",
+      "text": "\"...Maybe a bit.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "When Grimma and Bolli stand up and say the spring belongs to everyone, Brakk bursts into tears. Huge, noisy tears, like a burst water main."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Brakk, are you crying?\""
+     },
+     {
+      "say": "brakk",
+      "text": "\"No. It's the sulphur. It stings. Everybody's eyes sting. Shut up.\""
+     },
+     {
+      "say": "",
+      "text": "Bolli hands him a bun. He cries a bit more."
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "Kade sits a little apart, turning his compass over and over in his hands. He laughs when everyone else laughs, a moment too late."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "page": [
+   {
+    "if": {
+     "stage": "g55"
+    },
+    "then": [
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "",
+      "text": "Under a lump of cooling lava, its crust gone black but still warm, something papery flutters. A page. Its corner is scorched, but the rest is whole."
+     },
+     {
+      "say": "",
+      "text": "Nan's handwriting, on the front. Shaky, as if she wrote it in bed."
+     },
+     {
+      "say": "rhea",
+      "text": "\"\"The Gloom has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\"\""
+     },
+     {
+      "say": "",
+      "text": "Lee turns it over. On the back, in a different hand, grey and cramped and pressed hard into the paper:"
+     },
+     {
+      "say": "rhea",
+      "text": "\"\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\"\""
+     },
+     {
+      "say": "",
+      "text": "Below it, a signature. Lee knows the name. Everyone does."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Umbrax.\""
+     },
+     {
+      "say": "",
+      "text": "Lee reads it again. Then he sits down, right there on the black rock, because his legs have stopped working."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Lord Umbrax is Nan's son.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"He gave her all his light, to save her. You can't drain back something that was given. So he went grey, and empty, and he's been stealing everyone else's ever since. Trying to fill the hole.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"And at the Grand Clash, Nan gave her light away to save the crowd. It was HIS light.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee comes and leans against him, warm and heavy, and stays there."
+     },
+     {
+      "set": {
+       "glPageSon": true
+      }
+     },
+     {
+      "choose": "Does Lee tell Nan Tilly?",
+      "options": [
+       {
+        "label": "Tell her",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"She has to know. It's hers to know. Even if it hurts.\""
+         },
+         {
+          "set": {
+           "glToldNan": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "Keep it secret, to spare her",
+        "do": [
+         {
+          "say": "rhea",
+          "text": "\"It would break her heart. I'll keep it. Just me.\""
+         },
+         {
+          "say": "",
+          "text": "He folds the page very small and puts it in his inside pocket, next to his heart. It feels heavy."
+         },
+         {
+          "set": {
+           "glKeptSecret": true
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "run": "homeAgain"
+     }
+    ]
+   }
+  ],
+  "homeAgain": [
+   {
+    "fade": "Low water. The tide road home."
+   },
+   {
+    "goto": {
+     "map": "gl-lighthouse",
+     "x": 6,
+     "y": 8,
+     "facing": "down"
+    }
+   },
+   {
+    "set": {
+     "light": "dusk"
+    }
+   },
+   {
+    "stage": "g57"
+   },
+   {
+    "if": {
+     "flag": "glToldNan"
+    },
+    "then": [
+     {
+      "mood": "tender"
+     },
+     {
+      "say": "",
+      "text": "Nan Tilly is sitting on the lighthouse steps, watching the sun go down. Lee sits down next to her. He doesn't say anything. He just gives her the page."
+     },
+     {
+      "say": "",
+      "text": "She reads the front, and smiles a little. She turns it over. She stops smiling."
+     },
+     {
+      "say": "",
+      "text": "For a long time she doesn't move. The sun goes all the way down."
+     },
+     {
+      "say": "nan",
+      "text": "\"All these years. I thought he'd just... turned. I thought I'd failed him.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"He saved me. My boy saved me. And I never even asked him why I lived.\""
+     },
+     {
+      "say": "",
+      "text": "Lee holds her hand. It's cold. He holds it tighter."
+     },
+     {
+      "say": "nan",
+      "text": "\"Thank you for telling me. That can't have been easy.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"When the time comes, I'll face him. Not as a Lightkeeper. As his mum.\""
+     },
+     {
+      "set": {
+       "glNanCourage": true
+      }
+     }
+    ],
+    "else": [
+     {
+      "say": "nan",
+      "text": "\"You're back! Tea? You look like you've seen a ghost.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Just tired, Nan.\""
+     },
+     {
+      "say": "",
+      "text": "Nan looks at him a moment longer than usual. Then she pours the tea."
+     },
+     {
+      "say": "",
+      "text": "The page in Lee's pocket feels heavier than anything he's ever carried."
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "chair.panic"
+    },
+    "then": [
+     {
+      "say": "tansy",
+      "text": "\"Healer reporting. Emberglen's sniffle-free. I've brought a bucket of glowing water, in case. Calmly.\""
+     }
+    ]
+   },
+   {
+    "mood": ""
+   },
+   {
+    "stage": "g59"
+   },
+   {
+    "end": "gl-part5"
+   }
+  ],
+  "wildSteam": [
+   {
+    "if": {
+     "flag": "glKind",
+     "not": "glWild5"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Little puffwings are riding the warm air over the pools, round and round, without flapping. They do NOT like visitors."
+     },
+     {
+      "battle": "gl-steamwings",
+      "win": [
+       {
+        "say": "",
+        "text": "Two flap off in a huff. The smallest lands on Lee's cap and steams gently."
+       },
+       {
+        "kith": {
+         "species": "mistwing",
+         "level": 7,
+         "id": "gl-steamwing",
+         "name": "Sizzle",
+         "temperament": "bold"
+        }
+       },
+       {
+        "say": "",
+        "text": "Sizzle joins Lee's team."
+       },
+       {
+        "set": {
+         "glWild5": true
         }
        }
       ]

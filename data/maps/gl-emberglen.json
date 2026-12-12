@@ -1,0 +1,56 @@
+{
+ "id": "gl-emberglen",
+ "name": "Emberglen",
+ "music": "town",
+ "legend": {
+  "R": "rock",
+  ",": "grass",
+  ".": "path",
+  "H": "roof",
+  "h": "wall",
+  "d": "door",
+  "~": "water",
+  "S": "stonewall",
+  "o": "boiler",
+  "f": "fence",
+  "p": "flag",
+  "e": "exit",
+  "x": "crate",
+  "s": "steps",
+  "c": "cave"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRR,,,,SSSS,,,,RRRoooooRRR",
+  "RRRRRRcR,,,,,,,SSSS,,,,,,ooooooRRR",
+  "RRRRRR.,,,,,,,,,p,,,,,,,,,oooooRRR",
+  "RRRRR,.,,,,,,,,,.,,,,,,,,,,,,RRRRR",
+  "RRRR,,.,HHHH,,,,.,,,,,,HHHH,,,RRRR",
+  "RRRHHH.,HHHH,,,,.,,,,,,HHHH,,,,RRR",
+  "RRRHHH.,hdhh,,,,.,,,,,,hdhhHHHHRRR",
+  "RR,hdh.,,,,,,,~~ff~~,,,,,,,HHHH,RR",
+  "RR,,,,.,,,,,,,~~ff~~,,,,,,,hdhh,RR",
+  "RR,,,.........~~~~~~.........,,,RR",
+  "RR,,,,,,,,,,,,~~ff~~,,,,,,,,,,,,RR",
+  "RR,,HHHH,,,,,,,,.,,,,,,,,HHHH,,,RR",
+  "RR,,HHHH,,,,,,,,.,,,,,,,,HHHH,,,RR",
+  "RR,,hdhh,,,,,,,,.,,,,,,,,hdhh,,,RR",
+  "RRR,,,,,,,,,,,,,.,,,,,,,,,,,,,,RRR",
+  "RRR,,,,,,,,,,,,,.,,,,xx,,,,,,,,RRR",
+  "RRRR,,,,,~,,,,,~.,,,,,,,,,,,,,RRRR",
+  "RRRRR,,,,,,,~,,,.,,,,,,,,,,,,RRRRR",
+  "RRRRRR,,,,,,,,,,.,,,,,,,,,,,RRRRRR",
+  "RRRRRRRR,,,,,,,,.,,,,,,,,,RRRRRRRR",
+  "RRRRRRRRRRR,,,,,.,,,,,,RRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRReRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 16,
+   "y": 21
+  }
+ ]
+}

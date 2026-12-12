@@ -1,0 +1,103 @@
+{
+ "id": "gl-steamwings",
+ "name": "Steam puffwings",
+ "backdrop": "fire",
+ "intro": [
+  "Puffwings riding the warm air. Grumpy ones."
+ ],
+ "won": "The puffwings settle",
+ "lost": "Blown off the pools",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "sw1",
+   "name": "Steam puffwing",
+   "look": "mistwing:#e8a06a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 7
+  },
+  {
+   "id": "sw2",
+   "name": "Steam puffwing",
+   "look": "mistwing:#e8a06a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    192,
+    118
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 7
+  },
+  {
+   "id": "sw3",
+   "name": "Big steam puffwing",
+   "look": "mistwing:#d0784a",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    222,
+    102
+   ],
+   "hp": 40,
+   "kith": true,
+   "level": 7,
+   "shield": true
+  }
+ ]
+}

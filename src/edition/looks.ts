@@ -40,6 +40,11 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   // Part 4, Tidewhistle
   doldrum: { hair: "#3a2418", hairLight: "#5a3a26", coat: "#e88a6a", coatShade: "#c06a4e", accent: "#3ab0b0", legs: "#2a4a5a", style: "bun" },
   clatter: { hair: "#e8e0d0", hairLight: "#ffffff", coat: "#3ab0b0", coatShade: "#2a8a8a", accent: "#e0e0e8", legs: "#e88a9a", style: "braid" },
+  // Part 5, Emberglen: Dr Tansy Panic (calm healer), the two clan chiefs (patterned wool jumpers), an Armada sergeant
+  tansy: { hair: "#c8c8d0", hairLight: "#e8e8f0", coat: "#f2f2ea", coatShade: "#c8c8bc", accent: "#3a8a6a", legs: "#3a4a5a", style: "bun" },
+  grimma: { hair: "#1e1a1a", hairLight: "#3a3232", coat: "#3a2a2a", coatShade: "#241a1a", accent: "#e86a2a", legs: "#2a2a2a", style: "braid" },
+  bolli: { hair: "#d8b070", hairLight: "#f0d090", coat: "#e8e0d0", coatShade: "#bcb2a0", accent: "#3a6a9a", legs: "#3a3a40", style: "short" },
+  slag: { hair: "#3a3a3a", hairLight: "#5a5a5a", coat: "#5a5e66", coatShade: "#3e4248", accent: "#e86a2a", legs: "#2a2c30", style: "cap", cap: "#3a3c42" },
   riveter: { hair: "#2a2420", hairLight: "#4a3e36", coat: "#6a5a4a", coatShade: "#4a3e32", accent: "#c86a1e", legs: "#2a2a2a", style: "cap", cap: "#3a3a3a" },
   kid: { hair: "#e8c060", hairLight: "#f8dc90", coat: "#e86aa0", coatShade: "#c04a80", accent: "#ffffff", legs: "#5a6aa0", style: "braid" },
 };
@@ -50,7 +55,8 @@ export function applyEditionLooks(): void {
   for (const [id, l] of Object.entries(TOWN)) LOOKS[id] = { ...LEE, ...SKIN, style: "short", ...l } as (typeof LOOKS)[string];
   Object.assign(BODIES, { jude: "small", loughlan: "small", mum: "slim", dad: "broad", mayor: "heavy", baker: "short", fisher: "average", mo: "small", kid: "small", pottle: "tall", bertram: "huge",
     nan: "short", kade: "average", pip: "small", brakk: "huge", wren: "tall", fen: "slim",
-    grandad: "average", granny: "short", snooze: "broad", marisol: "tall", hetty: "small", hettymum: "slim", riveter: "broad", doldrum: "slim", clatter: "small" });
+    grandad: "average", granny: "short", snooze: "broad", marisol: "tall", hetty: "small", hettymum: "slim", riveter: "broad", doldrum: "slim", clatter: "small",
+    tansy: "slim", grimma: "broad", bolli: "heavy", slag: "broad" });
   Object.assign(LOOKS.rhea, LEE, { style: "cap" });
   Object.assign(CAST.rhea, { skin: LEE.skin, skinS: LEE.skinShade, hair: LEE.hair, hairL: LEE.hairLight, coat: LEE.coat, coatS: LEE.coatShade,
     pants: LEE.legs, boot: LEE.boots, eye: "#5a86b0", style: "cap", cap: LEE.cap, scarf: LEE.accent, weapon: "none", lash: false });

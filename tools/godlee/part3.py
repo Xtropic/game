@@ -353,7 +353,7 @@ def add(G):
         n("Lee slides the pipe over the handle and leans on the far end. The valve shrieks, and turns."),
         n("Lee holds a Spark under the boiler to get it started. Steam hisses. The pistons shudder, and push, and the great wheels begin to turn. BOOM-hiss, BOOM-hiss. Clanghammer roars back to life."),
         n("Warm air rushes through every pipe in town. Cheering echoes off the cliff."),
-        sett(glEngine=True),
+        sett(glEngine=True, glCapBrass=True),
         say("snooze", "Hah! Now we can shut the gate. Just in time, too. Look."),
         n("Down the pass, a long grey column is marching up the road."),
         run("passPrep"),

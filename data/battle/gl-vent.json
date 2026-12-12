@@ -1,0 +1,139 @@
+{
+ "id": "gl-vent",
+ "name": "The heat drill",
+ "backdrop": "fire",
+ "intro": [
+  "Sergeant Slag guards the grey heat drill."
+ ],
+ "won": "The drill stops",
+ "lost": "Driven off the lava",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "brakk",
+   "name": "Brakk",
+   "look": "brakk",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    104,
+    120
+   ],
+   "cast": "brakk",
+   "hp": 90,
+   "level": 8
+  },
+  {
+   "id": "slag",
+   "name": "Sergeant Slag",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton",
+    "gl.drain"
+   ],
+   "at": [
+    182,
+    104
+   ],
+   "cast": "warden",
+   "hp": 84,
+   "level": 8,
+   "shield": true
+  },
+  {
+   "id": "vt1",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    160,
+    124
+   ],
+   "cast": "warden",
+   "hp": 36,
+   "level": 7
+  },
+  {
+   "id": "vt2",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    222,
+    100
+   ],
+   "cast": "warden",
+   "hp": 34,
+   "level": 7,
+   "shield": true
+  },
+  {
+   "id": "vt3",
+   "name": "Armada trooper",
+   "look": "scout",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    214,
+    128
+   ],
+   "cast": "warden",
+   "hp": 34,
+   "level": 7
+  }
+ ]
+}

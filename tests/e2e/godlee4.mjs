@@ -98,7 +98,7 @@ await put(6, 7, "up"); await walk("ArrowUp", 300);
 await fightNow("bell"); await read();
 await choose(0);
 await fightNow("flood"); await read(); await read(); await read();
-await expect("end of Part 4", (s) => s.stage === "g49");
+await expect("end of Part 4, on to Emberglen", (s) => s.stage === "g50" && s.map === "gl-emberglen");
 if (!(await page.evaluate(() => window.__lull.game.flags.glSavedCrew))) fail("crew not saved");
 await page.screenshot({ path: "test-results/godlee4-end.png" });
 if (errors.length) fail("page errors: " + errors.slice(0, 5).join(" | "));

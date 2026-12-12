@@ -278,4 +278,31 @@ bh = G(13, 10, "_")
 bh.rect(0, 0, 12, 0, "#"); bh.rect(0, 0, 0, 9, "#"); bh.rect(12, 0, 12, 9, "#"); bh.rect(0, 9, 12, 9, "#")
 bh.rect(5, 2, 7, 4, "o"); bh.rect(1, 1, 3, 1, "k"); bh.put(10, 7, "x"); bh.put(2, 7, "x"); bh.put(6, 9, "e")
 save("gl-bellhall", "The Bell Tower", "home", LEGEND_BELL, bh, (6, 8))
+
+# ---------------- Part 5: Emberglen, its two clans and the hot spring between them; the spring cave ----------------
+# Iceland-like: black basalt, moss, turf-roofed houses, steaming pools, a cooling lava field north-east.
+LEGEND_EM = {"R": "rock", ",": "grass", ".": "path", "H": "roof", "h": "wall", "d": "door", "~": "water", "S": "stonewall",
+             "o": "boiler", "f": "fence", "p": "flag", "e": "exit", "x": "crate", "s": "steps", "c": "cave"}
+em = G(34, 24, "R")
+for y in range(1, 23):
+    for x in range(1, 33):
+        if ((x - 16.5) / 15.5) ** 2 + ((y - 12) / 11) ** 2 < 1: em.put(x, y, ",")       # the mossy valley
+house(em, 3, 7, 4, 3, 4); house(em, 8, 6, 4, 3, 9); house(em, 4, 13, 4, 3, 5)         # clan Ashfell, west
+house(em, 23, 6, 4, 3, 24); house(em, 27, 8, 4, 3, 28); house(em, 25, 13, 4, 3, 26)   # clan Steamrift, east
+em.rect(14, 9, 19, 12, "~"); em.rect(16, 9, 17, 12, "f")                              # the great spring, fenced in two
+em.rect(15, 2, 18, 3, "S"); em.put(16, 4, "p")                                        # the Speaking Rock
+em.rect(26, 2, 30, 4, "o"); em.put(25, 3, "o")                                        # the cooling lava field
+em.put(6, 3, "c")                                                                     # the spring cave
+for (x, y) in [(9, 18), (12, 19), (15, 18)]: em.put(x, y, "~")                        # three little springs
+em.rect(16, 5, 16, 8, "."); em.rect(16, 13, 16, 22, "."); em.rect(5, 11, 28, 11, ".")
+em.rect(13, 11, 20, 11, "."); em.rect(14, 11, 19, 11, "~"); em.rect(6, 4, 6, 10, ".")
+em.put(21, 17, "x"); em.put(22, 17, "x")
+em.put(16, 23, "e"); em.put(16, 22, ".")
+save("gl-emberglen", "Emberglen", "town", LEGEND_EM, em, (16, 21))
+
+LEGEND_SC = {"#": "rock", "_": "cavefloor", "~": "water", "o": "boiler", "e": "exit", "x": "crate"}
+sc = G(14, 10, "_")
+sc.rect(0, 0, 13, 0, "#"); sc.rect(0, 0, 0, 9, "#"); sc.rect(13, 0, 13, 9, "#"); sc.rect(0, 9, 13, 9, "#")
+sc.rect(4, 3, 9, 5, "~"); sc.rect(5, 1, 8, 1, "o"); sc.put(2, 6, "x"); sc.put(11, 6, "x"); sc.put(7, 9, "e")
+save("gl-springcave", "The spring cave", "caves", LEGEND_SC, sc, (7, 8))
 print("God Lee maps written")

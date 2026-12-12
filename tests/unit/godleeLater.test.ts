@@ -7,10 +7,13 @@ import b3 from "../../data/battle/gl-greyford.json";
 import b4 from "../../data/battle/gl-bell.json";
 import b5 from "../../data/battle/gl-flood.json";
 import b6 from "../../data/battle/gl-crabs.json";
+import b7 from "../../data/battle/gl-brakk2.json";
+import b8 from "../../data/battle/gl-vent.json";
+import b9 from "../../data/battle/gl-steamwings.json";
 import { act, acting, autoChoice, createBattle, endRound, foeAct, foeQueue, seeded, setDifficulty, type BattleDef, type SkillBook } from "../../src/battle/rules";
 
 const book = skills as unknown as SkillBook;
-const DEFS: Record<string, unknown> = { "gl-clash1": b0, "gl-brakk": b1, "gl-armada": b2, "gl-greyford": b3, "gl-bell": b4, "gl-flood": b5, "gl-crabs": b6 };
+const DEFS: Record<string, unknown> = { "gl-clash1": b0, "gl-brakk": b1, "gl-armada": b2, "gl-greyford": b3, "gl-bell": b4, "gl-flood": b5, "gl-crabs": b6, "gl-brakk2": b7, "gl-vent": b8, "gl-steamwings": b9 };
 const def = (id: string) => DEFS[id] as BattleDef;
 function play(d: BattleDef, level: number, seed: number) {
   const rng = seeded(seed), s = createBattle(d, book, rng, { rhea: level, ash: level });
@@ -23,7 +26,7 @@ function play(d: BattleDef, level: number, seed: number) {
   return s;
 }
 // the level Lee is likely to be at each fight, from the experience of the fights before it
-const AT: [string, number][] = [["gl-clash1", 3], ["gl-brakk", 4], ["gl-armada", 4], ["gl-greyford", 5], ["gl-bell", 6], ["gl-flood", 6], ["gl-crabs", 6]];
+const AT: [string, number][] = [["gl-clash1", 3], ["gl-brakk", 4], ["gl-armada", 4], ["gl-greyford", 5], ["gl-bell", 6], ["gl-flood", 6], ["gl-crabs", 6], ["gl-steamwings", 7], ["gl-brakk2", 7], ["gl-vent", 7]];
 describe("God Lee's later fights", () => {
   for (const [id, lvl] of AT) it(`${id} can be won with good timing at about level ${lvl}`, () => {
     const won = [1, 2, 3, 4, 5, 6].filter((seed) => play(def(id), lvl, seed).phase === "won").length;

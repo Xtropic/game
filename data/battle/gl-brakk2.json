@@ -1,0 +1,69 @@
+{
+ "id": "gl-brakk2",
+ "name": "Steamrift's champion",
+ "backdrop": "fire",
+ "intro": [
+  "Brakk fights for Steamrift. No ropes this time."
+ ],
+ "won": "Brakk listens",
+ "lost": "Brakk wins",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "brakk",
+   "name": "Brakk",
+   "look": "brakk",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "baton"
+   ],
+   "at": [
+    180,
+    104
+   ],
+   "cast": "brakk",
+   "hp": 110,
+   "level": 8,
+   "shield": true
+  }
+ ]
+}

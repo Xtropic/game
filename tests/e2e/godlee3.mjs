@@ -120,7 +120,7 @@ await put(16, 15, "down"); await walk("ArrowDown", 300); await choose(0); await 
 await expect("Marisol joins", (s) => s.stage === "g36");
 await put(6, 7, "up"); await walk("ArrowUp", 300); await read();
 await put(6, 6, "up"); await walk("ArrowUp", 200); await read();
-await expect("council: end of Part 3", (s) => s.stage === "g39");
+await expect("council: end of Part 3, on to Tidewhistle", (s) => s.stage === "g40" && s.map === "gl-ship");
 await page.screenshot({ path: "test-results/godlee3-council.png" });
 if (errors.length) fail("page errors: " + errors.slice(0, 5).join(" | "));
 await browser.close(); server.close();
