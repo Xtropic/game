@@ -50,7 +50,7 @@
   {
    "id": "umbrax",
    "name": "Lord Umbrax",
-   "look": "scout",
+   "look": "umbrax",
    "side": "foe",
    "row": "front",
    "skills": [

@@ -215,7 +215,7 @@ def add(G):
     # ---------------- who stands where ----------------
     actors.extend([
         actor("rootwarden", UR, 7, 3, "rootwarden", [run("underroot")], {"stage": ["g82", "g83"]}, "The Root Warden"),
-        actor("guardian", GW, 14, 6, "scout", [run("guardian")], {"stage": "g85", "not": "glWallGuard"}, "A slab guardian"),
+        actor("guardian", GW, 14, 6, "slabguardian", [run("guardian")], {"stage": "g85", "not": "glWallGuard"}, "A slab guardian"),
     ])
     steps.extend([
         {"map": ER, "at": [39, 6], "do": [iff({"stage": "g83"}, [run("toWall")], [n("The road goes on east, into the snow. Not yet.")])]},
@@ -242,7 +242,7 @@ def add(G):
     BRAKK_LEAD = unit("brakk", "Brakk", "brakk", "ally", "front", [86, 94], ["baton", "strike", "guard"], cast="brakk", hp=130, level=14)
     CHARLEE_B = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=40, kith=True, bonded="brakk")
     road = [trooper("pt1", "front", [168, 100], 46, 11, shield=True), trooper("pt2", "front", [192, 122], 44, 11), trooper("pt3", "back", [222, 104], 44, 11)]
-    guard = lambda: [unit("slab", "Slab guardian", "scout", "foe", "front", [186, 104], ["baton", "gl.drain"], cast="warden", hp=120, level=12, shield=True)]
+    guard = lambda: [unit("slab", "Slab guardian", "slabguardian", "foe", "front", [186, 104], ["baton", "gl.drain"], cast="warden", hp=120, level=12, shield=True)]
     battles.update({
         "gl-road8": {"id": "gl-road8", "name": "The river crossing", "backdrop": "forest", "intro": ["An Armada patrol. Lee is on his own."],
                      "won": "The patrol scatters", "lost": "Driven back up the road", "units": [LEE_U2] + road},

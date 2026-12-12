@@ -50,7 +50,7 @@
   {
    "id": "cg1",
    "name": "Gloam guard",
-   "look": "scout",
+   "look": "gloamguard",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -68,7 +68,7 @@
   {
    "id": "cg2",
    "name": "Gloam guard",
-   "look": "scout",
+   "look": "gloamguard",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -85,7 +85,7 @@
   {
    "id": "cg3",
    "name": "Gloam guard",
-   "look": "scout",
+   "look": "gloamguard",
    "side": "foe",
    "row": "back",
    "skills": [

@@ -56,6 +56,10 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   aslak: { hair: "#2a1a12", hairLight: "#4a3222", coat: "#1e3a8a", coatShade: "#142a6a", accent: "#d8322a", legs: "#3a3a3a", style: "cap", cap: "#d8322a" },
   sunny: { hair: "#3a3a3a", hairLight: "#5a5a5a", coat: "#5a5e66", coatShade: "#3e4248", accent: "#a0c0d8", legs: "#2a2c30", style: "cap", cap: "#3a3c42" },
   // Part 8: Underroot
+  umbrax: { hair: "#c8c8cc", hairLight: "#e8e8ec", coat: "#8a8a90", coatShade: "#6a6a70", accent: "#3a3a40", legs: "#5a5a60", style: "bald" },
+  skye: { hair: "#c8582a", hairLight: "#e8784a", coat: "#b07a3a", coatShade: "#8a5a2a", accent: "#c8402a", legs: "#5a5a60", style: "cap", cap: "#b8402a" },
+  gloamguard: { hair: "#2a2a2a", hairLight: "#4a4a4a", coat: "#a8acb4", coatShade: "#8a8e96", accent: "#7a4a9a", legs: "#6a6e76", style: "cap", cap: "#a8acb4" },
+  slabguardian: { hair: "#8a8890", hairLight: "#a8a6ae", coat: "#8a8890", coatShade: "#6a6870", accent: "#c070e0", legs: "#6a6870", style: "bald" },
   rootwarden: { hair: "#5a7a3a", hairLight: "#7a9a5a", coat: "#6a4a2a", coatShade: "#4a321c", accent: "#5ad8c8", legs: "#3a2a1a", style: "bun" },
   riveter: { hair: "#2a2420", hairLight: "#4a3e36", coat: "#6a5a4a", coatShade: "#4a3e32", accent: "#c86a1e", legs: "#2a2a2a", style: "cap", cap: "#3a3a3a" },
   kid: { hair: "#e8c060", hairLight: "#f8dc90", coat: "#e86aa0", coatShade: "#c04a80", accent: "#ffffff", legs: "#5a6aa0", style: "braid" },

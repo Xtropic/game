@@ -266,7 +266,7 @@ def add(G):
     # ---------------- battles ----------------
     LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
     KADE_U = unit("kade", "Kade", "kade", "ally", "back", [104, 120], ["baton", "strike"], cast="kade", hp=80, level=14)
-    trooper = lambda id, row, at, hp, lvl, **kw: unit(id, "Gloam guard", "scout", "foe", row, at, ["baton"], cast="warden", hp=hp, level=lvl, **kw)
+    trooper = lambda id, row, at, hp, lvl, **kw: unit(id, "Gloam guard", "gloamguard", "foe", row, at, ["baton"], cast="warden", hp=hp, level=lvl, **kw)
     guards = lambda: [trooper("cg1", "front", [168, 100], 52, 14, shield=True), trooper("cg2", "front", [192, 122], 50, 14), trooper("cg3", "back", [222, 104], 50, 14, shield=True)]
     battles.update({
         "gl-cages": {"id": "gl-cages", "name": "The cage guards", "backdrop": "yard", "intro": ["Gloam guards! Together again, Lee and Charlee."],

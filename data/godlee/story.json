@@ -2281,7 +2281,7 @@
    "map": "gl-greywall",
    "x": 14,
    "y": 6,
-   "look": "scout",
+   "look": "slabguardian",
    "talk": [
     {
      "run": "guardian"
@@ -2400,11 +2400,29 @@
    }
   },
   {
+   "id": "skye-camp",
+   "map": "gl-spirecamp",
+   "x": 20,
+   "y": 8,
+   "look": "skye",
+   "talk": [
+    {
+     "say": "skye",
+     "text": "\"Dad made me a cup of tea. He didn't say a word. Best tea I've ever had.\""
+    }
+   ],
+   "when": {
+    "stage": "g100",
+    "flag": "glSkyeHome"
+   },
+   "name": "Skye"
+  },
+  {
    "id": "umbrax-top",
    "map": "gl-spiretop",
    "x": 7,
    "y": 4,
-   "look": "scout",
+   "look": "umbrax",
    "talk": [
     {
      "run": "umbraxLast"

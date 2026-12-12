@@ -45,7 +45,7 @@
   {
    "id": "slab",
    "name": "Slab guardian",
-   "look": "scout",
+   "look": "slabguardian",
    "side": "foe",
    "row": "front",
    "skills": [

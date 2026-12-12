@@ -191,7 +191,8 @@ def add(G):
         actor("nan-camp", CAMP, 12, 5, "nan", [run("council10")], {"stage": "g100"}),
         actor("brakk-camp", CAMP, 18, 6, "brakk", [say("brakk", "Tomorrow, I'm going to hit SO many slabs.")], {"stage": "g100"}),
         actor("kade-camp", CAMP, 15, 8, "kade", [say("kade", "Pip's with Orla. She's teaching her about small print. Pip loves it. Pip's going to be a solicitor.")], {"stage": "g100", "flag": "glKadeWith"}),
-        actor("umbrax-top", TOP, 7, 4, "scout", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
+        actor("skye-camp", CAMP, 20, 8, "skye", [say("skye", "Dad made me a cup of tea. He didn't say a word. Best tea I've ever had.")], {"stage": "g100", "flag": "glSkyeHome"}, "Skye"),
+        actor("umbrax-top", TOP, 7, 4, "umbrax", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
         actor("bertram-ln2", PB, 16, 10, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
         actor("mum-wall", PB, 15, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
         actor("hetty-ln2", PB, 13, 12, "kid", [say("hetty", "I'm not grey! Look! I'm PINK!")], {"stage": "g108"}, "Hetty"),
@@ -207,7 +208,7 @@ def add(G):
     # ---------------- battles ----------------
     LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
     KADE_U = unit("kade", "Kade", "kade", "ally", "back", [104, 120], ["baton", "strike"], cast="kade", hp=90, level=17)
-    UMBRAX = lambda: [unit("umbrax", "Lord Umbrax", "scout", "foe", "front", [186, 100], ["baton", "gl.drain"], cast="warden", hp=280, level=19, shield=True),
+    UMBRAX = lambda: [unit("umbrax", "Lord Umbrax", "umbrax", "foe", "front", [186, 100], ["baton", "gl.drain"], cast="warden", hp=280, level=19, shield=True),
                       unit("ug1", "Grey shade", "scout", "foe", "back", [222, 124], ["baton"], cast="warden", hp=60, level=17)]
     battles.update({
         "gl-umbrax": {"id": "gl-umbrax", "name": "Lord Umbrax", "backdrop": "yard", "intro": ["Lord Umbrax. The last of the grey."],

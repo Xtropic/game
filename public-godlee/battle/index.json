@@ -53,5 +53,30 @@
   "file": "glcrab.webp",
   "rig": "beast",
   "h": 26
+ },
+ "slabguardian": {
+  "file": "slabguardian.webp",
+  "rig": "person",
+  "h": 72
+ },
+ "rootwarden": {
+  "file": "rootwarden.webp",
+  "rig": "person",
+  "h": 50
+ },
+ "umbrax": {
+  "file": "umbrax.webp",
+  "rig": "person",
+  "h": 58
+ },
+ "gloamguard": {
+  "file": "gloamguard.webp",
+  "rig": "person",
+  "h": 56
+ },
+ "skye": {
+  "file": "skye.webp",
+  "rig": "person",
+  "h": 54
  }
 }

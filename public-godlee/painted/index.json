@@ -157,6 +157,42 @@
    "slag": {
     "file": "slag.webp",
     "h": 2.0
+   },
+   "azar": {
+    "file": "azar.webp",
+    "h": 1.8
+   },
+   "oyun": {
+    "file": "oyun.webp",
+    "h": 1.75
+   },
+   "grit": {
+    "file": "grit.webp",
+    "h": 2.05
+   },
+   "sunny": {
+    "file": "sunny.webp",
+    "h": 2.0
+   },
+   "rootwarden": {
+    "file": "rootwarden.webp",
+    "h": 1.6
+   },
+   "umbrax": {
+    "file": "umbrax.webp",
+    "h": 2.05
+   },
+   "skye": {
+    "file": "skye.webp",
+    "h": 1.95
+   },
+   "gloamguard": {
+    "file": "gloamguard.webp",
+    "h": 2.0
+   },
+   "slabguardian": {
+    "file": "slabguardian.webp",
+    "h": 2.6
    }
   }
  },
