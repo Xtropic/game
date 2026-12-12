@@ -11,6 +11,9 @@ import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, Dis
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string; foliage?: string;
+  /** Tiles of surrounding land the ground painting shows past the map on every side (it spans -apron .. size + apron);
+   *  the camera may roam into it, so a place's edges show the land round it, never the void. Collision stays on the map. */
+  apron?: number;
   sea?: number; foamY?: number; well?: [number, number]; flags?: [number, number][];
   chimneys?: [number, number][]; flowers?: [number, number][];
   /** Festival dressing (Lantern Night): strings of paper lanterns between these points, and a crowd. */
@@ -152,6 +155,8 @@ export class PaintedPlace {
   private crowd: Container[] = [];
   private sx = 1; private sy = 1;
   constructor(readonly def: PaintedDef, private mw: number, private mh: number) { this.sx = mw / def.space[0]; this.sy = mh / def.space[1]; }
+  /** How far (map px) the painting reaches past the map on each side, once it is showing. */
+  get apronPx(): { x: number; y: number } { const a = this.ready ? this.def.apron ?? 0 : 0; return { x: a * this.sx, y: a * this.sy }; }
 
   /** Loads every picture; until then the scene keeps its tiles. */
   async load(): Promise<void> {
@@ -170,7 +175,8 @@ export class PaintedPlace {
     const wellTex = loaded[loaded.length - 2] as Texture | null, flagTex = loaded[loaded.length - 1] as Texture | null;
     const { sx, sy, mw, mh } = this, wx = sx / d.S, wy = sy / d.S; // demo world units -> map px
 
-    const g = new Sprite(ground); g.scale.set(mw / ground.width, mh / ground.height); this.under.addChild(g);
+    const ax = (d.apron ?? 0) * sx, ay = (d.apron ?? 0) * sy;
+    const g = new Sprite(ground); g.position.set(-ax, -ay); g.scale.set((mw + 2 * ax) / ground.width, (mh + 2 * ay) / ground.height); this.under.addChild(g);
     // swaying foliage (a slow displacement wobble)
     if (folTex.length) {
       const sway = new Container(); const disp = new Sprite(T.noise); disp.renderable = false; disp.scale.set(0.6); this.under.addChild(disp);

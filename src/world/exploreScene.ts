@@ -193,7 +193,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && !this.map?.file.world) {
       const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : 9) * TILE)); // a phone on its side: closer still
       // never any dead space past a place's edges (Mathew 2026-12-11): a small room is zoomed until it fills the screen
-      const m = this.map; return m ? Math.max(z, w / (m.width * TILE), h / (m.height * TILE)) : z;
+      const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 };
+      return m ? Math.max(z, w / (m.width * TILE + 2 * ap.x), h / (m.height * TILE + 2 * ap.y)) : z;
     }
     const z = h > w ? Math.max(1, Math.round(w / 190)) : Math.max(1, Math.floor(Math.min(w / VIEW_W, h / VIEW_H))); return this.map?.file.world ? Math.max(1, z - 1) : z; }
   private regionNow: string | null = null;
@@ -325,6 +326,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
       for (const d of place.depth) this.people.addChild(d.view);
+      if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
     }).catch(() => { clearTimeout(giveUp); if (this.painted === place) { this.painted = null; this.world.renderable = true; } });
   }
@@ -1245,9 +1247,11 @@ export class ExploreScene implements Scene, StoryHost {
     depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });
     // camera: centre on the player, clamped to the map, whole pixels only
     const vw = this.game.width / this.zoom, vh = this.game.height / this.zoom;
-    const mw = this.map.width * TILE, mh = this.map.height * TILE;
-    const cx = mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, p.x + 6 - vw / 2));
-    const cy = mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, p.y + 9 - vh / 2));
+    // a painting with an apron shows the land round the place: the camera may roam over it, never past it
+    const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
+    const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
+    const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, p.x + ap.x + 6 - vw / 2))) - ap.x;
+    const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, p.y + ap.y + 9 - vh / 2))) - ap.y;
     this.world.x = -Math.round(cx) * this.zoom; this.world.y = -Math.round(cy) * this.zoom;
     const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
     const in3d = this.render3d(airDt, t);
