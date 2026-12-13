@@ -1,0 +1,596 @@
+"""Interim painted grounds for God Lee maps that have no painting yet (Mathew 2026-12-13: never the old pixel tiles).
+
+    python3 tools/godlee/collage.py [<map id> ...]      (no ids: every gl-* map missing from painted/index.json,
+                                                         or still marked "interim" there)
+
+Builds a ground for the map from pieces of the paintings we already have, so it is in the same painted style:
+  1. harvest: every painted map is cut into tile-sized patches by what its tiles are (grass, water, cobble...),
+     keeping only patches well inside one kind and away from buildings;
+  2. each ground kind is filled by quilting random patches (feathered), graded for the map's region
+     (Emberglen basalt, Frostmoor snow, Gloam grey...), then blended along organic, wobbly edges (as organic.py);
+  3. buildings (roof/wall/door blocks), tents and machines become the region's painted cut-outs from
+     /mnt/project-files/god-lee/props/<region>/, each also written as a walk-behind front; small things
+     (fences, crates, walls, furniture, flags, fires) are painted in code with light and shadow;
+  4. a 3-tile apron of the map's own edge ground runs past every border, so there is never dead space.
+The entry in public-godlee/painted/index.json is marked "interim": true; paintedmap.py replaces it when the real
+painting arrives. Needs numpy, scipy, Pillow.
+"""
+import glob, json, os, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from scipy.ndimage import gaussian_filter, map_coordinates, label as cc_label, find_objects
+
+Image.MAX_IMAGE_PIXELS = None
+OUT = "public-godlee/painted"
+PROPDIR = "/mnt/project-files/god-lee/props/"
+PX = 96      # ground pixels per tile in the build
+APRON = 3    # tiles of surrounding land past each border
+RNG = np.random.default_rng(11)
+
+GROUND_OF = {"flowers": "grass", "exit": "path", "steps": "cobble", "trail": "path", "bridge": "plank", "cave": "rock",
+             "campfire": "grass", "hay": "grass", "well": "cobble", "stall": "cobble", "m": "grass"}
+# solid things: drawn over the ground, which under them is the most common neighbouring ground
+HOUSE = {"roof", "wall", "door"}
+SOLID = HOUSE | {"iwall", "stonewall", "boiler", "tent", "fence", "crate", "flag", "shelf", "table", "bed", "well", "stall", "campfire", "hay", "cave"}
+ORDER = ["cloud", "water", "ice", "cliff", "snow", "sand", "grass", "cavefloor", "path", "cobble", "plank", "rock", "pines", "tree"]
+
+REGION = {  # map -> (region grade, building cut-outs, extra tag)
+    "gl-harbour": ("puddle", ["puddlebrook/netloft", "puddlebrook/salthut", "puddlebrook/fishmarket"]),
+    "gl-brookside": ("puddle", ["puddlebrook/watermill", "puddlebrook/salthut", "puddlebrook/netloft"]),
+    "gl-orchard": ("puddle", ["greyford/farmhouse", "greyford/barn"]),
+    "gl-lowerworks": ("clang", ["clanghammer/brickhouse", "clanghammer/millhouse"]),
+    "gl-terraces": ("cloud", ["cloudspire/cut_house1", "cloudspire/cut_house2", "cloudspire/cut_house3"]),
+    "gl-kitemeadow": ("cloud", ["cloudspire/cut_house2", "cloudspire/cut_house1"]),
+    "gl-tidewhistle": ("tide", ["tidewhistle/house_a", "tidewhistle/house_b", "tidewhistle/house_c"]),
+    "gl-mangroves": ("tide", ["tidewhistle/house_b", "tidewhistle/house_a"]),
+    "gl-bellhall": ("tide", []), "gl-ship": ("tide", []),
+    "gl-emberglen": ("ember", ["emberglen/turfhouse_a", "emberglen/turfhouse_b", "emberglen/longhouse"]),
+    "gl-blacksand": ("ember", ["emberglen/turfhouse_b"]), "gl-springcave": ("ember", []),
+    "gl-sunmarch": ("sun", ["sunmarch/adobe_a", "sunmarch/adobe_b"]), "gl-garden": ("sun", ["sunmarch/adobe_b"]), "gl-qanat": ("sun", []),
+    "gl-frostmoor": ("frost", ["frostmoor/ger_a", "frostmoor/ger_b", "frostmoor/storehouse"]),
+    "gl-frozenlake": ("frost", ["frostmoor/ger_b"]), "gl-icegorge": ("frost", []), "gl-skyreef": ("reef", ["frostmoor/storehouse"]),
+    "gl-sunken": ("sunk", []),
+    "gl-gloam": ("gloam", ["gloam/house", "gloam/tower_a", "gloam/tower_b"]), "gl-greywall": ("gloam", ["gloam/tower_a"]),
+    "gl-doors": ("gloam", []), "gl-keep": ("gloam", []),
+    "gl-spirecamp": ("gloam", ["gloam/house"]), "gl-spiretop": ("gloam", []),
+    "gl-eastroad": ("puddle", ["frostmoor/storehouse"]), "gl-underroot": ("root", []),
+    "gl-lamproom": ("puddle", []),
+}
+SKIP = {("gl-lighthouse", "water")}  # its sea is painted as cloud
+TENTS = ["spirecamp/tent_a", "spirecamp/tent_b"]
+MACHINES = ["clanghammer/boiler"]
+
+
+# ---------------------------------------------------------------- harvesting patches from finished paintings
+def harvest():
+    idx = json.load(open(f"{OUT}/index.json"))
+    pats = {}
+    for mid, e in idx.items():
+        if mid.startswith("_") or e.get("interim"): continue
+        d = json.load(open(f"data/maps/{mid}.json")); L = d["legend"]; rows = d["rows"]
+        th, tw = len(rows), len(rows[0])
+        kinds = [[GROUND_OF.get(L.get(c, "grass"), L.get(c, "grass")) for c in r] for r in rows]
+        img = Image.open(f"{OUT}/{e['dir']}{e['ground']}").convert("RGB")
+        A = e.get("apron", 0)
+        ppt = img.width / (tw + 2 * A)
+        block = np.zeros((th, tw), bool)  # near buildings and fronts: skip
+        for y in range(th):
+            for x in range(tw):
+                if L.get(rows[y][x], "") in SOLID: block[max(0, y - 2):y + 3, max(0, x - 2):x + 3] = True
+        if e.get("fronts"):
+            for f in json.load(open(f"{OUT}/{e['dir']}{e['fronts']}")):
+                block[max(0, int(f["y"]) - 1):int(f["base"]) + 2, max(0, int(f["x"]) - 1):min(tw, int(f["x"]) + 6)] = True
+        for y in range(1, th - 1):
+            for x in range(1, tw - 1):
+                k = kinds[y][x]
+                if block[y, x] or k in SOLID or (mid, k) in SKIP: continue
+                if any(kinds[y + dy][x + dx] != k for dy in (-1, 0, 1) for dx in (-1, 0, 1)): continue
+                box = (int((x + A - 0.5) * ppt), int((y + A - 0.5) * ppt), int((x + A + 1.5) * ppt), int((y + A + 1.5) * ppt))
+                p = img.crop(box).resize((2 * PX, 2 * PX), Image.LANCZOS)
+                pats.setdefault(k, []).append(np.asarray(p).astype(np.float32))
+    for k, v in pats.items():  # drop patches unlike the rest (bits of fence, crates, people)
+        means = np.array([a.reshape(-1, 3).mean(0) for a in v]); med = np.median(means, 0)
+        dist = np.linalg.norm(means - med, axis=1); keep = dist <= np.percentile(dist, 70) + 1
+        pats[k] = [a for a, ok in zip(v, keep) if ok]
+    return pats
+
+
+def grade(a, kind, region):
+    """Colour a patch for the region (a: HxWx3 float)."""
+    lum = a.mean(-1, keepdims=True)
+    def mix(c, t): return a * (1 - t) + np.array(c, np.float32) * lum / 128 * t
+    if kind == "snow": return np.clip(250 - (lum.mean() - lum) * 0.9 - (255 - lum.mean()) * 0.08 + np.array([-10, -3, 6]), 0, 255) * np.ones(3)
+    if kind == "ice": return np.clip(a * 0.15 + np.array([200, 224, 236], np.float32) * 0.85 + (lum - lum.mean()) * 0.5, 0, 255)
+    if region == "ember":
+        if kind in ("rock", "cliff", "cavefloor"): return np.clip(lum * 0.62 + np.array([10, 8, 6]), 0, 255) * np.ones(3)
+        if kind == "sand": return np.clip((lum - lum.mean()) * 1.8 + 82 + RNG.normal(0, 9, lum.shape), 0, 255) * np.ones(3) + np.array([2, 2, 4])
+        if kind == "water": return a * 0.45 + np.array([40, 70, 90], np.float32) * 0.55 * lum / lum.mean()
+        if kind == "path": return mix((160, 150, 140), 0.6) * 0.8
+        if kind == "grass": return mix((120, 140, 70), 0.5) * 0.85
+    if region == "frost":
+        if kind in ("pines", "tree"): return np.clip(a * 0.8 + (lum - lum.mean()) * 0.2 + np.where(lum > lum.mean() + 18, 70, 0), 0, 255)
+        if kind == "grass": return mix((170, 165, 120), 0.55)
+        if kind == "water": return a * 0.35 + np.array([20, 40, 70], np.float32) * 0.65
+    if region == "sun":
+        if kind in ("sand", "path"): return mix((235, 190, 120), 0.35)
+        if kind == "grass": return mix((130, 150, 70), 0.3)
+    if region in ("gloam",):
+        g = lum * np.ones(3); return a * 0.15 + g * 0.85 * 0.9
+    if region == "reef" and kind == "grass": return mix((150, 160, 100), 0.4)
+    if region == "root" and kind in ("grass", "pines", "tree"): return a * 0.75
+    if region == "sunk":
+        return a * 0.6 + np.array([10, 40, 50], np.float32) * 0.4 * lum / 128
+    return a
+
+
+def quilt(H, W, patches, kind, region):
+    """Fill H x W with feathered random patches."""
+    acc = np.zeros((H, W, 3), np.float32); wsum = np.zeros((H, W, 1), np.float32)
+    P = patches[0].shape[0]; step = int(P * 0.6)
+    yy, xx = np.mgrid[0:P, 0:P].astype(np.float32)
+    feather = (np.minimum(np.minimum(xx, P - 1 - xx), np.minimum(yy, P - 1 - yy)) / (P * 0.22)).clip(0.02, 1)[..., None]
+    for y in range(-P // 3, H, step):
+        for x in range(-P // 3, W, step):
+            p = patches[RNG.integers(len(patches))]
+            if RNG.random() < 0.5: p = p[:, ::-1]
+            if kind not in ("tree", "pines", "plank", "iwall") and RNG.random() < 0.5: p = p[::-1]
+            p = grade(p, kind, region)
+            jy, jx = y + RNG.integers(-12, 13), x + RNG.integers(-12, 13)
+            y0, x0, y1, x1 = max(0, jy), max(0, jx), min(H, jy + P), min(W, jx + P)
+            if y1 <= y0 or x1 <= x0: continue
+            sl = (slice(y0 - jy, y1 - jy), slice(x0 - jx, x1 - jx))
+            acc[y0:y1, x0:x1] += p[sl] * feather[sl]; wsum[y0:y1, x0:x1] += feather[sl]
+    return acc / np.maximum(wsum, 1e-3)
+
+
+def planks(H, W, region):
+    base = np.array((150, 108, 70) if region != "gloam" else (112, 108, 104), np.float32)
+    img = np.zeros((H, W, 3), np.float32); bh = PX // 3
+    for i, y in enumerate(range(0, H, bh)):
+        off = RNG.integers(0, PX * 3)
+        for x in range(-off, W, PX * 3):
+            tone = base * (0.85 + RNG.random() * 0.3)
+            img[y:y + bh, max(0, x):x + PX * 3] = tone
+            img[y:y + bh, max(0, x):max(0, x) + 3] *= 0.55
+        img[y:y + 2] *= 0.5
+    grain = gaussian_filter(RNG.standard_normal((H, W)).astype(np.float32), (0.6, 18)) * 60
+    img += grain[..., None]
+    return img
+
+
+def ice(H, W):
+    base = np.array((208, 228, 238), np.float32)
+    img = np.ones((H, W, 3), np.float32) * base
+    img += (gaussian_filter(RNG.standard_normal((H, W)).astype(np.float32), 18) * 120)[..., None] * np.array([0.5, 0.7, 0.8])
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); dr = ImageDraw.Draw(im)
+    for _ in range(int(H * W / (PX * PX) * 0.6)):
+        x, y = RNG.uniform(0, W), RNG.uniform(0, H); a = RNG.uniform(0, 6.28)
+        pts = [(x, y)]
+        for _ in range(5): a += RNG.uniform(-0.6, 0.6); x += np.cos(a) * PX * 0.3; y += np.sin(a) * PX * 0.3; pts.append((x, y))
+        dr.line(pts, fill=(150, 180, 200), width=2); dr.line([(px + 1, py + 2) for px, py in pts], fill=(250, 252, 255), width=1)
+    return np.asarray(im).astype(np.float32)
+
+
+def noise(h, w, scale, seed):
+    r = np.random.default_rng(seed)
+    n = r.standard_normal((h // scale + 3, w // scale + 3))
+    n = np.kron(n, np.ones((scale, scale)))[:h, :w]
+    return gaussian_filter(n, scale * 0.6)
+
+
+# ---------------------------------------------------------------- small painted things
+def shade_box(dr, x0, y0, x1, y1, base, top=None, edge=(40, 28, 18)):
+    dr.rounded_rectangle((x0, y0, x1, y1), radius=max(2, (x1 - x0) // 10), fill=base, outline=edge, width=2)
+    if top: dr.rectangle((x0 + 3, y0 + 3, x1 - 3, y0 + (y1 - y0) * 0.28), fill=top)
+
+
+def draw_small(im, kind, x, y, w, h, region):
+    """Paint one small solid thing in the box (pixels), on its own layer so shadows and highlights blend."""
+    M, up = int(PX * 0.9), int(h * 1.3)
+    layer = Image.new("RGBA", (int(w) + 2 * M, int(h) + 2 * M + up), (0, 0, 0, 0))
+    _draw(ImageDraw.Draw(layer), kind, M, M + up, w, h, region)
+    im.alpha_composite(layer, (int(x) - M, int(y) - M - up))
+
+
+mid_now = [""]
+
+
+def _draw(dr, kind, x, y, w, h, region):
+    sh = (0, 0, 0, 70)
+    if kind == "stonewall":
+        dr.rectangle((x, y + h * 0.75, x + w, y + h + 6), fill=sh)
+        base = (128, 124, 118) if region != "sun" else (196, 160, 112)
+        if region == "gloam": base = (110, 112, 116)
+        for r in range(3):
+            yy = y + r * h / 3
+            for c in range(-1, int(w / (PX * 0.5)) + 2):
+                xx = x + c * PX * 0.5 + (PX * 0.25 if r % 2 else 0)
+                x0, x1 = max(x, xx), min(x + w, xx + PX * 0.5 - 3)
+                if x1 - x0 < 4: continue
+                v = int(RNG.integers(-14, 14))
+                dr.rounded_rectangle((x0, yy + 2, x1, yy + h / 3 - 2), radius=6, fill=tuple(int(c2 + v) for c2 in base), outline=(70, 66, 60), width=2)
+        dr.rectangle((x, y, x + w, y + 6), fill=(255, 255, 255, 50))
+    elif kind == "iwall":
+        stone = region in ("puddle", "gloam", "sunk", "ember", "frost") or True
+        base = {"gloam": (96, 98, 104), "sunk": (70, 96, 100), "sun": (190, 150, 104), "tide": (120, 92, 64)}.get(region, (132, 122, 108))
+        dr.rectangle((x, y, x + w, y + h), fill=tuple(int(c * 0.7) for c in base))
+        for r in range(int(h / (PX * 0.34)) + 1):
+            yy = y + r * PX * 0.34
+            for c in range(-1, int(w / (PX * 0.6)) + 2):
+                xx = x + c * PX * 0.6 + (PX * 0.3 if r % 2 else 0)
+                x0, x1 = max(x, xx), min(x + w, xx + PX * 0.6 - 3)
+                y1 = min(y + h, yy + PX * 0.34 - 3)
+                if x1 - x0 < 4 or y1 - yy < 4: continue
+                v = int(RNG.integers(-12, 12))
+                dr.rounded_rectangle((x0, yy, x1, y1), radius=5, fill=tuple(int(c2 + v) for c2 in base))
+        dr.rectangle((x, y, x + w, y + 4), fill=(255, 255, 255, 45))
+    elif kind == "bell":
+        cx, top, bot = x + w / 2, y + h * 0.05, y + h * 0.95
+        dr.ellipse((cx - w * 0.48, bot - h * 0.12, cx + w * 0.48, bot + h * 0.06), fill=sh)
+        dr.polygon([(cx - w * 0.18, top + h * 0.1), (cx + w * 0.18, top + h * 0.1), (cx + w * 0.42, bot - h * 0.08), (cx - w * 0.42, bot - h * 0.08)], fill=(176, 128, 58), outline=(96, 64, 24))
+        dr.ellipse((cx - w * 0.44, bot - h * 0.16, cx + w * 0.44, bot), fill=(150, 104, 44), outline=(96, 64, 24), width=3)
+        dr.ellipse((cx - w * 0.2, top, cx + w * 0.2, top + h * 0.2), fill=(196, 150, 76), outline=(96, 64, 24), width=3)
+        dr.line((cx - w * 0.1, top + h * 0.25, cx - w * 0.22, bot - h * 0.2), fill=(240, 210, 140, 160), width=6)
+    elif kind in ("tree", "pines"):
+        rr = np.random.default_rng(int(x * 7 + y * 13))
+        k = rr.uniform(1.2, 1.75); cx, base_y = x + w / 2 + rr.uniform(-w * 0.32, w * 0.32), y + h * 0.9 + rr.uniform(-h * 0.25, h * 0.2)
+        w, h = w * k, h * k
+        tint = rr.uniform(0.82, 1.15)
+        dr.ellipse((cx - w * 0.5, base_y - h * 0.18, cx + w * 0.5, base_y + h * 0.14), fill=(0, 0, 0, 80))
+        if region == "sun" and kind == "tree":  # date palm
+            dr.line((cx, base_y, cx + w * 0.08, base_y - h * 1.1), fill=(120, 90, 56), width=int(w * 0.12))
+            tx, ty = cx + w * 0.08, base_y - h * 1.1
+            for a in np.linspace(0, 6.28, 9)[:-1]:
+                dr.polygon([(tx, ty), (tx + np.cos(a) * w * 0.62, ty + np.sin(a) * h * 0.32 + h * 0.12), (tx + np.cos(a + 0.25) * w * 0.4, ty + np.sin(a + 0.25) * h * 0.2)], fill=(70 + int(rr.integers(0, 30)), 130, 50))
+        elif region == "gloam":  # bare grey tree
+            dr.line((cx, base_y, cx, base_y - h * 0.9), fill=(84, 82, 84), width=int(w * 0.12))
+            for a, l in ((-0.7, 0.45), (0.6, 0.5), (-0.2, 0.35), (0.25, 0.4)):
+                dr.line((cx, base_y - h * 0.55, cx + np.sin(a) * w * l, base_y - h * (0.55 + l)), fill=(96, 94, 96), width=int(w * 0.05))
+        elif kind == "pines" or region == "frost":
+            dr.rectangle((cx - w * 0.05, base_y - h * 0.3, cx + w * 0.05, base_y), fill=(90, 64, 40))
+            dark, lite = ((34, 78, 50), (60, 112, 66)) if region != "root" else ((24, 56, 40), (40, 80, 52))
+            dark, lite = tuple(min(255, int(c * tint)) for c in dark), tuple(min(255, int(c * tint)) for c in lite)
+            for i, (wd, top) in enumerate(((0.48, 0.55), (0.38, 0.85), (0.27, 1.12))):
+                yb = base_y - h * (0.18 + i * 0.28)
+                dr.polygon([(cx - w * wd, yb), (cx, base_y - h * top - h * 0.1), (cx + w * wd, yb)], fill=dark)
+                dr.polygon([(cx - w * wd * 0.15, yb - h * 0.04), (cx, base_y - h * top - h * 0.1), (cx + w * wd * 0.9, yb)], fill=lite)
+                if region == "frost": dr.polygon([(cx - w * wd * 0.55, yb - h * 0.12), (cx, base_y - h * top - h * 0.1), (cx + w * wd * 0.55, yb - h * 0.12)], fill=(240, 244, 250))
+        else:  # round leafy tree
+            dr.rectangle((cx - w * 0.06, base_y - h * 0.45, cx + w * 0.06, base_y), fill=(100, 72, 44))
+            if region == "tide":  # mangrove: arching stilt roots down into the water
+                for i in range(-3, 4):
+                    dr.arc((cx + i * w * 0.07 - w * 0.12, base_y - h * 0.35, cx + i * w * 0.07 + w * 0.12, base_y + h * 0.05), 180, 360, fill=(92, 70, 48), width=4)
+            g0 = (52, 104, 46) if region != "root" else (34, 70, 40)
+            if region == "ember": g0 = (70, 100, 50)
+            if region == "tide": g0 = (40, 92, 52)
+            g0 = tuple(min(255, int(c * tint)) for c in g0)
+            for (ox, oy, r0) in ((-0.22, -0.62, 0.3), (0.22, -0.6, 0.3), (0, -0.82, 0.32), (-0.1, -0.5, 0.28), (0.12, -0.48, 0.26)):
+                dr.ellipse((cx + w * (ox - r0), base_y + h * (oy - r0), cx + w * (ox + r0), base_y + h * (oy + r0)), fill=g0)
+            for (ox, oy, r0) in ((-0.12, -0.78, 0.18), (0.1, -0.68, 0.16), (-0.2, -0.6, 0.12)):
+                dr.ellipse((cx + w * (ox - r0), base_y + h * (oy - r0), cx + w * (ox + r0), base_y + h * (oy + r0)), fill=tuple(min(255, int(c * 1.35)) for c in g0))
+            if region == "puddle" and mid_now[0] == "gl-orchard":
+                for i in range(5): ax, ay = cx + rr.uniform(-0.3, 0.3) * w, base_y + rr.uniform(-0.95, -0.45) * h; dr.ellipse((ax - 5, ay - 5, ax + 5, ay + 5), fill=(200, 40, 30))
+    elif kind == "door":
+        cx = x + w / 2; dw = w * 0.5
+        frame = (110, 108, 110) if region == "gloam" else (130, 120, 108)
+        dr.rectangle((x + 2, y + 2, x + w - 2, y + h), fill=frame)
+        dr.rounded_rectangle((cx - dw / 2, y + h * 0.18, cx + dw / 2, y + h), radius=int(dw / 2), fill=(70, 70, 76) if region == "gloam" else (118, 76, 42), outline=(40, 30, 22), width=3)
+        dr.line((cx, y + h * 0.25, cx, y + h), fill=(40, 30, 22), width=2)
+        dr.ellipse((cx + dw * 0.22, y + h * 0.62, cx + dw * 0.32, y + h * 0.7), fill=(220, 190, 90))
+    elif kind == "boulder":
+        cx, cy = x + w / 2, y + h * 0.55
+        base = (88, 84, 80) if region == "ember" else (128, 122, 114)
+        dr.ellipse((cx - w * 0.46, cy + h * 0.05, cx + w * 0.5, cy + h * 0.42), fill=(0, 0, 0, 70))
+        dr.polygon([(cx - w * 0.42, cy + h * 0.25), (cx - w * 0.36, cy - h * 0.2), (cx - w * 0.05, cy - h * 0.38), (cx + w * 0.3, cy - h * 0.28), (cx + w * 0.44, cy + h * 0.05), (cx + w * 0.3, cy + h * 0.3)], fill=base, outline=tuple(int(c * 0.55) for c in base))
+        dr.polygon([(cx - w * 0.3, cy - h * 0.15), (cx - w * 0.05, cy - h * 0.32), (cx + w * 0.18, cy - h * 0.24), (cx - w * 0.02, cy - h * 0.08)], fill=tuple(min(255, int(c * 1.25)) for c in base))
+    elif kind == "hotpool":
+        cx, cy = x + w / 2, y + h / 2
+        dr.ellipse((x + 2, y + h * 0.1, x + w - 2, y + h - 2), fill=(70, 66, 62), outline=(36, 34, 32), width=4)
+        dr.ellipse((x + w * 0.1, y + h * 0.22, x + w * 0.9, y + h * 0.88), fill=(80, 190, 200))
+        dr.ellipse((x + w * 0.22, y + h * 0.32, x + w * 0.7, y + h * 0.6), fill=(150, 225, 228, 160))
+        for j in range(5): dr.ellipse((cx - w * 0.3 + j * w * 0.1, cy - h * 0.5 - j * h * 0.18, cx + w * 0.1 + j * w * 0.05, cy - h * 0.1 - j * h * 0.18), fill=(250, 250, 250, 60 - j * 10))
+    elif kind == "lens":
+        cx, cy, r = x + w / 2, y + h / 2, min(w, h) * 0.48
+        dr.ellipse((cx - r * 1.05, cy - r * 0.9, cx + r * 1.05, cy + r * 1.15), fill=(0, 0, 0, 60))
+        dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(176, 140, 70), outline=(100, 76, 30), width=5)
+        for i in range(6, 0, -1):
+            rr = r * i / 7
+            dr.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=(200 + i * 6, 230, 240, 200), outline=(140, 170, 190), width=3)
+        dr.ellipse((cx - r * 0.18, cy - r * 0.18, cx + r * 0.18, cy + r * 0.18), fill=(255, 240, 180))
+        dr.ellipse((cx - r * 0.6, cy - r * 0.7, cx - r * 0.2, cy - r * 0.4), fill=(255, 255, 255, 120))
+    elif kind == "vent":
+        cx, cy = x + w / 2, y + h / 2
+        dr.ellipse((x, y + h * 0.1, x + w, y + h), fill=(60, 56, 54), outline=(30, 28, 26), width=3)
+        for i in range(3):
+            vx = x + w * (0.25 + i * 0.25)
+            dr.ellipse((vx - 16, cy - 8, vx + 16, cy + 10), fill=(20, 18, 16))
+            for j in range(4): dr.ellipse((vx - 26 + j * 4, cy - 40 - j * 26, vx + 26 - j * 2, cy - 4 - j * 26), fill=(240, 240, 240, 70 - j * 12))
+    elif kind == "vfence":
+        col = (128, 92, 58) if region != "gloam" else (96, 96, 98)
+        cx = x + w / 2
+        dr.line((cx - 6, y, cx - 6, y + h), fill=col, width=7); dr.line((cx + 6, y, cx + 6, y + h), fill=col, width=5)
+        for c in (y + h * 0.15, y + h * 0.65):
+            dr.rounded_rectangle((cx - 9, c - 6, cx + 9, c + 10), radius=3, fill=col, outline=(60, 40, 24), width=2)
+    elif kind == "fence":
+        col = (128, 92, 58) if region != "gloam" else (96, 96, 98)
+        dr.line((x, y + h * 0.45, x + w, y + h * 0.45), fill=col, width=7); dr.line((x, y + h * 0.7, x + w, y + h * 0.7), fill=col, width=7)
+        for c in np.arange(x + 6, x + w, PX * 0.5):
+            dr.rectangle((c, y + h * 0.75, c + 14, y + h * 0.85), fill=sh)
+            dr.rounded_rectangle((c - 5, y + h * 0.2, c + 6, y + h * 0.85), radius=3, fill=col, outline=(60, 40, 24), width=2)
+    elif kind == "crate":
+        s = min(w, h) * 0.8; cx, cy = x + w / 2, y + h / 2
+        dr.ellipse((cx - s * 0.6, cy + s * 0.3, cx + s * 0.6, cy + s * 0.6), fill=sh)
+        shade_box(dr, cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2, (150, 108, 64), (178, 136, 86))
+        dr.line((cx - s / 2 + 4, cy - s / 2 + 4, cx + s / 2 - 4, cy + s / 2 - 4), fill=(96, 66, 38), width=4)
+    elif kind in ("table", "shelf", "bed"):
+        col = {"table": (140, 96, 60), "shelf": (112, 78, 50), "bed": (190, 80, 80)}[kind]
+        dr.rectangle((x + 4, y + h - 8, x + w - 4, y + h + 4), fill=sh)
+        shade_box(dr, x + 4, y + 4, x + w - 4, y + h - 4, col, tuple(min(255, c + 30) for c in col))
+        if kind == "shelf":
+            for r in range(1, 3): dr.line((x + 6, y + r * h / 3, x + w - 6, y + r * h / 3), fill=(70, 46, 28), width=4)
+            for i in range(int(w / 18)):
+                dr.rectangle((x + 10 + i * 18, y + h / 3 - 22, x + 22 + i * 18, y + h / 3 - 4), fill=tuple(int(v) for v in RNG.integers(60, 200, 3)))
+        if kind == "bed": dr.rounded_rectangle((x + 10, y + 8, x + w * 0.45, y + h * 0.35), radius=8, fill=(240, 236, 226))
+    elif kind == "flag":
+        cx = x + w / 2
+        dr.ellipse((cx - 14, y + h - 10, cx + 14, y + h + 2), fill=sh)
+        dr.line((cx, y - h * 0.9, cx, y + h - 4), fill=(80, 60, 40), width=6)
+        dr.polygon([(cx, y - h * 0.9), (cx + w * 0.7, y - h * 0.7), (cx, y - h * 0.5)], fill=(200, 60, 50) if region != "gloam" else (150, 70, 66))
+    elif kind == "campfire":
+        cx, cy = x + w / 2, y + h / 2
+        for i in range(7):
+            a = i / 7 * 6.283; dr.ellipse((cx + np.cos(a) * w * 0.32 - 9, cy + np.sin(a) * h * 0.25 - 7, cx + np.cos(a) * w * 0.32 + 9, cy + np.sin(a) * h * 0.25 + 7), fill=(110, 104, 98), outline=(60, 56, 52))
+        dr.ellipse((cx - w * 0.22, cy - h * 0.18, cx + w * 0.22, cy + h * 0.18), fill=(255, 140, 40, 220))
+        dr.ellipse((cx - w * 0.12, cy - h * 0.12, cx + w * 0.12, cy + h * 0.08), fill=(255, 220, 120, 230))
+    elif kind == "hay":
+        cx, cy = x + w / 2, y + h / 2
+        dr.ellipse((cx - w * 0.45, cy - h * 0.2, cx + w * 0.45, cy + h * 0.45), fill=sh)
+        dr.rounded_rectangle((cx - w * 0.42, cy - h * 0.35, cx + w * 0.42, cy + h * 0.3), radius=16, fill=(222, 186, 96), outline=(150, 116, 50), width=3)
+    elif kind == "cave":
+        dr.ellipse((x - w * 0.1, y + h * 0.05, x + w * 1.1, y + h * 1.1), fill=(20, 16, 14, 245))
+        dr.ellipse((x + w * 0.1, y + h * 0.3, x + w * 0.9, y + h * 1.05), fill=(6, 4, 4, 255))
+    elif kind == "well":
+        cx, cy = x + w / 2, y + h / 2
+        dr.ellipse((cx - w * 0.42, cy - h * 0.2, cx + w * 0.42, cy + h * 0.42), fill=sh)
+        dr.ellipse((cx - w * 0.38, cy - h * 0.3, cx + w * 0.38, cy + h * 0.3), fill=(140, 136, 128), outline=(70, 66, 60), width=3)
+        dr.ellipse((cx - w * 0.25, cy - h * 0.18, cx + w * 0.25, cy + h * 0.15), fill=(30, 50, 70))
+    elif kind == "stall":
+        dr.rectangle((x + 4, y + h - 6, x + w - 4, y + h + 6), fill=sh)
+        shade_box(dr, x + 4, y + h * 0.45, x + w - 4, y + h - 4, (150, 108, 64), (178, 136, 86))
+        for i in range(6):
+            dr.rectangle((x + i * w / 6, y, x + (i + 1) * w / 6, y + h * 0.4), fill=(220, 90, 70) if i % 2 else (245, 235, 215))
+
+
+def paste_cut(im, path, box, flip):
+    """Paste a cut-out to fill the box's width, feet on the box's bottom; returns the pasted RGBA and its corner."""
+    q = Image.open(PROPDIR + path + ".png").convert("RGBA")
+    bb = q.getchannel("A").point(lambda a: 255 if a > 128 else 0).getbbox(); q = q.crop(bb)
+    if flip: q = ImageOps.mirror(q)
+    x0, y0, x1, y1 = box
+    w = int((x1 - x0) * 1.06); h = int(q.height * w / q.width)
+    h = int(min(max(h, (y1 - y0) * 1.12), max((y1 - y0) * 1.5, PX * 1.6)))  # always covers its box, never a tower
+    q = q.resize((w, h), Image.LANCZOS)
+    X, Y = int((x0 + x1) / 2 - w / 2), int(y1 - h + PX * 0.15)
+    # soft contact shadow
+    m = int(PX * 0.5); shadow = Image.new("RGBA", (w + 2 * m, int(PX * 0.6) + 2 * m), (0, 0, 0, 0)); sd = ImageDraw.Draw(shadow)
+    sd.ellipse((m + w * 0.05, m, m + w * 0.98, m + PX * 0.6), fill=(0, 0, 0, 90))
+    im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(PX * 0.15)), (X - m, int(y1 - PX * 0.35) - m))
+    im.alpha_composite(q, (X, Y))
+    return q, X, Y
+
+
+# ---------------------------------------------------------------- one map
+def build(mid, pats):
+    d = json.load(open(f"data/maps/{mid}.json")); L = d["legend"]; rows = d["rows"]
+    th, tw = len(rows), len(rows[0]); A = APRON
+    region, cuts = REGION.get(mid, ("puddle", []))
+    raw = [[L.get(c, "grass") for c in r] for r in rows]
+    # ground under solids: the commonest ground next to it
+    inside = any(k == "iwall" for r in raw for k in r)
+    kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
+    if inside: kinds = [["plank" if k == "path" else k for k in r] for r in kinds]
+    elif region == "frost": kinds = [["ice" if raw[y][x] == "plank" else k for x, k in enumerate(r)] for y, r in enumerate(kinds)]
+    mid_now[0] = mid
+    TREE = {"tree", "pines"}
+    trees = [(x, y, raw[y][x]) for y in range(th) for x in range(tw) if raw[y][x] in TREE]
+    DEFAULT = {"frost": "snow", "sun": "sand", "gloam": "cobble", "sunk": "cobble", "reef": "grass"}.get(region, "grass")
+    # lone rock tiles are boulders on the ground around them, not patches of rock
+    boulders = []
+    for y in range(th):
+        for x in range(tw):
+            if kinds[y][x] == "rock" and not any(0 <= y + dy < th and 0 <= x + dx < tw and kinds[y + dy][x + dx] == "rock" for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0))):
+                near = [kinds[yy][xx] for yy in range(max(0, y - 1), min(th, y + 2)) for xx in range(max(0, x - 1), min(tw, x + 2)) if kinds[yy][xx] != "rock"]
+                kinds[y][x] = max(set(near), key=near.count) if near else "grass"; boulders.append((x, y))
+    for y in range(th):
+        for x in range(tw):
+            if raw[y][x] in SOLID or raw[y][x] in TREE:
+                near = [kinds[yy][xx] for yy in range(max(0, y - 2), min(th, y + 3)) for xx in range(max(0, x - 2), min(tw, x + 3)) if raw[yy][xx] not in SOLID and raw[yy][xx] not in TREE]
+                if any(k not in ("cloud", "water") for k in near): near = [k for k in near if k not in ("cloud", "water")]
+                touch = [kinds[y + dy][x + dx] for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] not in SOLID and raw[y + dy][x + dx] not in TREE and kinds[y + dy][x + dx] not in ("cloud", "water")]
+                if touch: near = touch
+                kinds[y][x] = max(set(near), key=near.count) if near else DEFAULT
+    kinds = [[k if k in ORDER else "grass" for k in r] for r in kinds]
+    # apron: repeat the edge ground outwards
+    K = np.array(kinds, object); K = np.pad(K, A, mode="edge")
+    TH, TW = th + 2 * A, tw + 2 * A
+    H, W = TH * PX, TW * PX
+    # soft organic masks at low res, then blend full-res textures
+    lo = 24
+    yy, xx = np.mgrid[0:TH * lo, 0:TW * lo].astype(np.float32)
+    wy = yy + noise(TH * lo, TW * lo, lo * 2, 1) * lo * 0.55; wx = xx + noise(TH * lo, TW * lo, lo * 2, 2) * lo * 0.55
+    present = [k for k in ORDER if (K == k).any()]
+    masks = {}
+    for k in present:
+        m = np.kron((K == k).astype(np.float32), np.ones((lo, lo), np.float32))
+        if k in ("plank", "ice"): masks[k] = gaussian_filter(m, lo * 0.08); continue  # built or flat: crisp, exactly on its tiles
+        masks[k] = map_coordinates(gaussian_filter(m, lo * 0.3), [wy, wx], order=1, mode="nearest")
+    stack = np.stack([masks[k] for k in present]); stack = (stack / (stack.max(0, keepdims=True) + 1e-6)) ** 8; stack /= stack.sum(0, keepdims=True) + 1e-6
+    out = np.zeros((H, W, 3), np.float32)
+    for i, k in enumerate(present):
+        src = k if k in pats else {"snow": "sand", "iwall": "plank", "cavefloor": "rock", "cliff": "rock", "pines": "tree", "tree": "pines",
+                                   "plank": "path", "cloud": "water", "sand": "path", "ice": "water"}.get(k, "grass")
+        if src not in pats: src = "grass"
+        tex = planks(H, W, region) if k == "plank" else ice(H, W) if k == "ice" else quilt(H, W, pats[src], k, region)
+        lum = tex.mean(-1); low = gaussian_filter(lum, PX * 0.45); tex = tex * ((low.mean() + (low - low.mean()) * 0.3) / np.maximum(low, 1))[..., None]  # flatten broad light bands, keep colour
+        wgt = np.asarray(Image.fromarray((stack[i] * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32)[..., None] / 255
+        out += tex * wgt
+    # ambient shading: darken ground next to rock, cliff, trees and solids
+    occl = np.zeros((TH, TW), np.float32)
+    for y in range(th):
+        for x in range(tw):
+            if raw[y][x] in SOLID - {"cave"} or kinds[y][x] in ("rock", "cliff", "tree", "pines"): occl[y + A, x + A] = 1
+    occl = np.asarray(Image.fromarray((occl * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
+    occl = gaussian_filter(occl, PX * 0.35)
+    out *= (1 - 0.18 * occl)[..., None]
+    out *= (1 + noise(H, W, PX // 2, 9) * 0.06)[..., None]
+    im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
+    S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
+    # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
+    WALL = {"iwall", "stonewall"}
+    def is_wall(tx, ty):  # in full (apron) tile coords
+        if inside and not (A <= ty < A + th and A <= tx < A + tw): return True
+        ey, ex = min(max(ty - A, 0), th - 1), min(max(tx - A, 0), tw - 1)
+        return S[ey, ex] in WALL
+    wl = Image.new("RGBA", im.size, (0, 0, 0, 0)); wd = ImageDraw.Draw(wl)
+    base = {"gloam": (100, 102, 108), "sunk": (70, 96, 100), "sun": (192, 152, 106), "tide": (126, 98, 70), "ember": (92, 88, 84)}.get(region, (134, 124, 110))
+    bw, bh = int(PX * 0.6), int(PX * 0.32)
+    for ty in range(TH):
+        for tx in range(TW):
+            if not is_wall(tx, ty): continue
+            X0, Y0, X1, Y1 = tx * PX, ty * PX, (tx + 1) * PX, (ty + 1) * PX
+            for ry in range(Y0 // bh, Y1 // bh + 1):
+                off = (bw // 2) if ry % 2 else 0
+                for rx in range((X0 - off) // bw, (X1 - off) // bw + 1):
+                    bx0, by0 = rx * bw + off, ry * bh
+                    v = (hash((rx, ry)) % 25) - 12
+                    c0, c1 = max(X0, bx0), min(X1, bx0 + bw); r0, r1 = max(Y0, by0), min(Y1, by0 + bh)
+                    if c1 > c0 and r1 > r0: wd.rectangle((c0, r0, c1 - 1, r1 - 1), fill=tuple(int(c + v) for c in base))
+                    if X0 <= bx0 < X1: wd.line((bx0, r0, bx0, r1), fill=tuple(int(c * 0.55) for c in base), width=3)
+                if Y0 <= ry * bh < Y1: wd.line((X0, ry * bh, X1, ry * bh), fill=tuple(int(c * 0.55) for c in base), width=3)
+            if not is_wall(tx, ty - 1): wd.rectangle((X0, Y0, X1, Y0 + 7), fill=tuple(min(255, int(c * 1.3)) for c in base))
+            if not is_wall(tx, ty + 1) and not (inside and ty + 1 >= TH): wd.rectangle((X0, Y1, X1, Y1 + int(PX * 0.22)), fill=(0, 0, 0, 70))
+    im.alpha_composite(wl)
+    # piers and decks: a dark rail where planks meet water
+    rl = ImageDraw.Draw(im)
+    for y in range(th):
+        for x in range(tw):
+            if kinds[y][x] != "plank" or inside: continue
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < tw and 0 <= ny < th and kinds[ny][nx] == "water":
+                    X0, Y0 = (x + A) * PX, (y + A) * PX
+                    seg = {(1, 0): (X0 + PX - 6, Y0, X0 + PX, Y0 + PX), (-1, 0): (X0, Y0, X0 + 6, Y0 + PX), (0, 1): (X0, Y0 + PX - 6, X0 + PX, Y0 + PX), (0, -1): (X0, Y0, X0 + PX, Y0 + 6)}[(dx, dy)]
+                    rl.rectangle(seg, fill=(84, 56, 32))
+    fronts = []; ci = 0; ops = []  # (bottom px, order, draw) painted back to front
+    def rects(mask):
+        """Split a mask into rectangles, biggest first (so L-shapes become two buildings, not one over the corner)."""
+        m = mask.copy(); out = []
+        while m.any():
+            best = None
+            ys, xs = np.nonzero(m)
+            for y0, x0 in zip(ys, xs):
+                w = 0
+                while x0 + w < m.shape[1] and m[y0, x0 + w]: w += 1
+                h = 0
+                while y0 + h < m.shape[0] and m[y0 + h, x0:x0 + w].all(): h += 1
+                for ww in range(w, 0, -1):
+                    hh = 0
+                    while y0 + hh < m.shape[0] and m[y0 + hh, x0:x0 + ww].all(): hh += 1
+                    if not best or ww * hh > best[0]: best = (ww * hh, x0, y0, ww, hh)
+            _, x0, y0, w, h = best; m[y0:y0 + h, x0:x0 + w] = False; out.append((x0, y0, w, h))
+        return out
+    tents = (S == "tent")
+    near_tent = np.zeros_like(tents)
+    for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)): near_tent |= np.roll(np.roll(tents, dy, 0), dx, 1)
+    tent_mask = tents | ((S == "door") & near_tent)
+    house_mask = np.isin(S, ["roof", "wall"]) | ((S == "door") & ~near_tent)
+    # a door with no roof or wall touching it is a door in a wall or rock: drawn as a door
+    lab, n = cc_label(house_mask)
+    for sl in find_objects(lab):
+        part = house_mask[sl] & (lab[sl] > 0)
+        if not np.isin(S[sl][part], ["roof", "wall"]).any():
+            for ty in range(sl[0].start, sl[0].stop):
+                for tx in range(sl[1].start, sl[1].stop):
+                    if house_mask[ty, tx]: house_mask[ty, tx] = False; ops.append(((ty + A + 1) * PX, len(ops), lambda tx=tx, ty=ty: draw_small(im, "door", (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
+    tent_pool = ["frostmoor/ger_a", "frostmoor/ger_b"] if region == "frost" else TENTS
+    big = [(house_mask, cuts), (tent_mask, tent_pool), (S == "boiler", MACHINES if region == "clang" else None)]
+    for mask, pool in big:
+        if pool is tent_pool:
+            labt, _ = cc_label(mask); shapes = [(sl[1].start, sl[0].start, sl[1].stop - sl[1].start, sl[0].stop - sl[0].start) for sl in find_objects(labt)]
+        else: shapes = rects(mask)
+        for (x0, y0, w, h) in shapes:
+            if pool is cuts and min(w, h) == 1 and max(w, h) >= 2 and mask.sum() > w * h:  # a thin strip beside a bigger building: a wall, not a squashed house
+                for ty in range(y0, y0 + h):
+                    for tx in range(x0, x0 + w): ops.append(((ty + A + 1) * PX, len(ops), lambda tx=tx, ty=ty: draw_small(im, "stonewall", (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
+                continue
+            if pool is cuts and region == "tide" and h >= 4: pool = ["tidewhistle/belltower"]
+            # long thin runs become a row (or column) of copies
+            n = max(1, round(w / max(h, 1) / 1.8)) if w >= h else max(1, round(h / max(w, 1) / 1.8))
+            for i in range(n):
+                if w >= h: bx0, bx1, by0, by1 = x0 + w * i / n, x0 + w * (i + 1) / n, y0, y0 + h
+                else: bx0, bx1, by0, by1 = x0, x0 + w, y0 + h * i / n, y0 + h * (i + 1) / n
+                box = ((bx0 + A) * PX, (by0 + A) * PX, (bx1 + A) * PX, (by1 + A) * PX)
+                if pool is None:
+                    k2 = "bell" if inside else "hotpool"
+                    ops.append((box[3], len(ops), lambda b=box, k2=k2: draw_small(im, k2, b[0], b[1], b[2] - b[0], b[3] - b[1], region))); continue
+                if not pool:
+                    ops.append((box[3], len(ops), lambda b=box: draw_small(im, "stonewall", b[0], b[1], b[2] - b[0], b[3] - b[1], region))); continue
+                path, flip = pool[ci % len(pool)], bool(ci % 2); ci += 1
+                if pool == ["tidewhistle/belltower"]: pool = cuts
+                def put(b=box, path=path, flip=flip):
+                    q, X, Y = paste_cut(im, path, b, flip)
+                    fronts.append((f"front{len(fronts)}.webp", q, X, Y, b[3]))
+                ops.append((box[3], len(ops), put))
+    for kind in ["fence", "crate", "flag", "shelf", "table", "bed", "well", "stall", "campfire", "hay", "cave"]:
+        lab, n = cc_label(S == kind)
+        for sl in find_objects(lab):
+            x0, y0, x1, y1 = (sl[1].start + A) * PX, (sl[0].start + A) * PX, (sl[1].stop + A) * PX, (sl[0].stop + A) * PX
+            k2 = "lens" if (kind == "table" and mid == "gl-lamproom") else kind
+            if kind == "fence" or (kind not in ("shelf", "table", "bed", "stall", "cave", "well") and not (y1 - y0 <= PX and x1 - x0 <= PX)):
+                for ty in range(sl[0].start, sl[0].stop):
+                    for tx in range(sl[1].start, sl[1].stop):
+                        if S[ty, tx] == kind:
+                            vert = kind == "fence" and ((ty > 0 and S[ty - 1, tx] == "fence") or (ty + 1 < th and S[ty + 1, tx] == "fence")) and not ((tx > 0 and S[ty, tx - 1] == "fence") or (tx + 1 < tw and S[ty, tx + 1] == "fence"))
+                            ops.append(((ty + A + 1) * PX, len(ops), lambda tx=tx, ty=ty, k=("vfence" if vert else kind): draw_small(im, k, (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
+            else:
+                ops.append((y1, len(ops), lambda b=(x0, y0, x1, y1), k2=k2: draw_small(im, k2, b[0], b[1], b[2] - b[0], b[3] - b[1], region)))
+    for bx, by in boulders:
+        ops.append(((by + A + 1) * PX, len(ops), lambda bx=bx, by=by: draw_small(im, "boulder", (bx + A) * PX, (by + A) * PX, PX, PX, region)))
+    for tx, ty, k in trees:
+        ops.append(((ty + A + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=k: draw_small(im, k, (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
+    # trees past the border too, where the map's edge is forest, so the woods carry on
+    for ty in range(TH):
+        for tx in range(TW):
+            if A <= ty < A + th and A <= tx < A + tw: continue
+            ey, ex = min(max(ty - A, 0), th - 1), min(max(tx - A, 0), tw - 1)
+            if raw[ey][ex] in ("tree", "pines"):
+                ops.append(((ty + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=raw[ey][ex]: draw_small(im, k, tx * PX, ty * PX, PX, PX, region)))
+    for _, _, f in sorted(ops, key=lambda o: (o[0], o[1])): f()
+    # write
+    dname = mid.replace("gl-", "")
+    os.makedirs(f"{OUT}/{dname}", exist_ok=True)
+    for f in glob.glob(f"{OUT}/{dname}/front*.webp"): os.remove(f)
+    im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=82, method=6)
+    fj = []
+    for fname, q, X, Y, foot in fronts:
+        q.save(f"{OUT}/{dname}/{fname}", quality=88, method=6)
+        fj.append({"f": fname, "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / PX, 6)})
+    json.dump(fj, open(f"{OUT}/{dname}/fronts.json", "w"))
+    idx = json.load(open(f"{OUT}/index.json"))
+    idx[mid] = {"dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "fronts": "fronts.json", "apron": A, "interim": True}
+    json.dump(idx, open(f"{OUT}/index.json", "w"), indent=1)
+    im.convert("RGB").resize((W // 4, H // 4)).save(f"/tmp/collage-{mid}.jpg", quality=80)
+    print(mid, tw, th, region, "fronts", len(fj), flush=True)
+
+
+if __name__ == "__main__":
+    ids = sys.argv[1:]
+    if not ids:
+        idx = json.load(open(f"{OUT}/index.json"))
+        ids = [os.path.basename(p)[:-5] for p in sorted(glob.glob("data/maps/gl-*.json"))]
+        ids = [m for m in ids if m not in idx or idx[m].get("interim")]
+    pats = harvest()
+    print({k: len(v) for k, v in pats.items()}, flush=True)
+    for k in pats:  # keep memory sane
+        if len(pats[k]) > 40: pats[k] = [pats[k][i] for i in RNG.choice(len(pats[k]), 40, replace=False)]
+    for mid in ids: build(mid, pats)

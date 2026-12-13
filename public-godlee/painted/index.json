@@ -527,5 +527,365 @@
   "S": 1,
   "ground": "ground.webp",
   "fronts": "fronts.json"
+ },
+ "gl-emberglen": {
+  "dir": "emberglen/",
+  "space": [
+   34,
+   24
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-harbour": {
+  "dir": "harbour/",
+  "space": [
+   34,
+   20
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-lamproom": {
+  "dir": "lamproom/",
+  "space": [
+   13,
+   10
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-bellhall": {
+  "dir": "bellhall/",
+  "space": [
+   13,
+   10
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-blacksand": {
+  "dir": "blacksand/",
+  "space": [
+   34,
+   20
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-brookside": {
+  "dir": "brookside/",
+  "space": [
+   34,
+   22
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-doors": {
+  "dir": "doors/",
+  "space": [
+   22,
+   9
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-eastroad": {
+  "dir": "eastroad/",
+  "space": [
+   40,
+   14
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-frostmoor": {
+  "dir": "frostmoor/",
+  "space": [
+   32,
+   22
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-frozenlake": {
+  "dir": "frozenlake/",
+  "space": [
+   34,
+   22
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-garden": {
+  "dir": "garden/",
+  "space": [
+   32,
+   22
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-gloam": {
+  "dir": "gloam/",
+  "space": [
+   34,
+   18
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-greywall": {
+  "dir": "greywall/",
+  "space": [
+   24,
+   12
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-icegorge": {
+  "dir": "icegorge/",
+  "space": [
+   28,
+   14
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-keep": {
+  "dir": "keep/",
+  "space": [
+   15,
+   12
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-kitemeadow": {
+  "dir": "kitemeadow/",
+  "space": [
+   34,
+   20
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-lowerworks": {
+  "dir": "lowerworks/",
+  "space": [
+   32,
+   20
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-mangroves": {
+  "dir": "mangroves/",
+  "space": [
+   34,
+   20
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-orchard": {
+  "dir": "orchard/",
+  "space": [
+   32,
+   22
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-qanat": {
+  "dir": "qanat/",
+  "space": [
+   16,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-ship": {
+  "dir": "ship/",
+  "space": [
+   20,
+   10
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-skyreef": {
+  "dir": "skyreef/",
+  "space": [
+   30,
+   20
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-spirecamp": {
+  "dir": "spirecamp/",
+  "space": [
+   26,
+   14
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-spiretop": {
+  "dir": "spiretop/",
+  "space": [
+   15,
+   12
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-springcave": {
+  "dir": "springcave/",
+  "space": [
+   14,
+   10
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-sunken": {
+  "dir": "sunken/",
+  "space": [
+   22,
+   14
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-sunmarch": {
+  "dir": "sunmarch/",
+  "space": [
+   32,
+   22
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-terraces": {
+  "dir": "terraces/",
+  "space": [
+   36,
+   24
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-tidewhistle": {
+  "dir": "tidewhistle/",
+  "space": [
+   34,
+   24
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-underroot": {
+  "dir": "underroot/",
+  "space": [
+   16,
+   10
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
  }
 }
