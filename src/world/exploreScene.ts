@@ -48,6 +48,8 @@ import { World3D, type Around, type Fig } from "../three/world3d";
 import { BasePanel } from "../ui/basePanel";
 import { TrainingScene } from "../ui/trainingScene";
 import { DerbyScene } from "../ui/derbyScene";
+import { IslandScene, MILESTONES } from "../ui/islandScene";
+import { FIELD_NOTES } from "../edition/fieldNotes";
 import { PaintedPlace, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
@@ -531,6 +533,24 @@ export class ExploreScene implements Scene, StoryHost {
   choose(prompt: string, options: { label: string; hint?: string }[], done: (i: number) => void): void { this.choiceDone = done; this.dialog.choose({ who: "narrator", name: "", text: prompt }, options); }
   /** Plays a cut scene over the world (unless they're switched off, or automated tests are driving without ?cut). */
   minigame(id: string, done: () => void): void {
+    if (id === "island") {
+      const form = Number(this.flags.glLight ?? 2), prevSp = Number(this.flags["isl.species"] ?? 0);
+      this.game.scenes.push(new IslandScene(this.rng, form, this.flags.island as string | undefined, (save, reached, species) => {
+        this.flags.island = save;
+        const news: string[] = [];
+        for (const m of reached) {
+          if (this.flags[`isl.${m}`]) continue;
+          this.flags[`isl.${m}`] = true;
+          const note = MILESTONES[m].note; if (!this.flags[`learned.${note}`]) { this.flags[`learned.${note}`] = true; const t = FIELD_NOTES.find((f) => f.id === note); if (t) news.push(t.name); }
+        }
+        this.flags["isl.species"] = species.length;
+        if (reached.length >= 4 && !this.flags.glCapIsland) { this.flags.glCapIsland = true; news.push("cap: Island Maker"); }
+        if (news.length) this.toast(`New: ${news.join(", ")}`);
+        else if (species.length > prevSp) this.toast(`${species.length} species on your island`);
+        this.refresh(); this.save("auto"); done();
+      }));
+      return;
+    }
     if (id !== "derby") { done(); return; }
     const best = Number(this.flags["rank.derby"] ?? 0);
     this.flags["found.derby"] = true;

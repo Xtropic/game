@@ -9975,16 +9975,61 @@
   ],
   "islandMaker": [
    {
-    "say": "",
-    "text": "A stone basin of clear water stands by the window. In the middle is a tiny island, no bigger than a dinner plate, with one tiny tree."
-   },
-   {
-    "say": "",
-    "text": "Carved round the rim, in old letters: MAKE."
-   },
-   {
-    "say": "",
-    "text": "Lee pokes the island. Nothing happens. Charlee sniffs the water and sneezes."
+    "if": {
+     "flag": "glIsland"
+    },
+    "then": [
+     {
+      "minigame": "island"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": "g30"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "A stone basin of clear water stands by the window. In the middle is a tiny island, no bigger than a dinner plate, with one tiny tree."
+       },
+       {
+        "say": "",
+        "text": "Carved round the rim, in old letters: MAKE."
+       },
+       {
+        "say": "",
+        "text": "Lee pokes the island. Nothing happens. Charlee sniffs the water and sneezes."
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "The stone basin by the window. The tiny island. The one tiny tree. MAKE, says the rim."
+       },
+       {
+        "say": "",
+        "text": "This time Lee doesn't poke it. He lets a little of the Old Light run down his fingers into the water."
+       },
+       {
+        "say": "",
+        "text": "The water shivers. The island rises a hair's breadth, and a tiny cloud forms over its tree."
+       },
+       {
+        "say": "",
+        "text": "Under MAKE, in smaller letters Lee hadn't noticed before: WHAT YOU MAKE HERE KEEPS THE RULES OF THE WORLD. BE KIND TO IT."
+       },
+       {
+        "set": {
+         "glIsland": true
+        }
+       },
+       {
+        "minigame": "island"
+       }
+      ]
+     }
+    ]
    }
   ],
   "mapRoom": [

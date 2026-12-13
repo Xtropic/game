@@ -87,9 +87,20 @@ def add(G):
         ], [n("The great lamp turns slowly, throwing its beam far out over the clouds.")]),
     ]
     S["islandMaker"] = [
-        n("A stone basin of clear water stands by the window. In the middle is a tiny island, no bigger than a dinner plate, with one tiny tree."),
-        n("Carved round the rim, in old letters: MAKE."),
-        n("Lee pokes the island. Nothing happens. Charlee sniffs the water and sneezes."),
+        iff({"flag": "glIsland"}, [{"minigame": "island"}], [
+            iff({"stage": "g30"}, [
+                n("A stone basin of clear water stands by the window. In the middle is a tiny island, no bigger than a dinner plate, with one tiny tree."),
+                n("Carved round the rim, in old letters: MAKE."),
+                n("Lee pokes the island. Nothing happens. Charlee sniffs the water and sneezes."),
+            ], [
+                n("The stone basin by the window. The tiny island. The one tiny tree. MAKE, says the rim."),
+                n("This time Lee doesn't poke it. He lets a little of the Old Light run down his fingers into the water."),
+                n("The water shivers. The island rises a hair's breadth, and a tiny cloud forms over its tree."),
+                n("Under MAKE, in smaller letters Lee hadn't noticed before: WHAT YOU MAKE HERE KEEPS THE RULES OF THE WORLD. BE KIND TO IT."),
+                sett(glIsland=True),
+                {"minigame": "island"},
+            ]),
+        ]),
     ]
     S["mapRoom"] = [
         iff({"stage": "g33"}, [
