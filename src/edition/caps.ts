@@ -38,6 +38,10 @@ export const CAPS: Cap[] = [
   { id: "skyreef", name: "Skyreef fog", body: "#eef2f6", lite: "#ffffff", dark: "#9ab4cc", pattern: "stripe", mark: "#6aa8e0", how: "Help a ropewalker, high above the fog.", got: has("glCapSkyreef") },
   { id: "owl", name: "Library owl", body: "#1e4a4a", lite: "#3a6e6a", dark: "#0e2a2a", pattern: "plain", mark: "#c8a040", how: "Find a library nobody has read in for a very long time.", got: has("glCapSunken") },
   { id: "island", name: "Island Maker", body: "#2e6a2a", lite: "#7ab04a", dark: "#0e2e5a", pattern: "dots", mark: "#d8b878", how: "Make an island with rivers, forest and more.", got: has("glCapIsland") },
+  { id: "hmm", name: "Pottle's Hmm", body: "#5a5a4a", lite: "#7a7a68", dark: "#34342a", pattern: "plain", mark: "#2a8a4a", how: "Reach Master rank in Mr Pottle Says.", got: has("glCapHmm") },
+  { id: "why", name: "Why? Why? Why?", body: "#c83a2a", lite: "#e8604a", dark: "#7a2018", pattern: "dots", mark: "#f08a3a", how: "Reach Master rank in Jude's Why Chain.", got: has("glCapWhy") },
+  { id: "prism", name: "Prism", body: "#3a4aa8", lite: "#6a7ad8", dark: "#1a2460", pattern: "stripe", mark: "#ffe070", how: "Reach Master rank in Light Bender.", got: has("glCapPrism") },
+  { id: "shadow", name: "Cave shadow", body: "#2a2420", lite: "#4a4038", dark: "#140f0c", pattern: "crust", mark: "#d8b878", how: "Reach Master rank in Shadow Cave.", got: has("glCapShadow") },
   { id: "starmap", name: "Star map", body: "#141a3a", lite: "#2a3466", dark: "#0a0e20", pattern: "stars", mark: "#ffffff", how: "Fill every page of Lee's field notes.", got: has("glCapStarmap") },
   { id: "professor", name: "Professor Lee", body: "#5a2a6a", lite: "#8a4a9a", dark: "#2a1234", pattern: "check", mark: "#f2c440", how: "Reach Master rank in every minigame.", got: has("glCapProf") },
 ];

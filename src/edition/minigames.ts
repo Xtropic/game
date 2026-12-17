@@ -8,7 +8,7 @@ export interface Minigame { id: string; name: string; note: string; }
 export const MINIGAMES: Minigame[] = [
   { id: "derby", name: "Isopod Derby", note: "Race Bap, Lee's rubber ducky isopod, down a plank track. Woodlice hurry over dry, bright ground and dawdle on damp moss." },
   { id: "pottle", name: "Mr Pottle Says", note: "Copy Mr Pottle's moves exactly. He will not smile." },
-  { id: "light", name: "Light Bender", note: "Bounce a beam with mirrors and bend it with lenses to hit the target." },
+  { id: "light", name: "Light Bender", note: "Turn mirrors and beam splitters until the beam lights every target." },
   { id: "cave", name: "Shadow Cave", note: "Work out what is really making the shadows on the wall." },
   { id: "why", name: "Jude's Why Chain", note: "Answer Jude's \"why?\" again, and again, and again, without making anything up." },
 ];

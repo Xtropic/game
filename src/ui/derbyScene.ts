@@ -94,9 +94,11 @@ export class DerbyScene implements Scene {
     this.draw();
   }
 
-  private finish(rank: number): void { if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(() => this.onDone(rank), 0); }
+  private gone = false;
+  private finish(rank: number): void { if (this.gone) return; this.gone = true; if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(() => this.onDone(rank), 0); }
 
   private draw(): void {
+    if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), r = this.race, bap = r.runners[0];
     g.rect(0, 0, W, H).fill(0x2a1e14);
     const laneH = Math.min(150, (H * 0.66) / LANES), top = Math.max(60, (H - laneH * LANES) / 2), unit = Math.max(14, W / 34), camX = Math.max(0, bap.x - 8);

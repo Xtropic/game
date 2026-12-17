@@ -91,6 +91,17 @@ def add(G):
         n("He reels in. On the hook: a single wellington boot. He pours the water out of it, nods at it with respect, and puts it on the pier beside the other one."),
         n("He now has a matching pair."),
         say("pottle", "Hmm!"),
+        choose("Mr Pottle taps his cap, then points at Lee. A game?",
+               opt("Play Mr Pottle Says", [{"minigame": "pottle"}]),
+               opt("Not now", [say("pottle", "Hmm.")])),
+    ]
+    S["bsJude"] = [
+        say("jude", "Lee! Lee! Why? Why? Why?"),
+        say(LEE, "Why what?"),
+        say("jude", "EVERYTHING."),
+        choose("Jude has his why face on.",
+               opt("Play Jude's Why Chain", [{"minigame": "why"}]),
+               opt("Not now", [say("jude", "Why not?")])),
     ]
     S["findLifeboat"] = [
         n("Hung on a peg in the net loft: a thick yellow woolly hat with LIFEBOAT knitted round the brim."),
@@ -522,6 +533,7 @@ def add(G):
         actor("hb-market", HB, 23, 5, "baker", [run("hbMarket")], None, "The fish market"),
         # Brookside
         actor("bs-grandad", BS, 9, 7, "grandad", [run("bsGrandad")], None, "Grandad"),
+        actor("bs-jude", BS, 11, 7, "jude", [run("bsJude")], {"stage": ["g20", "g21", "g22", "g23", "g24", "g25", "g26", "g28", "g29", "g30", "g32", "g33", "g34", "g35", "g36", "g37", "g38", "g39", "g40", "g41", "g42", "g43", "g44", "g45", "g46", "g47", "g48", "g49", "g50", "g51", "g52", "g53", "g54", "g55", "g56", "g57", "g58", "g59", "g60", "g61", "g62", "g63", "g64", "g65", "g66", "g67", "g68", "g69", "g80", "g81", "g82", "g83", "g84", "g85", "g86", "g87", "g88", "g89", "g90", "g91", "g92", "g93", "g94", "g95", "g96", "g97", "g98", "g99", "g100", "g101", "g102", "g103", "g104", "g105", "g106", "g107", "g109"]}, "Jude"),
         actor("bs-granny", BS, 5, 13, "granny", [run("bsGranny")], None, "Granny"),
         actor("bs-mill", BS, 19, 6, "fisher", [run("bsMill")], None, "Miller Dunn"),
         actor("bs-heron", BS, 16, 15, "glint", [run("bsHeron")], None, "A heron"),

@@ -525,10 +525,28 @@ def add(G):
         ]),
     ]
 
+    S["bench"] = [
+        n("A workbench full of spare mirrors and beam splitters from the lamp."),
+        say(LEE, "Light bounces off a mirror at the same angle it hits it. I can steer it anywhere with enough of these."),
+        choose("Play with the mirrors?",
+               opt("Play Light Bender", [{"minigame": "light"}]),
+               opt("Not now", [])),
+    ]
+    S["curvedwall"] = [
+        n("The lamp throws big shadows of the clutter onto the curved white wall."),
+        say(LEE, "A thinker called Plato told a story about people who only ever saw shadows on a cave wall. They thought the shadows were the real things."),
+        say(LEE, "Bet I can tell what something is just from its shadow."),
+        choose("Guess shapes from their shadows?",
+               opt("Play Shadow Cave", [{"minigame": "cave"}]),
+               opt("Not now", [])),
+    ]
+
     # ---------------- who stands where ----------------
     LATE = ["g31", "g32", "g33", "g34", "g35", "g36"]
     actors.extend([
         actor("lamp", LAMP, 8, 1, "glint", [run("lamp")], None, "The great lamp"),
+        actor("lamp-bench", LAMP, 2, 4, "glint", [run("bench")], None, "Mirrors on the bench"),
+        actor("lamp-wall", LAMP, 10, 5, "glint", [run("curvedwall")], None, "The curved wall"),
         actor("nan-lh", LH, 10, 7, "nan", [run("nanLH")], {"stage": ["g30"] + LATE}),
         actor("kade-boat", LH, 17, 19, "kade", [run("boat")], {"stage": ["g30", "g31", "g33", "g34", "g35", "g36"]}),
         actor("mayor-lh", LH, 14, 8, "mayor", [say("mayor", "ANNOUNCING... the weather! It's nice!")], {"flag": "chair.mayor"}),

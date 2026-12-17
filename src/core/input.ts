@@ -26,6 +26,7 @@ export const markPad = (): void => { if (padState.used) return; padState.used = 
 const NAMES: Record<string, [string, string]> = {
   confirm: ["Enter", "A"], space: ["Space", "A"], cancel: ["Esc", "B"], timing: ["T", "LT"], auto: ["B", "LB"], company: ["R", "Y"],
   notes: ["J", "LB"], ledger: ["L", "RB"], menu: ["Tab", "Menu"], sing: ["Q", "X"], hold: ["H", "Y"], run: ["Shift", "RT"], guide: ["G", "Menu > Guide"],
+  up: ["↑", "D-pad ↑"], down: ["↓", "D-pad ↓"], left: ["←", "D-pad ←"], right: ["→", "D-pad →"], move: ["Arrows", "D-pad"],
 };
 /** On a touch screen: the on-screen button (or the gesture) for an action. */
 const TAPS: Record<string, string> = {

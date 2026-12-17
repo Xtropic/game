@@ -36,7 +36,7 @@ BOXES = {
 PROPDIR = '/mnt/project-files/god-lee/props/'
 PROPS={'gl-greyvillage':['greyford/barn','greyford/farmhouse'],
  'gl-clanghammer':['clanghammer/enginehall','clanghammer/brickhouse','clanghammer/millhouse','clanghammer/stall_coal','clanghammer/stall_pots','clanghammer/boiler'],
- 'gl-lighthouse':['lighthouse/lighthouse','lighthouse/keeper_cottage']}
+ 'gl-lighthouse':['lighthouse/lighthouse_v3','lighthouse/keeper_cottage']}
 D=8
 def match(G, box, prop, sx, sy):
     x0,x1,y0,y1=box; pad=1.0

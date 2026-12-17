@@ -48,6 +48,8 @@ import { World3D, type Around, type Fig } from "../three/world3d";
 import { BasePanel } from "../ui/basePanel";
 import { TrainingScene } from "../ui/trainingScene";
 import { DerbyScene } from "../ui/derbyScene";
+import { LightScene, PottleScene, ShadowScene, WhyScene } from "../ui/miniScenes";
+import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
 import { PaintedPlace, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
@@ -551,15 +553,29 @@ export class ExploreScene implements Scene, StoryHost {
       }));
       return;
     }
-    if (id !== "derby") { done(); return; }
-    const best = Number(this.flags["rank.derby"] ?? 0);
-    this.flags["found.derby"] = true;
-    this.game.scenes.push(new DerbyScene(this.rng, best, (rank) => {
-      const names = ["", "Rookie", "Pro", "Expert", "Master", "Legend"];
-      if (rank > best) { this.flags["rank.derby"] = rank; this.toast(`Isopod Derby: ${names[rank]}!`); }
-      if (rank >= 4 && !this.flags.glCapDucky) this.flags.glCapDucky = true;
+    const game = MINIGAMES.find((m) => m.id === id);
+    if (!game) { done(); return; }
+    const best = Number(this.flags[`rank.${id}`] ?? 0);
+    this.flags[`found.${id}`] = true;
+    const CAPS: Record<string, string> = { derby: "glCapDucky", pottle: "glCapHmm", why: "glCapWhy", light: "glCapPrism", cave: "glCapShadow" };
+    const NOTE: Record<string, string> = { pottle: "workingmemory", light: "reflection", cave: "projection" };
+    /** Prizes, once each: Expert = two honey salves, Master = the game's cap, every game at Master = Professor Lee. */
+    const result = (rank: number, notes: string[] = []) => {
+      const names = ["", "Rookie", "Pro", "Expert", "Master", "Legend"], news: string[] = [];
+      if (rank > best) { this.flags[`rank.${id}`] = rank; news.push(`${game.name}: ${names[rank]}!`); }
+      if (rank >= 3 && !this.flags[`prize.${id}`]) { this.flags[`prize.${id}`] = true; this.flags["have.salve"] = Number(this.flags["have.salve"] ?? 0) + 2; news.push("2 honey salves"); }
+      if (rank >= 4 && !this.flags[CAPS[id]]) { this.flags[CAPS[id]] = true; for (const c of newCaps(this.flags)) news.push(`cap: ${c.name}`); }
+      if (rank >= 2 && NOTE[id]) notes = [...notes, NOTE[id]];
+      for (const n of notes) if (!this.flags[`learned.${n}`]) { this.flags[`learned.${n}`] = true; const t = FIELD_NOTES.find((f) => f.id === n); if (t) news.push(`note: ${t.name}`); }
+      if (!this.flags.glCapProf && MINIGAMES.every((m) => Number(this.flags[`rank.${m.id}`] ?? 0) >= 4)) { this.flags.glCapProf = true; newCaps(this.flags); news.push("PROFESSOR LEE cap"); }
+      if (news.length) this.toast(news.join(" · "));
       this.refresh(); this.save("auto"); done();
-    }));
+    };
+    if (id === "derby") this.game.scenes.push(new DerbyScene(this.rng, best, (r) => result(r)));
+    else if (id === "pottle") this.game.scenes.push(new PottleScene(this.rng, best, (r) => result(r)));
+    else if (id === "why") { const sc: WhyScene = new WhyScene(this.rng, best, (r) => result(r, sc.perfect)); this.game.scenes.push(sc); }
+    else if (id === "cave") this.game.scenes.push(new ShadowScene(this.rng, best, (r) => result(r)));
+    else if (id === "light") this.game.scenes.push(new LightScene(best, { cleared: Number(this.flags["lb.clr"] ?? 0), par: Number(this.flags["lb.par"] ?? 0) }, (r, rec) => { this.flags["lb.clr"] = rec.cleared; this.flags["lb.par"] = rec.par; result(r); }));
   }
 
   cutscene(id: string, done: () => void): void {

@@ -1227,6 +1227,32 @@
    "name": "The great lamp"
   },
   {
+   "id": "lamp-bench",
+   "map": "gl-lamproom",
+   "x": 2,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "bench"
+    }
+   ],
+   "name": "Mirrors on the bench"
+  },
+  {
+   "id": "lamp-wall",
+   "map": "gl-lamproom",
+   "x": 10,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "curvedwall"
+    }
+   ],
+   "name": "The curved wall"
+  },
+  {
    "id": "nan-lh",
    "map": "gl-lighthouse",
    "x": 10,
@@ -3137,6 +3163,100 @@
     }
    ],
    "name": "Grandad"
+  },
+  {
+   "id": "bs-jude",
+   "map": "gl-brookside",
+   "x": 11,
+   "y": 7,
+   "look": "jude",
+   "talk": [
+    {
+     "run": "bsJude"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g20",
+     "g21",
+     "g22",
+     "g23",
+     "g24",
+     "g25",
+     "g26",
+     "g28",
+     "g29",
+     "g30",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g109"
+    ]
+   },
+   "name": "Jude"
   },
   {
    "id": "bs-granny",
@@ -11666,6 +11786,64 @@
     ]
    }
   ],
+  "bench": [
+   {
+    "say": "",
+    "text": "A workbench full of spare mirrors and beam splitters from the lamp."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Light bounces off a mirror at the same angle it hits it. I can steer it anywhere with enough of these.\""
+   },
+   {
+    "choose": "Play with the mirrors?",
+    "options": [
+     {
+      "label": "Play Light Bender",
+      "do": [
+       {
+        "minigame": "light"
+       }
+      ]
+     },
+     {
+      "label": "Not now",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "curvedwall": [
+   {
+    "say": "",
+    "text": "The lamp throws big shadows of the clutter onto the curved white wall."
+   },
+   {
+    "say": "rhea",
+    "text": "\"A thinker called Plato told a story about people who only ever saw shadows on a cave wall. They thought the shadows were the real things.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Bet I can tell what something is just from its shadow.\""
+   },
+   {
+    "choose": "Guess shapes from their shadows?",
+    "options": [
+     {
+      "label": "Play Shadow Cave",
+      "do": [
+       {
+        "minigame": "cave"
+       }
+      ]
+     },
+     {
+      "label": "Not now",
+      "do": []
+     }
+    ]
+   }
+  ],
   "toTidewhistle": [
    {
     "fade": "Three days at sea, on the Wandering Gull."
@@ -17748,6 +17926,64 @@
    {
     "say": "pottle",
     "text": "\"Hmm!\""
+   },
+   {
+    "choose": "Mr Pottle taps his cap, then points at Lee. A game?",
+    "options": [
+     {
+      "label": "Play Mr Pottle Says",
+      "do": [
+       {
+        "minigame": "pottle"
+       }
+      ]
+     },
+     {
+      "label": "Not now",
+      "do": [
+       {
+        "say": "pottle",
+        "text": "\"Hmm.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "bsJude": [
+   {
+    "say": "jude",
+    "text": "\"Lee! Lee! Why? Why? Why?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Why what?\""
+   },
+   {
+    "say": "jude",
+    "text": "\"EVERYTHING.\""
+   },
+   {
+    "choose": "Jude has his why face on.",
+    "options": [
+     {
+      "label": "Play Jude's Why Chain",
+      "do": [
+       {
+        "minigame": "why"
+       }
+      ]
+     },
+     {
+      "label": "Not now",
+      "do": [
+       {
+        "say": "jude",
+        "text": "\"Why not?\""
+       }
+      ]
+     }
+    ]
    }
   ],
   "findLifeboat": [

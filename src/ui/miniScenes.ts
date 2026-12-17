@@ -25,7 +25,7 @@ abstract class MiniScene implements Scene {
   protected game!: Game;
   protected W = 800; protected H = 450;
   protected phase = "intro";
-  private gone = false;
+  protected gone = false;
   constructor(protected best: number, private onDone: (rank: number) => void) {}
   enter(game: Game): void { this.game = game; this.view.addChild(this.g, this.hud, this.foot); this.setup(); }
   exit(): void {}
@@ -43,7 +43,7 @@ abstract class MiniScene implements Scene {
   /** A shared intro card. */
   protected intro(title: string, body: string): void {
     this.g.rect(0, 0, this.W, this.H).fill({ color: 0x000000, alpha: 0.62 });
-    this.hud.text = `${title}\n\n${body}\n${this.best ? `Your best: ${rankName(this.best)}. ` : ""}Expert wins honey salves. Master wins a cap.\n\n${this.press()} to start · ${keyFor("cancel")} to leave`;
+    this.hud.text = `${title}\n\n${body}\n${this.best ? `Your best: ${rankName(this.best)}. ` : ""}Expert: 2 salves. Master: a cap.\n\n${this.press()} to start · ${keyFor("cancel")} to leave`;
     this.foot.text = "";
   }
   /** Up/down through a list of choices; returns the index chosen this frame, or -1. */
@@ -104,6 +104,7 @@ export class PottleScene extends MiniScene {
     this.draw();
   }
   private draw(): void {
+    if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), p = this.game2;
     g.rect(0, 0, W, H).fill(0x7aa8c8); g.rect(0, H * 0.62, W, H * 0.38).fill(0x5a8a3a); // sky, lawn
     g.rect(W * 0.2, H * 0.5, W * 0.6, H * 0.12).fill(0xc8b090); // his garden wall
@@ -116,7 +117,7 @@ export class PottleScene extends MiniScene {
     this.bubble.visible = !!showing?.hmm;
     if (showing?.hmm) { this.bubble.x = W * 0.32 - this.bubble.width / 2; this.bubble.y = H * 0.2 + 18 - this.bubble.height / 2; g.roundRect(W * 0.32 - 40, H * 0.2, 80, 36, 14).fill(0xffffff); g.poly([W * 0.32 - 6, H * 0.2 + 34, W * 0.32 + 6, H * 0.2 + 34, W * 0.32, H * 0.2 + 46]).fill(0xffffff); }
     this.foot.text = `${keyFor("up")} Tip   ${keyFor("left")} Hop   ${keyFor("right")} Spin   ${keyFor("down")} Bow`;
-    if (this.phase === "intro") { this.intro("MR POTTLE SAYS", `Mr Pottle does his moves. Copy them, in order, when he's finished.\nOnly copy the moves he does with a "Hmm." If he does one without it, leave it out.\nEach round, he adds one more.\nHint: most people can hold only about four to seven things in their head at once. Group them in little chunks, like "tip-hop, hop-spin", and you can hold more.`); this.place(); return; }
+    if (this.phase === "intro") { this.intro("MR POTTLE SAYS", "Copy his moves when he stops, but only the ones with a \"Hmm.\"\nTip: remember them in chunks of two or three."); this.place(); return; }
     this.hud.text = this.phase === "show" ? (showing ? `${showing.hmm ? "\"Hmm.\"" : "..."}   ${MOVE_NAME[showing.move]}` : "Watch Mr Pottle...")
       : this.phase === "copy" ? `Your turn: ${p.at} of ${p.seq.length}`
       : this.phase === "between" ? "\"Hmm!\" (He nods. That's a lot, for him.)"
@@ -181,6 +182,7 @@ export class WhyScene extends MiniScene {
     this.draw();
   }
   private draw(): void {
+    if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), w = this.w;
     g.rect(0, 0, W, H).fill(0x3a2a40); g.rect(0, H * 0.7, W, H * 0.3).fill(0x5a3a2a);
     g.circle(W * 0.12, H * 0.2, 46).fill(0xf08a3a); g.circle(W * 0.12, H * 0.27, 40).fill(0xf6d0b0); // Jude: bright ginger hair, face
@@ -188,7 +190,7 @@ export class WhyScene extends MiniScene {
     g.roundRect(W * 0.12 - 34, H * 0.27 + 36, 68, 50, 10).fill(0xc83a2a); // red jumper
     this.hideList();
     if (this.phase === "intro") {
-      this.intro("JUDE'S WHY CHAIN", "Jude has a question. Then another. Then another.\nPick the TRUE answer every time. The other two are made up, and Jude can always tell.\nFive \"why?\"s in a row, twice.");
+      this.intro("JUDE'S WHY CHAIN", "Jude asks why, again and again.\nPick the TRUE answer each time.");
       this.place(); return;
     }
     if (this.phase === "over") {
@@ -247,11 +249,12 @@ export class LightScene extends MiniScene {
       }
       if (this.ok() && at) { this.puzzle.turn(at.x, at.y); sfx.bump(); if (this.puzzle.solved()) { this.phase = "lit"; this.clock = 0; sfx.join();
         this.rec.cleared |= 1 << this.li; if (this.puzzle.turns <= this.pars[this.li]) this.rec.par |= 1 << this.li; } }
-    } else if (this.phase === "lit") { this.clock += dt; if (this.clock > 1.4 && this.ok()) { if (this.li + 1 >= LEVELS.length) this.phase = "over"; else { this.li++; this.load(); this.phase = "play"; } } }
+    } else if (this.phase === "lit") { if (this.inp.wasPressed("cancel")) { this.finish(this.rank()); return; } this.clock += dt; if (this.clock > 1.4 && this.ok()) { if (this.li + 1 >= LEVELS.length) this.phase = "over"; else { this.li++; this.load(); this.phase = "play"; } } }
     else if (this.ok() || this.inp.wasPressed("cancel")) this.finish(this.rank());
     this.draw();
   }
   private draw(): void {
+    if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), P = this.puzzle, rows = P.grid.length, cols = P.grid[0].length;
     g.rect(0, 0, W, H).fill(0x14161e);
     const cell = Math.floor(Math.min((W - 40) / cols, (H - 150) / rows)), ox = (W - cell * cols) / 2, oy = 76 + (H - 150 - cell * rows) / 2;
@@ -272,8 +275,8 @@ export class LightScene extends MiniScene {
       else if (c === "s" || c === "z") { const s = c === "s" ? 1 : -1; g.moveTo(X - r, Y + r * s).lineTo(X + r, Y - r * s).stroke({ color: 0x9ad8f0, width: 5, alpha: 0.75, cap: "round" }); }
     }));
     if (at && this.phase === "play") g.roundRect(ox + at.x * cell + 2, oy + at.y * cell + 2, cell - 4, cell - 4, 6).stroke({ color: 0xf2c440, width: 3 });
-    this.foot.text = `${keyFor("left")}${keyFor("right")}${keyFor("up")}${keyFor("down")} pick a mirror · ${keyFor("confirm")} turn it · ${keyFor("cancel")} leave`;
-    if (this.phase === "intro") { this.intro("LIGHT BENDER", "Turn the mirrors so the lamp's beam lights every green target.\nA mirror sends light off at the same angle it came in.\nThe pale blue glass is a beam splitter: half the light goes straight through, half bounces off.\nTry to solve each one in the fewest turns."); this.place(); return; }
+    this.foot.text = `${keyFor("move")} pick a mirror · ${keyFor("confirm")} turn it · ${keyFor("cancel")} leave`;
+    if (this.phase === "intro") { this.intro("LIGHT BENDER", "Turn the mirrors to light every green target.\nMirrors bounce light at the angle it hits. Blue glass splits it: half through, half bounced."); this.place(); return; }
     this.hud.text = this.phase === "over" ? `Every lamp lit!\nRank: ${rankName(this.rank())}\n\n${this.press()} to finish`
       : this.phase === "lit" ? `Lit! ${P.turns <= this.pars[this.li] ? "In the fewest turns." : `${P.turns} turns (it can be done in ${this.pars[this.li]}).`}${this.clock > 1.4 ? `  ${this.press()}` : ""}`
       : `Puzzle ${this.li + 1} of ${LEVELS.length} · turns ${P.turns}`;
@@ -309,7 +312,7 @@ export class ShadowScene extends MiniScene {
     this.draw();
   }
   private outline(o: Outline, x: number, y: number, size: number, col: number, alpha: number, flat = false): void {
-    const g = this.g, h = flat ? size * 0.55 : size;
+    const g = this.g, h = size; void flat; // floor shadows drawn true to shape, so a square stays square
     if (o === "circle") g.ellipse(x, y, size / 2, h / 2).fill({ color: col, alpha });
     else if (o === "square") g.rect(x - size / 2, y - h / 2, size, h).fill({ color: col, alpha });
     else if (o === "rect") g.rect(x - size * 0.75, y - h * 0.32, size * 1.5, h * 0.64).fill({ color: col, alpha });
@@ -330,6 +333,7 @@ export class ShadowScene extends MiniScene {
     }
   }
   private draw(): void {
+    if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), s = this.s;
     g.rect(0, 0, W, H).fill(0x1a1410);
     const wallX = W * 0.06, wallW = W * 0.4, wallY = H * 0.14, wallH = H * 0.42;
@@ -337,7 +341,7 @@ export class ShadowScene extends MiniScene {
     g.ellipse(wallX + wallW / 2, wallY + wallH + H * 0.16, wallW / 2, H * 0.12).fill(s.topLit ? 0x7a5a3a : 0x2a2018); // the floor patch under the overhead lamp
     this.hideList();
     if (this.phase === "intro") {
-      this.intro("SHADOW CAVE", "Something is hidden behind the lamp. All you can see is its shadow on the wall.\nWhat is it really?\nOne shadow can fool you: a ball, a tin and a log can all cast a round shadow. Light the overhead lamp to see a second shadow on the floor, but only if you need it.");
+      this.intro("SHADOW CAVE", "Name the object from its shadow on the wall.\nIf two answers cast the same shadow, light the overhead lamp. Only then!");
       this.place(); return;
     }
     if (this.phase === "over") {
@@ -358,7 +362,7 @@ export class ShadowScene extends MiniScene {
     // icons beside the object choices
     let yy = top; const per = (end - top) / items.length;
     items.forEach((_, i) => { const k = s.topLit ? i : i - 1; if (k >= 0) this.icon(rd.options[k], lx + lw - 30, yy + per / 2 - 4, 13); yy += per; });
-    this.foot.text = `${keyFor("up")}${keyFor("down")} choose · ${keyFor("confirm")} pick · ${keyFor("cancel")} leave`;
+    this.foot.text = `${keyFor("move")} choose · ${keyFor("confirm")} pick · ${keyFor("cancel")} leave`;
     this.foot.x = (W - this.foot.width) / 2; this.foot.y = H - this.foot.height - 14;
   }
 }
