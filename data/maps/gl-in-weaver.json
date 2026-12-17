@@ -1,0 +1,35 @@
+{
+ "id": "gl-in-weaver",
+ "name": "The weaver's house",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "########",
+  "#k__x__#",
+  "#______#",
+  "#_tt___#",
+  "#______#",
+  "####e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 4
+  }
+ ]
+}

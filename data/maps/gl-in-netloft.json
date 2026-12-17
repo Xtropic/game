@@ -1,0 +1,35 @@
+{
+ "id": "gl-in-netloft",
+ "name": "The net loft",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "########",
+  "#yy____#",
+  "#______#",
+  "#_t__xx#",
+  "#______#",
+  "####e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 4
+  }
+ ]
+}

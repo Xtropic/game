@@ -1,0 +1,35 @@
+{
+ "id": "gl-in-stilt2",
+ "name": "A stilt house",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#w___w#",
+  "#_____#",
+  "#__t_b#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 4
+  }
+ ]
+}

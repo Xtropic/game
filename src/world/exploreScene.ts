@@ -78,7 +78,7 @@ import type { Slot } from "../core/save";
 import { StoryRunner, holds, partyOf, type Actor, type KithGift, type Step, type Story, type StoryHost, type Where } from "../story/story";
 
 /** Where resting is free (home, friends), what an inn charges per wounded fighter, and how far a barn night heals. */
-const FREE_REST = new Set(["camp", "umes", "thornwick"]), INN_COST = 4, BARN_REST = 0.7;
+const FREE_REST = new Set(["camp", "umes", "thornwick", "gl-in-home", "gl-in-grans"]), INN_COST = 4, BARN_REST = 0.7;
 /** Days the company may wait at Thornwick for each turn of the story. */
 const WAIT_DAYS = 3;
 

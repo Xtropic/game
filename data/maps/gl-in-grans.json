@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-grans",
+ "name": "Grandad and Granny's cottage",
+ "music": "home",
+ "rest": true,
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#kkk_m__#",
+  "#_______#",
+  "#b__t___#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 4
+  }
+ ]
+}

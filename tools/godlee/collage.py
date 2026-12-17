@@ -56,6 +56,9 @@ REGION = {  # map -> (region grade, building cut-outs, extra tag)
     "gl-eastroad": ("puddle", ["frostmoor/storehouse"]), "gl-underroot": ("root", []),
     "gl-lamproom": ("puddle", []),
 }
+# the rooms behind town doors (tools/godlee/interiors.py writes which region each is in)
+_INJ = os.path.join(os.path.dirname(__file__), "interiors.json")
+if os.path.exists(_INJ): REGION.update({k: (v, []) for k, v in json.load(open(_INJ)).items()})
 SKIP = {("gl-lighthouse", "water")}  # its sea is painted as cloud
 TENTS = ["spirecamp/tent_a", "spirecamp/tent_b"]
 MACHINES = ["clanghammer/boiler"]
@@ -197,6 +200,15 @@ mid_now = [""]
 
 def _draw(dr, kind, x, y, w, h, region):
     sh = (0, 0, 0, 70)
+    if kind == "pot":  # a terracotta pot with a leafy plant
+        cx = x + w / 2
+        dr.ellipse((cx - w * 0.3, y + h * 0.85, cx + w * 0.3, y + h + 4), fill=sh)
+        dr.polygon([(cx - w * 0.22, y + h * 0.55), (cx + w * 0.22, y + h * 0.55), (cx + w * 0.16, y + h * 0.95), (cx - w * 0.16, y + h * 0.95)], fill=(176, 92, 58), outline=(110, 56, 36))
+        dr.rectangle((cx - w * 0.25, y + h * 0.5, cx + w * 0.25, y + h * 0.6), fill=(196, 108, 70), outline=(110, 56, 36))
+        for i, (ox, oy, r) in enumerate([(-0.18, 0.32, 0.2), (0.16, 0.3, 0.2), (0, 0.16, 0.22), (-0.05, 0.38, 0.18)]):
+            g = (52 + i * 12, 118 + i * 10, 58)
+            dr.ellipse((cx + w * ox - w * r, y + h * oy - h * r, cx + w * ox + w * r, y + h * oy + h * r), fill=g, outline=(30, 70, 34))
+        return
     if kind == "stonewall":
         dr.rectangle((x, y + h * 0.75, x + w, y + h + 6), fill=sh)
         base = (128, 124, 118) if region != "sun" else (196, 160, 112)
@@ -389,6 +401,11 @@ def build(mid, pats):
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
     if inside: kinds = [["plank" if k == "path" else k for k in r] for r in kinds]
+    pots = []
+    if inside:  # an indoor plant is a pot on the floor, not a patch of grass
+        floor = max(("plank", "cobble", "cavefloor", "sand"), key=lambda f: sum(r.count(f) for r in kinds))
+        pots = [(x, y) for y in range(th) for x in range(tw) if raw[y][x] == "flowers"]
+        for x, y in pots: kinds[y][x] = floor
     elif region == "frost": kinds = [["ice" if raw[y][x] == "plank" else k for x, k in enumerate(r)] for y, r in enumerate(kinds)]
     mid_now[0] = mid
     TREE = {"tree", "pines"}
@@ -454,6 +471,17 @@ def build(mid, pats):
     wl = Image.new("RGBA", im.size, (0, 0, 0, 0)); wd = ImageDraw.Draw(wl)
     base = {"gloam": (100, 102, 108), "sunk": (70, 96, 100), "sun": (192, 152, 106), "tide": (126, 98, 70), "ember": (92, 88, 84)}.get(region, (134, 124, 110))
     bw, bh = int(PX * 0.6), int(PX * 0.32)
+    band = None
+    if inside:  # each region's own walls: stilt-house boards, turf blocks, whitewash with painted beams, desert plaster and tile...
+        base, bw, bh, band = {
+            "tide": ((132, 96, 62), int(PX * 0.24), PX * 3, None), "reef": ((120, 104, 86), int(PX * 0.24), PX * 3, None),
+            "ember": ((98, 104, 66), int(PX * 0.9), int(PX * 0.45), None),
+            "cloud": ((232, 226, 212), PX * 3, PX * 3, (150, 52, 40)),
+            "sun": ((214, 184, 138), PX * 3, PX * 3, (40, 110, 160)),
+            "clang": ((152, 74, 56), int(PX * 0.42), int(PX * 0.2), None),
+            "frost": ((176, 150, 116), PX * 3, PX * 3, (170, 50, 50)),
+            "puddle": ((226, 220, 204), PX * 3, PX * 3, None),
+        }.get(region, (base, bw, bh, None))
     for ty in range(TH):
         for tx in range(TW):
             if not is_wall(tx, ty): continue
@@ -462,11 +490,25 @@ def build(mid, pats):
                 off = (bw // 2) if ry % 2 else 0
                 for rx in range((X0 - off) // bw, (X1 - off) // bw + 1):
                     bx0, by0 = rx * bw + off, ry * bh
-                    v = (hash((rx, ry)) % 25) - 12
+                    v = ((hash((rx, ry)) % 25) - 12) if bw < PX * 2 else ((hash((rx, ry)) % 7) - 3)  # plaster: barely any blocks
                     c0, c1 = max(X0, bx0), min(X1, bx0 + bw); r0, r1 = max(Y0, by0), min(Y1, by0 + bh)
                     if c1 > c0 and r1 > r0: wd.rectangle((c0, r0, c1 - 1, r1 - 1), fill=tuple(int(c + v) for c in base))
-                    if X0 <= bx0 < X1: wd.line((bx0, r0, bx0, r1), fill=tuple(int(c * 0.55) for c in base), width=3)
-                if Y0 <= ry * bh < Y1: wd.line((X0, ry * bh, X1, ry * bh), fill=tuple(int(c * 0.55) for c in base), width=3)
+                    if X0 <= bx0 < X1 and bw < PX * 2: wd.line((bx0, r0, bx0, r1), fill=tuple(int(c * 0.55) for c in base), width=3)
+                if Y0 <= ry * bh < Y1 and bw < PX * 2: wd.line((X0, ry * bh, X1, ry * bh), fill=tuple(int(c * 0.55) for c in base), width=3)
+            if bw >= PX * 2:  # plastered walls get their region's trim, so a big wall never reads as empty
+                if region in ("puddle", "frost", "cloud"):  # timber framing (Bhutanese beams are painted red-brown)
+                    beam = {"cloud": (120, 50, 36), "frost": (110, 70, 44)}.get(region, (92, 62, 40))
+                    if tx % 2 == 0: wd.rectangle((X0, Y0, X0 + int(PX * 0.14), Y1), fill=beam)
+                    if ty % 2 == 0: wd.rectangle((X0, Y0, X1, Y0 + int(PX * 0.12)), fill=beam)
+                    if region == "cloud" and ty % 2 == 1:  # a painted flower band
+                        for k in range(4): wd.ellipse((X0 + k * PX // 4 + 6, Y0 + PX // 2 - 10, X0 + k * PX // 4 + 26, Y0 + PX // 2 + 10), fill=((230, 170, 40), (60, 120, 170), (190, 60, 50), (70, 140, 80))[k])
+                elif region == "sun":  # bands of blue and white tiles
+                    if ty % 2 == 1:
+                        for k in range(4):
+                            for j in range(2):
+                                c = (40, 100, 160) if (k + j + tx) % 2 else (236, 232, 220)
+                                wd.rectangle((X0 + k * PX // 4, Y0 + PX // 3 + j * PX // 6, X0 + (k + 1) * PX // 4 - 2, Y0 + PX // 3 + (j + 1) * PX // 6 - 2), fill=c)
+            if band and not is_wall(tx, ty + 1): wd.rectangle((X0, Y1 - int(PX * 0.3), X1, Y1 - int(PX * 0.16)), fill=band)
             if not is_wall(tx, ty - 1): wd.rectangle((X0, Y0, X1, Y0 + 7), fill=tuple(min(255, int(c * 1.3)) for c in base))
             if not is_wall(tx, ty + 1) and not (inside and ty + 1 >= TH): wd.rectangle((X0, Y1, X1, Y1 + int(PX * 0.22)), fill=(0, 0, 0, 70))
     im.alpha_composite(wl)
@@ -556,6 +598,8 @@ def build(mid, pats):
                 ops.append((y1, len(ops), lambda b=(x0, y0, x1, y1), k2=k2: draw_small(im, k2, b[0], b[1], b[2] - b[0], b[3] - b[1], region)))
     for bx, by in boulders:
         ops.append(((by + A + 1) * PX, len(ops), lambda bx=bx, by=by: draw_small(im, "boulder", (bx + A) * PX, (by + A) * PX, PX, PX, region)))
+    for px_, py_ in pots:
+        ops.append(((py_ + A + 1) * PX - 1, len(ops), lambda tx=px_, ty=py_: draw_small(im, "pot", (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
     for tx, ty, k in trees:
         ops.append(((ty + A + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=k: draw_small(im, k, (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
     # trees past the border too, where the map's edge is forest, so the woods carry on

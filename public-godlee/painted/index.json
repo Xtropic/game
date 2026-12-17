@@ -887,5 +887,425 @@
   "fronts": "fronts.json",
   "apron": 3,
   "interim": true
+ },
+ "gl-in-home": {
+  "dir": "in-home/",
+  "space": [
+   11,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-bakery": {
+  "dir": "in-bakery/",
+  "space": [
+   11,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-mayor": {
+  "dir": "in-mayor/",
+  "space": [
+   9,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-gully": {
+  "dir": "in-gully/",
+  "space": [
+   9,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-pottle": {
+  "dir": "in-pottle/",
+  "space": [
+   9,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-salt": {
+  "dir": "in-salt/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-netloft": {
+  "dir": "in-netloft/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-fishmarket": {
+  "dir": "in-fishmarket/",
+  "space": [
+   9,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-mill": {
+  "dir": "in-mill/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-grans": {
+  "dir": "in-grans/",
+  "space": [
+   9,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-weaver": {
+  "dir": "in-weaver/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-monk": {
+  "dir": "in-monk/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-teafactory": {
+  "dir": "in-teafactory/",
+  "space": [
+   9,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-herder": {
+  "dir": "in-herder/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-ciderbarn": {
+  "dir": "in-ciderbarn/",
+  "space": [
+   9,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-grey1": {
+  "dir": "in-grey1/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-grey2": {
+  "dir": "in-grey2/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-grey3": {
+  "dir": "in-grey3/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-grey4": {
+  "dir": "in-grey4/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-foundry": {
+  "dir": "in-foundry/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-workshop": {
+  "dir": "in-workshop/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-reefhut": {
+  "dir": "in-reefhut/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-stilt1": {
+  "dir": "in-stilt1/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-stilt2": {
+  "dir": "in-stilt2/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-netmaker": {
+  "dir": "in-netmaker/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-turf1": {
+  "dir": "in-turf1/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-hotbread": {
+  "dir": "in-hotbread/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-turf2": {
+  "dir": "in-turf2/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-turf3": {
+  "dir": "in-turf3/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-windtower": {
+  "dir": "in-windtower/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-bluedoor": {
+  "dir": "in-bluedoor/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-brass": {
+  "dir": "in-brass/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-seedhouse": {
+  "dir": "in-seedhouse/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-ropehut": {
+  "dir": "in-ropehut/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-birdhut": {
+  "dir": "in-birdhut/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "fronts": "fronts.json",
+  "apron": 3,
+  "interim": true
  }
 }

@@ -123,7 +123,30 @@
   "founder": "Big Ada the founder",
   "reefkeeper": "Reef keeper Kai",
   "haldis": "Haldis the ropewalker",
-  "moss": "Moss"
+  "moss": "Moss",
+  "hbaker": "Mrs Crumb the baker",
+  "clerk": "The mayor's clerk",
+  "neighbour": "Mrs Gully",
+  "netter": "Bet the net-mender",
+  "monger": "Bryn the fishmonger",
+  "millwife": "Mrs Dunn",
+  "monk2": "Brother Tenzin",
+  "weaver": "Deki the weaver",
+  "herdgirl": "Yangchen, Dorji's daughter",
+  "teamaker": "Old Karma",
+  "pressman": "Cider Joe",
+  "apprentice": "Kai's apprentice",
+  "seedkeeper": "Roya's seed-keeper, Shirin",
+  "turfer": "Granny Sigrun",
+  "bakerem": "Hrafn the baker",
+  "stilt": "A stilt-house fisher",
+  "netmaker": "The net-maker",
+  "brass": "Parveen the brass-maker",
+  "windman": "Old Kaveh",
+  "rope": "Haldis's cousin Ivar",
+  "smelter": "A foundry hand",
+  "sneezer": "A sneezing neighbour",
+  "luteplayer": "The lute player"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -2787,9 +2810,9 @@
   },
   {
    "id": "or-hat",
-   "map": "gl-orchard",
-   "x": 23,
-   "y": 4,
+   "map": "gl-in-ciderbarn",
+   "x": 6,
+   "y": 2,
    "look": "glint",
    "talk": [
     {
@@ -2910,9 +2933,9 @@
   },
   {
    "id": "mg-hat",
-   "map": "gl-mangroves",
-   "x": 27,
-   "y": 10,
+   "map": "gl-in-reefhut",
+   "x": 5,
+   "y": 2,
    "look": "glint",
    "talk": [
     {
@@ -2922,7 +2945,7 @@
    "when": {
     "not": "hat.tidewhistle"
    },
-   "name": "The reef keeper's door"
+   "name": "A hook by the door"
   },
   {
    "id": "te-monk",
@@ -3124,9 +3147,9 @@
   },
   {
    "id": "hb-hat",
-   "map": "gl-harbour",
-   "x": 10,
-   "y": 5,
+   "map": "gl-in-netloft",
+   "x": 6,
+   "y": 2,
    "look": "glint",
    "talk": [
     {
@@ -3141,7 +3164,7 @@
   {
    "id": "hb-market",
    "map": "gl-harbour",
-   "x": 23,
+   "x": 21,
    "y": 5,
    "look": "baker",
    "talk": [
@@ -3490,6 +3513,658 @@
     "not": "hat.sunken"
    },
    "name": "A jar on the bottom shelf"
+  },
+  {
+   "id": "in-home-cot",
+   "map": "gl-in-home",
+   "x": 4,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inHomeCot"
+    }
+   ],
+   "name": "Loughlan's cot"
+  },
+  {
+   "id": "in-home-chair",
+   "map": "gl-in-home",
+   "x": 8,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inHomeChair"
+    }
+   ],
+   "name": "Daddy's armchair"
+  },
+  {
+   "id": "in-home-wall",
+   "map": "gl-in-home",
+   "x": 3,
+   "y": 1,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inHomeWall"
+    }
+   ],
+   "name": "Jude's wall"
+  },
+  {
+   "id": "in-home-desk",
+   "map": "gl-in-home",
+   "x": 9,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inHomeDesk"
+    }
+   ],
+   "name": "Mum's desk"
+  },
+  {
+   "id": "in-home-bed",
+   "map": "gl-in-home",
+   "x": 2,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inHomeBed"
+    }
+   ],
+   "name": "Lee's bed"
+  },
+  {
+   "id": "in-baker",
+   "map": "gl-in-bakery",
+   "x": 6,
+   "y": 3,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inBakery"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g0",
+     "g4",
+     "g5",
+     "g6",
+     "g7",
+     "g10",
+     "g11",
+     "g12",
+     "g13",
+     "g14",
+     "g15",
+     "g16",
+     "g17",
+     "g18",
+     "g19",
+     "g20",
+     "g21",
+     "g22",
+     "g23",
+     "g24",
+     "g25",
+     "g26",
+     "g27",
+     "g28",
+     "g29",
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110",
+     "g111",
+     "g112",
+     "g113",
+     "g114",
+     "g115",
+     "g116",
+     "g117",
+     "g118",
+     "g119"
+    ]
+   },
+   "name": "Mrs Crumb"
+  },
+  {
+   "id": "in-clerk",
+   "map": "gl-in-mayor",
+   "x": 5,
+   "y": 4,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "inMayorHouse"
+    }
+   ],
+   "name": "The mayor's clerk"
+  },
+  {
+   "id": "in-gully",
+   "map": "gl-in-gully",
+   "x": 5,
+   "y": 2,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inGully"
+    }
+   ],
+   "name": "Mrs Gully"
+  },
+  {
+   "id": "in-pottle-boots",
+   "map": "gl-in-pottle",
+   "x": 4,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inPottleHome"
+    }
+   ],
+   "name": "The boots"
+  },
+  {
+   "id": "in-pottle-kettle",
+   "map": "gl-in-pottle",
+   "x": 2,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inPottleKettle"
+    }
+   ],
+   "name": "The kettle"
+  },
+  {
+   "id": "in-salt",
+   "map": "gl-in-salt",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inSaltHut"
+    }
+   ],
+   "name": "The ship in a bottle"
+  },
+  {
+   "id": "in-netter",
+   "map": "gl-in-netloft",
+   "x": 4,
+   "y": 2,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inNetLoft"
+    }
+   ],
+   "name": "Bet the net-mender"
+  },
+  {
+   "id": "in-monger",
+   "map": "gl-in-fishmarket",
+   "x": 5,
+   "y": 3,
+   "look": "tidewhistler2",
+   "talk": [
+    {
+     "run": "inFishMarket"
+    }
+   ],
+   "name": "Bryn the fishmonger"
+  },
+  {
+   "id": "in-miller",
+   "map": "gl-in-mill",
+   "x": 3,
+   "y": 4,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inMill"
+    }
+   ],
+   "name": "Mrs Dunn"
+  },
+  {
+   "id": "in-trophies",
+   "map": "gl-in-grans",
+   "x": 3,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inGrandadsTV"
+    }
+   ],
+   "name": "The mantelpiece"
+  },
+  {
+   "id": "in-granny-tin",
+   "map": "gl-in-grans",
+   "x": 6,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inGrannyTin"
+    }
+   ],
+   "name": "Granny's biscuit tin"
+  },
+  {
+   "id": "in-weaver",
+   "map": "gl-in-weaver",
+   "x": 5,
+   "y": 3,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inWeaver"
+    }
+   ],
+   "name": "Deki the weaver"
+  },
+  {
+   "id": "in-monk",
+   "map": "gl-in-monk",
+   "x": 4,
+   "y": 2,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "inMonkHouse"
+    }
+   ],
+   "name": "Brother Tenzin"
+  },
+  {
+   "id": "in-teamaker",
+   "map": "gl-in-teafactory",
+   "x": 4,
+   "y": 2,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inTeaHouse"
+    }
+   ],
+   "name": "Old Karma"
+  },
+  {
+   "id": "in-herder",
+   "map": "gl-in-herder",
+   "x": 3,
+   "y": 3,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "inHerderHut"
+    }
+   ],
+   "name": "Yangchen"
+  },
+  {
+   "id": "in-pressman",
+   "map": "gl-in-ciderbarn",
+   "x": 6,
+   "y": 4,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "inCiderBarn"
+    }
+   ],
+   "name": "Cider Joe"
+  },
+  {
+   "id": "in-grey1",
+   "map": "gl-in-grey1",
+   "x": 3,
+   "y": 3,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inGrey1"
+    }
+   ],
+   "name": "A villager"
+  },
+  {
+   "id": "in-grey2",
+   "map": "gl-in-grey2",
+   "x": 3,
+   "y": 3,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "inGrey2"
+    }
+   ],
+   "name": "A villager"
+  },
+  {
+   "id": "in-grey3",
+   "map": "gl-in-grey3",
+   "x": 3,
+   "y": 3,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inGrey3"
+    }
+   ],
+   "name": "A villager"
+  },
+  {
+   "id": "in-grey4",
+   "map": "gl-in-grey4",
+   "x": 3,
+   "y": 3,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "inGrey4"
+    }
+   ],
+   "name": "A villager"
+  },
+  {
+   "id": "in-smelter",
+   "map": "gl-in-foundry",
+   "x": 4,
+   "y": 3,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "inFoundry"
+    }
+   ],
+   "name": "A foundry hand"
+  },
+  {
+   "id": "in-riveter",
+   "map": "gl-in-workshop",
+   "x": 5,
+   "y": 4,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "inWorkshop"
+    }
+   ],
+   "name": "A riveter"
+  },
+  {
+   "id": "in-keeper",
+   "map": "gl-in-reefhut",
+   "x": 3,
+   "y": 3,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "inReefHut"
+    }
+   ],
+   "name": "Kai's apprentice"
+  },
+  {
+   "id": "in-stilt1",
+   "map": "gl-in-stilt1",
+   "x": 4,
+   "y": 2,
+   "look": "tidewhistler1",
+   "talk": [
+    {
+     "run": "inStilt1"
+    }
+   ],
+   "name": "A stilt-house fisher"
+  },
+  {
+   "id": "in-stilt2",
+   "map": "gl-in-stilt2",
+   "x": 3,
+   "y": 2,
+   "look": "tidewhistler2",
+   "talk": [
+    {
+     "run": "inStilt2"
+    }
+   ],
+   "name": "A stilt-house fisher"
+  },
+  {
+   "id": "in-netmaker",
+   "map": "gl-in-netmaker",
+   "x": 5,
+   "y": 3,
+   "look": "tidewhistler1",
+   "talk": [
+    {
+     "run": "inNetMaker"
+    }
+   ],
+   "name": "The net-maker"
+  },
+  {
+   "id": "in-turf1",
+   "map": "gl-in-turf1",
+   "x": 4,
+   "y": 3,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inTurfKnit"
+    }
+   ],
+   "name": "Granny Sigrun"
+  },
+  {
+   "id": "in-hotbread",
+   "map": "gl-in-hotbread",
+   "x": 4,
+   "y": 3,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "inHotBread"
+    }
+   ],
+   "name": "Hrafn the baker"
+  },
+  {
+   "id": "in-turf2",
+   "map": "gl-in-turf2",
+   "x": 4,
+   "y": 3,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inSneeze"
+    }
+   ],
+   "name": "A sneezing neighbour"
+  },
+  {
+   "id": "in-turf3",
+   "map": "gl-in-turf3",
+   "x": 4,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inWarmTurf"
+    }
+   ],
+   "name": "The warm floor"
+  },
+  {
+   "id": "in-windman",
+   "map": "gl-in-windtower",
+   "x": 4,
+   "y": 2,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "inWindTower"
+    }
+   ],
+   "name": "Old Kaveh"
+  },
+  {
+   "id": "in-lute",
+   "map": "gl-in-bluedoor",
+   "x": 3,
+   "y": 2,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "inBlueDoor"
+    }
+   ],
+   "name": "The lute player"
+  },
+  {
+   "id": "in-brass",
+   "map": "gl-in-brass",
+   "x": 5,
+   "y": 3,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inBrass"
+    }
+   ],
+   "name": "Parveen the brass-maker"
+  },
+  {
+   "id": "in-gardener",
+   "map": "gl-in-seedhouse",
+   "x": 5,
+   "y": 4,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "inGardenHouse"
+    }
+   ],
+   "name": "Shirin the seed-keeper"
+  },
+  {
+   "id": "in-rope",
+   "map": "gl-in-ropehut",
+   "x": 4,
+   "y": 3,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "inRopeHut"
+    }
+   ],
+   "name": "Ivar the rope-maker"
+  },
+  {
+   "id": "in-birdhut",
+   "map": "gl-in-birdhut",
+   "x": 4,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "inBirdHut"
+    }
+   ],
+   "name": "The soup pot"
   }
  ],
  "steps": [
@@ -4032,32 +4707,6 @@
   {
    "map": "gl-tidewhistle",
    "at": [
-    6,
-    10
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A stilt house. Wet socks are drying on every bell."
-    }
-   ]
-  },
-  {
-   "map": "gl-tidewhistle",
-   "at": [
-    25,
-    10
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A stilt house. Someone inside is bailing out water with a teapot."
-    }
-   ]
-  },
-  {
-   "map": "gl-tidewhistle",
-   "at": [
     7,
     16
    ],
@@ -4065,19 +4714,6 @@
     {
      "say": "",
      "text": "Locked. A sign says: GONE UP THE RIDGE. TAKE A BELL."
-    }
-   ]
-  },
-  {
-   "map": "gl-tidewhistle",
-   "at": [
-    24,
-    16
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A net-maker's house, nets hanging everywhere like cobwebs."
     }
    ]
   },
@@ -4134,19 +4770,6 @@
   {
    "map": "gl-emberglen",
    "at": [
-    4,
-    9
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A turf house. Inside, a grandmother is knitting a jumper with a pattern of mountains round the neck."
-    }
-   ]
-  },
-  {
-   "map": "gl-emberglen",
-   "at": [
     9,
     8
    ],
@@ -4160,32 +4783,6 @@
   {
    "map": "gl-emberglen",
    "at": [
-    5,
-    15
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A turf house, warm as toast. The floor is heated by pipes of hot spring water."
-    }
-   ]
-  },
-  {
-   "map": "gl-emberglen",
-   "at": [
-    24,
-    8
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A bakery dug into the hot ground. It smells wonderful, then eggy, then wonderful again."
-    }
-   ]
-  },
-  {
-   "map": "gl-emberglen",
-   "at": [
     28,
     10
    ],
@@ -4193,19 +4790,6 @@
     {
      "say": "",
      "text": "Chief Bolli's house. A sign on the door: NO ASHFELLS. Unless they want a bun."
-    }
-   ]
-  },
-  {
-   "map": "gl-emberglen",
-   "at": [
-    26,
-    15
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A turf house. Somebody inside is sneezing grey, very politely."
     }
    ]
   },
@@ -4318,45 +4902,6 @@
     {
      "say": "",
      "text": "The caravanserai: a courtyard full of camels, bales and sleeping drivers."
-    }
-   ]
-  },
-  {
-   "map": "gl-sunmarch",
-   "at": [
-    5,
-    6
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A mudbrick house. Inside, it's surprisingly cool. The wind tower hums above."
-    }
-   ]
-  },
-  {
-   "map": "gl-sunmarch",
-   "at": [
-    25,
-    6
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A house with a blue door. Someone inside is playing a long-necked lute."
-    }
-   ]
-  },
-  {
-   "map": "gl-sunmarch",
-   "at": [
-    5,
-    15
-   ],
-   "do": [
-    {
-     "say": "",
-     "text": "A brass-maker's house, full of lanterns with star-shaped holes."
     }
    ]
   },
@@ -5337,6 +5882,1196 @@
    "do": [
     {
      "run": "sunkUp"
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    5,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-home",
+      "x": 5,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-home",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-puddlebrook",
+      "x": 5,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    20,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-bakery",
+      "x": 5,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-bakery",
+   "at": [
+    5,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-puddlebrook",
+      "x": 20,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    26,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-mayor",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-mayor",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-puddlebrook",
+      "x": 26,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    5,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-gully",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-gully",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-puddlebrook",
+      "x": 5,
+      "y": 14,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
+    26,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-pottle",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-pottle",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-puddlebrook",
+      "x": 26,
+      "y": 14,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-harbour",
+   "at": [
+    4,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-salt",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-salt",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-harbour",
+      "x": 4,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-harbour",
+   "at": [
+    10,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-netloft",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-netloft",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-harbour",
+      "x": 10,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-harbour",
+   "at": [
+    23,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-fishmarket",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-fishmarket",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-harbour",
+      "x": 23,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-brookside",
+   "at": [
+    18,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-mill",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-mill",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-brookside",
+      "x": 18,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-brookside",
+   "at": [
+    7,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-grans",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-grans",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-brookside",
+      "x": 7,
+      "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-cloudspire",
+   "at": [
+    21,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-weaver",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-weaver",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-cloudspire",
+      "x": 21,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-cloudspire",
+   "at": [
+    11,
+    17
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-monk",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-monk",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-cloudspire",
+      "x": 11,
+      "y": 18,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-terraces",
+   "at": [
+    13,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-teafactory",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-teafactory",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-terraces",
+      "x": 13,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-kitemeadow",
+   "at": [
+    26,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-herder",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-herder",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-kitemeadow",
+      "x": 26,
+      "y": 14,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-orchard",
+   "at": [
+    22,
+    3
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-ciderbarn",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-ciderbarn",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-orchard",
+      "x": 22,
+      "y": 4,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "at": [
+    5,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-grey1",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-grey1",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-greyvillage",
+      "x": 5,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "at": [
+    17,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-grey2",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-grey2",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-greyvillage",
+      "x": 17,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "at": [
+    5,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-grey3",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-grey3",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-greyvillage",
+      "x": 5,
+      "y": 13,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-greyvillage",
+   "at": [
+    17,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-grey4",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-grey4",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-greyvillage",
+      "x": 17,
+      "y": 13,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lowerworks",
+   "at": [
+    22,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-foundry",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-foundry",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lowerworks",
+      "x": 22,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lowerworks",
+   "at": [
+    6,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-workshop",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-workshop",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lowerworks",
+      "x": 6,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mangroves",
+   "at": [
+    27,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-reefhut",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-reefhut",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mangroves",
+      "x": 27,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    6,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-stilt1",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-stilt1",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 6,
+      "y": 11,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    25,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-stilt2",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-stilt2",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 25,
+      "y": 11,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    24,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-netmaker",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-netmaker",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 24,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    4,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-turf1",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-turf1",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 4,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    24,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-hotbread",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hotbread",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 24,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    26,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-turf2",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-turf2",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 26,
+      "y": 16,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    5,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-turf3",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-turf3",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 5,
+      "y": 16,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    5,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-windtower",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-windtower",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 5,
+      "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    25,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-bluedoor",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-bluedoor",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 25,
+      "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    5,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-brass",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-brass",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 5,
+      "y": 16,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    28,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-seedhouse",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-seedhouse",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-garden",
+      "x": 28,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-skyreef",
+   "at": [
+    15,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-ropehut",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-ropehut",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-skyreef",
+      "x": 15,
+      "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-skyreef",
+   "at": [
+    19,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-birdhut",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-birdhut",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-skyreef",
+      "x": 19,
+      "y": 7,
+      "facing": "down"
+     }
     }
    ]
   }
@@ -19991,6 +21726,786 @@
      "y": 13,
      "facing": "up"
     }
+   }
+  ],
+  "inHomeCot": [
+   {
+    "say": "",
+    "text": "Loughlan's cot. There is a baby-sized dent in the middle, surrounded by a ring of other people's woolly hats, like a nest."
+   },
+   {
+    "say": "rhea",
+    "text": "\"He's built a hat fortress.\""
+   }
+  ],
+  "inHomeChair": [
+   {
+    "say": "",
+    "text": "Daddy's armchair. It has a Daddy-shaped dip and a faint smell of cheese and onion crisps."
+   },
+   {
+    "say": "",
+    "text": "Lee sits in it for a second. The cushion lets out a long, rude noise."
+   },
+   {
+    "say": "rhea",
+    "text": "\"...That was the CHAIR.\""
+   }
+  ],
+  "inHomeWall": [
+   {
+    "say": "",
+    "text": "Jude has drawn on the wall in crayon. It is a map. There is a big red X on the biscuit tin."
+   },
+   {
+    "say": "rhea",
+    "text": "\"He's even put in a compass rose. North is pointing at the biscuits too.\""
+   }
+  ],
+  "inHomeDesk": [
+   {
+    "say": "",
+    "text": "Mum's desk: piles of papers with very small writing, a red pen, and a mug that says SMALL PRINT, BIG TROUBLE."
+   },
+   {
+    "if": {
+     "not": "in.homeSalve"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "In the drawer, next to the plasters, there's a honey salve. Mum always keeps a spare."
+     },
+     {
+      "set": {
+       "in.homeSalve": true
+      }
+     },
+     {
+      "add": {
+       "have.salve": 1
+      }
+     },
+     {
+      "toast": "Found: a honey salve"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Nothing else here."
+     }
+    ]
+   }
+  ],
+  "inHomeBed": [
+   {
+    "say": "",
+    "text": "Lee's bed, his own pillow, and Charlee's blanket on the end."
+   },
+   {
+    "say": "",
+    "text": "Coming home always makes everyone feel better. Charlee has already claimed the pillow."
+   }
+  ],
+  "inBakery": [
+   {
+    "say": "hbaker",
+    "text": "\"Mind the flour, love, it gets everywhere. I found some in my ear last Tuesday.\""
+   },
+   {
+    "say": "hbaker",
+    "text": "\"Bread rises because the yeast is alive. It eats the sugar and breathes out bubbles of gas, and the dough traps them.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"So bread is basically full of yeast burps.\""
+   },
+   {
+    "say": "hbaker",
+    "text": "\"Don't put that on the sign.\""
+   },
+   {
+    "if": {
+     "not": "in.bakerySalve"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "She slips Lee a little pot with the loaf. \"Honey salve. For scrapes. And Charlee's nose.\""
+     },
+     {
+      "set": {
+       "in.bakerySalve": true
+      }
+     },
+     {
+      "add": {
+       "have.salve": 1
+      }
+     },
+     {
+      "toast": "Found: a honey salve"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Nothing else here."
+     }
+    ]
+   }
+  ],
+  "inMayorHouse": [
+   {
+    "say": "clerk",
+    "text": "\"The mayor is out announcing things. I stay here and write down what he announced, in case anybody asks.\""
+   },
+   {
+    "say": "clerk",
+    "text": "\"Nobody has ever asked.\""
+   },
+   {
+    "say": "",
+    "text": "A whole shelf is labelled ANNOUNCEMENTS. One folder just says: WEATHER (NICE)."
+   }
+  ],
+  "inGully": [
+   {
+    "say": "neighbour",
+    "text": "\"Oh, it's you! Come in, wipe your paws. Not you, Lee. Charlee.\""
+   },
+   {
+    "say": "neighbour",
+    "text": "\"I've been watching the starlings. Hundreds of them, turning all at once like smoke. Each bird only copies the seven or so birds nearest it, and yet the whole cloud moves together.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"No leader at all?\""
+   },
+   {
+    "say": "neighbour",
+    "text": "\"Not one. Like this village on a market day.\""
+   }
+  ],
+  "inPottleHome": [
+   {
+    "say": "",
+    "text": "Mr Pottle's house is very tidy. Every wellington boot he has ever fished out of the sea stands in pairs along the wall."
+   },
+   {
+    "say": "",
+    "text": "There are forty-one pairs, all polished."
+   },
+   {
+    "say": "rhea",
+    "text": "\"His house is cleaner than the sea is.\""
+   }
+  ],
+  "inPottleKettle": [
+   {
+    "say": "",
+    "text": "A kettle, two mugs, and a note pinned above them in tiny careful writing: \"Hmm.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Even his notes are quiet.\""
+   }
+  ],
+  "inSaltHut": [
+   {
+    "say": "",
+    "text": "Old Salt's hut. He's out on the quay, but the door's always open. A sign says: COME IN. MIND THE CAT. (THERE IS NO CAT.)"
+   },
+   {
+    "say": "",
+    "text": "A ship in a bottle sits on the shelf. Lee peers at it. There is a tiny Old Salt on the deck, waving."
+   },
+   {
+    "say": "",
+    "text": "Beside it, a jar of sea salt, labelled in big letters: FROM THE ROCKS, BY THE RIVERS, LEFT BY THE SUN."
+   },
+   {
+    "say": "rhea",
+    "text": "\"That's right, actually. Rivers wash salt out of rocks into the sea, and when the sun dries the water off, the salt stays.\""
+   }
+  ],
+  "inNetLoft": [
+   {
+    "say": "netter",
+    "text": "\"A net's just holes tied together with string. The trick is the knots.\""
+   },
+   {
+    "say": "netter",
+    "text": "\"A sheet bend joins two ropes, even when one's thicker than the other. Sailors have tied it for hundreds of years.\""
+   },
+   {
+    "say": "",
+    "text": "She shows Lee. He gets it on the third go. Charlee gets tangled in the practice net and lies down in it, defeated."
+   }
+  ],
+  "inFishMarket": [
+   {
+    "say": "monger",
+    "text": "\"Fresh this morning! Mackerel, crab, and a lobster called Derek who is NOT for sale. He's the manager.\""
+   },
+   {
+    "say": "monger",
+    "text": "\"Lobsters aren't red till they're cooked, you know. Alive, they're dark blue-green, so they hide on the sea floor.\""
+   },
+   {
+    "say": "",
+    "text": "Derek waves a claw at Charlee. Charlee hides behind Lee."
+   }
+  ],
+  "inMill": [
+   {
+    "say": "millwife",
+    "text": "\"No candles in here, love. Flour dust floating in the air can catch fire all at once from one spark.\""
+   },
+   {
+    "say": "millwife",
+    "text": "\"So we sweep every day and keep the lamps outside. My husband says I'm fussy. The mill's still standing, isn't it?\""
+   },
+   {
+    "say": "",
+    "text": "Everything in the mill is very gently shaking. So is Mrs Dunn. So, after a minute, is Lee."
+   }
+  ],
+  "inGrandadsTV": [
+   {
+    "say": "",
+    "text": "Grandad's golf trophies, lined up on the mantelpiece. Every single one says RUNNER-UP."
+   },
+   {
+    "say": "rhea",
+    "text": "\"He told me he won all of these.\""
+   }
+  ],
+  "inGrannyTin": [
+   {
+    "say": "",
+    "text": "Granny's biscuit tin. Inside: no biscuits, just buttons, string, and three spare reading glasses."
+   },
+   {
+    "if": {
+     "not": "in.grannySalve"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Under the buttons is a honey salve with a label in Granny's writing: FOR LEE'S KNEES."
+     },
+     {
+      "set": {
+       "in.grannySalve": true
+      }
+     },
+     {
+      "add": {
+       "have.salve": 1
+      }
+     },
+     {
+      "toast": "Found: a honey salve"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Nothing else here."
+     }
+    ]
+   }
+  ],
+  "inWeaver": [
+   {
+    "say": "weaver",
+    "text": "\"Every pattern on this cloth means something. This one is a mountain. This one is a cloud. This one is me getting bored and doing a zigzag.\""
+   },
+   {
+    "say": "weaver",
+    "text": "\"The red comes from madder root, and the yellow from a plant that grows by the river. We boil them with the wool.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee sits on the loom. He is now part of the pattern."
+   }
+  ],
+  "inMonkHouse": [
+   {
+    "say": "monk2",
+    "text": "\"Come in. We are sitting very still. You may join us, if you can.\""
+   },
+   {
+    "say": "",
+    "text": "Lee sits very still. Charlee sits very still. A fly lands on Charlee's nose."
+   },
+   {
+    "say": "",
+    "text": "Charlee lasts four seconds."
+   },
+   {
+    "say": "monk2",
+    "text": "\"Not bad. My first time, I lasted three.\""
+   }
+  ],
+  "inTeaHouse": [
+   {
+    "say": "teamaker",
+    "text": "\"Green tea, black tea, all real tea comes from the same bush. The difference is what you do to the leaves after you pick them.\""
+   },
+   {
+    "say": "teamaker",
+    "text": "\"Black tea leaves are left to darken in the air first. Green ones are heated quickly so they stay green.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Like a cut apple going brown?\""
+   },
+   {
+    "say": "teamaker",
+    "text": "\"Exactly like that. Clever boy. Have a cup.\""
+   }
+  ],
+  "inHerderHut": [
+   {
+    "say": "herdgirl",
+    "text": "\"Yak hair keeps out the wind better than anything. We spin it, weave it, make tents out of it.\""
+   },
+   {
+    "say": "herdgirl",
+    "text": "\"Yaks live high up where the air is thin. They have big lungs and big hearts, so they get enough air.\""
+   },
+   {
+    "say": "",
+    "text": "A yak puts its head through the window. It is enormous. It looks at Lee's cap with great interest."
+   }
+  ],
+  "inCiderBarn": [
+   {
+    "say": "pressman",
+    "text": "\"Apples in the top, squash 'em flat, juice out the bottom. Simple.\""
+   },
+   {
+    "say": "pressman",
+    "text": "\"You can't grow a Bramley from a Bramley pip, you know. Plant a pip and you get a brand new kind of apple. All the Bramleys in the world were grafted from one tree.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"So every Bramley is a bit of the same tree?\""
+   },
+   {
+    "say": "pressman",
+    "text": "\"That's it. Planted by a girl in her garden, over two hundred years ago.\""
+   }
+  ],
+  "inGrey1": [
+   {
+    "if": {
+     "flag": "glNeedle"
+    },
+    "then": [
+     {
+      "say": "greyfolk",
+      "text": "\"The colour's back in everything! I keep staring at my own socks. They're GREEN.\""
+     },
+     {
+      "say": "greyfolk",
+      "text": "\"Do you know, I'd forgotten green was a colour.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Everything in here is grey: the curtains, the cups, the cat. A woman sits at the table, not moving."
+     }
+    ]
+   }
+  ],
+  "inGrey2": [
+   {
+    "if": {
+     "flag": "glNeedle"
+    },
+    "then": [
+     {
+      "say": "greyfolk",
+      "text": "\"I'm making soup. I put in carrots just to look at them. Orange! Brilliant!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "A man stands by a cold stove, holding a carrot. It's grey too."
+     }
+    ]
+   }
+  ],
+  "inGrey3": [
+   {
+    "if": {
+     "flag": "glNeedle"
+    },
+    "then": [
+     {
+      "say": "greyfolk",
+      "text": "\"The baby laughed this morning. First time in weeks. We all cried.\""
+     },
+     {
+      "if": {
+       "not": "in.greySalve"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "\"Here. For whoever fixed it. It's only a salve, but it's my best one.\""
+       },
+       {
+        "set": {
+         "in.greySalve": true
+        }
+       },
+       {
+        "add": {
+         "have.salve": 1
+        }
+       },
+       {
+        "toast": "Found: a honey salve"
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "Nothing else here."
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "A cradle rocks very slowly by itself. The room is quiet and grey."
+     }
+    ]
+   }
+  ],
+  "inGrey4": [
+   {
+    "if": {
+     "flag": "glNeedle"
+    },
+    "then": [
+     {
+      "say": "greyfolk",
+      "text": "\"Look, a rainbow in the window glass! Light gets split up when it bends through the edge. Isn't it lovely?\""
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Two children sit on the floor with a pile of grey crayons, not drawing."
+     }
+    ]
+   }
+  ],
+  "inFoundry": [
+   {
+    "say": "smelter",
+    "text": "\"Iron melts at about one thousand five hundred degrees. That's even hotter than lava.\""
+   },
+   {
+    "say": "smelter",
+    "text": "\"Pour it into a sand mould and it sets in the shape you made. That's casting.\""
+   },
+   {
+    "say": "",
+    "text": "A row of little cast-iron isopods sits on the shelf, made from the scraps. Lee picks one up. It is the best thing he has ever seen."
+   }
+  ],
+  "inWorkshop": [
+   {
+    "say": "riveter",
+    "text": "\"A rivet goes in red hot. As it cools, it shrinks, and pulls the two plates together tighter than you could ever squeeze them.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Things get smaller when they cool down. That's why bridges have gaps in them.\""
+   },
+   {
+    "say": "riveter",
+    "text": "\"Ha! You'll be on the night shift before you know it.\""
+   }
+  ],
+  "inReefHut": [
+   {
+    "say": "apprentice",
+    "text": "\"Coral looks like rock, but it's alive. Each bump is a tiny animal, a polyp, building itself a stony cup.\""
+   },
+   {
+    "say": "apprentice",
+    "text": "\"Millions of them, over thousands of years, make a reef. The biggest one in the world can be seen from space.\""
+   },
+   {
+    "say": "",
+    "text": "A jar on the table holds a hermit crab in a shell that is clearly a thimble."
+   }
+  ],
+  "inStilt1": [
+   {
+    "say": "stilt",
+    "text": "\"The tide comes right up under the floor twice a day. You get used to the sloshing.\""
+   },
+   {
+    "say": "stilt",
+    "text": "\"Our houses are on stilts so the water goes under, not in. Mostly.\""
+   },
+   {
+    "say": "",
+    "text": "A pair of socks drips from a bell above the door. Every drip makes it ring, very quietly."
+   }
+  ],
+  "inStilt2": [
+   {
+    "say": "stilt",
+    "text": "\"BAIL! BAIL! Oh, hello. Sorry. A wave came in the window.\""
+   },
+   {
+    "say": "stilt",
+    "text": "\"Water always finds the lowest place it can get to. It's our house, mostly.\""
+   },
+   {
+    "say": "",
+    "text": "Lee helps bail. Charlee helps by drinking some of it."
+   }
+  ],
+  "inNetMaker": [
+   {
+    "say": "netmaker",
+    "text": "\"Every net in Tidewhistle comes from this room. Mind the hooks.\""
+   },
+   {
+    "say": "netmaker",
+    "text": "\"We tie a bell to the end of each one. When a fish swims in, the net tugs and the bell rings.\""
+   },
+   {
+    "if": {
+     "not": "in.netSalve"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "\"Here, take this. Salve for rope burns. Handy if you ever try net-making.\""
+     },
+     {
+      "set": {
+       "in.netSalve": true
+      }
+     },
+     {
+      "add": {
+       "have.salve": 1
+      }
+     },
+     {
+      "toast": "Found: a honey salve"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Nothing else here."
+     }
+    ]
+   }
+  ],
+  "inTurfKnit": [
+   {
+    "say": "turfer",
+    "text": "\"Turf walls, see? Blocks of grass and earth, stacked up thick. They keep the cold out better than stone.\""
+   },
+   {
+    "say": "turfer",
+    "text": "\"And the floor's warm because the hot spring water runs under it in a pipe. No fire needed.\""
+   },
+   {
+    "say": "",
+    "text": "She holds up her knitting: a jumper with a volcano on the front. The volcano has a face. It looks pleased."
+   }
+  ],
+  "inHotBread": [
+   {
+    "say": "bakerem",
+    "text": "\"Rye bread, baked in the hot ground. Bury the pot by the spring, dig it up tomorrow. A whole day, slowly.\""
+   },
+   {
+    "say": "bakerem",
+    "text": "\"The ground does the work. Heat from deep in the Earth, coming up for free.\""
+   },
+   {
+    "if": {
+     "not": "in.rySalve"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "He wraps a warm loaf and a little pot together. \"Honey salve. For burnt fingers. Ask me how I know.\""
+     },
+     {
+      "set": {
+       "in.rySalve": true
+      }
+     },
+     {
+      "add": {
+       "have.salve": 1
+      }
+     },
+     {
+      "toast": "Found: a honey salve"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Nothing else here."
+     }
+    ]
+   }
+  ],
+  "inSneeze": [
+   {
+    "say": "sneezer",
+    "text": "\"ACHOO! Ash. It gets up your nose. Excuse me. ACHOO!\""
+   },
+   {
+    "say": "sneezer",
+    "text": "\"Volcanic ash isn't soft like fire ash. It's tiny bits of rock and glass, so we wear cloths over our faces when it falls.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee sneezes in sympathy. Then can't stop."
+   }
+  ],
+  "inWarmTurf": [
+   {
+    "say": "",
+    "text": "A turf house, warm as toast. Three cats are asleep on the warmest bit of floor, in a perfect row."
+   },
+   {
+    "say": "rhea",
+    "text": "\"They've found the hot pipe. Cats are better at physics than people.\""
+   }
+  ],
+  "inWindTower": [
+   {
+    "say": "windman",
+    "text": "\"Come in out of the sun. Feel how cool it is? These mud-brick walls are as thick as my arm is long.\""
+   },
+   {
+    "say": "windman",
+    "text": "\"Thick walls soak up the day's heat slowly, then give it back at night. Cool all day, warm after dark.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"So the walls are a giant heat sponge.\""
+   },
+   {
+    "say": "windman",
+    "text": "\"A slow one. Like me.\""
+   }
+  ],
+  "inBlueDoor": [
+   {
+    "say": "",
+    "text": "Someone is playing a long-necked lute. Lee sits and listens. Charlee howls along, badly."
+   },
+   {
+    "say": "luteplayer",
+    "text": "\"The strings make the sound, but the round wooden belly makes it loud. It wobbles with the strings and pushes far more air.\""
+   }
+  ],
+  "inBrass": [
+   {
+    "say": "brass",
+    "text": "\"Brass is copper and zinc, melted together. Copper alone is pink. Add zinc and it turns gold.\""
+   },
+   {
+    "say": "brass",
+    "text": "\"Then I punch star-shaped holes, put a candle inside, and the whole room fills with stars.\""
+   },
+   {
+    "say": "",
+    "text": "She lights one. The walls fill with stars. Charlee tries to catch one for some time."
+   }
+  ],
+  "inGardenHouse": [
+   {
+    "say": "seedkeeper",
+    "text": "\"This is where I keep my seeds. Each one is a whole plant, packed small, waiting for water.\""
+   },
+   {
+    "say": "seedkeeper",
+    "text": "\"Some seeds can wait hundreds of years and still grow. Someone grew a date palm from a two-thousand-year-old seed.\""
+   },
+   {
+    "if": {
+     "not": "in.gardenSalve"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "\"Here. Honey and rose. For sunburn, scratches, sore paws.\""
+     },
+     {
+      "set": {
+       "in.gardenSalve": true
+      }
+     },
+     {
+      "add": {
+       "have.salve": 1
+      }
+     },
+     {
+      "toast": "Found: a honey salve"
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Nothing else here."
+     }
+    ]
+   }
+  ],
+  "inRopeHut": [
+   {
+    "say": "rope",
+    "text": "\"My cousin does the walking. I do the rope. Twist the fibres one way to make a strand, then twist three strands together the other way.\""
+   },
+   {
+    "say": "rope",
+    "text": "\"The twists push against each other, and that holds it tight. Untwist it and it falls apart in your hands.\""
+   },
+   {
+    "say": "",
+    "text": "A coil of rope on the floor is shaped exactly like a sleeping cat. Lee checks. It's rope."
+   }
+  ],
+  "inBirdHut": [
+   {
+    "say": "",
+    "text": "Feathers everywhere. A fulmar is sitting in the soup pot, looking very comfortable."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Fulmars can spit oil at anything that bothers them. Let's not bother it.\""
+   },
+   {
+    "say": "",
+    "text": "Lee backs out very slowly. Charlee goes first."
    }
   ]
  }
