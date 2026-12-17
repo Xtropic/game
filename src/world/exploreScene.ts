@@ -1288,7 +1288,9 @@ export class ExploreScene implements Scene, StoryHost {
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
     const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, p.x + ap.x + 6 - vw / 2))) - ap.x;
     const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, p.y + ap.y + 9 - vh / 2))) - ap.y;
-    this.world.x = -Math.round(cx) * this.zoom; this.world.y = -Math.round(cy) * this.zoom;
+    // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
+    // diagonally the two axes snapped on different frames, so the screen shook
+    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
     const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
     const in3d = this.render3d(airDt, t);
     if (!in3d) this.atmos.update(airDt, t, this.game.app.renderer, p, { x: cx, y: cy, w: vw, h: vh });
