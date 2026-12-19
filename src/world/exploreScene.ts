@@ -3,7 +3,7 @@ import { capWorn, newCaps } from "../edition/caps";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
 // HD on top. What happens here comes from the story data: who is where, what they say, what stepping on a door
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
-import { keyFor, padState } from "../core/input";
+import { keyFor, padState, padWords } from "../core/input";
 import { device, say } from "../core/device";
 import { Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
@@ -52,7 +52,7 @@ import { LightScene, PottleScene, ShadowScene, WhyScene } from "../ui/miniScenes
 import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
-import { PaintedPlace, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
+import { PaintedPlace, battleBg, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
@@ -105,7 +105,7 @@ interface Shown { a: Actor; sprite: Sprite; frames: Record<Facing, Texture[]>; }
 export function ledger(id: string, f: Record<string, unknown>): string[] {
   if (GODLEE && id === "gl-finale") {
     const how = f.glEndSeal ? "The Quiet Island" : f.glEndGrey ? "The Lonely Grey" : "A Spark to Start Again";
-    return ["GOD LEE", "", how, "", "Haloria is bright again, and the lanterns of Puddlebrook are lit.", "", "The end.", "", "Happy Christmas, Lee!", "", say(`Press ${keyFor("confirm")} to play again`, "Tap to play again")];
+    return ["GOD LEE", "", how, "", "Haloria is bright again, and the lanterns of Puddlebrook are lit.", "", "The end.", "", say(`Press ${keyFor("confirm")} to play again`, "Tap to play again")];
   }
   const end = ENDINGS[id];
   if (end) return [end.title, "", end.line, "", "The end.", "", say(`Press ${keyFor("confirm")} to begin again`, "Tap to begin again")];
@@ -177,7 +177,7 @@ export class ExploreScene implements Scene, StoryHost {
   private toastLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#f2e3c4", wordWrap: true, wordWrapWidth: 520, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.8 } } });
   private toastTime = 0;
   private openKey = "";
-  private objective = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 14, fill: "#e8dcc0", wordWrap: true, wordWrapWidth: 420, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.9 } } });
+  private objective = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: GODLEE ? 16 : 14, fill: GODLEE ? "#fff6e0" : "#e8dcc0", wordWrap: true, wordWrapWidth: 420, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.9 } } });
   private chapter = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 13, fill: "#c8b48a", fontStyle: "italic", dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.9 } } });
   private meter = new Graphics();
   private cover = new Graphics();
@@ -241,7 +241,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.world.addChild(this.ground, this.steamLayer, this.people, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
-    this.hud.addChild(this.atmos.vignette, this.wounds, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
+    this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
     this.menuButton.eventMode = "static"; this.menuButton.cursor = "pointer"; this.menuButton.alpha = 0.8;
     this.menuButton.on("pointertap", () => { if (this.free()) this.openMenu(); });
     this.guideButton.addChild(this.guideButtonBg, this.guideButtonLabel); this.guideButtonLabel.x = 12; this.guideButtonLabel.y = 6;
@@ -606,6 +606,7 @@ export class ExploreScene implements Scene, StoryHost {
   toast(t: string): void {
     if (this.game.touch && t.startsWith("Walk with the arrow keys")) t = "Tilt or drag to walk. Tap A to talk. Follow the gold needle.";
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
+    if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
   changed(): void { if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
@@ -874,6 +875,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Puts a battle over the map; on a win, records it, shares out experience, and continues the story. */
   startBattle(which: string | BattleDef, onWin?: () => void, onLose?: () => void): void {
+    if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
     const found = typeof which === "string" ? BATTLES[which] : which; if (!found) throw new Error(`no battle ${String(which)}`);
     // a written fight with "party": whoever is travelling with the hero fights it, against the foes it names
     const def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
@@ -1111,11 +1113,15 @@ export class ExploreScene implements Scene, StoryHost {
     for (const [k, v] of Object.entries(g)) { const [m, flag] = k.split("?"); if (m === id && flag && this.flags[flag]) return v; }
     return g[id] ?? null;
   }
+  private objBack = new Graphics();
   private drawNeedle(): void {
     const n = this.needle; n.clear();
     const goal = this.objective.text && !this.runner.busy ? this.goalTile() : null;
-    if (!goal) { this.objective.x = 16; return; }
-    this.objective.x = 46;
+    this.objective.x = goal ? 46 : 16;
+    // God Lee: a dark backing so the goal reads from the sofa over sky, snow or sand
+    this.objBack.clear();
+    if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(6, 4, this.objective.x + this.objective.width + 12 - 6, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
     const cx = 26, cy = 12 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
     n.circle(cx, cy, r + 2).fill({ color: 0x1a1612, alpha: 0.75 }).stroke({ color: 0xc8a050, width: 1.5 });

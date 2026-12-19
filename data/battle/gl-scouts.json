@@ -3,12 +3,8 @@
  "name": "Gloom scouts in the square",
  "backdrop": "yard",
  "intro": [
-  "Gloom scouts: grey armour, humming batons.",
-  "New gadgets! Pop-bang (Fizzy) plus Lantern flick (Hot) makes gas burst: Pop!",
-  "Sweep a scout's legs (Wobbly), then Shove it into the next one.",
-  "Block perfectly when they swing, and Lee hits straight back.",
-  "Grey shields soak up blows. Set off a reaction on a shielded scout to shatter it, or let Charlee sniff out the weak spot (once a fight).",
-  "Left and right switch between Attack, Gadgets, Charlee and Light."
+  "Gloom scouts with humming batons.",
+  "New: Sweep a scout's legs (Wobbly), then Shove it into the next one. Left and right switch move groups."
  ],
  "won": "The scouts are beaten",
  "lost": "Knocked down in the square",
@@ -25,10 +21,7 @@
     "gl.sweep",
     "gl.shove",
     "gl.squirt",
-    "gl.zap",
-    "gl.popbang",
-    "gl.lantern",
-    "smoke"
+    "gl.zap"
    ],
    "at": [
     86,
@@ -66,9 +59,8 @@
     96
    ],
    "cast": "warden",
-   "hp": 18,
-   "level": 1,
-   "shield": true
+   "hp": 24,
+   "level": 1
   },
   {
    "id": "sc2",
@@ -84,7 +76,7 @@
     118
    ],
    "cast": "warden",
-   "hp": 18,
+   "hp": 24,
    "level": 1
   },
   {
@@ -101,7 +93,7 @@
     102
    ],
    "cast": "warden",
-   "hp": 14,
+   "hp": 20,
    "level": 1
   }
  ]

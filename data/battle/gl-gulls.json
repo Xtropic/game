@@ -4,8 +4,7 @@
  "backdrop": "yard",
  "intro": [
   "Gulls! Loud, greedy and after Mrs Crumb's buns.",
-  "Wrench combo: press in time as each ring closes, and the string keeps going.",
-  "When a gull dives at Lee, press as the ring closes to block it."
+  "Press just as each ring closes: to keep a combo going, or to block a dive. Too early and it fails."
  ],
  "won": "The gulls give up",
  "lost": "The gulls win the buns",

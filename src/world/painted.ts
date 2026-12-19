@@ -162,8 +162,14 @@ export interface Fig { view: Container; body: Puppet; flip: number; base: number
 /** Something that sorts by depth with the people: its feet (or base line) in world y. */
 export interface Depth { view: Container; feet: number; }
 
+/** God Lee battles are fought on the painting of the place they start in: the last ground loaded, and where on it the hero stood. */
+export const battleBg = { src: null as CanvasImageSource | null, w: 0, h: 0, fx: 0.5, fy: 0.5 };
+
 export class PaintedPlace {
   readonly under = new Container(); // ground, sea, sway: drawn below people
+  apronFrac = { ax: 0, ay: 0, mw: 1, mh: 1 };
+  /** Where a map point (px) sits on the ground painting, 0..1 each way. */
+  fracOf(x: number, y: number): [number, number] { const a = this.apronFrac; return [(x + a.ax) / (a.mw + 2 * a.ax), (y + a.ay) / (a.mh + 2 * a.ay)]; }
   readonly over = new Container();  // smoke, clouds, butterflies: above people
   readonly depth: Depth[] = [];      // fronts and props: sorted with people
   private anim: ((dt: number, t: number) => void)[] = [];
@@ -195,6 +201,9 @@ export class PaintedPlace {
     const { sx, sy, mw, mh } = this, wx = sx / d.S, wy = sy / d.S; // demo world units -> map px
 
     const ax = (d.apron ?? 0) * sx, ay = (d.apron ?? 0) * sy;
+    const res = (ground.source as unknown as { resource?: CanvasImageSource }).resource;
+    if (res) { battleBg.src = res; battleBg.w = ground.source.width; battleBg.h = ground.source.height; }
+    this.apronFrac = { ax, ay, mw, mh };
     const g = new Sprite(ground); g.position.set(-ax, -ay); g.scale.set((mw + 2 * ax) / ground.width, (mh + 2 * ay) / ground.height); this.under.addChild(g);
     // swaying foliage (a slow displacement wobble)
     if (folTex.length) {

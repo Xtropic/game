@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import skills from "../../data/battle/skills.json";
 import pups from "../../data/battle/gl-thornpups.json";
-import scouts from "../../data/battle/gl-scouts.json";
+import scoutsP1 from "../../data/battle/gl-scouts.json";
+// Part 1's scouts have no shields now (one new idea per fight): give the first one a shield to test the rule
+const scouts = { ...scoutsP1, units: scoutsP1.units.map((u) => (u.id === "sc1" ? { ...u, shield: true } : u)) };
 import skarra from "../../data/battle/gl-skarra.json";
 import { act, createBattle, foeAct, previewReaction, seeded, setDifficulty, skillsFor, unit, PARTNER_MOVES, SHIELD_SOAK, type BattleDef, type BattleState, type SkillBook } from "../../src/battle/rules";
 

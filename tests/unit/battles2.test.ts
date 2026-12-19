@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import skills from "../../data/battle/skills.json";
 import pups from "../../data/battle/gl-thornpups.json";
-import scouts from "../../data/battle/gl-scouts.json";
+import scoutsP1 from "../../data/battle/gl-scouts.json";
+// Part 1 keeps the bag small; from Part 2 Lee has every gadget: the same scouts, with the full kit
+const scouts = { ...scoutsP1, units: scoutsP1.units.map((u) => (u.id === "rhea" ? { ...u, skills: [...u.skills, "gl.popbang", "gl.lantern", "smoke"] } : u)) };
 import { act, createBattle, endRound, seeded, unit, type BattleDef, type BattleState, type SkillBook } from "../../src/battle/rules";
 
 const book = skills as unknown as SkillBook;

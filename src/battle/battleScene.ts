@@ -20,6 +20,7 @@ import {
   type BattleDef, type BattleEvent, type BattleState, type Grade, type Rng, type SkillBook, type Unit,
   autoChoice, canRelease, fleeChance, release, tryFlee } from "./rules";
 import { paintedHeight, paintedLook } from "./painted";
+import { battleBg } from "../world/painted";
 import { IMPACT_LENGTH, cutInColour, cutInLength, drawCutIn, drawImpact, type CutIn } from "../cutscene/cutin";
 import { portraitCut } from "../cutscene/kit";
 import {
@@ -85,6 +86,8 @@ export class BattleScene implements Scene {
   // HUD
   private hud = new Container();
   private backFill = new Graphics();
+  private sideFill = new Sprite();
+  private sideTex: Texture | null = null;
   private panel = new Graphics();
   private cmdTitle = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 18, fill: "#f2e3c4", fontWeight: "700" } });
   private cmdItems: Text[] = [];
@@ -124,7 +127,7 @@ export class BattleScene implements Scene {
   enter(game: Game): void {
     this.game = game;
     this.backFill.eventMode = "static"; // also stops taps reaching the map underneath
-    this.view.addChild(this.backFill, this.stageSprite, this.hud);
+    this.view.addChild(this.backFill, this.sideFill, this.stageSprite, this.hud);
     this.hud.addChild(this.panel, this.cmdTitle, this.cmdNote, this.logText, this.party, this.hint, this.touchBar);
     this.hint.eventMode = "static"; this.hint.cursor = "pointer"; this.hint.on("pointertap", (e: FederatedPointerEvent) => { const lx = e.global.x - this.hint.x; if (lx > this.hint.width / 2) this.toggleAutoBattle(); else this.toggleAuto(); });
     this.stageSprite.eventMode = "static";
@@ -157,12 +160,16 @@ export class BattleScene implements Scene {
     const pw = Math.min(1800, Math.round(this.sw * res)), ph = Math.round((pw * 9) / 16);
     this.cv.width = pw; this.cv.height = ph; this.k = pw / CW;
     this.bg.width = pw; this.bg.height = ph;
-    const bgg = this.bg.getContext("2d")!; bgg.imageSmoothingEnabled = false; bgg.drawImage(backdrop(this.def.backdrop), 0, 0, pw, ph);
+    const bgg = this.bg.getContext("2d")!; bgg.imageSmoothingEnabled = false;
+    if (GODLEE && battleBg.src) paintBattleBg(bgg, pw, ph); else bgg.drawImage(backdrop(this.def.backdrop), 0, 0, pw, ph);
     this.tex?.destroy(true);
     this.tex = Texture.from(this.cv); this.stageSprite.texture = this.tex;
     this.stageSprite.x = this.sx; this.stageSprite.y = this.sy; this.stageSprite.width = this.sw; this.stageSprite.height = this.sh;
     this.hudRect = { x: 0, y: h - hudH, w, h: hudH };
     this.backFill.clear().rect(0, 0, w, h).fill({ color: 0x07080d });
+    // God Lee on a wide screen: the painting carries on, dimmed, either side of the stage instead of black bars
+    this.sideFill.visible = GODLEE && !!battleBg.src && this.sw < w - 4;
+    if (this.sideFill.visible) { this.sideTex?.destroy(true); this.sideTex = Texture.from(this.bg); this.sideFill.texture = this.sideTex; const s = Math.max(w / pw, (h - hudH) / ph); this.sideFill.scale.set(s); this.sideFill.x = (w - pw * s) / 2; this.sideFill.y = this.sy + this.sh / 2 - (ph * s) / 2; this.sideFill.alpha = 0.45; }
     this.layoutHud();
   }
 
@@ -1013,3 +1020,20 @@ function capHalo(g: CanvasRenderingContext2D, x: number, headTop: number, form: 
 
 /** Battles 2.0: each reaction's colour. */
 const REACT_COL: Record<string, string> = { "Shock Chain": "#ffe23a", "Flash Freeze": "#bfefff", "Thermal Crack": "#ff9a5a", "Pop!": "#b8f0a0", "Sticky Slam": "#d8a8f0", "Domino": "#ffb8d8", "Rainbow Glare": "#fff4c0", "Overcharge": "#ffe680", "Ear Glide Drop": "#ffd890", "Puddle Shake": "#5ab4ff", "Mirror Bounce": "#dff4ff", "Grey Drain": "#a8a8b0", "Sniff!": "#ffd890", "Fetch!": "#ffd890" };
+
+/** God Lee: a 16:9 window of the place's painting around where Lee stood, softened so the fighters stand out,
+ *  with a darker band of ground at the bottom where they stand. */
+function paintBattleBg(g: CanvasRenderingContext2D, pw: number, ph: number): void {
+  const b = battleBg; if (!b.src) return;
+  let cw = b.w * 0.42, chh = (cw * 9) / 16;
+  if (chh > b.h) { chh = b.h; cw = (chh * 16) / 9; }
+  const cx = Math.max(0, Math.min(b.w - cw, b.fx * b.w - cw / 2)), cy = Math.max(0, Math.min(b.h - chh, b.fy * b.h - chh * 0.62));
+  g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  g.filter = `blur(${Math.max(1, Math.round(pw / 600))}px) saturate(1.08) brightness(0.92)`;
+  g.drawImage(b.src, cx, cy, cw, chh, -pw * 0.02, -ph * 0.02, pw * 1.04, ph * 1.04);
+  g.filter = "none";
+  const gr = g.createLinearGradient(0, 0, 0, ph);
+  gr.addColorStop(0, "rgba(255,240,210,0.10)"); gr.addColorStop(0.55, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(20,12,6,0.45)");
+  g.fillStyle = gr; g.fillRect(0, 0, pw, ph);
+  g.restore();
+}

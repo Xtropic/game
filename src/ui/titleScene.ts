@@ -79,7 +79,8 @@ export class TitleScene implements Scene {
   private draw(): void {
     if (this.gone || !this.game) return;
     const { W, H } = this;
-    this.shade.clear().rect(0, 0, W, H).fill({ color: 0x0a0614, alpha: 0.28 }).rect(0, 0, W * 0.5, H).fill({ color: 0x0a0614, alpha: 0.25 });
+    this.shade.clear().rect(0, 0, W, H).fill({ color: 0x0a0614, alpha: 0.22 });
+    for (let k = 0; k < 24; k++) this.shade.rect((W * 0.6 * k) / 24, 0, W * 0.6 / 24 + 1, H).fill({ color: 0x0a0614, alpha: 0.32 * (1 - k / 24) });
     const s = Math.min(1, W / 1100);
     for (let k = 0; k < this.items.length; k++) {
       const it = this.items[k], o = this.options[k];

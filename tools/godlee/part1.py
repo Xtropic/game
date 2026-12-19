@@ -645,12 +645,13 @@ def unit(id, name, look, side, row, at, skills, **kw):
 
 LEE_U = unit(LEE, "Lee", LEE, "ally", "front", [86, 94], ["gl.combo", "gl.launch", "gl.squirt", "gl.zap", "sing"], cast=LEE, hp=50)
 # Battles 2.0: the scouts are where Lee's Lantern Night gadget bag opens up
-LEE_U2 = dict(LEE_U, skills=["gl.combo", "gl.launch", "gl.sweep", "gl.shove", "gl.squirt", "gl.zap", "gl.popbang", "gl.lantern", "smoke"])
+LEE_P1 = dict(LEE_U, skills=["gl.combo", "gl.launch", "gl.sweep", "gl.shove", "gl.squirt", "gl.zap"])  # Part 1: one new idea per fight
+LEE_U2 = dict(LEE_U, skills=["gl.combo", "gl.launch", "gl.sweep", "gl.shove", "gl.squirt", "gl.zap", "gl.popbang", "gl.lantern", "smoke"])  # from Part 2: the whole gadget bag
 CHARLEE_U = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=30, kith=True, bonded=LEE)
 battles = {
     "gl-gulls": {
         "id": "gl-gulls", "name": "Gulls at the bun stall", "backdrop": "yard",
-        "intro": ["Gulls! Loud, greedy and after Mrs Crumb's buns.", "Wrench combo: press in time as each ring closes, and the string keeps going.", "When a gull dives at Lee, press as the ring closes to block it."],
+        "intro": ["Gulls! Loud, greedy and after Mrs Crumb's buns.", "Press just as each ring closes: to keep a combo going, or to block a dive. Too early and it fails."],
         "won": "The gulls give up", "lost": "The gulls win the buns",
         "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
                   unit("gu1", "Gull", "gull", "foe", "front", [170, 98], ["peck"], hp=10, kith=True, level=1),
@@ -659,28 +660,28 @@ battles = {
     },
     "gl-thornpups": {
         "id": "gl-thornpups", "name": "Thornpups on the cliff path", "backdrop": "meadow",
-        "intro": ["Thornpups: prickly, hungry and very rude.", "New gadgets! Squirt a thornpup (Wet), then Zap it. Water carries electricity!", "Uppercut one into the air, and Charlee will leap for it.", "The big one's prickles are a SHIELD: blows barely hurt it until a reaction (like Wet + Zap) breaks it."],
+        "intro": ["Thornpups: prickly, hungry and very rude.", "New: Squirt a thornpup (Wet), then Zap it. Water carries electricity!"],
         "won": "The thornpups run for it", "lost": "Chased back down the path",
         "units": [LEE_U, CHARLEE_U,
-                  unit("tp1", "Thornpup", "reedcat:#b8864a", "foe", "front", [168, 100], ["nip"], hp=16, kith=True, level=1),
-                  unit("tp2", "Thornpup", "reedcat:#a8764a", "foe", "front", [192, 120], ["nip"], hp=16, kith=True, level=1),
-                  unit("tp3", "Big thornpup", "reedcat:#8a5a32", "foe", "back", [222, 104], ["nip"], hp=22, kith=True, level=1, shield=True)],
+                  unit("tp1", "Thornpup", "reedcat:#b8864a", "foe", "front", [168, 100], ["nip"], hp=20, kith=True, level=1),
+                  unit("tp2", "Thornpup", "reedcat:#a8764a", "foe", "front", [192, 120], ["nip"], hp=20, kith=True, level=1),
+                  unit("tp3", "Big thornpup", "reedcat:#8a5a32", "foe", "back", [222, 104], ["nip"], hp=26, kith=True, level=1)],
     },
     "gl-scouts": {
         "id": "gl-scouts", "name": "Gloom scouts in the square", "backdrop": "yard",
-        "intro": ["Gloom scouts: grey armour, humming batons.", "New gadgets! Pop-bang (Fizzy) plus Lantern flick (Hot) makes gas burst: Pop!", "Sweep a scout's legs (Wobbly), then Shove it into the next one.", "Block perfectly when they swing, and Lee hits straight back.", "Grey shields soak up blows. Set off a reaction on a shielded scout to shatter it, or let Charlee sniff out the weak spot (once a fight).", "Left and right switch between Attack, Gadgets, Charlee and Light."],
+        "intro": ["Gloom scouts with humming batons.", "New: Sweep a scout's legs (Wobbly), then Shove it into the next one. Left and right switch move groups."],
         "won": "The scouts are beaten", "lost": "Knocked down in the square",
-        "units": [LEE_U2, CHARLEE_U,
-                  unit("sc1", "Gloom scout", "scout", "foe", "front", [168, 96], ["baton"], cast="warden", hp=18, level=1, shield=True),
-                  unit("sc2", "Gloom scout", "scout", "foe", "front", [192, 118], ["baton"], cast="warden", hp=18, level=1),
-                  unit("sc3", "Gloom scout", "scout", "foe", "back", [222, 102], ["baton"], cast="warden", hp=14, level=1)],
+        "units": [LEE_P1, CHARLEE_U,
+                  unit("sc1", "Gloom scout", "scout", "foe", "front", [168, 96], ["baton"], cast="warden", hp=24, level=1),
+                  unit("sc2", "Gloom scout", "scout", "foe", "front", [192, 118], ["baton"], cast="warden", hp=24, level=1),
+                  unit("sc3", "Gloom scout", "scout", "foe", "back", [222, 102], ["baton"], cast="warden", hp=20, level=1)],
     },
     "gl-skarra": {
         "id": "gl-skarra", "name": "Commander Skarra", "backdrop": "yard",
-        "intro": ["Commander Skarra. Far stronger than Lee.", "Her Grey drain goes straight past Charlee and wipes out every trick Lee sets up. Brace for it!", "She wants Charlee."],
+        "intro": ["Commander Skarra. Far stronger than Lee.", "She wants Charlee."],
         "won": "The Armada flees", "lost": "Skarra is too strong",
         "mustBurst": True,
-        "units": [LEE_U2, CHARLEE_U,
+        "units": [LEE_P1, CHARLEE_U,
                   unit("skarra", "Commander Skarra", "skarra", "foe", "front", [180, 104], ["baton", "gl.drain"], cast="warden", hp=140, level=8)],
     },
 }

@@ -1,6 +1,7 @@
 // Pixel people for the explore view: a shared body recoloured per character, standing plus a 4-step walk, 4 facings.
 import { drawRows, makeCanvas, pixelTexture } from "./pixel";
-import { Rectangle, Texture } from "pixi.js";
+import { CanvasSource, Rectangle, Texture } from "pixi.js";
+import { GODLEE } from "../edition/edition";
 import { bodyOf, type BodyKind } from "./bodies";
 
 export type Facing = "down" | "up" | "left" | "right";
@@ -252,6 +253,16 @@ export const beastSmall = (look: string): boolean => !!BEAST[look]?.small;
 
 /** Something small glinting in the grass: a rare find. */
 export function glintTexture(): Texture {
+  if (GODLEE) { // a soft painted sparkle, not pixels: drawn 8x and shown at the same 12x18 size
+    const R = 8, cv = document.createElement("canvas"); cv.width = 12 * R; cv.height = 18 * R;
+    const g = cv.getContext("2d")!, cx = 6 * R, cy = 12.5 * R;
+    const glow = g.createRadialGradient(cx, cy, 0, cx, cy, 5.5 * R); glow.addColorStop(0, "rgba(255,246,200,0.95)"); glow.addColorStop(0.35, "rgba(255,214,90,0.55)"); glow.addColorStop(1, "rgba(255,200,60,0)");
+    g.fillStyle = glow; g.beginPath(); g.arc(cx, cy, 5.5 * R, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#fffdf0"; g.beginPath();
+    const L = 5 * R, w = 0.7 * R;
+    g.moveTo(cx, cy - L); g.quadraticCurveTo(cx + w, cy - w, cx + L * 0.8, cy); g.quadraticCurveTo(cx + w, cy + w, cx, cy + L * 0.8); g.quadraticCurveTo(cx - w, cy + w, cx - L * 0.8, cy); g.quadraticCurveTo(cx - w, cy - w, cx, cy - L); g.fill();
+    return new Texture({ source: new CanvasSource({ resource: cv, resolution: R }) });
+  }
   const [cv, g] = makeCanvas(12, 18);
   drawRows(g, ["", "", "", "", "", "", "", "", ".....w......", ".....w......", "...wwywww...", ".....w......", "....oyo.....", "...oyyyo....", "....oyo.....", ".....o......"], { o: "#4a3a1c", w: "#fffbe8", y: "#f0c850" }, 0, 0);
   return pixelTexture(cv);

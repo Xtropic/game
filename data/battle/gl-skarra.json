@@ -4,7 +4,6 @@
  "backdrop": "yard",
  "intro": [
   "Commander Skarra. Far stronger than Lee.",
-  "Her Grey drain goes straight past Charlee and wipes out every trick Lee sets up. Brace for it!",
   "She wants Charlee."
  ],
  "won": "The Armada flees",
@@ -23,10 +22,7 @@
     "gl.sweep",
     "gl.shove",
     "gl.squirt",
-    "gl.zap",
-    "gl.popbang",
-    "gl.lantern",
-    "smoke"
+    "gl.zap"
    ],
    "at": [
     86,
