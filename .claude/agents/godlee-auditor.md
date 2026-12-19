@@ -59,3 +59,10 @@ Write the report to the path you are given (markdown). Structure:
 - Then "Re-check list": what the next audit must verify was fixed.
 Save every screenshot you cite under the same folder as the report. Be specific; "polish the art" is not a finding.
 If you are given a previous audit, first verify each of its fixes (PASS/FAIL with evidence), then audit fresh.
+
+## Housekeeping
+Close every browser you open (browser.close() in a finally block) and kill any chrome-headless-shell you started
+before you finish: a stray browser eats the CPU the voice recorder needs. Don't rebuild while another build runs.
+Voices: family lines are being recorded in the background (public-godlee/vo); a build may only have some of them.
+Don't judge missing voice lines as a bug, but do judge the voices you can hear in published lines (file names in
+dist-godlee/vo/index.json are line hashes; tools/godlee/voices.py lists which lines get voices).
