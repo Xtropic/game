@@ -111,7 +111,7 @@ def add(G):
         say("nan", "I'm Tilly. Nan Tilly, to anyone who stays longer than a cup. I'm a Lightkeeper. The last one, as it happens."),
         say(LEE, "What's a Lightkeeper?"),
         say("nan", "Someone who looks after the Old Light. The light that's in every living thing. You've got rather a lot of it, all of a sudden, haven't you?"),
-        say(LEE, "It came out when Skarra tried to take Charlee. I couldn't stop it. I broke a tower."),
+        say(LEE, "It came out when Skarra tried to take Charlee. I couldn't stop it. I broke the town well."),
         say("nan", "Then lesson one. An old saying: holding on to anger is like grabbing a hot coal to throw at someone. You're the one who gets burned."),
         say(LEE, "People say the Buddha said that. But it's really from a book by a monk called Buddhaghosa, written nearly a thousand years after the Buddha."),
         n("Nan Tilly blinks. Then she laughs, a short surprised bark."),
@@ -161,7 +161,7 @@ def add(G):
             n("Nan's instructions: catch twenty leaves before they touch the ground. Lee grabs at one. It flips away. And another. And another."),
             choose("The leaves keep dodging him. What does Lee try?",
                    opt("Watch where they'll be, not where they are", [
-                       n("A leaf doesn't fall straight. It flutters and tumbles, side to side, because the air pushes harder on it than its own weight pulls."),
+                       n("A leaf doesn't fall straight. It flutters and tumbles, side to side, because it's so light and flat that the air keeps tipping it from side to side as it falls."),
                        n("Lee stops grabbing and starts watching. He puts his hand where the leaf will be. It drops in, like it was posted."),
                    ]),
                    opt("Grab faster", [
@@ -181,7 +181,7 @@ def add(G):
         n("Halfway through, Lee stops. He looks at his hands."),
         say(LEE, "Wait. The circles. The steady pour. The watching. It's not chores, is it? It's training. Balance, control, timing."),
         n("Back at the shop, Nan Tilly puts down her cup with a clink."),
-        say("nan", "Most of them don't work that out till the ninth chore. Umbrax took till the twentieth."),
+        say("nan", "Most of them don't work that out till the ninth chore."),
         say(LEE, "Who's Umbrax?"),
         n("Nan's face closes like a door. She picks up a cloth and starts polishing a teapot that is already clean."),
         say("nan", "Nobody. Get on."),
@@ -364,7 +364,7 @@ def add(G):
         say(LEE, "See what?"),
         say("brakk", "...Good. See you on the sand, lightbulb. I won't go easy."),
         n("Kade appears at Lee's elbow, grinning."),
-        say("kade", "He's never been beaten. But I know a trick. Get him to charge, then dodge so he trips over the rope. It's not really cheating. Well. It's a bit cheating."),
+        say("kade", "Nobody's beaten him in three years. But I know a trick. Get him to charge, then dodge so he trips over the rope. It's not really cheating. Well. It's a bit cheating."),
         choose("How will Lee beat Brakk?",
                opt("Fight fair", [
                    say(LEE, "No tricks. If I win, I want it to count."),
@@ -392,7 +392,7 @@ def add(G):
         n("The cheering stops. A shadow slides over the arena. Then another, and another."),
         n("Grey ships. Five of them, humming, hanging over the stands. Where their shadows fall, the flags go grey, the crowd's coats go grey, the sand goes grey."),
         sett(light="ash"),
-        say("skarra", "There you are, little inventor. Puddlebrook's very proud of you. They told everyone who'd listen where you'd gone."),
+        say("skarra", "There you are, lightbulb boy. Puddlebrook's very proud of you. They told everyone who'd listen where you'd gone."),
         n("Troopers drop on ropes into the stands. People scream and run."),
         iff({"flag": "glFamilyCome"}, [
             n("And Jude, who has never been scared of anything in his life, climbs straight over the barrier and toddles into the middle of the arena shouting 'LEAVE MY LEE ALONE!'"),
@@ -449,7 +449,7 @@ def add(G):
         say("nan", "The Stoics had a saying. Some things are up to us, and some things are not. What we think, what we choose, what we do: up to us. Everything else: not."),
         say("nan", "You didn't choose the grey ships. You didn't choose my choice. You only get to choose what you do next."),
         n("Lee looks at the pieces of a broken mirror lying in the sand. The firelight catches one of them and throws a bright spot onto the wall."),
-        n("He picks it up. Tilts it. The spot moves. He tilts it more. The spot moves exactly as much."),
+        n("He picks it up. Tilts it. The spot moves. He tilts it more. The spot swings twice as far as he tilts it."),
         say(LEE, "The angle the light comes in at is the angle it bounces off at. Always. So if I know the angle, I can aim it. Anywhere."),
         say(LEE, "It's not about making more light. It's about pointing it."),
         n("He holds out his hand. He doesn't wait to be scared, or angry. He just chooses."),
@@ -463,7 +463,6 @@ def add(G):
         say("kade", "She's... she's all right. She's with our aunt. She ran to our aunt's. She does that."),
         say(LEE, "Oh! Oh, thank goodness. That's brilliant."),
         say("kade", "Yeah. Brilliant."),
-        n("Charlee looks at Kade for a long, long time."),
         mood(""),
         stage("g29"),
     ]

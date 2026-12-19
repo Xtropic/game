@@ -88,8 +88,8 @@ def add(G):
                         n("Lee sits in it for a second. The cushion lets out a long, rude noise."), say(LEE, "...That was the CHAIR.")]
     S["inHomeWall"] = [n("Jude has drawn on the wall in crayon. It is a map. There is a big red X on the biscuit tin."),
                        say(LEE, "He's even put in a compass rose. North is pointing at the biscuits too.")]
-    S["inHomeDesk"] = [n("Mum's desk: piles of papers with very small writing, a red pen, and a mug that says SMALL PRINT, BIG TROUBLE."),
-                       find("in.homeSalve", "salve", "In the drawer, next to the plasters, there's a honey salve. Mum always keeps a spare.")]
+    S["inHomeDesk"] = [n("Orla's desk: piles of papers with very small writing, a red pen, and a mug that says SMALL PRINT, BIG TROUBLE."),
+                       find("in.homeSalve", "salve", "In the drawer, next to the plasters, there's a honey salve. Orla always keeps a spare.")]
     S["inHomeBed"] = [n("Lee's bed, his own pillow, and Charlee's blanket on the end."),
                       n("Coming home always makes everyone feel better. Charlee has already claimed the pillow.")]
     ROOMS.append((PB, (5, 5), "home", "Lee's house", "puddle", [
@@ -102,7 +102,7 @@ def add(G):
         [("in-home-cot", 3, 2, "glint", run("inHomeCot"), None, "Loughlan's cot"),
          ("in-home-chair", 7, 4, "glint", run("inHomeChair"), None, "Daddy's armchair"),
          ("in-home-wall", 2, 0, "glint", run("inHomeWall"), None, "Jude's wall"),
-         ("in-home-desk", 8, 3, "glint", run("inHomeDesk"), None, "Mum's desk"),
+         ("in-home-desk", 8, 3, "glint", run("inHomeDesk"), None, "Orla's desk"),
          ("in-home-bed", 1, 3, "glint", run("inHomeBed"), None, "Lee's bed")]))
 
     S["inBakery"] = [say("hbaker", "Mind the flour, love, it gets everywhere. I found some in my ear last Tuesday."),

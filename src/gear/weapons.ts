@@ -2,6 +2,7 @@
 // (Worn, Mended, Tempered, Masterwork, Named), choosing a branch at Masterwork. Two fitting slots, a working
 // part and a charm, tune it. Fittings are what money, loot and prizes buy. See "The Lull: Weapons and Kith".
 import data from "../../data/gear/weapons.json";
+import { GODLEE } from "../edition/edition";
 import { ATTRS, jobSkill, type Attr, type Attrs } from "../cast/attributes";
 
 export interface Branch { id: string; name: string; note: string; }
@@ -14,6 +15,8 @@ export interface Loadout { tier: number; branch?: string; work?: string; charm?:
 export const TYPES = data.types as Record<string, { name: string; drive: Attr }>;
 export const TIERS = data.tiers as Tier[];
 export const KEEPSAKES = data.keepsakes as Record<string, Keepsake>;
+// God Lee: Lee fights with his own invention, not The Lull's keepsake
+if (GODLEE) KEEPSAKES.rhea = { ...KEEPSAKES.rhea, name: "Lee's big wrench", branches: [{ id: "shepherd", name: "Gear Spinner", note: "Guards and stuns" }, { id: "reaper", name: "Spark Wrench", note: "Big hits" }], techniques: ["Tap", "Twist Aside", "Torque Turn", "Lightbulb Moment"] };
 export const FITTINGS = data.fittings as Record<string, Fitting>;
 export const NAMED = TIERS.length - 1, MASTERWORK = TIERS.length - 2;
 

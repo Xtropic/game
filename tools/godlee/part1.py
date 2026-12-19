@@ -37,13 +37,17 @@ cast = {
 
 objectives = {
     "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
+    "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
     "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
     "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
     "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
+    "g4@gl-cliffpath": "Follow Charlee east along the cliff path.",
     "g5": "Charlee has the scent. Keep going east to the old quarry.",
-    "g6": "Something came down in the middle of the quarry. Go and look.",
-    "g7": "Go home. Your bed is in the shed.",
+    "g6": "Charlee is staring at the sky. Walk out into the middle of the quarry.",
+    "g7": "Go home to the shed and get into bed (bottom left).",
     "g8": "Help Mrs Crumb at the bakery (north of the square).",
+    "g8?glFlour": "Tell Mrs Crumb her flour cart is free (the bakery).",
+    "g8?glFlourAsked": "Free Mrs Crumb's flour cart at the harbour steps.",
     "g9": "Job done. Go back to the square.",
     "g12": "Rest.",
     "g13": "Pack for Cloudspire.",
@@ -318,7 +322,7 @@ S["fromQuarry"] = [goto("gl-cliffpath", 32, 4, "left")]
 
 S["quarryEnter"] = [
     mood("dread"),
-    n("The old quarry. Nobody has cut stone here since Grandma was little. The Launcher lies on its side by the rim, still smoking, still in one piece."),
+    n("The old quarry. Nobody has cut stone here since Granny was little. The Launcher lies on its side by the rim, still smoking, still in one piece."),
     say(LEE, "There you are! Not even a dent. I am a genius."),
     n("Charlee isn't looking at the Launcher. He's looking up."),
     stage("g6"),
@@ -416,7 +420,7 @@ S["flourCart"] = [
     ], [n("Crates of this and that.")]),
 ]
 S["moJob"] = [
-    iff({"stage": "g8", "not": "glMo"}, [
+    iff({"not": "glMo"}, [
         say("mo", "Lee! The springy boots! You said I could test them!"),
         say(LEE, "I said maybe. They only jump left."),
         say("mo", "So I'll jump left. Please please please."),
@@ -468,7 +472,7 @@ S["skarra"] = [
     n("A fourth figure drops from the ship and lands without a sound. Taller. A long grey coat, a silver mask pushed up on her forehead, and eyes that look bored by everything."),
     say("skarra", "Three scouts. Beaten by a boy and a mop with ears."),
     say(LEE, "He's not a mop!"),
-    say("skarra", "I'm Commander Skarra. I've crossed half the world for that star, little inventor, and I'm very, very tired. Give it to me."),
+    say("skarra", "I'm Commander Skarra. I've crossed half the world for that star, lightbulb boy, and I'm very, very tired. Give it to me."),
     n("Charlee growls round the stone. It's the first time Lee has ever heard him growl like that."),
     say("skarra", "Very well. Then I'll take the dog."),
     n("Mo skids back across the square and stuffs a lantern bun into Lee's hand. He eats it in two bites. Charlee eats the other one in one."),
@@ -480,7 +484,7 @@ S["afterBurst"] = [
     n("Lee doesn't remember the next part. Not properly."),
     n("He remembers Charlee yelping. He remembers something huge and hot and gold coming up out of his chest like a sunrise. He remembers Skarra's face, for one second, looking scared."),
     n("Then light. Everywhere. The grey ship lurching away into the clouds, smoking. The scouts running."),
-    n("And the lantern tower in the middle of the square, a hundred years old, cracking straight down the middle and falling, slowly, into the street."),
+    n("And the old stone well in the middle of the square, a hundred years old, cracking straight down the middle, its little roof sliding slowly into the street."),
     sett(light="dusk"),
     n("The colour comes creeping back into the cobbles. Somewhere a dog is licking Lee's face. Then nothing."),
     fade("Later."),
@@ -516,9 +520,9 @@ S["wakeAfter"] = [
                n("Loughlan does not let go."),
                sett(glHatsBack=True),
            ])),
-    say("dad", "And there's this. Charlee dug it out of the tower rubble. It was sealed inside the old foundation stone."),
+    say("dad", "And there's this. Charlee dug it out of the rubble of the well. It was sealed inside the old foundation stone."),
     n("It's a drawing, very old, of a person standing on a cliff with light pouring out of them, just like... just like that. Under it, in faded ink: Cloudspire. Ask for the tea."),
-    say("mum", "The foundation stone says the tower was built by 'the Keepers of the Light'. Nobody in Puddlebrook has known what that meant for a hundred years."),
+    say("mum", "The foundation stone says the well was built by 'the Keepers of the Light'. Nobody in Puddlebrook has known what that meant for a hundred years."),
     say(LEE, "Ask for the tea? What's that supposed to mean?"),
     n("Charlee sneezes. A tiny gold spark pops out of his nose and fizzles away."),
     choose("What does Lee tell the town about the star?",
@@ -539,7 +543,7 @@ S["wakeAfter"] = [
     say(LEE, "...Deal."),
     say("dad", "I'll pack the snacks. And the dog's snacks. And the snacks for the dog's snacks."),
     iff({"flag": "glTruth"}, [
-        n("Later, through the shed window, Lee hears people in the lane. 'Lit up like a lantern, he did.' 'Saved the town, though.' 'Smashed the tower, though.' Some curtains twitch shut as he looks out."),
+        n("Later, through the shed window, Lee hears people in the lane. 'Lit up like a lantern, he did.' 'Saved the town, though.' 'Smashed the old well, though.' Some curtains twitch shut as he looks out."),
         n("On the step is a bag of warm buns, with a note in Mrs Crumb's writing: FOR THE HERO. AND THE HOUND."),
     ], [
         n("Later, on the step, there's a bag of warm buns, with a note in Mrs Crumb's writing: GET WELL SOON, LOVE. NOBODY KNOWS WHAT HAPPENED. Lee does, a little bit. He feels worse, somehow."),
@@ -602,10 +606,10 @@ actors = [
     actor("mo2", "gl-puddlebrook", 22, 12, "mo", [run("moJob")], {"stage": ["g8", "g9"]}),
     actor("baker2", "gl-puddlebrook", 20, 7, "baker", [run("crumbJob")], {"stage": ["g8"]}),
     actor("kid", "gl-puddlebrook", 14, 12, "kid", [run("kid")], DAY),
-    actor("pottle", "gl-puddlebrook", 25, 9, "pottle", [run("pottle")], DAY),
+    actor("pottle", "gl-puddlebrook", 21, 8, "pottle", [run("pottle")], DAY),
     # finds: a glint until picked up
     actor("f-salt", "gl-puddlebrook", 18, 17, "glint", [run("findSalt")], {"not": "hat.salt"}, "Something woolly"),
-    actor("f-pottle", "gl-puddlebrook", 27, 8, "glint", [run("findPottle")], {"not": "hat.pottle"}, "Behind the ladder"),
+    actor("f-pottle", "gl-puddlebrook", 23, 8, "glint", [run("findPottle")], {"not": "hat.pottle"}, "Behind the ladder"),
     actor("f-scarecrow", "gl-cliffpath", 6, 7, "glint", [run("findScarecrow")], {"not": "hat.scarecrow"}, "A scarecrow"),
     actor("f-fossil", "gl-quarry", 14, 10, "glint", [run("findFossil")], {"not": "glFossil"}, "A ribbed stone"),
     actor("f-balaclava", "gl-quarry", 6, 9, "glint", [run("findBalaclava")], {"not": "hat.quarry"}, "Something woolly"),
@@ -625,7 +629,7 @@ zones = [
     {"map": "gl-cliffpath", "area": [12, 4, 14, 8], "when": {"stage": "g4", "not": "glPups"}, "do": [run("pathFight")]},
     {"map": "gl-quarry", "area": [2, 5, 4, 9], "when": {"stage": "g5"}, "do": [run("quarryEnter")]},
     {"map": "gl-quarry", "area": [8, 6, 13, 11], "when": {"stage": "g6"}, "do": [run("star")]},
-    {"map": "gl-shed", "area": [2, 5, 2, 5], "do": [run("bed")]},
+    {"map": "gl-shed", "area": [1, 5, 3, 8], "do": [run("bed")]},
 ]
 looks = [
     looks_cart,

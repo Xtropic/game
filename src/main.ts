@@ -20,6 +20,7 @@ import { applyEditionLooks } from "./edition/looks";
 import { loadPaintedIndex } from "./world/painted";
 import { GODLEE } from "./edition/edition";
 import { setupTv } from "./core/tv";
+import { TitleScene, titleWanted } from "./ui/titleScene";
 
 async function boot(): Promise<void> {
   document.title = TITLE; skinAllText(); applyEditionLooks();
@@ -32,6 +33,9 @@ async function boot(): Promise<void> {
   const scene = new ExploreScene(STORY, MAPS, saved && MAPS[saved.place.map] && saved.flags.stage ? saved.place : undefined);
   if (saved && saved.flags.stage) { game.playSeconds = saved.playSeconds; game.flags = { ...saved.flags }; game.party = { ...saved.party }; game.gear = { ...saved.gear }; game.coin = saved.coin; game.kith = { ...game.kith, ...saved.kith }; }
   game.scenes.replace(scene);
+  // God Lee opens on a title screen: Continue, or New Game (which clears the autosave and starts from the shed)
+  const skip = sessionStorage.getItem("godlee.skipTitle"); sessionStorage.removeItem("godlee.skipTitle");
+  if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(!!(saved && saved.flags.stage), () => {}, () => { game.saves.remove("auto"); sessionStorage.setItem("godlee.skipTitle", "1"); location.reload(); }));
   // phones and tablets: tilt (or a stick) to walk, A/B/Sing/Run buttons
   if (TouchControls.wanted() || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
   // sound: starts on the first press; N switches music, effects and voices on and off together

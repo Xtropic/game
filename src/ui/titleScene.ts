@@ -1,0 +1,101 @@
+// God Lee's title screen: the painted village behind, Lee and Charlee, the name in gold, and Continue / New Game.
+// New Game over an old save asks first. Automated tests skip it (navigator.webdriver) unless the URL has ?title.
+import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import type { Game } from "../core/game";
+import type { Scene } from "../core/scene";
+import { sfx } from "../audio/music";
+import { device } from "../core/device";
+import { keyFor } from "../core/input";
+
+export const titleWanted = (): boolean => !navigator.webdriver || location.search.includes("title");
+
+export class TitleScene implements Scene {
+  readonly id = "title";
+  readonly music = "home";
+  readonly view = new Container();
+  private bg = new Sprite();
+  private shade = new Graphics();
+  private lee = new Sprite();
+  private dog = new Sprite();
+  private title = new Text({ text: "GOD LEE", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 120, fill: "#ffd451", stroke: { color: "#5a2a00", width: 10 }, dropShadow: { color: "#000000", distance: 6, blur: 10, alpha: 0.7 }, letterSpacing: 8 } });
+  private sub = new Text({ text: "A light that nobody can take away", style: { fontFamily: "Georgia, serif", fontStyle: "italic", fontSize: 28, fill: "#fff4dc", dropShadow: { color: "#000000", distance: 2, blur: 4, alpha: 0.9 } } });
+  private items: Text[] = [];
+  private hint = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 22, fill: "#fff4dc", dropShadow: { color: "#000000", distance: 1, blur: 3, alpha: 0.9 } } });
+  private game!: Game;
+  private i = 0;
+  private confirming = false;
+  private t = 0;
+  private W = 1280; private H = 720;
+  private options: { label: string; act: () => void }[];
+
+  constructor(hasSave: boolean, private onContinue: () => void, private onNew: () => void) {
+    this.options = hasSave
+      ? [{ label: "Continue", act: () => this.go(this.onContinue) }, { label: "New Game", act: () => { this.confirming = true; this.draw(); } }]
+      : [{ label: "New Game", act: () => this.go(this.onContinue) }];
+  }
+
+  enter(game: Game): void {
+    this.game = game;
+    this.view.addChild(this.bg, this.shade, this.dog, this.lee, this.title, this.sub, this.hint);
+    for (let k = 0; k < 3; k++) { const t = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 40, fill: "#fff4dc", stroke: { color: "#2a1400", width: 6 } } }); this.items.push(t); this.view.addChild(t); }
+    const load = (url: string, s: Sprite) => Assets.load<Texture>(url).then((tx) => { s.texture = tx; this.layout(); }).catch(() => { /* art is optional */ });
+    void load("painted/puddlebrook/ground.webp", this.bg);
+    void load("battle/godlee.webp", this.lee);
+    void load("battle/ash.webp", this.dog);
+    this.layout();
+  }
+  exit(): void {}
+  resize(w: number, h: number): void { this.W = w; this.H = h; this.layout(); }
+
+  private gone = false;
+  private go(fn: () => void): void { if (this.gone) return; this.gone = true; sfx.join(); if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(fn, 0); }
+
+  update(dt: number): void {
+    this.t += dt;
+    const inp = this.game.input;
+    if (this.confirming) {
+      if (inp.wasPressed("confirm")) { this.go(this.onNew); return; }
+      if (inp.wasPressed("cancel")) { this.confirming = false; sfx.bump(); }
+    } else {
+      if (inp.wasPressed("up") || inp.wasPressed("left")) { this.i = (this.i + this.options.length - 1) % this.options.length; sfx.bump(); }
+      if (inp.wasPressed("down") || inp.wasPressed("right")) { this.i = (this.i + 1) % this.options.length; sfx.bump(); }
+      if (inp.wasPressed("confirm")) { this.options[this.i].act(); if (this.gone) return; }
+    }
+    this.draw();
+  }
+
+  private layout(): void {
+    const { W, H } = this;
+    const bt = this.bg.texture;
+    if (bt && bt.width > 1) { const s = Math.max(W / bt.width, H / bt.height) * 1.08; this.bg.scale.set(s); this.bg.x = (W - bt.width * s) / 2; this.bg.y = (H - bt.height * s) / 2; }
+    const fit = (sp: Sprite, h: number, x: number) => { const tx = sp.texture; if (!tx || tx.width <= 1) return; const s = h / tx.height; sp.scale.set(s); sp.x = x - (tx.width * s) / 2; sp.y = H - tx.height * s - H * 0.02; };
+    fit(this.lee, H * 0.8, W * 0.76);
+    fit(this.dog, H * 0.36, W * 0.56);
+    const ts = Math.min(1, W / 1100); this.title.scale.set(ts); this.title.x = W * 0.06; this.title.y = H * 0.1;
+    this.sub.scale.set(ts); this.sub.x = W * 0.06 + 8; this.sub.y = this.title.y + this.title.height + 4;
+    this.draw();
+  }
+
+  private draw(): void {
+    if (this.gone || !this.game) return;
+    const { W, H } = this;
+    this.shade.clear().rect(0, 0, W, H).fill({ color: 0x0a0614, alpha: 0.28 }).rect(0, 0, W * 0.5, H).fill({ color: 0x0a0614, alpha: 0.25 });
+    const s = Math.min(1, W / 1100);
+    for (let k = 0; k < this.items.length; k++) {
+      const it = this.items[k], o = this.options[k];
+      it.visible = !!o && !this.confirming;
+      if (!o) continue;
+      const on = k === this.i;
+      it.text = (on ? "▶ " : "   ") + o.label;
+      it.style.fill = on ? "#ffd451" : "#fff4dc";
+      it.scale.set(s * (on ? 1 + Math.sin(this.t * 4) * 0.02 : 1));
+      it.x = W * 0.07; it.y = H * 0.48 + k * 64 * s;
+    }
+    const ok = device.taps ? "Tap" : keyFor("confirm"), back = keyFor("cancel");
+    this.hint.text = this.confirming
+      ? `Start a brand new game?\nYour saved game will be replaced.\n\n${ok}: yes, start again     ${back}: no, go back`
+      : `${ok} to choose`;
+    this.hint.scale.set(s);
+    this.hint.x = W * 0.07; this.hint.y = this.confirming ? H * 0.48 : H * 0.48 + this.options.length * 64 * s + 16;
+  }
+}

@@ -128,7 +128,7 @@ export class GameMenu {
   update(inp: Input): boolean {
     if (!this.open) return false;
     if (inp.wasPressed("menu")) { this.close(); return false; }
-    if ((inp.wasPressed("notes") || inp.wasPressed("ledger")) && (this.focus === "tabs" || this.focus === "list")) { this.msg = ""; this.goTab(this.tab + (inp.wasPressed("ledger") ? 1 : -1)); return true; } // LB / RB
+    if ((inp.wasPressed("notes") || inp.wasPressed("ledger")) && (this.focus === "tabs" || this.focus === "list")) { this.msg = ""; this.goTab(this.tab + (inp.wasPressed("ledger") ? 1 : -1)); this.draw(); return true; } // LB / RB
     const up = inp.wasPressed("up"), down = inp.wasPressed("down"), left = inp.wasPressed("left"), right = inp.wasPressed("right");
     const ok = inp.wasPressed("confirm"), back = inp.wasPressed("cancel");
     if (!(up || down || left || right || ok || back)) return true;

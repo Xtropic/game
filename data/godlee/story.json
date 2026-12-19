@@ -150,13 +150,17 @@
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
+  "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
   "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
   "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
   "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
+  "g4@gl-cliffpath": "Follow Charlee east along the cliff path.",
   "g5": "Charlee has the scent. Keep going east to the old quarry.",
-  "g6": "Something came down in the middle of the quarry. Go and look.",
-  "g7": "Go home. Your bed is in the shed.",
+  "g6": "Charlee is staring at the sky. Walk out into the middle of the quarry.",
+  "g7": "Go home to the shed and get into bed (bottom left).",
   "g8": "Help Mrs Crumb at the bakery (north of the square).",
+  "g8?glFlour": "Tell Mrs Crumb her flour cart is free (the bakery).",
+  "g8?glFlourAsked": "Free Mrs Crumb's flour cart at the harbour steps.",
   "g9": "Job done. Go back to the square.",
   "g12": "Rest.",
   "g13": "Pack for Cloudspire.",
@@ -174,7 +178,7 @@
   "g32": "Greyford has gone grey. Find out why.",
   "g33": "Look through the map room shelves, top of the tower.",
   "g34": "Fly to Clanghammer and get the great engine going.",
-  "g35": "Fog on the harbour. Someone's ringing a ship's bell (the jetty).",
+  "g35": "Cloud round the headland. Someone's ringing a sky-ship's bell (the jetty).",
   "g36": "The council is gathering at the round table, top of the tower.",
   "g40": "Talk to Captain Marisol on deck.",
   "g41": "Tidewhistle is sinking. Lighten the shell (the float house, south), read the tide clock (the square) and find whoever knows the bell tower's secrets (the bell market).",
@@ -874,8 +878,8 @@
   {
    "id": "pottle",
    "map": "gl-puddlebrook",
-   "x": 25,
-   "y": 9,
+   "x": 21,
+   "y": 8,
    "look": "pottle",
    "talk": [
     {
@@ -911,7 +915,7 @@
   {
    "id": "f-pottle",
    "map": "gl-puddlebrook",
-   "x": 27,
+   "x": 23,
    "y": 8,
    "look": "glint",
    "talk": [
@@ -3564,7 +3568,7 @@
      "run": "inHomeDesk"
     }
    ],
-   "name": "Mum's desk"
+   "name": "Orla's desk"
   },
   {
    "id": "in-home-bed",
@@ -7152,10 +7156,10 @@
   {
    "map": "gl-shed",
    "area": [
-    2,
+    1,
     5,
-    2,
-    5
+    3,
+    8
    ],
    "do": [
     {
@@ -8914,7 +8918,7 @@
    },
    {
     "say": "",
-    "text": "The old quarry. Nobody has cut stone here since Grandma was little. The Launcher lies on its side by the rim, still smoking, still in one piece."
+    "text": "The old quarry. Nobody has cut stone here since Granny was little. The Launcher lies on its side by the rim, still smoking, still in one piece."
    },
    {
     "say": "rhea",
@@ -9287,7 +9291,6 @@
   "moJob": [
    {
     "if": {
-     "stage": "g8",
      "not": "glMo"
     },
     "then": [
@@ -9487,7 +9490,7 @@
    },
    {
     "say": "skarra",
-    "text": "\"I'm Commander Skarra. I've crossed half the world for that star, little inventor, and I'm very, very tired. Give it to me.\""
+    "text": "\"I'm Commander Skarra. I've crossed half the world for that star, lightbulb boy, and I'm very, very tired. Give it to me.\""
    },
    {
     "say": "",
@@ -9535,7 +9538,7 @@
    },
    {
     "say": "",
-    "text": "And the lantern tower in the middle of the square, a hundred years old, cracking straight down the middle and falling, slowly, into the street."
+    "text": "And the old stone well in the middle of the square, a hundred years old, cracking straight down the middle, its little roof sliding slowly into the street."
    },
    {
     "set": {
@@ -9672,7 +9675,7 @@
    },
    {
     "say": "dad",
-    "text": "\"And there's this. Charlee dug it out of the tower rubble. It was sealed inside the old foundation stone.\""
+    "text": "\"And there's this. Charlee dug it out of the rubble of the well. It was sealed inside the old foundation stone.\""
    },
    {
     "say": "",
@@ -9680,7 +9683,7 @@
    },
    {
     "say": "mum",
-    "text": "\"The foundation stone says the tower was built by 'the Keepers of the Light'. Nobody in Puddlebrook has known what that meant for a hundred years.\""
+    "text": "\"The foundation stone says the well was built by 'the Keepers of the Light'. Nobody in Puddlebrook has known what that meant for a hundred years.\""
    },
    {
     "say": "rhea",
@@ -9762,7 +9765,7 @@
     "then": [
      {
       "say": "",
-      "text": "Later, through the shed window, Lee hears people in the lane. 'Lit up like a lantern, he did.' 'Saved the town, though.' 'Smashed the tower, though.' Some curtains twitch shut as he looks out."
+      "text": "Later, through the shed window, Lee hears people in the lane. 'Lit up like a lantern, he did.' 'Saved the town, though.' 'Smashed the old well, though.' Some curtains twitch shut as he looks out."
      },
      {
       "say": "",
@@ -10189,7 +10192,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"It came out when Skarra tried to take Charlee. I couldn't stop it. I broke a tower.\""
+    "text": "\"It came out when Skarra tried to take Charlee. I couldn't stop it. I broke the town well.\""
    },
    {
     "say": "nan",
@@ -10406,7 +10409,7 @@
         "do": [
          {
           "say": "",
-          "text": "A leaf doesn't fall straight. It flutters and tumbles, side to side, because the air pushes harder on it than its own weight pulls."
+          "text": "A leaf doesn't fall straight. It flutters and tumbles, side to side, because it's so light and flat that the air keeps tipping it from side to side as it falls."
          },
          {
           "say": "",
@@ -10497,7 +10500,7 @@
    },
    {
     "say": "nan",
-    "text": "\"Most of them don't work that out till the ninth chore. Umbrax took till the twentieth.\""
+    "text": "\"Most of them don't work that out till the ninth chore.\""
    },
    {
     "say": "rhea",
@@ -11203,7 +11206,7 @@
    },
    {
     "say": "kade",
-    "text": "\"He's never been beaten. But I know a trick. Get him to charge, then dodge so he trips over the rope. It's not really cheating. Well. It's a bit cheating.\""
+    "text": "\"Nobody's beaten him in three years. But I know a trick. Get him to charge, then dodge so he trips over the rope. It's not really cheating. Well. It's a bit cheating.\""
    },
    {
     "choose": "How will Lee beat Brakk?",
@@ -11298,7 +11301,7 @@
    },
    {
     "say": "skarra",
-    "text": "\"There you are, little inventor. Puddlebrook's very proud of you. They told everyone who'd listen where you'd gone.\""
+    "text": "\"There you are, lightbulb boy. Puddlebrook's very proud of you. They told everyone who'd listen where you'd gone.\""
    },
    {
     "say": "",
@@ -11502,7 +11505,7 @@
    },
    {
     "say": "",
-    "text": "He picks it up. Tilts it. The spot moves. He tilts it more. The spot moves exactly as much."
+    "text": "He picks it up. Tilts it. The spot moves. He tilts it more. The spot swings twice as far as he tilts it."
    },
    {
     "say": "rhea",
@@ -11556,10 +11559,6 @@
    {
     "say": "kade",
     "text": "\"Yeah. Brilliant.\""
-   },
-   {
-    "say": "",
-    "text": "Charlee looks at Kade for a long, long time."
    },
    {
     "mood": ""
@@ -12144,7 +12143,7 @@
    },
    {
     "say": "granny",
-    "text": "\"Every Sunday since nineteen-eighty, love.\""
+    "text": "\"Every Sunday for years and years, love.\""
    },
    {
     "say": "",
@@ -12462,10 +12461,6 @@
        {
         "say": "kade",
         "text": "\"It's very windy up there.\""
-       },
-       {
-        "say": "",
-        "text": "Charlee looks at Kade for a long time."
        },
        {
         "set": {
@@ -13122,7 +13117,7 @@
    },
    {
     "say": "",
-    "text": "Fog rolls in over the harbour, thick and white. Somewhere out in it, a ship's bell is clanging. Clang. Clang. Then a voice, very cross."
+    "text": "Cloud rolls in round the headland, thick and white. Somewhere out in it, a sky-ship's bell is clanging. Clang. Clang. Then a voice, very cross."
    },
    {
     "say": "marisol",
@@ -13130,7 +13125,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"Hello! You're near the rocks! Steer north!\""
+    "text": "\"Hello! You're near the cliffs! Steer north!\""
    },
    {
     "say": "marisol",
@@ -13160,7 +13155,7 @@
       "do": [
        {
         "say": "rhea",
-        "text": "\"Magnetic north isn't at the top of the world. Here, the needle points eleven degrees east of true north. Variation east, magnetic least: take eleven off the compass reading.\""
+        "text": "\"Magnetic north isn't at the top of the world. Here, the needle points eleven degrees east of true north. Variation east, magnetic least: take eleven off the chart's heading, and that's what we steer by the needle.\""
        }
       ]
      },
@@ -13173,7 +13168,7 @@
        },
        {
         "say": "marisol",
-        "text": "\"ROCKS! Those are ROCKS!\""
+        "text": "\"CLIFFS! Those are CLIFFS!\""
        },
        {
         "say": "rhea",
@@ -13189,7 +13184,7 @@
    },
    {
     "say": "",
-    "text": "Out of the fog glides a ship, tall and blue, with patched sails. It slides up to the jetty as neatly as a cat onto a cushion."
+    "text": "Out of the cloud glides a sky-ship, tall and blue, with patched sails and a great patched balloon above them. It slides up to the jetty as neatly as a cat onto a cushion."
    },
    {
     "set": {
@@ -15414,7 +15409,7 @@
    },
    {
     "say": "",
-    "text": "Kade sits a little apart, turning his compass over and over in his hands. He laughs when everyone else laughs, a moment too late."
+    "text": "Kade sits a little apart, turning his compass over and over in his hands."
    },
    {
     "mood": ""
@@ -21765,7 +21760,7 @@
   "inHomeDesk": [
    {
     "say": "",
-    "text": "Mum's desk: piles of papers with very small writing, a red pen, and a mug that says SMALL PRINT, BIG TROUBLE."
+    "text": "Orla's desk: piles of papers with very small writing, a red pen, and a mug that says SMALL PRINT, BIG TROUBLE."
    },
    {
     "if": {
@@ -21774,7 +21769,7 @@
     "then": [
      {
       "say": "",
-      "text": "In the drawer, next to the plasters, there's a honey salve. Mum always keeps a spare."
+      "text": "In the drawer, next to the plasters, there's a honey salve. Orla always keeps a spare."
      },
      {
       "set": {

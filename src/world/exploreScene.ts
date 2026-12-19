@@ -102,7 +102,11 @@ interface Shown { a: Actor; sprite: Sprite; frames: Record<Facing, Texture[]>; }
 
 /** Which script starts the act after each ending. */
 /** Where the story written so far runs out: one quiet line, then a new game. No acts, no chapter cards. */
-export function ledger(id: string, _f: Record<string, unknown>): string[] {
+export function ledger(id: string, f: Record<string, unknown>): string[] {
+  if (GODLEE && id === "gl-finale") {
+    const how = f.glEndSeal ? "The Quiet Island" : f.glEndGrey ? "The Lonely Grey" : "A Spark to Start Again";
+    return ["GOD LEE", "", how, "", "Haloria is bright again, and the lanterns of Puddlebrook are lit.", "", "The end.", "", "Happy Christmas, Lee!", "", say(`Press ${keyFor("confirm")} to play again`, "Tap to play again")];
+  }
   const end = ENDINGS[id];
   if (end) return [end.title, "", end.line, "", "The end.", "", say(`Press ${keyFor("confirm")} to begin again`, "Tap to begin again")];
   return ["The story goes on from here.", "This is as far as it has been written.", "", say(`Press ${keyFor("confirm")} to begin again`, "Tap to begin again")];
@@ -380,7 +384,7 @@ export class ExploreScene implements Scene, StoryHost {
     for (const f of this.followers) f.sprite.visible = !staged.has(f.id);
     if (!this.player.sprite.parent) this.people.addChild(this.player.sprite);
     const stage = String(this.flags.stage ?? "");
-    this.objective.text = this.story.objectives[stage] ?? "";
+    this.objective.text = this.objectiveFor(stage);
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
     if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - 16;
     this.atmos.setLight(String(this.flags.light ?? "day"));
@@ -517,7 +521,16 @@ export class ExploreScene implements Scene, StoryHost {
 
   snapshot(): ExploreState { return { map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing }; }
 
+  /** The goal line for a stage. "<stage>?<flag>" (first set flag wins) and "<stage>@<map>" refine the plain one. */
+  private objectiveFor(stage: string): string {
+    const o = this.story.objectives;
+    for (const k of Object.keys(o)) if (k.startsWith(stage + "?") && this.flags[k.slice(stage.length + 1)]) return o[k];
+    return o[`${stage}@${this.map.file.id}`] ?? o[stage] ?? "";
+  }
+  /** An autosave asked for in the middle of a scene: written once the scene is over, so a reload never lands half-way through one. */
+  private pendingAuto = false;
   save(slot: Slot): void {
+    if (slot === "auto" && (this.runner.busy || this.dialog.open)) { this.pendingAuto = true; return; }
     const s = this.snapshot();
     this.game.saves.write(slot, { playSeconds: this.game.playSeconds, place: { map: s.map, x: s.x, y: s.y, facing: s.facing }, flags: { ...this.game.flags, follow: this.followers.map((f) => f.id).join(",") }, party: { ...this.game.party }, gear: { ...this.game.gear }, coin: this.game.coin, kith: structuredClone(this.game.kith) });
   }
@@ -1204,6 +1217,7 @@ export class ExploreScene implements Scene, StoryHost {
       return;
     }
     if (this.runner.busy) return;
+    if (this.pendingAuto && !this.fading) { this.pendingAuto = false; this.save("auto"); }
     this.hazard(dt);
     if (this.runner.busy) return;
     if (this.teachNow(dt)) return;

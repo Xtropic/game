@@ -24,6 +24,7 @@
 // - Kith arts: a handler with a bonded kith spends part of the bond meter on its family's art. Heart.
 // - Crafted arts: fire pots, numbing darts and snare charges from the pack, thrown by anyone. Wits.
 
+import { GODLEE } from "../edition/edition";
 import { NEUTRAL, attrsAt, party, person, type Attrs } from "../cast/attributes";
 import { gearTiming, weaponPower, withGear, type Loadout } from "../gear/weapons";
 import { kithAttrs, type Kith, type Temperament } from "../kith/kith";
@@ -478,7 +479,7 @@ export function act(s: BattleState, book: SkillBook, actorId: string, k: string,
   const sp = s.spark;
   if (sp && sp.hero === u.id && god(k) && sp.stage < 4 && sp.burst === 0) { // the change: light pours out of him
     sp.burst = SPARK_TURNS[sp.stage]; sp.meter = 0; ev.push({ t: "transform", id: u.id });
-    s.log.push(sp.stage === 1 ? "Light pours out of Lee. His hair turns gold. He can't stop it." : sp.stage === 2 ? "Lee focuses the Light. Spark!" : "Lee splits the Light into every colour. Blaze!");
+    s.log.push(sp.stage === 1 ? "Light pours out of Lee like a sunrise. He can't stop it." : sp.stage === 2 ? "Lee focuses the Light. Spark!" : "Lee splits the Light into every colour. Blaze!");
   }
   if (sp && sp.hero === u.id && god(k) && k === "god.wave" && sp.stage >= 4) sp.meter = 0;
   perform(s, book, u, k, t, grades, rng, ev);
@@ -667,10 +668,10 @@ export function checkEnd(s: BattleState, ev: BattleEvent[]): boolean {
   if (!standing.length || s.resolve <= 0) {
     s.phase = "won"; s.routed = standing.length > 0;
     if (s.routed) { for (const f of standing) { f.gone = true; f.intent = null; } ev.push({ t: "rout", ids: standing.map((f) => f.id) }); }
-    s.log.push(s.routed ? "The patrol's nerve breaks. They run." : "The trail goes quiet.");
+    s.log.push(s.routed ? (GODLEE ? "They lose their nerve and run." : "The patrol's nerve breaks. They run.") : (GODLEE ? "The fight is won." : "The trail goes quiet."));
     ev.push({ t: "end", result: "won" }); return true;
   }
-  if (!fighters(s, "ally").length) { s.phase = "lost"; s.log.push("You're driven back up the trail."); ev.push({ t: "end", result: "lost" }); return true; }
+  if (!fighters(s, "ally").length) { s.phase = "lost"; s.log.push(GODLEE ? "You're beaten back." : "You're driven back up the trail."); ev.push({ t: "end", result: "lost" }); return true; }
   return false;
 }
 

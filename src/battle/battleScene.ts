@@ -1,6 +1,7 @@
 // The battle scene: a stage where every move is animated, timed presses (hits, braces, song notes) are graded,
 // and the rules engine (rules.ts) decides the outcome. Flow is written as generator coroutines driven by the
 // fixed-step update, so animations, waits and timing windows read top to bottom.
+import { GODLEE } from "../edition/edition";
 import { CAP, drawCap, type Cap } from "../edition/caps";
 import { keyFor, padState } from "../core/input";
 import { device } from "../core/device";
@@ -532,7 +533,7 @@ export class BattleScene implements Scene {
       } else if (e.t === "bondReady") {
         const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: "Call ready: Ash will come", col: "#ffd890", dur: 1.6, size: 6 });
       } else if (e.t === "rout") {
-        this.addFx({ kind: "grade", x: CW / 2, y: 40, text: "NERVE BROKEN", col: "#ffd890", dur: 1.8, size: 10 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 58, text: "NERVE BROKEN", col: "#ffd890", dur: 1.8, size: 10 });
         for (const id of e.ids) { const u = unit(this.s, id), v = this.vis.get(id)!; v.flee = true; this.co2.push(this.moveTo(id, u.at[0] + 160, u.at[1], 0.8)); }
       } else if (e.t === "state") {
         const t = unit(this.s, e.target), [x, y] = this.pos(t), look = STATE_LOOK[e.state];
@@ -568,7 +569,7 @@ export class BattleScene implements Scene {
     const won = this.s.phase === "won";
     yield 0.9;
     if (won) for (const u of this.s.units) if (u.side === "ally" && alive(u)) this.vis.get(u.id)!.pose = "cheer";
-    this.say(won ? (this.s.routed ? "They break and run" : this.def.won ?? "The trail goes quiet") : this.def.lost ?? "Driven back up the trail", won);
+    this.say(won ? (this.def.won ?? (this.s.routed ? "They break and run" : GODLEE ? "Victory!" : "The trail goes quiet")) : this.def.lost ?? (GODLEE ? "Beaten back" : "Driven back up the trail"), won);
     this.mode = "over";
   }
 
