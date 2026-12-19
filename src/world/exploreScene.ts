@@ -5,7 +5,7 @@ import { capWorn, newCaps } from "../edition/caps";
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
 import { keyFor, padState, padWords } from "../core/input";
 import { device, say } from "../core/device";
-import { Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
 import companions from "../../data/kith/companions.json";
@@ -183,7 +183,7 @@ export class ExploreScene implements Scene, StoryHost {
   private cover = new Graphics();
   private caption = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 22, fill: "#efe6d2", fontStyle: "italic", align: "center", wordWrap: true, wordWrapWidth: 640 } });
   private fading: { t: number; done: (() => void) | null } | null = null;
-  private ended: Text | null = null;
+  private ended: Container | null = null;
   private lastTile = "";
   private zonesIn = new Set<number>();
   private steam = new Set<string>();
@@ -513,7 +513,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.banner.x = w / 2; this.banner.y = 64;
     this.cover.clear().rect(0, 0, w, h).fill(0x000000); this.cover.alpha = 0;
     this.caption.style.wordWrapWidth = Math.min(640, w - 40); this.caption.anchor.set(0.5); this.caption.x = w / 2; this.caption.y = h / 2; this.caption.alpha = 0;
-    if (this.ended) { this.ended.x = w / 2; this.ended.y = h / 2; }
+    if (this.ended instanceof Text) { this.ended.x = w / 2; this.ended.y = h / 2; }
   }
 
   /** The music that fits where the hero is now. */
@@ -852,6 +852,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Where the written story runs out. */
   end(id: string): void {
+    if (GODLEE && id === "gl-finale") { this.endCard(); this.flags.ended = id; this.save("auto"); return; }
     const t = new Text({ text: ledger(id, this.flags).join("\n"), style: { fontFamily: "Georgia, serif", fontSize: 18, fill: "#efe6d2", align: "center", lineHeight: 28, wordWrap: true, wordWrapWidth: Math.min(700, this.game.width - 40) } });
     t.anchor.set(0.5); t.x = this.game.width / 2; t.y = this.game.height / 2;
     this.cover.alpha = 0.92; this.ended = t; this.hud.addChild(t);
@@ -860,12 +861,31 @@ export class ExploreScene implements Scene, StoryHost {
     this.save("auto");
   }
 
+  /** God Lee's last card: the title in gold, the ending's name, God Lee himself, a dedication and the credits. */
+  private endCard(): void {
+    const W = this.game.width, H = this.game.height, c = new Container(), f = this.flags;
+    const how = f.glEndSeal ? "The Quiet Island" : f.glEndGrey ? "The Lonely Grey" : "A Spark to Start Again";
+    const sc = Math.min(1, W / 1100, H / 680);
+    const txt = (t: string, size: number, fill: string, y: number, bold = false, x = W * 0.36): Text => { const o = new Text({ text: t, style: { fontFamily: "Georgia, serif", fontSize: size, fontWeight: bold ? "bold" : "normal", fill, align: "center", wordWrap: true, wordWrapWidth: W * 0.6, lineHeight: size * 1.35, stroke: bold ? { color: 0x3a2208, width: 6 } : undefined, dropShadow: bold ? { color: 0, distance: 3, blur: 6, alpha: 0.7 } : undefined } }); o.anchor.set(0.5, 0); o.scale.set(sc); o.x = x; o.y = y; c.addChild(o); return o; };
+    const pic = new Sprite(); pic.anchor.set(0.5, 1); pic.x = W * 0.8; pic.y = H * 0.96; c.addChild(pic);
+    Assets.load<Texture>("battle/glgod.webp").then((tx) => { if (pic.destroyed) return; pic.texture = tx; const k = (H * 0.8) / tx.height; pic.scale.set(k); }).catch(() => undefined);
+    let y = H * 0.07;
+    y += txt("GOD LEE", 84, "#ffd451", y, true).height + 6 * sc;
+    y += txt(how, 30, "#ffe9a8", y, true).height + 22 * sc;
+    y += txt("Haloria is bright again, and the lanterns of Puddlebrook are lit.\n\nThe end.", 20, "#f3ead6", y).height + 26 * sc;
+    y += txt("Made for Lee, with love from Uncle Mathew.", 22, "#ffd9a0", y).height + 22 * sc;
+    y += txt("With the voices of Lee, Orla, Daddy, Jude, Grandad, Granny and Amy.\nBaby sounds: reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan, from Wikimedia Commons.", 13, "#cfc3a8", y).height + 22 * sc;
+    txt(say(`Press ${keyFor("confirm")} to keep exploring Haloria`, "Tap to keep exploring Haloria") + "\n(New Game is on the title screen.)", 16, "#ffffff", y);
+    this.cover.alpha = 0.94; this.ended = c; this.hud.addChild(c); this.objective.visible = false;
+    this.cover.eventMode = "static"; this.cover.once("pointertap", () => { if (this.ended) this.carryOn(); });
+  }
+
   /** After the end of what's written: a new game. */
   private carryOn(): void {
     if (!GODLEE) { this.restart(); return; }
     // God Lee: the end card never wipes the finished game. Lee carries on exploring Haloria; New Game is on the title screen.
     this.ended?.destroy(); this.ended = null; this.cover.alpha = 0; this.cover.eventMode = "none"; this.cover.removeAllListeners("pointertap");
-    this.flags.ended = false; this.flags.glAfter = true; this.flags.stage = "g110";
+    this.flags.ended = false; this.flags.glAfter = true; this.flags.stage = "g110"; this.flags.light = "day"; this.objective.visible = true;
     this.load("gl-puddlebrook", 11 * TILE + 2, 9 * TILE - 2, "down"); this.refresh(); this.save("auto");
   }
 
@@ -1040,7 +1060,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** A small line in the corner while anyone is hurt, so the player knows to rest. */
   private drawWounds(): void {
     const h = this.health(), names: Record<string, string> = { rhea: HERO, tam: "Tamsin", ash: PARTNER, brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
-    const parts = Object.entries(h).map(([id, v]) => `${names[id] ?? id} ${Math.round(v * 100)}%`);
+    const parts = Object.entries(h).filter(([, v]) => v < 0.995).map(([id, v]) => `${names[id] ?? id} ${Math.round(v * 100)}%`);
     this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? "Rest in a bed at home, at a friend's or at camp to heal." : "Rest in a town or camp to heal fully."}` : "";
   }
 
@@ -1310,6 +1330,7 @@ export class ExploreScene implements Scene, StoryHost {
       const dt = Math.max(0, Math.min(0.1, t - this.paintedAt)); this.paintedAt = t;
       this.painted.update(dt, t);
       const stage = String(this.flags.stage ?? ""), lit = this.flags.light === "dusk" || this.flags.light === "night";
+      this.painted.setWellBroken(!!this.flags.glWellBroken);
       this.painted.setFestival(lit && ["g3", "g4", "g5", "g6", "g7", "g108"].includes(stage), lit && (stage === "g3" || stage === "g108")); // g108: the second Lantern Night
       const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
         const f = this.figFor(sp, look); if (!f) return;
@@ -1319,6 +1340,11 @@ export class ExploreScene implements Scene, StoryHost {
         depth.push({ o: f.view, k: fy });
       };
       const [px, py] = feetOf(p.x, p.y); place(p.sprite, this.hero(), px, py, p.facing, p.moving);
+      if (GODLEE) { // God Lee for good: a soft gold light round him wherever he walks
+        const pf = this.figs.get(p.sprite) as (PaintFig & { glow?: Graphics }) | undefined, on = !!this.flags.glGodLee;
+        if (pf && on && !pf.glow) { const g = new Graphics(), hp = pf.hpx ?? 24; for (let k = 6; k >= 1; k--) g.ellipse(0, -hp * 0.45, hp * 0.18 * k / 3, hp * 0.3 * k / 3).fill({ color: 0xffd860, alpha: 0.07 }); pf.glow = g; pf.view.addChildAt(g, 0); }
+        if (pf?.glow) { pf.glow.visible = on; pf.glow.alpha = 0.8 + Math.sin(performance.now() / 400) * 0.2; }
+      }
       for (const f of this.followers) { const beast = isBeast(f.look), [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0)); place(f.sprite, f.look, fx, fy, f.facing, p.moving); }
       for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });

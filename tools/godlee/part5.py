@@ -318,7 +318,7 @@ def add(G):
             say(LEE, "\"The Gloom has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\""),
             n("Lee turns it over. On the back, in a different hand, grey and cramped and pressed hard into the paper:"),
             say(LEE, "\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\""),
-            n("Below it, a signature. Lee knows the name. Everyone does."),
+            n("Below it, a signature. Lee knows the name. Skarra said it in the square at home, the night everything started."),
             say(LEE, "Umbrax."),
             n("Lee reads it again. Then he sits down, right there on the black rock, because his legs have stopped working."),
             say(LEE, "Lord Umbrax is Nan's son."),

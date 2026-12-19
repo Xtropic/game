@@ -16,7 +16,7 @@ export const GROUPS = ["Basics", "Battles", "Your company", "Thornwick", "Kith",
 const LULL_TOPICS: GuideTopic[] = [
   // ---------------------------------------------------------------- Basics
   { id: "basics", group: "Basics", title: "Getting around", pages: [
-    { head: "Walking and talking", text: "Walk with the arrow keys or WASD. Hold {run} to run (Settings can make running the default). Walk up to someone or something and press {confirm} to talk or look. The objective line on screen always says what you're working towards now.",
+    { head: "Walking and talking", text: "Walk with the left stick, the D-pad or the arrow keys. Hold {run} to run (Settings can make running the default). Walk up to someone or something and press {confirm} to talk or look. The objective line on screen always says what you're working towards now.",
       touch: "Tilt the phone to walk, like rolling a marble: lean the top away to go up, an edge down to go that way, further to run. Tap Level to set how you like to hold it. With tilt off (the button at the bottom left, or Settings), drag anywhere on the left half of the screen instead. Walk up to someone or something and tap A to talk or look. Run switches running on and off. Tap anywhere to move a conversation on. The objective line at the top always says what you're working towards now. Turning the phone on its side shows more of the world." },
     { head: "Keys worth knowing", text: "{menu}: the menu (party, gear, items, Thornwick, command, settings, saves, and this Guide).\n{guide}: this Guide, from anywhere, even mid-fight.\n{notes}: your notes, every word the story has explained so far.\n{company}: everyone who has joined you.\n{ledger}: Thornwick's ledger, once you hold it.\nN: sound on and off.",
       touchHead: "Buttons worth knowing", touch: "Menu (bottom right): party, gear, items, Thornwick, command, settings, saves, and this Guide.\nGuide: this Guide, from anywhere.\nLedger: Thornwick's ledger, once you hold it.\nB: back out of anything.\nSing: Rhea's foal song, where it helps.\nMenu > Settings: sound, voices, tilt, text speed.\nIn lists, tap a row to choose it and tap it again to use it. Long pages scroll with a drag." },
@@ -139,7 +139,7 @@ const LULL_TOPICS: GuideTopic[] = [
 // God Lee: the same topics, cut to one or two short lines a page (Mathew: keep tutorials very concise).
 const GL_TOPICS: GuideTopic[] = [
   { id: "basics", group: "Basics", title: "Getting around", pages: [
-    { head: "Moving", text: "Arrows/WASD: walk. {run}: run. {confirm}: talk or look. Follow the gold needle.",
+    { head: "Moving", text: "Stick or arrows: walk. {run}: run. {confirm}: talk or look. Follow the gold needle.",
       touch: "Tilt or drag on the left to walk. Tap A to talk. Follow the gold needle.",
       pad: "Left stick: walk. RT: run. A: talk. Follow the gold needle." },
     { head: "Handy keys", text: "{menu}: menu. {guide}: this Guide. {notes}: notebook. Q: dance.",

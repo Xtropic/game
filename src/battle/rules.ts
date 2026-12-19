@@ -466,7 +466,7 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   ev.push({ t: "hit", by: by.id, target: t.id, amt, tags, redirected, was: redirected ? target.id : undefined });
   if (t.side === "foe") s.resolve = Math.max(sp && !sp.sealed && s.def.mustBurst && sp.burst === 0 && sp.stage < 4 ? 30 : 0, s.resolve - (amt * 1.05 * party.shake(statsOf(by)) + (t.hp === 0 ? 15 : 0)) * (s.nerve ?? 1));
   s.log.push(`${by.name} hits ${t.name} for ${amt}.${t.hp === 0 ? ` ${t.name} goes down.` : ""}`);
-  if (t.hp === 0 && t.bonded) { t.gone = true; ev.push({ t: "bolt", id: t.id }); s.log.push(`${t.name} bolts back up the trail. He'll find you after.`); }
+  if (t.hp === 0 && t.bonded) { t.gone = true; ev.push({ t: "bolt", id: t.id }); s.log.push(GODLEE ? `${t.name} limps out of the fight. He'll be fine after a rest.` : `${t.name} bolts back up the trail. He'll find you after.`); }
   else if (t.hp === 0) { t.intent = null; ev.push({ t: "down", id: t.id }); }
   return t;
 }
@@ -669,7 +669,7 @@ export function checkEnd(s: BattleState, ev: BattleEvent[]): boolean {
   if (!standing.length || s.resolve <= 0) {
     s.phase = "won"; s.routed = standing.length > 0;
     if (s.routed) { for (const f of standing) { f.gone = true; f.intent = null; } ev.push({ t: "rout", ids: standing.map((f) => f.id) }); }
-    s.log.push(s.routed ? (GODLEE ? "They lose their nerve and run." : "The patrol's nerve breaks. They run.") : (GODLEE ? "The fight is won." : "The trail goes quiet."));
+    s.log.push(s.routed ? (GODLEE ? (s.units.filter((x) => x.side === "foe").length > 1 ? "They lose their nerve and run." : "They lose their nerve and back away.") : "The patrol's nerve breaks. They run.") : (GODLEE ? "The fight is won." : "The trail goes quiet."));
     ev.push({ t: "end", result: "won" }); return true;
   }
   if (!fighters(s, "ally").length) { s.phase = "lost"; s.log.push(GODLEE ? "You're beaten back." : "You're driven back up the trail."); ev.push({ t: "end", result: "lost" }); return true; }

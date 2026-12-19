@@ -233,7 +233,7 @@ export class PaintedPlace {
     }
     // fronts: the painting again, over whoever stands behind
     fronts.forEach((f, i) => { const s = new Sprite(frontTex[i]); s.x = f.x * wx; s.y = f.y * wy; s.scale.set(f.k * wx, f.k * wy); this.depth.push({ view: s, feet: f.base * wy }); });
-    if (d.well && wellTex) { const w = new Sprite(wellTex); w.anchor.set(0.5, 1); w.scale.set((76 / wellTex.width) * sx); w.position.set(d.well[0] * sx, d.well[1] * sy); this.depth.push({ view: w, feet: w.y }); }
+    if (d.well && wellTex) { const w = new Sprite(wellTex); this.wellSprite = w; w.anchor.set(0.5, 1); w.scale.set((76 / wellTex.width) * sx); w.position.set(d.well[0] * sx, d.well[1] * sy); this.depth.push({ view: w, feet: w.y }); }
     if (flagTex) (d.flags ?? []).forEach(([fx, fy], i) => {
       const plane = new MeshPlane({ texture: flagTex, verticesX: 12, verticesY: 8 }); const sc = (46 / flagTex.width) * sx;
       plane.scale.set(sc); plane.x = fx * sx - 23 * sx; plane.y = fy * sy - flagTex.height * sc; this.depth.push({ view: plane, feet: fy * sy });
@@ -277,6 +277,10 @@ export class PaintedPlace {
     }
     this.ready = true;
   }
+
+  private wellSprite: Sprite | null = null;
+  /** God Lee: after Lee's Burst the old well lies broken (a prop takes its place) until it is rebuilt. */
+  setWellBroken(b: boolean): void { if (this.wellSprite) this.wellSprite.visible = !b; }
 
   /** Lantern Night: lanterns lit (from sundown that night), and the crowd while the contest is on. */
   setFestival(lanterns: boolean, crowd: boolean): void { this.festive.visible = lanterns; for (const c of this.crowd) c.visible = crowd; }

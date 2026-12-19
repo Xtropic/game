@@ -197,7 +197,7 @@ export class BattleScene implements Scene {
 
   // ---------------- positions ----------------
   private pos(u: Unit): [number, number] { const v = this.vis.get(u.id)!; return [u.at[0] + v.ox + v.kx, u.at[1] + v.oy - v.hop]; }
-  private top(u: Unit): number { const f = formOf(this.s, u.id); return this.pos(u)[1] - (paintedHeight(lookKind(paintedLook(u.look, u.species) ?? "")) ?? LOOK_TOP[lookKind(u.look)] ?? 40) - (f === 4 ? 30 : f === 3 ? 16 : f === 2 ? 8 : 0); } // God Lee floats with a halo: markers go above it
+  private top(u: Unit): number { const f = this.vform(u.id); return this.pos(u)[1] - (paintedHeight(lookKind(paintedLook(u.look, u.species) ?? "")) ?? LOOK_TOP[lookKind(u.look)] ?? 40) - (f === 4 ? 30 : f === 3 ? 16 : f === 2 ? 8 : 0); } // God Lee floats with a halo: markers go above it
   private dirOf(u: Unit): number { return u.side === "ally" ? 1 : -1; }
 
   // ---------------- coroutines ----------------
@@ -223,6 +223,9 @@ export class BattleScene implements Scene {
   }
   /** Big centred banners (BURST!, reactions, NERVE BROKEN) queue one after another, never two at once; a small note rides with the banner it belongs to. */
   private sparkLbl: Text | null = null;
+  /** The form Lee is drawn in: the state may already have moved on (a one-blast Burst ends inside act()), so the change holds on screen while it plays. */
+  private formHold: { id: string; f: number; until: number } | null = null;
+  private vform(id: string): number { const h = this.formHold; return h && h.id === id && this.time < h.until ? h.f : formOf(this.s, id); }
   private addFx(f: Omit<Fx, "t">): void {
     let t = 0;
     if (f.kind === "grade" && f.x === CW / 2) {
@@ -544,8 +547,10 @@ export class BattleScene implements Scene {
       } else if (e.t === "sparkReady") {
         const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 6 });
       } else if (e.t === "transform") {
-        const r = unit(this.s, e.id), [x, y] = this.pos(r); this.shake = 6; sfx.heal(); this.addFx({ kind: "flash", x: 0, y: 0, col: "#fff8e0", dur: 0.6 });
-        this.addFx({ kind: "grade", x: CW / 2, y: 36, text: `${FORMS[formOf(this.s, e.id)]?.name || "GOD LEE"}!`, col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
+        const r = unit(this.s, e.id), [x, y] = this.pos(r), f = Math.max(1, Math.min(4, this.s.spark?.stage ?? 1)); this.shake = 6; sfx.heal(); this.addFx({ kind: "flash", x: 0, y: 0, col: "#fff8e0", dur: 0.6 });
+        this.formHold = { id: e.id, f, until: this.time + 4 }; // the gold Lee shows before the blast and through it
+        this.addFx({ kind: "grade", x: CW / 2, y: 36, text: `${FORMS[f]?.name || "GOD LEE"}!`, col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
+        yield 1.2;
       } else if (e.t === "dizzy") {
         const r = unit(this.s, e.id); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 6, text: "Dizzy", col: "#c8c8e8", dur: 1.2, size: 6 });
       } else if (e.t === "bondReady") {
@@ -586,6 +591,7 @@ export class BattleScene implements Scene {
   private *finish(): Co {
     const won = this.s.phase === "won";
     yield 0.9;
+    for (let k = 0; k < 40 && this.fx.some((o) => o.kind === "grade" && o.x === CW / 2 && (o.size ?? 6) > 6); k++) yield 0.1; // the end banner waits for BURST! / NERVE BROKEN to finish
     if (won) for (const u of this.s.units) if (u.side === "ally" && alive(u)) this.vis.get(u.id)!.pose = "cheer";
     this.say(won ? (this.def.won ?? (this.s.routed ? "They break and run" : GODLEE ? "Victory!" : "The trail goes quiet")) : this.def.lost ?? (GODLEE ? "Beaten back" : "Driven back up the trail"), won);
     this.mode = "over";
@@ -729,7 +735,7 @@ export class BattleScene implements Scene {
       const flip = paint ? (u.side === "foe" ? !v.flee : v.flee) : lk === "ash" ? v.flee : lk === "loftbuck" ? (u.side === "foe" ? !v.flee : v.flee) : lk === "reedcat" || lk === "gull" ? v.flee : u.side === "foe" ? !v.flee : v.flee;
       const pose = { t: T + x * 0.1, run: v.pose === "run" ? v.run : 0, lunge: v.pose === "lunge", brace: v.pose === "brace" || v.pose === "guard" || (this.qte?.mode === "brace" && this.qte.target === u.id), bow: v.pose === "aim" && u.look === "archer" ? 1 : undefined, cast: v.pose === "cast" || v.pose === "aim" && u.look !== "archer" || v.pose === "cheer", shout: v.pose === "cheer", flash: v.flash, flip, fall: v.fall };
       g.save(); g.globalAlpha = v.fade;
-      const form = formOf(s, u.id), building = !form && s.spark?.hero === u.id && s.spark.stage === 1 && s.spark.meter >= 100;
+      const form = this.vform(u.id), building = !form && s.spark?.hero === u.id && s.spark.stage === 1 && s.spark.meter >= 100;
       const st = u.states ?? {}, lift = (st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0) + (form === 3 ? 4 + Math.sin(T * 2.5) : form === 4 ? 10 + Math.sin(T * 1.6) * 2 : 0), wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
       if (form || building) formAura(g, x, y, lift, T, building ? 1 : form, building ? 0.35 + 0.25 * Math.sin(T * 20) : 1, k, false, CAP(this.opts.cap));
       if (lift) { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x * k, y * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); }
@@ -794,7 +800,7 @@ export class BattleScene implements Scene {
       const col = q.mode === "brace" ? "#9ad0ff" : q.mode === "note" ? "#ffe6a8" : "#ffe39a";
       ringFX(g, x, cy, 6, col, true);
       ringFX(g, x, cy, 6 + (rem / q.lead) * 22, col);
-      if (this.pressesSeen < 3 && !this.autoTiming) textFX(g, q.mode === "brace" ? (device.taps ? "Brace! Tap as the ring closes" : `Brace! Press ${keyFor("space")} or tap as the ring closes`) : device.taps ? "Tap as the ring closes" : `Press ${keyFor("space")} or tap as the ring closes`, CW / 2, CH - 8, "#f2e3c4", 5.5);
+      if (this.pressesSeen < 3 && !this.autoTiming) textFX(g, q.mode === "brace" ? (device.taps ? "Brace! Tap as the ring closes" : `Brace! Press ${keyFor("space")} as the ring closes`) : device.taps ? "Tap as the ring closes" : `Press ${keyFor("space")} as the ring closes`, CW / 2, CH - 8, "#f2e3c4", 5.5);
     }
     // meters along the top (and everything after) sit still while the camera leans in
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -830,7 +836,7 @@ export class BattleScene implements Scene {
       t.x = x + 20 + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
-    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} or tap to go on` : `Press ${keyFor("confirm")} or tap to try again`) : ks.length ? this.entry(ks[this.cursor]).note + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
+    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : `Press ${keyFor("confirm")} to try again`) : ks.length ? this.entry(ks[this.cursor]).note + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
     if (!this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it

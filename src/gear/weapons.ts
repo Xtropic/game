@@ -25,6 +25,7 @@ export const keepsake = (id: string): Keepsake | undefined => KEEPSAKES[id];
 /** The keepsake's name at its tier: the branch's name from Masterwork on. */
 export function weaponName(id: string, l: Loadout): string {
   const k = KEEPSAKES[id]; if (!k) return "";
+  if (GODLEE && l.tier === 0) return k.name.replace(/^\w/, (c) => c.toUpperCase()); // "Lee's big wrench", not "Worn Lee's big wrench"
   const b = l.tier >= MASTERWORK ? k.branches.find((x) => x.id === l.branch) : undefined;
   return `${TIERS[l.tier].name} ${b ? b.name : k.name}`;
 }

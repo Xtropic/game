@@ -257,7 +257,7 @@
    ],
    "gl-cliffpath": [
     33,
-    4
+    5
    ]
   },
   "g5": {
@@ -267,7 +267,7 @@
    ],
    "gl-cliffpath": [
     33,
-    4
+    5
    ],
    "gl-quarry": [
     10,
@@ -900,8 +900,8 @@
   {
    "id": "mo2",
    "map": "gl-puddlebrook",
-   "x": 22,
-   "y": 12,
+   "x": 24,
+   "y": 14,
    "look": "mo",
    "talk": [
     {
@@ -1054,6 +1054,27 @@
     "flag": "glFlour"
    },
    "name": "Mrs Crumb's flour cart"
+  },
+  {
+   "id": "p-well",
+   "map": "gl-puddlebrook",
+   "x": 16,
+   "y": 11,
+   "look": "wellbroken",
+   "talk": [
+    {
+     "say": "",
+     "text": "The old well, split clean down the middle. Its little roof is lying in the street like a dropped hat."
+    },
+    {
+     "say": "rhea",
+     "text": "\"I did that. Without even trying.\""
+    }
+   ],
+   "when": {
+    "flag": "glWellBroken"
+   },
+   "name": "The broken well"
   },
   {
    "id": "p-ladder",
@@ -2765,6 +2786,184 @@
    }
   },
   {
+   "id": "mum-after",
+   "map": "gl-puddlebrook",
+   "x": 6,
+   "y": 6,
+   "look": "mum",
+   "talk": [
+    {
+     "say": "mum",
+     "text": "\"There's my hero. Wipe your feet. Small print: heroes still wipe their feet.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "pram-after",
+   "map": "gl-puddlebrook",
+   "x": 7,
+   "y": 7,
+   "look": "loughlan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Loughlan is asleep in his pram, wearing the Mayor's hat. Nobody has the heart to take it back."
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   },
+   "name": "Loughlan"
+  },
+  {
+   "id": "dad-after",
+   "map": "gl-puddlebrook",
+   "x": 9,
+   "y": 9,
+   "look": "dad",
+   "talk": [
+    {
+     "say": "dad",
+     "text": "\"Best. Year. EVER.\""
+    },
+    {
+     "sfx": "burp"
+    },
+    {
+     "say": "dad",
+     "text": "\"...That was the well. New wells make noises.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "jude-after",
+   "map": "gl-puddlebrook",
+   "x": 19,
+   "y": 12,
+   "look": "jude",
+   "talk": [
+    {
+     "say": "jude",
+     "text": "\"Lee! Make the sparkles! Make them on CHARLEE!\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "nan-after",
+   "map": "gl-puddlebrook",
+   "x": 13,
+   "y": 8,
+   "look": "nan",
+   "talk": [
+    {
+     "say": "nan",
+     "text": "\"The Light's in good hands. Go on, love. The world's a big place. Go and have a look at it.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "grandad-after",
+   "map": "gl-puddlebrook",
+   "x": 9,
+   "y": 14,
+   "look": "grandad",
+   "talk": [
+    {
+     "say": "grandad",
+     "text": "\"Lee! Did I ever tell you about my hole in one?\""
+    },
+    {
+     "say": "granny",
+     "text": "\"Yes, love. Every Sunday.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "granny-after",
+   "map": "gl-puddlebrook",
+   "x": 10,
+   "y": 14,
+   "look": "granny",
+   "talk": [
+    {
+     "say": "granny",
+     "text": "\"Come round for dinner. Bring the dog. Bring the whole council, I've done enough potatoes for an army.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "brakk-after",
+   "map": "gl-puddlebrook",
+   "x": 24,
+   "y": 9,
+   "look": "brakk",
+   "talk": [
+    {
+     "say": "brakk",
+     "text": "\"Rematch? No? Next week, then. I'll bring a slab.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "ami-after",
+   "map": "gl-puddlebrook",
+   "x": 26,
+   "y": 17,
+   "look": "marisol",
+   "talk": [
+    {
+     "say": "marisol",
+     "text": "\"The ship's ready whenever you are. Wherever you're going, I'll find the way. Probably.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "skye-after",
+   "map": "gl-puddlebrook",
+   "x": 20,
+   "y": 8,
+   "look": "skye",
+   "talk": [
+    {
+     "say": "",
+     "text": "Skye and Mr Pottle are doing the gate routine. Tip. Hop, hop. Spin."
+    },
+    {
+     "say": "pottle",
+     "text": "\"Hmm.\""
+    }
+   ],
+   "when": {
+    "stage": "g110",
+    "flag": "glSkyeHome"
+   },
+   "name": "Skye"
+  },
+  {
    "id": "bb-columns",
    "map": "gl-blacksand",
    "x": 10,
@@ -4452,6 +4651,42 @@
    "at": [
     33,
     4
+   ],
+   "when": {
+    "stage": [
+     "g5",
+     "g6"
+    ]
+   },
+   "do": [
+    {
+     "run": "toQuarry"
+    }
+   ]
+  },
+  {
+   "map": "gl-cliffpath",
+   "at": [
+    33,
+    5
+   ],
+   "when": {
+    "stage": [
+     "g5",
+     "g6"
+    ]
+   },
+   "do": [
+    {
+     "run": "toQuarry"
+    }
+   ]
+  },
+  {
+   "map": "gl-cliffpath",
+   "at": [
+    33,
+    6
    ],
    "when": {
     "stage": [
@@ -8272,7 +8507,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"It throws a lantern higher than the church spire. Probably. Unless it blows up. It won't blow up.\""
+    "text": "\"It throws a lantern higher than the bakery chimney. Probably. Unless it blows up. It won't blow up.\""
    },
    {
     "say": "",
@@ -9675,11 +9910,15 @@
    },
    {
     "say": "",
+    "text": "Mo runs. She's back before the scouts have finished laughing, and lobs a red box over their heads. Lee catches it with both arms."
+   },
+   {
+    "say": "",
     "text": "Pop-bangs: a little bottle, baking soda, vinegar and a cork. Shake it, and the gas has nowhere to go but out, all at once."
    },
    {
     "say": "",
-    "text": "Mo runs. The scouts draw grey batons that hum like angry bees."
+    "text": "The scouts draw grey batons that hum like angry bees."
    },
    {
     "battle": "gl-scouts",
@@ -9716,7 +9955,7 @@
    },
    {
     "say": "skarra",
-    "text": "\"I'm Commander Skarra. I've crossed half the world for that star, lightbulb boy, and I'm very, very tired. Give it to me.\""
+    "text": "\"I'm Commander Skarra. I've crossed half the world for that star, inventor, and I'm very, very tired. Lord Umbrax wants it. Lord Umbrax gets what he wants. Give it to me.\""
    },
    {
     "say": "",
@@ -9765,6 +10004,11 @@
    {
     "say": "",
     "text": "And the old stone well in the middle of the square, a hundred years old, cracking straight down the middle, its little roof sliding slowly into the street."
+   },
+   {
+    "set": {
+     "glWellBroken": true
+    }
    },
    {
     "set": {
@@ -12341,15 +12585,7 @@
    },
    {
     "say": "grandad",
-    "text": "\"Who's this, then?\""
-   },
-   {
-    "say": "granny",
-    "text": "\"It's Lee, love.\""
-   },
-   {
-    "say": "grandad",
-    "text": "\"Lee! I know it's Lee. I'd know Lee anywhere. That's my cap.\""
+    "text": "\"Lee! There he is. I'd know Lee anywhere. That's my cap.\""
    },
    {
     "say": "",
@@ -15664,7 +15900,7 @@
      },
      {
       "say": "",
-      "text": "Below it, a signature. Lee knows the name. Everyone does."
+      "text": "Below it, a signature. Lee knows the name. Skarra said it in the square at home, the night everything started."
      },
      {
       "say": "rhea",
@@ -19511,6 +19747,15 @@
    {
     "say": "",
     "text": "Puddlebrook holds a second Lantern Night. The bunting is up. The square is packed. The grey has gone from Mrs Crumb's blue door, and she's painted it again anyway, bluer than ever."
+   },
+   {
+    "say": "",
+    "text": "And the old well is back in the middle of the square, rebuilt stone by stone by half the town. One new stone near the top has a little lightning bolt carved into it."
+   },
+   {
+    "set": {
+     "glWellBroken": false
+    }
    },
    {
     "say": "",

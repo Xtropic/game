@@ -45,7 +45,7 @@ async function fight() {
   await page.keyboard.press("KeyT");
   for (let i = 0; i < 900; i++) {
     const b = await page.evaluate(() => window.__lull.battle()?.debug() ?? null);
-    if (!b) break;
+    if (!b) { const top = await page.evaluate(() => window.__lull.game.scenes.top.id); if (top === "explore") break; await tap("Enter", 150); continue; } // a card over the fight: close it
     if (b.mode === "over") { await tap("Enter"); break; }
     if (b.mode === "menu") { await tap("Enter", 10); await tap("Enter", 10); }
     await page.waitForTimeout(100);

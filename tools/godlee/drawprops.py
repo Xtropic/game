@@ -145,8 +145,27 @@ def crater(glow):
         ellipse(img, (160, 104, 180, 116), (150, 146, 140, 255), ow=0)
     return finish(img, "starcrater" if glow else "starcrater-grey", 0.65)
 
+def brokenwell():
+    """The old stone well after Lee's Burst: cracked down the middle, its little roof slid off into the street."""
+    img = canvas(300, 260)
+    STONE, STONE_D = (172, 164, 150), (112, 104, 94)
+    # left and right halves of the ring, split apart
+    shade_poly(img, [(40, 120), (128, 112), (120, 214), (44, 220)], STONE, STONE_D)
+    shade_poly(img, [(152, 116), (240, 124), (236, 222), (160, 214)], STONE, STONE_D)
+    for x0, x1 in ((44, 124), (156, 236)):
+        for y in (140, 168, 196): line(img, (x0, y), (x1, y + 2), (96, 88, 80, 255), 3)
+    line(img, (136, 108), (142, 222), (40, 34, 30, 255), 6)  # the crack, dark
+    # the slid-off roof, tilted on the ground
+    shade_poly(img, [(150, 214), (290, 196), (296, 236), (156, 254)], (176, 82, 56), (120, 52, 36))
+    line(img, (40, 120), (60, 40), WOOD_D + (255,), 9)  # one roof post still standing, leaning
+    # rubble
+    for i in range(16):
+        random.seed(300 + i); x = random.uniform(20, 280); y = random.uniform(222, 258)
+        ellipse(img, (x - 9, y - 6, x + 9, y + 6), (150, 142, 130, 255), ow=0)
+    return finish(img, "wellbroken", 1.3)
+
 if __name__ == "__main__":
-    made = [flourcart(), stepladder(), launcher(), crater(True), crater(False)]
+    made = [flourcart(), stepladder(), launcher(), crater(True), crater(False), brokenwell()]
     idx = ROOT / "public-godlee/painted/index.json"
     d = json.loads(idx.read_text())
     for name, h in made:

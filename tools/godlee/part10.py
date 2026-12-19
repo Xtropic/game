@@ -124,6 +124,8 @@ def add(G):
         stage("g108"),
         mood("hope"),
         n("Puddlebrook holds a second Lantern Night. The bunting is up. The square is packed. The grey has gone from Mrs Crumb's blue door, and she's painted it again anyway, bluer than ever."),
+        n("And the old well is back in the middle of the square, rebuilt stone by stone by half the town. One new stone near the top has a little lightning bolt carved into it."),
+        sett(glWellBroken=False),
         n("Hetty from Greyford is here, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."),
         iff({"flag": "glSkyeHome"}, [
             n("At his gate, Mr Pottle and his daughter do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""),
@@ -198,6 +200,17 @@ def add(G):
         actor("mum-wall", PB, 15, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
         actor("hetty-ln2", PB, 13, 12, "kid", [say("hetty", "I'm not grey! Look! I'm PINK!")], {"stage": "g108"}, "Hetty"),
         actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "Bap banap! BAP BANAP!")], {"stage": "g108"}),
+        # after the end: everyone is home, in daylight, glad to see him
+        actor("mum-after", PB, 6, 6, "mum", [say("mum", "There's my hero. Wipe your feet. Small print: heroes still wipe their feet.")], {"stage": "g110"}),
+        actor("pram-after", PB, 7, 7, "loughlan", [n("Loughlan is asleep in his pram, wearing the Mayor's hat. Nobody has the heart to take it back.")], {"stage": "g110"}, "Loughlan"),
+        actor("dad-after", PB, 9, 9, "dad", [say("dad", "Best. Year. EVER."), sfx("burp"), say("dad", "...That was the well. New wells make noises.")], {"stage": "g110"}),
+        actor("jude-after", PB, 19, 12, "jude", [say("jude", "Lee! Make the sparkles! Make them on CHARLEE!")], {"stage": "g110"}),
+        actor("nan-after", PB, 13, 8, "nan", [say("nan", "The Light's in good hands. Go on, love. The world's a big place. Go and have a look at it.")], {"stage": "g110"}),
+        actor("grandad-after", PB, 9, 14, "grandad", [say("grandad", "Lee! Did I ever tell you about my hole in one?"), say("granny", "Yes, love. Every Sunday.")], {"stage": "g110"}),
+        actor("granny-after", PB, 10, 14, "granny", [say("granny", "Come round for dinner. Bring the dog. Bring the whole council, I've done enough potatoes for an army.")], {"stage": "g110"}),
+        actor("brakk-after", PB, 24, 9, "brakk", [say("brakk", "Rematch? No? Next week, then. I'll bring a slab.")], {"stage": "g110"}),
+        actor("ami-after", PB, 26, 17, "marisol", [say("marisol", "The ship's ready whenever you are. Wherever you're going, I'll find the way. Probably.")], {"stage": "g110"}),
+        actor("skye-after", PB, 20, 8, "skye", [n("Skye and Mr Pottle are doing the gate routine. Tip. Hop, hop. Spin."), say("pottle", "Hmm.")], {"stage": "g110", "flag": "glSkyeHome"}, "Skye"),
     ])
     steps.extend([
         {"map": CAMP, "at": [25, 7], "do": [n("Beyond the camp, the grey plain and the Spire. Talk to Nan when you're ready.")]},
