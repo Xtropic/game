@@ -11,7 +11,7 @@ import { device } from "../core/device";
 import { DragScroll } from "../ui/scroll";
 import { settings } from "../core/settings";
 import { sfx } from "../audio/music";
-import { GROUPS, TOPICS, topic, type GuideTopic } from "./topics";
+import { GROUPS, GROUP_NAME, TOPICS, topic, type GuideTopic } from "./topics";
 
 type Flags = Record<string, boolean | number | string>;
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -90,7 +90,7 @@ export class GuideScene implements Scene {
   private topics(): GuideTopic[] { return TOPICS.filter((t) => met(this.f, t.id)); }
   private rows(): Row[] {
     const out: Row[] = [];
-    for (const g of GROUPS) { const ts = this.topics().filter((t) => t.group === g); if (ts.length) out.push({ group: g }, ...ts.map((t) => ({ t }))); }
+    for (const g of GROUPS) { const ts = this.topics().filter((t) => t.group === g); if (ts.length) out.push({ group: GROUP_NAME(g) }, ...ts.map((t) => ({ t }))); }
     return out;
   }
   private picks(): GuideTopic[] { return this.rows().flatMap((r) => ("t" in r ? [r.t] : [])); }

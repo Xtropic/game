@@ -328,7 +328,7 @@ export class GameMenu {
       const sp = new Sprite(tex); sp.x = x; sp.y = y; sp.width = Math.min(240, w); sp.height = sp.width / 2; this.view.addChild(sp); y += sp.height + 10;
     }
     line(got ? c.how : `How to find it: ${c.how}`, fs - 1, "#d8ccb4", false, 10);
-    line("Lee wears his cap as a halo once the Light is in him. It grows with every form: Spark, Blaze, God Lee.", fs - 2, "#9a8e78");
+    line(Number(f.glLight ?? 0) >= 1 ? "Lee wears his cap as a halo once the Light is in him. It grows as the Light grows." : "Lee's cap. It goes everywhere he goes.", fs - 2, "#9a8e78");
     if (!this.msg && this.focus !== "tabs") this.msg = got ? say(`${keyFor("confirm")} puts it on.`, "Tap it again to put it on.") : "Not found yet.";
   }
 
@@ -429,14 +429,14 @@ export class GameMenu {
       { label: "Move cut-ins", value: () => (settings.get("moveCutIns") ? "On" : "Off"), change: () => settings.set("moveCutIns", !settings.get("moveCutIns")) },
       { label: "Always run", value: () => (settings.get("alwaysRun") ? "On" : "Off"), change: () => settings.set("alwaysRun", !settings.get("alwaysRun")) },
       ...(GODLEE ? [] : [{ label: "3D world", value: () => (settings.get("world3d") ? "On" : "Off"), change: () => settings.set("world3d", !settings.get("world3d")) }]),
-      { label: "Tilt to walk", value: () => (settings.get("tilt") ? "On" : "Off"), change: () => settings.set("tilt", !settings.get("tilt")) },
+      ...(GODLEE && device.tv ? [] : [{ label: "Tilt to walk", value: () => (settings.get("tilt") ? "On" : "Off"), change: () => settings.set("tilt", !settings.get("tilt")) }]),
       { label: "Screen size", value: () => { const z = settings.get("screenSize"); return z ? `${Math.round(z * 100)}%` : `Auto (${Math.round(device.autoZoom() * 100)}%)`; }, change: (d) => settings.set("screenSize", cycle(SCREEN_SIZES, settings.get("screenSize"), d)) },
       { label: "Full screen", value: () => (typeof document !== "undefined" && document.fullscreenElement ? "On" : "Off"), change: () => { toggleFullscreen(); setTimeout(() => this.open && this.draw(), 300); } },
       { label: "Controller", value: () => { try { return typeof navigator !== "undefined" && navigator.getGamepads && [...navigator.getGamepads()].some((p) => p?.connected) ? "Connected" : "None found"; } catch { return "Not allowed here"; } }, change: () => undefined },
     ];
   }
   private static SETTING_NOTES: Record<string, string> = {
-    Sound: "Everything at once. N switches it any time.",
+    Sound: GODLEE ? "Everything at once." : "Everything at once. N switches it any time.",
     Difficulty: "Story: gentler foes, for enjoying the tale. Normal: as designed. Hard: tougher, harder-hitting foes, and every one is shielded.",
     "Reduce effects": "Fewer sparkles and glows, if the game runs slowly (for example on a games console's browser).",
     Music: "How loud the music plays.",
@@ -635,7 +635,7 @@ export class GameMenu {
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ms = this.members(), hl = this.host.health();
     this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${m.party ? " · in the party" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
-    if (this.focus !== "tabs" && !this.msg) this.msg = say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp.");
+    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? say("Enter on someone: bring them along, or let them rest.", "Tap someone again: bring them along, or let them rest.") : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
     const m = ms[this.i]; if (!m) return;
     const g = this.host.game, x = b.x + listW + 18, w = b.w - listW - 18, narrow = w < 380;
     const size = narrow ? Math.min(90, w) : Math.min(110, Math.round(b.h * 0.26));

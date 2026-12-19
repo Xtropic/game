@@ -42,7 +42,7 @@ async function choose(i) { const s = await read(); if (!s.choosing) { fail(`expe
 const expect = async (what, ok) => { const s = await ex(); if (!ok(s)) fail(`${what}: ${JSON.stringify({ map: s.map, stage: s.stage, dialog: s.dialog, followers: s.followers })}`); else console.log("ok:", what); return s; };
 async function fight() {
   await page.waitForFunction(() => window.__lull.battle()?.debug().mode === "menu", null, { timeout: 15000 });
-  await page.keyboard.press("KeyT");
+  await page.evaluate(() => { const b = window.__lull.battle(); if (b) b.autoTiming = true; }); // auto timing ON (a toggle could switch it off)
   for (let i = 0; i < 900; i++) {
     const b = await page.evaluate(() => window.__lull.battle()?.debug() ?? null);
     if (!b) break;
@@ -60,7 +60,7 @@ async function fightNow(name) {
   for (let i = 0; i < 120 && !(await page.evaluate(() => !!window.__lull.battle())); i++) { const s = await ex(); if (s.dialog && !s.choosing) await tap("Enter", 60); else await page.waitForTimeout(120); }
   await page.waitForFunction(() => window.__lull.battle()?.debug().mode === "menu", null, { timeout: 15000 });
   console.log("fight:", await page.evaluate(() => { const s = window.__lull.battle().s; return s.def.id + " " + s.units.map((u) => `${u.id}:${u.hp}/${u.maxHp}:L${u.level}`).join(" "); }));
-  await page.keyboard.press("KeyT"); if (!(await page.evaluate(() => window.__lull.battle().autoBattle))) await page.keyboard.press("KeyB"); // auto timing and auto battle: the auto choices, not the first menu item every time
+  await page.evaluate(() => { const b = window.__lull.battle(); if (b) b.autoTiming = true; }); // auto timing ON (a toggle could switch it off) if (!(await page.evaluate(() => window.__lull.battle().autoBattle))) await page.keyboard.press("KeyB"); // auto timing and auto battle: the auto choices, not the first menu item every time
   for (let i = 0; i < 1500; i++) {
     const b = await page.evaluate(() => { const bt = window.__lull.battle(); return bt ? { mode: bt.debug().mode } : null; });
     if (!b) break;

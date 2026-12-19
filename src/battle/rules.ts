@@ -216,7 +216,8 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
     const level = owned?.level || Math.max((u.cast && levels[u.cast]) || 0, u.level || 0) || (u.cast ? person(u.cast)?.level : undefined) || 1; // a written level is a floor: a guest fighter never comes in weaker than the story set
     const kit = u.cast ? gear[u.cast] : undefined;
     const stats = owned ? kithAttrs(owned) : u.cast ? (kit ? withGear(attrsAt(u.cast, level), kit) : attrsAt(u.cast, level)) : null;
-    const max = u.hp ?? (stats ? party.maxHp(stats, level) : 20);
+    const grown = stats ? party.maxHp(stats, level) : 20;
+    const max = GODLEE && u.side === "ally" && u.cast && u.hp !== undefined ? Math.max(u.hp, grown) : u.hp ?? grown; // God Lee: levelling up shows in every fight, story ones too
     const left = u.side === "ally" && health[u.id] !== undefined ? Math.min(1, Math.max(0, health[u.id])) : 1;
     const hp = Math.max(1, Math.round(max * left));
     return { ...u, species: u.species ?? owned?.species, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };

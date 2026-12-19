@@ -12,6 +12,8 @@ export interface GuidePage { head: string; text: string; touch?: string; touchHe
 export interface GuideTopic { id: string; group: string; title: string; pages: GuidePage[]; }
 
 export const GROUPS = ["Basics", "Battles", "Your company", "Thornwick", "Kith", "Command"] as const;
+/** What God Lee calls each guide group. */
+export const GROUP_NAME = (g: string): string => (g === "Your company" && GODLEE ? "Lee and his friends" : g);
 
 const LULL_TOPICS: GuideTopic[] = [
   // ---------------------------------------------------------------- Basics

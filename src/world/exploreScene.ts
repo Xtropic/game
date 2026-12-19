@@ -529,6 +529,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
   /** An autosave asked for in the middle of a scene: written once the scene is over, so a reload never lands half-way through one. */
   private pendingAuto = false;
+  private sceneRan = false;
   save(slot: Slot): void {
     if (slot === "auto" && (this.runner.busy || this.dialog.open)) { this.pendingAuto = true; return; }
     const s = this.snapshot();
@@ -1254,7 +1255,8 @@ export class ExploreScene implements Scene, StoryHost {
       if ((inp.wasPressed("confirm") || inp.wasPressed("cancel")) && this.dialog.advance()) this.lineClosed();
       return;
     }
-    if (this.runner.busy) return;
+    if (this.runner.busy) { this.sceneRan = true; return; }
+    if (GODLEE && this.sceneRan && !this.fading && !this.ended) { this.sceneRan = false; this.pendingAuto = true; } // God Lee: every finished scene is kept, so a reload never repeats it
     if (this.pendingAuto && !this.fading) { this.pendingAuto = false; this.save("auto"); }
     this.hazard(dt);
     if (this.runner.busy) return;
@@ -1342,8 +1344,8 @@ export class ExploreScene implements Scene, StoryHost {
       const [px, py] = feetOf(p.x, p.y); place(p.sprite, this.hero(), px, py, p.facing, p.moving);
       if (GODLEE) { // God Lee for good: a soft gold light round him wherever he walks
         const pf = this.figs.get(p.sprite) as (PaintFig & { glow?: Graphics }) | undefined, on = !!this.flags.glGodLee;
-        if (pf && on && !pf.glow) { const g = new Graphics(), hp = pf.hpx ?? 24; for (let k = 6; k >= 1; k--) g.ellipse(0, -hp * 0.45, hp * 0.18 * k / 3, hp * 0.3 * k / 3).fill({ color: 0xffd860, alpha: 0.07 }); pf.glow = g; pf.view.addChildAt(g, 0); }
-        if (pf?.glow) { pf.glow.visible = on; pf.glow.alpha = 0.8 + Math.sin(performance.now() / 400) * 0.2; }
+        if (pf && on && !pf.glow) { const g = new Graphics(), hp = pf.hpx ?? 24; for (let k = 6; k >= 1; k--) g.ellipse(0, -hp * 0.45, hp * 0.22 * k / 3, hp * 0.36 * k / 3).fill({ color: 0xffd860, alpha: 0.16 }); pf.glow = g; pf.view.addChildAt(g, 0); }
+        if (pf?.glow) { pf.glow.visible = on; pf.body.tint = on ? 0xfff2c4 : 0xffffff; pf.glow.alpha = 0.8 + Math.sin(performance.now() / 400) * 0.2; }
       }
       for (const f of this.followers) { const beast = isBeast(f.look), [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0)); place(f.sprite, f.look, fx, fy, f.facing, p.moving); }
       for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }

@@ -20,7 +20,7 @@ export interface Cap {
 const has = (k: string) => (f: Record<string, unknown>) => !!f[k];
 
 export const CAPS: Cap[] = [
-  { id: "tweed", name: "Brown tweed", body: "#6e4c2c", lite: "#93714a", dark: "#40291a", pattern: "tweed", mark: "#2a1a0c", how: "Lee's own cap. He's had it for years.", got: () => true },
+  { id: "tweed", name: "Brown tweed", body: "#6e4c2c", lite: "#93714a", dark: "#40291a", pattern: "tweed", mark: "#2a1a0c", how: "Grandad's old cap. He gave it to Lee years ago, and Lee has worn it ever since.", got: () => true },
   { id: "bap", name: "Bap banap dots", body: "#e8463a", lite: "#ff7a5e", dark: "#9a2420", pattern: "dots", mark: "#fff4c0", how: "Jude taught Lee the family's nonsense word.", got: has("glBap") },
   { id: "mango", name: "Mango's shell", body: "#5a8a3a", lite: "#8ab85a", dark: "#2e4e1e", pattern: "shell", mark: "#2a3a14", how: "Said good morning to Mango the turtle.", got: has("glMango") },
   { id: "pottle", name: "Pottle green check", body: "#2a8a4a", lite: "#4ab06a", dark: "#1a5a30", pattern: "check", mark: "#e8c428", how: "Held Mr Pottle's ladder. He said \"Ah!\"", got: has("glPottleHelp") },

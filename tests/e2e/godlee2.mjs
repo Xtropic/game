@@ -42,7 +42,7 @@ async function choose(i) { const s = await read(); if (!s.choosing) { fail(`expe
 const expect = async (what, ok) => { const s = await ex(); if (!ok(s)) fail(`${what}: ${JSON.stringify({ map: s.map, stage: s.stage, dialog: s.dialog, followers: s.followers })}`); else console.log("ok:", what); return s; };
 async function fight() {
   await page.waitForFunction(() => window.__lull.battle()?.debug().mode === "menu", null, { timeout: 15000 });
-  await page.keyboard.press("KeyT");
+  await page.evaluate(() => { const b = window.__lull.battle(); if (b) b.autoTiming = true; }); // auto timing ON (a toggle could switch it off)
   for (let i = 0; i < 900; i++) {
     const b = await page.evaluate(() => window.__lull.battle()?.debug() ?? null);
     if (!b) break;
@@ -88,7 +88,7 @@ async function fightNow(name) {
   for (let i = 0; i < 120 && !(await page.evaluate(() => !!window.__lull.battle())); i++) { const s = await ex(); if (s.dialog && !s.choosing) await tap("Enter", 60); else await page.waitForTimeout(120); }
   await page.waitForFunction(() => window.__lull.battle()?.debug().mode === "menu", null, { timeout: 15000 });
   console.log("fight:", await page.evaluate(() => window.__lull.battle().s.def.id));
-  await page.keyboard.press("KeyT");
+  await page.evaluate(() => { const b = window.__lull.battle(); if (b) b.autoTiming = true; }); // auto timing ON (a toggle could switch it off)
   for (let i = 0; i < 1500; i++) {
     const b = await page.evaluate(() => { const bt = window.__lull.battle(); return bt ? { mode: bt.debug().mode } : null; });
     if (!b) break;

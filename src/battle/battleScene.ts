@@ -1,7 +1,7 @@
 // The battle scene: a stage where every move is animated, timed presses (hits, braces, song notes) are graded,
 // and the rules engine (rules.ts) decides the outcome. Flow is written as generator coroutines driven by the
 // fixed-step update, so animations, waits and timing windows read top to bottom.
-import { GODLEE } from "../edition/edition";
+import { GODLEE, PARTNER } from "../edition/edition";
 import { CAP, drawCap, type Cap } from "../edition/caps";
 import { keyFor, padState } from "../core/input";
 import { device } from "../core/device";
@@ -320,9 +320,19 @@ export class BattleScene implements Scene {
   /** Side coroutines that run alongside the main flow (e.g. everyone walking home at once). */
   private co2: Co[] = [];
 
+  /** The change itself: a white flash, the gold painting, its name in big letters, a held beat. */
+  private *transformNow(id: string, f: number): Co {
+        const r = unit(this.s, id), [x, y] = this.pos(r); this.shake = 6; sfx.heal(); this.addFx({ kind: "flash", x: 0, y: 0, col: "#fff8e0", dur: 0.6 });
+        this.formHold = { id, f, until: this.time + 4 }; // the gold Lee shows before the blast and through it
+        this.addFx({ kind: "grade", x: CW / 2, y: 36, text: `${FORMS[f]?.name || "GOD LEE"}!`, col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
+        yield 1.2;
+  }
+
   private *allyMove(u: Unit, k: string, tid: string): Co {
     const sk = this.book[k], t = unit(this.s, tid), dir = this.dirOf(u), v = this.vis.get(u.id)!;
     const run = (grades: Grade[]) => this.play(act(this.s, this.book, u.id, k, tid, grades, this.rng));
+    const sp = this.s.spark;
+    if (sp && sp.hero === u.id && k.startsWith("god.") && sp.stage < 4 && sp.burst === 0) yield* this.transformNow(u.id, Math.max(1, sp.stage)); // he changes first, then he strikes
     if (sk.kind === "melee" && sk.hits && sk.hits > 1) {
       // a combo string: a beat per hit, each one only if the last was in time
       const [tx, ty] = this.pos(t);
@@ -431,7 +441,7 @@ export class BattleScene implements Scene {
       const kin = kithOf(this.s, u)!, first = targetsFor(this.s, this.book, u, "call")[0];
       { const [tx0, ty0] = this.pos(first); this.look(tx0 - 14, ty0 - 16, 1.25); yield* this.cutIn(u, k); }
       v.pose = "cast"; const [ux, uy] = this.pos(u); this.addFx({ kind: "note", x: ux + 5, y: uy - 46, x2: this.pos(kin)[0], y2: this.pos(kin)[1] - 24, dur: 0.7 });
-      this.addFx({ kind: "grade", x: ux, y: this.top(u) - 6, text: "Ash!", col: "#ffd890", dur: 0.9, size: 8 });
+      this.addFx({ kind: "grade", x: ux, y: this.top(u) - 6, text: `${PARTNER}!`, col: "#ffd890", dur: 0.9, size: 8 });
       yield 0.38; v.pose = "idle";
       const [fx0, fy0] = this.pos(first); yield* this.moveTo(kin.id, fx0 - 30, fy0 + 4, 0.36);
       const g = yield* this.timed(first.id, 0.42, "hit");
@@ -459,7 +469,7 @@ export class BattleScene implements Scene {
     const kin = sk.kind === "art" || sk.kind === "call" ? kithOf(this.s, u) : undefined;
     const face = !kin && u.cast && portraitCut(u.cast) ? u.cast : undefined;
     const fig = kin ? paintedLook(kin.look, kin.species) ?? kin.look : face ? undefined : paintedLook(u.look, u.species) ?? u.look;
-    const c: CutIn = { face, fig, name: k === "call" ? `${kin?.name ?? "Ash"}!` : sk.name, by: kin ? `${u.name} and ${kin.name}` : u.name, col: cutInColour(k), dir: u.side === "ally" ? 1 : -1, full };
+    const c: CutIn = { face, fig, name: k === "call" ? `${kin?.name ?? PARTNER}!` : sk.name, by: kin ? `${u.name} and ${kin.name}` : u.name, col: cutInColour(k), dir: u.side === "ally" ? 1 : -1, full };
     this.cut = { c, t: 0 };
     sfx.swing(); if (full) setTimeout(() => sfx.door(), 90);
     while (this.cut && this.cut.t < cutInLength(c)) yield 0;
@@ -547,14 +557,11 @@ export class BattleScene implements Scene {
       } else if (e.t === "sparkReady") {
         const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 6 });
       } else if (e.t === "transform") {
-        const r = unit(this.s, e.id), [x, y] = this.pos(r), f = Math.max(1, Math.min(4, this.s.spark?.stage ?? 1)); this.shake = 6; sfx.heal(); this.addFx({ kind: "flash", x: 0, y: 0, col: "#fff8e0", dur: 0.6 });
-        this.formHold = { id: e.id, f, until: this.time + 4 }; // the gold Lee shows before the blast and through it
-        this.addFx({ kind: "grade", x: CW / 2, y: 36, text: `${FORMS[f]?.name || "GOD LEE"}!`, col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
-        yield 1.2;
+        if (!(this.formHold && this.formHold.id === e.id && this.time < this.formHold.until)) yield* this.transformNow(e.id, Math.max(1, Math.min(4, this.s.spark?.stage ?? 1)));
       } else if (e.t === "dizzy") {
         const r = unit(this.s, e.id); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 6, text: "Dizzy", col: "#c8c8e8", dur: 1.2, size: 6 });
       } else if (e.t === "bondReady") {
-        const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: "Call ready: Ash will come", col: "#ffd890", dur: 1.6, size: 6 });
+        const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: `Call ready: ${PARTNER} will come`, col: "#ffd890", dur: 1.6, size: 6 });
       } else if (e.t === "rout") {
         this.addFx({ kind: "grade", x: CW / 2, y: 58, text: "NERVE BROKEN", col: "#ffd890", dur: 1.8, size: 10 });
         for (const id of e.ids) { const u = unit(this.s, id), v = this.vis.get(id)!; v.flee = true; this.co2.push(this.moveTo(id, u.at[0] + 160, u.at[1], 0.8)); }
@@ -867,7 +874,7 @@ export class BattleScene implements Scene {
       if (s.spark && s.spark.hero === a.id) { const sp = s.spark, f = transformed(s, a.id) ? 1 : sp.meter / 100, on = f >= 1 && ((this.time * 4) | 0) % 2 === 0; p.roundRect(bx, yy + 16, bw, 4, 2).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 4, 2).fill({ color: on ? 0xfff4b0 : 0xffd23a }); }
       else if (!a.bonded) { const f = (s.focus[a.id] ?? 0) / FOCUS_FULL; p.roundRect(bx, yy + 16, bw, 3, 1.5).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 3, 1.5).fill({ color: f >= 1 ? 0xffd060 : 0x8ab0d0 }); }
     });
-    const ct = this.partyText[rows.length]; ct.text = s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
+    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (s.bond >= 100 ? `${PARTNER}'s call: ready!` : `${PARTNER}'s call`) : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor("guide")}: guide`}`;
