@@ -221,7 +221,18 @@ export class BattleScene implements Scene {
     if (label) this.addFx({ kind: "grade", x, y: this.top(u) - 4, dur: 0.9, text: label, col: g === "perfect" || g === "good" ? "#ffe39a" : "#c8b8a8", size: 6.5 });
     return g;
   }
-  private addFx(f: Omit<Fx, "t">): void { this.fx.push({ ...f, t: 0 }); }
+  /** Big centred banners (BURST!, reactions, NERVE BROKEN) queue one after another, never two at once; a small note rides with the banner it belongs to. */
+  private sparkLbl: Text | null = null;
+  private addFx(f: Omit<Fx, "t">): void {
+    let t = 0;
+    if (f.kind === "grade" && f.x === CW / 2) {
+      const live = this.fx.filter((o) => o.kind === "grade" && o.x === CW / 2);
+      if ((f.size ?? 6) <= 6) { const last = live[live.length - 1]; if (last) t = Math.min(0, last.t); }
+      else for (const o of live) if ((o.size ?? 6) > 6) t = Math.min(t, -(o.dur - o.t) + 0.05);
+    }
+    this.fx.push({ ...f, t });
+  }
+  private bigBanner(): boolean { return this.fx.some((o) => o.kind === "grade" && o.x === CW / 2 && o.t >= 0 && (o.size ?? 6) > 6); }
 
   private *flow(): Co {
     // everyone runs onto the stage
@@ -533,7 +544,7 @@ export class BattleScene implements Scene {
       } else if (e.t === "sparkReady") {
         const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 6 });
       } else if (e.t === "transform") {
-        const r = unit(this.s, e.id), [x, y] = this.pos(r); this.shake = 6; sfx.heal();
+        const r = unit(this.s, e.id), [x, y] = this.pos(r); this.shake = 6; sfx.heal(); this.addFx({ kind: "flash", x: 0, y: 0, col: "#fff8e0", dur: 0.6 });
         this.addFx({ kind: "grade", x: CW / 2, y: 36, text: `${FORMS[formOf(this.s, e.id)]?.name || "GOD LEE"}!`, col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
       } else if (e.t === "dizzy") {
         const r = unit(this.s, e.id); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 6, text: "Dizzy", col: "#c8c8e8", dur: 1.2, size: 6 });
@@ -584,7 +595,7 @@ export class BattleScene implements Scene {
 
   // ---------------- input ----------------
   private press(): void {
-    const q = this.qte; if (!q || q.grade) return;
+    const q = this.qte; if (!q || q.grade || this.autoTiming) return; // auto timing presses for you: a stray press can't spoil it
     const presser = q.mode === "brace" ? unit(this.s, q.target) : acting(this.s); // finesse widens the window
     q.grade = gradePress(q.t - q.lead, presser ? timingOf(presser) : 1); this.pressesSeen++;
   }
@@ -722,7 +733,7 @@ export class BattleScene implements Scene {
       const st = u.states ?? {}, lift = (st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0) + (form === 3 ? 4 + Math.sin(T * 2.5) : form === 4 ? 10 + Math.sin(T * 1.6) * 2 : 0), wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
       if (form || building) formAura(g, x, y, lift, T, building ? 1 : form, building ? 0.35 + 0.25 * Math.sin(T * 20) : 1, k, false, CAP(this.opts.cap));
       if (lift) { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x * k, y * k, 7 * k, 1.6 * k, 0, 0, 7); g.fill(); }
-      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form === 4 ? "glgod" : form === 3 ? "glblaze" : form === 2 ? "glspark" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
+      withFlash(g, x + wob, y - lift, v.flash, (gg, xx, yy) => drawLook(gg, form === 4 ? "glgod" : form === 3 ? "glblaze" : form === 2 ? "glspark" : form === 1 && GODLEE ? "godlee" : paint ?? u.look, xx, yy, pose, this.builds[u.id]), FORM_TINT(form, T));
       if (form && !settings.get("reduceFx")) formAura(g, x, y, lift, T, form, 1, k, true, CAP(this.opts.cap));
       if (u.states) for (const k2 of Object.keys(u.states)) stateFX(g, k2, x, y - lift, T);
       g.restore();
@@ -760,6 +771,7 @@ export class BattleScene implements Scene {
     }
     // effects
     for (const f of this.fx) {
+      if (f.t < 0) continue;
       const p = f.t / f.dur;
       if (f.kind === "spark") sparkFX(g, f.x, f.y, p, f.big);
       else if (f.kind === "slash") slashFX(g, f.x, f.y, p, f.dir ?? 1, f.big);
@@ -788,7 +800,7 @@ export class BattleScene implements Scene {
     g.setTransform(1, 0, 0, 1, 0, 0);
     textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
     if (s.phase !== "won") { textFX(g, "NERVE", 198, 7, "#d8c8a0", 5); barFX(g, 210, 6, 40, s.resolve / 100, "#d06a5a", 2); }
-    if (this.banner) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
+    if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (this.impact) { const c = this.cam, z = c.z, cx = Math.max(CW / 2 / z, Math.min(CW - CW / 2 / z, c.x)), cy = Math.max(CH / 2 / z, Math.min(CH - CH / 2 / z, c.y)); drawImpact(g, this.cv.width, this.cv.height, ((this.impact.x - cx) * z + CW / 2) * k, ((this.impact.y - cy) * z + CH / 2) * k, this.impact.t, this.impact.col); }
     if (this.cut) drawCutIn(g, this.cv.width, this.cv.height, this.cut.c, this.cut.t);
@@ -838,7 +850,12 @@ export class BattleScene implements Scene {
     rows.forEach((a, i) => {
       const t = this.partyText[i], yy = i * step, on = a === u;
       const spk = s.spark && s.spark.hero === a.id ? s.spark : null, fm = spk ? FORMS[Math.min(4, spk.stage)].name : "";
-      t.text = `${a.name}${a.gone ? " (away)" : ""}${spk ? `  ${transformed(s, a.id) ? `${FORMS[formOf(s, a.id)].name}!` : spk.meter >= 100 ? (spk.stage === 1 ? "BURST!" : `${fm} READY`) : `${fm} ${Math.round(spk.meter)}%`}` : ""}`; t.style.fill = on ? "#ffe39a" : alive(a) ? "#e8dcc2" : "#7a7060"; t.x = this.party.x; t.y = this.party.y + yy;
+      t.text = `${a.name}${a.gone ? " (away)" : ""}`;
+      if (spk) { // the Light's label sits on its own, right of the bars, never over the health bar
+        if (!this.sparkLbl) { this.sparkLbl = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 12, fill: "#ffe39a" } }); this.hud.addChild(this.sparkLbl); }
+        this.sparkLbl.text = transformed(s, a.id) ? `${FORMS[formOf(s, a.id)].name}!` : spk.meter >= 100 ? (spk.stage === 1 ? "BURST!" : `${fm} READY`) : `${fm} ${Math.round(spk.meter)}%`;
+        this.sparkLbl.x = this.party.x + bx + bw + 6; this.sparkLbl.y = this.party.y + yy + 6; this.sparkLbl.visible = true;
+      } t.style.fill = on ? "#ffe39a" : alive(a) ? "#e8dcc2" : "#7a7060"; t.x = this.party.x; t.y = this.party.y + yy;
       p.roundRect(bx, yy + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (a.hp > 0) p.roundRect(bx, yy + 5, (bw * a.hp) / a.maxHp, 9, 4).fill({ color: a.hp / a.maxHp < 0.3 ? 0xd06a5a : 0x7fb069 });
       // focus: a thin bar under the health; gold when the finisher is ready
       if (s.spark && s.spark.hero === a.id) { const sp = s.spark, f = transformed(s, a.id) ? 1 : sp.meter / 100, on = f >= 1 && ((this.time * 4) | 0) % 2 === 0; p.roundRect(bx, yy + 16, bw, 4, 2).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 4, 2).fill({ color: on ? 0xfff4b0 : 0xffd23a }); }

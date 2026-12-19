@@ -193,6 +193,31 @@
    "slabguardian": {
     "file": "slabguardian.webp",
     "h": 2.6
+   },
+   "flourcart": {
+    "file": "flourcart.webp",
+    "h": 1.25,
+    "still": true
+   },
+   "stepladder": {
+    "file": "stepladder.webp",
+    "h": 1.5,
+    "still": true
+   },
+   "launcher": {
+    "file": "launcher.webp",
+    "h": 0.85,
+    "still": true
+   },
+   "starcrater": {
+    "file": "starcrater.webp",
+    "h": 0.65,
+    "still": true
+   },
+   "starcrater-grey": {
+    "file": "starcrater-grey.webp",
+    "h": 0.65,
+    "still": true
    }
   }
  },

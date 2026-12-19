@@ -469,6 +469,9 @@ def build(mid, pats):
         ey, ex = min(max(ty - A, 0), th - 1), min(max(tx - A, 0), tw - 1)
         return S[ey, ex] in WALL
     wl = Image.new("RGBA", im.size, (0, 0, 0, 0)); wd = ImageDraw.Draw(wl)
+    # a room's floor (apron tile coords): its walls are drawn round this, the rest of the house is dark
+    fl = [(x + A, y + A) for y in range(th) for x in range(tw) if S[y, x] not in WALL and 0 < x < tw - 1 and 0 < y < th - 1] or [(A, A)]
+    FX0, FX1 = min(x for x, _ in fl), max(x for x, _ in fl); FY0, FY1 = min(y for _, y in fl), max(y for _, y in fl)
     base = {"gloam": (100, 102, 108), "sunk": (70, 96, 100), "sun": (192, 152, 106), "tide": (126, 98, 70), "ember": (92, 88, 84)}.get(region, (134, 124, 110))
     bw, bh = int(PX * 0.6), int(PX * 0.32)
     band = None
@@ -487,8 +490,28 @@ def build(mid, pats):
             if not is_wall(tx, ty): continue
             X0, Y0, X1, Y1 = tx * PX, ty * PX, (tx + 1) * PX, (ty + 1) * PX
             # a room: its walls stand one tile round it (the back wall two), then the dark of the rest of the house
-            if inside and (ty < A - 2 or ty >= A + th + 1 or tx < A - 1 or tx >= A + tw + 1):
+            if inside and (ty < FY0 - 2 or ty > FY1 + 1 or tx < FX0 - 1 or tx > FX1 + 1):
                 wd.rectangle((X0, Y0, X1 - 1, Y1 - 1), fill=(22, 17, 14)); continue
+            if inside and ty >= FY0:  # side and front walls are seen from above: a dark wall top with a lit inner edge, never a big pane
+                dk = (92, 64, 42) if region == "puddle" or sum(base) > 520 else tuple(int(c * 0.42) for c in base)
+                wd.rectangle((X0, Y0, X1 - 1, Y1 - 1), fill=dk)
+                lit = tuple(min(255, int(c * 1.45)) for c in dk)
+                if tx == FX0 - 1: wd.rectangle((X1 - int(PX * 0.12), Y0, X1, Y1), fill=lit)
+                if tx == FX1 + 1: wd.rectangle((X0, Y0, X0 + int(PX * 0.12), Y1), fill=lit)
+                if ty == FY1 + 1: wd.rectangle((X0, Y0, X1, Y0 + int(PX * 0.12)), fill=lit)
+                continue
+            if inside and region == "puddle":  # Puddlebrook back wall: warm plaster, wood panelling below, the odd framed picture
+                wd.rectangle((X0, Y0, X1 - 1, Y1 - 1), fill=(226, 212, 186))
+                if ty == FY0 - 1:
+                    wd.rectangle((X0, Y0 + int(PX * 0.42), X1, Y1), fill=(146, 100, 62))
+                    wd.rectangle((X0, Y0 + int(PX * 0.38), X1, Y0 + int(PX * 0.44)), fill=(110, 74, 44))
+                    for k in range(2): wd.rectangle((X0 + k * PX // 2 + 10, Y0 + int(PX * 0.52), X0 + (k + 1) * PX // 2 - 10, Y1 - 12), outline=(118, 80, 48), width=4)
+                elif tx % 3 == 1 and FX0 <= tx <= FX1:
+                    fx0, fy0 = X0 + int(PX * 0.25), Y0 + int(PX * 0.3)
+                    wd.rectangle((fx0, fy0, fx0 + int(PX * 0.5), fy0 + int(PX * 0.4)), fill=(120, 84, 50))
+                    wd.rectangle((fx0 + 8, fy0 + 8, fx0 + int(PX * 0.5) - 8, fy0 + int(PX * 0.4) - 8), fill=((150, 186, 210), (196, 170, 110), (140, 170, 120))[tx % 3 == 1 and (tx // 3) % 3])
+                if ty == FY0 - 2: wd.rectangle((X0, Y0, X1, Y0 + 7), fill=(240, 230, 210))
+                continue
             for ry in range(Y0 // bh, Y1 // bh + 1):
                 off = (bw // 2) if ry % 2 else 0
                 for rx in range((X0 - off) // bw, (X1 - off) // bw + 1):

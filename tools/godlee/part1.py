@@ -225,7 +225,7 @@ S["mo"] = [
 ]
 S["pottle"] = [
     iff({"stage": ["g1", "g2", "g3"]}, [
-        n("Mr Pottle never says a word. He is up a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."),
+        n("Mr Pottle never says a word. He is at the foot of a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."),
         say("pottle", "Hmm."),
         choose("The ladder wobbles.",
                opt("Hold the ladder", [
@@ -332,6 +332,7 @@ S["quarryEnter"] = [
 S["star"] = [
     mood("lull"),
     {"cut": "gl-starfall"},
+    sett(glStarLanded=True),
     n("A light is falling out of the sky. Not a lantern. Too bright, too white, too fast."),
     n("It comes down in the middle of the quarry with a sound like a giant bell being rung underwater. The ground shivers. Then everything goes very still."),
     say(LEE, "Charlee... stay behind me."),
@@ -491,7 +492,7 @@ S["afterBurst"] = [
     n("The colour comes creeping back into the cobbles. Somewhere a dog is licking Lee's face. Then nothing."),
     fade("Later."),
     sett(light="night"),
-    goto("gl-shed", 2, 4, "down"),
+    goto("gl-shed", 1, 4, "down"),
     stage("g12"),
     run("wakeAfter"),
 ]
@@ -617,6 +618,13 @@ actors = [
     actor("f-salt", "gl-puddlebrook", 18, 17, "glint", [run("findSalt")], {"not": "hat.salt"}, "Something woolly"),
     actor("f-pottle", "gl-puddlebrook", 23, 8, "glint", [run("findPottle")], {"not": "hat.pottle"}, "Behind the ladder"),
     actor("f-scarecrow", "gl-cliffpath", 6, 7, "glint", [run("findScarecrow")], {"not": "hat.scarecrow"}, "A scarecrow"),
+    # props the words promise: the jammed flour cart (then outside the bakery), Pottle's ladder, the Launcher in the quarry, the star's crater
+    actor("p-cart", "gl-puddlebrook", 16, 17, "flourcart", [run("flourCart")], {"not": "glFlour"}, "Mrs Crumb's flour cart"),
+    actor("p-cart2", "gl-puddlebrook", 22, 6, "flourcart", [n("Mrs Crumb's flour cart, parked very politely outside the bakery. There is a Lee-shaped dent in one sack.")], {"flag": "glFlour"}, "Mrs Crumb's flour cart"),
+    actor("p-ladder", "gl-puddlebrook", 22, 8, "stepladder", [n("Mr Pottle's stepladder. It wobbles if you look at it. It wobbles if you don't.")], DAY, "A wobbly ladder"),
+    actor("p-launcher", "gl-quarry", 3, 6, "launcher", [n("The Lantern Launcher, on its side, still smoking. Not even a dent."), say(LEE, "You absolute legend.")], {"stage": ["g5", "g6"]}, "The Lantern Launcher"),
+    actor("p-crater", "gl-quarry", 10, 8, "starcrater", [n("The stone in the crater hums, warm as bread.")], {"stage": "g6", "flag": "glStarLanded", "not": "glStar"}, "A glowing stone"),
+    actor("p-crater2", "gl-quarry", 10, 8, "starcrater-grey", [n("Just a little crater now, still warm round the edges.")], {"stage": "g6", "flag": "glStar"}, "A little crater"),
     actor("f-fossil", "gl-quarry", 14, 10, "glint", [run("findFossil")], {"not": "glFossil"}, "A ribbed stone"),
     actor("f-balaclava", "gl-quarry", 6, 9, "glint", [run("findBalaclava")], {"not": "hat.quarry"}, "Something woolly"),
 ]

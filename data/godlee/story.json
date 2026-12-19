@@ -1023,6 +1023,123 @@
    "name": "A scarecrow"
   },
   {
+   "id": "p-cart",
+   "map": "gl-puddlebrook",
+   "x": 16,
+   "y": 17,
+   "look": "flourcart",
+   "talk": [
+    {
+     "run": "flourCart"
+    }
+   ],
+   "when": {
+    "not": "glFlour"
+   },
+   "name": "Mrs Crumb's flour cart"
+  },
+  {
+   "id": "p-cart2",
+   "map": "gl-puddlebrook",
+   "x": 22,
+   "y": 6,
+   "look": "flourcart",
+   "talk": [
+    {
+     "say": "",
+     "text": "Mrs Crumb's flour cart, parked very politely outside the bakery. There is a Lee-shaped dent in one sack."
+    }
+   ],
+   "when": {
+    "flag": "glFlour"
+   },
+   "name": "Mrs Crumb's flour cart"
+  },
+  {
+   "id": "p-ladder",
+   "map": "gl-puddlebrook",
+   "x": 22,
+   "y": 8,
+   "look": "stepladder",
+   "talk": [
+    {
+     "say": "",
+     "text": "Mr Pottle's stepladder. It wobbles if you look at it. It wobbles if you don't."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3",
+     "g8",
+     "g9"
+    ]
+   },
+   "name": "A wobbly ladder"
+  },
+  {
+   "id": "p-launcher",
+   "map": "gl-quarry",
+   "x": 3,
+   "y": 6,
+   "look": "launcher",
+   "talk": [
+    {
+     "say": "",
+     "text": "The Lantern Launcher, on its side, still smoking. Not even a dent."
+    },
+    {
+     "say": "rhea",
+     "text": "\"You absolute legend.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g5",
+     "g6"
+    ]
+   },
+   "name": "The Lantern Launcher"
+  },
+  {
+   "id": "p-crater",
+   "map": "gl-quarry",
+   "x": 10,
+   "y": 8,
+   "look": "starcrater",
+   "talk": [
+    {
+     "say": "",
+     "text": "The stone in the crater hums, warm as bread."
+    }
+   ],
+   "when": {
+    "stage": "g6",
+    "flag": "glStarLanded",
+    "not": "glStar"
+   },
+   "name": "A glowing stone"
+  },
+  {
+   "id": "p-crater2",
+   "map": "gl-quarry",
+   "x": 10,
+   "y": 8,
+   "look": "starcrater-grey",
+   "talk": [
+    {
+     "say": "",
+     "text": "Just a little crater now, still warm round the edges."
+    }
+   ],
+   "when": {
+    "stage": "g6",
+    "flag": "glStar"
+   },
+   "name": "A little crater"
+  },
+  {
    "id": "f-fossil",
    "map": "gl-quarry",
    "x": 14,
@@ -8679,7 +8796,7 @@
     "then": [
      {
       "say": "",
-      "text": "Mr Pottle never says a word. He is up a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."
+      "text": "Mr Pottle never says a word. He is at the foot of a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."
      },
      {
       "say": "pottle",
@@ -9039,6 +9156,11 @@
    },
    {
     "cut": "gl-starfall"
+   },
+   {
+    "set": {
+     "glStarLanded": true
+    }
    },
    {
     "say": "",
@@ -9664,7 +9786,7 @@
    {
     "goto": {
      "map": "gl-shed",
-     "x": 2,
+     "x": 1,
      "y": 4,
      "facing": "down"
     }

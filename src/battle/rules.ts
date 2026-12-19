@@ -196,8 +196,9 @@ export type BattleEvent =
 export type Rng = () => number;
 export const roll = (rng: Rng, [a, b]: [number, number]): number => a + Math.floor(rng() * (b - a + 1));
 
-export const gradeMult = (g: Grade): number => (g === "perfect" ? 1.5 : g === "good" ? 1.2 : 1);
-export const braceMult = (g: Grade): number => (g === "perfect" ? 0.3 : g === "good" ? 0.6 : 1);
+/** A press before the ring closes is a fumble: a weaker blow, and a block raised too soon lets the hit in harder (so mashing the button loses). */
+export const gradeMult = (g: Grade): number => (g === "perfect" ? 1.5 : g === "good" ? 1.2 : g === "early" ? 0.6 : 1);
+export const braceMult = (g: Grade): number => (g === "perfect" ? 0.3 : g === "good" ? 0.6 : g === "early" ? 1.5 : 1);
 const isGood = (g: Grade) => g === "perfect" || g === "good";
 
 /** Timing window in seconds from the moment of impact. */

@@ -5,7 +5,7 @@ import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";
 import { device } from "../core/device";
-import { keyFor } from "../core/input";
+import { keyFor, markPad, padState } from "../core/input";
 
 export const titleWanted = (): boolean => !navigator.webdriver || location.search.includes("title");
 
@@ -15,6 +15,11 @@ export class TitleScene implements Scene {
   readonly view = new Container();
   private bg = new Sprite();
   private shade = new Graphics();
+  /** Covers whatever is underneath (the town's HUD) until the painting arrives. */
+  private back = new Graphics();
+  /** One smooth dark gradient behind the words (left), fading to nothing by 65% across. */
+  private grad = new Sprite(TitleScene.gradTex());
+  private static gradTex(): Texture { const c = document.createElement("canvas"); c.width = 256; c.height = 2; const x = c.getContext("2d")!; const g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, "rgba(10,6,20,0.62)"); g.addColorStop(0.55, "rgba(10,6,20,0.3)"); g.addColorStop(1, "rgba(10,6,20,0)"); x.fillStyle = g; x.fillRect(0, 0, 256, 2); return Texture.from(c); }
   private lee = new Sprite();
   private dog = new Sprite();
   private title = new Text({ text: "GOD LEE", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 120, fill: "#ffd451", stroke: { color: "#5a2a00", width: 10 }, dropShadow: { color: "#000000", distance: 6, blur: 10, alpha: 0.7 }, letterSpacing: 8 } });
@@ -36,7 +41,7 @@ export class TitleScene implements Scene {
 
   enter(game: Game): void {
     this.game = game;
-    this.view.addChild(this.bg, this.shade, this.dog, this.lee, this.title, this.sub, this.hint);
+    this.view.addChild(this.back, this.bg, this.shade, this.grad, this.dog, this.lee, this.title, this.sub, this.hint);
     for (let k = 0; k < 3; k++) { const t = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 40, fill: "#fff4dc", stroke: { color: "#2a1400", width: 6 } } }); this.items.push(t); this.view.addChild(t); }
     const load = (url: string, s: Sprite) => Assets.load<Texture>(url).then((tx) => { s.texture = tx; this.layout(); }).catch(() => { /* art is optional */ });
     void load("painted/puddlebrook/ground.webp", this.bg);
@@ -51,6 +56,7 @@ export class TitleScene implements Scene {
   private go(fn: () => void): void { if (this.gone) return; this.gone = true; sfx.join(); if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(fn, 0); }
 
   update(dt: number): void {
+    if (!padState.used && typeof navigator !== "undefined" && [...(navigator.getGamepads?.() ?? [])].some((g) => !!g)) markPad();
     this.t += dt;
     const inp = this.game.input;
     if (this.confirming) {
@@ -79,8 +85,10 @@ export class TitleScene implements Scene {
   private draw(): void {
     if (this.gone || !this.game) return;
     const { W, H } = this;
+    this.back.clear().rect(0, 0, W, H).fill({ color: 0x0a0614 });
     this.shade.clear().rect(0, 0, W, H).fill({ color: 0x0a0614, alpha: 0.22 });
-    for (let k = 0; k < 24; k++) this.shade.rect((W * 0.6 * k) / 24, 0, W * 0.6 / 24 + 1, H).fill({ color: 0x0a0614, alpha: 0.32 * (1 - k / 24) });
+    this.grad.x = 0; this.grad.y = 0; this.grad.width = W * 0.65; this.grad.height = H;
+    if (device.tv && !padState.used) markPad(); // an Xbox is played with a controller: say A and B from the first screen
     const s = Math.min(1, W / 1100);
     for (let k = 0; k < this.items.length; k++) {
       const it = this.items[k], o = this.options[k];
