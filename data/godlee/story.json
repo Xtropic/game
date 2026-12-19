@@ -165,6 +165,7 @@
   "g12": "Rest.",
   "g13": "Pack for Cloudspire.",
   "g20": "Talk to Daddy at the ferry rail.",
+  "g20?glEgg": "Walk down the gangplank (the right-hand end of the deck).",
   "g21": "Find the tea shop on Cloudspire (west of the square). \"Ask for the tea.\"",
   "g22": "Nan's chores: sweep the shop, pour the tea, catch leaves on the sky trail (south-west).",
   "g23": "See Keeper Wren in the creature garden (far west).",
@@ -215,7 +216,8 @@
   "g100": "The night before the battle. When you're ready, talk to Nan by the fire.",
   "g103": "The top of the Grey Spire. Face Lord Umbrax.",
   "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
-  "g109": "Something is happening in the old quarry."
+  "g109": "Something is happening in the old quarry.",
+  "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames."
  },
  "goals": {
   "g1": {
@@ -329,6 +331,10 @@
   "g20": {
    "gl-ferry": [
     12,
+    4
+   ],
+   "gl-ferry?glEgg": [
+    15,
     4
    ]
   },
@@ -8858,14 +8864,14 @@
    },
    {
     "say": "",
-    "text": "Charlee throws his head back and joins in. On Daddy's shoulders, Jude does a tiny squeak of his own, very pleased with it. He will be doing that squeak for the next three weeks."
+    "text": "Charlee throws his head back and joins in. Somewhere in the crowd, a small person does a tiny squeak of their own, very pleased with it."
    },
    {
     "mood": "tension"
    },
    {
     "say": "",
-    "text": "At the back of the crowd, on Daddy's shoulders, a small voice shouts louder than everyone else."
+    "text": "At the back of the crowd, on Daddy's shoulders, Jude shouts louder than everyone else. It was his squeak."
    },
    {
     "say": "jude",
@@ -9358,7 +9364,7 @@
      },
      {
       "say": "",
-      "text": "The cart doesn't pop free. It LEAPS. It bounces up the steps, rolls right across the harbour, and stops, very politely, outside the bakery door."
+      "text": "The cart doesn't pop free. It LEAPS. It bounces up the steps, rolls right across the square, and stops, very politely, outside the bakery door."
      },
      {
       "say": "rhea",
@@ -9412,7 +9418,7 @@
         "do": [
          {
           "say": "",
-          "text": "Mo straps them on, bends her knees, and boings sideways straight into the hay cart. She comes out the other side, straw in her hair, beaming."
+          "text": "Mo straps them on, bends her knees, and boings sideways straight into a stall awning. She bounces off it, lands on her feet, and beams."
          },
          {
           "say": "mo",
@@ -9543,7 +9549,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"Mo! My pop-bangs! Top shelf, red box. Throw me the box!\""
+    "text": "\"Mo! My gadgets! Top shelf, red box. Throw me the box!\""
    },
    {
     "say": "",
@@ -9558,7 +9564,7 @@
     "win": [
      {
       "say": "",
-      "text": "The last scout sits down hard in the horse trough, spluttering."
+      "text": "The last scout sits down hard on the edge of the well, spluttering."
      },
      {
       "say": "rhea",
@@ -9696,7 +9702,7 @@
    },
    {
     "say": "mum",
-    "text": "\"The tower's gone, love. Nobody was hurt. But people are frightened.\""
+    "text": "\"The old well's gone, love. Nobody was hurt. But people are frightened.\""
    },
    {
     "say": "dad",
@@ -9708,7 +9714,7 @@
    },
    {
     "say": "",
-    "text": "Orla shifts baby Loughlan on her shoulder. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."
+    "text": "Orla lifts Loughlan out of his pram. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."
    },
    {
     "say": "rhea",
@@ -10601,16 +10607,8 @@
     "text": "\"Most of them don't work that out till the ninth chore.\""
    },
    {
-    "say": "rhea",
-    "text": "\"Who's Umbrax?\""
-   },
-   {
     "say": "",
-    "text": "Nan's face closes like a door. She picks up a cloth and starts polishing a teapot that is already clean."
-   },
-   {
-    "say": "nan",
-    "text": "\"Nobody. Get on.\""
+    "text": "She smiles into her tea, just a little."
    },
    {
     "set": {
@@ -20072,7 +20070,7 @@
   "findGolf": [
    {
     "say": "",
-    "text": "In the clearing, hung on a branch like a Christmas decoration: a woolly golf hat with an enormous bobble."
+    "text": "In the clearing, hung on a branch like a flag on a pole: a woolly golf hat with an enormous bobble."
    },
    {
     "say": "rhea",

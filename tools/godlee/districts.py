@@ -175,7 +175,7 @@ def add(G):
         say(LEE, "Some rivers meander so much the loops nearly touch. Then one day the river cuts straight through and leaves the old loop behind as a lake."),
     ]
     S["findGolf"] = [
-        n("In the clearing, hung on a branch like a Christmas decoration: a woolly golf hat with an enormous bobble."),
+        n("In the clearing, hung on a branch like a flag on a pole: a woolly golf hat with an enormous bobble."),
         say(LEE, "Grandad's golf hat! He said a squirrel took it."),
         n("Lee looks up. A squirrel looks down at him from the branch above, holding a golf ball."),
         say(LEE, "...A squirrel did take it."), n(HAT),

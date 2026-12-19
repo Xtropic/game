@@ -17,6 +17,7 @@ def add(G):
 
     objectives.update({
         "g20": "Talk to Daddy at the ferry rail.",
+        "g20?glEgg": "Walk down the gangplank (the right-hand end of the deck).",
         "g21": "Find the tea shop on Cloudspire (west of the square). \"Ask for the tea.\"",
         "g22": "Nan's chores: sweep the shop, pour the tea, catch leaves on the sky trail (south-west).",
         "g23": "See Keeper Wren in the creature garden (far west).",
@@ -27,7 +28,7 @@ def add(G):
         "g29": "Rest at the tea shop.",
     })
     goals.update({
-        "g20": {FY: [12, 4]},
+        "g20": {FY: [12, 4], FY + "?glEgg": [15, 4]},
         "g21": {CS: [8, 11], TS: [5, 3]},
         "g22": {TS: [2, 5], CS: [3, 21], TR: [15, 6]},
         "g23": {TS: [5, 7], CS: [3, 14]},
@@ -182,9 +183,7 @@ def add(G):
         say(LEE, "Wait. The circles. The steady pour. The watching. It's not chores, is it? It's training. Balance, control, timing."),
         n("Back at the shop, Nan Tilly puts down her cup with a clink."),
         say("nan", "Most of them don't work that out till the ninth chore."),
-        say(LEE, "Who's Umbrax?"),
-        n("Nan's face closes like a door. She picks up a cloth and starts polishing a teapot that is already clean."),
-        say("nan", "Nobody. Get on."),
+        n("She smiles into her tea, just a little."),
         sett(glChoreRealised=True),
     ]
     S["choresAll"] = [
@@ -536,7 +535,7 @@ def add(G):
     battles.update({
         "gl-wild-cloud": {
             "id": "gl-wild-cloud", "name": "Puffwings on the sky trail", "backdrop": "scree",
-            "intro": ["Puffwings! Fluffy, cross and territorial.", "New gadgets: Pop-bang (Fizzy) then Lantern flick (Hot) makes a Pop! A reaction also breaks a grey shield."],
+            "intro": ["Puffwings! Fluffy, cross and territorial.", "New gadgets: a Pop-bang (Fizzy) then a Lantern flick (Hot) makes a Pop! Sweep a leg, then Shove one foe into the next. Reactions break grey shields."],
             "won": "The puffwings back off", "lost": "Chased off the trail",
             "units": [LEE_U2, CHARLEE_U,
                       unit("pw1", "Puffwing", "mistwing", "foe", "front", [168, 96], ["peck"], hp=16, kith=True, level=2),

@@ -18,6 +18,7 @@ def add(G):
         "g103": "The top of the Grey Spire. Face Lord Umbrax.",
         "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
         "g109": "Something is happening in the old quarry.",
+        "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
     })
     goals.update({"g100": {CAMP: [12, 7]}, "g103": {TOP: [7, 5]}, "g108": {PB: [16, 11]}, "g109": {QY: [9, 8]}})
 

@@ -105,7 +105,7 @@ interface Shown { a: Actor; sprite: Sprite; frames: Record<Facing, Texture[]>; }
 export function ledger(id: string, f: Record<string, unknown>): string[] {
   if (GODLEE && id === "gl-finale") {
     const how = f.glEndSeal ? "The Quiet Island" : f.glEndGrey ? "The Lonely Grey" : "A Spark to Start Again";
-    return ["GOD LEE", "", how, "", "Haloria is bright again, and the lanterns of Puddlebrook are lit.", "", "The end.", "", "Baby sounds: reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan, from Wikimedia Commons.", "", say(`Press ${keyFor("confirm")} to play again`, "Tap to play again")];
+    return ["GOD LEE", "", how, "", "Haloria is bright again, and the lanterns of Puddlebrook are lit.", "", "The end.", "", "Baby sounds: reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan, from Wikimedia Commons.", "", say(`Press ${keyFor("confirm")} to keep exploring Haloria`, "Tap to keep exploring Haloria"), "", "(New Game is on the title screen.)"];
   }
   const end = ENDINGS[id];
   if (end) return [end.title, "", end.line, "", "The end.", "", say(`Press ${keyFor("confirm")} to begin again`, "Tap to begin again")];
@@ -861,7 +861,13 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** After the end of what's written: a new game. */
-  private carryOn(): void { this.restart(); }
+  private carryOn(): void {
+    if (!GODLEE) { this.restart(); return; }
+    // God Lee: the end card never wipes the finished game. Lee carries on exploring Haloria; New Game is on the title screen.
+    this.ended?.destroy(); this.ended = null; this.cover.alpha = 0; this.cover.eventMode = "none"; this.cover.removeAllListeners("pointertap");
+    this.flags.ended = false; this.flags.glAfter = true; this.flags.stage = "g110";
+    this.load("gl-puddlebrook", 11 * TILE + 2, 9 * TILE - 2, "down"); this.refresh(); this.save("auto");
+  }
 
   /** Starts a new run of the story from the top. */
   restart(): void {
@@ -904,6 +910,12 @@ export class ExploreScene implements Scene, StoryHost {
         // Wardens carry field dressings; now and then one is left on the road
         if (id.startsWith("patrol-") && this.rng() < 0.35) { this.game.flags["have.bandage"] = Number(this.game.flags["have.bandage"] ?? 0) + 1; ups.push("A roll of clean bandages lies where one of the Wardens fell. You take it."); }
         this.refresh();
+        if (GODLEE) { // one short line straight away, not a list of numbers after the story has moved on
+          const lv = ups.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => `${m[1]} is now level ${m[2]}!`);
+          const line = [purse ? `+${purse} coin` : "", ...lv].filter(Boolean).join("  ·  ");
+          if (line) this.toast(line);
+          ups.length = 0;
+        }
         onWin?.();
         this.runner.run([...ups.map((text) => ({ say: "", text })), ...this.befriendSteps(s)]);
         this.save("auto");
@@ -1018,7 +1030,7 @@ export class ExploreScene implements Scene, StoryHost {
   private rest(where: string): void {
     const h = this.health(), hurt = Object.keys(h).length; if (!hurt) return;
     const id = this.map?.file.id ?? "";
-    if (FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); this.toast(GODLEE ? `Rested in ${where}. All healed.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
+    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); this.toast(GODLEE ? `A good rest in ${where}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
     const cost = INN_COST * hurt;
     if (this.game.coin >= cost) { this.game.coin -= cost; this.setHealth({}); this.toast(`Beds and a surgeon in ${where}: ${cost} coin. Wounds are cleaned and bound.`); sfx.heal(); return; }
     this.setHealth(Object.fromEntries(Object.entries(h).filter(([, v]) => v < BARN_REST).map(([k]) => [k, BARN_REST])));
@@ -1029,7 +1041,7 @@ export class ExploreScene implements Scene, StoryHost {
   private drawWounds(): void {
     const h = this.health(), names: Record<string, string> = { rhea: HERO, tam: "Tamsin", ash: PARTNER, brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
     const parts = Object.entries(h).map(([id, v]) => `${names[id] ?? id} ${Math.round(v * 100)}%`);
-    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\nRest in a town or camp to heal fully.` : "";
+    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? "Rest in a bed at home, at a friend's or at camp to heal." : "Rest in a town or camp to heal fully."}` : "";
   }
 
   // ---- input and movement ----

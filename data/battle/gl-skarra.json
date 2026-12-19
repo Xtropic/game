@@ -19,10 +19,10 @@
    "skills": [
     "gl.combo",
     "gl.launch",
-    "gl.sweep",
-    "gl.shove",
     "gl.squirt",
-    "gl.zap"
+    "gl.zap",
+    "gl.popbang",
+    "sing"
    ],
    "at": [
     86,

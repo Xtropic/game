@@ -279,9 +279,9 @@ S["contest"] = [
     n("And then a noise comes out of him that nobody in Puddlebrook will ever forget. High. Long. Wobbly. Like a kettle that has just been told some very bad news."),
     n("Mr Pottle pats him on the head."),
     say("pottle", "Hmm."),
-    n("Charlee throws his head back and joins in. On Daddy's shoulders, Jude does a tiny squeak of his own, very pleased with it. He will be doing that squeak for the next three weeks."),
+    n("Charlee throws his head back and joins in. Somewhere in the crowd, a small person does a tiny squeak of their own, very pleased with it."),
     mood("tension"),
-    n("At the back of the crowd, on Daddy's shoulders, a small voice shouts louder than everyone else."),
+    n("At the back of the crowd, on Daddy's shoulders, Jude shouts louder than everyone else. It was his squeak."),
     say("jude", "IT'S GOING TO THE MOON! I MADE IT GREEN! I HELPED!"),
     say(LEE, "You swapped my fuse? For one of the sparklers?"),
     say("dad", "He found them in the lantern box. He wanted it to be pretty for you."),
@@ -414,7 +414,7 @@ S["crumbJob"] = [
 S["flourCart"] = [
     iff({"flag": "glFlourAsked", "not": "glFlour"}, [
         n("The cart's wheel is jammed against a step. Lee jams a plank under it and leans on the end, gently."),
-        n("The cart doesn't pop free. It LEAPS. It bounces up the steps, rolls right across the harbour, and stops, very politely, outside the bakery door."),
+        n("The cart doesn't pop free. It LEAPS. It bounces up the steps, rolls right across the square, and stops, very politely, outside the bakery door."),
         say(LEE, "A lever. Push the long end, and the short end does the heavy work. That's how levers work."),
         say(LEE, "But they don't work like THAT."),
         n("Lee looks at his hands. His fingertips are tingling again."),
@@ -428,7 +428,7 @@ S["moJob"] = [
         say("mo", "So I'll jump left. Please please please."),
         choose("Let Mo try the springy boots?",
                opt("\"Go on then.\"", [
-                   n("Mo straps them on, bends her knees, and boings sideways straight into the hay cart. She comes out the other side, straw in her hair, beaming."),
+                   n("Mo straps them on, bends her knees, and boings sideways straight into a stall awning. She bounces off it, lands on her feet, and beams."),
                    say("mo", "Best. Day. EVER."),
                    sett(glMoBoots=True),
                ]),
@@ -460,11 +460,11 @@ S["greyShip"] = [
     choose("The scout is walking toward Charlee.",
            opt("\"Just a stone. He likes stones.\"", [say("scout", "Then he won't mind giving it to me.")]),
            opt("\"Leave my dog alone!\"", [say("scout", "Brave. Stupid, but brave.")])),
-    say(LEE, "Mo! My pop-bangs! Top shelf, red box. Throw me the box!"),
+    say(LEE, "Mo! My gadgets! Top shelf, red box. Throw me the box!"),
     n("Pop-bangs: a little bottle, baking soda, vinegar and a cork. Shake it, and the gas has nowhere to go but out, all at once."),
     n("Mo runs. The scouts draw grey batons that hum like angry bees."),
     {"battle": "gl-scouts", "win": [
-        n("The last scout sits down hard in the horse trough, spluttering."),
+        n("The last scout sits down hard on the edge of the well, spluttering."),
         say(LEE, "Ha! Brains beat batons!"),
         run("skarra"),
     ]},
@@ -502,10 +502,10 @@ S["wakeAfter"] = [
     say(LEE, "Is Charlee okay?"),
     say("dad", "Charlee is fine. Charlee has eaten a whole pie to calm his nerves. Lee... what happened out there?"),
     say(LEE, "I don't know. I was so scared she'd hurt him, and then it was like... like being a lightbulb. I couldn't stop it."),
-    say("mum", "The tower's gone, love. Nobody was hurt. But people are frightened."),
+    say("mum", "The old well's gone, love. Nobody was hurt. But people are frightened."),
     say("dad", "The Mayor's asking questions. About the star."),
     say("mum", "And nobody is answering any questions without their solicitor present. Which is me. So the Mayor can wait."),
-    n("Orla shifts baby Loughlan on her shoulder. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."),
+    n("Orla lifts Loughlan out of his pram. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."),
     say(LEE, "Whose hat is that?"),
     say("mum", "Mrs Crumb's. And the green one in the pram is Old Salt's, and the stripy one is the Mayor's winter hat. He's been collecting all morning."),
     say("dad", "Everyone came round to see if you were all right. Nobody left with their hat."),
@@ -651,7 +651,7 @@ def unit(id, name, look, side, row, at, skills, **kw):
 
 LEE_U = unit(LEE, "Lee", LEE, "ally", "front", [86, 94], ["gl.combo", "gl.launch", "gl.squirt", "gl.zap", "sing"], cast=LEE, hp=50)
 # Battles 2.0: the scouts are where Lee's Lantern Night gadget bag opens up
-LEE_P1 = dict(LEE_U, skills=["gl.combo", "gl.launch", "gl.sweep", "gl.shove", "gl.squirt", "gl.zap"])  # Part 1: one new idea per fight
+LEE_P1 = dict(LEE_U, skills=["gl.combo", "gl.launch", "gl.squirt", "gl.zap", "gl.popbang", "sing"])  # Part 1: one new idea per fight
 LEE_U2 = dict(LEE_U, skills=["gl.combo", "gl.launch", "gl.sweep", "gl.shove", "gl.squirt", "gl.zap", "gl.popbang", "gl.lantern", "smoke"])  # from Part 2: the whole gadget bag
 CHARLEE_U = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=30, kith=True, bonded=LEE)
 battles = {
@@ -675,7 +675,7 @@ battles = {
     },
     "gl-scouts": {
         "id": "gl-scouts", "name": "Gloom scouts in the square", "backdrop": "yard",
-        "intro": ["Gloom scouts with humming batons.", "New: Sweep a scout's legs (Wobbly), then Shove it into the next one. Left and right switch move groups."],
+        "intro": ["Gloom scouts with humming batons.", "New: the Pop-bang. Shake, throw, and it bursts all over them. Left and right switch move groups."],
         "won": "The scouts are beaten", "lost": "Knocked down in the square",
         "units": [LEE_P1, CHARLEE_U,
                   unit("sc1", "Gloom scout", "scout", "foe", "front", [168, 96], ["baton"], cast="warden", hp=24, level=1),
