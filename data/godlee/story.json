@@ -3656,6 +3656,26 @@
    "name": "Lee's bed"
   },
   {
+   "id": "in-home-jude",
+   "map": "gl-in-home",
+   "x": 6,
+   "y": 4,
+   "look": "jude",
+   "talk": [
+    {
+     "run": "inHomeJude"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g8",
+     "g9"
+    ]
+   },
+   "name": "Jude"
+  },
+  {
    "id": "in-baker",
    "map": "gl-in-bakery",
    "x": 6,
@@ -3805,7 +3825,7 @@
    "map": "gl-in-gully",
    "x": 5,
    "y": 2,
-   "look": "baker",
+   "look": "hettymum",
    "talk": [
     {
      "run": "inGully"
@@ -3857,7 +3877,7 @@
    "map": "gl-in-netloft",
    "x": 4,
    "y": 2,
-   "look": "baker",
+   "look": "tidewhistler1",
    "talk": [
     {
      "run": "inNetLoft"
@@ -3883,7 +3903,7 @@
    "map": "gl-in-mill",
    "x": 3,
    "y": 4,
-   "look": "baker",
+   "look": "riveter",
    "talk": [
     {
      "run": "inMill"
@@ -3922,7 +3942,7 @@
    "map": "gl-in-weaver",
    "x": 5,
    "y": 3,
-   "look": "baker",
+   "look": "wren",
    "talk": [
     {
      "run": "inWeaver"
@@ -3948,7 +3968,7 @@
    "map": "gl-in-teafactory",
    "x": 4,
    "y": 2,
-   "look": "baker",
+   "look": "tidewhistler2",
    "talk": [
     {
      "run": "inTeaHouse"
@@ -4195,7 +4215,7 @@
    "map": "gl-in-brass",
    "x": 5,
    "y": 3,
-   "look": "baker",
+   "look": "sunny",
    "talk": [
     {
      "run": "inBrass"
@@ -4208,7 +4228,7 @@
    "map": "gl-in-seedhouse",
    "x": 5,
    "y": 4,
-   "look": "baker",
+   "look": "hettymum",
    "talk": [
     {
      "run": "inGardenHouse"
@@ -21869,6 +21889,16 @@
       "text": "Nothing else here."
      }
     ]
+   }
+  ],
+  "inHomeJude": [
+   {
+    "say": "jude",
+    "text": "\"Lee! LEE! I drawed a map! The X is the biscuits. Don't tell Daddy.\""
+   },
+   {
+    "say": "",
+    "text": "Jude puts a crayony finger to his lips, very loudly."
    }
   ],
   "inHomeBed": [

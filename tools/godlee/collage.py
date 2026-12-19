@@ -486,6 +486,9 @@ def build(mid, pats):
         for tx in range(TW):
             if not is_wall(tx, ty): continue
             X0, Y0, X1, Y1 = tx * PX, ty * PX, (tx + 1) * PX, (ty + 1) * PX
+            # a room: its walls stand one tile round it (the back wall two), then the dark of the rest of the house
+            if inside and (ty < A - 2 or ty >= A + th + 1 or tx < A - 1 or tx >= A + tw + 1):
+                wd.rectangle((X0, Y0, X1 - 1, Y1 - 1), fill=(22, 17, 14)); continue
             for ry in range(Y0 // bh, Y1 // bh + 1):
                 off = (bw // 2) if ry % 2 else 0
                 for rx in range((X0 - off) // bw, (X1 - off) // bw + 1):

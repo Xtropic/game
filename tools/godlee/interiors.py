@@ -90,6 +90,8 @@ def add(G):
                        say(LEE, "He's even put in a compass rose. North is pointing at the biscuits too.")]
     S["inHomeDesk"] = [n("Orla's desk: piles of papers with very small writing, a red pen, and a mug that says SMALL PRINT, BIG TROUBLE."),
                        find("in.homeSalve", "salve", "In the drawer, next to the plasters, there's a honey salve. Orla always keeps a spare.")]
+    S["inHomeJude"] = [say("jude", "Lee! LEE! I drawed a map! The X is the biscuits. Don't tell Daddy."),
+                       n("Jude puts a crayony finger to his lips, very loudly.")]
     S["inHomeBed"] = [n("Lee's bed, his own pillow, and Charlee's blanket on the end."),
                       n("Coming home always makes everyone feel better. Charlee has already claimed the pillow.")]
     ROOMS.append((PB, (5, 5), "home", "Lee's house", "puddle", [
@@ -103,7 +105,8 @@ def add(G):
          ("in-home-chair", 7, 4, "glint", run("inHomeChair"), None, "Daddy's armchair"),
          ("in-home-wall", 2, 0, "glint", run("inHomeWall"), None, "Jude's wall"),
          ("in-home-desk", 8, 3, "glint", run("inHomeDesk"), None, "Orla's desk"),
-         ("in-home-bed", 1, 3, "glint", run("inHomeBed"), None, "Lee's bed")]))
+         ("in-home-bed", 1, 3, "glint", run("inHomeBed"), None, "Lee's bed"),
+         ("in-home-jude", 5, 3, "jude", run("inHomeJude"), {"stage": ["g1", "g8", "g9"]}, "Jude")]))
 
     S["inBakery"] = [say("hbaker", "Mind the flour, love, it gets everywhere. I found some in my ear last Tuesday."),
                      say("hbaker", "Bread rises because the yeast is alive. It eats the sugar and breathes out bubbles of gas, and the dough traps them."),
@@ -138,7 +141,7 @@ def add(G):
         "_______",
         "b___t__",
         "_______"],
-        [("in-gully", 4, 1, "baker", run("inGully"), None, "Mrs Gully")]))
+        [("in-gully", 4, 1, "hettymum", run("inGully"), None, "Mrs Gully")]))
 
     S["inPottleHome"] = [n("Mr Pottle's house is very tidy. Every wellington boot he has ever fished out of the sea stands in pairs along the wall."),
                          n("There are forty-one pairs, all polished."),
@@ -173,7 +176,7 @@ def add(G):
         "______",
         "_t__xx",
         "______"],
-        [("in-netter", 3, 1, "baker", run("inNetLoft"), None, "Bet the net-mender")]))
+        [("in-netter", 3, 1, "tidewhistler1", run("inNetLoft"), None, "Bet the net-mender")]))
 
     S["inFishMarket"] = [say("monger", "Fresh this morning! Mackerel, crab, and a lobster called Derek who is NOT for sale. He's the manager."),
                          say("monger", "Lobsters aren't red till they're cooked, you know. Alive, they're dark blue-green, so they hide on the sea floor."),
@@ -194,7 +197,7 @@ def add(G):
         "______",
         "__tt__",
         "______"],
-        [("in-miller", 2, 3, "baker", run("inMill"), None, "Mrs Dunn")]))
+        [("in-miller", 2, 3, "riveter", run("inMill"), None, "Mrs Dunn")]))
 
     S["inGrandadsTV"] = [n("Grandad's golf trophies, lined up on the mantelpiece. Every single one says RUNNER-UP."),
                          say(LEE, "He told me he won all of these.")]
@@ -217,7 +220,7 @@ def add(G):
         "______",
         "_tt___",
         "______"],
-        [("in-weaver", 4, 2, "baker", run("inWeaver"), None, "Deki the weaver")]))
+        [("in-weaver", 4, 2, "wren", run("inWeaver"), None, "Deki the weaver")]))
 
     S["inMonkHouse"] = [say("monk2", "Come in. We are sitting very still. You may join us, if you can."),
                         n("Lee sits very still. Charlee sits very still. A fly lands on Charlee's nose."),
@@ -239,7 +242,7 @@ def add(G):
         "_______",
         "__ttt__",
         "_______"],
-        [("in-teamaker", 3, 1, "baker", run("inTeaHouse"), None, "Old Karma")]))
+        [("in-teamaker", 3, 1, "tidewhistler2", run("inTeaHouse"), None, "Old Karma")]))
 
     S["inHerderHut"] = [say("herdgirl", "Yak hair keeps out the wind better than anything. We spin it, weave it, make tents out of it."),
                         say("herdgirl", "Yaks live high up where the air is thin. They have big lungs and big hearts, so they get enough air."),
@@ -395,13 +398,13 @@ def add(G):
         "______",
         "_tt___",
         "______"],
-        [("in-brass", 4, 2, "baker", run("inBrass"), None, "Parveen the brass-maker")]))
+        [("in-brass", 4, 2, "sunny", run("inBrass"), None, "Parveen the brass-maker")]))
     ROOMS.append((GD, (28, 16), "seedhouse", "The seed house", "sun", [
         "kk__mm",
         "______",
         "__tt__",
         "______"],
-        [("in-gardener", 4, 3, "baker", run("inGardenHouse"), None, "Shirin the seed-keeper")]))
+        [("in-gardener", 4, 3, "hettymum", run("inGardenHouse"), None, "Shirin the seed-keeper")]))
 
     # ======================================================== Skyreef
     S["inRopeHut"] = [say("rope", "My cousin does the walking. I do the rope. Twist the fibres one way to make a strand, then twist three strands together the other way."),
