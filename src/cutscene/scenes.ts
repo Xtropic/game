@@ -3,6 +3,7 @@
 // is hooked to (src/cutscene/hooks.ts), so nothing here gives away what comes later.
 import { sfx } from "../audio/music";
 import type { CutDef, Layer, Shot } from "./cutsceneScene";
+import { GODLEE_CUTSCENES } from "./godleeScenes";
 import {
   VH, VW, cloudSea, haze, hillY, rays, embers, face, figure, fire, flakes, focusLines, fog, glow, houses, orb, ridge, rnd, shade, sky, smoke, smooth, stars, terraces,
   clamp01, type G, type House,
@@ -478,7 +479,7 @@ const hallsBurn: CutDef = {
 };
 
 export const CUTSCENES: Record<string, CutDef> = Object.fromEntries([
-  larkfoldDawn, lampSignal, larkfoldAsh, rookGone, cloudColumn, torches, handsUp, oldMother, springRuns, bridgeHood, tinInHand, halloranFalls, hallsBurn,
+  ...GODLEE_CUTSCENES, larkfoldDawn, lampSignal, larkfoldAsh, rookGone, cloudColumn, torches, handsUp, oldMother, springRuns, bridgeHood, tinInHand, halloranFalls, hallsBurn,
 ].map((d) => [d.id, d]));
 
 export type { Shot };

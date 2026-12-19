@@ -105,7 +105,7 @@ interface Shown { a: Actor; sprite: Sprite; frames: Record<Facing, Texture[]>; }
 export function ledger(id: string, f: Record<string, unknown>): string[] {
   if (GODLEE && id === "gl-finale") {
     const how = f.glEndSeal ? "The Quiet Island" : f.glEndGrey ? "The Lonely Grey" : "A Spark to Start Again";
-    return ["GOD LEE", "", how, "", "Haloria is bright again, and the lanterns of Puddlebrook are lit.", "", "The end.", "", say(`Press ${keyFor("confirm")} to play again`, "Tap to play again")];
+    return ["GOD LEE", "", how, "", "Haloria is bright again, and the lanterns of Puddlebrook are lit.", "", "The end.", "", "Baby sounds: reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan, from Wikimedia Commons.", "", say(`Press ${keyFor("confirm")} to play again`, "Tap to play again")];
   }
   const end = ENDINGS[id];
   if (end) return [end.title, "", end.line, "", "The end.", "", say(`Press ${keyFor("confirm")} to begin again`, "Tap to begin again")];

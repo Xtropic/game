@@ -1,4 +1,4 @@
-"""God Lee, Part 4 "Tidewhistle": the voyage on Marisol's ship (tides), a town on a giant floating shell that is
+"""God Lee, Part 4 "Tidewhistle": the voyage on Ami's ship (tides), a town on a giant floating shell that is
 sinking (Archimedes), the spring tide (Sun and Moon in a line), Clatter the spy (finding a sound with two ears),
 the drained tide bell, the rising shell and Skarra's trapped crew, and a journal page.
 Called from part1.py with its globals. Facts must be true. Nothing explains what comes later."""
@@ -17,7 +17,7 @@ def add(G):
                  "shellfolk": "A Tidewhistler", "shellfolk2": "A Tidewhistler"})
 
     objectives.update({
-        "g40": "Talk to Captain Marisol on deck.",
+        "g40": "Talk to Captain Ami on deck.",
         "g41": "Tidewhistle is sinking. Lighten the shell (the float house, south), read the tide clock (the square) and find whoever knows the bell tower's secrets (the bell market).",
         "g43": "Clatter's back way: into the bell tower (north).",
         "g49": "",
@@ -40,7 +40,7 @@ def add(G):
     S["voyage"] = [
         iff({"stage": "g40", "not": "glVoyage"}, [
             say("marisol", "Tidewhistle! Somewhere over there. Or there. The stars say there, and I trust the stars. It's the land I can never find."),
-            n("Marisol points at a rock sticking out of the sea. An hour later it's underwater. An hour after that, it's sticking out again."),
+            n("Ami points at a rock sticking out of the sea. An hour later it's underwater. An hour after that, it's sticking out again."),
             say("kade", "That rock keeps sinking."),
             say(LEE, "It's not sinking. The sea's going up and down. That's the tide."),
             choose("What makes the tide go up and down?",
@@ -55,12 +55,12 @@ def add(G):
             n("Everyone listens. There's nothing. Just the wind, and gulls."),
             say("marisol", "...It used to."),
             sett(glVoyage=True),
-            n("Ahead, out of the haze, rises a town built on the back of an enormous seashell, as big as a hill. Marisol stares at it, amazed."),
+            n("Ahead, out of the haze, rises a town built on the back of an enormous seashell, as big as a hill. Ami stares at it, amazed."),
             say("marisol", "Found it! First go! Nobody tell my mother."),
         ], [say("marisol", "Land ho. I think. Is that land? It's land.")]),
     ]
     S["landTW"] = [
-        iff({"flag": "glVoyage"}, [run("arriveTW")], [n("Nothing out there but sea. Talk to Marisol first.")]),
+        iff({"flag": "glVoyage"}, [run("arriveTW")], [n("Nothing out there but sea. Talk to Ami first.")]),
     ]
 
     # ---------------- Tidewhistle ----------------
@@ -185,7 +185,7 @@ def add(G):
                ]),
                opt("Get the town to safety", [
                    say(LEE, "Everyone up the ridge! Hold on to something!"),
-                   n("Lee and Kade and Marisol herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under. The banging stops."),
+                   n("Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under. The banging stops."),
                    n("Lee tells himself that they had boats. That they got out. He hopes so. He doesn't know."),
                    sett(glLeftCrew=True),
                    run("tideAfter"),
@@ -257,7 +257,7 @@ def add(G):
     steps.extend([
         {"map": SH, "at": [17, 4], "do": [run("landTW")]},
         {"map": SH, "at": [17, 5], "do": [run("landTW")]},
-        {"map": TW, "at": [0, 12], "do": [iff({"stage": ["g41", "g43"]}, [n("Not yet. Tidewhistle needs you.")], [n("Marisol's ship rocks at the jetty.")])]},
+        {"map": TW, "at": [0, 12], "do": [iff({"stage": ["g41", "g43"]}, [n("Not yet. Tidewhistle needs you.")], [n("Ami's ship rocks at the jetty.")])]},
         {"map": TW, "at": [16, 6], "do": [run("towerDoor")]},
         {"map": BH, "at": [6, 9], "do": [goto(TW, 16, 7, "down")]},
         {"map": TW, "at": [12, 19], "do": [run("floatHouse")]},

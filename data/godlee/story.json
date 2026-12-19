@@ -76,7 +76,7 @@
   "grandad": "Grandad",
   "granny": "Granny",
   "snooze": "Forewoman Snooze",
-  "marisol": "Captain Marisol Lost",
+  "marisol": "Captain Ami",
   "hetty": "Hetty",
   "hettymum": "Hetty's mum",
   "riveter": "A riveter",
@@ -180,7 +180,7 @@
   "g34": "Fly to Clanghammer and get the great engine going.",
   "g35": "Cloud round the headland. Someone's ringing a sky-ship's bell (the jetty).",
   "g36": "The council is gathering at the round table, top of the tower.",
-  "g40": "Talk to Captain Marisol on deck.",
+  "g40": "Talk to Captain Ami on deck.",
   "g41": "Tidewhistle is sinking. Lighten the shell (the float house, south), read the tide clock (the square) and find whoever knows the bell tower's secrets (the bell market).",
   "g43": "Clatter's back way: into the bell tower (north).",
   "g49": "",
@@ -701,6 +701,78 @@
      "g4"
     ]
    }
+  },
+  {
+   "id": "pram",
+   "map": "gl-puddlebrook",
+   "x": 7,
+   "y": 7,
+   "look": "loughlan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Baby Loughlan, fast asleep, wearing somebody else's hat."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g1",
+     "g2",
+     "g3"
+    ]
+   },
+   "name": "Loughlan"
+  },
+  {
+   "id": "wake-mum",
+   "map": "gl-shed",
+   "x": 3,
+   "y": 4,
+   "look": "mum",
+   "talk": [
+    {
+     "say": "mum",
+     "text": "\"Rest, Lee.\""
+    }
+   ],
+   "when": {
+    "stage": "g12"
+   },
+   "name": "Orla"
+  },
+  {
+   "id": "wake-pram",
+   "map": "gl-shed",
+   "x": 3,
+   "y": 5,
+   "look": "loughlan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Loughlan is asleep, both fists up by his ears."
+    }
+   ],
+   "when": {
+    "stage": "g12"
+   },
+   "name": "Loughlan"
+  },
+  {
+   "id": "wake-dad",
+   "map": "gl-shed",
+   "x": 5,
+   "y": 5,
+   "look": "dad",
+   "talk": [
+    {
+     "say": "dad",
+     "text": "\"Back to sleep, champ.\""
+    }
+   ],
+   "when": {
+    "stage": "g12"
+   },
+   "name": "Daddy"
   },
   {
    "id": "dad",
@@ -4661,7 +4733,7 @@
      "else": [
       {
        "say": "",
-       "text": "Marisol's ship rocks at the jetty."
+       "text": "Ami's ship rocks at the jetty."
       }
      ]
     }
@@ -8190,7 +8262,7 @@
     "then": [
      {
       "say": "",
-      "text": "Orla is rocking baby Loughlan on her shoulder. He's brand new and mostly made of yawns."
+      "text": "Orla is pushing baby Loughlan up and down in his pram. He's brand new and mostly made of yawns."
      },
      {
       "say": "mum",
@@ -8711,6 +8783,9 @@
     "text": "\"Higher than the bakery chimney for Bertram! Er, and Mr Pottle has... landed. Can anyone beat that? Young Lee?\""
    },
    {
+    "cut": "gl-lantern"
+   },
+   {
     "say": "rhea",
     "text": "\"Okay. Okay. Fuse lit. Three... two...\""
    },
@@ -8935,6 +9010,9 @@
   "star": [
    {
     "mood": "lull"
+   },
+   {
+    "cut": "gl-starfall"
    },
    {
     "say": "",
@@ -9578,7 +9656,7 @@
    },
    {
     "say": "",
-    "text": "Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Orla is sitting on the crate. Daddy is standing in the doorway."
+    "text": "Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Orla is right beside him, with Loughlan asleep in his pram. Daddy is leaning by the door."
    },
    {
     "say": "mum",
@@ -13197,7 +13275,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"Captain Marisol Lost. Finest navigator in Haloria.\""
+    "text": "\"Captain Ami. Finest navigator in Haloria.\""
    },
    {
     "say": "kade",
@@ -13225,7 +13303,7 @@
     }
    },
    {
-    "toast": "Captain Marisol Lost takes the strategist's chair."
+    "toast": "Captain Ami takes the strategist's chair."
    },
    {
     "say": "nan",
@@ -13422,7 +13500,7 @@
       "then": [
        {
         "say": "marisol",
-        "text": "\"Strategist. Captain Marisol Lost. I've already lost the spoons.\""
+        "text": "\"Strategist. Captain Ami. I've already lost the spoons.\""
        }
       ]
      },
@@ -13615,7 +13693,7 @@
      },
      {
       "say": "",
-      "text": "Marisol points at a rock sticking out of the sea. An hour later it's underwater. An hour after that, it's sticking out again."
+      "text": "Ami points at a rock sticking out of the sea. An hour later it's underwater. An hour after that, it's sticking out again."
      },
      {
       "say": "kade",
@@ -13671,7 +13749,7 @@
      },
      {
       "say": "",
-      "text": "Ahead, out of the haze, rises a town built on the back of an enormous seashell, as big as a hill. Marisol stares at it, amazed."
+      "text": "Ahead, out of the haze, rises a town built on the back of an enormous seashell, as big as a hill. Ami stares at it, amazed."
      },
      {
       "say": "marisol",
@@ -13699,7 +13777,7 @@
     "else": [
      {
       "say": "",
-      "text": "Nothing out there but sea. Talk to Marisol first."
+      "text": "Nothing out there but sea. Talk to Ami first."
      }
     ]
    }
@@ -14182,7 +14260,7 @@
        },
        {
         "say": "",
-        "text": "Lee and Kade and Marisol herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under. The banging stops."
+        "text": "Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under. The banging stops."
        },
        {
         "say": "",
@@ -16720,7 +16798,7 @@
    },
    {
     "say": "",
-    "text": "Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Marisol's. Nobody can work out how."
+    "text": "Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Ami's. Nobody can work out how."
    },
    {
     "mood": ""
@@ -18508,7 +18586,7 @@
      },
      {
       "say": "",
-      "text": "Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam: Nan, Brakk, Marisol, Snooze, Clatter, the Mayor. And at the front, in his good coat, Mr Pottle."
+      "text": "Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam: Nan, Brakk, Ami, Snooze, Clatter, the Mayor. And at the front, in his good coat, Mr Pottle."
      },
      {
       "say": "",

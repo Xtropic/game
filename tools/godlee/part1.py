@@ -117,7 +117,7 @@ S["shedDoor"] = [
 # ---------------- Puddlebrook in the morning ----------------
 S["mum"] = [
     iff({"stage": "g1"}, [
-        n("Orla is rocking baby Loughlan on her shoulder. He's brand new and mostly made of yawns."),
+        n("Orla is pushing baby Loughlan up and down in his pram. He's brand new and mostly made of yawns."),
         say("mum", "There he is. The inventor. Did you sleep in that shed again?"),
         say(LEE, "A bit. It's finished, Orla. The Launcher."),
         say("mum", "Is it the one that set fire to Daddy's eyebrows?"),
@@ -265,6 +265,7 @@ S["contest"] = [
     n("He hangs there for a moment, a little above the crowd, looking very pleased with himself. Then the balloon pops. He lands neatly on the Mayor's hat."),
     say("pottle", "Hmm."),
     say("mayor", "Higher than the bakery chimney for Bertram! Er, and Mr Pottle has... landed. Can anyone beat that? Young Lee?"),
+    {"cut": "gl-lantern"},
     say(LEE, "Okay. Okay. Fuse lit. Three... two..."),
     n("The fuse fizzes green. Fuses aren't supposed to fizz green."),
     say(LEE, "That's not my fuse."),
@@ -330,6 +331,7 @@ S["quarryEnter"] = [
 
 S["star"] = [
     mood("lull"),
+    {"cut": "gl-starfall"},
     n("A light is falling out of the sky. Not a lantern. Too bright, too white, too fast."),
     n("It comes down in the middle of the quarry with a sound like a giant bell being rung underwater. The ground shivers. Then everything goes very still."),
     say(LEE, "Charlee... stay behind me."),
@@ -495,7 +497,7 @@ S["afterBurst"] = [
 ]
 S["wakeAfter"] = [
     mood("tender"),
-    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Orla is sitting on the crate. Daddy is standing in the doorway."),
+    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Orla is right beside him, with Loughlan asleep in his pram. Daddy is leaning by the door."),
     say("mum", "There he is."),
     say(LEE, "Is Charlee okay?"),
     say("dad", "Charlee is fine. Charlee has eaten a whole pie to calm his nerves. Lee... what happened out there?"),
@@ -597,6 +599,10 @@ def actor(id, map, x, y, look, talk, when=None, name=None):
 DAY = {"stage": ["g1", "g2", "g3", "g8", "g9"]}
 actors = [
     actor("mum", "gl-puddlebrook", 6, 6, "mum", [run("mum")], {"stage": ["g1", "g2", "g3", "g4"]}),
+    actor("pram", "gl-puddlebrook", 7, 7, "loughlan", [n("Baby Loughlan, fast asleep, wearing somebody else's hat.")], {"stage": ["g1", "g2", "g3"]}, "Loughlan"),
+    actor("wake-mum", "gl-shed", 3, 4, "mum", [say("mum", "Rest, Lee.")], {"stage": "g12"}, "Orla"),
+    actor("wake-pram", "gl-shed", 3, 5, "loughlan", [n("Loughlan is asleep, both fists up by his ears.")], {"stage": "g12"}, "Loughlan"),
+    actor("wake-dad", "gl-shed", 5, 5, "dad", [say("dad", "Back to sleep, champ.")], {"stage": "g12"}, "Daddy"),
     actor("dad", "gl-puddlebrook", 8, 9, "dad", [run("dad")], DAY),
     actor("jude", "gl-puddlebrook", 14, 8, "jude", [run("jude")], {"stage": ["g2", "g3"]}),
     actor("mayor", "gl-puddlebrook", 17, 10, "mayor", [run("mayor")], {"stage": ["g2", "g3"]}),

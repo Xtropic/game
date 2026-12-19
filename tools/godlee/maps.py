@@ -248,7 +248,7 @@ ch.rect(14, 8, 17, 20, "."); ch.rect(1, 11, 30, 11, "."); ch.rect(26, 18, 29, 19
 ch.put(0, 11, "e"); ch.put(31, 11, "e")
 ch.rect(14, 20, 17, 20, ":"); ch.put(15, 21, "e"); ch.put(16, 21, "e")   # the stair down to the Lower Works
 save("gl-clanghammer", "Clanghammer", "caves", LEGEND_CH, ch, (1, 11))
-# ---------------- Part 4: Marisol's ship, Tidewhistle on its shell, the bell hall ----------------
+# ---------------- Part 4: Ami's ship, Tidewhistle on its shell, the bell hall ----------------
 LEGEND_SEA = {"~": "water", "_": "plank", "x": "crate", "p": "flag", "e": "exit", "S": "stonewall", "b": "bed"}
 sh = G(20, 10, "~")
 for y in range(2, 8):
@@ -271,7 +271,7 @@ for x in (11, 13, 20, 22): tw.put(x, 11, "L")                                   
 tw.put(16, 10, "p")                                                                  # the tide clock
 house(tw, 10, 17, 4, 3, 12)                                                          # the float house
 tw.rect(13, 20, 15, 20, "x")                                                         # ballast stones
-tw.rect(0, 12, 3, 12, "_"); tw.put(0, 12, "e")                                       # Marisol's jetty, west
+tw.rect(0, 12, 3, 12, "_"); tw.put(0, 12, "e")                                       # Ami's jetty, west
 tw.rect(30, 12, 33, 12, "_"); tw.rect(31, 13, 33, 16, "S")                           # the grey ship, moored east
 for (x, y) in [(9, 4), (24, 4), (3, 11), (30, 9)]: tw.put(x, y, "T")
 tw.rect(4, 12, 29, 12, "."); tw.rect(16, 7, 16, 21, ".")

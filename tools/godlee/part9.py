@@ -135,7 +135,7 @@ def add(G):
             n("Lee doesn't raise his fists. He tips his hat. He hops twice. He spins round once."),
             say(LEE, "Hmm."),
             n("Skarra stops. Her baton lowers, just a little. Something flickers in her flat grey eyes, like a light in a window far away."),
-            n("Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam: Nan, Brakk, Marisol, Snooze, Clatter, the Mayor. And at the front, in his good coat, Mr Pottle."),
+            n("Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam: Nan, Brakk, Ami, Snooze, Clatter, the Mayor. And at the front, in his good coat, Mr Pottle."),
             n("Mr Pottle walks past Lee, onto the bridge. He takes off his hat. And for the first time in twenty years, he speaks."),
             say("pottle", "Skye."),
             n("Commander Skarra goes completely still."),

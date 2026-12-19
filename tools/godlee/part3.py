@@ -1,6 +1,6 @@
 """God Lee, Part 3 "The lighthouse": lighting the old lamp, a visit home (Grandad and Granny), Greyford gone grey and
 Hetty on the swing, the map room, Clanghammer's great engine and the battle for the pass, Brakk's three trials,
-Captain Marisol Lost in the fog, and the first meeting of the Lantern Council.
+Captain Ami in the fog, and the first meeting of the Lantern Council.
 Called from part1.py with its globals. Facts must be true. Nothing here explains what comes later (Kade's lies are
 shown, never explained; Charlee's warm stone is only a warm stone)."""
 
@@ -15,7 +15,7 @@ def add(G):
     chair = lambda who: sett(**{"chair." + who: True})
     def when(o, cond): o = dict(o); o["when"] = cond; return o
 
-    cast.update({"grandad": "Grandad", "granny": "Granny", "snooze": "Forewoman Snooze", "marisol": "Captain Marisol Lost",
+    cast.update({"grandad": "Grandad", "granny": "Granny", "snooze": "Forewoman Snooze", "marisol": "Captain Ami",
                  "hetty": "Hetty", "hettymum": "Hetty's mum", "riveter": "A riveter", "greyfolk": "A villager"})
 
     objectives.update({
@@ -414,7 +414,7 @@ def add(G):
             [n("Kade's boat is tied up here. Not until Clanghammer's safe.")]),
     ]
 
-    # ---------------- Captain Marisol Lost ----------------
+    # ---------------- Captain Ami ----------------
     S["fog"] = [
         sett(light="fog"),
         mood("lull"),
@@ -439,14 +439,14 @@ def add(G):
         n("Out of the cloud glides a sky-ship, tall and blue, with patched sails and a great patched balloon above them. It slides up to the jetty as neatly as a cat onto a cushion."),
         sett(light="day"),
         n("A woman in a long blue coat jumps down. She has a telescope on her belt and three maps sticking out of every pocket."),
-        say("marisol", "Captain Marisol Lost. Finest navigator in Haloria."),
+        say("marisol", "Captain Ami. Finest navigator in Haloria."),
         say("kade", "Your name is LOST?"),
         say("marisol", "Old family. We've been getting lost with enormous confidence for three hundred years."),
         say("marisol", "And you, young man, just navigated me through fog with a sewing needle and a teapot magnet. I've been looking for a crew worth sailing for. What is this place?"),
         say(LEE, "The Lantern Council. We need a strategist. Someone who can read maps and plan ahead."),
         say("marisol", "Plan ahead? I never know where I am. But I always know where I'm going. That's what a strategist is. I'm in."),
         chair("marisol"),
-        toast("Captain Marisol Lost takes the strategist's chair."),
+        toast("Captain Ami takes the strategist's chair."),
         say("nan", "Council's gathering, Lee. Top of the tower. Bring everyone."),
         stage("g36"),
         mood(""),
@@ -502,7 +502,7 @@ def add(G):
             n("For the first time in a hundred years, people sit round the Lantern Council's table."),
             say("nan", "Keeper's chair: me."),
             iff({"flag": "chair.snooze"}, [say("snooze", "Quartermaster. Forewoman Snooze. I've already counted the spoons.")]),
-            iff({"flag": "chair.marisol"}, [say("marisol", "Strategist. Captain Marisol Lost. I've already lost the spoons.")]),
+            iff({"flag": "chair.marisol"}, [say("marisol", "Strategist. Captain Ami. I've already lost the spoons.")]),
             iff({"flag": "chair.brakk"}, [say("brakk", "Guard captain. Brakk. Nobody touches the spoons.")]),
             iff({"flag": "chair.mayor"}, [say("mayor", "HERALD!"), n("Everyone jumps. The mayor puts his trumpet away, pleased.")]),
             n("The empty chairs wait. Spymaster. Healer. Someday."),

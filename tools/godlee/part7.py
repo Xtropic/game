@@ -35,7 +35,7 @@ def add(G):
         say("jude", "That's what Mr Pottle does at his gate. Every morning. Every SINGLE morning."),
         say("mum", "Hello, love. Look at you. You look taller. Do you look taller? Daddy, does he look taller?"),
         say("dad", "He looks like he needs a sandwich."),
-        n("Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Marisol's. Nobody can work out how."),
+        n("Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Ami's. Nobody can work out how."),
         mood(""),
     ]
     S["judeWhy"] = [

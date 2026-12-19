@@ -8,3 +8,4 @@ __pycache__/
 .vo-new/
 dist-godlee
 public-godlee/sfx/nothing-left.mp3
+public-godlee/vo/
