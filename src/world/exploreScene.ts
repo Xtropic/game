@@ -1255,6 +1255,17 @@ export class ExploreScene implements Scene, StoryHost {
     const bx = this.player.x + BOX.ox, by = this.player.y + BOX.oy;
     const moved = this.map.move(bx, by, BOX.w, BOX.h, (a.x / len) * sp, (a.y / len) * sp);
     let nx = moved.x, ny = moved.y;
+    // corner help: walking straight into a gap a few pixels off line slides Lee into it instead of stopping him dead
+    if (Math.abs(nx - bx) < 0.01 && Math.abs(ny - by) < 0.01 && (a.x === 0) !== (a.y === 0)) {
+      const dx = (a.x / len) * sp, dy = (a.y / len) * sp;
+      for (const off of [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7]) {
+        const ox = a.x ? 0 : off, oy = a.x ? off : 0, t = this.map.move(bx + ox, by + oy, BOX.w, BOX.h, dx, dy);
+        if (Math.abs(t.x - (bx + ox)) > 0.01 || Math.abs(t.y - (by + oy)) > 0.01) {
+          const slid = this.map.move(bx, by, BOX.w, BOX.h, Math.sign(ox) * Math.min(Math.abs(ox), sp), Math.sign(oy) * Math.min(Math.abs(oy), sp));
+          nx = slid.x; ny = slid.y; break;
+        }
+      }
+    }
     if (this.blockedByActor(nx, by)) nx = bx;
     if (this.blockedByActor(nx, ny)) ny = by;
     const was = { x: this.player.x, y: this.player.y };
