@@ -1,0 +1,380 @@
+[
+ {
+  "id": "brakk",
+  "name": "Brakk",
+  "role": "Guard captain",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.shield"
+  ],
+  "job": "guard",
+  "look": "brakk",
+  "short": "Brakk",
+  "when": {
+   "flag": "chair.brakk"
+  }
+ },
+ {
+  "id": "marisol",
+  "name": "Captain Ami",
+  "role": "Strategist",
+  "row": "back",
+  "skills": [
+   "r.cannon",
+   "r.orders"
+  ],
+  "job": "scout",
+  "look": "marisol",
+  "short": "Ami",
+  "when": {
+   "flag": "chair.marisol"
+  }
+ },
+ {
+  "id": "clatter",
+  "name": "Clatter",
+  "role": "Spymaster",
+  "row": "back",
+  "skills": [
+   "r.jingle",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "clatter",
+  "short": "Clatter",
+  "when": {
+   "flag": "chair.clatter"
+  }
+ },
+ {
+  "id": "snooze",
+  "name": "Forewoman Snooze",
+  "role": "Quartermaster",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.patch"
+  ],
+  "job": "craft",
+  "look": "snooze",
+  "short": "Snooze",
+  "when": {
+   "flag": "chair.snooze"
+  }
+ },
+ {
+  "id": "tansy",
+  "name": "Dr Tansy Panic",
+  "role": "Healer",
+  "row": "back",
+  "skills": [
+   "r.tonic",
+   "r.sling"
+  ],
+  "job": "heal",
+  "look": "tansy",
+  "short": "Dr Panic",
+  "when": {
+   "flag": "chair.panic"
+  }
+ },
+ {
+  "id": "mayor",
+  "name": "Mayor Pennyworth",
+  "role": "Herald",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.sling"
+  ],
+  "job": "trade",
+  "look": "mayor",
+  "short": "The Mayor",
+  "when": {
+   "flag": "chair.mayor"
+  }
+ },
+ {
+  "id": "rootwarden",
+  "name": "The Root Warden",
+  "role": "Keeper of roots",
+  "row": "front",
+  "skills": [
+   "r.roots",
+   "r.shield"
+  ],
+  "job": "build",
+  "look": "rootwarden",
+  "short": "Root Warden",
+  "when": {
+   "flag": "chair.root"
+  }
+ },
+ {
+  "id": "hetty",
+  "name": "Hetty",
+  "role": "Tinkerer",
+  "row": "back",
+  "skills": [
+   "r.zap",
+   "r.patch"
+  ],
+  "job": "craft",
+  "look": "hetty",
+  "short": "Hetty",
+  "when": {
+   "flag": "glNeedle"
+  }
+ },
+ {
+  "id": "doldrum",
+  "name": "Harbourmistress Doldrum",
+  "role": "Harbourmistress",
+  "row": "back",
+  "skills": [
+   "r.cannon",
+   "r.orders"
+  ],
+  "job": "trade",
+  "look": "doldrum",
+  "short": "Doldrum",
+  "when": {
+   "flag": "glBellRung"
+  }
+ },
+ {
+  "id": "grimma",
+  "name": "Chief Grimma",
+  "role": "Fire-keeper",
+  "row": "front",
+  "skills": [
+   "r.ember",
+   "r.hammer"
+  ],
+  "job": "build",
+  "look": "grimma",
+  "short": "Grimma",
+  "when": {
+   "flag": "glDebateDone"
+  }
+ },
+ {
+  "id": "bolli",
+  "name": "Chief Bolli",
+  "role": "Steam-keeper",
+  "row": "back",
+  "skills": [
+   "r.steam",
+   "r.tonic"
+  ],
+  "job": "heal",
+  "look": "bolli",
+  "short": "Bolli",
+  "when": {
+   "flag": "glDebateDone"
+  }
+ },
+ {
+  "id": "azar",
+  "name": "Speedy Azar",
+  "role": "Runner",
+  "row": "front",
+  "skills": [
+   "r.dash",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "azar",
+  "short": "Azar",
+  "when": {
+   "flag": "glQanat"
+  }
+ },
+ {
+  "id": "oyun",
+  "name": "Grandmother Oyun",
+  "role": "Storyteller",
+  "row": "back",
+  "skills": [
+   "r.frost",
+   "r.tonic"
+  ],
+  "job": "teach",
+  "look": "oyun",
+  "short": "Oyun",
+  "when": {
+   "flag": "glOyun"
+  }
+ },
+ {
+  "id": "kade",
+  "name": "Kade",
+  "role": "Sky-boat pilot",
+  "row": "front",
+  "skills": [
+   "r.dash",
+   "r.shield"
+  ],
+  "job": "scout",
+  "look": "kade",
+  "short": "Kade",
+  "when": {
+   "flag": "glReunited",
+   "stage": [
+    "g100",
+    "g101",
+    "g102",
+    "g103",
+    "g104",
+    "g105",
+    "g106",
+    "g107",
+    "g108",
+    "g109",
+    "g110"
+   ]
+  }
+ },
+ {
+  "id": "skye",
+  "name": "Skye",
+  "role": "Lookout",
+  "row": "back",
+  "skills": [
+   "r.kite",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "skye",
+  "short": "Skye",
+  "when": {
+   "flag": "glSkyeHome",
+   "stage": [
+    "g100",
+    "g101",
+    "g102",
+    "g103",
+    "g104",
+    "g105",
+    "g106",
+    "g107",
+    "g108",
+    "g109",
+    "g110"
+   ]
+  }
+ },
+ {
+  "id": "archer",
+  "name": "Champion Tashi",
+  "role": "Archery teacher",
+  "row": "back",
+  "skills": [
+   "r.arrow",
+   "r.volley"
+  ],
+  "job": "teach",
+  "look": "fisher",
+  "short": "Tashi",
+  "ask": "km-archer"
+ },
+ {
+  "id": "kiteboy",
+  "name": "Pema",
+  "role": "Kite-flyer",
+  "row": "back",
+  "skills": [
+   "r.kite",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "kid",
+  "short": "Pema",
+  "ask": "km-kite"
+ },
+ {
+  "id": "founder",
+  "name": "Big Ada",
+  "role": "Founder",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.ember"
+  ],
+  "job": "build",
+  "look": "riveter",
+  "short": "Big Ada",
+  "ask": "lw-foundry"
+ },
+ {
+  "id": "reefkeeper",
+  "name": "Reef keeper Kai",
+  "role": "Reef keeper",
+  "row": "back",
+  "skills": [
+   "r.cannon",
+   "r.tonic"
+  ],
+  "job": "heal",
+  "look": "tidewhistler1",
+  "short": "Kai",
+  "ask": "mg-kai"
+ },
+ {
+  "id": "eagler",
+  "name": "Bolat",
+  "role": "Eagle hunter",
+  "row": "back",
+  "skills": [
+   "r.arrow",
+   "r.kite"
+  ],
+  "job": "scout",
+  "look": "fisher",
+  "short": "Bolat",
+  "ask": "fl-eagle"
+ },
+ {
+  "id": "herder",
+  "name": "Dorji",
+  "role": "Yak herder",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.shield"
+  ],
+  "job": "cook",
+  "look": "fisher",
+  "short": "Dorji",
+  "ask": "te-yak"
+ },
+ {
+  "id": "beachkid",
+  "name": "Hekla",
+  "role": "Beachcomber",
+  "row": "back",
+  "skills": [
+   "r.sling",
+   "r.steam"
+  ],
+  "job": "trade",
+  "look": "kid",
+  "short": "Hekla",
+  "ask": "bb-kid"
+ },
+ {
+  "id": "haldis",
+  "name": "Haldis",
+  "role": "Ropewalker",
+  "row": "front",
+  "skills": [
+   "r.roots",
+   "r.dash"
+  ],
+  "job": "build",
+  "look": "fisher",
+  "short": "Haldis",
+  "ask": "haldis"
+ }
+]

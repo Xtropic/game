@@ -3546,7 +3546,47 @@
    "look": "kid",
    "talk": [
     {
-     "run": "bbSand"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.beachkid"
+     },
+     "then": [
+      {
+       "choose": "Hekla might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Hekla to join the lighthouse",
+         "do": [
+          {
+           "say": "beachkid",
+           "text": "\"I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?\""
+          },
+          {
+           "set": {
+            "recruited.beachkid": true
+           }
+          },
+          {
+           "toast": "Hekla joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "bbSand"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "bbSand"
+      }
+     ]
     }
    ],
    "name": "Hekla"
@@ -3705,7 +3745,47 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "flEagle"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.eagler"
+     },
+     "then": [
+      {
+       "choose": "Bolat might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Bolat to join the lighthouse",
+         "do": [
+          {
+           "say": "eagler",
+           "text": "\"My eagle can see a mouse from a mile up. She'll spot trouble before it spots you.\""
+          },
+          {
+           "set": {
+            "recruited.eagler": true
+           }
+          },
+          {
+           "toast": "Bolat joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "flEagle"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "flEagle"
+      }
+     ]
     }
    ],
    "name": "Bolat the eagle hunter"
@@ -3841,7 +3921,47 @@
    "look": "riveter",
    "talk": [
     {
-     "run": "lwFoundry"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.founder"
+     },
+     "then": [
+      {
+       "choose": "Big Ada might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Big Ada to join the lighthouse",
+         "do": [
+          {
+           "say": "founder",
+           "text": "\"You need things built? I build things. Big things. Stand back.\""
+          },
+          {
+           "set": {
+            "recruited.founder": true
+           }
+          },
+          {
+           "toast": "Big Ada joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "lwFoundry"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "lwFoundry"
+      }
+     ]
     }
    ],
    "name": "Big Ada the founder"
@@ -3906,7 +4026,47 @@
    "look": "tidewhistler1",
    "talk": [
     {
-     "run": "mgKai"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.reefkeeper"
+     },
+     "then": [
+      {
+       "choose": "Reef keeper Kai might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Reef keeper Kai to join the lighthouse",
+         "do": [
+          {
+           "say": "reefkeeper",
+           "text": "\"The reef will look after itself for a bit. I'll come. Someone has to keep you lot hydrated.\""
+          },
+          {
+           "set": {
+            "recruited.reefkeeper": true
+           }
+          },
+          {
+           "toast": "Reef keeper Kai joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "mgKai"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "mgKai"
+      }
+     ]
     }
    ],
    "name": "Reef keeper Kai"
@@ -3987,7 +4147,47 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "teYak"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.herder"
+     },
+     "then": [
+      {
+       "choose": "Dorji might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Dorji to join the lighthouse",
+         "do": [
+          {
+           "say": "herder",
+           "text": "\"I'll come. The yaks can manage. They mostly manage me.\""
+          },
+          {
+           "set": {
+            "recruited.herder": true
+           }
+          },
+          {
+           "toast": "Dorji joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "teYak"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "teYak"
+      }
+     ]
     }
    ],
    "name": "Dorji the yak herder"
@@ -4042,7 +4242,47 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "kmArcher"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.archer"
+     },
+     "then": [
+      {
+       "choose": "Champion Tashi might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Champion Tashi to join the lighthouse",
+         "do": [
+          {
+           "say": "archer",
+           "text": "\"A lighthouse that needs an archer? I'll bring my own arrows. And my own snacks.\""
+          },
+          {
+           "set": {
+            "recruited.archer": true
+           }
+          },
+          {
+           "toast": "Champion Tashi joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "kmArcher"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "kmArcher"
+      }
+     ]
     }
    ],
    "name": "Champion Tashi"
@@ -4055,7 +4295,47 @@
    "look": "kid",
    "talk": [
     {
-     "run": "kmKite"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.kiteboy"
+     },
+     "then": [
+      {
+       "choose": "Pema might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Pema to join the lighthouse",
+         "do": [
+          {
+           "say": "kiteboy",
+           "text": "\"Can I fly kites off the top of the lighthouse? Yes? I'M IN!\""
+          },
+          {
+           "set": {
+            "recruited.kiteboy": true
+           }
+          },
+          {
+           "toast": "Pema joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "kmKite"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "kmKite"
+      }
+     ]
     }
    ],
    "name": "Pema"
@@ -4427,7 +4707,47 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "haldis"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.haldis"
+     },
+     "then": [
+      {
+       "choose": "Haldis might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Haldis to join the lighthouse",
+         "do": [
+          {
+           "say": "haldis",
+           "text": "\"A lighthouse is just a tall thing that needs a rope. Count me in.\""
+          },
+          {
+           "set": {
+            "recruited.haldis": true
+           }
+          },
+          {
+           "toast": "Haldis joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "haldis"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "haldis"
+      }
+     ]
     }
    ],
    "name": "Haldis the ropewalker"

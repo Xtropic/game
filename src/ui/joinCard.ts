@@ -12,6 +12,7 @@ import type { Kith } from "../kith/kith";
 import { sfx } from "../audio/music";
 import { familyOf } from "../kith/befriend";
 import { GODLEE } from "../edition/edition";
+import { RECRUIT } from "../edition/company";
 import { paintedImage } from "../battle/painted";
 
 /** God Lee's own creature words: what each critter is, by its id first, then by its kind. */
@@ -47,6 +48,7 @@ export function joinerFor(id: string, kith: Record<string, Kith>, names: Record<
     return { id, name: k.name, kith: true, species: k.species, what: `${kind.charAt(0).toUpperCase() + kind.slice(1)}, level ${k.level}. Joins Lee's critter collection.` };
   }
   if (k) return { id, name: k.name, kith: true, species: k.species, what: `Kith: ${SPECIES[k.species]?.name ?? k.species}, level ${k.level}. ${id.startsWith("wild-") || id.startsWith("shy-") ? "Won over in the wild. Travels with your company." : "Fights in the party."}` };
+  if (GODLEE && RECRUIT[id]) return { id, name: RECRUIT[id].name, what: `${RECRUIT[id].role}. Joins the lighthouse! They can travel with Lee and fight beside him (Menu > Party), lead in army battles, and work at the lighthouse.` };
   const r = recruit(id);
   return { id, name: names[id] ?? r?.name ?? id, what: r ? ROLE[r.role] ?? "" : "Travels with Rhea." };
 }

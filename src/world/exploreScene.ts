@@ -11,6 +11,7 @@ import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
+import { RECRUIT, TRAVEL_MOST, autoJoins, companyUnits, critterLook } from "../edition/company";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { TILE, WILD, WorldMap, type MapFile } from "./map";
@@ -701,6 +702,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (c.temperament) k.temperament = c.temperament as Temperament;
       game.kith[c.id] = k;
     }
+    if (GODLEE) for (const id of autoJoins(f, (w) => holds(w as never, this.where()))) f[`recruited.${id}`] = true; // council chairs, finished story parts
     const now = [
       ...Object.keys(f).filter((k) => (k.startsWith("recruited.") || k.startsWith("party.")) && f[k] === true).map((k) => k.split(".")[1]),
       ...Object.keys(game.kith),
@@ -757,6 +759,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (id === "ash") return "Ash goes where Rhea goes.";
     const gone = awayOn(f, id); if (gone) return `${name} is away: ${gone.exp.name.toLowerCase()}, ${gone.left} day${gone.left === 1 ? "" : "s"} more.`;
     if (f[`nofight.${id}`]) return id === "brannoc" ? "Brannoc can't fight any more. His back never mended from Sallow. He keeps Thornwick's works." : `${name} can't fight any more.`;
+    if (GODLEE) return this.glTravel(id, name);
     const r = recruit(id), fights = !!this.game.kith[id] || FIGHTERS.has(id) || r?.role === "party";
     if (!fights) return r?.role === "base" ? `${name} keeps things running at home, not on the road.` : `${name} serves with the Commons, not on the road.`;
     const list = partyOf(f), was = list.includes(id), walking = this.followers.map((x) => x.id);
@@ -772,6 +775,24 @@ export class ExploreScene implements Scene, StoryHost {
     return together ? `${name} joins the party.` : `${name} will come with you when you next set out.`;
   }
 
+  /** God Lee: up to TRAVEL_MOST recruits and one critter travel with Lee (Charlee always does). */
+  private glTravel(id: string, name: string): string {
+    const f = this.flags, list = partyOf(f), was = list.includes(id), critter = !!this.game.kith[id];
+    if (!critter && !RECRUIT[id]) return `${name} stays at home.`;
+    if (!was) {
+      const same = list.filter((x) => x !== "ash" && !!this.game.kith[x] === critter);
+      if (critter && same.length >= 1) return `One critter travels with Lee at a time. Let ${this.game.kith[same[0]]?.name ?? "the other one"} rest first.`;
+      if (!critter && same.length >= TRAVEL_MOST) return `Two friends travel with Lee at most. Let someone rest at the lighthouse first.`;
+    }
+    const walking = this.followers.map((x) => x.id), together = walking.length === list.length && list.every((x) => walking.includes(x));
+    const next = was ? list.filter((x) => x !== id) : [...list, id];
+    f.party = next.join(",");
+    if (together) this.follow(next);
+    this.save("auto"); sfx.pickup();
+    if (was) return `${name} rests at the lighthouse.`;
+    return `${name} travels with Lee${critter ? "" : " and fights beside him"}!`;
+  }
+
   private toggleCompany(): void {
     const members = this.joinedIds().map((id) => joinerFor(id, this.game.kith, this.story.cast));
     this.company.toggle(members, this.screen.w, this.screen.h);
@@ -781,7 +802,7 @@ export class ExploreScene implements Scene, StoryHost {
     for (const f of this.followers) { this.dropFig(f.sprite); f.sprite.destroy(); }
     this.followers = ids.map((id) => {
       const a = this.story.actors.find((x) => x.id === id);
-      const look = a?.look ?? id;
+      const look = (GODLEE && RECRUIT[id]?.look) || (a?.look ?? id);
       const sprite = new Sprite(this.sheet(look).down[0]); sprite.x = this.player.x; sprite.y = this.player.y;
       this.people.addChild(sprite);
       return { id, look, sprite, facing: "down" as Facing };
@@ -919,7 +940,12 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
     const found = typeof which === "string" ? BATTLES[which] : which; if (!found) throw new Error(`no battle ${String(which)}`);
     // a written fight with "party": whoever is travelling with the hero fights it, against the foes it names
-    const def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
+    let def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
+    if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends and critter fight beside him
+      const trav = this.travellers(), ck = trav.find((t) => t.kith && t.id !== "ash"), k = ck ? this.game.kith[ck.id] : undefined;
+      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, look: critterLook(ck.id, k.species), level: k.level } : null, this.game.levels().rhea ?? 1);
+      if (extra.length) def = { ...def, units: [...def.units, ...extra] };
+    }
     const id = def.id;
     this.game.scenes.push(new BattleScene(def, SKILLS, {
       levels: this.game.levels(),

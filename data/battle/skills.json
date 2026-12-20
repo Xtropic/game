@@ -778,5 +778,181 @@
   "name": "The Rootwarden",
   "note": "Council call (one a fight). Roots grip every foe: they all go Sticky",
   "kind": "council"
+ },
+ "r.hammer": {
+  "name": "Big swing",
+  "note": "A heavy blow that knocks a foe back",
+  "kind": "melee",
+  "dmg": [
+   8,
+   11
+  ],
+  "knock": true
+ },
+ "r.shield": {
+  "name": "Shield",
+  "note": "Take the hits for a friend this round",
+  "kind": "guard",
+  "ally": true
+ },
+ "r.cannon": {
+  "name": "Water cannon",
+  "note": "A blast of water (Wet). Then zap it!",
+  "kind": "ranged",
+  "dmg": [
+   5,
+   7
+  ],
+  "proj": "drop",
+  "apply": "wet"
+ },
+ "r.orders": {
+  "name": "Rally call",
+  "note": "Shouts orders: a friend gets 10 health back",
+  "kind": "heal",
+  "amt": 10,
+  "ally": true
+ },
+ "r.jingle": {
+  "name": "Jingle trick",
+  "note": "A clatter of bells: one foe loses its next move",
+  "kind": "stun"
+ },
+ "r.sling": {
+  "name": "Sling",
+  "note": "A quick stone from the back row",
+  "kind": "ranged",
+  "dmg": [
+   5,
+   8
+  ],
+  "proj": "stone"
+ },
+ "r.patch": {
+  "name": "Patch up",
+  "note": "Quick repairs: a friend gets 10 health back",
+  "kind": "heal",
+  "amt": 10,
+  "ally": true
+ },
+ "r.tonic": {
+  "name": "Tonic",
+  "note": "A healing drink: a friend gets 16 health back",
+  "kind": "heal",
+  "amt": 16,
+  "ally": true
+ },
+ "r.speech": {
+  "name": "Long speech",
+  "note": "So boring the foe goes Wobbly. Then shove it!",
+  "kind": "ranged",
+  "dmg": [
+   1,
+   3
+  ],
+  "proj": "pot",
+  "apply": "wobbly"
+ },
+ "r.roots": {
+  "name": "Roots and ropes",
+  "note": "Ties a foe up (Sticky). Then launch it!",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "stone",
+  "apply": "sticky"
+ },
+ "r.zap": {
+  "name": "Spark coil",
+  "note": "A static zap (Charged). Great on a wet foe",
+  "kind": "ranged",
+  "dmg": [
+   4,
+   6
+  ],
+  "proj": "zap",
+  "apply": "charged"
+ },
+ "r.ember": {
+  "name": "Hot coals",
+  "note": "Flicks hot coals (Hot). Frost it after!",
+  "kind": "ranged",
+  "dmg": [
+   4,
+   6
+  ],
+  "proj": "ember",
+  "apply": "hot"
+ },
+ "r.steam": {
+  "name": "Steam puff",
+  "note": "A puff of fizzing steam (Fizzy). Add heat to pop it",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "pot",
+  "apply": "fizzy"
+ },
+ "r.dash": {
+  "name": "Dash kick",
+  "note": "So fast the foe flies up (Airborne)",
+  "kind": "melee",
+  "dmg": [
+   5,
+   8
+  ],
+  "apply": "airborne"
+ },
+ "r.frost": {
+  "name": "Snow-cold breath",
+  "note": "Icy air (Cold). Wet foes freeze",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "drop",
+  "apply": "cold"
+ },
+ "r.kite": {
+  "name": "Mirror kite",
+  "note": "Flashes sunlight in a foe's eyes (Dazzled)",
+  "kind": "ranged",
+  "dmg": [
+   2,
+   4
+  ],
+  "proj": "arrow",
+  "apply": "dazzled"
+ },
+ "r.arrow": {
+  "name": "Arrow",
+  "note": "A sharp shot from the back row",
+  "kind": "ranged",
+  "dmg": [
+   6,
+   9
+  ],
+  "proj": "arrow",
+  "icon": "arrow"
+ },
+ "r.volley": {
+  "name": "Volley",
+  "note": "Two quick arrows: keep the timing going",
+  "kind": "ranged",
+  "dmg": [
+   4,
+   6
+  ],
+  "proj": "arrow",
+  "hits": 2,
+  "beat": [
+   3,
+   5
+  ]
  }
 }

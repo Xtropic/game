@@ -26,6 +26,8 @@ import { readKith } from "../kith/upbringing";
 import { audio, sfx } from "../audio/music";
 import { BATTLE_SPEEDS, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
 import { glKindOf, joinerFor, portrait } from "./joinCard";
+import { RECRUIT } from "../edition/company";
+import { SKILLS } from "../battle/data";
 import { unitIdOf } from "../battle/encounters";
 import type { Slot } from "../core/save";
 import { RANKS, rankIndex, rankOf } from "../command/ranks";
@@ -178,7 +180,7 @@ export class GameMenu {
     for (const id of [...trav, ...this.host.inParty(), ...this.host.company()]) {
       if (seen.has(id)) continue; seen.add(id);
       const k = g.kith[id];
-      if (!k && !PEOPLE[id]) continue;
+      if (!k && !PEOPLE[id] && !(GODLEE && RECRUIT[id])) continue;
       out.push({ id, name: k ? k.name : this.host.names[id] ?? cap(id), kith: !!k, unit: unitIdOf(id), travelling: trav.includes(id), party: party.has(id) });
     }
     return out;
@@ -190,7 +192,7 @@ export class GameMenu {
   private attrsOf(m: Member, l?: Loadout): Attrs {
     const g = this.host.game, k = g.kith[m.id];
     if (k) return kithAttrs(k);
-    const a = attrsAt(m.id, g.progress(m.id).level, g.modsOf(m.id));
+    const a = PEOPLE[m.id] ? attrsAt(m.id, g.progress(m.id).level, g.modsOf(m.id)) : attrsAt("rhea", g.progress("rhea").level); // God Lee recruits: keep pace with Lee
     return withGear(a, l ?? this.loadout(m.id));
   }
 
@@ -654,6 +656,15 @@ export class GameMenu {
       line(`Health ${pct(life)}${life < 1 ? (GODLEE ? "  (sleep in a bed, or use an item)" : "  (rest in a town or camp, or use an item)") : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
       const end = this.drawAttrs(kithAttrs(k), x, Math.max(y, b.y + size) + 12, w, fs, true);
       this.text(readKith(k)[0], x, end + 6, fs - 1, "#bfae8e", false, w);
+      return;
+    }
+    if (GODLEE && RECRUIT[m.id] && !PEOPLE[m.id]) {
+      const r = RECRUIT[m.id], lv = g.progress("rhea").level, most = (r.row === "front" ? 44 : 34) + 3 * lv;
+      line(`${r.role} · level ${lv} (keeps pace with Lee) · ${r.row === "front" ? "fights at the front" : "fights from the back"}`, fs, "#d8ccb4");
+      line(`Health ${Math.round(most * life)} / ${most}`, fs, life < 1 ? "#e8b8a0" : "#b8d0a0");
+      line(m.travelling ? "Travelling with Lee: fights beside him in every fight." : "Resting at the lighthouse. Choose them to bring them along (two friends at most).", fs - 1, m.travelling ? "#e0c070" : "#bfae8e");
+      y += 6; line("Moves:", fs, "#e0c070", true);
+      for (const k of r.skills) { const sk = (SKILLS as Record<string, { name: string; note: string }>)[k]; if (sk) line(`${sk.name}: ${sk.note}`, fs - 1, "#d8ccb4"); }
       return;
     }
     const p = g.progress(m.id), a = this.attrsOf(m), l = this.loadout(m.id), max = battle.maxHp(a, p.level);
