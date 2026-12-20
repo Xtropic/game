@@ -18,6 +18,8 @@ export const KEEPSAKES = data.keepsakes as Record<string, Keepsake>;
 // God Lee: Lee fights with his own invention, not The Lull's keepsake
 if (GODLEE) KEEPSAKES.rhea = { ...KEEPSAKES.rhea, name: "Lee's big wrench", branches: [{ id: "shepherd", name: "Gear Spinner", note: "Guards and stuns" }, { id: "reaper", name: "Spark Wrench", note: "Big hits" }], techniques: ["Tap", "Twist Aside", "Torque Turn", "Lightbulb Moment"] };
 export const FITTINGS = data.fittings as Record<string, Fitting>;
+// God Lee words for the tiers: "Golden Spark Wrench", not "Named Spark Wrench".
+if (GODLEE) ["Worn", "Tuned", "Turbo", "Master", "Golden"].forEach((n, i) => { if (TIERS[i]) TIERS[i] = { ...TIERS[i], name: n }; });
 export const NAMED = TIERS.length - 1, MASTERWORK = TIERS.length - 2;
 
 export const keepsake = (id: string): Keepsake | undefined => KEEPSAKES[id];
@@ -27,6 +29,7 @@ export function weaponName(id: string, l: Loadout): string {
   const k = KEEPSAKES[id]; if (!k) return "";
   if (GODLEE && l.tier === 0) return k.name.replace(/^\w/, (c) => c.toUpperCase()); // "Lee's big wrench", not "Worn Lee's big wrench"
   const b = l.tier >= MASTERWORK ? k.branches.find((x) => x.id === l.branch) : undefined;
+  if (GODLEE && id === "rhea") return `Lee's ${TIERS[l.tier].name} ${b ? b.name : "Wrench"}`; // "Lee's Tuned Wrench", "Lee's Golden Spark Wrench"
   return `${TIERS[l.tier].name} ${b ? b.name : k.name}`;
 }
 

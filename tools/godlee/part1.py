@@ -727,6 +727,14 @@ districts.add(globals())
 hidden.add(globals())
 interiors.add(globals())
 
+# Traders (audit 10: coin had nothing to buy and the Gear tab stayed empty): each opens a stall from data/towns/shops.json.
+TRADERS = {"hb-market": "gl-market", "in-weaver": "gl-cloud", "lw-gears": "gl-clang", "in-netmaker": "gl-tide",
+           "in-hotbread": "gl-ember", "in-brass": "gl-sun", "fl-fish": "gl-frost"}
+for a in actors:
+    if a["id"] in TRADERS:
+        a["talk"] = a["talk"] + [choose("Buy something?", opt("Look at what's for sale", [{"shop": TRADERS[a["id"]]}]), opt("Not now", []))]
+assert all(any(a["id"] == k for a in actors) for k in TRADERS), "a trader is missing"
+
 story = {
     "id": "godlee",
     "title": "God Lee",

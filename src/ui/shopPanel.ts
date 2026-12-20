@@ -6,7 +6,7 @@ import type { Game } from "../core/game";
 import { keyFor, type Input } from "../core/input";
 import data from "../../data/towns/shops.json";
 import { ITEMS, owned } from "../gear/items";
-import { FITTINGS, fittingSummary } from "../gear/weapons";
+import { FITTINGS, KEEPSAKES, MASTERWORK, TIERS, fittingSummary, weaponName, type Loadout } from "../gear/weapons";
 import { sfx } from "../audio/music";
 import { priceAt } from "../command/diplomacy";
 
@@ -16,16 +16,25 @@ export const SHOPS = data.shops as unknown as Record<string, Shop>;
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
 
-/** What a ware is called and what it does. */
+/** God Lee: "up:N" or "up:N:branch" wares rebuild Lee's wrench to tier N (his keepsake is "rhea"). */
+const upgrade = (id: string): { tier: number; branch?: string } | null => { const m = id.match(/^up:(\d)(?::(\w+))?$/); return m ? { tier: Number(m[1]), branch: m[2] } : null; };
 export function wareInfo(id: string): { name: string; text: string } {
+  const up = upgrade(id);
+  if (up) {
+    const b = up.branch ? KEEPSAKES.rhea?.branches.find((x) => x.id === up.branch) : undefined, t = TIERS[up.tier];
+    const l: Loadout = { tier: up.tier, branch: up.branch };
+    return { name: `Wrench upgrade: ${b ? b.name : t.name}`, text: `Lee rebuilds his big wrench into ${weaponName("rhea", l)}. Every hit lands x${t.power.toFixed(2)} as hard${b ? ` (${b.note.toLowerCase()})` : ""}.${up.tier >= MASTERWORK ? " Pick one kind: you can't have both." : ""}` };
+  }
   const it = ITEMS[id]; if (it) return { name: it.name, text: it.text };
   const f = FITTINGS[id]; if (f) return { name: f.name, text: `A fitting for a weapon: ${fittingSummary(f)}.${f.note ? ` ${f.note}` : ""}` };
   return { name: id, text: "" };
 }
 
 /** Buys one; returns false if the coin isn't there. */
-export function buy(game: { coin: number; flags: Record<string, boolean | number | string> }, id: string, price: number): boolean {
+export function buy(game: { coin: number; flags: Record<string, boolean | number | string>; gear?: Record<string, Loadout> }, id: string, price: number): boolean {
   if (game.coin < price) return false;
+  const up = upgrade(id);
+  if (up && game.gear) { const l = game.gear.rhea ?? { tier: 0 }; if (l.tier !== up.tier - 1) return false; game.coin -= price; game.gear.rhea = { ...l, tier: up.tier, branch: l.branch ?? up.branch }; return true; }
   game.coin -= price; game.flags[`have.${id}`] = owned(game.flags, id) + 1; return true;
 }
 
@@ -59,9 +68,19 @@ export class ShopPanel {
     this.draw(); return true;
   }
 
+  /** Why an upgrade can't be bought yet, or "" if it can. */
+  private upBlock(id: string): string {
+    const up = upgrade(id); if (!up) return "";
+    const t = (this.game.gear.rhea ?? { tier: 0 }).tier;
+    if (t >= up.tier) return "Done: the wrench is already this good or better.";
+    if (t < up.tier - 1) return `Needs the ${TIERS[up.tier - 1].name} upgrade first (from an earlier town).`;
+    return "";
+  }
+
   private buyNow(): void {
     const [id, list] = this.shop.wares[this.i], price = priceAt(this.game.flags, this.id, list);
-    if (buy(this.game, id, price)) { this.msg = `Bought: ${wareInfo(id).name}. In the pack now.`; sfx.bump(); }
+    const block = this.upBlock(id); if (block) { this.msg = block; sfx.bump(); return; }
+    if (buy(this.game, id, price)) { this.msg = upgrade(id) ? `Done! It's ${weaponName("rhea", this.game.gear.rhea)} now.` : FITTINGS[id] ? `Bought: ${wareInfo(id).name}. Fit it in Menu > Gear.` : `Bought: ${wareInfo(id).name}. In the pack now.`; sfx.join(); }
     else this.msg = `Not enough coin: it costs ${price}, you have ${this.game.coin}.`;
   }
 
@@ -83,19 +102,20 @@ export class ShopPanel {
     const stack = W < 480 && h > w, listW = Math.round(stack ? W - 28 : small ? W * 0.5 : W * 0.46), rowH = Math.max(fs + 20, device.touch ? 44 : 0), x = x0 + 14;
     s.wares.forEach(([id, list], k) => {
       const price = priceAt(g.flags, this.id, list);
-      const on = k === this.i, ry = y + k * rowH, have = owned(g.flags, id);
+      const on = k === this.i, ry = y + k * rowH, have = upgrade(id) ? 0 : owned(g.flags, id), done = !!upgrade(id) && this.upBlock(id).startsWith("Done");
       const box = new Graphics().roundRect(x, ry, listW, rowH - 4, 6).fill({ color: on ? SEL : 0x1c1610, alpha: on ? 1 : 0.6 });
       if (on) box.roundRect(x, ry, listW, rowH - 4, 6).stroke({ color: GOLD, width: 1 });
       box.eventMode = "static"; box.cursor = "pointer"; box.on("pointertap", () => { if (this.i === k) this.buyNow(); else this.i = k; this.draw(); });
       this.view.addChild(box);
       this.text(wareInfo(id).name, x + 10, ry + 7, fs, on ? "#fff4dc" : "#e8dcc0", on);
-      const p = this.text(`${price}${have ? `  (have ${have})` : ""}`, 0, ry + 8, fs - 2, price > g.coin ? "#a07060" : "#e0c070"); p.x = x + listW - p.width - 10;
+      const p = this.text(done ? "done" : `${price}${have ? `  (have ${have})` : ""}`, 0, ry + 8, fs - 2, price > g.coin ? "#a07060" : "#e0c070"); p.x = x + listW - p.width - 10;
     });
     const [id, list] = s.wares[this.i], price = priceAt(g.flags, this.id, list), info = wareInfo(id), dx = stack ? x0 + 18 : x + listW + 18, dw = stack ? W - 36 : W - listW - 46;
     let dy = stack ? y + s.wares.length * rowH + 10 : y;
     dy += this.text(info.name, dx, dy, fs + 3, "#fff4dc", true, dw).height + 6;
     dy += this.text(info.text, dx, dy, fs - 1, "#d8ccb4", false, dw).height + 10;
-    this.text(g.coin >= price ? (device.taps ? `Tap it again to buy one for ${price} coin.` : `${keyFor("confirm")} to buy one for ${price} coin.`) : `Costs ${price} coin.`, dx, dy, fs - 1, g.coin >= price ? "#cfe8b0" : "#e8b8a0", false, dw);
+    const block = this.upBlock(id);
+    if (block) this.text(block, dx, dy, fs - 1, "#e8b8a0", false, dw); else this.text(g.coin >= price ? (device.taps ? `Tap it again to buy one for ${price} coin.` : `${keyFor("confirm")} to buy one for ${price} coin.`) : `Costs ${price} coin.`, dx, dy, fs - 1, g.coin >= price ? "#cfe8b0" : "#e8b8a0", false, dw);
     const fy = y0 + H - (device.taps ? 48 : 42);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     if (this.msg) this.text(this.msg, x0 + 16, fy, fs, "#cfe8b0", false, W - (device.taps ? 140 : 32));
@@ -105,7 +125,7 @@ export class ShopPanel {
       const ct = this.text("Close  ✕", 0, 0, 14, "#f0c060", true); ct.x = x0 + W - 112 + (96 - ct.width) / 2; ct.y = fy + 6 + (34 - ct.height) / 2; ct.eventMode = "none";
       return;
     }
-    const keys = this.text(small ? `${keyFor("cancel")} closes` : `Up/Down choose · ${keyFor("confirm")} buys · ${keyFor("cancel")} closes`, 0, fy + 20, 12, "#8a7e68"); keys.x = x0 + W - keys.width - 16;
+    const keys = this.text(small ? `${keyFor("cancel")} closes` : `${keyFor("up")}/${keyFor("down")} choose · ${keyFor("confirm")} buys · ${keyFor("cancel")} closes`, 0, fy + 20, 12, "#8a7e68"); keys.x = x0 + W - keys.width - 16;
     const closeBtn = this.text("Close", x0 + 16, fy + 20, 12, "#e0c070", true); closeBtn.eventMode = "static"; closeBtn.cursor = "pointer"; closeBtn.on("pointertap", () => this.close());
   }
 }

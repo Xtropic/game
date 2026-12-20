@@ -1651,6 +1651,9 @@
     {
      "say": "",
      "text": "Lee makes a tiny Spark hop onto Jude's hair. Jude screams with joy."
+    },
+    {
+     "run": "bsJude"
     }
    ],
    "when": {
@@ -2779,6 +2782,9 @@
     {
      "say": "jude",
      "text": "\"Bap banap! BAP BANAP!\""
+    },
+    {
+     "run": "bsJude"
     }
    ],
    "when": {
@@ -2981,6 +2987,9 @@
     {
      "say": "jude",
      "text": "\"Lee! Make the sparkles! Make them on CHARLEE!\""
+    },
+    {
+     "run": "bsJude"
     }
    ],
    "when": {
@@ -3065,11 +3074,88 @@
     {
      "say": "marisol",
      "text": "\"The ship's ready whenever you are. Wherever you're going, I'll find the way. Probably.\""
+    },
+    {
+     "choose": "Sail with Captain Ami?",
+     "options": [
+      {
+       "label": "Sail to the lighthouse (Light Bender, Shadow Cave, Island Maker)",
+       "do": [
+        {
+         "fade": "Over the sea to the lighthouse."
+        },
+        {
+         "goto": {
+          "map": "gl-lamproom",
+          "x": 6,
+          "y": 8,
+          "facing": "up"
+         }
+        },
+        {
+         "say": "",
+         "text": "Captain Ami drops Lee at the lighthouse. Up the stairs, the lamp room: the mirror bench, the shadow wall and the island basin are all here. Talk to Ami by the door to sail home."
+        }
+       ]
+      },
+      {
+       "label": "Stay in Puddlebrook",
+       "do": [
+        {
+         "say": "marisol",
+         "text": "\"Righto. I'll be here. Probably.\""
+        }
+       ]
+      }
+     ]
     }
    ],
    "when": {
     "stage": "g110"
    }
+  },
+  {
+   "id": "ami-lamp",
+   "map": "gl-lamproom",
+   "x": 8,
+   "y": 8,
+   "look": "marisol",
+   "talk": [
+    {
+     "choose": "Captain Ami is waiting by the door.",
+     "options": [
+      {
+       "label": "Sail home to Puddlebrook",
+       "do": [
+        {
+         "fade": "Home to Puddlebrook."
+        },
+        {
+         "goto": {
+          "map": "gl-puddlebrook",
+          "x": 25,
+          "y": 16,
+          "facing": "down"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Stay a bit longer",
+       "do": [
+        {
+         "say": "marisol",
+         "text": "\"Take your time. The sea's not going anywhere.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   },
+   "name": "Captain Ami"
   },
   {
    "id": "skye-after",
@@ -3238,6 +3324,23 @@
    "talk": [
     {
      "run": "flFish"
+    },
+    {
+     "choose": "Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-frost"
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "name": "Old Saran"
@@ -3400,6 +3503,23 @@
    "talk": [
     {
      "run": "lwGears"
+    },
+    {
+     "choose": "Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-clang"
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "name": "A workbench"
@@ -3698,6 +3818,23 @@
    "talk": [
     {
      "run": "hbMarket"
+    },
+    {
+     "choose": "Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-market"
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "name": "The fish market"
@@ -3728,6 +3865,14 @@
    ],
    "when": {
     "stage": [
+     "g4",
+     "g5",
+     "g6",
+     "g7",
+     "g10",
+     "g11",
+     "g12",
+     "g13",
      "g20",
      "g21",
      "g22",
@@ -4398,6 +4543,23 @@
    "talk": [
     {
      "run": "inWeaver"
+    },
+    {
+     "choose": "Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-cloud"
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "name": "Deki the weaver"
@@ -4580,6 +4742,23 @@
    "talk": [
     {
      "run": "inNetMaker"
+    },
+    {
+     "choose": "Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-tide"
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "name": "The net-maker"
@@ -4606,6 +4785,23 @@
    "talk": [
     {
      "run": "inHotBread"
+    },
+    {
+     "choose": "Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-ember"
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "name": "Hrafn the baker"
@@ -4671,6 +4867,23 @@
    "talk": [
     {
      "run": "inBrass"
+    },
+    {
+     "choose": "Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-sun"
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "name": "Parveen the brass-maker"

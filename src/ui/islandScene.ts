@@ -400,7 +400,7 @@ export class IslandScene implements Scene {
     const pw = this.powers[this.power];
     this.top.text = `ISLAND MAKER   ·   Year ${s.year}   ·   Wind ${ARROW[s.wind]}${this.fast ? "   ·   Fast" : ""}`;
     this.top.x = (W - this.top.width) / 2; this.top.y = 10;
-    this.bottom.text = this.look || `${pw.name}: ${pw.tip}\n${keyFor("confirm")}: use · ${keyFor("notes")} / ${keyFor("ledger")}: change power · ${keyFor("company")}: look · ${keyFor("sing")}: speed · ${keyFor("cancel")}: leave`;
+    this.bottom.text = this.look || `${pw.name}: ${pw.tip}\n${["raise", "dig", "rain", "seeds"].includes(pw.id) ? `Hold ${keyFor("confirm")}: keep using` : `${keyFor("confirm")}: use`} · ${keyFor("notes")} / ${keyFor("ledger")}: change power · ${keyFor("company")}: look · ${keyFor("sing")}: speed · ${keyFor("cancel")}: leave`;
     this.bottom.x = (W - this.bottom.width) / 2; this.bottom.y = H - this.bottom.height - 8;
     this.banner.x = (W - this.banner.width) / 2; this.banner.y = oy + 10;
     if (this.intro) {

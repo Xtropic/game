@@ -101,9 +101,17 @@ export class TitleScene implements Scene {
     this.grad.x = 0; this.grad.y = 0; this.grad.width = W * 0.65; this.grad.height = H;
     if (device.tv && !padState.used) markPad(); // an Xbox is played with a controller: say A and B from the first screen
     const s = Math.min(1, W / 1100);
+    const LV = [["STORY", "Gentle fights. Enjoy the adventure and never get stuck."], ["NORMAL", "A real challenge. Time your presses well!"]];
     for (let k = 0; k < this.items.length; k++) {
       const it = this.items[k], o = this.options[k];
-      it.visible = !!o && !this.confirming && !this.picking;
+      if (this.picking) {
+        const lv = LV[k]; it.visible = !!lv; if (!lv) continue;
+        const on = k === this.pick;
+        it.text = `${on ? "▶ " : "   "}${lv[0]}\n     ${lv[1]}`; it.style.fill = on ? "#ffd451" : "#fff4dc";
+        it.scale.set(s * 0.8); it.x = W * 0.07; it.y = H * 0.48 + 44 * s + k * 104 * s;
+        continue;
+      }
+      it.visible = !!o && !this.confirming;
       if (!o) continue;
       const on = k === this.i;
       it.text = (on ? "▶ " : "   ") + o.label;
@@ -112,9 +120,8 @@ export class TitleScene implements Scene {
       it.x = W * 0.07; it.y = H * 0.48 + k * 64 * s;
     }
     const ok = device.taps ? "Tap" : keyFor("confirm"), back = keyFor("cancel");
-    const lv = (k: number, name: string, says: string) => `${this.pick === k ? "▶ " : "   "}${name}: ${says}`;
     this.hint.text = this.picking
-      ? `How hard should the fights be?\n\n${lv(0, "STORY", "gentle fights. Enjoy the adventure and never get stuck.")}\n${lv(1, "NORMAL", "a real challenge. Time your presses well!")}\n\nYou can change this any time: Menu > Settings > Difficulty.\n\n${ok}: choose     ${back}: go back`
+      ? `How hard should the fights be?${"\n".repeat(9)}You can change this any time: Menu > Settings > Difficulty.\n${ok}: choose     ${back}: go back`
       : this.confirming
       ? `Start a brand new game?\nYour saved game will be replaced.\n\n${ok}: yes, start again     ${back}: no, go back`
       : `${ok} to choose${storageOk ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;

@@ -67,7 +67,7 @@ import { rankOf, rankTick } from "../command/ranks";
 import { allies, marched, nation, tribute } from "../command/diplomacy";
 import { withWorks, worksKey } from "../base/look";
 import { baseDay, baseOpen, coinForFoe, raidCheck, raidDue, raidOver } from "../base/base";
-import { keepsake } from "../gear/weapons";
+import { NAMED, keepsake, weaponName } from "../gear/weapons";
 import { settings } from "../core/settings";
 import { CutsceneScene } from "../cutscene/cutsceneScene";
 import { CUTSCENES } from "../cutscene/scenes";
@@ -369,6 +369,11 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Re-reads the story: who is on this map now, the objective, the light, the HUD. */
   refresh(): void {
+    // God Lee: becoming God Lee is the wrench's story moment: it turns Golden, whatever upgrades Lee bought before
+    if (GODLEE && this.flags.glGodLee && (this.game.gear.rhea?.tier ?? 0) < NAMED) {
+      const l = this.game.gear.rhea ?? { tier: 0 }; this.game.gear.rhea = { ...l, tier: NAMED, branch: l.branch ?? "reaper" };
+      this.toast(`Lee's wrench blazes gold: it's ${weaponName("rhea", this.game.gear.rhea)} now!`);
+    }
     for (const s of this.shown) { this.dropFig(s.sprite); s.sprite.destroy(); }
     this.shown = [];
     const staged = new Set<string>(); // party members a scene has placed somewhere on this map (brannoc-dawn): their follower steps aside
@@ -1267,7 +1272,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (inp.wasPressed("company")) { this.toggleCompany(); return; }
     if (inp.wasPressed("notes")) { this.toggleNotes(); return; }
     if (inp.wasPressed("menu")) { this.openMenu(); return; }
-    if (inp.wasPressed("ledger")) { const why = this.openLedger(); if (why) this.toast(why); return; }
+    if (inp.wasPressed("ledger") && !GODLEE) { const why = this.openLedger(); if (why) this.toast(why); return; }
     if (inp.wasPressed("cancel")) { this.openMenu(); return; } // B on the open world: the menu (Edge on Xbox may keep the Menu button for itself)
     const a = inp.axis();
     if (this.settle) { if (a.x || a.y) return; this.settle = false; }

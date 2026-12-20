@@ -1,79 +1,1193 @@
 {
-  "types": {
-    "knife":  { "name": "Knife",  "drive": "finesse" }, "blade": { "name": "Blade", "drive": "might" },
-    "sabre":  { "name": "Sabre",  "drive": "might" },   "staff": { "name": "Staff", "drive": "might" },
-    "sling":  { "name": "Sling",  "drive": "finesse" }, "bow":   { "name": "Bow",   "drive": "finesse" },
-    "spear":  { "name": "Spear",  "drive": "might" },   "lance": { "name": "Lance", "drive": "might" },
-    "shield": { "name": "Shield", "drive": "might" },   "hook":  { "name": "Hook",  "drive": "might" },
-    "twin":   { "name": "Twin blades", "drive": "finesse" }, "rope": { "name": "Weighted rope", "drive": "finesse" },
-    "tools":  { "name": "Tools",  "drive": "might" },   "cane":  { "name": "Cane",  "drive": "wits" },
-    "fists":  { "name": "Fists",  "drive": "might" }
+ "types": {
+  "knife": {
+   "name": "Knife",
+   "drive": "finesse"
   },
-  "tiers": [
-    { "name": "Worn",       "power": 1.00, "forge": 0, "cost": 0 },
-    { "name": "Mended",     "power": 1.12, "forge": 1, "cost": 60 },
-    { "name": "Tempered",   "power": 1.26, "forge": 2, "cost": 180 },
-    { "name": "Masterwork", "power": 1.42, "forge": 3, "cost": 450 },
-    { "name": "Named",      "power": 1.60, "forge": 3, "cost": 900 }
-  ],
-  "keepsakes": {
-    "rhea":    { "name": "Mother's tray knife", "type": "knife", "branches": [{ "id": "shepherd", "name": "Shepherd's Hook", "note": "Guards and calms" }, { "id": "reaper", "name": "Reaper's Edge", "note": "Damage and fear" }], "techniques": ["Trim", "Turn Aside", "Larkfold Cut", "Last Light"] },
-    "tamsin":  { "name": "Trail sling", "type": "sling", "branches": [{ "id": "stormcord", "name": "Stormcord", "note": "Volleys" }, { "id": "plumb", "name": "Plumb Line", "note": "One heavy shot" }], "techniques": ["Skip Stone", "Ricochet", "Ridge Volley", "Long Shot"] },
-    "corran":  { "name": "Warden sabre", "type": "sabre", "branches": [{ "id": "oath", "name": "Broken Oath", "note": "Defends the helpless" }, { "id": "gate", "name": "Gatekeeper", "note": "Holds the line" }], "techniques": ["Drill Cut", "Parry", "Hask", "The Gate"] },
-    "finch":   { "name": "Hatchery lance", "type": "lance", "branches": [{ "id": "ninety", "name": "Ninety", "note": "Cold precision" }, { "id": "smoke", "name": "Smoke's Run", "note": "Charges with his loftbuck" }], "techniques": ["Tray Turn", "Couched Charge", "Number's End", "Name"] },
-    "ketti":   { "name": "Boiler-room knife", "type": "knife", "branches": [{ "id": "mother", "name": "Little Mother", "note": "Protects the young" }, { "id": "ember", "name": "Ember", "note": "Burns" }], "techniques": ["Jab", "Shield the Small", "Fire Escape", "Walk Out"] },
-    "posy":    { "name": "Brood hook", "type": "hook", "branches": [{ "id": "turner", "name": "Tray Turner", "note": "Disarms and drags" }, { "id": "grudge", "name": "Grudge", "note": "Hits the strong harder" }], "techniques": ["Hook", "Drag", "Brood Room", "Fifteen"] },
-    "brannoc": { "name": "Pit shield", "type": "shield", "branches": [{ "id": "keeper", "name": "Keeper", "note": "Covers everyone" }, { "id": "ram", "name": "Ram", "note": "Shield charges" }], "techniques": ["Brace", "Cover", "Eleven Rings", "The Long Night"] },
-    "ferris":  { "name": "Scout's shortbow", "type": "bow", "branches": [{ "id": "whisper", "name": "Whisper", "note": "First strikes" }, { "id": "briar", "name": "Briar", "note": "Pins and slows" }], "techniques": ["Snap Shot", "Pin", "Treed", "Clean Kill"] },
-    "tess":    { "name": "Shuttle staff", "type": "staff", "branches": [{ "id": "loom", "name": "Loom Song", "note": "Song carries further" }, { "id": "picket", "name": "Picket", "note": "Holds a line" }], "techniques": ["Rap", "Shift Bell", "Strike Song", "Three Fingers"] },
-    "ume":     { "name": "Terrace cane", "type": "cane", "branches": [{ "id": "moss", "name": "Moss Staff", "note": "Heals" }, { "id": "elder", "name": "Elder's Word", "note": "Steadies nerve" }], "techniques": ["Rap", "Set a Lull", "Old Way", "Seventy Winters"] },
-    "teo":     { "name": "Weighted climbing rope", "type": "rope", "branches": [{ "id": "anchor", "name": "Anchor", "note": "Pulls foes down" }, { "id": "slope", "name": "Slope", "note": "Knocks back" }], "techniques": ["Lash", "Snare", "Night Slope", "Hold Fast"] },
-    "arvo":    { "name": "Drevka lance", "type": "lance", "branches": [{ "id": "son", "name": "Son's Lance", "note": "Charges" }, { "id": "name", "name": "My Name", "note": "Duels" }], "techniques": ["Thrust", "Iron Ride", "Owed", "Gerd's Son"] },
-    "nadra":   { "name": "Falconer's bow", "type": "bow", "branches": [{ "id": "garden", "name": "Garden", "note": "Mercy shots" }, { "id": "sun", "name": "Sun", "note": "Burning arrows" }], "techniques": ["Loose", "Call the Wing", "Desert Arc", "Prince's Garden"] },
-    "kesh":    { "name": "Twin blades", "type": "twin", "branches": [{ "id": "raw", "name": "Through the Raw", "note": "Endures" }, { "id": "contract", "name": "Contract", "note": "Hits fast" }], "techniques": ["Cross Cut", "Flurry", "Tarsis", "Paid in Full"] },
-    "isel":    { "name": "Wind staff", "type": "staff", "branches": [{ "id": "spire", "name": "Spire Song", "note": "Song effects" }, { "id": "gale", "name": "Gale", "note": "Knocks back" }], "techniques": ["Sweep", "High Note", "Cloud Sea", "Song That Went Down"] },
-    "tavi":    { "name": "Herd spear", "type": "spear", "branches": [{ "id": "herd", "name": "Herd Guard", "note": "Protects kith" }, { "id": "plain", "name": "Open Plain", "note": "Charges" }], "techniques": ["Thrust", "Herd Call", "Plateau Run", "Last Herd"] },
-    "oakes":   { "name": "Warden spear", "type": "spear", "branches": [{ "id": "torn", "name": "Torn Badge", "note": "Defends" }, { "id": "drill", "name": "Old Drill", "note": "Attacks" }], "techniques": ["Thrust", "Set Spear", "Spared", "Second Chance"] },
-    "lyle":    { "name": "Warden longbow", "type": "bow", "branches": [{ "id": "hood", "name": "Hood Down", "note": "Aims true" }, { "id": "volley", "name": "Volley", "note": "Hits many" }], "techniques": ["Loose", "Aimed Shot", "Finch Lives", "Longbow"] },
-    "sela":    { "name": "Pen crook", "type": "staff", "branches": [{ "id": "pen", "name": "Pen Keeper", "note": "Kith bond" }, { "id": "scout", "name": "Scout's Crook", "note": "Speed" }], "techniques": ["Tap", "Herd", "Bought Out", "Second Child"] },
-    "bee":     { "name": "Post satchel and sling", "type": "sling", "branches": [{ "id": "moon", "name": "Moon Letter", "note": "Luck" }, { "id": "post", "name": "Fast Post", "note": "Speed" }], "techniques": ["Flick", "Deliver", "Wing Post", "Dear Moon"] },
-    "wick":    { "name": "Ferry pole", "type": "staff", "branches": [{ "id": "current", "name": "Current", "note": "Sweeps and knocks down" }, { "id": "mooring", "name": "Mooring", "note": "Holds the line, covers others" }], "techniques": ["Pole Sweep", "Push Off", "Deep Water", "His Brother's Fare"] },
-    "lanto":   { "name": "Section bow", "type": "bow", "branches": [{ "id": "steady", "name": "Steady Hand", "note": "Sure, careful shots" }, { "id": "watchfire", "name": "Watchfire", "note": "Shoots first at night" }], "techniques": ["Loose", "Covering Shot", "Night Watch", "Awake"] },
-    "rafe":    { "name": "Iron-banded wraps", "type": "fists", "branches": [{ "id": "haymaker", "name": "Haymaker", "note": "Breaks guards" }, { "id": "homeward", "name": "Homeward", "note": "Hits harder when allies fall" }], "techniques": ["Jab", "Haymaker", "Long Walk Home", "Kept Word"]},
-    "linnet":  { "name": "Midwife's shears", "type": "knife", "branches": [{ "id": "mend", "name": "Mend", "note": "Heals as it cuts bindings" }, { "id": "lance", "name": "Lancet", "note": "Bleeds the foe" }], "techniques": ["Snip", "Splint", "Sallow Night", "First Breath"] },
-    "edda":    { "name": "Clan hand-wraps and sling", "type": "fists", "branches": [{ "id": "terrace", "name": "Terrace Throw", "note": "Throws foes back a row" }, { "id": "stampede", "name": "Stampede", "note": "Charges through" }], "techniques": ["Grapple", "Hold the Step", "Lowest Terrace", "Stand Fast"]},
-    "ottilie": { "name": "League champion's sword", "type": "sabre", "branches": [{ "id": "riposte", "name": "Riposte", "note": "Counters" }, { "id": "sworn", "name": "Sworn Guard", "note": "Takes blows meant for an ally" }], "techniques": ["Lunge", "Parry", "Disarm", "Champion's Salute"]},
-    "kit":     { "name": "Fair knives", "type": "twin", "branches": [{ "id": "showpiece", "name": "Showpiece", "note": "Many quick throws" }, { "id": "bullseye", "name": "Bullseye", "note": "One sure throw" }], "techniques": ["Flick", "Fan of Knives", "Target Board", "Encore"] },
-    "abel":    { "name": "Drover's crook", "type": "staff", "branches": [{ "id": "shepherd", "name": "Herdsman", "note": "Helps kith allies" }, { "id": "gate", "name": "Toll Gate", "note": "Trips and holds foes" }], "techniques": ["Hook Leg", "Herd Call", "Old Road", "Last Drove"] },
-    "gil":     { "name": "Eel net", "type": "rope", "branches": [{ "id": "snare", "name": "Snare", "note": "Entangles" }, { "id": "hook", "name": "Gaff", "note": "Drags foes forward" }], "techniques": ["Cast", "Snare", "Fen Mud", "Clean Hands"] },
-    "brede":   { "name": "Pass longbow", "type": "bow", "branches": [{ "id": "avalanche", "name": "Avalanche", "note": "Volleys" }, { "id": "whiteout", "name": "Whiteout", "note": "Hides and aims" }], "techniques": ["Long Shot", "Pin Down", "Snowblind", "Dig Out"] },
-    "sigrun":  { "name": "Lorne longsword and tower shield", "type": "shield", "branches": [{ "id": "bulwark", "name": "Bulwark", "note": "Covers the whole line" }, { "id": "pardon", "name": "Pardon", "note": "Spares a beaten foe, and they stand down" }], "techniques": ["Brace", "Shield Wall", "Disgrace Paint", "Spurs Restored"]},
-    "odile":   { "name": "Royal park lance", "type": "lance", "branches": [{ "id": "procession", "name": "Procession", "note": "Charges in a line" }, { "id": "stag", "name": "Royal Stag", "note": "Fights beside her crownhorn" }], "techniques": ["Lowered Lance", "Ride Down", "Open Gates", "The Herd Runs"]},
-    "wystan":  { "name": "Warden's sword", "type": "blade", "branches": [{ "id": "oathbreaker", "name": "Oathbreaker", "note": "Strikes hardest at Wardens" }, { "id": "kennel", "name": "Kennel Knight", "note": "Guards his hound kith" }], "techniques": ["Cut", "Shield Cover", "Cut Badge", "New Oath"]},
-    "cass":    { "name": "Lamp hook", "type": "hook", "branches": [{ "id": "lamplight", "name": "Lamplight", "note": "Dazzles" }, { "id": "gallery", "name": "Gallery", "note": "Pulls foes into reach" }], "techniques": ["Hook", "Raise the Lamp", "Low Water", "Kept Secret"] },
-    "kel":     { "name": "Diver's harpoon", "type": "spear", "branches": [{ "id": "tide", "name": "Tide", "note": "Strikes and pulls back" }, { "id": "pearl", "name": "Pearl", "note": "Finds the weak spot" }], "techniques": ["Throw", "Reel In", "Ash Flow", "Surface"] },
-    "jessamy": { "name": "Salt crossbow", "type": "bow", "branches": [{ "id": "brine", "name": "Brine Bolt", "note": "Stings and slows" }, { "id": "tracker", "name": "Tracker", "note": "Marks a foe for others" }], "techniques": ["Bolt", "Mark", "Salt Pan", "Let Them Run"] },
-    "imari":   { "name": "Caravan spear", "type": "spear", "branches": [{ "id": "dune", "name": "Dune Rider", "note": "Charges from range" }, { "id": "well", "name": "Well Keeper", "note": "Shares water, heals" }], "techniques": ["Thrust", "Sand Charge", "Deep Desert", "Shared Water"] },
-    "thal":    { "name": "Copper rod", "type": "cane", "branches": [{ "id": "spark", "name": "Spark", "note": "Strikes when storms rise" }, { "id": "nest", "name": "Nest", "note": "Calms and shields kith" }], "techniques": ["Tap", "Call the Storm", "Roost", "Moved Nest"] }
+  "blade": {
+   "name": "Blade",
+   "drive": "might"
   },
-  "fittings": {
-    "edge-warden-steel": { "slot": "work", "name": "Warden steel edge", "mods": { "might": 3 }, "note": "The best metal in Ostrel. It came off a dead Warden." },
-    "edge-drevka-iron":  { "slot": "work", "name": "Drevka iron edge", "mods": { "might": 2, "grit": 1 } },
-    "edge-salt-glass":   { "slot": "work", "name": "Salt House glass edge", "mods": { "finesse": 3 }, "note": "Sharp enough to cut light." },
-    "cord-silk":         { "slot": "work", "name": "Mill silk cord", "mods": { "finesse": 2 }, "timing": 1.08 },
-    "cord-gut":          { "slot": "work", "name": "Loftbuck gut string", "mods": { "might": 1, "finesse": 1 } },
-    "head-hatchery":     { "slot": "work", "name": "Hatchery tray-iron head", "mods": { "might": 2 }, "vsWardens": 1.15 },
-    "boss-mine":         { "slot": "work", "name": "Mine-cart boss", "mods": { "grit": 2, "nerve": 1 } },
-    "grip-wrapped":      { "slot": "work", "name": "Wrapped grip", "mods": { "finesse": 1 }, "timing": 1.05 },
-    "charm-moss":        { "slot": "charm", "name": "Duskwort sprig", "mods": { "heart": 2 } },
-    "charm-ring":        { "slot": "charm", "name": "Ring on a cord", "mods": { "nerve": 2 }, "note": "Rhea's. Hers alone.", "only": "rhea" },
-    "charm-song-bead":   { "slot": "charm", "name": "Spire song-bead", "mods": { "heart": 1, "presence": 1 }, "bond": 1.25 },
-    "charm-ribbon":      { "slot": "charm", "name": "Fair ribbon", "mods": { "presence": 2 } },
-    "charm-tooth":       { "slot": "charm", "name": "Ironback tooth", "mods": { "grit": 1, "nerve": 1 } },
-    "charm-card":        { "slot": "charm", "name": "Lantern card", "mods": { "wits": 2 } },
-    "charm-coin":        { "slot": "charm", "name": "Tarsis contract coin", "mods": { "might": 1, "presence": 1 } },
-    "charm-number":      { "slot": "charm", "name": "Unpicked indenture number", "mods": { "nerve": 3, "heart": -1 }, "note": "Kept so as not to forget." },
-    "charm-feather":     { "slot": "charm", "name": "Storm-crested feather", "mods": { "finesse": 2 }, "timing": 1.05 },
-    "charm-bell":        { "slot": "charm", "name": "Drove bell", "mods": { "presence": 1, "nerve": 1 }, "bond": 1.15 }
+  "sabre": {
+   "name": "Sabre",
+   "drive": "might"
+  },
+  "staff": {
+   "name": "Staff",
+   "drive": "might"
+  },
+  "sling": {
+   "name": "Sling",
+   "drive": "finesse"
+  },
+  "bow": {
+   "name": "Bow",
+   "drive": "finesse"
+  },
+  "spear": {
+   "name": "Spear",
+   "drive": "might"
+  },
+  "lance": {
+   "name": "Lance",
+   "drive": "might"
+  },
+  "shield": {
+   "name": "Shield",
+   "drive": "might"
+  },
+  "hook": {
+   "name": "Hook",
+   "drive": "might"
+  },
+  "twin": {
+   "name": "Twin blades",
+   "drive": "finesse"
+  },
+  "rope": {
+   "name": "Weighted rope",
+   "drive": "finesse"
+  },
+  "tools": {
+   "name": "Tools",
+   "drive": "might"
+  },
+  "cane": {
+   "name": "Cane",
+   "drive": "wits"
+  },
+  "fists": {
+   "name": "Fists",
+   "drive": "might"
   }
+ },
+ "tiers": [
+  {
+   "name": "Worn",
+   "power": 1.0,
+   "forge": 0,
+   "cost": 0
+  },
+  {
+   "name": "Mended",
+   "power": 1.12,
+   "forge": 1,
+   "cost": 60
+  },
+  {
+   "name": "Tempered",
+   "power": 1.26,
+   "forge": 2,
+   "cost": 180
+  },
+  {
+   "name": "Masterwork",
+   "power": 1.42,
+   "forge": 3,
+   "cost": 450
+  },
+  {
+   "name": "Named",
+   "power": 1.6,
+   "forge": 3,
+   "cost": 900
+  }
+ ],
+ "keepsakes": {
+  "rhea": {
+   "name": "Mother's tray knife",
+   "type": "knife",
+   "branches": [
+    {
+     "id": "shepherd",
+     "name": "Shepherd's Hook",
+     "note": "Guards and calms"
+    },
+    {
+     "id": "reaper",
+     "name": "Reaper's Edge",
+     "note": "Damage and fear"
+    }
+   ],
+   "techniques": [
+    "Trim",
+    "Turn Aside",
+    "Larkfold Cut",
+    "Last Light"
+   ]
+  },
+  "tamsin": {
+   "name": "Trail sling",
+   "type": "sling",
+   "branches": [
+    {
+     "id": "stormcord",
+     "name": "Stormcord",
+     "note": "Volleys"
+    },
+    {
+     "id": "plumb",
+     "name": "Plumb Line",
+     "note": "One heavy shot"
+    }
+   ],
+   "techniques": [
+    "Skip Stone",
+    "Ricochet",
+    "Ridge Volley",
+    "Long Shot"
+   ]
+  },
+  "corran": {
+   "name": "Warden sabre",
+   "type": "sabre",
+   "branches": [
+    {
+     "id": "oath",
+     "name": "Broken Oath",
+     "note": "Defends the helpless"
+    },
+    {
+     "id": "gate",
+     "name": "Gatekeeper",
+     "note": "Holds the line"
+    }
+   ],
+   "techniques": [
+    "Drill Cut",
+    "Parry",
+    "Hask",
+    "The Gate"
+   ]
+  },
+  "finch": {
+   "name": "Hatchery lance",
+   "type": "lance",
+   "branches": [
+    {
+     "id": "ninety",
+     "name": "Ninety",
+     "note": "Cold precision"
+    },
+    {
+     "id": "smoke",
+     "name": "Smoke's Run",
+     "note": "Charges with his loftbuck"
+    }
+   ],
+   "techniques": [
+    "Tray Turn",
+    "Couched Charge",
+    "Number's End",
+    "Name"
+   ]
+  },
+  "ketti": {
+   "name": "Boiler-room knife",
+   "type": "knife",
+   "branches": [
+    {
+     "id": "mother",
+     "name": "Little Mother",
+     "note": "Protects the young"
+    },
+    {
+     "id": "ember",
+     "name": "Ember",
+     "note": "Burns"
+    }
+   ],
+   "techniques": [
+    "Jab",
+    "Shield the Small",
+    "Fire Escape",
+    "Walk Out"
+   ]
+  },
+  "posy": {
+   "name": "Brood hook",
+   "type": "hook",
+   "branches": [
+    {
+     "id": "turner",
+     "name": "Tray Turner",
+     "note": "Disarms and drags"
+    },
+    {
+     "id": "grudge",
+     "name": "Grudge",
+     "note": "Hits the strong harder"
+    }
+   ],
+   "techniques": [
+    "Hook",
+    "Drag",
+    "Brood Room",
+    "Fifteen"
+   ]
+  },
+  "brannoc": {
+   "name": "Pit shield",
+   "type": "shield",
+   "branches": [
+    {
+     "id": "keeper",
+     "name": "Keeper",
+     "note": "Covers everyone"
+    },
+    {
+     "id": "ram",
+     "name": "Ram",
+     "note": "Shield charges"
+    }
+   ],
+   "techniques": [
+    "Brace",
+    "Cover",
+    "Eleven Rings",
+    "The Long Night"
+   ]
+  },
+  "ferris": {
+   "name": "Scout's shortbow",
+   "type": "bow",
+   "branches": [
+    {
+     "id": "whisper",
+     "name": "Whisper",
+     "note": "First strikes"
+    },
+    {
+     "id": "briar",
+     "name": "Briar",
+     "note": "Pins and slows"
+    }
+   ],
+   "techniques": [
+    "Snap Shot",
+    "Pin",
+    "Treed",
+    "Clean Kill"
+   ]
+  },
+  "tess": {
+   "name": "Shuttle staff",
+   "type": "staff",
+   "branches": [
+    {
+     "id": "loom",
+     "name": "Loom Song",
+     "note": "Song carries further"
+    },
+    {
+     "id": "picket",
+     "name": "Picket",
+     "note": "Holds a line"
+    }
+   ],
+   "techniques": [
+    "Rap",
+    "Shift Bell",
+    "Strike Song",
+    "Three Fingers"
+   ]
+  },
+  "ume": {
+   "name": "Terrace cane",
+   "type": "cane",
+   "branches": [
+    {
+     "id": "moss",
+     "name": "Moss Staff",
+     "note": "Heals"
+    },
+    {
+     "id": "elder",
+     "name": "Elder's Word",
+     "note": "Steadies nerve"
+    }
+   ],
+   "techniques": [
+    "Rap",
+    "Set a Lull",
+    "Old Way",
+    "Seventy Winters"
+   ]
+  },
+  "teo": {
+   "name": "Weighted climbing rope",
+   "type": "rope",
+   "branches": [
+    {
+     "id": "anchor",
+     "name": "Anchor",
+     "note": "Pulls foes down"
+    },
+    {
+     "id": "slope",
+     "name": "Slope",
+     "note": "Knocks back"
+    }
+   ],
+   "techniques": [
+    "Lash",
+    "Snare",
+    "Night Slope",
+    "Hold Fast"
+   ]
+  },
+  "arvo": {
+   "name": "Drevka lance",
+   "type": "lance",
+   "branches": [
+    {
+     "id": "son",
+     "name": "Son's Lance",
+     "note": "Charges"
+    },
+    {
+     "id": "name",
+     "name": "My Name",
+     "note": "Duels"
+    }
+   ],
+   "techniques": [
+    "Thrust",
+    "Iron Ride",
+    "Owed",
+    "Gerd's Son"
+   ]
+  },
+  "nadra": {
+   "name": "Falconer's bow",
+   "type": "bow",
+   "branches": [
+    {
+     "id": "garden",
+     "name": "Garden",
+     "note": "Mercy shots"
+    },
+    {
+     "id": "sun",
+     "name": "Sun",
+     "note": "Burning arrows"
+    }
+   ],
+   "techniques": [
+    "Loose",
+    "Call the Wing",
+    "Desert Arc",
+    "Prince's Garden"
+   ]
+  },
+  "kesh": {
+   "name": "Twin blades",
+   "type": "twin",
+   "branches": [
+    {
+     "id": "raw",
+     "name": "Through the Raw",
+     "note": "Endures"
+    },
+    {
+     "id": "contract",
+     "name": "Contract",
+     "note": "Hits fast"
+    }
+   ],
+   "techniques": [
+    "Cross Cut",
+    "Flurry",
+    "Tarsis",
+    "Paid in Full"
+   ]
+  },
+  "isel": {
+   "name": "Wind staff",
+   "type": "staff",
+   "branches": [
+    {
+     "id": "spire",
+     "name": "Spire Song",
+     "note": "Song effects"
+    },
+    {
+     "id": "gale",
+     "name": "Gale",
+     "note": "Knocks back"
+    }
+   ],
+   "techniques": [
+    "Sweep",
+    "High Note",
+    "Cloud Sea",
+    "Song That Went Down"
+   ]
+  },
+  "tavi": {
+   "name": "Herd spear",
+   "type": "spear",
+   "branches": [
+    {
+     "id": "herd",
+     "name": "Herd Guard",
+     "note": "Protects kith"
+    },
+    {
+     "id": "plain",
+     "name": "Open Plain",
+     "note": "Charges"
+    }
+   ],
+   "techniques": [
+    "Thrust",
+    "Herd Call",
+    "Plateau Run",
+    "Last Herd"
+   ]
+  },
+  "oakes": {
+   "name": "Warden spear",
+   "type": "spear",
+   "branches": [
+    {
+     "id": "torn",
+     "name": "Torn Badge",
+     "note": "Defends"
+    },
+    {
+     "id": "drill",
+     "name": "Old Drill",
+     "note": "Attacks"
+    }
+   ],
+   "techniques": [
+    "Thrust",
+    "Set Spear",
+    "Spared",
+    "Second Chance"
+   ]
+  },
+  "lyle": {
+   "name": "Warden longbow",
+   "type": "bow",
+   "branches": [
+    {
+     "id": "hood",
+     "name": "Hood Down",
+     "note": "Aims true"
+    },
+    {
+     "id": "volley",
+     "name": "Volley",
+     "note": "Hits many"
+    }
+   ],
+   "techniques": [
+    "Loose",
+    "Aimed Shot",
+    "Finch Lives",
+    "Longbow"
+   ]
+  },
+  "sela": {
+   "name": "Pen crook",
+   "type": "staff",
+   "branches": [
+    {
+     "id": "pen",
+     "name": "Pen Keeper",
+     "note": "Kith bond"
+    },
+    {
+     "id": "scout",
+     "name": "Scout's Crook",
+     "note": "Speed"
+    }
+   ],
+   "techniques": [
+    "Tap",
+    "Herd",
+    "Bought Out",
+    "Second Child"
+   ]
+  },
+  "bee": {
+   "name": "Post satchel and sling",
+   "type": "sling",
+   "branches": [
+    {
+     "id": "moon",
+     "name": "Moon Letter",
+     "note": "Luck"
+    },
+    {
+     "id": "post",
+     "name": "Fast Post",
+     "note": "Speed"
+    }
+   ],
+   "techniques": [
+    "Flick",
+    "Deliver",
+    "Wing Post",
+    "Dear Moon"
+   ]
+  },
+  "wick": {
+   "name": "Ferry pole",
+   "type": "staff",
+   "branches": [
+    {
+     "id": "current",
+     "name": "Current",
+     "note": "Sweeps and knocks down"
+    },
+    {
+     "id": "mooring",
+     "name": "Mooring",
+     "note": "Holds the line, covers others"
+    }
+   ],
+   "techniques": [
+    "Pole Sweep",
+    "Push Off",
+    "Deep Water",
+    "His Brother's Fare"
+   ]
+  },
+  "lanto": {
+   "name": "Section bow",
+   "type": "bow",
+   "branches": [
+    {
+     "id": "steady",
+     "name": "Steady Hand",
+     "note": "Sure, careful shots"
+    },
+    {
+     "id": "watchfire",
+     "name": "Watchfire",
+     "note": "Shoots first at night"
+    }
+   ],
+   "techniques": [
+    "Loose",
+    "Covering Shot",
+    "Night Watch",
+    "Awake"
+   ]
+  },
+  "rafe": {
+   "name": "Iron-banded wraps",
+   "type": "fists",
+   "branches": [
+    {
+     "id": "haymaker",
+     "name": "Haymaker",
+     "note": "Breaks guards"
+    },
+    {
+     "id": "homeward",
+     "name": "Homeward",
+     "note": "Hits harder when allies fall"
+    }
+   ],
+   "techniques": [
+    "Jab",
+    "Haymaker",
+    "Long Walk Home",
+    "Kept Word"
+   ]
+  },
+  "linnet": {
+   "name": "Midwife's shears",
+   "type": "knife",
+   "branches": [
+    {
+     "id": "mend",
+     "name": "Mend",
+     "note": "Heals as it cuts bindings"
+    },
+    {
+     "id": "lance",
+     "name": "Lancet",
+     "note": "Bleeds the foe"
+    }
+   ],
+   "techniques": [
+    "Snip",
+    "Splint",
+    "Sallow Night",
+    "First Breath"
+   ]
+  },
+  "edda": {
+   "name": "Clan hand-wraps and sling",
+   "type": "fists",
+   "branches": [
+    {
+     "id": "terrace",
+     "name": "Terrace Throw",
+     "note": "Throws foes back a row"
+    },
+    {
+     "id": "stampede",
+     "name": "Stampede",
+     "note": "Charges through"
+    }
+   ],
+   "techniques": [
+    "Grapple",
+    "Hold the Step",
+    "Lowest Terrace",
+    "Stand Fast"
+   ]
+  },
+  "ottilie": {
+   "name": "League champion's sword",
+   "type": "sabre",
+   "branches": [
+    {
+     "id": "riposte",
+     "name": "Riposte",
+     "note": "Counters"
+    },
+    {
+     "id": "sworn",
+     "name": "Sworn Guard",
+     "note": "Takes blows meant for an ally"
+    }
+   ],
+   "techniques": [
+    "Lunge",
+    "Parry",
+    "Disarm",
+    "Champion's Salute"
+   ]
+  },
+  "kit": {
+   "name": "Fair knives",
+   "type": "twin",
+   "branches": [
+    {
+     "id": "showpiece",
+     "name": "Showpiece",
+     "note": "Many quick throws"
+    },
+    {
+     "id": "bullseye",
+     "name": "Bullseye",
+     "note": "One sure throw"
+    }
+   ],
+   "techniques": [
+    "Flick",
+    "Fan of Knives",
+    "Target Board",
+    "Encore"
+   ]
+  },
+  "abel": {
+   "name": "Drover's crook",
+   "type": "staff",
+   "branches": [
+    {
+     "id": "shepherd",
+     "name": "Herdsman",
+     "note": "Helps kith allies"
+    },
+    {
+     "id": "gate",
+     "name": "Toll Gate",
+     "note": "Trips and holds foes"
+    }
+   ],
+   "techniques": [
+    "Hook Leg",
+    "Herd Call",
+    "Old Road",
+    "Last Drove"
+   ]
+  },
+  "gil": {
+   "name": "Eel net",
+   "type": "rope",
+   "branches": [
+    {
+     "id": "snare",
+     "name": "Snare",
+     "note": "Entangles"
+    },
+    {
+     "id": "hook",
+     "name": "Gaff",
+     "note": "Drags foes forward"
+    }
+   ],
+   "techniques": [
+    "Cast",
+    "Snare",
+    "Fen Mud",
+    "Clean Hands"
+   ]
+  },
+  "brede": {
+   "name": "Pass longbow",
+   "type": "bow",
+   "branches": [
+    {
+     "id": "avalanche",
+     "name": "Avalanche",
+     "note": "Volleys"
+    },
+    {
+     "id": "whiteout",
+     "name": "Whiteout",
+     "note": "Hides and aims"
+    }
+   ],
+   "techniques": [
+    "Long Shot",
+    "Pin Down",
+    "Snowblind",
+    "Dig Out"
+   ]
+  },
+  "sigrun": {
+   "name": "Lorne longsword and tower shield",
+   "type": "shield",
+   "branches": [
+    {
+     "id": "bulwark",
+     "name": "Bulwark",
+     "note": "Covers the whole line"
+    },
+    {
+     "id": "pardon",
+     "name": "Pardon",
+     "note": "Spares a beaten foe, and they stand down"
+    }
+   ],
+   "techniques": [
+    "Brace",
+    "Shield Wall",
+    "Disgrace Paint",
+    "Spurs Restored"
+   ]
+  },
+  "odile": {
+   "name": "Royal park lance",
+   "type": "lance",
+   "branches": [
+    {
+     "id": "procession",
+     "name": "Procession",
+     "note": "Charges in a line"
+    },
+    {
+     "id": "stag",
+     "name": "Royal Stag",
+     "note": "Fights beside her crownhorn"
+    }
+   ],
+   "techniques": [
+    "Lowered Lance",
+    "Ride Down",
+    "Open Gates",
+    "The Herd Runs"
+   ]
+  },
+  "wystan": {
+   "name": "Warden's sword",
+   "type": "blade",
+   "branches": [
+    {
+     "id": "oathbreaker",
+     "name": "Oathbreaker",
+     "note": "Strikes hardest at Wardens"
+    },
+    {
+     "id": "kennel",
+     "name": "Kennel Knight",
+     "note": "Guards his hound kith"
+    }
+   ],
+   "techniques": [
+    "Cut",
+    "Shield Cover",
+    "Cut Badge",
+    "New Oath"
+   ]
+  },
+  "cass": {
+   "name": "Lamp hook",
+   "type": "hook",
+   "branches": [
+    {
+     "id": "lamplight",
+     "name": "Lamplight",
+     "note": "Dazzles"
+    },
+    {
+     "id": "gallery",
+     "name": "Gallery",
+     "note": "Pulls foes into reach"
+    }
+   ],
+   "techniques": [
+    "Hook",
+    "Raise the Lamp",
+    "Low Water",
+    "Kept Secret"
+   ]
+  },
+  "kel": {
+   "name": "Diver's harpoon",
+   "type": "spear",
+   "branches": [
+    {
+     "id": "tide",
+     "name": "Tide",
+     "note": "Strikes and pulls back"
+    },
+    {
+     "id": "pearl",
+     "name": "Pearl",
+     "note": "Finds the weak spot"
+    }
+   ],
+   "techniques": [
+    "Throw",
+    "Reel In",
+    "Ash Flow",
+    "Surface"
+   ]
+  },
+  "jessamy": {
+   "name": "Salt crossbow",
+   "type": "bow",
+   "branches": [
+    {
+     "id": "brine",
+     "name": "Brine Bolt",
+     "note": "Stings and slows"
+    },
+    {
+     "id": "tracker",
+     "name": "Tracker",
+     "note": "Marks a foe for others"
+    }
+   ],
+   "techniques": [
+    "Bolt",
+    "Mark",
+    "Salt Pan",
+    "Let Them Run"
+   ]
+  },
+  "imari": {
+   "name": "Caravan spear",
+   "type": "spear",
+   "branches": [
+    {
+     "id": "dune",
+     "name": "Dune Rider",
+     "note": "Charges from range"
+    },
+    {
+     "id": "well",
+     "name": "Well Keeper",
+     "note": "Shares water, heals"
+    }
+   ],
+   "techniques": [
+    "Thrust",
+    "Sand Charge",
+    "Deep Desert",
+    "Shared Water"
+   ]
+  },
+  "thal": {
+   "name": "Copper rod",
+   "type": "cane",
+   "branches": [
+    {
+     "id": "spark",
+     "name": "Spark",
+     "note": "Strikes when storms rise"
+    },
+    {
+     "id": "nest",
+     "name": "Nest",
+     "note": "Calms and shields kith"
+    }
+   ],
+   "techniques": [
+    "Tap",
+    "Call the Storm",
+    "Roost",
+    "Moved Nest"
+   ]
+  }
+ },
+ "fittings": {
+  "edge-warden-steel": {
+   "slot": "work",
+   "name": "Warden steel edge",
+   "mods": {
+    "might": 3
+   },
+   "note": "The best metal in Ostrel. It came off a dead Warden."
+  },
+  "edge-drevka-iron": {
+   "slot": "work",
+   "name": "Drevka iron edge",
+   "mods": {
+    "might": 2,
+    "grit": 1
+   }
+  },
+  "edge-salt-glass": {
+   "slot": "work",
+   "name": "Salt House glass edge",
+   "mods": {
+    "finesse": 3
+   },
+   "note": "Sharp enough to cut light."
+  },
+  "cord-silk": {
+   "slot": "work",
+   "name": "Mill silk cord",
+   "mods": {
+    "finesse": 2
+   },
+   "timing": 1.08
+  },
+  "cord-gut": {
+   "slot": "work",
+   "name": "Loftbuck gut string",
+   "mods": {
+    "might": 1,
+    "finesse": 1
+   }
+  },
+  "head-hatchery": {
+   "slot": "work",
+   "name": "Hatchery tray-iron head",
+   "mods": {
+    "might": 2
+   },
+   "vsWardens": 1.15
+  },
+  "boss-mine": {
+   "slot": "work",
+   "name": "Mine-cart boss",
+   "mods": {
+    "grit": 2,
+    "nerve": 1
+   }
+  },
+  "grip-wrapped": {
+   "slot": "work",
+   "name": "Wrapped grip",
+   "mods": {
+    "finesse": 1
+   },
+   "timing": 1.05
+  },
+  "charm-moss": {
+   "slot": "charm",
+   "name": "Duskwort sprig",
+   "mods": {
+    "heart": 2
+   }
+  },
+  "charm-ring": {
+   "slot": "charm",
+   "name": "Ring on a cord",
+   "mods": {
+    "nerve": 2
+   },
+   "note": "Rhea's. Hers alone.",
+   "only": "rhea"
+  },
+  "charm-song-bead": {
+   "slot": "charm",
+   "name": "Spire song-bead",
+   "mods": {
+    "heart": 1,
+    "presence": 1
+   },
+   "bond": 1.25
+  },
+  "charm-ribbon": {
+   "slot": "charm",
+   "name": "Fair ribbon",
+   "mods": {
+    "presence": 2
+   }
+  },
+  "charm-tooth": {
+   "slot": "charm",
+   "name": "Ironback tooth",
+   "mods": {
+    "grit": 1,
+    "nerve": 1
+   }
+  },
+  "charm-card": {
+   "slot": "charm",
+   "name": "Lantern card",
+   "mods": {
+    "wits": 2
+   }
+  },
+  "charm-coin": {
+   "slot": "charm",
+   "name": "Tarsis contract coin",
+   "mods": {
+    "might": 1,
+    "presence": 1
+   }
+  },
+  "charm-number": {
+   "slot": "charm",
+   "name": "Unpicked indenture number",
+   "mods": {
+    "nerve": 3,
+    "heart": -1
+   },
+   "note": "Kept so as not to forget."
+  },
+  "charm-feather": {
+   "slot": "charm",
+   "name": "Storm-crested feather",
+   "mods": {
+    "finesse": 2
+   },
+   "timing": 1.05
+  },
+  "charm-bell": {
+   "slot": "charm",
+   "name": "Drove bell",
+   "mods": {
+    "presence": 1,
+    "nerve": 1
+   },
+   "bond": 1.15
+  },
+  "gl-spring": {
+   "slot": "work",
+   "name": "Coil-spring grip",
+   "mods": {
+    "finesse": 2
+   },
+   "timing": 1.06,
+   "note": "A spring soaks up the jolt of each hit, so good timing is easier."
+  },
+  "gl-magnet": {
+   "slot": "work",
+   "name": "Magnet head",
+   "mods": {
+    "might": 2
+   },
+   "note": "Iron sticks to a magnet. So, for a moment, do grey batons."
+  },
+  "gl-copper": {
+   "slot": "work",
+   "name": "Copper coil",
+   "mods": {
+    "might": 1,
+    "wits": 2
+   },
+   "note": "Copper carries electricity better than almost any other metal, apart from silver."
+  },
+  "gl-gyro": {
+   "slot": "work",
+   "name": "Gyroscope weight",
+   "mods": {
+    "grit": 2,
+    "nerve": 1
+   },
+   "note": "A spinning wheel fights being tipped over. So does Lee."
+  },
+  "gl-lens": {
+   "slot": "work",
+   "name": "Lens sight",
+   "mods": {
+    "wits": 2
+   },
+   "timing": 1.05,
+   "note": "A curved glass bends light so far things look near."
+  },
+  "gl-brass": {
+   "slot": "work",
+   "name": "Brass ratchet",
+   "mods": {
+    "might": 3
+   },
+   "note": "A ratchet turns one way only, so every push adds up."
+  },
+  "gl-quartz": {
+   "slot": "work",
+   "name": "Quartz tip",
+   "mods": {
+    "finesse": 3
+   },
+   "note": "Quartz is hard enough to scratch glass."
+  },
+  "gl-scute": {
+   "slot": "charm",
+   "name": "Mango's old scute",
+   "mods": {
+    "grit": 2
+   },
+   "note": "Turtles shed the thin outer layer of their shell plates. Mango left this one in the shed."
+  },
+  "gl-pompom": {
+   "slot": "charm",
+   "name": "Woolly pom-pom",
+   "mods": {
+    "heart": 1,
+    "nerve": 1
+   },
+   "note": "Loughlan approves."
+  },
+  "gl-feather": {
+   "slot": "charm",
+   "name": "Mountain eagle feather",
+   "mods": {
+    "finesse": 2
+   },
+   "timing": 1.05,
+   "note": "Found on the Cloudspire terraces."
+  },
+  "gl-pearl": {
+   "slot": "charm",
+   "name": "Tidewhistle pearl",
+   "mods": {
+    "heart": 2
+   },
+   "note": "An oyster coats a speck of grit in layer after layer of shell to make a pearl."
+  },
+  "gl-ember": {
+   "slot": "charm",
+   "name": "Lava glass bead",
+   "mods": {
+    "might": 1,
+    "presence": 1
+   },
+   "note": "Obsidian: lava that cooled too fast to grow crystals."
+  },
+  "gl-frostbead": {
+   "slot": "charm",
+   "name": "Felted frost bead",
+   "mods": {
+    "grit": 1,
+    "nerve": 2
+   },
+   "note": "Felt is wool squashed and rubbed until its fibres lock together."
+  }
+ }
 }

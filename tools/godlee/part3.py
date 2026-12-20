@@ -558,7 +558,7 @@ def add(G):
         # home
         actor("mum-v", PB, 13, 12, "mum", [say("mum", "Eat something green. I'll know if you don't.")], {"stage": "g31"}),
         actor("dad-v", PB, 19, 12, "dad", [say("dad", "Any giant eggs up there? Asking for a friend. The friend is me.")], {"stage": "g31"}),
-        actor("jude-v", PB, 15, 13, "jude", [say("jude", "Do the light! Do it on my head!"), n("Lee makes a tiny Spark hop onto Jude's hair. Jude screams with joy.")], {"stage": "g31"}),
+        actor("jude-v", PB, 15, 13, "jude", [say("jude", "Do the light! Do it on my head!"), n("Lee makes a tiny Spark hop onto Jude's hair. Jude screams with joy."), run("bsJude")], {"stage": "g31"}),
         actor("loughlan-v", PB, 14, 13, "loughlan", [n("Loughlan is wearing Granny's woolly hat. Nobody knows how he got it. Granny hasn't noticed.")], {"stage": "g31"}),
         actor("grandad-v", PB, 12, 14, "grandad", [say("grandad", "Lee! That's my cap you've got. Suits you better than it ever suited me."), say("grandad", "Did I tell you about the fourteenth hole?")], {"stage": "g31"}),
         actor("granny-v", PB, 13, 14, "granny", [say("granny", "Has he told you about the hole in one? Course he has."), n("Granny laughs so loud a pigeon falls off the roof.")], {"stage": "g31"}),

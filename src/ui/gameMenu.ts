@@ -79,7 +79,7 @@ export const ATTR_NOTES: Record<Attr, string> = {
   heart: "Care: healing, song, bonds with kith",
   presence: "Bearing: shaking a foe's nerve, persuading",
 };
-const KITH_NOTES: Partial<Record<Attr, string>> = { heart: "Loyalty: its bond with you", presence: "Bearing: how it carries itself" };
+const KITH_NOTES: Partial<Record<Attr, string>> = GODLEE ? { heart: "Loyalty: their bond with Lee", presence: "Bearing: how they carry themselves" } : { heart: "Loyalty: its bond with you", presence: "Bearing: how it carries itself" };
 
 const SLOT_NAME = GODLEE ? ({ work: "Gadget part", charm: "Lucky charm" } as const) : ({ work: "Working part", charm: "Charm" } as const);
 const SLOTS = ["work", "charm"] as const;
@@ -452,14 +452,14 @@ export class GameMenu {
     "Screen size": "How big everything is drawn. Auto makes it bigger on a TV (Edge on Xbox). Pick bigger if the words are hard to read from the sofa.",
     "Full screen": "Fills the whole screen, with no browser bar. Esc comes back out.",
     "Tilt to walk": "Phones and tablets: tilt the screen to walk, further to run. Off, or where tilt can't be read, drag on the left half of the screen instead.",
-    Controller: "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
+    Controller: GODLEE ? "Xbox controller: left stick or D-pad walk and move through lists. A talk, choose, and time your hits. B back (on the open world B opens this menu). X dance. Y party. LB notebook (auto battle in a fight). LT auto timing. RT hold to run. Menu opens this menu. On Xbox: hold the Menu button and choose 'Use game controls' first." : "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
   };
 
   private saveRows(): { label: string; sub: string; act: () => void }[] {
     const g = this.host.game, list = g.saves.list(), info = (s: Slot) => { const d = list.find((x) => x.slot === s); return d ? `${new Date(d.savedAt).toLocaleString()} · ${Math.floor(d.playSeconds / 3600)}h ${Math.floor((d.playSeconds % 3600) / 60)}m` : "Empty"; };
     const rows: { label: string; sub: string; act: () => void }[] = [];
     for (const s of ["1", "2", "3"] as Slot[]) rows.push({ label: `Save to slot ${s}`, sub: info(s), act: () => {
-      const go = () => { this.host.save(s); this.msg = `Saved to slot ${s}.`; sfx.pickup(); };
+      const go = () => { this.host.save(s); if (g.saves.failed) { this.msg = `Couldn't save to slot ${s}: this browser isn't keeping saves (private window, or storage full).`; sfx.bump(); } else { this.msg = `Saved to slot ${s}.`; sfx.pickup(); } };
       if (list.some((x) => x.slot === s)) { this.confirm = { text: `Save over slot ${s}?${say(" Enter to confirm, Esc to keep it.", "")}`, yes: go }; this.focus = "confirm"; } else go();
     } });
     for (const s of ["1", "2", "3", "auto"] as Slot[]) if (list.some((x) => x.slot === s)) rows.push({ label: s === "auto" ? "Load the last autosave" : `Load slot ${s}`, sub: info(s), act: () => {
@@ -670,9 +670,9 @@ export class GameMenu {
     const x = b.x + listW + 18, w = b.w - listW - 18, l = this.loadout(m.id), k = KEEPSAKES[m.id];
     let y = b.y;
     y += this.text(weaponName(m.id, l), x, y, fs + 5, "#fff4dc", true, w).height + 6;
-    y += this.text(`${k.name}. ${TIERS[l.tier].name}, ${l.tier + 1} of ${TIERS.length}. Blows x${weaponPower(l).toFixed(2)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 4;
+    y += this.text(GODLEE ? `Upgrade ${l.tier + 1} of ${TIERS.length}. Hits x${weaponPower(l).toFixed(2)}.  ·  Coin: ${g.coin}` : `${k.name}. ${TIERS[l.tier].name}, ${l.tier + 1} of ${TIERS.length}. Blows x${weaponPower(l).toFixed(2)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 4;
     const tech = techniques(m.id, l);
-    y += this.text(tech.length ? `Techniques: ${tech.join(", ")}` : GODLEE ? "No techniques yet." : "No techniques yet. A smith could reforge it.", x, y, fs - 1, "#bfae8e", false, w).height + 10;
+    y += this.text(GODLEE ? (l.tier < 4 ? "Traders in the towns can upgrade the wrench for coin, so every hit lands harder." : "Golden: as strong as a wrench can get.") : tech.length ? `Techniques: ${tech.join(", ")}` : "No techniques yet. A smith could reforge it.", x, y, fs - 1, "#bfae8e", false, w).height + 10;
     SLOTS.forEach((s, i) => {
       const f = l[s], on = (this.focus === "slots" || this.focus === "pick") && this.slot === i, rh = fs * (f && w < 400 ? 3.4 : 2) + 16;
       this.hit(x, y, w, rh, () => { this.slot = i; this.focus = this.focus === "slots" && this.slot === i ? "pick" : "slots"; this.pick = 0; }, on);
@@ -682,7 +682,7 @@ export class GameMenu {
     });
     if (this.focus === "pick") {
       const opts = this.pickOptions(), s = SLOTS[this.slot];
-      y += this.text(opts.length ? `Fit to the ${SLOT_NAME[s].toLowerCase()}:` : "Nothing spare fits here. Fittings are found, won and bought on the way.", x, y + 4, fs - 1, "#e0c070", true, w).height + 8;
+      y += this.text(opts.length ? `Fit to the ${SLOT_NAME[s].toLowerCase()}:` : GODLEE ? "Nothing spare fits here. Traders in each town sell gadget parts and lucky charms for coin." : "Nothing spare fits here. Fittings are found, won and bought on the way.", x, y + 4, fs - 1, "#e0c070", true, w).height + 8;
       opts.forEach((f, i) => {
         const on = i === this.pick, two = !!f && w < 420, rh = two ? fs * 2 + 14 : fs + 14;
         this.hit(x, y, w, rh, () => { this.pick = i; this.fit(i); }, on);
@@ -701,7 +701,8 @@ export class GameMenu {
 
   private drawItems(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const g = this.host.game, ids = itemsOwned(g.flags);
-    this.list(ids.map((id) => ({ label: `${ITEMS[id].name}  ×${owned(g.flags, id)}` })), b, listW, fs, "You carry nothing to use yet.");
+    this.list(ids.map((id) => ({ label: `${ITEMS[id].name}  ×${owned(g.flags, id)}` })), b, listW, fs, GODLEE ? `You carry nothing to use yet. Coin: ${g.coin}. Traders in each town sell salves.` : "You carry nothing to use yet.");
+    if (GODLEE && ids.length) this.text(`Coin: ${g.coin}`, b.x, b.y + b.h - fs - 4, fs, "#e0c070", true);
     const id = ids[this.i]; if (!id) return;
     const it = ITEMS[id], x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;

@@ -1,3 +1,4 @@
+import glStory from "../../data/godlee/story.json";
 import { describe, expect, it } from "vitest";
 import { SHOPS, buy, wareInfo } from "../../src/ui/shopPanel";
 import story from "../../data/story/towns.json";
@@ -23,6 +24,15 @@ describe("larger towns", () => {
     expect(buy(g, "bandage", 8)).toBe(true); expect(g.coin).toBe(12); expect(g.flags["have.bandage"]).toBe(1);
     expect(buy(g, "cord-silk", 70)).toBe(false); expect(g.coin).toBe(12);
     const keepers = story.actors.filter((a) => a.talk.some((t) => "shop" in t));
-    expect(keepers.map((a) => (a.talk.find((t) => "shop" in t) as { shop: string }).shop).sort()).toEqual(Object.keys(SHOPS).sort());
+    expect(keepers.map((a) => (a.talk.find((t) => "shop" in t) as { shop: string }).shop).sort()).toEqual(Object.keys(SHOPS).filter((k) => !k.startsWith("gl-")).sort());
+  });
+  it("God Lee: every trader is reachable, and wrench upgrades go in order", () => {
+    const txt = JSON.stringify(glStory, null, 1);
+    for (const k of Object.keys(SHOPS).filter((k) => k.startsWith("gl-"))) expect(txt.includes(`"shop": "${k}"`), k).toBe(true);
+    const g = { coin: 500, flags: {} as Record<string, number>, gear: {} as Record<string, { tier: number; branch?: string }> };
+    expect(buy(g, "up:2", 120)).toBe(false); expect(g.coin).toBe(500); // Tempered needs Mended first
+    expect(buy(g, "up:1", 40)).toBe(true); expect(g.gear.rhea.tier).toBe(1);
+    expect(buy(g, "up:2", 120)).toBe(true); expect(buy(g, "up:3:shepherd", 260)).toBe(true);
+    expect(g.gear.rhea).toEqual({ tier: 3, branch: "shepherd" }); expect(g.coin).toBe(80);
   });
 });
