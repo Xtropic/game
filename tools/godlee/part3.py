@@ -71,7 +71,7 @@ def add(G):
             n("All along the edge of Cloudspire, people come out of their houses to look. The lighthouse is lit."),
             say("nan", "Well. Look at that."),
             n("She turns to the round table in the middle of the room. Seven old chairs stand round it, thick with dust. She wipes one with her sleeve and sits."),
-            say("nan", "The Lantern Council. Once, seven people sat here and looked after all of Haloria. A keeper, a guard captain, a strategist, a quartermaster, a spymaster, a herald and a healer."),
+            say("nan", "The Lantern Council. Once, seven people sat here and looked after all of Haloria, every land in our world, from here to the far grey east. A keeper, a guard captain, a strategist, a quartermaster, a spymaster, a herald and a healer."),
             say("nan", "This one's the keeper's chair. I'll take it. The other six are empty. Fill them, Lee. Find people worth having."),
             chair("nan"),
             toast("The Lantern Council: fill its seven chairs."),
@@ -311,7 +311,7 @@ def add(G):
 
     # ---------------- Clanghammer ----------------
     S["toClang"] = [
-        fade("Down the mountain. Clanghammer."),
+        fade("Kade's sky-boat, down the mountain to Clanghammer."),
         sett(light="day"),
         goto(CH, 2, 11, "right"),
         mood("dread"),

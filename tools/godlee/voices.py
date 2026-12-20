@@ -19,8 +19,8 @@ STEPS = int(os.environ.get("STEPS", "16"))
 torch.set_num_threads(os.cpu_count() or 4)
 
 # speaker id in the story -> reference clip (refs/<ref>.wav)
-VOICE = {"rhea": "lee", "mum": "mum", "dad": "dad", "jude": "jude", "grandad": "grandad", "granny": "granny", "marisol": "marisol"}
-SPEED = {"dad": 0.92, "grandad": 0.92, "granny": 0.95, "lee": 1.0, "lee_x": 1.05, "jude": 1.0, "mum": 1.0, "marisol": 1.0}
+VOICE = {"": "narrator", "rhea": "lee", "mum": "mum", "dad": "dad", "jude": "jude", "grandad": "grandad", "granny": "granny", "marisol": "marisol"}
+SPEED = {"dad": 0.92, "grandad": 0.92, "granny": 0.95, "lee": 1.0, "lee_x": 1.05, "jude": 1.0, "mum": 1.0, "marisol": 1.0, "narrator": 0.92}
 
 def clean(t): return re.sub(r"\s+", " ", re.sub("[“”\"]", "", t)).strip()
 def fnv(s):
@@ -60,7 +60,7 @@ def trim(a):
 
 if __name__ == "__main__":
     from omnivoice import OmniVoice
-    todo = lines()
+    todo = sorted(lines(), key=lambda l: l[0] == "")  # family voices first, then the narrator, in story order
     only = set(filter(None, os.environ.get("ONLY", "").split(",")))
     if only: todo = [l for l in todo if l[0] in only]
     os.makedirs(OUT, exist_ok=True)

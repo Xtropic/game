@@ -534,6 +534,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (slot === "auto" && (this.runner.busy || this.dialog.open)) { this.pendingAuto = true; return; }
     const s = this.snapshot();
     this.game.saves.write(slot, { playSeconds: this.game.playSeconds, place: { map: s.map, x: s.x, y: s.y, facing: s.facing }, flags: { ...this.game.flags, follow: this.followers.map((f) => f.id).join(",") }, party: { ...this.game.party }, gear: { ...this.game.gear }, coin: this.game.coin, kith: structuredClone(this.game.kith) });
+    if (this.game.saves.failed) this.toast("Couldn't save the game! This browser isn't keeping saves.");
   }
 
   // ---- StoryHost: what the story asks the scene to do ----

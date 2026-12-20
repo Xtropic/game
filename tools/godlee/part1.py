@@ -96,7 +96,7 @@ S["shedLook"] = [
     n("On the shelf, Lee's globe, with a gold star stuck on Mongolia. Favourite country. No sea at all, and more horses than people."),
 ]
 S["tanks"] = [
-    n("Two tanks by the window. In the first, a colony of rubber ducky isopods trundles over a mossy log. Each one has a tiny face like a bath duck."),
+    n("Two of the big jars along the back wall are Lee's bug tanks. In the first, a colony of rubber ducky isopods trundles over a mossy log. Each one has a tiny face like a bath duck."),
     say(LEE, "Morning, ducks. Don't tell anyone, but you're my favourite crustaceans."),
     n("In the second tank, Mango the baby turtle is asleep on her rock, wearing a bit of lettuce like a hat."),
     iff({"not": "glMango"}, [
@@ -173,6 +173,7 @@ S["mayor"] = [
         say("mayor", "Ah! Young Lee! And what is... that?"),
         say(LEE, "The Lantern Launcher, Mayor. It throws a lantern higher than anyone's ever thrown one. By about four houses."),
         say("mayor", "Splendid, splendid. Leave it by the well with the other entries. Big Bertram Hobb has entered his arms again, of course."),
+        n("Big Bertram Hobb is the huge man by the well, with arms like hams and a woolly hat he never, ever takes off. Not even in summer."),
         say(LEE, "His arms?"),
         say("mayor", "He throws the lantern. With his arms. He's won six years running. Sundown, Lee. Don't be late."),
         n("A shriek from the bakery stall. A gang of gulls has landed on Mrs Crumb's lantern buns, and the biggest one has a whole bun in its beak."),
@@ -208,7 +209,7 @@ S["fisher"] = [
   ], [
     say("fisher", "Clear sky tonight. Good for lanterns. Good for falling stars too, my old mum used to say."),
     say(LEE, "They're not really stars. They're bits of space rock burning up in the air. Have you ever seen one land?"),
-    say("fisher", "Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning, the Moon's pulling it away."),
+    say("fisher", "Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning. The Moon pulls the sea into a bulge, and the bulge has gone round the other way."),
     iff({"not": "glWater"}, [
         say("fisher", "See them sea cliffs? Hard rock. And the sea's only water. But it's winning. The cliffs are always falling, a bit every winter."),
         say("fisher", "There was a wise old fellow, Laozi, a long way off and a long time ago. Said nothing's softer than water, and nothing beats it at wearing down the hard things."),
@@ -313,7 +314,7 @@ S["leaveTown"] = [
 S["backToTown"] = [goto("gl-puddlebrook", 30, 12, "left")]
 
 S["pathFight"] = [
-    n("Something rustles in the gorse. Three pairs of yellow eyes. Thornpups, all prickles and bad temper, and they want Lee's buns."),
+    n("Something rustles in the gorse. Three pairs of yellow eyes. Thornpups, all prickles and bad temper, and they can smell the lantern buns from the bakery stall on Lee's clothes."),
     {"battle": "gl-thornpups", "win": [
         n("The last thornpup squeaks and scrambles back into the gorse with half a bun."),
         say(LEE, "Good boy, Charlee. Which way did it go?"),
@@ -327,7 +328,7 @@ S["fromQuarry"] = [goto("gl-cliffpath", 32, 4, "left")]
 
 S["quarryEnter"] = [
     mood("dread"),
-    n("The old quarry. Nobody has cut stone here since Granny was little. The Launcher lies on its side by the rim, still smoking, still in one piece."),
+    n("The old quarry. Nobody has cut stone here for a hundred years. The Launcher lies on its side by the rim, still smoking, still in one piece."),
     say(LEE, "There you are! Not even a dent. I am a genius."),
     n("Charlee isn't looking at the Launcher. He's looking up."),
     stage("g6"),
@@ -348,7 +349,7 @@ S["star"] = [
     choose("The star is humming.",
            opt("Pick it up", [n("Lee picks it up.")]),
            opt("Poke it with a stick first", [n("Lee pokes it with a stick. Nothing happens. He picks it up.")])),
-    n("For one heartbeat the light runs up Lee's arms like warm water. His hair stands on end. Charlee's ears stand on end."),
+    n("At the same moment, Charlee shoves his nose in and licks the stone. For one heartbeat the light runs up Lee's arms like warm water, and up Charlee's whiskers too. Lee's hair stands on end. Charlee's ears stand on end."),
     n("Then it's gone. The stone in his hand is grey and cold and ordinary."),
     sett(glStar=True),
     say(LEE, "Oh. It went out."),
@@ -492,6 +493,7 @@ S["afterBurst"] = [
     mood("dread"),
     n("Lee doesn't remember the next part. Not properly."),
     n("He remembers Charlee yelping. He remembers something huge and hot and gold coming up out of his chest like a sunrise. He remembers Skarra's face, for one second, looking scared."),
+    n("For a few seconds, Lee was something else: blazing gold, lifted right off his feet, his tweed cap shining like a halo."),
     n("Then light. Everywhere. The grey ship lurching away into the clouds, smoking. The scouts running."),
     n("And the old stone well in the middle of the square, a hundred years old, cracking straight down the middle, its little roof sliding slowly into the street."),
     sett(glWellBroken=True),

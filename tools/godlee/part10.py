@@ -75,7 +75,7 @@ def add(G):
             n("At the very top of the Spire, beside a pool of grey light, Lord Umbrax is waiting."),
             say("umbrax", "Orla. Daddy. Jude. Loughlan. Granny. Grandad. Nan Tilly. I know all their names, boy. Every one of them, I can turn grey."),
             say(LEE, "You can't. Light can only be given. You taught me that, really. You and Nan."),
-            n("Behind Lee, one by one, the seven lanterns of the council float up the stairs. And a golden dog stands at his side."),
+            n("Behind Lee, one by one, the council's seven lanterns come floating up the stairwell, carried on the warm air from Nan's fire below. And a golden dog stands at his side."),
             iff(KADE_WITH, [{"battle": "gl-umbrax-k", "win": [run("umbraxEnd")]}], [{"battle": "gl-umbrax", "win": [run("umbraxEnd")]}]),
         ]),
     ]
@@ -126,11 +126,11 @@ def add(G):
         n("Puddlebrook holds a second Lantern Night. The bunting is up. The square is packed. The grey has gone from Mrs Crumb's blue door, and she's painted it again anyway, bluer than ever."),
         n("And the old well is back in the middle of the square, rebuilt stone by stone by half the town. One new stone near the top has a little lightning bolt carved into it."),
         sett(glWellBroken=False),
-        n("Hetty from Greyford is here, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."),
+        n("Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."),
         iff({"flag": "glSkyeHome"}, [
             n("At his gate, Mr Pottle and his daughter do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""),
         ], [
-            n("At his gate, Mr Pottle sits by his daughter's chair. Her eyes flicker open. She looks at him. Then, slowly, she tips a hat that isn't there."),
+            n("At his gate, Mr Pottle sits by his daughter's chair. Skye has slept for a week, ever since the bridge. Now her eyes flicker open. She looks at him. Then, slowly, she tips a hat that isn't there."),
             n("Then they do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""),
         ]),
     ]

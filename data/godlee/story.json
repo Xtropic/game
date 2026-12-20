@@ -8678,7 +8678,7 @@
   "tanks": [
    {
     "say": "",
-    "text": "Two tanks by the window. In the first, a colony of rubber ducky isopods trundles over a mossy log. Each one has a tiny face like a bath duck."
+    "text": "Two of the big jars along the back wall are Lee's bug tanks. In the first, a colony of rubber ducky isopods trundles over a mossy log. Each one has a tiny face like a bath duck."
    },
    {
     "say": "rhea",
@@ -8974,6 +8974,10 @@
       "text": "\"Splendid, splendid. Leave it by the well with the other entries. Big Bertram Hobb has entered his arms again, of course.\""
      },
      {
+      "say": "",
+      "text": "Big Bertram Hobb is the huge man by the well, with arms like hams and a woolly hat he never, ever takes off. Not even in summer."
+     },
+     {
       "say": "rhea",
       "text": "\"His arms?\""
      },
@@ -9108,7 +9112,7 @@
      },
      {
       "say": "fisher",
-      "text": "\"Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning, the Moon's pulling it away.\""
+      "text": "\"Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning. The Moon pulls the sea into a bulge, and the bulge has gone round the other way.\""
      },
      {
       "if": {
@@ -9480,7 +9484,7 @@
   "pathFight": [
    {
     "say": "",
-    "text": "Something rustles in the gorse. Three pairs of yellow eyes. Thornpups, all prickles and bad temper, and they want Lee's buns."
+    "text": "Something rustles in the gorse. Three pairs of yellow eyes. Thornpups, all prickles and bad temper, and they can smell the lantern buns from the bakery stall on Lee's clothes."
    },
    {
     "battle": "gl-thornpups",
@@ -9534,7 +9538,7 @@
    },
    {
     "say": "",
-    "text": "The old quarry. Nobody has cut stone here since Granny was little. The Launcher lies on its side by the rim, still smoking, still in one piece."
+    "text": "The old quarry. Nobody has cut stone here for a hundred years. The Launcher lies on its side by the rim, still smoking, still in one piece."
    },
    {
     "say": "rhea",
@@ -9617,7 +9621,7 @@
    },
    {
     "say": "",
-    "text": "For one heartbeat the light runs up Lee's arms like warm water. His hair stands on end. Charlee's ears stand on end."
+    "text": "At the same moment, Charlee shoves his nose in and licks the stone. For one heartbeat the light runs up Lee's arms like warm water, and up Charlee's whiskers too. Lee's hair stands on end. Charlee's ears stand on end."
    },
    {
     "say": "",
@@ -10163,6 +10167,10 @@
    {
     "say": "",
     "text": "He remembers Charlee yelping. He remembers something huge and hot and gold coming up out of his chest like a sunrise. He remembers Skarra's face, for one second, looking scared."
+   },
+   {
+    "say": "",
+    "text": "For a few seconds, Lee was something else: blazing gold, lifted right off his feet, his tweed cap shining like a halo."
    },
    {
     "say": "",
@@ -11236,7 +11244,7 @@
          },
          {
           "say": "wren",
-          "text": "\"Mammals! They make milk for their young, and every one has hair, even whales, a few whiskers at least. This thornpup's an orphan. She's yours.\""
+          "text": "\"Mammals! They make milk for their young, and every one has hair, even whales, a few whiskers at least. This thornpup's an orphan. Not all thornpups are grumpy like the ones on the cliff path: raised kindly, they're as soft as kittens. She's yours.\""
          },
          {
           "set": {
@@ -11769,6 +11777,14 @@
      },
      {
       "say": "herald",
+      "text": "\"Welcome to the Grand Clash! Our champion three years running, BRAKK, waits in the final for whoever survives!\""
+     },
+     {
+      "say": "",
+      "text": "Up in the stands, Pip is sitting on Kade's shoulders, waving a little flag at Charlee."
+     },
+     {
+      "say": "herald",
       "text": "\"First round! From Cloudspire, Fen Spindle and his famous fighting beetle! And from Puddlebrook... the lightbulb kid!\""
      },
      {
@@ -11880,6 +11896,10 @@
           "text": "\"Friends.\""
          },
          {
+          "say": "herald",
+          "text": "\"Your new Grand Clash champion... the lightbulb kid from Puddlebrook!\""
+         },
+         {
           "run": "raid"
          }
         ]
@@ -11912,6 +11932,10 @@
          {
           "say": "brakk",
           "text": "\"That was a trick. I won't forget it, lightbulb. I won't forget it at all.\""
+         },
+         {
+          "say": "herald",
+          "text": "\"Your new Grand Clash champion... the lightbulb kid from Puddlebrook!\""
          },
          {
           "run": "raid"
@@ -12411,7 +12435,7 @@
      },
      {
       "say": "nan",
-      "text": "\"The Lantern Council. Once, seven people sat here and looked after all of Haloria. A keeper, a guard captain, a strategist, a quartermaster, a spymaster, a herald and a healer.\""
+      "text": "\"The Lantern Council. Once, seven people sat here and looked after all of Haloria, every land in our world, from here to the far grey east. A keeper, a guard captain, a strategist, a quartermaster, a spymaster, a herald and a healer.\""
      },
      {
       "say": "nan",
@@ -13341,7 +13365,7 @@
   ],
   "toClang": [
    {
-    "fade": "Down the mountain. Clanghammer."
+    "fade": "Kade's sky-boat, down the mountain to Clanghammer."
    },
    {
     "set": {
@@ -14390,7 +14414,7 @@
    },
    {
     "say": "doldrum",
-    "text": "\"A grey ship came. Its drill cracked the float chambers under the shell, and they're filling with water. Its troopers locked themselves in the bell tower, and the bell's gone silent. We go down a finger's width every day.\""
+    "text": "\"A grey ship came. Its drill cracked the float chambers under the shell, and they're filling with water. The ship's still tied to the east side of the shell, bold as brass. Its troopers locked themselves in the bell tower, and the bell's gone silent. We go down a finger's width every day.\""
    },
    {
     "say": "rhea",
@@ -14581,6 +14605,10 @@
      {
       "say": "",
       "text": "She pulls out a crumpled sheet. Most of it is lists of barrels. But one line says: ONE PASSENGER, SMALL, YELLOW COAT. TO THE GLOAM."
+     },
+     {
+      "say": "clatter",
+      "text": "\"The Gloam. The grey land far to the east, past the edge of every map. Nobody who goes there comes back.\""
      },
      {
       "say": "",
@@ -14947,7 +14975,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"Who has? Whose eyes?\""
+    "text": "\"It's Nan's writing again. About a baby. Who has? Whose eyes?\""
    },
    {
     "say": "",
@@ -15933,6 +15961,10 @@
      {
       "say": "slag",
       "text": "\"Clever, isn't it? Wasn't my idea. Skarra's. She's clever.\""
+     },
+     {
+      "say": "",
+      "text": "Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley."
      },
      {
       "if": {
@@ -16952,8 +16984,12 @@
       "text": "\"My grandmother's grandmother put her door to the south. You're quick, lightbulb.\""
      },
      {
+      "say": "rhea",
+      "text": "\"And the wind here blows from the north. So last night's blizzard drove your hounds south and east, downwind. If they ran from it, they went that way.\""
+     },
+     {
       "say": "",
-      "text": "Charlee is nose-down in the snow by the kennels, snuffling. He sneezes, then sets off towards the east edge of camp, tail straight out."
+      "text": "Lee points south-east. Charlee puts his nose down in the snow on that side of the kennels, snuffles, sneezes, and sets off towards the east edge of camp, tail straight out."
      },
      {
       "say": "rhea",
@@ -17241,7 +17277,7 @@
    },
    {
     "say": "",
-    "text": "The realms have joined together at last. Lee should feel like a hero. He doesn't. He looks at Charlee, limping, and at Kade, limping, and he doesn't feel like one at all."
+    "text": "Lee should feel like a hero. He doesn't. He looks at Charlee, limping, and at Kade, limping, and he doesn't feel like one at all."
    },
    {
     "set": {
@@ -17678,7 +17714,7 @@
    },
    {
     "say": "",
-    "text": "Grey troopers pour off the ships and up the cliff path. Nan runs out of her cottage with a frying pan."
+    "text": "Grey troopers pour off the ships and up the cliff path. Nan runs out of the lighthouse door with a frying pan."
    },
    {
     "say": "nan",
@@ -17884,7 +17920,7 @@
        },
        {
         "say": "",
-        "text": "Skarra moves faster than anyone has ever seen anyone move. She grabs Charlee by the scruff, and the star-stone from Lee's bag, and is down the stair before Lee can blink."
+        "text": "Skarra moves faster than anyone has ever seen anyone move. She grabs Charlee by the scruff, star-stone still in his mouth, and is down the stair before Lee can blink."
        },
        {
         "say": "kade",
@@ -18109,11 +18145,11 @@
      },
      {
       "say": "nan",
-      "text": "\"The night the star fell, who got to it first?\""
+      "text": "\"The night the star fell, who touched it the same moment you did?\""
      },
      {
       "say": "rhea",
-      "text": "\"...Charlee. Charlee did. He had his paws on it before I'd even climbed down.\""
+      "text": "\"...Charlee. His nose was on it the same second as my hand.\""
      },
      {
       "say": "nan",
@@ -18583,6 +18619,19 @@
       "toast": "Underroot will stand with the lighthouse."
      },
      {
+      "say": "rootwarden",
+      "text": "\"And take one of these for the road. A foxfire woodlouse. It nibbles our glowing mushrooms, and a little of the glow stays in its shell. Handy in the dark.\""
+     },
+     {
+      "kith": {
+       "species": "glass-delver",
+       "level": 14,
+       "id": "gl-foxlouse",
+       "name": "Lantern",
+       "temperament": "steady"
+      }
+     },
+     {
       "stage": "g83"
      },
      {
@@ -18692,6 +18741,10 @@
     "text": "Kade's compass is twitching. The needle isn't pointing north at all now. It's pointing at one particular spot in the wall, and quivering."
    },
    {
+    "say": "rhea",
+    "text": "\"Kade tuned it to the wall's one weak spot. That's why he left it for me.\""
+   },
+   {
     "say": "",
     "text": "There, low down, almost invisible: a hairline crack, just wide enough for one person. Or one dog."
    },
@@ -18753,7 +18806,7 @@
    },
    {
     "say": "",
-    "text": "There is no colour in the Gloam. None. The ground is grey, the sky is grey, the towers are smooth grey slabs with needles on top that hum. Even the air tastes grey."
+    "text": "There is no colour in the Gloam. None. The ground is grey, the sky is grey, the towers are smooth grey slabs with needles on top that hum. Even the air tastes grey. The only colour left is the Armada's red pennants, snapping on the towers like a warning."
    },
    {
     "say": "",
@@ -19007,6 +19060,19 @@
    },
    {
     "say": "",
+    "text": "Something small flutters out of an empty cage: a moth, grey as ash. It lands on Lee's cap, and slowly, from the wings inward, it turns gold."
+   },
+   {
+    "kith": {
+     "species": "mistwing",
+     "level": 16,
+     "id": "gl-goldmoth",
+     "name": "Glim",
+     "temperament": "bold"
+    }
+   },
+   {
+    "say": "",
     "text": "Kade holds her and looks at Lee over the top of her head. He opens his mouth. Nothing comes out at all."
    },
    {
@@ -19161,7 +19227,7 @@
      },
      {
       "say": "",
-      "text": "Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam: Nan, Brakk, Ami, Snooze, Clatter, the Mayor. And at the front, in his good coat, Mr Pottle."
+      "text": "Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam through the gap in the grey wall: every friend who ever sat at Nan's round table, with Nan at their head. And at the front, in his good coat, Mr Pottle."
      },
      {
       "say": "",
@@ -19178,6 +19244,10 @@
      {
       "say": "pottle",
       "text": "\"Skye. It's Dad. You used to copy me at the gate. Every morning. Do you remember? Tip, hop, hop, spin.\""
+     },
+     {
+      "say": "",
+      "text": "Lee suddenly understands the door in the Gloam. Skarra made its password her old garden-gate routine. Some part of her wanted to be found."
      },
      {
       "choose": "Skarra is shaking. What does Lee do?",
@@ -19460,7 +19530,7 @@
      },
      {
       "say": "",
-      "text": "The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the colours no human eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."
+      "text": "The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the light no human eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."
      },
      {
       "say": "",
@@ -19777,7 +19847,7 @@
      },
      {
       "say": "",
-      "text": "Behind Lee, one by one, the seven lanterns of the council float up the stairs. And a golden dog stands at his side."
+      "text": "Behind Lee, one by one, the council's seven lanterns come floating up the stairwell, carried on the warm air from Nan's fire below. And a golden dog stands at his side."
      },
      {
       "if": {
@@ -19980,7 +20050,7 @@
    },
    {
     "say": "",
-    "text": "Hetty from Greyford is here, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."
+    "text": "Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."
    },
    {
     "if": {
@@ -19995,7 +20065,7 @@
     "else": [
      {
       "say": "",
-      "text": "At his gate, Mr Pottle sits by his daughter's chair. Her eyes flicker open. She looks at him. Then, slowly, she tips a hat that isn't there."
+      "text": "At his gate, Mr Pottle sits by his daughter's chair. Skye has slept for a week, ever since the bridge. Now her eyes flicker open. She looks at him. Then, slowly, she tips a hat that isn't there."
      },
      {
       "say": "",

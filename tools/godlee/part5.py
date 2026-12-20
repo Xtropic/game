@@ -270,6 +270,7 @@ def add(G):
             say("slag", "Sergeant Slag. Heat collection. Don't mind us, we'll be done by morning. Then your little valley can freeze."),
             say(LEE, "You turned two clans against each other so they'd blame each other instead of you."),
             say("slag", "Clever, isn't it? Wasn't my idea. Skarra's. She's clever."),
+            n("Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley."),
             iff({"flag": "glBrakkSoft"}, [
                 say("brakk", "I fight for Emberglen. Not for you, lightbulb. Just so we're clear."),
             ], [

@@ -214,7 +214,7 @@ def add(G):
                         "Good choice. There are more kinds of beetle than any other animal. Here: a click beetle. Flip it on its back and it jumps right way up with a snap."),
                    kind("Whiskers: furry, warm-blooded critters", "whiskers", "reedcat", "Bramble",
                         "Whiskers. Fluffy, warm-blooded, a bit bitey.",
-                        "Mammals! They make milk for their young, and every one has hair, even whales, a few whiskers at least. This thornpup's an orphan. She's yours."),
+                        "Mammals! They make milk for their young, and every one has hair, even whales, a few whiskers at least. This thornpup's an orphan. Not all thornpups are grumpy like the ones on the cliff path: raised kindly, they're as soft as kittens. She's yours."),
                    kind("Scalies: reptiles and amphibians", "scalies", "fen-wadeskin", "Newtly",
                         "Scalies. Like Mango, my turtle at home.",
                         "Reptiles and amphibians. An amphibian starts life in water and grows lungs later. This newt can regrow a lost leg, bones and all."),
@@ -346,6 +346,8 @@ def add(G):
             ], [
                 n("Lee looks up at the stands. Thousands of faces, and not one of them is from home."),
             ]),
+            say("herald", "Welcome to the Grand Clash! Our champion three years running, BRAKK, waits in the final for whoever survives!"),
+            n("Up in the stands, Pip is sitting on Kade's shoulders, waving a little flag at Charlee."),
             say("herald", "First round! From Cloudspire, Fen Spindle and his famous fighting beetle! And from Puddlebrook... the lightbulb kid!"),
             say("fen", "Bugs are science, you know. Proper science. My beetle's going to science you right off the sand."),
             {"battle": "gl-clash1", "win": [
@@ -375,6 +377,7 @@ def add(G):
                        n("Brakk goes down on one knee in the sand. Then he laughs, a huge rumbly laugh, and holds out an enormous hand."),
                        say("brakk", "Fair and square. Nobody's done that in three years. Friends, lightbulb?"),
                        say(LEE, "Friends."),
+                       say("herald", "Your new Grand Clash champion... the lightbulb kid from Puddlebrook!"),
                        run("raid"),
                    ]},
                ]),
@@ -385,6 +388,7 @@ def add(G):
                    {"battle": "gl-brakk-trick", "win": [
                        n("The crowd cheers. Brakk gets up slowly, spitting sand, and looks at the rope, and then at Lee."),
                        say("brakk", "That was a trick. I won't forget it, lightbulb. I won't forget it at all."),
+                       say("herald", "Your new Grand Clash champion... the lightbulb kid from Puddlebrook!"),
                        run("raid"),
                    ]},
                ])),

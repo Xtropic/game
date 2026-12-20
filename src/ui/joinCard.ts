@@ -17,7 +17,7 @@ import { paintedImage } from "../battle/painted";
 /** God Lee's own creature words: what each critter is, by its id first, then by its kind. */
 const GL_KIND: Record<string, string> = {
   "gl-starwing": "Starwing: a creature nobody in Haloria has ever seen before", "gl-crab": "glass crab", "gl-puffwing": "puffwing chick",
-  "gl-steamwing": "steamwing", "gl-fogbeetle": "fog beetle",
+  "gl-steamwing": "steamwing", "gl-fogbeetle": "fog beetle", "gl-foxlouse": "foxfire woodlouse", "gl-goldmoth": "gold moth",
   "glass-delver": "click beetle", reedcat: "thornpup", "fen-wadeskin": "newt", mistwing: "sky-finch",
 };
 /** A God Lee critter's kind, in words. */

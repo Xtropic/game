@@ -39,9 +39,11 @@ export function migrate(raw: { version?: number } & Record<string, unknown>): Sa
 export class SaveStore {
   constructor(private kv: KV, private prefix = EDITION === "godlee" ? "godlee.save." : "lull.save.") {}
 
+  /** True when the last write didn't reach storage. */
+  failed = false;
   write(slot: Slot, data: Omit<SaveData, "version" | "savedAt">, now = new Date()): SaveData {
     const full: SaveData = { ...data, version: SAVE_VERSION, savedAt: now.toISOString() };
-    this.kv.setItem(this.prefix + slot, JSON.stringify(full));
+    try { this.kv.setItem(this.prefix + slot, JSON.stringify(full)); this.failed = false; } catch { this.failed = true; } // storage full or blocked: say so, don't crash
     return full;
   }
 
@@ -81,6 +83,8 @@ export class MemoryKV implements KV {
   removeItem(k: string) { this.m.delete(k); }
 }
 
+/** False when this browser won't keep saves (storage blocked): the title screen warns the player. */
+export let storageOk = true;
 export function browserKV(): KV {
-  try { const t = "__lull_test"; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch { return new MemoryKV(); }
+  try { const t = "__lull_test"; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch { storageOk = false; return new MemoryKV(); }
 }

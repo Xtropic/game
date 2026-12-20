@@ -111,7 +111,7 @@ def add(G):
         n("Then the sun goes behind something. Not a cloud. A grey ship, coming out of the haze. Then another. Then four more."),
         mood("tension"),
         sett(light="ash"),
-        n("Grey troopers pour off the ships and up the cliff path. Nan runs out of her cottage with a frying pan."),
+        n("Grey troopers pour off the ships and up the cliff path. Nan runs out of the lighthouse door with a frying pan."),
         say("nan", "Everyone into the tower! NOW!"),
         n("Orla grabs Jude. Daddy grabs the picnic basket, then drops it and grabs the deckchair, then drops that and grabs Jude too. But the pram, with Loughlan in it, is still on the grass."),
         stage("g72"),
@@ -169,7 +169,7 @@ def add(G):
                ]),
                opt("Refuse", [
                    say(LEE, "No. I'm not going anywhere with you."),
-                   n("Skarra moves faster than anyone has ever seen anyone move. She grabs Charlee by the scruff, and the star-stone from Lee's bag, and is down the stair before Lee can blink."),
+                   n("Skarra moves faster than anyone has ever seen anyone move. She grabs Charlee by the scruff, star-stone still in his mouth, and is down the stair before Lee can blink."),
                    say("kade", "Lee, I'm sorry! She'll give him back when you give up the Light yourself! That's what they said! I'm SORRY!"),
                    n("Kade runs down after her. Charlee's barking gets fainter, and fainter, and stops."),
                    sett(glRefusedKade=True),
