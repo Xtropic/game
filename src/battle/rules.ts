@@ -125,6 +125,8 @@ export interface BattleState {
   spark?: Spark;
   /** God Lee: how hard foes hit (difficulty), whether Charlee's once-a-fight move is spent, and whether he sniffed out their plans. */
   foeDmg?: number; partnerUsed?: boolean; sniffed?: boolean;
+  /** God Lee's lighthouse works: how much harder gadgets hit, whether the watchtower reads every plan, council calls a fight and how many are used. */
+  hqGadget?: number; hqSight?: boolean; hqCalls?: number; councilUsed?: number;
 }
 
 /**
@@ -298,7 +300,7 @@ const quickestFirst = (us: Unit[]): Unit[] => us.map((u, i) => ({ u, i })).sort(
 /** Units that take their own turns, quickest first: bonded kith act off their partner's turns instead. */
 export const fighters = (s: BattleState, side: Side): Unit[] => quickestFirst(sideOf(s, side).filter((u) => alive(u) && !u.bonded));
 /** How much of a foe's next move the party can see (party.read). */
-export const intentRead = (s: BattleState, f: Unit): 0 | 1 | 2 => s.sniffed || s.spark && FORMS[formOf(s, s.spark.hero)].sight ? 2 : party.read(Math.max(0, ...fighters(s, "ally").map((u) => statsOf(u).wits)), statsOf(f));
+export const intentRead = (s: BattleState, f: Unit): 0 | 1 | 2 => s.sniffed || s.hqSight || s.spark && FORMS[formOf(s, s.spark.hero)].sight ? 2 : party.read(Math.max(0, ...fighters(s, "ally").map((u) => statsOf(u).wits)), statsOf(f));
 /** How far ahead a foe must be on initiative to strike before the whole party. */
 export const FIRST_STRIKE_MARGIN = 3;
 
@@ -420,12 +422,13 @@ function addBond(s: BattleState, n: number, ev: BattleEvent[]): void {
   if (was < 100 && s.bond >= 100) ev.push({ t: "bondReady" });
 }
 
-function damage(book: SkillBook, u: Unit, k: string, t: Unit, g: Grade, rng: Rng, range?: [number, number]): { amt: number; tags: string[] } {
+function damage(book: SkillBook, u: Unit, k: string, t: Unit, g: Grade, rng: Rng, range?: [number, number], s0?: BattleState): { amt: number; tags: string[] } {
   let m = gradeMult(g); const tags: string[] = [];
   m *= party.power(statsOf(u), statsOf(t), book[k].kind === "ranged" ? "ranged" : "melee") * u.weapon;
   if (t.stunned) { m *= u.stats ? party.ambush(u.stats) : 1.4; tags.push("Ambush"); }
   if (u.steady) { m *= 1.5; u.steady = false; tags.push("Steadied"); }
   if (t.brittle) { m *= 1.5; tags.push("Cracked"); }
+  if (s0 && s0.hqGadget && u.id === s0.spark?.hero && book[k].kind === "ranged") m *= s0.hqGadget; // the workshop's better gadgets
   return { amt: Math.round(roll(rng, range ?? book[k].dmg ?? [1, 1]) * m), tags };
 }
 
@@ -529,12 +532,12 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
   switch (sk.kind) {
     case "melee": case "ranged": case "pounce": {
       if (ally) {
-        const d = damage(book, u, k, t, g, rng);
+        const d = damage(book, u, k, t, g, rng, undefined, s);
         let landed = hit(s, u, t, d.amt, d.tags, ev, rng), last = g;
         if (sk.hits && sk.hits > 1) { // a combo string: every beat after the first lands only if the one before was good
           let n = 1;
           for (let i = 1; i < sk.hits && isGood(grades[i - 1] ?? "none") && alive(landed); i++) {
-            const gi = grades[i] ?? "none", b = damage(book, u, k, landed, gi, rng, sk.beat);
+            const gi = grades[i] ?? "none", b = damage(book, u, k, landed, gi, rng, sk.beat, s);
             landed = hit(s, u, landed, Math.max(1, b.amt), [], ev, rng); n++; last = gi;
           }
           if (n > 1) ev.push({ t: "combo", by: u.id, n });
@@ -849,7 +852,8 @@ export function councilFits(c: string, def: BattleDef): boolean {
   return def.units.some((u) => u.id === "rhea" && u.side === "ally");
 }
 function councilCall(s: BattleState, u: Unit, k: string, t: Unit, rng: Rng, ev: BattleEvent[]): void {
-  for (const c of Object.keys(s.pack)) if (c.startsWith("council.")) s.pack[c] = 0;
+  s.councilUsed = (s.councilUsed ?? 0) + 1; s.pack[k] = 0;
+  if (s.councilUsed >= (s.hqCalls ?? 1)) for (const c of Object.keys(s.pack)) if (c.startsWith("council.")) s.pack[c] = 0; // the council hall lets more than one answer
   const foes = fighters(s, "foe"), allies = sideOf(s, "ally").filter(alive);
   switch (k) {
     case "council.nan": {

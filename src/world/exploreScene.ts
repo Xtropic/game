@@ -12,6 +12,7 @@ import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, TRAVEL_MOST, autoJoins, companyUnits, critterLook, recruitAttrs } from "../edition/company";
+import { hqBattle, kennelBonus, towerScouting, yardBonus } from "../edition/hq";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { TILE, WILD, WorldMap, type MapFile } from "./map";
@@ -718,6 +719,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (!quiet && id !== "ash") this.joins.push(joinerFor(id, game.kith, this.story.cast));
     }
     f.company = have.join(",");
+    if (GODLEE) f.glRecruits = have.filter((id) => RECRUIT[id]).length; // the lighthouse works need people to run them
   }
 
   /** Nothing else is on screen or running: the menu can open. */
@@ -853,7 +855,8 @@ export class ExploreScene implements Scene, StoryHost {
 
   army(id: string, done: (won: boolean) => void): void {
     const base = ARMY_BATTLES[id]; if (!base) throw new Error(`no army battle ${id}`);
-    const def = this.withAllies(base);
+    let def = this.withAllies(base);
+    if (GODLEE && towerScouting(this.flags)) { const d = towerScouting(this.flags); def = { ...def, theirs: def.theirs.map((c) => ({ ...c, level: Math.max(1, (c.level ?? 6) - d) })) }; } // the watchtower scouted them
     const off = (pid: string) => ({ id: pid, name: this.story.cast[pid] ?? pid, attrs: PEOPLE[pid] ? attrsAt(pid, this.game.progress(pid).level, this.game.modsOf(pid)) : recruitAttrs(pid, this.game.progress("rhea").level) });
     const hero = this.hero(), pool = this.joinedIds().filter((p) => p !== hero && !this.game.kith[p] && (PEOPLE[p] || (GODLEE && RECRUIT[p]))).map(off); // God Lee: every recruit can lead a company
     this.game.scenes.push(new ArmyScene(def, pool, off(hero), (won, s) => {
@@ -943,7 +946,7 @@ export class ExploreScene implements Scene, StoryHost {
     let def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends and critter fight beside him
       const trav = this.travellers(), ck = trav.find((t) => t.kith && t.id !== "ash"), k = ck ? this.game.kith[ck.id] : undefined;
-      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, look: critterLook(ck.id, k.species), level: k.level } : null, this.game.levels().rhea ?? 1);
+      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, look: critterLook(ck.id, k.species), level: k.level + kennelBonus(this.flags) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
     const id = def.id;
@@ -957,6 +960,7 @@ export class ExploreScene implements Scene, StoryHost {
       escape: typeof which !== "string" || !!found.practice, // chance meetings on the road and practice rounds; never a fight the story needs
       songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0, sealed: GODLEE && !!this.flags.glSealed, cap: GODLEE ? capWorn(this.flags).id : undefined,
       onReaction: (name) => { this.game.flags[`combo.${name}`] = true; },
+      hq: GODLEE ? hqBattle(this.flags) : undefined,
       onDone: (r, s) => {
         for (const [k, n] of Object.entries(s.used)) if (ITEMS[k]) this.game.flags[`have.${k}`] = Math.max(0, Number(this.game.flags[`have.${k}`] ?? 0) - n);
         this.setHealth(afterBattle(s));

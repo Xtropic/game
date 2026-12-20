@@ -713,7 +713,7 @@ battles = {
 }
 import sys
 sys.path.insert(0, os.path.dirname(__file__))
-import part2, part3, part4, part5, part6, part7, part8, part9, part10, districts, hidden, interiors, company
+import part2, part3, part4, part5, part6, part7, part8, part9, part10, districts, hidden, interiors, company, hq
 part2.add(globals())
 part3.add(globals())
 part4.add(globals())
@@ -781,6 +781,7 @@ for a in actors:
         if a["id"] == "hb-market": a["name"] = "The market stall"
 assert all(any(a["id"] == k for a in actors) for k in TRADERS), "a trader is missing"
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
+hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
 
 story = {
     "id": "godlee",

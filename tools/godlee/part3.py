@@ -77,6 +77,8 @@ def add(G):
             say("nan", "And everyone who sits here can help you in a fight. Signal the lighthouse and one of us will answer. Just one, mind, each fight. We're busy people."),
             toast("Council call: in fights, the Council group lets one council member help, once a fight."),
             toast("The Lantern Council: fill its seven chairs."),
+            say("nan", "And the lighthouse itself can grow. My ledger's by the cottage door: workshops, a watchtower, a dock. It all costs coin, and it all needs people. Ask the good ones you meet to join us."),
+            toast("Nan's ledger (by the cottage door): build up the lighthouse with coin and recruits."),
             fade("That night."),
             sett(light="night"),
             n("The lamp throws big shadows of the clutter onto the curved white wall. Nan watches them turn."),

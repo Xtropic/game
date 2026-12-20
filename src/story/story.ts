@@ -15,6 +15,8 @@ export interface Cond {
   eq?: Record<string, Value>;
   /** Numbers that must be at least this much (an unset number counts as 0). */
   atLeast?: Record<string, number>;
+  /** God Lee: this flag holds the current stage (something already done this chapter; see the mark step). */
+  sameStage?: string;
   hero?: string;
   map?: string | string[];
 }
@@ -54,6 +56,8 @@ export type Step =
   | { shop: string }
   /** God Lee: everyone back to full health (the lighthouse sick bay). */
   | { heal: true }
+  /** Sets a flag to the current stage (once-a-chapter things; test it with the sameStage condition). */
+  | { mark: string }
   /** Opens the entry table of a kith tournament (data/kith/tournaments.json). */
   | { tourney: string }
   /** A one-on-one duel (data/battle/duels.json); win runs on a win or a yield, lose on a loss the story allows. */
@@ -115,6 +119,7 @@ export function holds(c: Cond | undefined, w: Where): boolean {
   if (list(c.not).some((f) => !!w.flags[f])) return false;
   if (c.eq && Object.entries(c.eq).some(([k, v]) => w.flags[k] !== v)) return false;
   if (c.atLeast && Object.entries(c.atLeast).some(([k, v]) => Number(w.flags[k] ?? 0) < v)) return false;
+  if (c.sameStage !== undefined && w.flags[c.sameStage] !== stage) return false;
   if (c.hero !== undefined && (w.flags.hero ?? "rhea") !== c.hero) return false;
   if (c.map !== undefined && !list(c.map).includes(w.map)) return false;
   return true;
@@ -218,6 +223,7 @@ export class StoryRunner {
     if ("menu" in st) { this.host.openPage?.(st.menu); return; }
     if ("shop" in st) { this.host.openPage?.(`shop:${st.shop}`); return; }
     if ("heal" in st) { this.host.healAll?.(); return; }
+    if ("mark" in st) { f[st.mark] = f.stage; this.host.changed(); return; }
     if ("tourney" in st) { this.host.openPage?.(`tourney:${st.tourney}`); return; }
     if ("loseKith" in st) { this.host.loseKith?.(st.loseKith); f[`lost.${st.loseKith}`] = true; this.host.changed(); return; }
     if ("kith" in st) { this.host.addKith?.(st.kith); f[`kith.${st.kith.id}`] = true; this.host.changed(); return; }

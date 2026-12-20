@@ -41,7 +41,7 @@ interface Qte { target: string; lead: number; t: number; mode: "hit" | "brace" |
 type Co = Generator<number | Qte, void, unknown>;
 
 export type BattleResult = "won" | "lost" | "fled" | "released";
-export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; /** God Lee: Nan's bracelet seals the Light away (no bursts, gadgets only). */ sealed?: boolean; /** God Lee: which cap floats over him as a halo (see edition/caps.ts). */ cap?: string; /** God Lee: a reaction went off (for the Combo Book). */ onReaction?: (name: string) => void; }
+export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; /** God Lee: Nan's bracelet seals the Light away (no bursts, gadgets only). */ sealed?: boolean; /** God Lee: which cap floats over him as a halo (see edition/caps.ts). */ cap?: string; /** God Lee: a reaction went off (for the Combo Book). */ onReaction?: (name: string) => void; /** God Lee: what the lighthouse works add (see edition/hq.ts). */ hq?: { hqGadget: number; hqSight: boolean; hqCalls: number }; }
 
 const readAuto = (): boolean => settings.get("autoTiming");
 
@@ -111,7 +111,7 @@ export class BattleScene implements Scene {
   constructor(private def: BattleDef, private book: SkillBook, private opts: BattleOptions = {}) {
     this.rng = opts.rng ?? Math.random;
     this.autoTiming = opts.autoTiming ?? readAuto();
-    this.s = createBattle(def, book, this.rng, opts.levels, opts.gear, opts.kith, opts.health, opts.pack); this.s.songBoost = opts.songBoost; this.light();
+    this.s = createBattle(def, book, this.rng, opts.levels, opts.gear, opts.kith, opts.health, opts.pack); this.s.songBoost = opts.songBoost; if (opts.hq) Object.assign(this.s, opts.hq); this.light();
     // each fighter's look follows their attributes (cast and owned kith); the rest are drawn as designed
     for (const u of this.s.units) {
       const k = u.kith ? opts.kith?.[u.id] : undefined, start = u.cast ? person(u.cast)?.level : undefined;
@@ -141,7 +141,7 @@ export class BattleScene implements Scene {
   private reset(): void {
     // after a loss the party falls back and binds its wounds: the retry starts as hurt as they came in, but never below half
     const back = Object.fromEntries(Object.entries(this.opts.health ?? {}).map(([k, v]) => [k, Math.max(RETRY_FLOOR, v)]));
-    this.s = createBattle(this.def, this.book, this.rng, this.opts.levels, this.opts.gear, this.opts.kith, back, this.opts.pack); this.s.songBoost = this.opts.songBoost; this.light();
+    this.s = createBattle(this.def, this.book, this.rng, this.opts.levels, this.opts.gear, this.opts.kith, back, this.opts.pack); this.s.songBoost = this.opts.songBoost; if (this.opts.hq) Object.assign(this.s, this.opts.hq); this.light();
     this.vis.clear(); this.fx = [];
     for (const u of this.s.units) this.vis.set(u.id, { ox: u.side === "ally" ? -70 : 80, oy: 0, kx: 0, hop: 0, fall: 0, flash: 0, pose: "run", run: 0, flee: false, out: false, fade: 1 });
     this.mode = "busy"; this.choice = null; this.qte = null;
