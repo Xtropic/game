@@ -1,6 +1,6 @@
 // God Lee: the screens for four minigames (rules in src/edition/minis.ts). Every one works from Input actions alone,
 // so a controller plays them as well as a keyboard; prompts use keyFor(). Each ends with onDone(rank), 0 if left early.
-import { Container, Graphics, Text } from "pixi.js";
+import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";
@@ -364,5 +364,84 @@ export class ShadowScene extends MiniScene {
     items.forEach((_, i) => { const k = s.topLit ? i : i - 1; if (k >= 0) this.icon(rd.options[k], lx + lw - 30, yy + per / 2 - 4, 13); yy += per; });
     this.foot.text = `${keyFor("move")} choose · ${keyFor("confirm")} pick · ${keyFor("cancel")} leave`;
     this.foot.x = (W - this.foot.width) / 2; this.foot.y = H - this.foot.height - 14;
+  }
+}
+
+// =============================================================== Leaf Catch (Cloudspire chore)
+/** Nan's chore on Cloudspire: catch falling leaves in a basket for 25 seconds. Leaves don't fall straight: they swing
+ *  side to side as the air tips them, so the trick is to move to where a leaf WILL be. Ends with the number caught. */
+export class LeafScene extends MiniScene {
+  readonly id = "mini-leaves";
+  private bg = new Sprite();
+  private back = new Graphics();
+  private t = 0; private left = 25; private caught = 0; private missed = 0;
+  private x = 0.5; private spawn = 0;
+  private leaves: { x0: number; y: number; amp: number; freq: number; ph: number; vy: number; col: number; rot: number }[] = [];
+  constructor(private rng: Rng, onDone: (caught: number) => void) { super(0, onDone); }
+  protected setup(): void {
+    this.view.addChildAt(this.back, 0); this.view.addChildAt(this.bg, 0);
+    const c = document.createElement("canvas"); c.width = 2; c.height = 256; const x = c.getContext("2d")!; const gr = x.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, "#5a8ec8"); gr.addColorStop(0.7, "#bcd8ec"); gr.addColorStop(1, "#f4e8c8"); x.fillStyle = gr; x.fillRect(0, 0, 2, 256);
+    this.bg.texture = Texture.from(c); this.fit();
+  }
+  resize(w: number, h: number): void { super.resize(w, h); this.fit(); }
+  private fit(): void {
+    const { W, H } = this; this.bg.width = W; this.bg.height = H;
+    this.back.clear();
+    // clouds below the mountain's edge, a tree on each side, the terrace grass
+    for (let i = 0; i < 9; i++) this.back.ellipse(((i * 0.137 + 0.05) % 1) * W, H * (0.55 + (i % 3) * 0.05), W * 0.12, H * 0.05).fill({ color: 0xffffff, alpha: 0.7 });
+    this.back.rect(0, H * 0.9, W, H * 0.1).fill(0x6a9a4a);
+    for (const tx of [W * 0.04, W * 0.96]) { this.back.rect(tx - W * 0.012, H * 0.25, W * 0.024, H * 0.66).fill(0x6a4a2a); this.back.circle(tx, H * 0.2, W * 0.09).fill(0x4a7a3a); this.back.circle(tx + W * 0.04, H * 0.27, W * 0.06).fill(0x5a8a40); }
+  }
+  update(dt: number): void {
+    if (this.gone) return;
+    const { W, H } = this; this.g.clear();
+    if (this.phase === "intro") {
+      this.intro("Leaf Catch", "Catch the falling leaves in the basket before they touch the ground.\nLeaves don't fall straight: they swing from side to side. Move to where a leaf is GOING to be.");
+      this.hud.text = this.hud.text.replace("Expert: 2 salves. Master: a cap.\n\n", "");
+      this.place();
+      if (this.ok()) { this.phase = "play"; sfx.join(); }
+      if (this.inp.wasPressed("cancel")) { this.phase = "play"; this.left = 0; }
+      return;
+    }
+    if (this.phase === "play") {
+      this.t += dt; this.left -= dt;
+      const sp = 0.75 * dt;
+      if (this.inp.isHeld("left")) this.x = Math.max(0.06, this.x - sp);
+      if (this.inp.isHeld("right")) this.x = Math.min(0.94, this.x + sp);
+      this.spawn -= dt;
+      if (this.spawn <= 0 && this.left > 1.5) { this.spawn = 0.55 + this.rng() * 0.45; this.leaves.push({ x0: 0.12 + this.rng() * 0.76, y: -0.05, amp: 0.05 + this.rng() * 0.07, freq: 1.6 + this.rng() * 1.2, ph: this.rng() * 6.28, vy: 0.16 + this.rng() * 0.06, col: [0xd8902a, 0xc0502a, 0xe8c040, 0x8aa040][Math.floor(this.rng() * 4)], rot: 0 }); }
+      const by = 0.86;
+      for (const l of this.leaves) {
+        l.y += l.vy * dt; const lx = l.x0 + Math.sin(this.t * l.freq + l.ph) * l.amp; l.rot = Math.cos(this.t * l.freq + l.ph) * 0.9;
+        if (l.y >= by - 0.02 && l.y <= by + 0.03 && Math.abs(lx - this.x) < 0.075) { l.y = 9; this.caught++; sfx.pickup(); }
+        else if (l.y > 1 && l.y < 2) { l.y = 9; this.missed++; }
+      }
+      this.leaves = this.leaves.filter((l) => l.y < 2);
+      if (this.left <= 0) { this.phase = "end"; this.leaves = []; sfx.join(); }
+    }
+    // leaves
+    for (const l of this.leaves) {
+      const lx = (l.x0 + Math.sin(this.t * l.freq + l.ph) * l.amp) * W, ly = l.y * H, r = Math.max(14, H * 0.032);
+      const c = Math.cos(l.rot), s = Math.sin(l.rot);
+      const pt = (px: number, py: number) => [lx + px * c - py * s, ly + px * s + py * c];
+      this.g.poly([...pt(-r * 1.4, 0), ...pt(0, -r * 0.6), ...pt(r * 1.4, 0), ...pt(0, r * 0.6)]).fill(l.col).stroke({ color: 0x5a3010, width: 1.5 });
+      this.g.moveTo(...(pt(-r * 1.4, 0) as [number, number])).lineTo(...(pt(r * 1.4, 0) as [number, number])).stroke({ color: 0x5a3010, width: 1 });
+    }
+    // basket
+    const bx = this.x * W, byy = 0.86 * H, bw = W * 0.075;
+    this.g.poly([bx - bw, byy, bx + bw, byy, bx + bw * 0.75, byy + H * 0.07, bx - bw * 0.75, byy + H * 0.07]).fill(0xa8783a).stroke({ color: 0x5a3a14, width: 3 });
+    for (let k = 1; k < 4; k++) this.g.moveTo(bx - bw + (k * bw) / 2, byy).lineTo(bx - bw * 0.75 + (k * bw * 0.75) / 2, byy + H * 0.07).stroke({ color: 0x6a4618, width: 2 });
+    this.g.ellipse(bx, byy, bw, H * 0.012).fill(0x6a4618);
+    if (this.phase === "play") {
+      this.hud.text = `Leaves caught: ${this.caught}     Time: ${Math.ceil(Math.max(0, this.left))}`;
+      this.foot.text = `${keyFor("left")} / ${keyFor("right")}: move the basket`;
+    } else {
+      this.g.rect(0, 0, W, H).fill({ color: 0, alpha: 0.5 });
+      this.hud.text = `Time's up!\n\nLee caught ${this.caught} leaves.${this.caught >= 20 ? " Nan's twenty, and more!" : this.caught >= 12 ? " Not bad at all." : " The rest blew off the mountain."}\n\n${this.press()} to carry on`;
+      this.foot.text = "";
+      if (this.ok() || this.inp.wasPressed("cancel")) { this.finish(this.caught); return; }
+    }
+    this.place();
   }
 }

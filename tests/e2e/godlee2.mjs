@@ -74,7 +74,11 @@ await expect("realised it's training", (s) => true);
 await put(5, 6, "down"); await walk("ArrowDown", 300); await read();
 await put(3, 20, "down"); await walk("ArrowDown", 300); await read();
 await expect("sky trail", (s) => s.map === "gl-skytrail");
-await put(13, 6, "right"); await walk("ArrowRight", 200); await choose(0); await read();
+await put(13, 6, "right"); await walk("ArrowRight", 200); await choose(0);
+// the leaf-catch minigame: start it, run the clock out, carry on
+await page.waitForFunction(() => window.__lull.game.scenes.top?.id === "mini-leaves", null, { timeout: 15000 });
+await tap("Enter", 300); await page.evaluate(() => { window.__lull.game.scenes.top.left = 0.2; }); await page.waitForTimeout(800); await tap("Enter", 300);
+await read();
 await expect("chores done: see Wren", (s) => s.stage === "g23");
 await put(1, 6, "left"); await walk("ArrowLeft", 300); await read();
 await put(4, 14, "left"); await tap("Enter"); await choose(0); await read();

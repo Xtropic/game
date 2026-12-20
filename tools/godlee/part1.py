@@ -727,6 +727,27 @@ districts.add(globals())
 hidden.add(globals())
 interiors.add(globals())
 
+# Brain Sparks (audit 9: choosing didn't matter in science questions): the right answer first time earns a Brain Spark
+# and 10 coin, once per question. The count shows in the notebook's Ranks page.
+QUIZ = [("chorePour", 1), ("choreLeaves", 0), ("lamp", 0), ("mayorHerald", 0), ("engine", 0), ("engineGo", 0), ("fog", 0),
+        ("brakkLH", 0), ("voyage", 0), ("floatHouse", 0), ("clatterHunt", 0), ("reservoir", 0), ("tansy", 0), ("socratic", 0),
+        ("still", 0), ("crossing", 0), ("gerDoors", 0), ("judeWhy", 0), ("roadStart", 0), ("lastDoor", 0), ("haldis", 0), ("sunkBell", 0)]
+def _spark(key):
+    return iff({"not": key}, [{"set": {key: True}}, {"add": {"brainSparks": 1}}, {"pay": -10, "then": []}, toast("Sharp thinking! +1 Brain Spark, +10 coin")])
+def _quiz(steps, name, right, seen):
+    for st in steps:
+        if not isinstance(st, dict): continue
+        if "choose" in st:
+            seen[0] += 1
+            st["options"][right]["do"].insert(0, _spark(f"bs.{name}.{seen[0]}"))
+            for o in st["options"]: _quiz(o["do"], name, right, seen)
+        for k in ("then", "else"):
+            if isinstance(st.get(k), list): _quiz(st[k], name, right, seen)
+_qn = 0
+for name, right in QUIZ:
+    seen = [0]; _quiz(S[name], name, right, seen); assert seen[0], name; _qn += seen[0]
+assert _qn >= 28, _qn
+
 # Traders (audit 10: coin had nothing to buy and the Gear tab stayed empty): each opens a stall from data/towns/shops.json.
 TRADERS = {"hb-market": "gl-market", "in-weaver": "gl-cloud", "lw-gears": "gl-clang", "in-netmaker": "gl-tide",
            "in-hotbread": "gl-ember", "in-brass": "gl-sun", "fl-fish": "gl-frost"}

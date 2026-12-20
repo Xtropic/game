@@ -48,7 +48,7 @@ import { World3D, type Around, type Fig } from "../three/world3d";
 import { BasePanel } from "../ui/basePanel";
 import { TrainingScene } from "../ui/trainingScene";
 import { DerbyScene } from "../ui/derbyScene";
-import { LightScene, PottleScene, ShadowScene, WhyScene } from "../ui/miniScenes";
+import { LeafScene, LightScene, PottleScene, ShadowScene, WhyScene } from "../ui/miniScenes";
 import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
@@ -573,6 +573,7 @@ export class ExploreScene implements Scene, StoryHost {
       }));
       return;
     }
+    if (id === "leaves") { this.game.scenes.push(new LeafScene(this.rng, (n) => { this.flags.glLeaves = n; done(); })); return; }
     const game = MINIGAMES.find((m) => m.id === id);
     if (!game) { done(); return; }
     const best = Number(this.flags[`rank.${id}`] ?? 0);

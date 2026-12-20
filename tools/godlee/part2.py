@@ -172,7 +172,9 @@ def add(G):
                        n("Faster just means missing faster. Lee stops, puffs, and watches one fall all the way down. Side to side. Side to side."),
                        n("Next time, he puts his hand where the leaf is going. It drops in, like it was posted."),
                    ])),
-            n("Twenty leaves. Charlee caught three more, and ate them."),
+            n("Time to try it for real."),
+            {"minigame": "leaves"},
+            n("Charlee caught three more, and ate them."),
             sett(glChoreLeaves=True), run("choreDone"),
         ], [n("Leaves are spinning down off the trees. Lee could catch them in his sleep now.")]),
     ]

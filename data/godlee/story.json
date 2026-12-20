@@ -11224,6 +11224,30 @@
         "label": "Firmly, in one smooth tip",
         "do": [
          {
+          "if": {
+           "not": "bs.chorePour.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.chorePour.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "",
           "text": "A clean arc of tea, straight into the cup."
          },
@@ -11278,6 +11302,30 @@
         "label": "Watch where they'll be, not where they are",
         "do": [
          {
+          "if": {
+           "not": "bs.choreLeaves.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.choreLeaves.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "",
           "text": "A leaf doesn't fall straight. It flutters and tumbles, side to side, because it's so light and flat that the air keeps tipping it from side to side as it falls."
          },
@@ -11304,7 +11352,14 @@
      },
      {
       "say": "",
-      "text": "Twenty leaves. Charlee caught three more, and ate them."
+      "text": "Time to try it for real."
+     },
+     {
+      "minigame": "leaves"
+     },
+     {
+      "say": "",
+      "text": "Charlee caught three more, and ate them."
      },
      {
       "set": {
@@ -12606,6 +12661,30 @@
         "label": "Hold a small, steady Spark in the middle",
         "do": [
          {
+          "if": {
+           "not": "bs.lamp.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.lamp.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "",
           "text": "He stands inside the lens and holds out his palm. A little golden Spark, steady as a candle."
          },
@@ -13170,6 +13249,30 @@
         "label": "Roll a poster into a cone",
         "do": [
          {
+          "if": {
+           "not": "bs.mayorHerald.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.mayorHerald.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "",
           "text": "Lee rolls up a poster into a big cone and hands it over, narrow end first."
          },
@@ -13651,6 +13754,30 @@
         "label": "The big gear turns 4 times slower, but 4 times stronger",
         "do": [
          {
+          "if": {
+           "not": "bs.engine.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.engine.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "rhea",
           "text": "\"Ten teeth push forty teeth, so the big gear turns once for every four turns of the small one. Slower, but with four times the turning force. Perfect for a heavy gate.\""
          }
@@ -13759,6 +13886,30 @@
      {
       "label": "Slide a long pipe over the handle",
       "do": [
+       {
+        "if": {
+         "not": "bs.engineGo.1"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.engineGo.1": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
        {
         "say": "rhea",
         "text": "\"A lever! The longer the handle, the less force you need. Archimedes said: give me a place to stand, and I will move the Earth.\""
@@ -14044,6 +14195,30 @@
       "label": "Allow for the variation",
       "do": [
        {
+        "if": {
+         "not": "bs.fog.1"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.fog.1": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
+       {
         "say": "rhea",
         "text": "\"Magnetic north isn't at the top of the world. Here, the needle points eleven degrees east of true north. Variation east, magnetic least: take eleven off the chart's heading, and that's what we steer by the needle.\""
        }
@@ -14161,6 +14336,30 @@
         "label": "A long plank over a small rock",
         "do": [
          {
+          "if": {
+           "not": "bs.brakkLH.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.brakkLH.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "",
           "text": "Lee wedges a long plank under the boulder, over a small rock, and hangs off the far end."
          }
@@ -14195,6 +14394,30 @@
        {
         "label": "Rig the rope through pulleys",
         "do": [
+         {
+          "if": {
+           "not": "bs.brakkLH.2"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.brakkLH.2": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
          {
           "say": "",
           "text": "Lee runs the rope round two old pulley blocks from the jetty, back and forth, so four lengths of rope run between them."
@@ -14522,6 +14745,30 @@
         "label": "The Moon's gravity pulling on the sea",
         "do": [
          {
+          "if": {
+           "not": "bs.voyage.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.voyage.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "rhea",
           "text": "\"The Moon's gravity tugs on the oceans and pulls them into a bulge. There's another bulge on the far side of the world, too. As the Earth turns through them, most coasts get two high tides a day, about twelve and a half hours apart.\""
          }
@@ -14666,6 +14913,30 @@
         "label": "Throw out the heavy ballast stones",
         "do": [
          {
+          "if": {
+           "not": "bs.floatHouse.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.floatHouse.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "rhea",
           "text": "\"Archimedes worked it out. A floating thing pushes aside water that weighs exactly as much as it does. Make the shell lighter, and it needs to push aside less water, so it rides higher.\""
          }
@@ -14778,6 +15049,30 @@
        {
         "label": "Close his eyes and turn his head",
         "do": [
+         {
+          "if": {
+           "not": "bs.clatterHunt.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.clatterHunt.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
          {
           "say": "rhea",
           "text": "\"A sound reaches the nearer ear a tiny fraction of a second sooner, and a bit louder. Your brain uses the difference to work out where it is. So I turn my head until it's the same in both ears, and then it's straight in front of me.\""
@@ -15503,6 +15798,30 @@
         "label": "Rain soaks down and hot rock heats it",
         "do": [
          {
+          "if": {
+           "not": "bs.reservoir.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.reservoir.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "rhea",
           "text": "\"Rain and snow soak down through cracks in the rock. Deep down, the rock is hot, because there's magma underneath. The water heats up and rises back to the surface. That's a hot spring.\""
          }
@@ -15627,6 +15946,30 @@
        {
         "label": "Give each spring to its own group of patients, the same way",
         "do": [
+         {
+          "if": {
+           "not": "bs.tansy.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.tansy.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
          {
           "say": "rhea",
           "text": "\"A fair test. Same size cups, same time of day, same sort of patients. Only ONE thing changes: which spring. Then whatever works, we know it was the spring.\""
@@ -15951,6 +16294,30 @@
       "label": "\"Where does the spring's heat come from?\"",
       "do": [
        {
+        "if": {
+         "not": "bs.socratic.1"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.socratic.1": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
+       {
         "say": "grimma",
         "text": "\"From Old Smoulder, our mountain.\""
        },
@@ -16011,6 +16378,30 @@
       "label": "\"When did your side go cold?\"",
       "do": [
        {
+        "if": {
+         "not": "bs.socratic.2"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.socratic.2": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
+       {
         "say": "bolli",
         "text": "\"A month ago. Right after Ashfell dug their channel.\""
        },
@@ -16070,6 +16461,30 @@
      {
       "label": "\"If neither clan took the heat, who did?\"",
       "do": [
+       {
+        "if": {
+         "not": "bs.socratic.3"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.socratic.3": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
        {
         "say": "",
         "text": "The whole valley goes quiet. Then a kid at the front points north-east, towards the lava field."
@@ -16641,6 +17056,30 @@
         "label": "The sun turns water to vapour; it drips off the cool sheet",
         "do": [
          {
+          "if": {
+           "not": "bs.still.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.still.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "rhea",
           "text": "\"Sunshine goes through the clear sheet and warms the wet stuff underneath. Water evaporates and leaves the salt and dirt behind. The vapour hits the cooler sheet, turns back into drops, runs down to the pebble, and drips in the cup.\""
          }
@@ -16941,6 +17380,30 @@
       "label": "Follow the star that doesn't move",
       "do": [
        {
+        "if": {
+         "not": "bs.crossing.1"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.crossing.1": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
+       {
         "say": "rhea",
         "text": "\"The North Star. It sits almost exactly above the North Pole, so while the whole sky turns round it, it stays put. Face it, and that's north.\""
        },
@@ -16988,6 +17451,30 @@
      {
       "label": "No. It's a mirage.",
       "do": [
+       {
+        "if": {
+         "not": "bs.crossing.2"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.crossing.2": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
        {
         "say": "rhea",
         "text": "\"Kade, stop! It's not water. The ground's heating up, and hot air near the ground bends the light from the sky. You're seeing a piece of sky lying on the ground.\""
@@ -17175,6 +17662,30 @@
        {
         "label": "They face south, towards the sun",
         "do": [
+         {
+          "if": {
+           "not": "bs.gerDoors.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.gerDoors.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
          {
           "say": "rhea",
           "text": "\"Ger doors face south! Away from the cold north wind, and towards the sun. So in a blizzard, with no sun, the doors are a compass.\""
@@ -17646,6 +18157,30 @@
         "label": "Rivers wash salt out of rocks into the sea",
         "do": [
          {
+          "if": {
+           "not": "bs.judeWhy.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.judeWhy.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "rhea",
           "text": "\"Rain wears away rocks, very slowly, and rivers carry the salts down to the sea.\""
          }
@@ -17673,6 +18208,30 @@
         "label": "The river keeps flowing; the sea collects it all",
         "do": [
          {
+          "if": {
+           "not": "bs.judeWhy.2"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.judeWhy.2": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "say": "rhea",
           "text": "\"The river keeps moving, so the salt never builds up. But it all ends up in the sea. And there it stays.\""
          }
@@ -17699,6 +18258,30 @@
        {
         "label": "The sun lifts the water out, but not the salt",
         "do": [
+         {
+          "if": {
+           "not": "bs.judeWhy.3"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.judeWhy.3": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
          {
           "say": "rhea",
           "text": "\"The sun warms the sea and the water evaporates into clouds. But salt can't evaporate. So the water leaves, and the salt stays behind. For millions of years. Like my water still!\""
@@ -18436,6 +19019,30 @@
           "label": "Chicken nuggets",
           "do": [
            {
+            "if": {
+             "not": "bs.roadStart.1"
+            },
+            "then": [
+             {
+              "set": {
+               "bs.roadStart.1": true
+              }
+             },
+             {
+              "add": {
+               "brainSparks": 1
+              }
+             },
+             {
+              "pay": -10,
+              "then": []
+             },
+             {
+              "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+             }
+            ]
+           },
+           {
             "say": "",
             "text": "Chicken nuggets. Obviously. Lee has had chicken nuggets in his pockets since Puddlebrook. Charlee's tail goes round like a propeller."
            }
@@ -18458,6 +19065,30 @@
          {
           "label": "Geosmin, from soil bacteria",
           "do": [
+           {
+            "if": {
+             "not": "bs.roadStart.2"
+            },
+            "then": [
+             {
+              "set": {
+               "bs.roadStart.2": true
+              }
+             },
+             {
+              "add": {
+               "brainSparks": 1
+              }
+             },
+             {
+              "pay": -10,
+              "then": []
+             },
+             {
+              "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+             }
+            ]
+           },
            {
             "say": "brakk",
             "text": "\"What's that face? Rain? It's not raining.\""
@@ -18485,6 +19116,30 @@
          {
           "label": "Old books",
           "do": [
+           {
+            "if": {
+             "not": "bs.roadStart.3"
+            },
+            "then": [
+             {
+              "set": {
+               "bs.roadStart.3": true
+              }
+             },
+             {
+              "add": {
+               "brainSparks": 1
+              }
+             },
+             {
+              "pay": -10,
+              "then": []
+             },
+             {
+              "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+             }
+            ]
+           },
            {
             "say": "",
             "text": "Old books. Old paper slowly breaks down, and one of the things in it, lignin, gives off a smell that's a chemical cousin of vanilla. Lee reads everything he can find."
@@ -19125,6 +19780,30 @@
        {
         "label": "Tip your hat, hop twice, spin, and say \"Hmm.\"",
         "do": [
+         {
+          "if": {
+           "not": "bs.lastDoor.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.lastDoor.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
          {
           "if": {
            "flag": "glWentWithKade"
@@ -22224,6 +22903,30 @@
         "label": "A bowline",
         "do": [
          {
+          "if": {
+           "not": "bs.haldis.1"
+          },
+          "then": [
+           {
+            "set": {
+             "bs.haldis.1": true
+            }
+           },
+           {
+            "add": {
+             "brainSparks": 1
+            }
+           },
+           {
+            "pay": -10,
+            "then": []
+           },
+           {
+            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+           }
+          ]
+         },
+         {
           "run": "skyBowline"
          }
         ]
@@ -22555,6 +23258,30 @@
      {
       "label": "Light a candle and see if it burns",
       "do": [
+       {
+        "if": {
+         "not": "bs.sunkBell.1"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.sunkBell.1": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
        {
         "run": "sunkCandle"
        }
