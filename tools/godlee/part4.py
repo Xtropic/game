@@ -153,6 +153,9 @@ def add(G):
             mood("tension"),
             n("The great tide bell hangs in the tower, green with age and as big as a garden shed. A grey needle has been driven into its side, humming, and the bell has gone the colour of ash."),
             say("grisle", "The lighthouse brat. Skarra said you'd come. She said you'd fight like a lightbulb. I said, a lightbulb? How hard can that be?"),
+            n("Lee pulls out the gadget he built on the voyage: his squirt bottle, rigged to a tin of cold-pack crystals."),
+            say(LEE, "Frost spray. The crystals soak up heat when they dissolve, so the spray comes out freezing. Wet things freeze solid. Hot things crack."),
+            toast("New gadget: Frost spray (Gadgets). Soak a foe, then freeze it!"),
             {"battle": "gl-bell", "win": [run("bellFreed")]},
         ]),
     ]
@@ -279,6 +282,7 @@ def add(G):
     ])
 
     # ---------------- battles ----------------
+    G["LEE_U2"] = dict(G["LEE_U2"], skills=G["LEE_U2"]["skills"][:-1] + ["gl.frost", G["LEE_U2"]["skills"][-1]])  # from Part 4: Frost spray
     LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
     battles.update({
         "gl-bell": {

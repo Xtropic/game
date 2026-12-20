@@ -184,6 +184,7 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Traders", text: "Look for a gold SHOP sign over someone's head. Traders sell salves, gadget parts, lucky charms, outfits and wrench upgrades for coin." },
     { head: "Coin", text: "Lee earns coin by winning fights, and 10 more for each science question he gets right first time (a Brain Spark)." },
     { head: "Gear", text: "Menu > Gear: fit one gadget part, one lucky charm and one outfit. Parts and charms change Lee's strengths; outfits give extra health in every fight." },
+    { head: "Council call", text: "Everyone sitting on the Lantern Council can help in a fight. Choose the Council group (left and right switch groups), then who to call. Only one call a fight, so pick well: Dr Panic heals everyone, Captain Ami's cannon soaks every foe, Brakk hits hard." },
     { head: "The wrench", text: "Traders upgrade Lee's wrench in order: Tuned, Turbo, then Master, where he picks a Gear Spinner (tougher) or a Spark Wrench (harder hits). Missed one? Later traders can do it too." },
   ] },
 ];

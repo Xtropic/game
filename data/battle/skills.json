@@ -628,6 +628,28 @@
   "proj": "ember",
   "apply": "hot"
  },
+ "gl.frost": {
+  "name": "Frost spray",
+  "note": "A blast of freezing spray (Cold). Wet foes freeze solid; hot ones crack",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "drop",
+  "apply": "cold"
+ },
+ "gl.glue": {
+  "name": "Glue blob",
+  "note": "A sticky glue blob (Sticky). Hit a foe in the air and it lands stuck fast",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "pot",
+  "apply": "sticky"
+ },
  "peck": {
   "name": "Peck",
   "note": "Melee",
@@ -713,5 +735,48 @@
   "proj": "zap",
   "pierce": true,
   "icon": "bolt"
+ },
+ "council.nan": {
+  "name": "Nan Tilly",
+  "note": "Council call (one a fight). Fills Lee's Light by half (or readies his finisher)",
+  "kind": "council",
+  "ally": true
+ },
+ "council.panic": {
+  "name": "Dr Panic",
+  "note": "Council call (one a fight). Her tonic: everyone gets back about a third of their health",
+  "kind": "council",
+  "ally": true
+ },
+ "council.brakk": {
+  "name": "Brakk",
+  "note": "Council call (one a fight). Brakk charges in: one huge hit on one foe",
+  "kind": "council"
+ },
+ "council.marisol": {
+  "name": "Captain Ami",
+  "note": "Council call (one a fight). Ship's cannon: hits every foe and leaves them all Wet",
+  "kind": "council"
+ },
+ "council.clatter": {
+  "name": "Clatter",
+  "note": "Council call (one a fight). The spymaster spoils one foe's plan: it loses its move",
+  "kind": "council"
+ },
+ "council.mayor": {
+  "name": "The Mayor",
+  "note": "Council call (one a fight). A VERY long speech: every foe goes Wobbly",
+  "kind": "council"
+ },
+ "council.snooze": {
+  "name": "Snooze",
+  "note": "Council call (one a fight). A biscuit for Charlee: his move is ready again and his call fills up",
+  "kind": "council",
+  "ally": true
+ },
+ "council.root": {
+  "name": "The Rootwarden",
+  "note": "Council call (one a fight). Roots grip every foe: they all go Sticky",
+  "kind": "council"
  }
 }

@@ -1928,6 +1928,452 @@
    }
   },
   {
+   "id": "hq-stores",
+   "map": "gl-lighthouse",
+   "x": 8,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "hqStores"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "chair.snooze"
+   },
+   "name": "The stores",
+   "trader": true
+  },
+  {
+   "id": "hq-sick",
+   "map": "gl-lighthouse",
+   "x": 18,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "hqSick"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "chair.tansy"
+   },
+   "name": "The sick bay"
+  },
+  {
+   "id": "hq-spy",
+   "map": "gl-lighthouse",
+   "x": 23,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "hqSpy"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "chair.clatter"
+   },
+   "name": "The spy board"
+  },
+  {
+   "id": "hq-news",
+   "map": "gl-lighthouse",
+   "x": 20,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "hqNews"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "chair.mayor"
+   },
+   "name": "The notice board"
+  },
+  {
+   "id": "hq-ring",
+   "map": "gl-lighthouse",
+   "x": 24,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "hqRing"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "chair.brakk"
+   },
+   "name": "The training ring"
+  },
+  {
    "id": "marisol-ship",
    "map": "gl-ship",
    "x": 9,
@@ -8473,7 +8919,7 @@
    "do": [
     {
      "say": "",
-     "text": "A square of ground marked out with string. Nan's sign says: SOMETHING USEFUL GOES HERE."
+     "text": "A square of ground marked out with string. Nan's sign says: FOR THE COUNCIL. Each new council member sets up something here: stores, a sick bay, a spy board, a notice board and a training ring. Walk up to the glints to use them."
     }
    ]
   },
@@ -12796,6 +13242,13 @@
       }
      },
      {
+      "say": "nan",
+      "text": "\"And everyone who sits here can help you in a fight. Signal the lighthouse and one of us will answer. Just one, mind, each fight. We're busy people.\""
+     },
+     {
+      "toast": "Council call: in fights, the Council group lets one council member help, once a fight."
+     },
+     {
       "toast": "The Lantern Council: fill its seven chairs."
      },
      {
@@ -14774,6 +15227,311 @@
     ]
    }
   ],
+  "hqNews": [
+   {
+    "say": "mayor",
+    "text": "\"Hear ye, hear ye! I've put up a notice board. It's mostly notices about the notice board.\""
+   },
+   {
+    "if": {
+     "stage": [
+      "g30",
+      "g31",
+      "g32",
+      "g33",
+      "g34",
+      "g35",
+      "g36",
+      "g37",
+      "g38",
+      "g39"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: Clanghammer's great engine has stopped, and the council still has empty chairs. Find people worth having."
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g40",
+      "g41",
+      "g42",
+      "g43",
+      "g44",
+      "g45",
+      "g46",
+      "g47",
+      "g48",
+      "g49"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: Tidewhistle's tide bell has gone silent. Captain Ami's ship can take Lee there."
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g50",
+      "g51",
+      "g52",
+      "g53",
+      "g54",
+      "g55",
+      "g56",
+      "g57",
+      "g58",
+      "g59"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: Emberglen's hot springs have gone cold. Something is wrong under the volcano."
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g60",
+      "g61",
+      "g62",
+      "g63",
+      "g64",
+      "g65",
+      "g66",
+      "g67",
+      "g68",
+      "g69"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: Sunmarch's water has stopped, and the pass to Frostmoor is snowed in. Warm hats needed!"
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g80",
+      "g81",
+      "g82",
+      "g83",
+      "g84",
+      "g85",
+      "g86",
+      "g87",
+      "g88",
+      "g89"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: the road east leads to the Grey Wall. Nobody has ever come back through it."
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g90",
+      "g91",
+      "g92",
+      "g93",
+      "g94",
+      "g95",
+      "g96",
+      "g97",
+      "g98",
+      "g99"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: the Gloam. Grey everywhere. Umbrax's keep is in the middle of it."
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g100",
+      "g101",
+      "g102",
+      "g103",
+      "g104",
+      "g105",
+      "g106",
+      "g107",
+      "g108",
+      "g109"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: Umbrax has fled to the Grey Spire. The whole council is ready."
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g108",
+      "g109",
+      "g110"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: Haloria is safe. Loughlan has been seen wearing a hat that belongs to the Mayor. The Mayor would like it back."
+     }
+    ]
+   }
+  ],
+  "hqSpy": [
+   {
+    "say": "clatter",
+    "text": "\"Spymaster's board. Everything I've learned about how foes react. Jingle jingle.\""
+   },
+   {
+    "say": "",
+    "text": "Wet, then Charged: Shock Chain, through every wet foe. Fizzy, then Hot: Pop! The whole row."
+   },
+   {
+    "say": "",
+    "text": "Wet, then Cold (Frost spray): Flash Freeze, it loses its move. Hot then Cold, or Cold then Hot: Thermal Crack, it takes half as much again."
+   },
+   {
+    "say": "",
+    "text": "Airborne, then Sticky (Glue blob): Sticky Slam, it loses its move. Wobbly, then a shove: Domino, into the foe behind."
+   },
+   {
+    "say": "",
+    "text": "Dazzled, then more light: Rainbow Glare. Charged, then charged again: Overcharge."
+   }
+  ],
+  "hqStores": [
+   {
+    "say": "snooze",
+    "text": "\"Quartermaster's stores. Salves, spare parts and wrench work. Everything counted twice.\""
+   },
+   {
+    "shop": "gl-hq"
+   }
+  ],
+  "hqSick": [
+   {
+    "say": "tansy",
+    "text": "\"Sick bay! Lie down. Don't argue. Doctor's orders.\""
+   },
+   {
+    "heal": true
+   },
+   {
+    "say": "",
+    "text": "Dr Panic patches everyone up. Lee and Charlee are back to full health."
+   }
+  ],
+  "hqRing": [
+   {
+    "say": "brakk",
+    "text": "\"Training ring. Want a practice round? No hard feelings either way.\""
+   },
+   {
+    "choose": "Spar with Brakk?",
+    "options": [
+     {
+      "label": "Yes, spar!",
+      "do": [
+       {
+        "if": {
+         "stage": [
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69",
+          "g80",
+          "g81",
+          "g82",
+          "g83",
+          "g84",
+          "g85",
+          "g86",
+          "g87",
+          "g88",
+          "g89",
+          "g90",
+          "g91",
+          "g92",
+          "g93",
+          "g94",
+          "g95",
+          "g96",
+          "g97",
+          "g98",
+          "g99",
+          "g100",
+          "g101",
+          "g102",
+          "g103",
+          "g104",
+          "g105",
+          "g106",
+          "g107",
+          "g108",
+          "g109",
+          "g110"
+         ]
+        },
+        "then": [
+         {
+          "battle": "gl-spar6"
+         }
+        ],
+        "else": [
+         {
+          "battle": "gl-spar"
+         }
+        ]
+       },
+       {
+        "say": "brakk",
+        "text": "\"Good round. Come back any time.\""
+       }
+      ]
+     },
+     {
+      "label": "Not now",
+      "do": [
+       {
+        "say": "brakk",
+        "text": "\"Ring's here when you want it.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "toTidewhistle": [
    {
     "fade": "Three days at sea, on the Wandering Gull."
@@ -15326,6 +16084,17 @@
      {
       "say": "grisle",
       "text": "\"The lighthouse brat. Skarra said you'd come. She said you'd fight like a lightbulb. I said, a lightbulb? How hard can that be?\""
+     },
+     {
+      "say": "",
+      "text": "Lee pulls out the gadget he built on the voyage: his squirt bottle, rigged to a tin of cold-pack crystals."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Frost spray. The crystals soak up heat when they dissolve, so the spray comes out freezing. Wet things freeze solid. Hot things crack.\""
+     },
+     {
+      "toast": "New gadget: Frost spray (Gadgets). Soak a foe, then freeze it!"
      },
      {
       "battle": "gl-bell",
@@ -17353,6 +18122,17 @@
      {
       "say": "rhea",
       "text": "\"I followed the tunnel. That's what tunnels are for.\""
+     },
+     {
+      "say": "",
+      "text": "Lee unscrews a jar of acacia gum he bought in the market. Desert traders have used it as glue for thousands of years."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Glue blob. Knock one of them into the air first, then glue them. They'll land stuck fast.\""
+     },
+     {
+      "toast": "New gadget: Glue blob (Gadgets). Launch a foe, then glue it!"
      },
      {
       "battle": "gl-qanat",

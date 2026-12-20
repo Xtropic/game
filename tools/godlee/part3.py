@@ -74,6 +74,8 @@ def add(G):
             say("nan", "The Lantern Council. Once, seven people sat here and looked after all of Haloria, every land in our world, from here to the far grey east. A keeper, a guard captain, a strategist, a quartermaster, a spymaster, a herald and a healer."),
             say("nan", "This one's the keeper's chair. I'll take it. The other six are empty. Fill them, Lee. Find people worth having."),
             chair("nan"),
+            say("nan", "And everyone who sits here can help you in a fight. Signal the lighthouse and one of us will answer. Just one, mind, each fight. We're busy people."),
+            toast("Council call: in fights, the Council group lets one council member help, once a fight."),
             toast("The Lantern Council: fill its seven chairs."),
             fade("That night."),
             sett(light="night"),
@@ -593,7 +595,7 @@ def add(G):
     G["looks"].extend([
         {"map": LAMP, "tile": "shelf", "do": [run("mapRoom")]},
         {"map": LAMP, "tile": "well", "do": [run("islandMaker")]},
-        {"map": LH, "tile": "crate", "do": [n("A square of ground marked out with string. Nan's sign says: SOMETHING USEFUL GOES HERE.")]},
+        {"map": LH, "tile": "crate", "do": [n("A square of ground marked out with string. Nan's sign says: FOR THE COUNCIL. Each new council member sets up something here: stores, a sick bay, a spy board, a notice board and a training ring. Walk up to the glints to use them.")]},
         {"map": GV, "tile": "well", "do": [run("greyNeedle")]},
         {"map": CH, "tile": "water", "do": [run("fetchWater")]},
         {"map": CH, "tile": "stall", "do": [n("Racks of bolts, nuts and springs, sorted by size. Somebody here really loves sorting.")]},
@@ -603,8 +605,58 @@ def add(G):
         {"map": LAMP, "area": [4, 2, 8, 6], "when": {"stage": "g36"}, "do": [run("council")]},
     ])
 
+    # ---------------- the council's plots on the headland (audit 13: the HQ never grew) ----------------
+    # Each plot opens when its council member takes a chair: stores, sick bay, spy board, notice board, training ring.
+    HQ = [f"g{i}" for i in list(range(30, 70)) + list(range(80, 111))]  # not during the raid (Part 7)
+    PART_NEWS = [
+        (3, "News from the herald: Clanghammer's great engine has stopped, and the council still has empty chairs. Find people worth having."),
+        (4, "News from the herald: Tidewhistle's tide bell has gone silent. Captain Ami's ship can take Lee there."),
+        (5, "News from the herald: Emberglen's hot springs have gone cold. Something is wrong under the volcano."),
+        (6, "News from the herald: Sunmarch's water has stopped, and the pass to Frostmoor is snowed in. Warm hats needed!"),
+        (8, "News from the herald: the road east leads to the Grey Wall. Nobody has ever come back through it."),
+        (9, "News from the herald: the Gloam. Grey everywhere. Umbrax's keep is in the middle of it."),
+        (10, "News from the herald: Umbrax has fled to the Grey Spire. The whole council is ready."),
+    ]
+    news = [say("mayor", "Hear ye, hear ye! I've put up a notice board. It's mostly notices about the notice board.")]
+    for part, line in PART_NEWS:
+        news.append(iff({"stage": [f"g{part}{i}" for i in range(10)]}, [n(line)]))
+    news.append(iff({"stage": ["g108", "g109", "g110"]}, [n("News from the herald: Haloria is safe. Loughlan has been seen wearing a hat that belongs to the Mayor. The Mayor would like it back.")]))
+    S["hqNews"] = news
+    S["hqSpy"] = [
+        say("clatter", "Spymaster's board. Everything I've learned about how foes react. Jingle jingle."),
+        n("Wet, then Charged: Shock Chain, through every wet foe. Fizzy, then Hot: Pop! The whole row."),
+        n("Wet, then Cold (Frost spray): Flash Freeze, it loses its move. Hot then Cold, or Cold then Hot: Thermal Crack, it takes half as much again."),
+        n("Airborne, then Sticky (Glue blob): Sticky Slam, it loses its move. Wobbly, then a shove: Domino, into the foe behind."),
+        n("Dazzled, then more light: Rainbow Glare. Charged, then charged again: Overcharge."),
+    ]
+    S["hqStores"] = [say("snooze", "Quartermaster's stores. Salves, spare parts and wrench work. Everything counted twice."), {"shop": "gl-hq"}]
+    S["hqSick"] = [say("tansy", "Sick bay! Lie down. Don't argue. Doctor's orders."), {"heal": True}, n("Dr Panic patches everyone up. Lee and Charlee are back to full health.")]
+    S["hqRing"] = [
+        say("brakk", "Training ring. Want a practice round? No hard feelings either way."),
+        choose("Spar with Brakk?",
+               opt("Yes, spar!", [iff({"stage": [f"g{i}" for i in list(range(60, 70)) + list(range(80, 111))]}, [{"battle": "gl-spar6"}], [{"battle": "gl-spar"}]),
+                                   say("brakk", "Good round. Come back any time.")]),
+               opt("Not now", [say("brakk", "Ring's here when you want it.")])),
+    ]
+    PLOTS = [("stores", 9, 13, 8, 13, "snooze", "hqStores", "The stores"),
+             ("sick", 19, 6, 18, 6, "tansy", "hqSick", "The sick bay"),
+             ("spy", 23, 6, 23, 7, "clatter", "hqSpy", "The spy board"),
+             ("news", 20, 13, 20, 12, "mayor", "hqNews", "The notice board"),
+             ("ring", 24, 13, 24, 12, "brakk", "hqRing", "The training ring")]
+    for pid, px, py, ax, ay, who, script, label in PLOTS:
+        a = actor(f"hq-{pid}", LH, ax, ay, "glint", [run(script)], {"stage": HQ, "flag": f"chair.{who}"}, label)  # a glinting marker, so the council members aren't in two places at once
+        if pid == "stores": a["trader"] = True
+        actors.append(a)
+
     # ---------------- battles ----------------
     LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
+    lee4 = dict(LEE_U2, skills=LEE_U2["skills"][:-1] + ["gl.frost", LEE_U2["skills"][-1]])
+    lee6 = dict(lee4, skills=lee4["skills"][:-1] + ["gl.glue", lee4["skills"][-1]])
+    for bid, kit in (("gl-spar", lee4), ("gl-spar6", lee6)):
+        battles[bid] = {"id": bid, "name": "Training ring: Brakk", "backdrop": "meadow",
+                        "intro": ["A practice round with Brakk. His guard is a shield: break it with a reaction.", "Choose Run any time to stop."], "practice": True,
+                        "won": "Brakk taps out", "lost": "Brakk wins this round",
+                        "units": [kit, CHARLEE_U, unit("brakk", "Brakk", "brakk", "foe", "front", [180, 104], ["baton"], cast="brakk", hp=110, level=12, shield=True)]}
     battles["gl-greyford"] = {
         "id": "gl-greyford", "name": "The grey needle", "backdrop": "meadow",
         "intro": ["Drained thornpups and a trooper guard the needle."],

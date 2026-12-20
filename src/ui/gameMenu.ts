@@ -19,7 +19,7 @@ import { GROUP_NAME, TOPICS, type GuideTopic } from "../guide/topics";
 import { keys, met, teach } from "../guide/guideScene";
 import { keyFor, padState, type Input } from "../core/input";
 import { ATTRS, PEOPLE, attrsAt, party as battle, xpToNext, MAX_LEVEL, type Attr, type Attrs } from "../cast/attributes";
-import { type Slot as GearSlot, FITTINGS, KEEPSAKES, TIERS, equip, fittingSummary, fittingsFor, keepsake, spare, techniques, weaponName, weaponPower, withGear, type Loadout } from "../gear/weapons";
+import { type Slot as GearSlot, FITTINGS, KEEPSAKES, TIERS, equip, fittingSummary, fittingsFor, gearHp, keepsake, spare, techniques, weaponName, weaponPower, withGear, type Loadout } from "../gear/weapons";
 import { ITEMS, itemsOwned, owned, useItem } from "../gear/items";
 import { SPECIES, kithAttrs } from "../kith/kith";
 import { readKith } from "../kith/upbringing";
@@ -635,7 +635,7 @@ export class GameMenu {
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ms = this.members(), hl = this.host.health();
     this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith && GODLEE ? `${glKindOf(m.id, this.host.game.kith[m.id].species).replace(/^./, (c) => c.toUpperCase())} · ` : m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${m.party ? " · in the party" : GODLEE ? " · resting" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
-    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? say("Enter on someone: bring them along, or let them rest.", "Tap someone again: bring them along, or let them rest.") : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
+    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? say("Enter on a critter: it follows Lee around, or rests at home. In fights, it's Lee and Charlee.", "Tap a critter again: it follows Lee around, or rests at home. In fights, it's Lee and Charlee.") : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
     const m = ms[this.i]; if (!m) return;
     const g = this.host.game, x = b.x + listW + 18, w = b.w - listW - 18, narrow = w < 380;
     const size = narrow ? Math.min(90, w) : Math.min(110, Math.round(b.h * 0.26));
@@ -650,6 +650,7 @@ export class GameMenu {
       const k = g.kith[m.id];
       line(`${GODLEE ? glKindOf(m.id, k.species).replace(/^./, (c) => c.toUpperCase()) : SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${k.temperament}`, fs, "#d8ccb4");
       this.text(`Bond ${Math.round(k.bond)} / 100`, tx, y, fs, "#d8ccb4"); this.bar(tx + fs * 8, y + 5, Math.max(30, Math.min(140, tw - fs * 8)), k.bond / 100, 0xe0905a); y += fs + 8;
+      if (GODLEE && m.id === "ash") { const most = 30 + 3 * Math.max(0, g.progress("rhea").level - 1); line(`Health ${Math.round(most * life)} / ${most}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       line(`Health ${pct(life)}${life < 1 ? (GODLEE ? "  (sleep in a bed, or use an item)" : "  (rest in a town or camp, or use an item)") : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
       const end = this.drawAttrs(kithAttrs(k), x, Math.max(y, b.y + size) + 12, w, fs, true);
       this.text(readKith(k)[0], x, end + 6, fs - 1, "#bfae8e", false, w);
@@ -658,7 +659,8 @@ export class GameMenu {
     const p = g.progress(m.id), a = this.attrsOf(m), l = this.loadout(m.id), max = battle.maxHp(a, p.level);
     line(p.level >= MAX_LEVEL ? `Level ${p.level} (highest)` : `Level ${p.level} · ${p.xp} / ${xpToNext(p.level)} to the next`, fs, "#d8ccb4", false, 2);
     this.bar(tx, y + 2, Math.min(220, tw), p.level >= MAX_LEVEL ? 1 : p.xp / xpToNext(p.level), 0x8ab0d0); y += 14;
-    line(GODLEE ? `Health ${pct(life)}${life < 1 ? "  (wounded)" : ""}` : `Health ${Math.round(max * life)} / ${max}${life < 1 ? "  (wounded)" : ""}`, fs, life < 1 ? "#e8b8a0" : "#b8d0a0");
+    const most = GODLEE ? Math.max(m.id === "rhea" ? 50 : 0, max) + gearHp(l) : max;
+    line(GODLEE ? `Health ${Math.round(most * life)} / ${most}${life < 1 ? "  (wounded)" : ""}` : `Health ${Math.round(max * life)} / ${max}${life < 1 ? "  (wounded)" : ""}`, fs, life < 1 ? "#e8b8a0" : "#b8d0a0");
     if (keepsake(m.id)) line(weaponName(m.id, l), fs - 1, "#e0c070");
     this.drawAttrs(a, x, Math.max(y, b.y + size) + 12, w, fs, false);
   }

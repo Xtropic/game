@@ -344,6 +344,60 @@
      160
     ]
    ]
+  },
+  "gl-hq": {
+   "name": "The quartermaster's stores",
+   "note": "Snooze keeps salves, spare parts from every town Lee has been to, and can do wrench work.",
+   "wares": [
+    [
+     "salve",
+     15
+    ],
+    [
+     "bandage",
+     6
+    ],
+    [
+     "willowbark",
+     10
+    ],
+    [
+     "gl-scute",
+     25
+    ],
+    [
+     "gl-pompom",
+     30
+    ],
+    [
+     "gl-spring",
+     30
+    ],
+    [
+     "gl-feather",
+     40
+    ],
+    [
+     "gl-magnet",
+     45
+    ],
+    [
+     "gl-copper",
+     60
+    ],
+    [
+     "gl-gyro",
+     70
+    ],
+    [
+     "up:1",
+     25
+    ],
+    [
+     "up:2",
+     70
+    ]
+   ]
   }
  }
 }

@@ -10,7 +10,7 @@ import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
-import { afterBattle, seeded } from "../battle/rules";
+import { COUNCIL, afterBattle, seeded } from "../battle/rules";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { TILE, WILD, WorldMap, type MapFile } from "./map";
@@ -789,7 +789,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.refresh();
   }
 
-  battle(id: string, done: () => void): void { this.startBattle(id, done); }
+  battle(id: string, done: () => void): void { this.startBattle(id, done, BATTLES[id]?.practice ? done : undefined); }
   /** The Warden column reaches Thornwick: the alarm, then the battle. Waits for a quiet moment. */
   private raidNow(): void {
     if (!raidDue(this.flags) || this.map.file.id !== "thornwick") return;
@@ -926,12 +926,13 @@ export class ExploreScene implements Scene, StoryHost {
       gear: this.game.gear,
       kith: this.game.kith,
       health: this.health(),
-      pack: Object.fromEntries(Object.keys(ITEMS).filter((k) => ITEMS[k].battle).map((k) => [k, Number(this.game.flags[`have.${k}`] ?? 0)])),
-      escape: typeof which !== "string", // chance meetings on the road; never a fight the story needs
+      pack: { ...Object.fromEntries(Object.keys(ITEMS).filter((k) => ITEMS[k].battle).map((k) => [k, Number(this.game.flags[`have.${k}`] ?? 0)])),
+        ...(GODLEE ? Object.fromEntries(COUNCIL.filter((c) => this.flags[`chair.${c}`]).map((c) => [`council.${c}`, 1])) : {}) }, // God Lee: the lighthouse council, one call a fight
+      escape: typeof which !== "string" || !!found.practice, // chance meetings on the road and practice rounds; never a fight the story needs
       songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0, sealed: GODLEE && !!this.flags.glSealed, cap: GODLEE ? capWorn(this.flags).id : undefined,
       onReaction: (name) => { this.game.flags[`combo.${name}`] = true; },
       onDone: (r, s) => {
-        for (const [k, n] of Object.entries(s.used)) this.game.flags[`have.${k}`] = Math.max(0, Number(this.game.flags[`have.${k}`] ?? 0) - n);
+        for (const [k, n] of Object.entries(s.used)) if (ITEMS[k]) this.game.flags[`have.${k}`] = Math.max(0, Number(this.game.flags[`have.${k}`] ?? 0) - n);
         this.setHealth(afterBattle(s));
         if (r !== "won") { this.refresh(); this.save("auto"); onLose?.(); return; } // ran, or let them go: nothing won, nothing learned
         if (typeof which === "string") this.game.flags[`won.${id}`] = true;
@@ -980,6 +981,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** A kith joins the company. */
   /** The roll-keeper's "menu" step: opens the party page once the line that led to it has closed. */
+  healAll(): void { this.setHealth({}); sfx.heal(); }
   openPage(page: "party" | "base" | `shop:${string}` | `tourney:${string}`): void {
     setTimeout(() => {
       if (!this.free()) return;

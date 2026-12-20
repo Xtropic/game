@@ -35,7 +35,7 @@ import { SPECIES } from "../kith/kith";
 export type Side = "ally" | "foe";
 export type Row = "front" | "back";
 export type Grade = "perfect" | "good" | "early" | "late" | "none";
-export type SkillKind = "melee" | "ranged" | "pounce" | "heal" | "stun" | "guard" | "song" | "call" | "finisher" | "art" | "craft" | "partner";
+export type SkillKind = "melee" | "ranged" | "pounce" | "heal" | "stun" | "guard" | "song" | "call" | "finisher" | "art" | "craft" | "partner" | "council";
 
 export interface SkillDef { name: string; note: string; kind: SkillKind; dmg?: [number, number]; amt?: number; ally?: boolean; proj?: string; icon?: string;
   /** Finishers, arts and crafted arts: who they reach (the chosen foe, the front line, or every foe), whether the
@@ -60,6 +60,7 @@ export interface UnitDef { id: string; name: string; look: string; side: Side; r
   shield?: boolean; }
 export interface BattleDef { id: string; name: string; backdrop: string; intro: string[]; units: UnitDef[]; /** Banner when the fight is won, and when the party is driven back. */ won?: string; lost?: string;
   /** The hero and whoever travels with them fight it; only the foes in `units` are used. */ party?: boolean;
+  /** A practice round (God Lee's training ring): the party may run, and the story goes on either way. */ practice?: boolean;
   /** God Lee: a story fight the hero can't win until the Light bursts out of him. The foes can't be brought below
    *  a third of their health or broken before that; the first time they would be, the Light is forced. */
   mustBurst?: boolean;
@@ -219,14 +220,17 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
     const kit = u.cast ? gear[u.cast] : undefined;
     const stats = owned ? kithAttrs(owned) : u.cast ? (kit ? withGear(attrsAt(u.cast, level), kit) : attrsAt(u.cast, level)) : null;
     const grown = stats ? party.maxHp(stats, level) : 20;
-    const max = (GODLEE && u.side === "ally" && u.cast && u.hp !== undefined ? Math.max(u.hp, grown) : u.hp ?? grown) + (kit ? gearHp(kit) : 0); // God Lee: levelling up shows in every fight, story ones too
+    let max = (GODLEE && u.side === "ally" && u.cast && u.hp !== undefined ? Math.max(u.hp, grown) : u.hp ?? grown) + (kit ? gearHp(kit) : 0); // God Lee: levelling up shows in every fight, story ones too
+    if (GODLEE && u.side === "ally" && !u.cast && u.bonded && u.hp !== undefined && levels[u.bonded]) { // Charlee grows with Lee: 3 more health per level
+      max = u.hp + 3 * Math.max(0, levels[u.bonded] - 1);
+    }
     const left = u.side === "ally" && health[u.id] !== undefined ? Math.min(1, Math.max(0, health[u.id])) : 1;
     const hp = Math.max(1, Math.round(max * left));
     return { ...u, species: u.species ?? owned?.species, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };
   });
   const nerve = muster(units);
   foeKits(units, book);
-  const s: BattleState = { def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries(pack).filter(([k, n]) => n > 0 && book[k]?.kind === "craft")), used: {}, early: [], firstStrike: false };
+  const s: BattleState = { def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries(pack).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council"))), used: {}, early: [], firstStrike: false };
   planIntents(s, book, rng);
   startRound(s);
   return s;
@@ -352,6 +356,7 @@ export function targetsFor(s: BattleState, book: SkillBook, u: Unit, k: string):
   const sk = book[k];
   if (sk.kind === "finisher" || sk.kind === "art" || sk.kind === "craft") return sideOf(s, u.side === "ally" ? "foe" : "ally").filter((x) => alive(x) && !x.bonded);
   if (sk.kind === "song") return s.units.filter((x) => alive(x) && x.kith);
+  if (sk.kind === "council") return sk.ally ? [u] : sideOf(s, u.side === "ally" ? "foe" : "ally").filter((x) => alive(x) && !x.bonded);
   if (sk.kind === "call") { const pool = sideOf(s, "foe").filter(alive); return frontUp(s, "foe") ? pool.filter((x) => x.row === "front") : pool; }
   if (sk.ally) return sideOf(s, u.side).filter((x) => alive(x) && (sk.kind !== "guard" || x.id !== u.id) && !(sk.kind === "guard" && x.bonded));
   const es: Side = u.side === "ally" ? "foe" : "ally";
@@ -593,6 +598,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
       }
       break;
     }
+    case "council": { councilCall(s, u, k, t, rng, ev); break; }
     case "partner": { // God Lee: Charlee's own move, once a fight
       const kin = kithOf(s, u); if (!kin || !alive(kin)) break;
       s.partnerUsed = true; deed(s, kin.id, "call");
@@ -830,6 +836,29 @@ function react(s: BattleState, by: Unit, t: Unit, r: Reaction, ev: BattleEvent[]
 
 /** How much of a blow a shield lets through. */
 export const SHIELD_SOAK = 0.35;
+/** God Lee: the lighthouse council. Each seated member (flag chair.<id>) can be called on, but only one call a fight.
+ *  They come in through the battle's pack as council.<id> (1 each); calling one spends them all. */
+export const COUNCIL = ["nan", "panic", "brakk", "marisol", "clatter", "mayor", "snooze", "root"];
+function councilCall(s: BattleState, u: Unit, k: string, t: Unit, rng: Rng, ev: BattleEvent[]): void {
+  for (const c of Object.keys(s.pack)) if (c.startsWith("council.")) s.pack[c] = 0;
+  const foes = fighters(s, "foe"), allies = sideOf(s, "ally").filter(alive);
+  switch (k) {
+    case "council.nan": {
+      const sp = s.spark;
+      if (sp && sp.hero === u.id && sp.burst === 0 && !sp.sealed) { sp.meter = Math.min(100, sp.meter + 50); s.log.push("Nan Tilly's voice: \"Breathe, Lee. Let the Light come.\" Lee's Light fills by half."); }
+      else { s.focus[u.id] = FOCUS_FULL; s.log.push("Nan Tilly's voice: \"Steady, Lee.\" His finisher is ready."); }
+      break;
+    }
+    case "council.panic": for (const a of allies) { const n = Math.ceil(a.maxHp * 0.3); a.hp = Math.min(a.maxHp, a.hp + n); ev.push({ t: "heal", by: u.id, target: a.id, amt: n }); } s.log.push("Dr Panic rushes in with her tonic. Everyone gets health back."); break;
+    case "council.brakk": hit(s, u, t, roll(rng, [18, 26]), ["Brakk's charge"], ev, rng); s.log.push(`Brakk charges in and flattens ${t.name}!`); break;
+    case "council.marisol": for (const f of foes) { hit(s, u, f, roll(rng, [7, 10]), ["Ami's cannon"], ev, rng); if (alive(f)) addState(f, "wet", ev); } s.log.push("BOOM! Captain Ami's ship cannon soaks every foe in sea spray. They're all Wet."); break;
+    case "council.clatter": t.stunned = true; ev.push({ t: "stun", by: u.id, target: t.id }); s.log.push(`Clatter jingles a warning: ${t.name}'s plan is spoiled and it loses its move.`); break;
+    case "council.mayor": for (const f of foes) addState(f, "wobbly", ev); s.log.push("The Mayor makes a VERY long speech. Every foe is yawning and Wobbly."); break;
+    case "council.snooze": s.partnerUsed = false; s.bond = Math.min(100, s.bond + 40); s.log.push("Snooze throws Charlee a biscuit from the stores. His move is ready again, and his call fills up."); break;
+    case "council.root": for (const f of foes) addState(f, "sticky", ev); s.log.push("The Rootwarden's roots creep up every foe's boots. They're all Sticky."); break;
+  }
+}
+
 /** Charlee's once-a-fight moves (God Lee): sniff out a weak spot, glide in, or fetch a foe's weapon. */
 export const PARTNER_MOVES = ["ch.sniff", "ch.glide", "ch.fetch"];
 

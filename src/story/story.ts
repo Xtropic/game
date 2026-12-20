@@ -52,6 +52,8 @@ export type Step =
   | { menu: "party" | "base" }
   /** Opens a town stall (data/towns/shops.json). */
   | { shop: string }
+  /** God Lee: everyone back to full health (the lighthouse sick bay). */
+  | { heal: true }
   /** Opens the entry table of a kith tournament (data/kith/tournaments.json). */
   | { tourney: string }
   /** A one-on-one duel (data/battle/duels.json); win runs on a win or a yield, lose on a loss the story allows. */
@@ -135,6 +137,7 @@ export interface StoryHost {
   /** Adds a kith to the company. */
   addKith?(k: KithGift): void;
   loseKith?(id: string): void;
+  healAll?(): void;
   /** Brings everyone in the company up to at least this level. */
   drill?(level: number): void;
   /** Opens the in-game menu on its party page. */
@@ -214,6 +217,7 @@ export class StoryRunner {
     if ("end" in st) { this.queue = []; this.host.end(st.end); return; }
     if ("menu" in st) { this.host.openPage?.(st.menu); return; }
     if ("shop" in st) { this.host.openPage?.(`shop:${st.shop}`); return; }
+    if ("heal" in st) { this.host.healAll?.(); return; }
     if ("tourney" in st) { this.host.openPage?.(`tourney:${st.tourney}`); return; }
     if ("loseKith" in st) { this.host.loseKith?.(st.loseKith); f[`lost.${st.loseKith}`] = true; this.host.changed(); return; }
     if ("kith" in st) { this.host.addKith?.(st.kith); f[`kith.${st.kith.id}`] = true; this.host.changed(); return; }

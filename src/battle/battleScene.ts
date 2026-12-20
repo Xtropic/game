@@ -317,8 +317,9 @@ export class BattleScene implements Scene {
     const light = all.filter((k) => k.startsWith("god.") || kindOf(k) === "finisher");
     const charlee = all.filter((k) => !light.includes(k) && (PARTNER_MOVES.includes(k) || kindOf(k) === "call" || kindOf(k) === "art" || kindOf(k) === "song"));
     const gadgets = all.filter((k) => !light.includes(k) && !charlee.includes(k) && (kindOf(k) === "ranged" || kindOf(k) === "craft" || kindOf(k) === "stun"));
-    const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k));
-    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: "Charlee", ks: charlee }, { name: "Light", ks: light }].filter((g) => g.ks.length);
+    const council = all.filter((k) => kindOf(k) === "council");
+    const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k) && !council.includes(k));
+    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Light", ks: light }].filter((g) => g.ks.length);
   }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };
@@ -387,6 +388,11 @@ export class BattleScene implements Scene {
       yield 0.52;
       this.addFx({ kind: "smoke", x: tx, y: ty, dur: 1.3 });
       yield* run([]); v.pose = "idle"; yield 0.45;
+    } else if (sk.kind === "council") { // God Lee: a council member answers the lighthouse signal
+      v.pose = "cast"; this.banner = { text: `COUNCIL CALL: ${sk.name.toUpperCase()}!`, t: 0, good: true };
+      const [ax, ay] = this.pos(u); this.addFx({ kind: "ring", x: ax, y: ay, dur: 0.6 }); yield 0.6;
+      if (!sk.ally) { const [tx, ty] = this.pos(t); this.addFx({ kind: "spark", x: tx, y: ty - 10, dur: 0.8, big: true }); }
+      yield* run([]); yield 0.6; v.pose = "idle";
     } else if (sk.kind === "heal") {
       v.pose = "cast"; const [ax, ay] = this.pos(u); this.addFx({ kind: "ring", x: ax, y: ay, dur: 0.6 }); yield 0.32;
       yield* run([]); yield 0.5; v.pose = "idle";
@@ -889,16 +895,22 @@ export class BattleScene implements Scene {
         this.sparkLbl.x = this.party.x + bx + bw + 6; this.sparkLbl.y = this.party.y + yy + 6; this.sparkLbl.visible = true;
       } t.style.fill = on ? "#ffe39a" : alive(a) ? "#e8dcc2" : "#7a7060"; t.x = this.party.x; t.y = this.party.y + yy;
       p.roundRect(bx, yy + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (a.hp > 0) p.roundRect(bx, yy + 5, (bw * a.hp) / a.maxHp, 9, 4).fill({ color: a.hp / a.maxHp < 0.3 ? 0xd06a5a : 0x7fb069 });
+      if (GODLEE) { // health as a number too, over the bar's right end, so nobody has to judge a bar's length
+        while (this.hpText.length <= i) { const h = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 11, fill: "#fff6e0", fontWeight: "bold", stroke: { color: 0x1a1410, width: 3 } } }); this.hud.addChild(h); this.hpText.push(h); }
+        const h = this.hpText[i]; h.text = `${Math.ceil(a.hp)}/${a.maxHp}`; h.x = this.party.x + bx + bw - h.width - 3; h.y = this.party.y + yy + 2; h.visible = true;
+      }
       // focus: a thin bar under the health; gold when the finisher is ready
       if (s.spark && s.spark.hero === a.id) { const sp = s.spark, f = transformed(s, a.id) ? 1 : sp.meter / 100, on = f >= 1 && ((this.time * 4) | 0) % 2 === 0; p.roundRect(bx, yy + 16, bw, 4, 2).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 4, 2).fill({ color: on ? 0xfff4b0 : 0xffd23a }); }
       else if (!a.bonded) { const f = (s.focus[a.id] ?? 0) / FOCUS_FULL; p.roundRect(bx, yy + 16, bw, 3, 1.5).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 3, 1.5).fill({ color: f >= 1 ? 0xffd060 : 0x8ab0d0 }); }
     });
+    for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
     const ct = this.partyText[rows.length]; ct.text = GODLEE ? (s.bond >= 100 ? `${PARTNER}'s call: ready!` : `${PARTNER}'s call`) : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor("guide")}: guide`}`;
   }
 
+  private hpText: Text[] = [];
   /** Where the party list goes in the panel on a touch screen (set by touchCommands). */
   private touchParty = { x: 0, y: 0, w: 200 };
 

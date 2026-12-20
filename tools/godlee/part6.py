@@ -99,6 +99,9 @@ def add(G):
             n("At the far end, where the water should come in, a grey needle has been driven into the rock. The channel below it is bone dry. Three troopers in grey are sitting round it, playing cards."),
             say("grit", "Corporal Grit. Water collection. Nobody's supposed to come down here. How did you even find it?"),
             say(LEE, "I followed the tunnel. That's what tunnels are for."),
+            n("Lee unscrews a jar of acacia gum he bought in the market. Desert traders have used it as glue for thousands of years."),
+            say(LEE, "Glue blob. Knock one of them into the air first, then glue them. They'll land stuck fast."),
+            toast("New gadget: Glue blob (Gadgets). Launch a foe, then glue it!"),
             {"battle": "gl-qanat", "win": [run("qanatWon")]},
         ]),
     ]
@@ -358,6 +361,7 @@ def add(G):
     ])
 
     # ---------------- battles ----------------
+    G["LEE_U2"] = dict(G["LEE_U2"], skills=G["LEE_U2"]["skills"][:-1] + ["gl.glue", G["LEE_U2"]["skills"][-1]])  # from Part 6: Glue blob
     LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
     trooper = lambda id, row, at, hp, lvl, **kw: unit(id, "Armada trooper", "scout", "foe", row, at, ["baton"], cast="warden", hp=hp, level=lvl, **kw)
     battles.update({

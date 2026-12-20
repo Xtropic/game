@@ -105,7 +105,7 @@ const mapUrl = (n: string): string => `${import.meta.env.BASE_URL}map/${n}.webp`
 
 function godleeTabs(learned: (id: string) => boolean, f: Record<string, unknown>): Tab[] {
   const known = TERMS.filter((t) => learned(t.id));
-  const combos = [...REACTIONS.map((r) => ({ name: r.name, science: r.science })), ...EXTRA_COMBOS];
+  const combos = [...REACTIONS.map((r) => ({ name: r.name, science: r.science })), ...EXTRA_COMBOS].filter((c, i, all) => all.findIndex((o) => o.name === c.name) === i);
   return [
     { name: "Map", empty: "", entries: [], image: [mapUrl("haloria"), ...HIDDEN_REALMS.filter((r) => f[`realm.${r}`]).map((r) => mapUrl(`found-${r}`))] },
     { name: "Notes", empty: "Nothing yet. Pages fill in as Lee learns things.", entries: known.filter((t) => !t.name.startsWith("Big idea")).map((t) => ({ title: t.name, text: t.note })) },
