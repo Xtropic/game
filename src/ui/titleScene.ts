@@ -7,6 +7,7 @@ import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";
 import { device } from "../core/device";
 import { keyFor, markPad, padState } from "../core/input";
+import { settings } from "../core/settings";
 
 export const titleWanted = (): boolean => !navigator.webdriver || location.search.includes("title");
 
@@ -30,6 +31,9 @@ export class TitleScene implements Scene {
   private game!: Game;
   private i = 0;
   private confirming = false;
+  /** New games ask Lee how hard he wants the fights (Mathew 2026-12-20): Story or Normal. */
+  private picking: (() => void) | null = null;
+  private pick = 1;
   private t = 0;
   private W = 1280; private H = 720;
   private options: { label: string; act: () => void }[];
@@ -37,7 +41,7 @@ export class TitleScene implements Scene {
   constructor(hasSave: boolean, private onContinue: () => void, private onNew: () => void) {
     this.options = hasSave
       ? [{ label: "Continue", act: () => this.go(this.onContinue) }, { label: "New Game", act: () => { this.confirming = true; this.draw(); } }]
-      : [{ label: "New Game", act: () => this.go(this.onContinue) }];
+      : [{ label: "New Game", act: () => this.askLevel(this.onContinue) }];
   }
 
   enter(game: Game): void {
@@ -56,12 +60,18 @@ export class TitleScene implements Scene {
   private gone = false;
   private go(fn: () => void): void { if (this.gone) return; this.gone = true; sfx.join(); if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(fn, 0); }
 
+  private askLevel(fn: () => void): void { this.confirming = false; this.picking = fn; this.pick = settings.get("difficulty") === 0 ? 0 : 1; sfx.bump(); this.draw(); }
+
   update(dt: number): void {
     if (!padState.used && typeof navigator !== "undefined" && [...(navigator.getGamepads?.() ?? [])].some((g) => !!g)) markPad();
     this.t += dt;
     const inp = this.game.input;
-    if (this.confirming) {
-      if (inp.wasPressed("confirm")) { this.go(this.onNew); return; }
+    if (this.picking) {
+      if (inp.wasPressed("up") || inp.wasPressed("down") || inp.wasPressed("left") || inp.wasPressed("right")) { this.pick = 1 - this.pick; sfx.bump(); }
+      if (inp.wasPressed("confirm")) { settings.set("difficulty", this.pick); this.go(this.picking); return; }
+      if (inp.wasPressed("cancel")) { this.picking = null; sfx.bump(); }
+    } else if (this.confirming) {
+      if (inp.wasPressed("confirm")) { this.askLevel(this.onNew); return; }
       if (inp.wasPressed("cancel")) { this.confirming = false; sfx.bump(); }
     } else {
       if (inp.wasPressed("up") || inp.wasPressed("left")) { this.i = (this.i + this.options.length - 1) % this.options.length; sfx.bump(); }
@@ -93,7 +103,7 @@ export class TitleScene implements Scene {
     const s = Math.min(1, W / 1100);
     for (let k = 0; k < this.items.length; k++) {
       const it = this.items[k], o = this.options[k];
-      it.visible = !!o && !this.confirming;
+      it.visible = !!o && !this.confirming && !this.picking;
       if (!o) continue;
       const on = k === this.i;
       it.text = (on ? "▶ " : "   ") + o.label;
@@ -102,10 +112,13 @@ export class TitleScene implements Scene {
       it.x = W * 0.07; it.y = H * 0.48 + k * 64 * s;
     }
     const ok = device.taps ? "Tap" : keyFor("confirm"), back = keyFor("cancel");
-    this.hint.text = this.confirming
+    const lv = (k: number, name: string, says: string) => `${this.pick === k ? "▶ " : "   "}${name}: ${says}`;
+    this.hint.text = this.picking
+      ? `How hard should the fights be?\n\n${lv(0, "STORY", "gentle fights. Enjoy the adventure and never get stuck.")}\n${lv(1, "NORMAL", "a real challenge. Time your presses well!")}\n\nYou can change this any time: Menu > Settings > Difficulty.\n\n${ok}: choose     ${back}: go back`
+      : this.confirming
       ? `Start a brand new game?\nYour saved game will be replaced.\n\n${ok}: yes, start again     ${back}: no, go back`
       : `${ok} to choose${storageOk ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
     this.hint.scale.set(s);
-    this.hint.x = W * 0.07; this.hint.y = this.confirming ? H * 0.48 : H * 0.48 + this.options.length * 64 * s + 16;
+    this.hint.x = W * 0.07; this.hint.y = this.confirming || this.picking ? H * 0.48 : H * 0.48 + this.options.length * 64 * s + 16;
   }
 }
