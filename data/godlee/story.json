@@ -3320,10 +3320,10 @@
    "map": "gl-frozenlake",
    "x": 14,
    "y": 10,
-   "look": "fisher",
+   "look": "hettymum",
    "talk": [
     {
-     "choose": "Saran sells warm things for cold places, and has a sledge full of spare parts. Buy something?",
+     "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -3829,7 +3829,7 @@
    "look": "baker",
    "talk": [
     {
-     "choose": "The market stall sells honey salves, tea, and a tinker's tray of gadget parts. The tinker can upgrade Lee's wrench too. Buy something?",
+     "choose": "The market stall sells honey salves, tea, gadget parts, a padded hoodie, and the first upgrade for Lee's wrench. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -4560,7 +4560,7 @@
    "look": "baker",
    "talk": [
     {
-     "choose": "Deki sells tea, salves and lucky charms, and can tune up Lee's wrench. Buy something?",
+     "choose": "Deki sells tea, salves, lucky charms and a warm yak-wool waistcoat, and can tune up Lee's wrench. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -4765,7 +4765,7 @@
    "look": "tidewhistler1",
    "talk": [
     {
-     "choose": "The net-maker sells salves, pearls, and treasures pulled up in the nets. And can tune a wrench, apparently. Buy something?",
+     "choose": "The net-maker sells salves, pearls, an oilskin coat, treasures pulled up in the nets, and early wrench upgrades. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -4811,10 +4811,10 @@
    "map": "gl-in-hotbread",
    "x": 4,
    "y": 3,
-   "look": "kid",
+   "look": "fisher",
    "talk": [
     {
-     "choose": "Hrafn sells hot bread, salves, lava-glass charms and a lens or two. Buy something?",
+     "choose": "Hrafn sells hot bread, salves, lava-glass charms, a lens, a thick wool coat, and early wrench upgrades. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -15002,49 +15002,20 @@
       "choose": "How can they make the shell float higher?",
       "options": [
        {
-        "label": "Pump air into the chambers",
+        "label": "Throw out the heavy ballast stones",
         "do": [
          {
-          "set": {
-           "bs.floatHouse.1": true
-          }
-         },
-         {
           "say": "rhea",
-          "text": "\"Air would help if we could pump the water out. But a lighter shell is quicker. Archimedes: a floating thing pushes aside water that weighs exactly as much as it does. Lighter shell, less water, rides higher.\""
+          "text": "\"Archimedes worked it out. A floating thing pushes aside water that weighs exactly as much as it does. Make the shell lighter, and it needs to push aside less water, so it rides higher.\""
          }
         ]
        },
        {
-        "label": "Throw out the heavy ballast stones",
+        "label": "Pump air into the chambers",
         "do": [
          {
-          "if": {
-           "not": "bs.floatHouse.1"
-          },
-          "then": [
-           {
-            "set": {
-             "bs.floatHouse.1": true
-            }
-           },
-           {
-            "add": {
-             "brainSparks": 1
-            }
-           },
-           {
-            "pay": -10,
-            "then": []
-           },
-           {
-            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
-           }
-          ]
-         },
-         {
           "say": "rhea",
-          "text": "\"Archimedes worked it out. A floating thing pushes aside water that weighs exactly as much as it does. Make the shell lighter, and it needs to push aside less water, so it rides higher.\""
+          "text": "\"Air would help if we could pump the water out. But a lighter shell is quicker. Archimedes: a floating thing pushes aside water that weighs exactly as much as it does. Lighter shell, less water, rides higher.\""
          }
         ]
        }
@@ -20634,7 +20605,7 @@
      },
      {
       "say": "",
-      "text": "Even Lee's big wrench is glowing. The old steel has turned to gold, warm in his hand. It's the Golden Wrench now, as strong as a wrench can ever be."
+      "text": "Even Lee's big wrench is glowing. The old steel has turned to gold, warm in his hand. It's golden now, as strong as a wrench can ever be."
      },
      {
       "if": {

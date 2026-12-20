@@ -24,7 +24,7 @@ export function wareInfo(id: string): { name: string; text: string } {
   if (up) {
     const b = up.branch ? KEEPSAKES.rhea?.branches.find((x) => x.id === up.branch) : undefined, t = TIERS[up.tier];
     const l: Loadout = { tier: up.tier, branch: up.branch };
-    return { name: `Wrench upgrade: ${b ? b.name : t.name}`, text: `Lee rebuilds his big wrench into ${weaponName("rhea", l)}. Every hit lands x${t.power.toFixed(2)} as hard${b ? ` (${b.note.toLowerCase()})` : ""}.${up.tier >= MASTERWORK ? " Pick one kind: you can't have both." : ""}` };
+    return { name: `Wrench upgrade: ${b ? b.name : t.name}`, text: `Lee rebuilds his big wrench into ${weaponName("rhea", l)}. ${b ? `${b.note}.` : `Every hit lands x${t.power.toFixed(2)} as hard.`}${up.tier >= MASTERWORK ? " Pick one kind: you can't have both." : ""}` };
   }
   const it = ITEMS[id]; if (it) return { name: it.name, text: it.text };
   const f = FITTINGS[id]; if (f) return { name: f.name, text: `${GODLEE ? ({ work: "A gadget part for Lee's wrench", charm: "A lucky charm", outfit: "An outfit for Lee to wear" } as const)[f.slot] : "A fitting for a weapon"}: ${fittingSummary(f)}.${f.note ? ` ${f.note}` : ""}` };
@@ -74,7 +74,7 @@ export class ShopPanel {
     const up = upgrade(id); if (!up) return "";
     const t = (this.game.gear.rhea ?? { tier: 0 }).tier;
     if (t >= up.tier) return "Done: the wrench is already this good or better.";
-    if (t < up.tier - 1) return `Needs the ${TIERS[up.tier - 1].name} upgrade first (from an earlier town).`;
+    if (t < up.tier - 1) return `Needs the ${TIERS[up.tier - 1].name} upgrade first${this.shop.wares.some(([w]) => w.startsWith(`up:${up.tier - 1}`)) ? " (it's on this list too)" : " (from an earlier town)"}.`;
     return "";
   }
 

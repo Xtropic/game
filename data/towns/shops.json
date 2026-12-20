@@ -232,6 +232,10 @@
    "note": "Hot rye bread, baked in the ground by the volcano's heat, and odds and ends.",
    "wares": [
     [
+     "up:1",
+     25
+    ],
+    [
      "up:2",
      70
     ],
@@ -261,6 +265,10 @@
    "name": "Parveen's brass workshop",
    "note": "The finest metalwork in Sunmarch. Parveen can turn Lee's wrench into a masterpiece, one of two kinds.",
    "wares": [
+    [
+     "up:1",
+     25
+    ],
     [
      "up:2",
      70
@@ -299,6 +307,10 @@
    "name": "Saran's sledge",
    "note": "Warm things for cold places.",
    "wares": [
+    [
+     "up:1",
+     25
+    ],
     [
      "up:2",
      70

@@ -730,7 +730,7 @@ interiors.add(globals())
 # Brain Sparks (audit 9: choosing didn't matter in science questions): the right answer first time earns a Brain Spark
 # and 10 coin, once per question. The count shows in the notebook's Ranks page.
 QUIZ = [("chorePour", 1), ("choreLeaves", 0), ("lamp", 0), ("mayorHerald", 0), ("engine", 0), ("engineGo", 0), ("fog", 0),
-        ("brakkLH", 0), ("voyage", 0), ("floatHouse", 0), ("clatterHunt", 0), ("reservoir", 0), ("tansy", 0), ("socratic", 0),
+        ("brakkLH", 0), ("voyage", 0), ("clatterHunt", 0), ("reservoir", 0), ("tansy", 0), ("socratic", 0),
         ("still", 0), ("crossing", 0), ("gerDoors", 0), ("judeWhy", 0), ("roadStart", 0), ("lastDoor", 0), ("haldis", 0), ("sunkBell", 0)]
 def _spark(key):
     return iff({"not": key}, [{"set": {key: True}}, {"add": {"brainSparks": 1}}, {"pay": -10, "then": []}, toast("Sharp thinking! +1 Brain Spark, +10 coin")])
@@ -764,14 +764,14 @@ _unmark(S)
 # Traders (audit 10: coin had nothing to buy and the Gear tab stayed empty): each opens a stall from data/towns/shops.json.
 TRADERS = {"hb-market": "gl-market", "in-weaver": "gl-cloud", "lw-gears": "gl-clang", "in-netmaker": "gl-tide",
            "in-hotbread": "gl-ember", "in-brass": "gl-sun", "fl-fish": "gl-frost"}
-TRADER_LINE = {"gl-market": "The market stall sells honey salves, tea, and a tinker's tray of gadget parts. The tinker can upgrade Lee's wrench too.",
-               "gl-cloud": "Deki sells tea, salves and lucky charms, and can tune up Lee's wrench.",
+TRADER_LINE = {"gl-market": "The market stall sells honey salves, tea, gadget parts, a padded hoodie, and the first upgrade for Lee's wrench.",
+               "gl-cloud": "Deki sells tea, salves, lucky charms and a warm yak-wool waistcoat, and can tune up Lee's wrench.",
                "gl-clang": "Big Ada lets tinkerers use the workbench for a fee: gadget parts, and proper wrench upgrades.",
-               "gl-tide": "The net-maker sells salves, pearls, and treasures pulled up in the nets. And can tune a wrench, apparently.",
-               "gl-ember": "Hrafn sells hot bread, salves, lava-glass charms and a lens or two.",
+               "gl-tide": "The net-maker sells salves, pearls, an oilskin coat, treasures pulled up in the nets, and early wrench upgrades.",
+               "gl-ember": "Hrafn sells hot bread, salves, lava-glass charms, a lens, a thick wool coat, and early wrench upgrades.",
                "gl-sun": "Parveen makes the finest brasswork in Sunmarch, and can turn Lee's wrench into a masterpiece.",
-               "gl-frost": "Saran sells warm things for cold places, and has a sledge full of spare parts."}
-TRADER_LOOK = {"in-brass": "hettymum", "fl-fish": "fisher", "in-weaver": "baker"}
+               "gl-frost": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master."}
+TRADER_LOOK = {"in-brass": "hettymum", "fl-fish": "hettymum", "in-weaver": "baker", "in-hotbread": "fisher"}
 for a in actors:
     if a["id"] in TRADERS:
         shop = TRADERS[a["id"]]

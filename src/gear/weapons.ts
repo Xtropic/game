@@ -111,7 +111,8 @@ export function equip(flags: Flags, gear: Record<string, Loadout>, id: string, s
 
 /** What a fitting does, in a few words: "Might +3, timing +8%". */
 export function fittingSummary(f: Fitting): string {
-  const parts = [...(f.hp ? [`Health +${f.hp}`] : []), ...Object.entries(f.mods).map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)} ${v! > 0 ? "+" : ""}${v}`)];
+  const hp = (f.hp ?? 0) + (GODLEE ? 2 * (f.mods.grit ?? 0) : 0);
+  const parts = [...(hp ? [`Health +${hp}`] : []), ...Object.entries(f.mods).map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)} ${v! > 0 ? "+" : ""}${v}`)];
   if (f.timing) parts.push(`timing window +${Math.round((f.timing - 1) * 100)}%`);
   if (f.bond) parts.push(`kith bond +${Math.round((f.bond - 1) * 100)}%`);
   if (f.vsWardens) parts.push(`+${Math.round((f.vsWardens - 1) * 100)}% against Wardens`);
