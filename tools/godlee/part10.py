@@ -156,15 +156,15 @@ def add(G):
             stage("g109"),
             mood(""),
             fade("The old quarry."),
-            goto(QY, 4, 8, "right"),
+            sett(light="dusk"),
+            goto(QY, 7, 8, "right"),
             run("hatch"),
         ], [say("mum", "Go and light Bertram's lantern first. He's been waiting all year.")]),
     ]
 
     # ---------------- the egg ----------------
     S["hatch"] = [
-        n("Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has carried it everywhere since the night it fell."),
-        iff({"flag": "glRefusedKade"}, [n("Skarra gave it back to him at the Grey Spire, without a word. Even she could see it was his.")]),
+        n("Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has hardly let it out of his sight since the night it fell."),
         n("He rolls it into the little crater where it first landed, and lies down beside it. It isn't grey any more. It's glowing. It has grown, too: it's as big as a pumpkin now. And there's a crack running right round it."),
         n("It was never a stone at all. It was an egg. Kept warm all this time under a golden dog's paws. The biggest egg in the world."),
         n("Everyone comes running down the quarry path. Daddy gets there first. He is holding a frying pan."),
@@ -203,6 +203,14 @@ def add(G):
         actor("hetty-ln2", PB, 13, 12, "kid", [say("hetty", "I'm not grey! Look! I'm PINK!")], {"stage": "g108"}, "Hetty"),
         actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "Bap banap! BAP BANAP!")], {"stage": "g108"}),
         # after the end: everyone is home, in daylight, glad to see him
+        actor("egg-q", QY, 10, 8, "starcrater", [n("The star-stone. Glowing, and cracked right round.")], {"stage": "g109"}, "The star-stone"),
+        actor("dad-q", QY, 9, 6, "dad", [say("dad", "Is it ready? Is it ready yet?")], {"stage": "g109"}),
+        actor("mum-q", QY, 12, 6, "mum", [say("mum", "Stand back, everyone. Give it room.")], {"stage": "g109"}),
+        actor("pram-q", QY, 13, 6, "loughlan", [n("Loughlan is wide awake, staring at the glow.")], {"stage": "g109"}, "Loughlan"),
+        actor("jude-q", QY, 9, 10, "jude", [say("jude", "Why is it cracking? Why? WHY?")], {"stage": "g109"}),
+        actor("granny-q", QY, 11, 10, "granny", [say("granny", "Oh, look at it glow.")], {"stage": "g109"}),
+        actor("grandad-q", QY, 12, 10, "grandad", [say("grandad", "Reminds me of a golf ball. A very big golf ball.")], {"stage": "g109"}),
+        actor("nan-q", QY, 14, 8, "nan", [say("nan", "Old Light, and something new. Well I never.")], {"stage": "g109"}),
         actor("mum-after", PB, 6, 6, "mum", [say("mum", "There's my hero. Wipe your feet. Small print: heroes still wipe their feet.")], {"stage": "g110"}),
         actor("pram-after", PB, 7, 7, "loughlan", [n("Loughlan is asleep in his pram, wearing the Mayor's hat. Nobody has the heart to take it back.")], {"stage": "g110"}, "Loughlan"),
         actor("dad-after", PB, 9, 9, "dad", [say("dad", "Best. Year. EVER."), sfx("burp"), say("dad", "...That was the well. New wells make noises.")], {"stage": "g110"}),

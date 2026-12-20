@@ -147,6 +147,7 @@ def add(G):
                        n("Skarra's hands are shaking. Then, very slowly, she tips a hat that isn't there. She hops twice. She spins."),
                        say("skye", "...Hmm."),
                        n("Colour floods into her face: pink cheeks, freckles, red hair. She walks across the bridge into her father's arms, and they hold on like they will never let go."),
+                       iff({"flag": "glRefusedKade"}, [n("Then Skye turns back, and takes something out of her coat pocket: the star-stone, grey and cold. She holds it out to Charlee. He takes it very gently in his mouth, and his tail goes like a windmill.")]),
                        n("Behind her, troopers lower their batons one by one. Half the Armada steps across the bridge after her."),
                        sett(glSkyeHome=True),
                        run("toKeep"),
@@ -155,6 +156,7 @@ def add(G):
                        n("Skarra's eyes go flat again. She raises her baton."),
                        {"battle": "gl-skarra9", "win": [
                            n("Skarra sinks to her knees on the bridge, and her eyes close. She's not hurt: she's asleep, like someone who hasn't slept for twenty years."),
+                           iff({"flag": "glRefusedKade"}, [n("Something rolls out of her coat pocket and clatters on the bridge: the star-stone, grey and cold. Charlee pounces on it before it can roll over the edge, tail going like a windmill.")]),
                            n("Mr Pottle picks her up as if she weighs nothing at all, and carries her back across the bridge."),
                            sett(glSkyeAsleep=True),
                            run("toKeep"),

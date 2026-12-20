@@ -2786,6 +2786,136 @@
    }
   },
   {
+   "id": "egg-q",
+   "map": "gl-quarry",
+   "x": 10,
+   "y": 8,
+   "look": "starcrater",
+   "talk": [
+    {
+     "say": "",
+     "text": "The star-stone. Glowing, and cracked right round."
+    }
+   ],
+   "when": {
+    "stage": "g109"
+   },
+   "name": "The star-stone"
+  },
+  {
+   "id": "dad-q",
+   "map": "gl-quarry",
+   "x": 9,
+   "y": 6,
+   "look": "dad",
+   "talk": [
+    {
+     "say": "dad",
+     "text": "\"Is it ready? Is it ready yet?\""
+    }
+   ],
+   "when": {
+    "stage": "g109"
+   }
+  },
+  {
+   "id": "mum-q",
+   "map": "gl-quarry",
+   "x": 12,
+   "y": 6,
+   "look": "mum",
+   "talk": [
+    {
+     "say": "mum",
+     "text": "\"Stand back, everyone. Give it room.\""
+    }
+   ],
+   "when": {
+    "stage": "g109"
+   }
+  },
+  {
+   "id": "pram-q",
+   "map": "gl-quarry",
+   "x": 13,
+   "y": 6,
+   "look": "loughlan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Loughlan is wide awake, staring at the glow."
+    }
+   ],
+   "when": {
+    "stage": "g109"
+   },
+   "name": "Loughlan"
+  },
+  {
+   "id": "jude-q",
+   "map": "gl-quarry",
+   "x": 9,
+   "y": 10,
+   "look": "jude",
+   "talk": [
+    {
+     "say": "jude",
+     "text": "\"Why is it cracking? Why? WHY?\""
+    }
+   ],
+   "when": {
+    "stage": "g109"
+   }
+  },
+  {
+   "id": "granny-q",
+   "map": "gl-quarry",
+   "x": 11,
+   "y": 10,
+   "look": "granny",
+   "talk": [
+    {
+     "say": "granny",
+     "text": "\"Oh, look at it glow.\""
+    }
+   ],
+   "when": {
+    "stage": "g109"
+   }
+  },
+  {
+   "id": "grandad-q",
+   "map": "gl-quarry",
+   "x": 12,
+   "y": 10,
+   "look": "grandad",
+   "talk": [
+    {
+     "say": "grandad",
+     "text": "\"Reminds me of a golf ball. A very big golf ball.\""
+    }
+   ],
+   "when": {
+    "stage": "g109"
+   }
+  },
+  {
+   "id": "nan-q",
+   "map": "gl-quarry",
+   "x": 14,
+   "y": 8,
+   "look": "nan",
+   "talk": [
+    {
+     "say": "nan",
+     "text": "\"Old Light, and something new. Well I never.\""
+    }
+   ],
+   "when": {
+    "stage": "g109"
+   }
+  },
+  {
    "id": "mum-after",
    "map": "gl-puddlebrook",
    "x": 6,
@@ -19076,6 +19206,17 @@
           "text": "Colour floods into her face: pink cheeks, freckles, red hair. She walks across the bridge into her father's arms, and they hold on like they will never let go."
          },
          {
+          "if": {
+           "flag": "glRefusedKade"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "Then Skye turns back, and takes something out of her coat pocket: the star-stone, grey and cold. She holds it out to Charlee. He takes it very gently in his mouth, and his tail goes like a windmill."
+           }
+          ]
+         },
+         {
           "say": "",
           "text": "Behind her, troopers lower their batons one by one. Half the Armada steps across the bridge after her."
          },
@@ -19105,6 +19246,17 @@
            {
             "say": "",
             "text": "Skarra sinks to her knees on the bridge, and her eyes close. She's not hurt: she's asleep, like someone who hasn't slept for twenty years."
+           },
+           {
+            "if": {
+             "flag": "glRefusedKade"
+            },
+            "then": [
+             {
+              "say": "",
+              "text": "Something rolls out of her coat pocket and clatters on the bridge: the star-stone, grey and cold. Charlee pounces on it before it can roll over the edge, tail going like a windmill."
+             }
+            ]
            },
            {
             "say": "",
@@ -19936,9 +20088,14 @@
       "fade": "The old quarry."
      },
      {
+      "set": {
+       "light": "dusk"
+      }
+     },
+     {
       "goto": {
        "map": "gl-quarry",
-       "x": 4,
+       "x": 7,
        "y": 8,
        "facing": "right"
       }
@@ -19958,18 +20115,7 @@
   "hatch": [
    {
     "say": "",
-    "text": "Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has carried it everywhere since the night it fell."
-   },
-   {
-    "if": {
-     "flag": "glRefusedKade"
-    },
-    "then": [
-     {
-      "say": "",
-      "text": "Skarra gave it back to him at the Grey Spire, without a word. Even she could see it was his."
-     }
-    ]
+    "text": "Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has hardly let it out of his sight since the night it fell."
    },
    {
     "say": "",
