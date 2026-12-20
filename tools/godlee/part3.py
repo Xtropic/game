@@ -83,7 +83,7 @@ def add(G):
             say(LEE, "Even though they might not believe him?"),
             say("nan", "Even then. That's the part people forget."),
             n("Lee falls asleep at the top of the tower, under the slow turning of the light."),
-            n("Charlee has carried something all the way from Puddlebrook in his mouth: a smooth, round stone from the quarry. He curls round it on the rug, the way he does with his favourite things."),
+            n("Charlee has carried something all the way from Puddlebrook in his mouth: the star-stone, grey and cold now. He curls round it on the rug, the way he does with his favourite things."),
             fade("Morning."),
             sett(light="day"),
             say("kade", "Lee! Nan says you've earned a day off. Want me to fly you home? Just for a visit?"),

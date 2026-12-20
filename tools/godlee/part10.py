@@ -53,7 +53,7 @@ def add(G):
         iff({"stage": "g100"}, [
             mood("tender"),
             n("By the fire, Nan has lit seven lanterns in a row along the ridge. One for each chair at the round table."),
-            say("nan", "When you were small, the Light was a scary thing that happened to you. Now look at you. You decide what it does."),
+            say("nan", "When the Light first came, it was a scary thing that happened to you. Now look at you. You decide what it does."),
             say("nan", "Whatever happens up there, I'm proud of you. Go on. They're waiting."),
             say(LEE, "Ready, Charlee?"),
             n("Charlee sneezes, decisively."),
@@ -163,7 +163,9 @@ def add(G):
 
     # ---------------- the egg ----------------
     S["hatch"] = [
-        n("In the middle of the quarry sits the star-stone, where Charlee always used to lie. It isn't grey any more. It's glowing. And it has a crack running right round it."),
+        n("Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has carried it everywhere since the night it fell."),
+        iff({"flag": "glRefusedKade"}, [n("Skarra gave it back to him at the Grey Spire, without a word. Even she could see it was his.")]),
+        n("He rolls it into the little crater where it first landed, and lies down beside it. It isn't grey any more. It's glowing. It has grown, too: it's as big as a pumpkin now. And there's a crack running right round it."),
         n("It was never a stone at all. It was an egg. Kept warm all this time under a golden dog's paws. The biggest egg in the world."),
         n("Everyone comes running down the quarry path. Daddy gets there first. He is holding a frying pan."),
         say("jude", "DADDY, NO!"),

@@ -83,6 +83,7 @@ export class BattleScene implements Scene {
   /** Auto battle: each ally's move is chosen for them (and timing is automatic). */
   private autoBattle = settings.get("autoBattle");
   private waveWarned = -1;
+  private losses = 0;
 
   // HUD
   private hud = new Container();
@@ -219,6 +220,7 @@ export class BattleScene implements Scene {
     this.qte = q; yield q; this.qte = null;
     const g = q.grade ?? "none";
     const u = unit(this.s, target), [x] = this.pos(u), label = { perfect: mode === "brace" ? "Perfect brace!" : "Perfect!", good: mode === "brace" ? "Braced" : "Good", early: "Too early", late: "Late", none: "" }[g];
+    if (label) this.fx = this.fx.filter((o) => !(o.kind === "grade" && o.x === x && o.y === this.top(u) - 4 && o.dur === 0.9)); // one grade word at a time
     if (label) this.addFx({ kind: "grade", x, y: this.top(u) - 4, dur: 0.9, text: label, col: g === "perfect" || g === "good" ? "#ffe39a" : "#c8b8a8", size: 6.5 });
     return g;
   }
@@ -250,8 +252,8 @@ export class BattleScene implements Scene {
         const u = acting(this.s)!;
         if (this.waveWarned !== this.s.round && this.s.units.some((f) => f.side === "foe" && f.intent?.skill === "gl.greywave")) {
           this.waveWarned = this.s.round; sfx.hit();
-          this.addFx({ kind: "grade", x: CW / 2, y: 36, text: "THE GREY GATHERS!", col: "#c8c8e8", dur: 2, size: 12 });
-          this.addFx({ kind: "grade", x: CW / 2, y: 48, text: "Umbrax will hit Lee hard this round. Brace, or knock him off balance!", col: "#f2e3c4", dur: 2.4, size: 5 });
+          this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "THE GREY GATHERS!", col: "#c8c8e8", dur: 2, size: 12 });
+          this.addFx({ kind: "grade", x: CW / 2, y: 31, text: "Umbrax will hit Lee hard this round. Brace, or knock him off balance!", col: "#f2e3c4", dur: 2.4, size: 5 });
         }
         this.say(`${u.name}'s turn`, true);
         if (this.s.spark) { const gs = this.groups(u), li = gs.findIndex((g) => g.name === "Light"); if (li >= 0 && gs[li].ks.some((k) => k === "god.blast" || k === "god.rise" || k === "god.wave" || k === "god.spectrum") && this.s.spark.hero === u.id) { if (this.group !== li) this.cursor = 0; this.group = li; } }
@@ -332,7 +334,7 @@ export class BattleScene implements Scene {
   private *transformNow(id: string, f: number): Co {
         const r = unit(this.s, id), [x, y] = this.pos(r); this.shake = 6; sfx.heal(); this.addFx({ kind: "flash", x: 0, y: 0, col: "#fff8e0", dur: 0.6 });
         this.formHold = { id, f, until: this.time + 4 }; // the gold Lee shows before the blast and through it
-        this.addFx({ kind: "grade", x: CW / 2, y: 36, text: `${FORMS[f]?.name || "GOD LEE"}!`, col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 22, text: `${FORMS[f]?.name || "GOD LEE"}!`, col: "#ffe680", dur: 2.2, size: 14 }); this.addFx({ kind: "heal", x, y, dur: 1.2 });
         yield 1.2;
   }
 
@@ -405,7 +407,7 @@ export class BattleScene implements Scene {
       const [ux, uy] = this.pos(u);
       v.pose = sk.kind === "craft" || sk.proj ? "aim" : "cast";
       this.addFx({ kind: "ring", x: ux, y: uy, dur: 0.5 });
-      this.addFx({ kind: "grade", x: ux, y: this.top(u) - 6, text: sk.name, col: "#ffd890", dur: 1, size: 7.5 });
+      this.addFx({ kind: "grade", x: ux, y: this.top(u) - 16, text: sk.name, col: "#ffd890", dur: 1, size: 7.5 });
       yield 0.34;
       if (sk.kind === "craft" || sk.proj) {
         const [tx, ty] = this.pos(t);
@@ -428,7 +430,7 @@ export class BattleScene implements Scene {
       const kin = kithOf(this.s, u)!;
       { const [tx0, ty0] = this.pos(t); this.look(tx0 - 14, ty0 - 16, 1.3); yield* this.cutIn(u, k); }
       v.pose = "cast"; const [ux, uy] = this.pos(u); this.addFx({ kind: "note", x: ux + 5, y: uy - 46, x2: this.pos(kin)[0], y2: this.pos(kin)[1] - 24, dur: 0.7 });
-      this.addFx({ kind: "grade", x: ux, y: this.top(u) - 6, text: sk.name, col: "#ffd890", dur: 1, size: 7.5 });
+      this.addFx({ kind: "grade", x: ux, y: this.top(u) - 16, text: sk.name, col: "#ffd890", dur: 1, size: 7.5 });
       yield 0.38; v.pose = "idle";
       const [fx0, fy0] = this.pos(t); yield* this.moveTo(kin.id, fx0 - 30, fy0 + 4, 0.34);
       const g = yield* this.timed(tid, 0.42, "hit");
@@ -563,15 +565,15 @@ export class BattleScene implements Scene {
         this.addFx({ kind: "grade", x, y: this.top(t) - 4, text: e.left ? "Calmed" : `Calming ${Math.round(e.calm)}%`, col: "#ffe6a8", dur: 1.3, size: 6 });
         if (e.left) { const v = this.vis.get(t.id)!; v.flee = true; this.co2.push(this.moveTo(t.id, t.at[0] + 150, t.at[1], 0.9)); }
       } else if (e.t === "sparkReady") {
-        this.addFx({ kind: "grade", x: CW / 2, y: 58, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 8 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 24, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 8 });
       } else if (e.t === "transform") {
         if (!(this.formHold && this.formHold.id === e.id && this.time < this.formHold.until)) yield* this.transformNow(e.id, Math.max(1, Math.min(4, this.s.spark?.stage ?? 1)));
       } else if (e.t === "dizzy") {
         const r = unit(this.s, e.id); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 6, text: "Dizzy", col: "#c8c8e8", dur: 1.2, size: 6 });
       } else if (e.t === "bondReady") {
-        this.addFx({ kind: "grade", x: CW / 2, y: 58, text: `Call ready: ${PARTNER} will come`, col: "#ffd890", dur: 1.6, size: 8 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 24, text: `Call ready: ${PARTNER} will come`, col: "#ffd890", dur: 1.6, size: 8 });
       } else if (e.t === "rout") {
-        this.addFx({ kind: "grade", x: CW / 2, y: 58, text: "NERVE BROKEN", col: "#ffd890", dur: 1.8, size: 10 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 24, text: "NERVE BROKEN", col: "#ffd890", dur: 1.8, size: 10 });
         for (const id of e.ids) { const u = unit(this.s, id), v = this.vis.get(id)!; v.flee = true; this.co2.push(this.moveTo(id, u.at[0] + 160, u.at[1], 0.8)); }
       } else if (e.t === "state") {
         const t = unit(this.s, e.target), [x, y] = this.pos(t), look = STATE_LOOK[e.state];
@@ -584,8 +586,8 @@ export class BattleScene implements Scene {
         this.opts.onReaction?.(e.name);
         this.look(x, y - 16, 1.25);
         this.addFx({ kind: "flash", x: 0, y: 0, col, dur: 0.45 });
-        this.addFx({ kind: "grade", x: CW / 2, y: 30, text: e.name.toUpperCase() + "!", col, dur: 1.6, size: 13 });
-        this.addFx({ kind: "grade", x: CW / 2, y: 42, text: e.note, col: "#f2e3c4", dur: 1.8, size: 5 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 22, text: e.name.toUpperCase() + "!", col, dur: 1.6, size: 13 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 31, text: e.note, col: "#f2e3c4", dur: 1.8, size: 5 });
         if (e.name === "Shock Chain") for (const o of this.s.units) if (o.side === t.side && o !== t && alive(o) && o.states?.wet) { const [ox, oy] = this.pos(o); this.addFx({ kind: "bolt", x, y: y - 16, x2: ox, y2: oy - 16, dur: 0.6 }); }
         yield* this.punch(x, y - 16, col);
         this.shake = 6; sfx.hit(); yield 0.32; this.look(CW / 2, CH / 2, 1);
@@ -666,7 +668,15 @@ export class BattleScene implements Scene {
   }
 
   private done(): void {
-    if (this.s.phase === "lost" && !this.s.escaped) { this.reset(); return; }
+    if (this.s.phase === "lost" && !this.s.escaped) {
+      this.losses++; this.reset();
+      if (GODLEE && this.losses >= 2 && !this.autoTiming) { // a kid who keeps mistiming gets a hand, and is told how to get more
+        this.autoTiming = true;
+        this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Tough one! Auto timing is on", col: "#ffe39a", dur: 3, size: 9 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} switches it back off. Menu > Settings > Difficulty: Story makes every fight gentler.`, col: "#f2e3c4", dur: 3.4, size: 5 });
+      }
+      return;
+    }
     const s = this.s, cb = this.opts.onDone;
     this.game.scenes.pop();
     cb?.(s.escaped ?? "won", s);

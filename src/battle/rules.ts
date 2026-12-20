@@ -385,7 +385,7 @@ export function planIntents(s: BattleState, book: SkillBook, rng: Rng): void {
  *  one, smokes whoever is about to unleash a finisher, or hits, the heavier blows more often. It seldom does the
  *  same trick twice running. With one move it simply uses it. */
 export function foeChoice(s: BattleState, book: SkillBook, f: Unit, rng: Rng): Intent | null {
-  const usable = f.skills.filter((k) => book[k] && book[k].kind !== "song" && targetsFor(s, book, f, k).length);
+  const usable = f.skills.filter((k) => book[k] && book[k].kind !== "song" && k !== "gl.greywave" && targetsFor(s, book, f, k).length); // the grey wave comes only when warned (planIntents)
   if (!usable.length) return null;
   const pick = (k: string): Unit => { const pool = targetsFor(s, book, f, k); return book[k].kind === "pounce" ? pool[0] : pool[Math.floor(rng() * pool.length)]; };
   if (usable.length === 1 && !book[usable[0]].ally && book[usable[0]].kind !== "stun") { const k = usable[0]; return { skill: k, target: pick(k).id }; }

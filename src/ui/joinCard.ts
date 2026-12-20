@@ -23,7 +23,10 @@ const GL_KIND: Record<string, string> = {
 /** A God Lee critter's kind, in words. */
 export const glKindOf = (id: string, species: string): string => (id === "ash" ? "dog" : GL_KIND[id] ?? GL_KIND[species] ?? "critter").split(":")[0];
 /** The painting each critter shows on its card. */
-const GL_ART: Record<string, string> = { "gl-crab": "glcrab", "gl-starwing": "mistwing" };
+const GL_ART: Record<string, string> = { "gl-crab": "glcrab" };
+/** Critters with a card picture of their own (not a battle painting). */
+const GL_CARD: Record<string, HTMLImageElement> = {};
+if (GODLEE && typeof Image !== "undefined") { const im = new Image(); im.src = "critters/starwing.webp"; GL_CARD["gl-starwing"] = im; }
 
 export interface Joiner { id: string; name: string; what: string; kith?: boolean; species?: string; }
 
@@ -39,6 +42,7 @@ export function joinerFor(id: string, kith: Record<string, Kith>, names: Record<
   const k = kith[id];
   if (k && GODLEE) {
     if (id === "ash") return { id, name: k.name, kith: true, species: k.species, what: "Lee's dog and best friend. Always at his side." };
+    if (id === "gl-starwing") return { id, name: k.name, kith: true, species: k.species, what: "Hatched from the star-stone. A creature nobody in Haloria has ever seen before, with wings like stained glass." };
     const kind = GL_KIND[id] ?? GL_KIND[k.species] ?? "critter";
     return { id, name: k.name, kith: true, species: k.species, what: `${kind.charAt(0).toUpperCase() + kind.slice(1)}, level ${k.level}. Joins Lee's critter collection.` };
   }
@@ -54,7 +58,7 @@ export function portrait(j: Joiner, size: number): Container {
     const cv = document.createElement("canvas"); cv.width = cv.height = size * 2; const x = cv.getContext("2d")!;
     const grd = x.createRadialGradient(size, size, size * 0.2, size, size, size * 1.4); grd.addColorStop(0, "#5a4a2a"); grd.addColorStop(1, "#1e1810");
     x.fillStyle = grd; x.fillRect(0, 0, size * 2, size * 2);
-    const img = paintedImage(GL_ART[j.id] ?? j.species ?? "");
+    const img = GL_CARD[j.id]?.complete && GL_CARD[j.id].naturalWidth ? GL_CARD[j.id] : paintedImage(GL_ART[j.id] ?? j.species ?? "");
     if (img && img.width) { const sc = Math.min((size * 1.7) / img.width, (size * 1.7) / img.height); x.drawImage(img, size - (img.width * sc) / 2, size - (img.height * sc) / 2, img.width * sc, img.height * sc); }
     else { x.fillStyle = "#e0c070"; x.beginPath(); x.arc(size, size, size * 0.6, 0, Math.PI * 2); x.fill(); x.fillStyle = "#2a2010"; x.font = `bold ${size}px Georgia, serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(j.name.charAt(0), size, size * 1.05); }
     const s = new Sprite(Texture.from(cv)); s.width = s.height = size; c.addChild(s); return c;

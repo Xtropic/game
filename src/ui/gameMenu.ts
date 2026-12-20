@@ -15,7 +15,7 @@ import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { GODLEE } from "../edition/edition";
 import { CAPS, capWorn, drawCap } from "../edition/caps";
 import type { Game } from "../core/game";
-import { TOPICS, type GuideTopic } from "../guide/topics";
+import { GROUP_NAME, TOPICS, type GuideTopic } from "../guide/topics";
 import { keys, met, teach } from "../guide/guideScene";
 import { keyFor, padState, type Input } from "../core/input";
 import { ATTRS, PEOPLE, attrsAt, party as battle, xpToNext, MAX_LEVEL, type Attr, type Attrs } from "../cast/attributes";
@@ -81,7 +81,7 @@ export const ATTR_NOTES: Record<Attr, string> = {
 };
 const KITH_NOTES: Partial<Record<Attr, string>> = { heart: "Loyalty: its bond with you", presence: "Bearing: how it carries itself" };
 
-const SLOT_NAME = { work: "Working part", charm: "Charm" } as const;
+const SLOT_NAME = GODLEE ? ({ work: "Gadget part", charm: "Lucky charm" } as const) : ({ work: "Working part", charm: "Charm" } as const);
 const SLOTS = ["work", "charm"] as const;
 const TEXT_LABEL: Record<number, string> = { 0.6: "Slow", 1: "Normal", 1.6: "Fast", 3: "Very fast" };
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
@@ -336,7 +336,7 @@ export class GameMenu {
 
   private drawGuide(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const f = this.host.game.flags, ts = this.guideTopics();
-    this.list(ts.map((t) => ({ label: t.title, sub: f[`guide.read.${t.id}`] ? t.group : `${t.group}  ·  NEW` })), b, listW, fs, "Nothing yet.");
+    this.list(ts.map((t) => ({ label: t.title, sub: f[`guide.read.${t.id}`] ? GROUP_NAME(t.group) : `${GROUP_NAME(t.group)}  ·  NEW` })), b, listW, fs, "Nothing yet.");
     const x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     const line = (t: string, size: number, fill: string, bold = false, gap = 6) => { y += this.text(t, x, y, size, fill, bold, w).height + gap; };
@@ -696,7 +696,7 @@ export class GameMenu {
       const a0 = this.attrsOf(m), a1 = this.attrsOf(m, after);
       if (y + 7 * (fs + 9) < b.y + b.h) this.drawAttrs(a1, x, y + 10, w, fs - 1, false, a0);
     } else if (this.focus === "slots") this.text(say("Enter to change what's fitted.", "Tap a slot to change what's fitted."), x, y + 4, fs - 2, "#9a8e78");
-    else this.text(say("Enter to change fittings.", "Tap a slot to change its fitting."), x, y + 4, fs - 2, "#9a8e78");
+    else this.text(GODLEE ? say("Enter to change parts.", "Tap a slot to change its part.") : say("Enter to change fittings.", "Tap a slot to change its fitting."), x, y + 4, fs - 2, "#9a8e78");
   }
 
   private drawItems(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {

@@ -12329,7 +12329,7 @@
      },
      {
       "say": "",
-      "text": "Charlee has carried something all the way from Puddlebrook in his mouth: a smooth, round stone from the quarry. He curls round it on the rug, the way he does with his favourite things."
+      "text": "Charlee has carried something all the way from Puddlebrook in his mouth: the star-stone, grey and cold now. He curls round it on the rug, the way he does with his favourite things."
      },
      {
       "fade": "Morning."
@@ -19548,7 +19548,7 @@
      },
      {
       "say": "nan",
-      "text": "\"When you were small, the Light was a scary thing that happened to you. Now look at you. You decide what it does.\""
+      "text": "\"When the Light first came, it was a scary thing that happened to you. Now look at you. You decide what it does.\""
      },
      {
       "say": "nan",
@@ -19958,7 +19958,22 @@
   "hatch": [
    {
     "say": "",
-    "text": "In the middle of the quarry sits the star-stone, where Charlee always used to lie. It isn't grey any more. It's glowing. And it has a crack running right round it."
+    "text": "Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has carried it everywhere since the night it fell."
+   },
+   {
+    "if": {
+     "flag": "glRefusedKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Skarra gave it back to him at the Grey Spire, without a word. Even she could see it was his."
+     }
+    ]
+   },
+   {
+    "say": "",
+    "text": "He rolls it into the little crater where it first landed, and lies down beside it. It isn't grey any more. It's glowing. It has grown, too: it's as big as a pumpkin now. And there's a crack running right round it."
    },
    {
     "say": "",

@@ -1375,6 +1375,7 @@ export class ExploreScene implements Scene, StoryHost {
     const owns = baseOpen(this.flags) && this.hero() === "rhea";
     this.ledgerButton.visible = owns && this.game.scenes.top === this && !this.menu.open && !this.base.open && !this.dialog.open;
     this.wounds.visible = !this.dialog.open;
+    if (this.joins.showing) this.dialog.view.visible = false; else if (this.dialog.open) this.dialog.view.visible = true;
     if (this.ledgerButton.visible) {
       const fresh = !this.flags.ledgerSeen, pulse = fresh ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 5) : 0;
       this.ledgerNew.visible = fresh;
