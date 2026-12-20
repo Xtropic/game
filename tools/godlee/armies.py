@@ -38,7 +38,71 @@ def spire_field(g):
             if g[y][x] not in "=~": g[y][x] = ":"
 
 
+def headland_field(g):
+    """The lighthouse headland: the tower and Nan's cottage at the top, grass sloping down, a stone wall with one
+    gap, the cliff path zig-zagging up from the beach at the bottom, cliffs and sea on both sides."""
+    W, H = len(g[0]), len(g)
+    _fill(g, 2, 0, W - 3, 2, "y")                       # round the lighthouse
+    _fill(g, 0, 0, 1, H - 1, "~"); _fill(g, W - 2, 0, W - 1, H - 1, "~")   # sea either side
+    _fill(g, 2, 3, 3, H - 1, "^"); _fill(g, W - 4, 3, W - 3, H - 1, "^")   # cliff edges
+    _fill(g, 4, 7, W - 5, 7, "#"); _fill(g, 14, 7, 17, 7, "g")             # the old field wall and its gap
+    _fill(g, 5, 10, 9, 13, "T")                         # gorse on the left
+    _fill(g, 0, H - 2, W - 1, H - 1, "~")               # the beach and the ships' boats
+    for y in range(3, H - 2):
+        x = 15 + (1 if (y // 3) % 2 else 0)
+        if g[y][x] not in "#g": g[y][x] = ":"
+        if g[y][x + 1] not in "#g": g[y][x + 1] = ":"
+
+
 ARMIES = {
+    "gl-headland": dict(
+        name="The lighthouse headland", hold=140,
+        intro=["Armada troopers are climbing the cliff path to the lighthouse. Lee's family is still out on the grass.",
+               "Pick a company, then send it somewhere or at an enemy. Hold the wall gap till they give up, or break them."],
+        terrain=None,
+        field=(32, 20, headland_field),
+        commander=dict(name="Captain Hask", cast="warden", level=10),
+        ours=[
+            dict(id="hq", name="Lee and Charlee", kind="foot", at=[15.5, 2]),
+            dict(id="c-brakk", name="Brakk's guards", kind="foot", at=[15.5, 5], **{"if": "chair.brakk"}),
+            dict(id="c-ami", name="Captain Ami's crew", kind="pike", at=[11, 5], **{"if": "chair.marisol"}),
+            dict(id="c-snooze", name="Snooze's riveters", kind="foot", at=[20, 5], **{"if": "chair.snooze"}),
+            dict(id="c-clatter", name="Clatter's bell-ringers", kind="bow", at=[8, 2], **{"if": "chair.clatter"}),
+            dict(id="c-mayor", name="The Mayor's volunteers", kind="bow", at=[23, 2]),
+            dict(id="r-hetty", name="Hetty's tinkers", kind="bow", at=[18, 1.5], **{"if": "recruited.hetty"}),
+            dict(id="r-grimma", name="Grimma's fire-keepers", kind="foot", at=[6, 5], **{"if": "recruited.grimma"}),
+            dict(id="r-azar", name="Azar's runners", kind="horse", at=[26, 4], **{"if": "recruited.azar"}),
+            dict(id="r-archer", name="Tashi's archers", kind="bow", at=[13, 1.5], **{"if": "recruited.archer"}),
+            dict(id="r-founder", name="Big Ada's foundry hands", kind="foot", at=[24, 5.5], **{"if": "recruited.founder"}),
+        ],
+        theirs=[
+            dict(id="h-foot1", name="Armada troopers", kind="foot", at=[14, 15], officer="warden", level=9),
+            dict(id="h-foot2", name="Armada troopers", kind="foot", at=[18, 15], officer="warden", level=9),
+            dict(id="h-pikes", name="Grey pikes", kind="pike", at=[16, 16.5], officer="warden", level=10),
+            dict(id="h-bows", name="Grey crossbows", kind="bow", at=[11, 16.5], officer="archer", level=9),
+            dict(id="h-rocks", name="The rock squad", kind="foot", at=[24, 16], officer="warden", level=10),
+        ],
+        plan=[
+            dict(at=3, note="The troopers climb the cliff path and make for the gap in the wall; the crossbows follow.", orders=[
+                dict(company="h-foot1", via=[15, 10], to=[14.5, 8]), dict(company="h-foot2", via=[16, 10], to=[17, 8]),
+                dict(company="h-pikes", via=[16, 10], to=[16, 9]), dict(company="h-bows", via=[15, 11], to=[12, 10])]),
+            dict(at=18, note="The rock squad scrambles up the right-hand rocks to come at the wall from the side.", orders=[
+                dict(company="h-rocks", via=[26, 10], to=[24, 6])]),
+            dict(when="half", note="When the attack stalls, the pikes push through the gap for the lighthouse.", orders=[
+                dict(company="h-pikes", to=[15.5, 3])]),
+        ],
+        stratagems=[
+            dict(id="lamp", name="Swing the great lamp", text="Nan swings the lighthouse beam down across the cliff path. The troopers climb half-blinded.",
+                 opinions={"hero": "\"The lens throws the light miles out to sea. Up close it's like staring at the sun.\""},
+                 effect=dict(enemyMorale=12)),
+            dict(id="pans", name="Pots, pans and a frying pan", text="Everyone in the cottage bangs pots and pans. Nan leads with the frying pan. The troopers come on rattled.",
+                 opinions={"hero": "\"Nan with a frying pan. I'd run.\""},
+                 effect=dict(enemyMorale=8)),
+        ],
+        won="The troopers fall back to their ships", lost="The troopers break through",
+        wonNote="The cliff path holds.", lostNote="The troopers are through. Get to the pram!",
+    ),
+
     "gl-pass": dict(
         name="The Clanghammer pass", hold=150,
         intro=["Grey Armada troopers are marching up the pass to take Clanghammer's engine.",
@@ -52,6 +116,7 @@ ARMIES = {
             dict(id="pipes", name="The pipe gang", kind="pike", at=[11, 4.8]),
             dict(id="bolts-w", name="Bolt throwers", kind="bow", at=[8, 1.5]),
             dict(id="bolts-e", name="Rivet slingers", kind="bow", at=[23, 1.5]),
+            dict(id="tinkers", name="Hetty's tinkers", kind="bow", at=[19, 2.2], **{"if": "recruited.hetty"}),
         ],
         theirs=[
             dict(id="a-foot1", name="Armada troopers", kind="foot", at=[13, 16], officer="warden", level=4),
@@ -96,6 +161,15 @@ ARMIES = {
             dict(id="sun", name="Sunmarch caravan riders", kind="horse", at=[28, 1.5]),
             dict(id="cloud", name="Cloudspire sky-slingers", kind="bow", at=[9, 1]),
             dict(id="root", name="Underroot seed-slingers", kind="bow", at=[24, 1]),
+            # recruits bring their own companies (Menu > Party recruits; the war council picks who leads what)
+            dict(id="r-archer", name="Tashi's archers", kind="bow", at=[13, 1], **{"if": "recruited.archer"}),
+            dict(id="r-eagle", name="Bolat's eagle riders", kind="horse", at=[31, 2.5], **{"if": "recruited.eagler"}),
+            dict(id="r-founder", name="Big Ada's foundry hands", kind="foot", at=[8, 3], **{"if": "recruited.founder"}),
+            dict(id="r-yak", name="Dorji's yak riders", kind="horse", at=[2, 2.5], **{"if": "recruited.herder"}),
+            dict(id="r-reef", name="Kai's reef keepers", kind="pike", at=[25, 3.5], **{"if": "recruited.reefkeeper"}),
+            dict(id="r-rope", name="Haldis's rope team", kind="pike", at=[9.5, 3.8], **{"if": "recruited.haldis"}),
+            dict(id="r-kite", name="Pema and Skye's kite flyers", kind="bow", at=[20, 1], **{"if": "recruited.kiteboy"}),
+            dict(id="r-beach", name="Hekla's beachcombers", kind="bow", at=[4, 0.8], **{"if": "recruited.beachkid"}),
         ],
         theirs=[
             dict(id="g-foot1", name="Gloam guards", kind="foot", at=[13, 18], officer="warden", level=13),

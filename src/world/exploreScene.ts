@@ -11,7 +11,7 @@ import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
-import { RECRUIT, TRAVEL_MOST, autoJoins, companyUnits, critterLook } from "../edition/company";
+import { RECRUIT, TRAVEL_MOST, autoJoins, companyUnits, critterLook, recruitAttrs } from "../edition/company";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { TILE, WILD, WorldMap, type MapFile } from "./map";
@@ -854,8 +854,8 @@ export class ExploreScene implements Scene, StoryHost {
   army(id: string, done: (won: boolean) => void): void {
     const base = ARMY_BATTLES[id]; if (!base) throw new Error(`no army battle ${id}`);
     const def = this.withAllies(base);
-    const off = (pid: string) => ({ id: pid, name: this.story.cast[pid] ?? pid, attrs: attrsAt(pid, this.game.progress(pid).level, this.game.modsOf(pid)) });
-    const hero = this.hero(), pool = this.joinedIds().filter((p) => p !== hero && !this.game.kith[p] && PEOPLE[p]).map(off);
+    const off = (pid: string) => ({ id: pid, name: this.story.cast[pid] ?? pid, attrs: PEOPLE[pid] ? attrsAt(pid, this.game.progress(pid).level, this.game.modsOf(pid)) : recruitAttrs(pid, this.game.progress("rhea").level) });
+    const hero = this.hero(), pool = this.joinedIds().filter((p) => p !== hero && !this.game.kith[p] && (PEOPLE[p] || (GODLEE && RECRUIT[p]))).map(off); // God Lee: every recruit can lead a company
     this.game.scenes.push(new ArmyScene(def, pool, off(hero), (won, s) => {
       const lines: string[] = [];
       if (won) {

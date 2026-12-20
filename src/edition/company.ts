@@ -5,6 +5,7 @@
 import data from "../../data/godlee/company.json";
 import type { UnitDef } from "../battle/rules";
 import type { Flags } from "../story/story";
+import { attrsAt, type Attrs } from "../cast/attributes";
 
 export interface Recruit { id: string; name: string; short: string; role: string; look: string; row: "front" | "back"; skills: string[]; job: string; when?: Record<string, unknown>; ask?: string; }
 export const COMPANY = data as unknown as Recruit[];
@@ -37,4 +38,12 @@ export function critterLook(id: string, species: string): string {
   if (id === "gl-crab") return "glcrab";
   if (species === "glass-delver" || species === "mistwing") return species;
   return `reedcat:${species === "fen-wadeskin" ? "#6f8f5a" : "#9a7a5a"}`;
+}
+
+/** A recruit's attributes for leading a company: Lee's at his level, leaning to how they fight. */
+export function recruitAttrs(id: string, level: number): Attrs {
+  const a = { ...attrsAt("rhea", level) }, r = RECRUIT[id];
+  if (r?.row === "front") { a.might += 4; a.grit += 4; a.wits = Math.max(1, a.wits - 3); }
+  else { a.finesse += 3; a.nerve += 2; a.presence += 2; }
+  return a;
 }

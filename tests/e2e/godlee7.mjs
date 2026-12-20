@@ -84,7 +84,12 @@ await run("toVisit"); await read();
 await expect("visiting day", (s) => s.map === "gl-lighthouse" && s.stage === "g70");
 await put(20, 12, "up"); await tap("Enter"); await choose(0); await choose(0); await choose(0); await read();
 await put(17, 13, "up"); await tap("Enter"); await read();
-await put(9, 9, "up"); await tap("Enter"); await read();
+await put(9, 9, "up"); await tap("Enter");
+// the raid opens with an army battle on the headland (forced won here; the field is covered by army tests)
+for (let i = 0; i < 200 && !(await page.evaluate(() => !!window.__lull.armyState())); i++) { const s = await ex(); if (s.dialog && !s.choosing) await tap("Enter", 60); else await page.waitForTimeout(120); }
+if (!(await page.evaluate(() => !!window.__lull.armyState()))) fail("no headland army battle");
+else { console.log("army:", await page.evaluate(() => window.__lull.armyState().cos.map((c) => c.id).join(" "))); await page.evaluate(() => { const top = window.__lull.game.scenes.top; top.s.over = "won"; top.finish(); }); }
+await read();
 await expect("the raid", (s) => s.stage === "g72");
 await put(12, 9, "left"); await walk("ArrowLeft", 300);
 await fightNow("lighthouse raid"); await read();

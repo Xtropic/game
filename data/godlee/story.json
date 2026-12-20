@@ -19660,6 +19660,29 @@
    },
    {
     "say": "nan",
+    "text": "\"Council! Everyone who can fight, form up on the headland! Hold that cliff path while the family gets inside!\""
+   },
+   {
+    "say": "",
+    "text": "An army battle: Lee's friends and the council each lead a company. Hold the cliff path, or break the troopers."
+   },
+   {
+    "army": "gl-headland",
+    "win": [
+     {
+      "say": "",
+      "text": "The companies hold the cliff path. The troopers reel back down towards their ships. But one squad has slipped round by the rocks."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "There are too many of them. The troopers push past the companies. And one squad runs straight for the lighthouse."
+     }
+    ]
+   },
+   {
+    "say": "nan",
     "text": "\"Everyone into the tower! NOW!\""
    },
    {
