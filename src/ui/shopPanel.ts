@@ -1,6 +1,7 @@
 // A stall in one of the larger towns (data/towns/shops.json): a list of wares, items and fittings, bought with coin.
 // Up/Down move, Enter buys one, Esc closes. All tappable.
 import { device } from "../core/device";
+import { GODLEE } from "../edition/edition";
 import { Container, Graphics, Text } from "pixi.js";
 import type { Game } from "../core/game";
 import { keyFor, type Input } from "../core/input";
@@ -26,7 +27,7 @@ export function wareInfo(id: string): { name: string; text: string } {
     return { name: `Wrench upgrade: ${b ? b.name : t.name}`, text: `Lee rebuilds his big wrench into ${weaponName("rhea", l)}. Every hit lands x${t.power.toFixed(2)} as hard${b ? ` (${b.note.toLowerCase()})` : ""}.${up.tier >= MASTERWORK ? " Pick one kind: you can't have both." : ""}` };
   }
   const it = ITEMS[id]; if (it) return { name: it.name, text: it.text };
-  const f = FITTINGS[id]; if (f) return { name: f.name, text: `A fitting for a weapon: ${fittingSummary(f)}.${f.note ? ` ${f.note}` : ""}` };
+  const f = FITTINGS[id]; if (f) return { name: f.name, text: `${GODLEE ? ({ work: "A gadget part for Lee's wrench", charm: "A lucky charm", outfit: "An outfit for Lee to wear" } as const)[f.slot] : "A fitting for a weapon"}: ${fittingSummary(f)}.${f.note ? ` ${f.note}` : ""}` };
   return { name: id, text: "" };
 }
 

@@ -845,6 +845,7 @@ export class BattleScene implements Scene {
     const ks = u && (this.mode === "menu" || this.mode === "target") ? this.cmds(u) : [];
     const gs = u && s.spark && (this.mode === "menu" || this.mode === "target") ? this.groups(u) : [];
     this.cmdTitle.text = gs.length > 1 && this.mode === "menu" ? `${u!.name}:  ${gs.map((g2, i) => (i === this.group ? `[ ${g2.name} ]` : g2.name)).join("   ")}   ${this.narrow || this.touchHud ? "" : "◀ ▶"}` : this.mode === "over" ? (s.escaped === "fled" ? "Got away" : s.escaped === "released" ? "Let go" : s.phase === "won" ? "Victory" : "Defeat") : u && ks.length ? `${this.mode === "target" ? (this.narrow ? "Choose a target" : `${u.name}: choose a target`) : u.name}` : this.qte ? (this.qte.mode === "brace" ? "Brace!" : "Time it!") : s.phase === "foe" ? "Their move" : "";
+    if (!this.narrow && this.game.height <= this.game.width * 1.2) { const clash = this.cmdTitle.x + this.cmdTitle.width > this.logText.x - 8; this.logText.y = this.hudRect.y + 14 + (clash ? this.cmdTitle.height + 6 : 0); } // a long group title pushes the log down instead of writing over it
     while (this.cmdItems.length < ks.length) {
       const i = this.cmdItems.length, t = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 17, fill: "#e8dcc2" } });
       t.eventMode = "static"; t.cursor = "pointer";

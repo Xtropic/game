@@ -1,3 +1,4 @@
+import { GODLEE } from "../edition/edition";
 // Upbringing: how the player steers a kith without spending points. What it eats, where it sleeps, what
 // work it does, who tends it and how it fights all pull on its attributes. Pulls build up as habits, and at
 // each level up a share of its growth follows them (shapeLevel in kith.ts). The player sees the direction
@@ -62,7 +63,7 @@ export function readKith(k: Kith): string[] {
     else if (v < 0 && s <= SHAPE_FLOOR + 0.01) continue;
     else out.push(`${k.name} ${HINTS[a][v > 0 ? 0 : 1]}.`);
   }
-  if (!out.length) out.push(`${k.name} is growing the way its kind does.`);
+  if (!out.length) out.push(GODLEE ? `${k.name} is growing up just as expected.` : `${k.name} is growing the way its kind does.`);
   return out;
 }
 

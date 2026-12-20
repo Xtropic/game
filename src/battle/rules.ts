@@ -26,7 +26,7 @@
 
 import { GODLEE } from "../edition/edition";
 import { NEUTRAL, attrsAt, party, person, type Attrs } from "../cast/attributes";
-import { gearTiming, weaponPower, withGear, type Loadout } from "../gear/weapons";
+import { gearHp, gearTiming, weaponPower, withGear, type Loadout } from "../gear/weapons";
 import { kithAttrs, type Kith, type Temperament } from "../kith/kith";
 import { songReach } from "../kith/befriend";
 import { keepsake } from "../gear/weapons";
@@ -219,7 +219,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
     const kit = u.cast ? gear[u.cast] : undefined;
     const stats = owned ? kithAttrs(owned) : u.cast ? (kit ? withGear(attrsAt(u.cast, level), kit) : attrsAt(u.cast, level)) : null;
     const grown = stats ? party.maxHp(stats, level) : 20;
-    const max = GODLEE && u.side === "ally" && u.cast && u.hp !== undefined ? Math.max(u.hp, grown) : u.hp ?? grown; // God Lee: levelling up shows in every fight, story ones too
+    const max = (GODLEE && u.side === "ally" && u.cast && u.hp !== undefined ? Math.max(u.hp, grown) : u.hp ?? grown) + (kit ? gearHp(kit) : 0); // God Lee: levelling up shows in every fight, story ones too
     const left = u.side === "ally" && health[u.id] !== undefined ? Math.min(1, Math.max(0, health[u.id])) : 1;
     const hp = Math.max(1, Math.round(max * left));
     return { ...u, species: u.species ?? owned?.species, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };

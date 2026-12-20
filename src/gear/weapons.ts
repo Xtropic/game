@@ -7,16 +7,17 @@ import { ATTRS, jobSkill, type Attr, type Attrs } from "../cast/attributes";
 
 export interface Branch { id: string; name: string; note: string; }
 export interface Keepsake { name: string; type: string; branches: Branch[]; techniques: string[]; }
-export interface Fitting { slot: "work" | "charm"; name: string; mods: Partial<Record<Attr, number>>; timing?: number; bond?: number; vsWardens?: number; note?: string; /** Only this character can carry it. */ only?: string; }
+export type Slot = "work" | "charm" | "outfit";
+export interface Fitting { slot: Slot; /** God Lee outfits: extra health in every fight. */ hp?: number; name: string; mods: Partial<Record<Attr, number>>; timing?: number; bond?: number; vsWardens?: number; note?: string; /** Only this character can carry it. */ only?: string; }
 export interface Tier { name: string; power: number; forge: number; cost: number; }
 /** What a character carries: the tier their keepsake has reached, its branch, and its fittings. */
-export interface Loadout { tier: number; branch?: string; work?: string; charm?: string; }
+export interface Loadout { tier: number; branch?: string; work?: string; charm?: string; outfit?: string; }
 
 export const TYPES = data.types as Record<string, { name: string; drive: Attr }>;
 export const TIERS = data.tiers as Tier[];
 export const KEEPSAKES = data.keepsakes as Record<string, Keepsake>;
 // God Lee: Lee fights with his own invention, not The Lull's keepsake
-if (GODLEE) KEEPSAKES.rhea = { ...KEEPSAKES.rhea, name: "Lee's big wrench", branches: [{ id: "shepherd", name: "Gear Spinner", note: "Guards and stuns" }, { id: "reaper", name: "Spark Wrench", note: "Big hits" }], techniques: ["Tap", "Twist Aside", "Torque Turn", "Lightbulb Moment"] };
+if (GODLEE) KEEPSAKES.rhea = { ...KEEPSAKES.rhea, name: "Lee's big wrench", branches: [{ id: "shepherd", name: "Gear Spinner", note: "Tougher and nimbler: grit +3, nerve +2, finesse +2, health +12" }, { id: "reaper", name: "Spark Wrench", note: "Hits even harder: x1.57 instead of x1.42" }], techniques: ["Tap", "Twist Aside", "Torque Turn", "Lightbulb Moment"] };
 export const FITTINGS = data.fittings as Record<string, Fitting>;
 // God Lee words for the tiers: "Golden Spark Wrench", not "Named Spark Wrench".
 if (GODLEE) ["Worn", "Tuned", "Turbo", "Master", "Golden"].forEach((n, i) => { if (TIERS[i]) TIERS[i] = { ...TIERS[i], name: n }; });
@@ -36,23 +37,27 @@ export function weaponName(id: string, l: Loadout): string {
 /** Battle techniques the keepsake has unlocked: one per tier above Worn. */
 export const techniques = (id: string, l: Loadout): string[] => (KEEPSAKES[id]?.techniques ?? []).slice(0, l.tier);
 
-const fittings = (l: Loadout): Fitting[] => [l.work, l.charm].filter((x): x is string => !!x).map((f) => { const x = FITTINGS[f]; if (!x) throw new Error(`no fitting ${f}`); return x; });
+const fittings = (l: Loadout): Fitting[] => [l.work, l.charm, l.outfit].filter((x): x is string => !!x).map((f) => { const x = FITTINGS[f]; if (!x) throw new Error(`no fitting ${f}`); return x; });
 
 /** Attributes with the loadout's fittings applied. */
 export function withGear(a: Attrs, l: Loadout): Attrs {
   const out = { ...a };
   for (const f of fittings(l)) for (const k of ATTRS) out[k] = Math.max(1, out[k] + (f.mods[k] ?? 0));
+  // God Lee: the Gear Spinner (Master, "guards and stuns") makes Lee tougher and nimbler instead of hitting harder
+  if (GODLEE && l.tier >= MASTERWORK && l.branch === "shepherd") { out.grit += 3; out.nerve += 2; out.finesse += 2; }
   return out;
 }
 
 /** Damage multiplier from the weapon's tier. */
-export const weaponPower = (l: Loadout): number => TIERS[Math.max(0, Math.min(NAMED, l.tier))].power;
+export const weaponPower = (l: Loadout): number => TIERS[Math.max(0, Math.min(NAMED, l.tier))].power + (GODLEE && l.tier >= MASTERWORK && l.branch === "reaper" ? 0.15 : 0);
+/** God Lee: extra health in fights from the outfit, and 2 per point of grit from any part or charm. */
+export const gearHp = (l: Loadout): number => GODLEE ? fittings(l).reduce((n, f) => n + (f.hp ?? 0) + 2 * (f.mods.grit ?? 0), 0) + (l.tier >= MASTERWORK && l.branch === "shepherd" ? 6 : 0) : 0;
 /** Extra timing window and kith bond gain from fittings. */
 export const gearTiming = (l: Loadout): number => fittings(l).reduce((m, f) => m * (f.timing ?? 1), 1);
 export const gearBond = (l: Loadout): number => fittings(l).reduce((m, f) => m * (f.bond ?? 1), 1);
 
 /** Checks a fitting fits the slot it is put in. */
-export function fits(fitting: string, slot: "work" | "charm"): boolean { return FITTINGS[fitting]?.slot === slot; }
+export function fits(fitting: string, slot: Slot): boolean { return FITTINGS[fitting]?.slot === slot; }
 
 export interface ReforgeCheck { ok: boolean; why?: string; cost: number; }
 /**
@@ -83,17 +88,17 @@ const have = (flags: Flags, f: string): number => { const n = flags[`have.${f}`]
 
 /** How many of a fitting are lying spare: owned (have.<id>) less those fitted to someone's weapon. */
 export function spare(flags: Flags, gear: Record<string, Loadout>, fitting: string): number {
-  const used = Object.values(gear).filter((l) => l.work === fitting || l.charm === fitting).length;
+  const used = Object.values(gear).filter((l) => l.work === fitting || l.charm === fitting || l.outfit === fitting).length;
   return Math.max(0, have(flags, fitting) - used);
 }
 
 /** Fittings a character could put in a slot now: spare ones that fit the slot and that they are allowed to carry. */
-export function fittingsFor(flags: Flags, gear: Record<string, Loadout>, id: string, slot: "work" | "charm"): string[] {
+export function fittingsFor(flags: Flags, gear: Record<string, Loadout>, id: string, slot: Slot): string[] {
   return Object.keys(FITTINGS).filter((f) => fits(f, slot) && (!FITTINGS[f].only || FITTINGS[f].only === id) && spare(flags, gear, f) > 0);
 }
 
 /** Puts a fitting in a character's slot (or takes it off with undefined). The one it replaces goes back to the spares. */
-export function equip(flags: Flags, gear: Record<string, Loadout>, id: string, slot: "work" | "charm", fitting: string | undefined): Record<string, Loadout> {
+export function equip(flags: Flags, gear: Record<string, Loadout>, id: string, slot: Slot, fitting: string | undefined): Record<string, Loadout> {
   const now: Loadout = { ...(gear[id] ?? { tier: 0 }) };
   if (fitting !== undefined) {
     if (!fits(fitting, slot)) throw new Error(`${fitting} doesn't fit the ${slot} slot`);
@@ -106,7 +111,7 @@ export function equip(flags: Flags, gear: Record<string, Loadout>, id: string, s
 
 /** What a fitting does, in a few words: "Might +3, timing +8%". */
 export function fittingSummary(f: Fitting): string {
-  const parts = Object.entries(f.mods).map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)} ${v! > 0 ? "+" : ""}${v}`);
+  const parts = [...(f.hp ? [`Health +${f.hp}`] : []), ...Object.entries(f.mods).map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)} ${v! > 0 ? "+" : ""}${v}`)];
   if (f.timing) parts.push(`timing window +${Math.round((f.timing - 1) * 100)}%`);
   if (f.bond) parts.push(`kith bond +${Math.round((f.bond - 1) * 100)}%`);
   if (f.vsWardens) parts.push(`+${Math.round((f.vsWardens - 1) * 100)}% against Wardens`);

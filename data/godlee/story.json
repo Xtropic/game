@@ -3320,13 +3320,10 @@
    "map": "gl-frozenlake",
    "x": 14,
    "y": 10,
-   "look": "oyun",
+   "look": "fisher",
    "talk": [
     {
-     "run": "flFish"
-    },
-    {
-     "choose": "Buy something?",
+     "choose": "Saran sells warm things for cold places, and has a sledge full of spare parts. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -3337,13 +3334,22 @@
        ]
       },
       {
+       "label": "Just chat",
+       "do": [
+        {
+         "run": "flFish"
+        }
+       ]
+      },
+      {
        "label": "Not now",
        "do": []
       }
      ]
     }
    ],
-   "name": "Old Saran"
+   "name": "Old Saran",
+   "trader": true
   },
   {
    "id": "fl-eagle",
@@ -3502,10 +3508,7 @@
    "look": "glint",
    "talk": [
     {
-     "run": "lwGears"
-    },
-    {
-     "choose": "Buy something?",
+     "choose": "Big Ada lets tinkerers use the workbench for a fee: gadget parts, and proper wrench upgrades. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -3516,13 +3519,22 @@
        ]
       },
       {
+       "label": "Just chat",
+       "do": [
+        {
+         "run": "lwGears"
+        }
+       ]
+      },
+      {
        "label": "Not now",
        "do": []
       }
      ]
     }
    ],
-   "name": "A workbench"
+   "name": "A workbench",
+   "trader": true
   },
   {
    "id": "lw-hat",
@@ -3817,10 +3829,7 @@
    "look": "baker",
    "talk": [
     {
-     "run": "hbMarket"
-    },
-    {
-     "choose": "Buy something?",
+     "choose": "The market stall sells honey salves, tea, and a tinker's tray of gadget parts. The tinker can upgrade Lee's wrench too. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -3831,13 +3840,22 @@
        ]
       },
       {
+       "label": "Just chat",
+       "do": [
+        {
+         "run": "hbMarket"
+        }
+       ]
+      },
+      {
        "label": "Not now",
        "do": []
       }
      ]
     }
    ],
-   "name": "The fish market"
+   "name": "The market stall",
+   "trader": true
   },
   {
    "id": "bs-grandad",
@@ -4539,13 +4557,10 @@
    "map": "gl-in-weaver",
    "x": 5,
    "y": 3,
-   "look": "wren",
+   "look": "baker",
    "talk": [
     {
-     "run": "inWeaver"
-    },
-    {
-     "choose": "Buy something?",
+     "choose": "Deki sells tea, salves and lucky charms, and can tune up Lee's wrench. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -4556,13 +4571,22 @@
        ]
       },
       {
+       "label": "Just chat",
+       "do": [
+        {
+         "run": "inWeaver"
+        }
+       ]
+      },
+      {
        "label": "Not now",
        "do": []
       }
      ]
     }
    ],
-   "name": "Deki the weaver"
+   "name": "Deki the weaver",
+   "trader": true
   },
   {
    "id": "in-monk",
@@ -4741,10 +4765,7 @@
    "look": "tidewhistler1",
    "talk": [
     {
-     "run": "inNetMaker"
-    },
-    {
-     "choose": "Buy something?",
+     "choose": "The net-maker sells salves, pearls, and treasures pulled up in the nets. And can tune a wrench, apparently. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -4755,13 +4776,22 @@
        ]
       },
       {
+       "label": "Just chat",
+       "do": [
+        {
+         "run": "inNetMaker"
+        }
+       ]
+      },
+      {
        "label": "Not now",
        "do": []
       }
      ]
     }
    ],
-   "name": "The net-maker"
+   "name": "The net-maker",
+   "trader": true
   },
   {
    "id": "in-turf1",
@@ -4784,10 +4814,7 @@
    "look": "kid",
    "talk": [
     {
-     "run": "inHotBread"
-    },
-    {
-     "choose": "Buy something?",
+     "choose": "Hrafn sells hot bread, salves, lava-glass charms and a lens or two. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -4798,13 +4825,22 @@
        ]
       },
       {
+       "label": "Just chat",
+       "do": [
+        {
+         "run": "inHotBread"
+        }
+       ]
+      },
+      {
        "label": "Not now",
        "do": []
       }
      ]
     }
    ],
-   "name": "Hrafn the baker"
+   "name": "Hrafn the baker",
+   "trader": true
   },
   {
    "id": "in-turf2",
@@ -4863,13 +4899,10 @@
    "map": "gl-in-brass",
    "x": 5,
    "y": 3,
-   "look": "sunny",
+   "look": "hettymum",
    "talk": [
     {
-     "run": "inBrass"
-    },
-    {
-     "choose": "Buy something?",
+     "choose": "Parveen makes the finest brasswork in Sunmarch, and can turn Lee's wrench into a masterpiece. Buy something?",
      "options": [
       {
        "label": "Look at what's for sale",
@@ -4880,13 +4913,22 @@
        ]
       },
       {
+       "label": "Just chat",
+       "do": [
+        {
+         "run": "inBrass"
+        }
+       ]
+      },
+      {
        "label": "Not now",
        "do": []
       }
      ]
     }
    ],
-   "name": "Parveen the brass-maker"
+   "name": "Parveen the brass-maker",
+   "trader": true
   },
   {
    "id": "in-gardener",
@@ -11207,6 +11249,11 @@
         "label": "Slower and more carefully",
         "do": [
          {
+          "set": {
+           "bs.chorePour.1": true
+          }
+         },
+         {
           "say": "",
           "text": "Slower is worse. The tea creeps round the lip of the spout and runs down the outside of the pot."
          },
@@ -11338,6 +11385,11 @@
        {
         "label": "Grab faster",
         "do": [
+         {
+          "set": {
+           "bs.choreLeaves.1": true
+          }
+         },
          {
           "say": "",
           "text": "Faster just means missing faster. Lee stops, puffs, and watches one fall all the way down. Side to side. Side to side."
@@ -12658,6 +12710,28 @@
       "choose": "How does Lee light the lamp?",
       "options": [
        {
+        "label": "Pour everything in, as bright as he can",
+        "do": [
+         {
+          "set": {
+           "bs.lamp.1": true
+          }
+         },
+         {
+          "say": "",
+          "text": "Lee screws up his face and pushes. The light flares, wild and white. The lens flings it everywhere and nowhere, a great useless glare."
+         },
+         {
+          "say": "",
+          "text": "He stops. Breathes. Remembers the mirror. It's not about making more light; it's about pointing it. A small, steady Spark."
+         },
+         {
+          "say": "",
+          "text": "The lens gathers it into one beam of gold that shoots out across the clouds, so bright that birds turn to look."
+         }
+        ]
+       },
+       {
         "label": "Hold a small, steady Spark in the middle",
         "do": [
          {
@@ -12691,23 +12765,6 @@
          {
           "say": "",
           "text": "The lens catches it, bends it, gathers it. A beam of gold shoots out across the clouds, so bright that birds turn to look."
-         }
-        ]
-       },
-       {
-        "label": "Pour everything in, as bright as he can",
-        "do": [
-         {
-          "say": "",
-          "text": "Lee screws up his face and pushes. The light flares, wild and white. The lens flings it everywhere and nowhere, a great useless glare."
-         },
-         {
-          "say": "",
-          "text": "He stops. Breathes. Remembers the mirror. It's not about making more light; it's about pointing it. A small, steady Spark."
-         },
-         {
-          "say": "",
-          "text": "The lens gathers it into one beam of gold that shoots out across the clouds, so bright that birds turn to look."
          }
         ]
        }
@@ -13286,6 +13343,11 @@
         "label": "Tell him to just shout louder",
         "do": [
          {
+          "set": {
+           "bs.mayorHerald.1": true
+          }
+         },
+         {
           "say": "mayor",
           "text": "\"LOUDER? I AM SHOUTING!\""
          },
@@ -13751,6 +13813,20 @@
       "choose": "The small gear drives the big one. What happens?",
       "options": [
        {
+        "label": "The big gear turns 4 times faster",
+        "do": [
+         {
+          "set": {
+           "bs.engine.1": true
+          }
+         },
+         {
+          "say": "rhea",
+          "text": "\"Wait, no. The small gear has to go round four times to push all forty teeth past. So the big one turns four times slower. But four times stronger! Perfect for a heavy gate.\""
+         }
+        ]
+       },
+       {
         "label": "The big gear turns 4 times slower, but 4 times stronger",
         "do": [
          {
@@ -13780,15 +13856,6 @@
          {
           "say": "rhea",
           "text": "\"Ten teeth push forty teeth, so the big gear turns once for every four turns of the small one. Slower, but with four times the turning force. Perfect for a heavy gate.\""
-         }
-        ]
-       },
-       {
-        "label": "The big gear turns 4 times faster",
-        "do": [
-         {
-          "say": "rhea",
-          "text": "\"Wait, no. The small gear has to go round four times to push all forty teeth past. So the big one turns four times slower. But four times stronger! Perfect for a heavy gate.\""
          }
         ]
        }
@@ -13884,6 +13951,24 @@
     "choose": "How does Lee shift the stuck valve?",
     "options": [
      {
+      "label": "Pull harder, together",
+      "do": [
+       {
+        "set": {
+         "bs.engineGo.1": true
+        }
+       },
+       {
+        "say": "",
+        "text": "They pull together until their arms shake. Nothing. Lee looks at a long pipe on the floor."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Of course. A longer handle means less force. Archimedes said: give me a place to stand, and I will move the Earth.\""
+       }
+      ]
+     },
+     {
       "label": "Slide a long pipe over the handle",
       "do": [
        {
@@ -13913,19 +13998,6 @@
        {
         "say": "rhea",
         "text": "\"A lever! The longer the handle, the less force you need. Archimedes said: give me a place to stand, and I will move the Earth.\""
-       }
-      ]
-     },
-     {
-      "label": "Pull harder, together",
-      "do": [
-       {
-        "say": "",
-        "text": "They pull together until their arms shake. Nothing. Lee looks at a long pipe on the floor."
-       },
-       {
-        "say": "rhea",
-        "text": "\"Of course. A longer handle means less force. Archimedes said: give me a place to stand, and I will move the Earth.\""
        }
       ]
      }
@@ -14228,6 +14300,11 @@
       "label": "Straight by the needle",
       "do": [
        {
+        "set": {
+         "bs.fog.1": true
+        }
+       },
+       {
         "say": "",
         "text": "Lee calls out the needle's heading. The bell gets closer, and then there's a horrible scraping noise."
        },
@@ -14369,6 +14446,11 @@
         "label": "Push it with his shoulder",
         "do": [
          {
+          "set": {
+           "bs.brakkLH.1": true
+          }
+         },
+         {
           "say": "",
           "text": "Lee pushes until his trainers skid. Nothing. He looks at a long plank lying in the grass."
          }
@@ -14391,6 +14473,24 @@
      {
       "choose": "Brakk is three times Lee's weight. How does Lee win a tug of war?",
       "options": [
+       {
+        "label": "Dig his heels in and hope",
+        "do": [
+         {
+          "set": {
+           "bs.brakkLH.2": true
+          }
+         },
+         {
+          "say": "",
+          "text": "Brakk tugs once, gently. Lee flies across the grass on his tummy. Spitting out grass, he spots two old pulley blocks by the jetty."
+         },
+         {
+          "say": "",
+          "text": "He runs the rope round them, back and forth, so four lengths of rope run between them."
+         }
+        ]
+       },
        {
         "label": "Rig the rope through pulleys",
         "do": [
@@ -14421,19 +14521,6 @@
          {
           "say": "",
           "text": "Lee runs the rope round two old pulley blocks from the jetty, back and forth, so four lengths of rope run between them."
-         }
-        ]
-       },
-       {
-        "label": "Dig his heels in and hope",
-        "do": [
-         {
-          "say": "",
-          "text": "Brakk tugs once, gently. Lee flies across the grass on his tummy. Spitting out grass, he spots two old pulley blocks by the jetty."
-         },
-         {
-          "say": "",
-          "text": "He runs the rope round them, back and forth, so four lengths of rope run between them."
          }
         ]
        }
@@ -14742,6 +14829,20 @@
       "choose": "What makes the tide go up and down?",
       "options": [
        {
+        "label": "The wind pushing the water about",
+        "do": [
+         {
+          "set": {
+           "bs.voyage.1": true
+          }
+         },
+         {
+          "say": "rhea",
+          "text": "\"Wind makes waves, but not tides. Tides are the Moon. Its gravity pulls the oceans into a bulge, and there's another on the far side of the world. Most coasts get two high tides a day, about twelve and a half hours apart.\""
+         }
+        ]
+       },
+       {
         "label": "The Moon's gravity pulling on the sea",
         "do": [
          {
@@ -14771,15 +14872,6 @@
          {
           "say": "rhea",
           "text": "\"The Moon's gravity tugs on the oceans and pulls them into a bulge. There's another bulge on the far side of the world, too. As the Earth turns through them, most coasts get two high tides a day, about twelve and a half hours apart.\""
-         }
-        ]
-       },
-       {
-        "label": "The wind pushing the water about",
-        "do": [
-         {
-          "say": "rhea",
-          "text": "\"Wind makes waves, but not tides. Tides are the Moon. Its gravity pulls the oceans into a bulge, and there's another on the far side of the world. Most coasts get two high tides a day, about twelve and a half hours apart.\""
          }
         ]
        }
@@ -14910,6 +15002,20 @@
       "choose": "How can they make the shell float higher?",
       "options": [
        {
+        "label": "Pump air into the chambers",
+        "do": [
+         {
+          "set": {
+           "bs.floatHouse.1": true
+          }
+         },
+         {
+          "say": "rhea",
+          "text": "\"Air would help if we could pump the water out. But a lighter shell is quicker. Archimedes: a floating thing pushes aside water that weighs exactly as much as it does. Lighter shell, less water, rides higher.\""
+         }
+        ]
+       },
+       {
         "label": "Throw out the heavy ballast stones",
         "do": [
          {
@@ -14939,15 +15045,6 @@
          {
           "say": "rhea",
           "text": "\"Archimedes worked it out. A floating thing pushes aside water that weighs exactly as much as it does. Make the shell lighter, and it needs to push aside less water, so it rides higher.\""
-         }
-        ]
-       },
-       {
-        "label": "Pump air into the chambers",
-        "do": [
-         {
-          "say": "rhea",
-          "text": "\"Air would help if we could pump the water out. But a lighter shell is quicker. Archimedes: a floating thing pushes aside water that weighs exactly as much as it does. Lighter shell, less water, rides higher.\""
          }
         ]
        }
@@ -15082,6 +15179,11 @@
        {
         "label": "Look really, really hard",
         "do": [
+         {
+          "set": {
+           "bs.clatterHunt.1": true
+          }
+         },
          {
           "say": "",
           "text": "There's nothing to see. Lee shuts his eyes instead."
@@ -15831,6 +15933,11 @@
         "label": "Someone's boiling it in a big pot",
         "do": [
          {
+          "set": {
+           "bs.reservoir.1": true
+          }
+         },
+         {
           "say": "",
           "text": "Charlee looks for the big pot. There is no big pot."
          },
@@ -15987,6 +16094,11 @@
        {
         "label": "Drink from all three and see if you feel better",
         "do": [
+         {
+          "set": {
+           "bs.tansy.1": true
+          }
+         },
          {
           "say": "tansy",
           "text": "\"And if you feel better, which spring did it?\""
@@ -16291,6 +16403,32 @@
     "choose": "First question, to Chief Grimma.",
     "options": [
      {
+      "label": "\"You're wrong, it's shared.\"",
+      "do": [
+       {
+        "set": {
+         "bs.socratic.1": true
+        }
+       },
+       {
+        "say": "grimma",
+        "text": "\"I am NOT wrong!\""
+       },
+       {
+        "say": "",
+        "text": "The Ashfell crowd boos. Grimma folds her arms. Telling someone they're wrong only makes them dig in."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Sorry. Let me ask instead. When we put the dye in, which side went green?\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"...Both. Fine. Both.\""
+       }
+      ]
+     },
+     {
       "label": "\"Where does the spring's heat come from?\"",
       "do": [
        {
@@ -16345,27 +16483,6 @@
         "add": {
          "glAsk": 1
         }
-       }
-      ]
-     },
-     {
-      "label": "\"You're wrong, it's shared.\"",
-      "do": [
-       {
-        "say": "grimma",
-        "text": "\"I am NOT wrong!\""
-       },
-       {
-        "say": "",
-        "text": "The Ashfell crowd boos. Grimma folds her arms. Telling someone they're wrong only makes them dig in."
-       },
-       {
-        "say": "rhea",
-        "text": "\"Sorry. Let me ask instead. When we put the dye in, which side went green?\""
-       },
-       {
-        "say": "grimma",
-        "text": "\"...Both. Fine. Both.\""
        }
       ]
      }
@@ -16436,6 +16553,11 @@
       "label": "\"You're stealing the heat, admit it.\"",
       "do": [
        {
+        "set": {
+         "bs.socratic.2": true
+        }
+       },
+       {
         "say": "bolli",
         "text": "\"I am NOT!\""
        },
@@ -16458,6 +16580,28 @@
    {
     "choose": "Last question, to everybody.",
     "options": [
+     {
+      "label": "\"Can everybody please just be friends?\"",
+      "do": [
+       {
+        "set": {
+         "bs.socratic.3": true
+        }
+       },
+       {
+        "say": "",
+        "text": "Both crowds look at their shoes. It's a nice idea. It doesn't explain anything."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Sorry. Real question: if neither clan took the heat, who did?\""
+       },
+       {
+        "say": "emberfolk",
+        "text": "\"The grey ship came a month ago. It landed by the old lava.\""
+       }
+      ]
+     },
      {
       "label": "\"If neither clan took the heat, who did?\"",
       "do": [
@@ -16497,23 +16641,6 @@
         "add": {
          "glAsk": 1
         }
-       }
-      ]
-     },
-     {
-      "label": "\"Can everybody please just be friends?\"",
-      "do": [
-       {
-        "say": "",
-        "text": "Both crowds look at their shoes. It's a nice idea. It doesn't explain anything."
-       },
-       {
-        "say": "rhea",
-        "text": "\"Sorry. Real question: if neither clan took the heat, who did?\""
-       },
-       {
-        "say": "emberfolk",
-        "text": "\"The grey ship came a month ago. It landed by the old lava.\""
        }
       ]
      }
@@ -17089,6 +17216,11 @@
         "label": "The sheet filters the dirt out",
         "do": [
          {
+          "set": {
+           "bs.still.1": true
+          }
+         },
+         {
           "say": "rhea",
           "text": "\"Not a filter. Sunshine warms the water under the sheet so it evaporates. Salt and dirt get left behind. The vapour turns back into drops on the cooler sheet and drips into the cup. Clean water.\""
          }
@@ -17377,6 +17509,24 @@
     "choose": "Azar hands Lee the lead rope. \"Which way is north, star boy?\"",
     "options": [
      {
+      "label": "Follow the brightest star",
+      "do": [
+       {
+        "set": {
+         "bs.crossing.1": true
+        }
+       },
+       {
+        "say": "azar",
+        "text": "\"The brightest star rises and sets like the others. Follow that and we'll be walking in circles by dawn.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"Oh! The North Star. It's not the brightest, but it's the one that doesn't move. The whole sky turns round it.\""
+       }
+      ]
+     },
+     {
       "label": "Follow the star that doesn't move",
       "do": [
        {
@@ -17415,19 +17565,6 @@
         "add": {
          "glStars": 1
         }
-       }
-      ]
-     },
-     {
-      "label": "Follow the brightest star",
-      "do": [
-       {
-        "say": "azar",
-        "text": "\"The brightest star rises and sets like the others. Follow that and we'll be walking in circles by dawn.\""
-       },
-       {
-        "say": "rhea",
-        "text": "\"Oh! The North Star. It's not the brightest, but it's the one that doesn't move. The whole sky turns round it.\""
        }
       ]
      }
@@ -17493,6 +17630,11 @@
      {
       "label": "Yes! Water!",
       "do": [
+       {
+        "set": {
+         "bs.crossing.2": true
+        }
+       },
        {
         "say": "",
         "text": "They run for twenty minutes. The lake runs away from them just as fast, and then melts into nothing."
@@ -17660,6 +17802,20 @@
       "choose": "Why do all the doors face the same way?",
       "options": [
        {
+        "label": "Coincidence",
+        "do": [
+         {
+          "set": {
+           "bs.gerDoors.1": true
+          }
+         },
+         {
+          "say": "rhea",
+          "text": "\"Nobody lines up five doors by accident. They face south, away from the cold north wind and towards the sun. The doors are a compass!\""
+         }
+        ]
+       },
+       {
         "label": "They face south, towards the sun",
         "do": [
          {
@@ -17689,15 +17845,6 @@
          {
           "say": "rhea",
           "text": "\"Ger doors face south! Away from the cold north wind, and towards the sun. So in a blizzard, with no sun, the doors are a compass.\""
-         }
-        ]
-       },
-       {
-        "label": "Coincidence",
-        "do": [
-         {
-          "say": "rhea",
-          "text": "\"Nobody lines up five doors by accident. They face south, away from the cold north wind and towards the sun. The doors are a compass!\""
          }
         ]
        }
@@ -18190,6 +18337,11 @@
         "label": "Because fish are salty",
         "do": [
          {
+          "set": {
+           "bs.judeWhy.1": true
+          }
+         },
+         {
           "say": "rhea",
           "text": "\"Ha. No. Rain wears away rocks, and rivers carry tiny bits of salt down to the sea.\""
          }
@@ -18204,6 +18356,20 @@
      {
       "choose": "Why isn't the river salty?",
       "options": [
+       {
+        "label": "Rivers are a different kind of water",
+        "do": [
+         {
+          "set": {
+           "bs.judeWhy.2": true
+          }
+         },
+         {
+          "say": "rhea",
+          "text": "\"It's the same water. But the river keeps flowing, so the salt never builds up. It all ends up in the sea, and there it stays.\""
+         }
+        ]
+       },
        {
         "label": "The river keeps flowing; the sea collects it all",
         "do": [
@@ -18234,15 +18400,6 @@
          {
           "say": "rhea",
           "text": "\"The river keeps moving, so the salt never builds up. But it all ends up in the sea. And there it stays.\""
-         }
-        ]
-       },
-       {
-        "label": "Rivers are a different kind of water",
-        "do": [
-         {
-          "say": "rhea",
-          "text": "\"It's the same water. But the river keeps flowing, so the salt never builds up. It all ends up in the sea, and there it stays.\""
          }
         ]
        }
@@ -18291,6 +18448,11 @@
        {
         "label": "The salt is too heavy to swim",
         "do": [
+         {
+          "set": {
+           "bs.judeWhy.3": true
+          }
+         },
          {
           "say": "rhea",
           "text": "\"Close-ish. The sun evaporates the water into clouds, but salt can't evaporate. So the water leaves, and the salt stays. Like my water still!\""
@@ -19052,6 +19214,11 @@
           "label": "Seaweed",
           "do": [
            {
+            "set": {
+             "bs.roadStart.1": true
+            }
+           },
+           {
             "say": "",
             "text": "Not seaweed. Sniff again. Warm, salty, golden... chicken nuggets! Lee's pockets are full of them. Charlee's tail goes round like a propeller."
            }
@@ -19062,6 +19229,20 @@
        {
         "choose": "The second strand smells like rain on dry ground. What is it?",
         "options": [
+         {
+          "label": "Actual rain",
+          "do": [
+           {
+            "set": {
+             "bs.roadStart.2": true
+            }
+           },
+           {
+            "say": "",
+            "text": "No rain. It's geosmin, the smell tiny soil bacteria make: the smell of rain on dry earth. People can smell a few parts in a trillion. Lee's always covered in soil."
+           }
+          ]
+         },
          {
           "label": "Geosmin, from soil bacteria",
           "do": [
@@ -19096,15 +19277,6 @@
            {
             "say": "",
             "text": "It's geosmin: the smell tiny soil bacteria make, the smell of rain on dry earth. People can smell a few parts in a trillion. A dog can smell it from a mountain away. Lee is always covered in soil."
-           }
-          ]
-         },
-         {
-          "label": "Actual rain",
-          "do": [
-           {
-            "say": "",
-            "text": "No rain. It's geosmin, the smell tiny soil bacteria make: the smell of rain on dry earth. People can smell a few parts in a trillion. Lee's always covered in soil."
            }
           ]
          }
@@ -19149,6 +19321,11 @@
          {
           "label": "Ice cream",
           "do": [
+           {
+            "set": {
+             "bs.roadStart.3": true
+            }
+           },
            {
             "say": "",
             "text": "Not ice cream. Old books: as old paper breaks down, its lignin gives off a smell that's a chemical cousin of vanilla. Lee reads everything."
@@ -19846,6 +20023,11 @@
         "label": "Knock three times",
         "do": [
          {
+          "set": {
+           "bs.lastDoor.1": true
+          }
+         },
+         {
           "say": "",
           "text": "Knock. Knock. Knock. The door knocks back, four times, rudely. Nothing opens."
          },
@@ -19862,6 +20044,11 @@
        {
         "label": "Say please",
         "do": [
+         {
+          "set": {
+           "bs.lastDoor.1": true
+          }
+         },
          {
           "say": "",
           "text": "\"Please?\" The door says nothing. It is a door."
@@ -20444,6 +20631,10 @@
      {
       "say": "",
       "text": "Charlee is gold again, every hair of him. Even his muzzle."
+     },
+     {
+      "say": "",
+      "text": "Even Lee's big wrench is glowing. The old steel has turned to gold, warm in his hand. It's the Golden Wrench now, as strong as a wrench can ever be."
      },
      {
       "if": {
@@ -22900,6 +23091,44 @@
       "choose": "Which knot should Lee tie round the anchor stone?",
       "options": [
        {
+        "label": "A reef knot",
+        "do": [
+         {
+          "set": {
+           "bs.haldis.1": true
+          }
+         },
+         {
+          "say": "haldis",
+          "text": "\"A reef knot? That's for tying a bandage. Pull hard on one end and it can slip, or flip into a slip-knot. Try again.\""
+         },
+         {
+          "run": "haldis"
+         }
+        ]
+       },
+       {
+        "label": "A granny knot",
+        "do": [
+         {
+          "set": {
+           "bs.haldis.1": true
+          }
+         },
+         {
+          "say": "",
+          "text": "Lee ties it. Haldis gives it one tug. The whole thing slithers apart and drops in a heap."
+         },
+         {
+          "say": "haldis",
+          "text": "\"Your granny can keep that one.\""
+         },
+         {
+          "run": "haldis"
+         }
+        ]
+       },
+       {
         "label": "A bowline",
         "do": [
          {
@@ -22928,34 +23157,6 @@
          },
          {
           "run": "skyBowline"
-         }
-        ]
-       },
-       {
-        "label": "A reef knot",
-        "do": [
-         {
-          "say": "haldis",
-          "text": "\"A reef knot? That's for tying a bandage. Pull hard on one end and it can slip, or flip into a slip-knot. Try again.\""
-         },
-         {
-          "run": "haldis"
-         }
-        ]
-       },
-       {
-        "label": "A granny knot",
-        "do": [
-         {
-          "say": "",
-          "text": "Lee ties it. Haldis gives it one tug. The whole thing slithers apart and drops in a heap."
-         },
-         {
-          "say": "haldis",
-          "text": "\"Your granny can keep that one.\""
-         },
-         {
-          "run": "haldis"
          }
         ]
        }
@@ -23256,6 +23457,23 @@
     "choose": "The air in here is very old. Before breathing it...",
     "options": [
      {
+      "label": "Just breathe. It's fine.",
+      "do": [
+       {
+        "set": {
+         "bs.sunkBell.1": true
+        }
+       },
+       {
+        "say": "",
+        "text": "Charlee sits down in the doorway and won't come in. Lee thinks again."
+       },
+       {
+        "run": "sunkCandle"
+       }
+      ]
+     },
+     {
       "label": "Light a candle and see if it burns",
       "do": [
        {
@@ -23281,18 +23499,6 @@
           "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
          }
         ]
-       },
-       {
-        "run": "sunkCandle"
-       }
-      ]
-     },
-     {
-      "label": "Just breathe. It's fine.",
-      "do": [
-       {
-        "say": "",
-        "text": "Charlee sits down in the doorway and won't come in. Lee thinks again."
        },
        {
         "run": "sunkCandle"

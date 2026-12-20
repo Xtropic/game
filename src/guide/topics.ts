@@ -175,13 +175,16 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Run", text: "Run is at the end of the move list. If it fails, they get a free turn." },
   ] },
   { id: "items", group: "Your company", title: "Items", pages: [
-    { head: "Items", text: "Menu > Items: heal between fights. Stalls sell more." },
+    { head: "Items", text: "Menu > Items: heal between fights. Traders sell more." },
   ] },
   { id: "company", group: "Your company", title: "Your team", pages: [
     { head: "Team", text: "{company}: everyone who joined. Menu > Party picks who comes along." },
   ] },
   { id: "gear", group: "Your company", title: "Gear", pages: [
-    { head: "Gear", text: "Menu > Gear: add fittings to make your kit stronger." },
+    { head: "Traders", text: "Look for a gold SHOP sign over someone's head. Traders sell salves, gadget parts, lucky charms, outfits and wrench upgrades for coin." },
+    { head: "Coin", text: "Lee earns coin by winning fights, and 10 more for each science question he gets right first time (a Brain Spark)." },
+    { head: "Gear", text: "Menu > Gear: fit one gadget part, one lucky charm and one outfit. Parts and charms change Lee's strengths; outfits give extra health in every fight." },
+    { head: "The wrench", text: "Traders upgrade Lee's wrench in order: Tuned, Turbo, then Master, where he picks a Gear Spinner (tougher) or a Spark Wrench (harder hits). Missed one? Later traders can do it too." },
   ] },
 ];
 

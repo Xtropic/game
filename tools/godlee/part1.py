@@ -734,26 +734,51 @@ QUIZ = [("chorePour", 1), ("choreLeaves", 0), ("lamp", 0), ("mayorHerald", 0), (
         ("still", 0), ("crossing", 0), ("gerDoors", 0), ("judeWhy", 0), ("roadStart", 0), ("lastDoor", 0), ("haldis", 0), ("sunkBell", 0)]
 def _spark(key):
     return iff({"not": key}, [{"set": {key: True}}, {"add": {"brainSparks": 1}}, {"pay": -10, "then": []}, toast("Sharp thinking! +1 Brain Spark, +10 coin")])
-def _quiz(steps, name, right, seen):
+def _quiz(steps, name, right, seen, keys=None):
+    keys = keys if keys is not None else {}
     for st in steps:
         if not isinstance(st, dict): continue
-        if "choose" in st:
-            seen[0] += 1
-            st["options"][right]["do"].insert(0, _spark(f"bs.{name}.{seen[0]}"))
-            for o in st["options"]: _quiz(o["do"], name, right, seen)
-        for k in ("then", "else"):
-            if isinstance(st.get(k), list): _quiz(st[k], name, right, seen)
+        if "choose" in st and not st.get("_q"):
+            st["_q"] = True
+            # a re-ask of the same question (after a wrong try) shares its key, so a retry never pays
+            if st["choose"] not in keys: seen[0] += 1; keys[st["choose"]] = f"bs.{name}.{seen[0]}"
+            key = keys[st["choose"]]
+            for i, o in enumerate(st["options"]):
+                if i == right: o["do"].insert(0, _spark(key))
+                else: o["do"].insert(0, {"set": {key: True}})
+            for o in st["options"]: _quiz(o["do"], name, right, seen, keys)
+            # move the right answer around, so it isn't always the first one
+            k = (seen[0] + len(name)) % len(st["options"])
+            st["options"] = st["options"][k:] + st["options"][:k]
+        for k2 in ("then", "else"):
+            if isinstance(st.get(k2), list): _quiz(st[k2], name, right, seen, keys)
 _qn = 0
 for name, right in QUIZ:
     seen = [0]; _quiz(S[name], name, right, seen); assert seen[0], name; _qn += seen[0]
 assert _qn >= 28, _qn
+def _unmark(x):
+    if isinstance(x, dict): x.pop("_q", None); [_unmark(v) for v in x.values()]
+    elif isinstance(x, list): [_unmark(v) for v in x]
+_unmark(S)
 
 # Traders (audit 10: coin had nothing to buy and the Gear tab stayed empty): each opens a stall from data/towns/shops.json.
 TRADERS = {"hb-market": "gl-market", "in-weaver": "gl-cloud", "lw-gears": "gl-clang", "in-netmaker": "gl-tide",
            "in-hotbread": "gl-ember", "in-brass": "gl-sun", "fl-fish": "gl-frost"}
+TRADER_LINE = {"gl-market": "The market stall sells honey salves, tea, and a tinker's tray of gadget parts. The tinker can upgrade Lee's wrench too.",
+               "gl-cloud": "Deki sells tea, salves and lucky charms, and can tune up Lee's wrench.",
+               "gl-clang": "Big Ada lets tinkerers use the workbench for a fee: gadget parts, and proper wrench upgrades.",
+               "gl-tide": "The net-maker sells salves, pearls, and treasures pulled up in the nets. And can tune a wrench, apparently.",
+               "gl-ember": "Hrafn sells hot bread, salves, lava-glass charms and a lens or two.",
+               "gl-sun": "Parveen makes the finest brasswork in Sunmarch, and can turn Lee's wrench into a masterpiece.",
+               "gl-frost": "Saran sells warm things for cold places, and has a sledge full of spare parts."}
+TRADER_LOOK = {"in-brass": "hettymum", "fl-fish": "fisher", "in-weaver": "baker"}
 for a in actors:
     if a["id"] in TRADERS:
-        a["talk"] = a["talk"] + [choose("Buy something?", opt("Look at what's for sale", [{"shop": TRADERS[a["id"]]}]), opt("Not now", []))]
+        shop = TRADERS[a["id"]]
+        a["talk"] = [choose(TRADER_LINE[shop] + " Buy something?", opt("Look at what's for sale", [{"shop": shop}]), opt("Just chat", a["talk"]), opt("Not now", []))]
+        a["trader"] = True
+        if a["id"] in TRADER_LOOK: a["look"] = TRADER_LOOK[a["id"]]
+        if a["id"] == "hb-market": a["name"] = "The market stall"
 assert all(any(a["id"] == k for a in actors) for k in TRADERS), "a trader is missing"
 
 story = {

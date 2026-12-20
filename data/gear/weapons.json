@@ -1169,7 +1169,7 @@
    "mods": {
     "heart": 2
    },
-   "note": "An oyster coats a speck of grit in layer after layer of shell to make a pearl."
+   "note": "An oyster or mussel coats something that's got inside its shell, usually a tiny parasite, in layer after layer of shell to make a pearl."
   },
   "gl-ember": {
    "slot": "charm",
@@ -1188,6 +1188,69 @@
     "nerve": 2
    },
    "note": "Felt is wool squashed and rubbed until its fibres lock together."
+  },
+  "gl-hoodie": {
+   "slot": "outfit",
+   "name": "Padded hoodie",
+   "hp": 6,
+   "mods": {
+    "grit": 1
+   },
+   "note": "Two layers with air trapped between them: air is a poor conductor, so it keeps the warmth in and softens a bump."
+  },
+  "gl-yakvest": {
+   "slot": "outfit",
+   "name": "Yak-wool waistcoat",
+   "hp": 9,
+   "mods": {
+    "nerve": 1
+   },
+   "note": "Yak wool is finer than sheep's wool and very warm."
+  },
+  "gl-apron": {
+   "slot": "outfit",
+   "name": "Leather work apron",
+   "hp": 12,
+   "mods": {
+    "grit": 1
+   },
+   "note": "Thick leather stops sparks and sharp edges. Every Clanghammer riveter wears one."
+  },
+  "gl-oilskin": {
+   "slot": "outfit",
+   "name": "Oilskin coat",
+   "hp": 15,
+   "mods": {
+    "finesse": 1
+   },
+   "note": "Cloth soaked in oil: water beads up and rolls off."
+  },
+  "gl-woolcoat": {
+   "slot": "outfit",
+   "name": "Thick wool coat",
+   "hp": 18,
+   "mods": {
+    "nerve": 1
+   },
+   "note": "Wool is hard to set alight: it tends to char and smoulder rather than burst into flames."
+  },
+  "gl-robe": {
+   "slot": "outfit",
+   "name": "Loose desert robe",
+   "hp": 20,
+   "mods": {
+    "finesse": 2
+   },
+   "note": "Loose, light cloth keeps the sun off and lets air move, so sweat can cool you."
+  },
+  "gl-deel": {
+   "slot": "outfit",
+   "name": "Felt-lined deel",
+   "hp": 24,
+   "mods": {
+    "grit": 2
+   },
+   "note": "A long, wrap-over coat worn by herders on the cold steppe, with a sash to keep the warmth in."
   }
  }
 }

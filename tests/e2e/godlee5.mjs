@@ -38,6 +38,8 @@ async function read(max = 80) {
   }
   return ex();
 }
+/** Picks the option whose label contains the text (answer positions move about). */
+async function chooseText(t) { const s = await read(); if (!s.choosing) { fail(`expected a choice for ${t}`); return; } const i = await page.evaluate((t) => window.__lull.scene().dialog.options.findIndex((o) => o.label.includes(t)), t); if (i < 0) fail(`no option ${t}`); for (let k = 0; k < i; k++) await tap("ArrowDown"); await tap("Enter", 80); return read(); }
 async function choose(i) { const s = await read(); if (!s.choosing) { fail(`expected a choice, at ${s.stage}: ${s.dialog}`); return; } for (let k = 0; k < i; k++) await tap("ArrowDown"); await tap("Enter", 80); return read(); }
 const expect = async (what, ok) => { const s = await ex(); if (!ok(s)) fail(`${what}: ${JSON.stringify({ map: s.map, stage: s.stage, dialog: s.dialog, followers: s.followers })}`); else console.log("ok:", what); return s; };
 async function fight() {
@@ -96,7 +98,7 @@ await put(17, 5, "up"); await tap("Enter"); await read();
 await expect("debate called", (s) => s.stage === "g53");
 await put(16, 7, "up"); await walk("ArrowUp", 300);
 await fightNow("brakk2"); await read();
-await choose(0); await choose(0); await choose(0); await read();
+await chooseText("heat come from"); await chooseText("go cold"); await chooseText("who did"); await read();
 await expect("debate won, the spring goes cold", (s) => s.stage === "g54");
 if ((await page.evaluate(() => window.__lull.game.flags.glAsk)) !== 3) fail("three good questions not counted");
 await put(22, 7, "up"); await walk("ArrowUp", 300);

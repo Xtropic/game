@@ -67,7 +67,7 @@ import { rankOf, rankTick } from "../command/ranks";
 import { allies, marched, nation, tribute } from "../command/diplomacy";
 import { withWorks, worksKey } from "../base/look";
 import { baseDay, baseOpen, coinForFoe, raidCheck, raidDue, raidOver } from "../base/base";
-import { NAMED, keepsake, weaponName } from "../gear/weapons";
+import { NAMED, keepsake } from "../gear/weapons";
 import { settings } from "../core/settings";
 import { CutsceneScene } from "../cutscene/cutsceneScene";
 import { CUTSCENES } from "../cutscene/scenes";
@@ -168,6 +168,8 @@ export class ExploreScene implements Scene, StoryHost {
   private player = { x: 0, y: 0, facing: "down" as Facing, step: 0, moving: false, sprite: new Sprite() };
   private sheets: Record<string, Record<Facing, Texture[]>> = {};
   private shown: Shown[] = [];
+  /** God Lee: a gold "SHOP" sign over each trader, so a player can tell who sells things. */
+  private shopSigns: Text[] = [];
   private followers: { id: string; look: string; sprite: Sprite; facing: Facing }[] = [];
   private trail: { x: number; y: number; facing: Facing }[] = [];
   private dialog!: DialogueBox;
@@ -372,10 +374,10 @@ export class ExploreScene implements Scene, StoryHost {
     // God Lee: becoming God Lee is the wrench's story moment: it turns Golden, whatever upgrades Lee bought before
     if (GODLEE && this.flags.glGodLee && (this.game.gear.rhea?.tier ?? 0) < NAMED) {
       const l = this.game.gear.rhea ?? { tier: 0 }; this.game.gear.rhea = { ...l, tier: NAMED, branch: l.branch ?? "reaper" };
-      this.toast(`Lee's wrench blazes gold: it's ${weaponName("rhea", this.game.gear.rhea)} now!`);
     }
     for (const s of this.shown) { this.dropFig(s.sprite); s.sprite.destroy(); }
     this.shown = [];
+    for (const t of this.shopSigns) t.destroy(); this.shopSigns = [];
     const staged = new Set<string>(); // party members a scene has placed somewhere on this map (brannoc-dawn): their follower steps aside
     for (const a of [...this.story.actors, ...this.findActors()]) {
       if (a.map !== this.map.file.id || !holds(a.when, this.where())) continue;
@@ -385,6 +387,11 @@ export class ExploreScene implements Scene, StoryHost {
       const sprite = new Sprite(a.look === "note" ? this.noteTex : a.look === "glint" ? this.glintTex : frames.down[0]);
       this.placeActor(sprite, a);
       this.people.addChild(sprite); this.shown.push({ a, sprite, frames });
+      if (GODLEE && (a as Actor & { trader?: boolean }).trader) {
+        const sign = new Text({ text: "SHOP", style: { fontFamily: "Georgia, serif", fontSize: 6, fontWeight: "bold", fill: "#ffd451", stroke: { color: 0x3a2208, width: 2 } }, resolution: 8 });
+        sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * 0.88; sign.zIndex = 1e6;
+        this.people.addChild(sign); this.shopSigns.push(sign);
+      }
     }
     for (const f of this.followers) f.sprite.visible = !staged.has(f.id);
     if (!this.player.sprite.parent) this.people.addChild(this.player.sprite);

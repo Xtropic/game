@@ -35,7 +35,7 @@ describe("keepsake weapons", () => {
 
   it("fittings go in their own slot and tune attributes", () => {
     expect(fits("charm-ring", "charm")).toBe(true); expect(fits("charm-ring", "work")).toBe(false);
-    for (const [id, f] of Object.entries(FITTINGS)) expect(["work", "charm"], id).toContain(f.slot);
+    for (const [id, f] of Object.entries(FITTINGS)) expect(["work", "charm", "outfit"], id).toContain(f.slot);
     const a = attrsAt("rhea", 3), g = withGear(a, { tier: 0, work: "edge-warden-steel", charm: "charm-ring" });
     expect(g.might).toBe(a.might + 3); expect(g.nerve).toBe(a.nerve + 2);
   });

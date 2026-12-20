@@ -116,8 +116,12 @@
      30
     ],
     [
+     "gl-hoodie",
+     30
+    ],
+    [
      "up:1",
-     40
+     25
     ]
    ]
   },
@@ -142,18 +146,26 @@
      45
     ],
     [
+     "gl-yakvest",
+     50
+    ],
+    [
      "up:1",
-     40
+     25
     ]
    ]
   },
   "gl-clang": {
    "name": "The Clanghammer workbench",
-   "note": "Every tool a tinkerer could want. Lee can rebuild his wrench here.",
+   "note": "Every tool a tinkerer could want. Lee can rebuild his wrench here, and buy a riveter's apron.",
    "wares": [
     [
+     "up:1",
+     25
+    ],
+    [
      "up:2",
-     120
+     70
     ],
     [
      "gl-brass",
@@ -172,8 +184,8 @@
      45
     ],
     [
-     "gl-spring",
-     30
+     "gl-apron",
+     80
     ],
     [
      "salve",
@@ -185,6 +197,14 @@
    "name": "The net-maker's stall",
    "note": "Nets, floats and treasures pulled up in them.",
    "wares": [
+    [
+     "up:1",
+     25
+    ],
+    [
+     "up:2",
+     70
+    ],
     [
      "salve",
      15
@@ -200,6 +220,10 @@
     [
      "gl-lens",
      70
+    ],
+    [
+     "gl-oilskin",
+     100
     ]
    ]
   },
@@ -207,6 +231,10 @@
    "name": "Hrafn's counter",
    "note": "Hot rye bread, baked in the ground by the volcano's heat, and odds and ends.",
    "wares": [
+    [
+     "up:2",
+     70
+    ],
     [
      "salve",
      15
@@ -222,6 +250,10 @@
     [
      "gl-lens",
      70
+    ],
+    [
+     "gl-woolcoat",
+     120
     ]
    ]
   },
@@ -230,12 +262,16 @@
    "note": "The finest metalwork in Sunmarch. Parveen can turn Lee's wrench into a masterpiece, one of two kinds.",
    "wares": [
     [
+     "up:2",
+     70
+    ],
+    [
      "up:3:shepherd",
-     260
+     150
     ],
     [
      "up:3:reaper",
-     260
+     150
     ],
     [
      "gl-quartz",
@@ -250,6 +286,10 @@
      60
     ],
     [
+     "gl-robe",
+     140
+    ],
+    [
      "salve",
      15
     ]
@@ -259,6 +299,18 @@
    "name": "Saran's sledge",
    "note": "Warm things for cold places.",
    "wares": [
+    [
+     "up:2",
+     70
+    ],
+    [
+     "up:3:shepherd",
+     150
+    ],
+    [
+     "up:3:reaper",
+     150
+    ],
     [
      "salve",
      15
@@ -274,6 +326,10 @@
     [
      "gl-pompom",
      30
+    ],
+    [
+     "gl-deel",
+     160
     ]
    ]
   }

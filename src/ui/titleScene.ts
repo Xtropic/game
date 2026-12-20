@@ -101,7 +101,7 @@ export class TitleScene implements Scene {
     this.grad.x = 0; this.grad.y = 0; this.grad.width = W * 0.65; this.grad.height = H;
     if (device.tv && !padState.used) markPad(); // an Xbox is played with a controller: say A and B from the first screen
     const s = Math.min(1, W / 1100);
-    const LV = [["STORY", "Gentle fights. Enjoy the adventure and never get stuck."], ["NORMAL", "A real challenge. Time your presses well!"]];
+    const LV = [["STORY", "Gentle fights. Never get stuck."], ["NORMAL", "A real challenge!"]];
     for (let k = 0; k < this.items.length; k++) {
       const it = this.items[k], o = this.options[k];
       if (this.picking) {

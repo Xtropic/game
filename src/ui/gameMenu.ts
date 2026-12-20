@@ -19,7 +19,7 @@ import { GROUP_NAME, TOPICS, type GuideTopic } from "../guide/topics";
 import { keys, met, teach } from "../guide/guideScene";
 import { keyFor, padState, type Input } from "../core/input";
 import { ATTRS, PEOPLE, attrsAt, party as battle, xpToNext, MAX_LEVEL, type Attr, type Attrs } from "../cast/attributes";
-import { FITTINGS, KEEPSAKES, TIERS, equip, fittingSummary, fittingsFor, keepsake, spare, techniques, weaponName, weaponPower, withGear, type Loadout } from "../gear/weapons";
+import { type Slot as GearSlot, FITTINGS, KEEPSAKES, TIERS, equip, fittingSummary, fittingsFor, keepsake, spare, techniques, weaponName, weaponPower, withGear, type Loadout } from "../gear/weapons";
 import { ITEMS, itemsOwned, owned, useItem } from "../gear/items";
 import { SPECIES, kithAttrs } from "../kith/kith";
 import { readKith } from "../kith/upbringing";
@@ -81,8 +81,8 @@ export const ATTR_NOTES: Record<Attr, string> = {
 };
 const KITH_NOTES: Partial<Record<Attr, string>> = GODLEE ? { heart: "Loyalty: their bond with Lee", presence: "Bearing: how they carry themselves" } : { heart: "Loyalty: its bond with you", presence: "Bearing: how it carries itself" };
 
-const SLOT_NAME = GODLEE ? ({ work: "Gadget part", charm: "Lucky charm" } as const) : ({ work: "Working part", charm: "Charm" } as const);
-const SLOTS = ["work", "charm"] as const;
+const SLOT_NAME: Record<GearSlot, string> = GODLEE ? { work: "Gadget part", charm: "Lucky charm", outfit: "Outfit" } : { work: "Working part", charm: "Charm", outfit: "Outfit" };
+const SLOTS: readonly GearSlot[] = GODLEE ? ["work", "charm", "outfit"] : ["work", "charm"];
 const TEXT_LABEL: Record<number, string> = { 0.6: "Slow", 1: "Normal", 1.6: "Fast", 3: "Very fast" };
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 const pct = (x: number): string => `${Math.round(x * 100)}%`;
@@ -146,7 +146,7 @@ export class GameMenu {
       else if (ok) this.choose();
       else if (back) { this.close(); return false; }
     } else if (f === "slots") {
-      if (up || down) this.slot = 1 - this.slot;
+      if (up) this.slot = (this.slot + SLOTS.length - 1) % SLOTS.length; else if (down) this.slot = (this.slot + 1) % SLOTS.length;
       else if (ok) { this.focus = "pick"; this.pick = 0; }
       else if (back) this.focus = "list";
     } else if (f === "pick" && TABS[this.tab] === "Command") {

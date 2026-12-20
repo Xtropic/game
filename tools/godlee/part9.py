@@ -222,6 +222,7 @@ def add(G):
             sett(glLight=4, glGodLee=True),
             toast("GOD LEE!"),
             n("Charlee is gold again, every hair of him. Even his muzzle."),
+            n("Even Lee's big wrench is glowing. The old steel has turned to gold, warm in his hand. It's the Golden Wrench now, as strong as a wrench can ever be."),
             iff({"flag": "glToldNan"}, [
                 mood("tender"),
                 n("Nan Tilly walks past Lee, past Charlee, right up to the grey man by the pool. He flinches."),
