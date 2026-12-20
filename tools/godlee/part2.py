@@ -473,7 +473,7 @@ def add(G):
         sett(light="day"),
         mood("tender"),
         n("In the morning, the whole mountain smells of smoke and tea."),
-        say("nan", "The Gloom's not going to stop, Lee. Not now they know about you. We need somewhere to stand. Somewhere with a light in it."),
+        say("nan", "The grey's not going to stop, Lee. Not now they know about you. We need somewhere to stand. Somewhere with a light in it."),
         say(LEE, "Like what?"),
         say("nan", "There's an old lighthouse on the far edge of Cloudspire. Nobody's lit it in a hundred years. Pack your things."),
         run("toLighthouse"),

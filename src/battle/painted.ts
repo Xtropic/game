@@ -23,6 +23,8 @@ export async function loadBattleArt(base = "battle/"): Promise<void> {
 }
 
 export const hasPaintedFig = (look: string): boolean => look in painted;
+/** The loaded painting itself (join cards use it as a portrait). */
+export const paintedImage = (look: string): HTMLImageElement | undefined => painted[look]?.img;
 export const paintedRig = (look: string): Rig | undefined => painted[look]?.rig;
 
 /** A painting recoloured towards a coat colour (for kith with no painting of their own), made once and kept. */

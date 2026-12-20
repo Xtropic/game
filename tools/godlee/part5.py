@@ -115,12 +115,12 @@ def add(G):
         ], [n("The hot pool in the cave lies dark and still. A faint green glow is still in it.")]),
     ]
 
-    # ---------------- the Gloom sniffles: a fair test ----------------
+    # ---------------- the grey sniffles: a fair test ----------------
     S["tansy"] = [
         iff({"stage": TASKS, "not": "chair.panic"}, [
             n("A woman in a white coat is sitting on a rock with a notebook, perfectly still, while three sneezing people run round her in circles."),
             say("tansy", "Dr Tansy Panic. Yes, really. No, I don't. I never have. Somebody has to stay calm."),
-            say("tansy", "The Gloom sniffles. Everyone's got them. Grey sneezes, then grey moods, then you just want to lie down and stare at the ceiling. People swear by the springs, but which spring? Everyone says a different one."),
+            say("tansy", "The grey sniffles. Everyone's got them. Grey sneezes, then grey moods, then you just want to lie down and stare at the ceiling. People swear by the springs, but which spring? Everyone says a different one."),
             n("She points at three little steaming springs: one smells of eggs, one tastes of salt, and one glows faintly, even in daylight."),
             choose("How should they find out which spring helps?",
                    opt("Give each spring to its own group of patients, the same way", [
@@ -136,7 +136,7 @@ def add(G):
             fade("The next morning."),
             n("Tansy reads her notebook out loud, calm as a pond."),
             say("tansy", "Egg spring: still sneezing. Salt spring: still sneezing. Plain water: still sneezing. Glowing spring: every one of them better. Pink cheeks. Asking for breakfast."),
-            say(LEE, "The glowing one has the Old Light in it. Just a trace. The Gloom can't stand it."),
+            say(LEE, "The glowing one has the Old Light in it. Just a trace. The grey can't stand it."),
             say("tansy", "Then we'll carry it round in buckets. Calmly."),
             n("By the evening, the sneezing has stopped on both sides of the fence. Nobody on either side admits the other clan helped carry the buckets. Both did."),
             say("tansy", "Your lighthouse council. I hear it has no healer."),
@@ -315,7 +315,7 @@ def add(G):
             mood("tender"),
             n("Under a lump of cooling lava, its crust gone black but still warm, something papery flutters. A page. Its corner is scorched, but the rest is whole."),
             n("Nan's handwriting, on the front. Shaky, as if she wrote it in bed."),
-            say(LEE, "\"The Gloom has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\""),
+            say(LEE, "\"The grey sickness has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\""),
             n("Lee turns it over. On the back, in a different hand, grey and cramped and pressed hard into the paper:"),
             say(LEE, "\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\""),
             n("Below it, a signature. Lee knows the name. Skarra said it in the square at home, the night everything started."),

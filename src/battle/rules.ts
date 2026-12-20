@@ -373,6 +373,12 @@ export function planIntents(s: BattleState, book: SkillBook, rng: Rng): void {
     f.intent = null;
     if (alive(f)) f.intent = foeChoice(s, book, f, rng);
   }
+  // a boss with a big blow winds it up every third round, at the hero, and says so first
+  const boss = s.def.boss ? sideOf(s, "foe")[0] : undefined, hero = (s.spark && s.units.find((u) => u.id === s.spark!.hero)) || sideOf(s, "ally")[0];
+  if (boss && alive(boss) && hero && alive(hero) && boss.skills.includes("gl.greywave") && book["gl.greywave"] && s.round % 3 === 0) {
+    boss.intent = { skill: "gl.greywave", target: hero.id };
+    s.log.push(`${boss.name} gathers the grey into a wall. Brace!`);
+  }
 }
 
 /** What a foe means to do this round, from everything it knows: it patches up a badly hurt friend, stands over
@@ -457,6 +463,10 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   if (sp) { const fb = formOf(s, by.id), ft = formOf(s, t.id); if (fb) amt = Math.round(amt * FORMS[fb].pow); if (ft) amt = Math.max(1, Math.round(amt * (1 - FORMS[ft].guard))); }
   if (sp && t.shield && by.side !== t.side) { amt = Math.max(1, Math.round(amt * SHIELD_SOAK)); tags = [...tags, "Shielded"]; }
   t.hp = Math.max(0, t.hp - amt);
+  if (t.hp === 0 && s.def.boss && t.side === "foe" && t === sideOf(s, "foe")[0]) { // only the hero lands the last blow on a boss
+    const hero = (sp && s.units.find((u) => u.id === sp.hero)) || sideOf(s, "ally")[0];
+    if (hero && alive(hero) && by.id !== hero.id) { t.hp = 1; s.log.push(`${t.name} staggers, but won't fall. This one is for ${hero.name}.`); }
+  }
   if (sp && !sp.sealed && s.def.mustBurst && t.side === "foe" && sp.burst === 0 && sp.stage < 4 && t.hp < t.maxHp / 3) {
     t.hp = Math.ceil(t.maxHp / 3);
     if (sp.meter < 100) { s.log.push(`${t.name} shrugs it off, and grabs for Charlee.`); addSpark(s, 100, ev); }
@@ -658,10 +668,10 @@ export function endRound(s: BattleState, book: SkillBook, rng: Rng): void {
     if (u.brittle) u.brittle--;
     if (u.states) for (const k of Object.keys(u.states) as SciState[]) if (--u.states[k]! <= 0) delete u.states[k];
   }
-  const fh = s.spark ? formOf(s, s.spark.hero) : 0;
-  if (fh && FORMS[fh].heal) { for (const u of sideOf(s, "ally")) if (alive(u)) u.hp = Math.min(u.maxHp, u.hp + Math.ceil(u.maxHp * FORMS[fh].heal)); s.log.push("God Lee's light warms everyone on his side."); }
   s.round++; s.turn = 0; s.phase = "ally"; s.log.push(`Round ${s.round}.`);
   planIntents(s, book, rng);
+  const fh = s.spark ? formOf(s, s.spark.hero) : 0, wave = sideOf(s, "foe").some((f) => f.intent?.skill === "gl.greywave");
+  if (fh && FORMS[fh].heal && !wave) { for (const u of sideOf(s, "ally")) if (alive(u)) u.hp = Math.min(u.maxHp, u.hp + Math.ceil(u.maxHp * FORMS[fh].heal)); s.log.push("God Lee's light warms everyone on his side."); }
   startRound(s);
   if (s.phase === "ally") skipBlinded(s);
 }

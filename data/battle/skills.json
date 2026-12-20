@@ -707,8 +707,8 @@
   "note": "Umbrax's big blow: a wall of grey. Brace for it!",
   "kind": "ranged",
   "dmg": [
-   14,
-   20
+   18,
+   24
   ],
   "proj": "zap",
   "pierce": true,

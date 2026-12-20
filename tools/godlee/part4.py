@@ -185,8 +185,8 @@ def add(G):
                ]),
                opt("Get the town to safety", [
                    say(LEE, "Everyone up the ridge! Hold on to something!"),
-                   n("Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under. The banging stops."),
-                   n("Lee tells himself that they had boats. That they got out. He hopes so. He doesn't know."),
+                   n("Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under."),
+                   n("A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."),
                    sett(glLeftCrew=True),
                    run("tideAfter"),
                ])),
@@ -252,7 +252,7 @@ def add(G):
         actor("tw1", TW, 9, 7, "tidewhistler1", [say("shellfolk", "The bell used to ring every high tide. You could set your tea by it.")], {"stage": ["g41", "g43"]}, "A Tidewhistler"),
         actor("tw2", TW, 21, 13, "tidewhistler2", [say("shellfolk2", "My front step's underwater. My FRONT step.")], {"stage": ["g41", "g43"]}, "A Tidewhistler"),
         actor("grisle", BH, 8, 4, "grisle", [run("bell")], {"stage": "g43"}, "Lieutenant Grisle"),
-        actor("clatter-lh", LH, 12, 9, "clatter", [say("clatter", "Spymaster's report: Snooze sleeps standing up. Nobody believe her.")], {"flag": "chair.clatter", "stage": "g49"}),
+        actor("clatter-lh", LH, 12, 9, "clatter", [say("clatter", "Spymaster's report: Snooze sleeps standing up. Nobody believes her.")], {"flag": "chair.clatter", "stage": "g49"}),
     ])
     steps.extend([
         {"map": SH, "at": [17, 4], "do": [run("landTW")]},

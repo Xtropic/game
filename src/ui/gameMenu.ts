@@ -25,7 +25,7 @@ import { SPECIES, kithAttrs } from "../kith/kith";
 import { readKith } from "../kith/upbringing";
 import { audio, sfx } from "../audio/music";
 import { BATTLE_SPEEDS, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
-import { joinerFor, portrait } from "./joinCard";
+import { glKindOf, joinerFor, portrait } from "./joinCard";
 import { unitIdOf } from "../battle/encounters";
 import type { Slot } from "../core/save";
 import { RANKS, rankIndex, rankOf } from "../command/ranks";
@@ -634,7 +634,7 @@ export class GameMenu {
 
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ms = this.members(), hl = this.host.health();
-    this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${m.party ? " · in the party" : GODLEE ? " · resting" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
+    this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith && GODLEE ? `${glKindOf(m.id, this.host.game.kith[m.id].species).replace(/^./, (c) => c.toUpperCase())} · ` : m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${m.party ? " · in the party" : GODLEE ? " · resting" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
     if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? say("Enter on someone: bring them along, or let them rest.", "Tap someone again: bring them along, or let them rest.") : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
     const m = ms[this.i]; if (!m) return;
     const g = this.host.game, x = b.x + listW + 18, w = b.w - listW - 18, narrow = w < 380;
@@ -648,9 +648,9 @@ export class GameMenu {
     const life = hl[m.unit] ?? 1;
     if (m.kith) {
       const k = g.kith[m.id];
-      line(`${SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${k.temperament}`, fs, "#d8ccb4");
+      line(`${GODLEE ? glKindOf(m.id, k.species).replace(/^./, (c) => c.toUpperCase()) : SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${k.temperament}`, fs, "#d8ccb4");
       this.text(`Bond ${Math.round(k.bond)} / 100`, tx, y, fs, "#d8ccb4"); this.bar(tx + fs * 8, y + 5, Math.max(30, Math.min(140, tw - fs * 8)), k.bond / 100, 0xe0905a); y += fs + 8;
-      line(`Health ${pct(life)}${life < 1 ? "  (rest in a town or camp, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
+      line(`Health ${pct(life)}${life < 1 ? (GODLEE ? "  (sleep in a bed, or use an item)" : "  (rest in a town or camp, or use an item)") : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
       const end = this.drawAttrs(kithAttrs(k), x, Math.max(y, b.y + size) + 12, w, fs, true);
       this.text(readKith(k)[0], x, end + 6, fs - 1, "#bfae8e", false, w);
       return;
@@ -658,7 +658,7 @@ export class GameMenu {
     const p = g.progress(m.id), a = this.attrsOf(m), l = this.loadout(m.id), max = battle.maxHp(a, p.level);
     line(p.level >= MAX_LEVEL ? `Level ${p.level} (highest)` : `Level ${p.level} · ${p.xp} / ${xpToNext(p.level)} to the next`, fs, "#d8ccb4", false, 2);
     this.bar(tx, y + 2, Math.min(220, tw), p.level >= MAX_LEVEL ? 1 : p.xp / xpToNext(p.level), 0x8ab0d0); y += 14;
-    line(`Health ${Math.round(max * life)} / ${max}${life < 1 ? "  (wounded)" : ""}`, fs, life < 1 ? "#e8b8a0" : "#b8d0a0");
+    line(GODLEE ? `Health ${pct(life)}${life < 1 ? "  (wounded)" : ""}` : `Health ${Math.round(max * life)} / ${max}${life < 1 ? "  (wounded)" : ""}`, fs, life < 1 ? "#e8b8a0" : "#b8d0a0");
     if (keepsake(m.id)) line(weaponName(m.id, l), fs - 1, "#e0c070");
     this.drawAttrs(a, x, Math.max(y, b.y + size) + 12, w, fs, false);
   }
@@ -672,7 +672,7 @@ export class GameMenu {
     y += this.text(weaponName(m.id, l), x, y, fs + 5, "#fff4dc", true, w).height + 6;
     y += this.text(`${k.name}. ${TIERS[l.tier].name}, ${l.tier + 1} of ${TIERS.length}. Blows x${weaponPower(l).toFixed(2)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 4;
     const tech = techniques(m.id, l);
-    y += this.text(tech.length ? `Techniques: ${tech.join(", ")}` : GODLEE ? "No techniques yet. Upgrade it at a workshop." : "No techniques yet. A smith could reforge it.", x, y, fs - 1, "#bfae8e", false, w).height + 10;
+    y += this.text(tech.length ? `Techniques: ${tech.join(", ")}` : GODLEE ? "No techniques yet." : "No techniques yet. A smith could reforge it.", x, y, fs - 1, "#bfae8e", false, w).height + 10;
     SLOTS.forEach((s, i) => {
       const f = l[s], on = (this.focus === "slots" || this.focus === "pick") && this.slot === i, rh = fs * (f && w < 400 ? 3.4 : 2) + 16;
       this.hit(x, y, w, rh, () => { this.slot = i; this.focus = this.focus === "slots" && this.slot === i ? "pick" : "slots"; this.pick = 0; }, on);

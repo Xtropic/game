@@ -151,7 +151,7 @@
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
   "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
-  "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
+  "g2": "Take the Lantern Launcher to Mayor Pennyworth by the well in the square.",
   "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
   "g4": "The Launcher shot off east. Chase it out of town along the cliff path (east edge of the square). Charlee has the scent!",
   "g4@gl-cliffpath": "Chase the Launcher east along the cliff path. Charlee has the scent!",
@@ -900,8 +900,8 @@
   {
    "id": "mo2",
    "map": "gl-puddlebrook",
-   "x": 24,
-   "y": 14,
+   "x": 22,
+   "y": 12,
    "look": "mo",
    "talk": [
     {
@@ -2096,7 +2096,7 @@
    "talk": [
     {
      "say": "clatter",
-     "text": "\"Spymaster's report: Snooze sleeps standing up. Nobody believe her.\""
+     "text": "\"Spymaster's report: Snooze sleeps standing up. Nobody believes her.\""
     }
    ],
    "when": {
@@ -7611,6 +7611,12 @@
     2,
     5
    ],
+   "when": {
+    "stage": [
+     "g7",
+     "g12"
+    ]
+   },
    "do": [
     {
      "run": "bed"
@@ -8511,7 +8517,7 @@
    },
    {
     "say": "",
-    "text": "Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly walks behind the crate."
+    "text": "Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly backs away, one paw at a time, until he is behind Lee."
    },
    {
     "say": "rhea",
@@ -8835,7 +8841,7 @@
      },
      {
       "say": "mayor",
-      "text": "\"Splendid, splendid. Leave it by the stage with the other entries. Big Bertram Hobb has entered his arms again, of course.\""
+      "text": "\"Splendid, splendid. Leave it by the well with the other entries. Big Bertram Hobb has entered his arms again, of course.\""
      },
      {
       "say": "rhea",
@@ -9627,9 +9633,9 @@
      {
       "goto": {
        "map": "gl-shed",
-       "x": 4,
-       "y": 4,
-       "facing": "down"
+       "x": 3,
+       "y": 5,
+       "facing": "left"
       }
      },
      {
@@ -9667,6 +9673,10 @@
    {
     "say": "rhea",
     "text": "\"Morning. You're heavy. Have you been eating stones?\""
+   },
+   {
+    "say": "",
+    "text": "Lee wriggles out from under him and rolls out of bed."
    },
    {
     "toast": "Q (X on a controller): silly dance. Try it near people."
@@ -12086,7 +12096,7 @@
    },
    {
     "say": "nan",
-    "text": "\"The Gloom's not going to stop, Lee. Not now they know about you. We need somewhere to stand. Somewhere with a light in it.\""
+    "text": "\"The grey's not going to stop, Lee. Not now they know about you. We need somewhere to stand. Somewhere with a light in it.\""
    },
    {
     "say": "rhea",
@@ -12295,11 +12305,31 @@
      },
      {
       "say": "",
+      "text": "The lamp throws big shadows of the clutter onto the curved white wall. Nan watches them turn."
+     },
+     {
+      "say": "nan",
+      "text": "\"A thinker called Plato told a story about this. Prisoners chained in a cave, all their lives, facing the wall. All they ever saw were shadows. They thought the shadows were the real world.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"Then one of them was set free. He climbed out into the sunlight, and it hurt his eyes, and it was wonderful. And then, Lee, he went back down into the dark. For the others.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Even though they might not believe him?\""
+     },
+     {
+      "say": "nan",
+      "text": "\"Even then. That's the part people forget.\""
+     },
+     {
+      "say": "",
       "text": "Lee falls asleep at the top of the tower, under the slow turning of the light."
      },
      {
       "say": "",
-      "text": "Charlee has carried something all the way from Puddlebrook in his mouth: a smooth, egg-shaped stone from the quarry. He curls round it on the rug, the way he does with his favourite things. It's warm. Warmer than a stone has any right to be."
+      "text": "Charlee has carried something all the way from Puddlebrook in his mouth: a smooth, round stone from the quarry. He curls round it on the rug, the way he does with his favourite things."
      },
      {
       "fade": "Morning."
@@ -13694,11 +13724,11 @@
    },
    {
     "say": "kade",
-    "text": "\"Your name is LOST?\""
+    "text": "\"Finest navigator? You were lost in the fog!\""
    },
    {
     "say": "marisol",
-    "text": "\"Old family. We've been getting lost with enormous confidence for three hundred years.\""
+    "text": "\"Lost my compass, my map and twice my ship. Never my nerve.\""
    },
    {
     "say": "marisol",
@@ -14043,7 +14073,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"A thinker called Plato told a story about people who only ever saw shadows on a cave wall. They thought the shadows were the real things.\""
+    "text": "\"Like Nan's story about Plato's cave. People who only ever saw shadows, and thought the shadows were the real things.\""
    },
    {
     "say": "rhea",
@@ -14675,11 +14705,11 @@
        },
        {
         "say": "",
-        "text": "Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under. The banging stops."
+        "text": "Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under."
        },
        {
         "say": "",
-        "text": "Lee tells himself that they had boats. That they got out. He hopes so. He doesn't know."
+        "text": "A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."
        },
        {
         "set": {
@@ -15214,7 +15244,7 @@
      },
      {
       "say": "tansy",
-      "text": "\"The Gloom sniffles. Everyone's got them. Grey sneezes, then grey moods, then you just want to lie down and stare at the ceiling. People swear by the springs, but which spring? Everyone says a different one.\""
+      "text": "\"The grey sniffles. Everyone's got them. Grey sneezes, then grey moods, then you just want to lie down and stare at the ceiling. People swear by the springs, but which spring? Everyone says a different one.\""
      },
      {
       "say": "",
@@ -15272,7 +15302,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"The glowing one has the Old Light in it. Just a trace. The Gloom can't stand it.\""
+      "text": "\"The glowing one has the Old Light in it. Just a trace. The grey can't stand it.\""
      },
      {
       "say": "tansy",
@@ -15927,7 +15957,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"\"The Gloom has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\"\""
+      "text": "\"\"The grey sickness has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\"\""
      },
      {
       "say": "",
@@ -19005,7 +19035,7 @@
      },
      {
       "say": "",
-      "text": "Mr Pottle walks past Lee, onto the bridge. He takes off his hat. And for the first time in twenty years, he speaks."
+      "text": "Mr Pottle walks past Lee, onto the bridge. He takes off his hat. And for the first time in twenty years, he says a real word."
      },
      {
       "say": "pottle",
@@ -19467,7 +19497,7 @@
      },
      {
       "say": "dad",
-      "text": "\"Eight thousand eggs, Lee. Eight THOUSAND. Biggest omelette anyone has ever made.\""
+      "text": "\"Eight thousand eggs, Lee. Eight THOUSAND. Biggest omelette in Haloria.\""
      },
      {
       "say": "rhea",
@@ -20983,7 +21013,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"An Archimedes screw! Every turn scoops up a bit of water and carries it up the thread. It's named after Archimedes, who wrote about it over two thousand years ago.\""
+    "text": "\"An Archimedes screw! Every turn scoops up a bit of water and carries it up the thread. It's named after Archimedes, who is said to have invented it over two thousand years ago.\""
    },
    {
     "say": "rhea",
@@ -21020,7 +21050,7 @@
      },
      {
       "say": "founder",
-      "text": "\"Nine parts copper, one part tin, near enough. Copper on its own's too soft. A bit of tin and it's hard and it rings. That's why bells are bronze.\""
+      "text": "\"Four parts copper, one part tin, near enough. Copper on its own's too soft. Bell metal has more tin than ordinary bronze: that's what makes it ring.\""
      },
      {
       "say": "rhea",
@@ -21505,7 +21535,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"Their knees click! It's a tendon sliding over a bone in their foot. In a blizzard, the herd can hear where everyone is.\""
+    "text": "\"Their feet click! It's a tendon sliding over a bone in their foot. In a blizzard, the herd can hear where everyone is.\""
    },
    {
     "say": "rhea",

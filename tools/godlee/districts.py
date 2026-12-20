@@ -315,7 +315,7 @@ def add(G):
     ]
     S["lwScrew"] = [
         n("A giant screw, wider than a cart, turns slowly inside a long tube. At the bottom, it dips into the canal. At the top, water spills out into a channel."),
-        say(LEE, "An Archimedes screw! Every turn scoops up a bit of water and carries it up the thread. It's named after Archimedes, who wrote about it over two thousand years ago."),
+        say(LEE, "An Archimedes screw! Every turn scoops up a bit of water and carries it up the thread. It's named after Archimedes, who is said to have invented it over two thousand years ago."),
         say(LEE, "Farms still use them to lift water. And some rivers have them running backwards, turned by the water to make electricity. They turn so slowly that fish can swim down through them and come out fine."),
         n("Charlee watches the water climb the screw for a very long time, as if it's cheating."),
     ]
@@ -324,7 +324,7 @@ def add(G):
             say("founder", "Into the foundry, quick, before you let the heat out!"),
             n("Inside, it's hotter than summer. A crucible of molten metal glows orange-white, and Big Ada pours it into a mould shaped like a bell."),
             say(LEE, "Is that bronze? Copper and tin melted together?"),
-            say("founder", "Nine parts copper, one part tin, near enough. Copper on its own's too soft. A bit of tin and it's hard and it rings. That's why bells are bronze."),
+            say("founder", "Four parts copper, one part tin, near enough. Copper on its own's too soft. Bell metal has more tin than ordinary bronze: that's what makes it ring."),
             say(LEE, "People found that out over five thousand years ago. There's a whole age named after it."),
             say("founder", "The Bronze Age. My great-great-great-great-great-grandad probably started it. He was always mixing things."),
             sett(glFoundry=True),
@@ -462,7 +462,7 @@ def add(G):
     ]
     S["flReindeer"] = [
         n("In the pen, reindeer shuffle and steam. As they walk, there's a strange clicking sound, click, click, click."),
-        say(LEE, "Their knees click! It's a tendon sliding over a bone in their foot. In a blizzard, the herd can hear where everyone is."),
+        say(LEE, "Their feet click! It's a tendon sliding over a bone in their foot. In a blizzard, the herd can hear where everyone is."),
         say(LEE, "And both the boys and the girls grow antlers. They're the only deer where that happens."),
     ]
     S["flSing"] = [

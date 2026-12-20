@@ -82,6 +82,7 @@ export class BattleScene implements Scene {
   private choice: { skill: string; target: string } | null = null;
   /** Auto battle: each ally's move is chosen for them (and timing is automatic). */
   private autoBattle = settings.get("autoBattle");
+  private waveWarned = -1;
 
   // HUD
   private hud = new Container();
@@ -228,10 +229,12 @@ export class BattleScene implements Scene {
   private vform(id: string): number { const h = this.formHold; return h && h.id === id && this.time < h.until ? h.f : formOf(this.s, id); }
   private addFx(f: Omit<Fx, "t">): void {
     let t = 0;
-    if (f.kind === "grade" && f.x === CW / 2) {
-      const live = this.fx.filter((o) => o.kind === "grade" && o.x === CW / 2);
-      if ((f.size ?? 6) <= 6) { const last = live[live.length - 1]; if (last) t = Math.min(0, last.t); }
-      else for (const o of live) if ((o.size ?? 6) > 6) t = Math.min(t, -(o.dur - o.t) + 0.05);
+    const big = (o: { kind: string; size?: number }) => o.kind === "grade" && (o.size ?? 6) >= 7.5;
+    if (big(f)) { // every big word (move names, combos, BURST!, reactions, ready banners) waits its turn: one at a time
+      for (const o of this.fx) if (big(o)) t = Math.min(t, -(o.dur - o.t) * 0.92);
+    } else if (f.kind === "grade" && f.x === CW / 2) {
+      const live = this.fx.filter((o) => o.kind === "grade" && o.x === CW / 2), last = live[live.length - 1];
+      if (last) t = Math.min(0, last.t);
     }
     this.fx.push({ ...f, t });
   }
@@ -245,6 +248,11 @@ export class BattleScene implements Scene {
     for (;;) {
       if (this.s.phase === "ally") {
         const u = acting(this.s)!;
+        if (this.waveWarned !== this.s.round && this.s.units.some((f) => f.side === "foe" && f.intent?.skill === "gl.greywave")) {
+          this.waveWarned = this.s.round; sfx.hit();
+          this.addFx({ kind: "grade", x: CW / 2, y: 36, text: "THE GREY GATHERS!", col: "#c8c8e8", dur: 2, size: 12 });
+          this.addFx({ kind: "grade", x: CW / 2, y: 48, text: "Umbrax will hit Lee hard this round. Brace, or knock him off balance!", col: "#f2e3c4", dur: 2.4, size: 5 });
+        }
         this.say(`${u.name}'s turn`, true);
         if (this.s.spark) { const gs = this.groups(u), li = gs.findIndex((g) => g.name === "Light"); if (li >= 0 && gs[li].ks.some((k) => k === "god.blast" || k === "god.rise" || k === "god.wave" || k === "god.spectrum") && this.s.spark.hero === u.id) { if (this.group !== li) this.cursor = 0; this.group = li; } }
         this.mode = "menu"; this.cursor = Math.min(this.cursor, this.cmds(u).length - 1); this.choice = null;
@@ -811,7 +819,7 @@ export class BattleScene implements Scene {
     }
     // meters along the top (and everything after) sit still while the camera leans in
     g.setTransform(1, 0, 0, 1, 0, 0);
-    textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
+    if (GODLEE) { textFX(g, "CHARLEE", 17, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 4.5); barFX(g, 30, 6, 38, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2); } else textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); if (!GODLEE) barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
     if (s.phase !== "won") { textFX(g, "NERVE", 198, 7, "#d8c8a0", 5); barFX(g, 210, 6, 40, s.resolve / 100, "#d06a5a", 2); }
     if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
     g.setTransform(1, 0, 0, 1, 0, 0);

@@ -11,6 +11,19 @@ import { SPECIES } from "../kith/kith";
 import type { Kith } from "../kith/kith";
 import { sfx } from "../audio/music";
 import { familyOf } from "../kith/befriend";
+import { GODLEE } from "../edition/edition";
+import { paintedImage } from "../battle/painted";
+
+/** God Lee's own creature words: what each critter is, by its id first, then by its kind. */
+const GL_KIND: Record<string, string> = {
+  "gl-starwing": "Starwing: a creature nobody in Haloria has ever seen before", "gl-crab": "glass crab", "gl-puffwing": "puffwing chick",
+  "gl-steamwing": "steamwing", "gl-fogbeetle": "fog beetle",
+  "glass-delver": "click beetle", reedcat: "thornpup", "fen-wadeskin": "newt", mistwing: "sky-finch",
+};
+/** A God Lee critter's kind, in words. */
+export const glKindOf = (id: string, species: string): string => (id === "ash" ? "dog" : GL_KIND[id] ?? GL_KIND[species] ?? "critter").split(":")[0];
+/** The painting each critter shows on its card. */
+const GL_ART: Record<string, string> = { "gl-crab": "glcrab", "gl-starwing": "mistwing" };
 
 export interface Joiner { id: string; name: string; what: string; kith?: boolean; species?: string; }
 
@@ -24,6 +37,11 @@ const ROLE: Record<string, string> = {
 /** What a newly joined person or kith does, in a line. */
 export function joinerFor(id: string, kith: Record<string, Kith>, names: Record<string, string>): Joiner {
   const k = kith[id];
+  if (k && GODLEE) {
+    if (id === "ash") return { id, name: k.name, kith: true, species: k.species, what: "Lee's dog and best friend. Always at his side." };
+    const kind = GL_KIND[id] ?? GL_KIND[k.species] ?? "critter";
+    return { id, name: k.name, kith: true, species: k.species, what: `${kind.charAt(0).toUpperCase() + kind.slice(1)}, level ${k.level}. Joins Lee's critter collection.` };
+  }
   if (k) return { id, name: k.name, kith: true, species: k.species, what: `Kith: ${SPECIES[k.species]?.name ?? k.species}, level ${k.level}. ${id.startsWith("wild-") || id.startsWith("shy-") ? "Won over in the wild. Travels with your company." : "Fights in the party."}` };
   const r = recruit(id);
   return { id, name: names[id] ?? r?.name ?? id, what: r ? ROLE[r.role] ?? "" : "Travels with Rhea." };
@@ -32,6 +50,15 @@ export function joinerFor(id: string, kith: Record<string, Kith>, names: Record<
 /** A portrait as a sprite: painted art, or the drawn bust; a kith with no painted portrait yet shows its map figure. */
 export function portrait(j: Joiner, size: number): Container {
   const c = new Container();
+  if (GODLEE && j.kith && j.id !== "ash") { // God Lee critters: their own painting, else a gold medallion with their initial
+    const cv = document.createElement("canvas"); cv.width = cv.height = size * 2; const x = cv.getContext("2d")!;
+    const grd = x.createRadialGradient(size, size, size * 0.2, size, size, size * 1.4); grd.addColorStop(0, "#5a4a2a"); grd.addColorStop(1, "#1e1810");
+    x.fillStyle = grd; x.fillRect(0, 0, size * 2, size * 2);
+    const img = paintedImage(GL_ART[j.id] ?? j.species ?? "");
+    if (img && img.width) { const sc = Math.min((size * 1.7) / img.width, (size * 1.7) / img.height); x.drawImage(img, size - (img.width * sc) / 2, size - (img.height * sc) / 2, img.width * sc, img.height * sc); }
+    else { x.fillStyle = "#e0c070"; x.beginPath(); x.arc(size, size, size * 0.6, 0, Math.PI * 2); x.fill(); x.fillStyle = "#2a2010"; x.font = `bold ${size}px Georgia, serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(j.name.charAt(0), size, size * 1.05); }
+    const s = new Sprite(Texture.from(cv)); s.width = s.height = size; c.addChild(s); return c;
+  }
   // a kith shows its own painted portrait, else its species', else its family's base kind
   const key = !j.kith || hasPainted(j.id) ? j.id : [`kith-${j.species}`, `kith-${j.species ? familyOf(j.species) : ""}`].find(hasPainted);
   if (j.kith && key && key !== j.id) { const s = new Sprite(portraitTexture(key, size * 2)); s.width = s.height = size; c.addChild(s); return c; }
@@ -115,13 +142,13 @@ export class JoinCards {
     pic.addChild(new Graphics().roundRect(-size / 2 - 6, -size / 2 - 6, size + 12, size + 12, 8).fill(0x2a2010).roundRect(-size / 2 - 6, -size / 2 - 6, size + 12, size + 12, 8).stroke({ color: 0xe0c070, width: 3 }), art);
     pic.x = cx; pic.y = cy; pic.scale.set(0); root.addChild(pic);
     const sparks = new Graphics(); root.addChild(sparks);
-    const tag = new Text({ text: j.kith ? "A KITH JOINS YOU" : "RECRUITED", style: { ...serif(18, "#e0c070", true), letterSpacing: 6 } });
+    const tag = new Text({ text: j.kith ? (GODLEE ? "A NEW CRITTER!" : "A KITH JOINS YOU") : GODLEE ? "A NEW FRIEND" : "RECRUITED", style: { ...serif(18, "#e0c070", true), letterSpacing: 6 } });
     tag.anchor.set(0.5, 0); tag.x = cx; tag.y = cy + size / 2 + 22;
     const name = new Text({ text: j.name, style: { ...serif(w < 480 ? 34 : 42, "#fff4dc", true), dropShadow: { color: "#000000", alpha: 0.8, blur: 6, distance: 2, angle: Math.PI / 2 } } });
     name.anchor.set(0.5, 0); name.x = cx; name.y = tag.y + 26;
     const what = new Text({ text: j.what, style: { ...serif(17, "#e8dcc4"), align: "center", wordWrap: true, wordWrapWidth: Math.min(560, w - 40) } });
     what.anchor.set(0.5, 0); what.x = cx; what.y = name.y + 54;
-    const hint = new Text({ text: device.taps ? "Tap to go on" : `Press ${keyFor("confirm")} to go on   ·   ${keyFor("company")} shows your company`, style: serif(14, "#c8b890") });
+    const hint = new Text({ text: device.taps ? "Tap to go on" : `Press ${keyFor("confirm")} to go on   ·   ${keyFor("company")} shows ${GODLEE ? "Lee's friends" : "your company"}`, style: serif(14, "#c8b890") });
     hint.label = "hint"; hint.anchor.set(0.5, 0); hint.x = cx; hint.y = Math.min(h - 30, what.y + what.height + 22); hint.alpha = 0;
     root.addChild(tag, name, what, hint);
     root.alpha = 0;
@@ -166,7 +193,7 @@ export class CompanyPanel {
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0x000000, alpha: 0.55 }); dim.eventMode = "static"; dim.on("pointertap", () => this.onTap?.());
     this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: 0x14100c, alpha: 0.96 }).roundRect(x0, y0, W, H, 10).stroke({ color: 0xe0c070, width: 2 }));
-    const title = new Text({ text: "Your company", style: serif(24, "#fff4dc", true) }); title.x = x0 + 20; title.y = y0 + 14; this.view.addChild(title);
+    const title = new Text({ text: GODLEE ? "Lee and his friends" : "Your company", style: serif(24, "#fff4dc", true) }); title.x = x0 + 20; title.y = y0 + 14; this.view.addChild(title);
     const hint = new Text({ text: device.taps ? (members.length ? "Tap to close" : "Nobody has joined yet. Tap to close") : members.length ? `${keyFor("company")} or ${keyFor("cancel")} to close` : `Nobody has joined yet. ${keyFor("company")} or ${keyFor("cancel")} to close`, style: serif(13, "#a89a80") }); hint.x = x0 + W - hint.width - 20; hint.y = y0 + 22; this.view.addChild(hint);
     this.rowsAll = rows; this.perPage = Math.max(1, Math.floor((H - 60) / rowH));
     if (rows > this.perPage) {
@@ -178,7 +205,7 @@ export class CompanyPanel {
       const cx = x0 + 16 + (i % cols) * colW, cy = y0 + 60 + r * rowH;
       if (cy + rowH > y0 + H) return;
       const pic = portrait(m, 54); pic.x = cx; pic.y = cy;
-      const name = new Text({ text: m.name + (m.kith ? "  (kith)" : ""), style: serif(17, "#fff4dc", true) }); name.x = cx + 64; name.y = cy + 4;
+      const name = new Text({ text: m.name + (m.kith && !GODLEE ? "  (kith)" : ""), style: serif(17, "#fff4dc", true) }); name.x = cx + 64; name.y = cy + 4;
       const what = new Text({ text: m.what, style: { ...serif(13, "#d8ccb4"), wordWrap: true, wordWrapWidth: colW - 90 } }); what.x = cx + 64; what.y = cy + 27;
       this.view.addChild(pic, new Graphics().rect(cx, cy, 54, 54).stroke({ color: 0xe0c070, width: 1 }), name, what);
     });

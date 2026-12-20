@@ -38,7 +38,7 @@ cast = {
 objectives = {
     "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
     "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
-    "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
+    "g2": "Take the Lantern Launcher to Mayor Pennyworth by the well in the square.",
     "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
     "g4": "The Launcher shot off east. Chase it out of town along the cliff path (east edge of the square). Charlee has the scent!",
     "g4@gl-cliffpath": "Chase the Launcher east along the cliff path. Charlee has the scent!",
@@ -84,7 +84,7 @@ S["opening"] = [
     n("Charlee lifts one enormous floppy ear, then the other, and thumps his tail on the floor."),
     say(CHARLEE, "Wuff."),
     say(LEE, "It throws a lantern higher than the bakery chimney. Probably. Unless it blows up. It won't blow up."),
-    n("Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly walks behind the crate."),
+    n("Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly backs away, one paw at a time, until he is behind Lee."),
     say(LEE, "Fine. You'll see. Tonight's Lantern Night, and this year somebody wins with their brains instead of their biceps."),
     say("mum", "Le-ee! Breakfast! And bring that dog, he's eaten the washing line again!"),
     toast("Walk with the arrow keys or WASD, Shift to run, Enter to talk. Follow the gold needle."),
@@ -172,7 +172,7 @@ S["mayor"] = [
     iff({"stage": "g2"}, [
         say("mayor", "Ah! Young Lee! And what is... that?"),
         say(LEE, "The Lantern Launcher, Mayor. It throws a lantern higher than anyone's ever thrown one. By about four houses."),
-        say("mayor", "Splendid, splendid. Leave it by the stage with the other entries. Big Bertram Hobb has entered his arms again, of course."),
+        say("mayor", "Splendid, splendid. Leave it by the well with the other entries. Big Bertram Hobb has entered his arms again, of course."),
         say(LEE, "His arms?"),
         say("mayor", "He throws the lantern. With his arms. He's won six years running. Sundown, Lee. Don't be late."),
         n("A shriek from the bakery stall. A gang of gulls has landed on Mrs Crumb's lantern buns, and the biggest one has a whole bun in its beak."),
@@ -387,7 +387,7 @@ S["bed"] = [
         fade("Morning."),
         sett(light="day"),
         stage("g8"),
-        goto("gl-shed", 4, 4, "down"),
+        goto("gl-shed", 3, 5, "left"),
         run("morning"),
     ], [
         iff({"stage": "g12"}, [run("wakeAfter")], [n("It's the middle of the day. There's far too much to do.")]),
@@ -399,6 +399,7 @@ S["morning"] = [
     mood("home"),
     n("Charlee is sitting on Lee's chest, the grey stone in his mouth, tail going like a windmill."),
     say(LEE, "Morning. You're heavy. Have you been eating stones?"),
+    n("Lee wriggles out from under him and rolls out of bed."),
     toast("Q (X on a controller): silly dance. Try it near people."),
     n("Lee tries to take the stone. Charlee growls, very politely, and won't let go. It's cold now. Just a stone. Charlee doesn't care."),
     say("mum", "Lee! Mrs Crumb needs a hand at the bakery! And Mo's been knocking since dawn, if you've got time."),
@@ -616,7 +617,7 @@ actors = [
     actor("baker", "gl-puddlebrook", 20, 7, "baker", [run("baker")], {"stage": ["g1", "g2", "g3", "g9"]}),
     actor("fisher", "gl-puddlebrook", 15, 16, "fisher", [run("fisher")], DAY),
     actor("mo", "gl-puddlebrook", 22, 12, "mo", [run("mo")], {"stage": ["g1", "g2", "g3"]}),
-    actor("mo2", "gl-puddlebrook", 24, 14, "mo", [run("moJob")], {"stage": ["g8", "g9"]}),
+    actor("mo2", "gl-puddlebrook", 22, 12, "mo", [run("moJob")], {"stage": ["g8", "g9"]}),
     actor("baker2", "gl-puddlebrook", 20, 7, "baker", [run("crumbJob")], {"stage": ["g8"]}),
     actor("kid", "gl-puddlebrook", 14, 12, "kid", [run("kid")], DAY),
     actor("pottle", "gl-puddlebrook", 21, 8, "pottle", [run("pottle")], DAY),
@@ -652,7 +653,7 @@ zones = [
     {"map": "gl-cliffpath", "area": [12, 4, 14, 8], "when": {"stage": "g4", "not": "glPups"}, "do": [run("pathFight")]},
     {"map": "gl-quarry", "area": [2, 5, 4, 9], "when": {"stage": "g5"}, "do": [run("quarryEnter")]},
     {"map": "gl-quarry", "area": [8, 6, 13, 11], "when": {"stage": "g6"}, "do": [run("star")]},
-    {"map": "gl-shed", "area": [1, 5, 2, 5], "do": [run("bed")]},
+    {"map": "gl-shed", "area": [1, 5, 2, 5], "when": {"stage": ["g7", "g12"]}, "do": [run("bed")]},
 ]
 looks = [
     looks_cart,
