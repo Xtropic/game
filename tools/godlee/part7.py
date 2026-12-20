@@ -133,7 +133,7 @@ def add(G):
             n("Flame wraps round Lee like a cloak, gold at the heart and every colour at the edges. His flat cap rises and spins above his head, ringed with embers."),
             sett(glLight=3, glBlaze=True),
             toast("BLAZE! Lee's Light is focused."),
-            say("hask", "Captain Hask! Take the baby's pram! Take EVERYTHING!"),
+            say("hask", "Troopers! Take the baby's pram! Take EVERYTHING!"),
             {"battle": "gl-lhraid", "win": [run("afterRaid")]},
         ]),
     ]

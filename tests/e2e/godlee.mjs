@@ -98,7 +98,7 @@ await put(16, 16, "down"); await tap("Enter"); await read();
 if (!(await page.evaluate(() => window.__lull.game.flags.glFlour))) fail("the flour cart was not freed");
 await put(20, 8, "up"); await tap("Enter"); await read();
 await expect("jobs done", (s) => s.stage === "g9");
-await put(13, 12, "right"); await walk("ArrowRight", 300); await choose(1);
+await put(13, 11, "right"); await walk("ArrowRight", 500); await choose(1);
 /** Reads lines until a battle is up, then fights it with auto battle. Returns whether Lee burst. */
 async function nextFight(name) {
   for (let i = 0; i < 120 && !(await page.evaluate(() => !!window.__lull.battle())); i++) { const s = await ex(); if (s.dialog && !s.choosing) await tap("Enter", 60); else await page.waitForTimeout(120); }

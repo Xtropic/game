@@ -701,5 +701,17 @@
   "pierce": true,
   "wipe": true,
   "icon": "bolt"
+ },
+ "gl.greywave": {
+  "name": "Grey wave",
+  "note": "Umbrax's big blow: a wall of grey. Brace for it!",
+  "kind": "ranged",
+  "dmg": [
+   14,
+   20
+  ],
+  "proj": "zap",
+  "pierce": true,
+  "icon": "bolt"
  }
 }

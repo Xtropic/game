@@ -1,9 +1,9 @@
 {
  "id": "gl-scouts",
- "name": "Gloom scouts in the square",
+ "name": "Grey scouts in the square",
  "backdrop": "yard",
  "intro": [
-  "Gloom scouts with humming batons.",
+  "Grey scouts with humming batons.",
   "New: the Pop-bang. Shake, throw, and it bursts all over them. Left and right switch move groups."
  ],
  "won": "The scouts are beaten",
@@ -47,7 +47,7 @@
   },
   {
    "id": "sc1",
-   "name": "Gloom scout",
+   "name": "Grey scout",
    "look": "scout",
    "side": "foe",
    "row": "front",
@@ -64,7 +64,7 @@
   },
   {
    "id": "sc2",
-   "name": "Gloom scout",
+   "name": "Grey scout",
    "look": "scout",
    "side": "foe",
    "row": "front",
@@ -81,7 +81,7 @@
   },
   {
    "id": "sc3",
-   "name": "Gloom scout",
+   "name": "Grey scout",
    "look": "scout",
    "side": "foe",
    "row": "back",

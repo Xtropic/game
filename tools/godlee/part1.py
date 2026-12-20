@@ -32,7 +32,7 @@ LEE, CHARLEE = "rhea", "ash"
 cast = {
     LEE: "Lee", CHARLEE: "Charlee", "mum": "Orla", "dad": "Daddy", "jude": "Jude", "loughlan": "Loughlan",
     "mayor": "Mayor Pennyworth", "bertram": "Big Bertram",
-    "scout": "Gloom scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl", "pottle": "Mr Pottle",
+    "scout": "Grey scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl", "pottle": "Mr Pottle",
 }
 
 objectives = {
@@ -40,15 +40,15 @@ objectives = {
     "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
     "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
     "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
-    "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
-    "g4@gl-cliffpath": "Follow Charlee east along the cliff path.",
+    "g4": "The Launcher shot off east. Chase it out of town along the cliff path (east edge of the square). Charlee has the scent!",
+    "g4@gl-cliffpath": "Chase the Launcher east along the cliff path. Charlee has the scent!",
     "g5": "Charlee has the scent. Keep going east to the old quarry.",
     "g6": "Charlee is staring at the sky. Walk out into the middle of the quarry.",
     "g7": "Go home to the shed and get into bed (bottom left).",
     "g8": "Help Mrs Crumb at the bakery (north of the square).",
     "g8?glFlour": "Tell Mrs Crumb her flour cart is free (the bakery).",
     "g8?glFlourAsked": "Free Mrs Crumb's flour cart at the harbour steps.",
-    "g9": "Job done. Go back to the square.",
+    "g9": "Job done. Go back to the old well in the middle of the square.",
     "g12": "Rest.",
     "g13": "Pack for Cloudspire.",
 }
@@ -224,13 +224,17 @@ S["mo"] = [
     say("mo", "They were already broken. I just found out first."),
 ]
 S["pottle"] = [
-    iff({"stage": ["g1", "g2", "g3"]}, [
+    iff({"stage": ["g1", "g2", "g3"], "flag": "glPottleLadder"}, [
+        n("Mr Pottle is admiring his bunting. He gives Lee a slow thumbs up."),
+        say("pottle", "Hmm."),
+    ], [iff({"stage": ["g1", "g2", "g3"]}, [
+        sett(glPottleLadder=True),
         n("Mr Pottle never says a word. He is at the foot of a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."),
         say("pottle", "Hmm."),
         choose("The ladder wobbles.",
                opt("Hold the ladder", [
                    n("Lee holds the ladder. Mr Pottle unties his ankles, hangs the bunting perfectly, climbs down, and solemnly hands Lee one jelly bean from his top pocket."),
-                   say("pottle", "Ah!"),
+                   n("He raises one eyebrow. For Mr Pottle, that's a whole speech."),
                    say(LEE, "Er. Thanks, Mr Pottle."),
                    sett(glPottleHelp=True),
                ]),
@@ -244,7 +248,7 @@ S["pottle"] = [
         say(LEE, "Hold on. It's a scissor hinge. Push that bar down... there."),
         n("The chair pops open. Mr Pottle sits in it, sighs happily, and the chair folds him up again."),
         say("pottle", "...Hmm."),
-    ]),
+    ])]),
 ]
 
 S["kid"] = [
@@ -377,7 +381,7 @@ S["star"] = [
 
 S["bed"] = [
     iff({"stage": "g7"}, [
-        n("Lee lies awake for a long time. His fingertips tingle, the way they do after a bad shock off the toaster."),
+        n("Lee lies awake for a long time. His fingertips tingle, the way they do after a static shock off the trampoline."),
         say(LEE, "Night, Charlee."),
         n("Charlee is asleep already, curled round the grey stone, snoring."),
         fade("Morning."),
@@ -407,7 +411,7 @@ S["crumbJob"] = [
     ], [
         iff({"flag": "glFlour", "not": "glFlourDone"}, [
             say("baker", "You star! Here, a lantern bun, still warm. One for the hound too, before he takes it."),
-            n("Charlee has already taken it."),
+            n("Charlee is already licking crumbs off his nose. Nobody saw him move."),
             sett(glFlourDone=True), run("dayCheck"),
         ], [say("baker", "Off you go, I've buns in the oven.")]),
     ]),
@@ -453,7 +457,7 @@ S["greyShip"] = [
     say(LEE, "That's a compass needle. But it isn't pointing north. It's pointing at us."),
     n("Three figures drop from it on ropes and land in the square. Grey armour, grey cloaks. Where their boots touch the cobbles, the colour runs out of the stones like water out of a sponge."),
     sett(light="ash"),
-    say("scout", "By order of the Gloom Armada! A star fell on this town last night. Hand it over, and nobody needs to go grey."),
+    say("scout", "By order of the Grey Armada! A star fell on this town last night. Hand it over, and nobody needs to go grey."),
     n("The bunting on the stalls fades from red to grey. Mrs Crumb's geraniums go grey. A little girl's yellow coat goes grey, and she starts to cry."),
     say(LEE, "Charlee. Don't. Move."),
     n("Charlee, the grey stone still in his mouth, slowly backs behind Lee's legs."),
@@ -544,7 +548,7 @@ S["wakeAfter"] = [
     say("mum", "Lee. That woman will come back. Not for the star this time. For you. And next time half the town might be standing in the way."),
     say("dad", "Then he can't be here when she does. And whoever drew this might know what's happening to him. Nobody here does."),
     n("Orla looks at Daddy for a long time. Then she looks at Lee, the way she looks at papers she's about to sign."),
-    say("mum", "Terms. You write home every week. You eat something green. You do NOT fly anything you built yourself. And Daddy takes you on the sky-ferry and hands you to whoever drew this, personally."),
+    say("mum", "Terms. You write home every week. You eat something green. You do NOT fly anything you built yourself. And Daddy takes you on the sky-ferry and sees you all the way up to Cloudspire himself."),
     say(LEE, "...Deal."),
     say("dad", "I'll pack the snacks. And the dog's snacks. And the snacks for the dog's snacks."),
     iff({"flag": "glTruth"}, [
@@ -644,11 +648,11 @@ steps = [
     {"map": "gl-quarry", "at": [0, 7], "do": [run("fromQuarry")]},
 ]
 zones = [
-    {"map": "gl-puddlebrook", "area": [11, 9, 22, 14], "when": {"stage": "g9"}, "do": [stage("g10"), run("greyShip")]},
+    {"map": "gl-puddlebrook", "area": [14, 10, 18, 13], "when": {"stage": "g9"}, "do": [stage("g10"), run("greyShip")]},
     {"map": "gl-cliffpath", "area": [12, 4, 14, 8], "when": {"stage": "g4", "not": "glPups"}, "do": [run("pathFight")]},
     {"map": "gl-quarry", "area": [2, 5, 4, 9], "when": {"stage": "g5"}, "do": [run("quarryEnter")]},
     {"map": "gl-quarry", "area": [8, 6, 13, 11], "when": {"stage": "g6"}, "do": [run("star")]},
-    {"map": "gl-shed", "area": [1, 5, 3, 8], "do": [run("bed")]},
+    {"map": "gl-shed", "area": [1, 5, 2, 5], "do": [run("bed")]},
 ]
 looks = [
     looks_cart,
@@ -679,7 +683,7 @@ battles = {
     },
     "gl-thornpups": {
         "id": "gl-thornpups", "name": "Thornpups on the cliff path", "backdrop": "meadow",
-        "intro": ["Thornpups: prickly, hungry and very rude.", "New: Squirt a thornpup (Wet), then Zap it. Water carries electricity!"],
+        "intro": ["Thornpups: prickly, hungry and very rude.", "New: Squirt a thornpup (Wet), then Zap it. Salty, dirty water carries electricity!"],
         "won": "The thornpups run for it", "lost": "Chased back down the path",
         "units": [LEE_U, CHARLEE_U,
                   unit("tp1", "Thornpup", "reedcat:#b8864a", "foe", "front", [168, 100], ["nip"], hp=20, kith=True, level=1),
@@ -687,13 +691,13 @@ battles = {
                   unit("tp3", "Big thornpup", "reedcat:#8a5a32", "foe", "back", [222, 104], ["nip"], hp=26, kith=True, level=1)],
     },
     "gl-scouts": {
-        "id": "gl-scouts", "name": "Gloom scouts in the square", "backdrop": "yard",
-        "intro": ["Gloom scouts with humming batons.", "New: the Pop-bang. Shake, throw, and it bursts all over them. Left and right switch move groups."],
+        "id": "gl-scouts", "name": "Grey scouts in the square", "backdrop": "yard",
+        "intro": ["Grey scouts with humming batons.", "New: the Pop-bang. Shake, throw, and it bursts all over them. Left and right switch move groups."],
         "won": "The scouts are beaten", "lost": "Knocked down in the square",
         "units": [LEE_P1, CHARLEE_U,
-                  unit("sc1", "Gloom scout", "scout", "foe", "front", [168, 96], ["baton"], cast="warden", hp=24, level=1),
-                  unit("sc2", "Gloom scout", "scout", "foe", "front", [192, 118], ["baton"], cast="warden", hp=24, level=1),
-                  unit("sc3", "Gloom scout", "scout", "foe", "back", [222, 102], ["baton"], cast="warden", hp=20, level=1)],
+                  unit("sc1", "Grey scout", "scout", "foe", "front", [168, 96], ["baton"], cast="warden", hp=24, level=1),
+                  unit("sc2", "Grey scout", "scout", "foe", "front", [192, 118], ["baton"], cast="warden", hp=24, level=1),
+                  unit("sc3", "Grey scout", "scout", "foe", "back", [222, 102], ["baton"], cast="warden", hp=20, level=1)],
     },
     "gl-skarra": {
         "id": "gl-skarra", "name": "Commander Skarra", "backdrop": "yard",

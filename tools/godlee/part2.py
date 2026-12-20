@@ -59,7 +59,7 @@ def add(G):
             n("Daddy is leaning on the rail, watching the clouds."),
             say("dad", "Lee. Can I tell you something I've never told anyone? Not even Orla."),
             say(LEE, "Is it about the burping?"),
-            say("dad", "It is not about the burping. It's my dream. My one big dream. Ever since I was your age."),
+            say("dad", "It is not about the burping. It's my dreams. My two big dreams. Ever since I was your age."),
             say("dad", "I want to eat the biggest egg in the world."),
             n("Charlee's ears go up. Eggs are one of his favourite things."),
             say("dad", "I tried an ostrich egg once. Took me all afternoon. Still wasn't enough."),
@@ -69,6 +69,9 @@ def add(G):
             say("dad", "A hundred and fifty. One day, Lee. One day."),
             n("Then Daddy goes slowly green, leans over the rail, and is sick into a cloud. Which rather spoils the moment."),
             say("dad", "...Don't tell Orla."),
+            say(LEE, "You said two dreams. What's the other one?"),
+            say("dad", "The other one is... delicate. I want to slap a bald man on the head. Very hard. Just once. With his permission, obviously."),
+            say("dad", "There's something about a shiny head, Lee. It calls to you."),
             sett(glEgg=True),
         ], [say("dad", "I'm fine. I'm absolutely fine. Is the ferry still swaying? It's swaying.")]),
     ]

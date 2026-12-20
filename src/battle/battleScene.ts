@@ -555,13 +555,13 @@ export class BattleScene implements Scene {
         this.addFx({ kind: "grade", x, y: this.top(t) - 4, text: e.left ? "Calmed" : `Calming ${Math.round(e.calm)}%`, col: "#ffe6a8", dur: 1.3, size: 6 });
         if (e.left) { const v = this.vis.get(t.id)!; v.flee = true; this.co2.push(this.moveTo(t.id, t.at[0] + 150, t.at[1], 0.9)); }
       } else if (e.t === "sparkReady") {
-        const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 6 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 58, text: this.s.spark?.stage === 1 ? "Something is happening to Lee..." : "The Light is ready", col: "#ffe680", dur: 1.8, size: 8 });
       } else if (e.t === "transform") {
         if (!(this.formHold && this.formHold.id === e.id && this.time < this.formHold.until)) yield* this.transformNow(e.id, Math.max(1, Math.min(4, this.s.spark?.stage ?? 1)));
       } else if (e.t === "dizzy") {
         const r = unit(this.s, e.id); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 6, text: "Dizzy", col: "#c8c8e8", dur: 1.2, size: 6 });
       } else if (e.t === "bondReady") {
-        const r = unit(this.s, "rhea"); this.addFx({ kind: "grade", x: this.pos(r)[0], y: this.top(r) - 10, text: `Call ready: ${PARTNER} will come`, col: "#ffd890", dur: 1.6, size: 6 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 58, text: `Call ready: ${PARTNER} will come`, col: "#ffd890", dur: 1.6, size: 8 });
       } else if (e.t === "rout") {
         this.addFx({ kind: "grade", x: CW / 2, y: 58, text: "NERVE BROKEN", col: "#ffd890", dur: 1.8, size: 10 });
         for (const id of e.ids) { const u = unit(this.s, id), v = this.vis.get(id)!; v.flee = true; this.co2.push(this.moveTo(id, u.at[0] + 160, u.at[1], 0.8)); }

@@ -431,7 +431,7 @@ export class GameMenu {
       ...(GODLEE ? [] : [{ label: "3D world", value: () => (settings.get("world3d") ? "On" : "Off"), change: () => settings.set("world3d", !settings.get("world3d")) }]),
       ...(GODLEE && device.tv ? [] : [{ label: "Tilt to walk", value: () => (settings.get("tilt") ? "On" : "Off"), change: () => settings.set("tilt", !settings.get("tilt")) }]),
       { label: "Screen size", value: () => { const z = settings.get("screenSize"); return z ? `${Math.round(z * 100)}%` : `Auto (${Math.round(device.autoZoom() * 100)}%)`; }, change: (d) => settings.set("screenSize", cycle(SCREEN_SIZES, settings.get("screenSize"), d)) },
-      { label: "Full screen", value: () => (typeof document !== "undefined" && document.fullscreenElement ? "On" : "Off"), change: () => { toggleFullscreen(); setTimeout(() => this.open && this.draw(), 300); } },
+      ...(GODLEE && device.tv ? [] : [{ label: "Full screen", value: () => (typeof document !== "undefined" && document.fullscreenElement ? "On" : "Off"), change: () => { toggleFullscreen(); setTimeout(() => this.open && this.draw(), 300); } }]),
       { label: "Controller", value: () => { try { return typeof navigator !== "undefined" && navigator.getGamepads && [...navigator.getGamepads()].some((p) => p?.connected) ? "Connected" : "None found"; } catch { return "Not allowed here"; } }, change: () => undefined },
     ];
   }
@@ -634,7 +634,7 @@ export class GameMenu {
 
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ms = this.members(), hl = this.host.health();
-    this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${m.party ? " · in the party" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
+    this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${m.party ? " · in the party" : GODLEE ? " · resting" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
     if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? say("Enter on someone: bring them along, or let them rest.", "Tap someone again: bring them along, or let them rest.") : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
     const m = ms[this.i]; if (!m) return;
     const g = this.host.game, x = b.x + listW + 18, w = b.w - listW - 18, narrow = w < 380;

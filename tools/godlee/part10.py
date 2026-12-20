@@ -222,11 +222,11 @@ def add(G):
     # ---------------- battles ----------------
     LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
     KADE_U = unit("kade", "Kade", "kade", "ally", "back", [104, 120], ["baton", "strike"], cast="kade", hp=90, level=17)
-    UMBRAX = lambda: [unit("umbrax", "Lord Umbrax", "umbrax", "foe", "front", [186, 100], ["baton", "gl.drain"], cast="warden", hp=280, level=19, shield=True),
+    UMBRAX = lambda: [unit("umbrax", "Lord Umbrax", "umbrax", "foe", "front", [186, 100], ["baton", "gl.drain", "gl.greywave"], cast="warden", hp=280, level=19, shield=True),
                       unit("ug1", "Grey shade", "scout", "foe", "back", [222, 124], ["baton"], cast="warden", hp=60, level=17)]
     battles.update({
         "gl-umbrax": {"id": "gl-umbrax", "name": "Lord Umbrax", "backdrop": "yard", "intro": ["Lord Umbrax. The last of the grey."],
-                      "won": "Umbrax kneels", "lost": "The grey closes in", "units": [LEE_U2, CHARLEE_U] + UMBRAX()},
+                      "won": "Umbrax kneels", "lost": "The grey closes in", "boss": True, "units": [LEE_U2, CHARLEE_U] + UMBRAX()},
         "gl-umbrax-k": {"id": "gl-umbrax-k", "name": "Lord Umbrax", "backdrop": "yard", "intro": ["Lord Umbrax. Lee, Charlee and Kade."],
-                        "won": "Umbrax kneels", "lost": "The grey closes in", "units": [LEE_U2, CHARLEE_U, KADE_U] + UMBRAX()},
+                        "won": "Umbrax kneels", "lost": "The grey closes in", "boss": True, "units": [LEE_U2, CHARLEE_U, KADE_U] + UMBRAX()},
     })

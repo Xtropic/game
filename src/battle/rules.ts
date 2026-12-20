@@ -62,7 +62,9 @@ export interface BattleDef { id: string; name: string; backdrop: string; intro: 
   /** The hero and whoever travels with them fight it; only the foes in `units` are used. */ party?: boolean;
   /** God Lee: a story fight the hero can't win until the Light bursts out of him. The foes can't be brought below
    *  a third of their health or broken before that; the first time they would be, the Light is forced. */
-  mustBurst?: boolean; }
+  mustBurst?: boolean;
+  /** A boss fight: no nerve rout, it ends only when the boss's side is down. */
+  boss?: boolean; }
 
 export interface Intent { skill: string; target: string; }
 export interface Unit extends UnitDef {
@@ -601,7 +603,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
       const kin = sk.kind === "art" ? kithOf(s, u) : undefined;
       if (sk.kind === "art" && !kin) break;
       if (sk.kind === "finisher") { s.focus[u.id] = 0; s.log.push(`${u.name}: ${sk.name}!`); }
-      if (sk.kind === "art") { s.bond = Math.max(0, s.bond - ART_COST); deed(s, kin!.id, "call"); s.log.push(`${u.name} asks ${kin!.name} for everything. ${sk.name}!`); }
+      if (sk.kind === "art") { s.bond = Math.max(0, s.bond - ART_COST); deed(s, kin!.id, "call"); s.log.push(GODLEE ? `${u.name} calls ${kin!.name}. ${sk.name}!` : `${u.name} asks ${kin!.name} for everything. ${sk.name}!`); }
       if (sk.kind === "craft") { s.pack[k] = (s.pack[k] ?? 1) - 1; s.used[k] = (s.used[k] ?? 0) + 1; s.log.push(`${u.name} throws a ${sk.name.toLowerCase()}.`); }
       const by = kin ?? u, tag = sk.kind === "finisher" ? sk.name : sk.kind === "art" ? "Kith art" : sk.name;
       const shakeWas = s.resolve;
@@ -667,7 +669,7 @@ export function endRound(s: BattleState, book: SkillBook, rng: Rng): void {
 export function checkEnd(s: BattleState, ev: BattleEvent[]): boolean {
   if (s.phase === "won" || s.phase === "lost") return true;
   const standing = sideOf(s, "foe").filter(alive);
-  if (!standing.length || s.resolve <= 0) {
+  if (!standing.length || (s.resolve <= 0 && !s.def.boss)) {
     s.phase = "won"; s.routed = standing.length > 0;
     if (s.routed) { for (const f of standing) { f.gone = true; f.intent = null; } ev.push({ t: "rout", ids: standing.map((f) => f.id) }); }
     s.log.push(s.routed ? (GODLEE ? (s.units.filter((x) => x.side === "foe").length > 1 ? "They lose their nerve and run." : "They lose their nerve and back away.") : "The patrol's nerve breaks. They run.") : (GODLEE ? "The fight is won." : "The trail goes quiet."));

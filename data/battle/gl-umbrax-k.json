@@ -7,6 +7,7 @@
  ],
  "won": "Umbrax kneels",
  "lost": "The grey closes in",
+ "boss": true,
  "units": [
   {
    "id": "rhea",
@@ -73,7 +74,8 @@
    "row": "front",
    "skills": [
     "baton",
-    "gl.drain"
+    "gl.drain",
+    "gl.greywave"
    ],
    "at": [
     186,

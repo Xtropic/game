@@ -197,7 +197,7 @@ def add(G):
             n("Umbrax reaches down and lays his cold hand on Charlee's paw. Charlee whimpers. His gold begins to drain away, grey creeping up his legs, his ears, his muzzle."),
             say("umbrax", "So give it to me. Give me your light, and the dog lives bright."),
             say(LEE, "Charlee! CHARLEE!"),
-            n("Lee remembers everything. Nan's words: a person can only give their light away. Charlee yawning after every fight, his muzzle going white. A story by a thinker called Plato, about prisoners in a cave who only ever see shadows, and the one who is set free and goes back down into the dark for the others."),
+            n("Lee remembers everything. Nan's words: a person can only give their light away. Charlee yawning after every fight, his muzzle going white. A story Nan told him by the lamp in the lighthouse, by a thinker called Plato, about prisoners in a cave who only ever see shadows, and the one who is set free and goes back down into the dark for the others."),
             choose("The last great choice. What does Lee do with his light?",
                    opt("Give it all to Charlee", [
                        n("Lee kneels and puts both hands on Charlee's head, and gives him all of it. Every last bit. The Light pours out of him, and he goes grey, and still."),
@@ -211,7 +211,7 @@ def add(G):
                        n("And then, all across the Gloam and far beyond it, every grey person gives a little back. Hetty on her swing. Skye on her bridge. The man who asked about blue. Charlee, most of all."),
                        sett(glGaveAll=True),
                    ])),
-            n("The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the colours no eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."),
+            n("The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the colours no human eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."),
             n("It pours out of Lee like a sunrise. His flat cap rises over his head, huge and golden, ringed with rays. His feet leave the floor."),
             n("Lee has become God Lee. Not for a moment. For good."),
             sett(glLight=4, glGodLee=True),

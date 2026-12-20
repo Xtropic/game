@@ -748,13 +748,13 @@ export class ExploreScene implements Scene, StoryHost {
     const list = partyOf(f), was = list.includes(id), walking = this.followers.map((x) => x.id);
     const together = walking.length === list.length && list.every((x) => walking.includes(x));
     const most = Math.min(MAX_TRAVEL, rankOf(f).party);
-    if (!was && list.filter((x) => x !== "ash").length >= most) return `${["", "One", "Two", "Three", "Four", "Five"][most]} travel with Rhea at most${most < MAX_TRAVEL ? ` while she's a ${rankOf(f).id.toLowerCase()}` : ""}. Leave someone at camp first.`;
+    if (!was && list.filter((x) => x !== "ash").length >= most) return `${["", "One", "Two", "Three", "Four", "Five"][most]} travel with Rhea at most${most < MAX_TRAVEL ? ` while she's a ${rankOf(f).id.toLowerCase()}` : ""}. ${GODLEE ? "Let someone rest at the lighthouse first." : "Leave someone at camp first."}`;
     const next = was ? list.filter((x) => x !== id) : [...list, id];
     f.party = next.join(",");
     if (together) this.follow(next);
     this.save("auto");
     sfx.pickup();
-    if (was) return together ? `${name} stays behind at camp.` : `${name} will stay behind next time you set out.`;
+    if (was) return together ? `${name} stays behind ${GODLEE ? "at the lighthouse" : "at camp"}.` : `${name} will stay behind next time you set out.`;
     return together ? `${name} joins the party.` : `${name} will come with you when you next set out.`;
   }
 
@@ -1062,7 +1062,7 @@ export class ExploreScene implements Scene, StoryHost {
   private drawWounds(): void {
     const h = this.health(), names: Record<string, string> = { rhea: HERO, tam: "Tamsin", ash: PARTNER, brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
     const parts = Object.entries(h).filter(([, v]) => v < 0.995).map(([id, v]) => `${names[id] ?? id} ${Math.round(v * 100)}%`);
-    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? "Rest in a bed at home, at a friend's or at camp to heal." : "Rest in a town or camp to heal fully."}` : "";
+    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? "Sleep in a bed at home or at a friend's to heal." : "Rest in a town or camp to heal fully."}` : "";
   }
 
   // ---- input and movement ----
@@ -1073,7 +1073,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   private picked(i: number): void { const d = this.choiceDone; this.choiceDone = null; d?.(i); }
-  private lineClosed(): void { const d = this.lineDone; this.lineDone = null; d?.(); }
+  private lineClosed(): void { this.sceneRan = true; const d = this.lineDone; this.lineDone = null; d?.(); }
 
   /** The actor on or next to the tile the player is facing, if any. */
   private facingActor(): Shown | undefined {
@@ -1347,7 +1347,12 @@ export class ExploreScene implements Scene, StoryHost {
         if (pf && on && !pf.glow) { const g = new Graphics(), hp = pf.hpx ?? 24; for (let k = 6; k >= 1; k--) g.ellipse(0, -hp * 0.45, hp * 0.22 * k / 3, hp * 0.36 * k / 3).fill({ color: 0xffd860, alpha: 0.16 }); pf.glow = g; pf.view.addChildAt(g, 0); }
         if (pf?.glow) { pf.glow.visible = on; pf.body.tint = on ? 0xfff2c4 : 0xffffff; pf.glow.alpha = 0.8 + Math.sin(performance.now() / 400) * 0.2; }
       }
-      for (const f of this.followers) { const beast = isBeast(f.look), [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0)); place(f.sprite, f.look, fx, fy, f.facing, p.moving); }
+      for (const f of this.followers) {
+        const beast = isBeast(f.look); let [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0));
+        // never stand right behind Lee's head: a follower just north of him steps to his side
+        if (GODLEE && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
+        place(f.sprite, f.look, fx, fy, f.facing, p.moving);
+      }
       for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
     }

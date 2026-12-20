@@ -57,7 +57,7 @@
   "loughlan": "Loughlan",
   "mayor": "Mayor Pennyworth",
   "bertram": "Big Bertram",
-  "scout": "Gloom scout",
+  "scout": "Grey scout",
   "skarra": "Commander Skarra",
   "baker": "Mrs Crumb",
   "fisher": "Old Salt",
@@ -153,15 +153,15 @@
   "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
   "g2": "Take the Lantern Launcher to Mayor Pennyworth on the stage in the square.",
   "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
-  "g4": "The Launcher shot off east. Follow Charlee out of town along the cliff path (east edge of the square).",
-  "g4@gl-cliffpath": "Follow Charlee east along the cliff path.",
+  "g4": "The Launcher shot off east. Chase it out of town along the cliff path (east edge of the square). Charlee has the scent!",
+  "g4@gl-cliffpath": "Chase the Launcher east along the cliff path. Charlee has the scent!",
   "g5": "Charlee has the scent. Keep going east to the old quarry.",
   "g6": "Charlee is staring at the sky. Walk out into the middle of the quarry.",
   "g7": "Go home to the shed and get into bed (bottom left).",
   "g8": "Help Mrs Crumb at the bakery (north of the square).",
   "g8?glFlour": "Tell Mrs Crumb her flour cart is free (the bakery).",
   "g8?glFlourAsked": "Free Mrs Crumb's flour cart at the harbour steps.",
-  "g9": "Job done. Go back to the square.",
+  "g9": "Job done. Go back to the old well in the middle of the square.",
   "g12": "Rest.",
   "g13": "Pack for Cloudspire.",
   "g20": "Talk to Daddy at the ferry rail.",
@@ -7534,10 +7534,10 @@
   {
    "map": "gl-puddlebrook",
    "area": [
-    11,
-    9,
-    22,
-    14
+    14,
+    10,
+    18,
+    13
    ],
    "when": {
     "stage": "g9"
@@ -7608,8 +7608,8 @@
    "area": [
     1,
     5,
-    3,
-    8
+    2,
+    5
    ],
    "do": [
     {
@@ -9026,78 +9026,105 @@
       "g1",
       "g2",
       "g3"
-     ]
+     ],
+     "flag": "glPottleLadder"
     },
     "then": [
      {
       "say": "",
-      "text": "Mr Pottle never says a word. He is at the foot of a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."
+      "text": "Mr Pottle is admiring his bunting. He gives Lee a slow thumbs up."
      },
      {
       "say": "pottle",
       "text": "\"Hmm.\""
-     },
-     {
-      "choose": "The ladder wobbles.",
-      "options": [
-       {
-        "label": "Hold the ladder",
-        "do": [
-         {
-          "say": "",
-          "text": "Lee holds the ladder. Mr Pottle unties his ankles, hangs the bunting perfectly, climbs down, and solemnly hands Lee one jelly bean from his top pocket."
-         },
-         {
-          "say": "pottle",
-          "text": "\"Ah!\""
-         },
-         {
-          "say": "rhea",
-          "text": "\"Er. Thanks, Mr Pottle.\""
-         },
-         {
-          "set": {
-           "glPottleHelp": true
-          }
-         }
-        ]
-       },
-       {
-        "label": "Watch what happens",
-        "do": [
-         {
-          "say": "",
-          "text": "Mr Pottle leans. The ladder leans. Mr Pottle leans the other way. The ladder thinks about it, then walks itself slowly across the square with him on top, like a very tall, very polite giraffe."
-         },
-         {
-          "say": "",
-          "text": "It stops exactly by the flower stall. He climbs down into a barrow of geraniums, stands up, brushes himself off, and bows."
-         },
-         {
-          "say": "pottle",
-          "text": "\"Hmm!\""
-         }
-        ]
-       }
-      ]
      }
     ],
     "else": [
      {
-      "say": "",
-      "text": "Mr Pottle is fighting a deckchair. The deckchair is winning. It has folded him up like a sandwich."
-     },
-     {
-      "say": "rhea",
-      "text": "\"Hold on. It's a scissor hinge. Push that bar down... there.\""
-     },
-     {
-      "say": "",
-      "text": "The chair pops open. Mr Pottle sits in it, sighs happily, and the chair folds him up again."
-     },
-     {
-      "say": "pottle",
-      "text": "\"...Hmm.\""
+      "if": {
+       "stage": [
+        "g1",
+        "g2",
+        "g3"
+       ]
+      },
+      "then": [
+       {
+        "set": {
+         "glPottleLadder": true
+        }
+       },
+       {
+        "say": "",
+        "text": "Mr Pottle never says a word. He is at the foot of a wobbly ladder, trying to hang one string of bunting. Both ends are tied to his own ankles."
+       },
+       {
+        "say": "pottle",
+        "text": "\"Hmm.\""
+       },
+       {
+        "choose": "The ladder wobbles.",
+        "options": [
+         {
+          "label": "Hold the ladder",
+          "do": [
+           {
+            "say": "",
+            "text": "Lee holds the ladder. Mr Pottle unties his ankles, hangs the bunting perfectly, climbs down, and solemnly hands Lee one jelly bean from his top pocket."
+           },
+           {
+            "say": "",
+            "text": "He raises one eyebrow. For Mr Pottle, that's a whole speech."
+           },
+           {
+            "say": "rhea",
+            "text": "\"Er. Thanks, Mr Pottle.\""
+           },
+           {
+            "set": {
+             "glPottleHelp": true
+            }
+           }
+          ]
+         },
+         {
+          "label": "Watch what happens",
+          "do": [
+           {
+            "say": "",
+            "text": "Mr Pottle leans. The ladder leans. Mr Pottle leans the other way. The ladder thinks about it, then walks itself slowly across the square with him on top, like a very tall, very polite giraffe."
+           },
+           {
+            "say": "",
+            "text": "It stops exactly by the flower stall. He climbs down into a barrow of geraniums, stands up, brushes himself off, and bows."
+           },
+           {
+            "say": "pottle",
+            "text": "\"Hmm!\""
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "Mr Pottle is fighting a deckchair. The deckchair is winning. It has folded him up like a sandwich."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Hold on. It's a scissor hinge. Push that bar down... there.\""
+       },
+       {
+        "say": "",
+        "text": "The chair pops open. Mr Pottle sits in it, sighs happily, and the chair folds him up again."
+       },
+       {
+        "say": "pottle",
+        "text": "\"...Hmm.\""
+       }
+      ]
      }
     ]
    }
@@ -9576,7 +9603,7 @@
     "then": [
      {
       "say": "",
-      "text": "Lee lies awake for a long time. His fingertips tingle, the way they do after a bad shock off the toaster."
+      "text": "Lee lies awake for a long time. His fingertips tingle, the way they do after a static shock off the trampoline."
      },
      {
       "say": "rhea",
@@ -9687,7 +9714,7 @@
        },
        {
         "say": "",
-        "text": "Charlee has already taken it."
+        "text": "Charlee is already licking crumbs off his nose. Nobody saw him move."
        },
        {
         "set": {
@@ -9863,7 +9890,7 @@
    },
    {
     "say": "scout",
-    "text": "\"By order of the Gloom Armada! A star fell on this town last night. Hand it over, and nobody needs to go grey.\""
+    "text": "\"By order of the Grey Armada! A star fell on this town last night. Hand it over, and nobody needs to go grey.\""
    },
    {
     "say": "",
@@ -10218,7 +10245,7 @@
    },
    {
     "say": "mum",
-    "text": "\"Terms. You write home every week. You eat something green. You do NOT fly anything you built yourself. And Daddy takes you on the sky-ferry and hands you to whoever drew this, personally.\""
+    "text": "\"Terms. You write home every week. You eat something green. You do NOT fly anything you built yourself. And Daddy takes you on the sky-ferry and sees you all the way up to Cloudspire himself.\""
    },
    {
     "say": "rhea",
@@ -10463,7 +10490,7 @@
      },
      {
       "say": "dad",
-      "text": "\"It is not about the burping. It's my dream. My one big dream. Ever since I was your age.\""
+      "text": "\"It is not about the burping. It's my dreams. My two big dreams. Ever since I was your age.\""
      },
      {
       "say": "dad",
@@ -10500,6 +10527,18 @@
      {
       "say": "dad",
       "text": "\"...Don't tell Orla.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"You said two dreams. What's the other one?\""
+     },
+     {
+      "say": "dad",
+      "text": "\"The other one is... delicate. I want to slap a bald man on the head. Very hard. Just once. With his permission, obviously.\""
+     },
+     {
+      "say": "dad",
+      "text": "\"There's something about a shiny head, Lee. It calls to you.\""
      },
      {
       "set": {
@@ -17563,7 +17602,7 @@
      },
      {
       "say": "hask",
-      "text": "\"Captain Hask! Take the baby's pram! Take EVERYTHING!\""
+      "text": "\"Troopers! Take the baby's pram! Take EVERYTHING!\""
      },
      {
       "battle": "gl-lhraid",
@@ -19186,7 +19225,7 @@
      },
      {
       "say": "",
-      "text": "Lee remembers everything. Nan's words: a person can only give their light away. Charlee yawning after every fight, his muzzle going white. A story by a thinker called Plato, about prisoners in a cave who only ever see shadows, and the one who is set free and goes back down into the dark for the others."
+      "text": "Lee remembers everything. Nan's words: a person can only give their light away. Charlee yawning after every fight, his muzzle going white. A story Nan told him by the lamp in the lighthouse, by a thinker called Plato, about prisoners in a cave who only ever see shadows, and the one who is set free and goes back down into the dark for the others."
      },
      {
       "choose": "The last great choice. What does Lee do with his light?",
@@ -19239,7 +19278,7 @@
      },
      {
       "say": "",
-      "text": "The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the colours no eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."
+      "text": "The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the colours no human eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."
      },
      {
       "say": "",
