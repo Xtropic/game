@@ -607,7 +607,7 @@ def add(G):
 
     # ---------------- the council's plots on the headland (audit 13: the HQ never grew) ----------------
     # Each plot opens when its council member takes a chair: stores, sick bay, spy board, notice board, training ring.
-    HQ = [f"g{i}" for i in list(range(30, 70)) + list(range(80, 111))]  # not during the raid (Part 7)
+    HQ = [f"g{i}" for i in list(range(30, 70)) + list(range(100, 111))]  # not during the raid (Part 7) or while Lee is away east (Parts 8-9)
     PART_NEWS = [
         (3, "News from the herald: Clanghammer's great engine has stopped, and the council still has empty chairs. Find people worth having."),
         (4, "News from the herald: Tidewhistle's tide bell has gone silent. Captain Ami's ship can take Lee there."),
@@ -626,20 +626,20 @@ def add(G):
         say("clatter", "Spymaster's board. Everything I've learned about how foes react. Jingle jingle."),
         n("Wet, then Charged: Shock Chain, through every wet foe. Fizzy, then Hot: Pop! The whole row."),
         n("Wet, then Cold (Frost spray): Flash Freeze, it loses its move. Hot then Cold, or Cold then Hot: Thermal Crack, it takes half as much again."),
-        n("Airborne, then Sticky (Glue blob): Sticky Slam, it loses its move. Wobbly, then a shove: Domino, into the foe behind."),
-        n("Dazzled, then more light: Rainbow Glare. Charged, then charged again: Overcharge."),
+        n("Glue a foe (Sticky), then launch it, or launch it then glue it: Sticky Slam, it lands stuck fast and loses its move. Wobbly, then a shove: Domino, into the foe behind."),
+        n("Dazzled, then more light: Rainbow Glare. Charged, then a blast of the Light: Overcharge."),
     ]
     S["hqStores"] = [say("snooze", "Quartermaster's stores. Salves, spare parts and wrench work. Everything counted twice."), {"shop": "gl-hq"}]
     S["hqSick"] = [say("tansy", "Sick bay! Lie down. Don't argue. Doctor's orders."), {"heal": True}, n("Dr Panic patches everyone up. Lee and Charlee are back to full health.")]
     S["hqRing"] = [
         say("brakk", "Training ring. Want a practice round? No hard feelings either way."),
         choose("Spar with Brakk?",
-               opt("Yes, spar!", [iff({"stage": [f"g{i}" for i in list(range(60, 70)) + list(range(80, 111))]}, [{"battle": "gl-spar6"}], [{"battle": "gl-spar"}]),
+               opt("Yes, spar!", [iff({"stage": [f"g{i}" for i in list(range(60, 70)) + list(range(100, 111))]}, [{"battle": "gl-spar6"}], [iff({"stage": [f"g{i}" for i in range(40, 60)]}, [{"battle": "gl-spar"}], [{"battle": "gl-spar3"}])]),
                                    say("brakk", "Good round. Come back any time.")]),
                opt("Not now", [say("brakk", "Ring's here when you want it.")])),
     ]
     PLOTS = [("stores", 9, 13, 8, 13, "snooze", "hqStores", "The stores"),
-             ("sick", 19, 6, 18, 6, "tansy", "hqSick", "The sick bay"),
+             ("sick", 19, 6, 18, 6, "panic", "hqSick", "The sick bay"),
              ("spy", 23, 6, 23, 7, "clatter", "hqSpy", "The spy board"),
              ("news", 20, 13, 20, 12, "mayor", "hqNews", "The notice board"),
              ("ring", 24, 13, 24, 12, "brakk", "hqRing", "The training ring")]
@@ -652,7 +652,7 @@ def add(G):
     LEE_U2, CHARLEE_U, battles = G["LEE_U2"], G["CHARLEE_U"], G["battles"]
     lee4 = dict(LEE_U2, skills=LEE_U2["skills"][:-1] + ["gl.frost", LEE_U2["skills"][-1]])
     lee6 = dict(lee4, skills=lee4["skills"][:-1] + ["gl.glue", lee4["skills"][-1]])
-    for bid, kit in (("gl-spar", lee4), ("gl-spar6", lee6)):
+    for bid, kit in (("gl-spar3", LEE_U2), ("gl-spar", lee4), ("gl-spar6", lee6)):
         battles[bid] = {"id": bid, "name": "Training ring: Brakk", "backdrop": "meadow",
                         "intro": ["A practice round with Brakk. His guard is a shield: break it with a reaction.", "Choose Run any time to stop."], "practice": True,
                         "won": "Brakk taps out", "lost": "Brakk wins this round",

@@ -1980,26 +1980,6 @@
      "g67",
      "g68",
      "g69",
-     "g80",
-     "g81",
-     "g82",
-     "g83",
-     "g84",
-     "g85",
-     "g86",
-     "g87",
-     "g88",
-     "g89",
-     "g90",
-     "g91",
-     "g92",
-     "g93",
-     "g94",
-     "g95",
-     "g96",
-     "g97",
-     "g98",
-     "g99",
      "g100",
      "g101",
      "g102",
@@ -2070,26 +2050,6 @@
      "g67",
      "g68",
      "g69",
-     "g80",
-     "g81",
-     "g82",
-     "g83",
-     "g84",
-     "g85",
-     "g86",
-     "g87",
-     "g88",
-     "g89",
-     "g90",
-     "g91",
-     "g92",
-     "g93",
-     "g94",
-     "g95",
-     "g96",
-     "g97",
-     "g98",
-     "g99",
      "g100",
      "g101",
      "g102",
@@ -2102,7 +2062,7 @@
      "g109",
      "g110"
     ],
-    "flag": "chair.tansy"
+    "flag": "chair.panic"
    },
    "name": "The sick bay"
   },
@@ -2159,26 +2119,6 @@
      "g67",
      "g68",
      "g69",
-     "g80",
-     "g81",
-     "g82",
-     "g83",
-     "g84",
-     "g85",
-     "g86",
-     "g87",
-     "g88",
-     "g89",
-     "g90",
-     "g91",
-     "g92",
-     "g93",
-     "g94",
-     "g95",
-     "g96",
-     "g97",
-     "g98",
-     "g99",
      "g100",
      "g101",
      "g102",
@@ -2248,26 +2188,6 @@
      "g67",
      "g68",
      "g69",
-     "g80",
-     "g81",
-     "g82",
-     "g83",
-     "g84",
-     "g85",
-     "g86",
-     "g87",
-     "g88",
-     "g89",
-     "g90",
-     "g91",
-     "g92",
-     "g93",
-     "g94",
-     "g95",
-     "g96",
-     "g97",
-     "g98",
-     "g99",
      "g100",
      "g101",
      "g102",
@@ -2337,26 +2257,6 @@
      "g67",
      "g68",
      "g69",
-     "g80",
-     "g81",
-     "g82",
-     "g83",
-     "g84",
-     "g85",
-     "g86",
-     "g87",
-     "g88",
-     "g89",
-     "g90",
-     "g91",
-     "g92",
-     "g93",
-     "g94",
-     "g95",
-     "g96",
-     "g97",
-     "g98",
-     "g99",
      "g100",
      "g101",
      "g102",
@@ -15417,11 +15317,11 @@
    },
    {
     "say": "",
-    "text": "Airborne, then Sticky (Glue blob): Sticky Slam, it loses its move. Wobbly, then a shove: Domino, into the foe behind."
+    "text": "Glue a foe (Sticky), then launch it, or launch it then glue it: Sticky Slam, it lands stuck fast and loses its move. Wobbly, then a shove: Domino, into the foe behind."
    },
    {
     "say": "",
-    "text": "Dazzled, then more light: Rainbow Glare. Charged, then charged again: Overcharge."
+    "text": "Dazzled, then more light: Rainbow Glare. Charged, then a blast of the Light: Overcharge."
    }
   ],
   "hqStores": [
@@ -15470,26 +15370,6 @@
           "g67",
           "g68",
           "g69",
-          "g80",
-          "g81",
-          "g82",
-          "g83",
-          "g84",
-          "g85",
-          "g86",
-          "g87",
-          "g88",
-          "g89",
-          "g90",
-          "g91",
-          "g92",
-          "g93",
-          "g94",
-          "g95",
-          "g96",
-          "g97",
-          "g98",
-          "g99",
           "g100",
           "g101",
           "g102",
@@ -15510,7 +15390,40 @@
         ],
         "else": [
          {
-          "battle": "gl-spar"
+          "if": {
+           "stage": [
+            "g40",
+            "g41",
+            "g42",
+            "g43",
+            "g44",
+            "g45",
+            "g46",
+            "g47",
+            "g48",
+            "g49",
+            "g50",
+            "g51",
+            "g52",
+            "g53",
+            "g54",
+            "g55",
+            "g56",
+            "g57",
+            "g58",
+            "g59"
+           ]
+          },
+          "then": [
+           {
+            "battle": "gl-spar"
+           }
+          ],
+          "else": [
+           {
+            "battle": "gl-spar3"
+           }
+          ]
          }
         ]
        },
@@ -16091,7 +16004,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"Frost spray. The crystals soak up heat when they dissolve, so the spray comes out freezing. Wet things freeze solid. Hot things crack.\""
+      "text": "\"Frost spray. The crystals soak up heat when they dissolve, so the spray comes out icy cold. Hit something wet and it ices up. Hit something hot and it cracks.\""
      },
      {
       "toast": "New gadget: Frost spray (Gadgets). Soak a foe, then freeze it!"
@@ -18129,10 +18042,10 @@
      },
      {
       "say": "rhea",
-      "text": "\"Glue blob. Knock one of them into the air first, then glue them. They'll land stuck fast.\""
+      "text": "\"Glue blob. Glue one of them, then knock it into the air. It'll come down stuck fast.\""
      },
      {
-      "toast": "New gadget: Glue blob (Gadgets). Launch a foe, then glue it!"
+      "toast": "New gadget: Glue blob (Gadgets). Glue a foe, then launch it with a Gadget uppercut!"
      },
      {
       "battle": "gl-qanat",

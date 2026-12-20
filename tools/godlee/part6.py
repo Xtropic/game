@@ -100,8 +100,8 @@ def add(G):
             say("grit", "Corporal Grit. Water collection. Nobody's supposed to come down here. How did you even find it?"),
             say(LEE, "I followed the tunnel. That's what tunnels are for."),
             n("Lee unscrews a jar of acacia gum he bought in the market. Desert traders have used it as glue for thousands of years."),
-            say(LEE, "Glue blob. Knock one of them into the air first, then glue them. They'll land stuck fast."),
-            toast("New gadget: Glue blob (Gadgets). Launch a foe, then glue it!"),
+            say(LEE, "Glue blob. Glue one of them, then knock it into the air. It'll come down stuck fast."),
+            toast("New gadget: Glue blob (Gadgets). Glue a foe, then launch it with a Gadget uppercut!"),
             {"battle": "gl-qanat", "win": [run("qanatWon")]},
         ]),
     ]

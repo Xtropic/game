@@ -343,7 +343,7 @@ export function skillsFor(s: BattleState, u: Unit, book?: SkillBook): string[] {
   if (book && kin && s.bond >= ART_COST) ks.unshift(artOf(book, kin));
   if (s.bond >= 100 && kin) ks.unshift("call");
   if (book && (s.focus[u.id] ?? 0) >= FOCUS_FULL) ks.unshift(finisherOf(book, u));
-  if (book) for (const [k, n] of Object.entries(s.pack)) if (n > 0) ks.push(k);
+  if (book) for (const [k, n] of Object.entries(s.pack)) if (n > 0 && (!k.startsWith("council.") || (sp && sp.hero === u.id))) ks.push(k); // council calls are Lee's alone
   if (sp && kin && alive(kin) && !s.partnerUsed) ks.push(...PARTNER_MOVES);
   return ks;
 }
@@ -654,7 +654,7 @@ export function foeAct(s: BattleState, book: SkillBook, foeId: string, grade: Gr
   const f = unit(s, foeId), ev: BattleEvent[] = [];
   if (s.phase !== "foe") throw new Error("not the foes' turn");
   const mv = foeMove(s, book, foeId, rng);
-  if (mv === "stunned") { f.stunned = false; ev.push({ t: "stumble", id: f.id }); s.log.push(`${f.name} stumbles in the smoke.`); return ev; }
+  if (mv === "stunned") { f.stunned = false; ev.push({ t: "stumble", id: f.id }); s.log.push(GODLEE ? `${f.name} loses its move.` : `${f.name} stumbles in the smoke.`); return ev; }
   if (!mv) return ev;
   perform(s, book, f, mv.skill, unit(s, mv.target), [grade], rng, ev);
   f.lastSkill = mv.skill; f.intent = null;
@@ -721,6 +721,7 @@ const finesseOf = (u: Unit) => u.stats?.finesse ?? NEUTRAL.finesse;
 
 /** The chance that the party gets clear: about even, better the quicker the party is than the foes. */
 export function fleeChance(s: BattleState): number {
+  if (s.def.practice) return 1; // a practice round: stop whenever you like
   const d = avg(fighters(s, "ally").map(finesseOf)) - avg(fighters(s, "foe").map(finesseOf));
   return Math.max(0.25, Math.min(0.95, 0.55 + d * 0.03));
 }
@@ -793,6 +794,7 @@ export const REACTIONS: Reaction[] = [
   { name: "Pop!", on: "fizzy", add: "hot", note: "The gas bursts over the whole row.", science: "Heat makes gas expand. Trapped gas builds pressure until it bursts." },
   { name: "Pop!", on: "hot", add: "fizzy", note: "The gas bursts over the whole row.", science: "Heat makes gas expand. Trapped gas builds pressure until it bursts." },
   { name: "Sticky Slam", on: "airborne", add: "sticky", note: "It lands stuck fast and loses its move.", science: "Glue works by adhesion: it grips both surfaces and won't let go." },
+  { name: "Sticky Slam", on: "sticky", add: "airborne", note: "It lands stuck fast and loses its move.", science: "Glue works by adhesion: it grips both surfaces and won't let go." },
   { name: "Domino", on: "wobbly", add: "knock", note: "Knocked flying into the one behind it.", science: "Momentum passes on: a moving body pushes the next one along, like dominoes." },
   { name: "Rainbow Glare", on: "dazzled", add: "light", note: "The Light splits into colours and blinds the whole row.", science: "A prism splits white light into all the colours of the rainbow." },
   { name: "Overcharge", on: "charged", add: "light", note: "The Light rides the charge for a huge hit.", science: "Light and electricity are both forms of energy, and energy can change from one form to another." },
@@ -839,6 +841,13 @@ export const SHIELD_SOAK = 0.35;
 /** God Lee: the lighthouse council. Each seated member (flag chair.<id>) can be called on, but only one call a fight.
  *  They come in through the battle's pack as council.<id> (1 each); calling one spends them all. */
 export const COUNCIL = ["nan", "panic", "brakk", "marisol", "clatter", "mayor", "snooze", "root"];
+/** Whether a council member can sensibly answer in this fight: not someone already in it, no biscuit with Charlee away, nobody while Lee is caged. */
+export function councilFits(c: string, def: BattleDef): boolean {
+  if (def.practice || /cages/.test(def.id)) return false;
+  if (def.units.some((u) => u.id === c || u.cast === c)) return false;
+  if (c === "snooze" && !def.units.some((u) => u.id === "ash" && u.side === "ally")) return false;
+  return def.units.some((u) => u.id === "rhea" && u.side === "ally");
+}
 function councilCall(s: BattleState, u: Unit, k: string, t: Unit, rng: Rng, ev: BattleEvent[]): void {
   for (const c of Object.keys(s.pack)) if (c.startsWith("council.")) s.pack[c] = 0;
   const foes = fighters(s, "foe"), allies = sideOf(s, "ally").filter(alive);

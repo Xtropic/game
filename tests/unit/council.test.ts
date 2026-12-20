@@ -44,3 +44,12 @@ describe("God Lee: frost, glue and the council", () => {
     expect(unit(b, "ash").maxHp - unit(a, "ash").maxHp).toBe(30);
   });
 });
+
+describe("Sticky Slam both ways", () => {
+  it("Sticky then a launch slams it down", () => {
+    const s = fight();
+    unit(s, "tp1").states = { sticky: 2 };
+    const ev = act(s, book, lee(s), "gl.launch", "tp1", ["good", "good"], seeded(3));
+    expect(ev.find((e) => e.t === "reaction" && e.name === "Sticky Slam")).toBeTruthy();
+  });
+});
