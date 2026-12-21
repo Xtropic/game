@@ -59,7 +59,7 @@ def record(who, text, out):
         heard = (vs("transcribe", p).stdout.strip().splitlines() or [""])[-1]
         w = words(text); score = sum(x in words(heard) for x in w) / max(1, len(w))
         if not best or score > best[0]: best = (score, p)
-        if score >= 0.95: break
+        if score >= 0.8: break  # good enough: a second take costs two minutes
     if not best: return None
     master(best[1], out, eqname)
     return best[0]
