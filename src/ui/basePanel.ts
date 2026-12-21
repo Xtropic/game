@@ -450,8 +450,9 @@ export class BasePanel {
     const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
     let y = b.y;
     // Lee's map of Haloria: gold for the lighthouse's realms, red for the Armada's, a ring round the one picked, an arrow for a march
-    const mw = Math.round(Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = Math.round(mw * 0.708); // leave room below for the realm and what to do there
-    if (KINGDOM_MAP) {
+    const choosing = this.sub === "realm"; // choosing what to do: the map steps aside so every action and its warning fit on screen
+    const mw = choosing ? 0 : Math.round(Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = choosing ? -8 : Math.round(mw * 0.708); // leave room below for the realm and what to do there
+    if (choosing) { /* no map while choosing */ } else if (KINGDOM_MAP) {
       const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp); const fog = fogTexture(f); if (fog) { const fg = new Sprite(fog); fg.x = x; fg.y = y; fg.width = mw; fg.height = mh; this.view.addChild(fg); }
       const g = new Graphics(), at = (id: string): [number, number] => [x + (MAP_AT[id]?.[0] ?? 0.5) * mw, y + (MAP_AT[id]?.[1] ?? 0.5) * mh];
       if (m) { const [ax, ay] = at(m.from), [bx, by] = at(m.to); g.moveTo(ax, ay).lineTo(bx, by).stroke({ color: 0xd04020, width: 4, alpha: 0.9 }); }
@@ -468,7 +469,7 @@ export class BasePanel {
       if (nd) y += this.text(hd >= nd ? `Held firmly (needs ${nd}, has ${Math.round(hd)}).` : `Not held firmly enough: needs ${nd}, has ${Math.round(hd)}. Build walls or put a stronger friend on guard, or it may rise up.`, x, y, fs - 1, hd >= nd ? "#b8d0a0" : "#e8b8a0", hd < nd, w).height + 4;
       if (f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`] && !f[`kd.own.${r.id}`]) y += this.text(`A rift with ${LANDS[r.land]}: make peace, or march on them (it breaks the alliance).`, x, y, fs - 1, "#e8c890", true, w).height + 4;
       if (m && m.to === r.id) y += this.text(`The Armada from ${REALM[m.from].name} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
-    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day, but it must be held.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
+    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day, but it must be held.` : owner(f, r.id) === "rival" ? `Lee can only march on ${LANDS[r.land]} after the Gloam is beaten. Talking to them first is better.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
     y += 6;
     const acts = this.realmActs();
     acts.forEach((a, k) => {

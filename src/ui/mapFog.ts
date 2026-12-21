@@ -40,11 +40,11 @@ export function fogTexture(f: Flags): Texture | undefined {
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const u = x / W, v = y / H, title = u > 0.06 && u < 0.32 && v > 0.08 && v < 0.23, frame = u < 0.03 || u > 0.97 || v < 0.04 || v > 0.96;
     if (title || frame || open.includes(sectionAt(u, v))) continue;
-    const i = (y * W + x) * 4; img.data[i] = 52; img.data[i + 1] = 42; img.data[i + 2] = 30; img.data[i + 3] = 240;
+    const i = (y * W + x) * 4; const n = ((x * 7919 + y * 104729) % 23) - 11; img.data[i] = 60 + n; img.data[i + 1] = 50 + n; img.data[i + 2] = 38 + n; img.data[i + 3] = 255; // solid, so no name shows through (round 6 audit)
   }
   m.putImageData(img, 0, 0);
   const out = document.createElement("canvas"); out.width = W * 2; out.height = H * 2; const o = out.getContext("2d")!;
-  o.filter = "blur(5px)"; o.drawImage(mask, 0, 0, out.width, out.height); // soft edges, like clouds over the unknown
+  o.filter = "blur(9px)"; o.drawImage(mask, 0, 0, out.width, out.height); o.filter = "none"; o.drawImage(mask, 0, 0, out.width, out.height); // soft cloudy edges, with a solid middle so nothing reads through
   cache?.tex.destroy(true); cache = { key, tex: Texture.from(out) };
   return cache.tex;
 }

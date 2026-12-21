@@ -132,8 +132,8 @@ export class ArmyScene implements Scene {
     const hit = live(this.s).filter((c) => Math.hypot(c.x - x, c.y - y) < 1.4 && !(c.side === "theirs" && c.hidden)).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
     if (hit?.side === "ours") { this.sel = hit.id; sfx.bump(); }
     else if (this.sel && hit) { this.ordered = true; const d = give(this.s, this.sel, { kind: "attack", target: hit.id }); this.say(`Order sent: attack ${hit.name}. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
-    else if (this.sel) { this.ordered = true; const d = give(this.s, this.sel, { kind: "move", to: [x, y] }); this.say(`Order sent: move. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
-    this.hudDirty = true;
+    else if (this.sel) { if (!this.def.coach) this.ordered = true; const d = give(this.s, this.sel, { kind: "move", to: [x, y] }); this.say(`Order sent: move. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
+    this.hudDirty = true; // (the drill counts only a charge at the scarecrows as its order)
   }
   private say(t: string): void { this.logShown = t; this.hudDirty = true; }
 
@@ -303,7 +303,7 @@ export class ArmyScene implements Scene {
     m.rect(co.x * c - w / 2, y, w, 3).fill({ color: 0x1a1410, alpha: 0.8 }).rect(co.x * c - w / 2, y, w * Math.max(0, co.morale / co.maxMorale), 3).fill({ color: co.side === "ours" ? 0xc8d8f0 : 0xf0c8b8, alpha });
     if (this.cell >= 14 || co.id === this.sel) { // who leads it (ours) or what it is (theirs), and how many are on their feet
       const lead = co.side === "ours" ? (co.officer === this.hero.id ? this.hero.name : RECRUIT[co.officer ?? ""]?.short ?? this.pool.find((p) => p.id === co.officer)?.name) : undefined;
-      this.tag(GODLEE ? `${lead ?? k.name} ${Math.round(co.men)}` : `${k.name[0]} ${Math.round(co.men)}`, co.x * c, y + c * 0.55, co.side === "ours" ? 0xd8e8ff : 0xffd8c8);
+      this.tag(GODLEE ? `${lead ?? (co.side === "theirs" && this.def.coach ? co.name : k.name)} ${Math.round(co.men)}` : `${k.name[0]} ${Math.round(co.men)}`, co.x * c, y + c * 0.55, co.side === "ours" ? 0xd8e8ff : 0xffd8c8);
     }
   }
 

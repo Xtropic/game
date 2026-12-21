@@ -457,7 +457,7 @@ def add(G):
         say("marisol", "G'day. Captain Ami. Finest navigator in Haloria, fair dinkum."),
         say("kade", "Finest navigator? You were lost in the fog!"),
         say("marisol", "Lost my compass, my map and my ship twice. Never my nerve."),
-        say("marisol", "And you, little mate, just steered me through fog with a sewing needle and a teapot magnet. Too easy! I've been after a crew worth sailing for. What is this place?"),
+        say("marisol", "And you, young inventor, just steered me through fog with a sewing needle and a teapot magnet. Too easy! I've been after a crew worth sailing for. What is this place?"),
         say(LEE, "The Lantern Council. We need a strategist. Someone who can read maps and plan ahead."),
         say("marisol", "Plan ahead? I never know where I am, mate. But I always know where I'm going. That's what a strategist is. I'm in."),
         chair("marisol"),
