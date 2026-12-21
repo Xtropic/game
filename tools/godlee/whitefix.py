@@ -1,4 +1,8 @@
-"""Cut leftover white background out of painted cut-outs (Mathew 2026-12-21: "Make sure all the white patches are cut
+"""WARNING (round 4 audit, 21 Dec): run on all figures this punched see-through holes in painted white (a goat, a moth wing,
+an armour shoulder, a brow, a sleeve). Use it only on a named file and check the -qc sheet; for new paintings cut with rembg
+(~/code/god-lee-private/art/critters/cut2.py) instead.
+
+Cut leftover white background out of painted cut-outs (Mathew 2026-12-21: "Make sure all the white patches are cut
 out of all the imagery of critters, characters and recruits").
 
 A white patch is a blob of near-pure, FLAT white (background left behind by the cut-out): very bright, almost no
@@ -74,7 +78,8 @@ if qc:
     for f in args: qc_sheet(f)
     sys.exit()
 total = 0
-for f in (args or targets()):
+if not args: sys.exit('Name the files to fix (see the warning at the top).')
+for f in args:
     k = fix(f)
     if k: total += 1; print(f"{'would cut' if dry else 'cut'} {k:6d} px  {os.path.relpath(f, ROOT)}")
 print(total, "files", "would change" if dry else "changed")
