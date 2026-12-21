@@ -221,8 +221,11 @@ export class ArmyScene implements Scene {
     const d = this.s?.def ?? this.def, g = this.ground.clear(), c = this.cell, rows = d.terrain;
     rows.forEach((r, y) => [...r].forEach((ch, x) => {
       const k = d.legend[ch] ?? "open", n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
-      g.rect(x * c, y * c, c + 0.5, c + 0.5).fill({ color: GROUND[k] });
-      if (k === "woods") for (let i = 0; i < 2; i++) g.circle(x * c + c * (0.25 + 0.5 * ((n >> (i * 4)) & 1)), y * c + c * (0.3 + 0.4 * ((n >> (i * 4 + 2)) & 1)), c * 0.28).fill({ color: 0x2c4626 });
+      g.rect(x * c, y * c, c + 0.5, c + 0.5).fill({ color: k === "woods" ? GROUND.open : GROUND[k] });
+      if (k === "woods") for (let i = 0; i < 2; i++) { // round little trees on grass, not flat squares (round 6 audit)
+        const tx = x * c + c * (0.25 + 0.5 * ((n >> (i * 4)) & 1)), ty = y * c + c * (0.3 + 0.4 * ((n >> (i * 4 + 2)) & 1)), r = c * 0.3;
+        g.rect(tx - c * 0.04, ty, c * 0.08, r * 1.1).fill({ color: 0x5a3e22 }).circle(tx, ty, r).fill({ color: 0x2f5a2a }).circle(tx - r * 0.3, ty - r * 0.3, r * 0.45).fill({ color: 0x4a7a3a });
+      }
       else if (k === "hill") g.rect(x * c, y * c + c * 0.45, c, 1).fill({ color: 0xa8b070, alpha: 0.6 });
       else if (k === "wall") g.rect(x * c, y * c, c, c * 0.3).fill({ color: 0xa8a294 });
       else if (k === "ford") g.rect(x * c, y * c + c * 0.4, c, c * 0.2).fill({ color: 0xc8b890, alpha: 0.6 });
