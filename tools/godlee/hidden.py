@@ -10,7 +10,7 @@ def add(G):
     S, actors, steps, cast = (G[k] for k in ("S", "actors", "steps", "cast"))
     LEE, HAT = G["LEE"], G["HAT"]
     FM, FL, SR, SL = "gl-frostmoor", "gl-frozenlake", "gl-skyreef", "gl-sunken"
-    HERE = ["g64", "g65"]  # Lee is in Frostmoor, before the ice gorge
+    HERE = ["g64", "g65"] + [f"g{i}" for i in range(100, 111)]  # Lee is in Frostmoor before the ice gorge, or back by Ami's boat once the roads are safe
 
     cast.update({"haldis": "Haldis the ropewalker", "moss": "Moss"})
 
