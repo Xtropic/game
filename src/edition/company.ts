@@ -26,13 +26,14 @@ export function autoJoins(f: Flags, holds: (when: Record<string, unknown>) => bo
 const FRONT: [number, number][] = [[112, 104], [100, 122], [124, 86]], BACK: [number, number][] = [[42, 104], [28, 128], [40, 80]];
 /** Battle units for travelling recruits and a critter, placed in free spots beside Lee and Charlee. Recruits fight with
  *  their own attributes at their own level, never below `level` (Lee's, plus the training yard). */
-export function companyUnits(def: { units: UnitDef[] }, people: string[], critter: { id: string; name: string; look: string; level: number; species?: string } | null, level: number): UnitDef[] {
+export function companyUnits(def: { units: UnitDef[] }, people: string[], critter: { id: string; name: string; look: string; level: number; species?: string } | null, level: number, buddies: Record<string, { id: string; species: string }> = {}): UnitDef[] {
   const taken = def.units.filter((u) => u.side === "ally").map((u) => u.at), out: UnitDef[] = [];
   const free = (spots: [number, number][]) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 16));
   const place = (u: Omit<UnitDef, "at">, row: "front" | "back") => { const at = free(row === "front" ? FRONT : BACK) ?? free(row === "front" ? BACK : FRONT); if (!at) return; taken.push(at); out.push({ ...u, row, at }); };
   for (const id of people) {
     const r = RECRUIT[id]; if (!r || def.units.some((u) => u.id === id || u.cast === id)) continue;
-    place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 44 : 34) + 3 * level, level, skills: r.skills }, r.row);
+    const bud = buddies[id], extra = bud ? critterSkills(bud.id, bud.species)[0] : undefined; // a critter buddy adds its own move
+    place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 44 : 34) + 3 * level + (bud ? 8 : 0), level, skills: extra && !r.skills.includes(extra) ? [...r.skills, extra] : r.skills }, r.row);
   }
   if (critter && !def.units.some((u) => u.id === critter.id)) place({ id: critter.id, name: critter.name, look: critter.look, side: "ally", row: "front", hp: 26 + 2 * critter.level, level: critter.level, kith: true, skills: critterSkills(critter.id, critter.species) }, "front");
   return out;

@@ -60,15 +60,17 @@ export interface BaseHost {
 }
 
 import { GODLEE } from "../edition/edition";
+import { RECRUIT, critterSkills } from "../edition/company";
+import SKILL_BOOK from "../../data/battle/skills.json";
 import { MARCH_COST, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, defence, garrisonOf, kingdomOpen, marchOf, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
 import { critterName } from "../edition/critters";
 /** A kind of critter as the player knows it: its Haloria name in God Lee. */
 const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
-const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads", "Kingdom"] as const;
+const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads", "Kingdom", "Buddies"] as const;
 // God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
-const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Train", "Roads"] : ALL_TABS.filter((t) => t !== "Kingdom");
+const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Buddies", "Train", "Roads"] : ALL_TABS.filter((t) => t !== "Kingdom" && t !== "Buddies");
 /** What each page is called on screen, and what it is for, in plain words. */
-const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom" };
+const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom", Buddies: "Buddies" };
 const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Party: "Choose who travels with Rhea. Everyone you leave behind waits at Thornwick, where you can give them a job.",
   Works: "Build and improve Thornwick's buildings. Each one opens new jobs and new things to make.",
@@ -78,6 +80,7 @@ const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Train: "Look after the kith staying here and train them. Attend a drill yourself to play it, or set a daily drill for the keeper.",
   Make: "Choose what the workshop and the infirmary make each day from supplies.",
   Roads: "Send a kith staying at Thornwick off alone to find something rare or learn a new move.",
+  Buddies: "Give a friend a critter buddy. The buddy goes everywhere with them and adds its own move to theirs in fights.",
   Kingdom: "The realms standing with the lighthouse. Build walls, choose who guards each one, and march on the Armada's forts.",
 };
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
@@ -173,6 +176,7 @@ export class BasePanel {
       case "Train": return this.host.kithHere().length;
       case "Roads": return EXPEDITIONS.length;
       case "Kingdom": return this.realms().length;
+      case "Buddies": return this.buddyFriends().length;
       default: return this.makeRows().length;
     }
   }
@@ -215,6 +219,7 @@ export class BasePanel {
       }
       case "Pens": if (this.host.kithHere()[this.i]) { this.sub = "part"; this.part = 0; } return;
       case "Train": if (this.host.kithHere()[this.i]) { this.sub = "train"; this.part = 0; } return;
+      case "Buddies": this.cycleBuddy(); return;
       case "Kingdom": if (this.realms()[this.i]) { if (this.realmActs().length) { this.sub = "realm"; this.part = 0; } else { this.msg = "Nothing to do here yet."; sfx.bump(); } } return;
       case "Roads": {
         if (!this.host.kithHere().length) { this.msg = "No kith are staying at Thornwick to send."; sfx.bump(); return; }
@@ -246,6 +251,31 @@ export class BasePanel {
     if (!c.ok) { this.msg = c.why ?? ""; this.sub = "list"; sfx.bump(); return; }
     const out = reforge(l, opts); g.gear = { ...g.gear, [id]: out.loadout }; g.coin -= out.cost; this.sub = "list";
     this.msg = `Reforged for ${out.cost} coin: ${weaponName(id, out.loadout)}.`; sfx.pickup();
+  }
+
+  // ---- God Lee's critter buddies: each friend can carry one critter, which adds its move to theirs ----------
+  private buddyFriends(): string[] { return this.host.company().filter((id) => RECRUIT[id]); }
+  private buddyOf(id: string): string | undefined { const v = this.f[`buddy.${id}`]; return typeof v === "string" && v && this.host.game.kith[v] ? v : undefined; }
+  private cycleBuddy(): void {
+    const id = this.buddyFriends()[this.i]; if (!id) return;
+    const g = this.host.game, taken = new Set(this.buddyFriends().filter((p) => p !== id).map((p) => this.buddyOf(p)).filter(Boolean));
+    const list = [undefined, ...Object.keys(g.kith).filter((k) => k !== "ash" && !taken.has(k) && !this.host.inParty().includes(k))], now = this.buddyOf(id);
+    const next = list[(list.indexOf(now) + 1) % list.length];
+    if (next) this.f[`buddy.${id}`] = next; else delete this.f[`buddy.${id}`];
+    this.msg = next ? `${g.kith[next].name} is ${this.name(id)}'s buddy now.` : `${this.name(id)} has no buddy.`; sfx.bump();
+  }
+  private drawBuddies(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
+    const ids = this.buddyFriends(), g = this.host.game;
+    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `Buddy: ${g.kith[this.buddyOf(id)!].name}` : "No buddy" })), b, listW, fs, "No friends have joined yet.");
+    const id = ids[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!id) return;
+    let y = b.y;
+    y += this.text(this.name(id), x, y, fs + 5, "#fff4dc", true, w).height + 4;
+    const k = this.buddyOf(id) ? g.kith[this.buddyOf(id)!] : undefined;
+    if (k) { const sk = critterSkills(k.id, k.species)[0], s = (SKILL_BOOK as Record<string, { name: string; note: string }>)[sk];
+      y += this.text(`Buddy: ${k.name} (${spName(k.species) ?? "critter"}, level ${k.level}).`, x, y, fs, "#e0c070", true, w).height + 4;
+      if (s) y += this.text(`In fights ${this.name(id)} can use ${k.name}'s ${s.name}: ${s.note}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
+    else y += this.text("No buddy yet. Critters that join wait at the kennel; give one to this friend.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+    this.text(say("Enter to choose the next critter as buddy (the critter travelling with Lee can't be a buddy).", "Tap again to choose the next critter."), x, y + 4, fs - 2, "#9a8e78", false, w);
   }
 
   // ---- God Lee's kingdom (src/edition/kingdom.ts) ----------------------------------------------------------
@@ -465,6 +495,7 @@ export class BasePanel {
       case "Train": this.drawTrain(body, listW, fs); break;
       case "Roads": this.drawRoads(body, listW, fs); break;
       case "Kingdom": this.drawKingdom(body, listW, fs); break;
+      case "Buddies": this.drawBuddies(body, listW, fs); break;
       default: this.drawMake(body, listW, fs);
     }
     const listKids = this.view.children.filter((c) => c.label === "band");

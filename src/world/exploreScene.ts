@@ -692,7 +692,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
   /** People who stay at Thornwick: everyone recruited who isn't travelling. */
   private baseStaying(): string[] { const trav = new Set([this.hero(), ...this.followers.map((f) => f.id), ...partyOf(this.flags), ...(GODLEE ? REALMS.map((r) => garrisonOf(this.flags, r.id)).filter(Boolean) as string[] : [])]); return this.joinedIds().filter((id) => !trav.has(id) && !this.game.kith[id] && PEOPLE[id]); }
-  private baseKith(): string[] { const trav = new Set([...this.followers.map((f) => f.id), ...partyOf(this.flags), "ash"]); return this.joinedIds().filter((id) => this.game.kith[id] && !trav.has(id) && !awayOn(this.flags, id)); }
+  private baseKith(): string[] { const trav = new Set([...this.followers.map((f) => f.id), ...partyOf(this.flags), "ash", ...(GODLEE ? Object.keys(this.flags).filter((k) => k.startsWith("buddy.")).map((k) => String(this.flags[k])) : [])]); return this.joinedIds().filter((id) => this.game.kith[id] && !trav.has(id) && !awayOn(this.flags, id)); }
   openBase(): void {
     this.flags.ledgerSeen = true;
     this.base.show({ game: this.game, names: this.story.cast, staying: () => this.baseStaying(), kithHere: () => this.baseKith(),
@@ -967,7 +967,7 @@ export class ExploreScene implements Scene, StoryHost {
     let def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends and critter fight beside him
       const trav = this.travellers(), ck = trav.find((t) => t.kith && t.id !== "ash"), k = ck ? this.game.kith[ck.id] : undefined;
-      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, species: k.species, look: critterLook(ck.id, k.species), level: Math.max(k.level, (this.game.levels().rhea ?? 1) - 2) + kennelBonus(this.flags) + (this.flags["have.tr-meteorite"] ? 2 : 0) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags));
+      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, species: k.species, look: critterLook(ck.id, k.species), level: Math.max(k.level, (this.game.levels().rhea ?? 1) - 2) + kennelBonus(this.flags) + (this.flags["have.tr-meteorite"] ? 2 : 0) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags), Object.fromEntries(trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => [t.id, this.game.kith[String(this.flags[`buddy.${t.id}`] ?? "")]]).filter(([, k]) => k).map(([id, k]) => [id, { id: (k as Kith).id, species: (k as Kith).species }])));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
     const id = def.id;

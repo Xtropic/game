@@ -32,4 +32,8 @@ describe("God Lee company", () => {
       for (const k of ks) expect((skills as Record<string, unknown>)[k], `${id}: ${k}`).toBeTruthy();
     }
   });
+  it("a critter buddy adds its own move to its friend", () => {
+    const [u] = companyUnits(bell as unknown as BattleDef, ["founder"], null, 10, { founder: { id: "gl-crab", species: "x" } });
+    expect(u.skills).toContain("c.pinch");
+  });
 });
