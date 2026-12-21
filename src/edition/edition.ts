@@ -20,6 +20,7 @@ const SWAPS: [RegExp, string][] = GODLEE ? [
   [/\bAsh's\b/g, "Charlee's"], [/\bAsh\b/g, "Charlee"],
   [/\bThornwick's\b/g, "the Lighthouse's"], [/\bThornwick\b/g, "the Lighthouse"],
   [/\bOstrel\b/g, "Haloria"],
+  [/\bfoals\b/g, "babies"], [/\bA foal\b/g, "A baby"], [/\bfoal\b/g, "baby"],
   [/\ba kith\b/g, "a critter"], [/\bA kith\b/g, "A critter"], [/\bkith's\b/g, "critter's"],
   [/\bkith\b/g, "critters"], [/\bKith\b/g, "Critters"],
   [/\bShe always goes\b/g, "He always goes"], [/\bwith her\b/g, "with him"], [/\bat her side\b/g, "at his side"],

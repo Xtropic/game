@@ -25,7 +25,7 @@ import { EXPEDITIONS, away, awayIds, cannotSend, odds, send } from "../kith/expe
 import { reachable } from "../command/diplomacy";
 import { DRILLS, cannotTrain, drillOf, drilledToday, energyOf, energyWord, hadTimeToday, keeperWarning, setDrill, spendTime, spiritsOf, spiritsWord, type Drill, type Outcome } from "../kith/training";
 import {
-  PENS, ALL_JOBS, BUILDINGS, BUILDING_IDS, JOB_NAMES, RECIPES, bestJob, buildingFor, canRaise, forgeLevel, jobOf, levelOf, penChoices, penPlan,
+  PENS, PENS_AT, ALL_JOBS, BUILDINGS, BUILDING_IDS, JOB_NAMES, RECIPES, bestJob, buildingFor, canRaise, forgeLevel, jobOf, levelOf, penChoices, penPlan,
   penSlots, recipesAt, setPenPlan, startRaise, supplies,
 } from "../base/base";
 
@@ -58,9 +58,9 @@ export interface BaseHost {
 import { GODLEE } from "../edition/edition";
 const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads"] as const;
 // God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
-const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People"] : ALL_TABS;
+const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Pens", "Train"] : ALL_TABS;
 /** What each page is called on screen, and what it is for, in plain words. */
-const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: "Kith pens", Train: "Training", Make: "Workshop", Roads: "Expeditions" };
+const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: "Expeditions" };
 const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Party: "Choose who travels with Rhea. Everyone you leave behind waits at Thornwick, where you can give them a job.",
   Works: "Build and improve Thornwick's buildings. Each one opens new jobs and new things to make.",
@@ -249,7 +249,7 @@ export class BasePanel {
   private trainRow(daily: boolean): void {
     const g = this.host.game, id = this.host.kithHere()[this.i], k = id ? g.kith[id] : undefined; if (!k) return;
     if (this.part === 0) { const r = spendTime(this.f, k); this.msg = r.line; if (r.ok) sfx.heal(); else sfx.bump(); return; }
-    const d = DRILLS[this.part - 1], lv = levelOf(this.f, "pens");
+    const d = DRILLS[this.part - 1], lv = levelOf(this.f, PENS_AT);
     if (daily) {
       if (d.pens > lv) { this.msg = cannotTrain(this.f, k, d, lv) ?? ""; sfx.bump(); return; }
       const now = drillOf(this.f, k.id)?.id === d.id; setDrill(this.f, k.id, now ? null : d.id); sfx.bump();
@@ -262,7 +262,7 @@ export class BasePanel {
     this.host.attend(k, d, (o) => { this.msg = o.lines.join(" "); if (this.open) this.draw(); });
   }
 
-  private canBreedHere(): boolean { return levelOf(this.f, "pens") >= PENS.breedAt && this.host.kithHere().length >= 2; }
+  private canBreedHere(): boolean { return levelOf(this.f, PENS_AT) >= PENS.breedAt && this.host.kithHere().length >= 2; }
   private others(): string[] { const id = this.host.kithHere()[this.i]; return this.host.kithHere().filter((x) => x !== id); }
   private breedNow(): void {
     const g = this.host.game, a = g.kith[this.host.kithHere()[this.i]], b = g.kith[this.others()[this.mate % Math.max(1, this.others().length)]];
@@ -270,7 +270,7 @@ export class BasePanel {
     const c = canBreed(a, b); if (!c.ok) { this.msg = c.why ?? ""; sfx.bump(); return; }
     const done = Number(this.f["base.bred.day"] ?? -1) === Number(this.f["base.day"] ?? 0);
     if (done) { this.msg = "The pens have had one litter today. Let a day pass."; return; }
-    const foals = breedLitter(a, b, { rng: () => this.host.rng(), place: "thornwick", wing: levelOf(this.f, "pens") });
+    const foals = breedLitter(a, b, { rng: () => this.host.rng(), place: GODLEE ? "lighthouse" : "thornwick", wing: levelOf(this.f, PENS_AT) });
     if (!foals.length) { this.msg = "They won't take to each other."; return; }
     this.f["base.bred.day"] = Number(this.f["base.day"] ?? 0);
     const n = Object.keys(g.kith).length, had = new Set(Object.values(g.kith).map((x) => x.species));
@@ -284,7 +284,7 @@ export class BasePanel {
 
   private cyclePen(d: number): void {
     const id = this.host.kithHere()[this.i]; if (!id) return;
-    const lv = levelOf(this.f, "pens"), part = PEN_PARTS[this.part], list = penChoices(lv)[part], now = penPlan(this.f, id, lv)[part];
+    const lv = levelOf(this.f, PENS_AT), part = PEN_PARTS[this.part], list = penChoices(lv)[part], now = penPlan(this.f, id, lv)[part];
     setPenPlan(this.f, id, part, list[(list.indexOf(now) + d + list.length) % list.length]); sfx.bump();
   }
 
@@ -495,11 +495,11 @@ export class BasePanel {
   }
 
   private drawPens(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
-    const g = this.host.game, f = this.f, ids = this.host.kithHere(), lv = levelOf(f, "pens");
+    const g = this.host.game, f = this.f, ids = this.host.kithHere(), lv = levelOf(f, PENS_AT);
     this.list(ids.map((id) => ({ label: g.kith[id].name, sub: `${SPECIES[g.kith[id].species]?.name ?? ""} · level ${g.kith[id].level}` })), b, listW, fs, "No kith are staying at Thornwick. Kith that don't travel with you stay here.");
     const x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
-    y += this.text(`${BUILDINGS.pens.levels[lv].name}: room for ${penSlots(f)}. ${ids.length > penSlots(f) ? "Too many: the extra ones are only fed." : ""}`, x, y, fs - 1, "#bfae8e", false, w).height + 8;
+    y += this.text(`${BUILDINGS[PENS_AT].levels[lv].name}: room for ${penSlots(f)}. ${ids.length > penSlots(f) ? "Too many: the extra ones are only fed." : ""}`, x, y, fs - 1, "#bfae8e", false, w).height + 8;
     const id = ids[this.i]; if (!id) return;
     const k = g.kith[id], plan = penPlan(f, id, lv);
     y += this.text(k.name, x, y, fs + 5, "#fff4dc", true).height + 4;
@@ -534,7 +534,7 @@ export class BasePanel {
   }
 
   private drawTrain(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
-    const g = this.host.game, f = this.f, ids = this.host.kithHere(), lv = levelOf(f, "pens");
+    const g = this.host.game, f = this.f, ids = this.host.kithHere(), lv = levelOf(f, PENS_AT);
     this.list(ids.map((id) => { const k = g.kith[id], d = drillOf(f, id); return { label: k.name, sub: `${energyWord(energyOf(k))} · ${spiritsWord(spiritsOf(k))}${d ? ` · daily: ${d.attr}` : ""}` }; }), b, listW, fs, "No kith are staying at Thornwick. Leave a kith here (Party page) to look after and train it.");
     const id = ids[this.i]; if (!id) return;
     const k = g.kith[id], x = b.x + listW + 18, w = b.w - listW - 18;

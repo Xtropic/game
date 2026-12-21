@@ -33,6 +33,8 @@ const AT = GODLEE ? { stores: "dock", kitchen: "hall", school: "yard", watch: "t
   : { stores: "stores", kitchen: "kitchen", school: "school", watch: "watch", pens: "pens", crafts: [["workshop", "craft"], ["infirmary", "heal"]] as const };
 export const BUILDING_IDS = Object.keys(BUILDINGS);
 export const RECIPES = data.recipes as Record<string, Recipe>;
+/** The building the critters live at: Thornwick's pens, or the lighthouse kennel. */
+export const PENS_AT = AT.pens;
 export const PENS = lull.pens as { slots: number[]; breedAt: number; ringAt: number; feeds: string[][]; pens: string[][]; work: string[][] };
 
 const num = (f: Flags, k: string): number => { const v = f[k]; return typeof v === "number" ? v : 0; };
