@@ -39,8 +39,10 @@ export function fogTexture(f: Flags): Texture | undefined {
   const m = mask.getContext("2d")!, img = m.createImageData(W, H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const u = x / W, v = y / H, title = u > 0.06 && u < 0.32 && v > 0.08 && v < 0.23, frame = u < 0.03 || u > 0.97 || v < 0.04 || v > 0.96;
-    if (title || frame || open.includes(sectionAt(u, v))) continue;
-    const i = (y * W + x) * 4; const n = ((x * 7919 + y * 104729) % 23) - 11; img.data[i] = 60 + n; img.data[i + 1] = 50 + n; img.data[i + 2] = 38 + n; img.data[i + 3] = 255; // solid, so no name shows through (round 6 audit)
+    // the edge wanders like a cloud bank instead of running dead straight between two lands
+    const wu = u + 0.022 * Math.sin(v * 31 + 1.3) + 0.012 * Math.sin(v * 73 + u * 19), wv = v + 0.028 * Math.sin(u * 27 + 0.4) + 0.014 * Math.sin(u * 61 + v * 23);
+    if (title || frame || open.includes(sectionAt(wu, wv))) continue;
+    const i = (y * W + x) * 4; const n = Math.round(7 * Math.sin(u * 17 + 2 * Math.sin(v * 11)) + 5 * Math.sin(v * 23 + 3 * Math.sin(u * 9))); img.data[i] = 60 + n; img.data[i + 1] = 50 + n; img.data[i + 2] = 38 + n; img.data[i + 3] = 255; // solid, so no name shows through (round 6 audit)
   }
   m.putImageData(img, 0, 0);
   const out = document.createElement("canvas"); out.width = W * 2; out.height = H * 2; const o = out.getContext("2d")!;
