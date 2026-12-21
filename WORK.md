@@ -16,6 +16,32 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 - **23 Dec, evening:** final audit says SHIP. Feature freeze.
 - **24 Dec, morning:** final publish + Xbox check (Mathew).
 
+## Plan (MAC follows this order; tick tasks below as they land)
+**Day 1, Mon 21 Dec: blockers + quick wins (all small, high value)**
+1. M17.1 critter follower: in exploreScene.ts follow(), skip critter ids (no LOOKS match) so no pixel old man shows. Later swap in a painted map fig per critter (crop from public-godlee/battle/<critter>.webp to 422 px, add to painted/people + rig like figs.py).
+2. M17.5 critters level: in company.ts critter unit use max(own level, Lee level - 2).
+3. M17.4 critter skills: add 2 skills per critter kind in data/battle/skills.json (bug: sting/shell-up, whisker: pounce/howl-buff, scaly: tail-whip/bask-heal, sky: dive/gust; Puff/Pinch/Sizzle/Foggy/Lantern/Glim/Starwing get one signature move each that sets a SciState: Sizzle hot, Foggy cold, Pinch sticky, Lantern charged, Glim light, Puff airborne) and map them in company.ts:32. Unit test: every critter has 2+ distinct skills.
+4. M17.6 hidden realms: drop the g64-65 gate in hidden.py:183,190 (keep needing glOyun), add Greyford + Skyreef to hq.py:30 boat list. e2e hidden.mjs at a later stage.
+5. M13 small audit-14 items + M10 voice refs started (recording runs in the background on the Mac while coding).
+6. Merge, push, ask CLOUD to publish.
+
+**Day 2, Tue 22 Dec: world payoff + variety**
+1. M17.7 treasures: 10 unique items not in any shop (data/items + gl fittings), each with a true science/geography note, hidden in qanat, springcave, icegorge, skytrail, eastroad, doors + 4 obscure rooms (one per realm). E.g. Tuned compass (shows glints on map), Ice-core charm (+cold resist), Qanat clay lamp, Basalt column fragment, Meteorite chip (Starwing food), Sunken atlas page. Some are fittings with real battle effects (covers M14 #7).
+2. M17.8 room finds: replace the 7 honey salves in interiors.py:64 with varied finds (coins, fittings parts, critter treats, a hat, a field note, a Brain Spark).
+3. M17.9 collections: notebook counter "N/80 spotted" + rewards at 40/80 spots and all hats (cap or fitting).
+4. M17.2 / M12 townsfolk: Draw Things 4-6 generic townsfolk per region (prompt recipe in ANSWERS.md section 8); replace every non-story use of fisher/granny/azar figures; give the 8 optional recruits their own look. Story characters appear once, only where the story puts them.
+5. M11 Bertram: Lee or Charlee wins the Lantern Night race; Bertram's "nothing left" follows losing.
+6. M17.3 battle figures for Newtly and Starwing (Draw Things txt2img 1024, cut, QC on magenta).
+7. M1 audit 15 + its blocker fixes. Merge, push, CLOUD publishes.
+
+**Day 3, Wed 23 Dec: polish + final audit**
+1. M14 battle salves (Item command), M15 Brain Spark "n of 30", M6/M7 battle polish, M17.10-11.
+2. M8 art in priority order (Brakk repaint first) as time allows.
+3. M9 final audit with godlee-auditor; fix blockers only. Feature freeze 8 pm. CLOUD publishes final build.
+
+**Thu 24 Dec morning:** CLOUD final publish check; Mathew tests on Daniel's Xbox.
+**After Christmas:** Critter pen at the lighthouse kennel (unlock breeding/drills: exploreScene.ts:645 gates on Lull stages, add g* stages + GL words), wild befriending (give roaming gl-* battles a `species`), one hidden critter per realm, post-game fights for Starwing, richer rooms, M16 art.
+
 ## MAC (heavier share)
 - [ ] M1 Run audit 15 (godlee-auditor) on the live build; record its findings here.
 - [ ] M2 Fix audit 15 blockers in the recruit / council / HQ / headland army systems.
