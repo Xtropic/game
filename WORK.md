@@ -43,9 +43,9 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 **After Christmas:** Critter pen at the lighthouse kennel (unlock breeding/drills: exploreScene.ts:645 gates on Lull stages, add g* stages + GL words), wild befriending (give roaming gl-* battles a `species`), one hidden critter per realm, post-game fights for Starwing, richer rooms, M16 art.
 
 ## MAC (heavier share)
-- [ ] M1 Run audit 15 (godlee-auditor) on the live build; record its findings here.
+- [MAC] M1 Run audit 15 (godlee-auditor) on the live build; record its findings here.
 - [ ] M2 Fix audit 15 blockers in the recruit / council / HQ / headland army systems.
-- [ ] M3 HQ screen: show buildings, levels, costs and effects (reuse the hidden Lull basePanel, gameMenu.ts:66).
+- [MAC] M3 HQ screen: show buildings, levels, costs and effects (reuse the hidden Lull basePanel, gameMenu.ts:66).
 - [ ] M4 Critters: level up with Lee, one join-card line explaining what each does in battle.
 - [ ] M5 Army: finale army battle can be lost (retry), clearer panel text, recruit officers named on companies.
 - [ ] M6 Battle: stack damage numbers in Burst, Umbrax harder with auto timing, show wrench tier in battle.
