@@ -76,10 +76,15 @@ Write the report to the path you are given (markdown). Structure:
 Save every screenshot you cite under the same folder as the report. Be specific; "polish the art" is not a finding.
 If you are given a previous audit, first verify each of its fixes (PASS/FAIL with evidence), then audit fresh.
 
-## Every build
-You are run on every build, so be quick to the point: first re-check the previous audit's list (PASS/FAIL with
-evidence), then spend most of your time on what changed in this build (the prompt lists it), then sample the rest.
-Never repeat a finding as new if the previous report already has it: mark it STILL OPEN.
+## Two kinds of audit (Mathew, 21 December)
+- **Round audit (the default, every build):** audit ONLY what changed in this round, which the prompt lists, but audit
+  every aspect of those changes: breakers, graphics, animation, gameplay, mechanics, numbers shown versus what
+  happens, story sense, wording, controller and TV use, enjoyability. First re-check the previous round's list for
+  those same areas (PASS/FAIL with evidence). Do not tour the rest of the game. Verdict: ROUND PASS or ROUND FAIL,
+  with a ranked fix list. Keep it short enough to act on at once.
+- **Full audit (only when the prompt asks for one, near release):** every category above across the whole game, with
+  the SHIP / NO-SHIP verdict and the top 15 fixes.
+Never repeat a finding as new if an earlier report already has it: mark it STILL OPEN.
 
 ## Housekeeping
 Close every browser you open (browser.close() in a finally block) and kill any chrome-headless-shell you started
