@@ -42,12 +42,23 @@ COMPANY = [
     dict(id="eagler", name="Bolat", role="Eagle hunter", row="back", skills=["r.arrow", "r.kite"], job="scout", join={"actor": "fl-eagle", "line": "My eagle can see a mouse from a mile up. She'll spot trouble before it spots you."}),
     dict(id="herder", name="Dorji", role="Yak herder", row="front", skills=["r.hammer", "r.shield"], job="cook", join={"actor": "te-yak", "line": "I'll come. The yaks can manage. They mostly manage me."}),
     dict(id="beachkid", name="Hekla", role="Beachcomber", row="back", skills=["r.sling", "r.steam"], job="trade", join={"actor": "bb-kid", "line": "I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?"}),
+    dict(id="roya", name="Gardener Roya", role="Gardener", row="back", skills=["r.tonic", "r.roots"], job="heal", join={"actor": "gd-gardener", "line": "A herb garden by the sea? Salt wind is hard on mint. I'd better come and see to it."}),
+    dict(id="saran", name="Old Saran", role="Ice fisher", row="front", skills=["r.hammer", "r.frost"], job="trade", join={"actor": "fl-fish", "line": "Forty winters on this ice. I can sit by a lighthouse for one. Bring the kettle."}),
+    dict(id="hesketh", name="Old Mother Hesketh", role="Beekeeper", row="back", skills=["r.tonic", "r.jingle"], job="cook", join={"actor": "or-bees", "line": "My bees can look after the orchard. You lot look like you need honey cake."}),
+    dict(id="pike", name="Farmer Pike", role="Farmer", row="front", skills=["r.hammer", "r.shield"], job="build", join={"actor": "or-farmer", "line": "I can dig, fence and lift a cow. Two out of three are useful for a lighthouse."}),
+    dict(id="nell", name="Lock-keeper Nell", role="Lock-keeper", row="front", skills=["r.shield", "r.steam"], job="build", join={"actor": "lw-lock", "line": "Gates, sluices and stubborn machines. If it opens and shuts, I'm your woman."}),
+    dict(id="lungten", name="Brother Lungten", role="Teacher", row="back", skills=["r.speech", "r.tonic"], job="teach", join={"actor": "te-monk", "line": "A good teacher goes where the learning is. I hear yours involves a great deal of exploding."}),
+    dict(id="sonam", name="Sonam", role="Tea picker", row="back", skills=["r.sling", "r.kite"], job="trade", join={"actor": "te-picker", "line": "Only the top two leaves and a bud, every time. I'm very good at being careful. Can I come?"}),
+    dict(id="dunn", name="Miller Dunn", role="Miller", row="front", skills=["r.hammer", "r.patch"], job="craft", join={"actor": "bs-mill", "line": "A mill is just gears and patience. I've plenty of both. Count me in."}),
+    dict(id="moss", name="Moss", role="Cliff climber", row="back", skills=["r.dash", "r.sling"], job="scout", join={"actor": "moss", "line": "Up a lighthouse? That's just a cliff with windows. YES."}),
     dict(id="haldis", name="Haldis", role="Ropewalker", row="front", skills=["r.roots", "r.dash"], job="build", join={"actor": "haldis", "line": "A lighthouse is just a tall thing that needs a rope. Count me in."}),
 ]
 
 # Each recruit's own attributes (archetype, leans): they fight, lead and work differently, and level up on their own.
 # Brakk and Kade already have theirs in data/cast/attributes.json.
 ARCH = {"marisol": ("commander", ["wits"], []), "clatter": ("skirmisher", ["wits"], ["might"]), "snooze": ("artisan", ["grit"], []), "tansy": ("healer", ["wits"], ["nerve"]), "mayor": ("talker", ["presence"], ["might"]), "rootwarden": ("guardian", ["grit"], ["finesse"]), "hetty": ("artisan", ["wits"], ["might"]), "doldrum": ("commander", ["presence"], []), "grimma": ("vanguard", ["might"], ["wits"]), "bolli": ("healer", ["grit"], []), "azar": ("skirmisher", ["finesse"], ["grit"]), "oyun": ("scholar", ["heart", "presence"], ["might"]), "skye": ("archer", ["nerve"], []), "tashi": ("archer", ["presence"], []), "kiteboy": ("skirmisher", ["finesse"], ["might"]), "founder": ("vanguard", ["might", "grit"], ["finesse"]), "reefkeeper": ("healer", ["heart"], []), "eagler": ("archer", ["wits"], []), "herder": ("guardian", ["heart"], ["wits"]), "beachkid": ("talker", ["finesse"], ["might"]), "haldis": ("skirmisher", ["grit"], [])}
+ARCH.update({"roya": ("healer", ["heart"], []), "saran": ("guardian", ["grit"], []), "hesketh": ("healer", ["presence"], ["might"]), "pike": ("vanguard", ["might"], ["wits"]),
+             "nell": ("artisan", ["grit"], []), "lungten": ("scholar", ["heart"], ["might"]), "sonam": ("skirmisher", ["finesse"], []), "dunn": ("artisan", ["might"], []), "moss": ("skirmisher", ["finesse", "nerve"], ["grit"])})
 
 def add(G):
     """Called from part1.py once every part has added its actors."""

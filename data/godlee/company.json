@@ -490,6 +490,186 @@
   ]
  },
  {
+  "id": "roya",
+  "name": "Gardener Roya",
+  "role": "Gardener",
+  "row": "back",
+  "skills": [
+   "r.tonic",
+   "r.roots"
+  ],
+  "job": "heal",
+  "look": "azar",
+  "short": "Gardener Roya",
+  "ask": "gd-gardener",
+  "arch": "healer",
+  "up": [
+   "heart"
+  ],
+  "down": []
+ },
+ {
+  "id": "saran",
+  "name": "Old Saran",
+  "role": "Ice fisher",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.frost"
+  ],
+  "job": "trade",
+  "look": "hettymum",
+  "short": "Old Saran",
+  "ask": "fl-fish",
+  "arch": "guardian",
+  "up": [
+   "grit"
+  ],
+  "down": []
+ },
+ {
+  "id": "hesketh",
+  "name": "Old Mother Hesketh",
+  "role": "Beekeeper",
+  "row": "back",
+  "skills": [
+   "r.tonic",
+   "r.jingle"
+  ],
+  "job": "cook",
+  "look": "granny",
+  "short": "Old Mother Hesketh",
+  "ask": "or-bees",
+  "arch": "healer",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "pike",
+  "name": "Farmer Pike",
+  "role": "Farmer",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.shield"
+  ],
+  "job": "build",
+  "look": "fisher",
+  "short": "Farmer Pike",
+  "ask": "or-farmer",
+  "arch": "vanguard",
+  "up": [
+   "might"
+  ],
+  "down": [
+   "wits"
+  ]
+ },
+ {
+  "id": "nell",
+  "name": "Lock-keeper Nell",
+  "role": "Lock-keeper",
+  "row": "front",
+  "skills": [
+   "r.shield",
+   "r.steam"
+  ],
+  "job": "build",
+  "look": "riveter",
+  "short": "Lock-keeper Nell",
+  "ask": "lw-lock",
+  "arch": "artisan",
+  "up": [
+   "grit"
+  ],
+  "down": []
+ },
+ {
+  "id": "lungten",
+  "name": "Brother Lungten",
+  "role": "Teacher",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.tonic"
+  ],
+  "job": "teach",
+  "look": "fisher",
+  "short": "Brother Lungten",
+  "ask": "te-monk",
+  "arch": "scholar",
+  "up": [
+   "heart"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "sonam",
+  "name": "Sonam",
+  "role": "Tea picker",
+  "row": "back",
+  "skills": [
+   "r.sling",
+   "r.kite"
+  ],
+  "job": "trade",
+  "look": "baker",
+  "short": "Sonam",
+  "ask": "te-picker",
+  "arch": "skirmisher",
+  "up": [
+   "finesse"
+  ],
+  "down": []
+ },
+ {
+  "id": "dunn",
+  "name": "Miller Dunn",
+  "role": "Miller",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.patch"
+  ],
+  "job": "craft",
+  "look": "fisher",
+  "short": "Miller Dunn",
+  "ask": "bs-mill",
+  "arch": "artisan",
+  "up": [
+   "might"
+  ],
+  "down": []
+ },
+ {
+  "id": "moss",
+  "name": "Moss",
+  "role": "Cliff climber",
+  "row": "back",
+  "skills": [
+   "r.dash",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "kid",
+  "short": "Moss",
+  "ask": "moss",
+  "arch": "skirmisher",
+  "up": [
+   "finesse",
+   "nerve"
+  ],
+  "down": [
+   "grit"
+  ]
+ },
+ {
   "id": "haldis",
   "name": "Haldis",
   "role": "Ropewalker",

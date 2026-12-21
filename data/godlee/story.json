@@ -147,7 +147,15 @@
   "smelter": "A foundry hand",
   "sneezer": "A sneezing neighbour",
   "luteplayer": "The lute player",
-  "tashi": "Champion Tashi"
+  "tashi": "Champion Tashi",
+  "roya": "Gardener Roya",
+  "saran": "Old Saran",
+  "hesketh": "Old Mother Hesketh",
+  "pike": "Farmer Pike",
+  "nell": "Lock-keeper Nell",
+  "lungten": "Brother Lungten",
+  "sonam": "Sonam",
+  "dunn": "Miller Dunn"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -3642,7 +3650,47 @@
    "look": "azar",
    "talk": [
     {
-     "run": "gdGardener"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.roya"
+     },
+     "then": [
+      {
+       "choose": "Gardener Roya might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Gardener Roya to join the lighthouse",
+         "do": [
+          {
+           "say": "roya",
+           "text": "\"A herb garden by the sea? Salt wind is hard on mint. I'd better come and see to it.\""
+          },
+          {
+           "set": {
+            "recruited.roya": true
+           }
+          },
+          {
+           "toast": "Gardener Roya joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "gdGardener"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "gdGardener"
+      }
+     ]
     }
    ],
    "name": "Gardener Roya"
@@ -3710,27 +3758,89 @@
    "look": "hettymum",
    "talk": [
     {
-     "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
-     "options": [
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.saran"
+     },
+     "then": [
       {
-       "label": "Look at what's for sale",
-       "do": [
+       "choose": "Old Saran might join the lighthouse. Ask?",
+       "options": [
         {
-         "shop": "gl-frost"
+         "label": "Ask Old Saran to join the lighthouse",
+         "do": [
+          {
+           "say": "saran",
+           "text": "\"Forty winters on this ice. I can sit by a lighthouse for one. Bring the kettle.\""
+          },
+          {
+           "set": {
+            "recruited.saran": true
+           }
+          },
+          {
+           "toast": "Old Saran joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
+           "options": [
+            {
+             "label": "Look at what's for sale",
+             "do": [
+              {
+               "shop": "gl-frost"
+              }
+             ]
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "flFish"
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
         }
        ]
-      },
+      }
+     ],
+     "else": [
       {
-       "label": "Just chat",
-       "do": [
+       "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
+       "options": [
         {
-         "run": "flFish"
+         "label": "Look at what's for sale",
+         "do": [
+          {
+           "shop": "gl-frost"
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "flFish"
+          }
+         ]
+        },
+        {
+         "label": "Not now",
+         "do": []
         }
        ]
-      },
-      {
-       "label": "Not now",
-       "do": []
       }
      ]
     }
@@ -3841,7 +3951,47 @@
    "look": "granny",
    "talk": [
     {
-     "run": "orBees"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.hesketh"
+     },
+     "then": [
+      {
+       "choose": "Old Mother Hesketh might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Old Mother Hesketh to join the lighthouse",
+         "do": [
+          {
+           "say": "hesketh",
+           "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
+          },
+          {
+           "set": {
+            "recruited.hesketh": true
+           }
+          },
+          {
+           "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "orBees"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "orBees"
+      }
+     ]
     }
    ],
    "name": "Old Mother Hesketh"
@@ -3854,7 +4004,47 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "orFarmer"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.pike"
+     },
+     "then": [
+      {
+       "choose": "Farmer Pike might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Farmer Pike to join the lighthouse",
+         "do": [
+          {
+           "say": "pike",
+           "text": "\"I can dig, fence and lift a cow. Two out of three are useful for a lighthouse.\""
+          },
+          {
+           "set": {
+            "recruited.pike": true
+           }
+          },
+          {
+           "toast": "Farmer Pike joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "orFarmer"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "orFarmer"
+      }
+     ]
     }
    ],
    "name": "Farmer Pike"
@@ -3896,7 +4086,47 @@
    "look": "riveter",
    "talk": [
     {
-     "run": "lwLock"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.nell"
+     },
+     "then": [
+      {
+       "choose": "Lock-keeper Nell might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Lock-keeper Nell to join the lighthouse",
+         "do": [
+          {
+           "say": "nell",
+           "text": "\"Gates, sluices and stubborn machines. If it opens and shuts, I'm your woman.\""
+          },
+          {
+           "set": {
+            "recruited.nell": true
+           }
+          },
+          {
+           "toast": "Lock-keeper Nell joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "lwLock"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "lwLock"
+      }
+     ]
     }
    ],
    "name": "Lock-keeper Nell"
@@ -4122,7 +4352,47 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "teMonk"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.lungten"
+     },
+     "then": [
+      {
+       "choose": "Brother Lungten might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Brother Lungten to join the lighthouse",
+         "do": [
+          {
+           "say": "lungten",
+           "text": "\"A good teacher goes where the learning is. I hear yours involves a great deal of exploding.\""
+          },
+          {
+           "set": {
+            "recruited.lungten": true
+           }
+          },
+          {
+           "toast": "Brother Lungten joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "teMonk"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "teMonk"
+      }
+     ]
     }
    ],
    "name": "Brother Lungten"
@@ -4135,7 +4405,47 @@
    "look": "baker",
    "talk": [
     {
-     "run": "tePicker"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.sonam"
+     },
+     "then": [
+      {
+       "choose": "Sonam might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Sonam to join the lighthouse",
+         "do": [
+          {
+           "say": "sonam",
+           "text": "\"Only the top two leaves and a bud, every time. I'm very good at being careful. Can I come?\""
+          },
+          {
+           "set": {
+            "recruited.sonam": true
+           }
+          },
+          {
+           "toast": "Sonam joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "tePicker"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "tePicker"
+      }
+     ]
     }
    ],
    "name": "Sonam, a tea picker"
@@ -4620,7 +4930,47 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "bsMill"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.dunn"
+     },
+     "then": [
+      {
+       "choose": "Miller Dunn might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Miller Dunn to join the lighthouse",
+         "do": [
+          {
+           "say": "dunn",
+           "text": "\"A mill is just gears and patience. I've plenty of both. Count me in.\""
+          },
+          {
+           "set": {
+            "recruited.dunn": true
+           }
+          },
+          {
+           "toast": "Miller Dunn joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "bsMill"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "bsMill"
+      }
+     ]
     }
    ],
    "name": "Miller Dunn"
@@ -4788,7 +5138,47 @@
    "look": "kid",
    "talk": [
     {
-     "run": "moss"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.moss"
+     },
+     "then": [
+      {
+       "choose": "Moss might join the lighthouse. Ask?",
+       "options": [
+        {
+         "label": "Ask Moss to join the lighthouse",
+         "do": [
+          {
+           "say": "moss",
+           "text": "\"Up a lighthouse? That's just a cliff with windows. YES.\""
+          },
+          {
+           "set": {
+            "recruited.moss": true
+           }
+          },
+          {
+           "toast": "Moss joins! Choose who travels with Lee in Menu > Party."
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "moss"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "moss"
+      }
+     ]
     }
    ],
    "name": "Moss"
