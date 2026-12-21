@@ -636,8 +636,9 @@ export class GameMenu {
     const k = typeof kith === "object" ? kith : undefined, starW = k ? fs * 5.2 : 0; // a critter shows its potential stars and what drills have added
     const nameW = fs * 5.4, valW = fs * 3.6, barW = Math.max(40, Math.min(160, w - nameW - valW - starW - 10)), starX = x + nameW + valW + barW + 10, noteX = starX + starW + 4;
     if (k) { this.text("Stars: how far it can grow  ·  Drills: points from training / most it can learn", x, y, fs - 3, "#9a8e78", false, w); y += fs + 2; }
+    const rowH = k ? fs + 5 : fs + 9; // a critter's card has more to fit
     ATTRS.forEach((at, i) => {
-      const yy = y + i * (fs + 9);
+      const yy = y + i * rowH;
       this.text(cap(at), x, yy, fs, "#e8dcc0", true);
       const diff = before ? a[at] - before[at] : 0;
       this.text(`${a[at]}${diff ? (diff > 0 ? ` +${diff}` : ` ${diff}`) : ""}`, x + nameW, yy, fs, diff > 0 ? "#b8e0a0" : diff < 0 ? "#e8a090" : "#fff4dc", !!diff);
@@ -649,7 +650,7 @@ export class GameMenu {
         if (noteX + 70 < x + w) this.text(`Drills ${t} / ${trainCap(p)}`, noteX, yy + 1, fs - 3, t >= trainCap(p) ? "#e8b8a0" : "#9a8e78", false, x + w - noteX);
       } else if (noteX + 120 < x + w) this.text((kith && KITH_NOTES[at]) || ATTR_NOTES[at], noteX, yy + 1, fs - 3, "#9a8e78", false, x + w - noteX);
     });
-    return y + ATTRS.length * (fs + 9);
+    return y + ATTRS.length * rowH;
   }
 
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
@@ -680,8 +681,8 @@ export class GameMenu {
       let yy = end + 6 + this.text(readKith(k)[0], x, end + 6, fs - 1, "#bfae8e", false, w).height + 8;
       if (GODLEE && m.id !== "ash") { // the Critter Book: its personality and its story
         const pe = LORE.personalities[k.temperament];
-        if (pe) yy += this.text(`Personality: ${pe.name}. ${pe.text} In a fight: ${pe.fight.toLowerCase()} Training: ${pe.train.toLowerCase()}`, x, yy, fs - 2, "#d8ccb4", false, w).height + 6;
-        this.text(`Story: ${critterStory(k, (sp) => glKindOf("", sp))}`, x, yy, fs - 2, "#bfae8e", false, w);
+        if (pe) yy += this.text(`Personality: ${pe.name}. ${pe.text} ${pe.fight} ${pe.train}`, x, yy, fs - 3, "#d8ccb4", false, w).height + 4;
+        this.text(`Story: ${critterStory(k, (sp) => glKindOf("", sp))}`, x, yy, fs - 3, "#bfae8e", false, w);
       }
       return;
     }

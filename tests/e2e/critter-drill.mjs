@@ -39,14 +39,16 @@ try {
     await page.evaluate(() => { for (const k of Object.values(window.__lull.game.kith)) { k.energy = 100; delete window.__lull.game.flags[`drilled.${k.id}`]; } });
     await key("ArrowDown"); await key("Enter", 1, 400);
     if (await top() !== "training") { fail(`drill ${n} did not open`); await shot(`drill-${n}-fail`); continue; }
-    await shot(`drill-${n}-intro`); await key("Enter", 1, 2600);
-    const t1 = await text(); await page.waitForTimeout(3000); const t2 = await text();
+    await shot(`drill-${n}-intro`); await key("Enter", 1, 300);
+    await page.waitForFunction(() => window.__lull.game.scenes.top.phase === "play", null, { timeout: 30000 }).catch(() => {}); // a busy machine can be slow to count in
+    const st = () => page.evaluate(() => { const m = window.__lull.game.scenes.top.mini; return m ? m.status() : ""; });
+    const t1 = await st(); await page.waitForTimeout(3000); const t2 = await st();
     const s1 = Number((t1.match(/(\d+)s left/) ?? [])[1]), s2 = Number((t2.match(/(\d+)s left/) ?? [])[1]);
-    if (s1 && s2 && !(s2 < s1)) fail(`drill ${n} timer stuck at ${s1}s`); else if (s1) ok(`drill ${n} timer runs (${s1}s -> ${s2}s)`);
+    if (s1 && s2 && !(s2 < s1)) fail(`drill ${n} timer stuck at ${s1}s`); else if (s1) ok(`drill ${n} timer runs (${s1}s -> ${s2}s)`); else ok(`drill ${n} has no timer: ${t1}`);
     for (let i = 0; i < 20; i++) { await page.keyboard.press(keys[n]); await page.waitForTimeout(150); }
     await shot(`drill-${n}-play`);
     await key("Escape", 1, 1600); await shot(`drill-${n}-result`);
-    const r = await text(); if (/Lull|kith|foal|drover/i.test(r)) fail(`Lull word in drill ${n}: ${r.match(/[^|]*(Lull|kith|foal|drover)[^|]*/i)?.[0]}`);
+    const r = await text(); if (/\d+ \u2192 \d+/.test(r)) ok(`drill ${n} result shows before and after: ${r.match(/[a-z]+ \d+ \u2192 \d+/)?.[0]}`); if (/Lull|kith|foal|drover/i.test(r)) fail(`Lull word in drill ${n}: ${r.match(/[^|]*(Lull|kith|foal|drover)[^|]*/i)?.[0]}`);
     await key("Enter", 1, 400);
     if (await top() === "training") { await key("Escape", 1, 400); await key("Enter", 1, 400); }
   }

@@ -87,10 +87,14 @@ export function critterLook(id: string, species: string): string {
   const sp = SPECIES[species] as { family?: string; parents?: string[] } | undefined, p0 = sp?.parents?.[0];
   const fam = sp?.family ?? (p0 && FAMILY_FIG[p0] ? p0 : p0 ? (SPECIES[p0] as { family?: string } | undefined)?.family : undefined);
   const fig = FAMILY_FIG[fam ?? ""] ?? "gl-thornpup";
+  const p1 = sp?.parents?.[1]; if (sp && !species.startsWith("mix-") && p1 && FAMILY_COAT[p1] && p1 !== fam) return `${fig}:${FAMILY_COAT[p1]}`; // an unpainted cross: one family's shape in the other family's colours
   if (!species.startsWith("mix-")) return fig;
   let h = 0; for (const c of species) h = (h * 31 + c.charCodeAt(0)) >>> 0; // a mix wears its own coat colour, the same every time
   return `${fig}:${MIX_COATS[h % MIX_COATS.length]}`;
 }
+/** Each family's colour, worn by a cross that has no painting of its own yet. */
+const FAMILY_COAT: Record<string, string> = { reedcat: "#c88a4a", wadeskin: "#6aa05a", mistwing: "#8ab0d8", loftbuck: "#d8c8a8", delver: "#5a6a4a", brineback: "#e07a5a", hearthling: "#e0603a",
+  strider: "#d8b070", bellower: "#8a6a4a", gloamer: "#a07ad8", treeloper: "#5a8a4a", ironback: "#7a7a88" };
 const MIX_COATS = ["#c86a3a", "#5a8ac8", "#8ac85a", "#c85aa8", "#d8c04a", "#6ac8c0", "#a86ad8", "#e08a8a"];
 /** The painting a whole family falls back to. */
 const FAMILY_FIG: Record<string, string> = { reedcat: "gl-thornpup", wadeskin: "gl-newt", mistwing: "mistwing", delver: "glass-delver", brineback: "glcrab", hearthling: "gl-hearthling",

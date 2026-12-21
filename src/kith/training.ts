@@ -167,7 +167,7 @@ export function train(f: Flags, k: Kith, d: Drill, score: number, attended: bool
     k.traits.push("bone-sickness"); sick = true;
   }
   // the words
-  const g = Object.entries(gains).map(([a, n]) => `${a} +${n}`).join(", ");
+  const now = kithAttrs(k), g = Object.entries(gains).map(([a, n]) => `${a} ${now[a as Attr] - (n ?? 0)} \u2192 ${now[a as Attr]}`).join(", "); // what it was and is now
   lines.push(`${k.name}: ${grade.name}. ${g ? `Drilled ${g}.` : grade.points ? "" : "It learned a little, no more."}`.trim());
   if (capped) lines.push(`${k.name}'s ${capped} is as far as drills can take it. Levels will do the rest.`);
   if (spirits < 30 && grade.points > 0) lines.push(`${k.name}'s spirits are low, and it showed.`);

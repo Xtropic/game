@@ -230,7 +230,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
     }
     const left = u.side === "ally" && health[u.id] !== undefined ? Math.min(1, Math.max(0, health[u.id])) : 1;
     const hp = Math.max(1, Math.round(max * left));
-    return { ...u, species: u.species ?? owned?.species, temperament: u.temperament ?? owned?.temperament, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };
+    return { ...u, species: u.species ?? owned?.species, temperament: u.temperament ?? (u.id === "ash" ? undefined : owned?.temperament) /* Charlee has no critter personality */, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };
   });
   const nerve = muster(units);
   foeKits(units, book);

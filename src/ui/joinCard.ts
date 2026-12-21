@@ -12,7 +12,7 @@ import type { Kith } from "../kith/kith";
 import { sfx } from "../audio/music";
 import { familyOf } from "../kith/befriend";
 import { GODLEE } from "../edition/edition";
-import { RECRUIT } from "../edition/company";
+import { RECRUIT, critterLook } from "../edition/company";
 import { paintedImage } from "../battle/painted";
 
 /** God Lee's own creature words: what each critter is, by its id first, then by its kind. */
@@ -28,7 +28,7 @@ const GL_ART: Record<string, string> = { "gl-crab": "glcrab" };
 const GL_CARD: Record<string, HTMLImageElement> = {};
 if (GODLEE && typeof Image !== "undefined") { const im = new Image(); im.src = "critters/starwing.webp"; GL_CARD["gl-starwing"] = im; }
 
-import { critterName, CRITTERS } from "../edition/critters";
+import { critterName } from "../edition/critters";
 import { personFile } from "../world/painted";
 export interface Joiner { id: string; name: string; what: string; kith?: boolean; species?: string; }
 
@@ -45,7 +45,7 @@ export function joinerFor(id: string, kith: Record<string, Kith>, names: Record<
   if (k && GODLEE) {
     if (id === "ash") return { id, name: k.name, kith: true, species: k.species, what: "Lee's dog and best friend. Always at his side." };
     if (id === "gl-starwing") return { id, name: k.name, kith: true, species: k.species, what: "Hatched from the star-stone. A creature nobody in Haloria has ever seen before, with wings like stained glass." };
-    const kind = GL_KIND[id] ?? GL_KIND[k.species] ?? "critter";
+    const kind = glKindOf(id, k.species);
     return { id, name: k.name, kith: true, species: k.species, what: `${kind.charAt(0).toUpperCase() + kind.slice(1)}, level ${k.level}. Joins Lee's critter collection.` };
   }
   if (k) return { id, name: k.name, kith: true, species: k.species, what: `Kith: ${SPECIES[k.species]?.name ?? k.species}, level ${k.level}. ${id.startsWith("wild-") || id.startsWith("shy-") ? "Won over in the wild. Travels with your company." : "Fights in the party."}` };
@@ -61,8 +61,14 @@ export function portrait(j: Joiner, size: number): Container {
     const cv = document.createElement("canvas"); cv.width = cv.height = size * 2; const x = cv.getContext("2d")!;
     const grd = x.createRadialGradient(size, size, size * 0.2, size, size, size * 1.4); grd.addColorStop(0, "#5a4a2a"); grd.addColorStop(1, "#1e1810");
     x.fillStyle = grd; x.fillRect(0, 0, size * 2, size * 2);
-    const img = GL_CARD[j.id]?.complete && GL_CARD[j.id].naturalWidth ? GL_CARD[j.id] : paintedImage(GL_ART[j.id] ?? (j.species && CRITTERS[j.species] ? CRITTERS[j.species].look.split(":")[0] : j.species ?? ""));
-    if (img && img.width) { const sc = Math.min((size * 1.7) / img.width, (size * 1.7) / img.height); x.drawImage(img, size - (img.width * sc) / 2, size - (img.height * sc) / 2, img.width * sc, img.height * sc); }
+    const look = GL_ART[j.id] ?? critterLook(j.id, j.species ?? ""), [fig, coat] = look.split(":"); // the same painting as in battle, a mix in its own coat
+    const img = GL_CARD[j.id]?.complete && GL_CARD[j.id].naturalWidth ? GL_CARD[j.id] : paintedImage(fig);
+    if (img && img.width) {
+      const sc = Math.min((size * 1.7) / img.width, (size * 1.7) / img.height), w = img.width * sc, h = img.height * sc;
+      const t = document.createElement("canvas"); t.width = Math.ceil(w); t.height = Math.ceil(h); const tx = t.getContext("2d")!; tx.drawImage(img, 0, 0, w, h);
+      if (coat) { tx.globalCompositeOperation = "source-atop"; tx.globalAlpha = 0.45; tx.fillStyle = coat; tx.fillRect(0, 0, w, h); }
+      x.drawImage(t, size - w / 2, size - h / 2);
+    }
     else { x.fillStyle = "#e0c070"; x.beginPath(); x.arc(size, size, size * 0.6, 0, Math.PI * 2); x.fill(); x.fillStyle = "#2a2010"; x.font = `bold ${size}px Georgia, serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(j.name.charAt(0), size, size * 1.05); }
     const s = new Sprite(Texture.from(cv)); s.width = s.height = size; c.addChild(s); return c;
   }

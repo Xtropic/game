@@ -70,6 +70,8 @@ import { paintedImage } from "../battle/painted";
 /** A kind of critter as the player knows it: its Haloria name in God Lee. */
 const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
 /** Lee's map of Haloria for the Kingdom page, loaded the first time it is shown. */
+/** The story's own one-of-a-kind critters (Pinch the glass crab, Glim the gold moth...): not filed under an everyday kind in the Book. */
+const storyOne = (id: string): boolean => !!LORE.named[id] && id !== "gl-starter";
 /** Critter Book pictures, made once each from the battle paintings. */
 const BOOK_TEX = new Map<HTMLImageElement, Texture>();
 let KINGDOM_MAP: Texture | null = null, KINGDOM_LOADING = false;
@@ -272,7 +274,7 @@ export class BasePanel {
   // ---- God Lee's Critter Book: every kind, found or not, with its lore (kith/lore.ts) ----------------------------
   /** Every kind in the book: the wild kinds family by family, then every bred kind, then any mixes the company has met. */
   private bookKinds(): string[] {
-    const own = new Set(Object.values(this.host.game.kith).filter((k) => k.id !== "ash").map((k) => k.species));
+    const own = new Set(Object.values(this.host.game.kith).filter((k) => k.id !== "ash" && !storyOne(k.id)).map((k) => k.species));
     const met = new Set([...own, ...Object.keys(this.f).filter((k) => k.startsWith("seen.")).map((k) => k.slice(5))]);
     const order = Object.keys(LORE.families), fam = (sp: string) => order.indexOf(CRITTERS[sp]?.family ?? SPECIES[sp]?.parents?.[0] ?? "");
     const wild = Object.keys(CRITTERS).sort((a, b) => fam(a) - fam(b));
@@ -281,7 +283,7 @@ export class BasePanel {
     return [...wild, ...bred, ...mixes];
   }
   private bookSeen(sp: string): "own" | "met" | "" {
-    if (Object.values(this.host.game.kith).some((k) => k.id !== "ash" && k.species === sp)) return "own";
+    if (Object.values(this.host.game.kith).some((k) => k.id !== "ash" && !storyOne(k.id) && k.species === sp)) return "own";
     return this.f[`seen.${sp}`] ? "met" : "";
   }
   private drawBook(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
@@ -314,7 +316,7 @@ export class BasePanel {
     const food = FOOD[CRITTERS[sp]?.family ?? SPECIES[sp]?.family ?? ""]; if (food) line(`Favourite treat: ${food}.`);
     const mv = critterSkills("", sp).map((id) => (SKILL_BOOK as Record<string, { name: string }>)[id]?.name).filter(Boolean); if (mv.length) line(`Moves: ${mv.join(", ")}.`);
     if (fl) { line(`The ${fl.name.toLowerCase()}: ${fl.lore}`); line(`Real animals: ${fl.real}`, "#a8c0d8"); }
-    const mine = Object.values(g.kith).filter((k) => k.id !== "ash" && k.species === sp);
+    const mine = Object.values(g.kith).filter((k) => k.id !== "ash" && !storyOne(k.id) && k.species === sp);
     if (mine.length) line(`Yours: ${mine.map((k) => `${k.name} (${LORE.personalities[k.temperament]?.name.toLowerCase() ?? k.temperament})`).join(", ")}.`, "#cfe8b0");
   }
 

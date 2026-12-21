@@ -58,7 +58,7 @@
   "ironback": {
    "name": "Ironbacks",
    "lore": "Slow, heavy plodders covered in plates as hard as iron. Nothing much frightens an ironback; it just tucks in its head and waits. Frostmoor herders say one can sleep through an avalanche, and some have.",
-   "real": "Armadillos' armour is made of bony plates covered in tough skin."
+   "real": "Armadillos' armour is bony plates covered in hard scales, made of the same stuff as your fingernails."
   }
  },
  "kinds": {
@@ -160,7 +160,7 @@
   "gentle": {
    "name": "Gentle",
    "text": "Calm, kind and patient. Loves being brushed.",
-   "fight": "Heals and protects friends better (+20%).",
+   "fight": "Its healing moves heal more (+20%).",
    "train": "Bonds half as fast again when Lee spends time with it."
   },
   "stubborn": {

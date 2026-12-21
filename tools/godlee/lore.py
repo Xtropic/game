@@ -40,7 +40,7 @@ FAMILIES = {
     "treeloper": dict(name="Root lopers", lore="Long-armed climbers of deep woods and old roots. They swing from branch to branch and hang upside down to think. A loper never forgets a tree it has climbed, and some can find their way through a forest blindfolded.",
                       real="Real gibbons swing arm over arm through the treetops, faster than a person can run on the ground below."),
     "ironback": dict(name="Ironbacks", lore="Slow, heavy plodders covered in plates as hard as iron. Nothing much frightens an ironback; it just tucks in its head and waits. Frostmoor herders say one can sleep through an avalanche, and some have.",
-                     real="Armadillos' armour is made of bony plates covered in tough skin."),
+                     real="Armadillos' armour is bony plates covered in hard scales, made of the same stuff as your fingernails."),
 }
 
 KINDS = {  # the wild kinds Lee can find (tools/godlee/critters.py KINDS)
@@ -69,7 +69,7 @@ KINDS = {  # the wild kinds Lee can find (tools/godlee/critters.py KINDS)
 
 PERSONALITIES = {
     "bold": dict(name="Bold", text="Charges in first and worries later. Loves a challenge.", fight="Hits a little harder (+10%).", train="A good drill in Might, Grit or Finesse teaches it a point extra."),
-    "gentle": dict(name="Gentle", text="Calm, kind and patient. Loves being brushed.", fight="Heals and protects friends better (+20%).", train="Bonds half as fast again when Lee spends time with it."),
+    "gentle": dict(name="Gentle", text="Calm, kind and patient. Loves being brushed.", fight="Its healing moves heal more (+20%).", train="Bonds half as fast again when Lee spends time with it."),
     "stubborn": dict(name="Stubborn", text="Does things its own way, in its own time. Very hard to push over.", fight="Takes less damage (-10%).", train="Drills the keeper runs go a bit worse: it wants Lee there."),
     "skittish": dict(name="Skittish", text="Jumpy and nervous, but very quick on its feet.", fight="Moves first more often.", train="A good Nerve drill teaches it a point extra."),
     "proud": dict(name="Proud", text="Holds its head high and expects to be admired.", fight="Hits harder while it has more than half its health (+15%).", train="Loves the show ring: a good Presence drill teaches it a point extra."),
