@@ -662,6 +662,7 @@ export class ExploreScene implements Scene, StoryHost {
     const back = expeditionDay(f, this.game.kith, this.rng);
     const out = baseDay({ flags: f, coin: this.game.coin, workers: this.baseStaying().map((id) => ({ id, name: this.story.cast[id] ?? id, attrs: attrsAt(id, this.game.progress(id).level, this.game.modsOf(id)) })), kith: this.baseKith().map((id) => this.game.kith[id]), rng: this.rng });
     this.game.coin = out.coin;
+    if (GODLEE && kingdomOpen(f) && !f["kd.told"]) { f["kd.told"] = true; this.toast("The realms Lee has helped now stand with the lighthouse. Ledger (RB): Kingdom page."); }
     if (GODLEE && kingdomOpen(f)) { const k = kingdomDay(f, this.game.coin, (id) => { const g = garrisonOf(f, id); return g ? recruitAttrs(g, this.game.progress(g).level) : undefined; }, hqLevel(f, "tower") + (f["have.tr-compass"] ? 1 : 0), () => this.rng()); this.game.coin = k.coin; out.lines.unshift(...k.lines.reverse().filter((l) => !/realms send/.test(l)), ...k.lines.filter((l) => /realms send/.test(l))); }
     for (const [id, xp] of Object.entries(out.drill)) this.game.giveXp(id, xp, this.story.cast[id] ?? id);
     const raid = raidCheck(f, String(f.stage ?? ""), this.rng);
