@@ -12,7 +12,7 @@ import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, TRAVEL_MOST, autoJoins, companyUnits, critterLook, recruitAttrs } from "../edition/company";
-import { hqBattle, kennelBonus, towerScouting, yardBonus } from "../edition/hq";
+import { hqBattle, kennelBonus, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { TILE, WILD, WorldMap, type MapFile } from "./map";
@@ -642,11 +642,12 @@ export class ExploreScene implements Scene, StoryHost {
    *  work passes there (see base/base.ts), and a short report shows. */
   private baseTick(): void {
     const f = this.flags, st = String(f.stage ?? ""), m = /^ab(\d+)/.exec(st);
-    if (!f["base.open"] && ((m && Number(m[1]) >= 4) || st.startsWith("ad"))) { f["base.open"] = true; this.baseStage = st; return; }
+    if (GODLEE) { syncHq(f); if (!f["base.open"] && f["chair.nan"]) { f["base.open"] = true; this.baseStage = st; return; } } // the lighthouse is Lee's once Nan takes her chair
+    else if (!f["base.open"] && ((m && Number(m[1]) >= 4) || st.startsWith("ad"))) { f["base.open"] = true; this.baseStage = st; return; }
     if (!f["base.open"] || st === this.baseStage) return;
     if (!this.baseStage) { this.baseStage = st; return; } // a game just loaded: no day passes
     this.baseStage = st;
-    const lines = this.baseWork(); if (lines) this.toast(`Thornwick: ${lines}`);
+    const lines = this.baseWork(); if (lines) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
   }
   private works = "";
   /** Redraws Thornwick in place when a building has gone up while Rhea is standing in it. */
@@ -663,6 +664,7 @@ export class ExploreScene implements Scene, StoryHost {
     for (const [id, xp] of Object.entries(out.drill)) this.game.giveXp(id, xp, this.story.cast[id] ?? id);
     const raid = raidCheck(f, String(f.stage ?? ""), this.rng);
     if (raid && this.map.file.id === "thornwick") setTimeout(() => this.raidNow(), 1200);
+    if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
     if (raid) return [...back, raid].join(" ");
     return [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
@@ -670,6 +672,13 @@ export class ExploreScene implements Scene, StoryHost {
   /** "Let a day pass": only at Thornwick, a few days per turn of the story, and every idle day eats the stores. */
   private waitDay(): string {
     const f = this.flags, here = this.map.file.id;
+    if (GODLEE) {
+      if (here !== "gl-lighthouse") return "Days only pass while you wait at the lighthouse. Away from home, a day passes each time the story moves on.";
+      const [gs, gn] = String(f["base.waited"] ?? "").split(":"), done = gs === String(f.stage ?? "") ? Number(gn) || 0 : 0;
+      if (done >= WAIT_DAYS && f.stage !== "g110") return "That's enough waiting for now. The lighthouse keeps working while Lee is away: a day passes each time the story moves on.";
+      f["base.waited"] = `${String(f.stage ?? "")}:${done + 1}`;
+      return `A day passes at the lighthouse. ${this.baseWork()}`.trim();
+    }
     if (here !== "thornwick" && !here.startsWith("thornwick-")) return "You can only wait out a day at Thornwick. On the road, days pass as you travel.";
     const st = String(f.stage ?? ""), [ws, wn] = String(f["base.waited"] ?? "").split(":"), waited = ws === st ? Number(wn) || 0 : 0;
     if (waited >= WAIT_DAYS) return "The company has waited long enough. Word keeps coming up the road: the story won't wait any longer. Move on, and Thornwick will keep working while you're away.";
@@ -720,7 +729,7 @@ export class ExploreScene implements Scene, StoryHost {
     }
     f.company = have.join(",");
     if (GODLEE) f.glRecruits = have.filter((id) => RECRUIT[id]).length; // the lighthouse works need people to run them
-    if (GODLEE) { const lv = game.progress("rhea").level; for (const id of have) if (RECRUIT[id] && game.progress(id).level < lv) game.party[id] = { level: lv, xp: 0 }; } // recruits keep pace with Lee, and can grow past him
+    if (GODLEE) { const lv = game.progress("rhea").level; for (const id of have) if (RECRUIT[id]) { if (game.progress(id).level < lv) game.party[id] = { level: lv, xp: 0 }; if (f[`base.job.${id}`] === undefined) f[`base.job.${id}`] = RECRUIT[id].job; } } // recruits keep pace with Lee, and can grow past him
   }
 
   /** Nothing else is on screen or running: the menu can open. */
@@ -1154,8 +1163,13 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Opens Thornwick's ledger from the menu, wherever Rhea is, once Thornwick is hers. */
   openLedger(): string | undefined {
-    if (!baseOpen(this.flags)) return "Thornwick isn't yours yet.";
-    if (this.hero() !== "rhea") return "Only Rhea keeps Thornwick's ledger.";
+    if (GODLEE) {
+      if (!baseOpen(this.flags)) return "The lighthouse has no ledger yet.";
+      const n = Number(String(this.flags.stage ?? "").slice(1));
+      if (this.hero() !== "rhea" || (n >= 70 && n <= 99)) return "Lee is too far from home to run the lighthouse just now. Everyone there keeps working.";
+    }
+    else if (!baseOpen(this.flags)) return "Thornwick isn't yours yet.";
+    else if (this.hero() !== "rhea") return "Only Rhea keeps Thornwick's ledger.";
     this.flags.ledgerSeen = true;
     this.menu.close(); this.openPage("base"); return undefined;
   }
@@ -1313,7 +1327,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (inp.wasPressed("company")) { this.toggleCompany(); return; }
     if (inp.wasPressed("notes")) { this.toggleNotes(); return; }
     if (inp.wasPressed("menu")) { this.openMenu(); return; }
-    if (inp.wasPressed("ledger") && !GODLEE) { const why = this.openLedger(); if (why) this.toast(why); return; }
+    if (inp.wasPressed("ledger")) { const why = this.openLedger(); if (why) this.toast(why); return; }
     if (inp.wasPressed("cancel")) { this.openMenu(); return; } // B on the open world: the menu (Edge on Xbox may keep the Menu button for itself)
     const a = inp.axis();
     if (this.settle) { if (a.x || a.y) return; this.settle = false; }

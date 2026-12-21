@@ -11,7 +11,9 @@
 //
 // Flags used: base.lv.<building>, base.build (what is being built), base.work (work done on it), base.job.<id>,
 // base.make.<building> (recipe), base.made.<building> (work on it), base.day, supplies, pen.<kith id> "feed|pen|work".
-import data from "../../data/base/buildings.json";
+import lull from "../../data/base/buildings.json";
+import godlee from "../../data/godlee/buildings.json";
+import { GODLEE } from "../edition/edition";
 import { ITEMS } from "../gear/items";
 import { jobSkill, type Attrs, type Job } from "../cast/attributes";
 import { raiseDay } from "../kith/upbringing";
@@ -19,14 +21,19 @@ import { addKithXp, type Kith } from "../kith/kith";
 import { trainingDay } from "../kith/training";
 import type { Flags } from "../story/story";
 
-export interface Level { name: string; coin: number; supplies: number; work: number; gives: string; }
+export interface Level { name: string; coin: number; supplies: number; work: number; gives: string; /** God Lee: how many recruits the lighthouse needs before this can be built. */ recruits?: number; }
 export interface Building { name: string; note: string; jobs: Job[]; levels: Level[]; }
 export interface Recipe { level: number; work: number; supplies: number; in: string; }
 
+// God Lee's lighthouse has its own buildings (tools/godlee/hq.py); the rules are the same
+const data = GODLEE ? godlee : lull;
 export const BUILDINGS = data.buildings as unknown as Record<string, Building>;
+/** Where each kind of day's work is done: Thornwick's buildings, or the lighthouse's. */
+const AT = GODLEE ? { stores: "dock", kitchen: "hall", school: "yard", watch: "tower", pens: "kennel", crafts: [["workshop", "craft"], ["garden", "heal"]] as const }
+  : { stores: "stores", kitchen: "kitchen", school: "school", watch: "watch", pens: "pens", crafts: [["workshop", "craft"], ["infirmary", "heal"]] as const };
 export const BUILDING_IDS = Object.keys(BUILDINGS);
 export const RECIPES = data.recipes as Record<string, Recipe>;
-export const PENS = data.pens as { slots: number[]; breedAt: number; ringAt: number; feeds: string[][]; pens: string[][]; work: string[][] };
+export const PENS = lull.pens as { slots: number[]; breedAt: number; ringAt: number; feeds: string[][]; pens: string[][]; work: string[][] };
 
 const num = (f: Flags, k: string): number => { const v = f[k]; return typeof v === "number" ? v : 0; };
 
@@ -41,7 +48,7 @@ export const buildingFor = (job: Job): string | undefined => BUILDING_IDS.find((
 /** Every job someone can be set to: building work, plus building itself. */
 export const ALL_JOBS: Job[] = ["build", ...BUILDING_IDS.flatMap((b) => BUILDINGS[b].jobs)];
 export const JOB_NAMES: Record<string, string> = {
-  build: "Building", haul: "Hauling", trade: "Trading", forge: "Smithing", craft: "Crafting", heal: "Healing", kith: "Kith keeping",
+  build: "Building", haul: "Hauling", trade: "Trading", forge: "Smithing", craft: "Crafting", heal: "Healing", kith: GODLEE ? "Critter keeping" : "Kith keeping",
   cook: "Cooking", teach: "Teaching", records: "Keeping records", guard: "Guarding", scout: "Scouting",
 };
 
@@ -55,6 +62,7 @@ export function canRaise(f: Flags, coin: number, b: string): RaiseCheck {
   if (!next) return { ok: false, why: `The ${B.name.toLowerCase()} is as good as it gets.` };
   const building = f["base.build"];
   if (building) return { ok: false, why: `The builders are busy on the ${BUILDINGS[String(building)].name.toLowerCase()}.`, level: next };
+  if (next.recruits && num(f, "glRecruits") < next.recruits) return { ok: false, why: `Needs ${next.recruits} recruit${next.recruits === 1 ? "" : "s"} at the lighthouse; ${num(f, "glRecruits")} so far. Ask people you meet to join.`, level: next };
   if (coin < next.coin) return { ok: false, why: `Needs ${next.coin} coin; you have ${coin}.`, level: next };
   if (supplies(f) < next.supplies) return { ok: false, why: `Needs ${next.supplies} supplies; the stores hold ${supplies(f)}.`, level: next };
   return { ok: true, level: next };
@@ -82,17 +90,17 @@ export function baseDay(inp: DayInput): DayOutput {
   const by = (job: Job) => inp.workers.filter((w) => jobOf(f, w.id) === job);
   // the day that's ending: kith with a standing drill train under the keeper, then the night restores them
   const keeper0 = by("kith").sort((a, b2) => jobSkill(b2.attrs, "kith") - jobSkill(a.attrs, "kith"))[0];
-  lines.push(...trainingDay(f, inp.kith, (id) => penPlan(f, id, levelOf(f, "pens")).work, levelOf(f, "pens"), keeper0 ? jobSkill(keeper0.attrs, "kith") : 0, inp.rng));
+  lines.push(...trainingDay(f, inp.kith, (id) => penPlan(f, id, levelOf(f, AT.pens)).work, levelOf(f, AT.pens), keeper0 ? jobSkill(keeper0.attrs, "kith") : 0, inp.rng));
   f["base.day"] = day(f) + 1;
   // story countdowns ("wait.<id>": days left) run down one a day, so a scene can ask for time to have passed
   for (const k of Object.keys(f)) if (k.startsWith("wait.") && num(f, k) > 0) f[k] = num(f, k) - 1;
   const skill = (job: Job) => by(job).reduce((s, w) => s + jobSkill(w.attrs, job), 0);
   // cooks lift every other job: up to +40% at the long hall
-  const fed = 1 + Math.min(0.4, skill("cook") * 0.08 * (1 + levelOf(f, "kitchen")));
+  const fed = 1 + Math.min(0.4, skill("cook") * 0.08 * (1 + levelOf(f, AT.kitchen)));
   const work = (job: Job, b: string) => skill(job) * levelBoost(levelOf(f, b)) * fed;
 
-  const trade = Math.round(work("trade", "stores") * 9);
-  const haul = Math.round(work("haul", "stores") * 4);
+  const trade = GODLEE ? (levelOf(f, AT.stores) ? Math.round(work("trade", AT.stores) * 4) : 0) : Math.round(work("trade", AT.stores) * 9); // the lighthouse trades from Ami's dock, once it is built
+  const haul = GODLEE ? 0 : Math.round(work("haul", AT.stores) * 4);
   if (trade) { coin += trade; lines.push(`Trade brought in ${trade} coin.`); }
   if (haul) { f.supplies = supplies(f) + haul; lines.push(`Haulers brought in ${haul} supplies.`); }
 
@@ -105,8 +113,8 @@ export function baseDay(inp: DayInput): DayOutput {
   }
 
   // crafting at the workshop and the infirmary: each works on its chosen recipe until it is made
-  for (const [where, job] of [["workshop", "craft"], ["infirmary", "heal"]] as const) {
-    const r = f[`base.make.${where}`], lv = levelOf(f, where);
+  for (const [where, job] of AT.crafts) {
+    const lv = levelOf(f, where), r = f[`base.make.${where}`] ?? (GODLEE && lv ? recipesAt(f, where)[0] : undefined); // the lighthouse makes its one thing without being asked
     if (typeof r !== "string" || !r || !RECIPES[r] || lv < RECIPES[r].level) continue;
     const rec = RECIPES[r];
     let made = num(f, `base.made.${where}`) + work(job, where), n = 0;
@@ -116,13 +124,13 @@ export function baseDay(inp: DayInput): DayOutput {
   }
 
   // teachers drill those who stayed
-  const teach = work("teach", "school") * (levelOf(f, "school") ? 1 : 0);
+  const teach = work("teach", AT.school) * (levelOf(f, AT.school) ? 1 : 0);
   if (teach > 0) for (const w of inp.workers) drill[w.id] = Math.round(6 * teach);
 
   // scouts bring back finds now and then; a better watch ranges further
-  const scout = work("scout", "watch");
+  const scout = work("scout", AT.watch) * (GODLEE && !levelOf(f, AT.watch) ? 0 : 1);
   if (scout > 0 && inp.rng() < Math.min(0.8, 0.25 * scout)) {
-    const find = inp.rng() < 0.5 ? ["supplies", 6 + Math.round(scout * 4)] as const : ["coin", 10 + Math.round(scout * 8)] as const;
+    const find = !GODLEE && inp.rng() < 0.5 ? ["supplies", 6 + Math.round(scout * 4)] as const : ["coin", 10 + Math.round(scout * 8)] as const;
     if (find[0] === "coin") coin += find[1]; else f.supplies = supplies(f) + find[1];
     lines.push(`Scouts came back with ${find[1]} ${find[0]}.`);
   }
@@ -130,9 +138,9 @@ export function baseDay(inp: DayInput): DayOutput {
   // the pens: every kith at Thornwick is raised by its plan, tended by the best kith keeper
   const keeper = by("kith").sort((a, b2) => jobSkill(b2.attrs, "kith") - jobSkill(a.attrs, "kith"))[0];
   for (const k of inp.kith) {
-    const plan = penPlan(f, k.id, levelOf(f, "pens"));
+    const plan = penPlan(f, k.id, levelOf(f, AT.pens));
     raiseDay(k, { ...plan, handler: keeper?.attrs });
-    if (keeper && levelOf(f, "pens") >= PENS.ringAt) addKithXp(k, Math.round(4 * jobSkill(keeper.attrs, "kith")));
+    if (keeper && levelOf(f, AT.pens) >= (GODLEE ? 1 : PENS.ringAt)) addKithXp(k, Math.round(4 * jobSkill(keeper.attrs, "kith")));
   }
   if (inp.kith.length && !keeper) lines.push("Nobody keeps the pens: the kith are fed, but not handled.");
   return { coin, lines, drill };
@@ -145,7 +153,7 @@ export function penChoices(lv: number): { feed: string[]; pen: string[]; work: s
   const upTo = (rows: string[][]) => rows.slice(0, lv + 1).flat();
   return { feed: upTo(PENS.feeds), pen: upTo(PENS.pens), work: upTo(PENS.work) };
 }
-export const penSlots = (f: Flags): number => PENS.slots[Math.min(PENS.slots.length - 1, levelOf(f, "pens"))];
+export const penSlots = (f: Flags): number => PENS.slots[Math.min(PENS.slots.length - 1, levelOf(f, AT.pens))];
 /** The plan for a kith in the pens; anything not chosen, or not open at this level, falls back to the first choice. */
 export function penPlan(f: Flags, id: string, lv: number): { feed: string; pen: string; work: string } {
   const c = penChoices(lv), raw = String(f[`pen.${id}`] ?? "").split("|");
@@ -153,7 +161,7 @@ export function penPlan(f: Flags, id: string, lv: number): { feed: string; pen: 
   return { feed: pick(raw[0], c.feed), pen: pick(raw[1], c.pen), work: pick(raw[2], c.work) };
 }
 export function setPenPlan(f: Flags, id: string, part: "feed" | "pen" | "work", value: string): void {
-  const p = penPlan(f, id, levelOf(f, "pens")); p[part] = value; f[`pen.${id}`] = `${p.feed}|${p.pen}|${p.work}`;
+  const p = penPlan(f, id, levelOf(f, AT.pens)); p[part] = value; f[`pen.${id}`] = `${p.feed}|${p.pen}|${p.work}`;
 }
 
 // ---- crafting ---------------------------------------------------------------------------------------------

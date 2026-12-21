@@ -18,7 +18,7 @@ def stages(a, b): return [f"g{i}" for i in range(a, b + 1)]
 # join: {"chair": id} | {"auto": condition} | {"actor": actor id, "line": what they say}
 COMPANY = [
     # the council
-    dict(id="brakk", name="Brakk", role="Guard captain", row="front", skills=["r.hammer", "r.shield"], job="guard", join={"chair": "brakk"}),
+    dict(id="brakk", name="Brakk", role="Guard captain", row="front", skills=["r.hammer", "r.shield"], job="teach", join={"chair": "brakk"}),
     dict(id="marisol", name="Captain Ami", role="Strategist", row="back", skills=["r.cannon", "r.orders"], job="scout", join={"chair": "marisol"}),
     dict(id="clatter", name="Clatter", role="Spymaster", row="back", skills=["r.jingle", "r.sling"], job="scout", join={"chair": "clatter"}),
     dict(id="snooze", name="Forewoman Snooze", role="Quartermaster", row="front", skills=["r.hammer", "r.patch"], job="craft", join={"chair": "snooze"}),

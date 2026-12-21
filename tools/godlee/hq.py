@@ -1,9 +1,13 @@
 """God Lee's lighthouse works (Mathew 2026-12-20: growing the HQ is a big part of the game).
 
-Nan's ledger by the cottage door lists what the lighthouse can build. Each building needs coin AND enough recruits
-(people who have joined: flag glRecruits, counted by the game), and has up to three levels (flags hq.<id>1..3).
-What each level does is applied by the game (src/edition/hq.ts) or by the scripts here (garden, dock).
+Nan's ledger by the cottage door opens the lighthouse ledger (the base panel, src/ui/basePanel.ts, run by the rules in
+src/base/base.ts). Each building level costs coin, needs enough recruits (flag glRecruits, counted by the game), and
+then takes days of building work by whoever is set to build. Recruits who stay at the lighthouse work a job each day
+the story moves on. Levels are kept in base.lv.<id>; the game mirrors them to flags hq.<id>1..3 for the scripts here.
+What each level does is applied by the game (src/edition/hq.ts, src/base/base.ts) or by the scripts here (garden, dock).
+Writes data/godlee/buildings.json.
 """
+import json, os
 
 def stages(a, b): return [f"g{i}" for i in range(a, b + 1)]
 
@@ -25,6 +29,31 @@ BUILDINGS = [
      [(120, 3)], (16, 18)),
 ]
 
+# jobs done at each building (src/cast/attributes.ts JOBS), a line about it, and days of building work per level
+WORKS = {
+    "workshop": (["craft"], "Lee's workbench, grown into a proper workshop. Crafters here make bandages while Lee is away.", [3, 7, 12]),
+    "tower": (["scout"], "A lookout over the sea roads. Scouts here bring back coin they find, and news of what's coming.", [3, 7, 12]),
+    "yard": (["teach"], "A ring of sand and practice posts. Teachers here drill everyone who stays at the lighthouse.", [3, 6, 11]),
+    "kennel": (["kith"], "Warm straw, water bowls and room to run. A keeper here raises the critters who stay home.", [2, 6, 10]),
+    "hall": (["cook"], "A long table under the lamp, and a kitchen that never goes cold. A good cook lifts everybody's work.", [5, 10]),
+    "garden": (["heal"], "Mint, thyme and feverfew in rows. Healers here make honey salve.", [2, 5, 9]),
+    "dock": (["trade"], "A jetty for Captain Ami's boat. Traders here sell what the lighthouse makes for coin.", [4]),
+}
+RECIPES = {"bandage": {"level": 1, "work": 4, "supplies": 0, "in": "workshop"}, "salve": {"level": 1, "work": 5, "supplies": 0, "in": "garden"}}
+
+
+def write_buildings():
+    out = {}
+    for bid, name, gives, levels, _ in BUILDINGS:
+        jobs, note, work = WORKS[bid]
+        lv = [dict(name="Not built yet", coin=0, supplies=0, work=0, gives="Nothing yet.")]
+        for k, (coin, need) in enumerate(levels):
+            lv.append(dict(name=name if len(levels) == 1 else f"{name}, level {k + 1}", coin=coin, supplies=0, work=work[k], recruits=need, gives=gives[k]))
+        out[bid] = dict(name=name, note=note, jobs=jobs, levels=lv)
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "godlee", "buildings.json")
+    with open(path, "w") as f: json.dump({"buildings": out, "recipes": RECIPES}, f, indent=1); f.write("\n")
+
+
 HQ_STAGES = stages(30, 69) + stages(100, 110)
 # Ami's boat: where it lands in each land, and which stages mean Lee has been there
 DOCK = [("gl-puddlebrook", "Puddlebrook", 16, 12, 30), ("gl-cloudspire", "Cloudspire", 16, 21, 30),
@@ -37,26 +66,15 @@ def add(G):
     S, actors, actor = G["S"], G["actors"], G["actor"]
     LH = "gl-lighthouse"
 
-    opts = []
-    for bid, name, gives, levels, _ in BUILDINGS:
-        for k, (coin, need) in enumerate(levels, 1):
-            when = {"not": f"hq.{bid}{k}"}
-            if k > 1: when["flag"] = f"hq.{bid}{k - 1}"
-            label = f"{name}{'' if len(levels) == 1 else f' (level {k})'}: {coin} coin, needs {need} recruit{'s' if need != 1 else ''}"
-            opts.append(dict(label=label, hint=gives[k - 1], when=when, do=[
-                iff({"atLeast": {"glRecruits": need}}, [
-                    {"pay": coin, "then": [sett(**{f"hq.{bid}{k}": True}), {"add": {"glBuilt": 1}},
-                                           toast(f"Built: {name}{'' if len(levels) == 1 else f' level {k}'}! {gives[k - 1]}")],
-                     "else": [n("Not enough coin yet. Traders, Brain Sparks and fights all earn coin.")]},
-                ], [n(f"The {name.lower()} needs {need} recruit{'s' if need != 1 else ''} to build and run it. Ask people you meet to join the lighthouse.")]),
-            ]))
-    opts.append(dict(label="Not now", do=[]))
+    write_buildings()
     S["hqWorks"] = [
-        n("Nan's ledger: everything the lighthouse could be. Every building costs coin, and needs enough people to run it."),
-        n("Recruits so far: they join when they take a council chair, when Lee helps their town, or when he asks them."),
-        choose("What should the lighthouse build?", *opts),
+        iff({"flag": "glLedgerTold"}, [], [
+            n("Nan's ledger: everything the lighthouse could be. A building costs coin, needs enough people, and takes days to build."),
+            n("Friends who stay at the lighthouse work each day: building, trading, crafting, teaching. Jobs are on the ledger's second page."),
+            sett(glLedgerTold=True)]),
+        {"menu": "base"},
     ]
-    actors.append(actor("hq-works", LH, 10, 6, "glint", [run("hqWorks")], {"stage": HQ_STAGES, "flag": "chair.nan"}, "Nan's ledger: build"))
+    actors.append(actor("hq-works", LH, 10, 6, "glint", [run("hqWorks")], {"stage": HQ_STAGES, "flag": "chair.nan"}, "Nan's ledger"))
 
     # markers for what's been built (a glint with the building's name; the garden and dock do things when used)
     for bid, name, gives, levels, at in BUILDINGS:

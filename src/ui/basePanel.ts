@@ -55,10 +55,13 @@ export interface BaseHost {
   attend(k: Kith, d: Drill, done: (o: Outcome) => void): void;
 }
 
-const TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads"] as const;
+import { GODLEE } from "../edition/edition";
+const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads"] as const;
+// God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
+const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People"] : ALL_TABS;
 /** What each page is called on screen, and what it is for, in plain words. */
-const TAB_NAMES: Record<(typeof TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: "Kith pens", Train: "Training", Make: "Workshop", Roads: "Expeditions" };
-const TAB_HELP: Record<(typeof TABS)[number], string> = {
+const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: "Kith pens", Train: "Training", Make: "Workshop", Roads: "Expeditions" };
+const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Party: "Choose who travels with Rhea. Everyone you leave behind waits at Thornwick, where you can give them a job.",
   Works: "Build and improve Thornwick's buildings. Each one opens new jobs and new things to make.",
   People: "Give work to the people staying at Thornwick. The work gets done each day that passes.",
@@ -179,7 +182,7 @@ export class BasePanel {
         const b = BUILDING_IDS[this.i], c = canRaise(f, g.coin, b);
         if (!c.ok) { this.msg = c.why ?? ""; sfx.bump(); return; }
         g.coin = startRaise(f, g.coin, b); sfx.pickup();
-        this.msg = `Building the ${c.level!.name.toLowerCase()}: ${c.level!.work} days of building work. Set people to Building on the People page.`;
+        this.msg = GODLEE ? `Building the ${c.level!.name.toLowerCase()}. Friends set to Building (Jobs page) work on it each day.` : `Building the ${c.level!.name.toLowerCase()}: ${c.level!.work} days of building work. Set people to Building on the People page.`;
         return;
       }
       case "People": {
@@ -337,7 +340,7 @@ export class BasePanel {
 
   private draw(): void {
     // the first look at a page that runs on its own rules gets its "How it works" card (over the ledger)
-    const teachTab: Partial<Record<(typeof TABS)[number], string>> = { Forge: "gear", Pens: "pens", Train: "training", Roads: "roads" };
+    const teachTab: Partial<Record<(typeof ALL_TABS)[number], string>> = { Forge: "gear", Pens: "pens", Train: "training", Roads: "roads" };
     const lesson = teachTab[TABS[this.tab]]; if (lesson) teach(this.host.game, lesson);
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
     const w = this.w, h = this.h, tall = h > w, W = Math.min(780, w - 16), H = Math.min(tall ? 1100 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
@@ -345,8 +348,8 @@ export class BasePanel {
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // title: what this is
-    this.text("\u{1F4D6}  Thornwick ledger", x0 + 16, y0 + 10, small ? 18 : 22, "#f0c060", true);
-    const sub = this.text(small ? "Your home base" : "Your home base: party, buildings, jobs, weapons and kith", 0, y0 + (small ? 14 : 16), small ? 11 : 13, "#a89a80"); sub.x = x0 + W - sub.width - 16;
+    this.text(GODLEE ? "\u{1F4D6}  The lighthouse ledger" : "\u{1F4D6}  Thornwick ledger", x0 + 16, y0 + 10, small ? 18 : 22, "#f0c060", true);
+    const sub = this.text(small || GODLEE ? "Your home base" : "Your home base: party, buildings, jobs, weapons and kith", 0, y0 + (small ? 14 : 16), small ? 11 : 13, "#a89a80"); sub.x = x0 + W - sub.width - 16;
     const perRow = small ? 4 : TABS.length, tw = (W - 24) / perRow, rowsH = Math.ceil(TABS.length / perRow) * 40 - 6;
     TABS.forEach((t, i) => {
       const tx = x0 + 12 + (i % perRow) * tw, ty = y0 + 44 + Math.floor(i / perRow) * 40, on = i === this.tab;
@@ -358,7 +361,7 @@ export class BasePanel {
     const help = this.text(`${TAB_HELP[TABS[this.tab]]}  (${device.taps ? "The Guide explains" : `${keyFor("guide")}:`} how it all works)`, x0 + 16, y0 + 44 + rowsH + 8, fs, "#fff4dc", false, W - 32);
     // what Thornwick holds
     const building = this.f["base.build"];
-    const status = `Coin ${g.coin}   ·   Supplies ${supplies(this.f)}   ·   Day ${Number(this.f["base.day"] ?? 0)}${building ? `   ·   Building: ${BUILDINGS[String(building)].name} (${Number(this.f["base.work"] ?? 0)} / ${BUILDINGS[String(building)].levels[levelOf(this.f, String(building)) + 1]?.work ?? 0})` : ""}`;
+    const status = `Coin ${g.coin}   ·   ${GODLEE ? `Recruits ${Number(this.f.glRecruits ?? 0)}` : `Supplies ${supplies(this.f)}`}   ·   Day ${Number(this.f["base.day"] ?? 0)}${building ? `   ·   Building: ${BUILDINGS[String(building)].name} (${Number(this.f["base.work"] ?? 0)} / ${BUILDINGS[String(building)].levels[levelOf(this.f, String(building)) + 1]?.work ?? 0})` : ""}`;
     const squeeze = short && touch; help.visible = !squeeze; // a short phone screen: the Guide has the words; the page needs the room
     const st = this.text(status, x0 + 16, squeeze ? help.y - 2 : help.y + help.height + 6, fs - 2, "#e0c070", true, W - 32);
     const top = st.y + st.height + 12;
@@ -430,7 +433,7 @@ export class BasePanel {
     const f = this.f, g = this.host.game;
     this.list([...BUILDING_IDS.map((id) => ({ label: BUILDINGS[id].name, sub: BUILDINGS[id].levels[levelOf(f, id)].name })), { label: "Let a day pass", sub: "Wait here while they work" }], b, listW, fs, "");
     const id = BUILDING_IDS[this.i];
-    if (!id) { this.text("Stay a day at Thornwick: everyone at work does a day's work, and kith in the pens are raised. The story waits for you.", b.x + listW + 18, b.y, fs, "#d8ccb4", false, b.w - listW - 18); return; }
+    if (!id) { this.text(GODLEE ? "Wait a day at the lighthouse: everyone with a job does a day's work. Away from home, a day passes each time the story moves on." : "Stay a day at Thornwick: everyone at work does a day's work, and kith in the pens are raised. The story waits for you.", b.x + listW + 18, b.y, fs, "#d8ccb4", false, b.w - listW - 18); return; }
     const B = BUILDINGS[id], lv = levelOf(f, id), next = B.levels[lv + 1], x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     y += this.text(`${B.name}: ${B.levels[lv].name}`, x, y, fs + 5, "#fff4dc", true, w).height + 6;
@@ -440,7 +443,7 @@ export class BasePanel {
     if (next) {
       y += this.text(`Next: ${next.name}`, x, y, fs + 1, "#e0c070", true, w).height + 4;
       y += this.text(next.gives, x, y, fs - 1, "#d8ccb4", false, w).height + 4;
-      y += this.text(`Costs ${next.coin} coin and ${next.supplies} supplies, then ${next.work} days of building work.`, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
+      y += this.text(GODLEE ? `Costs ${next.coin} coin and needs ${next.recruits ?? 0} recruit${next.recruits === 1 ? "" : "s"}. Then the builders need to do ${next.work} work on it: more builders, fewer days.` : `Costs ${next.coin} coin and ${next.supplies} supplies, then ${next.work} days of building work.`, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
       const c = canRaise(f, g.coin, id);
       this.text(c.ok ? say("Enter to start building it.", "Tap it again to start building it.") : c.why ?? "", x, y, fs - 1, c.ok ? "#cfe8b0" : "#e8b8a0", false, w);
     } else this.text("Built as far as it goes.", x, y, fs - 1, "#bfae8e");
@@ -448,7 +451,7 @@ export class BasePanel {
 
   private drawPeople(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const f = this.f, ids = this.host.staying();
-    this.list(ids.map((id) => ({ label: this.name(id), sub: JOB_NAMES[jobOf(f, id) ?? ""] ?? "Resting" })), b, listW, fs, "Nobody is staying at Thornwick: everyone recruited is travelling with you.");
+    this.list(ids.map((id) => ({ label: this.name(id), sub: JOB_NAMES[jobOf(f, id) ?? ""] ?? "Resting" })), b, listW, fs, GODLEE ? "Nobody is at the lighthouse yet. Friends who join and don't travel with Lee work here." : "Nobody is staying at Thornwick: everyone recruited is travelling with you.");
     const id = ids[this.i]; if (!id) return;
     const a = this.attrs(id), x = b.x + listW + 18, w = b.w - listW - 18, best = bestJob(a), now = jobOf(f, id);
     let y = b.y;

@@ -1,0 +1,274 @@
+{
+ "buildings": {
+  "workshop": {
+   "name": "Workshop",
+   "note": "Lee's workbench, grown into a proper workshop. Crafters here make bandages while Lee is away.",
+   "jobs": [
+    "craft"
+   ],
+   "levels": [
+    {
+     "name": "Not built yet",
+     "coin": 0,
+     "supplies": 0,
+     "work": 0,
+     "gives": "Nothing yet."
+    },
+    {
+     "name": "Workshop, level 1",
+     "coin": 80,
+     "supplies": 0,
+     "work": 3,
+     "recruits": 2,
+     "gives": "Lee's gadgets hit 15% harder."
+    },
+    {
+     "name": "Workshop, level 2",
+     "coin": 180,
+     "supplies": 0,
+     "work": 7,
+     "recruits": 5,
+     "gives": "Gadgets hit 30% harder."
+    },
+    {
+     "name": "Workshop, level 3",
+     "coin": 320,
+     "supplies": 0,
+     "work": 12,
+     "recruits": 9,
+     "gives": "Gadgets hit 45% harder."
+    }
+   ]
+  },
+  "tower": {
+   "name": "Watchtower",
+   "note": "A lookout over the sea roads. Scouts here bring back coin they find, and news of what's coming.",
+   "jobs": [
+    "scout"
+   ],
+   "levels": [
+    {
+     "name": "Not built yet",
+     "coin": 0,
+     "supplies": 0,
+     "work": 0,
+     "gives": "Nothing yet."
+    },
+    {
+     "name": "Watchtower, level 1",
+     "coin": 100,
+     "supplies": 0,
+     "work": 3,
+     "recruits": 3,
+     "gives": "Lee sees every foe's plan in every fight."
+    },
+    {
+     "name": "Watchtower, level 2",
+     "coin": 200,
+     "supplies": 0,
+     "work": 7,
+     "recruits": 6,
+     "gives": "Enemy armies come in weaker (their officers are scouted)."
+    },
+    {
+     "name": "Watchtower, level 3",
+     "coin": 350,
+     "supplies": 0,
+     "work": 12,
+     "recruits": 10,
+     "gives": "Enemy armies come in weaker still."
+    }
+   ]
+  },
+  "yard": {
+   "name": "Training yard",
+   "note": "A ring of sand and practice posts. Teachers here drill everyone who stays at the lighthouse.",
+   "jobs": [
+    "teach"
+   ],
+   "levels": [
+    {
+     "name": "Not built yet",
+     "coin": 0,
+     "supplies": 0,
+     "work": 0,
+     "gives": "Nothing yet."
+    },
+    {
+     "name": "Training yard, level 1",
+     "coin": 70,
+     "supplies": 0,
+     "work": 3,
+     "recruits": 2,
+     "gives": "Friends who travel with Lee fight two levels above him."
+    },
+    {
+     "name": "Training yard, level 2",
+     "coin": 160,
+     "supplies": 0,
+     "work": 6,
+     "recruits": 5,
+     "gives": "Four levels above."
+    },
+    {
+     "name": "Training yard, level 3",
+     "coin": 300,
+     "supplies": 0,
+     "work": 11,
+     "recruits": 8,
+     "gives": "Six levels above."
+    }
+   ]
+  },
+  "kennel": {
+   "name": "Critter kennel",
+   "note": "Warm straw, water bowls and room to run. A keeper here raises the critters who stay home.",
+   "jobs": [
+    "kith"
+   ],
+   "levels": [
+    {
+     "name": "Not built yet",
+     "coin": 0,
+     "supplies": 0,
+     "work": 0,
+     "gives": "Nothing yet."
+    },
+    {
+     "name": "Critter kennel, level 1",
+     "coin": 60,
+     "supplies": 0,
+     "work": 2,
+     "recruits": 1,
+     "gives": "A travelling critter fights four levels stronger."
+    },
+    {
+     "name": "Critter kennel, level 2",
+     "coin": 150,
+     "supplies": 0,
+     "work": 6,
+     "recruits": 4,
+     "gives": "Eight levels stronger."
+    },
+    {
+     "name": "Critter kennel, level 3",
+     "coin": 280,
+     "supplies": 0,
+     "work": 10,
+     "recruits": 8,
+     "gives": "Twelve levels stronger."
+    }
+   ]
+  },
+  "hall": {
+   "name": "Council hall",
+   "note": "A long table under the lamp, and a kitchen that never goes cold. A good cook lifts everybody's work.",
+   "jobs": [
+    "cook"
+   ],
+   "levels": [
+    {
+     "name": "Not built yet",
+     "coin": 0,
+     "supplies": 0,
+     "work": 0,
+     "gives": "Nothing yet."
+    },
+    {
+     "name": "Council hall, level 1",
+     "coin": 150,
+     "supplies": 0,
+     "work": 5,
+     "recruits": 4,
+     "gives": "Two council calls a fight instead of one."
+    },
+    {
+     "name": "Council hall, level 2",
+     "coin": 300,
+     "supplies": 0,
+     "work": 10,
+     "recruits": 8,
+     "gives": "Three council calls a fight."
+    }
+   ]
+  },
+  "garden": {
+   "name": "Herb garden",
+   "note": "Mint, thyme and feverfew in rows. Healers here make honey salve.",
+   "jobs": [
+    "heal"
+   ],
+   "levels": [
+    {
+     "name": "Not built yet",
+     "coin": 0,
+     "supplies": 0,
+     "work": 0,
+     "gives": "Nothing yet."
+    },
+    {
+     "name": "Herb garden, level 1",
+     "coin": 50,
+     "supplies": 0,
+     "work": 2,
+     "recruits": 1,
+     "gives": "Pick 20 coin of herbs once each chapter."
+    },
+    {
+     "name": "Herb garden, level 2",
+     "coin": 120,
+     "supplies": 0,
+     "work": 5,
+     "recruits": 4,
+     "gives": "40 coin and a salve."
+    },
+    {
+     "name": "Herb garden, level 3",
+     "coin": 220,
+     "supplies": 0,
+     "work": 9,
+     "recruits": 7,
+     "gives": "60 coin and two salves."
+    }
+   ]
+  },
+  "dock": {
+   "name": "Ami's dock",
+   "note": "A jetty for Captain Ami's boat. Traders here sell what the lighthouse makes for coin.",
+   "jobs": [
+    "trade"
+   ],
+   "levels": [
+    {
+     "name": "Not built yet",
+     "coin": 0,
+     "supplies": 0,
+     "work": 0,
+     "gives": "Nothing yet."
+    },
+    {
+     "name": "Ami's dock",
+     "coin": 120,
+     "supplies": 0,
+     "work": 4,
+     "recruits": 3,
+     "gives": "Captain Ami's boat sails Lee to any land he has been to, and back."
+    }
+   ]
+  }
+ },
+ "recipes": {
+  "bandage": {
+   "level": 1,
+   "work": 4,
+   "supplies": 0,
+   "in": "workshop"
+  },
+  "salve": {
+   "level": 1,
+   "work": 5,
+   "supplies": 0,
+   "in": "garden"
+  }
+ }
+}

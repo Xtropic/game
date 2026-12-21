@@ -65,7 +65,7 @@ interface Member { id: string; name: string; kith: boolean; unit: string; travel
 
 const CAP_TEX = new Map<string, Texture>();
 // God Lee has no Thornwick or nations; it has Lee's cap, the halo he wears in his God Lee forms
-const TABS: readonly string[] = GODLEE ? ["Party", "Gear", "Items", "Cap", "Guide", "Settings", "Save"] : ["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Settings", "Save"];
+const TABS: readonly string[] = GODLEE ? ["Party", "Gear", "Items", "Thornwick", "Cap", "Guide", "Settings", "Save"] : ["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Settings", "Save"];
 /** Pages with a list to pick from (they get the band on a narrow upright screen). */
 const LISTED = new Set<string>(["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Cap"]);
 const ACTIONS = ["Send an envoy", "Send a gift", "Make demands", "Seal the pact", "March on them"] as const;
@@ -296,10 +296,18 @@ export class GameMenu {
 
   private drawThornwick(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const f = this.host.game.flags, open = !!f["base.open"];
-    this.list([{ label: "Open the ledger", sub: open ? "Works, people, forge, pens, roads" : "Not yet" }], b, listW, fs, "");
+    this.list([{ label: "Open the ledger", sub: open ? (GODLEE ? "Buildings and jobs" : "Works, people, forge, pens, roads") : "Not yet" }], b, listW, fs, "");
     const x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     const line = (t: string, size: number, fill: string, bold = false, gap = 6) => { y += this.text(t, x, y, size, fill, bold, w).height + gap; };
+    if (GODLEE) {
+      line("The lighthouse ledger", fs + 6, "#fff4dc", true, 8);
+      if (!open) { line("Once the lighthouse has a keeper's council, Nan keeps a ledger of it: what is built, and who works where.", fs - 1, "#d8ccb4"); return; }
+      line("Nan's book of the lighthouse: what to build next, and the job each friend does while Lee is away. A day's work is done each time the story moves on.", fs - 1, "#d8ccb4");
+      const bl = f["base.build"]; line(`Coin ${this.host.game.coin}  ·  Recruits ${Number(f.glRecruits ?? 0)}${bl ? `  ·  Building: ${String(bl)}` : "  ·  Nothing being built"}`, fs - 1, "#e0c070");
+      if (this.focus !== "tabs" && !this.msg) this.msg = say("Enter opens the lighthouse ledger.", "Tap it again to open the lighthouse ledger.");
+      return;
+    }
     line("Thornwick's ledger", fs + 6, "#fff4dc", true, 8);
     if (!open) { line("Once Thornwick is yours, Dorrit keeps a ledger of it: what it holds, who works where, what is being built.", fs - 1, "#d8ccb4"); return; }
     line("Dorrit's book of everything Thornwick holds: buildings and what they cost, who works where, the forge, the kith pens and breeding, things to make, and kith sent out on the roads.", fs - 1, "#d8ccb4");
@@ -515,7 +523,7 @@ export class GameMenu {
       const tx = x0 + 12 + (i % perRow) * tw, ty = y0 + 10 + Math.floor(i / perRow) * (tabH + 6), on = i === this.tab;
       if (perRow < TABS.length && !on) this.view.addChild(new Graphics().roundRect(tx, ty, tw - 6, tabH, 5).fill({ color: 0x221a12, alpha: 0.95 }).roundRect(tx, ty, tw - 6, tabH, 5).stroke({ color: 0x4a3c28, width: 1 }));
       this.hit(tx, ty, tw - 6, tabH, () => { this.tab = i; this.i = 0; this.focus = "list"; }, on, on && this.focus === "tabs" ? 0x5a4422 : SEL);
-      const label = new Text({ text: t, style: serif(small ? (perRow < TABS.length ? 14 : W < 420 ? 11 : 13) : 17, on ? "#fff4dc" : "#a89a80", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + tabH / 2; this.view.addChild(label);
+      const label = new Text({ text: GODLEE && t === "Thornwick" ? "Lighthouse" : t, style: serif(small ? (perRow < TABS.length ? 14 : W < 420 ? 11 : 13) : 17, on ? "#fff4dc" : "#a89a80", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + tabH / 2; this.view.addChild(label);
     });
     const short = h < 520, footH = touch ? (short ? 46 : 74) : 46;
     let body = { x: x0 + 14, y: y0 + 22 + rowsH, w: W - 28, h: H - 22 - rowsH - footH };
