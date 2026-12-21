@@ -14,15 +14,15 @@ def stages(a, b): return [f"g{i}" for i in range(a, b + 1)]
 # id, name, what it does per level, [(coin, recruits needed), ...], where its marker stands on the headland
 BUILDINGS = [
     ("workshop", "Workshop", ["Lee's gadgets hit 15% harder.", "Gadgets hit 30% harder.", "Gadgets hit 45% harder."],
-     [(80, 2), (180, 5), (320, 9)], (25, 8)),
+     [(80, 2), (180, 5), (320, 9)], (25, 9)),
     ("tower", "Watchtower", ["Lee sees every foe's plan in every fight.", "Enemy armies come in weaker (their officers are scouted).", "Enemy armies come in weaker still."],
      [(100, 3), (200, 6), (350, 10)], (27, 5)),
     ("yard", "Training yard", ["Friends who travel with Lee fight two levels above him.", "Four levels above, and a third friend can travel with Lee.", "Six levels above."],
      [(70, 2), (160, 5), (300, 8)], None),
     ("kennel", "Critter kennel", ["A travelling critter fights four levels stronger.", "Eight levels stronger.", "Twelve levels stronger."],
-     [(60, 1), (150, 4), (280, 8)], (5, 9)),
+     [(60, 1), (150, 4), (280, 8)], (6, 13)),
     ("hall", "Council hall", ["Two council calls a fight instead of one.", "Three council calls a fight."],
-     [(150, 4), (300, 8)], None),
+     [(150, 4), (300, 8)], (13, 14)),
     ("garden", "Herb garden", ["Pick 20 coin of herbs once each chapter.", "40 coin and a salve.", "60 coin and two salves."],
      [(50, 1), (120, 4), (220, 7)], (22, 4)),
     ("dock", "Ami's dock", ["Captain Ami's boat sails Lee to any land he has been to, and back."],

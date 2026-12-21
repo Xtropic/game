@@ -246,7 +246,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
 export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 2 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
 const SPARE_SPOTS: [number, number][] = [[206, 130], [246, 92], [182, 128], [252, 116], [158, 110], [230, 82]];
 export function muster(units: Unit[]): number {
-  const foes = units.filter((u) => u.side === "foe"), takers = units.filter((u) => u.side === "ally" && !u.bonded).length;
+  const foes = units.filter((u) => u.side === "foe"), takers = units.filter((u) => u.side === "ally" && !u.bonded && !(GODLEE && u.kith)).length; // God Lee: a critter at Lee's side never makes the foes stronger
   if (!foes.length || takers <= MUSTER.base) return 1;
   const named = (n: string) => foes.filter((f) => f.name === n).length;
   // the rank and file: anyone there's more than one of, or in a wild pack the least of them (never a pack's leader)

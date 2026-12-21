@@ -653,7 +653,7 @@ export class ExploreScene implements Scene, StoryHost {
   private works = "";
   /** Redraws Thornwick in place when a building has gone up while Rhea is standing in it. */
   private rebuildWorks(): void {
-    if (this.map?.file.id !== "thornwick" || worksKey(this.flags) === this.works) return;
+    if ((this.map?.file.id !== "thornwick" && this.map?.file.id !== "gl-lighthouse") || worksKey(this.flags) === this.works) return;
     const p = this.player; this.load("thornwick", p.x, p.y, p.facing);
   }
   /** A day of work at Thornwick; returns the first lines of its report. */
@@ -990,7 +990,7 @@ export class ExploreScene implements Scene, StoryHost {
         // experience: every foe beaten, shared in full by each cast member who fought
         const xp = s.units.filter((u) => u.side === "foe").reduce((n, u) => n + xpForFoe(u.stats ? u.level : undefined), 0);
         const ups = s.units.filter((u) => u.side === "ally" && u.cast).flatMap((u) => this.game.giveXp(u.cast!, xp, u.name));
-        const purse = s.units.filter((u) => u.side === "foe").reduce((n, u) => n + coinForFoe(u.stats ? u.level : undefined, !!u.species || !!u.kith), 0);
+        const purse = def.practice ? 0 : s.units.filter((u) => u.side === "foe").reduce((n, u) => n + coinForFoe(u.stats ? u.level : undefined, !!u.species || !!u.kith), 0);
         if (purse) { this.game.coin += purse; ups.push(`You take ${purse} coin from the field.`); }
         // owned kith that fought learn from what they did, and grow
         for (const u of s.units) if (u.side === "ally" && u.kith && this.game.kith[u.id]) ups.push(...this.game.kithFought(u.id, s.deeds[u.id], xp));
@@ -1419,6 +1419,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.painted.update(dt, t);
       const stage = String(this.flags.stage ?? ""), lit = this.flags.light === "dusk" || this.flags.light === "night";
       this.painted.setWellBroken(!!this.flags.glWellBroken);
+      this.painted.setBuilt((k) => !!this.flags[k]);
       this.painted.setFestival(lit && ["g3", "g4", "g5", "g6", "g7", "g108"].includes(stage), lit && (stage === "g3" || stage === "g108")); // g108: the second Lantern Night
       const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
         const f = this.figFor(sp, look); if (!f) return;

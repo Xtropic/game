@@ -25,8 +25,17 @@ export const WORKS: Record<string, Mark[][]> = {
   watch: [[], [[11, 13, "G"], [17, 14, "G"]], [[11, 13, "G"], [17, 14, "G"], [10, 14, "B"]]],
 };
 
+/** God Lee's lighthouse: the ground each building stands on (roof and wall tiles), once it is built. */
+const solid = (x0: number, x1: number, y0: number): Mark[] => { const out: Mark[] = []; for (let x = x0; x <= x1; x++) out.push([x, y0, "H"], [x, y0 + 1, "h"]); return out; };
+export const GL_WORKS: Record<string, Mark[]> = { workshop: solid(24, 26, 7), kennel: solid(5, 7, 11), garden: solid(21, 23, 2), hall: solid(12, 14, 12) };
+
 /** Thornwick's map with the works built so far drawn in. Other maps come back unchanged. */
 export function withWorks(file: MapFile, f: Flags): MapFile {
+  if (file.id === "gl-lighthouse") {
+    const rows = file.rows.map((r) => [...r]);
+    for (const [b, marks] of Object.entries(GL_WORKS)) if (levelOf(f, b) || f[`hq.${b}1`]) for (const [x, y, ch] of marks) if (rows[y]?.[x] !== undefined) rows[y][x] = ch;
+    return { ...file, rows: rows.map((r) => r.join("")) };
+  }
   if (file.id !== "thornwick") return file;
   const rows = file.rows.map((r) => [...r]), legend = { ...file.legend };
   for (const [ch, kind] of Object.entries(LEGEND)) if (!legend[ch]) legend[ch] = kind;
@@ -38,4 +47,4 @@ export function withWorks(file: MapFile, f: Flags): MapFile {
 }
 
 /** A short key for what's been built, so the map is only rebuilt when something changes. */
-export const worksKey = (f: Flags): string => Object.keys(WORKS).map((b) => levelOf(f, b)).join("");
+export const worksKey = (f: Flags): string => [...Object.keys(WORKS), ...Object.keys(GL_WORKS)].map((b) => levelOf(f, b)).join("");

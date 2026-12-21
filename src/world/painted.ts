@@ -19,6 +19,9 @@ export interface PaintedDef {
   /** Festival dressing (Lantern Night): strings of paper lanterns between these points, and a crowd. */
   lanterns?: [number, number, number, number][];
   crowd?: { file: string; x: number; y: number; h: number; flip?: boolean; tint?: string }[];
+  /** God Lee's lighthouse works: a painted building (in this place's folder) shown once its flag is set; x is its
+   *  middle and y its front edge, in tiles; h its height in tiles. */
+  builds?: { flag: string; file: string; x: number; y: number; h: number }[];
 }
 interface RigInfo { w: number; h: number; crotch: number; knee: number; split: number; bot: number; stance?: { hipL?: number; hipR?: number; L?: number; R?: number; flip?: number;
   /** A leg the painting has shorter (its sole above the other's): its thigh is drawn this many px longer. */ extendL?: number; extendR?: number;
@@ -275,8 +278,18 @@ export class PaintedPlace {
       this.anim.push((_dt, t) => { body.y = -Math.max(0, Math.sin(t * 3 + ph)) * 0.6; }); // bobbing, cheering
       this.crowd.push(v); this.depth.push({ view: v, feet: v.y });
     }
+    // the lighthouse works: each building stands once it is built (setBuilt)
+    const bt = await Promise.all((d.builds ?? []).map((b) => Assets.load<Texture>(base + b.file)));
+    (d.builds ?? []).forEach((b, i) => {
+      const sp = new Sprite(bt[i]); sp.anchor.set(0.5, 1); const k = (b.h * sy) / bt[i].height; sp.scale.set(k);
+      sp.position.set(b.x * sx, b.y * sy); sp.visible = false; this.builds.push({ flag: b.flag, view: sp }); this.depth.push({ view: sp, feet: sp.y });
+    });
     this.ready = true;
   }
+
+  private builds: { flag: string; view: Sprite }[] = [];
+  /** Shows the buildings whose flags are set. */
+  setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = has(b.flag); }
 
   private wellSprite: Sprite | null = null;
   /** God Lee: after Lee's Burst the old well lies broken (a prop takes its place) until it is rebuilt. */
