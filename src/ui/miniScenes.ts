@@ -173,7 +173,7 @@ export class WhyScene extends MiniScene {
       if (i >= 0) {
         const step = w.step;
         this.wasRight = w.pick(i, this.clock);
-        this.said = this.wasRight ? `Lee: "${step.right}"` : `Jude: "You MADE THAT UP!"\nLee: "...Fine. ${step.right}"`;
+        this.said = this.wasRight ? `Lee: "${step.right}"` : `Jude: "Poppycock! You MADE THAT UP, old bean!"\nLee: "...Fine. ${step.right}"`;
         this.wasRight ? sfx.pickup() : sfx.miss();
         this.phase = "said"; this.sel.i = 0;
       }
@@ -190,12 +190,12 @@ export class WhyScene extends MiniScene {
     g.roundRect(W * 0.12 - 34, H * 0.27 + 36, 68, 50, 10).fill(0xc83a2a); // red jumper
     this.hideList();
     if (this.phase === "intro") {
-      this.intro("JUDE'S WHY CHAIN", "Jude asks why, again and again.\nPick the TRUE answer each time.");
+      this.intro("JUDE'S WHY CHAIN", "Jude must know how EVERYTHING works.\nPick the TRUE answer each time.");
       this.place(); return;
     }
     if (this.phase === "over") {
       const r = w.rank();
-      this.hud.text = `${w.right} of ${w.total} true answers.${r >= 4 ? "\nJude has fallen fast asleep against Charlee. You win." : r >= 2 ? "\nJude: \"Bap banap.\"" : "\nJude: \"You made lots up!\""}\nRank: ${rankName(r)}\n\n${this.press()} to finish`;
+      this.hud.text = `${w.right} of ${w.total} true answers.${r >= 4 ? "\nJude knights you on the spot. You win." : r >= 2 ? "\nJude: \"Jolly good show, old chap.\"" : "\nJude: \"Utter tosh, old bean! Heaps of it!\""}\nRank: ${rankName(r)}\n\n${this.press()} to finish`;
       this.foot.text = ""; this.place(); this.hud.y = H * 0.25; return;
     }
     const step = w.done ? null : w.step;

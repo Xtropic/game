@@ -96,12 +96,18 @@ def add(G):
                opt("Not now", [say("pottle", "Hmm.")])),
     ]
     S["bsJude"] = [
-        say("jude", "Lee! Lee! Why? Why? Why?"),
-        say(LEE, "Why what?"),
-        say("jude", "EVERYTHING."),
+        iff({"not": "glJudeTrap"}, [
+            say("jude", "Psst. Lee. I dug a trap for the old boy. Behind the beans."),
+            say("jude", "He thought it was a golf hole and putted into it."),
+            say("jude", "Now he says it's the best hole in the county. Bother!"),
+            sett(glJudeTrap=True),
+        ]),
+        say("jude", "Lee, old chap! I have questions. Frightfully important ones."),
+        say(LEE, "About what?"),
+        say("jude", "EVERYTHING. A ruler must know how it all works."),
         choose("Jude has his why face on.",
                opt("Play Jude's Why Chain", [{"minigame": "why"}]),
-               opt("Not now", [say("jude", "Why not?")])),
+               opt("Not now", [say("jude", "Very well. Toodle-pip, then.")])),
     ]
     S["findLifeboat"] = [
         n("Hung on a peg in the net loft: a thick yellow woolly hat with LIFEBOAT knitted round the brim."),

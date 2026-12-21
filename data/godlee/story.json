@@ -1677,11 +1677,11 @@
    "talk": [
     {
      "say": "jude",
-     "text": "\"Do the light! Do it on my head!\""
+     "text": "\"I say, Lee! The sparkly light! On my head, pronto!\""
     },
     {
      "say": "",
-     "text": "Lee makes a tiny Spark hop onto Jude's hair. Jude screams with joy."
+     "text": "Lee makes a tiny Spark hop onto Jude's hair. Jude whoops like a lord at a fireworks display."
     },
     {
      "run": "bsJude"
@@ -3158,7 +3158,7 @@
    "talk": [
     {
      "say": "jude",
-     "text": "\"Bap banap! BAP BANAP!\""
+     "text": "\"I say, Lee! BAP BANAP! Tally-ho!\""
     },
     {
      "run": "bsJude"
@@ -3243,7 +3243,15 @@
    "talk": [
     {
      "say": "jude",
-     "text": "\"Why is it cracking? Why? WHY?\""
+     "text": "\"I've claimed this egg for the Crown, Lee, old chap.\""
+    },
+    {
+     "say": "jude",
+     "text": "\"But the old boy keeps trying to tee off with it!\""
+    },
+    {
+     "say": "jude",
+     "text": "\"Stone the crows. I shan't take my eyes off it.\""
     }
    ],
    "when": {
@@ -3363,7 +3371,7 @@
    "talk": [
     {
      "say": "jude",
-     "text": "\"Lee! Make the sparkles! Make them on CHARLEE!\""
+     "text": "\"Lee, old chap! The sparkles! On CHARLEE, pronto!\""
     },
     {
      "run": "bsJude"
@@ -16282,7 +16290,7 @@
     },
     {
      "say": "jude",
-     "text": "\"AGAIN!\""
+     "text": "\"Encore, old chap! ENCORE!\""
     }
    ]
   },
@@ -16499,7 +16507,7 @@
      },
      {
       "say": "",
-      "text": "Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."
+      "text": "Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn a battle plan on them."
      },
      {
       "say": "mum",
@@ -16581,7 +16589,7 @@
     "then": [
      {
       "say": "jude",
-      "text": "\"Lee! LEE! Is that your rocket? Is it going to the moon?\""
+      "text": "\"I say, Lee, old chap! A rocket! Bound for the MOON, what?\""
      },
      {
       "say": "rhea",
@@ -16589,7 +16597,7 @@
      },
      {
       "say": "jude",
-      "text": "\"I'm not touching it. I'm just holding it.\""
+      "text": "\"Touching it? Heavens, no, old bean. I'm merely holding it.\""
      },
      {
       "say": "rhea",
@@ -16597,7 +16605,7 @@
      },
      {
       "say": "jude",
-      "text": "\"...I'm just holding it a tiny bit.\""
+      "text": "\"...Holding it a frightfully tiny bit.\""
      },
      {
       "say": "",
@@ -16605,7 +16613,7 @@
      },
      {
       "say": "jude",
-      "text": "\"It's a secret. A HELPING secret.\""
+      "text": "\"Step one of a grand plan, old chap. Top secret.\""
      }
     ],
     "else": [
@@ -16616,11 +16624,11 @@
       "then": [
        {
         "say": "jude",
-        "text": "\"I didn't do anything. I did a help.\""
+        "text": "\"Nothing to see here, old bean. Merely helping.\""
        },
        {
         "say": "jude",
-        "text": "\"Bap banap! Bap bap banap!\""
+        "text": "\"Bap banap! Bap bap banap! Tally-ho!\""
        },
        {
         "say": "rhea",
@@ -16628,7 +16636,7 @@
        },
        {
         "say": "jude",
-        "text": "\"It means bap banap.\""
+        "text": "\"It means bap banap, old bean. Do keep up.\""
        },
        {
         "set": {
@@ -16639,7 +16647,7 @@
       "else": [
        {
         "say": "jude",
-        "text": "\"Wheeeee! Bap banap!\""
+        "text": "\"Bap banap! How simply scrumptious!\""
        }
       ]
      }
@@ -17082,18 +17090,18 @@
    },
    {
     "say": "",
-    "text": "Charlee throws his head back and joins in. Somewhere in the crowd, a small person does a tiny squeak of their own, very pleased with it."
+    "text": "Charlee throws his head back and joins in. Somewhere in the crowd, someone small gives a very satisfied little chuckle."
    },
    {
     "mood": "tension"
    },
    {
     "say": "",
-    "text": "At the back of the crowd, on Daddy's shoulders, Jude shouts louder than everyone else. It was his squeak."
+    "text": "At the back of the crowd, Jude stands up on Daddy's shoulders like a lord on a balcony."
    },
    {
     "say": "jude",
-    "text": "\"IT'S GOING TO THE MOON! I MADE IT GREEN! I HELPED!\""
+    "text": "\"Behold! Step one: a GREEN fuse! Frightfully splendid, what?\""
    },
    {
     "say": "rhea",
@@ -17105,7 +17113,7 @@
    },
    {
     "say": "jude",
-    "text": "\"Pretty and green. For you, Lee.\""
+    "text": "\"Green is the colour of champions, old chap. You're welcome.\""
    },
    {
     "choose": "Lee is furious.",
@@ -17119,7 +17127,7 @@
        },
        {
         "say": "",
-        "text": "Jude's bottom lip wobbles. He hides his face in Daddy's hair."
+        "text": "Jude's grand face crumples, just for a moment. He hides it in Daddy's hair."
        },
        {
         "set": {
@@ -17137,7 +17145,7 @@
        },
        {
         "say": "jude",
-        "text": "\"SO green. Sorry, Lee.\""
+        "text": "\"Frightfully green. Terribly sorry, old chap.\""
        },
        {
         "set": {
@@ -17371,7 +17379,7 @@
    },
    {
     "say": "jude",
-    "text": "\"It was DADDY.\""
+    "text": "\"It was DADDY. How frightfully uncouth.\""
    },
    {
     "say": "dad",
@@ -17379,7 +17387,7 @@
    },
    {
     "say": "jude",
-    "text": "\"I'm sorry I made your rocket go away, Lee.\""
+    "text": "\"Most awfully sorry about your rocket, Lee, old chap.\""
    },
    {
     "if": {
@@ -17402,7 +17410,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Because it was GREEN.\""
+      "text": "\"Because it was GREEN, what? Told you so.\""
      },
      {
       "say": "",
@@ -17412,7 +17420,7 @@
    },
    {
     "say": "",
-    "text": "Daddy carries the Launcher, Lee carries the lantern, and Jude is asleep on Daddy's shoulders before they're halfway home. Charlee carries the grey stone in his mouth, and won't give it back."
+    "text": "Daddy carries the Launcher, Lee carries the lantern, and Jude rides on Daddy's shoulders, giving orders to the stars all the way home. Charlee carries the grey stone in his mouth, and won't give it back."
    },
    {
     "fade": "Home."
@@ -18298,7 +18306,7 @@
    },
    {
     "say": "",
-    "text": "A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's."
+    "text": "A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's. It is wearing a crown."
    },
    {
     "say": "",
@@ -19480,7 +19488,7 @@
      },
      {
       "say": "jude",
-      "text": "\"LEE! Smile! Kade, smile!\""
+      "text": "\"Smile, you fellows! This one's for the royal album!\""
      },
      {
       "say": "",
@@ -19488,7 +19496,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Kade's smile's gone wobbly.\""
+      "text": "\"I say. Kade's smile has gone all wobbly.\""
      },
      {
       "say": "kade",
@@ -19503,7 +19511,7 @@
     "else": [
      {
       "say": "jude",
-      "text": "\"Are you going to win? Are you? Why not? Why?\""
+      "text": "\"You WILL win, Lee, old chap. I've decreed it.\""
      }
     ]
    }
@@ -19743,7 +19751,7 @@
     "then": [
      {
       "say": "",
-      "text": "And Jude, who has never been scared of anything in his life, climbs straight over the barrier and toddles into the middle of the arena shouting 'LEAVE MY LEE ALONE!'"
+      "text": "And Jude, who has never been scared of anything in his life, climbs straight over the barrier and marches into the middle of the arena shouting 'UNHAND MY LEE, YOU GREAT GREY TEAPOT!'"
      },
      {
       "say": "",
@@ -20579,13 +20587,13 @@
     "then": [
      {
       "say": "",
-      "text": "Jude hides behind Orla's legs. He was at the Clash. He saw the grey ships. He looks at Lee's hands, in case they start glowing."
+      "text": "Jude inspects Lee from behind Orla's legs, like a general behind a wall. He was at the Clash. He saw the grey ships. He looks at Lee's hands, in case they start glowing."
      }
     ],
     "else": [
      {
       "say": "",
-      "text": "Jude hides behind Orla's legs. He's heard the stories. He looks at Lee's hands, in case they start glowing."
+      "text": "Jude inspects Lee from behind Orla's legs, like a general behind a wall. He's heard the stories. He looks at Lee's hands, in case they start glowing."
      }
     ]
    },
@@ -20599,7 +20607,7 @@
    },
    {
     "say": "jude",
-    "text": "\"...Again. AGAIN. Do it on Charlee!\""
+    "text": "\"...Wizard! AGAIN! Do it on Charlee, old chap!\""
    },
    {
     "say": "",
@@ -20650,7 +20658,27 @@
    },
    {
     "say": "",
-    "text": "Dinner is loud and long and wonderful. Jude puts a pea up his nose. Loughlan is passed round the table like a parcel and falls asleep in the gravy boat's general direction."
+    "text": "Dinner is loud and long and wonderful. Loughlan is passed round the table like a parcel and falls asleep in the gravy boat's general direction."
+   },
+   {
+    "say": "jude",
+    "text": "\"Step one: the old boy gets up for gravy. Step two: his CHAIR.\""
+   },
+   {
+    "say": "",
+    "text": "Grandad gets up for gravy. Jude slides into the big chair at the head of the table and folds his arms like a king."
+   },
+   {
+    "say": "grandad",
+    "text": "\"There's my wee pal. Keeping it warm for me?\""
+   },
+   {
+    "say": "",
+    "text": "Grandad sits down anyway, with Jude on his knee, and tells him all about the fourteenth hole."
+   },
+   {
+    "say": "jude",
+    "text": "\"Bother and botheration. Foiled by golf. AGAIN.\""
    },
    {
     "say": "",
@@ -20658,7 +20686,7 @@
    },
    {
     "say": "jude",
-    "text": "\"DADDY DID A TRUMP AS WELL.\""
+    "text": "\"And a trump, Daddy. Simply barbaric.\""
    },
    {
     "say": "dad",
@@ -20681,7 +20709,7 @@
    },
    {
     "say": "jude",
-    "text": "\"It's a map. Of the whole world. For you.\""
+    "text": "\"My map of the whole world, old chap. Guard it well.\""
    },
    {
     "say": "mum",
@@ -20693,7 +20721,7 @@
    },
    {
     "say": "jude",
-    "text": "\"It's secret.\""
+    "text": "\"Top secret, old bean. Tell no one.\""
    },
    {
     "say": "rhea",
@@ -26025,7 +26053,7 @@
    },
    {
     "say": "jude",
-    "text": "\"LEE! Is this your HOUSE? Is that a LIGHTHOUSE? Why is it so TALL? Can I go up it? Why not?\""
+    "text": "\"Jumping jellyfish! A LIGHTHOUSE! Lee, old chap, I'll take the top floor.\""
    },
    {
     "say": "",
@@ -26037,7 +26065,19 @@
    },
    {
     "say": "jude",
-    "text": "\"That's what Mr Pottle does at his gate. Every morning. Every SINGLE morning.\""
+    "text": "\"Mr Pottle, at his gate. Every morning, without fail. Splendid fellow.\""
+   },
+   {
+    "say": "jude",
+    "text": "\"News from home, old chap. I hid the old boy's golf clubs.\""
+   },
+   {
+    "say": "jude",
+    "text": "\"He forgot he'd ever had any. So he bought NEW ones.\""
+   },
+   {
+    "say": "jude",
+    "text": "\"Shinier ones. Thwarted by a shopping trip. Gordon Bennett!\""
    },
    {
     "say": "mum",
@@ -26064,7 +26104,7 @@
     "then": [
      {
       "say": "jude",
-      "text": "\"Lee. Why is the sea salty?\""
+      "text": "\"I say, Lee. Why is the sea so frightfully salty?\""
      },
      {
       "choose": "Why is the sea salty?",
@@ -26120,7 +26160,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Why doesn't the river get salty, then?\""
+      "text": "\"Then why isn't the river salty, old bean?\""
      },
      {
       "choose": "Why isn't the river salty?",
@@ -26176,7 +26216,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Why does it stay?\""
+      "text": "\"And why does the salt stay put?\""
      },
      {
       "choose": "Why does the salt stay in the sea?",
@@ -26232,7 +26272,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Why?\""
+      "text": "\"Why, old chap?\""
      },
      {
       "say": "rhea",
@@ -26240,7 +26280,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Why?\""
+      "text": "\"But WHY?\""
      },
      {
       "say": "rhea",
@@ -26248,7 +26288,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Bap banap.\""
+      "text": "\"Bap banap, old chap.\""
      },
      {
       "say": "rhea",
@@ -26275,7 +26315,7 @@
     "else": [
      {
       "say": "jude",
-      "text": "\"Why is Charlee so FLUFFY? Why? WHY?\""
+      "text": "\"Why is Charlee so splendidly FLUFFY? I demand to know!\""
      }
     ]
    }
@@ -26320,7 +26360,7 @@
      },
      {
       "say": "jude",
-      "text": "\"DADDY DID A BURP! DADDY! DID! A! BURP!\""
+      "text": "\"Great thundering teapots! Daddy, the whole SEA heard that!\""
      },
      {
       "set": {
@@ -26586,7 +26626,7 @@
    },
    {
     "say": "",
-    "text": "Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table."
+    "text": "Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table, drawing up a battle plan."
    },
    {
     "run": "stair"
@@ -26741,7 +26781,7 @@
    },
    {
     "say": "jude",
-    "text": "\"I never liked Kade anyway.\""
+    "text": "\"Never trusted the fellow, Mummy.\""
    },
    {
     "say": "mum",
@@ -26749,7 +26789,7 @@
    },
    {
     "say": "jude",
-    "text": "\"His smile is a pretend one.\""
+    "text": "\"A pretend smile. A gentleman can always tell.\""
    },
    {
     "if": {
@@ -29082,7 +29122,7 @@
    },
    {
     "say": "jude",
-    "text": "\"DADDY, NO!\""
+    "text": "\"Unhand that egg, Daddy!\""
    },
    {
     "say": "",
@@ -29139,7 +29179,7 @@
    },
    {
     "say": "jude",
-    "text": "\"Do it AGAIN!\""
+    "text": "\"Bravo, Daddy! Encore!\""
    },
    {
     "say": "dad",
@@ -29326,16 +29366,40 @@
   ],
   "bsJude": [
    {
+    "if": {
+     "not": "glJudeTrap"
+    },
+    "then": [
+     {
+      "say": "jude",
+      "text": "\"Psst. Lee. I dug a trap for the old boy. Behind the beans.\""
+     },
+     {
+      "say": "jude",
+      "text": "\"He thought it was a golf hole and putted into it.\""
+     },
+     {
+      "say": "jude",
+      "text": "\"Now he says it's the best hole in the county. Bother!\""
+     },
+     {
+      "set": {
+       "glJudeTrap": true
+      }
+     }
+    ]
+   },
+   {
     "say": "jude",
-    "text": "\"Lee! Lee! Why? Why? Why?\""
+    "text": "\"Lee, old chap! I have questions. Frightfully important ones.\""
    },
    {
     "say": "rhea",
-    "text": "\"Why what?\""
+    "text": "\"About what?\""
    },
    {
     "say": "jude",
-    "text": "\"EVERYTHING.\""
+    "text": "\"EVERYTHING. A ruler must know how it all works.\""
    },
    {
     "choose": "Jude has his why face on.",
@@ -29353,7 +29417,7 @@
       "do": [
        {
         "say": "jude",
-        "text": "\"Why not?\""
+        "text": "\"Very well. Toodle-pip, then.\""
        }
       ]
      }
@@ -31503,7 +31567,7 @@
   "inHomeJude": [
    {
     "say": "jude",
-    "text": "\"Lee! LEE! I drawed a map! The X is the biscuits. Don't tell Daddy.\""
+    "text": "\"Behold, my map of conquest! X marks the biscuits. Not a word to Daddy.\""
    },
    {
     "say": "",

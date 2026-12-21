@@ -48,7 +48,7 @@ def add(G):
         mood("road"),
         n("The sky-ferry hums under a fat grey balloon. Below it, the clouds go on for ever, like a sea of mashed potato."),
         n("In Lee's bag there are two things he didn't pack."),
-        n("A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's."),
+        n("A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's. It is wearing a crown."),
         n("And a note, folded very small, in Orla's tidy handwriting."),
         say("mum", "Small print. One: eat vegetables. Two: we are proud of you. Three: you are allowed to be scared. Four: come home."),
         n("Lee reads it three times. Then he puts it in his top pocket, the one with the button."),
@@ -332,12 +332,12 @@ def add(G):
     S["judeCam"] = [
         iff({"flag": "glFamilyCome", "not": "glJudeCam"}, [
             n("Jude has a camera round his neck and is taking photos of absolutely everything. A pigeon. A bin. His own thumb."),
-            say("jude", "LEE! Smile! Kade, smile!"),
+            say("jude", "Smile, you fellows! This one's for the royal album!"),
             n("Click. Jude looks at the picture and frowns."),
-            say("jude", "Kade's smile's gone wobbly."),
+            say("jude", "I say. Kade's smile has gone all wobbly."),
             say("kade", "That's just my face, Jude. It's a wobbly face."),
             sett(glJudeCam=True),
-        ], [say("jude", "Are you going to win? Are you? Why not? Why?")]),
+        ], [say("jude", "You WILL win, Lee, old chap. I've decreed it.")]),
     ]
     S["clash"] = [
         iff({"stage": "g27", "not": "glClash1"}, [
@@ -403,7 +403,7 @@ def add(G):
         say("skarra", "There you are, lightbulb boy. Puddlebrook's very proud of you. They told everyone who'd listen where you'd gone."),
         n("Troopers drop on ropes into the stands. People scream and run."),
         iff({"flag": "glFamilyCome"}, [
-            n("And Jude, who has never been scared of anything in his life, climbs straight over the barrier and toddles into the middle of the arena shouting 'LEAVE MY LEE ALONE!'"),
+            n("And Jude, who has never been scared of anything in his life, climbs straight over the barrier and marches into the middle of the arena shouting 'UNHAND MY LEE, YOU GREAT GREY TEAPOT!'"),
             n("Skarra looks down at Jude. Then up at Orla, white-faced in the front row with the baby. Then back at Lee. Something clicks behind her eyes."),
             say("skarra", "Well. Now I know what matters to you."),
             n("Daddy vaults the barrier, scoops Jude up under one arm like a rugby ball, and runs."),

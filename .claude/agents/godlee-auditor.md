@@ -55,11 +55,11 @@ with the Read tool. Read the dialogue text in the story JSON for whole parts, no
 9. **Facts**: every science/geography/philosophy claim in dialogue and field notes must be TRUE. Check them. List any
    false, garbled or misleading ones.
 10. **Gift fit**: child-suitable (no deaths on screen, nothing scary-beyond-fun), Lee's humour lands (slapstick,
-   nonsense, Daddy's burps, Jude's toddler chaos, Mr Pottle), family rules respected (see below), spelling/grammar.
+   nonsense, Daddy's burps, Jude's grand schemes, Mr Pottle), family rules respected (see below), spelling/grammar.
 
 ## Family/story rules you must enforce
 - Lee is NOT tiny; brainy inventor. No specific ages anywhere. Orla: everyone including Lee calls her Orla; never say
-  she isn't Lee's mum; Lee's own mum is never mentioned. Dad is labelled "Daddy". Jude = toddler chaos, Loughlan =
+  she isn't Lee's mum; Lee's own mum is never mentioned. Dad is labelled "Daddy". Jude = tiny, posh, jolly villain-in-training ("old chap", numbered plans) whose arch-nemesis Grandad never notices; never cruel or sinister, Loughlan =
   newborn baby who steals woolly hats (comedy only). Grandad forgets everything but never Lee.
 - No act/chapter cards; it must feel seamless. Scenes never foreshadow later events.
 - Every region has its own architecture; one consistent painted drawing style everywhere.

@@ -29,10 +29,13 @@ def add(G):
         stage("g70"),
         mood("hope"),
         n("A little boat bumps against the jetty. Out climbs Orla, with Loughlan in a sling. Then Daddy, carrying the pram, a picnic basket and a deckchair. And then Jude, who is already running."),
-        say("jude", "LEE! Is this your HOUSE? Is that a LIGHTHOUSE? Why is it so TALL? Can I go up it? Why not?"),
+        say("jude", "Jumping jellyfish! A LIGHTHOUSE! Lee, old chap, I'll take the top floor."),
         n("Charlee bounds down the steps and knocks Jude flat, licking his face. Jude screams with joy."),
         n("Jude scrambles up, tips an imaginary hat, hops twice, spins round once and says, very seriously: \"Hmm.\""),
-        say("jude", "That's what Mr Pottle does at his gate. Every morning. Every SINGLE morning."),
+        say("jude", "Mr Pottle, at his gate. Every morning, without fail. Splendid fellow."),
+        say("jude", "News from home, old chap. I hid the old boy's golf clubs."),
+        say("jude", "He forgot he'd ever had any. So he bought NEW ones."),
+        say("jude", "Shinier ones. Thwarted by a shopping trip. Gordon Bennett!"),
         say("mum", "Hello, love. Look at you. You look taller. Do you look taller? Daddy, does he look taller?"),
         say("dad", "He looks like he needs a sandwich."),
         n("Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Ami's. Nobody can work out how."),
@@ -40,7 +43,7 @@ def add(G):
     ]
     S["judeWhy"] = [
         iff({"stage": "g70", "not": "glWhyChain"}, [
-            say("jude", "Lee. Why is the sea salty?"),
+            say("jude", "I say, Lee. Why is the sea so frightfully salty?"),
             choose("Why is the sea salty?",
                    opt("Rivers wash salt out of rocks into the sea", [
                        say(LEE, "Rain wears away rocks, very slowly, and rivers carry the salts down to the sea."),
@@ -48,7 +51,7 @@ def add(G):
                    opt("Because fish are salty", [
                        say(LEE, "Ha. No. Rain wears away rocks, and rivers carry tiny bits of salt down to the sea."),
                    ])),
-            say("jude", "Why doesn't the river get salty, then?"),
+            say("jude", "Then why isn't the river salty, old bean?"),
             choose("Why isn't the river salty?",
                    opt("The river keeps flowing; the sea collects it all", [
                        say(LEE, "The river keeps moving, so the salt never builds up. But it all ends up in the sea. And there it stays."),
@@ -56,7 +59,7 @@ def add(G):
                    opt("Rivers are a different kind of water", [
                        say(LEE, "It's the same water. But the river keeps flowing, so the salt never builds up. It all ends up in the sea, and there it stays."),
                    ])),
-            say("jude", "Why does it stay?"),
+            say("jude", "And why does the salt stay put?"),
             choose("Why does the salt stay in the sea?",
                    opt("The sun lifts the water out, but not the salt", [
                        say(LEE, "The sun warms the sea and the water evaporates into clouds. But salt can't evaporate. So the water leaves, and the salt stays behind. For millions of years. Like my water still!"),
@@ -64,15 +67,15 @@ def add(G):
                    opt("The salt is too heavy to swim", [
                        say(LEE, "Close-ish. The sun evaporates the water into clouds, but salt can't evaporate. So the water leaves, and the salt stays. Like my water still!"),
                    ])),
-            say("jude", "Why?"),
+            say("jude", "Why, old chap?"),
             say(LEE, "...Because that's how evaporation works."),
-            say("jude", "Why?"),
+            say("jude", "But WHY?"),
             say(LEE, "Jude, I swear..."),
-            say("jude", "Bap banap."),
+            say("jude", "Bap banap, old chap."),
             say(LEE, "Bap banap."),
             n("They both fall over laughing."),
             sett(glWhyChain=True), {"add": {"glVisit": 1}}, run("visitCheck"),
-        ], [say("jude", "Why is Charlee so FLUFFY? Why? WHY?")]),
+        ], [say("jude", "Why is Charlee so splendidly FLUFFY? I demand to know!")]),
     ]
     S["dadVisit"] = [
         iff({"stage": "g70", "not": "glDadTour"}, [
@@ -84,7 +87,7 @@ def add(G):
             sfx("burp"),
             n("The burp booms up the stone tower, round and round, getting louder all the way to the top. Somewhere far out at sea, a ship answers with its foghorn."),
             say("dad", "Magnificent acoustics."),
-            say("jude", "DADDY DID A BURP! DADDY! DID! A! BURP!"),
+            say("jude", "Great thundering teapots! Daddy, the whole SEA heard that!"),
             sett(glDadTour=True), {"add": {"glVisit": 1}}, run("visitCheck"),
         ], [say("dad", "Is there a café? There should be a café.")]),
     ]
@@ -147,7 +150,7 @@ def add(G):
         n("Loughlan is still laughing. He hasn't stopped the whole time."),
         fade("The lamp room."),
         goto(LAMP, 6, 7, "up"),
-        n("Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table."),
+        n("Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table, drawing up a battle plan."),
         run("stair"),
     ]
 
@@ -193,9 +196,9 @@ def add(G):
         fade("Night. The grey lighthouse."),
         sett(light="night"),
         n("Nobody talks much. Daddy makes everybody tea. It is terrible tea. Everybody drinks it."),
-        say("jude", "I never liked Kade anyway."),
+        say("jude", "Never trusted the fellow, Mummy."),
         say("mum", "Jude."),
-        say("jude", "His smile is a pretend one."),
+        say("jude", "A pretend smile. A gentleman can always tell."),
         iff({"flag": "glWentWithKade"}, [
             n("Charlee won't eat. He lies at the top of the secret stair, nose pressed to the crack, breathing in Lee's scent."),
             n("Then he sneezes, and noses something out of the grey dust. A small brass compass. Kade's. Kade never goes anywhere without it."),

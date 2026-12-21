@@ -90,7 +90,7 @@ def add(G):
                        say(LEE, "He's even put in a compass rose. North is pointing at the biscuits too.")]
     S["inHomeDesk"] = [n("Orla's desk: piles of papers with very small writing, a red pen, and a mug that says SMALL PRINT, BIG TROUBLE."),
                        find("in.homeSalve", "salve", "In the drawer, next to the plasters, there's a honey salve. Orla always keeps a spare.")]
-    S["inHomeJude"] = [say("jude", "Lee! LEE! I drawed a map! The X is the biscuits. Don't tell Daddy."),
+    S["inHomeJude"] = [say("jude", "Behold, my map of conquest! X marks the biscuits. Not a word to Daddy."),
                        n("Jude puts a crayony finger to his lips, very loudly.")]
     S["inHomeBed"] = [n("Lee's bed, his own pillow, and Charlee's blanket on the end."),
                       n("Coming home always makes everyone feel better. Charlee has already claimed the pillow.")]
