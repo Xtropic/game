@@ -102,7 +102,7 @@ def add(G):
         dests.append(opt(f"Sail to {name}", [fade(f"Captain Ami's boat sails for {name}."), goto(m, x, y, "down")]))
         dests[-1]["when"] = {"stage": [s for s in HQ_STAGES if int(s[1:]) >= after]}
     dests.append(opt("Not now", []))
-    S["hqDock"] = [say("marisol", "Where to, Lee? She's quick, and she doesn't get seasick. I do, but she doesn't."), choose("Where should Ami's boat go?", *dests)]
-    S["hqDockBack"] = [say("marisol", "Back to the lighthouse?"), choose("Sail home?", opt("Yes, back to the lighthouse", [fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up")]), opt("Not yet", []))]
+    S["hqDock"] = [say("marisol", "Where to, mate? She's quick as, and she never gets seasick. I do, but she doesn't."), choose("Where should Ami's boat go?", *dests)]
+    S["hqDockBack"] = [say("marisol", "Back to the lighthouse, mate?"), choose("Sail home?", opt("Yes, back to the lighthouse", [fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up")]), opt("Not yet", []))]
     for m, name, x, y, after in DOCK:
         actors.append(actor(f"hq-boat-{m}", m, x + 1, y, "glint", [run("hqDockBack")], {"stage": HQ_STAGES, "flag": "hq.dock1"}, "Ami's boat"))

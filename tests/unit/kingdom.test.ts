@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, kingdomDay, marchOf, need, odds, owner, siegeResult } from "../../src/edition/kingdom";
+import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, marchOf, need, odds, owner, siegeResult } from "../../src/edition/kingdom";
 import { mapSeen } from "../../src/ui/mapFog";
 import { NEUTRAL } from "../../src/cast/attributes";
 
@@ -52,10 +52,17 @@ describe("God Lee kingdom", () => {
     attackResult(f, "clanghammer", true);
     expect(f["kd.broken.clanghammer"]).toBe(true); expect(owner(f, "clanghammer")).toBe("lee"); expect(owner(f, "lower-works")).toBe("rival");
     expect(need(f, "clanghammer")).toBeGreaterThan(need({ ...f, "kd.was.clanghammer": "wild" }, "clanghammer"));
-    expect(canAttack(f, "lower-works")).toBe(true);
+    expect(canAttack(f, "lower-works")).toBe(false); // a broken land can be invaded only after the main game (Mathew 2026-12-21)
+    expect(canAttack({ ...f, stage: "g110" }, "lower-works")).toBe(true);
   });
   it("every region on Lee's banner is in a land the map shows", () => {
     for (const r of REALMS) if (r.from && !r.wild) expect(mapSeen({ stage: `g${r.from}` }, ...MAP_AT[r.id]), r.id).toBe(true);
     for (const r of REALMS) expect(MAP_AT[r.id], r.id).toBeTruthy();
+  });
+  it("the last battle is harder for each broken alliance", () => {
+    const def = { ours: [{ id: "hq" }, { id: "clang" }, { id: "sun" }], theirs: [{ level: 13 }] };
+    expect(spireArmy(def, {})).toBe(def);
+    const two = spireArmy(def, { "kd.broken.clanghammer": true, "kd.broken.sunmarch": true });
+    expect(two.ours.map((c) => c.id)).toEqual(["hq"]); expect(two.theirs[0].level).toBe(15);
   });
 });

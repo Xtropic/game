@@ -220,13 +220,13 @@ def add(G):
         actor("grandad-after", PB, 9, 14, "grandad", [say("grandad", "Lee! Did I ever tell you about my hole in one?"), say("granny", "Yes, love. Every Sunday.")], {"stage": "g110"}),
         actor("granny-after", PB, 10, 14, "granny", [say("granny", "Come round for dinner. Bring the dog. Bring the whole council, I've done enough potatoes for an army.")], {"stage": "g110"}),
         actor("brakk-after", PB, 24, 9, "brakk", [say("brakk", "Rematch? No? Next week, then. I'll bring a slab.")], {"stage": "g110"}),
-        actor("ami-after", PB, 26, 17, "marisol", [say("marisol", "The ship's ready whenever you are. Wherever you're going, I'll find the way. Probably."),
+        actor("ami-after", PB, 26, 17, "marisol", [say("marisol", "Ship's ready whenever you are, mate. Wherever you're headed, I'll find the way. Probably."),
             choose("Sail with Captain Ami?",
                 opt("Sail to the lighthouse (Light Bender, Shadow Cave, Island Maker)", [fade("Over the sea to the lighthouse."), goto("gl-lamproom", 6, 8, "up"), n("Captain Ami drops Lee at the lighthouse. Up the stairs, the lamp room: the mirror bench, the shadow wall and the island basin are all here. Talk to Ami by the door to sail home.")]),
-                opt("Stay in Puddlebrook", [say("marisol", "Righto. I'll be here. Probably.")]))], {"stage": "g110"}),
+                opt("Stay in Puddlebrook", [say("marisol", "Righto. No worries. I'll be here. Probably.")]))], {"stage": "g110"}),
         actor("ami-lamp", "gl-lamproom", 8, 8, "marisol", [choose("Captain Ami is waiting by the door.",
                 opt("Sail home to Puddlebrook", [fade("Home to Puddlebrook."), goto(PB, 25, 16, "down")]),
-                opt("Stay a bit longer", [say("marisol", "Take your time. The sea's not going anywhere.")]))], {"stage": "g110"}, "Captain Ami"),
+                opt("Stay a bit longer", [say("marisol", "Take your time, mate. The sea's not going anywhere.")]))], {"stage": "g110"}, "Captain Ami"),
         actor("skye-after", PB, 20, 8, "skye", [n("Skye and Mr Pottle are doing the gate routine. Tip. Hop, hop. Spin."), say("pottle", "Hmm.")], {"stage": "g110", "flag": "glSkyeHome"}, "Skye"),
     ])
     steps.extend([

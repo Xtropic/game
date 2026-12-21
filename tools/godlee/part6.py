@@ -43,10 +43,10 @@ def add(G):
         iff({"flag": "chair.clatter"}, [
             say("clatter", "Spymaster's report. Grey ships over Sunmarch, east of Emberglen. Its wells are failing. And north of that, in Frostmoor, the herders' sled-hounds have all gone missing in one night."),
         ], [
-            say("marisol", "News from the east. Grey ships over Sunmarch: its wells are failing. And in Frostmoor, north of it, every sled-hound vanished in one night."),
+            say("marisol", "News from out east, mate. Grey ships over Sunmarch: its wells are drying up. And up in Frostmoor, every sled-hound went missing in one night."),
         ]),
         say("nan", "The eastern road. Sunmarch first, then over the pass to Frostmoor. The caravans cross the desert from Emberglen's far side."),
-        say("marisol", "Speedy Azar's caravan leaves tomorrow. But she won't take anyone who can't make their own water. Desert rule."),
+        say("marisol", "Speedy Azar's caravan heads off tomorrow arvo. But she won't take anyone who can't make their own water. Desert rule."),
         n("Nan presses a small wooden box into Lee's hands. It's tied shut with string."),
         say("nan", "For the road. Don't open it unless you're frightened. Of yourself, I mean. You'll know."),
         say(LEE, "...Okay. That's not ominous at all."),

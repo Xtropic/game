@@ -13,7 +13,7 @@ import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kit
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, recruitAttrs } from "../edition/company";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
-import { REALM, REALMS, garrisonOf, kingdomDay, kingdomOpen, strength } from "../edition/kingdom";
+import { REALM, REALMS, garrisonOf, kingdomDay, kingdomOpen, spireArmy, strength } from "../edition/kingdom";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { TILE, WILD, WorldMap, type MapFile } from "./map";
@@ -881,6 +881,7 @@ export class ExploreScene implements Scene, StoryHost {
     const base0 = ARMY_BATTLES[id]; if (!base0) throw new Error(`no army battle ${id}`);
     const base = over ? { ...base0, ...over } : base0;
     let def = this.withAllies(base);
+    if (GODLEE && id === "gl-spire") def = spireArmy(def, this.flags); // broken alliances: fewer friends, a harder last battle
     if (GODLEE && towerScouting(this.flags)) { const d = towerScouting(this.flags); def = { ...def, theirs: def.theirs.map((c) => ({ ...c, level: Math.max(1, (c.level ?? 6) - d) })) }; } // the watchtower scouted them
     const off = (pid: string) => ({ id: pid, name: this.story.cast[pid] ?? pid, attrs: PEOPLE[pid] ? attrsAt(pid, this.game.progress(pid).level, this.game.modsOf(pid)) : recruitAttrs(pid, this.game.progress("rhea").level) });
     const hero = this.hero(), pool = this.joinedIds().filter((p) => p !== hero && !this.game.kith[p] && (PEOPLE[p] || (GODLEE && RECRUIT[p]))).map(off); // God Lee: every recruit can lead a company

@@ -100,7 +100,7 @@ export function owner(f: Flags, id: string): Owner {
 }
 const beside = (f: Flags, id: string): boolean => REALM[id].next.some((n) => owner(f, n) === "lee");
 /** A region Lee can march on: the Armada, bandits or a land he broke with holds it, and one of his regions is next to it. */
-export const canAttack = (f: Flags, id: string): boolean => (["grey", "wild", "rival"] as Owner[]).includes(owner(f, id)) && beside(f, id);
+export const canAttack = (f: Flags, id: string): boolean => { const o = owner(f, id); return (o === "grey" || o === "wild" || (o === "rival" && stageNum(f) >= 110)) && beside(f, id); }; // a land Lee broke with (and never mended) can be invaded only after the main game
 /** An ally's own region Lee could march on: only while the story has opened a rift with that land (kd.rift.<land>). */
 export const canBetray = (f: Flags, id: string): boolean => { const r = REALM[id]; return owner(f, id) === "lee" && !f[`kd.own.${id}`] && !!LANDS[r.land] && !!f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`]; };
 /** Who it is Lee would be fighting there. */
@@ -209,3 +209,16 @@ export function attackResult(f: Flags, id: string, won: boolean): { coin: number
 }
 /** The chance a friend leading the march takes a place (without Lee). */
 export const attackOdds = (f: Flags, id: string, officer?: Attrs): number => odds(2 + officerPower(officer) + (f["have.tr-atlas"] ? 1 : 0), strength(f, id));
+
+/** The final battle's company for each land that can stand with Lee (data/army/battles.json gl-spire). */
+const SPIRE_CO: Record<string, string> = { clang: "clanghammer", ember: "emberglen", tide: "tidewhistle", frost: "frostmoor", sun: "sunmarch", cloud: "cloudspire" };
+/**
+ * The last battle gets harder for every alliance Lee broke and never mended (Mathew 2026-12-21: "achieving a successful
+ * ending becomes more difficult the more nations you lose"): that land's company stays home, and the Gloam's army
+ * fights a level harder for each one.
+ */
+export function spireArmy<D extends { ours: { id: string }[]; theirs: { level?: number }[] }>(def: D, f: Flags): D {
+  const lost = Object.values(SPIRE_CO).filter((l) => f[`kd.broken.${l}`]).length;
+  if (!lost) return def;
+  return { ...def, ours: def.ours.filter((c) => !(SPIRE_CO[c.id] && f[`kd.broken.${SPIRE_CO[c.id]}`])), theirs: def.theirs.map((c) => ({ ...c, level: (c.level ?? 6) + lost })) };
+}

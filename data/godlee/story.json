@@ -1627,7 +1627,7 @@
    "talk": [
     {
      "say": "marisol",
-     "text": "\"The sea's that way. Probably.\""
+     "text": "\"The sea's that way, mate. Probably.\""
     }
    ],
    "when": {
@@ -3397,6 +3397,50 @@
    "look": "nan",
    "talk": [
     {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "nan",
+       "text": "\"Clanghammer never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Clanghammer now. But talking is always worth one more try.\""
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "nan",
+       "text": "\"Emberglen never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Emberglen now. But talking is always worth one more try.\""
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "nan",
+       "text": "\"Sunmarch never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Sunmarch now. But talking is always worth one more try.\""
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire"
+     },
+     "then": [
+      {
+       "say": "nan",
+       "text": "\"Cloudspire never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Cloudspire now. But talking is always worth one more try.\""
+      }
+     ]
+    },
+    {
      "say": "nan",
      "text": "\"The Light's in good hands. Go on, love. The world's a big place. Go and have a look at it.\""
     }
@@ -3466,7 +3510,7 @@
    "talk": [
     {
      "say": "marisol",
-     "text": "\"The ship's ready whenever you are. Wherever you're going, I'll find the way. Probably.\""
+     "text": "\"Ship's ready whenever you are, mate. Wherever you're headed, I'll find the way. Probably.\""
     },
     {
      "choose": "Sail with Captain Ami?",
@@ -3496,7 +3540,7 @@
        "do": [
         {
          "say": "marisol",
-         "text": "\"Righto. I'll be here. Probably.\""
+         "text": "\"Righto. No worries. I'll be here. Probably.\""
         }
        ]
       }
@@ -3538,7 +3582,7 @@
        "do": [
         {
          "say": "marisol",
-         "text": "\"Take your time. The sea's not going anywhere.\""
+         "text": "\"Take your time, mate. The sea's not going anywhere.\""
         }
        ]
       }
@@ -8269,7 +8313,7 @@
      "then": [
       {
        "say": "monk2",
-       "text": "\"Anger is a hot coal. I am trying to put it down. It is taking a while. Ouch.\""
+       "text": "\"Anger is a hot coal. I am trying to put it down. Give me time.\""
       }
      ],
      "else": [
@@ -8295,7 +8339,7 @@
      "then": [
       {
        "say": "teamaker",
-       "text": "\"The tea is still hot. The welcome isn't, today. Here. Have a lukewarm biscuit.\""
+       "text": "\"The tea is still hot. The welcome isn't, today.\""
       }
      ],
      "else": [
@@ -8321,7 +8365,7 @@
      "then": [
       {
        "say": "herdgirl",
-       "text": "\"Dad says we're not to play with the lighthouse lot. I liked playing with you. Even when you lost.\""
+       "text": "\"Dad says we're not to play with the lighthouse lot. I liked playing with you.\""
       }
      ],
      "else": [
@@ -8412,7 +8456,7 @@
      "then": [
       {
        "say": "smelter",
-       "text": "\"The forge is shut to the lighthouse. Sorry. I'm only allowed to say sorry quietly.\""
+       "text": "\"The forge is shut to the lighthouse now. I'm sorry.\""
       }
      ],
      "else": [
@@ -8438,7 +8482,7 @@
      "then": [
       {
        "say": "riveter",
-       "text": "\"We used to bang our hammers when your boat came in. Today we're just... holding them.\""
+       "text": "\"We used to bang our hammers when your boat came in. Not any more.\""
       }
      ],
      "else": [
@@ -8539,7 +8583,7 @@
      "then": [
       {
        "say": "turfer",
-       "text": "\"I knitted you a scarf once, dear. I'm keeping it in the drawer for now. It's still yours. Just not today.\""
+       "text": "\"I knitted you a scarf once, dear. It's in the drawer. It's still yours, when things are better.\""
       }
      ],
      "else": [
@@ -8601,7 +8645,7 @@
      "then": [
       {
        "say": "sneezer",
-       "text": "\"ACHOO. Even my sneezes are cross with you. That one was very cross.\""
+       "text": "\"Please go, Lee. Not today.\""
       }
      ],
      "else": [
@@ -8666,7 +8710,7 @@
      "then": [
       {
        "say": "luteplayer",
-       "text": "\"I had a happy song about you. Now I can only remember the sad verse. It's mostly humming.\""
+       "text": "\"I had a happy song about you. I can't bring myself to play it now.\""
       }
      ],
      "else": [
@@ -12700,10 +12744,406 @@
      "g109",
      "g110"
     ],
+    "not": "riftScene.cloudspire",
     "eq": {
      "kd.own.yak-pass": "lee"
-    },
-    "not": "riftScene.cloudspire"
+    }
+   },
+   "name": "Elder Pasang"
+  },
+  {
+   "id": "amends-clanghammer-1",
+   "map": "gl-lighthouse",
+   "x": 5,
+   "y": 9,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "amends.clanghammer.1"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": "kd.broken.clanghammer",
+    "not": "amends.clanghammer.1"
+   },
+   "name": "Foreman Bodge"
+  },
+  {
+   "id": "amends-clanghammer-2",
+   "map": "gl-lighthouse",
+   "x": 5,
+   "y": 9,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "amends.clanghammer.2"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g70"
+    ],
+    "flag": "kd.broken.clanghammer",
+    "not": "amends.clanghammer.2"
+   },
+   "name": "Foreman Bodge"
+  },
+  {
+   "id": "amends-clanghammer-3",
+   "map": "gl-spirecamp",
+   "x": 4,
+   "y": 6,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "amends.clanghammer.3"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g100"
+    ],
+    "flag": "kd.broken.clanghammer",
+    "not": "amends.clanghammer.3"
+   },
+   "name": "Foreman Bodge"
+  },
+  {
+   "id": "amends-emberglen-1",
+   "map": "gl-lighthouse",
+   "x": 8,
+   "y": 11,
+   "look": "grimma",
+   "talk": [
+    {
+     "run": "amends.emberglen.1"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": "kd.broken.emberglen",
+    "not": "amends.emberglen.1"
+   },
+   "name": "Chief Grimma"
+  },
+  {
+   "id": "amends-emberglen-2",
+   "map": "gl-lighthouse",
+   "x": 8,
+   "y": 11,
+   "look": "grimma",
+   "talk": [
+    {
+     "run": "amends.emberglen.2"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g70"
+    ],
+    "flag": "kd.broken.emberglen",
+    "not": "amends.emberglen.2"
+   },
+   "name": "Chief Grimma"
+  },
+  {
+   "id": "amends-emberglen-3",
+   "map": "gl-spirecamp",
+   "x": 8,
+   "y": 6,
+   "look": "grimma",
+   "talk": [
+    {
+     "run": "amends.emberglen.3"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g100"
+    ],
+    "flag": "kd.broken.emberglen",
+    "not": "amends.emberglen.3"
+   },
+   "name": "Chief Grimma"
+  },
+  {
+   "id": "amends-sunmarch-1",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 11,
+   "look": "sunny",
+   "talk": [
+    {
+     "run": "amends.sunmarch.1"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": "kd.broken.sunmarch",
+    "not": "amends.sunmarch.1"
+   },
+   "name": "Caravan Boss Farrokh"
+  },
+  {
+   "id": "amends-sunmarch-2",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 11,
+   "look": "sunny",
+   "talk": [
+    {
+     "run": "amends.sunmarch.2"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g70"
+    ],
+    "flag": "kd.broken.sunmarch",
+    "not": "amends.sunmarch.2"
+   },
+   "name": "Caravan Boss Farrokh"
+  },
+  {
+   "id": "amends-sunmarch-3",
+   "map": "gl-spirecamp",
+   "x": 22,
+   "y": 8,
+   "look": "sunny",
+   "talk": [
+    {
+     "run": "amends.sunmarch.3"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g100"
+    ],
+    "flag": "kd.broken.sunmarch",
+    "not": "amends.sunmarch.3"
+   },
+   "name": "Caravan Boss Farrokh"
+  },
+  {
+   "id": "amends-cloudspire-1",
+   "map": "gl-lighthouse",
+   "x": 18,
+   "y": 8,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "amends.cloudspire.1"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": "kd.broken.cloudspire",
+    "not": "amends.cloudspire.1"
+   },
+   "name": "Elder Pasang"
+  },
+  {
+   "id": "amends-cloudspire-2",
+   "map": "gl-lighthouse",
+   "x": 18,
+   "y": 8,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "amends.cloudspire.2"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g70"
+    ],
+    "flag": "kd.broken.cloudspire",
+    "not": "amends.cloudspire.2"
+   },
+   "name": "Elder Pasang"
+  },
+  {
+   "id": "amends-cloudspire-3",
+   "map": "gl-spirecamp",
+   "x": 16,
+   "y": 11,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "amends.cloudspire.3"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g100"
+    ],
+    "flag": "kd.broken.cloudspire",
+    "not": "amends.cloudspire.3"
    },
    "name": "Elder Pasang"
   },
@@ -12721,11 +13161,7 @@
      "then": [
       {
        "say": "bodge",
-       "text": "\"You marched on our town, Lee. We're still sweeping up. Even the soot is sad, and soot is never sad.\""
-      },
-      {
-       "say": "",
-       "text": "Bodge turns his back. A small black cloud drifts off him and droops."
+       "text": "\"You marched on our town, Lee. We're still mending what broke. I don't have anything else to say today.\""
       }
      ],
      "else": [
@@ -12736,7 +13172,7 @@
        "then": [
         {
          "say": "bodge",
-         "text": "\"Not friends on this, lad. Not yet. Mind the coal dust on your way out.\""
+         "text": "\"We're not friends on this, Lee. Not yet.\""
         }
        ],
        "else": [
@@ -12818,11 +13254,11 @@
      "then": [
       {
        "say": "grimma",
-       "text": "\"You sent soldiers into our valley, Lee. Ashfell and Steamrift agree about one thing now. It isn't a happy thing.\""
+       "text": "\"You sent soldiers into our valley, Lee. Ashfell and Steamrift both remember.\""
       },
       {
        "say": "grimma",
-       "text": "\"Go on home. Maybe one day you'll climb back up here and say sorry. I'll count your steps.\""
+       "text": "\"If you ever want to say sorry, you know where the steps are.\""
       }
      ],
      "else": [
@@ -12833,7 +13269,7 @@
        "then": [
         {
          "say": "grimma",
-         "text": "\"Still cross, Lee. HUFF. Very cross. I'm huffing on purpose this time.\""
+         "text": "\"We're still not friends on this, Lee.\""
         }
        ],
        "else": [
@@ -12891,11 +13327,7 @@
      "then": [
       {
        "say": "bolli",
-       "text": "\"No bun today, Lee. Sorry. I don't feel like sharing with you just now.\""
-      },
-      {
-       "say": "",
-       "text": "He eats the bun himself, very slowly and very sadly."
+       "text": "\"I'm not angry, Lee. I'm sad. I thought we were friends.\""
       }
      ],
      "else": [
@@ -12906,7 +13338,7 @@
        "then": [
         {
          "say": "bolli",
-         "text": "\"Half a bun. That's all you get while you and Grimma are cross. It's a small half.\""
+         "text": "\"Grimma's still upset with you. I hope you two can sort it out.\""
         }
        ],
        "else": [
@@ -12965,10 +13397,6 @@
       {
        "say": "farrokh",
        "text": "\"My caravans don't stop for the lighthouse any more, Lee. Maybe one day. Not today.\""
-      },
-      {
-       "say": "",
-       "text": "Speedy the camel turns round and shows Lee his bottom. It's the rudest thing a camel can do, and he knows it."
       }
      ],
      "else": [
@@ -12979,7 +13407,7 @@
        "then": [
         {
          "say": "farrokh",
-         "text": "\"Not friends on this. Speedy agrees. He's eaten your name off the sign.\""
+         "text": "\"We're not friends on this, Lee. Not while the water goes north.\""
         }
        ],
        "else": [
@@ -13030,11 +13458,7 @@
      "then": [
       {
        "say": "pasang",
-       "text": "\"You marched on Cloudspire, Lee. My yaks have forgotten your name. I haven't. Not yet.\""
-      },
-      {
-       "say": "",
-       "text": "Norbu is wearing Lee's old hat. He won't look at Lee. He's very good at not looking."
+       "text": "\"You marched on Cloudspire, Lee. I remember the boy who chased the bandits away. I miss him.\""
       }
      ],
      "else": [
@@ -13045,7 +13469,7 @@
        "then": [
         {
          "say": "pasang",
-         "text": "\"Not friends on this, Lee. Norbu is sulking. Yaks sulk for a long time. So do old men.\""
+         "text": "\"We are not friends on this, Lee. The herds are hungry.\""
         }
        ],
        "else": [
@@ -22403,7 +22827,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"Hello? HELLO? Is that a lighthouse? Why is it so fuzzy?\""
+    "text": "\"Oi! G'day? Is that a lighthouse? Why's it so fuzzy?\""
    },
    {
     "say": "rhea",
@@ -22411,7 +22835,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"I would LOVE to steer north! My compass went over the side in a squall! Which way IS north?\""
+    "text": "\"Too right I'd LOVE to steer north! My compass went over the side in a squall! Which way IS north?\""
    },
    {
     "say": "",
@@ -22479,7 +22903,7 @@
        },
        {
         "say": "marisol",
-        "text": "\"CLIFFS! Those are CLIFFS!\""
+        "text": "\"Crikey! CLIFFS! Those are CLIFFS!\""
        },
        {
         "say": "rhea",
@@ -22508,7 +22932,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"Captain Ami. Finest navigator in Haloria.\""
+    "text": "\"G'day. Captain Ami. Finest navigator in Haloria, fair dinkum.\""
    },
    {
     "say": "kade",
@@ -22516,11 +22940,11 @@
    },
    {
     "say": "marisol",
-    "text": "\"Lost my compass, my map and twice my ship. Never my nerve.\""
+    "text": "\"Lost my compass, my map and my ship twice. Never my nerve.\""
    },
    {
     "say": "marisol",
-    "text": "\"And you, young man, just navigated me through fog with a sewing needle and a teapot magnet. I've been looking for a crew worth sailing for. What is this place?\""
+    "text": "\"And you, little mate, just steered me through fog with a sewing needle and a teapot magnet. Too easy! I've been after a crew worth sailing for. What is this place?\""
    },
    {
     "say": "rhea",
@@ -22528,7 +22952,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"Plan ahead? I never know where I am. But I always know where I'm going. That's what a strategist is. I'm in.\""
+    "text": "\"Plan ahead? I never know where I am, mate. But I always know where I'm going. That's what a strategist is. I'm in.\""
    },
    {
     "set": {
@@ -22791,7 +23215,7 @@
       "then": [
        {
         "say": "marisol",
-        "text": "\"Strategist. Captain Ami. I've already lost the spoons.\""
+        "text": "\"Strategist. Captain Ami. I've already lost the spoons. She'll be right.\""
        }
       ]
      },
@@ -22839,7 +23263,7 @@
      },
      {
       "say": "marisol",
-      "text": "\"Tidewhistle. The town on the shell. Down south, among the islands. Three days' sail.\""
+      "text": "\"Tidewhistle. The town on the shell. Down south, out among the islands. Three days' sail, give or take.\""
      },
      {
       "if": {
@@ -22862,7 +23286,7 @@
      },
      {
       "say": "marisol",
-      "text": "\"My ship can take you anywhere. Finding it again afterwards is the tricky part.\""
+      "text": "\"My ship can take you anywhere, mate. Finding her again after is the tricky bit.\""
      },
      {
       "say": "",
@@ -23298,7 +23722,7 @@
     "then": [
      {
       "say": "marisol",
-      "text": "\"Tidewhistle! Somewhere over there. Or there. The stars say there, and I trust the stars. It's the land I can never find.\""
+      "text": "\"Tidewhistle! Somewhere over there. Or there. The stars reckon there, and I trust the stars. It's the land I can never find.\""
      },
      {
       "say": "",
@@ -23370,7 +23794,7 @@
      },
      {
       "say": "marisol",
-      "text": "\"You're wasted on land, boy. Tidewhistle's tide bell used to ring by itself at every high tide. They say you could hear it ten miles out.\""
+      "text": "\"You're wasted on land, little mate. Tidewhistle's tide bell used to ring by itself every high tide. They reckon you could hear it ten miles out.\""
      },
      {
       "say": "",
@@ -23391,13 +23815,13 @@
      },
      {
       "say": "marisol",
-      "text": "\"Found it! First go! Nobody tell my mother.\""
+      "text": "\"Found it! First go! Nobody tell my mum.\""
      }
     ],
     "else": [
      {
       "say": "marisol",
-      "text": "\"Land ho. I think. Is that land? It's land.\""
+      "text": "\"Land ho. I reckon. Is that land? Yep, it's land.\""
      }
     ]
    }
@@ -24068,7 +24492,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"Home, then? I'll find the lighthouse. Probably. It's got a big light on it. That helps.\""
+    "text": "\"Home, then? No worries. I'll find the lighthouse. Probably. It's got a big light on it. That helps heaps.\""
    },
    {
     "fade": "Home to the lighthouse."
@@ -25609,7 +26033,7 @@
     "else": [
      {
       "say": "marisol",
-      "text": "\"News from the east. Grey ships over Sunmarch: its wells are failing. And in Frostmoor, north of it, every sled-hound vanished in one night.\""
+      "text": "\"News from out east, mate. Grey ships over Sunmarch: its wells are drying up. And up in Frostmoor, every sled-hound went missing in one night.\""
      }
     ]
    },
@@ -25619,7 +26043,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"Speedy Azar's caravan leaves tomorrow. But she won't take anyone who can't make their own water. Desert rule.\""
+    "text": "\"Speedy Azar's caravan heads off tomorrow arvo. But she won't take anyone who can't make their own water. Desert rule.\""
    },
    {
     "say": "",
@@ -29304,19 +29728,19 @@
            },
            {
             "say": "",
-            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
-            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
-            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+            "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
            }
           ],
           "else": [
@@ -29326,15 +29750,15 @@
            },
            {
             "say": "",
-            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
-            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            }
           ]
          }
@@ -29351,15 +29775,15 @@
            },
            {
             "say": "",
-            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
-            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
            {
             "say": "",
-            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+            "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
            }
           ],
           "else": [
@@ -29369,11 +29793,11 @@
            },
            {
             "say": "",
-            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
-            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            }
           ]
          }
@@ -29397,15 +29821,15 @@
            },
            {
             "say": "",
-            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
-            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+            "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
            }
           ],
           "else": [
@@ -29415,11 +29839,11 @@
            },
            {
             "say": "",
-            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            }
           ]
          }
@@ -29436,11 +29860,11 @@
            },
            {
             "say": "",
-            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
-            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+            "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
            }
           ],
           "else": [
@@ -29450,7 +29874,7 @@
            },
            {
             "say": "",
-            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            }
           ]
          }
@@ -29481,15 +29905,15 @@
            },
            {
             "say": "",
-            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
-            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+            "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
            }
           ],
           "else": [
@@ -29499,11 +29923,11 @@
            },
            {
             "say": "",
-            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            }
           ]
          }
@@ -29520,11 +29944,11 @@
            },
            {
             "say": "",
-            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
            {
             "say": "",
-            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+            "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
            }
           ],
           "else": [
@@ -29534,7 +29958,7 @@
            },
            {
             "say": "",
-            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            }
           ]
          }
@@ -29558,11 +29982,11 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
-            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+            "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
            }
           ],
           "else": [
@@ -29572,7 +29996,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            }
           ]
          }
@@ -29589,7 +30013,7 @@
            },
            {
             "say": "",
-            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+            "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
            }
           ],
           "else": [
@@ -34820,7 +35244,7 @@
   "hqDock": [
    {
     "say": "marisol",
-    "text": "\"Where to, Lee? She's quick, and she doesn't get seasick. I do, but she doesn't.\""
+    "text": "\"Where to, mate? She's quick as, and she never gets seasick. I do, but she doesn't.\""
    },
    {
     "choose": "Where should Ami's boat go?",
@@ -35298,7 +35722,7 @@
   "hqDockBack": [
    {
     "say": "marisol",
-    "text": "\"Back to the lighthouse?\""
+    "text": "\"Back to the lighthouse, mate?\""
    },
    {
     "choose": "Sail home?",
@@ -35341,27 +35765,23 @@
    },
    {
     "say": "bodge",
-    "text": "\"Good news, lad! The grey ships want coal. Heaps of it. And they'll pay in gold. Heaps of THAT.\""
+    "text": "\"The grey ships want to buy coal. A lot of it. They'll pay in gold.\""
    },
    {
     "say": "rhea",
-    "text": "\"The Armada? Bodge, coal is what makes their ships go! They turned Greyford grey!\""
+    "text": "\"The Armada? Bodge, coal is what makes their ships go. They turned Greyford grey.\""
    },
    {
     "say": "bodge",
-    "text": "\"Gold's gold. Clanghammer needs new pipes. And I need a bath. Gold buys baths.\""
+    "text": "\"Gold's gold, lad. Clanghammer needs new pipes, and nobody else is paying.\""
    },
    {
     "say": "",
-    "text": "Charlee sneezes again. Another little black cloud. Bodge waves it away and makes it worse."
+    "text": "This is a real disagreement. Clanghammer is Lee's friend, but selling coal to the Armada would help the grey ships come back."
    },
    {
     "say": "",
-    "text": "This is a disagreement. Clanghammer is Lee's friend, but selling coal to the Armada would help the grey ships come back."
-   },
-   {
-    "say": "",
-    "text": "If Lee digs his heels in, Clanghammer and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march on Clanghammer's lands."
+    "text": "If Lee holds firm, Clanghammer and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march into Clanghammer's land."
    },
    {
     "say": "",
@@ -35401,7 +35821,7 @@
       "do": [
        {
         "say": "rhea",
-        "text": "\"If you sell coal to the Armada, Bodge, then we're not friends on this. Not one bit.\""
+        "text": "\"If you sell coal to the Armada, Bodge, then we're not friends on this.\""
        },
        {
         "say": "bodge",
@@ -35409,7 +35829,7 @@
        },
        {
         "say": "",
-        "text": "Bodge stomps off down the path in a huff. Literally: a little puff of coal dust follows him all the way to the jetty."
+        "text": "Bodge walks back down the path to the jetty. He doesn't look back."
        },
        {
         "set": {
@@ -35439,28 +35859,28 @@
     "text": "\"Lightkeepers. Three hundred years ago. Hello, Chief Grimma!\""
    },
    {
+    "say": "",
+    "text": "She gets her breath back. Then her face goes serious."
+   },
+   {
     "say": "grimma",
-    "text": "\"Emberglen's chiefs take turns to decide things. It's my turn. So: we're putting the fence back across the great spring. And a dam on our half.\""
+    "text": "\"Emberglen's chiefs take turns to decide things. It's my turn. We're putting the fence back across the great spring. And a dam on our half.\""
    },
    {
     "say": "rhea",
-    "text": "\"But we proved it's ONE spring! One reservoir of water underground, warmed by one magma chamber. If you dam your half, Steamrift's half goes cold.\""
+    "text": "\"But we proved it's one spring. One reservoir of water underground, warmed by one magma chamber. If you dam your half, Steamrift's half goes cold.\""
    },
    {
     "say": "grimma",
-    "text": "\"Their half going cold is not my problem. It's their problem. That's what halves are FOR.\""
+    "text": "\"Then Steamrift can find their own warm water.\""
    },
    {
     "say": "",
-    "text": "Charlee lies down on Grimma's foot, like a big warm draught excluder. She pretends not to like it."
+    "text": "This is a real disagreement. Emberglen is Lee's friend, but Lee thinks a dam on the shared spring is unfair to Steamrift. That's taking, not sharing."
    },
    {
     "say": "",
-    "text": "This is a disagreement. Emberglen is Lee's friend, but Lee thinks a dam on the shared spring is unfair to Steamrift. That's taking, not sharing."
-   },
-   {
-    "say": "",
-    "text": "If Lee digs his heels in, Emberglen and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march on Emberglen's lands."
+    "text": "If Lee holds firm, Emberglen and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march into Emberglen's land."
    },
    {
     "say": "",
@@ -35504,11 +35924,11 @@
        },
        {
         "say": "grimma",
-        "text": "\"Then we're not. And I'm not climbing those steps again. Ever. HUFF.\""
+        "text": "\"Then we're not. I'm sorry it's come to this, Lee.\""
        },
        {
         "say": "",
-        "text": "Charlee has to get off her foot. He looks very sorry about it."
+        "text": "She goes back down the steps without counting them."
        },
        {
         "set": {
@@ -35530,22 +35950,6 @@
     "text": "Caravan Boss Farrokh ties his camel to the lighthouse fence. The camel starts eating the fence."
    },
    {
-    "say": "farrokh",
-    "text": "\"Lee. Your lighthouse has been sending barrels of our well water north to Frostmoor.\""
-   },
-   {
-    "say": "rhea",
-    "text": "\"Their water's frozen solid, Mr Farrokh. You have to melt snow on a fire, and there's hardly any wood on the moor.\""
-   },
-   {
-    "say": "farrokh",
-    "text": "\"And our water comes from deep under the mountains, all the way along the qanat. It's Sunmarch's. Stop sending it. That's not a question.\""
-   },
-   {
-    "say": "",
-    "text": "Crunch. The camel has eaten a whole fence post. It looks at Lee as if to say: what?"
-   },
-   {
     "say": "rhea",
     "text": "\"Your camel's eating my fence.\""
    },
@@ -35555,11 +35959,27 @@
    },
    {
     "say": "",
-    "text": "This is a disagreement. Sunmarch is Lee's friend, but they want Lee to stop helping Frostmoor. Lee thinks the herders there still need the water."
+    "text": "Farrokh stops smiling."
+   },
+   {
+    "say": "farrokh",
+    "text": "\"Lee. Your lighthouse has been sending barrels of our well water north to Frostmoor.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Their water's frozen solid, Mr Farrokh. You have to melt snow on a fire, and there's hardly any wood on the moor.\""
+   },
+   {
+    "say": "farrokh",
+    "text": "\"And our water comes from deep under the mountains, all the way along the qanat. It's Sunmarch's. Stop sending it.\""
    },
    {
     "say": "",
-    "text": "If Lee digs his heels in, Sunmarch and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march on Sunmarch's lands."
+    "text": "This is a real disagreement. Sunmarch is Lee's friend, but they want Lee to stop helping Frostmoor. Lee thinks the herders there still need the water."
+   },
+   {
+    "say": "",
+    "text": "If Lee holds firm, Sunmarch and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march into Sunmarch's land."
    },
    {
     "say": "",
@@ -35607,7 +36027,7 @@
        },
        {
         "say": "",
-        "text": "She unties the camel. The camel keeps the bit of fence it was chewing. Lee decides not to argue about that as well."
+        "text": "He unties his camel and leads him away down the path."
        },
        {
         "set": {
@@ -35630,23 +36050,23 @@
    },
    {
     "say": "pasang",
-    "text": "\"I am Pasang, elder of the Cloudspire herders. And this is Norbu. You have taken Yak Pass.\""
-   },
-   {
-    "say": "rhea",
-    "text": "\"We chased the snow bandits out! They were pinching everyone's stuff.\""
-   },
-   {
-    "say": "pasang",
-    "text": "\"Thank you for that. Truly. But every summer our yaks go up to Yak Pass to eat the high grass. Now your flag is on it.\""
-   },
-   {
-    "say": "pasang",
-    "text": "\"Norbu does not know what a flag is. Norbu only knows he is hungry.\""
+    "text": "\"I am Pasang, elder of the Cloudspire herders. And this is Norbu.\""
    },
    {
     "say": "",
     "text": "Norbu leans over and eats Lee's hat. Then he gives it back. It's very wet."
+   },
+   {
+    "say": "pasang",
+    "text": "\"You have taken Yak Pass.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"We chased the snow bandits out. They were robbing everyone.\""
+   },
+   {
+    "say": "pasang",
+    "text": "\"Thank you for that. Truly. But every summer our yaks go up to Yak Pass to eat the high grass. Now your flag is on it, and my herds have nowhere to go.\""
    },
    {
     "say": "",
@@ -35654,11 +36074,11 @@
    },
    {
     "say": "",
-    "text": "This is a disagreement. Cloudspire is Lee's friend, but Lee wants to keep the pass he fought for, and the herders want their summer grass."
+    "text": "This is a real disagreement. Cloudspire is Lee's friend, but Lee wants to keep the pass he fought for, and the herders need their summer grass."
    },
    {
     "say": "",
-    "text": "If Lee digs his heels in, Cloudspire and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march on Cloudspire's lands."
+    "text": "If Lee holds firm, Cloudspire and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march into Cloudspire's land."
    },
    {
     "say": "",
@@ -35699,11 +36119,11 @@
        },
        {
         "say": "pasang",
-        "text": "\"Then we are not friends on this, Lee. Norbu will be sad. So will I.\""
+        "text": "\"Then we are not friends on this, Lee. I am sad to say it.\""
        },
        {
         "say": "",
-        "text": "Norbu gives a long, sad MMMRRF and plods away. He does not give back the hat this time."
+        "text": "Pasang and Norbu walk slowly away down the path."
        },
        {
         "set": {
@@ -35713,6 +36133,910 @@
        },
        {
         "toast": "A rift with Cloudspire. Nan's ledger, Kingdom page: you could march on them now. Or make peace."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.clanghammer.1": [
+   {
+    "say": "",
+    "text": "Foreman Bodge has come to the lighthouse. They look tired, and they don't smile."
+   },
+   {
+    "say": "bodge",
+    "text": "\"Lee. You marched into Clanghammer. I didn't think you would. I've come to ask you one thing: why?\""
+   },
+   {
+    "say": "",
+    "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+   },
+   {
+    "choose": "Make amends with Clanghammer?",
+    "options": [
+     {
+      "label": "Say sorry, and give back every region of Clanghammer",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
+       },
+       {
+        "say": "bodge",
+        "text": "\"...Thank you. That can't have been easy.\""
+       },
+       {
+        "say": "bodge",
+        "text": "\"Clanghammer will stand with you again.\""
+       },
+       {
+        "set": {
+         "kd.broken.clanghammer": false,
+         "kd.rift.clanghammer": false,
+         "kd.mended.clanghammer": true,
+         "kd.own.clanghammer": "",
+         "kd.was.clanghammer": "",
+         "kd.taken.clanghammer": "",
+         "kd.unrest.clanghammer": "",
+         "kd.own.lower-works": "",
+         "kd.was.lower-works": "",
+         "kd.taken.lower-works": "",
+         "kd.unrest.lower-works": ""
+        }
+       },
+       {
+        "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
+       },
+       {
+        "set": {
+         "amends.clanghammer.1": "yes"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "bodge",
+        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+       },
+       {
+        "set": {
+         "amends.clanghammer.1": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.clanghammer.2": [
+   {
+    "say": "",
+    "text": "On visiting day, Foreman Bodge comes to the lighthouse again, and waits by the path."
+   },
+   {
+    "say": "bodge",
+    "text": "\"I've come once more, Lee. Houses in Clanghammer still need mending since you marched into Clanghammer.\""
+   },
+   {
+    "say": "",
+    "text": "A second chance to make amends. Lee could say sorry, give back Clanghammer's regions, and pay 150 coin to mend what broke."
+   },
+   {
+    "choose": "Make amends with Clanghammer?",
+    "options": [
+     {
+      "label": "Say sorry, give back the regions, and pay 150 coin",
+      "do": [
+       {
+        "pay": 150,
+        "then": [
+         {
+          "say": "rhea",
+          "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
+         },
+         {
+          "say": "bodge",
+          "text": "\"Thank you, Lee. We'll rebuild together.\""
+         },
+         {
+          "set": {
+           "kd.broken.clanghammer": false,
+           "kd.rift.clanghammer": false,
+           "kd.mended.clanghammer": true,
+           "kd.own.clanghammer": "",
+           "kd.was.clanghammer": "",
+           "kd.taken.clanghammer": "",
+           "kd.unrest.clanghammer": "",
+           "kd.own.lower-works": "",
+           "kd.was.lower-works": "",
+           "kd.taken.lower-works": "",
+           "kd.unrest.lower-works": ""
+          }
+         },
+         {
+          "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
+         },
+         {
+          "set": {
+           "amends.clanghammer.2": "yes"
+          }
+         }
+        ],
+        "else": [
+         {
+          "say": "",
+          "text": "Lee hasn't got 150 coin. He promises to find it, and Foreman Bodge agrees to wait a little longer."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "bodge",
+        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+       },
+       {
+        "set": {
+         "amends.clanghammer.2": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.clanghammer.3": [
+   {
+    "say": "",
+    "text": "The night before the battle, Foreman Bodge walks into the camp alone."
+   },
+   {
+    "say": "bodge",
+    "text": "\"Tomorrow you fight the Gloam, and Clanghammer isn't with you. I came to see if that's really how it has to be.\""
+   },
+   {
+    "say": "",
+    "text": "This is the last chance to make amends before the battle. If Lee says no, Clanghammer won't march with him."
+   },
+   {
+    "choose": "Make amends with Clanghammer?",
+    "options": [
+     {
+      "label": "Say sorry, give back Clanghammer's regions, and ask them to stand with you",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"We need each other. Tomorrow most of all.\""
+       },
+       {
+        "say": "bodge",
+        "text": "\"Then Clanghammer marches with you, under your banner. Like before.\""
+       },
+       {
+        "set": {
+         "kd.broken.clanghammer": false,
+         "kd.rift.clanghammer": false,
+         "kd.mended.clanghammer": true,
+         "kd.own.clanghammer": "",
+         "kd.was.clanghammer": "",
+         "kd.taken.clanghammer": "",
+         "kd.unrest.clanghammer": "",
+         "kd.own.lower-works": "",
+         "kd.was.lower-works": "",
+         "kd.taken.lower-works": "",
+         "kd.unrest.lower-works": ""
+        }
+       },
+       {
+        "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
+       },
+       {
+        "set": {
+         "amends.clanghammer.3": "yes"
+        }
+       }
+      ]
+     },
+     {
+      "label": "No",
+      "do": [
+       {
+        "say": "bodge",
+        "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+       },
+       {
+        "set": {
+         "amends.clanghammer.3": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.emberglen.1": [
+   {
+    "say": "",
+    "text": "Chief Grimma has come to the lighthouse. They look tired, and they don't smile."
+   },
+   {
+    "say": "grimma",
+    "text": "\"Lee. You marched into our valley. I didn't think you would. I've come to ask you one thing: why?\""
+   },
+   {
+    "say": "",
+    "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+   },
+   {
+    "choose": "Make amends with Emberglen?",
+    "options": [
+     {
+      "label": "Say sorry, and give back every region of Emberglen",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"...Thank you. That can't have been easy.\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"Emberglen will stand with you again.\""
+       },
+       {
+        "set": {
+         "kd.broken.emberglen": false,
+         "kd.rift.emberglen": false,
+         "kd.mended.emberglen": true,
+         "kd.own.emberglen": "",
+         "kd.was.emberglen": "",
+         "kd.taken.emberglen": "",
+         "kd.unrest.emberglen": "",
+         "kd.own.fire-terraces": "",
+         "kd.was.fire-terraces": "",
+         "kd.taken.fire-terraces": "",
+         "kd.unrest.fire-terraces": ""
+        }
+       },
+       {
+        "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
+       },
+       {
+        "set": {
+         "amends.emberglen.1": "yes"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "grimma",
+        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+       },
+       {
+        "set": {
+         "amends.emberglen.1": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.emberglen.2": [
+   {
+    "say": "",
+    "text": "On visiting day, Chief Grimma comes to the lighthouse again, and waits by the path."
+   },
+   {
+    "say": "grimma",
+    "text": "\"I've come once more, Lee. Houses in Emberglen still need mending since you marched into our valley.\""
+   },
+   {
+    "say": "",
+    "text": "A second chance to make amends. Lee could say sorry, give back Emberglen's regions, and pay 150 coin to mend what broke."
+   },
+   {
+    "choose": "Make amends with Emberglen?",
+    "options": [
+     {
+      "label": "Say sorry, give back the regions, and pay 150 coin",
+      "do": [
+       {
+        "pay": 150,
+        "then": [
+         {
+          "say": "rhea",
+          "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
+         },
+         {
+          "say": "grimma",
+          "text": "\"Thank you, Lee. We'll rebuild together.\""
+         },
+         {
+          "set": {
+           "kd.broken.emberglen": false,
+           "kd.rift.emberglen": false,
+           "kd.mended.emberglen": true,
+           "kd.own.emberglen": "",
+           "kd.was.emberglen": "",
+           "kd.taken.emberglen": "",
+           "kd.unrest.emberglen": "",
+           "kd.own.fire-terraces": "",
+           "kd.was.fire-terraces": "",
+           "kd.taken.fire-terraces": "",
+           "kd.unrest.fire-terraces": ""
+          }
+         },
+         {
+          "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
+         },
+         {
+          "set": {
+           "amends.emberglen.2": "yes"
+          }
+         }
+        ],
+        "else": [
+         {
+          "say": "",
+          "text": "Lee hasn't got 150 coin. He promises to find it, and Chief Grimma agrees to wait a little longer."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "grimma",
+        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+       },
+       {
+        "set": {
+         "amends.emberglen.2": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.emberglen.3": [
+   {
+    "say": "",
+    "text": "The night before the battle, Chief Grimma walks into the camp alone."
+   },
+   {
+    "say": "grimma",
+    "text": "\"Tomorrow you fight the Gloam, and Emberglen isn't with you. I came to see if that's really how it has to be.\""
+   },
+   {
+    "say": "",
+    "text": "This is the last chance to make amends before the battle. If Lee says no, Emberglen won't march with him."
+   },
+   {
+    "choose": "Make amends with Emberglen?",
+    "options": [
+     {
+      "label": "Say sorry, give back Emberglen's regions, and ask them to stand with you",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"We need each other. Tomorrow most of all.\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"Then Emberglen marches with you, under your banner. Like before.\""
+       },
+       {
+        "set": {
+         "kd.broken.emberglen": false,
+         "kd.rift.emberglen": false,
+         "kd.mended.emberglen": true,
+         "kd.own.emberglen": "",
+         "kd.was.emberglen": "",
+         "kd.taken.emberglen": "",
+         "kd.unrest.emberglen": "",
+         "kd.own.fire-terraces": "",
+         "kd.was.fire-terraces": "",
+         "kd.taken.fire-terraces": "",
+         "kd.unrest.fire-terraces": ""
+        }
+       },
+       {
+        "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
+       },
+       {
+        "set": {
+         "amends.emberglen.3": "yes"
+        }
+       }
+      ]
+     },
+     {
+      "label": "No",
+      "do": [
+       {
+        "say": "grimma",
+        "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+       },
+       {
+        "set": {
+         "amends.emberglen.3": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.sunmarch.1": [
+   {
+    "say": "",
+    "text": "Caravan Boss Farrokh has come to the lighthouse. They look tired, and they don't smile."
+   },
+   {
+    "say": "farrokh",
+    "text": "\"Lee. You marched into Sunmarch. I didn't think you would. I've come to ask you one thing: why?\""
+   },
+   {
+    "say": "",
+    "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+   },
+   {
+    "choose": "Make amends with Sunmarch?",
+    "options": [
+     {
+      "label": "Say sorry, and give back every region of Sunmarch",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
+       },
+       {
+        "say": "farrokh",
+        "text": "\"...Thank you. That can't have been easy.\""
+       },
+       {
+        "say": "farrokh",
+        "text": "\"Sunmarch will stand with you again.\""
+       },
+       {
+        "set": {
+         "kd.broken.sunmarch": false,
+         "kd.rift.sunmarch": false,
+         "kd.mended.sunmarch": true,
+         "kd.own.sunmarch": "",
+         "kd.was.sunmarch": "",
+         "kd.taken.sunmarch": "",
+         "kd.unrest.sunmarch": "",
+         "kd.own.qanat-wells": "",
+         "kd.was.qanat-wells": "",
+         "kd.taken.qanat-wells": "",
+         "kd.unrest.qanat-wells": ""
+        }
+       },
+       {
+        "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
+       },
+       {
+        "set": {
+         "amends.sunmarch.1": "yes"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "farrokh",
+        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+       },
+       {
+        "set": {
+         "amends.sunmarch.1": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.sunmarch.2": [
+   {
+    "say": "",
+    "text": "On visiting day, Caravan Boss Farrokh comes to the lighthouse again, and waits by the path."
+   },
+   {
+    "say": "farrokh",
+    "text": "\"I've come once more, Lee. Houses in Sunmarch still need mending since you marched into Sunmarch.\""
+   },
+   {
+    "say": "",
+    "text": "A second chance to make amends. Lee could say sorry, give back Sunmarch's regions, and pay 150 coin to mend what broke."
+   },
+   {
+    "choose": "Make amends with Sunmarch?",
+    "options": [
+     {
+      "label": "Say sorry, give back the regions, and pay 150 coin",
+      "do": [
+       {
+        "pay": 150,
+        "then": [
+         {
+          "say": "rhea",
+          "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
+         },
+         {
+          "say": "farrokh",
+          "text": "\"Thank you, Lee. We'll rebuild together.\""
+         },
+         {
+          "set": {
+           "kd.broken.sunmarch": false,
+           "kd.rift.sunmarch": false,
+           "kd.mended.sunmarch": true,
+           "kd.own.sunmarch": "",
+           "kd.was.sunmarch": "",
+           "kd.taken.sunmarch": "",
+           "kd.unrest.sunmarch": "",
+           "kd.own.qanat-wells": "",
+           "kd.was.qanat-wells": "",
+           "kd.taken.qanat-wells": "",
+           "kd.unrest.qanat-wells": ""
+          }
+         },
+         {
+          "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
+         },
+         {
+          "set": {
+           "amends.sunmarch.2": "yes"
+          }
+         }
+        ],
+        "else": [
+         {
+          "say": "",
+          "text": "Lee hasn't got 150 coin. He promises to find it, and Caravan Boss Farrokh agrees to wait a little longer."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "farrokh",
+        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+       },
+       {
+        "set": {
+         "amends.sunmarch.2": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.sunmarch.3": [
+   {
+    "say": "",
+    "text": "The night before the battle, Caravan Boss Farrokh walks into the camp alone."
+   },
+   {
+    "say": "farrokh",
+    "text": "\"Tomorrow you fight the Gloam, and Sunmarch isn't with you. I came to see if that's really how it has to be.\""
+   },
+   {
+    "say": "",
+    "text": "This is the last chance to make amends before the battle. If Lee says no, Sunmarch won't march with him."
+   },
+   {
+    "choose": "Make amends with Sunmarch?",
+    "options": [
+     {
+      "label": "Say sorry, give back Sunmarch's regions, and ask them to stand with you",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"We need each other. Tomorrow most of all.\""
+       },
+       {
+        "say": "farrokh",
+        "text": "\"Then Sunmarch marches with you, under your banner. Like before.\""
+       },
+       {
+        "set": {
+         "kd.broken.sunmarch": false,
+         "kd.rift.sunmarch": false,
+         "kd.mended.sunmarch": true,
+         "kd.own.sunmarch": "",
+         "kd.was.sunmarch": "",
+         "kd.taken.sunmarch": "",
+         "kd.unrest.sunmarch": "",
+         "kd.own.qanat-wells": "",
+         "kd.was.qanat-wells": "",
+         "kd.taken.qanat-wells": "",
+         "kd.unrest.qanat-wells": ""
+        }
+       },
+       {
+        "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
+       },
+       {
+        "set": {
+         "amends.sunmarch.3": "yes"
+        }
+       }
+      ]
+     },
+     {
+      "label": "No",
+      "do": [
+       {
+        "say": "farrokh",
+        "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+       },
+       {
+        "set": {
+         "amends.sunmarch.3": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.cloudspire.1": [
+   {
+    "say": "",
+    "text": "Elder Pasang has come to the lighthouse. They look tired, and they don't smile."
+   },
+   {
+    "say": "pasang",
+    "text": "\"Lee. You marched into Cloudspire. I didn't think you would. I've come to ask you one thing: why?\""
+   },
+   {
+    "say": "",
+    "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+   },
+   {
+    "choose": "Make amends with Cloudspire?",
+    "options": [
+     {
+      "label": "Say sorry, and give back every region of Cloudspire",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
+       },
+       {
+        "say": "pasang",
+        "text": "\"...Thank you. That can't have been easy.\""
+       },
+       {
+        "say": "pasang",
+        "text": "\"Cloudspire will stand with you again.\""
+       },
+       {
+        "set": {
+         "kd.broken.cloudspire": false,
+         "kd.rift.cloudspire": false,
+         "kd.mended.cloudspire": true,
+         "kd.own.cloudspire": "",
+         "kd.was.cloudspire": "",
+         "kd.taken.cloudspire": "",
+         "kd.unrest.cloudspire": "",
+         "kd.own.kite-meadow": "",
+         "kd.was.kite-meadow": "",
+         "kd.taken.kite-meadow": "",
+         "kd.unrest.kite-meadow": ""
+        }
+       },
+       {
+        "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
+       },
+       {
+        "set": {
+         "amends.cloudspire.1": "yes"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "pasang",
+        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+       },
+       {
+        "set": {
+         "amends.cloudspire.1": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.cloudspire.2": [
+   {
+    "say": "",
+    "text": "On visiting day, Elder Pasang comes to the lighthouse again, and waits by the path."
+   },
+   {
+    "say": "pasang",
+    "text": "\"I've come once more, Lee. Houses in Cloudspire still need mending since you marched into Cloudspire.\""
+   },
+   {
+    "say": "",
+    "text": "A second chance to make amends. Lee could say sorry, give back Cloudspire's regions, and pay 150 coin to mend what broke."
+   },
+   {
+    "choose": "Make amends with Cloudspire?",
+    "options": [
+     {
+      "label": "Say sorry, give back the regions, and pay 150 coin",
+      "do": [
+       {
+        "pay": 150,
+        "then": [
+         {
+          "say": "rhea",
+          "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
+         },
+         {
+          "say": "pasang",
+          "text": "\"Thank you, Lee. We'll rebuild together.\""
+         },
+         {
+          "set": {
+           "kd.broken.cloudspire": false,
+           "kd.rift.cloudspire": false,
+           "kd.mended.cloudspire": true,
+           "kd.own.cloudspire": "",
+           "kd.was.cloudspire": "",
+           "kd.taken.cloudspire": "",
+           "kd.unrest.cloudspire": "",
+           "kd.own.kite-meadow": "",
+           "kd.was.kite-meadow": "",
+           "kd.taken.kite-meadow": "",
+           "kd.unrest.kite-meadow": ""
+          }
+         },
+         {
+          "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
+         },
+         {
+          "set": {
+           "amends.cloudspire.2": "yes"
+          }
+         }
+        ],
+        "else": [
+         {
+          "say": "",
+          "text": "Lee hasn't got 150 coin. He promises to find it, and Elder Pasang agrees to wait a little longer."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "pasang",
+        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+       },
+       {
+        "set": {
+         "amends.cloudspire.2": "no"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.cloudspire.3": [
+   {
+    "say": "",
+    "text": "The night before the battle, Elder Pasang walks into the camp alone."
+   },
+   {
+    "say": "pasang",
+    "text": "\"Tomorrow you fight the Gloam, and Cloudspire isn't with you. I came to see if that's really how it has to be.\""
+   },
+   {
+    "say": "",
+    "text": "This is the last chance to make amends before the battle. If Lee says no, Cloudspire won't march with him."
+   },
+   {
+    "choose": "Make amends with Cloudspire?",
+    "options": [
+     {
+      "label": "Say sorry, give back Cloudspire's regions, and ask them to stand with you",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"We need each other. Tomorrow most of all.\""
+       },
+       {
+        "say": "pasang",
+        "text": "\"Then Cloudspire marches with you, under your banner. Like before.\""
+       },
+       {
+        "set": {
+         "kd.broken.cloudspire": false,
+         "kd.rift.cloudspire": false,
+         "kd.mended.cloudspire": true,
+         "kd.own.cloudspire": "",
+         "kd.was.cloudspire": "",
+         "kd.taken.cloudspire": "",
+         "kd.unrest.cloudspire": "",
+         "kd.own.kite-meadow": "",
+         "kd.was.kite-meadow": "",
+         "kd.taken.kite-meadow": "",
+         "kd.unrest.kite-meadow": ""
+        }
+       },
+       {
+        "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
+       },
+       {
+        "set": {
+         "amends.cloudspire.3": "yes"
+        }
+       }
+      ]
+     },
+     {
+      "label": "No",
+      "do": [
+       {
+        "say": "pasang",
+        "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+       },
+       {
+        "set": {
+         "amends.cloudspire.3": "no"
+        }
        }
       ]
      }
@@ -35732,12 +37056,25 @@
     "then": [
      {
       "say": "",
-      "text": "In Clanghammer the great engine still purrs. Snooze writes to them every week. So far they've written back once. It said \"Hm\". That's a start."
+      "text": "In Clanghammer the great engine still turns. Snooze writes to them every week. So far they haven't written back."
      },
      {
       "add": {
        "kd.endBroken": 1
       }
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "kd.mended.clanghammer"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "And in Clanghammer, Bodge has painted a little lightning bolt on the great engine. For Lee."
+       }
+      ]
      }
     ]
    },
@@ -35748,12 +37085,25 @@
     "then": [
      {
       "say": "",
-      "text": "In Emberglen the spring stays warm on both sides. One day, Bolli says, he'll bake Lee a bun again. A small one. With crunchy bits."
+      "text": "In Emberglen the spring stays warm on both sides. But nobody there says Lee's name any more."
      },
      {
       "add": {
        "kd.endBroken": 1
       }
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "kd.mended.emberglen"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "And in Emberglen, Bolli bakes Lee a bun every Lantern Night. Grimma says it's half from her."
+       }
+      ]
      }
     ]
    },
@@ -35764,12 +37114,25 @@
     "then": [
      {
       "say": "",
-      "text": "In Sunmarch, Farrokh's caravans go the long way round the lighthouse. But Speedy the camel still stops to look. Camels don't hold grudges for long. Only fence posts."
+      "text": "In Sunmarch, the caravans take the long way round the lighthouse now."
      },
      {
       "add": {
        "kd.endBroken": 1
       }
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "kd.mended.sunmarch"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "And in Sunmarch, Farrokh's caravans stop at the lighthouse again. Speedy the camel still eats the fence."
+       }
+      ]
      }
     ]
    },
@@ -35780,12 +37143,25 @@
     "then": [
      {
       "say": "",
-      "text": "Up on Cloudspire, Norbu the yak is still wearing Lee's hat. Pasang says that means he hasn't forgotten Lee. Not quite."
+      "text": "Up on Cloudspire, the herders' summer songs don't have Lee in them any more."
      },
      {
       "add": {
        "kd.endBroken": 1
       }
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "kd.mended.cloudspire"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "And on Cloudspire, Norbu the yak gives Lee his hat back. It's very wet. It's the best present Lee gets all year."
+       }
+      ]
      }
     ]
    },
@@ -35798,15 +37174,15 @@
     "then": [
      {
       "say": "",
-      "text": "Lee broke more than one friendship on the way. That's the thing about friends: they're hard to win back. Hard. Not impossible."
+      "text": "Lee broke more than one friendship on the way. Friends you fight are hard to win back. Hard. But not impossible."
      },
      {
       "say": "rhea",
-      "text": "\"Tomorrow, Charlee. We'll start saying sorry tomorrow. One realm at a time.\""
+      "text": "\"Tomorrow, Charlee. We'll start saying sorry tomorrow. One land at a time.\""
      },
      {
       "say": "",
-      "text": "Charlee wags his tail so hard he falls over. He thinks that's a brilliant plan."
+      "text": "Charlee leans against him, warm and steady. He'll help."
      }
     ],
     "else": [
