@@ -56,6 +56,9 @@ export interface BaseHost {
 }
 
 import { GODLEE } from "../edition/edition";
+import { critterName } from "../edition/critters";
+/** A kind of critter as the player knows it: its Haloria name in God Lee. */
+const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
 const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads"] as const;
 // God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
 const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Pens", "Train"] : ALL_TABS;
@@ -275,7 +278,7 @@ export class BasePanel {
     this.f["base.bred.day"] = Number(this.f["base.day"] ?? 0);
     const n = Object.keys(g.kith).length, had = new Set(Object.values(g.kith).map((x) => x.species));
     const fresh = !had.has(foals[0].species) && SPECIES[foals[0].species]?.kind === "hybrid"; // a cross nobody in the company has raised yet
-    foals.forEach((fo, i) => { const sp = SPECIES[fo.species]?.name ?? fo.species, k = foalToKith(fo, `foal-${fo.species}-${n + i + 1}`, `${sp} foal`); this.host.addFoal(k); });
+    foals.forEach((fo, i) => { const sp = spName(fo.species) ?? fo.species, k = foalToKith(fo, `foal-${fo.species}-${n + i + 1}`, `${sp} foal`); this.host.addFoal(k); });
     const sp = SPECIES[foals[0].species]?.name ?? foals[0].species;
     this.msg = `${foals.length > 1 ? "Twins" : "A foal"}: ${sp.toLowerCase()}${foals[0].unseen ? " (never seen before!)" : fresh ? " (a new kind of kith, a cross of both families!)" : foals[0].throwback ? " (a throwback)" : ""}. ${foals.length > 1 ? "They join" : "It joins"} the company.`;
     if (foals[0].unseen || fresh) sfx.join(); else sfx.pickup();
@@ -519,7 +522,7 @@ export class BasePanel {
       this.hit(x, y, w, rh, () => { this.sub = "part"; this.part = 3; this.mate = (this.mate + 1) % Math.max(1, others.length); }, onM);
       this.text("Breed with", x + 10, y + 4, fs - 2, "#a89a80");
       const c = m ? canBreed(k, m) : { ok: false, why: "" };
-      this.text(`◂ ${m ? `${m.name} (${SPECIES[m.species]?.name ?? m.species})` : "nobody"} ▸   ${c.ok ? "" : c.why ?? ""}`, x + 10, y + fs + 4, fs, onM ? "#fff4dc" : "#e8dcc0", onM, w - 20);
+      this.text(`◂ ${m ? `${m.name} (${spName(m.species) ?? m.species})` : "nobody"} ▸   ${c.ok ? "" : c.why ?? ""}`, x + 10, y + fs + 4, fs, onM ? "#fff4dc" : "#e8dcc0", onM, w - 20);
       y += rh + 4;
       if (m && c.ok) { // say what kind of foal this pair makes: their own kind, or a cross that is neither
         const fa = familiesOf(k.species), fb = familiesOf(m.species), cross = !fa.some((x) => fb.includes(x));
