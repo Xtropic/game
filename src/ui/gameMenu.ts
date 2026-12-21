@@ -12,6 +12,7 @@ import { DIFFICULTY_NAMES } from "../battle/rules";
 import { device, kb, say, toggleFullscreen } from "../core/device";
 import { DragScroll, type Rect } from "./scroll";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import { JOB_NAMES } from "../base/base";
 import { GODLEE } from "../edition/edition";
 import { CAPS, capWorn, drawCap } from "../edition/caps";
 import type { Game } from "../core/game";
@@ -670,7 +671,7 @@ export class GameMenu {
       const r = RECRUIT[m.id], lv = g.progress(m.id).level, most = Math.max((r.row === "front" ? 44 : 34) + 3 * lv, battle.maxHp(this.attrsOf(m), lv));
       line(`${r.role} · level ${lv} · ${r.row === "front" ? "fights at the front" : "fights from the back"}`, fs, "#d8ccb4");
       line(`Health ${Math.round(most * life)} / ${most}`, fs, life < 1 ? "#e8b8a0" : "#b8d0a0");
-      line(m.travelling ? "Travelling with Lee: fights beside him in every fight." : "Resting at the lighthouse. Choose them to bring them along (two friends at most).", fs - 1, m.travelling ? "#e0c070" : "#bfae8e");
+      line(m.travelling ? "Travelling with Lee: fights beside him in every fight." : `At the lighthouse${g.flags[`base.job.${m.id}`] ? `, ${JOB_NAMES[String(g.flags[`base.job.${m.id}`])]?.toLowerCase() ?? "working"}` : ""}. Choose them to bring them along.`, fs - 1, m.travelling ? "#e0c070" : "#bfae8e");
       y += 6; line("Moves:", fs, "#e0c070", true);
       for (const k of r.skills) { const sk = (SKILLS as Record<string, { name: string; note: string }>)[k]; if (sk) line(`${sk.name}: ${sk.note}`, fs - 1, "#d8ccb4"); }
       return;

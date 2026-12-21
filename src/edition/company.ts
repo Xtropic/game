@@ -14,6 +14,8 @@ export const RECRUIT: Record<string, Recruit> = Object.fromEntries(COMPANY.map((
 for (const r of COMPANY) if (r.arch && !PEOPLE[r.id]) PEOPLE[r.id] = { arch: r.arch, up: r.up ?? [], down: r.down ?? [], level: 1 };
 /** How many recruits travel with Lee (Charlee always goes; one critter more on top). */
 export const TRAVEL_MOST = 2;
+/** How many friends travel with Lee now: a third once the training yard reaches level 2. */
+export const travelMost = (f: Flags): number => TRAVEL_MOST + ((Number(f["base.lv.yard"]) || 0) >= 2 ? 1 : 0);
 
 /** Recruits the story has made join: council chairs and finished story parts (people Lee asks set the flag themselves). */
 export function autoJoins(f: Flags, holds: (when: Record<string, unknown>) => boolean): string[] {

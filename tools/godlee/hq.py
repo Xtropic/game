@@ -17,7 +17,7 @@ BUILDINGS = [
      [(80, 2), (180, 5), (320, 9)], (25, 8)),
     ("tower", "Watchtower", ["Lee sees every foe's plan in every fight.", "Enemy armies come in weaker (their officers are scouted).", "Enemy armies come in weaker still."],
      [(100, 3), (200, 6), (350, 10)], (27, 5)),
-    ("yard", "Training yard", ["Friends who travel with Lee fight two levels above him.", "Four levels above.", "Six levels above."],
+    ("yard", "Training yard", ["Friends who travel with Lee fight two levels above him.", "Four levels above, and a third friend can travel with Lee.", "Six levels above."],
      [(70, 2), (160, 5), (300, 8)], None),
     ("kennel", "Critter kennel", ["A travelling critter fights four levels stronger.", "Eight levels stronger.", "Twelve levels stronger."],
      [(60, 1), (150, 4), (280, 8)], (5, 9)),

@@ -11,7 +11,7 @@ import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
-import { RECRUIT, TRAVEL_MOST, autoJoins, companyUnits, critterLook, recruitAttrs } from "../edition/company";
+import { RECRUIT, autoJoins, travelMost, companyUnits, critterLook, recruitAttrs } from "../edition/company";
 import { hqBattle, kennelBonus, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
@@ -787,14 +787,14 @@ export class ExploreScene implements Scene, StoryHost {
     return together ? `${name} joins the party.` : `${name} will come with you when you next set out.`;
   }
 
-  /** God Lee: up to TRAVEL_MOST recruits and one critter travel with Lee (Charlee always does). */
+  /** God Lee: up to travelMost recruits and one critter travel with Lee (Charlee always does). */
   private glTravel(id: string, name: string): string {
     const f = this.flags, list = partyOf(f), was = list.includes(id), critter = !!this.game.kith[id];
     if (!critter && !RECRUIT[id]) return `${name} stays at home.`;
     if (!was) {
       const same = list.filter((x) => x !== "ash" && !!this.game.kith[x] === critter);
       if (critter && same.length >= 1) return `One critter travels with Lee at a time. Let ${this.game.kith[same[0]]?.name ?? "the other one"} rest first.`;
-      if (!critter && same.length >= TRAVEL_MOST) return `Two friends travel with Lee at most. Let someone rest at the lighthouse first.`;
+      if (!critter && same.length >= travelMost(f)) return travelMost(f) > 2 ? `Three friends travel with Lee at most. Let someone rest at the lighthouse first.` : `Two friends travel with Lee for now (a level 2 training yard makes room for a third). Let someone rest at the lighthouse first.`;
     }
     const walking = this.followers.map((x) => x.id), together = walking.length === list.length && list.every((x) => walking.includes(x));
     const next = was ? list.filter((x) => x !== id) : [...list, id];

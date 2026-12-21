@@ -242,7 +242,8 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
  *  the party makes the other side bigger (Mathew 2026-11-26: "tougher foes, scaled to party size"): one more of the
  *  rank and file for every two extra fighters, if the foes have any rank and file to spare, and every foe a little
  *  harder and harder-hitting, so the whole side weighs as much against the bigger party as it did against two. */
-export const MUSTER = { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
+// God Lee: friends who come along must be worth bringing, so foes grow hardier for a bigger party but hit only a little harder
+export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 2 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
 const SPARE_SPOTS: [number, number][] = [[206, 130], [246, 92], [182, 128], [252, 116], [158, 110], [230, 82]];
 export function muster(units: Unit[]): number {
   const foes = units.filter((u) => u.side === "foe"), takers = units.filter((u) => u.side === "ally" && !u.bonded).length;
