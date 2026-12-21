@@ -62,6 +62,7 @@ export interface BaseHost {
 import { GODLEE } from "../edition/edition";
 import { RECRUIT, critterLook, critterSkills } from "../edition/company";
 import SKILL_BOOK from "../../data/battle/skills.json";
+import { fogTexture, mapSeen } from "./mapFog";
 import { MAP_AT, MARCH_COST, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, defence, garrisonOf, kingdomOpen, marchOf, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
 import { CRITTERS, critterName } from "../edition/critters";
 import { LORE, familyLore, kindLore } from "../kith/lore";
@@ -387,10 +388,10 @@ export class BasePanel {
     // Lee's map of Haloria: gold for the lighthouse's realms, red for the Armada's, a ring round the one picked, an arrow for a march
     const mw = Math.round(Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = Math.round(mw * 0.708); // leave room below for the realm and what to do there
     if (KINGDOM_MAP) {
-      const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp);
+      const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp); const fog = fogTexture(f); if (fog) { const fg = new Sprite(fog); fg.x = x; fg.y = y; fg.width = mw; fg.height = mh; this.view.addChild(fg); }
       const g = new Graphics(), at = (id: string): [number, number] => [x + (MAP_AT[id]?.[0] ?? 0.5) * mw, y + (MAP_AT[id]?.[1] ?? 0.5) * mh];
       if (m) { const [ax, ay] = at(m.from), [bx, by] = at(m.to); g.moveTo(ax, ay).lineTo(bx, by).stroke({ color: 0xd04020, width: 4, alpha: 0.9 }); }
-      for (const q of rs) { const [px, py] = at(q.id), mine = owner(f, q.id) === "lee"; g.circle(px, py, q.fort ? 5 : 7).fill({ color: mine ? 0xf0c040 : 0xc03020 }).stroke({ color: 0x1a1208, width: 2 }); if (q.id === r.id) g.circle(px, py, 12).stroke({ color: 0xffffff, width: 3 }); }
+      for (const q of rs) { if (!mapSeen(f, MAP_AT[q.id]?.[0] ?? 0.5, MAP_AT[q.id]?.[1] ?? 0.5)) continue; const [px, py] = at(q.id), mine = owner(f, q.id) === "lee"; g.circle(px, py, q.fort ? 5 : 7).fill({ color: mine ? 0xf0c040 : 0xc03020 }).stroke({ color: 0x1a1208, width: 2 }); if (q.id === r.id) g.circle(px, py, 12).stroke({ color: 0xffffff, width: 3 }); }
       this.view.addChild(g);
     } else if (!KINGDOM_LOADING) { KINGDOM_LOADING = true; Assets.load<Texture>(`${import.meta.env.BASE_URL}map/haloria.webp`).then((t) => { KINGDOM_MAP = t; if (this.open) this.draw(); }).catch(() => {}); }
     y += mh + 8;
