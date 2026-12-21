@@ -661,7 +661,7 @@ export class BattleScene implements Scene {
   /** Which first-time prompt each move answers. */
   private coachKind(k: string): string | undefined {
     const kind = this.book[k]?.kind;
-    return kind === "art" || k === "call" ? "call" : kind === "finisher" ? "focus" : kind === "council" ? "council" : kind === "craft" ? "pack" : undefined;
+    return kind === "art" ? "team" : k === "call" || PARTNER_MOVES.includes(k) ? "call" : kind === "finisher" ? "focus" : kind === "council" ? "council" : kind === "craft" ? "pack" : undefined;
   }
   /** The line for now: "Press Left or Right" first if what it asks for is in another move group. */
   private coachLine(): string {
@@ -683,7 +683,8 @@ export class BattleScene implements Scene {
     }
     if (GODLEE) {
       const first: [string, (k: string) => boolean, (name: string) => string][] = [
-        ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER}'s big move is ready! Pick ${nm}.`],
+        ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER} has raced in to help! Pick ${nm}.`],
+        ["team", (k) => this.coachKind(k) === "team", (nm) => `The TEAM bar is full enough: your critter's big move! Pick ${nm}.`],
         ["focus", (k) => this.coachKind(k) === "focus", (nm) => `Your finisher is ready! Pick ${nm}.`],
         ["council", (k) => this.coachKind(k) === "council", () => "The Lantern Council can help, once a fight. Pick someone to call!"],
         ["pack", (k) => this.coachKind(k) === "pack", (nm) => `You can throw things from your pack! Try the ${nm}.`],

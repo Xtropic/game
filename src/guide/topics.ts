@@ -162,8 +162,10 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Winning", text: "The mark over a foe shows its next move. Break their NERVE (top right) and they run." },
     { head: "Help", text: "{timing}: auto timing. {auto}: auto battle. Both are in Settings." },
   ] },
-  { id: "kithcall", group: "Battles", title: "Charlee's Call", pages: [
-    { head: "Call", text: "Good hits fill CALL. At 40, Charlee can do a big move. When it's full, pick Call." },
+  { id: "kithcall", group: "Battles", title: "Charlee and the team move", pages: [
+    { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and if Lee gets badly hurt he races in to save him, with his helping moves." },
+    { head: "TEAM", text: "Good hits fill TEAM. At 40, your critter can do its big team move." },
+    { head: "Sniff", text: "Out exploring, press X (or Q) and Charlee sniffs out treasure and hiding critters nearby." },
   ] },
   { id: "focus", group: "Battles", title: "Finishers", pages: [
     { head: "Focus", text: "Good timing fills the thin bar. When it's gold, pick your finisher at the top." },
