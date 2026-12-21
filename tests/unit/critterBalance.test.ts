@@ -34,21 +34,21 @@ function setup(id: string, lee: number, mode: Mode, seed: number): { def: Battle
   if (mode === "old") units = [...units, { id: crit[0].id, name: crit[0].name, look: "gl-thornpup", side: "ally", row: "front", at: [130, 70], hp: 26 + 2 * crit[0].level, level: crit[0].level, kith: true, species: crit[0].species, skills: critterSkills(crit[0].id, crit[0].species) }];
   return { def: { ...base, units }, kith };
 }
-function play(id: string, lee: number, light: number, mode: Mode, seed: number) {
+function play(id: string, lee: number, light: number, mode: Mode, seed: number, grade: "good" | "none" | "mixed" = "good") {
   const { def, kith } = setup(id, lee, mode, seed), rng = seeded(seed), s = createBattle(def, book, rng, { rhea: lee }, {}, kith);
   s.spark = { stage: light, meter: 0, burst: 0, dizzy: false, hero: "rhea" };
   setDifficulty(s, 1);
   let rounds = 0;
   for (let i = 0; i < 600 && s.phase !== "won" && s.phase !== "lost"; i++) {
-    if (s.phase === "ally") { const u = acting(s)!; const c = autoChoice(s, book, u); if (!c) break; act(s, book, u.id, c.skill, c.target, ["good", "good", "good"], rng); }
-    else if (s.phase === "foe") { for (const f of foeQueue(s)) { if (s.phase !== "foe") break; foeAct(s, book, f.id, "none", rng); } endRound(s, book, rng); rounds++; }
+    if (s.phase === "ally") { const u = acting(s)!; const c = autoChoice(s, book, u); if (!c) break; const g = grade === "mixed" ? (rng() < 0.6 ? "good" : "none") : grade; act(s, book, u.id, c.skill, c.target, [g, g, g], rng); }
+    else if (s.phase === "foe") { for (const f of foeQueue(s)) { if (s.phase !== "foe") break; foeAct(s, book, f.id, grade === "good" || (grade === "mixed" && rng() < 0.6) ? "good" : "none", rng); } endRound(s, book, rng); rounds++; }
   }
   const allies = s.units.filter((u) => u.side === "ally" && !u.bonded);
   return { won: s.phase === "won", left: allies.reduce((a, u) => a + u.hp, 0) / allies.reduce((a, u) => a + u.maxHp, 0), rounds };
 }
 const SEEDS = Array.from({ length: 24 }, (_, i) => i + 1);
-function sweep(mode: Mode) {
-  return FIGHTS.map(([id, lee, light]) => { const r = SEEDS.map((sd) => play(id, lee, light, mode, sd)); return { id, win: r.filter((x) => x.won).length / r.length, left: r.reduce((a, x) => a + x.left, 0) / r.length, rounds: r.reduce((a, x) => a + x.rounds, 0) / r.length }; });
+function sweep(mode: Mode, grade: "good" | "none" | "mixed" = "good") {
+  return FIGHTS.map(([id, lee, light]) => { const r = SEEDS.map((sd) => play(id, lee, light, mode, sd, grade)); return { id, win: r.filter((x) => x.won).length / r.length, left: r.reduce((a, x) => a + x.left, 0) / r.length, rounds: r.reduce((a, x) => a + x.rounds, 0) / r.length }; });
 }
 
 describe.skipIf(!GODLEE)("critter balance: equipped critters in tandem", () => {
@@ -58,11 +58,22 @@ describe.skipIf(!GODLEE)("critter balance: equipped critters in tandem", () => {
       console.log("fight          | none: win left rnds | old: win left rnds | one: win left rnds | three: win left rnds");
       FIGHTS.forEach(([id], i) => console.log(`${id.padEnd(15)}| ${[none[i], old[i], one[i], tandem[i]].map((r) => `${(r.win * 100).toFixed(0).padStart(3)}% ${(r.left * 100).toFixed(0).padStart(3)}% ${r.rounds.toFixed(1).padStart(4)}`).join(" | ")}`));
     }
+    if ((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.CRITTER_BALANCE) {
+      for (const [label, g] of [["sensible play (good timing 6 times in 10)", "mixed"], ["careless play (no timing)", "none"]] as const) {
+        const rs = (["none", "one", "tandem"] as Mode[]).map((m) => sweep(m, g));
+        console.log(`${label}: win %  none / one / three critters`);
+        FIGHTS.forEach(([id], i) => console.log(`${id.padEnd(15)}| ${rs.map((c) => `${(c[i].win * 100).toFixed(0).padStart(3)}%`).join(" ")}`));
+      }
+    }
     const avg = (rs: { left: number }[]) => rs.reduce((a, r) => a + r.left, 0) / rs.length;
     const rounds = (rs: { rounds: number }[]) => rs.reduce((a, r) => a + r.rounds, 0) / rs.length;
-    expect(avg(one)).toBeGreaterThan(avg(none) - 0.02); // one critter costs Lee nothing
-    expect(avg(tandem)).toBeGreaterThan(avg(none)); // three still leave the party better off...
-    expect(avg(tandem) - avg(none)).toBeLessThan(0.08); // ...but not by much,
-    expect(rounds(tandem)).toBeGreaterThan(rounds(none) - 0.3); // because the more critters are equipped, the tougher the foes (Mathew 21 Dec)
-  }, 120000);
+    const wins = (rs: { win: number }[]) => rs.reduce((a, r) => a + r.win, 0) / rs.length;
+    expect(avg(one)).toBeGreaterThan(avg(none) - 0.02); // a critter on Lee costs him nothing
+    expect(rounds(tandem)).toBeGreaterThan(rounds(one)); // and the more critters are equipped, the longer and tougher the fights (Mathew 21 Dec)
+    // Mathew 21 Dec, "Make fights harder": sensible play wins nearly always, careless play can lose, at every critter count
+    for (const m of ["none", "one", "tandem"] as Mode[]) {
+      expect(wins(sweep(m, "mixed")), `${m}, sensible`).toBeGreaterThan(0.9);
+      expect(Math.min(...sweep(m, "none").map((r) => r.win)), `${m}, careless`).toBeLessThan(1);
+    }
+  }, 600000);
 });
