@@ -40,12 +40,12 @@ COMPANY = [
     dict(id="founder", name="Big Ada", role="Founder", row="front", skills=["r.hammer", "r.ember"], job="build", join={"actor": "lw-foundry", "line": "You need things built? I build things. Big things. Stand back."}),
     dict(id="reefkeeper", name="Reef keeper Kai", role="Reef keeper", row="back", skills=["r.cannon", "r.tonic"], job="heal", join={"actor": "mg-kai", "line": "The reef will look after itself for a bit. I'll come. Someone has to keep you lot hydrated."}),
     dict(id="eagler", name="Bolat", role="Eagle hunter", row="back", skills=["r.arrow", "r.kite"], job="scout", join={"actor": "fl-eagle", "line": "My eagle can see a mouse from a mile up. She'll spot trouble before it spots you."}),
-    dict(id="herder", name="Dorji", role="Yak herder", row="front", skills=["r.hammer", "r.shield"], job="cook", join={"actor": "te-yak", "line": "I'll come. The yaks can manage. They mostly manage me."}),
+    dict(id="herder", name="Dorji", role="Yak herder", row="front", skills=["r.yakcharge", "r.shield"], job="cook", join={"actor": "te-yak", "line": "I'll come. The yaks can manage. They mostly manage me."}),
     dict(id="beachkid", name="Hekla", role="Beachcomber", row="back", skills=["r.sling", "r.steam"], job="trade", join={"actor": "bb-kid", "line": "I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?"}),
     dict(id="roya", name="Gardener Roya", role="Gardener", row="back", skills=["r.tonic", "r.roots"], job="heal", join={"actor": "gd-gardener", "line": "A herb garden by the sea? Salt wind is hard on mint. I'd better come and see to it."}),
     dict(id="saran", name="Old Saran", role="Ice fisher", row="front", skills=["r.hammer", "r.frost"], job="trade", join={"actor": "fl-fish", "line": "Forty winters on this ice. I can sit by a lighthouse for one. Bring the kettle."}),
     dict(id="hesketh", name="Old Mother Hesketh", role="Beekeeper", row="back", skills=["r.tonic", "r.jingle"], job="cook", join={"actor": "or-bees", "line": "My bees can look after the orchard. You lot look like you need honey cake."}),
-    dict(id="pike", name="Farmer Pike", role="Farmer", row="front", skills=["r.hammer", "r.shield"], job="build", join={"actor": "or-farmer", "line": "I can dig, fence and lift a cow. Two out of three are useful for a lighthouse."}),
+    dict(id="pike", name="Farmer Pike", role="Farmer", row="front", skills=["r.pitchfork", "r.shield"], job="build", join={"actor": "or-farmer", "line": "I can dig, fence and lift a cow. Two out of three are useful for a lighthouse."}),
     dict(id="nell", name="Lock-keeper Nell", role="Lock-keeper", row="front", skills=["r.shield", "r.steam"], job="build", join={"actor": "lw-lock", "line": "Gates, sluices and stubborn machines. If it opens and shuts, I'm your woman."}),
     dict(id="lungten", name="Brother Lungten", role="Teacher", row="back", skills=["r.speech", "r.tonic"], job="teach", join={"actor": "te-monk", "line": "A good teacher goes where the learning is. I hear yours involves a great deal of exploding."}),
     dict(id="sonam", name="Sonam", role="Tea picker", row="back", skills=["r.sling", "r.kite"], job="trade", join={"actor": "te-picker", "line": "Only the top two leaves and a bud, every time. I'm very good at being careful. Can I come?"}),
@@ -54,7 +54,7 @@ COMPANY = [
     dict(id="haldis", name="Haldis", role="Ropewalker", row="front", skills=["r.roots", "r.dash"], job="build", join={"actor": "haldis", "line": "A lighthouse is just a tall thing that needs a rope. Count me in."}),
     # people from the story (quests.py STORY: they wait where it happened, and join after a few words)
     dict(id="crumb", name="Mrs Crumb", role="Cook", row="back", skills=["r.tonic", "r.sling"], job="cook", look="baker", join={"auto": {"flag": "met.crumb"}}),
-    dict(id="clem", name="Well-digger Clem", role="Well-digger", row="front", skills=["r.hammer", "r.shield"], job="build", look="sunny", join={"auto": {"flag": "met.clem"}}),
+    dict(id="clem", name="Well-digger Clem", role="Well-digger", row="front", skills=["r.bucket", "r.hammer"], job="build", look="sunny", join={"auto": {"flag": "met.clem"}}),
     dict(id="tock", name="Stoker Tock", role="Engine stoker", row="front", skills=["r.steam", "r.hammer"], job="craft", look="riveter", join={"auto": {"flag": "met.tock"}}),
     dict(id="wren", name="Keeper Wren", role="Critter keeper", row="back", skills=["r.tonic", "r.roots"], job="kith", look="wren", join={"auto": {"flag": "met.wren"}}),
     dict(id="flick", name="Flick", role="Sky-boat racer", row="back", skills=["r.kite", "r.dash"], job="scout", look="kid", join={"auto": {"flag": "met.flick"}}),
@@ -66,8 +66,8 @@ COMPANY = [
     dict(id="kaveh", name="Old Kaveh", role="Qanat digger", row="front", skills=["r.hammer", "r.roots"], job="build", look="fisher", join={"auto": {"flag": "met.kaveh"}}),
     dict(id="temur", name="Temur", role="Hound-keeper", row="back", skills=["r.frost", "r.sling"], job="kith", look="tidewhistler1", join={"auto": {"flag": "met.temur"}}),
     dict(id="fenwick", name="Sergeant Fenwick", role="Drill sergeant", row="front", skills=["r.orders", "r.shield"], job="teach", look="scout", join={"auto": {"flag": "met.fenwick"}}),
-    dict(id="tam", name="Tam", role="Gate guard", row="front", skills=["r.shield", "r.hammer"], job="build", look="gloamguard", join={"auto": {"flag": "met.tam"}}),
-    dict(id="bertram", name="Big Bertram", role="Strongman", row="front", skills=["r.hammer", "r.shield"], job="build", look="bertram", join={"auto": {"flag": "met.bertram"}}),
+    dict(id="tam", name="Tam", role="Gate guard", row="front", skills=["r.salute", "r.sling"], job="build", look="gloamguard", join={"auto": {"flag": "met.tam"}}),
+    dict(id="bertram", name="Big Bertram", role="Strongman", row="front", skills=["r.flex", "r.lift"], job="build", look="bertram", join={"auto": {"flag": "met.bertram"}}),
     # more people in the districts, each with a favour to ask (quests.py)
     dict(id="mo", name="Mo", role="Isopod trainer", row="back", skills=["r.sling", "r.jingle"], job="kith", join={"actor": "hb-mo", "line": "Speedy and me are a team. Where I go, he goes. In a jar. With a leaf."}),
     dict(id="peg", name="Postwoman Peg", role="Postwoman", row="back", skills=["r.dash", "r.speech"], job="trade", look="hettymum", join={"actor": "q-peg", "line": "Every letter for the lighthouse, delivered. Even the ones that smell funny."}),
@@ -94,6 +94,12 @@ ARCH.update({"crumb": ("keeper", ["heart"], ["finesse"]), "clem": ("guardian", [
              "mo": ("keeper", ["heart"], ["might"]), "peg": ("talker", ["presence"], []), "fizz": ("artisan", ["wits"], ["might"]), "oona": ("artisan", ["finesse"], []),
              "katla": ("guardian", ["nerve"], []), "nasrin": ("scholar", ["wits"], []), "bahram": ("keeper", ["grit"], []), "solongo": ("singer", ["presence"], ["might"]),
              "tenzin": ("healer", ["heart"], ["might"]), "yangchen": ("guardian", ["heart"], []), "bramble": ("vanguard", ["might"], ["wits"])})
+# recruits with a painting of their own (art/recruits/cutrecruits.py writes this): the same picture on the map, in
+# the portrait and in battle
+_LOOKS = os.path.join(HERE, "recruit_looks.json")
+RC_LOOK = json.load(open(_LOOKS)) if os.path.exists(_LOOKS) else {}
+for _c in COMPANY:
+    if _c["id"] in RC_LOOK: _c["look"] = RC_LOOK[_c["id"]]
 
 def add(G):
     """Called from part1.py once every part has added its actors."""
@@ -118,12 +124,13 @@ def add(G):
             e["ask"] = j["actor"]
             a = next((a for a in actors if a["id"] == j["actor"]), None)
             assert a, f"no actor {j['actor']} for recruit {c['id']}"
+            if c["id"] in RC_LOOK: a["look"] = RC_LOOK[c["id"]]
             e["look"] = a["look"]
             talk = a["talk"]
             if c["id"] not in QUESTS: a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{c['id']}"}, [
                 choose(f"{c['name']} might join the lighthouse. Ask?",
                        opt(f"Ask {c['name']} to join the lighthouse", [say(c["id"], j["line"]), sett(**{f"recruited.{c['id']}": True}),
-                           toast(f"{c['name']} joins! Choose who travels with Lee in Menu > Party.")]),
+                           toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]),
                        opt("Just chat", talk))], talk)]
         if c["id"] in ARCH: e["arch"], e["up"], e["down"] = ARCH[c["id"]]
         out.append(e)

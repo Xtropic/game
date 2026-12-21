@@ -1131,6 +1131,58 @@
   "frac": 0.3,
   "ally": true
  },
+ "r.yakcharge": {
+  "name": "Yak charge",
+  "note": "Charges in like a herd of yaks (Wobbly)",
+  "kind": "melee",
+  "dmg": [
+   7,
+   10
+  ],
+  "apply": "wobbly"
+ },
+ "r.pitchfork": {
+  "name": "Pitchfork prod",
+  "note": "A sharp prod that sends a foe staggering back",
+  "kind": "melee",
+  "dmg": [
+   6,
+   9
+  ],
+  "knock": true
+ },
+ "r.bucket": {
+  "name": "Bucket of water",
+  "note": "Sloshes a foe (Wet). Great before a zap or a freeze",
+  "kind": "ranged",
+  "dmg": [
+   2,
+   4
+  ],
+  "proj": "drop",
+  "apply": "wet"
+ },
+ "r.salute": {
+  "name": "Smart salute",
+  "note": "Stands guard for a friend this round",
+  "kind": "guard",
+  "ally": true
+ },
+ "r.flex": {
+  "name": "Mighty flex",
+  "note": "A flex so mighty a foe forgets its next move",
+  "kind": "stun"
+ },
+ "r.lift": {
+  "name": "Big lift",
+  "note": "Lifts a foe clean off its feet (Airborne)",
+  "kind": "melee",
+  "dmg": [
+   6,
+   9
+  ],
+  "apply": "airborne"
+ },
  "c.horns": {
   "name": "Horn butt",
   "note": "Charges head first and knocks a foe off balance (Wobbly)",

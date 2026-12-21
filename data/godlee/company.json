@@ -357,7 +357,7 @@
    "r.volley"
   ],
   "job": "teach",
-  "look": "fisher",
+  "look": "rc-tashi",
   "short": "Tashi",
   "ask": "km-archer",
   "arch": "archer",
@@ -376,7 +376,7 @@
    "r.sling"
   ],
   "job": "scout",
-  "look": "kid",
+  "look": "rc-kiteboy",
   "short": "Pema",
   "ask": "km-kite",
   "arch": "skirmisher",
@@ -397,7 +397,7 @@
    "r.ember"
   ],
   "job": "build",
-  "look": "riveter",
+  "look": "rc-founder",
   "short": "Big Ada",
   "ask": "lw-foundry",
   "arch": "vanguard",
@@ -438,7 +438,7 @@
    "r.kite"
   ],
   "job": "scout",
-  "look": "fisher",
+  "look": "rc-eagler",
   "short": "Bolat",
   "ask": "fl-eagle",
   "arch": "archer",
@@ -453,11 +453,11 @@
   "role": "Yak herder",
   "row": "front",
   "skills": [
-   "r.hammer",
+   "r.yakcharge",
    "r.shield"
   ],
   "job": "cook",
-  "look": "fisher",
+  "look": "rc-herder",
   "short": "Dorji",
   "ask": "te-yak",
   "arch": "guardian",
@@ -554,7 +554,7 @@
   "role": "Farmer",
   "row": "front",
   "skills": [
-   "r.hammer",
+   "r.pitchfork",
    "r.shield"
   ],
   "job": "build",
@@ -717,8 +717,8 @@
   "role": "Well-digger",
   "row": "front",
   "skills": [
-   "r.hammer",
-   "r.shield"
+   "r.bucket",
+   "r.hammer"
   ],
   "job": "build",
   "look": "sunny",
@@ -985,8 +985,8 @@
   "role": "Gate guard",
   "row": "front",
   "skills": [
-   "r.shield",
-   "r.hammer"
+   "r.salute",
+   "r.sling"
   ],
   "job": "build",
   "look": "gloamguard",
@@ -1008,8 +1008,8 @@
   "role": "Strongman",
   "row": "front",
   "skills": [
-   "r.hammer",
-   "r.shield"
+   "r.flex",
+   "r.lift"
   ],
   "job": "build",
   "look": "bertram",

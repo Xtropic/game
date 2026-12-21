@@ -190,6 +190,31 @@
   "h": 30,
   "left": true
  },
+ "rc-eagler": {
+  "file": "rc-eagler.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-founder": {
+  "file": "rc-founder.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-herder": {
+  "file": "rc-herder.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-kiteboy": {
+  "file": "rc-kiteboy.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-tashi": {
+  "file": "rc-tashi.webp",
+  "rig": "person",
+  "h": 54
+ },
  "bargebull": {
   "file": "bargebull.webp",
   "rig": "beast",

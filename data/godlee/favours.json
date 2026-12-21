@@ -1,0 +1,302 @@
+{
+ "tashi": {
+  "name": "Champion Tashi",
+  "where": "The Kite Meadow",
+  "steps": [
+   "Calm the spirecrests in Kitemeadow."
+  ]
+ },
+ "kiteboy": {
+  "name": "Pema",
+  "where": "The Kite Meadow",
+  "steps": [
+   "Find Pema's kite on the tea terraces.",
+   "Answer Pema's question."
+  ]
+ },
+ "founder": {
+  "name": "Big Ada",
+  "where": "The Lower Works",
+  "steps": [
+   "Find Big Ada's tongs in Clanghammer's top town.",
+   "Answer Big Ada's question."
+  ]
+ },
+ "reefkeeper": {
+  "name": "Reef keeper Kai",
+  "where": "The Mangrove Walk",
+  "steps": [
+   "Calm the critters in Tidewhistle.",
+   "Answer Reef keeper Kai's question."
+  ]
+ },
+ "eagler": {
+  "name": "Bolat",
+  "where": "The Frozen Lake",
+  "steps": [
+   "Find Bolat's eagle hood in Frostmoor."
+  ]
+ },
+ "herder": {
+  "name": "Dorji",
+  "where": "The Terraces",
+  "steps": [
+   "Find Dorji's yak bell in Cloudspire."
+  ]
+ },
+ "beachkid": {
+  "name": "Hekla",
+  "where": "The Black Sand Beach",
+  "steps": [
+   "Find Hekla's crab Snip in Emberglen.",
+   "Answer Hekla's question."
+  ]
+ },
+ "roya": {
+  "name": "Gardener Roya",
+  "where": "The Garden of Four Streams",
+  "steps": [
+   "Find Roya's seed sack in Sunmarch.",
+   "Answer Gardener Roya's question."
+  ]
+ },
+ "saran": {
+  "name": "Old Saran",
+  "where": "The Frozen Lake",
+  "steps": [
+   "Calm the critters on the frozen lake."
+  ]
+ },
+ "hesketh": {
+  "name": "Old Mother Hesketh",
+  "where": "Greyford Orchards",
+  "steps": [
+   "Find Old Mother Hesketh's bee swarm in Greyford.",
+   "Answer Old Mother Hesketh's question."
+  ]
+ },
+ "pike": {
+  "name": "Farmer Pike",
+  "where": "Greyford Orchards",
+  "steps": [
+   "Calm the thornpups in the orchard."
+  ]
+ },
+ "nell": {
+  "name": "Lock-keeper Nell",
+  "where": "The Lower Works",
+  "steps": [
+   "Find Lock-keeper Nell's key in Clanghammer.",
+   "Answer Lock-keeper Nell's question."
+  ]
+ },
+ "lungten": {
+  "name": "Brother Lungten",
+  "where": "The Terraces",
+  "steps": [
+   "Answer Brother Lungten's question."
+  ]
+ },
+ "sonam": {
+  "name": "Sonam",
+  "where": "The Terraces",
+  "steps": [
+   "Find Sonam's basket in Kitemeadow.",
+   "Answer Sonam's question."
+  ]
+ },
+ "dunn": {
+  "name": "Miller Dunn",
+  "where": "Brookside",
+  "steps": [
+   "Calm the critters in Brookside.",
+   "Answer Miller Dunn's question."
+  ]
+ },
+ "moss": {
+  "name": "Moss",
+  "where": "Skyreef",
+  "steps": [
+   "Find Moss's chalk bag on Skyreef.",
+   "Answer Moss's question."
+  ]
+ },
+ "haldis": {
+  "name": "Haldis",
+  "where": "Skyreef",
+  "steps": [
+   "Help Haldis mend the bird-stack bridge on Skyreef."
+  ]
+ },
+ "mo": {
+  "name": "Mo",
+  "where": "Puddlebrook Harbour",
+  "steps": [
+   "Bring Mo a honey salve (shops sell them).",
+   "Answer Mo's question."
+  ]
+ },
+ "peg": {
+  "name": "Postwoman Peg",
+  "where": "Puddlebrook",
+  "steps": [
+   "Find Peg's postbag in Brookside."
+  ]
+ },
+ "fizz": {
+  "name": "Fizz",
+  "where": "The Lower Works",
+  "steps": [
+   "Calm the beetles in the Lower Works.",
+   "Answer Fizz's question."
+  ]
+ },
+ "oona": {
+  "name": "Net-mender Oona",
+  "where": "Tidewhistle",
+  "steps": [
+   "Find Oona's net float in the mangroves."
+  ]
+ },
+ "katla": {
+  "name": "Katla",
+  "where": "The Black Sand Beach",
+  "steps": [
+   "Calm the critters on the black sand.",
+   "Answer Katla's question."
+  ]
+ },
+ "nasrin": {
+  "name": "Star-reader Nasrin",
+  "where": "The Garden of Four Streams",
+  "steps": [
+   "Answer Star-reader Nasrin's question."
+  ]
+ },
+ "bahram": {
+  "name": "Ice-keeper Bahram",
+  "where": "The Garden of Four Streams",
+  "steps": [
+   "Answer Ice-keeper Bahram's question."
+  ]
+ },
+ "solongo": {
+  "name": "Solongo",
+  "where": "The Frozen Lake",
+  "steps": [
+   "Calm the critters on Frostmoor."
+  ]
+ },
+ "tenzin": {
+  "name": "Brother Tenzin",
+  "where": "The Terraces",
+  "steps": [
+   "Bring Brother Tenzin 20 coin for tea.",
+   "Answer Brother Tenzin's question."
+  ]
+ },
+ "yangchen": {
+  "name": "Yangchen",
+  "where": "The Kite Meadow",
+  "steps": [
+   "Calm the critters in Cloudspire town."
+  ]
+ },
+ "bramble": {
+  "name": "Bramble",
+  "where": "Greyford Orchards",
+  "steps": [
+   "Bring Bramble 25 coin for a new press screw."
+  ]
+ },
+ "crumb": {
+  "name": "Mrs Crumb",
+  "where": "Puddlebrook",
+  "flag": "glFlour",
+  "story": true
+ },
+ "clem": {
+  "name": "Well-digger Clem",
+  "where": "Greyford",
+  "flag": "glNeedle",
+  "story": true
+ },
+ "tock": {
+  "name": "Stoker Tock",
+  "where": "Clanghammer",
+  "flag": "glEngine",
+  "story": true
+ },
+ "wren": {
+  "name": "Keeper Wren",
+  "where": "Cloudspire",
+  "flag": "glKind",
+  "story": true
+ },
+ "flick": {
+  "name": "Flick",
+  "where": "Cloudspire",
+  "flag": "glRace",
+  "story": true
+ },
+ "lhamo": {
+  "name": "Master Lhamo",
+  "where": "Cloudspire",
+  "flag": "glClashDone",
+  "story": true
+ },
+ "gale": {
+  "name": "Gale",
+  "where": "The old lighthouse",
+  "flag": "glSavedCrew",
+  "story": true
+ },
+ "bjarki": {
+  "name": "Bjarki",
+  "where": "Emberglen",
+  "flag": "glFairTest",
+  "story": true
+ },
+ "sigga": {
+  "name": "Spring-keeper Sigga",
+  "where": "Emberglen",
+  "flag": "glDebateDone",
+  "story": true
+ },
+ "shirin": {
+  "name": "Caravan-master Shirin",
+  "where": "Sunmarch",
+  "flag": "glQanat",
+  "story": true
+ },
+ "kaveh": {
+  "name": "Old Kaveh",
+  "where": "Sunmarch",
+  "flag": "glQanat",
+  "story": true
+ },
+ "temur": {
+  "name": "Temur",
+  "where": "Frostmoor",
+  "flag": "glOyun",
+  "story": true
+ },
+ "fenwick": {
+  "name": "Sergeant Fenwick",
+  "where": "The old lighthouse",
+  "flag": "glSkyeHome",
+  "story": true
+ },
+ "tam": {
+  "name": "Tam",
+  "where": "The old lighthouse",
+  "flag": "glReunited",
+  "story": true
+ },
+ "bertram": {
+  "name": "Big Bertram",
+  "where": "Puddlebrook",
+  "flag": "glBertramLit",
+  "story": true
+ }
+}
