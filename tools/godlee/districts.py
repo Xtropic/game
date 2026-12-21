@@ -6,7 +6,7 @@ Facts must be true. Nothing here hints at what comes later in the story."""
 
 def add(G):
     say, n, run, goto, sett, toast, iff, opt, choose, sfx = (G[k] for k in ("say", "n", "run", "goto", "sett", "toast", "iff", "opt", "choose", "sfx"))
-    actor = G["actor"]
+    actor, mood = G["actor"], G["mood"]
     S, actors, steps, cast = (G[k] for k in ("S", "actors", "steps", "cast"))
     LEE, HAT = G["LEE"], G["HAT"]
     PB, HB, BS = "gl-puddlebrook", "gl-harbour", "gl-brookside"
@@ -55,6 +55,7 @@ def add(G):
 
     # ---------------- the Harbour ----------------
     S["hbSalt"] = [
+        mood("wonder"),
         iff({"flag": "glHbSalt"}, [say("fisher", "Back again? The tide's turning. Two high tides a day, near enough, and each one comes about fifty minutes later than yesterday's. The Moon's late every day too. Same reason.")], [
             say("fisher", "Lee! Come to see a proper harbour? Mind the nets."),
             say("fisher", "See the weed on the harbour wall, way up high? That's where the sea was this morning. Now look at it."),
@@ -64,6 +65,7 @@ def add(G):
         ]),
     ]
     S["hbPools"] = [
+        mood("wonder"),
         iff({"flag": "glPools"}, [n("The rock pool is busy as a market. The barnacles are still kicking.")], [
             n("Lee crouches by a rock pool. A whole tiny world: weed waving, a crab sidling, shells clamped tight to the rock."),
             say(LEE, "Barnacles! People think they're shellfish, but they're crustaceans, like crabs. A barnacle glues its head to a rock and kicks food into its mouth with its feet."),
@@ -74,18 +76,21 @@ def add(G):
         ]),
     ]
     S["hbArch"] = [
+        mood("wonder"),
         n("The sea has bored right through the headland: a great stone arch, with waves booming underneath."),
         say(LEE, "Waves hammer cracks in a headland into caves. When two caves meet in the middle, you get an arch."),
         say(LEE, "One day the top falls in, and the end's left standing alone in the sea. That's called a stack."),
         n("Charlee looks at the arch, then at Lee, and slowly backs away from it."),
     ]
     S["hbMo"] = [
+        mood("funny"),
         say("mo", "I'm catching a crab. I've caught this one four times. He's called Gerald."),
         say(LEE, "Gerald's going to grow out of his shell soon. Crabs crawl out of the old one and puff up while the new one's still soft."),
         say("mo", "So next time I catch him, he'll be BIGGER Gerald."),
         say(LEE, "If he lets you."),
     ]
     S["hbPottle"] = [
+        mood("funny"),
         n("Mr Pottle is fishing off the end of the pier. His bucket is empty. He doesn't seem to mind."),
         say("pottle", "Hmm."),
         n("He reels in. On the hook: a single wellington boot. He pours the water out of it, nods at it with respect, and puts it on the pier beside the other one."),
@@ -96,6 +101,7 @@ def add(G):
                opt("Not now", [say("pottle", "Hmm.")])),
     ]
     S["bsJude"] = [
+        mood("jude"),
         say("jude", "Lee, old chap! I have questions. Frightfully important ones."),
         say(LEE, "About what?"),
         say("jude", "EVERYTHING, old bean. Simply everything."),
@@ -115,6 +121,7 @@ def add(G):
 
     # ---------------- Brookside ----------------
     S["bsGrandad"] = [
+        mood("grans"),
         iff({"flag": "glGrandad"}, [
             say("grandad", "Lee! There he is. Have I told you about the golf?"),
             say(LEE, "Yes, Grandad."),
@@ -135,6 +142,7 @@ def add(G):
         ]),
     ]
     S["bsGranny"] = [
+        mood("grans"),
         iff({"flag": "glGrannyVeg"}, [say("granny", "The beans are climbing up the poles all by themselves. Twisting round anticlockwise, every one. Some plants only twist one way. Ask your grandad which way. Actually, don't, we'll be here till Tuesday.")], [
             say("granny", "Lee, love. Help me with these carrots, your grandad's gone to look for the post again."),
             n("Lee pulls up a carrot. It's purple."),
@@ -145,6 +153,7 @@ def add(G):
         ]),
     ]
     S["bsMill"] = [
+        mood("wonder"),
         iff({"flag": "glMill"}, [say("miller", "Still turning! Mrs Crumb's flour for the week. Mind the dust, you'll sneeze for an hour.")], [
             say("miller", "Hello, young Lee! Come to see the wheel? Mind your fingers."),
             n("Inside, the great wheel turns slow and steady, and two huge round stones grind against each other with a sound like distant thunder."),
@@ -155,12 +164,14 @@ def add(G):
         ]),
     ]
     S["bsHeron"] = [
+        mood("funny"),
         n("A grey heron stands in the shallows on one leg, so still it could be a statue."),
         say(LEE, "Herons can stand like that for ages, waiting. Then their neck shoots out like a spring. That S-bend in their neck is how they strike so fast."),
         n("The heron's head snaps down. When it comes up, there's a fish in its beak. It gulps, and goes back to being a statue."),
         n("Charlee tries standing on one leg. He falls in the brook."),
     ]
     S["bsLog"] = [
+        mood("wonder"),
         iff({"flag": "glLog"}, [n("The old log. The woodlice are still busy, eating the rotten wood.")], [
             n("Lee rolls the old log over. Underneath: dozens of woodlice, which scatter in every direction like spilled beads."),
             say(LEE, "Isopods! Like the ones in my tanks at home. They're crustaceans too: cousins of crabs that moved onto land."),
@@ -175,6 +186,7 @@ def add(G):
         say(LEE, "Some rivers meander so much the loops nearly touch. Then one day the river cuts straight through and leaves the old loop behind as a lake."),
     ]
     S["findGolf"] = [
+        mood("funny"),
         n("In the clearing, hung on a branch like a flag on a pole: a woolly golf hat with an enormous bobble."),
         say(LEE, "Grandad's golf hat! He said a squirrel took it."),
         n("Lee looks up. A squirrel looks down at him from the branch above, holding a golf ball."),
@@ -184,6 +196,7 @@ def add(G):
 
     # ---------------- Cloudspire: the Terraces ----------------
     S["teMonk"] = [
+        mood("wonder"),
         iff({"flag": "glMonk"}, [say("monk", "Walk round the wheel as often as you like. It turns on its own. That's rather the point.")], [
             say("monk", "Welcome, little lightkeeper's helper. You've come a long way up."),
             say(LEE, "Is that wheel turning by itself?"),
@@ -195,6 +208,7 @@ def add(G):
         ]),
     ]
     S["tePicker"] = [
+        mood("wonder"),
         iff({"flag": "glTea"}, [say("picker", "Two leaves and a bud. Always two leaves and a bud.")], [
             say("picker", "Two leaves and a bud, that's what we pick. The youngest, softest tips."),
             say(LEE, "And all tea comes from this one plant? Green tea, black tea, all of it?"),
@@ -205,6 +219,7 @@ def add(G):
         ]),
     ]
     S["teYak"] = [
+        mood("funny"),
         iff({"flag": "glYak"}, [say("herder", "The big one likes you. Don't let it know I said so.")], [
             say("herder", "Mind Norbu, he sits on people he likes."),
             n("An enormous shaggy yak looks at Charlee. Charlee looks at the yak. Neither blinks."),
@@ -215,6 +230,7 @@ def add(G):
         ]),
     ]
     S["teWindow"] = [
+        mood("wonder"),
         n("At the Cloud Window, the mountain drops away. The Sun is behind Lee, and a sea of white cloud stretches out below him."),
         n("On the cloud, far below, there's a shadow: Lee's own, huge, with a perfect ring of rainbow round its head."),
         say(LEE, "A glory! The sunlight bounces back off the tiny water drops in the cloud, and they split it into colours, all round your shadow's head."),
@@ -234,6 +250,7 @@ def add(G):
 
     # ---------------- Cloudspire: the Kite Meadow ----------------
     S["kmArcher"] = [
+        mood("heroic"),
         iff({"flag": "glArchery"}, [say("archer", "Still standing! You've a steady eye, Lee. Come back when the wind's down.")], [
             say("archer", "One hundred and forty-five metres, target to target. Think you can hit it?"),
             say(LEE, "That's further than a football pitch is long."),
@@ -245,6 +262,7 @@ def add(G):
         ]),
     ]
     S["kmKite"] = [
+        mood("funny"),
         say("kiteboy", "My kite's the highest! Look! It's a speck!"),
         say(LEE, "The wind's stronger higher up. Down here the ground and the grass slow the air down. Up there nothing's in the way."),
         say("kiteboy", "So if I had a longer string..."),
@@ -265,6 +283,7 @@ def add(G):
     # ---------------- Greyford: the Orchards ----------------
     GREY = {"stage": "g32", "not": "glNeedle"}
     S["orBees"] = [
+        mood("wonder"),
         iff(GREY, [
             n("The beehives hum. The orchard is green here, though the village below has gone grey."),
             say("beekeeper", "The bees won't fly down to the village. They know something's wrong. Bees always know."),
@@ -280,6 +299,7 @@ def add(G):
         ]),
     ]
     S["orFarmer"] = [
+        mood("wonder"),
         iff(GREY, [n("Farmer Pike stands among his apple trees, grey and still, a basket in his hands.")], [
             iff({"flag": "glApple"}, [say("farmer", "Every tree in this orchard's a copy of an older one. Some of them go back hundreds of years.")], [
                 say("farmer", "Have an apple, young man. Go on. Bramleys, best for pies."),
@@ -304,6 +324,7 @@ def add(G):
 
     # ---------------- Clanghammer: the Lower Works ----------------
     S["lwLock"] = [
+        mood("wonder"),
         iff({"flag": "glLock"}, [say("lockkeeper", "Up she goes, down she goes. Water does all the lifting.")], [
             say("lockkeeper", "Watch this, lad. Barge coming up."),
             n("A barge floats into the lock between the two great gates. The bottom gate swings shut behind it. The lock-keeper opens a little sluice in the top gate."),
@@ -314,12 +335,14 @@ def add(G):
         ]),
     ]
     S["lwScrew"] = [
+        mood("wonder"),
         n("A giant screw, wider than a cart, turns slowly inside a long tube. At the bottom, it dips into the canal. At the top, water spills out into a channel."),
         say(LEE, "An Archimedes screw! Every turn scoops up a bit of water and carries it up the thread. It's named after Archimedes, who is said to have invented it over two thousand years ago."),
         say(LEE, "Farms still use them to lift water. And some rivers have them running backwards, turned by the water to make electricity. They turn so slowly that fish can swim down through them and come out fine."),
         n("Charlee watches the water climb the screw for a very long time, as if it's cheating."),
     ]
     S["lwFoundry"] = [
+        mood("wonder"),
         iff({"flag": "glFoundry"}, [say("founder", "Mind the sparks! Bronze today, it's bell week.")], [
             say("founder", "Into the foundry, quick, before you let the heat out!"),
             n("Inside, it's hotter than summer. A crucible of molten metal glows orange-white, and Big Ada pours it into a mould shaped like a bell."),
@@ -342,6 +365,7 @@ def add(G):
 
     # ---------------- Tidewhistle: the Mangrove Walk ----------------
     S["mgKai"] = [
+        mood("wonder"),
         iff({"flag": "glMangrove"}, [say("reefkeeper", "Mind the mudskippers. They've got right of way.")], [
             say("reefkeeper", "Welcome to the mangroves! Trees that live in the sea. Nothing else would dare."),
             say(LEE, "They stand on their roots like stilts, like the houses in Tidewhistle. And see those little spikes sticking up out of the mud? They're roots too. They breathe for the tree, because the mud has hardly any air in it."),
@@ -352,6 +376,7 @@ def add(G):
         ]),
     ]
     S["mgMud"] = [
+        mood("funny"),
         n("On the mudflat, little fish are walking. Actually walking, on their front fins, and one has climbed onto a root to look about."),
         say(LEE, "Mudskippers! Fish that come out of the water. They breathe through their skin and the lining of their mouth, as long as they stay wet. They roll in puddles to keep damp."),
         n("A tiny crab is waving one enormous claw, much bigger than the other, at nobody in particular."),
@@ -375,12 +400,14 @@ def add(G):
         n("Charlee climbs the columns like stairs, and sits at the top looking pleased, like he built them."),
     ]
     S["bbSand"] = [
+        mood("wonder"),
         say("beachkid", "Why's the sand black? Everyone asks. I've lived here forever and I still ask."),
         say(LEE, "It's lava. When hot lava hits the cold sea it shatters into tiny bits of black glass and rock. The waves grind them into sand."),
         say("beachkid", "So I'm standing on a volcano."),
         say(LEE, "A very small, very crumbly bit of one."),
     ]
     S["bbPuffins"] = [
+        mood("funny"),
         iff({"flag": "glPuffins"}, [n("The puffins whirr in and out of their burrows, beaks full of fish.")], [
             n("Up on the cliff, little black-and-white birds with bright orange beaks pop in and out of burrows in the grass."),
             say(LEE, "Puffins! They dig burrows like rabbits. And look: that one's got about ten fish in its beak at once."),
@@ -403,6 +430,7 @@ def add(G):
 
     # ---------------- Sunmarch: the Garden of Four Streams ----------------
     S["gdGardener"] = [
+        mood("wonder"),
         iff({"flag": "glGarden"}, [say("gardener", "Sit in the shade. Listen to the water. That's what a garden is for.")], [
             say("gardener", "Welcome to the garden. Out there, the desert. In here, paradise. Our word for a walled garden is where your word paradise comes from."),
             say(LEE, "Four streams, crossing in the middle. Where does the water come from, in the middle of a desert?"),
@@ -418,6 +446,7 @@ def add(G):
         say(LEE, "People have been doing that for thousands of years. There are pictures of it carved in stone from ancient Mesopotamia."),
     ]
     S["gdIce"] = [
+        mood("wonder"),
         iff({"flag": "glIceHouse"}, [say("icekeeper", "Still frozen in there. I check every hour. I don't need to. I like the cold.")], [
             say("icekeeper", "Want to see some ice? In the desert? Come in, come in."),
             n("Inside the tall dome it's cold. Properly cold. Deep in a pit, wrapped in straw, are great blocks of ice."),
@@ -441,6 +470,7 @@ def add(G):
 
     # ---------------- Frostmoor: the Frozen Lake ----------------
     S["flFish"] = [
+        mood("wonder"),
         iff({"flag": "glIceFish"}, [say("fisherwoman", "The fish are still down there, swimming about in the dark, not cold at all. Lucky things.")], [
             say("fisherwoman", "Sit on the box, drop the line down the hole. Wait."),
             say(LEE, "Why doesn't the whole lake freeze solid? The fish would be stuck."),
@@ -451,6 +481,7 @@ def add(G):
         ]),
     ]
     S["flEagle"] = [
+        mood("funny"),
         iff({"flag": "glEagle"}, [say("eagler", "She's watching you. That means she likes you. Or she's hungry.")], [
             n("Outside the ger, a man in a fox-fur hat holds a huge golden eagle on his thick leather glove. The eagle turns its head and looks straight at Lee."),
             say("eagler", "This is Altyn. She's six. We hunt foxes together in winter. In a few years I'll let her go free, to have chicks of her own."),

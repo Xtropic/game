@@ -35,7 +35,7 @@ def add(G):
         iff(AS_DOG, [
             {"hero": CHARLEE},
             {"follow": ["brakk"]},
-            mood("tender"),
+            mood("charlee"),
             n("Charlee hasn't slept. He's been at the top of the secret stair all night, nose to the crack, breathing in Lee's smell."),
             n("Brakk crouches down beside him with a backpack the size of a wardrobe."),
             say("brakk", "Right, Charlee. You and me. You've got the nose. I've got the arms. Let's go and get our lightbulb back."),
@@ -63,6 +63,7 @@ def add(G):
 
     # ---------------- the eastern road ----------------
     S["roadStart"] = [
+        mood("charlee"),
         iff({"stage": "g80"}, [
             fade("East, past Emberglen and Sunmarch and Frostmoor, into the cold country beyond."),
             goto(ER, 1, 6, "right"),
@@ -95,7 +96,7 @@ def add(G):
     ]
     S["patrol"] = [
         iff({"stage": "g81"}, [
-            mood("tension"),
+            mood("scouts"),
             n("An Armada patrol is waiting at the river crossing, troopers in grey with humming batons."),
             say("patrol", "Halt! Nobody goes east. Commander's orders."),
             iff(AS_DOG, [
@@ -121,7 +122,7 @@ def add(G):
     # ---------------- Kade's side ----------------
     S["kadeEyes"] = [
         fade("Far away, on a grey ship."),
-        mood("tender"),
+        mood("kade"),
         n("Kade sits in the dark hold with his knees pulled up. Nobody on the ship talks to him. He doesn't blame them."),
         n("When the cook isn't looking, he slips the bread from his own supper into his coat. Later, down in the hold, he pushes it through the bars of a small cage."),
         n("Pip takes it with grey fingers. She's lost all her colour now. But she still smiles at him. That's the worst part."),
@@ -142,6 +143,7 @@ def add(G):
 
     # ---------------- Underroot, the world under the roots ----------------
     S["mound"] = [
+        mood("mystery"),
         iff({"stage": "g82", "not": "realm.underroot"}, [
             iff(AS_DOG, [n("Charlee digs like a dog possessed. Earth flies everywhere, mostly onto Brakk.")],
                 [n("Lee digs with his hands, and his little creature digs beside him.")]),
@@ -154,7 +156,7 @@ def add(G):
     ]
     S["underroot"] = [
         iff({"not": "glRootWarden"}, [
-            mood("lull"),
+            mood("wonder"),
             n("Underroot is a whole village, carved inside the roots of the giant trees. Mushrooms glow blue-green along every wall, bright enough to read by."),
             say("rootwarden", "Visitors! We haven't had visitors since the old Lightkeeper. Wipe your feet. I'm the Root Warden. Welcome."),
             say("rootwarden", "The mushrooms glow by themselves, you know. Living light. Foxfire, the old folk called it."),
@@ -198,7 +200,7 @@ def add(G):
         ]),
     ]
     S["crack"] = [
-        mood("lull"),
+        mood("triumph"),
         n("The slab guardian crumbles into a pile of grey gravel, and is still."),
         sett(glWallGuard=True),
         n("Kade's compass is twitching. The needle isn't pointing north at all now. It's pointing at one particular spot in the wall, and quivering."),

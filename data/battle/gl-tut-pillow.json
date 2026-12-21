@@ -1,0 +1,68 @@
+{
+ "id": "gl-tut-pillow",
+ "name": "Pillow fight with Daddy",
+ "backdrop": "yard",
+ "practice": true,
+ "intro": [
+  "A pillow fight with Daddy. Nobody gets hurt. Except maybe the pillow."
+ ],
+ "won": "Daddy surrenders!",
+ "lost": "Daddy wins this one. Rematch later!",
+ "coach": {
+  "by": "Daddy",
+  "menu": "Pick Wrench combo. Then pick me!",
+  "target": "Now choose me. I'm the one with the pillow!",
+  "hit": "Press {space} just as the ring closes!",
+  "brace": "Pillow coming! Press {space} on the blue ring to block!"
+ },
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "dad",
+   "name": "Daddy",
+   "look": "dad",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "gl.pillow"
+   ],
+   "at": [
+    178,
+    104
+   ],
+   "hp": 28,
+   "level": 1
+  }
+ ]
+}

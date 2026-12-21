@@ -189,6 +189,23 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Council call", text: "Everyone sitting on the Lantern Council can help in a fight. Choose the Council group (left and right switch groups), then who to call. Only one call a fight, so pick well: Dr Panic heals everyone, Captain Ami's cannon soaks every foe, Brakk hits hard." },
     { head: "The wrench", text: "Traders upgrade Lee's wrench in order: Tuned, Turbo, then Master, where he picks a Gear Spinner (tougher) or a Spark Wrench (harder hits). Missed one? Later traders can do it too." },
   ] },
+  // the hands-on tutorials end on these (Nan's ledger, the Kingdom page, the army drill)
+  { id: "thornwick", group: "Your company", title: "Nan's ledger", pages: [
+    { head: "The ledger", text: "{ledger}: Nan's ledger. Left and right change pages.", pad: "RB: Nan's ledger. Left and right change pages." },
+    { head: "Buildings", text: "Buildings cost coin and need friends. A day passes each time the story moves on." },
+    { head: "Jobs", text: "Friends at the lighthouse work each day. Jobs page: pick who does what." },
+  ] },
+  { id: "kingdom", group: "Your company", title: "The Kingdom page", pages: [
+    { head: "Lands", text: "Lands on Lee's banner send coin every day." },
+    { head: "Walls and guards", text: "Walls and a friend on guard keep a region safe." },
+    { head: "Marching", text: "March on bandits and Armada forts to take their regions. Hold them, or they rise up." },
+  ] },
+  { id: "army", group: "Command", title: "Army battles", pages: [
+    { head: "Council", text: "Before the battle, pick who leads each company and one plan." },
+    { head: "Orders", text: "Click a blue company, then the ground or a red company. {space}: pause.", touch: "Tap a blue company, then the ground or a red company. Pause stops the clock.",
+      pad: "Stick: move the cursor. A on a blue company, then A on the ground or a red company. X: pause." },
+    { head: "Winning", text: "Break their nerve, or hold out till the time runs out." },
+  ] },
 ];
 
 export const TOPICS: GuideTopic[] = GODLEE

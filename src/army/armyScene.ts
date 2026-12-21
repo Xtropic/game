@@ -12,7 +12,7 @@ import { DragScroll } from "../ui/scroll";
 import { Container, Graphics, Text, type FederatedPointerEvent } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
-import { sfx } from "../audio/music";
+import { foeTheme, sfx } from "../audio/music";
 import { openGuide, teach } from "../guide/guideScene";
 import { PEOPLE, type Attrs } from "../cast/attributes";
 import { KINDS, attackLimit, createArmy, give, live, orderDelay, planAhead, suggestOfficers, terrainAt, tick, type ArmyDef, type ArmyState, type Company, type Terrain } from "./army";
@@ -25,6 +25,8 @@ const OURS = 0x4a7ad0, THEIRS = 0xc04a3a;
 
 export class ArmyScene implements Scene {
   readonly id = "army";
+  /** The fight's music: in God Lee, the enemy's own theme (the Armada's war drums, the Spire's warden). */
+  get music(): string { return foeTheme(this.def.id) ?? "war"; }
   readonly view = new Container();
   private game!: Game;
   s!: ArmyState;
@@ -64,7 +66,7 @@ export class ArmyScene implements Scene {
   enter(game: Game): void {
     this.game = game;
     const back = new Graphics(); back.eventMode = "static"; back.rect(0, 0, 4000, 4000).fill({ color: 0x0b0d10 });
-    this.view.addChild(back, this.field, this.hud);
+    this.view.addChild(back, this.field, this.hud, this.coachBox);
     this.field.addChild(this.ground, this.marks, this.labels);
     this.field.eventMode = "static"; this.field.on("pointertap", (e: FederatedPointerEvent) => this.tap(e));
     window.addEventListener("keydown", this.keys);
@@ -129,11 +131,29 @@ export class ArmyScene implements Scene {
     if (this.phase !== "field") return;
     const hit = live(this.s).filter((c) => Math.hypot(c.x - x, c.y - y) < 1.4 && !(c.side === "theirs" && c.hidden)).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
     if (hit?.side === "ours") { this.sel = hit.id; sfx.bump(); }
-    else if (this.sel && hit) { const d = give(this.s, this.sel, { kind: "attack", target: hit.id }); this.say(`Order sent: attack ${hit.name}. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
-    else if (this.sel) { const d = give(this.s, this.sel, { kind: "move", to: [x, y] }); this.say(`Order sent: move. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
+    else if (this.sel && hit) { this.ordered = true; const d = give(this.s, this.sel, { kind: "attack", target: hit.id }); this.say(`Order sent: attack ${hit.name}. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
+    else if (this.sel) { this.ordered = true; const d = give(this.s, this.sel, { kind: "move", to: [x, y] }); this.say(`Order sent: move. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
     this.hudDirty = true;
   }
   private say(t: string): void { this.logShown = t; this.hudDirty = true; }
+
+  /** The drill's prompts (def.coach): which step the player is on. */
+  private coachBox = new Container(); private ordered = false; private pausedOnce = false;
+  private drawCoach(): void {
+    this.coachBox.removeChildren().forEach((x) => x.destroy({ children: true }));
+    const c = this.def.coach; if (!c || this.phase === "intro" || this.phase === "over") return;
+    if (this.phase === "field" && this.paused && this.ordered) this.pausedOnce = true;
+    const line = this.phase === "council" ? c.council : !this.ordered ? c.order : !this.pausedOnce ? c.pause : this.paused ? c.done : "";
+    if (!line) return; // drilled: the rest is theirs
+    const btn = (k: string) => (k === "pause" ? (padState.used ? "press X" : device.taps ? "tap Pause" : "press Space") : padState.used ? "press A" : device.taps ? "tap them" : "press Enter");
+    const text = `${c.by}: ${line.replace(/\{(pick|pause)\}/g, (_, k: string) => btn(k))}`;
+    const fs = Math.max(16, Math.round(Math.min(this.W, this.H * 1.6) / 50)), w = Math.min(this.W - 24, fs * 32);
+    const t = new Text({ text, style: { ...serif(fs, "#fff4dc", true), align: "center", wordWrap: true, wordWrapWidth: w - 28 } });
+    const bh = t.height + 16, y0 = this.phase === "field" ? this.H - bh - 6 : 6, x0 = Math.max(6, this.phase === "field" ? this.ox + (this.def.terrain[0].length * this.cell - w) / 2 : (this.W - w) / 2); // on the field: under the ground, clear of the side panel
+    t.anchor.set(0.5, 0); t.x = x0 + w / 2; t.y = y0 + 8;
+    const g = new Graphics().roundRect(x0, y0, w, bh, 10).fill({ color: 0x14100c, alpha: 0.92 }).roundRect(x0, y0, w, bh, 10).stroke({ color: 0xe0c070, width: 2 });
+    g.eventMode = "none"; t.eventMode = "none"; this.coachBox.addChild(g, t);
+  }
 
   private taught = false;
   update(dt: number): void {
@@ -289,7 +309,7 @@ export class ArmyScene implements Scene {
 
   private drawHud(): void {
     this.hud.removeChildren().forEach((x) => x.destroy({ children: true }));
-    this.focusables = [];
+    this.focusables = []; this.drawCoach();
     let scrolls = false;
     const w = this.W, h = this.H, s = this.s, wide = w > h * 1.25;
     const px = wide ? w - Math.min(300, w * 0.28) + 8 : 12, py = wide ? 12 : this.oy + this.def.terrain.length * this.cell + 8, pw = wide ? Math.min(300, w * 0.28) - 20 : w - 24;

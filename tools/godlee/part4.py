@@ -34,10 +34,11 @@ def add(G):
         sett(light="day"),
         stage("g40"),
         goto(SH, 6, 5, "right"),
-        mood("hope"),
+        mood("ami"),
         n("The Wandering Gull rolls south over a bright green sea. Lee has been sick twice. Charlee has been sick once, on Kade."),
     ]
     S["voyage"] = [
+        mood("ami"),
         iff({"stage": "g40", "not": "glVoyage"}, [
             say("marisol", "Tidewhistle! Somewhere over there. Or there. The stars reckon there, and I trust the stars. It's the land I can never find."),
             n("Ami points at a rock sticking out of the sea. An hour later it's underwater. An hour after that, it's sticking out again."),
@@ -52,7 +53,7 @@ def add(G):
                    ])),
             say(LEE, "And when the Sun and the Moon pull in a line, at full moon and new moon, the tides are biggest of all. Spring tides. Nothing to do with the season."),
             say("marisol", "You're wasted on land, little mate. Tidewhistle's tide bell used to ring by itself every high tide. They reckon you could hear it ten miles out."),
-            n("Everyone listens. There's nothing. Just the wind, and gulls."),
+            mood("mystery"), n("Everyone listens. There's nothing. Just the wind, and gulls."),
             say("marisol", "...It used to."),
             sett(glVoyage=True),
             n("Ahead, out of the haze, rises a town built on the back of an enormous seashell, as big as a hill. Ami stares at it, amazed."),
@@ -67,7 +68,7 @@ def add(G):
     S["arriveTW"] = [
         fade("Tidewhistle."),
         goto(TW, 2, 12, "right"),
-        mood("dread"),
+        mood("tension"),
         n("Tidewhistle is all stilts and rope bridges and coral-pink shutters, perched on the ridged back of a shell bigger than Puddlebrook. Bells hang from every porch: hundreds of them."),
         n("Not one is ringing. And the sea is lapping at doorsteps that are plainly meant to be high and dry."),
         n("A woman with a clipboard comes hurrying down the jetty. She does not stop moving the whole time she talks."),
@@ -79,6 +80,7 @@ def add(G):
         mood(""),
     ]
     S["floatHouse"] = [
+        mood("mystery"),
         iff({"stage": "g41", "not": "glBallast"}, [
             n("Inside the float house, steps lead down into the shell. Below, seawater slops round huge hollow chambers. A crack in the wall is trickling."),
             n("Lee and Kade stuff the crack with tarry rope, and it slows to a drip. But the shell still sits low in the water."),
@@ -90,11 +92,12 @@ def add(G):
                        say(LEE, "Air would help if we could pump the water out. But a lighter shell is quicker. Archimedes: a floating thing pushes aside water that weighs exactly as much as it does. Lighter shell, less water, rides higher."),
                    ])),
             n("Everyone in Tidewhistle forms a chain, passing ballast stones hand to hand and over the side. Splash. Splash. Splash. Charlee barks at every one."),
-            n("Slowly, the doorsteps come up out of the sea."),
+            mood("triumph"), n("Slowly, the doorsteps come up out of the sea."),
             sett(glBallast=True), {"add": {"glTide": 1}}, run("tideCheck"),
         ], [n("The float chambers drip, but they're holding.")]),
     ]
     S["tideClock"] = [
+        mood("mystery"),
         iff({"stage": "g41", "not": "glTideClock"}, [
             n("The tide clock is a great brass dial on a post. One hand shows the hour; a second dial shows the Moon, from new to full and back."),
             say(LEE, "The Moon hand's on full. Full moon tonight. That means a spring tide, the biggest of the fortnight."),
@@ -104,6 +107,7 @@ def add(G):
         ], [n("The tide clock: full moon, high water at midnight.")]),
     ]
     S["clatterHunt"] = [
+        mood("mystery"),
         iff({"stage": "g41", "not": "chair.clatter"}, [
             n("The bell market is crammed with stalls of bells, big ones and tiny ones, and a soft wind keeps them all tinkling at once."),
             n("Somewhere in all that tinkling is one jingle that's moving. Following them."),
@@ -116,7 +120,7 @@ def add(G):
                        say(LEE, "Sound reaches the nearer ear a fraction sooner, and louder. Turn until it's the same in both ears, and it's straight ahead."),
                    ])),
             n("He turns, slowly, and points. Under a stall, behind a curtain of seashell chimes, sits a girl covered from head to toe in tiny silver bells."),
-            say("clatter", "Nobody's EVER done that. I'm Clatter. Best spy in Tidewhistle. In a town full of bells, who notices one more jingle?"),
+            mood("funny"), say("clatter", "Nobody's EVER done that. I'm Clatter. Best spy in Tidewhistle. In a town full of bells, who notices one more jingle?"),
             say("clatter", "I know everything that happens here. For instance: the bell tower has a back way. Up the old rope shaft, from the cellar. The troopers don't know about it."),
             say("clatter", "And I read the grey ship's papers last night. I read everything I'm not supposed to."),
             n("She pulls out a crumpled sheet. Most of it is lists of barrels. But one line says: ONE PASSENGER, SMALL, YELLOW COAT. TO THE GLOAM."),
@@ -150,7 +154,7 @@ def add(G):
     ]
     S["bell"] = [
         iff({"stage": "g43"}, [
-            mood("tension"),
+            mood("armada"),
             n("The great tide bell hangs in the tower, green with age and as big as a garden shed. A grey needle has been driven into its side, humming, and the bell has gone the colour of ash."),
             say("grisle", "The lighthouse brat. Skarra said you'd come. She said you'd fight like a lightbulb. I said, a lightbulb? How hard can that be?"),
             n("Lee pulls out the gadget he built on the voyage: his squirt bottle, rigged to a tin of cold-pack crystals."),
@@ -160,7 +164,7 @@ def add(G):
         ]),
     ]
     S["bellFreed"] = [
-        mood("lull"),
+        mood("triumph"),
         n("Lee grips the needle with both hands, points a steady Spark down into it, and pulls."),
         n("It comes out with a shriek. Light floods back into the bronze, green and gold, and the great bell swings, all by itself, and rings."),
         n("BONNNNG. The sound rolls out over the town, the sea, the islands. Every little bell in Tidewhistle answers it at once."),
@@ -183,7 +187,7 @@ def add(G):
         say("kade", "Lee, leave them! They drained the bell! The shell's rolling, we have to get everyone to the high side, NOW!"),
         choose("Skarra's crew are trapped in the flooding ship. What does Lee do?",
                opt("Go back for them", [
-                   say(LEE, "They're still people. Charlee, with me!"),
+                   mood("heroic"), say(LEE, "They're still people. Charlee, with me!"),
                    sett(glSavedCrew=True),
                    {"battle": "gl-flood", "win": [run("crewSaved")]},
                ]),
@@ -196,13 +200,14 @@ def add(G):
                ])),
     ]
     S["crewSaved"] = [
+        mood("tender"),
         n("Lee wrenches the hatch open. Water and grey sailors spill out together, coughing, gasping. Charlee drags the last one out by his collar."),
         n("Behind them, the grey ship rolls and slides under, and takes half of Tidewhistle's market stalls with it, and the old treasure chest from the harbour office."),
         sett(glTreasureLost=True),
         say("sailor", "You came back. Why did you come back? We're the enemy."),
         say(LEE, "You were drowning."),
         n("The sailor looks at him for a long time."),
-        say("sailor", "There's a little girl on the flagship. Yellow coat. She sings to the troopers at night, so she doesn't get scared. Some of them have started humming along."),
+        mood("sad"), say("sailor", "There's a little girl on the flagship. Yellow coat. She sings to the troopers at night, so she doesn't get scared. Some of them have started humming along."),
         say("sailor", "I thought you should know. Seeing as you came back."),
         n("Kade turns away and stares at the sea."),
         run("tideAfter"),

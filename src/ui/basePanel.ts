@@ -130,8 +130,10 @@ export class BasePanel {
 
   constructor() { this.view.visible = false; }
 
-  show(host: BaseHost, w: number, h: number): void {
-    this.host = host; this.w = w; this.h = h; this.open = true; this.view.visible = true; this.i = 0; this.sub = "list"; this.msg = ""; sfx.bump(); this.draw();
+  show(host: BaseHost, w: number, h: number, tab?: string): void {
+    this.host = host; this.w = w; this.h = h; this.open = true; this.view.visible = true; this.i = 0; this.sub = "list"; this.msg = "";
+    const at = TABS.findIndex((t) => t === tab); if (at >= 0) this.tab = at; // a hands-on tutorial opens the ledger at its page
+    sfx.bump(); this.draw();
   }
   close(): void { this.open = false; this.view.visible = false; this.view.removeChildren().forEach((c) => c.destroy({ children: true })); this.scroller.off(); }
   resize(w: number, h: number): void { this.w = w; this.h = h; if (this.open) this.draw(); }

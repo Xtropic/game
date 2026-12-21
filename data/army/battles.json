@@ -4560,6 +4560,130 @@
    "lost": "Pushed back off the ridge",
    "wonNote": "The way to the Spire is open.",
    "lostNote": "The realms regroup on the ridge. Try again."
+  },
+  "gl-drill": {
+   "id": "gl-drill",
+   "legend": {
+    ".": "open",
+    "T": "woods",
+    "^": "hill",
+    "~": "water",
+    "=": "ford",
+    ":": "road",
+    "#": "wall",
+    "g": "gate",
+    "y": "yard"
+   },
+   "name": "Drill: the scarecrow army",
+   "attack": true,
+   "limit": 240,
+   "intro": [
+    "Snooze's drill. The enemy is a row of scarecrows in old Armada helmets."
+   ],
+   "terrain": [
+    ".yyyyyyyyyyyyyyyyyy.",
+    ".yyyyyyyyyyyyyyyyyy.",
+    "..........:.........",
+    "..........:.........",
+    "..........:.....TT..",
+    "..........:.........",
+    "..........:.........",
+    "..TT......:.........",
+    "..TT......:.........",
+    "..........:.........",
+    "..........:.........",
+    "..........:........."
+   ],
+   "commander": {
+    "name": "A scarecrow",
+    "cast": "warden",
+    "level": 1
+   },
+   "ours": [
+    {
+     "id": "hq",
+     "name": "Lee and Charlee",
+     "kind": "foot",
+     "at": [
+      10.5,
+      1.5
+     ]
+    },
+    {
+     "id": "riveters",
+     "officer": "snooze",
+     "name": "Snooze's riveters",
+     "kind": "foot",
+     "at": [
+      7,
+      2.5
+     ]
+    },
+    {
+     "id": "pipes",
+     "name": "The pipe gang",
+     "kind": "pike",
+     "at": [
+      14,
+      2.5
+     ]
+    }
+   ],
+   "theirs": [
+    {
+     "id": "s-straw1",
+     "name": "Scarecrows",
+     "kind": "foot",
+     "at": [
+      8,
+      9.5
+     ],
+     "officer": "warden",
+     "level": 1
+    },
+    {
+     "id": "s-straw2",
+     "name": "More scarecrows",
+     "kind": "foot",
+     "at": [
+      13,
+      9.5
+     ],
+     "officer": "warden",
+     "level": 1
+    }
+   ],
+   "plan": [
+    {
+     "at": 999,
+     "note": "The scarecrows just stand there. They're scarecrows.",
+     "orders": []
+    }
+   ],
+   "stratagems": [
+    {
+     "id": "shout",
+     "name": "Everyone shouts BOO",
+     "text": "Every riveter shouts BOO at once. The scarecrows don't flinch, but it feels great.",
+     "opinions": {
+      "hero": "\"Sound is just the air wobbling. Lots of wobbling!\""
+     },
+     "effect": {
+      "enemyMorale": 10
+     }
+    }
+   ],
+   "won": "The scarecrows are routed",
+   "lost": "The scarecrows hold. Somehow.",
+   "wonNote": "Not one scarecrow ran away. They can't.",
+   "lostNote": "Snooze laughs. You know how it works now.",
+   "coach": {
+    "by": "Snooze",
+    "council": "The war council. Pick a plan, then press To the field.",
+    "order": "Move the cursor onto the red scarecrows, then {pick} to charge!",
+    "pause": "Good! Now {pause}. The clock stops while you think.",
+    "done": "Stopped! Give more orders, or {pause} again to carry on."
+   }
   }
  }
 }

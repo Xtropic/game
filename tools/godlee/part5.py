@@ -36,6 +36,7 @@ def add(G):
 
     # ---------------- the tide road ----------------
     S["toEmberglen"] = [
+        mood("home"),
         n("A letter is waiting on the table, sealed with black wax that smells faintly of rotten eggs."),
         say("nan", "From Emberglen. Two clans, one hot spring, and they've been shouting across it for a month. And now the whole town's sneezing grey. They want the council's help."),
         say("nan", "There's a tide road. A stone causeway over the sand. Twice a day the sea covers it."),
@@ -47,7 +48,7 @@ def add(G):
         sett(light="day"),
         stage("g50"),
         goto(EM, 16, 21, "up"),
-        mood("dread"),
+        mood("wonder"),
         n("Emberglen sits in a valley of black rock and bright green moss. Steam drifts up from a dozen pools. Turf grows on every roof, like each house is wearing a grass hat."),
         n("It smells like a hundred boiled eggs. Charlee sneezes, and looks offended."),
         say(LEE, "That smell is hydrogen sulphide. It comes up with the hot water. Rotten eggs."),
@@ -89,7 +90,7 @@ def add(G):
     ]
     S["reservoir"] = [
         iff({"stage": TASKS, "not": "glDye"}, [
-            mood("lull"),
+            mood("mystery"),
             n("Deep in the cave, a pool of hot water lies very still and very dark. Far below, a red glow pulses through the cracks."),
             choose("Why is this water hot?",
                    opt("Rain soaks down and hot rock heats it", [
@@ -102,7 +103,7 @@ def add(G):
             say(LEE, "And look. Channels running off both ways. West, and east."),
             n("Lee takes a little bottle from his bag. Inside is a powder the colour of orange squash."),
             say(LEE, "Tracer dye. Fluorescein. A pinch of this turns a whole river glowing green. Whatever comes out green is the same water."),
-            n("He tips it in. The pool flares bright, glowing green, and the green slides away down both channels into the dark."),
+            mood("wonder"), n("He tips it in. The pool flares bright, glowing green, and the green slides away down both channels into the dark."),
             fade("An hour later."),
             goto(EM, 16, 13, "up"),
             n("In the great spring, the water on BOTH sides of the fence turns glowing green at once."),
@@ -117,12 +118,13 @@ def add(G):
 
     # ---------------- the grey sniffles: a fair test ----------------
     S["tansy"] = [
+        mood("funny"),
         iff({"stage": TASKS, "not": "chair.panic"}, [
             n("A woman in a white coat is sitting on a rock with a notebook, perfectly still, while three sneezing people run round her in circles."),
             say("tansy", "Dr Tansy Panic. Yes, really. No, I don't. I never have. Somebody has to stay calm."),
             say("tansy", "The grey sniffles. Everyone's got them. Grey sneezes, then grey moods, then you just want to lie down and stare at the ceiling. People swear by the springs, but which spring? Everyone says a different one."),
             n("She points at three little steaming springs: one smells of eggs, one tastes of salt, and one glows faintly, even in daylight."),
-            choose("How should they find out which spring helps?",
+            mood("mystery"), choose("How should they find out which spring helps?",
                    opt("Give each spring to its own group of patients, the same way", [
                        say(LEE, "A fair test. Same size cups, same time of day, same sort of patients. Only ONE thing changes: which spring. Then whatever works, we know it was the spring."),
                        say(LEE, "And one more group gets plain boiled water, so we can tell if anyone just gets better by themselves."),
@@ -150,6 +152,7 @@ def add(G):
 
     # ---------------- calling the debate ----------------
     S["callDebate"] = [
+        mood("funny"),
         iff({"stage": TASKS, "not": "glDebateCalled"}, [
             n("At the Speaking Rock, an old horn hangs on a post. A carved sign says: WHO BLOWS THE HORN MAY SPEAK, AND ALL MUST LISTEN."),
             say(LEE, "Then everybody listens to everybody. That's how it should be."),
@@ -192,6 +195,7 @@ def add(G):
         ]},
     ]
     S["brakkFriend"] = [
+        mood("tender"),
         iff({"flag": "chair.brakk"}, [
             n("Brakk stands behind Lee, arms folded, looking enormous. Nobody heckles."),
             say("brakk", "My gran's Steamrift. Bolli used to give me buns. If anyone shouts at you, they shout at me."),
@@ -265,12 +269,12 @@ def add(G):
     # ---------------- the grey heat drill ----------------
     S["vent"] = [
         iff({"stage": "g54"}, [
-            mood("tension"),
+            mood("armada"),
             n("On the lava field, crusted black rock still glows red in the cracks. In the middle, a grey drill as tall as a house has been bored deep into the ground. Grey pipes snake down into it, humming. Every few seconds, a gulp of red heat goes up the pipe and turns grey."),
             say("slag", "Sergeant Slag. Heat collection. Don't mind us, we'll be done by morning. Then your little valley can freeze."),
             say(LEE, "You turned two clans against each other so they'd blame each other instead of you."),
             say("slag", "Clever, isn't it? Wasn't my idea. Skarra's. She's clever."),
-            n("Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley."),
+            mood("heroic"), n("Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley."),
             iff({"flag": "glBrakkSoft"}, [
                 say("brakk", "I fight for Emberglen. Not for you, lightbulb. Just so we're clear."),
             ], [
@@ -280,7 +284,7 @@ def add(G):
         ]),
     ]
     S["ventWon"] = [
-        mood("lull"),
+        mood("triumph"),
         n("Lee jams a Spark into the drill's grey heart. It shudders, coughs out one great grey cloud, and stops. Heat rushes back down into the ground."),
         n("Down in the valley, the great spring starts to steam again. Then it bubbles. Then, with a WHOOMPH, a column of hot water shoots twenty metres into the air, and rains down on both clans at once."),
         say(LEE, "A geyser! The pressure built up underground and burst out!"),
@@ -302,7 +306,7 @@ def add(G):
             say("brakk", "...Maybe a bit."),
         ], [
             n("When Grimma and Bolli stand up and say the spring belongs to everyone, Brakk bursts into tears. Huge, noisy tears, like a burst water main."),
-            say(LEE, "Brakk, are you crying?"),
+            mood("funny"), say(LEE, "Brakk, are you crying?"),
             say("brakk", "No. It's the sulphur. It stings. Everybody's eyes sting. Shut up."),
             n("Bolli hands him a bun. He cries a bit more."),
         ]),
@@ -313,7 +317,7 @@ def add(G):
     # ---------------- the last journal page ----------------
     S["page"] = [
         iff({"stage": "g55"}, [
-            mood("tender"),
+            mood("mystery"),
             n("Under a lump of cooling lava, its crust gone black but still warm, something papery flutters. A page. Its corner is scorched, but the rest is whole."),
             n("Nan's handwriting, on the front. Shaky, as if she wrote it in bed."),
             say(LEE, "\"The grey sickness has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\""),
@@ -321,7 +325,7 @@ def add(G):
             say(LEE, "\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\""),
             n("Below it, a signature. Lee knows the name. Skarra said it in the square at home, the night everything started."),
             say(LEE, "Umbrax."),
-            n("Lee reads it again. Then he sits down, right there on the black rock, because his legs have stopped working."),
+            mood("sad"), n("Lee reads it again. Then he sits down, right there on the black rock, because his legs have stopped working."),
             say(LEE, "Lord Umbrax is Nan's son."),
             say(LEE, "He gave her all his light, to save her. You can't drain back something that was given. So he went grey, and empty, and he's been stealing everyone else's ever since. Trying to fill the hole."),
             say(LEE, "And at the Grand Clash, Nan gave her light away to save the crowd. It was HIS light."),
@@ -346,7 +350,7 @@ def add(G):
         sett(light="dusk"),
         stage("g57"),
         iff({"flag": "glToldNan"}, [
-            mood("tender"),
+            mood("sad"),
             n("Nan Tilly is sitting on the lighthouse steps, watching the sun go down. Lee sits down next to her. He doesn't say anything. He just gives her the page."),
             n("She reads the front, and smiles a little. She turns it over. She stops smiling."),
             n("For a long time she doesn't move. The sun goes all the way down."),

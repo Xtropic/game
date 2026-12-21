@@ -1243,5 +1243,27 @@
    8
   ],
   "icon": "paw"
+ },
+ "gl.pillow": {
+  "name": "Pillow bop",
+  "note": "Melee",
+  "kind": "melee",
+  "dmg": [
+   1,
+   2
+  ],
+  "icon": "paw"
+ },
+ "sock": {
+  "name": "Smelly sock",
+  "note": "From the pack: so smelly the foe loses its move",
+  "kind": "craft",
+  "area": "one",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "pot",
+  "stun": true
  }
 }

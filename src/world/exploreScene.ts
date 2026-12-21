@@ -536,7 +536,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** The music that fits where the hero is now. */
-  musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")]); }
+  musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")], this.flags); }
 
   snapshot(): ExploreState { return { map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing }; }
 
@@ -700,7 +700,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** People who stay at Thornwick: everyone recruited who isn't travelling. */
   private baseStaying(): string[] { const trav = new Set([this.hero(), ...this.followers.map((f) => f.id), ...partyOf(this.flags), ...(GODLEE ? REALMS.map((r) => garrisonOf(this.flags, r.id)).filter(Boolean) as string[] : [])]); return this.joinedIds().filter((id) => !trav.has(id) && !this.game.kith[id] && PEOPLE[id]); }
   private baseKith(): string[] { const trav = new Set([...this.followers.map((f) => f.id), ...partyOf(this.flags), "ash", ...(GODLEE ? Object.keys(this.flags).filter((k) => k.startsWith("buddy.")).map((k) => String(this.flags[k])) : [])]); return this.joinedIds().filter((id) => this.game.kith[id] && !trav.has(id) && !awayOn(this.flags, id)); }
-  openBase(): void {
+  openBase(tab?: string): void {
     this.flags.ledgerSeen = true;
     this.base.show({ game: this.game, names: this.story.cast, staying: () => this.baseStaying(), kithHere: () => this.baseKith(),
       armed: () => [this.hero(), ...this.joinedIds()].filter((id, i, a) => a.indexOf(id) === i && keepsake(id) && !this.game.kith[id]),
@@ -714,7 +714,7 @@ export class ExploreScene implements Scene, StoryHost {
         const base = ARMY_BATTLES[attack ? "gl-assault" : "gl-defend"];
         this.army(attack ? "gl-assault" : "gl-defend", (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
           { name: attack ? `March on ${r.name}` : `Defend ${r.name}`, theirs: base.theirs.map((c) => ({ ...c, level: lv })), commander: { ...base.commander, level: lv } });
-      }, 200) }, this.screen.w, this.screen.h);
+      }, 200) }, this.screen.w, this.screen.h, tab);
   }
 
   /** Everyone recruited so far, in the order they joined: people (recruited.<id> or joined by the story) and kith. */
@@ -755,7 +755,7 @@ export class ExploreScene implements Scene, StoryHost {
   canWalk(): boolean { return this.free() && !this.ended; }
   private free(): boolean { return !this.dialog.open && !this.runner.busy && !this.fading && !this.ended && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && this.game.scenes.top === this; }
 
-  openMenu(): void {
+  openMenu(tab?: string): void {
     this.menu.show({
       hero: () => this.hero(),
       march: (id) => this.march(id),
@@ -769,7 +769,7 @@ export class ExploreScene implements Scene, StoryHost {
       health: () => this.health(), setHealth: (h) => this.setHealth(h),
       save: (slot) => this.save(slot),
       load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; this.game.saves.write("auto", rest); location.reload(); },
-    }, this.screen.w, this.screen.h);
+    }, this.screen.w, this.screen.h, tab);
   }
 
   private toggleNotes(): void { this.notes.toggle((id) => !!this.flags[`learned.${id}`], this.screen.w, this.screen.h, this.flags); }
@@ -817,7 +817,7 @@ export class ExploreScene implements Scene, StoryHost {
     }
     const walking = this.followers.map((x) => x.id), together = walking.length === list.length && list.every((x) => walking.includes(x));
     const next = was ? list.filter((x) => x !== id) : [...list, id];
-    f.party = next.join(",");
+    f.party = next.join(","); f[`travels.${id}`] = !was; // the story can ask who Lee chose (the party page tutorial)
     const st = Number(String(f.stage ?? "").slice(1)) || 0, apart = st >= 70 && st <= 92; // Parts 7-9: the story has split them up
     if (together || !apart) this.follow(next);
     this.save("auto"); sfx.pickup();
@@ -1113,16 +1113,23 @@ export class ExploreScene implements Scene, StoryHost {
   /** A kith joins the company. */
   /** The roll-keeper's "menu" step: opens the party page once the line that led to it has closed. */
   healAll(): void { this.setHealth({}); sfx.heal(); }
-  openPage(page: "party" | "base" | `shop:${string}` | `tourney:${string}`): void {
-    setTimeout(() => {
-      if (!this.free()) return;
+  /** With done (a story step that waits), the script is held until the page is closed again. */
+  openPage(page: "party" | "base" | `shop:${string}` | `tourney:${string}`, tab?: string, done?: () => void): void {
+    const open = (): void => {
+      if (done ? this.dialog.open || this.fading || this.game.scenes.top !== this : !this.free()) { if (done) setTimeout(open, 150); return; }
       if (page.startsWith("tourney:")) teach(this.game, "tourney");
       else if (page.startsWith("shop:")) teach(this.game, "items");
       if (page.startsWith("tourney:")) this.ring.show(this.game, page.slice(8), this.screen.w, this.screen.h, (id) => !!awayOn(this.flags, id), (t, team) => this.runTourney(t, team));
       else if (page.startsWith("shop:")) this.shop.show(this.game, page.slice(5), this.screen.w, this.screen.h);
-      else if (page === "base") this.openBase(); else this.openMenu();
-    }, 150);
+      else if (page === "base") this.openBase(tab); else this.openMenu(tab);
+      if (done) this.pageWait = done;
+    };
+    setTimeout(open, 150);
   }
+  /** A story step waiting for a page to close (see openPage). */
+  private pageWait: (() => void) | null = null;
+  /** The card step: Guide topics shown now as cards, even ones met before; done when they're closed (this scene is on top again). */
+  cards(ids: string[], done: () => void): void { for (const id of ids) delete this.flags[`guide.${id}`]; teach(this.game, ...ids); this.pageWait = done; }
 
   /** A tournament: the fee, then each round in turn; a loss or a forfeit ends it, the final makes champions. */
   private runTourney(t: Tourney, team: Kith[]): void {
@@ -1393,6 +1400,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
     if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); else if (inp.wasPressed("up")) this.company.scroll(-1); else if (inp.wasPressed("down")) this.company.scroll(1); return; }
     if (this.notes.open) { if (!this.notes.update(inp)) this.toggleNotes(); return; }
+    if (this.pageWait && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open) { const d = this.pageWait; this.pageWait = null; d(); }
     if (this.menu.open) { if (!this.menu.update(inp)) this.settle = true; return; }
     if (this.base.open) { if (!this.base.update(inp)) this.settle = true; return; }
     if (this.shop.open) { if (!this.shop.update(inp)) this.settle = true; return; }

@@ -81,6 +81,13 @@
       "who": "one",
       "text": "Wax cells, every one a hexagon. Bees build hexagons because they fit together with no gaps and use the least wax. Critters: a critter offered a treat is more likely to make friends.",
       "treasure": true
+    },
+    "sock": {
+      "name": "Smelly sock",
+      "heal": 0,
+      "who": "one",
+      "battle": true,
+      "text": "Mrs Haddock's. It's been in her boot all week. Thrown in a fight."
     }
   }
 }

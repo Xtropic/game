@@ -96,6 +96,7 @@ S["shedLook"] = [
     n("On the shelf, Lee's globe, with a gold star stuck on Mongolia. Favourite country. No sea at all, and more horses than people."),
 ]
 S["tanks"] = [
+    mood("funny"),
     n("Two of the big jars along the back wall are Lee's bug tanks. In the first, a colony of rubber ducky isopods trundles over a mossy log. Each one has a tiny face like a bath duck."),
     say(LEE, "Morning, ducks. Don't tell anyone, but you're my favourite crustaceans."),
     n("In the second tank, Mango the baby turtle is asleep on her rock, wearing a bit of lettuce like a hat."),
@@ -137,6 +138,7 @@ S["mum"] = [
 ]
 
 S["dad"] = [
+    mood("funny"),
     say("dad", "Lantern Night! Jude's been up since five. He says he's 'helping'. Which worries me."),
     say(LEE, "Helping with what?"),
     say("dad", "He won't say. That also worries me."),
@@ -149,6 +151,7 @@ S["dad"] = [
 ]
 
 S["jude"] = [
+    mood("jude"),
     iff({"stage": "g2"}, [
         say("jude", "I say, Lee, old chap! A rocket! Bound for the MOON, what?"),
         say(LEE, "It's a launcher, Jude. It throws lanterns. Don't touch it."),
@@ -169,6 +172,7 @@ S["jude"] = [
 ]
 
 S["mayor"] = [
+    mood("funny"),
     iff({"stage": "g2"}, [
         say("mayor", "Ah! Young Lee! And what is... that?"),
         say(LEE, "The Lantern Launcher, Mayor. It throws a lantern higher than anyone's ever thrown one. By about four houses."),
@@ -202,6 +206,7 @@ S["baker"] = [
     n("Charlee has already taken it."),
 ]
 S["fisher"] = [
+  mood("mystery"),
   iff({"stage": ["g8", "g9"]}, [
     say("fisher", "You see it last night, lad? A light, coming down over the old quarry. Bright as noon for a second."),
     say("fisher", "Half the harbour saw it. Mrs Crumb says it's a sign. The Mayor says it's a firework. I say I've seen nothing like it in sixty years."),
@@ -225,6 +230,7 @@ S["mo"] = [
     say("mo", "They were already broken. I just found out first."),
 ]
 S["pottle"] = [
+    mood("funny"),
     iff({"stage": ["g1", "g2", "g3"], "flag": "glPottleLadder"}, [
         n("Mr Pottle is admiring his bunting. He gives Lee a slow thumbs up."),
         say("pottle", "Hmm."),
@@ -329,7 +335,7 @@ S["toQuarry"] = [goto("gl-quarry", 1, 7, "right")]
 S["fromQuarry"] = [goto("gl-cliffpath", 32, 4, "left")]
 
 S["quarryEnter"] = [
-    mood("dread"),
+    mood("mystery"),
     n("The old quarry. Nobody has cut stone here for a hundred years. The Launcher lies on its side by the rim, still smoking, still in one piece."),
     say(LEE, "There you are! Not even a dent. I am a genius."),
     n("Charlee isn't looking at the Launcher. He's looking up."),
@@ -337,7 +343,7 @@ S["quarryEnter"] = [
 ]
 
 S["star"] = [
-    mood("lull"),
+    mood("wonder"),
     {"cut": "gl-starfall"},
     sett(glStarLanded=True),
     n("A light is falling out of the sky. Not a lantern. Too bright, too white, too fast."),
@@ -408,6 +414,7 @@ S["morning"] = [
     say("mum", "Lee! Mrs Crumb needs a hand at the bakery! And Mo's been knocking since dawn, if you've got time."),
 ]
 S["crumbJob"] = [
+    mood("funny"),
     iff({"stage": "g8", "not": "glFlour"}, [
         say("baker", "Lee, love, my flour cart's stuck at the harbour steps and my back's not what it was. Would you fetch me a sack?"),
         say(LEE, "On it."),
@@ -421,16 +428,18 @@ S["crumbJob"] = [
     ]),
 ]
 S["flourCart"] = [
+    mood("funny"),
     iff({"flag": "glFlourAsked", "not": "glFlour"}, [
         n("The cart's wheel is jammed against a step. Lee jams a plank under it and leans on the end, gently."),
         n("The cart doesn't pop free. It LEAPS. It bounces up the steps, rolls right across the square, and stops, very politely, outside the bakery door."),
         say(LEE, "A lever. Push the long end, and the short end does the heavy work. That's how levers work."),
         say(LEE, "But they don't work like THAT."),
-        n("Lee looks at his hands. His fingertips are tingling again."),
+        mood("mystery"), n("Lee looks at his hands. His fingertips are tingling again."),
         sett(glFlour=True),
     ], [n("Crates of this and that.")]),
 ]
 S["moJob"] = [
+    mood("funny"),
     iff({"not": "glMo"}, [
         say("mo", "Lee! The springy boots! You said I could test them!"),
         say(LEE, "I said maybe. They only jump left."),
@@ -453,7 +462,7 @@ S["dayCheck"] = [
 
 # ---------------- the grey ship ----------------
 S["greyShip"] = [
-    mood("dread"),
+    mood("armada"),
     n("A shadow slides over the square. Everyone looks up."),
     n("A ship is hanging in the sky over Puddlebrook. Not a sailing ship. A long grey hull with no sails at all, humming, held up by nothing."),
     say("fisher", "Now that's not a lantern."),
@@ -480,7 +489,7 @@ S["greyShip"] = [
     ]},
 ]
 S["skarra"] = [
-    mood("tension"),
+    mood("skarra"),
     n("A fourth figure drops from the ship and lands without a sound. Taller. A long grey coat, a silver mask pushed up on her forehead, and eyes that look bored by everything."),
     say("skarra", "Three scouts. Beaten by a boy and a mop with ears."),
     say(LEE, "He's not a mop!"),
@@ -577,6 +586,7 @@ S["findSalt"] = [
     sett(**{"hat.salt": True}), toast("Hat for Loughlan: Old Salt's beanie!"),
 ]
 S["findPottle"] = [
+    mood("funny"),
     n("Behind Mr Pottle's ladder: a knitted tea cosy, and a fat coil spring off an old mattress."),
     say(LEE, "A spring like that stores energy when you squash it, and gives it all back at once. That's going in a gadget."),
     say(LEE, "And the tea cosy is... basically a hat."), n(HAT),
@@ -585,11 +595,13 @@ S["findPottle"] = [
     toast("Found a coil spring, and a hat for Loughlan: a tea cosy!"),
 ]
 S["findScarecrow"] = [
+    mood("funny"),
     n("A scarecrow guards a patch of cliff-top cabbages. It is wearing a really excellent knitted hat."),
     say(LEE, "Sorry, mate. You don't feel the cold."), n("Charlee growls at the scarecrow, just in case."), n(HAT),
     sett(**{"hat.scarecrow": True}), toast("Hat for Loughlan: a scarecrow's hat!"),
 ]
 S["findFossil"] = [
+    mood("wonder"),
     n("A grey stone on the quarry floor has a perfect coil pressed into it, ribbed like a snail shell."),
     say(LEE, "An ammonite! This was alive in the sea, millions and millions of years ago. This quarry used to be the bottom of an ocean."),
     say(CHARLEE, "Wuff?"), say(LEE, "No, you can't eat it. It's rock now."),
@@ -789,12 +801,13 @@ import quests; quests.add(globals())  # favours asked by district recruits, and 
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
+import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
 
 story = {
     "id": "godlee",
     "title": "God Lee",
     "voiced": ["opening", "contest", "star"],
-    "moods": {"scenes": {"opening": "tender", "mum": "home", "contest": "hope", "pathFight": "skirmish", "quarryEnter": "dread", "star": "lull", "bed": "home", "greyShip": "dread", "skarra": "tension", "afterBurst": "dread", "wakeAfter": "tender", "morning": "home"},
+    "moods": {"scenes": {"opening": "tender", "mum": "family", "contest": "hope", "pathFight": "skirmish", "quarryEnter": "mystery", "star": "wonder", "bed": "home", "greyShip": "armada", "skarra": "skarra", "afterBurst": "dread", "wakeAfter": "tender", "morning": "home"},
               "stages": {"g1": "home", "g2": "town", "g3": "town", "g4": "road", "g5": "road", "g6": "dread", "g7": "night", "g8": "town", "g9": "town", "g10": "dread", "g12": "tender", "g13": "home"}},
     "start": {"map": "gl-shed", "x": 4, "y": 4, "facing": "up", "stage": "g1", "hero": LEE, "set": {"light": "day", "notes": 0}},
     "cast": cast, "objectives": objectives, "goals": goals, "actors": actors, "steps": steps, "zones": zones, "looks": looks,

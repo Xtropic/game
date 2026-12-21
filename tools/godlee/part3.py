@@ -43,7 +43,7 @@ def add(G):
         sett(light="day"),
         stage("g30"),
         goto(LH, 6, 8, "up"),
-        mood("hope"),
+        mood("wonder"),
         n("The lighthouse stands on a grassy headland at the very end of the mountain, where the clouds wash against the cliffs like surf. Its paint has peeled. Its windows are thick with salt."),
         say("nan", "Built by Lightkeepers, three hundred years ago. A light for ships, and for anyone else who's lost. Dark for a hundred years now."),
         n("Kade ties his sky-boat to the old jetty. He hasn't said much since the Clash."),
@@ -52,7 +52,7 @@ def add(G):
     ]
     S["lamp"] = [
         iff({"stage": "g30"}, [
-            mood("lull"),
+            mood("wonder"),
             n("At the top of the tower sits the great lamp. Round it is a huge glass cage, taller than Lee, made of rings and rings of glass like a giant beehive."),
             say(LEE, "It's a Fresnel lens! A Frenchman called Augustin Fresnel worked it out two hundred years ago."),
             say(LEE, "A normal lens that strong would be as thick as a wall. He cut it into thin rings, each one bending the light a little, so it all comes out in one beam."),
@@ -66,7 +66,7 @@ def add(G):
                    opt("Pour everything in, as bright as he can", [
                        n("Lee screws up his face and pushes. The light flares, wild and white. The lens flings it everywhere and nowhere, a great useless glare."),
                        n("He stops. Breathes. Remembers the mirror. It's not about making more light; it's about pointing it. A small, steady Spark."),
-                       n("The lens gathers it into one beam of gold that shoots out across the clouds, so bright that birds turn to look."),
+                       mood("triumph"), n("The lens gathers it into one beam of gold that shoots out across the clouds, so bright that birds turn to look."),
                    ])),
             n("All along the edge of Cloudspire, people come out of their houses to look. The lighthouse is lit."),
             say("nan", "Well. Look at that."),
@@ -96,6 +96,7 @@ def add(G):
         ], [n("The great lamp turns slowly, throwing its beam far out over the clouds.")]),
     ]
     S["islandMaker"] = [
+        mood("mystery"),
         iff({"flag": "glIsland"}, [{"minigame": "island"}], [
             iff({"stage": "g30"}, [
                 n("A stone basin of clear water stands by the window. In the middle is a tiny island, no bigger than a dinner plate, with one tiny tree."),
@@ -104,7 +105,7 @@ def add(G):
             ], [
                 n("The stone basin by the window. The tiny island. The one tiny tree. MAKE, says the rim."),
                 n("This time Lee doesn't poke it. He lets a little of the Old Light run down his fingers into the water."),
-                n("The water shivers. The island rises a hair's breadth, and a tiny cloud forms over its tree."),
+                mood("wonder"), n("The water shivers. The island rises a hair's breadth, and a tiny cloud forms over its tree."),
                 n("Under MAKE, in smaller letters Lee hadn't noticed before: WHAT YOU MAKE HERE KEEPS THE RULES OF THE WORLD. BE KIND TO IT."),
                 sett(glIsland=True),
                 {"minigame": "island"},
@@ -113,7 +114,7 @@ def add(G):
     ]
     S["mapRoom"] = [
         iff({"stage": "g33"}, [
-            mood("hope"),
+            mood("mystery"),
             n("The shelves are crammed with rolled-up maps: hundreds of them, brown and crackly, tied with faded ribbon."),
             n("Lee unrolls the torn page from Nan's journal next to them. In Nan's handwriting, it lists three places, each with a little star."),
             say(LEE, "\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\""),
@@ -128,6 +129,7 @@ def add(G):
         ], [n("Old maps of Haloria, hundreds of them. Lee could look at them for hours.")]),
     ]
     S["nanLH"] = [
+        mood("home"),
         iff({"stage": "g31"}, [say("nan", "Go home, dear. Hug everybody. Twice.")], [
             iff({"stage": "g34"}, [say("nan", "Clanghammer's full of engineers. Stubborn as bolts. You'll fit right in.")], [
                 iff({"stage": "g35"}, [say("nan", "Can you hear that bell? Somebody's lost in the fog.")],
@@ -149,7 +151,7 @@ def add(G):
         fade("Puddlebrook."),
         sett(light="day"),
         goto(PB, 29, 12, "left"),
-        mood("home"),
+        mood("family"),
         n("Puddlebrook looks exactly the same, and somehow smaller. The square smells of Mrs Crumb's buns."),
         n("Orla sees him first. She drops a whole basket of washing and runs."),
         say("mum", "LEE!"),
@@ -193,7 +195,7 @@ def add(G):
     ]
     S["homeLeave"] = [
         iff({"flag": "glHomeDone"}, [
-            mood("tender"),
+            mood("family"),
             n("Orla walks him to the boat. She tucks a fresh folded note into his top pocket, the one with the button."),
             say("mum", "Same rules. Small print."),
             n("Jude waves until the boat is a dot. Grandad waves too, at a cloud, slightly the wrong way."),
@@ -202,6 +204,7 @@ def add(G):
         ]),
     ]
     S["mayorHerald"] = [
+        mood("funny"),
         iff({"not": "chair.mayor"}, [
             say("mayor", "Lee! Our hero! I've written a speech about you. Forty pages. Nobody can hear a word of it. It's the wind, you see. It blows the words away."),
             n("The mayor booms out a line. The breeze snatches it off across the square, and two ducks look round."),
@@ -231,6 +234,7 @@ def add(G):
 
     # ---------------- Greyford ----------------
     S["greyArrive"] = [
+        mood("tension"),
         n("Halfway home, Kade leans over the side of the boat and points."),
         say("kade", "That's Greyford. It wasn't grey last week."),
         n("Down in a little valley, a whole village has gone the colour of ash: grey roofs, grey trees, grey washing on a grey line."),
@@ -244,16 +248,17 @@ def add(G):
         n("In the middle of the village, something stands in the well: a long grey needle, humming."),
     ]
     S["greyNeedle"] = [
+        mood("menace"),
         iff({"stage": "g32", "not": "glNeedle"}, [
             n("Lee walks towards the needle. Things uncurl out of the shadows round the well: thornpups, grey all over, eyes dull. And an Armada trooper left on guard."),
             {"battle": "gl-greyford", "win": [
-                mood("lull"),
+                mood("wonder"),
                 n("Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."),
                 n("The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
                 sett(light="day"),
                 n("People blink, and stretch, and look at each other. Somebody starts crying with relief. A dog barks."),
                 n("By the well, the trooper dropped a satchel. Inside: a torn page in Nan's handwriting. And a crayon drawing of a golden cloud with a face."),
-                say(LEE, "Kade. This is Pip's. She drew Charlee like this at the docks."),
+                mood("tension"), say(LEE, "Kade. This is Pip's. She drew Charlee like this at the docks."),
                 n("Kade takes it. His hands aren't steady."),
                 say("kade", "She draws loads of those. It... must have blown here."),
                 say(LEE, "All the way from Cloudspire?"),
@@ -266,7 +271,7 @@ def add(G):
     ]
     S["hettyMum"] = [
         iff({"flag": "glNeedle"}, [
-            mood("tender"),
+            mood("sad"),
             say("hettymum", "That's my Hetty. When the needle came, I started going grey. I could feel it, cold, from my toes up."),
             say("hettymum", "Hetty held both my hands and wouldn't let go. And the grey stopped. In me. But she..."),
             say(LEE, "She gave you her light."),
@@ -284,7 +289,7 @@ def add(G):
             choose("Lee could give Hetty some of his own light. What does he do?",
                    opt("Give her some of his light", [
                        n("Lee takes Hetty's cold grey hands, the way she held her mum's. He lets some of his light go. Not a burst. A gift."),
-                       n("The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."),
+                       mood("wonder"), n("The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."),
                        say("hetty", "Push me?"),
                        n("Lee pushes her, high, higher. Hetty shrieks with laughter. Her mum runs out of the house with her apron over her face."),
                        n("Lee feels cold for a moment, and a bit thin, like the end of a candle."),
@@ -318,7 +323,7 @@ def add(G):
         fade("Kade's sky-boat, down the mountain to Clanghammer."),
         sett(light="day"),
         goto(CH, 2, 11, "right"),
-        mood("dread"),
+        mood("tension"),
         n("Clanghammer is a town built into a cliff: chimneys, pipes, ladders, and an enormous engine hall in the middle. It should be roaring. It's silent."),
         n("It's cold, too. Frost on the pipes. Children are wrapped in three coats each."),
         n("A broad woman in a leather apron strides up, carrying a spanner as long as Lee's leg."),
@@ -328,6 +333,7 @@ def add(G):
         say("snooze", "Engine hall's the big one. Mind the steps."),
     ]
     S["engine"] = [
+        mood("mystery"),
         iff({"stage": "g34", "not": "glGears"}, [
             n("Inside, the great engine fills the hall: wheels taller than houses, pistons like tree trunks, all still."),
             n("A big gear wheel has been knocked off its axle. Beside it lie two spares: a small one with ten teeth, and a big one with forty."),
@@ -350,6 +356,7 @@ def add(G):
         ]),
     ]
     S["fetchWater"] = [
+        mood("heroic"),
         iff({"flag": "glGears", "not": "glWater"}, [
             n("Lee fills bucket after bucket from the icy pool and hauls them back up to the boiler. Charlee carries one in his mouth and only spills half."),
             say(LEE, "When water boils, it turns into about seventeen hundred times as much steam. That's what pushes the pistons. A bucket of water makes a whole room of steam."),
@@ -358,6 +365,7 @@ def add(G):
         ], [n("Cold, clear meltwater, straight off the mountain.")]),
     ]
     S["engineGo"] = [
+        mood("mystery"),
         n("One thing left: the main valve is rusted shut. Snooze heaves on the little handle until her face goes purple. It doesn't budge."),
         choose("How does Lee shift the stuck valve?",
                opt("Slide a long pipe over the handle", [
@@ -369,14 +377,14 @@ def add(G):
                ])),
         n("Lee slides the pipe over the handle and leans on the far end. The valve shrieks, and turns."),
         n("Lee holds a Spark under the boiler to get it started. Steam hisses. The pistons shudder, and push, and the great wheels begin to turn. BOOM-hiss, BOOM-hiss. Clanghammer roars back to life."),
-        n("Warm air rushes through every pipe in town. Cheering echoes off the cliff."),
+        mood("triumph"), n("Warm air rushes through every pipe in town. Cheering echoes off the cliff."),
         sett(glEngine=True, glCapBrass=True),
         say("snooze", "Hah! Now we can shut the gate. Just in time, too. Look."),
-        n("Down the pass, a long grey column is marching up the road."),
+        mood("menace"), n("Down the pass, a long grey column is marching up the road."),
         run("passPrep"),
     ]
     S["passPrep"] = [
-        mood("tension"),
+        mood("armada"),
         say("snooze", "Four companies, maybe five. I've got my riveters, the pipe gang and every kid who can throw a rivet. And you."),
         n("Lee pats his pocket. Jude's crayon map crackles inside. SECRET WAY IN."),
         choose("An Armada scout is creeping round the rocks below the wall. Lee has an idea.",
@@ -395,7 +403,7 @@ def add(G):
         ]},
     ]
     S["passWon"] = [
-        mood("hope"),
+        mood("triumph"),
         iff({"flag": "glCrayonTrick"}, [
             n("Afterwards, a riveter comes up from the gully, grinning."),
             say("riveter", "Their whole flanking column went the wrong way! Followed a crayon map into the slag pits. They're still trying to climb out."),
@@ -424,12 +432,12 @@ def add(G):
     # ---------------- Captain Ami ----------------
     S["fog"] = [
         sett(light="fog"),
-        mood("lull"),
+        mood("ami"),
         n("Cloud rolls in round the headland, thick and white. Somewhere out in it, a sky-ship's bell is clanging. Clang. Clang. Then a voice, very cross."),
         say("marisol", "Oi! G'day? Is that a lighthouse? Why's it so fuzzy?"),
         say(LEE, "Hello! You're near the cliffs! Steer north!"),
         say("marisol", "Too right I'd LOVE to steer north! My compass went over the side in a squall! Which way IS north?"),
-        n("Lee looks around. A sewing needle in Nan's mending basket. A fridge magnet shaped like a teapot. A cork. A bowl of water."),
+        mood("mystery"), n("Lee looks around. A sewing needle in Nan's mending basket. A fridge magnet shaped like a teapot. A cork. A bowl of water."),
         say(LEE, "If you stroke a needle with a magnet, the same way, lots of times, the needle becomes a tiny magnet. Float it on a cork, and it turns until it lines up with the Earth's magnetism. North and south."),
         n("The needle spins on its cork, wobbles, and settles."),
         n("Pinned to the wall is one of Nan's old sea charts. In the corner it says: VARIATION 11 DEGREES EAST."),
