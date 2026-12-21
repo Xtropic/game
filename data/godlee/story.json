@@ -10573,8 +10573,8 @@
   {
    "id": "cloudspire-jigme",
    "map": "gl-cs-weavers",
-   "x": 18,
-   "y": 11,
+   "x": 22,
+   "y": 13,
    "look": "cs-kid2",
    "talk": [
     {
@@ -10595,7 +10595,7 @@
   {
    "id": "cloudspire-post",
    "map": "gl-cs-weavers",
-   "x": 23,
+   "x": 27,
    "y": 10,
    "look": "cs-docker2",
    "talk": [
@@ -10626,8 +10626,8 @@
   {
    "id": "cloudspire-socks",
    "map": "gl-cs-weavers",
-   "x": 7,
-   "y": 18,
+   "x": 5,
+   "y": 17,
    "look": "cs-gran3",
    "talk": [
     {
@@ -10657,8 +10657,8 @@
   {
    "id": "cloudspire-wash",
    "map": "gl-cs-weavers",
-   "x": 14,
-   "y": 18,
+   "x": 16,
+   "y": 17,
    "look": "cs-woman1",
    "talk": [
     {
@@ -11027,7 +11027,7 @@
    "id": "cloudspire-silk",
    "map": "gl-cs-weavers",
    "x": 32,
-   "y": 23,
+   "y": 22,
    "look": "cs-woman4",
    "talk": [
     {
@@ -11061,8 +11061,8 @@
   {
    "id": "cloudspire-watchman",
    "map": "gl-cs-weavers",
-   "x": 6,
-   "y": 25,
+   "x": 4,
+   "y": 24,
    "look": "cs-man3",
    "talk": [
     {
@@ -11092,8 +11092,8 @@
   {
    "id": "cloudspire-balcony",
    "map": "gl-cs-weavers",
-   "x": 1,
-   "y": 18,
+   "x": 0,
+   "y": 16,
    "look": "cs-elder",
    "talk": [
     {
@@ -11336,7 +11336,7 @@
   {
    "id": "cloudspire-board2",
    "map": "gl-cs-weavers",
-   "x": 11,
+   "x": 10,
    "y": 10,
    "look": "glint",
    "talk": [
@@ -11358,8 +11358,8 @@
   {
    "id": "cloudspire-find-sock",
    "map": "gl-cs-weavers",
-   "x": 9,
-   "y": 11,
+   "x": 13,
+   "y": 13,
    "look": "glint",
    "talk": [
     {
@@ -11447,7 +11447,7 @@
    "id": "cloudspire-find-well",
    "map": "gl-cs-weavers",
    "x": 13,
-   "y": 13,
+   "y": 20,
    "look": "glint",
    "talk": [
     {
@@ -11477,7 +11477,7 @@
    "id": "cloudspire-find-dyepot",
    "map": "gl-cs-weavers",
    "x": 36,
-   "y": 12,
+   "y": 13,
    "look": "glint",
    "talk": [
     {
@@ -13523,8 +13523,8 @@
   {
    "id": "q-csthief-2-find",
    "map": "gl-cs-weavers",
-   "x": 11,
-   "y": 18,
+   "x": 12,
+   "y": 17,
    "look": "cs-thief",
    "talk": [
     {
@@ -14103,8 +14103,8 @@
   {
    "id": "q-csmap-1a-find",
    "map": "gl-cs-weavers",
-   "x": 36,
-   "y": 26,
+   "x": 33,
+   "y": 21,
    "look": "glint",
    "talk": [
     {
@@ -15064,8 +15064,8 @@
   {
    "id": "wild-cs-weavers",
    "map": "gl-cs-weavers",
-   "x": 26,
-   "y": 10,
+   "x": 8,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -15080,8 +15080,8 @@
   {
    "id": "wild-cs-heights",
    "map": "gl-cs-heights",
-   "x": 31,
-   "y": 22,
+   "x": 32,
+   "y": 21,
    "look": "glint",
    "talk": [
     {
@@ -23247,6 +23247,19 @@
   {
    "map": "gl-cs-weavers",
    "at": [
+    17,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A thin tower full of thread, all the way up. Pull one end and it all goes round."
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-weavers",
+   "at": [
     27,
     8
    ],
@@ -23325,7 +23338,7 @@
   {
    "map": "gl-cs-weavers",
    "at": [
-    20,
+    19,
     15
    ],
    "do": [
@@ -23390,20 +23403,20 @@
   {
    "map": "gl-cs-weavers",
    "at": [
-    41,
+    42,
     22
    ],
    "do": [
     {
      "say": "",
-     "text": "A thin tower full of thread, all the way up. Pull one end and it all goes round."
+     "text": "A dovecote. Everyone inside is saying \"coo\". One of them says it in a very deep voice."
     }
    ]
   },
   {
    "map": "gl-cs-weavers",
    "at": [
-    6,
+    5,
     29
    ],
    "do": [
@@ -23776,7 +23789,7 @@
   {
    "map": "gl-cs-docks",
    "at": [
-    10,
+    11,
     30
    ],
    "do": [
@@ -23802,7 +23815,7 @@
   {
    "map": "gl-cs-docks",
    "at": [
-    34,
+    35,
     26
    ],
    "do": [
