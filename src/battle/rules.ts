@@ -232,7 +232,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
   });
   const nerve = muster(units);
   foeKits(units, book);
-  const s: BattleState = { def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries(pack).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council"))), used: {}, early: [], firstStrike: false };
+  const s: BattleState = { def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries(pack).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council" || (GODLEE && book[k]?.kind === "heal")))), used: {}, early: [], firstStrike: false };
   planIntents(s, book, rng);
   startRound(s);
   return s;
@@ -243,7 +243,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
  *  rank and file for every two extra fighters, if the foes have any rank and file to spare, and every foe a little
  *  harder and harder-hitting, so the whole side weighs as much against the bigger party as it did against two. */
 // God Lee: friends who come along must be worth bringing, so foes grow hardier for a bigger party but hit only a little harder
-export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 2 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
+export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 0 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
 const SPARE_SPOTS: [number, number][] = [[206, 130], [246, 92], [182, 128], [252, 116], [158, 110], [230, 82]];
 export function muster(units: Unit[]): number {
   const foes = units.filter((u) => u.side === "foe"), takers = units.filter((u) => u.side === "ally" && !u.bonded && !(GODLEE && u.kith)).length; // God Lee: a critter at Lee's side never makes the foes stronger

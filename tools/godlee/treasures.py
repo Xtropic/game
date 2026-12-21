@@ -13,7 +13,7 @@ ITEMS = os.path.join(HERE, "..", "..", "data", "gear", "items.json")
 # id, name, map, what Lee finds (a true fact), what it does
 TREASURES = [
     ("tr-compass", "Tuned compass", "gl-skytrail",
-     "An old brass compass. Its needle is a tiny magnet that lines up with the Earth's own magnetic field, so it always points north.",
+     "An old brass compass. Its needle is a tiny magnet that lines up with the Earth's own magnetic field, so it always points to magnetic north.",
      "Kingdom: scouts see an Armada march one day sooner."),
     ("tr-basalt", "Basalt column", "gl-springcave",
      "A six-sided stone pillar. Lava that cools slowly shrinks and cracks into columns like this, the way mud cracks as it dries.",

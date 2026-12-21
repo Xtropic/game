@@ -44,7 +44,7 @@
       "name": "Tuned compass",
       "heal": 0,
       "who": "one",
-      "text": "An old brass compass. Its needle is a tiny magnet that lines up with the Earth's own magnetic field, so it always points north. Kingdom: scouts see an Armada march one day sooner.",
+      "text": "An old brass compass. Its needle is a tiny magnet that lines up with the Earth's own magnetic field, so it always points to magnetic north. Kingdom: scouts see an Armada march one day sooner.",
       "treasure": true
     },
     "tr-basalt": {

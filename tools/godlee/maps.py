@@ -152,6 +152,7 @@ cs.rect(3, 18, 8, 18, "."); cs.rect(3, 18, 3, 20, "."); cs.put(3, 21, "e")      
 cs.rect(8, 12, 8, 18, ".")
 cs.rect(26, 6, 29, 6, "."); cs.put(30, 6, "e")                                    # the rope bridge east to the Terraces
 cs.rect(6, 4, 9, 4, "."); cs.put(6, 3, "."); cs.put(6, 2, "e"); cs.put(7, 3, ",")  # the cliff stair north-west to the Kite Meadow
+for _y in (7, 8, 9, 10): cs.put(10, _y, ",")  # a clear way from the square to the Kite Meadow path, past the wall end and the house (audits 15, round 2)
 save("gl-cloudspire", "Cloudspire", "town", LEGEND_SPIRE, cs, (16, 21))
 
 # ---------------- Nan Tilly's tea shop ----------------

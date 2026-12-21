@@ -11,7 +11,7 @@
    "text": "Up and down the old quarry steps until its feet never slip.",
    "goal": {
     "trait": "sure-footed",
-    "text": "Learn to keep its feet on any ground (sure-footed)."
+    "text": "Learn to keep its feet on any ground."
    }
   },
   {
@@ -25,7 +25,7 @@
    "text": "A long climb in thin air, with a herder who doesn't stop for snacks.",
    "goal": {
     "trait": "long-wind",
-    "text": "Learn to keep going without getting puffed out (long-wind)."
+    "text": "Learn to keep going without getting puffed out."
    }
   },
   {
@@ -50,7 +50,7 @@
    "test": "wits",
    "hard": 11,
    "minLevel": 9,
-   "text": "Low tide uncovers the pools for six hours. Find the pearl before the sea comes back.",
+   "text": "Low tide uncovers the pools for a few hours. Find the pearl before the sea comes back.",
    "goal": {
     "fitting": "gl-pearl",
     "text": "Bring back a tide pearl (a charm)."
@@ -64,10 +64,10 @@
    "test": "heart",
    "hard": 12,
    "minLevel": 11,
-   "text": "A week of warm mud with the spring-keepers. Very calming.",
+   "text": "Three days of warm mud with the spring-keepers. Very calming.",
    "goal": {
     "trait": "storm-calm",
-    "text": "Learn to keep calm when things go wrong (storm-calm)."
+    "text": "Learn to keep calm when things go wrong."
    }
   },
   {

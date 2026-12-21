@@ -1144,7 +1144,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** A small line in the corner while anyone is hurt, so the player knows to rest. */
   private drawWounds(): void {
     const h = this.health(), names: Record<string, string> = { rhea: HERO, tam: "Tamsin", ash: PARTNER, brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
-    const parts = Object.entries(h).filter(([, v]) => v < (GODLEE ? 0.9 : 0.995)).map(([id, v]) => `${names[id] ?? id} ${Math.round(v * 100)}%`);
+    const parts = Object.entries(h).filter(([, v]) => v < (GODLEE ? 0.9 : 0.995)).map(([id, v]) => `${names[id] ?? this.game.kith[id]?.name ?? RECRUIT[id]?.short ?? this.story.cast[id] ?? id} ${Math.round(v * 100)}%`);
     this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? "Sleep in a bed at home or at a friend's to heal." : "Rest in a town or camp to heal fully."}` : "";
   }
 

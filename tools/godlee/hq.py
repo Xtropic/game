@@ -23,7 +23,7 @@ BUILDINGS = [
      [(60, 1), (150, 4), (280, 8)], (6, 13)),
     ("hall", "Council hall", ["Two council calls a fight instead of one.", "Three council calls a fight."],
      [(150, 4), (300, 8)], (13, 14)),
-    ("garden", "Herb garden", ["Pick 20 coin of herbs once each chapter.", "40 coin and a salve.", "60 coin and two salves."],
+    ("garden", "Herb garden", ["Pick 20 coin of herbs each time Lee's story moves on.", "40 coin and a salve.", "60 coin and two salves."],
      [(50, 1), (120, 4), (220, 7)], (22, 4)),
     ("dock", "Ami's dock", ["Captain Ami's boat sails Lee to any land he has been to, and back."],
      [(120, 3)], (16, 18)),

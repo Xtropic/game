@@ -67,7 +67,7 @@ RINGS = [
                                                             ("The final", [F("coal-delver", 13, "The Boiler"), F("clay-delver", 12, "Kiln")])]),
     dict(id="ember-cup", name="The Ember Cup", where="Emberglen hot springs", land="emberglen", map="gl-emberglen", needs=3, gives=4, fee=50, size=3,
          blurb="Fought on warm black rock beside the springs. Flyer-ranked critters only. Win and yours is a Champion.",
-         prize=dict(coin=260, fitting="gl-ember"), rounds=[("First round", [F("sootwing", 13, "Cinders"), F("cinder-hearthling", 13, "Toast")]), ("Second round", [F("cinder-hearthling", 14, "Crumpet"), F("sootwing", 14, "Smudge"), F("sootwing", 13, "Ash-Wednesday")]),
+         prize=dict(coin=260, fitting="gl-ember"), rounds=[("First round", [F("sootwing", 13, "Cinders"), F("cinder-hearthling", 13, "Toast")]), ("Second round", [F("cinder-hearthling", 14, "Crumpet"), F("sootwing", 14, "Smudge"), F("sootwing", 13, "Smokey")]),
                                                             ("The final", [F("cinder-hearthling", 16, "Old Magma"), F("sootwing", 15, "Flue"), F("cinder-hearthling", 14, "Kettle")])]),
     dict(id="frost-crown", name="The Frostmoor Crown", where="The frozen lake, Frostmoor", land="frostmoor", map="gl-frostmoor", needs=4, gives=5, fee=80, size=3,
          blurb="The last ring, out on the ice where the cold wind never stops. Champions only. Win, and there is no higher rank in Haloria: Legend.",
@@ -77,11 +77,11 @@ RINGS = [
 # Training trips: a critter at the kennel goes off for a few days to learn a trick or bring something back.
 # land must be reached (LANDS below); test is the attribute it needs; trait ids are the engine's (src/kith/kith.ts TRAITS).
 TRIPS = [
-    dict(id="quarry-ledges", name="The quarry ledges", land="puddlebrook", days=2, test="finesse", hard=8, minLevel=3, text="Up and down the old quarry steps until its feet never slip.", goal=dict(trait="sure-footed", text="Learn to keep its feet on any ground (sure-footed).")),
-    dict(id="sky-trail", name="The sky trail", land="cloudspire", days=2, test="grit", hard=9, minLevel=4, text="A long climb in thin air, with a herder who doesn't stop for snacks.", goal=dict(trait="long-wind", text="Learn to keep going without getting puffed out (long-wind).")),
+    dict(id="quarry-ledges", name="The quarry ledges", land="puddlebrook", days=2, test="finesse", hard=8, minLevel=3, text="Up and down the old quarry steps until its feet never slip.", goal=dict(trait="sure-footed", text="Learn to keep its feet on any ground.")),
+    dict(id="sky-trail", name="The sky trail", land="cloudspire", days=2, test="grit", hard=9, minLevel=4, text="A long climb in thin air, with a herder who doesn't stop for snacks.", goal=dict(trait="long-wind", text="Learn to keep going without getting puffed out.")),
     dict(id="hammer-yards", name="The hammer yards", land="clanghammer", days=3, test="might", hard=11, minLevel=7, text="Hauling carts in the Lower Works with Big Ada's crew.", goal=dict(fitting="gl-copper", text="Bring back a copper coil (a gadget part).")),
-    dict(id="tide-pools", name="The tide pools", land="tidewhistle", days=3, test="wits", hard=11, minLevel=9, text="Low tide uncovers the pools for six hours. Find the pearl before the sea comes back.", goal=dict(fitting="gl-pearl", text="Bring back a tide pearl (a charm).")),
-    dict(id="hot-springs", name="The hot springs", land="emberglen", days=3, test="heart", hard=12, minLevel=11, text="A week of warm mud with the spring-keepers. Very calming.", goal=dict(trait="storm-calm", text="Learn to keep calm when things go wrong (storm-calm).")),
+    dict(id="tide-pools", name="The tide pools", land="tidewhistle", days=3, test="wits", hard=11, minLevel=9, text="Low tide uncovers the pools for a few hours. Find the pearl before the sea comes back.", goal=dict(fitting="gl-pearl", text="Bring back a tide pearl (a charm).")),
+    dict(id="hot-springs", name="The hot springs", land="emberglen", days=3, test="heart", hard=12, minLevel=11, text="Three days of warm mud with the spring-keepers. Very calming.", goal=dict(trait="storm-calm", text="Learn to keep calm when things go wrong.")),
     dict(id="dune-run", name="The dune run", land="sunmarch", days=4, test="nerve", hard=13, minLevel=13, text="Across the dunes with the night caravan, navigating by the stars.", goal=dict(fitting="gl-quartz", text="Bring back a desert quartz (a gadget part).")),
     dict(id="ice-lake", name="The frozen lake", land="frostmoor", days=4, test="grit", hard=14, minLevel=15, text="A winter camp on the ice with Grandmother Oyun's herders.", goal=dict(fitting="gl-frostbead", text="Bring back a frost bead (a charm).")),
 ]

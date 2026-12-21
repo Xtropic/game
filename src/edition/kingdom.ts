@@ -101,7 +101,7 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   const targets = REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee").map((to) => ({ from: g.id, to })));
   if (targets.length && rng() < 0.3) {
     targets.sort((a, b) => defence(f, a.to, officer(a.to)) - defence(f, b.to, officer(b.to)));
-    const t = targets[0], warn = 2 + Math.min(2, tower);
+    const t = targets[0], warn = 2 + Math.min(3, tower);
     f["kd.march"] = `${t.from}>${t.to}:${warn}`;
     lines.push(`Scouts: the Armada is marching from ${REALM[t.from].name} on ${REALM[t.to].name}. It arrives in ${warn} days. (Ledger: Kingdom)`);
   }
