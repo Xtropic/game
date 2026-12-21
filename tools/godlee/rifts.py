@@ -7,12 +7,13 @@ opportunity to invade after the main game has been completed. Jokes should not h
 says "land" (nations control lands and regions).
 
 Four story points, each an envoy at the lighthouse in a stage window, ending in a choice:
-  Clanghammer (Part 3 to 4): Foreman Bodge wants to sell the engine's coal to the Armada.
-  Emberglen (after Part 5): Chief Grimma wants to dam the shared spring.
-  Sunmarch (Part 6): Caravan Boss Farrokh wants Lee to stop sending water to Frostmoor.
+  Clanghammer (g35-36, back from the pass): Foreman Bodge wants to sell the engine's coal to the Armada.
+  Emberglen (g60, the week before the caravan): Chief Grimma wants to dam the shared spring.
+  Sunmarch (g70, visiting day): Caravan Boss Farrokh wants Lee to stop sending water to Frostmoor.
   Cloudspire (once Lee holds Yak Pass): Elder Pasang wants the yaks' summer grazing back.
-Three chances to make amends once a land is broken: its leader comes to the lighthouse (any of stages 30-69), again on
-visiting day (g70), and to the camp the night before the battle (g100).
+Three chances to make amends once a land is broken: its leader comes to the lighthouse (any free stage up to
+g70), again on visiting day (g70, if the first chance came earlier), and to the camp the night before the battle (g100).
+A land broken after visiting day (only Sunmarch's rift can open that late) gets the camp chance only.
 Flags (src/edition/kingdom.ts reads and writes these too):
   kd.rift.<land>      set here on the hard choice: the ledger's Kingdom page lets Lee march on that land.
   kd.broken.<land>    set by the rules when Lee attacks an ally; read here, and set false when amends are made.
@@ -33,10 +34,10 @@ NAME = {"clanghammer": "Clanghammer", "emberglen": "Emberglen", "sunmarch": "Sun
 REGIONS = {"clanghammer": ["clanghammer", "lower-works"], "emberglen": ["emberglen", "fire-terraces"],
            "sunmarch": ["sunmarch", "qanat-wells"], "cloudspire": ["cloudspire", "kite-meadow"]}
 # who speaks for each land, their look, and where they stand at the lighthouse and at the camp
-LEADER = {"clanghammer": ("bodge", "riveter", "Foreman Bodge", (5, 9), (4, 6)),
+LEADER = {"clanghammer": ("bodge", "bodge", "Foreman Bodge", (5, 9), (4, 6)),
           "emberglen": ("grimma", "grimma", "Chief Grimma", (8, 11), (8, 6)),
-          "sunmarch": ("farrokh", "sunny", "Caravan Boss Farrokh", (11, 11), (22, 8)),
-          "cloudspire": ("pasang", "fisher", "Elder Pasang", (18, 8), (16, 11))}
+          "sunmarch": ("farrokh", "farrokh", "Caravan Boss Farrokh", (11, 11), (22, 8)),
+          "cloudspire": ("pasang", "pasang", "Elder Pasang", (18, 8), (16, 11))}
 AMENDS_COST = 150
 def after(a): return [s for s in HQ if int(s[1:]) >= a]
 
@@ -73,7 +74,7 @@ def add(G):
                 mood("tender"),
                 say(LEE, "If the grey ships get your coal, they'll fly straight back to Clanghammer. Then who's going to buy your pipes?"),
                 say("bodge", "...Hm. I hadn't thought of that bit."),
-                say("bodge", "All right. No coal for the grey ships. Snooze would have clipped my ear anyway. She can do it in her sleep. Literally."),
+                say("bodge", "All right. No coal for the grey ships. Snooze would have clipped my ear anyway. She'd have been up all night doing it. She always is."),
                 n("Bodge shakes Lee's hand. Hard. Lee's hand comes back black. Charlee licks it clean, and sneezes."),
                 sett(**{"riftScene.clanghammer": "talked"}),
             ]),
@@ -165,73 +166,95 @@ def add(G):
     ]
 
     # The envoys, at the lighthouse in their window until their scene is played (free grass tiles beside the path).
-    win = {"clanghammer": ["g37", "g38", "g39"], "emberglen": ["g56", "g57", "g58", "g59"], "sunmarch": stages(64, 69), "cloudspire": HQ}
+    # Windows are stages the story holds while Lee can walk the lighthouse (tests/unit/rifts.test.ts checks it):
+    # g35-36 after the battle for the pass and the council gathering, g60 the week before the caravan, g70 visiting day.
+    win = {"clanghammer": ["g35", "g36"], "emberglen": ["g60"], "sunmarch": ["g70"], "cloudspire": HQ}
     scene = {"clanghammer": "riftClang", "emberglen": "riftEmber", "sunmarch": "riftSun", "cloudspire": "riftCloud"}
+    def norbu(beside, m, x, y, when):  # Pasang's yak stands beside him wherever he goes
+        return actor(f"norbu-{beside}", m, x, y, "norbu", [n("Norbu chews thoughtfully.")], when, "Norbu")
     for key in LANDS:
         who, look, name, at, _ = LEADER[key]
         when = {"stage": win[key], "not": f"riftScene.{key}"}
         if key == "cloudspire": when["eq"] = {"kd.own.yak-pass": "lee"}
         actors.append(actor(f"rift-{who}", LH, at[0], at[1], look, [run(scene[key])], when, name))
+        if key == "cloudspire": actors.append(norbu(f"rift-{who}", LH, at[0] + 1, at[1], when))
 
     # ---------------- making amends: three chances once a land is broken ----------------
-    WRONG = {"clanghammer": "you marched into Clanghammer", "emberglen": "you marched into our valley",
-             "sunmarch": "you marched into Sunmarch", "cloudspire": "you marched into Cloudspire"}
-    def mend(key):
+    HE = {"clanghammer": "he", "emberglen": "she", "sunmarch": "he", "cloudspire": "he"}
+    def took(key, yes, no):
+        """yes if Lee still holds a region of this land, else no."""
+        r1, r2 = REGIONS[key]
+        return [iff({"eq": {f"kd.own.{r1}": "lee"}}, yes, [iff({"eq": {f"kd.own.{r2}": "lee"}}, yes, no)])]
+    def mend(key, gave):
         regions = {f"kd.{f}.{r}": "" for r in REGIONS[key] for f in ("own", "was", "taken", "unrest")}
-        return [sett(**{f"kd.broken.{key}": False, f"kd.rift.{key}": False, f"kd.mended.{key}": True}, **regions),
-                toast(f"Friends with {NAME[key]} again. Every region of {NAME[key]} Lee held has been given back.")]
-    def chance(key, i):
-        who = LEADER[key][0]
+        extra = {"kd.grazing.cloudspire": True} if key == "cloudspire" else {}  # the yaks get their summer grass too
+        return [sett(**{f"kd.broken.{key}": False, f"kd.rift.{key}": False, f"kd.mended.{key}": True}, **regions, **extra),
+                toast(f"Friends with {NAME[key]} again." + (f" Every region of {NAME[key]} Lee held has been given back." if gave else ""))]
+    def chance(key, i, gave):
+        """One chance, worded for whether Lee took any of the land's regions (gave) or only sent soldiers."""
+        who, he, name = LEADER[key][0], HE[key], LEADER[key][2]
         land, done = NAME[key], f"amends.{key}.{i}"
-        sorry = [mood("tender"), say(LEE, f"I'm sorry. I shouldn't have marched into {land}. I want to put it right.")]
-        refuse = opt("Not yet", [say(who, "Then I'll go. I hope you change your mind, Lee."), sett(**{done: "no"})])
+        wrong = f"you took our land" if gave else "you sent soldiers against us"
+        sorry = [mood("tender"), say(LEE, f"I'm sorry. I shouldn't have marched on {land}. I want to put it right.")]
+        late = [iff({"stage": "g70"}, [sett(**{f"amends.{key}.late": True})])]  # chance 1 on visiting day: chance 2 waits
+        refuse = opt("Not yet", [say(who, "Then I'll go. I hope you change your mind, Lee."), sett(**{done: "no"}), *(late if i == 1 else [])])
         if i == 1:
+            label = f"Say sorry, and give back every region of {land}" if gave else "Say sorry, and mean it"
             return [
                 mood("sad"),
-                n(f"{LEADER[key][2]} has come to the lighthouse. They look tired, and they don't smile."),
-                say(who, f"Lee. {WRONG[key][0].upper() + WRONG[key][1:]}. I didn't think you would. I've come to ask you one thing: why?"),
-                n("This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."),
+                n(f"{name} has come to the lighthouse. {he.capitalize()} looks tired, and {he} doesn't smile."),
+                say(who, f"Lee. {wrong[0].upper() + wrong[1:]}. I didn't think you would. I've come to ask you one thing: why?"),
+                n("This is a chance to make amends. Saying sorry is a start." + (" Giving back what was taken is how sorry becomes real." if gave else " Meaning it is how sorry becomes real.")),
                 choose(f"Make amends with {land}?",
-                    opt(f"Say sorry, and give back every region of {land}", [*sorry, say(who, "...Thank you. That can't have been easy."),
-                        say(who, f"{land} will stand with you again."), *mend(key), sett(**{done: "yes"})]),
+                    opt(label, [*sorry, say(who, "...Thank you. That can't have been easy."),
+                        say(who, f"{land} will stand with you again."), *mend(key, gave), sett(**{done: "yes"})]),
                     refuse)]
         if i == 2:
+            what = f"say sorry, give back {land}'s regions, and pay {AMENDS_COST} coin" if gave else f"say sorry and pay {AMENDS_COST} coin"
             return [
                 mood("sad"),
-                n(f"On visiting day, {LEADER[key][2]} comes to the lighthouse again, and waits by the path."),
-                say(who, f"I've come once more, Lee. Houses in {land} still need mending since {WRONG[key]}."),
-                n(f"A second chance to make amends. Lee could say sorry, give back {land}'s regions, and pay {AMENDS_COST} coin to mend what broke."),
+                n(f"On visiting day, {name} comes to the lighthouse again, and waits by the path."),
+                say(who, f"I've come once more, Lee. Houses in {land} still need mending since {wrong}."),
+                n(f"A second chance to make amends. Lee could {what} to mend what broke."),
                 choose(f"Make amends with {land}?",
-                    opt(f"Say sorry, give back the regions, and pay {AMENDS_COST} coin", [
-                        {"pay": AMENDS_COST, "then": [*sorry, say(who, "Thank you, Lee. We'll rebuild together."), *mend(key), sett(**{done: "yes"})],
-                         "else": [n(f"Lee hasn't got {AMENDS_COST} coin. He promises to find it, and {LEADER[key][2]} agrees to wait a little longer.")]}]),
+                    opt(what[0].upper() + what[1:], [
+                        {"pay": AMENDS_COST, "then": [*sorry, say(who, "Thank you, Lee. We'll rebuild together."), *mend(key, gave), sett(**{done: "yes"})],
+                         "else": [n(f"Lee hasn't got {AMENDS_COST} coin. He promises to find it, and {name} agrees to wait a little longer.")]}]),
                     refuse)]
+        label = f"Say sorry, give back {land}'s regions, and ask them to stand with you" if gave else "Say sorry, and ask them to stand with you"
         return [
             mood("sad"),
-            n(f"The night before the battle, {LEADER[key][2]} walks into the camp alone."),
+            n(f"The night before the battle, {name} walks into the camp alone."),
             say(who, f"Tomorrow you fight the Gloam, and {land} isn't with you. I came to see if that's really how it has to be."),
             n(f"This is the last chance to make amends before the battle. If Lee says no, {land} won't march with him."),
             choose(f"Make amends with {land}?",
-                opt(f"Say sorry, give back {land}'s regions, and ask them to stand with you", [*sorry,
+                opt(label, [*sorry,
                     say(LEE, "We need each other. Tomorrow most of all."),
-                    say(who, f"Then {land} marches with you, under your banner. Like before."), *mend(key), sett(**{done: "yes"})]),
+                    say(who, f"Then {land} marches with you, under your banner. Like before."), *mend(key, gave), sett(**{done: "yes"})]),
                 opt("No", [say(who, "Then I'll go home. Good luck tomorrow, Lee. I mean that."), sett(**{done: "no"})]))]
+    # Chance 1: any stage Lee is free at the lighthouse up to visiting day. Chance 2: visiting day, once chance 1 has
+    # been played on an earlier day. Chance 3: the camp, the night before the battle.
+    WINDOWS = [(LH, 1, stages(30, 70), {}), (LH, 1, ["g70"], {"flag": "amends.{k}.1", "not2": "amends.{k}.late"}), (CAMP, 4, ["g100"], {})]
     for key in LANDS:
         who, look, name, lh, camp = LEADER[key]
-        for i, (m, at, st) in enumerate([(LH, lh, stages(30, 69)), (LH, lh, ["g70"]), (CAMP, camp, ["g100"])], 1):
-            S[f"amends.{key}.{i}"] = chance(key, i)
-            actors.append(actor(f"amends-{key}-{i}", m, at[0], at[1], look, [run(f"amends.{key}.{i}")],
-                                {"stage": st, "flag": f"kd.broken.{key}", "not": f"amends.{key}.{i}"}, name))
+        for i, (m, _, st, extra) in enumerate(WINDOWS, 1):
+            at = lh if m == LH else camp
+            S[f"amends.{key}.{i}"] = took(key, chance(key, i, True), chance(key, i, False))
+            when = {"stage": st, "flag": [f"kd.broken.{key}"], "not": [f"amends.{key}.{i}"]}
+            if "flag" in extra: when["flag"].append(extra["flag"].format(k=key))
+            if "not2" in extra: when["not"].append(extra["not2"].format(k=key))
+            actors.append(actor(f"amends-{key}-{i}", m, at[0], at[1], look, [run(f"amends.{key}.{i}")], when, name))
+            if key == "cloudspire": actors.append(norbu(f"amends-{key}-{i}", m, at[0] + 1, at[1], when))
 
     # Each land's leader at home: friendly, wary while a rift is open, cold and sad if Lee marched on them.
     def mood3(key, cold, wary, warm):
         return [iff({"flag": f"kd.broken.{key}"}, cold, [iff({"flag": f"kd.rift.{key}"}, wary, warm)])]
     actors.extend([
-        actor("bodge-home", CH, 20, 8, "riveter", mood3("clanghammer",
+        actor("bodge-home", CH, 20, 8, "bodge", mood3("clanghammer",
             [say("bodge", "You marched on our town, Lee. We're still mending what broke. I don't have anything else to say today.")],
             [say("bodge", "We're not friends on this, Lee. Not yet.")],
-            [say("bodge", "No coal for the grey ships. Snooze checked. Twice. In her sleep."), n("Charlee sneezes a little black cloud. Bodge looks proud.")]),
-            {"stage": after(37), "flag": "riftScene.clanghammer"}, "Foreman Bodge"),
+            [say("bodge", "No coal for the grey ships. Snooze checked. Twice. She was up all night anyway. She always is."), n("Charlee sneezes a little black cloud. Bodge looks proud.")]),
+            {"stage": after(35), "flag": "riftScene.clanghammer"}, "Foreman Bodge"),
         actor("grimma-home", EM, 7, 11, "grimma", mood3("emberglen",
             [say("grimma", "You sent soldiers into our valley, Lee. Ashfell and Steamrift both remember."),
              say("grimma", "If you ever want to say sorry, you know where the steps are.")],
@@ -243,16 +266,19 @@ def add(G):
             [say("bolli", "Grimma's still upset with you. I hope you two can sort it out.")],
             [say("bolli", "Bun? Baked in the hot ground all day. Grimma had three. She says she had one.")]),
             {"stage": after(56)}, "Chief Bolli"),
-        actor("farrokh-home", SM, 15, 7, "sunny", mood3("sunmarch",
+        actor("farrokh-home", SM, 15, 7, "farrokh", mood3("sunmarch",
             [say("farrokh", "My caravans don't stop for the lighthouse any more, Lee. Maybe one day. Not today.")],
             [say("farrokh", "We're not friends on this, Lee. Not while the water goes north.")],
             [say("farrokh", "Speedy says hello. Speedy also says your fence was delicious.")]),
             {"stage": after(63)}, "Caravan Boss Farrokh"),
-        actor("pasang-home", CS, 22, 10, "fisher", mood3("cloudspire",
+        actor("pasang-home", CS, 22, 10, "pasang", mood3("cloudspire",
             [say("pasang", "You marched on Cloudspire, Lee. I remember the boy who chased the bandits away. I miss him.")],
             [say("pasang", "We are not friends on this, Lee. The herds are hungry.")],
-            [say("pasang", "Norbu is fat and happy on the Yak Pass grass. He says thank you. With his mouth full.")]),
+            [iff({"flag": "kd.grazing.cloudspire"},
+                 [say("pasang", "Norbu is fat and happy on the Yak Pass grass. He says thank you. With his mouth full.")],
+                 [say("pasang", "Hello, Lee. Norbu says hello too. He says it by chewing.")])]),
             {"stage": HQ, "flag": "riftScene.cloudspire"}, "Elder Pasang"),
+        norbu("pasang-home", CS, 23, 10, {"stage": HQ, "flag": "riftScene.cloudspire"}),
     ])
 
     # The people in the betrayed land's own houses (and Snooze, Clanghammer's forewoman, at the lighthouse).
