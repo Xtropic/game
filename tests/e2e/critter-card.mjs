@@ -20,21 +20,21 @@ try {
   await page.evaluate(() => {
     const l = window.__lull, g = l.game, z = () => [0, 0, 0, 0, 0, 0, 0];
     const mk = (id, name, species, level, potential, trained = z()) => ({ id, name, species, level, xp: 0, potential, trained, traits: [], moves: [], temperament: "bold", strain: "grey", bond: 60, generation: 1 });
-    g.kith.pip = mk("pip", "Pip", "reedcat", 12, [4, 5, 3, 3, 2, 3, 3], [2, 3, 0, 0, 0, 0, 0]);
-    g.kith.moss = mk("moss", "Moss", "fen-wadeskin", 10, [3, 3, 3, 3, 3, 3, 3]);
+    g.kith.pipkin = mk("pipkin", "Pipkin", "reedcat", 12, [4, 5, 3, 3, 2, 3, 3], [2, 3, 0, 0, 0, 0, 0]);
+    g.kith.mossy = mk("mossy", "Mossy", "fen-wadeskin", 10, [3, 3, 3, 3, 3, 3, 3]);
     g.kith.rook = mk("rook", "Rook", "branchcat", 10, [3, 4, 3, 2, 3, 3, 3]);
     g.kith.dune = mk("dune", "Dune", "dunehorn", 10, [3, 3, 4, 3, 3, 3, 2]);
-    Object.assign(g.flags, { stage: "g31", glKind: "bugs", glLight: 2, "chair.nan": true, "base.lv.kennel": 2, "base.day": 3, company: "pip,moss,rook,dune", party: "pip" });
-    g.giveXp("rhea", 900); g.scenes.top.follow(["pip", "ash"]); g.scenes.top.changed();
+    Object.assign(g.flags, { stage: "g31", glKind: "bugs", glLight: 2, "chair.nan": true, "base.lv.kennel": 2, "base.day": 3, company: "pipkin,mossy,rook,dune", party: "pipkin" });
+    g.giveXp("rhea", 900); g.scenes.top.follow(["pipkin", "ash"]); g.scenes.top.changed();
   });
   for (let i = 0; i < 40; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog && !d.joining && !d.busy && i > 3) break; await page.keyboard.press("Enter"); await page.waitForTimeout(150); }
-  // Menu > Party: Pip's card
+  // Menu > Party: Pipkin's card
   await key("KeyM", 1, 300);
   const m = () => page.evaluate(() => { const m = window.__lull.game.scenes.top.menu; return { open: m.open, i: m.i, focus: m.focus }; });
   if (!(await m()).open) fail("M did not open the menu");
-  for (let i = 0; i < 8; i++) { const t = await text(); if (/Pip/.test(t) && /Drills 3 \/ 12/.test(t)) break; await key("ArrowDown"); }
+  for (let i = 0; i < 8; i++) { const t = await text(); if (/Pipkin/.test(t) && /Drills 3 \/ 12/.test(t)) break; await key("ArrowDown"); }
   let t = await text(); await shot("1-party-pip");
-  if (/★★★★★/.test(t) && /Drills 3 \/ 12/.test(t)) ok("the card shows stars and drill points"); else fail("no stars/drill points on Pip's card: " + t.slice(0, 400));
+  if (/★★★★★/.test(t) && /Drills 3 \/ 12/.test(t)) ok("the card shows stars and drill points"); else fail("no stars/drill points on Pipkin's card: " + t.slice(0, 400));
   const cardHp = Number((t.match(/Health \d+ \/ (\d+) \(grit from training: \+\d+\)/) ?? [])[1]);
   if (cardHp) ok(`the card shows health ${cardHp} with trained grit`); else fail("card health line wrong: " + (t.match(/Health[^|]*/) ?? [""])[0]);
   if (/Moves: /.test(t)) ok("the card lists its moves"); else fail("no moves on the card");
@@ -63,7 +63,7 @@ try {
   // a real fight: the travelling critter's health includes 2 per trained grit point
   await page.evaluate(() => window.__lull.startBattle("gl-crabs"));
   await page.waitForFunction(() => window.__lull.battle()?.debug().mode, null, { timeout: 20000 });
-  const u = await page.evaluate(() => { const u = window.__lull.battle().s.units.find((x) => x.id === "pip"); return u && { maxHp: u.maxHp, level: u.level }; });
+  const u = await page.evaluate(() => { const u = window.__lull.battle().s.units.find((x) => x.id === "pipkin"); return u && { maxHp: u.maxHp, level: u.level }; });
   await page.waitForTimeout(1500); await shot("4-battle");
   if (u && u.maxHp > 26 + 2 * u.level && u.maxHp === cardHp) ok(`Pip fights at level ${u.level} with ${u.maxHp} health, as the card says (trained grit adds)`); else fail(`Pip in battle ${JSON.stringify(u)}, card said ${cardHp}`);
   if (errs.length) fail(errs.join("\n"));

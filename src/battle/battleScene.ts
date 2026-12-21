@@ -16,7 +16,7 @@ import { Container, Graphics, Sprite, Text, Texture, type FederatedPointerEvent 
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import {
-  ART_COST, FOCUS_FULL, FORMS, formOf, setDifficulty, previewReaction, PARTNER_MOVES, type Difficulty, transformed, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
+  ART_COST, FOCUS_FULL, FORMS, formOf, setDifficulty, previewReaction, PARTNER_MOVES, type Difficulty, transformed, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, kithsOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
   type BattleDef, type BattleEvent, type BattleState, type Grade, type Rng, type SkillBook, type Unit,
   autoChoice, canRelease, fleeChance, release, tryFlee } from "./rules";
 import { paintedHeight, paintedLook } from "./painted";
@@ -315,13 +315,15 @@ export class BattleScene implements Scene {
   private groups(u: Unit): { name: string; ks: string[] }[] {
     const all = skillsFor(this.s, u, this.book), kindOf = (k: string) => this.book[k]?.kind;
     if (GODLEE && u.species && !u.bonded) { const items = all.filter((k) => this.s.pack[k] !== undefined && kindOf(k) === "heal"); return [{ name: "Moves", ks: all.filter((k) => !items.includes(k)) }, { name: "Items", ks: items }].filter((g) => g.ks.length); } // a critter's moves stay together
+    const pets = all.filter((k) => k.startsWith("pet.")), petName = kithsOf(this.s, u).find((x) => x.species)?.name ?? "Critter"; // the owner's critter's own moves
+    all.splice(0, all.length, ...all.filter((k) => !pets.includes(k)));
     const light = all.filter((k) => k.startsWith("god.") || kindOf(k) === "finisher");
     const charlee = all.filter((k) => !light.includes(k) && (PARTNER_MOVES.includes(k) || kindOf(k) === "call" || kindOf(k) === "art" || kindOf(k) === "song"));
     const gadgets = all.filter((k) => !light.includes(k) && !charlee.includes(k) && (kindOf(k) === "ranged" || kindOf(k) === "craft" || kindOf(k) === "stun"));
     const council = all.filter((k) => kindOf(k) === "council");
     const items = all.filter((k) => !council.includes(k) && this.s.pack[k] !== undefined && kindOf(k) === "heal"); // salves and bandages from the pack
     const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k) && !council.includes(k) && !items.includes(k));
-    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }].filter((g) => g.ks.length);
+    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
   }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };

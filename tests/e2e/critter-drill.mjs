@@ -22,12 +22,12 @@ try {
   await page.evaluate(() => {
     const l = window.__lull, g = l.game, z = () => [0, 0, 0, 0, 0, 0, 0];
     const mk = (id, name, species, level, potential, trained = z()) => ({ id, name, species, level, xp: 0, potential, trained, traits: [], moves: [], temperament: "bold", strain: "grey", bond: 60, generation: 1 });
-    g.kith.pip = mk("pip", "Pip", "reedcat", 12, [4, 5, 3, 3, 2, 3, 3], [2, 3, 0, 0, 0, 0, 0]);
-    g.kith.moss = mk("moss", "Moss", "fen-wadeskin", 10, [3, 3, 3, 3, 3, 3, 3]);
+    g.kith.pipkin = mk("pipkin", "Pipkin", "reedcat", 12, [4, 5, 3, 3, 2, 3, 3], [2, 3, 0, 0, 0, 0, 0]);
+    g.kith.mossy = mk("mossy", "Mossy", "fen-wadeskin", 10, [3, 3, 3, 3, 3, 3, 3]);
     g.kith.rook = mk("rook", "Rook", "branchcat", 10, [3, 4, 3, 2, 3, 3, 3]);
     g.kith.dune = mk("dune", "Dune", "dunehorn", 10, [3, 3, 4, 3, 3, 3, 2]);
-    Object.assign(g.flags, { stage: "g31", glKind: "bugs", glLight: 2, "chair.nan": true, "base.lv.kennel": 2, "base.day": 3, company: "pip,moss,rook,dune", party: "pip" });
-    g.giveXp("rhea", 900); g.scenes.top.follow(["pip", "ash"]); g.scenes.top.changed();
+    Object.assign(g.flags, { stage: "g31", glKind: "bugs", glLight: 2, "chair.nan": true, "base.lv.kennel": 2, "base.day": 3, company: "pipkin,mossy,rook,dune", party: "pipkin" });
+    g.giveXp("rhea", 900); g.scenes.top.follow(["pipkin", "ash"]); g.scenes.top.changed();
   });
   for (let i = 0; i < 40; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog && !d.joining && !d.busy && i > 3) break; await page.keyboard.press("Enter"); await page.waitForTimeout(150); }
   await key("KeyL", 1, 300);

@@ -28,18 +28,32 @@ export function autoJoins(f: Flags, holds: (when: Record<string, unknown>) => bo
 }
 
 const FRONT: [number, number][] = [[112, 104], [100, 122], [124, 86]], BACK: [number, number][] = [[42, 104], [28, 128], [40, 80]];
-/** Battle units for travelling recruits and a critter, placed in free spots beside Lee and Charlee. Recruits fight with
- *  their own attributes at their own level, never below `level` (Lee's, plus the training yard). */
-export function companyUnits(def: { units: UnitDef[] }, people: string[], critter: { id: string; name: string; look: string; level: number; species?: string } | null, level: number, buddies: Record<string, { id: string; species: string }> = {}): UnitDef[] {
+/** The critter someone has equipped (flag buddy.<owner>; "rhea" is Lee), if it is still Lee's. */
+export const equippedOf = (f: Flags, owner: string): string | undefined => { const v = f[`buddy.${owner}`]; return typeof v === "string" && v ? v : undefined; };
+/** Who a critter is equipped to, if anyone. */
+export const ownerOf = (f: Flags, critter: string): string | undefined => Object.keys(f).find((k) => k.startsWith("buddy.") && f[k] === critter)?.slice(6);
+/** A critter equipped to someone in the fight (Mathew 21 Dec: critters are attached to their owner, not party members). */
+export interface Equipped { owner: string; id: string; name: string; look: string; level: number; species: string; }
+/** Battle units for travelling recruits, and each fighter's equipped critter. Recruits fight with their own attributes
+ *  at their own level, never below `level` (Lee's, plus the training yard). A critter takes no place in the party: it
+ *  stands beside its owner, bonded to them, and fights in tandem (rules.ts: it follows up its owner's good hits with
+ *  its own move and takes a blow for them once a round; foes can't pick it out, and it never makes the foes bigger). */
+export function companyUnits(def: { units: UnitDef[] }, people: string[], critters: Equipped[], level: number): UnitDef[] {
   const taken = def.units.filter((u) => u.side === "ally").map((u) => u.at), out: UnitDef[] = [];
   const free = (spots: [number, number][]) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 16));
   const place = (u: Omit<UnitDef, "at">, row: "front" | "back") => { const at = free(row === "front" ? FRONT : BACK) ?? free(row === "front" ? BACK : FRONT); if (!at) return; taken.push(at); out.push({ ...u, row, at }); };
   for (const id of people) {
     const r = RECRUIT[id]; if (!r || def.units.some((u) => u.id === id || u.cast === id)) continue;
-    const bud = buddies[id], extra = bud ? critterSkills(bud.id, bud.species)[0] : undefined; // a critter buddy adds its own move
-    place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 30 : 22) + 2 * level + (bud ? 8 : 0) /* a floor: their own grit and might decide the rest */, level, skills: extra && !r.skills.includes(extra) ? [...r.skills, extra] : r.skills }, r.row);
+    place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 30 : 22) + 2 * level /* a floor: their own grit and might decide the rest */, level, skills: r.skills }, r.row);
   }
-  if (critter && !def.units.some((u) => u.id === critter.id)) place({ id: critter.id, name: critter.name, look: critter.look, side: "ally", row: "front", hp: 26 + 2 * critter.level, level: critter.level, kith: true, species: critter.species, skills: critterSkills(critter.id, critter.species) }, "front");
+  for (const c of critters) {
+    const owner = [...def.units, ...out].find((u) => u.side === "ally" && (u.id === c.owner || u.cast === c.owner)); if (!owner || def.units.some((u) => u.id === c.id)) continue;
+    // beside its owner, a step behind and lower, so both can be seen; never on top of anyone else
+    const spots: [number, number][] = [[-14, 12], [-16, -10], [12, 14], [-26, 2]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
+    const at = spots.find((p) => [...taken, owner.at].every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 10)) ?? spots[0];
+    taken.push(at);
+    out.push({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, at, hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, skills: critterSkills(c.id, c.species) });
+  }
   return out;
 }
 

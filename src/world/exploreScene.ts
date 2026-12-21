@@ -11,7 +11,7 @@ import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
-import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, recruitAttrs } from "../edition/company";
+import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import { REALM, REALMS, garrisonOf, kingdomDay, kingdomOpen, strength } from "../edition/kingdom";
 import type { Game } from "../core/game";
@@ -801,6 +801,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** God Lee: up to travelMost recruits and one critter travel with Lee (Charlee always does). */
   private glTravel(id: string, name: string): string {
     const f = this.flags, list = partyOf(f), was = list.includes(id), critter = !!this.game.kith[id];
+    if (critter) return this.glEquip(id, name);
     if (!critter && !RECRUIT[id]) return `${name} stays at home.`;
     if (!was) {
       const same = list.filter((x) => x !== "ash" && !!this.game.kith[x] === critter);
@@ -818,12 +819,32 @@ export class ExploreScene implements Scene, StoryHost {
     return `${name} travels with Lee${critter ? "" : " and fights beside him"}!`;
   }
 
+  /** God Lee: a critter takes no party place; it is equipped to Lee or a travelling friend and fights in tandem
+   *  beside them. Each choice moves it on to the next one: Lee, each friend in turn, then back to the kennel. */
+  private glEquip(id: string, name: string): string {
+    const f = this.flags, owners = ["rhea", ...partyOf(f).filter((x) => RECRUIT[x])], now = ownerOf(f, id);
+    const next = owners[(now ? owners.indexOf(now) : -1) + 1], who = (o: string) => (o === "rhea" ? "Lee" : RECRUIT[o]?.short ?? o);
+    if (now) delete f[`buddy.${now}`];
+    let swapped = "";
+    if (next) { const had = equippedOf(f, next); if (had && this.game.kith[had]) swapped = ` ${this.game.kith[had].name} goes back to the kennel.`; f[`buddy.${next}`] = id; }
+    this.save("auto"); sfx.pickup();
+    return next ? `${name} is with ${who(next)} now: it fights in tandem beside them.${swapped}` : `${name} rests at the lighthouse kennel.`;
+  }
+  /** God Lee, older saves: a critter that was in the party is equipped to Lee instead (critters take no party place). */
+  private glCritterOutOfParty(): void {
+    const f = this.flags, list = partyOf(f), pets = list.filter((x) => x !== "ash" && this.game.kith[x]);
+    if (!pets.length) return;
+    if (!equippedOf(f, "rhea") && !ownerOf(f, pets[0])) f["buddy.rhea"] = pets[0];
+    f.party = list.filter((x) => !pets.includes(x)).join(",");
+  }
+
   private toggleCompany(): void {
     const members = this.joinedIds().map((id) => joinerFor(id, this.game.kith, this.story.cast));
     this.company.toggle(members, this.screen.w, this.screen.h);
   }
 
   follow(ids: string[]): void {
+    if (GODLEE) { this.glCritterOutOfParty(); ids = ids.filter((x) => x === "ash" || !this.game.kith[x]); } // critters travel with their owners, not in the party
     for (const f of this.followers) { this.dropFig(f.sprite); f.sprite.destroy(); }
     this.followers = ids.map((id) => {
       const a = this.story.actors.find((x) => x.id === id);
@@ -970,9 +991,11 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) for (const u of found.units) if (u.side === "foe" && u.species) this.flags[`seen.${u.species}`] = true; // the Critter Book notes every kind Lee meets
     // a written fight with "party": whoever is travelling with the hero fights it, against the foes it names
     let def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
-    if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends and critter fight beside him
-      const trav = this.travellers(), ck = trav.find((t) => t.kith && t.id !== "ash"), k = ck ? this.game.kith[ck.id] : undefined;
-      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, species: k.species, look: critterLook(ck.id, k.species), level: critterFightLevel(this.flags, k.level, this.game.levels().rhea ?? 1) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags), Object.fromEntries(trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => [t.id, this.game.kith[String(this.flags[`buddy.${t.id}`] ?? "")]]).filter(([, k]) => k).map(([id, k]) => [id, { id: (k as Kith).id, species: (k as Kith).species }])));
+    if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends fight beside him, each with any critter they have equipped
+      const trav = this.travellers();
+      const friends = trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), lee = this.game.levels().rhea ?? 1;
+      const critters: Equipped[] = ["rhea", ...friends].map((owner) => { const c = this.game.kith[equippedOf(this.flags, owner) ?? ""]; return c && !awayOn(this.flags, c.id) ? { owner, id: c.id, name: c.name, species: c.species, look: critterLook(c.id, c.species), level: critterFightLevel(this.flags, c.level, lee) } : undefined; }).filter((x): x is Equipped => !!x);
+      const extra = companyUnits(def, friends, critters, lee + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
     const id = def.id;

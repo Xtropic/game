@@ -77,7 +77,7 @@ const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", 
 // God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
 const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Book", "Buddies", "Train", "Roads"] : ALL_TABS.filter((t) => t !== "Kingdom" && t !== "Buddies" && t !== "Book");
 /** What each page is called on screen, and what it is for, in plain words. */
-const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom", Buddies: "Buddies", Book: "Book" };
+const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom", Buddies: "Equip", Book: "Book" };
 const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Party: "Choose who travels with Rhea. Everyone you leave behind waits at Thornwick, where you can give them a job.",
   Works: "Build and improve Thornwick's buildings. Each one opens new jobs and new things to make.",
@@ -88,7 +88,7 @@ const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Make: "Choose what the workshop and the infirmary make each day from supplies.",
   Roads: GODLEE ? "Send a critter from the kennel off on a trip to find something rare or get better at something." : "Send a kith staying at Thornwick off alone to find something rare or learn a new move.",
   Book: "The Critter Book: every kind of critter in Haloria: where it lives, what it likes, and its story. Find them all!",
-  Buddies: "Give a friend a critter buddy. The buddy goes everywhere with them and adds its own move to theirs in fights.",
+  Buddies: "Equip a critter to Lee or a friend. It takes no party place: it fights in tandem beside its owner, who can order its moves.",
   Kingdom: "The realms standing with the lighthouse. Build walls, choose who guards each one, and march on the Armada's forts.",
 };
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
@@ -319,28 +319,30 @@ export class BasePanel {
   }
 
   // ---- God Lee's critter buddies: each friend can carry one critter, which adds its move to theirs ----------
-  private buddyFriends(): string[] { return this.host.company().filter((id) => RECRUIT[id]); }
+  private buddyFriends(): string[] { return ["rhea", ...this.host.company().filter((id) => RECRUIT[id] && !this.host.game.kith[id])]; } // Lee equips a critter too
   private buddyOf(id: string): string | undefined { const v = this.f[`buddy.${id}`]; return typeof v === "string" && v && this.host.game.kith[v] ? v : undefined; }
   private cycleBuddy(): void {
     const id = this.buddyFriends()[this.i]; if (!id) return;
     const g = this.host.game, taken = new Set(this.buddyFriends().filter((p) => p !== id).map((p) => this.buddyOf(p)).filter(Boolean));
-    const list = [undefined, ...Object.keys(g.kith).filter((k) => k !== "ash" && !taken.has(k) && !this.host.inParty().includes(k))], now = this.buddyOf(id);
+    const list = [undefined, ...Object.keys(g.kith).filter((k) => k !== "ash" && !taken.has(k))], now = this.buddyOf(id);
     const next = list[(list.indexOf(now) + 1) % list.length];
     if (next) this.f[`buddy.${id}`] = next; else delete this.f[`buddy.${id}`];
-    this.msg = next ? `${g.kith[next].name} is ${this.name(id)}'s buddy now.` : `${this.name(id)} has no buddy.`; sfx.bump();
+    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights in tandem beside them.` : `${this.name(id)} has no critter now.`; sfx.bump();
   }
   private drawBuddies(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ids = this.buddyFriends(), g = this.host.game;
-    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `Buddy: ${g.kith[this.buddyOf(id)!].name}` : "No buddy" })), b, listW, fs, "No friends have joined yet.");
+    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `Critter: ${g.kith[this.buddyOf(id)!].name}` : "No critter" })), b, listW, fs, "No friends have joined yet.");
     const id = ids[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!id) return;
     let y = b.y;
     y += this.text(this.name(id), x, y, fs + 5, "#fff4dc", true, w).height + 4;
     const k = this.buddyOf(id) ? g.kith[this.buddyOf(id)!] : undefined;
     if (k) { const sk = critterSkills(k.id, k.species)[0], s = (SKILL_BOOK as Record<string, { name: string; note: string }>)[sk];
-      y += this.text(`Buddy: ${k.name} (${spName(k.species) ?? "critter"}, level ${k.level}).`, x, y, fs, "#e0c070", true, w).height + 4;
-      if (s) y += this.text(`In fights ${this.name(id)} can use ${k.name}'s ${s.name}: ${s.note}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
-    else y += this.text("No buddy yet. Critters that join wait at the kennel; give one to this friend.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
-    this.text(say("Enter to choose the next critter as buddy (the critter travelling with Lee can't be a buddy).", "Tap again to choose the next critter."), x, y + 4, fs - 2, "#9a8e78", false, w);
+      y += this.text(`Critter: ${k.name} (${spName(k.species) ?? "critter"}, level ${k.level}).`, x, y, fs, "#e0c070", true, w).height + 4;
+      const mv = critterSkills(k.id, k.species).map((m) => (SKILL_BOOK as Record<string, { name: string; note: string }>)[m]).filter(Boolean);
+      y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights in tandem. When ${this.name(id)} lands a good hit, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+      if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name} (${m.note.replace(/\.$/, "")})`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
+    else y += this.text("No critter yet. Critters wait at the kennel until you give one to someone.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+    this.text(say("Enter to choose the next critter. Equipped critters travel with their owner, so they can't train or breed until you take them back.", "Tap again to choose the next critter."), x, y + 4, fs - 2, "#9a8e78", false, w);
   }
 
   // ---- God Lee's kingdom (src/edition/kingdom.ts) ----------------------------------------------------------
