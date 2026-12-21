@@ -84,6 +84,8 @@ export interface Unit extends UnitDef {
   calmed: boolean; // calmed by the song: stopped fighting, and stays at the edge of the field
   soothe: number; // perfect notes sung to it
   gone: boolean; // left the field (fled, calmed, bolted)
+  /** God Lee: this critter's move was ordered by its owner (hits harder once). */
+  ordered?: boolean;
   steady: boolean;
   intent: Intent | null;
   /** The move this foe used last, so it doesn't repeat a trick every round. */
@@ -247,6 +249,8 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
 // God Lee: friends who come along must be worth bringing, so foes grow hardier for a bigger party but hit only a little harder
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
 export const TANDEM = { hp: 0.09, hit: 0.06 };
+/** How much harder a critter's move hits when its owner spends a turn ordering it. */
+export const PET_ORDER = 2;
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
 export const PET_FOLLOW = 1.3;
 export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 0 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
@@ -443,6 +447,7 @@ function damage(book: SkillBook, u: Unit, k: string, t: Unit, g: Grade, rng: Rng
   m *= party.power(statsOf(u), statsOf(t), book[k].kind === "ranged" ? "ranged" : "melee") * u.weapon;
   if (t.stunned) { m *= u.stats ? party.ambush(u.stats) : 1.4; tags.push("Ambush"); }
   if (u.steady) { m *= 1.5; u.steady = false; tags.push("Steadied"); }
+  if (u.ordered) { m *= PET_ORDER; u.ordered = false; tags.push("Critter move!"); } // God Lee: an owner orders its critter's own move
   if (t.brittle) { m *= 1.5; tags.push("Cracked"); }
   if (s0 && s0.hqGadget && u.id === s0.spark?.hero && book[k].kind === "ranged") m *= s0.hqGadget; // the workshop's better gadgets
   if (GODLEE) m *= dealtBy(u.temperament, u.hp > u.maxHp / 2) * takenBy(t.temperament); // critter personalities (kith/lore.ts)
@@ -522,7 +527,7 @@ export function act(s: BattleState, book: SkillBook, actorId: string, k: string,
     s.log.push(sp.stage === 1 ? "Light pours out of Lee like a sunrise. He can't stop it." : sp.stage === 2 ? "Lee focuses the Light. Spark!" : "Lee splits the Light into every colour. Blaze!");
   }
   if (sp && sp.hero === u.id && god(k) && k === "god.wave" && sp.stage >= 4) sp.meter = 0;
-  if (k.startsWith("pet.")) { const pet = kithsOf(s, u).find((x) => x.species && x.id !== "ash" && x.skills.includes(k.slice(4))); if (pet) { pet.steady = true; perform(s, book, pet, k.slice(4), t, grades, rng, ev); pet.steady = false; } } // the critter makes its own move, given its owner's whole turn (x1.5)
+  if (k.startsWith("pet.")) { const pet = kithsOf(s, u).find((x) => x.species && x.id !== "ash" && x.skills.includes(k.slice(4))); if (pet) { pet.ordered = true; perform(s, book, pet, k.slice(4), t, grades, rng, ev); pet.ordered = false; } } // the critter makes its own move with its owner's whole turn behind it (PET_ORDER)
   else perform(s, book, u, k, t, grades, rng, ev);
   if (sp && k === "god.mirror" && alive(u)) { u.mirror = true; s.log.push("Lee's light turns to a mirror. The next blow on him will bounce."); }
   if (sp && k === "god.spectrum") spectrum(s, u, ev, rng);
@@ -568,7 +573,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
         for (const kin of kins) {
           if (!alive(landed)) break;
           if (GODLEE && kin.species && kin.id !== "ash") { // an equipped critter joins in with its own move (its first attack), in tandem with its owner
-            const mv = kin.skills.find((x) => book[x] && book[x].dmg && !book[x].ally) ?? "follow", f = damage(book, kin, mv, landed, "none", rng); f.amt = Math.round(f.amt * PET_FOLLOW);
+            const mv = kin.skills.find((x) => book[x] && book[x].dmg && !book[x].ally && targetsFor(s, book, kin, x).includes(landed)) ?? "follow" /* a move that can reach this foe */, f = damage(book, kin, mv, landed, "none", rng); f.amt = Math.round(f.amt * PET_FOLLOW);
             ev.push({ t: "follow", by: kin.id, target: landed.id });
             hit(s, kin, landed, f.amt, [book[mv]?.name ?? "Follow-up", ...f.tags], ev, rng);
             const ap = book[mv]?.apply as SciState | undefined; if (ap && alive(landed)) addState(landed, ap, ev);

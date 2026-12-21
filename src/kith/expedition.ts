@@ -12,6 +12,8 @@ const data = (GODLEE ? godlee : lull) as { expeditions: unknown[]; lands?: Recor
 export const LAND_FROM: Record<string, number> = data.lands ?? {};
 import { ATTRS, type Attr } from "../cast/attributes";
 import { TRAITS, addKithXp, kithAttrs, trainCap, wildKith, type Kith } from "./kith";
+import { critterName } from "../edition/critters";
+const cap = (w: string): string => w[0].toUpperCase() + w.slice(1);
 
 type Flags = Record<string, boolean | number | string>;
 export interface Expedition { id: string; name: string; land: string; days: number; test: Attr; hard: number; minLevel: number; text: string; goal: { trait?: string; fitting?: string; text: string };
@@ -58,15 +60,15 @@ export function expeditionDay(f: Flags, kith: Record<string, Kith>, rng: () => n
     addKithXp(k, 40 + e.hard * 4);
     if (pass && e.goal.trait && !k.traits.includes(e.goal.trait)) {
       k.traits.push(e.goal.trait); f[`exp.done.${e.id}`] = true;
-      out.push(`${k.name} is back from ${e.name.toLowerCase()}, and has learned something: ${e.goal.trait} (${TRAITS[e.goal.trait] ?? ""}). Its ${e.test} has grown.`);
+      out.push(`${k.name} is back from ${e.name.toLowerCase()}, and has learned something: ${e.goal.trait} (${TRAITS[e.goal.trait] ?? ""}). Its ${cap(e.test)} has grown.`);
     } else if (pass && e.goal.fitting) {
       f[`have.${e.goal.fitting}`] = (typeof f[`have.${e.goal.fitting}`] === "number" ? (f[`have.${e.goal.fitting}`] as number) : 0) + 1; f[`exp.done.${e.id}`] = true;
-      out.push(`${k.name} is back from ${e.name.toLowerCase()} with what it went for. Its ${e.test} has grown.`);
-    } else out.push(`${k.name} is back from ${e.name.toLowerCase()} empty-handed, but stronger for it: its ${e.test} has grown.`);
+      out.push(`${k.name} is back from ${e.name.toLowerCase()} with what it went for. Its ${cap(e.test)} has grown.`);
+    } else out.push(`${k.name} is back from ${e.name.toLowerCase()} empty-handed, but stronger for it: its ${cap(e.test)} has grown.`);
     // God Lee: sometimes a wild critter of that land tags along home and joins
     if (e.finds?.length && rng() < FRIEND_CHANCE) {
       const sp = e.finds[Math.floor(rng() * e.finds.length) % e.finds.length], n = Object.keys(kith).filter((x) => x.startsWith(`wild-${sp}`)).length;
-      const nk = wildKith(sp, Math.max(1, Math.min(k.level, e.minLevel + 2)), rng, `wild-${sp}-${n + 1}`); nk.lull = false;
+      const nk = wildKith(sp, Math.max(1, Math.min(k.level, e.minLevel + 2)), rng, `wild-${sp}-${n + 1}`); nk.lull = false; nk.name = critterName(sp) ?? nk.name; // its Haloria name
       kith[nk.id] = nk; f.company = [...String(f.company ?? "").split(",").filter(Boolean), nk.id].join(","); f[`seen.${sp}`] = true;
       out.push(`And it isn't alone: a wild ${nk.name.toLowerCase()} followed it all the way home, and wants to stay!`);
     }

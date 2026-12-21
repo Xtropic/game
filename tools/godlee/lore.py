@@ -60,7 +60,7 @@ KINDS = {  # the wild kinds Lee can find (tools/godlee/critters.py KINDS)
     "sand-brineback": "A pale shell crab that digs into the sand in a blink, leaving only its eyes on stalks sticking out.",
     "cinder-hearthling": "The cinder pup of Emberglen, warm as a teapot and just as stubborn about being moved.",
     "dune-strider": "A sandy strider of the dunes, so fast it's gone before you've finished saying 'look'.",
-    "snow-strider": "A white strider of the frozen moor. Its padded feet never slip on ice, and it knows it.",
+    "snow-strider": "A white strider of the frozen moor. It grows wide, flat pads under its front hooves, like snowshoes, so it never slips on ice, and it knows it.",
     "cliff-bellower": "A shaggy bellower of the cold cliffs. Its boom rolls across the frozen lake and comes back three times.",
     "plateau-ironback": "An ironback of the high plateau, grey and heavy. It moves slowly, but nothing moves it.",
     "dusk-gloamer": "A glimmer that wakes at dusk and lights up purple. It visits the same flowers every night, in the same order.",

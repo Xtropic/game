@@ -661,6 +661,7 @@ export class ExploreScene implements Scene, StoryHost {
   private baseWork(): string {
     const f = this.flags;
     const back = expeditionDay(f, this.game.kith, this.rng);
+    if (GODLEE && back.some((l) => /followed it all the way home/.test(l))) setTimeout(() => this.checkJoins(), 0); // a wild friend from a trip gets its welcome card
     const out = baseDay({ flags: f, coin: this.game.coin, workers: this.baseStaying().map((id) => ({ id, name: this.story.cast[id] ?? id, attrs: attrsAt(id, this.game.progress(id).level, this.game.modsOf(id)) })), kith: this.baseKith().map((id) => this.game.kith[id]), rng: this.rng });
     this.game.coin = out.coin;
     if (GODLEE && kingdomOpen(f) && !f["kd.told"]) { f["kd.told"] = true; this.toast("The realms Lee has helped now stand with the lighthouse. Ledger (RB): Kingdom page."); }
@@ -671,7 +672,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
     if (raid) return [...back, raid].join(" ");
-    return [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
+    const said = [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
+    return GODLEE && said.length > 260 ? `${said.slice(0, said.lastIndexOf(" ", 250))}...` : said; // the ledger's footer holds about two lines
   }
   /** "Let a day pass": only at Thornwick, a few days per turn of the story, and every idle day eats the stores. */
   private waitDay(): string {

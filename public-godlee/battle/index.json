@@ -2,12 +2,14 @@
  "rhea": {
   "file": "rhea.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "godlee": {
   "file": "godlee.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "ash": {
   "file": "ash.webp",
@@ -27,7 +29,8 @@
  "glspark": {
   "file": "glspark.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "mistwing": {
   "file": "mistwing.webp",

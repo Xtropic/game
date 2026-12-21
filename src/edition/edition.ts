@@ -16,7 +16,7 @@ export const TITLE = GODLEE ? "God Lee" : "The Lull";
 const SWAPS: [RegExp, string][] = GODLEE ? [
   [/\bRhea sings the foal song\b/g, "Lee whistles for Charlee"], [/\bRhea hums a phrase of the foal song\b/g, "Lee whistles a little tune"], [/\bhum them back\b/g, "whistle them back"],
   [/\bthe drover's pace\b/g, "a steady pace"], [/\bthe drover's band\b/g, "the steady band"], [/\bbefore the whole post\b/g, "in front of everyone"], [/\bbelow the bathhouse\b/g, "below the lighthouse"],
-  [/\bkind of kith\b/g, "kind of critter"], [/\bwhich kith\b/g, "which critter"], [/\byearlings\b/g, "youngsters"], [/\byearling\b/g, "youngster"], [/\bYearling\b/g, "Youngster"],
+  [/\bkind of kith\b/g, "kind of critter"], [/\bthe kith are\b/g, "the critters are"], [/\bThe kith are\b/g, "The critters are"], [/\bwhich kith\b/g, "which critter"], [/\byearlings\b/g, "youngsters"], [/\byearling\b/g, "youngster"], [/\bYearling\b/g, "Youngster"],
   [/\bthe foal song\b/g, "Lee's whistle"], [/\bfoal song\b/g, "whistle"], [/\bFoal song\b/g, "Whistle"],
   [/\bRhea's\b/g, "Lee's"], [/\bRhea\b/g, "Lee"],
   [/\bAsh's\b/g, "Charlee's"], [/\bAsh\b/g, "Charlee"],
