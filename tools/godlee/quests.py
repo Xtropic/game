@@ -79,7 +79,7 @@ QUESTS = {
                "Right. The brook does all the work. I just do the grumbling.", "No, no. Look at the brook.")]),
     "moss": ("Prove you're a climber, not a kite on legs. I dropped my chalk bag somewhere up here.",
              [("find", SR, "a little bag of chalk", "Climbers dust their hands with chalk so sweat doesn't make them slip.", "Find Moss's chalk bag on Skyreef."),
-              ("quiz", "Moss points at the yellow crust. \"Remember what lichen is?\"", "A fungus and an alga living together", "A kind of moss", "Bird droppings, gone hard",
+              ("quiz", "Moss points at the yellow crust on the rock. \"Bet you can't tell me what lichen is.\"", "A fungus and an alga living together", "A kind of moss", "Bird droppings, gone hard",
                "YES. Two living things sharing one house. Nobody steps on the yellow.", "NO. And don't step on it while you think.")]),
     "haldis": ("Mend the bridge to the bird stack first. Then I'll know you can tie a knot I'd trust.",
                [("story", "glSkyBridge", "Help Haldis mend the bird-stack bridge on Skyreef.")]),

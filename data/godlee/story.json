@@ -7640,7 +7640,7 @@
            ],
            "else": [
             {
-             "choose": "Moss points at the yellow crust. \"Remember what lichen is?\"",
+             "choose": "Moss points at the yellow crust on the rock. \"Bet you can't tell me what lichen is.\"",
              "options": [
               {
                "label": "Bird droppings, gone hard",
