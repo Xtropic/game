@@ -37,7 +37,7 @@ export type Row = "front" | "back";
 export type Grade = "perfect" | "good" | "early" | "late" | "none";
 export type SkillKind = "melee" | "ranged" | "pounce" | "heal" | "stun" | "guard" | "song" | "call" | "finisher" | "art" | "craft" | "partner" | "council";
 
-export interface SkillDef { name: string; note: string; kind: SkillKind; dmg?: [number, number]; amt?: number; ally?: boolean; proj?: string; icon?: string;
+export interface SkillDef { name: string; note: string; kind: SkillKind; dmg?: [number, number]; amt?: number; /** heal: a share of the target's full health instead of amt */ frac?: number; ally?: boolean; proj?: string; icon?: string;
   /** Finishers, arts and crafted arts: who they reach (the chosen foe, the front line, or every foe), whether the
    *  chosen foe also loses its move, and how much harder they shake the foes' nerve. */
   area?: "one" | "front" | "all"; stun?: boolean; shake?: number;
@@ -571,7 +571,8 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
       }
       break;
     }
-    case "heal": { const n = Math.min(Math.round((sk.amt ?? 0) * party.care(statsOf(u))), t.maxHp - t.hp); t.hp += n; ev.push({ t: "heal", by: u.id, target: t.id, amt: n }); s.log.push(`${u.name} rallies ${t.name} (+${n}).`); addFocus(s, u, 25); break; }
+    case "heal": { if (s.pack[k] !== undefined) { s.pack[k] = Math.max(0, s.pack[k] - 1); s.used[k] = (s.used[k] ?? 0) + 1; } // an item from the pack is used up
+      const n = Math.min(sk.frac ? Math.round(t.maxHp * sk.frac) : Math.round((sk.amt ?? 0) * party.care(statsOf(u))), t.maxHp - t.hp); t.hp += n; ev.push({ t: "heal", by: u.id, target: t.id, amt: n }); s.log.push(`${u.name} rallies ${t.name} (+${n}).`); addFocus(s, u, 25); break; }
     case "stun": { t.stunned = true; ev.push({ t: "stun", by: u.id, target: t.id }); s.log.push(`${u.name} throws a smoke pot. ${t.name} is blinded and loses its move.`); addFocus(s, u, 25); break; }
     case "guard": { for (const x of sideOf(s, u.side)) if (x.guardedBy === u.id) x.guardedBy = null; t.guardedBy = u.id; ev.push({ t: "guard", by: u.id, target: t.id }); s.log.push(`${u.name} stands in front of ${t.name}.`); addFocus(s, u, 20); break; }
     case "song": {
@@ -775,7 +776,7 @@ export function autoChoice(s: BattleState, book: SkillBook, u: Unit): { skill: s
     }
   }
   const hurt = fighters(s, "ally").some((a) => a.hp < a.maxHp * 0.35);
-  const heal = ks.find((k) => book[k].kind === "heal");
+  const heal = ks.find((k) => book[k].kind === "heal" && s.pack[k] === undefined); // auto battle never spends the pack's salves
   if (hurt && heal) { const c = pick(heal, (t) => (t.side === u.side ? t.hp / t.maxHp : 9)); if (c) return c; }
   for (const kind of ["finisher", "art", "melee", "ranged", "pounce"]) {
     const k = ks.find((x) => book[x].kind === kind); if (!k) continue;

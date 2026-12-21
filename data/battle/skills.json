@@ -1116,5 +1116,19 @@
   "name": "Soft whistle",
   "note": "Calms a wild critter, so it may make friends after the fight",
   "kind": "song"
+ },
+ "salve": {
+  "name": "Honey salve",
+  "note": "From the pack: a friend gets more than half their health back",
+  "kind": "heal",
+  "frac": 0.55,
+  "ally": true
+ },
+ "bandage": {
+  "name": "Clean bandages",
+  "note": "From the pack: a friend gets a third of their health back",
+  "kind": "heal",
+  "frac": 0.3,
+  "ally": true
  }
 }

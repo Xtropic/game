@@ -318,12 +318,14 @@ export class BattleScene implements Scene {
     const charlee = all.filter((k) => !light.includes(k) && (PARTNER_MOVES.includes(k) || kindOf(k) === "call" || kindOf(k) === "art" || kindOf(k) === "song"));
     const gadgets = all.filter((k) => !light.includes(k) && !charlee.includes(k) && (kindOf(k) === "ranged" || kindOf(k) === "craft" || kindOf(k) === "stun"));
     const council = all.filter((k) => kindOf(k) === "council");
-    const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k) && !council.includes(k));
-    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Light", ks: light }].filter((g) => g.ks.length);
+    const items = all.filter((k) => !council.includes(k) && this.s.pack[k] !== undefined && kindOf(k) === "heal"); // salves and bandages from the pack
+    const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k) && !council.includes(k) && !items.includes(k));
+    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }].filter((g) => g.ks.length);
   }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };
     if (k === "release") return { name: "Let them go", note: "They're no match for you. Stand aside and let them leave. No fight, and nothing learned from it." };
+    if (GODLEE && this.s.pack[k] !== undefined && this.book[k]?.kind === "heal") return { ...this.book[k], name: `${this.book[k].name} (${this.s.pack[k]} left)` };
     return this.book[k];
   }
   private isCmd(k: string): boolean { return k === "run" || k === "release"; }

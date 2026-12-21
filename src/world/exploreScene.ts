@@ -976,7 +976,7 @@ export class ExploreScene implements Scene, StoryHost {
       gear: this.game.gear,
       kith: this.game.kith,
       health: this.health(),
-      pack: { ...Object.fromEntries(Object.keys(ITEMS).filter((k) => ITEMS[k].battle).map((k) => [k, Number(this.game.flags[`have.${k}`] ?? 0)])),
+      pack: { ...Object.fromEntries(Object.keys(ITEMS).filter((k) => ITEMS[k].battle || (GODLEE && (k === "salve" || k === "bandage"))).map((k) => [k, Number(this.game.flags[`have.${k}`] ?? 0)])),
         ...(GODLEE ? Object.fromEntries(COUNCIL.filter((c) => this.flags[`chair.${c}`] && councilFits(c, def)).map((c) => [`council.${c}`, 1])) : {}) }, // God Lee: the lighthouse council, one call a fight
       escape: typeof which !== "string" || !!found.practice, // chance meetings on the road and practice rounds; never a fight the story needs
       songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0, sealed: GODLEE && !!this.flags.glSealed, cap: GODLEE ? capWorn(this.flags).id : undefined,
