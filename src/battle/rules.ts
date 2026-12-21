@@ -248,7 +248,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
  *  harder and harder-hitting, so the whole side weighs as much against the bigger party as it did against two. */
 // God Lee: friends who come along must be worth bringing, so foes grow hardier for a bigger party but hit only a little harder
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-export const TANDEM = { hp: 0.3, hit: 0.1 };
+export const TANDEM = { hp: 0.04, hit: 0.03, more: 0.8, nerve: 0.12 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 2;
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
@@ -259,9 +259,11 @@ export function muster(units: Unit[]): number {
   const foes = units.filter((u) => u.side === "foe"), takers = units.filter((u) => u.side === "ally" && !u.bonded && !(GODLEE && u.kith)).length; // God Lee: a critter at Lee's side never makes the foes stronger
   // God Lee: equipped critters fight in tandem and take no party place, but they make the side stronger, so the foes
   // grow hardier and hit harder for each one (tuned in tests/unit/critterBalance.test.ts)
-  const pets = GODLEE ? units.filter((u) => u.side === "ally" && u.bonded && u.species && u.id !== "ash" && !units.some((c) => c.id === "ash" && c.bonded === u.bonded)).length : 0; // Lee's own critter shares the work with Charlee, so it doesn't count
-  if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pets)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pets; }
-  if (!foes.length || takers <= MUSTER.base) return 1;
+  const pets = GODLEE ? units.filter((u) => u.side === "ally" && u.bonded && u.species && u.id !== "ash").length : 0; // every equipped critter (Mathew 21 Dec: harder the more are equipped)
+  const pow = pets * (1 + TANDEM.more * Math.max(0, pets - 1)); // each one more counts a little more than the last
+  if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pow)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pow; }
+  const steady = 1 + TANDEM.nerve * pow; // and they hold their nerve longer: the critters' many small hits would otherwise rout them in a round
+  if (!foes.length || takers <= MUSTER.base) return 1 / steady;
   const named = (n: string) => foes.filter((f) => f.name === n).length;
   // the rank and file: anyone there's more than one of, or in a wild pack the least of them (never a pack's leader)
   const least = Math.min(...foes.map((f) => f.level));
@@ -279,7 +281,7 @@ export function muster(units: Unit[]): number {
   const hard = Math.max(1, few * Math.pow(r, MUSTER.hp)), hit = Math.max(1, Math.pow(r, MUSTER.hit) * (extra ? 0.85 : 1));
   for (const f of foes) { f.maxHp = Math.round(f.maxHp * hard); f.hp = f.maxHp; f.weapon *= hit; }
   // a bigger, harder side takes more to break: its nerve wears down in step with its numbers and hardiness
-  return few / hard;
+  return few / hard / steady;
 }
 
 /** Seasoned foes know more than one trick. A foe written with a single basic move picks up others by level: soldiers

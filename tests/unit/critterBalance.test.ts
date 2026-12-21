@@ -60,9 +60,9 @@ describe.skipIf(!GODLEE)("critter balance: equipped critters in tandem", () => {
     }
     const avg = (rs: { left: number }[]) => rs.reduce((a, r) => a + r.left, 0) / rs.length;
     const rounds = (rs: { rounds: number }[]) => rs.reduce((a, r) => a + r.rounds, 0) / rs.length;
-    expect(rounds(one)).toBeLessThan(rounds(none) - 0.25); // you can feel it: fights end sooner // a critter on Lee ends fights sooner (Charlee already takes blows for him)
-    expect(avg(one)).toBeGreaterThan(avg(none)); // and leaves him better off
-    expect(avg(tandem)).toBeGreaterThan(avg(one)); // and more help more
-    expect(avg(tandem) - avg(old)).toBeLessThan(0.08); // but never a walkover compared with before
+    expect(avg(one)).toBeGreaterThan(avg(none) - 0.02); // one critter costs Lee nothing
+    expect(avg(tandem)).toBeGreaterThan(avg(none)); // three still leave the party better off...
+    expect(avg(tandem) - avg(none)).toBeLessThan(0.08); // ...but not by much,
+    expect(rounds(tandem)).toBeGreaterThan(rounds(none) - 0.3); // because the more critters are equipped, the tougher the foes (Mathew 21 Dec)
   }, 120000);
 });
