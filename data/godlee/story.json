@@ -2979,7 +2979,7 @@
    "name": "A slab guardian"
   },
   {
-   "id": "grey1",
+   "id": "gloam-grey1",
    "map": "gl-gloam",
    "x": 6,
    "y": 10,
@@ -3000,7 +3000,7 @@
    "name": "A grey person"
   },
   {
-   "id": "grey2",
+   "id": "gloam-grey2",
    "map": "gl-gloam",
    "x": 15,
    "y": 12,
