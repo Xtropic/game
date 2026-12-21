@@ -87,35 +87,35 @@ NAMED = {  # what happened in the story, from the player's side (tools/godlee/pa
     "gl-goldmoth": "Glim fluttered out of an empty cage on the day Charlee came home: a moth as grey as ash that landed on Lee's cap and slowly turned gold, from the wings inward.",
     "gl-starwing": "Starwing hatched from the star-stone Charlee kept warm under his paws all that time. It was never a stone at all: it was the biggest egg in the world.",
 }
-STARTERS = {"Clicker": "a click beetle", "Bramble": "an orphan thornpup", "Newtly": "a newt that can regrow a lost leg", "Updraft": "a little flier that rides warm air without flapping"}
+STARTERS = {"glass-delver": "a click beetle that flips itself up with a snap", "reedcat": "an orphan thornpup, soft as a kitten", "fen-wadeskin": "a newt that can regrow a lost leg", "mistwing": "a little flier that rides warm air without flapping"}  # by kind, so a rename keeps the story
 
 # Secret critters (Mathew 21 Dec): only breeding makes them, only with the right parents and circumstances, and even
 # then rarely. parents: two family ids (or "any"); needs: what must also be true (src/kith/kith.ts secretNeeds);
 # chance: how often it happens when everything is right. coat: the colour their family's figure is painted in.
 SECRETS = [
     dict(id="sx-glimmerpaw", name="Glimmerpaw", family="reedcat", parents=["reedcat", "reedcat"], needs=["bond:100"], chance=0.12, coat="#e8d8ff",
-         lore="A thornpup whose spines glitter like frost on a clear night. Only two thornpups that love Lee completely can have one.",
+         lore="A thornpup with a coat the soft lilac of a clear winter night, whose spines glitter like frost. Only two thornpups that love Lee completely can have one.",
          hint="Two thornpups who trust Lee with all their hearts..."),
     dict(id="sx-thunderpuff", name="Thunderpuff", family="mistwing", parents=["mistwing", "bellower"], needs=["temper:bold"], chance=0.12, coat="#9ab0e8",
-         lore="A puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",
+         lore="A storm-blue puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",
          hint="A puffwing and a bellower, both of them bold..."),
     dict(id="sx-goldclick", name="Goldclick", family="delver", parents=["delver", "delver"], needs=["trained:might"], chance=0.12, coat="#f0c850",
-         lore="A click beetle with a shell like polished gold. Miners say it only hatches to parents who worked as hard as they could.",
+         lore="A click beetle with a shell that shines like polished gold. Miners say it only hatches to parents who worked as hard as they could.",
          hint="Two click beetles trained as strong as they can be..."),
     dict(id="sx-prismhopper", name="Prismhopper", family="wadeskin", parents=["wadeskin", "gloamer"], needs=["light:3"], chance=0.12, coat="#a8f0e0",
-         lore="A pond hopper that splits light into rainbows on its back. It is said to appear only once Lee's own light has grown bright.",
+         lore="A pale sea-green pond hopper that shimmers like the inside of a shell. It is said to appear only once Lee's own light has grown bright.",
          hint="A pond hopper and a glimmer, once Lee's light shines in every colour..."),
-    dict(id="sx-magmacrab", name="Magma crab", family="brineback", parents=["brineback", "hearthling"], needs=["level:20"], chance=0.12, coat="#ff7a3a",
-         lore="A shell crab whose shell glows orange like cooling lava. Only seasoned parents, grown big and strong, can have one.",
-         hint="A shell crab and a cinder pup, both grown up and experienced..."),
+    dict(id="sx-magmacrab", name="Magma crab", family="brineback", parents=["brineback", "hearthling"], needs=["level:14"], chance=0.12, coat="#ff7a3a",
+         lore="A shell crab glowing orange like cooling lava. Only seasoned parents, grown big and strong, can have one.",
+         hint="A shell crab and a cinder pup, both grown up and experienced (level 14 or more)..."),
     dict(id="sx-frostwhisker", name="Frostwhisker", family="reedcat", parents=["strider", "reedcat"], needs=["temper:gentle"], chance=0.12, coat="#dff4ff",
-         lore="A pale cat that leaves a little frost wherever it sleeps. Gentle parents, they say, give it its gentle cold.",
+         lore="An ice-white cat that leaves a little frost wherever it sleeps. Gentle parents, they say, give it its gentle cold.",
          hint="A strider and a thornpup, both gentle souls..."),
-    dict(id="sx-oakbeard", name="Oakbeard", family="treeloper", parents=["treeloper", "loftbuck"], needs=["level:30"], chance=0.12, coat="#8a6a3a",
-         lore="A root loper with a beard of moss and bark. It is as old as a tree on the day it is born, and twice as wise.",
-         hint="A root loper and a crag goat, both very old and wise..."),
+    dict(id="sx-oakbeard", name="Oakbeard", family="treeloper", parents=["treeloper", "loftbuck"], needs=["level:18"], chance=0.12, coat="#8a6a3a",
+         lore="A bark-brown root loper, as old as a tree on the day it is born, and twice as wise.",
+         hint="A root loper and a crag goat, both old and wise (level 18 or more)..."),
     dict(id="sx-starplate", name="Starplate", family="ironback", parents=["ironback", "any"], needs=["item:tr-meteorite"], chance=0.15, coat="#5a5aa0",
-         lore="An ironback with plates speckled like the night sky. It is said only a piece of a fallen star can call one down.",
+         lore="An ironback with a deep night-blue coat, as if a piece of the sky came down with it. It is said only a piece of a fallen star can call one down.",
          hint="An ironback and anyone at all, while the lighthouse keeps a fallen star..."),
     dict(id="sx-clovercub", name="Clovercub", family="reedcat", parents=["any", "any"], needs=[], chance=0.01, coat="#7ad85a",
          lore="A tiny green cub with a four-leaf clover on its forehead. Nobody can plan for one: it comes by pure luck, about once in a hundred births.",

@@ -31,6 +31,9 @@ for (const x of SECRETS) SPECIES[x.id] = { id: x.id, name: x.name, family: x.fam
 /** God Lee: the story's own named critters (Puff, Starwing...). A baby of one is stronger and gets a rare gift (Mathew 21 Dec). */
 const STORY_IDS = new Set(Object.keys((lore as unknown as { named: Record<string, string> }).named));
 export const STORY_PASS = 0.8;
+/** God Lee's rare gifts: traits that really change a critter (kithAttrs), each named on its card (GIFT_WORDS). */
+export const GIFTS = ["deep-chest", "bright-eyed", "big-voice", "heavy-frame"];
+export const GIFT_WORDS: Record<string, string> = { "deep-chest": "Deep chest (+2 grit)", "bright-eyed": "Bright eyes (+2 wits)", "big-voice": "Big voice (+2 presence)", "heavy-frame": "Heavy frame (+2 might and grit, -2 finesse)" };
 /** How much of their training parents pass on: two parents trained as far as their stars allow add this many stars. */
 export const TRAIN_PASS = 1.2;
 
@@ -373,6 +376,7 @@ export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
     if (sport && rng() < 0.5) p += 1;
     if (region?.breed.attr === attr && rng() < RULES.bonusChance) p += 1;
     if (lullNerve && attr === "nerve" && rng() < 0.5) p += 1;
+    if (GODLEE) p = Math.min(p, Math.max(a.potential[i], b.potential[i]) + 1); // a baby can outgrow its best parent by one star at most, so strong lines take generations
     return Math.max(1, Math.min(5, Math.round(p)));
   });
 
@@ -385,7 +389,7 @@ export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
   if (sick(a) && sick(b)) { if (rng() < 0.5) traits.unshift("bone-sickness"); else carrier = true; }
   else if (sick(a) || sick(b)) carrier = rng() < 0.5;
   if (region?.breed.clean) { carrier = false; const i = traits.indexOf("bone-sickness"); if (i >= 0) traits.splice(i, 1); }
-  if (sport || (GODLEE && (STORY_IDS.has(a.id) || STORY_IDS.has(b.id)))) { const rare = Object.keys(TRAITS).filter((t) => t !== "bone-sickness" && !traits.includes(t)); traits.push(pick(rng, rare)); } // a rare gift: by chance, or from a story friend
+  if (sport || (GODLEE && (STORY_IDS.has(a.id) || STORY_IDS.has(b.id)))) { const rare = (GODLEE ? GIFTS : Object.keys(TRAITS)).filter((t) => t !== "bone-sickness" && !traits.includes(t)); if (rare.length) traits.push(pick(rng, rare)); } // a rare gift: by chance, or from a story friend
   const local = region?.breed.trait;
   if (local && !traits.includes(local) && rng() < 0.45) traits.unshift(local);
 

@@ -315,7 +315,7 @@ export class BasePanel {
     const at = steps.findIndex((st) => !st.done());
     if (at < 0) { this.f[`coach.${page}`] = true; this.msg = `You've got it! That's how the ${TAB_NAMES[page].toLowerCase()} page works.`; sfx.join(); return; }
     const t = this.text(`Try it (${at + 1} of ${steps.length}): ${steps[at].text}`, 0, 0, fs, "#fff4b0", true, W - 60);
-    const h = t.height + 14, y = fy - h - 10, box = new Graphics().roundRect(x0 + 18, y, W - 36, h, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x0 + 18, y, W - 36, h, 8).stroke({ color: 0xffd860, width: 2 });
+    const h = t.height + 14, y = fy - h - 8, box = new Graphics().roundRect(x0 + 18, y, W - 36, h, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x0 + 18, y, W - 36, h, 8).stroke({ color: 0xffd860, width: 2 });
     this.view.removeChild(t); this.view.addChild(box, t); t.x = x0 + 30; t.y = y + 7;
   }
 
@@ -391,7 +391,7 @@ export class BasePanel {
     if (k) { const sk = critterSkills(k.id, k.species)[0], s = (SKILL_BOOK as Record<string, { name: string; note: string }>)[sk];
       y += this.text(`Critter: ${k.name} (${spName(k.species) ?? "critter"}, level ${k.level}).`, x, y, fs, "#e0c070", true, w).height + 4;
       const mv = critterSkills(k.id, k.species).map((m) => (SKILL_BOOK as Record<string, { name: string; note: string }>)[m]).filter(Boolean);
-      y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights right beside them as a team. When ${this.name(id)} lands a good hit, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+      y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights right beside them as a team. Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
       if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name}: ${m.note.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
     else y += this.text("No critter yet. Critters wait at the kennel until you give one to someone.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
     if (this.i === ids.length - 1) y += this.text("Only Lee and the friends travelling with him are listed: take a friend along (Menu > Party) to give them a critter.", x, y, fs - 2, "#a8c0d8", false, w).height + 6;
@@ -622,7 +622,8 @@ export class BasePanel {
     const st = this.text(status, x0 + 16, squeeze ? help.y - 2 : help.y + help.height + 6, fs - 2, "#e0c070", true, W - 32);
     const top = st.y + st.height + 12;
     this.view.addChild(new Graphics().rect(x0 + 12, top - 6, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
-    const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : 46 + (GODLEE ? Math.max(0, Math.ceil(this.msg.length / 110) - 1) * Math.round(fs * 1.35) : 0); // a long day report gets the room it needs
+    const msgLines = GODLEE ? Math.max(1, Math.ceil(this.msg.length / 105)) : 1, coachOn = GODLEE && !this.f[`coach.${TABS[this.tab]}`] && !!this.coachSteps();
+    const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : 46 + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) + (coachOn ? Math.round(fs * 2.8) + 24 : 0) : 0); // a long day report and the Try it box get room of their own
     let body = { x: x0 + 14, y: top, w: W - 28, h: y0 + H - footH - top };
     let listW = Math.round(small ? Math.min(160, body.w * 0.42) : Math.min(260, body.w * 0.33));
     if (this.tab !== this.lastPage) { this.lastPage = this.tab; this.scroller.reset(); }
@@ -658,7 +659,7 @@ export class BasePanel {
     this.drawCoach(x0, fy, W, fs);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     if (this.msg) this.text(this.msg, x0 + 16, fy, fs, "#cfe8b0", false, W - 32);
-    const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + (touch ? 32 : 22), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16;
+    const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
     if (touch && (keys.x < x0 + 16 || short)) keys.visible = false;
     const close = new Container(); close.x = x0 + W - (small ? 70 : 96); close.y = y0 + 8;
     if (!small) { sub.y = y0 + 16; sub.x = close.x - sub.width - 14; } else sub.visible = false;

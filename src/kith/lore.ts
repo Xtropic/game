@@ -37,7 +37,7 @@ export const familyLore = (species: string): FamilyLore | undefined => { try { r
 
 /** A critter's own story for its card: the story's words for a named critter, how a bred one came to be, or its kind's lore. */
 export function critterStory(k: Kith, kindName: (species: string) => string): string {
-  if (k.id === "gl-starter") return `${LORE.named[k.id]} ${k.name} is ${LORE.starters[k.name] ?? "a critter of that kind"}.`; // which of the four Lee chose
+  if (k.id === "gl-starter") return `${LORE.named[k.id]} ${k.name} is ${LORE.starters[k.species] ?? "a critter of that kind"}.`; // which of the four Lee chose
   if (LORE.named[k.id]) return LORE.named[k.id];
   const an = (w: string) => `${/^[aeiou]/i.test(w) ? "an" : "a"} ${w}`;
   if (k.lineage?.length === 2 && k.generation > 0) return `Born at the lighthouse kennel to ${an(kindName(k.lineage[0]))} and ${an(kindName(k.lineage[1]))}. ${kindLore(k.species)}`;

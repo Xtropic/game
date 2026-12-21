@@ -248,11 +248,13 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
  *  harder and harder-hitting, so the whole side weighs as much against the bigger party as it did against two. */
 // God Lee: friends who come along must be worth bringing, so foes grow hardier for a bigger party but hit only a little harder
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-export const TANDEM = { hp: 0.04, hit: 0.03, more: 0.8, nerve: 0.12 };
+export const TANDEM = { hp: 0.06, hit: 0.04, more: 1.0, nerve: 0.14 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
-export const PET_ORDER = 2;
+export const PET_ORDER = 3;
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
 export const PET_FOLLOW = 2.5;
+/** How much harder Lee's own equipped critter joins in. */
+export const LEE_PET = 1.5;
 export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 0 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
 const SPARE_SPOTS: [number, number][] = [[206, 130], [246, 92], [182, 128], [252, 116], [158, 110], [230, 82]];
 export function muster(units: Unit[]): number {
@@ -337,7 +339,7 @@ function petJoin(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, e
     if (!kin.species || kin.id === "ash" || s.phase === "won") continue;
     const foe = alive(t) ? t : sideOf(s, "foe").find((x) => alive(x) && !x.bonded); if (!foe) return;
     const mv = kin.skills.find((x) => book[x] && book[x].dmg && !book[x].ally && targetsFor(s, book, kin, x).includes(foe)) ?? "follow";
-    const f = damage(book, kin, mv, foe, "none", rng); f.amt = Math.round(f.amt * PET_FOLLOW);
+    const f = damage(book, kin, mv, foe, "none", rng); f.amt = Math.round(f.amt * PET_FOLLOW * (u.id === "rhea" ? LEE_PET : 1)); // Lee's own critter, his closest friend after Charlee, hits harder
     ev.push({ t: "follow", by: kin.id, target: foe.id });
     hit(s, kin, foe, f.amt, [book[mv]?.name ?? "Follow-up", ...f.tags], ev, rng);
     const ap = book[mv]?.apply as SciState | undefined; if (ap && alive(foe)) addState(foe, ap, ev);
@@ -392,6 +394,7 @@ function addFocus(s: BattleState, u: Unit, n: number): void { if (u.side === "al
 const focusFor = (g: Grade, perfect: number, good: number): number => (g === "perfect" ? perfect : g === "good" ? good : 0);
 
 export function targetsFor(s: BattleState, book: SkillBook, u: Unit, k: string): Unit[] {
+  if (k.startsWith("pet.")) return targetsFor(s, book, u, k.slice(4)).slice().sort((a, b) => (a.side === u.side ? 0 : (a.guardedBy || a.shield ? 1 : 0)) - (b.side === u.side ? 0 : (b.guardedBy || b.shield ? 1 : 0))); // an ordered critter goes for a foe with no shield first
   const sk = book[k];
   if (sk.kind === "finisher" || sk.kind === "art" || sk.kind === "craft") return sideOf(s, u.side === "ally" ? "foe" : "ally").filter((x) => alive(x) && !x.bonded);
   if (sk.kind === "song") return s.units.filter((x) => alive(x) && x.kith);

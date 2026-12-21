@@ -22,7 +22,7 @@ import { keyFor, padState, type Input } from "../core/input";
 import { ATTRS, PEOPLE, attrsAt, party as battle, xpToNext, MAX_LEVEL, type Attr, type Attrs } from "../cast/attributes";
 import { type Slot as GearSlot, FITTINGS, KEEPSAKES, TIERS, equip, fittingSummary, fittingsFor, gearHp, keepsake, spare, techniques, weaponName, weaponPower, withGear, type Loadout } from "../gear/weapons";
 import { ITEMS, itemsOwned, owned, useItem } from "../gear/items";
-import { SPECIES, kithAttrs, raisedGrit, trainCap, type Kith } from "../kith/kith";
+import { GIFT_WORDS, SPECIES, kithAttrs, raisedGrit, trainCap, type Kith } from "../kith/kith";
 import { readKith } from "../kith/upbringing";
 import { LORE, critterStory } from "../kith/lore";
 import { audio, sfx } from "../audio/music";
@@ -682,6 +682,8 @@ export class GameMenu {
       if (GODLEE && m.id !== "ash") { // the Critter Book: its personality and its story
         const pe = LORE.personalities[k.temperament];
         if (pe) yy += this.text(`Personality: ${pe.name}. ${pe.text} ${pe.fight} ${pe.train}`, x, yy, fs - 3, "#d8ccb4", false, w).height + 4;
+        const gifts = k.traits.map((t) => GIFT_WORDS[t]).filter(Boolean);
+        if (gifts.length) yy += this.text(`Gift: ${gifts.join("; ")}.`, x, yy, fs - 3, "#f0c860", true, w).height + 4; // a rare gift from a story friend or pure luck
         this.text(`Story: ${critterStory(k, (sp) => glKindOf("", sp))}`, x, yy, fs - 3, "#bfae8e", false, w);
       }
       return;

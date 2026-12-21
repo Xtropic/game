@@ -40,6 +40,7 @@ export interface Equipped { owner: string; id: string; name: string; look: strin
  *  its own move and takes a blow for them once a round; foes can't pick it out, and it never makes the foes bigger). */
 export function companyUnits(def: { units: UnitDef[] }, people: string[], critters: Equipped[], level: number): UnitDef[] {
   const taken = def.units.filter((u) => u.side === "ally").map((u) => u.at), out: UnitDef[] = [];
+  const room = (at: [number, number]): number => (def.units.some((u) => u.id === "ash" && u.at === at) ? 26 : 14); // Charlee's painting is wide
   const free = (spots: [number, number][]) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 16));
   const place = (u: Omit<UnitDef, "at">, row: "front" | "back") => { const at = free(row === "front" ? FRONT : BACK) ?? free(row === "front" ? BACK : FRONT); if (!at) return; taken.push(at); out.push({ ...u, row, at }); };
   for (const id of people) {
@@ -50,9 +51,9 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
     const owner = [...def.units, ...out].find((u) => u.side === "ally" && (u.id === c.owner || u.cast === c.owner)); if (!owner || def.units.some((u) => u.id === c.id)) continue;
     // beside its owner, a step behind and lower, so both can be seen; never on top of anyone else
     // in front of its owner (lower on the screen, so drawn over people, who are taller), clear of every other fighter
-    const spots: [number, number][] = [[8, 10], [-8, 12], [12, 4], [-12, 6], [10, 20], [-10, 22]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
-    const clear = (gap: number) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > gap));
-    const at = clear(12) ?? clear(8) ?? spots[0]; // close at its owner's feet (Mathew: critters took up too much room)
+    const spots: [number, number][] = [[8, 10], [-8, 12], [12, 4], [-12, 6], [10, 20], [-10, 22], [16, 16], [-16, 18], [0, 24]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
+    const clear = (k: number) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > room(t) * k));
+    const at = clear(1) ?? clear(0.7) ?? spots[0]; // close at its owner's feet, but never hidden behind Charlee or anyone // close at its owner's feet (Mathew: critters took up too much room)
     taken.push(at);
     out.push({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, at, hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, skills: critterSkills(c.id, c.species) });
   }
@@ -61,12 +62,15 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
 
 /** What each kind of critter does in a fight, and each named critter's own move (first in its list). */
 const KIND_SKILLS: Record<string, string[]> = { "glass-delver": ["c.sting", "c.shell"], reedcat: ["pounce", "c.bramble"], "fen-wadeskin": ["c.tailwhip", "c.splash"], mistwing: ["c.dive", "c.gust"] };
+/** Each secret critter's own move, then its family's first. */
+const SECRET_SKILLS: Record<string, string[]> = { "sx-glimmerpaw": ["sx.frostspark", "pounce"], "sx-thunderpuff": ["sx.thunderclap", "c.dive"], "sx-goldclick": ["sx.goldflash", "c.dig"], "sx-prismhopper": ["sx.shimmer", "c.tailwhip"],
+  "sx-magmacrab": ["sx.magma", "c.shell"], "sx-frostwhisker": ["sx.frostbite", "pounce"], "sx-oakbeard": ["sx.oldroots", "c.swing"], "sx-starplate": ["sx.starfall", "c.plates"], "sx-clovercub": ["sx.lucky", "c.bramble"] };
 const OWN_SKILLS: Record<string, string[]> = { "gl-puffwing": ["c.puff", "c.dive"], "gl-crab": ["c.pinch", "c.shell"], "gl-steamwing": ["c.sizzle", "c.dive"], "gl-fogbeetle": ["c.fog", "c.sting"], "gl-foxlouse": ["c.foxfire", "c.shell"], "gl-goldmoth": ["c.glim", "c.gust"], "gl-starwing": ["c.starfall", "c.starsong"] };
 const FAMILY_SKILLS: Record<string, string[]> = { reedcat: ["pounce", "c.bramble"], wadeskin: ["c.tailwhip", "c.splash"], mistwing: ["c.dive", "c.gust"], delver: ["c.dig", "c.sting"], brineback: ["c.pinch", "c.shell"],
   hearthling: ["c.sizzle", "c.bramble"], strider: ["c.kick", "c.tailwhip"], loftbuck: ["c.horns", "c.shell"], bellower: ["c.boom", "c.fog"], gloamer: ["c.glim", "c.sting"], treeloper: ["c.swing", "c.gust"], ironback: ["c.plates", "c.shell"] };
 /** A bred kind of two or more families fights with the first move of each family (up to three), so every cross plays differently. */
 export const critterSkills = (id: string, species = ""): string[] => {
-  const own = OWN_SKILLS[id] ?? KIND_SKILLS[species]; if (own) return own;
+  const own = OWN_SKILLS[id] ?? KIND_SKILLS[species] ?? SECRET_SKILLS[species]; if (own) return own;
   const wild = CRITTERS[species]?.family; if (wild) return FAMILY_SKILLS[wild] ?? ["pounce", "nip"];
   let fams: string[] = []; try { fams = familiesOf(species).filter((f) => FAMILY_SKILLS[f]); } catch { /* unknown kind */ }
   if (fams.length === 1) return FAMILY_SKILLS[fams[0]];

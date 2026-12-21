@@ -41,7 +41,7 @@ interface Qte { target: string; lead: number; t: number; mode: "hit" | "brace" |
 type Co = Generator<number | Qte, void, unknown>;
 
 export type BattleResult = "won" | "lost" | "fled" | "released";
-export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; /** God Lee: Nan's bracelet seals the Light away (no bursts, gadgets only). */ sealed?: boolean; /** God Lee: which cap floats over him as a halo (see edition/caps.ts). */ cap?: string; /** God Lee: a reaction went off (for the Combo Book). */ onReaction?: (name: string) => void; /** God Lee: what the lighthouse works add (see edition/hq.ts). */ hq?: { hqGadget: number; hqSight: boolean; hqCalls: number }; }
+export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; /** God Lee: Nan's bracelet seals the Light away (no bursts, gadgets only). */ sealed?: boolean; /** God Lee: which cap floats over him as a halo (see edition/caps.ts). */ cap?: string; /** God Lee: a reaction went off (for the Combo Book). */ onReaction?: (name: string) => void; /** God Lee: the hands-on lesson on ordering a critter's move is still to do; called once Lee orders one. */ petCoach?: () => void; /** God Lee: what the lighthouse works add (see edition/hq.ts). */ hq?: { hqGadget: number; hqSight: boolean; hqCalls: number }; }
 
 const readAuto = (): boolean => settings.get("autoTiming");
 
@@ -344,7 +344,15 @@ export class BattleScene implements Scene {
         yield 1.2;
   }
 
+  /** The hands-on lesson the first time Lee (or a friend) has an equipped critter in a fight: order its move. */
+  private petTip(u: Unit | null | undefined): string | undefined {
+    if (!GODLEE || !this.opts.petCoach || !u || this.mode !== "menu") return undefined;
+    const pet = kithsOf(this.s, u).find((x) => x.species && x.id !== "ash"); if (!pet) return undefined;
+    const onPet = this.groups(u)[this.group]?.name === pet.name;
+    return onPet ? `Try it: pick one of ${pet.name}'s moves and press ${keyFor("confirm")}. ${pet.name} makes it, three times as hard as joining in.` : `Try it: press Right until the ${pet.name} tab, to order ${pet.name}'s own moves!`;
+  }
   private *allyMove(owner: Unit, k: string, tid: string): Co {
+    if (k.startsWith("pet.") && this.opts.petCoach) { this.opts.petCoach(); this.opts.petCoach = undefined; this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "You've got it!", col: "#fff4b0", dur: 1.6, size: 8 }); }
     // an ordered critter move: the critter runs out and makes it, though the turn is its owner's
     const u = (k.startsWith("pet.") ? kithsOf(this.s, owner).find((x) => x.species && x.id !== "ash" && x.skills.includes(k.slice(4))) : undefined) ?? owner;
     const sk = this.book[k], t = unit(this.s, tid), dir = this.dirOf(u), v = this.vis.get(u.id)!;
@@ -875,7 +883,7 @@ export class BattleScene implements Scene {
       t.x = x + 20 + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
-    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : `Press ${keyFor("confirm")} to try again`) : ks.length ? this.entry(ks[this.cursor]).note + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
+    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : `Press ${keyFor("confirm")} to try again`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
     if (!this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it

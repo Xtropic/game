@@ -743,7 +743,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (have.includes(id) || id === "rhea" || id === "corran" && f.hero === "corran") continue;
       have.push(id);
       if (!quiet && id !== "ash") this.joins.push(joinerFor(id, game.kith, this.story.cast));
-      if (GODLEE && !quiet && game.kith[id] && id !== "ash" && !LORE.named[id] && !f[`named.${id}`]) this.nameQueue.push(id); // Lee names a new critter once its card has been seen
+      if (GODLEE && !quiet && game.kith[id] && id !== "ash" && (!LORE.named[id] || id === "gl-starter") && !f[`named.${id}`]) this.nameQueue.push(id); // Lee names a new critter once its card has been seen
     }
     f.company = have.join(",");
     if (GODLEE) f.glRecruits = have.filter((id) => RECRUIT[id]).length; // the lighthouse works need people to run them
@@ -849,7 +849,7 @@ export class ExploreScene implements Scene, StoryHost {
       const id = key.slice(5), k = this.game.kith[id], v = String(this.flags[key]); delete this.flags[key];
       if (!k) continue;
       const typed = v === "?type" ? (typeof window !== "undefined" && window.prompt ? window.prompt(`A name for ${k.name}:`, k.name) : null) : v;
-      const nm = (typed ?? "").replace(/[^A-Za-z' -]/g, "").trim().slice(0, 14);
+      const nm = (typed ?? "").replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, 14);
       if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
     }
   }
@@ -1045,6 +1045,7 @@ export class ExploreScene implements Scene, StoryHost {
       escape: typeof which !== "string" || !!found.practice, // chance meetings on the road and practice rounds; never a fight the story needs
       songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0, sealed: GODLEE && !!this.flags.glSealed, cap: GODLEE ? capWorn(this.flags).id : undefined,
       onReaction: (name) => { this.game.flags[`combo.${name}`] = true; },
+      petCoach: GODLEE && !this.flags["coach.Battle"] ? () => { this.flags["coach.Battle"] = true; } : undefined,
       hq: GODLEE ? hqBattle(this.flags) : undefined,
       onDone: (r, s) => {
         for (const [k, n] of Object.entries(s.used)) if (ITEMS[k]) this.game.flags[`have.${k}`] = Math.max(0, Number(this.game.flags[`have.${k}`] ?? 0) - n);

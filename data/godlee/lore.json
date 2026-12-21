@@ -149,14 +149,14 @@
   "highstrider": "A long-legged swinger with a gripping tail; it strides the forest floor and leaps to the canopy. Bred from a strider and a root loper.",
   "tiderunner": "A long-legged runner with webbed feet; it races across tidal flats and shallow lakes. Bred from a strider and a pond hopper.",
   "swamp-swinger": "A long-armed swimmer of flooded forests; it swings from vines and plunges into the water. Bred from a root loper and a pond hopper.",
-  "sx-glimmerpaw": "A thornpup whose spines glitter like frost on a clear night. Only two thornpups that love Lee completely can have one.",
-  "sx-thunderpuff": "A puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",
-  "sx-goldclick": "A click beetle with a shell like polished gold. Miners say it only hatches to parents who worked as hard as they could.",
-  "sx-prismhopper": "A pond hopper that splits light into rainbows on its back. It is said to appear only once Lee's own light has grown bright.",
-  "sx-magmacrab": "A shell crab whose shell glows orange like cooling lava. Only seasoned parents, grown big and strong, can have one.",
-  "sx-frostwhisker": "A pale cat that leaves a little frost wherever it sleeps. Gentle parents, they say, give it its gentle cold.",
-  "sx-oakbeard": "A root loper with a beard of moss and bark. It is as old as a tree on the day it is born, and twice as wise.",
-  "sx-starplate": "An ironback with plates speckled like the night sky. It is said only a piece of a fallen star can call one down.",
+  "sx-glimmerpaw": "A thornpup with a coat the soft lilac of a clear winter night, whose spines glitter like frost. Only two thornpups that love Lee completely can have one.",
+  "sx-thunderpuff": "A storm-blue puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",
+  "sx-goldclick": "A click beetle with a shell that shines like polished gold. Miners say it only hatches to parents who worked as hard as they could.",
+  "sx-prismhopper": "A pale sea-green pond hopper that shimmers like the inside of a shell. It is said to appear only once Lee's own light has grown bright.",
+  "sx-magmacrab": "A shell crab glowing orange like cooling lava. Only seasoned parents, grown big and strong, can have one.",
+  "sx-frostwhisker": "An ice-white cat that leaves a little frost wherever it sleeps. Gentle parents, they say, give it its gentle cold.",
+  "sx-oakbeard": "A bark-brown root loper, as old as a tree on the day it is born, and twice as wise.",
+  "sx-starplate": "An ironback with a deep night-blue coat, as if a piece of the sky came down with it. It is said only a piece of a fallen star can call one down.",
   "sx-clovercub": "A tiny green cub with a four-leaf clover on its forehead. Nobody can plan for one: it comes by pure luck, about once in a hundred births."
  },
  "personalities": {
@@ -214,10 +214,10 @@
   "gl-starwing": "Starwing hatched from the star-stone Charlee kept warm under his paws all that time. It was never a stone at all: it was the biggest egg in the world."
  },
  "starters": {
-  "Clicker": "a click beetle",
-  "Bramble": "an orphan thornpup",
-  "Newtly": "a newt that can regrow a lost leg",
-  "Updraft": "a little flier that rides warm air without flapping"
+  "glass-delver": "a click beetle that flips itself up with a snap",
+  "reedcat": "an orphan thornpup, soft as a kitten",
+  "fen-wadeskin": "a newt that can regrow a lost leg",
+  "mistwing": "a little flier that rides warm air without flapping"
  },
  "where": {
   "reedcat": [
@@ -309,7 +309,7 @@
    ],
    "chance": 0.12,
    "coat": "#e8d8ff",
-   "lore": "A thornpup whose spines glitter like frost on a clear night. Only two thornpups that love Lee completely can have one.",
+   "lore": "A thornpup with a coat the soft lilac of a clear winter night, whose spines glitter like frost. Only two thornpups that love Lee completely can have one.",
    "hint": "Two thornpups who trust Lee with all their hearts..."
   },
   {
@@ -325,7 +325,7 @@
    ],
    "chance": 0.12,
    "coat": "#9ab0e8",
-   "lore": "A puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",
+   "lore": "A storm-blue puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",
    "hint": "A puffwing and a bellower, both of them bold..."
   },
   {
@@ -341,7 +341,7 @@
    ],
    "chance": 0.12,
    "coat": "#f0c850",
-   "lore": "A click beetle with a shell like polished gold. Miners say it only hatches to parents who worked as hard as they could.",
+   "lore": "A click beetle with a shell that shines like polished gold. Miners say it only hatches to parents who worked as hard as they could.",
    "hint": "Two click beetles trained as strong as they can be..."
   },
   {
@@ -357,7 +357,7 @@
    ],
    "chance": 0.12,
    "coat": "#a8f0e0",
-   "lore": "A pond hopper that splits light into rainbows on its back. It is said to appear only once Lee's own light has grown bright.",
+   "lore": "A pale sea-green pond hopper that shimmers like the inside of a shell. It is said to appear only once Lee's own light has grown bright.",
    "hint": "A pond hopper and a glimmer, once Lee's light shines in every colour..."
   },
   {
@@ -369,12 +369,12 @@
     "hearthling"
    ],
    "needs": [
-    "level:20"
+    "level:14"
    ],
    "chance": 0.12,
    "coat": "#ff7a3a",
-   "lore": "A shell crab whose shell glows orange like cooling lava. Only seasoned parents, grown big and strong, can have one.",
-   "hint": "A shell crab and a cinder pup, both grown up and experienced..."
+   "lore": "A shell crab glowing orange like cooling lava. Only seasoned parents, grown big and strong, can have one.",
+   "hint": "A shell crab and a cinder pup, both grown up and experienced (level 14 or more)..."
   },
   {
    "id": "sx-frostwhisker",
@@ -389,7 +389,7 @@
    ],
    "chance": 0.12,
    "coat": "#dff4ff",
-   "lore": "A pale cat that leaves a little frost wherever it sleeps. Gentle parents, they say, give it its gentle cold.",
+   "lore": "An ice-white cat that leaves a little frost wherever it sleeps. Gentle parents, they say, give it its gentle cold.",
    "hint": "A strider and a thornpup, both gentle souls..."
   },
   {
@@ -401,12 +401,12 @@
     "loftbuck"
    ],
    "needs": [
-    "level:30"
+    "level:18"
    ],
    "chance": 0.12,
    "coat": "#8a6a3a",
-   "lore": "A root loper with a beard of moss and bark. It is as old as a tree on the day it is born, and twice as wise.",
-   "hint": "A root loper and a crag goat, both very old and wise..."
+   "lore": "A bark-brown root loper, as old as a tree on the day it is born, and twice as wise.",
+   "hint": "A root loper and a crag goat, both old and wise (level 18 or more)..."
   },
   {
    "id": "sx-starplate",
@@ -421,7 +421,7 @@
    ],
    "chance": 0.15,
    "coat": "#5a5aa0",
-   "lore": "An ironback with plates speckled like the night sky. It is said only a piece of a fallen star can call one down.",
+   "lore": "An ironback with a deep night-blue coat, as if a piece of the sky came down with it. It is said only a piece of a fallen star can call one down.",
    "hint": "An ironback and anyone at all, while the lighthouse keeps a fallen star..."
   },
   {
