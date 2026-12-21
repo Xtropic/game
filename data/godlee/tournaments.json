@@ -22,7 +22,7 @@
     "coin": 40,
     "item": "salve"
    },
-   "tough": 1.2,
+   "tough": 1.4,
    "rival": {
     "name": "Posy",
     "before": "A girl with leaves in her hair waves from the far corner. 'I'm Posy, and this is Truffle. He bites. Good luck!'",
@@ -85,7 +85,7 @@
     "coin": 90,
     "fitting": "gl-feather"
    },
-   "tough": 1.2,
+   "tough": 1.7,
    "rival": {
     "name": "Posy",
     "before": "Posy again, red-cheeked from the climb. 'This is Daisy. She and Truffle share a blanket. They're best friends.'",
@@ -153,7 +153,7 @@
     "coin": 160,
     "fitting": "gl-brass"
    },
-   "tough": 1.35,
+   "tough": 2.8,
    "rival": {
     "name": "Posy",
     "before": "Posy is bouncing on her toes. 'Truffle and Daisy had a baby! Meet Tumble. Whiskers from Dad, long legs from Mum.'",
@@ -226,7 +226,7 @@
     "coin": 260,
     "fitting": "gl-ember"
    },
-   "tough": 1.8,
+   "tough": 3.4,
    "rival": {
     "name": "Posy",
     "before": "'I read about crossing a puffwing with a cinder pup,' says Posy. 'So I did. This is Lampwick. He's warm!'",
@@ -304,7 +304,7 @@
     "coin": 500,
     "fitting": "gl-frostbead"
    },
-   "tough": 2.1,
+   "tough": 3.9,
    "rival": {
     "name": "Posy",
     "before": "Posy has icicles on her scarf and the biggest grin on the ice. 'Last one. All three of mine are ones I bred myself. No going easy!'",

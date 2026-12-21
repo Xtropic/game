@@ -31,10 +31,11 @@ describe.skipIf(!GODLEE)("the Critter League", { timeout: 120000 }, () => {
   it("each ring is won by a raised team at the final's level, and is no gift to a raw one", () => {
     for (const t of TOURNEYS) {
       const top = Math.max(...t.rounds.flatMap((r) => r.foes.map((f) => f.level)));
-      const raised = rate(t.id, top, 0.5, 0.6), raw = rate(t.id, Math.max(1, top - 5), 0, 0);
-      if ((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.LEAGUE) console.log(`${t.id.padEnd(14)} top ${top}  raised ${(raised * 100).toFixed(0)}%  raw ${(raw * 100).toFixed(0)}%`);
-      expect.soft(raised, `${t.id} raised`).toBeGreaterThan(0.6);
-      expect.soft(raw, `${t.id} raw`).toBeLessThan(0.9);
+      const raised = rate(t.id, top, 0.5, 0.6), raw = rate(t.id, Math.max(1, top - 5), 0, 0), careless = rate(t.id, top - 1, 0.5, 0); // careless: a trained team, but no press ever timed
+      if ((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.LEAGUE) console.log(`${t.id.padEnd(14)} top ${top}  raised ${(raised * 100).toFixed(0)}%  raw ${(raw * 100).toFixed(0)}%  careless ${(careless * 100).toFixed(0)}%`);
+      expect.soft(raised, `${t.id} raised`).toBeGreaterThan(0.85);
+      expect.soft(raw, `${t.id} raw`).toBeLessThan(0.3);
+      expect.soft(careless, `${t.id} careless`).toBeLessThan(0.85);
     }
   });
 });
