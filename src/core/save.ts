@@ -1,3 +1,4 @@
+import { ensureSpecies } from "../kith/kith";
 import { EDITION } from "../edition/edition";
 import type { Kith } from "../kith/kith";
 // Saves: versioned JSON in slots. Storage is injected so tests can run without a browser.
@@ -33,6 +34,7 @@ export function migrate(raw: { version?: number } & Record<string, unknown>): Sa
   if ((d.version as number) < 2) { d.party = {}; d.version = 2; }
   if ((d.version as number) < 3) { d.gear = {}; d.coin = 0; d.version = 3; }
   if ((d.version as number) < 4) { d.kith = {}; d.version = 4; } // the game adds Ash when a save has none
+  for (const k of Object.values((d.kith ?? {}) as Record<string, { species?: string }>)) if (k?.species) ensureSpecies(k.species); // bred mixes are made again
   return d as unknown as SaveData;
 }
 

@@ -2,11 +2,12 @@
 // Kith share people's seven attributes (for kith, heart is loyalty and bond, presence is bearing), so the same
 // battle, army and check formulas in src/cast/attributes.ts work for both.
 import data from "../../data/kith/species.json";
+import { GODLEE } from "../edition/edition";
 import raising from "../../data/kith/upbringing.json";
 import world from "../../data/kith/regions.json";
 import { ATTRS, type Attrs } from "../cast/attributes";
 
-export type Kind = "base" | "regional" | "hybrid" | "unseen" | "legend" | "heir";
+export type Kind = "base" | "regional" | "hybrid" | "unseen" | "legend" | "heir" | "mix";
 export interface Family { name: string; field: string; army: string; growth: number[]; moves: string[]; look?: string; }
 export interface Recipe { parents: [string, string]; needs: string[]; hint: string; }
 /** `region` is where a base or regional species lives wild (regions.json); a regional form lives nowhere else. */
@@ -75,7 +76,26 @@ export const coatOf = (k: Kith): Coat => k.coat ?? { colour: [k.strain, k.strain
 export const shownCoat = (c: Coat): { colour: string; pattern: string } => ({ colour: dominant(COLOURS, c.colour), pattern: dominant(PATTERNS, c.pattern) });
 
 /** The families a species belongs to (two for a hybrid). */
+// ---- Mixes (God Lee): new kinds bred from critters that were bred themselves ----------------------------------
+/** Breeding makes mixes (switched on by God Lee). */
+export let MIXES = GODLEE;
+export const allowMixes = (on: boolean): void => { MIXES = on; };
+const SYL: Record<string, [string, string]> = { reedcat: ["Thorn", "pup"], wadeskin: ["Pond", "hopper"], mistwing: ["Puff", "wing"], loftbuck: ["Crag", "goat"], delver: ["Click", "beetle"],
+  brineback: ["Shell", "crab"], hearthling: ["Ember", "pup"], strider: ["Dune", "strider"], bellower: ["Boom", "ox"], gloamer: ["Glim", "moth"], treeloper: ["Root", "loper"], ironback: ["Iron", "back"] };
+/** The mix of these families (made once, then kept): a new kind with its own name, moves from each family, and growth from all. */
+export function mixFor(families: string[]): Species {
+  const fams = [...new Set(families)].filter((f) => FAMILIES[f]).sort(), id = `mix-${fams.join("-")}`;
+  if (SPECIES[id]) return SPECIES[id];
+  const syl = fams.map((f) => SYL[f] ?? [f.slice(0, 4), f.slice(-3)]);
+  const name = syl[0][0] + syl.slice(1, -1).map((x) => x[0].toLowerCase()).join("") + syl[syl.length - 1][1];
+  const moves = [...new Set(fams.flatMap((f) => Object.values(SPECIES).find((x) => x.family === f && x.kind === "base")?.moves.slice(0, 2) ?? []))];
+  return (SPECIES[id] = { id, name, kind: "mix", parents: fams as [string, string], moves, look: `A ${name.toLowerCase()}: part ${fams.join(", part ")}.` });
+}
+/** A saved critter of a mix kind: make sure its kind exists again after loading. */
+export function ensureSpecies(id: string): void { if (!SPECIES[id] && id.startsWith("mix-")) mixFor(id.slice(4).split("-")); }
+
 export function familiesOf(id: string): string[] {
+  ensureSpecies(id);
   const s = SPECIES[id]; if (!s) throw new Error(`no kith species ${id}`);
   if (s.family) return [s.family];
   return (s.parents ?? []).map((f) => f);
@@ -84,7 +104,7 @@ export function familiesOf(id: string): string[] {
 /** Growth per level for a species: its family's (the average of both for a hybrid). */
 export function growthOf(id: string): number[] {
   const fams = familiesOf(id).map((f) => FAMILIES[f].growth);
-  const kindBoost = { legend: 1.25, heir: 1.15, unseen: 1.12, regional: 1.06, hybrid: 1.05, base: 1 }[SPECIES[id].kind];
+  const kindBoost = { legend: 1.25, heir: 1.15, unseen: 1.12, regional: 1.06, hybrid: 1.05, mix: 1.08, base: 1 }[SPECIES[id].kind];
   return ATTRS.map((_, i) => (fams.reduce((n, g) => n + g[i], 0) / fams.length) * kindBoost);
 }
 
@@ -197,7 +217,7 @@ export function hybridFor(famA: string, famB: string): string | undefined {
 /** Whether a pair can breed, and why not. */
 export function canBreed(a: Kith, b: Kith): { ok: boolean; why?: string } {
   if (a.id === b.id) return { ok: false, why: "A kith can't breed with itself." };
-  if (stageOf(a.level) === "foal" || stageOf(a.level) === "yearling" || stageOf(b.level) === "foal" || stageOf(b.level) === "yearling") return { ok: false, why: "Both need to be grown." };
+  if (GODLEE ? a.level < 8 || b.level < 8 : stageOf(a.level) === "foal" || stageOf(a.level) === "yearling" || stageOf(b.level) === "foal" || stageOf(b.level) === "yearling") return { ok: false, why: GODLEE ? "Both need to be level 8 or more." : "Both need to be grown." }; // God Lee: critters grow up faster
   if (SPECIES[a.species].kind === "legend" || SPECIES[b.species].kind === "legend") return { ok: false, why: "A legend only ever sires one heir, and only after its quest." };
   // any two families will cross: every pair of families has its hybrid, and a hybrid crossed with a third family
   // gives a hybrid of that family and one of its own
@@ -254,7 +274,10 @@ export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
     // two single families: their hybrid. A hybrid crossed with a new family: now and then the hybrid breeds true,
     // otherwise a hybrid of the new family and one of its own
     const hybridParent = fa.length > 1 || fb.length > 1;
-    const cross = hybridParent && rng() < 0.3 ? undefined : crossFor(a.species, b.species, rng);
+    const all = [...new Set([...fa, ...fb])];
+    // God Lee: bred critters crossed again make a brand-new kind of three or more families (a "mix"), so breeding never runs dry
+    const mix = MIXES && hybridParent && all.length >= 3 && rng() < 0.75 ? mixFor(all).id : undefined;
+    const cross = mix ?? (hybridParent && rng() < 0.3 ? undefined : crossFor(a.species, b.species, rng));
     if (cross) species = cross;
     else {
       const sa = a.potential.reduce((n, x) => n + x, 0), sb = b.potential.reduce((n, x) => n + x, 0);

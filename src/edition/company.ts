@@ -54,9 +54,14 @@ export function critterLook(id: string, species: string): string {
   if (species === "glass-delver" || species === "mistwing") return species;
   if (CRITTERS[species]) return CRITTERS[species].look;
   if (hasPaintedFig(species)) return species; // a bred kind with its own painting (art/critters/genspecies.py)
-  const sp = SPECIES[species] as { family?: string; parents?: string[] } | undefined, fam = sp?.family ?? (sp?.parents?.[0] ? (SPECIES[sp.parents[0]] as { family?: string } | undefined)?.family : undefined);
-  return FAMILY_FIG[fam ?? ""] ?? "gl-thornpup";
+  const sp = SPECIES[species] as { family?: string; parents?: string[] } | undefined, p0 = sp?.parents?.[0];
+  const fam = sp?.family ?? (p0 && FAMILY_FIG[p0] ? p0 : p0 ? (SPECIES[p0] as { family?: string } | undefined)?.family : undefined);
+  const fig = FAMILY_FIG[fam ?? ""] ?? "gl-thornpup";
+  if (!species.startsWith("mix-")) return fig;
+  let h = 0; for (const c of species) h = (h * 31 + c.charCodeAt(0)) >>> 0; // a mix wears its own coat colour, the same every time
+  return `${fig}:${MIX_COATS[h % MIX_COATS.length]}`;
 }
+const MIX_COATS = ["#c86a3a", "#5a8ac8", "#8ac85a", "#c85aa8", "#d8c04a", "#6ac8c0", "#a86ad8", "#e08a8a"];
 /** The painting a whole family falls back to. */
 const FAMILY_FIG: Record<string, string> = { reedcat: "gl-thornpup", wadeskin: "gl-newt", mistwing: "mistwing", delver: "glass-delver", brineback: "glcrab", hearthling: "gl-hearthling",
   strider: "gl-strider", bellower: "gl-bellower", gloamer: "gl-gloamer", treeloper: "gl-treeloper", loftbuck: "gl-loftbuck", ironback: "gl-bellower" };
