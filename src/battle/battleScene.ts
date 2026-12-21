@@ -314,6 +314,7 @@ export class BattleScene implements Scene {
   private group = 0;
   private groups(u: Unit): { name: string; ks: string[] }[] {
     const all = skillsFor(this.s, u, this.book), kindOf = (k: string) => this.book[k]?.kind;
+    if (GODLEE && u.species && !u.bonded) { const items = all.filter((k) => this.s.pack[k] !== undefined && kindOf(k) === "heal"); return [{ name: "Moves", ks: all.filter((k) => !items.includes(k)) }, { name: "Items", ks: items }].filter((g) => g.ks.length); } // a critter's moves stay together
     const light = all.filter((k) => k.startsWith("god.") || kindOf(k) === "finisher");
     const charlee = all.filter((k) => !light.includes(k) && (PARTNER_MOVES.includes(k) || kindOf(k) === "call" || kindOf(k) === "art" || kindOf(k) === "song"));
     const gadgets = all.filter((k) => !light.includes(k) && !charlee.includes(k) && (kindOf(k) === "ranged" || kindOf(k) === "craft" || kindOf(k) === "stun"));
@@ -1086,7 +1087,7 @@ const REACT_COL: Record<string, string> = { "Shock Chain": "#ffe23a", "Flash Fre
 
 /** God Lee: a 16:9 window of the place's painting around where Lee stood, softened so the fighters stand out,
  *  with a darker band of ground at the bottom where they stand. */
-function paintBattleBg(g: CanvasRenderingContext2D, pw: number, ph: number): void {
+export function paintBattleBg(g: CanvasRenderingContext2D, pw: number, ph: number): void {
   const b = battleBg; if (!b.src) return;
   let cw = b.w * 0.42, chh = (cw * 9) / 16;
   if (chh > b.h) { chh = b.h; cw = (chh * 16) / 9; }

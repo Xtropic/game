@@ -254,8 +254,7 @@
  "dunehorn": {
   "file": "dunehorn.webp",
   "rig": "beast",
-  "h": 34,
-  "left": true
+  "h": 34
  },
  "emberwing": {
   "file": "emberwing.webp",

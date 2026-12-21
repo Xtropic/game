@@ -56,7 +56,7 @@ try {
   // a training trip from the ledger
   await page.evaluate(() => window.__lull.goto("gl-lighthouse", 14, 12)); await page.waitForTimeout(800);
   for (let i = 0; i < 20; i++) { const d = await ex(); if (!d.dialog && !d.busy) break; await key("Enter", 300); }
-  await key("KeyL", 600); for (let i = 0; i < 9 && (await page.evaluate(() => window.__lull.game.scenes.top.base.tab)) !== 6; i++) await key("ArrowRight", 400); // the Trips page
+  await key("KeyL", 600); for (let i = 0; i < 9 && (await page.evaluate(() => window.__lull.game.scenes.top.base.tab)) !== 7; i++) await key("ArrowRight", 400); // the Trips page (8th: after the Critter Book)
   await shot("4-trips");
   await key("Enter", 400); await key("Enter", 600); await shot("5-sent");
   const sent = await page.evaluate(() => Object.keys(window.__lull.game.flags).filter((k) => k.startsWith("exp.") && !k.startsWith("exp.done.")));

@@ -95,6 +95,10 @@ const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Geor
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 const PEN_PARTS = ["feed", "pen", "work"] as const;
+/** Names for babies born in the kennel: short, friendly, and none the same as a critter Lee already has. */
+const PET_NAMES = ["Biscuit", "Pickle", "Noodle", "Bean", "Pebble", "Sprout", "Muffin", "Button", "Toffee", "Nugget", "Waffle", "Clover", "Dumpling", "Fudge", "Jellybean", "Kipper", "Marble", "Nibbles",
+  "Parsnip", "Pudding", "Rascal", "Scamp", "Sprocket", "Tumble", "Wiggles", "Ziggy", "Crumpet", "Doodle", "Gizmo", "Hopscotch", "Turnip", "Mochi", "Nutmeg", "Pancake", "Scone", "Sherbet",
+  "Socks", "Squeak", "Taffy", "Thimble", "Tinker", "Treacle", "Wobble", "Zippy", "Bolt", "Comet", "Cosmo", "Dynamo", "Echo", "Gadget", "Rocket", "Sparky", "Widget", "Pixel", "Turbo", "Fizz"];
 
 export class BasePanel {
   readonly view = new Container();
@@ -452,9 +456,11 @@ export class BasePanel {
     this.f["base.bred.day"] = Number(this.f["base.day"] ?? 0);
     const n = Object.keys(g.kith).length, had = new Set(Object.values(g.kith).map((x) => x.species));
     const fresh = !had.has(foals[0].species) && ["hybrid", "mix"].includes(SPECIES[foals[0].species]?.kind ?? ""); // a cross nobody in the company has raised yet
-    foals.forEach((fo, i) => { const sp = spName(fo.species) ?? fo.species, k = foalToKith(fo, `foal-${fo.species}-${n + i + 1}`, `${sp} ${GODLEE ? "baby" : "foal"}`); this.host.addFoal(k); });
+    const used = new Set(Object.values(g.kith).map((x) => x.name)), petName = () => { const free = PET_NAMES.filter((x) => !used.has(x)), nm = free.length ? free[Math.floor(this.host.rng() * free.length)] : `Baby ${n + 1}`; used.add(nm); return nm; };
+    foals.forEach((fo, i) => { const sp = spName(fo.species) ?? fo.species, k = foalToKith(fo, `foal-${fo.species}-${n + i + 1}`, GODLEE ? petName() : `${sp} foal`); this.host.addFoal(k); }); // God Lee: a baby gets a pet name of its own
     const sp = spName(foals[0].species) ?? foals[0].species, stars = (p: number[]) => p.reduce((x, y) => x + y, 0);
-    this.msg = `${foals.length > 1 ? "Twins" : "A foal"}: ${sp.toLowerCase()}${foals[0].unseen ? " (never seen before!)" : fresh ? " (a new kind of kith!)" : foals[0].throwback ? " (it takes after a grandparent)" : ""}. Stars ${stars(foals[0].potential)} (parents ${stars(a.potential)} and ${stars(b.potential)}). ${foals.length > 1 ? "They join" : "It joins"} the company.`;
+    const named = foals.map((fo) => Object.values(g.kith).find((x) => x.potential === fo.potential)?.name).filter(Boolean).join(" and ");
+    this.msg = `${foals.length > 1 ? "Twins" : "A foal"}${GODLEE && named ? ` called ${named}` : ""}: ${sp.toLowerCase()}${foals[0].unseen ? " (never seen before!)" : fresh ? " (a new kind of kith!)" : foals[0].throwback ? " (it takes after a grandparent)" : ""}. Stars ${stars(foals[0].potential)} (parents ${stars(a.potential)} and ${stars(b.potential)}). ${foals.length > 1 ? "They join" : "It joins"} the company.`;
     if (foals[0].unseen || fresh) sfx.join(); else sfx.pickup();
     this.sub = "list";
   }
@@ -707,12 +713,13 @@ export class BasePanel {
       if (m && c.ok) { // say what kind of foal this pair will most likely make, and whether the company has raised one before
         const o = breedOutlook(k, m), had = new Set(Object.values(g.kith).map((x) => x.species)), nm = (x: string) => spName(x) ?? x;
         const fresh = !had.has(o.likely), pct = Math.round(o.chance * 100);
-        y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? "  NEW KIND!" : ""}${o.or.length ? `. Or: ${o.or.map(nm).join(", ")}.` : "."}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
+        y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? ". NEW KIND!" : "."}${o.or.length ? ` Or: ${o.or.map(nm).join(", ")}.` : ""}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
         y += this.text("A baby's stars come from both parents, so breed your best.", x + 10, y, fs - 3, "#9a8e78", false, w - 20).height + 6;
       }
       const onB = this.sub === "part" && this.part === 4;
       this.hit(x, y, w, fs + 16, () => { this.sub = "part"; this.part = 4; this.breedNow(); }, onB);
-      this.text(c.ok ? "Breed them (one litter a day)" : "Breed them (not this pair)", x + 10, y + 6, fs, c.ok ? (onB ? "#fff4dc" : "#e0c070") : "#8a7e68", onB);
+      const bredToday = Number(this.f["base.bred.day"] ?? -1) === Number(this.f["base.day"] ?? 0);
+      this.text(!c.ok ? "Breed them (not this pair)" : bredToday ? "Bred today: wait a day (Buildings > wait a day)" : "Breed them (one litter a day)", x + 10, y + 6, fs, c.ok ? (onB ? "#fff4dc" : "#e0c070") : "#8a7e68", onB);
       y += fs + 20;
     }
     this.text(device.taps ? "Tap a line to change it." : kb(this.sub === "part" ? "Up and Down choose, Left and Right change. Esc when done." : "Enter to change how it's raised, or to breed."), x, y + 4, fs - 2, "#9a8e78");

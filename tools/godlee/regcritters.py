@@ -16,6 +16,8 @@ INDEX = os.path.join(BATTLE, "index.json")
 SPECIES = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data/kith/species.json")))["species"]}
 # how tall each kind stands in battle (people are 54): heavy kinds bigger, small flyers smaller
 BIG = ("ironback", "bellower", "brineback", "loftbuck")
+# paintings that came out facing right despite the prompt (checked by eye): not flagged "left"
+RIGHT = {"dunehorn"}
 
 redo = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
 index = json.load(open(INDEX))
@@ -32,7 +34,7 @@ for f in sorted(os.listdir(SRC)):
     fams = s.get("parents") or [s.get("family")]
     h = 34 if any(x in BIG for x in fams) else 28
     if s["kind"] in ("legend", "heir"): h += 6
-    index[sid] = {"file": sid + ".webp", "rig": "beast", "h": h, "left": True}
+    index[sid] = {"file": sid + ".webp", "rig": "beast", "h": h, **({} if sid in RIGHT else {"left": True})}
     new.append(sid)
 json.dump(index, open(INDEX, "w"), indent=1)
 print(f"registered {len(new)}: {', '.join(new)}")

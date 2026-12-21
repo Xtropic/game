@@ -19,7 +19,6 @@ import { paintedImage } from "../battle/painted";
 const GL_KIND: Record<string, string> = {
   "gl-starwing": "Starwing: a creature nobody in Haloria has ever seen before", "gl-crab": "glass crab", "gl-puffwing": "puffwing chick",
   "gl-steamwing": "steamwing", "gl-fogbeetle": "fog beetle", "gl-foxlouse": "foxfire woodlouse", "gl-goldmoth": "gold moth",
-  "glass-delver": "click beetle", reedcat: "thornpup", "fen-wadeskin": "newt", mistwing: "sky-finch",
 };
 /** A God Lee critter's kind, in words. */
 export const glKindOf = (id: string, species: string): string => (id === "ash" ? "dog" : GL_KIND[id] ?? GL_KIND[species] ?? critterName(species)?.toLowerCase() ?? SPECIES[species]?.name.toLowerCase() ?? "critter").split(":")[0];

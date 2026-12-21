@@ -672,7 +672,7 @@ export class GameMenu {
       this.text(`Bond ${Math.round(k.bond)} / 100`, tx, y, fs, "#d8ccb4"); this.bar(tx + fs * 8, y + 5, Math.max(30, Math.min(140, tw - fs * 8)), k.bond / 100, 0xe0905a); y += fs + 8;
       if (GODLEE && m.id === "ash") { const most = 30 + 2 * Math.max(0, g.progress("rhea").level - 1); line(`Health ${Math.round(most * life)} / ${most}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       if (GODLEE) { const fl = critterFightLevel(g.flags, k.level, g.progress("rhea").level), at = { ...k, level: Math.max(k.level, fl) }, most = 26 + 2 * fl + 2 * raisedGrit(at);
-        if (fl > k.level) line(`Fights at level ${fl} beside Lee (never far behind him; a bigger kennel adds more).`, fs - 2, "#a8c0d8");
+        if (fl > k.level) line(`Fights at level ${fl} beside Lee: it keeps up with him (a bigger kennel helps), but never passes him.`, fs - 2, "#a8c0d8");
         line(`Health ${Math.round(most * life)} / ${most}${raisedGrit(at) ? ` (grit from training: +${2 * raisedGrit(at)})` : ""}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       line(`Health ${pct(life)}${life < 1 ? (GODLEE ? "  (sleep in a bed, or use an item)" : "  (rest in a town or camp, or use an item)") : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
       if (GODLEE && m.id !== "ash") { const mv = critterSkills(k.id, k.species).map((id) => (SKILLS as Record<string, { name: string; note: string }>)[id]).filter(Boolean); if (mv.length) line(`Moves: ${mv.map((x) => `${x.name} (${x.note.replace(/\.$/, "")})`).join("; ")}.`, fs - 2, "#e0c070"); }

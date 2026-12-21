@@ -81,7 +81,7 @@ export const shownCoat = (c: Coat): { colour: string; pattern: string } => ({ co
 export let MIXES = GODLEE;
 export const allowMixes = (on: boolean): void => { MIXES = on; };
 const SYL: Record<string, [string, string]> = { reedcat: ["Thorn", "pup"], wadeskin: ["Pond", "hopper"], mistwing: ["Puff", "wing"], loftbuck: ["Crag", "goat"], delver: ["Click", "beetle"],
-  brineback: ["Shell", "crab"], hearthling: ["Ember", "pup"], strider: ["Dune", "strider"], bellower: ["Boom", "ox"], gloamer: ["Glim", "moth"], treeloper: ["Root", "loper"], ironback: ["Iron", "back"] };
+  brineback: ["Shell", "crab"], hearthling: ["Ember", "paws"], strider: ["Dune", "strider"], bellower: ["Boom", "ox"], gloamer: ["Glim", "moth"], treeloper: ["Root", "loper"], ironback: ["Iron", "back"] };
 const MIX_WORD: Record<string, string> = { reedcat: "Spiky", wadeskin: "Webbed", mistwing: "Winged", loftbuck: "Horned", delver: "Digging", brineback: "Shelled",
   hearthling: "Toasty", strider: "Leggy", bellower: "Booming", gloamer: "Glowing", treeloper: "Swinging", ironback: "Plated" };
 const cap1 = (w: string): string => w[0].toUpperCase() + w.slice(1);
@@ -93,7 +93,7 @@ export function mixFor(families: string[]): Species {
   // in front ("Spiky Leggy Ironloper"), so every set of families has its own short, readable name
   const syl = fams.map((f) => SYL[f] ?? [f.slice(0, 4), f.slice(-3)]);
   const words = fams.slice(1, -1).map((f) => MIX_WORD[f] ?? cap1(f)); // five or more families: "Mega" and the first two words
-  const name = [...(words.length > 2 ? ["Mega", ...words.slice(0, 2)] : words), syl[0][0] + syl[syl.length - 1][1]].join(" ");
+  const name = [...(words.length > 2 ? ["Mega", ...words.slice(0, 2)] : words), (syl[0][0] + syl[syl.length - 1][1]).replace(/(.)\1\1/g, "$1$1")].join(" "); // "Shellloper" -> "Shelloper"
   const moves = [...new Set(fams.flatMap((f) => Object.values(SPECIES).find((x) => x.family === f && x.kind === "base")?.moves.slice(0, 2) ?? []))];
   return (SPECIES[id] = { id, name, kind: "mix", parents: fams as [string, string], moves, look: `A ${name.toLowerCase()}: part ${fams.join(", part ")}.` });
 }

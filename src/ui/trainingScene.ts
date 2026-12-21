@@ -17,6 +17,8 @@ import { sfx } from "../audio/music";
 import { CH, CW, HUD_FONT, backdrop, barFX, drawLook, getScale, ringFX, setScale, sparkFX, textFX, dustFX } from "../battle/art";
 import { GODLEE } from "../edition/edition";
 import { critterLook } from "../edition/company";
+import { paintBattleBg } from "../battle/battleScene";
+import { battleBg } from "../world/painted";
 import { paintedLook } from "../battle/painted";
 import { familiesOf, type Kith } from "../kith/kith";
 import { aptitude, type Drill, type Outcome } from "../kith/training";
@@ -123,7 +125,7 @@ class Carry implements Mini {
     for (let i = 0; i < 6; i++) { const x = ((i * 56 - this.posts) % 336 + 336) % 336 - 40; rect(g, x, 98, 3, 14, "#6a5a40"); rect(g, x - 1, 96, 5, 3, "#8a7a58"); }
     const inb = Math.abs(this.p - this.band(this.t)) < this.half();
     kith.draw(g, 112, 114, { t: T, run: T * (0.6 + this.p * 1.6), stride: 0.3 + this.p * 0.7, brace: this.sta < 0.15 });
-    rect(g, 104, 93, 15, 6, "#7a6a48", 2); rect(g, 104, 93, 15, 1.5, "#9a8a60"); // panniers
+    if (!GODLEE) { rect(g, 104, 93, 15, 6, "#7a6a48", 2); rect(g, 104, 93, 15, 1.5, "#9a8a60"); } // panniers (God Lee's painted critters are all shapes)
     // the drover's band, a meter on the right
     const mx = 222, top = 24, h = 92, b = this.band(this.t), hf = this.half();
     rect(g, mx - 6, top - 3, 16, h + 6, "rgba(20,14,10,.8)", 3);
@@ -481,7 +483,7 @@ export class TrainingScene implements Scene {
     this.sw = Math.min(w, (ah * 16) / 9); this.sh = (this.sw * 9) / 16; this.sx = Math.round((w - this.sw) / 2); this.sy = Math.round(Math.max(0, (ah - this.sh) / 2));
     const res = Math.min(2, window.devicePixelRatio || 1), pw = Math.min(1800, Math.round(this.sw * res)), ph = Math.round((pw * 9) / 16);
     this.cv.width = pw; this.cv.height = ph; this.bg.width = pw; this.bg.height = ph;
-    const bgg = this.bg.getContext("2d")!; bgg.imageSmoothingEnabled = false; bgg.drawImage(backdrop(this.d.backdrop), 0, 0, pw, ph);
+    const bgg = this.bg.getContext("2d")!; bgg.imageSmoothingEnabled = false; if (GODLEE && battleBg.src) paintBattleBg(bgg, pw, ph); else bgg.drawImage(backdrop(this.d.backdrop), 0, 0, pw, ph); // God Lee: the painted place, as in battle
     this.tex?.destroy(true); this.tex = Texture.from(this.cv); this.stage.texture = this.tex;
     this.stage.x = this.sx; this.stage.y = this.sy; this.stage.width = this.sw; this.stage.height = this.sh;
     this.back.clear().rect(0, 0, w, h).fill({ color: 0x07080d });

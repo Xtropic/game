@@ -3,6 +3,7 @@
 // people met in the districts when Lee asks them (flag recruited.<id>). Recruits travel with Lee and fight beside him
 // (up to TRAVEL_MOST, plus one critter), lead companies in army battles, and work jobs at the lighthouse.
 import data from "../../data/godlee/company.json";
+import SKILL_KIND from "../../data/battle/skills.json";
 import type { UnitDef } from "../battle/rules";
 import { CRITTERS } from "./critters";
 import { hasPaintedFig } from "../battle/painted";
@@ -54,7 +55,13 @@ export const critterSkills = (id: string, species = ""): string[] => {
   let fams: string[] = []; try { fams = familiesOf(species).filter((f) => FAMILY_SKILLS[f]); } catch { /* unknown kind */ }
   if (fams.length === 1) return FAMILY_SKILLS[fams[0]];
   if (!fams.length) return ["pounce", "nip"];
-  return [...new Set([...fams.map((f) => FAMILY_SKILLS[f][0]), FAMILY_SKILLS[fams[0]][1]])].slice(0, 3);
+  // the first move of each family, then the second ones; never two moves of the same sort (two leaps at the back row)
+  const out: string[] = [], kinds = new Set<string>();
+  for (const k of [...fams.map((f) => FAMILY_SKILLS[f][0]), ...fams.map((f) => FAMILY_SKILLS[f][1])]) {
+    const kind = (SKILL_KIND as Record<string, { kind?: string }>)[k]?.kind ?? k;
+    if (out.length < 3 && !out.includes(k) && !kinds.has(kind)) { out.push(k); kinds.add(kind); }
+  }
+  return out;
 };
 
 /** A critter's battle figure: its own painting, or its kind's. */
@@ -76,8 +83,8 @@ const FAMILY_FIG: Record<string, string> = { reedcat: "gl-thornpup", wadeskin: "
   strider: "gl-strider", bellower: "gl-bellower", gloamer: "gl-gloamer", treeloper: "gl-treeloper", loftbuck: "gl-loftbuck", ironback: "gl-bellower" };
 
 /** The level a critter fights at beside Lee: its own, but never more than 2 below Lee's, plus the kennel's bonus and
- *  the meteorite's. Its attributes and health are worked out at this level. */
-export const critterFightLevel = (f: Flags, level: number, leeLevel: number): number => Math.max(level, leeLevel - 2) + kennelBonus(f) + (f["have.tr-meteorite"] ? 2 : 0);
+ *  the meteorite's, up to Lee's own level (a critter that has outgrown him keeps its own). Its attributes and health are worked out at this level. */
+export const critterFightLevel = (f: Flags, level: number, leeLevel: number): number => Math.max(level, Math.min(leeLevel, Math.max(level, leeLevel - 2) + kennelBonus(f) + (f["have.tr-meteorite"] ? 2 : 0))); // never above Lee (critter audit 01)
 
 /** A recruit's own attributes at a level. */
 export const recruitAttrs = (id: string, level: number): Attrs => attrsAt(PEOPLE[id] ? id : "rhea", level);
