@@ -11862,8 +11862,16 @@
     "text": "Big Bertram, the strongest man in Puddlebrook, watches it go. His chin starts to wobble. Then his shoulders. Then all of him."
    },
    {
+    "say": "mayor",
+    "text": "\"Well! Bertram's lantern has, er, left the contest. So the highest lantern still over the square is... the one Mr Pottle let go of! Look, it's still going up! Mr Pottle wins the Golden Wick!\""
+   },
+   {
+    "say": "pottle",
+    "text": "\"Hmm!\""
+   },
+   {
     "say": "bertram",
-    "text": "\"Six years. SIX Golden Wicks. And now it's gone to the moon.\""
+    "text": "\"Six years. SIX Golden Wicks. My lantern's gone to the moon, and the Wick's gone to Mr Pottle.\""
    },
    {
     "say": "",
