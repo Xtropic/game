@@ -4,6 +4,8 @@
 // With a controller (or the arrow keys) everything works without pointing: in the council the D-pad moves between
 // the buttons and A presses one; on the field the stick moves a cursor over the ground, A on one of yours chooses it,
 // A on the ground or on theirs sends the order; X pauses, RB / LB pick the next or last company, Y holds, LT speed.
+import { GODLEE } from "../edition/edition";
+import { RECRUIT } from "../edition/company";
 import { keyFor, padState } from "../core/input";
 import { device } from "../core/device";
 import { DragScroll } from "../ui/scroll";
@@ -274,7 +276,10 @@ export class ArmyScene implements Scene {
     // morale and strength under the company
     const w = c * 1.6, y = co.y * c + c * 0.9;
     m.rect(co.x * c - w / 2, y, w, 3).fill({ color: 0x1a1410, alpha: 0.8 }).rect(co.x * c - w / 2, y, w * Math.max(0, co.morale / co.maxMorale), 3).fill({ color: co.side === "ours" ? 0xc8d8f0 : 0xf0c8b8, alpha });
-    if (this.cell >= 14 || co.id === this.sel) this.tag(`${k.name[0]} ${Math.round(co.men)}`, co.x * c, y + c * 0.55, co.side === "ours" ? 0xd8e8ff : 0xffd8c8);
+    if (this.cell >= 14 || co.id === this.sel) { // who leads it (ours) or what it is (theirs), and how many are on their feet
+      const lead = co.side === "ours" ? (co.officer === this.hero.id ? this.hero.name : RECRUIT[co.officer ?? ""]?.short ?? this.pool.find((p) => p.id === co.officer)?.name) : undefined;
+      this.tag(GODLEE ? `${lead ?? k.name} ${Math.round(co.men)}` : `${k.name[0]} ${Math.round(co.men)}`, co.x * c, y + c * 0.55, co.side === "ours" ? 0xd8e8ff : 0xffd8c8);
+    }
   }
 
   private drawHud(): void {
