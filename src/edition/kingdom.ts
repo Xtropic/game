@@ -38,6 +38,12 @@ export const REALMS: Realm[] = [
   { id: "dune-fort", name: "Dune Fort", fort: 14, income: 12, next: ["sunmarch"], blurb: "A fort half buried in sand, with very hot soldiers inside." },
   { id: "ice-fort", name: "Ice Fort", fort: 16, income: 12, next: ["frostmoor"], blurb: "The Armada's last fort, out on the frozen steppe." },
 ];
+/** Where each realm sits on Lee's map of Haloria (public-godlee/map/haloria.webp), as a share of its width and height. */
+export const MAP_AT: Record<string, [number, number]> = {
+  lighthouse: [0.196, 0.259], puddlebrook: [0.196, 0.715], greyford: [0.26, 0.63], cloudspire: [0.298, 0.353], clanghammer: [0.483, 0.383],
+  tidewhistle: [0.492, 0.9], emberglen: [0.762, 0.694], sunmarch: [0.658, 0.82], frostmoor: [0.533, 0.2],
+  "grey-watch": [0.39, 0.39], "grey-harbour": [0.233, 0.855], "cinder-fort": [0.8, 0.643], "dune-fort": [0.667, 0.87], "ice-fort": [0.61, 0.196],
+};
 export const REALM: Record<string, Realm> = Object.fromEntries(REALMS.map((r) => [r.id, r]));
 /** Walls: their cost in coin, by level. */
 export const WALL_COST = [0, 60, 150];

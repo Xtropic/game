@@ -9,7 +9,7 @@
 //   Make      what the workshop and the infirmary make each day
 //   Roads     kith expeditions: send a kith staying here off after one goal (a rare thing, or a technique)
 // Keys as in the menu: Left/Right change page, Up/Down move, Enter picks, Esc steps back or closes. All tappable.
-import { Container, Graphics, Text } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import { keyFor, padState, type Input } from "../core/input";
 import { device, kb, say } from "../core/device";
@@ -62,10 +62,12 @@ export interface BaseHost {
 import { GODLEE } from "../edition/edition";
 import { RECRUIT, critterSkills } from "../edition/company";
 import SKILL_BOOK from "../../data/battle/skills.json";
-import { MARCH_COST, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, defence, garrisonOf, kingdomOpen, marchOf, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
+import { MAP_AT, MARCH_COST, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, defence, garrisonOf, kingdomOpen, marchOf, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
 import { critterName } from "../edition/critters";
 /** A kind of critter as the player knows it: its Haloria name in God Lee. */
 const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
+/** Lee's map of Haloria for the Kingdom page, loaded the first time it is shown. */
+let KINGDOM_MAP: Texture | null = null, KINGDOM_LOADING = false;
 const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads", "Kingdom", "Buddies"] as const;
 // God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
 const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Buddies", "Train", "Roads"] : ALL_TABS.filter((t) => t !== "Kingdom" && t !== "Buddies");
@@ -319,6 +321,16 @@ export class BasePanel {
     this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No realms stand with the lighthouse yet.");
     const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
     let y = b.y;
+    // Lee's map of Haloria: gold for the lighthouse's realms, red for the Armada's, a ring round the one picked, an arrow for a march
+    const mw = Math.min(w, 560), mh = Math.round(mw * 0.708);
+    if (KINGDOM_MAP) {
+      const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp);
+      const g = new Graphics(), at = (id: string): [number, number] => [x + (MAP_AT[id]?.[0] ?? 0.5) * mw, y + (MAP_AT[id]?.[1] ?? 0.5) * mh];
+      if (m) { const [ax, ay] = at(m.from), [bx, by] = at(m.to); g.moveTo(ax, ay).lineTo(bx, by).stroke({ color: 0xd04020, width: 4, alpha: 0.9 }); }
+      for (const q of rs) { const [px, py] = at(q.id), mine = owner(f, q.id) === "lee"; g.circle(px, py, q.fort ? 5 : 7).fill({ color: mine ? 0xf0c040 : 0xc03020 }).stroke({ color: 0x1a1208, width: 2 }); if (q.id === r.id) g.circle(px, py, 12).stroke({ color: 0xffffff, width: 3 }); }
+      this.view.addChild(g);
+    } else if (!KINGDOM_LOADING) { KINGDOM_LOADING = true; Assets.load<Texture>(`${import.meta.env.BASE_URL}map/haloria.webp`).then((t) => { KINGDOM_MAP = t; if (this.open) this.draw(); }).catch(() => {}); }
+    y += mh + 8;
     y += this.text(r.name, x, y, fs + 5, "#fff4dc", true, w).height + 4;
     y += this.text(r.blurb, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
     if (!kingdomOpen(f)) { this.text("Lee is far from home just now. The realms look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }

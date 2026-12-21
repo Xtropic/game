@@ -87,7 +87,7 @@ If you are given a previous audit, first verify each of its fixes (PASS/FAIL wit
 Never repeat a finding as new if an earlier report already has it: mark it STILL OPEN.
 
 ## Housekeeping
-Close every browser you open (browser.close() in a finally block) and kill any chrome-headless-shell you started
+Close every browser you open (browser.close() in a finally block). NEVER use a broad `pkill`/`killall` (other test runs and the voice recorder share this machine): only kill processes by the PIDs you started, and kill any chrome-headless-shell you started
 before you finish: a stray browser eats the CPU the voice recorder needs. Don't rebuild while another build runs.
 Voices: family lines are being recorded in the background (public-godlee/vo); a build may only have some of them.
 Don't judge missing voice lines as a bug, but do judge the voices you can hear in published lines (file names in
