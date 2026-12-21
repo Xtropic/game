@@ -18,7 +18,7 @@ import { ATTRS, attrsAt, jobSkill, type Attrs, type Job } from "../cast/attribut
 import { KEEPSAKES, TIERS, canReforge, keepsake, reforge, weaponName, type Loadout } from "../gear/weapons";
 import { ITEMS } from "../gear/items";
 import { teach } from "../guide/guideScene";
-import { SPECIES, breedLitter, breedOutlook, canBreed, foalToKith, kithAttrs, trainCap, type Kith } from "../kith/kith";
+import { SECRETS, SPECIES, breedLitter, breedOutlook, canBreed, foalToKith, secretsFor, kithAttrs, trainCap, type Kith } from "../kith/kith";
 import { SOURCES, readKith } from "../kith/upbringing";
 import { sfx } from "../audio/music";
 import { EXPEDITIONS, away, awayIds, cannotSend, odds, send } from "../kith/expedition";
@@ -40,6 +40,8 @@ export interface BaseHost {
   armed(): string[];
   /** A foal born in the pens joins the company. */
   addFoal(k: Kith): void;
+  /** God Lee: a parent leaves for good once its baby is born. */
+  retireKith(id: string): void;
   rng(): number;
   /** Lets a day pass at Thornwick; returns what happened. */
   passDay(): string;
@@ -65,14 +67,14 @@ import SKILL_BOOK from "../../data/battle/skills.json";
 import { fogTexture, mapSeen } from "./mapFog";
 import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
 import { CRITTERS, critterName } from "../edition/critters";
-import { LORE, familyLore, kindLore } from "../kith/lore";
+import { LORE, PET_NAMES, familyLore, kindLore } from "../kith/lore";
 import { FOOD } from "../kith/befriend";
 import { paintedImage } from "../battle/painted";
 /** A kind of critter as the player knows it: its Haloria name in God Lee. */
 const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
 /** Lee's map of Haloria for the Kingdom page, loaded the first time it is shown. */
 /** The story's own one-of-a-kind critters (Pinch the glass crab, Glim the gold moth...): not filed under an everyday kind in the Book. */
-const storyOne = (id: string): boolean => !!LORE.named[id] && id !== "gl-starter";
+const storyOne = (id: string): boolean => ["gl-fogbeetle", "gl-foxlouse", "gl-goldmoth", "gl-starwing"].includes(id); // their kind doesn't match any everyday kind
 /** Critter Book pictures, made once each from the battle paintings. */
 const BOOK_TEX = new Map<HTMLImageElement, Texture>();
 let KINGDOM_MAP: Texture | null = null, KINGDOM_LOADING = false;
@@ -98,10 +100,6 @@ const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Geor
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 const PEN_PARTS = ["feed", "pen", "work"] as const;
-/** Names for babies born in the kennel: short, friendly, and none the same as a critter Lee already has. */
-const PET_NAMES = ["Biscuit", "Pickle", "Noodle", "Bean", "Pebble", "Sprout", "Muffin", "Button", "Toffee", "Nugget", "Waffle", "Clover", "Dumpling", "Fudge", "Jellybean", "Kipper", "Marble", "Nibbles",
-  "Parsnip", "Pudding", "Rascal", "Scamp", "Sprocket", "Tumble", "Wiggles", "Ziggy", "Crumpet", "Doodle", "Gizmo", "Hopscotch", "Turnip", "Mochi", "Nutmeg", "Pancake", "Scone", "Sherbet",
-  "Socks", "Squeak", "Taffy", "Thimble", "Tinker", "Treacle", "Wobble", "Zippy", "Bolt", "Comet", "Cosmo", "Dynamo", "Echo", "Gadget", "Rocket", "Sparky", "Widget", "Pixel", "Turbo", "Fizz"];
 
 export class BasePanel {
   readonly view = new Container();
@@ -112,6 +110,11 @@ export class BasePanel {
   private part = 0; // pens: which of feed/pen/work; forge: branch choice
   private sub: "list" | "part" | "branch" | "road" | "train" | "realm" = "list";
   private mate = 0; // pens: index among the other kith here
+  /** What Lee has done on this page so far, for the hands-on tutorial (coach). */
+  private coachEvt = new Set<string>();
+  private coachTab = -1;
+  /** The pair waiting for a second press to breed (God Lee: the parents leave). */
+  private confirmBreed = "";
   private msg = "";
   /** The highlighted row drawn last (content y and height), scrolled into view after drawing. */
   private focusSpan: [number, number] | null = null;
@@ -147,12 +150,13 @@ export class BasePanel {
     const ok = inp.wasPressed("confirm"), back = inp.wasPressed("cancel");
     if (!(up || down || left || right || ok || back)) return true;
     this.msg = "";
+    if (up || down) this.coachEvt.add("moved");
     const n = this.rows();
     if (this.sub === "part") {
       const parts = this.canBreedHere() ? 5 : 3;
       if (up) this.part = (this.part + parts - 1) % parts; else if (down) this.part = (this.part + 1) % parts;
       else if (this.part === 4 && ok) this.breedNow();
-      else if (this.part === 3 && (left || right || ok)) { const n = Math.max(1, this.others().length); this.mate = (this.mate + (left ? n - 1 : 1)) % n; }
+      else if (this.part === 3 && (left || right || ok)) { const n = Math.max(1, this.others().length); this.mate = (this.mate + (left ? n - 1 : 1)) % n; this.coachEvt.add("mate"); }
       else if (this.part < 3 && (left || right || ok)) this.cyclePen(right || ok ? 1 : -1);
       else if (back) this.sub = "list";
     } else if (this.sub === "train") {
@@ -272,6 +276,49 @@ export class BasePanel {
     this.msg = `Reforged for ${out.cost} coin: ${weaponName(id, out.loadout)}.`; sfx.pickup();
   }
 
+  // ---- God Lee's hands-on critter tutorials (Mathew 21 Dec: "you should have to have a fun play session of that part
+  // of the tutorial so that they find out how it works"). The first time on each critter page, a "Try it" box gives one
+  // short step at a time and moves on only when Lee has done it; it comes back until he finishes (flag coach.<page>).
+  private coachSteps(): { text: string; done: () => boolean }[] | null {
+    const ev = (e: string) => () => this.coachEvt.has(e), here = this.host.kithHere().length, g = this.host.game;
+    switch (TABS[this.tab]) {
+      case "Pens": return here ? [
+        { text: say("Up and Down pick a critter. Press Down.", "Tap a critter to pick it."), done: ev("moved") },
+        { text: say(`Press ${keyFor("confirm")} to look after the one you picked.`, "Tap it again to look after it."), done: () => this.sub === "part" },
+        { text: say("Left and Right change what it eats. Try it! Food shapes how it grows.", "Tap its food to change it."), done: ev("cycled") },
+        ...(this.canBreedHere() && this.others().length ? [{ text: say("Go Down to Breed with, and pick a partner with Left and Right.", "Tap Breed with to pick a partner."), done: ev("mate") }] : []),
+        { text: say(`Press ${keyFor("cancel")} when you're done.`, "Tap the list to go back."), done: () => this.sub === "list" && this.coachEvt.has("cycled") },
+      ] : null;
+      case "Train": return here ? [
+        { text: say(`Press ${keyFor("confirm")} on a critter to train it.`, "Tap a critter to train it."), done: () => this.sub === "train" },
+        { text: say(`Go Down to a drill and press ${keyFor("confirm")} to play it yourself!`, "Tap a drill to play it."), done: ev("drill") },
+      ] : null;
+      case "Buddies": return Object.keys(g.kith).some((k) => k !== "ash") ? [
+        { text: say(`Press ${keyFor("confirm")} on Lee to give him a critter. It fights right beside him.`, "Tap Lee to give him a critter."), done: () => !!this.f["buddy.rhea"] },
+      ] : null;
+      case "Roads": return here ? [
+        { text: say(`Press ${keyFor("confirm")} on a trip that is open.`, "Tap a trip that is open."), done: () => this.sub === "road" },
+        { text: say(`Pick who goes and press ${keyFor("confirm")} to send them off.`, "Tap a critter to send it."), done: ev("send") },
+      ] : null;
+      case "Book": return [
+        { text: say("Go Down to a ??? to see a hint about where to find it.", "Tap a ??? for a hint."), done: () => !this.bookSeen(this.bookKinds()[this.i] ?? "") && this.coachEvt.has("moved") },
+      ];
+      default: return null;
+    }
+  }
+  private drawCoach(x0: number, fy: number, W: number, fs: number): void {
+    if (!GODLEE) return;
+    const page = TABS[this.tab];
+    if (this.coachTab !== this.tab) { this.coachTab = this.tab; this.coachEvt.clear(); }
+    if (this.f[`coach.${page}`]) return;
+    const steps = this.coachSteps(); if (!steps) return;
+    const at = steps.findIndex((st) => !st.done());
+    if (at < 0) { this.f[`coach.${page}`] = true; this.msg = `You've got it! That's how the ${TAB_NAMES[page].toLowerCase()} page works.`; sfx.join(); return; }
+    const t = this.text(`Try it (${at + 1} of ${steps.length}): ${steps[at].text}`, 0, 0, fs, "#fff4b0", true, W - 60);
+    const h = t.height + 14, y = fy - h - 10, box = new Graphics().roundRect(x0 + 18, y, W - 36, h, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x0 + 18, y, W - 36, h, 8).stroke({ color: 0xffd860, width: 2 });
+    this.view.removeChild(t); this.view.addChild(box, t); t.x = x0 + 30; t.y = y + 7;
+  }
+
   // ---- God Lee's Critter Book: every kind, found or not, with its lore (kith/lore.ts) ----------------------------
   /** Every kind in the book: the wild kinds family by family, then every bred kind, then any mixes the company has met. */
   private bookKinds(): string[] {
@@ -281,7 +328,7 @@ export class BasePanel {
     const wild = Object.keys(CRITTERS).sort((a, b) => fam(a) - fam(b));
     const bred = Object.values(SPECIES).filter((x) => x.kind === "hybrid").map((x) => x.id).sort((a, b) => fam(a) - fam(b) || a.localeCompare(b));
     const mixes = [...met].filter((x) => x.startsWith("mix-")).sort();
-    return [...wild, ...bred, ...mixes];
+    return [...wild, ...bred, ...SECRETS.map((x) => x.id), ...mixes]; // secret critters: ??? with a riddle until one is born
   }
   private bookSeen(sp: string): "own" | "met" | "" {
     if (Object.values(this.host.game.kith).some((k) => k.id !== "ash" && !storyOne(k.id) && k.species === sp)) return "own";
@@ -289,7 +336,7 @@ export class BasePanel {
   }
   private drawBook(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const kinds = this.bookKinds(), seen = kinds.map((sp) => this.bookSeen(sp)), g = this.host.game;
-    const famName = (sp: string) => { const f = CRITTERS[sp]?.family ?? (SPECIES[sp]?.parents?.length ? "" : SPECIES[sp]?.family) ?? ""; return LORE.families[f]?.name ?? (SPECIES[sp]?.kind === "mix" ? "Mix" : "Bred kind"); };
+    const famName = (sp: string) => { if (SECRETS.some((x) => x.id === sp)) return "Secret critter"; const f = CRITTERS[sp]?.family ?? (SPECIES[sp]?.parents?.length ? "" : SPECIES[sp]?.family) ?? ""; return LORE.families[f]?.name ?? (SPECIES[sp]?.kind === "mix" ? "Mix" : "Bred kind"); };
     this.list(kinds.map((sp, i) => ({ label: seen[i] ? `${seen[i] === "own" ? "\u2714 " : ""}${spName(sp) ?? sp}` : "???", sub: seen[i] === "own" ? `${famName(sp)} · in your kennel` : seen[i] ? `${famName(sp)} · seen in the wild` : famName(sp) })), b, listW, fs, "");
     const sp = kinds[this.i]; if (!sp) return;
     const x = b.x + listW + 18, w = b.w - listW - 18, st = seen[this.i], found = seen.filter(Boolean).length, owned = seen.filter((v) => v === "own").length;
@@ -299,7 +346,8 @@ export class BasePanel {
     const famOne = (f: string) => LORE.families[f]?.name.replace(/s$/, "").toLowerCase() ?? f;
     if (!st) { // not found yet: a hint of where to look, or what to breed
       y += this.text("???", x, y, fs + 6, "#8a7e68", true).height + 6;
-      const hint = where ? `Lives in ${where.join(" and ")}. Look for rustling grass there.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
+      const sec = SECRETS.find((x) => x.id === sp);
+      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for rustling grass there.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
       this.text(hint, x, y, fs - 1, "#bfae8e", false, w); return;
     }
     // its painting, its name, its lore
@@ -432,6 +480,7 @@ export class BasePanel {
   }
 
   private sendOff(): void {
+    this.coachEvt.add("send");
     const e = EXPEDITIONS[this.i], id = this.host.kithHere()[this.part], k = id ? this.host.game.kith[id] : undefined; if (!e || !k) return;
     const no = cannotSend(this.f, k, e, reachable(this.f, e.land));
     if (no) { this.msg = no; sfx.bump(); return; }
@@ -445,6 +494,7 @@ export class BasePanel {
   }
   /** A row on the Training page: 0 spends time with the kith; a drill row attends it (Enter) or sets it as the daily drill (Left/Right). */
   private trainRow(daily: boolean): void {
+    if (!daily && this.part > 0) this.coachEvt.add("drill");
     const g = this.host.game, id = this.host.kithHere()[this.i], k = id ? g.kith[id] : undefined; if (!k) return;
     if (this.part === 0) { const r = spendTime(this.f, k); this.msg = r.line; if (r.ok) sfx.heal(); else sfx.bump(); return; }
     const d = DRILLS[this.part - 1], lv = levelOf(this.f, PENS_AT);
@@ -468,7 +518,10 @@ export class BasePanel {
     const c = canBreed(a, b); if (!c.ok) { this.msg = c.why ?? ""; sfx.bump(); return; }
     const done = Number(this.f["base.bred.day"] ?? -1) === Number(this.f["base.day"] ?? 0);
     if (done) { this.msg = "The pens have had one litter today. Let a day pass."; return; }
-    const foals = breedLitter(a, b, { rng: () => this.host.rng(), place: GODLEE ? "lighthouse" : "thornwick", wing: levelOf(this.f, PENS_AT) });
+    const pair = `${a.id}+${b.id}`;
+    if (GODLEE && this.confirmBreed !== pair) { this.confirmBreed = pair; this.msg = `${a.name} and ${b.name} will go off to live happily in the wild meadows once their baby is born, and won't come back.${LORE.named[a.id] || LORE.named[b.id] ? " A story friend's baby is extra strong, with a rare gift." : ""} Press again to breed them.`; sfx.bump(); return; }
+    this.confirmBreed = "";
+    const foals = breedLitter(a, b, { rng: () => this.host.rng(), place: GODLEE ? "lighthouse" : "thornwick", wing: levelOf(this.f, PENS_AT), light: Number(this.f.glLight ?? 0), items: Object.keys(this.f).filter((x) => x.startsWith("have.") && this.f[x]).map((x) => x.slice(5)) });
     if (!foals.length) { this.msg = "They won't take to each other."; return; }
     this.f["base.bred.day"] = Number(this.f["base.day"] ?? 0);
     const n = Object.keys(g.kith).length, had = new Set(Object.values(g.kith).map((x) => x.species));
@@ -478,11 +531,13 @@ export class BasePanel {
     const sp = spName(foals[0].species) ?? foals[0].species, stars = (p: number[]) => p.reduce((x, y) => x + y, 0);
     const named = foals.map((fo) => Object.values(g.kith).find((x) => x.potential === fo.potential)?.name).filter(Boolean).join(" and ");
     this.msg = `${foals.length > 1 ? "Twins" : "A foal"}${GODLEE && named ? ` called ${named}` : ""}: ${sp.toLowerCase()}${foals[0].unseen ? " (never seen before!)" : fresh ? " (a new kind of kith!)" : foals[0].throwback ? " (it takes after a grandparent)" : ""}. Stars ${stars(foals[0].potential)} (parents ${stars(a.potential)} and ${stars(b.potential)}). ${foals.length > 1 ? "They join" : "It joins"} the company.`;
+    if (GODLEE) { this.host.retireKith(a.id); this.host.retireKith(b.id); this.msg += ` ${a.name} and ${b.name} have gone to the wild meadows.`; this.i = 0; } // God Lee: the parents leave (Mathew 21 Dec)
     if (foals[0].unseen || fresh) sfx.join(); else sfx.pickup();
     this.sub = "list";
   }
 
   private cyclePen(d: number): void {
+    this.coachEvt.add("cycled");
     const id = this.host.kithHere()[this.i]; if (!id) return;
     const lv = levelOf(this.f, PENS_AT), part = PEN_PARTS[this.part], list = penChoices(lv)[part], now = penPlan(this.f, id, lv)[part];
     setPenPlan(this.f, id, part, list[(list.indexOf(now) + d + list.length) % list.length]); sfx.bump();
@@ -567,7 +622,7 @@ export class BasePanel {
     const st = this.text(status, x0 + 16, squeeze ? help.y - 2 : help.y + help.height + 6, fs - 2, "#e0c070", true, W - 32);
     const top = st.y + st.height + 12;
     this.view.addChild(new Graphics().rect(x0 + 12, top - 6, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
-    const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : 46;
+    const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : 46 + (GODLEE ? Math.max(0, Math.ceil(this.msg.length / 110) - 1) * Math.round(fs * 1.35) : 0); // a long day report gets the room it needs
     let body = { x: x0 + 14, y: top, w: W - 28, h: y0 + H - footH - top };
     let listW = Math.round(small ? Math.min(160, body.w * 0.42) : Math.min(260, body.w * 0.33));
     if (this.tab !== this.lastPage) { this.lastPage = this.tab; this.scroller.reset(); }
@@ -600,6 +655,7 @@ export class BasePanel {
     if (this.focusSpan && !device.taps) this.scroller.show(this.focusSpan[0], this.focusSpan[1]); // keys and pads: the highlighted row is always in view
     for (const k of listKids) this.view.addChild(k);
     const fy = y0 + H - footH + 4;
+    this.drawCoach(x0, fy, W, fs);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     if (this.msg) this.text(this.msg, x0 + 16, fy, fs, "#cfe8b0", false, W - 32);
     const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + (touch ? 32 : 22), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16;
@@ -730,8 +786,10 @@ export class BasePanel {
       if (m && c.ok) { // say what kind of foal this pair will most likely make, and whether the company has raised one before
         const o = breedOutlook(k, m), had = new Set(Object.values(g.kith).map((x) => x.species)), nm = (x: string) => spName(x) ?? x;
         const fresh = !had.has(o.likely), pct = Math.round(o.chance * 100);
-        y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? ". NEW KIND!" : "."}${o.or.length ? ` Or: ${o.or.map(nm).join(", ")}.` : ""}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
-        y += this.text("A baby's stars come from both parents, so breed your best.", x + 10, y, fs - 3, "#9a8e78", false, w - 20).height + 6;
+        const secret = GODLEE && secretsFor(k, m, { rng: Math.random, light: Number(f.glLight ?? 0), items: Object.keys(f).filter((x) => x.startsWith("have.") && f[x]).map((x) => x.slice(5)) }).some((x) => x.parents[0] !== "any" || x.parents[1] !== "any");
+        if (secret) y += this.text("Likely baby: ???  Something about these two feels special...", x + 10, y, fs - 2, "#e8c8ff", true, w - 20).height + 4; // a secret critter is possible: say nothing more (Mathew 21 Dec)
+        else y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? ". NEW KIND!" : "."}${o.or.length ? ` Or: ${o.or.map(nm).join(", ")}.` : ""}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
+        y += this.text(GODLEE ? "A baby's stars come from both parents, and the more they were trained, the more it can grow." : "A baby's stars come from both parents, so breed your best.", x + 10, y, fs - 3, "#9a8e78", false, w - 20).height + 6;
       }
       const onB = this.sub === "part" && this.part === 4;
       this.hit(x, y, w, fs + 16, () => { this.sub = "part"; this.part = 4; this.breedNow(); }, onB);
@@ -789,14 +847,14 @@ export class BasePanel {
 
   private drawRoads(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const f = this.f, g = this.host.game;
-    this.list(EXPEDITIONS.map((e) => ({ label: e.name, sub: !reachable(f, e.land) ? "The way isn't open yet" : f[`exp.done.${e.id}`] ? `Done once · ${e.days} day${e.days > 1 ? "s" : ""}` : `${e.days} day${e.days > 1 ? "s" : ""} · tests ${e.test}` })), b, listW, fs, "");
+    this.list(EXPEDITIONS.map((e) => ({ label: e.name, sub: !reachable(f, e.land) ? "The way isn't open yet" : f[`exp.done.${e.id}`] ? `Done once · ${e.days} day${e.days > 1 ? "s" : ""}` : `${e.days} day${e.days > 1 ? "s" : ""} · tests ${cap(e.test)}` })), b, listW, fs, "");
     const e = EXPEDITIONS[this.i]; if (!e) return;
     const x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     y += this.text(e.name, x, y, fs + 5, "#fff4dc", true, w).height + 6;
     y += this.text(e.text, x, y, fs, "#d8ccb4", false, w).height + 6;
     y += this.text(`Goal: ${e.goal.text}${f[`exp.done.${e.id}`] ? " (already met once; going again still trains it)" : ""}`, x, y, fs - 1, "#e0c070", false, w).height + 4;
-    y += this.text(`On the way it gets better at ${e.test}, pass or fail. Needs level ${e.minLevel}.`, x, y, fs - 2, "#bfae8e", false, w).height + 4;
+    y += this.text(`On the way it gets better at ${cap(e.test)}, pass or fail. Needs level ${e.minLevel}.`, x, y, fs - 2, "#bfae8e", false, w).height + 4;
     if (GODLEE && e.finds?.length) y += this.text(`Wild critters there: ${e.finds.map((sp) => spName(sp) ?? sp).join(", ")}. Now and then one follows your critter home!`, x, y, fs - 2, "#b8e0a0", false, w).height + 10;
     const gone = awayIds(f);
     if (gone.length) { y += this.text(`On the road now: ${gone.map((id) => { const a = away(f, id); return `${g.kith[id]?.name ?? id} (${a?.exp.name.toLowerCase()}, ${a?.left} day${a?.left === 1 ? "" : "s"} left)`; }).join("; ")}.`, x, y, fs - 2, "#a8c0d8", false, w).height + 8; }

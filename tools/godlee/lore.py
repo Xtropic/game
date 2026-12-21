@@ -60,7 +60,7 @@ KINDS = {  # the wild kinds Lee can find (tools/godlee/critters.py KINDS)
     "sand-brineback": "A pale shell crab that digs into the sand in a blink, leaving only its eyes on stalks sticking out.",
     "cinder-hearthling": "The cinder pup of Emberglen, warm as a teapot and just as stubborn about being moved.",
     "dune-strider": "A sandy strider of the dunes, so fast it's gone before you've finished saying 'look'.",
-    "snow-strider": "A white strider of the frozen moor. It grows wide, flat pads under its front hooves, like snowshoes, so it never slips on ice, and it knows it.",
+    "snow-strider": "A white strider of the frozen moor. It skims across the ice on wide, flat hoof-plates like little skis, so it never slips, and it knows it.",
     "cliff-bellower": "A shaggy bellower of the cold cliffs. Its boom rolls across the frozen lake and comes back three times.",
     "plateau-ironback": "An ironback of the high plateau, grey and heavy. It moves slowly, but nothing moves it.",
     "dusk-gloamer": "A glimmer that wakes at dusk and lights up purple. It visits the same flowers every night, in the same order.",
@@ -88,6 +88,39 @@ NAMED = {  # what happened in the story, from the player's side (tools/godlee/pa
     "gl-starwing": "Starwing hatched from the star-stone Charlee kept warm under his paws all that time. It was never a stone at all: it was the biggest egg in the world.",
 }
 STARTERS = {"Clicker": "a click beetle", "Bramble": "an orphan thornpup", "Newtly": "a newt that can regrow a lost leg", "Updraft": "a little flier that rides warm air without flapping"}
+
+# Secret critters (Mathew 21 Dec): only breeding makes them, only with the right parents and circumstances, and even
+# then rarely. parents: two family ids (or "any"); needs: what must also be true (src/kith/kith.ts secretNeeds);
+# chance: how often it happens when everything is right. coat: the colour their family's figure is painted in.
+SECRETS = [
+    dict(id="sx-glimmerpaw", name="Glimmerpaw", family="reedcat", parents=["reedcat", "reedcat"], needs=["bond:100"], chance=0.12, coat="#e8d8ff",
+         lore="A thornpup whose spines glitter like frost on a clear night. Only two thornpups that love Lee completely can have one.",
+         hint="Two thornpups who trust Lee with all their hearts..."),
+    dict(id="sx-thunderpuff", name="Thunderpuff", family="mistwing", parents=["mistwing", "bellower"], needs=["temper:bold"], chance=0.12, coat="#9ab0e8",
+         lore="A puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",
+         hint="A puffwing and a bellower, both of them bold..."),
+    dict(id="sx-goldclick", name="Goldclick", family="delver", parents=["delver", "delver"], needs=["trained:might"], chance=0.12, coat="#f0c850",
+         lore="A click beetle with a shell like polished gold. Miners say it only hatches to parents who worked as hard as they could.",
+         hint="Two click beetles trained as strong as they can be..."),
+    dict(id="sx-prismhopper", name="Prismhopper", family="wadeskin", parents=["wadeskin", "gloamer"], needs=["light:3"], chance=0.12, coat="#a8f0e0",
+         lore="A pond hopper that splits light into rainbows on its back. It is said to appear only once Lee's own light has grown bright.",
+         hint="A pond hopper and a glimmer, once Lee's light shines in every colour..."),
+    dict(id="sx-magmacrab", name="Magma crab", family="brineback", parents=["brineback", "hearthling"], needs=["level:20"], chance=0.12, coat="#ff7a3a",
+         lore="A shell crab whose shell glows orange like cooling lava. Only seasoned parents, grown big and strong, can have one.",
+         hint="A shell crab and a cinder pup, both grown up and experienced..."),
+    dict(id="sx-frostwhisker", name="Frostwhisker", family="reedcat", parents=["strider", "reedcat"], needs=["temper:gentle"], chance=0.12, coat="#dff4ff",
+         lore="A pale cat that leaves a little frost wherever it sleeps. Gentle parents, they say, give it its gentle cold.",
+         hint="A strider and a thornpup, both gentle souls..."),
+    dict(id="sx-oakbeard", name="Oakbeard", family="treeloper", parents=["treeloper", "loftbuck"], needs=["level:30"], chance=0.12, coat="#8a6a3a",
+         lore="A root loper with a beard of moss and bark. It is as old as a tree on the day it is born, and twice as wise.",
+         hint="A root loper and a crag goat, both very old and wise..."),
+    dict(id="sx-starplate", name="Starplate", family="ironback", parents=["ironback", "any"], needs=["item:tr-meteorite"], chance=0.15, coat="#5a5aa0",
+         lore="An ironback with plates speckled like the night sky. It is said only a piece of a fallen star can call one down.",
+         hint="An ironback and anyone at all, while the lighthouse keeps a fallen star..."),
+    dict(id="sx-clovercub", name="Clovercub", family="reedcat", parents=["any", "any"], needs=[], chance=0.01, coat="#7ad85a",
+         lore="A tiny green cub with a four-leaf clover on its forehead. Nobody can plan for one: it comes by pure luck, about once in a hundred births.",
+         hint="Nobody knows. Some say it is simply luck..."),
+]
 
 # bred kinds whose description doesn't suit God Lee, written fresh
 HYBRID = {"warhorn": "Plated, booming and slow; its horn-call is the loudest sound in Haloria. Bred from a bellower and an ironback.",
@@ -117,7 +150,8 @@ def build():
     for m, _realm, _lv, sp, _kit in critters.SPOTS:
         name = json.load(open(os.path.join(ROOT, "data", "maps", m + ".json"))).get("name", m)
         for x in sp: where.setdefault(x, []).append(name) if name not in where.get(x, []) else None
-    lore = dict(families=FAMILIES, kinds=kinds, personalities=PERSONALITIES, named=NAMED, starters=STARTERS, where=where)
+    for x in SECRETS: kinds[x["id"]] = x["lore"]
+    lore = dict(families=FAMILIES, kinds=kinds, personalities=PERSONALITIES, named=NAMED, starters=STARTERS, where=where, secrets=SECRETS)
     bad = [k for k, v in kinds.items() if re.search(r"\b(kith|foal|Thornwick|Drevka|Osk|Vael|yearling)\b", v)]
     assert not bad, f"Lull words left in: {bad}"
     with open(OUT, "w") as f: json.dump(lore, f, indent=1, ensure_ascii=False)

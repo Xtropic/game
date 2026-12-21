@@ -68,8 +68,8 @@ export function expeditionDay(f: Flags, kith: Record<string, Kith>, rng: () => n
     // God Lee: sometimes a wild critter of that land tags along home and joins
     if (e.finds?.length && rng() < FRIEND_CHANCE) {
       const sp = e.finds[Math.floor(rng() * e.finds.length) % e.finds.length], n = Object.keys(kith).filter((x) => x.startsWith(`wild-${sp}`)).length;
-      const nk = wildKith(sp, Math.max(1, Math.min(k.level, e.minLevel + 2)), rng, `wild-${sp}-${n + 1}`); nk.lull = false; nk.name = critterName(sp) ?? nk.name; // its Haloria name
-      kith[nk.id] = nk; f.company = [...String(f.company ?? "").split(",").filter(Boolean), nk.id].join(","); f[`seen.${sp}`] = true;
+      const nk = wildKith(sp, Math.max(1, Math.min(k.level, e.minLevel + 2)), rng, `trip-${sp}-${n + 1}`); nk.lull = false; nk.name = critterName(sp) ?? nk.name; // its Haloria name
+      kith[nk.id] = nk; f[`seen.${sp}`] = true; // it joins the company (and gets its welcome card) when the game next looks
       out.push(`And it isn't alone: a wild ${nk.name.toLowerCase()} followed it all the way home, and wants to stay!`);
     }
   }

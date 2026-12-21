@@ -1,0 +1,32 @@
+// God Lee breeding (Mathew 21 Dec): well-trained parents give stronger babies, story friends' babies are stronger
+// with a rare gift, and secret critters come only from breeding, only in the right circumstances, and rarely.
+// Runs with God Lee's rules: npx vitest run --mode godlee tests/unit/critterBreeding.test.ts
+import { describe, expect, it } from "vitest";
+import { GODLEE } from "../../src/edition/edition";
+import { SECRETS, breed, secretsFor, trainCap, wildKith, type Kith } from "../../src/kith/kith";
+
+let seed = 11; const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const pair = (a: string, b: string, f: (k: Kith) => void = () => {}): [Kith, Kith] => { const x = { ...wildKith(a, 20, rng), id: "a", potential: [3, 3, 3, 3, 3, 3, 3] }, y = { ...wildKith(b, 20, rng), id: "b", potential: [3, 3, 3, 3, 3, 3, 3] }; f(x); f(y); return [x, y]; };
+const stars = (a: Kith, b: Kith, n = 300) => { let t = 0; for (let i = 0; i < n; i++) t += breed(a, b, { rng })!.potential.reduce((p, q) => p + q, 0); return t / n; };
+
+describe.skipIf(!GODLEE)("God Lee breeding", { timeout: 60000 }, () => {
+  it("parents trained as far as they can go have babies with more stars", () => {
+    const [a, b] = pair("reedcat", "fen-wadeskin"), [c, d] = pair("reedcat", "fen-wadeskin", (k) => { k.trained = k.potential.map((p) => trainCap(p)); });
+    expect(stars(c, d)).toBeGreaterThan(stars(a, b) + 5);
+  });
+  it("a story friend's baby is stronger and always has a rare gift", () => {
+    const [a, b] = pair("mistwing", "reedcat"), puff = { ...a, id: "gl-puffwing" };
+    expect(stars(puff, b)).toBeGreaterThan(stars(a, b) + 3);
+    expect(breed(puff, b, { rng })!.traits.length).toBeGreaterThan(0);
+  });
+  it("a secret critter needs its circumstances, and even then is rare", () => {
+    const glim = SECRETS.find((x) => x.id === "sx-glimmerpaw")!;
+    const [a, b] = pair("reedcat", "reedcat"), [c, d] = pair("reedcat", "reedcat", (k) => { k.bond = 100; });
+    expect(secretsFor(a, b, { rng }).map((x) => x.id)).not.toContain(glim.id);
+    expect(secretsFor(c, d, { rng }).map((x) => x.id)).toContain(glim.id);
+    let got = 0; for (let i = 0; i < 2000; i++) if (breed(c, d, { rng })!.species === glim.id) got++;
+    expect(got / 2000).toBeGreaterThan(0.05); expect(got / 2000).toBeLessThan(0.2);
+    let none = 0; for (let i = 0; i < 500; i++) if (breed(a, b, { rng })!.species === glim.id) none++;
+    expect(none).toBe(0);
+  });
+});

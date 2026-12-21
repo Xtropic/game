@@ -238,7 +238,7 @@ def add(G):
             n("Something clicks among the rocks: shell crabs, as big as dinner plates, very cross about the ballast stones."),
             {"battle": "gl-crabs", "win": [
                 n("Two scuttle off sideways. The third stays, waving one big claw at Lee in what might be a greeting."),
-                {"kith": {"species": "glass-delver", "level": 5, "id": "gl-crab", "name": "Pinch", "temperament": "bold"}},
+                {"kith": {"species": "reef-brineback", "level": 5, "id": "gl-crab", "name": "Pinch", "temperament": "bold"}},
                 n("Pinch joins Lee's team."),
                 sett(glWild4=True),
             ]},

@@ -7,7 +7,8 @@ import { keyFor, padState, padWords } from "../core/input";
 import { device, say } from "../core/device";
 import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
-import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
+import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
+import { LORE, PET_NAMES } from "../kith/lore";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
@@ -151,6 +152,8 @@ export class ExploreScene implements Scene, StoryHost {
   private hud = new Container();
   private wounds = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 13, fill: "#e8b8a0", lineHeight: 17, dropShadow: { color: "#000000", alpha: 0.9, blur: 3, distance: 1, angle: Math.PI / 2 } } });
   private joins = new JoinCards();
+  /** New critters waiting for Lee to name them (askName). */
+  private nameQueue: string[] = [];
   private company = new CompanyPanel();
   private notes = new NotesPanel();
   private menu = new GameMenu();
@@ -673,7 +676,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
     if (raid) return [...back, raid].join(" ");
     const said = [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
-    return GODLEE && said.length > 260 ? `${said.slice(0, said.lastIndexOf(" ", 250))}...` : said; // the ledger's footer holds about two lines
+    return said;
   }
   /** "Let a day pass": only at Thornwick, a few days per turn of the story, and every idle day eats the stores. */
   private waitDay(): string {
@@ -701,7 +704,8 @@ export class ExploreScene implements Scene, StoryHost {
     this.flags.ledgerSeen = true;
     this.base.show({ game: this.game, names: this.story.cast, staying: () => this.baseStaying(), kithHere: () => this.baseKith(),
       armed: () => [this.hero(), ...this.joinedIds()].filter((id, i, a) => a.indexOf(id) === i && keepsake(id) && !this.game.kith[id]),
-      addFoal: (k) => { this.game.kith[k.id] = k; this.checkJoins(); }, rng: () => this.rng(), passDay: () => this.waitDay(),
+      addFoal: (k) => { this.game.kith[k.id] = k; this.checkJoins(); },
+      retireKith: (id) => { this.loseKith(id); const f = this.flags; f.company = this.joinedIds().filter((x) => x !== id).join(","); for (const x of Object.keys(f)) if ((x.startsWith("buddy.") && f[x] === id) || x === `drill.${id}`) delete f[x]; }, rng: () => this.rng(), passDay: () => this.waitDay(),
       company: () => this.joinedIds(), inParty: () => partyOf(this.flags), setTravelling: (id) => this.setTravelling(id), partyRoom: () => Math.min(MAX_TRAVEL, rankOf(this.flags).party),
       attend: (k, d, done) => { if (GODLEE && this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } this.game.scenes.push(new TrainingScene(d, k, (score) => { const o = train(this.flags, k, d, score, true, this.rng); this.save("auto"); setTimeout(() => done(o), 0); return o; }, this.rng)); },
       officer: (id) => recruitAttrs(id, this.game.progress(id).level),
@@ -739,6 +743,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (have.includes(id) || id === "rhea" || id === "corran" && f.hero === "corran") continue;
       have.push(id);
       if (!quiet && id !== "ash") this.joins.push(joinerFor(id, game.kith, this.story.cast));
+      if (GODLEE && !quiet && game.kith[id] && id !== "ash" && !LORE.named[id] && !f[`named.${id}`]) this.nameQueue.push(id); // Lee names a new critter once its card has been seen
     }
     f.company = have.join(",");
     if (GODLEE) f.glRecruits = have.filter((id) => RECRUIT[id]).length; // the lighthouse works need people to run them
@@ -819,6 +824,34 @@ export class ExploreScene implements Scene, StoryHost {
     if (was) return `${name} rests at the lighthouse.`;
     if (apart && !together) return `${name} will travel with Lee once he's back with his friends.`;
     return `${name} travels with Lee${critter ? "" : " and fights beside him"}!`;
+  }
+
+  /** God Lee: a new critter's name. Three friendly names to pick from, its kind's name, or Lee types one (the
+   *  on-screen keyboard on a console). The choice lands in flag name.<id>, which applyNames turns into its name. */
+  private askName(id: string): void {
+    const k = this.game.kith[id]; if (!k) return;
+    if (this.base.open) this.base.close(); // name it now, while it's new (a baby born in the pens)
+    this.flags[`named.${id}`] = true;
+    const used = new Set(Object.values(this.game.kith).map((x) => x.name)), pool = PET_NAMES.filter((x) => !used.has(x)), picks: string[] = [];
+    while (picks.length < 3 && pool.length) picks.push(pool.splice(Math.floor(this.rng() * pool.length), 1)[0]);
+    const kind = glKindOf(id, k.species), Kind = kind[0].toUpperCase() + kind.slice(1);
+    this.runner.run([{ choose: `What will Lee call the new ${kind}?`, options: [
+      ...picks.map((nm) => ({ label: nm, do: [{ set: { [`name.${id}`]: nm } }] })),
+      ...(k.name !== Kind ? [{ label: `Keep "${k.name}"`, do: [] }] : []),
+      { label: `Just "${Kind}"`, do: [{ set: { [`name.${id}`]: Kind } }] },
+      { label: "Type a name of my own", do: [{ set: { [`name.${id}`]: "?type" } }] },
+    ] }]);
+  }
+  /** Gives critters the names Lee chose (askName). */
+  private applyNames(): void {
+    for (const key of Object.keys(this.flags)) {
+      if (!key.startsWith("name.")) continue;
+      const id = key.slice(5), k = this.game.kith[id], v = String(this.flags[key]); delete this.flags[key];
+      if (!k) continue;
+      const typed = v === "?type" ? (typeof window !== "undefined" && window.prompt ? window.prompt(`A name for ${k.name}:`, k.name) : null) : v;
+      const nm = (typed ?? "").replace(/[^A-Za-z' -]/g, "").trim().slice(0, 14);
+      if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
+    }
   }
 
   /** God Lee: a critter takes no party place; it is equipped to Lee or a travelling friend and fights in tandem
@@ -1354,6 +1387,8 @@ export class ExploreScene implements Scene, StoryHost {
     }
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
+    if (GODLEE) this.applyNames();
+    if (GODLEE && this.nameQueue.length && !this.runner.busy && !this.dialog.open && !this.menu.open && this.game.scenes.top === this) this.askName(this.nameQueue.shift()!);
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
     if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); else if (inp.wasPressed("up")) this.company.scroll(-1); else if (inp.wasPressed("down")) this.company.scroll(1); return; }
     if (this.notes.open) { if (!this.notes.update(inp)) this.toggleNotes(); return; }

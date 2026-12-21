@@ -42,5 +42,12 @@ export function critterStory(k: Kith, kindName: (species: string) => string): st
   const an = (w: string) => `${/^[aeiou]/i.test(w) ? "an" : "a"} ${w}`;
   if (k.lineage?.length === 2 && k.generation > 0) return `Born at the lighthouse kennel to ${an(kindName(k.lineage[0]))} and ${an(kindName(k.lineage[1]))}. ${kindLore(k.species)}`;
   if (k.id.startsWith("wild-")) return `Befriended in the wild with a treat. ${kindLore(k.species)}`;
+  if (k.id.startsWith("trip-")) return `Followed one of Lee's critters home from a trip, and wanted to stay. ${kindLore(k.species)}`;
   return kindLore(k.species);
 }
+
+/** Names for babies born in the kennel: short, friendly, and none the same as a critter Lee already has. */
+export const PET_NAMES = ["Biscuit", "Pickle", "Noodle", "Bean", "Pebble", "Sprout", "Muffin", "Button", "Toffee", "Nugget", "Waffle", "Clover", "Dumpling", "Fudge", "Jellybean", "Kipper", "Marble", "Nibbles",
+  "Parsnip", "Pudding", "Rascal", "Scamp", "Sprocket", "Tumble", "Wiggles", "Ziggy", "Crumpet", "Doodle", "Gizmo", "Hopscotch", "Turnip", "Mochi", "Nutmeg", "Pancake", "Scone", "Sherbet",
+  "Socks", "Squeak", "Taffy", "Thimble", "Tinker", "Treacle", "Wobble", "Zippy", "Bolt", "Comet", "Cosmo", "Dynamo", "Echo", "Gadget", "Rocket", "Sparky", "Widget", "Pixel", "Turbo", "Fizz"];
+

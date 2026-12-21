@@ -5,6 +5,7 @@ import data from "../../data/kith/species.json";
 import { GODLEE } from "../edition/edition";
 import raising from "../../data/kith/upbringing.json";
 import world from "../../data/kith/regions.json";
+import lore from "../../data/godlee/lore.json";
 import { ATTRS, type Attrs } from "../cast/attributes";
 
 export type Kind = "base" | "regional" | "hybrid" | "unseen" | "legend" | "heir" | "mix";
@@ -22,6 +23,17 @@ export type Temperament = "bold" | "gentle" | "stubborn" | "skittish" | "proud" 
 export const FAMILIES = data.families as Record<string, Family>;
 export const SPECIES: Record<string, Species> = Object.fromEntries((data.species as Species[]).map((s) => [s.id, s]));
 export const TRAITS = data.traits as Record<string, string>;
+// ---- God Lee's secret critters (data/godlee/lore.json, tools/godlee/lore.py SECRETS) -------------------------
+// Only breeding makes them: the right two parents, the right circumstances, and even then only now and then.
+export interface Secret { id: string; name: string; family: string; parents: [string, string]; needs: string[]; chance: number; coat: string; lore: string; hint: string; }
+export const SECRETS = (GODLEE ? (lore as unknown as { secrets: Secret[] }).secrets : []) as Secret[];
+for (const x of SECRETS) SPECIES[x.id] = { id: x.id, name: x.name, family: x.family, kind: "unseen", moves: [...(Object.values(SPECIES).find((y) => y.family === x.family && y.kind === "base")?.moves ?? [])], look: x.lore };
+/** God Lee: the story's own named critters (Puff, Starwing...). A baby of one is stronger and gets a rare gift (Mathew 21 Dec). */
+const STORY_IDS = new Set(Object.keys((lore as unknown as { named: Record<string, string> }).named));
+export const STORY_PASS = 0.8;
+/** How much of their training parents pass on: two parents trained as far as their stars allow add this many stars. */
+export const TRAIN_PASS = 1.2;
+
 // God Lee: the bred glimmer x puffwing is the Wishwing, so the finale's Starwing stays one of a kind
 if (GODLEE && SPECIES.starwing) SPECIES.starwing = { ...SPECIES.starwing, name: "Wishwing" };
 export const TEMPERAMENTS = data.temperaments as Temperament[];
@@ -190,6 +202,8 @@ export interface BreedContext {
   items?: string[];
   /** Thornwick's breeding wing level, 0..3: more stars and traits pass on. */
   wing?: number;
+  /** God Lee: how far Lee's light has grown (some secret critters need it). */
+  light?: number;
 }
 
 export interface Foal {
@@ -282,6 +296,24 @@ export function breedOutlook(a: Kith, b: Kith): { likely: string; chance: number
 
 export const SPORT_CHANCE = 1 / 50;
 
+/** The secret critters this pair and setting could have (each still only at its own small chance). */
+export function secretsFor(a: Kith, b: Kith, ctx: BreedContext): Secret[] {
+  const fa = familiesOf(a.species), fb = familiesOf(b.species), fits = (fs: string[], want: string) => want === "any" || fs.includes(want);
+  const both = (t: (k: Kith) => boolean) => t(a) && t(b);
+  return SECRETS.filter((x) => ((fits(fa, x.parents[0]) && fits(fb, x.parents[1])) || (fits(fb, x.parents[0]) && fits(fa, x.parents[1]))) && x.needs.every((n) => {
+    const [k, v] = n.split(":");
+    switch (k) {
+      case "bond": return both((q) => q.bond >= Number(v));
+      case "temper": return both((q) => q.temperament === v);
+      case "trained": { const i = ATTRS.indexOf(v as (typeof ATTRS)[number]); return both((q) => (q.trained[i] ?? 0) >= trainCap(q.potential[i])); }
+      case "level": return both((q) => q.level >= Number(v));
+      case "light": return (ctx.light ?? 0) >= Number(v);
+      case "item": return !!ctx.items?.includes(v);
+      default: return false;
+    }
+  }));
+}
+
 /** Breeds two kith. Returns the foal, or null if they can't breed. */
 export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
   if (!canBreed(a, b).ok) return null;
@@ -291,8 +323,10 @@ export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
 
   // species: an unseen recipe first (sport-only recipes need a sport), then a hybrid, then a parent's species
   const unseen = unseenFor(a, b, ctx).filter((s) => !s.recipe!.needs.includes("sport") || sport);
+  const secret = GODLEE ? secretsFor(a, b, ctx).find((x) => rng() < x.chance) : undefined;
   let species: string;
-  if (unseen.length) species = pick(rng, unseen).id;
+  if (secret) species = secret.id;
+  else if (unseen.length) species = pick(rng, unseen).id;
   else {
     const fa = familiesOf(a.species), fb = familiesOf(b.species);
     // two single families: their hybrid. A hybrid crossed with a new family: now and then the hybrid breeds true,
@@ -333,6 +367,8 @@ export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
   const heirParent = [a, b].find((k) => SPECIES[k.species].kind === "heir" && k.blood), blood = heirParent ? SPECIES[heirParent.blood!]?.potential : undefined;
   const potential = ATTRS.map((attr, i) => {
     let p = (a.potential[i] + b.potential[i]) / 2 + (rng() - 0.5) * 0.9 + wing * 0.12 + (trueBred ? RULES.trueBreedBonus : 0) + (blood?.[i] === 5 ? 0.5 : 0);
+    if (GODLEE && (STORY_IDS.has(a.id) || STORY_IDS.has(b.id))) p += STORY_PASS; // a story friend's baby
+    if (GODLEE) p += TRAIN_PASS * (((a.trained[i] ?? 0) / trainCap(a.potential[i])) + ((b.trained[i] ?? 0) / trainCap(b.potential[i]))) / 2; // well-trained parents pass on more (Mathew 21 Dec)
     if (rng() < 0.08 + wing * 0.03) p += 1;
     if (sport && rng() < 0.5) p += 1;
     if (region?.breed.attr === attr && rng() < RULES.bonusChance) p += 1;
@@ -349,7 +385,7 @@ export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
   if (sick(a) && sick(b)) { if (rng() < 0.5) traits.unshift("bone-sickness"); else carrier = true; }
   else if (sick(a) || sick(b)) carrier = rng() < 0.5;
   if (region?.breed.clean) { carrier = false; const i = traits.indexOf("bone-sickness"); if (i >= 0) traits.splice(i, 1); }
-  if (sport) { const rare = Object.keys(TRAITS).filter((t) => t !== "bone-sickness" && !traits.includes(t)); traits.push(pick(rng, rare)); }
+  if (sport || (GODLEE && (STORY_IDS.has(a.id) || STORY_IDS.has(b.id)))) { const rare = Object.keys(TRAITS).filter((t) => t !== "bone-sickness" && !traits.includes(t)); traits.push(pick(rng, rare)); } // a rare gift: by chance, or from a story friend
   const local = region?.breed.trait;
   if (local && !traits.includes(local) && rng() < 0.45) traits.unshift(local);
 

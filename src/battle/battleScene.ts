@@ -344,9 +344,11 @@ export class BattleScene implements Scene {
         yield 1.2;
   }
 
-  private *allyMove(u: Unit, k: string, tid: string): Co {
+  private *allyMove(owner: Unit, k: string, tid: string): Co {
+    // an ordered critter move: the critter runs out and makes it, though the turn is its owner's
+    const u = (k.startsWith("pet.") ? kithsOf(this.s, owner).find((x) => x.species && x.id !== "ash" && x.skills.includes(k.slice(4))) : undefined) ?? owner;
     const sk = this.book[k], t = unit(this.s, tid), dir = this.dirOf(u), v = this.vis.get(u.id)!;
-    const run = (grades: Grade[]) => this.play(act(this.s, this.book, u.id, k, tid, grades, this.rng));
+    const run = (grades: Grade[]) => this.play(act(this.s, this.book, owner.id, k, tid, grades, this.rng));
     const sp = this.s.spark;
     if (sp && sp.hero === u.id && k.startsWith("god.") && sp.stage < 4 && sp.burst === 0) yield* this.transformNow(u.id, Math.max(1, sp.stage)); // he changes first, then he strikes
     if (sk.kind === "melee" && sk.hits && sk.hits > 1) {

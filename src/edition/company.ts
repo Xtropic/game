@@ -7,7 +7,7 @@ import SKILL_KIND from "../../data/battle/skills.json";
 import type { UnitDef } from "../battle/rules";
 import { CRITTERS } from "./critters";
 import { hasPaintedFig } from "../battle/painted";
-import { SPECIES, familiesOf } from "../kith/kith";
+import { SECRETS, SPECIES, familiesOf } from "../kith/kith";
 import type { Flags } from "../story/story";
 import { kennelBonus } from "./hq";
 import { PEOPLE, attrsAt, type Attr, type Attrs } from "../cast/attributes";
@@ -50,9 +50,9 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
     const owner = [...def.units, ...out].find((u) => u.side === "ally" && (u.id === c.owner || u.cast === c.owner)); if (!owner || def.units.some((u) => u.id === c.id)) continue;
     // beside its owner, a step behind and lower, so both can be seen; never on top of anyone else
     // in front of its owner (lower on the screen, so drawn over people, who are taller), clear of every other fighter
-    const spots: [number, number][] = [[10, 28], [-10, 30], [26, 24], [-26, 24], [16, 14], [-18, 14], [34, 4], [-32, 2]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
-    const clear = (gap: number) => spots.find((p) => [...taken, owner.at].every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > gap));
-    const at = clear(24) ?? clear(16) ?? spots[0];
+    const spots: [number, number][] = [[8, 10], [-8, 12], [12, 4], [-12, 6], [10, 20], [-10, 22]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
+    const clear = (gap: number) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > gap));
+    const at = clear(12) ?? clear(8) ?? spots[0]; // close at its owner's feet (Mathew: critters took up too much room)
     taken.push(at);
     out.push({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, at, hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, skills: critterSkills(c.id, c.species) });
   }
@@ -86,6 +86,7 @@ export function critterLook(id: string, species: string): string {
   if (species === "glass-delver" || species === "mistwing") return species;
   if (CRITTERS[species]) return CRITTERS[species].look;
   if (hasPaintedFig(species)) return species; // a bred kind with its own painting (art/critters/genspecies.py)
+  const sec = SECRETS.find((x) => x.id === species); if (sec) return `${FAMILY_FIG[sec.family] ?? "gl-thornpup"}:${sec.coat}`; // a secret critter: its family's shape in its own shining coat
   const sp = SPECIES[species] as { family?: string; parents?: string[] } | undefined, p0 = sp?.parents?.[0];
   const fam = sp?.family ?? (p0 && FAMILY_FIG[p0] ? p0 : p0 ? (SPECIES[p0] as { family?: string } | undefined)?.family : undefined);
   const fig = FAMILY_FIG[fam ?? ""] ?? "gl-thornpup";

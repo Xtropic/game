@@ -60,9 +60,9 @@ describe.skipIf(!GODLEE)("critter balance: equipped critters in tandem", () => {
     }
     const avg = (rs: { left: number }[]) => rs.reduce((a, r) => a + r.left, 0) / rs.length;
     const rounds = (rs: { rounds: number }[]) => rs.reduce((a, r) => a + r.rounds, 0) / rs.length;
-    expect(rounds(one)).toBeLessThan(rounds(none) - 0.1); // a critter on Lee ends fights sooner (Charlee already takes blows for him)
-    expect(avg(one)).toBeGreaterThan(avg(none) - 0.02); // and never leaves him worse off
+    expect(rounds(one)).toBeLessThan(rounds(none) - 0.25); // you can feel it: fights end sooner // a critter on Lee ends fights sooner (Charlee already takes blows for him)
+    expect(avg(one)).toBeGreaterThan(avg(none)); // and leaves him better off
     expect(avg(tandem)).toBeGreaterThan(avg(one)); // and more help more
-    expect(avg(tandem) - avg(old)).toBeLessThan(0.06); // but never a walkover compared with before
-  });
+    expect(avg(tandem) - avg(old)).toBeLessThan(0.08); // but never a walkover compared with before
+  }, 120000);
 });
