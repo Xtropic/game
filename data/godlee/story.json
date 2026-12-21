@@ -9,14 +9,14 @@
  "moods": {
   "scenes": {
    "opening": "tender",
-   "mum": "home",
+   "mum": "family",
    "contest": "hope",
    "pathFight": "skirmish",
-   "quarryEnter": "dread",
-   "star": "lull",
+   "quarryEnter": "mystery",
+   "star": "wonder",
    "bed": "home",
-   "greyShip": "dread",
-   "skarra": "tension",
+   "greyShip": "armada",
+   "skarra": "skarra",
    "afterBurst": "dread",
    "wakeAfter": "tender",
    "morning": "home"
@@ -180,7 +180,8 @@
   "bramble": "Bramble",
   "bodge": "Foreman Bodge",
   "pasang": "Elder Pasang",
-  "farrokh": "Caravan Boss Farrokh"
+  "farrokh": "Caravan Boss Farrokh",
+  "stall": "Mrs Haddock"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -3668,6 +3669,16 @@
             },
             {
              "toast": "Hekla joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.beachkid"
+              }
+             ]
             }
            ],
            "else": [
@@ -3697,6 +3708,16 @@
                 },
                 {
                  "toast": "Hekla joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.beachkid"
+                  }
+                 ]
                 }
                ]
               },
@@ -3868,6 +3889,16 @@
             },
             {
              "toast": "Gardener Roya joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.roya"
+              }
+             ]
             }
            ],
            "else": [
@@ -3906,6 +3937,16 @@
                 },
                 {
                  "toast": "Gardener Roya joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.roya"
+                  }
+                 ]
                 }
                ]
               },
@@ -4034,6 +4075,16 @@
           },
           {
            "toast": "Ice-keeper Bahram joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.bahram"
+            }
+           ]
           }
          ],
          "else": [
@@ -4063,6 +4114,26 @@
               },
               {
                "toast": "Ice-keeper Bahram joins the lighthouse! Menu > Party: choose who travels with Lee."
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.bahram"
+                }
+               ]
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.bahram"
+                }
+               ]
               }
              ]
             },
@@ -4131,6 +4202,26 @@
                 },
                 {
                  "toast": "Ice-keeper Bahram joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.bahram"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.bahram"
+                  }
+                 ]
                 }
                ]
               },
@@ -4241,6 +4332,16 @@
           },
           {
            "toast": "Old Saran joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.saran"
+            }
+           ]
           }
          ],
          "else": [
@@ -4398,6 +4499,16 @@
           },
           {
            "toast": "Bolat joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.eagler"
+            }
+           ]
           }
          ],
          "else": [
@@ -4511,6 +4622,16 @@
           },
           {
            "toast": "Solongo joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.solongo"
+            }
+           ]
           }
          ],
          "else": [
@@ -4643,6 +4764,16 @@
               },
               {
                "toast": "Old Mother Hesketh joins the lighthouse! Menu > Party: choose who travels with Lee."
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.hesketh"
+                }
+               ]
               }
              ],
              "else": [
@@ -4681,6 +4812,16 @@
                   },
                   {
                    "toast": "Old Mother Hesketh joins the lighthouse! Menu > Party: choose who travels with Lee."
+                  },
+                  {
+                   "if": {
+                    "not": "tut.party"
+                   },
+                   "then": [
+                    {
+                     "run": "tutParty.hesketh"
+                    }
+                   ]
                   }
                  ]
                 },
@@ -4809,6 +4950,16 @@
             },
             {
              "toast": "Farmer Pike joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.pike"
+              }
+             ]
             }
            ],
            "else": [
@@ -4945,6 +5096,16 @@
             },
             {
              "toast": "Lock-keeper Nell joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.nell"
+              }
+             ]
             }
            ],
            "else": [
@@ -4983,6 +5144,16 @@
                 },
                 {
                  "toast": "Lock-keeper Nell joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.nell"
+                  }
+                 ]
                 }
                ]
               },
@@ -5116,6 +5287,16 @@
             },
             {
              "toast": "Big Ada joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.founder"
+              }
+             ]
             }
            ],
            "else": [
@@ -5154,6 +5335,16 @@
                 },
                 {
                  "toast": "Big Ada joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.founder"
+                  }
+                 ]
                 }
                ]
               },
@@ -5326,6 +5517,16 @@
             },
             {
              "toast": "Reef keeper Kai joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.reefkeeper"
+              }
+             ]
             }
            ],
            "else": [
@@ -5364,6 +5565,16 @@
                 },
                 {
                  "toast": "Reef keeper Kai joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.reefkeeper"
+                  }
+                 ]
                 }
                ]
               },
@@ -5521,6 +5732,16 @@
           },
           {
            "toast": "Brother Lungten joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.lungten"
+            }
+           ]
           }
          ],
          "else": [
@@ -5568,6 +5789,26 @@
               },
               {
                "toast": "Brother Lungten joins the lighthouse! Menu > Party: choose who travels with Lee."
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.lungten"
+                }
+               ]
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.lungten"
+                }
+               ]
               }
              ]
             }
@@ -5636,6 +5877,26 @@
                 },
                 {
                  "toast": "Brother Lungten joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.lungten"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.lungten"
+                  }
+                 ]
                 }
                ]
               }
@@ -5704,6 +5965,16 @@
             },
             {
              "toast": "Sonam joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.sonam"
+              }
+             ]
             }
            ],
            "else": [
@@ -5733,6 +6004,16 @@
                 },
                 {
                  "toast": "Sonam joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.sonam"
+                  }
+                 ]
                 }
                ]
               },
@@ -5857,6 +6138,16 @@
           },
           {
            "toast": "Dorji joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.herder"
+            }
+           ]
           }
          ],
          "else": [
@@ -5991,6 +6282,16 @@
             },
             {
              "toast": "Brother Tenzin joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.tenzin"
+              }
+             ]
             }
            ],
            "else": [
@@ -6038,6 +6339,36 @@
                 },
                 {
                  "toast": "Brother Tenzin joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.tenzin"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.tenzin"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.tenzin"
+                  }
+                 ]
                 }
                ]
               }
@@ -6109,6 +6440,36 @@
                     },
                     {
                      "toast": "Brother Tenzin joins the lighthouse! Menu > Party: choose who travels with Lee."
+                    },
+                    {
+                     "if": {
+                      "not": "tut.party"
+                     },
+                     "then": [
+                      {
+                       "run": "tutParty.tenzin"
+                      }
+                     ]
+                    },
+                    {
+                     "if": {
+                      "not": "tut.party"
+                     },
+                     "then": [
+                      {
+                       "run": "tutParty.tenzin"
+                      }
+                     ]
+                    },
+                    {
+                     "if": {
+                      "not": "tut.party"
+                     },
+                     "then": [
+                      {
+                       "run": "tutParty.tenzin"
+                      }
+                     ]
                     }
                    ]
                   }
@@ -6219,6 +6580,36 @@
                       },
                       {
                        "toast": "Brother Tenzin joins the lighthouse! Menu > Party: choose who travels with Lee."
+                      },
+                      {
+                       "if": {
+                        "not": "tut.party"
+                       },
+                       "then": [
+                        {
+                         "run": "tutParty.tenzin"
+                        }
+                       ]
+                      },
+                      {
+                       "if": {
+                        "not": "tut.party"
+                       },
+                       "then": [
+                        {
+                         "run": "tutParty.tenzin"
+                        }
+                       ]
+                      },
+                      {
+                       "if": {
+                        "not": "tut.party"
+                       },
+                       "then": [
+                        {
+                         "run": "tutParty.tenzin"
+                        }
+                       ]
                       }
                      ]
                     }
@@ -6306,6 +6697,16 @@
           },
           {
            "toast": "Champion Tashi joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.tashi"
+            }
+           ]
           }
          ],
          "else": [
@@ -6411,6 +6812,16 @@
             },
             {
              "toast": "Pema joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.kiteboy"
+              }
+             ]
             }
            ],
            "else": [
@@ -6449,6 +6860,16 @@
                 },
                 {
                  "toast": "Pema joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.kiteboy"
+                  }
+                 ]
                 }
                ]
               },
@@ -6577,6 +6998,16 @@
           },
           {
            "toast": "Yangchen joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.yangchen"
+            }
+           ]
           }
          ],
          "else": [
@@ -6721,6 +7152,16 @@
             },
             {
              "toast": "Mo joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.mo"
+              }
+             ]
             }
            ],
            "else": [
@@ -6750,6 +7191,36 @@
                 },
                 {
                  "toast": "Mo joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.mo"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.mo"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.mo"
+                  }
+                 ]
                 }
                ]
               },
@@ -6830,6 +7301,36 @@
                     },
                     {
                      "toast": "Mo joins the lighthouse! Menu > Party: choose who travels with Lee."
+                    },
+                    {
+                     "if": {
+                      "not": "tut.party"
+                     },
+                     "then": [
+                      {
+                       "run": "tutParty.mo"
+                      }
+                     ]
+                    },
+                    {
+                     "if": {
+                      "not": "tut.party"
+                     },
+                     "then": [
+                      {
+                       "run": "tutParty.mo"
+                      }
+                     ]
+                    },
+                    {
+                     "if": {
+                      "not": "tut.party"
+                     },
+                     "then": [
+                      {
+                       "run": "tutParty.mo"
+                      }
+                     ]
                     }
                    ]
                   },
@@ -6954,6 +7455,36 @@
                       },
                       {
                        "toast": "Mo joins the lighthouse! Menu > Party: choose who travels with Lee."
+                      },
+                      {
+                       "if": {
+                        "not": "tut.party"
+                       },
+                       "then": [
+                        {
+                         "run": "tutParty.mo"
+                        }
+                       ]
+                      },
+                      {
+                       "if": {
+                        "not": "tut.party"
+                       },
+                       "then": [
+                        {
+                         "run": "tutParty.mo"
+                        }
+                       ]
+                      },
+                      {
+                       "if": {
+                        "not": "tut.party"
+                       },
+                       "then": [
+                        {
+                         "run": "tutParty.mo"
+                        }
+                       ]
                       }
                      ]
                     },
@@ -7067,27 +7598,53 @@
    "look": "baker",
    "talk": [
     {
-     "choose": "The market stall sells honey salves, tea, gadget parts, a padded hoodie, and the first upgrade for Lee's wrench. Buy something?",
-     "options": [
+     "if": {
+      "not": "tut.shop"
+     },
+     "then": [
       {
-       "label": "Look at what's for sale",
-       "do": [
+       "if": {
+        "stage": "g1",
+        "not": "tut.spar"
+       },
+       "then": [
         {
-         "shop": "gl-market"
+         "say": "stall",
+         "text": "\"Busy, busy, love! Come back in a tick.\""
+        }
+       ],
+       "else": [
+        {
+         "run": "tutShop"
         }
        ]
-      },
+      }
+     ],
+     "else": [
       {
-       "label": "Just chat",
-       "do": [
+       "choose": "The market stall sells honey salves, tea, gadget parts, a padded hoodie, and the first upgrade for Lee's wrench. Buy something?",
+       "options": [
         {
-         "run": "hbMarket"
+         "label": "Look at what's for sale",
+         "do": [
+          {
+           "shop": "gl-market"
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "run": "hbMarket"
+          }
+         ]
+        },
+        {
+         "label": "Not now",
+         "do": []
         }
        ]
-      },
-      {
-       "label": "Not now",
-       "do": []
       }
      ]
     }
@@ -7262,6 +7819,16 @@
             },
             {
              "toast": "Miller Dunn joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.dunn"
+              }
+             ]
             }
            ],
            "else": [
@@ -7300,6 +7867,16 @@
                 },
                 {
                  "toast": "Miller Dunn joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.dunn"
+                  }
+                 ]
                 }
                ]
               },
@@ -7501,6 +8078,16 @@
           },
           {
            "toast": "Haldis joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.haldis"
+            }
+           ]
           }
          ],
          "else": [
@@ -7529,6 +8116,26 @@
             },
             {
              "toast": "Haldis joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.haldis"
+              }
+             ]
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.haldis"
+              }
+             ]
             }
            ],
            "else": [
@@ -7595,6 +8202,26 @@
               },
               {
                "toast": "Haldis joins the lighthouse! Menu > Party: choose who travels with Lee."
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.haldis"
+                }
+               ]
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.haldis"
+                }
+               ]
               }
              ],
              "else": [
@@ -7696,6 +8323,16 @@
             },
             {
              "toast": "Moss joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.moss"
+              }
+             ]
             }
            ],
            "else": [
@@ -7734,6 +8371,16 @@
                 },
                 {
                  "toast": "Moss joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.moss"
+                  }
+                 ]
                 }
                ]
               },
@@ -9247,6 +9894,16 @@
           },
           {
            "toast": "Postwoman Peg joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.peg"
+            }
+           ]
           }
          ],
          "else": [
@@ -9355,6 +10012,16 @@
             },
             {
              "toast": "Fizz joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.fizz"
+              }
+             ]
             }
            ],
            "else": [
@@ -9393,6 +10060,16 @@
                 },
                 {
                  "toast": "Fizz joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.fizz"
+                  }
+                 ]
                 }
                ]
               },
@@ -9511,6 +10188,16 @@
           },
           {
            "toast": "Net-mender Oona joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.oona"
+            }
+           ]
           }
          ],
          "else": [
@@ -9619,6 +10306,16 @@
             },
             {
              "toast": "Katla joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.katla"
+              }
+             ]
             }
            ],
            "else": [
@@ -9648,6 +10345,16 @@
                 },
                 {
                  "toast": "Katla joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.katla"
+                  }
+                 ]
                 }
                ]
               },
@@ -9775,6 +10482,16 @@
           },
           {
            "toast": "Star-reader Nasrin joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.nasrin"
+            }
+           ]
           }
          ],
          "else": [
@@ -9804,6 +10521,26 @@
               },
               {
                "toast": "Star-reader Nasrin joins the lighthouse! Menu > Party: choose who travels with Lee."
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.nasrin"
+                }
+               ]
+              },
+              {
+               "if": {
+                "not": "tut.party"
+               },
+               "then": [
+                {
+                 "run": "tutParty.nasrin"
+                }
+               ]
               }
              ]
             },
@@ -9872,6 +10609,26 @@
                 },
                 {
                  "toast": "Star-reader Nasrin joins the lighthouse! Menu > Party: choose who travels with Lee."
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.nasrin"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "not": "tut.party"
+                 },
+                 "then": [
+                  {
+                   "run": "tutParty.nasrin"
+                  }
+                 ]
                 }
                ]
               },
@@ -9967,6 +10724,16 @@
             },
             {
              "toast": "Bramble joins the lighthouse! Menu > Party: choose who travels with Lee."
+            },
+            {
+             "if": {
+              "not": "tut.party"
+             },
+             "then": [
+              {
+               "run": "tutParty.bramble"
+              }
+             ]
             }
            ],
            "else": [
@@ -9999,6 +10766,26 @@
                   },
                   {
                    "toast": "Bramble joins the lighthouse! Menu > Party: choose who travels with Lee."
+                  },
+                  {
+                   "if": {
+                    "not": "tut.party"
+                   },
+                   "then": [
+                    {
+                     "run": "tutParty.bramble"
+                    }
+                   ]
+                  },
+                  {
+                   "if": {
+                    "not": "tut.party"
+                   },
+                   "then": [
+                    {
+                     "run": "tutParty.bramble"
+                    }
+                   ]
                   }
                  ],
                  "else": [
@@ -10073,6 +10860,26 @@
                     },
                     {
                      "toast": "Bramble joins the lighthouse! Menu > Party: choose who travels with Lee."
+                    },
+                    {
+                     "if": {
+                      "not": "tut.party"
+                     },
+                     "then": [
+                      {
+                       "run": "tutParty.bramble"
+                      }
+                     ]
+                    },
+                    {
+                     "if": {
+                      "not": "tut.party"
+                     },
+                     "then": [
+                      {
+                       "run": "tutParty.bramble"
+                      }
+                     ]
                     }
                    ],
                    "else": [
@@ -16960,6 +17767,77 @@
      "run": "umbraxLast"
     }
    ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "chair.nan",
+    "not": "tut.ledger"
+   },
+   "do": [
+    {
+     "run": "tutLedger"
+    }
+   ]
   }
  ],
  "looks": [
@@ -17503,6 +18381,9 @@
   ],
   "tanks": [
    {
+    "mood": "funny"
+   },
+   {
     "say": "",
     "text": "Two of the big jars along the back wall are Lee's bug tanks. In the first, a colony of rubber ducky isopods trundles over a mossy log. Each one has a tiny face like a bath duck."
    },
@@ -17653,6 +18534,16 @@
       "text": "Charlee steals a slice of toast from the windowsill on the way past."
      },
      {
+      "if": {
+       "not": "tut.spar"
+      },
+      "then": [
+       {
+        "run": "tutSpar"
+       }
+      ]
+     },
+     {
       "stage": "g2"
      }
     ],
@@ -17672,6 +18563,9 @@
    }
   ],
   "dad": [
+   {
+    "mood": "funny"
+   },
    {
     "say": "dad",
     "text": "\"Lantern Night! Jude's been up since five. He says he's 'helping'. Which worries me.\""
@@ -17709,6 +18603,9 @@
    }
   ],
   "jude": [
+   {
+    "mood": "jude"
+   },
    {
     "if": {
      "stage": "g2"
@@ -17782,6 +18679,9 @@
    }
   ],
   "mayor": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "stage": "g2"
@@ -17907,6 +18807,9 @@
   ],
   "fisher": [
    {
+    "mood": "mystery"
+   },
+   {
     "if": {
      "stage": [
       "g8",
@@ -17986,6 +18889,9 @@
    }
   ],
   "pottle": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "stage": [
@@ -18368,7 +19274,7 @@
   ],
   "quarryEnter": [
    {
-    "mood": "dread"
+    "mood": "mystery"
    },
    {
     "say": "",
@@ -18388,7 +19294,7 @@
   ],
   "star": [
    {
-    "mood": "lull"
+    "mood": "wonder"
    },
    {
     "cut": "gl-starfall"
@@ -18660,6 +19566,9 @@
   ],
   "crumbJob": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "stage": "g8",
      "not": "glFlour"
@@ -18715,6 +19624,9 @@
   ],
   "flourCart": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "flag": "glFlourAsked",
      "not": "glFlour"
@@ -18737,6 +19649,9 @@
       "text": "\"But they don't work like THAT.\""
      },
      {
+      "mood": "mystery"
+     },
+     {
       "say": "",
       "text": "Lee looks at his hands. His fingertips are tingling again."
      },
@@ -18755,6 +19670,9 @@
    }
   ],
   "moJob": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "not": "glMo"
@@ -18835,7 +19753,7 @@
   ],
   "greyShip": [
    {
-    "mood": "dread"
+    "mood": "armada"
    },
    {
     "say": "",
@@ -18944,7 +19862,7 @@
   ],
   "skarra": [
    {
-    "mood": "tension"
+    "mood": "skarra"
    },
    {
     "say": "",
@@ -19297,6 +20215,9 @@
   ],
   "findPottle": [
    {
+    "mood": "funny"
+   },
+   {
     "say": "",
     "text": "Behind Mr Pottle's ladder: a knitted tea cosy, and a fat coil spring off an old mattress."
    },
@@ -19328,6 +20249,9 @@
   ],
   "findScarecrow": [
    {
+    "mood": "funny"
+   },
+   {
     "say": "",
     "text": "A scarecrow guards a patch of cliff-top cabbages. It is wearing a really excellent knitted hat."
    },
@@ -19353,6 +20277,9 @@
    }
   ],
   "findFossil": [
+   {
+    "mood": "wonder"
+   },
    {
     "say": "",
     "text": "A grey stone on the quarry floor has a perfect coil pressed into it, ribbed like a snail shell."
@@ -19428,6 +20355,9 @@
     "text": "The sky-ferry hums under a fat grey balloon. Below it, the clouds go on for ever, like a sea of mashed potato."
    },
    {
+    "mood": "tender"
+   },
+   {
     "say": "",
     "text": "In Lee's bag there are two things he didn't pack."
    },
@@ -19456,7 +20386,7 @@
     },
     "then": [
      {
-      "mood": "tender"
+      "mood": "family"
      },
      {
       "say": "",
@@ -19567,7 +20497,7 @@
     }
    },
    {
-    "mood": "dread"
+    "mood": "tension"
    },
    {
     "say": "",
@@ -19619,6 +20549,9 @@
     ]
    },
    {
+    "mood": "tender"
+   },
+   {
     "say": "",
     "text": "The lift clunks to a stop at the top. Daddy hugs Lee so hard his cap falls off, gives Charlee a sausage, and heads back down for the next ferry home."
    },
@@ -19635,7 +20568,7 @@
   ],
   "nanMeet": [
    {
-    "mood": "tender"
+    "mood": "nan"
    },
    {
     "say": "",
@@ -19707,6 +20640,9 @@
   ],
   "nan": [
    {
+    "mood": "home"
+   },
+   {
     "if": {
      "stage": "g22"
     },
@@ -19768,6 +20704,9 @@
   ],
   "choreSweep": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "stage": "g22",
      "not": "glChoreSweep"
@@ -19803,6 +20742,9 @@
    }
   ],
   "chorePour": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g22",
@@ -19907,6 +20849,9 @@
    }
   ],
   "choreLeaves": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g22",
@@ -20043,6 +20988,9 @@
   ],
   "choreRealise": [
    {
+    "mood": "wonder"
+   },
+   {
     "say": "",
     "text": "Halfway through, Lee stops. He looks at his hands."
    },
@@ -20085,7 +21033,7 @@
     },
     "then": [
      {
-      "mood": "hope"
+      "mood": "wonder"
      },
      {
       "say": "",
@@ -20263,7 +21211,7 @@
     },
     "then": [
      {
-      "mood": "hope"
+      "mood": "kade"
      },
      {
       "say": "",
@@ -20317,6 +21265,9 @@
    }
   ],
   "race": [
+   {
+    "mood": "heroic"
+   },
    {
     "say": "",
     "text": "Two little sky-boats, two seats each. Lee and Charlee in one, Kade in the other. Pip waves a flag that's bigger than she is."
@@ -20372,6 +21323,9 @@
     },
     "then": [
      {
+      "mood": "triumph"
+     },
+     {
       "say": "kade",
       "text": "\"Nobody's beaten me in a year! I'm buying the buns. I'm buying ALL the buns.\""
      }
@@ -20412,7 +21366,7 @@
   ],
   "glide": [
    {
-    "mood": "lull"
+    "mood": "wonder"
    },
    {
     "say": "",
@@ -20603,6 +21557,9 @@
    }
   ],
   "judeCam": [
+   {
+    "mood": "jude"
+   },
    {
     "if": {
      "flag": "glFamilyCome",
@@ -20848,7 +21805,7 @@
   ],
   "raid": [
    {
-    "mood": "dread"
+    "mood": "armada"
    },
    {
     "say": "",
@@ -21041,7 +21998,7 @@
     }
    },
    {
-    "mood": "lull"
+    "mood": "sad"
    },
    {
     "say": "",
@@ -21056,6 +22013,9 @@
     "text": "Nan Tilly lowers herself down beside him with a groan. She hands him a cup of tea. It's lukewarm. She can't heat it with her hands any more."
    },
    {
+    "mood": "nan"
+   },
+   {
     "say": "nan",
     "text": "\"The Stoics had a saying. Some things are up to us, and some things are not. What we think, what we choose, what we do: up to us. Everything else: not.\""
    },
@@ -21066,6 +22026,9 @@
    {
     "say": "",
     "text": "Lee looks at the pieces of a broken mirror lying in the sand. The firelight catches one of them and throws a bright spot onto the wall."
+   },
+   {
+    "mood": "wonder"
    },
    {
     "say": "",
@@ -21165,6 +22128,9 @@
   ],
   "wildTrail": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "flag": "glKind",
      "not": "glWild1"
@@ -21233,7 +22199,7 @@
     }
    },
    {
-    "mood": "hope"
+    "mood": "wonder"
    },
    {
     "say": "",
@@ -21263,7 +22229,7 @@
     },
     "then": [
      {
-      "mood": "lull"
+      "mood": "wonder"
      },
      {
       "say": "",
@@ -21303,6 +22269,9 @@
          {
           "say": "",
           "text": "He stops. Breathes. Remembers the mirror. It's not about making more light; it's about pointing it. A small, steady Spark."
+         },
+         {
+          "mood": "triumph"
          },
          {
           "say": "",
@@ -21372,6 +22341,13 @@
      {
       "set": {
        "chair.nan": true
+      }
+     },
+     {
+      "set": {
+       "guide.thornwick": 1,
+       "guide.kingdom": 1,
+       "guide.company": 1
       }
      },
      {
@@ -21456,6 +22432,9 @@
   ],
   "islandMaker": [
    {
+    "mood": "mystery"
+   },
+   {
     "if": {
      "flag": "glIsland"
     },
@@ -21493,6 +22472,9 @@
         "text": "This time Lee doesn't poke it. He lets a little of the Old Light run down his fingers into the water."
        },
        {
+        "mood": "wonder"
+       },
+       {
         "say": "",
         "text": "The water shivers. The island rises a hair's breadth, and a tiny cloud forms over its tree."
        },
@@ -21520,7 +22502,7 @@
     },
     "then": [
      {
-      "mood": "hope"
+      "mood": "mystery"
      },
      {
       "say": "",
@@ -21576,6 +22558,9 @@
    }
   ],
   "nanLH": [
+   {
+    "mood": "home"
+   },
    {
     "if": {
      "stage": "g31"
@@ -21689,7 +22674,7 @@
     }
    },
    {
-    "mood": "home"
+    "mood": "family"
    },
    {
     "say": "",
@@ -21855,7 +22840,7 @@
     },
     "then": [
      {
-      "mood": "tender"
+      "mood": "family"
      },
      {
       "say": "",
@@ -21879,6 +22864,9 @@
    }
   ],
   "mayorHerald": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "not": "chair.mayor"
@@ -22005,6 +22993,9 @@
   ],
   "greyArrive": [
    {
+    "mood": "tension"
+   },
+   {
     "say": "",
     "text": "Halfway home, Kade leans over the side of the boat and points."
    },
@@ -22054,6 +23045,9 @@
   ],
   "greyNeedle": [
    {
+    "mood": "menace"
+   },
+   {
     "if": {
      "stage": "g32",
      "not": "glNeedle"
@@ -22067,7 +23061,7 @@
       "battle": "gl-greyford",
       "win": [
        {
-        "mood": "lull"
+        "mood": "wonder"
        },
        {
         "say": "",
@@ -22089,6 +23083,9 @@
        {
         "say": "",
         "text": "By the well, the trooper dropped a satchel. Inside: a torn page in Nan's handwriting. And a crayon drawing of a golden cloud with a face."
+       },
+       {
+        "mood": "tension"
        },
        {
         "say": "rhea",
@@ -22141,7 +23138,7 @@
     },
     "then": [
      {
-      "mood": "tender"
+      "mood": "sad"
      },
      {
       "say": "hettymum",
@@ -22206,6 +23203,9 @@
          {
           "say": "",
           "text": "Lee takes Hetty's cold grey hands, the way she held her mum's. He lets some of his light go. Not a burst. A gift."
+         },
+         {
+          "mood": "wonder"
          },
          {
           "say": "",
@@ -22352,7 +23352,7 @@
     }
    },
    {
-    "mood": "dread"
+    "mood": "tension"
    },
    {
     "say": "",
@@ -22384,6 +23384,9 @@
    }
   ],
   "engine": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g34",
@@ -22504,6 +23507,9 @@
   ],
   "fetchWater": [
    {
+    "mood": "heroic"
+   },
+   {
     "if": {
      "flag": "glGears",
      "not": "glWater"
@@ -22536,6 +23542,9 @@
    }
   ],
   "engineGo": [
+   {
+    "mood": "mystery"
+   },
    {
     "say": "",
     "text": "One thing left: the main valve is rusted shut. Snooze heaves on the little handle until her face goes purple. It doesn't budge."
@@ -22605,6 +23614,9 @@
     "text": "Lee holds a Spark under the boiler to get it started. Steam hisses. The pistons shudder, and push, and the great wheels begin to turn. BOOM-hiss, BOOM-hiss. Clanghammer roars back to life."
    },
    {
+    "mood": "triumph"
+   },
+   {
     "say": "",
     "text": "Warm air rushes through every pipe in town. Cheering echoes off the cliff."
    },
@@ -22619,6 +23631,9 @@
     "text": "\"Hah! Now we can shut the gate. Just in time, too. Look.\""
    },
    {
+    "mood": "menace"
+   },
+   {
     "say": "",
     "text": "Down the pass, a long grey column is marching up the road."
    },
@@ -22628,7 +23643,7 @@
   ],
   "passPrep": [
    {
-    "mood": "tension"
+    "mood": "armada"
    },
    {
     "say": "snooze",
@@ -22675,6 +23690,16 @@
     ]
    },
    {
+    "if": {
+     "not": "tut.drill"
+    },
+    "then": [
+     {
+      "run": "tutDrill"
+     }
+    ]
+   },
+   {
     "army": "gl-pass",
     "win": [
      {
@@ -22695,7 +23720,7 @@
   ],
   "passWon": [
    {
-    "mood": "hope"
+    "mood": "triumph"
    },
    {
     "if": {
@@ -22819,7 +23844,7 @@
     }
    },
    {
-    "mood": "lull"
+    "mood": "ami"
    },
    {
     "say": "",
@@ -22836,6 +23861,9 @@
    {
     "say": "marisol",
     "text": "\"Too right I'd LOVE to steer north! My compass went over the side in a squall! Which way IS north?\""
+   },
+   {
+    "mood": "mystery"
    },
    {
     "say": "",
@@ -23706,7 +24734,7 @@
     }
    },
    {
-    "mood": "hope"
+    "mood": "ami"
    },
    {
     "say": "",
@@ -23714,6 +24742,9 @@
    }
   ],
   "voyage": [
+   {
+    "mood": "ami"
+   },
    {
     "if": {
      "stage": "g40",
@@ -23797,6 +24828,9 @@
       "text": "\"You're wasted on land, little mate. Tidewhistle's tide bell used to ring by itself every high tide. They reckon you could hear it ten miles out.\""
      },
      {
+      "mood": "mystery"
+     },
+     {
       "say": "",
       "text": "Everyone listens. There's nothing. Just the wind, and gulls."
      },
@@ -23857,7 +24891,7 @@
     }
    },
    {
-    "mood": "dread"
+    "mood": "tension"
    },
    {
     "say": "",
@@ -23895,6 +24929,9 @@
    }
   ],
   "floatHouse": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g41",
@@ -23937,6 +24974,9 @@
       "text": "Everyone in Tidewhistle forms a chain, passing ballast stones hand to hand and over the side. Splash. Splash. Splash. Charlee barks at every one."
      },
      {
+      "mood": "triumph"
+     },
+     {
       "say": "",
       "text": "Slowly, the doorsteps come up out of the sea."
      },
@@ -23963,6 +25003,9 @@
    }
   ],
   "tideClock": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g41",
@@ -24008,6 +25051,9 @@
    }
   ],
   "clatterHunt": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g41",
@@ -24081,6 +25127,9 @@
      {
       "say": "",
       "text": "He turns, slowly, and points. Under a stall, behind a curtain of seashell chimes, sits a girl covered from head to toe in tiny silver bells."
+     },
+     {
+      "mood": "funny"
      },
      {
       "say": "clatter",
@@ -24228,7 +25277,7 @@
     },
     "then": [
      {
-      "mood": "tension"
+      "mood": "armada"
      },
      {
       "say": "",
@@ -24262,7 +25311,7 @@
   ],
   "bellFreed": [
    {
-    "mood": "lull"
+    "mood": "triumph"
    },
    {
     "say": "",
@@ -24339,6 +25388,9 @@
       "label": "Go back for them",
       "do": [
        {
+        "mood": "heroic"
+       },
+       {
         "say": "rhea",
         "text": "\"They're still people. Charlee, with me!\""
        },
@@ -24387,6 +25439,9 @@
   ],
   "crewSaved": [
    {
+    "mood": "tender"
+   },
+   {
     "say": "",
     "text": "Lee wrenches the hatch open. Water and grey sailors spill out together, coughing, gasping. Charlee drags the last one out by his collar."
    },
@@ -24410,6 +25465,9 @@
    {
     "say": "",
     "text": "The sailor looks at him for a long time."
+   },
+   {
+    "mood": "sad"
    },
    {
     "say": "sailor",
@@ -24559,6 +25617,9 @@
   ],
   "toEmberglen": [
    {
+    "mood": "home"
+   },
+   {
     "say": "",
     "text": "A letter is waiting on the table, sealed with black wax that smells faintly of rotten eggs."
    },
@@ -24605,7 +25666,7 @@
     }
    },
    {
-    "mood": "dread"
+    "mood": "wonder"
    },
    {
     "say": "",
@@ -24780,7 +25841,7 @@
     },
     "then": [
      {
-      "mood": "lull"
+      "mood": "mystery"
      },
      {
       "say": "",
@@ -24855,6 +25916,9 @@
       "text": "\"Tracer dye. Fluorescein. A pinch of this turns a whole river glowing green. Whatever comes out green is the same water.\""
      },
      {
+      "mood": "wonder"
+     },
+     {
       "say": "",
       "text": "He tips it in. The pool flares bright, glowing green, and the green slides away down both channels into the dark."
      },
@@ -24916,6 +25980,9 @@
   ],
   "tansy": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "stage": [
       "g51",
@@ -24939,6 +26006,9 @@
      {
       "say": "",
       "text": "She points at three little steaming springs: one smells of eggs, one tastes of salt, and one glows faintly, even in daylight."
+     },
+     {
+      "mood": "mystery"
      },
      {
       "choose": "How should they find out which spring helps?",
@@ -25074,6 +26144,9 @@
    }
   ],
   "callDebate": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "stage": [
@@ -25251,6 +26324,9 @@
    }
   ],
   "brakkFriend": [
+   {
+    "mood": "tender"
+   },
    {
     "if": {
      "flag": "chair.brakk"
@@ -25592,7 +26668,7 @@
     },
     "then": [
      {
-      "mood": "tension"
+      "mood": "armada"
      },
      {
       "say": "",
@@ -25609,6 +26685,9 @@
      {
       "say": "slag",
       "text": "\"Clever, isn't it? Wasn't my idea. Skarra's. She's clever.\""
+     },
+     {
+      "mood": "heroic"
      },
      {
       "say": "",
@@ -25644,7 +26723,7 @@
   ],
   "ventWon": [
    {
-    "mood": "lull"
+    "mood": "triumph"
    },
    {
     "say": "",
@@ -25727,6 +26806,9 @@
       "text": "When Grimma and Bolli stand up and say the spring belongs to everyone, Brakk bursts into tears. Huge, noisy tears, like a burst water main."
      },
      {
+      "mood": "funny"
+     },
+     {
       "say": "rhea",
       "text": "\"Brakk, are you crying?\""
      },
@@ -25755,7 +26837,7 @@
     },
     "then": [
      {
-      "mood": "tender"
+      "mood": "mystery"
      },
      {
       "say": "",
@@ -25784,6 +26866,9 @@
      {
       "say": "rhea",
       "text": "\"Umbrax.\""
+     },
+     {
+      "mood": "sad"
      },
      {
       "say": "",
@@ -25879,7 +26964,7 @@
     },
     "then": [
      {
-      "mood": "tender"
+      "mood": "sad"
      },
      {
       "say": "",
@@ -26002,6 +27087,9 @@
   ],
   "toSunmarch": [
    {
+    "mood": "home"
+   },
+   {
     "fade": "A week later."
    },
    {
@@ -26046,6 +27134,9 @@
     "text": "\"Speedy Azar's caravan heads off tomorrow arvo. But she won't take anyone who can't make their own water. Desert rule.\""
    },
    {
+    "mood": "mystery"
+   },
+   {
     "say": "",
     "text": "Nan presses a small wooden box into Lee's hands. It's tied shut with string."
    },
@@ -26059,6 +27150,9 @@
    }
   ],
   "still": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g60",
@@ -26126,6 +27220,9 @@
       "text": "Lee fills the bowl with seawater and sets it in the sun. An hour later there's a puddle in the cup. He tastes it."
      },
      {
+      "mood": "funny"
+     },
+     {
       "say": "rhea",
       "text": "\"Not salty! It works!\""
      },
@@ -26175,7 +27272,7 @@
       "stage": "g61"
      },
      {
-      "mood": "dread"
+      "mood": "tension"
      },
      {
       "say": "",
@@ -26254,7 +27351,7 @@
     },
     "then": [
      {
-      "mood": "tension"
+      "mood": "armada"
      },
      {
       "say": "",
@@ -26300,7 +27397,7 @@
   ],
   "qanatWon": [
    {
-    "mood": "lull"
+    "mood": "triumph"
    },
    {
     "say": "",
@@ -26335,6 +27432,9 @@
    }
   ],
   "azarGo": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "stage": "g62"
@@ -26391,7 +27491,7 @@
     }
    },
    {
-    "mood": "hope"
+    "mood": "wonder"
    },
    {
     "say": "",
@@ -26570,7 +27670,7 @@
   ],
   "passFoot": [
    {
-    "mood": "lull"
+    "mood": "triumph"
    },
    {
     "say": "",
@@ -26639,7 +27739,7 @@
     }
    },
    {
-    "mood": "dread"
+    "mood": "mystery"
    },
    {
     "say": "",
@@ -26654,6 +27754,9 @@
    }
   ],
   "oyun": [
+   {
+    "mood": "tender"
+   },
    {
     "if": {
      "stage": "g64",
@@ -26691,6 +27794,9 @@
    }
   ],
   "gerDoors": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g64",
@@ -26794,7 +27900,7 @@
     },
     "then": [
      {
-      "mood": "tension"
+      "mood": "armada"
      },
      {
       "say": "",
@@ -26824,6 +27930,9 @@
    }
   ],
   "bridge": [
+   {
+    "mood": "tension"
+   },
    {
     "say": "",
     "text": "The troopers scatter. Lee cuts the hounds loose, and they bound away over the snow, towards home."
@@ -26923,6 +28032,9 @@
    }
   ],
   "kadeHurt": [
+   {
+    "mood": "sad"
+   },
    {
     "if": {
      "stage": "g67",
@@ -27027,6 +28139,9 @@
   ],
   "frostEnd": [
    {
+    "mood": "triumph"
+   },
+   {
     "fade": "The next morning."
    },
    {
@@ -27049,6 +28164,9 @@
    {
     "say": "oyun",
     "text": "\"Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you.\""
+   },
+   {
+    "mood": "sad"
    },
    {
     "say": "",
@@ -27075,6 +28193,9 @@
     "stage": "g69"
    },
    {
+    "mood": "tender"
+   },
+   {
     "say": "nan",
     "text": "\"You're home. Come here.\""
    },
@@ -27087,6 +28208,9 @@
    }
   ],
   "wildDunes": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "flag": "glKind",
@@ -27103,6 +28227,9 @@
        {
         "say": "",
         "text": "Two scuttle off into the gravel. The third climbs onto Lee's boot and stands on its head again."
+       },
+       {
+        "mood": "wonder"
        },
        {
         "say": "rhea",
@@ -27152,7 +28279,7 @@
     "stage": "g70"
    },
    {
-    "mood": "hope"
+    "mood": "funny"
    },
    {
     "say": "",
@@ -27191,6 +28318,9 @@
    }
   ],
   "judeWhy": [
+   {
+    "mood": "jude"
+   },
    {
     "if": {
      "stage": "g70",
@@ -27417,6 +28547,9 @@
   ],
   "dadVisit": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "stage": "g70",
      "not": "glDadTour"
@@ -27480,6 +28613,9 @@
    }
   ],
   "orlaVisit": [
+   {
+    "mood": "family"
+   },
    {
     "if": {
      "stage": "g70",
@@ -27548,6 +28684,9 @@
   ],
   "lhRaid": [
    {
+    "mood": "home"
+   },
+   {
     "fade": "Later. The picnic."
    },
    {
@@ -27567,7 +28706,7 @@
     "text": "Then the sun goes behind something. Not a cloud. A grey ship, coming out of the haze. Then another. Then four more."
    },
    {
-    "mood": "tension"
+    "mood": "armada"
    },
    {
     "set": {
@@ -27615,6 +28754,9 @@
   ],
   "pram": [
    {
+    "mood": "tension"
+   },
+   {
     "if": {
      "stage": "g72"
     },
@@ -27647,6 +28789,9 @@
         }
        }
       ]
+     },
+     {
+      "mood": "heroic"
      },
      {
       "say": "",
@@ -27698,7 +28843,7 @@
   ],
   "afterRaid": [
    {
-    "mood": "lull"
+    "mood": "tender"
    },
    {
     "say": "",
@@ -27729,7 +28874,7 @@
   ],
   "stair": [
    {
-    "mood": "dread"
+    "mood": "skarra"
    },
    {
     "say": "",
@@ -27832,6 +28977,9 @@
    }
   ],
   "greyLighthouse": [
+   {
+    "mood": "menace"
+   },
    {
     "say": "",
     "text": "From the lamp room window, everyone watches the grey ship pull away from the cliff. And through one round window of the ship, for a moment, there is a face."
@@ -27978,7 +29126,7 @@
       ]
      },
      {
-      "mood": "tender"
+      "mood": "charlee"
      },
      {
       "say": "",
@@ -28069,6 +29217,9 @@
    }
   ],
   "roadStart": [
+   {
+    "mood": "charlee"
+   },
    {
     "if": {
      "stage": "g80"
@@ -28295,7 +29446,7 @@
     },
     "then": [
      {
-      "mood": "tension"
+      "mood": "scouts"
      },
      {
       "say": "",
@@ -28375,7 +29526,7 @@
     "fade": "Far away, on a grey ship."
    },
    {
-    "mood": "tender"
+    "mood": "kade"
    },
    {
     "say": "",
@@ -28443,6 +29594,9 @@
    }
   ],
   "mound": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g82",
@@ -28522,7 +29676,7 @@
     },
     "then": [
      {
-      "mood": "lull"
+      "mood": "wonder"
      },
      {
       "say": "",
@@ -28697,7 +29851,7 @@
   ],
   "crack": [
    {
-    "mood": "lull"
+    "mood": "triumph"
    },
    {
     "say": "",
@@ -28865,6 +30019,9 @@
    }
   ],
   "lastDoor": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "stage": "g91"
@@ -29145,7 +30302,7 @@
     ]
    },
    {
-    "mood": "tension"
+    "mood": "scouts"
    },
    {
     "say": "",
@@ -29212,7 +30369,7 @@
     },
     "then": [
      {
-      "mood": "tension"
+      "mood": "skarra"
      },
      {
       "say": "",
@@ -29237,6 +30394,9 @@
      {
       "say": "",
       "text": "Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam through the gap in the grey wall: every friend who ever sat at Nan's round table, with Nan at their head. And at the front, in his good coat, Mr Pottle."
+     },
+     {
+      "mood": "tender"
      },
      {
       "say": "",
@@ -29363,7 +30523,7 @@
     "stage": "g95"
    },
    {
-    "mood": ""
+    "mood": "tension"
    },
    {
     "goto": {
@@ -29392,6 +30552,9 @@
        {
         "label": "Go back for him",
         "do": [
+         {
+          "mood": "heroic"
+         },
          {
           "say": "",
           "text": "Lee kneels and pulls Kade's arm over his shoulder. The grey stops creeping."
@@ -29450,7 +30613,7 @@
       }
      },
      {
-      "mood": "dread"
+      "mood": "umbrax"
      },
      {
       "say": "",
@@ -29495,6 +30658,9 @@
         "label": "Give it all to Charlee",
         "do": [
          {
+          "mood": "tender"
+         },
+         {
           "say": "",
           "text": "Lee kneels and puts both hands on Charlee's head, and gives him all of it. Every last bit. The Light pours out of him, and he goes grey, and still."
          },
@@ -29536,6 +30702,9 @@
         ]
        }
       ]
+     },
+     {
+      "mood": "triumph"
      },
      {
       "say": "",
@@ -29630,6 +30799,9 @@
      },
      {
       "mood": ""
+     },
+     {
+      "mood": "heroic"
      },
      {
       "say": "nan",
@@ -29727,6 +30899,9 @@
             "text": "They came. Nearly all of them. Sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
@@ -29741,12 +30916,18 @@
            {
             "say": "",
             "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
+           },
+           {
+            "mood": "hope"
            }
           ],
           "else": [
            {
             "say": "",
             "text": "They came. Nearly all of them. Sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "mood": "sad"
            },
            {
             "say": "",
@@ -29759,6 +30940,9 @@
            {
             "say": "",
             "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+           },
+           {
+            "mood": "hope"
            }
           ]
          }
@@ -29774,6 +30958,9 @@
             "text": "They came. Nearly all of them. Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
@@ -29784,6 +30971,9 @@
            {
             "say": "",
             "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
+           },
+           {
+            "mood": "hope"
            }
           ],
           "else": [
@@ -29792,12 +30982,18 @@
             "text": "They came. Nearly all of them. Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
             "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
+           },
+           {
+            "mood": "hope"
            }
           ]
          }
@@ -29820,6 +31016,9 @@
             "text": "They came. Nearly all of them. Both clans from Emberglen, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
@@ -29830,6 +31029,9 @@
            {
             "say": "",
             "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
+           },
+           {
+            "mood": "hope"
            }
           ],
           "else": [
@@ -29838,12 +31040,18 @@
             "text": "They came. Nearly all of them. Both clans from Emberglen, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
             "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+           },
+           {
+            "mood": "hope"
            }
           ]
          }
@@ -29859,12 +31067,18 @@
             "text": "They came. Nearly all of them. Both clans from Emberglen, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
            },
            {
             "say": "",
             "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
+           },
+           {
+            "mood": "hope"
            }
           ],
           "else": [
@@ -29873,8 +31087,14 @@
             "text": "They came. Nearly all of them. Both clans from Emberglen, Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."
+           },
+           {
+            "mood": "hope"
            }
           ]
          }
@@ -29904,6 +31124,9 @@
             "text": "They came. Nearly all of them. Riveters from Clanghammer, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
@@ -29914,6 +31137,9 @@
            {
             "say": "",
             "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
+           },
+           {
+            "mood": "hope"
            }
           ],
           "else": [
@@ -29922,12 +31148,18 @@
             "text": "They came. Nearly all of them. Riveters from Clanghammer, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
            {
             "say": "",
             "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+           },
+           {
+            "mood": "hope"
            }
           ]
          }
@@ -29943,12 +31175,18 @@
             "text": "They came. Nearly all of them. Riveters from Clanghammer, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
            },
            {
             "say": "",
             "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
+           },
+           {
+            "mood": "hope"
            }
           ],
           "else": [
@@ -29957,8 +31195,14 @@
             "text": "They came. Nearly all of them. Riveters from Clanghammer, Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift."
+           },
+           {
+            "mood": "hope"
            }
           ]
          }
@@ -29981,12 +31225,18 @@
             "text": "They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
             "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
+           },
+           {
+            "mood": "hope"
            }
           ],
           "else": [
@@ -29995,8 +31245,14 @@
             "text": "They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+           },
+           {
+            "mood": "hope"
            }
           ]
          }
@@ -30012,8 +31268,14 @@
             "text": "They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
+            "mood": "sad"
+           },
+           {
             "say": "",
             "text": "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."
+           },
+           {
+            "mood": "hope"
            }
           ],
           "else": [
@@ -30046,6 +31308,9 @@
    }
   ],
   "omelette": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "stage": "g100",
@@ -30101,7 +31366,7 @@
     },
     "then": [
      {
-      "mood": "tender"
+      "mood": "nan"
      },
      {
       "say": "",
@@ -30142,7 +31407,7 @@
   ],
   "armyWon": [
    {
-    "mood": "hope"
+    "mood": "triumph"
    },
    {
     "say": "",
@@ -30170,7 +31435,7 @@
     },
     "then": [
      {
-      "mood": "dread"
+      "mood": "umbrax"
      },
      {
       "say": "",
@@ -30372,7 +31637,7 @@
     "stage": "g108"
    },
    {
-    "mood": "hope"
+    "mood": "triumph"
    },
    {
     "say": "",
@@ -30414,6 +31679,9 @@
    }
   ],
   "bertram2": [
+   {
+    "mood": "tender"
+   },
    {
     "if": {
      "stage": "g108",
@@ -30457,7 +31725,7 @@
     },
     "then": [
      {
-      "mood": "tender"
+      "mood": "family"
      },
      {
       "say": "",
@@ -30523,6 +31791,9 @@
   ],
   "hatch": [
    {
+    "mood": "wonder"
+   },
+   {
     "say": "",
     "text": "Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has hardly let it out of his sight since the night it fell."
    },
@@ -30539,8 +31810,14 @@
     "text": "Everyone comes running down the quarry path. Daddy gets there first. He is holding a frying pan."
    },
    {
+    "mood": "funny"
+   },
+   {
     "say": "jude",
     "text": "\"Unhand that egg, you wobbly custard cushion!\""
+   },
+   {
+    "mood": "wonder"
    },
    {
     "say": "",
@@ -30558,6 +31835,9 @@
      "name": "Starwing",
      "temperament": "bold"
     }
+   },
+   {
+    "mood": "funny"
    },
    {
     "say": "",
@@ -30628,6 +31908,9 @@
   ],
   "hbSalt": [
    {
+    "mood": "wonder"
+   },
+   {
     "if": {
      "flag": "glHbSalt"
     },
@@ -30663,6 +31946,9 @@
    }
   ],
   "hbPools": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "flag": "glPools"
@@ -30707,6 +31993,9 @@
   ],
   "hbArch": [
    {
+    "mood": "wonder"
+   },
+   {
     "say": "",
     "text": "The sea has bored right through the headland: a great stone arch, with waves booming underneath."
    },
@@ -30725,6 +32014,9 @@
   ],
   "hbMo": [
    {
+    "mood": "funny"
+   },
+   {
     "say": "mo",
     "text": "\"I'm catching a crab. I've caught this one four times. He's called Gerald.\""
    },
@@ -30742,6 +32034,9 @@
    }
   ],
   "hbPottle": [
+   {
+    "mood": "funny"
+   },
    {
     "say": "",
     "text": "Mr Pottle is fishing off the end of the pier. His bucket is empty. He doesn't seem to mind."
@@ -30786,6 +32081,9 @@
    }
   ],
   "bsJude": [
+   {
+    "mood": "jude"
+   },
    {
     "say": "jude",
     "text": "\"Lee, old chap! I have questions. Frightfully important ones.\""
@@ -30854,6 +32152,9 @@
    }
   ],
   "bsGrandad": [
+   {
+    "mood": "grans"
+   },
    {
     "if": {
      "flag": "glGrandad"
@@ -30927,6 +32228,9 @@
   ],
   "bsGranny": [
    {
+    "mood": "grans"
+   },
+   {
     "if": {
      "flag": "glGrannyVeg"
     },
@@ -30970,6 +32274,9 @@
   ],
   "bsMill": [
    {
+    "mood": "wonder"
+   },
+   {
     "if": {
      "flag": "glMill"
     },
@@ -31010,6 +32317,9 @@
   ],
   "bsHeron": [
    {
+    "mood": "funny"
+   },
+   {
     "say": "",
     "text": "A grey heron stands in the shallows on one leg, so still it could be a statue."
    },
@@ -31027,6 +32337,9 @@
    }
   ],
   "bsLog": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "flag": "glLog"
@@ -31078,6 +32391,9 @@
   ],
   "findGolf": [
    {
+    "mood": "funny"
+   },
+   {
     "say": "",
     "text": "In the clearing, hung on a branch like a flag on a pole: a woolly golf hat with an enormous bobble."
    },
@@ -31107,6 +32423,9 @@
    }
   ],
   "teMonk": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "flag": "glMonk"
@@ -31152,6 +32471,9 @@
   ],
   "tePicker": [
    {
+    "mood": "wonder"
+   },
+   {
     "if": {
      "flag": "glTea"
     },
@@ -31195,6 +32517,9 @@
   ],
   "teYak": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "flag": "glYak"
     },
@@ -31234,6 +32559,9 @@
    }
   ],
   "teWindow": [
+   {
+    "mood": "wonder"
+   },
    {
     "say": "",
     "text": "At the Cloud Window, the mountain drops away. The Sun is behind Lee, and a sea of white cloud stretches out below him."
@@ -31293,6 +32621,9 @@
   ],
   "kmArcher": [
    {
+    "mood": "heroic"
+   },
+   {
     "if": {
      "flag": "glArchery"
     },
@@ -31339,6 +32670,9 @@
    }
   ],
   "kmKite": [
+   {
+    "mood": "funny"
+   },
    {
     "say": "kiteboy",
     "text": "\"My kite's the highest! Look! It's a speck!\""
@@ -31389,6 +32723,9 @@
    }
   ],
   "orBees": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "stage": "g32",
@@ -31447,6 +32784,9 @@
    }
   ],
   "orFarmer": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "stage": "g32",
@@ -31541,6 +32881,9 @@
   ],
   "lwLock": [
    {
+    "mood": "wonder"
+   },
+   {
     "if": {
      "flag": "glLock"
     },
@@ -31581,6 +32924,9 @@
   ],
   "lwScrew": [
    {
+    "mood": "wonder"
+   },
+   {
     "say": "",
     "text": "A giant screw, wider than a cart, turns slowly inside a long tube. At the bottom, it dips into the canal. At the top, water spills out into a channel."
    },
@@ -31598,6 +32944,9 @@
    }
   ],
   "lwFoundry": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "flag": "glFoundry"
@@ -31675,6 +33024,9 @@
   ],
   "mgKai": [
    {
+    "mood": "wonder"
+   },
+   {
     "if": {
      "flag": "glMangrove"
     },
@@ -31714,6 +33066,9 @@
    }
   ],
   "mgMud": [
+   {
+    "mood": "funny"
+   },
    {
     "say": "",
     "text": "On the mudflat, little fish are walking. Actually walking, on their front fins, and one has climbed onto a root to look about."
@@ -31783,6 +33138,9 @@
   ],
   "bbSand": [
    {
+    "mood": "wonder"
+   },
+   {
     "say": "beachkid",
     "text": "\"Why's the sand black? Everyone asks. I've lived here forever and I still ask.\""
    },
@@ -31800,6 +33158,9 @@
    }
   ],
   "bbPuffins": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "flag": "glPuffins"
@@ -31880,6 +33241,9 @@
   ],
   "gdGardener": [
    {
+    "mood": "wonder"
+   },
+   {
     "if": {
      "flag": "glGarden"
     },
@@ -31936,6 +33300,9 @@
    }
   ],
   "gdIce": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "flag": "glIceHouse"
@@ -32020,6 +33387,9 @@
   ],
   "flFish": [
    {
+    "mood": "wonder"
+   },
+   {
     "if": {
      "flag": "glIceFish"
     },
@@ -32062,6 +33432,9 @@
    }
   ],
   "flEagle": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "flag": "glEagle"
@@ -32191,7 +33564,7 @@
     ],
     "else": [
      {
-      "mood": "lull"
+      "mood": "wonder"
      },
      {
       "say": "",
@@ -32247,6 +33620,9 @@
   ],
   "kiteBuild": [
    {
+    "mood": "heroic"
+   },
+   {
     "say": "",
     "text": "Oyun lends an old felt cover and a bundle of birch poles. Lee and Kade lash together three box kites, one behind the other, on one long rope."
    },
@@ -32265,6 +33641,9 @@
    {
     "say": "",
     "text": "Charlee doesn't wait to be asked. He runs to the edge, spreads his big floppy ears, and glides up after Lee, looking extremely pleased with himself."
+   },
+   {
+    "mood": "wonder"
    },
    {
     "say": "",
@@ -32296,7 +33675,7 @@
   ],
   "skyLanding": [
    {
-    "mood": "lull"
+    "mood": "wonder"
    },
    {
     "say": "",
@@ -32331,6 +33710,9 @@
    }
   ],
   "haldis": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "flag": "glSkyBridge"
@@ -32426,6 +33808,9 @@
   ],
   "skyBowline": [
    {
+    "mood": "heroic"
+   },
+   {
     "say": "",
     "text": "Lee makes a little loop, brings the end up through it, round the back of the rope, and down through the loop again. The rabbit comes out of the hole, round the tree, and back down the hole."
    },
@@ -32456,6 +33841,9 @@
    }
   ],
   "moss": [
+   {
+    "mood": "wonder"
+   },
    {
     "if": {
      "flag": "glMoss"
@@ -32500,6 +33888,9 @@
    }
   ],
   "fulmar": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "flag": "glFulmar"
@@ -32621,7 +34012,7 @@
     ],
     "else": [
      {
-      "mood": "lull"
+      "mood": "mystery"
      },
      {
       "say": "",
@@ -32672,6 +34063,9 @@
    }
   ],
   "sunkBell": [
+   {
+    "mood": "wonder"
+   },
    {
     "say": "",
     "text": "The camp's biggest cooking pot, turned upside down, weighted with stones, with a little bench lashed inside. Kade and Old Saran cut a big square hole in the ice and rig a tripod over it."
@@ -32808,6 +34202,9 @@
    }
   ],
   "atlas": [
+   {
+    "mood": "mystery"
+   },
    {
     "if": {
      "flag": "glAtlas"
@@ -32982,6 +34379,9 @@
    }
   ],
   "inBakery": [
+   {
+    "mood": "funny"
+   },
    {
     "say": "hbaker",
     "text": "\"Mind the flour, love, it gets everywhere. I found some in my ear last Tuesday.\""
@@ -33207,6 +34607,9 @@
   ],
   "inMonkHouse": [
    {
+    "mood": "funny"
+   },
+   {
     "say": "monk2",
     "text": "\"Come in. We are sitting very still. You may join us, if you can.\""
    },
@@ -33316,6 +34719,9 @@
    }
   ],
   "inGrey3": [
+   {
+    "mood": "tender"
+   },
    {
     "if": {
      "flag": "glNeedle"
@@ -34785,6 +36191,16 @@
    },
    {
     "toast": "Mrs Crumb joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.crumb"
+     }
+    ]
    }
   ],
   "story.clem.1": [
@@ -34811,6 +36227,16 @@
    },
    {
     "toast": "Well-digger Clem joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.clem"
+     }
+    ]
    }
   ],
   "story.tock.2": [
@@ -34837,6 +36263,16 @@
    },
    {
     "toast": "Stoker Tock joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.tock"
+     }
+    ]
    }
   ],
   "story.wren.3": [
@@ -34859,6 +36295,16 @@
    },
    {
     "toast": "Keeper Wren joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.wren"
+     }
+    ]
    }
   ],
   "story.flick.4": [
@@ -34881,6 +36327,16 @@
    },
    {
     "toast": "Flick joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.flick"
+     }
+    ]
    }
   ],
   "story.lhamo.5": [
@@ -34903,6 +36359,16 @@
    },
    {
     "toast": "Master Lhamo joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.lhamo"
+     }
+    ]
    }
   ],
   "story.gale.6": [
@@ -34925,6 +36391,16 @@
    },
    {
     "toast": "Gale joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.gale"
+     }
+    ]
    }
   ],
   "story.gale.7": [
@@ -34947,6 +36423,16 @@
    },
    {
     "toast": "Gale joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.gale"
+     }
+    ]
    }
   ],
   "story.bjarki.8": [
@@ -34973,6 +36459,16 @@
    },
    {
     "toast": "Bjarki joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.bjarki"
+     }
+    ]
    }
   ],
   "story.sigga.9": [
@@ -34995,6 +36491,16 @@
    },
    {
     "toast": "Spring-keeper Sigga joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.sigga"
+     }
+    ]
    }
   ],
   "story.shirin.10": [
@@ -35017,6 +36523,16 @@
    },
    {
     "toast": "Caravan-master Shirin joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.shirin"
+     }
+    ]
    }
   ],
   "story.kaveh.11": [
@@ -35039,6 +36555,16 @@
    },
    {
     "toast": "Old Kaveh joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.kaveh"
+     }
+    ]
    }
   ],
   "story.temur.12": [
@@ -35061,6 +36587,16 @@
    },
    {
     "toast": "Temur joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.temur"
+     }
+    ]
    }
   ],
   "story.fenwick.13": [
@@ -35083,6 +36619,16 @@
    },
    {
     "toast": "Sergeant Fenwick joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.fenwick"
+     }
+    ]
    }
   ],
   "story.tam.14": [
@@ -35105,6 +36651,16 @@
    },
    {
     "toast": "Tam joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.tam"
+     }
+    ]
    }
   ],
   "story.bertram.15": [
@@ -35131,6 +36687,16 @@
    },
    {
     "toast": "Big Bertram joins the lighthouse! Menu > Party: choose who travels with Lee."
+   },
+   {
+    "if": {
+     "not": "tut.party"
+    },
+    "then": [
+     {
+      "run": "tutParty.bertram"
+     }
+    ]
    }
   ],
   "hqWorks": [
@@ -35764,6 +37330,9 @@
     "text": "\"Foreman Bodge, from Clanghammer. With Snooze up here at your lighthouse, the guild put me in charge of the coal.\""
    },
    {
+    "mood": "tension"
+   },
+   {
     "say": "bodge",
     "text": "\"The grey ships want to buy coal. A lot of it. They'll pay in gold.\""
    },
@@ -35794,6 +37363,9 @@
       "label": "Talk him out of it",
       "do": [
        {
+        "mood": "tender"
+       },
+       {
         "say": "rhea",
         "text": "\"If the grey ships get your coal, they'll fly straight back to Clanghammer. Then who's going to buy your pipes?\""
        },
@@ -35819,6 +37391,9 @@
      {
       "label": "\"Then we're not friends on this\"",
       "do": [
+       {
+        "mood": "sad"
+       },
        {
         "say": "rhea",
         "text": "\"If you sell coal to the Armada, Bodge, then we're not friends on this.\""
@@ -35859,6 +37434,9 @@
     "text": "\"Lightkeepers. Three hundred years ago. Hello, Chief Grimma!\""
    },
    {
+    "mood": "tension"
+   },
+   {
     "say": "",
     "text": "She gets her breath back. Then her face goes serious."
    },
@@ -35893,6 +37471,9 @@
       "label": "Talk her round",
       "do": [
        {
+        "mood": "tender"
+       },
+       {
         "say": "rhea",
         "text": "\"Remember how cross you were when you thought Steamrift was stealing YOUR heat? A dam would make Bolli feel exactly like that.\""
        },
@@ -35918,6 +37499,9 @@
      {
       "label": "\"Then we're not friends on this\"",
       "do": [
+       {
+        "mood": "sad"
+       },
        {
         "say": "rhea",
         "text": "\"If you dam the spring, Chief Grimma, then we're not friends on this. Steamrift is my friend too.\""
@@ -35958,6 +37542,9 @@
     "text": "\"He's called Speedy. Like the runner. He eats speedily.\""
    },
    {
+    "mood": "tension"
+   },
+   {
     "say": "",
     "text": "Farrokh stops smiling."
    },
@@ -35992,6 +37579,9 @@
       "label": "Find a way to share",
       "do": [
        {
+        "mood": "tender"
+       },
+       {
         "say": "rhea",
         "text": "\"What if Frostmoor sends you something back? Thick felt and warm wool. The desert gets freezing at night.\""
        },
@@ -36017,6 +37607,9 @@
      {
       "label": "\"No. Frostmoor needs it\"",
       "do": [
+       {
+        "mood": "sad"
+       },
        {
         "say": "rhea",
         "text": "\"I'm not stopping, Mr Farrokh. Not while the herders are thirsty.\""
@@ -36057,6 +37650,9 @@
     "text": "Norbu leans over and eats Lee's hat. Then he gives it back. It's very wet."
    },
    {
+    "mood": "tension"
+   },
+   {
     "say": "pasang",
     "text": "\"You have taken Yak Pass.\""
    },
@@ -36091,6 +37687,9 @@
       "label": "Let the yaks graze there every summer",
       "do": [
        {
+        "mood": "tender"
+       },
+       {
         "say": "rhea",
         "text": "\"Norbu and all his friends can graze Yak Pass every summer. My flag doesn't mind sharing.\""
        },
@@ -36113,6 +37712,9 @@
      {
       "label": "\"Sorry. Yak Pass is ours now\"",
       "do": [
+       {
+        "mood": "sad"
+       },
        {
         "say": "rhea",
         "text": "\"Sorry, Pasang. We fought the bandits for it. Yak Pass belongs to the lighthouse now.\""
@@ -36141,6 +37743,9 @@
   ],
   "amends.clanghammer.1": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "Foreman Bodge has come to the lighthouse. They look tired, and they don't smile."
    },
@@ -36158,6 +37763,9 @@
      {
       "label": "Say sorry, and give back every region of Clanghammer",
       "do": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "rhea",
         "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
@@ -36214,6 +37822,9 @@
   ],
   "amends.clanghammer.2": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "On visiting day, Foreman Bodge comes to the lighthouse again, and waits by the path."
    },
@@ -36234,6 +37845,9 @@
        {
         "pay": 150,
         "then": [
+         {
+          "mood": "tender"
+         },
          {
           "say": "rhea",
           "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
@@ -36294,6 +37908,9 @@
   ],
   "amends.clanghammer.3": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "The night before the battle, Foreman Bodge walks into the camp alone."
    },
@@ -36311,6 +37928,9 @@
      {
       "label": "Say sorry, give back Clanghammer's regions, and ask them to stand with you",
       "do": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "rhea",
         "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
@@ -36367,6 +37987,9 @@
   ],
   "amends.emberglen.1": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "Chief Grimma has come to the lighthouse. They look tired, and they don't smile."
    },
@@ -36384,6 +38007,9 @@
      {
       "label": "Say sorry, and give back every region of Emberglen",
       "do": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "rhea",
         "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
@@ -36440,6 +38066,9 @@
   ],
   "amends.emberglen.2": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "On visiting day, Chief Grimma comes to the lighthouse again, and waits by the path."
    },
@@ -36460,6 +38089,9 @@
        {
         "pay": 150,
         "then": [
+         {
+          "mood": "tender"
+         },
          {
           "say": "rhea",
           "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
@@ -36520,6 +38152,9 @@
   ],
   "amends.emberglen.3": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "The night before the battle, Chief Grimma walks into the camp alone."
    },
@@ -36537,6 +38172,9 @@
      {
       "label": "Say sorry, give back Emberglen's regions, and ask them to stand with you",
       "do": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "rhea",
         "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
@@ -36593,6 +38231,9 @@
   ],
   "amends.sunmarch.1": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "Caravan Boss Farrokh has come to the lighthouse. They look tired, and they don't smile."
    },
@@ -36610,6 +38251,9 @@
      {
       "label": "Say sorry, and give back every region of Sunmarch",
       "do": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "rhea",
         "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
@@ -36666,6 +38310,9 @@
   ],
   "amends.sunmarch.2": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "On visiting day, Caravan Boss Farrokh comes to the lighthouse again, and waits by the path."
    },
@@ -36686,6 +38333,9 @@
        {
         "pay": 150,
         "then": [
+         {
+          "mood": "tender"
+         },
          {
           "say": "rhea",
           "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
@@ -36746,6 +38396,9 @@
   ],
   "amends.sunmarch.3": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "The night before the battle, Caravan Boss Farrokh walks into the camp alone."
    },
@@ -36763,6 +38416,9 @@
      {
       "label": "Say sorry, give back Sunmarch's regions, and ask them to stand with you",
       "do": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "rhea",
         "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
@@ -36819,6 +38475,9 @@
   ],
   "amends.cloudspire.1": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "Elder Pasang has come to the lighthouse. They look tired, and they don't smile."
    },
@@ -36836,6 +38495,9 @@
      {
       "label": "Say sorry, and give back every region of Cloudspire",
       "do": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "rhea",
         "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
@@ -36892,6 +38554,9 @@
   ],
   "amends.cloudspire.2": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "On visiting day, Elder Pasang comes to the lighthouse again, and waits by the path."
    },
@@ -36912,6 +38577,9 @@
        {
         "pay": 150,
         "then": [
+         {
+          "mood": "tender"
+         },
          {
           "say": "rhea",
           "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
@@ -36972,6 +38640,9 @@
   ],
   "amends.cloudspire.3": [
    {
+    "mood": "sad"
+   },
+   {
     "say": "",
     "text": "The night before the battle, Elder Pasang walks into the camp alone."
    },
@@ -36989,6 +38660,9 @@
      {
       "label": "Say sorry, give back Cloudspire's regions, and ask them to stand with you",
       "do": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "rhea",
         "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
@@ -37055,6 +38729,9 @@
     },
     "then": [
      {
+      "mood": "sad"
+     },
+     {
       "say": "",
       "text": "In Clanghammer the great engine still turns. Snooze writes to them every week. So far they haven't written back."
      },
@@ -37071,6 +38748,9 @@
       },
       "then": [
        {
+        "mood": "tender"
+       },
+       {
         "say": "",
         "text": "And in Clanghammer, Bodge has painted a little lightning bolt on the great engine. For Lee."
        }
@@ -37083,6 +38763,9 @@
      "flag": "kd.broken.emberglen"
     },
     "then": [
+     {
+      "mood": "sad"
+     },
      {
       "say": "",
       "text": "In Emberglen the spring stays warm on both sides. But nobody there says Lee's name any more."
@@ -37100,6 +38783,9 @@
       },
       "then": [
        {
+        "mood": "tender"
+       },
+       {
         "say": "",
         "text": "And in Emberglen, Bolli bakes Lee a bun every Lantern Night. Grimma says it's half from her."
        }
@@ -37112,6 +38798,9 @@
      "flag": "kd.broken.sunmarch"
     },
     "then": [
+     {
+      "mood": "sad"
+     },
      {
       "say": "",
       "text": "In Sunmarch, the caravans take the long way round the lighthouse now."
@@ -37129,6 +38818,9 @@
       },
       "then": [
        {
+        "mood": "tender"
+       },
+       {
         "say": "",
         "text": "And in Sunmarch, Farrokh's caravans stop at the lighthouse again. Speedy the camel still eats the fence."
        }
@@ -37141,6 +38833,9 @@
      "flag": "kd.broken.cloudspire"
     },
     "then": [
+     {
+      "mood": "sad"
+     },
      {
       "say": "",
       "text": "Up on Cloudspire, the herders' summer songs don't have Lee in them any more."
@@ -37157,6 +38852,9 @@
        "flag": "kd.mended.cloudspire"
       },
       "then": [
+       {
+        "mood": "tender"
+       },
        {
         "say": "",
         "text": "And on Cloudspire, Norbu the yak gives Lee his hat back. It's very wet. It's the best present Lee gets all year."
@@ -37199,6 +38897,2342 @@
        }
       ]
      }
+    ]
+   }
+  ],
+  "tutSpar": [
+   {
+    "set": {
+     "guide.battles": 1,
+     "guide.leaving": 1
+    }
+   },
+   {
+    "say": "dad",
+    "text": "\"Not so fast, inventor! Lantern Night means a pillow fight. It's the law.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"It is not the law.\""
+   },
+   {
+    "say": "dad",
+    "text": "\"It's MY law. En garde!\""
+   },
+   {
+    "say": "",
+    "text": "Daddy holds up a pillow like a knight's shield. Charlee wags so hard his whole back end wobbles."
+   },
+   {
+    "battle": "gl-tut-pillow"
+   },
+   {
+    "say": "dad",
+    "text": "\"Oof! I give up. The pillow gives up too.\""
+   },
+   {
+    "say": "mum",
+    "text": "\"Right. Mayor first, pillows later.\""
+   },
+   {
+    "set": {
+     "tut.spar": true
+    }
+   },
+   {
+    "card": [
+     "battles"
+    ]
+   }
+  ],
+  "tutShop": [
+   {
+    "set": {
+     "guide.items": 1,
+     "guide.thrown": 1,
+     "guide.leaving": 1
+    }
+   },
+   {
+    "say": "stall",
+    "text": "\"A new customer! First one's on me, love. Here's 15 coin.\""
+   },
+   {
+    "pay": -15,
+    "then": []
+   },
+   {
+    "toast": "+15 coin from Mrs Haddock"
+   },
+   {
+    "say": "stall",
+    "text": "\"Buy a honey salve. It heals. Choose it and buy it.\""
+   },
+   {
+    "shop": "gl-market",
+    "wait": true
+   },
+   {
+    "if": {
+     "atLeast": {
+      "have.salve": 1
+     }
+    },
+    "then": [
+     {
+      "say": "stall",
+      "text": "\"A honey salve. Lovely choice!\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "atLeast": {
+        "have.bandage": 1
+       }
+      },
+      "then": [
+       {
+        "say": "stall",
+        "text": "\"Ooh, good pick!\""
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "atLeast": {
+          "have.willowbark": 1
+         }
+        },
+        "then": [
+         {
+          "say": "stall",
+          "text": "\"Ooh, good pick!\""
+         }
+        ],
+        "else": [
+         {
+          "say": "stall",
+          "text": "\"Nothing? Here, have a salve anyway. I'll take the coin back.\""
+         },
+         {
+          "add": {
+           "have.salve": 1
+          }
+         },
+         {
+          "pay": 15,
+          "then": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "stall",
+    "text": "\"Salves heal you between fights. Menu, then Items.\""
+   },
+   {
+    "say": "stall",
+    "text": "\"Now. See that crab? That's Pinchy. He nicks my fish.\""
+   },
+   {
+    "say": "stall",
+    "text": "\"Pinchy hates smells. Throw this old sock at him. It's been in my boot all week.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Ew. Brilliant.\""
+   },
+   {
+    "battle": "gl-tut-sock"
+   },
+   {
+    "say": "stall",
+    "text": "\"Ha! He's gone all wobbly. Thanks, love. Come back any time.\""
+   },
+   {
+    "set": {
+     "tut.shop": true
+    }
+   },
+   {
+    "card": [
+     "items",
+     "thrown",
+     "leaving"
+    ]
+   }
+  ],
+  "tutLedger": [
+   {
+    "set": {
+     "guide.thornwick": 1,
+     "guide.kingdom": 1
+    }
+   },
+   {
+    "say": "nan",
+    "text": "\"Lee! Come here. Time you learned my ledger.\""
+   },
+   {
+    "say": "nan",
+    "text": "\"It's how the lighthouse grows. Look at the Buildings page, then close it.\""
+   },
+   {
+    "menu": "base",
+    "tab": "Works",
+    "wait": true
+   },
+   {
+    "say": "nan",
+    "text": "\"Buildings cost coin. And they need friends to run them.\""
+   },
+   {
+    "say": "nan",
+    "text": "\"Now the Kingdom page. Every land on your banner sends us coin.\""
+   },
+   {
+    "say": "nan",
+    "text": "\"Here's 60 coin. Build a wall somewhere. Then pick a friend to guard it.\""
+   },
+   {
+    "pay": -60,
+    "then": []
+   },
+   {
+    "toast": "+60 coin from Nan"
+   },
+   {
+    "menu": "base",
+    "tab": "Kingdom",
+    "wait": true
+   },
+   {
+    "if": {
+     "atLeast": {
+      "kd.wall.lighthouse": 1
+     }
+    },
+    "then": [
+     {
+      "say": "nan",
+      "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "atLeast": {
+        "kd.wall.puddlebrook": 1
+       }
+      },
+      "then": [
+       {
+        "say": "nan",
+        "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "atLeast": {
+          "kd.wall.greyford": 1
+         }
+        },
+        "then": [
+         {
+          "say": "nan",
+          "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "atLeast": {
+            "kd.wall.cloudspire": 1
+           }
+          },
+          "then": [
+           {
+            "say": "nan",
+            "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+           }
+          ],
+          "else": [
+           {
+            "if": {
+             "atLeast": {
+              "kd.wall.kite-meadow": 1
+             }
+            },
+            "then": [
+             {
+              "say": "nan",
+              "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+             }
+            ],
+            "else": [
+             {
+              "if": {
+               "atLeast": {
+                "kd.wall.clanghammer": 1
+               }
+              },
+              "then": [
+               {
+                "say": "nan",
+                "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+               }
+              ],
+              "else": [
+               {
+                "if": {
+                 "atLeast": {
+                  "kd.wall.lower-works": 1
+                 }
+                },
+                "then": [
+                 {
+                  "say": "nan",
+                  "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                 }
+                ],
+                "else": [
+                 {
+                  "if": {
+                   "atLeast": {
+                    "kd.wall.tidewhistle": 1
+                   }
+                  },
+                  "then": [
+                   {
+                    "say": "nan",
+                    "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                   }
+                  ],
+                  "else": [
+                   {
+                    "if": {
+                     "atLeast": {
+                      "kd.wall.mangroves": 1
+                     }
+                    },
+                    "then": [
+                     {
+                      "say": "nan",
+                      "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                     }
+                    ],
+                    "else": [
+                     {
+                      "if": {
+                       "atLeast": {
+                        "kd.wall.emberglen": 1
+                       }
+                      },
+                      "then": [
+                       {
+                        "say": "nan",
+                        "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                       }
+                      ],
+                      "else": [
+                       {
+                        "if": {
+                         "atLeast": {
+                          "kd.wall.fire-terraces": 1
+                         }
+                        },
+                        "then": [
+                         {
+                          "say": "nan",
+                          "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                         }
+                        ],
+                        "else": [
+                         {
+                          "if": {
+                           "atLeast": {
+                            "kd.wall.sunmarch": 1
+                           }
+                          },
+                          "then": [
+                           {
+                            "say": "nan",
+                            "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                           }
+                          ],
+                          "else": [
+                           {
+                            "if": {
+                             "atLeast": {
+                              "kd.wall.qanat-wells": 1
+                             }
+                            },
+                            "then": [
+                             {
+                              "say": "nan",
+                              "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                             }
+                            ],
+                            "else": [
+                             {
+                              "if": {
+                               "atLeast": {
+                                "kd.wall.frostmoor": 1
+                               }
+                              },
+                              "then": [
+                               {
+                                "say": "nan",
+                                "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                               }
+                              ],
+                              "else": [
+                               {
+                                "if": {
+                                 "atLeast": {
+                                  "kd.wall.ice-gorge": 1
+                                 }
+                                },
+                                "then": [
+                                 {
+                                  "say": "nan",
+                                  "text": "\"Lovely wall! The Armada will bump its nose on that.\""
+                                 }
+                                ],
+                                "else": [
+                                 {
+                                  "say": "nan",
+                                  "text": "\"No wall? No matter. I'll keep the coin safe for now.\""
+                                 },
+                                 {
+                                  "pay": 60,
+                                  "then": []
+                                 }
+                                ]
+                               }
+                              ]
+                             }
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kd.garrison.lighthouse"
+    },
+    "then": [
+     {
+      "say": "nan",
+      "text": "\"And a friend on guard. Perfect.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "kd.garrison.puddlebrook"
+      },
+      "then": [
+       {
+        "say": "nan",
+        "text": "\"And a friend on guard. Perfect.\""
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "flag": "kd.garrison.greyford"
+        },
+        "then": [
+         {
+          "say": "nan",
+          "text": "\"And a friend on guard. Perfect.\""
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "flag": "kd.garrison.cloudspire"
+          },
+          "then": [
+           {
+            "say": "nan",
+            "text": "\"And a friend on guard. Perfect.\""
+           }
+          ],
+          "else": [
+           {
+            "if": {
+             "flag": "kd.garrison.kite-meadow"
+            },
+            "then": [
+             {
+              "say": "nan",
+              "text": "\"And a friend on guard. Perfect.\""
+             }
+            ],
+            "else": [
+             {
+              "if": {
+               "flag": "kd.garrison.clanghammer"
+              },
+              "then": [
+               {
+                "say": "nan",
+                "text": "\"And a friend on guard. Perfect.\""
+               }
+              ],
+              "else": [
+               {
+                "if": {
+                 "flag": "kd.garrison.lower-works"
+                },
+                "then": [
+                 {
+                  "say": "nan",
+                  "text": "\"And a friend on guard. Perfect.\""
+                 }
+                ],
+                "else": [
+                 {
+                  "if": {
+                   "flag": "kd.garrison.tidewhistle"
+                  },
+                  "then": [
+                   {
+                    "say": "nan",
+                    "text": "\"And a friend on guard. Perfect.\""
+                   }
+                  ],
+                  "else": [
+                   {
+                    "if": {
+                     "flag": "kd.garrison.mangroves"
+                    },
+                    "then": [
+                     {
+                      "say": "nan",
+                      "text": "\"And a friend on guard. Perfect.\""
+                     }
+                    ],
+                    "else": [
+                     {
+                      "if": {
+                       "flag": "kd.garrison.emberglen"
+                      },
+                      "then": [
+                       {
+                        "say": "nan",
+                        "text": "\"And a friend on guard. Perfect.\""
+                       }
+                      ],
+                      "else": [
+                       {
+                        "if": {
+                         "flag": "kd.garrison.fire-terraces"
+                        },
+                        "then": [
+                         {
+                          "say": "nan",
+                          "text": "\"And a friend on guard. Perfect.\""
+                         }
+                        ],
+                        "else": [
+                         {
+                          "if": {
+                           "flag": "kd.garrison.sunmarch"
+                          },
+                          "then": [
+                           {
+                            "say": "nan",
+                            "text": "\"And a friend on guard. Perfect.\""
+                           }
+                          ],
+                          "else": [
+                           {
+                            "if": {
+                             "flag": "kd.garrison.qanat-wells"
+                            },
+                            "then": [
+                             {
+                              "say": "nan",
+                              "text": "\"And a friend on guard. Perfect.\""
+                             }
+                            ],
+                            "else": [
+                             {
+                              "if": {
+                               "flag": "kd.garrison.frostmoor"
+                              },
+                              "then": [
+                               {
+                                "say": "nan",
+                                "text": "\"And a friend on guard. Perfect.\""
+                               }
+                              ],
+                              "else": [
+                               {
+                                "if": {
+                                 "flag": "kd.garrison.ice-gorge"
+                                },
+                                "then": [
+                                 {
+                                  "say": "nan",
+                                  "text": "\"And a friend on guard. Perfect.\""
+                                 }
+                                ],
+                                "else": [
+                                 {
+                                  "say": "nan",
+                                  "text": "\"When a friend is free, set them on guard. Walls get lonely.\""
+                                 }
+                                ]
+                               }
+                              ]
+                             }
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.ledger": true
+    }
+   },
+   {
+    "card": [
+     "thornwick",
+     "kingdom"
+    ]
+   }
+  ],
+  "tutParty.crumb": [
+   {
+    "say": "crumb",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.crumb"
+    },
+    "then": [
+     {
+      "say": "crumb",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "crumb",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.clem": [
+   {
+    "say": "clem",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.clem"
+    },
+    "then": [
+     {
+      "say": "clem",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "clem",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.tock": [
+   {
+    "say": "tock",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.tock"
+    },
+    "then": [
+     {
+      "say": "tock",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "tock",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.wren": [
+   {
+    "say": "wren",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.wren"
+    },
+    "then": [
+     {
+      "say": "wren",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "wren",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.flick": [
+   {
+    "say": "flick",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.flick"
+    },
+    "then": [
+     {
+      "say": "flick",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "flick",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.lhamo": [
+   {
+    "say": "lhamo",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.lhamo"
+    },
+    "then": [
+     {
+      "say": "lhamo",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "lhamo",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.gale": [
+   {
+    "say": "gale",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.gale"
+    },
+    "then": [
+     {
+      "say": "gale",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "gale",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.bjarki": [
+   {
+    "say": "bjarki",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.bjarki"
+    },
+    "then": [
+     {
+      "say": "bjarki",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "bjarki",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.sigga": [
+   {
+    "say": "sigga",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.sigga"
+    },
+    "then": [
+     {
+      "say": "sigga",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "sigga",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.shirin": [
+   {
+    "say": "shirin",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.shirin"
+    },
+    "then": [
+     {
+      "say": "shirin",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "shirin",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.kaveh": [
+   {
+    "say": "kaveh",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.kaveh"
+    },
+    "then": [
+     {
+      "say": "kaveh",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "kaveh",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.temur": [
+   {
+    "say": "temur",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.temur"
+    },
+    "then": [
+     {
+      "say": "temur",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "temur",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.fenwick": [
+   {
+    "say": "fenwick",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.fenwick"
+    },
+    "then": [
+     {
+      "say": "fenwick",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "fenwick",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.tam": [
+   {
+    "say": "tam",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.tam"
+    },
+    "then": [
+     {
+      "say": "tam",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "tam",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.bertram": [
+   {
+    "say": "bertram",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.bertram"
+    },
+    "then": [
+     {
+      "say": "bertram",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "bertram",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.beachkid": [
+   {
+    "say": "beachkid",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.beachkid"
+    },
+    "then": [
+     {
+      "say": "beachkid",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "beachkid",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.roya": [
+   {
+    "say": "roya",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.roya"
+    },
+    "then": [
+     {
+      "say": "roya",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "roya",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.bahram": [
+   {
+    "say": "bahram",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.bahram"
+    },
+    "then": [
+     {
+      "say": "bahram",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "bahram",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.saran": [
+   {
+    "say": "saran",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.saran"
+    },
+    "then": [
+     {
+      "say": "saran",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "saran",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.eagler": [
+   {
+    "say": "eagler",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.eagler"
+    },
+    "then": [
+     {
+      "say": "eagler",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "eagler",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.solongo": [
+   {
+    "say": "solongo",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.solongo"
+    },
+    "then": [
+     {
+      "say": "solongo",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "solongo",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.hesketh": [
+   {
+    "say": "hesketh",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.hesketh"
+    },
+    "then": [
+     {
+      "say": "hesketh",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "hesketh",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.pike": [
+   {
+    "say": "pike",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.pike"
+    },
+    "then": [
+     {
+      "say": "pike",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "pike",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.nell": [
+   {
+    "say": "nell",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.nell"
+    },
+    "then": [
+     {
+      "say": "nell",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "nell",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.founder": [
+   {
+    "say": "founder",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.founder"
+    },
+    "then": [
+     {
+      "say": "founder",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "founder",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.reefkeeper": [
+   {
+    "say": "reefkeeper",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.reefkeeper"
+    },
+    "then": [
+     {
+      "say": "reefkeeper",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "reefkeeper",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.lungten": [
+   {
+    "say": "lungten",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.lungten"
+    },
+    "then": [
+     {
+      "say": "lungten",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "lungten",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.sonam": [
+   {
+    "say": "sonam",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.sonam"
+    },
+    "then": [
+     {
+      "say": "sonam",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "sonam",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.herder": [
+   {
+    "say": "herder",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.herder"
+    },
+    "then": [
+     {
+      "say": "herder",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "herder",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.tenzin": [
+   {
+    "say": "tenzin",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.tenzin"
+    },
+    "then": [
+     {
+      "say": "tenzin",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "tenzin",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.tashi": [
+   {
+    "say": "tashi",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.tashi"
+    },
+    "then": [
+     {
+      "say": "tashi",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "tashi",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.kiteboy": [
+   {
+    "say": "kiteboy",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.kiteboy"
+    },
+    "then": [
+     {
+      "say": "kiteboy",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "kiteboy",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.yangchen": [
+   {
+    "say": "yangchen",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.yangchen"
+    },
+    "then": [
+     {
+      "say": "yangchen",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "yangchen",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.mo": [
+   {
+    "say": "mo",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.mo"
+    },
+    "then": [
+     {
+      "say": "mo",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "mo",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.dunn": [
+   {
+    "say": "dunn",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.dunn"
+    },
+    "then": [
+     {
+      "say": "dunn",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "dunn",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.haldis": [
+   {
+    "say": "haldis",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.haldis"
+    },
+    "then": [
+     {
+      "say": "haldis",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "haldis",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.moss": [
+   {
+    "say": "moss",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.moss"
+    },
+    "then": [
+     {
+      "say": "moss",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "moss",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.peg": [
+   {
+    "say": "peg",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.peg"
+    },
+    "then": [
+     {
+      "say": "peg",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "peg",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.fizz": [
+   {
+    "say": "fizz",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.fizz"
+    },
+    "then": [
+     {
+      "say": "fizz",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "fizz",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.oona": [
+   {
+    "say": "oona",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.oona"
+    },
+    "then": [
+     {
+      "say": "oona",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "oona",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.katla": [
+   {
+    "say": "katla",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.katla"
+    },
+    "then": [
+     {
+      "say": "katla",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "katla",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.nasrin": [
+   {
+    "say": "nasrin",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.nasrin"
+    },
+    "then": [
+     {
+      "say": "nasrin",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "nasrin",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.bramble": [
+   {
+    "say": "bramble",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.bramble"
+    },
+    "then": [
+     {
+      "say": "bramble",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "bramble",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutDrill": [
+   {
+    "set": {
+     "guide.army": 1
+    }
+   },
+   {
+    "say": "snooze",
+    "text": "\"Right. Before they get here: a drill.\""
+   },
+   {
+    "say": "snooze",
+    "text": "\"See those? Scarecrows in old Armada helmets. Pretend they're real.\""
+   },
+   {
+    "say": "snooze",
+    "text": "\"Don't laugh. I made them. Took me all night. I don't sleep.\""
+   },
+   {
+    "army": "gl-drill",
+    "win": [
+     {
+      "say": "snooze",
+      "text": "\"Routed! Not one of them ran, mind. They can't.\""
+     }
+    ],
+    "lose": [
+     {
+      "say": "snooze",
+      "text": "\"The scarecrows won? Ha! Never mind. You know how it works now.\""
+     }
+    ]
+   },
+   {
+    "say": "snooze",
+    "text": "\"Now the real ones. Same again!\""
+   },
+   {
+    "set": {
+     "tut.drill": true
+    }
+   },
+   {
+    "card": [
+     "army"
     ]
    }
   ]

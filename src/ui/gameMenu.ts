@@ -119,9 +119,10 @@ export class GameMenu {
 
   constructor() { this.view.visible = false; }
 
-  show(host: MenuHost, w: number, h: number): void {
+  show(host: MenuHost, w: number, h: number, tab?: string): void {
     this.host = host; this.w = w; this.h = h;
     this.open = true; this.view.visible = true; this.focus = "list"; this.i = 0; this.msg = ""; this.confirm = null;
+    const at = TABS.indexOf(tab ?? ""); if (at >= 0) this.tab = at; // a hands-on tutorial opens the menu at its page
     sfx.bump();
     this.draw();
   }

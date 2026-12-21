@@ -36,6 +36,7 @@ def add(G):
 
     # ---------------- the lighthouse: Clatter's report and a water still ----------------
     S["toSunmarch"] = [
+        mood("home"),
         fade("A week later."),
         sett(light="day"),
         goto(LH, 12, 10, "up"),
@@ -47,11 +48,12 @@ def add(G):
         ]),
         say("nan", "The eastern road. Sunmarch first, then over the pass to Frostmoor. The caravans cross the desert from Emberglen's far side."),
         say("marisol", "Speedy Azar's caravan heads off tomorrow arvo. But she won't take anyone who can't make their own water. Desert rule."),
-        n("Nan presses a small wooden box into Lee's hands. It's tied shut with string."),
+        mood("mystery"), n("Nan presses a small wooden box into Lee's hands. It's tied shut with string."),
         say("nan", "For the road. Don't open it unless you're frightened. Of yourself, I mean. You'll know."),
         say(LEE, "...Okay. That's not ominous at all."),
     ]
     S["still"] = [
+        mood("mystery"),
         iff({"stage": "g60", "not": "glStill"}, [
             n("Lee empties his workshop crate: a bowl, a cup, a clear sheet of glass-thin oilcloth, a pebble."),
             choose("How does a water still make clean water?",
@@ -62,7 +64,7 @@ def add(G):
                        say(LEE, "Not a filter. Sunshine warms the water under the sheet so it evaporates. Salt and dirt get left behind. The vapour turns back into drops on the cooler sheet and drips into the cup. Clean water."),
                    ])),
             n("Lee fills the bowl with seawater and sets it in the sun. An hour later there's a puddle in the cup. He tastes it."),
-            say(LEE, "Not salty! It works!"),
+            mood("funny"), say(LEE, "Not salty! It works!"),
             say("kade", "That's about four sips."),
             say(LEE, "Four sips more than nothing."),
             sett(glStill=True),
@@ -74,7 +76,7 @@ def add(G):
             fade("Across the sea, through Emberglen, and out the far side, to where the green stops."),
             goto(SM, 2, 10, "right"),
             stage("g61"),
-            mood("dread"),
+            mood("tension"),
             n("Sunmarch rises out of the desert: houses of sun-baked mud, domes, and tall square towers with slits at the top. Palm trees. A market of carpets in every colour."),
             n("And in the middle of the square, a deep stone well, with a crowd round it holding empty jugs."),
             n("A small woman in an indigo scarf strolls over, very, very slowly."),
@@ -93,7 +95,7 @@ def add(G):
     ]
     S["qanat"] = [
         iff({"stage": "g61"}, [
-            mood("tension"),
+            mood("armada"),
             n("The qanat tunnel runs on and on, sloping very gently uphill towards the mountains. Every so often, a shaft of daylight drops from far above."),
             say(LEE, "It slopes downhill all the way to town, so the water runs on its own. No pumps. People were digging these thousands of years ago."),
             n("At the far end, where the water should come in, a grey needle has been driven into the rock. The channel below it is bone dry. Three troopers in grey are sitting round it, playing cards."),
@@ -106,7 +108,7 @@ def add(G):
         ]),
     ]
     S["qanatWon"] = [
-        mood("lull"),
+        mood("triumph"),
         n("Lee wrenches the needle out of the rock. For a moment, nothing. Then a gurgle. Then cold, clear water comes chuckling down the channel, past his boots, towards the town."),
         fade("Up in the square."),
         goto(SM, 15, 11, "up"),
@@ -116,6 +118,7 @@ def add(G):
         stage("g62"),
     ]
     S["azarGo"] = [
+        mood("wonder"),
         iff({"stage": "g62"}, [
             say("azar", "You fixed the qanat. Then you can ride with my caravan. Over the desert tonight, to the foot of the Frostmoor pass by morning."),
             say("azar", "We travel at night. Cooler. And the stars show the way."),
@@ -128,7 +131,7 @@ def add(G):
         fade("Night. The crossing."),
         sett(light="night"),
         goto(SM, 30, 10, "right"),
-        mood("hope"),
+        mood("wonder"),
         n("The caravan winds out into the desert under a sky so full of stars it looks spilled. The camels sway. Charlee rides on top of the baggage like a king."),
         say("kade", "Where's all the sand? I thought deserts were sand. This is all stones."),
         say(LEE, "Most deserts are mostly rock and gravel. In the Sahara, only about a quarter is sand dunes. The films just like dunes."),
@@ -161,7 +164,7 @@ def add(G):
         {"battle": "gl-raiders", "win": [run("passFoot")]},
     ]
     S["passFoot"] = [
-        mood("lull"),
+        mood("triumph"),
         n("The sand-sledges tip over in a heap of sails. The troopers run off across the gravel, waving their arms."),
         fade("Morning. The foot of the Frostmoor pass."),
         sett(light="day"),
@@ -181,12 +184,13 @@ def add(G):
         fade("Up the snowed pass to Frostmoor."),
         stage("g64"),
         goto(FM, 15, 20, "up"),
-        mood("dread"),
+        mood("mystery"),
         n("Frostmoor is a wide white plain under an enormous sky. Round felt tents called gers sit in the snow, their doors painted red and blue. Smoke curls up from each one. A frozen lake shines in the middle."),
         n("It is very quiet. The kennels are empty. A row of little sleds stands with no one to pull them."),
         mood(""),
     ]
     S["oyun"] = [
+        mood("tender"),
         iff({"stage": "g64", "not": "glOyun"}, [
             say("oyun", "Grandmother Oyun. Sit by the fire, child, you're blue. And your dog has a hat. Good."),
             say("oyun", "Three nights ago a grey blizzard came. Not white snow: grey. In the morning every sled-hound was gone. Aslak's hounds, my hounds, all of them. No tracks. The wind filled them in."),
@@ -196,6 +200,7 @@ def add(G):
         ], [say("oyun", "Warm your hands. Then find our hounds.")]),
     ]
     S["gerDoors"] = [
+        mood("mystery"),
         iff({"stage": "g64", "flag": "glOyun", "not": "glNorth"}, [
             n("Lee looks round the camp. Something about the gers is odd. Every single door is facing the same way."),
             choose("Why do all the doors face the same way?",
@@ -217,7 +222,7 @@ def add(G):
     # ---------------- the ice gorge ----------------
     S["gorge"] = [
         iff({"stage": "g65"}, [
-            mood("tension"),
+            mood("armada"),
             n("East of camp the tundra splits open into a deep gorge. Across it runs a bridge of blue ice, thin as a plank."),
             n("On the far side: the sled-hounds, roped to grey sledges. A whole team of them, howling. Grey troopers are loading crates."),
             say("sunny", "Sergeant Sunny. Never smiled in my life. Those dogs pull our sledges to the Gloam now. Come and get them, if you can."),
@@ -226,6 +231,7 @@ def add(G):
         ]),
     ]
     S["bridge"] = [
+        mood("tension"),
         n("The troopers scatter. Lee cuts the hounds loose, and they bound away over the snow, towards home."),
         n("But one pup is still tangled on the far side, yelping. Kade is already running out across the ice bridge."),
         say(LEE, "Kade, NO! Ice is strong when you squeeze it, but it snaps when it bends!"),
@@ -252,6 +258,7 @@ def add(G):
         ]),
     ]
     S["kadeHurt"] = [
+        mood("sad"),
         iff({"stage": "g67", "not": "glBox"}, [
             say("kade", "It's fine. Honest. I've had worse falling out of sky-boats."),
             n("He won't look at Lee. He keeps turning his compass over and over in his hands."),
@@ -280,29 +287,31 @@ def add(G):
         ]),
     ]
     S["frostEnd"] = [
+        mood("triumph"),
         fade("The next morning."),
         sett(light="day"),
         n("Every sled-hound is home. They pile on Charlee in a big furry heap, and he lets them, limp and all."),
         say("aslak", "You brought them home. Frostmoor owes you. Take this."),
         n("Aslak gives Lee a cap of thick yak wool, cream and brown, softer than anything."),
         say("oyun", "Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you."),
-        n("Lee should feel like a hero. He doesn't. He looks at Charlee, limping, and at Kade, limping, and he doesn't feel like one at all."),
+        mood("sad"), n("Lee should feel like a hero. He doesn't. He looks at Charlee, limping, and at Kade, limping, and he doesn't feel like one at all."),
         sett(glCapYak=True, glHounds=True),
         fade("The long way home to the lighthouse."),
         goto(LH, 6, 8, "down"),
         stage("g69"),
-        say("nan", "You're home. Come here."),
+        mood("tender"), say("nan", "You're home. Come here."),
         n("Nan hugs him, hard, and doesn't ask anything. She looks at his wrist, and then at his face, and pours the tea."),
         run("toVisit"),
     ]
 
     # ---------------- wild creatures in the desert ----------------
     S["wildDunes"] = [
+        mood("funny"),
         iff({"flag": "glKind", "not": "glWild6"}, [
             n("Beetles with bumpy backs are standing on their heads on the dunes' edge, very still. They don't like being stared at."),
             {"battle": "gl-dunebeetles", "win": [
                 n("Two scuttle off into the gravel. The third climbs onto Lee's boot and stands on its head again."),
-                say(LEE, "It does that to catch fog! The drops gather on the bumps on its back and roll down into its mouth."),
+                mood("wonder"), say(LEE, "It does that to catch fog! The drops gather on the bumps on its back and roll down into its mouth."),
                 {"kith": {"species": "glass-delver", "level": 8, "id": "gl-fogbeetle", "name": "Foggy", "temperament": "steady"}},
                 n("Foggy joins Lee's team."),
                 sett(glWild6=True),

@@ -21,7 +21,7 @@ def add(G):
                    opt("Fly up", [n("Oyun takes the rope. Up Lee goes, through the fog and into the sunshine."), goto(SR, 5, 16, "up")]),
                    opt("Not now", [n("The gulls hang in the wind, waiting.")])),
         ], [
-            mood("lull"),
+            mood("wonder"),
             n("At the edge of the cliffs the wind is so strong that Lee has to lean into it. Below him, a white sea of fog hides the real sea."),
             n("Right in front of his face, gulls hang in the air with their wings spread. Not flapping. Not falling. Just hanging there."),
             say(LEE, "The wind hits the cliff and has nowhere to go but up. That's ridge lift. The gulls are just sitting on it, like a chair."),
@@ -35,12 +35,13 @@ def add(G):
         ]),
     ]
     S["kiteBuild"] = [
+        mood("heroic"),
         n("Oyun lends an old felt cover and a bundle of birch poles. Lee and Kade lash together three box kites, one behind the other, on one long rope."),
         say("oyun", "I hold the rope. When I pull twice, you come down. Two pulls. Say it."),
         say(LEE, "Two pulls."),
         n("The wind grabs the kites. The rope sings. Lee's boots leave the snow."),
         n("Charlee doesn't wait to be asked. He runs to the edge, spreads his big floppy ears, and glides up after Lee, looking extremely pleased with himself."),
-        n("Up through the fog, cold and grey and wet. Then, all at once, sunshine."),
+        mood("wonder"), n("Up through the fog, cold and grey and wet. Then, all at once, sunshine."),
         n("Hands catch the rope and haul Lee in onto the grass. The middle tower. Skyreef."),
         sett(**{"realm.skyreef": True}),
         toast("Hidden realm found: Skyreef!"),
@@ -48,7 +49,7 @@ def add(G):
         run("skyLanding"),
     ]
     S["skyLanding"] = [
-        mood("lull"),
+        mood("wonder"),
         n("The top of the rock tower is a meadow of short winter grass and dry tufts of sea thrift, in bright sunshine. In every direction there's nothing but fog, flat and white, like a tablecloth laid over the sea."),
         n("A tall woman with a coil of rope over each shoulder walks across a rope bridge without holding on."),
         say("haldis", "A kite! Nobody's come up by kite since my great-grandmother's day. I'm Haldis. Welcome to Skyreef. Mind the edges. They're very edgy."),
@@ -59,6 +60,7 @@ def add(G):
         mood(""),
     ]
     S["haldis"] = [
+        mood("mystery"),
         iff({"flag": "glSkyBridge"}, [say("haldis", "Go and see the birds. Don't let the fulmars get you. They will try.")], [
             say("haldis", "The bridge to the bird stack. One of its ropes snapped in the last gale. I need it tied round the anchor stone, and it has to hold, because I'm walking on it."),
             choose("Which knot should Lee tie round the anchor stone?",
@@ -68,6 +70,7 @@ def add(G):
         ]),
     ]
     S["skyBowline"] = [
+        mood("heroic"),
         n("Lee makes a little loop, brings the end up through it, round the back of the rope, and down through the loop again. The rabbit comes out of the hole, round the tree, and back down the hole."),
         say(LEE, "A bowline. It makes a loop that doesn't slip or tighten, even when you pull hard on it. Sailors and climbers use it."),
         n("Haldis bounces on the bridge. It holds."),
@@ -77,6 +80,7 @@ def add(G):
         toast("Cap unlocked: Skyreef fog"),
     ]
     S["moss"] = [
+        mood("wonder"),
         iff({"flag": "glMoss"}, [say("moss", "Remember: nobody steps on the yellow. Not even dogs.")], [
             say("moss", "STOP! Don't step on the yellow crust!"),
             n("Lee freezes with one boot in the air. Under it, the rock is covered in crinkly yellow and grey patches."),
@@ -88,6 +92,7 @@ def add(G):
         ]),
     ]
     S["fulmar"] = [
+        mood("funny"),
         iff({"flag": "glFulmar"}, [n("The fulmar glares at Charlee. Charlee does not go near it again.")], [
             n("On a ledge sits a fat grey-and-white seabird, puffed up like a cushion against the cold. Charlee goes over for a friendly sniff."),
             n("The bird opens its beak and spits a jet of stinky orange oil, all over Charlee's nose."),
@@ -117,7 +122,7 @@ def add(G):
                    opt("Go down", [n("Down goes the bell, into the blue-green dark."), goto(SL, 13, 11, "up")]),
                    opt("Not now", [n("The library's dome sits far below, under the clear ice.")])),
         ], [
-            mood("lull"),
+            mood("mystery"),
             n("In the middle of the lake the ice is perfectly clear, like a window. Lee lies down on his tummy and looks through it."),
             say(LEE, "Clear ice. It froze slowly, so the air bubbles had time to escape. White ice is full of tiny bubbles."),
             n("Far below, in the blue-green gloom, there's a roof. A domed stone roof, with a stone owl on the very top."),
@@ -130,6 +135,7 @@ def add(G):
         ]),
     ]
     S["sunkBell"] = [
+        mood("wonder"),
         n("The camp's biggest cooking pot, turned upside down, weighted with stones, with a little bench lashed inside. Kade and Old Saran cut a big square hole in the ice and rig a tripod over it."),
         say(LEE, "Push a cup upside down into water and the air stays trapped inside it. This is the same thing, only bigger. Edmond Halley, the comet man, built a diving bell more than three hundred years ago, and sent barrels of fresh air down to it."),
         say("kade", "And if it all goes wrong?"),
@@ -157,6 +163,7 @@ def add(G):
         say(LEE, "Cold, dark, fresh water. Nothing much rots down here. The shipworms that eat old wrecks in the sea can't live in fresh water."),
     ]
     S["atlas"] = [
+        mood("mystery"),
         iff({"flag": "glAtlas"}, [n("The old atlas lies open on the reading table, exactly where Lee left it.")], [
             n("On the reading table, one jar has been opened, long ago, and sealed again with a plug of wax. Inside, rolled tight: an atlas of Haloria, drawn by hand."),
             n("The rivers are in blue ink, the mountains in little brown hills, and in the corner there's a compass rose with an owl in the middle."),

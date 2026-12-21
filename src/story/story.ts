@@ -50,10 +50,13 @@ export type Step =
   | { kith: KithGift }
   /** A kith is gone for good (taken, run off, dead): out of the company, the pens and the party. */
   | { loseKith: string }
-  /** Opens the party picker (the roll-keeper at camp and at Thornwick). */
-  | { menu: "party" | "base" }
-  /** Opens a town stall (data/towns/shops.json). */
-  | { shop: string }
+  /** Opens the party picker (the roll-keeper at camp and at Thornwick), at a page (tab) if given. With wait, the
+   *  script waits until it is closed: God Lee's hands-on tutorials check what the player did there. */
+  | { menu: "party" | "base"; tab?: string; wait?: boolean }
+  /** Opens a town stall (data/towns/shops.json); with wait, the script goes on when it is closed. */
+  | { shop: string; wait?: boolean }
+  /** Shows these Guide topics as "How it works" cards now, even if met before (the end of a hands-on tutorial); the script waits for them. */
+  | { card: string[] }
   /** God Lee: everyone back to full health (the lighthouse sick bay). */
   | { heal: true }
   /** Sets a flag to the current stage (once-a-chapter things; test it with the sameStage condition). */
@@ -146,7 +149,9 @@ export interface StoryHost {
   /** Brings everyone in the company up to at least this level. */
   drill?(level: number): void;
   /** Opens the in-game menu on its party page. */
-  openPage?(page: "party" | "base" | `shop:${string}` | `tourney:${string}`): void;
+  openPage?(page: "party" | "base" | `shop:${string}` | `tourney:${string}`, tab?: string, done?: () => void): void;
+  /** Shows Guide cards (the card step); done once they're closed. */
+  cards?(ids: string[], done: () => void): void;
   duel?(id: string, done: (won: boolean) => void): void;
   army?(id: string, done: (won: boolean) => void): void;
   /** Takes coin from the purse if there's enough; true if it was paid. */
@@ -220,8 +225,9 @@ export class StoryRunner {
     if ("hero" in st) { f.hero = st.hero; this.host.changed(); return; }
     if ("chapter" in st) { f.chapter = st.chapter; this.host.changed(); return; }
     if ("end" in st) { this.queue = []; this.host.end(st.end); return; }
-    if ("menu" in st) { this.host.openPage?.(st.menu); return; }
-    if ("shop" in st) { this.host.openPage?.(`shop:${st.shop}`); return; }
+    if ("menu" in st) { if (st.wait && this.host.openPage) { this.block(); this.host.openPage(st.menu, st.tab, this.resume); } else this.host.openPage?.(st.menu, st.tab); return; }
+    if ("shop" in st) { if (st.wait && this.host.openPage) { this.block(); this.host.openPage(`shop:${st.shop}`, undefined, this.resume); } else this.host.openPage?.(`shop:${st.shop}`); return; }
+    if ("card" in st) { if (this.host.cards) { this.block(); this.host.cards(st.card, this.resume); } return; }
     if ("heal" in st) { this.host.healAll?.(); return; }
     if ("mark" in st) { f[st.mark] = f.stage; this.host.changed(); return; }
     if ("tourney" in st) { this.host.openPage?.(`tourney:${st.tourney}`); return; }

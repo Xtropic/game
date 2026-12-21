@@ -54,6 +54,7 @@ def add(G):
         ], [n("Another door. Probably another cupboard.")]),
     ]
     S["lastDoor"] = [
+        mood("mystery"),
         iff({"stage": "g91"}, [
             n("At the end of the hall stands one last door, with no handle and no lock. Carved into it, in grey letters:"),
             n("\"ONLY THOSE WHO KNOW THE MORNING WAY.\""),
@@ -115,7 +116,7 @@ def add(G):
                    n("He limps away down the hall, alone."),
                    sett(glTurnedKade=True),
                ])),
-        mood("tension"),
+        mood("scouts"),
         n("A grey alarm starts to hum. Boots in the corridor."),
         iff({"flag": "glForgaveKade"}, [{"battle": "gl-cages-k", "win": [run("afterCages")]}],
             [{"battle": "gl-cages", "win": [run("afterCages")]}]),
@@ -132,14 +133,14 @@ def add(G):
     # ---------------- the grey bridge ----------------
     S["bridge9"] = [
         iff({"stage": "g93"}, [
-            mood("tension"),
+            mood("skarra"),
             n("Across the grey bridge, over a drop with no bottom, stands Commander Skarra. Alone. Waiting."),
             say(LEE, "Every time we've met, you've fought me. Not this time."),
             n("Lee doesn't raise his fists. He tips his hat. He hops twice. He spins round once."),
             say(LEE, "Hmm."),
             n("Skarra stops. Her baton lowers, just a little. Something flickers in her flat grey eyes, like a light in a window far away."),
             n("Then, from behind Lee, footsteps. Lots of them. The Lantern Council, come all the way to the Gloam through the gap in the grey wall: every friend who ever sat at Nan's round table, with Nan at their head. And at the front, in his good coat, Mr Pottle."),
-            n("Mr Pottle walks past Lee, onto the bridge. He takes off his hat. And for the first time in twenty years, he says a real word."),
+            mood("tender"), n("Mr Pottle walks past Lee, onto the bridge. He takes off his hat. And for the first time in twenty years, he says a real word."),
             say("pottle", "Skye."),
             n("Commander Skarra goes completely still."),
             say("pottle", "Skye. It's Dad. You used to copy me at the gate. Every morning. Do you remember? Tip, hop, hop, spin."),
@@ -170,14 +171,14 @@ def add(G):
     ]
     S["toKeep"] = [
         stage("g95"),
-        mood(""),
+        mood("tension"),
         goto(GL, 26, 8, "right"),
         say("nan", "The keep. He's in there. I can feel him."),
         iff({"flag": "glTurnedKade"}, [
             n("By the keep door, someone is slumped against the wall. Kade. He tried to go in alone. He's hurt, and grey is creeping up his arms."),
             choose("Kade tried to face Umbrax alone. Does Lee go back for him?",
                    opt("Go back for him", [
-                       n("Lee kneels and pulls Kade's arm over his shoulder. The grey stops creeping."),
+                       mood("heroic"), n("Lee kneels and pulls Kade's arm over his shoulder. The grey stops creeping."),
                        say("kade", "You came back. Why'd you come back?"),
                        say(LEE, "Because you'd have come back for me. You did, actually."),
                        sett(glWentBack=True),
@@ -194,7 +195,7 @@ def add(G):
     S["umbrax"] = [
         iff({"stage": "g95"}, [
             goto(KP, 7, 9, "up"),
-            mood("dread"),
+            mood("umbrax"),
             n("At the end of a long grey hall, by a grey pool, sits Lord Umbrax."),
             n("He is not a monster. He is a grey, tired man in a grey coat, thin as a winter tree. And he has Nan Tilly's eyes."),
             say("umbrax", "The lightbulb boy. You've come a long way to give me what I need."),
@@ -206,7 +207,7 @@ def add(G):
             n("Lee remembers everything. Nan's words: a person can only give their light away. Charlee yawning after every fight, his muzzle going white. A story Nan told him by the lamp in the lighthouse, by a thinker called Plato, about prisoners in a cave who only ever see shadows, and the one who is set free and goes back down into the dark for the others."),
             choose("The last great choice. What does Lee do with his light?",
                    opt("Give it all to Charlee", [
-                       n("Lee kneels and puts both hands on Charlee's head, and gives him all of it. Every last bit. The Light pours out of him, and he goes grey, and still."),
+                       mood("tender"), n("Lee kneels and puts both hands on Charlee's head, and gives him all of it. Every last bit. The Light pours out of him, and he goes grey, and still."),
                        n("And then Charlee, who has been giving his light to Lee since the night the star fell, gives it all straight back. And more. Because that is what love does."),
                        sett(glGaveCharlee=True),
                    ]),
@@ -217,7 +218,7 @@ def add(G):
                        n("And then, all across the Gloam and far beyond it, every grey person gives a little back. Hetty on her swing. Skye on her bridge. The man who asked about blue. Charlee, most of all."),
                        sett(glGaveAll=True),
                    ])),
-            n("The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the light no human eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."),
+            mood("triumph"), n("The light that comes back is every colour at once. Deep red, orange, yellow, green, blue, indigo, violet, and beyond them the light no human eye can see: infrared, warm as a hug, and ultraviolet, sharp as a spark."),
             n("It pours out of Lee like a sunrise. His flat cap rises over his head, huge and golden, ringed with rays. His feet leave the floor."),
             n("Lee has become God Lee. Not for a moment. For good."),
             sett(glLight=4, glGodLee=True),
@@ -241,7 +242,7 @@ def add(G):
                 sett(glNanLearned=True),
             ]),
             mood(""),
-            say("nan", "The Spire. That's where he'll make his last stand. And he'll bring everything he has."),
+            mood("heroic"), say("nan", "The Spire. That's where he'll make his last stand. And he'll bring everything he has."),
             say(LEE, "Then so will we."),
             stage("g99"),
             run("toSpire"),

@@ -1,0 +1,226 @@
+"""God Lee: hands-on tutorials for every system that isn't about critters (Mathew 2026-12-21: "When come across a new part
+of the game that has a tutorial, you should have to have a fun play session of that part of the tutorial so that they
+find out how it works."). The critter session builds the critter ones.
+
+Each one is the first meeting with a system: a friend talks Lee through doing it once, with a prompt on screen at
+every step (BattleDef.coach, ArmyDef.coach), it can't go badly (practice rounds, free coin, a drill against
+scarecrows), and it ends on the system's "How it works" card (the card step). While a tutorial is pending, its card is
+marked met (guide.<id>) so it doesn't pop up halfway through; the card step shows it at the end.
+
+  pillow fight   Orla, Part 1 (g1)          Daddy: timing, blocking                          card: battles
+  market stall   Puddlebrook harbour        Mrs Haddock: buy with a free coin, throw a sock, run   items, thrown, leaving
+  ledger         the lighthouse, chair.nan  Nan: Buildings page, a free wall and a guard          thornwick, kingdom
+  party page     the first friend Lee asks  that friend: pick them on the Party page              company
+  army drill     the Clanghammer pass       Snooze: council, an order, pause, against scarecrows  army
+Charlee's big move, finishers, things to throw and council calls are coached in whatever fight they first turn up in
+(src/battle/battleScene.ts, flags coach.*).
+
+Called from part1.py with its globals, like the other modules. ARMY is read by armies.py for tools/army/gen.py."""
+import json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SKILLS = os.path.join(HERE, "..", "..", "data", "battle", "skills.json")
+ITEMS = os.path.join(HERE, "..", "..", "data", "gear", "items.json")
+
+# the lands under Lee's banner, where a wall or a guard counts for Nan's lesson (src/edition/kingdom.ts REALMS)
+LAND_REGIONS = ["lighthouse", "puddlebrook", "greyford", "cloudspire", "kite-meadow", "clanghammer", "lower-works", "tidewhistle", "mangroves",
+                "emberglen", "fire-terraces", "sunmarch", "qanat-wells", "frostmoor", "ice-gorge"]
+
+
+def _drill_field(g):
+    """A practice field outside Clanghammer: the yard at the top, open ground, a few scarecrows down the bottom."""
+    W, H = len(g[0]), len(g)
+    for x in range(1, W - 1):
+        for y in range(0, 2): g[y][x] = "y"
+    for y in range(2, H):
+        g[y][W // 2] = ":"
+    for x, y in ((2, 7), (3, 7), (2, 8), (3, 8), (W - 3, 4), (W - 4, 4)): g[y][x] = "T"
+
+
+ARMY = {
+    "gl-drill": dict(
+        name="Drill: the scarecrow army", attack=True, limit=240,
+        intro=["Snooze's drill. The enemy is a row of scarecrows in old Armada helmets."],
+        terrain=None, field=(20, 12, _drill_field),
+        commander=dict(name="A scarecrow", cast="warden", level=1),
+        ours=[
+            dict(id="hq", name="Lee and Charlee", kind="foot", at=[10.5, 1.5]),
+            dict(id="riveters", officer="snooze", name="Snooze's riveters", kind="foot", at=[7, 2.5]),
+            dict(id="pipes", name="The pipe gang", kind="pike", at=[14, 2.5]),
+        ],
+        theirs=[
+            dict(id="s-straw1", name="Scarecrows", kind="foot", at=[8, 9.5], officer="warden", level=1),
+            dict(id="s-straw2", name="More scarecrows", kind="foot", at=[13, 9.5], officer="warden", level=1),
+        ],
+        plan=[dict(at=999, note="The scarecrows just stand there. They're scarecrows.", orders=[])],
+        stratagems=[dict(id="shout", name="Everyone shouts BOO", text="Every riveter shouts BOO at once. The scarecrows don't flinch, but it feels great.",
+                         opinions={"hero": "\"Sound is just the air wobbling. Lots of wobbling!\""}, effect=dict(enemyMorale=10))],
+        won="The scarecrows are routed", lost="The scarecrows hold. Somehow.",
+        wonNote="Not one scarecrow ran away. They can't.", lostNote="Snooze laughs. You know how it works now.",
+        coach=dict(by="Snooze", council="The war council. Pick a plan, then press To the field.",
+                   order="Move the cursor onto the red scarecrows, then {pick} to charge!",
+                   pause="Good! Now {pause}. The clock stops while you think.",
+                   done="Stopped! Give more orders, or {pause} again to carry on."),
+    ),
+}
+
+
+def _skills_and_items():
+    """The pillow (Daddy's only move) and the smelly sock (thrown from the pack in Mrs Haddock's practice)."""
+    with open(SKILLS) as f: book = json.load(f)
+    book["gl.pillow"] = {"name": "Pillow bop", "note": "Melee", "kind": "melee", "dmg": [1, 2], "icon": "paw"}
+    book["sock"] = {"name": "Smelly sock", "note": "From the pack: so smelly the foe loses its move", "kind": "craft", "area": "one", "dmg": [3, 5], "proj": "pot", "stun": True}
+    with open(SKILLS, "w") as f: json.dump(book, f, indent=1, ensure_ascii=False); f.write("\n")
+    with open(ITEMS) as f: data = json.load(f)
+    data["items"]["sock"] = dict(name="Smelly sock", heal=0, who="one", battle=True, text="Mrs Haddock's. It's been in her boot all week. Thrown in a fight.")
+    with open(ITEMS, "w") as f: json.dump(data, f, indent=2, ensure_ascii=False); f.write("\n")
+
+
+def _walk(steps, fn):
+    """Calls fn(list, index, step) for every step, nested ones too."""
+    if not isinstance(steps, list): return
+    for i, st in enumerate(list(steps)):
+        if not isinstance(st, dict): continue
+        fn(steps, steps.index(st), st)
+        for k in ("then", "else", "win", "lose"): _walk(st.get(k), fn)
+        for o in st.get("options", []): _walk(o.get("do"), fn)
+
+
+def add(G):
+    say, n, run, sett, toast, iff, actor, unit = (G[k] for k in ("say", "n", "run", "sett", "toast", "iff", "actor", "unit"))
+    S, actors, zones, cast, battles = G["S"], G["actors"], G["zones"], G["cast"], G["battles"]
+    LEE_U, CHARLEE_U, LEE = G["LEE_U"], G["CHARLEE_U"], G["LEE"]
+    card = lambda *ids: {"card": list(ids)}
+    hush = lambda *ids: {"set": {f"guide.{i}": 1 for i in ids}}  # met: no card halfway through; the card step shows it at the end
+    cast.update({"stall": "Mrs Haddock"})
+    _skills_and_items()
+
+    def any_of(conds, then, els):
+        out = els
+        for c in reversed(conds): out = [iff(c, then, out)]
+        return out
+
+    # ---------------- the pillow fight: Daddy, before Lee leaves for the Mayor (party battles: timing and blocking) ----------------
+    battles["gl-tut-pillow"] = {
+        "id": "gl-tut-pillow", "name": "Pillow fight with Daddy", "backdrop": "yard", "practice": True,
+        "intro": ["A pillow fight with Daddy. Nobody gets hurt. Except maybe the pillow."],
+        "won": "Daddy surrenders!", "lost": "Daddy wins this one. Rematch later!",
+        "coach": {"by": "Daddy", "menu": "Pick Wrench combo. Then pick me!", "target": "Now choose me. I'm the one with the pillow!",
+                  "hit": "Press {space} just as the ring closes!", "brace": "Pillow coming! Press {space} on the blue ring to block!"},
+        "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
+                  unit("dad", "Daddy", "dad", "foe", "front", [178, 104], ["gl.pillow"], hp=28, level=1)],
+    }
+    S["tutSpar"] = [
+        hush("battles", "leaving"),
+        say("dad", "Not so fast, inventor! Lantern Night means a pillow fight. It's the law."),
+        say("mum", "It is not the law."),
+        say("dad", "It's MY law. En garde!"),
+        n("Daddy holds up a pillow like a knight's shield. Charlee wags so hard his whole back end wobbles."),
+        {"battle": "gl-tut-pillow"},
+        say("dad", "Oof! I give up. The pillow gives up too."),
+        say("mum", "Right. Mayor first, pillows later."),
+        sett(**{"tut.spar": True}),
+        card("battles"),
+    ]
+    g1 = next(st for st in S["mum"] if st.get("if") == {"stage": "g1"})["then"]  # Orla's first talk: the fight comes just before Lee is sent off (stage g2)
+    at = next(i for i, st in enumerate(g1) if st.get("stage") == "g2")
+    g1.insert(at, iff({"not": "tut.spar"}, [run("tutSpar")]))
+
+    # ---------------- the market stall: one free coin's worth, a smelly sock, and how to leave a fight ----------------
+    battles["gl-tut-sock"] = {
+        "id": "gl-tut-sock", "name": "Pinchy the crab", "backdrop": "yard", "practice": True,
+        "intro": ["Pinchy, Mrs Haddock's crab. He steals fish. He hates smells."],
+        "won": "Pinchy scuttles off", "lost": "Pinchy keeps the fish. For now.",
+        "pack": {"sock": 1},
+        "coach": {"by": "Mrs Haddock", "pack": "Your pack is at the end of the list. Throw the smelly sock at Pinchy!",
+                  "run": "Ha! Now pick Run, right at the end. That's how you leave a fight.",
+                  "brace": "Pinchy's coming! Press {space} on the blue ring to block!"},
+        "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
+                  unit("pinchy", "Pinchy", "glcrab", "foe", "front", [178, 104], ["nip"], hp=30, kith=True, level=1)],
+    }
+    bought = [iff({"atLeast": {"have.salve": 1}}, [say("stall", "A honey salve. Lovely choice!")],
+                  any_of([{"atLeast": {"have.bandage": 1}}, {"atLeast": {"have.willowbark": 1}}], [say("stall", "Ooh, good pick!")],
+                         [say("stall", "Nothing? Here, have a salve anyway. I'll take the coin back."), {"add": {"have.salve": 1}}, {"pay": 15, "then": []}]))]
+    S["tutShop"] = [
+        hush("items", "thrown", "leaving"),
+        say("stall", "A new customer! First one's on me, love. Here's 15 coin."),
+        {"pay": -15, "then": []}, toast("+15 coin from Mrs Haddock"),
+        say("stall", "Buy a honey salve. It heals. Choose it and buy it."),
+        {"shop": "gl-market", "wait": True},
+        *bought,
+        say("stall", "Salves heal you between fights. Menu, then Items."),
+        say("stall", "Now. See that crab? That's Pinchy. He nicks my fish."),
+        say("stall", "Pinchy hates smells. Throw this old sock at him. It's been in my boot all week."),
+        say(LEE, "Ew. Brilliant."),
+        {"battle": "gl-tut-sock"},
+        say("stall", "Ha! He's gone all wobbly. Thanks, love. Come back any time."),
+        sett(**{"tut.shop": True}),
+        card("items", "thrown", "leaving"),
+    ]
+    stall = next(a for a in actors if a["id"] == "hb-market")
+    stall["talk"] = [iff({"not": "tut.shop"}, [iff({"stage": "g1", "not": "tut.spar"}, [say("stall", "Busy, busy, love! Come back in a tick.")], [run("tutShop")])], stall["talk"])]  # the pillow fight first
+
+    # ---------------- Nan's ledger and the Kingdom page: the lighthouse, once Nan has her chair ----------------
+    def after_chair(lst, i, st):
+        if "chair.nan" in st.get("set", {}):
+            lst.insert(i + 1, hush("thornwick", "kingdom", "company"))  # their cards wait for the lessons (company: the first friend Lee asks)
+    _walk(S["lamp"], after_chair)
+    walls = [{"atLeast": {f"kd.wall.{r}": 1}} for r in LAND_REGIONS]
+    guards = [{"flag": f"kd.garrison.{r}"} for r in LAND_REGIONS]
+    S["tutLedger"] = [
+        hush("thornwick", "kingdom"),
+        say("nan", "Lee! Come here. Time you learned my ledger."),
+        say("nan", "It's how the lighthouse grows. Look at the Buildings page, then close it."),
+        {"menu": "base", "tab": "Works", "wait": True},
+        say("nan", "Buildings cost coin. And they need friends to run them."),
+        say("nan", "Now the Kingdom page. Every land on your banner sends us coin."),
+        say("nan", "Here's 60 coin. Build a wall somewhere. Then pick a friend to guard it."),
+        {"pay": -60, "then": []}, toast("+60 coin from Nan"),
+        {"menu": "base", "tab": "Kingdom", "wait": True},
+        *any_of(walls, [say("nan", "Lovely wall! The Armada will bump its nose on that.")],
+                [say("nan", "No wall? No matter. I'll keep the coin safe for now."), {"pay": 60, "then": []}]),
+        *any_of(guards, [say("nan", "And a friend on guard. Perfect.")], [say("nan", "When a friend is free, set them on guard. Walls get lonely.")]),
+        sett(**{"tut.ledger": True}),
+        card("thornwick", "kingdom"),
+    ]
+    HQ_STAGES = [f"g{i}" for i in list(range(30, 70)) + list(range(100, 111))]
+    zones.append({"map": "gl-lighthouse", "area": [0, 0, 200, 200], "when": {"stage": HQ_STAGES, "flag": "chair.nan", "not": "tut.ledger"}, "do": [run("tutLedger")]})
+
+    # ---------------- the Party page: the first friend Lee asks to join wants to come along ----------------
+    names = {c["name"]: c["id"] for c in G["company"].COMPANY}
+    done = set()
+    def after_join(lst, i, st):
+        t = st.get("toast", "")
+        if not t.endswith("joins the lighthouse! Menu > Party: choose who travels with Lee."): return
+        rid = names.get(t.split(" joins the lighthouse!")[0])
+        if not rid: return
+        key = f"tutParty.{rid}"
+        if key not in S:
+            S[key] = [
+                say(rid, "Can I come with you? Open the Party page and pick me!"),
+                {"menu": "party", "tab": "Party", "wait": True},
+                iff({"flag": f"travels.{rid}"}, [say(rid, "Brilliant! Let's go!")], [say(rid, "No worries. Pick me any time: Menu, then Party.")]),
+                sett(**{"tut.party": True}),
+                card("company"),
+            ]
+        lst.insert(i + 1, iff({"not": "tut.party"}, [run(key)]))
+        done.add(rid)
+    for k in list(S): _walk(S[k], after_join)
+    for a in actors: _walk(a.get("talk"), after_join)
+    assert len(done) >= 10, done
+
+    # ---------------- the army drill: Snooze, before the Armada comes up the Clanghammer pass ----------------
+    S["tutDrill"] = [
+        hush("army"),
+        say("snooze", "Right. Before they get here: a drill."),
+        say("snooze", "See those? Scarecrows in old Armada helmets. Pretend they're real."),
+        say("snooze", "Don't laugh. I made them. Took me all night. I don't sleep."),
+        {"army": "gl-drill", "win": [say("snooze", "Routed! Not one of them ran, mind. They can't.")],
+         "lose": [say("snooze", "The scarecrows won? Ha! Never mind. You know how it works now.")]},
+        say("snooze", "Now the real ones. Same again!"),
+        sett(**{"tut.drill": True}),
+        card("army"),
+    ]
+    prep = S["passPrep"]
+    at = next(i for i, st in enumerate(prep) if st.get("army") == "gl-pass")
+    prep.insert(at, iff({"not": "tut.drill"}, [run("tutDrill")]))

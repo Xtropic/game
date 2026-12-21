@@ -27,7 +27,7 @@ def add(G):
         sett(light="day"),
         goto(LH, 16, 15, "up"),
         stage("g70"),
-        mood("hope"),
+        mood("funny"),
         n("A little boat bumps against the jetty. Out climbs Orla, with Loughlan in a sling. Then Daddy, carrying the pram, a picnic basket and a deckchair. And then Jude, who is already running."),
         say("jude", "Jumping jellyfish! A LIGHTHOUSE! Lee, old chap, I'll take the top floor."),
         n("Charlee bounds down the steps and knocks Jude flat, licking his face. Jude screams with joy."),
@@ -39,6 +39,7 @@ def add(G):
         mood(""),
     ]
     S["judeWhy"] = [
+        mood("jude"),
         iff({"stage": "g70", "not": "glWhyChain"}, [
             say("jude", "I say, Lee. Why is the sea so frightfully salty?"),
             choose("Why is the sea salty?",
@@ -75,6 +76,7 @@ def add(G):
         ], [say("jude", "Why is Charlee so splendidly FLUFFY? I demand to know!")]),
     ]
     S["dadVisit"] = [
+        mood("funny"),
         iff({"stage": "g70", "not": "glDadTour"}, [
             say("dad", "Right, Lee. Give me the tour. What's the most impressive thing in this whole lighthouse?"),
             say(LEE, "The lens. It's made of rings of glass, like a bullseye. It bends all the light from one small lamp into a beam you can see from miles out at sea."),
@@ -89,6 +91,7 @@ def add(G):
         ], [say("dad", "Is there a café? There should be a café.")]),
     ]
     S["orlaVisit"] = [
+        mood("family"),
         iff({"stage": "g70", "not": "glOrlaVisit"}, [
             say("mum", "Sit with me a minute. Just a minute. You've been everywhere, haven't you? Deserts. Volcanoes. I read every letter twice."),
             say(LEE, "I'm sorry I didn't write more."),
@@ -105,11 +108,12 @@ def add(G):
 
     # ---------------- the raid: the Blaze ----------------
     S["lhRaid"] = [
+        mood("home"),
         fade("Later. The picnic."),
         goto(LH, 12, 9, "down"),
         n("They have the picnic on the grass. Daddy falls asleep in the deckchair with a sandwich on his chest. The sun sparkles on the sea."),
         n("Then the sun goes behind something. Not a cloud. A grey ship, coming out of the haze. Then another. Then four more."),
-        mood("tension"),
+        mood("armada"),
         sett(light="ash"),
         n("Grey troopers pour off the ships and up the cliff path. Nan runs out of the lighthouse door with a frying pan."),
         say("nan", "Council! Everyone who can fight, form up on the headland! Hold that cliff path while the family gets inside!"),
@@ -121,6 +125,7 @@ def add(G):
         stage("g72"),
     ]
     S["pram"] = [
+        mood("tension"),
         iff({"stage": "g72"}, [
             n("A trooper reaches the pram first. He points a humming grey needle straight at it. Loughlan looks up at him, and laughs."),
             n("Lee doesn't think. He throws himself between the needle and the pram."),
@@ -129,7 +134,7 @@ def add(G):
                 n("Lee pulls it off and throws it on the grass."),
                 sett(glSealed=False, glBraceletOff=True),
             ]),
-            n("And the Light comes. But not like before. Not white and wild and frightening."),
+            mood("heroic"), n("And the Light comes. But not like before. Not white and wild and frightening."),
             n("It comes warm. Golden. It gathers in his chest and sharpens, the way sunlight gathers through a magnifying glass, down to one bright, fierce point."),
             say(LEE, "Not anger. I'm not angry. I'm protecting him."),
             n("He remembers an idea from a thinker called Aristotle. Courage sits in the middle. Too little, and you're a coward. Too much, and you're reckless. Courage is the bit in between."),
@@ -142,7 +147,7 @@ def add(G):
         ]),
     ]
     S["afterRaid"] = [
-        mood("lull"),
+        mood("tender"),
         n("The troopers tumble back down the cliff, singed and shouting. Lee scoops up Loughlan, pram and all, and carries him into the tower."),
         n("Loughlan is still laughing. He hasn't stopped the whole time."),
         fade("The lamp room."),
@@ -153,7 +158,7 @@ def add(G):
 
     # ---------------- the secret stair ----------------
     S["stair"] = [
-        mood("dread"),
+        mood("skarra"),
         n("Behind the map shelves, a panel in the floor creaks. Then it lifts. A secret stair, winding down into the rock. Nobody knew it was there."),
         say("nan", "The old stair. Only my journal knew about that..."),
         n("Up the stair, slowly, comes Kade. Behind him, tall and grey and silent, comes Commander Skarra."),
@@ -182,6 +187,7 @@ def add(G):
         run("greyLighthouse"),
     ]
     S["greyLighthouse"] = [
+        mood("menace"),
         n("From the lamp room window, everyone watches the grey ship pull away from the cliff. And through one round window of the ship, for a moment, there is a face."),
         n("A small girl. Grey from head to toe, in a yellow coat. Waving."),
         say(LEE, "Pip."),

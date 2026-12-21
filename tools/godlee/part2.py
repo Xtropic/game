@@ -47,7 +47,7 @@ def add(G):
         goto(FY, 6, 5, "right"),
         mood("road"),
         n("The sky-ferry hums under a fat grey balloon. Below it, the clouds go on for ever, like a sea of mashed potato."),
-        n("In Lee's bag there are two things he didn't pack."),
+        mood("tender"), n("In Lee's bag there are two things he didn't pack."),
         n("A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's."),
         n("And a note, folded very small, in Orla's tidy handwriting."),
         say("mum", "Small print. One: eat vegetables. Two: we are proud of you. Three: you are allowed to be scared. Four: come home."),
@@ -55,7 +55,7 @@ def add(G):
     ]
     S["ferryDad"] = [
         iff({"stage": "g20", "not": "glEgg"}, [
-            mood("tender"),
+            mood("family"),
             n("Daddy is leaning on the rail, watching the clouds."),
             say("dad", "Lee. Can I tell you something I've never told anyone? Not even Orla."),
             say(LEE, "Is it about the burping?"),
@@ -81,7 +81,7 @@ def add(G):
     S["lift"] = [
         fade("Cloudspire."),
         goto(CS, 16, 21, "up"),
-        mood("dread"),
+        mood("tension"),
         n("Cloudspire is a mountain so tall its top pokes out above the clouds. A wooden lift on a cable hauls you up the last bit, rattling, with nothing underneath but sky."),
         n("Halfway up, the lift stops with a jerk and swings. Lee grips the rail. He can't make his hands let go."),
         say("liftman", "Just the counterweight catching up, son. Happens every trip."),
@@ -95,7 +95,7 @@ def add(G):
                    n("Lee shuts his eyes and buries his face in Charlee's fur. Charlee smells of biscuits and sunshine. The lift starts again."),
                    sett(glLiftHug=True),
                ])),
-        n("The lift clunks to a stop at the top. Daddy hugs Lee so hard his cap falls off, gives Charlee a sausage, and heads back down for the next ferry home."),
+        mood("tender"), n("The lift clunks to a stop at the top. Daddy hugs Lee so hard his cap falls off, gives Charlee a sausage, and heads back down for the next ferry home."),
         say("dad", "Write every week. Eat something green. Don't fly anything you built."),
         mood(""),
         stage("g21"),
@@ -103,7 +103,7 @@ def add(G):
 
     # ---------------- Nan Tilly ----------------
     S["nanMeet"] = [
-        mood("tender"),
+        mood("nan"),
         n("The tea shop is tiny and crowded with teapots. Behind the counter is a very small, very old lady with eyes as sharp as pins."),
         say("nan", "We're closed."),
         say(LEE, "The sign says open."),
@@ -123,6 +123,7 @@ def add(G):
         stage("g22"),
     ]
     S["nan"] = [
+        mood("home"),
         iff({"stage": "g22"}, [say("nan", "Chores first, questions later. Broom, teapot, leaves.")], [
             iff({"stage": "g23"}, [say("nan", "Go and see Wren in the garden. Every Lightkeeper needs friends who aren't people.")], [
                 iff({"stage": ["g24", "g25"]}, [say("nan", "Off you go. And don't fall off anything. The mountain's very high and I'm very old.")], [
@@ -133,6 +134,7 @@ def add(G):
         ]),
     ]
     S["choreSweep"] = [
+        mood("funny"),
         iff({"stage": "g22", "not": "glChoreSweep"}, [
             n("Nan watches from the counter."),
             say("nan", "Circles. Big ones. Left hand leading. Now the right. Don't hurry. Hurrying is how dust wins."),
@@ -141,6 +143,7 @@ def add(G):
         ], [n("The floor is very clean. Lee is very tired.")]),
     ]
     S["chorePour"] = [
+        mood("mystery"),
         iff({"stage": "g22", "not": "glChorePour"}, [
             say("nan", "Fill every cup on that table. Spill a drop and you start again."),
             n("Lee tips the pot slowly. Tea dribbles down the outside of the spout and drips onto the table."),
@@ -160,6 +163,7 @@ def add(G):
         ], [n("Six cups of tea, all full. Charlee is eyeing the biscuits.")]),
     ]
     S["choreLeaves"] = [
+        mood("mystery"),
         iff({"stage": "g22", "not": "glChoreLeaves"}, [
             n("Wind-bent trees lean out over the clouds. Their leaves come spinning down in the breeze."),
             n("Nan's instructions: catch twenty leaves before they touch the ground. Lee grabs at one. It flips away. And another. And another."),
@@ -184,6 +188,7 @@ def add(G):
         iff({"atLeast": {"glChores": 3}}, [run("choresAll")]),
     ]
     S["choreRealise"] = [
+        mood("wonder"),
         n("Halfway through, Lee stops. He looks at his hands."),
         say(LEE, "Wait. The circles. The steady pour. The watching. It's not chores, is it? It's training. Balance, control, timing."),
         n("Back at the shop, Nan Tilly puts down her cup with a clink."),
@@ -206,7 +211,7 @@ def add(G):
         ])
     S["wren"] = [
         iff({"stage": "g23", "not": "glKind"}, [
-            mood("hope"),
+            mood("wonder"),
             n("The creature garden is full of rustling and chirping. A tall woman in muddy boots is feeding something that is mostly legs."),
             say("wren", "You're Tilly's new one? I'm Wren. I keep the creatures. All of them, all kinds."),
             say("wren", "Every Lightkeeper has a kind of creature they understand best. Not because the others don't matter, but because nobody can be best at everything. So. Which kind are you?"),
@@ -233,7 +238,7 @@ def add(G):
     # ---------------- Kade, Pip and the sky-boat race ----------------
     S["kade"] = [
         iff({"stage": "g24", "not": "glRace"}, [
-            mood("hope"),
+            mood("kade"),
             n("A boy about Lee's age is upside down under a little sky-boat with a spanner in his teeth. He rolls out, grinning, oil on his nose."),
             say("kade", "You're the lightbulb kid! Everyone's talking about you. I'm Kade. Fastest pilot on the mountain. Second fastest. Depends who's asking."),
             n("A tiny girl peeps round his legs. She sees Charlee and her mouth falls open."),
@@ -248,6 +253,7 @@ def add(G):
         ]),
     ]
     S["race"] = [
+        mood("heroic"),
         n("Two little sky-boats, two seats each. Lee and Charlee in one, Kade in the other. Pip waves a flag that's bigger than she is."),
         n("Off they shoot round the spire. Kade is quicker on the turns. Halfway round, he's two lengths ahead."),
         choose("The way back runs past sunny cliffs and a cold, shady valley. Where does Lee steer?",
@@ -262,7 +268,7 @@ def add(G):
                    say(LEE, "Cold air sinks, warm air rises. I knew that! I KNEW that!"),
                ])),
         iff({"flag": "glRaceWon"}, [
-            say("kade", "Nobody's beaten me in a year! I'm buying the buns. I'm buying ALL the buns."),
+            mood("triumph"), say("kade", "Nobody's beaten me in a year! I'm buying the buns. I'm buying ALL the buns."),
         ], [
             say("kade", "Ha! Buns are on you, lightbulb. But you were quick for a first go. Really quick."),
         ]),
@@ -275,7 +281,7 @@ def add(G):
 
     # ---------------- the glide and the rule of the Light ----------------
     S["glide"] = [
-        mood("lull"),
+        mood("wonder"),
         n("At the end of the trail, the ledge just stops. Below it there's nothing but cloud, a long, long way down. Nan Tilly is sitting on a rock with a flask of tea."),
         say("nan", "There you are. Look down."),
         say(LEE, "I'd rather not."),
@@ -330,6 +336,7 @@ def add(G):
 
     # ---------------- the Grand Clash ----------------
     S["judeCam"] = [
+        mood("jude"),
         iff({"flag": "glFamilyCome", "not": "glJudeCam"}, [
             n("Jude has a camera round his neck and is taking photos of absolutely everything. A pigeon. A bin. His own thumb."),
             say("jude", "Smile, you fellows! Say crumpets!"),
@@ -396,7 +403,7 @@ def add(G):
                ])),
     ]
     S["raid"] = [
-        mood("dread"),
+        mood("armada"),
         n("The cheering stops. A shadow slides over the arena. Then another, and another."),
         n("Grey ships. Five of them, humming, hanging over the stands. Where their shadows fall, the flags go grey, the crowd's coats go grey, the sand goes grey."),
         sett(light="ash"),
@@ -450,14 +457,14 @@ def add(G):
     S["spark"] = [
         fade("That night. The ruins of the arena."),
         sett(light="night"),
-        mood("lull"),
+        mood("sad"),
         n("Lee sits in the broken arena by a little fire. Charlee is pressed against his side. He keeps seeing Nan sitting on the sand. He keeps seeing Kade's face."),
         say(LEE, "If I'd been stronger. If I'd been faster. If I'd been better at it."),
         n("Nan Tilly lowers herself down beside him with a groan. She hands him a cup of tea. It's lukewarm. She can't heat it with her hands any more."),
-        say("nan", "The Stoics had a saying. Some things are up to us, and some things are not. What we think, what we choose, what we do: up to us. Everything else: not."),
+        mood("nan"), say("nan", "The Stoics had a saying. Some things are up to us, and some things are not. What we think, what we choose, what we do: up to us. Everything else: not."),
         say("nan", "You didn't choose the grey ships. You didn't choose my choice. You only get to choose what you do next."),
         n("Lee looks at the pieces of a broken mirror lying in the sand. The firelight catches one of them and throws a bright spot onto the wall."),
-        n("He picks it up. Tilts it. The spot moves. He tilts it more. The spot swings twice as far as he tilts it."),
+        mood("wonder"), n("He picks it up. Tilts it. The spot moves. He tilts it more. The spot swings twice as far as he tilts it."),
         say(LEE, "The angle the light comes in at is the angle it bounces off at. Always. So if I know the angle, I can aim it. Anywhere."),
         say(LEE, "It's not about making more light. It's about pointing it."),
         n("He holds out his hand. He doesn't wait to be scared, or angry. He just chooses."),
@@ -487,6 +494,7 @@ def add(G):
 
     # ---------------- wild creatures on the sky trail ----------------
     S["wildTrail"] = [
+        mood("funny"),
         iff({"flag": "glKind", "not": "glWild1"}, [
             n("Something whirrs out of the leaves. Three somethings. Puffwings: fluffy, cross and very territorial."),
             {"battle": "gl-wild-cloud", "win": [

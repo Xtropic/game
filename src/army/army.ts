@@ -39,6 +39,9 @@ export interface ArmyDef {
   attack?: boolean; limit?: number;
   ours: CompanyDef[]; theirs: CompanyDef[]; commander: { name: string; cast: string; level: number };
   plan: PlanStep[]; stratagems: Stratagem[]; won: string; lost: string; /** The line under the result, when the default (a Warden road fight) doesn't fit. */ wonNote?: string; lostNote?: string;
+  /** God Lee's hands-on drill: a friend's prompt for each step (council, send an order, pause; done shows while paused).
+   *  {pick} and {pause} become "press A", "press Space" and so on for the device. */
+  coach?: { by: string; council: string; order: string; pause: string; done: string };
 }
 export const ARMY_BATTLES = data.battles as unknown as Record<string, ArmyDef>;
 

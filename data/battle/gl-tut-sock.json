@@ -1,0 +1,71 @@
+{
+ "id": "gl-tut-sock",
+ "name": "Pinchy the crab",
+ "backdrop": "yard",
+ "practice": true,
+ "intro": [
+  "Pinchy, Mrs Haddock's crab. He steals fish. He hates smells."
+ ],
+ "won": "Pinchy scuttles off",
+ "lost": "Pinchy keeps the fish. For now.",
+ "pack": {
+  "sock": 1
+ },
+ "coach": {
+  "by": "Mrs Haddock",
+  "pack": "Your pack is at the end of the list. Throw the smelly sock at Pinchy!",
+  "run": "Ha! Now pick Run, right at the end. That's how you leave a fight.",
+  "brace": "Pinchy's coming! Press {space} on the blue ring to block!"
+ },
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "pinchy",
+   "name": "Pinchy",
+   "look": "glcrab",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    178,
+    104
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 1
+  }
+ ]
+}

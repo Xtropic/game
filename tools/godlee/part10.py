@@ -39,6 +39,7 @@ def add(G):
         ]),
     ]
     S["omelette"] = [
+        mood("funny"),
         iff({"stage": "g100", "not": "glOmelette"}, [
             n("Behind the tents, Daddy and the cooks of The Crumb café have built a fire under a frying pan the size of a pond."),
             say("dad", "Eight thousand eggs, Lee. Eight THOUSAND. Biggest omelette in Haloria."),
@@ -52,7 +53,7 @@ def add(G):
     ]
     S["council10"] = [
         iff({"stage": "g100"}, [
-            mood("tender"),
+            mood("nan"),
             n("By the fire, Nan has lit seven lanterns in a row along the ridge. One for each chair at the round table."),
             say("nan", "When the Light first came, it was a scary thing that happened to you. Now look at you. You decide what it does."),
             say("nan", "Whatever happens up there, I'm proud of you. Go on. They're waiting."),
@@ -62,7 +63,7 @@ def add(G):
         ]),
     ]
     S["armyWon"] = [
-        mood("hope"),
+        mood("triumph"),
         n("The Gloam's army breaks and scatters across the grey plain. The gate of the Grey Spire swings open."),
         fade("Up the Grey Spire."),
         goto(TOP, 7, 10, "up"),
@@ -72,7 +73,7 @@ def add(G):
     # ---------------- Lord Umbrax ----------------
     S["umbraxLast"] = [
         iff({"stage": "g103"}, [
-            mood("dread"),
+            mood("umbrax"),
             n("At the very top of the Spire, beside a pool of grey light, Lord Umbrax is waiting."),
             say("umbrax", "Orla. Daddy. Jude. Loughlan. Granny. Grandad. Nan Tilly. I know all their names, boy. Every one of them, I can turn grey."),
             say(LEE, "You can't. Light can only be given. You taught me that, really. You and Nan."),
@@ -123,7 +124,7 @@ def add(G):
         sett(light="night"),
         goto(PB, 16, 13, "up"),
         stage("g108"),
-        mood("hope"),
+        mood("triumph"),
         n("Puddlebrook holds a second Lantern Night. The bunting is up. The square is packed. The grey has gone from Mrs Crumb's blue door, and she's painted it again anyway, bluer than ever."),
         n("And the old well is back in the middle of the square, rebuilt stone by stone by half the town. One new stone near the top has a little lightning bolt carved into it."),
         sett(glWellBroken=False),
@@ -136,6 +137,7 @@ def add(G):
         ]),
     ]
     S["bertram2"] = [
+        mood("tender"),
         iff({"stage": "g108", "not": "glBertramLit"}, [
             say("bertram", "Lee. I mean... God Lee. Would you... would you light my lantern? Only if it's no trouble. I'll understand if it's trouble."),
             n("God Lee touches the lantern. It lights gold. Then every lantern in Puddlebrook lights at once, every colour there is."),
@@ -146,7 +148,7 @@ def add(G):
     ]
     S["orlaWall"] = [
         iff({"stage": "g108", "flag": "glBertramLit"}, [
-            mood("tender"),
+            mood("family"),
             n("Orla is sitting on the harbour wall, in the same spot as before. Lee sits down next to her."),
             n("She hands him a note, folded very small. In her neat solicitor's handwriting:"),
             n("\"SMALL PRINT. One: told you to come home. Two: you did.\""),
@@ -165,15 +167,16 @@ def add(G):
 
     # ---------------- the egg ----------------
     S["hatch"] = [
+        mood("wonder"),
         n("Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has hardly let it out of his sight since the night it fell."),
         n("He rolls it into the little crater where it first landed, and lies down beside it. It isn't grey any more. It's glowing. It has grown, too: it's as big as a pumpkin now. And there's a crack running right round it."),
         n("It was never a stone at all. It was an egg. Kept warm all this time under a golden dog's paws. The biggest egg in the world."),
         n("Everyone comes running down the quarry path. Daddy gets there first. He is holding a frying pan."),
-        say("jude", "Unhand that egg, you wobbly custard cushion!"),
-        n("The egg splits open. Out climbs something shining and new, with wings like stained glass. It shakes itself, blinks at everyone, and sings one clear note that makes every lantern in Puddlebrook glow brighter."),
+        mood("funny"), say("jude", "Unhand that egg, you wobbly custard cushion!"),
+        mood("wonder"), n("The egg splits open. Out climbs something shining and new, with wings like stained glass. It shakes itself, blinks at everyone, and sings one clear note that makes every lantern in Puddlebrook glow brighter."),
         say(LEE, "A Starwing."),
         {"kith": {"species": "mistwing", "level": 20, "id": "gl-starwing", "name": "Starwing", "temperament": "bold"}},
-        n("Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had turned into a bird."),
+        mood("funny"), n("Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had turned into a bird."),
         n("He sits down on a rock and cries like his heart would break. Granny pats his back. Grandad tells him about golf."),
         n("Then Big Bertram comes puffing down the quarry path, looking for everyone. It's a warm night. He takes off his hat to mop his brow. Underneath, he is as bald as an egg."),
         n("Daddy stops crying. Instantly. He wipes his nose on his sleeve. He stands up, very slowly, and watches that shining head go by, the way Charlee watches a sausage."),

@@ -42,7 +42,7 @@ def after(a): return [s for s in HQ if int(s[1:]) >= a]
 
 
 def add(G):
-    say, n, sett, toast, iff, opt, choose, actor, run = (G[k] for k in ("say", "n", "sett", "toast", "iff", "opt", "choose", "actor", "run"))
+    say, n, sett, toast, iff, opt, choose, actor, run, mood = (G[k] for k in ("say", "n", "sett", "toast", "iff", "opt", "choose", "actor", "run", "mood"))
     S, actors, cast = G["S"], G["actors"], G["cast"]
     LEE = G["LEE"]
     cast.update({"bodge": "Foreman Bodge", "pasang": "Elder Pasang", "farrokh": "Caravan Boss Farrokh"})  # Farrokh, not Speedy Azar: Azar may already have joined Lee by Part 6
@@ -55,7 +55,7 @@ def add(G):
         ]
 
     def rifted(key, leave):
-        return [*leave, sett(**{f"kd.rift.{key}": True, f"riftScene.{key}": "rift"}),
+        return [mood("sad"), *leave, sett(**{f"kd.rift.{key}": True, f"riftScene.{key}": "rift"}),
                 toast(f"A rift with {NAME[key]}. Nan's ledger, Kingdom page: you could march on them now. Or make peace.")]
 
     # ---------------- Clanghammer: coal for the grey ships ----------------
@@ -63,12 +63,14 @@ def add(G):
         n("A big man in a leather apron is waiting by the lighthouse door. Every bit of him is black with coal dust, except two very white eyeballs."),
         n("Charlee sniffs his boots and sneezes a little black cloud."),
         say("bodge", "Foreman Bodge, from Clanghammer. With Snooze up here at your lighthouse, the guild put me in charge of the coal."),
+        mood("tension"),
         say("bodge", "The grey ships want to buy coal. A lot of it. They'll pay in gold."),
         say(LEE, "The Armada? Bodge, coal is what makes their ships go. They turned Greyford grey."),
         say("bodge", "Gold's gold, lad. Clanghammer needs new pipes, and nobody else is paying."),
         *stakes("Clanghammer", "selling coal to the Armada would help the grey ships come back."),
         choose("What does Lee say to Bodge?",
             opt("Talk him out of it", [
+                mood("tender"),
                 say(LEE, "If the grey ships get your coal, they'll fly straight back to Clanghammer. Then who's going to buy your pipes?"),
                 say("bodge", "...Hm. I hadn't thought of that bit."),
                 say("bodge", "All right. No coal for the grey ships. Snooze would have clipped my ear anyway. She can do it in her sleep. Literally."),
@@ -87,6 +89,7 @@ def add(G):
         n("Chief Grimma of Ashfell comes up the lighthouse path, red as a beetroot. She stops every ten steps to puff."),
         say("grimma", "Two hundred and... HUFF... twelve steps. Who builds a lighthouse on a mountain?"),
         say(LEE, "Lightkeepers. Three hundred years ago. Hello, Chief Grimma!"),
+        mood("tension"),
         n("She gets her breath back. Then her face goes serious."),
         say("grimma", "Emberglen's chiefs take turns to decide things. It's my turn. We're putting the fence back across the great spring. And a dam on our half."),
         say(LEE, "But we proved it's one spring. One reservoir of water underground, warmed by one magma chamber. If you dam your half, Steamrift's half goes cold."),
@@ -94,6 +97,7 @@ def add(G):
         *stakes("Emberglen", "Lee thinks a dam on the shared spring is unfair to Steamrift. That's taking, not sharing."),
         choose("What does Lee say to Grimma?",
             opt("Talk her round", [
+                mood("tender"),
                 say(LEE, "Remember how cross you were when you thought Steamrift was stealing YOUR heat? A dam would make Bolli feel exactly like that."),
                 say("grimma", "...Hmph. That's a sneaky good point. I hate sneaky good points."),
                 say("grimma", "No dam. But Bolli owes me a bun. A big one. With the crunchy bits."),
@@ -112,6 +116,7 @@ def add(G):
         n("Caravan Boss Farrokh ties his camel to the lighthouse fence. The camel starts eating the fence."),
         say(LEE, "Your camel's eating my fence."),
         say("farrokh", "He's called Speedy. Like the runner. He eats speedily."),
+        mood("tension"),
         n("Farrokh stops smiling."),
         say("farrokh", "Lee. Your lighthouse has been sending barrels of our well water north to Frostmoor."),
         say(LEE, "Their water's frozen solid, Mr Farrokh. You have to melt snow on a fire, and there's hardly any wood on the moor."),
@@ -119,6 +124,7 @@ def add(G):
         *stakes("Sunmarch", "they want Lee to stop helping Frostmoor. Lee thinks the herders there still need the water."),
         choose("What does Lee say to Farrokh?",
             opt("Find a way to share", [
+                mood("tender"),
                 say(LEE, "What if Frostmoor sends you something back? Thick felt and warm wool. The desert gets freezing at night."),
                 say("farrokh", "It does. No clouds to tuck the warmth in, so it all floats off into the sky. My toes know it well."),
                 say("farrokh", "Fine. Water for wool. A fair trade. Speedy, we're going."),
@@ -137,6 +143,7 @@ def add(G):
         n("An old herder in a yak-wool hat is waiting by the lighthouse door. Behind him stands an enormous shaggy yak, wearing a bell and a look of deep disappointment."),
         say("pasang", "I am Pasang, elder of the Cloudspire herders. And this is Norbu."),
         n("Norbu leans over and eats Lee's hat. Then he gives it back. It's very wet."),
+        mood("tension"),
         say("pasang", "You have taken Yak Pass."),
         say(LEE, "We chased the snow bandits out. They were robbing everyone."),
         say("pasang", "Thank you for that. Truly. But every summer our yaks go up to Yak Pass to eat the high grass. Now your flag is on it, and my herds have nowhere to go."),
@@ -144,6 +151,7 @@ def add(G):
         *stakes("Cloudspire", "Lee wants to keep the pass he fought for, and the herders need their summer grass."),
         choose("What does Lee say to Pasang?",
             opt("Let the yaks graze there every summer", [
+                mood("tender"),
                 say(LEE, "Norbu and all his friends can graze Yak Pass every summer. My flag doesn't mind sharing."),
                 say("pasang", "Then my yaks thank you. Mostly by eating."),
                 n("Norbu licks Lee from chin to eyebrow. It's like being hugged by a wet carpet."),
@@ -175,33 +183,36 @@ def add(G):
     def chance(key, i):
         who = LEADER[key][0]
         land, done = NAME[key], f"amends.{key}.{i}"
-        sorry = say(LEE, f"I'm sorry. I shouldn't have marched into {land}. I want to put it right.")
+        sorry = [mood("tender"), say(LEE, f"I'm sorry. I shouldn't have marched into {land}. I want to put it right.")]
         refuse = opt("Not yet", [say(who, "Then I'll go. I hope you change your mind, Lee."), sett(**{done: "no"})])
         if i == 1:
             return [
+                mood("sad"),
                 n(f"{LEADER[key][2]} has come to the lighthouse. They look tired, and they don't smile."),
                 say(who, f"Lee. {WRONG[key][0].upper() + WRONG[key][1:]}. I didn't think you would. I've come to ask you one thing: why?"),
                 n("This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."),
                 choose(f"Make amends with {land}?",
-                    opt(f"Say sorry, and give back every region of {land}", [sorry, say(who, "...Thank you. That can't have been easy."),
+                    opt(f"Say sorry, and give back every region of {land}", [*sorry, say(who, "...Thank you. That can't have been easy."),
                         say(who, f"{land} will stand with you again."), *mend(key), sett(**{done: "yes"})]),
                     refuse)]
         if i == 2:
             return [
+                mood("sad"),
                 n(f"On visiting day, {LEADER[key][2]} comes to the lighthouse again, and waits by the path."),
                 say(who, f"I've come once more, Lee. Houses in {land} still need mending since {WRONG[key]}."),
                 n(f"A second chance to make amends. Lee could say sorry, give back {land}'s regions, and pay {AMENDS_COST} coin to mend what broke."),
                 choose(f"Make amends with {land}?",
                     opt(f"Say sorry, give back the regions, and pay {AMENDS_COST} coin", [
-                        {"pay": AMENDS_COST, "then": [sorry, say(who, "Thank you, Lee. We'll rebuild together."), *mend(key), sett(**{done: "yes"})],
+                        {"pay": AMENDS_COST, "then": [*sorry, say(who, "Thank you, Lee. We'll rebuild together."), *mend(key), sett(**{done: "yes"})],
                          "else": [n(f"Lee hasn't got {AMENDS_COST} coin. He promises to find it, and {LEADER[key][2]} agrees to wait a little longer.")]}]),
                     refuse)]
         return [
+            mood("sad"),
             n(f"The night before the battle, {LEADER[key][2]} walks into the camp alone."),
             say(who, f"Tomorrow you fight the Gloam, and {land} isn't with you. I came to see if that's really how it has to be."),
             n(f"This is the last chance to make amends before the battle. If Lee says no, {land} won't march with him."),
             choose(f"Make amends with {land}?",
-                opt(f"Say sorry, give back {land}'s regions, and ask them to stand with you", [sorry,
+                opt(f"Say sorry, give back {land}'s regions, and ask them to stand with you", [*sorry,
                     say(LEE, "We need each other. Tomorrow most of all."),
                     say(who, f"Then {land} marches with you, under your banner. Like before."), *mend(key), sett(**{done: "yes"})]),
                 opt("No", [say(who, "Then I'll go home. Good luck tomorrow, Lee. I mean that."), sett(**{done: "no"})]))]
@@ -283,7 +294,7 @@ def add(G):
         came = [BANNER[k][0] for k in LANDS if k not in left] + ["sailors from Tidewhistle", "Frostmoor's hounds", "the Root Warden with a sack of seeds"]
         came = [c[0].upper() + c[1:] if i == 0 else c for i, c in enumerate(came)]
         line = "They came. Nearly all of them. " + ", ".join(came[:-1]) + ", and " + came[-1] + "."
-        return [n(line)] + [n(BANNER[k][1]) for k in LANDS if k in left]
+        return [n(line), mood("sad")] + [n(BANNER[k][1]) for k in LANDS if k in left] + [mood("hope")]
     spire = S["toSpire"]
     at = next(i for i, st in enumerate(spire) if st.get("text", "").startswith("They came. All of them."))
     def tree(i=0, left=()):
@@ -305,8 +316,8 @@ def add(G):
         "cloudspire": "And on Cloudspire, Norbu the yak gives Lee his hat back. It's very wet. It's the best present Lee gets all year.",
     }
     S["riftEnding"] = [sett(**{"kd.endBroken": 0})] + [
-        iff({"flag": f"kd.broken.{k}"}, [n(END[k]), {"add": {"kd.endBroken": 1}}],
-            [iff({"flag": f"kd.mended.{k}"}, [n(MENDED[k])])]) for k in LANDS
+        iff({"flag": f"kd.broken.{k}"}, [mood("sad"), n(END[k]), {"add": {"kd.endBroken": 1}}],
+            [iff({"flag": f"kd.mended.{k}"}, [mood("tender"), n(MENDED[k])])]) for k in LANDS
     ] + [
         iff({"atLeast": {"kd.endBroken": 2}}, [
             n("Lee broke more than one friendship on the way. Friends you fight are hard to win back. Hard. But not impossible."),

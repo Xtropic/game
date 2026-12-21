@@ -57,7 +57,7 @@ def room(id, name, region, plan, rest=False):
 
 def add(G):
     say, n, run, goto, sett, toast, iff, opt, choose = (G[k] for k in ("say", "n", "run", "goto", "sett", "toast", "iff", "opt", "choose"))
-    actor = G["actor"]
+    actor, mood = G["actor"], G["mood"]
     S, actors, steps, cast = (G[k] for k in ("S", "actors", "steps", "cast"))
     LEE = G["LEE"]
 
@@ -108,7 +108,7 @@ def add(G):
          ("in-home-bed", 1, 3, "glint", run("inHomeBed"), None, "Lee's bed"),
          ("in-home-jude", 5, 3, "jude", run("inHomeJude"), {"stage": ["g1", "g8", "g9"]}, "Jude")]))
 
-    S["inBakery"] = [say("hbaker", "Mind the flour, love, it gets everywhere. I found some in my ear last Tuesday."),
+    S["inBakery"] = [mood("funny"), say("hbaker", "Mind the flour, love, it gets everywhere. I found some in my ear last Tuesday."),
                      say("hbaker", "Bread rises because the yeast is alive. It eats the sugar and breathes out bubbles of gas, and the dough traps them."),
                      say(LEE, "So bread is basically full of yeast burps."),
                      say("hbaker", "Don't put that on the sign."),
@@ -222,7 +222,7 @@ def add(G):
         "______"],
         [("in-weaver", 4, 2, "wren", run("inWeaver"), None, "Deki the weaver")]))
 
-    S["inMonkHouse"] = [say("monk2", "Come in. We are sitting very still. You may join us, if you can."),
+    S["inMonkHouse"] = [mood("funny"), say("monk2", "Come in. We are sitting very still. You may join us, if you can."),
                         n("Lee sits very still. Charlee sits very still. A fly lands on Charlee's nose."),
                         n("Charlee lasts four seconds."),
                         say("monk2", "Not bad. My first time, I lasted three.")]
@@ -273,7 +273,7 @@ def add(G):
                          "Everything in here is grey: the curtains, the cups, the cat. A woman sits at the table, not moving.")]
     S["inGrey2"] = [grey([say("greyfolk", "I'm making soup. I put in carrots just to look at them. Orange! Brilliant!")],
                          "A man stands by a cold stove, holding a carrot. It's grey too.")]
-    S["inGrey3"] = [grey([say("greyfolk", "The baby laughed this morning. First time in weeks. We all cried."),
+    S["inGrey3"] = [mood("tender"), grey([say("greyfolk", "The baby laughed this morning. First time in weeks. We all cried."),
                           find("in.greySalve", "salve", "\"Here. For whoever fixed it. It's only a salve, but it's my best one.\"")],
                          "A cradle rocks very slowly by itself. The room is quiet and grey.")]
     S["inGrey4"] = [grey([say("greyfolk", "Look, a rainbow in the window glass! Light gets split up when it bends through the edge. Isn't it lovely?")],

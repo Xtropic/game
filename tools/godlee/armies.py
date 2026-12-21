@@ -291,3 +291,6 @@ ARMIES = {
         wonNote="The way to the Spire is open.", lostNote="The realms regroup on the ridge. Try again.",
     ),
 }
+
+from tutorials import ARMY as _DRILL  # the drill before the first army battle (tools/godlee/tutorials.py)
+ARMIES.update(_DRILL)

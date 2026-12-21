@@ -6,8 +6,8 @@ import { CAP, drawCap, type Cap } from "../edition/caps";
 import { keyFor, padState } from "../core/input";
 import { device } from "../core/device";
 import type { Loadout } from "../gear/weapons";
-import { sfx } from "../audio/music";
-import { openGuide, teach } from "../guide/guideScene";
+import { foeTheme, sfx } from "../audio/music";
+import { keys as padKeys, openGuide, teach } from "../guide/guideScene";
 import { settings } from "../core/settings";
 import { buildOf, type Build } from "../art/build";
 import { kithBaseline, type Kith } from "../kith/kith";
@@ -48,7 +48,7 @@ const readAuto = (): boolean => settings.get("autoTiming");
 export class BattleScene implements Scene {
   readonly id = "battle";
   /** The fight's music: chance meetings on the road are lighter, the story's hardest fights get their own. */
-  get music(): string { return BOSS_FIGHTS.has(this.def.id) ? "boss" : this.opts.escape ? "skirmish" : "battle"; }
+  get music(): string { return (GODLEE ? foeTheme(this.def.id) : undefined) ?? (BOSS_FIGHTS.has(this.def.id) ? "boss" : this.opts.escape ? "skirmish" : "battle"); }
   readonly view = new Container();
   private builds: Record<string, Build> = {};
   private game!: Game;
@@ -131,6 +131,7 @@ export class BattleScene implements Scene {
     this.backFill.eventMode = "static"; // also stops taps reaching the map underneath
     this.view.addChild(this.backFill, this.sideFill, this.stageSprite, this.hud);
     this.hud.addChild(this.panel, this.cmdTitle, this.cmdNote, this.logText, this.party, this.hint, this.touchBar);
+    this.coachBox.addChild(this.coachBg, this.coachText); this.coachBox.eventMode = "none"; this.coachBox.visible = false; this.view.addChild(this.coachBox);
     this.hint.eventMode = "static"; this.hint.cursor = "pointer"; this.hint.on("pointertap", (e: FederatedPointerEvent) => { const lx = e.global.x - this.hint.x; if (lx > this.hint.width / 2) this.toggleAutoBattle(); else this.toggleAuto(); });
     this.stageSprite.eventMode = "static";
     this.stageSprite.on("pointerdown", (e: FederatedPointerEvent) => this.tapStage(e.global.x, e.global.y));
@@ -172,7 +173,7 @@ export class BattleScene implements Scene {
     // God Lee on a wide screen: the painting carries on, dimmed, either side of the stage instead of black bars
     this.sideFill.visible = GODLEE && !!battleBg.src && this.sw < w - 4;
     if (this.sideFill.visible) { this.sideTex?.destroy(true); this.sideTex = Texture.from(this.bg); this.sideFill.texture = this.sideTex; const s = Math.max(w / pw, (h - hudH) / ph); this.sideFill.scale.set(s); this.sideFill.x = (w - pw * s) / 2; this.sideFill.y = this.sy + this.sh / 2 - (ph * s) / 2; this.sideFill.alpha = 0.45; }
-    this.layoutHud();
+    this.layoutHud(); this.coachShown = "\u0000"; // lay the prompt out again for the new size
   }
 
   private layoutHud(): void {
@@ -261,7 +262,7 @@ export class BattleScene implements Scene {
         let waited = 0;
         while (!this.choice) { if (this.autoBattle && (waited += this.dt) > 0.35) this.choice = autoChoice(this.s, this.book, u); yield 0; }
         this.mode = "busy";
-        const c = this.choice as { skill: string; target: string };
+        const c = this.choice as { skill: string; target: string }; this.coached(c.skill);
         if (c.skill === "run" || c.skill === "release") { if (yield* this.leave(c.skill)) return; continue; }
         yield* this.allyMove(u, c.skill, c.target);
       } else if (this.s.phase === "foe") {
@@ -632,6 +633,65 @@ export class BattleScene implements Scene {
     q.grade = gradePress(q.t - q.lead, presser ? timingOf(presser) : 1); this.pressesSeen++;
   }
 
+  /** God Lee's hands-on tutorials: a friend's prompt over the stage for the step the player is on (BattleDef.coach),
+   *  and, in any fight, the first time Charlee's big move, a finisher, something to throw or a council call is there to
+   *  use (until it is used, or the fight ends: flags coach.call, coach.focus, coach.pack, coach.council). */
+  private coachBox = new Container(); private coachBg = new Graphics();
+  private coachText = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 22, fill: "#fff4dc", fontWeight: "bold", align: "center", wordWrap: true, wordWrapWidth: 600 } });
+  private coachShown = "";
+  private coachOffered = new Set<string>();
+  /** Which first-time prompt each move answers. */
+  private coachKind(k: string): string | undefined {
+    const kind = this.book[k]?.kind;
+    return kind === "art" || k === "call" ? "call" : kind === "finisher" ? "focus" : kind === "council" ? "council" : kind === "craft" ? "pack" : undefined;
+  }
+  /** The line for now: "Press Left or Right" first if what it asks for is in another move group. */
+  private coachLine(): string {
+    const c = this.def.coach, s = this.s, u = acting(s), f = this.game.flags;
+    if (this.qte) return (this.qte.mode === "hit" ? c?.hit : this.qte.mode === "brace" ? c?.brace : undefined) ?? "";
+    if (this.mode === "busy") return (s.phase === "foe" ? c?.brace : s.phase === "ally" ? c?.hit : undefined) ?? ""; // up before the ring, so there's time to read it
+    if (!u || u.side !== "ally" || this.autoBattle || (this.mode !== "menu" && this.mode !== "target")) return "";
+    if (this.mode === "target") return c?.target ?? "";
+    const all = [...skillsFor(s, u, this.book), ...(this.opts.escape ? ["run"] : [])], here = this.cmds(u);
+    const steer = (ks: string[], line: string): string => {
+      if (ks.some((k) => here.includes(k))) return line;
+      const g = this.s.spark ? this.groups(u).find((gr) => gr.ks.some((k) => ks.includes(k))) : undefined;
+      return g ? `Press Left or Right to find ${g.name}.` : line;
+    };
+    if (c) {
+      const given = Object.keys(this.def.pack ?? {}).filter((k) => (s.pack[k] ?? 0) > 0 && all.includes(k));
+      if (given.length && c.pack) return steer(given, c.pack);
+      if (this.def.pack && !given.length && c.run) return steer(["run"], c.run);
+    }
+    if (GODLEE) {
+      const first: [string, (k: string) => boolean, (name: string) => string][] = [
+        ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER}'s big move is ready! Pick ${nm}.`],
+        ["focus", (k) => this.coachKind(k) === "focus", (nm) => `Your finisher is ready! Pick ${nm}.`],
+        ["council", (k) => this.coachKind(k) === "council", () => "The Lantern Council can help, once a fight. Pick someone to call!"],
+        ["pack", (k) => this.coachKind(k) === "pack", (nm) => `You can throw things from your pack! Try the ${nm}.`],
+      ];
+      for (const [id, is, say] of first) {
+        if (f[`coach.${id}`]) continue;
+        const ks = all.filter(is); if (!ks.length) continue;
+        this.coachOffered.add(id);
+        return steer(ks, say(this.entry(ks[0]).name));
+      }
+    }
+    return c?.menu ?? "";
+  }
+  private drawCoach(): void {
+    const line = this.coachLine(), by = this.def.coach?.by, text = line ? padKeys(by && !line.startsWith("Press Left") ? `${by}: ${line}` : line) : "";
+    if (text === this.coachShown) return;
+    this.coachShown = text; this.coachBox.visible = !!text; if (!text) return;
+    const fs = Math.max(16, Math.round(this.sh / 30)), w = Math.min(this.sw - 24, fs * 30);
+    this.coachText.text = text; this.coachText.style.fontSize = fs; this.coachText.style.wordWrapWidth = w - 28; this.coachText.anchor.set(0.5, 0);
+    const bh = this.coachText.height + 16, y = this.sy + this.sh - bh - 8; // along the bottom of the stage: clear of the banners and the fighters' heads
+    this.coachText.x = this.sx + this.sw / 2; this.coachText.y = y + 8;
+    this.coachBg.clear().roundRect(this.sx + (this.sw - w) / 2, y, w, bh, 10).fill({ color: 0x14100c, alpha: 0.88 }).roundRect(this.sx + (this.sw - w) / 2, y, w, bh, 10).stroke({ color: 0xe0c070, width: 2 });
+  }
+  /** The move picked answers a first-time prompt. */
+  private coached(k: string): void { const id = this.coachKind(k); if (GODLEE && id) this.game.flags[`coach.${id}`] = true; }
+
   /** "How it works" cards: the basics before the first blow, the rest the first time each one is there to use,
    *  always between moves (never while a ring is closing). */
   private taughtStart = false;
@@ -686,6 +746,7 @@ export class BattleScene implements Scene {
       }
       return;
     }
+    for (const id of this.coachOffered) this.game.flags[`coach.${id}`] = true; // a first-time prompt lasts one fight
     const s = this.s, cb = this.opts.onDone;
     this.game.scenes.pop();
     cb?.(s.escaped ?? "won", s);
@@ -750,6 +811,7 @@ export class BattleScene implements Scene {
     this.fx = this.fx.filter((f) => f.t < f.dur);
     this.shake = Math.max(0, this.shake - dt * 10);
     if (this.banner) { this.banner.t += dt; if (this.banner.t > 2.2 && this.mode !== "over") this.banner = null; }
+    this.drawCoach();
   }
 
   // ---------------- drawing ----------------

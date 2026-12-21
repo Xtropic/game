@@ -66,7 +66,14 @@ export interface BattleDef { id: string; name: string; backdrop: string; intro: 
    *  a third of their health or broken before that; the first time they would be, the Light is forced. */
   mustBurst?: boolean;
   /** A boss fight: no nerve rout, it ends only when the boss's side is down. */
-  boss?: boolean; }
+  boss?: boolean;
+  /** God Lee's hands-on tutorials: a friend's prompt for each step (see Coach), and things put in the pack for this fight only. */
+  coach?: Coach; pack?: Record<string, number>; }
+
+/** What a friend says at each step of a practice round. {confirm} and the other placeholders become the real keys.
+ *  menu: choosing a move; target: choosing who; hit: an attack's ring; brace: a block's ring; pack: while the things
+ *  given for this fight are still in the pack; run: once they're used up. */
+export interface Coach { by: string; menu?: string; target?: string; hit?: string; brace?: string; pack?: string; run?: string; }
 
 export interface Intent { skill: string; target: string; }
 export interface Unit extends UnitDef {
@@ -234,7 +241,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
   });
   const nerve = muster(units);
   foeKits(units, book);
-  const s: BattleState = { def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries(pack).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council" || (GODLEE && book[k]?.kind === "heal")))), used: {}, early: [], firstStrike: false };
+  const s: BattleState = { def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries({ ...pack, ...Object.fromEntries(Object.entries(def.pack ?? {}).map(([k, n]) => [k, (pack[k] ?? 0) + n])) }).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council" || (GODLEE && book[k]?.kind === "heal")))), used: {}, early: [], firstStrike: false };
   planIntents(s, book, rng);
   startRound(s);
   return s;
