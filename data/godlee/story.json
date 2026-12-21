@@ -21580,11 +21580,11 @@
      },
      {
       "say": "jude",
-      "text": "\"I say. Kade's smile has gone all wobbly. Blithering old buffoon.\""
+      "text": "\"I say. That pigeon has sat on Kade's head. Blithering old buffoon of a bird.\""
      },
      {
       "say": "kade",
-      "text": "\"That's just my face, Jude. It's a wobbly face.\""
+      "text": "\"Oi! Shoo, pigeon! That's my best hair!\""
      },
      {
       "set": {
@@ -23972,7 +23972,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"And you, little mate, just steered me through fog with a sewing needle and a teapot magnet. Too easy! I've been after a crew worth sailing for. What is this place?\""
+    "text": "\"And you, young inventor, just steered me through fog with a sewing needle and a teapot magnet. Too easy! I've been after a crew worth sailing for. What is this place?\""
    },
    {
     "say": "rhea",
@@ -24825,7 +24825,7 @@
      },
      {
       "say": "marisol",
-      "text": "\"You're wasted on land, little mate. Tidewhistle's tide bell used to ring by itself every high tide. They reckon you could hear it ten miles out.\""
+      "text": "\"You're wasted on land, mate. Tidewhistle's tide bell used to ring by itself every high tide. They reckon you could hear it ten miles out.\""
      },
      {
       "mood": "mystery"
@@ -29032,7 +29032,7 @@
    },
    {
     "say": "jude",
-    "text": "\"A pretend smile, the meddling old crumpet. A gentleman can always tell.\""
+    "text": "\"A pretend smile. A gentleman can always tell.\""
    },
    {
     "if": {
