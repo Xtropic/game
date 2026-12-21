@@ -111,6 +111,7 @@ def add(G):
                   unit("dad", "Daddy", "dad", "foe", "front", [178, 104], ["gl.pillow"], hp=28, level=1)],
     }
     S["tutSpar"] = [
+        {"mood": "funny"},  # score cue (docs/godlee-score.md)
         hush("battles", "leaving"),
         say("dad", "Not so fast, inventor! Lantern Night means a pillow fight. It's the law."),
         say("mum", "It is not the law."),
@@ -142,6 +143,7 @@ def add(G):
                   any_of([{"atLeast": {"have.bandage": 1}}, {"atLeast": {"have.willowbark": 1}}], [say("stall", "Ooh, good pick!")],
                          [say("stall", "Nothing? Here, have a salve anyway. I'll take the coin back."), {"add": {"have.salve": 1}}, {"pay": 15, "then": []}]))]
     S["tutShop"] = [
+        {"mood": "funny"},  # score cue (docs/godlee-score.md)
         hush("items", "thrown", "leaving"),
         say("stall", "A new customer! First one's on me, love. Here's 15 coin."),
         {"pay": -15, "then": []}, toast("+15 coin from Mrs Haddock"),
@@ -168,6 +170,7 @@ def add(G):
     walls = [{"atLeast": {f"kd.wall.{r}": 1}} for r in LAND_REGIONS]
     guards = [{"flag": f"kd.garrison.{r}"} for r in LAND_REGIONS]
     S["tutLedger"] = [
+        {"mood": "nan"},  # score cue (docs/godlee-score.md)
         hush("thornwick", "kingdom"),
         say("nan", "Lee! Come here. Time you learned my ledger."),
         say("nan", "It's how the lighthouse grows. Look at the Buildings page, then close it."),
@@ -211,6 +214,7 @@ def add(G):
 
     # ---------------- the army drill: Snooze, before the Armada comes up the Clanghammer pass ----------------
     S["tutDrill"] = [
+        {"mood": "heroic"},  # score cue (docs/godlee-score.md)
         hush("army"),
         say("snooze", "Right. Before they get here: a drill."),
         say("snooze", "See those? Scarecrows in old Armada helmets. Pretend they're real."),

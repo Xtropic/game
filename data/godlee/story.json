@@ -38902,6 +38902,9 @@
   ],
   "tutSpar": [
    {
+    "mood": "funny"
+   },
+   {
     "set": {
      "guide.battles": 1,
      "guide.leaving": 1
@@ -38946,6 +38949,9 @@
    }
   ],
   "tutShop": [
+   {
+    "mood": "funny"
+   },
    {
     "set": {
      "guide.items": 1,
@@ -39067,6 +39073,9 @@
    }
   ],
   "tutLedger": [
+   {
+    "mood": "nan"
+   },
    {
     "set": {
      "guide.thornwick": 1,
@@ -41189,6 +41198,9 @@
    }
   ],
   "tutDrill": [
+   {
+    "mood": "heroic"
+   },
    {
     "set": {
      "guide.army": 1
