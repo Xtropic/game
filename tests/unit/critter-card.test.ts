@@ -17,7 +17,7 @@ describe("critters: what the pens and the card tell the player", () => {
     allowMixes(false);
   });
   it("grit from training is counted for the extra health a critter gets", () => {
-    const k = { ...wildKith("reedcat", 10, rng), id: "k" };
+    const k = { ...wildKith("reedcat", 10, rng), id: "k", lull: false }; // a befriended critter never keeps the wild-calm flag (it takes 2 grit off)
     expect(raisedGrit(k)).toBe(0);
     k.trained[1] = 3; // grit is the second attribute
     expect(raisedGrit(k)).toBe(3);
