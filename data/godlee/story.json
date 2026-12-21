@@ -146,7 +146,8 @@
   "rope": "Haldis's cousin Ivar",
   "smelter": "A foundry hand",
   "sneezer": "A sneezing neighbour",
-  "luteplayer": "The lute player"
+  "luteplayer": "The lute player",
+  "tashi": "Champion Tashi"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -4244,7 +4245,7 @@
     {
      "if": {
       "flag": "chair.nan",
-      "not": "recruited.archer"
+      "not": "recruited.tashi"
      },
      "then": [
       {
@@ -4254,12 +4255,12 @@
          "label": "Ask Champion Tashi to join the lighthouse",
          "do": [
           {
-           "say": "archer",
+           "say": "tashi",
            "text": "\"A lighthouse that needs an archer? I'll bring my own arrows. And my own snacks.\""
           },
           {
            "set": {
-            "recruited.archer": true
+            "recruited.tashi": true
            }
           },
           {

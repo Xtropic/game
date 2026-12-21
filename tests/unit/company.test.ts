@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import bell from "../../data/battle/gl-bell.json";
 import skills from "../../data/battle/skills.json";
-import { COMPANY, autoJoins, companyUnits } from "../../src/edition/company";
+import { COMPANY, autoJoins, companyUnits, recruitAttrs } from "../../src/edition/company";
 import type { BattleDef } from "../../src/battle/rules";
 
 describe("God Lee company", () => {
@@ -15,9 +15,15 @@ describe("God Lee company", () => {
   });
   it("two friends and a critter take free spots beside Lee and Charlee", () => {
     const def = bell as unknown as BattleDef;
-    const extra = companyUnits(def, ["archer", "founder"], { id: "gl-crab", name: "Pinch", look: "glcrab", level: 5 }, 10);
-    expect(extra.map((u) => u.id)).toEqual(["archer", "founder", "gl-crab"]);
+    const extra = companyUnits(def, ["tashi", "founder"], { id: "gl-crab", name: "Pinch", look: "glcrab", level: 5 }, 10);
+    expect(extra.map((u) => u.id)).toEqual(["tashi", "founder", "gl-crab"]);
     const allies = [...def.units.filter((u) => u.side === "ally"), ...extra];
     for (const a of allies) for (const b of allies) if (a !== b) expect(Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1])).toBeGreaterThan(10);
+  });
+  it("every recruit has their own attributes, and they differ", () => {
+    for (const r of COMPANY) expect(recruitAttrs(r.id, 10).might, r.id).toBeGreaterThan(0);
+    expect(recruitAttrs("founder", 10).might).toBeGreaterThan(recruitAttrs("oyun", 10).might);
+    expect(recruitAttrs("oyun", 10).heart).toBeGreaterThan(recruitAttrs("founder", 10).heart);
+    expect(companyUnits(bell as unknown as BattleDef, ["tashi"], null, 10)[0].cast).toBe("tashi");
   });
 });

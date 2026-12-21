@@ -3116,7 +3116,7 @@
       13,
       1.5
      ],
-     "if": "recruited.archer"
+     "if": "recruited.tashi"
     },
     {
      "id": "r-founder",
@@ -3705,7 +3705,7 @@
       13,
       1
      ],
-     "if": "recruited.archer"
+     "if": "recruited.tashi"
     },
     {
      "id": "r-eagle",

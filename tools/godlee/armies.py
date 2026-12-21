@@ -72,7 +72,7 @@ ARMIES = {
             dict(id="r-hetty", name="Hetty's tinkers", kind="bow", at=[18, 1.5], **{"if": "recruited.hetty"}),
             dict(id="r-grimma", name="Grimma's fire-keepers", kind="foot", at=[6, 5], **{"if": "recruited.grimma"}),
             dict(id="r-azar", name="Azar's runners", kind="horse", at=[26, 4], **{"if": "recruited.azar"}),
-            dict(id="r-archer", name="Tashi's archers", kind="bow", at=[13, 1.5], **{"if": "recruited.archer"}),
+            dict(id="r-archer", name="Tashi's archers", kind="bow", at=[13, 1.5], **{"if": "recruited.tashi"}),
             dict(id="r-founder", name="Big Ada's foundry hands", kind="foot", at=[24, 5.5], **{"if": "recruited.founder"}),
         ],
         theirs=[
@@ -162,7 +162,7 @@ ARMIES = {
             dict(id="cloud", name="Cloudspire sky-slingers", kind="bow", at=[9, 1]),
             dict(id="root", name="Underroot seed-slingers", kind="bow", at=[24, 1]),
             # recruits bring their own companies (Menu > Party recruits; the war council picks who leads what)
-            dict(id="r-archer", name="Tashi's archers", kind="bow", at=[13, 1], **{"if": "recruited.archer"}),
+            dict(id="r-archer", name="Tashi's archers", kind="bow", at=[13, 1], **{"if": "recruited.tashi"}),
             dict(id="r-eagle", name="Bolat's eagle riders", kind="horse", at=[31, 2.5], **{"if": "recruited.eagler"}),
             dict(id="r-founder", name="Big Ada's foundry hands", kind="foot", at=[8, 3], **{"if": "recruited.founder"}),
             dict(id="r-yak", name="Dorji's yak riders", kind="horse", at=[2, 2.5], **{"if": "recruited.herder"}),

@@ -720,6 +720,7 @@ export class ExploreScene implements Scene, StoryHost {
     }
     f.company = have.join(",");
     if (GODLEE) f.glRecruits = have.filter((id) => RECRUIT[id]).length; // the lighthouse works need people to run them
+    if (GODLEE) { const lv = game.progress("rhea").level; for (const id of have) if (RECRUIT[id] && game.progress(id).level < lv) game.party[id] = { level: lv, xp: 0 }; } // recruits keep pace with Lee, and can grow past him
   }
 
   /** Nothing else is on screen or running: the menu can open. */

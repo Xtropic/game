@@ -35,7 +35,7 @@ COMPANY = [
     dict(id="kade", name="Kade", role="Sky-boat pilot", row="front", skills=["r.dash", "r.shield"], job="scout", join={"auto": {"flag": "glReunited", "stage": stages(100, 110)}}),
     dict(id="skye", name="Skye", role="Lookout", row="back", skills=["r.kite", "r.sling"], job="scout", join={"auto": {"flag": "glSkyeHome", "stage": stages(100, 110)}}),
     # people met on the road: ask them once the Lantern Council exists
-    dict(id="archer", name="Champion Tashi", role="Archery teacher", row="back", skills=["r.arrow", "r.volley"], job="teach", join={"actor": "km-archer", "line": "A lighthouse that needs an archer? I'll bring my own arrows. And my own snacks."}),
+    dict(id="tashi", name="Champion Tashi", role="Archery teacher", row="back", skills=["r.arrow", "r.volley"], job="teach", join={"actor": "km-archer", "line": "A lighthouse that needs an archer? I'll bring my own arrows. And my own snacks."}),
     dict(id="kiteboy", name="Pema", role="Kite-flyer", row="back", skills=["r.kite", "r.sling"], job="scout", join={"actor": "km-kite", "line": "Can I fly kites off the top of the lighthouse? Yes? I'M IN!"}),
     dict(id="founder", name="Big Ada", role="Founder", row="front", skills=["r.hammer", "r.ember"], job="build", join={"actor": "lw-foundry", "line": "You need things built? I build things. Big things. Stand back."}),
     dict(id="reefkeeper", name="Reef keeper Kai", role="Reef keeper", row="back", skills=["r.cannon", "r.tonic"], job="heal", join={"actor": "mg-kai", "line": "The reef will look after itself for a bit. I'll come. Someone has to keep you lot hydrated."}),
@@ -44,6 +44,10 @@ COMPANY = [
     dict(id="beachkid", name="Hekla", role="Beachcomber", row="back", skills=["r.sling", "r.steam"], job="trade", join={"actor": "bb-kid", "line": "I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?"}),
     dict(id="haldis", name="Haldis", role="Ropewalker", row="front", skills=["r.roots", "r.dash"], job="build", join={"actor": "haldis", "line": "A lighthouse is just a tall thing that needs a rope. Count me in."}),
 ]
+
+# Each recruit's own attributes (archetype, leans): they fight, lead and work differently, and level up on their own.
+# Brakk and Kade already have theirs in data/cast/attributes.json.
+ARCH = {"marisol": ("commander", ["wits"], []), "clatter": ("skirmisher", ["wits"], ["might"]), "snooze": ("artisan", ["grit"], []), "tansy": ("healer", ["wits"], ["nerve"]), "mayor": ("talker", ["presence"], ["might"]), "rootwarden": ("guardian", ["grit"], ["finesse"]), "hetty": ("artisan", ["wits"], ["might"]), "doldrum": ("commander", ["presence"], []), "grimma": ("vanguard", ["might"], ["wits"]), "bolli": ("healer", ["grit"], []), "azar": ("skirmisher", ["finesse"], ["grit"]), "oyun": ("scholar", ["heart", "presence"], ["might"]), "skye": ("archer", ["nerve"], []), "tashi": ("archer", ["presence"], []), "kiteboy": ("skirmisher", ["finesse"], ["might"]), "founder": ("vanguard", ["might", "grit"], ["finesse"]), "reefkeeper": ("healer", ["heart"], []), "eagler": ("archer", ["wits"], []), "herder": ("guardian", ["heart"], ["wits"]), "beachkid": ("talker", ["finesse"], ["might"]), "haldis": ("skirmisher", ["grit"], [])}
 
 def add(G):
     """Called from part1.py once every part has added its actors."""
@@ -71,6 +75,7 @@ def add(G):
                        opt(f"Ask {c['name']} to join the lighthouse", [say(c["id"], j["line"]), sett(**{f"recruited.{c['id']}": True}),
                            toast(f"{c['name']} joins! Choose who travels with Lee in Menu > Party.")]),
                        opt("Just chat", talk))], talk)]
+        if c["id"] in ARCH: e["arch"], e["up"], e["down"] = ARCH[c["id"]]
         out.append(e)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f: json.dump(out, f, indent=1); f.write("\n")
