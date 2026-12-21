@@ -5659,6 +5659,246 @@
    "name": "The soup pot"
   },
   {
+   "id": "wild-puddlebrook",
+   "map": "gl-puddlebrook",
+   "x": 26,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.puddlebrook"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-brookside",
+   "map": "gl-brookside",
+   "x": 30,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.brookside"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-orchard",
+   "map": "gl-orchard",
+   "x": 2,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.orchard"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-cloudspire",
+   "map": "gl-cloudspire",
+   "x": 14,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.cloudspire"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-kitemeadow",
+   "map": "gl-kitemeadow",
+   "x": 16,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.kitemeadow"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-clanghammer",
+   "map": "gl-clanghammer",
+   "x": 8,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.clanghammer"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-lowerworks",
+   "map": "gl-lowerworks",
+   "x": 19,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.lowerworks"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-tidewhistle",
+   "map": "gl-tidewhistle",
+   "x": 17,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.tidewhistle"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-emberglen",
+   "map": "gl-emberglen",
+   "x": 9,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.emberglen"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-blacksand",
+   "map": "gl-blacksand",
+   "x": 7,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.blacksand"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-sunmarch",
+   "map": "gl-sunmarch",
+   "x": 6,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.sunmarch"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-garden",
+   "map": "gl-garden",
+   "x": 13,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.garden"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-frostmoor",
+   "map": "gl-frostmoor",
+   "x": 17,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.frostmoor"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-frozenlake",
+   "map": "gl-frozenlake",
+   "x": 27,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.frozenlake"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-underroot",
+   "map": "gl-underroot",
+   "x": 2,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.underroot"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
    "id": "hq-works",
    "map": "gl-lighthouse",
    "x": 10,
@@ -26534,6 +26774,456 @@
    {
     "say": "",
     "text": "Lee backs out very slowly. Charlee goes first."
+   }
+  ],
+  "wild.puddlebrook": [
+   {
+    "say": "",
+    "text": "Something rustles. A thornpup? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-puddlebrook",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.brookside": [
+   {
+    "say": "",
+    "text": "Something rustles. A pond newt? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-brookside",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.orchard": [
+   {
+    "say": "",
+    "text": "Something rustles. A market thornpup? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-orchard",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.cloudspire": [
+   {
+    "say": "",
+    "text": "Something rustles. A puffwing? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-cloudspire",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.kitemeadow": [
+   {
+    "say": "",
+    "text": "Something rustles. A spirecrest? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-kitemeadow",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.clanghammer": [
+   {
+    "say": "",
+    "text": "Something rustles. A coal beetle? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-clanghammer",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.lowerworks": [
+   {
+    "say": "",
+    "text": "Something rustles. A clay beetle? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-lowerworks",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.tidewhistle": [
+   {
+    "say": "",
+    "text": "Something rustles. A reef crab? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-tidewhistle",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.emberglen": [
+   {
+    "say": "",
+    "text": "Something rustles. A sootwing? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-emberglen",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.blacksand": [
+   {
+    "say": "",
+    "text": "Something rustles. A cinder pup? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-blacksand",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.sunmarch": [
+   {
+    "say": "",
+    "text": "Something rustles. A dune strider? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-sunmarch",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.garden": [
+   {
+    "say": "",
+    "text": "Something rustles. A sand crab? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-garden",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.frostmoor": [
+   {
+    "say": "",
+    "text": "Something rustles. A snow strider? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-frostmoor",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.frozenlake": [
+   {
+    "say": "",
+    "text": "Something rustles. A cliff bellower? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-frozenlake",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.underroot": [
+   {
+    "say": "",
+    "text": "Something rustles. A dusk glimmer? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-underroot",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
    }
   ],
   "hqWorks": [

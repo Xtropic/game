@@ -4,6 +4,7 @@
 // (up to TRAVEL_MOST, plus one critter), lead companies in army battles, and work jobs at the lighthouse.
 import data from "../../data/godlee/company.json";
 import type { UnitDef } from "../battle/rules";
+import { CRITTERS } from "./critters";
 import type { Flags } from "../story/story";
 import { PEOPLE, attrsAt, type Attr, type Attrs } from "../cast/attributes";
 
@@ -40,12 +41,15 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
 /** What each kind of critter does in a fight, and each named critter's own move (first in its list). */
 const KIND_SKILLS: Record<string, string[]> = { "glass-delver": ["c.sting", "c.shell"], reedcat: ["pounce", "c.bramble"], "fen-wadeskin": ["c.tailwhip", "c.splash"], mistwing: ["c.dive", "c.gust"] };
 const OWN_SKILLS: Record<string, string[]> = { "gl-puffwing": ["c.puff", "c.dive"], "gl-crab": ["c.pinch", "c.shell"], "gl-steamwing": ["c.sizzle", "c.dive"], "gl-fogbeetle": ["c.fog", "c.sting"], "gl-foxlouse": ["c.foxfire", "c.shell"], "gl-goldmoth": ["c.glim", "c.gust"], "gl-starwing": ["c.starfall", "c.starsong"] };
-export const critterSkills = (id: string, species = ""): string[] => OWN_SKILLS[id] ?? KIND_SKILLS[species] ?? ["pounce", "nip"];
+const FAMILY_SKILLS: Record<string, string[]> = { reedcat: ["pounce", "c.bramble"], wadeskin: ["c.tailwhip", "c.splash"], mistwing: ["c.dive", "c.gust"], delver: ["c.sting", "c.shell"], brineback: ["c.pinch", "c.shell"],
+  hearthling: ["c.sizzle", "c.bramble"], strider: ["c.dive", "c.tailwhip"], loftbuck: ["c.bramble", "c.shell"], bellower: ["c.fog", "c.bramble"], gloamer: ["c.glim", "c.sting"], treeloper: ["pounce", "c.gust"] };
+export const critterSkills = (id: string, species = ""): string[] => OWN_SKILLS[id] ?? KIND_SKILLS[species] ?? FAMILY_SKILLS[CRITTERS[species]?.family ?? ""] ?? ["pounce", "nip"];
 
 /** A critter's battle figure: its own painting, or its kind's. */
 export function critterLook(id: string, species: string): string {
   if (id === "gl-crab") return "glcrab";
   if (species === "glass-delver" || species === "mistwing") return species;
+  if (CRITTERS[species]) return CRITTERS[species].look;
   return `reedcat:${species === "fen-wadeskin" ? "#6f8f5a" : "#9a7a5a"}`;
 }
 

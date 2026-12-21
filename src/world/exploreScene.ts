@@ -19,7 +19,7 @@ import { TILE, WILD, WorldMap, type MapFile } from "./map";
 import { REGIONS } from "./content";
 import { encounter, partyUnits, type Traveller } from "../battle/encounters";
 import type { BattleDef, BattleState } from "../battle/rules";
-import { OFFERS, lingerLine, trustChance } from "../kith/befriend";
+import { OFFERS, foodFor, lingerLine, trustChance } from "../kith/befriend";
 import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
@@ -1004,11 +1004,25 @@ export class ExploreScene implements Scene, StoryHost {
    *  and its temperament and the food decide whether it trusts her. One per fight. */
   private befriendSteps(s: BattleState): Step[] {
     const k = s.units.find((u) => u.side === "foe" && u.calmed && u.species);
-    if (!k || this.flags.hero !== "rhea" || s.phase !== "won") return [];
+    if (!k || (GODLEE ? this.hero() !== "rhea" : this.flags.hero !== "rhea") || s.phase !== "won") return [];
     const heart = s.units.find((u) => u.id === "rhea")?.stats?.heart ?? 10, roll = this.rng();
     const n = Object.keys(this.game.kith).filter((id) => id.startsWith(`wild-${k.species}`)).length;
     const gift: KithGift = { species: k.species!, level: k.level ?? 3, id: `wild-${k.species}-${n + 1}`, temperament: k.temperament };
     const name = k.name.toLowerCase();
+    if (GODLEE) { // Lee's words, his treats, and the critter keeps its Haloria name
+      gift.name = k.name;
+      const treats: [string, string][] = [["a fishy biscuit", "dried fish"], ["a beetle cake", "beetle cake"], ["a lick of salt", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"]];
+      const right = foodFor(k.species!), offers = [treats.find((t) => t[1] === right) ?? treats[3], ...treats.filter((t) => t[1] !== right)].slice(0, 4).sort((p, q) => p[0].localeCompare(q[0]));
+      return [
+        { say: "", text: `The ${name} hasn't gone far. It watches Lee. ${({ "dried fish": "Its nose twitches at something fishy.", "beetle cake": "It snaps at a passing beetle.", "salt lick": "It licks at a salty stone.", "honey bread": "It sniffs at the sweet air.", "pond weed": "It nibbles a bit of green weed.", grubs: "It scratches at the soil for grubs." } as Record<string, string>)[right] ?? ""}`.trim() },
+        { choose: `Offer the ${name} a treat?`, options: [
+          ...offers.map(([label, food]) => ({ label: `Hold out ${label}`, do: roll < trustChance(k.species!, k.temperament, food, heart, k.soothe)
+            ? [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee.` }]
+            : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and turns away. Maybe it likes something else.` }] })),
+          { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },
+        ] },
+      ];
+    }
     return [
       { say: "", text: lingerLine(k.species!) },
       { choose: `Offer the ${name} something?`, options: [

@@ -22,13 +22,14 @@ const GL_KIND: Record<string, string> = {
   "glass-delver": "click beetle", reedcat: "thornpup", "fen-wadeskin": "newt", mistwing: "sky-finch",
 };
 /** A God Lee critter's kind, in words. */
-export const glKindOf = (id: string, species: string): string => (id === "ash" ? "dog" : GL_KIND[id] ?? GL_KIND[species] ?? "critter").split(":")[0];
+export const glKindOf = (id: string, species: string): string => (id === "ash" ? "dog" : GL_KIND[id] ?? GL_KIND[species] ?? critterName(species)?.toLowerCase() ?? "critter").split(":")[0];
 /** The painting each critter shows on its card. */
 const GL_ART: Record<string, string> = { "gl-crab": "glcrab" };
 /** Critters with a card picture of their own (not a battle painting). */
 const GL_CARD: Record<string, HTMLImageElement> = {};
 if (GODLEE && typeof Image !== "undefined") { const im = new Image(); im.src = "critters/starwing.webp"; GL_CARD["gl-starwing"] = im; }
 
+import { critterName } from "../edition/critters";
 export interface Joiner { id: string; name: string; what: string; kith?: boolean; species?: string; }
 
 // Only what is true now: never what a recruit will go on to do later in the story.

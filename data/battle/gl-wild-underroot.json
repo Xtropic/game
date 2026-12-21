@@ -1,0 +1,111 @@
+{
+ "id": "gl-wild-underroot",
+ "name": "Wild critters: dusk glimmers and a root loper",
+ "backdrop": "forest",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Dusk glimmer",
+   "look": "reedcat:#7a6aa0",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 82,
+   "kith": true,
+   "level": 17,
+   "species": "dusk-gloamer",
+   "temperament": "curious"
+  },
+  {
+   "id": "w2",
+   "name": "Root loper",
+   "look": "reedcat:#6a8a5a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "pounce"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 82,
+   "kith": true,
+   "level": 17,
+   "species": "spire-loper",
+   "temperament": "curious"
+  },
+  {
+   "id": "w3",
+   "name": "Dusk glimmer",
+   "look": "reedcat:#7a6aa0",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 82,
+   "kith": true,
+   "level": 17,
+   "species": "dusk-gloamer",
+   "temperament": "curious"
+  }
+ ]
+}

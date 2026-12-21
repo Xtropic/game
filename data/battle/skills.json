@@ -1108,5 +1108,10 @@
   ],
   "proj": "zap",
   "apply": "dazzled"
+ },
+ "gl.whistle": {
+  "name": "Soft whistle",
+  "note": "Calms a wild critter, so it may make friends after the fight",
+  "kind": "song"
  }
 }

@@ -1,0 +1,111 @@
+{
+ "id": "gl-wild-puddlebrook",
+ "name": "Wild critters: thornpups and a pond newt",
+ "backdrop": "meadow",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Thornpup",
+   "look": "reedcat:#9a7a5a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "pounce",
+    "nip"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 22,
+   "kith": true,
+   "level": 2,
+   "species": "reedcat",
+   "temperament": "bold"
+  },
+  {
+   "id": "w2",
+   "name": "Pond newt",
+   "look": "reedcat:#6f8f5a",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 22,
+   "kith": true,
+   "level": 2,
+   "species": "fen-wadeskin",
+   "temperament": "gentle"
+  },
+  {
+   "id": "w3",
+   "name": "Thornpup",
+   "look": "reedcat:#9a7a5a",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "pounce",
+    "nip"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 22,
+   "kith": true,
+   "level": 2,
+   "species": "reedcat",
+   "temperament": "bold"
+  }
+ ]
+}
