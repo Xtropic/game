@@ -10,7 +10,8 @@ Two ways in, besides the council chairs and the story friends in company.py:
 Called from part1.py after the critters (the quest fights copy their wild battles) and before company.py.
 Facts must be true. Nothing here hints at what comes later.
 """
-from critters import spot_on
+import json, os
+from critters import spot_on, MAPS
 from company import COMPANY, stages
 
 HQ = stages(30, 69) + stages(100, 110)  # when Lee can sail about (hq.py HQ_STAGES)
@@ -181,8 +182,12 @@ def add(G):
         if m: x, y = spot(m); actors.append(actor(aid, m, x, y, byid[rid]["look"], [n(chat)], None, byid[rid]["name"]))
         else: next(a for a in actors if a["id"] == aid)["name"] = byid[rid]["name"]
 
+    favours = {}  # data/godlee/favours.json: the notebook's Favours page lists what each person asked for
+    def place(m): return json.load(open(os.path.join(MAPS, f"{m}.json"))).get("name", m[3:].title()) if m else ""
     for rid, (ask, tasks) in QUESTS.items():
         c = byid[rid]
+        fa = next(a for a in actors if a["id"] == c["join"]["actor"])
+        favours[rid] = dict(name=c["name"], where=place(fa["map"]), steps=[(f"Answer {c['name']}'s question." if t[0] == "quiz" else t[-1]) for t in tasks])
         a = next(a for a in actors if a["id"] == c["join"]["actor"])
         q = lambda k: f"quest.{rid}.{k}"
         back = f"Go back to {c['name']}."
@@ -218,14 +223,14 @@ def add(G):
                 when = {"flag": [q(k + 1), "chair.nan"], "not": [q(k + 2), f"recruited.{rid}"]}
                 if kind == "find":
                     S[f"quest.{rid}.find"] = [n(f"Lee finds {t[2]}."), n(t[3]), *done]
-                    actors.append(actor(f"q-{rid}-find", m, x, y, "glint", [run(f"quest.{rid}.find")], when, "Something here"))
+                    actors.append(actor(f"q-{rid}-find", m, x, y, "glint", [run(f"quest.{rid}.find")], when, f"For {c['name'].split()[-1]}: look here"))
                 else:
                     wild, bid = battles[f"gl-wild-{m[3:]}"], f"gl-quest-{rid}"
                     battles[bid] = {**wild, "id": bid, "name": f"A favour for {c['name']}: {wild['name'].split(': ', 1)[-1]}", "units": [dict(u) for u in wild["units"]],
                                     "intro": [f"Calm them for {c['name']}! Lee's Soft whistle (under Charlee) calms a critter."]}
                     S[f"quest.{rid}.fight"] = [n("Critters! Here's the trouble."), {"battle": bid, "win": [n("The critters settle down and wander off, calm as anything."), *done],
                                                                                    "lose": [n("The critters scatter. Try again when Lee's ready.")]}]
-                    actors.append(actor(f"q-{rid}-fight", m, x, y, "glint", [run(f"quest.{rid}.fight")], when, "Something growling"))
+                    actors.append(actor(f"q-{rid}-fight", m, x, y, "glint", [run(f"quest.{rid}.fight")], when, f"For {c['name'].split()[-1]}: critters here"))
         # the giver: ask once the council exists, then each task in turn, then join
         chain = joined(c)
         for k in range(len(tasks) - 1, -1, -1):
@@ -239,6 +244,8 @@ def add(G):
             a["talk"] = [iff({"stage": "g32", "not": "glNeedle"}, talk, a["talk"])]
 
     # people from the story
+    for s in STORY: favours.setdefault(s["id"], dict(name=byid[s["id"]]["name"], where=place(s["map"]), flag=s["flag"], story=True))
+    with open(os.path.join(MAPS, "..", "godlee", "favours.json"), "w") as f: json.dump(favours, f, indent=1); f.write("\n")
     for i, s in enumerate(STORY):
         c, m = byid[s["id"]], s["map"]
         x, y = spot(m)

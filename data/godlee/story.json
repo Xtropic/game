@@ -9971,7 +9971,7 @@
      "recruited.tashi"
     ]
    },
-   "name": "Something growling"
+   "name": "For Tashi: critters here"
   },
   {
    "id": "q-kiteboy-find",
@@ -9994,7 +9994,7 @@
      "recruited.kiteboy"
     ]
    },
-   "name": "Something here"
+   "name": "For Pema: look here"
   },
   {
    "id": "q-founder-find",
@@ -10017,7 +10017,7 @@
      "recruited.founder"
     ]
    },
-   "name": "Something here"
+   "name": "For Ada: look here"
   },
   {
    "id": "q-reefkeeper-fight",
@@ -10040,7 +10040,7 @@
      "recruited.reefkeeper"
     ]
    },
-   "name": "Something growling"
+   "name": "For Kai: critters here"
   },
   {
    "id": "q-eagler-find",
@@ -10063,7 +10063,7 @@
      "recruited.eagler"
     ]
    },
-   "name": "Something here"
+   "name": "For Bolat: look here"
   },
   {
    "id": "q-herder-find",
@@ -10086,7 +10086,7 @@
      "recruited.herder"
     ]
    },
-   "name": "Something here"
+   "name": "For Dorji: look here"
   },
   {
    "id": "q-beachkid-find",
@@ -10109,7 +10109,7 @@
      "recruited.beachkid"
     ]
    },
-   "name": "Something here"
+   "name": "For Hekla: look here"
   },
   {
    "id": "q-roya-find",
@@ -10132,7 +10132,7 @@
      "recruited.roya"
     ]
    },
-   "name": "Something here"
+   "name": "For Roya: look here"
   },
   {
    "id": "q-saran-fight",
@@ -10155,7 +10155,7 @@
      "recruited.saran"
     ]
    },
-   "name": "Something growling"
+   "name": "For Saran: critters here"
   },
   {
    "id": "q-hesketh-find",
@@ -10178,7 +10178,7 @@
      "recruited.hesketh"
     ]
    },
-   "name": "Something here"
+   "name": "For Hesketh: look here"
   },
   {
    "id": "q-pike-fight",
@@ -10201,7 +10201,7 @@
      "recruited.pike"
     ]
    },
-   "name": "Something growling"
+   "name": "For Pike: critters here"
   },
   {
    "id": "q-nell-find",
@@ -10224,7 +10224,7 @@
      "recruited.nell"
     ]
    },
-   "name": "Something here"
+   "name": "For Nell: look here"
   },
   {
    "id": "q-sonam-find",
@@ -10247,7 +10247,7 @@
      "recruited.sonam"
     ]
    },
-   "name": "Something here"
+   "name": "For Sonam: look here"
   },
   {
    "id": "q-dunn-fight",
@@ -10270,7 +10270,7 @@
      "recruited.dunn"
     ]
    },
-   "name": "Something growling"
+   "name": "For Dunn: critters here"
   },
   {
    "id": "q-moss-find",
@@ -10293,7 +10293,7 @@
      "recruited.moss"
     ]
    },
-   "name": "Something here"
+   "name": "For Moss: look here"
   },
   {
    "id": "q-peg-find",
@@ -10316,7 +10316,7 @@
      "recruited.peg"
     ]
    },
-   "name": "Something here"
+   "name": "For Peg: look here"
   },
   {
    "id": "q-fizz-fight",
@@ -10339,7 +10339,7 @@
      "recruited.fizz"
     ]
    },
-   "name": "Something growling"
+   "name": "For Fizz: critters here"
   },
   {
    "id": "q-oona-find",
@@ -10362,7 +10362,7 @@
      "recruited.oona"
     ]
    },
-   "name": "Something here"
+   "name": "For Oona: look here"
   },
   {
    "id": "q-katla-fight",
@@ -10385,7 +10385,7 @@
      "recruited.katla"
     ]
    },
-   "name": "Something growling"
+   "name": "For Katla: critters here"
   },
   {
    "id": "q-solongo-fight",
@@ -10408,7 +10408,7 @@
      "recruited.solongo"
     ]
    },
-   "name": "Something growling"
+   "name": "For Solongo: critters here"
   },
   {
    "id": "q-yangchen-fight",
@@ -10431,7 +10431,7 @@
      "recruited.yangchen"
     ]
    },
-   "name": "Something growling"
+   "name": "For Yangchen: critters here"
   },
   {
    "id": "q-crumb-0",
