@@ -71,7 +71,7 @@ export function marchOf(f: Flags): March | undefined {
 /** How hard an officer holds or takes a place: grit, nerve and wits matter most. */
 export const officerPower = (a: Attrs | undefined): number => (a ? (a.grit * 0.4 + a.nerve * 0.35 + a.wits * 0.25) / 2.5 : 0);
 /** The defence of one of Lee's realms: home guard, walls and the garrison's officer. */
-export function defence(f: Flags, id: string, officer?: Attrs): number { return 4 + 4 * wallOf(f, id) + officerPower(officer) + (id === "lighthouse" ? 3 : 0); }
+export function defence(f: Flags, id: string, officer?: Attrs): number { return 4 + 4 * wallOf(f, id) + officerPower(officer) + (id === "lighthouse" ? 3 : 0) + (f["have.tr-basalt"] ? 2 : 0); }
 /** How strong the Armada is at a fort or a lost realm. It grows slowly as the days go by. */
 export function strength(f: Flags, id: string): number { return (REALM[id].fort ?? 8) + Math.floor(num(f, "kd.day") / 6); }
 /** The chance a side with `a` beats one with `b` (each adds a roll of up to 6). */
@@ -89,7 +89,7 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   const lines: string[] = [];
   f["kd.day"] = num(f, "kd.day") + 1;
   const mine = REALMS.filter((r) => owner(f, r.id) === "lee");
-  const income = mine.reduce((n, r) => n + r.income, 0);
+  const income = Math.round(mine.reduce((n, r) => n + r.income, 0) * (f["have.tr-lamp"] ? 1.25 : 1));
   if (income) { coin += income; lines.push(`The realms send ${income} coin.`); }
   const m = marchOf(f);
   if (m) {
@@ -111,7 +111,7 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
 /** A march arrives and the realm's defenders meet it, without Lee. Returns what happened. */
 export function siegeResult(f: Flags, m: March, officer: (id: string) => Attrs | undefined, rng: () => number): string {
   f["kd.march"] = "";
-  const d = defence(f, m.to, officer(m.to)) + rng() * 6, a = strength(f, m.from) + rng() * 6;
+  const d = defence(f, m.to, officer(m.to)) + rng() * 6, a = strength(f, m.from) + rng() * 6; // the sunken atlas helps only attacks
   if (d >= a) return `${REALM[m.to].name} held! The Armada from ${REALM[m.from].name} gave up and went home.`;
   if (m.to === "lighthouse") { f["kd.wall.lighthouse"] = Math.max(0, wallOf(f, "lighthouse") - 1); return "The Armada broke through at the lighthouse and pulled down a wall before everyone drove them off. Build it again, or put a stronger friend on guard."; }
   f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`];
@@ -135,4 +135,4 @@ export function attackResult(f: Flags, id: string, won: boolean): { coin: number
   return { coin, line: `${REALM[id].name} is free! ${first ? `The Armada left its war chest behind: ${coin} coin.` : `${coin} coin from the stores they left.`} It sends coin each day now.` };
 }
 /** The chance a friend leading the march takes a place (without Lee). */
-export const attackOdds = (f: Flags, id: string, officer?: Attrs): number => odds(2 + officerPower(officer), strength(f, id));
+export const attackOdds = (f: Flags, id: string, officer?: Attrs): number => odds(2 + officerPower(officer) + (f["have.tr-atlas"] ? 1 : 0), strength(f, id));

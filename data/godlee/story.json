@@ -5659,6 +5659,102 @@
    "name": "The soup pot"
   },
   {
+   "id": "treasure-tr-compass",
+   "map": "gl-skytrail",
+   "x": 18,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "find.tr-compass"
+    }
+   ],
+   "when": {
+    "not": "have.tr-compass"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "treasure-tr-basalt",
+   "map": "gl-springcave",
+   "x": 3,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "find.tr-basalt"
+    }
+   ],
+   "when": {
+    "not": "have.tr-basalt"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "treasure-tr-atlas",
+   "map": "gl-doors",
+   "x": 5,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "find.tr-atlas"
+    }
+   ],
+   "when": {
+    "not": "have.tr-atlas"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "treasure-tr-lamp",
+   "map": "gl-qanat",
+   "x": 7,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "find.tr-lamp"
+    }
+   ],
+   "when": {
+    "not": "have.tr-lamp"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "treasure-tr-meteorite",
+   "map": "gl-icegorge",
+   "x": 16,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "find.tr-meteorite"
+    }
+   ],
+   "when": {
+    "not": "have.tr-meteorite"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "treasure-tr-honeycomb",
+   "map": "gl-eastroad",
+   "x": 21,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "find.tr-honeycomb"
+    }
+   ],
+   "when": {
+    "not": "have.tr-honeycomb"
+   },
+   "name": "Something glinting"
+  },
+  {
    "id": "wild-puddlebrook",
    "map": "gl-puddlebrook",
    "x": 26,
@@ -26930,6 +27026,114 @@
    {
     "say": "",
     "text": "Lee backs out very slowly. Charlee goes first."
+   }
+  ],
+  "find.tr-compass": [
+   {
+    "say": "",
+    "text": "Something is tucked out of sight here. Lee digs it out: a tuned compass!"
+   },
+   {
+    "say": "",
+    "text": "An old brass compass. Its needle is a tiny magnet that lines up with the Earth's own magnetic field, so it always points north."
+   },
+   {
+    "set": {
+     "have.tr-compass": 1
+    }
+   },
+   {
+    "toast": "Treasure: Tuned compass. Kingdom: scouts see an Armada march one day sooner. (Menu > Items)"
+   }
+  ],
+  "find.tr-basalt": [
+   {
+    "say": "",
+    "text": "Something is tucked out of sight here. Lee digs it out: a basalt column!"
+   },
+   {
+    "say": "",
+    "text": "A six-sided stone pillar. Lava that cools slowly shrinks and cracks into columns like this, the way mud cracks as it dries."
+   },
+   {
+    "set": {
+     "have.tr-basalt": 1
+    }
+   },
+   {
+    "toast": "Treasure: Basalt column. Kingdom: every realm's walls stand stronger (+2 defence). (Menu > Items)"
+   }
+  ],
+  "find.tr-atlas": [
+   {
+    "say": "",
+    "text": "Something is tucked out of sight here. Lee digs it out: a sunken atlas page!"
+   },
+   {
+    "say": "",
+    "text": "A page from a very old atlas. Old map makers drew the coasts they had sailed and left the rest blank, or drew sea serpents in it."
+   },
+   {
+    "set": {
+     "have.tr-atlas": 1
+    }
+   },
+   {
+    "toast": "Treasure: Sunken atlas page. Kingdom: marches on Armada forts go better (+1 attack). (Menu > Items)"
+   }
+  ],
+  "find.tr-lamp": [
+   {
+    "say": "",
+    "text": "Something is tucked out of sight here. Lee digs it out: a qanat clay lamp!"
+   },
+   {
+    "say": "",
+    "text": "A little clay oil lamp. The people who dug qanats worked by lamplight; if the flame shrank, there was too little air and it was time to climb out."
+   },
+   {
+    "set": {
+     "have.tr-lamp": 1
+    }
+   },
+   {
+    "toast": "Treasure: Qanat clay lamp. Kingdom: the realms send a quarter more coin. (Menu > Items)"
+   }
+  ],
+  "find.tr-meteorite": [
+   {
+    "say": "",
+    "text": "Something is tucked out of sight here. Lee digs it out: a meteorite chip!"
+   },
+   {
+    "say": "",
+    "text": "A heavy black stone with a crust like burnt toffee. Most meteorites are rock; some are mostly iron and nickel from deep inside a broken asteroid."
+   },
+   {
+    "set": {
+     "have.tr-meteorite": 1
+    }
+   },
+   {
+    "toast": "Treasure: Meteorite chip. Critters: the critter travelling with Lee fights two levels stronger. (Menu > Items)"
+   }
+  ],
+  "find.tr-honeycomb": [
+   {
+    "say": "",
+    "text": "Something is tucked out of sight here. Lee digs it out: a wild honeycomb!"
+   },
+   {
+    "say": "",
+    "text": "Wax cells, every one a hexagon. Bees build hexagons because they fit together with no gaps and use the least wax."
+   },
+   {
+    "set": {
+     "have.tr-honeycomb": 1
+    }
+   },
+   {
+    "toast": "Treasure: Wild honeycomb. Critters: a critter offered a treat is more likely to make friends. (Menu > Items)"
    }
   ],
   "wild.puddlebrook": [

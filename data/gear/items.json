@@ -39,6 +39,48 @@
       "who": "one",
       "battle": true,
       "text": "A coiled spring and a hook, set to go off underfoot. Thrown in a fight."
+    },
+    "tr-compass": {
+      "name": "Tuned compass",
+      "heal": 0,
+      "who": "one",
+      "text": "An old brass compass. Its needle is a tiny magnet that lines up with the Earth's own magnetic field, so it always points north. Kingdom: scouts see an Armada march one day sooner.",
+      "treasure": true
+    },
+    "tr-basalt": {
+      "name": "Basalt column",
+      "heal": 0,
+      "who": "one",
+      "text": "A six-sided stone pillar. Lava that cools slowly shrinks and cracks into columns like this, the way mud cracks as it dries. Kingdom: every realm's walls stand stronger (+2 defence).",
+      "treasure": true
+    },
+    "tr-atlas": {
+      "name": "Sunken atlas page",
+      "heal": 0,
+      "who": "one",
+      "text": "A page from a very old atlas. Old map makers drew the coasts they had sailed and left the rest blank, or drew sea serpents in it. Kingdom: marches on Armada forts go better (+1 attack).",
+      "treasure": true
+    },
+    "tr-lamp": {
+      "name": "Qanat clay lamp",
+      "heal": 0,
+      "who": "one",
+      "text": "A little clay oil lamp. The people who dug qanats worked by lamplight; if the flame shrank, there was too little air and it was time to climb out. Kingdom: the realms send a quarter more coin.",
+      "treasure": true
+    },
+    "tr-meteorite": {
+      "name": "Meteorite chip",
+      "heal": 0,
+      "who": "one",
+      "text": "A heavy black stone with a crust like burnt toffee. Most meteorites are rock; some are mostly iron and nickel from deep inside a broken asteroid. Critters: the critter travelling with Lee fights two levels stronger.",
+      "treasure": true
+    },
+    "tr-honeycomb": {
+      "name": "Wild honeycomb",
+      "heal": 0,
+      "who": "one",
+      "text": "Wax cells, every one a hexagon. Bees build hexagons because they fit together with no gaps and use the least wax. Critters: a critter offered a treat is more likely to make friends.",
+      "treasure": true
     }
   }
 }

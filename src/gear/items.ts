@@ -3,7 +3,7 @@
 // Counts are kept in the story flags as have.<id> (fittings are counted the same way).
 import data from "../../data/gear/items.json";
 
-export interface Item { name: string; heal: number; who: "one" | "all"; text: string; /** Thrown in fights instead (a crafted art), not used from the menu. */ battle?: boolean; }
+export interface Item { name: string; heal: number; who: "one" | "all"; text: string; /** Thrown in fights instead (a crafted art), not used from the menu. */ battle?: boolean; /** God Lee: a treasure, kept for what it does (never used up). */ treasure?: boolean; }
 export const ITEMS = data.items as Record<string, Item>;
 
 type Flags = Record<string, boolean | number | string>;

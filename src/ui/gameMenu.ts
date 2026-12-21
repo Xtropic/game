@@ -228,6 +228,7 @@ export class GameMenu {
     else if (tab === "Items") {
       const id = itemsOwned(this.host.game.flags)[this.i]; if (!id) return;
       if (ITEMS[id].battle) { this.msg = "That one is for fights: choose it on someone's turn."; return; }
+      if (ITEMS[id].treasure) { this.msg = ITEMS[id].text; return; }
       if (ITEMS[id].who === "all") this.useOn(-1); else { this.focus = "target"; this.pick = 0; }
     } else if (tab === "Guide") { const t = this.guideTopics()[this.i]; this.host.guide(t?.id); }
     else if (tab === "Cap") {
@@ -730,7 +731,7 @@ export class GameMenu {
     let y = b.y;
     y += this.text(it.name, x, y, fs + 5, "#fff4dc", true, w).height + 6;
     y += this.text(it.text, x, y, fs, "#d8ccb4", false, w).height + 10;
-    y += this.text(it.battle ? "Used in fights: anyone can throw it on their turn, and the sharper their wits, the more it does." : it.who === "all" ? `Gives back ${pct(it.heal)} of everyone's health.${say(" Enter to use.", " Tap someone below to use it.")}` : `Gives back ${pct(it.heal)} of one person's health.${say(" Enter, then choose who.", " Tap who it's for below.")}`, x, y, fs - 1, "#bfae8e", false, w).height + 12;
+    y += this.text(it.treasure ? "A treasure: Lee keeps it, and it works all the time." : it.battle ? "Used in fights: anyone can throw it on their turn, and the sharper their wits, the more it does." : it.who === "all" ? `Gives back ${pct(it.heal)} of everyone's health.${say(" Enter to use.", " Tap someone below to use it.")}` : `Gives back ${pct(it.heal)} of one person's health.${say(" Enter, then choose who.", " Tap who it's for below.")}`, x, y, fs - 1, "#bfae8e", false, w).height + 12;
     const hl = this.host.health(), trav = this.travellers();
     this.text(this.focus === "target" ? "Use it on:" : "Travelling with you:", x, y, fs - 1, "#e0c070", true); y += fs + 10;
     trav.forEach((m, i) => {

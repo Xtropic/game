@@ -662,7 +662,7 @@ export class ExploreScene implements Scene, StoryHost {
     const back = expeditionDay(f, this.game.kith, this.rng);
     const out = baseDay({ flags: f, coin: this.game.coin, workers: this.baseStaying().map((id) => ({ id, name: this.story.cast[id] ?? id, attrs: attrsAt(id, this.game.progress(id).level, this.game.modsOf(id)) })), kith: this.baseKith().map((id) => this.game.kith[id]), rng: this.rng });
     this.game.coin = out.coin;
-    if (GODLEE && kingdomOpen(f)) { const k = kingdomDay(f, this.game.coin, (id) => { const g = garrisonOf(f, id); return g ? recruitAttrs(g, this.game.progress(g).level) : undefined; }, hqLevel(f, "tower"), () => this.rng()); this.game.coin = k.coin; out.lines.unshift(...k.lines.reverse().filter((l) => !/realms send/.test(l)), ...k.lines.filter((l) => /realms send/.test(l))); }
+    if (GODLEE && kingdomOpen(f)) { const k = kingdomDay(f, this.game.coin, (id) => { const g = garrisonOf(f, id); return g ? recruitAttrs(g, this.game.progress(g).level) : undefined; }, hqLevel(f, "tower") + (f["have.tr-compass"] ? 1 : 0), () => this.rng()); this.game.coin = k.coin; out.lines.unshift(...k.lines.reverse().filter((l) => !/realms send/.test(l)), ...k.lines.filter((l) => /realms send/.test(l))); }
     for (const [id, xp] of Object.entries(out.drill)) this.game.giveXp(id, xp, this.story.cast[id] ?? id);
     const raid = raidCheck(f, String(f.stage ?? ""), this.rng);
     if (raid && this.map.file.id === "thornwick") setTimeout(() => this.raidNow(), 1200);
@@ -967,7 +967,7 @@ export class ExploreScene implements Scene, StoryHost {
     let def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends and critter fight beside him
       const trav = this.travellers(), ck = trav.find((t) => t.kith && t.id !== "ash"), k = ck ? this.game.kith[ck.id] : undefined;
-      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, species: k.species, look: critterLook(ck.id, k.species), level: Math.max(k.level, (this.game.levels().rhea ?? 1) - 2) + kennelBonus(this.flags) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags));
+      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, species: k.species, look: critterLook(ck.id, k.species), level: Math.max(k.level, (this.game.levels().rhea ?? 1) - 2) + kennelBonus(this.flags) + (this.flags["have.tr-meteorite"] ? 2 : 0) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
     const id = def.id;
@@ -1026,7 +1026,7 @@ export class ExploreScene implements Scene, StoryHost {
       return [
         { say: "", text: `The ${name} hasn't gone far. It watches Lee. ${({ "dried fish": "Its nose twitches at something fishy.", "beetle cake": "It snaps at a passing beetle.", "salt lick": "It licks at a salty stone.", "honey bread": "It sniffs at the sweet air.", "pond weed": "It nibbles a bit of green weed.", grubs: "It scratches at the soil for grubs." } as Record<string, string>)[right] ?? ""}`.trim() },
         { choose: `Offer the ${name} a treat?`, options: [
-          ...offers.map(([label, food]) => ({ label: `Hold out ${label}`, do: roll < trustChance(k.species!, k.temperament, food, heart, k.soothe)
+          ...offers.map(([label, food]) => ({ label: `Hold out ${label}`, do: roll < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0)
             ? [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee.` }]
             : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and turns away. Maybe it likes something else.` }] })),
           { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },

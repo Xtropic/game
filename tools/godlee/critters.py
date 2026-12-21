@@ -93,13 +93,13 @@ def look_of(kind):
     return f"{fig}:{kind['coat']}" if kind["coat"] else fig
 
 
-def spot_on(map_id, taken, which):
+def spot_on(map_id, taken, which, open_around=7, extra=()):
     """A grass tile beside a path that nothing stands on: the `which`-th of them, spread across the map."""
     with open(os.path.join(MAPS, f"{map_id}.json")) as f: m = json.load(f)
     rows, legend = m["rows"], m["legend"]
     kind = lambda x, y: (legend.get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None)
     kind_s = lambda x, y: (kind(x, y) if isinstance(kind(x, y), str) else (kind(x, y) or {}).get("kind"))
-    GROUND, WAYS = {"grass", "flowers", "sand", "snow", "cobble", "cavefloor"}, {"path", "trail", "cobble", "plank", "cavefloor", "steps"}
+    GROUND, WAYS = {"grass", "flowers", "sand", "snow", "cobble", "cavefloor", *extra}, {"path", "trail", "cobble", "plank", "cavefloor", "steps"}
     walk = GROUND | WAYS | {"exit"}
     # only tiles Lee can walk to from one of the map's ways in
     seen, todo = set(), [(x, y) for y in range(len(rows)) for x in range(len(rows[y])) if kind_s(x, y) == "exit"]
@@ -109,7 +109,7 @@ def spot_on(map_id, taken, which):
         seen.add((x, y)); todo.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
     found = [(x, y) for y in range(2, len(rows) - 2) for x in range(2, len(rows[y]) - 2)
              if (x, y) in seen and kind_s(x, y) in GROUND and any(kind_s(x + dx, y + dy) in WAYS for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-             and sum(kind_s(x + dx, y + dy) in walk for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 7
+             and sum(kind_s(x + dx, y + dy) in walk for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= open_around
              and all(abs(x - tx) + abs(y - ty) > 2 for tx, ty in taken)]
     if not found: return None
     return found[(len(found) * (2 * which + 1)) // 4 % len(found)]
