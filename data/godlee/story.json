@@ -13424,7 +13424,7 @@
    "map": "gl-lighthouse",
    "x": 5,
    "y": 9,
-   "look": "riveter",
+   "look": "bodge",
    "talk": [
     {
      "run": "riftClang"
@@ -13432,9 +13432,8 @@
    ],
    "when": {
     "stage": [
-     "g37",
-     "g38",
-     "g39"
+     "g35",
+     "g36"
     ],
     "not": "riftScene.clanghammer"
    },
@@ -13453,10 +13452,7 @@
    ],
    "when": {
     "stage": [
-     "g56",
-     "g57",
-     "g58",
-     "g59"
+     "g60"
     ],
     "not": "riftScene.emberglen"
    },
@@ -13467,7 +13463,7 @@
    "map": "gl-lighthouse",
    "x": 11,
    "y": 11,
-   "look": "sunny",
+   "look": "farrokh",
    "talk": [
     {
      "run": "riftSun"
@@ -13475,12 +13471,7 @@
    ],
    "when": {
     "stage": [
-     "g64",
-     "g65",
-     "g66",
-     "g67",
-     "g68",
-     "g69"
+     "g70"
     ],
     "not": "riftScene.sunmarch"
    },
@@ -13491,7 +13482,7 @@
    "map": "gl-lighthouse",
    "x": 18,
    "y": 8,
-   "look": "fisher",
+   "look": "pasang",
    "talk": [
     {
      "run": "riftCloud"
@@ -13559,11 +13550,84 @@
    "name": "Elder Pasang"
   },
   {
+   "id": "norbu-rift-pasang",
+   "map": "gl-lighthouse",
+   "x": 19,
+   "y": 8,
+   "look": "norbu",
+   "talk": [
+    {
+     "say": "",
+     "text": "Norbu chews thoughtfully."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "not": "riftScene.cloudspire",
+    "eq": {
+     "kd.own.yak-pass": "lee"
+    }
+   },
+   "name": "Norbu"
+  },
+  {
    "id": "amends-clanghammer-1",
    "map": "gl-lighthouse",
    "x": 5,
    "y": 9,
-   "look": "riveter",
+   "look": "bodge",
    "talk": [
     {
      "run": "amends.clanghammer.1"
@@ -13610,10 +13674,15 @@
      "g66",
      "g67",
      "g68",
-     "g69"
+     "g69",
+     "g70"
     ],
-    "flag": "kd.broken.clanghammer",
-    "not": "amends.clanghammer.1"
+    "flag": [
+     "kd.broken.clanghammer"
+    ],
+    "not": [
+     "amends.clanghammer.1"
+    ]
    },
    "name": "Foreman Bodge"
   },
@@ -13622,7 +13691,7 @@
    "map": "gl-lighthouse",
    "x": 5,
    "y": 9,
-   "look": "riveter",
+   "look": "bodge",
    "talk": [
     {
      "run": "amends.clanghammer.2"
@@ -13632,8 +13701,14 @@
     "stage": [
      "g70"
     ],
-    "flag": "kd.broken.clanghammer",
-    "not": "amends.clanghammer.2"
+    "flag": [
+     "kd.broken.clanghammer",
+     "amends.clanghammer.1"
+    ],
+    "not": [
+     "amends.clanghammer.2",
+     "amends.clanghammer.late"
+    ]
    },
    "name": "Foreman Bodge"
   },
@@ -13642,7 +13717,7 @@
    "map": "gl-spirecamp",
    "x": 4,
    "y": 6,
-   "look": "riveter",
+   "look": "bodge",
    "talk": [
     {
      "run": "amends.clanghammer.3"
@@ -13652,8 +13727,12 @@
     "stage": [
      "g100"
     ],
-    "flag": "kd.broken.clanghammer",
-    "not": "amends.clanghammer.3"
+    "flag": [
+     "kd.broken.clanghammer"
+    ],
+    "not": [
+     "amends.clanghammer.3"
+    ]
    },
    "name": "Foreman Bodge"
   },
@@ -13709,10 +13788,15 @@
      "g66",
      "g67",
      "g68",
-     "g69"
+     "g69",
+     "g70"
     ],
-    "flag": "kd.broken.emberglen",
-    "not": "amends.emberglen.1"
+    "flag": [
+     "kd.broken.emberglen"
+    ],
+    "not": [
+     "amends.emberglen.1"
+    ]
    },
    "name": "Chief Grimma"
   },
@@ -13731,8 +13815,14 @@
     "stage": [
      "g70"
     ],
-    "flag": "kd.broken.emberglen",
-    "not": "amends.emberglen.2"
+    "flag": [
+     "kd.broken.emberglen",
+     "amends.emberglen.1"
+    ],
+    "not": [
+     "amends.emberglen.2",
+     "amends.emberglen.late"
+    ]
    },
    "name": "Chief Grimma"
   },
@@ -13751,8 +13841,12 @@
     "stage": [
      "g100"
     ],
-    "flag": "kd.broken.emberglen",
-    "not": "amends.emberglen.3"
+    "flag": [
+     "kd.broken.emberglen"
+    ],
+    "not": [
+     "amends.emberglen.3"
+    ]
    },
    "name": "Chief Grimma"
   },
@@ -13761,7 +13855,7 @@
    "map": "gl-lighthouse",
    "x": 11,
    "y": 11,
-   "look": "sunny",
+   "look": "farrokh",
    "talk": [
     {
      "run": "amends.sunmarch.1"
@@ -13808,10 +13902,15 @@
      "g66",
      "g67",
      "g68",
-     "g69"
+     "g69",
+     "g70"
     ],
-    "flag": "kd.broken.sunmarch",
-    "not": "amends.sunmarch.1"
+    "flag": [
+     "kd.broken.sunmarch"
+    ],
+    "not": [
+     "amends.sunmarch.1"
+    ]
    },
    "name": "Caravan Boss Farrokh"
   },
@@ -13820,7 +13919,7 @@
    "map": "gl-lighthouse",
    "x": 11,
    "y": 11,
-   "look": "sunny",
+   "look": "farrokh",
    "talk": [
     {
      "run": "amends.sunmarch.2"
@@ -13830,8 +13929,14 @@
     "stage": [
      "g70"
     ],
-    "flag": "kd.broken.sunmarch",
-    "not": "amends.sunmarch.2"
+    "flag": [
+     "kd.broken.sunmarch",
+     "amends.sunmarch.1"
+    ],
+    "not": [
+     "amends.sunmarch.2",
+     "amends.sunmarch.late"
+    ]
    },
    "name": "Caravan Boss Farrokh"
   },
@@ -13840,7 +13945,7 @@
    "map": "gl-spirecamp",
    "x": 22,
    "y": 8,
-   "look": "sunny",
+   "look": "farrokh",
    "talk": [
     {
      "run": "amends.sunmarch.3"
@@ -13850,8 +13955,12 @@
     "stage": [
      "g100"
     ],
-    "flag": "kd.broken.sunmarch",
-    "not": "amends.sunmarch.3"
+    "flag": [
+     "kd.broken.sunmarch"
+    ],
+    "not": [
+     "amends.sunmarch.3"
+    ]
    },
    "name": "Caravan Boss Farrokh"
   },
@@ -13860,7 +13969,7 @@
    "map": "gl-lighthouse",
    "x": 18,
    "y": 8,
-   "look": "fisher",
+   "look": "pasang",
    "talk": [
     {
      "run": "amends.cloudspire.1"
@@ -13907,19 +14016,89 @@
      "g66",
      "g67",
      "g68",
-     "g69"
+     "g69",
+     "g70"
     ],
-    "flag": "kd.broken.cloudspire",
-    "not": "amends.cloudspire.1"
+    "flag": [
+     "kd.broken.cloudspire"
+    ],
+    "not": [
+     "amends.cloudspire.1"
+    ]
    },
    "name": "Elder Pasang"
+  },
+  {
+   "id": "norbu-amends-cloudspire-1",
+   "map": "gl-lighthouse",
+   "x": 19,
+   "y": 8,
+   "look": "norbu",
+   "talk": [
+    {
+     "say": "",
+     "text": "Norbu chews thoughtfully."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70"
+    ],
+    "flag": [
+     "kd.broken.cloudspire"
+    ],
+    "not": [
+     "amends.cloudspire.1"
+    ]
+   },
+   "name": "Norbu"
   },
   {
    "id": "amends-cloudspire-2",
    "map": "gl-lighthouse",
    "x": 18,
    "y": 8,
-   "look": "fisher",
+   "look": "pasang",
    "talk": [
     {
      "run": "amends.cloudspire.2"
@@ -13929,17 +14108,50 @@
     "stage": [
      "g70"
     ],
-    "flag": "kd.broken.cloudspire",
-    "not": "amends.cloudspire.2"
+    "flag": [
+     "kd.broken.cloudspire",
+     "amends.cloudspire.1"
+    ],
+    "not": [
+     "amends.cloudspire.2",
+     "amends.cloudspire.late"
+    ]
    },
    "name": "Elder Pasang"
+  },
+  {
+   "id": "norbu-amends-cloudspire-2",
+   "map": "gl-lighthouse",
+   "x": 19,
+   "y": 8,
+   "look": "norbu",
+   "talk": [
+    {
+     "say": "",
+     "text": "Norbu chews thoughtfully."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g70"
+    ],
+    "flag": [
+     "kd.broken.cloudspire",
+     "amends.cloudspire.1"
+    ],
+    "not": [
+     "amends.cloudspire.2",
+     "amends.cloudspire.late"
+    ]
+   },
+   "name": "Norbu"
   },
   {
    "id": "amends-cloudspire-3",
    "map": "gl-spirecamp",
    "x": 16,
    "y": 11,
-   "look": "fisher",
+   "look": "pasang",
    "talk": [
     {
      "run": "amends.cloudspire.3"
@@ -13949,17 +14161,46 @@
     "stage": [
      "g100"
     ],
-    "flag": "kd.broken.cloudspire",
-    "not": "amends.cloudspire.3"
+    "flag": [
+     "kd.broken.cloudspire"
+    ],
+    "not": [
+     "amends.cloudspire.3"
+    ]
    },
    "name": "Elder Pasang"
+  },
+  {
+   "id": "norbu-amends-cloudspire-3",
+   "map": "gl-spirecamp",
+   "x": 17,
+   "y": 11,
+   "look": "norbu",
+   "talk": [
+    {
+     "say": "",
+     "text": "Norbu chews thoughtfully."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g100"
+    ],
+    "flag": [
+     "kd.broken.cloudspire"
+    ],
+    "not": [
+     "amends.cloudspire.3"
+    ]
+   },
+   "name": "Norbu"
   },
   {
    "id": "bodge-home",
    "map": "gl-clanghammer",
    "x": 20,
    "y": 8,
-   "look": "riveter",
+   "look": "bodge",
    "talk": [
     {
      "if": {
@@ -13985,7 +14226,7 @@
        "else": [
         {
          "say": "bodge",
-         "text": "\"No coal for the grey ships. Snooze checked. Twice. In her sleep.\""
+         "text": "\"No coal for the grey ships. Snooze checked. Twice. She was up all night anyway. She always is.\""
         },
         {
          "say": "",
@@ -13998,6 +14239,8 @@
    ],
    "when": {
     "stage": [
+     "g35",
+     "g36",
      "g37",
      "g38",
      "g39",
@@ -14194,7 +14437,7 @@
    "map": "gl-sunmarch",
    "x": 15,
    "y": 7,
-   "look": "sunny",
+   "look": "farrokh",
    "talk": [
     {
      "if": {
@@ -14256,7 +14499,7 @@
    "map": "gl-cloudspire",
    "x": 22,
    "y": 10,
-   "look": "fisher",
+   "look": "pasang",
    "talk": [
     {
      "if": {
@@ -14281,8 +14524,21 @@
        ],
        "else": [
         {
-         "say": "pasang",
-         "text": "\"Norbu is fat and happy on the Yak Pass grass. He says thank you. With his mouth full.\""
+         "if": {
+          "flag": "kd.grazing.cloudspire"
+         },
+         "then": [
+          {
+           "say": "pasang",
+           "text": "\"Norbu is fat and happy on the Yak Pass grass. He says thank you. With his mouth full.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "pasang",
+           "text": "\"Hello, Lee. Norbu says hello too. He says it by chewing.\""
+          }
+         ]
         }
        ]
       }
@@ -14346,6 +14602,76 @@
     "flag": "riftScene.cloudspire"
    },
    "name": "Elder Pasang"
+  },
+  {
+   "id": "norbu-pasang-home",
+   "map": "gl-cloudspire",
+   "x": 23,
+   "y": 10,
+   "look": "norbu",
+   "talk": [
+    {
+     "say": "",
+     "text": "Norbu chews thoughtfully."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "riftScene.cloudspire"
+   },
+   "name": "Norbu"
   }
  ],
  "steps": [
@@ -37375,7 +37701,7 @@
        },
        {
         "say": "bodge",
-        "text": "\"All right. No coal for the grey ships. Snooze would have clipped my ear anyway. She can do it in her sleep. Literally.\""
+        "text": "\"All right. No coal for the grey ships. Snooze would have clipped my ear anyway. She'd have been up all night doing it. She always is.\""
        },
        {
         "say": "",
@@ -37743,118 +38069,47 @@
   ],
   "amends.clanghammer.1": [
    {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "Foreman Bodge has come to the lighthouse. They look tired, and they don't smile."
-   },
-   {
-    "say": "bodge",
-    "text": "\"Lee. You marched into Clanghammer. I didn't think you would. I've come to ask you one thing: why?\""
-   },
-   {
-    "say": "",
-    "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
-   },
-   {
-    "choose": "Make amends with Clanghammer?",
-    "options": [
+    "if": {
+     "eq": {
+      "kd.own.clanghammer": "lee"
+     }
+    },
+    "then": [
      {
-      "label": "Say sorry, and give back every region of Clanghammer",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "rhea",
-        "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
-       },
-       {
-        "say": "bodge",
-        "text": "\"...Thank you. That can't have been easy.\""
-       },
-       {
-        "say": "bodge",
-        "text": "\"Clanghammer will stand with you again.\""
-       },
-       {
-        "set": {
-         "kd.broken.clanghammer": false,
-         "kd.rift.clanghammer": false,
-         "kd.mended.clanghammer": true,
-         "kd.own.clanghammer": "",
-         "kd.was.clanghammer": "",
-         "kd.taken.clanghammer": "",
-         "kd.unrest.clanghammer": "",
-         "kd.own.lower-works": "",
-         "kd.was.lower-works": "",
-         "kd.taken.lower-works": "",
-         "kd.unrest.lower-works": ""
-        }
-       },
-       {
-        "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
-       },
-       {
-        "set": {
-         "amends.clanghammer.1": "yes"
-        }
-       }
-      ]
+      "mood": "sad"
      },
      {
-      "label": "Not yet",
-      "do": [
-       {
-        "say": "bodge",
-        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
-       },
-       {
-        "set": {
-         "amends.clanghammer.1": "no"
-        }
-       }
-      ]
-     }
-    ]
-   }
-  ],
-  "amends.clanghammer.2": [
-   {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "On visiting day, Foreman Bodge comes to the lighthouse again, and waits by the path."
-   },
-   {
-    "say": "bodge",
-    "text": "\"I've come once more, Lee. Houses in Clanghammer still need mending since you marched into Clanghammer.\""
-   },
-   {
-    "say": "",
-    "text": "A second chance to make amends. Lee could say sorry, give back Clanghammer's regions, and pay 150 coin to mend what broke."
-   },
-   {
-    "choose": "Make amends with Clanghammer?",
-    "options": [
+      "say": "",
+      "text": "Foreman Bodge has come to the lighthouse. He looks tired, and he doesn't smile."
+     },
      {
-      "label": "Say sorry, give back the regions, and pay 150 coin",
-      "do": [
+      "say": "bodge",
+      "text": "\"Lee. You took our land. I didn't think you would. I've come to ask you one thing: why?\""
+     },
+     {
+      "say": "",
+      "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+     },
+     {
+      "choose": "Make amends with Clanghammer?",
+      "options": [
        {
-        "pay": 150,
-        "then": [
+        "label": "Say sorry, and give back every region of Clanghammer",
+        "do": [
          {
           "mood": "tender"
          },
          {
           "say": "rhea",
-          "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
+          "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
          },
          {
           "say": "bodge",
-          "text": "\"Thank you, Lee. We'll rebuild together.\""
+          "text": "\"...Thank you. That can't have been easy.\""
+         },
+         {
+          "say": "bodge",
+          "text": "\"Clanghammer will stand with you again.\""
          },
          {
           "set": {
@@ -37876,30 +38131,503 @@
          },
          {
           "set": {
-           "amends.clanghammer.2": "yes"
+           "amends.clanghammer.1": "yes"
           }
          }
-        ],
-        "else": [
+        ]
+       },
+       {
+        "label": "Not yet",
+        "do": [
          {
-          "say": "",
-          "text": "Lee hasn't got 150 coin. He promises to find it, and Foreman Bodge agrees to wait a little longer."
+          "say": "bodge",
+          "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+         },
+         {
+          "set": {
+           "amends.clanghammer.1": "no"
+          }
+         },
+         {
+          "if": {
+           "stage": "g70"
+          },
+          "then": [
+           {
+            "set": {
+             "amends.clanghammer.late": true
+            }
+           }
+          ]
          }
         ]
        }
       ]
-     },
+     }
+    ],
+    "else": [
      {
-      "label": "Not yet",
-      "do": [
+      "if": {
+       "eq": {
+        "kd.own.lower-works": "lee"
+       }
+      },
+      "then": [
        {
-        "say": "bodge",
-        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+        "mood": "sad"
        },
        {
-        "set": {
-         "amends.clanghammer.2": "no"
-        }
+        "say": "",
+        "text": "Foreman Bodge has come to the lighthouse. He looks tired, and he doesn't smile."
+       },
+       {
+        "say": "bodge",
+        "text": "\"Lee. You took our land. I didn't think you would. I've come to ask you one thing: why?\""
+       },
+       {
+        "say": "",
+        "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+       },
+       {
+        "choose": "Make amends with Clanghammer?",
+        "options": [
+         {
+          "label": "Say sorry, and give back every region of Clanghammer",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
+           },
+           {
+            "say": "bodge",
+            "text": "\"...Thank you. That can't have been easy.\""
+           },
+           {
+            "say": "bodge",
+            "text": "\"Clanghammer will stand with you again.\""
+           },
+           {
+            "set": {
+             "kd.broken.clanghammer": false,
+             "kd.rift.clanghammer": false,
+             "kd.mended.clanghammer": true,
+             "kd.own.clanghammer": "",
+             "kd.was.clanghammer": "",
+             "kd.taken.clanghammer": "",
+             "kd.unrest.clanghammer": "",
+             "kd.own.lower-works": "",
+             "kd.was.lower-works": "",
+             "kd.taken.lower-works": "",
+             "kd.unrest.lower-works": ""
+            }
+           },
+           {
+            "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.clanghammer.1": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "bodge",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.clanghammer.1": "no"
+            }
+           },
+           {
+            "if": {
+             "stage": "g70"
+            },
+            "then": [
+             {
+              "set": {
+               "amends.clanghammer.late": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "Foreman Bodge has come to the lighthouse. He looks tired, and he doesn't smile."
+       },
+       {
+        "say": "bodge",
+        "text": "\"Lee. You sent soldiers against us. I didn't think you would. I've come to ask you one thing: why?\""
+       },
+       {
+        "say": "",
+        "text": "This is a chance to make amends. Saying sorry is a start. Meaning it is how sorry becomes real."
+       },
+       {
+        "choose": "Make amends with Clanghammer?",
+        "options": [
+         {
+          "label": "Say sorry, and mean it",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
+           },
+           {
+            "say": "bodge",
+            "text": "\"...Thank you. That can't have been easy.\""
+           },
+           {
+            "say": "bodge",
+            "text": "\"Clanghammer will stand with you again.\""
+           },
+           {
+            "set": {
+             "kd.broken.clanghammer": false,
+             "kd.rift.clanghammer": false,
+             "kd.mended.clanghammer": true,
+             "kd.own.clanghammer": "",
+             "kd.was.clanghammer": "",
+             "kd.taken.clanghammer": "",
+             "kd.unrest.clanghammer": "",
+             "kd.own.lower-works": "",
+             "kd.was.lower-works": "",
+             "kd.taken.lower-works": "",
+             "kd.unrest.lower-works": ""
+            }
+           },
+           {
+            "toast": "Friends with Clanghammer again."
+           },
+           {
+            "set": {
+             "amends.clanghammer.1": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "bodge",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.clanghammer.1": "no"
+            }
+           },
+           {
+            "if": {
+             "stage": "g70"
+            },
+            "then": [
+             {
+              "set": {
+               "amends.clanghammer.late": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.clanghammer.2": [
+   {
+    "if": {
+     "eq": {
+      "kd.own.clanghammer": "lee"
+     }
+    },
+    "then": [
+     {
+      "mood": "sad"
+     },
+     {
+      "say": "",
+      "text": "On visiting day, Foreman Bodge comes to the lighthouse again, and waits by the path."
+     },
+     {
+      "say": "bodge",
+      "text": "\"I've come once more, Lee. Houses in Clanghammer still need mending since you took our land.\""
+     },
+     {
+      "say": "",
+      "text": "A second chance to make amends. Lee could say sorry, give back Clanghammer's regions, and pay 150 coin to mend what broke."
+     },
+     {
+      "choose": "Make amends with Clanghammer?",
+      "options": [
+       {
+        "label": "Say sorry, give back Clanghammer's regions, and pay 150 coin",
+        "do": [
+         {
+          "pay": 150,
+          "then": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
+           },
+           {
+            "say": "bodge",
+            "text": "\"Thank you, Lee. We'll rebuild together.\""
+           },
+           {
+            "set": {
+             "kd.broken.clanghammer": false,
+             "kd.rift.clanghammer": false,
+             "kd.mended.clanghammer": true,
+             "kd.own.clanghammer": "",
+             "kd.was.clanghammer": "",
+             "kd.taken.clanghammer": "",
+             "kd.unrest.clanghammer": "",
+             "kd.own.lower-works": "",
+             "kd.was.lower-works": "",
+             "kd.taken.lower-works": "",
+             "kd.unrest.lower-works": ""
+            }
+           },
+           {
+            "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.clanghammer.2": "yes"
+            }
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "Lee hasn't got 150 coin. He promises to find it, and Foreman Bodge agrees to wait a little longer."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Not yet",
+        "do": [
+         {
+          "say": "bodge",
+          "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+         },
+         {
+          "set": {
+           "amends.clanghammer.2": "no"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "eq": {
+        "kd.own.lower-works": "lee"
+       }
+      },
+      "then": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "On visiting day, Foreman Bodge comes to the lighthouse again, and waits by the path."
+       },
+       {
+        "say": "bodge",
+        "text": "\"I've come once more, Lee. Houses in Clanghammer still need mending since you took our land.\""
+       },
+       {
+        "say": "",
+        "text": "A second chance to make amends. Lee could say sorry, give back Clanghammer's regions, and pay 150 coin to mend what broke."
+       },
+       {
+        "choose": "Make amends with Clanghammer?",
+        "options": [
+         {
+          "label": "Say sorry, give back Clanghammer's regions, and pay 150 coin",
+          "do": [
+           {
+            "pay": 150,
+            "then": [
+             {
+              "mood": "tender"
+             },
+             {
+              "say": "rhea",
+              "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
+             },
+             {
+              "say": "bodge",
+              "text": "\"Thank you, Lee. We'll rebuild together.\""
+             },
+             {
+              "set": {
+               "kd.broken.clanghammer": false,
+               "kd.rift.clanghammer": false,
+               "kd.mended.clanghammer": true,
+               "kd.own.clanghammer": "",
+               "kd.was.clanghammer": "",
+               "kd.taken.clanghammer": "",
+               "kd.unrest.clanghammer": "",
+               "kd.own.lower-works": "",
+               "kd.was.lower-works": "",
+               "kd.taken.lower-works": "",
+               "kd.unrest.lower-works": ""
+              }
+             },
+             {
+              "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
+             },
+             {
+              "set": {
+               "amends.clanghammer.2": "yes"
+              }
+             }
+            ],
+            "else": [
+             {
+              "say": "",
+              "text": "Lee hasn't got 150 coin. He promises to find it, and Foreman Bodge agrees to wait a little longer."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "bodge",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.clanghammer.2": "no"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "On visiting day, Foreman Bodge comes to the lighthouse again, and waits by the path."
+       },
+       {
+        "say": "bodge",
+        "text": "\"I've come once more, Lee. Houses in Clanghammer still need mending since you sent soldiers against us.\""
+       },
+       {
+        "say": "",
+        "text": "A second chance to make amends. Lee could say sorry and pay 150 coin to mend what broke."
+       },
+       {
+        "choose": "Make amends with Clanghammer?",
+        "options": [
+         {
+          "label": "Say sorry and pay 150 coin",
+          "do": [
+           {
+            "pay": 150,
+            "then": [
+             {
+              "mood": "tender"
+             },
+             {
+              "say": "rhea",
+              "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
+             },
+             {
+              "say": "bodge",
+              "text": "\"Thank you, Lee. We'll rebuild together.\""
+             },
+             {
+              "set": {
+               "kd.broken.clanghammer": false,
+               "kd.rift.clanghammer": false,
+               "kd.mended.clanghammer": true,
+               "kd.own.clanghammer": "",
+               "kd.was.clanghammer": "",
+               "kd.taken.clanghammer": "",
+               "kd.unrest.clanghammer": "",
+               "kd.own.lower-works": "",
+               "kd.was.lower-works": "",
+               "kd.taken.lower-works": "",
+               "kd.unrest.lower-works": ""
+              }
+             },
+             {
+              "toast": "Friends with Clanghammer again."
+             },
+             {
+              "set": {
+               "amends.clanghammer.2": "yes"
+              }
+             }
+            ],
+            "else": [
+             {
+              "say": "",
+              "text": "Lee hasn't got 150 coin. He promises to find it, and Foreman Bodge agrees to wait a little longer."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "bodge",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.clanghammer.2": "no"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -37908,77 +38636,253 @@
   ],
   "amends.clanghammer.3": [
    {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "The night before the battle, Foreman Bodge walks into the camp alone."
-   },
-   {
-    "say": "bodge",
-    "text": "\"Tomorrow you fight the Gloam, and Clanghammer isn't with you. I came to see if that's really how it has to be.\""
-   },
-   {
-    "say": "",
-    "text": "This is the last chance to make amends before the battle. If Lee says no, Clanghammer won't march with him."
-   },
-   {
-    "choose": "Make amends with Clanghammer?",
-    "options": [
+    "if": {
+     "eq": {
+      "kd.own.clanghammer": "lee"
+     }
+    },
+    "then": [
      {
-      "label": "Say sorry, give back Clanghammer's regions, and ask them to stand with you",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "rhea",
-        "text": "\"I'm sorry. I shouldn't have marched into Clanghammer. I want to put it right.\""
-       },
-       {
-        "say": "rhea",
-        "text": "\"We need each other. Tomorrow most of all.\""
-       },
-       {
-        "say": "bodge",
-        "text": "\"Then Clanghammer marches with you, under your banner. Like before.\""
-       },
-       {
-        "set": {
-         "kd.broken.clanghammer": false,
-         "kd.rift.clanghammer": false,
-         "kd.mended.clanghammer": true,
-         "kd.own.clanghammer": "",
-         "kd.was.clanghammer": "",
-         "kd.taken.clanghammer": "",
-         "kd.unrest.clanghammer": "",
-         "kd.own.lower-works": "",
-         "kd.was.lower-works": "",
-         "kd.taken.lower-works": "",
-         "kd.unrest.lower-works": ""
-        }
-       },
-       {
-        "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
-       },
-       {
-        "set": {
-         "amends.clanghammer.3": "yes"
-        }
-       }
-      ]
+      "mood": "sad"
      },
      {
-      "label": "No",
-      "do": [
+      "say": "",
+      "text": "The night before the battle, Foreman Bodge walks into the camp alone."
+     },
+     {
+      "say": "bodge",
+      "text": "\"Tomorrow you fight the Gloam, and Clanghammer isn't with you. I came to see if that's really how it has to be.\""
+     },
+     {
+      "say": "",
+      "text": "This is the last chance to make amends before the battle. If Lee says no, Clanghammer won't march with him."
+     },
+     {
+      "choose": "Make amends with Clanghammer?",
+      "options": [
        {
-        "say": "bodge",
-        "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+        "label": "Say sorry, give back Clanghammer's regions, and ask them to stand with you",
+        "do": [
+         {
+          "mood": "tender"
+         },
+         {
+          "say": "rhea",
+          "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"We need each other. Tomorrow most of all.\""
+         },
+         {
+          "say": "bodge",
+          "text": "\"Then Clanghammer marches with you, under your banner. Like before.\""
+         },
+         {
+          "set": {
+           "kd.broken.clanghammer": false,
+           "kd.rift.clanghammer": false,
+           "kd.mended.clanghammer": true,
+           "kd.own.clanghammer": "",
+           "kd.was.clanghammer": "",
+           "kd.taken.clanghammer": "",
+           "kd.unrest.clanghammer": "",
+           "kd.own.lower-works": "",
+           "kd.was.lower-works": "",
+           "kd.taken.lower-works": "",
+           "kd.unrest.lower-works": ""
+          }
+         },
+         {
+          "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
+         },
+         {
+          "set": {
+           "amends.clanghammer.3": "yes"
+          }
+         }
+        ]
        },
        {
-        "set": {
-         "amends.clanghammer.3": "no"
-        }
+        "label": "No",
+        "do": [
+         {
+          "say": "bodge",
+          "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+         },
+         {
+          "set": {
+           "amends.clanghammer.3": "no"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "eq": {
+        "kd.own.lower-works": "lee"
+       }
+      },
+      "then": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "The night before the battle, Foreman Bodge walks into the camp alone."
+       },
+       {
+        "say": "bodge",
+        "text": "\"Tomorrow you fight the Gloam, and Clanghammer isn't with you. I came to see if that's really how it has to be.\""
+       },
+       {
+        "say": "",
+        "text": "This is the last chance to make amends before the battle. If Lee says no, Clanghammer won't march with him."
+       },
+       {
+        "choose": "Make amends with Clanghammer?",
+        "options": [
+         {
+          "label": "Say sorry, give back Clanghammer's regions, and ask them to stand with you",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"We need each other. Tomorrow most of all.\""
+           },
+           {
+            "say": "bodge",
+            "text": "\"Then Clanghammer marches with you, under your banner. Like before.\""
+           },
+           {
+            "set": {
+             "kd.broken.clanghammer": false,
+             "kd.rift.clanghammer": false,
+             "kd.mended.clanghammer": true,
+             "kd.own.clanghammer": "",
+             "kd.was.clanghammer": "",
+             "kd.taken.clanghammer": "",
+             "kd.unrest.clanghammer": "",
+             "kd.own.lower-works": "",
+             "kd.was.lower-works": "",
+             "kd.taken.lower-works": "",
+             "kd.unrest.lower-works": ""
+            }
+           },
+           {
+            "toast": "Friends with Clanghammer again. Every region of Clanghammer Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.clanghammer.3": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "No",
+          "do": [
+           {
+            "say": "bodge",
+            "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+           },
+           {
+            "set": {
+             "amends.clanghammer.3": "no"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "The night before the battle, Foreman Bodge walks into the camp alone."
+       },
+       {
+        "say": "bodge",
+        "text": "\"Tomorrow you fight the Gloam, and Clanghammer isn't with you. I came to see if that's really how it has to be.\""
+       },
+       {
+        "say": "",
+        "text": "This is the last chance to make amends before the battle. If Lee says no, Clanghammer won't march with him."
+       },
+       {
+        "choose": "Make amends with Clanghammer?",
+        "options": [
+         {
+          "label": "Say sorry, and ask them to stand with you",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Clanghammer. I want to put it right.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"We need each other. Tomorrow most of all.\""
+           },
+           {
+            "say": "bodge",
+            "text": "\"Then Clanghammer marches with you, under your banner. Like before.\""
+           },
+           {
+            "set": {
+             "kd.broken.clanghammer": false,
+             "kd.rift.clanghammer": false,
+             "kd.mended.clanghammer": true,
+             "kd.own.clanghammer": "",
+             "kd.was.clanghammer": "",
+             "kd.taken.clanghammer": "",
+             "kd.unrest.clanghammer": "",
+             "kd.own.lower-works": "",
+             "kd.was.lower-works": "",
+             "kd.taken.lower-works": "",
+             "kd.unrest.lower-works": ""
+            }
+           },
+           {
+            "toast": "Friends with Clanghammer again."
+           },
+           {
+            "set": {
+             "amends.clanghammer.3": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "No",
+          "do": [
+           {
+            "say": "bodge",
+            "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+           },
+           {
+            "set": {
+             "amends.clanghammer.3": "no"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -37987,118 +38891,47 @@
   ],
   "amends.emberglen.1": [
    {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "Chief Grimma has come to the lighthouse. They look tired, and they don't smile."
-   },
-   {
-    "say": "grimma",
-    "text": "\"Lee. You marched into our valley. I didn't think you would. I've come to ask you one thing: why?\""
-   },
-   {
-    "say": "",
-    "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
-   },
-   {
-    "choose": "Make amends with Emberglen?",
-    "options": [
+    "if": {
+     "eq": {
+      "kd.own.emberglen": "lee"
+     }
+    },
+    "then": [
      {
-      "label": "Say sorry, and give back every region of Emberglen",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "rhea",
-        "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
-       },
-       {
-        "say": "grimma",
-        "text": "\"...Thank you. That can't have been easy.\""
-       },
-       {
-        "say": "grimma",
-        "text": "\"Emberglen will stand with you again.\""
-       },
-       {
-        "set": {
-         "kd.broken.emberglen": false,
-         "kd.rift.emberglen": false,
-         "kd.mended.emberglen": true,
-         "kd.own.emberglen": "",
-         "kd.was.emberglen": "",
-         "kd.taken.emberglen": "",
-         "kd.unrest.emberglen": "",
-         "kd.own.fire-terraces": "",
-         "kd.was.fire-terraces": "",
-         "kd.taken.fire-terraces": "",
-         "kd.unrest.fire-terraces": ""
-        }
-       },
-       {
-        "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
-       },
-       {
-        "set": {
-         "amends.emberglen.1": "yes"
-        }
-       }
-      ]
+      "mood": "sad"
      },
      {
-      "label": "Not yet",
-      "do": [
-       {
-        "say": "grimma",
-        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
-       },
-       {
-        "set": {
-         "amends.emberglen.1": "no"
-        }
-       }
-      ]
-     }
-    ]
-   }
-  ],
-  "amends.emberglen.2": [
-   {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "On visiting day, Chief Grimma comes to the lighthouse again, and waits by the path."
-   },
-   {
-    "say": "grimma",
-    "text": "\"I've come once more, Lee. Houses in Emberglen still need mending since you marched into our valley.\""
-   },
-   {
-    "say": "",
-    "text": "A second chance to make amends. Lee could say sorry, give back Emberglen's regions, and pay 150 coin to mend what broke."
-   },
-   {
-    "choose": "Make amends with Emberglen?",
-    "options": [
+      "say": "",
+      "text": "Chief Grimma has come to the lighthouse. She looks tired, and she doesn't smile."
+     },
      {
-      "label": "Say sorry, give back the regions, and pay 150 coin",
-      "do": [
+      "say": "grimma",
+      "text": "\"Lee. You took our land. I didn't think you would. I've come to ask you one thing: why?\""
+     },
+     {
+      "say": "",
+      "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+     },
+     {
+      "choose": "Make amends with Emberglen?",
+      "options": [
        {
-        "pay": 150,
-        "then": [
+        "label": "Say sorry, and give back every region of Emberglen",
+        "do": [
          {
           "mood": "tender"
          },
          {
           "say": "rhea",
-          "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
+          "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
          },
          {
           "say": "grimma",
-          "text": "\"Thank you, Lee. We'll rebuild together.\""
+          "text": "\"...Thank you. That can't have been easy.\""
+         },
+         {
+          "say": "grimma",
+          "text": "\"Emberglen will stand with you again.\""
          },
          {
           "set": {
@@ -38120,30 +38953,503 @@
          },
          {
           "set": {
-           "amends.emberglen.2": "yes"
+           "amends.emberglen.1": "yes"
           }
          }
-        ],
-        "else": [
+        ]
+       },
+       {
+        "label": "Not yet",
+        "do": [
          {
-          "say": "",
-          "text": "Lee hasn't got 150 coin. He promises to find it, and Chief Grimma agrees to wait a little longer."
+          "say": "grimma",
+          "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+         },
+         {
+          "set": {
+           "amends.emberglen.1": "no"
+          }
+         },
+         {
+          "if": {
+           "stage": "g70"
+          },
+          "then": [
+           {
+            "set": {
+             "amends.emberglen.late": true
+            }
+           }
+          ]
          }
         ]
        }
       ]
-     },
+     }
+    ],
+    "else": [
      {
-      "label": "Not yet",
-      "do": [
+      "if": {
+       "eq": {
+        "kd.own.fire-terraces": "lee"
+       }
+      },
+      "then": [
        {
-        "say": "grimma",
-        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+        "mood": "sad"
        },
        {
-        "set": {
-         "amends.emberglen.2": "no"
-        }
+        "say": "",
+        "text": "Chief Grimma has come to the lighthouse. She looks tired, and she doesn't smile."
+       },
+       {
+        "say": "grimma",
+        "text": "\"Lee. You took our land. I didn't think you would. I've come to ask you one thing: why?\""
+       },
+       {
+        "say": "",
+        "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+       },
+       {
+        "choose": "Make amends with Emberglen?",
+        "options": [
+         {
+          "label": "Say sorry, and give back every region of Emberglen",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
+           },
+           {
+            "say": "grimma",
+            "text": "\"...Thank you. That can't have been easy.\""
+           },
+           {
+            "say": "grimma",
+            "text": "\"Emberglen will stand with you again.\""
+           },
+           {
+            "set": {
+             "kd.broken.emberglen": false,
+             "kd.rift.emberglen": false,
+             "kd.mended.emberglen": true,
+             "kd.own.emberglen": "",
+             "kd.was.emberglen": "",
+             "kd.taken.emberglen": "",
+             "kd.unrest.emberglen": "",
+             "kd.own.fire-terraces": "",
+             "kd.was.fire-terraces": "",
+             "kd.taken.fire-terraces": "",
+             "kd.unrest.fire-terraces": ""
+            }
+           },
+           {
+            "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.emberglen.1": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "grimma",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.emberglen.1": "no"
+            }
+           },
+           {
+            "if": {
+             "stage": "g70"
+            },
+            "then": [
+             {
+              "set": {
+               "amends.emberglen.late": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "Chief Grimma has come to the lighthouse. She looks tired, and she doesn't smile."
+       },
+       {
+        "say": "grimma",
+        "text": "\"Lee. You sent soldiers against us. I didn't think you would. I've come to ask you one thing: why?\""
+       },
+       {
+        "say": "",
+        "text": "This is a chance to make amends. Saying sorry is a start. Meaning it is how sorry becomes real."
+       },
+       {
+        "choose": "Make amends with Emberglen?",
+        "options": [
+         {
+          "label": "Say sorry, and mean it",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
+           },
+           {
+            "say": "grimma",
+            "text": "\"...Thank you. That can't have been easy.\""
+           },
+           {
+            "say": "grimma",
+            "text": "\"Emberglen will stand with you again.\""
+           },
+           {
+            "set": {
+             "kd.broken.emberglen": false,
+             "kd.rift.emberglen": false,
+             "kd.mended.emberglen": true,
+             "kd.own.emberglen": "",
+             "kd.was.emberglen": "",
+             "kd.taken.emberglen": "",
+             "kd.unrest.emberglen": "",
+             "kd.own.fire-terraces": "",
+             "kd.was.fire-terraces": "",
+             "kd.taken.fire-terraces": "",
+             "kd.unrest.fire-terraces": ""
+            }
+           },
+           {
+            "toast": "Friends with Emberglen again."
+           },
+           {
+            "set": {
+             "amends.emberglen.1": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "grimma",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.emberglen.1": "no"
+            }
+           },
+           {
+            "if": {
+             "stage": "g70"
+            },
+            "then": [
+             {
+              "set": {
+               "amends.emberglen.late": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.emberglen.2": [
+   {
+    "if": {
+     "eq": {
+      "kd.own.emberglen": "lee"
+     }
+    },
+    "then": [
+     {
+      "mood": "sad"
+     },
+     {
+      "say": "",
+      "text": "On visiting day, Chief Grimma comes to the lighthouse again, and waits by the path."
+     },
+     {
+      "say": "grimma",
+      "text": "\"I've come once more, Lee. Houses in Emberglen still need mending since you took our land.\""
+     },
+     {
+      "say": "",
+      "text": "A second chance to make amends. Lee could say sorry, give back Emberglen's regions, and pay 150 coin to mend what broke."
+     },
+     {
+      "choose": "Make amends with Emberglen?",
+      "options": [
+       {
+        "label": "Say sorry, give back Emberglen's regions, and pay 150 coin",
+        "do": [
+         {
+          "pay": 150,
+          "then": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
+           },
+           {
+            "say": "grimma",
+            "text": "\"Thank you, Lee. We'll rebuild together.\""
+           },
+           {
+            "set": {
+             "kd.broken.emberglen": false,
+             "kd.rift.emberglen": false,
+             "kd.mended.emberglen": true,
+             "kd.own.emberglen": "",
+             "kd.was.emberglen": "",
+             "kd.taken.emberglen": "",
+             "kd.unrest.emberglen": "",
+             "kd.own.fire-terraces": "",
+             "kd.was.fire-terraces": "",
+             "kd.taken.fire-terraces": "",
+             "kd.unrest.fire-terraces": ""
+            }
+           },
+           {
+            "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.emberglen.2": "yes"
+            }
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "Lee hasn't got 150 coin. He promises to find it, and Chief Grimma agrees to wait a little longer."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Not yet",
+        "do": [
+         {
+          "say": "grimma",
+          "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+         },
+         {
+          "set": {
+           "amends.emberglen.2": "no"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "eq": {
+        "kd.own.fire-terraces": "lee"
+       }
+      },
+      "then": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "On visiting day, Chief Grimma comes to the lighthouse again, and waits by the path."
+       },
+       {
+        "say": "grimma",
+        "text": "\"I've come once more, Lee. Houses in Emberglen still need mending since you took our land.\""
+       },
+       {
+        "say": "",
+        "text": "A second chance to make amends. Lee could say sorry, give back Emberglen's regions, and pay 150 coin to mend what broke."
+       },
+       {
+        "choose": "Make amends with Emberglen?",
+        "options": [
+         {
+          "label": "Say sorry, give back Emberglen's regions, and pay 150 coin",
+          "do": [
+           {
+            "pay": 150,
+            "then": [
+             {
+              "mood": "tender"
+             },
+             {
+              "say": "rhea",
+              "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
+             },
+             {
+              "say": "grimma",
+              "text": "\"Thank you, Lee. We'll rebuild together.\""
+             },
+             {
+              "set": {
+               "kd.broken.emberglen": false,
+               "kd.rift.emberglen": false,
+               "kd.mended.emberglen": true,
+               "kd.own.emberglen": "",
+               "kd.was.emberglen": "",
+               "kd.taken.emberglen": "",
+               "kd.unrest.emberglen": "",
+               "kd.own.fire-terraces": "",
+               "kd.was.fire-terraces": "",
+               "kd.taken.fire-terraces": "",
+               "kd.unrest.fire-terraces": ""
+              }
+             },
+             {
+              "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
+             },
+             {
+              "set": {
+               "amends.emberglen.2": "yes"
+              }
+             }
+            ],
+            "else": [
+             {
+              "say": "",
+              "text": "Lee hasn't got 150 coin. He promises to find it, and Chief Grimma agrees to wait a little longer."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "grimma",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.emberglen.2": "no"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "On visiting day, Chief Grimma comes to the lighthouse again, and waits by the path."
+       },
+       {
+        "say": "grimma",
+        "text": "\"I've come once more, Lee. Houses in Emberglen still need mending since you sent soldiers against us.\""
+       },
+       {
+        "say": "",
+        "text": "A second chance to make amends. Lee could say sorry and pay 150 coin to mend what broke."
+       },
+       {
+        "choose": "Make amends with Emberglen?",
+        "options": [
+         {
+          "label": "Say sorry and pay 150 coin",
+          "do": [
+           {
+            "pay": 150,
+            "then": [
+             {
+              "mood": "tender"
+             },
+             {
+              "say": "rhea",
+              "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
+             },
+             {
+              "say": "grimma",
+              "text": "\"Thank you, Lee. We'll rebuild together.\""
+             },
+             {
+              "set": {
+               "kd.broken.emberglen": false,
+               "kd.rift.emberglen": false,
+               "kd.mended.emberglen": true,
+               "kd.own.emberglen": "",
+               "kd.was.emberglen": "",
+               "kd.taken.emberglen": "",
+               "kd.unrest.emberglen": "",
+               "kd.own.fire-terraces": "",
+               "kd.was.fire-terraces": "",
+               "kd.taken.fire-terraces": "",
+               "kd.unrest.fire-terraces": ""
+              }
+             },
+             {
+              "toast": "Friends with Emberglen again."
+             },
+             {
+              "set": {
+               "amends.emberglen.2": "yes"
+              }
+             }
+            ],
+            "else": [
+             {
+              "say": "",
+              "text": "Lee hasn't got 150 coin. He promises to find it, and Chief Grimma agrees to wait a little longer."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "grimma",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.emberglen.2": "no"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -38152,77 +39458,253 @@
   ],
   "amends.emberglen.3": [
    {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "The night before the battle, Chief Grimma walks into the camp alone."
-   },
-   {
-    "say": "grimma",
-    "text": "\"Tomorrow you fight the Gloam, and Emberglen isn't with you. I came to see if that's really how it has to be.\""
-   },
-   {
-    "say": "",
-    "text": "This is the last chance to make amends before the battle. If Lee says no, Emberglen won't march with him."
-   },
-   {
-    "choose": "Make amends with Emberglen?",
-    "options": [
+    "if": {
+     "eq": {
+      "kd.own.emberglen": "lee"
+     }
+    },
+    "then": [
      {
-      "label": "Say sorry, give back Emberglen's regions, and ask them to stand with you",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "rhea",
-        "text": "\"I'm sorry. I shouldn't have marched into Emberglen. I want to put it right.\""
-       },
-       {
-        "say": "rhea",
-        "text": "\"We need each other. Tomorrow most of all.\""
-       },
-       {
-        "say": "grimma",
-        "text": "\"Then Emberglen marches with you, under your banner. Like before.\""
-       },
-       {
-        "set": {
-         "kd.broken.emberglen": false,
-         "kd.rift.emberglen": false,
-         "kd.mended.emberglen": true,
-         "kd.own.emberglen": "",
-         "kd.was.emberglen": "",
-         "kd.taken.emberglen": "",
-         "kd.unrest.emberglen": "",
-         "kd.own.fire-terraces": "",
-         "kd.was.fire-terraces": "",
-         "kd.taken.fire-terraces": "",
-         "kd.unrest.fire-terraces": ""
-        }
-       },
-       {
-        "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
-       },
-       {
-        "set": {
-         "amends.emberglen.3": "yes"
-        }
-       }
-      ]
+      "mood": "sad"
      },
      {
-      "label": "No",
-      "do": [
+      "say": "",
+      "text": "The night before the battle, Chief Grimma walks into the camp alone."
+     },
+     {
+      "say": "grimma",
+      "text": "\"Tomorrow you fight the Gloam, and Emberglen isn't with you. I came to see if that's really how it has to be.\""
+     },
+     {
+      "say": "",
+      "text": "This is the last chance to make amends before the battle. If Lee says no, Emberglen won't march with him."
+     },
+     {
+      "choose": "Make amends with Emberglen?",
+      "options": [
        {
-        "say": "grimma",
-        "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+        "label": "Say sorry, give back Emberglen's regions, and ask them to stand with you",
+        "do": [
+         {
+          "mood": "tender"
+         },
+         {
+          "say": "rhea",
+          "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"We need each other. Tomorrow most of all.\""
+         },
+         {
+          "say": "grimma",
+          "text": "\"Then Emberglen marches with you, under your banner. Like before.\""
+         },
+         {
+          "set": {
+           "kd.broken.emberglen": false,
+           "kd.rift.emberglen": false,
+           "kd.mended.emberglen": true,
+           "kd.own.emberglen": "",
+           "kd.was.emberglen": "",
+           "kd.taken.emberglen": "",
+           "kd.unrest.emberglen": "",
+           "kd.own.fire-terraces": "",
+           "kd.was.fire-terraces": "",
+           "kd.taken.fire-terraces": "",
+           "kd.unrest.fire-terraces": ""
+          }
+         },
+         {
+          "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
+         },
+         {
+          "set": {
+           "amends.emberglen.3": "yes"
+          }
+         }
+        ]
        },
        {
-        "set": {
-         "amends.emberglen.3": "no"
-        }
+        "label": "No",
+        "do": [
+         {
+          "say": "grimma",
+          "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+         },
+         {
+          "set": {
+           "amends.emberglen.3": "no"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "eq": {
+        "kd.own.fire-terraces": "lee"
+       }
+      },
+      "then": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "The night before the battle, Chief Grimma walks into the camp alone."
+       },
+       {
+        "say": "grimma",
+        "text": "\"Tomorrow you fight the Gloam, and Emberglen isn't with you. I came to see if that's really how it has to be.\""
+       },
+       {
+        "say": "",
+        "text": "This is the last chance to make amends before the battle. If Lee says no, Emberglen won't march with him."
+       },
+       {
+        "choose": "Make amends with Emberglen?",
+        "options": [
+         {
+          "label": "Say sorry, give back Emberglen's regions, and ask them to stand with you",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"We need each other. Tomorrow most of all.\""
+           },
+           {
+            "say": "grimma",
+            "text": "\"Then Emberglen marches with you, under your banner. Like before.\""
+           },
+           {
+            "set": {
+             "kd.broken.emberglen": false,
+             "kd.rift.emberglen": false,
+             "kd.mended.emberglen": true,
+             "kd.own.emberglen": "",
+             "kd.was.emberglen": "",
+             "kd.taken.emberglen": "",
+             "kd.unrest.emberglen": "",
+             "kd.own.fire-terraces": "",
+             "kd.was.fire-terraces": "",
+             "kd.taken.fire-terraces": "",
+             "kd.unrest.fire-terraces": ""
+            }
+           },
+           {
+            "toast": "Friends with Emberglen again. Every region of Emberglen Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.emberglen.3": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "No",
+          "do": [
+           {
+            "say": "grimma",
+            "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+           },
+           {
+            "set": {
+             "amends.emberglen.3": "no"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "The night before the battle, Chief Grimma walks into the camp alone."
+       },
+       {
+        "say": "grimma",
+        "text": "\"Tomorrow you fight the Gloam, and Emberglen isn't with you. I came to see if that's really how it has to be.\""
+       },
+       {
+        "say": "",
+        "text": "This is the last chance to make amends before the battle. If Lee says no, Emberglen won't march with him."
+       },
+       {
+        "choose": "Make amends with Emberglen?",
+        "options": [
+         {
+          "label": "Say sorry, and ask them to stand with you",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Emberglen. I want to put it right.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"We need each other. Tomorrow most of all.\""
+           },
+           {
+            "say": "grimma",
+            "text": "\"Then Emberglen marches with you, under your banner. Like before.\""
+           },
+           {
+            "set": {
+             "kd.broken.emberglen": false,
+             "kd.rift.emberglen": false,
+             "kd.mended.emberglen": true,
+             "kd.own.emberglen": "",
+             "kd.was.emberglen": "",
+             "kd.taken.emberglen": "",
+             "kd.unrest.emberglen": "",
+             "kd.own.fire-terraces": "",
+             "kd.was.fire-terraces": "",
+             "kd.taken.fire-terraces": "",
+             "kd.unrest.fire-terraces": ""
+            }
+           },
+           {
+            "toast": "Friends with Emberglen again."
+           },
+           {
+            "set": {
+             "amends.emberglen.3": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "No",
+          "do": [
+           {
+            "say": "grimma",
+            "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+           },
+           {
+            "set": {
+             "amends.emberglen.3": "no"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -38231,118 +39713,47 @@
   ],
   "amends.sunmarch.1": [
    {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "Caravan Boss Farrokh has come to the lighthouse. They look tired, and they don't smile."
-   },
-   {
-    "say": "farrokh",
-    "text": "\"Lee. You marched into Sunmarch. I didn't think you would. I've come to ask you one thing: why?\""
-   },
-   {
-    "say": "",
-    "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
-   },
-   {
-    "choose": "Make amends with Sunmarch?",
-    "options": [
+    "if": {
+     "eq": {
+      "kd.own.sunmarch": "lee"
+     }
+    },
+    "then": [
      {
-      "label": "Say sorry, and give back every region of Sunmarch",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "rhea",
-        "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
-       },
-       {
-        "say": "farrokh",
-        "text": "\"...Thank you. That can't have been easy.\""
-       },
-       {
-        "say": "farrokh",
-        "text": "\"Sunmarch will stand with you again.\""
-       },
-       {
-        "set": {
-         "kd.broken.sunmarch": false,
-         "kd.rift.sunmarch": false,
-         "kd.mended.sunmarch": true,
-         "kd.own.sunmarch": "",
-         "kd.was.sunmarch": "",
-         "kd.taken.sunmarch": "",
-         "kd.unrest.sunmarch": "",
-         "kd.own.qanat-wells": "",
-         "kd.was.qanat-wells": "",
-         "kd.taken.qanat-wells": "",
-         "kd.unrest.qanat-wells": ""
-        }
-       },
-       {
-        "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
-       },
-       {
-        "set": {
-         "amends.sunmarch.1": "yes"
-        }
-       }
-      ]
+      "mood": "sad"
      },
      {
-      "label": "Not yet",
-      "do": [
-       {
-        "say": "farrokh",
-        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
-       },
-       {
-        "set": {
-         "amends.sunmarch.1": "no"
-        }
-       }
-      ]
-     }
-    ]
-   }
-  ],
-  "amends.sunmarch.2": [
-   {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "On visiting day, Caravan Boss Farrokh comes to the lighthouse again, and waits by the path."
-   },
-   {
-    "say": "farrokh",
-    "text": "\"I've come once more, Lee. Houses in Sunmarch still need mending since you marched into Sunmarch.\""
-   },
-   {
-    "say": "",
-    "text": "A second chance to make amends. Lee could say sorry, give back Sunmarch's regions, and pay 150 coin to mend what broke."
-   },
-   {
-    "choose": "Make amends with Sunmarch?",
-    "options": [
+      "say": "",
+      "text": "Caravan Boss Farrokh has come to the lighthouse. He looks tired, and he doesn't smile."
+     },
      {
-      "label": "Say sorry, give back the regions, and pay 150 coin",
-      "do": [
+      "say": "farrokh",
+      "text": "\"Lee. You took our land. I didn't think you would. I've come to ask you one thing: why?\""
+     },
+     {
+      "say": "",
+      "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+     },
+     {
+      "choose": "Make amends with Sunmarch?",
+      "options": [
        {
-        "pay": 150,
-        "then": [
+        "label": "Say sorry, and give back every region of Sunmarch",
+        "do": [
          {
           "mood": "tender"
          },
          {
           "say": "rhea",
-          "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
+          "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
          },
          {
           "say": "farrokh",
-          "text": "\"Thank you, Lee. We'll rebuild together.\""
+          "text": "\"...Thank you. That can't have been easy.\""
+         },
+         {
+          "say": "farrokh",
+          "text": "\"Sunmarch will stand with you again.\""
          },
          {
           "set": {
@@ -38364,30 +39775,503 @@
          },
          {
           "set": {
-           "amends.sunmarch.2": "yes"
+           "amends.sunmarch.1": "yes"
           }
          }
-        ],
-        "else": [
+        ]
+       },
+       {
+        "label": "Not yet",
+        "do": [
          {
-          "say": "",
-          "text": "Lee hasn't got 150 coin. He promises to find it, and Caravan Boss Farrokh agrees to wait a little longer."
+          "say": "farrokh",
+          "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+         },
+         {
+          "set": {
+           "amends.sunmarch.1": "no"
+          }
+         },
+         {
+          "if": {
+           "stage": "g70"
+          },
+          "then": [
+           {
+            "set": {
+             "amends.sunmarch.late": true
+            }
+           }
+          ]
          }
         ]
        }
       ]
-     },
+     }
+    ],
+    "else": [
      {
-      "label": "Not yet",
-      "do": [
+      "if": {
+       "eq": {
+        "kd.own.qanat-wells": "lee"
+       }
+      },
+      "then": [
        {
-        "say": "farrokh",
-        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+        "mood": "sad"
        },
        {
-        "set": {
-         "amends.sunmarch.2": "no"
-        }
+        "say": "",
+        "text": "Caravan Boss Farrokh has come to the lighthouse. He looks tired, and he doesn't smile."
+       },
+       {
+        "say": "farrokh",
+        "text": "\"Lee. You took our land. I didn't think you would. I've come to ask you one thing: why?\""
+       },
+       {
+        "say": "",
+        "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+       },
+       {
+        "choose": "Make amends with Sunmarch?",
+        "options": [
+         {
+          "label": "Say sorry, and give back every region of Sunmarch",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
+           },
+           {
+            "say": "farrokh",
+            "text": "\"...Thank you. That can't have been easy.\""
+           },
+           {
+            "say": "farrokh",
+            "text": "\"Sunmarch will stand with you again.\""
+           },
+           {
+            "set": {
+             "kd.broken.sunmarch": false,
+             "kd.rift.sunmarch": false,
+             "kd.mended.sunmarch": true,
+             "kd.own.sunmarch": "",
+             "kd.was.sunmarch": "",
+             "kd.taken.sunmarch": "",
+             "kd.unrest.sunmarch": "",
+             "kd.own.qanat-wells": "",
+             "kd.was.qanat-wells": "",
+             "kd.taken.qanat-wells": "",
+             "kd.unrest.qanat-wells": ""
+            }
+           },
+           {
+            "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.sunmarch.1": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "farrokh",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.sunmarch.1": "no"
+            }
+           },
+           {
+            "if": {
+             "stage": "g70"
+            },
+            "then": [
+             {
+              "set": {
+               "amends.sunmarch.late": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "Caravan Boss Farrokh has come to the lighthouse. He looks tired, and he doesn't smile."
+       },
+       {
+        "say": "farrokh",
+        "text": "\"Lee. You sent soldiers against us. I didn't think you would. I've come to ask you one thing: why?\""
+       },
+       {
+        "say": "",
+        "text": "This is a chance to make amends. Saying sorry is a start. Meaning it is how sorry becomes real."
+       },
+       {
+        "choose": "Make amends with Sunmarch?",
+        "options": [
+         {
+          "label": "Say sorry, and mean it",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
+           },
+           {
+            "say": "farrokh",
+            "text": "\"...Thank you. That can't have been easy.\""
+           },
+           {
+            "say": "farrokh",
+            "text": "\"Sunmarch will stand with you again.\""
+           },
+           {
+            "set": {
+             "kd.broken.sunmarch": false,
+             "kd.rift.sunmarch": false,
+             "kd.mended.sunmarch": true,
+             "kd.own.sunmarch": "",
+             "kd.was.sunmarch": "",
+             "kd.taken.sunmarch": "",
+             "kd.unrest.sunmarch": "",
+             "kd.own.qanat-wells": "",
+             "kd.was.qanat-wells": "",
+             "kd.taken.qanat-wells": "",
+             "kd.unrest.qanat-wells": ""
+            }
+           },
+           {
+            "toast": "Friends with Sunmarch again."
+           },
+           {
+            "set": {
+             "amends.sunmarch.1": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "farrokh",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.sunmarch.1": "no"
+            }
+           },
+           {
+            "if": {
+             "stage": "g70"
+            },
+            "then": [
+             {
+              "set": {
+               "amends.sunmarch.late": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.sunmarch.2": [
+   {
+    "if": {
+     "eq": {
+      "kd.own.sunmarch": "lee"
+     }
+    },
+    "then": [
+     {
+      "mood": "sad"
+     },
+     {
+      "say": "",
+      "text": "On visiting day, Caravan Boss Farrokh comes to the lighthouse again, and waits by the path."
+     },
+     {
+      "say": "farrokh",
+      "text": "\"I've come once more, Lee. Houses in Sunmarch still need mending since you took our land.\""
+     },
+     {
+      "say": "",
+      "text": "A second chance to make amends. Lee could say sorry, give back Sunmarch's regions, and pay 150 coin to mend what broke."
+     },
+     {
+      "choose": "Make amends with Sunmarch?",
+      "options": [
+       {
+        "label": "Say sorry, give back Sunmarch's regions, and pay 150 coin",
+        "do": [
+         {
+          "pay": 150,
+          "then": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
+           },
+           {
+            "say": "farrokh",
+            "text": "\"Thank you, Lee. We'll rebuild together.\""
+           },
+           {
+            "set": {
+             "kd.broken.sunmarch": false,
+             "kd.rift.sunmarch": false,
+             "kd.mended.sunmarch": true,
+             "kd.own.sunmarch": "",
+             "kd.was.sunmarch": "",
+             "kd.taken.sunmarch": "",
+             "kd.unrest.sunmarch": "",
+             "kd.own.qanat-wells": "",
+             "kd.was.qanat-wells": "",
+             "kd.taken.qanat-wells": "",
+             "kd.unrest.qanat-wells": ""
+            }
+           },
+           {
+            "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.sunmarch.2": "yes"
+            }
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "Lee hasn't got 150 coin. He promises to find it, and Caravan Boss Farrokh agrees to wait a little longer."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Not yet",
+        "do": [
+         {
+          "say": "farrokh",
+          "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+         },
+         {
+          "set": {
+           "amends.sunmarch.2": "no"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "eq": {
+        "kd.own.qanat-wells": "lee"
+       }
+      },
+      "then": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "On visiting day, Caravan Boss Farrokh comes to the lighthouse again, and waits by the path."
+       },
+       {
+        "say": "farrokh",
+        "text": "\"I've come once more, Lee. Houses in Sunmarch still need mending since you took our land.\""
+       },
+       {
+        "say": "",
+        "text": "A second chance to make amends. Lee could say sorry, give back Sunmarch's regions, and pay 150 coin to mend what broke."
+       },
+       {
+        "choose": "Make amends with Sunmarch?",
+        "options": [
+         {
+          "label": "Say sorry, give back Sunmarch's regions, and pay 150 coin",
+          "do": [
+           {
+            "pay": 150,
+            "then": [
+             {
+              "mood": "tender"
+             },
+             {
+              "say": "rhea",
+              "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
+             },
+             {
+              "say": "farrokh",
+              "text": "\"Thank you, Lee. We'll rebuild together.\""
+             },
+             {
+              "set": {
+               "kd.broken.sunmarch": false,
+               "kd.rift.sunmarch": false,
+               "kd.mended.sunmarch": true,
+               "kd.own.sunmarch": "",
+               "kd.was.sunmarch": "",
+               "kd.taken.sunmarch": "",
+               "kd.unrest.sunmarch": "",
+               "kd.own.qanat-wells": "",
+               "kd.was.qanat-wells": "",
+               "kd.taken.qanat-wells": "",
+               "kd.unrest.qanat-wells": ""
+              }
+             },
+             {
+              "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
+             },
+             {
+              "set": {
+               "amends.sunmarch.2": "yes"
+              }
+             }
+            ],
+            "else": [
+             {
+              "say": "",
+              "text": "Lee hasn't got 150 coin. He promises to find it, and Caravan Boss Farrokh agrees to wait a little longer."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "farrokh",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.sunmarch.2": "no"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "On visiting day, Caravan Boss Farrokh comes to the lighthouse again, and waits by the path."
+       },
+       {
+        "say": "farrokh",
+        "text": "\"I've come once more, Lee. Houses in Sunmarch still need mending since you sent soldiers against us.\""
+       },
+       {
+        "say": "",
+        "text": "A second chance to make amends. Lee could say sorry and pay 150 coin to mend what broke."
+       },
+       {
+        "choose": "Make amends with Sunmarch?",
+        "options": [
+         {
+          "label": "Say sorry and pay 150 coin",
+          "do": [
+           {
+            "pay": 150,
+            "then": [
+             {
+              "mood": "tender"
+             },
+             {
+              "say": "rhea",
+              "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
+             },
+             {
+              "say": "farrokh",
+              "text": "\"Thank you, Lee. We'll rebuild together.\""
+             },
+             {
+              "set": {
+               "kd.broken.sunmarch": false,
+               "kd.rift.sunmarch": false,
+               "kd.mended.sunmarch": true,
+               "kd.own.sunmarch": "",
+               "kd.was.sunmarch": "",
+               "kd.taken.sunmarch": "",
+               "kd.unrest.sunmarch": "",
+               "kd.own.qanat-wells": "",
+               "kd.was.qanat-wells": "",
+               "kd.taken.qanat-wells": "",
+               "kd.unrest.qanat-wells": ""
+              }
+             },
+             {
+              "toast": "Friends with Sunmarch again."
+             },
+             {
+              "set": {
+               "amends.sunmarch.2": "yes"
+              }
+             }
+            ],
+            "else": [
+             {
+              "say": "",
+              "text": "Lee hasn't got 150 coin. He promises to find it, and Caravan Boss Farrokh agrees to wait a little longer."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "farrokh",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.sunmarch.2": "no"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -38396,77 +40280,253 @@
   ],
   "amends.sunmarch.3": [
    {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "The night before the battle, Caravan Boss Farrokh walks into the camp alone."
-   },
-   {
-    "say": "farrokh",
-    "text": "\"Tomorrow you fight the Gloam, and Sunmarch isn't with you. I came to see if that's really how it has to be.\""
-   },
-   {
-    "say": "",
-    "text": "This is the last chance to make amends before the battle. If Lee says no, Sunmarch won't march with him."
-   },
-   {
-    "choose": "Make amends with Sunmarch?",
-    "options": [
+    "if": {
+     "eq": {
+      "kd.own.sunmarch": "lee"
+     }
+    },
+    "then": [
      {
-      "label": "Say sorry, give back Sunmarch's regions, and ask them to stand with you",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "rhea",
-        "text": "\"I'm sorry. I shouldn't have marched into Sunmarch. I want to put it right.\""
-       },
-       {
-        "say": "rhea",
-        "text": "\"We need each other. Tomorrow most of all.\""
-       },
-       {
-        "say": "farrokh",
-        "text": "\"Then Sunmarch marches with you, under your banner. Like before.\""
-       },
-       {
-        "set": {
-         "kd.broken.sunmarch": false,
-         "kd.rift.sunmarch": false,
-         "kd.mended.sunmarch": true,
-         "kd.own.sunmarch": "",
-         "kd.was.sunmarch": "",
-         "kd.taken.sunmarch": "",
-         "kd.unrest.sunmarch": "",
-         "kd.own.qanat-wells": "",
-         "kd.was.qanat-wells": "",
-         "kd.taken.qanat-wells": "",
-         "kd.unrest.qanat-wells": ""
-        }
-       },
-       {
-        "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
-       },
-       {
-        "set": {
-         "amends.sunmarch.3": "yes"
-        }
-       }
-      ]
+      "mood": "sad"
      },
      {
-      "label": "No",
-      "do": [
+      "say": "",
+      "text": "The night before the battle, Caravan Boss Farrokh walks into the camp alone."
+     },
+     {
+      "say": "farrokh",
+      "text": "\"Tomorrow you fight the Gloam, and Sunmarch isn't with you. I came to see if that's really how it has to be.\""
+     },
+     {
+      "say": "",
+      "text": "This is the last chance to make amends before the battle. If Lee says no, Sunmarch won't march with him."
+     },
+     {
+      "choose": "Make amends with Sunmarch?",
+      "options": [
        {
-        "say": "farrokh",
-        "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+        "label": "Say sorry, give back Sunmarch's regions, and ask them to stand with you",
+        "do": [
+         {
+          "mood": "tender"
+         },
+         {
+          "say": "rhea",
+          "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"We need each other. Tomorrow most of all.\""
+         },
+         {
+          "say": "farrokh",
+          "text": "\"Then Sunmarch marches with you, under your banner. Like before.\""
+         },
+         {
+          "set": {
+           "kd.broken.sunmarch": false,
+           "kd.rift.sunmarch": false,
+           "kd.mended.sunmarch": true,
+           "kd.own.sunmarch": "",
+           "kd.was.sunmarch": "",
+           "kd.taken.sunmarch": "",
+           "kd.unrest.sunmarch": "",
+           "kd.own.qanat-wells": "",
+           "kd.was.qanat-wells": "",
+           "kd.taken.qanat-wells": "",
+           "kd.unrest.qanat-wells": ""
+          }
+         },
+         {
+          "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
+         },
+         {
+          "set": {
+           "amends.sunmarch.3": "yes"
+          }
+         }
+        ]
        },
        {
-        "set": {
-         "amends.sunmarch.3": "no"
-        }
+        "label": "No",
+        "do": [
+         {
+          "say": "farrokh",
+          "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+         },
+         {
+          "set": {
+           "amends.sunmarch.3": "no"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "eq": {
+        "kd.own.qanat-wells": "lee"
+       }
+      },
+      "then": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "The night before the battle, Caravan Boss Farrokh walks into the camp alone."
+       },
+       {
+        "say": "farrokh",
+        "text": "\"Tomorrow you fight the Gloam, and Sunmarch isn't with you. I came to see if that's really how it has to be.\""
+       },
+       {
+        "say": "",
+        "text": "This is the last chance to make amends before the battle. If Lee says no, Sunmarch won't march with him."
+       },
+       {
+        "choose": "Make amends with Sunmarch?",
+        "options": [
+         {
+          "label": "Say sorry, give back Sunmarch's regions, and ask them to stand with you",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"We need each other. Tomorrow most of all.\""
+           },
+           {
+            "say": "farrokh",
+            "text": "\"Then Sunmarch marches with you, under your banner. Like before.\""
+           },
+           {
+            "set": {
+             "kd.broken.sunmarch": false,
+             "kd.rift.sunmarch": false,
+             "kd.mended.sunmarch": true,
+             "kd.own.sunmarch": "",
+             "kd.was.sunmarch": "",
+             "kd.taken.sunmarch": "",
+             "kd.unrest.sunmarch": "",
+             "kd.own.qanat-wells": "",
+             "kd.was.qanat-wells": "",
+             "kd.taken.qanat-wells": "",
+             "kd.unrest.qanat-wells": ""
+            }
+           },
+           {
+            "toast": "Friends with Sunmarch again. Every region of Sunmarch Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.sunmarch.3": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "No",
+          "do": [
+           {
+            "say": "farrokh",
+            "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+           },
+           {
+            "set": {
+             "amends.sunmarch.3": "no"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "The night before the battle, Caravan Boss Farrokh walks into the camp alone."
+       },
+       {
+        "say": "farrokh",
+        "text": "\"Tomorrow you fight the Gloam, and Sunmarch isn't with you. I came to see if that's really how it has to be.\""
+       },
+       {
+        "say": "",
+        "text": "This is the last chance to make amends before the battle. If Lee says no, Sunmarch won't march with him."
+       },
+       {
+        "choose": "Make amends with Sunmarch?",
+        "options": [
+         {
+          "label": "Say sorry, and ask them to stand with you",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Sunmarch. I want to put it right.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"We need each other. Tomorrow most of all.\""
+           },
+           {
+            "say": "farrokh",
+            "text": "\"Then Sunmarch marches with you, under your banner. Like before.\""
+           },
+           {
+            "set": {
+             "kd.broken.sunmarch": false,
+             "kd.rift.sunmarch": false,
+             "kd.mended.sunmarch": true,
+             "kd.own.sunmarch": "",
+             "kd.was.sunmarch": "",
+             "kd.taken.sunmarch": "",
+             "kd.unrest.sunmarch": "",
+             "kd.own.qanat-wells": "",
+             "kd.was.qanat-wells": "",
+             "kd.taken.qanat-wells": "",
+             "kd.unrest.qanat-wells": ""
+            }
+           },
+           {
+            "toast": "Friends with Sunmarch again."
+           },
+           {
+            "set": {
+             "amends.sunmarch.3": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "No",
+          "do": [
+           {
+            "say": "farrokh",
+            "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+           },
+           {
+            "set": {
+             "amends.sunmarch.3": "no"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -38475,118 +40535,47 @@
   ],
   "amends.cloudspire.1": [
    {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "Elder Pasang has come to the lighthouse. They look tired, and they don't smile."
-   },
-   {
-    "say": "pasang",
-    "text": "\"Lee. You marched into Cloudspire. I didn't think you would. I've come to ask you one thing: why?\""
-   },
-   {
-    "say": "",
-    "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
-   },
-   {
-    "choose": "Make amends with Cloudspire?",
-    "options": [
+    "if": {
+     "eq": {
+      "kd.own.cloudspire": "lee"
+     }
+    },
+    "then": [
      {
-      "label": "Say sorry, and give back every region of Cloudspire",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "rhea",
-        "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
-       },
-       {
-        "say": "pasang",
-        "text": "\"...Thank you. That can't have been easy.\""
-       },
-       {
-        "say": "pasang",
-        "text": "\"Cloudspire will stand with you again.\""
-       },
-       {
-        "set": {
-         "kd.broken.cloudspire": false,
-         "kd.rift.cloudspire": false,
-         "kd.mended.cloudspire": true,
-         "kd.own.cloudspire": "",
-         "kd.was.cloudspire": "",
-         "kd.taken.cloudspire": "",
-         "kd.unrest.cloudspire": "",
-         "kd.own.kite-meadow": "",
-         "kd.was.kite-meadow": "",
-         "kd.taken.kite-meadow": "",
-         "kd.unrest.kite-meadow": ""
-        }
-       },
-       {
-        "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
-       },
-       {
-        "set": {
-         "amends.cloudspire.1": "yes"
-        }
-       }
-      ]
+      "mood": "sad"
      },
      {
-      "label": "Not yet",
-      "do": [
-       {
-        "say": "pasang",
-        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
-       },
-       {
-        "set": {
-         "amends.cloudspire.1": "no"
-        }
-       }
-      ]
-     }
-    ]
-   }
-  ],
-  "amends.cloudspire.2": [
-   {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "On visiting day, Elder Pasang comes to the lighthouse again, and waits by the path."
-   },
-   {
-    "say": "pasang",
-    "text": "\"I've come once more, Lee. Houses in Cloudspire still need mending since you marched into Cloudspire.\""
-   },
-   {
-    "say": "",
-    "text": "A second chance to make amends. Lee could say sorry, give back Cloudspire's regions, and pay 150 coin to mend what broke."
-   },
-   {
-    "choose": "Make amends with Cloudspire?",
-    "options": [
+      "say": "",
+      "text": "Elder Pasang has come to the lighthouse. He looks tired, and he doesn't smile."
+     },
      {
-      "label": "Say sorry, give back the regions, and pay 150 coin",
-      "do": [
+      "say": "pasang",
+      "text": "\"Lee. You took our land. I didn't think you would. I've come to ask you one thing: why?\""
+     },
+     {
+      "say": "",
+      "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+     },
+     {
+      "choose": "Make amends with Cloudspire?",
+      "options": [
        {
-        "pay": 150,
-        "then": [
+        "label": "Say sorry, and give back every region of Cloudspire",
+        "do": [
          {
           "mood": "tender"
          },
          {
           "say": "rhea",
-          "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
+          "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
          },
          {
           "say": "pasang",
-          "text": "\"Thank you, Lee. We'll rebuild together.\""
+          "text": "\"...Thank you. That can't have been easy.\""
+         },
+         {
+          "say": "pasang",
+          "text": "\"Cloudspire will stand with you again.\""
          },
          {
           "set": {
@@ -38600,7 +40589,8 @@
            "kd.own.kite-meadow": "",
            "kd.was.kite-meadow": "",
            "kd.taken.kite-meadow": "",
-           "kd.unrest.kite-meadow": ""
+           "kd.unrest.kite-meadow": "",
+           "kd.grazing.cloudspire": true
           }
          },
          {
@@ -38608,30 +40598,508 @@
          },
          {
           "set": {
-           "amends.cloudspire.2": "yes"
+           "amends.cloudspire.1": "yes"
           }
          }
-        ],
-        "else": [
+        ]
+       },
+       {
+        "label": "Not yet",
+        "do": [
          {
-          "say": "",
-          "text": "Lee hasn't got 150 coin. He promises to find it, and Elder Pasang agrees to wait a little longer."
+          "say": "pasang",
+          "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+         },
+         {
+          "set": {
+           "amends.cloudspire.1": "no"
+          }
+         },
+         {
+          "if": {
+           "stage": "g70"
+          },
+          "then": [
+           {
+            "set": {
+             "amends.cloudspire.late": true
+            }
+           }
+          ]
          }
         ]
        }
       ]
-     },
+     }
+    ],
+    "else": [
      {
-      "label": "Not yet",
-      "do": [
+      "if": {
+       "eq": {
+        "kd.own.kite-meadow": "lee"
+       }
+      },
+      "then": [
        {
-        "say": "pasang",
-        "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+        "mood": "sad"
        },
        {
-        "set": {
-         "amends.cloudspire.2": "no"
-        }
+        "say": "",
+        "text": "Elder Pasang has come to the lighthouse. He looks tired, and he doesn't smile."
+       },
+       {
+        "say": "pasang",
+        "text": "\"Lee. You took our land. I didn't think you would. I've come to ask you one thing: why?\""
+       },
+       {
+        "say": "",
+        "text": "This is a chance to make amends. Saying sorry is a start. Giving back what was taken is how sorry becomes real."
+       },
+       {
+        "choose": "Make amends with Cloudspire?",
+        "options": [
+         {
+          "label": "Say sorry, and give back every region of Cloudspire",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
+           },
+           {
+            "say": "pasang",
+            "text": "\"...Thank you. That can't have been easy.\""
+           },
+           {
+            "say": "pasang",
+            "text": "\"Cloudspire will stand with you again.\""
+           },
+           {
+            "set": {
+             "kd.broken.cloudspire": false,
+             "kd.rift.cloudspire": false,
+             "kd.mended.cloudspire": true,
+             "kd.own.cloudspire": "",
+             "kd.was.cloudspire": "",
+             "kd.taken.cloudspire": "",
+             "kd.unrest.cloudspire": "",
+             "kd.own.kite-meadow": "",
+             "kd.was.kite-meadow": "",
+             "kd.taken.kite-meadow": "",
+             "kd.unrest.kite-meadow": "",
+             "kd.grazing.cloudspire": true
+            }
+           },
+           {
+            "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.cloudspire.1": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "pasang",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.cloudspire.1": "no"
+            }
+           },
+           {
+            "if": {
+             "stage": "g70"
+            },
+            "then": [
+             {
+              "set": {
+               "amends.cloudspire.late": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "Elder Pasang has come to the lighthouse. He looks tired, and he doesn't smile."
+       },
+       {
+        "say": "pasang",
+        "text": "\"Lee. You sent soldiers against us. I didn't think you would. I've come to ask you one thing: why?\""
+       },
+       {
+        "say": "",
+        "text": "This is a chance to make amends. Saying sorry is a start. Meaning it is how sorry becomes real."
+       },
+       {
+        "choose": "Make amends with Cloudspire?",
+        "options": [
+         {
+          "label": "Say sorry, and mean it",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
+           },
+           {
+            "say": "pasang",
+            "text": "\"...Thank you. That can't have been easy.\""
+           },
+           {
+            "say": "pasang",
+            "text": "\"Cloudspire will stand with you again.\""
+           },
+           {
+            "set": {
+             "kd.broken.cloudspire": false,
+             "kd.rift.cloudspire": false,
+             "kd.mended.cloudspire": true,
+             "kd.own.cloudspire": "",
+             "kd.was.cloudspire": "",
+             "kd.taken.cloudspire": "",
+             "kd.unrest.cloudspire": "",
+             "kd.own.kite-meadow": "",
+             "kd.was.kite-meadow": "",
+             "kd.taken.kite-meadow": "",
+             "kd.unrest.kite-meadow": "",
+             "kd.grazing.cloudspire": true
+            }
+           },
+           {
+            "toast": "Friends with Cloudspire again."
+           },
+           {
+            "set": {
+             "amends.cloudspire.1": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "pasang",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.cloudspire.1": "no"
+            }
+           },
+           {
+            "if": {
+             "stage": "g70"
+            },
+            "then": [
+             {
+              "set": {
+               "amends.cloudspire.late": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "amends.cloudspire.2": [
+   {
+    "if": {
+     "eq": {
+      "kd.own.cloudspire": "lee"
+     }
+    },
+    "then": [
+     {
+      "mood": "sad"
+     },
+     {
+      "say": "",
+      "text": "On visiting day, Elder Pasang comes to the lighthouse again, and waits by the path."
+     },
+     {
+      "say": "pasang",
+      "text": "\"I've come once more, Lee. Houses in Cloudspire still need mending since you took our land.\""
+     },
+     {
+      "say": "",
+      "text": "A second chance to make amends. Lee could say sorry, give back Cloudspire's regions, and pay 150 coin to mend what broke."
+     },
+     {
+      "choose": "Make amends with Cloudspire?",
+      "options": [
+       {
+        "label": "Say sorry, give back Cloudspire's regions, and pay 150 coin",
+        "do": [
+         {
+          "pay": 150,
+          "then": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
+           },
+           {
+            "say": "pasang",
+            "text": "\"Thank you, Lee. We'll rebuild together.\""
+           },
+           {
+            "set": {
+             "kd.broken.cloudspire": false,
+             "kd.rift.cloudspire": false,
+             "kd.mended.cloudspire": true,
+             "kd.own.cloudspire": "",
+             "kd.was.cloudspire": "",
+             "kd.taken.cloudspire": "",
+             "kd.unrest.cloudspire": "",
+             "kd.own.kite-meadow": "",
+             "kd.was.kite-meadow": "",
+             "kd.taken.kite-meadow": "",
+             "kd.unrest.kite-meadow": "",
+             "kd.grazing.cloudspire": true
+            }
+           },
+           {
+            "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.cloudspire.2": "yes"
+            }
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "Lee hasn't got 150 coin. He promises to find it, and Elder Pasang agrees to wait a little longer."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Not yet",
+        "do": [
+         {
+          "say": "pasang",
+          "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+         },
+         {
+          "set": {
+           "amends.cloudspire.2": "no"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "eq": {
+        "kd.own.kite-meadow": "lee"
+       }
+      },
+      "then": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "On visiting day, Elder Pasang comes to the lighthouse again, and waits by the path."
+       },
+       {
+        "say": "pasang",
+        "text": "\"I've come once more, Lee. Houses in Cloudspire still need mending since you took our land.\""
+       },
+       {
+        "say": "",
+        "text": "A second chance to make amends. Lee could say sorry, give back Cloudspire's regions, and pay 150 coin to mend what broke."
+       },
+       {
+        "choose": "Make amends with Cloudspire?",
+        "options": [
+         {
+          "label": "Say sorry, give back Cloudspire's regions, and pay 150 coin",
+          "do": [
+           {
+            "pay": 150,
+            "then": [
+             {
+              "mood": "tender"
+             },
+             {
+              "say": "rhea",
+              "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
+             },
+             {
+              "say": "pasang",
+              "text": "\"Thank you, Lee. We'll rebuild together.\""
+             },
+             {
+              "set": {
+               "kd.broken.cloudspire": false,
+               "kd.rift.cloudspire": false,
+               "kd.mended.cloudspire": true,
+               "kd.own.cloudspire": "",
+               "kd.was.cloudspire": "",
+               "kd.taken.cloudspire": "",
+               "kd.unrest.cloudspire": "",
+               "kd.own.kite-meadow": "",
+               "kd.was.kite-meadow": "",
+               "kd.taken.kite-meadow": "",
+               "kd.unrest.kite-meadow": "",
+               "kd.grazing.cloudspire": true
+              }
+             },
+             {
+              "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
+             },
+             {
+              "set": {
+               "amends.cloudspire.2": "yes"
+              }
+             }
+            ],
+            "else": [
+             {
+              "say": "",
+              "text": "Lee hasn't got 150 coin. He promises to find it, and Elder Pasang agrees to wait a little longer."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "pasang",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.cloudspire.2": "no"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "On visiting day, Elder Pasang comes to the lighthouse again, and waits by the path."
+       },
+       {
+        "say": "pasang",
+        "text": "\"I've come once more, Lee. Houses in Cloudspire still need mending since you sent soldiers against us.\""
+       },
+       {
+        "say": "",
+        "text": "A second chance to make amends. Lee could say sorry and pay 150 coin to mend what broke."
+       },
+       {
+        "choose": "Make amends with Cloudspire?",
+        "options": [
+         {
+          "label": "Say sorry and pay 150 coin",
+          "do": [
+           {
+            "pay": 150,
+            "then": [
+             {
+              "mood": "tender"
+             },
+             {
+              "say": "rhea",
+              "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
+             },
+             {
+              "say": "pasang",
+              "text": "\"Thank you, Lee. We'll rebuild together.\""
+             },
+             {
+              "set": {
+               "kd.broken.cloudspire": false,
+               "kd.rift.cloudspire": false,
+               "kd.mended.cloudspire": true,
+               "kd.own.cloudspire": "",
+               "kd.was.cloudspire": "",
+               "kd.taken.cloudspire": "",
+               "kd.unrest.cloudspire": "",
+               "kd.own.kite-meadow": "",
+               "kd.was.kite-meadow": "",
+               "kd.taken.kite-meadow": "",
+               "kd.unrest.kite-meadow": "",
+               "kd.grazing.cloudspire": true
+              }
+             },
+             {
+              "toast": "Friends with Cloudspire again."
+             },
+             {
+              "set": {
+               "amends.cloudspire.2": "yes"
+              }
+             }
+            ],
+            "else": [
+             {
+              "say": "",
+              "text": "Lee hasn't got 150 coin. He promises to find it, and Elder Pasang agrees to wait a little longer."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Not yet",
+          "do": [
+           {
+            "say": "pasang",
+            "text": "\"Then I'll go. I hope you change your mind, Lee.\""
+           },
+           {
+            "set": {
+             "amends.cloudspire.2": "no"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -38640,77 +41108,256 @@
   ],
   "amends.cloudspire.3": [
    {
-    "mood": "sad"
-   },
-   {
-    "say": "",
-    "text": "The night before the battle, Elder Pasang walks into the camp alone."
-   },
-   {
-    "say": "pasang",
-    "text": "\"Tomorrow you fight the Gloam, and Cloudspire isn't with you. I came to see if that's really how it has to be.\""
-   },
-   {
-    "say": "",
-    "text": "This is the last chance to make amends before the battle. If Lee says no, Cloudspire won't march with him."
-   },
-   {
-    "choose": "Make amends with Cloudspire?",
-    "options": [
+    "if": {
+     "eq": {
+      "kd.own.cloudspire": "lee"
+     }
+    },
+    "then": [
      {
-      "label": "Say sorry, give back Cloudspire's regions, and ask them to stand with you",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "rhea",
-        "text": "\"I'm sorry. I shouldn't have marched into Cloudspire. I want to put it right.\""
-       },
-       {
-        "say": "rhea",
-        "text": "\"We need each other. Tomorrow most of all.\""
-       },
-       {
-        "say": "pasang",
-        "text": "\"Then Cloudspire marches with you, under your banner. Like before.\""
-       },
-       {
-        "set": {
-         "kd.broken.cloudspire": false,
-         "kd.rift.cloudspire": false,
-         "kd.mended.cloudspire": true,
-         "kd.own.cloudspire": "",
-         "kd.was.cloudspire": "",
-         "kd.taken.cloudspire": "",
-         "kd.unrest.cloudspire": "",
-         "kd.own.kite-meadow": "",
-         "kd.was.kite-meadow": "",
-         "kd.taken.kite-meadow": "",
-         "kd.unrest.kite-meadow": ""
-        }
-       },
-       {
-        "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
-       },
-       {
-        "set": {
-         "amends.cloudspire.3": "yes"
-        }
-       }
-      ]
+      "mood": "sad"
      },
      {
-      "label": "No",
-      "do": [
+      "say": "",
+      "text": "The night before the battle, Elder Pasang walks into the camp alone."
+     },
+     {
+      "say": "pasang",
+      "text": "\"Tomorrow you fight the Gloam, and Cloudspire isn't with you. I came to see if that's really how it has to be.\""
+     },
+     {
+      "say": "",
+      "text": "This is the last chance to make amends before the battle. If Lee says no, Cloudspire won't march with him."
+     },
+     {
+      "choose": "Make amends with Cloudspire?",
+      "options": [
        {
-        "say": "pasang",
-        "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+        "label": "Say sorry, give back Cloudspire's regions, and ask them to stand with you",
+        "do": [
+         {
+          "mood": "tender"
+         },
+         {
+          "say": "rhea",
+          "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
+         },
+         {
+          "say": "rhea",
+          "text": "\"We need each other. Tomorrow most of all.\""
+         },
+         {
+          "say": "pasang",
+          "text": "\"Then Cloudspire marches with you, under your banner. Like before.\""
+         },
+         {
+          "set": {
+           "kd.broken.cloudspire": false,
+           "kd.rift.cloudspire": false,
+           "kd.mended.cloudspire": true,
+           "kd.own.cloudspire": "",
+           "kd.was.cloudspire": "",
+           "kd.taken.cloudspire": "",
+           "kd.unrest.cloudspire": "",
+           "kd.own.kite-meadow": "",
+           "kd.was.kite-meadow": "",
+           "kd.taken.kite-meadow": "",
+           "kd.unrest.kite-meadow": "",
+           "kd.grazing.cloudspire": true
+          }
+         },
+         {
+          "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
+         },
+         {
+          "set": {
+           "amends.cloudspire.3": "yes"
+          }
+         }
+        ]
        },
        {
-        "set": {
-         "amends.cloudspire.3": "no"
-        }
+        "label": "No",
+        "do": [
+         {
+          "say": "pasang",
+          "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+         },
+         {
+          "set": {
+           "amends.cloudspire.3": "no"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "eq": {
+        "kd.own.kite-meadow": "lee"
+       }
+      },
+      "then": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "The night before the battle, Elder Pasang walks into the camp alone."
+       },
+       {
+        "say": "pasang",
+        "text": "\"Tomorrow you fight the Gloam, and Cloudspire isn't with you. I came to see if that's really how it has to be.\""
+       },
+       {
+        "say": "",
+        "text": "This is the last chance to make amends before the battle. If Lee says no, Cloudspire won't march with him."
+       },
+       {
+        "choose": "Make amends with Cloudspire?",
+        "options": [
+         {
+          "label": "Say sorry, give back Cloudspire's regions, and ask them to stand with you",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"We need each other. Tomorrow most of all.\""
+           },
+           {
+            "say": "pasang",
+            "text": "\"Then Cloudspire marches with you, under your banner. Like before.\""
+           },
+           {
+            "set": {
+             "kd.broken.cloudspire": false,
+             "kd.rift.cloudspire": false,
+             "kd.mended.cloudspire": true,
+             "kd.own.cloudspire": "",
+             "kd.was.cloudspire": "",
+             "kd.taken.cloudspire": "",
+             "kd.unrest.cloudspire": "",
+             "kd.own.kite-meadow": "",
+             "kd.was.kite-meadow": "",
+             "kd.taken.kite-meadow": "",
+             "kd.unrest.kite-meadow": "",
+             "kd.grazing.cloudspire": true
+            }
+           },
+           {
+            "toast": "Friends with Cloudspire again. Every region of Cloudspire Lee held has been given back."
+           },
+           {
+            "set": {
+             "amends.cloudspire.3": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "No",
+          "do": [
+           {
+            "say": "pasang",
+            "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+           },
+           {
+            "set": {
+             "amends.cloudspire.3": "no"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "mood": "sad"
+       },
+       {
+        "say": "",
+        "text": "The night before the battle, Elder Pasang walks into the camp alone."
+       },
+       {
+        "say": "pasang",
+        "text": "\"Tomorrow you fight the Gloam, and Cloudspire isn't with you. I came to see if that's really how it has to be.\""
+       },
+       {
+        "say": "",
+        "text": "This is the last chance to make amends before the battle. If Lee says no, Cloudspire won't march with him."
+       },
+       {
+        "choose": "Make amends with Cloudspire?",
+        "options": [
+         {
+          "label": "Say sorry, and ask them to stand with you",
+          "do": [
+           {
+            "mood": "tender"
+           },
+           {
+            "say": "rhea",
+            "text": "\"I'm sorry. I shouldn't have marched on Cloudspire. I want to put it right.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"We need each other. Tomorrow most of all.\""
+           },
+           {
+            "say": "pasang",
+            "text": "\"Then Cloudspire marches with you, under your banner. Like before.\""
+           },
+           {
+            "set": {
+             "kd.broken.cloudspire": false,
+             "kd.rift.cloudspire": false,
+             "kd.mended.cloudspire": true,
+             "kd.own.cloudspire": "",
+             "kd.was.cloudspire": "",
+             "kd.taken.cloudspire": "",
+             "kd.unrest.cloudspire": "",
+             "kd.own.kite-meadow": "",
+             "kd.was.kite-meadow": "",
+             "kd.taken.kite-meadow": "",
+             "kd.unrest.kite-meadow": "",
+             "kd.grazing.cloudspire": true
+            }
+           },
+           {
+            "toast": "Friends with Cloudspire again."
+           },
+           {
+            "set": {
+             "amends.cloudspire.3": "yes"
+            }
+           }
+          ]
+         },
+         {
+          "label": "No",
+          "do": [
+           {
+            "say": "pasang",
+            "text": "\"Then I'll go home. Good luck tomorrow, Lee. I mean that.\""
+           },
+           {
+            "set": {
+             "amends.cloudspire.3": "no"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      }

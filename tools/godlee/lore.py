@@ -18,7 +18,7 @@ SPECIES = json.load(open(os.path.join(ROOT, "data", "kith", "species.json")))["s
 
 FAMILIES = {
     "reedcat": dict(name="Thornpups", lore="Small hunters with a coat of soft spines that stand up when they're cross. Haloria's oldest story says the first thornpup slept in a rose bush to keep warm, and woke up prickly. Raised kindly, they're as soft as kittens and follow their friends everywhere.",
-                    real="Real cats can swivel each ear on its own, so they can listen in two directions at once."),
+                    real="Real cats and foxes can swivel each ear on its own, so they can listen in two directions at once."),
     "wadeskin": dict(name="Pond hoppers", lore="Smooth, damp critters of ponds, ditches and puddles. They hatch in water and climb out on legs later. Fishermen say a pond with a hopper in it never goes stagnant, because hoppers eat every bit of rotting weed.",
                      real="Real newts can grow back a lost leg or tail, bones and all, and even parts of their eyes."),
     "mistwing": dict(name="Puffwings", lore="Fluffy, cross little fliers that ride warm air up the cliffs without flapping. They nest in flocks and argue all day long. A puffwing that trusts you will ride on your hat and pretend it was its idea.",
