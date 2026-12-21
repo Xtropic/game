@@ -808,9 +808,11 @@ export class ExploreScene implements Scene, StoryHost {
     const walking = this.followers.map((x) => x.id), together = walking.length === list.length && list.every((x) => walking.includes(x));
     const next = was ? list.filter((x) => x !== id) : [...list, id];
     f.party = next.join(",");
-    if (together) this.follow(next);
+    const st = Number(String(f.stage ?? "").slice(1)) || 0, apart = st >= 70 && st <= 92; // Parts 7-9: the story has split them up
+    if (together || !apart) this.follow(next);
     this.save("auto"); sfx.pickup();
     if (was) return `${name} rests at the lighthouse.`;
+    if (apart && !together) return `${name} will travel with Lee once he's back with his friends.`;
     return `${name} travels with Lee${critter ? "" : " and fights beside him"}!`;
   }
 
