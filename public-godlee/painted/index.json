@@ -223,6 +223,26 @@
     "file": "wellbroken.webp",
     "h": 1.3,
     "still": true
+   },
+   "rc-eagler": {
+    "file": "rc-eagler.webp",
+    "h": 1.85
+   },
+   "rc-founder": {
+    "file": "rc-founder.webp",
+    "h": 1.85
+   },
+   "rc-herder": {
+    "file": "rc-herder.webp",
+    "h": 1.85
+   },
+   "rc-kiteboy": {
+    "file": "rc-kiteboy.webp",
+    "h": 1.85
+   },
+   "rc-tashi": {
+    "file": "rc-tashi.webp",
+    "h": 1.85
    }
   }
  },

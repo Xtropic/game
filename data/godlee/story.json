@@ -3607,7 +3607,7 @@
              }
             },
             {
-             "toast": "Hekla joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Hekla joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -3636,7 +3636,7 @@
                  }
                 },
                 {
-                 "toast": "Hekla joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Hekla joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -3807,7 +3807,7 @@
              }
             },
             {
-             "toast": "Gardener Roya joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Gardener Roya joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -3845,7 +3845,7 @@
                  }
                 },
                 {
-                 "toast": "Gardener Roya joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Gardener Roya joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -3973,7 +3973,7 @@
            }
           },
           {
-           "toast": "Ice-keeper Bahram joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Ice-keeper Bahram joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -4002,7 +4002,7 @@
                }
               },
               {
-               "toast": "Ice-keeper Bahram joins! Choose who travels with Lee in Menu > Party."
+               "toast": "Ice-keeper Bahram joins the lighthouse! Menu > Party: choose who travels with Lee."
               }
              ]
             },
@@ -4070,7 +4070,7 @@
                  }
                 },
                 {
-                 "toast": "Ice-keeper Bahram joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Ice-keeper Bahram joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -4180,7 +4180,7 @@
            }
           },
           {
-           "toast": "Old Saran joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Old Saran joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -4228,7 +4228,7 @@
        ],
        "else": [
         {
-         "choose": "Old Saran might join the lighthouse. Ask?",
+         "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
          "options": [
           {
            "label": "Ask Old Saran to join the lighthouse",
@@ -4248,34 +4248,24 @@
            ]
           },
           {
+           "label": "Look at what's for sale",
+           "do": [
+            {
+             "shop": "gl-frost"
+            }
+           ]
+          },
+          {
            "label": "Just chat",
            "do": [
             {
-             "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
-             "options": [
-              {
-               "label": "Look at what's for sale",
-               "do": [
-                {
-                 "shop": "gl-frost"
-                }
-               ]
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "run": "flFish"
-                }
-               ]
-              },
-              {
-               "label": "Not now",
-               "do": []
-              }
-             ]
+             "run": "flFish"
             }
            ]
+          },
+          {
+           "label": "Not now",
+           "do": []
           }
          ]
         }
@@ -4319,7 +4309,7 @@
    "map": "gl-frozenlake",
    "x": 26,
    "y": 6,
-   "look": "fisher",
+   "look": "rc-eagler",
    "talk": [
     {
      "if": {
@@ -4347,7 +4337,7 @@
            }
           },
           {
-           "toast": "Bolat joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Bolat joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -4460,7 +4450,7 @@
            }
           },
           {
-           "toast": "Solongo joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Solongo joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -4592,7 +4582,7 @@
                }
               },
               {
-               "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+               "toast": "Old Mother Hesketh joins the lighthouse! Menu > Party: choose who travels with Lee."
               }
              ],
              "else": [
@@ -4630,7 +4620,7 @@
                    }
                   },
                   {
-                   "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+                   "toast": "Old Mother Hesketh joins the lighthouse! Menu > Party: choose who travels with Lee."
                   }
                  ]
                 },
@@ -4758,7 +4748,7 @@
              }
             },
             {
-             "toast": "Farmer Pike joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Farmer Pike joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -4894,7 +4884,7 @@
              }
             },
             {
-             "toast": "Lock-keeper Nell joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Lock-keeper Nell joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -4932,7 +4922,7 @@
                  }
                 },
                 {
-                 "toast": "Lock-keeper Nell joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Lock-keeper Nell joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -5032,7 +5022,7 @@
    "map": "gl-lowerworks",
    "x": 7,
    "y": 9,
-   "look": "riveter",
+   "look": "rc-founder",
    "talk": [
     {
      "if": {
@@ -5065,7 +5055,7 @@
              }
             },
             {
-             "toast": "Big Ada joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Big Ada joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -5103,7 +5093,7 @@
                  }
                 },
                 {
-                 "toast": "Big Ada joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Big Ada joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -5275,7 +5265,7 @@
              }
             },
             {
-             "toast": "Reef keeper Kai joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Reef keeper Kai joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -5313,7 +5303,7 @@
                  }
                 },
                 {
-                 "toast": "Reef keeper Kai joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Reef keeper Kai joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -5470,7 +5460,7 @@
            }
           },
           {
-           "toast": "Brother Lungten joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Brother Lungten joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -5517,7 +5507,7 @@
                }
               },
               {
-               "toast": "Brother Lungten joins! Choose who travels with Lee in Menu > Party."
+               "toast": "Brother Lungten joins the lighthouse! Menu > Party: choose who travels with Lee."
               }
              ]
             }
@@ -5585,7 +5575,7 @@
                  }
                 },
                 {
-                 "toast": "Brother Lungten joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Brother Lungten joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               }
@@ -5653,7 +5643,7 @@
              }
             },
             {
-             "toast": "Sonam joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Sonam joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -5682,7 +5672,7 @@
                  }
                 },
                 {
-                 "toast": "Sonam joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Sonam joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -5778,7 +5768,7 @@
    "map": "gl-terraces",
    "x": 26,
    "y": 6,
-   "look": "fisher",
+   "look": "rc-herder",
    "talk": [
     {
      "if": {
@@ -5806,7 +5796,7 @@
            }
           },
           {
-           "toast": "Dorji joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Dorji joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -5940,7 +5930,7 @@
              }
             },
             {
-             "toast": "Brother Tenzin joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Brother Tenzin joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -5987,7 +5977,7 @@
                  }
                 },
                 {
-                 "toast": "Brother Tenzin joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Brother Tenzin joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               }
@@ -6058,7 +6048,7 @@
                      }
                     },
                     {
-                     "toast": "Brother Tenzin joins! Choose who travels with Lee in Menu > Party."
+                     "toast": "Brother Tenzin joins the lighthouse! Menu > Party: choose who travels with Lee."
                     }
                    ]
                   }
@@ -6168,7 +6158,7 @@
                        }
                       },
                       {
-                       "toast": "Brother Tenzin joins! Choose who travels with Lee in Menu > Party."
+                       "toast": "Brother Tenzin joins the lighthouse! Menu > Party: choose who travels with Lee."
                       }
                      ]
                     }
@@ -6227,7 +6217,7 @@
    "map": "gl-kitemeadow",
    "x": 8,
    "y": 6,
-   "look": "fisher",
+   "look": "rc-tashi",
    "talk": [
     {
      "if": {
@@ -6255,7 +6245,7 @@
            }
           },
           {
-           "toast": "Champion Tashi joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Champion Tashi joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -6327,7 +6317,7 @@
    "map": "gl-kitemeadow",
    "x": 9,
    "y": 8,
-   "look": "kid",
+   "look": "rc-kiteboy",
    "talk": [
     {
      "if": {
@@ -6360,7 +6350,7 @@
              }
             },
             {
-             "toast": "Pema joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Pema joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -6398,7 +6388,7 @@
                  }
                 },
                 {
-                 "toast": "Pema joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Pema joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -6526,7 +6516,7 @@
            }
           },
           {
-           "toast": "Yangchen joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Yangchen joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -6670,7 +6660,7 @@
              }
             },
             {
-             "toast": "Mo joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Mo joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -6699,7 +6689,7 @@
                  }
                 },
                 {
-                 "toast": "Mo joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Mo joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -6779,7 +6769,7 @@
                      }
                     },
                     {
-                     "toast": "Mo joins! Choose who travels with Lee in Menu > Party."
+                     "toast": "Mo joins the lighthouse! Menu > Party: choose who travels with Lee."
                     }
                    ]
                   },
@@ -6903,7 +6893,7 @@
                        }
                       },
                       {
-                       "toast": "Mo joins! Choose who travels with Lee in Menu > Party."
+                       "toast": "Mo joins the lighthouse! Menu > Party: choose who travels with Lee."
                       }
                      ]
                     },
@@ -7211,7 +7201,7 @@
              }
             },
             {
-             "toast": "Miller Dunn joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Miller Dunn joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -7249,7 +7239,7 @@
                  }
                 },
                 {
-                 "toast": "Miller Dunn joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Miller Dunn joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -7450,7 +7440,7 @@
            }
           },
           {
-           "toast": "Haldis joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Haldis joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -7478,7 +7468,7 @@
              }
             },
             {
-             "toast": "Haldis joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Haldis joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -7544,7 +7534,7 @@
                }
               },
               {
-               "toast": "Haldis joins! Choose who travels with Lee in Menu > Party."
+               "toast": "Haldis joins the lighthouse! Menu > Party: choose who travels with Lee."
               }
              ],
              "else": [
@@ -7645,12 +7635,12 @@
              }
             },
             {
-             "toast": "Moss joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Moss joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
             {
-             "choose": "Moss points at the yellow crust. \"Remember what lichen is?\"",
+             "choose": "Moss points at the yellow crust on the rock. \"Bet you can't tell me what lichen is.\"",
              "options": [
               {
                "label": "Bird droppings, gone hard",
@@ -7683,7 +7673,7 @@
                  }
                 },
                 {
-                 "toast": "Moss joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Moss joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -9079,7 +9069,7 @@
            }
           },
           {
-           "toast": "Postwoman Peg joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Postwoman Peg joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -9187,7 +9177,7 @@
              }
             },
             {
-             "toast": "Fizz joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Fizz joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -9225,7 +9215,7 @@
                  }
                 },
                 {
-                 "toast": "Fizz joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Fizz joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -9343,7 +9333,7 @@
            }
           },
           {
-           "toast": "Net-mender Oona joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Net-mender Oona joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -9451,7 +9441,7 @@
              }
             },
             {
-             "toast": "Katla joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Katla joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -9480,7 +9470,7 @@
                  }
                 },
                 {
-                 "toast": "Katla joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Katla joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -9607,7 +9597,7 @@
            }
           },
           {
-           "toast": "Star-reader Nasrin joins! Choose who travels with Lee in Menu > Party."
+           "toast": "Star-reader Nasrin joins the lighthouse! Menu > Party: choose who travels with Lee."
           }
          ],
          "else": [
@@ -9636,7 +9626,7 @@
                }
               },
               {
-               "toast": "Star-reader Nasrin joins! Choose who travels with Lee in Menu > Party."
+               "toast": "Star-reader Nasrin joins the lighthouse! Menu > Party: choose who travels with Lee."
               }
              ]
             },
@@ -9704,7 +9694,7 @@
                  }
                 },
                 {
-                 "toast": "Star-reader Nasrin joins! Choose who travels with Lee in Menu > Party."
+                 "toast": "Star-reader Nasrin joins the lighthouse! Menu > Party: choose who travels with Lee."
                 }
                ]
               },
@@ -9799,7 +9789,7 @@
              }
             },
             {
-             "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
+             "toast": "Bramble joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
@@ -9831,7 +9821,7 @@
                    }
                   },
                   {
-                   "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
+                   "toast": "Bramble joins the lighthouse! Menu > Party: choose who travels with Lee."
                   }
                  ],
                  "else": [
@@ -9905,7 +9895,7 @@
                      }
                     },
                     {
-                     "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
+                     "toast": "Bramble joins the lighthouse! Menu > Party: choose who travels with Lee."
                     }
                    ],
                    "else": [
@@ -9981,7 +9971,7 @@
      "recruited.tashi"
     ]
    },
-   "name": "Something growling"
+   "name": "For Tashi: critters here"
   },
   {
    "id": "q-kiteboy-find",
@@ -10004,7 +9994,7 @@
      "recruited.kiteboy"
     ]
    },
-   "name": "Something here"
+   "name": "For Pema: look here"
   },
   {
    "id": "q-founder-find",
@@ -10027,7 +10017,7 @@
      "recruited.founder"
     ]
    },
-   "name": "Something here"
+   "name": "For Ada: look here"
   },
   {
    "id": "q-reefkeeper-fight",
@@ -10050,7 +10040,7 @@
      "recruited.reefkeeper"
     ]
    },
-   "name": "Something growling"
+   "name": "For Kai: critters here"
   },
   {
    "id": "q-eagler-find",
@@ -10073,7 +10063,7 @@
      "recruited.eagler"
     ]
    },
-   "name": "Something here"
+   "name": "For Bolat: look here"
   },
   {
    "id": "q-herder-find",
@@ -10096,7 +10086,7 @@
      "recruited.herder"
     ]
    },
-   "name": "Something here"
+   "name": "For Dorji: look here"
   },
   {
    "id": "q-beachkid-find",
@@ -10119,7 +10109,7 @@
      "recruited.beachkid"
     ]
    },
-   "name": "Something here"
+   "name": "For Hekla: look here"
   },
   {
    "id": "q-roya-find",
@@ -10142,7 +10132,7 @@
      "recruited.roya"
     ]
    },
-   "name": "Something here"
+   "name": "For Roya: look here"
   },
   {
    "id": "q-saran-fight",
@@ -10165,7 +10155,7 @@
      "recruited.saran"
     ]
    },
-   "name": "Something growling"
+   "name": "For Saran: critters here"
   },
   {
    "id": "q-hesketh-find",
@@ -10188,7 +10178,7 @@
      "recruited.hesketh"
     ]
    },
-   "name": "Something here"
+   "name": "For Hesketh: look here"
   },
   {
    "id": "q-pike-fight",
@@ -10211,7 +10201,7 @@
      "recruited.pike"
     ]
    },
-   "name": "Something growling"
+   "name": "For Pike: critters here"
   },
   {
    "id": "q-nell-find",
@@ -10234,7 +10224,7 @@
      "recruited.nell"
     ]
    },
-   "name": "Something here"
+   "name": "For Nell: look here"
   },
   {
    "id": "q-sonam-find",
@@ -10257,7 +10247,7 @@
      "recruited.sonam"
     ]
    },
-   "name": "Something here"
+   "name": "For Sonam: look here"
   },
   {
    "id": "q-dunn-fight",
@@ -10280,7 +10270,7 @@
      "recruited.dunn"
     ]
    },
-   "name": "Something growling"
+   "name": "For Dunn: critters here"
   },
   {
    "id": "q-moss-find",
@@ -10303,7 +10293,7 @@
      "recruited.moss"
     ]
    },
-   "name": "Something here"
+   "name": "For Moss: look here"
   },
   {
    "id": "q-peg-find",
@@ -10326,7 +10316,7 @@
      "recruited.peg"
     ]
    },
-   "name": "Something here"
+   "name": "For Peg: look here"
   },
   {
    "id": "q-fizz-fight",
@@ -10349,7 +10339,7 @@
      "recruited.fizz"
     ]
    },
-   "name": "Something growling"
+   "name": "For Fizz: critters here"
   },
   {
    "id": "q-oona-find",
@@ -10372,7 +10362,7 @@
      "recruited.oona"
     ]
    },
-   "name": "Something here"
+   "name": "For Oona: look here"
   },
   {
    "id": "q-katla-fight",
@@ -10395,7 +10385,7 @@
      "recruited.katla"
     ]
    },
-   "name": "Something growling"
+   "name": "For Katla: critters here"
   },
   {
    "id": "q-solongo-fight",
@@ -10418,7 +10408,7 @@
      "recruited.solongo"
     ]
    },
-   "name": "Something growling"
+   "name": "For Solongo: critters here"
   },
   {
    "id": "q-yangchen-fight",
@@ -10441,7 +10431,7 @@
      "recruited.yangchen"
     ]
    },
-   "name": "Something growling"
+   "name": "For Yangchen: critters here"
   },
   {
    "id": "q-crumb-0",
@@ -17044,7 +17034,7 @@
    },
    {
     "say": "",
-    "text": "Next, Mr Pottle. He doesn't throw his lantern. He ties it to a balloon, lets go of the lantern, and floats gently up on tiptoe holding the balloon instead."
+    "text": "Next, Mr Pottle. He doesn't throw his lantern. He ties his lantern to a big balloon, lets go of the wrong string, and floats gently up on tiptoe holding the balloon. His lantern drifts up on its own."
    },
    {
     "say": "",
@@ -17122,7 +17112,7 @@
    },
    {
     "say": "",
-    "text": "Charlee throws his head back and joins in. Somewhere in the crowd, someone small gives a very satisfied little chuckle."
+    "text": "Charlee throws his head back and joins in. The whole square goes quiet, apart from a seagull."
    },
    {
     "mood": "tension"
@@ -26781,7 +26771,7 @@
    },
    {
     "say": "jude",
-    "text": "\"Never trusted the fellow, Mummy.\""
+    "text": "\"Never trusted that Kade fellow, Mummy. Shifty eyebrows.\""
    },
    {
     "say": "mum",
@@ -33363,7 +33353,7 @@
     }
    },
    {
-    "toast": "Mrs Crumb joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Mrs Crumb joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.clem.1": [
@@ -33389,13 +33379,13 @@
     }
    },
    {
-    "toast": "Well-digger Clem joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Well-digger Clem joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.tock.2": [
    {
     "say": "tock",
-    "text": "\"That engine hadn't turned in a month. You got it going with a bucket and a brain.\""
+    "text": "\"That engine hadn't turned in a month. You got it going with a pipe for a lever and a lot of brain.\""
    },
    {
     "say": "tock",
@@ -33415,7 +33405,7 @@
     }
    },
    {
-    "toast": "Stoker Tock joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Stoker Tock joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.wren.3": [
@@ -33437,13 +33427,13 @@
     }
    },
    {
-    "toast": "Keeper Wren joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Keeper Wren joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.flick.4": [
    {
     "say": "flick",
-    "text": "\"You're the one who raced Kade round the docks! I've been practising ever since.\""
+    "text": "\"You're the one who raced Kade round the spire! I've been practising ever since.\""
    },
    {
     "say": "flick",
@@ -33459,7 +33449,7 @@
     }
    },
    {
-    "toast": "Flick joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Flick joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.lhamo.5": [
@@ -33481,13 +33471,13 @@
     }
    },
    {
-    "toast": "Master Lhamo joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Master Lhamo joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.gale.6": [
    {
     "say": "",
-    "text": "A sailor in a patched grey coat is waiting by the door. The grey badge has been unpicked from the collar."
+    "text": "A sailor in a patched grey coat is waiting on the grass by the path. The grey badge has been unpicked from the collar."
    },
    {
     "say": "gale",
@@ -33503,13 +33493,13 @@
     }
    },
    {
-    "toast": "Gale joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Gale joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.gale.7": [
    {
     "say": "",
-    "text": "A sailor in a patched grey coat is waiting by the door. The grey badge has been unpicked from the collar."
+    "text": "A sailor in a patched grey coat is waiting on the grass by the path. The grey badge has been unpicked from the collar."
    },
    {
     "say": "gale",
@@ -33525,13 +33515,13 @@
     }
    },
    {
-    "toast": "Gale joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Gale joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.bjarki.8": [
    {
     "say": "bjarki",
-    "text": "\"I had the Gloom sniffles! I sneezed my hat into the hot spring. Twice!\""
+    "text": "\"I had the grey sniffles! I sneezed my hat into the hot spring. Twice!\""
    },
    {
     "say": "bjarki",
@@ -33551,7 +33541,7 @@
     }
    },
    {
-    "toast": "Bjarki joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Bjarki joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.sigga.9": [
@@ -33573,7 +33563,7 @@
     }
    },
    {
-    "toast": "Spring-keeper Sigga joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Spring-keeper Sigga joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.shirin.10": [
@@ -33595,7 +33585,7 @@
     }
    },
    {
-    "toast": "Caravan-master Shirin joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Caravan-master Shirin joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.kaveh.11": [
@@ -33617,7 +33607,7 @@
     }
    },
    {
-    "toast": "Old Kaveh joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Old Kaveh joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.temur.12": [
@@ -33639,13 +33629,13 @@
     }
    },
    {
-    "toast": "Temur joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Temur joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.fenwick.13": [
    {
     "say": "",
-    "text": "A trooper in grey stands to attention by the door. There is a daisy tied to her baton."
+    "text": "A trooper in grey stands to attention on the grass by the path. There is a daisy tied to her baton."
    },
    {
     "say": "fenwick",
@@ -33661,7 +33651,7 @@
     }
    },
    {
-    "toast": "Sergeant Fenwick joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Sergeant Fenwick joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.tam.14": [
@@ -33683,7 +33673,7 @@
     }
    },
    {
-    "toast": "Tam joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Tam joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "story.bertram.15": [
@@ -33709,7 +33699,7 @@
     }
    },
    {
-    "toast": "Big Bertram joins! Choose who travels with Lee in Menu > Party."
+    "toast": "Big Bertram joins the lighthouse! Menu > Party: choose who travels with Lee."
    }
   ],
   "hqWorks": [

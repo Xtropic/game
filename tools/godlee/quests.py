@@ -10,7 +10,8 @@ Two ways in, besides the council chairs and the story friends in company.py:
 Called from part1.py after the critters (the quest fights copy their wild battles) and before company.py.
 Facts must be true. Nothing here hints at what comes later.
 """
-from critters import spot_on
+import json, os
+from critters import spot_on, MAPS
 from company import COMPANY, stages
 
 HQ = stages(30, 69) + stages(100, 110)  # when Lee can sail about (hq.py HQ_STAGES)
@@ -78,7 +79,7 @@ QUESTS = {
                "Right. The brook does all the work. I just do the grumbling.", "No, no. Look at the brook.")]),
     "moss": ("Prove you're a climber, not a kite on legs. I dropped my chalk bag somewhere up here.",
              [("find", SR, "a little bag of chalk", "Climbers dust their hands with chalk so sweat doesn't make them slip.", "Find Moss's chalk bag on Skyreef."),
-              ("quiz", "Moss points at the yellow crust. \"Remember what lichen is?\"", "A fungus and an alga living together", "A kind of moss", "Bird droppings, gone hard",
+              ("quiz", "Moss points at the yellow crust on the rock. \"Bet you can't tell me what lichen is.\"", "A fungus and an alga living together", "A kind of moss", "Bird droppings, gone hard",
                "YES. Two living things sharing one house. Nobody steps on the yellow.", "NO. And don't step on it while you think.")]),
     "haldis": ("Mend the bridge to the bird stack first. Then I'll know you can tie a knot I'd trust.",
                [("story", "glSkyBridge", "Help Haldis mend the bird-stack bridge on Skyreef.")]),
@@ -134,19 +135,19 @@ STORY = [
          ("crumb", "An army marches on its stomach, and so does a lighthouse. I'm coming to cook for you all."), ("", "Mrs Crumb packs eleven rolling pins. Nobody asks why.")]),
     dict(id="clem", map=GV, flag="glNeedle", st=after(32), lines=[("clem", "When Greyford went grey, I sat by my well for days and forgot why I'd dug it."),
          ("clem", "Then you came, and the colour came back. I still can't find my other boot, mind."), ("rhea", "It's on your head."), ("clem", "...So it is. A lighthouse needs a well-digger. I'm coming.")]),
-    dict(id="tock", map=CH, flag="glEngine", st=after(34), lines=[("tock", "That engine hadn't turned in a month. You got it going with a bucket and a brain."),
+    dict(id="tock", map=CH, flag="glEngine", st=after(34), lines=[("tock", "That engine hadn't turned in a month. You got it going with a pipe for a lever and a lot of brain."),
          ("tock", "I've shovelled for it all my life. It runs itself now. You look like you need a shoveller."), ("rhea", "Can you shovel things that aren't coal?"), ("tock", "Snow, soup, sandbags. Point me at it.")]),
     dict(id="wren", map=CS, flag="glKind", st=after(30), lines=[("wren", "Tilly's new one, a proper Lightkeeper! I hear you keep critters at that lighthouse."),
          ("rhea", "It's mostly a shed with a sign on it."), ("wren", "Then it needs a keeper. Critters breed and train far better when someone knows each one. Lead the way.")]),
-    dict(id="flick", map=CS, flag="glRace", st=after(30), lines=[("flick", "You're the one who raced Kade round the docks! I've been practising ever since."),
+    dict(id="flick", map=CS, flag="glRace", st=after(30), lines=[("flick", "You're the one who raced Kade round the spire! I've been practising ever since."),
          ("flick", "I can steer a sky-boat through a washing line without touching a sock. Mostly."), ("flick", "Take me to your lighthouse. I'll scout from the sky.")]),
     dict(id="lhamo", map=CS, flag="glClashDone", st=after(30), lines=[("lhamo", "Tilly taught me to brew tea when I was smaller than this teapot. She taught me to think, too."),
          ("lhamo", "She says you're her best pupil yet. I'm not jealous. I'm a little bit jealous."), ("lhamo", "Let me teach at your lighthouse. Brains and tea, the way Tilly does it.")]),
-    dict(id="gale", map=LH, flag="glSavedCrew", st=after(49), lines=[("", "A sailor in a patched grey coat is waiting by the door. The grey badge has been unpicked from the collar."),
+    dict(id="gale", map=LH, flag="glSavedCrew", st=after(49), lines=[("", "A sailor in a patched grey coat is waiting on the grass by the path. The grey badge has been unpicked from the collar."),
          ("gale", "You came back for us in the flood. I've thought about it every night since."), ("gale", "I'm done with grey ships. Can a sailor join a lighthouse?")]),
-    dict(id="gale", map=LH, flag="glLeftCrew", st=after(49), lines=[("", "A sailor in a patched grey coat is waiting by the door. The grey badge has been unpicked from the collar."),
+    dict(id="gale", map=LH, flag="glLeftCrew", st=after(49), lines=[("", "A sailor in a patched grey coat is waiting on the grass by the path. The grey badge has been unpicked from the collar."),
          ("gale", "Doldrum's lifeboat fished me out of the sea, and you got a whole town up the ridge. Nobody was lost."), ("gale", "I'm done with grey ships. Can a sailor join a lighthouse?")]),
-    dict(id="bjarki", map=EM, flag="glFairTest", st=after(51), lines=[("bjarki", "I had the Gloom sniffles! I sneezed my hat into the hot spring. Twice!"),
+    dict(id="bjarki", map=EM, flag="glFairTest", st=after(51), lines=[("bjarki", "I had the grey sniffles! I sneezed my hat into the hot spring. Twice!"),
          ("bjarki", "Your fair test found the medicine that really works. Now I'm better, and I'm FAST."), ("rhea", "How fast?"), ("bjarki", "Fast enough to run messages for a lighthouse. Please?")]),
     dict(id="sigga", map=EM, flag="glDebateDone", st=after(53), lines=[("sigga", "Forty years our clans argued over that spring. You got them asking questions instead of shouting."),
          ("sigga", "Grimma and Bolli are sharing the big pool now. In turns. It's a start."), ("sigga", "The springs can spare one keeper. Warm water soothes sore muscles, and your fighters will have plenty.")]),
@@ -156,7 +157,7 @@ STORY = [
          ("kaveh", "Too steep and the water wears the tunnel away. Too flat and it stops."), ("kaveh", "You went down there without a fuss. That's a digger. I'll bring my shovel to your lighthouse.")]),
     dict(id="temur", map=FM, flag="glOyun", st=after(64), lines=[("temur", "You found my sled-hounds! Every one, even Tumble, who mostly falls over."),
          ("temur", "I hear you keep critters at your lighthouse. I know animals, and animals know me."), ("temur", "Let me look after your kennel. The hounds have Grandmother Oyun.")]),
-    dict(id="fenwick", map=LH, flag="glSkyeHome", st=after(100), lines=[("", "A trooper in grey stands to attention by the door. There is a daisy tied to her baton."),
+    dict(id="fenwick", map=LH, flag="glSkyeHome", st=after(100), lines=[("", "A trooper in grey stands to attention on the grass by the path. There is a daisy tied to her baton."),
          ("fenwick", "Sergeant Fenwick. I crossed the bridge with Skye."), ("fenwick", "I've drilled troopers for years. I'd like to drill some who are allowed to smile.")]),
     dict(id="tam", map=LH, flag="glReunited", st=after(100), lines=[("tam", "I was one of the guards by the cages. You beat us fair and square, and you didn't even gloat."),
          ("tam", "I was grey a long time. I'd like to learn some colours. Is there a job for a guard who's sorry?"), ("rhea", "There's a job for anyone who wants one.")]),
@@ -174,15 +175,19 @@ def add(G):
         at = spot_on(m, [(a["x"], a["y"]) for a in actors if a["map"] == m], len([a for a in actors if a["map"] == m]) % 2, open_around=4, extra=("plank", "bridge"))
         assert at, f"no free spot on {m}"
         return at
-    joined = lambda c: [say(c["id"], c["join"]["line"]), sett(**{f"recruited.{c['id']}": True}), toast(f"{c['name']} joins! Choose who travels with Lee in Menu > Party.")]
+    joined = lambda c: [say(c["id"], c["join"]["line"]), sett(**{f"recruited.{c['id']}": True}), toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]
 
     # new givers who aren't on a map yet
     for rid, (aid, m, chat) in NEW_GIVERS.items():
         if m: x, y = spot(m); actors.append(actor(aid, m, x, y, byid[rid]["look"], [n(chat)], None, byid[rid]["name"]))
         else: next(a for a in actors if a["id"] == aid)["name"] = byid[rid]["name"]
 
+    favours = {}  # data/godlee/favours.json: the notebook's Favours page lists what each person asked for
+    def place(m): return json.load(open(os.path.join(MAPS, f"{m}.json"))).get("name", m[3:].title()) if m else ""
     for rid, (ask, tasks) in QUESTS.items():
         c = byid[rid]
+        fa = next(a for a in actors if a["id"] == c["join"]["actor"])
+        favours[rid] = dict(name=c["name"], where=place(fa["map"]), steps=[(f"Answer {c['name']}'s question." if t[0] == "quiz" else t[-1]) for t in tasks])
         a = next(a for a in actors if a["id"] == c["join"]["actor"])
         q = lambda k: f"quest.{rid}.{k}"
         back = f"Go back to {c['name']}."
@@ -218,28 +223,32 @@ def add(G):
                 when = {"flag": [q(k + 1), "chair.nan"], "not": [q(k + 2), f"recruited.{rid}"]}
                 if kind == "find":
                     S[f"quest.{rid}.find"] = [n(f"Lee finds {t[2]}."), n(t[3]), *done]
-                    actors.append(actor(f"q-{rid}-find", m, x, y, "glint", [run(f"quest.{rid}.find")], when, "Something here"))
+                    actors.append(actor(f"q-{rid}-find", m, x, y, "glint", [run(f"quest.{rid}.find")], when, f"For {c['name'].split()[-1]}: look here"))
                 else:
                     wild, bid = battles[f"gl-wild-{m[3:]}"], f"gl-quest-{rid}"
                     battles[bid] = {**wild, "id": bid, "name": f"A favour for {c['name']}: {wild['name'].split(': ', 1)[-1]}", "units": [dict(u) for u in wild["units"]],
                                     "intro": [f"Calm them for {c['name']}! Lee's Soft whistle (under Charlee) calms a critter."]}
                     S[f"quest.{rid}.fight"] = [n("Critters! Here's the trouble."), {"battle": bid, "win": [n("The critters settle down and wander off, calm as anything."), *done],
                                                                                    "lose": [n("The critters scatter. Try again when Lee's ready.")]}]
-                    actors.append(actor(f"q-{rid}-fight", m, x, y, "glint", [run(f"quest.{rid}.fight")], when, "Something growling"))
+                    actors.append(actor(f"q-{rid}-fight", m, x, y, "glint", [run(f"quest.{rid}.fight")], when, f"For {c['name'].split()[-1]}: critters here"))
         # the giver: ask once the council exists, then each task in turn, then join
         chain = joined(c)
         for k in range(len(tasks) - 1, -1, -1):
             chain = [iff({"flag": q(k + 2)}, chain, here[k])]
         start = [say(rid, ask), sett(**{q(1): True}), *([toast(instr(0))] if remote(0) else here[0])]
-        a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{rid}"}, [
-            iff({"flag": q(1)}, chain, [choose(f"{c['name']} might join the lighthouse. Ask?", opt(f"Ask {c['name']} to join the lighthouse", start), opt("Just chat", talk))])], talk)]
+        inner = talk[0] if len(talk) == 1 and isinstance(talk[0], dict) and "choose" in talk[0] else None
+        first = ({**inner, "options": [opt(f"Ask {c['name']} to join the lighthouse", start), *inner["options"]]} if inner  # a trader: one menu, not a chat inside a chat
+                 else choose(f"{c['name']} might join the lighthouse. Ask?", opt(f"Ask {c['name']} to join the lighthouse", start), opt("Just chat", talk)))
+        a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{rid}"}, [iff({"flag": q(1)}, chain, [first])], talk)]
         if a["map"] in ("gl-orchard", "gl-greyvillage"):  # while Greyford is grey, its people are grey stone: no asking (round 3 audit)
             a["talk"] = [iff({"stage": "g32", "not": "glNeedle"}, talk, a["talk"])]
 
     # people from the story
+    for s in STORY: favours.setdefault(s["id"], dict(name=byid[s["id"]]["name"], where=place(s["map"]), flag=s["flag"], story=True))
+    with open(os.path.join(MAPS, "..", "godlee", "favours.json"), "w") as f: json.dump(favours, f, indent=1); f.write("\n")
     for i, s in enumerate(STORY):
         c, m = byid[s["id"]], s["map"]
         x, y = spot(m)
         key = f"story.{s['id']}.{i}"
-        S[key] = [*[line(w, t) for w, t in s["lines"]], sett(**{f"met.{s['id']}": True}), toast(f"{c['name']} joins! Choose who travels with Lee in Menu > Party.")]
+        S[key] = [*[line(w, t) for w, t in s["lines"]], sett(**{f"met.{s['id']}": True}), toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]
         actors.append(actor(f"q-{s['id']}-{i}", m, x, y, c["look"], [run(key)], {"flag": [s["flag"], "chair.nan"], "not": f"met.{s['id']}", "stage": s["st"]}, c["name"]))

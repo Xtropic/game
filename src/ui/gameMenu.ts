@@ -654,7 +654,7 @@ export class GameMenu {
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ms = this.members(), hl = this.host.health();
     this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith && GODLEE ? `${glKindOf(m.id, this.host.game.kith[m.id].species).replace(/^./, (c) => c.toUpperCase())} · ` : m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${m.party ? " · in the party" : GODLEE ? " · resting" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
-    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? say("Enter on a critter: it travels with Lee, or rests at home. One critter fights beside Lee.", "Tap a critter again: it travels with Lee, or rests at home. One critter fights beside Lee.") : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
+    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? say("Enter on a friend or a critter: they travel with Lee, or rest at the lighthouse.", "Tap a friend or a critter again: they travel with Lee, or rest at the lighthouse.") : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
     const m = ms[this.i]; if (!m) return;
     const g = this.host.game, x = b.x + listW + 18, w = b.w - listW - 18, narrow = w < 380;
     const size = narrow ? Math.min(90, w) : Math.min(110, Math.round(b.h * 0.26));
