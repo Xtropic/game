@@ -34,6 +34,8 @@ let PEOPLE: PeopleDef = { dir: "people/", rig: "rig.json", figs: {} };
 let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
 let BASE = "painted/";
+/** The painted figure file for a look (in painted/people/), if there is one. */
+export const personFile = (look: string): string | undefined => (PEOPLE.figs[look] ? BASE + PEOPLE.dir + PEOPLE.figs[look].file : undefined);
 export async function loadPaintedIndex(base = "painted/"): Promise<void> {
   BASE = base;
   try {

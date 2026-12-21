@@ -29,7 +29,8 @@ const GL_ART: Record<string, string> = { "gl-crab": "glcrab" };
 const GL_CARD: Record<string, HTMLImageElement> = {};
 if (GODLEE && typeof Image !== "undefined") { const im = new Image(); im.src = "critters/starwing.webp"; GL_CARD["gl-starwing"] = im; }
 
-import { critterName } from "../edition/critters";
+import { critterName, CRITTERS } from "../edition/critters";
+import { personFile } from "../world/painted";
 export interface Joiner { id: string; name: string; what: string; kith?: boolean; species?: string; }
 
 // Only what is true now: never what a recruit will go on to do later in the story.
@@ -61,7 +62,7 @@ export function portrait(j: Joiner, size: number): Container {
     const cv = document.createElement("canvas"); cv.width = cv.height = size * 2; const x = cv.getContext("2d")!;
     const grd = x.createRadialGradient(size, size, size * 0.2, size, size, size * 1.4); grd.addColorStop(0, "#5a4a2a"); grd.addColorStop(1, "#1e1810");
     x.fillStyle = grd; x.fillRect(0, 0, size * 2, size * 2);
-    const img = GL_CARD[j.id]?.complete && GL_CARD[j.id].naturalWidth ? GL_CARD[j.id] : paintedImage(GL_ART[j.id] ?? j.species ?? "");
+    const img = GL_CARD[j.id]?.complete && GL_CARD[j.id].naturalWidth ? GL_CARD[j.id] : paintedImage(GL_ART[j.id] ?? (j.species && CRITTERS[j.species] ? CRITTERS[j.species].look.split(":")[0] : j.species ?? ""));
     if (img && img.width) { const sc = Math.min((size * 1.7) / img.width, (size * 1.7) / img.height); x.drawImage(img, size - (img.width * sc) / 2, size - (img.height * sc) / 2, img.width * sc, img.height * sc); }
     else { x.fillStyle = "#e0c070"; x.beginPath(); x.arc(size, size, size * 0.6, 0, Math.PI * 2); x.fill(); x.fillStyle = "#2a2010"; x.font = `bold ${size}px Georgia, serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(j.name.charAt(0), size, size * 1.05); }
     const s = new Sprite(Texture.from(cv)); s.width = s.height = size; c.addChild(s); return c;
@@ -75,9 +76,16 @@ export function portrait(j: Joiner, size: number): Container {
     const s = new Sprite(beastSheet(look).right[0]); s.texture.source.scaleMode = "nearest";
     const k = Math.floor(size / 18); s.scale.set(k); s.x = (size - 16 * k) / 2; s.y = (size - 12 * k) / 2 + k;
     c.addChild(s);
+  } else if (GODLEE && !hasPainted(j.id) && RECRUIT[j.id]) { // a recruit with no painted portrait: head and shoulders from their painted map figure
+    const file = personFile(RECRUIT[j.id].look), cv = document.createElement("canvas"); cv.width = cv.height = size * 2; const x = cv.getContext("2d")!;
+    const grd = x.createLinearGradient(0, 0, 0, size * 2); grd.addColorStop(0, "#d8c8a8"); grd.addColorStop(1, "#8a7a5a"); x.fillStyle = grd; x.fillRect(0, 0, size * 2, size * 2);
+    const im = file ? (FIG_IMG[file] ??= Object.assign(new Image(), { src: file })) : undefined;
+    if (im?.complete && im.naturalWidth) { const cw = im.naturalWidth * 0.9, ch = cw; x.drawImage(im, (im.naturalWidth - cw) / 2, 0, cw, ch, 0, 0, size * 2, size * 2); }
+    const s = new Sprite(Texture.from(cv)); s.width = s.height = size; c.addChild(s);
   } else { const s = new Sprite(portraitTexture(j.id, size * 2)); s.width = s.height = size; c.addChild(s); }
   return c;
 }
+const FIG_IMG: Record<string, HTMLImageElement> = {};
 
 function portraitTexture(id: string, size: number): Texture {
   const c = document.createElement("canvas"); c.width = c.height = size;
