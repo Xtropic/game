@@ -1,0 +1,36 @@
+# God Lee: work split to Christmas Eve
+
+Two Claude accounts share this repo and can't see each other's chats. Git is the meeting point.
+
+## Rules
+- **MAC** (Pro, heavier share) works on branch `mac/godlee`. **CLOUD** (low on usage: publishing + small fixes) works on `claude/project-thread-5dcv73`.
+- Before a task: `git pull`, change `[ ]` to `[MAC]` or `[CLOUD]` here, then commit and push that claim. When it's pushed and tests pass, change it to `[x]`.
+- Push after every finished task. MAC merges `claude/project-thread-5dcv73` into `mac/godlee` before each push. CLOUD merges `mac/godlee` in before publishing.
+- **Only CLOUD publishes** the artifact, always from the merged branch.
+- Never commit `public-godlee/vo/` or `nothing-left.mp3` (private). New voice lines: record on the Mac, then copy `public-godlee/vo/` across by hand.
+- Each round: `python3 tools/godlee/part1.py`, `npx tsc --noEmit`, `npx vitest run`, `npm run build:godlee`, e2e for the parts touched.
+- Content rules: `god-lee-private/god-lee/handover/ANSWERS.md` section 10.
+
+## Deadlines
+- **22 Dec:** audit 15 done, its blockers fixed.
+- **23 Dec, evening:** final audit says SHIP. Feature freeze.
+- **24 Dec, morning:** final publish + Xbox check (Mathew).
+
+## MAC (heavier share)
+- [ ] M1 Run audit 15 (godlee-auditor) on the live build; record its findings here.
+- [ ] M2 Fix audit 15 blockers in the recruit / council / HQ / headland army systems.
+- [ ] M3 HQ screen: show buildings, levels, costs and effects (reuse the hidden Lull basePanel, gameMenu.ts:66).
+- [ ] M4 Critters: level up with Lee, one join-card line explaining what each does in battle.
+- [ ] M5 Army: finale army battle can be lost (retry), clearer panel text, recruit officers named on companies.
+- [ ] M6 Battle: stack damage numbers in Burst, Umbrax harder with auto timing, show wrench tier in battle.
+- [ ] M7 Brain Spark banner "n of 30"; NORMAL balance check with full late gear.
+- [ ] M8 Draw Things art, in order: Brakk original repaint, Skarra, thornpups, scouts, Orla holding Loughlan, trader figures, Leaf Catch art. Wire with tools/godlee/paintedmap.py / figs.py.
+- [ ] M9 Final audit (23 Dec) and fix its list.
+
+## CLOUD (lighter share)
+- [ ] C1 Publish each merged build (list_files, artdiff.py, remove old assets/*.js in the same call).
+- [ ] C2 Small text and bug fixes found in audits, one line each, only when MAC is busy elsewhere.
+- [ ] C3 Refresh the handover pack after the final publish.
+
+## Notes
+- Audit 15: (MAC adds findings here)
