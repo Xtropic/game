@@ -669,7 +669,7 @@ export class GameMenu {
     const life = hl[m.unit] ?? 1;
     if (m.kith) {
       const k = g.kith[m.id];
-      line(`${GODLEE ? glKindOf(m.id, k.species).replace(/^./, (c) => c.toUpperCase()) : SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${k.temperament}`, fs, "#d8ccb4");
+      line(`${GODLEE ? glKindOf(m.id, k.species).replace(/^./, (c) => c.toUpperCase()) : SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${k.temperament}${GODLEE && kithRank(g.flags, m.id) ? ` · League rank: ${rankName(kithRank(g.flags, m.id))}` : ""}`, fs, "#d8ccb4");
       this.text(`Bond ${Math.round(k.bond)} / 100`, tx, y, fs, "#d8ccb4"); this.bar(tx + fs * 8, y + 5, Math.max(30, Math.min(140, tw - fs * 8)), k.bond / 100, 0xe0905a); y += fs + 8;
       if (GODLEE && m.id === "ash") { const most = 30 + 2 * Math.max(0, g.progress("rhea").level - 1); line(`Health ${Math.round(most * life)} / ${most}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       if (GODLEE) { const fl = critterFightLevel(g.flags, k.level, g.progress("rhea").level), at = { ...k, level: Math.max(k.level, fl) }, most = 26 + 2 * fl + 2 * raisedGrit(at);

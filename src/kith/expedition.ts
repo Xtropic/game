@@ -11,10 +11,14 @@ const data = (GODLEE ? godlee : lull) as { expeditions: unknown[]; lands?: Recor
 /** God Lee: the story stage at which Lee has reached each land (a trip there opens from then on). */
 export const LAND_FROM: Record<string, number> = data.lands ?? {};
 import { ATTRS, type Attr } from "../cast/attributes";
-import { TRAITS, addKithXp, kithAttrs, trainCap, type Kith } from "./kith";
+import { TRAITS, addKithXp, kithAttrs, trainCap, wildKith, type Kith } from "./kith";
 
 type Flags = Record<string, boolean | number | string>;
-export interface Expedition { id: string; name: string; land: string; days: number; test: Attr; hard: number; minLevel: number; text: string; goal: { trait?: string; fitting?: string; text: string }; }
+export interface Expedition { id: string; name: string; land: string; days: number; test: Attr; hard: number; minLevel: number; text: string; goal: { trait?: string; fitting?: string; text: string };
+  /** God Lee: the wild kinds of that land; now and then one follows the critter home. */
+  finds?: string[]; }
+/** How often a critter comes home from a trip with a wild friend (God Lee). */
+export const FRIEND_CHANCE = 0.25;
 export const EXPEDITIONS = data.expeditions as Expedition[];
 export const expedition = (id: string): Expedition | undefined => EXPEDITIONS.find((e) => e.id === id);
 
@@ -27,7 +31,7 @@ export const awayIds = (f: Flags): string[] => Object.keys(f).filter((k) => k.st
 
 /** The odds of meeting the goal, from the tested attribute against how hard it is (and a curious kith finds more). */
 export function odds(k: Kith, e: Expedition): number {
-  const a = kithAttrs(k)[e.test] + (k.traits.includes("curious") ? 2 : 0);
+  const a = kithAttrs(k)[e.test] + (k.traits.includes("curious") || k.temperament === "curious" ? 2 : 0);
   return Math.max(0.1, Math.min(0.95, 0.5 + (a - e.hard) * 0.08));
 }
 
@@ -59,6 +63,13 @@ export function expeditionDay(f: Flags, kith: Record<string, Kith>, rng: () => n
       f[`have.${e.goal.fitting}`] = (typeof f[`have.${e.goal.fitting}`] === "number" ? (f[`have.${e.goal.fitting}`] as number) : 0) + 1; f[`exp.done.${e.id}`] = true;
       out.push(`${k.name} is back from ${e.name.toLowerCase()} with what it went for. Its ${e.test} has grown.`);
     } else out.push(`${k.name} is back from ${e.name.toLowerCase()} empty-handed, but stronger for it: its ${e.test} has grown.`);
+    // God Lee: sometimes a wild critter of that land tags along home and joins
+    if (e.finds?.length && rng() < FRIEND_CHANCE) {
+      const sp = e.finds[Math.floor(rng() * e.finds.length) % e.finds.length], n = Object.keys(kith).filter((x) => x.startsWith(`wild-${sp}`)).length;
+      const nk = wildKith(sp, Math.max(1, Math.min(k.level, e.minLevel + 2)), rng, `wild-${sp}-${n + 1}`); nk.lull = false;
+      kith[nk.id] = nk; f.company = [...String(f.company ?? "").split(",").filter(Boolean), nk.id].join(","); f[`seen.${sp}`] = true;
+      out.push(`And it isn't alone: a wild ${nk.name.toLowerCase()} followed it all the way home, and wants to stay!`);
+    }
   }
   return out;
 }

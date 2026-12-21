@@ -159,6 +159,11 @@ def add(G):
     here = os.path.join(HERE, "..", "..", "data", "godlee")
     with open(os.path.join(here, "tournaments.json"), "w") as f:
         json.dump(dict(ranks=RANKS, events=[{**{k: v for k, v in r.items() if k not in ("map", "rounds")}, "rounds": [dict(name=nm, foes=foes) for nm, foes in r["rounds"]]} for r in RINGS]), f, indent=1); f.write("\n")
-    with open(os.path.join(here, "expeditions.json"), "w") as f: json.dump(dict(expeditions=TRIPS, lands=LANDS), f, indent=1); f.write("\n")
+    # the wild kinds of each land: a critter on a trip there sometimes comes home with one of them (src/kith/expedition.ts)
+    land_of = {"gl-puddlebrook": "puddlebrook", "gl-brookside": "puddlebrook", "gl-orchard": "puddlebrook", "gl-cloudspire": "cloudspire", "gl-kitemeadow": "cloudspire", "gl-terraces": "cloudspire",
+               "gl-clanghammer": "clanghammer", "gl-lowerworks": "clanghammer", "gl-tidewhistle": "tidewhistle", "gl-mangroves": "tidewhistle", "gl-emberglen": "emberglen", "gl-blacksand": "emberglen",
+               "gl-sunmarch": "sunmarch", "gl-garden": "sunmarch", "gl-frostmoor": "frostmoor", "gl-frozenlake": "frostmoor"}
+    trips = [dict(t, finds=sorted({k for m, _r, _l, kinds, _k in SPOTS if land_of.get(m) == t["land"] for k in kinds})) for t in TRIPS]
+    with open(os.path.join(here, "expeditions.json"), "w") as f: json.dump(dict(expeditions=trips, lands=LANDS), f, indent=1); f.write("\n")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f: json.dump({k: dict(name=v["name"], look=look_of(v), family=v["family"]) for k, v in KINDS.items()}, f, indent=1); f.write("\n")

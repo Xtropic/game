@@ -736,6 +736,10 @@ export class BasePanel {
     const k = g.kith[id], x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     y += this.text(`${k.name} · level ${k.level} · bond ${Math.round(k.bond)}`, x, y, fs + 4, "#fff4dc", true, w).height + 6;
+    if (GODLEE) { // who runs the daily drills: a friend with the critter-keeping job
+      const keepers = this.host.staying().filter((id) => jobOf(f, id) === "kith"), best = keepers.sort((p, q) => jobSkill(this.attrs(q), "kith") - jobSkill(this.attrs(p), "kith"))[0];
+      y += this.text(best ? `Keeper: ${this.name(best)}. Daily drills go better with a good keeper, who also spots a critter that is unwell.` : "No keeper yet: give a friend the Critter keeping job (Jobs page) so daily drills go better.", x, y, fs - 3, best ? "#b8d0a0" : "#e8b8a0", false, w).height + 4;
+    }
     const bw = Math.min(150, (w - 40) / 2);
     this.text("Energy", x, y, fs - 2, "#a89a80"); this.bar(x + 56, y + 5, bw, energyOf(k) / 100, energyOf(k) < 30 ? 0xd06a5a : 0x8ad07a);
     this.text(energyWord(energyOf(k)), x + 62 + bw, y, fs - 2, "#d8ccb4");
@@ -779,7 +783,8 @@ export class BasePanel {
     y += this.text(e.name, x, y, fs + 5, "#fff4dc", true, w).height + 6;
     y += this.text(e.text, x, y, fs, "#d8ccb4", false, w).height + 6;
     y += this.text(`Goal: ${e.goal.text}${f[`exp.done.${e.id}`] ? " (already met once; going again still trains it)" : ""}`, x, y, fs - 1, "#e0c070", false, w).height + 4;
-    y += this.text(`On the way it gets better at ${e.test}, pass or fail. Needs level ${e.minLevel}.`, x, y, fs - 2, "#bfae8e", false, w).height + 10;
+    y += this.text(`On the way it gets better at ${e.test}, pass or fail. Needs level ${e.minLevel}.`, x, y, fs - 2, "#bfae8e", false, w).height + 4;
+    if (GODLEE && e.finds?.length) y += this.text(`Wild critters there: ${e.finds.map((sp) => spName(sp) ?? sp).join(", ")}. Now and then one follows your critter home!`, x, y, fs - 2, "#b8e0a0", false, w).height + 10;
     const gone = awayIds(f);
     if (gone.length) { y += this.text(`On the road now: ${gone.map((id) => { const a = away(f, id); return `${g.kith[id]?.name ?? id} (${a?.exp.name.toLowerCase()}, ${a?.left} day${a?.left === 1 ? "" : "s"} left)`; }).join("; ")}.`, x, y, fs - 2, "#a8c0d8", false, w).height + 8; }
     const here = this.host.kithHere();

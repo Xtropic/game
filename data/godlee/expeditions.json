@@ -12,7 +12,12 @@
    "goal": {
     "trait": "sure-footed",
     "text": "Learn to keep its feet on any ground."
-   }
+   },
+   "finds": [
+    "fen-wadeskin",
+    "market-reedcat",
+    "reedcat"
+   ]
   },
   {
    "id": "sky-trail",
@@ -26,7 +31,12 @@
    "goal": {
     "trait": "long-wind",
     "text": "Learn to keep going without getting puffed out."
-   }
+   },
+   "finds": [
+    "mistwing",
+    "spirecrest",
+    "terrace-doe"
+   ]
   },
   {
    "id": "hammer-yards",
@@ -40,7 +50,11 @@
    "goal": {
     "fitting": "gl-copper",
     "text": "Bring back a copper coil (a gadget part)."
-   }
+   },
+   "finds": [
+    "clay-delver",
+    "coal-delver"
+   ]
   },
   {
    "id": "tide-pools",
@@ -54,7 +68,11 @@
    "goal": {
     "fitting": "gl-pearl",
     "text": "Bring back a tide pearl (a charm)."
-   }
+   },
+   "finds": [
+    "reef-brineback",
+    "tide-wadeskin"
+   ]
   },
   {
    "id": "hot-springs",
@@ -68,7 +86,11 @@
    "goal": {
     "trait": "storm-calm",
     "text": "Learn to keep calm when things go wrong."
-   }
+   },
+   "finds": [
+    "cinder-hearthling",
+    "sootwing"
+   ]
   },
   {
    "id": "dune-run",
@@ -82,7 +104,11 @@
    "goal": {
     "fitting": "gl-quartz",
     "text": "Bring back a desert quartz (a gadget part)."
-   }
+   },
+   "finds": [
+    "dune-strider",
+    "sand-brineback"
+   ]
   },
   {
    "id": "ice-lake",
@@ -96,7 +122,13 @@
    "goal": {
     "fitting": "gl-frostbead",
     "text": "Bring back a frost bead (a charm)."
-   }
+   },
+   "finds": [
+    "cliff-bellower",
+    "fog-reedcat",
+    "plateau-ironback",
+    "snow-strider"
+   ]
   }
  ],
  "lands": {
