@@ -24,7 +24,7 @@ def add(G):
         "g32": "Greyford has gone grey. Find out why.",
         "g33": "Look through the map room shelves, top of the tower.",
         "g34": "Fly to Clanghammer and get the great engine going.",
-        "g35": "Cloud round the headland. Someone's ringing a sky-ship's bell (the jetty).",
+        "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
         "g36": "The council is gathering at the round table, top of the tower.",
     })
     goals.update({
@@ -44,7 +44,7 @@ def add(G):
         stage("g30"),
         goto(LH, 6, 8, "up"),
         mood("wonder"),
-        n("The lighthouse stands on a grassy headland at the very end of the mountain, where the clouds wash against the cliffs like surf. Its paint has peeled. Its windows are thick with salt."),
+        n("The lighthouse stands on a grassy headland at the very end of the mountain road, where the sea washes against the cliffs. Its paint has peeled. Its windows are thick with salt."),
         say("nan", "Built by Lightkeepers, three hundred years ago. A light for ships, and for anyone else who's lost. Dark for a hundred years now."),
         n("Kade ties his sky-boat to the old jetty. He hasn't said much since the Clash."),
         say("kade", "I'll stay. If that's all right. I can fly you anywhere you need."),
@@ -61,12 +61,12 @@ def add(G):
             choose("How does Lee light the lamp?",
                    opt("Hold a small, steady Spark in the middle", [
                        n("He stands inside the lens and holds out his palm. A little golden Spark, steady as a candle."),
-                       n("The lens catches it, bends it, gathers it. A beam of gold shoots out across the clouds, so bright that birds turn to look."),
+                       n("The lens catches it, bends it, gathers it. A beam of gold shoots out across the sea, so bright that birds turn to look."),
                    ]),
                    opt("Pour everything in, as bright as he can", [
                        n("Lee screws up his face and pushes. The light flares, wild and white. The lens flings it everywhere and nowhere, a great useless glare."),
                        n("He stops. Breathes. Remembers the mirror. It's not about making more light; it's about pointing it. A small, steady Spark."),
-                       mood("triumph"), n("The lens gathers it into one beam of gold that shoots out across the clouds, so bright that birds turn to look."),
+                       mood("triumph"), n("The lens gathers it into one beam of gold that shoots out across the sea, so bright that birds turn to look."),
                    ])),
             n("All along the edge of Cloudspire, people come out of their houses to look. The lighthouse is lit."),
             say("nan", "Well. Look at that."),
@@ -93,7 +93,7 @@ def add(G):
             say("kade", "Lee! Nan says you've earned a day off. Want me to fly you home? Just for a visit?"),
             mood(""),
             stage("g31"),
-        ], [n("The great lamp turns slowly, throwing its beam far out over the clouds.")]),
+        ], [n("The great lamp turns slowly, throwing its beam far out over the sea.")]),
     ]
     S["islandMaker"] = [
         mood("mystery"),
@@ -433,7 +433,7 @@ def add(G):
     S["fog"] = [
         sett(light="fog"),
         mood("ami"),
-        n("Cloud rolls in round the headland, thick and white. Somewhere out in it, a sky-ship's bell is clanging. Clang. Clang. Then a voice, very cross."),
+        n("Fog rolls in round the headland, thick and white. Somewhere out in it, a ship's bell is clanging. Clang. Clang. Then a voice, very cross."),
         say("marisol", "Oi! G'day? Is that a lighthouse? Why's it so fuzzy?"),
         say(LEE, "Hello! You're near the cliffs! Steer north!"),
         say("marisol", "Too right I'd LOVE to steer north! My compass went over the side in a squall! Which way IS north?"),
@@ -451,7 +451,7 @@ def add(G):
                    say(LEE, "The variation! Magnetic north isn't true north. Here it's eleven degrees east. Variation east, magnetic least: take eleven off!"),
                ])),
         say(LEE, "Left a bit! Bit more! Now straight!"),
-        n("Out of the cloud glides a sky-ship, tall and blue, with patched sails and a great patched balloon above them. It slides up to the jetty as neatly as a cat onto a cushion."),
+        n("Out of the fog glides a ship, tall and blue, with great patched sails. It slides up to the jetty as neatly as a cat onto a cushion."),
         sett(light="day"),
         n("A woman in a long blue coat jumps down. She has a telescope on her belt and three maps sticking out of every pocket."),
         say("marisol", "G'day. Captain Ami. Finest navigator in Haloria, fair dinkum."),
@@ -504,7 +504,7 @@ def add(G):
         ], [
             iff({"flag": "glBrakkTrick"}, [
                 say("brakk", "You tricked me at the Clash, lightbulb. With a rope. In front of everyone."),
-                n("He folds his arms and looks out at the clouds."),
+                n("He folds his arms and looks out at the sea."),
                 say("brakk", "I'm not working for someone who wins like that. Not yet, anyway."),
             ], [say("brakk", "Nobody gets past me. Nobody. Unless they've got pulleys.")]),
         ]),
