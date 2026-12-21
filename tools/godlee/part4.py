@@ -52,7 +52,7 @@ def add(G):
                        say(LEE, "Wind makes waves, but not tides. Tides are the Moon. Its gravity pulls the oceans into a bulge, and there's another on the far side of the world. Most coasts get two high tides a day, about twelve and a half hours apart."),
                    ])),
             say(LEE, "And when the Sun and the Moon pull in a line, at full moon and new moon, the tides are biggest of all. Spring tides. Nothing to do with the season."),
-            say("marisol", "You're wasted on land, little mate. Tidewhistle's tide bell used to ring by itself every high tide. They reckon you could hear it ten miles out."),
+            say("marisol", "You're wasted on land, mate. Tidewhistle's tide bell used to ring by itself every high tide. They reckon you could hear it ten miles out."),
             mood("mystery"), n("Everyone listens. There's nothing. Just the wind, and gulls."),
             say("marisol", "...It used to."),
             sett(glVoyage=True),
