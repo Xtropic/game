@@ -51,7 +51,7 @@ export function critterLook(id: string, species: string): string {
   if (id === "gl-crab") return "glcrab";
   if (species === "glass-delver" || species === "mistwing") return species;
   if (CRITTERS[species]) return CRITTERS[species].look;
-  return `reedcat:${species === "fen-wadeskin" ? "#6f8f5a" : "#9a7a5a"}`;
+  return "gl-thornpup";
 }
 
 /** A recruit's own attributes at a level. */

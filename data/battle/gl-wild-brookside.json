@@ -51,7 +51,7 @@
   {
    "id": "w1",
    "name": "Pond newt",
-   "look": "reedcat:#6f8f5a",
+   "look": "gl-newt:#6f8f5a",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -70,7 +70,7 @@
   {
    "id": "w2",
    "name": "Market thornpup",
-   "look": "reedcat:#c8a050",
+   "look": "gl-thornpup:#c8a050",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -90,7 +90,7 @@
   {
    "id": "w3",
    "name": "Pond newt",
-   "look": "reedcat:#6f8f5a",
+   "look": "gl-newt:#6f8f5a",
    "side": "foe",
    "row": "back",
    "skills": [

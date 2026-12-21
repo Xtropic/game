@@ -53,7 +53,7 @@
   {
    "id": "w1",
    "name": "Cliff bellower",
-   "look": "loftbuck:#8a7a6a",
+   "look": "gl-bellower:#8a7a6a",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -72,7 +72,7 @@
   {
    "id": "w2",
    "name": "Fog cat",
-   "look": "reedcat:#b8c0c8",
+   "look": "gl-thornpup:#b8c0c8",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -92,7 +92,7 @@
   {
    "id": "w3",
    "name": "Cliff bellower",
-   "look": "loftbuck:#8a7a6a",
+   "look": "gl-bellower:#8a7a6a",
    "side": "foe",
    "row": "back",
    "skills": [

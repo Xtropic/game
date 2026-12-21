@@ -53,7 +53,7 @@
   {
    "id": "w1",
    "name": "Snow strider",
-   "look": "loftbuck:#e8ecf0",
+   "look": "gl-strider:#e8ecf0",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -72,7 +72,7 @@
   {
    "id": "w2",
    "name": "Fog cat",
-   "look": "reedcat:#b8c0c8",
+   "look": "gl-thornpup:#b8c0c8",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -92,7 +92,7 @@
   {
    "id": "w3",
    "name": "Snow strider",
-   "look": "loftbuck:#e8ecf0",
+   "look": "gl-strider:#e8ecf0",
    "side": "foe",
    "row": "back",
    "skills": [

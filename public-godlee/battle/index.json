@@ -78,5 +78,45 @@
   "file": "skye.webp",
   "rig": "person",
   "h": 54
+ },
+ "gl-thornpup": {
+  "file": "gl-thornpup.webp",
+  "rig": "beast",
+  "h": 30
+ },
+ "gl-newt": {
+  "file": "gl-newt.webp",
+  "rig": "beast",
+  "h": 26
+ },
+ "gl-hearthling": {
+  "file": "gl-hearthling.webp",
+  "rig": "beast",
+  "h": 28
+ },
+ "gl-strider": {
+  "file": "gl-strider.webp",
+  "rig": "beast",
+  "h": 36
+ },
+ "gl-bellower": {
+  "file": "gl-bellower.webp",
+  "rig": "beast",
+  "h": 38
+ },
+ "gl-gloamer": {
+  "file": "gl-gloamer.webp",
+  "rig": "beast",
+  "h": 26
+ },
+ "gl-treeloper": {
+  "file": "gl-treeloper.webp",
+  "rig": "beast",
+  "h": 30
+ },
+ "gl-loftbuck": {
+  "file": "gl-loftbuck.webp",
+  "rig": "beast",
+  "h": 34
  }
 }

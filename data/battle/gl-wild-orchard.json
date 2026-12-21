@@ -51,7 +51,7 @@
   {
    "id": "w1",
    "name": "Market thornpup",
-   "look": "reedcat:#c8a050",
+   "look": "gl-thornpup:#c8a050",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -71,7 +71,7 @@
   {
    "id": "w2",
    "name": "Thornpup",
-   "look": "reedcat:#9a7a5a",
+   "look": "gl-thornpup:#9a7a5a",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -91,7 +91,7 @@
   {
    "id": "w3",
    "name": "Market thornpup",
-   "look": "reedcat:#c8a050",
+   "look": "gl-thornpup:#c8a050",
    "side": "foe",
    "row": "back",
    "skills": [

@@ -71,7 +71,7 @@
   {
    "id": "w2",
    "name": "Cinder pup",
-   "look": "reedcat:#c05a30",
+   "look": "gl-hearthling:#c05a30",
    "side": "foe",
    "row": "front",
    "skills": [

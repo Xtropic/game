@@ -72,7 +72,7 @@
   {
    "id": "w2",
    "name": "Dune strider",
-   "look": "loftbuck:#d8b070",
+   "look": "gl-strider:#d8b070",
    "side": "foe",
    "row": "front",
    "skills": [

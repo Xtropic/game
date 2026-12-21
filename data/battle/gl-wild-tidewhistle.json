@@ -71,7 +71,7 @@
   {
    "id": "w2",
    "name": "Tide newt",
-   "look": "reedcat:#5a8aa0",
+   "look": "gl-newt:#5a8aa0",
    "side": "foe",
    "row": "front",
    "skills": [

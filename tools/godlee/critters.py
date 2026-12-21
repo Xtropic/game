@@ -15,7 +15,8 @@ MAPS = os.path.join(HERE, "..", "..", "data", "maps")
 OUT = os.path.join(HERE, "..", "..", "data", "godlee", "critters.json")
 
 # the figure each family is drawn with (public-godlee/battle paintings, recoloured to a coat; or the engine's drawn beasts)
-FIG = {"mistwing": "mistwing", "delver": "glass-delver", "brineback": "glcrab", "loftbuck": "loftbuck", "strider": "loftbuck", "bellower": "loftbuck"}
+FIG = {"mistwing": "mistwing", "delver": "glass-delver", "brineback": "glcrab", "reedcat": "gl-thornpup", "wadeskin": "gl-newt", "hearthling": "gl-hearthling",
+       "strider": "gl-strider", "bellower": "gl-bellower", "gloamer": "gl-gloamer", "treeloper": "gl-treeloper", "loftbuck": "gl-loftbuck"}  # paintings in public-godlee/battle (art/critters/gen.sh)
 # what each family does in a fight when wild
 MOVES = {"mistwing": ["peck"], "delver": ["nip"], "brineback": ["nip"], "reedcat": ["pounce", "nip"], "wadeskin": ["nip"], "hearthling": ["nip"],
          "loftbuck": ["nip"], "strider": ["nip"], "bellower": ["nip"], "gloamer": ["nip"], "treeloper": ["pounce"]}

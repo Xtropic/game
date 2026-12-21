@@ -1,17 +1,17 @@
 {
  "reedcat": {
   "name": "Thornpup",
-  "look": "reedcat:#9a7a5a",
+  "look": "gl-thornpup:#9a7a5a",
   "family": "reedcat"
  },
  "market-reedcat": {
   "name": "Market thornpup",
-  "look": "reedcat:#c8a050",
+  "look": "gl-thornpup:#c8a050",
   "family": "reedcat"
  },
  "fen-wadeskin": {
   "name": "Pond newt",
-  "look": "reedcat:#6f8f5a",
+  "look": "gl-newt:#6f8f5a",
   "family": "wadeskin"
  },
  "mistwing": {
@@ -26,7 +26,7 @@
  },
  "terrace-doe": {
   "name": "Terrace doe",
-  "look": "loftbuck:#c8b8a0",
+  "look": "gl-loftbuck:#c8b8a0",
   "family": "loftbuck"
  },
  "coal-delver": {
@@ -46,7 +46,7 @@
  },
  "tide-wadeskin": {
   "name": "Tide newt",
-  "look": "reedcat:#5a8aa0",
+  "look": "gl-newt:#5a8aa0",
   "family": "wadeskin"
  },
  "sootwing": {
@@ -56,12 +56,12 @@
  },
  "cinder-hearthling": {
   "name": "Cinder pup",
-  "look": "reedcat:#c05a30",
+  "look": "gl-hearthling:#c05a30",
   "family": "hearthling"
  },
  "dune-strider": {
   "name": "Dune strider",
-  "look": "loftbuck:#d8b070",
+  "look": "gl-strider:#d8b070",
   "family": "strider"
  },
  "sand-brineback": {
@@ -71,27 +71,27 @@
  },
  "snow-strider": {
   "name": "Snow strider",
-  "look": "loftbuck:#e8ecf0",
+  "look": "gl-strider:#e8ecf0",
   "family": "strider"
  },
  "fog-reedcat": {
   "name": "Fog cat",
-  "look": "reedcat:#b8c0c8",
+  "look": "gl-thornpup:#b8c0c8",
   "family": "reedcat"
  },
  "cliff-bellower": {
   "name": "Cliff bellower",
-  "look": "loftbuck:#8a7a6a",
+  "look": "gl-bellower:#8a7a6a",
   "family": "bellower"
  },
  "dusk-gloamer": {
   "name": "Dusk glimmer",
-  "look": "reedcat:#7a6aa0",
+  "look": "gl-gloamer:#7a6aa0",
   "family": "gloamer"
  },
  "spire-loper": {
   "name": "Root loper",
-  "look": "reedcat:#6a8a5a",
+  "look": "gl-treeloper:#6a8a5a",
   "family": "treeloper"
  }
 }
