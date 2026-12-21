@@ -28,7 +28,8 @@ import { LORE, critterStory } from "../kith/lore";
 import { audio, sfx } from "../audio/music";
 import { BATTLE_SPEEDS, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
 import { glKindOf, joinerFor, portrait } from "./joinCard";
-import { RECRUIT, critterFightLevel, critterSkills, ownerOf } from "../edition/company";
+import { RECRUIT, compatWith, critterFightLevel, critterSkills, ownerOf } from "../edition/company";
+import { compatHearts } from "../kith/compat";
 import { SKILLS } from "../battle/data";
 import { unitIdOf } from "../battle/encounters";
 import type { Slot } from "../core/save";
@@ -675,6 +676,7 @@ export class GameMenu {
       if (GODLEE && m.id === "ash") { const most = 30 + 2 * Math.max(0, g.progress("rhea").level - 1); line(`Health ${Math.round(most * life)} / ${most}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       if (GODLEE) { const fl = critterFightLevel(g.flags, k.level, g.progress("rhea").level), at = { ...k, level: Math.max(k.level, fl) }, most = 26 + 2 * fl + 2 * raisedGrit(at);
         if (fl > k.level) line(`Fights at level ${fl} beside Lee: it keeps up with him (a bigger kennel helps), but never passes him.`, fs - 2, "#a8c0d8");
+        const own = ownerOf(g.flags, m.id); if (own && m.id !== "ash") { const c = compatWith(g.flags, own, k).pct; line(`With ${own === "rhea" ? "Lee" : RECRUIT[own]?.short ?? own}: compatibility ${c}%  ${compatHearts(c)}`, fs - 1, c >= 60 ? "#ff9ab0" : "#d8c0b0"); }
         line(`Health ${Math.round(most * life)} / ${most}${raisedGrit(at) ? ` (grit from training: +${2 * raisedGrit(at)})` : ""}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       line(`Health ${pct(life)}${life < 1 ? (GODLEE ? "  (sleep in a bed, or use an item)" : "  (rest in a town or camp, or use an item)") : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
       if (GODLEE && m.id !== "ash") { const mv = critterSkills(k.id, k.species).map((id) => (SKILLS as Record<string, { name: string; note: string }>)[id]).filter(Boolean); if (mv.length) line(`Moves: ${mv.map((x) => `${x.name}: ${x.note.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ")}.`, fs - 2, "#e0c070"); }

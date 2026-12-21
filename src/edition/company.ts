@@ -7,7 +7,8 @@ import SKILL_KIND from "../../data/battle/skills.json";
 import type { UnitDef } from "../battle/rules";
 import { CRITTERS } from "./critters";
 import { hasPaintedFig } from "../battle/painted";
-import { SECRETS, SPECIES, familiesOf } from "../kith/kith";
+import { SECRETS, SPECIES, familiesOf, type Kith } from "../kith/kith";
+import { compat } from "../kith/compat";
 import type { Flags } from "../story/story";
 import { kennelBonus } from "./hq";
 import { PEOPLE, attrsAt, type Attr, type Attrs } from "../cast/attributes";
@@ -33,7 +34,7 @@ export const equippedOf = (f: Flags, owner: string): string | undefined => { con
 /** Who a critter is equipped to, if anyone. */
 export const ownerOf = (f: Flags, critter: string): string | undefined => Object.keys(f).find((k) => k.startsWith("buddy.") && f[k] === critter)?.slice(6);
 /** A critter equipped to someone in the fight (Mathew 21 Dec: critters are attached to their owner, not party members). */
-export interface Equipped { owner: string; id: string; name: string; look: string; level: number; species: string; }
+export interface Equipped { owner: string; id: string; name: string; look: string; level: number; species: string; compat?: number; }
 /** Battle units for travelling recruits, and each fighter's equipped critter. Recruits fight with their own attributes
  *  at their own level, never below `level` (Lee's, plus the training yard). A critter takes no place in the party: it
  *  stands beside its owner, bonded to them, and fights in tandem (rules.ts: it follows up its owner's good hits with
@@ -55,7 +56,7 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
     const clear = (k: number) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > room(t) * k));
     const at = clear(1) ?? clear(0.7) ?? spots[0]; // close at its owner's feet, but never hidden behind Charlee or anyone // close at its owner's feet (Mathew: critters took up too much room)
     taken.push(at);
-    out.push({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, at, hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, skills: critterSkills(c.id, c.species) });
+    out.push({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, at, hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, ...(c.compat !== undefined ? { compat: c.compat } : {}), skills: critterSkills(c.id, c.species) });
   }
   return out;
 }
@@ -107,6 +108,8 @@ const MIX_COATS = ["#c86a3a", "#5a8ac8", "#8ac85a", "#c85aa8", "#d8c04a", "#6ac8
 const FAMILY_FIG: Record<string, string> = { reedcat: "gl-thornpup", wadeskin: "gl-newt", mistwing: "mistwing", delver: "glass-delver", brineback: "glcrab", hearthling: "gl-hearthling",
   strider: "gl-strider", bellower: "gl-bellower", gloamer: "gl-gloamer", treeloper: "gl-treeloper", loftbuck: "gl-loftbuck", ironback: "gl-bellower" };
 
+/** How well a critter gets on with someone who can carry it (kith/compat.ts). */
+export const compatWith = (f: Flags, owner: string, k: Kith): { pct: number; why: string[] } => compat(f, owner, RECRUIT[owner]?.arch, owner === "rhea" ? "Lee" : RECRUIT[owner]?.short ?? owner, k);
 /** The level a critter fights at beside Lee: its own, but never more than 2 below Lee's, plus the kennel's bonus and
  *  the meteorite's, up to Lee's own level (a critter that has outgrown him keeps its own). Its attributes and health are worked out at this level. */
 export const critterFightLevel = (f: Flags, level: number, leeLevel: number): number => Math.max(level, Math.min(leeLevel, Math.max(level, leeLevel - 2) + kennelBonus(f) + (f["have.tr-meteorite"] ? 2 : 0))); // never above Lee (critter audit 01)

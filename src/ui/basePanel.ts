@@ -62,7 +62,8 @@ export interface BaseHost {
 }
 
 import { GODLEE } from "../edition/edition";
-import { RECRUIT, critterLook, critterSkills } from "../edition/company";
+import { RECRUIT, compatWith, critterLook, critterSkills } from "../edition/company";
+import { PAL_COVER, compatHearts, compatPower, compatWord } from "../kith/compat";
 import SKILL_BOOK from "../../data/battle/skills.json";
 import { fogTexture, mapSeen } from "./mapFog";
 import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
@@ -386,17 +387,22 @@ export class BasePanel {
   }
   private drawBuddies(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ids = this.buddyFriends(), g = this.host.game;
-    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `Critter: ${g.kith[this.buddyOf(id)!].name}` : "No critter" })), b, listW, fs, "Nobody yet.");
+    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `${g.kith[this.buddyOf(id)!].name} \u00b7 ${compatWith(this.f, id, g.kith[this.buddyOf(id)!]).pct}%` : "No critter" })), b, listW, fs, "Nobody yet.");
     const id = ids[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!id) return;
     let y = b.y;
     y += this.text(this.name(id), x, y, fs + 5, "#fff4dc", true, w).height + 4;
     const k = this.buddyOf(id) ? g.kith[this.buddyOf(id)!] : undefined;
     if (k) { const sk = critterSkills(k.id, k.species)[0], s = (SKILL_BOOK as Record<string, { name: string; note: string }>)[sk];
       y += this.text(`Critter: ${k.name} (${spName(k.species) ?? "critter"}, level ${k.level}).`, x, y, fs, "#e0c070", true, w).height + 4;
+      const c = compatWith(this.f, id, k), harder = Math.round((compatPower(c.pct) - 1) * 100);
+      y += this.text(`Compatibility ${c.pct}%  ${compatHearts(c.pct)}  ${compatWord(c.pct)}`, x, y, fs, c.pct >= 60 ? "#ff9ab0" : "#d8c0b0", true, w).height + 3;
+      y += this.text(`${c.why.length ? `${cap(c.why.join(", "))}. ` : ""}${harder > 0 ? `${k.name} hits ${harder}% harder beside ${this.name(id)}` : harder < 0 ? `${k.name} hits ${-harder}% softer beside ${this.name(id)}` : `${k.name} hits as hard as usual`}${c.pct >= PAL_COVER ? ", and jumps in front of any blow, even a piercing one" : ""}. Fighting side by side brings them closer.`, x, y, fs - 2, "#d8ccb4", false, w).height + 6;
       const mv = critterSkills(k.id, k.species).map((m) => (SKILL_BOOK as Record<string, { name: string; note: string }>)[m]).filter(Boolean);
       y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights right beside ${id === "rhea" ? "him" : "them"} as a team. Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
       if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name}: ${m.note.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
     else y += this.text("No critter yet. Critters wait at the kennel until you give one to someone.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+    const best = Object.values(g.kith).filter((q) => q.id !== "ash" && q.id !== k?.id).map((q) => ({ q, p: compatWith(this.f, id, q).pct })).sort((p, q) => q.p - p.p).slice(0, 3);
+    if (best.length) y += this.text(`${k ? "Others" : "Best"} for ${this.name(id)}: ${best.map(({ q, p }) => `${q.name} ${p}%`).join(", ")}.`, x, y, fs - 1, "#ffb8c8", false, w).height + 6;
     if (this.i === ids.length - 1) y += this.text("Only Lee and the friends travelling with him are listed: take a friend along (Menu > Party) to give them a critter.", x, y, fs - 2, "#a8c0d8", false, w).height + 6;
     this.text(say("Enter to choose the next critter. Equipped critters travel with their owner, so they can't train or breed until you take them back.", "Tap again to choose the next critter."), x, y + 4, fs - 2, "#9a8e78", false, w);
   }

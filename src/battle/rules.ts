@@ -29,6 +29,7 @@ import { NEUTRAL, attrsAt, party, person, type Attrs } from "../cast/attributes"
 import { gearHp, gearTiming, weaponPower, withGear, type Loadout } from "../gear/weapons";
 import { kithAttrs, raisedGrit, type Kith, type Temperament } from "../kith/kith";
 import { songReach } from "../kith/befriend";
+import { PAL_COVER, compatPower } from "../kith/compat";
 import { dealtBy, headStart, healBy, takenBy } from "../kith/lore";
 import { keepsake } from "../gear/weapons";
 import { SPECIES } from "../kith/kith";
@@ -55,6 +56,8 @@ export type SkillBook = Record<string, SkillDef>;
 /** A fighter. `cast` links a character's attributes (data/cast/attributes.json); without one (kith), it counts
  *  as an average person. `hp` may be left out for cast members: it then comes from grit and level. */
 export interface UnitDef { id: string; name: string; look: string; side: Side; row: Row; hp?: number; skills: string[]; kith?: boolean; bonded?: string; at: [number, number]; cast?: string; level?: number;
+  /** God Lee: how well an equipped critter gets on with its owner, 10..100 (kith/compat.ts). */
+  compat?: number;
   /** A wild kith's kind and temperament: the song reaches each temperament differently, and a calmed one may be won over. */
   species?: string; temperament?: Temperament;
   /** God Lee: a shield that soaks up most of each blow until a reaction (or Charlee's sniff) breaks it. */
@@ -498,6 +501,7 @@ function damage(book: SkillBook, u: Unit, k: string, t: Unit, g: Grade, rng: Rng
   m *= party.power(statsOf(u), statsOf(t), book[k].kind === "ranged" ? "ranged" : "melee") * u.weapon;
   if (t.stunned) { m *= u.stats ? party.ambush(u.stats) : 1.4; tags.push("Ambush"); }
   if (u.steady) { m *= 1.5; u.steady = false; tags.push("Steadied"); }
+  if (u.compat !== undefined) m *= compatPower(u.compat); // an equipped critter fights harder beside someone it likes
   if (u.ordered) { m *= PET_ORDER; u.ordered = false; } // God Lee: an owner orders its critter's own move
   if (t.brittle) { m *= 1.5; tags.push("Cracked"); }
   if (s0 && s0.hqGadget && u.id === s0.spark?.hero && book[k].kind === "ranged") m *= s0.hqGadget; // the workshop's better gadgets
@@ -540,7 +544,7 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   if (GODLEE && t.id === hero && by.side === "foe" && t.hp - amt <= 0) { const c = s.units.find((x) => x.id === "ash" && x.benched && !x.rescued); if (c) { rescue(s, c, by, ev, rng); return c; } } // Mathew 21 Dec: Charlee saves Lee from one knock-out blow, once a fight
   const kins = t.side === "ally" && !t.bonded ? kithsOf(s, t) : [];
   const k = kins.some((x) => x.covered) ? undefined : kins[0]; // one blow a round is taken for each fighter by its critter
-  if (k && !k.covered && !pierce && by.side === "foe") { k.covered = true; t = k; redirected = "cover"; s.log.push(`${k.name} shoulders in front of ${target.name} and takes the blow.`); }
+  if (k && !k.covered && (!pierce || (k.compat ?? 0) >= PAL_COVER) && by.side === "foe") { k.covered = true; t = k; redirected = "cover"; s.log.push(`${k.name} shoulders in front of ${target.name} and takes the blow.`); }
   else if (t.guardedBy) { const gd = unit(s, t.guardedBy); if (alive(gd)) { t = gd; redirected = "guard"; s.log.push(`${gd.name} takes the blow for ${target.name}.`); } }
   if (!t.stunned && rng() < party.dodge(statsOf(t), statsOf(by))) { ev.push({ t: "dodge", by: by.id, target: t.id }); s.log.push(`${t.name} slips ${by.name}'s blow.`); return t; }
   const sp = s.spark;

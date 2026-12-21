@@ -9,10 +9,11 @@ import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
+import { foughtTogether } from "../kith/compat";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
-import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
+import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import { REALM, REALMS, garrisonOf, kingdomDay, kingdomOpen, spireArmy, strength } from "../edition/kingdom";
@@ -864,7 +865,7 @@ export class ExploreScene implements Scene, StoryHost {
     let swapped = "";
     if (next) { const had = equippedOf(f, next); if (had && this.game.kith[had]) swapped = ` ${this.game.kith[had].name} goes back to the kennel.`; f[`buddy.${next}`] = id; }
     this.save("auto"); sfx.pickup();
-    return next ? `${name} is with ${who(next)} now: it fights right beside them as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
+    return next ? `${name} is with ${who(next)} now (compatibility ${compatWith(f, next, this.game.kith[id]).pct}%): it fights right beside them as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
   }
   /** God Lee, older saves: a critter that was in the party is equipped to Lee instead (critters take no party place). */
   private glCritterOutOfParty(): void {
@@ -1031,7 +1032,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends fight beside him, each with any critter they have equipped
       const trav = this.travellers();
       const friends = trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), lee = this.game.levels().rhea ?? 1;
-      const critters: Equipped[] = ["rhea", ...friends].map((owner) => { const c = this.game.kith[equippedOf(this.flags, owner) ?? ""]; return c && !awayOn(this.flags, c.id) ? { owner, id: c.id, name: c.name, species: c.species, look: critterLook(c.id, c.species), level: critterFightLevel(this.flags, c.level, lee) } : undefined; }).filter((x): x is Equipped => !!x);
+      const critters: Equipped[] = ["rhea", ...friends].map((owner) => { const c = this.game.kith[equippedOf(this.flags, owner) ?? ""]; return c && !awayOn(this.flags, c.id) ? { owner, id: c.id, name: c.name, species: c.species, look: critterLook(c.id, c.species), level: critterFightLevel(this.flags, c.level, lee), compat: compatWith(this.flags, owner, c).pct } as Equipped : undefined; }).filter((x): x is Equipped => !!x);
       const extra = companyUnits(def, friends, critters, lee + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
@@ -1059,6 +1060,7 @@ export class ExploreScene implements Scene, StoryHost {
         const purse = def.practice ? 0 : s.units.filter((u) => u.side === "foe").reduce((n, u) => n + coinForFoe(u.stats ? u.level : undefined, !!u.species || !!u.kith), 0);
         if (purse) { this.game.coin += purse; ups.push(`You take ${purse} coin from the field.`); }
         // owned kith that fought learn from what they did, and grow
+        if (GODLEE) for (const u of s.units) if (u.side === "ally" && u.compat !== undefined && u.bonded) foughtTogether(this.flags, u.bonded, u.id); // side by side: a little closer each fight
         for (const u of s.units) if (u.side === "ally" && u.kith && this.game.kith[u.id]) ups.push(...this.game.kithFought(u.id, s.deeds[u.id], xp));
         // Wardens carry field dressings; now and then one is left on the road
         if (id.startsWith("patrol-") && this.rng() < 0.35) { this.game.flags["have.bandage"] = Number(this.game.flags["have.bandage"] ?? 0) + 1; ups.push("A roll of clean bandages lies where one of the Wardens fell. You take it."); }
