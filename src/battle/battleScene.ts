@@ -896,7 +896,7 @@ export class BattleScene implements Scene {
       } t.style.fill = on ? "#ffe39a" : alive(a) ? "#e8dcc2" : "#7a7060"; t.x = this.party.x; t.y = this.party.y + yy;
       p.roundRect(bx, yy + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (a.hp > 0) p.roundRect(bx, yy + 5, (bw * a.hp) / a.maxHp, 9, 4).fill({ color: a.hp / a.maxHp < 0.3 ? 0xd06a5a : 0x7fb069 });
       if (GODLEE) { // health as a number too, over the bar's right end, so nobody has to judge a bar's length
-        while (this.hpText.length <= i) { const h = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 11, fill: "#fff6e0", fontWeight: "bold", stroke: { color: 0x1a1410, width: 3 } } }); this.hud.addChild(h); this.hpText.push(h); }
+        while (this.hpText.length <= i) { const h = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 14, fill: "#fff6e0", fontWeight: "bold", stroke: { color: 0x1a1410, width: 3 } } }); this.hud.addChild(h); this.hpText.push(h); }
         const h = this.hpText[i]; h.text = `${Math.ceil(a.hp)}/${a.maxHp}`; h.x = this.party.x + bx + bw - h.width - 3; h.y = this.party.y + yy + 2; h.visible = true;
       }
       // focus: a thin bar under the health; gold when the finisher is ready

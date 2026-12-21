@@ -864,8 +864,8 @@ function councilCall(s: BattleState, u: Unit, k: string, t: Unit, rng: Rng, ev: 
       break;
     }
     case "council.panic": for (const a of allies) { const n = Math.ceil(a.maxHp * 0.3); a.hp = Math.min(a.maxHp, a.hp + n); ev.push({ t: "heal", by: u.id, target: a.id, amt: n }); } s.log.push("Dr Panic rushes in with her tonic. Everyone gets health back."); break;
-    case "council.brakk": hit(s, u, t, roll(rng, [18, 26]), ["Brakk's charge"], ev, rng); s.log.push(`Brakk charges in and flattens ${t.name}!`); break;
-    case "council.marisol": for (const f of foes) { hit(s, u, f, roll(rng, [7, 10]), ["Ami's cannon"], ev, rng); if (alive(f)) addState(f, "wet", ev); } s.log.push("BOOM! Captain Ami's ship cannon soaks every foe in sea spray. They're all Wet."); break;
+    case "council.brakk": s.log.push(`Brakk charges in at ${t.name}!`); hit(s, { ...u, name: "Brakk" }, t, roll(rng, [18, 26]), ["Brakk's charge"], ev, rng); break; // the hit is Brakk's, not Lee's
+    case "council.marisol": s.log.push("BOOM! Captain Ami's ship cannon fires!"); for (const f of foes) { hit(s, { ...u, name: "Ami's cannon" }, f, roll(rng, [7, 10]), ["Ami's cannon"], ev, rng); if (alive(f)) addState(f, "wet", ev); } s.log.push("Sea spray soaks every foe. They're all Wet."); break;
     case "council.clatter": t.stunned = true; ev.push({ t: "stun", by: u.id, target: t.id }); s.log.push(`Clatter jingles a warning: ${t.name}'s plan is spoiled and it loses its move.`); break;
     case "council.mayor": for (const f of foes) addState(f, "wobbly", ev); s.log.push("The Mayor makes a VERY long speech. Every foe is yawning and Wobbly."); break;
     case "council.snooze": s.partnerUsed = false; s.bond = Math.min(100, s.bond + 40); s.log.push("Snooze throws Charlee a biscuit from the stores. His move is ready again, and his call fills up."); break;
