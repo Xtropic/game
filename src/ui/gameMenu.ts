@@ -22,12 +22,12 @@ import { keyFor, padState, type Input } from "../core/input";
 import { ATTRS, PEOPLE, attrsAt, party as battle, xpToNext, MAX_LEVEL, type Attr, type Attrs } from "../cast/attributes";
 import { type Slot as GearSlot, FITTINGS, KEEPSAKES, TIERS, equip, fittingSummary, fittingsFor, gearHp, keepsake, spare, techniques, weaponName, weaponPower, withGear, type Loadout } from "../gear/weapons";
 import { ITEMS, itemsOwned, owned, useItem } from "../gear/items";
-import { SPECIES, kithAttrs } from "../kith/kith";
+import { SPECIES, kithAttrs, raisedGrit, trainCap, type Kith } from "../kith/kith";
 import { readKith } from "../kith/upbringing";
 import { audio, sfx } from "../audio/music";
 import { BATTLE_SPEEDS, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
 import { glKindOf, joinerFor, portrait } from "./joinCard";
-import { RECRUIT } from "../edition/company";
+import { RECRUIT, critterFightLevel, critterSkills } from "../edition/company";
 import { SKILLS } from "../battle/data";
 import { unitIdOf } from "../battle/encounters";
 import type { Slot } from "../core/save";
@@ -630,16 +630,23 @@ export class GameMenu {
     this.view.addChild(new Graphics().roundRect(x, y, w, 8, 4).fill(0x2a201a).roundRect(x, y, Math.max(0, Math.min(1, frac)) * w, 8, 4).fill(color));
   }
 
-  private drawAttrs(a: Attrs, x: number, y: number, w: number, fs: number, kith: boolean, before?: Attrs): number {
+  private drawAttrs(a: Attrs, x: number, y: number, w: number, fs: number, kith: boolean | Kith, before?: Attrs): number {
     const top = Math.max(30, ...ATTRS.map((k) => a[k]));
-    const nameW = fs * 5.4, valW = fs * 3.6, barW = Math.max(40, Math.min(160, w - nameW - valW - 10)), noteX = x + nameW + valW + barW + 14;
-    ATTRS.forEach((k, i) => {
+    const k = typeof kith === "object" ? kith : undefined, starW = k ? fs * 5.2 : 0; // a critter shows its potential stars and what drills have added
+    const nameW = fs * 5.4, valW = fs * 3.6, barW = Math.max(40, Math.min(160, w - nameW - valW - starW - 10)), starX = x + nameW + valW + barW + 10, noteX = starX + starW + 4;
+    if (k) { this.text("Stars: how far it can grow  ·  Drills: points from training / most it can learn", x, y, fs - 3, "#9a8e78", false, w); y += fs + 2; }
+    ATTRS.forEach((at, i) => {
       const yy = y + i * (fs + 9);
-      this.text(cap(k), x, yy, fs, "#e8dcc0", true);
-      const diff = before ? a[k] - before[k] : 0;
-      this.text(`${a[k]}${diff ? (diff > 0 ? ` +${diff}` : ` ${diff}`) : ""}`, x + nameW, yy, fs, diff > 0 ? "#b8e0a0" : diff < 0 ? "#e8a090" : "#fff4dc", !!diff);
-      this.bar(x + nameW + valW, yy + fs / 2 - 2, barW, a[k] / top, 0xc8a060);
-      if (noteX + 120 < x + w) this.text((kith && KITH_NOTES[k]) || ATTR_NOTES[k], noteX, yy + 1, fs - 3, "#9a8e78", false, x + w - noteX);
+      this.text(cap(at), x, yy, fs, "#e8dcc0", true);
+      const diff = before ? a[at] - before[at] : 0;
+      this.text(`${a[at]}${diff ? (diff > 0 ? ` +${diff}` : ` ${diff}`) : ""}`, x + nameW, yy, fs, diff > 0 ? "#b8e0a0" : diff < 0 ? "#e8a090" : "#fff4dc", !!diff);
+      this.bar(x + nameW + valW, yy + fs / 2 - 2, barW, a[at] / top, 0xc8a060);
+      if (k) { // part of the bar the drills earned, in green
+        const t = k.trained[i] ?? 0; if (t > 0) this.view.addChild(new Graphics().roundRect(x + nameW + valW + Math.max(0, a[at] - t) / top * barW, yy + fs / 2 - 2, Math.min(t, a[at]) / top * barW, 8, 4).fill(0x8ad07a));
+        const p = k.potential[i] ?? 3;
+        this.text("\u2605".repeat(p) + "\u2606".repeat(5 - p), starX, yy - 1, fs, p >= 4 ? "#f0c860" : "#c8a868");
+        if (noteX + 70 < x + w) this.text(`Drills ${t} / ${trainCap(p)}`, noteX, yy + 1, fs - 3, t >= trainCap(p) ? "#e8b8a0" : "#9a8e78", false, x + w - noteX);
+      } else if (noteX + 120 < x + w) this.text((kith && KITH_NOTES[at]) || ATTR_NOTES[at], noteX, yy + 1, fs - 3, "#9a8e78", false, x + w - noteX);
     });
     return y + ATTRS.length * (fs + 9);
   }
@@ -663,8 +670,12 @@ export class GameMenu {
       line(`${GODLEE ? glKindOf(m.id, k.species).replace(/^./, (c) => c.toUpperCase()) : SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${k.temperament}`, fs, "#d8ccb4");
       this.text(`Bond ${Math.round(k.bond)} / 100`, tx, y, fs, "#d8ccb4"); this.bar(tx + fs * 8, y + 5, Math.max(30, Math.min(140, tw - fs * 8)), k.bond / 100, 0xe0905a); y += fs + 8;
       if (GODLEE && m.id === "ash") { const most = 30 + 2 * Math.max(0, g.progress("rhea").level - 1); line(`Health ${Math.round(most * life)} / ${most}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
+      if (GODLEE) { const fl = critterFightLevel(g.flags, k.level, g.progress("rhea").level), at = { ...k, level: Math.max(k.level, fl) }, most = 26 + 2 * fl + 2 * raisedGrit(at);
+        if (fl > k.level) line(`Fights at level ${fl} beside Lee (never far behind him; a bigger kennel adds more).`, fs - 2, "#a8c0d8");
+        line(`Health ${Math.round(most * life)} / ${most}${raisedGrit(at) ? ` (grit from training: +${2 * raisedGrit(at)})` : ""}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       line(`Health ${pct(life)}${life < 1 ? (GODLEE ? "  (sleep in a bed, or use an item)" : "  (rest in a town or camp, or use an item)") : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
-      const end = this.drawAttrs(kithAttrs(k), x, Math.max(y, b.y + size) + 12, w, fs, true);
+      if (GODLEE && m.id !== "ash") { const mv = critterSkills(k.id, k.species).map((id) => (SKILLS as Record<string, { name: string; note: string }>)[id]).filter(Boolean); if (mv.length) line(`Moves: ${mv.map((x) => `${x.name} (${x.note.replace(/\.$/, "")})`).join("; ")}.`, fs - 2, "#e0c070"); }
+      const end = this.drawAttrs(kithAttrs(k), x, Math.max(y, b.y + size) + 12, w, fs, GODLEE ? k : true);
       this.text(readKith(k)[0], x, end + 6, fs - 1, "#bfae8e", false, w);
       return;
     }

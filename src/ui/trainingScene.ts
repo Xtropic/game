@@ -15,6 +15,8 @@ import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";
 import { CH, CW, HUD_FONT, backdrop, barFX, drawLook, getScale, ringFX, setScale, sparkFX, textFX, dustFX } from "../battle/art";
+import { GODLEE } from "../edition/edition";
+import { critterLook } from "../edition/company";
 import { paintedLook } from "../battle/painted";
 import { familiesOf, type Kith } from "../kith/kith";
 import { aptitude, type Drill, type Outcome } from "../kith/training";
@@ -412,7 +414,7 @@ function portrait(species: string, family: string): HTMLImageElement | null {
  *  painted portrait in a frame that bobs and leans with the pose. */
 export function kithFigure(k: Kith): Fig {
   const fam = familiesOf(k.species)[0] ?? "loftbuck", base = `${fam}:${COAT[fam] ?? "#9a8a70"}`;
-  const look = k.id === "ash" ? "ash" : paintedLook(base, k.species) ?? (fam === "loftbuck" || fam === "reedcat" ? base : undefined);
+  const look = k.id === "ash" ? "ash" : (GODLEE ? paintedLook(critterLook(k.id, k.species)) : undefined) ?? paintedLook(base, k.species) ?? (fam === "loftbuck" || fam === "reedcat" ? base : undefined); // God Lee: the same painting as in battle
   if (look) return { draw: (g, x, y, o) => drawLook(g, look, x, y, o) };
   return {
     draw: (g, x, y, o) => {

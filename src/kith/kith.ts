@@ -82,12 +82,18 @@ export let MIXES = GODLEE;
 export const allowMixes = (on: boolean): void => { MIXES = on; };
 const SYL: Record<string, [string, string]> = { reedcat: ["Thorn", "pup"], wadeskin: ["Pond", "hopper"], mistwing: ["Puff", "wing"], loftbuck: ["Crag", "goat"], delver: ["Click", "beetle"],
   brineback: ["Shell", "crab"], hearthling: ["Ember", "pup"], strider: ["Dune", "strider"], bellower: ["Boom", "ox"], gloamer: ["Glim", "moth"], treeloper: ["Root", "loper"], ironback: ["Iron", "back"] };
+const MIX_WORD: Record<string, string> = { reedcat: "Spiky", wadeskin: "Webbed", mistwing: "Winged", loftbuck: "Horned", delver: "Digging", brineback: "Shelled",
+  hearthling: "Toasty", strider: "Leggy", bellower: "Booming", gloamer: "Glowing", treeloper: "Swinging", ironback: "Plated" };
+const cap1 = (w: string): string => w[0].toUpperCase() + w.slice(1);
 /** The mix of these families (made once, then kept): a new kind with its own name, moves from each family, and growth from all. */
 export function mixFor(families: string[]): Species {
   const fams = [...new Set(families)].filter((f) => FAMILIES[f]).sort(), id = `mix-${fams.join("-")}`;
   if (SPECIES[id]) return SPECIES[id];
+  // the first family gives the front of the name and the last the end ("Ironloper"); each family between adds a word
+  // in front ("Spiky Leggy Ironloper"), so every set of families has its own short, readable name
   const syl = fams.map((f) => SYL[f] ?? [f.slice(0, 4), f.slice(-3)]);
-  const name = syl[0][0] + syl.slice(1, -1).map((x) => x[0].toLowerCase()).join("") + syl[syl.length - 1][1];
+  const words = fams.slice(1, -1).map((f) => MIX_WORD[f] ?? cap1(f)); // five or more families: "Mega" and the first two words
+  const name = [...(words.length > 2 ? ["Mega", ...words.slice(0, 2)] : words), syl[0][0] + syl[syl.length - 1][1]].join(" ");
   const moves = [...new Set(fams.flatMap((f) => Object.values(SPECIES).find((x) => x.family === f && x.kind === "base")?.moves.slice(0, 2) ?? []))];
   return (SPECIES[id] = { id, name, kind: "mix", parents: fams as [string, string], moves, look: `A ${name.toLowerCase()}: part ${fams.join(", part ")}.` });
 }
@@ -129,6 +135,9 @@ export function kithAttrs(k: Kith): Attrs {
 
 /** What the kith would be at its level if nobody had steered or drilled it: the baseline its looks change from. */
 export const kithBaseline = (k: Kith): Attrs => kithAttrs({ ...k, shaped: undefined, trained: ATTRS.map(() => 0), lull: false });
+
+/** Grit a critter has gained from drills and upbringing beyond its kind's normal: God Lee gives 2 health for each point. */
+export const raisedGrit = (k: Kith): number => Math.max(0, kithAttrs(k).grit - kithBaseline(k).grit);
 
 /** Training cap for an attribute: more stars, more room to train. */
 export const trainCap = (stars: number): number => 2 + stars * 2;
@@ -254,6 +263,19 @@ export function unseenFor(a: Kith, b: Kith, ctx: BreedContext): Species[] {
   return Object.values(SPECIES).filter((s) => s.kind === "unseen" && s.recipe
     && ((isOf(a.species, s.recipe.parents[0]) && isOf(b.species, s.recipe.parents[1])) || (isOf(b.species, s.recipe.parents[0]) && isOf(a.species, s.recipe.parents[1])))
     && s.recipe.needs.every((n) => n === "sport" || meetsNeed(n, a, b, ctx)));
+}
+
+/** What a pair will most likely make, for the pens to show before breeding: the likeliest kind first, then the
+ *  other kinds it might be. Secret recipes and rare throwbacks are left out on purpose. */
+export function breedOutlook(a: Kith, b: Kith): { likely: string; chance: number; or: string[] } {
+  const fa = familiesOf(a.species), fb = familiesOf(b.species), all = [...new Set([...fa, ...fb])];
+  const hybridParent = fa.length > 1 || fb.length > 1, parents = [...new Set([a.species, b.species])].filter((x) => SPECIES[x].kind !== "heir");
+  const crosses = fa.some((f) => fb.includes(f)) ? [] : [...new Set(fa.flatMap((x) => fb.map((y) => hybridFor(x, y))).filter((x): x is string => !!x))];
+  if (MIXES && hybridParent && all.length >= 3) return { likely: mixFor(all).id, chance: 0.75, or: [...crosses, ...parents] };
+  if (crosses.length) return { likely: crosses[0], chance: hybridParent ? 0.7 / crosses.length : 1, or: [...crosses.slice(1), ...(hybridParent ? parents : [])] };
+  const sa = a.potential.reduce((n, x) => n + x, 0), sb = b.potential.reduce((n, x) => n + x, 0), first = sa >= sb ? a.species : b.species;
+  const list = parents.length ? parents : [first];
+  return { likely: list.includes(first) ? first : list[0], chance: list.length > 1 ? Math.max(sa, sb) / (sa + sb) : 1, or: list.filter((x) => x !== first) };
 }
 
 export const SPORT_CHANCE = 1 / 50;

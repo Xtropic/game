@@ -14,11 +14,11 @@ import type { Game } from "../core/game";
 import { keyFor, padState, type Input } from "../core/input";
 import { device, kb, say } from "../core/device";
 import { DragScroll, type Rect } from "./scroll";
-import { attrsAt, jobSkill, type Attrs, type Job } from "../cast/attributes";
+import { ATTRS, attrsAt, jobSkill, type Attrs, type Job } from "../cast/attributes";
 import { KEEPSAKES, TIERS, canReforge, keepsake, reforge, weaponName, type Loadout } from "../gear/weapons";
 import { ITEMS } from "../gear/items";
 import { teach } from "../guide/guideScene";
-import { SPECIES, breedLitter, canBreed, familiesOf, foalToKith, type Kith } from "../kith/kith";
+import { SPECIES, breedLitter, breedOutlook, canBreed, foalToKith, kithAttrs, trainCap, type Kith } from "../kith/kith";
 import { SOURCES, readKith } from "../kith/upbringing";
 import { sfx } from "../audio/music";
 import { EXPEDITIONS, away, awayIds, cannotSend, odds, send } from "../kith/expedition";
@@ -78,10 +78,10 @@ const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Works: "Build and improve Thornwick's buildings. Each one opens new jobs and new things to make.",
   People: "Give work to the people staying at Thornwick. The work gets done each day that passes.",
   Forge: "Spend coin to reforge keepsake weapons so they hit harder.",
-  Pens: "Decide how the kith staying at Thornwick are fed, penned and worked, and breed them.",
-  Train: "Look after the kith staying here and train them. Attend a drill yourself to play it, or set a daily drill for the keeper.",
+  Pens: GODLEE ? "Choose how the critters at the kennel are fed, kept and worked, and breed two of them for a baby." : "Decide how the kith staying at Thornwick are fed, penned and worked, and breed them.",
+  Train: GODLEE ? "Look after the critters at the kennel and train them. Play a drill yourself, or set a daily drill for the keeper." : "Look after the kith staying here and train them. Attend a drill yourself to play it, or set a daily drill for the keeper.",
   Make: "Choose what the workshop and the infirmary make each day from supplies.",
-  Roads: "Send a kith staying at Thornwick off alone to find something rare or learn a new move.",
+  Roads: GODLEE ? "Send a critter from the kennel off on a trip to find something rare or get better at something." : "Send a kith staying at Thornwick off alone to find something rare or learn a new move.",
   Buddies: "Give a friend a critter buddy. The buddy goes everywhere with them and adds its own move to theirs in fights.",
   Kingdom: "The realms standing with the lighthouse. Build walls, choose who guards each one, and march on the Armada's forts.",
 };
@@ -100,6 +100,8 @@ export class BasePanel {
   private sub: "list" | "part" | "branch" | "road" | "train" | "realm" = "list";
   private mate = 0; // pens: index among the other kith here
   private msg = "";
+  /** The highlighted row drawn last (content y and height), scrolled into view after drawing. */
+  private focusSpan: [number, number] | null = null;
   private w = 800;
   private h = 600;
   /** The page body scrolls with a drag when it's taller than the screen. */
@@ -392,10 +394,10 @@ export class BasePanel {
     if (!foals.length) { this.msg = "They won't take to each other."; return; }
     this.f["base.bred.day"] = Number(this.f["base.day"] ?? 0);
     const n = Object.keys(g.kith).length, had = new Set(Object.values(g.kith).map((x) => x.species));
-    const fresh = !had.has(foals[0].species) && SPECIES[foals[0].species]?.kind === "hybrid"; // a cross nobody in the company has raised yet
-    foals.forEach((fo, i) => { const sp = spName(fo.species) ?? fo.species, k = foalToKith(fo, `foal-${fo.species}-${n + i + 1}`, `${sp} foal`); this.host.addFoal(k); });
-    const sp = SPECIES[foals[0].species]?.name ?? foals[0].species;
-    this.msg = `${foals.length > 1 ? "Twins" : "A foal"}: ${sp.toLowerCase()}${foals[0].unseen ? " (never seen before!)" : fresh ? " (a new kind of kith, a cross of both families!)" : foals[0].throwback ? " (a throwback)" : ""}. ${foals.length > 1 ? "They join" : "It joins"} the company.`;
+    const fresh = !had.has(foals[0].species) && ["hybrid", "mix"].includes(SPECIES[foals[0].species]?.kind ?? ""); // a cross nobody in the company has raised yet
+    foals.forEach((fo, i) => { const sp = spName(fo.species) ?? fo.species, k = foalToKith(fo, `foal-${fo.species}-${n + i + 1}`, `${sp} ${GODLEE ? "baby" : "foal"}`); this.host.addFoal(k); });
+    const sp = spName(foals[0].species) ?? foals[0].species, stars = (p: number[]) => p.reduce((x, y) => x + y, 0);
+    this.msg = `${foals.length > 1 ? "Twins" : "A foal"}: ${sp.toLowerCase()}${foals[0].unseen ? " (never seen before!)" : fresh ? " (a new kind of kith!)" : foals[0].throwback ? " (it takes after a grandparent)" : ""}. Stars ${stars(foals[0].potential)} (parents ${stars(a.potential)} and ${stars(b.potential)}). ${foals.length > 1 ? "They join" : "It joins"} the company.`;
     if (foals[0].unseen || fresh) sfx.join(); else sfx.pickup();
     this.sub = "list";
   }
@@ -414,7 +416,7 @@ export class BasePanel {
   }
   private hit(x: number, y: number, w: number, h: number, on: () => void, selected = false): void {
     const g = new Graphics().roundRect(x, y, w, h, 5).fill({ color: selected ? SEL : 0, alpha: selected ? 0.95 : 0.001 });
-    if (selected) g.roundRect(x, y, w, h, 5).stroke({ color: GOLD, width: 1 });
+    if (selected) { g.roundRect(x, y, w, h, 5).stroke({ color: GOLD, width: 1 }); this.focusSpan = [y, h]; }
     g.eventMode = "static"; g.cursor = "pointer"; g.on("pointertap", () => { if (this.scroller.dragged) return; this.msg = ""; on(); if (this.open) this.draw(); });
     this.view.addChild(g);
   }
@@ -457,11 +459,12 @@ export class BasePanel {
   private tagBand(start: number): void { if (this.band) for (const c of this.view.children.slice(start)) c.label = "band"; }
 
   private draw(): void {
+    this.focusSpan = null;
     // the first look at a page that runs on its own rules gets its "How it works" card (over the ledger)
     const teachTab: Partial<Record<(typeof ALL_TABS)[number], string>> = { Forge: "gear", Pens: "pens", Train: "training", Roads: "roads" };
     const lesson = teachTab[TABS[this.tab]]; if (lesson) teach(this.host.game, lesson);
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const w = this.w, h = this.h, tall = h > w, W = Math.min(780, w - 16), H = Math.min(tall ? 1100 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const w = this.w, h = this.h, tall = h > w, W = Math.min(780, w - 16), H = Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
     const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : 15, g = this.host.game;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
@@ -513,6 +516,7 @@ export class BasePanel {
     const listKids = this.view.children.filter((c) => c.label === "band");
     for (const k of listKids) this.view.removeChild(k);
     this.scroller.wrap(this.view, from, { x: body.x - 4, y: body.y - 4, w: body.w + 8, h: body.h + 6 });
+    if (this.focusSpan && !device.taps) this.scroller.show(this.focusSpan[0], this.focusSpan[1]); // keys and pads: the highlighted row is always in view
     for (const k of listKids) this.view.addChild(k);
     const fy = y0 + H - footH + 4;
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
@@ -616,13 +620,14 @@ export class BasePanel {
 
   private drawPens(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const g = this.host.game, f = this.f, ids = this.host.kithHere(), lv = levelOf(f, PENS_AT);
-    this.list(ids.map((id) => ({ label: g.kith[id].name, sub: `${SPECIES[g.kith[id].species]?.name ?? ""} · level ${g.kith[id].level}` })), b, listW, fs, "No kith are staying at Thornwick. Kith that don't travel with you stay here.");
+    this.list(ids.map((id) => ({ label: g.kith[id].name, sub: `${spName(g.kith[id].species) ?? ""} · level ${g.kith[id].level}` })), b, listW, fs, "No kith are staying at Thornwick. Kith that don't travel with you stay here.");
     const x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     y += this.text(`${BUILDINGS[PENS_AT].levels[lv].name}: room for ${penSlots(f)}. ${ids.length > penSlots(f) ? "Too many: the extra ones are only fed." : ""}`, x, y, fs - 1, "#bfae8e", false, w).height + 8;
     const id = ids[this.i]; if (!id) return;
     const k = g.kith[id], plan = penPlan(f, id, lv);
     y += this.text(k.name, x, y, fs + 5, "#fff4dc", true).height + 4;
+    y += this.text(`${spName(k.species) ?? ""} · level ${k.level} · stars ${k.potential.reduce((a, b) => a + b, 0)} of 35 (Menu > Party shows each one)`, x, y, fs - 2, "#e0c070", false, w).height + 4;
     y += this.text(readKith(k)[0], x, y, fs - 1, "#d8ccb4", false, w).height + 10;
     PEN_PARTS.forEach((p, i) => {
       const on = this.sub === "part" && this.part === i, rh = fs * 2 + 16;
@@ -641,9 +646,11 @@ export class BasePanel {
       const c = m ? canBreed(k, m) : { ok: false, why: "" };
       this.text(`◂ ${m ? `${m.name} (${spName(m.species) ?? m.species})` : "nobody"} ▸   ${c.ok ? "" : c.why ?? ""}`, x + 10, y + fs + 4, fs, onM ? "#fff4dc" : "#e8dcc0", onM, w - 20);
       y += rh + 4;
-      if (m && c.ok) { // say what kind of foal this pair makes: their own kind, or a cross that is neither
-        const fa = familiesOf(k.species), fb = familiesOf(m.species), cross = !fa.some((x) => fb.includes(x));
-        y += this.text(cross ? "Different families: their foal will be a cross, a new kind of kith that is neither parent." : "Same family: their foal will be one of their own kind.", x + 10, y, fs - 2, cross ? "#b8e0a0" : "#a89a80", cross, w - 20).height + 6;
+      if (m && c.ok) { // say what kind of foal this pair will most likely make, and whether the company has raised one before
+        const o = breedOutlook(k, m), had = new Set(Object.values(g.kith).map((x) => x.species)), nm = (x: string) => spName(x) ?? x;
+        const fresh = !had.has(o.likely), pct = Math.round(o.chance * 100);
+        y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? "  NEW KIND!" : ""}${o.or.length ? `. Or: ${o.or.map(nm).join(", ")}.` : "."}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
+        y += this.text("A baby's stars come from both parents, so breed your best.", x + 10, y, fs - 3, "#9a8e78", false, w - 20).height + 6;
       }
       const onB = this.sub === "part" && this.part === 4;
       this.hit(x, y, w, fs + 16, () => { this.sub = "part"; this.part = 4; this.breedNow(); }, onB);
@@ -673,7 +680,8 @@ export class BasePanel {
     const rows = [{ label: hadTimeToday(f, id) ? "Spent time together today" : "Spend time with it", sub: "Brush it, walk it, play. Bond and spirits. Once a day." },
       ...DRILLS.map((d) => {
         const no = cannotTrain(f, k, d, lv), daily = drillOf(f, id)?.id === d.id, star = f[`perfect.${d.id}.${id}`] ? " ★" : "";
-        return { label: `${d.name}${star}`, sub: d.pens > lv ? no ?? "" : `${d.attr} · costs ${d.energy} energy${daily ? " · daily drill" : ""}${drilledToday(f, id) ? " · trained today" : ""}`, d, daily, dim: d.pens > lv };
+        const ai = ATTRS.indexOf(d.attr), t = k.trained[ai] ?? 0, room = trainCap(k.potential[ai] ?? 3), full = t >= room; // what this drill can still add, and how far its stars let it go
+        return { label: `${d.name}${star}`, sub: d.pens > lv ? no ?? "" : `${cap(d.attr)} ${kithAttrs(k)[d.attr]} ${"\u2605".repeat(k.potential[ai] ?? 3)} · ${full ? "learned all it can" : `drills ${t} / ${room}`} · ${d.energy} energy${daily ? " · daily" : ""}${drilledToday(f, id) ? " · trained today" : ""}`, d, daily, dim: d.pens > lv };
       })];
     const rh = Math.max(fs * 2 + 8, Math.min(fs * 2 + 14, (b.y + b.h - y - fs - 10) / rows.length - 3));
     rows.forEach((r, i) => {
@@ -706,7 +714,7 @@ export class BasePanel {
     const gone = awayIds(f);
     if (gone.length) { y += this.text(`On the road now: ${gone.map((id) => { const a = away(f, id); return `${g.kith[id]?.name ?? id} (${a?.exp.name.toLowerCase()}, ${a?.left} day${a?.left === 1 ? "" : "s"} left)`; }).join("; ")}.`, x, y, fs - 2, "#a8c0d8", false, w).height + 8; }
     const here = this.host.kithHere();
-    if (this.sub !== "road") { this.text(here.length ? say("Enter to choose which kith goes.", "Tap it again to choose which kith goes.") : "No kith staying at Thornwick to send.", x, y, fs - 2, "#9a8e78", false, w); return; }
+    if (this.sub !== "road") { this.text(here.length ? say(GODLEE ? "Enter to choose which critter goes." : "Enter to choose which kith goes.", GODLEE ? "Tap it again to choose which critter goes." : "Tap it again to choose which kith goes.") : "No kith staying at Thornwick to send.", x, y, fs - 2, "#9a8e78", false, w); return; }
     this.text(say("Who goes? (Enter sends, Esc back)", "Who goes? Tap one to send it."), x, y, fs - 1, "#e0c070", true); y += fs + 8;
     here.forEach((id, i) => {
       const k = g.kith[id], on = i === this.part, rh = fs + 14, no = cannotSend(f, k, e, reachable(f, e.land));

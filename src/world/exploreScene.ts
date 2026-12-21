@@ -11,8 +11,8 @@ import { CompanyPanel, JoinCards, joinerFor } from "../ui/joinCard";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
-import { RECRUIT, autoJoins, travelMost, companyUnits, critterLook, recruitAttrs } from "../edition/company";
-import { hqBattle, hqLevel, kennelBonus, syncHq, towerScouting, yardBonus } from "../edition/hq";
+import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, recruitAttrs } from "../edition/company";
+import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import { REALM, REALMS, garrisonOf, kingdomDay, kingdomOpen, strength } from "../edition/kingdom";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
@@ -970,7 +970,7 @@ export class ExploreScene implements Scene, StoryHost {
     let def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends and critter fight beside him
       const trav = this.travellers(), ck = trav.find((t) => t.kith && t.id !== "ash"), k = ck ? this.game.kith[ck.id] : undefined;
-      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, species: k.species, look: critterLook(ck.id, k.species), level: Math.max(k.level, (this.game.levels().rhea ?? 1) - 2) + kennelBonus(this.flags) + (this.flags["have.tr-meteorite"] ? 2 : 0) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags), Object.fromEntries(trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => [t.id, this.game.kith[String(this.flags[`buddy.${t.id}`] ?? "")]]).filter(([, k]) => k).map(([id, k]) => [id, { id: (k as Kith).id, species: (k as Kith).species }])));
+      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, species: k.species, look: critterLook(ck.id, k.species), level: critterFightLevel(this.flags, k.level, this.game.levels().rhea ?? 1) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags), Object.fromEntries(trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => [t.id, this.game.kith[String(this.flags[`buddy.${t.id}`] ?? "")]]).filter(([, k]) => k).map(([id, k]) => [id, { id: (k as Kith).id, species: (k as Kith).species }])));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
     const id = def.id;
@@ -1024,10 +1024,11 @@ export class ExploreScene implements Scene, StoryHost {
     const name = k.name.toLowerCase();
     if (GODLEE) { // Lee's words, his treats, and the critter keeps its Haloria name
       gift.name = k.name;
-      const treats: [string, string][] = [["a fishy biscuit", "dried fish"], ["a beetle cake", "beetle cake"], ["a lick of salt", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"]];
-      const right = foodFor(k.species!), offers = [treats.find((t) => t[1] === right) ?? treats[3], ...treats.filter((t) => t[1] !== right)].slice(0, 4).sort((p, q) => p[0].localeCompare(q[0]));
+      const treats: [string, string][] = [["a fishy biscuit", "dried fish"], ["a beetle cake", "beetle cake"], ["a lick of salt", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
+        ["a strip of kelp", "kelp"], ["sticky dates", "dates"], ["a clump of cave moss", "cave moss"], ["sweet hay", "sweet hay"], ["root mash", "root mash"], ["a cloudfruit", "cloudfruit"]]; // one each family likes best (kith/befriend.ts FOOD)
+      const right = foodFor(k.species!), others = treats.filter((t) => t[1] !== right).sort(() => this.rng() - 0.5), offers = [treats.find((t) => t[1] === right) ?? treats[3], ...others].slice(0, 4).sort((p, q) => p[0].localeCompare(q[0]));
       return [
-        { say: "", text: `The ${name} hasn't gone far. It watches Lee. ${({ "dried fish": "Its nose twitches at something fishy.", "beetle cake": "It snaps at a passing beetle.", "salt lick": "It licks at a salty stone.", "honey bread": "It sniffs at the sweet air.", "pond weed": "It nibbles a bit of green weed.", grubs: "It scratches at the soil for grubs." } as Record<string, string>)[right] ?? ""}`.trim() },
+        { say: "", text: `The ${name} hasn't gone far. It watches Lee. ${({ "dried fish": "Its nose twitches at something fishy.", "beetle cake": "It snaps at a passing beetle.", "salt lick": "It licks at a salty stone.", "honey bread": "It sniffs at the sweet air.", "pond weed": "It nibbles a bit of green weed.", grubs: "It scratches at the soil for grubs.", kelp: "It sniffs at a tangle of seaweed.", dates: "It noses at something sweet and sticky.", "cave moss": "It picks at a patch of damp moss.", "sweet hay": "It chews on a stalk of dry grass.", "root mash": "It digs at a fat root.", cloudfruit: "It gazes up at the fruit in a tree." } as Record<string, string>)[right] ?? ""}`.trim() },
         { choose: `Offer the ${name} a treat?`, options: [
           ...offers.map(([label, food]) => ({ label: `Hold out ${label}`, do: roll < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0)
             ? [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee.` }]

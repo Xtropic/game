@@ -1130,5 +1130,67 @@
   "kind": "heal",
   "frac": 0.3,
   "ally": true
+ },
+ "c.horns": {
+  "name": "Horn butt",
+  "note": "Charges head first and knocks a foe off balance (Wobbly)",
+  "kind": "melee",
+  "dmg": [
+   5,
+   8
+  ],
+  "apply": "wobbly",
+  "icon": "paw"
+ },
+ "c.plates": {
+  "name": "Plate charge",
+  "note": "Thunders in behind its armour plates",
+  "kind": "melee",
+  "dmg": [
+   6,
+   9
+  ],
+  "icon": "paw"
+ },
+ "c.boom": {
+  "name": "Big boom",
+  "note": "Booms so loudly a foe is dazed (Dazzled)",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "drop",
+  "apply": "dazzled"
+ },
+ "c.kick": {
+  "name": "Long kick",
+  "note": "Bounds over the front row and kicks the back",
+  "kind": "pounce",
+  "dmg": [
+   6,
+   9
+  ],
+  "icon": "paw"
+ },
+ "c.dig": {
+  "name": "Burrow up",
+  "note": "Digs under the front row and pops up at the back",
+  "kind": "pounce",
+  "dmg": [
+   5,
+   9
+  ],
+  "icon": "paw"
+ },
+ "c.swing": {
+  "name": "Vine swing",
+  "note": "Swings down from above on the back row",
+  "kind": "pounce",
+  "dmg": [
+   5,
+   8
+  ],
+  "icon": "paw"
  }
 }
