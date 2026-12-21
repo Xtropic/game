@@ -253,7 +253,12 @@ export class ArmyScene implements Scene {
   }
   private tag(t: string, x: number, y: number, col: number): void {
     const l = new Text({ text: t, style: { fontFamily: "Georgia, serif", fontSize: Math.max(10, this.cell * 0.55), fill: col, fontWeight: "bold", stroke: { color: 0x000000, width: 3 } } });
-    l.anchor.set(0.5); l.x = x; l.y = y; this.labels.addChild(l);
+    l.anchor.set(0.5); l.x = x;
+    // ponytail: linear scan over labels already drawn (a dozen at most); nudge down a line, then up, else drop it
+    const hit = (yy: number) => this.labels.children.some((o) => Math.abs(o.x - x) * 2 < (o as Text).width + l.width + 4 && Math.abs(o.y - yy) * 2 < (o as Text).height + l.height);
+    const spot = [0, 1, -1, 2, -2].map((k) => y + k * l.height).find((yy) => !hit(yy));
+    if (spot === undefined) { l.destroy(); return; }
+    l.y = spot; this.labels.addChild(l);
   }
   private drawCompany(m: Graphics, co: Company): void {
     const c = this.cell, col = co.side === "ours" ? OURS : THEIRS, k = KINDS[co.kind];
