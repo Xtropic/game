@@ -94,6 +94,12 @@ ARCH.update({"crumb": ("keeper", ["heart"], ["finesse"]), "clem": ("guardian", [
              "mo": ("keeper", ["heart"], ["might"]), "peg": ("talker", ["presence"], []), "fizz": ("artisan", ["wits"], ["might"]), "oona": ("artisan", ["finesse"], []),
              "katla": ("guardian", ["nerve"], []), "nasrin": ("scholar", ["wits"], []), "bahram": ("keeper", ["grit"], []), "solongo": ("singer", ["presence"], ["might"]),
              "tenzin": ("healer", ["heart"], ["might"]), "yangchen": ("guardian", ["heart"], []), "bramble": ("vanguard", ["might"], ["wits"])})
+# recruits with a painting of their own (art/recruits/cutrecruits.py writes this): the same picture on the map, in
+# the portrait and in battle
+_LOOKS = os.path.join(HERE, "recruit_looks.json")
+RC_LOOK = json.load(open(_LOOKS)) if os.path.exists(_LOOKS) else {}
+for _c in COMPANY:
+    if _c["id"] in RC_LOOK: _c["look"] = RC_LOOK[_c["id"]]
 
 def add(G):
     """Called from part1.py once every part has added its actors."""
@@ -118,6 +124,7 @@ def add(G):
             e["ask"] = j["actor"]
             a = next((a for a in actors if a["id"] == j["actor"]), None)
             assert a, f"no actor {j['actor']} for recruit {c['id']}"
+            if c["id"] in RC_LOOK: a["look"] = RC_LOOK[c["id"]]
             e["look"] = a["look"]
             talk = a["talk"]
             if c["id"] not in QUESTS: a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{c['id']}"}, [
