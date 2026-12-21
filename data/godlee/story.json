@@ -4560,83 +4560,115 @@
    "talk": [
     {
      "if": {
-      "flag": "chair.nan",
-      "not": "recruited.hesketh"
+      "stage": "g32",
+      "not": "glNeedle"
      },
      "then": [
       {
+       "run": "orBees"
+      }
+     ],
+     "else": [
+      {
        "if": {
-        "flag": "quest.hesketh.1"
+        "flag": "chair.nan",
+        "not": "recruited.hesketh"
        },
        "then": [
         {
          "if": {
-          "flag": "quest.hesketh.2"
+          "flag": "quest.hesketh.1"
          },
          "then": [
           {
            "if": {
-            "flag": "quest.hesketh.3"
+            "flag": "quest.hesketh.2"
            },
            "then": [
             {
-             "say": "hesketh",
-             "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
-            },
-            {
-             "set": {
-              "recruited.hesketh": true
-             }
-            },
-            {
-             "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+             "if": {
+              "flag": "quest.hesketh.3"
+             },
+             "then": [
+              {
+               "say": "hesketh",
+               "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
+              },
+              {
+               "set": {
+                "recruited.hesketh": true
+               }
+              },
+              {
+               "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+              }
+             ],
+             "else": [
+              {
+               "choose": "Old Mother Hesketh smiles. \"Thank you, dear. Now. Why do bees visit flowers?\"",
+               "options": [
+                {
+                 "label": "To eat the petals",
+                 "do": [
+                  {
+                   "say": "hesketh",
+                   "text": "\"Ha! No. Bees are far too busy for naps.\""
+                  }
+                 ]
+                },
+                {
+                 "label": "For nectar and pollen, and they carry pollen from flower to flower",
+                 "do": [
+                  {
+                   "say": "hesketh",
+                   "text": "\"Clever. No bees, no apples. That's why I love them.\""
+                  },
+                  {
+                   "set": {
+                    "quest.hesketh.3": true
+                   }
+                  },
+                  {
+                   "say": "hesketh",
+                   "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
+                  },
+                  {
+                   "set": {
+                    "recruited.hesketh": true
+                   }
+                  },
+                  {
+                   "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+                  }
+                 ]
+                },
+                {
+                 "label": "To have a nap in the petals",
+                 "do": [
+                  {
+                   "say": "hesketh",
+                   "text": "\"Ha! No. Bees are far too busy for naps.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
             }
            ],
            "else": [
             {
-             "choose": "Old Mother Hesketh smiles. \"Thank you, dear. Now. Why do bees visit flowers?\"",
+             "choose": "Find Old Mother Hesketh's bee swarm in Greyford.",
              "options": [
               {
-               "label": "To eat the petals",
-               "do": [
-                {
-                 "say": "hesketh",
-                 "text": "\"Ha! No. Bees are far too busy for naps.\""
-                }
-               ]
+               "label": "I'm on it",
+               "do": []
               },
               {
-               "label": "For nectar and pollen, and they carry pollen from flower to flower",
+               "label": "Just chat",
                "do": [
                 {
-                 "say": "hesketh",
-                 "text": "\"Clever. No bees, no apples. That's why I love them.\""
-                },
-                {
-                 "set": {
-                  "quest.hesketh.3": true
-                 }
-                },
-                {
-                 "say": "hesketh",
-                 "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
-                },
-                {
-                 "set": {
-                  "recruited.hesketh": true
-                 }
-                },
-                {
-                 "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
-                }
-               ]
-              },
-              {
-               "label": "To have a nap in the petals",
-               "do": [
-                {
-                 "say": "hesketh",
-                 "text": "\"Ha! No. Bees are far too busy for naps.\""
+                 "run": "orBees"
                 }
                ]
               }
@@ -4647,11 +4679,24 @@
          ],
          "else": [
           {
-           "choose": "Find Old Mother Hesketh's bee swarm in Greyford.",
+           "choose": "Old Mother Hesketh might join the lighthouse. Ask?",
            "options": [
             {
-             "label": "I'm on it",
-             "do": []
+             "label": "Ask Old Mother Hesketh to join the lighthouse",
+             "do": [
+              {
+               "say": "hesketh",
+               "text": "\"My bees swarmed and flew off down to Greyford. Find the swarm and tell me where it hangs.\""
+              },
+              {
+               "set": {
+                "quest.hesketh.1": true
+               }
+              },
+              {
+               "toast": "Find Old Mother Hesketh's bee swarm in Greyford."
+              }
+             ]
             },
             {
              "label": "Just chat",
@@ -4668,41 +4713,9 @@
        ],
        "else": [
         {
-         "choose": "Old Mother Hesketh might join the lighthouse. Ask?",
-         "options": [
-          {
-           "label": "Ask Old Mother Hesketh to join the lighthouse",
-           "do": [
-            {
-             "say": "hesketh",
-             "text": "\"My bees swarmed and flew off down to Greyford. Find the swarm and tell me where it hangs.\""
-            },
-            {
-             "set": {
-              "quest.hesketh.1": true
-             }
-            },
-            {
-             "toast": "Find Old Mother Hesketh's bee swarm in Greyford."
-            }
-           ]
-          },
-          {
-           "label": "Just chat",
-           "do": [
-            {
-             "run": "orBees"
-            }
-           ]
-          }
-         ]
+         "run": "orBees"
         }
        ]
-      }
-     ],
-     "else": [
-      {
-       "run": "orBees"
       }
      ]
     }
@@ -4718,40 +4731,85 @@
    "talk": [
     {
      "if": {
-      "flag": "chair.nan",
-      "not": "recruited.pike"
+      "stage": "g32",
+      "not": "glNeedle"
      },
      "then": [
       {
+       "run": "orFarmer"
+      }
+     ],
+     "else": [
+      {
        "if": {
-        "flag": "quest.pike.1"
+        "flag": "chair.nan",
+        "not": "recruited.pike"
        },
        "then": [
         {
          "if": {
-          "flag": "quest.pike.2"
+          "flag": "quest.pike.1"
          },
          "then": [
           {
-           "say": "pike",
-           "text": "\"I can dig, fence and lift a cow. Two out of three are useful for a lighthouse.\""
-          },
-          {
-           "set": {
-            "recruited.pike": true
-           }
-          },
-          {
-           "toast": "Farmer Pike joins! Choose who travels with Lee in Menu > Party."
+           "if": {
+            "flag": "quest.pike.2"
+           },
+           "then": [
+            {
+             "say": "pike",
+             "text": "\"I can dig, fence and lift a cow. Two out of three are useful for a lighthouse.\""
+            },
+            {
+             "set": {
+              "recruited.pike": true
+             }
+            },
+            {
+             "toast": "Farmer Pike joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Calm the thornpups in the orchard.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "run": "orFarmer"
+                }
+               ]
+              }
+             ]
+            }
+           ]
           }
          ],
          "else": [
           {
-           "choose": "Calm the thornpups in the orchard.",
+           "choose": "Farmer Pike might join the lighthouse. Ask?",
            "options": [
             {
-             "label": "I'm on it",
-             "do": []
+             "label": "Ask Farmer Pike to join the lighthouse",
+             "do": [
+              {
+               "say": "pike",
+               "text": "\"Thornpups are digging up my turnips. See them off and I'll dig for you instead.\""
+              },
+              {
+               "set": {
+                "quest.pike.1": true
+               }
+              },
+              {
+               "toast": "Calm the thornpups in the orchard."
+              }
+             ]
             },
             {
              "label": "Just chat",
@@ -4768,41 +4826,9 @@
        ],
        "else": [
         {
-         "choose": "Farmer Pike might join the lighthouse. Ask?",
-         "options": [
-          {
-           "label": "Ask Farmer Pike to join the lighthouse",
-           "do": [
-            {
-             "say": "pike",
-             "text": "\"Thornpups are digging up my turnips. See them off and I'll dig for you instead.\""
-            },
-            {
-             "set": {
-              "quest.pike.1": true
-             }
-            },
-            {
-             "toast": "Calm the thornpups in the orchard."
-            }
-           ]
-          },
-          {
-           "label": "Just chat",
-           "do": [
-            {
-             "run": "orFarmer"
-            }
-           ]
-          }
-         ]
+         "run": "orFarmer"
         }
        ]
-      }
-     ],
-     "else": [
-      {
-       "run": "orFarmer"
       }
      ]
     }
@@ -9745,108 +9771,46 @@
    "talk": [
     {
      "if": {
-      "flag": "chair.nan",
-      "not": "recruited.bramble"
+      "stage": "g32",
+      "not": "glNeedle"
      },
      "then": [
       {
+       "say": "",
+       "text": "Bramble is glaring at a broken cider press."
+      }
+     ],
+     "else": [
+      {
        "if": {
-        "flag": "quest.bramble.1"
+        "flag": "chair.nan",
+        "not": "recruited.bramble"
        },
        "then": [
         {
          "if": {
-          "flag": "quest.bramble.2"
+          "flag": "quest.bramble.1"
          },
          "then": [
           {
-           "say": "bramble",
-           "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
-          },
-          {
-           "set": {
-            "recruited.bramble": true
-           }
-          },
-          {
-           "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
-          }
-         ],
-         "else": [
-          {
-           "choose": "Bring Bramble 25 coin for a new press screw. Pay 25 coin?",
-           "options": [
-            {
-             "label": "Pay 25 coin",
-             "do": [
-              {
-               "pay": 25,
-               "then": [
-                {
-                 "say": "bramble",
-                 "text": "\"Thank you! That's a weight off.\""
-                },
-                {
-                 "set": {
-                  "quest.bramble.2": true
-                 }
-                },
-                {
-                 "say": "bramble",
-                 "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
-                },
-                {
-                 "set": {
-                  "recruited.bramble": true
-                 }
-                },
-                {
-                 "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
-                }
-               ],
-               "else": [
-                {
-                 "say": "",
-                 "text": "Lee hasn't got enough coin yet."
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "label": "Not yet",
-             "do": []
-            },
-            {
-             "label": "Just chat",
-             "do": [
-              {
-               "say": "",
-               "text": "Bramble is glaring at a broken cider press."
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ],
-       "else": [
-        {
-         "choose": "Bramble might join the lighthouse. Ask?",
-         "options": [
-          {
-           "label": "Ask Bramble to join the lighthouse",
-           "do": [
+           "if": {
+            "flag": "quest.bramble.2"
+           },
+           "then": [
             {
              "say": "bramble",
-             "text": "\"My cider press snapped its screw. Lend me 25 coin for a new one and I'll press for you.\""
+             "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
             },
             {
              "set": {
-              "quest.bramble.1": true
+              "recruited.bramble": true
              }
             },
+            {
+             "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
             {
              "choose": "Bring Bramble 25 coin for a new press screw. Pay 25 coin?",
              "options": [
@@ -9903,25 +9867,101 @@
              ]
             }
            ]
-          },
+          }
+         ],
+         "else": [
           {
-           "label": "Just chat",
-           "do": [
+           "choose": "Bramble might join the lighthouse. Ask?",
+           "options": [
             {
-             "say": "",
-             "text": "Bramble is glaring at a broken cider press."
+             "label": "Ask Bramble to join the lighthouse",
+             "do": [
+              {
+               "say": "bramble",
+               "text": "\"My cider press snapped its screw. Lend me 25 coin for a new one and I'll press for you.\""
+              },
+              {
+               "set": {
+                "quest.bramble.1": true
+               }
+              },
+              {
+               "choose": "Bring Bramble 25 coin for a new press screw. Pay 25 coin?",
+               "options": [
+                {
+                 "label": "Pay 25 coin",
+                 "do": [
+                  {
+                   "pay": 25,
+                   "then": [
+                    {
+                     "say": "bramble",
+                     "text": "\"Thank you! That's a weight off.\""
+                    },
+                    {
+                     "set": {
+                      "quest.bramble.2": true
+                     }
+                    },
+                    {
+                     "say": "bramble",
+                     "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
+                    },
+                    {
+                     "set": {
+                      "recruited.bramble": true
+                     }
+                    },
+                    {
+                     "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "",
+                     "text": "Lee hasn't got enough coin yet."
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "label": "Not yet",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "say": "",
+                   "text": "Bramble is glaring at a broken cider press."
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "say": "",
+               "text": "Bramble is glaring at a broken cider press."
+              }
+             ]
             }
            ]
           }
          ]
         }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Bramble is glaring at a broken cider press."
+        }
        ]
-      }
-     ],
-     "else": [
-      {
-       "say": "",
-       "text": "Bramble is glaring at a broken cider press."
       }
      ]
     }
@@ -32425,7 +32465,7 @@
   "wild.brookside": [
    {
     "say": "",
-    "text": "Something rustles. A pond newt? Something small is watching Lee."
+    "text": "Something rustles. A pond hopper? Something small is watching Lee."
    },
    {
     "choose": "Look closer?",

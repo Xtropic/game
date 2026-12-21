@@ -4,13 +4,18 @@
   "look": "gl-thornpup",
   "family": "reedcat"
  },
+ "glass-delver": {
+  "name": "Click beetle",
+  "look": "glass-delver",
+  "family": "delver"
+ },
  "market-reedcat": {
   "name": "Market thornpup",
   "look": "gl-market-thornpup",
   "family": "reedcat"
  },
  "fen-wadeskin": {
-  "name": "Pond newt",
+  "name": "Pond hopper",
   "look": "gl-newt",
   "family": "wadeskin"
  },

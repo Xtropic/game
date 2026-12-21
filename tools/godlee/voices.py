@@ -20,7 +20,9 @@ torch.set_num_threads(os.cpu_count() or 4)
 
 # speaker id in the story -> reference clip (refs/<ref>.wav)
 VOICE = {"": "narrator", "rhea": "lee", "mum": "mum", "dad": "dad", "jude": "jude", "grandad": "grandad", "granny": "granny", "marisol": "marisol"}
-SPEED = {"dad": 1.0, "grandad": 0.92, "granny": 0.95, "lee": 1.0, "lee_x": 1.05, "jude": 1.0, "mum": 1.0, "marisol": 1.0, "narrator": 0.92}
+# semitones up after generating (the approved demo recipe for Orla: Granny's cloned voice, +3 semitones, a little quicker)
+PITCH = {"mum": float(os.environ.get("MUM_PITCH", "0"))}
+SPEED = {"dad": 1.0, "grandad": 0.92, "granny": 0.95, "lee": 1.0, "lee_x": 1.05, "jude": 1.0, "mum": float(os.environ.get("MUM_SPEED", "1.0")), "marisol": 1.0, "narrator": 0.92}
 
 def clean(t): return re.sub(r"\s+", " ", re.sub("[“”\"]", "", t)).strip()
 def fnv(s):
@@ -73,7 +75,7 @@ if __name__ == "__main__":
         bout = os.path.join(OUT, baby + ".mp3")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "0", "-t", "1.37", "-i", os.path.join(REFS, "..", "pack", "samples", "Loughlan_baby_sounds.wav"), "-af", "loudnorm=I=-18:TP=-2", "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k", bout], check=True)
         index[baby] = envelope(bout)
-    model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
+    model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=os.environ.get("DEVICE", "cpu"), dtype=torch.float32)
     prompts = {}
     def prompt(ref):
         if ref not in prompts:
@@ -88,7 +90,8 @@ if __name__ == "__main__":
         torch.manual_seed(int(hashlib.md5(h.encode()).hexdigest()[:8], 16))
         a = trim(model.generate(text=text.replace("…", "..."), voice_clone_prompt=prompt(ref), speed=SPEED.get(ref, 1.0), num_step=STEPS)[0])
         sf.write("/tmp/gl-vo.wav", a, 24000)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "/tmp/gl-vo.wav", "-af", "highpass=f=70,loudnorm=I=-18:TP=-2", "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k", out], check=True)
+        st = PITCH.get(ref, 0.0); shift = f"asetrate=24000*{2 ** (st / 12):.5f},aresample=24000,atempo={1 / 2 ** (st / 12):.5f}," if st else ""
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "/tmp/gl-vo.wav", "-af", shift + "highpass=f=70,loudnorm=I=-18:TP=-2", "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k", out], check=True)
         index[h] = envelope(out); done += 1
         if done % 5 == 0: json.dump(index, open(idx_path, "w"), indent=0, sort_keys=True)
         print(f"[{i + 1}/{len(todo)}] {ref}: {text[:60]}  ({(time.time() - t0) / done:.1f}s/line)", flush=True)

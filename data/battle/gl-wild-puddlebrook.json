@@ -1,6 +1,6 @@
 {
  "id": "gl-wild-puddlebrook",
- "name": "Wild critters: thornpups and a pond newt",
+ "name": "Wild critters: thornpups and a pond hopper",
  "backdrop": "meadow",
  "intro": [
   "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
@@ -70,7 +70,7 @@
   },
   {
    "id": "w2",
-   "name": "Pond newt",
+   "name": "Pond hopper",
    "look": "gl-newt",
    "side": "foe",
    "row": "front",

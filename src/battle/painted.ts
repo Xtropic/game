@@ -8,7 +8,7 @@ import type { Pose } from "./art";
 import { drawPuppet, puppetGait, puppetOf } from "./puppet";
 
 export type Rig = "person" | "beast";
-interface Painted { img: HTMLImageElement; rig: Rig; h: number; }
+interface Painted { img: HTMLImageElement; rig: Rig; h: number; /** painted facing left (most face right) */ left?: boolean; }
 const painted: Record<string, Painted> = {};
 
 export async function loadBattleArt(base = "battle/"): Promise<void> {
@@ -16,7 +16,7 @@ export async function loadBattleArt(base = "battle/"): Promise<void> {
   try { const r = await fetch(base + "index.json"); if (r.ok) index = await r.json(); } catch { return; }
   await Promise.all(Object.entries(index).map(([id, e]) => new Promise<void>((res) => {
     const img = new Image();
-    img.onload = () => { painted[id] = { img, rig: e.rig, h: e.h }; res(); };
+    img.onload = () => { painted[id] = { img, rig: e.rig, h: e.h, left: !!(e as { left?: boolean }).left }; res(); };
     img.onerror = () => res();
     img.src = base + e.file;
   })));
@@ -129,6 +129,7 @@ const COLS = 12, ROWS = 18;
 /** Draws painted figure `look` with its feet at (x, y) in stage units, facing right unless flipped. */
 export function drawPainted(g: CanvasRenderingContext2D, look: string, x: number, y: number, o: Pose, K: number, coat?: string): void {
   const p = painted[look]; if (!p) return;
+  if (p.left) o = { ...o, flip: !o.flip }; // a painting that faces left turns the other way
   const { rig } = p, img = coat ? tintedImage(look, coat) : p.img, iw = p.img.width, ih = p.img.height, H = p.h * K, W = H * iw / ih;
   // out in the world a person walks as a cut-out puppet: legs apart from the body, swinging from the hips
   const pp = o.stride != null && rig === "person" && !o.fall ? puppetOf(img as HTMLImageElement) : null;

@@ -24,8 +24,8 @@ MOVES = {"mistwing": ["peck"], "delver": ["nip"], "brineback": ["nip"], "reedcat
 # species, family, plain name, coat colour, temperament
 def K(species, family, name, coat, temper): return dict(species=species, family=family, name=name, coat=coat, temper=temper)
 KINDS = {k["species"]: k for k in [
-    K("reedcat", "reedcat", "Thornpup", "#9a7a5a", "bold"), K("market-reedcat", "reedcat", "Market thornpup", "#c8a050", "curious"),
-    K("fen-wadeskin", "wadeskin", "Pond newt", "#6f8f5a", "gentle"),
+    K("reedcat", "reedcat", "Thornpup", "#9a7a5a", "bold"), K("glass-delver", "delver", "Click beetle", "", "curious"), K("market-reedcat", "reedcat", "Market thornpup", "#c8a050", "curious"),
+    K("fen-wadeskin", "wadeskin", "Pond hopper", "#6f8f5a", "gentle"),
     K("mistwing", "mistwing", "Puffwing", "", "skittish"), K("spirecrest", "mistwing", "Spirecrest", "#d8c070", "proud"), K("terrace-doe", "loftbuck", "Terrace doe", "#c8b8a0", "gentle"),
     K("coal-delver", "delver", "Coal beetle", "#4a4a52", "stubborn"), K("clay-delver", "delver", "Clay beetle", "#b0704a", "curious"),
     K("reef-brineback", "brineback", "Reef crab", "#e08a6a", "bold"), K("tide-wadeskin", "wadeskin", "Tide newt", "#5a8aa0", "curious"),

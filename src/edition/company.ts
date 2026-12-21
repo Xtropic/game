@@ -33,7 +33,7 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
   for (const id of people) {
     const r = RECRUIT[id]; if (!r || def.units.some((u) => u.id === id || u.cast === id)) continue;
     const bud = buddies[id], extra = bud ? critterSkills(bud.id, bud.species)[0] : undefined; // a critter buddy adds its own move
-    place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 44 : 34) + 3 * level + (bud ? 8 : 0), level, skills: extra && !r.skills.includes(extra) ? [...r.skills, extra] : r.skills }, r.row);
+    place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 30 : 22) + 2 * level + (bud ? 8 : 0) /* a floor: their own grit and might decide the rest */, level, skills: extra && !r.skills.includes(extra) ? [...r.skills, extra] : r.skills }, r.row);
   }
   if (critter && !def.units.some((u) => u.id === critter.id)) place({ id: critter.id, name: critter.name, look: critter.look, side: "ally", row: "front", hp: 26 + 2 * critter.level, level: critter.level, kith: true, skills: critterSkills(critter.id, critter.species) }, "front");
   return out;

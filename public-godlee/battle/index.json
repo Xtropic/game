@@ -82,96 +82,115 @@
  "gl-thornpup": {
   "file": "gl-thornpup.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "gl-newt": {
   "file": "gl-newt.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "gl-hearthling": {
   "file": "gl-hearthling.webp",
   "rig": "beast",
-  "h": 28
+  "h": 28,
+  "left": true
  },
  "gl-strider": {
   "file": "gl-strider.webp",
   "rig": "beast",
-  "h": 36
+  "h": 36,
+  "left": true
  },
  "gl-bellower": {
   "file": "gl-bellower.webp",
   "rig": "beast",
-  "h": 38
+  "h": 38,
+  "left": true
  },
  "gl-gloamer": {
   "file": "gl-gloamer.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "gl-treeloper": {
   "file": "gl-treeloper.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "gl-loftbuck": {
   "file": "gl-loftbuck.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": true
  },
  "gl-market-thornpup": {
   "file": "gl-market-thornpup.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "gl-spirecrest": {
   "file": "gl-spirecrest.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "gl-terrace-doe": {
   "file": "gl-terrace-doe.webp",
   "rig": "beast",
-  "h": 32
+  "h": 32,
+  "left": true
  },
  "gl-coal-beetle": {
   "file": "gl-coal-beetle.webp",
   "rig": "beast",
-  "h": 24
+  "h": 24,
+  "left": true
  },
  "gl-clay-beetle": {
   "file": "gl-clay-beetle.webp",
   "rig": "beast",
-  "h": 24
+  "h": 24,
+  "left": true
  },
  "gl-reef-crab": {
   "file": "gl-reef-crab.webp",
   "rig": "beast",
-  "h": 24
+  "h": 24,
+  "left": true
  },
  "gl-tide-newt": {
   "file": "gl-tide-newt.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "gl-sootwing": {
   "file": "gl-sootwing.webp",
   "rig": "beast",
-  "h": 28
+  "h": 28,
+  "left": true
  },
  "gl-sand-crab": {
   "file": "gl-sand-crab.webp",
   "rig": "beast",
-  "h": 24
+  "h": 24,
+  "left": true
  },
  "gl-snow-strider": {
   "file": "gl-snow-strider.webp",
   "rig": "beast",
-  "h": 36
+  "h": 36,
+  "left": true
  },
  "gl-fog-cat": {
   "file": "gl-fog-cat.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  }
 }

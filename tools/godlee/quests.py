@@ -233,6 +233,8 @@ def add(G):
         start = [say(rid, ask), sett(**{q(1): True}), *([toast(instr(0))] if remote(0) else here[0])]
         a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{rid}"}, [
             iff({"flag": q(1)}, chain, [choose(f"{c['name']} might join the lighthouse. Ask?", opt(f"Ask {c['name']} to join the lighthouse", start), opt("Just chat", talk))])], talk)]
+        if a["map"] in ("gl-orchard", "gl-greyvillage"):  # while Greyford is grey, its people are grey stone: no asking (round 3 audit)
+            a["talk"] = [iff({"stage": "g32", "not": "glNeedle"}, talk, a["talk"])]
 
     # people from the story
     for i, s in enumerate(STORY):

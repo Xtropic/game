@@ -1,6 +1,6 @@
 {
  "id": "gl-quest-dunn",
- "name": "A favour for Miller Dunn: pond newts and a market thornpup",
+ "name": "A favour for Miller Dunn: pond hoppers and a market thornpup",
  "backdrop": "meadow",
  "intro": [
   "Calm them for Miller Dunn! Lee's Soft whistle (under Charlee) calms a critter."
@@ -50,7 +50,7 @@
   },
   {
    "id": "w1",
-   "name": "Pond newt",
+   "name": "Pond hopper",
    "look": "gl-newt",
    "side": "foe",
    "row": "front",
@@ -89,7 +89,7 @@
   },
   {
    "id": "w3",
-   "name": "Pond newt",
+   "name": "Pond hopper",
    "look": "gl-newt",
    "side": "foe",
    "row": "back",

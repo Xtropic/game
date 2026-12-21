@@ -365,7 +365,7 @@ export class BattleScene implements Scene {
       if (sk.apply === "airborne") { this.vis.get(tid)!.kx = 0; }
       yield* run(grades);
       yield 0.26; yield* this.goHome(u.id);
-    } else if (sk.kind === "melee") {
+    } else if (sk.kind === "melee" || sk.kind === "pounce") {
       const [tx, ty] = this.pos(t);
       yield* this.moveTo(u.id, tx - dir * 17, ty + 1, 0.38);
       v.pose = "lunge";

@@ -86,6 +86,11 @@ export function portrait(j: Joiner, size: number): Container {
   return c;
 }
 const FIG_IMG: Record<string, HTMLImageElement> = {};
+/** Loads every recruit's painted figure up front, so their card and party page never show an empty frame. */
+export function preloadRecruitFaces(): Promise<void> {
+  const files = [...new Set(Object.values(RECRUIT).map((r) => personFile(r.look)).filter((f): f is string => !!f))];
+  return Promise.all(files.map((f) => new Promise<void>((res) => { const im = (FIG_IMG[f] ??= Object.assign(new Image(), { src: f })); if (im.complete) res(); else { im.onload = () => res(); im.onerror = () => res(); } }))).then(() => undefined);
+}
 
 function portraitTexture(id: string, size: number): Texture {
   const c = document.createElement("canvas"); c.width = c.height = size;
