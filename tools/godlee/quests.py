@@ -174,7 +174,7 @@ def add(G):
         at = spot_on(m, [(a["x"], a["y"]) for a in actors if a["map"] == m], len([a for a in actors if a["map"] == m]) % 2, open_around=4, extra=("plank", "bridge"))
         assert at, f"no free spot on {m}"
         return at
-    joined = lambda c: [say(c["id"], c["join"]["line"]), sett(**{f"recruited.{c['id']}": True}), toast(f"{c['name']} joins! Choose who travels with Lee in Menu > Party.")]
+    joined = lambda c: [say(c["id"], c["join"]["line"]), sett(**{f"recruited.{c['id']}": True}), toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]
 
     # new givers who aren't on a map yet
     for rid, (aid, m, chat) in NEW_GIVERS.items():
@@ -231,8 +231,10 @@ def add(G):
         for k in range(len(tasks) - 1, -1, -1):
             chain = [iff({"flag": q(k + 2)}, chain, here[k])]
         start = [say(rid, ask), sett(**{q(1): True}), *([toast(instr(0))] if remote(0) else here[0])]
-        a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{rid}"}, [
-            iff({"flag": q(1)}, chain, [choose(f"{c['name']} might join the lighthouse. Ask?", opt(f"Ask {c['name']} to join the lighthouse", start), opt("Just chat", talk))])], talk)]
+        inner = talk[0] if len(talk) == 1 and isinstance(talk[0], dict) and "choose" in talk[0] else None
+        first = ({**inner, "options": [opt(f"Ask {c['name']} to join the lighthouse", start), *inner["options"]]} if inner  # a trader: one menu, not a chat inside a chat
+                 else choose(f"{c['name']} might join the lighthouse. Ask?", opt(f"Ask {c['name']} to join the lighthouse", start), opt("Just chat", talk)))
+        a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{rid}"}, [iff({"flag": q(1)}, chain, [first])], talk)]
         if a["map"] in ("gl-orchard", "gl-greyvillage"):  # while Greyford is grey, its people are grey stone: no asking (round 3 audit)
             a["talk"] = [iff({"stage": "g32", "not": "glNeedle"}, talk, a["talk"])]
 
@@ -241,5 +243,5 @@ def add(G):
         c, m = byid[s["id"]], s["map"]
         x, y = spot(m)
         key = f"story.{s['id']}.{i}"
-        S[key] = [*[line(w, t) for w, t in s["lines"]], sett(**{f"met.{s['id']}": True}), toast(f"{c['name']} joins! Choose who travels with Lee in Menu > Party.")]
+        S[key] = [*[line(w, t) for w, t in s["lines"]], sett(**{f"met.{s['id']}": True}), toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]
         actors.append(actor(f"q-{s['id']}-{i}", m, x, y, c["look"], [run(key)], {"flag": [s["flag"], "chair.nan"], "not": f"met.{s['id']}", "stage": s["st"]}, c["name"]))

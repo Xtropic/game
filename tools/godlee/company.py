@@ -123,7 +123,7 @@ def add(G):
             if c["id"] not in QUESTS: a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{c['id']}"}, [
                 choose(f"{c['name']} might join the lighthouse. Ask?",
                        opt(f"Ask {c['name']} to join the lighthouse", [say(c["id"], j["line"]), sett(**{f"recruited.{c['id']}": True}),
-                           toast(f"{c['name']} joins! Choose who travels with Lee in Menu > Party.")]),
+                           toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]),
                        opt("Just chat", talk))], talk)]
         if c["id"] in ARCH: e["arch"], e["up"], e["down"] = ARCH[c["id"]]
         out.append(e)
