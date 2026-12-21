@@ -84,10 +84,10 @@ QUESTS = {
     "haldis": ("Mend the bridge to the bird stack first. Then I'll know you can tie a knot I'd trust.",
                [("story", "glSkyBridge", "Help Haldis mend the bird-stack bridge on Skyreef.")]),
     # ----- new people in the districts -----
-    "mo": ("Speedy's got a cold. Isopods need damp. Bring a honey salve for his shell and answer me this.",
+    "mo": ("Zoom's got a cold. Isopods need damp. Bring a honey salve for his shell and answer me this.",
            [("salve", "Bring Mo a honey salve (shops sell them)."),
-            ("quiz", "Mo puts Speedy on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"", "They breathe through gill-like parts that must stay damp", "They're shy of the Moon", "Logs are their favourite food",
-             "Yes! If they dry out, they can't breathe. Speedy says thank you.", "Nope. Speedy is disappointed.")]),
+            ("quiz", "Mo puts Zoom on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"", "They breathe through gill-like parts that must stay damp", "They're shy of the Moon", "Logs are their favourite food",
+             "Yes! If they dry out, they can't breathe. Zoom says thank you.", "Nope. Zoom is disappointed.")]),
     "peg": ("I dropped a whole bag of letters in Brookside. Find it and I'll deliver for the lighthouse.",
             [("find", BS, "a postbag stuffed with letters", "One letter is addressed to \"The Moon\". Lee decides not to ask.", "Find Peg's postbag in Brookside.")]),
     "fizz": ("The foreman says I'm too small for the big works. Calm the beetles down there and I'll prove him wrong.",
@@ -211,7 +211,7 @@ def add(G):
                 here[k] = [choose(f"{t[2]} Pay {t[1]} coin?", opt(f"Pay {t[1]} coin", [{"pay": t[1], "then": [say(rid, "Thank you! That's a weight off."), *done], "else": [n("Lee hasn't got enough coin yet.")]}]),
                                   opt("Not yet", []), opt("Just chat", talk))]
             elif kind == "salve":
-                here[k] = [iff({"atLeast": {"have.salve": 1}}, [choose(t[1], opt("Give a honey salve", [{"add": {"have.salve": -1}}, say(rid, "Lovely. There, Speedy, all better."), *done]), opt("Not now", []))],
+                here[k] = [iff({"atLeast": {"have.salve": 1}}, [choose(t[1], opt("Give a honey salve", [{"add": {"have.salve": -1}}, say(rid, "Lovely. There, Zoom, all better."), *done]), opt("Not now", []))],
                                [choose(t[1], opt("I'll find one", []), opt("Just chat", talk))])]
             elif kind == "story":
                 here[k] = [iff({"flag": t[1]}, [say(rid, "You did it. I'd trust that knot with my life. Well, with my lunch."), *done],
@@ -244,11 +244,12 @@ def add(G):
             a["talk"] = [iff({"stage": "g32", "not": "glNeedle"}, talk, a["talk"])]
 
     # people from the story
-    for s in STORY: favours.setdefault(s["id"], dict(name=byid[s["id"]]["name"], where=place(s["map"]), flag=s["flag"], story=True))
+    for s in STORY: favours.setdefault(s["id"], dict(name=byid[s["id"]]["name"], where=place(s["map"]), flag=s["flag"], stages=s["st"], story=True))
     with open(os.path.join(MAPS, "..", "godlee", "favours.json"), "w") as f: json.dump(favours, f, indent=1); f.write("\n")
+    AT = {"tock": (8, 12)}  # a spot the picker chose that the painted buildings cover (round 5 audit: Tock stood behind the tower at 6,7)
     for i, s in enumerate(STORY):
         c, m = byid[s["id"]], s["map"]
-        x, y = spot(m)
+        x, y = AT.get(s["id"]) or spot(m)
         key = f"story.{s['id']}.{i}"
         S[key] = [*[line(w, t) for w, t in s["lines"]], sett(**{f"met.{s['id']}": True}), toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]
         actors.append(actor(f"q-{s['id']}-{i}", m, x, y, c["look"], [run(key)], {"flag": [s["flag"], "chair.nan"], "not": f"met.{s['id']}", "stage": s["st"]}, c["name"]))

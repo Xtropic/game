@@ -169,7 +169,7 @@ def add(G):
         n("He rolls it into the little crater where it first landed, and lies down beside it. It isn't grey any more. It's glowing. It has grown, too: it's as big as a pumpkin now. And there's a crack running right round it."),
         n("It was never a stone at all. It was an egg. Kept warm all this time under a golden dog's paws. The biggest egg in the world."),
         n("Everyone comes running down the quarry path. Daddy gets there first. He is holding a frying pan."),
-        say("jude", "Unhand that egg, Daddy!"),
+        say("jude", "Unhand that egg, you wobbly custard cushion!"),
         n("The egg splits open. Out climbs something shining and new, with wings like stained glass. It shakes itself, blinks at everyone, and sings one clear note that makes every lantern in Puddlebrook glow brighter."),
         say(LEE, "A Starwing."),
         {"kith": {"species": "mistwing", "level": 20, "id": "gl-starwing", "name": "Starwing", "temperament": "bold"}},

@@ -69,7 +69,7 @@ COMPANY = [
     dict(id="tam", name="Tam", role="Gate guard", row="front", skills=["r.salute", "r.sling"], job="build", look="gloamguard", join={"auto": {"flag": "met.tam"}}),
     dict(id="bertram", name="Big Bertram", role="Strongman", row="front", skills=["r.flex", "r.lift"], job="build", look="bertram", join={"auto": {"flag": "met.bertram"}}),
     # more people in the districts, each with a favour to ask (quests.py)
-    dict(id="mo", name="Mo", role="Isopod trainer", row="back", skills=["r.sling", "r.jingle"], job="kith", join={"actor": "hb-mo", "line": "Speedy and me are a team. Where I go, he goes. In a jar. With a leaf."}),
+    dict(id="mo", name="Mo", role="Isopod trainer", row="back", skills=["r.sling", "r.jingle"], job="kith", join={"actor": "hb-mo", "line": "Zoom and me are a team. Where I go, he goes. In a jar. With a leaf."}),
     dict(id="peg", name="Postwoman Peg", role="Postwoman", row="back", skills=["r.dash", "r.speech"], job="trade", look="hettymum", join={"actor": "q-peg", "line": "Every letter for the lighthouse, delivered. Even the ones that smell funny."}),
     dict(id="fizz", name="Fizz", role="Apprentice engineer", row="back", skills=["r.zap", "r.patch"], job="craft", look="kid", join={"actor": "q-fizz", "line": "Too small for the big works? Ha! I'll build you something bigger than the foreman."}),
     dict(id="oona", name="Net-mender Oona", role="Net-mender", row="back", skills=["r.patch", "r.cannon"], job="craft", look="tidewhistler2", join={"actor": "q-oona", "line": "A net's only holes tied together. So's a team. I'm in."}),

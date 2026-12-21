@@ -110,14 +110,14 @@ const mapUrl = (n: string): string => `${import.meta.env.BASE_URL}map/${n}.webp`
 /** Who has asked Lee for something, what to do next, and where (data/godlee/favours.json from tools/godlee/quests.py). */
 function favourEntries(f: Record<string, unknown>): Entry[] {
   const out: Entry[] = [];
-  for (const [id, v] of Object.entries(FAVOURS as Record<string, { name: string; where: string; steps?: string[]; flag?: string; story?: boolean }>)) {
+  for (const [id, v] of Object.entries(FAVOURS as Record<string, { name: string; where: string; steps?: string[]; flag?: string; stages?: string[]; story?: boolean }>)) {
     if (f[`recruited.${id}`] || !f["chair.nan"]) continue;
     if (v.steps) {
       if (!f[`quest.${id}.1`]) continue;
       let k = 0; while (k + 1 < v.steps.length && f[`quest.${id}.${k + 2}`]) k++;
       const done = !!f[`quest.${id}.${v.steps.length + 1}`];
       out.push({ title: `${v.name} (${v.where})`, text: done ? `Done! Go back to ${v.name}.` : v.steps[k] });
-    } else if (v.flag && f[v.flag] && !f[`met.${id}`]) out.push({ title: `${v.name} (${v.where})`, text: `${v.name} would like a word with Lee.` });
+    } else if (v.flag && f[v.flag] && !f[`met.${id}`] && (!v.stages || v.stages.includes(String(f.stage)))) out.push({ title: `${v.name} (${v.where})`, text: `${v.name} would like a word with Lee.` }); // only while they're standing where it says
   }
   return out;
 }

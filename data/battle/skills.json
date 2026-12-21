@@ -1143,13 +1143,13 @@
  },
  "r.pitchfork": {
   "name": "Pitchfork prod",
-  "note": "A sharp prod that sends a foe staggering back",
+  "note": "A long prod that reaches past whoever is guarding, to the foe behind",
   "kind": "melee",
   "dmg": [
    6,
    9
   ],
-  "knock": true
+  "pierce": true
  },
  "r.bucket": {
   "name": "Bucket of water",
@@ -1164,9 +1164,8 @@
  },
  "r.salute": {
   "name": "Smart salute",
-  "note": "Stands guard for a friend this round",
-  "kind": "guard",
-  "ally": true
+  "note": "A salute so smart a foe stops to salute back, and loses its next move",
+  "kind": "stun"
  },
  "r.flex": {
   "name": "Mighty flex",

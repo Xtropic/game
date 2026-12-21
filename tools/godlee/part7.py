@@ -195,7 +195,7 @@ def add(G):
         n("Nobody talks much. Daddy makes everybody tea. It is terrible tea. Everybody drinks it."),
         say("jude", "Never trusted that Kade fellow, Orla. Shifty eyebrows."),
         say("mum", "Jude."),
-        say("jude", "A pretend smile. A gentleman can always tell."),
+        say("jude", "A pretend smile, the meddling old crumpet. A gentleman can always tell."),
         iff({"flag": "glWentWithKade"}, [
             n("Charlee won't eat. He lies at the top of the secret stair, nose pressed to the crack, breathing in Lee's scent."),
             n("Then he sneezes, and noses something out of the grey dust. A small brass compass. Kade's. Kade never goes anywhere without it."),

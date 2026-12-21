@@ -6652,7 +6652,7 @@
            "then": [
             {
              "say": "mo",
-             "text": "\"Speedy and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+             "text": "\"Zoom and me are a team. Where I go, he goes. In a jar. With a leaf.\""
             },
             {
              "set": {
@@ -6665,14 +6665,14 @@
            ],
            "else": [
             {
-             "choose": "Mo puts Speedy on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
+             "choose": "Mo puts Zoom on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
              "options": [
               {
                "label": "They breathe through gill-like parts that must stay damp",
                "do": [
                 {
                  "say": "mo",
-                 "text": "\"Yes! If they dry out, they can't breathe. Speedy says thank you.\""
+                 "text": "\"Yes! If they dry out, they can't breathe. Zoom says thank you.\""
                 },
                 {
                  "set": {
@@ -6681,7 +6681,7 @@
                 },
                 {
                  "say": "mo",
-                 "text": "\"Speedy and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                 "text": "\"Zoom and me are a team. Where I go, he goes. In a jar. With a leaf.\""
                 },
                 {
                  "set": {
@@ -6698,7 +6698,7 @@
                "do": [
                 {
                  "say": "mo",
-                 "text": "\"Nope. Speedy is disappointed.\""
+                 "text": "\"Nope. Zoom is disappointed.\""
                 }
                ]
               },
@@ -6707,7 +6707,7 @@
                "do": [
                 {
                  "say": "mo",
-                 "text": "\"Nope. Speedy is disappointed.\""
+                 "text": "\"Nope. Zoom is disappointed.\""
                 }
                ]
               }
@@ -6737,7 +6737,7 @@
                 },
                 {
                  "say": "mo",
-                 "text": "\"Lovely. There, Speedy, all better.\""
+                 "text": "\"Lovely. There, Zoom, all better.\""
                 },
                 {
                  "set": {
@@ -6745,14 +6745,14 @@
                  }
                 },
                 {
-                 "choose": "Mo puts Speedy on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
+                 "choose": "Mo puts Zoom on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
                  "options": [
                   {
                    "label": "They breathe through gill-like parts that must stay damp",
                    "do": [
                     {
                      "say": "mo",
-                     "text": "\"Yes! If they dry out, they can't breathe. Speedy says thank you.\""
+                     "text": "\"Yes! If they dry out, they can't breathe. Zoom says thank you.\""
                     },
                     {
                      "set": {
@@ -6761,7 +6761,7 @@
                     },
                     {
                      "say": "mo",
-                     "text": "\"Speedy and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                     "text": "\"Zoom and me are a team. Where I go, he goes. In a jar. With a leaf.\""
                     },
                     {
                      "set": {
@@ -6778,7 +6778,7 @@
                    "do": [
                     {
                      "say": "mo",
-                     "text": "\"Nope. Speedy is disappointed.\""
+                     "text": "\"Nope. Zoom is disappointed.\""
                     }
                    ]
                   },
@@ -6787,7 +6787,7 @@
                    "do": [
                     {
                      "say": "mo",
-                     "text": "\"Nope. Speedy is disappointed.\""
+                     "text": "\"Nope. Zoom is disappointed.\""
                     }
                    ]
                   }
@@ -6834,7 +6834,7 @@
            "do": [
             {
              "say": "mo",
-             "text": "\"Speedy's got a cold. Isopods need damp. Bring a honey salve for his shell and answer me this.\""
+             "text": "\"Zoom's got a cold. Isopods need damp. Bring a honey salve for his shell and answer me this.\""
             },
             {
              "set": {
@@ -6861,7 +6861,7 @@
                   },
                   {
                    "say": "mo",
-                   "text": "\"Lovely. There, Speedy, all better.\""
+                   "text": "\"Lovely. There, Zoom, all better.\""
                   },
                   {
                    "set": {
@@ -6869,14 +6869,14 @@
                    }
                   },
                   {
-                   "choose": "Mo puts Speedy on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
+                   "choose": "Mo puts Zoom on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
                    "options": [
                     {
                      "label": "They breathe through gill-like parts that must stay damp",
                      "do": [
                       {
                        "say": "mo",
-                       "text": "\"Yes! If they dry out, they can't breathe. Speedy says thank you.\""
+                       "text": "\"Yes! If they dry out, they can't breathe. Zoom says thank you.\""
                       },
                       {
                        "set": {
@@ -6885,7 +6885,7 @@
                       },
                       {
                        "say": "mo",
-                       "text": "\"Speedy and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                       "text": "\"Zoom and me are a team. Where I go, he goes. In a jar. With a leaf.\""
                       },
                       {
                        "set": {
@@ -6902,7 +6902,7 @@
                      "do": [
                       {
                        "say": "mo",
-                       "text": "\"Nope. Speedy is disappointed.\""
+                       "text": "\"Nope. Zoom is disappointed.\""
                       }
                      ]
                     },
@@ -6911,7 +6911,7 @@
                      "do": [
                       {
                        "say": "mo",
-                       "text": "\"Nope. Speedy is disappointed.\""
+                       "text": "\"Nope. Zoom is disappointed.\""
                       }
                      ]
                     }
@@ -8524,7 +8524,7 @@
    "map": "gl-in-windtower",
    "x": 4,
    "y": 2,
-   "look": "fisher",
+   "look": "rc-kaveh",
    "talk": [
     {
      "run": "inWindTower"
@@ -10580,8 +10580,8 @@
   {
    "id": "q-tock-2",
    "map": "gl-clanghammer",
-   "x": 6,
-   "y": 7,
+   "x": 8,
+   "y": 12,
    "look": "rc-tock",
    "talk": [
     {
@@ -16442,7 +16442,7 @@
         "then": [
          {
           "say": "rhea",
-          "text": "\"Bap, you're up. Plank track, three rivals. Mo's lent us Speedy, the small girl's got Crumpet, and Mr Pottle has entered... Gerald.\""
+          "text": "\"Bap, you're up. Plank track, three rivals. Mo's lent us Zoom, the small girl's got Crumpet, and Mr Pottle has entered... Gerald.\""
          },
          {
           "say": "",
@@ -17034,7 +17034,7 @@
    },
    {
     "say": "",
-    "text": "Next, Mr Pottle. He doesn't throw his lantern. He ties his lantern to a big balloon, lets go of the wrong string, and floats gently up on tiptoe holding the balloon. His lantern drifts up on its own."
+    "text": "Next, Mr Pottle. He doesn't throw his lantern. He ties his lantern and himself to one big balloon, then unties the wrong knot. The lantern sails off into the sky on its own, and Mr Pottle floats gently up on tiptoe, still holding the balloon."
    },
    {
     "say": "",
@@ -17112,7 +17112,7 @@
    },
    {
     "say": "",
-    "text": "Charlee throws his head back and joins in. The whole square goes quiet, apart from a seagull."
+    "text": "Charlee throws his head back and howls along. When they both run out of breath, the whole square goes quiet, apart from a seagull."
    },
    {
     "mood": "tension"
@@ -19518,7 +19518,7 @@
      },
      {
       "say": "jude",
-      "text": "\"I say. Kade's smile has gone all wobbly.\""
+      "text": "\"I say. Kade's smile has gone all wobbly. Blithering old buffoon.\""
      },
      {
       "say": "kade",
@@ -26779,7 +26779,7 @@
    },
    {
     "say": "jude",
-    "text": "\"A pretend smile. A gentleman can always tell.\""
+    "text": "\"A pretend smile, the meddling old crumpet. A gentleman can always tell.\""
    },
    {
     "if": {
@@ -29112,7 +29112,7 @@
    },
    {
     "say": "jude",
-    "text": "\"Unhand that egg, Daddy!\""
+    "text": "\"Unhand that egg, you wobbly custard cushion!\""
    },
    {
     "say": "",

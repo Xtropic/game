@@ -334,7 +334,7 @@ def add(G):
             n("Jude has a camera round his neck and is taking photos of absolutely everything. A pigeon. A bin. His own thumb."),
             say("jude", "Smile, you fellows! Say crumpets!"),
             n("Click. Jude looks at the picture and frowns."),
-            say("jude", "I say. Kade's smile has gone all wobbly."),
+            say("jude", "I say. Kade's smile has gone all wobbly. Blithering old buffoon."),
             say("kade", "That's just my face, Jude. It's a wobbly face."),
             sett(glJudeCam=True),
         ], [say("jude", "You'll win, old chap. I'd wager my best biscuit.")]),

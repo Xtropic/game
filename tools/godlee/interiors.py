@@ -386,7 +386,7 @@ def add(G):
         "______",
         "_tt__b",
         "______"],
-        [("in-windman", 3, 1, "azar" if False else "fisher", run("inWindTower"), None, "Old Kaveh")]))
+        [("in-windman", 3, 1, "rc-kaveh", run("inWindTower"), None, "Old Kaveh")]))
     ROOMS.append((SM, (25, 6), "bluedoor", "The house with the blue door", "sun", [
         "k____m",
         "______",
