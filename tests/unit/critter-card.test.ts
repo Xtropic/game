@@ -23,3 +23,22 @@ describe("critters: what the pens and the card tell the player", () => {
     expect(raisedGrit(k)).toBe(3);
   });
 });
+
+import { LORE, critterStory, dealtBy, kindLore, takenBy } from "../../src/kith/lore";
+import { CRITTERS } from "../../src/edition/critters";
+import { TEMPERAMENTS, mixFor } from "../../src/kith/kith";
+
+describe("the Critter Book", () => {
+  it("every kind Lee can find or breed has lore, with no Lull words", () => {
+    const all = [...Object.keys(CRITTERS), ...Object.values(SPECIES).filter((s) => s.kind === "hybrid").map((s) => s.id), mixFor(["reedcat", "mistwing", "ironback"]).id];
+    for (const sp of all) { const t = kindLore(sp); expect(t.length, sp).toBeGreaterThan(20); expect(t, sp).not.toMatch(/\b(kith|foal|Thornwick|Drevka|Osk|Vael|yearling|drover)\b/i); }
+  });
+  it("every personality a critter can have is in the book, and does what it says", () => {
+    for (const t of [...TEMPERAMENTS, "steady"]) expect(LORE.personalities[t], t).toBeTruthy();
+    expect(dealtBy("bold", false)).toBeCloseTo(1.1); expect(dealtBy("proud", true)).toBeCloseTo(1.15); expect(dealtBy("proud", false)).toBe(1); expect(takenBy("stubborn")).toBeCloseTo(0.9);
+  });
+  it("a bred critter's story names its parents' kinds", () => {
+    const k = { ...wildKith("ottercat", 1, rng), id: "foal-x", generation: 1, lineage: ["reedcat", "fen-wadeskin"] };
+    expect(critterStory(k, (sp) => sp === "reedcat" ? "thornpup" : "pond hopper")).toMatch(/^Born at the lighthouse kennel to a thornpup and a pond hopper\./);
+  });
+});

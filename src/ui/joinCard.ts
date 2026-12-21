@@ -22,7 +22,7 @@ const GL_KIND: Record<string, string> = {
   "glass-delver": "click beetle", reedcat: "thornpup", "fen-wadeskin": "newt", mistwing: "sky-finch",
 };
 /** A God Lee critter's kind, in words. */
-export const glKindOf = (id: string, species: string): string => (id === "ash" ? "dog" : GL_KIND[id] ?? GL_KIND[species] ?? critterName(species)?.toLowerCase() ?? "critter").split(":")[0];
+export const glKindOf = (id: string, species: string): string => (id === "ash" ? "dog" : GL_KIND[id] ?? GL_KIND[species] ?? critterName(species)?.toLowerCase() ?? SPECIES[species]?.name.toLowerCase() ?? "critter").split(":")[0];
 /** The painting each critter shows on its card. */
 const GL_ART: Record<string, string> = { "gl-crab": "glcrab" };
 /** Critters with a card picture of their own (not a battle painting). */

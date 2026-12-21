@@ -57,7 +57,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "nip"
+    "nip",
+    "c.plates"
    ],
    "at": [
     168,
@@ -76,7 +77,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "nip"
+    "nip",
+    "c.boom"
    ],
    "at": [
     196,
@@ -95,7 +97,8 @@
    "side": "foe",
    "row": "back",
    "skills": [
-    "nip"
+    "nip",
+    "c.plates"
    ],
    "at": [
     224,

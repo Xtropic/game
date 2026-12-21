@@ -29,6 +29,7 @@ import { NEUTRAL, attrsAt, party, person, type Attrs } from "../cast/attributes"
 import { gearHp, gearTiming, weaponPower, withGear, type Loadout } from "../gear/weapons";
 import { kithAttrs, raisedGrit, type Kith, type Temperament } from "../kith/kith";
 import { songReach } from "../kith/befriend";
+import { dealtBy, headStart, healBy, takenBy } from "../kith/lore";
 import { keepsake } from "../gear/weapons";
 import { SPECIES } from "../kith/kith";
 
@@ -229,7 +230,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
     }
     const left = u.side === "ally" && health[u.id] !== undefined ? Math.min(1, Math.max(0, health[u.id])) : 1;
     const hp = Math.max(1, Math.round(max * left));
-    return { ...u, species: u.species ?? owned?.species, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };
+    return { ...u, species: u.species ?? owned?.species, temperament: u.temperament ?? owned?.temperament, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };
   });
   const nerve = muster(units);
   foeKits(units, book);
@@ -297,7 +298,7 @@ export const timingOf = (u: Unit): number => party.timing(statsOf(u)) * u.gearTi
 export const unit = (s: BattleState, id: string): Unit => { const u = s.units.find((x) => x.id === id); if (!u) throw new Error(`no unit ${id}`); return u; };
 export const alive = (u: Unit): boolean => u.hp > 0 && !u.gone;
 export const sideOf = (s: BattleState, side: Side): Unit[] => s.units.filter((u) => u.side === side);
-export const initiativeOf = (u: Unit): number => party.initiative(statsOf(u));
+export const initiativeOf = (u: Unit): number => party.initiative(statsOf(u)) + (GODLEE ? headStart(u.temperament) : 0); // God Lee: a skittish critter is quick off the mark
 const quickestFirst = (us: Unit[]): Unit[] => us.map((u, i) => ({ u, i })).sort((a, b) => initiativeOf(b.u) - initiativeOf(a.u) || a.i - b.i).map((x) => x.u);
 /** Units that take their own turns, quickest first: bonded kith act off their partner's turns instead. */
 export const fighters = (s: BattleState, side: Side): Unit[] => quickestFirst(sideOf(s, side).filter((u) => alive(u) && !u.bonded));
@@ -431,6 +432,7 @@ function damage(book: SkillBook, u: Unit, k: string, t: Unit, g: Grade, rng: Rng
   if (u.steady) { m *= 1.5; u.steady = false; tags.push("Steadied"); }
   if (t.brittle) { m *= 1.5; tags.push("Cracked"); }
   if (s0 && s0.hqGadget && u.id === s0.spark?.hero && book[k].kind === "ranged") m *= s0.hqGadget; // the workshop's better gadgets
+  if (GODLEE) m *= dealtBy(u.temperament, u.hp > u.maxHp / 2) * takenBy(t.temperament); // critter personalities (kith/lore.ts)
   return { amt: Math.round(roll(rng, range ?? book[k].dmg ?? [1, 1]) * m), tags };
 }
 
@@ -573,7 +575,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
       break;
     }
     case "heal": { if (s.pack[k] !== undefined) { s.pack[k] = Math.max(0, s.pack[k] - 1); s.used[k] = (s.used[k] ?? 0) + 1; } // an item from the pack is used up
-      const n = Math.min(sk.frac ? Math.round(t.maxHp * sk.frac) : Math.round((sk.amt ?? 0) * party.care(statsOf(u))), t.maxHp - t.hp); t.hp += n; ev.push({ t: "heal", by: u.id, target: t.id, amt: n }); s.log.push(`${u.name} rallies ${t.name} (+${n}).`); addFocus(s, u, 25); break; }
+      const n = Math.min(Math.round((sk.frac ? t.maxHp * sk.frac : (sk.amt ?? 0) * party.care(statsOf(u))) * (GODLEE ? healBy(u.temperament) : 1)), t.maxHp - t.hp); /* a gentle critter heals more */ t.hp += n; ev.push({ t: "heal", by: u.id, target: t.id, amt: n }); s.log.push(`${u.name} rallies ${t.name} (+${n}).`); addFocus(s, u, 25); break; }
     case "stun": { t.stunned = true; ev.push({ t: "stun", by: u.id, target: t.id }); s.log.push(`${u.name} throws a smoke pot. ${t.name} is blinded and loses its move.`); addFocus(s, u, 25); break; }
     case "guard": { for (const x of sideOf(s, u.side)) if (x.guardedBy === u.id) x.guardedBy = null; t.guardedBy = u.id; ev.push({ t: "guard", by: u.id, target: t.id }); s.log.push(`${u.name} stands in front of ${t.name}.`); addFocus(s, u, 20); break; }
     case "song": {
@@ -807,6 +809,7 @@ export const REACTIONS: Reaction[] = [
 ];
 
 function addState(t: Unit, st: SciState, ev: BattleEvent[]): void {
+  if (GODLEE && st === "wobbly" && t.temperament === "steady") return; // a steady critter never wobbles
   (t.states ??= {})[st] = STATE_ROUNDS;
   ev.push({ t: "state", target: t.id, state: st });
 }

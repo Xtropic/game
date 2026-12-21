@@ -55,7 +55,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "nip"
+    "nip",
+    "c.sting"
    ],
    "at": [
     168,
@@ -74,7 +75,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "nip"
+    "nip",
+    "c.sting"
    ],
    "at": [
     196,
@@ -93,7 +95,8 @@
    "side": "foe",
    "row": "back",
    "skills": [
-    "nip"
+    "nip",
+    "c.sting"
    ],
    "at": [
     224,

@@ -38,6 +38,7 @@ try {
   const cardHp = Number((t.match(/Health \d+ \/ (\d+) \(grit from training: \+\d+\)/) ?? [])[1]);
   if (cardHp) ok(`the card shows health ${cardHp} with trained grit`); else fail("card health line wrong: " + (t.match(/Health[^|]*/) ?? [""])[0]);
   if (/Moves: /.test(t)) ok("the card lists its moves"); else fail("no moves on the card");
+  if (/Personality: Bold\./.test(t) && /Story: /.test(t)) ok("the card shows personality and story"); else fail("no personality/story on the card");
   await key("KeyM", 1, 300);
   // the ledger: pens with Rook and Dune
   await key("KeyL", 1, 300);
@@ -48,10 +49,16 @@ try {
   t = await text(); await shot("2-pens-breed");
   if (/Likely baby: [A-Z][a-z]+/.test(t)) ok("pens say the likely baby: " + t.match(/Likely baby: [^|]*/)[0]); else fail("no likely baby line: " + t.slice(0, 500));
   await key("Escape");
-  await key("KeyL", 1, 250); await key("KeyL", 1, 250); // to Training
-  for (let i = 0; i < 6 && !/Training/.test(await text()); i++) await key("KeyL", 1, 200);
+  for (let i = 0; i < 9 && !/drills \d+ \/ \d+|learned all it can/.test(await text()); i++) await key("KeyL", 1, 200); // to Training
   t = await text(); await shot("3-train");
   if (/drills \d+ \/ \d+/.test(t) && /★/.test(t)) ok("drill rows show what they can add"); else fail("drill rows lack room/stars: " + t.slice(0, 500));
+  // the Critter Book: found kinds have lore, unfound ones a hint
+  for (let i = 0; i < 9 && !/Kinds found:/.test(await text()); i++) await key("KeyL", 1, 200);
+  t = await text(); await shot("5-book");
+  if (/Kinds found: \d+ of \d+/.test(t) && /Real animals:/.test(t)) ok("the book opens on a found kind with lore: " + t.match(/Kinds found:[^|]*/)[0]); else fail("book page wrong: " + t.slice(0, 500));
+  for (let i = 0; i < 40 && !/\?\?\?/.test((await text()).split("Kinds found")[1] ?? ""); i++) await key("ArrowDown", 1, 60);
+  t = await text(); await shot("6-book-unfound");
+  if (/Lives in .*Look for rustling grass|Breed an? .* with an? /.test(t)) ok("an unfound kind gives a hint"); else fail("no hint for an unfound kind");
   await key("Escape"); await key("KeyM", 1, 200); await key("KeyM", 1, 200);
   // a real fight: the travelling critter's health includes 2 per trained grit point
   await page.evaluate(() => window.__lull.startBattle("gl-crabs"));

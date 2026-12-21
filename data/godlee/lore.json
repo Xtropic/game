@@ -1,0 +1,289 @@
+{
+ "families": {
+  "reedcat": {
+   "name": "Thornpups",
+   "lore": "Small hunters with a coat of soft spines that stand up when they're cross. Haloria's oldest story says the first thornpup slept in a rose bush to keep warm, and woke up prickly. Raised kindly, they're as soft as kittens and follow their friends everywhere.",
+   "real": "Real cats can swivel each ear on its own, so they can listen in two directions at once."
+  },
+  "wadeskin": {
+   "name": "Pond hoppers",
+   "lore": "Smooth, damp critters of ponds, ditches and puddles. They hatch in water and climb out on legs later. Fishermen say a pond with a hopper in it never goes stagnant, because hoppers eat every bit of rotting weed.",
+   "real": "Real newts can grow back a lost leg or tail, bones and all, and even parts of their eyes."
+  },
+  "mistwing": {
+   "name": "Puffwings",
+   "lore": "Fluffy, cross little fliers that ride warm air up the cliffs without flapping. They nest in flocks and argue all day long. A puffwing that trusts you will ride on your hat and pretend it was its idea.",
+   "real": "Some real birds can sleep with half their brain at a time, keeping one eye open for danger."
+  },
+  "loftbuck": {
+   "name": "Crag goats",
+   "lore": "Sure-footed climbers with curly horns, at home on cliffs where nothing else can stand. Herders on the terraces say a crag goat always knows which rock is loose, so they follow one when the path is new.",
+   "real": "Real mountain goats have hard-rimmed hooves with soft, grippy pads in the middle, like built-in climbing shoes."
+  },
+  "delver": {
+   "name": "Click beetles",
+   "lore": "Armoured diggers and tinkerers' friends. They tunnel through soil, coal and clay, and they love anything shiny. Clanghammer miners keep one in their lunchbox for luck, and because it eats the crumbs.",
+   "real": "A real click beetle stuck on its back snaps a hinge in its body with a loud click and flips itself into the air."
+  },
+  "brineback": {
+   "name": "Shell crabs",
+   "lore": "Crabs of the shore, with shells that grow thicker every year. They walk sideways, pinch first and ask questions later. At low tide they hold meetings in the rock pools that nobody else is allowed to join.",
+   "real": "Real crabs grow by climbing out of their old shell and puffing themselves up with water before the new one hardens."
+  },
+  "hearthling": {
+   "name": "Cinder pups",
+   "lore": "Warm-bodied little dogs of the hot springs, always toasty to touch. In the old days every house in Emberglen kept one by the fire, and children took one to bed on winter nights instead of a hot-water bottle.",
+   "real": "Warm-blooded animals make their own heat from the food they eat, like a little stove inside."
+  },
+  "strider": {
+   "name": "Striders",
+   "lore": "Long-legged runners of dunes and snowfields. A strider can run all day across sand or snow without sinking, on wide, padded feet. Caravans use them as scouts, because a strider sees a storm coming long before anyone else.",
+   "real": "Ostriches are the fastest runners on two legs: they can reach about 70 kilometres an hour."
+  },
+  "bellower": {
+   "name": "Bellowers",
+   "lore": "Big, shaggy, gentle grazers with a throat sac that booms like a drum. Herds call to each other across whole valleys. They hate loud noises themselves, which everyone agrees is a bit rich.",
+   "real": "Elephants rumble so low that people can't hear it, and other elephants can feel it through their feet."
+  },
+  "gloamer": {
+   "name": "Glimmers",
+   "lore": "Moths and night fliers that glow from the inside. Each glimmer has its own pattern of light, and they flash it to their friends in the dark. Underroot lights its tunnels with glimmers that come and go as they please.",
+   "real": "Fireflies make their light with almost no heat, which is why it's called cold light."
+  },
+  "treeloper": {
+   "name": "Root lopers",
+   "lore": "Long-armed climbers of deep woods and old roots. They swing from branch to branch and hang upside down to think. A loper never forgets a tree it has climbed, and some can find their way through a forest blindfolded.",
+   "real": "Real gibbons swing arm over arm through the treetops, faster than a person can run on the ground below."
+  },
+  "ironback": {
+   "name": "Ironbacks",
+   "lore": "Slow, heavy plodders covered in plates as hard as iron. Nothing much frightens an ironback; it just tucks in its head and waits. Frostmoor herders say one can sleep through an avalanche, and some have.",
+   "real": "Armadillos' armour is made of bony plates covered in tough skin."
+  }
+ },
+ "kinds": {
+  "reedcat": "The thornpup of the meadows: quick, brave and a little bit grumpy until it knows you.",
+  "market-reedcat": "A golden thornpup that grew up in town. It knows every market stall, and which baker drops the most crumbs.",
+  "fog-reedcat": "A pale thornpup of the cold moors, so quiet in the fog that you only see it when it wants to be seen.",
+  "fen-wadeskin": "The common pond hopper. It hums at night when the pond is happy, and sulks when it's muddy.",
+  "tide-wadeskin": "A sea-going hopper that rides the tide in and out, twice a day, and naps in rock pools in between.",
+  "mistwing": "The everyday puffwing: fluffy, cross, very territorial, and secretly soft.",
+  "spirecrest": "A puffwing with a golden crest, proud as a queen. Spirecrests nest on the highest ledge they can find, and look down on everyone.",
+  "sootwing": "A puffwing of the hot springs, grey as soot. It loves warm air rising off black rock and can fly in smoke that would make anything else cough.",
+  "terrace-doe": "A gentle crag goat of the farm terraces. It climbs the steps between the fields faster than the farmers, and eats their cabbages.",
+  "glass-delver": "The everyday click beetle. Flip it over and it springs back up with a snap.",
+  "coal-delver": "A black click beetle from the coal seams of Clanghammer, as stubborn as the rock it digs through.",
+  "clay-delver": "A red-brown beetle of the clay pits. It builds little towers of clay, then knocks them down to see what happens.",
+  "reef-brineback": "A pink shell crab of the reefs, bold enough to pinch a seagull.",
+  "sand-brineback": "A pale shell crab that digs into the sand in a blink, leaving only its eyes on stalks sticking out.",
+  "cinder-hearthling": "The cinder pup of Emberglen, warm as a teapot and just as stubborn about being moved.",
+  "dune-strider": "A sandy strider of the dunes, so fast it's gone before you've finished saying 'look'.",
+  "snow-strider": "A white strider of the frozen moor. Its padded feet never slip on ice, and it knows it.",
+  "cliff-bellower": "A shaggy bellower of the cold cliffs. Its boom rolls across the frozen lake and comes back three times.",
+  "plateau-ironback": "An ironback of the high plateau, grey and heavy. It moves slowly, but nothing moves it.",
+  "dusk-gloamer": "A glimmer that wakes at dusk and lights up purple. It visits the same flowers every night, in the same order.",
+  "spire-loper": "A green root loper of Underroot. It climbs down through tree roots into the tunnels to sleep.",
+  "glidebuck": "A horned climber with gliding flaps from wrist to flank; it leaps off terraces and glides down. Bred from a crag goat and a puffwing.",
+  "ironhorn": "A crag goat's build carrying an ironback's plates and heavy horns. Bred from a crag goat and an ironback.",
+  "ridgecat": "A long-legged, horned cat that hunts along ridgelines. Bred from a crag goat and a thornpup.",
+  "warmfleece": "Thick, warm fleece and a gentle face; it sleeps against the cold. Bred from a crag goat and a cinder pup.",
+  "stormkite": "Long-legged and wide-winged; it runs to take off and rides desert storms. Bred from a puffwing and a strider.",
+  "heronskin": "Long neck, webbed feet and short wings; it wades and fishes the shallows. Bred from a puffwing and a pond hopper.",
+  "emberwing": "A small flyer that glows warm in flight; lamps in the night sky. Bred from a puffwing and a cinder pup.",
+  "tunnel-ram": "A plated digger with a ram's head; it breaks rock with its brow. Bred from an ironback and a click beetle.",
+  "bargebull": "A broad, plated swimmer that tows barges against the current. Bred from an ironback and a pond hopper.",
+  "dunehorn": "A plated runner of the sands with a frill and short horns. Bred from an ironback and a strider.",
+  "ottercat": "A sleek, swimming cat with webbed paws and whiskers like reeds. Bred from a thornpup and a pond hopper.",
+  "sandcat": "A pale, big-eared cat with padded feet for hot sand. Bred from a thornpup and a strider.",
+  "burrowcat": "A short-legged, spade-clawed cat that hunts underground. Bred from a thornpup and a click beetle.",
+  "mudwarden": "A heavy, mud-caked digger of riverbanks; it builds dams. Bred from a click beetle and a pond hopper.",
+  "kilnmole": "A warm-bodied digger whose burrows stay warm all winter. Bred from a click beetle and a cinder pup.",
+  "steamstrider": "A long-legged runner that steams in the cold and warms whoever rides it. Bred from a strider and a cinder pup.",
+  "canopy-glider": "Climbs to the top of the canopy and glides to the next tree. Bred from a root loper and a puffwing.",
+  "branchcat": "A striped climber that hunts from the branches. Bred from a root loper and a thornpup.",
+  "crag-swinger": "Horned and long-armed; nothing climbs rock better. Bred from a root loper and a crag goat.",
+  "nestwarmer": "Builds warm nests high in the trees and lets others in. Bred from a root loper and a cinder pup.",
+  "lamp-loper": "Hangs in the canopy at night like a lantern. Bred from a root loper and a glimmer.",
+  "surfplate": "Plated and sleek, it rides breaking waves to shore. Bred from a shell crab and a pond hopper.",
+  "bulwark": "The heaviest critter there is: when it sits down, it stays down. Bred from a shell crab and an ironback.",
+  "saltminer": "Digs salt seams and grows them on its back. Bred from a shell crab and a click beetle.",
+  "flatsrunner": "Light plates, long legs; it crosses salt flats at a run. Bred from a shell crab and a strider.",
+  "foghorn": "Ports keep one on the breakwater to boom through fog. Bred from a shell crab and a bellower.",
+  "glowburrow": "Lights its own tunnels as it digs. Bred from a glimmer and a click beetle.",
+  "starwing": "Flies at night with a glowing fringe; people make wishes on them. Bred from a glimmer and a puffwing.",
+  "glowskin": "Shines under water; fishermen follow it to shoals. Bred from a glimmer and a pond hopper.",
+  "emberglow": "Warm and lit like a coal; a whole room's comfort. Bred from a glimmer and a cinder pup.",
+  "warhorn": "Plated, booming and slow; its horn-call is the loudest sound in Haloria. Bred from a bellower and an ironback.",
+  "echo-buck": "Its call comes back from every terrace; herds follow it. Bred from a bellower and a crag goat.",
+  "thunder-runner": "Booms as it runs; the sound arrives before it does. Bred from a bellower and a strider.",
+  "roarcat": "A cat with a voice like a drum, louder than critters ten times its size. Bred from a bellower and a thornpup.",
+  "beacon": "Light and boom together: the town's signal post on legs. Bred from a bellower and a glimmer.",
+  "canopy-crier": "Calls from the treetops when anything enters the forest. Bred from a bellower and a root loper.",
+  "drumdigger": "A barrel-chested digger whose throat sac booms underground; the ground hums before it surfaces. Bred from a bellower and a click beetle.",
+  "hearthdrum": "A round, glowing grazer with a soft drum throat; its low hum warms a whole hall. Bred from a bellower and a cinder pup.",
+  "thunderwing": "A heavy glider with a booming throat sac; its call rolls down from the clouds like thunder. Bred from a bellower and a puffwing.",
+  "marsh-bellow": "A long-necked wader with a drum throat that booms across the fens at dusk. Bred from a bellower and a pond hopper.",
+  "saltlamp": "A plated cave grazer whose salt crust catches its own throat-light and shines like a lantern. Bred from a shell crab and a glimmer.",
+  "kilnshell": "A small salt-plated critter that stays warm as a hearth stone; its crust crackles when content. Bred from a shell crab and a cinder pup.",
+  "saltcrag": "A horned climber with salt-crusted plates along its back; it walks the sea cliffs like stairs. Bred from a shell crab and a crag goat.",
+  "spraywing": "A gliding shore flyer with crusted wing-edges; it rides the sea spray along the cliffs. Bred from a shell crab and a puffwing.",
+  "crustcat": "A striped shore hunter with salt plates on its shoulders; it stalks the tide pools. Bred from a shell crab and a thornpup.",
+  "mangrove-loper": "A plated swinger of the salt woods; it hangs from mangrove roots above the tide. Bred from a shell crab and a root loper.",
+  "shaftbuck": "A stocky horned digger that climbs mine shafts as easily as cliffs. Bred from a click beetle and a crag goat.",
+  "cavewing": "A narrow-winged flyer with spade claws; it nests in cliff burrows and dives down shafts. Bred from a click beetle and a puffwing.",
+  "sandsapper": "A long-legged digger of the dunes; it runs, then vanishes under the sand. Bred from a click beetle and a strider.",
+  "rootclaw": "A long-armed digger that climbs down through tree roots into the earth. Bred from a click beetle and a root loper.",
+  "lanternback": "A huge plated hauler with a glowing fringe; caravans follow its light through the night. Bred from a glimmer and an ironback.",
+  "dusk-climber": "A shaggy climber whose throat glows at dusk; herds of them light the terraces at night. Bred from a glimmer and a crag goat.",
+  "glimmercat": "A lean prowler whose eyes and throat glow in pulses; it dazzles prey before it pounces. Bred from a glimmer and a thornpup.",
+  "nightrunner": "A long-legged desert runner with a glowing frill; it races the dunes by night. Bred from a glimmer and a strider.",
+  "hearthbull": "A great plated hauler that radiates heat; teamsters sleep against its flank in winter. Bred from a cinder pup and an ironback.",
+  "hearthcat": "A small, warm-bodied prowler with a faint glow; it curls up by fires and hunts by their light. Bred from a cinder pup and a thornpup.",
+  "steamwader": "A smooth wader that keeps hot springs warm; mist rises wherever it swims. Bred from a cinder pup and a pond hopper.",
+  "galebull": "A plated hauler with stubby gliding flaps; it can leap down a slope and glide the last stretch. Bred from an ironback and a puffwing.",
+  "plated-prowler": "A heavy, plated hunter with tall ears; slower than a thornpup, but nothing turns its pounce. Bred from an ironback and a thornpup.",
+  "timberback": "A heavy climber with plated shoulders; it pulls down branches others can't move. Bred from an ironback and a root loper.",
+  "dune-leaper": "A long-legged horned runner that bounds over dunes and cliffs alike. Bred from a crag goat and a strider.",
+  "fordbuck": "A horned climber with webbed feet; it crosses mountain rivers where no bridge stands. Bred from a crag goat and a pond hopper.",
+  "swoopcat": "A striped prowler with membrane flaps; it drops on prey from high branches. Bred from a puffwing and a thornpup.",
+  "highstrider": "A long-legged swinger with a gripping tail; it strides the forest floor and leaps to the canopy. Bred from a strider and a root loper.",
+  "tiderunner": "A long-legged runner with webbed feet; it races across tidal flats and shallow lakes. Bred from a strider and a pond hopper.",
+  "swamp-swinger": "A long-armed swimmer of flooded forests; it swings from vines and plunges into the water. Bred from a root loper and a pond hopper."
+ },
+ "personalities": {
+  "bold": {
+   "name": "Bold",
+   "text": "Charges in first and worries later. Loves a challenge.",
+   "fight": "Hits a little harder (+10%).",
+   "train": "A good drill in Might, Grit or Finesse teaches it a point extra."
+  },
+  "gentle": {
+   "name": "Gentle",
+   "text": "Calm, kind and patient. Loves being brushed.",
+   "fight": "Heals and protects friends better (+20%).",
+   "train": "Bonds half as fast again when Lee spends time with it."
+  },
+  "stubborn": {
+   "name": "Stubborn",
+   "text": "Does things its own way, in its own time. Very hard to push over.",
+   "fight": "Takes less damage (-10%).",
+   "train": "Drills the keeper runs go a bit worse: it wants Lee there."
+  },
+  "skittish": {
+   "name": "Skittish",
+   "text": "Jumpy and nervous, but very quick on its feet.",
+   "fight": "Moves first more often.",
+   "train": "A good Nerve drill teaches it a point extra."
+  },
+  "proud": {
+   "name": "Proud",
+   "text": "Holds its head high and expects to be admired.",
+   "fight": "Hits harder while it has more than half its health (+15%).",
+   "train": "Loves the show ring: a good Presence drill teaches it a point extra."
+  },
+  "curious": {
+   "name": "Curious",
+   "text": "Pokes its nose into everything and learns from all of it.",
+   "fight": "Gets more experience from every fight (+20%).",
+   "train": "A good Wits drill teaches it a point extra."
+  },
+  "steady": {
+   "name": "Steady",
+   "text": "Unhurried and dependable. Nothing much rattles it.",
+   "fight": "Never gets Wobbly.",
+   "train": "Its spirits never sink low, so drills always teach it fully."
+  }
+ },
+ "named": {
+  "gl-starter": "Wren the creature-keeper gave this critter to Lee in the creature garden, on the day he chose which kind of creature he'd understand best.",
+  "gl-puffwing": "Puff was one of three cross puffwings on the sky trail. After the fight it stayed on a branch, looked at Lee with its head on one side, and hopped onto his cap for half a bun. It has been riding there ever since.",
+  "gl-crab": "Pinch came out of the shell-crab scuffle at Tidewhistle and decided Lee was worth following. It still pinches, but only people it likes.",
+  "gl-steamwing": "Sizzle was the boldest of the steam puffwings in Emberglen. It flies happiest where the air is hot enough to wobble.",
+  "gl-fogbeetle": "Foggy was standing on its head on the edge of the dunes, catching drops of fog on the bumps on its back. It climbed onto Lee's boot and kept doing it.",
+  "gl-foxlouse": "Lantern was a gift from the Root Warden of Underroot. It nibbles the glowing mushrooms there, and a little of the glow stays in its shell, so it lights the way in the dark.",
+  "gl-goldmoth": "Glim fluttered out of an empty cage on the day Charlee came home: a moth as grey as ash that landed on Lee's cap and slowly turned gold, from the wings inward.",
+  "gl-starwing": "Starwing hatched from the star-stone Charlee kept warm under his paws all that time. It was never a stone at all: it was the biggest egg in the world."
+ },
+ "starters": {
+  "Clicker": "a click beetle",
+  "Bramble": "an orphan thornpup",
+  "Newtly": "a newt that can regrow a lost leg",
+  "Updraft": "a little flier that rides warm air without flapping"
+ },
+ "where": {
+  "reedcat": [
+   "Puddlebrook",
+   "Greyford Orchards"
+  ],
+  "fen-wadeskin": [
+   "Puddlebrook",
+   "Brookside"
+  ],
+  "market-reedcat": [
+   "Brookside",
+   "Greyford Orchards"
+  ],
+  "mistwing": [
+   "Cloudspire",
+   "The Kite Meadow"
+  ],
+  "terrace-doe": [
+   "Cloudspire",
+   "The Terraces"
+  ],
+  "spirecrest": [
+   "The Kite Meadow",
+   "The Terraces"
+  ],
+  "coal-delver": [
+   "Clanghammer",
+   "The Lower Works"
+  ],
+  "clay-delver": [
+   "Clanghammer",
+   "The Lower Works"
+  ],
+  "reef-brineback": [
+   "Tidewhistle",
+   "The Mangrove Walk"
+  ],
+  "tide-wadeskin": [
+   "Tidewhistle",
+   "The Mangrove Walk"
+  ],
+  "sootwing": [
+   "Emberglen",
+   "The Black Sand Beach"
+  ],
+  "cinder-hearthling": [
+   "Emberglen",
+   "The Black Sand Beach"
+  ],
+  "dune-strider": [
+   "Sunmarch",
+   "The Garden of Four Streams"
+  ],
+  "sand-brineback": [
+   "Sunmarch",
+   "The Garden of Four Streams"
+  ],
+  "snow-strider": [
+   "Frostmoor"
+  ],
+  "fog-reedcat": [
+   "Frostmoor"
+  ],
+  "plateau-ironback": [
+   "The Frozen Lake"
+  ],
+  "cliff-bellower": [
+   "The Frozen Lake"
+  ],
+  "dusk-gloamer": [
+   "Underroot"
+  ],
+  "spire-loper": [
+   "Underroot"
+  ]
+ }
+}

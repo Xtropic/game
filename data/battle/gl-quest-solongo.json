@@ -57,7 +57,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "nip"
+    "nip",
+    "c.kick"
    ],
    "at": [
     168,
@@ -96,7 +97,8 @@
    "side": "foe",
    "row": "back",
    "skills": [
-    "nip"
+    "nip",
+    "c.kick"
    ],
    "at": [
     224,

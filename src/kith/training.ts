@@ -24,6 +24,8 @@ export interface Grade { id: "poor" | "fair" | "good" | "great" | "perfect"; nam
 export const DRILLS = data.drills as Drill[];
 export const GRADES = data.grades as Grade[];
 export const CARE = data.care;
+/** The drills each personality learns a point extra from when it does well (God Lee's Critter Book says so). */
+const LIKES: Partial<Record<string, Attr[]>> = { bold: ["might", "grit", "finesse"], skittish: ["nerve"], proud: ["presence"], curious: ["wits"] };
 export const drill = (id: string): Drill | undefined => DRILLS.find((d) => d.id === id);
 
 const num = (f: Flags, k: string): number => { const v = f[k]; return typeof v === "number" ? v : 0; };
@@ -46,7 +48,7 @@ export const hadTimeToday = (f: Flags, id: string): boolean => f[`time.${id}`] =
 export function spendTime(f: Flags, k: Kith): { ok: boolean; line: string } {
   if (hadTimeToday(f, k.id)) return { ok: false, line: `You've already spent time with ${k.name} today.` };
   f[`time.${k.id}`] = today(f);
-  const gentle = k.traits.includes("gentle") ? 1.5 : 1;
+  const gentle = k.traits.includes("gentle") || k.temperament === "gentle" ? 1.5 : 1;
   k.bond = Math.min(100, k.bond + CARE.timeBond * gentle);
   k.spirits = Math.min(100, spiritsOf(k) + CARE.timeSpirits);
   const how: Record<string, string> = {
@@ -102,7 +104,7 @@ export const gradeOf = (score: number): Grade => [...GRADES].reverse().find((g) 
  *  and its spirits. Never better than Good: the big gains need Rhea there. */
 export function autoScore(k: Kith, d: Drill, keeperSkill: number, roll: number): number {
   const a = kithAttrs(k)[d.attr], par = 6 + k.level * 0.9;
-  const s = 0.38 + (a - par) * 0.02 + keeperSkill * 0.08 + (spiritsOf(k) - 50) / 600 + (roll - 0.5) * 0.12;
+  const s = 0.38 + (a - par) * 0.02 + keeperSkill * 0.08 + (spiritsOf(k) - 50) / 600 + (roll - 0.5) * 0.12 - (k.temperament === "stubborn" ? 0.05 : 0);
   return clamp(s, 0.15, 0.62);
 }
 
@@ -134,7 +136,8 @@ export function train(f: Flags, k: Kith, d: Drill, score: number, attended: bool
   const grade = gradeOf(score), lines: string[] = [], gains: Partial<Record<Attr, number>> = {};
   const before = energyOf(k), spirits = spiritsOf(k);
   // low spirits take a point off; it still learns something
-  let points = grade.points - (spirits < 30 && grade.points > 0 ? 1 : 0);
+  let points = grade.points - (spirits < 30 && grade.points > 0 && k.temperament !== "steady" ? 1 : 0);
+  if (grade.points >= 2 && (LIKES[k.temperament] ?? []).includes(d.attr)) points++; // its personality loves this drill (kith/lore.ts)
   const give = (a: Attr, n: number): number => {
     const i = ATTRS.indexOf(a), room = trainCap(k.potential[i]) - (k.trained[i] ?? 0), got = Math.max(0, Math.min(room, n));
     k.trained[i] = (k.trained[i] ?? 0) + got; if (got) gains[a] = (gains[a] ?? 0) + got;
@@ -152,7 +155,7 @@ export function train(f: Flags, k: Kith, d: Drill, score: number, attended: bool
   const bond = attended ? Math.round((2 + score * 3) * 10) / 10 : 0;
   k.bond = Math.min(100, k.bond + bond);
   k.energy = clamp(before - d.energy, 0, 100);
-  k.spirits = clamp(spirits + grade.spirits + (attended ? 3 : 0), 0, 100);
+  k.spirits = clamp(spirits + grade.spirits + (attended ? 3 : 0), k.temperament === "steady" ? 50 : 0, 100);
   f[`drilled.${k.id}`] = today(f);
   let trait: string | undefined;
   if (grade.id === "perfect" && attended && !f[`perfect.${d.id}.${k.id}`]) {

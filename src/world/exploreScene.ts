@@ -966,6 +966,7 @@ export class ExploreScene implements Scene, StoryHost {
   startBattle(which: string | BattleDef, onWin?: () => void, onLose?: () => void): void {
     if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
     const found = typeof which === "string" ? BATTLES[which] : which; if (!found) throw new Error(`no battle ${String(which)}`);
+    if (GODLEE) for (const u of found.units) if (u.side === "foe" && u.species) this.flags[`seen.${u.species}`] = true; // the Critter Book notes every kind Lee meets
     // a written fight with "party": whoever is travelling with the hero fights it, against the foes it names
     let def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends and critter fight beside him

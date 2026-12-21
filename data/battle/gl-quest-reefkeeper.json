@@ -56,7 +56,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "nip"
+    "nip",
+    "c.pinch"
    ],
    "at": [
     168,
@@ -75,7 +76,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "nip"
+    "nip",
+    "c.splash"
    ],
    "at": [
     196,
@@ -94,7 +96,8 @@
    "side": "foe",
    "row": "back",
    "skills": [
-    "nip"
+    "nip",
+    "c.pinch"
    ],
    "at": [
     224,

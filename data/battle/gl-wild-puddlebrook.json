@@ -75,7 +75,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "nip"
+    "nip",
+    "c.splash"
    ],
    "at": [
     196,

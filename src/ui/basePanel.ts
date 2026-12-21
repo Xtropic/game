@@ -9,7 +9,7 @@
 //   Make      what the workshop and the infirmary make each day
 //   Roads     kith expeditions: send a kith staying here off after one goal (a rare thing, or a technique)
 // Keys as in the menu: Left/Right change page, Up/Down move, Enter picks, Esc steps back or closes. All tappable.
-import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import { keyFor, padState, type Input } from "../core/input";
 import { device, kb, say } from "../core/device";
@@ -60,19 +60,24 @@ export interface BaseHost {
 }
 
 import { GODLEE } from "../edition/edition";
-import { RECRUIT, critterSkills } from "../edition/company";
+import { RECRUIT, critterLook, critterSkills } from "../edition/company";
 import SKILL_BOOK from "../../data/battle/skills.json";
 import { MAP_AT, MARCH_COST, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, defence, garrisonOf, kingdomOpen, marchOf, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
-import { critterName } from "../edition/critters";
+import { CRITTERS, critterName } from "../edition/critters";
+import { LORE, familyLore, kindLore } from "../kith/lore";
+import { FOOD } from "../kith/befriend";
+import { paintedImage } from "../battle/painted";
 /** A kind of critter as the player knows it: its Haloria name in God Lee. */
 const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
 /** Lee's map of Haloria for the Kingdom page, loaded the first time it is shown. */
+/** Critter Book pictures, made once each from the battle paintings. */
+const BOOK_TEX = new Map<HTMLImageElement, Texture>();
 let KINGDOM_MAP: Texture | null = null, KINGDOM_LOADING = false;
-const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads", "Kingdom", "Buddies"] as const;
+const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads", "Kingdom", "Buddies", "Book"] as const;
 // God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
-const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Buddies", "Train", "Roads"] : ALL_TABS.filter((t) => t !== "Kingdom" && t !== "Buddies");
+const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Book", "Buddies", "Train", "Roads"] : ALL_TABS.filter((t) => t !== "Kingdom" && t !== "Buddies" && t !== "Book");
 /** What each page is called on screen, and what it is for, in plain words. */
-const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom", Buddies: "Buddies" };
+const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom", Buddies: "Buddies", Book: "Book" };
 const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Party: "Choose who travels with Rhea. Everyone you leave behind waits at Thornwick, where you can give them a job.",
   Works: "Build and improve Thornwick's buildings. Each one opens new jobs and new things to make.",
@@ -82,6 +87,7 @@ const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Train: GODLEE ? "Look after the critters at the kennel and train them. Play a drill yourself, or set a daily drill for the keeper." : "Look after the kith staying here and train them. Attend a drill yourself to play it, or set a daily drill for the keeper.",
   Make: "Choose what the workshop and the infirmary make each day from supplies.",
   Roads: GODLEE ? "Send a critter from the kennel off on a trip to find something rare or get better at something." : "Send a kith staying at Thornwick off alone to find something rare or learn a new move.",
+  Book: "The Critter Book: every kind of critter in Haloria: where it lives, what it likes, and its story. Find them all!",
   Buddies: "Give a friend a critter buddy. The buddy goes everywhere with them and adds its own move to theirs in fights.",
   Kingdom: "The realms standing with the lighthouse. Build walls, choose who guards each one, and march on the Armada's forts.",
 };
@@ -181,6 +187,7 @@ export class BasePanel {
       case "Roads": return EXPEDITIONS.length;
       case "Kingdom": return this.realms().length;
       case "Buddies": return this.buddyFriends().length;
+      case "Book": return this.bookKinds().length;
       default: return this.makeRows().length;
     }
   }
@@ -224,6 +231,7 @@ export class BasePanel {
       case "Pens": if (this.host.kithHere()[this.i]) { this.sub = "part"; this.part = 0; } return;
       case "Train": if (this.host.kithHere()[this.i]) { this.sub = "train"; this.part = 0; } return;
       case "Buddies": this.cycleBuddy(); return;
+      case "Book": return;
       case "Kingdom": if (this.realms()[this.i]) { if (this.realmActs().length) { this.sub = "realm"; this.part = 0; } else { this.msg = "Nothing to do here yet."; sfx.bump(); } } return;
       case "Roads": {
         if (!this.host.kithHere().length) { this.msg = "No kith are staying at Thornwick to send."; sfx.bump(); return; }
@@ -255,6 +263,55 @@ export class BasePanel {
     if (!c.ok) { this.msg = c.why ?? ""; this.sub = "list"; sfx.bump(); return; }
     const out = reforge(l, opts); g.gear = { ...g.gear, [id]: out.loadout }; g.coin -= out.cost; this.sub = "list";
     this.msg = `Reforged for ${out.cost} coin: ${weaponName(id, out.loadout)}.`; sfx.pickup();
+  }
+
+  // ---- God Lee's Critter Book: every kind, found or not, with its lore (kith/lore.ts) ----------------------------
+  /** Every kind in the book: the wild kinds family by family, then every bred kind, then any mixes the company has met. */
+  private bookKinds(): string[] {
+    const own = new Set(Object.values(this.host.game.kith).filter((k) => k.id !== "ash").map((k) => k.species));
+    const met = new Set([...own, ...Object.keys(this.f).filter((k) => k.startsWith("seen.")).map((k) => k.slice(5))]);
+    const order = Object.keys(LORE.families), fam = (sp: string) => order.indexOf(CRITTERS[sp]?.family ?? SPECIES[sp]?.parents?.[0] ?? "");
+    const wild = Object.keys(CRITTERS).sort((a, b) => fam(a) - fam(b));
+    const bred = Object.values(SPECIES).filter((x) => x.kind === "hybrid").map((x) => x.id).sort((a, b) => fam(a) - fam(b) || a.localeCompare(b));
+    const mixes = [...met].filter((x) => x.startsWith("mix-")).sort();
+    return [...wild, ...bred, ...mixes];
+  }
+  private bookSeen(sp: string): "own" | "met" | "" {
+    if (Object.values(this.host.game.kith).some((k) => k.id !== "ash" && k.species === sp)) return "own";
+    return this.f[`seen.${sp}`] ? "met" : "";
+  }
+  private drawBook(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
+    const kinds = this.bookKinds(), seen = kinds.map((sp) => this.bookSeen(sp)), g = this.host.game;
+    const famName = (sp: string) => { const f = CRITTERS[sp]?.family ?? (SPECIES[sp]?.parents?.length ? "" : SPECIES[sp]?.family) ?? ""; return LORE.families[f]?.name ?? (SPECIES[sp]?.kind === "mix" ? "Mix" : "Bred kind"); };
+    this.list(kinds.map((sp, i) => ({ label: seen[i] ? `${seen[i] === "own" ? "\u2714 " : ""}${spName(sp) ?? sp}` : "???", sub: seen[i] === "own" ? `${famName(sp)} · in your kennel` : seen[i] ? `${famName(sp)} · seen in the wild` : famName(sp) })), b, listW, fs, "");
+    const sp = kinds[this.i]; if (!sp) return;
+    const x = b.x + listW + 18, w = b.w - listW - 18, st = seen[this.i], found = seen.filter(Boolean).length, owned = seen.filter((v) => v === "own").length;
+    let y = b.y;
+    y += this.text(`Kinds found: ${found} of ${kinds.length}  ·  raised: ${owned}`, x, y, fs - 2, "#e0c070", false, w).height + 6;
+    const where = LORE.where[sp], par = SPECIES[sp]?.parents, an = (s2: string) => `${/^[aeiou]/i.test(s2) ? "an" : "a"} ${s2}`;
+    const famOne = (f: string) => LORE.families[f]?.name.replace(/s$/, "").toLowerCase() ?? f;
+    if (!st) { // not found yet: a hint of where to look, or what to breed
+      y += this.text("???", x, y, fs + 6, "#8a7e68", true).height + 6;
+      const hint = where ? `Lives in ${where.join(" and ")}. Look for rustling grass there.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
+      this.text(hint, x, y, fs - 1, "#bfae8e", false, w); return;
+    }
+    // its painting, its name, its lore
+    const look = critterLook("", sp), img = paintedImage(look.split(":")[0]), pic = Math.min(150, Math.round(b.h * 0.3));
+    if (img) { const t = BOOK_TEX.get(img) ?? Texture.from(img); BOOK_TEX.set(img, t); const spr = new Sprite(t), sc = Math.min(pic / t.width, pic / t.height); spr.scale.set(sc); spr.x = x + (pic - t.width * sc) / 2; spr.y = y + (pic - t.height * sc) / 2; if (look.includes(":")) spr.tint = look.split(":")[1]; this.view.addChild(spr); }
+    const tx = img ? x + pic + 14 : x, tw = img ? w - pic - 14 : w;
+    let ty = y;
+    ty += this.text(spName(sp) ?? sp, tx, ty, fs + 6, "#fff4dc", true, tw).height + 4;
+    ty += this.text(`${famName(sp)}${par && SPECIES[sp]?.kind !== "mix" ? ` (${famOne(par[0])} × ${famOne(par[1])})` : ""}`, tx, ty, fs - 1, "#e0c070", false, tw).height + 4;
+    ty += this.text(kindLore(sp), tx, ty, fs - 1, "#d8ccb4", false, tw).height + 4;
+    y = Math.max(y + (img ? pic : 0), ty) + 8;
+    const fl = familyLore(sp);
+    const line = (t: string, c = "#bfae8e") => { y += this.text(t, x, y, fs - 2, c, false, w).height + 5; };
+    if (where) line(`Lives in: ${where.join(", ")}.`);
+    const food = FOOD[CRITTERS[sp]?.family ?? SPECIES[sp]?.family ?? ""]; if (food) line(`Favourite treat: ${food}.`);
+    const mv = critterSkills("", sp).map((id) => (SKILL_BOOK as Record<string, { name: string }>)[id]?.name).filter(Boolean); if (mv.length) line(`Moves: ${mv.join(", ")}.`);
+    if (fl) { line(`The ${fl.name.toLowerCase()}: ${fl.lore}`); line(`Real animals: ${fl.real}`, "#a8c0d8"); }
+    const mine = Object.values(g.kith).filter((k) => k.id !== "ash" && k.species === sp);
+    if (mine.length) line(`Yours: ${mine.map((k) => `${k.name} (${LORE.personalities[k.temperament]?.name.toLowerCase() ?? k.temperament})`).join(", ")}.`, "#cfe8b0");
   }
 
   // ---- God Lee's critter buddies: each friend can carry one critter, which adds its move to theirs ----------
@@ -511,6 +568,7 @@ export class BasePanel {
       case "Roads": this.drawRoads(body, listW, fs); break;
       case "Kingdom": this.drawKingdom(body, listW, fs); break;
       case "Buddies": this.drawBuddies(body, listW, fs); break;
+      case "Book": this.drawBook(body, listW, fs); break;
       default: this.drawMake(body, listW, fs);
     }
     const listKids = this.view.children.filter((c) => c.label === "band");

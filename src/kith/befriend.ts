@@ -31,7 +31,7 @@ export function songReach(t: Temperament | undefined, hpLeft: number): number {
   }
 }
 
-const BASE: Record<Temperament, number> = { gentle: 0.55, curious: 0.5, bold: 0.4, skittish: 0.3, stubborn: 0.25, proud: 0.35 };
+const BASE: Record<Temperament, number> = { gentle: 0.55, curious: 0.5, bold: 0.4, skittish: 0.3, stubborn: 0.25, proud: 0.35, steady: 0.45 };
 
 /** The chance a calmed kith trusts Rhea when she offers `food`. `heart` is her heart attribute; `perfects` the song's perfect notes. */
 export function trustChance(species: string, t: Temperament | undefined, food: string, heart: number, perfects: number): number {

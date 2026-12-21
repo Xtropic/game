@@ -24,6 +24,7 @@ import { type Slot as GearSlot, FITTINGS, KEEPSAKES, TIERS, equip, fittingSummar
 import { ITEMS, itemsOwned, owned, useItem } from "../gear/items";
 import { SPECIES, kithAttrs, raisedGrit, trainCap, type Kith } from "../kith/kith";
 import { readKith } from "../kith/upbringing";
+import { LORE, critterStory } from "../kith/lore";
 import { audio, sfx } from "../audio/music";
 import { BATTLE_SPEEDS, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
 import { glKindOf, joinerFor, portrait } from "./joinCard";
@@ -676,7 +677,12 @@ export class GameMenu {
       line(`Health ${pct(life)}${life < 1 ? (GODLEE ? "  (sleep in a bed, or use an item)" : "  (rest in a town or camp, or use an item)") : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
       if (GODLEE && m.id !== "ash") { const mv = critterSkills(k.id, k.species).map((id) => (SKILLS as Record<string, { name: string; note: string }>)[id]).filter(Boolean); if (mv.length) line(`Moves: ${mv.map((x) => `${x.name} (${x.note.replace(/\.$/, "")})`).join("; ")}.`, fs - 2, "#e0c070"); }
       const end = this.drawAttrs(kithAttrs(k), x, Math.max(y, b.y + size) + 12, w, fs, GODLEE ? k : true);
-      this.text(readKith(k)[0], x, end + 6, fs - 1, "#bfae8e", false, w);
+      let yy = end + 6 + this.text(readKith(k)[0], x, end + 6, fs - 1, "#bfae8e", false, w).height + 8;
+      if (GODLEE && m.id !== "ash") { // the Critter Book: its personality and its story
+        const pe = LORE.personalities[k.temperament];
+        if (pe) yy += this.text(`Personality: ${pe.name}. ${pe.text} In a fight: ${pe.fight.toLowerCase()} Training: ${pe.train.toLowerCase()}`, x, yy, fs - 2, "#d8ccb4", false, w).height + 6;
+        this.text(`Story: ${critterStory(k, (sp) => glKindOf("", sp))}`, x, yy, fs - 2, "#bfae8e", false, w);
+      }
       return;
     }
     if (GODLEE && RECRUIT[m.id]) {

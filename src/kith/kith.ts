@@ -17,7 +17,7 @@ export interface Species {
   potential?: number[]; level?: number; temperament?: Temperament; traits?: string[]; lair?: string;
   heir?: { species: string; quest: string; needs: string };
 }
-export type Temperament = "bold" | "gentle" | "stubborn" | "skittish" | "proud" | "curious";
+export type Temperament = "bold" | "gentle" | "stubborn" | "skittish" | "proud" | "curious" | "steady"; // steady: God Lee's story critters only
 
 export const FAMILIES = data.families as Record<string, Family>;
 export const SPECIES: Record<string, Species> = Object.fromEntries((data.species as Species[]).map((s) => [s.id, s]));

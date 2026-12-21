@@ -10,6 +10,7 @@ import { addXp, gains, person, type Attr, type Progress } from "../cast/attribut
 import type { Loadout } from "../gear/weapons";
 import { PEOPLE, attrsAt } from "../cast/attributes";
 import { addKithXp, kithAttrs, kithBaseline, type Kith } from "../kith/kith";
+import { xpBy } from "../kith/lore";
 import { learnFromBattle, readKith, starterAsh } from "../kith/upbringing";
 import { GODLEE, PARTNER } from "../edition/edition";
 import { EVEN, buildOf, type Build } from "../art/build";
@@ -53,7 +54,7 @@ export class Game {
   kithFought(id: string, deeds: Record<string, number> | undefined, xp: number): string[] {
     const k = this.kith[id]; if (!k) return [];
     learnFromBattle(k, deeds);
-    const levels = addKithXp(k, xp);
+    const levels = addKithXp(k, xp * (GODLEE ? xpBy(k.temperament) : 1)); // a curious critter learns more from every fight
     return levels.length ? [`${k.name} reaches level ${k.level}. ${readKith(k)[0]}`] : [];
   }
 

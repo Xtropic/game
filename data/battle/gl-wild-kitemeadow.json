@@ -55,7 +55,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "peck"
+    "peck",
+    "c.gust"
    ],
    "at": [
     168,
@@ -74,7 +75,8 @@
    "side": "foe",
    "row": "front",
    "skills": [
-    "peck"
+    "peck",
+    "c.gust"
    ],
    "at": [
     196,
@@ -93,7 +95,8 @@
    "side": "foe",
    "row": "back",
    "skills": [
-    "peck"
+    "peck",
+    "c.gust"
    ],
    "at": [
     224,
