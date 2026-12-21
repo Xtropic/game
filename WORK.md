@@ -46,7 +46,7 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 ## MAC (heavier share)
 - [MAC] M1 Run audit 15 (godlee-auditor) on the live build; record its findings here.
 - [ ] M2 Fix audit 15 blockers in the recruit / council / HQ / headland army systems.
-- [MAC] M3 HQ screen: show buildings, levels, costs and effects (reuse the hidden Lull basePanel, gameMenu.ts:66).
+- [x] M3 (built 21 Dec as a growing HQ: ledger with Buildings, Jobs, Critter pens, Training; build days; daily jobs; e2e lighthouse.mjs. Still to do: buildings drawn on the headland map as they rise, needs art) HQ screen: show buildings, levels, costs and effects (reuse the hidden Lull basePanel, gameMenu.ts:66).
 - [ ] M4 Critters: level up with Lee, one join-card line explaining what each does in battle.
 - [ ] M5 Army: finale army battle can be lost (retry), clearer panel text, recruit officers named on companies.
 - [ ] M6 Battle: stack damage numbers in Burst, Umbrax harder with auto timing, show wrench tier in battle.
@@ -95,4 +95,9 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 - [ ] C3 Refresh the handover pack after the final publish.
 
 ## Notes
+- MAC log, 21 Dec (branch mac/godlee, not yet published; round builds live in god-lee-private/builds/round-NN on the Mac):
+  - Done and pushed: recruits have their own attributes and levels (Tashi's id is now `tashi`); M3 lighthouse ledger; M17.1 (critter follower hidden), M17.4 (critter moves), M17.5 (critter levels, kennel bonus now real), M17.6 (hidden realms from g100, Greyford on the boat); third travelling friend at training yard level 2, softer foe scaling for bigger parties; M18 first steps: Critter pens and Training pages, 15 wild critter spots with Soft whistle + treats (tools/godlee/critters.py, e2e critters.mjs).
+  - Army data is rebuilt with `python3 tools/army/gen.py` (not by part1.py).
+  - On the Mac the e2e godlee4/5/6/9 fail at timed walks when the machine is under load (they fail on the unchanged 1b47195 build too); rerun alone on a quiet machine before trusting a failure.
+  - Round audits: god-lee-private/god-lee/audits/round-NN/report.md. Audit 15 (wide, on 1b47195) and round 1 are running.
 - Audit 15: (MAC adds findings here)
