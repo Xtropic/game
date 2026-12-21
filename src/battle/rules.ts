@@ -218,9 +218,9 @@ export function gradePress(offset: number, widen = 1): Grade {
 export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: Record<string, number> = {}, gear: Record<string, Loadout> = {}, kith: Record<string, Kith> = {}, health: Record<string, number> = {}, pack: Record<string, number> = {}): BattleState {
   const units: Unit[] = def.units.map((u) => {
     const owned = u.kith ? kith[u.id] : undefined;
-    const level = owned?.level || Math.max((u.cast && levels[u.cast]) || 0, u.level || 0) || (u.cast ? person(u.cast)?.level : undefined) || 1; // a written level is a floor: a guest fighter never comes in weaker than the story set
+    const level = (owned ? Math.max(owned.level, GODLEE ? u.level || 0 : 0) : 0) || Math.max((u.cast && levels[u.cast]) || 0, u.level || 0) || (u.cast ? person(u.cast)?.level : undefined) || 1; // a written level is a floor: a guest fighter never comes in weaker than the story set
     const kit = u.cast ? gear[u.cast] : undefined;
-    const stats = owned ? kithAttrs(owned) : u.cast ? (kit ? withGear(attrsAt(u.cast, level), kit) : attrsAt(u.cast, level)) : GODLEE && u.side === "ally" && !u.kith && u.level ? attrsAt("rhea", level) : null; // God Lee recruits keep pace with Lee
+    const stats = owned ? kithAttrs(level > owned.level ? { ...owned, level } : owned) : u.cast ? (kit ? withGear(attrsAt(u.cast, level), kit) : attrsAt(u.cast, level)) : GODLEE && u.side === "ally" && !u.kith && u.level ? attrsAt("rhea", level) : null; // God Lee recruits keep pace with Lee
     const grown = stats ? party.maxHp(stats, level) : 20;
     let max = (GODLEE && u.side === "ally" && u.cast && u.hp !== undefined ? Math.max(u.hp, grown) : u.hp ?? grown) + (kit ? gearHp(kit) : 0); // God Lee: levelling up shows in every fight, story ones too
     if (GODLEE && u.side === "ally" && !u.cast && u.bonded && u.hp !== undefined && levels[u.bonded]) { // Charlee grows with Lee: 3 more health per level

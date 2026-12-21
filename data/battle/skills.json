@@ -954,5 +954,159 @@
    3,
    5
   ]
+ },
+ "c.sting": {
+  "name": "Sting",
+  "note": "A sharp jab up close",
+  "kind": "melee",
+  "dmg": [
+   5,
+   8
+  ],
+  "icon": "paw"
+ },
+ "c.shell": {
+  "name": "Shell up",
+  "note": "Takes the hits for a friend this round",
+  "kind": "guard",
+  "ally": true
+ },
+ "c.bramble": {
+  "name": "Bramble roll",
+  "note": "Bowls a foe over (Wobbly)",
+  "kind": "melee",
+  "dmg": [
+   4,
+   7
+  ],
+  "apply": "wobbly",
+  "icon": "paw"
+ },
+ "c.tailwhip": {
+  "name": "Tail whip",
+  "note": "Sweeps a foe's legs (Wobbly)",
+  "kind": "melee",
+  "dmg": [
+   4,
+   7
+  ],
+  "apply": "wobbly",
+  "icon": "paw"
+ },
+ "c.splash": {
+  "name": "Pond splash",
+  "note": "Soaks a foe (Wet). Great before a zap or a freeze",
+  "kind": "ranged",
+  "dmg": [
+   2,
+   4
+  ],
+  "proj": "drop",
+  "apply": "wet"
+ },
+ "c.dive": {
+  "name": "Dive",
+  "note": "Drops out of the sky on the back row",
+  "kind": "pounce",
+  "dmg": [
+   6,
+   10
+  ],
+  "icon": "paw"
+ },
+ "c.gust": {
+  "name": "Wing gust",
+  "note": "Lifts a small foe off its feet (Airborne)",
+  "kind": "ranged",
+  "dmg": [
+   2,
+   4
+  ],
+  "proj": "arrow",
+  "apply": "airborne"
+ },
+ "c.puff": {
+  "name": "Updraught",
+  "note": "Puff's wings lift a foe into the air (Airborne)",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "arrow",
+  "apply": "airborne"
+ },
+ "c.pinch": {
+  "name": "Glass pinch",
+  "note": "Pinch holds on tight (Sticky)",
+  "kind": "melee",
+  "dmg": [
+   5,
+   8
+  ],
+  "apply": "sticky",
+  "icon": "paw"
+ },
+ "c.sizzle": {
+  "name": "Steam puff",
+  "note": "Sizzle breathes hot steam (Hot)",
+  "kind": "ranged",
+  "dmg": [
+   4,
+   6
+  ],
+  "proj": "drop",
+  "apply": "hot"
+ },
+ "c.fog": {
+  "name": "Cold fog",
+  "note": "Foggy's cold mist (Cold). Wet foes freeze",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "drop",
+  "apply": "cold"
+ },
+ "c.foxfire": {
+  "name": "Foxfire",
+  "note": "Lantern's glow crackles (Charged)",
+  "kind": "ranged",
+  "dmg": [
+   4,
+   6
+  ],
+  "proj": "zap",
+  "apply": "charged"
+ },
+ "c.glim": {
+  "name": "Gold dust",
+  "note": "Glim shakes shining dust in a foe's eyes (Dazzled)",
+  "kind": "ranged",
+  "dmg": [
+   3,
+   5
+  ],
+  "proj": "arrow",
+  "apply": "dazzled"
+ },
+ "c.starsong": {
+  "name": "Starsong",
+  "note": "Starwing sings: a friend gets 24 health back",
+  "kind": "heal",
+  "amt": 24,
+  "ally": true
+ },
+ "c.starfall": {
+  "name": "Starfall",
+  "note": "A streak of starlight (Dazzled)",
+  "kind": "ranged",
+  "dmg": [
+   7,
+   11
+  ],
+  "proj": "zap",
+  "apply": "dazzled"
  }
 }

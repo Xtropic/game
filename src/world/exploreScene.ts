@@ -816,6 +816,7 @@ export class ExploreScene implements Scene, StoryHost {
       const a = this.story.actors.find((x) => x.id === id);
       const look = (GODLEE && RECRUIT[id]?.look) || (a?.look ?? id);
       const sprite = new Sprite(this.sheet(look).down[0]); sprite.x = this.player.x; sprite.y = this.player.y;
+      if (GODLEE && this.game.kith[id] && id !== "ash") sprite.alpha = 0; // a travelling critter has no painted map figure yet: it comes along unseen rather than as a stand-in
       this.people.addChild(sprite);
       return { id, look, sprite, facing: "down" as Facing };
     });
@@ -956,7 +957,7 @@ export class ExploreScene implements Scene, StoryHost {
     let def: BattleDef = found.party ? { ...found, units: [...partyUnits(this.hero(), this.travellers()), ...found.units.filter((u) => u.side === "foe")] } : found;
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends and critter fight beside him
       const trav = this.travellers(), ck = trav.find((t) => t.kith && t.id !== "ash"), k = ck ? this.game.kith[ck.id] : undefined;
-      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, look: critterLook(ck.id, k.species), level: k.level + kennelBonus(this.flags) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags));
+      const extra = companyUnits(def, trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), k && ck ? { id: ck.id, name: k.name, species: k.species, look: critterLook(ck.id, k.species), level: Math.max(k.level, (this.game.levels().rhea ?? 1) - 2) + kennelBonus(this.flags) } : null, (this.game.levels().rhea ?? 1) + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
     const id = def.id;

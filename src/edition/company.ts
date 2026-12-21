@@ -23,7 +23,7 @@ export function autoJoins(f: Flags, holds: (when: Record<string, unknown>) => bo
 const FRONT: [number, number][] = [[112, 104], [100, 122], [124, 86]], BACK: [number, number][] = [[42, 104], [28, 128], [40, 80]];
 /** Battle units for travelling recruits and a critter, placed in free spots beside Lee and Charlee. Recruits fight with
  *  their own attributes at their own level, never below `level` (Lee's, plus the training yard). */
-export function companyUnits(def: { units: UnitDef[] }, people: string[], critter: { id: string; name: string; look: string; level: number } | null, level: number): UnitDef[] {
+export function companyUnits(def: { units: UnitDef[] }, people: string[], critter: { id: string; name: string; look: string; level: number; species?: string } | null, level: number): UnitDef[] {
   const taken = def.units.filter((u) => u.side === "ally").map((u) => u.at), out: UnitDef[] = [];
   const free = (spots: [number, number][]) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 16));
   const place = (u: Omit<UnitDef, "at">, row: "front" | "back") => { const at = free(row === "front" ? FRONT : BACK) ?? free(row === "front" ? BACK : FRONT); if (!at) return; taken.push(at); out.push({ ...u, row, at }); };
@@ -31,9 +31,14 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
     const r = RECRUIT[id]; if (!r || def.units.some((u) => u.id === id || u.cast === id)) continue;
     place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 44 : 34) + 3 * level, level, skills: r.skills }, r.row);
   }
-  if (critter && !def.units.some((u) => u.id === critter.id)) place({ id: critter.id, name: critter.name, look: critter.look, side: "ally", row: "front", hp: 26 + 2 * critter.level, level: critter.level, kith: true, skills: ["pounce", "nip"] }, "front");
+  if (critter && !def.units.some((u) => u.id === critter.id)) place({ id: critter.id, name: critter.name, look: critter.look, side: "ally", row: "front", hp: 26 + 2 * critter.level, level: critter.level, kith: true, skills: critterSkills(critter.id, critter.species) }, "front");
   return out;
 }
+
+/** What each kind of critter does in a fight, and each named critter's own move (first in its list). */
+const KIND_SKILLS: Record<string, string[]> = { "glass-delver": ["c.sting", "c.shell"], reedcat: ["pounce", "c.bramble"], "fen-wadeskin": ["c.tailwhip", "c.splash"], mistwing: ["c.dive", "c.gust"] };
+const OWN_SKILLS: Record<string, string[]> = { "gl-puffwing": ["c.puff", "c.dive"], "gl-crab": ["c.pinch", "c.shell"], "gl-steamwing": ["c.sizzle", "c.dive"], "gl-fogbeetle": ["c.fog", "c.sting"], "gl-foxlouse": ["c.foxfire", "c.shell"], "gl-goldmoth": ["c.glim", "c.gust"], "gl-starwing": ["c.starfall", "c.starsong"] };
+export const critterSkills = (id: string, species = ""): string[] => OWN_SKILLS[id] ?? KIND_SKILLS[species] ?? ["pounce", "nip"];
 
 /** A critter's battle figure: its own painting, or its kind's. */
 export function critterLook(id: string, species: string): string {

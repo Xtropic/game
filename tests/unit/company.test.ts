@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import bell from "../../data/battle/gl-bell.json";
 import skills from "../../data/battle/skills.json";
-import { COMPANY, autoJoins, companyUnits, recruitAttrs } from "../../src/edition/company";
+import { COMPANY, autoJoins, companyUnits, critterSkills, recruitAttrs } from "../../src/edition/company";
 import type { BattleDef } from "../../src/battle/rules";
 
 describe("God Lee company", () => {
@@ -25,5 +25,11 @@ describe("God Lee company", () => {
     expect(recruitAttrs("founder", 10).might).toBeGreaterThan(recruitAttrs("oyun", 10).might);
     expect(recruitAttrs("oyun", 10).heart).toBeGreaterThan(recruitAttrs("founder", 10).heart);
     expect(companyUnits(bell as unknown as BattleDef, ["tashi"], null, 10)[0].cast).toBe("tashi");
+  });
+  it("every critter has two different moves that exist", () => {
+    for (const [id, sp] of [["gl-starter", "glass-delver"], ["gl-starter", "reedcat"], ["gl-starter", "fen-wadeskin"], ["gl-starter", "mistwing"], ["gl-puffwing", "mistwing"], ["gl-crab", "x"], ["gl-steamwing", "x"], ["gl-fogbeetle", "x"], ["gl-foxlouse", "x"], ["gl-goldmoth", "x"], ["gl-starwing", "x"]]) {
+      const ks = critterSkills(id, sp); expect(new Set(ks).size, id).toBe(2);
+      for (const k of ks) expect((skills as Record<string, unknown>)[k], `${id}: ${k}`).toBeTruthy();
+    }
   });
 });
