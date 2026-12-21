@@ -251,8 +251,8 @@ def add(G):
 
     # ---------------- who stands where ----------------
     actors.extend([
-        actor("grey1", GL, 6, 10, "fisher", [run("greyPerson")], {"stage": ["g90", "g91", "g93", "g95"]}, "A grey person"),
-        actor("grey2", GL, 15, 12, "kid", [n("A grey girl, holding a grey teddy bear. She doesn't blink.")], {"stage": ["g90", "g91", "g93", "g95"]}, "A grey person"),
+        actor("gloam-grey1", GL, 6, 10, "fisher", [run("greyPerson")], {"stage": ["g90", "g91", "g93", "g95"]}, "A grey person"),
+        actor("gloam-grey2", GL, 15, 12, "kid", [n("A grey girl, holding a grey teddy bear. She doesn't blink.")], {"stage": ["g90", "g91", "g93", "g95"]}, "A grey person"),
     ])
     steps.extend([
         {"map": GL, "at": [10, 7], "do": [run("hallIn")]},
