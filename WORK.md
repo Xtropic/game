@@ -40,7 +40,7 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 3. M9 final audit with godlee-auditor; fix blockers only. Feature freeze 8 pm. CLOUD publishes final build.
 
 **Thu 24 Dec morning:** CLOUD final publish check; Mathew tests on Daniel's Xbox.
-**Mathew 21 Dec:** the four-strand change (HQ/kingdom building, recruits in party and army, critters, army) must ALL be done, HQ first; and the critter world (M18: breeding, training, expeditions, tournaments, wild critters, managing them) is very important and is no longer "after Christmas". MAC is doing M3 (growing HQ with jobs and build days, not just a screen) and M18 alongside this plan.
+**Mathew 21 Dec:** the four-strand change (HQ/kingdom building, recruits in party and army, critters, army) must ALL be done, HQ first; and the critter world (M18: breeding, training, expeditions, tournaments, wild critters, managing them) is very important and is no longer "after Christmas". MAC is doing M3 (growing HQ with jobs and build days, not just a screen), M18 (critter world), M19 (kingdom and strategy: invasions both ways, fortifying) and M20 (open world feeds base and army; roster) alongside this plan. Mathew: work 24/7, and run the super-critical godlee-auditor on EVERY build (widened 21 Dec to cover animation, mechanics and enjoyability).
 **After Christmas:** post-game fights for Starwing, richer rooms, M16 art.
 
 ## MAC (heavier share)
@@ -79,6 +79,13 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
   5. Critter tournaments (src/kith/tourney.ts, ui/tourneyPanel.ts): a ring in the world with ranks and prizes.
   6. Managing and assigning: a critter box/pen list; which critter travels with Lee; companions can have a critter of their own "equipped" (design to settle: all recruits, or only some).
   7. Needs: God Lee names/looks for species shown to the player, painted figures (M17.1/M17.3), no Lull words (M17.10), e2e for each page.
+- [MAC] M19 KINGDOM AND STRATEGY (Mathew 21 Dec: "one of the other major aspects is the strategy battle aspect, having other armies invade your territory and you invade theirs, managing your kingdoms and which areas to fortify"). Built on what the engine has: army battles (src/army), raids on the base (base.ts raidCheck/raidDue/raidOver), nations, pacts and marches (src/command/diplomacy.ts, Menu > Command, hidden in God Lee):
+  1. The realms of Haloria as territories on a "Kingdom" page (the Haloria map): which are free, allied to the lighthouse, or held by the Grey Armada.
+  2. Invasions: the Armada marches on the lighthouse and on allied realms (warning from the watchtower/scouts), fought as army battles; losing costs something real, never a game over.
+  3. Lee invades: marches to free Armada-held places (Greyford and others), fought as attack army battles with the companies and officers he picks.
+  4. Fortify: choose which realms get a garrison (a recruit and their company) and defences; fortified realms hold, unfortified ones can fall.
+  5. Ties in the HQ (watchtower, training yard), recruits (officers, garrisons) and items found in the world.
+- [MAC] M20 OPEN WORLD FEEDS THE BASE AND ARMY (Mathew 21 Dec: "finding new recruits and items that you can utilise in your base and army... a way of managing these and picking who's in your team for quests"): more recruits to find out in the world (he asked for at least 50; 23 built), found items that do something at the base or in the army (with M17.7 treasures), one clear roster screen to manage everyone (who travels with Lee on a quest, who works which job, who leads which company, who garrisons where), party size growing with the HQ.
 - [ ] M9 Final audit (23 Dec) and fix its list.
 
 ## CLOUD (lighter share)
