@@ -40,7 +40,8 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 3. M9 final audit with godlee-auditor; fix blockers only. Feature freeze 8 pm. CLOUD publishes final build.
 
 **Thu 24 Dec morning:** CLOUD final publish check; Mathew tests on Daniel's Xbox.
-**After Christmas:** Critter pen at the lighthouse kennel (unlock breeding/drills: exploreScene.ts:645 gates on Lull stages, add g* stages + GL words), wild befriending (give roaming gl-* battles a `species`), one hidden critter per realm, post-game fights for Starwing, richer rooms, M16 art.
+**Mathew 21 Dec:** the four-strand change (HQ/kingdom building, recruits in party and army, critters, army) must ALL be done, HQ first; and the critter world (M18: breeding, training, expeditions, tournaments, wild critters, managing them) is very important and is no longer "after Christmas". MAC is doing M3 (growing HQ with jobs and build days, not just a screen) and M18 alongside this plan.
+**After Christmas:** post-game fights for Starwing, richer rooms, M16 art.
 
 ## MAC (heavier share)
 - [MAC] M1 Run audit 15 (godlee-auditor) on the live build; record its findings here.
@@ -69,7 +70,15 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
   8. Varied room finds instead of 7 identical honey salves (interiors.py:64).
   9. Collection rewards: all hats, most sparkly spots + "N/80 spotted" counter.
   10. No Lull words if base panel opens; 11. replace placeholder crossed-box crates (harbour, Emberglen).
-  After Christmas: open breeding/drills as a Critter pen at the kennel (exploreScene.ts:645 gates on Lull stages); wild befriending in roaming fights (no gl-* battle has `species`); one hidden critter per realm; post-game fights for Starwing; richer rooms.
+  Moved to M18 (Mathew 21 Dec): critter pen, breeding/drills, wild befriending, one hidden critter per realm. After Christmas: post-game fights for Starwing; richer rooms.
+- [MAC] M18 CRITTER WORLD (Mathew 21 Dec: "very important"; think Pokemon + Monster Rancher, breeding like Dragon Warrior Monsters). NOT after Christmas any more. Built on the Lull kith engine (src/kith: 161 species, cross-breeding, upbringing, drills, tournaments, expeditions) opened through the lighthouse ledger (M3):
+  1. A whole world of separate critters: wild critters of each realm's own kinds, met and befriended in every district (give roaming gl-* fights a `species`, whistle/lure to befriend), one hidden critter per realm.
+  2. Breeding at the kennel: two parents make a new kind (cross families), child inherits moves; ledger "Critter pens" page in God Lee words.
+  3. Training: drills (the training minigames) and a keeper's daily drill; ledger "Training" page.
+  4. Training expeditions: send a critter off to learn a move or find something rare; ledger "Expeditions" page.
+  5. Critter tournaments (src/kith/tourney.ts, ui/tourneyPanel.ts): a ring in the world with ranks and prizes.
+  6. Managing and assigning: a critter box/pen list; which critter travels with Lee; companions can have a critter of their own "equipped" (design to settle: all recruits, or only some).
+  7. Needs: God Lee names/looks for species shown to the player, painted figures (M17.1/M17.3), no Lull words (M17.10), e2e for each page.
 - [ ] M9 Final audit (23 Dec) and fix its list.
 
 ## CLOUD (lighter share)
