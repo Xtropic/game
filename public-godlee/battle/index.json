@@ -508,5 +508,17 @@
   "file": "rc-tock.webp",
   "rig": "person",
   "h": 54
+ },
+ "glowburrow": {
+  "file": "glowburrow.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "starwing": {
+  "file": "starwing.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
  }
 }
