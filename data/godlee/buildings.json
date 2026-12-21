@@ -60,7 +60,7 @@
      "supplies": 0,
      "work": 3,
      "recruits": 3,
-     "gives": "Lee sees every foe's plan in every fight."
+     "gives": "Lee sees every foe's plan in every fight, and scouts warn of a march a day earlier."
     },
     {
      "name": "Watchtower, level 2",
@@ -68,7 +68,7 @@
      "supplies": 0,
      "work": 7,
      "recruits": 6,
-     "gives": "Enemy armies come in weaker (their officers are scouted)."
+     "gives": "Enemy armies come in weaker (their officers are scouted), and warnings come a day earlier again."
     },
     {
      "name": "Watchtower, level 3",
@@ -76,7 +76,7 @@
      "supplies": 0,
      "work": 12,
      "recruits": 10,
-     "gives": "Enemy armies come in weaker still."
+     "gives": "Enemy armies come in weaker still, and warnings come earlier still."
     }
    ]
   },

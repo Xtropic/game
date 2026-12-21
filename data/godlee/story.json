@@ -11482,7 +11482,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 1. Lee sees every foe's plan in every fight."
+       "text": "Level 1. Lee sees every foe's plan in every fight, and scouts warn of a march a day earlier."
       }
      ]
     },
@@ -11494,7 +11494,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 2. Enemy armies come in weaker (their officers are scouted)."
+       "text": "Level 2. Enemy armies come in weaker (their officers are scouted), and warnings come a day earlier again."
       }
      ]
     },
@@ -11506,7 +11506,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 3. Enemy armies come in weaker still."
+       "text": "Level 3. Enemy armies come in weaker still, and warnings come earlier still."
       }
      ]
     }

@@ -47,7 +47,7 @@
   {
    "id": "tp1",
    "name": "Thornpup",
-   "look": "reedcat:#b8864a",
+   "look": "gl-thornpup",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -64,7 +64,7 @@
   {
    "id": "tp2",
    "name": "Thornpup",
-   "look": "reedcat:#a8764a",
+   "look": "gl-thornpup",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -81,7 +81,7 @@
   {
    "id": "tp3",
    "name": "Big thornpup",
-   "look": "reedcat:#8a5a32",
+   "look": "gl-thornpup:#c08a5a",
    "side": "foe",
    "row": "back",
    "skills": [

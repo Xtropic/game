@@ -664,7 +664,7 @@ def add(G):
         "intro": ["Drained thornpups and a trooper guard the needle."],
         "won": "The needle is yours", "lost": "Driven out of Greyford",
         "units": [LEE_U2, CHARLEE_U,
-                  unit("gp1", "Grey thornpup", "reedcat:#8a8a8a", "foe", "front", [168, 100], ["nip"], hp=26, kith=True, level=4),
-                  unit("gp2", "Grey thornpup", "reedcat:#7a7a7a", "foe", "front", [192, 120], ["nip"], hp=26, kith=True, level=4),
+                  unit("gp1", "Grey thornpup", "gl-thornpup:#8a8a8a", "foe", "front", [168, 100], ["nip"], hp=26, kith=True, level=4),
+                  unit("gp2", "Grey thornpup", "gl-thornpup:#9a9a9a", "foe", "front", [192, 120], ["nip"], hp=26, kith=True, level=4),
                   unit("gt", "Needle guard", "scout", "foe", "back", [222, 102], ["baton", "gl.drain"], cast="warden", hp=40, level=5, shield=True)],
     }

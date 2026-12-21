@@ -691,9 +691,9 @@ battles = {
         "intro": ["Thornpups: prickly, hungry and very rude.", "New: Squirt a thornpup (Wet), then Zap it. Salty, dirty water carries electricity!"],
         "won": "The thornpups run for it", "lost": "Chased back down the path",
         "units": [LEE_U, CHARLEE_U,
-                  unit("tp1", "Thornpup", "reedcat:#b8864a", "foe", "front", [168, 100], ["nip"], hp=20, kith=True, level=1),
-                  unit("tp2", "Thornpup", "reedcat:#a8764a", "foe", "front", [192, 120], ["nip"], hp=20, kith=True, level=1),
-                  unit("tp3", "Big thornpup", "reedcat:#8a5a32", "foe", "back", [222, 104], ["nip"], hp=26, kith=True, level=1)],
+                  unit("tp1", "Thornpup", "gl-thornpup", "foe", "front", [168, 100], ["nip"], hp=20, kith=True, level=1),
+                  unit("tp2", "Thornpup", "gl-thornpup", "foe", "front", [192, 120], ["nip"], hp=20, kith=True, level=1),
+                  unit("tp3", "Big thornpup", "gl-thornpup:#c08a5a", "foe", "back", [222, 104], ["nip"], hp=26, kith=True, level=1)],
     },
     "gl-scouts": {
         "id": "gl-scouts", "name": "Grey scouts in the square", "backdrop": "yard",
