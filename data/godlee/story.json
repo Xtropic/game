@@ -4309,7 +4309,7 @@
    "map": "gl-frozenlake",
    "x": 26,
    "y": 6,
-   "look": "fisher",
+   "look": "rc-eagler",
    "talk": [
     {
      "if": {
@@ -5022,7 +5022,7 @@
    "map": "gl-lowerworks",
    "x": 7,
    "y": 9,
-   "look": "riveter",
+   "look": "rc-founder",
    "talk": [
     {
      "if": {
@@ -5768,7 +5768,7 @@
    "map": "gl-terraces",
    "x": 26,
    "y": 6,
-   "look": "fisher",
+   "look": "rc-herder",
    "talk": [
     {
      "if": {
@@ -6217,7 +6217,7 @@
    "map": "gl-kitemeadow",
    "x": 8,
    "y": 6,
-   "look": "fisher",
+   "look": "rc-tashi",
    "talk": [
     {
      "if": {
@@ -6317,7 +6317,7 @@
    "map": "gl-kitemeadow",
    "x": 9,
    "y": 8,
-   "look": "kid",
+   "look": "rc-kiteboy",
    "talk": [
     {
      "if": {

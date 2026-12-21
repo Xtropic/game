@@ -100,8 +100,7 @@
  "gl-strider": {
   "file": "gl-strider.webp",
   "rig": "beast",
-  "h": 36,
-  "left": true
+  "h": 36
  },
  "gl-bellower": {
   "file": "gl-bellower.webp",
@@ -130,8 +129,7 @@
  "gl-market-thornpup": {
   "file": "gl-market-thornpup.webp",
   "rig": "beast",
-  "h": 30,
-  "left": true
+  "h": 30
  },
  "gl-spirecrest": {
   "file": "gl-spirecrest.webp",
@@ -166,8 +164,7 @@
  "gl-tide-newt": {
   "file": "gl-tide-newt.webp",
   "rig": "beast",
-  "h": 26,
-  "left": true
+  "h": 26
  },
  "gl-sootwing": {
   "file": "gl-sootwing.webp",
@@ -192,5 +189,30 @@
   "rig": "beast",
   "h": 30,
   "left": true
+ },
+ "rc-eagler": {
+  "file": "rc-eagler.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-founder": {
+  "file": "rc-founder.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-herder": {
+  "file": "rc-herder.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-kiteboy": {
+  "file": "rc-kiteboy.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-tashi": {
+  "file": "rc-tashi.webp",
+  "rig": "person",
+  "h": 54
  }
 }

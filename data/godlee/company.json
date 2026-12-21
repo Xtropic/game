@@ -357,7 +357,7 @@
    "r.volley"
   ],
   "job": "teach",
-  "look": "fisher",
+  "look": "rc-tashi",
   "short": "Tashi",
   "ask": "km-archer",
   "arch": "archer",
@@ -376,7 +376,7 @@
    "r.sling"
   ],
   "job": "scout",
-  "look": "kid",
+  "look": "rc-kiteboy",
   "short": "Pema",
   "ask": "km-kite",
   "arch": "skirmisher",
@@ -397,7 +397,7 @@
    "r.ember"
   ],
   "job": "build",
-  "look": "riveter",
+  "look": "rc-founder",
   "short": "Big Ada",
   "ask": "lw-foundry",
   "arch": "vanguard",
@@ -438,7 +438,7 @@
    "r.kite"
   ],
   "job": "scout",
-  "look": "fisher",
+  "look": "rc-eagler",
   "short": "Bolat",
   "ask": "fl-eagle",
   "arch": "archer",
@@ -457,7 +457,7 @@
    "r.shield"
   ],
   "job": "cook",
-  "look": "fisher",
+  "look": "rc-herder",
   "short": "Dorji",
   "ask": "te-yak",
   "arch": "guardian",
