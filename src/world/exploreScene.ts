@@ -1293,8 +1293,25 @@ export class ExploreScene implements Scene, StoryHost {
       if (s.near) { const a = this.shown.find((x) => x.a.id === s.near); if (!a || Math.hypot(a.a.x * TILE + 8 - px, a.a.y * TILE + 8 - py) > (s.range ?? 3) * TILE) continue; }
       this.runner.run(s.do); return;
     }
-    if (GODLEE) { this.toast(DANCES[Math.floor(Math.random() * DANCES.length)]); sfx.sing(); return; }
+    if (GODLEE) { if (this.sniff()) return; this.toast(DANCES[Math.floor(Math.random() * DANCES.length)]); sfx.sing(); return; }
     this.toast("Rhea sings the foal song."); sfx.sing();
+  }
+
+  /** God Lee: Charlee sniffs for treasure, things to pick up and hiding critters nearby (Mathew 21 Dec), and points
+   *  his nose the way: which way and about how many steps. Needs Charlee with Lee. */
+  private sniff(): boolean {
+    if (!this.followers.some((f) => f.id === "ash")) return false;
+    const px = this.player.x + 6, py = this.player.y + 12;
+    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && !/^(q|hq|in|ring)-/.test(x.a.id))
+      .map((x) => ({ x, d: Math.hypot(x.a.x * TILE + 8 - px, x.a.y * TILE + 8 - py) })).sort((p, q) => p.d - q.d);
+    sfx.bump();
+    if (!finds.length) { this.toast(`${PARTNER} sniffs all around... nothing here. He wags at Lee anyway.`); return true; }
+    const { x: f, d } = finds[0], dx = f.a.x * TILE + 8 - px, dy = f.a.y * TILE + 8 - py, steps = Math.max(1, Math.round(d / TILE));
+    if (steps <= 1) { this.toast(`${PARTNER} sits and stares at the ground right in front of Lee. It's right here!`); return true; }
+    const ns = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy < 0 ? "north" : "south") : "", ew = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx < 0 ? "west" : "east") : "";
+    const way = `${ns}${ns && ew ? "-" : ""}${ew}`;
+    this.toast(f.a.id.startsWith("wild-") ? `${PARTNER}'s ears prick up: something is rustling about ${steps} steps ${way}. A wild critter!` : `${PARTNER} sniffs, then points his nose: something about ${steps} steps ${way}!`);
+    return true;
   }
 
   private tileKey(): string { const [tx, ty] = this.feetTile(); return `${this.map.file.id}:${tx},${ty}`; }
@@ -1396,6 +1413,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (GODLEE) this.applyNames();
+    if (GODLEE && !this.flags["tip.sniff"] && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
     if (GODLEE && this.nameQueue.length && !this.runner.busy && !this.dialog.open && !this.menu.open && this.game.scenes.top === this) this.askName(this.nameQueue.shift()!);
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
     if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); else if (inp.wasPressed("up")) this.company.scroll(-1); else if (inp.wasPressed("down")) this.company.scroll(1); return; }

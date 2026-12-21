@@ -93,6 +93,8 @@ export interface Unit extends UnitDef {
   gone: boolean; // left the field (fled, calmed, bolted)
   /** God Lee: this critter's move was ordered by its owner (hits harder once). */
   ordered?: boolean;
+  /** God Lee: Charlee waits at the side and only runs in to save Lee when the fight goes badly for him. */
+  benched?: boolean;
   steady: boolean;
   intent: Intent | null;
   /** The move this foe used last, so it doesn't repeat a trick every round. */
@@ -188,6 +190,7 @@ export type BattleEvent =
   | { t: "hit"; by: string; target: string; amt: number; tags: string[]; redirected?: "cover" | "guard"; was?: string }
   | { t: "down"; id: string }
   | { t: "bolt"; id: string } // a bonded kith at 0 HP runs off
+  | { t: "rescue"; id: string } // God Lee: Charlee runs in to save Lee
   | { t: "follow"; by: string; target: string } // marks the start of a kith follow-up; a hit event follows
   | { t: "heal"; by: string; target: string; amt: number }
   | { t: "stun"; by: string; target: string }
@@ -241,6 +244,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
     const hp = Math.max(1, Math.round(max * left));
     return { ...u, species: u.species ?? owned?.species, temperament: u.temperament ?? (u.id === "ash" ? undefined : owned?.temperament) /* Charlee has no critter personality */, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };
   });
+  if (GODLEE) for (const u of units) if (u.id === "ash" && u.side === "ally") { u.benched = true; u.gone = true; } // Mathew 21 Dec: Charlee isn't in battles unless Lee is in real trouble
   const nerve = muster(units);
   foeKits(units, book);
   const s: BattleState = { def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries({ ...pack, ...Object.fromEntries(Object.entries(def.pack ?? {}).map(([k, n]) => [k, (pack[k] ?? 0) + n])) }).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council" || (GODLEE && book[k]?.kind === "heal")))), used: {}, early: [], firstStrike: false };
@@ -255,7 +259,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
  *  harder and harder-hitting, so the whole side weighs as much against the bigger party as it did against two. */
 // God Lee: friends who come along must be worth bringing, so foes grow hardier for a bigger party but hit only a little harder
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-export const TANDEM = { hp: 0.06, hit: 0.04, more: 1.0, nerve: 0.14 };
+export const TANDEM = { hp: 0.08, hit: 0.05, more: 1.2, nerve: 0.14 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 3;
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
@@ -338,6 +342,13 @@ function startRound(s: BattleState): void {
   if (s.firstStrike) { s.phase = "foe"; s.log.push(`${s.early.map((id) => unit(s, id).name).join(" and ")} ${s.early.length > 1 ? "are" : "is"} quicker.`); }
 }
 export const kithOf = (s: BattleState, u: Unit): Unit | undefined => s.units.find((k) => k.bonded === u.id && alive(k));
+/** God Lee: when Lee's health falls below this share, Charlee runs in from the side to save him (once a fight). */
+export const RESCUE_AT = 0.3;
+function rescue(s: BattleState, ev: BattleEvent[]): void {
+  const c = s.units.find((x) => x.id === "ash" && x.benched); if (!c) return;
+  c.benched = false; c.gone = false; c.hp = c.maxHp;
+  ev.push({ t: "rescue", id: c.id }); s.log.push(`${c.name} sees Lee in trouble and races in to save him!`);
+}
 /** God Lee: after its owner attacks (any attack: a swing, a gadget, the Light), each equipped critter joins in on the
  *  same foe (or the nearest one left) with its own first move that can reach it, at PET_FOLLOW. */
 function petJoin(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, ev: BattleEvent[], rng: Rng): void {
@@ -392,7 +403,7 @@ export function skillsFor(s: BattleState, u: Unit, book?: SkillBook): string[] {
   if (book && (s.focus[u.id] ?? 0) >= FOCUS_FULL) ks.unshift(finisherOf(book, u));
   if (GODLEE && book) for (const pet of kithsOf(s, u)) if (pet.species && pet.id !== "ash") for (const m of pet.skills) if (book[m] && !ks.includes(`pet.${m}`)) { petMove(book, m); ks.push(`pet.${m}`); } // the owner orders its critter's own moves
   if (book) for (const [k, n] of Object.entries(s.pack)) if (n > 0 && (!k.startsWith("council.") || (sp && sp.hero === u.id))) ks.push(k); // council calls are Lee's alone
-  if (sp && kin && alive(kin) && !s.partnerUsed) ks.push(...PARTNER_MOVES);
+  if (sp && kin && kin.id === "ash" && alive(kin) && !s.partnerUsed) ks.push(...PARTNER_MOVES); // only once Charlee is in the fight
   return ks;
 }
 
@@ -521,6 +532,7 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
   if (sp) { const fb = formOf(s, by.id), ft = formOf(s, t.id); if (fb) amt = Math.round(amt * FORMS[fb].pow); if (ft) amt = Math.max(1, Math.round(amt * (1 - FORMS[ft].guard))); }
   if (sp && t.shield && by.side !== t.side) { amt = Math.max(1, Math.round(amt * SHIELD_SOAK)); tags = [...tags, "Shielded"]; }
   t.hp = Math.max(0, t.hp - amt);
+  if (GODLEE && t.side === "ally" && t.id === (s.spark?.hero ?? "rhea") && t.hp > 0 && t.hp < t.maxHp * RESCUE_AT) rescue(s, ev);
   if (t.hp === 0 && s.def.boss && t.side === "foe" && t === sideOf(s, "foe")[0]) { // only the hero lands the last blow on a boss
     const hero = (sp && s.units.find((u) => u.id === sp.hero)) || sideOf(s, "ally")[0];
     if (hero && alive(hero) && by.id !== hero.id) { t.hp = 1; s.log.push(`${t.name} staggers, but won't fall. This one is for ${hero.name}.`); }
