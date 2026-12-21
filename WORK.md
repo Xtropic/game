@@ -25,6 +25,9 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 - [ ] M6 Battle: stack damage numbers in Burst, Umbrax harder with auto timing, show wrench tier in battle.
 - [ ] M7 Brain Spark banner "n of 30"; NORMAL balance check with full late gear.
 - [ ] M8 Draw Things art, in order: Brakk original repaint, Skarra, thornpups, scouts, Orla holding Loughlan, trader figures, Leaf Catch art. Wire with tools/godlee/paintedmap.py / figs.py.
+- [ ] M10 VOICES (Mathew: Orla, Daddy and excited Lee don't sound like his clones). Cause found: the clone clips in voices/refs are far too short (dad.wav 1.4 s, lee_x.wav 1.7 s; mum 5.8 s), and dad also runs at speed 0.92. Re-cut dad/mum/lee_x refs to 8-12 s of clean speech from voices/pack/samples (Daddy, Mummy, Lee_excited) with exact transcripts in the .txt, set SPEED 1.0, STEPS 32, then re-record only those speakers: `FRESH=1 ONLY=dad,mum,rhea python3 tools/godlee/voices.py`. Listen side by side with the samples before copying vo/ across.
+- [ ] M11 Big Bertram's "I've got nothing left" (Mathew: makes no sense, he wins the race). Rewrite the Lantern Night scene so he LOSES (e.g. to Lee/Charlee or Mr Pottle) or gives the line a reason, then the clip + squeal.
+- [ ] M12 Duplicate people (Mathew: many copies of the same character walking around, incl. story characters like Old Salt). Every story/named character appears once, only where the story puts them; repeated crowd = new generic townsfolk looks (per region). Check actors in tools/godlee/*.py and painted figs.
 - [ ] M9 Final audit (23 Dec) and fix its list.
 
 ## CLOUD (lighter share)
