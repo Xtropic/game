@@ -16,7 +16,7 @@ describe("attributes", () => {
       for (let L = 2; L <= MAX_LEVEL; L++) { const a = attrsAt(id, L); for (const k of ATTRS) expect(a[k], `${id} ${k} L${L}`).toBeGreaterThanOrEqual(prev[k]); prev = a; }
       for (const k of ATTRS) { expect(prev[k], `${id} ${k}`).toBeGreaterThanOrEqual(3); expect(prev[k], `${id} ${k}`).toBeLessThanOrEqual(75); }
     }
-  });
+  }, 30000); // every person x every level: with 58 recruits in PEOPLE this passes the 5 s default on a busy Mac
 
   it("lean a character toward their strengths", () => {
     const b = attrsAt("brannoc", 30), f = attrsAt("fennick", 30);
