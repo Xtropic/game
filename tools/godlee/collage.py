@@ -59,7 +59,7 @@ REGION = {  # map -> (region grade, building cut-outs, extra tag)
 # the rooms behind town doors (tools/godlee/interiors.py writes which region each is in)
 _INJ = os.path.join(os.path.dirname(__file__), "interiors.json")
 if os.path.exists(_INJ): REGION.update({k: (v, []) for k, v in json.load(open(_INJ)).items()})
-SKIP = {("gl-lighthouse", "water")}  # its sea is painted as cloud
+SKIP = {("gl-lighthouse", "water")}  # its sea is painted by surround.py, not a source to copy from
 TENTS = ["spirecamp/tent_a", "spirecamp/tent_b"]
 MACHINES = ["clanghammer/boiler"]
 
