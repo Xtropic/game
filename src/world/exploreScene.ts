@@ -1328,15 +1328,16 @@ export class ExploreScene implements Scene, StoryHost {
   private sniff(): boolean {
     if (!this.followers.some((f) => f.id === "ash")) return false;
     const px = this.player.x + 6, py = this.player.y + 12;
-    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && !/^(q|hq|in|ring)-/.test(x.a.id))
+    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && /^(treasure|hd|f|wild)-|^q-.*-find$/.test(x.a.id)) // things to find, never scenery
       .map((x) => ({ x, d: Math.hypot(x.a.x * TILE + 8 - px, x.a.y * TILE + 8 - py) })).sort((p, q) => p.d - q.d);
     sfx.bump();
     if (!finds.length) { this.toast(`${PARTNER} sniffs all around... nothing here. He wags at Lee anyway.`); return true; }
     const { x: f, d } = finds[0], dx = f.a.x * TILE + 8 - px, dy = f.a.y * TILE + 8 - py, steps = Math.max(1, Math.round(d / TILE));
-    if (steps <= 1) { this.toast(`${PARTNER} sits and stares at the ground right in front of Lee. It's right here!`); return true; }
+    if (steps <= 1) { this.toast(`${PARTNER} sits and stares at the spot right in front of Lee. It's right here!`); return true; }
     const ns = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy < 0 ? "north" : "south") : "", ew = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx < 0 ? "west" : "east") : "";
     const way = `${ns}${ns && ew ? "-" : ""}${ew}`;
-    this.toast(f.a.id.startsWith("wild-") ? `${PARTNER}'s ears prick up: something is rustling about ${steps} steps ${way}. A wild critter!` : `${PARTNER} sniffs, then points his nose: something about ${steps} steps ${way}!`);
+    const what = f.a.id.startsWith("wild-") ? "something rustling: a wild critter" : f.a.id.startsWith("treasure-") ? "something old and precious: treasure" : f.a.id.startsWith("f-") || /hat/.test(f.a.id) ? "something woolly: a hat" : f.a.id.startsWith("q-") ? "the thing a friend asked Lee to find" : "something hidden";
+    this.toast(`${PARTNER} sniffs, then points his nose: ${what}, about ${steps} steps ${way}!`);
     return true;
   }
 

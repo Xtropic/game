@@ -95,6 +95,8 @@ export interface Unit extends UnitDef {
   ordered?: boolean;
   /** God Lee: Charlee waits at the side and only runs in to save Lee when the fight goes badly for him. */
   benched?: boolean;
+  /** God Lee: Charlee has come to save Lee: he guards him for the rest of the fight. */
+  rescuer?: boolean;
   steady: boolean;
   intent: Intent | null;
   /** The move this foe used last, so it doesn't repeat a trick every round. */
@@ -261,7 +263,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
 export const TANDEM = { hp: 0.08, hit: 0.05, more: 1.2, nerve: 0.14 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
-export const PET_ORDER = 3;
+export const PET_ORDER = 6; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
 export const PET_FOLLOW = 2.5;
 /** How much harder Lee's own equipped critter joins in. */
@@ -344,9 +346,13 @@ function startRound(s: BattleState): void {
 export const kithOf = (s: BattleState, u: Unit): Unit | undefined => s.units.find((k) => k.bonded === u.id && alive(k));
 /** God Lee: when Lee's health falls below this share, Charlee runs in from the side to save him (once a fight). */
 export const RESCUE_AT = 0.3;
+/** How much of Lee's health Charlee brings back when he arrives. */
+export const RESCUE_HEAL = 0.35;
 function rescue(s: BattleState, ev: BattleEvent[]): void {
   const c = s.units.find((x) => x.id === "ash" && x.benched); if (!c) return;
-  c.benched = false; c.gone = false; c.hp = c.maxHp;
+  const lee = s.units.find((x) => x.id === (s.spark?.hero ?? "rhea"));
+  c.benched = false; c.gone = false; c.hp = c.maxHp; c.rescuer = true;
+  if (lee) { c.at = [lee.at[0] + 18, lee.at[1] + 4]; const n = Math.round(lee.maxHp * RESCUE_HEAL); lee.hp = Math.min(lee.maxHp, lee.hp + n); ev.push({ t: "heal", by: c.id, target: lee.id, amt: n }); } // he plants himself in front of Lee and licks him back on his feet
   ev.push({ t: "rescue", id: c.id }); s.log.push(`${c.name} sees Lee in trouble and races in to save him!`);
 }
 /** God Lee: after its owner attacks (any attack: a swing, a gadget, the Light), each equipped critter joins in on the
@@ -398,7 +404,8 @@ export function skillsFor(s: BattleState, u: Unit, book?: SkillBook): string[] {
     else if (sp.meter >= 100) ks.unshift("god.rise");
   }
   const kin = kithOf(s, u);
-  if (book && kin && s.bond >= ART_COST) ks.unshift(artOf(book, kin));
+  const artKin = (GODLEE ? kithsOf(s, u).find((x) => x.species && x.id !== "ash") : undefined) ?? kin; // God Lee: the team move is the critter's, even once Charlee is in
+  if (book && artKin && s.bond >= ART_COST) ks.unshift(artOf(book, artKin));
   if (s.bond >= 100 && kin && !(GODLEE && kin.species)) ks.unshift("call"); // God Lee: only Charlee answers a Call
   if (book && (s.focus[u.id] ?? 0) >= FOCUS_FULL) ks.unshift(finisherOf(book, u));
   if (GODLEE && book) for (const pet of kithsOf(s, u)) if (pet.species && pet.id !== "ash") for (const m of pet.skills) if (book[m] && !ks.includes(`pet.${m}`)) { petMove(book, m); ks.push(`pet.${m}`); } // the owner orders its critter's own moves
@@ -523,16 +530,18 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
     s.log.push(`Mirror Bounce! ${by.name}'s blow bounces off Lee's light.`);
     return hit(s, t, by, amt, ["Mirror Bounce"], ev, rng);
   }
+  const hero = s.spark?.hero ?? "rhea";
+  if (GODLEE && t.id === hero && by.side === "foe" && (t.hp - amt) < t.maxHp * RESCUE_AT) rescue(s, ev); // he arrives before the blow that would floor Lee lands
+  const guard = GODLEE && t.id === hero && by.side === "foe" ? s.units.find((x) => x.id === "ash" && x.rescuer && alive(x)) : undefined;
   const kins = t.side === "ally" && !t.bonded ? kithsOf(s, t).sort((p, q) => (p.id === "ash" ? 1 : 0) - (q.id === "ash" ? 1 : 0)) : [];
-  const k = kins.some((x) => x.covered) ? undefined : kins[0]; // one blow a round is taken for each fighter (their critter first, then Charlee)
-  if (k && !k.covered && by.side === "foe" && !pierce) { k.covered = true; t = k; redirected = "cover"; s.log.push(`${k.name} shoulders in front of ${target.name} and takes the blow.`); }
+  const k = guard ?? (kins.some((x) => x.covered) ? undefined : kins[0]); // one blow a round is taken for each fighter (their critter first); once Charlee has come to the rescue, he takes every blow meant for Lee
+  if (k && (guard || !k.covered) && by.side === "foe" && !pierce) { k.covered = true; t = k; redirected = "cover"; s.log.push(`${k.name} shoulders in front of ${target.name} and takes the blow.`); }
   else if (t.guardedBy) { const gd = unit(s, t.guardedBy); if (alive(gd)) { t = gd; redirected = "guard"; s.log.push(`${gd.name} takes the blow for ${target.name}.`); } }
   if (!t.stunned && rng() < party.dodge(statsOf(t), statsOf(by))) { ev.push({ t: "dodge", by: by.id, target: t.id }); s.log.push(`${t.name} slips ${by.name}'s blow.`); return t; }
   const sp = s.spark;
   if (sp) { const fb = formOf(s, by.id), ft = formOf(s, t.id); if (fb) amt = Math.round(amt * FORMS[fb].pow); if (ft) amt = Math.max(1, Math.round(amt * (1 - FORMS[ft].guard))); }
   if (sp && t.shield && by.side !== t.side) { amt = Math.max(1, Math.round(amt * SHIELD_SOAK)); tags = [...tags, "Shielded"]; }
   t.hp = Math.max(0, t.hp - amt);
-  if (GODLEE && t.side === "ally" && t.id === (s.spark?.hero ?? "rhea") && t.hp > 0 && t.hp < t.maxHp * RESCUE_AT) rescue(s, ev);
   if (t.hp === 0 && s.def.boss && t.side === "foe" && t === sideOf(s, "foe")[0]) { // only the hero lands the last blow on a boss
     const hero = (sp && s.units.find((u) => u.id === sp.hero)) || sideOf(s, "ally")[0];
     if (hero && alive(hero) && by.id !== hero.id) { t.hp = 1; s.log.push(`${t.name} staggers, but won't fall. This one is for ${hero.name}.`); }
@@ -689,7 +698,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
       if (sk.kind === "finisher") { s.focus[u.id] = 0; s.log.push(`${u.name}: ${sk.name}!`); }
       if (sk.kind === "art") { s.bond = Math.max(0, s.bond - ART_COST); deed(s, kin!.id, "call"); s.log.push(GODLEE ? `${u.name} calls ${kin!.name}. ${sk.name}!` : `${u.name} asks ${kin!.name} for everything. ${sk.name}!`); }
       if (sk.kind === "craft") { s.pack[k] = (s.pack[k] ?? 1) - 1; s.used[k] = (s.used[k] ?? 0) + 1; s.log.push(`${u.name} throws a ${sk.name.toLowerCase()}.`); }
-      const by = kin ?? u, tag = sk.kind === "finisher" ? sk.name : sk.kind === "art" ? "Kith art" : sk.name;
+      const by = kin ?? u, tag = sk.kind === "finisher" ? sk.name : sk.kind === "art" ? (GODLEE ? "Team move" : "Kith art") : sk.name;
       const shakeWas = s.resolve;
       for (const [i, t2] of areaOf(s, sk, t).entries()) {
         if (!alive(t2)) continue;

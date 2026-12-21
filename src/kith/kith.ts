@@ -35,7 +35,7 @@ export const STORY_PASS = 0.8;
 export const GIFTS = ["deep-chest", "bright-eyed", "big-voice", "heavy-frame"];
 export const GIFT_WORDS: Record<string, string> = { "deep-chest": "Deep chest (+2 grit)", "bright-eyed": "Bright eyes (+2 wits)", "big-voice": "Big voice (+2 presence)", "heavy-frame": "Heavy frame (+2 might and grit, -2 finesse)" };
 /** How much of their training parents pass on: two parents trained as far as their stars allow add this many stars. */
-export const TRAIN_PASS = 1.2;
+export const TRAIN_PASS = 0.8;
 
 // God Lee: the bred glimmer x puffwing is the Wishwing, so the finale's Starwing stays one of a kind
 if (GODLEE && SPECIES.starwing) SPECIES.starwing = { ...SPECIES.starwing, name: "Wishwing" };
@@ -368,6 +368,7 @@ export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
   const trueBred = pure && line > lineGen;
   const lullNerve = !!region?.breed.lullScarred && [a, b].some((k) => k.lull || k.traits.includes("lull-scarred"));
   const heirParent = [a, b].find((k) => SPECIES[k.species].kind === "heir" && k.blood), blood = heirParent ? SPECIES[heirParent.blood!]?.potential : undefined;
+  const storyParent = GODLEE && (STORY_IDS.has(a.id) || STORY_IDS.has(b.id));
   const potential = ATTRS.map((attr, i) => {
     let p = (a.potential[i] + b.potential[i]) / 2 + (rng() - 0.5) * 0.9 + wing * 0.12 + (trueBred ? RULES.trueBreedBonus : 0) + (blood?.[i] === 5 ? 0.5 : 0);
     if (GODLEE && (STORY_IDS.has(a.id) || STORY_IDS.has(b.id))) p += STORY_PASS; // a story friend's baby
@@ -376,7 +377,7 @@ export function breed(a: Kith, b: Kith, ctx: BreedContext): Foal | null {
     if (sport && rng() < 0.5) p += 1;
     if (region?.breed.attr === attr && rng() < RULES.bonusChance) p += 1;
     if (lullNerve && attr === "nerve" && rng() < 0.5) p += 1;
-    if (GODLEE) p = Math.min(p, Math.max(a.potential[i], b.potential[i]) + 1); // a baby can outgrow its best parent by one star at most, so strong lines take generations
+    if (GODLEE) p = Math.min(p, Math.max(a.potential[i], b.potential[i]) + (storyParent || rng() < 0.35 ? 1 : 0)); // a baby outgrows its best parent by one star now and then (always, for a story friend's), so strong lines take generations
     return Math.max(1, Math.min(5, Math.round(p)));
   });
 

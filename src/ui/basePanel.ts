@@ -308,17 +308,18 @@ export class BasePanel {
       default: return null;
     }
   }
-  private drawCoach(x0: number, fy: number, W: number, fs: number): void {
-    if (!GODLEE) return;
+  private drawCoach(x0: number, fy: number, W: number, fs: number): number {
+    if (!GODLEE) return 0;
     const page = TABS[this.tab];
     if (this.coachTab !== this.tab) { this.coachTab = this.tab; this.coachEvt.clear(); }
-    if (this.f[`coach.${page}`]) return;
-    const steps = this.coachSteps(); if (!steps) return;
+    if (this.f[`coach.${page}`]) return 0;
+    const steps = this.coachSteps(); if (!steps) return 0;
     const at = steps.findIndex((st) => !st.done());
-    if (at < 0) { this.f[`coach.${page}`] = true; this.msg = `You've got it! That's how the ${TAB_NAMES[page].toLowerCase()} page works.`; sfx.join(); return; }
+    if (at < 0) { this.f[`coach.${page}`] = true; this.msg = `You've got it! That's how the ${TAB_NAMES[page].toLowerCase()} page works.`; sfx.join(); return 0; }
     const t = this.text(`Try it (${at + 1} of ${steps.length}): ${steps[at].text}`, 0, 0, fs, "#fff4b0", true, W - 60);
-    const h = t.height + 14, y = fy - h - 8, box = new Graphics().roundRect(x0 + 18, y, W - 36, h, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x0 + 18, y, W - 36, h, 8).stroke({ color: 0xffd860, width: 2 });
+    const h = t.height + 14, y = fy, box = new Graphics().roundRect(x0 + 18, y, W - 36, h, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x0 + 18, y, W - 36, h, 8).stroke({ color: 0xffd860, width: 2 });
     this.view.removeChild(t); this.view.addChild(box, t); t.x = x0 + 30; t.y = y + 7;
+    return h + 6;
   }
 
   // ---- God Lee's Critter Book: every kind, found or not, with its lore (kith/lore.ts) ----------------------------
@@ -658,10 +659,10 @@ export class BasePanel {
     if (this.focusSpan && !device.taps) this.scroller.show(this.focusSpan[0], this.focusSpan[1]); // keys and pads: the highlighted row is always in view
     for (const k of listKids) this.view.addChild(k);
     const fy = y0 + H - footH + 4;
-    this.drawCoach(x0, fy, W, fs);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
-    if (this.msg) this.text(this.msg, x0 + 16, fy, fs, "#cfe8b0", false, W - 32);
-    const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
+    const coachH = this.drawCoach(x0, fy, W, fs); // the Try it box sits in the footer's own room, never over the page
+    if (this.msg) this.text(this.msg, x0 + 16, fy + coachH, fs, "#cfe8b0", false, W - 32);
+    const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + coachH + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
     if (touch && (keys.x < x0 + 16 || short)) keys.visible = false;
     const close = new Container(); close.x = x0 + W - (small ? 70 : 96); close.y = y0 + 8;
     if (!small) { sub.y = y0 + 16; sub.x = close.x - sub.width - 14; } else sub.visible = false;

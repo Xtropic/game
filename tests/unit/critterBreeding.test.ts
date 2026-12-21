@@ -12,12 +12,17 @@ const stars = (a: Kith, b: Kith, n = 300) => { let t = 0; for (let i = 0; i < n;
 describe.skipIf(!GODLEE)("God Lee breeding", { timeout: 60000 }, () => {
   it("parents trained as far as they can go have babies with more stars", () => {
     const [a, b] = pair("reedcat", "fen-wadeskin"), [c, d] = pair("reedcat", "fen-wadeskin", (k) => { k.trained = k.potential.map((p) => trainCap(p)); });
-    expect(stars(c, d)).toBeGreaterThan(stars(a, b) + 5);
+    expect(stars(c, d)).toBeGreaterThan(stars(a, b) + 1.5); // gentler since critter audit 08: a line used to hit 35 stars in two generations, now growth takes several
   });
   it("a story friend's baby is stronger and always has a rare gift", () => {
     const [a, b] = pair("mistwing", "reedcat"), puff = { ...a, id: "gl-puffwing" };
     expect(stars(puff, b)).toBeGreaterThan(stars(a, b) + 3);
     expect(breed(puff, b, { rng })!.traits.length).toBeGreaterThan(0);
+  });
+  it("well-trained lines grow over several generations, not two", () => {
+    let [a, b] = pair("reedcat", "reedcat", (k) => { k.trained = k.potential.map((p) => trainCap(p)); });
+    for (let g = 0; g < 2; g++) { const x = breed(a, b, { rng })!, y = breed(a, b, { rng })!; a = { ...a, id: "a", potential: x.potential, trained: x.potential.map((p) => trainCap(p)) }; b = { ...b, id: "b", potential: y.potential, trained: y.potential.map((p) => trainCap(p)) }; }
+    expect(a.potential.reduce((p, q) => p + q, 0)).toBeLessThan(35);
   });
   it("a secret critter needs its circumstances, and even then is rare", () => {
     const glim = SECRETS.find((x) => x.id === "sx-glimmerpaw")!;
