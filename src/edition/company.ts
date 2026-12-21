@@ -5,6 +5,8 @@
 import data from "../../data/godlee/company.json";
 import type { UnitDef } from "../battle/rules";
 import { CRITTERS } from "./critters";
+import { hasPaintedFig } from "../battle/painted";
+import { SPECIES } from "../kith/kith";
 import type { Flags } from "../story/story";
 import { PEOPLE, attrsAt, type Attr, type Attrs } from "../cast/attributes";
 
@@ -35,7 +37,7 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
     const bud = buddies[id], extra = bud ? critterSkills(bud.id, bud.species)[0] : undefined; // a critter buddy adds its own move
     place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 30 : 22) + 2 * level + (bud ? 8 : 0) /* a floor: their own grit and might decide the rest */, level, skills: extra && !r.skills.includes(extra) ? [...r.skills, extra] : r.skills }, r.row);
   }
-  if (critter && !def.units.some((u) => u.id === critter.id)) place({ id: critter.id, name: critter.name, look: critter.look, side: "ally", row: "front", hp: 26 + 2 * critter.level, level: critter.level, kith: true, skills: critterSkills(critter.id, critter.species) }, "front");
+  if (critter && !def.units.some((u) => u.id === critter.id)) place({ id: critter.id, name: critter.name, look: critter.look, side: "ally", row: "front", hp: 26 + 2 * critter.level, level: critter.level, kith: true, species: critter.species, skills: critterSkills(critter.id, critter.species) }, "front");
   return out;
 }
 
@@ -51,8 +53,13 @@ export function critterLook(id: string, species: string): string {
   if (id === "gl-crab") return "glcrab";
   if (species === "glass-delver" || species === "mistwing") return species;
   if (CRITTERS[species]) return CRITTERS[species].look;
-  return "gl-thornpup";
+  if (hasPaintedFig(species)) return species; // a bred kind with its own painting (art/critters/genspecies.py)
+  const sp = SPECIES[species] as { family?: string; parents?: string[] } | undefined, fam = sp?.family ?? (sp?.parents?.[0] ? (SPECIES[sp.parents[0]] as { family?: string } | undefined)?.family : undefined);
+  return FAMILY_FIG[fam ?? ""] ?? "gl-thornpup";
 }
+/** The painting a whole family falls back to. */
+const FAMILY_FIG: Record<string, string> = { reedcat: "gl-thornpup", wadeskin: "gl-newt", mistwing: "mistwing", delver: "glass-delver", brineback: "glcrab", hearthling: "gl-hearthling",
+  strider: "gl-strider", bellower: "gl-bellower", gloamer: "gl-gloamer", treeloper: "gl-treeloper", loftbuck: "gl-loftbuck", ironback: "gl-bellower" };
 
 /** A recruit's own attributes at a level. */
 export const recruitAttrs = (id: string, level: number): Attrs => attrsAt(PEOPLE[id] ? id : "rhea", level);

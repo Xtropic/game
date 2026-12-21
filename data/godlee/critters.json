@@ -89,6 +89,11 @@
   "look": "gl-bellower",
   "family": "bellower"
  },
+ "plateau-ironback": {
+  "name": "Ironback",
+  "look": "gl-bellower:#7a7a82",
+  "family": "ironback"
+ },
  "dusk-gloamer": {
   "name": "Dusk glimmer",
   "look": "gl-gloamer",

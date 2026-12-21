@@ -1,6 +1,6 @@
 {
  "id": "gl-quest-saran",
- "name": "A favour for Old Saran: cliff bellowers and a fog cat",
+ "name": "A favour for Old Saran: ironbacks and a cliff bellower",
  "backdrop": "snow",
  "intro": [
   "Calm them for Old Saran! Lee's Soft whistle (under Charlee) calms a critter."
@@ -52,8 +52,8 @@
   },
   {
    "id": "w1",
-   "name": "Cliff bellower",
-   "look": "gl-bellower",
+   "name": "Ironback",
+   "look": "gl-bellower:#7a7a82",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -66,17 +66,16 @@
    "hp": 74,
    "kith": true,
    "level": 15,
-   "species": "cliff-bellower",
+   "species": "plateau-ironback",
    "temperament": "stubborn"
   },
   {
    "id": "w2",
-   "name": "Fog cat",
-   "look": "gl-fog-cat",
+   "name": "Cliff bellower",
+   "look": "gl-bellower",
    "side": "foe",
    "row": "front",
    "skills": [
-    "pounce",
     "nip"
    ],
    "at": [
@@ -86,13 +85,13 @@
    "hp": 74,
    "kith": true,
    "level": 15,
-   "species": "fog-reedcat",
-   "temperament": "skittish"
+   "species": "cliff-bellower",
+   "temperament": "stubborn"
   },
   {
    "id": "w3",
-   "name": "Cliff bellower",
-   "look": "gl-bellower",
+   "name": "Ironback",
+   "look": "gl-bellower:#7a7a82",
    "side": "foe",
    "row": "back",
    "skills": [
@@ -105,7 +104,7 @@
    "hp": 74,
    "kith": true,
    "level": 15,
-   "species": "cliff-bellower",
+   "species": "plateau-ironback",
    "temperament": "stubborn"
   }
  ]

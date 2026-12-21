@@ -15,7 +15,7 @@ MAPS = os.path.join(HERE, "..", "..", "data", "maps")
 OUT = os.path.join(HERE, "..", "..", "data", "godlee", "critters.json")
 
 # the figure each family is drawn with (public-godlee/battle paintings, recoloured to a coat; or the engine's drawn beasts)
-FIG = {"mistwing": "mistwing", "delver": "glass-delver", "brineback": "glcrab", "reedcat": "gl-thornpup", "wadeskin": "gl-newt", "hearthling": "gl-hearthling",
+FIG = {"ironback": "gl-bellower", "mistwing": "mistwing", "delver": "glass-delver", "brineback": "glcrab", "reedcat": "gl-thornpup", "wadeskin": "gl-newt", "hearthling": "gl-hearthling",
        "strider": "gl-strider", "bellower": "gl-bellower", "gloamer": "gl-gloamer", "treeloper": "gl-treeloper", "loftbuck": "gl-loftbuck"}  # paintings in public-godlee/battle (art/critters/gen.sh)
 # what each family does in a fight when wild
 MOVES = {"mistwing": ["peck"], "delver": ["nip"], "brineback": ["nip"], "reedcat": ["pounce", "nip"], "wadeskin": ["nip"], "hearthling": ["nip"],
@@ -31,7 +31,7 @@ KINDS = {k["species"]: k for k in [
     K("reef-brineback", "brineback", "Reef crab", "#e08a6a", "bold"), K("tide-wadeskin", "wadeskin", "Tide newt", "#5a8aa0", "curious"),
     K("sootwing", "mistwing", "Sootwing", "#5a5258", "bold"), K("cinder-hearthling", "hearthling", "Cinder pup", "#c05a30", "stubborn"),
     K("dune-strider", "strider", "Dune strider", "#d8b070", "skittish"), K("sand-brineback", "brineback", "Sand crab", "#e0c890", "gentle"),
-    K("snow-strider", "strider", "Snow strider", "#e8ecf0", "proud"), K("fog-reedcat", "reedcat", "Fog cat", "#b8c0c8", "skittish"), K("cliff-bellower", "bellower", "Cliff bellower", "#8a7a6a", "stubborn"),
+    K("snow-strider", "strider", "Snow strider", "#e8ecf0", "proud"), K("fog-reedcat", "reedcat", "Fog cat", "#b8c0c8", "skittish"), K("cliff-bellower", "bellower", "Cliff bellower", "#8a7a6a", "stubborn"), K("plateau-ironback", "ironback", "Ironback", "#7a7a82", "stubborn"),
     K("dusk-gloamer", "gloamer", "Dusk glimmer", "#7a6aa0", "curious"), K("spire-loper", "treeloper", "Root loper", "#6a8a5a", "curious"),
 ]}
 
@@ -44,7 +44,7 @@ SPOTS = [
     ("gl-tidewhistle", "marsh", 9, ["reef-brineback", "tide-wadeskin"], "gl-spar"), ("gl-mangroves", "marsh", 10, ["tide-wadeskin", "reef-brineback"], "gl-spar"),
     ("gl-emberglen", "fire", 11, ["sootwing", "cinder-hearthling"], "gl-spar"), ("gl-blacksand", "fire", 12, ["cinder-hearthling", "sootwing"], "gl-spar"),
     ("gl-sunmarch", "sand", 13, ["dune-strider", "sand-brineback"], "gl-spar6"), ("gl-garden", "sand", 13, ["sand-brineback", "dune-strider"], "gl-spar6"),
-    ("gl-frostmoor", "snow", 15, ["snow-strider", "fog-reedcat"], "gl-spar6"), ("gl-frozenlake", "snow", 15, ["cliff-bellower", "fog-reedcat"], "gl-spar6"),
+    ("gl-frostmoor", "snow", 15, ["snow-strider", "fog-reedcat"], "gl-spar6"), ("gl-frozenlake", "snow", 15, ["plateau-ironback", "cliff-bellower"], "gl-spar6"),
     ("gl-underroot", "forest", 17, ["dusk-gloamer", "spire-loper"], "gl-spar6"),
 ]
 FOE_AT = [[168, 96], [196, 120], [224, 102]]
