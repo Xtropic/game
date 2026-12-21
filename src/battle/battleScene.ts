@@ -577,6 +577,7 @@ export class BattleScene implements Scene {
       } else if (e.t === "rescue") { // Charlee runs in from the side to save Lee
         const v = this.vis.get(e.id)!; v.out = false; v.fade = 1; v.ox = -120; v.pose = "run"; sfx.join?.();
         this.banner = { text: `${PARTNER.toUpperCase()} TO THE RESCUE!`, t: 0, good: true };
+        if (GODLEE && !this.game.flags["coach.rescue"]) { this.rescueTip = true; this.coachOffered.add("rescue"); } // first time: say what just happened
         yield* this.moveTo(e.id, unit(this.s, e.id).at[0], unit(this.s, e.id).at[1], 0.6); v.pose = "idle";
       } else if (e.t === "bolt") {
         const u = unit(this.s, e.id), v = this.vis.get(e.id)!; v.flee = true; this.co2.push(this.moveTo(u.id, u.at[0] - 140, u.at[1], 0.8));
@@ -660,6 +661,7 @@ export class BattleScene implements Scene {
   private coachText = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 22, fill: "#fff4dc", fontWeight: "bold", align: "center", wordWrap: true, wordWrapWidth: 600 } });
   private coachShown = "";
   private coachOffered = new Set<string>();
+  private rescueTip = false;
   /** Which first-time prompt each move answers. */
   private coachKind(k: string): string | undefined {
     const kind = this.book[k]?.kind;
@@ -683,6 +685,7 @@ export class BattleScene implements Scene {
       if (given.length && c.pack) return steer(given, c.pack);
       if (this.def.pack && !given.length && c.run) return steer(["run"], c.run);
     }
+    if (this.rescueTip) return `${PARTNER} took that blow for you, but he can only do it once a fight! Heal up, or finish them fast.`;
     if (GODLEE) {
       const first: [string, (k: string) => boolean, (name: string) => string][] = [
         ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER} has raced in to help! Pick ${nm}.`],
@@ -711,7 +714,7 @@ export class BattleScene implements Scene {
     this.coachBg.clear().roundRect(this.sx + (this.sw - w) / 2, y, w, bh, 10).fill({ color: 0x14100c, alpha: 0.88 }).roundRect(this.sx + (this.sw - w) / 2, y, w, bh, 10).stroke({ color: 0xe0c070, width: 2 });
   }
   /** The move picked answers a first-time prompt. */
-  private coached(k: string): void { const id = this.coachKind(k); if (GODLEE && id) this.game.flags[`coach.${id}`] = true; }
+  private coached(k: string): void { this.rescueTip = false; const id = this.coachKind(k); if (GODLEE && id) this.game.flags[`coach.${id}`] = true; }
 
   /** "How it works" cards: the basics before the first blow, the rest the first time each one is there to use,
    *  always between moves (never while a ring is closing). */
