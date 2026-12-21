@@ -676,7 +676,7 @@ export class GameMenu {
         if (fl > k.level) line(`Fights at level ${fl} beside Lee: it keeps up with him (a bigger kennel helps), but never passes him.`, fs - 2, "#a8c0d8");
         line(`Health ${Math.round(most * life)} / ${most}${raisedGrit(at) ? ` (grit from training: +${2 * raisedGrit(at)})` : ""}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       line(`Health ${pct(life)}${life < 1 ? (GODLEE ? "  (sleep in a bed, or use an item)" : "  (rest in a town or camp, or use an item)") : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0");
-      if (GODLEE && m.id !== "ash") { const mv = critterSkills(k.id, k.species).map((id) => (SKILLS as Record<string, { name: string; note: string }>)[id]).filter(Boolean); if (mv.length) line(`Moves: ${mv.map((x) => `${x.name} (${x.note.replace(/\.$/, "")})`).join("; ")}.`, fs - 2, "#e0c070"); }
+      if (GODLEE && m.id !== "ash") { const mv = critterSkills(k.id, k.species).map((id) => (SKILLS as Record<string, { name: string; note: string }>)[id]).filter(Boolean); if (mv.length) line(`Moves: ${mv.map((x) => `${x.name}: ${x.note.replace(/\.$/, "")}`).join("; ")}.`, fs - 2, "#e0c070"); }
       const end = this.drawAttrs(kithAttrs(k), x, Math.max(y, b.y + size) + 12, w, fs, GODLEE ? k : true);
       let yy = end + 6 + this.text(readKith(k)[0], x, end + 6, fs - 1, "#bfae8e", false, w).height + 8;
       if (GODLEE && m.id !== "ash") { // the Critter Book: its personality and its story

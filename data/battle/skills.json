@@ -276,7 +276,7 @@
  },
  "art.loftbuck": {
   "name": "Ridge Rush",
-  "note": "Critter move: charges down the front line",
+  "note": "Kith art: the kith charges down the front line",
   "kind": "art",
   "area": "front",
   "dmg": [
@@ -286,7 +286,7 @@
  },
  "art.mistwing": {
   "name": "Stoop",
-  "note": "Critter move: dives from high above on any foe",
+  "note": "Kith art: a dive from high above on any foe",
   "kind": "art",
   "area": "one",
   "dmg": [
@@ -296,7 +296,7 @@
  },
  "art.ironback": {
   "name": "Trample",
-  "note": "Critter move: tramples the whole front line",
+  "note": "Kith art: the whole front line goes under",
   "kind": "art",
   "area": "front",
   "dmg": [
@@ -306,7 +306,7 @@
  },
  "art.reedcat": {
   "name": "Rake",
-  "note": "Critter move: a flurry of claws on a back-row foe",
+  "note": "Kith art: claws for the throat of a back-row foe",
   "kind": "art",
   "area": "one",
   "dmg": [
@@ -316,7 +316,7 @@
  },
  "art.delver": {
   "name": "Undermine",
-  "note": "Critter move: digs under a foe, and it loses its move",
+  "note": "Kith art: the ground gives under a foe; it loses its move",
   "kind": "art",
   "area": "one",
   "dmg": [
@@ -326,8 +326,8 @@
   "stun": true
  },
  "art.wadeskin": {
-  "name": "Mud Spit",
-  "note": "Critter move: a splat of mud in the eyes, and the foe loses its move",
+  "name": "Spitting Venom",
+  "note": "Kith art: blinding venom; the foe loses its move",
   "kind": "art",
   "area": "one",
   "dmg": [
@@ -338,7 +338,7 @@
  },
  "art.strider": {
   "name": "Overrun",
-  "note": "Critter move: runs right through every foe",
+  "note": "Kith art: runs through every foe",
   "kind": "art",
   "area": "all",
   "dmg": [
@@ -347,8 +347,8 @@
   ]
  },
  "art.hearthling": {
-  "name": "Steam Blast",
-  "note": "Critter move: a blast of hot steam on the front line",
+  "name": "Scald",
+  "note": "Kith art: a gout of boiling breath on the front line",
   "kind": "art",
   "area": "front",
   "dmg": [
@@ -358,7 +358,7 @@
  },
  "art.treeloper": {
   "name": "Drop",
-  "note": "Critter move: drops on a foe from above",
+  "note": "Kith art: falls on a foe from above",
   "kind": "art",
   "area": "one",
   "dmg": [
@@ -367,8 +367,8 @@
   ]
  },
  "art.brineback": {
-  "name": "Big Squeeze",
-  "note": "Critter move: a mighty pinch on one foe",
+  "name": "Crush",
+  "note": "Kith art: a crushing grip on one foe",
   "kind": "art",
   "area": "one",
   "dmg": [
@@ -378,7 +378,7 @@
  },
  "art.gloamer": {
   "name": "Glare",
-  "note": "Critter move: a flash that dazzles every foe",
+  "note": "Kith art: a flash that dazzles every foe",
   "kind": "art",
   "area": "all",
   "dmg": [
@@ -389,7 +389,7 @@
  },
  "art.bellower": {
   "name": "Bellow",
-  "note": "Critter move: a boom that rattles the front line",
+  "note": "Kith art: a roar that breaks nerve along the front",
   "kind": "art",
   "area": "front",
   "dmg": [
@@ -399,8 +399,8 @@
   "shake": 2
  },
  "art.kith": {
-  "name": "Critter Strike",
-  "note": "Critter move: your critter strikes with everything it has",
+  "name": "Kith Strike",
+  "note": "Kith art: your kith strikes with everything it has",
   "kind": "art",
   "area": "one",
   "dmg": [

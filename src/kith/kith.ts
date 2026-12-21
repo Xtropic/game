@@ -22,6 +22,8 @@ export type Temperament = "bold" | "gentle" | "stubborn" | "skittish" | "proud" 
 export const FAMILIES = data.families as Record<string, Family>;
 export const SPECIES: Record<string, Species> = Object.fromEntries((data.species as Species[]).map((s) => [s.id, s]));
 export const TRAITS = data.traits as Record<string, string>;
+// God Lee: the bred glimmer x puffwing is the Wishwing, so the finale's Starwing stays one of a kind
+if (GODLEE && SPECIES.starwing) SPECIES.starwing = { ...SPECIES.starwing, name: "Wishwing" };
 export const TEMPERAMENTS = data.temperaments as Temperament[];
 export const STRAINS = data.strains as string[];
 export const MAX_KITH_LEVEL = 50;

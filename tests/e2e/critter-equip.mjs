@@ -49,7 +49,9 @@ try {
   const st = await page.evaluate(() => { const s = window.__lull.battle().s; const u = (id) => s.units.find((x) => x.id === id); return { rook: u("rook") && { bonded: u("rook").bonded, at: u("rook").at }, moss: u("mossy") && { bonded: u("mossy").bonded }, lee: u("rhea").at, party: s.units.filter((x) => x.side === "ally").map((x) => x.id) }; });
   await page.waitForTimeout(1200); await shot("e3-battle");
   if (st.rook?.bonded === "rhea" && st.moss?.bonded === "tashi") ok(`critters bonded to their owners: ${st.party.join(",")}`); else fail("critters not bonded: " + JSON.stringify(st));
-  if (st.rook && Math.hypot(st.rook.at[0] - st.lee[0], st.rook.at[1] - st.lee[1]) < 30) ok("Rook stands beside Lee"); else fail("Rook is not beside Lee: " + JSON.stringify(st));
+  const ash = await page.evaluate(() => window.__lull.battle().s.units.find((x) => x.id === "ash")?.at);
+  if (st.rook && Math.hypot(st.rook.at[0] - st.lee[0], st.rook.at[1] - st.lee[1]) < 32) ok("Rook stands beside Lee"); else fail("Rook is not beside Lee: " + JSON.stringify(st));
+  if (st.rook && ash && Math.hypot(st.rook.at[0] - ash[0], st.rook.at[1] - ash[1]) > 22) ok("Rook is clear of Charlee, so it can be seen"); else fail(`Rook is hidden by Charlee: rook ${JSON.stringify(st.rook?.at)} charlee ${JSON.stringify(ash)}`);
   // Lee's turn: find Rook's group (Left/Right) and order one of its moves
   let ordered = false;
   for (let i = 0; i < 300 && !ordered; i++) {
@@ -58,6 +60,7 @@ try {
     if (d.mode === "menu" && d.acting === "rhea") {
       if (!d.skills.some((k) => k.startsWith("pet."))) { await key("ArrowRight", 1, 150); continue; }
       await shot("e4-rook-moves");
+      if (/\bRook\b/.test(await text())) ok("Lee's critter move tab is named Rook"); else fail("no Rook tab in Lee's menu");
       const before = await page.evaluate(() => window.__lull.battle().s.log.length);
       while (!(await page.evaluate(() => window.__lull.battle().debug().skills[window.__lull.battle().debug().cursor]?.startsWith("pet.")))) await key("ArrowDown", 1, 100);
       await page.evaluate(() => { window.__lull.battle().autoTiming = true; });

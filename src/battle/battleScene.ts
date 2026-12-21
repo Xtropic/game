@@ -315,7 +315,7 @@ export class BattleScene implements Scene {
   private groups(u: Unit): { name: string; ks: string[] }[] {
     const all = skillsFor(this.s, u, this.book), kindOf = (k: string) => this.book[k]?.kind;
     if (GODLEE && u.species && !u.bonded) { const items = all.filter((k) => this.s.pack[k] !== undefined && kindOf(k) === "heal"); return [{ name: "Moves", ks: all.filter((k) => !items.includes(k)) }, { name: "Items", ks: items }].filter((g) => g.ks.length); } // a critter's moves stay together
-    const pets = all.filter((k) => k.startsWith("pet.")), petName = kithsOf(this.s, u).find((x) => x.species)?.name ?? "Critter"; // the owner's critter's own moves
+    const pets = all.filter((k) => k.startsWith("pet.")), petName = kithsOf(this.s, u).find((x) => x.species && x.id !== "ash")?.name ?? "Critter"; // the owner's critter's own moves
     all.splice(0, all.length, ...all.filter((k) => !pets.includes(k)));
     const light = all.filter((k) => k.startsWith("god.") || kindOf(k) === "finisher");
     const charlee = all.filter((k) => !light.includes(k) && (PARTNER_MOVES.includes(k) || kindOf(k) === "call" || kindOf(k) === "art" || kindOf(k) === "song"));

@@ -246,14 +246,16 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
  *  harder and harder-hitting, so the whole side weighs as much against the bigger party as it did against two. */
 // God Lee: friends who come along must be worth bringing, so foes grow hardier for a bigger party but hit only a little harder
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-export const TANDEM = { hp: 0.15, hit: 0.12 };
+export const TANDEM = { hp: 0.09, hit: 0.06 };
+/** How hard an equipped critter's join-in hits, against its move made on its own. */
+export const PET_FOLLOW = 1.3;
 export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 0 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
 const SPARE_SPOTS: [number, number][] = [[206, 130], [246, 92], [182, 128], [252, 116], [158, 110], [230, 82]];
 export function muster(units: Unit[]): number {
   const foes = units.filter((u) => u.side === "foe"), takers = units.filter((u) => u.side === "ally" && !u.bonded && !(GODLEE && u.kith)).length; // God Lee: a critter at Lee's side never makes the foes stronger
   // God Lee: equipped critters fight in tandem and take no party place, but they make the side stronger, so the foes
   // grow hardier and hit harder for each one (tuned in tests/unit/critterBalance.test.ts)
-  const pets = GODLEE ? units.filter((u) => u.side === "ally" && u.bonded && u.species).length : 0;
+  const pets = GODLEE ? units.filter((u) => u.side === "ally" && u.bonded && u.species && u.id !== "ash" && !units.some((c) => c.id === "ash" && c.bonded === u.bonded)).length : 0; // Lee's own critter shares the work with Charlee, so it doesn't count
   if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pets)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pets; }
   if (!foes.length || takers <= MUSTER.base) return 1;
   const named = (n: string) => foes.filter((f) => f.name === n).length;
@@ -358,7 +360,7 @@ export function skillsFor(s: BattleState, u: Unit, book?: SkillBook): string[] {
   if (book && kin && s.bond >= ART_COST) ks.unshift(artOf(book, kin));
   if (s.bond >= 100 && kin && !(GODLEE && kin.species)) ks.unshift("call"); // God Lee: only Charlee answers a Call
   if (book && (s.focus[u.id] ?? 0) >= FOCUS_FULL) ks.unshift(finisherOf(book, u));
-  if (GODLEE && book) for (const pet of kithsOf(s, u)) if (pet.species) for (const m of pet.skills) if (book[m] && !ks.includes(`pet.${m}`)) { petMove(book, m); ks.push(`pet.${m}`); } // the owner orders its critter's own moves
+  if (GODLEE && book) for (const pet of kithsOf(s, u)) if (pet.species && pet.id !== "ash") for (const m of pet.skills) if (book[m] && !ks.includes(`pet.${m}`)) { petMove(book, m); ks.push(`pet.${m}`); } // the owner orders its critter's own moves
   if (book) for (const [k, n] of Object.entries(s.pack)) if (n > 0 && (!k.startsWith("council.") || (sp && sp.hero === u.id))) ks.push(k); // council calls are Lee's alone
   if (sp && kin && alive(kin) && !s.partnerUsed) ks.push(...PARTNER_MOVES);
   return ks;
@@ -478,7 +480,8 @@ function hit(s: BattleState, by: Unit, target: Unit, amt: number, tags: string[]
     s.log.push(`Mirror Bounce! ${by.name}'s blow bounces off Lee's light.`);
     return hit(s, t, by, amt, ["Mirror Bounce"], ev, rng);
   }
-  const k = t.side === "ally" && !t.bonded ? kithsOf(s, t).find((x) => !x.covered) ?? kithOf(s, t) : undefined;
+  const kins = t.side === "ally" && !t.bonded ? kithsOf(s, t).sort((p, q) => (p.id === "ash" ? 1 : 0) - (q.id === "ash" ? 1 : 0)) : [];
+  const k = kins.some((x) => x.covered) ? undefined : kins[0]; // one blow a round is taken for each fighter (their critter first, then Charlee)
   if (k && !k.covered && by.side === "foe" && !pierce) { k.covered = true; t = k; redirected = "cover"; s.log.push(`${k.name} shoulders in front of ${target.name} and takes the blow.`); }
   else if (t.guardedBy) { const gd = unit(s, t.guardedBy); if (alive(gd)) { t = gd; redirected = "guard"; s.log.push(`${gd.name} takes the blow for ${target.name}.`); } }
   if (!t.stunned && rng() < party.dodge(statsOf(t), statsOf(by))) { ev.push({ t: "dodge", by: by.id, target: t.id }); s.log.push(`${t.name} slips ${by.name}'s blow.`); return t; }
@@ -519,7 +522,7 @@ export function act(s: BattleState, book: SkillBook, actorId: string, k: string,
     s.log.push(sp.stage === 1 ? "Light pours out of Lee like a sunrise. He can't stop it." : sp.stage === 2 ? "Lee focuses the Light. Spark!" : "Lee splits the Light into every colour. Blaze!");
   }
   if (sp && sp.hero === u.id && god(k) && k === "god.wave" && sp.stage >= 4) sp.meter = 0;
-  if (k.startsWith("pet.")) { const pet = kithsOf(s, u).find((x) => x.species && x.skills.includes(k.slice(4))); if (pet) perform(s, book, pet, k.slice(4), t, grades, rng, ev); } // the critter makes its own move
+  if (k.startsWith("pet.")) { const pet = kithsOf(s, u).find((x) => x.species && x.id !== "ash" && x.skills.includes(k.slice(4))); if (pet) { pet.steady = true; perform(s, book, pet, k.slice(4), t, grades, rng, ev); pet.steady = false; } } // the critter makes its own move, given its owner's whole turn (x1.5)
   else perform(s, book, u, k, t, grades, rng, ev);
   if (sp && k === "god.mirror" && alive(u)) { u.mirror = true; s.log.push("Lee's light turns to a mirror. The next blow on him will bounce."); }
   if (sp && k === "god.spectrum") spectrum(s, u, ev, rng);
@@ -561,11 +564,11 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
         science(s, book, u, landed, k, ev, rng);
         addBond(s, last === "perfect" ? 25 : last === "good" ? 10 : 0, ev);
         addFocus(s, u, focusFor(last, 30, 15));
-        const kins = isGood(last) && alive(landed) && (sk.kind === "melee" || (s.spark && sk.kind === "ranged")) ? kithsOf(s, u) : [];
+        const kins = isGood(last) && alive(landed) ? kithsOf(s, u).filter((x) => (GODLEE && x.species && x.id !== "ash") || sk.kind === "melee" || (s.spark && sk.kind === "ranged")) : []; // an equipped critter joins any good hit; Charlee his own way
         for (const kin of kins) {
           if (!alive(landed)) break;
-          if (GODLEE && kin.species) { // an equipped critter joins in with its own move (its first attack), in tandem with its owner
-            const mv = kin.skills.find((x) => book[x] && book[x].dmg && !book[x].ally) ?? "follow", f = damage(book, kin, mv, landed, "none", rng);
+          if (GODLEE && kin.species && kin.id !== "ash") { // an equipped critter joins in with its own move (its first attack), in tandem with its owner
+            const mv = kin.skills.find((x) => book[x] && book[x].dmg && !book[x].ally) ?? "follow", f = damage(book, kin, mv, landed, "none", rng); f.amt = Math.round(f.amt * PET_FOLLOW);
             ev.push({ t: "follow", by: kin.id, target: landed.id });
             hit(s, kin, landed, f.amt, [book[mv]?.name ?? "Follow-up", ...f.tags], ev, rng);
             const ap = book[mv]?.apply as SciState | undefined; if (ap && alive(landed)) addState(landed, ap, ev);
@@ -783,7 +786,7 @@ export function release(s: BattleState): string[] {
 
 /** What auto battle does for an ally: a ready finisher or art first, a heal for anyone badly hurt, else the first plain attack on the weakest foe. */
 export function autoChoice(s: BattleState, book: SkillBook, u: Unit): { skill: string; target: string } | null {
-  const ks = skillsFor(s, u, book).filter((k) => book[k]?.kind !== "craft");
+  const ks = skillsFor(s, u, book).filter((k) => book[k]?.kind !== "craft" && !k.startsWith("pet.")); // auto battle leaves the critter to join in on its own
   const pick = (k: string, prefer: (t: Unit) => number) => {
     const ts = targetsFor(s, book, u, k); if (!ts.length) return null;
     return { skill: k, target: ts.slice().sort((a, b) => prefer(a) - prefer(b))[0].id };

@@ -828,7 +828,7 @@ export class ExploreScene implements Scene, StoryHost {
     let swapped = "";
     if (next) { const had = equippedOf(f, next); if (had && this.game.kith[had]) swapped = ` ${this.game.kith[had].name} goes back to the kennel.`; f[`buddy.${next}`] = id; }
     this.save("auto"); sfx.pickup();
-    return next ? `${name} is with ${who(next)} now: it fights in tandem beside them.${swapped}` : `${name} rests at the lighthouse kennel.`;
+    return next ? `${name} is with ${who(next)} now: it fights right beside them as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
   }
   /** God Lee, older saves: a critter that was in the party is equipped to Lee instead (critters take no party place). */
   private glCritterOutOfParty(): void {

@@ -134,7 +134,7 @@ export function train(f: Flags, k: Kith, d: Drill, score: number, attended: bool
   score = clamp(score, 0, 1);
   if (!attended) score = Math.min(score, 0.62);
   const grade = gradeOf(score), lines: string[] = [], gains: Partial<Record<Attr, number>> = {};
-  const before = energyOf(k), spirits = spiritsOf(k);
+  const before = energyOf(k), spirits = spiritsOf(k), was = kithAttrs(k); // its attributes before this session, for the words
   // low spirits take a point off; it still learns something
   let points = grade.points - (spirits < 30 && grade.points > 0 && k.temperament !== "steady" ? 1 : 0);
   if (grade.points >= 2 && (LIKES[k.temperament] ?? []).includes(d.attr)) points++; // its personality loves this drill (kith/lore.ts)
@@ -167,7 +167,7 @@ export function train(f: Flags, k: Kith, d: Drill, score: number, attended: bool
     k.traits.push("bone-sickness"); sick = true;
   }
   // the words
-  const now = kithAttrs(k), g = Object.entries(gains).map(([a, n]) => `${a} ${now[a as Attr] - (n ?? 0)} \u2192 ${now[a as Attr]}`).join(", "); // what it was and is now
+  const now = kithAttrs(k), g = Object.entries(gains).map(([a]) => `${a[0].toUpperCase()}${a.slice(1)} ${was[a as Attr]} \u2192 ${now[a as Attr]}`).join(", "); // what it was and is now
   lines.push(`${k.name}: ${grade.name}. ${g ? `Drilled ${g}.` : grade.points ? "" : "It learned a little, no more."}`.trim());
   if (capped) lines.push(`${k.name}'s ${capped} is as far as drills can take it. Levels will do the rest.`);
   if (spirits < 30 && grade.points > 0) lines.push(`${k.name}'s spirits are low, and it showed.`);

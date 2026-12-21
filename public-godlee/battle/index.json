@@ -203,7 +203,8 @@
  "rc-herder": {
   "file": "rc-herder.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-kiteboy": {
   "file": "rc-kiteboy.webp",

@@ -90,7 +90,7 @@ const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Make: "Choose what the workshop and the infirmary make each day from supplies.",
   Roads: GODLEE ? "Send a critter from the kennel off on a trip to find something rare or get better at something." : "Send a kith staying at Thornwick off alone to find something rare or learn a new move.",
   Book: "The Critter Book: every kind of critter in Haloria: where it lives, what it likes, and its story. Find them all!",
-  Buddies: "Equip a critter to Lee or a friend. It takes no party place: it fights in tandem beside its owner, who can order its moves.",
+  Buddies: "Equip a critter to Lee or a friend. It takes no party place: it fights right beside its owner, who can order its moves.",
   Kingdom: "The realms standing with the lighthouse. Build walls, choose who guards each one, and march on the Armada's forts.",
 };
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
@@ -321,19 +321,20 @@ export class BasePanel {
   }
 
   // ---- God Lee's critter buddies: each friend can carry one critter, which adds its move to theirs ----------
-  private buddyFriends(): string[] { return ["rhea", ...this.host.company().filter((id) => RECRUIT[id] && !this.host.game.kith[id])]; } // Lee equips a critter too
+  private buddyFriends(): string[] { return ["rhea", ...this.host.inParty().filter((id) => RECRUIT[id] && !this.host.game.kith[id])]; } // Lee and the friends travelling with him (a friend resting at home has no fights to bring a critter to)
   private buddyOf(id: string): string | undefined { const v = this.f[`buddy.${id}`]; return typeof v === "string" && v && this.host.game.kith[v] ? v : undefined; }
   private cycleBuddy(): void {
     const id = this.buddyFriends()[this.i]; if (!id) return;
     const g = this.host.game, taken = new Set(this.buddyFriends().filter((p) => p !== id).map((p) => this.buddyOf(p)).filter(Boolean));
-    const list = [undefined, ...Object.keys(g.kith).filter((k) => k !== "ash" && !taken.has(k))], now = this.buddyOf(id);
+    const list = [undefined, ...Object.keys(g.kith).filter((k) => k !== "ash")], now = this.buddyOf(id);
     const next = list[(list.indexOf(now) + 1) % list.length];
+    const from = next && taken.has(next) ? Object.keys(this.f).find((x) => x.startsWith("buddy.") && this.f[x] === next) : undefined; if (from) delete this.f[from]; // moved straight from another owner
     if (next) this.f[`buddy.${id}`] = next; else delete this.f[`buddy.${id}`];
-    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights in tandem beside them.` : `${this.name(id)} has no critter now.`; sfx.bump();
+    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights right beside them as a team.` : `${this.name(id)} has no critter now.`; sfx.bump();
   }
   private drawBuddies(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ids = this.buddyFriends(), g = this.host.game;
-    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `Critter: ${g.kith[this.buddyOf(id)!].name}` : "No critter" })), b, listW, fs, "No friends have joined yet.");
+    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `Critter: ${g.kith[this.buddyOf(id)!].name}` : "No critter" })), b, listW, fs, "Nobody yet.");
     const id = ids[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!id) return;
     let y = b.y;
     y += this.text(this.name(id), x, y, fs + 5, "#fff4dc", true, w).height + 4;
@@ -341,9 +342,10 @@ export class BasePanel {
     if (k) { const sk = critterSkills(k.id, k.species)[0], s = (SKILL_BOOK as Record<string, { name: string; note: string }>)[sk];
       y += this.text(`Critter: ${k.name} (${spName(k.species) ?? "critter"}, level ${k.level}).`, x, y, fs, "#e0c070", true, w).height + 4;
       const mv = critterSkills(k.id, k.species).map((m) => (SKILL_BOOK as Record<string, { name: string; note: string }>)[m]).filter(Boolean);
-      y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights in tandem. When ${this.name(id)} lands a good hit, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
-      if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name} (${m.note.replace(/\.$/, "")})`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
+      y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights right beside them as a team. When ${this.name(id)} lands a good hit, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+      if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name}: ${m.note.replace(/\.$/, "")}`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
     else y += this.text("No critter yet. Critters wait at the kennel until you give one to someone.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+    if (this.i === ids.length - 1) y += this.text("Only Lee and the friends travelling with him are listed: take a friend along (Menu > Party) to give them a critter.", x, y, fs - 2, "#a8c0d8", false, w).height + 6;
     this.text(say("Enter to choose the next critter. Equipped critters travel with their owner, so they can't train or breed until you take them back.", "Tap again to choose the next critter."), x, y + 4, fs - 2, "#9a8e78", false, w);
   }
 

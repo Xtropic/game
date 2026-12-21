@@ -49,8 +49,10 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
   for (const c of critters) {
     const owner = [...def.units, ...out].find((u) => u.side === "ally" && (u.id === c.owner || u.cast === c.owner)); if (!owner || def.units.some((u) => u.id === c.id)) continue;
     // beside its owner, a step behind and lower, so both can be seen; never on top of anyone else
-    const spots: [number, number][] = [[-14, 12], [-16, -10], [12, 14], [-26, 2]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
-    const at = spots.find((p) => [...taken, owner.at].every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 10)) ?? spots[0];
+    // in front of its owner (lower on the screen, so drawn over people, who are taller), clear of every other fighter
+    const spots: [number, number][] = [[10, 28], [-10, 30], [26, 24], [-26, 24], [16, 14], [-18, 14], [34, 4], [-32, 2]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
+    const clear = (gap: number) => spots.find((p) => [...taken, owner.at].every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > gap));
+    const at = clear(24) ?? clear(16) ?? spots[0];
     taken.push(at);
     out.push({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, at, hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, skills: critterSkills(c.id, c.species) });
   }

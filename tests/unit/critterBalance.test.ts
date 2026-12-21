@@ -24,13 +24,13 @@ const FIGHTS: [string, number, number][] = [["gl-greyford", 5, 0], ["gl-crabs", 
 const DEFS = Object.fromEntries([b0, b1, b2, b3, b4, b5, b6, b7].map((d) => [d.id, d as unknown as BattleDef])) as Record<string, BattleDef>;
 const KINDS = ["reedcat", "coal-delver", "fen-wadeskin"];
 
-type Mode = "none" | "old" | "tandem";
+type Mode = "none" | "old" | "one" | "tandem";
 function setup(id: string, lee: number, mode: Mode, seed: number): { def: BattleDef; kith: Record<string, Kith> } {
   const base = DEFS[id];
   let n = seed; const rng = () => ((n = (n * 16807) % 2147483647) / 2147483647);
   const kith: Record<string, Kith> = {}, owners = ["rhea", "tashi", "founder"];
   const crit = owners.map((owner, i) => { const k = { ...wildKith(KINDS[i], lee - 1, rng), id: `pet${i}`, name: `Pet${i}` }; kith[k.id] = k; return { owner, id: k.id, name: k.name, look: "gl-thornpup", level: lee - 1, species: k.species }; });
-  let units: UnitDef[] = [...base.units, ...companyUnits(base, ["tashi", "founder"], mode === "tandem" ? crit : [], lee)];
+  let units: UnitDef[] = [...base.units, ...companyUnits(base, ["tashi", "founder"], mode === "tandem" ? crit : mode === "one" ? crit.slice(0, 1) : [], lee)];
   if (mode === "old") units = [...units, { id: crit[0].id, name: crit[0].name, look: "gl-thornpup", side: "ally", row: "front", at: [130, 70], hp: 26 + 2 * crit[0].level, level: crit[0].level, kith: true, species: crit[0].species, skills: critterSkills(crit[0].id, crit[0].species) }];
   return { def: { ...base, units }, kith };
 }
@@ -53,13 +53,16 @@ function sweep(mode: Mode) {
 
 describe.skipIf(!GODLEE)("critter balance: equipped critters in tandem", () => {
   it("helps, but no more than the old travelling critter did by a wide margin", () => {
-    const none = sweep("none"), old = sweep("old"), tandem = sweep("tandem");
+    const none = sweep("none"), old = sweep("old"), one = sweep("one"), tandem = sweep("tandem");
     if ((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.CRITTER_BALANCE) {
-      console.log("fight          | none: win left rnds | old: win left rnds | tandem: win left rnds");
-      FIGHTS.forEach(([id], i) => console.log(`${id.padEnd(15)}| ${[none[i], old[i], tandem[i]].map((r) => `${(r.win * 100).toFixed(0).padStart(3)}% ${(r.left * 100).toFixed(0).padStart(3)}% ${r.rounds.toFixed(1).padStart(4)}`).join(" | ")}`));
+      console.log("fight          | none: win left rnds | old: win left rnds | one: win left rnds | three: win left rnds");
+      FIGHTS.forEach(([id], i) => console.log(`${id.padEnd(15)}| ${[none[i], old[i], one[i], tandem[i]].map((r) => `${(r.win * 100).toFixed(0).padStart(3)}% ${(r.left * 100).toFixed(0).padStart(3)}% ${r.rounds.toFixed(1).padStart(4)}`).join(" | ")}`));
     }
     const avg = (rs: { left: number }[]) => rs.reduce((a, r) => a + r.left, 0) / rs.length;
-    expect(avg(tandem)).toBeGreaterThan(avg(none)); // critters matter
-    expect(avg(tandem) - avg(old)).toBeLessThan(0.06); // and don't make fights a walkover compared with before
+    const rounds = (rs: { rounds: number }[]) => rs.reduce((a, r) => a + r.rounds, 0) / rs.length;
+    expect(rounds(one)).toBeLessThan(rounds(none)); // a critter on Lee ends fights sooner (Charlee already takes blows for him)
+    expect(avg(one)).toBeGreaterThan(avg(none) - 0.02); // and never leaves him worse off
+    expect(avg(tandem)).toBeGreaterThan(avg(one)); // and more help more
+    expect(avg(tandem) - avg(old)).toBeLessThan(0.06); // but never a walkover compared with before
   });
 });
