@@ -6,7 +6,9 @@ import data from "../../data/godlee/company.json";
 import SKILL_KIND from "../../data/battle/skills.json";
 import type { UnitDef } from "../battle/rules";
 import { CRITTERS } from "./critters";
-import { hasPaintedFig } from "../battle/painted";
+import { hasPaintedFig, paintedHeight } from "../battle/painted";
+/** Critters painted at least this tall (people are 54) carry their owner. */
+export const RIDE_HEIGHT = 34;
 import { SPECIES, familiesOf } from "../kith/kith";
 import type { Flags } from "../story/story";
 import { kennelBonus } from "./hq";
@@ -48,7 +50,8 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
   }
   for (const c of critters) {
     const owner = [...def.units, ...out].find((u) => u.side === "ally" && (u.id === c.owner || u.cast === c.owner)); if (!owner || def.units.some((u) => u.id === c.id)) continue;
-    // beside its owner, a step behind and lower, so both can be seen; never on top of anyone else
+    // a big critter carries its owner (they ride it); a smaller one stands beside them, a step behind and lower
+    if ((paintedHeight(c.look) ?? 0) >= RIDE_HEIGHT) { out.push({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, at: [owner.at[0], owner.at[1] + 1], hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, ride: true, skills: critterSkills(c.id, c.species) }); continue; }
     const spots: [number, number][] = [[-14, 12], [-16, -10], [12, 14], [-26, 2]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
     const at = spots.find((p) => [...taken, owner.at].every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 10)) ?? spots[0];
     taken.push(at);

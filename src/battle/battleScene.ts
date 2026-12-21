@@ -198,7 +198,9 @@ export class BattleScene implements Scene {
   }
 
   // ---------------- positions ----------------
-  private pos(u: Unit): [number, number] { const v = this.vis.get(u.id)!; return [u.at[0] + v.ox + v.kx, u.at[1] + v.oy - v.hop]; }
+  private pos(u: Unit): [number, number] { const v = this.vis.get(u.id)!, m = this.mount(u); return [u.at[0] + v.ox + v.kx, u.at[1] + v.oy - v.hop - (m ? (paintedHeight(lookKind(paintedLook(m.look, m.species) ?? m.look)) ?? 34) * 0.42 : 0)]; }
+  /** The big critter a fighter rides, while it is still in the fight. */
+  private mount(u: Unit): Unit | undefined { return GODLEE ? this.s.units.find((k) => k.ride && k.bonded === u.id && alive(k) && !this.vis.get(k.id)?.out) : undefined; }
   private top(u: Unit): number { const f = this.vform(u.id); return this.pos(u)[1] - (paintedHeight(lookKind(paintedLook(u.look, u.species) ?? "")) ?? LOOK_TOP[lookKind(u.look)] ?? 40) - (f === 4 ? 30 : f === 3 ? 16 : f === 2 ? 8 : 0); } // God Lee floats with a halo: markers go above it
   private dirOf(u: Unit): number { return u.side === "ally" ? 1 : -1; }
 
@@ -763,13 +765,15 @@ export class BattleScene implements Scene {
     g.drawImage(this.bg, 0, 0);
     if (this.shake > 0.05) g.translate((Math.random() - 0.5) * this.shake * k, (Math.random() - 0.5) * this.shake * k * 0.6);
     const s = this.s, T = this.time;
-    const order = s.units.filter((u) => !this.vis.get(u.id)!.out).sort((a, b) => this.pos(a)[1] - this.pos(b)[1]);
+    const depth = (u: Unit) => { const m = this.mount(u); return m ? this.pos(m)[1] + 0.5 : this.pos(u)[1]; }; // a rider is drawn on top of its mount
+    const order = s.units.filter((u) => !this.vis.get(u.id)!.out).sort((a, b) => depth(a) - depth(b));
     for (const u of order) {
       const v = this.vis.get(u.id)!, [x, y] = this.pos(u);
       const lk = lookKind(u.look);
       const paint = paintedLook(u.look, u.species);
       const flip = paint ? (u.side === "foe" ? !v.flee : v.flee) : lk === "ash" ? v.flee : lk === "loftbuck" ? (u.side === "foe" ? !v.flee : v.flee) : lk === "reedcat" || lk === "gull" ? v.flee : u.side === "foe" ? !v.flee : v.flee;
       const pose = { t: T + x * 0.1, run: v.pose === "run" ? v.run : 0, lunge: v.pose === "lunge", brace: v.pose === "brace" || v.pose === "guard" || (this.qte?.mode === "brace" && this.qte.target === u.id), bow: v.pose === "aim" && u.look === "archer" ? 1 : undefined, cast: v.pose === "cast" || v.pose === "aim" && u.look !== "archer" || v.pose === "cheer", shout: v.pose === "cheer", flash: v.flash, flip, fall: v.fall };
+      if (this.mount(u)) (pose as { noShadow?: boolean }).noShadow = true; // a rider casts no shadow of its own on its mount
       g.save(); g.globalAlpha = v.fade;
       const form = this.vform(u.id), building = !form && s.spark?.hero === u.id && s.spark.stage === 1 && s.spark.meter >= 100;
       const st = u.states ?? {}, lift = (st.airborne ? 12 + Math.sin(T * 4) * 1.5 : 0) + (form === 3 ? 4 + Math.sin(T * 2.5) : form === 4 ? 10 + Math.sin(T * 1.6) * 2 : 0), wob = st.wobbly ? Math.sin(T * 9) * 1.6 : 0;
