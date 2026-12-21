@@ -35,13 +35,13 @@ describe("God Lee: frost, glue and the council", () => {
   it("one council call a fight: calling one spends them all", () => {
     const s = fight({ "council.marisol": 1, "council.panic": 1 });
     expect(skillsFor(s, unit(s, "rhea"), book)).toEqual(expect.arrayContaining(["council.marisol", "council.panic"]));
-    act(s, book, lee(s), "council.marisol", "tp1", [], seeded(4));
+    act(s, book, lee(s), "council.marisol", "rhea", [], seeded(4)); // all-foe calls have no target step since audit 14 #13: Lee picks himself
     expect(s.units.filter((u) => u.side === "foe" && u.hp > 0).every((u) => u.states?.wet)).toBe(true);
     expect(skillsFor(s, unit(s, "rhea"), book).some((k) => k.startsWith("council."))).toBe(false);
   });
   it("Charlee's health grows with Lee's level", () => {
     const a = fight({}, { rhea: 1 }), b = fight({}, { rhea: 11 });
-    expect(unit(b, "ash").maxHp - unit(a, "ash").maxHp).toBe(30);
+    expect(unit(b, "ash").maxHp - unit(a, "ash").maxHp).toBe(20); // 2 a level since audit 14 #16 (at 3 he out-healthed Lee)
   });
 });
 
