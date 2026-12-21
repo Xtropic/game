@@ -2,6 +2,9 @@
  "expeditions": [
   {
    "id": "quarry-ledges",
+   "cards": [
+    "{name} has found the wobbly step. It sat on it, on purpose."
+   ],
    "name": "The quarry ledges",
    "land": "puddlebrook",
    "days": 2,
@@ -21,6 +24,9 @@
   },
   {
    "id": "sky-trail",
+   "cards": [
+    "{name} is halfway up, and has eaten the herder's lunch."
+   ],
    "name": "The sky trail",
    "land": "cloudspire",
    "days": 2,
@@ -40,6 +46,10 @@
   },
   {
    "id": "hammer-yards",
+   "cards": [
+    "{name} pulled its first cart all by itself. Big Ada cheered so loudly a chimney shook.",
+    "{name} has made friends with a wheelbarrow."
+   ],
    "name": "The hammer yards",
    "land": "clanghammer",
    "days": 3,
@@ -58,6 +68,10 @@
   },
   {
    "id": "tide-pools",
+   "cards": [
+    "{name} got a fright from its own reflection, then said sorry to it.",
+    "{name} is staring down a very stubborn limpet. The limpet is winning."
+   ],
    "name": "The tide pools",
    "land": "tidewhistle",
    "days": 3,
@@ -76,6 +90,10 @@
   },
   {
    "id": "hot-springs",
+   "cards": [
+    "{name} has fallen asleep in the mud with only its nose showing.",
+    "{name} was asked to leave the soup kitchen. Twice."
+   ],
    "name": "The hot springs",
    "land": "emberglen",
    "days": 3,
@@ -94,6 +112,11 @@
   },
   {
    "id": "dune-run",
+   "cards": [
+    "{name} is learning the stars. It barks at the bright ones.",
+    "{name} slid down a dune by accident, then nine more times on purpose.",
+    "The caravan let {name} walk at the very front today."
+   ],
    "name": "The dune run",
    "land": "sunmarch",
    "days": 4,
@@ -112,6 +135,11 @@
   },
   {
    "id": "ice-lake",
+   "cards": [
+    "{name} has worked out how to skate. It has not worked out how to stop.",
+    "{name} built a snow critter and won't let anyone near it.",
+    "Grandmother Oyun says {name} snores in tune."
+   ],
    "name": "The frozen lake",
    "land": "frostmoor",
    "days": 4,

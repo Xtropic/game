@@ -593,5 +593,33 @@
   "rig": "beast",
   "h": 34,
   "left": true
+ },
+ "canopy-crier": {
+  "file": "canopy-crier.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "echo-buck": {
+  "file": "echo-buck.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "hearthdrum": {
+  "file": "hearthdrum.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "roarcat": {
+  "file": "roarcat.webp",
+  "rig": "beast",
+  "h": 34
+ },
+ "thunder-runner": {
+  "file": "thunder-runner.webp",
+  "rig": "beast",
+  "h": 34
  }
 }

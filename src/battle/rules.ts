@@ -67,6 +67,8 @@ export interface BattleDef { id: string; name: string; backdrop: string; intro: 
   mustBurst?: boolean;
   /** A boss fight: no nerve rout, it ends only when the boss's side is down. */
   boss?: boolean;
+  /** God Lee: the foes' health and blows times this, instead of the usual boost (League rings). */
+  tough?: number;
   /** God Lee's hands-on tutorials: a friend's prompt for each step (see Coach), and things put in the pack for this fight only. */
   coach?: Coach; pack?: Record<string, number>; }
 
@@ -247,7 +249,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
     return { ...u, species: u.species ?? owned?.species, temperament: u.temperament ?? (u.id === "ash" ? undefined : owned?.temperament) /* Charlee has no critter personality */, hp, maxHp: max, level, stats, weapon: kit ? weaponPower(kit) : 1, gearTiming: kit ? gearTiming(kit) : 1, stunned: false, guardedBy: null, covered: false, calm: 0, calmed: false, soothe: 0, gone: false, steady: false, intent: null };
   });
   if (GODLEE) for (const u of units) if (u.id === "ash" && u.side === "ally") { u.benched = true; u.gone = true; } // Mathew 21 Dec: Charlee isn't in battles unless Lee is in real trouble
-  if (GODLEE && !def.practice && !(def as { coach?: unknown }).coach) { const wild = /^gl-wild-/.test(def.id ?? ""), hp = wild ? FOES.wild : FOES.hp, hitK = wild ? FOES.wild : FOES.hit; for (const u of units) if (u.side === "foe") { u.maxHp = Math.round(u.maxHp * hp); u.hp = u.maxHp; u.weapon *= hitK; } } // Mathew 21 Dec: "Make fights harder" (tutorial and practice fights stay as written)
+  if (GODLEE && !def.practice && !(def as { coach?: unknown }).coach) { const id = def.id ?? "", own = id.startsWith("gl-wild-") ? FOES.wild : (def.tough ?? 0), hp = own || FOES.hp, hitK = own || FOES.hit; for (const u of units) if (u.side === "foe") { u.maxHp = Math.round(u.maxHp * hp); u.hp = u.maxHp; u.weapon *= hitK; } } // Mathew 21 Dec: "Make fights harder" (tutorial and practice fights stay as written)
   const nerve = muster(units);
   foeKits(units, book);
   const s: BattleState = { def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries({ ...pack, ...Object.fromEntries(Object.entries(def.pack ?? {}).map(([k, n]) => [k, (pack[k] ?? 0) + n])) }).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council" || (GODLEE && book[k]?.kind === "heal")))), used: {}, early: [], firstStrike: false };
@@ -263,7 +265,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
 // God Lee: friends who come along must be worth bringing, so foes grow hardier for a bigger party but hit only a little harder
 /** God Lee: how much hardier and harder-hitting every story foe is than written (tuned in tests/unit/critterBalance.test.ts:
  *  careful play wins nearly always, careless play can lose). */
-export const FOES = { hp: 2.2, hit: 2.4, wild: 1.3 }; // wild critter fights (befriending, often Lee alone early on) only a little harder
+export const FOES = { hp: 2.2, hit: 2.4, wild: 1.3 }; // wild critter fights (befriending, often Lee alone early on) only a little harder; League rings set their own (BattleDef.tough)
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
 export const TANDEM = { hp: 0.08, hit: 0.05, more: 1.2, nerve: 0.14 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
