@@ -15,12 +15,10 @@ import { MINIGAMES, RANK_NAMES } from "../edition/minigames";
 interface Entry { title: string; text: string; dim?: boolean; }
 interface Tab { name: string; empty: string; entries: Entry[]; /** A picture page (Lee's map): image layers, bottom first. */ image?: string[]; /** Fog over the lands Lee can't reach yet, laid over the first image. */ fog?: Texture; }
 
-/** Partner and form moves that also count as reactions in the Combo Book. */
+/** Moves that also count as reactions in the Combo Book (Charlee's Ear Glide Drop is how he hits back when he saves Lee). */
 const EXTRA_COMBOS: { name: string; science: string }[] = [
   { name: "Mirror Bounce", science: "A mirror reflects light at the same angle it arrives. Lee's Spark does it to a blow." },
-  { name: "Sniff!", science: "A dog's nose has hundreds of millions of scent sensors; ours has about five or six million." },
   { name: "Ear Glide Drop", science: "Spread wide, Charlee's ears add drag and slow his fall, like a parachute." },
-  { name: "Fetch!", science: "Take away the tool and the job can't be done. Simple." },
 ];
 
 export class NotesPanel {

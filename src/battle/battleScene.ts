@@ -575,13 +575,16 @@ export class BattleScene implements Scene {
         const v = this.vis.get(e.id)!, foe = unit(this.s, e.id).side === "foe"; v.pose = "down";
         this.co2.push((function* (self: BattleScene): Co { yield* self.frames(0.38, (p) => { v.fall = p; }); if (!foe) return; yield 0.35; yield* self.frames(0.6, (p) => { v.fade = 1 - p; }); v.out = true; })(this));
       } else if (e.t === "rescue") { // Charlee runs in from the side to save Lee
+        this.saving = true;
         const v = this.vis.get(e.id)!; v.out = false; v.fade = 1; v.ox = -120; v.pose = "run"; sfx.join?.();
         this.banner = { text: `${PARTNER.toUpperCase()} TO THE RESCUE!`, t: 0, good: true };
         if (GODLEE && !this.game.flags["coach.rescue"]) { this.rescueTip = true; this.coachOffered.add("rescue"); } // first time: say what just happened
-        yield* this.moveTo(e.id, unit(this.s, e.id).at[0], unit(this.s, e.id).at[1], 0.6); v.pose = "idle";
+        yield* this.moveTo(e.id, unit(this.s, e.id).at[0], unit(this.s, e.id).at[1], 0.5); v.pose = "brace"; yield 0.45; // in front of Lee long enough to be seen
+        const foe = this.s.units.find((x) => x.id === e.foe); if (foe && alive(foe)) { const [fx, fy] = this.pos(foe); yield* this.moveTo(e.id, fx - 26, fy + 6, 0.35); v.pose = "lunge"; }
       } else if (e.t === "bolt") {
+        this.saving = false;
         const u = unit(this.s, e.id), v = this.vis.get(e.id)!; v.flee = true; this.co2.push(this.moveTo(u.id, u.at[0] - 140, u.at[1], 0.8));
-        this.addFx({ kind: "grade", x: this.pos(u)[0], y: this.top(u), text: `${u.name} bolts`, col: "#c8b8a8", dur: 1.1, size: 6 });
+        this.addFx({ kind: "grade", x: this.pos(u)[0], y: this.top(u), text: GODLEE && u.id === "ash" ? "Back to the side!" : `${u.name} bolts`, col: "#c8b8a8", dur: 1.1, size: 6 });
       } else if (e.t === "heal" || e.t === "steady") {
         const t = unit(this.s, e.target), [x, y] = this.pos(t);
         if (e.amt) this.addFx({ kind: "num", x, y: this.top(t) + 8, text: "+" + e.amt, col: "#a8e89a", dur: 1 });
@@ -662,6 +665,8 @@ export class BattleScene implements Scene {
   private coachShown = "";
   private coachOffered = new Set<string>();
   private rescueTip = false;
+  /** Charlee's save plays at normal speed whatever the battle speed setting, so it can be seen. */
+  private saving = false;
   /** Which first-time prompt each move answers. */
   private coachKind(k: string): string | undefined {
     const kind = this.book[k]?.kind;
@@ -766,7 +771,7 @@ export class BattleScene implements Scene {
       if (GODLEE && this.losses >= 2 && !this.autoTiming) { // a kid who keeps mistiming gets a hand, and is told how to get more
         this.autoTiming = true;
         this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Tough one! Auto timing is on", col: "#ffe39a", dur: 3, size: 9 });
-        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} switches it back off. Menu > Settings > Difficulty: Story makes every fight gentler.`, col: "#f2e3c4", dur: 3.4, size: 5 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} turns it off. For gentler fights: Menu > Settings > Story.`, col: "#f2e3c4", dur: 3.4, size: 5 });
       }
       return;
     }
@@ -811,7 +816,7 @@ export class BattleScene implements Scene {
     } else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
 
     // the battle speed setting hurries the animations along, but never a timing ring
-    if (!this.qte) { dt *= settings.get("battleSpeed"); this.dt = dt; }
+    if (!this.qte) { if (!this.saving) dt *= settings.get("battleSpeed"); this.dt = dt; }
     // coroutines
     this.co2 = this.co2.filter((c) => !c.next().done);
     if (this.co) {

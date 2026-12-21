@@ -77,7 +77,7 @@ export function roundBattle(t: Tourney, round: number, team: Kith[], rng: () => 
     id: `tourney-${t.id}-${round}`, name: `${t.name}: ${r.name.toLowerCase()}`, backdrop: GODLEE ? ({ cloudspire: "scree", clanghammer: "scree", emberglen: "fire", frostmoor: "snow" } as Record<string, string>)[t.land] ?? "meadow" : t.land === "millcities" ? "road" : t.land === "north" ? "snow" : "meadow",
     intro: [`${t.name}, ${r.name.toLowerCase()}. ${r.foes.map((x) => x.name).join(" and ")} come${r.foes.length > 1 ? "" : "s"} into the ring.`,
       ...(last && t.rival ? [t.rival.before] : []),
-      round === 0 ? "Your kith fight for themselves here; no handler steps over the rope. Run, and you forfeit." : last ? "Win this and the rank is yours." : "What's left of their strength carries into the next round."],
+      round === 0 ? GODLEE ? "Only critters in the ring: Lee calls the moves from behind the rope. Run away, and he's out of the contest." : "Your kith fight for themselves here; no handler steps over the rope. Run, and you forfeit." : last ? "Win this and the rank is yours." : "What's left of their strength carries into the next round."],
     units: [...team.slice(0, 3).map((k, i) => kithUnit(k, ALLY_AT[i])), ...foes],
     ...(t.tough ? { tough: t.tough } : {}),
     won: last ? "Champions" : `Through the ${r.name.toLowerCase()}`, lost: "Out of the ring",

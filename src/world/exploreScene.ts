@@ -745,6 +745,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (have.includes(id) || id === "rhea" || id === "corran" && f.hero === "corran") continue;
       have.push(id);
       if (!quiet && id !== "ash") this.joins.push(joinerFor(id, game.kith, this.story.cast));
+      if (GODLEE && game.kith[id] && id !== "ash" && !equippedOf(f, "rhea") && !f["buddy.first"]) { f["buddy.first"] = true; f["buddy.rhea"] = id; } // Lee's first critter goes with him straight away
       if (GODLEE && !quiet && game.kith[id] && id !== "ash" && (!LORE.named[id] || id === "gl-starter") && !f[`named.${id}`]) this.nameQueue.push(id); // Lee names a new critter once its card has been seen
     }
     f.company = have.join(",");
@@ -1089,7 +1090,7 @@ export class ExploreScene implements Scene, StoryHost {
     const name = k.name.toLowerCase();
     if (GODLEE) { // Lee's words, his treats, and the critter keeps its Haloria name
       gift.name = k.name;
-      const treats: [string, string][] = [["a fishy biscuit", "dried fish"], ["a beetle cake", "beetle cake"], ["a lick of salt", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
+      const treats: [string, string][] = [["some dried fish", "dried fish"], ["a beetle cake", "beetle cake"], ["a salt lick", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
         ["a strip of kelp", "kelp"], ["sticky dates", "dates"], ["a clump of cave moss", "cave moss"], ["sweet hay", "sweet hay"], ["root mash", "root mash"], ["a cloudfruit", "cloudfruit"]]; // one each family likes best (kith/befriend.ts FOOD)
       const right = foodFor(k.species!), others = treats.filter((t) => t[1] !== right).sort(() => this.rng() - 0.5), offers = [treats.find((t) => t[1] === right) ?? treats[3], ...others].slice(0, 4).sort((p, q) => p[0].localeCompare(q[0]));
       const joinSteps = (label: string): Step[] => [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: equip it to Lee or a friend.` }];
@@ -1097,7 +1098,7 @@ export class ExploreScene implements Scene, StoryHost {
       const offer = (go: number, list: [string, string][], r: number): Step => ({ choose: go === 1 ? `Offer the ${name} a treat?` : `One more try?`, options: [
         ...list.map(([label, food]) => ({ label: `Hold out ${label}`, do: r < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0) + (go === 2 ? 0.1 : 0)
           ? joinSteps(label)
-          : go === 1 ? [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and backs off a step. But it's still watching. Maybe it likes something else.` }, offer(2, list.filter((t) => t[0] !== label), this.rng())]
+          : go === 1 ? [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and backs off a step. ${food === right ? "It loves that, but it's still too shy to come close. Try again!" : "But it's still watching. Maybe it likes something else."}` }, offer(2, food === right ? list : list.filter((t) => t[0] !== label), this.rng())]
           : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and trots off into the grass. Maybe next time.` }] })),
         { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },
       ] });

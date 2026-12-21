@@ -32,7 +32,7 @@ const FRONT: [number, number][] = [[112, 104], [100, 122], [124, 86]], BACK: [nu
 /** The critter someone has equipped (flag buddy.<owner>; "rhea" is Lee), if it is still Lee's. */
 export const equippedOf = (f: Flags, owner: string): string | undefined => { const v = f[`buddy.${owner}`]; return typeof v === "string" && v ? v : undefined; };
 /** Who a critter is equipped to, if anyone. */
-export const ownerOf = (f: Flags, critter: string): string | undefined => Object.keys(f).find((k) => k.startsWith("buddy.") && f[k] === critter)?.slice(6);
+export const ownerOf = (f: Flags, critter: string): string | undefined => Object.keys(f).find((k) => k.startsWith("buddy.") && k !== "buddy.first" && f[k] === critter)?.slice(6);
 /** A critter equipped to someone in the fight (Mathew 21 Dec: critters are attached to their owner, not party members). */
 export interface Equipped { owner: string; id: string; name: string; look: string; level: number; species: string; compat?: number; }
 /** Battle units for travelling recruits, and each fighter's equipped critter. Recruits fight with their own attributes
