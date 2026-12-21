@@ -322,7 +322,7 @@ export class BasePanel {
     const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
     let y = b.y;
     // Lee's map of Haloria: gold for the lighthouse's realms, red for the Armada's, a ring round the one picked, an arrow for a march
-    const mw = Math.min(w, 560), mh = Math.round(mw * 0.708);
+    const mw = Math.round(Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = Math.round(mw * 0.708); // leave room below for the realm and what to do there
     if (KINGDOM_MAP) {
       const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp);
       const g = new Graphics(), at = (id: string): [number, number] => [x + (MAP_AT[id]?.[0] ?? 0.5) * mw, y + (MAP_AT[id]?.[1] ?? 0.5) * mh];

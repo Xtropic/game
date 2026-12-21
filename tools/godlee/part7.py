@@ -193,7 +193,7 @@ def add(G):
         fade("Night. The grey lighthouse."),
         sett(light="night"),
         n("Nobody talks much. Daddy makes everybody tea. It is terrible tea. Everybody drinks it."),
-        say("jude", "Never trusted the fellow, Mummy."),
+        say("jude", "Never trusted that Kade fellow, Mummy. Shifty eyebrows."),
         say("mum", "Jude."),
         say("jude", "A pretend smile. A gentleman can always tell."),
         iff({"flag": "glWentWithKade"}, [

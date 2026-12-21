@@ -17034,7 +17034,7 @@
    },
    {
     "say": "",
-    "text": "Next, Mr Pottle. He doesn't throw his lantern. He ties it to a balloon, lets go of the lantern, and floats gently up on tiptoe holding the balloon instead."
+    "text": "Next, Mr Pottle. He doesn't throw his lantern. He ties his lantern to a big balloon, lets go of the wrong string, and floats gently up on tiptoe holding the balloon. His lantern drifts up on its own."
    },
    {
     "say": "",
@@ -17112,7 +17112,7 @@
    },
    {
     "say": "",
-    "text": "Charlee throws his head back and joins in. Somewhere in the crowd, someone small gives a very satisfied little chuckle."
+    "text": "Charlee throws his head back and joins in. The whole square goes quiet, apart from a seagull."
    },
    {
     "mood": "tension"
@@ -26771,7 +26771,7 @@
    },
    {
     "say": "jude",
-    "text": "\"Never trusted the fellow, Mummy.\""
+    "text": "\"Never trusted that Kade fellow, Mummy. Shifty eyebrows.\""
    },
    {
     "say": "mum",
@@ -33385,7 +33385,7 @@
   "story.tock.2": [
    {
     "say": "tock",
-    "text": "\"That engine hadn't turned in a month. You got it going with a bucket and a brain.\""
+    "text": "\"That engine hadn't turned in a month. You got it going with a pipe for a lever and a lot of brain.\""
    },
    {
     "say": "tock",
@@ -33433,7 +33433,7 @@
   "story.flick.4": [
    {
     "say": "flick",
-    "text": "\"You're the one who raced Kade round the docks! I've been practising ever since.\""
+    "text": "\"You're the one who raced Kade round the spire! I've been practising ever since.\""
    },
    {
     "say": "flick",
@@ -33477,7 +33477,7 @@
   "story.gale.6": [
    {
     "say": "",
-    "text": "A sailor in a patched grey coat is waiting by the door. The grey badge has been unpicked from the collar."
+    "text": "A sailor in a patched grey coat is waiting on the grass by the path. The grey badge has been unpicked from the collar."
    },
    {
     "say": "gale",
@@ -33499,7 +33499,7 @@
   "story.gale.7": [
    {
     "say": "",
-    "text": "A sailor in a patched grey coat is waiting by the door. The grey badge has been unpicked from the collar."
+    "text": "A sailor in a patched grey coat is waiting on the grass by the path. The grey badge has been unpicked from the collar."
    },
    {
     "say": "gale",
@@ -33521,7 +33521,7 @@
   "story.bjarki.8": [
    {
     "say": "bjarki",
-    "text": "\"I had the Gloom sniffles! I sneezed my hat into the hot spring. Twice!\""
+    "text": "\"I had the grey sniffles! I sneezed my hat into the hot spring. Twice!\""
    },
    {
     "say": "bjarki",
@@ -33635,7 +33635,7 @@
   "story.fenwick.13": [
    {
     "say": "",
-    "text": "A trooper in grey stands to attention by the door. There is a daisy tied to her baton."
+    "text": "A trooper in grey stands to attention on the grass by the path. There is a daisy tied to her baton."
    },
    {
     "say": "fenwick",
