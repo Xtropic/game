@@ -576,5 +576,23 @@
   "rig": "beast",
   "h": 28,
   "left": true
+ },
+ "emberglow": {
+  "file": "emberglow.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "glowskin": {
+  "file": "glowskin.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "warhorn": {
+  "file": "warhorn.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
  }
 }
