@@ -53,17 +53,22 @@ export interface BaseHost {
   partyRoom(): number;
   /** Rhea attends a kith's drill in person: the drill's mini game plays, then `done` gets what came of it. */
   attend(k: Kith, d: Drill, done: (o: Outcome) => void): void;
+  /** God Lee: a friend's attributes as a garrison officer. */
+  officer?(id: string): Attrs;
+  /** God Lee: Lee leads a kingdom battle himself (closes the ledger); `done` gets the result. */
+  lead?(realm: string, attack: boolean, done: (won: boolean) => void): void;
 }
 
 import { GODLEE } from "../edition/edition";
+import { MARCH_COST, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, defence, garrisonOf, kingdomOpen, marchOf, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
 import { critterName } from "../edition/critters";
 /** A kind of critter as the player knows it: its Haloria name in God Lee. */
 const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
-const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads"] as const;
+const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads", "Kingdom"] as const;
 // God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
-const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Pens", "Train"] : ALL_TABS;
+const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Train", "Roads"] : ALL_TABS.filter((t) => t !== "Kingdom");
 /** What each page is called on screen, and what it is for, in plain words. */
-const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: "Expeditions" };
+const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom" };
 const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Party: "Choose who travels with Rhea. Everyone you leave behind waits at Thornwick, where you can give them a job.",
   Works: "Build and improve Thornwick's buildings. Each one opens new jobs and new things to make.",
@@ -73,6 +78,7 @@ const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Train: "Look after the kith staying here and train them. Attend a drill yourself to play it, or set a daily drill for the keeper.",
   Make: "Choose what the workshop and the infirmary make each day from supplies.",
   Roads: "Send a kith staying at Thornwick off alone to find something rare or learn a new move.",
+  Kingdom: "The realms standing with the lighthouse. Build walls, choose who guards each one, and march on the Armada's forts.",
 };
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -86,7 +92,7 @@ export class BasePanel {
   private tab = 0;
   private i = 0;
   private part = 0; // pens: which of feed/pen/work; forge: branch choice
-  private sub: "list" | "part" | "branch" | "road" | "train" = "list";
+  private sub: "list" | "part" | "branch" | "road" | "train" | "realm" = "list";
   private mate = 0; // pens: index among the other kith here
   private msg = "";
   private w = 800;
@@ -138,6 +144,10 @@ export class BasePanel {
       const n = Math.max(1, this.host.kithHere().length);
       if (up || left) this.part = (this.part + n - 1) % n; else if (down || right) this.part = (this.part + 1) % n;
       else if (ok) this.sendOff(); else if (back) this.sub = "list";
+    } else if (this.sub === "realm") {
+      const acts = this.realmActs(); const m = Math.max(1, acts.length);
+      if (up) this.part = (this.part + m - 1) % m; else if (down) this.part = (this.part + 1) % m;
+      else if (ok || left || right) acts[this.part]?.do(left ? -1 : 1); else if (back) this.sub = "list";
     } else if (this.sub === "branch") {
       const k = KEEPSAKES[this.host.armed()[this.i]]; const m = k?.branches.length ?? 0;
       if (up) this.part = (this.part + m - 1) % Math.max(1, m); else if (down) this.part = (this.part + 1) % Math.max(1, m);
@@ -162,6 +172,7 @@ export class BasePanel {
       case "Pens": return this.host.kithHere().length;
       case "Train": return this.host.kithHere().length;
       case "Roads": return EXPEDITIONS.length;
+      case "Kingdom": return this.realms().length;
       default: return this.makeRows().length;
     }
   }
@@ -204,6 +215,7 @@ export class BasePanel {
       }
       case "Pens": if (this.host.kithHere()[this.i]) { this.sub = "part"; this.part = 0; } return;
       case "Train": if (this.host.kithHere()[this.i]) { this.sub = "train"; this.part = 0; } return;
+      case "Kingdom": if (this.realms()[this.i]) { if (this.realmActs().length) { this.sub = "realm"; this.part = 0; } else { this.msg = "Nothing to do here yet."; sfx.bump(); } } return;
       case "Roads": {
         if (!this.host.kithHere().length) { this.msg = "No kith are staying at Thornwick to send."; sfx.bump(); return; }
         this.sub = "road"; this.part = 0; return;
@@ -234,6 +246,67 @@ export class BasePanel {
     if (!c.ok) { this.msg = c.why ?? ""; this.sub = "list"; sfx.bump(); return; }
     const out = reforge(l, opts); g.gear = { ...g.gear, [id]: out.loadout }; g.coin -= out.cost; this.sub = "list";
     this.msg = `Reforged for ${out.cost} coin: ${weaponName(id, out.loadout)}.`; sfx.pickup();
+  }
+
+  // ---- God Lee's kingdom (src/edition/kingdom.ts) ----------------------------------------------------------
+  private realms(): Realm[] { return REALMS.filter((r) => r.fort ? r.next.some((n) => owner(this.f, n) === "lee" || REALM[n].fort === undefined && owner(this.f, n) === "grey") : owner(this.f, r.id) !== "far"); }
+  /** Friends who could guard a realm: at the lighthouse, not travelling, not guarding somewhere else. */
+  private guards(realm: string): string[] {
+    const elsewhere = new Set(REALMS.filter((r) => r.id !== realm).map((r) => garrisonOf(this.f, r.id)).filter(Boolean));
+    return this.host.staying().filter((id) => !elsewhere.has(id));
+  }
+  private realmActs(): { label: string; note: string; do: (dir: number) => void }[] {
+    const r = this.realms()[this.i]; if (!r || !kingdomOpen(this.f)) return [];
+    const f = this.f, g = this.host.game, own = owner(f, r.id), m = marchOf(f), out: { label: string; note: string; do: (dir: number) => void }[] = [];
+    if (own === "lee") {
+      const w = wallOf(f, r.id), cost = WALL_COST[w + 1];
+      out.push({ label: cost ? `Build walls (level ${w + 1}): ${cost} coin` : "Walls: as strong as they get", note: "Walls make a realm much harder to take.", do: () => {
+        if (!cost) { this.msg = "The walls are as strong as they get."; return; }
+        if (g.coin < cost) { this.msg = `Walls cost ${cost} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
+        g.coin -= cost; f[`kd.wall.${r.id}`] = w + 1; sfx.pickup(); this.msg = `${r.name} has level ${w + 1} walls.`; } });
+      const list = [undefined, ...this.guards(r.id)], now = garrisonOf(f, r.id);
+      out.push({ label: `On guard: ${now ? this.name(now) : "nobody"}`, note: "A friend on guard leads the defence. They stop working at the lighthouse while they guard.", do: (dir) => {
+        const k = list.indexOf(now), next = list[(k + (dir < 0 ? list.length - 1 : 1)) % list.length];
+        if (next) f[`kd.garrison.${r.id}`] = next; else delete f[`kd.garrison.${r.id}`];
+        this.msg = next ? `${this.name(next)} guards ${r.name}.` : `Nobody guards ${r.name} now.`; sfx.bump(); } });
+      if (m && m.to === r.id && this.host.lead) out.push({ label: "Lead the defence yourself", note: "Fight the battle now, with every company you have.", do: () => {
+        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won); }); } });
+    } else if (own === "grey" && canAttack(f, r.id)) {
+      const best = this.guards(r.id).map((id) => ({ id, p: attackOdds(f, r.id, this.host.officer?.(id)) })).sort((a, b) => b.p - a.p)[0];
+      if (this.host.lead) out.push({ label: `March on it, Lee leading: ${MARCH_COST} coin`, note: "An army battle: you command every company.", do: () => {
+        if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
+        g.coin -= MARCH_COST; const lead = this.host.lead!; this.close();
+        lead(r.id, true, (won) => { const res = attackResult(this.host.game.flags, r.id, won); this.host.game.coin += res.coin; this.host.game.flags["kd.lastNews"] = res.line; }); } });
+      if (best) out.push({ label: `Send ${this.name(best.id)} to take it: ${MARCH_COST} coin (${Math.round(best.p * 100)}% chance)`, note: "Settled at once, without Lee.", do: () => {
+        if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
+        g.coin -= MARCH_COST; const res = attackResult(f, r.id, this.host.rng() < best.p); g.coin += res.coin; this.msg = res.line; sfx.bump(); } });
+    }
+    return out;
+  }
+  private drawKingdom(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
+    const f = this.f, rs = this.realms(), m = marchOf(f);
+    const word = (id: string) => (owner(f, id) === "lee" ? `Ours${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${this.name(garrisonOf(f, id)!)}` : ""}` : canAttack(f, id) ? "Armada · can march on it" : "Armada");
+    this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No realms stand with the lighthouse yet.");
+    const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
+    let y = b.y;
+    y += this.text(r.name, x, y, fs + 5, "#fff4dc", true, w).height + 4;
+    y += this.text(r.blurb, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
+    if (!kingdomOpen(f)) { this.text("Lee is far from home just now. The realms look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
+    if (owner(f, r.id) === "lee") {
+      y += this.text(`Sends ${r.income} coin a day. Defence ${Math.round(defence(f, r.id, garrisonOf(f, r.id) ? this.host.officer?.(garrisonOf(f, r.id)!) : undefined))}.`, x, y, fs - 1, "#b8d0a0", false, w).height + 4;
+      if (m && m.to === r.id) y += this.text(`The Armada from ${REALM[m.from].name} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
+    } else y += this.text(`Held by the Armada: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Free it and it sends ${r.income} coin a day.` : "Lee needs a realm next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
+    y += 6;
+    const acts = this.realmActs();
+    acts.forEach((a, k) => {
+      const on = this.sub === "realm" && k === this.part;
+      if (on) this.view.addChild(new Graphics().roundRect(x - 6, y - 3, w, fs + 10, 5).fill({ color: 0x5a4018, alpha: 0.9 }));
+      y += this.text(a.label, x, y, fs, on ? "#fff4dc" : "#e8dcc0", on, w).height + 2;
+      if (on) y += this.text(a.note, x + 10, y, fs - 2, "#bfae8e", false, w - 10).height;
+      y += 8;
+    });
+    if (acts.length && this.sub !== "realm") this.text(say("Enter to choose what to do here.", "Tap again to choose what to do here."), x, y, fs - 2, "#9a8e78", false, w);
+    if (f["kd.lastNews"]) this.text(String(f["kd.lastNews"]), x, b.y + b.h - fs * 3, fs - 2, "#cfe8b0", false, w);
   }
 
   private sendOff(): void {
@@ -391,6 +464,7 @@ export class BasePanel {
       case "Pens": this.drawPens(body, listW, fs); break;
       case "Train": this.drawTrain(body, listW, fs); break;
       case "Roads": this.drawRoads(body, listW, fs); break;
+      case "Kingdom": this.drawKingdom(body, listW, fs); break;
       default: this.drawMake(body, listW, fs);
     }
     const listKids = this.view.children.filter((c) => c.label === "band");

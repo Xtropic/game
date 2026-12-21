@@ -48,6 +48,45 @@ SPOTS = [
 ]
 FOE_AT = [[168, 96], [196, 120], [224, 102]]
 
+# The Critter League: five rings, one rank each. A critter enters the ring of the rank just above its own.
+RANKS = ["Unranked", "Grub", "Sprout", "Flyer", "Champion", "Legend"]
+def F(species, level, name): return dict(species=species, level=level, name=name)
+RINGS = [
+    dict(id="puddle-show", name="The Puddlebrook Pet Show", where="Puddlebrook green", land="puddlebrook", map="gl-puddlebrook", needs=0, gives=1, fee=5, size=2,
+         blurb="Mrs Crumb judges, and she is very strict about paws on the table. Three rounds on the green. Win them all and your critter is a Grub: the first rank of the Critter League.",
+         prize=dict(coin=40, item="salve"), rounds=[("First round", [F("reedcat", 3, "Biscuit")]), ("Second round", [F("fen-wadeskin", 4, "Plop"), F("market-reedcat", 4, "Marmalade")]),
+                                                     ("The final", [F("market-reedcat", 6, "Sir Scruff"), F("reedcat", 5, "Twiglet")])]),
+    dict(id="kite-fair", name="The Kitemeadow Fair", where="Kitemeadow, Cloudspire", land="cloudspire", map="gl-kitemeadow", needs=1, gives=2, fee=15, size=2,
+         blurb="Up where the air is thin (less oxygen in every breath, so everyone tires faster). Grub-ranked critters only. Win and yours is a Sprout.",
+         prize=dict(coin=90, fitting="gl-feather"), rounds=[("First round", [F("mistwing", 7, "Whoosh"), F("terrace-doe", 7, "Clover")]), ("Second round", [F("spirecrest", 8, "Duchess"), F("mistwing", 8, "Flap")]),
+                                                             ("The final", [F("spirecrest", 10, "Emperor Fluff"), F("terrace-doe", 9, "Nettle")])]),
+    dict(id="hammer-bout", name="The Clanghammer Bout", where="The Lower Works, Clanghammer", land="clanghammer", map="gl-lowerworks", needs=2, gives=3, fee=30, size=3,
+         blurb="Held between shifts, on an anvil the size of a table. Sprout-ranked critters only. Win and yours is a Flyer.",
+         prize=dict(coin=160, fitting="gl-brass"), rounds=[("First round", [F("coal-delver", 10, "Clank"), F("clay-delver", 10, "Pot")]), ("Second round", [F("coal-delver", 11, "Rivet"), F("clay-delver", 11, "Brick"), F("coal-delver", 10, "Soot")]),
+                                                            ("The final", [F("coal-delver", 13, "The Boiler"), F("clay-delver", 12, "Kiln")])]),
+    dict(id="ember-cup", name="The Ember Cup", where="Emberglen hot springs", land="emberglen", map="gl-emberglen", needs=3, gives=4, fee=50, size=3,
+         blurb="Fought on warm black rock beside the springs. Flyer-ranked critters only. Win and yours is a Champion.",
+         prize=dict(coin=260, fitting="gl-ember"), rounds=[("First round", [F("sootwing", 13, "Cinders"), F("cinder-hearthling", 13, "Toast")]), ("Second round", [F("cinder-hearthling", 14, "Crumpet"), F("sootwing", 14, "Smudge"), F("sootwing", 13, "Ash-Wednesday")]),
+                                                            ("The final", [F("cinder-hearthling", 16, "Old Magma"), F("sootwing", 15, "Flue"), F("cinder-hearthling", 14, "Kettle")])]),
+    dict(id="frost-crown", name="The Frostmoor Crown", where="The frozen lake, Frostmoor", land="frostmoor", map="gl-frostmoor", needs=4, gives=5, fee=80, size=3,
+         blurb="The last ring, out on the ice where the cold wind never stops. Champions only. Win, and there is no higher rank in Haloria: Legend.",
+         prize=dict(coin=500, fitting="gl-frostbead"), rounds=[("First round", [F("snow-strider", 16, "Blizzard"), F("fog-reedcat", 16, "Mist")]), ("Second round", [F("cliff-bellower", 17, "Boom"), F("snow-strider", 17, "Drift"), F("fog-reedcat", 16, "Hush")]),
+                                                                ("The final", [F("cliff-bellower", 19, "Grandfather Frost"), F("snow-strider", 18, "Aurora"), F("fog-reedcat", 18, "Whisper")])]),
+]
+# Training trips: a critter at the kennel goes off for a few days to learn a trick or bring something back.
+# land must be reached (LANDS below); test is the attribute it needs; trait ids are the engine's (src/kith/kith.ts TRAITS).
+TRIPS = [
+    dict(id="quarry-ledges", name="The quarry ledges", land="puddlebrook", days=2, test="finesse", hard=8, minLevel=3, text="Up and down the old quarry steps until its feet never slip.", goal=dict(trait="sure-footed", text="Learn to keep its feet on any ground (sure-footed).")),
+    dict(id="sky-trail", name="The sky trail", land="cloudspire", days=2, test="grit", hard=9, minLevel=4, text="A long climb in thin air, with a herder who doesn't stop for snacks.", goal=dict(trait="long-wind", text="Learn to keep going without getting puffed out (long-wind).")),
+    dict(id="hammer-yards", name="The hammer yards", land="clanghammer", days=3, test="might", hard=11, minLevel=7, text="Hauling carts in the Lower Works with Big Ada's crew.", goal=dict(fitting="gl-copper", text="Bring back a copper coil (a gadget part).")),
+    dict(id="tide-pools", name="The tide pools", land="tidewhistle", days=3, test="wits", hard=11, minLevel=9, text="Low tide uncovers the pools for six hours. Find the pearl before the sea comes back.", goal=dict(fitting="gl-pearl", text="Bring back a tide pearl (a charm).")),
+    dict(id="hot-springs", name="The hot springs", land="emberglen", days=3, test="heart", hard=12, minLevel=11, text="A week of warm mud with the spring-keepers. Very calming.", goal=dict(trait="storm-calm", text="Learn to keep calm when things go wrong (storm-calm).")),
+    dict(id="dune-run", name="The dune run", land="sunmarch", days=4, test="nerve", hard=13, minLevel=13, text="Across the dunes with the night caravan, navigating by the stars.", goal=dict(fitting="gl-quartz", text="Bring back a desert quartz (a gadget part).")),
+    dict(id="ice-lake", name="The frozen lake", land="frostmoor", days=4, test="grit", hard=14, minLevel=15, text="A winter camp on the ice with Grandmother Oyun's herders.", goal=dict(fitting="gl-frostbead", text="Bring back a frost bead (a charm).")),
+]
+# the story stage at which Lee has reached each land
+LANDS = {"puddlebrook": 1, "cloudspire": 21, "clanghammer": 34, "tidewhistle": 41, "emberglen": 50, "sunmarch": 61, "frostmoor": 64}
+
 
 def look_of(kind):
     fig = FIG.get(kind["family"], "reedcat")
@@ -102,5 +141,16 @@ def add(G):
             choose("Look closer?", opt("Creep closer", [{"battle": bid, "win": [], "lose": [n("The critters scatter. They'll be back.")]}]), opt("Leave them be", [])),
         ]
         actors.append(actor(f"wild-{m[3:]}", m, at[0], at[1], "glint", [G["run"](f"wild.{m[3:]}")], {"flag": "glKind"}, "Something rustling"))
+    # the Critter League's rings: a signpost in each host town opens that ring
+    for r in RINGS:
+        taken = [(a["x"], a["y"]) for a in actors if a["map"] == r["map"]]
+        at = spot_on(r["map"], taken, 1)
+        if not at: continue
+        S[f"ring.{r['id']}"] = [n(f"A roped ring and a chalk board: {r['name']}. Critters fight for themselves here; Lee cheers from the rope."), {"menu": f"tourney:{r['id']}"}]
+        actors.append(actor(f"ring-{r['id']}", r["map"], at[0], at[1], "glint", [G["run"](f"ring.{r['id']}")], {"flag": "glKind"}, r["name"]))
+    here = os.path.join(HERE, "..", "..", "data", "godlee")
+    with open(os.path.join(here, "tournaments.json"), "w") as f:
+        json.dump(dict(ranks=RANKS, events=[{**{k: v for k, v in r.items() if k not in ("map", "rounds")}, "rounds": [dict(name=nm, foes=foes) for nm, foes in r["rounds"]]} for r in RINGS]), f, indent=1); f.write("\n")
+    with open(os.path.join(here, "expeditions.json"), "w") as f: json.dump(dict(expeditions=TRIPS, lands=LANDS), f, indent=1); f.write("\n")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f: json.dump({k: dict(name=v["name"], look=look_of(v), family=v["family"]) for k, v in KINDS.items()}, f, indent=1); f.write("\n")

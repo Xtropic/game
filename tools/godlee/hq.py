@@ -57,8 +57,8 @@ def write_buildings():
 HQ_STAGES = stages(30, 69) + stages(100, 110)
 # Ami's boat: where it lands in each land, and which stages mean Lee has been there
 DOCK = [("gl-puddlebrook", "Puddlebrook", 16, 12, 30), ("gl-greyvillage", "Greyford", 2, 8, 34), ("gl-cloudspire", "Cloudspire", 16, 21, 30),
-        ("gl-clanghammer", "Clanghammer", 2, 11, 37), ("gl-tidewhistle", "Tidewhistle", 2, 12, 44),
-        ("gl-emberglen", "Emberglen", 16, 21, 54), ("gl-sunmarch", "Sunmarch", 2, 10, 63), ("gl-frostmoor", "Frostmoor", 15, 20, 66)]
+        ("gl-clanghammer", "Clanghammer", 2, 11, 34), ("gl-tidewhistle", "Tidewhistle", 2, 12, 41),
+        ("gl-emberglen", "Emberglen", 16, 21, 50), ("gl-sunmarch", "Sunmarch", 2, 10, 61), ("gl-frostmoor", "Frostmoor", 15, 20, 64)]
 
 
 def add(G):
@@ -81,7 +81,7 @@ def add(G):
         if not at: continue
         talk = {"garden": [run("hqGarden")], "dock": [run("hqDock")]}.get(bid, [n(f"The {name.lower()}. {gives[0]}")])
         if bid in ("workshop", "tower", "kennel"):
-            talk = [n(f"The {name.lower()}."), *[iff({"flag": f"hq.{bid}{k}", "not": f"hq.{bid}{k + 1}"}, [n(f"Level {k}. {' '.join(gives[:k])}")]) for k in range(1, len(levels) + 1)]]
+            talk = [n(f"The {name.lower()}."), *[iff({"flag": f"hq.{bid}{k}", "not": f"hq.{bid}{k + 1}"}, [n(f"Level {k}. {gives[k - 1]}")]) for k in range(1, len(levels) + 1)]]
         actors.append(actor(f"hq-b-{bid}", LH, at[0], at[1], "glint", talk, {"stage": HQ_STAGES, "flag": f"hq.{bid}1"}, name))
 
     # the herb garden: once a chapter (each story stage)
@@ -90,7 +90,7 @@ def add(G):
         gift = [{"pay": -coin, "then": []}] + ([{"add": {"have.salve": salves}}, toast(f"{salves} salve{'s' if salves > 1 else ''} into the pack.")] if salves else [])
         pick.append(iff({"flag": f"hq.garden{k}", "not": f"hq.garden{k + 1}"}, gift))
     S["hqGarden"] = [
-        iff({"sameStage": "hq.picked"}, [n("Nothing ready yet. The herbs grow back by the next chapter.")],
+        iff({"sameStage": "hq.picked"}, [n("Nothing ready yet. The herbs grow back by the next time Lee's story moves on.")],
             [n("The herb garden is full of mint, thyme and feverfew. Lee picks what's ready and sells it to the stores."), *pick, {"mark": "hq.picked"}]),
     ]
 

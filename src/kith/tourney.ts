@@ -4,10 +4,15 @@
 // what's left of their health carries from one round to the next. Lose a round and you're out; win the final
 // and every kith that went in takes the rank, with the purse and the prize (a second win pays a smaller purse).
 // Flags: krank.<kith id> (0..5), won.tourney.<id>.
-import data from "../../data/kith/tournaments.json";
+import lull from "../../data/kith/tournaments.json";
+import godlee from "../../data/godlee/tournaments.json";
+import { GODLEE } from "../edition/edition";
+import { CRITTERS } from "../edition/critters";
+const data = GODLEE ? godlee : lull;
 import speciesData from "../../data/kith/species.json";
 import { TEMPERAMENTS, type Kith, type Temperament } from "./kith";
 import type { BattleDef, UnitDef } from "../battle/rules";
+import { critterSkills } from "../edition/company";
 import { FITTINGS } from "../gear/weapons";
 import { ITEMS } from "../gear/items";
 
@@ -19,11 +24,13 @@ export interface Tourney {
   rounds: { name: string; foes: Foe[] }[];
 }
 export const KITH_RANKS = data.ranks as string[];
-export const TOURNEYS = data.events as Tourney[];
+export const TOURNEYS = data.events as unknown as Tourney[];
 export const tourney = (id: string): Tourney | undefined => TOURNEYS.find((t) => t.id === id);
 
 const SPECIES = (speciesData as unknown as { species: { id: string; name: string; family: string }[] }).species;
 const familyOf = (sp: string): string => SPECIES.find((s) => s.id === sp)?.family ?? "reedcat";
+/** How a critter looks in the ring: God Lee's own figure for its kind, else its family's drawing. */
+const lookOf = (sp: string, id = ""): string => { if (GODLEE && CRITTERS[sp]) return CRITTERS[sp].look; const fam = familyOf(sp); return id === "ash" ? "ash" : `${fam}:${COAT[fam] ?? "#9a8a70"}`; };
 const COAT: Record<string, string> = { reedcat: "#b8a868", loftbuck: "#9a8a70" };
 
 export const kithRank = (f: Flags, id: string): number => (typeof f[`krank.${id}`] === "number" ? (f[`krank.${id}`] as number) : 0);
@@ -31,7 +38,7 @@ export const rankName = (r: number): string => KITH_RANKS[r] ?? KITH_RANKS[0];
 
 /** Which of these kith may enter: the rank just below the event's (higher ranks have outgrown it). */
 export function entrants(f: Flags, kith: Record<string, Kith>, t: Tourney, away: (id: string) => boolean = () => false): Kith[] {
-  return Object.values(kith).filter((k) => kithRank(f, k.id) === t.needs && !away(k.id) && !k.traits.includes("bone-sickness"));
+  return Object.values(kith).filter((k) => !(GODLEE && k.id === "ash") && kithRank(f, k.id) === t.needs && !away(k.id) && !k.traits.includes("bone-sickness"));
 }
 
 /** Why this team can't go in, or null. */
@@ -47,7 +54,7 @@ export function cannotEnter(f: Flags, coin: number, t: Tourney, team: Kith[]): s
 /** One kith of the team as a battle unit: it fights for itself, the handler only calls from the rope. */
 export function kithUnit(k: Kith, at: [number, number]): UnitDef {
   const fam = familyOf(k.species);
-  return { id: k.id, name: k.name, look: k.id === "ash" ? "ash" : `${fam}:${COAT[fam] ?? "#9a8a70"}`, side: "ally", row: "front", kith: true, species: k.species, skills: [fam === "loftbuck" ? "horns" : "pounce"], at };
+  return { id: k.id, name: k.name, look: lookOf(k.species, k.id), side: "ally", row: "front", kith: true, species: k.species, skills: GODLEE ? critterSkills(k.id, k.species) : [fam === "loftbuck" ? "horns" : "pounce"], at };
 }
 
 const ALLY_AT: [number, number][] = [[86, 94], [100, 122], [112, 104]];
@@ -58,13 +65,13 @@ export function roundBattle(t: Tourney, round: number, team: Kith[], rng: () => 
   const r = t.rounds[round];
   const foes: UnitDef[] = r.foes.map((fo, i) => {
     const fam = familyOf(fo.species);
-    return { id: `t${i}`, name: fo.name, look: `${fam}:${COAT[fam] ?? "#9a8a70"}`, side: "foe", row: "front", hp: (fam === "loftbuck" ? 26 : 16) + fo.level * 2, level: fo.level, kith: true,
-      skills: [fam === "loftbuck" ? "horns" : "pounce"], at: FOE_AT[i], species: fo.species, temperament: TEMPERAMENTS[Math.floor(rng() * TEMPERAMENTS.length)] as Temperament,
+    return { id: `t${i}`, name: fo.name, look: lookOf(fo.species), side: "foe", row: "front", hp: (fam === "loftbuck" ? 26 : 16) + fo.level * 2, level: fo.level, kith: true,
+      skills: GODLEE ? critterSkills("", fo.species) : [fam === "loftbuck" ? "horns" : "pounce"], at: FOE_AT[i], species: fo.species, temperament: TEMPERAMENTS[Math.floor(rng() * TEMPERAMENTS.length)] as Temperament,
  };
   });
   const last = round === t.rounds.length - 1;
   return {
-    id: `tourney-${t.id}-${round}`, name: `${t.name}: ${r.name.toLowerCase()}`, backdrop: t.land === "millcities" ? "road" : t.land === "north" ? "snow" : "meadow",
+    id: `tourney-${t.id}-${round}`, name: `${t.name}: ${r.name.toLowerCase()}`, backdrop: GODLEE ? ({ cloudspire: "scree", clanghammer: "scree", emberglen: "fire", frostmoor: "snow" } as Record<string, string>)[t.land] ?? "meadow" : t.land === "millcities" ? "road" : t.land === "north" ? "snow" : "meadow",
     intro: [`${t.name}, ${r.name.toLowerCase()}. ${r.foes.map((x) => x.name).join(" and ")} come${r.foes.length > 1 ? "" : "s"} into the ring.`,
       round === 0 ? "Your kith fight for themselves here; no handler steps over the rope. Run, and you forfeit." : last ? "Win this and the rank is yours." : "What's left of their strength carries into the next round."],
     units: [...team.slice(0, 3).map((k, i) => kithUnit(k, ALLY_AT[i])), ...foes],

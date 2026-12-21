@@ -28,6 +28,7 @@ def add(G):
         sett(light="night"),
         goto(CAMP, 2, 7, "right"),
         stage("g100"),
+        {"regroup": True},
         iff({"flag": ["glForgaveKade"]}, [sett(glKadeWith=True)]),
         iff({"flag": ["glWentBack"]}, [sett(glKadeWith=True)]),
         mood("hope"),

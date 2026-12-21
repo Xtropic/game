@@ -1,0 +1,138 @@
+// God Lee's kingdom (Mathew 2026-12-21: "a simplified version of Total War ... not as labour intensive as the player
+// still has quests to do"). The realms Lee has helped stand with the lighthouse and pay it a little coin each day. The
+// Grey Armada holds forts beside them; now and then it marches from a fort on a realm next to it, with a warning of a
+// few days (more with a better watchtower). Lee decides only three things, from the ledger's Kingdom page: which realms
+// get walls, which friend garrisons where, and when to march on a fort. Marches and sieges settle themselves when they
+// land (walls, the garrison's officer and the fort's strength decide), unless Lee chooses to lead the battle himself.
+// A day passes each time the story moves on (the same tick as the lighthouse works).
+//
+// Flags: kd.own.<id> = "lee" | "grey" (once it has changed hands), kd.wall.<id> 0..2, kd.garrison.<id> = recruit id,
+// kd.march = "<from>><to>:<days left>", kd.day, kd.won.<fort id>.
+import type { Attrs } from "../cast/attributes";
+import type { Flags } from "../story/story";
+
+export interface Realm {
+  id: string; name: string;
+  /** Lee's from this story stage on (the realm's part is done); forts start the Armada's. */
+  from?: number;
+  /** An Armada fort: how strong it is when it marches or is attacked. */
+  fort?: number;
+  income: number;
+  next: string[];
+  blurb: string;
+}
+
+export const REALMS: Realm[] = [
+  { id: "lighthouse", name: "The lighthouse", from: 30, income: 0, next: ["puddlebrook", "greyford", "grey-harbour"], blurb: "Home: Nan's ledger, the works, and everyone who has joined." },
+  { id: "puddlebrook", name: "Puddlebrook", from: 1, income: 8, next: ["lighthouse", "greyford", "cloudspire"], blurb: "Lee's home town, all flour carts and bunting." },
+  { id: "greyford", name: "Greyford", from: 33, income: 6, next: ["lighthouse", "puddlebrook"], blurb: "The little village Lee brought the colour back to." },
+  { id: "cloudspire", name: "Cloudspire", from: 29, income: 10, next: ["puddlebrook", "clanghammer", "grey-watch"], blurb: "Terraces and tea above the clouds." },
+  { id: "clanghammer", name: "Clanghammer", from: 37, income: 12, next: ["cloudspire", "grey-watch", "tidewhistle"], blurb: "The cliff mill town and its great engine." },
+  { id: "tidewhistle", name: "Tidewhistle", from: 49, income: 12, next: ["clanghammer", "grey-harbour", "emberglen"], blurb: "Stilt houses and the tide bell." },
+  { id: "emberglen", name: "Emberglen", from: 59, income: 14, next: ["tidewhistle", "cinder-fort", "sunmarch"], blurb: "Hot springs and two chiefs who now share one." },
+  { id: "sunmarch", name: "Sunmarch", from: 63, income: 14, next: ["emberglen", "dune-fort", "frostmoor"], blurb: "Desert, qanats and the night caravan." },
+  { id: "frostmoor", name: "Frostmoor", from: 66, income: 16, next: ["sunmarch", "ice-fort"], blurb: "Gers, eagles and Grandmother Oyun's stories." },
+  { id: "grey-watch", name: "The Grey Watch", fort: 7, income: 8, next: ["cloudspire", "clanghammer"], blurb: "An Armada lookout dug into the pass above Clanghammer." },
+  { id: "grey-harbour", name: "Grey Harbour", fort: 9, income: 10, next: ["lighthouse", "tidewhistle"], blurb: "Where the Armada's ships tie up, a short sail from the lighthouse." },
+  { id: "cinder-fort", name: "Cinder Fort", fort: 12, income: 10, next: ["emberglen"], blurb: "Black stone walls on a cooling lava field." },
+  { id: "dune-fort", name: "Dune Fort", fort: 14, income: 12, next: ["sunmarch"], blurb: "A fort half buried in sand, with very hot soldiers inside." },
+  { id: "ice-fort", name: "Ice Fort", fort: 16, income: 12, next: ["frostmoor"], blurb: "The Armada's last fort, out on the frozen steppe." },
+];
+export const REALM: Record<string, Realm> = Object.fromEntries(REALMS.map((r) => [r.id, r]));
+/** Walls: their cost in coin, by level. */
+export const WALL_COST = [0, 60, 150];
+/** What a march on a fort costs (food and boots for the company). */
+export const MARCH_COST = 30;
+
+const stageNum = (f: Flags): number => Number(String(f.stage ?? "").slice(1)) || 0;
+const num = (f: Flags, k: string): number => (typeof f[k] === "number" ? (f[k] as number) : 0);
+
+/** The kingdom runs while Lee is at home in the story: from Nan's chair to Part 6, and after the Spire. */
+export function kingdomOpen(f: Flags): boolean { const st = stageNum(f); return !!f["chair.nan"] && ((st >= 30 && st <= 69) || st >= 100); }
+
+/** Who holds a realm now. A realm Lee hasn't reached yet is "far" (not on his side, not fought over). */
+export function owner(f: Flags, id: string): "lee" | "grey" | "far" {
+  const v = f[`kd.own.${id}`]; if (v === "lee" || v === "grey") return v;
+  const r = REALM[id]; if (!r) return "far";
+  if (r.fort) return "grey";
+  return stageNum(f) >= (r.from ?? 999) ? "lee" : "far";
+}
+/** A fort or lost realm Lee can march on: the Armada holds it, and one of Lee's realms is next to it. */
+export const canAttack = (f: Flags, id: string): boolean => owner(f, id) === "grey" && REALM[id].next.some((n) => owner(f, n) === "lee");
+export const wallOf = (f: Flags, id: string): number => num(f, `kd.wall.${id}`);
+export const garrisonOf = (f: Flags, id: string): string | undefined => (typeof f[`kd.garrison.${id}`] === "string" && f[`kd.garrison.${id}`] ? (f[`kd.garrison.${id}`] as string) : undefined);
+
+export interface March { from: string; to: string; left: number; }
+export function marchOf(f: Flags): March | undefined {
+  const v = f["kd.march"]; if (typeof v !== "string" || !v) return undefined;
+  const m = /^(.+)>(.+):(\d+)$/.exec(v); return m ? { from: m[1], to: m[2], left: Number(m[3]) } : undefined;
+}
+
+/** How hard an officer holds or takes a place: grit, nerve and wits matter most. */
+export const officerPower = (a: Attrs | undefined): number => (a ? (a.grit * 0.4 + a.nerve * 0.35 + a.wits * 0.25) / 2.5 : 0);
+/** The defence of one of Lee's realms: home guard, walls and the garrison's officer. */
+export function defence(f: Flags, id: string, officer?: Attrs): number { return 4 + 4 * wallOf(f, id) + officerPower(officer) + (id === "lighthouse" ? 3 : 0); }
+/** How strong the Armada is at a fort or a lost realm. It grows slowly as the days go by. */
+export function strength(f: Flags, id: string): number { return (REALM[id].fort ?? 8) + Math.floor(num(f, "kd.day") / 6); }
+/** The chance a side with `a` beats one with `b` (each adds a roll of up to 6). */
+export function odds(a: number, b: number): number {
+  let win = 0; for (let x = 0; x < 6; x++) for (let y = 0; y < 6; y++) if (a + x >= b + y) win++;
+  return win / 36;
+}
+
+export interface DayOut { coin: number; lines: string[]; /** A siege has landed and Lee may lead it (the realm under attack). */ siege?: string; }
+/**
+ * A day in the kingdom: Lee's realms pay their coin, a march on the road comes nearer (and lands when it arrives), or
+ * the Armada may set out on a new one. `officer` gives a garrison officer's attributes; `rng` rolls.
+ */
+export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attrs | undefined, tower: number, rng: () => number): DayOut {
+  const lines: string[] = [];
+  f["kd.day"] = num(f, "kd.day") + 1;
+  const mine = REALMS.filter((r) => owner(f, r.id) === "lee");
+  const income = mine.reduce((n, r) => n + r.income, 0);
+  if (income) { coin += income; lines.push(`The realms send ${income} coin.`); }
+  const m = marchOf(f);
+  if (m) {
+    if (owner(f, m.to) !== "lee" || owner(f, m.from) !== "grey") { f["kd.march"] = ""; return { coin, lines }; }
+    if (m.left > 1) { f["kd.march"] = `${m.from}>${m.to}:${m.left - 1}`; lines.push(`The Armada from ${REALM[m.from].name} is ${m.left - 1} day${m.left - 1 === 1 ? "" : "s"} from ${REALM[m.to].name}.`); return { coin, lines }; }
+    return { coin, lines: [...lines, siegeResult(f, m, officer, rng)] };
+  }
+  // the Armada sets out from a fort next to one of Lee's realms, against the weakest realm it can reach
+  const targets = REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee").map((to) => ({ from: g.id, to })));
+  if (targets.length && rng() < 0.3) {
+    targets.sort((a, b) => defence(f, a.to, officer(a.to)) - defence(f, b.to, officer(b.to)));
+    const t = targets[0], warn = 2 + Math.min(2, tower);
+    f["kd.march"] = `${t.from}>${t.to}:${warn}`;
+    lines.push(`Scouts: the Armada is marching from ${REALM[t.from].name} on ${REALM[t.to].name}. It arrives in ${warn} days. (Ledger: Kingdom)`);
+  }
+  return { coin, lines };
+}
+
+/** A march arrives and the realm's defenders meet it, without Lee. Returns what happened. */
+export function siegeResult(f: Flags, m: March, officer: (id: string) => Attrs | undefined, rng: () => number): string {
+  f["kd.march"] = "";
+  const d = defence(f, m.to, officer(m.to)) + rng() * 6, a = strength(f, m.from) + rng() * 6;
+  if (d >= a) return `${REALM[m.to].name} held! The Armada from ${REALM[m.from].name} gave up and went home.`;
+  if (m.to === "lighthouse") { f["kd.wall.lighthouse"] = Math.max(0, wallOf(f, "lighthouse") - 1); return "The Armada broke through at the lighthouse and pulled down a wall before everyone drove them off. Build it again, or put a stronger friend on guard."; }
+  f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`];
+  return `${REALM[m.to].name} has fallen to the Armada. March on it from a realm next to it to win it back.`;
+}
+
+/** Lee leads the battle himself: the result of the army battle decides it. */
+export function siegeFought(f: Flags, m: March, won: boolean): string {
+  f["kd.march"] = "";
+  if (won) return `${REALM[m.to].name} held, with Lee leading the defence! The Armada from ${REALM[m.from].name} runs for home.`;
+  if (m.to === "lighthouse") { f["kd.wall.lighthouse"] = Math.max(0, wallOf(f, "lighthouse") - 1); return "The Armada broke through at the lighthouse and pulled down a wall before they were driven off."; }
+  f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`];
+  return `${REALM[m.to].name} has fallen to the Armada. March on it to win it back.`;
+}
+
+/** Lee marches on a fort or lost realm. `won` from an army battle Lee led, or a roll when a friend leads. */
+export function attackResult(f: Flags, id: string, won: boolean): { coin: number; line: string } {
+  if (!won) return { coin: 0, line: `The attack on ${REALM[id].name} failed. Everyone gets home safely. Try again with walls behind you and a stronger officer.` };
+  f[`kd.own.${id}`] = "lee"; const first = !f[`kd.won.${id}`]; f[`kd.won.${id}`] = true;
+  const coin = first ? 40 + 10 * (REALM[id].fort ?? 4) : 20;
+  return { coin, line: `${REALM[id].name} is free! ${first ? `The Armada left its war chest behind: ${coin} coin.` : `${coin} coin from the stores they left.`} It sends coin each day now.` };
+}
+/** The chance a friend leading the march takes a place (without Lee). */
+export const attackOdds = (f: Flags, id: string, officer?: Attrs): number => odds(2 + officerPower(officer), strength(f, id));

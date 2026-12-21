@@ -246,7 +246,10 @@ export const attackLimit = (d: ArmyDef): number => d.limit ?? 420;
 export function suggestOfficers(def: ArmyDef, pool: { id: string; attrs: Attrs }[], heroId: string): Record<string, string> {
   const fit = (k: Kind, a: Attrs): number => k === "horse" ? a.might + a.finesse + a.nerve : k === "bow" ? a.finesse * 2 + a.wits : k === "pike" ? a.nerve * 2 + a.grit : a.might + a.grit + a.presence;
   const out: Record<string, string> = { [def.ours[0].id]: heroId }, used = new Set([heroId]);
+  // a company named for someone ("Brakk's guards") is led by that person when they are here
+  for (const c of def.ours.slice(1)) if (c.officer && pool.some((p) => p.id === c.officer) && !used.has(c.officer)) { out[c.id] = c.officer; used.add(c.officer); }
   for (const c of def.ours.slice(1)) {
+    if (out[c.id]) continue;
     if (c.id.startsWith("ally-")) continue; // allies come with their own captains
     const best = pool.filter((p) => !used.has(p.id)).sort((p, q) => fit(c.kind, q.attrs) - fit(c.kind, p.attrs))[0];
     if (best) { out[c.id] = best.id; used.add(best.id); }

@@ -1,0 +1,342 @@
+{
+ "ranks": [
+  "Unranked",
+  "Grub",
+  "Sprout",
+  "Flyer",
+  "Champion",
+  "Legend"
+ ],
+ "events": [
+  {
+   "id": "puddle-show",
+   "name": "The Puddlebrook Pet Show",
+   "where": "Puddlebrook green",
+   "land": "puddlebrook",
+   "needs": 0,
+   "gives": 1,
+   "fee": 5,
+   "size": 2,
+   "blurb": "Mrs Crumb judges, and she is very strict about paws on the table. Three rounds on the green. Win them all and your critter is a Grub: the first rank of the Critter League.",
+   "prize": {
+    "coin": 40,
+    "item": "salve"
+   },
+   "rounds": [
+    {
+     "name": "First round",
+     "foes": [
+      {
+       "species": "reedcat",
+       "level": 3,
+       "name": "Biscuit"
+      }
+     ]
+    },
+    {
+     "name": "Second round",
+     "foes": [
+      {
+       "species": "fen-wadeskin",
+       "level": 4,
+       "name": "Plop"
+      },
+      {
+       "species": "market-reedcat",
+       "level": 4,
+       "name": "Marmalade"
+      }
+     ]
+    },
+    {
+     "name": "The final",
+     "foes": [
+      {
+       "species": "market-reedcat",
+       "level": 6,
+       "name": "Sir Scruff"
+      },
+      {
+       "species": "reedcat",
+       "level": 5,
+       "name": "Twiglet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kite-fair",
+   "name": "The Kitemeadow Fair",
+   "where": "Kitemeadow, Cloudspire",
+   "land": "cloudspire",
+   "needs": 1,
+   "gives": 2,
+   "fee": 15,
+   "size": 2,
+   "blurb": "Up where the air is thin (less oxygen in every breath, so everyone tires faster). Grub-ranked critters only. Win and yours is a Sprout.",
+   "prize": {
+    "coin": 90,
+    "fitting": "gl-feather"
+   },
+   "rounds": [
+    {
+     "name": "First round",
+     "foes": [
+      {
+       "species": "mistwing",
+       "level": 7,
+       "name": "Whoosh"
+      },
+      {
+       "species": "terrace-doe",
+       "level": 7,
+       "name": "Clover"
+      }
+     ]
+    },
+    {
+     "name": "Second round",
+     "foes": [
+      {
+       "species": "spirecrest",
+       "level": 8,
+       "name": "Duchess"
+      },
+      {
+       "species": "mistwing",
+       "level": 8,
+       "name": "Flap"
+      }
+     ]
+    },
+    {
+     "name": "The final",
+     "foes": [
+      {
+       "species": "spirecrest",
+       "level": 10,
+       "name": "Emperor Fluff"
+      },
+      {
+       "species": "terrace-doe",
+       "level": 9,
+       "name": "Nettle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hammer-bout",
+   "name": "The Clanghammer Bout",
+   "where": "The Lower Works, Clanghammer",
+   "land": "clanghammer",
+   "needs": 2,
+   "gives": 3,
+   "fee": 30,
+   "size": 3,
+   "blurb": "Held between shifts, on an anvil the size of a table. Sprout-ranked critters only. Win and yours is a Flyer.",
+   "prize": {
+    "coin": 160,
+    "fitting": "gl-brass"
+   },
+   "rounds": [
+    {
+     "name": "First round",
+     "foes": [
+      {
+       "species": "coal-delver",
+       "level": 10,
+       "name": "Clank"
+      },
+      {
+       "species": "clay-delver",
+       "level": 10,
+       "name": "Pot"
+      }
+     ]
+    },
+    {
+     "name": "Second round",
+     "foes": [
+      {
+       "species": "coal-delver",
+       "level": 11,
+       "name": "Rivet"
+      },
+      {
+       "species": "clay-delver",
+       "level": 11,
+       "name": "Brick"
+      },
+      {
+       "species": "coal-delver",
+       "level": 10,
+       "name": "Soot"
+      }
+     ]
+    },
+    {
+     "name": "The final",
+     "foes": [
+      {
+       "species": "coal-delver",
+       "level": 13,
+       "name": "The Boiler"
+      },
+      {
+       "species": "clay-delver",
+       "level": 12,
+       "name": "Kiln"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ember-cup",
+   "name": "The Ember Cup",
+   "where": "Emberglen hot springs",
+   "land": "emberglen",
+   "needs": 3,
+   "gives": 4,
+   "fee": 50,
+   "size": 3,
+   "blurb": "Fought on warm black rock beside the springs. Flyer-ranked critters only. Win and yours is a Champion.",
+   "prize": {
+    "coin": 260,
+    "fitting": "gl-ember"
+   },
+   "rounds": [
+    {
+     "name": "First round",
+     "foes": [
+      {
+       "species": "sootwing",
+       "level": 13,
+       "name": "Cinders"
+      },
+      {
+       "species": "cinder-hearthling",
+       "level": 13,
+       "name": "Toast"
+      }
+     ]
+    },
+    {
+     "name": "Second round",
+     "foes": [
+      {
+       "species": "cinder-hearthling",
+       "level": 14,
+       "name": "Crumpet"
+      },
+      {
+       "species": "sootwing",
+       "level": 14,
+       "name": "Smudge"
+      },
+      {
+       "species": "sootwing",
+       "level": 13,
+       "name": "Ash-Wednesday"
+      }
+     ]
+    },
+    {
+     "name": "The final",
+     "foes": [
+      {
+       "species": "cinder-hearthling",
+       "level": 16,
+       "name": "Old Magma"
+      },
+      {
+       "species": "sootwing",
+       "level": 15,
+       "name": "Flue"
+      },
+      {
+       "species": "cinder-hearthling",
+       "level": 14,
+       "name": "Kettle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frost-crown",
+   "name": "The Frostmoor Crown",
+   "where": "The frozen lake, Frostmoor",
+   "land": "frostmoor",
+   "needs": 4,
+   "gives": 5,
+   "fee": 80,
+   "size": 3,
+   "blurb": "The last ring, out on the ice where the cold wind never stops. Champions only. Win, and there is no higher rank in Haloria: Legend.",
+   "prize": {
+    "coin": 500,
+    "fitting": "gl-frostbead"
+   },
+   "rounds": [
+    {
+     "name": "First round",
+     "foes": [
+      {
+       "species": "snow-strider",
+       "level": 16,
+       "name": "Blizzard"
+      },
+      {
+       "species": "fog-reedcat",
+       "level": 16,
+       "name": "Mist"
+      }
+     ]
+    },
+    {
+     "name": "Second round",
+     "foes": [
+      {
+       "species": "cliff-bellower",
+       "level": 17,
+       "name": "Boom"
+      },
+      {
+       "species": "snow-strider",
+       "level": 17,
+       "name": "Drift"
+      },
+      {
+       "species": "fog-reedcat",
+       "level": 16,
+       "name": "Hush"
+      }
+     ]
+    },
+    {
+     "name": "The final",
+     "foes": [
+      {
+       "species": "cliff-bellower",
+       "level": 19,
+       "name": "Grandfather Frost"
+      },
+      {
+       "species": "snow-strider",
+       "level": 18,
+       "name": "Aurora"
+      },
+      {
+       "species": "fog-reedcat",
+       "level": 18,
+       "name": "Whisper"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

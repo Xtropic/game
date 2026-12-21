@@ -5,6 +5,7 @@ import { Container, Graphics, Text } from "pixi.js";
 import type { Game } from "../core/game";
 import { keyFor, type Input } from "../core/input";
 import { SPECIES, type Kith } from "../kith/kith";
+import { critterName } from "../edition/critters";
 import { cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
 import { sfx } from "../audio/music";
 
@@ -88,7 +89,7 @@ export class TourneyPanel {
       const on = i === this.i, inTeam = this.team.includes(k.id);
       this.row(x, y, lw, rowH - 4, on, () => { this.i = i; this.pick(i); this.draw(); });
       this.text(`${inTeam ? "☑" : "☐"}  ${k.name}`, x + 10, y + 7, fs, on ? "#fff4dc" : "#e8dcc0", on);
-      const r = this.text(`${SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${rankName(kithRank(f, k.id))}`, 0, y + 8, fs - 2, "#a89a80"); r.x = x + lw - r.width - 10;
+      const r = this.text(`${critterName(k.species) ?? SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${rankName(kithRank(f, k.id))}`, 0, y + 8, fs - 2, "#a89a80"); r.x = x + lw - r.width - 10;
       y += rowH;
     });
     const go = able.length, on = this.i === go;

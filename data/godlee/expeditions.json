@@ -1,0 +1,111 @@
+{
+ "expeditions": [
+  {
+   "id": "quarry-ledges",
+   "name": "The quarry ledges",
+   "land": "puddlebrook",
+   "days": 2,
+   "test": "finesse",
+   "hard": 8,
+   "minLevel": 3,
+   "text": "Up and down the old quarry steps until its feet never slip.",
+   "goal": {
+    "trait": "sure-footed",
+    "text": "Learn to keep its feet on any ground (sure-footed)."
+   }
+  },
+  {
+   "id": "sky-trail",
+   "name": "The sky trail",
+   "land": "cloudspire",
+   "days": 2,
+   "test": "grit",
+   "hard": 9,
+   "minLevel": 4,
+   "text": "A long climb in thin air, with a herder who doesn't stop for snacks.",
+   "goal": {
+    "trait": "long-wind",
+    "text": "Learn to keep going without getting puffed out (long-wind)."
+   }
+  },
+  {
+   "id": "hammer-yards",
+   "name": "The hammer yards",
+   "land": "clanghammer",
+   "days": 3,
+   "test": "might",
+   "hard": 11,
+   "minLevel": 7,
+   "text": "Hauling carts in the Lower Works with Big Ada's crew.",
+   "goal": {
+    "fitting": "gl-copper",
+    "text": "Bring back a copper coil (a gadget part)."
+   }
+  },
+  {
+   "id": "tide-pools",
+   "name": "The tide pools",
+   "land": "tidewhistle",
+   "days": 3,
+   "test": "wits",
+   "hard": 11,
+   "minLevel": 9,
+   "text": "Low tide uncovers the pools for six hours. Find the pearl before the sea comes back.",
+   "goal": {
+    "fitting": "gl-pearl",
+    "text": "Bring back a tide pearl (a charm)."
+   }
+  },
+  {
+   "id": "hot-springs",
+   "name": "The hot springs",
+   "land": "emberglen",
+   "days": 3,
+   "test": "heart",
+   "hard": 12,
+   "minLevel": 11,
+   "text": "A week of warm mud with the spring-keepers. Very calming.",
+   "goal": {
+    "trait": "storm-calm",
+    "text": "Learn to keep calm when things go wrong (storm-calm)."
+   }
+  },
+  {
+   "id": "dune-run",
+   "name": "The dune run",
+   "land": "sunmarch",
+   "days": 4,
+   "test": "nerve",
+   "hard": 13,
+   "minLevel": 13,
+   "text": "Across the dunes with the night caravan, navigating by the stars.",
+   "goal": {
+    "fitting": "gl-quartz",
+    "text": "Bring back a desert quartz (a gadget part)."
+   }
+  },
+  {
+   "id": "ice-lake",
+   "name": "The frozen lake",
+   "land": "frostmoor",
+   "days": 4,
+   "test": "grit",
+   "hard": 14,
+   "minLevel": 15,
+   "text": "A winter camp on the ice with Grandmother Oyun's herders.",
+   "goal": {
+    "fitting": "gl-frostbead",
+    "text": "Bring back a frost bead (a charm)."
+   }
+  }
+ ],
+ "lands": {
+  "puddlebrook": 1,
+  "cloudspire": 21,
+  "clanghammer": 34,
+  "tidewhistle": 41,
+  "emberglen": 50,
+  "sunmarch": 61,
+  "frostmoor": 64
+ }
+}

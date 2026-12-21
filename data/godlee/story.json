@@ -5899,6 +5899,86 @@
    "name": "Something rustling"
   },
   {
+   "id": "ring-puddle-show",
+   "map": "gl-puddlebrook",
+   "x": 21,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "ring.puddle-show"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "The Puddlebrook Pet Show"
+  },
+  {
+   "id": "ring-kite-fair",
+   "map": "gl-kitemeadow",
+   "x": 17,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "ring.kite-fair"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "The Kitemeadow Fair"
+  },
+  {
+   "id": "ring-hammer-bout",
+   "map": "gl-lowerworks",
+   "x": 12,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "ring.hammer-bout"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "The Clanghammer Bout"
+  },
+  {
+   "id": "ring-ember-cup",
+   "map": "gl-emberglen",
+   "x": 15,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "ring.ember-cup"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "The Ember Cup"
+  },
+  {
+   "id": "ring-frost-crown",
+   "map": "gl-frostmoor",
+   "x": 28,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "ring.frost-crown"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "The Frostmoor Crown"
+  },
+  {
    "id": "hq-works",
    "map": "gl-lighthouse",
    "x": 10,
@@ -5998,7 +6078,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 2. Lee's gadgets hit 15% harder. Gadgets hit 30% harder."
+       "text": "Level 2. Gadgets hit 30% harder."
       }
      ]
     },
@@ -6010,7 +6090,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 3. Lee's gadgets hit 15% harder. Gadgets hit 30% harder. Gadgets hit 45% harder."
+       "text": "Level 3. Gadgets hit 45% harder."
       }
      ]
     }
@@ -6104,7 +6184,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 2. Lee sees every foe's plan in every fight. Enemy armies come in weaker (their officers are scouted)."
+       "text": "Level 2. Enemy armies come in weaker (their officers are scouted)."
       }
      ]
     },
@@ -6116,7 +6196,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 3. Lee sees every foe's plan in every fight. Enemy armies come in weaker (their officers are scouted). Enemy armies come in weaker still."
+       "text": "Level 3. Enemy armies come in weaker still."
       }
      ]
     }
@@ -6210,7 +6290,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 2. A travelling critter fights four levels stronger. Eight levels stronger."
+       "text": "Level 2. Eight levels stronger."
       }
      ]
     },
@@ -6222,7 +6302,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 3. A travelling critter fights four levels stronger. Eight levels stronger. Twelve levels stronger."
+       "text": "Level 3. Twelve levels stronger."
       }
      ]
     }
@@ -22618,6 +22698,9 @@
     }
    },
    {
+    "regroup": true
+   },
+   {
     "stage": "g93"
    },
    {
@@ -23091,6 +23174,9 @@
    },
    {
     "stage": "g100"
+   },
+   {
+    "regroup": true
    },
    {
     "if": {
@@ -27226,6 +27312,51 @@
     ]
    }
   ],
+  "ring.puddle-show": [
+   {
+    "say": "",
+    "text": "A roped ring and a chalk board: The Puddlebrook Pet Show. Critters fight for themselves here; Lee cheers from the rope."
+   },
+   {
+    "menu": "tourney:puddle-show"
+   }
+  ],
+  "ring.kite-fair": [
+   {
+    "say": "",
+    "text": "A roped ring and a chalk board: The Kitemeadow Fair. Critters fight for themselves here; Lee cheers from the rope."
+   },
+   {
+    "menu": "tourney:kite-fair"
+   }
+  ],
+  "ring.hammer-bout": [
+   {
+    "say": "",
+    "text": "A roped ring and a chalk board: The Clanghammer Bout. Critters fight for themselves here; Lee cheers from the rope."
+   },
+   {
+    "menu": "tourney:hammer-bout"
+   }
+  ],
+  "ring.ember-cup": [
+   {
+    "say": "",
+    "text": "A roped ring and a chalk board: The Ember Cup. Critters fight for themselves here; Lee cheers from the rope."
+   },
+   {
+    "menu": "tourney:ember-cup"
+   }
+  ],
+  "ring.frost-crown": [
+   {
+    "say": "",
+    "text": "A roped ring and a chalk board: The Frostmoor Crown. Critters fight for themselves here; Lee cheers from the rope."
+   },
+   {
+    "menu": "tourney:frost-crown"
+   }
+  ],
   "hqWorks": [
    {
     "if": {
@@ -27260,7 +27391,7 @@
     "then": [
      {
       "say": "",
-      "text": "Nothing ready yet. The herbs grow back by the next chapter."
+      "text": "Nothing ready yet. The herbs grow back by the next time Lee's story moves on."
      }
     ],
     "else": [
@@ -27560,6 +27691,9 @@
       ],
       "when": {
        "stage": [
+        "g34",
+        "g35",
+        "g36",
         "g37",
         "g38",
         "g39",
@@ -27624,6 +27758,9 @@
       ],
       "when": {
        "stage": [
+        "g41",
+        "g42",
+        "g43",
         "g44",
         "g45",
         "g46",
@@ -27681,6 +27818,10 @@
       ],
       "when": {
        "stage": [
+        "g50",
+        "g51",
+        "g52",
+        "g53",
         "g54",
         "g55",
         "g56",
@@ -27728,6 +27869,8 @@
       ],
       "when": {
        "stage": [
+        "g61",
+        "g62",
         "g63",
         "g64",
         "g65",
@@ -27766,6 +27909,8 @@
       ],
       "when": {
        "stage": [
+        "g64",
+        "g65",
         "g66",
         "g67",
         "g68",

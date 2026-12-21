@@ -3031,6 +3031,7 @@
     },
     {
      "id": "c-brakk",
+     "officer": "brakk",
      "name": "Brakk's guards",
      "kind": "foot",
      "at": [
@@ -3041,6 +3042,7 @@
     },
     {
      "id": "c-ami",
+     "officer": "marisol",
      "name": "Captain Ami's crew",
      "kind": "pike",
      "at": [
@@ -3051,6 +3053,7 @@
     },
     {
      "id": "c-snooze",
+     "officer": "snooze",
      "name": "Snooze's riveters",
      "kind": "foot",
      "at": [
@@ -3061,6 +3064,7 @@
     },
     {
      "id": "c-clatter",
+     "officer": "clatter",
      "name": "Clatter's bell-ringers",
      "kind": "bow",
      "at": [
@@ -3071,6 +3075,7 @@
     },
     {
      "id": "c-mayor",
+     "officer": "mayor",
      "name": "The Mayor's volunteers",
      "kind": "bow",
      "at": [
@@ -3080,6 +3085,7 @@
     },
     {
      "id": "r-hetty",
+     "officer": "hetty",
      "name": "Hetty's tinkers",
      "kind": "bow",
      "at": [
@@ -3090,6 +3096,7 @@
     },
     {
      "id": "r-grimma",
+     "officer": "grimma",
      "name": "Grimma's fire-keepers",
      "kind": "foot",
      "at": [
@@ -3100,6 +3107,7 @@
     },
     {
      "id": "r-azar",
+     "officer": "azar",
      "name": "Azar's runners",
      "kind": "horse",
      "at": [
@@ -3110,6 +3118,7 @@
     },
     {
      "id": "r-archer",
+     "officer": "tashi",
      "name": "Tashi's archers",
      "kind": "bow",
      "at": [
@@ -3120,6 +3129,7 @@
     },
     {
      "id": "r-founder",
+     "officer": "founder",
      "name": "Big Ada's foundry hands",
      "kind": "foot",
      "at": [
@@ -3355,6 +3365,7 @@
     },
     {
      "id": "riveters",
+     "officer": "snooze",
      "name": "Snooze's riveters",
      "kind": "foot",
      "at": [
@@ -3391,6 +3402,7 @@
     },
     {
      "id": "tinkers",
+     "officer": "hetty",
      "name": "Hetty's tinkers",
      "kind": "bow",
      "at": [
@@ -3574,6 +3586,572 @@
    "wonNote": "Clanghammer's gate holds.",
    "lostNote": "Snooze's riveters drag the gate shut just in time. Try again."
   },
+  "gl-defend": {
+   "id": "gl-defend",
+   "legend": {
+    ".": "open",
+    "T": "woods",
+    "^": "hill",
+    "~": "water",
+    "=": "ford",
+    ":": "road",
+    "#": "wall",
+    "g": "gate",
+    "y": "yard"
+   },
+   "name": "Defend the realm",
+   "hold": 130,
+   "intro": [
+    "The Grey Armada has marched on the realm. Its home guard is on the wall.",
+    "Pick a company, then send it somewhere or at an enemy. Hold the gate till they give up, or break them."
+   ],
+   "terrain": [
+    ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
+    ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
+    ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
+    "###############gg###############",
+    "...............::...............",
+    "...............::...............",
+    "...............::.......^^^^^...",
+    "...............::.......^^^^^...",
+    "...TTTTT.......::.......^^^^^...",
+    "...TTTTT.......::.......^^^^^...",
+    "...TTTTT.......::...............",
+    "...TTTTT.......::...............",
+    "...TTTTT.......::...............",
+    "~~~~~~~~~~~~~~====~~~~~~~~~~~~~~",
+    "...............::...............",
+    "...............::...............",
+    "...............::...............",
+    "...............::...............",
+    "...............::...............",
+    "...............::..............."
+   ],
+   "commander": {
+    "name": "An Armada captain",
+    "cast": "warden",
+    "level": 8
+   },
+   "ours": [
+    {
+     "id": "hq",
+     "name": "Lee and Charlee",
+     "kind": "foot",
+     "at": [
+      15.5,
+      1.5
+     ]
+    },
+    {
+     "id": "guard",
+     "name": "The home guard",
+     "kind": "foot",
+     "at": [
+      15.5,
+      4.8
+     ]
+    },
+    {
+     "id": "c-brakk",
+     "officer": "brakk",
+     "name": "Brakk's guards",
+     "kind": "foot",
+     "at": [
+      12,
+      5
+     ],
+     "if": "chair.brakk"
+    },
+    {
+     "id": "c-ami",
+     "officer": "marisol",
+     "name": "Captain Ami's crew",
+     "kind": "pike",
+     "at": [
+      19,
+      5
+     ],
+     "if": "chair.marisol"
+    },
+    {
+     "id": "c-snooze",
+     "officer": "snooze",
+     "name": "Snooze's riveters",
+     "kind": "foot",
+     "at": [
+      22,
+      4.5
+     ],
+     "if": "chair.snooze"
+    },
+    {
+     "id": "c-clatter",
+     "officer": "clatter",
+     "name": "Clatter's bell-ringers",
+     "kind": "bow",
+     "at": [
+      8,
+      2
+     ],
+     "if": "chair.clatter"
+    },
+    {
+     "id": "r-hetty",
+     "officer": "hetty",
+     "name": "Hetty's tinkers",
+     "kind": "bow",
+     "at": [
+      18,
+      1.5
+     ],
+     "if": "recruited.hetty"
+    },
+    {
+     "id": "r-grimma",
+     "officer": "grimma",
+     "name": "Grimma's fire-keepers",
+     "kind": "foot",
+     "at": [
+      6,
+      5
+     ],
+     "if": "recruited.grimma"
+    },
+    {
+     "id": "r-azar",
+     "officer": "azar",
+     "name": "Azar's runners",
+     "kind": "horse",
+     "at": [
+      26,
+      4
+     ],
+     "if": "recruited.azar"
+    },
+    {
+     "id": "r-archer",
+     "officer": "tashi",
+     "name": "Tashi's archers",
+     "kind": "bow",
+     "at": [
+      13,
+      1.5
+     ],
+     "if": "recruited.tashi"
+    },
+    {
+     "id": "r-founder",
+     "officer": "founder",
+     "name": "Big Ada's foundry hands",
+     "kind": "foot",
+     "at": [
+      24,
+      5.5
+     ],
+     "if": "recruited.founder"
+    }
+   ],
+   "theirs": [
+    {
+     "id": "k-foot1",
+     "name": "Armada troopers",
+     "kind": "foot",
+     "at": [
+      13,
+      16
+     ],
+     "officer": "warden",
+     "level": 8
+    },
+    {
+     "id": "k-foot2",
+     "name": "Armada troopers",
+     "kind": "foot",
+     "at": [
+      18,
+      16
+     ],
+     "officer": "warden",
+     "level": 8
+    },
+    {
+     "id": "k-pikes",
+     "name": "Grey pikes",
+     "kind": "pike",
+     "at": [
+      15.5,
+      17.5
+     ],
+     "officer": "warden",
+     "level": 9
+    },
+    {
+     "id": "k-bows",
+     "name": "Grey crossbows",
+     "kind": "bow",
+     "at": [
+      10,
+      17.5
+     ],
+     "officer": "archer",
+     "level": 8
+    }
+   ],
+   "plan": [
+    {
+     "at": 3,
+     "note": "The troopers cross the stream and come up the road for the gate; the crossbows follow.",
+     "orders": [
+      {
+       "company": "k-foot1",
+       "via": [
+        15,
+        13
+       ],
+       "to": [
+        14.5,
+        5
+       ]
+      },
+      {
+       "company": "k-foot2",
+       "via": [
+        16,
+        13
+       ],
+       "to": [
+        17,
+        5
+       ]
+      },
+      {
+       "company": "k-pikes",
+       "via": [
+        15.5,
+        13
+       ],
+       "to": [
+        15.5,
+        7
+       ]
+      },
+      {
+       "company": "k-bows",
+       "via": [
+        15,
+        13
+       ],
+       "to": [
+        12,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "when": "half",
+     "note": "When the attack stalls, the pikes push for the gate.",
+     "orders": [
+      {
+       "company": "k-pikes",
+       "to": [
+        15.5,
+        4.5
+       ]
+      }
+     ]
+    }
+   ],
+   "stratagems": [
+    {
+     "id": "bells",
+     "name": "Ring every bell",
+     "text": "Every bell in the realm rings at once. The troopers come on rattled.",
+     "opinions": {
+      "hero": "\"Sound is just air wobbling. Loud air wobbling.\""
+     },
+     "effect": {
+      "enemyMorale": 10
+     }
+    }
+   ],
+   "won": "The Armada falls back",
+   "lost": "The Armada is through the gate",
+   "wonNote": "The realm holds.",
+   "lostNote": "The realm falls to the Armada."
+  },
+  "gl-assault": {
+   "id": "gl-assault",
+   "legend": {
+    ".": "open",
+    "T": "woods",
+    "^": "hill",
+    "~": "water",
+    "=": "ford",
+    ":": "road",
+    "#": "wall",
+    "g": "gate",
+    "y": "yard"
+   },
+   "name": "March on the fort",
+   "attack": true,
+   "intro": [
+    "Lee's companies are camped before the Armada's fort.",
+    "This time you're attacking. Break every company they have. Go through the gate, or round."
+   ],
+   "terrain": [
+    ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
+    ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
+    "................:...............",
+    "................:...............",
+    "................:...............",
+    "................:...............",
+    "................:...............",
+    "....^^^^^.......:......TTTTT....",
+    "....^^^^^.......:......TTTTT....",
+    "....^^^^^.......:......TTTTT....",
+    "....^^^^^.......:......TTTTT....",
+    "................:...............",
+    "~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~",
+    "................:...............",
+    "................:...............",
+    "................:...............",
+    "................:...............",
+    "................:...............",
+    "................:...............",
+    "###############ggg##############",
+    "................................",
+    "................................"
+   ],
+   "commander": {
+    "name": "The fort's captain",
+    "cast": "warden",
+    "level": 8
+   },
+   "ours": [
+    {
+     "id": "hq",
+     "name": "Lee and Charlee",
+     "kind": "foot",
+     "at": [
+      15.5,
+      1.5
+     ]
+    },
+    {
+     "id": "guard",
+     "name": "The home guard",
+     "kind": "foot",
+     "at": [
+      15.5,
+      4.8
+     ]
+    },
+    {
+     "id": "c-brakk",
+     "officer": "brakk",
+     "name": "Brakk's guards",
+     "kind": "foot",
+     "at": [
+      12,
+      5
+     ],
+     "if": "chair.brakk"
+    },
+    {
+     "id": "c-ami",
+     "officer": "marisol",
+     "name": "Captain Ami's crew",
+     "kind": "pike",
+     "at": [
+      19,
+      5
+     ],
+     "if": "chair.marisol"
+    },
+    {
+     "id": "c-snooze",
+     "officer": "snooze",
+     "name": "Snooze's riveters",
+     "kind": "foot",
+     "at": [
+      22,
+      4.5
+     ],
+     "if": "chair.snooze"
+    },
+    {
+     "id": "c-clatter",
+     "officer": "clatter",
+     "name": "Clatter's bell-ringers",
+     "kind": "bow",
+     "at": [
+      8,
+      2
+     ],
+     "if": "chair.clatter"
+    },
+    {
+     "id": "r-hetty",
+     "officer": "hetty",
+     "name": "Hetty's tinkers",
+     "kind": "bow",
+     "at": [
+      18,
+      1.5
+     ],
+     "if": "recruited.hetty"
+    },
+    {
+     "id": "r-grimma",
+     "officer": "grimma",
+     "name": "Grimma's fire-keepers",
+     "kind": "foot",
+     "at": [
+      6,
+      5
+     ],
+     "if": "recruited.grimma"
+    },
+    {
+     "id": "r-azar",
+     "officer": "azar",
+     "name": "Azar's runners",
+     "kind": "horse",
+     "at": [
+      26,
+      4
+     ],
+     "if": "recruited.azar"
+    },
+    {
+     "id": "r-archer",
+     "officer": "tashi",
+     "name": "Tashi's archers",
+     "kind": "bow",
+     "at": [
+      13,
+      1.5
+     ],
+     "if": "recruited.tashi"
+    },
+    {
+     "id": "r-founder",
+     "officer": "founder",
+     "name": "Big Ada's foundry hands",
+     "kind": "foot",
+     "at": [
+      24,
+      5.5
+     ],
+     "if": "recruited.founder"
+    }
+   ],
+   "theirs": [
+    {
+     "id": "f-bows1",
+     "name": "Grey crossbows",
+     "kind": "bow",
+     "at": [
+      10,
+      17
+     ],
+     "officer": "archer",
+     "level": 8
+    },
+    {
+     "id": "f-bows2",
+     "name": "Grey crossbows",
+     "kind": "bow",
+     "at": [
+      23,
+      17
+     ],
+     "officer": "archer",
+     "level": 8
+    },
+    {
+     "id": "f-pikes",
+     "name": "Grey pikes",
+     "kind": "pike",
+     "at": [
+      16,
+      16.5
+     ],
+     "officer": "warden",
+     "level": 9
+    },
+    {
+     "id": "f-foot",
+     "name": "Fort troopers",
+     "kind": "foot",
+     "at": [
+      12,
+      20.5
+     ],
+     "officer": "warden",
+     "level": 8
+    },
+    {
+     "id": "f-foot2",
+     "name": "Fort troopers",
+     "kind": "foot",
+     "at": [
+      20,
+      20.5
+     ],
+     "officer": "warden",
+     "level": 8
+    }
+   ],
+   "plan": [
+    {
+     "when": "contact",
+     "note": "They hold the ditch. When you close, the troopers come out of the gate behind their crossbows.",
+     "orders": [
+      {
+       "company": "f-foot",
+       "via": [
+        16,
+        18
+       ],
+       "to": [
+        13,
+        15
+       ]
+      },
+      {
+       "company": "f-foot2",
+       "via": [
+        16,
+        18
+       ],
+       "to": [
+        19,
+        15
+       ]
+      }
+     ]
+    }
+   ],
+   "stratagems": [
+    {
+     "id": "dawn",
+     "name": "Come at dawn",
+     "text": "March by night and be at the ditch before the sun is up. The first blow lands before they're ready.",
+     "opinions": {
+      "hero": "\"Sleepy guards. Very sleepy guards.\""
+     },
+     "effect": {
+      "enemyMorale": 10
+     }
+    }
+   ],
+   "won": "The fort falls",
+   "lost": "Driven back from the ditch",
+   "wonNote": "The fort is Lee's.",
+   "lostNote": "Everyone gets back to camp. Try again."
+  },
   "gl-spire": {
    "id": "gl-spire",
    "legend": {
@@ -3699,6 +4277,7 @@
     },
     {
      "id": "r-archer",
+     "officer": "tashi",
      "name": "Tashi's archers",
      "kind": "bow",
      "at": [
@@ -3709,6 +4288,7 @@
     },
     {
      "id": "r-eagle",
+     "officer": "eagler",
      "name": "Bolat's eagle riders",
      "kind": "horse",
      "at": [
@@ -3719,6 +4299,7 @@
     },
     {
      "id": "r-founder",
+     "officer": "founder",
      "name": "Big Ada's foundry hands",
      "kind": "foot",
      "at": [
@@ -3729,6 +4310,7 @@
     },
     {
      "id": "r-yak",
+     "officer": "herder",
      "name": "Dorji's yak riders",
      "kind": "horse",
      "at": [
@@ -3739,6 +4321,7 @@
     },
     {
      "id": "r-reef",
+     "officer": "reefkeeper",
      "name": "Kai's reef keepers",
      "kind": "pike",
      "at": [
@@ -3749,6 +4332,7 @@
     },
     {
      "id": "r-rope",
+     "officer": "haldis",
      "name": "Haldis's rope team",
      "kind": "pike",
      "at": [
@@ -3759,6 +4343,7 @@
     },
     {
      "id": "r-kite",
+     "officer": "kiteboy",
      "name": "Pema and Skye's kite flyers",
      "kind": "bow",
      "at": [
@@ -3769,6 +4354,7 @@
     },
     {
      "id": "r-beach",
+     "officer": "beachkid",
      "name": "Hekla's beachcombers",
      "kind": "bow",
      "at": [

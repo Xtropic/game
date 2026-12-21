@@ -32,7 +32,7 @@ COMPANY = [
     dict(id="bolli", name="Chief Bolli", role="Steam-keeper", row="back", skills=["r.steam", "r.tonic"], job="heal", join={"auto": {"flag": "glDebateDone"}}),
     dict(id="azar", name="Speedy Azar", role="Runner", row="front", skills=["r.dash", "r.sling"], job="scout", join={"auto": {"flag": "glQanat"}}),
     dict(id="oyun", name="Grandmother Oyun", role="Storyteller", row="back", skills=["r.frost", "r.tonic"], job="teach", join={"auto": {"flag": "glOyun"}}),
-    dict(id="kade", name="Kade", role="Sky-boat pilot", row="front", skills=["r.dash", "r.shield"], job="scout", join={"auto": {"flag": "glReunited", "stage": stages(100, 110)}}),
+    dict(id="kade", name="Kade", role="Sky-boat pilot", row="front", skills=["r.dash", "r.shield"], job="scout", join={"auto": {"flag": "glForgaveKade", "stage": stages(100, 110)}}),
     dict(id="skye", name="Skye", role="Lookout", row="back", skills=["r.kite", "r.sling"], job="scout", join={"auto": {"flag": "glSkyeHome", "stage": stages(100, 110)}}),
     # people met on the road: ask them once the Lantern Council exists
     dict(id="tashi", name="Champion Tashi", role="Archery teacher", row="back", skills=["r.arrow", "r.volley"], job="teach", join={"actor": "km-archer", "line": "A lighthouse that needs an archer? I'll bring my own arrows. And my own snacks."}),

@@ -14,6 +14,8 @@ import { wayOpen, GATES } from "../world/gates";
 import type { Attrs } from "../cast/attributes";
 import type { CompanyDef } from "../army/army";
 import { atLeast } from "./ranks";
+import { GODLEE } from "../edition/edition";
+import { LAND_FROM } from "../kith/expedition";
 
 type Flags = Record<string, boolean | number | string>;
 
@@ -58,6 +60,7 @@ export function mood(v: number): string {
 
 /** Their land is one the Commons can reach: the Cloudline always; any other once a way into it is open. */
 export function reachable(f: Flags, land: string): boolean {
+  if (GODLEE) { const st = Number(String(f.stage ?? "").slice(1)) || 0, from = LAND_FROM[land]; return from !== undefined ? st >= from : true; }
   if (land === "cloudline") return true;
   return Object.keys(GATES.ways).some((w) => w.split("-").includes(land) && wayOpen(w, f));
 }

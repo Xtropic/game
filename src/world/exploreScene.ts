@@ -12,7 +12,8 @@ import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterLook, recruitAttrs } from "../edition/company";
-import { hqBattle, kennelBonus, syncHq, towerScouting, yardBonus } from "../edition/hq";
+import { hqBattle, hqLevel, kennelBonus, syncHq, towerScouting, yardBonus } from "../edition/hq";
+import { REALM, REALMS, garrisonOf, kingdomDay, kingdomOpen, strength } from "../edition/kingdom";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { TILE, WILD, WorldMap, type MapFile } from "./map";
@@ -661,6 +662,7 @@ export class ExploreScene implements Scene, StoryHost {
     const back = expeditionDay(f, this.game.kith, this.rng);
     const out = baseDay({ flags: f, coin: this.game.coin, workers: this.baseStaying().map((id) => ({ id, name: this.story.cast[id] ?? id, attrs: attrsAt(id, this.game.progress(id).level, this.game.modsOf(id)) })), kith: this.baseKith().map((id) => this.game.kith[id]), rng: this.rng });
     this.game.coin = out.coin;
+    if (GODLEE && kingdomOpen(f)) { const k = kingdomDay(f, this.game.coin, (id) => { const g = garrisonOf(f, id); return g ? recruitAttrs(g, this.game.progress(g).level) : undefined; }, hqLevel(f, "tower"), () => this.rng()); this.game.coin = k.coin; out.lines.unshift(...k.lines.reverse().filter((l) => !/realms send/.test(l)), ...k.lines.filter((l) => /realms send/.test(l))); }
     for (const [id, xp] of Object.entries(out.drill)) this.game.giveXp(id, xp, this.story.cast[id] ?? id);
     const raid = raidCheck(f, String(f.stage ?? ""), this.rng);
     if (raid && this.map.file.id === "thornwick") setTimeout(() => this.raidNow(), 1200);
@@ -689,7 +691,7 @@ export class ExploreScene implements Scene, StoryHost {
     return `A day passes (${mouths} supplies eaten; ${WAIT_DAYS - waited - 1} more before you must move on). ${report}`.trim();
   }
   /** People who stay at Thornwick: everyone recruited who isn't travelling. */
-  private baseStaying(): string[] { const trav = new Set([this.hero(), ...this.followers.map((f) => f.id), ...partyOf(this.flags)]); return this.joinedIds().filter((id) => !trav.has(id) && !this.game.kith[id] && PEOPLE[id]); }
+  private baseStaying(): string[] { const trav = new Set([this.hero(), ...this.followers.map((f) => f.id), ...partyOf(this.flags), ...(GODLEE ? REALMS.map((r) => garrisonOf(this.flags, r.id)).filter(Boolean) as string[] : [])]); return this.joinedIds().filter((id) => !trav.has(id) && !this.game.kith[id] && PEOPLE[id]); }
   private baseKith(): string[] { const trav = new Set([...this.followers.map((f) => f.id), ...partyOf(this.flags), "ash"]); return this.joinedIds().filter((id) => this.game.kith[id] && !trav.has(id) && !awayOn(this.flags, id)); }
   openBase(): void {
     this.flags.ledgerSeen = true;
@@ -697,7 +699,14 @@ export class ExploreScene implements Scene, StoryHost {
       armed: () => [this.hero(), ...this.joinedIds()].filter((id, i, a) => a.indexOf(id) === i && keepsake(id) && !this.game.kith[id]),
       addFoal: (k) => { this.game.kith[k.id] = k; this.checkJoins(); }, rng: () => this.rng(), passDay: () => this.waitDay(),
       company: () => this.joinedIds(), inParty: () => partyOf(this.flags), setTravelling: (id) => this.setTravelling(id), partyRoom: () => Math.min(MAX_TRAVEL, rankOf(this.flags).party),
-      attend: (k, d, done) => this.game.scenes.push(new TrainingScene(d, k, (score) => { const o = train(this.flags, k, d, score, true, this.rng); this.save("auto"); setTimeout(() => done(o), 0); return o; }, this.rng)) }, this.screen.w, this.screen.h);
+      attend: (k, d, done) => this.game.scenes.push(new TrainingScene(d, k, (score) => { const o = train(this.flags, k, d, score, true, this.rng); this.save("auto"); setTimeout(() => done(o), 0); return o; }, this.rng)),
+      officer: (id) => recruitAttrs(id, this.game.progress(id).level),
+      lead: (realm, attack, done) => setTimeout(() => { // a kingdom battle Lee leads himself, renamed for the realm and as strong as the Armada there
+        const r = REALM[realm], str = attack ? strength(this.flags, realm) : strength(this.flags, String(this.flags["kd.march"] ?? "").split(">")[0] || realm), lv = Math.max(6, Math.round(str * 1.1) + 2);
+        const base = ARMY_BATTLES[attack ? "gl-assault" : "gl-defend"];
+        this.army(attack ? "gl-assault" : "gl-defend", (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
+          { name: attack ? `March on ${r.name}` : `Defend ${r.name}`, theirs: base.theirs.map((c) => ({ ...c, level: lv })), commander: { ...base.commander, level: lv } });
+      }, 200) }, this.screen.w, this.screen.h);
   }
 
   /** Everyone recruited so far, in the order they joined: people (recruited.<id> or joined by the story) and kith. */
@@ -864,8 +873,9 @@ export class ExploreScene implements Scene, StoryHost {
     return { ...def, ours };
   }
 
-  army(id: string, done: (won: boolean) => void): void {
-    const base = ARMY_BATTLES[id]; if (!base) throw new Error(`no army battle ${id}`);
+  army(id: string, done: (won: boolean) => void, over?: Partial<ArmyDef>): void {
+    const base0 = ARMY_BATTLES[id]; if (!base0) throw new Error(`no army battle ${id}`);
+    const base = over ? { ...base0, ...over } : base0;
     let def = this.withAllies(base);
     if (GODLEE && towerScouting(this.flags)) { const d = towerScouting(this.flags); def = { ...def, theirs: def.theirs.map((c) => ({ ...c, level: Math.max(1, (c.level ?? 6) - d) })) }; } // the watchtower scouted them
     const off = (pid: string) => ({ id: pid, name: this.story.cast[pid] ?? pid, attrs: PEOPLE[pid] ? attrsAt(pid, this.game.progress(pid).level, this.game.modsOf(pid)) : recruitAttrs(pid, this.game.progress("rhea").level) });
@@ -876,7 +886,7 @@ export class ExploreScene implements Scene, StoryHost {
         const broken = s.cos.filter((c) => c.side === "theirs" && c.state !== "ok");
         const xp = broken.reduce((n, c) => n + xpForFoe(def.theirs.find((d) => d.id === c.id)?.level) * 3, 0) + 20;
         const led = new Set([hero, ...s.cos.filter((c) => c.side === "ours").map((c) => c.officer).filter(Boolean) as string[]]);
-        for (const p of led) lines.push(...this.game.giveXp(p, xp, this.story.cast[p] ?? p));
+        for (const p of led) if (PEOPLE[p]) lines.push(...this.game.giveXp(p, xp, this.story.cast[p] ?? p)); // only people with attributes level up (a stray id must never stop the story)
         this.game.flags[`won.army.${id}`] = true;
       }
       if (id === "thornwick-raid") { const r = raidOver(this.game.flags, this.game.coin, won); this.game.coin = r.coin; lines.unshift(r.line); }

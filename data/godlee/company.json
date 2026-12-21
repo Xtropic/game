@@ -297,7 +297,7 @@
   "look": "kade",
   "short": "Kade",
   "when": {
-   "flag": "glReunited",
+   "flag": "glForgaveKade",
    "stage": [
     "g100",
     "g101",

@@ -124,6 +124,7 @@ def add(G):
         mood(""),
         n("The guards scatter. Pip hides behind Charlee, who looks enormously proud to be hidden behind."),
         sett(glReunited=True),
+        {"regroup": True},  # the friends Lee chose come back to his side (audit 15)
         stage("g93"),
         goto(GL, 10, 8, "right"),
     ]

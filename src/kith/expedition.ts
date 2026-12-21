@@ -4,7 +4,12 @@
 // meanwhile. On its return its attribute is measured against the expedition: it gets better at that either way,
 // and gains experience; the goal is met only on a pass, and only the first time.
 // Flags: exp.<kith id> = "<expedition id>:<days left>", exp.done.<expedition id>.
-import data from "../../data/kith/expeditions.json";
+import lull from "../../data/kith/expeditions.json";
+import godlee from "../../data/godlee/expeditions.json";
+import { GODLEE } from "../edition/edition";
+const data = (GODLEE ? godlee : lull) as { expeditions: unknown[]; lands?: Record<string, number> };
+/** God Lee: the story stage at which Lee has reached each land (a trip there opens from then on). */
+export const LAND_FROM: Record<string, number> = data.lands ?? {};
 import { ATTRS, type Attr } from "../cast/attributes";
 import { TRAITS, addKithXp, kithAttrs, trainCap, type Kith } from "./kith";
 

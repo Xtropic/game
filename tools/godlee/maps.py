@@ -137,6 +137,7 @@ for y in range(24):
     for x in range(34):
         if ((x - 16.5) / 15.5) ** 2 + ((y - 12) / 11.2) ** 2 < 1: cs.put(x, y, ",")
 cs.rect(10, 1, 22, 7, "S"); cs.rect(11, 2, 21, 6, ":"); cs.put(16, 7, "g")          # the arena wall and its gate
+cs.put(10, 7, ",")  # a gap at the arena wall's west end, so the Kite Meadow path is reachable from the square (audit 15)
 cs.rect(12, 3, 12, 3, "p"); cs.rect(20, 3, 20, 3, "p")
 cs.rect(16, 8, 16, 21, "."); cs.rect(8, 12, 26, 12, "."); cs.rect(8, 12, 8, 12, ".")                           # high street and cross street
 cs.rect(13, 10, 19, 14, ":"); cs.put(16, 12, "w"); cs.put(14, 10, "L"); cs.put(18, 10, "L")
