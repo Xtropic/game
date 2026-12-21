@@ -94,6 +94,12 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 - [ ] C2 Small text and bug fixes found in audits, one line each, only when MAC is busy elsewhere.
 - [ ] C3 Refresh the handover pack after the final publish.
 
+## CRITTERS (critter session, branch claude/critters-7030c5; own auditor .claude/agents/godlee-critter-auditor.md)
+Reports: god-lee-private/god-lee/audits/critters-NN/report.md. Builds: god-lee-private/builds/critters-NN/dist.
+- 21 Dec, round 00: baseline full critter audit, critter fun 4/10, NO-SHIP.
+- 21 Dec, round 01 (ROUND PASS, merged): critter card shows potential stars, drill points and room per attribute, moves, real fight level and health; trained grit adds health in battle; pens show the likely baby kind and stars; drill rows show what each drill can add; bred kinds fight with their families' moves (six new c.* moves); all 12 favourite treats offered; readable mix names; ledger keeps the highlighted row in view and is taller on TV; drills draw the critter's painting; 26 bred-kind paintings registered (tools/godlee/regcritters.py). Critter fun ~5/10.
+- Next: round 02 Critter Book (lore, personalities, backstories: Mathew 21 Dec), fight-level cap, kind names everywhere.
+
 ## Notes
 - MAC log, 21 Dec (branch mac/godlee, not yet published; round builds live in god-lee-private/builds/round-NN on the Mac):
   - Done and pushed: recruits have their own attributes and levels (Tashi's id is now `tashi`); M3 lighthouse ledger; M17.1 (critter follower hidden), M17.4 (critter moves), M17.5 (critter levels, kennel bonus now real), M17.6 (hidden realms from g100, Greyford on the boat); third travelling friend at training yard level 2, softer foe scaling for bigger parties; M18 first steps: Critter pens and Training pages, 15 wild critter spots with Soft whistle + treats (tools/godlee/critters.py, e2e critters.mjs).

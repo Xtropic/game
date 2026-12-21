@@ -214,5 +214,161 @@
   "file": "rc-tashi.webp",
   "rig": "person",
   "h": 54
+ },
+ "bargebull": {
+  "file": "bargebull.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "branchcat": {
+  "file": "branchcat.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "bulwark": {
+  "file": "bulwark.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "burrowcat": {
+  "file": "burrowcat.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "canopy-glider": {
+  "file": "canopy-glider.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "crag-swinger": {
+  "file": "crag-swinger.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "dunehorn": {
+  "file": "dunehorn.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "emberwing": {
+  "file": "emberwing.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "glidebuck": {
+  "file": "glidebuck.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "heronskin": {
+  "file": "heronskin.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "ironhorn": {
+  "file": "ironhorn.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "kilnmole": {
+  "file": "kilnmole.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "lamp-loper": {
+  "file": "lamp-loper.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "mudwarden": {
+  "file": "mudwarden.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "nestwarmer": {
+  "file": "nestwarmer.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "ottercat": {
+  "file": "ottercat.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "ridgecat": {
+  "file": "ridgecat.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "saltminer": {
+  "file": "saltminer.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "sandcat": {
+  "file": "sandcat.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "steamstrider": {
+  "file": "steamstrider.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "stormkite": {
+  "file": "stormkite.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "surfplate": {
+  "file": "surfplate.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "tunnel-ram": {
+  "file": "tunnel-ram.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "warmfleece": {
+  "file": "warmfleece.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "flatsrunner": {
+  "file": "flatsrunner.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "foghorn": {
+  "file": "foghorn.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
  }
 }

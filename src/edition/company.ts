@@ -6,8 +6,9 @@ import data from "../../data/godlee/company.json";
 import type { UnitDef } from "../battle/rules";
 import { CRITTERS } from "./critters";
 import { hasPaintedFig } from "../battle/painted";
-import { SPECIES } from "../kith/kith";
+import { SPECIES, familiesOf } from "../kith/kith";
 import type { Flags } from "../story/story";
+import { kennelBonus } from "./hq";
 import { PEOPLE, attrsAt, type Attr, type Attrs } from "../cast/attributes";
 
 export interface Recruit { id: string; name: string; short: string; role: string; look: string; row: "front" | "back"; skills: string[]; job: string; when?: Record<string, unknown>; ask?: string; arch?: string; up?: Attr[]; down?: Attr[]; }
@@ -44,9 +45,17 @@ export function companyUnits(def: { units: UnitDef[] }, people: string[], critte
 /** What each kind of critter does in a fight, and each named critter's own move (first in its list). */
 const KIND_SKILLS: Record<string, string[]> = { "glass-delver": ["c.sting", "c.shell"], reedcat: ["pounce", "c.bramble"], "fen-wadeskin": ["c.tailwhip", "c.splash"], mistwing: ["c.dive", "c.gust"] };
 const OWN_SKILLS: Record<string, string[]> = { "gl-puffwing": ["c.puff", "c.dive"], "gl-crab": ["c.pinch", "c.shell"], "gl-steamwing": ["c.sizzle", "c.dive"], "gl-fogbeetle": ["c.fog", "c.sting"], "gl-foxlouse": ["c.foxfire", "c.shell"], "gl-goldmoth": ["c.glim", "c.gust"], "gl-starwing": ["c.starfall", "c.starsong"] };
-const FAMILY_SKILLS: Record<string, string[]> = { reedcat: ["pounce", "c.bramble"], wadeskin: ["c.tailwhip", "c.splash"], mistwing: ["c.dive", "c.gust"], delver: ["c.sting", "c.shell"], brineback: ["c.pinch", "c.shell"],
-  hearthling: ["c.sizzle", "c.bramble"], strider: ["c.dive", "c.tailwhip"], loftbuck: ["c.bramble", "c.shell"], bellower: ["c.fog", "c.bramble"], gloamer: ["c.glim", "c.sting"], treeloper: ["pounce", "c.gust"] };
-export const critterSkills = (id: string, species = ""): string[] => OWN_SKILLS[id] ?? KIND_SKILLS[species] ?? FAMILY_SKILLS[CRITTERS[species]?.family ?? ""] ?? ["pounce", "nip"];
+const FAMILY_SKILLS: Record<string, string[]> = { reedcat: ["pounce", "c.bramble"], wadeskin: ["c.tailwhip", "c.splash"], mistwing: ["c.dive", "c.gust"], delver: ["c.dig", "c.sting"], brineback: ["c.pinch", "c.shell"],
+  hearthling: ["c.sizzle", "c.bramble"], strider: ["c.kick", "c.tailwhip"], loftbuck: ["c.horns", "c.shell"], bellower: ["c.boom", "c.fog"], gloamer: ["c.glim", "c.sting"], treeloper: ["c.swing", "c.gust"], ironback: ["c.plates", "c.shell"] };
+/** A bred kind of two or more families fights with the first move of each family (up to three), so every cross plays differently. */
+export const critterSkills = (id: string, species = ""): string[] => {
+  const own = OWN_SKILLS[id] ?? KIND_SKILLS[species]; if (own) return own;
+  const wild = CRITTERS[species]?.family; if (wild) return FAMILY_SKILLS[wild] ?? ["pounce", "nip"];
+  let fams: string[] = []; try { fams = familiesOf(species).filter((f) => FAMILY_SKILLS[f]); } catch { /* unknown kind */ }
+  if (fams.length === 1) return FAMILY_SKILLS[fams[0]];
+  if (!fams.length) return ["pounce", "nip"];
+  return [...new Set([...fams.map((f) => FAMILY_SKILLS[f][0]), FAMILY_SKILLS[fams[0]][1]])].slice(0, 3);
+};
 
 /** A critter's battle figure: its own painting, or its kind's. */
 export function critterLook(id: string, species: string): string {
@@ -65,6 +74,10 @@ const MIX_COATS = ["#c86a3a", "#5a8ac8", "#8ac85a", "#c85aa8", "#d8c04a", "#6ac8
 /** The painting a whole family falls back to. */
 const FAMILY_FIG: Record<string, string> = { reedcat: "gl-thornpup", wadeskin: "gl-newt", mistwing: "mistwing", delver: "glass-delver", brineback: "glcrab", hearthling: "gl-hearthling",
   strider: "gl-strider", bellower: "gl-bellower", gloamer: "gl-gloamer", treeloper: "gl-treeloper", loftbuck: "gl-loftbuck", ironback: "gl-bellower" };
+
+/** The level a critter fights at beside Lee: its own, but never more than 2 below Lee's, plus the kennel's bonus and
+ *  the meteorite's. Its attributes and health are worked out at this level. */
+export const critterFightLevel = (f: Flags, level: number, leeLevel: number): number => Math.max(level, leeLevel - 2) + kennelBonus(f) + (f["have.tr-meteorite"] ? 2 : 0);
 
 /** A recruit's own attributes at a level. */
 export const recruitAttrs = (id: string, level: number): Attrs => attrsAt(PEOPLE[id] ? id : "rhea", level);

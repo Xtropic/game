@@ -4,7 +4,7 @@ import { SPECIES, allowMixes, breedLitter, ensureSpecies, mixFor, wildKith, grow
 describe("God Lee mixes: bred critters bred again make new kinds", () => {
   it("a mix of three families has its own name, moves and growth, and comes back after loading", () => {
     const m = mixFor(["reedcat", "mistwing", "ironback"]);
-    expect(m.name).toMatch(/^[A-Z][a-z]+$/); expect(m.moves.length).toBeGreaterThan(2);
+    expect(m.name).toMatch(/^([A-Z][a-z]+ )+[A-Z][a-z]+$/); expect(m.name.length).toBeLessThan(40); expect(m.moves.length).toBeGreaterThan(2);
     expect(growthOf(m.id).every((g) => g > 0)).toBe(true);
     delete SPECIES[m.id]; ensureSpecies(m.id); expect(SPECIES[m.id]?.name).toBe(m.name);
   });

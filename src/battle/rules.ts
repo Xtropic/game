@@ -27,7 +27,7 @@
 import { GODLEE } from "../edition/edition";
 import { NEUTRAL, attrsAt, party, person, type Attrs } from "../cast/attributes";
 import { gearHp, gearTiming, weaponPower, withGear, type Loadout } from "../gear/weapons";
-import { kithAttrs, type Kith, type Temperament } from "../kith/kith";
+import { kithAttrs, raisedGrit, type Kith, type Temperament } from "../kith/kith";
 import { songReach } from "../kith/befriend";
 import { keepsake } from "../gear/weapons";
 import { SPECIES } from "../kith/kith";
@@ -223,6 +223,7 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
     const stats = owned ? kithAttrs(level > owned.level ? { ...owned, level } : owned) : u.cast ? (kit ? withGear(attrsAt(u.cast, level), kit) : attrsAt(u.cast, level)) : GODLEE && u.side === "ally" && !u.kith && u.level ? attrsAt("rhea", level) : null; // God Lee recruits keep pace with Lee
     const grown = stats ? party.maxHp(stats, level) : 20;
     let max = (GODLEE && u.side === "ally" && u.cast && u.hp !== undefined ? Math.max(u.hp, grown) : u.hp ?? grown) + (kit ? gearHp(kit) : 0); // God Lee: levelling up shows in every fight, story ones too
+    if (GODLEE && owned && u.side === "ally" && u.hp !== undefined) max += 2 * raisedGrit(level > owned.level ? { ...owned, level } : owned); // trained grit: 2 more health a point
     if (GODLEE && u.side === "ally" && !u.cast && u.bonded && u.hp !== undefined && levels[u.bonded]) { // Charlee grows with Lee: 2 more health per level (audit 14: he must not out-health Lee)
       max = u.hp + 2 * Math.max(0, levels[u.bonded] - 1);
     }
