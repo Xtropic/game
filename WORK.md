@@ -32,6 +32,18 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 - [ ] M14 Audit 13 not yet built: #5 salves/bandages usable in battle (Item command); #7 four fittings get battle effects + wrench move named by tier (also audit 12 #15); #8 unique gear in the 3 hidden realms + Master minigame ranks give a gadget part; #9 painted figures in Mr Pottle Says, Jude's Why Chain, Leaf Catch (audit 12 #14).
 - [ ] M15 Audit 12 leftovers: #13 Brain Spark banner "n of 30" (same as M7), distinct trader figures (needs art).
 - [ ] M16 Art debt beyond M8 (after Christmas if no time): gulls, Hask, Kade, critter portraits, room furniture, 65 of 78 maps still interim collages (paint the most-visited first: Puddlebrook districts, lighthouse, Cloudspire).
+- [ ] M17 AUDIT 16 (critters + open world, NO-SHIP for that scope; report /mnt/project-files/god-lee/audits/audit-16/report.md). By 23 Dec, in order:
+  1. BLOCKER: critter following Lee is drawn as a pixel old man (exploreScene.ts:805 sheet() falls back to LOOKS.elder). Hide critter followers now; painted map figures later.
+  2. Generic townsfolk looks (4-6 per region) instead of reusing story figures (Old Salt/fisher used by 24 people, Granny, Azar); every optional recruit its own look. (Same as M12.)
+  3. Battle figures: Newtly is a recoloured thornpup, Starwing generic (company.ts:37).
+  4. Each critter kind its own skills (company.ts:32; all use pounce/nip).
+  5. Critters fight at no less than Lee's level - 2.
+  6. Skyreef + Sunken Library reachable after g65; Greyford + Skyreef on Ami's boat (hidden.py:183,190, hq.py:30).
+  7. 8-10 unique treasures not sold in shops, in the 6 empty maps (qanat, springcave, icegorge, skytrail, eastroad, doors) and obscure rooms.
+  8. Varied room finds instead of 7 identical honey salves (interiors.py:64).
+  9. Collection rewards: all hats, most sparkly spots + "N/80 spotted" counter.
+  10. No Lull words if base panel opens; 11. replace placeholder crossed-box crates (harbour, Emberglen).
+  After Christmas: open breeding/drills as a Critter pen at the kennel (exploreScene.ts:645 gates on Lull stages); wild befriending in roaming fights (no gl-* battle has `species`); one hidden critter per realm; post-game fights for Starwing; richer rooms.
 - [ ] M9 Final audit (23 Dec) and fix its list.
 
 ## CLOUD (lighter share)
