@@ -5,7 +5,7 @@ import { capWorn, newCaps } from "../edition/caps";
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
 import { keyFor, padState, padWords } from "../core/input";
 import { device, say } from "../core/device";
-import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
@@ -13,6 +13,7 @@ import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
+import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import { REALM, REALMS, garrisonOf, kingdomDay, kingdomOpen, spireArmy, strength } from "../edition/kingdom";
 import type { Game } from "../core/game";
@@ -1297,6 +1298,31 @@ export class ExploreScene implements Scene, StoryHost {
     this.toast("Rhea sings the foal song."); sfx.sing();
   }
 
+  /** God Lee: Lee's equipped critter walks beside him on the map, in its battle painting (scaled to a person's height
+   *  the way it is in battle), trotting a step behind whichever way he goes. */
+  private pet?: { id: string; spr: Sprite; x: number; y: number; t: number; dir: number };
+  private placePet(px: number, py: number, facing: Facing, moving: boolean, dt: number, depth: { o: Container; k: number }[]): void {
+    const id = equippedOf(this.flags, "rhea"), k = id ? this.game.kith[id] : undefined;
+    const look = k ? critterLook(k.id, k.species) : "", [fig, coat] = look.split(":"), img = fig ? paintedImage(fig) : undefined;
+    if (!k || !img || !img.width) { if (this.pet) this.pet.spr.visible = false; return; }
+    if (!this.pet || this.pet.id !== id || this.pet.spr.destroyed) {
+      if (this.pet && !this.pet.spr.destroyed) this.pet.spr.destroy();
+      const spr = new Sprite(Texture.from(img)); spr.anchor.set(0.5, 1); this.people.addChild(spr);
+      this.pet = { id: id!, spr, x: px - 14, y: py, t: 0, dir: 1 };
+    }
+    const s = this.pet, spr = s.spr;
+    if (spr.parent !== this.people) this.people.addChild(spr);
+    const hp = (this.figs.get(this.player.sprite) as PaintFig | undefined)?.hpx ?? 24, h = (hp * (paintedHeight(fig) ?? 28)) / 54;
+    const back: [number, number] = facing === "left" ? [16, 2] : facing === "right" ? [-16, 2] : facing === "up" ? [13, 7] : [-15, -3];
+    const a = Math.min(1, dt * 5); s.x += (px + back[0] - s.x) * a; s.y += (py + back[1] - s.y) * a; s.t += dt;
+    if (facing === "left") s.dir = -1; else if (facing === "right") s.dir = 1;
+    const sc = h / img.height; spr.scale.set(sc * s.dir * (paintedLeft(fig) ? -1 : 1), sc);
+    spr.tint = coat ? coat : 0xffffff;
+    spr.x = s.x; spr.y = s.y - (moving ? Math.abs(Math.sin(s.t * 11)) * 1.5 : 0);
+    spr.visible = this.player.sprite.visible && !this.map.file.world;
+    depth.push({ o: spr, k: s.y });
+  }
+
   /** God Lee: Charlee sniffs for treasure, things to pick up and hiding critters nearby (Mathew 21 Dec), and points
    *  his nose the way: which way and about how many steps. Needs Charlee with Lee. */
   private sniff(): boolean {
@@ -1534,6 +1560,7 @@ export class ExploreScene implements Scene, StoryHost {
         if (GODLEE && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
         place(f.sprite, f.look, fx, fy, f.facing, p.moving);
       }
+      if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
       for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
     }
