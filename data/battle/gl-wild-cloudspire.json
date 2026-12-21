@@ -70,7 +70,7 @@
   {
    "id": "w2",
    "name": "Terrace doe",
-   "look": "gl-loftbuck:#c8b8a0",
+   "look": "gl-terrace-doe",
    "side": "foe",
    "row": "front",
    "skills": [

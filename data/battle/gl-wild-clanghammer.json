@@ -51,7 +51,7 @@
   {
    "id": "w1",
    "name": "Coal beetle",
-   "look": "glass-delver:#4a4a52",
+   "look": "gl-coal-beetle",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -70,7 +70,7 @@
   {
    "id": "w2",
    "name": "Clay beetle",
-   "look": "glass-delver:#b0704a",
+   "look": "gl-clay-beetle",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -89,7 +89,7 @@
   {
    "id": "w3",
    "name": "Coal beetle",
-   "look": "glass-delver:#4a4a52",
+   "look": "gl-coal-beetle",
    "side": "foe",
    "row": "back",
    "skills": [

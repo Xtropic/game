@@ -52,7 +52,7 @@
   {
    "id": "w1",
    "name": "Cinder pup",
-   "look": "gl-hearthling:#c05a30",
+   "look": "gl-hearthling",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -71,7 +71,7 @@
   {
    "id": "w2",
    "name": "Sootwing",
-   "look": "mistwing:#5a5258",
+   "look": "gl-sootwing",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -90,7 +90,7 @@
   {
    "id": "w3",
    "name": "Cinder pup",
-   "look": "gl-hearthling:#c05a30",
+   "look": "gl-hearthling",
    "side": "foe",
    "row": "back",
    "skills": [

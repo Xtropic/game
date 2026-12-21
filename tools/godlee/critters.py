@@ -89,7 +89,14 @@ TRIPS = [
 LANDS = {"puddlebrook": 1, "cloudspire": 21, "clanghammer": 34, "tidewhistle": 41, "emberglen": 50, "sunmarch": 61, "frostmoor": 64}
 
 
+# kinds with a painting of their own (public-godlee/battle/gl-<name>.webp), not a recoloured family figure
+OWN = {"market-reedcat": "gl-market-thornpup", "spirecrest": "gl-spirecrest", "terrace-doe": "gl-terrace-doe", "coal-delver": "gl-coal-beetle", "clay-delver": "gl-clay-beetle",
+       "reef-brineback": "gl-reef-crab", "tide-wadeskin": "gl-tide-newt", "sootwing": "gl-sootwing", "sand-brineback": "gl-sand-crab", "snow-strider": "gl-snow-strider", "fog-reedcat": "gl-fog-cat",
+       "reedcat": "gl-thornpup", "fen-wadeskin": "gl-newt", "cinder-hearthling": "gl-hearthling", "dune-strider": "gl-strider", "cliff-bellower": "gl-bellower", "dusk-gloamer": "gl-gloamer", "spire-loper": "gl-treeloper"}
+
+
 def look_of(kind):
+    if kind["species"] in OWN: return OWN[kind["species"]]
     fig = FIG.get(kind["family"], "reedcat")
     return f"{fig}:{kind['coat']}" if kind["coat"] else fig
 

@@ -52,7 +52,7 @@
   {
    "id": "w1",
    "name": "Reef crab",
-   "look": "glcrab:#e08a6a",
+   "look": "gl-reef-crab",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -71,7 +71,7 @@
   {
    "id": "w2",
    "name": "Tide newt",
-   "look": "gl-newt:#5a8aa0",
+   "look": "gl-tide-newt",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -90,7 +90,7 @@
   {
    "id": "w3",
    "name": "Reef crab",
-   "look": "glcrab:#e08a6a",
+   "look": "gl-reef-crab",
    "side": "foe",
    "row": "back",
    "skills": [

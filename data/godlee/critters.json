@@ -1,17 +1,17 @@
 {
  "reedcat": {
   "name": "Thornpup",
-  "look": "gl-thornpup:#9a7a5a",
+  "look": "gl-thornpup",
   "family": "reedcat"
  },
  "market-reedcat": {
   "name": "Market thornpup",
-  "look": "gl-thornpup:#c8a050",
+  "look": "gl-market-thornpup",
   "family": "reedcat"
  },
  "fen-wadeskin": {
   "name": "Pond newt",
-  "look": "gl-newt:#6f8f5a",
+  "look": "gl-newt",
   "family": "wadeskin"
  },
  "mistwing": {
@@ -21,77 +21,77 @@
  },
  "spirecrest": {
   "name": "Spirecrest",
-  "look": "mistwing:#d8c070",
+  "look": "gl-spirecrest",
   "family": "mistwing"
  },
  "terrace-doe": {
   "name": "Terrace doe",
-  "look": "gl-loftbuck:#c8b8a0",
+  "look": "gl-terrace-doe",
   "family": "loftbuck"
  },
  "coal-delver": {
   "name": "Coal beetle",
-  "look": "glass-delver:#4a4a52",
+  "look": "gl-coal-beetle",
   "family": "delver"
  },
  "clay-delver": {
   "name": "Clay beetle",
-  "look": "glass-delver:#b0704a",
+  "look": "gl-clay-beetle",
   "family": "delver"
  },
  "reef-brineback": {
   "name": "Reef crab",
-  "look": "glcrab:#e08a6a",
+  "look": "gl-reef-crab",
   "family": "brineback"
  },
  "tide-wadeskin": {
   "name": "Tide newt",
-  "look": "gl-newt:#5a8aa0",
+  "look": "gl-tide-newt",
   "family": "wadeskin"
  },
  "sootwing": {
   "name": "Sootwing",
-  "look": "mistwing:#5a5258",
+  "look": "gl-sootwing",
   "family": "mistwing"
  },
  "cinder-hearthling": {
   "name": "Cinder pup",
-  "look": "gl-hearthling:#c05a30",
+  "look": "gl-hearthling",
   "family": "hearthling"
  },
  "dune-strider": {
   "name": "Dune strider",
-  "look": "gl-strider:#d8b070",
+  "look": "gl-strider",
   "family": "strider"
  },
  "sand-brineback": {
   "name": "Sand crab",
-  "look": "glcrab:#e0c890",
+  "look": "gl-sand-crab",
   "family": "brineback"
  },
  "snow-strider": {
   "name": "Snow strider",
-  "look": "gl-strider:#e8ecf0",
+  "look": "gl-snow-strider",
   "family": "strider"
  },
  "fog-reedcat": {
   "name": "Fog cat",
-  "look": "gl-thornpup:#b8c0c8",
+  "look": "gl-fog-cat",
   "family": "reedcat"
  },
  "cliff-bellower": {
   "name": "Cliff bellower",
-  "look": "gl-bellower:#8a7a6a",
+  "look": "gl-bellower",
   "family": "bellower"
  },
  "dusk-gloamer": {
   "name": "Dusk glimmer",
-  "look": "gl-gloamer:#7a6aa0",
+  "look": "gl-gloamer",
   "family": "gloamer"
  },
  "spire-loper": {
   "name": "Root loper",
-  "look": "gl-treeloper:#6a8a5a",
+  "look": "gl-treeloper",
   "family": "treeloper"
  }
 }
