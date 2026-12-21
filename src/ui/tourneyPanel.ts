@@ -8,6 +8,7 @@ import { SPECIES, type Kith } from "../kith/kith";
 import { critterName } from "../edition/critters";
 import { cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
 import { sfx } from "../audio/music";
+import { GODLEE } from "../edition/edition";
 
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -59,6 +60,7 @@ export class TourneyPanel {
     const team = this.team.map((id) => this.game.kith[id]).filter(Boolean);
     const no = cannotEnter(this.game.flags, this.game.coin, this.t, team);
     if (no) { this.msg = no; sfx.bump(); return; }
+    if (GODLEE) this.game.flags["coach.League"] = true;
     this.close(); this.go(this.t, team);
   }
 
@@ -95,6 +97,11 @@ export class TourneyPanel {
     const go = able.length, on = this.i === go;
     this.row(x, y + 6, lw, rowH, on, () => { this.i = go; this.pick(go); if (this.open) this.draw(); });
     this.text(this.team.length ? `Into the ring with ${this.team.map((id) => g.kith[id]?.name).join(" and ")} (${t.fee} coin)` : "Into the ring (choose kith first)", x + 10, y + 13, fs, on ? "#fff4dc" : "#e0c070", true);
+    if (GODLEE && able.length && !f["coach.League"]) { // the hands-on lesson the first time at a ring (Mathew 21 Dec)
+      const tip = this.text(`Try it: ${this.team.length ? `now go down to Into the ring and press ${keyFor("confirm")} to fight!` : `pick a critter with Up and Down, and press ${keyFor("confirm")} to put it in your team.`}`, x + 12, y + rowH + 22, fs, "#fff4b0", true, lw - 24);
+      const box = new Graphics().roundRect(x, y + rowH + 14, lw, tip.height + 16, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x, y + rowH + 14, lw, tip.height + 16, 8).stroke({ color: 0xffd860, width: 2 });
+      this.view.removeChild(tip); this.view.addChild(box, tip);
+    }
     const fy = y0 + H - (device.taps ? 48 : 42);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     if (this.msg) this.text(this.msg, x0 + 16, fy, fs, "#e8b8a0", false, W - (device.taps ? 140 : 32));
