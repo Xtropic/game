@@ -1090,14 +1090,18 @@ export class ExploreScene implements Scene, StoryHost {
       const treats: [string, string][] = [["a fishy biscuit", "dried fish"], ["a beetle cake", "beetle cake"], ["a lick of salt", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
         ["a strip of kelp", "kelp"], ["sticky dates", "dates"], ["a clump of cave moss", "cave moss"], ["sweet hay", "sweet hay"], ["root mash", "root mash"], ["a cloudfruit", "cloudfruit"]]; // one each family likes best (kith/befriend.ts FOOD)
       const right = foodFor(k.species!), others = treats.filter((t) => t[1] !== right).sort(() => this.rng() - 0.5), offers = [treats.find((t) => t[1] === right) ?? treats[3], ...others].slice(0, 4).sort((p, q) => p[0].localeCompare(q[0]));
+      const joinSteps = (label: string): Step[] => [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: equip it to Lee or a friend.` }];
+      // two goes with the treats: a refusal the first time leaves it still watching (critter audit 10: one refusal cost a whole new fight)
+      const offer = (go: number, list: [string, string][], r: number): Step => ({ choose: go === 1 ? `Offer the ${name} a treat?` : `One more try?`, options: [
+        ...list.map(([label, food]) => ({ label: `Hold out ${label}`, do: r < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0) + (go === 2 ? 0.1 : 0)
+          ? joinSteps(label)
+          : go === 1 ? [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and backs off a step. But it's still watching. Maybe it likes something else.` }, offer(2, list.filter((t) => t[0] !== label), this.rng())]
+          : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and trots off into the grass. Maybe next time.` }] })),
+        { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },
+      ] });
       return [
         { say: "", text: `The ${name} hasn't gone far. It watches Lee. ${({ "dried fish": "Its nose twitches at something fishy.", "beetle cake": "It snaps at a passing beetle.", "salt lick": "It licks at a salty stone.", "honey bread": "It sniffs at the sweet air.", "pond weed": "It nibbles a bit of green weed.", grubs: "It scratches at the soil for grubs.", kelp: "It sniffs at a tangle of seaweed.", dates: "It noses at something sweet and sticky.", "cave moss": "It picks at a patch of damp moss.", "sweet hay": "It chews on a stalk of dry grass.", "root mash": "It digs at a fat root.", cloudfruit: "It gazes up at the fruit in a tree." } as Record<string, string>)[right] ?? ""}`.trim() },
-        { choose: `Offer the ${name} a treat?`, options: [
-          ...offers.map(([label, food]) => ({ label: `Hold out ${label}`, do: roll < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0)
-            ? [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee.` }]
-            : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and turns away. Maybe it likes something else.` }] })),
-          { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },
-        ] },
+        offer(1, offers, roll),
       ];
     }
     return [
@@ -1329,7 +1333,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.followers.some((f) => f.id === "ash")) return false;
     const px = this.player.x + 6, py = this.player.y + 12;
     const notFlag = (x: Shown): string | undefined => { const n = (x.a.when as { not?: string | string[] } | undefined)?.not; return Array.isArray(n) ? n[0] : n; };
-    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && (/^wild-|^q-.*-find$/.test(x.a.id) || (!!notFlag(x) && !this.flags[notFlag(x)!]))) // things that go once found (their 'not' flag still unset), never scenery
+    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && (/^wild-|^q-.*-find$/.test(x.a.id) || (!!notFlag(x) && !this.flags[notFlag(x)!] && /^(hat\.|have\.tr-|glFossil)/.test(notFlag(x)!)))) // hats, treasure, the fossil, quest finds and critters: never scenery, chores or story props
       .map((x) => ({ x, d: Math.hypot(x.a.x * TILE + 8 - px, x.a.y * TILE + 8 - py) })).sort((p, q) => p.d - q.d);
     sfx.bump();
     if (!finds.length) { this.toast(`${PARTNER} sniffs all around... nothing here. He wags at Lee anyway.`); return true; }
@@ -1337,7 +1341,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (steps <= 1) { this.toast(`${PARTNER} sits and stares at the spot right in front of Lee. It's right here!`); return true; }
     const ns = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy < 0 ? "north" : "south") : "", ew = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx < 0 ? "west" : "east") : "";
     const way = `${ns}${ns && ew ? "-" : ""}${ew}`;
-    const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "the thing a friend asked Lee to find" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
+    const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "something a friend asked Lee about" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
     this.toast(`${PARTNER} sniffs, then points his nose. He smells ${what}, about ${steps} steps ${way}!`);
     return true;
   }

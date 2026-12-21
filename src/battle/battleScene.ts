@@ -991,7 +991,7 @@ export class BattleScene implements Scene {
     });
     for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
     const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Team move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
-    p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
+    if (!GODLEE || this.teamOn()) p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0 && (!GODLEE || this.teamOn())) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor("guide")}: guide`}`;
   }

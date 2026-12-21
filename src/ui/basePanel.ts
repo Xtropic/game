@@ -350,7 +350,7 @@ export class BasePanel {
     if (!st) { // not found yet: a hint of where to look, or what to breed
       y += this.text("???", x, y, fs + 6, "#8a7e68", true).height + 6;
       const sec = SECRETS.find((x) => x.id === sp);
-      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for rustling grass there.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
+      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for rustling grass there${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
       this.text(hint, x, y, fs - 1, "#bfae8e", false, w); return;
     }
     // its painting, its name, its lore
@@ -394,7 +394,7 @@ export class BasePanel {
     if (k) { const sk = critterSkills(k.id, k.species)[0], s = (SKILL_BOOK as Record<string, { name: string; note: string }>)[sk];
       y += this.text(`Critter: ${k.name} (${spName(k.species) ?? "critter"}, level ${k.level}).`, x, y, fs, "#e0c070", true, w).height + 4;
       const mv = critterSkills(k.id, k.species).map((m) => (SKILL_BOOK as Record<string, { name: string; note: string }>)[m]).filter(Boolean);
-      y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights right beside them as a team. Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+      y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights right beside ${id === "rhea" ? "him" : "them"} as a team. Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
       if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name}: ${m.note.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
     else y += this.text("No critter yet. Critters wait at the kennel until you give one to someone.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
     if (this.i === ids.length - 1) y += this.text("Only Lee and the friends travelling with him are listed: take a friend along (Menu > Party) to give them a critter.", x, y, fs - 2, "#a8c0d8", false, w).height + 6;
