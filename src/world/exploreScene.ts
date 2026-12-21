@@ -1328,7 +1328,8 @@ export class ExploreScene implements Scene, StoryHost {
   private sniff(): boolean {
     if (!this.followers.some((f) => f.id === "ash")) return false;
     const px = this.player.x + 6, py = this.player.y + 12;
-    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && /^(treasure|hd|f|wild)-|^q-.*-find$/.test(x.a.id)) // things to find, never scenery
+    const notFlag = (x: Shown): string | undefined => { const n = (x.a.when as { not?: string | string[] } | undefined)?.not; return Array.isArray(n) ? n[0] : n; };
+    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && (/^wild-|^q-.*-find$/.test(x.a.id) || (!!notFlag(x) && !this.flags[notFlag(x)!]))) // things that go once found (their 'not' flag still unset), never scenery
       .map((x) => ({ x, d: Math.hypot(x.a.x * TILE + 8 - px, x.a.y * TILE + 8 - py) })).sort((p, q) => p.d - q.d);
     sfx.bump();
     if (!finds.length) { this.toast(`${PARTNER} sniffs all around... nothing here. He wags at Lee anyway.`); return true; }
@@ -1336,8 +1337,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (steps <= 1) { this.toast(`${PARTNER} sits and stares at the spot right in front of Lee. It's right here!`); return true; }
     const ns = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy < 0 ? "north" : "south") : "", ew = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx < 0 ? "west" : "east") : "";
     const way = `${ns}${ns && ew ? "-" : ""}${ew}`;
-    const what = f.a.id.startsWith("wild-") ? "something rustling: a wild critter" : f.a.id.startsWith("treasure-") ? "something old and precious: treasure" : f.a.id.startsWith("f-") || /hat/.test(f.a.id) ? "something woolly: a hat" : f.a.id.startsWith("q-") ? "the thing a friend asked Lee to find" : "something hidden";
-    this.toast(`${PARTNER} sniffs, then points his nose: ${what}, about ${steps} steps ${way}!`);
+    const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "the thing a friend asked Lee to find" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
+    this.toast(`${PARTNER} sniffs, then points his nose. He smells ${what}, about ${steps} steps ${way}!`);
     return true;
   }
 

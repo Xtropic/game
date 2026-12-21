@@ -990,7 +990,7 @@ export class BattleScene implements Scene {
       else if (!a.bonded) { const f = (s.focus[a.id] ?? 0) / FOCUS_FULL; p.roundRect(bx, yy + 16, bw, 3, 1.5).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 3, 1.5).fill({ color: f >= 1 ? 0xffd060 : 0x8ab0d0 }); }
     });
     for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
-    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (this.charleeIn() ? (s.bond >= 100 ? `${PARTNER}'s call: ready!` : `${PARTNER}'s call`) : !this.teamOn() ? "" : s.bond >= ART_COST ? "Team move: ready!" : "Team move") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
+    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Team move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor("guide")}: guide`}`;
