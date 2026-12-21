@@ -661,12 +661,13 @@ def build(mid, pats):
         def place(it=it):
             q = cityart.picture(it["pic"]); w = int(it["w"] * PX); q = q.resize((w, int(q.height * w / q.width)), Image.LANCZOS)
             X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
+            if it.get("flat"): return im.alpha_composite(q, (max(0, X), max(0, Y)))  # on the ground: never in front of anyone
             if not it.get("hang"):
                 m = int(PX * .5); sh = Image.new("RGBA", (w + 2 * m, int(PX * .6) + 2 * m), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((m + w * .03, m, m + w * .99, m + PX * .6), fill=(0, 0, 0, 100))
                 im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(PX * .15)), (max(0, X - m), int((it["y"] + 1 + A) * PX - PX * .38) - m))
             im.alpha_composite(q, (max(0, X), max(0, Y)))
             fronts.append((it["pic"], q, X, Y, (it["y"] + 1 + A) * PX))
-        ops.append(((it["y"] + 1 + A) * PX + (PX * .5 if it.get("hang") else 0), len(ops), place))
+        ops.append((0 if it.get("flat") else (it["y"] + 1 + A) * PX + (PX * .5 if it.get("hang") else 0), len(ops), place))
     for _, _, f in sorted(ops, key=lambda o: (o[0], o[1])): f()
     # write
     dname = mid.replace("gl-", "")

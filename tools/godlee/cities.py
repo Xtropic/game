@@ -28,12 +28,15 @@ HOW TO ADD A CITY OR TOWN
 
 Rules: every fact true; nothing hints at what comes later; family never fight; no two houses alike side by side; what
 lies round the edge is what is really outside the place (fill="cloud" only for sky places, else "water", "sand"...).
+A town on rock: C.district(..., fill="rock", drop="cliff", rise=1.6)  drop: which ground is a deep drop with cliff faces under the
+land's edge (else "cloud"); rise: how high rock walls stand up behind the land. A city file may also have art(A), which adds its own
+drawings to cityart.MADE (city_clanghammer.py).
 """
 import glob, importlib, json, math, os, random, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "..", "..", "data"); MAPS = os.path.join(DATA, "maps")
 LETTERS = {"~": "cloud", "-": "water", ",": "grass", ".": "path", ":": "cobble", "_": "plank", "b": "bridge", "s": "steps", "e": "exit", "d": "door", "H": "roof", "h": "wall", "S": "stonewall",
-           "c": "cliff", "R": "rock", "m": "flowers", "f": "fence", "p": "flag", "x": "crate", "T": "tree", "P": "pines", "L": "stall", "y": "hay", "F": "campfire", "%": "sand", "*": "snow", "i": "ice", "o": "cavefloor", "G": "gate"}
+           "c": "cliff", "R": "rock", "m": "flowers", "f": "fence", "p": "flag", "x": "crate", "T": "tree", "P": "pines", "L": "stall", "y": "hay", "F": "campfire", "%": "sand", "*": "snow", "i": "ice", "o": "cavefloor", "G": "gate", "O": "boiler"}
 KIND = {v: k for k, v in LETTERS.items()}
 WALK = {"grass", "path", "cobble", "plank", "bridge", "steps", "exit", "door", "flowers", "flag", "sand", "snow", "cavefloor"}  # src/world/map.ts: not solid
 
@@ -92,6 +95,10 @@ class District:
     def hang(s, pic, x, y, w, up=1.6):
         """Hung overhead across the way: people pass under it. y is the row it hangs over; up, how high."""
         s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=-up, hang=True))
+
+    def flat(s, pic, x, y, w):
+        """Painted on the ground itself: rails, a pool of lamplight, a ladder down a rock face. People walk over it; it blocks nothing."""
+        s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=0, flat=True))
 
     def exit(s, at, to, tx, ty, face="down"):
         for x, y in at: s.put(x, y, "e"); s.C.way(s.id, x, y, to, tx, ty, face)

@@ -72,7 +72,11 @@ def thing(w, h):
 
 @lru_cache(None)
 def made(spec):
-    name, _, arg = spec.partition(":"); w, h, fn = MADE[name]; k = U * SS
+    name, _, arg = spec.partition(":")
+    if name not in MADE:  # a city's own drawings: art(cityart) in its city_<id>.py
+        import glob, importlib
+        for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "city_*.py"))): getattr(importlib.import_module(os.path.basename(p)[:-3]), "art", lambda A: None)(sys.modules[__name__])
+    w, h, fn = MADE[name]; k = U * SS
     im = Image.new("RGBA", (int(w * k), int(h * k)), (0, 0, 0, 0)); fn(im, ImageDraw.Draw(im), k, *([arg] if arg else []))
     im = im.resize((int(w * U), int(h * U)), Image.LANCZOS); a = np.asarray(im).astype(np.float32).copy()
     r = np.random.default_rng(sum(map(ord, spec)))  # a painted grain
@@ -288,7 +292,7 @@ def picture(spec): return made(spec[5:]) if spec.startswith("made/") else cut(sp
 def under(im, raw, city, A, PX, rock):
     """Paints cliff faces below the land's edge (where it stands over cloud), stair treads, and shade on lower terraces."""
     th, tw = len(raw), len(raw[0]); a = np.asarray(im.convert("RGB")).astype(np.float32).copy(); H, W = a.shape[:2]
-    sky = np.array([[k == "cloud" for k in r] for r in raw]); r = np.random.default_rng(4)
+    sky = np.array([[k == city.get("drop", "cloud") for k in r] for r in raw]); r = np.random.default_rng(4)
     big = np.pad(sky, A, mode="edge"); mask = np.asarray(Image.fromarray((~big).astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
     wob = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 3); wob = np.asarray(Image.fromarray((wob / wob.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
     land = blur(mask, PX * .12) + wob * .05 > .5
@@ -302,6 +306,15 @@ def under(im, raw, city, A, PX, rock):
         mist = np.clip((t - .55) / .45, 0, 1)[..., None] ** 1.3; lip = np.exp(-depth / (PX * .06))[..., None]
         a = np.where(face[..., None], (cliff * (1 - mist) + a * mist) * (1 - .45 * lip), a)
         inside = ndi.distance_transform_edt(land) / PX; a *= np.where(land, 1 - .30 * np.exp(-inside * 7), 1)[..., None]  # the rounded edge of the land itself
+    if city.get("rise"):  # rock walls standing up behind the land: a lit, streaky face, dark at its foot, with a bright lip on top
+        big = np.array([[k == "rock" for k in r] for r in raw]); lab, n = ndi.label(big); big &= np.isin(lab, [i for i in range(1, n + 1) if (lab == i).sum() > 5])
+        m = np.asarray(Image.fromarray(np.pad(big, A, mode="edge").astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
+        rk = blur(m, PX * .12) + wob * .05 > .5; up = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)
+        for y in range(H - 1, -1, -1): run = np.where(rk[y], run + 1, 0); up[y] = run
+        tall = city["rise"] * PX * (1 + wob * .16); face = (up > 0) & (up < tall); t = np.clip(up / tall, 0, 1)[..., None]
+        streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 2)), (PX / 16, 1.3)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std() * 11
+        wall = np.array(city.get("wallcolour", [118, 104, 94])) * (.55 + .55 * t) + (streak + np.sin(up / PX * 7 + wob * 2) * 6)[..., None]; lip = np.exp(-np.abs(tall - up) / (PX * .05))[..., None] * (rk[..., None])
+        a = np.where(face[..., None], a * .25 + wall * .75, a) + lip * 38; near = ndi.distance_transform_edt(~rk) / PX; a *= np.where(rk, 1, 1 - .42 * np.exp(-near * 3.2))[..., None]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); lay = Image.new("RGBA", im.size, (30, 24, 48, 0)); d = ImageDraw.Draw(lay)
     for x0, y0, x1, y1, dark in city.get("shade", []): d.rectangle(((x0 + A) * PX, (y0 + A) * PX, (x1 + A) * PX, (y1 + A) * PX), fill=(30, 24, 48, int(dark * 255)))
     la = np.array(lay.filter(ImageFilter.GaussianBlur(PX * .25))); la[..., 3] = np.where(land, la[..., 3], 0); im.alpha_composite(Image.fromarray(la)); d = ImageDraw.Draw(im, "RGBA")
@@ -357,6 +370,8 @@ def people(figs):
         w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
         w = ndi.gaussian_filter(w, .8)[..., None]
         a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
+        if o.get("tint"):  # grey clothes have no colour to turn: dye them
+            g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
         f = look + ".webp"; Image.fromarray(a.astype(np.uint8), "RGBA").save(f"{P}/{pe['dir']}{f}", quality=88, method=4)
         pe["figs"][look] = {**(old or {}), "file": f, **({"h": o["h"]} if "h" in o else {}), **({"still": True} if o.get("still") else {})}
         if old and old["file"] in rig: rig[f] = rig[old["file"]]
