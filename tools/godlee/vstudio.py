@@ -58,6 +58,8 @@ def record(who, text, out):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw] + (["-af", post] if post else []) + [p], check=True)
         heard = (vs("transcribe", p).stdout.strip().splitlines() or [""])[-1]
         w = words(text); score = sum(x in words(heard) for x in w) / max(1, len(w))
+        secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout or 0)
+        if secs < len(text) / 25: score = min(score, 0.3)  # cut off: real speech here runs about 13 letters a second (round 5 audit: 130 letters in 1.9 s)
         if not best or score > best[0]: best = (score, p)
         if score >= 0.8: break  # good enough: a second take costs two minutes
     if not best: return None

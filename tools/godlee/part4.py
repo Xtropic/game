@@ -32,14 +32,14 @@ def add(G):
     S["toTidewhistle"] = [
         fade("Three days at sea, on the Wandering Gull."),
         sett(light="day"),
-        goto(SH, 6, 5, "right"),
         stage("g40"),
+        goto(SH, 6, 5, "right"),
         mood("hope"),
         n("The Wandering Gull rolls south over a bright green sea. Lee has been sick twice. Charlee has been sick once, on Kade."),
     ]
     S["voyage"] = [
         iff({"stage": "g40", "not": "glVoyage"}, [
-            say("marisol", "Tidewhistle! Somewhere over there. Or there. The stars say there, and I trust the stars. It's the land I can never find."),
+            say("marisol", "Tidewhistle! Somewhere over there. Or there. The stars reckon there, and I trust the stars. It's the land I can never find."),
             n("Ami points at a rock sticking out of the sea. An hour later it's underwater. An hour after that, it's sticking out again."),
             say("kade", "That rock keeps sinking."),
             say(LEE, "It's not sinking. The sea's going up and down. That's the tide."),
@@ -51,13 +51,13 @@ def add(G):
                        say(LEE, "Wind makes waves, but not tides. Tides are the Moon. Its gravity pulls the oceans into a bulge, and there's another on the far side of the world. Most coasts get two high tides a day, about twelve and a half hours apart."),
                    ])),
             say(LEE, "And when the Sun and the Moon pull in a line, at full moon and new moon, the tides are biggest of all. Spring tides. Nothing to do with the season."),
-            say("marisol", "You're wasted on land, boy. Tidewhistle's tide bell used to ring by itself at every high tide. They say you could hear it ten miles out."),
+            say("marisol", "You're wasted on land, little mate. Tidewhistle's tide bell used to ring by itself every high tide. They reckon you could hear it ten miles out."),
             n("Everyone listens. There's nothing. Just the wind, and gulls."),
             say("marisol", "...It used to."),
             sett(glVoyage=True),
             n("Ahead, out of the haze, rises a town built on the back of an enormous seashell, as big as a hill. Ami stares at it, amazed."),
-            say("marisol", "Found it! First go! Nobody tell my mother."),
-        ], [say("marisol", "Land ho. I think. Is that land? It's land.")]),
+            say("marisol", "Found it! First go! Nobody tell my mum."),
+        ], [say("marisol", "Land ho. I reckon. Is that land? Yep, it's land.")]),
     ]
     S["landTW"] = [
         iff({"flag": "glVoyage"}, [run("arriveTW")], [n("Nothing out there but sea. Talk to Ami first.")]),
@@ -224,7 +224,7 @@ def add(G):
         say(LEE, "It's Nan's writing again. About a baby. Who has? Whose eyes?"),
         n("Nobody answers. The bells ring on."),
         sett(glPageEyes=True, glCapSailor=True),
-        say("marisol", "Home, then? I'll find the lighthouse. Probably. It's got a big light on it. That helps."),
+        say("marisol", "Home, then? No worries. I'll find the lighthouse. Probably. It's got a big light on it. That helps heaps."),
         fade("Home to the lighthouse."),
         goto(LH, 16, 15, "up"),
         stage("g49"),

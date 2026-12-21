@@ -43,8 +43,8 @@ def add(G):
     S["toFerry"] = [
         fade("A week later. The sky-ferry to Cloudspire."),
         sett(light="day"),
-        goto(FY, 6, 5, "right"),
         stage("g20"),
+        goto(FY, 6, 5, "right"),
         mood("road"),
         n("The sky-ferry hums under a fat grey balloon. Below it, the clouds go on for ever, like a sea of mashed potato."),
         n("In Lee's bag there are two things he didn't pack."),
@@ -334,7 +334,7 @@ def add(G):
             n("Jude has a camera round his neck and is taking photos of absolutely everything. A pigeon. A bin. His own thumb."),
             say("jude", "Smile, you fellows! Say crumpets!"),
             n("Click. Jude looks at the picture and frowns."),
-            say("jude", "I say. Kade's smile has gone all wobbly."),
+            say("jude", "I say. Kade's smile has gone all wobbly. Blithering old buffoon."),
             say("kade", "That's just my face, Jude. It's a wobbly face."),
             sett(glJudeCam=True),
         ], [say("jude", "You'll win, old chap. I'd wager my best biscuit.")]),

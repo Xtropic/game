@@ -28,8 +28,8 @@ def add(G):
     S["toGloam"] = [
         fade("The Gloam."),
         sett(light="ash"),
-        goto(GL, 1, 8, "right"),
         stage("g90"),
+        goto(GL, 1, 8, "right"),
         mood("dread"),
         n("There is no colour in the Gloam. None. The ground is grey, the sky is grey, the towers are smooth grey slabs with needles on top that hum. Even the air tastes grey. The only colour left is the Armada's red pennants, snapping on the towers like a warning."),
         n("Grey people stand here and there, very still, looking at nothing. They don't move when you pass. One of them is holding a grey teddy bear."),

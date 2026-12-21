@@ -5,13 +5,15 @@ import { keyFor, type Input } from "../core/input";
 import { device } from "../core/device";
 import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
 import { TERMS } from "../story/terms";
+import { fogTexture } from "./mapFog";
+import type { Flags } from "../story/story";
 import { GODLEE } from "../edition/edition";
 import { REACTIONS } from "../battle/rules";
 import { HATS } from "../edition/hats";
 import { MINIGAMES, RANK_NAMES } from "../edition/minigames";
 
 interface Entry { title: string; text: string; dim?: boolean; }
-interface Tab { name: string; empty: string; entries: Entry[]; /** A picture page (Lee's map): image layers, bottom first. */ image?: string[]; }
+interface Tab { name: string; empty: string; entries: Entry[]; /** A picture page (Lee's map): image layers, bottom first. */ image?: string[]; /** Fog over the lands Lee can't reach yet, laid over the first image. */ fog?: Texture; }
 
 /** Partner and form moves that also count as reactions in the Combo Book. */
 const EXTRA_COMBOS: { name: string; science: string }[] = [
@@ -56,10 +58,11 @@ export class NotesPanel {
     const want = this.tab, layers = tab.image ?? [];
     Promise.all(layers.map((u) => Assets.load<Texture>(u))).then((texs) => {
       if (!this.open || this.tab !== want) return;
-      for (const t of texs) {
+      texs.forEach((t, n) => {
         const sp = new Sprite(t), k = Math.min(w / t.width, h / t.height);
         sp.scale.set(k); sp.x = x + (w - t.width * k) / 2; sp.y = y + (h - t.height * k) / 2; this.view.addChild(sp);
-      }
+        if (n === 0 && tab.fog) { const fg = new Sprite(tab.fog); fg.x = sp.x; fg.y = sp.y; fg.width = t.width * k; fg.height = t.height * k; this.view.addChild(fg); }
+      });
     }).catch(() => { /* the map didn't load: the page just stays empty */ });
   }
 
@@ -107,14 +110,14 @@ const mapUrl = (n: string): string => `${import.meta.env.BASE_URL}map/${n}.webp`
 /** Who has asked Lee for something, what to do next, and where (data/godlee/favours.json from tools/godlee/quests.py). */
 function favourEntries(f: Record<string, unknown>): Entry[] {
   const out: Entry[] = [];
-  for (const [id, v] of Object.entries(FAVOURS as Record<string, { name: string; where: string; steps?: string[]; flag?: string; story?: boolean }>)) {
+  for (const [id, v] of Object.entries(FAVOURS as Record<string, { name: string; where: string; steps?: string[]; flag?: string; stages?: string[]; story?: boolean }>)) {
     if (f[`recruited.${id}`] || !f["chair.nan"]) continue;
     if (v.steps) {
       if (!f[`quest.${id}.1`]) continue;
       let k = 0; while (k + 1 < v.steps.length && f[`quest.${id}.${k + 2}`]) k++;
       const done = !!f[`quest.${id}.${v.steps.length + 1}`];
       out.push({ title: `${v.name} (${v.where})`, text: done ? `Done! Go back to ${v.name}.` : v.steps[k] });
-    } else if (v.flag && f[v.flag] && !f[`met.${id}`]) out.push({ title: `${v.name} (${v.where})`, text: `${v.name} would like a word with Lee.` });
+    } else if (v.flag && f[v.flag] && !f[`met.${id}`] && (!v.stages || v.stages.includes(String(f.stage)))) out.push({ title: `${v.name} (${v.where})`, text: `${v.name} would like a word with Lee.` }); // only while they're standing where it says
   }
   return out;
 }
@@ -123,7 +126,7 @@ function godleeTabs(learned: (id: string) => boolean, f: Record<string, unknown>
   const known = TERMS.filter((t) => learned(t.id));
   const combos = [...REACTIONS.map((r) => ({ name: r.name, science: r.science })), ...EXTRA_COMBOS].filter((c, i, all) => all.findIndex((o) => o.name === c.name) === i);
   return [
-    { name: "Map", empty: "", entries: [], image: [mapUrl("haloria"), ...HIDDEN_REALMS.filter((r) => f[`realm.${r}`]).map((r) => mapUrl(`found-${r}`))] },
+    { name: "Map", empty: "", entries: [], fog: fogTexture(f as Flags), image: [mapUrl("haloria"), ...HIDDEN_REALMS.filter((r) => f[`realm.${r}`]).map((r) => mapUrl(`found-${r}`))] },
     { name: "Notes", empty: "Nothing yet. Pages fill in as Lee learns things.", entries: known.filter((t) => !t.name.startsWith("Big idea")).map((t) => ({ title: t.name, text: t.note })) },
     { name: "Big ideas", empty: "No big ideas yet. The great thinkers turn up as the story goes on.", entries: known.filter((t) => t.name.startsWith("Big idea")).map((t) => ({ title: t.name.replace(/^Big idea: /, ""), text: t.note })) },
     { name: "Combo Book", empty: "", entries: combos.map((c) => f[`combo.${c.name}`] ? { title: c.name, text: c.science } : { title: "???", text: "Not found yet. Mix two tricks on one foe and see what happens.", dim: true }) },

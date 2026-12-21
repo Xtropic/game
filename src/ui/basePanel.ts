@@ -62,7 +62,8 @@ export interface BaseHost {
 import { GODLEE } from "../edition/edition";
 import { RECRUIT, critterLook, critterSkills } from "../edition/company";
 import SKILL_BOOK from "../../data/battle/skills.json";
-import { MAP_AT, MARCH_COST, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, defence, garrisonOf, kingdomOpen, marchOf, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
+import { fogTexture, mapSeen } from "./mapFog";
+import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
 import { CRITTERS, critterName } from "../edition/critters";
 import { LORE, familyLore, kindLore } from "../kith/lore";
 import { FOOD } from "../kith/befriend";
@@ -91,7 +92,7 @@ const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
   Roads: GODLEE ? "Send a critter from the kennel off on a trip to find something rare or get better at something." : "Send a kith staying at Thornwick off alone to find something rare or learn a new move.",
   Book: "The Critter Book: every kind of critter in Haloria: where it lives, what it likes, and its story. Find them all!",
   Buddies: "Equip a critter to Lee or a friend. It takes no party place: it fights right beside its owner, who can order its moves.",
-  Kingdom: "The realms standing with the lighthouse. Build walls, choose who guards each one, and march on the Armada's forts.",
+  Kingdom: "Every land on Lee's banner, and the regions around them. Clear out bandits, take the Armada's forts, and hold what you take with walls and a friend on guard.",
 };
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -350,7 +351,7 @@ export class BasePanel {
   }
 
   // ---- God Lee's kingdom (src/edition/kingdom.ts) ----------------------------------------------------------
-  private realms(): Realm[] { return REALMS.filter((r) => r.fort ? r.next.some((n) => owner(this.f, n) === "lee" || REALM[n].fort === undefined && owner(this.f, n) === "grey") : owner(this.f, r.id) !== "far"); }
+  private realms(): Realm[] { return REALMS.filter((r) => r.fort ? r.next.some((n) => owner(this.f, n) === "lee" || REALM[n].fort === undefined && owner(this.f, n) === "grey") : owner(this.f, r.id) !== "far"); } // forts show once they border Lee's banner
   /** Friends who could guard a realm: at the lighthouse, not travelling, not guarding somewhere else. */
   private guards(realm: string): string[] {
     const elsewhere = new Set(REALMS.filter((r) => r.id !== realm).map((r) => garrisonOf(this.f, r.id)).filter(Boolean));
@@ -372,13 +373,17 @@ export class BasePanel {
         this.msg = next ? `${this.name(next)} guards ${r.name}.` : `Nobody guards ${r.name} now.`; sfx.bump(); } });
       if (m && m.to === r.id && this.host.lead) out.push({ label: "Lead the defence yourself", note: "Fight the battle now, with every company you have.", do: () => {
         const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won); }); } });
-    } else if (own === "grey" && canAttack(f, r.id)) {
+    }
+    if (own === "lee" && LANDS[r.land] && f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`]) out.push({ label: `Make peace with ${LANDS[r.land]}`, note: "Talk it through and stay friends. The rift closes, and Lee can't march on them.", do: () => {
+      delete f[`kd.rift.${r.land}`]; sfx.pickup(); this.msg = `Lee and ${LANDS[r.land]} shake hands. Friends again.`; } });
+    if (canBetray(f, r.id) || canAttack(f, r.id)) {
+      const betray = canBetray(f, r.id), warn = betray ? ` This breaks Lee's alliance with ${LANDS[r.land]}, win or lose, and changes how the story ends.` : "";
       const best = this.guards(r.id).map((id) => ({ id, p: attackOdds(f, r.id, this.host.officer?.(id)) })).sort((a, b) => b.p - a.p)[0];
-      if (this.host.lead) out.push({ label: `March on it, Lee leading: ${MARCH_COST} coin`, note: "An army battle: you command every company.", do: () => {
+      if (this.host.lead) out.push({ label: `${betray ? `Break with ${LANDS[r.land]}: march on it` : "March on it"}, Lee leading: ${MARCH_COST} coin`, note: `An army battle against ${heldBy(f, r.id)}: you command every company.${warn}`, do: () => {
         if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= MARCH_COST; const lead = this.host.lead!; this.close();
         lead(r.id, true, (won) => { const res = attackResult(this.host.game.flags, r.id, won); this.host.game.coin += res.coin; this.host.game.flags["kd.lastNews"] = res.line; }); } });
-      if (best) out.push({ label: `Send ${this.name(best.id)} to take it: ${MARCH_COST} coin (${Math.round(best.p * 100)}% chance)`, note: "Settled at once, without Lee.", do: () => {
+      if (best) out.push({ label: `Send ${this.name(best.id)} to take it: ${MARCH_COST} coin (${Math.round(best.p * 100)}% chance)`, note: `Settled at once, without Lee.${warn}`, do: () => {
         if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= MARCH_COST; const res = attackResult(f, r.id, this.host.rng() < best.p); g.coin += res.coin; this.msg = res.line; sfx.bump(); } });
     }
@@ -386,17 +391,20 @@ export class BasePanel {
   }
   private drawKingdom(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const f = this.f, rs = this.realms(), m = marchOf(f);
-    const word = (id: string) => (owner(f, id) === "lee" ? `Ours${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${this.name(garrisonOf(f, id)!)}` : ""}` : canAttack(f, id) ? "Armada · can march on it" : "Armada");
+    const word = (id: string) => { const o = owner(f, id), who = o === "grey" ? "Armada" : o === "wild" ? "Bandits" : o === "rival" ? LANDS[REALM[id].land] : "";
+      if (o !== "lee") return `${who}${canAttack(f, id) ? " · can march on it" : ""}`;
+      const ally = LANDS[REALM[id].land] && !f[`kd.own.${id}`] ? `${LANDS[REALM[id].land]} (ally)` : "Ours";
+      return `${ally}${f[`kd.rift.${REALM[id].land}`] && !f[`kd.own.${id}`] ? " · rift!" : ""}${f[`kd.unrest.${id}`] ? " · unrest!" : ""}${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${this.name(garrisonOf(f, id)!)}` : ""}`; };
     this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No realms stand with the lighthouse yet.");
     const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
     let y = b.y;
     // Lee's map of Haloria: gold for the lighthouse's realms, red for the Armada's, a ring round the one picked, an arrow for a march
     const mw = Math.round(Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = Math.round(mw * 0.708); // leave room below for the realm and what to do there
     if (KINGDOM_MAP) {
-      const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp);
+      const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp); const fog = fogTexture(f); if (fog) { const fg = new Sprite(fog); fg.x = x; fg.y = y; fg.width = mw; fg.height = mh; this.view.addChild(fg); }
       const g = new Graphics(), at = (id: string): [number, number] => [x + (MAP_AT[id]?.[0] ?? 0.5) * mw, y + (MAP_AT[id]?.[1] ?? 0.5) * mh];
       if (m) { const [ax, ay] = at(m.from), [bx, by] = at(m.to); g.moveTo(ax, ay).lineTo(bx, by).stroke({ color: 0xd04020, width: 4, alpha: 0.9 }); }
-      for (const q of rs) { const [px, py] = at(q.id), mine = owner(f, q.id) === "lee"; g.circle(px, py, q.fort ? 5 : 7).fill({ color: mine ? 0xf0c040 : 0xc03020 }).stroke({ color: 0x1a1208, width: 2 }); if (q.id === r.id) g.circle(px, py, 12).stroke({ color: 0xffffff, width: 3 }); }
+      for (const q of rs) { if (!mapSeen(f, MAP_AT[q.id]?.[0] ?? 0.5, MAP_AT[q.id]?.[1] ?? 0.5)) continue; const [px, py] = at(q.id), o = owner(f, q.id); g.circle(px, py, q.fort || q.wild ? 5 : 7).fill({ color: o === "lee" ? 0xf0c040 : o === "wild" ? 0x8a7a5a : o === "rival" ? 0x8a50c0 : 0xc03020 }).stroke({ color: 0x1a1208, width: 2 }); if (q.id === r.id) g.circle(px, py, 12).stroke({ color: 0xffffff, width: 3 }); }
       this.view.addChild(g);
     } else if (!KINGDOM_LOADING) { KINGDOM_LOADING = true; Assets.load<Texture>(`${import.meta.env.BASE_URL}map/haloria.webp`).then((t) => { KINGDOM_MAP = t; if (this.open) this.draw(); }).catch(() => {}); }
     y += mh + 8;
@@ -405,8 +413,11 @@ export class BasePanel {
     if (!kingdomOpen(f)) { this.text("Lee is far from home just now. The realms look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
     if (owner(f, r.id) === "lee") {
       y += this.text(`Sends ${r.income} coin a day. Defence ${Math.round(defence(f, r.id, garrisonOf(f, r.id) ? this.host.officer?.(garrisonOf(f, r.id)!) : undefined))}.`, x, y, fs - 1, "#b8d0a0", false, w).height + 4;
+      const nd = need(f, r.id), gd = garrisonOf(f, r.id), hd = hold(f, r.id, gd ? this.host.officer?.(gd) : undefined);
+      if (nd) y += this.text(hd >= nd ? `Held firmly (needs ${nd}, has ${Math.round(hd)}).` : `Not held firmly enough: needs ${nd}, has ${Math.round(hd)}. Build walls or put a stronger friend on guard, or it may rise up.`, x, y, fs - 1, hd >= nd ? "#b8d0a0" : "#e8b8a0", hd < nd, w).height + 4;
+      if (f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`] && !f[`kd.own.${r.id}`]) y += this.text(`A rift with ${LANDS[r.land]}: make peace, or march on them (it breaks the alliance).`, x, y, fs - 1, "#e8c890", true, w).height + 4;
       if (m && m.to === r.id) y += this.text(`The Armada from ${REALM[m.from].name} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
-    } else y += this.text(`Held by the Armada: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Free it and it sends ${r.income} coin a day.` : "Lee needs a realm next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
+    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day, but it must be held.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
     y += 6;
     const acts = this.realmActs();
     acts.forEach((a, k) => {

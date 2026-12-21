@@ -57,7 +57,7 @@ def write_buildings():
 HQ_STAGES = stages(30, 69) + stages(100, 110)
 # Ami's boat: where it lands in each land, and which stages mean Lee has been there
 DOCK = [("gl-puddlebrook", "Puddlebrook", 16, 12, 30), ("gl-greyvillage", "Greyford", 2, 8, 34), ("gl-cloudspire", "Cloudspire", 16, 21, 30),
-        ("gl-clanghammer", "Clanghammer", 2, 11, 34), ("gl-tidewhistle", "Tidewhistle", 2, 12, 41),
+        ("gl-clanghammer", "Clanghammer", 2, 11, 35), ("gl-tidewhistle", "Tidewhistle", 2, 12, 41),
         ("gl-emberglen", "Emberglen", 16, 21, 50), ("gl-sunmarch", "Sunmarch", 2, 10, 61), ("gl-frostmoor", "Frostmoor", 15, 20, 64)]
 
 
@@ -102,7 +102,7 @@ def add(G):
         dests.append(opt(f"Sail to {name}", [fade(f"Captain Ami's boat sails for {name}."), goto(m, x, y, "down")]))
         dests[-1]["when"] = {"stage": [s for s in HQ_STAGES if int(s[1:]) >= after]}
     dests.append(opt("Not now", []))
-    S["hqDock"] = [say("marisol", "Where to, Lee? She's quick, and she doesn't get seasick. I do, but she doesn't."), choose("Where should Ami's boat go?", *dests)]
-    S["hqDockBack"] = [say("marisol", "Back to the lighthouse?"), choose("Sail home?", opt("Yes, back to the lighthouse", [fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up")]), opt("Not yet", []))]
+    S["hqDock"] = [say("marisol", "Where to, mate? She's quick as, and she never gets seasick. I do, but she doesn't."), choose("Where should Ami's boat go?", *dests)]
+    S["hqDockBack"] = [say("marisol", "Back to the lighthouse, mate?"), choose("Sail home?", opt("Yes, back to the lighthouse", [fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up")]), opt("Not yet", []))]
     for m, name, x, y, after in DOCK:
         actors.append(actor(f"hq-boat-{m}", m, x + 1, y, "glint", [run("hqDockBack")], {"stage": HQ_STAGES, "flag": "hq.dock1"}, "Ami's boat"))

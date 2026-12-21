@@ -106,7 +106,7 @@ S["tanks"] = [
     ]),
     choose("The ducks are restless.",
         opt("Race them (Isopod Derby)", [
-            iff({"not": "found.derby"}, [say(LEE, "Bap, you're up. Plank track, three rivals. Mo's lent us Speedy, the small girl's got Crumpet, and Mr Pottle has entered... Gerald."), n("From over the fence, very quietly: \"Hmm.\"")]),
+            iff({"not": "found.derby"}, [say(LEE, "Bap, you're up. Plank track, three rivals. Mo's lent us Zoom, the small girl's got Crumpet, and Mr Pottle has entered... Gerald."), n("From over the fence, very quietly: \"Hmm.\"")]),
             {"minigame": "derby"}]),
         opt("Leave them be", [])),
 ]
@@ -266,7 +266,7 @@ S["contest"] = [
     n("The whole of Puddlebrook is crammed into the square. Paper lanterns hang from every window."),
     say("mayor", "Welcome, welcome, to Lantern Night! The highest lantern wins the Golden Wick!"),
     n("Big Bertram Hobb steps up, rolls his huge shoulders, and hurls his lantern straight up. The crowd gasps. It's very high."),
-    n("Next, Mr Pottle. He doesn't throw his lantern. He ties his lantern to a big balloon, lets go of the wrong string, and floats gently up on tiptoe holding the balloon. His lantern drifts up on its own."),
+    n("Next, Mr Pottle. He doesn't throw his lantern. He ties his lantern and himself to one big balloon, then unties the wrong knot. The lantern sails off into the sky on its own, and Mr Pottle floats gently up on tiptoe, still holding the balloon."),
     n("He hangs there for a moment, a little above the crowd, looking very pleased with himself. Then the balloon pops. He lands neatly on the Mayor's hat."),
     say("pottle", "Hmm."),
     say("mayor", "Higher than the bakery chimney for Bertram! Er, and Mr Pottle has... landed. Can anyone beat that? Young Lee?"),
@@ -286,7 +286,7 @@ S["contest"] = [
     n("And then a noise comes out of him that nobody in Puddlebrook will ever forget. High. Long. Wobbly. Like a kettle that has just been told some very bad news."),
     n("Mr Pottle pats him on the head."),
     say("pottle", "Hmm."),
-    n("Charlee throws his head back and joins in. The whole square goes quiet, apart from a seagull."),
+    n("Charlee throws his head back and howls along. When they both run out of breath, the whole square goes quiet, apart from a seagull."),
     mood("tension"),
     n("At the back of the crowd, Jude stands up on Daddy's shoulders like a lord on a balcony."),
     say("jude", "I made it GREEN, Lee! Frightfully splendid, what?"),
@@ -788,6 +788,7 @@ import lore; lore.build()  # the Critter Book: families, kinds, personalities, n
 import quests; quests.add(globals())  # favours asked by district recruits, and people from the story who join
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
+import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
 
 story = {
     "id": "godlee",

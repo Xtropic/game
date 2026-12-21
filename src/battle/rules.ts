@@ -383,7 +383,7 @@ export function targetsFor(s: BattleState, book: SkillBook, u: Unit, k: string):
   if (sk.ally) return sideOf(s, u.side).filter((x) => alive(x) && (sk.kind !== "guard" || x.id !== u.id) && !(sk.kind === "guard" && x.bonded));
   const es: Side = u.side === "ally" ? "foe" : "ally";
   const pool = sideOf(s, es).filter((x) => alive(x) && !x.bonded);
-  if (sk.kind === "melee") return frontUp(s, es) ? pool.filter((x) => x.row === "front") : pool;
+  if (sk.kind === "melee") return frontUp(s, es) && !sk.pierce ? pool.filter((x) => x.row === "front") : pool; // a long reach (Pitchfork prod) gets past the front row
   if (sk.kind === "pounce") return pool.slice().sort((a, b) => (a.row === "back" ? 0 : 1) - (b.row === "back" ? 0 : 1));
   return pool;
 }

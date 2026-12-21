@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { REALMS, REALM, attackResult, canAttack, defence, kingdomDay, marchOf, odds, owner, siegeResult } from "../../src/edition/kingdom";
+import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, marchOf, need, odds, owner, siegeResult } from "../../src/edition/kingdom";
+import { mapSeen } from "../../src/ui/mapFog";
 import { NEUTRAL } from "../../src/cast/attributes";
 
 describe("God Lee kingdom", () => {
@@ -32,5 +33,36 @@ describe("God Lee kingdom", () => {
     expect(owner(f, "cloudspire")).toBe("grey"); expect(canAttack(f, "cloudspire")).toBe(true);
     const a = attackResult(f, "grey-watch", true); expect(owner(f, "grey-watch")).toBe("lee"); expect(a.coin).toBeGreaterThan(40);
     expect(attackResult(f, "grey-watch", true).coin).toBe(20);
+  });
+  it("bandit country can be claimed, and must be held or it rises up", () => {
+    const f: Record<string, string | number | boolean> = { stage: "g35", "chair.nan": true };
+    expect(owner(f, "bramble-downs")).toBe("wild"); expect(canAttack(f, "bramble-downs")).toBe(true);
+    expect(owner(f, "wreck-reef")).toBe("far");
+    attackResult(f, "bramble-downs", true); expect(owner(f, "bramble-downs")).toBe("lee"); expect(need(f, "bramble-downs")).toBe(3);
+    for (let d = 0; d < 3; d++) kingdomDay(f, 0, () => undefined, 0, () => 0.9);
+    expect(owner(f, "bramble-downs")).toBe("wild");
+    attackResult(f, "bramble-downs", true); f["kd.wall.bramble-downs"] = 1;
+    for (let d = 0; d < 3; d++) kingdomDay(f, 0, () => undefined, 0, () => 0.9);
+    expect(owner(f, "bramble-downs")).toBe("lee");
+  });
+  it("an ally can be marched on only in a story rift, and it breaks the alliance", () => {
+    const f: Record<string, string | number | boolean> = { stage: "g40", "chair.nan": true };
+    expect(canBetray(f, "clanghammer")).toBe(false);
+    f["kd.rift.clanghammer"] = true; expect(canBetray(f, "clanghammer")).toBe(true);
+    attackResult(f, "clanghammer", true);
+    expect(f["kd.broken.clanghammer"]).toBe(true); expect(owner(f, "clanghammer")).toBe("lee"); expect(owner(f, "lower-works")).toBe("rival");
+    expect(need(f, "clanghammer")).toBeGreaterThan(need({ ...f, "kd.was.clanghammer": "wild" }, "clanghammer"));
+    expect(canAttack(f, "lower-works")).toBe(false); // a broken land can be invaded only after the main game (Mathew 2026-12-21)
+    expect(canAttack({ ...f, stage: "g110" }, "lower-works")).toBe(true);
+  });
+  it("every region on Lee's banner is in a land the map shows", () => {
+    for (const r of REALMS) if (r.from && !r.wild) expect(mapSeen({ stage: `g${r.from}` }, ...MAP_AT[r.id]), r.id).toBe(true);
+    for (const r of REALMS) expect(MAP_AT[r.id], r.id).toBeTruthy();
+  });
+  it("the last battle is harder for each broken alliance", () => {
+    const def = { ours: [{ id: "hq" }, { id: "clang" }, { id: "sun" }], theirs: [{ level: 13 }] };
+    expect(spireArmy(def, {})).toBe(def);
+    const two = spireArmy(def, { "kd.broken.clanghammer": true, "kd.broken.sunmarch": true });
+    expect(two.ours.map((c) => c.id)).toEqual(["hq"]); expect(two.theirs[0].level).toBe(15);
   });
 });

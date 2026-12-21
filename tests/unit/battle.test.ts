@@ -98,6 +98,11 @@ describe("battle rules", () => {
     expect(ids(targetsFor(s, book, rhea, "strike"))).toEqual(["wa"]);
   });
 
+  it("a long-reach melee move (Pitchfork prod) gets past the front row", () => {
+    const s = fresh();
+    expect(ids(targetsFor(s, book, unit(s, "rhea"), "r.pitchfork"))).toContain("wa");
+  });
+
   it("a good strike deals more, brings Ash in for a follow-up, and fills the bond", () => {
     const a = turnOf(fresh(7), "rhea"), b = turnOf(fresh(7), "rhea");
     const evA = act(a, book, "rhea", "strike", "w1", ["none"], sure(3));
