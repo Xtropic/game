@@ -3,6 +3,7 @@
 // the engine starts on the first key press, click or touch. N turns all sound (music, effects and voices) on and off.
 
 import { GODLEE } from "../edition/edition";
+import { CITIES } from "../edition/cities";
 
 type Out = AudioNode;
 type Kind = "pluck" | "bell" | "flute" | "pad" | "bass" | "drum" | "tick" | "step" | "metal" | "hiss" | "wind" | "crackle" | "whoosh";
@@ -476,9 +477,14 @@ const PLACES: Record<string, string[]> = {
 };
 const PLACE_OF: Record<string, string> = {};
 for (const [track, maps] of Object.entries(PLACES)) for (const m of maps) PLACE_OF[m] = track;
+/** A city's or town's districts play their land's theme, its rooms the soft one (data/godlee/cities/*.json). */
+function cityTheme(map: string): string | undefined {
+  const c = CITIES.find((c) => c.maps.includes(map) || c.rooms.includes(map));
+  return c && (c.rooms.includes(map) ? `gl-${c.land}-soft` : `gl-${c.land}`);
+}
 /** The place theme for a God Lee map, or undefined. */
 export function placeTheme(map: string, flags?: Record<string, unknown>): string | undefined {
-  const p = PLACE_OF[map];
+  const p = PLACE_OF[map] ?? cityTheme(map);
   return p?.startsWith("gl-greyford") && !flags?.glNeedle ? p.replace("gl-greyford", "gl-greyford-grey") : p;
 }
 /** Stage moods that are a feeling (these beat a land's theme); everyday place music (town, road...) does not. */

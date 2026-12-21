@@ -1,0 +1,348 @@
+"""Cloudspire, the first city (Part 2, g20 on): the Market Steps, the Weavers' Quarter, Monastery Heights, and the Cloud
+Docks with the Undercliff, on ledges of the mountain above the clouds. Drawn and wired by cities.py."""
+
+CS, TE, KM = "gl-cloudspire", "gl-terraces", "gl-kitemeadow"
+MK, WV, HT, DK = "gl-cs-market", "gl-cs-weavers", "gl-cs-heights", "gl-cs-docks"
+H1, H2, H3, WIDE, TILE, MILL, STORE, LONG, HALL, DZONG = ("cloudspire/cut_house1", "cloudspire/cut_house2", "cloudspire/cut_house3", "init/init_wide", "tidewhistle/house_c", "clanghammer/millhouse",
+                                                          "frostmoor/storehouse", "emberglen/longhouse", "clanghammer/enginehall", "cloudspire/monastery")
+DOOR = {H1: .69, H2: .53, H3: .29, WIDE: .69, TILE: .52, MILL: .33, STORE: .35, LONG: .53, HALL: .70, DZONG: .68}
+TEA, BASKET, COAL, POTS = "cloudspire/cut_teastall", "cloudspire/cut_basketstall", "clanghammer/stall_coal", "clanghammer/stall_pots"
+
+
+FOLK = {k.replace("_", "-"): v for k, v in dict(cs_monk1=dict(of="rc-lungten", hue=28, light=1.15), cs_monk2=dict(of="rc-tenzin", hue=-32, light=.8), cs_man1=dict(of="rc-herder", hue=190), cs_man2=dict(of="rc-herder", hue=-25, light=.85),
+           cs_man3=dict(of="azar", hue=150), cs_woman1=dict(of="rc-sonam", hue=170), cs_woman2=dict(of="rc-oona", hue=150), cs_woman3=dict(of="baker", hue=140), cs_woman4=dict(of="hettymum", hue=210),
+           cs_gran1=dict(of="rc-lhamo", hue=90), cs_gran2=dict(of="oyun", hue=60), cs_gran3=dict(of="rc-hesketh", hue=150), cs_girl1=dict(of="rc-yangchen", hue=170), cs_girl2=dict(of="rc-solongo", hue=130),
+           cs_kid1=dict(of="kid", hue=230, head=.42), cs_kid2=dict(of="kid", hue=75, head=.42, h=1.0), cs_kid3=dict(of="rc-mo", hue=100, h=1.35), cs_elder=dict(of="rc-kaveh", hue=170), cs_docker1=dict(of="rc-gale", hue=150),
+           cs_docker2=dict(of="rc-tock", hue=140, light=.85), cs_racer=dict(of="rc-flick", hue=200, h=1.4), cs_smith=dict(of="rc-founder", hue=-20), cs_tash=dict(of="rc-shirin", hue=170, battle=True), cs_dema=dict(of="rc-moss", hue=300, light=1.0, head=.27, skin=228, battle=True),
+           cs_goat=dict(src="public-godlee/battle/gl-loftbuck.webp", h=1.25, still=True), cs_thief=dict(src="public-godlee/battle/gl-treeloper.webp", hue=-16, light=1.1, head=0, h=1.0, still=True),
+           cs_yak=dict(src="~/code/god-lee/public-godlee/painted/people/norbu.webp", hue=8, light=.62, head=0, h=1.75, still=True),
+           cs_chest=dict(made="chest", h=.95)).items()}
+
+
+def build(C):
+    C.place("cloudspire", "Cloudspire", land="cloudspire", region="cloud")
+    # things sold or found only up here
+    C.item("momo", name="Steamed momo", heal=.35, text="A fat little dumpling, pinched shut in eighteen pleats. Somebody counted.")
+    C.item("buttertea", name="Butter tea", heal=.3, text="Tea, salt and yak butter. It tastes like soup in disguise, and warms you right down to your socks.")
+    C.charm("gl-loupe", slot="charm", name="Map-maker's loupe", mods={"wits": 2}, note="A little lens you hold right up to your eye, to see the smallest marks on a map.")
+    C.charm("gl-bellbead", slot="charm", name="Little bronze bell", mods={"presence": 2}, note="Bronze is copper with some tin melted in. It's harder than either of them, and it rings.")
+    C.charm("gl-windcup", slot="charm", name="Wind cup", mods={"finesse": 1, "wits": 1}, note="Four little cups on a stick. The harder the wind blows, the faster it spins, so you can measure it.")
+    C.charm("gl-splashscarf", slot="charm", name="Scarf of every colour", mods={"heart": 2}, note="Splashed by six dye pots at once. Nobody could do it again if they tried.")
+    market(C); weavers(C); heights(C); docks(C)
+    ways(C); quests(C)
+
+
+def ways(C):
+    """The gates from the old town: a stair off the high street, the sky-boat pier, the Terraces' north path, the Kite Meadow's east path."""
+    C.patch(CS, {**{(x, 18): "path" for x in range(17, 28)}, (26, 19): "path", (27, 19): "path", **{(x, y): "steps" for x in (26, 27) for y in (20, 21)}, (26, 22): "exit", (27, 22): "exit", (33, 11): "exit", (33, 13): "exit"})
+    C.way(CS, 26, 22, MK, 23, 2); C.way(CS, 27, 22, MK, 24, 2); C.way(CS, 33, 11, DK, 1, 8, "right"); C.way(CS, 33, 13, DK, 1, 8, "right")
+    C.patch(TE, {**{(7, y): "path" for y in range(2, 11)}, (7, 1): "steps", (7, 0): "exit"}); C.way(TE, 7, 0, HT, 10, 31, "up")
+    C.patch(KM, {**{(x, 10): "path" for x in range(27, 31)}, (31, 10): "bridge", (32, 10): "bridge", (33, 10): "exit"}); C.way(KM, 33, 10, HT, 1, 20, "right")
+
+
+def market(C):
+    m = C.district(MK, "The Market Steps", start=(23, 4), grade={"cobble": ((206, 178, 142), .75, 1.08), "grass": ((120, 150, 70), .15, 1.0)}, shade=[(0, 13, 48, 34, .07), (0, 23, 48, 34, .09)])
+    m.land(1, 2, 46, 32, ",", 1.6, 3); m.land(2, 3, 45, 31, ":", 1.6, 3)
+    # three terraces, one above the other: a retaining wall and three stairs between each
+    for y, ways in ((11, (9, 23, 37)), (21, (8, 21, 35))):
+        m.wall(0, y, 47, y + 1)
+        for x in ways: m.stairs(x, y, x + 1, y + 1)
+    m.stairs(23, 1, 24, 3); m.exit([(23, 0), (24, 0)], CS, 26, 20, "up")                       # up to the square
+    # top step: tea house, hats, the tower, the potter, the inn, the granary
+    h = lambda p, *a, **k: m.house(p, *a, door=DOOR[p.split("|")[0]], **k)
+    h(H1 + "|wall=f2d9a0", 4, 8, 5, room="teahouse"); h(TILE + "|roof=d87858,wall=f6e6d0", 11, 8, 4, room="hats"); h(H3 + "|hue=30", 17, 8, 3, knock=["*The door is locked. A sign says: GONE TO LUNCH. The sign is very old."])
+    h(H2 + "|wall=e9b7a0,hue=150", 27, 8, 4, knock=["*A potter's house. Through the window: four hundred bowls, and one potter, asleep in the biggest."])
+    h(WIDE + "|hue=215", 32, 8, 6, room="inn"); h(STORE + "|hue=20", 41, 8, 3, knock=["*The granary. Something inside goes: squeak. Then something else goes: SHHH."])
+    # middle step: the bazaar, round the dragon fountain
+    h(H2 + "|hue=100,wall=f6eccc", 3, 18, 4, knock=["*Somebody inside is practising the trumpet. Nobody inside is good at the trumpet."]); h(H1 + "|hue=210,wall=e0ecf4", 39, 18, 5, room="maps")
+    m.prop("cloudspire/cut_basin", 22, 17, 3, deep=2)
+    for x, y, p in ((10, 15, TEA), (13, 15, BASKET), (16, 15, COAL + "|hue=40"), (28, 15, POTS), (31, 15, BASKET + "|hue=210,flip=1"), (34, 15, TEA + "|hue=250,flip=1"),
+                    (11, 19, POTS + "|hue=170,flip=1"), (14, 19, COAL + "|hue=130,flip=1"), (29, 19, BASKET + "|hue=60"), (32, 19, COAL + "|hue=260"), (35, 19, BASKET + "|hue=130")): m.prop(p, x, y, 2.1, solid=2)
+    m.prop("made/spices", 18, 19, 2); m.prop("made/carpets", 26, 19, 3 * .9, solid=2)
+    m.prop("cloudspire/cut_pole", 19.4, 14, 1.5, solid=1); m.prop("cloudspire/cut_pole", 26.4, 14, 1.5, solid=1)
+    for x, y in ((9, 17), (15, 17), (28, 17), (33, 17)): m.hang("made/bunting:1", x, y, 5, 2.6)
+    # bottom step: cooks, stables, the lookout deck
+    h(LONG + "|wall=f0dfc4", 3, 28, 5, knock=["*The yak stables. A sign says: PLEASE DO NOT TELL THE YAKS ANY SECRETS."]); h(TILE + "|roof=8aa8c8,wall=f4e2b4", 11, 28, 4, room="dumplings"); h(MILL + "|hue=10", 16, 28, 3, knock=["*A tall, thin house. A tall, thin voice says: \"No thank you!\""])
+    h(H2 + "|hue=220", 25, 28, 4, knock=["*A family is having an argument about whose turn it is to feed the goat. It's the goat's turn, apparently."]); h(H3 + "|storey=1,wall=f0cfa8,hue=170", 30, 28, 3, knock=["*Four floors, forty stairs, and a note: DELIVERIES, PLEASE THROW."])
+    h(H1 + "|hue=120,wall=f6f0e0", 38, 28, 5, knock=["*Music and stamping feet. A dancing class! Somebody has clearly trodden on somebody."])
+    m.rect(8, 30, 9, 32, "_"); m.rect(5, 31, 12, 32, "_")                                          # the lookout deck over the clouds
+    m.stairs(21, 30, 22, 32); m.exit([(21, 33), (22, 33)], WV, 21, 2, "down")      # down to the Weavers' Quarter
+    m.stairs(44, 1, 45, 3); m.exit([(44, 0), (45, 0)], HT, 44, 31, "up")                       # the pilgrim stair, up to the monastery
+    m.rect(45, 29, 46, 30, "."); m.exit([(47, 29), (47, 30)], DK, 1, 13, "right")             # the east gate, along the ledge to the docks
+    for x in (3, 20, 25, 39, 44): m.prop("made/lantern", x, 10, 1)
+    for x in (4, 20, 25, 42): m.prop("made/lantern", x, 20, 1)
+    for x in (20, 23, 37): m.prop("made/lantern", x, 29, 1)
+    m.prop("made/barrels", 33.6, 25, 1.8, solid=0); m.prop("made/crates", 43, 25, 2); m.prop("made/crates", 38, 20, 2)
+    for x, y in ((9, 9), (16, 5), (31, 9), (38, 5), (22, 14), (25, 14), (8, 19), (15, 24), (24, 28), (34, 28)): m.prop("made/planter", x, y, 1)
+    for x, y, p in ((11, 10, BASKET + "|hue=40"), (15, 10, TEA + "|hue=20,flip=1"), (31, 10, POTS + "|flip=1"), (34, 10, COAL + "|hue=30"), (24, 24, TEA + "|hue=80"), (30, 24, POTS + "|hue=300,flip=1"), (41, 24, BASKET + "|hue=30,flip=1")): m.prop(p, x, y, 2.1, solid=2)
+    m.prop("made/spices", 27, 24, 2); m.prop("made/barrels", 11, 24, 1.8); m.prop("made/crates", 16, 20, 2)
+
+    # ---------------- rooms ----------------
+    C.room("teahouse", "The Thousand Cups", ["kkkk_kkk", "________", "_t__t__c", "________", "_t__t__m", "________"])
+    C.room("hats", "Choden's Hats", ["kk__kk", "______", "_t__ss", "______", "m_____"])
+    C.room("inn", "The Snoring Yak Inn", ["b_b_b_b_c", "_________", "__tt_____", "________m", "ss_______", "_________"], rest=True)
+    C.room("dumplings", "The Dumpling Kitchen", ["kk_c_c_x", "________", "_sss__t_", "________", "______t_", "________"])
+    C.room("maps", "The Folded Map", ["kkk_kkk", "_______", "__ttt__", "_______", "x_____k", "_______"])
+
+    # ---------------- people ----------------
+    P = C.person
+    P("warden", MK, 26, 5, "cs-man3", "Warden Tobgay", ["Welcome to the Market Steps! Weavers down the far stairs. Docks through the east gate. Monastery up the pilgrim stair.",
+      "If you get lost, follow your nose. If it smells of yak, turn round."])
+    P("chimi", MK, 12, 16, "cs-woman3", "Auntie Chimi", ["Tea! Hot tea! Two sips and you'll grow a moustache!", "L:Really?", "No. But it's very good tea."])
+    P("spice", MK, 20, 18, "cs-man1", "Namgay the spice-seller", ["See these red threads? Saffron. Each one is picked by hand out of a purple crocus, and a flower only has three.", "That's why it's the dearest spice in the whole world, and why nobody is allowed to... to... ah...", "*AAAH-CHOO! A small red cloud drifts off over the market.", "...That was forty coins."])
+    P("carpets", MK, 30, 17, "cs-gran2", "Ugyen the carpet-seller", ["Finest carpets on the mountain! Feel that! A hundred knots in every thumb's width!", "L:Do they fly?", "Everything flies if you throw it off the edge, dear. I don't do refunds."])
+    P("goat", MK, 19, 24, "cs-goat", "The Deputy Mayor", ["*A goat in a very small sash that says DEPUTY MAYOR. Nobody else wanted the job.", "*It looks at Lee. A goat's pupils are wide, flat bars, so it can see nearly all the way round without turning its head.", "*It is keeping an eye on the whole market. It is also eating the minutes of the last meeting."], warm=True)
+    P("grandwang", MK, 5, 20, "cs-elder", "Grandfather Wangdi", ["Two hundred and six. Two hundred and seven...", "L:What are you counting?", "Pigeons. Every day. It's very important work.", "*A pigeon flies off.", "...Two hundred and SIX. Oh, now I have to start again."])
+    P("juggler", MK, 24, 19, "cs-kid3", "Karma the juggler", ["Watch! Three turnips! Four turnips! FIVE turnips!", "*For one second it is the best thing Lee has ever seen. Then it is raining turnips.", "I've nearly got it. The trick is: don't watch your hands. Watch the top, where they slow down. Things always slow down at the top."])
+    P("lhaden", MK, 12, 23, "cs-kid1", "Lhaden", ["I know EVERY hiding place in the market. There's one behind the tea house. Oh no. I've told you.", "There's one down on the lookout deck too, but I'm NOT telling you about that one."], warm=True)
+    P("twin", MK, 14, 23, "cs-kid2", "Lhaden's little sister", ["I'm hiding. You can't see me.", "*She has put a basket on her head. The rest of her is not in the basket."], warm=True)
+    P("stablegirl", MK, 7, 25, "cs-girl1", "Stable girl Zam", ["Yaks have bigger lungs than cows, and big strong hearts. That's how they can climb where the air is thin.", "And they never spit. That's camels. Yaks just sneeze on you, on purpose."])
+    P("deck", MK, 11, 31, "cs-gran1", "An old lady with a telescope", ["Pull up a bit of floor. Best seat in the city. Look: nothing but cloud, all the way to the edge of the world.", "Every cloud down there is only tiny drops of water. But one big puffy one weighs as much as a hundred elephants.", "L:So why doesn't it fall down?", "The drops are so small the air can hold them up. Like dust in a sunbeam. Elephants should try it."])
+    P("teakeep", "in:teahouse", 5, 1, "cs-woman4", "Tsomo of the Thousand Cups", ["Sit, sit. The tall jar is butter tea. The small jar is for people who are brave.", "Up here water boils before it's as hot as it gets down by the sea. So we brew our tea for longer, and we never rush."])
+    P("teaguest", "in:teahouse", 3, 4, "cs-man2", "A man who has been here since breakfast", ["This is my ninth cup. I can hear colours.", "*He goes back to staring at the teapot. The teapot, very slowly, seems to be winning."])
+    P("choden", MK, 14, 10, "cs-woman2", "Choden the hat-maker", ["Hats! Warm hats, tall hats, hats for goats!"])
+    P("hatboy", "in:hats", 4, 1, "cs-kid1", "Choden's apprentice", ["Felt isn't woven. You take wool, hot water and soap, and squash it and rub it until all the hairs grab hold of each other.", "Then it's a hat! Or a slipper. It depends how it goes, to be honest."])
+    P("innkeep", "in:inn", 1, 5, "cs-gran3", "Mother Yeshi", ["Four beds, clean sheets, and only one of them snores.", "L:The beds snore?", "The one by the wall. We've stopped asking why.", {"heal": True}, "*Lee has a sit down and a biscuit. Everyone feels a great deal better."])
+    P("cook", "in:dumplings", 4, 1, "cs-smith", "Auntie Pelden", ["Pinch, turn, pinch, turn. Eighteen pleats, and not one of them lets the soup out.", "The steam does the cooking. It carries heat right into the dough. That's why steam burns worse than you'd think, so hands OFF my baskets."])
+    C.shop("gl-momo", "cook", "The Dumpling Kitchen", "Everything here is steamed, including the cook.", [["momo", 9], ["buttertea", 12], ["salve", 15], ["gl-pompom", 30], ["gl-loupe", 60]], "Auntie Pelden sells hot momos and butter tea, and a few odd things left behind by customers.")
+
+    # ---------------- things to look at and to find ----------------
+    C.thing("fountain", MK, 23, 18, "The dragon fountain", ["*A stone dragon spits water into a painted bowl. Somebody has knitted it a scarf.", "*The water runs down here from the snow at the very top. No pump. It just wants to go downhill, and the dragon happens to be in the way."])
+    C.board("board1", MK, 28, 10, ["*NOTICE: Will whoever keeps feeding the Deputy Mayor important papers please stop.", "*LOST: one hat. Red. Extremely good. See Choden. She's the one shouting.", "*FOUND: one tooth. Not mine. I've counted."])
+    C.hat("cs-tea", "A striped tea cosy with a hole for the spout", "Cloudspire, the Market Steps, under the bunting")
+    C.find("teahouse", MK, 5, 5, "*Round the back of the tea house, under a cracked cup: somebody's forgotten savings.", 25)
+    C.find("deck", MK, 6, 32, "*A tin box is wedged under the last plank of the deck, right over the clouds. Lee holds his breath and hooks it out with his boot.", 40, "cs-chest", "A tin box")
+    C.find("granary", MK, 44, 5, "*Behind the granary, a family of mice has been keeping a shop. Three buttons, one candle end, and a perfectly good pot of honey salve.", "salve")
+    C.find("backlane", MK, 27, 24, "*In the lane behind the houses there's an old chest nobody has opened in years. Inside: coins, and a note. WELL DONE. NOW PUT THE LID BACK.", 35, "cs-chest", "An old chest")
+    C.find("wall", MK, 45, 17, "*A loose stone in the wall. Behind it, wrapped in a leaf, still warm...  Somebody's hidden lunch. Finders keepers.", "momo")
+    C.find("cosy", MK, 17, 17, "*There's a stripy tea cosy lying under the bunting. It's exactly the size of a baby's head.", "hat.cs-tea")
+    C.wild(MK, "scree", 5, ["mistwing", "terrace-doe"])
+
+
+
+def weavers(C):
+    m = C.district(WV, "The Weavers' Quarter", start=(21, 4), grade={"cobble": ((190, 148, 122), .75, .98), "grass": ((130, 146, 70), .2, 1.0)})
+    m.land(1, 2, 46, 32, ",", 1.6, 7); m.land(2, 3, 45, 31, ":", 1.6, 7); m.stairs(21, 1, 22, 3); m.exit([(21, 0), (22, 0)], MK, 21, 31, "up")
+    h = lambda p, *a, **k: m.house(p, *a, door=DOOR[p.split("|")[0]], **k)
+    # four crooked rows of houses with alleys between
+    h(H2 + "|wall=e2a88c,hue=30", 3, 8, 4, knock=["*Clack-clack, clack-clack. Somebody is weaving, and singing, and not stopping for visitors."]); h(H3 + "|hue=190,wall=f3e6c8", 8, 8, 3, knock=["*A voice from the third floor: \"The door's stuck! Has been since spring! Use the rope!\" There is no rope."])
+    h(WIDE + "|hue=40,wall=f0c890", 12, 8, 5, room="tailor"); h(H1 + "|hue=100", 25, 8, 4, knock=["*A cat is sitting in the letter box. It doesn't look as if it plans to move."]); h(TILE + "|roof=e0a050,wall=eec8a8", 30, 8, 4, room="toys")
+    h(MILL + "|storey=1,hue=20", 35, 8, 3, knock=["*Five floors of people shout \"COME IN!\" and nobody opens the door."]); h(H2 + "|hue=230,wall=f6f0de", 39, 8, 5, knock=["*Shhh. A sign says: BABY ASLEEP AT LAST."])
+    h(H1 + "|wall=c9d8b4,hue=100", 3, 15, 5, knock=["*Somebody has left one very long sock on the doorstep. It goes in through the door and keeps going."]); h(STORE + "|hue=215", 9, 15, 4, knock=["*The wool store. Lee puts his ear to the door. It is the quietest place he has ever listened to."])
+    h(H2 + "|hue=150,wall=f1dcb6", 14, 15, 4, knock=["*Two people inside are folding a very big sheet. They have been folding it since Tuesday."]); h(H3 + "|storey=1,hue=40,wall=e8b89a", 20, 15, 3, knock=["*Hop... hop... hop. Somebody is looking for their other shoe."])
+    h(LONG + "|wall=f2dcc0", 40, 15, 5, room="cushions")
+    h(TILE + "|roof=c06a58,wall=f4e0c8", 3, 22, 4, knock=["*A grumpy voice says, \"We've already GOT a hero, thank you.\""]); h(H1 + "|hue=35,wall=eab6a4", 8, 22, 5, knock=["*Nobody in. Through the window, a loom with a half-finished tiger on it. So far it's a very cross nose."])
+    h(H3 + "|hue=120,wall=f0e2d2", 15, 22, 3, knock=["*The smallest door in the city. Lee knocks. A tiny voice says, \"Wrong size.\""]); h(H2 + "|hue=200", 19, 22, 5, knock=["*It smells of soap and hot irons. Something inside goes: PSSSSHT."])
+    h(MILL + "|hue=200", 41, 22, 3, knock=["*A thin tower full of thread, all the way up. Pull one end and it all goes round."])
+    h(WIDE + "|hue=170,wall=efd8c4", 3, 29, 5, knock=["*Someone is telling a bedtime story. Lee waits for the end. The bear gets the honey."]); h(H3 + "|hue=60", 9, 29, 3, knock=["*Locked. A note says: IF YOU CAN READ THIS YOU ARE TOO CLOSE."])
+    h(H1 + "|hue=250,wall=f5e8c0", 14, 29, 4, knock=["*A dog barks. Charlee barks back. They seem to agree about something."]); h(TILE + "|roof=9a86b8,wall=e6d8ea", 19, 29, 4, knock=["*The dream catcher's house. No, wait: the drain catcher's. He's a plumber."])
+    h(H2 + "|hue=20,wall=e0c0a0", 25, 29, 4, knock=["*A granny opens the door, gives Lee a boiled sweet, and shuts it again. It's the best door yet."]); h(HALL + "|hue=-12,roof=d8b070", 30, 29, 8, room="looms"); h(H1 + "|hue=140,wall=f4e4d8", 40, 29, 4, knock=["*Nobody answers, but the curtain twitches. Then the other curtain. Then the first one again."])
+    # the dye yard: walls, four gates, six great vats
+    m.rect(26, 11, 37, 11, "S"); m.rect(26, 20, 37, 20, "S"); m.rect(26, 11, 26, 20, "S"); m.rect(37, 11, 37, 20, "S"); m.rect(31, 11, 32, 11, ":"); m.rect(29, 20, 30, 20, ":"); m.rect(26, 15, 26, 16, ":"); m.rect(37, 17, 37, 18, ":")
+    for x, y, c in ((28, 14, "b8342c"), (31, 14, "e0b030"), (34, 14, "2e5aa0"), (28, 18, "7a3c7c"), (31, 18, "d8d0b8"), (34, 18, "3c7a4c")): m.prop("made/vat:" + c, x, y, 2)
+    m.prop("made/loom", 28, 24, 3); m.prop("made/loom", 34, 24, 3); m.prop("made/carpets", 40, 25, 2.8); m.prop("made/barrels", 24, 25, 1.8)
+    for x, y, i in ((8, 11, 1), (14, 11, 2), (3.5, 11, 3), (39.5, 11, 4), (8, 18, 5), (18, 18, 6), (12, 25, 7), (18, 25, 8), (39, 18, 9), (3, 18, 10)): m.hang(f"made/washing:{i}", x, y, 4.8, 1.9)
+    m.dots("S", (13, 15), (18, 22), (7, 22), (24, 29), (38, 8)); m.dots("x", (24, 9), (18, 29), (39, 25), (12, 30), (44, 11)); m.dots("T", (2, 12), (45, 5), (2, 26)); [m.prop("made/planter", *a, 1) for a in ((18, 5), (24, 5), (28, 10), (8, 23), (39, 24))]
+    for x, y in ((20, 5), (23, 5), (19, 10), (24, 17), (39, 17), (13, 22)): m.prop("made/lantern", x, y, 1)
+    m.rect(0, 18, 2, 20, "_"); m.rect(44, 25, 46, 26, "b"); m.exit([(47, 25), (47, 26)], DK, 1, 25, "right")                              # west balcony; the rope bridge to the Undercliff
+
+    C.room("looms", "The Great Loom Hall", ["kkk_k_kkk", "_________", "_ss___ss_", "_________", "_ss___ss_", "_________", "m_______m", "_________"]); C.room("tailor", "Norzom the Tailor", ["kk__kk", "______", "_tt__m", "______", "______"])
+    C.room("toys", "Old Penjor's Toys", ["kkkkk_", "______", "__t__x", "______", "m_____"]); C.room("cushions", "The House of a Hundred Cushions", ["yy_y_yy", "_______", "y__t__y", "_______", "yy____y", "_______"])
+    P = C.person
+    P("jigme", WV, 18, 11, "cs-kid2", "Jigme", ["I've been round this corner nine times now.", "L:Are you lost?", "No! ...Yes. I LIVE here."], warm=True)
+    P("post", WV, 23, 10, "cs-docker2", "Postman Gembo", ["No numbers on the doors. No names. Just \"the blue one, next to the one that smells of soup\".", "Today somebody painted theirs. I've been standing here for an hour."])
+    P("socks", WV, 7, 18, "cs-gran3", "Aunt Rabten, who knits socks", ["I only ever knit one of each. Pairs are for people with no imagination.", "Yak wool is best. The soft under-hair traps the air, and it's the trapped air that keeps your toes warm. The wool just holds it there."])
+    P("wash", WV, 14, 18, "cs-woman1", "Kezang the washerwoman", ["Hang the washing up high, where the wind can get at it. Moving air carries the wet away. That's all drying is.", "Mind the green shirt. It bites. ...No, it doesn't. I just don't like it."])
+    P("dyer", WV, 30, 16, "cs-smith", "Master Phuntsho the dyer", ["Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.", "I've done it ten thousand times. I still say \"ooh\"."])
+    P("silk", WV, 32, 23, "cs-woman4", "Pelmo, who winds silk", ["One silkworm spins one cocoon out of one single thread. Do you know how long it can be? Nearly a kilometre.", "L:Out of something that small?", "It does it in about three days, and it never once says it's busy."])
+    P("watchman", WV, 6, 25, "cs-man3", "Samten the night watchman", ["Zzz... halt... who goes... zzz...", "*He is fast asleep, standing up, holding a lantern. It is the middle of the day, so fair enough."])
+    P("balcony", WV, 1, 18, "cs-elder", "An old man on the balcony", ["My wife says I come out here to think. I come out here because there are no stairs in it.", "Look at that sky. It's a deeper blue up here than down below. There's less air above us to scatter the light."])
+    P("loomer", "in:looms", 4, 2, "cs-woman3", "Dolkar, keeper of the looms", ["The long threads that stand still are the warp. The one that runs back and forth is the weft. Over, under, over, under.", "One thread is nothing much. Ten thousand of them, all holding on to each other? You could hang a yak from it.", "We did, once. For a bet."])
+    P("singer", "in:looms", 7, 5, "cs-girl2", "The girl who sings the pattern", ["We don't write the patterns down. I sing them, and everyone weaves what I sing.", "Yesterday I had hiccups. Go and look at the blue one. It's got forty extra birds."])
+    P("tailor", "in:tailor", 4, 1, "cs-man1", "Norzom the tailor", ["Arms up. Hmm. Turn round. Hmm. Have you always been this shape?", "L:I think so.", "Never mind. I've dressed worse. I've dressed the Deputy Mayor. She ate the trousers."])
+    P("toys", "in:toys", 3, 1, "cs-elder", "Old Penjor the toy-maker", ["Watch this top. Standing still, it falls over. Spinning, it stays up. The faster it goes, the harder it is to tip.", "I've made nine hundred tops, two hundred kites, and one wooden duck that frightens people. Don't look at the duck.", "*Lee looks at the duck. The duck is already looking at Lee."])
+    P("cushy", "in:cushions", 3, 1, "cs-gran1", "Granny Choezom", ["A hundred cushions, and every one of them has a name. You are standing on Gerald.", "*Lee gets off Gerald."])
+    C.board("board2", WV, 11, 10, ["*NOTICE: The Weavers' Quarter Street Map. Somebody has drawn a neat little arrow: YOU ARE HERE. The rest of the map is one big scribble.", "*FOR SALE: one ladder. Goes up. Has not been tested going down.", "*WARNING: the wooden duck has moved again."])
+    C.hat("cs-sock", "A very long sock, worn as a hat", "Cloudspire, the Weavers' Quarter, behind the wool store")
+    C.find("sock", WV, 9, 11, "*The end of the longest sock in the world. It's a bit damp. It would fit a baby's head, if the baby was very proud of it.", "hat.cs-sock")
+    C.find("behind", WV, 4, 4, "*A dead end behind the houses, and at the end of it, an old chest with a spider for a lock. The spider steps politely aside.", 45, "cs-chest", "An old chest")
+    C.find("cornerjar", WV, 43, 4, "*Behind the last house, a jar marked BUTTONS (GOOD ONES). Under the buttons: coins.", 30)
+    C.find("well", WV, 13, 13, "*A tiny alley that goes nowhere at all. Except that somebody has left a honey salve on the step at the end, with a note: FOR WHOEVER GETS LOST.", "salve")
+    C.find("dyepot", WV, 36, 12, "*In the corner of the dye yard, wedged behind the blue vat: a string of beads, dyed every colour there is.", "gl-pompom")
+    C.find("lane", WV, 44, 30, "*At the very bottom of the last alley: a chest under a pile of washing. The washing is not Lee's. The chest isn't either, but it says TAKE ONE. It means coins, probably.", 40, "cs-chest", "A chest")
+    C.find("cushion", "in:cushions", 6, 3, "*Down the back of Gerald's cousin, Barbara: fourteen coins, a comb and half a biscuit. Granny Choezom says finders keepers. Charlee has already found the biscuit.", 14)
+    C.wild(WV, "scree", 5, ["terrace-doe", "spirecrest"])
+
+
+def heights(C):
+    m = C.district(HT, "Monastery Heights", start=(10, 30), grade={"cobble": ((224, 214, 194), .7, 1.18), "path": ((214, 200, 172), .4, 1.05), "grass": ((112, 152, 84), .2, 1.05)})
+    m.land(1, 2, 46, 31, ",", 1.8, 11)
+    m.rect(15, 14, 31, 22, ":"); m.rect(10, 10, 11, 30, "."); m.rect(3, 20, 15, 20, "."); m.rect(32, 15, 45, 15, "."); m.rect(44, 11, 45, 30, "."); m.rect(36, 14, 38, 14, "."); m.rect(41, 10, 45, 10, "."); m.rect(22, 23, 23, 30, "."); m.rect(12, 30, 21, 30, "."); m.rect(24, 30, 43, 30, ".")
+    m.stairs(10, 31, 11, 32); m.exit([(10, 33), (11, 33)], TE, 7, 1, "down"); m.stairs(44, 31, 45, 32); m.exit([(44, 33), (45, 33)], MK, 44, 2, "down"); m.rect(1, 20, 2, 20, "b"); m.exit([(0, 20)], KM, 32, 10, "left")
+    h = lambda p, *a, **k: m.house(p, *a, door=DOOR[p.split("|")[0]], **k)
+    h(DZONG, 19, 13, 9, deep=4, room="library"); h(HALL + "|hue=-10,roof=d8a860,wall=fff4e4", 33, 13, 8, room="greathall"); m.house("tidewhistle/belltower|wall=f6ead6,hue=-14", 41, 9, 4, door=.32, room="bell")
+    h(H2 + "|hue=18,wall=f6dcc0", 3, 9, 4, knock=["*A monk's little house. A sign on the door says: OUT. BACK WHEN I'M WISER."]); h(H3 + "|hue=15", 8, 9, 3, knock=["*Somebody inside is humming one long low note. Lee waits for them to breathe in. He's still waiting."])
+    h(LONG + "|wall=fbeedd", 4, 17, 5, room="kitchen"); h(TILE + "|roof=b8a088,wall=fff0dc", 37, 27, 4, room="hermit")
+    for x, y, w in ((17, 21, 1.3), (19, 21, 1.3), (26, 21, 1.3), (28, 21, 1.3)): m.prop("cloudspire/cut_drum", x, y, w, solid=1)
+    m.prop("cloudspire/cut_drum|hue=200", 16, 17, .9); m.prop("cloudspire/cut_drum|hue=40", 30, 17, 1.7, solid=1); m.prop("cloudspire/cut_drum|hue=110", 14, 25, 1.2)
+    for x, y in ((7, 24), (7, 29), (12, 16), (41, 20)): m.prop("made/chorten", x, y, 2, solid=2)
+    for x, y in ((14.6, 15), (31, 15)): m.prop("cloudspire/cut_pole", x, y, 1.6, solid=1)
+    for x, y in ((14, 19), (28, 19), (17, 26), (25, 26)): m.hang("made/bunting:1", x, y, 5, 2.4)
+    # gardens: lotus ponds, raked sand, beds of marigolds, and clipped hedges with one way in
+    m.prop("made/lotuspond", 17, 26, 3, deep=2); m.prop("made/lotuspond", 26, 26, 3, deep=2); m.prop("made/rockgarden", 30, 25, 2); m.prop("made/rockgarden", 19, 29, 2)
+    m.rect(24, 28, 28, 28, "m"); m.rect(17, 28, 18, 29, "m"); m.rect(13, 23, 14, 23, "m"); m.rect(12, 27, 15, 28, "m"); m.dots("T", (13, 26), (16, 24), (21, 24), (24, 24), (29, 23), (31, 28), (33, 23), (33, 28), (16, 27))
+    # the pine wood round the hermit's hut, with a clearing at its heart
+    m.dots("P", (34, 17), (36, 18), (38, 17), (40, 18), (35, 20), (37, 21), (39, 22), (34, 22), (36, 24), (42, 23), (41, 25), (35, 26), (43, 27), (42, 17), (33, 19), (3, 12), (2, 24), (4, 27), (5, 30), (3, 5), (13, 4), (15, 6), (30, 5), (36, 5), (39, 4), (16, 9), (31, 8))
+    m.dots("R", (13, 12), (30, 10), (5, 23), (39, 24)); m.dots("m", (4, 11), (6, 12), (8, 14), (29, 8), (33, 6), (35, 8), (14, 9))
+    for x, y in ((18, 14), (28, 14), (9, 22), (12, 22), (43, 14), (43, 22)): m.prop("made/lantern", x, y, 1)
+
+    C.room("library", "The Monastery Library", ["kkkkk_kkkkk", "___________", "_tt_____tt_", "___________", "k___ttt___k", "___________", "m_________m", "___________"])
+    C.room("greathall", "The Great Hall", ["m_kk_kk_m", "_________", "_________", "_________", "_________", "_________", "c_______c", "_________"])
+    C.room("bell", "The Bell Tower", ["x___x", "_____", "_____", "_____", "k____", "_____"]); C.room("kitchen", "The Monks' Kitchen", ["cc_kkk_", "_______", "_tttt_x", "_______", "w____xx", "_______"])
+    C.room("hermit", "The Quiet Hut", ["b___k", "_____", "__t__", "_____"])
+    P = C.person
+    P("abbot", "in:library", 5, 1, "cs-monk1", "Abbot Zangpo", ["Two of my pupils were looking at a flag. One said, \"The flag is moving.\" The other said, \"No, the wind is moving.\"", "Their teacher said, \"It's your minds that are moving.\"", "L:So who was right?", "I've thought about that for forty years. Isn't it lovely when a question is bigger than its answer?"])
+    P("librarian", "in:library", 9, 3, "cs-monk2", "Brother Jamyang, who dusts the books", ["These books have no backs. Long loose pages, wrapped in cloth, between two boards. That's how we've always made them here.", "Please don't sneeze. The last person to sneeze in here put the year of the dog after the year of the soup."])
+    P("dema", HT, 40, 10, "cs-dema", "Dema the bell-ringer", ["Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault."])
+    P("sweeper", HT, 24, 15, "cs-kid3", "Kuenga, the smallest monk", ["Every morning I sweep the leaves. Every night the wind puts them back.", "The Abbot says that's the lesson. I think it's just leaves."], warm=True)
+    P("pilgrim", HT, 20, 22, "cs-gran2", "Aum Nima, on her nine hundredth lap", ["Always go round the prayer wheels the way the sun goes. Clockwise. And turn each one as you pass.", "Nine hundred times round today. My legs are very wise now. They keep telling me to sit down."])
+    P("flags", HT, 13, 15, "cs-man1", "Phub, who hangs the flags", ["Blue, white, red, green, yellow. Always in that order. Sky, air, fire, water, earth.", "The wind wears them out, and we hang new ones. We don't mind. That's what they're for."])
+    P("nun", HT, 23, 27, "cs-woman4", "Sister Choki, the gardener", ["Bend down. Now you're as tall as a bee. See how the petals point at the middle? The flower is telling the bee where to go.", "I talk to the marigolds. They're better listeners than the lotuses. The lotuses are a bit stuck up."])
+    P("stars", HT, 5, 11, "cs-girl2", "Yudon, who is waiting for night", ["Stars twinkle because the air is always wobbling, and their light has to wobble down through it. Up here there's less air, so they hardly twinkle at all.", "L:But it's the middle of the day.", "I like to get a good seat."])
+    P("sand", "in:greathall", 4, 3, "cs-monk2", "Brother Rinchen and his picture of sand", ["Careful! It's all sand. Every colour. Three weeks' work, a few grains at a time.", "L:It's amazing. Where will you hang it?", "Nowhere. When it's finished, we sweep it up and give it to the wind.", "*Lee opens his mouth. Then he shuts it, and thinks about that for a while."])
+    P("horns", "in:greathall", 7, 1, "cs-monk1", "Brother Thinley and his very long horn", ["It's longer than I am, twice. It folds up like a telescope. Long tubes make low notes. You feel it in your tummy before you hear it.", "*BWOOOOOOOOOOM.", "*Charlee answers. It goes on for some time."])
+    P("cookm", "in:kitchen", 2, 1, "cs-man2", "Brother Cook", ["Soup for sixty. The secret is to start with a very big pot.", "L:What's the next bit of the secret?", "There isn't one. People never believe me."])
+    P("hermit", "in:hermit", 3, 1, "cs-elder", "The Silent Hermit", ["I have not spoken a word for eleven years.", "L:You just did.", "That was nine. ...Fourteen. ...Oh, BOTHER."])
+    C.shop("gl-monk", "cookm", "The Monks' Kitchen", "Soup is free. Everything else pays for the roof.", [["buttertea", 11], ["momo", 10], ["willowbark", 10], ["salve", 14], ["gl-bellbead", 55]], "Brother Cook sells what's left after lunch, and a few small treasures to help mend the roof.")
+    C.board("board3", HT, 13, 29, ["*NOTICE: The three old wheels by the court. Turn them kindly, and in the right order: first the smallest, then the tallest, then the one on its own among the flowers.", "*Under that, in a child's writing: something GOOD happens. I'm not aloud to say what.", "*The word ALOUD has been corrected, twice."])
+    # a small puzzle: three old wheels, turned in the right order
+    G = C.G; f = "city.wheels"; iff, sett, toast = G["iff"], G["sett"], G["toast"]
+    C.thing("wheel1", HT, 16, 17, "The smallest wheel", [iff({"flag": f + ".done"}, C.lines(None, ["*It spins round with a happy little squeak."]), C.lines(None, ["*Lee gives it a push. It spins, light and quick, and starts to hum."]) + [sett(**{f + ".1": True, f + ".2": False})])])
+    C.thing("wheel2", HT, 30, 17, "The tallest wheel", [iff({"flag": f + ".done"}, C.lines(None, ["*It rumbles round, slow and sure."]), [iff({"flag": f + ".1"}, C.lines(None, ["*It takes both hands. It rumbles round, and the little wheel's hum gets deeper. Something's working."]) + [sett(**{f + ".2": True})], C.lines(None, ["*It turns, then clunks to a stop. Something else should have gone first."]))])])
+    C.thing("wheel3", HT, 14, 25, "The wheel among the flowers", [iff({"flag": f + ".done"}, C.lines(None, ["*It's still turning, very slowly, all by itself."]), [iff({"flag": f + ".2"}, C.lines(None, ["*Lee turns it. All three wheels hum the same note at once... and a little drawer slides open in the stone underneath."]) + [sett(**{f + ".done": True}), *C.gives([50, "salve"])],
+            C.lines(None, ["*It turns, then stops with a sigh. Not yet, it seems to say."]) + [sett(**{f + ".1": False, f + ".2": False})])])]); C.finds.append(f + ".done")
+    C.find("clearing", HT, 38, 19, "*A clearing in the middle of the pines, where the needles are soft and nobody's shouting. And right in the middle, half buried, a chest.", 50, "cs-chest", "A chest in the pines")
+    C.find("behindz", HT, 23, 8, "*Behind the great white monastery, where nobody ever walks, somebody has left a perfect little row of coins on the wall. Then a gap. Then a note: DON'T TELL THE ABBOT I COUNT THEM.", 35)
+    C.find("tower", HT, 45, 6, "*Round behind the bell tower there's a ledge, and on the ledge is a nest, and in the nest is a honey salve. The crow looks at Lee. Lee leaves a shiny button. Fair's fair.", "salve")
+    C.find("cliffedge", HT, 4, 30, "*On the very edge of the garden, tucked under a pine root: a warm paper bag. Still-warm momos. Somebody's picnic has been abandoned in a hurry. There are bees.", "momo")
+    C.find("shelf", "in:library", 0, 5, "*Between two very old books, pressed as flat as a leaf: a feather from an eagle.", "gl-feather")
+    C.wild(HT, "meadow", 6, ["spirecrest", "terrace-doe"])
+
+
+def docks(C):
+    m = C.district(DK, "The Cloud Docks", start=(2, 8), grade={"cobble": ((176, 158, 140), .6, .98), "path": ((170, 140, 108), .5, .92), "grass": ((120, 140, 84), .25, .9), "cliff": ((150, 134, 118), .4, .85)}, shade=[(0, 19, 48, 34, .12)])
+    m.rect(1, 7, 46, 14, ":"); m.rect(3, 15, 44, 18, "c"); m.land(2, 17, 45, 32, ",", .8, 9); m.rect(3, 17, 44, 18, "c")
+    for x in (9, 20, 31, 42): m.rect(x, 1, x + 1, 6, "_")                                                       # four piers out over the clouds
+    for x, y, c in ((12.2, 5, "b8402e"), (23.2, 4.6, "2f6ea8"), (34.2, 5.2, "3d8a56"), (2.4, 4.8, "d09a2c")): m.prop("made/skyboat:" + c, x, y, 5.8, solid=0, dy=.4)
+    m.exit([(0, 8)], CS, 32, 11, "left"); m.exit([(0, 13), (0, 14)], MK, 45, 29, "left"); m.rect(1, 25, 3, 26, "b"); m.exit([(0, 25), (0, 26)], WV, 45, 25, "left")
+    h = lambda p, *a, **k: m.house(p, *a, door=DOOR[p.split("|")[0]], **k)
+    h(HALL + "|hue=0,roof=b89878", 3, 12, 7, room="boatshed"); h(LONG + "|wall=e6d4bc", 11, 12, 4, knock=["*A warehouse. The label on the door says: ROPE. Under it, in smaller letters: AND ONE GHOST (OF ROPE)."]); h(STORE + "|hue=200", 16, 12, 3, knock=["*Tea, floor to ceiling. The whole door smells like a hug."])
+    h(WIDE + "|hue=205,wall=f0f0e8", 22, 12, 6, room="harbour"); h(MILL + "|hue=0", 30, 12, 3, knock=["*Cogs, belts, and somebody shouting \"NOT THAT ONE!\""]); h(TILE + "|roof=6888a8,wall=d8e4ea", 34, 12, 4, knock=["*A sailors' boarding house. Forty hammocks, all snoring in the same key."]); h(H1 + "|hue=25,wall=e8c8a8", 39, 12, 5, knock=["*A cheese warehouse. Lee doesn't knock twice."])
+    m.prop("made/crane", 18.4, 7, 2.6, solid=2); m.prop("made/crane", 40, 7, 2.4, solid=2); m.prop("made/crates", 4, 8, 2.2, solid=2); m.prop("made/barrels", 28, 8, 1.9); m.prop("made/crates", 37, 8, 2); m.prop("made/barrels", 14, 14, 1.8, solid=0); m.prop("made/crates", 20, 14, 2)
+    m.stairs(10, 15, 11, 18); m.stairs(37, 15, 38, 18); m.rect(24, 17, 26, 18, "o")                                 # two stairs down the cliff, and a cave at its foot
+    # the Undercliff: shacks on a broken ledge, with rope bridges over the gaps
+    m.rect(15, 21, 17, 32, "~"); m.rect(15, 19, 17, 19, "."); m.rect(29, 23, 31, 32, "~"); m.rect(15, 26, 17, 26, "b"); m.rect(29, 28, 31, 28, "b"); m.rect(4, 25, 14, 26, "."); m.rect(4, 20, 44, 20, "."); m.rect(18, 26, 28, 26, "."); m.rect(28, 27, 28, 28, "."); m.rect(32, 28, 43, 28, "."); m.rect(38, 21, 39, 27, ".")
+    s = lambda pic, *a, **k: m.house("tidewhistle/reefhut" + pic, *a, door=.36, **k)
+    s("", 4, 24, 5, room="tinker"); s("|hue=200,wall=d8e8f0", 9, 30, 4, knock=["*A shack on legs. The whole thing sways. \"It's meant to do that!\" shouts somebody inside, not sounding sure."]); s("|hue=100", 21, 24, 5, knock=["*Wind chimes made of spoons. Somebody has very few spoons left."])
+    h(TILE + "|roof=8a7a68,wall=c8c0b0", 24, 30, 4, room="cheese"); s("|hue=40", 33, 26, 4, knock=["*A shack full of birds. Not cages. The birds just like it here."]); s("|hue=250,wall=e8d0c8", 40, 26, 4, knock=["*\"Password?\" says a voice. Lee thinks. \"Please?\" \"...That's never the password, but it's nice you asked.\""]); h(H2 + "|hue=170,wall=cdbca4", 34, 31 - 1, 4, knock=["*Half a house. The other half fell off, years ago. The front half is doing fine."])
+    m.prop("made/barrels", 19, 23, 1.8, solid=1); m.prop("made/crates", 41, 30, 2, solid=2); m.prop("made/lantern", 13, 24, 1); m.prop("made/lantern", 19, 29, 1); m.prop("made/lantern", 32, 27, 1); m.prop("made/lantern", 27, 20, 1); m.hang("made/washing:12", 9, 22, 4.6, 1.8); m.hang("made/washing:13", 32, 22, 4.6, 1.8)
+    m.dots("R", (3, 28), (44, 23), (6, 29)); m.dots("T", (12, 22), (43, 21)); [m.prop("made/planter", *a, 1) for a in ((7, 27), (20, 28), (22, 28))]
+
+    C.room("boatshed", "Nima's Boat Shed", ["x_kkk_xx_", "_________", "__ssss___", "_________", "x_______t", "_________"]); C.room("harbour", "The Harbour Office", ["kk_k_kk", "_______", "__ttt__", "_______", "m_____x", "_______"])
+    C.room("tinker", "Granny Wangmo's Workshop", ["kxk_kk", "______", "_tt__x", "______", "x_____"]); C.room("cheese", "The Cheese Cellar", ["kk_kk", "_____", "_xx_x", "_____", "_____"])
+    P = C.person
+    P("pilot", DK, 13, 8, "cs-racer", "Pilot Sangay", ["The balloon's full of hot air. Hot air spreads out, so it weighs less than the cold air round it, and up she goes!", "To come down, you let it cool. Or you hit something. I like the first way."])
+    P("lobsang", DK, 25, 8, "cs-smith", "Big Lobsang", ["Pulleys! Loop the rope round two wheels, and you only pull half as hard. But you have to pull twice as far.", "You never get something for nothing. Except this hat. I found this hat."])
+    P("lobsang2", DK, 27, 14, "cs-docker1", "Little Lobsang", ["I'm Little Lobsang. She's Big Lobsang. Yes, I'm taller. I was here SECOND."])
+    P("wind", DK, 43, 4, "cs-man3", "Tandin the wind-watcher", ["See the long sock on the pole? When it hangs down, no wind. When it stands straight out, stay in bed.", "I name the winds. That one's Gerald. The cold one's Aunt Yangki. You don't argue with Aunt Yangki."])
+    P("fisher", DK, 21, 2, "cs-elder", "Old Kinley, who fishes in the clouds", ["Shh. Thirty years I've fished off this pier.", "L:In the CLOUDS? What have you caught?", "Two hats, a kite, one very surprised goose, and a cold."])
+    P("porter", DK, 8, 14, "cs-docker2", "Porter Dawa", ["Everything in this city goes up or down on somebody's back. Usually mine."])
+    P("swift", DK, 24, 22, "cs-kid1", "Sherab", ["Those little black birds are swifts. They can stay up in the air for months. They even SLEEP up there.", "I tried sleeping standing up. I fell in the soup."], warm=True)
+    P("under", DK, 13, 28, "cs-gran1", "Auntie Seldon of the Undercliff", ["People upstairs say, \"Poor you, living under the city.\" I say, \"Poor YOU. Your floor is my roof, and I've got the better view.\""])
+    P("bridge", DK, 33, 29, "cs-girl1", "Yeshey, who mends the bridges", ["A rope bridge should wobble. If it wobbles, it's bending. It's the ones that can't bend that snap.", "Jump on it! Go on! ...Not YOU, dog."])
+    P("goatd", DK, 40, 22, "cs-goat", "A goat who is not the Deputy Mayor", ["*This goat has no sash. It looks at Lee as if to say: I ran against her. It was very close."], warm=True)
+    P("nima", "in:boatshed", 5, 1, "cs-woman2", "Nima the boat-builder", ["Every plank overlaps the next one, like the tiles on a roof. Keeps the weather out and the biscuits in.", "This one's called the Second Try. Don't ask about the first one."])
+    P("master", "in:harbour", 3, 1, "cs-gran3", "Harbour-mistress Dechen", ["Sixteen boats in, fifteen boats out. That's a good day. Yesterday it was sixteen in and seventeen out, and I'm still very worried."])
+    P("tinker", "in:tinker", 3, 1, "cs-woman3", "Granny Wangmo the tinker", ["Broken? Lovely! A thing that works never teaches you anything. A broken one shows you all its secrets.", "L:That's what my shed is for!", "*They look at each other the way two people do when they both own too many screwdrivers."])
+    P("cheese", "in:cheese", 2, 1, "cs-man2", "Chogyal the cheese-keeper", ["Yak cheese, dried by the fire till it's as hard as a stone. You don't bite it. You keep it in your cheek and wait.", "This bit? I started it on Monday."])
+    C.shop("gl-tinker", "tinker", "Granny Wangmo's Workshop", "If it's broken, she's got two of it.", [["salve", 15], ["gl-spring", 28], ["gl-magnet", 42], ["gl-copper", 58], ["gl-windcup", 50], ["up:1", 24]], "Granny Wangmo sells springs, magnets, and a thing for catching wind, and she'll tune up Lee's wrench.")
+    C.board("board4", DK, 32, 14, ["*DEPARTURES: The Tea Boat. The Post Boat. The Other Tea Boat.", "*LOST: one yak. Brown. Large. Enjoys company. See Grandmother Pem in the market.", "*PLEASE do not feed the clouds."])
+    C.find("pier", DK, 9, 1, "*Right at the end of the first pier, tied to a post by a bit of blue string and hanging out over nothing: a purse. Lee pulls it up, very, very slowly.", 45)
+    C.find("cave", DK, 25, 17, "*A little cave in the foot of the cliff. It's dry, and dark, and at the back there's a chest with a painted cloud on the lid.", 60, "cs-chest", "A chest in the cave")
+    C.find("warehouse", DK, 29, 10, "*Between two warehouses, behind a coil of rope, somebody has dropped a honey salve. It's rolled there all by itself. It looks quite proud.", "salve")
+    C.find("undershack", DK, 13, 30, "*Under the swaying shack, in the space between its legs, a chest is hanging on a hook. It sways too. It's meant to do that.", 40, "cs-chest", "A hanging chest")
+    C.find("farpier", DK, 32, 1, "*Caught on a nail at the end of the pier, a paper bag from the Dumpling Kitchen. Two momos. The clouds haven't got them yet.", "momo")
+    C.find("lastledge", DK, 43, 30, "*The very last ledge in the city. After this there's only sky. Somebody has scratched on the rock: I GOT THIS FAR. Under it, a little pile of coins, for whoever gets this far too.", 55)
+    C.find("cellar", "in:cheese", 4, 4, "*Behind the oldest cheese there's a gap, and in the gap, something shiny.", 20)
+
+
+def quests(C):
+    # ---- the thief of hats: a chase over the roofs ----
+    C.hat("cs-fox", "Choden's best red hat (a little bit chewed)", "Cloudspire, the thief of hats")
+    monkey = dict(look="cs-thief", name="The thief")
+    C.quest("csthief", "The thief of hats", "choden", ["STOP! THIEF! My best red hat! It took me a MONTH!", "*Something small with a stripy tail goes hopping along the roof above the tea stall. It is wearing a very good hat.", "It's that monkey again. It never even PAYS. You've got quick feet. Will you catch it?"],
+        [dict(todo="Catch the thief monkey. It's by the tea stalls on the middle step of the market.", at=(MK, 9, 14), talk=["*The monkey is sitting on an awning, wearing the hat, eating somebody's apricot. It looks at Lee. It looks at Charlee.", "C:Wuff.", "*It puts its thumb on its nose, takes three huge jumps from roof to roof, and is gone. South. Down towards the Weavers' Quarter."], **monkey),
+         dict(todo="The monkey went over the roofs to the Weavers' Quarter. Look among the washing lines.", at=(WV, 11, 18), talk=["*There it is, swinging on a washing line between two enormous pairs of pants."], **monkey, ask=("How does Lee get close?", "Sit down, yawn, and look at something else", ["Run at it, shouting", "Do a monkey impression"],
+              ["*Lee sits down. He yawns. He finds a beetle very interesting indeed.", "*The monkey can't bear it. It creeps closer. And closer. It taps Lee on the head... then snatches his biscuit and swings away, laughing, towards the docks.", "L:Hey! Now it's got a hat AND a biscuit."], "*The monkey thinks this is the best game ever. It hangs upside down, just out of reach, and waits to see what Lee will do next.")),
+         dict(todo="The monkey swung off to the Cloud Docks. Something's sitting by the cranes.", at=(DK, 17, 7), talk=["*The monkey has run out of city. There's nothing in front of it but sky. It hugs the hat and looks very small.", "L:You don't want the hat, do you? You want a swap.", "*Some monkeys really do steal things so that people will swap them for food. Clever, really.", "*Lee holds out an apricot. The monkey thinks. It holds out the hat. They both let go at exactly the same time.", "*Then it pats Charlee on the nose and strolls off, like someone who's had a very good day at work."], **monkey)],
+        ["My HAT! You... you SWAPPED for it? In all these years I never once thought of asking it what it wanted.", "*She turns the hat round. There's a bite out of the brim.", "I can't sell this now. Take it. Don't you know somebody very small who likes hats?"], [60, "hat.cs-fox"],
+        ["I leave an apricot on the roof every morning now. Haven't lost a hat since."], yes="I'll catch it!")
+
+    # ---- the map in three pieces; Tsering joins ----
+    C.recruit("tsering", "Tsering", "Map-maker", "back", ["r.orders", "r.sling"], "scout", "cs-tash", ("scholar", ["wits"], ["might"]))
+    P = C.person("tsering", "in:maps", 5, 3, "cs-tash", "Tsering the map-maker", ["A map is a promise. It says: somebody has been here before you, and they came back to tell you about it."])
+    C.quest("csmap", "The map in three pieces", "tsering", ["Mind the floor, it's drying. The FLOOR is drying. I ran out of paper.", "My great-grandmother drew a treasure map of this city. Then her three children had a row about it, and tore it in three.", "One bit went to the weavers. One went up to the monastery. One went down to the docks. I can read any map in the world, but only if it's all in one place."],
+        [dict(todo="Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.", parts=[
+            dict(at=(WV, 36, 26), look="glint", name="Something papery", talk=["*Somebody has used a very old bit of paper to stop a loom from wobbling. It's got half a compass on it. Lee swaps it for a folded leaf."]),
+            dict(at=(HT, 30, 27), look="glint", name="Something papery", talk=["*A crow has lined its nest with it. Lee asks nicely. The crow holds out for Lee's shiniest button."]),
+            dict(at=(DK, 28, 21), look="glint", name="Something papery", talk=["*Wrapped round a very old, very hard bit of cheese. The map part has survived. So has the cheese. Nothing could hurt that cheese."])]),
+         dict(todo="Take the pieces to Tsering in the Folded Map (the market, middle step, on the right).", who="tsering", talk=["Oh! Oh, look at it! Hold that corner. No, that's my sleeve.", "The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper."],
+              ask=("\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"", "It's very steep there", ["It's very flat there", "It's very old there"], "Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!", "Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?")),
+         dict(todo="Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end.", at=(DK, 43, 24), look="glint", name="X marks the spot", talk=["*Charlee digs. Lee digs. Clunk.", "*It's a little tin box. Inside: a lens in a brass ring, some old coins, and a letter in three different kinds of handwriting.", "*\"Sorry about the map.\" \"No, I'M sorry.\" \"I'm sorriest. Whoever finds this: share it. We should have.\""])],
+        ["They said sorry. All three of them. And nobody ever knew.", "*Tsering reads it twice. Then she blows her nose on something that turns out to be the north coast.", "The lens is yours. It's a map-maker's loupe. And half the coins. We're sharing, remember."], [100, "gl-loupe"],
+        ["I've drawn the whole city now. The Weavers' Quarter took nine goes and I cried twice."], yes="I'll find the pieces", recruit="tsering",
+        join="A lighthouse full of people who go off the edge of the map? I've been waiting for that my whole life. Let me get my pens.", join_later=["If you ever have a place of your own that needs maps, come and find me. I travel light. I travel with nine bags, but they're light."])
+
+    # ---- the ghost in the bell tower; Dema joins ----
+    C.recruit("dema", "Dema", "Bell-ringer", "back", ["r.jingle", "r.tonic"], "teach", "cs-dema", ("singer", ["presence"], ["might"]))
+    C.quest("csbell", "The ghost in the bell tower", "dema", ["Shh. Listen. I ring the bell three times a day. But lately it hums on its own. At night. With nobody there.", "The little monks say it's a ghost. I'm not scared. I just don't go in any more. Or near it. Or look at it.", "You like finding things out, don't you? Would you... look at it for me?"],
+        [dict(todo="Look inside the bell tower (top right of Monastery Heights).", at=("in:bell", 2, 1), look="glint", name="The great bell", talk=["*The bell is taller than Lee. It's dark and still. Then, very quietly, with nobody touching it...", "*Hhhmmmmmmmmmmmmm.", "*All the hairs stand up on Lee's arms. Charlee goes and stands behind Lee. Lee goes and stands behind Charlee.", "L:Right. Clues. There's a gap in the shutters. The bell isn't moving, but if I put my hand on it, it's buzzing.", "L:I need to know what the wind was doing. And I need to know about big low notes."]),
+         dict(todo="Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).", parts=[
+            dict(who="wind", talk=["The nights the bell hummed? Let me look at my sock book. Tuesday: Aunt Yangki, from the east. Thursday: Aunt Yangki. Saturday: Aunt Yangki.", "L:So it only hums when the wind comes from the east.", "She does like to be noticed."]),
+            dict(who="horns", talk=["Try something. I'll play one note, and you watch that little cup on the shelf.", "*BWOOOOM. All by itself, across the room, the cup begins to buzz.", "Everything has its own note. Play that note, even far away, and the thing will start to sing along. It can't help it."])]),
+         dict(todo="Go back to the great bell and work it out.", at=("in:bell", 2, 1), look="glint", name="The great bell", talk=["*Hhhmmmmm. An east wind whistles past the gap in the shutters."],
+              ask=("What's the ghost?", "The wind, blowing across the gap like a breath across a bottle", ["A real ghost, with a cold", "Somebody hiding in the bell"], ["L:Blow across the top of a bottle and it goes hooo. The wind's doing that to the whole TOWER.", "L:And the hooo is just the same note as the bell. So the bell sings along!", "*Lee stuffs his scarf into the gap. The humming stops. He takes it out. Hhhmmm. In. Nothing. Out. Hhhmmm.", "*He may do this for slightly longer than he needs to."], "*Lee thinks about that. But it only happens when the wind's in the east. And the bell buzzes with nobody touching it. What else makes a low hooo?"))],
+        ["It's the WIND? It's just my bell, singing along?", "*She goes right up to the tower, and puts both hands on the wall, and listens. She's smiling.", "Don't block it up. I like it now. It was never a ghost. It was a duet."], [70, "gl-bellbead"],
+        ["The little monks come and listen every windy night now. We bring cushions."], yes="I'll go and look", recruit="dema",
+        join="You need a bell for foggy nights, up at your lighthouse. And you need somebody who isn't afraid of the dark any more. That's me.", join_later=["If you ever live somewhere with a bell, I'd like to come and ring it."])
+
+    # ---- the lost yak ----
+    C.person("pem", MK, 6, 30, "cs-gran2", "Grandmother Pem", ["I've got eleven yaks. I used to have twelve, but I count better now."])
+    C.quest("csyak", "Has anyone seen Dumpling?", "pem", ["Have you seen a yak? Brown. Big. Kind eyes. Answers to Dumpling.", "She's not run away. She's just... friendly. She wanders in, and people are too polite to say anything."],
+        [dict(todo="Ask Auntie Chimi at the tea stall if she's seen a yak.", who="chimi", talk=["A yak? Is that what that was? I thought it was a very quiet lady in a coat.", "Drank a whole bucket of tea and didn't pay. Then off down the stairs to the Weavers' Quarter."]),
+         dict(todo="Ask the washerwoman in the Weavers' Quarter.", who="wash", talk=["Oh, I've seen her! She ate four socks, a curtain, and the left half of my husband's trousers.", "Then she heard the big horns up at the monastery. Her ears went up, and off she trotted. Went right up the pilgrim stair, like a person."]),
+         dict(todo="Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.", at=("in:greathall", 1, 3), look="cs-yak", name="Dumpling the yak", talk=["*Among the cushions, with her eyes shut and her legs folded, sits an enormous yak.", "*Lee looks at Brother Rinchen. Brother Rinchen puts a finger to his lips.", "*\"She came on Tuesday,\" he whispers. \"We thought she was a visitor with a lot of hair. She has not moved for three days. She is the best in the class.\"", "L:Dumpling? Pem's got your dinner.", "*One eye opens. The best pupil in the monastery gets up, bows, and follows her nose home."])],
+        ["DUMPLING! Oh, you big hairy pudding, where have you BEEN?", "L:She's been meditating. The monks say she's very good at it.", "*Dumpling breathes out, slowly. She does look wiser. She also looks like she's eaten a curtain."], [50, "buttertea"],
+        ["She goes up to the monastery on Tuesdays now. They've given her a cushion. Well. Nine cushions."], yes="I'll find her")
+
+    # ---- the porter's parcels: a way to see the whole city ----
+    C.quest("csparcel", "Three parcels and a bad knee", "porter", ["Ow, ow, ow. It's my knee. It's these stairs. There are four thousand and six, and I've met all of them.", "Three parcels left, and they're all over the city. Would you? Young knees are a wonderful thing."],
+        [dict(todo="Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights).", parts=[
+            dict(who="innkeep", talk=["For me? Ooh. *She rips it open.* Earplugs! Forty pairs! Now we can put guests in the room with THE BED."]),
+            dict(who="loomer", talk=["At last! Red thread, from the dyers down the valley. Do you know we've been weaving a sunset with no red in it? It looked like a puddle."]),
+            dict(who="cookm", talk=["My new spoon! *It is as tall as Lee.* The old one fell in the soup. We never found it. The soup's been a bit woody."])])],
+        ["All three? Already? And you're not even puffing!", "Here. Half of what I'd get. And a tip, from an old porter: up is hard on the lungs, down is hard on the knees, and biscuits help with both."], [55, "momo"],
+        ["The knee's much better, thank you. It's the other one now."], yes="Give them here")
+
+    # ---- the green that wouldn't ----
+    C.quest("csdye", "The missing green", "dyer", ["Disaster! The festival flags need green, and my green pot's gone off. It smells like a frog's birthday.", "I've plenty of blue. But I need something else to go with it. Bright petals, fresh picked. They grow in Sister Choki's garden, up at the monastery."],
+        [dict(todo="Fetch bright petals from the garden on Monastery Heights.", who="nun", talk=["Petals for the dyer? Of course. Take the marigolds that have finished with the bees. Ask them first.", "*Lee asks the marigolds. They don't say no. He fills his pockets with yellow."]),
+         dict(todo="Take the petals back to Master Phuntsho in the dye yard.", who="dyer", talk=["You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think."],
+              ask=("Which pot should the yellow cloth go into next, to make it green?", "The blue one", ["The red one", "The green one, but quickly"], ["*In goes the yellow. Up comes... green. A big, bright, frog-free green.", "Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway."], "Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?"))],
+        ["Every green flag on this mountain, you made that. You can tell people.", "And have this. It got splashed. Every colour at once. I could never do it again if I tried."], [40, "gl-splashscarf"],
+        ["Ooh! Look at that blue go. ...Sorry. I never get tired of it."], yes="I'll get the petals")
+
+
+# how the old town's finished painting is joined to the city: <venv>/python tools/godlee/cities.py join cloudspire
+JOIN = [dict(mid=CS, ways=[(17.0, 18.15, 27.9, 18.95), (26.1, 18.2, 27.9, 20.1)], src=(16.3, 19.1, 17.0, 21.6), stairs=[(26, 20, 28, 23.0)],
+             things=[("made/lantern", 24.9, 20.3, 1), ("made/lantern", 28.1, 20.3, 1), ("made/gatebeam", 24.2, 18.2, 5.6)])]

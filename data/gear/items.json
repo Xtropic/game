@@ -88,6 +88,18 @@
       "who": "one",
       "battle": true,
       "text": "Mrs Haddock's. It's been in her boot all week. Thrown in a fight."
+    },
+    "momo": {
+      "who": "one",
+      "name": "Steamed momo",
+      "heal": 0.35,
+      "text": "A fat little dumpling, pinched shut in eighteen pleats. Somebody counted."
+    },
+    "buttertea": {
+      "who": "one",
+      "name": "Butter tea",
+      "heal": 0.3,
+      "text": "Tea, salt and yak butter. It tastes like soup in disguise, and warms you right down to your socks."
     }
   }
 }

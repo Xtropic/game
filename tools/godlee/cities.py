@@ -1,0 +1,312 @@
+"""God Lee's cities and towns: the shared kit (Mathew 2026-12-21: "Every town appears to be a one screen town... Where are
+all the cities??"). One place is one content file; this file draws its maps, wires its doors, people, finds and quests, and
+stops the build if anything can't be reached.
+
+HOW TO ADD A CITY OR TOWN
+  1. Write tools/godlee/city_<id>.py with one function, build(C). It is found by its name: there is nothing else to wire.
+     city_cloudspire.py is the worked example. A city is about four districts of 48 x 34 tiles, a medium town one or two.
+  2. C.place("clanghammer", "Clanghammer", land="clanghammer", region="clang")   land: whose music plays (src/ui/mapFog.ts
+     SECTIONS ids); region: which walls the rooms get (collage.py). Call it first.
+  3. For each district:  m = C.district("gl-ch-yards", "The Hammer Yards", 48, 34, start=(24, 3))   then draw on it:
+       m.land(...)  m.rect(...)  m.put(...)          ground, by letter (LETTERS below)
+       m.house("cloudspire/cut_house1|wall=f0c878", x, y, w, door=.69, room="bakery")   y is the row its door is in
+       m.house(..., knock=["Nobody in."])            a door with no room behind it says something instead
+       m.prop("made/crates", x, y, 2)   m.hang("made/washing:3", x, y, 5)   things that block, and things hung overhead
+       m.exit([(x, y), ...], "gl-other", tx, ty, "down")    a way out (add the way back on the other map too)
+     Pictures are named in cityart.py. Joining an existing map: C.patch("gl-clanghammer", {(x, y): "exit"}) then C.way(...).
+  4. C.room("bakery", "The bakery", [plan rows]) for each room (letters as in interiors.py), C.person(...), C.find(...),
+     C.board(...), C.wild(...), C.shop(...), C.quest(...), C.recruit(...), C.hat(...). Each says how below. FOLK
+     lists its townsfolk's looks: {"cs-monk": dict(of="rc-lungten", hue=28), ...} (cityart.people).
+     In people's lines, "text" is spoken by them, "*text" is narration, "L:text" is Lee, "C:text" is Charlee; a dict is a story step.
+  5. python3 tools/godlee/part1.py                      writes the maps and the story, and checks the place is sound
+     <venv>/python tools/godlee/cities.py people <id>   dresses its townsfolk (once, or when FOLK changes)
+     <venv>/python tools/godlee/collage.py <map ids>    paints it (QC=<folder> also gets small pictures to look at)
+     <venv>/python tools/godlee/cities.py join <id>     paints new paths and stairs onto a finished painting (the file's JOIN list);
+                                                        a map marked "interim" in painted/index.json is just repainted with collage.py
+     npx vitest run tests/unit/cities.test.ts           the same checks on what the game really loads
+     tests/e2e/city.mjs                                 walks it in a real browser (CITY=<id>)
+
+Rules: every fact true; nothing hints at what comes later; family never fight; no two houses alike side by side; what
+lies round the edge is what is really outside the place (fill="cloud" only for sky places, else "water", "sand"...).
+"""
+import glob, importlib, json, math, os, random, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "..", "..", "data"); MAPS = os.path.join(DATA, "maps")
+LETTERS = {"~": "cloud", "-": "water", ",": "grass", ".": "path", ":": "cobble", "_": "plank", "b": "bridge", "s": "steps", "e": "exit", "d": "door", "H": "roof", "h": "wall", "S": "stonewall",
+           "c": "cliff", "R": "rock", "m": "flowers", "f": "fence", "p": "flag", "x": "crate", "T": "tree", "P": "pines", "L": "stall", "y": "hay", "F": "campfire", "%": "sand", "*": "snow", "i": "ice", "o": "cavefloor", "G": "gate"}
+KIND = {v: k for k, v in LETTERS.items()}
+WALK = {"grass", "path", "cobble", "plank", "bridge", "steps", "exit", "door", "flowers", "flag", "sand", "snow", "cavefloor"}  # src/world/map.ts: not solid
+
+
+class District:
+    """One map being drawn. Rows run down, x runs across; every tile is a letter from LETTERS."""
+    def __init__(s, C, id, name, w, h, start, fill="cloud", music="town", px=72, grade=None, cliff=2.2, **art):
+        s.C, s.id, s.name, s.w, s.h, s.start, s.music = C, id, name, w, h, start, music
+        s.g = [[KIND[fill]] * w for _ in range(h)]; s.items, s.covered, s.doors, s.sideways = [], [], [], []
+        s.art = dict(region=C.region, px=px, grade=grade or {}, cliff=cliff, **art)
+
+    def put(s, x, y, c): assert 0 <= x < s.w and 0 <= y < s.h, (s.id, x, y); s.g[y][x] = c
+    def rect(s, x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1): s.put(x, y, c)
+    def dots(s, c, *at):
+        for x, y in at: s.put(x, y, c)
+    def land(s, x0, y0, x1, y1, c, wob=1.2, seed=1):
+        """A piece of ground with a wandering edge and rounded corners."""
+        r = random.Random(seed); a = [r.uniform(0, 6.3) for _ in range(4)]; cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + .6, (y1 - y0) / 2 + .6
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if abs((x - cx) / rx) ** 7 + abs((y - cy) / ry) ** 7 < 1 and x >= x0 + wob * (1 + math.sin(y * .7 + a[0])) / 2 and x <= x1 - wob * (1 + math.sin(y * .6 + a[1])) / 2 and y >= y0 + wob * (1 + math.sin(x * .5 + a[2])) / 2 and y <= y1 - wob * (1 + math.sin(x * .55 + a[3])) / 2: s.put(x, y, c)
+    def wall(s, x0, y0, x1, y1):
+        """A retaining wall, wherever there's ground to hold up."""
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if LETTERS[s.g[y][x]] in WALK: s.put(x, y, "S")
+    def stairs(s, x0, y0, x1, y1, across=False):
+        s.rect(x0, y0, x1, y1, "s")
+        if across: s.sideways.append([x0, y0, x1, y1])
+
+    def _cover(s, x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                assert LETTERS[s.g[y][x]] in WALK - {"door", "exit"}, (s.id, "something is already at", x, y, LETTERS[s.g[y][x]]); s.put(x, y, c); s.covered.append([x, y])
+
+    def house(s, pic, x, y, w, door=.5, deep=3, room=None, knock=None, flip=False, wide=1.05, dy=.12):
+        """A building w tiles wide whose front row is y. door: where its door is painted, as a share of the width."""
+        if flip: pic += ("," if "|" in pic else "|") + "flip=1"; door = 1 - door
+        s._cover(x, y - deep + 1, x + w - 1, y, "H"); dx = min(x + w - 1, max(x, int(x + w * door)))
+        for i in range(w): s.put(x + i, y, "h")
+        near = [i for i in s.items if i.get("house") and abs(i["y"] - y) < 4 and abs((i["x"] + i["w"] / 2) - (x + w / 2)) < (i["w"] + w) / 2 + 4]
+        assert all(i["pic"].split(",flip")[0] != pic.split(",flip")[0] for i in near), (s.id, "two houses alike side by side", x, y)
+        s.items.append(dict(pic=pic, x=round(x + w / 2 - w * wide / 2, 3), y=y, w=round(w * wide, 3), dy=dy, house=True))
+        assert room or knock, (s.id, "a house needs a room or a knock", x, y); s.put(dx, y, "d"); s.doors.append((dx, y))
+        if room: s.C.doors[room] = (s.id, dx, y)
+        else: s.C.G["steps"].append({"map": s.id, "at": [dx, y], "do": s.C.lines(None, knock)})
+        assert y + 1 < s.h and LETTERS[s.g[y + 1][dx]] in WALK, (s.id, "nothing to stand on at the door", dx, y); return dx, y
+
+    def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12):
+        """A thing standing on tiles x.. along row y (its foot). solid: how many tiles it blocks across (0: walk through it)."""
+        n = max(1, round(w)) if solid is None else solid
+        if n: s._cover(int(x), y - deep + 1, int(x) + n - 1, y, "L")
+        s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy))
+    def hang(s, pic, x, y, w, up=1.6):
+        """Hung overhead across the way: people pass under it. y is the row it hangs over; up, how high."""
+        s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=-up, hang=True))
+
+    def exit(s, at, to, tx, ty, face="down"):
+        for x, y in at: s.put(x, y, "e"); s.C.way(s.id, x, y, to, tx, ty, face)
+
+    def write(s):
+        rows = ["".join(r) for r in s.g]; used = sorted(set("".join(rows)))
+        m = {"id": s.id, "name": s.name, "music": s.music, "legend": {c: LETTERS[c] for c in used}, "rows": rows, "entities": [{"id": "start", "kind": "spawn", "x": s.start[0], "y": s.start[1]}]}
+        with open(os.path.join(MAPS, s.id + ".json"), "w") as f: json.dump(m, f, indent=1); f.write("\n")
+        s.art.update(covered=s.covered, sideways=s.sideways, items=[{k: v for k, v in i.items() if k != "house"} for i in s.items])
+
+
+COLD = ["Oh. It's you. We heard what you did.", "I've nothing to say to you today.", "You were our friend. That's the hard part.", "We're busy."]
+
+
+class City:
+    def __init__(C, G, id):
+        C.G, C.id = G, id; C.S, C.actors, C.steps, C.cast = (G[k] for k in ("S", "actors", "steps", "cast"))
+        C.maps, C.rooms, C.doors, C.hats, C.quests, C.finds, C.folkids, C.froms, C.cold = {}, {}, {}, [], [], [], [], [], 0
+
+    def place(C, id, name, land, region, cold=None): C.pid, C.name, C.landid, C.region, C.coldlines = id, name, land, region, cold or COLD
+    def district(C, id, name, w=48, h=34, start=(1, 1), **kw): C.maps[id] = District(C, id, name, w, h, start, **kw); return C.maps[id]
+
+    def lines(C, who, talk):
+        say, n = C.G["say"], C.G["n"]; out = []
+        for t in talk if isinstance(talk, list) else [talk]:
+            if isinstance(t, dict): out.append(t)
+            elif isinstance(t, list): out += C.lines(who, t)
+            elif t[0] == "*": out.append(n(t[1:]))
+            elif t[:2] == "L:": out.append(say(C.G["LEE"], t[2:]))
+            elif t[:2] == "C:": out.append(say(C.G["CHARLEE"], t[2:]))
+            else: out.append(say(who, t) if who else n(t))
+        return out
+
+    # ---------------- ways ----------------
+    def way(C, m, x, y, to, tx, ty, face="down"): C.steps.append({"map": m, "at": [x, y], "do": [C.G["goto"](to, tx, ty, face)]})
+    def patch(C, m, tiles):
+        """Changes tiles of a map drawn elsewhere (maps.py): {(x, y): kind}. Repaint that map afterwards."""
+        p = os.path.join(MAPS, m + ".json"); d = json.load(open(p)); rows = [list(r) for r in d["rows"]]
+        for (x, y), kind in tiles.items():
+            c = next((k for k, v in d["legend"].items() if v == kind), None)
+            if not c: c = next(k for k in KIND[kind] + "0123456789" if k not in d["legend"]); d["legend"][c] = kind
+            rows[y][x] = c
+        d["rows"] = ["".join(r) for r in rows]
+        with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
+        if m not in C.froms: C.froms.append(m)
+
+    # ---------------- rooms ----------------
+    def room(C, id, name, plan, region=None, rest=False):
+        """A room behind the door of m.house(room=id). Its people: C.person(id, "in:<room id>", x, y, ...), counted inside the walls."""
+        import interiors
+        mid, ex, h = interiors.room(f"{C.pid}-{id}", name, region or C.region, plan, rest=rest); C.rooms[id] = (mid, ex, h, region or C.region)
+
+    def at(C, m, x, y): return (C.rooms[m[3:]][0], x + 1, y + 1) if m.startswith("in:") else (m, x, y)
+
+    # ---------------- people and things ----------------
+    def person(C, id, m, x, y, look, name, talk, when=None, warm=False):
+        """Someone who lives here. warm: they never turn cold when Lee marches on this land (animals, small children)."""
+        aid = f"{C.pid}-{id}"; C.cast[aid] = name; m, x, y = C.at(m, x, y); t = C.lines(aid, talk)
+        if not warm: t = [C.G["iff"]({"flag": f"kd.broken.{C.landid}"}, [C.G["say"](aid, C.coldlines[C.cold % len(C.coldlines)])], t)]; C.cold += 1
+        a = C.G["actor"](aid, m, x, y, look, t, when, name); C.actors.append(a); C.folkids.append(aid); return a
+
+    def thing(C, id, m, x, y, name, talk, look="glint", when=None):
+        """Something to look at."""
+        m, x, y = C.at(m, x, y); a = C.G["actor"](f"{C.pid}-{id}", m, x, y, look, C.lines(None, talk), when, name); C.actors.append(a); return a
+    def board(C, id, m, x, y, notices, pic="made/board"):
+        """A notice board two tiles wide; its notices are read one after another."""
+        C.maps[m].prop(pic, x, y, 2); return C.thing(id, m, x, y, "Notice board", notices)
+
+    def gives(C, gives):
+        """Steps for a reward: a number is coin; "salve", "momo", "gl-feather"... an item; "hat.<id>" a hat."""
+        out = []
+        for g in gives if isinstance(gives, (list, tuple)) else [gives]:
+            if isinstance(g, int): out += [{"pay": -g, "then": []}, C.G["toast"](f"Found: {g} coin")]
+            elif g.startswith("hat."): out += [C.G["sett"](**{g: True}), C.G["toast"](f"Hat found: {next(h['name'] for h in C.hats if 'hat.' + h['id'] == g)}")]
+            else: out += [{"add": {f"have.{g}": 1}}, C.G["toast"](f"Found: {C.itemname(g)}")]
+        return out
+    def itemname(C, g):
+        items = json.load(open(os.path.join(DATA, "gear", "items.json")))["items"]; f = json.load(open(os.path.join(DATA, "gear", "weapons.json")))["fittings"]
+        return (items.get(g) or f[g])["name"]
+    def find(C, id, m, x, y, text, gives, look="glint", name="Something glinting"):
+        """Something hidden, found once."""
+        flag = gives if isinstance(gives, str) and gives.startswith("hat.") else f"found.{C.pid}.{id}"
+        C.thing(f"find-{id}", m, x, y, name, [*C.lines(None, text), C.G["sett"](**{flag: True}), *C.gives(gives)], look, {"not": flag}); C.finds.append(flag)
+    def hat(C, id, name, where): C.hats.append(dict(id=id, name=name, **{"from": where}))
+
+    def item(C, id, **kw):
+        p = os.path.join(DATA, "gear", "items.json"); d = json.load(open(p)); d["items"][id] = dict(who="one", **kw)
+        with open(p, "w") as f: json.dump(d, f, indent=2, ensure_ascii=False); f.write("\n")
+    def charm(C, id, **kw):
+        p = os.path.join(DATA, "gear", "weapons.json"); d = json.load(open(p)); d["fittings"][id] = kw
+        with open(p, "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
+    def shop(C, id, who, name, note, wares, line):
+        """Makes person `who` a trader. wares: [[item, price], ...]."""
+        p = os.path.join(DATA, "towns", "shops.json"); d = json.load(open(p)); d["shops"][id] = dict(name=name, note=note, wares=wares)
+        with open(p, "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
+        a = next(a for a in C.actors if a["id"] == f"{C.pid}-{who}"); o = C.G["opt"]
+        a["talk"] = [C.G["choose"](line + " Buy something?", o("Look at what's for sale", [{"shop": id}]), o("Just chat", a["talk"]), o("Not now", []))]; a["trader"] = True
+
+    def wild(C, m, backdrop, level, kinds, kit="gl-spar3"):
+        """Wild critters to befriend, rustling somewhere on this map (critters.py picks the spot)."""
+        import critters; critters.SPOTS.append((m, backdrop, level, kinds, kit))
+
+    # ---------------- quests ----------------
+    def recruit(C, id, name, role, row, skills, job, look, arch, short=None):
+        """Someone who can join the lighthouse as a quest's reward (company.py's words for row, skills, job, arch)."""
+        import company
+        company.COMPANY[:] = [c for c in company.COMPANY if c["id"] != id] + [dict(id=id, name=name, role=role, row=row, skills=skills, job=job, look=look, join={"auto": {"flag": f"met.{id}"}})]
+        company.ARCH[id] = arch; C.cast[id] = name
+
+    def quest(C, id, name, giver, ask, steps, done, reward, after, yes="I'll help", recruit=None, join=None, join_later=None):
+        """An adventure. giver: a C.person id. ask: their lines, then Lee says yes or no. done: when Lee comes back. after: from then on.
+        steps, in order; each has todo="Find...", and is one of
+          dict(at=(map, x, y), look=, name=, talk=[...])          someone or something that turns up there while it's wanted
+          dict(who="person id", talk=[...])                       someone who lives here: they say this instead
+          dict(parts=[step, step, ...])                           several of those, in any order
+        any of them may have ask=(question, right, [wrong, wrong], right reply, wrong reply): only the right answer moves on.
+        recruit: they join the lighthouse at the end (line `join`); before Lee has one, they say `join_later` and wait."""
+        G, S = C.G, C.S; iff, sett, toast, opt, choose = (G[k] for k in ("iff", "sett", "toast", "opt", "choose")); q = lambda k: f"quest.{id}.{k}"
+        a = next(a for a in C.actors if a["id"] == f"{C.pid}-{giver}"); cid = a["id"]; gname = C.cast[cid]; gone = [f"recruited.{recruit}"] if recruit else []
+        def asked(who, st, then):
+            if "ask" not in st: return then
+            question, right, wrong, yes_, no_ = st["ask"]; os_ = [opt(right, C.lines(who, yes_) + then)] + [opt(w, C.lines(who, no_)) for w in wrong]; r = (len(right) + len(id)) % len(os_)
+            return [choose(question, *(os_[r:] + os_[:r]))]
+        for k, st in enumerate(steps, 1):
+            parts = st.get("parts", [st]); last = k == len(steps); nxt = f"Go back to {gname}." if last else steps[k]["todo"]
+            onward = [sett(**{q(k + 1): True}), toast(nxt)]
+            for j, p in enumerate(parts):
+                mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, [toast(f"That's one. {st['todo']}")])] if len(parts) > 1 else onward
+                stop = [q(k + 1)] + ([f"{q(k)}.{j}"] if len(parts) > 1 else [])
+                if "who" in p:
+                    b = next(b for b in C.actors if b["id"] == f"{C.pid}-{p['who']}")
+                    b["talk"] = [iff({"flag": q(k), "not": stop}, C.lines(b["id"], p["talk"]) + asked(b["id"], p, mine), b["talk"])]
+                else:
+                    m, x, y = C.at(*p["at"]); aid = f"q-{id}-{k}{'abcdef'[j] if len(parts) > 1 else ''}-find"; C.cast[aid] = p.get("name", "Someone"); speaks = aid if p.get("look", "glint") != "glint" else None
+                    C.actors.append(G["actor"](aid, m, x, y, p.get("look", "glint"), C.lines(speaks, p["talk"]) + asked(speaks, p, mine), {"flag": [q(k)], "not": stop + [f"recruited.{id}"]}, p.get("name", "Look here")))
+        joins = [G["say"](recruit, join), sett(**{f"met.{recruit}": True}), toast(f"{gname} joins the lighthouse! Menu > Party: choose who travels with Lee.")] if recruit else []
+        finish = C.lines(cid, done) + [sett(**{q("end"): True})] + C.gives(reward) + ([iff({"flag": "chair.nan"}, joins, C.lines(cid, join_later))] if recruit else [])
+        end = [iff({"flag": "chair.nan"}, joins, C.lines(cid, after))] if recruit else C.lines(cid, after)
+        busy = [toast(steps[-1]["todo"])]
+        for k in range(len(steps), 0, -1): busy = [iff({"flag": q(k)}, [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
+        start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
+        a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
+        if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}
+        C.quests.append(dict(id=id, name=name, giver=a["id"], steps=[s["todo"] for s in steps])); C.where = getattr(C, "where", {}); C.where[id] = (gname, a["map"])
+
+    # ---------------- the end ----------------
+    def write(C):
+        G = C.G; assert set(C.doors) == set(C.rooms), (C.pid, "doors without rooms, or rooms without doors", set(C.doors) ^ set(C.rooms))
+        for m in C.maps.values(): C.tidy(m); m.write()
+        for rid, (mid, ex, h, _r) in C.rooms.items():
+            dm, dx, dy = C.doors[rid]; C.way(dm, dx, dy, mid, ex, h - 2, "up"); C.way(mid, ex, h - 1, dm, dx, dy + 1, "down")
+        p = os.path.join(HERE, "interiors.json"); d = json.load(open(p)); d.update({mid: r for mid, _e, _h, r in C.rooms.values()})
+        with open(p, "w") as f: json.dump(d, f, indent=1)
+        with open(os.path.join(HERE, "city_art", C.pid + ".json"), "w") as f: json.dump({m.id: m.art for m in C.maps.values()}, f); f.write("\n")
+        C.check()
+        meta = dict(id=C.pid, name=C.name, land=C.landid, maps=list(C.maps), rooms=[r[0] for r in C.rooms.values()], hats=C.hats, quests=C.quests, finds=C.finds, people=C.folkids, **{"from": C.froms})
+        with open(os.path.join(DATA, "godlee", "cities", C.pid + ".json"), "w") as f: json.dump(meta, f, indent=1, ensure_ascii=False); f.write("\n")
+
+    def tidy(C, m):
+        """Odd corners nobody can reach (three tiles at most) get a crate; anything bigger is a mistake that check() reports."""
+        full = {(a["x"], a["y"]) for a in C.actors if a["map"] == m.id}; ok = {(x, y) for y in range(m.h) for x in range(m.w) if LETTERS[m.g[y][x]] in WALK and (x, y) not in full}
+        while ok:
+            part, todo = set(), [min(ok)]
+            while todo:
+                x, y = todo.pop()
+                if (x, y) in ok and (x, y) not in part: part.add((x, y)); todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+            ok -= part
+            if len(part) <= 3: [m.put(x, y, "x") for x, y in part]
+
+    def check(C):
+        """Every tile someone could stand on, every door, person and find can be walked to, with everybody standing in their place."""
+        maps = {m.id: [[LETTERS[c] for c in r] for r in m.g] for m in C.maps.values()}
+        for mid, *_ in C.rooms.values(): d = json.load(open(os.path.join(MAPS, mid + ".json"))); maps[mid] = [[d["legend"][c] for c in r] for r in d["rows"]]
+        for mid, g in maps.items():
+            here = [a for a in C.actors if a["map"] == mid]; full = {(a["x"], a["y"]) for a in here}; live = [(a["x"], a["y"]) for a in here if not a["id"].startswith("q-") and "found" not in str(a.get("when"))]; assert len(live) == len(set(live)), (mid, "two at one spot", sorted(live))
+            for st in C.steps:
+                g_ = next((d["goto"] for d in st["do"] if "goto" in d), None)
+                if g_ and g_["map"] == mid: assert (g_["x"], g_["y"]) not in full, (mid, "somebody stands where Lee arrives", g_)
+            ok = lambda x, y: 0 <= y < len(g) and 0 <= x < len(g[0]) and g[y][x] in WALK
+            todo = [(x, y) for y in range(len(g)) for x in range(len(g[0])) if g[y][x] == "exit"][:1]; seen = set(); assert todo, (mid, "no way in")
+            while todo:
+                x, y = todo.pop()
+                if (x, y) in seen or not ok(x, y) or (x, y) in full: continue
+                seen.add((x, y)); todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+            cut = [(x, y) for y in range(len(g)) for x in range(len(g[0])) if ok(x, y) and (x, y) not in seen and (x, y) not in full]
+            assert not cut or (mid not in C.maps and len(cut) < 3), f"{mid}: can't walk to {cut[:12]}\n" + C.show(mid, cut)
+            for a in here: assert any((a["x"] + dx, a["y"] + dy) in seen for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1))), f"{mid}: can't get to {a['id']} at {a['x']},{a['y']}\n" + C.show(mid, [])
+    def show(C, mid, cut):
+        if mid not in C.maps: return ""
+        g = [r[:] for r in C.maps[mid].g]
+        for a in C.actors:
+            if a["map"] == mid: g[a["y"]][a["x"]] = "@"
+        for x, y in cut: g[y][x] = "!"
+        return "   " + "".join(str(x % 10) for x in range(len(g[0]))) + "\n" + "\n".join(f"{y:2d} " + "".join(r) for y, r in enumerate(g))
+
+
+DONE = []
+def add(G):
+    """Called from part1.py after interiors: builds every city_*.py."""
+    for p in sorted(glob.glob(os.path.join(HERE, "city_*.py"))):
+        C = City(G, os.path.basename(p)[5:-3]); importlib.import_module(os.path.basename(p)[:-3]).build(C); C.write(); DONE.append(C)
+        print(f"{C.name}: {len(C.maps)} districts, {sum(len(m.doors) for m in C.maps.values())} buildings, {len(C.rooms)} rooms, {len(C.folkids)} people, {len(C.finds)} finds, {len(C.quests)} quests, {len(C.hats)} hats")
+
+
+def finish(G):
+    """Called from part1.py after quests: lists the cities' quests on the notebook's Favours page."""
+    p = os.path.join(DATA, "godlee", "favours.json"); d = json.load(open(p))
+    for C in DONE:
+        for q in C.quests: who, m = C.where[q["id"]]; d[q["id"]] = dict(name=who, where=json.load(open(os.path.join(MAPS, m + ".json")))["name"], steps=q["steps"], city=True)
+    with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["join"]:
+    import cityart
+    for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module("city_" + name).JOIN]
+if __name__ == "__main__" and sys.argv[1:2] == ["people"]:
+    import cityart
+    for name in sys.argv[2:]: folk = importlib.import_module("city_" + name).FOLK; cityart.people(folk); print(name, len(folk), "figures")
