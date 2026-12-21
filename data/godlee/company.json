@@ -478,7 +478,7 @@
    "r.steam"
   ],
   "job": "trade",
-  "look": "kid",
+  "look": "rc-beachkid",
   "short": "Hekla",
   "ask": "bb-kid",
   "arch": "talker",
@@ -499,7 +499,7 @@
    "r.roots"
   ],
   "job": "heal",
-  "look": "azar",
+  "look": "rc-roya",
   "short": "Gardener Roya",
   "ask": "gd-gardener",
   "arch": "healer",
@@ -518,7 +518,7 @@
    "r.frost"
   ],
   "job": "trade",
-  "look": "hettymum",
+  "look": "rc-saran",
   "short": "Old Saran",
   "ask": "fl-fish",
   "arch": "guardian",
@@ -537,7 +537,7 @@
    "r.jingle"
   ],
   "job": "cook",
-  "look": "granny",
+  "look": "rc-hesketh",
   "short": "Old Mother Hesketh",
   "ask": "or-bees",
   "arch": "healer",
@@ -558,7 +558,7 @@
    "r.shield"
   ],
   "job": "build",
-  "look": "fisher",
+  "look": "rc-pike",
   "short": "Farmer Pike",
   "ask": "or-farmer",
   "arch": "vanguard",
@@ -579,7 +579,7 @@
    "r.steam"
   ],
   "job": "build",
-  "look": "riveter",
+  "look": "rc-nell",
   "short": "Lock-keeper Nell",
   "ask": "lw-lock",
   "arch": "artisan",
@@ -598,7 +598,7 @@
    "r.tonic"
   ],
   "job": "teach",
-  "look": "fisher",
+  "look": "rc-lungten",
   "short": "Brother Lungten",
   "ask": "te-monk",
   "arch": "scholar",
@@ -619,7 +619,7 @@
    "r.kite"
   ],
   "job": "trade",
-  "look": "baker",
+  "look": "rc-sonam",
   "short": "Sonam",
   "ask": "te-picker",
   "arch": "skirmisher",
@@ -657,7 +657,7 @@
    "r.sling"
   ],
   "job": "scout",
-  "look": "kid",
+  "look": "rc-moss",
   "short": "Moss",
   "ask": "moss",
   "arch": "skirmisher",
@@ -679,7 +679,7 @@
    "r.dash"
   ],
   "job": "build",
-  "look": "fisher",
+  "look": "rc-haldis",
   "short": "Haldis",
   "ask": "haldis",
   "arch": "skirmisher",
@@ -698,7 +698,7 @@
    "r.sling"
   ],
   "job": "cook",
-  "look": "baker",
+  "look": "rc-crumb",
   "short": "Mrs Crumb",
   "when": {
    "flag": "met.crumb"
@@ -721,7 +721,7 @@
    "r.hammer"
   ],
   "job": "build",
-  "look": "sunny",
+  "look": "rc-clem",
   "short": "Clem",
   "when": {
    "flag": "met.clem"
@@ -742,7 +742,7 @@
    "r.hammer"
   ],
   "job": "craft",
-  "look": "riveter",
+  "look": "rc-tock",
   "short": "Tock",
   "when": {
    "flag": "met.tock"
@@ -788,7 +788,7 @@
    "r.dash"
   ],
   "job": "scout",
-  "look": "kid",
+  "look": "rc-flick",
   "short": "Flick",
   "when": {
    "flag": "met.flick"
@@ -811,7 +811,7 @@
    "r.tonic"
   ],
   "job": "teach",
-  "look": "hettymum",
+  "look": "rc-lhamo",
   "short": "Lhamo",
   "when": {
    "flag": "met.lhamo"
@@ -834,7 +834,7 @@
    "r.cannon"
   ],
   "job": "build",
-  "look": "greysailor",
+  "look": "rc-gale",
   "short": "Gale",
   "when": {
    "flag": "met.gale"
@@ -857,7 +857,7 @@
    "r.sling"
   ],
   "job": "scout",
-  "look": "kid",
+  "look": "rc-bjarki",
   "short": "Bjarki",
   "when": {
    "flag": "met.bjarki"
@@ -880,7 +880,7 @@
    "r.tonic"
   ],
   "job": "heal",
-  "look": "tidewhistler2",
+  "look": "rc-sigga",
   "short": "Sigga",
   "when": {
    "flag": "met.sigga"
@@ -901,7 +901,7 @@
    "r.orders"
   ],
   "job": "trade",
-  "look": "sunny",
+  "look": "rc-shirin",
   "short": "Shirin",
   "when": {
    "flag": "met.shirin"
@@ -922,7 +922,7 @@
    "r.roots"
   ],
   "job": "build",
-  "look": "fisher",
+  "look": "rc-kaveh",
   "short": "Kaveh",
   "when": {
    "flag": "met.kaveh"
@@ -945,7 +945,7 @@
    "r.sling"
   ],
   "job": "kith",
-  "look": "tidewhistler1",
+  "look": "rc-temur",
   "short": "Temur",
   "when": {
    "flag": "met.temur"
@@ -966,7 +966,7 @@
    "r.shield"
   ],
   "job": "teach",
-  "look": "scout",
+  "look": "rc-fenwick",
   "short": "Fenwick",
   "when": {
    "flag": "met.fenwick"
@@ -989,7 +989,7 @@
    "r.sling"
   ],
   "job": "build",
-  "look": "gloamguard",
+  "look": "rc-tam",
   "short": "Tam",
   "when": {
    "flag": "met.tam"
@@ -1036,7 +1036,7 @@
    "r.jingle"
   ],
   "job": "kith",
-  "look": "mo",
+  "look": "rc-mo",
   "short": "Mo",
   "ask": "hb-mo",
   "arch": "keeper",
@@ -1057,7 +1057,7 @@
    "r.speech"
   ],
   "job": "trade",
-  "look": "hettymum",
+  "look": "rc-peg",
   "short": "Peg",
   "ask": "q-peg",
   "arch": "talker",
@@ -1076,7 +1076,7 @@
    "r.patch"
   ],
   "job": "craft",
-  "look": "kid",
+  "look": "rc-fizz",
   "short": "Fizz",
   "ask": "q-fizz",
   "arch": "artisan",
@@ -1097,7 +1097,7 @@
    "r.cannon"
   ],
   "job": "craft",
-  "look": "tidewhistler2",
+  "look": "rc-oona",
   "short": "Oona",
   "ask": "q-oona",
   "arch": "artisan",

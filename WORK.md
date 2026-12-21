@@ -98,7 +98,8 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 Reports: god-lee-private/god-lee/audits/critters-NN/report.md. Builds: god-lee-private/builds/critters-NN/dist.
 - 21 Dec, round 00: baseline full critter audit, critter fun 4/10, NO-SHIP.
 - 21 Dec, round 01 (ROUND PASS, merged): critter card shows potential stars, drill points and room per attribute, moves, real fight level and health; trained grit adds health in battle; pens show the likely baby kind and stars; drill rows show what each drill can add; bred kinds fight with their families' moves (six new c.* moves); all 12 favourite treats offered; readable mix names; ledger keeps the highlighted row in view and is taller on TV; drills draw the critter's painting; 26 bred-kind paintings registered (tools/godlee/regcritters.py). Critter fun ~5/10.
-- Next: round 02 Critter Book (lore, personalities, backstories: Mathew 21 Dec), fight-level cap, kind names everywhere.
+- 21 Dec, round 02 (ROUND PASS): Critter Book ledger page (every kind: lore, true real-animal fact, where it lives, treat, moves; ??? hints where to look or what to breed); seven personalities that change fights and drills; backstories on the critter card; wild critters get a family move; fight level never above Lee; babies get pet names. Critter fun ~6/10.
+- Next: round 03 equipped critters (Mathew 21 Dec: no party place, equipped to an owner, fight in tandem, owner orders their moves; foes re-tuned), recut old paintings.
 
 ## Notes
 - MAC log, 21 Dec (branch mac/godlee, not yet published; round builds live in god-lee-private/builds/round-NN on the Mac):

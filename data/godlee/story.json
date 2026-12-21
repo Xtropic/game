@@ -3574,7 +3574,7 @@
    "map": "gl-blacksand",
    "x": 16,
    "y": 12,
-   "look": "kid",
+   "look": "rc-beachkid",
    "talk": [
     {
      "if": {
@@ -3774,7 +3774,7 @@
    "map": "gl-garden",
    "x": 13,
    "y": 12,
-   "look": "azar",
+   "look": "rc-roya",
    "talk": [
     {
      "if": {
@@ -4152,7 +4152,7 @@
    "map": "gl-frozenlake",
    "x": 14,
    "y": 10,
-   "look": "hettymum",
+   "look": "rc-saran",
    "talk": [
     {
      "if": {
@@ -4538,7 +4538,7 @@
    "map": "gl-orchard",
    "x": 6,
    "y": 13,
-   "look": "granny",
+   "look": "rc-hesketh",
    "talk": [
     {
      "if": {
@@ -4709,7 +4709,7 @@
    "map": "gl-orchard",
    "x": 13,
    "y": 7,
-   "look": "fisher",
+   "look": "rc-pike",
    "talk": [
     {
      "if": {
@@ -4851,7 +4851,7 @@
    "map": "gl-lowerworks",
    "x": 15,
    "y": 10,
-   "look": "riveter",
+   "look": "rc-nell",
    "talk": [
     {
      "if": {
@@ -5432,7 +5432,7 @@
    "map": "gl-terraces",
    "x": 22,
    "y": 13,
-   "look": "fisher",
+   "look": "rc-lungten",
    "talk": [
     {
      "if": {
@@ -5610,7 +5610,7 @@
    "map": "gl-terraces",
    "x": 10,
    "y": 16,
-   "look": "baker",
+   "look": "rc-sonam",
    "talk": [
     {
      "if": {
@@ -6627,7 +6627,7 @@
    "map": "gl-harbour",
    "x": 15,
    "y": 16,
-   "look": "mo",
+   "look": "rc-mo",
    "talk": [
     {
      "if": {
@@ -7412,7 +7412,7 @@
    "map": "gl-skyreef",
    "x": 15,
    "y": 8,
-   "look": "fisher",
+   "look": "rc-haldis",
    "talk": [
     {
      "if": {
@@ -7602,7 +7602,7 @@
    "map": "gl-skyreef",
    "x": 25,
    "y": 13,
-   "look": "kid",
+   "look": "rc-moss",
    "talk": [
     {
      "if": {
@@ -9041,7 +9041,7 @@
    "map": "gl-puddlebrook",
    "x": 10,
    "y": 7,
-   "look": "hettymum",
+   "look": "rc-peg",
    "talk": [
     {
      "if": {
@@ -9144,7 +9144,7 @@
    "map": "gl-lowerworks",
    "x": 17,
    "y": 9,
-   "look": "kid",
+   "look": "rc-fizz",
    "talk": [
     {
      "if": {
@@ -9305,7 +9305,7 @@
    "map": "gl-tidewhistle",
    "x": 19,
    "y": 17,
-   "look": "tidewhistler2",
+   "look": "rc-oona",
    "talk": [
     {
      "if": {
@@ -10438,7 +10438,7 @@
    "map": "gl-puddlebrook",
    "x": 29,
    "y": 13,
-   "look": "baker",
+   "look": "rc-crumb",
    "talk": [
     {
      "run": "story.crumb.0"
@@ -10511,7 +10511,7 @@
    "map": "gl-greyvillage",
    "x": 13,
    "y": 5,
-   "look": "sunny",
+   "look": "rc-clem",
    "talk": [
     {
      "run": "story.clem.1"
@@ -10582,7 +10582,7 @@
    "map": "gl-clanghammer",
    "x": 6,
    "y": 7,
-   "look": "riveter",
+   "look": "rc-tock",
    "talk": [
     {
      "run": "story.tock.2"
@@ -10724,7 +10724,7 @@
    "map": "gl-cloudspire",
    "x": 31,
    "y": 14,
-   "look": "kid",
+   "look": "rc-flick",
    "talk": [
     {
      "run": "story.flick.4"
@@ -10797,7 +10797,7 @@
    "map": "gl-cloudspire",
    "x": 13,
    "y": 10,
-   "look": "hettymum",
+   "look": "rc-lhamo",
    "talk": [
     {
      "run": "story.lhamo.5"
@@ -10870,7 +10870,7 @@
    "map": "gl-lighthouse",
    "x": 15,
    "y": 11,
-   "look": "greysailor",
+   "look": "rc-gale",
    "talk": [
     {
      "run": "story.gale.6"
@@ -10924,7 +10924,7 @@
    "map": "gl-lighthouse",
    "x": 7,
    "y": 9,
-   "look": "greysailor",
+   "look": "rc-gale",
    "talk": [
     {
      "run": "story.gale.7"
@@ -10978,7 +10978,7 @@
    "map": "gl-emberglen",
    "x": 28,
    "y": 12,
-   "look": "kid",
+   "look": "rc-bjarki",
    "talk": [
     {
      "run": "story.bjarki.8"
@@ -11030,7 +11030,7 @@
    "map": "gl-emberglen",
    "x": 15,
    "y": 8,
-   "look": "tidewhistler2",
+   "look": "rc-sigga",
    "talk": [
     {
      "run": "story.sigga.9"
@@ -11080,7 +11080,7 @@
    "map": "gl-sunmarch",
    "x": 20,
    "y": 8,
-   "look": "sunny",
+   "look": "rc-shirin",
    "talk": [
     {
      "run": "story.shirin.10"
@@ -11122,7 +11122,7 @@
    "map": "gl-sunmarch",
    "x": 11,
    "y": 13,
-   "look": "fisher",
+   "look": "rc-kaveh",
    "talk": [
     {
      "run": "story.kaveh.11"
@@ -11164,7 +11164,7 @@
    "map": "gl-frostmoor",
    "x": 25,
    "y": 11,
-   "look": "tidewhistler1",
+   "look": "rc-temur",
    "talk": [
     {
      "run": "story.temur.12"
@@ -11203,7 +11203,7 @@
    "map": "gl-lighthouse",
    "x": 26,
    "y": 11,
-   "look": "scout",
+   "look": "rc-fenwick",
    "talk": [
     {
      "run": "story.fenwick.13"
@@ -11236,7 +11236,7 @@
    "map": "gl-lighthouse",
    "x": 16,
    "y": 9,
-   "look": "gloamguard",
+   "look": "rc-tam",
    "talk": [
     {
      "run": "story.tam.14"
@@ -11482,7 +11482,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 1. Lee sees every foe's plan in every fight."
+       "text": "Level 1. Lee sees every foe's plan in every fight, and scouts warn of a march a day earlier."
       }
      ]
     },
@@ -11494,7 +11494,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 2. Enemy armies come in weaker (their officers are scouted)."
+       "text": "Level 2. Enemy armies come in weaker (their officers are scouted), and warnings come a day earlier again."
       }
      ]
     },
@@ -11506,7 +11506,7 @@
      "then": [
       {
        "say": "",
-       "text": "Level 3. Enemy armies come in weaker still."
+       "text": "Level 3. Enemy armies come in weaker still, and warnings come earlier still."
       }
      ]
     }

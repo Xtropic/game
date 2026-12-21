@@ -15,7 +15,7 @@ def stages(a, b): return [f"g{i}" for i in range(a, b + 1)]
 BUILDINGS = [
     ("workshop", "Workshop", ["Lee's gadgets hit 15% harder.", "Gadgets hit 30% harder.", "Gadgets hit 45% harder."],
      [(80, 2), (180, 5), (320, 9)], (25, 9)),
-    ("tower", "Watchtower", ["Lee sees every foe's plan in every fight.", "Enemy armies come in weaker (their officers are scouted).", "Enemy armies come in weaker still."],
+    ("tower", "Watchtower", ["Lee sees every foe's plan in every fight, and scouts warn of a march a day earlier.", "Enemy armies come in weaker (their officers are scouted), and warnings come a day earlier again.", "Enemy armies come in weaker still, and warnings come earlier still."],
      [(100, 3), (200, 6), (350, 10)], (27, 5)),
     ("yard", "Training yard", ["Friends who travel with Lee fight two levels above him.", "Four levels above, and a third friend can travel with Lee.", "Six levels above."],
      [(70, 2), (160, 5), (300, 8)], None),

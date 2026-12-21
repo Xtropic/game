@@ -50,7 +50,7 @@
   {
    "id": "gp1",
    "name": "Grey thornpup",
-   "look": "reedcat:#8a8a8a",
+   "look": "gl-thornpup:#8a8a8a",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -67,7 +67,7 @@
   {
    "id": "gp2",
    "name": "Grey thornpup",
-   "look": "reedcat:#7a7a7a",
+   "look": "gl-thornpup:#9a9a9a",
    "side": "foe",
    "row": "front",
    "skills": [
