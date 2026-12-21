@@ -57,7 +57,7 @@ def write_buildings():
 HQ_STAGES = stages(30, 69) + stages(100, 110)
 # Ami's boat: where it lands in each land, and which stages mean Lee has been there
 DOCK = [("gl-puddlebrook", "Puddlebrook", 16, 12, 30), ("gl-greyvillage", "Greyford", 2, 8, 34), ("gl-cloudspire", "Cloudspire", 16, 21, 30),
-        ("gl-clanghammer", "Clanghammer", 2, 11, 34), ("gl-tidewhistle", "Tidewhistle", 2, 12, 41),
+        ("gl-clanghammer", "Clanghammer", 2, 11, 35), ("gl-tidewhistle", "Tidewhistle", 2, 12, 41),
         ("gl-emberglen", "Emberglen", 16, 21, 50), ("gl-sunmarch", "Sunmarch", 2, 10, 61), ("gl-frostmoor", "Frostmoor", 15, 20, 64)]
 
 

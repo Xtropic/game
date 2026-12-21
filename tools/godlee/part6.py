@@ -179,8 +179,8 @@ def add(G):
     # ---------------- Frostmoor ----------------
     S["toFrostmoor"] = [
         fade("Up the snowed pass to Frostmoor."),
-        goto(FM, 15, 20, "up"),
         stage("g64"),
+        goto(FM, 15, 20, "up"),
         mood("dread"),
         n("Frostmoor is a wide white plain under an enormous sky. Round felt tents called gers sit in the snow, their doors painted red and blue. Smoke curls up from each one. A frozen lake shines in the middle."),
         n("It is very quiet. The kennels are empty. A row of little sleds stands with no one to pull them."),

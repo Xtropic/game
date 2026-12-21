@@ -26,8 +26,8 @@ def add(G):
     S["toSpire"] = [
         fade("The edge of the Gloam. The night before the battle."),
         sett(light="night"),
-        goto(CAMP, 2, 7, "right"),
         stage("g100"),
+        goto(CAMP, 2, 7, "right"),
         {"regroup": True},
         iff({"flag": ["glForgaveKade"]}, [sett(glKadeWith=True)]),
         iff({"flag": ["glWentBack"]}, [sett(glKadeWith=True)]),

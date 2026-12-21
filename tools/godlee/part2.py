@@ -43,8 +43,8 @@ def add(G):
     S["toFerry"] = [
         fade("A week later. The sky-ferry to Cloudspire."),
         sett(light="day"),
-        goto(FY, 6, 5, "right"),
         stage("g20"),
+        goto(FY, 6, 5, "right"),
         mood("road"),
         n("The sky-ferry hums under a fat grey balloon. Below it, the clouds go on for ever, like a sea of mashed potato."),
         n("In Lee's bag there are two things he didn't pack."),

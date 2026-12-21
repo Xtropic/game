@@ -788,6 +788,7 @@ import lore; lore.build()  # the Critter Book: families, kinds, personalities, n
 import quests; quests.add(globals())  # favours asked by district recruits, and people from the story who join
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
+import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
 
 story = {
     "id": "godlee",

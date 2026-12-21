@@ -177,7 +177,10 @@
   "solongo": "Solongo",
   "tenzin": "Brother Tenzin",
   "yangchen": "Yangchen",
-  "bramble": "Bramble"
+  "bramble": "Bramble",
+  "bodge": "Foreman Bodge",
+  "pasang": "Elder Pasang",
+  "farrokh": "Caravan Boss Farrokh"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -1595,7 +1598,20 @@
    "look": "snooze",
    "talk": [
     {
-     "run": "snoozeTalk"
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "snooze",
+       "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "snoozeTalk"
+      }
+     ]
     }
    ],
    "when": {
@@ -8247,7 +8263,20 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "inMonkHouse"
+     "if": {
+      "flag": "kd.broken.cloudspire"
+     },
+     "then": [
+      {
+       "say": "monk2",
+       "text": "\"Anger is a hot coal. I am trying to put it down. It is taking a while. Ouch.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inMonkHouse"
+      }
+     ]
     }
    ],
    "name": "Brother Tenzin"
@@ -8260,7 +8289,20 @@
    "look": "tidewhistler2",
    "talk": [
     {
-     "run": "inTeaHouse"
+     "if": {
+      "flag": "kd.broken.cloudspire"
+     },
+     "then": [
+      {
+       "say": "teamaker",
+       "text": "\"The tea is still hot. The welcome isn't, today. Here. Have a lukewarm biscuit.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inTeaHouse"
+      }
+     ]
     }
    ],
    "name": "Old Karma"
@@ -8273,7 +8315,20 @@
    "look": "kid",
    "talk": [
     {
-     "run": "inHerderHut"
+     "if": {
+      "flag": "kd.broken.cloudspire"
+     },
+     "then": [
+      {
+       "say": "herdgirl",
+       "text": "\"Dad says we're not to play with the lighthouse lot. I liked playing with you. Even when you lost.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inHerderHut"
+      }
+     ]
     }
    ],
    "name": "Yangchen"
@@ -8351,7 +8406,20 @@
    "look": "riveter",
    "talk": [
     {
-     "run": "inFoundry"
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "smelter",
+       "text": "\"The forge is shut to the lighthouse. Sorry. I'm only allowed to say sorry quietly.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inFoundry"
+      }
+     ]
     }
    ],
    "name": "A foundry hand"
@@ -8364,7 +8432,20 @@
    "look": "riveter",
    "talk": [
     {
-     "run": "inWorkshop"
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "riveter",
+       "text": "\"We used to bang our hammers when your boat came in. Today we're just... holding them.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inWorkshop"
+      }
+     ]
     }
    ],
    "name": "A riveter"
@@ -8452,7 +8533,20 @@
    "look": "baker",
    "talk": [
     {
-     "run": "inTurfKnit"
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "turfer",
+       "text": "\"I knitted you a scarf once, dear. I'm keeping it in the drawer for now. It's still yours. Just not today.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inTurfKnit"
+      }
+     ]
     }
    ],
    "name": "Granny Sigrun"
@@ -8501,7 +8595,20 @@
    "look": "baker",
    "talk": [
     {
-     "run": "inSneeze"
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "sneezer",
+       "text": "\"ACHOO. Even my sneezes are cross with you. That one was very cross.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inSneeze"
+      }
+     ]
     }
    ],
    "name": "A sneezing neighbour"
@@ -8527,7 +8634,20 @@
    "look": "rc-kaveh",
    "talk": [
     {
-     "run": "inWindTower"
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "windman",
+       "text": "\"The wind still comes down my tower. It just doesn't feel as cool today.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inWindTower"
+      }
+     ]
     }
    ],
    "name": "Old Kaveh"
@@ -8540,7 +8660,20 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "inBlueDoor"
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "luteplayer",
+       "text": "\"I had a happy song about you. Now I can only remember the sad verse. It's mostly humming.\""
+      }
+     ],
+     "else": [
+      {
+       "run": "inBlueDoor"
+      }
+     ]
     }
    ],
    "name": "The lute player"
@@ -12434,6 +12567,554 @@
     "flag": "hq.dock1"
    },
    "name": "Ami's boat"
+  },
+  {
+   "id": "rift-bodge",
+   "map": "gl-lighthouse",
+   "x": 5,
+   "y": 9,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "riftClang"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g37",
+     "g38",
+     "g39"
+    ],
+    "not": "riftScene.clanghammer"
+   },
+   "name": "Foreman Bodge"
+  },
+  {
+   "id": "rift-grimma",
+   "map": "gl-lighthouse",
+   "x": 8,
+   "y": 11,
+   "look": "grimma",
+   "talk": [
+    {
+     "run": "riftEmber"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g56",
+     "g57",
+     "g58",
+     "g59"
+    ],
+    "not": "riftScene.emberglen"
+   },
+   "name": "Chief Grimma"
+  },
+  {
+   "id": "rift-farrokh",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 11,
+   "look": "sunny",
+   "talk": [
+    {
+     "run": "riftSun"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "not": "riftScene.sunmarch"
+   },
+   "name": "Caravan Boss Farrokh"
+  },
+  {
+   "id": "rift-pasang",
+   "map": "gl-lighthouse",
+   "x": 18,
+   "y": 8,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "riftCloud"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "eq": {
+     "kd.own.yak-pass": "lee"
+    },
+    "not": "riftScene.cloudspire"
+   },
+   "name": "Elder Pasang"
+  },
+  {
+   "id": "bodge-home",
+   "map": "gl-clanghammer",
+   "x": 20,
+   "y": 8,
+   "look": "riveter",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "bodge",
+       "text": "\"You marched on our town, Lee. We're still sweeping up. Even the soot is sad, and soot is never sad.\""
+      },
+      {
+       "say": "",
+       "text": "Bodge turns his back. A small black cloud drifts off him and droops."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.rift.clanghammer"
+       },
+       "then": [
+        {
+         "say": "bodge",
+         "text": "\"Not friends on this, lad. Not yet. Mind the coal dust on your way out.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "bodge",
+         "text": "\"No coal for the grey ships. Snooze checked. Twice. In her sleep.\""
+        },
+        {
+         "say": "",
+         "text": "Charlee sneezes a little black cloud. Bodge looks proud."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "riftScene.clanghammer"
+   },
+   "name": "Foreman Bodge"
+  },
+  {
+   "id": "grimma-home",
+   "map": "gl-emberglen",
+   "x": 7,
+   "y": 11,
+   "look": "grimma",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "grimma",
+       "text": "\"You sent soldiers into our valley, Lee. Ashfell and Steamrift agree about one thing now. It isn't a happy thing.\""
+      },
+      {
+       "say": "grimma",
+       "text": "\"Go on home. Maybe one day you'll climb back up here and say sorry. I'll count your steps.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.rift.emberglen"
+       },
+       "then": [
+        {
+         "say": "grimma",
+         "text": "\"Still cross, Lee. HUFF. Very cross. I'm huffing on purpose this time.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "grimma",
+         "text": "\"The spring's warm on both sides. I check every morning. With my toe.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Chief Grimma"
+  },
+  {
+   "id": "bolli-home",
+   "map": "gl-emberglen",
+   "x": 25,
+   "y": 11,
+   "look": "bolli",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "bolli",
+       "text": "\"No bun today, Lee. Sorry. I don't feel like sharing with you just now.\""
+      },
+      {
+       "say": "",
+       "text": "He eats the bun himself, very slowly and very sadly."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.rift.emberglen"
+       },
+       "then": [
+        {
+         "say": "bolli",
+         "text": "\"Half a bun. That's all you get while you and Grimma are cross. It's a small half.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "bolli",
+         "text": "\"Bun? Baked in the hot ground all day. Grimma had three. She says she had one.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Chief Bolli"
+  },
+  {
+   "id": "farrokh-home",
+   "map": "gl-sunmarch",
+   "x": 15,
+   "y": 7,
+   "look": "sunny",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "farrokh",
+       "text": "\"My caravans don't stop for the lighthouse any more, Lee. Maybe one day. Not today.\""
+      },
+      {
+       "say": "",
+       "text": "Speedy the camel turns round and shows Lee his bottom. It's the rudest thing a camel can do, and he knows it."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.rift.sunmarch"
+       },
+       "then": [
+        {
+         "say": "farrokh",
+         "text": "\"Not friends on this. Speedy agrees. He's eaten your name off the sign.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "farrokh",
+         "text": "\"Speedy says hello. Speedy also says your fence was delicious.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Caravan Boss Farrokh"
+  },
+  {
+   "id": "pasang-home",
+   "map": "gl-cloudspire",
+   "x": 22,
+   "y": 10,
+   "look": "fisher",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire"
+     },
+     "then": [
+      {
+       "say": "pasang",
+       "text": "\"You marched on Cloudspire, Lee. My yaks have forgotten your name. I haven't. Not yet.\""
+      },
+      {
+       "say": "",
+       "text": "Norbu is wearing Lee's old hat. He won't look at Lee. He's very good at not looking."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.rift.cloudspire"
+       },
+       "then": [
+        {
+         "say": "pasang",
+         "text": "\"Not friends on this, Lee. Norbu is sulking. Yaks sulk for a long time. So do old men.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "pasang",
+         "text": "\"Norbu is fat and happy on the Yak Pass grass. He says thank you. With his mouth full.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "riftScene.cloudspire"
+   },
+   "name": "Elder Pasang"
   }
  ],
  "steps": [
@@ -18305,15 +18986,15 @@
     }
    },
    {
+    "stage": "g20"
+   },
+   {
     "goto": {
      "map": "gl-ferry",
      "x": 6,
      "y": 5,
      "facing": "right"
     }
-   },
-   {
-    "stage": "g20"
    },
    {
     "mood": "road"
@@ -20117,15 +20798,15 @@
     }
    },
    {
+    "stage": "g30"
+   },
+   {
     "goto": {
      "map": "gl-lighthouse",
      "x": 6,
      "y": 8,
      "facing": "up"
     }
-   },
-   {
-    "stage": "g30"
    },
    {
     "mood": "hope"
@@ -22590,15 +23271,15 @@
     }
    },
    {
+    "stage": "g40"
+   },
+   {
     "goto": {
      "map": "gl-ship",
      "x": 6,
      "y": 5,
      "facing": "right"
     }
-   },
-   {
-    "stage": "g40"
    },
    {
     "mood": "hope"
@@ -23489,15 +24170,15 @@
     }
    },
    {
+    "stage": "g50"
+   },
+   {
     "goto": {
      "map": "gl-emberglen",
      "x": 16,
      "y": 21,
      "facing": "up"
     }
-   },
-   {
-    "stage": "g50"
    },
    {
     "mood": "dread"
@@ -25523,15 +26204,15 @@
     "fade": "Up the snowed pass to Frostmoor."
    },
    {
+    "stage": "g64"
+   },
+   {
     "goto": {
      "map": "gl-frostmoor",
      "x": 15,
      "y": 20,
      "facing": "up"
     }
-   },
-   {
-    "stage": "g64"
    },
    {
     "mood": "dread"
@@ -27658,15 +28339,15 @@
     }
    },
    {
+    "stage": "g90"
+   },
+   {
     "goto": {
      "map": "gl-gloam",
      "x": 1,
      "y": 8,
      "facing": "right"
     }
-   },
-   {
-    "stage": "g90"
    },
    {
     "mood": "dread"
@@ -28553,15 +29234,15 @@
     }
    },
    {
+    "stage": "g100"
+   },
+   {
     "goto": {
      "map": "gl-spirecamp",
      "x": 2,
      "y": 7,
      "facing": "right"
     }
-   },
-   {
-    "stage": "g100"
    },
    {
     "regroup": true
@@ -28598,8 +29279,331 @@
     "mood": "hope"
    },
    {
-    "say": "",
-    "text": "They came. All of them. Sky-boats from Cloudspire. Riveters from Clanghammer. Sailors from Tidewhistle, both clans from Emberglen, Azar's caravan, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+    "if": {
+     "flag": "kd.broken.clanghammer"
+    },
+    "then": [
+     {
+      "if": {
+       "flag": "kd.broken.emberglen"
+      },
+      "then": [
+       {
+        "if": {
+         "flag": "kd.broken.sunmarch"
+        },
+        "then": [
+         {
+          "if": {
+           "flag": "kd.broken.cloudspire"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+           },
+           {
+            "say": "",
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+           },
+           {
+            "say": "",
+            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+           },
+           {
+            "say": "",
+            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+           },
+           {
+            "say": "",
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+           },
+           {
+            "say": "",
+            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "flag": "kd.broken.cloudspire"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+           },
+           {
+            "say": "",
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+           },
+           {
+            "say": "",
+            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+           },
+           {
+            "say": "",
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "flag": "kd.broken.sunmarch"
+        },
+        "then": [
+         {
+          "if": {
+           "flag": "kd.broken.cloudspire"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Both clans from Emberglen, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+           },
+           {
+            "say": "",
+            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+           },
+           {
+            "say": "",
+            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Both clans from Emberglen, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+           },
+           {
+            "say": "",
+            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "flag": "kd.broken.cloudspire"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Both clans from Emberglen, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+           },
+           {
+            "say": "",
+            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Both clans from Emberglen, Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No riveters came from Clanghammer. Snooze stands by the fire on her own, and for once she doesn't nod off."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "kd.broken.emberglen"
+      },
+      "then": [
+       {
+        "if": {
+         "flag": "kd.broken.sunmarch"
+        },
+        "then": [
+         {
+          "if": {
+           "flag": "kd.broken.cloudspire"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+           },
+           {
+            "say": "",
+            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+           },
+           {
+            "say": "",
+            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+           },
+           {
+            "say": "",
+            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "flag": "kd.broken.cloudspire"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+           },
+           {
+            "say": "",
+            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "Nobody came from Emberglen. Not Ashfell, not Steamrift. Not even one bun."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "flag": "kd.broken.sunmarch"
+        },
+        "then": [
+         {
+          "if": {
+           "flag": "kd.broken.cloudspire"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+           },
+           {
+            "say": "",
+            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "Farrokh's caravan didn't come. Out on the ridge there's one lonely fence post with camel teeth marks in it."
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "flag": "kd.broken.cloudspire"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           },
+           {
+            "say": "",
+            "text": "No sky-boats came from Cloudspire. Somewhere far off, Lee hears a yak go MMMRRF. It sounds a lot like \"no\"."
+           }
+          ],
+          "else": [
+           {
+            "say": "",
+            "text": "They came. All of them. Sky-boats from Cloudspire. Riveters from Clanghammer. Sailors from Tidewhistle, both clans from Emberglen, Azar's caravan, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "say": "",
@@ -29179,6 +30183,9 @@
     "set": {
      "glFinale": true
     }
+   },
+   {
+    "run": "riftEnding"
    },
    {
     "fade": "THE END"
@@ -34044,7 +35051,6 @@
       ],
       "when": {
        "stage": [
-        "g34",
         "g35",
         "g36",
         "g37",
@@ -34316,6 +35322,506 @@
      {
       "label": "Not yet",
       "do": []
+     }
+    ]
+   }
+  ],
+  "riftClang": [
+   {
+    "say": "",
+    "text": "A big man in a leather apron is waiting by the lighthouse door. Every bit of him is black with coal dust, except two very white eyeballs."
+   },
+   {
+    "say": "",
+    "text": "Charlee sniffs his boots and sneezes a little black cloud."
+   },
+   {
+    "say": "bodge",
+    "text": "\"Foreman Bodge, from Clanghammer. With Snooze up here at your lighthouse, the guild put me in charge of the coal.\""
+   },
+   {
+    "say": "bodge",
+    "text": "\"Good news, lad! The grey ships want coal. Heaps of it. And they'll pay in gold. Heaps of THAT.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"The Armada? Bodge, coal is what makes their ships go! They turned Greyford grey!\""
+   },
+   {
+    "say": "bodge",
+    "text": "\"Gold's gold. Clanghammer needs new pipes. And I need a bath. Gold buys baths.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee sneezes again. Another little black cloud. Bodge waves it away and makes it worse."
+   },
+   {
+    "say": "",
+    "text": "This is a disagreement. Clanghammer is Lee's friend, but selling coal to the Armada would help the grey ships come back."
+   },
+   {
+    "say": "",
+    "text": "If Lee digs his heels in, Clanghammer and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march on Clanghammer's lands."
+   },
+   {
+    "say": "",
+    "text": "But friends you fight are very, very hard to win back."
+   },
+   {
+    "choose": "What does Lee say to Bodge?",
+    "options": [
+     {
+      "label": "Talk him out of it",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"If the grey ships get your coal, they'll fly straight back to Clanghammer. Then who's going to buy your pipes?\""
+       },
+       {
+        "say": "bodge",
+        "text": "\"...Hm. I hadn't thought of that bit.\""
+       },
+       {
+        "say": "bodge",
+        "text": "\"All right. No coal for the grey ships. Snooze would have clipped my ear anyway. She can do it in her sleep. Literally.\""
+       },
+       {
+        "say": "",
+        "text": "Bodge shakes Lee's hand. Hard. Lee's hand comes back black. Charlee licks it clean, and sneezes."
+       },
+       {
+        "set": {
+         "riftScene.clanghammer": "talked"
+        }
+       }
+      ]
+     },
+     {
+      "label": "\"Then we're not friends on this\"",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"If you sell coal to the Armada, Bodge, then we're not friends on this. Not one bit.\""
+       },
+       {
+        "say": "bodge",
+        "text": "\"Then we're not. Clanghammer sells to who it likes.\""
+       },
+       {
+        "say": "",
+        "text": "Bodge stomps off down the path in a huff. Literally: a little puff of coal dust follows him all the way to the jetty."
+       },
+       {
+        "set": {
+         "kd.rift.clanghammer": true,
+         "riftScene.clanghammer": "rift"
+        }
+       },
+       {
+        "toast": "A rift with Clanghammer. Nan's ledger, Kingdom page: you could march on them now. Or make peace."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "riftEmber": [
+   {
+    "say": "",
+    "text": "Chief Grimma of Ashfell comes up the lighthouse path, red as a beetroot. She stops every ten steps to puff."
+   },
+   {
+    "say": "grimma",
+    "text": "\"Two hundred and... HUFF... twelve steps. Who builds a lighthouse on a mountain?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Lightkeepers. Three hundred years ago. Hello, Chief Grimma!\""
+   },
+   {
+    "say": "grimma",
+    "text": "\"Emberglen's chiefs take turns to decide things. It's my turn. So: we're putting the fence back across the great spring. And a dam on our half.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"But we proved it's ONE spring! One reservoir of water underground, warmed by one magma chamber. If you dam your half, Steamrift's half goes cold.\""
+   },
+   {
+    "say": "grimma",
+    "text": "\"Their half going cold is not my problem. It's their problem. That's what halves are FOR.\""
+   },
+   {
+    "say": "",
+    "text": "Charlee lies down on Grimma's foot, like a big warm draught excluder. She pretends not to like it."
+   },
+   {
+    "say": "",
+    "text": "This is a disagreement. Emberglen is Lee's friend, but Lee thinks a dam on the shared spring is unfair to Steamrift. That's taking, not sharing."
+   },
+   {
+    "say": "",
+    "text": "If Lee digs his heels in, Emberglen and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march on Emberglen's lands."
+   },
+   {
+    "say": "",
+    "text": "But friends you fight are very, very hard to win back."
+   },
+   {
+    "choose": "What does Lee say to Grimma?",
+    "options": [
+     {
+      "label": "Talk her round",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Remember how cross you were when you thought Steamrift was stealing YOUR heat? A dam would make Bolli feel exactly like that.\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"...Hmph. That's a sneaky good point. I hate sneaky good points.\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"No dam. But Bolli owes me a bun. A big one. With the crunchy bits.\""
+       },
+       {
+        "say": "",
+        "text": "Grimma stomps back down all two hundred and twelve steps, counting them out loud. Charlee walks her to the bottom."
+       },
+       {
+        "set": {
+         "riftScene.emberglen": "talked"
+        }
+       }
+      ]
+     },
+     {
+      "label": "\"Then we're not friends on this\"",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"If you dam the spring, Chief Grimma, then we're not friends on this. Steamrift is my friend too.\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"Then we're not. And I'm not climbing those steps again. Ever. HUFF.\""
+       },
+       {
+        "say": "",
+        "text": "Charlee has to get off her foot. He looks very sorry about it."
+       },
+       {
+        "set": {
+         "kd.rift.emberglen": true,
+         "riftScene.emberglen": "rift"
+        }
+       },
+       {
+        "toast": "A rift with Emberglen. Nan's ledger, Kingdom page: you could march on them now. Or make peace."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "riftSun": [
+   {
+    "say": "",
+    "text": "Caravan Boss Farrokh ties his camel to the lighthouse fence. The camel starts eating the fence."
+   },
+   {
+    "say": "farrokh",
+    "text": "\"Lee. Your lighthouse has been sending barrels of our well water north to Frostmoor.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Their water's frozen solid, Mr Farrokh. You have to melt snow on a fire, and there's hardly any wood on the moor.\""
+   },
+   {
+    "say": "farrokh",
+    "text": "\"And our water comes from deep under the mountains, all the way along the qanat. It's Sunmarch's. Stop sending it. That's not a question.\""
+   },
+   {
+    "say": "",
+    "text": "Crunch. The camel has eaten a whole fence post. It looks at Lee as if to say: what?"
+   },
+   {
+    "say": "rhea",
+    "text": "\"Your camel's eating my fence.\""
+   },
+   {
+    "say": "farrokh",
+    "text": "\"He's called Speedy. Like the runner. He eats speedily.\""
+   },
+   {
+    "say": "",
+    "text": "This is a disagreement. Sunmarch is Lee's friend, but they want Lee to stop helping Frostmoor. Lee thinks the herders there still need the water."
+   },
+   {
+    "say": "",
+    "text": "If Lee digs his heels in, Sunmarch and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march on Sunmarch's lands."
+   },
+   {
+    "say": "",
+    "text": "But friends you fight are very, very hard to win back."
+   },
+   {
+    "choose": "What does Lee say to Farrokh?",
+    "options": [
+     {
+      "label": "Find a way to share",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"What if Frostmoor sends you something back? Thick felt and warm wool. The desert gets freezing at night.\""
+       },
+       {
+        "say": "farrokh",
+        "text": "\"It does. No clouds to tuck the warmth in, so it all floats off into the sky. My toes know it well.\""
+       },
+       {
+        "say": "farrokh",
+        "text": "\"Fine. Water for wool. A fair trade. Speedy, we're going.\""
+       },
+       {
+        "say": "",
+        "text": "Speedy the camel takes one more fence post for the road."
+       },
+       {
+        "set": {
+         "riftScene.sunmarch": "talked"
+        }
+       }
+      ]
+     },
+     {
+      "label": "\"No. Frostmoor needs it\"",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"I'm not stopping, Mr Farrokh. Not while the herders are thirsty.\""
+       },
+       {
+        "say": "farrokh",
+        "text": "\"Then we're not friends on this, Lee. Sunmarch looks after Sunmarch.\""
+       },
+       {
+        "say": "",
+        "text": "She unties the camel. The camel keeps the bit of fence it was chewing. Lee decides not to argue about that as well."
+       },
+       {
+        "set": {
+         "kd.rift.sunmarch": true,
+         "riftScene.sunmarch": "rift"
+        }
+       },
+       {
+        "toast": "A rift with Sunmarch. Nan's ledger, Kingdom page: you could march on them now. Or make peace."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "riftCloud": [
+   {
+    "say": "",
+    "text": "An old herder in a yak-wool hat is waiting by the lighthouse door. Behind him stands an enormous shaggy yak, wearing a bell and a look of deep disappointment."
+   },
+   {
+    "say": "pasang",
+    "text": "\"I am Pasang, elder of the Cloudspire herders. And this is Norbu. You have taken Yak Pass.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"We chased the snow bandits out! They were pinching everyone's stuff.\""
+   },
+   {
+    "say": "pasang",
+    "text": "\"Thank you for that. Truly. But every summer our yaks go up to Yak Pass to eat the high grass. Now your flag is on it.\""
+   },
+   {
+    "say": "pasang",
+    "text": "\"Norbu does not know what a flag is. Norbu only knows he is hungry.\""
+   },
+   {
+    "say": "",
+    "text": "Norbu leans over and eats Lee's hat. Then he gives it back. It's very wet."
+   },
+   {
+    "say": "",
+    "text": "Lee won Yak Pass fair and square. But Cloudspire's herders have grazed it every summer for ever."
+   },
+   {
+    "say": "",
+    "text": "This is a disagreement. Cloudspire is Lee's friend, but Lee wants to keep the pass he fought for, and the herders want their summer grass."
+   },
+   {
+    "say": "",
+    "text": "If Lee digs his heels in, Cloudspire and the lighthouse fall out. Then Nan's ledger, on its Kingdom page, would let Lee march on Cloudspire's lands."
+   },
+   {
+    "say": "",
+    "text": "But friends you fight are very, very hard to win back."
+   },
+   {
+    "choose": "What does Lee say to Pasang?",
+    "options": [
+     {
+      "label": "Let the yaks graze there every summer",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Norbu and all his friends can graze Yak Pass every summer. My flag doesn't mind sharing.\""
+       },
+       {
+        "say": "pasang",
+        "text": "\"Then my yaks thank you. Mostly by eating.\""
+       },
+       {
+        "say": "",
+        "text": "Norbu licks Lee from chin to eyebrow. It's like being hugged by a wet carpet."
+       },
+       {
+        "set": {
+         "riftScene.cloudspire": "talked",
+         "kd.grazing.cloudspire": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "\"Sorry. Yak Pass is ours now\"",
+      "do": [
+       {
+        "say": "rhea",
+        "text": "\"Sorry, Pasang. We fought the bandits for it. Yak Pass belongs to the lighthouse now.\""
+       },
+       {
+        "say": "pasang",
+        "text": "\"Then we are not friends on this, Lee. Norbu will be sad. So will I.\""
+       },
+       {
+        "say": "",
+        "text": "Norbu gives a long, sad MMMRRF and plods away. He does not give back the hat this time."
+       },
+       {
+        "set": {
+         "kd.rift.cloudspire": true,
+         "riftScene.cloudspire": "rift"
+        }
+       },
+       {
+        "toast": "A rift with Cloudspire. Nan's ledger, Kingdom page: you could march on them now. Or make peace."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "riftEnding": [
+   {
+    "set": {
+     "kd.endBroken": 0
+    }
+   },
+   {
+    "if": {
+     "flag": "kd.broken.clanghammer"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "In Clanghammer the great engine still purrs. Snooze writes to them every week. So far they've written back once. It said \"Hm\". That's a start."
+     },
+     {
+      "add": {
+       "kd.endBroken": 1
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kd.broken.emberglen"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "In Emberglen the spring stays warm on both sides. One day, Bolli says, he'll bake Lee a bun again. A small one. With crunchy bits."
+     },
+     {
+      "add": {
+       "kd.endBroken": 1
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kd.broken.sunmarch"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "In Sunmarch, Farrokh's caravans go the long way round the lighthouse. But Speedy the camel still stops to look. Camels don't hold grudges for long. Only fence posts."
+     },
+     {
+      "add": {
+       "kd.endBroken": 1
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kd.broken.cloudspire"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Up on Cloudspire, Norbu the yak is still wearing Lee's hat. Pasang says that means he hasn't forgotten Lee. Not quite."
+     },
+     {
+      "add": {
+       "kd.endBroken": 1
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "atLeast": {
+      "kd.endBroken": 2
+     }
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Lee broke more than one friendship on the way. That's the thing about friends: they're hard to win back. Hard. Not impossible."
+     },
+     {
+      "say": "rhea",
+      "text": "\"Tomorrow, Charlee. We'll start saying sorry tomorrow. One realm at a time.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee wags his tail so hard he falls over. He thinks that's a brilliant plan."
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "atLeast": {
+        "kd.endBroken": 1
+       }
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Friends you fight are hard to win back. But Lee has a whole lifetime, a golden dog, and a lighthouse that never goes out."
+       }
+      ]
      }
     ]
    }

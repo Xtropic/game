@@ -32,8 +32,8 @@ def add(G):
     S["toTidewhistle"] = [
         fade("Three days at sea, on the Wandering Gull."),
         sett(light="day"),
-        goto(SH, 6, 5, "right"),
         stage("g40"),
+        goto(SH, 6, 5, "right"),
         mood("hope"),
         n("The Wandering Gull rolls south over a bright green sea. Lee has been sick twice. Charlee has been sick once, on Kade."),
     ]

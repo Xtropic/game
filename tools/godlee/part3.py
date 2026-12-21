@@ -41,8 +41,8 @@ def add(G):
     S["toLighthouse"] = [
         fade("The far edge of Cloudspire."),
         sett(light="day"),
-        goto(LH, 6, 8, "up"),
         stage("g30"),
+        goto(LH, 6, 8, "up"),
         mood("hope"),
         n("The lighthouse stands on a grassy headland at the very end of the mountain, where the clouds wash against the cliffs like surf. Its paint has peeled. Its windows are thick with salt."),
         say("nan", "Built by Lightkeepers, three hundred years ago. A light for ships, and for anyone else who's lost. Dark for a hundred years now."),
