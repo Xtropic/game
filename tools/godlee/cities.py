@@ -269,7 +269,7 @@ class City:
             here = [a for a in C.actors if a["map"] == mid]; full = {(a["x"], a["y"]) for a in here}; live = [(a["x"], a["y"]) for a in here if not a["id"].startswith("q-") and "found" not in str(a.get("when"))]; assert len(live) == len(set(live)), (mid, "two at one spot", sorted(live))
             for st in C.steps:
                 g_ = next((d["goto"] for d in st["do"] if "goto" in d), None)
-                if g_ and g_["map"] == mid: assert (g_["x"], g_["y"]) not in full, (mid, "somebody stands where Lee arrives", g_)
+                if g_ and g_["map"] == mid: assert (g_["x"], g_["y"]) not in full and g[g_["y"]][g_["x"]] in WALK, (mid, "somebody or something is where Lee arrives", g_)
             ok = lambda x, y: 0 <= y < len(g) and 0 <= x < len(g[0]) and g[y][x] in WALK
             todo = [(x, y) for y in range(len(g)) for x in range(len(g[0])) if g[y][x] == "exit"][:1]; seen = set(); assert todo, (mid, "no way in")
             while todo:
