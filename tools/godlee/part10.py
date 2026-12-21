@@ -208,7 +208,7 @@ def add(G):
         actor("dad-q", QY, 9, 6, "dad", [say("dad", "Is it ready? Is it ready yet?")], {"stage": "g109"}),
         actor("mum-q", QY, 12, 6, "mum", [say("mum", "Stand back, everyone. Give it room.")], {"stage": "g109"}),
         actor("pram-q", QY, 13, 6, "loughlan", [n("Loughlan is wide awake, staring at the glow.")], {"stage": "g109"}, "Loughlan"),
-        actor("jude-q", QY, 9, 10, "jude", [say("jude", "I've claimed this egg for the Crown, Lee, old chap."), say("jude", "But the old boy keeps trying to tee off with it!"), say("jude", "Stone the crows. I shan't take my eyes off it.")], {"stage": "g109"}),
+        actor("jude-q", QY, 9, 10, "jude", [say("jude", "Good heavens! Why is it cracking, old chap?")], {"stage": "g109"}),
         actor("granny-q", QY, 11, 10, "granny", [say("granny", "Oh, look at it glow.")], {"stage": "g109"}),
         actor("grandad-q", QY, 12, 10, "grandad", [say("grandad", "Reminds me of a golf ball. A very big golf ball.")], {"stage": "g109"}),
         actor("nan-q", QY, 14, 8, "nan", [say("nan", "Old Light, and something new. Well I never.")], {"stage": "g109"}),

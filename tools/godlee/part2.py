@@ -48,7 +48,7 @@ def add(G):
         mood("road"),
         n("The sky-ferry hums under a fat grey balloon. Below it, the clouds go on for ever, like a sea of mashed potato."),
         n("In Lee's bag there are two things he didn't pack."),
-        n("A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's. It is wearing a crown."),
+        n("A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's."),
         n("And a note, folded very small, in Orla's tidy handwriting."),
         say("mum", "Small print. One: eat vegetables. Two: we are proud of you. Three: you are allowed to be scared. Four: come home."),
         n("Lee reads it three times. Then he puts it in his top pocket, the one with the button."),
@@ -332,12 +332,12 @@ def add(G):
     S["judeCam"] = [
         iff({"flag": "glFamilyCome", "not": "glJudeCam"}, [
             n("Jude has a camera round his neck and is taking photos of absolutely everything. A pigeon. A bin. His own thumb."),
-            say("jude", "Smile, you fellows! This one's for the royal album!"),
+            say("jude", "Smile, you fellows! Say crumpets!"),
             n("Click. Jude looks at the picture and frowns."),
             say("jude", "I say. Kade's smile has gone all wobbly."),
             say("kade", "That's just my face, Jude. It's a wobbly face."),
             sett(glJudeCam=True),
-        ], [say("jude", "You WILL win, Lee, old chap. I've decreed it.")]),
+        ], [say("jude", "You'll win, old chap. I'd wager my best biscuit.")]),
     ]
     S["clash"] = [
         iff({"stage": "g27", "not": "glClash1"}, [

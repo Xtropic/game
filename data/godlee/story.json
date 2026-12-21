@@ -3243,15 +3243,7 @@
    "talk": [
     {
      "say": "jude",
-     "text": "\"I've claimed this egg for the Crown, Lee, old chap.\""
-    },
-    {
-     "say": "jude",
-     "text": "\"But the old boy keeps trying to tee off with it!\""
-    },
-    {
-     "say": "jude",
-     "text": "\"Stone the crows. I shan't take my eyes off it.\""
+     "text": "\"Good heavens! Why is it cracking, old chap?\""
     }
    ],
    "when": {
@@ -16547,7 +16539,7 @@
      },
      {
       "say": "",
-      "text": "Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn a battle plan on them."
+      "text": "Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."
      },
      {
       "say": "mum",
@@ -16653,7 +16645,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Step one of a grand plan, old chap. Top secret.\""
+      "text": "\"A surprise, old chap. Top secret.\""
      }
     ],
     "else": [
@@ -17141,7 +17133,7 @@
    },
    {
     "say": "jude",
-    "text": "\"Behold! Step one: a GREEN fuse! Frightfully splendid, what?\""
+    "text": "\"I made it GREEN, Lee! Frightfully splendid, what?\""
    },
    {
     "say": "rhea",
@@ -17460,7 +17452,7 @@
    },
    {
     "say": "",
-    "text": "Daddy carries the Launcher, Lee carries the lantern, and Jude rides on Daddy's shoulders, giving orders to the stars all the way home. Charlee carries the grey stone in his mouth, and won't give it back."
+    "text": "Daddy carries the Launcher, Lee carries the lantern, and Jude rides on Daddy's shoulders, naming all the stars, mostly wrongly, all the way home. Charlee carries the grey stone in his mouth, and won't give it back."
    },
    {
     "fade": "Home."
@@ -18346,7 +18338,7 @@
    },
    {
     "say": "",
-    "text": "A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's. It is wearing a crown."
+    "text": "A crayon drawing from Jude: Lee and Charlee, with an enormous gold sun all around them. The sun has a face. The face is Jude's."
    },
    {
     "say": "",
@@ -19528,7 +19520,7 @@
      },
      {
       "say": "jude",
-      "text": "\"Smile, you fellows! This one's for the royal album!\""
+      "text": "\"Smile, you fellows! Say crumpets!\""
      },
      {
       "say": "",
@@ -19551,7 +19543,7 @@
     "else": [
      {
       "say": "jude",
-      "text": "\"You WILL win, Lee, old chap. I've decreed it.\""
+      "text": "\"You'll win, old chap. I'd wager my best biscuit.\""
      }
     ]
    }
@@ -20627,13 +20619,13 @@
     "then": [
      {
       "say": "",
-      "text": "Jude inspects Lee from behind Orla's legs, like a general behind a wall. He was at the Clash. He saw the grey ships. He looks at Lee's hands, in case they start glowing."
+      "text": "Jude hides behind Orla's legs. He was at the Clash. He saw the grey ships. He looks at Lee's hands, in case they start glowing."
      }
     ],
     "else": [
      {
       "say": "",
-      "text": "Jude inspects Lee from behind Orla's legs, like a general behind a wall. He's heard the stories. He looks at Lee's hands, in case they start glowing."
+      "text": "Jude hides behind Orla's legs. He's heard the stories. He looks at Lee's hands, in case they start glowing."
      }
     ]
    },
@@ -20698,27 +20690,7 @@
    },
    {
     "say": "",
-    "text": "Dinner is loud and long and wonderful. Loughlan is passed round the table like a parcel and falls asleep in the gravy boat's general direction."
-   },
-   {
-    "say": "jude",
-    "text": "\"Step one: the old boy gets up for gravy. Step two: his CHAIR.\""
-   },
-   {
-    "say": "",
-    "text": "Grandad gets up for gravy. Jude slides into the big chair at the head of the table and folds his arms like a king."
-   },
-   {
-    "say": "grandad",
-    "text": "\"There's my wee pal. Keeping it warm for me?\""
-   },
-   {
-    "say": "",
-    "text": "Grandad sits down anyway, with Jude on his knee, and tells him all about the fourteenth hole."
-   },
-   {
-    "say": "jude",
-    "text": "\"Bother and botheration. Foiled by golf. AGAIN.\""
+    "text": "Dinner is loud and long and wonderful. Jude puts a pea up his nose. Loughlan is passed round the table like a parcel and falls asleep in the gravy boat's general direction."
    },
    {
     "say": "",
@@ -26108,18 +26080,6 @@
     "text": "\"Mr Pottle, at his gate. Every morning, without fail. Splendid fellow.\""
    },
    {
-    "say": "jude",
-    "text": "\"News from home, old chap. I hid the old boy's golf clubs.\""
-   },
-   {
-    "say": "jude",
-    "text": "\"He forgot he'd ever had any. So he bought NEW ones.\""
-   },
-   {
-    "say": "jude",
-    "text": "\"Shinier ones. Thwarted by a shopping trip. Gordon Bennett!\""
-   },
-   {
     "say": "mum",
     "text": "\"Hello, love. Look at you. You look taller. Do you look taller? Daddy, does he look taller?\""
    },
@@ -26666,7 +26626,7 @@
    },
    {
     "say": "",
-    "text": "Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table, drawing up a battle plan."
+    "text": "Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table."
    },
    {
     "run": "stair"
@@ -29406,30 +29366,6 @@
   ],
   "bsJude": [
    {
-    "if": {
-     "not": "glJudeTrap"
-    },
-    "then": [
-     {
-      "say": "jude",
-      "text": "\"Psst. Lee. I dug a trap for the old boy. Behind the beans.\""
-     },
-     {
-      "say": "jude",
-      "text": "\"He thought it was a golf hole and putted into it.\""
-     },
-     {
-      "say": "jude",
-      "text": "\"Now he says it's the best hole in the county. Bother!\""
-     },
-     {
-      "set": {
-       "glJudeTrap": true
-      }
-     }
-    ]
-   },
-   {
     "say": "jude",
     "text": "\"Lee, old chap! I have questions. Frightfully important ones.\""
    },
@@ -29439,7 +29375,7 @@
    },
    {
     "say": "jude",
-    "text": "\"EVERYTHING. A ruler must know how it all works.\""
+    "text": "\"EVERYTHING, old bean. Simply everything.\""
    },
    {
     "choose": "Jude has his why face on.",
@@ -31607,7 +31543,7 @@
   "inHomeJude": [
    {
     "say": "jude",
-    "text": "\"Behold, my map of conquest! X marks the biscuits. Not a word to Daddy.\""
+    "text": "\"Behold, my map! X marks the biscuits. Not a word to Daddy.\""
    },
    {
     "say": "",

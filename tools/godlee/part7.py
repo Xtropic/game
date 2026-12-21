@@ -33,9 +33,6 @@ def add(G):
         n("Charlee bounds down the steps and knocks Jude flat, licking his face. Jude screams with joy."),
         n("Jude scrambles up, tips an imaginary hat, hops twice, spins round once and says, very seriously: \"Hmm.\""),
         say("jude", "Mr Pottle, at his gate. Every morning, without fail. Splendid fellow."),
-        say("jude", "News from home, old chap. I hid the old boy's golf clubs."),
-        say("jude", "He forgot he'd ever had any. So he bought NEW ones."),
-        say("jude", "Shinier ones. Thwarted by a shopping trip. Gordon Bennett!"),
         say("mum", "Hello, love. Look at you. You look taller. Do you look taller? Daddy, does he look taller?"),
         say("dad", "He looks like he needs a sandwich."),
         n("Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Ami's. Nobody can work out how."),
@@ -150,7 +147,7 @@ def add(G):
         n("Loughlan is still laughing. He hasn't stopped the whole time."),
         fade("The lamp room."),
         goto(LAMP, 6, 7, "up"),
-        n("Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table, drawing up a battle plan."),
+        n("Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table."),
         run("stair"),
     ]
 

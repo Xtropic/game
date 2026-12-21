@@ -195,7 +195,7 @@ export class WhyScene extends MiniScene {
     }
     if (this.phase === "over") {
       const r = w.rank();
-      this.hud.text = `${w.right} of ${w.total} true answers.${r >= 4 ? "\nJude knights you on the spot. You win." : r >= 2 ? "\nJude: \"Jolly good show, old chap.\"" : "\nJude: \"Utter tosh, old bean! Heaps of it!\""}\nRank: ${rankName(r)}\n\n${this.press()} to finish`;
+      this.hud.text = `${w.right} of ${w.total} true answers.${r >= 4 ? "\nJude: \"Splendiferous! You're a jolly good egg.\" You win." : r >= 2 ? "\nJude: \"Jolly good show, old chap.\"" : "\nJude: \"Utter tosh, old bean! Heaps of it!\""}\nRank: ${rankName(r)}\n\n${this.press()} to finish`;
       this.foot.text = ""; this.place(); this.hud.y = H * 0.25; return;
     }
     const step = w.done ? null : w.step;
