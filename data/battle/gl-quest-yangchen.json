@@ -1,0 +1,109 @@
+{
+ "id": "gl-quest-yangchen",
+ "name": "A favour for Yangchen: puffwings and a terrace doe",
+ "backdrop": "scree",
+ "intro": [
+  "Calm them for Yangchen! Lee's Soft whistle (under Charlee) calms a critter."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Puffwing",
+   "look": "mistwing",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 4,
+   "species": "mistwing",
+   "temperament": "skittish"
+  },
+  {
+   "id": "w2",
+   "name": "Terrace doe",
+   "look": "gl-terrace-doe",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 4,
+   "species": "terrace-doe",
+   "temperament": "gentle"
+  },
+  {
+   "id": "w3",
+   "name": "Puffwing",
+   "look": "mistwing",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 4,
+   "species": "mistwing",
+   "temperament": "skittish"
+  }
+ ]
+}

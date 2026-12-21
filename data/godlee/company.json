@@ -687,5 +687,562 @@
    "grit"
   ],
   "down": []
+ },
+ {
+  "id": "crumb",
+  "name": "Mrs Crumb",
+  "role": "Cook",
+  "row": "back",
+  "skills": [
+   "r.tonic",
+   "r.sling"
+  ],
+  "job": "cook",
+  "look": "baker",
+  "short": "Mrs Crumb",
+  "when": {
+   "flag": "met.crumb"
+  },
+  "arch": "keeper",
+  "up": [
+   "heart"
+  ],
+  "down": [
+   "finesse"
+  ]
+ },
+ {
+  "id": "clem",
+  "name": "Well-digger Clem",
+  "role": "Well-digger",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.shield"
+  ],
+  "job": "build",
+  "look": "sunny",
+  "short": "Clem",
+  "when": {
+   "flag": "met.clem"
+  },
+  "arch": "guardian",
+  "up": [
+   "grit"
+  ],
+  "down": []
+ },
+ {
+  "id": "tock",
+  "name": "Stoker Tock",
+  "role": "Engine stoker",
+  "row": "front",
+  "skills": [
+   "r.steam",
+   "r.hammer"
+  ],
+  "job": "craft",
+  "look": "riveter",
+  "short": "Tock",
+  "when": {
+   "flag": "met.tock"
+  },
+  "arch": "artisan",
+  "up": [
+   "might"
+  ],
+  "down": [
+   "presence"
+  ]
+ },
+ {
+  "id": "wren",
+  "name": "Keeper Wren",
+  "role": "Critter keeper",
+  "row": "back",
+  "skills": [
+   "r.tonic",
+   "r.roots"
+  ],
+  "job": "kith",
+  "look": "wren",
+  "short": "Wren",
+  "when": {
+   "flag": "met.wren"
+  },
+  "arch": "keeper",
+  "up": [
+   "heart"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "flick",
+  "name": "Flick",
+  "role": "Sky-boat racer",
+  "row": "back",
+  "skills": [
+   "r.kite",
+   "r.dash"
+  ],
+  "job": "scout",
+  "look": "kid",
+  "short": "Flick",
+  "when": {
+   "flag": "met.flick"
+  },
+  "arch": "rider",
+  "up": [
+   "finesse"
+  ],
+  "down": [
+   "grit"
+  ]
+ },
+ {
+  "id": "lhamo",
+  "name": "Master Lhamo",
+  "role": "Tea master",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.tonic"
+  ],
+  "job": "teach",
+  "look": "hettymum",
+  "short": "Lhamo",
+  "when": {
+   "flag": "met.lhamo"
+  },
+  "arch": "scholar",
+  "up": [
+   "wits"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "gale",
+  "name": "Gale",
+  "role": "Rigger",
+  "row": "front",
+  "skills": [
+   "r.shield",
+   "r.cannon"
+  ],
+  "job": "build",
+  "look": "greysailor",
+  "short": "Gale",
+  "when": {
+   "flag": "met.gale"
+  },
+  "arch": "guardian",
+  "up": [
+   "grit"
+  ],
+  "down": [
+   "presence"
+  ]
+ },
+ {
+  "id": "bjarki",
+  "name": "Bjarki",
+  "role": "Messenger",
+  "row": "back",
+  "skills": [
+   "r.dash",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "kid",
+  "short": "Bjarki",
+  "when": {
+   "flag": "met.bjarki"
+  },
+  "arch": "skirmisher",
+  "up": [
+   "finesse"
+  ],
+  "down": [
+   "grit"
+  ]
+ },
+ {
+  "id": "sigga",
+  "name": "Spring-keeper Sigga",
+  "role": "Spring-keeper",
+  "row": "back",
+  "skills": [
+   "r.steam",
+   "r.tonic"
+  ],
+  "job": "heal",
+  "look": "tidewhistler2",
+  "short": "Sigga",
+  "when": {
+   "flag": "met.sigga"
+  },
+  "arch": "healer",
+  "up": [
+   "heart"
+  ],
+  "down": []
+ },
+ {
+  "id": "shirin",
+  "name": "Caravan-master Shirin",
+  "role": "Caravan-master",
+  "row": "front",
+  "skills": [
+   "r.dash",
+   "r.orders"
+  ],
+  "job": "trade",
+  "look": "sunny",
+  "short": "Shirin",
+  "when": {
+   "flag": "met.shirin"
+  },
+  "arch": "rider",
+  "up": [
+   "nerve"
+  ],
+  "down": []
+ },
+ {
+  "id": "kaveh",
+  "name": "Old Kaveh",
+  "role": "Qanat digger",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.roots"
+  ],
+  "job": "build",
+  "look": "fisher",
+  "short": "Kaveh",
+  "when": {
+   "flag": "met.kaveh"
+  },
+  "arch": "artisan",
+  "up": [
+   "grit"
+  ],
+  "down": [
+   "finesse"
+  ]
+ },
+ {
+  "id": "temur",
+  "name": "Temur",
+  "role": "Hound-keeper",
+  "row": "back",
+  "skills": [
+   "r.frost",
+   "r.sling"
+  ],
+  "job": "kith",
+  "look": "tidewhistler1",
+  "short": "Temur",
+  "when": {
+   "flag": "met.temur"
+  },
+  "arch": "keeper",
+  "up": [
+   "heart"
+  ],
+  "down": []
+ },
+ {
+  "id": "fenwick",
+  "name": "Sergeant Fenwick",
+  "role": "Drill sergeant",
+  "row": "front",
+  "skills": [
+   "r.orders",
+   "r.shield"
+  ],
+  "job": "teach",
+  "look": "scout",
+  "short": "Fenwick",
+  "when": {
+   "flag": "met.fenwick"
+  },
+  "arch": "commander",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "finesse"
+  ]
+ },
+ {
+  "id": "tam",
+  "name": "Tam",
+  "role": "Gate guard",
+  "row": "front",
+  "skills": [
+   "r.shield",
+   "r.hammer"
+  ],
+  "job": "build",
+  "look": "gloamguard",
+  "short": "Tam",
+  "when": {
+   "flag": "met.tam"
+  },
+  "arch": "guardian",
+  "up": [
+   "grit"
+  ],
+  "down": [
+   "wits"
+  ]
+ },
+ {
+  "id": "bertram",
+  "name": "Big Bertram",
+  "role": "Strongman",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.shield"
+  ],
+  "job": "build",
+  "look": "bertram",
+  "short": "Bertram",
+  "when": {
+   "flag": "met.bertram"
+  },
+  "arch": "vanguard",
+  "up": [
+   "might",
+   "grit"
+  ],
+  "down": [
+   "finesse"
+  ]
+ },
+ {
+  "id": "mo",
+  "name": "Mo",
+  "role": "Isopod trainer",
+  "row": "back",
+  "skills": [
+   "r.sling",
+   "r.jingle"
+  ],
+  "job": "kith",
+  "look": "mo",
+  "short": "Mo",
+  "ask": "hb-mo",
+  "arch": "keeper",
+  "up": [
+   "heart"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "peg",
+  "name": "Postwoman Peg",
+  "role": "Postwoman",
+  "row": "back",
+  "skills": [
+   "r.dash",
+   "r.speech"
+  ],
+  "job": "trade",
+  "look": "hettymum",
+  "short": "Peg",
+  "ask": "q-peg",
+  "arch": "talker",
+  "up": [
+   "presence"
+  ],
+  "down": []
+ },
+ {
+  "id": "fizz",
+  "name": "Fizz",
+  "role": "Apprentice engineer",
+  "row": "back",
+  "skills": [
+   "r.zap",
+   "r.patch"
+  ],
+  "job": "craft",
+  "look": "kid",
+  "short": "Fizz",
+  "ask": "q-fizz",
+  "arch": "artisan",
+  "up": [
+   "wits"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "oona",
+  "name": "Net-mender Oona",
+  "role": "Net-mender",
+  "row": "back",
+  "skills": [
+   "r.patch",
+   "r.cannon"
+  ],
+  "job": "craft",
+  "look": "tidewhistler2",
+  "short": "Oona",
+  "ask": "q-oona",
+  "arch": "artisan",
+  "up": [
+   "finesse"
+  ],
+  "down": []
+ },
+ {
+  "id": "katla",
+  "name": "Katla",
+  "role": "Glacier guide",
+  "row": "front",
+  "skills": [
+   "r.frost",
+   "r.shield"
+  ],
+  "job": "scout",
+  "look": "hettymum",
+  "short": "Katla",
+  "ask": "q-katla",
+  "arch": "guardian",
+  "up": [
+   "nerve"
+  ],
+  "down": []
+ },
+ {
+  "id": "nasrin",
+  "name": "Star-reader Nasrin",
+  "role": "Navigator",
+  "row": "back",
+  "skills": [
+   "r.orders",
+   "r.arrow"
+  ],
+  "job": "scout",
+  "look": "sunny",
+  "short": "Nasrin",
+  "ask": "q-nasrin",
+  "arch": "scholar",
+  "up": [
+   "wits"
+  ],
+  "down": []
+ },
+ {
+  "id": "bahram",
+  "name": "Ice-keeper Bahram",
+  "role": "Storekeeper",
+  "row": "front",
+  "skills": [
+   "r.frost",
+   "r.hammer"
+  ],
+  "job": "cook",
+  "look": "fisher",
+  "short": "Bahram",
+  "ask": "gd-ice",
+  "arch": "keeper",
+  "up": [
+   "grit"
+  ],
+  "down": []
+ },
+ {
+  "id": "solongo",
+  "name": "Solongo",
+  "role": "Throat singer",
+  "row": "back",
+  "skills": [
+   "r.jingle",
+   "r.speech"
+  ],
+  "job": "teach",
+  "look": "baker",
+  "short": "Solongo",
+  "ask": "fl-sing",
+  "arch": "singer",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "tenzin",
+  "name": "Brother Tenzin",
+  "role": "Tea brewer",
+  "row": "back",
+  "skills": [
+   "r.tonic",
+   "r.steam"
+  ],
+  "job": "cook",
+  "look": "fisher",
+  "short": "Tenzin",
+  "ask": "te-boil",
+  "arch": "healer",
+  "up": [
+   "heart"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "yangchen",
+  "name": "Yangchen",
+  "role": "Herder",
+  "row": "front",
+  "skills": [
+   "r.shield",
+   "r.kite"
+  ],
+  "job": "cook",
+  "look": "baker",
+  "short": "Yangchen",
+  "ask": "km-herder",
+  "arch": "guardian",
+  "up": [
+   "heart"
+  ],
+  "down": []
+ },
+ {
+  "id": "bramble",
+  "name": "Bramble",
+  "role": "Cider-maker",
+  "row": "front",
+  "skills": [
+   "r.hammer",
+   "r.tonic"
+  ],
+  "job": "craft",
+  "look": "sunny",
+  "short": "Bramble",
+  "ask": "q-bramble",
+  "arch": "vanguard",
+  "up": [
+   "might"
+  ],
+  "down": [
+   "wits"
+  ]
  }
 ]

@@ -1,0 +1,110 @@
+{
+ "id": "gl-quest-reefkeeper",
+ "name": "A favour for Reef keeper Kai: reef crabs and a tide newt",
+ "backdrop": "marsh",
+ "intro": [
+  "Calm them for Reef keeper Kai! Lee's Soft whistle (under Charlee) calms a critter."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Reef crab",
+   "look": "gl-reef-crab",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 50,
+   "kith": true,
+   "level": 9,
+   "species": "reef-brineback",
+   "temperament": "bold"
+  },
+  {
+   "id": "w2",
+   "name": "Tide newt",
+   "look": "gl-tide-newt",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 50,
+   "kith": true,
+   "level": 9,
+   "species": "tide-wadeskin",
+   "temperament": "curious"
+  },
+  {
+   "id": "w3",
+   "name": "Reef crab",
+   "look": "gl-reef-crab",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 50,
+   "kith": true,
+   "level": 9,
+   "species": "reef-brineback",
+   "temperament": "bold"
+  }
+ ]
+}

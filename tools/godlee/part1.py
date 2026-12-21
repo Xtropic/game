@@ -784,6 +784,7 @@ for a in actors:
 assert all(any(a["id"] == k for a in actors) for k in TRADERS), "a trader is missing"
 treasures.add(globals())  # treasures for the kingdom and the critters
 critters.add(globals())  # wild critters to befriend in every realm
+import quests; quests.add(globals())  # favours asked by district recruits, and people from the story who join
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
 

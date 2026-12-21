@@ -1,0 +1,109 @@
+{
+ "id": "gl-quest-tashi",
+ "name": "A favour for Champion Tashi: spirecrests and a puffwing",
+ "backdrop": "meadow",
+ "intro": [
+  "Calm them for Champion Tashi! Lee's Soft whistle (under Charlee) calms a critter."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Spirecrest",
+   "look": "gl-spirecrest",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "spirecrest",
+   "temperament": "proud"
+  },
+  {
+   "id": "w2",
+   "name": "Puffwing",
+   "look": "mistwing",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "mistwing",
+   "temperament": "skittish"
+  },
+  {
+   "id": "w3",
+   "name": "Spirecrest",
+   "look": "gl-spirecrest",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "peck"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "spirecrest",
+   "temperament": "proud"
+  }
+ ]
+}

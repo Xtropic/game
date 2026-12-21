@@ -1,0 +1,112 @@
+{
+ "id": "gl-quest-solongo",
+ "name": "A favour for Solongo: snow striders and a fog cat",
+ "backdrop": "snow",
+ "intro": [
+  "Calm them for Solongo! Lee's Soft whistle (under Charlee) calms a critter."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Snow strider",
+   "look": "gl-snow-strider",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 74,
+   "kith": true,
+   "level": 15,
+   "species": "snow-strider",
+   "temperament": "proud"
+  },
+  {
+   "id": "w2",
+   "name": "Fog cat",
+   "look": "gl-fog-cat",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "pounce",
+    "nip"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 74,
+   "kith": true,
+   "level": 15,
+   "species": "fog-reedcat",
+   "temperament": "skittish"
+  },
+  {
+   "id": "w3",
+   "name": "Snow strider",
+   "look": "gl-snow-strider",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 74,
+   "kith": true,
+   "level": 15,
+   "species": "snow-strider",
+   "temperament": "proud"
+  }
+ ]
+}

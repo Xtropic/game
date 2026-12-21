@@ -155,7 +155,29 @@
   "nell": "Lock-keeper Nell",
   "lungten": "Brother Lungten",
   "sonam": "Sonam",
-  "dunn": "Miller Dunn"
+  "dunn": "Miller Dunn",
+  "clem": "Well-digger Clem",
+  "tock": "Stoker Tock",
+  "flick": "Flick",
+  "lhamo": "Master Lhamo",
+  "gale": "Gale",
+  "bjarki": "Bjarki",
+  "sigga": "Spring-keeper Sigga",
+  "shirin": "Caravan-master Shirin",
+  "kaveh": "Old Kaveh",
+  "temur": "Temur",
+  "fenwick": "Sergeant Fenwick",
+  "tam": "Tam",
+  "peg": "Postwoman Peg",
+  "fizz": "Fizz",
+  "oona": "Net-mender Oona",
+  "katla": "Katla",
+  "nasrin": "Star-reader Nasrin",
+  "bahram": "Ice-keeper Bahram",
+  "solongo": "Solongo",
+  "tenzin": "Brother Tenzin",
+  "yangchen": "Yangchen",
+  "bramble": "Bramble"
  },
  "objectives": {
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
@@ -3561,30 +3583,135 @@
      },
      "then": [
       {
-       "choose": "Hekla might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.beachkid.1"
+       },
+       "then": [
         {
-         "label": "Ask Hekla to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.beachkid.2"
+         },
+         "then": [
           {
-           "say": "beachkid",
-           "text": "\"I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?\""
-          },
+           "if": {
+            "flag": "quest.beachkid.3"
+           },
+           "then": [
+            {
+             "say": "beachkid",
+             "text": "\"I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?\""
+            },
+            {
+             "set": {
+              "recruited.beachkid": true
+             }
+            },
+            {
+             "toast": "Hekla joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Hekla scoops up a handful of beach. \"Why is our sand black?\"",
+             "options": [
+              {
+               "label": "It's lava rock, ground down by the waves",
+               "do": [
+                {
+                 "say": "beachkid",
+                 "text": "\"Yes! Black basalt, smashed small by the sea. Snip agrees.\""
+                },
+                {
+                 "set": {
+                  "quest.beachkid.3": true
+                 }
+                },
+                {
+                 "say": "beachkid",
+                 "text": "\"I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?\""
+                },
+                {
+                 "set": {
+                  "recruited.beachkid": true
+                 }
+                },
+                {
+                 "toast": "Hekla joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "The volcano burnt it",
+               "do": [
+                {
+                 "say": "beachkid",
+                 "text": "\"No! Even Snip knows that one. Try again.\""
+                }
+               ]
+              },
+              {
+               "label": "Squids spilt their ink on it",
+               "do": [
+                {
+                 "say": "beachkid",
+                 "text": "\"No! Even Snip knows that one. Try again.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.beachkid": true
-           }
-          },
-          {
-           "toast": "Hekla joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Find Hekla's crab Snip in Emberglen.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "bbSand"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Hekla might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "bbSand"
+           "label": "Ask Hekla to join the lighthouse",
+           "do": [
+            {
+             "say": "beachkid",
+             "text": "\"My crab Snip ran off to the hot springs! Find him, then I'll come. And Snip comes too.\""
+            },
+            {
+             "set": {
+              "quest.beachkid.1": true
+             }
+            },
+            {
+             "toast": "Find Hekla's crab Snip in Emberglen."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "bbSand"
+            }
+           ]
           }
          ]
         }
@@ -3656,30 +3783,135 @@
      },
      "then": [
       {
-       "choose": "Gardener Roya might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.roya.1"
+       },
+       "then": [
         {
-         "label": "Ask Gardener Roya to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.roya.2"
+         },
+         "then": [
           {
-           "say": "roya",
-           "text": "\"A herb garden by the sea? Salt wind is hard on mint. I'd better come and see to it.\""
-          },
+           "if": {
+            "flag": "quest.roya.3"
+           },
+           "then": [
+            {
+             "say": "roya",
+             "text": "\"A herb garden by the sea? Salt wind is hard on mint. I'd better come and see to it.\""
+            },
+            {
+             "set": {
+              "recruited.roya": true
+             }
+            },
+            {
+             "toast": "Gardener Roya joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Roya tips a can over the mint. \"Why do desert gardeners water at dawn and dusk, never at noon?\"",
+             "options": [
+              {
+               "label": "Water is heavier at noon",
+               "do": [
+                {
+                 "say": "roya",
+                 "text": "\"No, dear. Think about the hot sun and a puddle.\""
+                }
+               ]
+              },
+              {
+               "label": "It's cooler, so less water dries up into the air",
+               "do": [
+                {
+                 "say": "roya",
+                 "text": "\"Exactly. In the midday sun half of it would evaporate before the roots got a sip.\""
+                },
+                {
+                 "set": {
+                  "quest.roya.3": true
+                 }
+                },
+                {
+                 "say": "roya",
+                 "text": "\"A herb garden by the sea? Salt wind is hard on mint. I'd better come and see to it.\""
+                },
+                {
+                 "set": {
+                  "recruited.roya": true
+                 }
+                },
+                {
+                 "toast": "Gardener Roya joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "Plants are asleep at noon",
+               "do": [
+                {
+                 "say": "roya",
+                 "text": "\"No, dear. Think about the hot sun and a puddle.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.roya": true
-           }
-          },
-          {
-           "toast": "Gardener Roya joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Find Roya's seed sack in Sunmarch.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "gdGardener"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Gardener Roya might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "gdGardener"
+           "label": "Ask Gardener Roya to join the lighthouse",
+           "do": [
+            {
+             "say": "roya",
+             "text": "\"My new seeds are in a sack I left in the town square. Fetch them, then answer me a gardener's riddle.\""
+            },
+            {
+             "set": {
+              "quest.roya.1": true
+             }
+            },
+            {
+             "toast": "Find Roya's seed sack in Sunmarch."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "gdGardener"
+            }
+           ]
           }
          ]
         }
@@ -3716,10 +3948,175 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "gdIce"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.bahram"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.bahram.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.bahram.2"
+         },
+         "then": [
+          {
+           "say": "bahram",
+           "text": "\"Cold stores, fresh food, ice for sore heads. I'm coming.\""
+          },
+          {
+           "set": {
+            "recruited.bahram": true
+           }
+          },
+          {
+           "toast": "Ice-keeper Bahram joins! Choose who travels with Lee in Menu > Party."
+          }
+         ],
+         "else": [
+          {
+           "choose": "Bahram pats the tall mud dome. \"How does my ice house keep ice frozen all through the hot summer?\"",
+           "options": [
+            {
+             "label": "Very thick mud walls keep the heat out",
+             "do": [
+              {
+               "say": "bahram",
+               "text": "\"That's it. Walls thicker than your arm is long. The heat can't get through.\""
+              },
+              {
+               "set": {
+                "quest.bahram.2": true
+               }
+              },
+              {
+               "say": "bahram",
+               "text": "\"Cold stores, fresh food, ice for sore heads. I'm coming.\""
+              },
+              {
+               "set": {
+                "recruited.bahram": true
+               }
+              },
+              {
+               "toast": "Ice-keeper Bahram joins! Choose who travels with Lee in Menu > Party."
+              }
+             ]
+            },
+            {
+             "label": "The dome is full of snow clouds",
+             "do": [
+              {
+               "say": "bahram",
+               "text": "\"No. Think about a woolly hat, but for ice.\""
+              }
+             ]
+            },
+            {
+             "label": "Mud is naturally cold",
+             "do": [
+              {
+               "say": "bahram",
+               "text": "\"No. Think about a woolly hat, but for ice.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Ice-keeper Bahram might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Ice-keeper Bahram to join the lighthouse",
+           "do": [
+            {
+             "say": "bahram",
+             "text": "\"Help me keep the ice, and I'll keep your stores cold. First, a question about my ice house.\""
+            },
+            {
+             "set": {
+              "quest.bahram.1": true
+             }
+            },
+            {
+             "choose": "Bahram pats the tall mud dome. \"How does my ice house keep ice frozen all through the hot summer?\"",
+             "options": [
+              {
+               "label": "Very thick mud walls keep the heat out",
+               "do": [
+                {
+                 "say": "bahram",
+                 "text": "\"That's it. Walls thicker than your arm is long. The heat can't get through.\""
+                },
+                {
+                 "set": {
+                  "quest.bahram.2": true
+                 }
+                },
+                {
+                 "say": "bahram",
+                 "text": "\"Cold stores, fresh food, ice for sore heads. I'm coming.\""
+                },
+                {
+                 "set": {
+                  "recruited.bahram": true
+                 }
+                },
+                {
+                 "toast": "Ice-keeper Bahram joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "The dome is full of snow clouds",
+               "do": [
+                {
+                 "say": "bahram",
+                 "text": "\"No. Think about a woolly hat, but for ice.\""
+                }
+               ]
+              },
+              {
+               "label": "Mud is naturally cold",
+               "do": [
+                {
+                 "say": "bahram",
+                 "text": "\"No. Think about a woolly hat, but for ice.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "gdIce"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "gdIce"
+      }
+     ]
     }
    ],
-   "name": "The ice-keeper"
+   "name": "Ice-keeper Bahram"
   },
   {
    "id": "gd-pigeons",
@@ -3764,11 +4161,15 @@
      },
      "then": [
       {
-       "choose": "Old Saran might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.saran.1"
+       },
+       "then": [
         {
-         "label": "Ask Old Saran to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.saran.2"
+         },
+         "then": [
           {
            "say": "saran",
            "text": "\"Forty winters on this ice. I can sit by a lighthouse for one. Bring the kettle.\""
@@ -3781,33 +4182,98 @@
           {
            "toast": "Old Saran joins! Choose who travels with Lee in Menu > Party."
           }
-         ]
-        },
-        {
-         "label": "Just chat",
-         "do": [
+         ],
+         "else": [
           {
-           "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
+           "choose": "Calm the critters on the frozen lake.",
            "options": [
             {
-             "label": "Look at what's for sale",
-             "do": [
-              {
-               "shop": "gl-frost"
-              }
-             ]
+             "label": "I'm on it",
+             "do": []
             },
             {
              "label": "Just chat",
              "do": [
               {
-               "run": "flFish"
+               "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
+               "options": [
+                {
+                 "label": "Look at what's for sale",
+                 "do": [
+                  {
+                   "shop": "gl-frost"
+                  }
+                 ]
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "run": "flFish"
+                  }
+                 ]
+                },
+                {
+                 "label": "Not now",
+                 "do": []
+                }
+               ]
               }
              ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Old Saran might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Old Saran to join the lighthouse",
+           "do": [
+            {
+             "say": "saran",
+             "text": "\"Fog cats have been stealing my fish off the ice. Calm them, and I'll leave the lake to my nephew.\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "set": {
+              "quest.saran.1": true
+             }
+            },
+            {
+             "toast": "Calm the critters on the frozen lake."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "choose": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master. Buy something?",
+             "options": [
+              {
+               "label": "Look at what's for sale",
+               "do": [
+                {
+                 "shop": "gl-frost"
+                }
+               ]
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "run": "flFish"
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -3862,11 +4328,15 @@
      },
      "then": [
       {
-       "choose": "Bolat might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.eagler.1"
+       },
+       "then": [
         {
-         "label": "Ask Bolat to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.eagler.2"
+         },
+         "then": [
           {
            "say": "eagler",
            "text": "\"My eagle can see a mouse from a mile up. She'll spot trouble before it spots you.\""
@@ -3879,13 +4349,56 @@
           {
            "toast": "Bolat joins! Choose who travels with Lee in Menu > Party."
           }
-         ]
-        },
-        {
-         "label": "Just chat",
-         "do": [
+         ],
+         "else": [
           {
-           "run": "flEagle"
+           "choose": "Find Bolat's eagle hood in Frostmoor.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "flEagle"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Bolat might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Bolat to join the lighthouse",
+           "do": [
+            {
+             "say": "eagler",
+             "text": "\"My eagle's leather hood blew away over the moor. She won't settle without it.\""
+            },
+            {
+             "set": {
+              "quest.eagler.1": true
+             }
+            },
+            {
+             "toast": "Find Bolat's eagle hood in Frostmoor."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "flEagle"
+            }
+           ]
           }
          ]
         }
@@ -3922,10 +4435,97 @@
    "look": "baker",
    "talk": [
     {
-     "run": "flSing"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.solongo"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.solongo.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.solongo.2"
+         },
+         "then": [
+          {
+           "say": "solongo",
+           "text": "\"Two notes at once, from one throat. Wait till your troopers hear it. I'll come.\""
+          },
+          {
+           "set": {
+            "recruited.solongo": true
+           }
+          },
+          {
+           "toast": "Solongo joins! Choose who travels with Lee in Menu > Party."
+          }
+         ],
+         "else": [
+          {
+           "choose": "Calm the critters on Frostmoor.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "flSing"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Solongo might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Solongo to join the lighthouse",
+           "do": [
+            {
+             "say": "solongo",
+             "text": "\"Sing with me, and calm the critters on the moor. Then I'll sing for your lighthouse.\""
+            },
+            {
+             "set": {
+              "quest.solongo.1": true
+             }
+            },
+            {
+             "toast": "Calm the critters on Frostmoor."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "flSing"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "flSing"
+      }
+     ]
     }
    ],
-   "name": "A herder by the fire"
+   "name": "Solongo"
   },
   {
    "id": "fl-hat",
@@ -3957,30 +4557,135 @@
      },
      "then": [
       {
-       "choose": "Old Mother Hesketh might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.hesketh.1"
+       },
+       "then": [
         {
-         "label": "Ask Old Mother Hesketh to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.hesketh.2"
+         },
+         "then": [
           {
-           "say": "hesketh",
-           "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
-          },
+           "if": {
+            "flag": "quest.hesketh.3"
+           },
+           "then": [
+            {
+             "say": "hesketh",
+             "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
+            },
+            {
+             "set": {
+              "recruited.hesketh": true
+             }
+            },
+            {
+             "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Old Mother Hesketh smiles. \"Thank you, dear. Now. Why do bees visit flowers?\"",
+             "options": [
+              {
+               "label": "To eat the petals",
+               "do": [
+                {
+                 "say": "hesketh",
+                 "text": "\"Ha! No. Bees are far too busy for naps.\""
+                }
+               ]
+              },
+              {
+               "label": "For nectar and pollen, and they carry pollen from flower to flower",
+               "do": [
+                {
+                 "say": "hesketh",
+                 "text": "\"Clever. No bees, no apples. That's why I love them.\""
+                },
+                {
+                 "set": {
+                  "quest.hesketh.3": true
+                 }
+                },
+                {
+                 "say": "hesketh",
+                 "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
+                },
+                {
+                 "set": {
+                  "recruited.hesketh": true
+                 }
+                },
+                {
+                 "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "To have a nap in the petals",
+               "do": [
+                {
+                 "say": "hesketh",
+                 "text": "\"Ha! No. Bees are far too busy for naps.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.hesketh": true
-           }
-          },
-          {
-           "toast": "Old Mother Hesketh joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Find Old Mother Hesketh's bee swarm in Greyford.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "orBees"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Old Mother Hesketh might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "orBees"
+           "label": "Ask Old Mother Hesketh to join the lighthouse",
+           "do": [
+            {
+             "say": "hesketh",
+             "text": "\"My bees swarmed and flew off down to Greyford. Find the swarm and tell me where it hangs.\""
+            },
+            {
+             "set": {
+              "quest.hesketh.1": true
+             }
+            },
+            {
+             "toast": "Find Old Mother Hesketh's bee swarm in Greyford."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "orBees"
+            }
+           ]
           }
          ]
         }
@@ -4010,11 +4715,15 @@
      },
      "then": [
       {
-       "choose": "Farmer Pike might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.pike.1"
+       },
+       "then": [
         {
-         "label": "Ask Farmer Pike to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.pike.2"
+         },
+         "then": [
           {
            "say": "pike",
            "text": "\"I can dig, fence and lift a cow. Two out of three are useful for a lighthouse.\""
@@ -4027,13 +4736,56 @@
           {
            "toast": "Farmer Pike joins! Choose who travels with Lee in Menu > Party."
           }
-         ]
-        },
-        {
-         "label": "Just chat",
-         "do": [
+         ],
+         "else": [
           {
-           "run": "orFarmer"
+           "choose": "Calm the thornpups in the orchard.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "orFarmer"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Farmer Pike might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Farmer Pike to join the lighthouse",
+           "do": [
+            {
+             "say": "pike",
+             "text": "\"Thornpups are digging up my turnips. See them off and I'll dig for you instead.\""
+            },
+            {
+             "set": {
+              "quest.pike.1": true
+             }
+            },
+            {
+             "toast": "Calm the thornpups in the orchard."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "orFarmer"
+            }
+           ]
           }
          ]
         }
@@ -4092,30 +4844,135 @@
      },
      "then": [
       {
-       "choose": "Lock-keeper Nell might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.nell.1"
+       },
+       "then": [
         {
-         "label": "Ask Lock-keeper Nell to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.nell.2"
+         },
+         "then": [
           {
-           "say": "nell",
-           "text": "\"Gates, sluices and stubborn machines. If it opens and shuts, I'm your woman.\""
-          },
+           "if": {
+            "flag": "quest.nell.3"
+           },
+           "then": [
+            {
+             "say": "nell",
+             "text": "\"Gates, sluices and stubborn machines. If it opens and shuts, I'm your woman.\""
+            },
+            {
+             "set": {
+              "recruited.nell": true
+             }
+            },
+            {
+             "toast": "Lock-keeper Nell joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Nell spins the key. \"So. How does a canal lock lift a boat uphill?\"",
+             "options": [
+              {
+               "label": "The boat climbs the gates",
+               "do": [
+                {
+                 "say": "nell",
+                 "text": "\"No! Have you ever seen a boat climb? Try again.\""
+                }
+               ]
+              },
+              {
+               "label": "The lock fills with water and the boat floats up",
+               "do": [
+                {
+                 "say": "nell",
+                 "text": "\"That's it. Shut the gates, let the water in, and up she floats.\""
+                },
+                {
+                 "set": {
+                  "quest.nell.3": true
+                 }
+                },
+                {
+                 "say": "nell",
+                 "text": "\"Gates, sluices and stubborn machines. If it opens and shuts, I'm your woman.\""
+                },
+                {
+                 "set": {
+                  "recruited.nell": true
+                 }
+                },
+                {
+                 "toast": "Lock-keeper Nell joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "A crane lifts the boat",
+               "do": [
+                {
+                 "say": "nell",
+                 "text": "\"No! Have you ever seen a boat climb? Try again.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.nell": true
-           }
-          },
-          {
-           "toast": "Lock-keeper Nell joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Find Lock-keeper Nell's key in Clanghammer.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "lwLock"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Lock-keeper Nell might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "lwLock"
+           "label": "Ask Lock-keeper Nell to join the lighthouse",
+           "do": [
+            {
+             "say": "nell",
+             "text": "\"I've lost the key to the top lock somewhere in the top town. Find it, then tell me how a lock works.\""
+            },
+            {
+             "set": {
+              "quest.nell.1": true
+             }
+            },
+            {
+             "toast": "Find Lock-keeper Nell's key in Clanghammer."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "lwLock"
+            }
+           ]
           }
          ]
         }
@@ -4158,30 +5015,135 @@
      },
      "then": [
       {
-       "choose": "Big Ada might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.founder.1"
+       },
+       "then": [
         {
-         "label": "Ask Big Ada to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.founder.2"
+         },
+         "then": [
           {
-           "say": "founder",
-           "text": "\"You need things built? I build things. Big things. Stand back.\""
-          },
+           "if": {
+            "flag": "quest.founder.3"
+           },
+           "then": [
+            {
+             "say": "founder",
+             "text": "\"You need things built? I build things. Big things. Stand back.\""
+            },
+            {
+             "set": {
+              "recruited.founder": true
+             }
+            },
+            {
+             "toast": "Big Ada joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Big Ada taps the tongs on her anvil. \"Quick one. What do I add to iron to make steel?\"",
+             "options": [
+              {
+               "label": "A little gold",
+               "do": [
+                {
+                 "say": "founder",
+                 "text": "\"Ha! No. Think about what's in the coal smoke.\""
+                }
+               ]
+              },
+              {
+               "label": "A little carbon",
+               "do": [
+                {
+                 "say": "founder",
+                 "text": "\"Right! A pinch of carbon makes iron much harder and stronger. Too much and it snaps.\""
+                },
+                {
+                 "set": {
+                  "quest.founder.3": true
+                 }
+                },
+                {
+                 "say": "founder",
+                 "text": "\"You need things built? I build things. Big things. Stand back.\""
+                },
+                {
+                 "set": {
+                  "recruited.founder": true
+                 }
+                },
+                {
+                 "toast": "Big Ada joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "A little salt",
+               "do": [
+                {
+                 "say": "founder",
+                 "text": "\"Ha! No. Think about what's in the coal smoke.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.founder": true
-           }
-          },
-          {
-           "toast": "Big Ada joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Find Big Ada's tongs in Clanghammer's top town.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "lwFoundry"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Big Ada might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "lwFoundry"
+           "label": "Ask Big Ada to join the lighthouse",
+           "do": [
+            {
+             "say": "founder",
+             "text": "\"I'll build your lighthouse anything. First I need my lucky tongs: I left them up in the top town.\""
+            },
+            {
+             "set": {
+              "quest.founder.1": true
+             }
+            },
+            {
+             "toast": "Find Big Ada's tongs in Clanghammer's top town."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "lwFoundry"
+            }
+           ]
           }
          ]
         }
@@ -4263,30 +5225,135 @@
      },
      "then": [
       {
-       "choose": "Reef keeper Kai might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.reefkeeper.1"
+       },
+       "then": [
         {
-         "label": "Ask Reef keeper Kai to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.reefkeeper.2"
+         },
+         "then": [
           {
-           "say": "reefkeeper",
-           "text": "\"The reef will look after itself for a bit. I'll come. Someone has to keep you lot hydrated.\""
-          },
+           "if": {
+            "flag": "quest.reefkeeper.3"
+           },
+           "then": [
+            {
+             "say": "reefkeeper",
+             "text": "\"The reef will look after itself for a bit. I'll come. Someone has to keep you lot hydrated.\""
+            },
+            {
+             "set": {
+              "recruited.reefkeeper": true
+             }
+            },
+            {
+             "toast": "Reef keeper Kai joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Kai holds up a twig of pink coral. \"So what is coral, really?\"",
+             "options": [
+              {
+               "label": "A sea plant, like seaweed",
+               "do": [
+                {
+                 "say": "reefkeeper",
+                 "text": "\"People always say that. Look closer: those bumps have tiny arms.\""
+                }
+               ]
+              },
+              {
+               "label": "Tiny animals called polyps that build stony homes",
+               "do": [
+                {
+                 "say": "reefkeeper",
+                 "text": "\"That's it. Each little bump is a polyp. Millions of them built this reef.\""
+                },
+                {
+                 "set": {
+                  "quest.reefkeeper.3": true
+                 }
+                },
+                {
+                 "say": "reefkeeper",
+                 "text": "\"The reef will look after itself for a bit. I'll come. Someone has to keep you lot hydrated.\""
+                },
+                {
+                 "set": {
+                  "recruited.reefkeeper": true
+                 }
+                },
+                {
+                 "toast": "Reef keeper Kai joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "A kind of pink rock",
+               "do": [
+                {
+                 "say": "reefkeeper",
+                 "text": "\"People always say that. Look closer: those bumps have tiny arms.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.reefkeeper": true
-           }
-          },
-          {
-           "toast": "Reef keeper Kai joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Calm the critters in Tidewhistle.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "mgKai"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Reef keeper Kai might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "mgKai"
+           "label": "Ask Reef keeper Kai to join the lighthouse",
+           "do": [
+            {
+             "say": "reefkeeper",
+             "text": "\"Something keeps tipping over my baby corals. Calm the critters by the town, and answer me one question.\""
+            },
+            {
+             "set": {
+              "quest.reefkeeper.1": true
+             }
+            },
+            {
+             "toast": "Calm the critters in Tidewhistle."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "mgKai"
+            }
+           ]
           }
          ]
         }
@@ -4358,11 +5425,15 @@
      },
      "then": [
       {
-       "choose": "Brother Lungten might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.lungten.1"
+       },
+       "then": [
         {
-         "label": "Ask Brother Lungten to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.lungten.2"
+         },
+         "then": [
           {
            "say": "lungten",
            "text": "\"A good teacher goes where the learning is. I hear yours involves a great deal of exploding.\""
@@ -4375,13 +5446,134 @@
           {
            "toast": "Brother Lungten joins! Choose who travels with Lee in Menu > Party."
           }
-         ]
-        },
-        {
-         "label": "Just chat",
-         "do": [
+         ],
+         "else": [
           {
-           "run": "teMonk"
+           "choose": "Brother Lungten folds his hands. \"Why is it harder to breathe up here than by the sea?\"",
+           "options": [
+            {
+             "label": "The clouds use up the air",
+             "do": [
+              {
+               "say": "lungten",
+               "text": "\"Not quite. Think about the air itself.\""
+              }
+             ]
+            },
+            {
+             "label": "Mountains are too cold for lungs",
+             "do": [
+              {
+               "say": "lungten",
+               "text": "\"Not quite. Think about the air itself.\""
+              }
+             ]
+            },
+            {
+             "label": "The air is thinner, so each breath has less oxygen",
+             "do": [
+              {
+               "say": "lungten",
+               "text": "\"Good. Thin air, less oxygen in every breath. That is why we walk slowly.\""
+              },
+              {
+               "set": {
+                "quest.lungten.2": true
+               }
+              },
+              {
+               "say": "lungten",
+               "text": "\"A good teacher goes where the learning is. I hear yours involves a great deal of exploding.\""
+              },
+              {
+               "set": {
+                "recruited.lungten": true
+               }
+              },
+              {
+               "toast": "Brother Lungten joins! Choose who travels with Lee in Menu > Party."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Brother Lungten might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Brother Lungten to join the lighthouse",
+           "do": [
+            {
+             "say": "lungten",
+             "text": "\"A teacher must test a pupil. One question, and then I will gladly come.\""
+            },
+            {
+             "set": {
+              "quest.lungten.1": true
+             }
+            },
+            {
+             "choose": "Brother Lungten folds his hands. \"Why is it harder to breathe up here than by the sea?\"",
+             "options": [
+              {
+               "label": "The clouds use up the air",
+               "do": [
+                {
+                 "say": "lungten",
+                 "text": "\"Not quite. Think about the air itself.\""
+                }
+               ]
+              },
+              {
+               "label": "Mountains are too cold for lungs",
+               "do": [
+                {
+                 "say": "lungten",
+                 "text": "\"Not quite. Think about the air itself.\""
+                }
+               ]
+              },
+              {
+               "label": "The air is thinner, so each breath has less oxygen",
+               "do": [
+                {
+                 "say": "lungten",
+                 "text": "\"Good. Thin air, less oxygen in every breath. That is why we walk slowly.\""
+                },
+                {
+                 "set": {
+                  "quest.lungten.2": true
+                 }
+                },
+                {
+                 "say": "lungten",
+                 "text": "\"A good teacher goes where the learning is. I hear yours involves a great deal of exploding.\""
+                },
+                {
+                 "set": {
+                  "recruited.lungten": true
+                 }
+                },
+                {
+                 "toast": "Brother Lungten joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "teMonk"
+            }
+           ]
           }
          ]
         }
@@ -4411,30 +5603,135 @@
      },
      "then": [
       {
-       "choose": "Sonam might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.sonam.1"
+       },
+       "then": [
         {
-         "label": "Ask Sonam to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.sonam.2"
+         },
+         "then": [
           {
-           "say": "sonam",
-           "text": "\"Only the top two leaves and a bud, every time. I'm very good at being careful. Can I come?\""
-          },
+           "if": {
+            "flag": "quest.sonam.3"
+           },
+           "then": [
+            {
+             "say": "sonam",
+             "text": "\"Only the top two leaves and a bud, every time. I'm very good at being careful. Can I come?\""
+            },
+            {
+             "set": {
+              "recruited.sonam": true
+             }
+            },
+            {
+             "toast": "Sonam joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Sonam holds up a leaf. \"A tea bush makes its own food. What does it use?\"",
+             "options": [
+              {
+               "label": "Sunlight, water and air",
+               "do": [
+                {
+                 "say": "sonam",
+                 "text": "\"Yes! Green leaves catch sunlight and turn water and air into sugar.\""
+                },
+                {
+                 "set": {
+                  "quest.sonam.3": true
+                 }
+                },
+                {
+                 "say": "sonam",
+                 "text": "\"Only the top two leaves and a bud, every time. I'm very good at being careful. Can I come?\""
+                },
+                {
+                 "set": {
+                  "recruited.sonam": true
+                 }
+                },
+                {
+                 "toast": "Sonam joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "Only soil",
+               "do": [
+                {
+                 "say": "sonam",
+                 "text": "\"No, the soil only gives water and a few minerals. Try again.\""
+                }
+               ]
+              },
+              {
+               "label": "Moonlight",
+               "do": [
+                {
+                 "say": "sonam",
+                 "text": "\"No, the soil only gives water and a few minerals. Try again.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.sonam": true
-           }
-          },
-          {
-           "toast": "Sonam joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Find Sonam's basket in Kitemeadow.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "tePicker"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Sonam might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "tePicker"
+           "label": "Ask Sonam to join the lighthouse",
+           "do": [
+            {
+             "say": "sonam",
+             "text": "\"I dropped my picking basket in Kitemeadow. Bring it back, and answer a tea picker's question.\""
+            },
+            {
+             "set": {
+              "quest.sonam.1": true
+             }
+            },
+            {
+             "toast": "Find Sonam's basket in Kitemeadow."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "tePicker"
+            }
+           ]
           }
          ]
         }
@@ -4464,11 +5761,15 @@
      },
      "then": [
       {
-       "choose": "Dorji might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.herder.1"
+       },
+       "then": [
         {
-         "label": "Ask Dorji to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.herder.2"
+         },
+         "then": [
           {
            "say": "herder",
            "text": "\"I'll come. The yaks can manage. They mostly manage me.\""
@@ -4481,13 +5782,56 @@
           {
            "toast": "Dorji joins! Choose who travels with Lee in Menu > Party."
           }
-         ]
-        },
-        {
-         "label": "Just chat",
-         "do": [
+         ],
+         "else": [
           {
-           "run": "teYak"
+           "choose": "Find Dorji's yak bell in Cloudspire.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "teYak"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Dorji might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Dorji to join the lighthouse",
+           "do": [
+            {
+             "say": "herder",
+             "text": "\"My youngest yak's bell is gone, and now I can't hear where she's got to. Somewhere in the town, I think.\""
+            },
+            {
+             "set": {
+              "quest.herder.1": true
+             }
+            },
+            {
+             "toast": "Find Dorji's yak bell in Cloudspire."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "teYak"
+            }
+           ]
           }
          ]
         }
@@ -4540,10 +5884,317 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "teBoil"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.tenzin"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.tenzin.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.tenzin.2"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.tenzin.3"
+           },
+           "then": [
+            {
+             "say": "tenzin",
+             "text": "\"Good tea, good answers. Your lighthouse has both now. I'll bring the kettle.\""
+            },
+            {
+             "set": {
+              "recruited.tenzin": true
+             }
+            },
+            {
+             "toast": "Brother Tenzin joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Brother Tenzin lifts the lid. \"Why does water boil at a lower heat up here?\"",
+             "options": [
+              {
+               "label": "Mountain water is lighter",
+               "do": [
+                {
+                 "say": "tenzin",
+                 "text": "\"No. Think about the air.\""
+                }
+               ]
+              },
+              {
+               "label": "The kettle is closer to the Sun",
+               "do": [
+                {
+                 "say": "tenzin",
+                 "text": "\"No. Think about the air.\""
+                }
+               ]
+              },
+              {
+               "label": "There's less air pressing down on it",
+               "do": [
+                {
+                 "say": "tenzin",
+                 "text": "\"Good. Less air pushing on the water, so it boils before it gets as hot. That's why our tea is weaker!\""
+                },
+                {
+                 "set": {
+                  "quest.tenzin.3": true
+                 }
+                },
+                {
+                 "say": "tenzin",
+                 "text": "\"Good tea, good answers. Your lighthouse has both now. I'll bring the kettle.\""
+                },
+                {
+                 "set": {
+                  "recruited.tenzin": true
+                 }
+                },
+                {
+                 "toast": "Brother Tenzin joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "choose": "Bring Brother Tenzin 20 coin for tea. Pay 20 coin?",
+           "options": [
+            {
+             "label": "Pay 20 coin",
+             "do": [
+              {
+               "pay": 20,
+               "then": [
+                {
+                 "say": "tenzin",
+                 "text": "\"Thank you! That's a weight off.\""
+                },
+                {
+                 "set": {
+                  "quest.tenzin.2": true
+                 }
+                },
+                {
+                 "choose": "Brother Tenzin lifts the lid. \"Why does water boil at a lower heat up here?\"",
+                 "options": [
+                  {
+                   "label": "Mountain water is lighter",
+                   "do": [
+                    {
+                     "say": "tenzin",
+                     "text": "\"No. Think about the air.\""
+                    }
+                   ]
+                  },
+                  {
+                   "label": "The kettle is closer to the Sun",
+                   "do": [
+                    {
+                     "say": "tenzin",
+                     "text": "\"No. Think about the air.\""
+                    }
+                   ]
+                  },
+                  {
+                   "label": "There's less air pressing down on it",
+                   "do": [
+                    {
+                     "say": "tenzin",
+                     "text": "\"Good. Less air pushing on the water, so it boils before it gets as hot. That's why our tea is weaker!\""
+                    },
+                    {
+                     "set": {
+                      "quest.tenzin.3": true
+                     }
+                    },
+                    {
+                     "say": "tenzin",
+                     "text": "\"Good tea, good answers. Your lighthouse has both now. I'll bring the kettle.\""
+                    },
+                    {
+                     "set": {
+                      "recruited.tenzin": true
+                     }
+                    },
+                    {
+                     "toast": "Brother Tenzin joins! Choose who travels with Lee in Menu > Party."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "say": "",
+                 "text": "Lee hasn't got enough coin yet."
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Not yet",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "teBoil"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Brother Tenzin might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Brother Tenzin to join the lighthouse",
+           "do": [
+            {
+             "say": "tenzin",
+             "text": "\"My kettle boils, but the tea won't brew right. Bring me coin for better tea, and a good answer.\""
+            },
+            {
+             "set": {
+              "quest.tenzin.1": true
+             }
+            },
+            {
+             "choose": "Bring Brother Tenzin 20 coin for tea. Pay 20 coin?",
+             "options": [
+              {
+               "label": "Pay 20 coin",
+               "do": [
+                {
+                 "pay": 20,
+                 "then": [
+                  {
+                   "say": "tenzin",
+                   "text": "\"Thank you! That's a weight off.\""
+                  },
+                  {
+                   "set": {
+                    "quest.tenzin.2": true
+                   }
+                  },
+                  {
+                   "choose": "Brother Tenzin lifts the lid. \"Why does water boil at a lower heat up here?\"",
+                   "options": [
+                    {
+                     "label": "Mountain water is lighter",
+                     "do": [
+                      {
+                       "say": "tenzin",
+                       "text": "\"No. Think about the air.\""
+                      }
+                     ]
+                    },
+                    {
+                     "label": "The kettle is closer to the Sun",
+                     "do": [
+                      {
+                       "say": "tenzin",
+                       "text": "\"No. Think about the air.\""
+                      }
+                     ]
+                    },
+                    {
+                     "label": "There's less air pressing down on it",
+                     "do": [
+                      {
+                       "say": "tenzin",
+                       "text": "\"Good. Less air pushing on the water, so it boils before it gets as hot. That's why our tea is weaker!\""
+                      },
+                      {
+                       "set": {
+                        "quest.tenzin.3": true
+                       }
+                      },
+                      {
+                       "say": "tenzin",
+                       "text": "\"Good tea, good answers. Your lighthouse has both now. I'll bring the kettle.\""
+                      },
+                      {
+                       "set": {
+                        "recruited.tenzin": true
+                       }
+                      },
+                      {
+                       "toast": "Brother Tenzin joins! Choose who travels with Lee in Menu > Party."
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "",
+                   "text": "Lee hasn't got enough coin yet."
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "label": "Not yet",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "run": "teBoil"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "teBoil"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "teBoil"
+      }
+     ]
     }
    ],
-   "name": "A monk with a kettle"
+   "name": "Brother Tenzin"
   },
   {
    "id": "km-archer",
@@ -4559,11 +6210,15 @@
      },
      "then": [
       {
-       "choose": "Champion Tashi might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.tashi.1"
+       },
+       "then": [
         {
-         "label": "Ask Champion Tashi to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.tashi.2"
+         },
+         "then": [
           {
            "say": "tashi",
            "text": "\"A lighthouse that needs an archer? I'll bring my own arrows. And my own snacks.\""
@@ -4576,13 +6231,56 @@
           {
            "toast": "Champion Tashi joins! Choose who travels with Lee in Menu > Party."
           }
-         ]
-        },
-        {
-         "label": "Just chat",
-         "do": [
+         ],
+         "else": [
           {
-           "run": "kmArcher"
+           "choose": "Calm the spirecrests in Kitemeadow.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "kmArcher"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Champion Tashi might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Champion Tashi to join the lighthouse",
+           "do": [
+            {
+             "say": "tashi",
+             "text": "\"Spirecrests keep pinching the feathers off my arrows. Calm the flock in the meadow and I'm yours.\""
+            },
+            {
+             "set": {
+              "quest.tashi.1": true
+             }
+            },
+            {
+             "toast": "Calm the spirecrests in Kitemeadow."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "kmArcher"
+            }
+           ]
           }
          ]
         }
@@ -4612,30 +6310,135 @@
      },
      "then": [
       {
-       "choose": "Pema might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.kiteboy.1"
+       },
+       "then": [
         {
-         "label": "Ask Pema to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.kiteboy.2"
+         },
+         "then": [
           {
-           "say": "kiteboy",
-           "text": "\"Can I fly kites off the top of the lighthouse? Yes? I'M IN!\""
-          },
+           "if": {
+            "flag": "quest.kiteboy.3"
+           },
+           "then": [
+            {
+             "say": "kiteboy",
+             "text": "\"Can I fly kites off the top of the lighthouse? Yes? I'M IN!\""
+            },
+            {
+             "set": {
+              "recruited.kiteboy": true
+             }
+            },
+            {
+             "toast": "Pema joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Pema waggles the kite. \"Bet you don't know what holds it up.\"",
+             "options": [
+              {
+               "label": "The string pulls it upwards",
+               "do": [
+                {
+                 "say": "kiteboy",
+                 "text": "\"Nope! Try again, clever clogs.\""
+                }
+               ]
+              },
+              {
+               "label": "Wind pushing on its tilted face, while the string holds it",
+               "do": [
+                {
+                 "say": "kiteboy",
+                 "text": "\"Yes! The wind pushes it up and back, and the string stops it blowing away. Science!\""
+                },
+                {
+                 "set": {
+                  "quest.kiteboy.3": true
+                 }
+                },
+                {
+                 "say": "kiteboy",
+                 "text": "\"Can I fly kites off the top of the lighthouse? Yes? I'M IN!\""
+                },
+                {
+                 "set": {
+                  "recruited.kiteboy": true
+                 }
+                },
+                {
+                 "toast": "Pema joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "Kites are lighter than air",
+               "do": [
+                {
+                 "say": "kiteboy",
+                 "text": "\"Nope! Try again, clever clogs.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.kiteboy": true
-           }
-          },
-          {
-           "toast": "Pema joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Find Pema's kite on the tea terraces.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "kmKite"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Pema might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "kmKite"
+           "label": "Ask Pema to join the lighthouse",
+           "do": [
+            {
+             "say": "kiteboy",
+             "text": "\"My best kite blew away down to the tea terraces! Get it back and I'll come. Promise.\""
+            },
+            {
+             "set": {
+              "quest.kiteboy.1": true
+             }
+            },
+            {
+             "toast": "Find Pema's kite on the tea terraces."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "kmKite"
+            }
+           ]
           }
          ]
         }
@@ -4672,10 +6475,97 @@
    "look": "baker",
    "talk": [
     {
-     "run": "kmHerder"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.yangchen"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.yangchen.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.yangchen.2"
+         },
+         "then": [
+          {
+           "say": "yangchen",
+           "text": "\"My calf is safe, thanks to you. Butter tea for the whole lighthouse, then!\""
+          },
+          {
+           "set": {
+            "recruited.yangchen": true
+           }
+          },
+          {
+           "toast": "Yangchen joins! Choose who travels with Lee in Menu > Party."
+          }
+         ],
+         "else": [
+          {
+           "choose": "Calm the critters in Cloudspire town.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "kmHerder"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Yangchen might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Yangchen to join the lighthouse",
+           "do": [
+            {
+             "say": "yangchen",
+             "text": "\"My yak calf bolted into the town, scared of the critters there. Calm them so she'll come home.\""
+            },
+            {
+             "set": {
+              "quest.yangchen.1": true
+             }
+            },
+            {
+             "toast": "Calm the critters in Cloudspire town."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "kmHerder"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "kmHerder"
+      }
+     ]
     }
    ],
-   "name": "A herder"
+   "name": "Yangchen"
   },
   {
    "id": "hb-salt",
@@ -4724,7 +6614,342 @@
    "look": "mo",
    "talk": [
     {
-     "run": "hbMo"
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.mo"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.mo.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.mo.2"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.mo.3"
+           },
+           "then": [
+            {
+             "say": "mo",
+             "text": "\"Speedy and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+            },
+            {
+             "set": {
+              "recruited.mo": true
+             }
+            },
+            {
+             "toast": "Mo joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Mo puts Speedy on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
+             "options": [
+              {
+               "label": "They breathe through gill-like parts that must stay damp",
+               "do": [
+                {
+                 "say": "mo",
+                 "text": "\"Yes! If they dry out, they can't breathe. Speedy says thank you.\""
+                },
+                {
+                 "set": {
+                  "quest.mo.3": true
+                 }
+                },
+                {
+                 "say": "mo",
+                 "text": "\"Speedy and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                },
+                {
+                 "set": {
+                  "recruited.mo": true
+                 }
+                },
+                {
+                 "toast": "Mo joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "They're shy of the Moon",
+               "do": [
+                {
+                 "say": "mo",
+                 "text": "\"Nope. Speedy is disappointed.\""
+                }
+               ]
+              },
+              {
+               "label": "Logs are their favourite food",
+               "do": [
+                {
+                 "say": "mo",
+                 "text": "\"Nope. Speedy is disappointed.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "atLeast": {
+             "have.salve": 1
+            }
+           },
+           "then": [
+            {
+             "choose": "Bring Mo a honey salve (shops sell them).",
+             "options": [
+              {
+               "label": "Give a honey salve",
+               "do": [
+                {
+                 "add": {
+                  "have.salve": -1
+                 }
+                },
+                {
+                 "say": "mo",
+                 "text": "\"Lovely. There, Speedy, all better.\""
+                },
+                {
+                 "set": {
+                  "quest.mo.2": true
+                 }
+                },
+                {
+                 "choose": "Mo puts Speedy on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
+                 "options": [
+                  {
+                   "label": "They breathe through gill-like parts that must stay damp",
+                   "do": [
+                    {
+                     "say": "mo",
+                     "text": "\"Yes! If they dry out, they can't breathe. Speedy says thank you.\""
+                    },
+                    {
+                     "set": {
+                      "quest.mo.3": true
+                     }
+                    },
+                    {
+                     "say": "mo",
+                     "text": "\"Speedy and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                    },
+                    {
+                     "set": {
+                      "recruited.mo": true
+                     }
+                    },
+                    {
+                     "toast": "Mo joins! Choose who travels with Lee in Menu > Party."
+                    }
+                   ]
+                  },
+                  {
+                   "label": "They're shy of the Moon",
+                   "do": [
+                    {
+                     "say": "mo",
+                     "text": "\"Nope. Speedy is disappointed.\""
+                    }
+                   ]
+                  },
+                  {
+                   "label": "Logs are their favourite food",
+                   "do": [
+                    {
+                     "say": "mo",
+                     "text": "\"Nope. Speedy is disappointed.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "choose": "Bring Mo a honey salve (shops sell them).",
+             "options": [
+              {
+               "label": "I'll find one",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "run": "hbMo"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Mo might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Mo to join the lighthouse",
+           "do": [
+            {
+             "say": "mo",
+             "text": "\"Speedy's got a cold. Isopods need damp. Bring a honey salve for his shell and answer me this.\""
+            },
+            {
+             "set": {
+              "quest.mo.1": true
+             }
+            },
+            {
+             "if": {
+              "atLeast": {
+               "have.salve": 1
+              }
+             },
+             "then": [
+              {
+               "choose": "Bring Mo a honey salve (shops sell them).",
+               "options": [
+                {
+                 "label": "Give a honey salve",
+                 "do": [
+                  {
+                   "add": {
+                    "have.salve": -1
+                   }
+                  },
+                  {
+                   "say": "mo",
+                   "text": "\"Lovely. There, Speedy, all better.\""
+                  },
+                  {
+                   "set": {
+                    "quest.mo.2": true
+                   }
+                  },
+                  {
+                   "choose": "Mo puts Speedy on a wet leaf. \"Why do woodlice and isopods hide under damp logs?\"",
+                   "options": [
+                    {
+                     "label": "They breathe through gill-like parts that must stay damp",
+                     "do": [
+                      {
+                       "say": "mo",
+                       "text": "\"Yes! If they dry out, they can't breathe. Speedy says thank you.\""
+                      },
+                      {
+                       "set": {
+                        "quest.mo.3": true
+                       }
+                      },
+                      {
+                       "say": "mo",
+                       "text": "\"Speedy and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                      },
+                      {
+                       "set": {
+                        "recruited.mo": true
+                       }
+                      },
+                      {
+                       "toast": "Mo joins! Choose who travels with Lee in Menu > Party."
+                      }
+                     ]
+                    },
+                    {
+                     "label": "They're shy of the Moon",
+                     "do": [
+                      {
+                       "say": "mo",
+                       "text": "\"Nope. Speedy is disappointed.\""
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Logs are their favourite food",
+                     "do": [
+                      {
+                       "say": "mo",
+                       "text": "\"Nope. Speedy is disappointed.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "label": "Not now",
+                 "do": []
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "choose": "Bring Mo a honey salve (shops sell them).",
+               "options": [
+                {
+                 "label": "I'll find one",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "run": "hbMo"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "hbMo"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "hbMo"
+      }
+     ]
     }
    ],
    "name": "Mo"
@@ -4936,30 +7161,135 @@
      },
      "then": [
       {
-       "choose": "Miller Dunn might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.dunn.1"
+       },
+       "then": [
         {
-         "label": "Ask Miller Dunn to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.dunn.2"
+         },
+         "then": [
           {
-           "say": "dunn",
-           "text": "\"A mill is just gears and patience. I've plenty of both. Count me in.\""
-          },
+           "if": {
+            "flag": "quest.dunn.3"
+           },
+           "then": [
+            {
+             "say": "dunn",
+             "text": "\"A mill is just gears and patience. I've plenty of both. Count me in.\""
+            },
+            {
+             "set": {
+              "recruited.dunn": true
+             }
+            },
+            {
+             "toast": "Miller Dunn joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Miller Dunn leans on a sack. \"What turns a water mill's wheel?\"",
+             "options": [
+              {
+               "label": "Wind blowing on the water",
+               "do": [
+                {
+                 "say": "dunn",
+                 "text": "\"No, no. Look at the brook.\""
+                }
+               ]
+              },
+              {
+               "label": "Moving water pushing on its paddles",
+               "do": [
+                {
+                 "say": "dunn",
+                 "text": "\"Right. The brook does all the work. I just do the grumbling.\""
+                },
+                {
+                 "set": {
+                  "quest.dunn.3": true
+                 }
+                },
+                {
+                 "say": "dunn",
+                 "text": "\"A mill is just gears and patience. I've plenty of both. Count me in.\""
+                },
+                {
+                 "set": {
+                  "recruited.dunn": true
+                 }
+                },
+                {
+                 "toast": "Miller Dunn joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "The millstones pull it round",
+               "do": [
+                {
+                 "say": "dunn",
+                 "text": "\"No, no. Look at the brook.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.dunn": true
-           }
-          },
-          {
-           "toast": "Miller Dunn joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Calm the critters in Brookside.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "bsMill"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Miller Dunn might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "bsMill"
+           "label": "Ask Miller Dunn to join the lighthouse",
+           "do": [
+            {
+             "say": "dunn",
+             "text": "\"Pond newts are nesting in my mill race and jamming the wheel. Calm them, then tell me what turns it.\""
+            },
+            {
+             "set": {
+              "quest.dunn.1": true
+             }
+            },
+            {
+             "toast": "Calm the critters in Brookside."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "bsMill"
+            }
+           ]
           }
          ]
         }
@@ -5075,11 +7405,15 @@
      },
      "then": [
       {
-       "choose": "Haldis might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.haldis.1"
+       },
+       "then": [
         {
-         "label": "Ask Haldis to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.haldis.2"
+         },
+         "then": [
           {
            "say": "haldis",
            "text": "\"A lighthouse is just a tall thing that needs a rope. Count me in.\""
@@ -5092,13 +7426,130 @@
           {
            "toast": "Haldis joins! Choose who travels with Lee in Menu > Party."
           }
-         ]
-        },
-        {
-         "label": "Just chat",
-         "do": [
+         ],
+         "else": [
           {
-           "run": "haldis"
+           "if": {
+            "flag": "glSkyBridge"
+           },
+           "then": [
+            {
+             "say": "haldis",
+             "text": "\"You did it. I'd trust that knot with my life. Well, with my lunch.\""
+            },
+            {
+             "set": {
+              "quest.haldis.2": true
+             }
+            },
+            {
+             "say": "haldis",
+             "text": "\"A lighthouse is just a tall thing that needs a rope. Count me in.\""
+            },
+            {
+             "set": {
+              "recruited.haldis": true
+             }
+            },
+            {
+             "toast": "Haldis joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Help Haldis mend the bird-stack bridge on Skyreef.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "run": "haldis"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Haldis might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Haldis to join the lighthouse",
+           "do": [
+            {
+             "say": "haldis",
+             "text": "\"Mend the bridge to the bird stack first. Then I'll know you can tie a knot I'd trust.\""
+            },
+            {
+             "set": {
+              "quest.haldis.1": true
+             }
+            },
+            {
+             "if": {
+              "flag": "glSkyBridge"
+             },
+             "then": [
+              {
+               "say": "haldis",
+               "text": "\"You did it. I'd trust that knot with my life. Well, with my lunch.\""
+              },
+              {
+               "set": {
+                "quest.haldis.2": true
+               }
+              },
+              {
+               "say": "haldis",
+               "text": "\"A lighthouse is just a tall thing that needs a rope. Count me in.\""
+              },
+              {
+               "set": {
+                "recruited.haldis": true
+               }
+              },
+              {
+               "toast": "Haldis joins! Choose who travels with Lee in Menu > Party."
+              }
+             ],
+             "else": [
+              {
+               "choose": "Help Haldis mend the bird-stack bridge on Skyreef.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "run": "haldis"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "haldis"
+            }
+           ]
           }
          ]
         }
@@ -5144,30 +7595,135 @@
      },
      "then": [
       {
-       "choose": "Moss might join the lighthouse. Ask?",
-       "options": [
+       "if": {
+        "flag": "quest.moss.1"
+       },
+       "then": [
         {
-         "label": "Ask Moss to join the lighthouse",
-         "do": [
+         "if": {
+          "flag": "quest.moss.2"
+         },
+         "then": [
           {
-           "say": "moss",
-           "text": "\"Up a lighthouse? That's just a cliff with windows. YES.\""
-          },
+           "if": {
+            "flag": "quest.moss.3"
+           },
+           "then": [
+            {
+             "say": "moss",
+             "text": "\"Up a lighthouse? That's just a cliff with windows. YES.\""
+            },
+            {
+             "set": {
+              "recruited.moss": true
+             }
+            },
+            {
+             "toast": "Moss joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Moss points at the yellow crust. \"Remember what lichen is?\"",
+             "options": [
+              {
+               "label": "Bird droppings, gone hard",
+               "do": [
+                {
+                 "say": "moss",
+                 "text": "\"NO. And don't step on it while you think.\""
+                }
+               ]
+              },
+              {
+               "label": "A fungus and an alga living together",
+               "do": [
+                {
+                 "say": "moss",
+                 "text": "\"YES. Two living things sharing one house. Nobody steps on the yellow.\""
+                },
+                {
+                 "set": {
+                  "quest.moss.3": true
+                 }
+                },
+                {
+                 "say": "moss",
+                 "text": "\"Up a lighthouse? That's just a cliff with windows. YES.\""
+                },
+                {
+                 "set": {
+                  "recruited.moss": true
+                 }
+                },
+                {
+                 "toast": "Moss joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "A kind of moss",
+               "do": [
+                {
+                 "say": "moss",
+                 "text": "\"NO. And don't step on it while you think.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
           {
-           "set": {
-            "recruited.moss": true
-           }
-          },
-          {
-           "toast": "Moss joins! Choose who travels with Lee in Menu > Party."
+           "choose": "Find Moss's chalk bag on Skyreef.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "run": "moss"
+              }
+             ]
+            }
+           ]
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "label": "Just chat",
-         "do": [
+         "choose": "Moss might join the lighthouse. Ask?",
+         "options": [
           {
-           "run": "moss"
+           "label": "Ask Moss to join the lighthouse",
+           "do": [
+            {
+             "say": "moss",
+             "text": "\"Prove you're a climber, not a kite on legs. I dropped my chalk bag somewhere up here.\""
+            },
+            {
+             "set": {
+              "quest.moss.1": true
+             }
+            },
+            {
+             "toast": "Find Moss's chalk bag on Skyreef."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "run": "moss"
+            }
+           ]
           }
          ]
         }
@@ -6463,6 +9019,2244 @@
     "flag": "glKind"
    },
    "name": "The Frostmoor Crown"
+  },
+  {
+   "id": "q-peg",
+   "map": "gl-puddlebrook",
+   "x": 10,
+   "y": 7,
+   "look": "hettymum",
+   "talk": [
+    {
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.peg"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.peg.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.peg.2"
+         },
+         "then": [
+          {
+           "say": "peg",
+           "text": "\"Every letter for the lighthouse, delivered. Even the ones that smell funny.\""
+          },
+          {
+           "set": {
+            "recruited.peg": true
+           }
+          },
+          {
+           "toast": "Postwoman Peg joins! Choose who travels with Lee in Menu > Party."
+          }
+         ],
+         "else": [
+          {
+           "choose": "Find Peg's postbag in Brookside.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "say": "",
+               "text": "Peg is sorting letters into piles: \"near\", \"far\" and \"smells funny\"."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Postwoman Peg might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Postwoman Peg to join the lighthouse",
+           "do": [
+            {
+             "say": "peg",
+             "text": "\"I dropped a whole bag of letters in Brookside. Find it and I'll deliver for the lighthouse.\""
+            },
+            {
+             "set": {
+              "quest.peg.1": true
+             }
+            },
+            {
+             "toast": "Find Peg's postbag in Brookside."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "say": "",
+             "text": "Peg is sorting letters into piles: \"near\", \"far\" and \"smells funny\"."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Peg is sorting letters into piles: \"near\", \"far\" and \"smells funny\"."
+      }
+     ]
+    }
+   ],
+   "name": "Postwoman Peg"
+  },
+  {
+   "id": "q-fizz",
+   "map": "gl-lowerworks",
+   "x": 17,
+   "y": 9,
+   "look": "kid",
+   "talk": [
+    {
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.fizz"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.fizz.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.fizz.2"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.fizz.3"
+           },
+           "then": [
+            {
+             "say": "fizz",
+             "text": "\"Too small for the big works? Ha! I'll build you something bigger than the foreman.\""
+            },
+            {
+             "set": {
+              "recruited.fizz": true
+             }
+            },
+            {
+             "toast": "Fizz joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Fizz holds up two gears, a big one and a small one. \"If the big one turns once, how does the small one turn?\"",
+             "options": [
+              {
+               "label": "It doesn't turn at all",
+               "do": [
+                {
+                 "say": "fizz",
+                 "text": "\"Nope. Count the teeth and think again.\""
+                }
+               ]
+              },
+              {
+               "label": "Faster: more than once round",
+               "do": [
+                {
+                 "say": "fizz",
+                 "text": "\"YES! Fewer teeth, so it has to spin round more times to keep up.\""
+                },
+                {
+                 "set": {
+                  "quest.fizz.3": true
+                 }
+                },
+                {
+                 "say": "fizz",
+                 "text": "\"Too small for the big works? Ha! I'll build you something bigger than the foreman.\""
+                },
+                {
+                 "set": {
+                  "recruited.fizz": true
+                 }
+                },
+                {
+                 "toast": "Fizz joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "Slower: less than once round",
+               "do": [
+                {
+                 "say": "fizz",
+                 "text": "\"Nope. Count the teeth and think again.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "choose": "Calm the beetles in the Lower Works.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "say": "",
+               "text": "Fizz is polishing a gear bigger than her head."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Fizz might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Fizz to join the lighthouse",
+           "do": [
+            {
+             "say": "fizz",
+             "text": "\"The foreman says I'm too small for the big works. Calm the beetles down there and I'll prove him wrong.\""
+            },
+            {
+             "set": {
+              "quest.fizz.1": true
+             }
+            },
+            {
+             "toast": "Calm the beetles in the Lower Works."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "say": "",
+             "text": "Fizz is polishing a gear bigger than her head."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Fizz is polishing a gear bigger than her head."
+      }
+     ]
+    }
+   ],
+   "name": "Fizz"
+  },
+  {
+   "id": "q-oona",
+   "map": "gl-tidewhistle",
+   "x": 19,
+   "y": 17,
+   "look": "tidewhistler2",
+   "talk": [
+    {
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.oona"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.oona.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.oona.2"
+         },
+         "then": [
+          {
+           "say": "oona",
+           "text": "\"A net's only holes tied together. So's a team. I'm in.\""
+          },
+          {
+           "set": {
+            "recruited.oona": true
+           }
+          },
+          {
+           "toast": "Net-mender Oona joins! Choose who travels with Lee in Menu > Party."
+          }
+         ],
+         "else": [
+          {
+           "choose": "Find Oona's net float in the mangroves.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "say": "",
+               "text": "Oona's fingers fly over a net, knotting and knotting."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Net-mender Oona might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Net-mender Oona to join the lighthouse",
+           "do": [
+            {
+             "say": "oona",
+             "text": "\"A storm took my best net float to the mangroves. Fetch it and I'll mend your nets for ever.\""
+            },
+            {
+             "set": {
+              "quest.oona.1": true
+             }
+            },
+            {
+             "toast": "Find Oona's net float in the mangroves."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "say": "",
+             "text": "Oona's fingers fly over a net, knotting and knotting."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Oona's fingers fly over a net, knotting and knotting."
+      }
+     ]
+    }
+   ],
+   "name": "Net-mender Oona"
+  },
+  {
+   "id": "q-katla",
+   "map": "gl-blacksand",
+   "x": 13,
+   "y": 8,
+   "look": "hettymum",
+   "talk": [
+    {
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.katla"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.katla.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.katla.2"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.katla.3"
+           },
+           "then": [
+            {
+             "say": "katla",
+             "text": "\"I've walked on glaciers and lava. A lighthouse is easy. Lead on.\""
+            },
+            {
+             "set": {
+              "recruited.katla": true
+             }
+            },
+            {
+             "toast": "Katla joins! Choose who travels with Lee in Menu > Party."
+            }
+           ],
+           "else": [
+            {
+             "choose": "Katla points at the glacier. \"Why is old glacier ice so blue?\"",
+             "options": [
+              {
+               "label": "Thick ice soaks up red light, so blue is left",
+               "do": [
+                {
+                 "say": "katla",
+                 "text": "\"Right! Thick, packed ice swallows the red end of the light. Blue gets through.\""
+                },
+                {
+                 "set": {
+                  "quest.katla.3": true
+                 }
+                },
+                {
+                 "say": "katla",
+                 "text": "\"I've walked on glaciers and lava. A lighthouse is easy. Lead on.\""
+                },
+                {
+                 "set": {
+                  "recruited.katla": true
+                 }
+                },
+                {
+                 "toast": "Katla joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "It's full of blue minerals",
+               "do": [
+                {
+                 "say": "katla",
+                 "text": "\"No. That's what everyone guesses. Try again.\""
+                }
+               ]
+              },
+              {
+               "label": "It reflects the sky",
+               "do": [
+                {
+                 "say": "katla",
+                 "text": "\"No. That's what everyone guesses. Try again.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "choose": "Calm the critters on the black sand.",
+           "options": [
+            {
+             "label": "I'm on it",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "say": "",
+               "text": "Katla is lacing up her walking boots, very tightly."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Katla might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Katla to join the lighthouse",
+           "do": [
+            {
+             "say": "katla",
+             "text": "\"Cinder pups are scaring the walkers off the black sand. Calm them, then I'll guide for you.\""
+            },
+            {
+             "set": {
+              "quest.katla.1": true
+             }
+            },
+            {
+             "toast": "Calm the critters on the black sand."
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "say": "",
+             "text": "Katla is lacing up her walking boots, very tightly."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Katla is lacing up her walking boots, very tightly."
+      }
+     ]
+    }
+   ],
+   "name": "Katla"
+  },
+  {
+   "id": "q-nasrin",
+   "map": "gl-garden",
+   "x": 5,
+   "y": 11,
+   "look": "sunny",
+   "talk": [
+    {
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.nasrin"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.nasrin.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.nasrin.2"
+         },
+         "then": [
+          {
+           "say": "nasrin",
+           "text": "\"Your ships will never get lost again. Not on a clear night, anyway.\""
+          },
+          {
+           "set": {
+            "recruited.nasrin": true
+           }
+          },
+          {
+           "toast": "Star-reader Nasrin joins! Choose who travels with Lee in Menu > Party."
+          }
+         ],
+         "else": [
+          {
+           "choose": "Nasrin points up. \"Which star do travellers use to find north?\"",
+           "options": [
+            {
+             "label": "The North Star, which hardly moves all night",
+             "do": [
+              {
+               "say": "nasrin",
+               "text": "\"Yes. All the others wheel round it in the night. It stays put, over the north.\""
+              },
+              {
+               "set": {
+                "quest.nasrin.2": true
+               }
+              },
+              {
+               "say": "nasrin",
+               "text": "\"Your ships will never get lost again. Not on a clear night, anyway.\""
+              },
+              {
+               "set": {
+                "recruited.nasrin": true
+               }
+              },
+              {
+               "toast": "Star-reader Nasrin joins! Choose who travels with Lee in Menu > Party."
+              }
+             ]
+            },
+            {
+             "label": "The brightest star in the sky",
+             "do": [
+              {
+               "say": "nasrin",
+               "text": "\"No. The brightest one moves across the sky like the rest.\""
+              }
+             ]
+            },
+            {
+             "label": "Whichever star rises first",
+             "do": [
+              {
+               "say": "nasrin",
+               "text": "\"No. The brightest one moves across the sky like the rest.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Star-reader Nasrin might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Star-reader Nasrin to join the lighthouse",
+           "do": [
+            {
+             "say": "nasrin",
+             "text": "\"I read the stars for the caravans. Answer me about the sky, and I'll read them for you.\""
+            },
+            {
+             "set": {
+              "quest.nasrin.1": true
+             }
+            },
+            {
+             "choose": "Nasrin points up. \"Which star do travellers use to find north?\"",
+             "options": [
+              {
+               "label": "The North Star, which hardly moves all night",
+               "do": [
+                {
+                 "say": "nasrin",
+                 "text": "\"Yes. All the others wheel round it in the night. It stays put, over the north.\""
+                },
+                {
+                 "set": {
+                  "quest.nasrin.2": true
+                 }
+                },
+                {
+                 "say": "nasrin",
+                 "text": "\"Your ships will never get lost again. Not on a clear night, anyway.\""
+                },
+                {
+                 "set": {
+                  "recruited.nasrin": true
+                 }
+                },
+                {
+                 "toast": "Star-reader Nasrin joins! Choose who travels with Lee in Menu > Party."
+                }
+               ]
+              },
+              {
+               "label": "The brightest star in the sky",
+               "do": [
+                {
+                 "say": "nasrin",
+                 "text": "\"No. The brightest one moves across the sky like the rest.\""
+                }
+               ]
+              },
+              {
+               "label": "Whichever star rises first",
+               "do": [
+                {
+                 "say": "nasrin",
+                 "text": "\"No. The brightest one moves across the sky like the rest.\""
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "say": "",
+             "text": "Nasrin is drawing star shapes in the sand with a stick."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Nasrin is drawing star shapes in the sand with a stick."
+      }
+     ]
+    }
+   ],
+   "name": "Star-reader Nasrin"
+  },
+  {
+   "id": "q-bramble",
+   "map": "gl-orchard",
+   "x": 17,
+   "y": 8,
+   "look": "sunny",
+   "talk": [
+    {
+     "if": {
+      "flag": "chair.nan",
+      "not": "recruited.bramble"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.bramble.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.bramble.2"
+         },
+         "then": [
+          {
+           "say": "bramble",
+           "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
+          },
+          {
+           "set": {
+            "recruited.bramble": true
+           }
+          },
+          {
+           "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
+          }
+         ],
+         "else": [
+          {
+           "choose": "Bring Bramble 25 coin for a new press screw. Pay 25 coin?",
+           "options": [
+            {
+             "label": "Pay 25 coin",
+             "do": [
+              {
+               "pay": 25,
+               "then": [
+                {
+                 "say": "bramble",
+                 "text": "\"Thank you! That's a weight off.\""
+                },
+                {
+                 "set": {
+                  "quest.bramble.2": true
+                 }
+                },
+                {
+                 "say": "bramble",
+                 "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
+                },
+                {
+                 "set": {
+                  "recruited.bramble": true
+                 }
+                },
+                {
+                 "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
+                }
+               ],
+               "else": [
+                {
+                 "say": "",
+                 "text": "Lee hasn't got enough coin yet."
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Not yet",
+             "do": []
+            },
+            {
+             "label": "Just chat",
+             "do": [
+              {
+               "say": "",
+               "text": "Bramble is glaring at a broken cider press."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "Bramble might join the lighthouse. Ask?",
+         "options": [
+          {
+           "label": "Ask Bramble to join the lighthouse",
+           "do": [
+            {
+             "say": "bramble",
+             "text": "\"My cider press snapped its screw. Lend me 25 coin for a new one and I'll press for you.\""
+            },
+            {
+             "set": {
+              "quest.bramble.1": true
+             }
+            },
+            {
+             "choose": "Bring Bramble 25 coin for a new press screw. Pay 25 coin?",
+             "options": [
+              {
+               "label": "Pay 25 coin",
+               "do": [
+                {
+                 "pay": 25,
+                 "then": [
+                  {
+                   "say": "bramble",
+                   "text": "\"Thank you! That's a weight off.\""
+                  },
+                  {
+                   "set": {
+                    "quest.bramble.2": true
+                   }
+                  },
+                  {
+                   "say": "bramble",
+                   "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
+                  },
+                  {
+                   "set": {
+                    "recruited.bramble": true
+                   }
+                  },
+                  {
+                   "toast": "Bramble joins! Choose who travels with Lee in Menu > Party."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "",
+                   "text": "Lee hasn't got enough coin yet."
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "label": "Not yet",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "say": "",
+                 "text": "Bramble is glaring at a broken cider press."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Just chat",
+           "do": [
+            {
+             "say": "",
+             "text": "Bramble is glaring at a broken cider press."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Bramble is glaring at a broken cider press."
+      }
+     ]
+    }
+   ],
+   "name": "Bramble"
+  },
+  {
+   "id": "q-tashi-fight",
+   "map": "gl-kitemeadow",
+   "x": 13,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.tashi.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.tashi.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.tashi.2",
+     "recruited.tashi"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-kiteboy-find",
+   "map": "gl-terraces",
+   "x": 18,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.kiteboy.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.kiteboy.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.kiteboy.2",
+     "recruited.kiteboy"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-founder-find",
+   "map": "gl-clanghammer",
+   "x": 24,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.founder.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.founder.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.founder.2",
+     "recruited.founder"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-reefkeeper-fight",
+   "map": "gl-tidewhistle",
+   "x": 25,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.reefkeeper.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.reefkeeper.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.reefkeeper.2",
+     "recruited.reefkeeper"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-eagler-find",
+   "map": "gl-frostmoor",
+   "x": 14,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.eagler.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.eagler.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.eagler.2",
+     "recruited.eagler"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-herder-find",
+   "map": "gl-cloudspire",
+   "x": 17,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.herder.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.herder.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.herder.2",
+     "recruited.herder"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-beachkid-find",
+   "map": "gl-emberglen",
+   "x": 7,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.beachkid.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.beachkid.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.beachkid.2",
+     "recruited.beachkid"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-roya-find",
+   "map": "gl-sunmarch",
+   "x": 28,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.roya.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.roya.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.roya.2",
+     "recruited.roya"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-saran-fight",
+   "map": "gl-frozenlake",
+   "x": 26,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.saran.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.saran.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.saran.2",
+     "recruited.saran"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-hesketh-find",
+   "map": "gl-greyvillage",
+   "x": 16,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.hesketh.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.hesketh.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.hesketh.2",
+     "recruited.hesketh"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-pike-fight",
+   "map": "gl-orchard",
+   "x": 28,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.pike.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.pike.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.pike.2",
+     "recruited.pike"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-nell-find",
+   "map": "gl-clanghammer",
+   "x": 10,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.nell.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.nell.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.nell.2",
+     "recruited.nell"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-sonam-find",
+   "map": "gl-kitemeadow",
+   "x": 14,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.sonam.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.sonam.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.sonam.2",
+     "recruited.sonam"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-dunn-fight",
+   "map": "gl-brookside",
+   "x": 23,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.dunn.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.dunn.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.dunn.2",
+     "recruited.dunn"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-moss-find",
+   "map": "gl-skyreef",
+   "x": 19,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.moss.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.moss.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.moss.2",
+     "recruited.moss"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-peg-find",
+   "map": "gl-brookside",
+   "x": 28,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.peg.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.peg.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.peg.2",
+     "recruited.peg"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-fizz-fight",
+   "map": "gl-lowerworks",
+   "x": 16,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.fizz.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.fizz.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.fizz.2",
+     "recruited.fizz"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-oona-find",
+   "map": "gl-mangroves",
+   "x": 19,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.oona.find"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.oona.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.oona.2",
+     "recruited.oona"
+    ]
+   },
+   "name": "Something here"
+  },
+  {
+   "id": "q-katla-fight",
+   "map": "gl-blacksand",
+   "x": 3,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.katla.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.katla.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.katla.2",
+     "recruited.katla"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-solongo-fight",
+   "map": "gl-frostmoor",
+   "x": 12,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.solongo.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.solongo.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.solongo.2",
+     "recruited.solongo"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-yangchen-fight",
+   "map": "gl-cloudspire",
+   "x": 7,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "quest.yangchen.fight"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.yangchen.1",
+     "chair.nan"
+    ],
+    "not": [
+     "quest.yangchen.2",
+     "recruited.yangchen"
+    ]
+   },
+   "name": "Something growling"
+  },
+  {
+   "id": "q-crumb-0",
+   "map": "gl-puddlebrook",
+   "x": 29,
+   "y": 13,
+   "look": "baker",
+   "talk": [
+    {
+     "run": "story.crumb.0"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glFlour",
+     "chair.nan"
+    ],
+    "not": "met.crumb",
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Mrs Crumb"
+  },
+  {
+   "id": "q-clem-1",
+   "map": "gl-greyvillage",
+   "x": 13,
+   "y": 5,
+   "look": "sunny",
+   "talk": [
+    {
+     "run": "story.clem.1"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glNeedle",
+     "chair.nan"
+    ],
+    "not": "met.clem",
+    "stage": [
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Well-digger Clem"
+  },
+  {
+   "id": "q-tock-2",
+   "map": "gl-clanghammer",
+   "x": 6,
+   "y": 7,
+   "look": "riveter",
+   "talk": [
+    {
+     "run": "story.tock.2"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glEngine",
+     "chair.nan"
+    ],
+    "not": "met.tock",
+    "stage": [
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Stoker Tock"
+  },
+  {
+   "id": "q-wren-3",
+   "map": "gl-cloudspire",
+   "x": 31,
+   "y": 9,
+   "look": "wren",
+   "talk": [
+    {
+     "run": "story.wren.3"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glKind",
+     "chair.nan"
+    ],
+    "not": "met.wren",
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Keeper Wren"
+  },
+  {
+   "id": "q-flick-4",
+   "map": "gl-cloudspire",
+   "x": 31,
+   "y": 14,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "story.flick.4"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glRace",
+     "chair.nan"
+    ],
+    "not": "met.flick",
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Flick"
+  },
+  {
+   "id": "q-lhamo-5",
+   "map": "gl-cloudspire",
+   "x": 13,
+   "y": 10,
+   "look": "hettymum",
+   "talk": [
+    {
+     "run": "story.lhamo.5"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glClashDone",
+     "chair.nan"
+    ],
+    "not": "met.lhamo",
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Master Lhamo"
+  },
+  {
+   "id": "q-gale-6",
+   "map": "gl-lighthouse",
+   "x": 15,
+   "y": 11,
+   "look": "greysailor",
+   "talk": [
+    {
+     "run": "story.gale.6"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glSavedCrew",
+     "chair.nan"
+    ],
+    "not": "met.gale",
+    "stage": [
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Gale"
+  },
+  {
+   "id": "q-gale-7",
+   "map": "gl-lighthouse",
+   "x": 7,
+   "y": 9,
+   "look": "greysailor",
+   "talk": [
+    {
+     "run": "story.gale.7"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glLeftCrew",
+     "chair.nan"
+    ],
+    "not": "met.gale",
+    "stage": [
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Gale"
+  },
+  {
+   "id": "q-bjarki-8",
+   "map": "gl-emberglen",
+   "x": 28,
+   "y": 12,
+   "look": "kid",
+   "talk": [
+    {
+     "run": "story.bjarki.8"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glFairTest",
+     "chair.nan"
+    ],
+    "not": "met.bjarki",
+    "stage": [
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Bjarki"
+  },
+  {
+   "id": "q-sigga-9",
+   "map": "gl-emberglen",
+   "x": 15,
+   "y": 8,
+   "look": "tidewhistler2",
+   "talk": [
+    {
+     "run": "story.sigga.9"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glDebateDone",
+     "chair.nan"
+    ],
+    "not": "met.sigga",
+    "stage": [
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Spring-keeper Sigga"
+  },
+  {
+   "id": "q-shirin-10",
+   "map": "gl-sunmarch",
+   "x": 20,
+   "y": 8,
+   "look": "sunny",
+   "talk": [
+    {
+     "run": "story.shirin.10"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glQanat",
+     "chair.nan"
+    ],
+    "not": "met.shirin",
+    "stage": [
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Caravan-master Shirin"
+  },
+  {
+   "id": "q-kaveh-11",
+   "map": "gl-sunmarch",
+   "x": 11,
+   "y": 13,
+   "look": "fisher",
+   "talk": [
+    {
+     "run": "story.kaveh.11"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glQanat",
+     "chair.nan"
+    ],
+    "not": "met.kaveh",
+    "stage": [
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Old Kaveh"
+  },
+  {
+   "id": "q-temur-12",
+   "map": "gl-frostmoor",
+   "x": 25,
+   "y": 11,
+   "look": "tidewhistler1",
+   "talk": [
+    {
+     "run": "story.temur.12"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glOyun",
+     "chair.nan"
+    ],
+    "not": "met.temur",
+    "stage": [
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Temur"
+  },
+  {
+   "id": "q-fenwick-13",
+   "map": "gl-lighthouse",
+   "x": 26,
+   "y": 11,
+   "look": "scout",
+   "talk": [
+    {
+     "run": "story.fenwick.13"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glSkyeHome",
+     "chair.nan"
+    ],
+    "not": "met.fenwick",
+    "stage": [
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Sergeant Fenwick"
+  },
+  {
+   "id": "q-tam-14",
+   "map": "gl-lighthouse",
+   "x": 16,
+   "y": 9,
+   "look": "gloamguard",
+   "talk": [
+    {
+     "run": "story.tam.14"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glReunited",
+     "chair.nan"
+    ],
+    "not": "met.tam",
+    "stage": [
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Tam"
+  },
+  {
+   "id": "q-bertram-15",
+   "map": "gl-puddlebrook",
+   "x": 17,
+   "y": 7,
+   "look": "bertram",
+   "talk": [
+    {
+     "run": "story.bertram.15"
+    }
+   ],
+   "when": {
+    "flag": [
+     "glBertramLit",
+     "chair.nan"
+    ],
+    "not": "met.bertram",
+    "stage": [
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Big Bertram"
   },
   {
    "id": "hq-works",
@@ -28027,6 +32821,855 @@
    },
    {
     "menu": "tourney:frost-crown"
+   }
+  ],
+  "quest.tashi.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-tashi",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.tashi.2": true
+      }
+     },
+     {
+      "toast": "Go back to Champion Tashi."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "quest.kiteboy.find": [
+   {
+    "say": "",
+    "text": "Lee finds a red kite tangled in a tea bush."
+   },
+   {
+    "say": "",
+    "text": "Lee untangles it. Only one bit of string snapped, and Charlee ate that."
+   },
+   {
+    "set": {
+     "quest.kiteboy.2": true
+    }
+   },
+   {
+    "toast": "Go back to Pema."
+   }
+  ],
+  "quest.founder.find": [
+   {
+    "say": "",
+    "text": "Lee finds a pair of huge, scorched tongs."
+   },
+   {
+    "say": "",
+    "text": "They weigh as much as Charlee. Lee drags them."
+   },
+   {
+    "set": {
+     "quest.founder.2": true
+    }
+   },
+   {
+    "toast": "Go back to Big Ada."
+   }
+  ],
+  "quest.reefkeeper.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-reefkeeper",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.reefkeeper.2": true
+      }
+     },
+     {
+      "toast": "Go back to Reef keeper Kai."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "quest.eagler.find": [
+   {
+    "say": "",
+    "text": "Lee finds a little leather hood with a tassel."
+   },
+   {
+    "say": "",
+    "text": "It's soft and warm. An eagle wears one to keep calm, like a sleep mask."
+   },
+   {
+    "set": {
+     "quest.eagler.2": true
+    }
+   },
+   {
+    "toast": "Go back to Bolat."
+   }
+  ],
+  "quest.herder.find": [
+   {
+    "say": "",
+    "text": "Lee finds a dented brass yak bell."
+   },
+   {
+    "say": "",
+    "text": "Lee shakes it. Somewhere far off, a yak goes MMMRRF and comes trotting."
+   },
+   {
+    "set": {
+     "quest.herder.2": true
+    }
+   },
+   {
+    "toast": "Go back to Dorji."
+   }
+  ],
+  "quest.beachkid.find": [
+   {
+    "say": "",
+    "text": "Lee finds a small crab in a teacup."
+   },
+   {
+    "say": "",
+    "text": "Snip is sitting in somebody's teacup like it's a bath. He snaps at Charlee. Charlee sneezes."
+   },
+   {
+    "set": {
+     "quest.beachkid.2": true
+    }
+   },
+   {
+    "toast": "Go back to Hekla."
+   }
+  ],
+  "quest.roya.find": [
+   {
+    "say": "",
+    "text": "Lee finds a little sack of seeds."
+   },
+   {
+    "say": "",
+    "text": "Melon, mint, pomegranate. The sack rattles like a maraca."
+   },
+   {
+    "set": {
+     "quest.roya.2": true
+    }
+   },
+   {
+    "toast": "Go back to Gardener Roya."
+   }
+  ],
+  "quest.saran.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-saran",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.saran.2": true
+      }
+     },
+     {
+      "toast": "Go back to Old Saran."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "quest.hesketh.find": [
+   {
+    "say": "",
+    "text": "Lee finds a buzzing swarm of bees on a branch."
+   },
+   {
+    "say": "",
+    "text": "Thousands of bees, hanging in a humming clump round their queen. Lee doesn't touch it. Charlee REALLY doesn't touch it."
+   },
+   {
+    "set": {
+     "quest.hesketh.2": true
+    }
+   },
+   {
+    "toast": "Go back to Old Mother Hesketh."
+   }
+  ],
+  "quest.pike.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-pike",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.pike.2": true
+      }
+     },
+     {
+      "toast": "Go back to Farmer Pike."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "quest.nell.find": [
+   {
+    "say": "",
+    "text": "Lee finds a big iron lock key."
+   },
+   {
+    "say": "",
+    "text": "It has a ribbon on it that says NELL'S. DO NOT TOUCH. Lee touches it."
+   },
+   {
+    "set": {
+     "quest.nell.2": true
+    }
+   },
+   {
+    "toast": "Go back to Lock-keeper Nell."
+   }
+  ],
+  "quest.sonam.find": [
+   {
+    "say": "",
+    "text": "Lee finds a woven basket of tea leaves."
+   },
+   {
+    "say": "",
+    "text": "The leaves are still fresh and smell of grass."
+   },
+   {
+    "set": {
+     "quest.sonam.2": true
+    }
+   },
+   {
+    "toast": "Go back to Sonam."
+   }
+  ],
+  "quest.dunn.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-dunn",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.dunn.2": true
+      }
+     },
+     {
+      "toast": "Go back to Miller Dunn."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "quest.moss.find": [
+   {
+    "say": "",
+    "text": "Lee finds a little bag of chalk."
+   },
+   {
+    "say": "",
+    "text": "Climbers dust their hands with chalk so sweat doesn't make them slip."
+   },
+   {
+    "set": {
+     "quest.moss.2": true
+    }
+   },
+   {
+    "toast": "Go back to Moss."
+   }
+  ],
+  "quest.peg.find": [
+   {
+    "say": "",
+    "text": "Lee finds a postbag stuffed with letters."
+   },
+   {
+    "say": "",
+    "text": "One letter is addressed to \"The Moon\". Lee decides not to ask."
+   },
+   {
+    "set": {
+     "quest.peg.2": true
+    }
+   },
+   {
+    "toast": "Go back to Postwoman Peg."
+   }
+  ],
+  "quest.fizz.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-fizz",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.fizz.2": true
+      }
+     },
+     {
+      "toast": "Go back to Fizz."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "quest.oona.find": [
+   {
+    "say": "",
+    "text": "Lee finds a glass net float."
+   },
+   {
+    "say": "",
+    "text": "A green glass ball, tangled in the roots. It floats, so it can hold a net up."
+   },
+   {
+    "set": {
+     "quest.oona.2": true
+    }
+   },
+   {
+    "toast": "Go back to Net-mender Oona."
+   }
+  ],
+  "quest.katla.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-katla",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.katla.2": true
+      }
+     },
+     {
+      "toast": "Go back to Katla."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "quest.solongo.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-solongo",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.solongo.2": true
+      }
+     },
+     {
+      "toast": "Go back to Solongo."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "quest.yangchen.fight": [
+   {
+    "say": "",
+    "text": "Critters! Here's the trouble."
+   },
+   {
+    "battle": "gl-quest-yangchen",
+    "win": [
+     {
+      "say": "",
+      "text": "The critters settle down and wander off, calm as anything."
+     },
+     {
+      "set": {
+       "quest.yangchen.2": true
+      }
+     },
+     {
+      "toast": "Go back to Yangchen."
+     }
+    ],
+    "lose": [
+     {
+      "say": "",
+      "text": "The critters scatter. Try again when Lee's ready."
+     }
+    ]
+   }
+  ],
+  "story.crumb.0": [
+   {
+    "say": "crumb",
+    "text": "\"Lee! You freed my flour cart and never even asked for a bun.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"I did eat the one that fell off.\""
+   },
+   {
+    "say": "crumb",
+    "text": "\"An army marches on its stomach, and so does a lighthouse. I'm coming to cook for you all.\""
+   },
+   {
+    "say": "",
+    "text": "Mrs Crumb packs eleven rolling pins. Nobody asks why."
+   },
+   {
+    "set": {
+     "met.crumb": true
+    }
+   },
+   {
+    "toast": "Mrs Crumb joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.clem.1": [
+   {
+    "say": "clem",
+    "text": "\"When Greyford went grey, I sat by my well for days and forgot why I'd dug it.\""
+   },
+   {
+    "say": "clem",
+    "text": "\"Then you came, and the colour came back. I still can't find my other boot, mind.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"It's on your head.\""
+   },
+   {
+    "say": "clem",
+    "text": "\"...So it is. A lighthouse needs a well-digger. I'm coming.\""
+   },
+   {
+    "set": {
+     "met.clem": true
+    }
+   },
+   {
+    "toast": "Well-digger Clem joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.tock.2": [
+   {
+    "say": "tock",
+    "text": "\"That engine hadn't turned in a month. You got it going with a bucket and a brain.\""
+   },
+   {
+    "say": "tock",
+    "text": "\"I've shovelled for it all my life. It runs itself now. You look like you need a shoveller.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Can you shovel things that aren't coal?\""
+   },
+   {
+    "say": "tock",
+    "text": "\"Snow, soup, sandbags. Point me at it.\""
+   },
+   {
+    "set": {
+     "met.tock": true
+    }
+   },
+   {
+    "toast": "Stoker Tock joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.wren.3": [
+   {
+    "say": "wren",
+    "text": "\"Tilly's new one, a proper Lightkeeper! I hear you keep critters at that lighthouse.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"It's mostly a shed with a sign on it.\""
+   },
+   {
+    "say": "wren",
+    "text": "\"Then it needs a keeper. Critters breed and train far better when someone knows each one. Lead the way.\""
+   },
+   {
+    "set": {
+     "met.wren": true
+    }
+   },
+   {
+    "toast": "Keeper Wren joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.flick.4": [
+   {
+    "say": "flick",
+    "text": "\"You're the one who raced Kade round the docks! I've been practising ever since.\""
+   },
+   {
+    "say": "flick",
+    "text": "\"I can steer a sky-boat through a washing line without touching a sock. Mostly.\""
+   },
+   {
+    "say": "flick",
+    "text": "\"Take me to your lighthouse. I'll scout from the sky.\""
+   },
+   {
+    "set": {
+     "met.flick": true
+    }
+   },
+   {
+    "toast": "Flick joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.lhamo.5": [
+   {
+    "say": "lhamo",
+    "text": "\"Tilly taught me to brew tea when I was smaller than this teapot. She taught me to think, too.\""
+   },
+   {
+    "say": "lhamo",
+    "text": "\"She says you're her best pupil yet. I'm not jealous. I'm a little bit jealous.\""
+   },
+   {
+    "say": "lhamo",
+    "text": "\"Let me teach at your lighthouse. Brains and tea, the way Tilly does it.\""
+   },
+   {
+    "set": {
+     "met.lhamo": true
+    }
+   },
+   {
+    "toast": "Master Lhamo joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.gale.6": [
+   {
+    "say": "",
+    "text": "A sailor in a patched grey coat is waiting by the door. The grey badge has been unpicked from the collar."
+   },
+   {
+    "say": "gale",
+    "text": "\"You came back for us in the flood. I've thought about it every night since.\""
+   },
+   {
+    "say": "gale",
+    "text": "\"I'm done with grey ships. Can a sailor join a lighthouse?\""
+   },
+   {
+    "set": {
+     "met.gale": true
+    }
+   },
+   {
+    "toast": "Gale joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.gale.7": [
+   {
+    "say": "",
+    "text": "A sailor in a patched grey coat is waiting by the door. The grey badge has been unpicked from the collar."
+   },
+   {
+    "say": "gale",
+    "text": "\"Doldrum's lifeboat fished me out of the sea, and you got a whole town up the ridge. Nobody was lost.\""
+   },
+   {
+    "say": "gale",
+    "text": "\"I'm done with grey ships. Can a sailor join a lighthouse?\""
+   },
+   {
+    "set": {
+     "met.gale": true
+    }
+   },
+   {
+    "toast": "Gale joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.bjarki.8": [
+   {
+    "say": "bjarki",
+    "text": "\"I had the Gloom sniffles! I sneezed my hat into the hot spring. Twice!\""
+   },
+   {
+    "say": "bjarki",
+    "text": "\"Your fair test found the medicine that really works. Now I'm better, and I'm FAST.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"How fast?\""
+   },
+   {
+    "say": "bjarki",
+    "text": "\"Fast enough to run messages for a lighthouse. Please?\""
+   },
+   {
+    "set": {
+     "met.bjarki": true
+    }
+   },
+   {
+    "toast": "Bjarki joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.sigga.9": [
+   {
+    "say": "sigga",
+    "text": "\"Forty years our clans argued over that spring. You got them asking questions instead of shouting.\""
+   },
+   {
+    "say": "sigga",
+    "text": "\"Grimma and Bolli are sharing the big pool now. In turns. It's a start.\""
+   },
+   {
+    "say": "sigga",
+    "text": "\"The springs can spare one keeper. Warm water soothes sore muscles, and your fighters will have plenty.\""
+   },
+   {
+    "set": {
+     "met.sigga": true
+    }
+   },
+   {
+    "toast": "Spring-keeper Sigga joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.shirin.10": [
+   {
+    "say": "shirin",
+    "text": "\"The well's flowing, so my camels can drink and the caravan can go on.\""
+   },
+   {
+    "say": "shirin",
+    "text": "\"A camel can drink a whole bathful in minutes. And no, the hump isn't water. It's fat.\""
+   },
+   {
+    "say": "shirin",
+    "text": "\"I know every road in Haloria. Your lighthouse needs a trader. I'm coming.\""
+   },
+   {
+    "set": {
+     "met.shirin": true
+    }
+   },
+   {
+    "toast": "Caravan-master Shirin joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.kaveh.11": [
+   {
+    "say": "kaveh",
+    "text": "\"My family have dug qanats for longer than anyone can count. A gentle slope, all the way from the hills.\""
+   },
+   {
+    "say": "kaveh",
+    "text": "\"Too steep and the water wears the tunnel away. Too flat and it stops.\""
+   },
+   {
+    "say": "kaveh",
+    "text": "\"You went down there without a fuss. That's a digger. I'll bring my shovel to your lighthouse.\""
+   },
+   {
+    "set": {
+     "met.kaveh": true
+    }
+   },
+   {
+    "toast": "Old Kaveh joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.temur.12": [
+   {
+    "say": "temur",
+    "text": "\"You found my sled-hounds! Every one, even Tumble, who mostly falls over.\""
+   },
+   {
+    "say": "temur",
+    "text": "\"I hear you keep critters at your lighthouse. I know animals, and animals know me.\""
+   },
+   {
+    "say": "temur",
+    "text": "\"Let me look after your kennel. The hounds have Grandmother Oyun.\""
+   },
+   {
+    "set": {
+     "met.temur": true
+    }
+   },
+   {
+    "toast": "Temur joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.fenwick.13": [
+   {
+    "say": "",
+    "text": "A trooper in grey stands to attention by the door. There is a daisy tied to her baton."
+   },
+   {
+    "say": "fenwick",
+    "text": "\"Sergeant Fenwick. I crossed the bridge with Skye.\""
+   },
+   {
+    "say": "fenwick",
+    "text": "\"I've drilled troopers for years. I'd like to drill some who are allowed to smile.\""
+   },
+   {
+    "set": {
+     "met.fenwick": true
+    }
+   },
+   {
+    "toast": "Sergeant Fenwick joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.tam.14": [
+   {
+    "say": "tam",
+    "text": "\"I was one of the guards by the cages. You beat us fair and square, and you didn't even gloat.\""
+   },
+   {
+    "say": "tam",
+    "text": "\"I was grey a long time. I'd like to learn some colours. Is there a job for a guard who's sorry?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"There's a job for anyone who wants one.\""
+   },
+   {
+    "set": {
+     "met.tam": true
+    }
+   },
+   {
+    "toast": "Tam joins! Choose who travels with Lee in Menu > Party."
+   }
+  ],
+  "story.bertram.15": [
+   {
+    "say": "bertram",
+    "text": "\"Six Golden Wicks I won, and never once a lantern like that one.\""
+   },
+   {
+    "say": "bertram",
+    "text": "\"I'm big, I'm strong, and I'm very good at carrying things up stairs. A lighthouse is mostly stairs.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Stairs and a lamp.\""
+   },
+   {
+    "say": "bertram",
+    "text": "\"Then I'll carry the lamp too.\""
+   },
+   {
+    "set": {
+     "met.bertram": true
+    }
+   },
+   {
+    "toast": "Big Bertram joins! Choose who travels with Lee in Menu > Party."
    }
   ],
   "hqWorks": [

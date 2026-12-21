@@ -52,6 +52,34 @@ COMPANY = [
     dict(id="dunn", name="Miller Dunn", role="Miller", row="front", skills=["r.hammer", "r.patch"], job="craft", join={"actor": "bs-mill", "line": "A mill is just gears and patience. I've plenty of both. Count me in."}),
     dict(id="moss", name="Moss", role="Cliff climber", row="back", skills=["r.dash", "r.sling"], job="scout", join={"actor": "moss", "line": "Up a lighthouse? That's just a cliff with windows. YES."}),
     dict(id="haldis", name="Haldis", role="Ropewalker", row="front", skills=["r.roots", "r.dash"], job="build", join={"actor": "haldis", "line": "A lighthouse is just a tall thing that needs a rope. Count me in."}),
+    # people from the story (quests.py STORY: they wait where it happened, and join after a few words)
+    dict(id="crumb", name="Mrs Crumb", role="Cook", row="back", skills=["r.tonic", "r.sling"], job="cook", look="baker", join={"auto": {"flag": "met.crumb"}}),
+    dict(id="clem", name="Well-digger Clem", role="Well-digger", row="front", skills=["r.hammer", "r.shield"], job="build", look="sunny", join={"auto": {"flag": "met.clem"}}),
+    dict(id="tock", name="Stoker Tock", role="Engine stoker", row="front", skills=["r.steam", "r.hammer"], job="craft", look="riveter", join={"auto": {"flag": "met.tock"}}),
+    dict(id="wren", name="Keeper Wren", role="Critter keeper", row="back", skills=["r.tonic", "r.roots"], job="kith", look="wren", join={"auto": {"flag": "met.wren"}}),
+    dict(id="flick", name="Flick", role="Sky-boat racer", row="back", skills=["r.kite", "r.dash"], job="scout", look="kid", join={"auto": {"flag": "met.flick"}}),
+    dict(id="lhamo", name="Master Lhamo", role="Tea master", row="back", skills=["r.speech", "r.tonic"], job="teach", look="hettymum", join={"auto": {"flag": "met.lhamo"}}),
+    dict(id="gale", name="Gale", role="Rigger", row="front", skills=["r.shield", "r.cannon"], job="build", look="greysailor", join={"auto": {"flag": "met.gale"}}),
+    dict(id="bjarki", name="Bjarki", role="Messenger", row="back", skills=["r.dash", "r.sling"], job="scout", look="kid", join={"auto": {"flag": "met.bjarki"}}),
+    dict(id="sigga", name="Spring-keeper Sigga", role="Spring-keeper", row="back", skills=["r.steam", "r.tonic"], job="heal", look="tidewhistler2", join={"auto": {"flag": "met.sigga"}}),
+    dict(id="shirin", name="Caravan-master Shirin", role="Caravan-master", row="front", skills=["r.dash", "r.orders"], job="trade", look="sunny", join={"auto": {"flag": "met.shirin"}}),
+    dict(id="kaveh", name="Old Kaveh", role="Qanat digger", row="front", skills=["r.hammer", "r.roots"], job="build", look="fisher", join={"auto": {"flag": "met.kaveh"}}),
+    dict(id="temur", name="Temur", role="Hound-keeper", row="back", skills=["r.frost", "r.sling"], job="kith", look="tidewhistler1", join={"auto": {"flag": "met.temur"}}),
+    dict(id="fenwick", name="Sergeant Fenwick", role="Drill sergeant", row="front", skills=["r.orders", "r.shield"], job="teach", look="scout", join={"auto": {"flag": "met.fenwick"}}),
+    dict(id="tam", name="Tam", role="Gate guard", row="front", skills=["r.shield", "r.hammer"], job="build", look="gloamguard", join={"auto": {"flag": "met.tam"}}),
+    dict(id="bertram", name="Big Bertram", role="Strongman", row="front", skills=["r.hammer", "r.shield"], job="build", look="bertram", join={"auto": {"flag": "met.bertram"}}),
+    # more people in the districts, each with a favour to ask (quests.py)
+    dict(id="mo", name="Mo", role="Isopod trainer", row="back", skills=["r.sling", "r.jingle"], job="kith", join={"actor": "hb-mo", "line": "Speedy and me are a team. Where I go, he goes. In a jar. With a leaf."}),
+    dict(id="peg", name="Postwoman Peg", role="Postwoman", row="back", skills=["r.dash", "r.speech"], job="trade", look="hettymum", join={"actor": "q-peg", "line": "Every letter for the lighthouse, delivered. Even the ones that smell funny."}),
+    dict(id="fizz", name="Fizz", role="Apprentice engineer", row="back", skills=["r.zap", "r.patch"], job="craft", look="kid", join={"actor": "q-fizz", "line": "Too small for the big works? Ha! I'll build you something bigger than the foreman."}),
+    dict(id="oona", name="Net-mender Oona", role="Net-mender", row="back", skills=["r.patch", "r.cannon"], job="craft", look="tidewhistler2", join={"actor": "q-oona", "line": "A net's only holes tied together. So's a team. I'm in."}),
+    dict(id="katla", name="Katla", role="Glacier guide", row="front", skills=["r.frost", "r.shield"], job="scout", look="hettymum", join={"actor": "q-katla", "line": "I've walked on glaciers and lava. A lighthouse is easy. Lead on."}),
+    dict(id="nasrin", name="Star-reader Nasrin", role="Navigator", row="back", skills=["r.orders", "r.arrow"], job="scout", look="sunny", join={"actor": "q-nasrin", "line": "Your ships will never get lost again. Not on a clear night, anyway."}),
+    dict(id="bahram", name="Ice-keeper Bahram", role="Storekeeper", row="front", skills=["r.frost", "r.hammer"], job="cook", join={"actor": "gd-ice", "line": "Cold stores, fresh food, ice for sore heads. I'm coming."}),
+    dict(id="solongo", name="Solongo", role="Throat singer", row="back", skills=["r.jingle", "r.speech"], job="teach", join={"actor": "fl-sing", "line": "Two notes at once, from one throat. Wait till your troopers hear it. I'll come."}),
+    dict(id="tenzin", name="Brother Tenzin", role="Tea brewer", row="back", skills=["r.tonic", "r.steam"], job="cook", join={"actor": "te-boil", "line": "Good tea, good answers. Your lighthouse has both now. I'll bring the kettle."}),
+    dict(id="yangchen", name="Yangchen", role="Herder", row="front", skills=["r.shield", "r.kite"], job="cook", join={"actor": "km-herder", "line": "My calf is safe, thanks to you. Butter tea for the whole lighthouse, then!"}),
+    dict(id="bramble", name="Bramble", role="Cider-maker", row="front", skills=["r.hammer", "r.tonic"], job="craft", look="sunny", join={"actor": "q-bramble", "line": "A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear."}),
 ]
 
 # Each recruit's own attributes (archetype, leans): they fight, lead and work differently, and level up on their own.
@@ -59,19 +87,30 @@ COMPANY = [
 ARCH = {"marisol": ("commander", ["wits"], []), "clatter": ("skirmisher", ["wits"], ["might"]), "snooze": ("artisan", ["grit"], []), "tansy": ("healer", ["wits"], ["nerve"]), "mayor": ("talker", ["presence"], ["might"]), "rootwarden": ("guardian", ["grit"], ["finesse"]), "hetty": ("artisan", ["wits"], ["might"]), "doldrum": ("commander", ["presence"], []), "grimma": ("vanguard", ["might"], ["wits"]), "bolli": ("healer", ["grit"], []), "azar": ("skirmisher", ["finesse"], ["grit"]), "oyun": ("scholar", ["heart", "presence"], ["might"]), "skye": ("archer", ["nerve"], []), "tashi": ("archer", ["presence"], []), "kiteboy": ("skirmisher", ["finesse"], ["might"]), "founder": ("vanguard", ["might", "grit"], ["finesse"]), "reefkeeper": ("healer", ["heart"], []), "eagler": ("archer", ["wits"], []), "herder": ("guardian", ["heart"], ["wits"]), "beachkid": ("talker", ["finesse"], ["might"]), "haldis": ("skirmisher", ["grit"], [])}
 ARCH.update({"roya": ("healer", ["heart"], []), "saran": ("guardian", ["grit"], []), "hesketh": ("healer", ["presence"], ["might"]), "pike": ("vanguard", ["might"], ["wits"]),
              "nell": ("artisan", ["grit"], []), "lungten": ("scholar", ["heart"], ["might"]), "sonam": ("skirmisher", ["finesse"], []), "dunn": ("artisan", ["might"], []), "moss": ("skirmisher", ["finesse", "nerve"], ["grit"])})
+ARCH.update({"crumb": ("keeper", ["heart"], ["finesse"]), "clem": ("guardian", ["grit"], []), "tock": ("artisan", ["might"], ["presence"]), "wren": ("keeper", ["heart"], ["might"]),
+             "flick": ("rider", ["finesse"], ["grit"]), "lhamo": ("scholar", ["wits"], ["might"]), "gale": ("guardian", ["grit"], ["presence"]), "bjarki": ("skirmisher", ["finesse"], ["grit"]),
+             "sigga": ("healer", ["heart"], []), "shirin": ("rider", ["nerve"], []), "kaveh": ("artisan", ["grit"], ["finesse"]), "temur": ("keeper", ["heart"], []),
+             "fenwick": ("commander", ["presence"], ["finesse"]), "tam": ("guardian", ["grit"], ["wits"]), "bertram": ("vanguard", ["might", "grit"], ["finesse"]),
+             "mo": ("keeper", ["heart"], ["might"]), "peg": ("talker", ["presence"], []), "fizz": ("artisan", ["wits"], ["might"]), "oona": ("artisan", ["finesse"], []),
+             "katla": ("guardian", ["nerve"], []), "nasrin": ("scholar", ["wits"], []), "bahram": ("keeper", ["grit"], []), "solongo": ("singer", ["presence"], ["might"]),
+             "tenzin": ("healer", ["heart"], ["might"]), "yangchen": ("guardian", ["heart"], []), "bramble": ("vanguard", ["might"], ["wits"])})
 
 def add(G):
     """Called from part1.py once every part has added its actors."""
     say, opt, choose, iff, sett, toast = (G[k] for k in ("say", "opt", "choose", "iff", "sett", "toast"))
     actors = G["actors"]
+    from quests import QUESTS
     out = []
     for c in COMPANY:
         j = c["join"]
         e = {k: c[k] for k in ("id", "name", "role", "row", "skills", "job")}
-        e["look"] = c["id"]
+        e["look"] = c.get("look", c["id"])
         SHORT = {"Forewoman Snooze": "Snooze", "Dr Tansy Panic": "Dr Panic", "Mayor Pennyworth": "The Mayor", "The Root Warden": "Root Warden",
                  "Harbourmistress Doldrum": "Doldrum", "Chief Grimma": "Grimma", "Chief Bolli": "Bolli", "Speedy Azar": "Azar",
-                 "Grandmother Oyun": "Oyun", "Champion Tashi": "Tashi", "Reef keeper Kai": "Kai", "Captain Ami": "Ami"}
+                 "Grandmother Oyun": "Oyun", "Champion Tashi": "Tashi", "Reef keeper Kai": "Kai", "Captain Ami": "Ami",
+                 "Well-digger Clem": "Clem", "Stoker Tock": "Tock", "Keeper Wren": "Wren", "Master Lhamo": "Lhamo", "Spring-keeper Sigga": "Sigga",
+                 "Caravan-master Shirin": "Shirin", "Old Kaveh": "Kaveh", "Sergeant Fenwick": "Fenwick", "Big Bertram": "Bertram", "Postwoman Peg": "Peg",
+                 "Net-mender Oona": "Oona", "Star-reader Nasrin": "Nasrin", "Ice-keeper Bahram": "Bahram", "Brother Tenzin": "Tenzin"}
         e["short"] = SHORT.get(c["name"], c["name"])  # fits beside a health bar in battle
         if "chair" in j: e["when"] = {"flag": f"chair.{j['chair']}"}
         elif "auto" in j: e["when"] = j["auto"]
@@ -81,7 +120,7 @@ def add(G):
             assert a, f"no actor {j['actor']} for recruit {c['id']}"
             e["look"] = a["look"]
             talk = a["talk"]
-            a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{c['id']}"}, [
+            if c["id"] not in QUESTS: a["talk"] = [iff({"flag": "chair.nan", "not": f"recruited.{c['id']}"}, [
                 choose(f"{c['name']} might join the lighthouse. Ask?",
                        opt(f"Ask {c['name']} to join the lighthouse", [say(c["id"], j["line"]), sett(**{f"recruited.{c['id']}": True}),
                            toast(f"{c['name']} joins! Choose who travels with Lee in Menu > Party.")]),
