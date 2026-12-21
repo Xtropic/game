@@ -25,7 +25,7 @@
    "r.orders"
   ],
   "job": "scout",
-  "look": "marisol",
+  "look": "rc-marisol",
   "short": "Ami",
   "when": {
    "flag": "chair.marisol"
@@ -69,7 +69,7 @@
    "r.patch"
   ],
   "job": "craft",
-  "look": "snooze",
+  "look": "rc-snooze",
   "short": "Snooze",
   "when": {
    "flag": "chair.snooze"
@@ -113,7 +113,7 @@
    "r.sling"
   ],
   "job": "trade",
-  "look": "mayor",
+  "look": "rc-mayor",
   "short": "The Mayor",
   "when": {
    "flag": "chair.mayor"
@@ -159,7 +159,7 @@
    "r.patch"
   ],
   "job": "craft",
-  "look": "hetty",
+  "look": "rc-hetty",
   "short": "Hetty",
   "when": {
    "flag": "glNeedle"
@@ -1012,7 +1012,7 @@
    "r.lift"
   ],
   "job": "build",
-  "look": "bertram",
+  "look": "rc-bertram",
   "short": "Bertram",
   "when": {
    "flag": "met.bertram"
@@ -1135,7 +1135,7 @@
    "r.arrow"
   ],
   "job": "scout",
-  "look": "sunny",
+  "look": "rc-nasrin",
   "short": "Nasrin",
   "ask": "q-nasrin",
   "arch": "scholar",
@@ -1154,7 +1154,7 @@
    "r.hammer"
   ],
   "job": "cook",
-  "look": "fisher",
+  "look": "rc-bahram",
   "short": "Bahram",
   "ask": "gd-ice",
   "arch": "keeper",
@@ -1173,7 +1173,7 @@
    "r.speech"
   ],
   "job": "teach",
-  "look": "baker",
+  "look": "rc-solongo",
   "short": "Solongo",
   "ask": "fl-sing",
   "arch": "singer",
@@ -1194,7 +1194,7 @@
    "r.steam"
   ],
   "job": "cook",
-  "look": "fisher",
+  "look": "rc-tenzin",
   "short": "Tenzin",
   "ask": "te-boil",
   "arch": "healer",
@@ -1215,7 +1215,7 @@
    "r.kite"
   ],
   "job": "cook",
-  "look": "baker",
+  "look": "rc-yangchen",
   "short": "Yangchen",
   "ask": "km-herder",
   "arch": "guardian",
@@ -1234,7 +1234,7 @@
    "r.tonic"
   ],
   "job": "craft",
-  "look": "sunny",
+  "look": "rc-bramble",
   "short": "Bramble",
   "ask": "q-bramble",
   "arch": "vanguard",

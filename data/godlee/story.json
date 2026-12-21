@@ -4046,7 +4046,7 @@
    "map": "gl-garden",
    "x": 2,
    "y": 12,
-   "look": "fisher",
+   "look": "rc-bahram",
    "talk": [
     {
      "if": {
@@ -4593,7 +4593,7 @@
    "map": "gl-frozenlake",
    "x": 29,
    "y": 7,
-   "look": "baker",
+   "look": "rc-solongo",
    "talk": [
     {
      "if": {
@@ -6248,7 +6248,7 @@
    "map": "gl-terraces",
    "x": 15,
    "y": 10,
-   "look": "fisher",
+   "look": "rc-tenzin",
    "talk": [
     {
      "if": {
@@ -6969,7 +6969,7 @@
    "map": "gl-kitemeadow",
    "x": 26,
    "y": 15,
-   "look": "baker",
+   "look": "rc-yangchen",
    "talk": [
     {
      "if": {
@@ -10453,7 +10453,7 @@
    "map": "gl-garden",
    "x": 5,
    "y": 11,
-   "look": "sunny",
+   "look": "rc-nasrin",
    "talk": [
     {
      "if": {
@@ -10683,7 +10683,7 @@
    "map": "gl-orchard",
    "x": 17,
    "y": 8,
-   "look": "sunny",
+   "look": "rc-bramble",
    "talk": [
     {
      "if": {
@@ -12253,7 +12253,7 @@
    "map": "gl-puddlebrook",
    "x": 17,
    "y": 7,
-   "look": "bertram",
+   "look": "rc-bertram",
    "talk": [
     {
      "run": "story.bertram.15"
