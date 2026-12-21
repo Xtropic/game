@@ -13,14 +13,14 @@ import numpy as np, soundfile as sf, torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-REFS = os.environ.get("VO_REFS", "/mnt/project-files/god-lee/voices/refs")
+REFS = os.environ.get("VO_REFS") or next((p for p in ("/mnt/project-files/god-lee/voices/refs", os.path.expanduser("~/code/god-lee-private/god-lee/voices/refs")) if os.path.isdir(p)), "/mnt/project-files/god-lee/voices/refs")
 OUT = os.environ.get("VO_OUT", os.path.join(ROOT, "public-godlee", "vo"))
-STEPS = int(os.environ.get("STEPS", "16"))
+STEPS = int(os.environ.get("STEPS", "32"))  # 32 steps: closer to the reference voice (WORK.md M10)
 torch.set_num_threads(os.cpu_count() or 4)
 
 # speaker id in the story -> reference clip (refs/<ref>.wav)
 VOICE = {"": "narrator", "rhea": "lee", "mum": "mum", "dad": "dad", "jude": "jude", "grandad": "grandad", "granny": "granny", "marisol": "marisol"}
-SPEED = {"dad": 0.92, "grandad": 0.92, "granny": 0.95, "lee": 1.0, "lee_x": 1.05, "jude": 1.0, "mum": 1.0, "marisol": 1.0, "narrator": 0.92}
+SPEED = {"dad": 1.0, "grandad": 0.92, "granny": 0.95, "lee": 1.0, "lee_x": 1.05, "jude": 1.0, "mum": 1.0, "marisol": 1.0, "narrator": 0.92}
 
 def clean(t): return re.sub(r"\s+", " ", re.sub("[“”\"]", "", t)).strip()
 def fnv(s):
