@@ -204,12 +204,6 @@
   "rig": "person",
   "h": 54
  },
- "rc-herder": {
-  "file": "rc-herder.webp",
-  "rig": "person",
-  "h": 54,
-  "left": true
- },
  "rc-kiteboy": {
   "file": "rc-kiteboy.webp",
   "rig": "person",
@@ -390,16 +384,6 @@
   "rig": "person",
   "h": 54
  },
- "rc-crumb": {
-  "file": "rc-crumb.webp",
-  "rig": "person",
-  "h": 54
- },
- "rc-fenwick": {
-  "file": "rc-fenwick.webp",
-  "rig": "person",
-  "h": 54
- },
  "rc-fizz": {
   "file": "rc-fizz.webp",
   "rig": "person",
@@ -420,16 +404,6 @@
   "rig": "person",
   "h": 54
  },
- "rc-hesketh": {
-  "file": "rc-hesketh.webp",
-  "rig": "person",
-  "h": 54
- },
- "rc-kaveh": {
-  "file": "rc-kaveh.webp",
-  "rig": "person",
-  "h": 54
- },
  "rc-lhamo": {
   "file": "rc-lhamo.webp",
   "rig": "person",
@@ -437,11 +411,6 @@
  },
  "rc-lungten": {
   "file": "rc-lungten.webp",
-  "rig": "person",
-  "h": 54
- },
- "rc-mo": {
-  "file": "rc-mo.webp",
   "rig": "person",
   "h": 54
  },
@@ -486,11 +455,6 @@
   "h": 54,
   "left": true
  },
- "rc-sigga": {
-  "file": "rc-sigga.webp",
-  "rig": "person",
-  "h": 54
- },
  "rc-sonam": {
   "file": "rc-sonam.webp",
   "rig": "person",
@@ -506,8 +470,98 @@
   "rig": "person",
   "h": 54
  },
+ "rc-bahram": {
+  "file": "rc-bahram.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-bertram": {
+  "file": "rc-bertram.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-bramble": {
+  "file": "rc-bramble.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-crumb": {
+  "file": "rc-crumb.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-fenwick": {
+  "file": "rc-fenwick.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-herder": {
+  "file": "rc-herder.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-hesketh": {
+  "file": "rc-hesketh.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-hetty": {
+  "file": "rc-hetty.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-kaveh": {
+  "file": "rc-kaveh.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-marisol": {
+  "file": "rc-marisol.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-mayor": {
+  "file": "rc-mayor.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-mo": {
+  "file": "rc-mo.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-nasrin": {
+  "file": "rc-nasrin.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-sigga": {
+  "file": "rc-sigga.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-snooze": {
+  "file": "rc-snooze.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-solongo": {
+  "file": "rc-solongo.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-tenzin": {
+  "file": "rc-tenzin.webp",
+  "rig": "person",
+  "h": 54
+ },
  "rc-tock": {
   "file": "rc-tock.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-yangchen": {
+  "file": "rc-yangchen.webp",
   "rig": "person",
   "h": 54
  },
