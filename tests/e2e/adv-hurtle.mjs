@@ -13,7 +13,9 @@ const parts = [
   },
   async (a) => { // the Red Canyon: two sets of points, moths, a jump
     await a.shot("05-canyon"); await a.use("winnie-lamps"); await a.to(8, 13); await a.has("Magnus goes by", f("zoom1")); await a.use("loose-joan"); await a.use("find-joanbox");
-    await ride(a, "lcart-0", "Off we go!"); await a.fight("gl-adv-hurtle-moths"); await a.has("the moths are back in bed", f("moths")); await a.shot("06-lampstore"); await ride(a, "lcart-1", "Climb in"); await a.use("lever1");
+    await ride(a, "lcart-0", "Off we go!"); await a.fight("gl-adv-hurtle-moths"); await a.has("the moths are back in bed", f("moths")); await a.shot("06-lampstore");
+    await a.page.reload(); await a.page.waitForFunction(() => window.__lull?.explore); await a.wait(1500); await a.read(); await a.ready(); if (!(await a.actor("lcart-1"))) a.fail("a saved game opens with the cart gone: Lee is stranded"); else console.log("ok: saved, closed, opened again, and the cart is still there");
+    await ride(a, "lcart-1", "Climb in"); await a.use("lever1");
     await ride(a, "lcart-0", "Off we go!"); await a.shot("07-stables"); await a.use("find-helmet"); await a.has("a helmet for Loughlan", "hat.lamphelmet"); await ride(a, "lcart-2", "Climb in"); await a.use("lever1");
     await ride(a, "lcart-0", "Off we go!"); await a.use("lever2"); await ride(a, "lcart-1", "Climb in"); await a.use("lever1");
     await a.use("lcart-0"); await a.choosing?.(); const jump = a.page.waitForFunction(() => { const r = window.__lull.scene().rail; return r && r.jump && r.at > r.len[r.jump[0]] + 25; }, null, { timeout: 60000, polling: 30 }).then(() => a.page.screenshot({ path: "test-results/adventure-hurtle-08-jump.jpg", type: "jpeg", quality: 84 })).catch(() => a.fail("no jump over the river"));

@@ -10,7 +10,7 @@
   "e": "exit"
  },
  "rows": [
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR---RReeRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR---RR%%RRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRR%RRRRRR---RR%%RRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRR%%%%%%%RRRR---RR%%RRRRR",
@@ -32,14 +32,14 @@
   "RR%%%%%%%%%RRRR--------------------R%%%%%%%%RR",
   "R%%%%%%%%%%%R----------------------RRLL%%%LLRR",
   "R%L%%%%%%%%%R----------------------RR%%%%%%RRR",
-  "R%%%%%%%%%%%R------RRRR%%%%%%%%RRRRRRR%%%%RRRR",
+  "R%%%%%%%%L%%R------RRRR%%%%%%%%RRRRRRR%%%%RRRR",
   "R%%%%%%%%%%RR------R%%%%%%%%%%%%%RRRRRRRRRRRRR",
   "RR%L%%%%%%LRR------%%%%%%%%%%%%%%RRRRRRRRRRRRR",
   "RRR%%%%%%%%RR------%%%%%%%%%%%%L%%RRRRRRRRRRRR",
   "RRRR%%%%%LRRR------%%LLL%L%%%LL%%RRRRRRRRRRRRR",
   "RRRRR%%RRRRRR------RR%%%%%%%%%%%RRRRRRRRRRRRRR",
   "RRRRReeRRRRRR------RRRRR%%%%%RRRRRRRRRRRRRRRRR",
-  "RRRRR%%RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+  "RRRRR%%RRRRRR------RRRRRRRRRRRRRRRRRRRRRRRRRRR"
  ],
  "entities": [
   {
