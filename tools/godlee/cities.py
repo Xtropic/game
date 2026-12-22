@@ -72,13 +72,14 @@ class District:
                 assert LETTERS[s.g[y][x]] in WALK - {"door", "exit"}, (s.id, "something is already at", x, y, LETTERS[s.g[y][x]]); s.put(x, y, c); s.covered.append([x, y])
 
     def house(s, pic, x, y, w, door=.5, deep=3, room=None, knock=None, flip=False, wide=1.05, dy=.12):
-        """A building w tiles wide whose front row is y. door: where its door is painted, as a share of the width."""
+        """A building w tiles wide whose front row is y. door: where its door is painted, as a share of the width.
+        deep: rows it blocks (collage.py warns if its picture is too short to cover them, which would feel like an invisible wall)."""
         if flip: pic += ("," if "|" in pic else "|") + "flip=1"; door = 1 - door
         s._cover(x, y - deep + 1, x + w - 1, y, "H"); dx = min(x + w - 1, max(x, int(x + w * door)))
         for i in range(w): s.put(x + i, y, "h")
         near = [i for i in s.items if i.get("house") and abs(i["y"] - y) < 4 and abs((i["x"] + i["w"] / 2) - (x + w / 2)) < (i["w"] + w) / 2 + 4]
         assert all(i["pic"].split(",flip")[0] != pic.split(",flip")[0] for i in near), (s.id, "two houses alike side by side", x, y)
-        s.items.append(dict(pic=pic, x=round(x + w / 2 - w * wide / 2, 3), y=y, w=round(w * wide, 3), dy=dy, house=True))
+        s.items.append(dict(pic=pic, x=round(x + w / 2 - w * wide / 2, 3), y=y, w=round(w * wide, 3), dy=dy, deep=deep, house=True))
         assert room or knock, (s.id, "a house needs a room or a knock", x, y); s.put(dx, y, "d"); s.doors.append((dx, y))
         if room: s.C.doors[room] = (s.id, dx, y)
         else: s.C.G["steps"].append({"map": s.id, "at": [dx, y], "do": s.C.lines(None, knock)})
@@ -269,7 +270,7 @@ class City:
             here = [a for a in C.actors if a["map"] == mid]; full = {(a["x"], a["y"]) for a in here}; live = [(a["x"], a["y"]) for a in here if not a["id"].startswith("q-") and "found" not in str(a.get("when"))]; assert len(live) == len(set(live)), (mid, "two at one spot", sorted(live))
             for st in C.steps:
                 g_ = next((d["goto"] for d in st["do"] if "goto" in d), None)
-                if g_ and g_["map"] == mid: assert (g_["x"], g_["y"]) not in full, (mid, "somebody stands where Lee arrives", g_)
+                if g_ and g_["map"] == mid: assert (g_["x"], g_["y"]) not in full and g[g_["y"]][g_["x"]] in WALK, (mid, "somebody or something is where Lee arrives", g_)
             ok = lambda x, y: 0 <= y < len(g) and 0 <= x < len(g[0]) and g[y][x] in WALK
             todo = [(x, y) for y in range(len(g)) for x in range(len(g[0])) if g[y][x] == "exit"][:1]; seen = set(); assert todo, (mid, "no way in")
             while todo:

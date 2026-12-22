@@ -194,6 +194,13 @@ def planter(im, d, k, _="1"):  # a painted pot of marigolds
     for _i in range(15): x, y, z = r.uniform(.2, .8), r.uniform(.2, .66), .065; q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=((246, 178, 44), (238, 126, 40), (250, 214, 90))[int(r.integers(3))], outline=(168, 88, 24), width=3)
 
 
+@thing(3, 1.2)
+def flowerbed(im, d, k, col="f2a82c"):  # a bed of flowers with a stone edge
+    shade(im, (0, .3 * k, 3 * k, 1.2 * k), (168, 158, 144), lambda m: m.rounded_rectangle((.05 * k, .36 * k, 2.95 * k, 1.14 * k), 60, fill=255)); ImageDraw.Draw(im).rounded_rectangle((.16 * k, .46 * k, 2.84 * k, 1.02 * k), 40, fill=(92, 66, 44)); r = np.random.default_rng(5); q = ImageDraw.Draw(im); c = np.array(rgbof(col))
+    for y in np.arange(.42, .95, .13):
+        for x in np.arange(.28, 2.8, .17): X, Y, z = x + r.uniform(-.05, .05), y + r.uniform(-.05, .05), .1; q.ellipse(((X - z) * k, (Y - z) * k, (X + z) * k, (Y + z) * k), fill=(62 + int(r.integers(30)), 120 + int(r.integers(30)), 60), outline=(36, 78, 40), width=3); z = .066; q.ellipse(((X - z) * k, (Y - z - .05) * k, (X + z) * k, (Y + z - .05) * k), fill=tuple(int(v) for v in np.clip(c * r.uniform(.82, 1.15), 0, 255)), outline=tuple(int(v * .6) for v in c), width=3)
+
+
 @thing(1, 2)
 def lantern(im, d, k, _="1"):
     d.rectangle((.44 * k, .5 * k, .56 * k, 1.95 * k), fill=INK); d.rectangle((.46 * k, .5 * k, .53 * k, 1.93 * k), fill=(132, 88, 52))
@@ -266,6 +273,15 @@ def rockgarden(im, d, k, _="1"):
     shade(im, (0, 0, 2 * k, 1.5 * k), (222, 206, 168), lambda m: m.rounded_rectangle((.05 * k, .1 * k, 1.95 * k, 1.45 * k), 40, fill=255), .92, 1.05); q = ImageDraw.Draw(im)
     for i in range(5): q.arc((.12 * k, (.12 + i * .2) * k, 1.88 * k, (.62 + i * .2) * k), 200, 340, fill=(186, 166, 126), width=6)
     for x, y, r in ((.6, .65, .26), (1.35, .9, .2), (1.2, .45, .14)): shade(im, ((x - r) * k - 8, (y - r) * k - 8, (x + r) * k + 8, (y + r) * k), (132, 128, 122), lambda m: m.ellipse(((x - r) * k, (y - r) * k, (x + r) * k, (y + r * .7) * k), fill=255), .6, 1.3)
+
+
+@thing(4, 2.6)
+def cave(im, d, k, _="1"):  # a cave mouth in a cliff: dark inside, stones round the edge
+    shade(im, (.1 * k, 0, 3.9 * k, 2.6 * k), (128, 116, 102), lambda m: m.pieslice((.15 * k, .1 * k, 3.85 * k, 5.0 * k), 180, 360, fill=255), .6, 1.15, 5)
+    q = ImageDraw.Draw(im)
+    for i in range(6): t = i / 5; q.pieslice(((.55 + t * .5) * k, (.5 + t * .35) * k, (3.45 - t * .5) * k, (4.7 - t * .3) * k), 180, 360, fill=tuple(int(v * (1 - t * .75)) for v in (58, 46, 42)))
+    r = np.random.default_rng(6)
+    for i in range(11): a = math.pi * (1 + i / 10); x, y, z = 2 * k + math.cos(a) * 1.62 * k, 2.5 * k + math.sin(a) * 2.15 * k, r.uniform(.16, .26) * k; shade(im, (x - z, y - z, x + z, y + z), (142, 130, 116), lambda m: m.ellipse((x - z, y - z * .85, x + z, y + z * .85), fill=255), .6, 1.25)
 
 
 @thing(1, 1)
