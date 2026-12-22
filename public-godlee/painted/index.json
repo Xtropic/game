@@ -3101,9 +3101,9 @@
     ]
    },
    "gl-lampcrab": {
+    "file": "gl-lampcrab.webp",
     "h": 1.2,
-    "still": true,
-    "file": "gl-lampcrab.webp"
+    "still": true
    },
    "gg-clonk": {
     "h": 3.1,
@@ -3111,26 +3111,14 @@
     "file": "gg-clonk.webp"
    },
    "gg-clonk2": {
+    "file": "gg-clonk2.webp",
     "h": 3.2,
-    "still": true,
-    "file": "gurgle-folk.webp",
-    "r": [
-     0,
-     0,
-     499,
-     508
-    ]
+    "still": true
    },
    "gg-pup": {
+    "file": "gg-pup.webp",
     "h": 0.85,
-    "still": true,
-    "file": "gurgle-folk.webp",
-    "r": [
-     661,
-     0,
-     297,
-     254
-    ]
+    "still": true
    },
    "gg-sealmum": {
     "h": 1.4,
