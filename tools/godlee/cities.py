@@ -164,11 +164,20 @@ class City:
         C.roomart[m] = dict(dict(region=C.region, px=72, grade={}, cliff=2.2, covered=covered, sideways=[], items=items, was=was), **art)
 
     # ---------------- rooms ----------------
-    def room(C, id, name, plan, region=None, rest=False, things=()):
+    def room(C, id, name, plan, region=None, rest=False, things=(), tables=None):
         """A room behind the door of m.house(room=id). Its people: C.person(id, "in:<room id>", x, y, ...), counted inside the walls.
         things: (picture, x, y, width) lies flat (a rug); (picture, x, y, width, across[, deep]) stands on, and blocks, that many
-        tiles with its foot on row y. Counted inside the walls too, so a room is more than a floor with shelves."""
-        plan = [list(r) for r in plan]; items, covered = [], []
+        tiles with its foot on row y. Counted inside the walls too, so a room is more than a floor with shelves.
+        tables: what lies on its tables and counters, in turn ("mug", "pie", "cog", "book", "jar", "lamp", "cloth"...: cityart.table); without it they are plain."""
+        plan = [list(r) for r in plan]; items, covered, n = [], [], 0
+        for y, row in enumerate(plan) if tables else ():
+            for kind, pic in (("t", "table"), ("s", "counter")):
+                x = 0
+                while x < len(row):
+                    w = 0
+                    while x + w < len(row) and row[x + w] == kind: w += 1
+                    if w: items.append(dict(pic=f"made/{pic}{min(w, 3)}:" + "-".join(tables[(n + i) % len(tables)] for i in range(w)), x=x + 1, y=y + 1, w=w, dy=.06)); covered += [[x + i + 1, y + 1] for i in range(w)]; n += w
+                    x += w or 1
         for pic, x, y, w, *solid in things:
             items.append(dict(pic=pic, x=x + 1, y=y + 1, w=w, dy=.1, **({} if solid else {"flat": True})))
             for yy in range(y - (solid[1] if len(solid) > 1 else 1) + 1, y + 1) if solid else ():
@@ -265,7 +274,7 @@ class City:
         finish = C.lines(cid, done) + [sett(**{q("end"): True})] + C.gives(reward) + ([iff({"flag": "chair.nan"}, joins, C.lines(cid, join_later))] if recruit else [])
         end = [iff({"flag": "chair.nan"}, joins, C.lines(cid, after))] if recruit else C.lines(cid, after)
         busy = [toast(steps[-1]["todo"])]
-        for k in range(len(steps), 0, -1): busy = [iff({"flag": q(k)}, [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
+        for k in range(len(steps), 0, -1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
         start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}

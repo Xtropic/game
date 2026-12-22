@@ -418,6 +418,36 @@ def workbench(im, d, k, _="1"):  # cogs, springs and somebody else's screwdriver
     q = ImageDraw.Draw(im); [q.arc(((1.4 + i * .08) * k, .68 * k, (1.62 + i * .08) * k, .98 * k), 0, 360, fill=(170, 176, 184), width=6) for i in range(6)]
 
 
+def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot at x, y
+    q = ImageDraw.Draw(im); b = lambda x0, y0, x1, y1, c, r=.03: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.rounded_rectangle(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), int(r * k), fill=255), .6, 1.3, 2)
+    o = lambda x0, y0, x1, y1, c: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.ellipse(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), fill=255), .6, 1.3, 2)
+    if what == "mug": q.arc(((x + .04) * k, (y - .2) * k, (x + .2) * k, (y - .05) * k), 270, 90, fill=INK[:3], width=8); b(-.12, -.24, .1, 0, (206, 92, 62)); o(-.12, -.28, .1, -.18, (92, 58, 40))
+    elif what == "pie": o(-.26, -.14, .26, .04, (236, 232, 222)); o(-.2, -.24, .2, -.02, (222, 164, 86)); q.line(((x - .08) * k, (y - .17) * k, (x + .08) * k, (y - .1) * k), fill=(150, 92, 44), width=5)
+    elif what == "cog":
+        for i in range(8): a = i * math.pi / 4; o(math.cos(a) * .17 - .05, math.sin(a) * .11 - .16, math.cos(a) * .17 + .05, math.sin(a) * .11 - .06, (206, 162, 76))
+        o(-.17, -.22, .17, .0, (218, 174, 84)); o(-.05, -.14, .05, -.08, (70, 60, 54))
+    elif what == "book": b(-.24, -.14, .2, 0, (70, 108, 140)); b(-.2, -.24, .22, -.13, (170, 74, 60)); q.line(((x - .16) * k, (y - .16) * k, (x + .19) * k, (y - .16) * k), fill=(244, 236, 214), width=5)
+    elif what == "jar": b(-.12, -.32, .12, 0, (126, 178, 168), .06); b(-.1, -.38, .1, -.3, (190, 150, 92))
+    elif what == "lamp": b(-.12, -.06, .12, 0, (92, 88, 92)); o(-.11, -.3, .11, -.05, (255, 224, 132)); b(-.07, -.36, .07, -.28, (92, 88, 92))
+    elif what == "clock": o(-.17, -.36, .17, -.02, (190, 140, 74)); o(-.12, -.31, .12, -.07, (248, 242, 226)); q.line((x * k, (y - .28) * k, x * k, (y - .19) * k, (x + .06) * k, (y - .15) * k), fill=INK[:3], width=5)
+    elif what == "towel": b(-.24, -.1, .24, 0, (232, 226, 212)); b(-.22, -.18, .22, -.08, (120, 172, 188)); b(-.2, -.26, .2, -.16, (226, 170, 160))
+    elif what == "iron": b(-.26, -.1, .22, 0, (96, 100, 112)); b(.06, -.12, .24, .02, (255, 150, 56))
+
+
+def _table(w, front):
+    def draw(im, d, k, on="mug"):
+        c = (164, 112, 66)
+        for x in ((.08, w - .24) if not front else ()): shade(im, (x * k - 4, .7 * k, (x + .16) * k + 4, 1.22 * k), dim3(c, .7), lambda m, x=x: m.rectangle((x * k, .7 * k, (x + .16) * k, 1.18 * k), fill=255), .6, 1.2, 2)
+        if front: shade(im, (.04 * k - 4, .7 * k, (w - .04) * k + 4, 1.24 * k), dim3(c, .8), lambda m: m.rectangle((.06 * k, .7 * k, (w - .06) * k, 1.18 * k), fill=255), .6, 1.15, 3); [ImageDraw.Draw(im).rectangle(((i + .16) * k, .86 * k, (i + .84) * k, 1.1 * k), outline=dim3(c, .5), width=6) for i in range(w)]
+        else: shade(im, (.1 * k, .72 * k, (w - .1) * k, .92 * k), dim3(c, .62), lambda m: m.rectangle((.12 * k, .72 * k, (w - .12) * k, .88 * k), fill=255), .7, 1.1, 2)
+        shade(im, (0, .36 * k, w * k, .82 * k), c, lambda m: m.rounded_rectangle((.03 * k, .4 * k, (w - .03) * k, .78 * k), int(.07 * k), fill=255), .8, 1.25, 4); q = ImageDraw.Draw(im)
+        for i in range(1, 3): q.line((.1 * k, (.4 + i * .125) * k, (w - .1) * k, (.4 + i * .125) * k), fill=dim3(c, .84), width=3)
+        for i, what in enumerate(on.split("-")): ontop(im, k, i + .5, .66, what)
+    return draw
+def dim3(c, f): return tuple(int(v * f) for v in c)
+for _w in (1, 2, 3): MADE[f"table{_w}"] = (_w, 1.25, _table(_w, False)); MADE[f"counter{_w}"] = (_w, 1.25, _table(_w, True))  # wooden tables and shop counters: made/table2:mug-book
+
+
 def picture(spec): return made(spec[5:]) if spec.startswith("made/") else cut(spec)
 
 
