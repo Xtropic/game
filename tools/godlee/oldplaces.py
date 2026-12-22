@@ -137,7 +137,7 @@ def blacksand(p):  # basalt columns like an organ, icebergs in the lagoon, puffi
     p.art = dict(region="ember", rise=2.0, wallcolour=[70, 68, 74]); p.ground(("cliff",), "rock"); p.fill(3, 5, 9, 8, "sand")
     for i, (x, w) in enumerate(((2.7, 2.9), (5.0, 3.1), (7.4, 2.8))): p.put(f"basalt:{i + 1}", x, 7 + (i % 2) * .9, w, foot=2)
     p.put("basalt:2", 3.8, 8, 2.2, foot=1); p.put("basalt:3", 6.6, 8, 2.1, foot=1)
-    p.fill(22, 3, 32, 4, "grass"); p.on("rock:{}-5c5a62", [(x, y) for x, y in p.at("rock") if y in (3, 4) and (x + y) % 2 and x not in (29, 30)], 1.7, jit=.1); p.put("puffincliff", 23.3, 2.6, 3.2, flat=True); p.put("puffincliff", 29.7, 2.2, 2.7, flat=True)
+    p.fill(22, 3, 32, 4, "grass"); p.on("rock:{}-5c5a62", [(x, y) for x, y in p.at("rock") if y in (3, 4) and (x + y) % 2 and x not in (29, 30)], 1.7, jit=.1); p.put("puffincliff", 23.3, 2.6, 3.2, flat=True); p.fill(29, 2, 30, 4, "steps"); [p.put("lamppost", x, 4, 1.0) for x in (28, 31)]  # the steps up to the Rainbow Kettle
     for x, y in p.at("rock"):
         if y > 14: p.g[y][x] = "water"; p.put("basalt:%d" % (x % 3 + 1), x - .3, y, 1.7)
     for x, y in p.at("crate"): p.g[y][x] = "water"; p.put("rock:%d-dceefa" % (x % 5 + 1), x - .7, y, 2.4)
@@ -203,11 +203,7 @@ def underroot(p):  # the Root Warden's hall, under the biggest pine there is
     p.put("jars:5a7a4a", 2, 8, 1.0); p.put("barrel:apples", 13, 8, 1.0)
 
 
-def qanat(p):  # the old water road, dry overhead and running below
-    p.art = dict(CAVE, region="sun", wallcolour=[176, 132, 88], grade={"rock": [[196, 150, 100], .75, .85], "cavefloor": [[214, 176, 124], .7, 1.25], "water": [[70, 160, 180], .6, 1.05]}); p.put("jars:3a7a9a", 5, 3, 1.05); p.put("pillar:c8a070-lit", 12.9, 1.5, 1.2); p.put("glow:ffd890", 10.6, 2.8, 5, flat=True); p.put("glow:ffd890", 2.4, 3.6, 4, flat=True)
-
-
-OUT = {f.__name__: f for f in (eastroad, frozenlake, orchard, mangroves, greywall, icegorge, blacksand, harbour, gloam, spirecamp, skyreef, ship, springcave, underroot, qanat)}
+OUT = {f.__name__: f for f in (eastroad, frozenlake, orchard, mangroves, greywall, icegorge, blacksand, harbour, gloam, spirecamp, skyreef, ship, springcave, underroot)}
 
 
 # ---------------------------------------------------------------- rooms
