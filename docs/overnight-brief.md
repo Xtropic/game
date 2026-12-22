@@ -18,7 +18,7 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
 
 ## Mathew's decisions (21 and 22 December 2026)
 - Towns must not be "one screen" places. Three cities (Cloudspire, Clanghammer, Sunmarch), a medium town in most other lands, and
-  one big adventure place per land (caves, wrecks, buried palaces...). One screen shows about 16 x 9 tiles.
+  one big adventure place per land, mostly bright and all different (see "Adventure places" below). One screen shows about 16 x 9 tiles.
 - What lies round a place is what is really outside it. Clouds only round sky places. Battlefields match the land they are in.
 - Lee can't travel to, or see on the map, a land the story hasn't reached.
 - Plenty of jokes and funny moments, but never in a serious scene.
@@ -43,6 +43,15 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
 - No spoilers. Nothing may hint at what comes later in the story, above all that Kade lies.
 - Every fact must be true. Never recreate an existing game's names, characters, levels, look or signature puzzles.
 - Don't edit `src/battle/rules.ts` or `src/battle/battleScene.ts`: another session owns the battle code. Report faults there.
+- **Adventure places (22 December):** "Let's not go too heavy on just caves for adventures theyre very dark and can get boring,
+  try to think of different vibrant places." So:
+  - The Gurgles (sea caves) is the game's one real cave. In every other place at least two thirds of the screens are in the open
+    air, in daylight or under a bright sky. What is left underground is short, well lit and colourful, never plain brown or black.
+  - Each place has its own strong colours and its own main thing to do, so no two feel alike. Within a place, each map looks
+    different from the last, with one sight worth stopping for.
+  - Darkness is a short puzzle that ends in light, not the look of a whole map.
+  - Keep the story, characters, puzzles and fights already written wherever they still fit: move them outdoors, don't start again.
+  - Auditors: look at pictures of all the maps side by side. Two maps that look alike, or a gloomy map that isn't a puzzle, is a fault.
 - Shared kits (`tools/godlee/cities.py`, `cityart.py`, `adventures.py`): small, additive changes only, each in its own commit
   starting `CITY KIT:` or `ADVENTURE KIT:`.
 - Never push to `mac/godlee` or `main`, never force-push, never open a pull request. Generated files (`data/godlee/story.json`,
