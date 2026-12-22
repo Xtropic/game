@@ -235,12 +235,19 @@ def palm(im, d, k, seed="1"):
 
 
 @thing(2.2, 2.9)
-def deadtree(im, d, k, seed="1"):  # a bare tree the grey has been at
-    r = np.random.default_rng(int(seed) + 33)
-    def limb(x, y, a, l, w):
-        x1, y1 = x + math.sin(a) * l, y - math.cos(a) * l; d.line((x * k, y * k, x1 * k, y1 * k), fill=(58, 56, 62), width=int(w * k)); d.line(((x - w * .22) * k, y * k, (x1 - w * .15) * k, y1 * k), fill=(134, 132, 138), width=max(2, int(w * k * .35)))
-        if w > .035: [limb(x1, y1, a + s * r.uniform(.25, .75), l * r.uniform(.62, .82), w * .62) for s in (-1, 1)]
-    limb(1.1, 2.82, r.uniform(-.1, .1), .8, .19); b, o, p = pen(im, k); p([(.84, 2.84), (1.0, 2.5), (1.2, 2.5), (1.38, 2.84)], (104, 102, 108), .5, 1.2, 3)
+def deadtree(im, d, k, seed="1"):  # a bare tree the grey has been at: limbs that bend and thin, roots gripping the ground
+    r = np.random.default_rng(int(seed) + 33); parts = []
+    def limb(x, y, a, l, w, deep=0):
+        n = 7; turn = r.uniform(-.5, .5); pts = []
+        for i in range(n + 1): t = i / n; pts.append((x, y, w * (1 - .42 * t))); b = a + turn * t; x, y = x + math.sin(b) * l / n, y - math.cos(b) * l / n
+        parts.append(pts); x, y, w = pts[-1]
+        if w < .016 or deep > 5: return
+        for s_ in (-1, 1): limb(x, y, max(-1.45, min(1.45, a + turn + s_ * r.uniform(.28, .72))), min(l * r.uniform(.6, .8), max(.05, .9 * min(x, 2.2 - x, y))), w * r.uniform(.62, .78), deep + 1)
+    limb(1.1, 2.62, r.uniform(-.08, .08), .8, .23)
+    for a in (-1.25, -.5, .55, 1.2): parts.append([(1.1 + math.sin(a) * t * .42, 2.58 + abs(math.cos(a)) * t * .12 + t * .14, .15 * (1 - t) + .02) for t in np.linspace(0, 1, 7)])
+    for off, col, k2 in ((0, (38, 36, 42), 1.35), (0, (92, 88, 94), 1), (-.22, (148, 144, 150), .32)):
+        for pts in parts:
+            for (x0, y0, w0), (x1, y1, w1) in zip(pts, pts[1:]): d.line(((x0 + off * w0) * k, y0 * k, (x1 + off * w1) * k, y1 * k), fill=col, width=max(1, int((w0 * k2 + (.012 if k2 > 1 else 0)) * k))); e = (w0 * k2 + (.012 if k2 > 1 else 0)) / 2; d.ellipse(((x0 + off * w0 - e) * k, (y0 - e) * k, (x0 + off * w0 + e) * k, (y0 + e) * k), fill=col)
 
 
 @thing(1.5, 1.3)
@@ -542,6 +549,27 @@ def drynet(im, d, k, col="3f7f8a"):  # a fishing net spread on the sand to dry, 
     for u in (0, 1): q.line([at(u, v) for v in np.linspace(0, 1, 30)], fill=(214, 190, 140, 255), width=int(k * .045))
     for u in np.linspace(.04, .96, 9): x, y = at(u, 0); q.ellipse((x - k * .11, y - k * .08, x + k * .11, y + k * .09), fill=(216, 112, 62, 255), outline=(120, 56, 34, 255), width=max(1, int(k * .02)))
     sh = Image.new("RGBA", im.size, (70, 48, 26, 0)); sh.putalpha(L.getchannel("A").point(lambda v: v // 3)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(k * .03)), (0, int(k * .06))); im.alpha_composite(L)
+
+
+@thing(1.6, 2.6)
+def wallcrack(im, d, k, _="1"):  # a crack in the great wall, just wide enough for one person, with cold light behind it
+    r = np.random.default_rng(6); mid = [(.8 + r.uniform(-.13, .13), y) for y in np.linspace(.06, 2.56, 12)]; wide = lambda y: .02 + .17 * (y / 2.56) ** 1.3
+    side = lambda m, s, j: [(x + s * wide(y) * m + r.uniform(-j, j), y) for x, y in mid]; poly = lambda q, pts, c: q.polygon([(x * k, y * k) for x, y in pts], fill=c)
+    g = Image.new("RGBA", im.size, (184, 170, 255, 0)); q = ImageDraw.Draw(g); q.line([(x * k, y * k) for x, y in mid], fill=(184, 170, 255, 150), width=int(k * .34)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .13))); d = ImageDraw.Draw(im)
+    poly(d, side(1.55, -1, .02) + side(1.55, 1, .02)[::-1], (44, 40, 52)); poly(d, side(1, -1, .01) + side(1, 1, .01)[::-1], (96, 84, 150)); poly(d, side(.45, -1, .0) + side(.45, 1, .0)[::-1], (224, 218, 255))
+    for i in range(9):  # smaller cracks running off it through the blocks
+        x, y = mid[int(r.integers(1, 11))]; s_ = 1 if i % 2 else -1; pts = [(x + s_ * wide(y), y)]
+        for _i in range(4): x, y = pts[-1]; pts.append((x + s_ * r.uniform(.04, .14), y + r.uniform(-.12, .1)))
+        d.line([(x * k, y * k) for x, y in pts], fill=(48, 44, 56), width=max(2, int(k * .022)))
+
+
+@thing(3.2, 2.2)
+def omelette(im, d, k, _="1"):  # Daddy's giant pan, on stones over embers, with eight thousand eggs in it
+    r = np.random.default_rng(3); b, o, p = pen(im, k); el = lambda x, y, a, c, col, **e: ImageDraw.Draw(im).ellipse(((x - a) * k, (y - c) * k, (x + a) * k, (y + c) * k), fill=col, **e)
+    for x in np.linspace(.3, 2.9, 8): el(x, 1.86 + .12 * math.sin(x * 2), .17, .13, (112, 106, 100), outline=(60, 54, 52), width=3)
+    for i in range(26): el(r.uniform(.5, 2.7), r.uniform(1.72, 1.98), .05, .035, [(255, 170, 60), (236, 96, 40), (255, 220, 120)][i % 3])
+    el(1.6, 1.12, 1.5, .84, (44, 44, 50)); el(1.6, 1.0, 1.5, .82, (86, 86, 94)); el(1.6, 1.02, 1.38, .72, (36, 36, 40)); el(1.6, 1.06, 1.28, .64, (214, 150, 48)); el(1.6, 1.02, 1.25, .61, (250, 206, 84))
+    for i in range(70): a, q = r.uniform(0, 6.28), r.uniform(0, .95) ** .5; x, y = 1.6 + 1.15 * q * math.cos(a), 1.02 + .54 * q * math.sin(a); c = [(86, 148, 66), (232, 170, 60), (255, 232, 150), (196, 74, 56)][i % 4]; el(x, y, r.uniform(.02, .06), r.uniform(.015, .04), c)
 
 
 OURS = {n: v for n, v in A.MADE.items() if getattr(v[2], "__module__", "") == __name__}

@@ -94,7 +94,7 @@ def add(G):
                        n("Jude puts a crayony finger to his lips, very loudly.")]
     S["inHomeBed"] = [n("Lee's bed, his own pillow, and Charlee's blanket on the end."),
                       n("Coming home always makes everyone feel better. Charlee has already claimed the pillow.")]
-    ROOMS.append((PB, (5, 5), "home", "Lee's house", "puddle", [
+    ROOMS.append((PB, (7, 5), "home", "Lee's house", "puddle", [
         "k__t_____",
         "______m__",
         "b________",
@@ -181,7 +181,7 @@ def add(G):
     S["inFishMarket"] = [say("monger", "Fresh this morning! Mackerel, crab, and a lobster called Derek who is NOT for sale. He's the manager."),
                          say("monger", "Lobsters aren't red till they're cooked, you know. Alive, they're dark blue-green, so they hide on the sea floor."),
                          n("Derek waves a claw at Charlee. Charlee hides behind Lee.")]
-    ROOMS.append((HB, (23, 4), "fishmarket", "The fish market", "puddle", [
+    ROOMS.append((HB, (25, 4), "fishmarket", "The fish market", "puddle", [
         "sssssss",
         "_______",
         "x_____x",
@@ -278,7 +278,7 @@ def add(G):
                          "A cradle rocks very slowly by itself. The room is quiet and grey.")]
     S["inGrey4"] = [grey([say("greyfolk", "Look, a rainbow in the window glass! Light gets split up when it bends through the edge. Isn't it lovely?")],
                          "Two children sit on the floor with a pile of grey crayons, not drawing.")]
-    for i, door in enumerate([(5, 4), (17, 4), (5, 12), (17, 12)], 1):
+    for i, door in enumerate([(6, 4), (18, 4), (6, 12), (18, 12)], 1):
         ROOMS.append((GV, door, "grey%d" % i, "A Greyford house", "grey", [
             "k_____",
             "______",
@@ -310,7 +310,7 @@ def add(G):
     S["inReefHut"] = [say("apprentice", "Coral looks like rock, but it's alive. Each bump is a tiny animal, a polyp, building itself a stony cup."),
                       say("apprentice", "Millions of them, over thousands of years, make a reef. The biggest one in the world can be seen from space."),
                       n("A jar on the table holds a hermit crab in a shell that is clearly a thimble.")]
-    ROOMS.append((MG, (27, 9), "reefhut", "The reef keeper's hut", "tide", [
+    ROOMS.append((MG, (28, 9), "reefhut", "The reef keeper's hut", "tide", [
         "k__w_",
         "_____",
         "_t__b",
@@ -386,7 +386,7 @@ def add(G):
         "______",
         "_tt__b",
         "______"],
-        [("in-windman", 3, 1, "rc-kaveh", run("inWindTower"), None, "Old Kaveh")]))
+        [("in-windman", 4, 1, "rc-kaveh", run("inWindTower"), None, "Old Kaveh")]))
     ROOMS.append((SM, (25, 6), "bluedoor", "The house with the blue door", "sun", [
         "k____m",
         "______",

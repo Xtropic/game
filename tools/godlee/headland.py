@@ -19,11 +19,33 @@ def paper(q, box):  # white paper left between the cottage wall and the beam bes
     a = np.asarray(q.convert("RGB").crop(box)).astype(int); return Image.fromarray(((a.min(-1) > 175) & (np.ptp(a, -1) < 26)).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))
 im.paste(im.crop((1890, 398, 1931, 480)), (1827, 398), paper(im, (1827, 398, 1868, 480)))
 
+def slab(q, box):  # a corner of blue ground left on under the cottage
+    a = np.asarray(q.convert("RGB").crop(box)).astype(int); return Image.fromarray((a[..., 2] > a[..., 0] + 8).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(9))
+im.paste(im.crop((1300, 800, 1520, 880)), (1330, 690), slab(im, (1330, 690, 1550, 770)))
+
+def sand(q, box):  # bits of path behind the houses that lead nowhere
+    a = np.asarray(q.convert("RGB").crop(box)).astype(int); return Image.fromarray(((a[..., 0] - a[..., 2] > 42) & (a[..., 0] > 165) & (a[..., 0] > a[..., 1] + 12)).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4))
+im.paste(im.crop((2130, 540, 2490, 1140)), (1040, 100), sand(im, (1040, 100, 1400, 700)))
+
 # the bare squares: grass from beside them, with a soft ragged edge
 for x, y, dx, dy in ((19, 6, 2, 0), (23, 6, -2, 0), (20, 13, 2, 0), (24, 13, -2, 0), (9, 13, 2, 0), (18.1, 16.2, 2.2, -1.6)):
     a = [int((v - .2) * K) for v in (x, y)]; s = int(1.42 * K); p = im.crop((a[0] + int(dx * K), a[1] + int(dy * K), a[0] + int(dx * K) + s, a[1] + int(dy * K) + s))
     if y == 16.2: s = int(1.1 * K); p = p.crop((0, 0, s, int(.5 * K)))
     m = Image.new("L", p.size, 0); ImageDraw.Draw(m).rounded_rectangle((12, 12, p.width - 12, p.height - 12), 30, fill=255); im.paste(p, tuple(a), m.filter(ImageFilter.GaussianBlur(7)))
+
+# the tower's door was a hatch no higher than Lee's knee: a proper one, stone round it, two worn steps, under the big window
+def towerdoor():
+    Z = 3; q = Image.new("RGBA", (150 * Z, 156 * Z), (0, 0, 0, 0)); d = ImageDraw.Draw(q); ink = (46, 40, 40); b = lambda *v: tuple(int(i * Z) for i in v); c = np.random.default_rng(4)
+    d.rounded_rectangle(b(4, 0, 142, 142), 10 * Z, fill=(120, 118, 116)); d.rectangle(b(20, 14, 126, 142), fill=(58, 44, 38))
+    for i, (x0, y0, x1, y1) in enumerate([(5, 14 + j * 22, 21, 34 + j * 22) for j in range(6)] + [(125, 14 + j * 22, 141, 34 + j * 22) for j in range(6)] + [(6 + j * 19.4, 0, 24 + j * 19.4, 13) for j in range(7)]):
+        v = int(c.integers(-12, 13)); d.rounded_rectangle(b(x0, y0, x1, y1), 4 * Z, fill=(186 + v, 180 + v, 168 + v), outline=ink, width=Z + 1)
+    for i in range(6): v = int(c.integers(-9, 10)); d.rectangle(b(24 + i * 16.5, 17, 40 + i * 16.5, 142), fill=(48 + v, 142 + v, 82 + v), outline=(26, 74, 48), width=Z)
+    for y in (32, 112): d.rounded_rectangle(b(26, y, 98, y + 7), 2 * Z, fill=(54, 50, 52)); [d.ellipse(b(x, y + 2, x + 3, y + 5), fill=(150, 146, 140)) for x in (32, 60, 88)]
+    d.ellipse(b(60, 50, 86, 76), fill=(250, 214, 122), outline=ink, width=3 * Z); d.line(b(73, 50, 73, 76), fill=ink, width=2 * Z); d.line(b(60, 63, 86, 63), fill=ink, width=2 * Z)
+    d.ellipse(b(106, 80, 115, 89), fill=(226, 184, 84), outline=ink, width=Z)
+    for x0, y0, x1, y1, v in ((14, 136, 132, 146, 206), (6, 145, 140, 155, 184)): d.rounded_rectangle(b(x0, y0, x1, y1), 3 * Z, fill=(v, v - 6, v - 16), outline=ink, width=Z + 1)
+    return q.resize((150, 156), Image.LANCZOS)
+door = towerdoor(); im.paste(door, (735, 766), door)
 
 # the jetty: long boards, each its own colour, nailed to a beam, on posts in the water
 def boards(x0, y0, x1, y1, across):
@@ -40,11 +62,11 @@ for x in range(1664, 2572, 148): d.rectangle((x, 2694, x + 26, 2738), fill=(92, 
 
 things = []  # (picture, x, foot row, width, extras): on the sheet, in front of whoever stands behind
 def put(pic, x, y, w, base=None, **e): q = A.picture(pic if "/" in pic else "made/" + pic) if isinstance(pic, str) else pic; things.append((q.resize((round(w * K), round(q.height * w * K / q.width)), Image.LANCZOS), x, y + 1.08, dict(e, base=base if base is not None else y + .75)))
-for f in json.load(open(KEEP + "fronts.json")): q = Image.open(KEEP + f["f"]).convert("RGBA"); f["f"] == "front1.webp" and q.paste((0, 0, 0, 0), (478, 167), paper(q, (478, 167, 519, 249))); things.append((q, f["x"], f["y"] + q.height / K, dict(base=f["base"])))
+for f in json.load(open(KEEP + "fronts.json")): q = Image.open(KEEP + f["f"]).convert("RGBA"); f["f"] == "front0.webp" and q.alpha_composite(door.crop((0, 0, 150, 147)), (24, 719)); f["f"] == "front1.webp" and q.paste((0, 0, 0, 0), (478, 167), paper(q, (478, 167, 519, 249))); f["f"] == "front1.webp" and q.paste((0, 0, 0, 0), (0, 459), slab(q, (0, 459, 200, min(549, q.height)))); things.append((q, f["x"], f["y"] + q.height / K, dict(base=f["base"])))
 for b in ("workshop", 25.5, 9, 3.6), ("kennel", 6.5, 13, 3.2), ("garden", 22.5, 4, 3.2), ("hall", 13.5, 14, 3.8): q = Image.open(KEEP + f"b-{b[0]}.webp").convert("RGBA"); w = b[3] * q.width / q.height; put(q, b[1] - w / 2, b[2] - 1.08, w, base=b[2], when=f"hq.{b[0]}1")
 put("lookout", 26.15, 4.1, 2.7, when="hq.tower1"); put("sailboat", 20.7, 19.4, 4.0, when="hq.dock1"); put("rowboat:c0563e", 9.6, 19.5, 2.9)
 # always there: his home
-put("washing:3", 15.3, 1.0, 3.4, base=1.8); [put("post", x, 1, .3) for x in (15.2, 18.5)]; put("bench", 18.0, 14, 1.9); [put("lamppost", x - .02, y, 1.05) for x, y in ((8, 7), (13, 6), (17, 14), (22, 11))]
+put("washing:3", 15.3, 1.0, 3.4, base=1.8); [put("post", x, 1, .3) for x in (15.2, 18.5)]; put("bench", 18.0, 14, 1.9); [put("lamppost", x - .02, y, 1.05) for x, y in ((8, 7), (15, 6), (17, 14), (22, 11))]
 put("tree:2", 24.4, 3, 2.3); put("appletree:1", 26.3, 6, 2.3, until="hq.tower1"); put("bush:3-berry", 26.7, 6, 1.6, when="hq.tower1"); put("appletree:3", 2.4, 11, 2.2); put("rock:2", 21.8, 15, 1.4)
 # each friend who takes a chair changes something: boxes to begin with, then theirs
 for x, y, chair, pic, w in ((19, 6, "panic", "table1:jar", 1.05), (23, 6, "clatter", "table1:book", 1.05), (20, 13, "mayor", "board", 1.7), (24, 13, "brakk", "dummy", 1.25), (9, 13, "snooze", "barrel:apples", 1.0)):

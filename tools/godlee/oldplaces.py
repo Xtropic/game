@@ -107,10 +107,11 @@ def frozenlake(p):  # a round lake in a ring of firs
 
 def orchard(p):
     p.art = dict(region="puddle"); inner = [(x, y) for x, y in p.at("tree") if 0 < x < p.w - 1 and 0 < y < p.h - 1]
-    p.wood("tree:{}", bush="bush:{}-berry"); p.on("appletree:{}", inner, 2.15, jit=.08, n=6); p.put("greyford/farmhouse", 19.7, 3, 6.6)
+    p.wood("tree:{}", bush="bush:{}-berry"); p.on("appletree:{}", inner, 2.15, jit=.08, n=6); p.put("greyford/farmhouse|flip=1", 20.53, 3, 5.8)
     for i, (x, y) in enumerate(p.at("crate")): p.put("beehive:" + ("f2dc9a", "a8cfd8", "e6a890", "b8d69a", "f2dc9a")[i % 5], x - .02, y, 1.1)
     p.on("rock:{}", p.at("rock"), 1.3)
-    for x, y in ((21, 15), (26, 15), (21, 18), (26, 18)): p.put("bush:%d" % (x % 5), x - .2, y, 1.4)
+    for x, y in ((21, 15), (26, 15), (21, 18), (26, 18)): p.g[y][x] = "grass"; p.put("bush:%d" % (x % 5), x - .2, y, 1.4)
+    p.put("ducklings", 23.2, 17, 1.5, flat=True); p.put("duck", 24.9, 16.3, .9, flat=True); p.put("duck:b08a5a", 22.2, 16.1, .85, flat=True)
     for x, y in p.at("flowers"): p.put("tuft:daisies", x - .1, y, 1.25, flat=True); p.put("tuft:daisies", x + .2, y - .45, 1.1, flat=True)
     p.scatter(["tuft:grass", "tuft:daisies", "tuft:fern"], "grass", 8, 1.2)
 
@@ -122,13 +123,13 @@ def mangroves(p):  # trees on stilts, standing in green water
     for x, y in sorted(t, key=lambda q: (q[1], q[0])):
         if (x + y * 2) % 3 == 0 or (x, y + 1) not in t and (x + y) % 2 == 0: p.on("mangrove:{}", [(x, y)], 2.5, jit=.3, n=6); done.add((x, y))
     for x, y in ((1, 12), (10, 12), (9, 18), (22, 1), (32, 12), (0, 5), (20, 18), (11, 7), (22, 7)): p.on("mangrove:{}", [(x, y)], 2.0, n=6)
-    p.put("tidewhistle/house_b", 25.7, 9, 4.7); p.on("rock:{}", p.at("rock"), 1.4); p.on("lamppost", p.at("flag"), 1.0); p.scatter(["tuft:shells", "tuft:reed", "tuft:pebbles"], "sand", 5, 1.1)
+    p.put("tidewhistle/house_b", 25.7, 9, 4.7); p.put("farship", 33.0, 12.75, 2.3, dy=0, flat=True); p.on("rock:{}", p.at("rock"), 1.4); p.on("lamppost", p.at("flag"), 1.0); p.scatter(["tuft:shells", "tuft:reed", "tuft:pebbles"], "sand", 5, 1.1)
 
 
 def greywall(p):  # the last of the snow, and the Armada's wall across the road
     p.art = dict(region="gloam", stone=dict(colour=(122, 122, 134), band=(74, 58, 104)), rise=1.7, crag=.05, wallcolour=[96, 96, 106])
     p.on("deadtree:{}", p.at("tree"), 2.2, n=6); p.on("rock:{}-8c8c98-snow", [t for t in p.at("rock") if t[0] < 18], 1.4); p.ground(("rock",), "snow", (0, 0, 17, 11))
-    p.put("gloam/tower_a", 17.5, 6, 3.1, foot=1); p.scatter(["tuft:dry", "tuft:pebbles", "tuft:snow"], "snow", 10, 1.0)
+    p.g[6][18] = p.g[5][18]; p.put("wallcrack", 17.65, 6, 1.7, flat=True); p.scatter(["tuft:dry", "tuft:pebbles", "tuft:snow"], "snow", 10, 1.0)
 
 
 def icegorge(p):  # one bridge over a gorge so deep there are trees at the bottom like moss
@@ -144,7 +145,7 @@ def blacksand(p):  # basalt columns like an organ, icebergs in the lagoon, puffi
     p.art = dict(region="ember", rise=2.0, crag=.05, wallcolour=[70, 68, 74]); p.ground(("cliff",), "rock"); p.fill(3, 5, 9, 8, "sand")
     for i, (x, w) in enumerate(((2.7, 2.9), (5.0, 3.1), (7.4, 2.8))): p.put(f"basalt:{i + 1}", x, 7 + (i % 2) * .9, w, foot=2)
     p.put("basalt:2", 3.8, 8, 2.2, foot=1); p.put("basalt:3", 6.6, 8, 2.1, foot=1)
-    p.fill(22, 3, 32, 4, "grass"); p.on("rock:{}-5c5a62", [(x, y) for x, y in p.at("rock") if y in (3, 4) and (x + y) % 2 and x not in (29, 30)], 1.7, jit=.1); p.put("puffincliff", 23.3, 2.6, 3.2, flat=True); p.fill(29, 2, 30, 4, "steps"); [p.put("lamppost", x, 4, 1.0) for x in (28, 31)]  # the steps up to the Rainbow Kettle
+    p.fill(22, 3, 32, 4, "grass"); p.on("rock:{}-5c5a62", [(x, y) for x, y in p.at("rock") if y in (3, 4) and (x + y) % 2 and x not in (29, 30)], 1.7, jit=.1); p.put("puffincliff", 23.3, 2.6, 3.2, flat=True); p.fill(29, 2, 30, 4, "steps"); [p.put("lamppost", x, 4, 1.0) for x in (26.6, 31)]  # the steps up to the Rainbow Kettle
     for x, y in p.at("rock"):
         if y > 14: p.g[y][x] = "water"; p.put("basalt:%d" % (x % 3 + 1), x - .3, y, 1.7)
     for x, y in p.at("crate"): p.g[y][x] = "water"; p.put("rock:%d-dceefa" % (x % 5 + 1), x - .7, y, 2.4)
@@ -157,7 +158,7 @@ def harbour(p):  # below Puddlebrook: net lofts, piers, rock pools and the sea a
     p.put("puddlebrook/netloft", 1.7, 4, 5.6); p.put("puddlebrook/salthut", 8.7, 4, 4.6); p.put("puddlebrook/fishmarket", 20.7, 4, 5.7)
     p.put("seaarch", 30.6, 6, 3.8, foot=3); p.ground(("rock",), "sand", (31, 3, 33, 6)); low = [(x, y) for x, y in p.at("rock") if y > 7]
     for x, y in low: p.g[y][x] = "water" if y > 10 else "sand"
-    p.on("rock:{}-8a7c6c", low, 1.35)
+    p.on("rock:{}-8a7c6c", low, 1.35); p.g[10][29] = "sand"; p.put("spring", 28.7, 10.1, 1.7, flat=True)  # the rock pool Lee looks into
     for i, (x, y) in enumerate(p.at("crate")): wet = y > 10 and p.solid(x - 1, y) and p.solid(x + 1, y); p.put(("crate", "barrel:fish", "heap:net", "heap:rope")[i % 4], x, y, 1.0)
     p.on("lamppost", p.at("flag"), 1.0); p.put("rowboat", 2.2, 12.6, 3.0, foot=1); p.put("rowboat:c0563e", 9.6, 13.2, 3.1, foot=1); p.put("rowboat:d8a640", 17.4, 12.2, 2.9, foot=1)
     p.scatter(["tuft:shells", "tuft:pebbles", "tuft:reed", "tuft:shells"], "sand", 12, 1.0); p.scatter(["tuft:grass", "tuft:daisies"], "grass", 4, 1.2)
@@ -169,14 +170,14 @@ def gloam(p):  # the city the colour went out of
     for x0, y0, x1, y1 in ((8, 2, 13, 7), (28, 5, 32, 10), (3, 3, 4, 4), (18, 3, 19, 4), (4, 9, 5, 9), (6, 13, 7, 14), (14, 14, 15, 15)): p.fill(x0, y0, x1, y1, "cobble")
     p.put("gloam/tower_a", 11.3, 5, 3.0, foot=1.5); p.put("gloam/house", 7.7, 7, 6.0); p.put("gloam/tower_b", 28.0, 10, 5.0)
     for i, (x, y) in enumerate(((3, 4), (18, 4), (6, 14), (14, 15))): p.put("gloam/house" + ("|flip=1" if i % 2 else ""), x - .35, y, 2.7)
-    p.put("rubble", 3.9, 9, 2.1); p.on("lamppost:0", p.at("flag"), 1.1); p.on("spring", p.at("well"), 1.4)
+    p.put("rubble", 3.9, 9, 2.1); p.on("lamppost:0", p.at("flag"), 1.1); p.on("greypool", p.at("well"), 1.5)
     p.scatter(["tuft:dry", "tuft:pebbles"], "cobble", 24, .9)
 
 
 def spirecamp(p):  # everybody he went back for, in one camp under the Grey Spire
     p.art = dict(region="gloam", stone=dict(colour=(120, 120, 128), band=(78, 66, 98)))
     for i, (x, y) in enumerate(((2, 3), (6, 3), (17, 3), (21, 3), (2, 10), (21, 10))): p.put(("spirecamp/tent_a", "spirecamp/tent_b")[i % 2] + ("|flip=1" if i % 3 == 0 else ""), x - .35, y, 2.7)
-    p.on("firepit", p.at("campfire"), 1.7); [p.put(n, 7 + i % 3, 10 + i // 3, 1.05) for i, n in enumerate(("barrel", "crate:books", "heap:rope", "crate:veg", "barrel:water", "crate"))]  # everybody's stores in one heap
+    p.on("firepit", p.at("campfire"), 1.7); p.put("omelette", 6.9, 11, 3.2)
     for i, (x, y) in enumerate(p.at("flag")): p.put("pennant:" + ("e0b040", "4a8ac0", "c85040", "5a9a60", "e88a3a", "9a6ac0", "e0b040")[i % 7], x - .15, y, 1.2)
     for x, y in ((4.2, 3.4), (19.3, 3.4), (4.4, 10.2)): p.put("glow", x, y, 2.6, flat=True)
     p.scatter(["tuft:dry", "tuft:pebbles"], "cobble", 20, .9)
@@ -184,7 +185,7 @@ def spirecamp(p):  # everybody he went back for, in one camp under the Grey Spir
 
 def skyreef(p):  # islands on a string of planks, with rocks round the edges to keep the children on
     p.art = dict(region="reef", rise=0); r = p.at("rock"); p.ground(("rock",), "grass")
-    p.put("frostmoor/storehouse", 13.7, 6, 3.4); p.put("frostmoor/storehouse|flip=1", 17.7, 6, 3.4)
+    p.put("frostmoor/storehouse", 13.7, 6, 3.4); p.put("tidewhistle/reefhut", 17.5, 6, 3.8)
     for x, y in r: p.put("rock:%d-a09a8c" % (int(p.r.integers(5)) + 1) if (x * 3 + y * 5) % 4 else "bush:%d" % (x % 5), x - .2 + p.r.uniform(-.1, .1), y + p.r.uniform(-.1, .1), p.r.uniform(1.15, 1.5))
     p.put("crate:straw", 26, 13, 1.0); p.on("lamppost", p.at("flag"), 1.0)
     for x, y in p.at("flowers"): p.put("tuft:daisies", x - .1, y, 1.3, flat=True)
@@ -222,10 +223,10 @@ CASE = dict(puddle="mixed", tide="shells", ember="jars", cloud="cloth", sun="pot
 HUNG = dict(puddle="pans", tide="net", ember="herbs", cloud="herbs", sun="herbs", clang="tools", reef="net")
 # what makes each room somebody's own: shelf, hung and table say what is on them; crate and hay what those are; more: (picture, x, y, width) lying flat
 ROOMS = {
-    "shed": dict(shelf=["pots", "mixed", "books"], table=["table3:cog-lamp-iron"], crate=["crate:books", "barrel"], bed="b8443a", window=[], hung=None, frames=[(1.6, 2), (7.6, 4)], rug=(3.4, 5.6, 3.6), glow=(5.0, 4.6)),
-    "in-home": dict(shelf=["books"], table={(4, 1): "table1:mug", (8, 4): "armchair"}, crate="cot", window=[1.9, 6.6], frames=[(3.9, 2)], hung=(4.9, "pans"), rug=(3.6, 6, 4.2), bed="2f4f8a", plant="1", glow=(6.6, 5.6)),
+    "shed": dict(shelf=["pots", "mixed", "books"], table=["table3:cog-lamp-iron"], crate=["crate:books", "barrel"], bed="b8443a", window=[], hung=None, rug=(3.4, 5.6, 3.6), glow=(5.0, 4.6)),
+    "in-home": dict(shelf=["books"], table={(4, 1): "table1:mug", (8, 4): "armchair"}, crate="cot", window=[1.8, 7.8], frames=[(3.9, 2)], hung=(4.9, "pans"), rug=(3.6, 6, 4.2), bed="2f4f8a", plant="1", glow=(6.6, 5.6)),
     "in-grans": dict(shelf=["mixed"], table=["table1:pie"], window=[5.6], frames=[(4.4, 5)], bed="c86a8a", glow=(3.5, 4.4), hung=None),
-    "in-bakery": dict(shelf=["pots"], counter="pie", crate="crate:straw", window=[4.7], hung=(6.6, "pans"), rug=(3.7, 5.4, 3.6)),
+    "in-bakery": dict(shelf=["pots"], counter="pie", crate="crate:straw", window=[4.8], hung=(6.6, "pans"), rug=(3.7, 5.4, 3.6)),
     "in-mayor": dict(shelf=["books"], table=["table2:book-clock"], window=[], rug=(2.4, 5.3, 4.2)),
     "in-gully": dict(shelf=["mixed"], table=["table1:mug"], window=[5.4], hung=None, frames=[(2.6, 4)], bed="6a9a5a"),
     "in-pottle": dict(crate=["heap:rope", "barrel", "crate:books", "heap:net", "crate", "barrel:fish"], table=["table1:mug"], bed="4a6a7a", window=[], hung=None, frames=[(7.1, 1)]),
@@ -233,7 +234,7 @@ ROOMS = {
     "in-netloft": dict(hay="heap:net", table=["table1:towel"], crate=["heap:rope", "barrel:fish"], hung=(3.2, "net"), window=[5.0]),
     "in-fishmarket": dict(counter="fish", crate=["barrel:fish", "crate:shut"], well="barrel:water", window=[], hung=(3.4, "shells")),
     "in-mill": dict(hay="crate:straw", crate=["barrel", "crate:straw"], table=["table2:cog-mug"], window=[2.8], hung=(4.7, "tools")),
-    "in-ciderbarn": dict(crate=["barrel:apples", "barrel", "barrel:apples"], hay="heap:hay", table=["table2:mug-jar"], window=[4.1]),
+    "in-ciderbarn": dict(crate=["barrel:apples", "barrel", "barrel:apples"], hay="heap:hay", table=["table2:mug-jar"], window=[4.8]),
     "in-weaver": dict(shelf=["cloth"], crate="heap:fleece", table=["table2:towel-towel"], window=[2.2]), "in-monk": dict(window=[3.3], hung=(1.2, "herbs")),
     "in-teafactory": dict(hay="heap:tea", table=["table3:mug-jar-mug"], window=[3.8], hung=None), "in-herder": dict(hay="heap:fleece", crate="crate:straw", bed="b4683a"),
     "in-foundry": dict(fire="forge", shelf=["pots"], crate=["crate:coal", "crate:coal"], table=["anvil"], window=[], hung=None, rug=None), "in-workshop": dict(shelf=["pots"], crate=["crate", "barrel"], table=["table2:cog-iron"], hung=(3.2, "tools"), window=[], rug=None),
@@ -327,6 +328,12 @@ def plan(name):
     return p
 
 
+def hall(n):  # rooms too big for one screen: more of the same dark masonry round them, not black
+    from PIL import Image; P = f"public-godlee/painted/{n}/ground.webp"; im = Image.open(P).convert("RGB"); a = np.asarray(im).astype(np.float32); void = a.max(-1) < 27; ys, xs = np.nonzero(~void); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); T = 96
+    void[y0:y1 + 1, x0:x1 + 1] = False; c = (15, 19) if n == "doors" else (2.65, 3.8); s = a[y0 + 8:y0 + 2 * T - 12, x0 + int(c[0] * T):x0 + int(c[1] * T)]; s = np.concatenate([s, s[:, ::-1]], 1); h, w = a.shape[:2]; t = np.tile(s, (h // s.shape[0] + 1, w // s.shape[1] + 1, 1))[:h, :w]
+    yy, xx = np.mgrid[0:h, 0:w]; d = np.maximum(np.maximum(x0 - xx, xx - x1), np.maximum(y0 - yy, yy - y1)).clip(0) / T; a = np.where(void[..., None], t * (.42 * np.exp(-d * .35) + .06)[..., None], a); Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(P, quality=84, method=6)
+
+
 def arena():  # a good painting with two torn flags: floor laid over them, then real flags, banners and lamps
     import oldart, cityart as A; from PIL import Image  # noqa: E401,F401
     P, keep = "public-godlee/painted/arena/ground.webp", os.path.expanduser("~/code/god-lee-private/art/city-backup/gl-arena.webp")
@@ -345,11 +352,11 @@ if __name__ == "__main__":
         for o in p.odd: print("  WALKABLE", n, *o)
     if "--check" in sys.argv: sys.exit()
     import collage as K, cityart, oldart  # noqa: E401
-    cityart.own("bench"); cityart.MADE["rug"] = (4, 3, cityart.rug); cityart.MADE.update(oldart.OURS)  # cities and adventures have their own benches and pines under the same names
+    cityart.own("bench"); cityart.own("duck"); cityart.MADE["rug"] = (4, 3, cityart.rug); cityart.MADE.update(oldart.OURS)  # cities and adventures have their own benches and pines under the same names
     pats = K.harvest(); K.CITY.update({"gl-" + n: p.entry() for n, p in plans.items()}); K.REGION.update({"gl-" + n: (K.CITY["gl-" + n]["region"], []) for n in plans})
     for k in pats:
         if len(pats[k]) > 40: pats[k] = [pats[k][i] for i in K.RNG.choice(len(pats[k]), 40, replace=False)]
     t0 = time.time()
     for n in plans:
         if time.time() - t0 > 24 * 60: break  # the Mac is shared: 24 minutes a turn
-        K.build("gl-" + n, pats); print("painted", n, int(time.time() - t0), flush=True)
+        K.build("gl-" + n, pats); n in ("keep", "spiretop", "doors") and hall(n); print("painted", n, int(time.time() - t0), flush=True)

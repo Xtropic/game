@@ -11175,7 +11175,7 @@
   {
    "id": "hb-pottle",
    "map": "gl-harbour",
-   "x": 7,
+   "x": 6,
    "y": 15,
    "look": "pottle",
    "talk": [
@@ -13007,7 +13007,7 @@
   {
    "id": "in-windman",
    "map": "gl-in-windtower",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "rc-kaveh",
    "talk": [
@@ -95546,7 +95546,7 @@
   {
    "id": "q-hesketh-find",
    "map": "gl-greyvillage",
-   "x": 16,
+   "x": 17,
    "y": 9,
    "look": "glint",
    "talk": [
@@ -96319,7 +96319,7 @@
   {
    "id": "q-gale-6",
    "map": "gl-lighthouse",
-   "x": 26,
+   "x": 15,
    "y": 11,
    "look": "rc-gale",
    "talk": [
@@ -96373,7 +96373,7 @@
   {
    "id": "q-gale-7",
    "map": "gl-lighthouse",
-   "x": 16,
+   "x": 7,
    "y": 9,
    "look": "rc-gale",
    "talk": [
@@ -96648,8 +96648,8 @@
   {
    "id": "q-fenwick-13",
    "map": "gl-lighthouse",
-   "x": 15,
-   "y": 13,
+   "x": 26,
+   "y": 11,
    "look": "rc-fenwick",
    "talk": [
     {
@@ -96681,7 +96681,7 @@
   {
    "id": "q-tam-14",
    "map": "gl-lighthouse",
-   "x": 5,
+   "x": 16,
    "y": 9,
    "look": "rc-tam",
    "talk": [
@@ -99459,6 +99459,19 @@
   {
    "map": "gl-puddlebrook",
    "at": [
+    5,
+    17
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Locked. Through the letterbox: a cat, asleep on the mat, not getting up for anybody."
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
     31,
     12
    ],
@@ -99756,7 +99769,7 @@
   {
    "map": "gl-lighthouse",
    "at": [
-    12,
+    13,
     5
    ],
    "do": [
@@ -101239,7 +101252,7 @@
   {
    "map": "gl-puddlebrook",
    "at": [
-    5,
+    7,
     5
    ],
    "do": [
@@ -101263,7 +101276,7 @@
     {
      "goto": {
       "map": "gl-puddlebrook",
-      "x": 5,
+      "x": 7,
       "y": 6,
       "facing": "down"
      }
@@ -101477,7 +101490,7 @@
   {
    "map": "gl-harbour",
    "at": [
-    23,
+    25,
     4
    ],
    "do": [
@@ -101501,7 +101514,7 @@
     {
      "goto": {
       "map": "gl-harbour",
-      "x": 23,
+      "x": 25,
       "y": 5,
       "facing": "down"
      }
@@ -101749,7 +101762,7 @@
   {
    "map": "gl-greyvillage",
    "at": [
-    5,
+    6,
     4
    ],
    "do": [
@@ -101773,7 +101786,7 @@
     {
      "goto": {
       "map": "gl-greyvillage",
-      "x": 5,
+      "x": 6,
       "y": 5,
       "facing": "down"
      }
@@ -101783,7 +101796,7 @@
   {
    "map": "gl-greyvillage",
    "at": [
-    17,
+    18,
     4
    ],
    "do": [
@@ -101807,7 +101820,7 @@
     {
      "goto": {
       "map": "gl-greyvillage",
-      "x": 17,
+      "x": 18,
       "y": 5,
       "facing": "down"
      }
@@ -101817,7 +101830,7 @@
   {
    "map": "gl-greyvillage",
    "at": [
-    5,
+    6,
     12
    ],
    "do": [
@@ -101841,7 +101854,7 @@
     {
      "goto": {
       "map": "gl-greyvillage",
-      "x": 5,
+      "x": 6,
       "y": 13,
       "facing": "down"
      }
@@ -101851,7 +101864,7 @@
   {
    "map": "gl-greyvillage",
    "at": [
-    17,
+    18,
     12
    ],
    "do": [
@@ -101875,7 +101888,7 @@
     {
      "goto": {
       "map": "gl-greyvillage",
-      "x": 17,
+      "x": 18,
       "y": 13,
       "facing": "down"
      }
@@ -101953,7 +101966,7 @@
   {
    "map": "gl-mangroves",
    "at": [
-    27,
+    28,
     9
    ],
    "do": [
@@ -101977,7 +101990,7 @@
     {
      "goto": {
       "map": "gl-mangroves",
-      "x": 27,
+      "x": 28,
       "y": 10,
       "facing": "down"
      }
@@ -124221,6 +124234,16 @@
     {
      "say": "",
      "text": "An empty cage."
+    }
+   ]
+  },
+  {
+   "map": "gl-frozenlake",
+   "tile": "tent",
+   "do": [
+    {
+     "say": "",
+     "text": "A round felt tent, warm as toast inside. Everybody who lives here is out on the ice."
     }
    ]
   },

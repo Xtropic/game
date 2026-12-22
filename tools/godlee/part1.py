@@ -658,6 +658,7 @@ looks_cart = {"map": "gl-puddlebrook", "tile": "crate", "do": [run("flourCart")]
 steps = [
     {"map": "gl-shed", "at": [4, 6], "do": [run("shedDoor")]},
     {"map": "gl-puddlebrook", "at": [11, 5], "do": [goto("gl-shed", 4, 5, "up")]},
+    {"map": "gl-puddlebrook", "at": [5, 17], "do": [n("Locked. Through the letterbox: a cat, asleep on the mat, not getting up for anybody.")]},
     {"map": "gl-puddlebrook", "at": [31, 12], "when": {"stage": ["g4", "g5", "g6"]}, "do": [run("leaveTown")]},
     {"map": "gl-cliffpath", "at": [0, 5], "do": [run("backToTown")]},
     {"map": "gl-cliffpath", "at": [33, 4], "when": {"stage": ["g5", "g6"]}, "do": [run("toQuarry")]},

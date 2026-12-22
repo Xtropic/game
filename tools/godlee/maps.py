@@ -24,7 +24,7 @@ class G:
 OUT = os.path.join(os.path.dirname(__file__), "../../data/maps")
 
 
-def save(id, name, music, legend, g, spawn, rest=False):
+def save(id, name, music, legend, g, spawn, rest=False, **more):
     rows = g.rows()
     for r in rows:
         assert len(r) == g.w
@@ -33,6 +33,7 @@ def save(id, name, music, legend, g, spawn, rest=False):
     m = {"id": id, "name": name, "music": music}
     if rest:
         m["rest"] = True
+    m.update(more)
     m["legend"] = legend
     m["rows"] = rows
     m["entities"] = [{"id": "start", "kind": "spawn", "x": spawn[0], "y": spawn[1]}]
@@ -61,7 +62,7 @@ t.rect(0, 0, 31, 0, "T"); t.rect(0, 0, 0, 17, "T"); t.rect(31, 0, 31, 17, "T")
 t.rect(0, 18, 31, 18, "c"); t.rect(0, 19, 31, 21, "~")
 t.rect(14, 18, 15, 18, "s")                      # harbour steps down the cliff
 # Lee's house and his shed
-house(t, 3, 2, 6, 4, 5); house(t, 10, 3, 3, 3, 11)
+house(t, 3, 2, 6, 4, 7); house(t, 10, 3, 3, 3, 11)
 t.rect(2, 7, 4, 7, "f"); t.rect(12, 7, 13, 7, "f")  # garden fence and the fence by the shed path, as painted
 t.rect(3, 6, 8, 6, "m")
 t.rect(10, 6, 12, 6, ","); t.put(13, 4, "x")
@@ -73,7 +74,7 @@ t.put(12, 13, "L"); t.put(21, 13, "L")
 house(t, 18, 2, 5, 4, 20); house(t, 24, 2, 5, 4, 26)
 t.rect(18, 6, 28, 6, "m"); t.put(20, 6, ","); t.put(26, 6, ",")
 # cottages south of the square
-house(t, 3, 11, 5, 3, 5); house(t, 24, 11, 5, 3, 26); house(t, 4, 15, 4, 3, 6)
+house(t, 3, 11, 5, 3, 5); house(t, 24, 11, 5, 3, 26); house(t, 4, 15, 4, 3, 5)
 t.rect(24, 15, 29, 16, "o")
 # paths
 t.rect(5, 8, 5, 10, "."); t.rect(5, 8, 11, 8, "."); t.rect(11, 6, 11, 8, ".")
@@ -187,7 +188,7 @@ ar.rect(0, 0, 21, 0, "S"); ar.rect(0, 0, 0, 15, "S"); ar.rect(21, 0, 21, 15, "S"
 for y in range(3, 14):
     for x in range(3, 19):
         if ((x - 10.5) / 7.4) ** 2 + ((y - 8) / 5.0) ** 2 < 1: ar.put(x, y, "-")
-ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(18, 13, "x"); ar.put(10, 15, "e"); ar.put(11, 15, "e")
+ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(18, 13, "x"); [ar.put(x, y, "x") for x, y in ((2, 3), (2, 14), (5, 14), (6, 14), (14, 14), (15, 14))]; ar.put(10, 15, "e"); ar.put(11, 15, "e")
 save("gl-arena", "The Grand Clash", "town", LEGEND_ARENA, ar, (10, 14))
 
 # ================= Part 3: the lighthouse and Clanghammer =================
@@ -204,13 +205,13 @@ for x in range(30):
     for y in range(22):
         if lh.g[y][x] == "," and (y + 1 >= 22 or lh.g[y + 1][x] == "~"): lh.put(x, y, "c")
 lh.rect(4, 2, 8, 6, "S"); lh.put(6, 6, "d")                                   # the tower
-house(lh, 11, 3, 4, 3, 12)                                                     # Nan's cottage
+house(lh, 11, 3, 4, 3, 13)                                                     # Nan's cottage
 lh.rect(6, 7, 6, 10, "."); lh.rect(6, 10, 26, 10, "."); lh.rect(12, 6, 12, 10, ".")
 lh.rect(16, 11, 16, 15, "."); lh.rect(15, 16, 17, 16, "s"); lh.rect(16, 17, 16, 20, "_"); lh.rect(13, 19, 19, 20, "_")  # harbour jetty
 for (x, y) in [(19, 6), (23, 6), (20, 13), (24, 13), (9, 13)]: lh.put(x, y, "x")  # building plots
 for (x, y) in [(27, 6), (3, 11), (25, 3)]: lh.put(x, y, "T")
 for (x, y) in [(10, 15), (22, 15)]: lh.put(x, y, "R")
-for (x, y) in [(18, 14), (19, 14), (8, 7), (13, 6), (17, 14), (22, 11), (15, 1), (18, 1)]: lh.put(x, y, "f")  # the bench, four lamps and the washing line's posts (headland.py paints them)
+for (x, y) in [(18, 14), (19, 14), (8, 7), (15, 6), (17, 14), (22, 11), (15, 1), (18, 1)]: lh.put(x, y, "f")  # the bench, four lamps and the washing line's posts (headland.py paints them)
 lh.rect(17, 2, 20, 3, "m")
 lh.put(29, 10, "e"); lh.put(28, 10, ".")
 save("gl-lighthouse", "The old lighthouse", "home", LEGEND_LH, lh, (6, 8))
@@ -230,10 +231,10 @@ save("gl-lamproom", "The lamp room", "home", LEGEND_LAMP, lp, (6, 8), rest=True)
 LEGEND_GREY = {",": "grass", ".": "path", "H": "roof", "h": "wall", "d": "door", "T": "tree", "p": "flag", "f": "fence", "w": "well", "e": "exit", "R": "rock"}
 gv = G(24, 16, ",")
 gv.rect(0, 0, 23, 0, "T"); gv.rect(0, 15, 23, 15, "T"); gv.rect(0, 0, 0, 15, "T"); gv.rect(23, 0, 23, 15, "T")
-house(gv, 3, 2, 5, 3, 5); house(gv, 15, 2, 5, 3, 17); house(gv, 4, 10, 4, 3, 5); house(gv, 16, 10, 4, 3, 17)
+house(gv, 3, 2, 5, 3, 6); house(gv, 15, 2, 5, 3, 18); house(gv, 4, 10, 4, 3, 6); house(gv, 16, 10, 4, 3, 18)
 gv.rect(1, 7, 22, 8, "."); gv.rect(11, 5, 12, 13, "."); gv.put(11, 7, "w")
 gv.put(14, 12, "p")                                                            # the swing
-gv.rect(13, 13, 15, 13, "f"); gv.put(0, 7, "e"); gv.put(23, 8, "e")
+pass; gv.put(0, 7, "e"); gv.put(23, 8, "e")
 gv.rect(11, 1, 12, 4, "."); gv.put(11, 0, "e"); gv.put(12, 0, "e")   # the lane north to the orchards
 save("gl-greyvillage", "Greyford", "town", LEGEND_GREY, gv, (1, 7))
 
@@ -435,7 +436,7 @@ for (x, y) in [(2, 2), (6, 2), (17, 2), (21, 2), (2, 9), (21, 9)]: cp10.rect(x, 
 cp10.put(12, 6, "o"); cp10.rect(7, 10, 9, 11, "w")                                                   # the camp fire; the giant omelette pan
 for x in (5, 8, 11, 14, 17, 20, 23): cp10.put(x, 5, "p")                                              # seven lanterns
 cp10.rect(1, 7, 24, 7, "."); cp10.put(25, 7, "e")
-save("gl-spirecamp", "The realms' camp", "camp", LEGEND_SC10, cp10, (2, 7))
+save("gl-spirecamp", "The realms' camp", "camp", LEGEND_SC10, cp10, (2, 7), lights=[dict(x=x, y=y, r=3.2) for x, y in ((9, 8), (13, 6), (18, 6), (15, 8), (20, 8), (4, 6), (8, 6), (22, 8), (16, 11))])  # a lantern by everybody Lee can talk to: the camp is seen at night
 
 LEGEND_ST = {"#": "iwall", "_": "plank", "w": "well", "e": "exit", "S": "stonewall", "p": "flag"}
 st = G(15, 12, "_")
@@ -453,7 +454,7 @@ hb.rect(0, 0, 33, 1, "c"); hb.rect(16, 0, 17, 1, "s")
 hb.rect(0, 2, 5, 2, ","); hb.rect(28, 2, 33, 2, ",")
 house(hb, 2, 2, 5, 3, 4)          # Old Salt's hut
 house(hb, 9, 2, 4, 3, 10)         # the net loft
-house(hb, 21, 2, 5, 3, 23)        # the fish market
+house(hb, 21, 2, 5, 3, 25)        # the fish market
 hb.rect(0, 9, 22, 10, ":")        # the quay
 hb.rect(0, 11, 33, 19, "~")
 hb.rect(6, 11, 7, 16, "_"); hb.rect(14, 11, 15, 17, "_")   # two piers
@@ -571,7 +572,7 @@ for (x0, y0, x1, y1) in [(2, 2, 9, 7), (12, 1, 20, 6), (24, 2, 32, 7), (3, 13, 1
     mg.rect(x0, y0, x1, y1, "T")                                   # mangrove thickets
 mg.rect(12, 12, 19, 17, "-"); mg.rect(14, 11, 14, 11, "_")          # the mudflat
 mg.rect(20, 11, 21, 11, "_"); mg.rect(21, 12, 21, 13, "_")
-house(mg, 26, 8, 4, 2, 27); mg.rect(26, 8, 29, 8, "H")               # the reef keeper's stilt hut, over the boardwalk end
+house(mg, 26, 8, 4, 2, 28); mg.rect(26, 8, 29, 8, "H")               # the reef keeper's stilt hut, over the boardwalk end
 mg.put(33, 10, "p"); mg.put(17, 15, "R")
 save("gl-mangroves", "The Mangrove Walk", "town", LEGEND_MG, mg, (1, 10))
 

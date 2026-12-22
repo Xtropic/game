@@ -60,7 +60,7 @@ async function back(id) { for (let i = 0; i < 30 && (await top()) === id; i++) a
 
 await read();
 // ---- Mr Pottle Says: copy 10, then slip -> Master
-if (await open("pottle", "gl-harbour", 7, 14, "down", "g20")) {
+if (await open("pottle", "gl-harbour", 6, 14, "down", "g20")) {
   const K = { tip: "ArrowUp", hop: "ArrowLeft", spin: "ArrowRight", bow: "ArrowDown" };
   for (let guard = 0; guard < 3000; guard++) {
     const st = await sc((s) => ({ ph: s.phase, seq: s.game2.seq, at: s.game2.at }));
