@@ -602,7 +602,7 @@ def build(mid, pats):
                     wd.rectangle((X0, Y0 + int(PX * 0.38), X1, Y0 + int(PX * 0.44)), fill=(110, 74, 44))
                     for k in range(2): wd.rectangle((X0 + k * PX // 2 + 10, Y0 + int(PX * 0.52), X0 + (k + 1) * PX // 2 - 10, Y1 - 12), outline=(118, 80, 48), width=4)
                 elif tx % 3 == 1 and FX0 <= tx <= FX1:
-                    fx0, fy0 = X0 + int(PX * 0.25), Y0 + int(PX * 0.3)
+                    fx0, fy0 = X0 + int(PX * 0.25), Y0 + int(PX * 0.1)  # high, clear of the curtain rails
                     wd.rectangle((fx0, fy0, fx0 + int(PX * 0.5), fy0 + int(PX * 0.4)), fill=(120, 84, 50))
                     wd.rectangle((fx0 + 8, fy0 + 8, fx0 + int(PX * 0.5) - 8, fy0 + int(PX * 0.4) - 8), fill=((150, 186, 210), (196, 170, 110), (140, 170, 120))[tx % 3 == 1 and (tx // 3) % 3])
                 if ty == FY0 - 2: wd.rectangle((X0, Y0, X1, Y0 + 7), fill=(240, 230, 210))
