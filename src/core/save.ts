@@ -85,6 +85,8 @@ export class SaveStore {
   }
   /** A game that New Game or a load would lose, because every place is taken: say so first. */
   get wouldLose(): SaveData | undefined { return this.plan().lost; }
+  /** The same when `slot` is about to be loaded: that game is the one being played next, so it isn't lost. */
+  loadLoses(slot: Slot): SaveData | undefined { const l = this.plan().lost, d = this.read(slot); return l && d && l.savedAt === d.savedAt && l.playSeconds === d.playSeconds ? undefined : l; }
   /** New Game, or another save about to be loaded: the game being played steps aside. */
   shelve(): void {
     let kept = true;

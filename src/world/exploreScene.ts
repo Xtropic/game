@@ -906,7 +906,7 @@ export class ExploreScene implements Scene, StoryHost {
   battle(id: string, done: () => void): void {
     if (this.flags[`beaten.${id}`]) { delete this.flags[`beaten.${id}`]; this.toast("Lee has already won this one."); setTimeout(done, 400); return; }
     const purse = this.game.coin, practice = BATTLES[id]?.practice;
-    this.startBattle(id, () => { if (!practice) this.keepWin(id, this.game.coin - purse); done(); }, practice ? done : undefined);
+    this.startBattle(id, () => { if (!practice && !id.startsWith("gl-wild-") /* the treat for a calmed critter comes after the fight */) this.keepWin(id, this.game.coin - purse); done(); }, practice ? done : undefined);
   }
   /** A fight won part-way through a scene goes into the save from before the scene, so closing the game in the talk that
    *  follows never means fighting it again: the scene plays from its start, and goes straight past the fight. */

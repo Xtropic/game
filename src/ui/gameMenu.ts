@@ -479,7 +479,7 @@ export class GameMenu {
       if (list.some((x) => x.slot === s)) { this.confirm = { text: `Save over slot ${s}?${say(" Enter to confirm, Esc to keep it.", "")}`, yes: go }; this.focus = "confirm"; } else go();
     } });
     for (const s of ["1", "2", "3", "auto", "old", "last"] as Slot[]) if (list.some((x) => x.slot === s)) rows.push({ label: s === "auto" ? "Load the last autosave" : s === "old" ? "Load the longest game you left" : s === "last" ? "Load the last game you left" : `Load slot ${s}`, sub: info(s), act: () => {
-      this.confirm = { text: `Load ${s === "auto" ? "the autosave" : s === "old" ? "the longest game you left" : s === "last" ? "the last game you left" : `slot ${s}`}? ${s === "auto" ? "Anything since then is lost." : g.saves.wouldLose ? `No room for them all: the ${Math.max(1, Math.round(g.saves.wouldLose.playSeconds / 60))}-minute game will go.` : "This game is kept here too."}${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
+      this.confirm = { text: `Load ${s === "auto" ? "the autosave" : s === "old" ? "the longest game you left" : s === "last" ? "the last game you left" : `slot ${s}`}? ${s === "auto" ? "Anything since then is lost." : g.saves.loadLoses(s) ? `No room for them all: the ${Math.max(1, Math.round(g.saves.loadLoses(s)!.playSeconds / 60))}-minute game will go.` : "This game is kept here too."}${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
     } });
     // Backups: a save kept in the browser can be lost if site data is cleared, so it can go to a file too.
     if (typeof document !== "undefined" && !device.tv) { // an Xbox has no files to pick
