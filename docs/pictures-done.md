@@ -10,7 +10,7 @@ removes the single file. For a map-only picture, move the file from `painted/peo
 | id | files | faces | height (tiles, battle) | what it is | wanted by |
 |---|---|---|---|---|---|
 | `gl-lampcrab` | `battle/gl-lampcrab.webp`, `people/gl-lampcrab.webp` | left, nearly front on | 1.2, 28 | Wick the lamp crab, inside a lit brass lantern | the Gurgles |
-| `gg-clonk2` | `people/gg-clonk2.webp` | the viewer | 3.2 | Old Clonk delighted, in his copper pot | the Gurgles |
+| `gg-clonk2` | `people/gurgle-folk.webp` | the viewer | 3.2 | Old Clonk delighted, in his copper pot | the Gurgles |
 | `gg-pup` | `people/gurgle-folk.webp` | right | 0.85 | Button, a grey seal pup in his white coat | the Gurgles |
 | `hd-thrum` | `battle/hd-thrum.webp`, `people/humdrum-folk.webp` | left | 3.5, 72 | Thrum, the voice of the mountain (guardian) | the Humdrums |
 | `mw-guardian` | `battle/mw-guardian.webp`, `people/muddlewood-folk.webp` | left | 3.2, 66 | The mossy old badger in twig spectacles (guardian) | the Muddlewood |
@@ -26,7 +26,6 @@ removes the single file. For a map-only picture, move the file from `painted/peo
 | `hd-beetle` | `battle/hd-beetle.webp` | left | 0.9, 26 | A sock beetle with its stripy sock | the Humdrums |
 | `mw-critter` | `battle/mw-critter.webp`, `people/mw-critter.webp` | left | 0.8, 24 | A whisperling with leaf ears | the Muddlewood |
 | `gg-clonk` | `battle/gg-clonk.webp`, `people/gg-clonk.webp` | the viewer | 4.0, 72 | Old Clonk, cross, under his bronze bell: the very same crab and face as `gg-clonk2` (4.0 tiles with the bell, so the crab himself matches `gg-clonk2` at 3.2) | the Gurgles |
-| `gl-captaincrab-happy` | `people/gl-captaincrab-happy.webp` | left | 4.0 | The same Captain, same pose, wide-eyed and beaming | the Groaning Countess |
 | `gl-bootcrab` | `battle/gl-bootcrab.webp`, `people/gl-bootcrab.webp` | left | 0.9, 26 | A boot crab saluting from an old brown boot | the Groaning Countess |
 | `gl-bossparrot` | `battle/gl-bossparrot.webp`, `people/gl-bossparrot.webp` | left | 0.9, 28 | A round, bossy parrot, mid-shout | the Groaning Countess |
 | `uk-grumhot` | `people/kettle-folk.webp` | left | 3.0 | Grumblecrust in the same pose, asleep, every crack glowing (steam: draw it in the game) | the Rainbow Kettle |
@@ -42,26 +41,19 @@ removes the single file. For a map-only picture, move the file from `painted/peo
 | `bd-frostmoth` | `battle/bd-frostmoth.webp` | left | 1.05, 30 | A frost moth, pale blue | the Glitterway |
 | `bd-rimewing` | `battle/bd-rimewing.webp` | left | 1.0, 30 | A rimewing, a round pink and lilac bird with an ice crest | the Glitterway |
 | `bd-rimebeetle` | `battle/bd-rimebeetle.webp` | left | 0.85, 24 | A rime beetle, shiny turquoise | the Glitterway |
-| `bd-mammoth` | `people/bd-mammoth.webp` | right | 5.6 | The mammoth asleep in a block of clear ice, sun shining through. **Not in the game yet**: see below | the Glitterway |
 | `mm-dustling` | `battle/mm-dustling.webp` | the viewer | 1.2, 30 | A dust dancer, a giggling whirl of golden sand. **No fight uses it yet** | the House of a Thousand Mornings |
+## Safe to rebuild
+The seven places' `FOLK` lines, their fights and their wild creatures name these paintings, and the code that drew the old stand-ins is gone. So
+`part1.py`, `cities.py people <place>` and `collage.py` can be run at every merge: run twice, they change nothing. Pictures seen only on the map have their source in
+`tools/godlee/props/<place>/`; the rest are read from `public-godlee/battle/`.
 
-## On the places' sheets
-The seven places' `<place>-folk.webp` sheets now hold these paintings instead of the stand-ins. Their `FOLK` lines still name some of the old stand-ins,
-so **running `cities.py people <place>` again brings the stand-ins back** unless the line is changed first (`still=True, head=1` on each):
-- Rainbow Kettle: `uk-clinker`, `uk-moth`, `uk-clinkerback` from `public-godlee/battle/<id>.webp`.
-- House of a Thousand Mornings: `mm-glintcat`, `mm-mirrorback` from `public-godlee/battle/<id>.webp`.
-- Humdrums: `hd-thrum`, `hd-beetle` from `public-godlee/battle/<id>.webp`.
-- Muddlewood: `mw-guardian` from `public-godlee/battle/mw-guardian.webp` and `mw-whisper` from `public-godlee/battle/mw-critter.webp`.
-- Map-only pictures, which need a source file in `tools/godlee/props/<place>/` (cut one from the sheet, or from the file in commit `e7c58de7`): `uk-grumhot`,
-  `mm-hodhod`, `hd-hullo`, `gg-pup`, `gg-pupleft` (the same pup, `flip=True`), `gg-bat`, `mw-friend` (the badger in his spectacles; only on the sheet).
-- Gurgles: `gg-clonk` and `gg-clonk2` have files of their own, painted as the same crab; the `FOLK` lines still draw the old bell crab.
+- `bd-mammoth` is part of her map: `mammoth()` in `advart_ice.py` pastes `tools/godlee/props/frostmoor/bd-mammoth.webp`.
+- `hd-hushwing` is the Humdrums' hushwing in the fight and in the wild. The one caught in a spring (`hd-pardon`) is made from the same picture.
+- Bramblebeard now fights and blusters without spectacles, and wears them once he can see (`mw-friend`).
+- The happy captain (`captain2`) is on `cloud/adv-mine-ship`, which has the picture in `tools/godlee/props/countess/`.
 
-Bramblebeard now fights and blusters without spectacles, and wears them once he can see (`mw-friend`).
-
-## Ready, but nothing in the game shows them yet
-- `bd-mammoth`: `adv_glitterway.py` places `made/mammoth`, which `advart_ice.py` draws. Have `mammoth()` paste this picture, then paint the map again.
-- `gl-captaincrab-happy`: for `captain2` in `adv_countess.py`, after the fight.
-- `mm-dustling`, `hd-hushwing`: no fight or map names them.
+## Not in the game
+- `mm-dustling`: no fight or map has a creature of that name.
 
 ## Not painted
 - People: none, by Mathew's rule. That includes the repaints of Fizz, Nasrin, Tam and the grey sailor asked for in `pictures-wanted-look.md`.
