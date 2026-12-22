@@ -3,7 +3,7 @@
  "name": "The crab with the key",
  "backdrop": "scree",
  "intro": [
-  "Lamp crabs! They live in old lanterns instead of shells.",
+  "Lamp crabs! They live in old lanterns. The one in the hat is hiding behind its friends.",
   "They're soaking wet. What does the Zap glove do to wet things?"
  ],
  "won": "The crabs scuttle off",
@@ -63,7 +63,7 @@
    "look": "gl-lampcrab",
    "skills": [
     "nip",
-    "c.pinch"
+    "c.shell"
    ],
    "hp": 51,
    "level": 8
@@ -96,10 +96,10 @@
    ],
    "kith": true,
    "name": "Crab in a hat",
-   "look": "gl-lampcrab",
+   "look": "gg-keycrab",
    "skills": [
     "nip",
-    "c.pinch"
+    "c.foxfire"
    ],
    "hp": 61,
    "level": 8
