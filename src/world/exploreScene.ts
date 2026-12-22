@@ -776,6 +776,7 @@ export class ExploreScene implements Scene, StoryHost {
   private rebuildWorks(): void {
     if ((this.map?.file.id !== "thornwick" && this.map?.file.id !== "gl-lighthouse") || worksKey(this.flags) === this.works) return;
     const p = this.player; this.load(this.map.file.id, p.x, p.y, p.facing);
+    for (let i = 0; i < 3 && this.map.boxBlocked(p.x + BOX.ox, p.y + BOX.oy, BOX.w, BOX.h); i++) p.y += TILE; // he was standing where it went up: he steps out to its front
   }
   /** A day of work at Thornwick; returns the first lines of its report. */
   private baseWork(): string {
