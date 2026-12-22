@@ -1,6 +1,7 @@
 // Every battlefield in God Lee, seen in the game: all 28 regions, two defences and the three story army battles
 // (Mathew 2026-12-21: "each regions battlefield should look different"; "the battle field should also match the surrounding
 // terrain type"). Screens to test-results/field-<id>-<a|d>.png. IDS=red-dunes,cloudspire:d plays only those.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -11,7 +12,7 @@ let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = tr
 mkdirSync("test-results", { recursive: true });
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g.flags, { stage: "g66", "chair.nan": true, "chair.brakk": true, "chair.marisol": true, "chair.snooze": true, "tut.ledger": true, tutLedger: true, "guide.army": 1 }); l.goto("gl-lighthouse", 14, 12); g.scenes.top.changed?.(); }); await page.waitForTimeout(3000);
   for (let i = 0; i < 60; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog && !d.busy && !d.joining && !d.fading) break; await page.keyboard.press("Enter"); await page.waitForTimeout(300); }
@@ -23,10 +24,10 @@ try {
     await page.evaluate(([id, atk]) => { const b = window.__field.base; b.host.lead(id, atk, () => {}); }, [id, mode !== "d"]);
     for (let i = 0; i < 40 && !(await page.evaluate(() => !!window.__lull.armyState())); i++) await page.waitForTimeout(150);
     if (id === "wreck-reef") { await page.waitForTimeout(600); await page.keyboard.press("Enter"); await page.waitForTimeout(700); await page.screenshot({ path: `test-results/field-council-${id}.png` }); }
-    await page.evaluate(() => window.__lull.game.scenes.top.toField()); await page.waitForTimeout(700);
+    await page.evaluate(() => { window.__lull.game.scenes.top.toField(); }); await page.waitForTimeout(700);
     await page.screenshot({ path: `test-results/field-${id}-${mode ?? "a"}.png` });
-    await page.evaluate(() => window.__lull.game.scenes.pop()); await page.waitForTimeout(150);
+    await page.evaluate(() => { window.__lull.game.scenes.pop(); /* the scene itself is too tangled to hand back */ }); await page.waitForTimeout(150);
   }
-  for (const id of ["gl-headland", "gl-pass", "gl-spire"]) { await page.evaluate((id) => window.__field.army(id, () => {}), id); await page.waitForTimeout(700); await page.evaluate(() => window.__lull.game.scenes.top.toField()); await page.waitForTimeout(700); await page.screenshot({ path: `test-results/field-${id}-a.png` }); await page.evaluate(() => window.__lull.game.scenes.pop()); }
+  for (const id of ["gl-headland", "gl-pass", "gl-spire"]) { await page.evaluate((id) => window.__field.army(id, () => {}), id); await page.waitForTimeout(700); await page.evaluate(() => { window.__lull.game.scenes.top.toField(); }); await page.waitForTimeout(700); await page.screenshot({ path: `test-results/field-${id}-a.png` }); await page.evaluate(() => { window.__lull.game.scenes.pop(); /* the scene itself is too tangled to hand back */ }); }
   if (errs.length) fail(errs.slice(0, 3).join(" | ")); else ok(`no page errors on ${ids.length + 3} fields`);
 } finally { await b.close(); server.close(); }

@@ -1,6 +1,7 @@
 // God Lee's wild critters in a real browser (run `npm run build:godlee` first; DIST=<folder> plays another build).
 // Walks up to the rustling spot in Puddlebrook, starts the fight, calms a critter with the Soft whistle, wins,
 // offers treats until one is taken, and checks the critter is in the company and shows in the ledger's pens.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { readFileSync, mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -13,7 +14,7 @@ let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = tr
 mkdirSync("test-results", { recursive: true });
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const key = async (k, ms = 400) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
   const shot = (n) => page.screenshot({ path: `test-results/critters-${n}.png` });
