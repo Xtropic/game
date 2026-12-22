@@ -1372,10 +1372,11 @@ export class ExploreScene implements Scene, StoryHost {
     if (safe(this.screen.w, this.screen.h).x !== this.edge.x) this.placeHud(); // a pad has just been picked up
     const ox = this.edge.x, oy = this.edge.y;
     this.objective.x = ox + (goal ? 38 : 8);
-    this.toastLabel.y = oy + Math.max(48, this.objective.height + 22); // under the goal, however long that is
+    this.toastLabel.y = oy + Math.max(48, this.objective.height + 26); // under the goal, however long that is
     // God Lee: a dark backing so the goal reads from the sofa over sky, snow or sand
     this.objBack.clear();
     if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(ox - 2, oy - 4, this.objective.x + this.objective.width + 14 - ox, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.toastLabel.text && this.toastLabel.visible) this.objBack.roundRect(ox - 2, this.toastLabel.y - 6, this.toastLabel.width + 20, this.toastLabel.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
     const cx = ox + 18, cy = oy + 4 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
