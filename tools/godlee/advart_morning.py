@@ -249,6 +249,18 @@ def housesign(im, d, k, _="1"):  # a signpost like Sunmarch's own
     for i, w in enumerate(("HOUSE OF", "MORNINGS")): q.text((1.12 * k, (.35 + i * .35) * k), w, fill=(70, 40, 26), font=z, anchor="mm")
 
 
+@thing(1.2, 2.3)
+def gatepost(im, d, k, _="1"):  # one side of the garden's east gate, tiled like Sunmarch's arches, with a gold sun on top
+    shade(im, (.1 * k, .5 * k, 1.1 * k, 2.28 * k), (240, 230, 208), lambda m: (m.rectangle((.2 * k, .7 * k, 1.0 * k, 2.24 * k), fill=255), m.rectangle((.12 * k, 2.02 * k, 1.08 * k, 2.26 * k), fill=255), m.rectangle((.12 * k, .56 * k, 1.08 * k, .78 * k), fill=255)), .7, 1.12, 5)
+    q = ImageDraw.Draw(im); q.rectangle((.2 * k, .84 * k, 1.0 * k, 1.2 * k), fill=LAPIS, outline=INK, width=5); star(q, k, .6, 1.02, .16, CREAM, 3); star(q, k, .6, .34, .28, (250, 206, 96), 5)
+
+
+@thing(2.6, 1.6)
+def shaft(im, d, k, _="1"):  # the hole the water-lift goes down, with a stone rim
+    d.rounded_rectangle((.04 * k, .04 * k, 2.56 * k, 1.56 * k), 24, fill=(206, 176, 132), outline=(120, 86, 54), width=8)
+    for i in range(6): v = 62 - i * 9; d.rectangle(((.2 + i * .04) * k, (.18 + i * .11) * k, (2.4 - i * .04) * k, 1.42 * k), fill=(v + 12, v + 4, v))
+
+
 @thing(1.3, 2)
 def clothpost(im, d, k, _="1"):  # a post with a long strip of indigo cloth on it, and writing
     shade(im, (.2 * k, .1 * k, .42 * k, 1.96 * k), WOOD, lambda m: m.rectangle((.25 * k, .16 * k, .38 * k, 1.92 * k), fill=255), line=5); poly(im, k, (56, 66, 156), [(.3, .3), (1.16, .38), (1.1, .9), (1.2, 1.36), (.98, 1.28), (.78, 1.4), (.34, 1.3)], .7, 1.3, 5); q = ImageDraw.Draw(im)

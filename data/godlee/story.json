@@ -82061,7 +82061,10 @@
       }
      ]
     }
-   ]
+   ],
+   "when": {
+    "not": "set.morning-cart"
+   }
   },
   {
    "id": "morning-tap",
@@ -83237,7 +83240,11 @@
      "else": [
       {
        "say": "",
-       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+       "text": "A sun cut in the stone. There's another just like it across the hall, and a line of tiles joins the two."
+      },
+      {
+       "say": "rhea",
+       "text": "\"So they work as a pair. Both alight, or nothing.\""
       }
      ]
     }
@@ -83269,7 +83276,11 @@
      "else": [
       {
        "say": "",
-       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+       "text": "A sun cut in the stone. There's another just like it across the hall, and a line of tiles joins the two."
+      },
+      {
+       "say": "rhea",
+       "text": "\"So they work as a pair. Both alight, or nothing.\""
       }
      ]
     }
@@ -84335,7 +84346,7 @@
        "do": [
         {
          "say": "",
-         "text": "\"The kitten climbs up Lee's leg, over his belt, and into his pocket, and turns round until it fits.\""
+         "text": "The kitten climbs up Lee's leg, over his belt, and into his pocket, and turns round until it fits."
         },
         {
          "kith": {
@@ -117167,7 +117178,7 @@
     },
     {
      "say": "",
-     "text": "Something comes whirring round the corner. It's a silver beetle, going flat out. There's a cat on it. The cat is steering by the ears. Beetles haven't got ears."
+     "text": "Something comes whirring round the corner. It's a silver beetle, going flat out. There's a cat on it. The cat is steering by the ears. THIS beetle hasn't got ears."
     },
     {
      "if": {
@@ -142027,16 +142038,17 @@
     "look": {
      "x": 26,
      "y": 16,
-     "secs": 1.5
+     "secs": 1.5,
+     "stay": true
     }
    },
    {
     "say": "",
-    "text": "Down, along, up, and back: her own light goes all the way round the hall and falls on her own feathers."
+    "text": "Down, along, up, and back: her own light has gone all the way round the hall, and come home to her own feathers."
    },
    {
     "say": "",
-    "text": "She goes still. The blaze sinks, and sinks, until you can look straight at her. Every feather is a sliver of mirror. In every sliver there's a tiny Lee."
+    "text": "And the blaze has gone, as a lamp does when the morning comes. Now you can look straight at her. Every feather is a sliver of mirror. In every sliver there's a tiny Lee."
    },
    {
     "say": "rhea",
