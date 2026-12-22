@@ -47,7 +47,7 @@ SPOTS = [
     ("gl-frostmoor", "snow", 15, ["snow-strider", "fog-reedcat"], "gl-spar6"), ("gl-frozenlake", "snow", 15, ["plateau-ironback", "cliff-bellower"], "gl-spar6"),
     ("gl-underroot", "forest", 17, ["dusk-gloamer", "spire-loper"], "gl-spar6"),
 ]
-PIN = {}  # map: (x, y), where a town wants its rustling spot to be
+PIN = {"gl-puddlebrook": (18, 7)}  # Lee's first catch is on open grass, not behind the cottage roof (critter audit 14). map: (x, y), where a town wants its rustling spot to be
 PLACED = PIN  # the volcano's name for the same thing
 FOE_AT = [[168, 96], [196, 120], [224, 102]]
 
@@ -175,7 +175,7 @@ def add(G):
                              at=FOE_AT[j], hp=14 + 4 * level, kith=True, level=level, species=k["species"], temperament=k["temper"]))
         bid = f"gl-wild-{m[3:]}"
         battles[bid] = dict(id=bid, name=f"Wild critters: {a['name'].lower()}s and a {b['name'].lower()}", backdrop=backdrop,
-                            intro=["Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."],
+                            intro=["Wild critters! Lee's Soft whistle (on the Team tab) calms one. A calm critter may make friends after the fight."],
                             won="The critters settle down", lost="The critters scatter", units=[*allies, *foes])
         S[f"wild.{m[3:]}"] = [
             n(f"Something rustles. A {a['name'].lower()}? Something small is watching Lee."),

@@ -14,6 +14,8 @@ import type { BattleDef, UnitDef } from "../battle/rules";
 import { critterLook, critterSkills } from "../edition/company";
 import { FITTINGS } from "../gear/weapons";
 import { ITEMS } from "../gear/items";
+/** "Clicker, Bramble and Ember" */
+export const names = (xs: { name: string }[]): string => new Intl.ListFormat("en-GB").format(xs.map((x) => x.name));
 
 type Flags = Record<string, boolean | number | string>;
 export interface Foe { species: string; level: number; name: string; }
@@ -84,7 +86,7 @@ export function roundBattle(t: Tourney, round: number, team: Kith[], rng: () => 
   const last = round === t.rounds.length - 1;
   return {
     id: `tourney-${t.id}-${round}`, name: `${t.name}: ${r.name.toLowerCase()}`, backdrop: GODLEE ? ({ cloudspire: "scree", clanghammer: "scree", emberglen: "fire", frostmoor: "snow" } as Record<string, string>)[t.land] ?? "meadow" : t.land === "millcities" ? "road" : t.land === "north" ? "snow" : "meadow",
-    intro: [`${t.name}, ${r.name.toLowerCase()}. ${r.foes.map((x) => x.name).join(" and ")} come${r.foes.length > 1 ? "" : "s"} into the ring.`,
+    intro: [`${t.name}, ${r.name.toLowerCase()}. ${names(r.foes)} come${r.foes.length > 1 ? "" : "s"} into the ring.`,
       round === 0 ? GODLEE ? "Only critters in the ring: Lee calls the moves from behind the rope. Run away, and he's out of the contest." : "Your kith fight for themselves here; no handler steps over the rope. Run, and you forfeit." : last ? "Win this and the rank is yours." : "What's left of their strength carries into the next round."],
     units: [...team.slice(0, 3).map((k, i) => kithUnit(k, ALLY_AT[i])), ...foes],
     ...(t.tough ? { tough: t.tough, noRout: true } : {}),
@@ -98,7 +100,7 @@ export function champions(f: Flags, t: Tourney, team: Kith[]): { coin: number; l
   f[`won.tourney.${t.id}`] = true;
   const lines: string[] = [];
   for (const k of team) { f[`krank.${k.id}`] = Math.max(kithRank(f, k.id), t.gives); }
-  lines.push(`${team.map((k) => k.name).join(" and ")} ${team.length > 1 ? "are" : "is"} ${rankName(t.gives)}-ranked now.`);
+  lines.push(`${names(team)} ${team.length > 1 ? "are" : "is"} ${rankName(t.gives)}-ranked now.`);
   const coin = first ? t.prize.coin : Math.round(t.prize.coin / 3);
   lines.push(`The purse: ${coin} coin.`);
   const thing = first ? t.prize.fitting ?? t.prize.item : undefined;

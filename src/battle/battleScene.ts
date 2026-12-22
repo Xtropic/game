@@ -329,7 +329,7 @@ export class BattleScene implements Scene {
     const council = all.filter((k) => kindOf(k) === "council");
     const items = all.filter((k) => !council.includes(k) && this.s.pack[k] !== undefined && kindOf(k) === "heal"); // salves and bandages from the pack
     const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k) && !council.includes(k) && !items.includes(k));
-    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE && !this.charleeIn() ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
+    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
   }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };
@@ -354,10 +354,12 @@ export class BattleScene implements Scene {
   private teamOn(): boolean { const hero = this.s.spark?.hero ?? "rhea"; return this.charleeIn() || this.s.units.some((x) => x.bonded === hero && x.species && x.id !== "ash" && !x.gone); }
   /** Whether Charlee is in this fight (he runs in only when Lee is in trouble). */
   private charleeIn(): boolean { const c = this.s.units.find((x) => x.id === "ash"); return !!c && !c.benched && !c.gone; }
+  /** Whether Lee still has a wild critter to calm here (the whistle tip is the only one until he has). */
+  private calming(): boolean { const lee = this.s.units.find((x) => x.id === (this.s.spark?.hero ?? "rhea")); return GODLEE && !!lee && skillsFor(this.s, lee, this.book).includes("gl.whistle") && this.s.units.some((x) => x.side === "foe" && x.species) && !this.s.units.some((x) => x.calmed); }
   /** The hands-on lesson the first time Lee (or a friend) has an equipped critter in a fight: order its move. */
   private petTip(u: Unit | null | undefined): string | undefined {
     if (!GODLEE || !this.opts.petCoach || !u || this.mode !== "menu") return undefined;
-    const pet = kithsOf(this.s, u).find((x) => x.species && x.id !== "ash"); if (!pet) return undefined;
+    const pet = kithsOf(this.s, u).find((x) => x.species && x.id !== "ash"); if (!pet || this.coachLine() || this.calming()) return undefined; // one tip at a time: the boxed one, and the whistle lesson, go first
     const onPet = this.groups(u)[this.group]?.name === pet.name;
     return onPet ? `Try it: pick one of ${pet.name}'s moves and press ${keyFor("confirm")}. ${pet.name} makes it, much harder than when it joins in by itself.` : `Try it: press Right until the ${pet.name} tab, to order ${pet.name}'s own moves!`;
   }
@@ -680,6 +682,7 @@ export class BattleScene implements Scene {
   /** The line for now: "Press Left or Right" first if what it asks for is in another move group. */
   private coachLine(): string {
     const c = this.def.coach, s = this.s, u = acting(s), f = this.game.flags;
+    if (this.mode === "over") return this.easier() ? `Too tough? Press ${keyFor("cancel")} for gentler fights (Story). Menu > Settings changes it back.` : "";
     if (this.qte) return (this.qte.mode === "hit" ? c?.hit : this.qte.mode === "brace" ? c?.brace : undefined) ?? "";
     if (this.mode === "busy") return (s.phase === "foe" ? c?.brace : s.phase === "ally" ? c?.hit : undefined) ?? ""; // up before the ring, so there's time to read it
     if (!u || u.side !== "ally" || this.autoBattle || (this.mode !== "menu" && this.mode !== "target")) return "";
@@ -696,6 +699,7 @@ export class BattleScene implements Scene {
       if (this.def.pack && !given.length && c.run) return steer(["run"], c.run);
     }
     if (this.rescueTip) return `${PARTNER} took that blow for you, but he can only do it once a fight! Heal up, or finish them fast.`;
+    if (all.includes("gl.whistle") && this.calming()) return steer(["gl.whistle"], "Pick Soft whistle to calm a critter, then it may make friends."); // the one tip that matters here, until one is calm
     if (GODLEE) {
       const first: [string, (k: string) => boolean, (name: string) => string][] = [
         ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER} has raced in to help! Pick ${nm}.`],
@@ -822,7 +826,7 @@ export class BattleScene implements Scene {
         else if (inp.wasPressed("confirm") && ts.length) this.choice = { skill: ks[this.cursor], target: ts[Math.min(this.tcursor, ts.length - 1)].id };
       }
     } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); this.done();
-      this.addFx({ kind: "grade", x: CW / 2, y: 45, text: "Story fights are on: gentler from now", col: "#cfe8b0", dur: 3.4, size: 7 }); return; }
+      this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Story fights are on: gentler from now", col: "#cfe8b0", dur: 3.4, size: 7 }); return; }
     else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
 
     // the battle speed setting hurries the animations along, but never a timing ring
@@ -940,7 +944,7 @@ export class BattleScene implements Scene {
     // meters along the top (and everything after) sit still while the camera leans in
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (GODLEE && !this.teamOn()) { /* no critter beside Lee and no Charlee yet: no TEAM bar */ } else if (GODLEE) { textFX(g, "TEAM", 17, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 4.5); barFX(g, 30, 6, 38, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2); } else textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); if (!GODLEE) barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
-    if (s.phase !== "won" && !s.def.noRout && !(GODLEE && s.def.boss)) { textFX(g, "NERVE", 198, 7, "#d8c8a0", 5); barFX(g, 210, 6, 40, s.resolve / 100, "#d06a5a", 2); }
+    if (s.phase !== "won" && !s.def.noRout && !(GODLEE && s.def.boss)) { const ny = this.inset.y ? 13 : 7; textFX(g, "NERVE", 198, ny, "#d8c8a0", 5); barFX(g, 210, ny - 1, 40, s.resolve / 100, "#d06a5a", 2); }
     if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (this.impact) { const c = this.cam, z = c.z, cx = Math.max(CW / 2 / z, Math.min(CW - CW / 2 / z, c.x)), cy = Math.max(CH / 2 / z, Math.min(CH - CH / 2 / z, c.y)); drawImpact(g, this.cv.width, this.cv.height, ((this.impact.x - cx) * z + CW / 2) * k, ((this.impact.y - cy) * z + CH / 2) * k, this.impact.t, this.impact.col); }
@@ -1008,10 +1012,11 @@ export class BattleScene implements Scene {
       else if (!a.bonded) { const f = (s.focus[a.id] ?? 0) / FOCUS_FULL; p.roundRect(bx, yy + 16, bw, 3, 1.5).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 3, 1.5).fill({ color: f >= 1 ? 0xffd060 : 0x8ab0d0 }); }
     });
     for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
-    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Team move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
+    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     if (!GODLEE || this.teamOn()) p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0 && (!GODLEE || this.teamOn())) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor(GODLEE && padState.used ? "menu" : "guide")}: guide`}`;
+    if (this.inset.y) { this.cmdNote.style.wordWrapWidth = this.hint.x - this.hint.width - this.cmdNote.x - 24; this.cmdNote.y = this.hint.y + this.hint.height - this.cmdNote.height; } // the note fills the line up to the hints; a longer one grows upwards
   }
 
   private hpText: Text[] = [];

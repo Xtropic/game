@@ -144,9 +144,9 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Moving", text: "Stick or arrows: walk. {run}: run. {confirm}: talk or look. Follow the gold needle.",
       touch: "Tilt or drag on the left to walk. Tap A to talk. Follow the gold needle.",
       pad: "Left stick: walk. RT: run. A: talk. Follow the gold needle." },
-    { head: "Handy keys", padHead: "Handy buttons", text: "{menu}: menu. {guide}: this Guide. {notes}: notebook. Q: Charlee sniffs about.",
+    { head: "Handy keys", padHead: "Handy buttons", text: "{menu}: menu. {guide}: this Guide. {notes}: notebook. Q: Charlee sniffs, or Lee dances.",
       touchHead: "Handy buttons", touch: "Menu: everything. Guide: this Guide. B: back.",
-      pad: "Menu: menu. LB: notebook. X: Charlee sniffs about. B: back." },
+      pad: "Menu: menu. LB: notebook. X: Charlee sniffs, or Lee dances. B: back." },
     { head: "On Xbox", text: "In Edge, hold Menu and pick Use game controls. Settings > Screen size makes text bigger." },
     { head: "Saving", text: "The game saves itself on every new map and after fights. Menu > Save has 3 slots too." },
   ] },
@@ -164,7 +164,8 @@ const GL_TOPICS: GuideTopic[] = [
   ] },
   { id: "kithcall", group: "Battles", title: "Charlee and the team move", pages: [
     { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and once a fight he jumps in front of the blow that would knock Lee out." },
-    { head: "Compatibility", text: "Everyone gets on best with one kind of critter. Fighting side by side adds more, and good friends hit harder. See the ledger's Equip page." },
+    { head: "Compatibility", text: "Everyone gets on best with one kind of critter. Fighting side by side adds more, and good friends hit harder. Only a favourite kind can become great friends (80% or more). See the ledger's Equip page." },
+    { head: "More critters, tougher fights", text: "Each equipped critter makes foes tougher: more health and harder hits. But time your presses well and your critters hit harder and help you block. Good timing wins!" },
     { head: "TEAM", text: "Good hits fill TEAM. At 40, your critter can do its big team move." },
     { head: "Sniff", text: "Out exploring, press X (or Q) and Charlee sniffs out treasure and hiding critters nearby." },
   ] },
@@ -189,6 +190,8 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Coin", more: true, text: "Fights give coin. So does each science question Lee gets right first time (a Brain Spark): 10 coin." },
     { head: "The wrench", more: true, text: "Traders upgrade it in order: Tuned, Turbo, then Master. At Master, pick a Gear Spinner (tougher) or a Spark Wrench (harder hits). Missed one? Later traders can do it too." },
     { head: "Council call", more: true, text: "Everyone on the Lantern Council can help, once a fight. Find the Council group with left and right, then pick who to call." },
+    { head: "Recruits", more: true, text: "Council members, friends Lee has helped and people he asks can all join the lighthouse. Menu > Party picks two friends to travel with Lee, and equips critters to him and to them." },
+    { head: "The lighthouse works", more: true, text: "Nan's ledger by the cottage door builds things: a workshop, a watchtower, a training yard, a critter kennel, a council hall, a herb garden and Ami's dock. Each costs coin and needs enough recruits." },
   ] },
   // the hands-on tutorials end on these (Nan's ledger, the Kingdom page, the army drill)
   { id: "thornwick", group: "Your company", title: "Nan's ledger", pages: [

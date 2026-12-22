@@ -1286,11 +1286,11 @@ export class ExploreScene implements Scene, StoryHost {
       }
       const top = Math.max(...t.rounds[i].foes.map((x) => x.level));
       const fight = () => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
-        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. Your kith limp out of the ring to a little applause.` },
+        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. ${team.length === 1 ? team[0].name + " limps" : "Your kith limp"} out of the ring to a little applause.` },
           ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
       if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
         const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
-        setTimeout(() => { const news = rivalNews(String(this.flags.stage ?? "")); this.runner.run([...rival("before"), ...(news ? [{ say: t.rival!.who, text: news }] : [])]); wait(); }, 600);
+        setTimeout(() => { const news = rivalNews(String(this.flags.stage ?? "")); const said = rival("before"); this.runner.run([...said.slice(0, -1), ...(news ? [{ say: t.rival!.who, text: news }] : []), ...said.slice(-1)]); wait(); }, 600);
       } else setTimeout(fight, i ? 600 : 200);
     };
     round(0);

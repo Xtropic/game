@@ -1130,5 +1130,35 @@
   "file": "gl-coralnewt.webp",
   "rig": "beast",
   "h": 26
+ },
+ "heir-bell-bearer": {
+  "file": "heir-bell-bearer.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "heir-first-light": {
+  "file": "heir-first-light.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "heir-first-loftbuck": {
+  "file": "heir-first-loftbuck.webp",
+  "rig": "beast",
+  "h": 40,
+  "left": true
+ },
+ "heir-salt-king": {
+  "file": "heir-salt-king.webp",
+  "rig": "beast",
+  "h": 40,
+  "left": true
+ },
+ "hearthbull": {
+  "file": "hearthbull.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
  }
 }
