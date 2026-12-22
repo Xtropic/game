@@ -1,0 +1,13 @@
+// Photographs the older places in the moments that change how they look (test-results/oldlook), and fails on any page error.
+const all = ["workshop", "tower", "kennel", "garden", "hall", "dock"].map((b) => [`hq.${b}1`, true]).concat(["root", "mayor", "nan", "panic", "clatter", "brakk", "snooze"].map((c) => [`chair.${c}`, true]));
+const built = { stage: "g40", light: "day", ...Object.fromEntries(all) }, ln2 = { stage: "g108", light: "night", glWellBroken: false }, ash = { stage: "g31", light: "ash" };
+process.env.SHOTS = JSON.stringify([
+  ["home-middle", "gl-lighthouse", 14, 10, built], ["home-kennel", "gl-lighthouse", 6, 13, {}], ["home-hall", "gl-lighthouse", 14, 14, {}], ["home-workshop", "gl-lighthouse", 25, 9, {}], ["home-garden", "gl-lighthouse", 22, 4, {}], ["home-jetty", "gl-lighthouse", 16, 16, {}],
+  ["brook-grans", "gl-brookside", 8, 7, {}], ["brook-mill", "gl-brookside", 20, 6, {}], ["brook-allotment", "gl-brookside", 7, 13, {}], ["brook-log", "gl-brookside", 25, 8, {}], ["brook-clearing", "gl-brookside", 26, 14, {}],
+  ["harbour-market", "gl-harbour", 25, 5, {}], ["harbour-east", "gl-harbour", 30, 7, {}], ["reef-hut", "gl-skyreef", 15, 7, {}], ["lamproom", "gl-lamproom", 9, 4, {}], ["springcave", "gl-springcave", 7, 7, {}],
+  ["grey-room1", "gl-in-grey1", 4, 3, ash], ["grey-room4", "gl-in-grey4", 4, 3, {}], ["grey-room1-after", "gl-in-grey1", 4, 3, { stage: "g34", light: "day" }],
+  ["road-mound", "gl-eastroad", 30, 6, { stage: "g82", light: "day" }], ["gloam-hall", "gl-gloam", 12, 9, { stage: "g95", light: "day" }], ["gloam-keep", "gl-gloam", 28, 12, {}], ["doors-cages", "gl-doors", 17, 4, {}],
+  ["night1", "gl-puddlebrook", 16, 13, { stage: "g3", light: "night" }], ["night2-before", "gl-puddlebrook", 16, 13, ln2], ["night2-lit", "gl-puddlebrook", 16, 13, { glBertramLit: true }], ["night2-orla", "gl-puddlebrook", 14, 16, {}],
+  ["spiretop", "gl-spiretop", 7, 7, { stage: "g103", light: "night" }],
+]);
+process.env.OUT = "test-results/oldlook"; await import("./shots.mjs");
