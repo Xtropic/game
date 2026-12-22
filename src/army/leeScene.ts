@@ -131,7 +131,7 @@ export class LeeArmyScene extends ArmyScene {
     if (!live(this.s, "ours").some((c) => c.id === this.sel)) this.sel = live(this.s, "ours")[0]?.id ?? null;
     this.fightTick -= dt * this.speed; if (this.fightTick <= 0 && live(this.s).some((c) => c.engaged > 0.5)) { this.fightTick = 0.55; sfx.swing(); }
     if (this.s.over && this.step()) { this.s.over = null; this.key = ""; } // the drill isn't done till every step is
-    if (this.s.over) { this.phase = "over"; this.overAt = this.clock; this.focus = -1; this.key = ""; this.banner?.text.destroy(); this.banner = undefined; if (this.s.over === "won") sfx.join(); else sfx.miss(); }
+    if (this.s.over) { this.phase = "over"; this.overAt = this.clock; this.focus = -1; this.spots = []; this.key = ""; this.banner?.text.destroy(); this.banner = undefined; if (this.s.over === "won") sfx.join(); else sfx.miss(); }
   }
   /** The council and the result: move between the buttons, A presses, X the other thing a row can do. */
   private menu(): void {
@@ -145,14 +145,14 @@ export class LeeArmyScene extends ArmyScene {
     this.spots.forEach((o, i) => { if (i === this.focus) return; const dx = o.x + o.w / 2 - f.x - f.w / 2, dy = o.y + o.h / 2 - f.y - f.h / 2, on = dx * v[0] + dy * v[1], off = Math.abs(dx * v[1]) + Math.abs(dy * v[0]); if (on > 4 && on + off * 0.6 < bd) { bd = on + off * 0.6; best = i; } });
     if (best >= 0) { this.focus = best; sfx.bump(); this.key = ""; }
   }
-  protected override next(): void { this.introAt++; if (this.introAt >= this.def.intro.length) { this.phase = "council"; this.focus = -1; } this.key = ""; sfx.bump(); }
+  protected override next(): void { this.introAt++; if (this.introAt >= this.def.intro.length) { this.phase = "council"; this.focus = -1; this.spots = []; } this.key = ""; sfx.bump(); }
   /** To the field (the browser tests call this too). */
   protected override toField(): void {
     this.clear(); this.s = this.build(); this.phase = "field"; this.sel = this.def.ours[0].id; this.paused = false; this.speed = 1; this.key = ""; this.stepNo = 0;
     const c = this.s.cos.find((q) => q.id === this.sel); this.cur = { x: c?.x ?? 0, y: c?.y ?? 0, on: !device.taps };
     sfx.count(true); if (!this.def.coach) this.shout(this.def.attack ? "Break them all!" : "Hold them off!", GOLD);
   }
-  private again(): void { this.clear(); this.phase = "council"; this.focus = -1; this.s = this.build(); this.key = ""; sfx.choose(); }
+  private again(): void { this.clear(); this.phase = "council"; this.focus = -1; this.spots = []; this.s = this.build(); this.key = ""; sfx.choose(); }
   private clear(): void {
     for (const b of this.bits) b.text?.destroy();
     for (const m of [this.figures, this.names]) { for (const x of m.values()) x.destroy(); m.clear(); }

@@ -145,7 +145,7 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   f["kd.day"] = num(f, "kd.day") + 1;
   const mine = REALMS.filter((r) => owner(f, r.id) === "lee");
   const income = Math.round(mine.reduce((n, r) => n + r.income, 0) * (f["have.tr-lamp"] ? 1.25 : 1));
-  if (income) { coin += income; lines.push(`The realms send ${income} coin.`); }
+  if (income) { coin += income; lines.push(`Lee's regions send ${income} coin.`); }
   // regions Lee took must be held: too few walls and no strong guard, and their people grumble, then rise up
   for (const r of mine) {
     const nd = need(f, r.id); if (!nd) continue;
@@ -181,7 +181,7 @@ export function siegeResult(f: Flags, m: March, officer: (id: string) => Attrs |
   if (d >= a) return `${REALM[m.to].name} held! The Armada from ${REALM[m.from].name} gave up and went home.`;
   if (m.to === "lighthouse") { f["kd.wall.lighthouse"] = Math.max(0, wallOf(f, "lighthouse") - 1); return "The Armada broke through at the lighthouse and pulled down a wall before everyone drove them off. Build it again, or put a stronger friend on guard."; }
   f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`]; delete f[`kd.was.${m.to}`];
-  return `${REALM[m.to].name} has fallen to the Armada. March on it from a realm next to it to win it back.`;
+  return `${REALM[m.to].name} has fallen to the Armada. March on it to win it back.`;
 }
 
 /** Lee leads the battle himself: the result of the army battle decides it. */
@@ -198,7 +198,7 @@ export function attackResult(f: Flags, id: string, won: boolean): { coin: number
   const r = REALM[id], o = owner(f, id), betray = canBetray(f, id);
   if (betray) { f[`kd.broken.${r.land}`] = true; delete f[`kd.rift.${r.land}`]; } // marching on a friend breaks the alliance, win or lose
   const broke = betray ? ` ${LANDS[r.land]} will not stand with Lee now.` : "";
-  if (!won) return { coin: 0, line: `The attack on ${r.name} failed. Everyone gets home safely.${broke}${betray ? "" : " Try again with walls behind you and a stronger officer."}` };
+  if (!won) return { coin: 0, line: `The attack on ${r.name} failed. Everyone gets home safely.${broke}${betray ? "" : " Try again: lead it yourself, or send a stronger friend."}` };
   f[`kd.own.${id}`] = "lee"; f[`kd.was.${id}`] = betray ? "rival" : o; f[`kd.taken.${id}`] = num(f, "kd.day"); delete f[`kd.unrest.${id}`];
   const first = !f[`kd.won.${id}`]; f[`kd.won.${id}`] = true;
   const coin = first ? 40 + 10 * (r.fort ?? r.wild ?? 4) : 20;

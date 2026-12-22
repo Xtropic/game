@@ -18,7 +18,7 @@ try {
   const shot = (n) => page.screenshot({ path: `test-results/kingdom-${n}.png` });
   const ex = () => page.evaluate(() => window.__lull.explore());
   const F = () => page.evaluate(() => ({ ...window.__lull.game.flags, coin: window.__lull.game.coin }));
-  const settle = async () => { for (let i = 0; i < 40; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining && !d.fading) break; await key("Enter", 300); } };
+  const settle = async () => { for (let i = 0, quiet = 0; i < 80 && quiet < 3; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining && !d.fading) { quiet++; await page.waitForTimeout(300); } else { quiet = 0; await key("Enter", 300); } } }; // quiet three looks running: a slow machine can still be bringing the next line up
   const ledger = async (tab) => { await key("KeyL", 600); for (let i = 0; i < 8 && (await page.evaluate(() => window.__lull.game.scenes.top.base.tab)) !== tab; i++) await key("ArrowRight", 350); };
   await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g.flags, { stage: "g42", glLight: 2, "chair.nan": true, "chair.brakk": true, "chair.snooze": true, "chair.marisol": true, glNeedle: true, "recruited.founder": true }); g.coin = 600; g.giveXp("rhea", 3000); l.goto("gl-lighthouse", 14, 12); g.scenes.top.changed(); });
   await page.waitForTimeout(700); await settle();

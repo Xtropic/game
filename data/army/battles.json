@@ -3622,10 +3622,10 @@
     "y": "yard"
    },
    "simple": true,
-   "name": "Defend the realm",
+   "name": "Defend the region",
    "hold": 130,
    "intro": [
-    "The Grey Armada has marched on the realm. Its home guard is on the wall.",
+    "The Grey Armada has marched on the region. Its home guard is on the wall.",
     "Pick a company, then send it somewhere or at an enemy. Hold on till dark, and be the side that's doing better!"
    ],
    "terrain": [
@@ -3889,7 +3889,7 @@
     {
      "id": "bells",
      "name": "Ring every bell",
-     "text": "Every bell in the realm rings at once. The troopers come on rattled.",
+     "text": "Every bell for miles rings at once, and everyone on the wall stands up a bit straighter.",
      "opinions": {
       "hero": "\"Sound is just air wobbling. Loud air wobbling.\""
      },
@@ -3904,8 +3904,8 @@
    ],
    "won": "The Armada falls back",
    "lost": "The Armada is through the gate",
-   "wonNote": "The realm holds.",
-   "lostNote": "The realm falls to the Armada."
+   "wonNote": "The region holds.",
+   "lostNote": "The region falls to the Armada."
   },
   "gl-assault": {
    "id": "gl-assault",

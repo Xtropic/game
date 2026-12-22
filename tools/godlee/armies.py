@@ -191,8 +191,8 @@ ARMIES = {
     ),
     "gl-defend": dict(
         simple=True,
-        name="Defend the realm", hold=130,
-        intro=["The Grey Armada has marched on the realm. Its home guard is on the wall.",
+        name="Defend the region", hold=130,
+        intro=["The Grey Armada has marched on the region. Its home guard is on the wall.",
                "Pick a company, then send it somewhere or at an enemy. Hold on till dark, and be the side that's doing better!"],
         terrain=None, field=(32, 20, realm_field),
         commander=dict(name="An Armada captain", cast="warden", level=8),
@@ -210,11 +210,11 @@ ARMIES = {
             dict(when="half", note="When the attack stalls, the pikes push for the gate.", orders=[dict(company="k-pikes", to=[15.5, 4.5])]),
         ],
         stratagems=[
-            dict(id="bells", name="Ring every bell", text="Every bell in the realm rings at once. The troopers come on rattled.",
+            dict(id="bells", name="Ring every bell", text="Every bell for miles rings at once, and everyone on the wall stands up a bit straighter.",
                  opinions={"hero": "\"Sound is just air wobbling. Loud air wobbling.\""}, effect=power("cheer")),
         ],
         won="The Armada falls back", lost="The Armada is through the gate",
-        wonNote="The realm holds.", lostNote="The realm falls to the Armada.",
+        wonNote="The region holds.", lostNote="The region falls to the Armada.",
     ),
     "gl-assault": dict(
         simple=True, limit=300,
