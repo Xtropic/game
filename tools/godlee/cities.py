@@ -354,6 +354,7 @@ class City:
         if when: start = [iff(when, start, C.lines(cid, list(wait)))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
         if needs: a["talk"] = [iff({"flag": needs}, a["talk"], plain)]
+        a["talk"] = [iff({"flag": f"kd.broken.{C.landid}", "not": q(1)}, [G["say"](cid, C.coldlines[len(id) % len(C.coldlines)])], a["talk"])]  # nobody asks a favour of someone who marched on their land
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}
         C.quests.append(dict(id=id, name=name, giver=a["id"], steps=[s["todo"] for s in steps], **({"needs": needs} if needs else {}))); C.where = getattr(C, "where", {}); C.where[id] = (gname, a["map"])
 
@@ -426,7 +427,7 @@ def finish(G):
         for to, ways in C.guides.items():
             for at in G["goals"].values():
                 if to in at: [at.setdefault(m, list(xy)) for m, xy in ways.items()]
-        for q in C.quests: who, m = C.where[q["id"]]; d[q["id"]] = dict(name=who, where=json.load(open(os.path.join(MAPS, m + ".json")))["name"], steps=q["steps"], city=True)
+        for q in C.quests: who, m = C.where[q["id"]]; m = next((C.doors[r][0] for r, v in C.rooms.items() if v[0] == m), m); d[q["id"]] = dict(name=who, where=json.load(open(os.path.join(MAPS, m + ".json")))["name"], steps=q["steps"], city=True)
     with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
 
 

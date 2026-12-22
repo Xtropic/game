@@ -1474,6 +1474,7 @@ export class ExploreScene implements Scene, StoryHost {
   private tileKey(): string { const [tx, ty] = this.feetTile(); return `${this.map.file.id}:${tx},${ty}`; }
   /** Where the goal needle points (worked out when the story changes, not every frame). */
   private goal: [number, number] | null = null;
+  private lift = 0;
   private objBack = new Graphics();
   /** Glowing paw prints from Lee's feet towards what Charlee smells: they appear one by one, then fade. */
   private drawPaws(): void {
@@ -1910,11 +1911,14 @@ export class ExploreScene implements Scene, StoryHost {
     }
     const rb = this.roomBox();
     const cx = rb && rb.w <= vw + 1 ? rb.x + (rb.w - vw) / 2 : (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
-    const cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - (this.map.file.lift ?? 0) * TILE - vh / 2))) - ap.y;
+    let cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - (this.map.file.lift ?? 0) * TILE - vh / 2))) - ap.y;
+    const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
+    // something very tall (a geyser going off): the view slides up to show it, and back down after. "view.up" is in tiles
+    this.lift += (Number(this.flags["view.up"] ?? 0) * TILE - this.lift) * Math.min(1, airDt * 3); if (Math.abs(this.lift) < 0.05) this.lift = 0;
+    cy = Math.max(Math.min(cy, -ap.y), cy - this.lift);
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
     this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom); if (this.jolt > 0) { this.jolt -= 1 / 60; this.world.y += Math.round(Math.sin(this.jolt * 70) * this.jolt * 14); }
-    const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
     const in3d = this.render3d(airDt, t);
     if (!in3d) this.atmos.update(airDt, t, this.game.app.renderer, p, { x: cx, y: cy, w: vw, h: vh });
     // Thornwick's ledger: a sign over Dorrit's crates, bobbing, so nobody has to hunt for it
