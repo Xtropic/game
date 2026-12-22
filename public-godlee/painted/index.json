@@ -3739,9 +3739,9 @@
   ],
   "S": 1,
   "ground": "ground.webp",
-  "fronts": "fronts.json",
   "apron": 3,
-  "interim": true
+  "interim": true,
+  "fronts": "fronts.json"
  },
  "gl-frozenlake": {
   "dir": "frozenlake/",
