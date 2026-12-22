@@ -19,14 +19,14 @@
   "---____e______________L_________________--",
   "---______L_______L_____________LL_______--",
   "---_________________L___________________--",
-  "---___L____L_______________________L_____-",
+  "---___L____L__________________L______L___-",
   "---______________________________________-",
-  "---LLLLL___LLLLLLLLLLLLLLLLLLL___LLLLLL__-",
-  "---LLLLL___LLLLLLLLLLLLLLLLLLL___LLLLLL__-",
+  "---LLLLL___LLLLLLLLLLLLLLLLLLL___LLLLLLLL-",
+  "---LLLLL___LLLLLLLLLLLLLLLLLLL___LLLLLLLL-",
   "---___________________L_______L__________-",
   "---_________________________________L____-",
   "---______________________________________-",
-  "---_________L_______L_________L_________--",
+  "---_________L______L_____L_______LLL____--",
   "---__L__________________________________--",
   "---______________________L________LL____--",
   "---____LLLLL___________________________---",
@@ -108,10 +108,40 @@
      11
     ]
    ]
+  },
+  {
+   "when": {
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     33,
+     5,
+     34,
+     11
+    ]
+   ]
   }
  ],
  "lights": [],
  "aims": [
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
+     "countess.knocked"
+    ],
+    "not": "countess.done"
+   },
+   "text": "Down the hatch, back to the ballroom! Bootle has to hear what the Captain was really saying.",
+   "at": [
+    7,
+    8
+   ]
+  },
   {
    "when": {
     "flag": [
@@ -147,8 +177,8 @@
    },
    "text": "Get across to the front of the deck. The cargo slides whichever way she leans!",
    "at": [
-    31,
-    11
+    36,
+    9
    ]
   }
  ],

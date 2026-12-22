@@ -1186,5 +1186,11 @@
   "file": "mm-dustling.webp",
   "rig": "beast",
   "h": 30
+ },
+ "gl-tingull": {
+  "file": "gl-tingull.webp",
+  "rig": "beast",
+  "h": 60,
+  "left": true
  }
 }
