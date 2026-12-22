@@ -59,6 +59,7 @@ import { BasePanel } from "../ui/basePanel";
 import { TrainingScene } from "../ui/trainingScene";
 import { DerbyScene } from "../ui/derbyScene";
 import { LeafScene, LightScene, PottleScene, ShadowScene, WhyScene } from "../ui/miniScenes";
+import { CraneScene } from "../ui/craneScene";
 import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
@@ -361,7 +362,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.ground.texture?.destroy(true);
     this.ground.texture = pixelTexture(bakeMap(this.map, { burnt: id === "larkfold" && !!this.flags.ash }));
     this.setPainted(id);
-    this.trail = []; this.steam.clear(); this.hp = 100; this.zonesIn.clear(); this.settle = true;
+    this.runaways.clear(); this.trail = []; this.steam.clear(); this.hp = 100; this.zonesIn.clear(); this.settle = true;
     this.regionNow = this.currentRegion();
     if ((file.world || (from !== id && !inRoom(from) && CITY_MAPS.has(id))) && this.game?.flags) this.showBanner(file.name); // each quarter of a city says its name as Lee walks in
     if (this.regionNow && this.game?.flags && REGIONS[this.regionNow]?.kind === "hidden") this.enterRegion(this.regionNow); // arriving straight into a hidden land finds it
@@ -457,8 +458,9 @@ export class ExploreScene implements Scene, StoryHost {
     for (const t of this.shopSigns) t.destroy(); this.shopSigns = [];
     const staged = new Set<string>(); // party members a scene has placed somewhere on this map (brannoc-dawn): their follower steps aside
     for (const a0 of [...this.story.actors, ...this.findActors()]) {
-      const a = placed(a0, this.flags);
-      if (a.map !== this.map.file.id || !holds(a.when, this.where())) continue;
+      const a1 = placed(a0, this.flags);
+      if (a1.map !== this.map.file.id || !holds(a1.when, this.where())) continue;
+      const a = a1.flee ? { ...a1, ...this.runaway(a1).at } : a1;
       if (this.followers.some((f) => f.id === a.id)) continue;
       staged.add(a.id.split("-")[0]);
       const frames = this.sheet(a.look === "glint" ? "elder" : a.look);
@@ -665,6 +667,7 @@ export class ExploreScene implements Scene, StoryHost {
       return;
     }
     if (id === "leaves") { this.game.scenes.push(new LeafScene(this.rng, (n) => { this.flags.glLeaves = n; done(); })); return; }
+    if (id === "crane") { this.game.scenes.push(new CraneScene((won) => { if (won) this.flags["won.crane"] = true; done(); })); return; }
     const game = MINIGAMES.find((m) => m.id === id);
     if (!game) { done(); return; }
     const best = Number(this.flags[`rank.${id}`] ?? 0);
@@ -1385,7 +1388,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   private interact(): void {
     const s = this.facingActor();
-    if (s) { if (s.a.pickup) { this.dropFig(s.sprite); s.sprite.destroy(); this.shown = this.shown.filter((x) => x !== s); } this.runner.run(s.a.talk!); return; }
+    if (s) { if (s.a.pickup) { this.dropFig(s.sprite); s.sprite.destroy(); this.shown = this.shown.filter((x) => x !== s); } if (s.a.flee) this.runaway(s.a).shy = 1.8; this.runner.run(s.a.talk!); return; }
     const k = this.facingTile().kind;
     const look = this.story.looks.find((l) => l.tile === k && (!l.map || l.map === this.map.file.id) && holds(l.when, this.where()));
     if (look) this.runner.run(look.do);
@@ -1581,6 +1584,41 @@ export class ExploreScene implements Scene, StoryHost {
     this.lastTile = this.tileKey(); if (g.ride) this.refresh(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
   }
 
+  private runaways = new Map<string, { at: { x: number; y: number }; to: [number, number]; ran: number; puffed: number; shy: number; dodges: number; path: [number, number][] }>();
+  private runaway(a: Actor) { let r = this.runaways.get(a.id); if (!r) this.runaways.set(a.id, r = { at: { x: a.x, y: a.y }, to: [a.x, a.y], ran: 0, puffed: 0, shy: 0, dodges: 0, path: [] }); return r; }
+  /** Those who run away (Actor.flee): off when Lee comes near, always to the neighbouring tile furthest from him, a little slower than he runs. Cornered, they
+   *  shoot past him, twice at most; and every few seconds they stop for breath, so nobody is ever too quick to catch. Touching one starts its talk; if it still wants to run after that, it gets a head start. */
+  private runAway(dt: number): void {
+    for (const s of this.shown) {
+      const box = s.a.flee; if (!box) continue;
+      const r = this.runaway(s.a), [fx, fy] = this.feetTile(), far = Math.hypot(r.at.x - fx, r.at.y - fy);
+      if (r.shy > 0) r.shy -= dt;
+      else if (!r.path.length && Math.hypot(r.at.x * TILE + 8 - (this.player.x + 6), r.at.y * TILE + 8 - (this.player.y + 14)) < 15) { r.shy = 1.8; r.puffed = 0; r.ran = 0; if (s.a.flee) this.runaway(s.a).shy = 1.8; this.runner.run(s.a.talk!); return; }
+      if (r.puffed > 0) { r.puffed -= dt; continue; }
+      const [tx, ty] = r.to, gap = Math.hypot(tx - r.at.x, ty - r.at.y), go = dt * (r.shy > 0 || r.path.length ? 8.5 : 5);
+      if (gap > go) { r.at.x += ((tx - r.at.x) / gap) * go; r.at.y += ((ty - r.at.y) / gap) * go; r.ran += dt; }
+      else {
+        r.at.x = tx; r.at.y = ty;
+        if (r.path.length) r.to = r.path.shift()!;
+        else if (r.ran > 5 && r.shy <= 0) { r.ran = 0; r.puffed = 2.4; this.toast(`${s.a.name ?? "It"} has run out of puff. Now!`); }
+        else if (far < 5 || r.shy > 0) {
+          const open = (x: number, y: number) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && !this.map.solidAt(x, y) && !["door", "exit"].includes(this.map.kindAt(x, y) ?? "") && !this.shown.some((o) => o !== s && o.a.x === x && o.a.y === y);
+          if (r.shy <= 0 && far < 2.6 && r.dodges < 2 && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => open(tx + dx, ty + dy) && Math.hypot(tx + dx - fx, ty + dy - fy) > far + 0.2)) {
+            const from = new Map<string, [number, number] | null>([[`${tx},${ty}`, null]]), all: [number, number][] = [[tx, ty]]; // every tile it could get to: off to the far end, straight past him
+            for (const [x, y] of all) for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const k = `${x + dx},${y + dy}`; if (!from.has(k) && open(x + dx, y + dy)) { from.set(k, [x, y]); all.push([x + dx, y + dy]); } }
+            for (let at: [number, number] | null = all[Math.floor(all.length * 0.8)]; at; at = from.get(`${at[0]},${at[1]}`)!) r.path.unshift(at);
+            r.dodges++; this.sound("squeal"); this.toast("TOOT! Straight between Lee's legs!"); continue;
+          }
+          const steps = new Map<string, number>([[`${fx},${fy}`, 0]]), todo: [number, number][] = [[fx, fy]];
+          for (const [x, y] of todo) for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const k = `${x + dx},${y + dy}`; if (!steps.has(k) && open(x + dx, y + dy)) { steps.set(k, steps.get(`${x},${y}`)! + 1); todo.push([x + dx, y + dy]); } }
+          let best = steps.get(`${tx},${ty}`) ?? -1;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const d = steps.get(`${tx + dx},${ty + dy}`); if (d !== undefined && d > best) { best = d; r.to = [tx + dx, ty + dy]; } }
+        }
+      }
+      s.a.x = r.at.x; s.a.y = r.at.y; this.placeActor(s.sprite, s.a);
+    }
+  }
+
   /** Actors block like walls, except notes lying on the ground. Someone the player is already standing in never blocks
    *  (a story step can put a person where he is), so he can always walk out of them. */
   private blockedByActor(x: number, y: number): boolean {
@@ -1675,6 +1713,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && this.sceneRan && !this.fading && !this.ended) { this.sceneRan = false; this.pendingAuto = true; }
     if (this.settled) { this.settled = false; this.zones(); if (this.runner.busy) return; } // God Lee: every finished scene is kept, so a reload never repeats it
     if (this.pendingAuto && !this.fading) { this.pendingAuto = false; this.save("auto"); }
+    this.runAway(dt); if (this.runner.busy) return;
     this.hazard(dt);
     if (this.runner.busy) return;
     if (this.teachNow(dt)) return;
@@ -1762,7 +1801,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.painted.update(dt, t);
       const stage = String(this.flags.stage ?? ""), lit = this.flags.light === "dusk" || this.flags.light === "night";
       this.painted.setWellBroken(!!this.flags.glWellBroken);
-      this.painted.setBuilt((k) => !!this.flags[k]); this.painted.setSome((c) => holds(c, this.where()));
+      this.painted.setBuilt((k) => (k[0] === "!" ? !this.flags[k.slice(1)] : !!this.flags[k])); this.painted.setSome((c) => holds(c, this.where())); // "!flag": there until it's set
       this.painted.setFestival(lit && ["g3", "g4", "g5", "g6", "g7", "g108"].includes(stage), lit && (stage === "g3" || stage === "g108")); // g108: the second Lantern Night
       const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
         const f = this.figFor(sp, look); if (!f) return;

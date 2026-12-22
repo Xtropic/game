@@ -17,3 +17,15 @@ For the session that owns the kit (Cloudspire). Each is on `cloud/clanghammer` i
   a city's walk on GitHub.
 
 After merging: run `python3 tools/godlee/part1.py`. Only rooms given `tables` need repainting.
+
+## Added after the first audit, all optional
+- `flee=(x0, y0, x1, y1)` on a quest step: a person or thing that runs away from Lee and has to be caught (`Actor.flee`, `runAway` in `exploreScene.ts`). `chase(id)` in
+  `tests/e2e/city.mjs` plays it.
+- `play="crane"`, `lost=[...]` on a quest step: a game to win before the step is done.
+- `m.swap(flag, x, y, w, before=, after=)` and `C.room(swaps=...)`: a picture that changes for good once Lee has done something. `m.block()` for the tiles it stands on.
+- `m.sign(x, y, lines)`: a signpost. `C.toward(top, landing, ways)`: the goal needle works in the districts and leads back to the old town.
+- `C.room(walls=("plaster", "e6d4a4"), floor="plank")`: plaster, wood, tile, stone, plate, glass or brick. With `tables=`, beds, bales and crates are drawn properly too.
+- `made/rug:<colour>-1`, `-2`, `-3`: stripes, a round one, little squares.
+- Buildings in `gloam/` ignore `roof=` (they're grey all over, so the colour stopped in a line across the windows). White and blue scraps are cleaned off `lighthouse/keeper_cottage` and `gloam/house`:
+  repaint any map that uses them.
+- **Still open, not ours:** `rc-fizz` and `rc-nasrin` are cut off above the feet in the paintings themselves.

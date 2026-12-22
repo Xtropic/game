@@ -8,9 +8,9 @@ export const BOX = { w: 10, h: 6, ox: 1, oy: 11 }; // player's collision box at 
 
 /** Whether anyone (at tile x, y) stops the player's feet moving from one spot to another. Notes on the ground don't, nor
  *  does anyone he is already standing in: without that, arriving on top of somebody would trap him for good. */
-export function blockedBy(people: { x: number; y: number; pickup?: boolean; push?: unknown }[], x: number, y: number, fromX: number, fromY: number): boolean {
+export function blockedBy(people: { x: number; y: number; pickup?: boolean; push?: unknown; flee?: unknown }[], x: number, y: number, fromX: number, fromY: number): boolean {
   return people.some((a) => {
-    if (a.pickup) return false;
+    if (a.pickup || a.flee) return false;
     if (a.push) return x < a.x * TILE + 15 && x + BOX.w > a.x * TILE + 1 && y < a.y * TILE + 15 && y + BOX.h > a.y * TILE + 1; // a crate fills its tile, so he can't brush past it
     const ax = a.x * TILE + 2 + BOX.ox, ay = a.y * TILE - 2 + BOX.oy, on = (px: number, py: number): boolean => px < ax + BOX.w && px + BOX.w > ax && py < ay + BOX.h && py + BOX.h > ay;
     return on(x, y) && !on(fromX, fromY);

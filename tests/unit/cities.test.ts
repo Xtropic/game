@@ -36,7 +36,7 @@ function talk(a: Actor, flags: Flags, pick: (label: string, i: number) => number
   const host: StoryHost = {
     where: () => ({ flags, map: a.map }), line: (_w, _n, t, done) => { said.push(t); done(); },
     choose: (_p, options, done) => { let best = 0; options.forEach((o, i) => { if (pick(o.label, i) > pick(options[best].label, best)) best = i; }); done(best); },
-    fade: (_c, done) => done(), goto: (_m, _x, _y, _f, done) => done(), battle: (_id, done) => done(), follow: () => {}, toast: () => {}, changed: () => {}, end: () => {}, pay: () => true, openPage: () => {},
+    fade: (_c, done) => done(), goto: (_m, _x, _y, _f, done) => done(), battle: (_id, done) => done(), follow: () => {}, toast: () => {}, changed: () => {}, end: () => {}, pay: () => true, openPage: () => {}, minigame: (id, done) => { flags[`won.${id}`] = true; done(); },
   };
   new StoryRunner(story, host).run(a.talk!); return said;
 }
@@ -131,6 +131,13 @@ describe("Clanghammer is a city", () => {
   it("stands on rock over a gorge, never on clouds, and says nothing of what is to come", () => {
     for (const m of [...c.maps, ...c.from]) expect(Object.values(MAPS[m].legend), m).not.toContain("cloud");
     const said = JSON.stringify(story.actors.filter((a) => c.maps.includes(a.map) || c.rooms.includes(a.map))); expect(said).not.toMatch(/Kade|Skye|Umbrax|betray|Christmas/i);
+  });
+  it("follows the grey ships as the story goes on, and gives nothing away", () => {
+    for (const id of ["clanghammer-gate", "clanghammer-telescope", "clanghammer-digger"]) {
+      const a = story.actors.find((a) => a.id === id)!, first = ["g34", "g36", "g72", "g90", "g110"].map((stage) => talk(a, { stage, glEngine: stage !== "g34" })[0]);
+      expect(new Set(first).size, id).toBe(5); expect(talk(a, { stage: "g70", glEngine: true })[0], `${id}: before the raid`).toBe(first[1]);
+    }
+    expect(JSON.stringify(story)).toContain('"clanghammer.done":true');
   });
   it("both banks of the canal can be walked, over the lock gate", () => { const seen = walk("gl-lowerworks", [15, 2]); expect(seen.has("28,16")).toBe(true); expect(seen.has("30,17")).toBe(true); });
 });
