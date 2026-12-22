@@ -144,6 +144,12 @@ def grade(a, kind, region):
     return a
 
 
+def plain(patches):
+    """The grass patches with nothing half cut off in them (the edge of a pale stone, a bit of a lamp): the plainest half."""
+    odd = lambda a: float(((a[..., 0] > 188) & (a[..., 1] > 180) & (a[..., 2] < 175)).mean())
+    return sorted(patches, key=odd)[: max(8, len(patches) // 2)]
+
+
 def quilt(H, W, patches, kind, region):
     """Fill H x W with feathered random patches."""
     acc = np.zeros((H, W, 3), np.float32); wsum = np.zeros((H, W, 1), np.float32)
@@ -418,7 +424,7 @@ def paste_cut(im, path, box, flip):
 # ---------------------------------------------------------------- one map
 def turfed(H, W, pats, turf, region, city):
     """What grows (or lies) on top of the cliffs outdoors, in this place's own colour."""
-    tex = quilt(H, W, pats.get(turf) or pats["sand"], turf, region)
+    tex = quilt(H, W, plain(pats[turf]) if turf == "grass" and len(pats.get(turf, [])) > 12 else pats.get(turf) or pats["sand"], turf, region)
     if turf in city["grade"]: c, t, mul = city["grade"][turf]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
     return tex
 
@@ -499,6 +505,7 @@ def build(mid, pats):
                                    "plank": "path", "cloud": "water", "sand": "path", "ice": "water"}.get(k, "grass")
         if src not in pats: src = "grass"
         if k == "rock" and city and city.get("edge") == "dunes" and "sand" in pats: src = "sand"  # the rim between a town and the dunes is sand, without the rock's cracks
+        if src == "grass" and city and "cave" in city and len(pats[src]) > 12: pats = {**pats, src: plain(pats[src])}
         tex = planks(H, W, region) if k == "plank" else ice(H, W) if k == "ice" else quilt(H, W, pats[src], k, region)
         if city and k in city["grade"]:  # this place's own colour of stone, grass...
             c, t, mul = city["grade"][k]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
@@ -723,7 +730,7 @@ def build(mid, pats):
             q = cityart.picture(it["pic"]); w = int(it["w"] * PX); q = q.resize((w, int(q.height * w / q.width)), Image.LANCZOS)
             if q.height < (it.get("deep", 0) - .3) * PX: print(f"  WARNING {mid}: {it['pic']} at {it['x']},{it['y']} is {q.height / PX:.1f} tiles tall but blocks {it['deep']}")
             X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
-            more = {k: it[k] for k in ("when", "flat") if it.get(k)}
+            more = {k: it[k] for k in ("when", "flat", "spin") if it.get(k)}
             if it.get("when"): return fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, more))  # there only at times, so never on the ground's own picture; flat: always under his feet
             if it.get("flat"): return im.alpha_composite(q, (max(0, X), max(0, Y)))  # on the ground: never in front of anyone
             if not it.get("hang") and not it.get("noshadow"):

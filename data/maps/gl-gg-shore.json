@@ -20,13 +20,13 @@
   "RRRRRR%%%%%%%RR%%%%%%%%%wwwwwwwR%%%%ee%%%eeRRR",
   "R%%%%%%%%%%%%%%%%LLL%%%%www%%%w%%%%%%%%%%%%%RR",
   "R%%%%%%%%%%%%%%LLL%%%%%%www%%%w%%%%%%%%%%%%%RR",
-  "R%%%LL%%%%%%L%%%%%%%%%%%www%%%w%%%%%%%%%%%%%RR",
-  "R%%%%%%%%%%%%%%%%%%%%%%%wwwwwww%%%%%%%%%%LL%RR",
+  "RLLL%%%LL%%%L%%%%%%%%%%%www%%%w%%%%%%%%%%%%%RR",
+  "R%%%%L%%%L%%%%%%%%%%%%%%wwwwwww%%%%%%%%%%LL%RR",
   "e%%%%%%%%%%%%%%%%%%%%L%%wwwwwww%%L%%%%%%%%%%RR",
   "e%%%%%%%%%%%%%%%%%%%%%%%wwwwwww%%%%%%%%%%%%LRR",
   "e%%%%%%%%%%%%%%LL%%%%%%%wwwwwww%%%%L%%%%%%%%RR",
-  "%%%%%%%%LL%%%%%%%%%%%%%%wwwwwww%%%%%%%LL%%%%RR",
-  "%%%L%%%%%%%%%%%%%%L%%%%%wwwwwww%%%%%%%%%%%%%RR",
+  "%%%%%%%%LL%%%%%%%%%L%%L%wwwwwww%%%L%%%LLL%%%RR",
+  "%%%L%%%%%%%%%%%%%%L%L%%%wwwwwww%%%%%L%%%%%%%RR",
   "%%%%%%%%%LLL%%%%%%%%%%%%wwwwwww%%%%%%%LLL%%%RR",
   "----------------------------------------------",
   "-----------------------------------------R----",
@@ -145,7 +145,7 @@
     "flag": "glStar",
     "not": "quest.gurgle.1"
    },
-   "text": "Somebody is calling from the rocks. Talk to the girl in the yellow jumper.",
+   "text": "Somebody is calling from the rocks. Talk to the girl in the green jumper.",
    "at": [
     6,
     12

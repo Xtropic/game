@@ -64,6 +64,13 @@ def cave(im, raw, art, A, PX, rock, turf=None):
         w = cover(art["wet"]); m = np.clip(w * 5, 0, 1)[..., None]; deep = np.clip(near(w > 0) / 2.5, 0, 1)[..., None]
         bed = np.array(art.get("bed", (96, 104, 92)), np.float32) * (1 - .30 * deep) * (1 + .05 * grain[..., None] + .05 * big[..., None]); q = np.sin(X * .8 + Y * 5.4 + 1.3 * np.sin(X * .9 + big)) ; bed = bed * (1 + .07 * q[..., None])
         a = a * (1 - m * .82) + bed * m * .82; a *= 1 - .28 * np.exp(-(w / .05) ** 2)[..., None] * (w > -.2)[..., None]
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(lay)  # what the tide leaves behind: a few puddles, and ripples in the mud
+        for x0, y0, x1, y1 in art["wet"]:
+            for ty in range(y0, y1 + 1):
+                for tx in range(x0, x1 + 1):
+                    if r.random() > .075: continue
+                    px, py, z = (tx + A + .5) * PX, (ty + A + .5) * PX, PX * r.uniform(.22, .46); g.ellipse((px - z, py - z * .5, px + z, py + z * .5), fill=(96, 170, 186, 170), outline=(60, 70, 70, 120), width=2); g.arc((px - z * .7, py - z * .34, px + z * .4, py + z * .26), 190, 285, fill=(240, 252, 255, 220), width=max(2, PX // 30))
+        q = np.asarray(lay).astype(np.float32); a = a * (1 - q[..., 3:] / 255) + q[..., :3] * q[..., 3:] / 255
     for where, colour in art.get("slick", []):  # ice, wet leaves: smooth, with long shines across it
         w = cover(where); w = np.where(field(lambda x, y: raw[y][x] in ROCK) > 0, 0, w); m = (np.clip(w * 8, 0, 1) * .72)[..., None]; q = np.sin((X * .9 + Y * 1.5) + .5 * np.sin(X * .7 - Y * .4)); shine = (np.clip(1 - np.abs(q) * 7, 0, 1) * .55 + np.clip(1 - np.abs(np.sin((X * .9 + Y * 1.5) * .5 + 1.1)) * 13, 0, 1) * .4)[..., None]
         base = np.array(colour, np.float32) * (.94 + .03 * big[..., None]); a = a * (1 - m) + (base + (255 - base) * shine) * m; a = np.where((np.abs(w - .02) < .03)[..., None], a * .55 + 255 * .45, a)
@@ -89,6 +96,9 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     if art.get("cap"): face &= blur(face.astype(np.float32), PX * .34) > .46  # no dead straight cuts where a wall ends
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
     fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
+    if art.get("crag"):  # weathered rock: lumps and hollows of every size, no stripes
+        sm = lambda s_, seed: np.array(Image.fromarray(ndi.gaussian_filter(np.random.default_rng(seed).standard_normal((H // 8, W // 8)), s_).astype(np.float32)).resize((W, H), Image.BICUBIC)); n = [q / q.std() for q in (sm((1.1, .8), 21), sm((2.6, 1.8), 22), sm((5, 6), 23))]
+        fc = np.array(art["face"], np.float32) * tex ** .7 * (.52 + .60 * t + .05 * n[0] + .07 * n[1] + .06 * n[2])[..., None]
     if art.get("columns"):  # stone columns, side by side, each lit on its left
         u = X * 2.3 + .35 * np.sin(np.floor(X * 2.3) * 2.7); e = u - np.floor(u); fc = fc * (np.where(e < .12, .52, np.where(e < .5, 1.22, .92)) * (1 + .10 * np.sin(np.floor(u) * 5.1)))[..., None]
     if art.get("bands"): fc = fc * .45 + streaks([art["bands"][0], .15, 1.7]) * tex ** .8 * (.45 + .5 * t)[..., None] * .55
@@ -156,17 +166,25 @@ def plate(im, d, k, _="1"):  # a stone slab that sinks when something heavy sits
 
 
 @thing(2, 2)
-def gate(im, d, k, col="5c626c"):
-    c = rgbof(col); q = ImageDraw.Draw(im)
+def gate(im, d, k, col="5c626c"):  # "...-plain": no lock
+    plain = col.endswith("-plain"); c = rgbof(col[:6]); q = ImageDraw.Draw(im)
     for x in (.12, .5, .88, 1.26, 1.64): shade(im, ((x - .05) * k, .05 * k, (x + .27) * k, 1.96 * k), c, lambda m: (m.rectangle((x * k, .26 * k, (x + .18) * k, 1.92 * k), fill=255), m.polygon(_p(k, (x - .02, .28), (x + .09, .06), (x + .2, .28)), fill=255)), .5, 1.35)
     for y in (.55, 1.45): shade(im, (0, (y - .05) * k, 2 * k, (y + .25) * k), c, lambda m: m.rectangle((.03 * k, y * k, 1.97 * k, (y + .17) * k), fill=255), .6, 1.3)
+    if plain: return
     shade(im, (.72 * k, .86 * k, 1.28 * k, 1.4 * k), BRASS, lambda m: m.rounded_rectangle((.78 * k, .92 * k, 1.22 * k, 1.34 * k), 18, fill=255)); q = ImageDraw.Draw(im); q.ellipse((.94 * k, 1.0 * k, 1.06 * k, 1.12 * k), fill=INK); q.rectangle((.975 * k, 1.08 * k, 1.025 * k, 1.24 * k), fill=INK)
 
 
-@thing(.8, 2.9)
-def gateside(im, d, k, _="1"):  # a gate across a passage that runs left to right, seen end on
-    for y in (.15, .6, 1.05, 1.5, 1.95, 2.4): shade(im, (.2 * k, y * k, .6 * k, (y + .42) * k), IRON, lambda m: m.rounded_rectangle((.27 * k, y * k, .53 * k, (y + .36) * k), 20, fill=255), .55, 1.35)
-    shade(im, (.3 * k, 0, .5 * k, 2.9 * k), IRON, lambda m: m.rectangle((.34 * k, .05 * k, .46 * k, 2.85 * k), fill=255), .5, 1.25)
+@thing(1.5, 2.5)
+def gateside(im, d, k, _="1"):  # a gate across a passage that runs left to right: iron bars, seen at a slant
+    for x, y in ((.12, .1), (.38, .22), (.64, .34), (.9, .46), (1.16, .58)): shade(im, ((x - .04) * k, y * k, (x + .24) * k, (y + 1.8) * k), IRON, lambda m: (m.rectangle((x * k, (y + .18) * k, (x + .16) * k, (y + 1.72) * k), fill=255), m.polygon(_p(k, (x - .02, y + .2), (x + .08, y + .02), (x + .18, y + .2)), fill=255)), .55, 1.35)
+    for y in (.5, 1.35): shade(im, (0, y * k, 1.5 * k, (y + .8) * k), IRON, lambda m: m.polygon(_p(k, (.06, y), (1.4, y + .6), (1.4, y + .76), (.06, y + .16)), fill=255), .65, 1.3)
+
+
+@thing(3.4, 2.9)
+def stonedoor(im, d, k, _="1"):  # an old stone doorway, shut tight, with a little moon carved over it
+    shade(im, (.1 * k, .1 * k, 3.3 * k, 2.9 * k), (150, 138, 122), lambda m: (m.pieslice((.2 * k, .15 * k, 3.2 * k, 3.6 * k), 180, 360, fill=255), m.rectangle((.2 * k, 1.8 * k, 3.2 * k, 2.86 * k), fill=255)), .65, 1.2); shade(im, (.6 * k, .6 * k, 2.8 * k, 2.88 * k), (186, 174, 154), lambda m: (m.pieslice((.68 * k, .7 * k, 2.72 * k, 3.1 * k), 180, 360, fill=255), m.rectangle((.68 * k, 1.85 * k, 2.72 * k, 2.86 * k), fill=255)), .75, 1.12); q = ImageDraw.Draw(im)
+    q.line(_p(k, (1.7, 1.25), (1.7, 2.86)), fill=(96, 86, 74), width=int(.04 * k)); q.ellipse((1.5 * k, .3 * k, 1.9 * k, .7 * k), fill=(246, 226, 160), outline=INK, width=5); q.ellipse((1.62 * k, .27 * k, 1.96 * k, .63 * k), fill=(150, 138, 122))
+    for a, b in (((.9, 2.0), (1.4, 2.0)), ((2.0, 2.3), (2.5, 2.3))): q.line(_p(k, a, b), fill=(140, 128, 110), width=int(.03 * k))
 
 
 @thing(1.1, 2)
@@ -332,33 +350,40 @@ def _figure(im, k, src, x, y, w, sat=1., light=1., hue=0, crop=None, tint=None, 
 
 
 @thing(4.2, 3.9)
-def lampcrab(im, d, k, _="1"):  # a hermit crab that lives in an old ship's lantern
-    _figure(im, k, "battle/gl-reef-crab.webp", .1, 1.0, 4.0, hue=18)
+def lampcrab(im, d, k, arg="lit"):  # a hermit crab that lives in an old ship's lantern. "out": gone dark; "key": wearing a key as a hat; "soap": pink and slippery; "big": an old bruiser
+    _figure(im, k, "battle/gl-reef-crab.webp", .1, 1.0, 4.0, hue={"soap": -32, "big": -4}.get(arg, 18), light=.86 if arg == "big" else 1.)
+    metal, glass = {"soap": ((226, 150, 178), (214, 244, 250)), "big": ((92, 104, 112), (255, 150, 84)), "out": (BRASS, (112, 122, 130))}.get(arg, (BRASS, (255, 226, 130)))
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); x, y = 2.05, .35  # the lantern on its back, tipped a little
-    _glow(lay, k, x + .75, y + 1.15, 1.05, (255, 214, 110), 150)
-    shade(lay, ((x + .45) * k, (y - .2) * k, (x + 1.05) * k, (y + .4) * k), BRASS, lambda m: m.ellipse(((x + .5) * k, (y - .16) * k, (x + 1.0) * k, (y + .34) * k), fill=255)); ImageDraw.Draw(lay).ellipse(((x + .62) * k, (y - .04) * k, (x + .88) * k, (y + .22) * k), fill=(0, 0, 0, 0))
-    shade(lay, ((x + .15) * k, (y + .55) * k, (x + 1.35) * k, (y + 1.85) * k), (255, 226, 130), lambda m: m.rounded_rectangle(((x + .16) * k, (y + .55) * k, (x + 1.34) * k, (y + 1.8) * k), 40, fill=255), .86, 1.1)
-    q = ImageDraw.Draw(lay); q.polygon(_p(k, (x + .62, y + 1.7), (x + .55, y + 1.3), (x + .75, y + .85), (x + .95, y + 1.3), (x + .88, y + 1.7)), fill=(255, 150, 50)); q.polygon(_p(k, (x + .68, y + 1.7), (x + .65, y + 1.42), (x + .75, y + 1.15), (x + .85, y + 1.42), (x + .82, y + 1.7)), fill=(255, 250, 200))
-    for a, b in ((-.02, .18), (1.32, 1.52)): shade(lay, ((x + a) * k, (y + .5) * k, (x + b) * k, (y + 1.9) * k), BRASS, lambda m: m.rectangle(((x + a + .03) * k, (y + .5) * k, (x + b - .03) * k, (y + 1.9) * k), fill=255))
-    shade(lay, ((x - .1) * k, (y + .2) * k, (x + 1.6) * k, (y + .7) * k), BRASS, lambda m: m.polygon(_p(k, (x + .4, y + .22), (x + 1.1, y + .22), (x + 1.58, y + .62), (x - .08, y + .62)), fill=255)); shade(lay, ((x - .15) * k, (y + 1.72) * k, (x + 1.65) * k, (y + 2.12) * k), BRASS, lambda m: m.rounded_rectangle(((x - .1) * k, (y + 1.76) * k, (x + 1.6) * k, (y + 2.08) * k), 26, fill=255))
-    im.alpha_composite(lay.rotate(-7, center=((x + .75) * k, (y + 1.9) * k), resample=Image.BICUBIC))
+    shade(lay, ((x + .45) * k, (y - .2) * k, (x + 1.05) * k, (y + .4) * k), metal, lambda m: m.ellipse(((x + .5) * k, (y - .16) * k, (x + 1.0) * k, (y + .34) * k), fill=255)); ImageDraw.Draw(lay).ellipse(((x + .62) * k, (y - .04) * k, (x + .88) * k, (y + .22) * k), fill=(0, 0, 0, 0))
+    shade(lay, ((x + .15) * k, (y + .55) * k, (x + 1.35) * k, (y + 1.85) * k), glass, lambda m: m.rounded_rectangle(((x + .16) * k, (y + .55) * k, (x + 1.34) * k, (y + 1.8) * k), 40, fill=255), .86, 1.1); q = ImageDraw.Draw(lay)
+    if arg == "soap":  # full of bubbles
+        for bx, by, z in ((.45, 1.5, .17), (.8, 1.3, .22), (1.1, 1.58, .14), (.62, 1.0, .13), (1.02, .92, .11)): q.ellipse(((x + bx - z) * k, (y + by - z) * k, (x + bx + z) * k, (y + by + z) * k), fill=(250, 254, 255), outline=(150, 196, 214), width=6)
+    elif arg != "out": q.polygon(_p(k, (x + .62, y + 1.7), (x + .55, y + 1.3), (x + .75, y + .85), (x + .95, y + 1.3), (x + .88, y + 1.7)), fill=(255, 150, 50)); q.polygon(_p(k, (x + .68, y + 1.7), (x + .65, y + 1.42), (x + .75, y + 1.15), (x + .85, y + 1.42), (x + .82, y + 1.7)), fill=(255, 250, 200))
+    for a, b in ((-.02, .18), (1.32, 1.52)): shade(lay, ((x + a) * k, (y + .5) * k, (x + b) * k, (y + 1.9) * k), metal, lambda m: m.rectangle(((x + a + .03) * k, (y + .5) * k, (x + b - .03) * k, (y + 1.9) * k), fill=255))
+    shade(lay, ((x - .1) * k, (y + .2) * k, (x + 1.6) * k, (y + .7) * k), metal, lambda m: m.polygon(_p(k, (x + .4, y + .22), (x + 1.1, y + .22), (x + 1.58, y + .62), (x - .08, y + .62)), fill=255)); shade(lay, ((x - .15) * k, (y + 1.72) * k, (x + 1.65) * k, (y + 2.12) * k), metal, lambda m: m.rounded_rectangle(((x - .1) * k, (y + 1.76) * k, (x + 1.6) * k, (y + 2.08) * k), 26, fill=255))
+    im.alpha_composite(lay.rotate(-7, center=((x + .75) * k, (y + 1.9) * k), resample=Image.BICUBIC)); q = ImageDraw.Draw(im)
+    if arg == "key":  # a big iron key, tipped over one eye
+        key = Image.new("RGBA", im.size, (0, 0, 0, 0)); g = lambda m: (m.ellipse((.3 * k, 1.0 * k, .86 * k, 1.56 * k), fill=255), m.rectangle((.8 * k, 1.2 * k, 2.0 * k, 1.36 * k), fill=255), m.rectangle((1.62 * k, 1.3 * k, 1.74 * k, 1.6 * k), fill=255), m.rectangle((1.84 * k, 1.3 * k, 1.98 * k, 1.66 * k), fill=255)); shade(key, (.2 * k, .9 * k, 2.1 * k, 1.8 * k), (150, 160, 172), g, .7, 1.25); ImageDraw.Draw(key).ellipse((.45 * k, 1.15 * k, .71 * k, 1.41 * k), fill=(0, 0, 0, 0)); im.alpha_composite(key.rotate(14, center=(1.1 * k, 1.3 * k), translate=(int(.42 * k), int(.2 * k)), resample=Image.BICUBIC))
+    if arg == "soap":
+        for bx, by, z in ((.35, .7, .16), (.8, .35, .11), (1.35, .55, .19), (3.85, 1.2, .14), (3.7, 2.2, .1), (.2, 2.0, .1)): q.ellipse(((bx - z) * k, (by - z) * k, (bx + z) * k, (by + z) * k), fill=(240, 250, 255, 190), outline=(150, 190, 214), width=5); q.arc(((bx - z * .6) * k, (by - z * .6) * k, (bx + z * .3) * k, (by + z * .3) * k), 180, 270, fill=(255, 255, 255), width=6)
+    if arg == "big": q.line(_p(k, (1.2, 1.48), (1.66, 1.7)), fill=(70, 30, 24), width=int(.09 * k)); q.line(_p(k, (1.9, 1.7), (2.2, 1.5)), fill=(70, 30, 24), width=int(.09 * k))  # a frown
 
 
 def _clonk(im, k, home):
     _figure(im, k, "battle/glcrab.webp", .1, .35, 5.0, sat=.95, light=1.02, hue=-6)
     shell = Image.new("RGBA", im.size, (0, 0, 0, 0)); home(shell, k); im.alpha_composite(shell)
-    _figure(im, k, "battle/glcrab.webp", .1 + 5.0 * 150 / 431, .35 + 5.0 * 172 / 431, 5.0 * 130 / 431, sat=.95, light=1.05, hue=-6, crop=(150, 172, 280, 262))  # his face looks out from under it
+    _figure(im, k, "battle/glcrab.webp", .1 + 5.0 * 150 / 431, .35 + 5.0 * 196 / 431, 5.0 * 130 / 431, sat=.95, light=1.05, hue=-6, crop=(150, 196, 280, 262))  # his face looks out from under it
 
 
 @thing(5.2, 5.3)
 def clonk(im, d, k, _="1"):  # Old Clonk, jammed into a green old ship's bell
     def bell(q, k):
-        c = (92, 142, 122); prof = [(.42, .0), (.62, .12), (.72, .4), (.78, .9), (.86, 1.35), (1.12, 1.72), (1.16, 1.9)]
-        shade(q, (1.1 * k, .2 * k, 4.1 * k, 2.6 * k), c, lambda m: m.polygon([((2.6 + s * a * 1.18) * k, (.42 + b) * k) for s, r in ((-1, prof), (1, prof[::-1])) for a, b in r], fill=255), .5, 1.35, 6)
-        shade(q, (2.25 * k, .08 * k, 2.95 * k, .6 * k), c, lambda m: m.ellipse((2.34 * k, .12 * k, 2.86 * k, .56 * k), fill=255), .6, 1.3); e = ImageDraw.Draw(q)
-        for y, w in ((.95, .9), (1.12, .92), (1.98, 1.2)): e.arc(((2.6 - w) * k, (y - .12) * k, (2.6 + w) * k, (y + .2) * k), 8, 172, fill=(56, 96, 82), width=int(.05 * k))
-        for x, y, z in ((2.0, 1.5, .16), (3.1, 1.3, .12), (2.5, 1.7, .1)): e.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=(196, 146, 70, 190))  # where the bronze still shows through
-        e.line(_p(k, (2.05, .8), (1.95, 1.6)), fill=(170, 214, 192, 170), width=int(.08 * k))
+        c = (92, 142, 122); prof = [(.42, .0), (.66, .1), (.86, .36), (.96, .9), (1.08, 1.4), (1.36, 1.84), (1.42, 2.0)]; e = [((2.6 + math.cos(t) * 1.68) * k, (2.42 + math.sin(t) * .34) * k) for t in np.linspace(0, math.pi, 24)]
+        shade(q, (.8 * k, .1 * k, 4.4 * k, 3.0 * k), c, lambda m: m.polygon([((2.6 + a * 1.18) * k, (.42 + b) * k) for a, b in prof] + e + [((2.6 - a * 1.18) * k, (.42 + b) * k) for a, b in prof[::-1]], fill=255), .5, 1.35, 6)
+        shade(q, (2.2 * k, .02 * k, 3.0 * k, .6 * k), c, lambda m: m.ellipse((2.3 * k, .06 * k, 2.9 * k, .56 * k), fill=255), .6, 1.3); g = ImageDraw.Draw(q)
+        for y, w, h in ((1.0, 1.1, .16), (1.18, 1.13, .17), (2.2, 1.56, .3)): g.arc(((2.6 - w) * k, (y - h) * k, (2.6 + w) * k, (y + h) * k), 6, 174, fill=(56, 96, 82), width=int(.05 * k))
+        for x, y, z in ((1.85, 1.75, .17), (3.35, 1.5, .13), (2.6, 1.85, .1), (3.1, 2.3, .1)): g.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=(196, 146, 70, 190))  # where the bronze still shows through
+        g.line(_p(k, (1.95, .85), (1.8, 1.8)), fill=(170, 214, 192, 170), width=int(.08 * k))
     _clonk(im, k, bell)
 
 
@@ -452,14 +477,14 @@ def geyser(im, d, k, col="8fe0f0"):  # hot water going up like a fountain
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .025)))
 
 
-@thing(2.4, 2)
+@thing(3.6, 2.5)
 def coral(im, d, k, col="ff7a8c"):  # living coral: a whole town of tiny animals
     c = rgbof(col); r = np.random.default_rng(sum(c)); lay = Image.new("L", im.size, 0); g = ImageDraw.Draw(lay)
     def branch(x, y, an, l, w):
         if l < .12: g.ellipse(((x - w * .8) * k, (y - w * .8) * k, (x + w * .8) * k, (y + w * .8) * k), fill=255); return
         x1, y1 = x + math.cos(an) * l, y + math.sin(an) * l; g.line(_p(k, (x, y), (x1, y1)), fill=255, width=int(w * 2 * k)); g.ellipse(((x1 - w) * k, (y1 - w) * k, (x1 + w) * k, (y1 + w) * k), fill=255); [branch(x1, y1, an + s * r.uniform(.3, .65), l * r.uniform(.6, .78), w * .8) for s in (-1, 1)]
-    for x, an in ((.85, -1.9), (1.2, -1.55), (1.55, -1.2)): branch(x, 1.85, an, .52, .085)
-    shade(im, (0, 0, 2.4 * k, 2 * k), c, lambda m: m.bitmap((0, 0), lay, fill=255), .7, 1.25)
+    for x, an in ((1.45, -1.9), (1.8, -1.55), (2.15, -1.2)): branch(x, 2.38, an, .52, .085)
+    shade(im, (0, 0, 3.6 * k, 2.5 * k), c, lambda m: m.bitmap((0, 0), lay, fill=255), .7, 1.25)
 
 
 @thing(1.3, 1.1)
