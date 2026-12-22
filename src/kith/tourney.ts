@@ -28,6 +28,8 @@ export interface Tourney {
 }
 export const KITH_RANKS = data.ranks as string[];
 export const TOURNEYS = data.events as unknown as Tourney[];
+/** God Lee: what the rival has noticed lately, by how far the story has got ("g41" is 41); "" before there is any. */
+export const rivalNews = (stage: string): string => ((data as { rivalNews?: { since: number; text: string }[] }).rivalNews ?? []).filter((n) => Number(stage.slice(1)) >= n.since).pop()?.text ?? "";
 export const tourney = (id: string): Tourney | undefined => TOURNEYS.find((t) => t.id === id);
 
 const SPECIES = (speciesData as unknown as { species: { id: string; name: string; family: string }[] }).species;

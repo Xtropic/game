@@ -64,7 +64,7 @@ import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
 import { NAME_MOST, NamePanel } from "../ui/namePanel";
-import { champions, roundBattle, type Tourney } from "../kith/tourney";
+import { rivalNews, champions, roundBattle, type Tourney } from "../kith/tourney";
 import { away as awayOn, expeditionDay } from "../kith/expedition";
 import type { Kith } from "../kith/kith";
 import { DuelScene } from "../battle/duelScene";
@@ -1172,7 +1172,7 @@ export class ExploreScene implements Scene, StoryHost {
           ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
       if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
         const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
-        setTimeout(() => { this.runner.run(rival("before")); wait(); }, 600);
+        setTimeout(() => { const news = rivalNews(String(this.flags.stage ?? "")); this.runner.run([...rival("before"), ...(news ? [{ say: t.rival!.who, text: news }] : [])]); wait(); }, 600);
       } else setTimeout(fight, i ? 600 : 200);
     };
     round(0);

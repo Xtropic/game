@@ -7,6 +7,32 @@
   "Champion",
   "Legend"
  ],
+ "rivalNews": [
+  {
+   "since": 31,
+   "text": "Mine wouldn't go down the Greyford road today. They just sat down and growled at nothing."
+  },
+  {
+   "since": 34,
+   "text": "You're the one who got Greyford's colours back! Mine will walk down that road again now."
+  },
+  {
+   "since": 41,
+   "text": "Grey ships went over last night. My lot hid under the bed. So did I."
+  },
+  {
+   "since": 50,
+   "text": "Mine all sleep in one big pile now. They only do that when something's coming."
+  },
+  {
+   "since": 64,
+   "text": "They don't growl at the grey ships any more. They stand in front of me instead."
+  },
+  {
+   "since": 108,
+   "text": "Mine sleep all over the place again, upside down, feet everywhere. That's how I know it's really over."
+  }
+ ],
  "events": [
   {
    "id": "puddle-show",
@@ -337,7 +363,7 @@
     ],
     "after": [
      "Posy laughs so hard she sits down on the ice.",
-     "Best bout ever. Come and see their babies, one day."
+     "Best bout ever. None of them ran off, did you see? Not yours, and not mine."
     ]
    },
    "rounds": [
