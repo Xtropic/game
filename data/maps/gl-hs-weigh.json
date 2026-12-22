@@ -1,0 +1,249 @@
+{
+ "id": "gl-hs-weigh",
+ "name": "The Summit",
+ "music": "town",
+ "legend": {
+  "*": "snow",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR***********RRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRLLLL*L*LLLLRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR***********RRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRLL******LL*RRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR***RRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR***RRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR**********RRRRRRRRRRRRRRRR",
+  "RRRR***********************************RRRRR",
+  "RRRR**********************LLLL*********RRRRR",
+  "RRR*********L******************L********RRRR",
+  "RRR**L**************L*******************RRRR",
+  "RRR*L************LL******LL*********LL**RRRR",
+  "RRR******************************LLL****RRRR",
+  "RRR*********LLLLLLL**LLLLLLL*****LLL****RRRR",
+  "RRR*********L*****L**L*****L**********L*RRRR",
+  "RRR*********L*****L**L*****L************RRRR",
+  "RRR*****LLLLL*****LLLL*****LLLLLL********RRR",
+  "RRR*********L*****L**L*****L*************RRR",
+  "RRR***L*****L*****L**L*****L*************RRR",
+  "e********L**LLLLLLL**LLLLLLL*************RRR",
+  "e************************************L**RRRR",
+  "RRR*************************************RRRR",
+  "RRR********L*LL*********************LL**RRRR",
+  "RRR*************************************RRRR",
+  "RRRR*LLL********LLLLL*******LL***LL****RRRRR",
+  "RRRR*****L**************L**************RRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR*****RRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 20
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "hurtle.beat"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     20,
+     6,
+     22,
+     6
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 15,
+   "y": 15,
+   "r": 2.6,
+   "color": 16763000
+  },
+  {
+   "x": 15,
+   "y": 19,
+   "r": 2.6,
+   "color": 16763000
+  },
+  {
+   "x": 24,
+   "y": 15,
+   "r": 2.6,
+   "color": 16763000
+  },
+  {
+   "x": 24,
+   "y": 19,
+   "r": 2.6,
+   "color": 16763000
+  },
+  {
+   "x": 9,
+   "y": 20,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 11,
+   "y": 23,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 6,
+   "y": 19,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 34,
+   "y": 11,
+   "r": 5,
+   "color": 16765056
+  },
+  {
+   "x": 8,
+   "y": 11,
+   "r": 3.4,
+   "color": 16758896
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "r": 3.4,
+   "color": 16758896
+  },
+  {
+   "x": 28,
+   "y": 11,
+   "r": 3.4,
+   "color": 16758896
+  },
+  {
+   "x": 10,
+   "y": 25,
+   "r": 3.4,
+   "color": 16758896
+  },
+  {
+   "x": 30,
+   "y": 24,
+   "r": 3.4,
+   "color": 16758896
+  },
+  {
+   "x": 20,
+   "y": 24,
+   "r": 3.4,
+   "color": 16758896
+  },
+  {
+   "x": 37,
+   "y": 19,
+   "r": 3.4,
+   "color": 16758896
+  },
+  {
+   "x": 21,
+   "y": 2,
+   "r": 3.6,
+   "color": 16769162
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "hurtle.grand"
+   },
+   "text": "Hold on to your hat! Press {confirm} to ring the bell!"
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.prize"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Tell Winnie you're ready to go home.",
+   "at": [
+    24,
+    23
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.beat"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The strongroom is open, at the top!",
+   "at": [
+    21,
+    4
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.we.b",
+     "hurtle.tried"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.we.a",
+     "hurtle.beat"
+    ]
+   },
+   "text": "Six and two... that's eight! Ring the bell.",
+   "at": [
+    6,
+    19
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.tried"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Two numbers that make EIGHT: six or three, and four or two. Pull the levers, then ring.",
+   "at": [
+    9,
+    20
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done"
+   },
+   "text": "Make a cart that weighs EIGHT. The levers choose the chutes, the bell sends it.",
+   "at": [
+    6,
+    19
+   ]
+  }
+ ],
+ "resets": [
+  "hurtle.we.a",
+  "hurtle.we.b"
+ ]
+}

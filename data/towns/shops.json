@@ -418,10 +418,6 @@
     [
      "gl-pompom",
      30
-    ],
-    [
-     "gl-loupe",
-     60
     ]
    ]
   },
@@ -444,10 +440,6 @@
     [
      "salve",
      14
-    ],
-    [
-     "gl-bellbead",
-     55
     ]
    ]
   },
@@ -478,6 +470,80 @@
     [
      "up:1",
      24
+    ]
+   ]
+  },
+  "gl-canteen": {
+   "name": "The Bent Spoon",
+   "note": "All the spoons are bent. Nobody will say who did it.",
+   "wares": [
+    [
+     "pasty",
+     12
+    ],
+    [
+     "gingerbrew",
+     9
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "gl-hotbrick",
+     55
+    ],
+    [
+     "gl-apron",
+     78
+    ]
+   ]
+  },
+  "gl-ticks": {
+   "name": "Tick and Daughter",
+   "note": "A stopped clock is right twice a day. The others try harder.",
+   "wares": [
+    [
+     "gl-tick",
+     58
+    ],
+    [
+     "gl-gyro",
+     68
+    ],
+    [
+     "gl-spring",
+     28
+    ],
+    [
+     "gl-brass",
+     78
+    ],
+    [
+     "up:1",
+     24
+    ]
+   ]
+  },
+  "gl-lamps": {
+   "name": "The Lamp Shop",
+   "note": "If it glows, she's got it. If it doesn't, she'll sell you the oil.",
+   "wares": [
+    [
+     "gl-minerlamp",
+     60
+    ],
+    [
+     "gl-lens",
+     68
+    ],
+    [
+     "gingerbrew",
+     10
+    ],
+    [
+     "salve",
+     15
     ]
    ]
   },
@@ -654,6 +720,166 @@
     [
      "gl-camelbell",
      52
+    ]
+   ]
+  },
+  "gl-higgle": {
+   "name": "The Upside-Down Counter",
+   "note": "She asks for less, you offer more, and you meet in the middle. The prices here are the middle.",
+   "wares": [
+    [
+     "pumpkinpie",
+     14
+    ],
+    [
+     "picklejar",
+     4
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "bandage",
+     6
+    ],
+    [
+     "gl-abacus",
+     45
+    ],
+    [
+     "gl-spring",
+     30
+    ]
+   ]
+  },
+  "gl-stiltshop": {
+   "name": "The Bottomless Pot",
+   "note": "Hot from the pot, and a shelf of things that were stuck in the nets.",
+   "wares": [
+    [
+     "chowder",
+     17
+    ],
+    [
+     "seacrisps",
+     7
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "bandage",
+     6
+    ],
+    [
+     "gl-conch",
+     50
+    ],
+    [
+     "gl-pearl",
+     45
+    ]
+   ]
+  },
+  "gl-forge": {
+   "name": "The Ashfell Forge",
+   "note": "If it's hot, don't touch it. If it isn't hot, it was a minute ago.",
+   "wares": [
+    [
+     "up:1",
+     24
+    ],
+    [
+     "up:2",
+     68
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "gl-olivine",
+     65
+    ],
+    [
+     "gl-brass",
+     78
+    ]
+   ]
+  },
+  "gl-skyr": {
+   "name": "The Bath House counter",
+   "note": "Towels are free. Coming back with them is the difficult bit.",
+   "wares": [
+    [
+     "skyr",
+     10
+    ],
+    [
+     "ashcake",
+     7
+    ],
+    [
+     "salve",
+     14
+    ],
+    [
+     "willowbark",
+     10
+    ],
+    [
+     "gl-pumice",
+     55
+    ]
+   ]
+  },
+  "gl-buuz": {
+   "name": "The Dumpling Pot",
+   "note": "Everything's hot. The bench is hot. The cook is hot. Mind the soup.",
+   "wares": [
+    [
+     "milktea",
+     11
+    ],
+    [
+     "aaruul",
+     7
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "willowbark",
+     10
+    ],
+    [
+     "gl-anklebone",
+     60
+    ]
+   ]
+  },
+  "gl-khadag": {
+   "name": "The Blue Scarf Shop",
+   "note": "Please try things on. Please take them off again.",
+   "wares": [
+    [
+     "gl-khadag",
+     65
+    ],
+    [
+     "gl-pompom",
+     30
+    ],
+    [
+     "gl-frostbead",
+     68
+    ],
+    [
+     "salve",
+     15
     ]
    ]
   }

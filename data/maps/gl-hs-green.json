@@ -1,0 +1,413 @@
+{
+ "id": "gl-hs-green",
+ "name": "The Copper Falls",
+ "music": "town",
+ "legend": {
+  "-": "water",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRoooooRRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooooooooRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRoooooooooooRRRR---LLLLLLLLLLLLLLLRRRRRRRRRRR",
+  "RRRoLLLLLLLLLLLoRRR---RRRRRRooo----ooooRRRRRRRRR",
+  "RRoooooooooooooooRR---RRRRRoooo----ooooooRRRRRRR",
+  "RoooLooooooooLoooRR---RRoooLoLooo-oooooLLoRRRRRR",
+  "RooooooooooooooLoRR---RRoLooooooooooLooooooRRRRR",
+  "eooooooooooooooooRR---RRooooooooooooooooooooRRRR",
+  "eoooooooooooooooooo---ooooooooooooooooooooooRRRR",
+  "RRooooooooooooooooo---oooooooooooooooooooooooRRR",
+  "RRooooooooooooooRRR---RRRRoooooooooooooooooooooe",
+  "RRRooooooooLLoooRRR---RRRRooLLoooooooooooooooooe",
+  "RRRooLLoooooooooRRR---RRRRooooooooooooooooooRRRR",
+  "RRRoooooooooooLoRRR---RRRRRoLLooooooooooLooRRRRR",
+  "RRRRoooooooooooRRRR---RRRRRooooLLoooooooooRRRRRR",
+  "RRRRRooooooooooRRRR---RRRRRooooooooooooooRRRRRRR",
+  "RRRRRRRoLoooooRRRRR---RRRRRoLoooooooooooRRRRRRRR",
+  "RRRRRRRRRRRRRRRRR-------RRRRooooooooooLoRRRRRRRR",
+  "RRRRRRRRRRRRRRR----------RRRRRooooooooRRRRRRRRRR",
+  "RRRRRRRRRRRRRRR----------RRRRRRRRRooRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRR----------RRRRRRRRRooRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRR-------RRRRRRRRRRooRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR----RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR----RRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 15
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "atLeast": {
+     "hurtle.gr.c": 1
+    },
+    "below": {
+     "hurtle.gr.c": 2
+    }
+   },
+   "kind": "plank",
+   "at": [
+    [
+     19,
+     16,
+     21,
+     17
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "hurtle.gate3"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     42,
+     18,
+     42,
+     19
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "found.hurtle.wirehole"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     34,
+     27,
+     35,
+     27
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 15,
+   "y": 14,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 25,
+   "y": 14,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 29,
+   "y": 13,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 8,
+   "y": 24,
+   "r": 3.2,
+   "color": 6279332
+  },
+  {
+   "x": 38,
+   "y": 25,
+   "r": 3.2,
+   "color": 6279332
+  },
+  {
+   "x": 28,
+   "y": 24,
+   "r": 3.2,
+   "color": 14717020
+  },
+  {
+   "x": 20,
+   "y": 26,
+   "r": 3,
+   "color": 9433296
+  },
+  {
+   "x": 36,
+   "y": 10,
+   "r": 3,
+   "color": 16767392
+  },
+  {
+   "x": 20,
+   "y": 5,
+   "r": 3,
+   "color": 16767392
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "hurtle.grand"
+   },
+   "text": "Hold on to your hat! Press {confirm} to ring the bell!"
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gate3",
+     "hurtle.far3"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The gate's open! Go on through.",
+   "at": [
+    45,
+    18
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gate3"
+    ],
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.gr.c": 1
+    },
+    "below": {
+     "hurtle.gr.c": 2
+    }
+   },
+   "text": "The gate's open! Over the bridge and through it.",
+   "at": [
+    20,
+    16
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gate3"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The gate's open, but the bridge has gone. Points straight down, then ring the bell till the cart fills the gap.",
+   "at": [
+    13,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far3"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3",
+     "hurtle.hint3"
+    ]
+   },
+   "text": "Open the gate! That iron plate wants something HEAVY on it.",
+   "at": [
+    36,
+    12
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3",
+     "hurtle.hint3",
+     "hurtle.far3"
+    ],
+    "below": {
+     "hurtle.gr.c": 1
+    }
+   },
+   "text": "Get across the gap. What could you put in it?",
+   "at": [
+    18,
+    16
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far3",
+     "hurtle.gr.l",
+     "hurtle.gr.p"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3"
+    ]
+   },
+   "text": "It's full, and the points are set for the plate. Ring the bell!",
+   "at": [
+    25,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far3",
+     "hurtle.gr.l"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3"
+    ]
+   },
+   "text": "The cart's full. Now set the points for the iron plate.",
+   "at": [
+    27,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far3"
+    ],
+    "atLeast": {
+     "hurtle.gr.c": 1
+    },
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3"
+    ]
+   },
+   "text": "The gate needs a heavy cart on the iron plate. Ring the cart back to the hopper.",
+   "at": [
+    25,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far3"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3"
+    ]
+   },
+   "text": "The cart's under the hopper. Pull the hopper chain to fill it.",
+   "at": [
+    29,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "atLeast": {
+     "hurtle.gr.c": 1
+    },
+    "below": {
+     "hurtle.gr.c": 2
+    },
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3"
+    ]
+   },
+   "text": "The cart fills the gap. Walk across it!",
+   "at": [
+    20,
+    16
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "atLeast": {
+     "hurtle.gr.c": 2
+    },
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3"
+    ]
+   },
+   "text": "It went to the plate, but it's empty. Ring it back, and try the other points.",
+   "at": [
+    15,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gr.p"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3"
+    ]
+   },
+   "text": "There's a gap in the bridge. Pull the lever so the points go straight down.",
+   "at": [
+    13,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3"
+    ]
+   },
+   "text": "The points go to the gap. Ring the bell to send the cart.",
+   "at": [
+    15,
+    14
+   ]
+  }
+ ],
+ "resets": [
+  "hurtle.gr.p",
+  "hurtle.gr.c",
+  "hurtle.gr.l",
+  "hurtle.far3"
+ ]
+}

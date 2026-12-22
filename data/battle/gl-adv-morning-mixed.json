@@ -1,0 +1,108 @@
+{
+ "id": "gl-adv-morning-mixed",
+ "name": "Cats on beetles",
+ "backdrop": "sand",
+ "intro": [
+  "The cat's riding the beetle. Nobody has asked the beetle.",
+  "Split them up: sweep the beetle's legs, and the cat comes off."
+ ],
+ "won": "The cat pretends that was the plan",
+ "lost": "Run over by a cat on a beetle",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Glint cat",
+   "look": "mm-glintcat",
+   "skills": [
+    "nip",
+    "c.glim"
+   ],
+   "hp": 46,
+   "level": 12
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Mirrorback",
+   "look": "mm-mirrorback",
+   "skills": [
+    "nip",
+    "c.sting"
+   ],
+   "hp": 48,
+   "level": 12
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Mirrorback",
+   "look": "mm-mirrorback",
+   "skills": [
+    "nip",
+    "c.sting"
+   ],
+   "hp": 48,
+   "level": 12
+  }
+ ]
+}

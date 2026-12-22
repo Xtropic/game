@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-higglebridge-scrap",
+ "name": "Rusk's Useful Rubbish",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#xkx_kxx#",
+  "#_______#",
+  "#x_tt__x#",
+  "#_______#",
+  "#xx____x#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 6
+  }
+ ]
+}

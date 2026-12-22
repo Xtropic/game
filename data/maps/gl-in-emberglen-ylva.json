@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-emberglen-ylva",
+ "name": "Granny Ylva's house",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#k_s_k#",
+  "#_____#",
+  "#__t__#",
+  "#_____#",
+  "#b___m#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 6
+  }
+ ]
+}

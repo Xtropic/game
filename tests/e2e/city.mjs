@@ -1,6 +1,8 @@
 // Walks one of God Lee's cities or towns in a real browser with real key presses (build it first; DIST=<folder> plays that
 // build). CITY=<id> picks the place (cloudspire unless said); its own walk is tests/e2e/city-<id>.mjs, which gets the
-// helpers below. FULL=1 also walks up to every person and find on each map it tours and says how long that takes.
+// helpers below. PART=<district map id> tours just that district: up to every person and find, and in and out of every room
+// (run the districts side by side; each keeps its own log). FULL=1 also walks up to every person and find on each map it tours and says how long that takes.
+// WALK=<name> plays city-<name>.mjs instead, for a place with more than one walk.
 // Screens to test-results/city-*.jpg.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -16,7 +18,7 @@ const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(120000);
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
-  const press = async (k, ms = 120) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
+  const press = async (k, ms = 120) => { await page.keyboard.press(k, { delay: 45 }); await page.waitForTimeout(ms); }; // held for a few frames, as a thumb would: a tap shorter than a frame does not turn Lee round
   const ex = () => page.evaluate(() => window.__lull.explore());
   const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
   const views = []; const shot = async (n) => { const d = await ex(); views.push([n, d.map, d.x, d.y, await flags()]); }; // photographed at the end, on a TV-sized page
@@ -29,7 +31,7 @@ try {
 
   /** The way from Lee's feet to a tile (or next to it), round walls and people, as straight runs. */
   const route = (x, y, beside) => page.evaluate(([x, y, beside]) => {
-    const s = window.__lull.scene(), m = s.map, [fx, fy] = s.feetTile(), id = (a, b) => b * m.width + a, full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y)));
+    const s = window.__lull.scene(), m = s.map, [fx, fy] = s.feetTile(), id = (a, b) => b * m.width + a, full = new Set(s.shown.filter((q) => !q.a.pickup && !q.a.flee).map((q) => id(q.a.x, q.a.y)));
     const goal = new Set((beside ? [[x, y + 1], [x, y - 1], [x + 1, y], [x - 1, y]] : [[x, y]]).filter(([a, b]) => !m.solidAt(a, b) && !full.has(id(a, b)) && !(beside && ["door", "exit"].includes(m.kindAt(a, b)))).map(([a, b]) => id(a, b))), from = new Map([[id(fx, fy), -1]]), todo = [[fx, fy]];
     while (todo.length) {
       const [a, b] = todo.shift();
@@ -46,11 +48,13 @@ try {
     for (let tries = 0; tries < 40; tries++) {
       const p = await route(x, y, beside); if (!p) { fail(`${map}: no way to ${x},${y}`); return false; }
       if (p.length === 1) return true;
-      let i = 0; await page.keyboard.down("Shift");
+      // Lee can stop a few pixels off a tile's middle and catch on somebody standing beside the way: tap back to the middle first, and walk after a run has failed
+      for (let n = 0; n < 12; n++) { const [ox, oy] = await page.evaluate(() => { const s = window.__lull.scene(), p = s.player, [x, y] = s.feetTile(); return [p.x - (x * 16 + 2), p.y - (y * 16 - 2)]; }); const nudge = Math.abs(ox) > 2.5 ? (ox > 0 ? "ArrowLeft" : "ArrowRight") : Math.abs(oy) > 2.5 ? (oy > 0 ? "ArrowUp" : "ArrowDown") : ""; if (!nudge) break; await page.keyboard.press(nudge, { delay: 25 }); await page.waitForTimeout(30); if ((await ex()).map !== map) return true; }
+      let i = 0; if (tries % 3 === 0) await page.keyboard.down("Shift");
       while (i < p.length - 1) {
         const dx = p[i + 1][0] - p[i][0], dy = p[i + 1][1] - p[i][1]; let j = i + 1; while (j + 1 < p.length && p[j + 1][0] - p[j][0] === dx && p[j + 1][1] - p[j][1] === dy) j++;
         const k = dx > 0 ? "ArrowRight" : dx < 0 ? "ArrowLeft" : dy > 0 ? "ArrowDown" : "ArrowUp"; walked += (j - i) / RUN; await page.keyboard.down(k);
-        const there = await page.waitForFunction(([m, x, y, dx, dy]) => { const s = window.__lull.scene(), p = s.player; if (s.map.file.id !== m || s.runner.busy) return "gone"; const ox = p.x - (x * 16 + 2), oy = p.y - (y * 16 - 2); return (dx ? ox * dx : oy * dy) >= -2 ? "there" : false; }, [map, p[j][0], p[j][1], dx, dy], { polling: "raf", timeout: 15000 + (j - i) * 4000 }).then((h) => h.jsonValue()).catch(() => "stuck");
+        const there = await page.waitForFunction(([m, x, y, dx, dy]) => { const s = window.__lull.scene(), p = s.player; if (s.map.file.id !== m || s.runner.busy) return "gone"; const ox = p.x - (x * 16 + 2), oy = p.y - (y * 16 - 2); return (dx ? ox * dx : oy * dy) >= -2 ? "there" : false; }, [map, p[j][0], p[j][1], dx, dy], { polling: "raf", timeout: 6000 + (j - i) * 3000 }).then((h) => h.jsonValue()).catch(() => "stuck");
         await page.keyboard.up(k); if (there === "stuck") break; if (there === "gone") { await page.keyboard.up("Shift"); await page.waitForTimeout(500); return (await read()).map !== map || !!(await read()); } i = j;
       }
       await page.keyboard.up("Shift"); const at = await page.evaluate(() => window.__lull.scene().feetTile()); if (at[0] === p.at(-1)[0] && at[1] === p.at(-1)[1]) return true;
@@ -66,7 +70,22 @@ try {
     if (!(await walk(at[0], at[1], true))) return read(); const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
     const way = at[0] > fx ? "right" : at[0] < fx ? "left" : at[1] > fy ? "down" : "up", k = `Arrow${way[0].toUpperCase()}${way.slice(1)}`;
     await page.keyboard.down(k); await page.waitForFunction((w) => window.__lull.explore().facing === w, way, { polling: "raf", timeout: 8000 }).catch(() => fail(`Lee won't turn ${way} to ${id}`)); await page.keyboard.up(k); await page.waitForTimeout(100); // held till he turns: on a slow machine a tap can fall between two frames
-    await press("Enter", 300); return read();
+    for (let i = 0; i < 3; i++) { await press("Enter", 100); if (await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.dialog || s.dialog.open || s.runner.busy; }, null, { timeout: 2500 }).then(() => true).catch(() => false)) break; } // a busy machine can miss a press
+    await page.waitForTimeout(150); return read();
+  };
+  /** Runs after someone who runs away (Actor.flee) until Lee catches them and they talk; then reads on. */
+  const chase = async (id) => {
+    const t0 = Date.now(); let k = "", still = 0, last = "";
+    while (Date.now() - t0 < 240000) {
+      const s = await page.evaluate((id) => { const s = window.__lull.scene(), a = s.shown?.find((q) => q.a.id === id)?.a, [fx, fy] = s.feetTile(); return { talking: s.runner.busy || s.dialog.open, at: a && [Math.round(a.x), Math.round(a.y)], fx, fy, ox: s.player.x - fx * 16 - 2, oy: s.player.y - fy * 16 + 2, px: s.player.x - a?.x * 16 - 2, py: s.player.y - a?.y * 16 + 2 }; }, id);
+      if (s.talking || !s.at) break;
+      const p = await route(s.at[0], s.at[1], false); let want = p?.length > 1 ? (p[1][0] > p[0][0] ? "ArrowRight" : p[1][0] < p[0][0] ? "ArrowLeft" : p[1][1] > p[0][1] ? "ArrowDown" : "ArrowUp") : Math.abs(s.px) > Math.abs(s.py) ? (s.px > 0 ? "ArrowLeft" : "ArrowRight") : s.py > 0 ? "ArrowUp" : "ArrowDown";
+      if (p?.length > 1) { if (/Left|Right/.test(want) && Math.abs(s.oy) > 2) want = s.oy > 0 ? "ArrowUp" : "ArrowDown"; else if (/Up|Down/.test(want) && Math.abs(s.ox) > 2) want = s.ox > 0 ? "ArrowLeft" : "ArrowRight"; } // squarely round corners
+      const here = `${s.ox},${s.oy},${s.fx},${s.fy}`; still = here === last ? still + 1 : 0; last = here;
+      if (still > 6) { want = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"][Math.floor(still / 4) % 4]; if (k) await page.keyboard.up(k); k = ""; await page.keyboard.down(want); await page.waitForTimeout(250); await page.keyboard.up(want); continue; } // up against somebody: step aside
+      if (want !== k) { if (k) await page.keyboard.up(k); await page.keyboard.down("Shift"); await page.keyboard.down(want); k = want; } await page.waitForTimeout(40);
+    }
+    if (k) await page.keyboard.up(k); await page.keyboard.up("Shift"); ok(`${id} caught after ${Math.round((Date.now() - t0) / 1000)} s`); return read();
   };
   const door = (map, room) => page.evaluate(([map, room]) => window.__lull.scene().story.steps.find((s) => s.map === map && s.do[0]?.goto?.map === room).at, [map, room]);
   const house = async (id, act) => {
@@ -74,7 +93,7 @@ try {
     const e = await door(room, map); await through(e[0], e[1], map, `out of ${id}`);
   };
   const tour = async (name) => { // up to every person and thing on this map, the nearest first
-    if (!process.env.FULL) return; const t0 = walked, left = new Set(await page.evaluate(() => window.__lull.scene().shown.map((s) => s.a.id))); let n = 0;
+    if (!process.env.FULL && !process.env.PART) return; const t0 = walked, left = new Set(await page.evaluate(() => window.__lull.scene().shown.map((s) => s.a.id))); let n = 0;
     while (left.size) {
       let best = null; for (const id of left) { const at = await find(id); const p = at && await route(at[0], at[1], true); if (p && (!best || p.length < best.n)) best = { id, at, n: p.length }; }
       if (!best) { fail(`${name}: can't reach ${[...left]}`); break; } left.delete(best.id); if (await walk(best.at[0], best.at[1], true)) n++; if (n % 9 === 5) await shot(`${name}-tour${n}`);
@@ -82,7 +101,14 @@ try {
     ok(`${name}: walked up to all ${n} people and things in ${Math.round(walked - t0)} s at a run`);
   };
 
-  await (await import(`./city-${CITY}.mjs`)).default({ page, press, ex, flags, shot, read, pick, painted, walk, through, find, talk, house, tour, ok, fail });
+  const part = async (map) => { // one district on its own, everyone walked up to and every room gone into
+    await page.evaluate(([map, stage]) => { const l = window.__lull, g = l.game, sp = l.scene().maps[map].entities.find((e) => e.kind === "spawn"); Object.assign(g.flags, { opened: true, stage, glKind: true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(map, sp.x, sp.y); g.scenes.top.changed(); }, [map, process.env.STAGE ?? "g23"]);
+    await page.waitForTimeout(800); await read(); await painted(); await shot(`${map}-in`); await tour(map);
+    const rooms = await page.evaluate(([map, pre]) => window.__lull.scene().story.steps.filter((s) => s.map === map && s.do[0]?.goto?.map.startsWith(pre)).map((s) => s.do[0].goto.map.slice(pre.length)), [map, `gl-in-${CITY}-`]);
+    for (const r of new Set(rooms)) await house(r, () => tour(`in-${r}`));
+  };
+  if (process.env.PART) await part(process.env.PART);
+  else await (await import(`./city-${process.env.WALK ?? CITY}.mjs`)).default({ page, press, ex, flags, shot, read, pick, painted, walk, through, find, talk, chase, house, tour, ok, fail });
   // the photographs: a TV-sized page, stood where Lee was each time
   const tv = await b.newPage({ viewport: TV }); tv.setDefaultTimeout(120000); await tv.goto(page.url()); await tv.waitForFunction(() => window.__lull?.explore);
   for (const [n, m, x, y, f] of views) {

@@ -5,6 +5,7 @@
 // one, a soft light swells with the voice). The cast's painted portraits come from Figma's image AI.
 // Variants for how a face has changed are listed as "<id>@<variant>" (raw, ringed, hardened, heavy, lean;
 // see portraitKeys in build.ts); the most specific one that exists is shown, else the plain portrait.
+import { Image, fetch } from "../core/files";
 import { CAST, drawFig, setScale } from "../battle/art";
 import { EVEN, pickPortrait, portraitKeys, type Build } from "./build";
 import { recruit } from "../cast/recruits";
@@ -15,7 +16,7 @@ import { GODLEE } from "../edition/edition";
 const OF_NOTE = new Set(["rhea", "ash", "maren", "rook", "halloran", "varro", "davin", "hessa", "tobin", "tam", "wren", "child",
   "reeve", "provost", "speaker", "councillor", "king"]);
 /** God Lee: the family and the story's named people all have faces. */
-const GL_NOTE = new Set(["rhea", "ash", "jude", "loughlan", "mum", "dad", "mo", "mayor", "baker", "fisher", "pottle", "bertram", "skarra", "grandad", "granny", "nan", "kade", "pip", "brakk", "wren", "fen", "snooze", "marisol", "hetty", "doldrum", "clatter", "tansy", "grimma", "bolli", "azar", "oyun", "aslak", "grit", "umbrax", "skye", "rootwarden"]);
+const GL_NOTE = new Set(["rhea", "ash", "jude", "loughlan", "mum", "dad", "mo", "mayor", "baker", "fisher", "pottle", "bertram", "skarra", "grandad", "granny", "nan", "kade", "pip", "brakk", "wren", "fen", "snooze", "marisol", "hetty", "doldrum", "clatter", "tansy", "grimma", "bolli", "azar", "oyun", "aslak", "grit", "umbrax", "skye", "rootwarden", "posy"]);
 export const ofNote = (id: string): boolean => (GODLEE ? GL_NOTE.has(id) : OF_NOTE.has(id)) || !!recruit(id) || id.startsWith("kith-");
 
 const BG: Record<string, [string, string]> = {
