@@ -218,7 +218,7 @@ export class ExploreScene implements Scene, StoryHost {
   private lastTile = "";
   private zonesIn = new Set<number>();
   /** Someone bounding from one place to another in a chase. */
-  private hop: { id: string; t: number; d: number; dx: number; dy: number } | null = null;
+  private bound: { id: string; t: number; d: number; dx: number; dy: number } | null = null;
   private hopMap: WorldMap | null = null;
   private steam = new Set<string>();
   private steamT = 0;
@@ -461,7 +461,7 @@ export class ExploreScene implements Scene, StoryHost {
       const sprite = new Sprite(a.look === "note" ? this.noteTex : a.look === "glint" ? this.glintTex : frames.down[0]);
       this.placeActor(sprite, a);
       this.people.addChild(sprite); this.shown.push({ a, sprite, frames });
-      if (a.from && here && !were.has(a.id)) { const dx = (a.from[0] - a.x) * TILE, dy = (a.from[1] - a.y) * TILE; this.hop = { id: a.id, t: 0, d: Math.max(0.5, Math.hypot(dx, dy) / 190), dx, dy }; }
+      if (a.from && here && !were.has(a.id)) { const dx = (a.from[0] - a.x) * TILE, dy = (a.from[1] - a.y) * TILE; this.bound = { id: a.id, t: 0, d: Math.max(0.5, Math.hypot(dx, dy) / 190), dx, dy }; }
       if (GODLEE && (a as Actor & { trader?: boolean }).trader) {
         const sign = new Text({ text: "SHOP", style: { fontFamily: "Georgia, serif", fontSize: 6, fontWeight: "bold", fill: "#ffd451", stroke: { color: 0x3a2208, width: 2 } }, resolution: 8 });
         sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * 0.88; sign.zIndex = 1e6;
@@ -1782,7 +1782,7 @@ export class ExploreScene implements Scene, StoryHost {
         place(f.sprite, f.look, fx, fy, f.facing, p.moving);
       }
       if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
-      const h = this.hop; if (h) { h.t += dt; if (h.t >= h.d) this.hop = null; }
+      const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
       for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
         if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
         place(n.sprite, n.a.look, fx, fy, "down", false); }
@@ -1796,8 +1796,8 @@ export class ExploreScene implements Scene, StoryHost {
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
     const see = this.watch(p);
     const rb = this.roomBox();
-    const cx = rb && rb.w <= vw + 1 ? rb.x + (rb.w - vw) / 2 : (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + asee.x + 6 - vw / 2))) - ap.x;
-    const cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + asee.y + 9 - vh / 2))) - ap.y;
+    const cx = rb && rb.w <= vw + 1 ? rb.x + (rb.w - vw) / 2 : (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
+    const cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
     this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
