@@ -51,15 +51,14 @@ a stage's everyday place music (`town`, `road`...) gives way to the land's theme
 | Emberglen (valley, black sand) | gl-emberglen | Hot springs and two clans. One clan calls a bar of the theme low on flute, the other answers high; crackling ground. |
 | Sunmarch (town, garden) | gl-sunmarch | Desert caravan. A camel-gait drum, a drone, quick hammered-string repeats, the theme in Hijaz with a little turn. |
 | The Rainbow Kettle (five sunny maps) | gl-kettle | A burbling walk up the mountain: skipping bass, bubbles popping up a chord, the theme on bells, then flute, and a kettle's whistle. |
-| The Kettle's Heart | gl-kettle-heart | The same, slow and glowing, over a deep warm hum. |
+| The Kettle's Heart (inside the mountain) | gl-kettle-heart | The same, slow and glowing, over a deep warm hum. |
 | The House of a Thousand Mornings | gl-mornings | Light from mirror to mirror: hammered strings chasing up a scale, small bells, and the theme coming in like the sun. |
-| Frostmoor (camp, ice gorge; frozen lake and Skyreef softly) | gl-frostmoor | The steppe. A throat-singing drone with overtones whistling above it, a galloping drum, an eagle's cry. |
+| Frostmoor (camp, ice gorge; frozen lake softly) | gl-frostmoor | The steppe. A throat-singing drone with overtones whistling above it, a galloping drum, an eagle's cry. |
 | The Glitterway (all six maps) | gl-glitterway | A skating waltz in sunshine: swinging bass, sleigh ticks, glassy bells sliding up and down, Lee's theme gliding over the top. |
 | The Gloam (plain, keep, grey wall, Spire top; Hall of Doors softly) | gl-gloam | The Grey motif at its strongest, in octaves over semitone drones; once in a long while one far bell plays the head of Lee's theme. |
 | Captain Ami's ship | gl-ami | Her shanty (below). |
 | Grandad and Granny's cottage | gl-grans | Their theme (below). |
 | Lee's house | gl-family | The family theme (below). |
-
 | The cliff path, the ferry, the sky trail, the eastern road | gl-road | Above. |
 | Hidden realms (Skyreef, the Sunken Library, Underroot) | gl-hidden | A slow music box: the theme as a waltz on far bells. All three share it, so finding one feels like finding the others. |
 | The quarry | gl-mystery | Above. |
@@ -67,17 +66,19 @@ a stage's everyday place music (`town`, `road`...) gives way to the land's theme
 | The shed | gl-home | Above. |
 | The spring cave, the qanat | their land's theme, softly | Emberglen and Sunmarch, underground. |
 
-The adventure places (their maps come with their own branches):
+A land's cities and towns (data/godlee/cities) play that land's theme in their districts and the soft version in their
+rooms, so Clanghammer city sounds like Clanghammer. Higglebridge is in Puddlebrook's land.
+
+The adventure places (data/godlee/adventures; each file can name its own tune and one for any map, see `cityTheme`):
 
 | Place | Track | What it is |
 |---|---|---|
-| The Gurgles (sea caves) | gl-gurgle | Glug, glug: a bass that swallows, bubbles rising in pairs, the theme plonked out low. |
+| The Gurgles (sea caves; the shore keeps Puddlebrook's) | gl-gurgle | Glug, glug: a bass that swallows, bubbles rising in pairs, the theme plonked out low. |
 | The Humdrums (hollow mountain) | gl-humdrum | It hums: one long breathing low note, the theme hummed, and its echo coming back. |
 | The Muddlewood (whispering forest) | gl-muddle | The wood moves the paths about, and the bars of the theme with them. |
-| The Underkettle | gl-kettle | Coming to the boil: bubbles simmering, a puff of steam, a kettle starting to sing. |
-| The Glitterway (sunny glacier) | gl-glitterway, on its branch | A skating waltz with sleigh bells. |
-| The Hurtlestone Mine | gl-hurtle, on its branch | Clickety-clack (see docs/audits/sound-notes.md). |
-| The Groaning Countess (tilting wreck) | gl-countess | A sea waltz leaning one way and then the other, with a groan in it. |
+| The Rainbow Kettle, the Glitterway, the House of a Thousand Mornings | their own | In the table above. |
+| The Hurtlestone Mine | gl-hurtle | Clickety-clack over a gap in the rails: skipping bass and offbeat plucks, the theme in a minor key on flute. |
+| The Groaning Countess (tilting wreck) | gl-countess | A sea waltz leaning one way and then the other, with a knock, knock... knock at the end of each verse. |
 
 Every God Lee map now has a theme from this score; tests/unit/score.test.ts fails if a new one doesn't.
 
@@ -164,6 +165,9 @@ help (`hqWorks`), short four-line room chats, and recruits' join lines (the join
 
 Branches are flattened: where a choice or a condition picks one of two paths, both paths' moods are listed in order
 (for example a rift is `tension`, then `tender` if Lee makes peace or `sad` if he doesn't).
+
+The cities, towns and adventure places set their moods in their own content files (tools/godlee/city_*.py and adv_*.py);
+they are not listed here.
 
 ### part1.py
 
