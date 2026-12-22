@@ -36,3 +36,8 @@ Report: PASS or FAIL first. Then a ranked list, worst first: what is wrong, wher
 smallest fix. Mark each one Blocker, Major or Minor. PASS needs no Blockers and no Majors. Then say what you could not check. If
 you find nothing wrong, you have not looked hard enough: look again before you say so. Finish with the three changes that would
 make it most fun, even if it passes.
+
+## Adventure places: bright and varied
+Mathew, 22 December: caves are "very dark and can get boring"; he wants "different vibrant places". Except in the Gurgles, fail a
+place if fewer than two thirds of its screens are in the open air and bright, if two of its maps look alike, or if a map is gloomy
+for any reason but a short puzzle. Put a picture of every map side by side before you judge.
