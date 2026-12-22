@@ -53,7 +53,7 @@ jobs:
       - run: npm ci && npm i --no-save playwright && npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with: { name: dist, path: dist-godlee }
-      - run: t=${{ matrix.test }}; case $t in city-*) CITY=${t#city-} node tests/e2e/city.mjs;; *) node tests/e2e/$t.mjs;; esac  # city-<id>: that city's own walk
+      - run: t=${{ matrix.test }}; case $t in towns) for c in higglebridge tidewhistle; do CITY=$c node tests/e2e/towns.mjs || bad=1; done; exit ${bad:-0};; city-*) CITY=${t#city-} node tests/e2e/city.mjs;; *) node tests/e2e/$t.mjs;; esac  # city-<id>: that city's own walk
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.test }}", path: test-results, retention-days: 3, if-no-files-found: ignore }
