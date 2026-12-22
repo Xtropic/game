@@ -470,6 +470,31 @@ def jars(im, d, k, col="8a4a34"):  # two tall glazed jars with cloth lids
         shade(im, ((x - q * .7) * k, (y - .78) * k, (x + q * .7) * k, (y - .5) * k), (214, 190, 140), lambda m: m.ellipse(((x - q * .66) * k, (y - .76) * k, (x + q * .66) * k, (y - .52) * k), fill=255), .7, 1.15, 5); d.line(((x - q * .6) * k, (y - .57) * k, (x + q * .6) * k, (y - .57) * k), fill=(150, 60, 46), width=10)
 
 
+@thing(1.3, 1.35)
+def window(im, d, k, _="1"):  # a carved mountain window, with the clouds outside
+    shade(im, (.06 * k, .06 * k, 1.24 * k, 1.3 * k), (128, 62, 40), lambda m: (m.rectangle((.12 * k, .16 * k, 1.18 * k, 1.2 * k), fill=255), m.rectangle((.04 * k, .06 * k, 1.26 * k, .2 * k), fill=255), m.rectangle((.06 * k, 1.16 * k, 1.24 * k, 1.28 * k), fill=255)), .7, 1.2, 4)
+    for x in (.22, .69):
+        d.rectangle((x * k, .3 * k, (x + .39) * k, 1.1 * k), fill=(142, 190, 226)); [d.ellipse(((x + a) * k, b * k, (x + a + .24) * k, (b + .15) * k), fill=(246, 250, 252)) for a, b in ((.02, .86), (.14, .92), (.08, .78), (.15, .5))]
+        d.pieslice(((x - .04) * k, .2 * k, (x + .43) * k, .5 * k), 180, 360, fill=(86, 42, 30)); d.line(((x + .195) * k, .3 * k, (x + .195) * k, 1.1 * k), fill=(86, 42, 30), width=10); d.rectangle((x * k, .3 * k, (x + .39) * k, 1.1 * k), outline=(70, 34, 24), width=8)
+    for i in range(9): d.rectangle(((.09 + i * .13) * k, .09 * k, (.15 + i * .13) * k, .15 * k), fill=CLOTH[i % 5])
+
+
+@thing(1.0, 1.45)
+def thangka(im, d, k, col="2e5aa0"):  # a painted scroll: a mountain, its cloud and its moon
+    c = rgbof(col); shade(im, (.08 * k, .08 * k, .92 * k, 1.36 * k), c, lambda m: m.rectangle((.12 * k, .1 * k, .88 * k, 1.32 * k), fill=255), .7, 1.15, 4); d.rectangle((.2 * k, .24 * k, .8 * k, 1.1 * k), fill=(240, 222, 178), outline=(214, 164, 62), width=9)
+    d.ellipse((.55 * k, .32 * k, .69 * k, .46 * k), fill=(222, 120, 60)); d.polygon([(.22 * k, .96 * k), (.42 * k, .5 * k), (.54 * k, .74 * k), (.62 * k, .62 * k), (.78 * k, .96 * k)], fill=(92, 124, 142)); d.polygon([(.42 * k, .5 * k), (.355 * k, .65 * k), (.42 * k, .62 * k), (.485 * k, .64 * k)], fill=(250, 250, 246))
+    [d.ellipse((x * k, .88 * k, (x + .24) * k, 1.04 * k), fill=(250, 246, 236)) for x in (.22, .38, .54)]
+    for y in (.08, 1.32): shade(im, (.02 * k, y * k, .98 * k, (y + .07) * k), (120, 74, 40), lambda m: m.rounded_rectangle((.04 * k, y * k, .96 * k, (y + .06) * k), 9, fill=255), .7, 1.3, 3)
+
+
+@thing(1.6, 1.0)
+def masks(im, d, k, _="1"):  # three cheerful dancing masks on hooks
+    for x, c in ((.3, (206, 70, 52)), (.8, (62, 128, 166)), (1.3, (226, 168, 52))):
+        shade(im, ((x - .23) * k, .2 * k, (x + .23) * k, .86 * k), c, lambda m: m.ellipse(((x - .21) * k, .22 * k, (x + .21) * k, .84 * k), fill=255), .65, 1.2, 4)
+        for s in (-1, 1): d.ellipse(((x + s * .09 - .06) * k, .4 * k, (x + s * .09 + .06) * k, .52 * k), fill=(252, 248, 236), outline=INK[:3], width=4); d.ellipse(((x + s * .09 - .025) * k, .44 * k, (x + s * .09 + .025) * k, .5 * k), fill=INK[:3])
+        d.chord(((x - .12) * k, .54 * k, (x + .12) * k, .76 * k), 0, 180, fill=(252, 248, 236), outline=INK[:3], width=5); [d.ellipse(((x + a - .035) * k, .15 * k, (x + a + .035) * k, .24 * k), fill=(246, 238, 214)) for a in (-.12, 0, .12)]
+
+
 def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot at x, y
     q = ImageDraw.Draw(im); b = lambda x0, y0, x1, y1, c, r=.03: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.rounded_rectangle(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), int(r * k), fill=255), .6, 1.3, 2)
     o = lambda x0, y0, x1, y1, c: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.ellipse(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), fill=255), .6, 1.3, 2)

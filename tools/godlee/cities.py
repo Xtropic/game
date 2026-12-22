@@ -171,7 +171,8 @@ class City:
         """A room behind the door of m.house(room=id). Its people: C.person(id, "in:<room id>", x, y, ...), counted inside the walls.
         things: (picture, x, y, width) lies flat (a rug); (picture, x, y, width, across[, deep]) stands on, and blocks, that many
         tiles with its foot on row y. Counted inside the walls too, so a room is more than a floor with shelves.
-        tables: what lies on its tables and counters, in turn ("mug", "pie", "cog", "book", "jar", "lamp", "cloth"...: cityart.table); without it they are plain."""
+        tables: what lies on its tables and counters, in turn ("mug", "pie", "cog", "book", "jar", "lamp", "cloth"...: cityart.table); without it they are plain.
+        A flat thing with y -1 hangs on the back wall: made/window, made/thangka:<colour>, made/masks, made/lintel."""
         plan = [list(r) for r in plan]; items, covered, n = [], [], 0
         for y, row in enumerate(plan) if tables else ():
             for kind, pic in (("t", "table"), ("s", "counter")):
@@ -179,7 +180,7 @@ class City:
                 while x < len(row):
                     w = 0
                     while x + w < len(row) and row[x + w] == kind: w += 1
-                    if w: items.append(dict(pic=f"made/{pic}{min(w, 3)}:" + "-".join(tables[(n + i) % len(tables)] for i in range(w)), x=x + 1, y=y + 1, w=w, dy=.06)); covered += [[x + i + 1, y + 1] for i in range(w)]; n += w
+                    if w: items.append(dict(pic=f"made/{pic}{min(w, 3)}:" + "-".join(tables[(n + i) % len(tables)] for i in range(min(w, 3))), x=x + 1, y=y + 1, w=w, dy=.06)); covered += [[x + i + 1, y + 1] for i in range(w)]; n += w
                     x += w or 1
         for pic, x, y, w, *solid in things:
             items.append(dict(pic=pic, x=x + 1, y=y + 1, w=w, dy=.1, **({} if solid else {"flat": True})))

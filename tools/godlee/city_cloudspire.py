@@ -36,7 +36,16 @@ FOLK = {"cs-" + k: v for k, v in dict(
     goat=dict(src="public-godlee/battle/gl-loftbuck.webp", h=1.25, still=True), thief=dict(src="public-godlee/battle/gl-treeloper.webp", hue=-16, light=1.1, head=0, h=1.0, still=True), yak=dict(src="public-godlee/painted/people/norbu.webp", hue=8, light=.62, head=0, h=1.75, still=True), chest=dict(made="chest", h=.95)).items()}
 
 
+WALLS = dict(teahouse=("window", 1.3, "thangka:a83a34", 3.4), hats=("masks", .5, "window", 3.9), inn=("thangka:3f7a56", .6, "window", 3, "window", 5.4, "masks", 7.2), dumplings=("window", .7, "window", 5.6), maps=("window", 1.0, "thangka:3a6a90", 3.1, "window", 4.8),
+             looms=("window", 3.8,), tailor=("thangka:7a4a86", 3.0, "window", 4.4), toys=("masks", .3, "window", 2.4, "masks", 4.0), cushions=("window", .4, "masks", 2.7, "window", 5.2), library=("window", 3.6, "thangka:a83a34", 5.1, "window", 6.3), greathall=("thangka:a83a34", .5, "thangka:2e5aa0", 1.8, "thangka:c08a34", 6.2, "thangka:3f7a56", 7.5),
+             bell=("window", 0, "window", 3.7), kitchen=("window", 3.2, "thangka:c08a34", 5.6), hermit=("window", 1.0, "thangka:2e5aa0", 2.8), boatshed=("window", .4, "window", 6.8), harbour=("thangka:2e5aa0", .4, "window", 2.8, "masks", 5.0), tinker=("window", 3.8, "masks", .6), cheese=("window", 1.9,))
+
+
 def build(C):
+    room = C.room  # what hangs on each room's back wall
+    def hung(id, *a, things=(), **kw):
+        w = WALLS[id]; room(id, *a, things=[(f"made/{w[i]}", w[i + 1], -1, dict(window=1.25, masks=1.5).get(w[i], .85)) for i in range(0, len(w), 2)] + list(things), **kw)
+    C.room = hung
     C.place("cloudspire", "Cloudspire", land="cloudspire", region="cloud")
     # things sold or found only up here
     C.item("momo", name="Steamed momo", heal=.35, text="A fat little dumpling, pinched shut in eighteen pleats. Somebody counted.")
@@ -95,11 +104,11 @@ def market(C):
     m.prop("made/spices", 27, 24, 2); m.prop("made/barrels", 11, 24, 1.8); m.prop("made/crates", 16, 20, 2)
 
     # ---------------- rooms ----------------
-    C.room("teahouse", "The Thousand Cups", ["kkkkkkkk", "________", "_t__t___", "________", "_t__t__m", "________"], things=[("made/rug:3a6a90", 1.5, 5, 5), ("made/stove", 5, 1, 3, 3)])
-    C.room("hats", "Choden's Hats", ["______", "______", "_t____", "______", "m_____"], things=[("made/rug:7a4a86", 1, 4, 4), ("made/hatstand", 0, 1, 2, 2), ("made/hatstand", 4, 1, 2, 2)])
-    C.room("inn", "The Snoring Yak Inn", ["b_b_b_b_c", "_________", "__tt_____", "________m", "ss_______", "_________"], rest=True, things=[("made/rug:3f7a56", 2.5, 5, 4), ("made/cushions:4", 6, 4, 2, 2)])
-    C.room("dumplings", "The Dumpling Kitchen", ["kkkkkkkk", "________", "_ttt____", "________", "________", "________"], things=[("made/stove", 3, 1, 3, 3), ("made/steamers", 6, 1, 2, 2), ("made/steamers", 6, 4, 2, 2), ("made/steamers", 0, 4, 2, 2)])
-    C.room("maps", "The Folded Map", ["kkk_kkk", "_______", "__ttt__", "_______", "x_____k", "_______"], things=[("made/rug:3a6a90", 1.2, 4, 4.6)])
+    C.room("teahouse", "The Thousand Cups", ["kkkkkkkk", "________", "_t__t___", "________", "_t__t__m", "________"], tables=["mug", "jar"], things=[("made/rug:3a6a90", 1.5, 5, 5), ("made/stove", 5, 1, 3, 3)])
+    C.room("hats", "Choden's Hats", ["______", "______", "_t____", "______", "m_____"], tables=["towel"], things=[("made/rug:7a4a86", 1, 4, 4), ("made/hatstand", 0, 1, 2, 2), ("made/hatstand", 4, 1, 2, 2)])
+    C.room("inn", "The Snoring Yak Inn", ["b_b_b_b_c", "_________", "__tt_____", "________m", "ss_______", "_________"], tables=["mug", "lamp", "book"], rest=True, things=[("made/rug:3f7a56", 2.5, 5, 4), ("made/cushions:4", 6, 4, 2, 2)])
+    C.room("dumplings", "The Dumpling Kitchen", ["kkkkkkkk", "________", "_ttt____", "________", "________", "________"], tables=["pie", "jar", "pie"], things=[("made/stove", 3, 1, 3, 3), ("made/steamers", 6, 1, 2, 2), ("made/steamers", 6, 4, 2, 2), ("made/steamers", 0, 4, 2, 2)])
+    C.room("maps", "The Folded Map", ["kkk_kkk", "_______", "__ttt__", "_______", "x_____k", "_______"], tables=["book", "lamp", "book"], things=[("made/rug:3a6a90", 1.2, 4, 4.6)])
 
     # ---------------- people ----------------
     P = C.person
@@ -171,8 +180,8 @@ def weavers(C):
     for x, y in ((20, 10), (24, 13), (13, 17), (22, 24), (39, 24)): m.prop("made/lantern", x, y, 1)
     m.rect(0, 16, 3, 17, "_"); m.rect(44, 25, 46, 26, "b"); m.exit([(47, 25), (47, 26)], DK, 1, 25, "right")                              # west balcony; the rope bridge to the Undercliff
 
-    C.room("looms", "The Great Loom Hall", ["___k_k___", "_________", "_________", "_________", "_________", "_________", "m_______m", "_________"], things=[("made/carpets", 0, 0, 3, 3), ("made/carpets", 6, 0, 3, 3), ("made/loom", 0, 2, 3, 3), ("made/loom", 6, 2, 3, 3), ("made/loom", 0, 5, 3, 3), ("made/loom", 6, 5, 3, 3), ("made/rug:a83a34", 2.5, 7, 4)]); C.room("tailor", "Norzom the Tailor", ["___k_k", "______", "_tt__m", "______", "______"], things=[("made/carpets", 0, 0, 3, 3), ("made/rug:c08a34", 1, 4, 4)])
-    C.room("toys", "Old Penjor's Toys", ["kkkkkk", "______", "_____x", "______", "m_____"], things=[("made/toyshelf", 0, 1, 2.9, 3), ("made/toyshelf", 3.1, 1, 2.9, 3), ("made/rug:3f7a56", 1, 4, 4)]); C.room("cushions", "The House of a Hundred Cushions", ["_______", "_______", "___t___", "_______", "_______", "_______"], things=[("made/rug:a83a34", 1.5, 4, 4), ("made/cushions:1", 0, 0, 2, 2), ("made/cushions:2", 5, 0, 2, 2), ("made/cushions:3", 0, 3, 2, 2), ("made/cushions:5", 5, 3, 2, 2), ("made/cushions:6", 0, 5, 2, 2), ("made/cushions:7", 5, 5, 2, 2)])
+    C.room("looms", "The Great Loom Hall", ["___k_k___", "_________", "_________", "_________", "_________", "_________", "m_______m", "_________"], things=[("made/carpets", 0, 0, 3, 3), ("made/carpets", 6, 0, 3, 3), ("made/loom", 0, 2, 3, 3), ("made/loom", 6, 2, 3, 3), ("made/loom", 0, 5, 3, 3), ("made/loom", 6, 5, 3, 3), ("made/rug:a83a34", 2.5, 7, 4)]); C.room("tailor", "Norzom the Tailor", ["___k_k", "______", "_tt__m", "______", "______"], tables=["towel", "lamp"], things=[("made/carpets", 0, 0, 3, 3), ("made/rug:c08a34", 1, 4, 4)])
+    C.room("toys", "Old Penjor's Toys", ["kkkkkk", "______", "_____x", "______", "m_____"], things=[("made/toyshelf", 0, 1, 2.9, 3), ("made/toyshelf", 3.1, 1, 2.9, 3), ("made/rug:3f7a56", 1, 4, 4)]); C.room("cushions", "The House of a Hundred Cushions", ["_______", "_______", "___t___", "_______", "_______", "_______"], tables=["mug"], things=[("made/rug:a83a34", 1.5, 4, 4), ("made/cushions:1", 0, 0, 2, 2), ("made/cushions:2", 5, 0, 2, 2), ("made/cushions:3", 0, 3, 2, 2), ("made/cushions:5", 5, 3, 2, 2), ("made/cushions:6", 0, 5, 2, 2), ("made/cushions:7", 5, 5, 2, 2)])
     P = C.person
     P("jigme", WV, 22, 13, "cs-jigme", "Jigme", ["I've been round this corner nine times now.", "L:Are you lost?", "No! ...Yes. I LIVE here."], warm=True)
     P("post", WV, 27, 10, "cs-gembo", "Postman Gembo", ["No numbers on the doors. No names. Just \"the blue one, next to the one that smells of soup\".", "Today somebody painted theirs. I've been standing here for an hour."])
@@ -224,10 +233,10 @@ def heights(C):
     m.dots("R", (13, 12), (30, 10), (5, 23), (39, 24)); m.dots("m", (4, 11), (6, 12), (8, 14), (29, 8), (33, 6), (35, 8), (14, 9))
     for x, y in ((18, 14), (28, 14), (9, 22), (12, 22), (43, 14), (43, 22)): m.prop("made/lantern", x, y, 1)
 
-    C.room("library", "The Monastery Library", ["___kk_kk___", "___________", "_tt_____tt_", "___________", "k___ttt___k", "___________", "m_________m", "___________"], things=[("made/rug:8a3a34", 3, 6, 5), ("made/scrolls", 0, 0, 3, 3), ("made/scrolls", 8, 0, 3, 3)])
+    C.room("library", "The Monastery Library", ["___kk_kk___", "___________", "_tt_____tt_", "___________", "k___ttt___k", "___________", "m_________m", "___________"], tables=["book", "lamp", "book"], things=[("made/rug:8a3a34", 3, 6, 5), ("made/scrolls", 0, 0, 3, 3), ("made/scrolls", 8, 0, 3, 3)])
     C.room("greathall", "The Great Hall", ["m_______m", "_________", "_________", "_________", "_________", "_________", "c_______c", "_________"], things=[("made/rug:c08a34", 2.5, 7, 4), ("made/altar", 3, 0, 3, 3), ("made/sandpicture", 3, 4, 3, 3, 2), ("made/cushions:4", 7, 4, 2, 2)])
-    C.room("bell", "The Bell Tower", ["xxxxx", "_____", "_____", "_____", "k____", "_____"], things=[("made/bell", 1, 2, 3, 3, 2)]); C.room("kitchen", "The Monks' Kitchen", ["kkkkkk_", "_______", "_tttt_x", "_______", "w____xx", "_______"], things=[("made/stove", 0, 1, 3, 3)])
-    C.room("hermit", "The Quiet Hut", ["b___k", "_____", "__t__", "_____"], things=[("made/rug:3a6a90", .7, 3, 3.6)])
+    C.room("bell", "The Bell Tower", ["xxxxx", "_____", "_____", "_____", "k____", "_____"], things=[("made/bell", 1, 2, 3, 3, 2)]); C.room("kitchen", "The Monks' Kitchen", ["kkkkkk_", "_______", "_tttt_x", "_______", "w____xx", "_______"], tables=["pie", "jar", "mug", "pie"], things=[("made/stove", 0, 1, 3, 3)])
+    C.room("hermit", "The Quiet Hut", ["b___k", "_____", "__t__", "_____"], tables=["mug"], things=[("made/rug:3a6a90", .7, 3, 3.6)])
     P = C.person
     P("abbot", "in:library", 5, 1, "cs-zangpo", "Abbot Zangpo", ["Two of my pupils were looking at a flag. One said, \"The flag is moving.\" The other said, \"No, the wind is moving.\"", "Their teacher said, \"It's your minds that are moving.\"", "L:So who was right?", "I've thought about that for forty years. Isn't it lovely when a question is bigger than its answer?"])
     P("librarian", "in:library", 9, 3, "cs-jamyang", "Brother Jamyang, who dusts the books", ["These books have no backs. Long loose pages, wrapped in cloth, between two boards. That's how we've always made them here.", "Please don't sneeze. The last person to sneeze in here put the year of the dog after the year of the soup."])
@@ -278,7 +287,7 @@ def docks(C):
     m.prop("made/lantern", 13, 24, 1); m.prop("made/lantern", 19, 29, 1); m.prop("made/lantern", 32, 27, 1); m.prop("made/lantern", 27, 20, 1); m.hang("made/washing:12", 9, 22, 4.6, 1.8); m.hang("made/washing:13", 32, 22, 4.6, 1.8)
     m.dots("R", (44, 24), (6, 29), (22, 20)); m.dots("T", (12, 22), (43, 21)); [m.prop("made/planter", *a, 1) for a in ((7, 27), (20, 28), (22, 28))]
 
-    C.room("boatshed", "Nima's Boat Shed", ["x_kkk_xx_", "_________", "_________", "_________", "x_______t", "_________"], things=[("made/boathull", 2, 3, 5, 5, 2)]); C.room("harbour", "The Harbour Office", ["kk_k_kk", "_______", "__ttt__", "_______", "m_____x", "_______"], things=[("made/rug:3f7a56", 1.2, 4, 4.6)])
+    C.room("boatshed", "Nima's Boat Shed", ["x_kkk_xx_", "_________", "_________", "_________", "x_______t", "_________"], tables=["cog"], things=[("made/boathull", 2, 3, 5, 5, 2)]); C.room("harbour", "The Harbour Office", ["kk_k_kk", "_______", "__ttt__", "_______", "m_____x", "_______"], tables=["book", "lamp", "clock"], things=[("made/rug:3f7a56", 1.2, 4, 4.6)])
     C.room("tinker", "Granny Wangmo's Workshop", ["kkkkkk", "______", "_____x", "______", "x_____"], things=[("made/workbench", 0, 1, 3, 3)]); C.room("cheese", "The Cheese Cellar", ["kkkkk", "_____", "_____", "_____", "_____"], things=[("made/cheeses", 0, 1, 2, 2), ("made/cheeses", 3, 1, 2, 2)])
     P = C.person
     P("pilot", DK, 13, 8, "cs-sangay", "Pilot Sangay", ["The balloon's full of hot air. Hot air spreads out, so it weighs less than the cold air round it, and up she goes!", "To come down, you let it cool. Or you hit something. I like the first way."])

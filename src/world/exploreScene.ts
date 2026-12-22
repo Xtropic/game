@@ -211,10 +211,27 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && !this.map?.file.world) {
       const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : 9) * TILE)); // a phone on its side: closer still
       // never any dead space past a place's edges (Mathew 2026-12-11): a small room is zoomed until it fills the screen
-      const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 };
+      const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 }, b = this.roomBox();
+      if (b && w >= h) return Math.min(w / b.w, h / b.h, h / (6.5 * TILE)); // a room that fits is shown whole: its back wall, everyone in it and its door
       return m ? Math.max(z, w / (m.width * TILE + 2 * ap.x), h / (m.height * TILE + 2 * ap.y)) : z;
     }
     const z = h > w ? Math.max(1, Math.round(w / 190)) : Math.max(1, Math.floor(Math.min(w / VIEW_W, h / VIEW_H))); return this.map?.file.world ? Math.max(1, z - 1) : z; }
+  private roomOf: WorldMap | null = null;
+  private roomBounds: { x: number; y: number; w: number; h: number } | null = null;
+  /** The walls and floor of a small painted room, in map pixels; null outdoors, and in a hall too big to show whole. */
+  private roomBox(): { x: number; y: number; w: number; h: number } | null {
+    if (!GODLEE || !this.map || !this.painted?.apronPx.y) return null;
+    if (this.roomOf !== this.map) {
+      this.roomOf = this.map; this.roomBounds = null; const m = this.map;
+      if (Object.values(m.file.legend).includes("iwall")) {
+        let x0 = m.width, x1 = 0, y0 = m.height, y1 = 0;
+        for (let y = 1; y < m.height - 1; y++) for (let x = 1; x < m.width - 1; x++) if (m.kindAt(x, y) !== "iwall") { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        const w = x1 - x0 + 3, h = y1 - y0 + 4; // a wall each side, two tiles of back wall, and the doorway
+        if (x1 >= x0 && w <= 18 && h <= 11.5) this.roomBounds = { x: (x0 - 1) * TILE, y: (y0 - 2) * TILE, w: w * TILE, h: h * TILE };
+      }
+    }
+    return this.roomBounds;
+  }
   private regionNow: string | null = null;
   private untilEncounter = 0;
   private fog = new Graphics();
@@ -347,6 +364,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
       for (const d of place.depth) this.people.addChild(d.view);
+      if (this.roomBox()) place.under.addChildAt(new Graphics().rect(-2000, -2000, 6000, 6000).fill(0x16110e), 0); // the dark of the rest of the house, as far as the screen goes
       if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
     }).catch(() => { clearTimeout(giveUp); if (this.painted === place) { this.painted = null; this.world.renderable = true; } });
@@ -1575,8 +1593,9 @@ export class ExploreScene implements Scene, StoryHost {
     // a painting with an apron shows the land round the place: the camera may roam over it, never past it
     const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
-    const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, p.x + ap.x + 6 - vw / 2))) - ap.x;
-    const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, p.y + ap.y + 9 - vh / 2))) - ap.y;
+    const rb = this.roomBox();
+    const cx = rb && rb.w <= vw + 1 ? rb.x + (rb.w - vw) / 2 : (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, p.x + ap.x + 6 - vw / 2))) - ap.x;
+    const cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, p.y + ap.y + 9 - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
     this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
