@@ -18,7 +18,7 @@ OUT = os.path.join(HERE, "..", "..", "data", "godlee", "critters.json")
 FIG = {"ironback": "gl-bellower", "mistwing": "mistwing", "delver": "glass-delver", "brineback": "glcrab", "reedcat": "gl-thornpup", "wadeskin": "gl-newt", "hearthling": "gl-hearthling",
        "strider": "gl-strider", "bellower": "gl-bellower", "gloamer": "gl-gloamer", "treeloper": "gl-treeloper", "loftbuck": "gl-loftbuck"}  # paintings in public-godlee/battle (art/critters/gen.sh)
 # what each family does in a fight when wild
-MOVES = {"mistwing": ["peck", "c.gust"], "delver": ["nip", "c.sting"], "brineback": ["nip", "c.pinch"], "reedcat": ["pounce", "nip"], "wadeskin": ["nip", "c.splash"], "hearthling": ["nip", "c.sizzle"],
+MOVES = {"mistwing": ["peck", "c.gust"], "delver": ["nip", "c.sting"], "brineback": ["nip", "c.pinch"], "reedcat": ["pounce", "c.bramble"], "wadeskin": ["nip", "c.splash"], "hearthling": ["nip", "c.sizzle"],
          "loftbuck": ["nip", "c.horns"], "strider": ["nip", "c.kick"], "bellower": ["nip", "c.boom"], "gloamer": ["nip", "c.glim"], "treeloper": ["pounce", "c.swing"], "ironback": ["nip", "c.plates"]}  # a family move each, like the critters Lee raises (src/edition/company.ts)
 
 # species, family, plain name, coat colour, temperament
