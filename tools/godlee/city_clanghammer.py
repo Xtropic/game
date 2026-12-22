@@ -47,7 +47,7 @@ def news(C, who, *said):
 
 def thread(C):
     """Clanghammer's part of the story's thread: the valve nobody came back to open, the grey ships, and a promise. Snooze sends Lee (part3.py, snoozeTalk)."""
-    C.errand("chcold", "Forewoman Snooze", "The lighthouse", ["Find out why the Old Workings are still cold. (Clanghammer: the tunnel on the right, the Hammer Yards, then the stair at the bottom.)"])
+    C.errand("chcold", "Forewoman Snooze", "The old lighthouse", ["Find out why the Old Workings are still cold. (Clanghammer: the tunnel on the right, the Hammer Yards, then the stair at the bottom.)"])
     iff, sett, toast = (C.G[k] for k in ("iff", "sett", "toast")); L = lambda *t: C.lines(None, list(t))
     C.maps[OD].prop("made/valve", 24.7, 7, 1.6, solid=1)
     C.thing("valve", OD, 25, 7, "A great red valve", [iff({"flag": "ch.warm"}, L("*The pipe is warm. Somebody has knitted it a little hat."), [iff({"flag": "glEngine"},

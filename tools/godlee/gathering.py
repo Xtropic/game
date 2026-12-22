@@ -38,7 +38,7 @@ PLACES = [
     ("ch.warm", "clanghammer", None, "The Old Workings have sent two hundred and twelve lamps, all lit, and all polished."),
 ]
 LATER = ("countess.done", "cloudspire.done", "clanghammer.done", "emberglen.done", "sunmarch.done", "frostmoor.done", "humdrum.done", "ch.warm")  # on Lantern Night the others go first: these mostly had their moment at the camp
-ADVENTURES = ["gurgle", "glitterway", "countess", "hurtle", "humdrum", "mornings", "kettle", "muddlewood"]
+ADVENTURES = ["gurgle", "glitterway", "countess", "hurtle", "humdrum", "morning", "kettle", "muddlewood"]
 
 
 def stages(a, b): return [f"g{i}" for i in range(a, b + 1)]
@@ -63,13 +63,13 @@ SENDERS = {
                  ("Captain Ami", "The Groaning Countess, off Tidewhistle. Something on board's still knocking. Somebody should go and see who it is.")),
     "kettle": (stages(51, 69), [("grimma", GRIMMA), ("bolli", BOLLI), ("grimma-home", GRIMMA), ("bolli-home", BOLLI)],
                ("Grimma and Bolli", "We are BOTH writing this. The All's Well bell has stopped. Please see if Hrefna is all right. The stair is at the Black Sand Beach.")),
-    "mornings": (stages(61, 69), [("azar", [("azar", "See that dark place, over the dunes? The House of a Thousand Mornings. When I was small it lit up the whole caravan road."), ("azar", "It's gone dark. I run past it with my eyes shut now. I don't like doing that. I keep falling over.")])],
+    "morning": (stages(61, 69), [("azar", [("azar", "See that dark place, over the dunes? The House of a Thousand Mornings. When I was small it lit up the whole caravan road."), ("azar", "It's gone dark. I run past it with my eyes shut now. I don't like doing that. I keep falling over.")])],
                  ("Speedy Azar", "The House of a Thousand Mornings has gone dark, and the caravans keep missing the road. I'd go, but I'm late.")),
     "glitterway": (stages(64, 69), [], ("Grandmother Oyun", "The hounds won't stop howling at the glacier. They only howl like that for somebody who's been left behind.")),
     "muddlewood": (stages(30, 69), [("nan-lh", [("nan", "Wren says the grey ships came in low over the Muddlewood, and all the whisperlings have hidden."), ("nan", "There's an old guardian in there. His eyes aren't what they were. I don't think he can tell who's a friend any more.")])],
                    ("Keeper Wren", "Every whisperling in the Muddlewood has gone into hiding, and the old guardian's upset. Be polite to him.")),
 }
-ASKS = {"kettle": "emberglen", "hurtle": "clanghammer", "mornings": "sunmarch", "humdrum": "cloudspire"}  # nobody asks a favour of Lee once he has broken with their land
+ASKS = {"kettle": "emberglen", "hurtle": "clanghammer", "morning": "sunmarch", "humdrum": "cloudspire"}  # nobody asks a favour of Lee once he has broken with their land
 
 
 def add(G):
@@ -132,7 +132,7 @@ def add(G):
         assert walk(S[script]), (script, start)
 
     after("omelette", "Behind the tents, Daddy and the cooks", iff({"flag": "higglebridge.done"}, [n("Nettie Plank and the bargees of Higglebridge brought the eggs. They tried to pay Daddy for taking them.")]))
-    after("council10", "At the end of the row, Lee plants", iff({"flag": "mornings.done", "not": "kd.broken.sunmarch"}, [n("Somebody has hung mirrors all down the ridge, from the House of a Thousand Mornings. Each one catches the light and hands it on to the next, as far as the very last tent.")]))
+    after("council10", "At the end of the row, Lee plants", iff({"flag": "morning.done", "not": "kd.broken.sunmarch"}, [n("Somebody has hung mirrors all down the ridge, from the House of a Thousand Mornings. Each one catches the light and hands it on to the next, as far as the very last tent.")]))
     after("council10", "Charlee sneezes, decisively.", iff({"flag": "humdrum.done"}, [n("The ground begins to hum. It's low, and it goes right down into your socks. One by one, along the whole ridge, people hum back.")]))
     after("armyWon", "The Gloam's army breaks", iff({"flag": "kettle.done"}, [n("Far away, over the hills, one deep bell begins to ring. It isn't a warning. It's Hrefna. All's well.")]))
     after("umbraxEnd", "All across the Gloam, the needle spires", iff({"flag": "muddlewood.done"}, [n("The very first green thing is a cushion of moss from the Muddlewood. The Root Warden is already kneeling beside it, with that sack of seeds.")]))

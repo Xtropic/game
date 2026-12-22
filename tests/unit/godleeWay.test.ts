@@ -21,7 +21,7 @@ describe("the goal needle always knows the way", () => {
     expect(at("g8", "gl-puddlebrook", { glFlourAsked: true, glFlour: true })).toEqual([20, 7]);
     expect(at("g34", "gl-clanghammer", { glGears: true })).toEqual([26, 18]);
     expect(at("g41", "gl-tidewhistle", { glBallast: true, glTideClock: true })).toEqual([12, 12]);
-    expect(at("g52", "gl-emberglen", { glDye: true, "chair.panic": true })).toEqual([17, 4]);
+    expect(at("g52", "gl-emberglen", { glDye: true })).toEqual([6, 3]); expect(at("g52", "gl-emberglen", { glDye: true, emTansy: true })).toEqual([12, 16]); expect(at("g52", "gl-emberglen", { glDye: true, emHorn: true })).toEqual([16, 5]); // Emberglen gives one job at a time (its second audit)
     expect(at("g108", "gl-puddlebrook", { glBertramLit: true })).toEqual([13, 17]);
   });
   it("has a goal at every stage that tells Lee to go somewhere", () => {
@@ -54,7 +54,7 @@ describe("Lee can always get there", () => {
   const lands: { map: string; x: number; y: number; from: string; step?: Story["steps"][number] }[] = [];
   const find = (o: unknown, from: string, step?: Story["steps"][number]): void => {
     // a landing on a ride's first tile is a seat in the cart, not a place to stand: the ride takes him on from there
-    if (Array.isArray(o)) return o.forEach((v, i) => { const g = v?.goto, r = g && o.slice(i, i + 4).find((n) => n?.ride)?.ride; if (r?.path?.[0]?.[0] !== g?.x || r?.path?.[0]?.[1] !== g?.y || !r) find(v, from, step); });
+    if (Array.isArray(o)) return o.forEach((v, i) => { const g = v?.goto, r = g && o.slice(i, i + 4).find((n) => n?.ride)?.ride; if (g && o[i + 1]?.hop?.fly) return; if (r?.path?.[0]?.[0] !== g?.x || r?.path?.[0]?.[1] !== g?.y || !r) find(v, from, step); }); // nor is one he flies straight on from
     if (!o || typeof o !== "object") return;
     const g = (o as { goto?: { map: string; x: number; y: number } }).goto; if (g) lands.push({ ...g, from, step });
     Object.values(o).forEach((v) => find(v, from, step));

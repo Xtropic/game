@@ -863,7 +863,7 @@ def gate(C):
     C.shop("gl-caravan", "zari", "Maman Zari's Cook-tent", "Eat now. The desert doesn't do lunch.", [["pebblebread", 16], ["dates", 9], ["salve", 15], ["bandage", 6], ["gl-robe", 135]], "Maman Zari sells food for the road, and loose robes to keep the sun off.")
     C.shop("gl-camel", "doctor", "The Camel Doctor", "It works on people too. Mostly.", [["salve", 13], ["willowbark", 9], ["bandage", 5], ["gl-camelbell", 52]], "Doctor Mehri sells salves, bandages and bells.")
     # words that depend on whether the qanat is running
-    fix = lambda who, yes, no: next(a for a in C.actors if a["id"] == f"sunmarch-{who}")["talk"][0]["else"].insert(0, wet(C, who, yes, no))
+    fix = lambda who, yes, no: next(a for a in C.actors if a["id"] == f"sunmarch-{who}")["talk"].insert(0, wet(C, who, yes, no))
     fix("darya", ["The water's back! I can sell it again! I mean, share it. I mean, sell it cheaply."], ["The well's dry, so every drop counts. We've still got what's in the water house. It's dark and cool in there, and the water keeps for months."])
     fix("mirab", ["Listen to it. Drip, trickle, chuckle, splash. I could name every bend in that tunnel."], ["I looked after the water for forty years. Then a grey ship came over, and it stopped. Just like that. I'm not coming down till it's back."])
     fix("bathman", ["Fresh water, all the way from the mountains! In you go. Mind the elbows."], ["No new water till the qanat runs. This is last week's. We're all sharing it. It's mostly elbows."])

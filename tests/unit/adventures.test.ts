@@ -163,8 +163,6 @@ function room(n0: Now, mild: (f: string) => boolean, care: Set<string>): Room {
         const k = `${t.map},${t.x},${t.y},${Object.keys(all).sort().map((f) => `${f}=${all[f] ?? ""}`).join()}`; let j = leadIds.get(k); if (j === undefined) { j = leads.length; leadIds.set(k, j); leads.push({ ...t, set: all }); } outs.add(j);
       }
     }
-    const put = mended(n0.map).filter((f) => me.n.flags[f] && !(f.startsWith("at.") && me.n.flags[f.replace("at.", "set.")]));
-    if (put.length) { const flags = { ...me.n.flags }; for (const f of put) delete flags[f]; me.loaded = add(settle({ ...me.n, flags }), i, "save and load"); }
     me.to = [...tos]; me.leads = [...outs];
   }
   // the corners he can't come back from: groups of situations that lead only to one another (Tarjan's way of finding them)

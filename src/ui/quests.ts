@@ -15,7 +15,7 @@ export interface QuestBook { lands: QuestLand[]; done: Quest[]; }
 const LANDS: [string, RegExp][] = [
   ["Cloudspire", /^(cs|hd|cloudspire|terraces|kitemeadow|arena|teashop|skytrail|weaver|monk|teafactory|herder)$/],
   ["Clanghammer", /^(ch|hs|clanghammer|lowerworks|foundry|workshop)$/],
-  ["Sunmarch", /^(sm|sunmarch|garden|qanat|windtower|bluedoor|brass|seedhouse)$/],
+  ["Sunmarch", /^(sm|mm|sunmarch|garden|qanat|windtower|bluedoor|brass|seedhouse)$/],
   ["Tidewhistle", /^(tw|tidewhistle|mangroves|bellhall|stilt\d|netmaker|reefhut)$/],
   ["Emberglen", /^(eg|uk|emberglen|blacksand|springcave|turf\d|hotbread)$/],
   ["Frostmoor", /^(fm|gw|frostmoor|frozenlake|icegorge|ropehut|birdhut)$/],

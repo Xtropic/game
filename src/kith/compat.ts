@@ -20,7 +20,7 @@ export const LOVES: Record<string, string> = {
   oona: "brineback", katla: "strider", nasrin: "gloamer", bahram: "ironback", solongo: "bellower", tenzin: "wadeskin", yangchen: "bellower", bramble: "treeloper",
   // the cities, towns and adventure places
   tsering: "mistwing", dema: "bellower", hob: "ironback", wick: "gloamer", darya: "wadeskin", pouri: "strider", tuppence: "reedcat", limpet: "brineback",
-  una: "hearthling", batu: "strider", plunge: "gloamer", zimba: "treeloper", magnus: "delver", hrefna: "hearthling", nergui: "bellower", twig: "loftbuck",
+  una: "hearthling", batu: "strider", plunge: "gloamer", zimba: "treeloper", magnus: "delver", hrefna: "hearthling", nergui: "bellower", twig: "loftbuck", parvaneh: "mistwing",
 };
 /** Which personalities suit each sort of person (the first two), and the one that doesn't. */
 const SUITS: Record<string, [string, string, string]> = {
