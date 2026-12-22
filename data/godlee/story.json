@@ -207,6 +207,8 @@
   "clanghammer-visitor": "A visitor",
   "clanghammer-mushroomer": "Aunt Morel",
   "clanghammer-den": "Old Cinder, who came down for a spanner",
+  "clanghammer-bargee": "Skipper Bram, waiting for the lock",
+  "clanghammer-duckgirl": "Tib, who is counting ducks",
   "clanghammer-dot": "Dot Sprocket, inventor (aged nine)",
   "q-chtrolley-1-find": "Trundle the tea trolley",
   "q-chtrolley-2-find": "Trundle the tea trolley",
@@ -13371,6 +13373,59 @@
    "name": "A signpost"
   },
   {
+   "id": "clanghammer-bargee",
+   "map": "gl-lowerworks",
+   "x": 21,
+   "y": 11,
+   "look": "ch-carter2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-bargee",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-bargee",
+       "text": "\"That's my barge, the *Slow Marigold*. Twenty tonnes of coal, and one horse can pull her. Water holds her up, so there's nothing to lift. You just have to get her going.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"How do you stop her?\""
+      },
+      {
+       "say": "clanghammer-bargee",
+       "text": "\"You start stopping her yesterday.\""
+      }
+     ]
+    }
+   ],
+   "name": "Skipper Bram, waiting for the lock"
+  },
+  {
+   "id": "clanghammer-duckgirl",
+   "map": "gl-lowerworks",
+   "x": 6,
+   "y": 16,
+   "look": "ch-twin1",
+   "talk": [
+    {
+     "say": "clanghammer-duckgirl",
+     "text": "\"There were six ducks. Then there were five ducks. Then one popped up behind me and said QUACK.\""
+    },
+    {
+     "say": "clanghammer-duckgirl",
+     "text": "\"Now there are six ducks and I need new socks.\""
+    }
+   ],
+   "name": "Tib, who is counting ducks"
+  },
+  {
    "id": "clanghammer-dot",
    "map": "gl-ch-yards",
    "x": 8,
@@ -13454,7 +13509,7 @@
                  "then": [
                   {
                    "say": "clanghammer-dot",
-                   "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+                   "text": "\"You ate at our table.\""
                   }
                  ],
                  "else": [
@@ -13492,7 +13547,7 @@
                    "then": [
                     {
                      "say": "clanghammer-dot",
-                     "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+                     "text": "\"You ate at our table.\""
                     }
                    ],
                    "else": [
@@ -13530,7 +13585,7 @@
                      "then": [
                       {
                        "say": "clanghammer-dot",
-                       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+                       "text": "\"You ate at our table.\""
                       }
                      ],
                      "else": [
@@ -13977,7 +14032,7 @@
                    "then": [
                     {
                      "say": "clanghammer-hob",
-                     "text": "\"You ate at our table.\""
+                     "text": "\"We mend things here. You break them.\""
                     }
                    ],
                    "else": [
@@ -14087,7 +14142,7 @@
                      "then": [
                       {
                        "say": "clanghammer-hob",
-                       "text": "\"You ate at our table.\""
+                       "text": "\"We mend things here. You break them.\""
                       }
                      ],
                      "else": [
@@ -14354,7 +14409,7 @@
                  "then": [
                   {
                    "say": "clanghammer-wick",
-                   "text": "\"We mend things here. You break them.\""
+                   "text": "\"We heard. We've nothing to say to you.\""
                   }
                  ],
                  "else": [
@@ -14392,7 +14447,7 @@
                    "then": [
                     {
                      "say": "clanghammer-wick",
-                     "text": "\"We mend things here. You break them.\""
+                     "text": "\"We heard. We've nothing to say to you.\""
                     }
                    ],
                    "else": [
@@ -14641,7 +14696,7 @@
                  "then": [
                   {
                    "say": "clanghammer-foreman",
-                   "text": "\"We heard. We've nothing to say to you.\""
+                   "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
                   }
                  ],
                  "else": [
@@ -14679,7 +14734,7 @@
                    "then": [
                     {
                      "say": "clanghammer-foreman",
-                     "text": "\"We heard. We've nothing to say to you.\""
+                     "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
                     }
                    ],
                    "else": [
@@ -14717,7 +14772,7 @@
                      "then": [
                       {
                        "say": "clanghammer-foreman",
-                       "text": "\"We heard. We've nothing to say to you.\""
+                       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
                       }
                      ],
                      "else": [
@@ -20316,7 +20371,7 @@
   {
    "id": "wild-lowerworks",
    "map": "gl-lowerworks",
-   "x": 12,
+   "x": 5,
    "y": 10,
    "look": "glint",
    "talk": [
@@ -20604,7 +20659,7 @@
   {
    "id": "ring-hammer-bout",
    "map": "gl-lowerworks",
-   "x": 5,
+   "x": 2,
    "y": 10,
    "look": "glint",
    "talk": [
@@ -20765,8 +20820,8 @@
   {
    "id": "q-fizz",
    "map": "gl-lowerworks",
-   "x": 2,
-   "y": 16,
+   "x": 18,
+   "y": 11,
    "look": "rc-fizz",
    "talk": [
     {
@@ -22094,8 +22149,8 @@
   {
    "id": "q-fizz-fight",
    "map": "gl-lowerworks",
-   "x": 16,
-   "y": 4,
+   "x": 28,
+   "y": 3,
    "look": "glint",
    "talk": [
     {

@@ -33,7 +33,7 @@ def build(C):
     C.hat("ch-funnel", "A copper funnel with a chin strap", "Clanghammer, Pipe Alley, at the end of a dead end")
     C.hat("ch-hardhat", "A hard hat made for a hen", "Clanghammer, eleven lunches")
     yards(C); market(C); terraces(C); old(C)
-    ways(C); quests(C)
+    ways(C); lowerworks(C); quests(C)
 
 
 def ways(C):
@@ -43,8 +43,22 @@ def ways(C):
                  (9, 20): "steps", (10, 20): "steps", (9, 21): "exit", (10, 21): "exit"})
     for y in (14, 15): C.way(CH, 31, y, YD, 1, y - 6, "right"); C.way(CH, 0, y, TR, 46, y - 2, "left")
     C.way(CH, 9, 21, MK, 23, 2); C.way(CH, 10, 21, MK, 24, 2)
-    C.patch(LW, {(0, 9): "exit", (31, 17): "exit", **{(12, y): "steps" for y in range(12, 16)}}); C.way(LW, 0, 9, MK, 46, 19, "left"); C.way(LW, 31, 17, OD, 1, 25, "right")
+    C.patch(LW, {(0, 9): "exit", (31, 17): "exit", (15, 13): "water", **{(12, y): "steps" for y in range(12, 16)}}); C.way(LW, 0, 9, MK, 46, 19, "left"); C.way(LW, 31, 17, OD, 1, 25, "right")
     C.thing("sign", CH, 18, 19, "A signpost", ["*THE GREAT ENGINE: straight up. You can't miss it. It's the size of a hill.", "*HAMMER YARDS: the tunnel on the right, under the pass road. CLIFF TERRACES: the tunnel on the left, under the boat landing.", "*STEAM MARKET: the little stair, bottom left. LOWER WORKS: the big stair.", "*Under that, in very small letters: LOST? ASK SOMEBODY SOOTY."])
+
+
+def lowerworks(C):
+    """The old Lower Works, dressed like the rest of the city: Big Ada's foundry, the lock with a barge in it, and the great screw. Its own people and doors stay put."""
+    C.dress(LW, [("clanghammer/boiler", 5.4, 6, 3.6), (BRICK + "|wall=d8b8a0", 3.6, 8, 4.2), (MILL + "|wall=cfc0b4,hue=-10", 7.7, 8, 3.2), ("made/chimney", 9.6, 5, 1.5),
+                 (BRICK + "|hue=170,wall=e6dcd0,flip=1", 20.8, 5, 4.4), ("made/screw", 24.9, 11, 3.2), ("made/lockgate", 18.8, 15, 1.4), ("made/barge", 13.5, 14, 4),
+                 ("made/heap:coal", 1, 4, 2, 2), ("made/cart:hot", 12, 5, 1.8, 2), ("made/ingots", 11, 7, 1.3, 1), ("made/anvil", 9, 10, 1.2), ("made/heap:sand", 28, 4, 2.2, 2), ("made/pipewall", 28, 7, 2.2, 2),
+                 ("made/cogs", 20, 8, 2.2, 2), ("made/barrels", 21, 17, 1.8, 2), ("made/crates", 5, 18, 2, 2), ("made/heap:ore", 9, 18, 2.6, 2), ("made/cart:scrap", 24, 18, 1.8, 2), ("made/crates", 27.6, 17, 1.4),
+                 *[(k, x - dx, y + dy, w, *n) for x, y in ((2, 9), (13, 8), (18, 8), (29, 9), (8, 16), (18, 17), (26, 16)) for k, w, dx, dy, n in (("made/pool", 5, 2, 1.4, ("flat",)), ("made/steamlamp", 1, 0, 0, (1,)))]],
+            cover=[(3, 3, 10, 8), (21, 3, 24, 5), (26, 3, 26, 11), (19, 12, 19, 15), (8, 10, 9, 10), (28, 17, 28, 17)],
+            grade={"cobble": ((150, 140, 134), .6, .92), "path": ((176, 144, 112), .5, .85), "rock": ((112, 98, 92), .55, .82), "water": ((60, 140, 160), .5, .9)}, rise=1.7, drop="cliff")
+    P = C.person
+    P("bargee", LW, 21, 11, "ch-carter2", "Skipper Bram, waiting for the lock", ["That's my barge, the *Slow Marigold*. Twenty tonnes of coal, and one horse can pull her. Water holds her up, so there's nothing to lift. You just have to get her going.", "L:How do you stop her?", "You start stopping her yesterday."])
+    P("duckgirl", LW, 6, 16, "ch-twin1", "Tib, who is counting ducks", ["There were six ducks. Then there were five ducks. Then one popped up behind me and said QUACK.", "Now there are six ducks and I need new socks."], warm=True)
 
 
 def H(m): return lambda p, *a, **k: m.house(p, *a, door=DOOR[p.split("|")[0]], **k)
@@ -467,6 +481,33 @@ def art(A):
     def pipes3(im, d, k, _="1"):  # three pipes side by side, all different
         for y, w, c, j in ((.3, .36, (88, 132, 122), (.8, 3.1, 5.3)), (.82, .5, COPPER, (1.5, 4.2)), (1.4, .3, (150, 92, 70), (.5, 2.6, 4.9))): pipe(im, k, 0, y, 6, y, w, c, j)
         hub(im, k, 3.1, .82, .26); puffs(im, k, [(1.5, 1.2, .12), (1.62, 1.02, .1)], 120)
+
+    @A.thing(3.2, 9.6)
+    def screw(im, d, k, _="1"):  # an Archimedes screw: a great spiral in an open iron trough, lifting water from the canal to the pipe at the top
+        for x in (.62, 2.58): bar(im, k, x, 9.3, x, 1.2, .2, IRON)
+        box(im, k, .8, 1.3, 2.4, 9.5, (62, 74, 84), .3); n = 9
+        for i in range(n):  # the spiral: each turn a bright copper blade with water sitting on it
+            y = 1.75 + i * .84; poly(im, k, [(.86, y + .5), (2.34, y), (2.34, y + .34), (.86, y + .84)], COPPER, .5, 1.35); poly(im, k, [(.95, y + .40), (2.22, y - .02), (2.22, y + .08), (.95, y + .52)], (96, 190, 212), .85, 1.25, 2)
+        q = Image.new("RGBA", im.size, (0, 0, 0, 0)); D(q).rectangle((2.05 * k, 1.5 * k, 2.38 * k, 9.4 * k), fill=(16, 22, 36, 90)); D(q).rectangle((.98 * k, 1.5 * k, 1.1 * k, 9.4 * k), fill=(255, 255, 255, 60)); im.alpha_composite(q)
+        for y in (3.4, 5.9, 8.4): box(im, k, .5, y, 2.7, y + .2, STEEL, .03); rivets(im, k, [(.66, y + .1), (2.54, y + .1)], r=.04)
+        pipe(im, k, 1.6, 1.5, 3.1, 1.5, .4, COPPER, (2.7,)); cogwheel(im, k, 1.6, .85, .78, BRASS, 12, .3, 4); box(im, k, .5, 1.5, 2.7, 1.74, STEEL, .04)
+        puffs(im, k, [(.7, 9.35, .16), (1.2, 9.45, .2), (2.0, 9.45, .2), (2.55, 9.35, .15)], 200, (214, 240, 246))
+
+    @A.thing(1.4, 4.6)
+    def lockgate(im, d, k, _="1"):  # a pair of lock gates seen from the bank: thick timbers, iron straps and a walkway along the top
+        box(im, k, .12, .1, 1.28, .62, (150, 144, 138), .04); box(im, k, .12, 4.0, 1.28, 4.5, (150, 144, 138), .04)
+        for i in range(8): box(im, k, .38, .55 + i * .44, 1.02, .97 + i * .44, dim(WOOD, .8 + .12 * (i % 2)), .02)
+        for y in (1.0, 2.2, 3.4): box(im, k, .3, y, 1.1, y + .14, IRON, .02); rivets(im, k, [(.42, y + .07), (.98, y + .07)], r=.035)
+        bar(im, k, .7, .3, .7, 4.2, .12, dim(WOOD, 1.2)); hub(im, k, .7, 2.3, .26)
+        for y in (1.6, 2.9): puffs(im, k, [(1.12, y, .1), (1.24, y + .14, .09)], 190, (214, 240, 246))
+
+    @A.thing(4.4, 1.9)
+    def barge(im, d, k, col="3a7a86"):  # a coal barge with a little painted cabin
+        c = rgbof(col); poly(im, k, [(.1, .85), (.5, 1.6), (3.9, 1.6), (4.3, .85)], c); poly(im, k, [(.05, .76), (4.35, .76), (4.24, .98), (.16, .98)], (206, 72, 52)); q = D(im)
+        for i in range(9): x = 1.5 + i * .26; oval(im, k, x, .42 + .12 * ((i * 7) % 3), x + .42, .86 + .1 * ((i * 5) % 2), (54, 52, 60), line=2)
+        box(im, k, .45, .2, 1.42, .84, (226, 190, 96), .05); box(im, k, .36, .1, 1.5, .28, (150, 56, 48), .04); box(im, k, .6, .42, .84, .66, (150, 204, 220), .03); box(im, k, 1.02, .4, 1.24, .82, (96, 60, 44), .02); q.line((1.3 * k, .14 * k, 1.3 * k, 0), fill=INK, width=16)
+        for x in (.9, 1.9, 2.9, 3.5): oval(im, k, x, 1.1, x + .28, 1.38, (238, 226, 196), line=2)
+        puffs(im, k, [(.4, 1.62, .14), (1.4, 1.7, .16), (2.6, 1.7, .16), (3.8, 1.62, .14)], 190, (206, 236, 246))
 
     @A.thing(3, 3)
     def pipewall(im, d, k, _="1"):  # a clump of standing pipes with a gauge and a valve
