@@ -123,14 +123,29 @@
    "when": {
     "flag": [
      "quest.countess.1",
+     "countess.handle",
+     "countess.top"
+    ],
+    "not": "countess.done"
+   },
+   "text": "Got the handle! Slide down the rope, or climb back down.",
+   "at": [
+    18,
+    10
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
      "countess.handle"
     ],
     "not": "countess.done"
    },
-   "text": "Got the handle! Go back down, or slide down the rope.",
+   "text": "Got the handle! Back down to the deck, and the hatch.",
    "at": [
-    18,
-    10
+    8,
+    25
    ]
   },
   {

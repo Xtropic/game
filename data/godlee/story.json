@@ -50615,6 +50615,11 @@
          "sfx": "squeal"
         },
         {
+         "set": {
+          "countess.top": false
+         }
+        },
+        {
          "fade": "WHEEEEEEEEE. Splat."
         },
         {
@@ -50635,6 +50640,17 @@
     }
    ],
    "name": "A rope to the beach"
+  },
+  {
+   "id": "countess-gull",
+   "map": "gl-gc-rigging",
+   "x": 33,
+   "y": 17,
+   "look": "gc-gull",
+   "when": {
+    "not": "countess.gulls"
+   },
+   "name": "An enormous gull"
   },
   {
    "id": "countess-find-nesthat",
@@ -51270,6 +51286,10 @@
      "text": "Stuck upright in the grass at the bottom: a long pole with a brass hook."
     },
     {
+     "say": "",
+     "text": "Lee takes the very small towel off it first, folds it, and leaves it somewhere dry."
+    },
+    {
      "say": "rhea",
      "text": "\"That'll do it! That's for pulling things in when you can't reach.\""
     },
@@ -51668,7 +51688,19 @@
                "countess.globe": 3
               }
              },
-             "then": [],
+             "then": [
+              {
+               "toast": "The globe rocks in its groove... and stays where it is."
+              },
+              {
+               "look": {
+                "x": 20,
+                "y": 18,
+                "stay": true,
+                "secs": 1.5
+               }
+              }
+             ],
              "else": [
               {
                "if": {
@@ -51835,7 +51867,19 @@
                    }
                   }
                  ],
-                 "else": []
+                 "else": [
+                  {
+                   "toast": "The globe rocks in its groove... and stays where it is."
+                  },
+                  {
+                   "look": {
+                    "x": 20,
+                    "y": 10,
+                    "stay": true,
+                    "secs": 1.5
+                   }
+                  }
+                 ]
                 }
                ]
               }
@@ -51877,15 +51921,15 @@
            ],
            "else": [
             {
-             "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
-            },
-            {
              "if": {
               "atLeast": {
                "countess.globe": 3
               }
              },
              "then": [
+              {
+               "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+              },
               {
                "ride": {
                 "who": "countess-globe3",
@@ -51960,7 +52004,19 @@
                  "countess.globe": 2
                 }
                },
-               "then": [],
+               "then": [
+                {
+                 "toast": "The globe rocks in its groove... and stays where it is."
+                },
+                {
+                 "look": {
+                  "x": 28,
+                  "y": 14,
+                  "stay": true,
+                  "secs": 1.5
+                 }
+                }
+               ],
                "else": [
                 {
                  "if": {
@@ -51969,6 +52025,9 @@
                   }
                  },
                  "then": [
+                  {
+                   "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+                  },
                   {
                    "ride": {
                     "who": "countess-globe1",
@@ -52036,7 +52095,19 @@
                    }
                   }
                  ],
-                 "else": []
+                 "else": [
+                  {
+                   "toast": "The globe rocks in its groove... and stays where it is."
+                  },
+                  {
+                   "look": {
+                    "x": 20,
+                    "y": 10,
+                    "stay": true,
+                    "secs": 1.5
+                   }
+                  }
+                 ]
                 }
                ]
               }
@@ -52101,7 +52172,19 @@
                  "countess.globe": 3
                 }
                },
-               "then": [],
+               "then": [
+                {
+                 "toast": "The globe rocks in its groove... and stays where it is."
+                },
+                {
+                 "look": {
+                  "x": 20,
+                  "y": 18,
+                  "stay": true,
+                  "secs": 1.5
+                 }
+                }
+               ],
                "else": [
                 {
                  "if": {
@@ -52268,7 +52351,19 @@
                      }
                     }
                    ],
-                   "else": []
+                   "else": [
+                    {
+                     "toast": "The globe rocks in its groove... and stays where it is."
+                    },
+                    {
+                     "look": {
+                      "x": 20,
+                      "y": 10,
+                      "stay": true,
+                      "secs": 1.5
+                     }
+                    }
+                   ]
                   }
                  ]
                 }
@@ -52497,7 +52592,19 @@
                      "countess.globe": 1
                     }
                    },
-                   "then": [],
+                   "then": [
+                    {
+                     "toast": "The globe rocks in its groove... and stays where it is."
+                    },
+                    {
+                     "look": {
+                      "x": 36,
+                      "y": 10,
+                      "stay": true,
+                      "secs": 1.5
+                     }
+                    }
+                   ],
                    "else": [
                     {
                      "ride": {
@@ -52634,15 +52741,15 @@
              ],
              "else": [
               {
-               "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
-              },
-              {
                "if": {
                 "atLeast": {
                  "countess.globe": 3
                 }
                },
                "then": [
+                {
+                 "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+                },
                 {
                  "ride": {
                   "who": "countess-globe3",
@@ -52717,7 +52824,19 @@
                    "countess.globe": 2
                   }
                  },
-                 "then": [],
+                 "then": [
+                  {
+                   "toast": "The globe rocks in its groove... and stays where it is."
+                  },
+                  {
+                   "look": {
+                    "x": 28,
+                    "y": 14,
+                    "stay": true,
+                    "secs": 1.5
+                   }
+                  }
+                 ],
                  "else": [
                   {
                    "if": {
@@ -52726,6 +52845,9 @@
                     }
                    },
                    "then": [
+                    {
+                     "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+                    },
                     {
                      "ride": {
                       "who": "countess-globe1",
@@ -52793,7 +52915,19 @@
                      }
                     }
                    ],
-                   "else": []
+                   "else": [
+                    {
+                     "toast": "The globe rocks in its groove... and stays where it is."
+                    },
+                    {
+                     "look": {
+                      "x": 20,
+                      "y": 10,
+                      "stay": true,
+                      "secs": 1.5
+                     }
+                    }
+                   ]
                   }
                  ]
                 }
@@ -53022,7 +53156,19 @@
                      "countess.globe": 1
                     }
                    },
-                   "then": [],
+                   "then": [
+                    {
+                     "toast": "The globe rocks in its groove... and stays where it is."
+                    },
+                    {
+                     "look": {
+                      "x": 36,
+                      "y": 10,
+                      "stay": true,
+                      "secs": 1.5
+                     }
+                    }
+                   ],
                    "else": [
                     {
                      "ride": {
@@ -53626,7 +53772,7 @@
        "then": [
         {
          "say": "countess-bootle",
-         "text": "\"\"Permission to ask something, sir. Do you need a bosun? For the lighthouse? The Captain says I've got shore leave. I don't know what it IS, but I've got it.\"\""
+         "text": "\"Permission to ask something, sir. Do you need a bosun? For the lighthouse? The Captain says I've got shore leave. I don't know what it IS, but I've got it.\""
         },
         {
          "if": {
@@ -53857,6 +54003,32 @@
     "flag": "countess.done"
    },
    "name": "Captain Clamp"
+  },
+  {
+   "id": "countess-window",
+   "map": "gl-gc-ballroom",
+   "x": 15,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.countess-window": true
+     }
+    },
+    {
+     "say": "",
+     "text": "The beach is a long, long way down. Forty dots are sitting on it, in rows, looking up."
+    },
+    {
+     "say": "",
+     "text": "There's a rope tied by the window, neatly coiled, with a label: FOR WHEN THEY COME BACK."
+    }
+   ],
+   "when": {
+    "not": "countess.done"
+   },
+   "name": "A little round window"
   },
   {
    "id": "countess-quick",
@@ -106587,6 +106759,11 @@
    ],
    "do": [
     {
+     "set": {
+      "countess.top": false
+     }
+    },
+    {
      "if": {
       "not": "quest.countess.3"
      },
@@ -115090,6 +115267,21 @@
     {
      "say": "rhea",
      "text": "\"That's the way on. But how do I get across to it?\""
+    },
+    {
+     "mood": "funny"
+    },
+    {
+     "look": {
+      "x": 36,
+      "y": 18,
+      "stay": true,
+      "secs": 1.6
+     }
+    },
+    {
+     "say": "",
+     "text": "And on the far right: a tall striped pole, with a brass hook on the end. Somebody small has hung a towel on it."
     },
     {
      "mood": ""

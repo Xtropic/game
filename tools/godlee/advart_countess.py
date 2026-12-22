@@ -105,7 +105,7 @@ def deckchair(im, d, k, col="e8584e"): c = rgbof(col); [bar(im, a, b, .08, PALE,
 @thing(1.4, 1.4)
 def mopbucket(im, d, k, _="1"): bar(im, (.5, .8), (1.2, .06), .09, PALE, k); poly(im, [(.15, .6), (.95, .6), (.85, 1.3), (.25, 1.3)], (96, 164, 190), k); disc(im, .55, .6, .4, (190, 232, 244), k, .12); [disc(im, x, .52, .09, (250, 252, 255), k) for x in (.35, .55, .72)]
 @thing(.9, 4)
-def boathook(im, d, k, _="1"): bar(im, (.45, 3.95), (.45, .5), .12, PALE, k); [bar(im, (.45, y), (.45, y + .3), .13, (232, 88, 78), k) for y in (1.0, 1.7)]; q = ImageDraw.Draw(im); q.arc((.42 * k, .08 * k, .82 * k, .6 * k), 180, 60, fill=INK, width=int(.15 * k)); q.arc((.44 * k, .1 * k, .8 * k, .58 * k), 184, 56, fill=GOLD, width=int(.1 * k)); poly(im, [(.36, .55), (.54, .55), (.45, .02)], GOLD, k)
+def boathook(im, d, k, _="1"): bar(im, (.45, 3.95), (.45, .5), .12, PALE, k); poly(im, [(.14, 2.05), (.76, 2.05), (.78, 2.95), (.12, 3.0)], (250, 244, 230), k, .88, 1.05, 3); [poly(im, [(.13, y), (.77, y), (.77, y + .12), (.13, y + .12)], (244, 130, 150), k, .9, 1.1, 1) for y in (2.2, 2.7)]; [bar(im, (.45, y), (.45, y + .3), .13, (232, 88, 78), k) for y in (1.0, 1.7)]; q = ImageDraw.Draw(im); q.arc((.42 * k, .08 * k, .82 * k, .6 * k), 180, 60, fill=INK, width=int(.15 * k)); q.arc((.44 * k, .1 * k, .8 * k, .58 * k), 184, 56, fill=GOLD, width=int(.1 * k)); poly(im, [(.36, .55), (.54, .55), (.45, .02)], GOLD, k)
 def _boots(im, k, spots):
     P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee", "battle", "gl-bootcrab.webp"); crab = Image.open(P).convert("RGBA"); arr = np.asarray(crab).astype(np.float32); dyed = {}
     for x, foot, h, hue, flip in spots:
@@ -173,7 +173,17 @@ def doorway(im, d, k, n="1"):  # a golden door standing open, with the ballroom'
     glow(im, .95, 1.9, .75, (255, 224, 130), k, 170); disc(im, .95, .18, .13, (150, 214, 232), k)
 @thing(1.9, 2.6)
 def porthole(im, d, k, _="1"):  # a round window standing open, with a rope tied to it
-    disc(im, .95, .95, .9, BRASS, k); disc(im, .95, .95, .68, (120, 206, 232), k, None, .85, 1.3); [disc(im, .95 + .79 * math.cos(a), .95 + .79 * math.sin(a), .06, (150, 104, 48), k) for a in np.arange(0, 6.28, .785)]; q = ImageDraw.Draw(im); q.pieslice((.3 * k, .3 * k, 1.6 * k, 1.6 * k), 20, 160, fill=(250, 236, 200)); rope(im, [(1.6, 1.4), (1.75, 1.9), (1.3, 2.2), (1.0, 2.45), (1.6, 2.5)], k, .09)
+    disc(im, .95, .95, .9, BRASS, k); disc(im, .95, .95, .68, (120, 206, 232), k, None, .85, 1.3); [disc(im, .95 + .79 * math.cos(a), .95 + .79 * math.sin(a), .06, (150, 104, 48), k) for a in np.arange(0, 6.28, .785)]; q = ImageDraw.Draw(im); q.pieslice((.3 * k, .3 * k, 1.6 * k, 1.6 * k), 20, 160, fill=(250, 236, 200)); q = ImageDraw.Draw(im); [(q.ellipse(((.95 - r) * k, (2.2 - r * .42) * k, (.95 + r) * k, (2.2 + r * .42) * k), outline=INK, width=int(.15 * k)), q.ellipse(((.95 - r + .025) * k, (2.2 - r * .42 + .025) * k, (.95 + r - .025) * k, (2.2 + r * .42 - .025) * k), outline=(222, 188, 130), width=int(.1 * k))) for r in (.62, .46, .3)]
+def _beam(n, up): return lambda im, d, k, _="1": [box(im, *((.02, i - .05, .44, i + 1.05) if up else (i - .05, .02, i + 1.05, .44)), (150, 96, 58), k, .01, .75, 1.15) for i in range(n)]
+for _n in (2, 4, 12): cityart.MADE[f"beamh{_n}"] = (_n, .46, _beam(_n, False))  # one long beam, along the edge of a pool
+for _n in (2, 4, 7, 9, 14): cityart.MADE[f"beamv{_n}"] = (.46, _n, _beam(_n, True))
+@thing(3, 3.4)
+def ziprope(im, d, k, _="1"):  # a post, and a rope going away down to the beach
+    P = [(2.62 - 2.5 * t, .5 + 2.7 * t + .35 * math.sin(t * math.pi)) for t in np.linspace(0, 1, 16)]; rope(im, P, k, .1); a = np.asarray(im).astype(np.float32).copy(); a[..., 3] *= np.clip((np.arange(a.shape[1]) / k - .1) / .9, 0, 1)[None, :]; im.paste(Image.fromarray(a.astype(np.uint8), "RGBA")); bar(im, (2.7, 1.35), (2.7, .2), .2, WOOD, k); disc(im, 2.7, .22, .15, GOLD, k); disc(im, 2.3, .82, .12, (206, 82, 66), k)
+@thing(2.6, 2.6)
+def tingull(im, d, k, _="1"):  # a gull the size of a pony, in a biscuit tin
+    [bar(im, (x, 2.5), (x, 2.05), .1, (240, 160, 110), k) for x in (1.3, 1.65)]; poly(im, [(1.9, 1.3), (2.55, 1.05), (2.45, 1.4), (1.95, 1.75)], (60, 64, 74), k); disc(im, 1.45, 1.55, .82, (250, 250, 248), k, .62, .82, 1.04); disc(im, 1.68, 1.5, .58, (176, 186, 198), k, .4); disc(im, .8, .95, .42, (250, 250, 248), k, .44, .85, 1.04)
+    poly(im, [(.5, .95), (.02, 1.08), (.5, 1.2)], (246, 190, 60), k); disc(im, .68, .92, .075, (40, 34, 40), k); bar(im, (.54, .78), (.82, .84), .05, (60, 50, 54), k); poly(im, [(.34, .12), (1.24, .12), (1.28, .72), (.3, .72)], (206, 82, 66), k); poly(im, [(.3, .36), (1.27, .36), (1.27, .54), (.3, .54)], CREAM, k, .9, 1.05, 2); disc(im, .79, .14, .46, (222, 226, 234), k, .1)
 @thing(9, 14)
 def mast(im, d, k, _="1"):
     bar(im, (4.5, 13.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 13.65 * k, 5.4 * k, 13.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))

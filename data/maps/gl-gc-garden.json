@@ -210,7 +210,7 @@
     },
     "not": "countess.done"
    },
-   "text": "The water's all on the right. Something tall is sticking up out of it...",
+   "text": "The water's all on the right, round that striped pole. How could you make it run away?",
    "at": [
     19,
     18
@@ -227,7 +227,7 @@
     },
     "not": "countess.done"
    },
-   "text": "The way through is clear! What's that tall pole, over on the right?",
+   "text": "The way through is clear! Go and get that striped pole, over on the right.",
    "at": [
     37,
     18
