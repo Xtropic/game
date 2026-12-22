@@ -21,7 +21,7 @@ import { LANDS, REALM, REALMS, canBetray, garrisonOf, kingdomDay, kingdomOpen, o
 import { regionBattle } from "../army/fields";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
-import { TILE, WILD, WorldMap, type MapFile } from "./map";
+import { TILE, WILD, WorldMap, type MapFile, BOX, blockedBy } from "./map";
 import { REGIONS } from "./content";
 import { encounter, partyUnits, type Traveller } from "../battle/encounters";
 import type { BattleDef, BattleState } from "../battle/rules";
@@ -84,7 +84,7 @@ import { newTerm } from "../story/terms";
 import { NotesPanel } from "../ui/notesPanel";
 import { GameMenu } from "../ui/gameMenu";
 import type { Slot } from "../core/save";
-import { StoryRunner, holds, partyOf, type Actor, type KithGift, type Step, type Story, type StoryHost, type Where } from "../story/story";
+import { StoryRunner, goalFor, holds, partyOf, type Actor, type KithGift, type Step, type Story, type StoryHost, type Where } from "../story/story";
 
 /** Where resting is free (home, friends), what an inn charges per wounded fighter, and how far a barn night heals. */
 const FREE_REST = new Set(["camp", "umes", "thornwick", "gl-in-home", "gl-in-grans"]), INN_COST = 4, BARN_REST = 0.7;
@@ -94,7 +94,6 @@ const WAIT_DAYS = 3;
 export const VIEW_W = 320, VIEW_H = 180;
 const WALK = 60, RUN = 104; // pixels per second
 const NO_ANCHOR = { x: 0, y: 0 };
-const BOX = { w: 10, h: 6, ox: 1, oy: 11 }; // player's collision box at the feet, relative to the sprite's top-left
 /** Most travelling companions beside Rhea (Ash not counted): the battle line has six places. */
 const MAX_TRAVEL = 5;
 /** Story companions who fight with their own battle moves. */
@@ -411,6 +410,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.player.sprite.parent) this.people.addChild(this.player.sprite);
     const stage = String(this.flags.stage ?? "");
     this.objective.text = this.objectiveFor(stage);
+    this.goal = goalFor(this.story, this.where());
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
     if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - 16;
     this.atmos.setLight(String(this.flags.light ?? "day"));
@@ -1353,17 +1353,12 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   private tileKey(): string { const [tx, ty] = this.feetTile(); return `${this.map.file.id}:${tx},${ty}`; }
-  /** The goal tile for this stage on this map, if the story names one. */
-  private goalTile(): [number, number] | null {
-    const g = this.story.goals?.[String(this.flags.stage ?? "")]; if (!g) return null;
-    const id = this.map.file.id;
-    for (const [k, v] of Object.entries(g)) { const [m, flag] = k.split("?"); if (m === id && flag && this.flags[flag]) return v; }
-    return g[id] ?? null;
-  }
+  /** Where the goal needle points (worked out when the story changes, not every frame). */
+  private goal: [number, number] | null = null;
   private objBack = new Graphics();
   private drawNeedle(): void {
     const n = this.needle; n.clear();
-    const goal = this.objective.text && !this.runner.busy ? this.goalTile() : null;
+    const goal = this.objective.text && !this.runner.busy ? this.goal : null;
     this.objective.x = this.mx + (goal ? 30 : 0);
     // God Lee: a dark backing so the goal reads from the sofa over sky, snow or sand
     this.objBack.clear();
@@ -1400,9 +1395,10 @@ export class ExploreScene implements Scene, StoryHost {
     if (hit) this.runner.run(hit.a.touch!);
   }
 
-  /** Actors block like walls, except notes lying on the ground. */
+  /** Actors block like walls, except notes lying on the ground. Someone the player is already standing in never blocks
+   *  (a story step can put a person where he is), so he can always walk out of them. */
   private blockedByActor(x: number, y: number): boolean {
-    return this.shown.some(({ a }) => { if (a.pickup) return false; const nx = a.x * TILE + 2 + BOX.ox, ny = a.y * TILE - 2 + BOX.oy; return x < nx + BOX.w && x + BOX.w > nx && y < ny + BOX.h && y + BOX.h > ny; });
+    return blockedBy(this.shown.map((s) => s.a), x, y, this.player.x + BOX.ox, this.player.y + BOX.oy);
   }
 
   private hazard(dt: number): void {
@@ -1476,6 +1472,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.runner.busy) { this.sceneRan = true; return; }
     if (GODLEE && this.sceneRan && !this.fading && !this.ended) { this.sceneRan = false; this.pendingAuto = true; } // God Lee: every finished scene is kept, so a reload never repeats it
     if (this.pendingAuto && !this.fading) { this.pendingAuto = false; this.save("auto"); }
+    if (!this.world.renderable) { if (inp.wasPressed("menu") || inp.wasPressed("cancel")) this.openMenu(); return; } // the painting hasn't arrived: nobody walks about in the dark
     this.hazard(dt);
     if (this.runner.busy) return;
     if (this.teachNow(dt)) return;
@@ -1690,7 +1687,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Read-only view for tests and debugging. */
   debug() {
     return { three: this.w3 && !this.world.visible ? this.w3.moodNow : null, map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing, dialog: this.dialog.text, note: this.dialog.noteShown, choosing: this.dialog.choosing, speaking: this.dialog.speaking, zoom: this.zoom,
-      region: this.map.regionAt(...this.feetTile()), stage: String(this.flags.stage ?? ""), objective: this.objective.text, followers: this.followers.map((f) => f.id), seen: this.followers.filter((f) => f.sprite.visible).map((f) => f.id), busy: this.runner.busy, fading: !!this.fading, ended: !!this.ended, hp: this.hp, joining: this.joins.showing };
+      region: this.map.regionAt(...this.feetTile()), stage: String(this.flags.stage ?? ""), objective: this.objective.text, followers: this.followers.map((f) => f.id), seen: this.followers.filter((f) => f.sprite.visible).map((f) => f.id), busy: this.runner.busy || !this.world.renderable, fading: !!this.fading, ended: !!this.ended, hp: this.hp, joining: this.joins.showing };
   }
 }
 

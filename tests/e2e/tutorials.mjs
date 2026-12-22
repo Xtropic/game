@@ -40,9 +40,11 @@ try {
     return top();
   };
   const coachNow = () => page.evaluate(() => window.__lull.battle()?.coachShown ?? "");
+  // every prompt shown in a fight, noted on each frame: on a slow machine one can come and go between two looks from here
+  await page.evaluate(() => { window.__coach = new Set(); const f = () => { const c = window.__lull.battle()?.coachShown; if (c) window.__coach.add(c); requestAnimationFrame(f); }; f(); });
   /** One battle with real keys. pick(debug) returns the skill to choose (default: the first); every ring gets a timed press. */
   const fight = async (pick = () => null, ms = 150000) => {
-    const lines = new Set(); const t0 = Date.now();
+    const lines = new Set(); const t0 = Date.now(); await page.evaluate(() => window.__coach.clear());
     while (Date.now() - t0 < ms) {
       const d = await page.evaluate(() => { const bt = window.__lull.battle(); if (!bt) return null; const q = bt.qte; return { ...bt.debug(), q: q ? { t: q.t, lead: q.lead, mode: q.mode, grade: q.grade } : null, coach: bt.coachShown }; });
       if (!d) { if ((await top()).id === "guide") { await settle(); continue; } break; }
@@ -60,7 +62,7 @@ try {
       }
       await page.waitForTimeout(40);
     }
-    return [...lines];
+    return [...new Set([...lines, ...(await page.evaluate(() => [...window.__coach]))])];
   };
 
   // ---------------- 1. the pillow fight ----------------
@@ -74,7 +76,7 @@ try {
   await page.waitForTimeout(900); await shot("1-pillow");
   let said = await fight();
   console.log("  Daddy said:", said.join(" | "));
-  for (const [what, re] of [["menu", /Pick Wrench combo/], ["target", /choose me/], ["hit", /just as the ring closes/], ["brace", /blue ring to block/]])
+  for (const [what, re] of [["menu", /Pick Wrench combo/], ["target", /Now choose Sid/], ["hit", /just as the ring closes/], ["brace", /blue ring to block/]])
     if (!said.some((l) => re.test(l))) fail(`no ${what} prompt from Daddy`); else ok(`Daddy's ${what} prompt`);
   if (!said.every((l) => !/\{/.test(l))) fail("a prompt still has a {placeholder}");
   await settle((t) => t.id === "guide");
@@ -173,9 +175,14 @@ try {
     await key("Enter", 500); // "To the field" has the focus
     a = await army();
     if (a.phase !== "field" || !/onto the red scarecrows/.test(a.coach)) fail(`no order prompt (${JSON.stringify(a)})`); else ok(`order prompt: ${a.coach}`);
-    await page.keyboard.down("ArrowDown"); // the cursor, down towards the scarecrows (a slow test browser moves it slowly)
-    for (let i = 0; i < 60 && (await page.evaluate(() => window.__lull.game.scenes.top.cur.y)) < 8; i++) await page.waitForTimeout(100);
-    await page.keyboard.up("ArrowDown"); await page.waitForTimeout(200);
+    // the cursor goes onto the nearer scarecrows, as Snooze asks (only a charge at them counts as the order): held
+    // while they are far off, then tapped, because a slow browser moves the cursor a long way in one frame
+    const straw = () => page.evaluate(() => { const t = window.__lull.game.scenes.top, c = t.s.cos.filter((q) => q.side === "theirs")[0], sel = t.s.cos.find((q) => q.id === t.sel), at = t.cur.on ? t.cur : sel; return { dx: c.x - at.x, dy: c.y - at.y }; });
+    for (let i = 0; i < 200; i++) {
+      const { dx, dy } = await straw(); if (Math.hypot(dx, dy) < 0.9) break;
+      const down = Math.abs(dy) > Math.abs(dx), far = Math.max(Math.abs(dx), Math.abs(dy)) > 4, k = down ? (dy > 0 ? "ArrowDown" : "ArrowUp") : (dx > 0 ? "ArrowRight" : "ArrowLeft");
+      await page.keyboard.down(k); await page.waitForTimeout(far ? 120 : 20); await page.keyboard.up(k); await page.waitForTimeout(80);
+    }
     await key("Enter", 400); // order the chosen company there
     a = await army(); await shot("11-drill-order");
     if (!/press Space/.test(a.coach)) fail(`no pause prompt after the order (${a.coach})`); else ok(`pause prompt: ${a.coach}`);
