@@ -65,7 +65,7 @@ try {
   const talk = async (id) => {
     const at = await find(id); if (!at) { fail(`${id} isn't here (${(await ex()).map})`); return read(); }
     if (!(await walk(at[0], at[1], true))) return read(); const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
-    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150);
+const turn = at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp"; await page.keyboard.down(turn); await page.waitForFunction((w) => window.__lull.scene().player.facing === w, turn.slice(5).toLowerCase(), { timeout: 3000 }).catch(() => {}); await page.keyboard.up(turn); await page.waitForTimeout(100); // held until he has turned: a busy machine can miss a tap
     for (let i = 0; i < 3; i++) { await press("Enter", 100); if (await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.dialog || s.dialog.open || s.runner.busy; }, null, { timeout: 2500 }).then(() => true).catch(() => false)) break; } // a busy machine can miss a press
     await page.waitForTimeout(150); return read();
   };

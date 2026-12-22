@@ -579,7 +579,7 @@ def trim(im, D, A, k):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def join(mid, ways, stairs=(), things=(), src=None, rims=False):
+def join(mid, ways, stairs=(), things=(), src=None, rims=False, patch=(), swaps=()):
     """Paints new ways onto a finished painting, where a city joins an old town.
     ways: [(x0, y0, x1, y1)] in tiles, laid with the stones of the path at src (a box in tiles of that same painting);
     stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/god-lee-private/art/city-backup."""
@@ -597,12 +597,21 @@ def join(mid, ways, stairs=(), things=(), src=None, rims=False):
         dark = ndi.gaussian_filter((ndi.gaussian_filter(rock, (k * .1, k * .1, 0)).mean(-1) < 100).astype(np.float32), k * .1)  # rock beside it: an inked edge and a shadow, as round the rest of the town
         tex = tex * (1 - .45 * np.clip(dark * 1.6, 0, 1) * (1 - np.clip((m - .5) * 2, 0, 1)))[..., None]; ink = (np.clip(1 - np.abs(m - .5) * 2.6, 0, 1) * np.clip(dark * 2.2 - .3, 0, 1))[..., None]
         im = Image.fromarray(np.clip((rock * (1 - m[..., None]) + tex * m[..., None]) * (1 - ink) + np.array([34, 28, 28]) * ink, 0, 255).astype(np.uint8)).convert("RGBA")
+    for b in patch:  # pale scraps of an older painting showing at the edge of the cobbles: the same cobbles over them
+        x0, y0, x1, y1 = (max(0, v) for v in box(b)); y1 = min(y1, im.height); x1 = min(x1, im.width); s = np.asarray(im.crop(box(src)).convert("RGB")).astype(np.float32); t = np.concatenate([s, s[:, ::-1]], 1); t = np.concatenate([t, t[::-1]], 0)
+        t = np.tile(t, ((y1 - y0) // t.shape[0] + 1, (x1 - x0) // t.shape[1] + 1, 1))[: y1 - y0, : x1 - x0]; g = np.asarray(im.crop((x0, y0, x1, y1)).convert("RGB")).astype(np.float32); sat = g.max(-1) - g.min(-1)
+        pale = ndi.gaussian_filter(((g.mean(-1) > 142) & (sat < 34)).astype(np.float32), k * .09); m = np.clip((pale - .16) * 7, 0, 1); yy, xx = np.mgrid[0:m.shape[0], 0:m.shape[1]]; edge = np.minimum(np.minimum(xx + (x0 == 0) * 999, m.shape[1] - xx + (x1 == im.width) * 999), np.minimum(yy, m.shape[0] - yy)) / (k * .25)
+        m = (m * np.clip(edge, 0, 1))[..., None]; im.paste(Image.fromarray((g * (1 - m) + t * m).astype(np.uint8)), (x0, y0))
     d = ImageDraw.Draw(im, "RGBA")
     for b in stairs:
         x0, y0, x1, y1 = box(b); d.rectangle((x0 - 8, y0, x1 + 8, y1), fill=(84, 74, 66)); n = max(1, round((y1 - y0) / k * 4)); h = (y1 - y0) / n
         for i in range(n): v = int(r.integers(-7, 8)); Y = y0 + i * h; d.rectangle((x0, Y, x1, Y + h * .72), fill=(182 + v, 172 + v, 156 + v)); d.rectangle((x0, Y + h * .72, x1, Y + h), fill=(104, 94, 84)); d.line((x0, Y + 2, x1, Y + 2), fill=(222, 214, 200), width=3)
     for pic, x, y, w in things:
         q = picture(pic); q = q.resize((int(w * k), int(q.height * w * k / q.width)), Image.LANCZOS); im.alpha_composite(q, (int((x + A) * k), int((y + A) * k) - q.height))
+    if swaps:  # pictures that appear once a flag is set (as District.swap): (picture, x, foot y, width, flag)
+        ix = json.load(open(f"{P}/index.json")); ix[mid]["builds"] = []
+        for i, (pic, x, y, w, flag) in enumerate(swaps): q = picture(pic); q = q.resize((round(w * 96), round(q.height * w * 96 / q.width)), Image.LANCZOS); q.save(f"{P}/{e['dir']}swap{i}.webp", quality=86, method=4); ix[mid]["builds"].append({"file": f"swap{i}.webp", "x": round(x + w / 2, 3), "y": y, "h": round(q.height / 96, 3), "flag": flag})
+        json.dump(ix, open(f"{P}/index.json", "w"), indent=1)
     im.convert("RGB").save(f, quality=86, method=4); print(mid, "joined", os.path.getsize(f) // 1024, "KB")
 
 
