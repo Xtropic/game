@@ -884,5 +884,18 @@
    "Ring the All's Well bell!"
   ],
   "city": true
+ },
+ "morning": {
+  "name": "Mahin",
+  "where": "The Rooftops",
+  "steps": [
+   "Turn the mirrors on the Rooftops, over the dunes east of the Garden of Four Streams.",
+   "Send the beam round the Court of Oranges.",
+   "Light both suns by the Still Pools.",
+   "Match the colours in the Hall of Windows.",
+   "Light two suns at once in the Mirror Hall.",
+   "Meet the Simurgh in the Hall of Mornings."
+  ],
+  "city": true
  }
 }

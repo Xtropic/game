@@ -237,7 +237,7 @@ def bandrock(im, d, k, _="1"):
 
 
 @thing(1.6, 1.6)
-def geyser(im, d, k, _="1"):  # a geyser's mouth: a little round pool in a knobbly cup of pale stone
+def ukgeyser(im, d, k, _="1"):  # a geyser's mouth: a little round pool in a knobbly cup of pale stone
     for i in range(13): a = i * .483; x, y = .8 + math.cos(a) * .58, .8 + math.sin(a) * .5; shade(im, ((x - .2) * k, (y - .18) * k, (x + .2) * k, (y + .18) * k), (240, 222, 188) if i % 2 else (250, 200, 120), lambda m: m.ellipse(((x - .17) * k, (y - .14) * k, (x + .17) * k, (y + .14) * k), fill=255), .75, 1.12, 3)
     shade(im, (.28 * k, .34 * k, 1.32 * k, 1.26 * k), (70, 196, 214), lambda m: m.ellipse((.3 * k, .37 * k, 1.3 * k, 1.23 * k), fill=255), .65, 1.4, 3); q = ImageDraw.Draw(im); [q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(236, 252, 255, 220)) for x, y, z in ((.62, .7, .06), (.95, .66, .08), (.8, .95, .07), (1.05, .95, .05), (.6, .92, .04))]
 

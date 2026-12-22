@@ -256,6 +256,22 @@
   "kettle-grum": "Grumblecrust",
   "hrefna": "Hrefna",
   "kettle-ketil-heart": "Ketil",
+  "morning-mahin": "Mahin",
+  "morning-parvaneh": "Parvaneh",
+  "morning-hodhod": "Hodhod",
+  "morning-golnar": "Golnar, who minds the trees",
+  "morning-hodhod-roofs": "Hodhod",
+  "morning-hodhod-oranges": "Hodhod",
+  "morning-hodhod-pools": "Hodhod",
+  "morning-hodhod-windows": "Hodhod",
+  "morning-hodhod-mirrors": "Hodhod",
+  "morning-simurghlit": "A bird too bright to look at",
+  "morning-simurgh": "The Simurgh of the Mirrors",
+  "morning-mahin2": "Mahin",
+  "morning-parvaneh2": "Parvaneh",
+  "parvaneh": "Parvaneh",
+  "morning-kitten": "A very small glint cat",
+  "morning-hodhod-dawn": "Hodhod",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -21817,6 +21833,2863 @@
    "name": "The steam lift"
   },
   {
+   "id": "morning-r-gate",
+   "map": "gl-mm-roofs",
+   "x": 15,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.r.gate"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      },
+      {
+       "say": "rhea",
+       "text": "\"There's a sunbeam up there, going to waste. I need to bend it down here.\""
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-r-one",
+   "map": "gl-mm-roofs",
+   "x": 15,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.r.gate"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "not": "morning.mirror"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "A tall mirror in a brass frame, on a pin. It creaks round at a touch, and stops with a click."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Light goes in a straight line until something turns it. And it bounces off a mirror at the same slant it came in.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"So if I turn the mirror, I turn the sunshine!\""
+        },
+        {
+         "set": {
+          "morning.mirror": true
+         }
+        }
+       ]
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.r.one"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.r.one": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.r.one": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.r"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-s-stair",
+   "map": "gl-mm-roofs",
+   "x": 29,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.s.stair"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-s-two",
+   "map": "gl-mm-roofs",
+   "x": 41,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.s.stair"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.s.two"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.s.two": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.s.two": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.s"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-s-three",
+   "map": "gl-mm-roofs",
+   "x": 41,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.s.stair"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.s.three"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.s.three": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.s.three": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.s"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-awning",
+   "map": "gl-mm-roofs",
+   "x": 11,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 11,
+      "y": 12
+     }
+    },
+    {
+     "hop": {
+      "x": 11,
+      "y": 5,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A very tight awning"
+  },
+  {
+   "id": "morning-find-turban",
+   "map": "gl-mm-roofs",
+   "x": 12,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under a wind tower, where nobody has climbed for years: a tiny silk turban, with a feather on it as long as Lee's arm."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's for a baby prince. Or a very grand egg.\""
+    },
+    {
+     "say": "",
+     "text": "There's a label. \"LOST PROPERTY. IF NOBODY COMES IN FORTY YEARS, FINDERS KEEPERS. MAHIN'S GRANDMOTHER.\" It has been forty-one."
+    },
+    {
+     "set": {
+      "hat.turban": true
+     }
+    },
+    {
+     "set": {
+      "hat.turban": true
+     }
+    },
+    {
+     "toast": "Hat found: A very small turban with a very large feather"
+    }
+   ],
+   "when": {
+    "not": "hat.turban"
+   },
+   "name": "Something silk"
+  },
+  {
+   "id": "morning-find-roofcoins",
+   "map": "gl-mm-roofs",
+   "x": 44,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Coins in the gutter. The wind has polished them till they shine."
+    },
+    {
+     "set": {
+      "found.morning.roofcoins": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.morning.roofcoins"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "morning-tower",
+   "map": "gl-mm-roofs",
+   "x": 18,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Cool air breathes out of the bottom of it. Charlee parks himself in the way, and his ears blow back."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's a wind-catcher. The slots at the top grab the breeze and send it down into the house. It's hundreds of years older than an electric fan, and it never needs plugging in.\""
+    }
+   ],
+   "name": "A wind tower"
+  },
+  {
+   "id": "morning-mahin",
+   "map": "gl-mm-roofs",
+   "x": 6,
+   "y": 17,
+   "look": "mm-mahin",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.done"
+     },
+     "then": [
+      {
+       "say": "morning-mahin",
+       "text": "\"Look along the road. There. You can see the light from the first well to the last hill.\""
+      },
+      {
+       "say": "morning-mahin",
+       "text": "\"Four caravans came in last night. Nobody was lost. Nobody was even cross.\""
+      },
+      {
+       "if": {
+        "stage": [
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "morning-mahin",
+         "text": "\"Not one grey sail this month. I keep looking, out of habit. It's a lovely habit to be losing.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g64",
+           "g65",
+           "g67",
+           "g69",
+           "g70",
+           "g72",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g85",
+           "g89",
+           "g90",
+           "g91",
+           "g93",
+           "g95",
+           "g99",
+           "g100",
+           "g103"
+          ]
+         },
+         "then": [
+          {
+           "say": "morning-mahin",
+           "text": "\"The grey ships go round us now. A wide way round. I think they don't care for mirrors. Perhaps they don't like what they see.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "morning-mahin",
+           "text": "\"There were grey ships over the dunes at dawn. They turned aside when the light touched them. I noticed that.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.morning.1"
+       },
+       "then": [
+        {
+         "say": "morning-mahin",
+         "text": "\"There's the sunbeam, over by the blue dome. Turn the mirror, and send it down to the stone sun.\""
+        },
+        {
+         "say": "morning-mahin",
+         "text": "\"Take your time. It took my grandmother all morning, and she'd done it every day for sixty years.\""
+        }
+       ],
+       "else": [
+        {
+         "run": "mm.mahin"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Mahin"
+  },
+  {
+   "id": "morning-hodhod-roofs",
+   "map": "gl-mm-roofs",
+   "x": 28,
+   "y": 14,
+   "look": "mm-hodhod",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.s.stair"
+     },
+     "then": [
+      {
+       "say": "morning-hodhod",
+       "text": "\"HOO! Down the stairs! I'll go first. I shall be there before you. Kindly be amazed when you arrive.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.morning.1"
+       },
+       "then": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"You may look at me. Everybody does. The crest is real.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"The way on? It's THAT way. *He points his wing at a wall. ...The wall has moved. It was that way yesterday.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"Two mirrors, along and down and back. Follow the beam with your eyes, as I do. I have excellent eyes. I'm mostly crest.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"HOO, hoo, hoo. One doesn't chat with strangers. Speak to Mahin first.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Hodhod"
+  },
+  {
+   "id": "morning-notyet",
+   "map": "gl-mm-roofs",
+   "x": 21,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A sign: PLEASE ASK MAHIN. SHE'S THE ONE WITH THE SPADE."
+    }
+   ],
+   "when": {
+    "not": "quest.morning.1"
+   },
+   "name": "A rope with a carpet over it"
+  },
+  {
+   "id": "morning-o-court",
+   "map": "gl-mm-oranges",
+   "x": 6,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.o.court"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-o-one",
+   "map": "gl-mm-oranges",
+   "x": 41,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.o.court"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.o.one"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.o.one": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.o.one": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.o"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-o-cart",
+   "map": "gl-mm-oranges",
+   "x": 41,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.o.court"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.o.cart"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.o.cart": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.o.cart": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.o"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "set.morning-cart"
+   },
+   "name": "The mirror on wheels"
+  },
+  {
+   "id": "morning-cart",
+   "map": "gl-mm-oranges",
+   "x": 36,
+   "y": 28,
+   "look": "mm-cart",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.morning-cart"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's just where it needs to be."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A big mirror, folded down on a little cart. Walk into it and keep walking to push it."
+      },
+      {
+       "say": "",
+       "text": "If it gets stuck in a corner, leave and come back: it will be where it started."
+      }
+     ]
+    }
+   ],
+   "name": "A mirror on wheels",
+   "push": [
+    {
+     "if": {
+      "eq": {
+       "at.morning-cart": "41,26"
+      },
+      "not": "set.morning-cart"
+     },
+     "then": [
+      {
+       "set": {
+        "set.morning-cart": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "The wheels drop into two worn dents in the tiles. Click. The mirror stands up by itself."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's been in this spot every day for eight hundred years. It knew the way.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "morning-tap",
+   "map": "gl-mm-oranges",
+   "x": 29,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.o.court"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's fine as it is.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.quiet"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.quiet": false
+         }
+        },
+        {
+         "say": "",
+         "text": "The south fountain leaps up again."
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.quiet": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The south fountain sinks down, burps, and stops."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Water bends the light all over the place. With that jet going, no beam could ever get through in one piece.\""
+        }
+       ]
+      },
+      {
+       "run": "light.morning.o"
+      }
+     ]
+    }
+   ],
+   "name": "A fountain tap"
+  },
+  {
+   "id": "morning-golnar",
+   "map": "gl-mm-oranges",
+   "x": 16,
+   "y": 10,
+   "look": "mm-gardener",
+   "talk": [
+    {
+     "say": "morning-golnar",
+     "text": "\"Two hundred orange trees, and only three went under the sand. I dug them out with a spoon. You can't rush roots.\""
+    },
+    {
+     "say": "morning-golnar",
+     "text": "\"A garden in four parts, with water down the middle. It's a very old idea of ours. We had a word for a garden with a wall round it. You use it too. It's where you get PARADISE.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Really?\""
+    },
+    {
+     "say": "morning-golnar",
+     "text": "\"Really. And ORANGE, that came from us as well. By the time it got to you, it had been on a very long journey, and lost its N.\""
+    },
+    {
+     "if": {
+      "stage": [
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "say": "morning-golnar",
+       "text": "\"Listen. Bees! All day long. I'd forgotten how rude they are.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g64",
+         "g65",
+         "g67",
+         "g69",
+         "g70",
+         "g72",
+         "g79",
+         "g80",
+         "g81",
+         "g82",
+         "g83",
+         "g85",
+         "g89",
+         "g90",
+         "g91",
+         "g93",
+         "g95",
+         "g99",
+         "g100",
+         "g103"
+        ]
+       },
+       "then": [
+        {
+         "say": "morning-golnar",
+         "text": "\"When the grey ships pass, the bees stop. I count to forty. Then they start again. So I start again too.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "morning-golnar",
+         "text": "\"There was a shadow on my trees this week, long and grey, and not a cloud in the sky. The blossom shut. I didn't like it.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Golnar, who minds the trees"
+  },
+  {
+   "id": "morning-find-orangebox",
+   "map": "gl-mm-oranges",
+   "x": 42,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A basket under the last tree, with a note. \"FOR WHOEVER IS HELPING. EAT ONE. PLANT THE PIPS. GOLNAR.\" Under the oranges is a pot of honey salve."
+    },
+    {
+     "set": {
+      "found.morning.orangebox": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.morning.orangebox"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "morning-find-poolcoins",
+   "map": "gl-mm-oranges",
+   "x": 5,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Coins on the edge of the water, wished on and left. A sign says: WISHES ARE FREE. PLEASE TAKE ONE HOME."
+    },
+    {
+     "set": {
+      "found.morning.poolcoins": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.morning.poolcoins"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "morning-hodhod-oranges",
+   "map": "gl-mm-oranges",
+   "x": 26,
+   "y": 7,
+   "look": "mm-hodhod",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.o.court"
+     },
+     "then": [
+      {
+       "say": "morning-hodhod",
+       "text": "\"You're welcome. I supervised.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.morning.1"
+       },
+       "then": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"I know this garden perfectly. I hatched in that wall. It STINKS in there. Baby hoopoes do it on purpose, to keep the cats away. I was extremely good at it.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"Turn the mirror in the far corner. Then there ought to be another one below it. There ISN'T. I expect it has gone for a walk. It has wheels.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"And do turn that fountain off. It's splashing my beam.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"HOO.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Hodhod"
+  },
+  {
+   "id": "morning-p-left",
+   "map": "gl-mm-pools",
+   "x": 6,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.p.left"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-p-right",
+   "map": "gl-mm-pools",
+   "x": 39,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.p.right"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-p-a",
+   "map": "gl-mm-pools",
+   "x": 14,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.p.both"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.p.a"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.p.a": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.p.a": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.p"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-p-b",
+   "map": "gl-mm-pools",
+   "x": 31,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.p.both"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.p.b"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.p.b": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.p.b": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.p"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-jets",
+   "map": "gl-mm-pools",
+   "x": 22,
+   "y": 22,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.p.both"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"Both suns are lit. The fountain can play wherever it likes.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.jet"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.jet": false
+         }
+        },
+        {
+         "say": "",
+         "text": "The fountain hops back to the west pool. The east pool settles, and settles, and goes as flat as glass."
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.jet": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The fountain sinks in the west pool, and jumps up in the east one. The west pool settles, and settles, and goes as flat as glass."
+        },
+        {
+         "if": {
+          "not": "morning.still"
+         },
+         "then": [
+          {
+           "say": "",
+           "text": "And the sunbeam slides down on to it, and bounces."
+          },
+          {
+           "say": "rhea",
+           "text": "\"Of course! Still water's a MIRROR. When it's rippling, it's a thousand little mirrors all pointing different ways, so the light goes everywhere and nowhere.\""
+          },
+          {
+           "set": {
+            "morning.still": true
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "run": "light.morning.p"
+      }
+     ]
+    }
+   ],
+   "name": "The fountain wheel"
+  },
+  {
+   "id": "morning-rest-pools",
+   "map": "gl-mm-pools",
+   "x": 8,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A carpet, three cushions and a big brass urn, bubbling quietly. There's a tray of little glasses, and a lump of sugar as big as a fist."
+    },
+    {
+     "say": "rhea",
+     "text": "\"You hold the sugar in your teeth and drink the tea THROUGH it?\""
+    },
+    {
+     "say": "",
+     "text": "Lee tries it. It's the best idea anybody has ever had. Charlee has the biscuits."
+    },
+    {
+     "heal": true
+    },
+    {
+     "toast": "Everyone feels better. Game saved."
+    }
+   ],
+   "name": "Tea and a sit-down"
+  },
+  {
+   "id": "morning-tiles",
+   "map": "gl-mm-pools",
+   "x": 41,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Stars with eight points, and crosses that fit exactly between them, on and on and on. Every one is a slightly different blue."
+    },
+    {
+     "say": "rhea",
+     "text": "\"There isn't a single gap. Stars and crosses, stars and crosses, for ever.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee tries to find where the pattern starts. He goes round three times, and has to lie down."
+    }
+   ],
+   "name": "The tiled wall"
+  },
+  {
+   "id": "morning-find-poolpurse",
+   "map": "gl-mm-pools",
+   "x": 41,
+   "y": 27,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A purse, left on the edge while somebody washed their hands. In about the year 1300, by the look of the coins."
+    },
+    {
+     "set": {
+      "found.morning.poolpurse": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.morning.poolpurse"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "morning-hodhod-pools",
+   "map": "gl-mm-pools",
+   "x": 17,
+   "y": 13,
+   "look": "mm-hodhod",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.p.both"
+     },
+     "then": [
+      {
+       "say": "morning-hodhod",
+       "text": "\"Two suns at once. I have asked for that every morning of my life.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.morning.1"
+       },
+       "then": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"Look into the pool. What do you see? Quite right. ME.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"But only when it's still. The fountain can play in one pool or the other. Never neither. It gets bored.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"So. Still the west pool, and turn the mirror below it. Then still the east. I'd do it myself, but I haven't any thumbs.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"HOO.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Hodhod"
+  },
+  {
+   "id": "morning-w-blue",
+   "map": "gl-mm-windows",
+   "x": 23,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.w.blue"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-w-red",
+   "map": "gl-mm-windows",
+   "x": 9,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.w.red"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-w-gold",
+   "map": "gl-mm-windows",
+   "x": 37,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.w.gold"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-w-pane",
+   "map": "gl-mm-windows",
+   "x": 11,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.w.all"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "not": "morning.w.pane"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.w.pane": 1
+         }
+        },
+        {
+         "toast": "The blue pane clicks into place."
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "eq": {
+           "morning.w.pane": 1
+          }
+         },
+         "then": [
+          {
+           "set": {
+            "morning.w.pane": 2
+           }
+          },
+          {
+           "toast": "The gold pane clicks into place."
+          }
+         ],
+         "else": [
+          {
+           "set": {
+            "morning.w.pane": 0
+           }
+          },
+          {
+           "toast": "The red pane clicks into place."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "run": "light.morning.w"
+      }
+     ]
+    }
+   ],
+   "name": "A pane of coloured glass"
+  },
+  {
+   "id": "morning-w-up",
+   "map": "gl-mm-windows",
+   "x": 23,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.w.all"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.w.up"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.w.up": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.w.up": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.w"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-w-side",
+   "map": "gl-mm-windows",
+   "x": 23,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.w.all"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.w.side"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.w.side": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.w.side": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.w"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-window",
+   "map": "gl-mm-windows",
+   "x": 14,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Hundreds of little pieces, red and blue and gold and green, held together with thin strips of wood. No nails. No glue."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Each bit's cut to fit the next bit. It's a jigsaw that keeps the rain out.\""
+    },
+    {
+     "say": "",
+     "text": "There's a small nose-print low down on the glass. It is exactly the height of Charlee."
+    }
+   ],
+   "name": "A window of coloured glass"
+  },
+  {
+   "id": "morning-parvaneh",
+   "map": "gl-mm-windows",
+   "x": 18,
+   "y": 12,
+   "look": "mm-parvaneh",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.done"
+     },
+     "then": [
+      {
+       "say": "morning-parvaneh",
+       "text": "\"I've gone up to the great hall. Well, I will have, in a minute.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "morning.parv"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "morning.w.all"
+         },
+         "then": [
+          {
+           "say": "morning-parvaneh",
+           "text": "\"Three out of three. You've got the eye for it. Most people turn the mirror and look at the MIRROR. You looked at the light.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "morning-parvaneh",
+           "text": "\"The locks are fussy. Each one only answers to its own colour, and it's painted on them.\""
+          },
+          {
+           "say": "morning-parvaneh",
+           "text": "\"Turn the pane for the colour. Turn the mirrors for the way. Up is one mirror. Left and right take two.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A young woman is hanging from a rope, upside down, polishing a mirror with her sleeve."
+        },
+        {
+         "say": "morning-parvaneh",
+         "text": "\"Oh! Hello! Don't walk there, that's drying. Don't walk there either. I'm Parvaneh. I set the mirrors. My aunt Mahin says I was born with a duster in my hand.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"You've done all this by yourself?\""
+        },
+        {
+         "say": "morning-parvaneh",
+         "text": "\"Four hundred and six mirrors. There's eleven hundred and something to go. I do one, and it looks at me, and I look at it, and then I do the next one.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Somebody ought to have come and held the ladder.\""
+        },
+        {
+         "say": "",
+         "text": "She laughs. Then she stops, and looks at the ladder for a moment."
+        },
+        {
+         "say": "morning-parvaneh",
+         "text": "\"Yes. Well. You can hold it now, if you like.\""
+        },
+        {
+         "set": {
+          "morning.parv": true
+         }
+        },
+        {
+         "toast": "Parvaneh explains: match the colour of the light to the colour of each sun-lock."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "morning.dawn"
+   },
+   "name": "Parvaneh"
+  },
+  {
+   "id": "morning-find-lostlens",
+   "map": "gl-mm-windows",
+   "x": 40,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A box of odd lenses under a bench, and a few coins that somebody was using to stop it wobbling."
+    },
+    {
+     "set": {
+      "found.morning.lostlens": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.morning.lostlens"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "morning-hodhod-windows",
+   "map": "gl-mm-windows",
+   "x": 26,
+   "y": 19,
+   "look": "mm-hodhod",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.w.all"
+     },
+     "then": [
+      {
+       "say": "morning-hodhod",
+       "text": "\"Behold! I am a different colour in every window. Blue suits me best. No, gold. No. Blue.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.morning.1"
+       },
+       "then": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"Red for the red one. Blue for the blue one. I'd have thought it was obvious, but then I'm very clever.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"A great man called Ibn al-Haytham sat in a dark room, about a thousand years ago, and worked out how seeing works. Light bounces off a thing, and goes into your eye. So when you look at me, a little bit of me goes in. You're welcome.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"HOO.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Hodhod"
+  },
+  {
+   "id": "morning-m-north",
+   "map": "gl-mm-mirrors",
+   "x": 35,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.m.north"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-m-south",
+   "map": "gl-mm-mirrors",
+   "x": 38,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.m.south"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone sun is shining, and warm to touch."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+      }
+     ]
+    }
+   ],
+   "name": "A sun-lock"
+  },
+  {
+   "id": "morning-m-a",
+   "map": "gl-mm-mirrors",
+   "x": 13,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.m.twins"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.m.a"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.m.a": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.m.a": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.m"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-m-c",
+   "map": "gl-mm-mirrors",
+   "x": 35,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.m.twins"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.m.c"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.m.c": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.m.c": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.m"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-m-b",
+   "map": "gl-mm-mirrors",
+   "x": 26,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.m.twins"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.m.b"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.m.b": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.m.b": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.m"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-m-d",
+   "map": "gl-mm-mirrors",
+   "x": 26,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.m.twins"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.m.d"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.m.d": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.m.d": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.m"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-loose-mirrornook",
+   "map": "gl-mm-mirrors",
+   "x": 43,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "One of the mirrors has a draught coming round it. Lee looks at Lee. Lee pushes Lee, and Lee swings open."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's a DOOR!\""
+    },
+    {
+     "set": {
+      "found.morning.mirrornook": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "when": {
+    "not": "found.morning.mirrornook"
+   },
+   "name": "A mirror that isn't quite shut"
+  },
+  {
+   "id": "morning-find-mirrorhat",
+   "map": "gl-mm-mirrors",
+   "x": 45,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A cupboard full of dusters. And one very small cap, sewn all over with bits of mirror."
+    },
+    {
+     "say": "",
+     "text": "Lee puts it on Charlee, just to see. Forty little spots of light go skating round the walls. Charlee chases every one of them."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Loughlan's going to be a walking disco.\""
+    },
+    {
+     "set": {
+      "hat.teacosy2": true
+     }
+    },
+    {
+     "set": {
+      "hat.teacosy2": true
+     }
+    },
+    {
+     "toast": "Hat found: A mirrored cap that throws sparkles at everybody"
+    }
+   ],
+   "when": {
+    "not": "hat.teacosy2"
+   },
+   "name": "Something sparkling"
+  },
+  {
+   "id": "morning-prism",
+   "map": "gl-mm-mirrors",
+   "x": 13,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The sunbeam goes in as one, and comes out as two. And along one edge, very small and very bright, there's a rainbow."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It bends the light, and it bends each colour a tiny bit differently, so they spread out.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"There was a Persian scientist called al-Farisi who worked out real rainbows, seven hundred years ago. He used a big glass ball full of water, to be a giant raindrop.\""
+    }
+   ],
+   "name": "A wedge of clear glass"
+  },
+  {
+   "id": "morning-hodhod-mirrors",
+   "map": "gl-mm-mirrors",
+   "x": 8,
+   "y": 18,
+   "look": "mm-hodhod",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.m.twins"
+     },
+     "then": [
+      {
+       "say": "morning-hodhod",
+       "text": "\"Look how many of me there are! At last, some decent company.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.morning.1"
+       },
+       "then": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"That lump of glass cuts one beam into two. Each half has its own mirrors, and its own stone sun. They must BOTH be lit at the same moment.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"One half goes up and along the top. One goes straight on, and down. Do one, then the other. Don't walk into the walls. I have. Twice. They look like more room.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"HOO.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Hodhod"
+  },
+  {
+   "id": "morning-d-one",
+   "map": "gl-mm-dawn",
+   "x": 25,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.d.back"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.d.one"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.d.one": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.d.one": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.d"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-d-two",
+   "map": "gl-mm-dawn",
+   "x": 40,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.d.back"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.d.two"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.d.two": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.d.two": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.d"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-d-three",
+   "map": "gl-mm-dawn",
+   "x": 40,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.d.back"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's just right where it is. Leave it be.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.d.three"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.d.three": false
+         }
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.d.three": true
+         }
+        }
+       ]
+      },
+      {
+       "run": "light.morning.d"
+      }
+     ]
+    }
+   ],
+   "name": "A sun mirror"
+  },
+  {
+   "id": "morning-hush",
+   "map": "gl-mm-dawn",
+   "x": 32,
+   "y": 29,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.d.back"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"Let it be. It's lovely as it is.\""
+      }
+     ],
+     "else": [
+      {
+       "sfx": "clank"
+      },
+      {
+       "if": {
+        "flag": "morning.hush"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.hush": false
+         }
+        },
+        {
+         "say": "",
+         "text": "The fountain leaps up again."
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "morning.hush": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The fountain in the right-hand pool sinks down, and the water goes smooth."
+        }
+       ]
+      },
+      {
+       "run": "light.morning.d"
+      }
+     ]
+    }
+   ],
+   "name": "A fountain tap"
+  },
+  {
+   "id": "morning-simurghlit",
+   "map": "gl-mm-dawn",
+   "x": 25,
+   "y": 17,
+   "look": "mm-simurghlit",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's like looking at the sun on the sea. Lee gets one step nearer, and has to put his arm over his eyes."
+    },
+    {
+     "say": "rhea",
+     "text": "\"She's shining so hard I can't even see her. I bet nobody's ever told her.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Her light goes out that way, down the hall. If I could turn it round, and send it BACK...\""
+    }
+   ],
+   "when": {
+    "not": "morning.d.back"
+   },
+   "name": "A bird too bright to look at"
+  },
+  {
+   "id": "morning-simurgh",
+   "map": "gl-mm-dawn",
+   "x": 25,
+   "y": 17,
+   "look": "mm-simurgh",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.dawn"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "She bends her long neck. In the mirror of her eye, Lee sees himself. And behind him, all the others."
+      }
+     ],
+     "else": [
+      {
+       "mood": "heroic"
+      },
+      {
+       "say": "",
+       "text": "She looks at Lee, first with one eye, and then with the other. She spreads her wings, and bows, the way you bow before a dance."
+      },
+      {
+       "choose": "She is waiting.",
+       "options": [
+        {
+         "label": "Bow back",
+         "do": [
+          {
+           "if": {
+            "stage": [
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g85",
+             "g89",
+             "g90",
+             "g91",
+             "g93",
+             "g95",
+             "g99",
+             "g100",
+             "g103",
+             "g108",
+             "g109",
+             "g110"
+            ]
+           },
+           "then": [
+            {
+             "battle": "gl-adv-morning-simurgh-late",
+             "win": [
+              {
+               "mood": "wonder"
+              },
+              {
+               "say": "",
+               "text": "The Simurgh folds her wings with a sound like rain, and laughs. It's a lovely sound, like a tray of glasses being carried very carefully."
+              },
+              {
+               "say": "",
+               "text": "She lowers her great head until it's level with his. Lee looks into the mirrors. He sees himself. Then he sees Charlee. Mahin with her spade. Golnar, and her spoon. Parvaneh, upside down on a rope. Hodhod, from his best side."
+              },
+              {
+               "say": "morning-hodhod",
+               "text": "\"There's an old, old poem. All the birds in the world go looking for the Simurgh. It's a terrible journey. A hoopoe leads them. I mention it in passing.\""
+              },
+              {
+               "say": "morning-hodhod",
+               "text": "\"Only thirty get there. And when they look at her at last, it's a mirror. In our language SI MORGH means THIRTY BIRDS. It was them. The ones who kept going. It was always them.\""
+              },
+              {
+               "say": "rhea",
+               "text": "\"So it wasn't one person who got the morning back in here. It was everybody who picked up a spade.\""
+              },
+              {
+               "say": "",
+               "text": "The Simurgh opens her wings, all the way, and the sunbeam finds her."
+              },
+              {
+               "set": {
+                "morning.dawn": true
+               }
+              },
+              {
+               "run": "mm.dawn"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "battle": "gl-adv-morning-simurgh",
+             "win": [
+              {
+               "mood": "wonder"
+              },
+              {
+               "say": "",
+               "text": "The Simurgh folds her wings with a sound like rain, and laughs. It's a lovely sound, like a tray of glasses being carried very carefully."
+              },
+              {
+               "say": "",
+               "text": "She lowers her great head until it's level with his. Lee looks into the mirrors. He sees himself. Then he sees Charlee. Mahin with her spade. Golnar, and her spoon. Parvaneh, upside down on a rope. Hodhod, from his best side."
+              },
+              {
+               "say": "morning-hodhod",
+               "text": "\"There's an old, old poem. All the birds in the world go looking for the Simurgh. It's a terrible journey. A hoopoe leads them. I mention it in passing.\""
+              },
+              {
+               "say": "morning-hodhod",
+               "text": "\"Only thirty get there. And when they look at her at last, it's a mirror. In our language SI MORGH means THIRTY BIRDS. It was them. The ones who kept going. It was always them.\""
+              },
+              {
+               "say": "rhea",
+               "text": "\"So it wasn't one person who got the morning back in here. It was everybody who picked up a spade.\""
+              },
+              {
+               "say": "",
+               "text": "The Simurgh opens her wings, all the way, and the sunbeam finds her."
+              },
+              {
+               "set": {
+                "morning.dawn": true
+               }
+              },
+              {
+               "run": "mm.dawn"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "morning.d.back"
+   },
+   "name": "The Simurgh of the Mirrors"
+  },
+  {
+   "id": "morning-mahin2",
+   "map": "gl-mm-dawn",
+   "x": 22,
+   "y": 30,
+   "look": "mm-mahin",
+   "talk": [
+    {
+     "say": "morning-mahin",
+     "text": "\"You can go home by the water-lift. It's quicker, and it only gets stuck on Tuesdays.\""
+    }
+   ],
+   "when": {
+    "flag": "morning.done"
+   },
+   "name": "Mahin"
+  },
+  {
+   "id": "morning-parvaneh2",
+   "map": "gl-mm-dawn",
+   "x": 29,
+   "y": 30,
+   "look": "mm-parvaneh",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "say": "morning-parvaneh",
+       "text": "\"I flashed the whole sky this morning, and there was nobody up there to mind. It was wonderful.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g64",
+         "g65",
+         "g67",
+         "g69",
+         "g70",
+         "g72",
+         "g79",
+         "g80",
+         "g81",
+         "g82",
+         "g83",
+         "g85",
+         "g89",
+         "g90",
+         "g91",
+         "g93",
+         "g95",
+         "g99",
+         "g100",
+         "g103"
+        ]
+       },
+       "then": [
+        {
+         "say": "morning-parvaneh",
+         "text": "\"Every grey ship that comes over, I give it a flash. One day one of them might flash back.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "morning-parvaneh",
+         "text": "\"I saw a grey ship from up here this morning. I turned a mirror on it, just to say hello. It went away quite fast.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "say": "parvaneh",
+       "text": "\"A lighthouse? The biggest lamp on the coast, and nobody's looked at its mirrors in HOW long? Right. I'm fetching my duster.\""
+      },
+      {
+       "set": {
+        "met.parvaneh": true
+       }
+      },
+      {
+       "toast": "Parvaneh joins the lighthouse! Menu > Party: choose who travels with Lee."
+      },
+      {
+       "if": {
+        "not": "tut.party"
+       },
+       "then": [
+        {
+         "run": "tutParty.parvaneh"
+        }
+       ]
+      },
+      {
+       "if": {
+        "not": "tut.party"
+       },
+       "then": [
+        {
+         "run": "tutParty.parvaneh"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "morning-parvaneh",
+       "text": "\"When you've a lamp of your own that wants polishing, send for me.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "morning.done",
+    "not": "recruited.parvaneh"
+   },
+   "name": "Parvaneh"
+  },
+  {
+   "id": "morning-kitten",
+   "map": "gl-mm-dawn",
+   "x": 11,
+   "y": 12,
+   "look": "mm-glintcat",
+   "talk": [
+    {
+     "say": "",
+     "text": "A kitten is trying to catch a spot of light on the wall. It pounces. The light moves. It pounces. The light moves."
+    },
+    {
+     "say": "",
+     "text": "It hasn't worked out that the light is coming off its own back."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Shisheh. That's what Mahin calls glass. It suits you.\""
+    },
+    {
+     "choose": "She has noticed Lee's shiny buckle.",
+     "options": [
+      {
+       "label": "Hold still",
+       "do": [
+        {
+         "say": "",
+         "text": "\"The kitten climbs up Lee's leg, over his belt, and into his pocket, and turns round until it fits.\""
+        },
+        {
+         "kith": {
+          "species": "lantern-cat",
+          "level": 10,
+          "id": "gl-shisheh",
+          "name": "Shisheh",
+          "temperament": "curious"
+         }
+        },
+        {
+         "set": {
+          "morning.kitten": true
+         }
+        },
+        {
+         "toast": "Shisheh the glint cat joins! She waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee."
+        }
+       ]
+      },
+      {
+       "label": "Tiptoe away",
+       "do": [
+        {
+         "say": "",
+         "text": "The kitten goes back to hunting herself."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "morning.kitten"
+   },
+   "name": "A very small glint cat"
+  },
+  {
+   "id": "morning-hodhod-dawn",
+   "map": "gl-mm-dawn",
+   "x": 22,
+   "y": 9,
+   "look": "mm-hodhod",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.done"
+     },
+     "then": [
+      {
+       "say": "morning-hodhod",
+       "text": "\"I led the way, you know. In the poem AND just now. I'd like that written down.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "morning.d.back"
+       },
+       "then": [
+        {
+         "say": "morning-hodhod",
+         "text": "\"Go on. Bow first. It's only manners.\""
+        },
+        {
+         "say": "morning-hodhod",
+         "text": "\"I'll be right behind you. I'll be right behind the DOG.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.morning.1"
+         },
+         "then": [
+          {
+           "say": "morning-hodhod",
+           "text": "\"She's shining at you. That's the test. You can't look at her, so you can't meet her.\""
+          },
+          {
+           "say": "morning-hodhod",
+           "text": "\"Turn her own light round. Down the hall, right, up, and back again. Three mirrors. And there's ANOTHER of those wretched fountains.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "morning-hodhod",
+           "text": "\"HOO.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Hodhod"
+  },
+  {
+   "id": "morning-lift",
+   "map": "gl-mm-dawn",
+   "x": 25,
+   "y": 34,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "morning.done"
+     },
+     "then": [
+      {
+       "choose": "Ride the water-lift up to the roof?",
+       "options": [
+        {
+         "label": "Going up!",
+         "do": [
+          {
+           "fade": "Down goes the barrel of water. Up goes Lee."
+          },
+          {
+           "goto": {
+            "map": "gl-mm-roofs",
+            "x": 9,
+            "y": 18,
+            "facing": "down"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A cage on a rope, over a wheel, with a barrel on the other end. Fill the barrel, and it's heavier than you are, so down it goes, and up you go."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's not moving. Mahin will know.\""
+      }
+     ]
+    }
+   ],
+   "name": "The water-lift"
+  },
+  {
+   "id": "morning-find-rosecoins",
+   "map": "gl-mm-dawn",
+   "x": 45,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the roses, a little stone box. \"FOR THE NEXT PERSON WHO STOPS TO SMELL THEM.\""
+    },
+    {
+     "set": {
+      "found.morning.rosecoins": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.morning.rosecoins"
+   },
+   "name": "A stone box"
+  },
+  {
+   "id": "morning-lift-top",
+   "map": "gl-mm-roofs",
+   "x": 8,
+   "y": 18,
+   "look": "mm-lift",
+   "talk": [
+    {
+     "choose": "Ride the water-lift down to the Hall of Mornings?",
+     "options": [
+      {
+       "label": "Going down!",
+       "do": [
+        {
+         "fade": "Down they go, past a hundred windows."
+        },
+        {
+         "goto": {
+          "map": "gl-mm-dawn",
+          "x": 25,
+          "y": 36,
+          "facing": "down"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "morning.done"
+   },
+   "name": "The water-lift"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -22241,6 +25114,22 @@
    "talk": [
     {
      "run": "wild.uk-glass"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-mm-oranges",
+   "map": "gl-mm-oranges",
+   "x": 19,
+   "y": 29,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.mm-oranges"
     }
    ],
    "when": {
@@ -33526,6 +36415,573 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-mm-roofs",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-garden",
+      "x": 30,
+      "y": 8,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-roofs",
+   "at": [
+    0,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-garden",
+      "x": 30,
+      "y": 8,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-roofs",
+   "at": [
+    34,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-oranges",
+      "x": 8,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-roofs",
+   "at": [
+    35,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-oranges",
+      "x": 8,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-roofs",
+   "at": [
+    6,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Lee sits down on the edge, shuts his eyes, and slides down a dome on his bottom."
+    },
+    {
+     "hop": {
+      "x": 9,
+      "y": 16
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-roofs",
+   "at": [
+    7,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Lee sits down on the edge, shuts his eyes, and slides down a dome on his bottom."
+    },
+    {
+     "hop": {
+      "x": 9,
+      "y": 16
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-roofs",
+   "at": [
+    8,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Lee sits down on the edge, shuts his eyes, and slides down a dome on his bottom."
+    },
+    {
+     "hop": {
+      "x": 9,
+      "y": 16
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    31,
+    8
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g61",
+       "g62",
+       "g64",
+       "g65",
+       "g67",
+       "g69",
+       "g70",
+       "g72",
+       "g79",
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "not": "quest.morning.2"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.been": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-mm-roofs",
+        "x": 2,
+        "y": 15,
+        "facing": "right"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Nothing but dunes that way, and a long way off, the tip of something blue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    31,
+    9
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g61",
+       "g62",
+       "g64",
+       "g65",
+       "g67",
+       "g69",
+       "g70",
+       "g72",
+       "g79",
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "not": "quest.morning.2"
+       },
+       "then": [
+        {
+         "set": {
+          "morning.been": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-mm-roofs",
+        "x": 2,
+        "y": 15,
+        "facing": "right"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Nothing but dunes that way, and a long way off, the tip of something blue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-oranges",
+   "at": [
+    8,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-roofs",
+      "x": 34,
+      "y": 27,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-oranges",
+   "at": [
+    9,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-roofs",
+      "x": 34,
+      "y": 27,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-oranges",
+   "at": [
+    38,
+    35
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-pools",
+      "x": 22,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-oranges",
+   "at": [
+    39,
+    35
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-pools",
+      "x": 22,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-pools",
+   "at": [
+    22,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-oranges",
+      "x": 38,
+      "y": 33,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-pools",
+   "at": [
+    23,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-oranges",
+      "x": 38,
+      "y": 33,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-pools",
+   "at": [
+    22,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-windows",
+      "x": 3,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-pools",
+   "at": [
+    23,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-windows",
+      "x": 3,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-windows",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-pools",
+      "x": 22,
+      "y": 31,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-windows",
+   "at": [
+    0,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-pools",
+      "x": 22,
+      "y": 31,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-windows",
+   "at": [
+    45,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-mirrors",
+      "x": 3,
+      "y": 15,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-windows",
+   "at": [
+    45,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-mirrors",
+      "x": 3,
+      "y": 15,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-mirrors",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-windows",
+      "x": 43,
+      "y": 15,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-mirrors",
+   "at": [
+    0,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-windows",
+      "x": 43,
+      "y": 15,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-mirrors",
+   "at": [
+    38,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-dawn",
+      "x": 25,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-mirrors",
+   "at": [
+    39,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-dawn",
+      "x": 25,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-dawn",
+   "at": [
+    25,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-mirrors",
+      "x": 38,
+      "y": 31,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-dawn",
+   "at": [
+    26,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-mm-mirrors",
+      "x": 38,
+      "y": 31,
+      "facing": "up"
+     }
+    }
+   ]
   }
  ],
  "zones": [
@@ -34721,6 +38177,508 @@
     },
     {
      "toast": "Down to the very heart of it."
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-oranges",
+   "area": [
+    26,
+    27,
+    43,
+    30
+   ],
+   "when": {
+    "not": "morning.cats"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Three little lights go racing along the wall. Then three little cats come racing after them."
+    },
+    {
+     "say": "rhea",
+     "text": "\"They're chasing the sparkles off each other!\""
+    },
+    {
+     "say": "",
+     "text": "They stop. They've seen Lee's belt buckle. It's very, VERY shiny."
+    },
+    {
+     "if": {
+      "stage": [
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "battle": "gl-adv-morning-glintcats-late",
+       "win": [
+        {
+         "set": {
+          "morning.cats": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The cats sit down, all at once, and wash, as if washing was what they had come for."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-morning-glintcats",
+       "win": [
+        {
+         "set": {
+          "morning.cats": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The cats sit down, all at once, and wash, as if washing was what they had come for."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-pools",
+   "area": [
+    4,
+    23,
+    12,
+    28
+   ],
+   "when": {
+    "not": "morning.bugs"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Three silver plates are lying on the floor. One of them has legs. All of them have legs."
+    },
+    {
+     "say": "",
+     "text": "They've been polishing the sun-lock. They don't want fingerprints on it."
+    },
+    {
+     "if": {
+      "stage": [
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "battle": "gl-adv-morning-beetles-late",
+       "win": [
+        {
+         "set": {
+          "morning.bugs": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The biggest beetle looks at the lock, breathes on it, gives it one last rub, and lets Lee through."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-morning-beetles",
+       "win": [
+        {
+         "set": {
+          "morning.bugs": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The biggest beetle looks at the lock, breathes on it, gives it one last rub, and lets Lee through."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-windows",
+   "area": [
+    30,
+    19,
+    41,
+    27
+   ],
+   "when": {
+    "not": "morning.riders"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Something comes whirring round the corner. It's a silver beetle, going flat out. There's a cat on it. The cat is steering by the ears. Beetles haven't got ears."
+    },
+    {
+     "if": {
+      "stage": [
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "battle": "gl-adv-morning-mixed-late",
+       "win": [
+        {
+         "set": {
+          "morning.riders": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The cat gets off, walks round to the front, looks the beetle in the eye, and gets back on again."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-morning-mixed",
+       "win": [
+        {
+         "set": {
+          "morning.riders": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The cat gets off, walks round to the front, looks the beetle in the eye, and gets back on again."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-mirrors",
+   "area": [
+    24,
+    17,
+    37,
+    24
+   ],
+   "when": {
+    "not": "morning.lees"
+   },
+   "do": [
+    {
+     "mood": "mystery"
+    },
+    {
+     "say": "",
+     "text": "Lee waves at a mirror. The Lee in the mirror waves back."
+    },
+    {
+     "say": "",
+     "text": "Lee stops waving. The Lee in the mirror doesn't."
+    },
+    {
+     "say": "rhea",
+     "text": "\"...Charlee? Did you see that?\""
+    },
+    {
+     "say": "",
+     "text": "Two of them step out on to the floor, dust themselves down, and grin. It's exactly Lee's grin. They only want a game."
+    },
+    {
+     "mood": "funny"
+    },
+    {
+     "if": {
+      "stage": [
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "battle": "gl-adv-morning-reflections-late",
+       "win": [
+        {
+         "set": {
+          "morning.lees": true
+         }
+        },
+        {
+         "say": "",
+         "text": "They shake hands with him, left hand to right hand, of course. Then they climb back into the wall. One of them trips over the frame."
+        },
+        {
+         "say": "rhea",
+         "text": "\"I don't look like that when I trip over. Do I?\""
+        },
+        {
+         "say": "",
+         "text": "Charlee says nothing."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-morning-reflections",
+       "win": [
+        {
+         "set": {
+          "morning.lees": true
+         }
+        },
+        {
+         "say": "",
+         "text": "They shake hands with him, left hand to right hand, of course. Then they climb back into the wall. One of them trips over the frame."
+        },
+        {
+         "say": "rhea",
+         "text": "\"I don't look like that when I trip over. Do I?\""
+        },
+        {
+         "say": "",
+         "text": "Charlee says nothing."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-dawn",
+   "area": [
+    18,
+    5,
+    33,
+    8
+   ],
+   "when": {
+    "not": "morning.met"
+   },
+   "do": [
+    {
+     "mood": "wonder"
+    },
+    {
+     "say": "",
+     "text": "The biggest hall of all, and it's open to the sky. Roses climb the walls. You can see the tops of the dunes, and beyond them the whole wide desert."
+    },
+    {
+     "say": "",
+     "text": "In the middle, on a round stone, thousands and thousands of pieces of broken mirror are lying in a heap."
+    },
+    {
+     "say": "",
+     "text": "A breath of wind. They stir. They rise. They turn over in the air, tinkling, and find their places, one by one. A wing. A crest. A long, long tail."
+    },
+    {
+     "sfx": "ding"
+    },
+    {
+     "say": "rhea",
+     "text": "\"Oh, WOW.\""
+    },
+    {
+     "say": "morning-hodhod",
+     "text": "\"...I should like it noted that I'm not hiding behind the dog.\""
+    },
+    {
+     "say": "morning-hodhod",
+     "text": "\"That's the Simurgh. The oldest, wisest bird there ever was. She's in all the stories. She tests whoever wakes the hall.\""
+    },
+    {
+     "set": {
+      "morning.met": true
+     }
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-oranges",
+   "area": [
+    4,
+    5,
+    12,
+    9
+   ],
+   "when": {
+    "not": "quest.morning.2"
+   },
+   "do": [
+    {
+     "set": {
+      "quest.morning.2": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-pools",
+   "area": [
+    20,
+    4,
+    25,
+    6
+   ],
+   "when": {
+    "not": "quest.morning.3"
+   },
+   "do": [
+    {
+     "set": {
+      "quest.morning.3": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-windows",
+   "area": [
+    4,
+    13,
+    6,
+    18
+   ],
+   "when": {
+    "not": "quest.morning.4"
+   },
+   "do": [
+    {
+     "set": {
+      "quest.morning.4": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-mirrors",
+   "area": [
+    4,
+    13,
+    6,
+    18
+   ],
+   "when": {
+    "not": "quest.morning.5"
+   },
+   "do": [
+    {
+     "set": {
+      "quest.morning.5": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mm-dawn",
+   "area": [
+    24,
+    4,
+    27,
+    6
+   ],
+   "when": {
+    "not": "quest.morning.6"
+   },
+   "do": [
+    {
+     "set": {
+      "quest.morning.6": true
+     }
     }
    ]
   },
@@ -52590,6 +56548,813 @@
     "mood": ""
    }
   ],
+  "light.morning.r": [
+   {
+    "if": {
+     "flag": [
+      "morning.r.one"
+     ],
+     "not": [
+      "morning.r.gate"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.r.gate": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "set": {
+       "morning.r.one": true
+      }
+     },
+     {
+      "say": "",
+      "text": "The stone sun drinks up the light, and glows, and something behind the wall goes tock, tock, CLUNK."
+     },
+     {
+      "toast": "The sun-lock is lit! The cedar door swings open."
+     }
+    ]
+   }
+  ],
+  "light.morning.s": [
+   {
+    "if": {
+     "flag": [
+      "morning.s.two",
+      "morning.s.three"
+     ],
+     "not": [
+      "morning.s.stair"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.s.stair": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "set": {
+       "morning.s.two": true,
+       "morning.s.three": true
+      }
+     },
+     {
+      "say": "",
+      "text": "Along the roof, down, and back again: three sides of a square, all in sunshine."
+     },
+     {
+      "say": "",
+      "text": "A slab slides away at the bottom of the roof, and the smell of oranges comes up the stairs."
+     },
+     {
+      "toast": "The stairs down are open!"
+     }
+    ]
+   }
+  ],
+  "mm.mahin": [
+   {
+    "say": "morning-mahin",
+    "text": "\"Peace on you, and mind the dome. You're Lee. Azar said you'd come. She said, \"He's small, he asks questions, and he fixed a boiler.\"\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"What is this place?\""
+   },
+   {
+    "say": "morning-mahin",
+    "text": "\"The House of a Thousand Mornings. You're standing on its roof. The rest is underneath you.\""
+   },
+   {
+    "say": "morning-mahin",
+    "text": "\"My family has looked after it for eight hundred years. One sunbeam comes in up here. Mirrors pass it on, room to room to room, and out through the top of the great hall, down the caravan road. Travellers steered by it. They called it the second sunrise.\""
+   },
+   {
+    "say": "morning-mahin",
+    "text": "\"Then came the great sandstorm, this autumn. One night, and we were buried to the chimneys. The mirrors slipped. The road went dark. And two caravans have been lost since.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Lost? Are they all right?\""
+   },
+   {
+    "say": "morning-mahin",
+    "text": "\"Found again, thank goodness. Cross, and very sandy.\""
+   },
+   {
+    "say": "morning-mahin",
+    "text": "\"We've been digging it out ever since, my niece and I and old Farid, with three spades. There's a town full of people who say they'll come and help on Thursday.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"We're not Thursday people. We'll help now.\""
+   },
+   {
+    "choose": "Bring the morning back in?",
+    "options": [
+     {
+      "label": "Let's turn some mirrors",
+      "do": [
+       {
+        "set": {
+         "quest.morning.1": true
+        }
+       },
+       {
+        "say": "morning-mahin",
+        "text": "\"One thing, and it's the only rule. This isn't a ruin, and it isn't lost. It's somebody's home. We put things back where they belong.\""
+       },
+       {
+        "say": "morning-mahin",
+        "text": "\"Hodhod will show you the way. He's a hoopoe. He thinks he's a king.\""
+       },
+       {
+        "say": "",
+        "text": "From the top of a dome comes a soft voice. \"HOO, hoo, hoo.\""
+       },
+       {
+        "toast": "New: sun mirrors. Press the button shown to turn one."
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "morning-mahin",
+        "text": "\"The sun isn't going anywhere. Well. It is. But it'll be back.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "light.morning.o": [
+   {
+    "if": {
+     "flag": [
+      "morning.o.one",
+      "set.morning-cart",
+      "morning.o.cart",
+      "morning.quiet"
+     ],
+     "not": [
+      "morning.o.court"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.o.court": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "set": {
+       "morning.o.one": true,
+       "morning.o.cart": true
+      }
+     },
+     {
+      "say": "",
+      "text": "The beam runs the whole way round the garden, over the water and under the oranges, and the stone sun wakes up."
+     },
+     {
+      "say": "",
+      "text": "Every leaf in the court has a bright edge. Somebody up on the wall starts to clap."
+     },
+     {
+      "toast": "The garden door is open!"
+     }
+    ]
+   }
+  ],
+  "light.morning.p": [
+   {
+    "if": {
+     "flag": [
+      "morning.jet",
+      "morning.p.a"
+     ],
+     "not": [
+      "morning.p.left"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.p.left": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "if": {
+       "flag": "morning.p.right"
+      },
+      "then": [
+       {
+        "set": {
+         "morning.p.both": true,
+         "morning.p.a": true,
+         "morning.p.b": true
+        }
+       },
+       {
+        "sfx": "clank"
+       },
+       {
+        "say": "",
+        "text": "Both stone suns are shining, one at each end, like two halves of a day."
+       },
+       {
+        "toast": "Both sun-locks are lit! The door is open."
+       }
+      ],
+      "else": [
+       {
+        "toast": "One lit! The other pool needs to be still for the other one."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "morning.p.b"
+     ],
+     "not": [
+      "morning.jet",
+      "morning.p.right"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.p.right": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "if": {
+       "flag": "morning.p.left"
+      },
+      "then": [
+       {
+        "set": {
+         "morning.p.both": true,
+         "morning.p.a": true,
+         "morning.p.b": true
+        }
+       },
+       {
+        "sfx": "clank"
+       },
+       {
+        "say": "",
+        "text": "Both stone suns are shining, one at each end, like two halves of a day."
+       },
+       {
+        "toast": "Both sun-locks are lit! The door is open."
+       }
+      ],
+      "else": [
+       {
+        "toast": "One lit! The other pool needs to be still for the other one."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "light.morning.w": [
+   {
+    "if": {
+     "not": [
+      "morning.w.up",
+      "morning.w.blue"
+     ],
+     "eq": {
+      "morning.w.pane": 1
+     }
+    },
+    "then": [
+     {
+      "set": {
+       "morning.w.blue": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "if": {
+       "flag": [
+        "morning.w.red",
+        "morning.w.blue",
+        "morning.w.gold"
+       ]
+      },
+      "then": [
+       {
+        "set": {
+         "morning.w.all": true,
+         "morning.w.up": true,
+         "morning.w.side": true,
+         "morning.w.pane": 0
+        }
+       },
+       {
+        "mood": "wonder"
+       },
+       {
+        "say": "",
+        "text": "Red, and blue, and gold. The three beams' colours hang in the air for a moment, and somewhere above, every window in the hall lights up at once."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Sunlight looks white, but it's all the colours mixed up together. Red glass only lets the red through, and stops the rest. The colour was in there all the time.\""
+       },
+       {
+        "toast": "All three are lit! The far door is open."
+       },
+       {
+        "mood": ""
+       }
+      ],
+      "else": [
+       {
+        "toast": "That's the right colour! It stays lit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "not": [
+      "morning.w.pane",
+      "morning.w.up",
+      "morning.w.blue"
+     ]
+    },
+    "then": [
+     {
+      "toast": "The sun-lock only answers to blue light."
+     }
+    ]
+   },
+   {
+    "if": {
+     "not": [
+      "morning.w.up",
+      "morning.w.blue"
+     ],
+     "eq": {
+      "morning.w.pane": 2
+     }
+    },
+    "then": [
+     {
+      "toast": "The sun-lock only answers to blue light."
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "morning.w.up"
+     ],
+     "not": [
+      "morning.w.pane",
+      "morning.w.side",
+      "morning.w.red"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.w.red": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "if": {
+       "flag": [
+        "morning.w.red",
+        "morning.w.blue",
+        "morning.w.gold"
+       ]
+      },
+      "then": [
+       {
+        "set": {
+         "morning.w.all": true,
+         "morning.w.up": true,
+         "morning.w.side": true,
+         "morning.w.pane": 0
+        }
+       },
+       {
+        "mood": "wonder"
+       },
+       {
+        "say": "",
+        "text": "Red, and blue, and gold. The three beams' colours hang in the air for a moment, and somewhere above, every window in the hall lights up at once."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Sunlight looks white, but it's all the colours mixed up together. Red glass only lets the red through, and stops the rest. The colour was in there all the time.\""
+       },
+       {
+        "toast": "All three are lit! The far door is open."
+       },
+       {
+        "mood": ""
+       }
+      ],
+      "else": [
+       {
+        "toast": "That's the right colour! It stays lit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "morning.w.up"
+     ],
+     "not": [
+      "morning.w.side",
+      "morning.w.red"
+     ],
+     "eq": {
+      "morning.w.pane": 1
+     }
+    },
+    "then": [
+     {
+      "toast": "The sun-lock only answers to red light."
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "morning.w.up"
+     ],
+     "not": [
+      "morning.w.side",
+      "morning.w.red"
+     ],
+     "eq": {
+      "morning.w.pane": 2
+     }
+    },
+    "then": [
+     {
+      "toast": "The sun-lock only answers to red light."
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "morning.w.up",
+      "morning.w.side"
+     ],
+     "eq": {
+      "morning.w.pane": 2
+     },
+     "not": [
+      "morning.w.gold"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.w.gold": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "if": {
+       "flag": [
+        "morning.w.red",
+        "morning.w.blue",
+        "morning.w.gold"
+       ]
+      },
+      "then": [
+       {
+        "set": {
+         "morning.w.all": true,
+         "morning.w.up": true,
+         "morning.w.side": true,
+         "morning.w.pane": 0
+        }
+       },
+       {
+        "mood": "wonder"
+       },
+       {
+        "say": "",
+        "text": "Red, and blue, and gold. The three beams' colours hang in the air for a moment, and somewhere above, every window in the hall lights up at once."
+       },
+       {
+        "say": "rhea",
+        "text": "\"Sunlight looks white, but it's all the colours mixed up together. Red glass only lets the red through, and stops the rest. The colour was in there all the time.\""
+       },
+       {
+        "toast": "All three are lit! The far door is open."
+       },
+       {
+        "mood": ""
+       }
+      ],
+      "else": [
+       {
+        "toast": "That's the right colour! It stays lit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "morning.w.up",
+      "morning.w.side"
+     ],
+     "not": [
+      "morning.w.pane",
+      "morning.w.gold"
+     ]
+    },
+    "then": [
+     {
+      "toast": "The sun-lock only answers to gold light."
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "morning.w.up",
+      "morning.w.side"
+     ],
+     "eq": {
+      "morning.w.pane": 1
+     },
+     "not": [
+      "morning.w.gold"
+     ]
+    },
+    "then": [
+     {
+      "toast": "The sun-lock only answers to gold light."
+     }
+    ]
+   }
+  ],
+  "light.morning.m": [
+   {
+    "if": {
+     "flag": [
+      "morning.m.a",
+      "morning.m.c",
+      "morning.m.b",
+      "morning.m.d"
+     ],
+     "not": [
+      "morning.m.twins"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.m.twins": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "set": {
+       "morning.m.a": true,
+       "morning.m.b": true,
+       "morning.m.c": true,
+       "morning.m.d": true
+      }
+     },
+     {
+      "set": {
+       "morning.m.north": true,
+       "morning.m.south": true
+      }
+     },
+     {
+      "mood": "wonder"
+     },
+     {
+      "say": "",
+      "text": "Both at once. And then the whole hall catches it, every wall, every scrap of mirror, ten thousand pieces, and it's like standing inside a star."
+     },
+     {
+      "say": "",
+      "text": "There are a hundred Lees. There are a hundred Charlees. All the Charlees wag."
+     },
+     {
+      "toast": "Both together! The great door is open."
+     },
+     {
+      "mood": ""
+     }
+    ]
+   }
+  ],
+  "light.morning.d": [
+   {
+    "if": {
+     "flag": [
+      "morning.d.one",
+      "morning.hush",
+      "morning.d.two",
+      "morning.d.three"
+     ],
+     "not": [
+      "morning.d.back"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "morning.d.back": true
+      }
+     },
+     {
+      "sfx": "ding"
+     },
+     {
+      "set": {
+       "morning.d.one": true,
+       "morning.d.two": true,
+       "morning.d.three": true
+      }
+     },
+     {
+      "run": "mm.dims"
+     }
+    ]
+   }
+  ],
+  "mm.dims": [
+   {
+    "mood": "wonder"
+   },
+   {
+    "say": "",
+    "text": "Down, along, up, and back: her own light goes all the way round the hall and falls on her own feathers."
+   },
+   {
+    "say": "",
+    "text": "She goes still. The blaze sinks, and sinks, until you can look straight at her. Every feather is a sliver of mirror. In every sliver there's a tiny Lee."
+   },
+   {
+    "say": "rhea",
+    "text": "\"That's all it needed. Nobody can look at her while she's shining at THEM. But a mirror doesn't keep light. It gives it back.\""
+   },
+   {
+    "toast": "The Simurgh is dimmer now. Go and meet her."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "mm.dawn": [
+   {
+    "mood": "triumph"
+   },
+   {
+    "say": "",
+    "text": "Up it goes, out through the open roof, down the side of the great dome and away along the road. A long gold path, right across the desert, over the dunes, past the wells, as far as anyone can see."
+   },
+   {
+    "say": "",
+    "text": "Miles off, very small, a string of camels stops. And then, faintly, bells. Somebody is ringing every bell they've got."
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "Mahin has come down the stairs. She's still holding her spade. She doesn't say anything at all."
+   },
+   {
+    "say": "morning-mahin",
+    "text": "\"...The second sunrise. My grandmother used to lift me up to see it.\""
+   },
+   {
+    "say": "morning-parvaneh",
+    "text": "\"You've a lamp too, haven't you, Lee? Out on the sea. If it's ever lit for all of us, you'll know we've seen it. Every mirror in this house will turn round and face it.\""
+   },
+   {
+    "mood": "home"
+   },
+   {
+    "say": "morning-mahin",
+    "text": "\"This hung over the door on the day the house was built. It isn't treasure. It's a thank-you, and those are worth more. Take it. It's GIVEN.\""
+   },
+   {
+    "pay": -100,
+    "then": []
+   },
+   {
+    "add": {
+     "have.gl-morningglass": 1,
+     "have.salve": 2
+    }
+   },
+   {
+    "set": {
+     "morning.done": true,
+     "quest.morning.end": true
+    }
+   },
+   {
+    "toast": "THE HOUSE OF A THOUSAND MORNINGS: DONE! +100 coin, 2 honey salves and the Morning glass (a charm)."
+   },
+   {
+    "if": {
+     "flag": "chair.nan"
+    },
+    "then": [
+     {
+      "say": "parvaneh",
+      "text": "\"A lighthouse? The biggest lamp on the coast, and nobody's looked at its mirrors in HOW long? Right. I'm fetching my duster.\""
+     },
+     {
+      "set": {
+       "met.parvaneh": true
+      }
+     },
+     {
+      "toast": "Parvaneh joins the lighthouse! Menu > Party: choose who travels with Lee."
+     },
+     {
+      "if": {
+       "not": "tut.party"
+      },
+      "then": [
+       {
+        "run": "tutParty.parvaneh"
+       }
+      ]
+     },
+     {
+      "if": {
+       "not": "tut.party"
+      },
+      "then": [
+       {
+        "run": "tutParty.parvaneh"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "say": "morning-parvaneh",
+      "text": "\"When you've a lamp of your own that wants polishing, send for me.\""
+     }
+    ]
+   },
+   {
+    "mood": ""
+   }
+  ],
   "find.tr-compass": [
    {
     "say": "",
@@ -53311,6 +58076,36 @@
       "do": [
        {
         "battle": "gl-wild-uk-glass",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.mm-oranges": [
+   {
+    "say": "",
+    "text": "Something rustles. A glint cat? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-mm-oranges",
         "win": [],
         "lose": [
          {
@@ -59636,6 +64431,44 @@
     "else": [
      {
       "say": "hrefna",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.parvaneh": [
+   {
+    "say": "parvaneh",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.parvaneh"
+    },
+    "then": [
+     {
+      "say": "parvaneh",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "parvaneh",
       "text": "\"No worries. Pick me any time: Menu, then Party.\""
      }
     ]

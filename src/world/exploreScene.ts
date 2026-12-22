@@ -28,7 +28,7 @@ import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
 import { MAPS } from "./content";
-import { Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slippery, statesOn } from "./adventure";
+import { Beams, Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slippery, statesOn } from "./adventure";
 import { Winds } from "./wind";
 
 /** Where a town's map stands on the world map (its place there shares the map's id, less any "town-"), for its 3D surroundings. */
@@ -143,7 +143,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** An adventure place's water and dark, drawn over the painted ground (src/world/adventure.ts). */
   private floods = new Floods();
   /** Wind you can see, and the blanket it carries Lee on (src/world/wind.ts). */
-  private winds = new Winds(); private windMap = "";
+  private beams = new Beams(); private winds = new Winds(); private windMap = "";
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
   private shoving = 0;
@@ -263,7 +263,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.game = game;
     this.runner = new StoryRunner(this.story, this);
     if (!this.flags.stage) this.beginStory();
-    this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.people, this.floods.over, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
+    this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.people, this.floods.over, this.beams.view, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
     this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
@@ -401,6 +401,7 @@ export class ExploreScene implements Scene, StoryHost {
   private restate(): void {
     const f = this.map.file, on = statesOn(f, this.where());
     this.map.apply(on); if (this.floods.show(this.map, on)) sfx.water();
+    if (this.beams.show((f.beams ?? []).filter((q) => holds(q.when, this.where())), f.id)) FUNNY.ding?.();
     if (this.winds.show((f.winds ?? []).filter((q) => holds(q.when, this.where())), this.windMap !== f.id)) FUNNY.wind(); this.windMap = f.id;
     this.painted?.setSome((c) => holds(c, this.where())); this.atmos.lit((f.lights ?? []).filter((l) => holds(l.when, this.where())));
     if (!f.states?.length) return;
@@ -1666,7 +1667,7 @@ export class ExploreScene implements Scene, StoryHost {
     // depth: things lower on screen draw in front
     const feetOf = (x: number, y: number): [number, number] => [x + BOX.ox + BOX.w / 2, y + BOX.oy + BOX.h];
     const depth: { o: Container; k: number }[] = [p.sprite, ...this.shown.map((n) => n.sprite), ...this.followers.map((f) => f.sprite)].map((o) => ({ o, k: o.y + o.height }));
-    this.winds.update(t, { x: -this.world.x / this.zoom, y: -this.world.y / this.zoom, w: this.game.width / this.zoom, h: this.game.height / this.zoom }); this.winds.carry(this.glide?.fly ? { x: p.x + BOX.ox + BOX.w / 2, y: p.y - 6 } : null, t);
+    this.beams.update(Math.max(0, Math.min(0.1, t - this.airAt)), t); this.winds.update(t, { x: -this.world.x / this.zoom, y: -this.world.y / this.zoom, w: this.game.width / this.zoom, h: this.game.height / this.zoom }); this.winds.carry(this.glide?.fly ? { x: p.x + BOX.ox + BOX.w / 2, y: p.y - 6 } : null, t);
     this.floods.update(Math.max(0, Math.min(0.1, t - this.airAt)), t);
     if (this.painted?.ready) {
       const dt = Math.max(0, Math.min(0.1, t - this.paintedAt)); this.paintedAt = t;

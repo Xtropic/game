@@ -640,5 +640,29 @@
   "file": "uk-hrefna.webp",
   "rig": "person",
   "h": 54
+ },
+ "mm-glintcat": {
+  "file": "mm-glintcat.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "mm-mirrorback": {
+  "file": "mm-mirrorback.webp",
+  "rig": "beast",
+  "h": 24,
+  "left": true
+ },
+ "mm-simurgh": {
+  "file": "mm-simurgh.webp",
+  "rig": "beast",
+  "h": 78,
+  "left": true
+ },
+ "mm-parvaneh": {
+  "file": "mm-parvaneh.webp",
+  "rig": "person",
+  "h": 54,
+  "left": true
  }
 }

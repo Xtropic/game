@@ -6,7 +6,7 @@
 //   push     an actor Lee can shove along (its place is kept in flag at.<id>, until he leaves the map or it is set)
 //   floods   (story hazards) water that chases him down a passage
 // Everything here is worked out from the flags, so a saved game always comes back the same.
-import { Container, Sprite, Texture } from "pixi.js";
+import { Container, Graphics, Sprite, Texture } from "pixi.js";
 import { holds, type Actor, type Cond, type Flags, type Where } from "../story/story";
 import type { MapFile, TileKind, WorldMap } from "./map";
 
@@ -14,6 +14,8 @@ export type Box = [number, number, number, number];
 /** look: how the changed ground is drawn over the painting ("water", "dark", "lava", "sand"); without one it isn't (a picture on the sheet shows it instead). */
 export interface MapState { when: Cond; kind: TileKind; at: Box[]; look?: string }
 export interface MapLight { x: number; y: number; r: number; color?: number; when?: Cond }
+/** A sunbeam along the floor from tile to tile (halves are the edges between tiles), there while its mirrors are turned that way. */
+export interface MapBeam { when?: Cond; pts: [number, number][]; color?: number }
 export interface Aim { when?: Cond; text: string; at?: [number, number] }
 
 export const statesOn = (f: MapFile, w: Where): MapState[] => (f.states ?? []).filter((s) => holds(s.when, w));
@@ -124,4 +126,21 @@ export class Floods {
     for (const m of this.made.values()) { m.view.alpha += Math.max(-dt / 0.9, Math.min(dt / 0.9, m.want - m.view.alpha)); m.view.visible = m.view.alpha > 0.01; if (m.shimmer) m.shimmer.alpha = 0.5 + 0.5 * Math.sin(t * 1.4); }
   }
   clear(): void { for (const m of this.made.values()) m.view.destroy({ children: true, texture: true, textureSource: true }); this.made.clear(); this.map = null; }
+}
+
+/** Sunbeams, as thick as a rope, with dust dancing in them (tools/godlee/advbeams.py works out where they run). */
+export class Beams {
+  readonly view = new Graphics();
+  private on: MapBeam[] = []; private key = ""; private since = 9;
+  constructor() { this.view.blendMode = "add"; }
+  /** Shows these; true if something changed on a map he was already on. */
+  show(on: MapBeam[], map: string): boolean { const key = map + "|" + JSON.stringify(on), news = key !== this.key && this.key.startsWith(map + "|"); if (key !== this.key) { this.since = news ? 0 : 9; this.on = on; this.key = key; } return news; }
+  update(dt: number, t: number): void {
+    const g = this.view; g.clear(); if (!this.on.length) return; this.since += dt; const k = Math.min(1, 0.35 + this.since * 1.6), breath = 0.92 + 0.08 * Math.sin(t * 1.7);
+    for (const b of this.on) {
+      const p = b.pts.map(([x, y]) => [x * 16 + 8, y * 16 + 6]), c = b.color ?? 0xffe9a0;
+      for (const [w, a] of [[15, 0.1], [9, 0.18], [4.5, 0.4], [1.8, 0.75]] as const) { g.moveTo(p[0][0], p[0][1]); for (const q of p.slice(1)) g.lineTo(q[0], q[1]); g.stroke({ width: w, color: w < 2 ? 0xffffff : c, alpha: a * k * breath, cap: "round", join: "round" }); }
+      for (let i = 1; i < p.length; i++) { const [x0, y0] = p[i - 1], [x1, y1] = p[i], far = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(far / 11); for (let j = 0; j < n; j++) { const u = (j / n + t * 0.02 * (1 + (j % 3))) % 1, s = Math.sin(t * 1.3 + j * 2.4) * 4; g.circle(x0 + (x1 - x0) * u + (y1 === y0 ? 0 : s), y0 + (y1 - y0) * u + (y1 === y0 ? s : 0), 0.7 + 0.3 * Math.sin(t * 3 + j)).fill({ color: 0xffffff, alpha: 0.5 * k }); } }
+    }
+  }
 }

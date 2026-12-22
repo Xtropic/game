@@ -1336,5 +1336,28 @@
   "down": [
    "finesse"
   ]
+ },
+ {
+  "id": "parvaneh",
+  "name": "Parvaneh",
+  "role": "Mirror-setter",
+  "row": "back",
+  "skills": [
+   "r.dash",
+   "r.patch"
+  ],
+  "job": "craft",
+  "look": "mm-parvaneh",
+  "short": "Parvaneh",
+  "when": {
+   "flag": "met.parvaneh"
+  },
+  "arch": "artisan",
+  "up": [
+   "finesse"
+  ],
+  "down": [
+   "might"
+  ]
  }
 ]

@@ -1302,6 +1302,15 @@
     "nerve": 2
    },
    "note": "A drop of black volcanic glass, as smooth as water. Obsidian is lava that cooled too fast to grow a single crystal."
+  },
+  "gl-morningglass": {
+   "slot": "charm",
+   "name": "Morning glass",
+   "mods": {
+    "heart": 2,
+    "wits": 2
+   },
+   "note": "A little round mirror that has seen a thousand mornings. A mirror keeps none of the light it's given. It passes it all on."
   }
  }
 }

@@ -1,0 +1,279 @@
+{
+ "id": "gl-mm-roofs",
+ "name": "The Rooftops",
+ "music": "town",
+ "legend": {
+  "%": "sand",
+  ":": "cobble",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR::::::::RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR::::::::RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR::::::::RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR::::::::RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR%%RRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRR%%%%%%%%%%%%%%%%%%%%%RR",
+  "RRRRRRR%%%%%RRRRRRRRRRRRR%::::::::::::::::::%%RR",
+  "RRRRR%%LLLL%%%%%%RRRRRRRR%:L:::::::::::::L::%%RR",
+  "RRR%%%%LLLL%%%%%%%%%%RRRR%::::::::::::::::::%%RR",
+  "RRR%%%%%%%%L%%%%%L%%%RRRR%::::::::::::::::::%%%R",
+  "RR%%%::::::::::::::%%RRRR%::::::::::::::::::%%%R",
+  "RR%%L::::::::::L:::%%%RRR%::::::::::::::::::%%%R",
+  "e%%%%::::::::::::::%:::::%:::::LLLLL:L::::::%%%R",
+  "e%%%%::::::::::::::%:::::%:::::LLLLL::::::::%%%R",
+  "RR%%%::::::::::::::%%%RRR%::::::::::::::::::%%%R",
+  "RR%%%::::::::::::::%%%RRR%::::::::::::::::::%%RR",
+  "RRR%%::::::::::L:::%%RRRR%:::L:::::::::::L::%%RR",
+  "RRR%%:LL:::::::::::%%RRRR%::::::::::::::::::%%RR",
+  "RRR%%%%%%%%%%%%%%%%%%RRRR%L::::::::::::::::L%%RR",
+  "RRRRRR%%%%%%%%%%RRRRRRRRR%%%%%%%%%::%%%%%%%%%%RR",
+  "RRRRRRR%%%%%%RRRRRRRRRRRRRRRRRRR%%::%%%RRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 2,
+   "y": 15
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "morning.r.gate"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     23,
+     15,
+     23,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.s.stair"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     34,
+     24,
+     35,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "quest.morning.1"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     21,
+     15,
+     21,
+     16
+    ]
+   ]
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "not": "quest.morning.1"
+   },
+   "text": "Somebody is digging on the roof. Talk to her.",
+   "at": [
+    6,
+    18
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.r.gate"
+   },
+   "text": "Turn the mirror to send the sunbeam down to the stone sun.",
+   "at": [
+    15,
+    15
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.s.stair"
+   },
+   "text": "Two mirrors this time: along, down, and back.",
+   "at": [
+    41,
+    11
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.done"
+   },
+   "text": "Down the stairs to the Court of Oranges.",
+   "at": [
+    34,
+    28
+   ]
+  }
+ ],
+ "beams": [
+  {
+   "pts": [
+    [
+     4,
+     14
+    ],
+    [
+     15,
+     14
+    ]
+   ],
+   "color": 16771488
+  },
+  {
+   "pts": [
+    [
+     15,
+     14
+    ],
+    [
+     15.0,
+     9.45
+    ]
+   ],
+   "color": 16771488,
+   "when": {
+    "not": [
+     "morning.r.one"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     15,
+     14
+    ],
+    [
+     15,
+     19
+    ]
+   ],
+   "color": 16771488,
+   "when": {
+    "flag": [
+     "morning.r.one"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     27,
+     10
+    ],
+    [
+     41,
+     10
+    ]
+   ],
+   "color": 16771488
+  },
+  {
+   "pts": [
+    [
+     41,
+     10
+    ],
+    [
+     41.0,
+     7.45
+    ]
+   ],
+   "color": 16771488,
+   "when": {
+    "not": [
+     "morning.s.two"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     41,
+     10
+    ],
+    [
+     41,
+     19
+    ]
+   ],
+   "color": 16771488,
+   "when": {
+    "flag": [
+     "morning.s.two"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     41,
+     19
+    ],
+    [
+     45.55,
+     19.0
+    ]
+   ],
+   "color": 16771488,
+   "when": {
+    "flag": [
+     "morning.s.two"
+    ],
+    "not": [
+     "morning.s.three"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     41,
+     19
+    ],
+    [
+     29,
+     19
+    ]
+   ],
+   "color": 16771488,
+   "when": {
+    "flag": [
+     "morning.s.two",
+     "morning.s.three"
+    ]
+   }
+  }
+ ]
+}

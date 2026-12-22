@@ -912,6 +912,117 @@
      206,
      422
     ]
+   },
+   "mm-mahin": {
+    "file": "morning-folk.webp",
+    "h": 1.85,
+    "r": [
+     1078,
+     0,
+     180,
+     422
+    ]
+   },
+   "mm-parvaneh": {
+    "file": "mm-parvaneh.webp",
+    "h": 1.85
+   },
+   "mm-gardener": {
+    "file": "morning-folk.webp",
+    "h": 1.85,
+    "r": [
+     1260,
+     0,
+     191,
+     422
+    ]
+   },
+   "mm-digger": {
+    "file": "morning-folk.webp",
+    "h": 1.85,
+    "r": [
+     1453,
+     0,
+     185,
+     422
+    ]
+   },
+   "mm-hodhod": {
+    "h": 1.15,
+    "still": true,
+    "file": "morning-folk.webp",
+    "r": [
+     0,
+     520,
+     288,
+     288
+    ]
+   },
+   "mm-simurgh": {
+    "h": 4.2,
+    "still": true,
+    "file": "morning-folk.webp",
+    "r": [
+     0,
+     0,
+     537,
+     518
+    ]
+   },
+   "mm-simurghlit": {
+    "h": 4.2,
+    "still": true,
+    "file": "morning-folk.webp",
+    "r": [
+     539,
+     0,
+     537,
+     518
+    ]
+   },
+   "mm-glintcat": {
+    "h": 1.0,
+    "still": true,
+    "file": "morning-folk.webp",
+    "r": [
+     290,
+     520,
+     288,
+     288
+    ]
+   },
+   "mm-mirrorback": {
+    "h": 0.9,
+    "still": true,
+    "file": "morning-folk.webp",
+    "r": [
+     580,
+     520,
+     288,
+     230
+    ]
+   },
+   "mm-cart": {
+    "h": 1.25,
+    "still": true,
+    "file": "morning-folk.webp",
+    "r": [
+     870,
+     520,
+     100,
+     134
+    ]
+   },
+   "mm-lift": {
+    "h": 3.0,
+    "still": true,
+    "file": "morning-folk.webp",
+    "r": [
+     1640,
+     0,
+     288,
+     345
+    ]
    }
   }
  },

@@ -121,7 +121,7 @@ def build(A):
     m.stream([(x, 6) for x in range(20, 25)] + [(20, 7)] + [(20, y) for y in range(11, 19)], [{"eq": {F("w3"): 1}}]); m.stream([(x, 6) for x in range(30, 35)], [{"eq": {F("w3"): 2}}]); m.stream([(x, 6) for x in range(35, 38)], [{"eq": {F("w3"): 2}, "flag": F("crankon")}])
     for y in (8, 9, 10): m.decal("made/slab", 20, y, 1.02)
     up = ["*The ground rumbles. The puddle Lee is standing in goes suddenly, suspiciously flat.", "L:Uh oh. Charlee, hold on to your ears.", "L:It's a geyser! Deep down the water gets hotter than boiling, but the weight of the water on top stops it bubbling. Then a little bit spills over, and..."]
-    A.geyser(m, 45, 17, (45, 21), "main", first=up); A.geyser(m, 44, 22, (44, 16), "mainback", first=up); A.geyser(m, 8, 11, (9, 16), "nook", first=up); A.geyser(m, 11, 16, (10, 11), "nookback", first=up)
+    A.geyser(m, 45, 17, (45, 21), "main", first=up, pic="made/ukgeyser"); A.geyser(m, 44, 22, (44, 16), "mainback", first=up, pic="made/ukgeyser"); A.geyser(m, 8, 11, (9, 16), "nook", first=up, pic="made/ukgeyser"); A.geyser(m, 11, 16, (10, 11), "nookback", first=up, pic="made/ukgeyser")
     pool(m, (1.6, 2.5, 1.8, 2), (45, 19, 4, 1.2), (3, 14, 3, 1.6), (30, 16, 5, 2.2), (31, 25, 4, 3), (26, 29, 5, 1.6), (22, 2, 4, 1.4), (12, 3, 2, 1), (28, 20, 2.4, 1.2), (35, 13, 2, 1.4)); strew(m, ["made/tuft:a8e058", "made/buttercups", "made/buttercups", "made/pebbles"], 74, 5)
     A.door(m, [(5, 0), (6, 0)], (ST, 7, 29), "up"); A.door(m, [(44, 31), (45, 31)], (OR, 22, 2), "down")
     m.light(6, 2, 2.6, "ffd9a0"); m.light(27, 6, 4, "9fe0e0"); m.light(45, 29, 2.6, "ffb070"); m.light(45, 9, 3, "ffb070"); m.light(8, 25, 3, "ffb070"); m.light(18, 14, 2.4, "ffb070")

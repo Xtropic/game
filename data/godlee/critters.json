@@ -118,5 +118,15 @@
   "name": "Candle pup",
   "look": "gl-hearthling:#ffc070",
   "family": "hearthling"
+ },
+ "lantern-cat": {
+  "name": "Glint cat",
+  "look": "mm-glintcat",
+  "family": "reedcat"
+ },
+ "coin-delver": {
+  "name": "Mirrorback",
+  "look": "mm-mirrorback",
+  "family": "delver"
  }
 }
