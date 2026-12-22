@@ -215,14 +215,15 @@ class City:
         company.COMPANY[:] = [c for c in company.COMPANY if c["id"] != id] + [dict(id=id, name=name, role=role, row=row, skills=skills, job=job, look=look, join={"auto": {"flag": f"met.{id}"}})]
         company.ARCH[id] = arch; C.cast[id] = name
 
-    def quest(C, id, name, giver, ask, steps, done, reward, after, yes="I'll help", recruit=None, join=None, join_later=None):
+    def quest(C, id, name, giver, ask, steps, done, reward, after, yes="I'll help", recruit=None, join=None, join_later=None, when=None, wait=()):
         """An adventure. giver: a C.person id. ask: their lines, then Lee says yes or no. done: when Lee comes back. after: from then on.
         steps, in order; each has todo="Find...", and is one of
           dict(at=(map, x, y), look=, name=, talk=[...])          someone or something that turns up there while it's wanted
           dict(who="person id", talk=[...])                       someone who lives here: they say this instead
           dict(parts=[step, step, ...])                           several of those, in any order
         any of them may have ask=(question, right, [wrong, wrong], right reply, wrong reply): only the right answer moves on.
-        recruit: they join the lighthouse at the end (line `join`); before Lee has one, they say `join_later` and wait."""
+        recruit: they join the lighthouse at the end (line `join`); before Lee has one, they say `join_later` and wait.
+        when: a condition for asking at all; until then they say `wait`."""
         G, S = C.G, C.S; iff, sett, toast, opt, choose = (G[k] for k in ("iff", "sett", "toast", "opt", "choose")); q = lambda k: f"quest.{id}.{k}"
         a = next(a for a in C.actors if a["id"] == f"{C.pid}-{giver}"); cid = a["id"]; gname = C.cast[cid]; gone = [f"recruited.{recruit}"] if recruit else []
         def asked(who, st, then):
@@ -247,6 +248,7 @@ class City:
         busy = [toast(steps[-1]["todo"])]
         for k in range(1, len(steps) + 1): mine = any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])); busy = [iff({"flag": q(k)}, a["talk"] if mine else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
         start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
+        if when: start = [iff(when, start, C.lines(cid, list(wait)))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}
         C.quests.append(dict(id=id, name=name, giver=a["id"], steps=[s["todo"] for s in steps])); C.where = getattr(C, "where", {}); C.where[id] = (gname, a["map"])

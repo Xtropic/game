@@ -417,6 +417,7 @@ def build(mid, pats):
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
+    if city and city.get("channels"): kinds = [["cobble" if k == "water" else k for k in r] for r in kinds]  # its water is drawn as things (dry, or running), so none is painted in
     if inside: kinds = [["plank" if k == "path" else k for k in r] for r in kinds]
     pots = []
     if inside:  # an indoor plant is a pot on the floor, not a patch of grass

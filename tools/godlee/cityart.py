@@ -505,7 +505,7 @@ def people(figs, name="folk"):
     """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
     and lists them in public-godlee/painted/index.json (and their legs in rig.json).
     figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
-    drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    drawn here, head=share of the height left alone, skinhue=(from, to) degrees that are skin, inside the boxes skinat=[(x0, y0, x1, y1), ...] (shares of the picture), skin=how bright skin is, still=no walking legs, battle=a recruit, who
     keeps a picture of their own for the join card and the battle line)}."""
     P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; D = f"{P}/{pe['dir']}"; rp = D + pe["rig"]; rig = json.load(open(rp)); pics = {}
     for look, o in figs.items():
@@ -516,6 +516,10 @@ def people(figs, name="folk"):
             if old and old.get("r"): x, y, w, h = old["r"]; im = im.crop((x, y, x + w, y + h))
             a = np.array(im).astype(np.float32); rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
             r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; skin = (r > 150) & (r > g) & (g > b) & (sat > .12) & (sat < .5) & (mx > o.get("skin", 175))
+            if "skinhue" in o:  # told apart from pale cloth by its hue (degrees): faces and hands keep their colour, and there is no line across the neck
+                hue = np.degrees(np.arctan2(math.sqrt(3) * (g - b), 2 * r - g - b)); lo, hi = o["skinhue"]; skin = (hue > lo) & (hue < hi) & (sat > .05) & (sat < .7) & (mx > o.get("skinmin", 110)); at = np.zeros_like(skin); H_, W_ = skin.shape
+                for x0, y0, x1, y1 in o["skinat"]: at[int(y0 * H_):int(y1 * H_), int(x0 * W_):int(x1 * W_)] = True
+                skin = ndi.binary_closing(skin & at, iterations=2)
             w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
             w = ndi.gaussian_filter(w, .8)[..., None]
             a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255); im = Image.fromarray(a.astype(np.uint8), "RGBA")
