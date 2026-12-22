@@ -32,7 +32,11 @@ try {
   await key("ArrowDown"); await key("ArrowUp"); await key("Enter"); await key("ArrowRight"); await key("ArrowDown", 3); await key("ArrowRight"); await key("ArrowLeft");
   t = await text(); await shot("b2-coach-steps");
   if (/Try it \(\d of \d\): Press/.test(t) || /You've got it/.test(t)) ok("the tutorial moves on as Lee does each step"); else fail("tutorial stuck: " + (t.match(/Try it[^|]*/)?.[0] ?? "no box"));
-  await key("ArrowDown"); await key("Enter", 1, 300);
+  await key("ArrowDown");
+  const inView = () => page.evaluate(() => { const b = window.__lull.game.scenes.top.base, s = b.scroller, [y, h] = b.focusSpan; return { ok: y - s.scroll >= s.area.y - 1 && y + h - s.scroll <= s.area.y + s.area.h + 1, part: b.part, y, h, scroll: s.scroll, max: s.max, area: s.area }; });
+  let v = await inView(); await shot("b2-breed-row"); if (v.ok && v.part === 4) ok("the Breed row is fully in view before it is pressed"); else fail("the Breed row is out of view: " + JSON.stringify(v));
+  await key("Enter", 1, 300);
+  v = await inView(); await shot("b2-warning"); if (v.ok) ok("and still in view with the warning under it"); else fail("the warning pushes the Breed row out of view: " + JSON.stringify(v));
   t = await text(); if (/won't come back/.test(t)) ok("breeding asks first: parents will leave"); else fail("no warning before breeding: " + t.slice(-300));
   await key("Enter", 1, 800);
   const after = await page.evaluate(() => Object.values(window.__lull.game.kith).map((k) => `${k.id}:${k.name}`));
