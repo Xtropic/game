@@ -63,7 +63,7 @@
  },
  "kinds": {
   "mine-gloamer": "A soft gold moth from the Hurtlestone Mine. It sleeps in old lamps, and wakes up if you ask it nicely.",
-  "coin-delver": "A beetle as bright as a new penny. It polishes itself all day, and is very hard to argue with.",
+  "coin-delver": "A click beetle with a back like a silver tray. It polishes itself on smooth tiles for hours, and can't bear fingerprints.",
   "crystal-brineback": "A crab with crystals growing all over its shell. It sits very still among real ones, and thinks nobody has noticed.",
   "saltwarden": "A small crab who lives in a large boot, and keeps it beautifully polished. Boot crabs love orders, marching, and marmalade.",
   "courier-mistwing": "A loud puffwing, all red and gold and blue, from the Groaning Countess. It copies whatever it hears the most, so be careful what you say near one.",
@@ -89,6 +89,9 @@
   "plateau-ironback": "An ironback of the high plateau, grey and heavy. It moves slowly, but nothing moves it.",
   "dusk-gloamer": "A glimmer that wakes at dusk and lights up purple. It visits the same flowers every night, in the same order.",
   "spire-loper": "A green root loper of Underroot. It climbs down through tree roots into the tunnels to sleep.",
+  "ember-gloamer": "A big orange moth of the warm hills above Emberglen. It suns itself on hot rock all day, and falls in love with anything shiny.",
+  "candle-hearthling": "The smallest cinder pup there is, soft as wax, with one little flame on the end of its tail. When it's happy, the flame stands up straight.",
+  "lantern-cat": "A desert thornpup with enormous ears. It rolls in mirror dust until it sparkles, and then spends all day chasing the spots of light that come off its own back.",
   "glidebuck": "A horned climber with gliding flaps from wrist to flank; it leaps off terraces and glides down. Bred from a crag goat and a puffwing.",
   "ironhorn": "A crag goat's build carrying an ironback's plates and heavy horns. Bred from a crag goat and an ironback.",
   "ridgecat": "A grey, horned cat that hunts along ridgelines. Bred from a crag goat and a thornpup.",
@@ -230,68 +233,105 @@
  "where": {
   "reedcat": [
    "Puddlebrook",
-   "Greyford Orchards"
+   "Greyford Orchards",
+   "The Haggle"
   ],
   "fen-wadeskin": [
    "Puddlebrook",
-   "Brookside"
+   "Brookside",
+   "Duckpaddle Wharf"
   ],
   "market-reedcat": [
    "Brookside",
-   "Greyford Orchards"
+   "Greyford Orchards",
+   "Pipe Alley and the Steam Market",
+   "The Haggle",
+   "Duckpaddle Wharf"
   ],
   "mistwing": [
    "Cloudspire",
-   "The Kite Meadow"
+   "The Kite Meadow",
+   "The Cliff Terraces",
+   "The Market Steps"
   ],
   "terrace-doe": [
    "Cloudspire",
-   "The Terraces"
+   "The Terraces",
+   "The Market Steps",
+   "The Weavers' Quarter",
+   "Monastery Heights"
   ],
   "spirecrest": [
    "The Kite Meadow",
-   "The Terraces"
+   "The Terraces",
+   "The Weavers' Quarter",
+   "Monastery Heights"
   ],
   "coal-delver": [
    "Clanghammer",
-   "The Lower Works"
+   "The Lower Works",
+   "The Hammer Yards",
+   "The Cliff Terraces"
   ],
   "clay-delver": [
    "Clanghammer",
-   "The Lower Works"
+   "The Lower Works",
+   "Pipe Alley and the Steam Market",
+   "The Old Workings"
   ],
   "reef-brineback": [
    "Tidewhistle",
-   "The Mangrove Walk"
+   "The Mangrove Walk",
+   "The Stilt Rows",
+   "The Ridge"
   ],
   "tide-wadeskin": [
    "Tidewhistle",
-   "The Mangrove Walk"
+   "The Mangrove Walk",
+   "The Stilt Rows",
+   "The Ridge",
+   "The Glimmer Grotto"
   ],
   "sootwing": [
    "Emberglen",
-   "The Black Sand Beach"
+   "The Black Sand Beach",
+   "Ashfell Ledges",
+   "Steamrift Pools"
   ],
   "cinder-hearthling": [
    "Emberglen",
-   "The Black Sand Beach"
+   "The Black Sand Beach",
+   "Ashfell Ledges",
+   "Steamrift Pools"
   ],
   "dune-strider": [
    "Sunmarch",
-   "The Garden of Four Streams"
+   "The Garden of Four Streams",
+   "The Grand Bazaar",
+   "The Lanes of the Wind Towers",
+   "The Observatory Quarter",
+   "The Caravan Gate"
   ],
   "sand-brineback": [
    "Sunmarch",
-   "The Garden of Four Streams"
+   "The Garden of Four Streams",
+   "The Grand Bazaar",
+   "The Lanes of the Wind Towers",
+   "The Observatory Quarter",
+   "The Caravan Gate"
   ],
   "snow-strider": [
-   "Frostmoor"
+   "Frostmoor",
+   "The Winter Market",
+   "The Ring Camp"
   ],
   "fog-reedcat": [
-   "Frostmoor"
+   "Frostmoor",
+   "The Winter Market"
   ],
   "plateau-ironback": [
-   "The Frozen Lake"
+   "The Frozen Lake",
+   "The Ring Camp"
   ],
   "cliff-bellower": [
    "The Frozen Lake"
@@ -301,6 +341,41 @@
   ],
   "spire-loper": [
    "Underroot"
+  ],
+  "glass-delver": [
+   "The Hammer Yards",
+   "The Old Workings"
+  ],
+  "ice-gloamer": [
+   "The Flower Field"
+  ],
+  "veil-mistwing": [
+   "The Flower Field",
+   "The Rainbow Cup"
+  ],
+  "dock-brineback": [
+   "The Glimmer Grotto"
+  ],
+  "cloud-bellower": [
+   "The Rainbow Cup"
+  ],
+  "ember-gloamer": [
+   "The Painted Hills"
+  ],
+  "candle-hearthling": [
+   "The Painted Hills"
+  ],
+  "lantern-cat": [
+   "The Court of Oranges"
+  ],
+  "coin-delver": [
+   "The Court of Oranges"
+  ],
+  "orchard-ringtail": [
+   "The Lantern Glade"
+  ],
+  "garden-glow": [
+   "The Lantern Glade"
   ]
  },
  "secrets": [
