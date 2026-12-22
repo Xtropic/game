@@ -160,6 +160,7 @@ export class ExploreScene implements Scene, StoryHost {
   private shoving = 0; private landed: [number, number] | null = null; // which way a boat was going, till they are ashore
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
   private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
+  /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** After each slide on the ice, a breath before the next; which way the last one went; and when he last bumped. */
   private iceRest = 0; private iceAcross = false; private iceBump = 0;
@@ -1603,13 +1604,13 @@ export class ExploreScene implements Scene, StoryHost {
     const r = this.rail!, end = r.len[r.len.length - 1], top = 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
     let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
-    const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); }
+    const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); this.jolt = 0.45; }
     if (!air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
     const sway = Math.sin(r.at * 0.24) * 0.5 * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; if (cart) { cart.x = x; cart.y = y + sway; } // looked up afresh: the map makes new sprites when its painting arrives, even half way along
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
-      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -5 : 5); f.sprite.y = y - 9 + sway; }
+      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -3 : 3); f.sprite.y = y - 1 + sway; }
     }
     if (r.at < end) return;
     this.rail = null; if (this.eye) this.eye.back = true;
@@ -1873,9 +1874,11 @@ export class ExploreScene implements Scene, StoryHost {
       for (const f of this.followers) {
         const beast = isBeast(f.look); let [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0));
         // never stand right behind Lee's head: a follower just north of him steps to his side
-        if (GODLEE && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
-        if (GODLEE) { const side = fx >= px ? 14 : -14; for (let i = 0; i < 4 && stood.some(([x, y]) => Math.abs(x - fx) < 12 && Math.abs(y - fy) < 10); i++) fx += side; stood.push([fx, fy]); }
-        place(f.sprite, f.look, fx, fy, f.facing, p.moving);
+        const aboard = !!this.rail && !this.rail.solo; // in the cart with Lee: peering over the front, his feet and his shadow out of sight
+        if (GODLEE && !aboard && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
+        if (GODLEE && !aboard) { const side = fx >= px ? 14 : -14; for (let i = 0; i < 4 && stood.some(([x, y]) => Math.abs(x - fx) < 12 && Math.abs(y - fy) < 10); i++) fx += side; stood.push([fx, fy]); }
+        place(f.sprite, f.look, fx, fy, aboard ? p.facing : f.facing, !aboard && p.moving);
+        const fig = this.figs.get(f.sprite); if (fig?.dog && fig.view.children[0]) fig.view.children[0].visible = !aboard;
       }
       if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
       const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
@@ -1896,7 +1899,7 @@ export class ExploreScene implements Scene, StoryHost {
     const cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - (this.map.file.lift ?? 0) * TILE - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
-    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
+    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom); if (this.jolt > 0) { this.jolt -= 1 / 60; this.world.y += Math.round(Math.sin(this.jolt * 70) * this.jolt * 14); }
     const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
     const in3d = this.render3d(airDt, t);
     if (!in3d) this.atmos.update(airDt, t, this.game.app.renderer, p, { x: cx, y: cy, w: vw, h: vh });

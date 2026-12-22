@@ -62,7 +62,7 @@
    "name": "Lantern moth",
    "look": "gl-lampmoth",
    "skills": [
-    "nip",
+    "c.foxfire",
     "c.glim"
    ],
    "hp": 34,
@@ -80,7 +80,7 @@
    "name": "Lantern moth",
    "look": "gl-lampmoth",
    "skills": [
-    "nip",
+    "c.foxfire",
     "c.glim"
    ],
    "hp": 34,
@@ -98,11 +98,11 @@
    "name": "Big lantern moth",
    "look": "gl-lampmoth",
    "skills": [
-    "nip",
+    "c.foxfire",
     "c.glim"
    ],
-   "hp": 44,
-   "level": 7
+   "hp": 58,
+   "level": 8
   }
  ]
 }
