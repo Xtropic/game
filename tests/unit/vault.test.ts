@@ -79,11 +79,12 @@ describe("the spare copy", () => {
   });
   it("never loses a third game while there's a slot for it, and says so when there isn't", () => {
     const { s } = at(new MemoryKV()), g = (gid: string, secs: number) => ({ ...game(secs, secs), flags: { stage: "g9", gid } }), has = () => s.list().map((x) => x.playSeconds).sort((a, b) => a - b);
-    s.write("auto", g("a", 18000)); s.shelve(); s.write("auto", g("b", 7200)); s.shelve();
-    s.write("auto", g("a", 18120)); s.shelve(); expect(has()).toEqual([7200, 18120]); // the first game, played on: its old copy makes way, not the second game
-    s.write("auto", g("c", 300)); expect(s.wouldLose).toBeUndefined(); s.shelve(); expect(has()).toEqual([300, 7200, 18120]);
+    let t = 0; const play = (x: ReturnType<typeof g>) => s.write("auto", x, new Date(1e12 + ++t * 60000));
+    play(g("a", 18000)); s.shelve(); play(g("b", 7200)); s.shelve();
+    play(g("a", 18120)); s.shelve(); expect(has()).toEqual([7200, 18120]); // the first game, played on: its old copy makes way, not the second game
+    play(g("c", 300)); expect(s.wouldLose).toBeUndefined(); s.shelve(); expect(has()).toEqual([300, 7200, 18120]);
     for (const n of ["1", "2", "3"] as const) if (!s.read(n)) s.write(n, g("a", 18120));
-    s.write("auto", g("d", 400)); expect(s.wouldLose?.playSeconds).toBe(300);
+    play(g("d", 400)); expect(s.wouldLose?.playSeconds).toBe(300);
   });
   it("puts plain values in for broken parts instead of losing the game", () => {
     const { kv, s } = at(new MemoryKV()); kv.setItem(SAVE_PREFIX + "auto", JSON.stringify({ version: 4, flags: { stage: "g9" }, kith: { a: { species: "mix-nothing" } }, coin: "x" }));
