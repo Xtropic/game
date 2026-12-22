@@ -1,7 +1,8 @@
+import { Assets } from "../core/files";
 import { storageOk } from "../core/save";
 // God Lee's title screen: the painted village behind, Lee and Charlee, the name in gold, and Continue / New Game.
 // New Game over an old save asks first. Automated tests skip it (navigator.webdriver) unless the URL has ?title.
-import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";

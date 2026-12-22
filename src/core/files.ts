@@ -1,0 +1,98 @@
+// The one way in for pictures and JSON. A published page may only hold so many files, so tools/pack.mjs packs the build's
+// small files into a few packs and names their index in index.html (<meta name="packs">). Assets, fetch and Image here
+// stand in for PixiJS's and the browser's own: they take a file from its pack if it has one, else load it as usual, so
+// dev and unpacked builds work as before. Import them from here in any file that loads something; tests/unit/pack.test.ts
+// fails if one doesn't.
+import { Assets as PixiAssets, ImageSource, Texture } from "pixi.js";
+
+/** path -> [pack, offset, length] */
+interface Index { packs: string[]; files: Record<string, [number, number, number]> }
+/** A pack is let go this long after its last use: by then a place has taken its pictures out, and a next visit asks again. */
+const KEEP_MS = 30_000;
+
+let index: Promise<Index> | null | undefined;
+/** The pack index, or null when this build isn't packed (known at once, so nothing waits). */
+function packs(): Promise<Index> | null {
+  if (index !== undefined) return index;
+  const at = typeof document === "undefined" ? null : document.querySelector?.('meta[name="packs"]')?.getAttribute("content");
+  if (!at) return (index = null);
+  const get = (tries: number): Promise<Index> => globalThis.fetch(at).then((r) => { if (!r.ok) throw new Error(`${at}: ${r.status}`); return r.json() as Promise<Index>; })
+    .catch((e) => { if (tries > 0) return get(tries - 1); index = undefined; throw e; });
+  return (index = get(2));
+}
+
+const open = new Map<string, { data: Promise<Blob>; timer?: ReturnType<typeof setTimeout> }>();
+async function readPack(name: string): Promise<Blob> {
+  const r = await globalThis.fetch(name); if (!r.ok) throw new Error(`${name}: ${r.status}`);
+  if (!name.endsWith(".json")) return r.blob();
+  const text = atob(await r.json() as string), bytes = new Uint8Array(text.length); // PACK_TEXT=1 packs: base64 in JSON
+  for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
+  return new Blob([bytes]);
+}
+function packData(name: string): Promise<Blob> {
+  let p = open.get(name);
+  if (!p) { p = { data: readPack(name).catch(() => readPack(name)) }; open.set(name, p); p.data.catch(() => open.delete(name)); }
+  const mine = p, letGo = (): void => { if (open.get(name) === mine) open.delete(name); };
+  clearTimeout(p.timer); p.timer = setTimeout(letGo, KEEP_MS);
+  return p.data;
+}
+
+const TYPES: Record<string, string> = { webp: "image/webp", jpg: "image/jpeg", png: "image/png", json: "application/json" };
+const clean = (path: string): string => path.replace(/^(\.?\/)+/, "");
+/** The file out of its pack, or null if it isn't in one. */
+async function packed(path: string): Promise<Blob | null> {
+  const ix = await packs(), at = ix?.files[clean(path)]; if (!ix || !at) return null;
+  return (await packData(ix.packs[at[0]])).slice(at[1], at[1] + at[2], TYPES[path.split(".").pop()!] ?? "");
+}
+
+export async function fetch(path: string): Promise<Response> {
+  const b = packs() && await packed(path);
+  return b ? new Response(b) : globalThis.fetch(path);
+}
+
+const textures = new Map<string, Promise<Texture>>();
+async function texture(path: string): Promise<Texture> {
+  const b = await packed(path); if (!b) return PixiAssets.load<Texture>(path);
+  // made straight from the bytes, the way PixiJS makes its own: no blob: address, which a page's rules may refuse to fetch
+  return new Texture({ source: new ImageSource({ resource: await createImageBitmap(b), alphaMode: "premultiply-alpha-on-upload", label: path }), label: path });
+}
+export const Assets = {
+  load<T = Texture>(path: string): Promise<T> {
+    if (!packs()) return PixiAssets.load<T>(path);
+    let t = textures.get(path);
+    if (!t) { t = texture(path); textures.set(path, t); t.catch(() => textures.delete(path)); }
+    return t as Promise<T>;
+  },
+  async unload(path: string): Promise<void> {
+    if (!packs()) return PixiAssets.unload(path);
+    const t = textures.get(path); if (!t) return;
+    textures.delete(path);
+    if (PixiAssets.cache.has(path)) return PixiAssets.unload(path);
+    (await t).destroy(true);
+  },
+};
+
+/** An <img> whose src may name a packed file. Until its bytes arrive it is not complete, like any picture still loading. */
+export const Image = function (): HTMLImageElement {
+  const im = new globalThis.Image(); if (!packs()) return im;
+  Object.defineProperty(im, "complete", { configurable: true, get: () => false });
+  Object.defineProperty(im, "src", { configurable: true, get: () => "", set: (path: string) => {
+    const set = (src: string): void => { for (const k of ["complete", "src"]) Reflect.deleteProperty(im, k); im.src = src; };
+    void packed(path).catch(() => null).then((b) => {
+      if (!b) return set(path); // not packed (or its pack won't load): the browser tries, and calls onload or onerror as usual
+      const url = URL.createObjectURL(b), done = (): void => URL.revokeObjectURL(url);
+      im.addEventListener("load", done, { once: true }); im.addEventListener("error", done, { once: true });
+      set(url);
+    });
+  } });
+  return im;
+} as unknown as new () => HTMLImageElement;
+
+const recent: string[][] = [];
+/** Lee has come to a place that uses these pictures (its ground first): the last few places keep theirs, so a house and
+ *  back is instant, and older ones let go. A big painting is about 45 MB once unpacked, and an Xbox can't hold them all. */
+export function cameTo(paths: string[], keep = 4): void {
+  const at = recent.findIndex((p) => p[0] === paths[0]); if (at >= 0) recent.splice(at, 1);
+  recent.push(paths);
+  while (recent.length > keep) { const old = recent.shift()!; for (const p of old) if (!recent.some((r) => r.includes(p))) void Assets.unload(p); }
+}

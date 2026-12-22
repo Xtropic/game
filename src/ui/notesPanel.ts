@@ -1,9 +1,10 @@
 // Notes: every word the story has explained so far, so a player who skipped past a note can look it up (J).
 // God Lee's notebook has tabs (Notes, Big ideas, Combo Book, Hats, Ranks): left/right (or LB/RB) switch, up/down scroll.
+import { Assets } from "../core/files";
 import FAVOURS from "../../data/godlee/favours.json";
 import { keyFor, type Input } from "../core/input";
 import { device } from "../core/device";
-import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
+import { Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
 import { TERMS } from "../story/terms";
 import { fogTexture } from "./mapFog";
 import type { Flags } from "../story/story";
