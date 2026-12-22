@@ -58,6 +58,8 @@ export abstract class MiniScene implements Scene {
     this.foot.x = (this.W - this.foot.width) / 2; this.foot.y = this.H * 0.94 - this.foot.height;
     if (this.phase !== "intro" && this.phase !== "over" && this.phase !== "end") { this.plate(this.hud); this.plate(this.foot); }
   }
+  /** The result card: everything else dimmed, the words on their own plate, a bit bigger. */
+  protected card(y: number, x = (this.W - this.hud.width) / 2): void { this.dimAll(0.55); this.foot.text = ""; this.hud.x = x; this.hud.y = this.H * y; this.plate(this.hud); }
   /** A dark plate, so words can be read over any picture. */
   protected plate(t: Text): void { if (t.text) this.veil.roundRect(t.x - 18, t.y - 8, t.width + 36, t.height + 16, 14).fill({ color: 0x140c18, alpha: 0.76 }); }
   protected readonly prizes: boolean = true;
@@ -97,7 +99,7 @@ const MOVE_NAME: Record<Move, string> = { tip: "Tip", hop: "Hop", spin: "Spin", 
 export class PottleScene extends MiniScene {
   readonly id = "pottle";
   private game2: PottleGame;
-  private clock = 0; private showAt = 0; private flash = 0; private lastPress: Move | null = null;
+  private clock = 0; private showAt = 0; private flash = 0; private slipped = false; private lastPress: Move | null = null;
   /** A painted figure doing a move: k runs 0..1 through it. */
   private act(sp: Sprite, x: number, y: number, h: number, m: Move | null, hat: number, k: number): void {
     const t = Math.max(0, Math.min(1, k)), arc = Math.sin(t * Math.PI);
@@ -125,11 +127,17 @@ export class PottleScene extends MiniScene {
       for (const m of MOVES) if (this.inp.wasPressed(MOVE_KEY[m])) {
         this.lastPress = m; this.flash = 0.35;
         const r = p.press(m);
-        if (r === "wrong") { sfx.miss(); this.phase = "over"; break; }
+        if (r === "wrong") {
+          sfx.miss();
+          if (!this.slipped && p.round <= 3) { this.slipped = true; p.over = false; p.at = 0; this.phase = "again"; this.clock = 0; } // one early slip is forgiven: he's still learning the game
+          else this.phase = "over";
+          break;
+        }
         sfx.bump();
         if (r === "round") { sfx.pickup(); this.phase = "between"; this.clock = 0; break; }
       }
     } else if (this.phase === "between") { this.clock += dt; if (this.clock > 1.1) { p.next(); this.phase = "show"; this.showAt = 0; this.clock = -0.5; } }
+    else if (this.phase === "again") { this.clock += dt; if (this.clock > 2) { this.phase = "show"; this.showAt = 0; this.clock = -0.5; } }
     else if (this.ok() || this.inp.wasPressed("cancel")) this.finish(p.rank());
     this.flash = Math.max(0, this.flash - dt);
     this.draw();
@@ -137,12 +145,12 @@ export class PottleScene extends MiniScene {
   private draw(): void {
     if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), p = this.game2;
-    this.wall.visible = true; this.backdrop("puddlebrook", 0.2, 0.5, 2.6); this.dimAll(0);
+    this.wall.visible = true; this.backdrop("harbour", 0.42, 0.3, 2.6); this.dimAll(0);
     this.hud.style.fontSize = this.phase === "intro" || this.phase === "over" ? 20 : 26;
     const showing = this.phase === "show" && this.showAt < p.shown.length && this.clock >= 0 && this.clock < this.stepTime() * 0.8 ? p.shown[this.showAt] : null;
     const doing = showing ? showing.move : this.phase === "copy" && this.flash > 0 ? this.lastPress : null;
     // whose turn it is: a warm pool of light at their feet
-    const his = this.phase === "show" || this.phase === "between", foot = H * 0.84, tall = H * 0.5;
+    const his = this.phase === "show" || this.phase === "between" || this.phase === "again", foot = H * 0.84, tall = H * 0.5;
     g.ellipse(W * (his ? 0.3 : 0.7), foot, W * 0.12, H * 0.045).fill({ color: 0xffe08a, alpha: 0.5 });
     this.hats.clear();
     this.act(this.pottle, W * 0.3, foot, tall, showing ? showing.move : null, 0x3a6a2a, showing ? this.clock / (this.stepTime() * 0.8) : 0);
@@ -154,13 +162,14 @@ export class PottleScene extends MiniScene {
     if (this.phase === "intro") { this.intro("MR POTTLE SAYS", "Watch his moves. When he stops, copy them.\nIf he doesn't say \"Hmm.\", it doesn't count!"); this.place(); return; }
     this.hud.text = this.phase === "show" ? (showing ? `${MOVE_NAME[showing.move]}${showing.hmm ? "" : "  (no \"Hmm\")"}` : "Watch Mr Pottle...")
       : this.phase === "copy" ? `Your turn: ${p.at} of ${p.seq.length}`
+      : this.phase === "again" ? "He raises one eyebrow. He'll show you once more."
       : this.phase === "between" ? "\"Hmm!\" (He nods. That's a lot, for him.)"
       : `${p.best ? `You copied ${p.best} moves.` : "Not quite."} The right move was ${MOVE_NAME[p.seq[p.at]]}.\nRank: ${rankName(p.rank())}\n\n${this.press()} to finish`;
     // dots for the string so far
     const n = p.seq.length, dw = 22, x0 = (W - n * dw) / 2;
     for (let i = 0; i < n; i++) g.circle(x0 + i * dw + dw / 2, H * 0.09 + 50, 8).fill(this.phase !== "show" && i < p.at ? 0xf2c440 : 0x3a3020).stroke({ color: 0xfff4dc, width: 1.5 });
     this.place();
-    if (this.phase === "over") { this.dimAll(0.6); this.hud.y = H * 0.26; }
+    if (this.phase === "over") this.card(0.26);
   }
 }
 
@@ -212,7 +221,7 @@ export class WhyScene extends MiniScene {
     if (this.phase === "over") {
       const r = w.rank();
       this.hud.text = `${w.right} of ${w.total} true answers.${r >= 4 ? "\nJude: \"Splendiferous! I have run out of whys. For now.\"" : r >= 2 ? "\nJude: \"Jolly good show, old chap.\"" : "\nJude: \"Utter tosh, old bean! Heaps of it!\""}\nRank: ${rankName(r)}\n\n${this.press()} to finish`;
-      this.foot.text = ""; this.place(); this.hud.y = H * 0.25; this.hud.x = W * 0.24 + Math.max(0, (W * 0.72 - this.hud.width) / 2); return;
+      this.card(0.25, W * 0.24 + Math.max(0, (W * 0.72 - this.hud.width) / 2)); return;
     }
     const step = w.done ? null : w.step;
     const qn = w.ci * 5 + w.si + 1;
@@ -297,7 +306,7 @@ export class LightScene extends MiniScene {
       : this.phase === "lit" ? `Lit! ${P.turns <= this.pars[this.li] ? "In the fewest turns." : `${P.turns} turns (it can be done in ${this.pars[this.li]}).`}${this.clock > 1.4 ? `  ${this.press()}` : ""}`
       : `Puzzle ${this.li + 1} of ${LEVELS.length} · turns ${P.turns}`;
     this.place();
-    if (this.phase === "over") { this.dimAll(0.6); this.hud.y = H * 0.3; }
+    if (this.phase === "over") this.card(0.3);
   }
 }
 
@@ -362,14 +371,14 @@ export class ShadowScene extends MiniScene {
     }
     if (this.phase === "over") {
       this.hud.text = `${s.right} of ${s.rounds.length} right.${s.wasted ? `\nYou lit the overhead lamp ${s.wasted} time${s.wasted > 1 ? "s" : ""} when the wall already told you.` : ""}${s.guesses ? `\nYou guessed ${s.guesses} time${s.guesses > 1 ? "s" : ""} when one shadow couldn't tell you.` : ""}\nRank: ${rankName(s.rank())}\n\n${this.press()} to finish`;
-      this.foot.text = ""; this.place(); this.hud.y = H * 0.25; return;
+      this.card(0.25); return;
     }
     const rd = s.done ? s.rounds[s.rounds.length - 1] : s.round, size = Math.min(wallW, wallH) * 0.5;
     this.outline(rd.answer.front, wallX + wallW / 2, wallY + wallH / 2, size, 0x1a1008, 0.9);
     if (s.topLit || this.phase === "said") this.outline(rd.answer.top, wallX + wallW / 2, wallY + wallH + H * 0.16, size * 0.6, 0x1a1008, 0.85, true);
     if (this.phase === "said") {
       this.icon(rd.answer, wallX + wallW / 2, wallY - 4 + wallH * 0.12, 22);
-      this.hud.text = `${this.said}\n\n${this.press()}`; this.hud.x = W * 0.5; this.hud.y = H * 0.3; this.foot.text = ""; return;
+      this.hud.text = `${this.said}\n\n${this.press()}`; this.hud.x = W * 0.53; this.hud.y = H * 0.3; this.plate(this.hud); this.foot.text = ""; return;
     }
     const items = [...(s.topLit ? [] : ["Light the overhead lamp"]), ...rd.options.map((o) => o.name[0].toUpperCase() + o.name.slice(1))];
     const lx = W * 0.5, lw = Math.min(W * 0.46, 420);

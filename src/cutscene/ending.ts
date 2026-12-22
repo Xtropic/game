@@ -33,10 +33,11 @@ const land = (id: string, fx: number, fy: number, z: number, big: string, small:
 const WENT: [string, string][] = [["gurgle", "Old Clonk has a home that fits"], ["humdrum", "Thrum called, and you climbed up"], ["hurtle", "Magnus got home from the mine"], ["countess", "The boot crabs found their captain"], ["kettle", "The All's Well bell rings again"], ["morning", "The Thousand Mornings are shining"], ["glitterway", "Old Grumble has stopped waiting"], ["muddlewood", "Bramblebeard knows his friends now"]];
 /** A list on the wall of the shed, a lantern lighting beside each line. */
 const list = (title: string, lines: string[]): Shot => ({ dur: 3 + lines.length * 0.6, from: C(160, 90, 1.02), to: C(160, 90, 1.05), ease: "linear", into: "dissolve", vignette: 0.4, cues: lines.map((_, i) => [0.5 + i * 0.5, () => sfx.pickup()] as [number, () => void]), layers: [L(0.4, (g) => { place(g, "shed", 0.5, 0.4, 1.5, "brightness(0.5)"); })],
-  over: (g, fr) => { g.textAlign = "left"; g.lineJoin = "round"; const gap = lines.length > 6 ? 13.5 : 17, y0 = 96 - ((lines.length - 1) * gap) / 2; words(g, fr.t, title, "", 160, y0 - 18, 13); lines.forEach((s, i) => { const a = clamp01((fr.t - 0.5 - i * 0.5) / 0.25); g.globalAlpha = a; g.font = `bold 9.5px ${F}`; const y = y0 + i * gap + 3; g.strokeStyle = "rgba(10,6,16,0.9)"; g.lineWidth = 2; lantern(g, 56, y - 3, 1.1); g.textAlign = "left"; g.strokeText(s, 68, y); g.fillStyle = "#fff4dc"; g.fillText(s, 68, y); }); g.globalAlpha = 1; } });
+  over: (g, fr) => { g.textAlign = "left"; g.lineJoin = "round"; const gap = lines.length > 6 ? 13.5 : 17, y0 = 100 - ((lines.length - 1) * gap) / 2; words(g, fr.t, title, "", 160, y0 - (gap > 14 ? 18 : 14), 13); lines.forEach((s, i) => { const a = clamp01((fr.t - 0.5 - i * 0.5) / 0.25); g.globalAlpha = a; g.font = `bold 9.5px ${F}`; const y = y0 + i * gap + 3; g.strokeStyle = "rgba(10,6,16,0.9)"; g.lineWidth = 2; lantern(g, 56, y - 3, 1.1); g.textAlign = "left"; g.strokeText(s, 68, y); g.fillStyle = "#fff4dc"; g.fillText(s, 68, y); }); g.globalAlpha = 1; } });
 
 /** What Lee did, one picture at a time. */
-export function remember(f: Flags, pets: Pet[]): CutDef {
+export function remember(f: Flags, all: Pet[]): CutDef {
+  const pets = all.filter((p) => p.id !== "ash"); // Charlee has his own place in every picture
   const shots: Shot[] = [page("It started with a bang.", "", [
     L(1, (g, fr) => { place(g, "quarry", 0.5, 0.6, 1.5, "brightness(0.7)"); night(g, 0.42); glow(g, 160, 96, 60, "rgba(255,210,120,0.7)"); orb(g, 160, 99, 3.4, "#fffbe8", "rgba(255,214,110,0.9)", 22 + Math.sin(fr.T * 3) * 3); fig(g, "lee", 122, 118, 58); fig(g, "charlee", 196, 116, 34, { flip: true }); }),
   ], { into: "black", dur: 3.6 })];
@@ -56,7 +57,7 @@ export function remember(f: Flags, pets: Pet[]): CutDef {
     L(1, (g) => { g.fillStyle = "#6e4630"; g.fillRect(-60, 118, VW + 120, 90); g.fillStyle = "#8a5a3c"; g.fillRect(-60, 118, VW + 120, 5); fig(g, "lee", 126, 124, 78); fig(g, "charlee", 78, 124, 42); fig(g, "kade", 174, 124, 76, { flip: true }); fig(g, "pip", 214, 124, 52); }),
   ]));
   shots.push(page(f.glSkyeHome ? "You talked to Skye when it would have been easier to fight." : "Skye slept for a week, and woke up at home.", "", [
-    L(1, (g, fr) => { place(g, "puddlebrook", 0.24, 0.55, 2.6, "saturate(1.1)"); night(g, 0.28); fig(g, "npc3", 132, 122, 76); fig(g, "skye", 184, 122, 72, { flip: true }); for (let i = 0; i < 6; i++) lantern(g, 30 + i * 52, 28 + Math.sin(fr.T + i) * 3, 1.3); }),
+    L(1, (g, fr) => { place(g, "puddlebrook", 0.52, 0.5, 2.6, "saturate(1.1)"); night(g, 0.28); fig(g, "npc3", 132, 122, 76); fig(g, "skye", 184, 122, 72, { flip: true }); for (let i = 0; i < 6; i++) lantern(g, 30 + i * 52, 28 + Math.sin(fr.T + i) * 3, 1.3); }),
   ]));
   shots.push(page(f.glEndSeal ? "You gave Lord Umbrax a quiet room, a kettle and a shelf of books." : f.glEndGrey ? "Lord Umbrax is still out there, in the last patch of grey." : "You gave Lord Umbrax one small spark, to start again.", "", f.glEndSeal ? [
     L(0.1, (g, fr) => { sky(g, [[0, "#141a40"], [0.7, "#4a5a90"], [1, "#a88aa0"]]); stars(g, 80, fr.T, 1, 100); }),
@@ -64,7 +65,7 @@ export function remember(f: Flags, pets: Pet[]): CutDef {
   ] : f.glEndGrey ? [
     L(0.3, (g) => place(g, "gloam", 0.5, 0.4, 2, "brightness(0.8)")), L(1, (g) => { glow(g, 160, 100, 70, "rgba(190,190,210,0.35)"); fig(g, "umbrax", 160, 122, 66); }),
   ] : [
-    L(0.3, (g) => { place(g, "teashop", 0.5, 0.35, 1.5, "brightness(0.85)"); }), L(1, (g, fr) => { fig(g, "nan", 194, 122, 58); fig(g, "umbrax", 136, 122, 74); g.save(); g.globalCompositeOperation = "lighter"; orb(g, 150, 86, 1.6 + Math.sin(fr.T * 5) * 0.3, "#fff8d8", "rgba(255,206,110,0.9)", 20); g.restore(); }),
+    L(0.3, (g) => { g.save(); g.translate(0, 24); place(g, "teashop", 0.62, 0, 1.15, "brightness(0.85)"); g.restore(); }), L(1, (g, fr) => { fig(g, "nan", 194, 122, 58); fig(g, "umbrax", 136, 122, 74); g.save(); g.globalCompositeOperation = "lighter"; orb(g, 150, 86, 1.6 + Math.sin(fr.T * 5) * 0.3, "#fff8d8", "rgba(255,206,110,0.9)", 20); g.restore(); }),
   ]));
 
   // everybody who joined, walking past
@@ -77,7 +78,7 @@ export function remember(f: Flags, pets: Pet[]): CutDef {
   // every critter, with the name it was given
   const seen = pets.map((p) => ({ ...p, look: critterLook(p.id, p.species).split(":")[0] })).filter((p) => p.look === "starwing" || p.id === "gl-starwing" || hasPaintedFig(p.look)).map((p) => (p.id === "gl-starwing" ? { ...p, look: "starwing" } : p));
   for (let i = 0; i < Math.min(18, seen.length); i += 6) { const row = seen.slice(i, i + 6); shots.push(page(i ? "...and them." : pets.length === 1 ? "One critter trusted you." : `${pets.length} critters trusted you.`, "", [
-    L(1, (g, fr) => { place(g, "orchard", 0.5, 0.4, 1.8, "saturate(1.1) brightness(1.05)"); row.forEach((p, k) => { const x = 160 + (k - (row.length - 1) / 2) * 46, y = 100 + (k % 2) * 10, hop = Math.max(0, Math.sin(fr.T * 4 + k * 1.3)) * 4; g.save(); g.translate(x, y - hop); const s = fr.t < 0.2 + k * 0.12 ? 0 : 1; g.scale(s, s); fig(g, `b/${p.look}`, 0, 0, p.look === "starwing" ? 48 : 34); g.restore(); if (s) { let z = 8; g.font = `bold ${z}px ${F}`; const w = g.measureText(p.name).width; if (w > 44) { z *= 44 / w; g.font = `bold ${z}px ${F}`; } g.textAlign = "center"; g.lineWidth = 2; g.strokeStyle = "rgba(20,30,10,0.9)"; g.strokeText(p.name, x, y + 11); g.fillStyle = "#fff"; g.fillText(p.name, x, y + 11); } }); }),
+    L(1, (g, fr) => { place(g, "orchard", 0.5, 0.4, 1.8, "saturate(1.1) brightness(1.05)"); row.forEach((p, k) => { const x = 160 + (k - (row.length - 1) / 2) * 46, y = 84 + (k % 2) * 13, hop = Math.max(0, Math.sin(fr.T * 4 + k * 1.3)) * 4; g.save(); g.translate(x, y - hop); const s = fr.t < 0.2 + k * 0.12 ? 0 : 1; g.scale(s, s); fig(g, `b/${p.look}`, 0, 0, p.look === "starwing" ? 48 : 34); g.restore(); if (s) { let z = 8; g.font = `bold ${z}px ${F}`; const w = g.measureText(p.name).width; if (w > 44) { z *= 44 / w; g.font = `bold ${z}px ${F}`; } g.textAlign = "center"; g.lineWidth = 2; g.strokeStyle = "rgba(20,30,10,0.9)"; g.strokeText(p.name, x, y + 11); g.fillStyle = "#fff"; g.fillText(p.name, x, y + 11); } }); }),
   ], { cues: [[0.3, () => sfx.pickup()]], dur: 3.8 })); }
 
   // the other things he got up to
@@ -124,7 +125,7 @@ export function credits(f: Flags): CutDef {
     L(0.1, (g, fr) => { sky(g, [[0, "#0c0e30"], [0.5, "#33306e"], [1, "#a8607a"]]); stars(g, 110, fr.T, 1, 130); }), L(0.4, (g, fr) => lanterns(g, 34, fr.T + 9)),
     L(1, (g, fr) => { g.fillStyle = "#17121e"; g.beginPath(); g.moveTo(-60, 240); for (let x = -60; x <= VW + 60; x += 10) g.lineTo(x, 146 + Math.sin(x * 0.03) * 7); g.lineTo(VW + 60, 240); g.fill(); embers(g, 10, fr.T, 60, 260, 150, 60); [["grandad", 74, 34], ["granny", 92, 34], ["dad", 112, 38], ["mum", 128, 36], ["b/glgod", 156, 34], ["charlee", 182, 19], ["jude", 202, 25], ["loughlan", 222, 24], ["nan", 244, 32]].forEach(([w, x, h]) => fig(g, w as string, x as number, 149 + Math.sin((x as number) * 0.03) * 4, h as number, { shadow: false })); }),
   ], over: (g, fr) => { words(g, fr.t, "Made for Lee,", "", 160, 62, 24, { at: 0.5 }); words(g, fr.t, "with love from Uncle Mathew.", "", 160, 86, 16, { at: 1.3, col: "#ffe9b0" }); } });
-  shots.push({ dur: 6, from: C(160, 90, 1), into: "fade", bloom: 0.8, layers: [L(0.1, (g, fr) => { sky(g, [[0, "#0a0c28"], [1, "#2a2858"]]); stars(g, 120, fr.T, 1, VH); lanterns(g, 10, fr.T); })],
+  shots.push({ dur: 6, from: C(160, 90, 1), into: "fade", bloom: 0.8, layers: [L(0.1, (g, fr) => { sky(g, [[0, "#0a0c28"], [1, "#2a2858"]]); stars(g, 120, fr.T, 1, VH); })],
     over: (g, fr) => { const a = smooth(0.1, 0.8, fr.t); g.globalAlpha = a; g.textAlign = "center"; const row = (s: string, y: number, z: number, col: string, st = "") => { g.font = `${st} ${z}px ${F}`; g.fillStyle = col; g.fillText(s, 160, y); }; row("With the voices of", 46, 9, "#ffe9b0", "italic"); row("Lee, Orla, Daddy, Jude,", 63, 13, "#fff6e4", "bold"); row("Grandad, Granny and Amy", 79, 13, "#fff6e4", "bold"); row("Baby sounds from Wikimedia Commons:", 107, 6.6, "#e0d8c8"); row("reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan", 117, 6.6, "#e0d8c8"); g.globalAlpha = 1; } });
   return { id: "gl-credits", music: "hope", shots };
 }

@@ -1136,8 +1136,8 @@ export class ExploreScene implements Scene, StoryHost {
     const how = f.glEndSeal ? "The Quiet Island" : f.glEndGrey ? "The Lonely Grey" : "A Spark to Start Again";
     const sc = Math.min(1, W / 1100, H / 680);
     const txt = (t: string, size: number, fill: string, y: number, bold = false, x = W * 0.36): Text => { const o = new Text({ text: t, style: { fontFamily: "Georgia, serif", fontSize: size, fontWeight: bold ? "bold" : "normal", fill, align: "center", wordWrap: true, wordWrapWidth: W * 0.6, lineHeight: size * 1.35, stroke: bold ? { color: 0x3a2208, width: 6 } : undefined, dropShadow: bold ? { color: 0, distance: 3, blur: 6, alpha: 0.7 } : undefined } }); o.anchor.set(0.5, 0); o.scale.set(sc); o.x = x; o.y = y; c.addChild(o); return o; };
-    const pic = new Sprite(); pic.anchor.set(0.5, 1); pic.x = W * 0.8; pic.y = H * 0.96; c.addChild(pic);
-    Assets.load<Texture>("battle/glgod.webp").then((tx) => { if (pic.destroyed) return; pic.texture = tx; const k = (H * 0.8) / tx.height; pic.scale.set(k); }).catch(() => undefined);
+    const pic = new Sprite(); pic.anchor.set(0.5, 1); pic.x = W * 0.8; pic.y = H * 0.9; c.addChild(pic);
+    Assets.load<Texture>("battle/glgod.webp").then((tx) => { if (pic.destroyed) return; pic.texture = tx; const k = (H * 0.76) / tx.height; pic.scale.set(k); }).catch(() => undefined);
     let y = H * 0.07;
     y += txt("GOD LEE", 76, "#ffd451", y, true).height + 6 * sc;
     y += txt(how, 30, "#ffe9a8", y, true).height + 22 * sc;
