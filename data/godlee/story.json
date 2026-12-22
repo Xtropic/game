@@ -186,7 +186,7 @@
   "clanghammer-telescope": "Granny Vane, who watches the gorge",
   "clanghammer-postie": "Posy the post",
   "clanghammer-coalman": "Hod the coal-man",
-  "clanghammer-singer": "A man who sings while he does the steps",
+  "clanghammer-singer": "A woman who sings while she does the steps",
   "clanghammer-planter": "Mrs Trellis",
   "clanghammer-sitter": "Mim, sitting on the end of the deck",
   "clanghammer-teacher": "Miss Pinion",
@@ -202,7 +202,7 @@
   "clanghammer-fishy": "A man fishing in the dark",
   "clanghammer-echo": "Pim, who is talking to the tunnel",
   "clanghammer-lampgirl": "A girl polishing a lamp",
-  "clanghammer-sleeper": "Someone asleep in a very big cog",
+  "clanghammer-sleeper": "Someone asleep standing up, next to a very big cog",
   "clanghammer-curator": "Doctor Almost, the curator",
   "clanghammer-visitor": "A visitor",
   "clanghammer-mushroomer": "Aunt Morel",
@@ -210,9 +210,9 @@
   "clanghammer-bargee": "Skipper Bram, waiting for the lock",
   "clanghammer-duckgirl": "Tib, who is counting ducks",
   "clanghammer-dot": "Dot Sprocket, inventor (aged nine)",
-  "q-chtrolley-1-find": "Trundle the tea trolley",
-  "q-chtrolley-2-find": "Trundle the tea trolley",
-  "q-chtrolley-3-find": "Trundle the tea trolley",
+  "q-chtrolley-1-find": "Trundle",
+  "q-chtrolley-2-find": "Trundle",
+  "q-chtrolley-3-find": "Trundle",
   "hob": "Hob Girder",
   "clanghammer-hob": "Hob the crane driver",
   "q-chcrane-1a-find": "A great lump of iron",
@@ -358,7 +358,7 @@
   "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
   "g32": "Greyford has gone grey. Find out why.",
   "g33": "Look through the map room shelves, top of the tower.",
-  "g34": "Fly to Clanghammer and get the great engine going.",
+  "g34": "Get Clanghammer's great engine going again.",
   "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
   "g36": "The council is gathering at the round table, top of the tower.",
   "g40": "Talk to Captain Ami on deck.",
@@ -670,6 +670,26 @@
    "gl-clanghammer": [
     15,
     8
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g35": {
@@ -684,6 +704,26 @@
    "gl-lamproom": [
     6,
     9
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g36": {
@@ -694,18 +734,90 @@
    "gl-lamproom": [
     6,
     6
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g40": {
    "gl-ship": [
     9,
     5
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g41": {
    "gl-tidewhistle": [
     16,
     11
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g43": {
@@ -716,48 +828,240 @@
    "gl-bellhall": [
     6,
     5
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g50": {
    "gl-emberglen": [
     6,
     9
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g53": {
    "gl-emberglen": [
     16,
     5
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g54": {
    "gl-emberglen": [
     24,
     4
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g55": {
    "gl-emberglen": [
     24,
     5
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g61": {
    "gl-sunmarch": [
     15,
     17
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g62": {
    "gl-sunmarch": [
     15,
     6
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g64": {
    "gl-frostmoor": [
     16,
     9
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g65": {
@@ -768,102 +1072,510 @@
    "gl-icegorge": [
     11,
     6
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g67": {
    "gl-frostmoor": [
     9,
     13
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g70": {
    "gl-lighthouse": [
     20,
     12
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g72": {
    "gl-lighthouse": [
     10,
     9
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g80": {
    "gl-lighthouse": [
     29,
     10
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g81": {
    "gl-eastroad": [
     38,
     6
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g82": {
    "gl-eastroad": [
     30,
     5
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g83": {
    "gl-eastroad": [
     38,
     6
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g85": {
    "gl-greywall": [
     17,
     6
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g90": {
    "gl-gloam": [
     10,
     8
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g91": {
    "gl-doors": [
     13,
     4
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g93": {
    "gl-gloam": [
     20,
     8
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g95": {
    "gl-gloam": [
     30,
     11
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g100": {
    "gl-spirecamp": [
     12,
     7
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g103": {
    "gl-spiretop": [
     7,
     5
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g108": {
    "gl-puddlebrook": [
     16,
     11
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   },
   "g109": {
    "gl-quarry": [
     9,
     8
+   ],
+   "gl-clanghammer": [
+    0,
+    11
+   ],
+   "gl-ch-yards": [
+    0,
+    8
+   ],
+   "gl-ch-market": [
+    23,
+    0
+   ],
+   "gl-ch-terraces": [
+    47,
+    12
+   ],
+   "gl-ch-old": [
+    23,
+    0
+   ],
+   "gl-lowerworks": [
+    15,
+    0
    ]
   }
  },
@@ -9924,7 +10636,7 @@
    "map": "gl-ch-yards",
    "x": 25,
    "y": 22,
-   "look": "ch-forger",
+   "look": "ch-maud",
    "talk": [
     {
      "if": {
@@ -11577,6 +12289,18 @@
      ],
      "else": [
       {
+       "if": {
+        "flag": "glEngine"
+       },
+       "then": [],
+       "else": [
+        {
+         "say": "clanghammer-liftman",
+         "text": "\"The great engine's stopped, and the top town's gone cold. We're lucky up here. We've got our own little boiler for the pipes and the lifts. It can't do the whole city, though. It's doing its best.\""
+        }
+       ]
+      },
+      {
        "say": "clanghammer-liftman",
        "text": "\"Two lifts, four ladders, and one hundred and ninety-one steps. That's the Cliff Terraces. We've all got VERY good legs.\""
       },
@@ -11821,7 +12545,7 @@
   {
    "id": "clanghammer-coalman",
    "map": "gl-ch-terraces",
-   "x": 33,
+   "x": 34,
    "y": 21,
    "look": "ch-carter",
    "talk": [
@@ -11878,7 +12602,7 @@
      ]
     }
    ],
-   "name": "A man who sings while he does the steps"
+   "name": "A woman who sings while she does the steps"
   },
   {
    "id": "clanghammer-planter",
@@ -12662,8 +13386,8 @@
    "id": "clanghammer-wheeler",
    "map": "gl-ch-old",
    "x": 36,
-   "y": 18,
-   "look": "ch-forger",
+   "y": 17,
+   "look": "ch-miller",
    "talk": [
     {
      "if": {
@@ -12856,7 +13580,7 @@
      ]
     }
    ],
-   "name": "Someone asleep in a very big cog"
+   "name": "Someone asleep standing up, next to a very big cog"
   },
   {
    "id": "clanghammer-curator",
@@ -13551,7 +14275,7 @@
              },
              "then": [
               {
-               "choose": "Trundle has gone to the Steam Market. Follow the smell of tea.",
+               "choose": "Trundle is loose among the stalls in the Steam Market. Corner it!",
                "options": [
                 {
                  "label": "I'm on it",
@@ -13589,7 +14313,7 @@
                },
                "then": [
                 {
-                 "choose": "Catch Trundle the tea trolley. It was last seen by the big hammer in the Hammer Yards.",
+                 "choose": "Catch Trundle the tea trolley, by the big hammer in the Hammer Yards. It's quick, but it runs out of puff.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -13656,7 +14380,7 @@
                }
               },
               {
-               "toast": "Catch Trundle the tea trolley. It was last seen by the big hammer in the Hammer Yards."
+               "toast": "Catch Trundle the tea trolley, by the big hammer in the Hammer Yards. It's quick, but it runs out of puff."
               }
              ]
             },
@@ -13678,13 +14402,13 @@
   {
    "id": "q-chtrolley-1-find",
    "map": "gl-ch-yards",
-   "x": 27,
+   "x": 23,
    "y": 17,
    "look": "ch-trolley",
    "talk": [
     {
      "say": "",
-     "text": "There it is, puffing round and round the great hammer, handing out biscuits. It stops in front of Lee. It pours him a cup of tea."
+     "text": "GOT it! Lee holds on to the handle with both hands. Trundle stops. It pours him a cup of tea."
     },
     {
      "say": "rhea",
@@ -13700,7 +14424,7 @@
      }
     },
     {
-     "toast": "Trundle has gone to the Steam Market. Follow the smell of tea."
+     "toast": "Trundle is loose among the stalls in the Steam Market. Corner it!"
     }
    ],
    "when": {
@@ -13712,18 +14436,24 @@
      "recruited.chtrolley"
     ]
    },
-   "name": "Trundle the tea trolley"
+   "name": "Trundle",
+   "flee": [
+    17,
+    11,
+    32,
+    19
+   ]
   },
   {
    "id": "q-chtrolley-2-find",
    "map": "gl-ch-market",
-   "x": 27,
+   "x": 30,
    "y": 20,
    "look": "ch-trolley",
    "talk": [
     {
      "say": "",
-     "text": "Trundle has joined the queue for tea. Everyone is being very polite about it."
+     "text": "Got it again! Trundle rattles in Lee's arms like a kettle with a secret. He can't hold on for ever."
     },
     {
      "choose": "How does Lee stop something that only goes forwards?",
@@ -13783,13 +14513,19 @@
      "recruited.chtrolley"
     ]
    },
-   "name": "Trundle the tea trolley"
+   "name": "Trundle",
+   "flee": [
+    25,
+    17,
+    43,
+    24
+   ]
   },
   {
    "id": "q-chtrolley-3-find",
    "map": "gl-ch-terraces",
    "x": 31,
-   "y": 28,
+   "y": 31,
    "look": "ch-trolley",
    "talk": [
     {
@@ -13858,7 +14594,7 @@
      "recruited.chtrolley"
     ]
    },
-   "name": "Trundle the tea trolley"
+   "name": "Trundle"
   },
   {
    "id": "clanghammer-hob",
@@ -13893,7 +14629,7 @@
        "else": [
         {
          "say": "clanghammer-hob",
-         "text": "\"Marigold's lifting like a dream. I've taught my sister to drive her.\""
+         "text": "\"Marigold's lifting like a dream. Go and see the wheel! It's in the river, in the Old Workings, by the first bridge.\""
         }
        ]
       }
@@ -13904,6 +14640,10 @@
         "flag": "quest.chcrane.3"
        },
        "then": [
+        {
+         "say": "",
+         "text": "Far below, in the Old Workings, somebody shouts. Then there's a creak, and a splash, and another creak. The new wheel is turning."
+        },
         {
          "say": "clanghammer-hob",
          "text": "\"That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.\""
@@ -13983,119 +14723,83 @@
               },
               {
                "say": "clanghammer-hob",
-               "text": "\"Now the heavy iron weight. It's got to go somewhere on Marigold. But where?\""
+               "text": "\"Now, the iron weight goes on her short arm, behind her. But how far back? That's the clever bit. Hop in. YOU'RE driving.\""
               },
               {
-               "choose": "Marigold tips forwards when she lifts. Where should the iron weight go?",
-               "options": [
+               "minigame": "crane"
+              },
+              {
+               "if": {
+                "flag": "won.crane"
+               },
+               "then": [
                 {
-                 "label": "On top of Hob",
-                 "do": [
-                  {
-                   "say": "clanghammer-hob",
-                   "text": "\"Hmm.\""
-                  },
-                  {
-                   "say": "",
-                   "text": "He tries it. Marigold's nose goes down with a clonk."
-                  },
-                  {
-                   "say": "clanghammer-hob",
-                   "text": "\"Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
-                  }
-                 ]
+                 "set": {
+                  "quest.chcrane.3": true
+                 }
                 },
                 {
-                 "label": "On the short end, behind her",
-                 "do": [
+                 "say": "",
+                 "text": "Far below, in the Old Workings, somebody shouts. Then there's a creak, and a splash, and another creak. The new wheel is turning."
+                },
+                {
+                 "say": "clanghammer-hob",
+                 "text": "\"That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.\""
+                },
+                {
+                 "say": "clanghammer-hob",
+                 "text": "\"This was Marigold's first pulley. She wants you to have it. I asked.\""
+                },
+                {
+                 "set": {
+                  "quest.chcrane.end": true
+                 }
+                },
+                {
+                 "pay": -90,
+                 "then": []
+                },
+                {
+                 "toast": "Found: 90 coin"
+                },
+                {
+                 "add": {
+                  "have.gl-pulley": 1
+                 }
+                },
+                {
+                 "toast": "Found: Little brass pulley"
+                },
+                {
+                 "if": {
+                  "flag": "chair.nan"
+                 },
+                 "then": [
                   {
-                   "say": "",
-                   "text": "Lee thinks of the see-saw in the park. The load pulls one end down. So you need something heavy on the OTHER end."
-                  },
-                  {
-                   "say": "clanghammer-hob",
-                   "text": "\"Heavy at the back! So she doesn't tip! Hold on to your hat. HERE WE GO!\""
-                  },
-                  {
-                   "say": "",
-                   "text": "Clank, clank, clank. Up goes the great wheel. Up, and up, as smooth as a cloud. Marigold doesn't even wobble. The whole Yard cheers, and a seagull says something rude."
+                   "say": "hob",
+                   "text": "\"I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.\""
                   },
                   {
                    "set": {
-                    "quest.chcrane.3": true
+                    "met.hob": true
                    }
                   },
+                  {
+                   "toast": "Hob the crane driver joins the lighthouse! Menu > Party: choose who travels with Lee."
+                  }
+                 ],
+                 "else": [
                   {
                    "say": "clanghammer-hob",
-                   "text": "\"That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.\""
-                  },
-                  {
-                   "say": "clanghammer-hob",
-                   "text": "\"This was Marigold's first pulley. She wants you to have it. I asked.\""
-                  },
-                  {
-                   "set": {
-                    "quest.chcrane.end": true
-                   }
-                  },
-                  {
-                   "pay": -90,
-                   "then": []
-                  },
-                  {
-                   "toast": "Found: 90 coin"
-                  },
-                  {
-                   "add": {
-                    "have.gl-pulley": 1
-                   }
-                  },
-                  {
-                   "toast": "Found: Little brass pulley"
-                  },
-                  {
-                   "if": {
-                    "flag": "chair.nan"
-                   },
-                   "then": [
-                    {
-                     "say": "hob",
-                     "text": "\"I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.\""
-                    },
-                    {
-                     "set": {
-                      "met.hob": true
-                     }
-                    },
-                    {
-                     "toast": "Hob the crane driver joins the lighthouse! Menu > Party: choose who travels with Lee."
-                    }
-                   ],
-                   "else": [
-                    {
-                     "say": "clanghammer-hob",
-                     "text": "\"If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears.\""
-                    }
-                   ]
+                   "text": "\"If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears.\""
                   }
                  ]
-                },
+                }
+               ],
+               "else": [
                 {
-                 "label": "On the end of the hook",
-                 "do": [
-                  {
-                   "say": "clanghammer-hob",
-                   "text": "\"Hmm.\""
-                  },
-                  {
-                   "say": "",
-                   "text": "He tries it. Marigold's nose goes down with a clonk."
-                  },
-                  {
-                   "say": "clanghammer-hob",
-                   "text": "\"Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
-                  }
-                 ]
+                 "say": "clanghammer-hob",
+                 "text": "\"No hurry. Marigold's not going anywhere. That's sort of the problem.\""
                 }
                ]
               }
@@ -14155,119 +14859,83 @@
                     },
                     {
                      "say": "clanghammer-hob",
-                     "text": "\"Now the heavy iron weight. It's got to go somewhere on Marigold. But where?\""
+                     "text": "\"Now, the iron weight goes on her short arm, behind her. But how far back? That's the clever bit. Hop in. YOU'RE driving.\""
                     },
                     {
-                     "choose": "Marigold tips forwards when she lifts. Where should the iron weight go?",
-                     "options": [
+                     "minigame": "crane"
+                    },
+                    {
+                     "if": {
+                      "flag": "won.crane"
+                     },
+                     "then": [
                       {
-                       "label": "On top of Hob",
-                       "do": [
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"Hmm.\""
-                        },
-                        {
-                         "say": "",
-                         "text": "He tries it. Marigold's nose goes down with a clonk."
-                        },
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
-                        }
-                       ]
+                       "set": {
+                        "quest.chcrane.3": true
+                       }
                       },
                       {
-                       "label": "On the short end, behind her",
-                       "do": [
+                       "say": "",
+                       "text": "Far below, in the Old Workings, somebody shouts. Then there's a creak, and a splash, and another creak. The new wheel is turning."
+                      },
+                      {
+                       "say": "clanghammer-hob",
+                       "text": "\"That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.\""
+                      },
+                      {
+                       "say": "clanghammer-hob",
+                       "text": "\"This was Marigold's first pulley. She wants you to have it. I asked.\""
+                      },
+                      {
+                       "set": {
+                        "quest.chcrane.end": true
+                       }
+                      },
+                      {
+                       "pay": -90,
+                       "then": []
+                      },
+                      {
+                       "toast": "Found: 90 coin"
+                      },
+                      {
+                       "add": {
+                        "have.gl-pulley": 1
+                       }
+                      },
+                      {
+                       "toast": "Found: Little brass pulley"
+                      },
+                      {
+                       "if": {
+                        "flag": "chair.nan"
+                       },
+                       "then": [
                         {
-                         "say": "",
-                         "text": "Lee thinks of the see-saw in the park. The load pulls one end down. So you need something heavy on the OTHER end."
-                        },
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"Heavy at the back! So she doesn't tip! Hold on to your hat. HERE WE GO!\""
-                        },
-                        {
-                         "say": "",
-                         "text": "Clank, clank, clank. Up goes the great wheel. Up, and up, as smooth as a cloud. Marigold doesn't even wobble. The whole Yard cheers, and a seagull says something rude."
+                         "say": "hob",
+                         "text": "\"I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.\""
                         },
                         {
                          "set": {
-                          "quest.chcrane.3": true
+                          "met.hob": true
                          }
                         },
+                        {
+                         "toast": "Hob the crane driver joins the lighthouse! Menu > Party: choose who travels with Lee."
+                        }
+                       ],
+                       "else": [
                         {
                          "say": "clanghammer-hob",
-                         "text": "\"That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.\""
-                        },
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"This was Marigold's first pulley. She wants you to have it. I asked.\""
-                        },
-                        {
-                         "set": {
-                          "quest.chcrane.end": true
-                         }
-                        },
-                        {
-                         "pay": -90,
-                         "then": []
-                        },
-                        {
-                         "toast": "Found: 90 coin"
-                        },
-                        {
-                         "add": {
-                          "have.gl-pulley": 1
-                         }
-                        },
-                        {
-                         "toast": "Found: Little brass pulley"
-                        },
-                        {
-                         "if": {
-                          "flag": "chair.nan"
-                         },
-                         "then": [
-                          {
-                           "say": "hob",
-                           "text": "\"I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.\""
-                          },
-                          {
-                           "set": {
-                            "met.hob": true
-                           }
-                          },
-                          {
-                           "toast": "Hob the crane driver joins the lighthouse! Menu > Party: choose who travels with Lee."
-                          }
-                         ],
-                         "else": [
-                          {
-                           "say": "clanghammer-hob",
-                           "text": "\"If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears.\""
-                          }
-                         ]
+                         "text": "\"If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears.\""
                         }
                        ]
-                      },
+                      }
+                     ],
+                     "else": [
                       {
-                       "label": "On the end of the hook",
-                       "do": [
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"Hmm.\""
-                        },
-                        {
-                         "say": "",
-                         "text": "He tries it. Marigold's nose goes down with a clonk."
-                        },
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
-                        }
-                       ]
+                       "say": "clanghammer-hob",
+                       "text": "\"No hurry. Marigold's not going anywhere. That's sort of the problem.\""
                       }
                      ]
                     }
@@ -14616,7 +15284,7 @@
           },
           {
            "say": "clanghammer-wick",
-           "text": "\"Knock. Knock-knock. All along the Cliff Terraces, INSIDE the pipes. They say it's Old Tapper, a miner who got lost, still tapping to be let out.\""
+           "text": "\"Knock. Knock-knock. All along the Cliff Terraces, INSIDE the pipes. They say it's Old Tapper, the ghost of a miner who can't find his other boot.\""
           },
           {
            "say": "clanghammer-wick",
@@ -15111,7 +15779,7 @@
    "map": "gl-in-clanghammer-laundry",
    "x": 1,
    "y": 3,
-   "look": "ch-hen",
+   "look": "ch-nest",
    "talk": [
     {
      "say": "",
@@ -15126,6 +15794,136 @@
     "flag": "quest.chhen.end"
    },
    "name": "Brenda"
+  },
+  {
+   "id": "clanghammer-chick",
+   "map": "gl-ch-yards",
+   "x": 13,
+   "y": 10,
+   "look": "ch-chick",
+   "talk": [
+    {
+     "say": "",
+     "text": "Cheep. It has come all the way down the cliff to look for Charlee."
+    },
+    {
+     "say": "",
+     "text": "Charlee lies down, very slowly. The chick climbs up onto his nose, and goes to sleep. Nobody moves for quite a long time."
+    }
+   ],
+   "when": {
+    "flag": "quest.chhen.end"
+   },
+   "name": "The smallest chick"
+  },
+  {
+   "id": "clanghammer-trundle",
+   "map": "gl-ch-yards",
+   "x": 7,
+   "y": 10,
+   "look": "ch-trolley",
+   "talk": [
+    {
+     "say": "",
+     "text": "TOOT. Trundle rolls up, stops all by itself, and pours Lee a cup of tea. There's a big red tap on its side. It says STOP."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Two sugars, please.\""
+    },
+    {
+     "say": "",
+     "text": "It had already put them in."
+    }
+   ],
+   "when": {
+    "flag": "quest.chtrolley.end"
+   },
+   "name": "Trundle, with a tap"
+  },
+  {
+   "id": "clanghammer-sign-gl-ch-yards",
+   "map": "gl-ch-yards",
+   "x": 3,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "LEFT, THE WAY YOU CAME IN: Clanghammer town, and the Great Engine."
+    },
+    {
+     "say": "",
+     "text": "STRAIGHT ON: the big hammer, then the cranes. DOWN THE MIDDLE ROAD, then the stair at the bottom: the Old Workings."
+    },
+    {
+     "say": "",
+     "text": "A smaller sign, nailed on crooked: PLEASE STOP ASKING THE HEN."
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
+   "id": "clanghammer-sign-gl-ch-market",
+   "map": "gl-ch-market",
+   "x": 26,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "UP THE STAIR: Clanghammer town, and the Great Engine."
+    },
+    {
+     "say": "",
+     "text": "LEFT: Pipe Alley, the Warm Pools, and the long stair up to the Cliff Terraces. RIGHT, past the Big Kettle: the canal and the Lower Works."
+    },
+    {
+     "say": "",
+     "text": "Somebody has added: TEA IN EVERY DIRECTION."
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
+   "id": "clanghammer-sign-gl-ch-terraces",
+   "map": "gl-ch-terraces",
+   "x": 43,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "RIGHT, through the tunnel: Clanghammer town, and the Great Engine."
+    },
+    {
+     "say": "",
+     "text": "DOWN AND DOWN AND DOWN, bottom left: the long stair to the Steam Market."
+    },
+    {
+     "say": "",
+     "text": "Somebody has added: AND THEN UP AND UP AND UP."
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
+   "id": "clanghammer-sign-gl-ch-old",
+   "map": "gl-ch-old",
+   "x": 25,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "UP THE STAIR: the Hammer Yards. After that, left, for Clanghammer town and the Great Engine."
+    },
+    {
+     "say": "",
+     "text": "LEFT, along the river: the Lower Works. RIGHT: the water wheels. DOWN: Old Bess."
+    }
+   ],
+   "name": "A signpost"
   },
   {
    "id": "cloudspire-warden",
@@ -20715,7 +21513,7 @@
   {
    "id": "wild-ch-market",
    "map": "gl-ch-market",
-   "x": 29,
+   "x": 33,
    "y": 10,
    "look": "glint",
    "talk": [
@@ -20731,7 +21529,7 @@
   {
    "id": "wild-ch-terraces",
    "map": "gl-ch-terraces",
-   "x": 11,
+   "x": 31,
    "y": 26,
    "look": "glint",
    "talk": [
@@ -20747,7 +21545,7 @@
   {
    "id": "wild-ch-old",
    "map": "gl-ch-old",
-   "x": 16,
+   "x": 20,
    "y": 10,
    "look": "glint",
    "talk": [

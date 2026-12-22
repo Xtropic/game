@@ -36,7 +36,7 @@ function talk(a: Actor, flags: Flags, pick: (label: string, i: number) => number
   const host: StoryHost = {
     where: () => ({ flags, map: a.map }), line: (_w, _n, t, done) => { said.push(t); done(); },
     choose: (_p, options, done) => { let best = 0; options.forEach((o, i) => { if (pick(o.label, i) > pick(options[best].label, best)) best = i; }); done(best); },
-    fade: (_c, done) => done(), goto: (_m, _x, _y, _f, done) => done(), battle: (_id, done) => done(), follow: () => {}, toast: () => {}, changed: () => {}, end: () => {}, pay: () => true, openPage: () => {},
+    fade: (_c, done) => done(), goto: (_m, _x, _y, _f, done) => done(), battle: (_id, done) => done(), follow: () => {}, toast: () => {}, changed: () => {}, end: () => {}, pay: () => true, openPage: () => {}, minigame: (id, done) => { flags[`won.${id}`] = true; done(); },
   };
   new StoryRunner(story, host).run(a.talk!); return said;
 }

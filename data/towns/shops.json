@@ -509,7 +509,7 @@
   },
   "gl-ticks": {
    "name": "Tick and Daughter",
-   "note": "Every clock is right twice a day. Some of them try harder.",
+   "note": "A stopped clock is right twice a day. The others try harder.",
    "wares": [
     [
      "gl-tick",

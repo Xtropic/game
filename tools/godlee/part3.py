@@ -23,7 +23,7 @@ def add(G):
         "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
         "g32": "Greyford has gone grey. Find out why.",
         "g33": "Look through the map room shelves, top of the tower.",
-        "g34": "Fly to Clanghammer and get the great engine going.",
+        "g34": "Get Clanghammer's great engine going again.",
         "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
         "g36": "The council is gathering at the round table, top of the tower.",
     })

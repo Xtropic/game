@@ -12,12 +12,12 @@ COAL, POTS, TEA, BASKET = "clanghammer/stall_coal", "clanghammer/stall_pots", "c
 
 FOLK = {k.replace("_", "-"): v for k, v in dict(
     ch_smith=dict(of="rc-snooze", hue=200, skin=130), ch_forger=dict(of="rc-pike", hue=-30, light=.8), ch_carter=dict(of="rc-clem", hue=190), ch_carter2=dict(of="rc-tock", hue=170, light=.85), ch_cook=dict(of="baker", hue=200),
-    ch_rigger=dict(of="rc-gale", hue=-150, light=.95), ch_patterns=dict(of="rc-oona", hue=190), ch_gateman=dict(of="riveter", hue=150, light=.9), ch_sweep=dict(of="rc-yangchen", hue=230, light=.6),
-    ch_tea=dict(of="hettymum", hue=150), ch_baker=dict(of="rc-bramble", hue=20), ch_clock=dict(of="rc-lhamo", hue=190), ch_clockgirl=dict(of="rc-fizz", hue=160), ch_bath=dict(of="bolli", hue=170), ch_organ=dict(of="bertram", hue=170, light=1.05),
+    ch_rigger=dict(of="wren", hue=-70, light=1.05), ch_maud=dict(of="rc-founder", hue=170, light=1.1), ch_miller=dict(of="hettymum", hue=-60), ch_patterns=dict(of="rc-oona", hue=190), ch_gateman=dict(of="riveter", hue=150, light=.9), ch_sweep=dict(of="rc-yangchen", hue=230, light=.6),
+    ch_tea=dict(of="hettymum", hue=150), ch_baker=dict(of="rc-bramble", hue=20), ch_clock=dict(of="rc-lhamo", hue=190), ch_clockgirl=dict(of="hetty", hue=170), ch_bath=dict(of="bolli", hue=170), ch_organ=dict(of="bertram", hue=170, light=1.05),
     ch_shopper=dict(of="rc-peg", hue=140), ch_nut=dict(of="fisher", hue=170), ch_twin1=dict(of="kid", hue=290, head=.42), ch_twin2=dict(of="kid", hue=200, head=.42, h=1.05), ch_plumber=dict(of="rc-moss", hue=170, head=.27, skin=228), ch_gran=dict(of="rc-hesketh", hue=-60),
     ch_wash=dict(of="rc-sigga", hue=180), ch_teacher=dict(of="doldrum", hue=200), ch_boy=dict(of="rc-bjarki", hue=150, h=1.35), ch_girl=dict(of="rc-beachkid", hue=110, h=1.2), ch_inn=dict(of="rc-crumb", hue=110), ch_pigeon=dict(of="rc-kaveh", hue=-60, light=1.1), ch_gran2=dict(of="oyun", hue=130), ch_liftman=dict(of="rc-clem", hue=80, light=.9),
     ch_wick=dict(of="rc-fenwick", tint="4c78a8", hue=150, head=.30, skin=215, battle=True), ch_hob=dict(of="rc-gale", hue=100, light=1.05, battle=True), ch_curator=dict(of="tansy", hue=60, tint="b89a6a"), ch_miner=dict(of="rc-yangchen", hue=100), ch_mush=dict(of="rc-saran", hue=0, tint="8a9a62", head=.36), ch_dot=dict(of="rc-flick", hue=230, h=1.35), ch_digger=dict(of="rc-pike", hue=170, light=.8),
-    ch_hen=dict(made="hen", h=.72), ch_trolley=dict(made="trolley", h=1.25), ch_chest=dict(made="chest", h=.95)).items()}
+    ch_hen=dict(made="hen", h=.72), ch_nest=dict(made="nest", h=1.15), ch_chick=dict(made="chick", h=.42), ch_trolley=dict(made="trolley", h=1.25), ch_chest=dict(made="chest", h=.95)).items()}
 
 
 def build(C):
@@ -33,7 +33,16 @@ def build(C):
     C.hat("ch-funnel", "A copper funnel with a chin strap", "Clanghammer, Pipe Alley, at the end of a dead end")
     C.hat("ch-hardhat", "A hard hat made for a hen", "Clanghammer, eleven lunches")
     yards(C); market(C); terraces(C); old(C)
-    ways(C); lowerworks(C); quests(C)
+    ways(C); lowerworks(C); quests(C); signs(C)
+
+
+def signs(C):
+    """A signpost at every gate, and the needle that leads back to the story."""
+    C.toward(CH, [0, 11], {YD: [0, 8], MK: [23, 0], TR: [47, 12], OD: [23, 0], LW: [15, 0]})
+    C.maps[YD].sign(3, 10, ["*LEFT, THE WAY YOU CAME IN: Clanghammer town, and the Great Engine.", "*STRAIGHT ON: the big hammer, then the cranes. DOWN THE MIDDLE ROAD, then the stair at the bottom: the Old Workings.", "*A smaller sign, nailed on crooked: PLEASE STOP ASKING THE HEN."])
+    C.maps[MK].sign(26, 4, ["*UP THE STAIR: Clanghammer town, and the Great Engine.", "*LEFT: Pipe Alley, the Warm Pools, and the long stair up to the Cliff Terraces. RIGHT, past the Big Kettle: the canal and the Lower Works.", "*Somebody has added: TEA IN EVERY DIRECTION."])
+    C.maps[TR].sign(43, 11, ["*RIGHT, through the tunnel: Clanghammer town, and the Great Engine.", "*DOWN AND DOWN AND DOWN, bottom left: the long stair to the Steam Market.", "*Somebody has added: AND THEN UP AND UP AND UP."])
+    C.maps[OD].sign(25, 4, ["*UP THE STAIR: the Hammer Yards. After that, left, for Clanghammer town and the Great Engine.", "*LEFT, along the river: the Lower Works. RIGHT: the water wheels. DOWN: Old Bess."])
 
 
 def ways(C):
@@ -86,6 +95,7 @@ def yards(C):
     m.rect(12, 13, 16, 16, "R"); m.rect(18, 21, 18, 24, "R")
     # the mill race: out of the rock, over the wheel, and away into the gorge
     m.rect(30, 2, 31, 15, "-"); m.rect(30, 15, 45, 16, "-"); m.rect(30, 9, 31, 10, "b"); m.rect(33, 15, 34, 16, "b"); m.rect(39, 15, 40, 16, "b")
+    m.flat("made/waterfall", 44.5, 20, 3)  # and over the edge it goes
     h = H(m)
     h(BRICK + "|wall=e2b08c,hue=12", 3, 7, 4, room="canteen"); m.prop("made/chimney", 7.2, 6, 1.5, solid=1); h(MILL + "|hue=170,wall=d8d2c4", 10, 7, 3, knock=["*The Yards' office. A sign says: IF IT'S NOT ON FIRE, IT CAN WAIT."])
     forge(m, 15, 7); h(HALL + "|roof=a89c98,wall=e6d6c6", 19, 7, 8, room="forge"); m.prop("made/chimney:8a4a38", 27.2, 6, 1.5, solid=1)
@@ -100,15 +110,15 @@ def yards(C):
     h(FARM + "|roof=b07860,wall=f0e0cc", 19, 27, 4, knock=["*Clang. Clang. Clang. \"Come in!\" Clang. \"I said come in!\" Clang. Nobody can hear anybody."]); h(MILL + "|wall=d8a080,hue=-14", 26, 27, 3, knock=["*A riveter's house. The door knocker is a rivet. It was put on with six more rivets."]); h(LOFT + "|slate=8a6458,wall=e4d8cc", 30, 26, 4, knock=["*Somebody is singing in the bath. The bath seems to be joining in."])
     rail(m, 3, 19, 42, 19)
     m.prop("made/cart:coal", 8, 19, 1.8, solid=2); m.prop("made/cart:hot", 20, 19, 1.8, solid=2); m.prop("made/cart:scrap", 29, 19, 1.8, solid=2); m.prop("made/cart:ore", 13, 19, 1.8, solid=2)
-    m.prop("made/crates", 12, 11, 2, solid=2); m.prop("made/barrels", 6, 11, 1.8, solid=2); m.prop("made/cogs", 33, 13, 2.6, solid=2); m.prop("made/crates", 36, 26, 2, solid=2); m.prop("made/barrels", 42, 22, 1.8, solid=2); m.prop("made/pipewall", 27, 23, 2.4, solid=2); m.prop("made/cog", 21, 23, 1.5, solid=1); m.prop("made/heap:ore", 14, 23, 2.4, solid=2); m.prop("made/cogs", 25, 13, 2.2, solid=2); m.prop("made/crates", 37, 8, 2, solid=2); m.prop("made/pipewall", 41, 8, 2, solid=2); m.prop("made/heap:sand", 32, 22, 2.4, solid=2); m.prop("made/barrels", 3, 25, 1.8, solid=1); m.prop("made/ingots", 27, 16, 1.4, solid=1)
+    m.prop("made/crates", 12, 11, 2, solid=2); m.prop("made/barrels", 6, 11, 1.8, solid=2); m.prop("made/cogs", 33, 13, 2.6, solid=2); m.block(36, 26, 2); m.swap("won.crane", 35.7, 26, 2.5, before="made/wheel:dry"); m.swap("won.crane", 36, 26, 2, after="made/crates"); m.prop("made/barrels", 42, 22, 1.8, solid=2); m.prop("made/pipewall", 27, 23, 2.4, solid=2); m.prop("made/cog", 21, 23, 1.5, solid=1); m.prop("made/heap:ore", 14, 23, 2.4, solid=2); m.prop("made/cogs", 25, 13, 2.2, solid=2); m.prop("made/crates", 37, 8, 2, solid=2); m.prop("made/pipewall", 41, 8, 2, solid=2); m.prop("made/heap:sand", 32, 22, 2.4, solid=2); m.prop("made/barrels", 3, 25, 1.8, solid=1); m.prop("made/ingots", 27, 16, 1.4, solid=1)
     vent(m, 14, 11); vent(m, 25, 11); vent(m, 34, 23)
     lamps(m, (2, 11), (17, 12), (22, 11), (33, 17), (42, 17), (7, 25), (22, 29), (41, 24))
     m.dots("R", (3, 5), (37, 27), (16, 30))
 
-    C.room("canteen", "The Bent Spoon Canteen", ["______x", "_______", "_______", "______t", "_t__t__", "_______"], things=[("made/rug:a8542e", 1.6, 4.6, 4), ("made/stove", 0, 0, 3, 3), ("made/pies", 3, 0, 2.9, 3)], tables=['pie', 'mug'])
+    C.room("canteen", "The Bent Spoon Canteen", ["______x", "_______", "_______", "______t", "_t__t__", "_______"], things=[("made/rug:a8542e-1", 1.6, 4.6, 4), ("made/stove", 0, 0, 3, 3), ("made/pies", 3, 0, 2.9, 3)], tables=['pie', 'mug'], walls=("brick", "98483a"), floor="plank")
     C.room("forge", "The Red Door Forge", ["________", "________", "_t__t__x", "________", "xx____w_", "________"], things=[("made/forge", 0, 0, 3, 3), ("made/forge", 4, 0, 3, 3), ("made/anvil", 3, 2, 1.2, 1)], tables=['iron', 'cog'])
-    C.room("whistle", "The Whistle House", ["____x", "_____", "_____", "x____"], things=[("made/pipewall", 0, 0, 2.3, 2), ("made/barrels", 2, 0, 1.8, 2)])
-    C.room("patterns", "The Pattern Loft", ["______", "______", "_tt__x", "______", "x___t_"], things=[("made/rug:6a5a48", 1, 4, 4), ("made/workbench", 0, 0, 3, 3), ("made/cogs", 3, 0, 2.8, 3)], tables=['cog', 'book'])
+    C.room("whistle", "The Whistle House", ["____x", "_____", "_____", "x____"], things=[("made/pipewall", 0, 0, 2.3, 2), ("made/steamwhistle", 2, 0, 2, 2)], tables=["cog"], walls=("brick", "98604a"), floor="plank")
+    C.room("patterns", "The Pattern Loft", ["______", "______", "_tt__x", "______", "x___t_"], things=[("made/rug:6a5a48-2", 1, 4, 4), ("made/workbench", 0, 0, 3, 3), ("made/cogs", 3, 0, 2.8, 3)], tables=['cog', 'book'], walls=("wood", "a87a4c"), floor="plank")
     P = C.person; iff = C.G["iff"]
     P("gate", YD, 5, 10, "ch-gateman", "Gateman Ferris", [iff({"flag": "glEngine"}, C.lines("clanghammer-gate", ["Hear that? BOOM-hiss. That's the great engine, that is. I never knew how much I liked it till it stopped."]), C.lines("clanghammer-gate", ["The great engine's stopped, up in the hall. The forges have their own fires, so we carry on. But it's not the same without the boom."])),
       "Welcome to the Yards. Big hammer in the middle. Cranes on the cliff. If something's glowing, don't sit on it."])
@@ -119,7 +129,7 @@ def yards(C):
     P("rigger", YD, 35, 24, "ch-rigger", "Sal the rigger", ["Never stand under a load. Never stand under a crane. Never stand under a seagull.", "I learned those in order, and the last one was the worst."])
     P("edge", YD, 42, 24, "ch-gran2", "A lady on the edge of the gorge", ["A river cut that. Just water and little stones, rubbing away, for more years than anybody can count.", "Shout something! Go on! It shouts back.", "L:HELLO!", "*Hello... hello... lo...", "The sound goes over there, bounces off the rock, and comes home. Count how long it takes. The longer it is, the wider the gorge."])
     P("sweep", YD, 8, 28, "ch-sweep", "Smudge, the smallest sweep", ["I've got the best job. I get to go up INSIDE things.", "L:Isn't it dark?", "It's all right. I sing. Then the chimney sings back, and it's like having a friend with a very deep voice."], warm=True)
-    P("ingot", YD, 25, 22, "ch-forger", "Big Maud the ladle-carrier", ["Hot metal coming through! Mind your toes! Mind your nose! Mind your... is that a DOG?", "*Charlee sits down and is very good indeed until the hot metal has gone by."])
+    P("ingot", YD, 25, 22, "ch-maud", "Big Maud the ladle-carrier", ["Hot metal coming through! Mind your toes! Mind your nose! Mind your... is that a DOG?", "*Charlee sits down and is very good indeed until the hot metal has gone by."])
     P("canteen", "in:canteen", 1, 2, "ch-cook", "Dolly at the hatch", ["Pasties! Hot pasties! Meat at one end, jam at the other. Start at the right end, or it's a very strange dinner."])
     P("eater", "in:canteen", 4, 2, "ch-gateman", "A very full riveter", ["That was my lunch. And that was my lunch. And that one was my lunch too.", "I don't know what's going on with that whistle, but I can't do my belt up."])
     P("forgehand", "in:forge", 4, 1, "ch-smith", "Forge-mistress Odile", ["We make chain in here. One link at a time, and every link has to be good. How strong is a chain?", "L:As strong as... its weakest link?", "HA! He knows! Somebody give this boy a hammer. A small one. Smaller."])
@@ -148,7 +158,8 @@ def market(C):
     h(MILL + "|hue=10,wall=e8c8a8", 8, 8, 3, knock=["*A voice comes out of a pipe by the door. \"Who is it?\" Lee talks into the pipe. \"It's Lee.\" There's a long gurgle. \"...Did you say TREES?\""]); h(BRICK + "|wall=f0dcc0,roof=b88868", 12, 8, 4, room="clocks"); h(TOWER + "|wall=e6cdae,roof=7c94a0", 17, 8, 3, knock=["*Nobody in. The kettle inside is having a lovely time on its own."])
     h(KEEP + "|roof=a89078", 3, 14, 4, knock=["*A sign says: PIPES MENDED. SOUP MADE. SOMETIMES IN THE SAME PIPE."]); h(BRICK + "|wall=c88a68,hue=160", 8, 14, 4, knock=["*Drip. Drip. Drip. \"I'm FIXING it!\" shouts somebody. Drip."]); h(MILL + "|storey=1,wall=dccfbe", 13, 14, 3, knock=["*Six floors, six doorbells, six people all shouting \"IT'S FOR YOU!\""]); h(SALT + "|slate=8c5a48,wall=e8d8c4", 17, 14, 4, room="lampshop")
     h(TOWER2 + "|wall=e6b48c,roof=a87458", 3, 20, 3, knock=["*The tall house leans on the fat house. The fat house doesn't seem to mind."]); h(LOFT + "|slate=66727e,wall=ecdcc8", 7, 20, 4, knock=["*A very small dog barks behind the door. Charlee looks proud of it."]); h(FARM + "|roof=c09070,wall=e8d4bc", 13, 20, 4, room="pies"); m.prop("made/chimney", 17.3, 19, 1.5, solid=1)
-    for x, y, p in ((6, 11, "made/pipeh"), (13, 11, "made/pipeh:5a8a80"), (6, 17, "made/pipes3"), (12, 17.2, "made/pipeh:9a5c46"), (17, 12, "made/pipeh"), (24, 7, "made/pipes3"), (22, 14, "made/pipeh:5a8a80")): m.hang(p, x, y, 6, 2.3)
+    for x, y, w, p in ((10.4, 7, 2.2, "made/pipeh"), (15.4, 7, 2.2, "made/pipeh:5a8a80"), (6.4, 13, 2.2, "made/pipeh:5a8a80"), (11.4, 13, 2.2, "made/pipeh:9a5c46")):
+        m.prop(p, x, y, w, solid=0, dy=-1.75)  # from one roof to the next: both ends go in behind the houses, and people walk under
     # the Steam Market, round the Big Kettle
     m.house("made/kettle", 31, 16, 7, door=.457, deep=3, room="kettle", wide=1.0)
     for x, y, p in ((26, 13, TEA), (31, 11, BASKET + "|hue=200"), (39, 13, POTS), (42, 13, COAL + "|hue=40,flip=1"), (26, 18, COAL), (28.2, 18, POTS + "|hue=160,flip=1"), (39, 18, TEA + "|hue=230,flip=1"), (41.2, 18, BASKET + "|hue=70"),
@@ -163,12 +174,12 @@ def market(C):
     m.hang("made/bunting:1", 27, 20, 5, 2.4); m.hang("made/bunting:1", 38, 20, 5, 2.4); m.hang("made/washing:21", 7, 11, 4.6, 1.7); m.hang("made/washing:22", 12, 23, 4.6, 1.7)
     m.rect(43, 29, 44, 30, ":"); m.put(44, 30, "e"); C.steps.append({"map": MK, "at": [44, 30], "do": C.lines(None, ["*DO NOT SLIDE DOWN THIS. Lee looks at Charlee. Charlee looks at Lee.", "*WHEEEEEEEEEEEEEEEEEE!"]) + [C.G["goto"](OD, 4, 16, "down")]})   # the round hole behind the statue: a slide to the Old Workings
 
-    C.room("kettle", "Inside the Big Kettle", ["_______", "_______", "_t__t__", "_______", "_t__t_m", "_______"], things=[("made/rug:b8683a", 1.4, 5, 4), ("made/stove", 0, 0, 3, 3), ("made/jars", 4, 0, 3, 3)], tables=['mug', 'pie', 'mug'])
-    C.room("clocks", "Tick and Daughter", ["______", "______", "_t__t_", "______", "x___m_"], things=[("made/rug:4a6a5a", 1, 4, 4), ("made/clockwall:1", 0, 0, 3, 3), ("made/clockwall:2", 3, 0, 3, 3)], tables=['clock', 'cog'])
-    C.room("pies", "The Upper Crust", ["______", "______", "_sss__", "______"], things=[("made/forge", 0, 0, 2.9, 3), ("made/pies", 3, 0, 2.9, 3)], tables=['pie'])
-    C.room("lampshop", "The Lamp Shop", ["_____", "_____", "_t__x", "_____"], things=[("made/rug:7a3a4e", .8, 3, 3.4), ("made/lampshelf:1", 0, 0, 3, 3), ("made/lampshelf:2", 3, 0, 2, 2)], tables=['lamp'])
-    C.room("baths", "The Warm Pools", ["_______", "_______", "_______", "m_____m", "_______"], things=[("made/rug:3a8a90", 1.5, 4, 4), ("made/tub", 0, 0, 2, 2), ("made/pipewall", 2.2, 0, 2.5, 3), ("made/tub:d88a9a", 5, 0, 2, 2)])
-    C.room("dentist", "The House of Useful Noises", ["_____", "_____", "_tt__", "_____"], things=[("made/jars", 0, 0, 3, 3), ("made/organ", 3, 0, 2, 2)], tables=['jar'])
+    C.room("kettle", "Inside the Big Kettle", ["_______", "_______", "_t__t__", "_______", "_t__t_m", "_______"], things=[("made/rug:b8683a-3", 1.4, 5, 4), ("made/stove", 0, 0, 3, 3), ("made/jars", 4, 0, 3, 3)], tables=['mug', 'pie', 'mug'], walls=("plate", "c4703e"), floor="plank")
+    C.room("clocks", "Tick and Daughter", ["______", "______", "_t__t_", "______", "x___m_"], things=[("made/rug:4a6a5a-0", 1, 4, 4), ("made/clockwall:1", 0, 0, 3, 3), ("made/clockwall:2", 3, 0, 3, 3)], tables=['clock', 'cog'], walls=("plaster", "5e8670"), floor="plank")
+    C.room("pies", "The Upper Crust", ["______", "______", "_sss__", "______"], things=[("made/forge", 0, 0, 2.9, 3), ("made/pies", 3, 0, 2.9, 3)], tables=['pie'], walls=("tile", "e8c890"))
+    C.room("lampshop", "The Lamp Shop", ["_____", "_____", "_t__x", "_____"], things=[("made/rug:7a3a4e-1", .8, 3, 3.4), ("made/lampshelf:1", 0, 0, 3, 3), ("made/lampshelf:2", 3, 0, 2, 2)], tables=['lamp'], walls=("wood", "6c4a4a"), floor="plank")
+    C.room("baths", "The Warm Pools", ["_______", "_______", "_______", "m_____m", "_______"], things=[("made/rug:3a8a90-2", 1.5, 4, 4), ("made/pipewall", 2.2, 0, 2.5, 3), ("made/pool2", 0, 1, 2, 2, 2), ("made/pool2:d8a0a8", 5, 1, 2, 2, 2)], walls=("tile", "7ab8b8"))
+    C.room("dentist", "The House of Useful Noises", ["_____", "_____", "_tt__", "_____"], things=[("made/jars", 0, 0, 3, 3), ("made/organ", 3, 0, 2, 2)], tables=['jar'], walls=("plaster", "b89ac0"), floor="plank")
     P = C.person
     P("plumber", MK, 20, 10, "ch-plumber", "Tamsin the pipe-fitter", ["Copper's hot water. Green's cold water. Red-brown is steam. And that little thin one is gossip.", "L:Gossip?", "Put your ear on it. The baker's cross about something."])
     P("lost", MK, 7, 11, "ch-shopper", "A lady with a very long list", ["Bolts, buns, a bucket. Buns, bolts, a... I've been round this alley four times and I always come out at the baths.", "I've had four baths."])
@@ -189,7 +200,7 @@ def market(C):
     P("lamper", "in:lampshop", 3, 3, "ch-gran", "Old Mother Glim", ["This lamp went down the mines. See the wire mesh round the flame? The metal carries the heat away so fast that the fire can't get through.", "A clever bit of kitchen sieve, that's all it is. It saved ever so many people."])
     P("bathman", "in:baths", 3, 1, "ch-bath", "Bath-master Olaf", ["No running. No diving. No singing in the hot pool. You may HUM.", "Soap's clever, you know. One end of it loves water. The other end loves grease. It holds hands with both, and off comes the muck."])
     P("noises", "in:dentist", 2, 1, "ch-curator", "Professor Clatterby, who collects noises", ["Shh! I've got a creak in this jar. And that's a very rare plop.", "L:Can you keep a noise in a jar?", "No. But don't tell the jars."])
-    C.shop("gl-ticks", "clocker", "Tick and Daughter", "Every clock is right twice a day. Some of them try harder.", [["gl-tick", 58], ["gl-gyro", 68], ["gl-spring", 28], ["gl-brass", 78], ["up:1", 24]], "Mistress Tick sells springs, spinning weights, and a clock with only one hand.")
+    C.shop("gl-ticks", "clocker", "Tick and Daughter", "A stopped clock is right twice a day. The others try harder.", [["gl-tick", 58], ["gl-gyro", 68], ["gl-spring", 28], ["gl-brass", 78], ["up:1", 24]], "Mistress Tick sells springs, spinning weights, and a clock with only one hand.")
     C.shop("gl-lamps", "lamper", "The Lamp Shop", "If it glows, she's got it. If it doesn't, she'll sell you the oil.", [["gl-minerlamp", 60], ["gl-lens", 68], ["gingerbrew", 10], ["salve", 15]], "Old Mother Glim sells lamps, lenses and something hot for the cold tunnels.")
     C.board("board2", MK, 19, 26, ["*STEAM MARKET: open when the whistle blows. (Which whistle? The market whistle. NOT the lunch whistle. NOT the kettle.)", "*LOST: one tea trolley. Answers to nothing. Does not stop.", "*Mr Crumble says: it was EIGHT pies and he counted them. Nobody has named any names. The nose was golden."])
     C.find("funnel", MK, 3, 6, "*The very end of Pipe Alley. There's nothing here but a drip. And, hung up under the drip, a shiny copper funnel. With a chin strap. Somebody made this for a baby, and nobody knows why.", "hat.ch-funnel")
@@ -240,20 +251,20 @@ def terraces(C):
     m.prop("made/barrels", 41, 7, 1.8, solid=2); m.prop("made/crates", 16, 21, 2, solid=2); m.prop("made/barrels", 18, 28, 1.8, solid=1); m.prop("made/cog:6c7480", 43, 20, 1.5, solid=1); m.prop("made/basket", 15, 13, 1.7, solid=1)
     m.rect(23, 28, 26, 28, "m"); m.dots("T", (30, 25), (32, 25)); vent(m, 34, 25); vent(m, 44, 25)
 
-    C.room("school", "The Ledge School", ["____kk", "______", "_t_t__", "______", "_t_t_m", "______"], things=[("made/blackboard", .6, 0, 3, 4)], tables=['book'])
-    C.room("pigeons", "The Pigeon Loft", ["___yy", "_____", "y___x", "_____"], things=[("made/pigeonholes", 0, 0, 3, 3)])
-    C.room("laundry", "The Great Laundry", ["______", "______", "_ss___", "______", "x___m_"], things=[("made/tub:8ab0c0", 0, 0, 2, 2), ("made/tub:c8b088", 2, 0, 2, 2), ("made/basket", 4, 0, 1.9, 2)], tables=['towel'])
-    C.room("inn", "The Last Ledge Inn", ["b_b_b_c", "_______", "_______", "ss___t_", "_______"], rest=True, things=[("made/rug:5a4a7a", 1.6, 3, 4)], tables=['mug', 'pie'])
-    C.room("nine", "Number Nine, Third Ledge", ["___k_b", "______", "_t____", "______"], things=[("made/rug:a83a34", 1.6, 3, 3.6), ("made/stove", 0, 0, 2.9, 3)], tables=['mug'])
-    C.room("allotment", "Mr Leek's Glasshouse", ["_______", "_______", "m_m_m_m", "_______", "m_mwm__", "_______"], things=[("made/flowerbed:e86a5a", 0, 0, 3, 3), ("made/flowerbed:f2d24c", 4, 0, 3, 3)])
+    C.room("school", "The Ledge School", ["____kk", "______", "_t_t__", "______", "_t_t_m", "______"], things=[("made/blackboard", .6, 0, 3, 4)], tables=['book'], walls=("plaster", "e6d4a4"), floor="plank")
+    C.room("pigeons", "The Pigeon Loft", ["___yy", "_____", "y___x", "_____"], things=[("made/pigeonholes", 0, 0, 3, 3)], tables=["cog"], walls=("wood", "8c7a68"), floor="plank")
+    C.room("laundry", "The Great Laundry", ["______", "______", "_ss___", "______", "x___m_"], things=[("made/tub:8ab0c0", 0, 0, 2, 2), ("made/tub:c8b088", 2, 0, 2, 2), ("made/basket", 4, 0, 1.9, 2)], tables=['towel'], walls=("tile", "dce4e0"))
+    C.room("inn", "The Last Ledge Inn", ["b_b_b_c", "_______", "_______", "ss___t_", "_______"], rest=True, things=[("made/rug:5a4a7a-3", 1.6, 3, 4)], tables=['mug', 'pie'], walls=("plaster", "a8b890"), floor="plank")
+    C.room("nine", "Number Nine, Third Ledge", ["___k_b", "______", "_t____", "______"], things=[("made/rug:a83a34-0", 1.6, 3, 3.6), ("made/stove", 0, 0, 2.9, 3)], tables=['mug'], walls=("plaster", "dca89a"), floor="plank")
+    C.room("allotment", "Mr Leek's Glasshouse", ["_______", "_______", "m_m_m_m", "_______", "m_mwm__", "_______"], things=[("made/flowerbed:e86a5a", 0, 0, 3, 3), ("made/flowerbed:f2d24c", 4, 0, 3, 3)], walls=("glass", "a8d4d0"), floor="path")
     P = C.person
-    P("liftman", TR, 45, 14, "ch-liftman", "Uplift the lift-man", ["Two lifts, four ladders, and one hundred and ninety-one steps. That's the Cliff Terraces. We've all got VERY good legs.", "One lift's along here, and goes down to the bottom. The other's up on the top ledge. Mind the doors. There aren't any doors."])
+    P("liftman", TR, 45, 14, "ch-liftman", "Uplift the lift-man", [C.G["iff"]({"flag": "glEngine"}, [], C.lines("clanghammer-liftman", ["The great engine's stopped, and the top town's gone cold. We're lucky up here. We've got our own little boiler for the pipes and the lifts. It can't do the whole city, though. It's doing its best."])), "Two lifts, four ladders, and one hundred and ninety-one steps. That's the Cliff Terraces. We've all got VERY good legs.", "One lift's along here, and goes down to the bottom. The other's up on the top ledge. Mind the doors. There aren't any doors."])
     P("washer", TR, 13, 14, "ch-wash", "Ma Suds", ["On a cliff, the wind blows up as well as along. So the washing dries from underneath. It's the best drying in the world.", "It's also why nobody here wears a kilt."])
     P("kiddo", TR, 24, 14, "ch-boy", "Wilf", ["I'm going to jump off the edge with an umbrella.", "L:Don't do that.", "That's what everyone says. That's why I'm only doing it off the bottom step.", "*He does. He falls exactly one step. He is delighted."], warm=True)
     P("telescope", TR, 2, 20, "ch-gran2", "Granny Vane, who watches the gorge", ["Best view in Clanghammer. See the swallows? They're BELOW us. We're looking down on birds.", "Look at the rock over there. Stripes! Each stripe was mud, once, at the bottom of a sea. The lowest ones are the oldest. It's a cake, and it took millions of years to bake."])
     P("postie", TR, 27, 21, "ch-shopper", "Posy the post", ["Number One is on the top ledge. Number Two is on the bottom. Number Three is next to Number Forty.", "Whoever numbered this street was sliding down it at the time."])
-    P("coalman", TR, 33, 21, "ch-carter", "Hod the coal-man", ["Coal's old forest. Really! Giant swampy plants, from before there were any dinosaurs, squashed flat for three hundred million years.", "Every lump of it's a bit of very old sunshine. You're welcome."])
-    P("singer", TR, 17, 27, "ch-inn", "A man who sings while he does the steps", ["*Step one! La! Step two! La la! Step three! ...* I've got a hundred and eighty-eight verses to go. Don't wait for me."])
+    P("coalman", TR, 34, 21, "ch-carter", "Hod the coal-man", ["Coal's old forest. Really! Giant swampy plants, from before there were any dinosaurs, squashed flat for three hundred million years.", "Every lump of it's a bit of very old sunshine. You're welcome."])
+    P("singer", TR, 17, 27, "ch-inn", "A woman who sings while she does the steps", ["*Step one! La! Step two! La la! Step three! ...* I've got a hundred and eighty-eight verses to go. Don't wait for me."])
     P("planter", TR, 21, 6, "ch-gran", "Mrs Trellis", ["I grow beans up the drainpipe. The pipe's warm, so the beans think it's summer. Don't tell them.", "*She whispers to the beans. \"Lovely day again, isn't it?\""])
     P("sitter", TR, 32, 30, "ch-sweep", "Mim, sitting on the end of the deck", ["If you sit here at supper time, you can smell everybody's supper at once.", "Tonight it's stew, fish, stew, burnt, stew, and somebody's having pancakes."], warm=True)
     P("teacher", "in:school", 3, 1, "ch-teacher", "Miss Pinion", ["Today's question. A little cog with ten teeth turns a big cog with twenty. The little cog goes round twice. How far does the big one go?", "L:Once!", "*She gives him a gold star. It's made of real brass. He's going to keep it for ever."])
@@ -290,6 +301,7 @@ def old(C):
     h(SALT + "|slate=5c5870,wall=b8aca8", 29, 29, 4, room="tinker"); h(BRICK + "|wall=b49c94,roof=70707c,hue=190", 42, 16, 4, knock=["*A miller lives here, with the wheels going round all night right under the bed. He says he can't sleep anywhere else."]); h(FARM + "|roof=80788c,wall=c0b0a8", 34, 14, 4, room="mushrooms")
     # the wheel hall, Old Bess, and the graveyard of machines
     for y in (17, 22, 31): m.prop("made/wheel", 37.8, y + .3, 4.6, solid=0)
+    m.swap("won.crane", 18.6, 20.2, 3.6, after="made/wheel"); m.swap("city.bess.done", 18, 27.05, 7.6, after="made/bessfire"); m.swap("city.bess.done", 26, 27.4, 6.2, after="made/lanterns"); m.swap("city.bess.done", 11.5, 23, 6.2, after="made/lanterns")
     m.prop("made/bess", 18, 27, 7.6, deep=2, solid=7); m.prop("made/cogs", 13, 25, 2.6, solid=2); m.prop("made/cog", 26, 29, 1.7, solid=1); m.prop("made/cog:70747e", 15, 30, 1.8, solid=1); m.prop("made/cogs", 20, 31, 2.8, solid=2); m.prop("made/pipewall", 14, 28, 2.2, solid=2)
     m.prop("made/cart:scrap", 32, 24, 1.8, solid=2); m.prop("made/cart:moss", 7, 25, 1.8, solid=2); m.prop("made/cart:ore", 3, 15, 1.8, solid=2); m.prop("made/crates", 44, 21, 2, solid=2); m.prop("made/barrels", 35, 22, 1.8, solid=1); m.prop("made/heap:slag", 42, 30, 2.8, solid=2); m.prop("made/crates", 20, 11, 2, solid=2); m.prop("made/anvil", 34, 29, 1.3, solid=1)
     rail(m, 1, 26, 12, 26); rail(m, 17, 17, 28, 17); rail(m, 15, 12, 15, 18)
@@ -299,18 +311,18 @@ def old(C):
     lamps(m, (18, 11), (22, 5), (26, 11), (32, 11), (12, 16), (22, 16), (26, 16), (4, 24), (11, 24), (25, 24), (30, 31), (37, 24), (36, 11), (43, 23), (7, 13), (17, 30), (43, 12), (8, 29))
     m.dots("R", (5, 7), (33, 31), (45, 28), (2, 17))
 
-    C.room("museum", "The Museum of Things That Nearly Worked", ["_______", "_______", "_t___t_", "_______", "x_____x", "_______", "_t___t_", "_______"], things=[("made/cogs", 0, 0, 2.8, 3), ("made/workbench", 4, 0, 3, 3), ("made/wheel", 2, 4, 3, 3), ("made/rug:5a5a78", 1.5, 7, 4)], tables=['clock', 'lamp', 'jar', 'cog'])
-    C.room("lamproom", "Wick's Lamp Room", ["____k", "_____", "_t__x", "_____"], things=[("made/rug:3a5a86", .8, 3, 3.4), ("made/lampshelf:1", 0, 0, 3, 3)], tables=['lamp'])
-    C.room("tinker", "The Den at the Bottom", ["____b", "_____", "_tt_x", "_____"], things=[("made/rug:6a5a48", .8, 3, 3.4), ("made/workbench", 0, 0, 3, 3)], tables=['cog', 'mug'])
-    C.room("mushrooms", "The Mushroom House", ["______"] * 6, things=[(f"made/mushrooms", x, y, 1.3, 1) for x, y in ((0, 0), (1, 0), (3, 0), (5, 0), (0, 2), (2, 2), (5, 2), (0, 4), (4, 4), (5, 4))])
+    C.room("museum", "The Museum of Things That Nearly Worked", ["_______", "_______", "_t___t_", "_______", "x_____x", "_______", "_t___t_", "_______"], things=[("made/cogs", 0, 0, 2.8, 3), ("made/workbench", 4, 0, 3, 3), ("made/squarewheel", 2, 4, 3, 3), ("made/rug:5a5a78-1", 1.5, 7, 4)], tables=['teapot', 'clock', 'cog', 'lamp'], walls=("plaster", "5c7896"), floor="plank")
+    C.room("lamproom", "Wick's Lamp Room", ["____k", "_____", "_t__x", "_____"], things=[("made/rug:3a5a86-2", .8, 3, 3.4), ("made/lampshelf:1", 0, 0, 3, 3)], tables=['lamp'], walls=("stone", "4c5668"))
+    C.room("tinker", "The Den at the Bottom", ["____b", "_____", "_tt_x", "_____"], things=[("made/rug:6a5a48-3", .8, 3, 3.4), ("made/workbench", 0, 0, 3, 3)], tables=['cog', 'mug'], walls=("stone", "6a6068"), floor="cavefloor")
+    C.room("mushrooms", "The Mushroom House", ["______"] * 6, things=[(f"made/mushrooms", x, y, 1, 1) for x, y in ((0, 0), (1, 0), (3, 0), (5, 0), (0, 2), (2, 2), (5, 2), (0, 4), (4, 4), (5, 4))], walls=("stone", "58505e"), floor="cavefloor")
     P = C.person
     P("miner", OD, 22, 12, "ch-miner", "Little Seam", ["These tunnels are older than the town. My great-gran's great-gran dug this bit. With a SPOON, she said.", "It's quite safe. Every prop's checked on Mondays. I check them. I've got a hat."])
     P("digger", OD, 13, 17, "ch-digger", "Digger Lode", ["Drip. Hear it? Water, coming down through the rock, and every drop leaves a tiny speck of stone behind.", "Wait a thousand years and you've got a stone icicle about as long as your hand. I started this one off. I'll be sorry to miss the end."])
-    P("wheeler", OD, 36, 18, "ch-forger", "Millrace Mags", ["Three wheels, one river. Each one takes a bit of the push out of the water, and hands it to a machine.", "The big wheels turn slowly but they're ever so strong. Put your hand on the wall. Feel that? The whole rock's humming."])
+    P("wheeler", OD, 36, 17, "ch-miller", "Millrace Mags", ["Three wheels, one river. Each one takes a bit of the push out of the water, and hands it to a machine.", "The big wheels turn slowly but they're ever so strong. Put your hand on the wall. Feel that? The whole rock's humming."])
     P("fishy", OD, 37, 27, "ch-nut", "A man fishing in the dark", ["There's fish down here with no eyes. They don't need them. Nothing to see! They feel the water moving, all down their sides, instead.", "They still know when I'm coming. I think it's the sandwiches."])
     P("echo", OD, 5, 16, "ch-twin2", "Pim, who is talking to the tunnel", ["HELLO! *Hello.* YOU'RE SILLY! *You're silly.* ...It started it."], warm=True)
     P("lampgirl", OD, 31, 10, "ch-clockgirl", "A girl polishing a lamp", ["Two hundred and twelve lamps. When I've done the last one, the first one's dirty.", "I don't mind. When I'm finished, it's like I've switched on the stars."])
-    P("sleeper", OD, 24, 30, "ch-carter", "Someone asleep in a very big cog", ["*Zzzz... left a bit... zzzz... mind the... zzzz... not the CUSTARD...*"])
+    P("sleeper", OD, 24, 30, "ch-carter", "Someone asleep standing up, next to a very big cog", ["*Zzzz... left a bit... zzzz... mind the... zzzz... not the CUSTARD...*"])
     P("curator", "in:museum", 3, 1, "ch-curator", "Doctor Almost, the curator", ["Welcome! The Upside-down Umbrella. The Square Wheel. The Silent Alarm Clock. And our finest: a chocolate teapot!", "Everybody laughs. But look at the next room, and the next. Every machine that works is standing on a pile of ones that nearly did."])
     P("visitor", "in:museum", 6, 5, "ch-shopper", "A visitor", ["I've been staring at this one for an hour. It's so clever. I can't work out what it does.", "L:I think that's the light switch."])
     P("mushroomer", "in:mushrooms", 4, 1, "ch-mush", "Aunt Morel", ["A mushroom's not a plant. It can't make its own food from light, so it doesn't need any. It eats old wood. Perfect, down here!", "The ones that glow are only showing off. You can't eat those. You can read by them, though."])
@@ -346,12 +358,12 @@ def quests(C):
     # ---- the runaway tea trolley: a chase through every district ----
     P = C.person
     P("dot", YD, 8, 10, "ch-dot", "Dot Sprocket, inventor (aged nine)", ["I'm building a new one. This one has a BRAKE. I'd never thought of a brake before. Isn't it funny, the things you don't think of?"])
-    tr = dict(look="ch-trolley", name="Trundle the tea trolley")
+    tr = dict(look="ch-trolley", name="Trundle")
     C.quest("chtrolley", "The trolley that wouldn't stop", "dot", ["Have you seen a tea trolley? It's got a little steam engine and two sugars. I made it! It brings you your tea all by itself!", "It's very, very good at going. I may have forgotten about stopping.", "It went THAT way. And then it went the other way. Please catch Trundle before the tea gets cold!"],
-        [dict(todo="Catch Trundle the tea trolley. It was last seen by the big hammer in the Hammer Yards.", at=(YD, 27, 17), talk=["*There it is, puffing round and round the great hammer, handing out biscuits. It stops in front of Lee. It pours him a cup of tea.", "L:Oh. Thank you very...", "*TOOT! Off it goes, straight through his legs, over the bridge, and away down to the Steam Market."], **tr),
-         dict(todo="Trundle has gone to the Steam Market. Follow the smell of tea.", at=(MK, 27, 20), talk=["*Trundle has joined the queue for tea. Everyone is being very polite about it."], **tr, ask=("How does Lee stop something that only goes forwards?", "Stand a bucket over its chimney", ["Ask it nicely", "Race it"],
+        [dict(todo="Catch Trundle the tea trolley, by the big hammer in the Hammer Yards. It's quick, but it runs out of puff.", at=(YD, 23, 17), flee=(17, 11, 32, 19), talk=["*GOT it! Lee holds on to the handle with both hands. Trundle stops. It pours him a cup of tea.", "L:Oh. Thank you very...", "*TOOT! Off it goes, straight through his legs, over the bridge, and away down to the Steam Market."], **tr),
+         dict(todo="Trundle is loose among the stalls in the Steam Market. Corner it!", at=(MK, 30, 20), flee=(25, 17, 43, 24), talk=["*Got it again! Trundle rattles in Lee's arms like a kettle with a secret. He can't hold on for ever."], **tr, ask=("How does Lee stop something that only goes forwards?", "Stand a bucket over its chimney", ["Ask it nicely", "Race it"],
               ["*Fire needs air. No air, no fire. Lee creeps up with a bucket... lower... lower...", "*Trundle sneezes. The bucket shoots off like a cork, lands on a lamp-post, and the trolley rattles off up the long stair to the Terraces. UP the stair. Nobody can work out how.", "L:That nearly worked!"], "*Lee tries. Trundle gives him a biscuit and goes faster. But look: a little fire, a little boiler, a little chimney. What does a fire need, that Lee could take away?")),
-         dict(todo="Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge.", at=(TR, 31, 28), talk=["*Trundle is at the very end of the deck, with nothing in front of it but sky. It backs up. It puffs. It's going to JUMP.", "L:No! Wait! What does that red tap do?"], **tr,
+         dict(todo="Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge.", at=(TR, 31, 31), talk=["*Trundle is at the very end of the deck, with nothing in front of it but sky. It backs up. It puffs. It's going to JUMP.", "L:No! Wait! What does that red tap do?"], **tr,
               ask=("The needle on the dial is right round in the red. What should Lee do?", "Open the tap and let the steam out", ["Put more coal on", "Sit on the lid"], ["*Hisssssssssss. Out comes the steam, in one long happy sigh. The needle goes down. The wheels go slower... and slower... and stop.", "*It was the steam pushing it along, all the time. Let the steam out, and there's no more push.", "*Trundle gives a very small toot. It sounds like somebody who's had a lovely day out and would like to go home now."], "*The needle creeps up. That's NOT helping! All that steam is squashed inside, pushing. How could it get out?"))],
         ["TRUNDLE! Look at you, you're covered in biscuits! Did you have a nice time?", "You let the steam out? Of COURSE! A tap to let it go! I'll put a big one on the side, and paint it red, and write STOP on it.", "Here, have my second-best thing. I've already had my best thing. It's him."], [70, "gl-tick"],
         ["Trundle's got a STOP tap now. He goes to the end of the yard and back. Mostly back."], yes="I'll catch it!")
@@ -364,16 +376,15 @@ def quests(C):
             dict(at=(OD, 28, 31), look="glint", name="A great lump of iron", talk=["*Among the dead machines there's a block of iron as big as Charlee. Lee pulls. Charlee pulls. It doesn't notice.", "L:Right. Lever.", "*He finds a long bar, and wedges it under, and leans on the far end. Up she comes, easy as anything, and into a cart. The cart does the rest."]),
             dict(who="washer", talk=["Rope? Take my number one line. It's held forty wet blankets in a gale, and once a visiting uncle.", "See how it's twisted? Lots of little threads, all wound round each other. One thread's nothing. A thousand can hold up a cow."]),
             dict(who="nuts", talk=["A pulley wheel! Best brass, one owner, hardly squeaks. For Marigold? Then it's free. She lifted my piano out of the baths.", "L:How did your piano get into the...", "We don't talk about it."])]),
-         dict(todo="Take everything back to Hob, by the cranes in the Hammer Yards.", who="hob", talk=["You got them ALL? Rope's on. Wheel's on. Look at that, she's grinning.", "Now the heavy iron weight. It's got to go somewhere on Marigold. But where?"],
-              ask=("Marigold tips forwards when she lifts. Where should the iron weight go?", "On the short end, behind her", ["On the end of the hook", "On top of Hob"], ["*Lee thinks of the see-saw in the park. The load pulls one end down. So you need something heavy on the OTHER end.", "Heavy at the back! So she doesn't tip! Hold on to your hat. HERE WE GO!", "*Clank, clank, clank. Up goes the great wheel. Up, and up, as smooth as a cloud. Marigold doesn't even wobble. The whole Yard cheers, and a seagull says something rude."], "Hmm. *He tries it. Marigold's nose goes down with a clonk.* Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?"))],
-        ["That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.", "This was Marigold's first pulley. She wants you to have it. I asked."], [90, "gl-pulley"],
-        ["Marigold's lifting like a dream. I've taught my sister to drive her."], yes="I'll find them", recruit="hob",
+         dict(todo="Take everything back to Hob, by the cranes in the Hammer Yards.", who="hob", talk=["You got them ALL? Rope's on. Wheel's on. Look at that, she's grinning.", "Now, the iron weight goes on her short arm, behind her. But how far back? That's the clever bit. Hop in. YOU'RE driving."], play="crane", lost=["No hurry. Marigold's not going anywhere. That's sort of the problem."])],
+        ["*Far below, in the Old Workings, somebody shouts. Then there's a creak, and a splash, and another creak. The new wheel is turning.", "That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.", "This was Marigold's first pulley. She wants you to have it. I asked."], [90, "gl-pulley"],
+        ["Marigold's lifting like a dream. Go and see the wheel! It's in the river, in the Old Workings, by the first bridge."], yes="I'll find them", recruit="hob",
         join="I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.", join_later=["If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears."])
 
     # ---- the knocking in the pipes: a mystery; Wick joins ----
     C.recruit("wick", "Wick", "Lamplighter", "back", ["r.ember", "r.dash"], "scout", "ch-wick", ("skirmisher", ["nerve"], ["might"]))
     P("wick", "in:lamproom", 3, 3, "ch-wick", "Wick the lamplighter", ["I light every lamp in the Old Workings, and I put them all out again. Somebody has to be the last one in the dark. I don't mind it. It's only the light, having a rest."])
-    C.quest("chknock", "Something is knocking", "wick", ["Shh. Did you hear it? No. Not now. It only does it morning and evening.", "Knock. Knock-knock. All along the Cliff Terraces, INSIDE the pipes. They say it's Old Tapper, a miner who got lost, still tapping to be let out.", "Everyone up there's frightened, and nobody's sleeping. I don't believe in ghosts. I believe in going to look. But I can't leave my lamps. Will you?"],
+    C.quest("chknock", "Something is knocking", "wick", ["Shh. Did you hear it? No. Not now. It only does it morning and evening.", "Knock. Knock-knock. All along the Cliff Terraces, INSIDE the pipes. They say it's Old Tapper, the ghost of a miner who can't find his other boot.", "Everyone up there's frightened, and nobody's sleeping. I don't believe in ghosts. I believe in going to look. But I can't leave my lamps. Will you?"],
         [dict(todo="Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge).", parts=[
             dict(who="ninegran", talk=["Every morning, love, just when the heat comes on. Knock. Knock-knock. Then it stops, once the pipe's too hot to touch.", "And again at night, when the pipe's going cold. I always knock back. It's only polite."]),
             dict(who="laundress", talk=["Funny you should ask. I hang the towels on that pipe. In the morning, when it's cold, the end of the pipe just touches my chalk mark. By lunch it's gone PAST it. By a whole finger!", "L:The pipe moves?", "It doesn't move, silly. It's a pipe. ...Does it?"])]),
@@ -396,7 +407,9 @@ def quests(C):
         ["Listen. ...Nothing! No whistle! They're WORKING! Oh, it's the most beautiful sound in the world.", "*Just then, from a long way up the cliff, comes a noise. Cheep. Cheep cheep. Cheep cheep cheep cheep cheep cheep.", "...They've hatched, haven't they. *He blows his nose.* I'm not crying. It's the smoke. I made this for her, but it's too small. Would you know anybody it would fit?"], [60, "hat.ch-hardhat"],
         ["Nine chicks. I go up at lunch time. At TWELVE. Once. ...All right, twice."], yes="I'll look")
 
-    C.thing("chicks", "in:laundry", 0, 2, "Brenda", ["*Brenda is sitting in a basket of warm towels, looking extremely pleased with herself.", "*Cheep. Cheep cheep. Nine small yellow faces look out from under her, all in a row. The smallest one looks at Charlee, and decides that he is its mum."], look="ch-hen", when={"flag": "quest.chhen.end"})
+    C.thing("chicks", "in:laundry", 0, 2, "Brenda", ["*Brenda is sitting in a basket of warm towels, looking extremely pleased with herself.", "*Cheep. Cheep cheep. Nine small yellow faces look out from under her, all in a row. The smallest one looks at Charlee, and decides that he is its mum."], look="ch-nest", when={"flag": "quest.chhen.end"})
+    C.thing("chick", YD, 13, 10, "The smallest chick", ["*Cheep. It has come all the way down the cliff to look for Charlee.", "*Charlee lies down, very slowly. The chick climbs up onto his nose, and goes to sleep. Nobody moves for quite a long time."], look="ch-chick", when={"flag": "quest.chhen.end"})
+    C.thing("trundle", YD, 7, 10, "Trundle, with a tap", ["*TOOT. Trundle rolls up, stops all by itself, and pours Lee a cup of tea. There's a big red tap on its side. It says STOP.", "L:Two sugars, please.", "*It had already put them in."], look="ch-trolley", when={"flag": "quest.chtrolley.end"})
 
 
 # how the old town's finished painting is joined to the city: <venv>/python tools/godlee/cities.py join clanghammer
@@ -540,13 +553,13 @@ def art(A):
         oval(im, k, 3.88, 2.5, 4.36, 2.98, BRASS); cogwheel(im, k, 6.0, 4.2, .92, IRON, 8, .34, 4); [box(im, k, x, 5.15, x + .2, 5.45, STEEL, .02) for x in (3.4, 4.6)]
 
     @A.thing(5, 5)
-    def wheel(im, d, k, _="1"):  # a waterwheel, seen a little from the side
+    def wheel(im, d, k, how="wet"):  # a waterwheel, seen a little from the side ("dry": not in the water yet)
         for a in range(16): t = a / 16 * math.tau; x, y = 2.5 + math.cos(t) * 2.1, 2.5 + math.sin(t) * 2.1; bar(im, k, 2.5 + math.cos(t) * 1.72, 2.5 + math.sin(t) * 1.72, 2.5 + math.cos(t + .06) * 2.4, 2.5 + math.sin(t + .06) * 2.4, .2, dim(WOOD, .82))
         q = D(im)
         for r, w, c in ((2.2, .2, dim(WOOD, .8)), (1.72, .16, dim(WOOD, 1.05))): q.ellipse(((2.5 - r) * k, (2.5 - r) * k, (2.5 + r) * k, (2.5 + r) * k), outline=INK[:3], width=int((w + .06) * k)); q.ellipse(((2.5 - r + .03) * k, (2.5 - r + .03) * k, (2.5 + r - .03) * k, (2.5 + r - .03) * k), outline=c, width=int(w * k))
         for a in range(4): t = a / 4 * math.pi + .2; bar(im, k, 2.5 - math.cos(t) * 1.75, 2.5 - math.sin(t) * 1.75, 2.5 + math.cos(t) * 1.75, 2.5 + math.sin(t) * 1.75, .17, WOOD)
         oval(im, k, 2.12, 2.12, 2.88, 2.88, IRON); oval(im, k, 2.34, 2.34, 2.66, 2.66, BRASS)
-        for x, y in ((.55, 3.6), (1.0, 4.2), (1.7, 4.65), (2.6, 4.8), (3.4, 4.6)): puffs(im, k, [(x, y, .16), (x + .2, y + .1, .12)], 190, (206, 236, 246))
+        for x, y in () if how == "dry" else ((.55, 3.6), (1.0, 4.2), (1.7, 4.65), (2.6, 4.8), (3.4, 4.6)): puffs(im, k, [(x, y, .16), (x + .2, y + .1, .12)], 190, (206, 236, 246))
 
     @A.thing(6, 7)
     def gantry(im, d, k, col="c8902e"):  # an iron crane: a braced tower, a long arm, a block and hook, a weight on the short end
@@ -716,6 +729,55 @@ def art(A):
     def hen(im, d, k, _="1"):  # Brenda
         c = (184, 92, 52); q = D(im); [q.line((x * k, .95 * k, x * k, 1.14 * k), fill=(224, 164, 60), width=12) for x in (.5, .68)]; poly(im, k, [(.02, .22), (.3, .5), (.3, .85), (.1, .6)], dim(c, .7)); oval(im, k, .12, .42, .92, 1.02, c); oval(im, k, .66, .16, 1.0, .66, dim(c, 1.1)); shade(im, (.24 * k, .55 * k, .7 * k, .9 * k), dim(c, .8), lambda m: m.ellipse((.28 * k, .58 * k, .66 * k, .86 * k), fill=255), .7, 1.2, 3)
         poly(im, k, [(.96, .36), (1.16, .44), (.96, .5)], (240, 180, 60), line=3); [oval(im, k, x, .05, x + .13, .22, (206, 48, 40), line=2) for x in (.7, .8, .9)]; oval(im, k, .92, .5, 1.02, .66, (206, 48, 40), line=2); q = D(im); q.ellipse((.84 * k, .31 * k, .93 * k, .4 * k), fill=(30, 22, 20))
+
+    @A.thing(3, 5.4)
+    def waterfall(im, d, k, _="1"):  # the mill race going over the edge: a bright lip, then long falling threads that fade into mist
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = D(lay); r = np.random.default_rng(6)
+        q.polygon([(0, .15 * k), (1.5 * k, .05 * k), (2.2 * k, .5 * k), (2.6 * k, 5.3 * k), (.9 * k, 5.3 * k), (.55 * k, 2.1 * k), (0, 2.05 * k)], fill=(74, 158, 184, 255))
+        for i in range(46):
+            t = r.random(); x0, x1 = .75 + t * 1.4, .95 + t * 1.6; y = .25 + r.random() * 3.6; h = .5 + r.random() * 1.2; f = lambda v: x0 + (x1 - x0) * (v / 5)
+            q.line((f(y) * k, y * k, f(y + h) * k, (y + h) * k), fill=((226, 246, 250), (150, 212, 228), (52, 126, 158))[i % 3] + (225,), width=int(r.integers(8, 20)))
+        q.line((.1 * k, .3 * k, 1.5 * k, .22 * k, 2.1 * k, .62 * k), fill=(240, 252, 254, 255), width=22); a = np.array(lay).astype(np.float32); yy = np.arange(a.shape[0])[:, None] / a.shape[0]
+        a[..., 3] *= np.clip((1.02 - yy) / .42, 0, 1); im.alpha_composite(Image.fromarray(a.astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(3))); puffs(im, k, [(1.2, 4.6, .4), (1.9, 4.8, .45), (2.5, 4.5, .3)], 90, (214, 236, 244))
+
+    @A.thing(6.2, 2.9)
+    def lanterns(im, d, k, _="1"):  # a string of lamps between two posts, lit
+        for x in (.1, 6.0): bar(im, k, x, .05, x, 2.8, .1, WOOD); box(im, k, x - .1, 2.7, x + .12, 2.86, IRON, .02)
+        q = D(im); q.line([((.1 + i * .295) * k, (.12 + .5 * (1 - ((i - 10) / 10) ** 2)) * k) for i in range(21)], fill=(226, 206, 164), width=8)
+        for i in range(7): x = .45 + i * .85; y = .16 + .45 * (1 - ((x - 3) / 3) ** 2); glow(im, k, x, y + .32, .3, (255, 206, 110), 130); oval(im, k, x - .15, y + .1, x + .15, y + .5, ((255, 206, 104), (250, 160, 92), (255, 232, 160))[i % 3], .85, 1.12, 3); box(im, k, x - .08, y + .04, x + .08, y + .13, IRON, .02, line=2)
+
+    @A.thing(8, 6.2)
+    def bessfire(im, d, k, _="1"):  # laid over Old Bess when she's running: fire in the grate, steam, and a shine on her
+        glow(im, k, 1.7, 5.25, .75, (255, 140, 40), 190); q = D(im)
+        for i in range(6): x = 1.12 + i * .22; h = .3 + .12 * (i % 3); q.polygon([((x - .09) * k, 5.52 * k), (x * k, (5.52 - h) * k), ((x + .09) * k, 5.52 * k)], fill=(255, (150, 200, 110)[i % 3], 50))
+        puffs(im, k, [(3.1, 1.0, .3), (3.4, .65, .34), (3.0, .35, .28), (3.7, .3, .24), (1.7, 2.3, .22), (1.45, 2.0, .2)], 180); glow(im, k, 6.3, 4.2, .9, (255, 220, 150), 60)
+
+    @A.thing(2, 3)
+    def steamwhistle(im, d, k, _="1"):  # the Yards' whistle: a great brass pipe with a mouth, and the rope that sounds it
+        pipe(im, k, .8, 1.7, .8, 2.85, .3, COPPER, (2.2,)); pipe(im, k, .8, .55, .8, 1.35, .62, BRASS, (.7,)); poly(im, k, [(.4, 1.35), (1.2, 1.35), (1.08, 1.75), (.52, 1.75)], dim(BRASS, .9)); box(im, k, .5, 1.36, 1.1, 1.5, (44, 34, 30), .02); oval(im, k, .5, .34, 1.1, .72, dim(BRASS, 1.1)); puffs(im, k, [(1.35, 1.3, .16), (1.55, 1.15, .2)], 150)
+        bar(im, k, .8, .3, 1.7, .3, .08, IRON); q = D(im); q.line((1.66 * k, .32 * k, 1.66 * k, 2.3 * k), fill=INK, width=20); q.line((1.66 * k, .32 * k, 1.66 * k, 2.3 * k), fill=(214, 186, 134), width=11); oval(im, k, 1.52, 2.25, 1.8, 2.55, (196, 62, 48)); box(im, k, .45, 2.78, 1.15, 2.96, IRON, .03)
+
+    @A.thing(2, 2)
+    def pool2(im, d, k, col="8ad0d0"):  # a warm pool let into the floor, with a tiled edge and a duck
+        box(im, k, .03, .06, 1.97, 1.95, rgbof(col), .16, .8, 1.15); q = D(im); [q.line((x * k, .1 * k, x * k, 1.9 * k), fill=dim(rgbof(col), .7), width=4) for x in np.arange(.25, 1.9, .25)]; [q.line((.08 * k, y * k, 1.92 * k, y * k), fill=dim(rgbof(col), .7), width=4) for y in np.arange(.3, 1.9, .25)]
+        box(im, k, .24, .28, 1.76, 1.74, (64, 158, 184), .12, .8, 1.2); q = D(im); [q.arc(((x - .16) * k, (y - .06) * k, (x + .16) * k, (y + .08) * k), 190, 350, fill=(206, 240, 246), width=8) for x, y in ((.55, .6), (1.3, .75), (.8, 1.1), (1.45, 1.35), (.5, 1.5))]
+        oval(im, k, .95, 1.2, 1.3, 1.45, (250, 206, 66), line=3); oval(im, k, 1.18, 1.05, 1.38, 1.26, (252, 214, 84), line=3); poly(im, k, [(1.36, 1.14), (1.48, 1.18), (1.36, 1.2)], (236, 130, 44), line=2); puffs(im, k, [(.5, .3, .16), (.75, .16, .14), (1.5, .3, .15)], 130)
+
+    @A.thing(3, 3)
+    def squarewheel(im, d, k, _="1"):  # it nearly worked
+        box(im, k, .3, 2.6, 2.7, 2.95, (150, 142, 134), .04); poly(im, k, [(1.5, .1), (2.75, 1.35), (1.5, 2.6), (.25, 1.35)], dim(WOOD, .9)); poly(im, k, [(1.5, .5), (2.35, 1.35), (1.5, 2.2), (.65, 1.35)], (92, 118, 146)); bar(im, k, .95, .8, 2.05, 1.9, .13, WOOD); bar(im, k, 2.05, .8, .95, 1.9, .13, WOOD); oval(im, k, 1.25, 1.1, 1.75, 1.6, BRASS); box(im, k, 1.05, 2.66, 1.95, 2.88, (244, 232, 200), .02, .95, 1.03, 3)
+
+    @A.thing(.7, .7)
+    def chick(im, d, k, _="1"):
+        q = D(im); [q.line((x * k, .52 * k, x * k, .66 * k), fill=(232, 150, 50), width=9) for x in (.3, .42)]; oval(im, k, .1, .24, .54, .58, (252, 214, 84), line=3); oval(im, k, .32, .06, .62, .36, (254, 224, 104), line=3); poly(im, k, [(.6, .18), (.69, .22), (.6, .26)], (236, 130, 44), line=2); D(im).ellipse((.48 * k, .16 * k, .54 * k, .22 * k), fill=(30, 22, 20))
+
+    @A.thing(1.7, 1.7)
+    def nest(im, d, k, _="1"):  # Brenda in a basket of warm towels, and nine chicks
+        im.alpha_composite(A.made("made/hen"[5:]).resize((int(1.15 * k), int(1.15 * k)), Image.LANCZOS), (int(.28 * k), 0)); q = D(im)
+        oval(im, k, .1, .78, 1.6, 1.2, (240, 236, 226)); box(im, k, .1, .98, 1.6, 1.62, (190, 142, 82), .14); q = D(im)
+        for y in (1.12, 1.28, 1.44): q.line((.14 * k, y * k, 1.56 * k, y * k), fill=(134, 94, 50), width=7)
+        for i in range(12): q.line(((.2 + i * .12) * k, 1.02 * k, (.2 + i * .12) * k, 1.58 * k), fill=(150, 106, 58), width=5)
+        for i in range(9): x = .12 + i * .165; y = .84 + .05 * (i % 2); oval(im, k, x, y, x + .19, y + .19, (252, 216, 88), line=2); q = D(im); q.ellipse(((x + .05) * k, (y + .06) * k, (x + .085) * k, (y + .1) * k), fill=(30, 22, 20)); q.polygon([((x + .1) * k, (y + .1) * k), ((x + .14) * k, (y + .12) * k), ((x + .1) * k, (y + .14) * k)], fill=(236, 130, 44))
 
     @A.thing(1.7, 2)
     def trolley(im, d, k, _="1"):  # Trundle, a tea trolley with a boiler and ideas of its own
