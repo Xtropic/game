@@ -6,7 +6,6 @@
 //   - painted cut-out figures for whoever has one (Lee, Charlee, some townsfolk): a puppet whose legs walk.
 // Positions in the index are in "painting space" (the painting's own layout size, e.g. 1152 x 768); fronts and
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
-import { cameTo, fetch } from "../core/files";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
 export interface PaintedDef {
@@ -35,6 +34,8 @@ let PEOPLE: PeopleDef = { dir: "people/", rig: "rig.json", figs: {} };
 let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
 let BASE = "painted/";
+// (down here so branches that add imports at the top merge without a conflict)
+import { cameTo, fetch } from "../core/files";
 /** The painted figure file for a look (in painted/people/), if there is one. */
 export const personFile = (look: string): string | undefined => (PEOPLE.figs[look] ? BASE + PEOPLE.dir + PEOPLE.figs[look].file : undefined);
 export async function loadPaintedIndex(base = "painted/"): Promise<void> {
