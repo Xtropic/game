@@ -57,7 +57,7 @@ def lowerworks(C):
             cover=[(3, 3, 10, 8), (21, 3, 24, 5), (26, 3, 26, 11), (19, 12, 19, 15), (8, 10, 9, 10), (28, 17, 28, 17)],
             grade={"cobble": ((150, 140, 134), .6, .92), "path": ((176, 144, 112), .5, .85), "rock": ((112, 98, 92), .55, .82), "water": ((60, 140, 160), .5, .9)}, rise=1.7, drop="cliff", sky=False)
     P = C.person
-    P("bargee", LW, 21, 10, "ch-carter2", "Skipper Bram, waiting for the lock", ["That's my barge, the *Slow Marigold*. Twenty tonnes of coal, and one horse can pull her. Water holds her up, so there's nothing to lift. You just have to get her going.", "L:How do you stop her?", "You start stopping her yesterday."])
+    P("bargee", LW, 21, 10, "ch-carter2", "Skipper Bram, waiting for the lock", ["That's my barge, the Slow Doris. Twenty tonnes of coal, and one horse can pull her. Water holds her up, so there's nothing to lift. You just have to get her going.", "L:How do you stop her?", "You start stopping her yesterday."])
     P("duckgirl", LW, 6, 16, "ch-twin1", "Tib, who is counting ducks", ["There were six ducks. Then there were five ducks. Then one popped up behind me and said QUACK.", "Now there are six ducks and I need new socks."], warm=True)
 
 
@@ -257,7 +257,7 @@ def terraces(C):
     P("planter", TR, 21, 6, "ch-gran", "Mrs Trellis", ["I grow beans up the drainpipe. The pipe's warm, so the beans think it's summer. Don't tell them.", "*She whispers to the beans. \"Lovely day again, isn't it?\""])
     P("sitter", TR, 32, 30, "ch-sweep", "Mim, sitting on the end of the deck", ["If you sit here at supper time, you can smell everybody's supper at once.", "Tonight it's stew, fish, stew, burnt, stew, and somebody's having pancakes."], warm=True)
     P("teacher", "in:school", 3, 1, "ch-teacher", "Miss Pinion", ["Today's question. A little cog with ten teeth turns a big cog with twenty. The little cog goes round twice. How far does the big one go?", "L:Once!", "*She gives him a gold star. It's made of real brass. He's going to keep it for ever."])
-    P("pupil", "in:school", 5, 3, "ch-girl", "A pupil at the back", ["*passes Lee a note. It says: DO YOU LIKE FROGS. There are two boxes, YES and YES.*"], warm=True)
+    P("pupil", "in:school", 5, 3, "ch-girl", "A pupil at the back", ["*Somebody passes Lee a note. It says: DO YOU LIKE FROGS. There are two boxes, YES and YES."], warm=True)
     P("pigeons", "in:pigeons", 3, 1, "ch-pigeon", "Old Perch and forty pigeons", ["Take a pigeon a long way away, let it go, and it comes straight home. It can tell the way by the sun. And it can feel which way is north, the way a compass does.", "Me, I got lost on the way to the shop."])
     P("laundress", "in:laundry", 4, 1, "ch-wash", "Bubbles, who runs the wash", ["Hot pipes under the floor, all day long. Not too hot, not too cool. This is the nicest spot in the whole city, and I'm the only one who knows it."])
     P("innkeep", "in:inn", 1, 2, "ch-inn", "Mrs Overhang", ["Beds are bolted down. It's only a LITTLE slope.", {"heal": True}, "*Lee has a lie down. He wakes up at the other end of the bed. Everyone feels a great deal better."])
