@@ -19,7 +19,7 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx vitest run
-      - run: echo '{}' > public-godlee/vo/index.json # the family voices are never in the repo: this build doesn't ask for them
+      - run: echo '{}' > public-godlee/vo/index.json # the family voices are private: this build has none, and must not ask for them
       - run: npx vite build --mode godlee
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist-godlee, retention-days: 1 }
@@ -28,7 +28,7 @@ jobs:
         run: |
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
-            const usual = ["godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10"];
+            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "city", "adventure", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10"];
             const want = (process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t))) + "\n");'
   play:
