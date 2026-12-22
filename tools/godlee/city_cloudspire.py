@@ -112,7 +112,7 @@ def market(C):
     m.prop("made/barrels", 33.6, 25, 1.8, solid=0); m.prop("made/crates", 43, 25, 2); m.prop("made/crates", 38, 20, 2)
     for x, y in ((9, 9), (16, 5), (31, 9), (38, 5), (22, 14), (25, 14), (8, 19), (15, 24), (24, 28), (34, 28)): m.prop("made/planter", x, y, 1)
     for x, y, p in ((11, 10, BASKET + "|hue=40"), (15, 10, TEA + "|hue=20,flip=1"), (31, 10, POTS + "|flip=1"), (34, 10, COAL + "|hue=30"), (24, 24, TEA + "|hue=80"), (30, 24, POTS + "|hue=300,flip=1"), (41, 24, BASKET + "|hue=30,flip=1")): m.prop(p, x, y, 2.1, solid=2)
-    m.hang("made/turnips", 23.75, 19, 1.5, 1.75)
+    m.hang("made/turnips", 23.75, 19, 1.5, 1.35)
     m.prop("made/spices", 27, 24, 2); m.prop("made/barrels", 11, 24, 1.8); m.prop("made/crates", 16, 20, 2)
 
     # ---------------- rooms ----------------
