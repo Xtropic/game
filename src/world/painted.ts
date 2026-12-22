@@ -8,7 +8,8 @@
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
-interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number }
+interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number;
+  /** Shown only once this flag is set (when), or only until this one is (until): the lighthouse grows as its council does. */ when?: string; until?: string }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string | SheetFront[]; foliage?: string;
@@ -236,7 +237,7 @@ export class PaintedPlace {
     }
     if (sheet) for (const f of d.fronts as SheetFront[]) {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
-      this.depth.push({ view: s, feet: f.base * wy });
+      this.depth.push({ view: s, feet: f.base * wy }); if (f.when || f.until) { s.visible = !f.when; this.builds.push({ flag: f.when, until: f.until, view: s }); }
     }
     // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
     if (d.sea) {
@@ -310,9 +311,9 @@ export class PaintedPlace {
     this.ready = true;
   }
 
-  private builds: { flag: string; view: Sprite }[] = [];
+  private builds: { flag?: string; until?: string; view: Sprite }[] = [];
   /** Shows the buildings whose flags are set. */
-  setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = has(b.flag); }
+  setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = (!b.flag || has(b.flag)) && !(b.until && has(b.until)); }
 
   private wellSprite: Sprite | null = null;
   /** God Lee: after Lee's Burst the old well lies broken (a prop takes its place) until it is rebuilt. */
