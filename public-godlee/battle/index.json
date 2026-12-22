@@ -632,7 +632,7 @@
  },
  "gg-keycrab": {
   "rig": "beast",
-  "h": 31,
+  "h": 33,
   "left": true,
   "file": "gg-keycrab.webp"
  },
@@ -644,7 +644,7 @@
  },
  "gg-bigcrab": {
   "rig": "beast",
-  "h": 44,
+  "h": 46,
   "left": true,
   "file": "gg-bigcrab.webp"
  }

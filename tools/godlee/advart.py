@@ -337,24 +337,28 @@ def _figure(im, k, src, x, y, w, sat=1., light=1., hue=0, crop=None, tint=None, 
     a[..., :3] = np.clip(rgb * (1 - m) + new * light * m, 0, 255); im.alpha_composite(Image.fromarray(a.astype(np.uint8)), (int(x * k), int(y * k))); return q.height / k
 
 
-@thing(4.2, 3.9)
+MINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "gurgle", "")  # painted on the Mac
+def _recolour(im, fn):
+    """fn(rgb, r, g, b, lum) gives the new colours for the whole picture."""
+    a = np.asarray(im).astype(np.float32).copy(); rgb = a[..., :3]; a[..., :3] = np.clip(fn(rgb, rgb[..., 0], rgb[..., 1], rgb[..., 2], rgb.mean(-1)), 0, 255); im.paste(Image.fromarray(a.astype(np.uint8)))
+
+
+@thing(4, 4.7)
 def lampcrab(im, d, k, arg="lit"):  # a hermit crab that lives in an old ship's lantern. "out": gone dark; "key": wearing a key as a hat; "soap": pink and slippery; "big": an old bruiser
-    _figure(im, k, "battle/gl-reef-crab.webp", .1, 1.0, 4.0, hue={"soap": -32, "big": -4}.get(arg, 18), light=.86 if arg == "big" else 1.)
-    metal, glass = {"soap": ((226, 150, 178), (214, 244, 250)), "big": ((92, 104, 112), (255, 150, 84)), "out": (BRASS, (112, 122, 130))}.get(arg, (BRASS, (255, 226, 130)))
-    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); x, y = 2.05, .35  # the lantern on its back, tipped a little
-    shade(lay, ((x + .45) * k, (y - .2) * k, (x + 1.05) * k, (y + .4) * k), metal, lambda m: m.ellipse(((x + .5) * k, (y - .16) * k, (x + 1.0) * k, (y + .34) * k), fill=255)); ImageDraw.Draw(lay).ellipse(((x + .62) * k, (y - .04) * k, (x + .88) * k, (y + .22) * k), fill=(0, 0, 0, 0))
-    shade(lay, ((x + .15) * k, (y + .55) * k, (x + 1.35) * k, (y + 1.85) * k), glass, lambda m: m.rounded_rectangle(((x + .16) * k, (y + .55) * k, (x + 1.34) * k, (y + 1.8) * k), 40, fill=255), .86, 1.1); q = ImageDraw.Draw(lay)
-    if arg == "soap":  # full of bubbles
-        for bx, by, z in ((.45, 1.5, .17), (.8, 1.3, .22), (1.1, 1.58, .14), (.62, 1.0, .13), (1.02, .92, .11)): q.ellipse(((x + bx - z) * k, (y + by - z) * k, (x + bx + z) * k, (y + by + z) * k), fill=(250, 254, 255), outline=(150, 196, 214), width=6)
-    elif arg != "out": q.polygon(_p(k, (x + .62, y + 1.7), (x + .55, y + 1.3), (x + .75, y + .85), (x + .95, y + 1.3), (x + .88, y + 1.7)), fill=(255, 150, 50)); q.polygon(_p(k, (x + .68, y + 1.7), (x + .65, y + 1.42), (x + .75, y + 1.15), (x + .85, y + 1.42), (x + .82, y + 1.7)), fill=(255, 250, 200))
-    for a, b in ((-.02, .18), (1.32, 1.52)): shade(lay, ((x + a) * k, (y + .5) * k, (x + b) * k, (y + 1.9) * k), metal, lambda m: m.rectangle(((x + a + .03) * k, (y + .5) * k, (x + b - .03) * k, (y + 1.9) * k), fill=255))
-    shade(lay, ((x - .1) * k, (y + .2) * k, (x + 1.6) * k, (y + .7) * k), metal, lambda m: m.polygon(_p(k, (x + .4, y + .22), (x + 1.1, y + .22), (x + 1.58, y + .62), (x - .08, y + .62)), fill=255)); shade(lay, ((x - .15) * k, (y + 1.72) * k, (x + 1.65) * k, (y + 2.12) * k), metal, lambda m: m.rounded_rectangle(((x - .1) * k, (y + 1.76) * k, (x + 1.6) * k, (y + 2.08) * k), 26, fill=255))
-    im.alpha_composite(lay.rotate(-7, center=((x + .75) * k, (y + 1.9) * k), resample=Image.BICUBIC)); q = ImageDraw.Draw(im)
-    if arg == "key":  # a big iron key, tipped over one eye
-        key = Image.new("RGBA", im.size, (0, 0, 0, 0)); g = lambda m: (m.ellipse((.3 * k, 1.0 * k, .86 * k, 1.56 * k), fill=255), m.rectangle((.8 * k, 1.2 * k, 2.0 * k, 1.36 * k), fill=255), m.rectangle((1.62 * k, 1.3 * k, 1.74 * k, 1.6 * k), fill=255), m.rectangle((1.84 * k, 1.3 * k, 1.98 * k, 1.66 * k), fill=255)); shade(key, (.2 * k, .9 * k, 2.1 * k, 1.8 * k), (150, 160, 172), g, .7, 1.25); ImageDraw.Draw(key).ellipse((.45 * k, 1.15 * k, .71 * k, 1.41 * k), fill=(0, 0, 0, 0)); im.alpha_composite(key.rotate(14, center=(1.1 * k, 1.3 * k), translate=(int(.42 * k), int(.2 * k)), resample=Image.BICUBIC))
+    _figure(im, k, MINE + "lampcrab.webp", .15, .02, 3.7); soft = lambda m: ndi.gaussian_filter(m.astype(np.float32), 2)[..., None]
+    yy, xx = np.mgrid[0:im.size[1], 0:im.size[0]].astype(np.float32); u, v = (xx / k - .15) / 3.7, (yy / k - .02) / 4.64; face = ((u - .47) / .33) ** 2 + ((v - .605) / .15) ** 2 < 1  # his own glow stays his own
+    glass = lambda r, g, b, l: soft(~face & (r > 170) & (g > 150) & (b < g * .82) & (g > r * .72)); shell = lambda r, g, b, l: soft((r > 120) & (r > g * 1.45) & (g > b * .7)); metal = lambda r, g, b, l: soft((r > g) & (r < g * 1.45) & (r < 190) & (l > 30))
+    if arg == "out": _recolour(im, lambda c, r, g, b, l: c * (1 - glass(r, g, b, l)) + (l[..., None] * .42 + np.array((26, 32, 40))) * glass(r, g, b, l))
+    if arg == "soap": _recolour(im, lambda c, r, g, b, l: (lambda q, h: (lambda w: w * (1 - q) + (l[..., None] * .35 + np.array((140, 166, 172))) * q)(c * (1 - h) + (cityart._hue(c, -38) * .9 + 22) * h))(glass(r, g, b, l), shell(r, g, b, l)))
+    if arg == "big": _recolour(im, lambda c, r, g, b, l: (lambda m, h: c * (1 - np.maximum(m, h)) + (l[..., None] * np.array((.62, .72, .84))) * m + (c * np.array((.72, .55, .62))) * h * (1 - m))(metal(r, g, b, l), shell(r, g, b, l)))
+    q = ImageDraw.Draw(im)
+    if arg == "key":  # a big iron key, tipped over the top like a hat
+        key = Image.new("RGBA", im.size, (0, 0, 0, 0)); x, y = .55, .5; g = lambda m: (m.ellipse((x * k, (y - .42) * k, (x + .84) * k, (y + .42) * k), fill=255), m.rectangle(((x + .75) * k, (y - .12) * k, (x + 2.5) * k, (y + .12) * k), fill=255), m.rectangle(((x + 1.95) * k, y * k, (x + 2.12) * k, (y + .46) * k), fill=255), m.rectangle(((x + 2.3) * k, y * k, (x + 2.5) * k, (y + .54) * k), fill=255))
+        shade(key, (.4 * k, 0, 3.3 * k, 1.2 * k), (168, 178, 190), g, .65, 1.25, 6); ImageDraw.Draw(key).ellipse(((x + .22) * k, (y - .2) * k, (x + .62) * k, (y + .2) * k), fill=(0, 0, 0, 0)); im.alpha_composite(key.rotate(-9, center=(1.9 * k, .6 * k), resample=Image.BICUBIC))
     if arg == "soap":
-        for bx, by, z in ((.35, .7, .16), (.8, .35, .11), (1.35, .55, .19), (3.85, 1.2, .14), (3.7, 2.2, .1), (.2, 2.0, .1)): q.ellipse(((bx - z) * k, (by - z) * k, (bx + z) * k, (by + z) * k), fill=(240, 250, 255, 190), outline=(150, 190, 214), width=5); q.arc(((bx - z * .6) * k, (by - z * .6) * k, (bx + z * .3) * k, (by + z * .3) * k), 180, 270, fill=(255, 255, 255), width=6)
-    if arg == "big": q.line(_p(k, (1.2, 1.48), (1.66, 1.7)), fill=(70, 30, 24), width=int(.09 * k)); q.line(_p(k, (1.9, 1.7), (2.2, 1.5)), fill=(70, 30, 24), width=int(.09 * k))  # a frown
+        for bx, by, z in ((.35, .6, .24), (.75, .2, .15), (3.35, .45, .27), (3.75, 1.3, .17), (3.7, 2.9, .14), (.2, 1.7, .15), (1.5, 1.95, .14), (2.35, 2.75, .12)): q.ellipse(((bx - z) * k, (by - z) * k, (bx + z) * k, (by + z) * k), fill=(240, 250, 255, 235), outline=(140, 184, 210), width=7); q.arc(((bx - z * .6) * k, (by - z * .6) * k, (bx + z * .3) * k, (by + z * .3) * k), 180, 270, fill=(255, 255, 255), width=8)
+    if arg == "big":  # barnacles
+        for bx, by, z in ((1.05, .85, .13), (2.7, 1.35, .15), (2.45, .5, .11), (3.2, 2.2, .12), (1.6, 3.65, .13), (2.4, 3.75, .1)): shade(im, ((bx - z) * k, (by - z) * k, (bx + z) * k, (by + z) * k), (214, 206, 188), lambda m: m.ellipse(((bx - z) * k, (by - z * .8) * k, (bx + z) * k, (by + z * .8) * k), fill=255), .7, 1.15, 4); ImageDraw.Draw(im).ellipse(((bx - z * .4) * k, (by - z * .35) * k, (bx + z * .4) * k, (by + z * .3) * k), fill=(70, 60, 56))
 
 
 def _clonk(im, k, home):
@@ -383,18 +387,15 @@ def clonk2(im, d, k, _="1"):  # Old Clonk in his new copper pot, with room to sp
     _clonk(im, k, pot)
 
 
-@thing(3.1, 2.65)
-def sealpup(im, d, k, _="1"):  # three weeks old, and still in his white fluff
-    _figure(im, k, "battle/gl-tide-newt.webp", .05, .02, 3.0, sat=.10, light=1.0, only=lambda r, g, b: (b > r * 1.04)); a = np.asarray(im).astype(np.float32).copy(); rgb = a[..., :3]; lum = rgb.mean(-1); body = (lum > 70) & (a[..., 3] > 40); lift = np.where(body, 158 + lum * .44, lum)[..., None]
-    fluff = ndi.gaussian_filter(np.random.default_rng(3).standard_normal(lum.shape), (4, 2)) * 60; a[..., :3] = np.where(body[..., None], np.clip(lift * np.array((1., .985, .95)) + fluff[..., None], 0, 255), rgb); im.paste(Image.fromarray(a.astype(np.uint8)))
-    q = ImageDraw.Draw(im)
-    for y0, y1 in ((-.1, .0), (.0, .08), (.1, .2)): q.line(_p(k, (2.72, .62 + y0 * .4), (3.02, .6 + y1)), fill=(90, 84, 80), width=int(.018 * k))
+@thing(3.2, 2.6)
+def sealpup(im, d, k, _="1"): _figure(im, k, MINE + "pup.webp", .05, .03, 3.1)  # three weeks old, and still in his white fluff
 
 
-@thing(3.1, 2.65)
+@thing(3.2, 2.6)
 def sealmum(im, d, k, _="1"):  # a grown grey seal: dark on top, pale underneath, speckled like a pebble
-    _figure(im, k, "battle/gl-tide-newt.webp", .05, .02, 3.0, sat=.08, light=.86); a = np.asarray(im).astype(np.float32).copy(); r = np.random.default_rng(5); n = ndi.gaussian_filter(r.standard_normal(a.shape[:2]), 9); n /= n.std(); lum = a[..., :3].mean(-1)
-    a[..., :3] *= np.where((n > 1.75) & (lum > 60) & (lum < 215), .62, 1.)[..., None]; a[..., :3] *= np.array((1.0, .98, .97)); im.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
+    _figure(im, k, MINE + "pup.webp", .05, .03, 3.1); r = np.random.default_rng(5); h, w = im.size[1], im.size[0]; n = ndi.gaussian_filter(r.standard_normal((h, w)), 7); n /= n.std(); yy = np.linspace(0, 1, h)[:, None]
+    def coat(c, r_, g, b, l): fur = np.clip((l - 120) / 60, 0, 1)[..., None]; dark = (.50 + .30 * np.clip(yy * 1.5 - .35, 0, 1))[..., None]; spots = np.where((n > 1.35) & (yy < .8), .66, 1.)[..., None]; return c * (1 - fur) + (l[..., None] * np.array((.93, .97, 1.03)) * dark * spots) * fur
+    _recolour(im, coat)
 
 
 @thing(1.3, 2.1)

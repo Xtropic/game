@@ -15,7 +15,7 @@ from cities import LETTERS
 SH, GU, LK, GR, ST, CK, HB = "gl-gg-shore", "gl-gg-gullet", "gl-gg-lake", "gl-gg-grotto", "gl-gg-store", "gl-gg-clock", "gl-harbour"
 FOLK = {"gg-pearl": dict(of="rc-beachkid", hue=22, light=1.35, h=1.4), "gg-prof": dict(made="plunge", h=2.1, still=True, battle=dict(rig="person", h=58)), "gg-profstuck": dict(made="plunge", h=.95, still=True, crop=.40),
         "gg-boat": dict(made="rowboat", h=1.35), "gg-soap": dict(made="soapcrate", h=1.15), "gl-lampcrab": dict(made="lampcrab", h=1.2, still=True, battle=dict(rig="beast", h=30, left=True)),
-        "gg-keycrab": dict(made="lampcrab:key", fights=True, battle=dict(rig="beast", h=31, left=True)), "gg-soapcrab": dict(made="lampcrab:soap", fights=True, battle=dict(rig="beast", h=30, left=True)), "gg-bigcrab": dict(made="lampcrab:big", fights=True, battle=dict(rig="beast", h=44, left=True)),
+        "gg-keycrab": dict(made="lampcrab:key", fights=True, battle=dict(rig="beast", h=33, left=True)), "gg-soapcrab": dict(made="lampcrab:soap", fights=True, battle=dict(rig="beast", h=30, left=True)), "gg-bigcrab": dict(made="lampcrab:big", fights=True, battle=dict(rig="beast", h=46, left=True)),
         "gg-pot": dict(made="cauldron", h=2, still=True), "gg-wick": dict(made="lampcrab:out", h=.62, still=True), "gg-wicklit": dict(made="lampcrab", h=.62, still=True), "gg-clonk": dict(made="clonk", h=3.1, still=True, battle=dict(rig="beast", h=52)), "gg-clonk2": dict(made="clonk2", h=3.2, still=True), "gg-pup": dict(made="sealpup", h=.85, still=True), "gg-sealmum": dict(made="sealmum", h=1.4, still=True), "gg-bat": dict(made="bat", h=.62, still=True)}
 Q = lambda k: f"quest.gurgle.{k}"
 F = lambda k: f"gurgle.{k}"
