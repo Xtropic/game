@@ -21270,7 +21270,8 @@
           },
           {
            "set": {
-            "humdrum.pardon": true
+            "humdrum.pardon": true,
+            "named.gl-pardon": true
            }
           },
           {
@@ -21341,7 +21342,8 @@
             },
             {
              "set": {
-              "humdrum.pardon": true
+              "humdrum.pardon": true,
+              "named.gl-pardon": true
              }
             },
             {
@@ -21709,6 +21711,12 @@
            "mood": "heroic"
           },
           {
+           "look": {
+            "x": 22,
+            "y": 11
+           }
+          },
+          {
            "say": "",
            "text": "Close up, he smells of thunder and warm bread. He's staring over Lee's head at the silent walls. He stamps, and the island shakes."
           },
@@ -21856,6 +21864,9 @@
              "do": []
             }
            ]
+          },
+          {
+           "look": null
           },
           {
            "mood": ""
@@ -22054,6 +22065,9 @@
            "text": "\"AROOOOOO!\""
           },
           {
+           "fade": "Over the wool meadow..."
+          },
+          {
            "goto": {
             "map": "gl-hd-wool",
             "x": 6,
@@ -22067,6 +22081,9 @@
             "y": 8,
             "fly": true
            }
+          },
+          {
+           "fade": "...through the rainbow..."
           },
           {
            "goto": {
@@ -22084,6 +22101,9 @@
            }
           },
           {
+           "fade": "...round the red peaks..."
+          },
+          {
            "goto": {
             "map": "gl-hd-pipes",
             "x": 38,
@@ -22099,7 +22119,7 @@
            }
           },
           {
-           "fade": "Down, as softly as a feather."
+           "fade": "...and down, as softly as a feather."
           },
           {
            "goto": {
@@ -38135,7 +38155,7 @@
   {
    "map": "gl-hd-hollow",
    "at": [
-    22,
+    18,
     12
    ],
    "when": {
@@ -38153,7 +38173,7 @@
     },
     {
      "hop": {
-      "x": 22,
+      "x": 18,
       "y": 3,
       "fly": true
      }
@@ -38163,7 +38183,7 @@
   {
    "map": "gl-hd-hollow",
    "at": [
-    23,
+    19,
     12
    ],
    "when": {
@@ -38181,7 +38201,7 @@
     },
     {
      "hop": {
-      "x": 23,
+      "x": 19,
       "y": 3,
       "fly": true
      }
@@ -39803,6 +39823,12 @@
      }
     },
     {
+     "look": {
+      "x": 22,
+      "y": 11
+     }
+    },
+    {
      "say": "",
      "text": "They come out into the sunset, and stop. The top of the mountain isn't a point at all. It's a bowl, as wide as a town, full of pink cloud."
     },
@@ -39828,6 +39854,9 @@
     {
      "say": "",
      "text": "Then it roars, and the roar comes down the path like a gale, and Lee and Charlee slide backwards on their feet."
+    },
+    {
+     "look": null
     },
     {
      "say": "rhea",
@@ -57896,6 +57925,12 @@
     }
    },
    {
+    "look": {
+     "x": 22,
+     "y": 13
+    }
+   },
+   {
     "say": "",
     "text": "Bare rock. Hard, clean, shining rock, all the way round."
    },
@@ -57966,6 +58001,9 @@
     "text": "\"Three nights he's been up here on his own, calling. And that little scrap's been down there in the caves, too shy to answer. Until some boy went and taught it to say hullo.\""
    },
    {
+    "look": null
+   },
+   {
     "toast": "The mountain is humming again! Look: something is shining in Thrum's nest."
    },
    {
@@ -58013,18 +58051,35 @@
    },
    {
     "if": {
-     "flag": "chair.nan"
+     "stage": [
+      "g108",
+      "g109",
+      "g110"
+     ]
     },
     "then": [
      {
       "say": "humdrum-zimba",
-      "text": "\"AND LISTEN! IF YOU EVER LIGHT THAT BIG LAMP OF YOURS FOR HELP, WE'LL COME! HIM AS WELL! YOU CAME UP FOR HIM WHEN NOBODY ELSE DID!\""
+      "text": "\"AND LISTEN! THAT BIG LAMP OF YOURS! KEEP IT LIT! IF IT EVER GOES OUT, WE'LL COME AND SEE WHY! HIM AS WELL!\""
      }
     ],
     "else": [
      {
-      "say": "humdrum-zimba",
-      "text": "\"AND LISTEN! IF YOU'RE EVER IN TROUBLE, LIGHT A LAMP! THE BIGGEST YOU'VE GOT! WE'LL COME! HIM AS WELL! YOU CAME UP FOR HIM WHEN NOBODY ELSE DID!\""
+      "if": {
+       "flag": "chair.nan"
+      },
+      "then": [
+       {
+        "say": "humdrum-zimba",
+        "text": "\"AND LISTEN! IF YOU EVER LIGHT THAT BIG LAMP OF YOURS FOR HELP, WE'LL COME! HIM AS WELL! YOU CAME UP FOR HIM WHEN NOBODY ELSE DID!\""
+       }
+      ],
+      "else": [
+       {
+        "say": "humdrum-zimba",
+        "text": "\"AND LISTEN! IF YOU'RE EVER IN TROUBLE, LIGHT A LAMP! THE BIGGEST YOU'VE GOT! WE'LL COME! HIM AS WELL! YOU CAME UP FOR HIM WHEN NOBODY ELSE DID!\""
+       }
+      ]
      }
     ]
    },

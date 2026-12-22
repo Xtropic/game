@@ -736,6 +736,13 @@
   },
   {
    "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "text": "WHEEEEEE!"
+  },
+  {
+   "when": {
     "flag": "humdrum.seen",
     "not": "humdrum.done"
    },
@@ -743,6 +750,17 @@
    "at": [
     14,
     11
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.call32",
+    "not": "humdrum.done"
+   },
+   "text": "The bars are open. Who's in there?",
+   "at": [
+    28,
+    14
    ]
   },
   {

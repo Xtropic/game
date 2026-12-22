@@ -498,7 +498,7 @@ def build(mid, pats):
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
     if city:
         im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region))
-        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), tinted(quilt(H, W, pats.get(turf) or pats["sand"], turf, region), city["grade"].get(turf)) if turf else None)
+        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), tinted(quilt(H, W, pats.get(turf) or pats["sand"], turf, region), city["grade"].get(turf)) * city["cave"].get("turfshade", 1) if turf else None)
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}

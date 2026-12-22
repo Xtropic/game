@@ -1453,7 +1453,7 @@ export class ExploreScene implements Scene, StoryHost {
     const who = [p, ...(boat ? [boat.sprite] : [])].map((o) => ({ o, x: o.x, y: o.y }));
     if (ride) for (const f of this.followers) f.sprite.visible = false; // squeezed in beside him
     if (fly) FUNNY.wind(); else if (how === "bounce") sfx.boing(); else if (how === "slide") sfx.slide(); else if (!ride) sfx.swing();
-    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : fly ? Math.max(0.9, far / 70) : how === "bounce" ? Math.max(0.65, far / 95) : how === "slide" ? Math.max(0.3, far / 135) : Math.max(0.35, far / 90), arc: ride || how === "slide" ? 0 : fly ? 16 : how === "bounce" ? 30 : 9, who, dx, dy, ride: !!ride, fly, done };
+    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : fly ? Math.max(0.9, far / 70) : how === "bounce" ? Math.max(0.65, far / 95) : how === "slide" ? Math.max(0.3, far / 135) : Math.max(0.35, far / 90), arc: ride || how === "slide" ? 0 : fly ? 16 + Math.max(0, far - 200) * 0.12 : how === "bounce" ? 30 : 9, who, dx, dy, ride: !!ride, fly, done };
   }
   /** Walking into something he can shove: after a moment's push it slides one tile, and Lee with it. */
   private shove(ax: number, ay: number, dt: number): void {
@@ -1473,6 +1473,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (e.back && Math.hypot(p.x - s.x, p.y - s.y) < 1.5) this.eye = null;
     return s;
   }
+  /** The view slides to a tile, or back to Lee (the look step). */
+  look(at: { x: number; y: number } | null): void { if (at) this.eye = { x: at.x * TILE, y: at.y * TILE, back: false }; else if (this.eye) this.eye.back = true; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
   roll(who: string, path: [number, number][], solo: boolean, done: () => void): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -1498,7 +1500,8 @@ export class ExploreScene implements Scene, StoryHost {
   private glideOn(dt: number): void {
     const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
     for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
-    if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
+    if (g.fly) { this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + (g.dx < 0 ? -15 : 15); f.sprite.y = this.player.y + (isBeast(f.look) ? 6 : 0); } } // whoever is with him flies too, hanging on beside him
+    else if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
     this.glide = null; if (g.ride) for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; }
     this.lastTile = this.tileKey(); if (g.ride) this.refresh(); if (g.fly) this.beside(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once

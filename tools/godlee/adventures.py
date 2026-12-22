@@ -45,6 +45,7 @@ HOW TO ADD AN ADVENTURE PLACE
        A.chute(m, [(x, y)...], (to x, to y))        a slope he slides down: leaves, snow, a wet root. One way
        m.slippery(m.fill(...))                      ice or wet leaves he slides over until something stops him; stand rocks on it
        *A.ride([(x, y), ...], "<actor id>")         steps: a cart runs along a track with him in it (solo=True: without him)
+       {"look": {"x": 22, "y": 12}}   a step: the view slides there while the scene goes on; {"look": None} slides it back to Lee
        A.ladder("l", m, (x, y), (to x, to y), "Climb down?")    the way back, always there
        A.rest(m, x, y)   a camp fire: everyone well again, game saved       A.fight(...)   a battle, easier early, harder late
        A.aim(m, cond, "What to do next", (x, y))    the goal line and needle: the FIRST whose condition holds. The hint within reach.

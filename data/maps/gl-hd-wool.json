@@ -200,6 +200,13 @@
   },
   {
    "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "text": "WHEEEEEE!"
+  },
+  {
+   "when": {
     "flag": "humdrum.tune",
     "not": "humdrum.done"
    },

@@ -151,6 +151,13 @@
   },
   {
    "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "text": "WHEEEEEE!"
+  },
+  {
+   "when": {
     "flag": "humdrum.mill",
     "not": "humdrum.wedge"
    },
