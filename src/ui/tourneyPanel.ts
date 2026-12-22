@@ -9,6 +9,7 @@ import { critterName } from "../edition/critters";
 import { names, ringsClosing, cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
 import { sfx } from "../audio/music";
 import { GODLEE } from "../edition/edition";
+import { readable, safe, sofa } from "./safe";
 
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -65,6 +66,7 @@ export class TourneyPanel {
   }
 
   private text(s: string, x: number, y: number, size: number, fill: string, bold = false, wrap = 0): Text {
+    if (GODLEE) size = readable(size);
     const t = new Text({ text: s, style: { ...serif(size, fill, bold), ...(wrap ? { wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(size * 1.35) } : {}) } });
     t.x = Math.round(x); t.y = Math.round(y); this.view.addChild(t); return t;
   }
@@ -76,8 +78,8 @@ export class TourneyPanel {
 
   private draw(): void {
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const w = this.w, h = this.h, W = Math.min(760, w - 16), H = Math.min(h > w ? 900 : 560, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
-    const small = W < 560, fs = small ? (device.touch ? 14 : 13) : 15, t = this.t, g = this.game, f = g.flags;
+    const w = this.w, h = this.h, far = GODLEE && sofa() && w > h, m = safe(w, h), W = far ? Math.min(1000, w - 2 * m.x) : Math.min(760, w - 16), H = far ? Math.min(760, h - 2 * m.y) : Math.min(h > w ? 900 : 560, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const small = W < 560, fs = small ? (device.touch ? 14 : 13) : far ? 18 : 15, t = this.t, g = this.game, f = g.flags;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     this.text(t.name, x0 + 16, y0 + 12, fs + 6, "#fff4dc", true);

@@ -297,9 +297,10 @@ export const FOES = {
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
 /** Good timing is what critters reward (Mathew 22 Dec: "make it more than just slightly easier if they have good timing but keep harder with bad timing"):
- *  `guard`: for each critter, a well-timed block lets this share less through. `cheer`: a critter joins in this much harder after its owner's well-timed attack. */
+ *  `guard`: for each critter, a well-timed block lets this share less through. `join`: how much of a critter's join-in is left after its owner's mistimed attack
+ *  (at full strength, one critter made untimed fights easier: critter audit 15b). `ease`: each further critter toughens the foes a little less than the last, so full teams that mistime aren't hopeless. */
 /** `over`: each level a critter stands above Lee counts as this much of another critter, so League champions don't walk through his last battles. */
-export const TANDEM = { hp: 0.36, hit: 0.34, nerve: 0.31, over: 0.035, guard: 0.06, cheer: 0.1 };
+export const TANDEM = { hp: 0.36, hit: 0.34, nerve: 0.31, over: 0.035, guard: 0.06, join: 0.6, ease: 0.8 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 4.5; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
@@ -316,7 +317,7 @@ export function muster(units: Unit[]): number {
   // grow hardier and hit harder for each one (tuned in tests/unit/critterBalance.test.ts)
   const pets = petCount(units); // every equipped critter (Mathew 21 Dec: harder the more are equipped)
   const lee = units.find((u) => u.id === "rhea")?.level ?? Infinity;
-  const pull = pets && pets + TANDEM.over * units.reduce((n, u) => n + (u.side === "ally" && u.bonded && u.species && u.id !== "ash" ? Math.max(0, u.level - lee) : 0), 0);
+  const pull = pets && pets ** TANDEM.ease + TANDEM.over * units.reduce((n, u) => n + (u.side === "ally" && u.bonded && u.species && u.id !== "ash" ? Math.max(0, u.level - lee) : 0), 0);
   if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pull)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pull; }
   const steady = 1 + TANDEM.nerve * pull; // and they hold their nerve longer: the critters' many small hits would otherwise rout them in a round
   if (!foes.length || takers <= MUSTER.base) return 1 / steady;
@@ -399,7 +400,7 @@ function rescue(s: BattleState, c: Unit, by: Unit, ev: BattleEvent[], rng: Rng):
 /** God Lee: after its owner attacks (any attack: a swing, a gadget, the Light), each equipped critter joins in on the
  *  same foe (or the nearest one left) with its own first move that can reach it, at PET_FOLLOW. */
 function petJoin(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, grades: Grade[], ev: BattleEvent[], rng: Rng): void {
-  const cheer = 1 + TANDEM.cheer * (grades.filter(isGood).length / Math.max(1, grades.length)); // well-timed presses fire the critters up
+  const cheer = TANDEM.join + (1 - TANDEM.join) * (grades.filter(isGood).length / Math.max(1, grades.length)); // well-timed presses bring the critters in at full strength
   const sk = book[k]; if (!sk || t.side === u.side || sk.ally || !(sk.dmg || ["finisher", "art", "craft"].includes(sk.kind) || k.startsWith("god."))) return;
   for (const kin of kithsOf(s, u)) {
     if (!kin.species || kin.id === "ash" || s.phase === "won") continue;

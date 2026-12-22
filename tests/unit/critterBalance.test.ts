@@ -69,13 +69,14 @@ describe.skipIf(!GODLEE)("critter balance: equipped critters in tandem", () => {
     const rounds = (rs: { rounds: number }[]) => rs.reduce((a, r) => a + r.rounds, 0) / rs.length;
     const wins = (rs: { win: number }[]) => rs.reduce((a, r) => a + r.win, 0) / rs.length;
     expect(avg(one)).toBeGreaterThan(avg(none) - 0.02); // a critter on Lee costs him nothing
-    expect(rounds(tandem)).toBeGreaterThan(rounds(one)); // and the more critters are equipped, the longer and tougher the fights (Mathew 21 Dec)
+    // (a check that three critters make well-timed fights longer than one does went on 22 Dec: Mathew wants good timing rewarded, so only bad timing has to be harder)
     // Mathew 22 Dec: "make it more than just slightly easier if they have good timing but keep harder with bad timing".
     // Good timing: three critters leave Lee's side clearly healthier (none 74%, three about 87%), in fights that are neither a walkover nor a slog.
     expect(avg(tandem), "three critters, well timed").toBeGreaterThan(avg(none) + 0.1); expect(avg(tandem), "not a walkover").toBeLessThan(avg(none) + 0.16);
     expect(rounds(tandem)).toBeGreaterThan(rounds(none) * 0.9); expect(rounds(tandem)).toBeLessThan(rounds(none) * 1.25);
     // Bad timing: three critters lose more fights than none do (none wins 92%, three about 77%), but not hopelessly
     const lazy = wins(sweep("tandem", "none")); expect(lazy, "three critters, careless").toBeGreaterThan(0.68); expect(lazy, "critters stay harder with bad timing").toBeLessThan(wins(sweep("none", "none")) - 0.08);
+    expect(wins(sweep("one", "none")), "one critter is harder with bad timing too (critter audit 15b)").toBeLessThan(wins(sweep("none", "none")) - 0.04);
     // Mathew 21 Dec, "Make fights harder": sensible play wins nearly always, careless play can lose, at every critter count
     for (const m of ["none", "one", "tandem"] as Mode[]) {
       expect(wins(sweep(m, "mixed")), `${m}, sensible`).toBeGreaterThan(0.9);

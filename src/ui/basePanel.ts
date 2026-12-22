@@ -71,6 +71,7 @@ import { CRITTERS, critterName } from "../edition/critters";
 import { LORE, PET_NAMES, familyLore, kindLore } from "../kith/lore";
 import { FOOD } from "../kith/befriend";
 import { paintedImage } from "../battle/painted";
+import { readable, safe, sofa } from "./safe";
 /** A kind of critter as the player knows it: its Haloria name in God Lee. */
 const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
 /** Lee's map of Haloria for the Kingdom page, loaded the first time it is shown. */
@@ -351,7 +352,7 @@ export class BasePanel {
     if (!st) { // not found yet: a hint of where to look, or what to breed
       y += this.text("???", x, y, fs + 6, "#8a7e68", true).height + 6;
       const sec = SECRETS.find((x) => x.id === sp);
-      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for a rustling spot there (a small star)${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
+      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${new Intl.ListFormat("en-GB").format(where)}. Look for a rustling spot there (a small star)${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
       this.text(hint, x, y, fs - 1, "#bfae8e", false, w); return;
     }
     // its painting, its name, its lore
@@ -559,6 +560,7 @@ export class BasePanel {
   // ---- drawing ----
 
   private text(t: string, x: number, y: number, size: number, fill: string, bold = false, wrap = 0): Text {
+    if (GODLEE) size = readable(size);
     const o = new Text({ text: t, style: { ...serif(size, fill, bold), ...(wrap ? { wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(size * 1.35) } : {}) } });
     o.x = x; o.y = y; this.view.addChild(o); return o;
   }
@@ -612,8 +614,8 @@ export class BasePanel {
     const teachTab: Partial<Record<(typeof ALL_TABS)[number], string>> = { Forge: "gear", Pens: "pens", Train: "training", Roads: "roads" };
     const lesson = teachTab[TABS[this.tab]]; if (lesson) teach(this.host.game, lesson);
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const w = this.w, h = this.h, tall = h > w, W = Math.min(780, w - 16), H = Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
-    const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : 15, g = this.host.game;
+    const w = this.w, h = this.h, tall = h > w, far = GODLEE && sofa() && !tall, m = safe(w, h), W = far ? Math.min(1000, w - 2 * m.x) : Math.min(780, w - 16), H = far ? Math.min(760, h - 2 * m.y) : Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : far ? 18 : 15, g = this.host.game;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // title: what this is
@@ -624,7 +626,7 @@ export class BasePanel {
       const tx = x0 + 12 + (i % perRow) * tw, ty = y0 + 44 + Math.floor(i / perRow) * 40, on = i === this.tab;
       this.view.addChild(new Graphics().roundRect(tx, ty, tw - 6, 34, 5).fill({ color: on ? 0x5a4018 : 0x221a12, alpha: 0.95 }).roundRect(tx, ty, tw - 6, 34, 5).stroke({ color: on ? GOLD : 0x4a3c28, width: on ? 2 : 1 }));
       this.hit(tx, ty, tw - 6, 34, () => { this.tab = i; this.i = 0; this.sub = "list"; });
-      const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
+      const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : far ? 16 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
     });
     const short = h < 520;
     const help = this.text(`${TAB_HELP[TABS[this.tab]]}  (${device.taps ? "The Guide explains" : `${keyFor("guide")}:`} how it all works)`, x0 + 16, y0 + 44 + rowsH + 8, fs, "#fff4dc", false, W - 32);
@@ -638,7 +640,7 @@ export class BasePanel {
     const msgLines = GODLEE ? Math.max(1, Math.ceil(this.msg.length / 105)) : 1, coachOn = GODLEE && !this.f[`coach.${TABS[this.tab]}`] && !!this.coachSteps();
     const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : 46 + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) + (coachOn ? Math.round(fs * 2.8) + 24 : 0) : 0); // a long day report and the Try it box get room of their own
     let body = { x: x0 + 14, y: top, w: W - 28, h: y0 + H - footH - top };
-    let listW = Math.round(small ? Math.min(160, body.w * 0.42) : Math.min(260, body.w * 0.33));
+    let listW = Math.round(small ? Math.min(160, body.w * 0.42) : Math.min(far ? 340 : 260, body.w * 0.33));
     if (this.tab !== this.lastPage) { this.lastPage = this.tab; this.scroller.reset(); }
     this.band = null;
     if (body.w < 480 && tall) { // narrow and upright: the list in a band on top, the page under it across the whole width
