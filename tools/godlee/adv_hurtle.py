@@ -66,9 +66,10 @@ def dress(A, m, spots, seed, *pics, on="o,%*"):
         pic, w, _ = r.choice(bag); put.append((x, y)); m.look["decals"].insert(0, [pic, round(x + r.uniform(-.3, .3), 2), round(y + r.uniform(-.2, .3), 2), round(w * r.uniform(.8, 1.2), 2)])
 
 
-def sky(m, letter, cap, shells=False):
+def sky(m, letter, cap, tint=None, shells=False):
     """The floor of an open-air map: what the ground is, and what grows on top of the cliffs."""
     m.look["turf"] = cap; m.look["shells"] = shells
+    if tint: m.look["turfgrade"] = tint
     for row in m.g:
         for x, c in enumerate(row):
             if c == "o": row[x] = letter
@@ -191,7 +192,7 @@ def build(A):
 
     m.prop("made/toolrack", 8, 15, 2, solid=2); m.prop("made/ropecoil", 9, 26, 1.2, solid=1); m.prop("made/oldcart", 37, 20, 2, solid=2); m.prop("made/bench", 28, 8, 2, solid=2); m.prop("made/ropecoil", 42, 9, 1.2, solid=1); m.prop("made/barrels", 2, 21, 1.8, solid=1)
     m.prop("made/redarch", 37, 18, 6, solid=0); m._cover(37, 18, 38, 18, "L"); m._cover(41, 18, 42, 18, "L"); m.prop("made/pine", 10, 24, 1.7, solid=1); m.prop("made/pine", 3, 9, 1.7, solid=1); m.prop("made/pine", 31, 25, 1.6, solid=1); m.prop("made/pine", 43, 14, 1.7, solid=1)
-    sky(m, "%", "path"); dress(A, m, 44, 2, ("made/pebbles:c8794e", 1.1, 4), ("made/flowers:f4c83a", 1.2, 5), ("made/tuft", .9, 3), ("made/oldrail", 1.8, 1)); dress(A, m, 50, 12, ("made/flowers:f4c83a", 1.2, 3), ("made/pebbles:a8502e", 1.3, 3), ("made/tuft", 1, 3), on="R")
+    sky(m, "%", "sand", [[222, 124, 80], .88, .96]); dress(A, m, 44, 2, ("made/pebbles:c8794e", 1.1, 4), ("made/flowers:f4c83a", 1.2, 5), ("made/tuft", .9, 3), ("made/oldrail", 1.8, 1)); dress(A, m, 50, 12, ("made/flowers:f4c83a", 1.2, 3), ("made/pebbles:a8502e", 1.3, 3), ("made/tuft", 1, 3), on="R")
 
     # ================================================================ 3. The Green Deep
     m = A.cave(GR, "The Copper Falls", 48, 32, (3, 15), dark=None, open=True, face="4fae92", top="3a8a70", tall=2.6, vein="e8935c", bed="4e8474", grade={"cavefloor": [[172, 220, 198], .85, 1.04], "grass": [[112, 176, 96], .5, 1.1]})
@@ -316,7 +317,7 @@ def build(A):
 
     m.prop("made/oldcart", 11, 19, 2, solid=2); m.prop("made/crystal:b07cdc", 13, 17, 1.5, solid=1); m.prop("made/crystal:8a9cf0", 28, 26, 1.7, solid=1); m.prop("made/crystal:e08ac0", 38, 24, 1.6, solid=1)
     m.prop("made/giantcrystal", 9, 27, 4, solid=2); m.prop("made/giantcrystal:f090c8", 41, 25, 3.6, solid=2); [m.items.append(dict(pic="made/lightshaft", x=x, y=y, w=4, dy=0, hang=True)) for x, y in ((4, 20), (28, 26), (40, 24), (25, 7))]
-    sky(m, "o", "path"); dress(A, m, 60, 15, ("made/shards:e8c8ff", 1.6, 3), ("made/shards:f0a0d8", 1.5, 3), ("made/shards:a0b4ff", 1.4, 3), on="R"); dress(A, m, 46, 5, ("made/pebbles:c8a0e0", 1.1, 3), ("made/shards", 1, 5), ("made/shards:e08ac0", .9, 3), ("made/cracks", 1.4, 2), ("made/puddle:c4a8f0", 1.3, 1))
+    sky(m, "o", "sand", [[176, 136, 216], .92, .95]); dress(A, m, 60, 15, ("made/shards:e8c8ff", 1.6, 3), ("made/shards:f0a0d8", 1.5, 3), ("made/shards:a0b4ff", 1.4, 3), on="R"); dress(A, m, 46, 5, ("made/pebbles:c8a0e0", 1.1, 3), ("made/shards", 1, 5), ("made/shards:e08ac0", .9, 3), ("made/cracks", 1.4, 2), ("made/puddle:c4a8f0", 1.3, 1))
 
     # ================================================================ 6. The Weighhouse
     m = A.cave(WE, "The Summit", 44, 30, (3, 20), dark=None, open=True, face="86a4cc", top="6a86b0", tall=1.6)
