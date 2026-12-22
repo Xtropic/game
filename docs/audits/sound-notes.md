@@ -18,7 +18,7 @@ notes a semitone apart ringing together. Nobody has listened to any of it. `src/
 ## For the battle session (not edited here)
 
 - `battleScene.ts` makes no sound of its own when a fight is won or lost. `main.ts` plays it instead, up to 0.3 seconds
-  after the fight ends. It would be sharper in `battleScene.ts`; if it is added there, take the three lines out of `main.ts`.
+  after the fight ends. It would be sharper in `battleScene.ts`; if it is added there, take the matching lines out of `main.ts`.
 - `battleScene.ts` uses `sfx.join` when someone comes into a fight half-way. It is a six-second fanfare in the middle of a
   fight; `sfx.good` or a short bell would fit better.
 
