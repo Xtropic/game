@@ -29,7 +29,7 @@ try {
   let fl = await f();
   if (fl["buddy.rhea"] === "mossy" && !String(fl.party).includes("mossy")) ok("an old save's travelling critter is equipped to Lee and leaves the party"); else fail(`old-save critter not moved: buddy.rhea=${fl["buddy.rhea"]} party=${fl.party}`);
   // Menu > Party: Enter on Rook equips it to Lee (Moss goes back to the kennel)
-  await key("KeyM", 1, 300);
+  await key("KeyM", 1, 300); await key("KeyL", 1, 300); // the menu opens on Quests; Party is the next page
   for (let i = 0; i < 10 && !/^Rook/.test((await text()).split("Menu")[1]?.match(/Rook[^|]*/)?.[0] ?? ""); i++) await key("ArrowDown");
   for (let i = 0; i < 10; i++) { const t = await text(); if (/\| Rook \|/.test(t) && /Rook · |Rook$/.test(t) === false) {} if ((await page.evaluate(() => window.__lull.game.scenes.top.menu.i)) >= 0 && /Personality/.test(t) && /Rook/.test(t.match(/[^|]*Personality[^|]*/)?.[0] ?? "") ) break; await key("ArrowDown"); }
   await key("Enter", 1, 300); fl = await f(); await shot("e1-party-equip");
