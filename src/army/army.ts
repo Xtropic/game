@@ -205,8 +205,8 @@ function nextCell(s: ArmyState, x: number, y: number, tx: number, ty: number): [
 const dist = (a: Company, b: Company): number => Math.hypot(a.x - b.x, a.y - b.y);
 const angDiff = (a: number, b: number): number => { let d = Math.abs(a - b) % (Math.PI * 2); return d > Math.PI ? Math.PI * 2 - d : d; };
 
-/** simple: a good match-up, a bad one, what a company does to those it's touching but not fighting, and the room friends and foes keep (foes stay in reach). */
-const T = { up: 2.3, down: 0.35, spill: 0.3, room: 1.6, foe: 1.1 };
+/** simple: a good match-up, a bad one, what a company does to those it's touching but not fighting, the room friends and foes keep, and how near counts as touching. */
+const T = { up: 2.3, down: 0.35, spill: 0.3, room: 2, foe: 1.4, touch: 1.6 };
 /** Advances the battle by dt seconds. */
 export function tick(s: ArmyState, dt: number, rng: () => number): void {
   if (s.over) return;
@@ -243,7 +243,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     let tx: number | undefined, ty: number | undefined;
     const tgt = c.order.target ? s.cos.find((q) => q.id === c.order.target && q.state === "ok") : undefined;
     if (c.order.kind === "attack" && !tgt) c.order = { kind: "hold" };
-    if (tgt) { const reach = c.kind === "bow" ? KINDS.bow.range - 1 : 1.1; if (dist(c, tgt) > reach) { tx = tgt.x; ty = tgt.y; } else c.facing = Math.atan2(tgt.y - c.y, tgt.x - c.x); }
+    if (tgt) { const reach = c.kind === "bow" ? KINDS.bow.range - 1 : s.def.simple ? T.foe + 0.05 : 1.1; if (dist(c, tgt) > reach) { tx = tgt.x; ty = tgt.y; } else c.facing = Math.atan2(tgt.y - c.y, tgt.x - c.x); }
     else if (c.order.kind === "move" && c.order.to) {
       const via = c.order.via; if (via && Math.hypot(via[0] - c.x, via[1] - c.y) < 0.6) c.order.via = undefined;
       [tx, ty] = c.order.via ?? c.order.to;
@@ -252,7 +252,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     if (tx == null || ty == null) { c.fatigue = Math.max(0, c.fatigue - dt * 0.02); continue; }
     // stop to fight anyone of theirs in contact (melee companies)
     // (God Lee: ours do as they're told, so a company can be pulled out of a bad fight)
-    if (c.kind !== "bow" && !(s.def.simple && c.side === "ours") && live(s).some((o) => o.side !== c.side && !o.hidden && dist(o, c) < 1.15)) continue;
+    if (c.kind !== "bow" && !(s.def.simple && c.side === "ours") && live(s).some((o) => o.side !== c.side && !o.hidden && dist(o, c) < (s.def.simple ? T.foe + 0.1 : 1.15))) continue;
     // a wall or a stream in the way: make for the gate or ford that gives the shortest way round
     if (!clear(s, c.x, c.y, tx, ty)) { const w = nextCell(s, c.x, c.y, tx, ty); if (w) [tx, ty] = w; }
     const ang = Math.atan2(ty - c.y, tx - c.x), here = TER[terrainAt(s, c.x, c.y)];
@@ -275,7 +275,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     for (const b of live(s)) {
       if (b.side === a.side || b.hidden) continue;
       const d = dist(a, b);
-      const melee = d < 1.2, shoot = a.kind === "bow" && !melee && d <= KINDS.bow.range && (!a.order.target || a.order.target === b.id) && (a.engaged <= 0 || a.order.target === b.id);
+      const melee = d < (s.def.simple ? T.touch : 1.2), shoot = a.kind === "bow" && !melee && d <= KINDS.bow.range && (!a.order.target || a.order.target === b.id) && (a.engaged <= 0 || a.order.target === b.id);
       if (!melee && !shoot) continue;
       if (s.def.simple) { // the match-up counts most, then the ground, then the side it comes from
         if (shoot && a.side === "theirs" && working(s, "blind")) continue;
@@ -365,9 +365,9 @@ function sensible(s: ArmyState, dt: number): void {
     if (c.order.kind !== "hold" || c.pending || (s.def.coach && c.side === "theirs")) continue; // scarecrows don't go anywhere
     const foes = live(s, c.side === "ours" ? "theirs" : "ours"), bow = c.kind === "bow";
     // ours look after themselves close by; theirs come looking, and more of them as the day goes on
-    const reach = c.order.dig ? (bow ? KINDS.bow.range : 1.2) : c.side === "ours" ? (bow ? KINDS.bow.range : 3.5) : s.def.attack && (s.t < 25 || s.nudge < Infinity) ? 5.5 : 99;
+    const reach = c.order.dig ? (bow ? KINDS.bow.range : T.touch) : c.side === "ours" ? (bow ? KINDS.bow.range : 3.5) : s.def.attack && (s.t < 25 || s.nudge < Infinity) ? 5.5 : 99;
     const best = foes.map((o) => ({ o, d: dist(o, c) })).filter((q) => q.d < reach).sort((a, b) => a.d - 3 * matchUp(c.kind, a.o.kind) * (c.side === "theirs" ? 1 : 0) - (b.d - 3 * matchUp(c.kind, b.o.kind) * (c.side === "theirs" ? 1 : 0)))[0];
-    if (best && !(c.order.dig && best.d > 1.2)) c.order = { kind: "attack", target: best.o.id };
+    if (best && !(c.order.dig && best.d > T.touch)) c.order = { kind: "attack", target: best.o.id };
   }
   if (s.def.attack && !s.def.coach && s.t > s.nudge) { s.nudge = s.t + 15; s.log.push("They won't come to you. Send someone at them!"); }
   for (const side of ["ours", "theirs"] as const) {

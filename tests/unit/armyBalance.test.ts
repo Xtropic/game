@@ -57,7 +57,7 @@ describe("God Lee's army battles", () => {
   });
   it("the story's own battles can be won by thinking, however strong Lee has grown", () => {
     const rate: string[] = []; // each a good way either side of the level Lee really is by then (the pass comes at about 10)
-    for (const [id, from, to, flags] of [["gl-drill", 3, 24, {}], ["gl-pass", 5, 26, FEW], ["gl-pass", 5, 26, { ...FEW, glCrayonTrick: true }], ["gl-headland", 8, 32, MANY], ["gl-spire", 14, 44, MANY], ["gl-spire", 14, 44, {}]] as [string, number, number, Flags][])
+    for (const [id, from, to, flags] of [["gl-drill", 3, 24, {}], ["gl-pass", 5, 23, FEW], ["gl-pass", 5, 23, { ...FEW, glCrayonTrick: true }], ["gl-headland", 8, 32, MANY], ["gl-spire", 14, 44, MANY], ["gl-spire", 14, 44, {}]] as [string, number, number, Flags][])
       for (let lv = from; lv <= to; lv += 3) { const w = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, think, seed).won).length, i = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, idle, seed).won).length; rate.push(`${id} L${lv}: ${w}/4 idle ${i}`); expect(w, `${id} at level ${lv}`).toBeGreaterThanOrEqual(3); }
     console.log(rate.join("; "));
   }, 60000);

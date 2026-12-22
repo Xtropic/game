@@ -88,10 +88,14 @@ export class LeeArmyScene extends ArmyScene {
   }
 
   // ---------------- input ----------------
+  /** Who a spot on the field means: in a crowd, someone to attack before one of ours, once a company is picked. */
+  private aim(x: number, y: number): Company | undefined {
+    const me = live(this.s, "ours").some((c) => c.id === this.sel), far = (q: Company) => Math.hypot(q.x - x, q.y - y);
+    return live(this.s).filter((q) => far(q) < (q.side === "theirs" ? 2.1 : 1.5)).sort((a, b) => far(a) - far(b) + (me ? (a.side === "ours" ? 0.8 : 0) - (b.side === "ours" ? 0.8 : 0) : 0))[0];
+  }
   /** A tap, or A on the cursor: pick one of ours, attack one of theirs, or go to the spot. */
   private order(x: number, y: number): void {
-    const s = this.s, near = (r: number, side?: "ours" | "theirs") => live(s, side).map((c) => ({ c, d: Math.hypot(c.x - x, c.y - y) })).filter((q) => q.d < r).sort((a, b) => a.d - b.d)[0]?.c;
-    const hit = near(1.5) ?? near(2.1, "theirs");
+    const s = this.s, hit = this.aim(x, y);
     if (hit?.side === "ours") { if (hit.id === this.sel) this.dig(); else { this.sel = hit.id; sfx.bump(); } return; }
     const me = live(s, "ours").find((c) => c.id === this.sel);
     if (!me) { this.shout("Pick one of your blue companies first", 0xffffff); sfx.bump(); return; }
@@ -307,7 +311,7 @@ export class LeeArmyScene extends ArmyScene {
   }
 
   private drawCursor(o: Graphics, now: number, me?: Company): void {
-    const { c } = this.box, x = this.cur.x * c, y = this.cur.y * c, r = c * 0.75, near = live(this.s).map((q) => ({ q, d: Math.hypot(q.x - this.cur.x, q.y - this.cur.y) })).filter((q) => q.d < (q.q.side === "theirs" ? 2.1 : 1.5)).sort((a, b) => a.d - b.d)[0]?.q;
+    const { c } = this.box, x = this.cur.x * c, y = this.cur.y * c, r = c * 0.75, near = this.aim(this.cur.x, this.cur.y);
     const t = terrainAt(this.s, this.cur.x, this.cur.y), no = !near && (t === "wall" || t === "water"), m = me && near?.side === "theirs" ? matchUp(me.kind, near.kind) : 0;
     const say = near ? near.side === "ours" ? (near.id === this.sel ? "Dig in here" : "Pick them") : !me ? near.name : m > 0 ? `Attack! ${KIND_WORD[me.kind]} beat ${KIND_WORD[near.kind].toLowerCase()}` : m < 0 ? `Careful! ${KIND_WORD[near.kind]} beat ${KIND_WORD[me.kind].toLowerCase()}` : "Attack: a fair fight"
       : no ? "Can't go there" : t === "hill" ? "Go here: high ground, safer" : t === "woods" ? "Go here: cover from arrows" : t === "ford" ? "Go here: slow, and easy to hit" : t === "gate" ? "Go here: a good spot to hold" : "Go here";
