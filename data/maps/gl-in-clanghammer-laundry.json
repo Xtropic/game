@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-clanghammer-laundry",
+ "name": "The Great Laundry",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "########",
+  "#ww_w_x#",
+  "#______#",
+  "#_ss___#",
+  "#______#",
+  "#x___m_#",
+  "####e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 5
+  }
+ ]
+}

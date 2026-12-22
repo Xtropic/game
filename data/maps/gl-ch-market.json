@@ -1,0 +1,63 @@
+{
+ "id": "gl-ch-market",
+ "name": "Pipe Alley and the Steam Market",
+ "music": "caves",
+ "legend": {
+  "-": "water",
+  ".": "path",
+  ":": "cobble",
+  "H": "roof",
+  "L": "stall",
+  "O": "boiler",
+  "R": "rock",
+  "_": "plank",
+  "d": "door",
+  "e": "exit",
+  "h": "wall",
+  "s": "steps"
+ },
+ "rows": [
+  "RRRRReeRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRssRRRRRRRRRRRRRRRRssRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRssRRRRRRRRRRRRRRRRssRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRssRRRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRR::::::::::::::::::::..:::::RRRR::::::::RRRRRR",
+  "RRR::::::::::::::::::::..::::LRRRR:LLLL:::RRRRRR",
+  "RRR:::::HHH:HHHH:HHH:O:..::LL:RRRR:LLLL:::RRRRRR",
+  "RRR:L:::HHH:HHHH:HHH:::..:::::RRRR::::::::RRRRRR",
+  "RRR:::::dhh:hhdh:dhh:::..:::::RRRR::::::::RRRRRR",
+  "RRR:.....................::::::::::LL:::::LL:RRR",
+  "RRRLL::::::::::::::::::..:L::::::::::::::::::RRR",
+  "RRR:::::::::O::::::LL::..::::::LL::::::::::::RRR",
+  "RRRHHHH:HHHH:HHH:HHHHRR..::::::::::::::::::::RRR",
+  "RRRHHHH:HHHH:HHH:HHHHRR..:LL:::::::::::LL:LL:RRR",
+  "RRRhhdh:hhdh:dhh:hdhhRR..::::::HHHHHHH:::::::RRR",
+  "RRR:.....................O:::::HHHHHHH:::::::RRR",
+  "RRR::::::::::::::::::RR..::::L:hhhdhhhL::::O:RRR",
+  "RRR::O:::::L::::::L::RR..:::::::::::L::::::::RRR",
+  "RRRHHH:HHHH::HHHH::::RR..:LLLL:::::::::LLLL::RRR",
+  "RRRHHH:HHHH::HHHHL:::RR........................e",
+  "RRRdhh:hhdh::hhdh::::RR........................e",
+  "RRR::::::::::::::::::RR..:::::::::O::::::::::RRR",
+  "RRR::::::::::::::::::RR..::::::::::::::::LL::RRR",
+  "RRR:::::HHHHHHH::::::::..::LL:LL:LL:LL:LL::::RRR",
+  "RRRO::::HHHHHHH::::::::..L:::::::::::::::::LRRRR",
+  "RRR:::::hhhhdhh:::::::L..:::::::::::::::::::RRRR",
+  "RRR----_:::::::::::LL::..:::::::::::::L:::::RRRR",
+  "RRR----_____________:::.LHHHH:LHHH:HHHH:LLLLRRRR",
+  "RRR----_:-----__----:O:..HHHH::HHH:HHHH:LLLLRRRR",
+  "RRR----_:-----__----:::..hhdh::dhh:hhdh::::::RRR",
+  "RRR::::_:-----__----:::..:::::::::::::L:::::eRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 23,
+   "y": 3
+  }
+ ]
+}

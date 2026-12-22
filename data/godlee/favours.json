@@ -800,6 +800,53 @@
   ],
   "story": true
  },
+ "chpies": {
+  "name": "Mr Crumble",
+  "where": "The Upper Crust",
+  "steps": [
+   "Ask Ma Suds on the Cliff Terraces for something to keep the pies hot.",
+   "Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+  ],
+  "city": true
+ },
+ "chtrolley": {
+  "name": "Dot Sprocket, inventor (aged nine)",
+  "where": "The Hammer Yards",
+  "steps": [
+   "Catch Trundle the tea trolley. It was last seen by the big hammer in the Hammer Yards.",
+   "Trundle has gone to the Steam Market. Follow the smell of tea.",
+   "Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge."
+  ],
+  "city": true
+ },
+ "chcrane": {
+  "name": "Hob the crane driver",
+  "where": "The Hammer Yards",
+  "steps": [
+   "Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Barnaby Nut, in the Steam Market).",
+   "Take everything back to Hob, by the cranes in the Hammer Yards."
+  ],
+  "city": true
+ },
+ "chknock": {
+  "name": "Wick the lamplighter",
+  "where": "Wick's Lamp Room",
+  "steps": [
+   "Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge).",
+   "Look at the pipes behind the lamp on the third ledge of the Cliff Terraces, on the right."
+  ],
+  "city": true
+ },
+ "chhen": {
+  "name": "Under-foreman Crisp",
+  "where": "The Hammer Yards",
+  "steps": [
+   "Look in the Whistle House, over the bridge from the big hammer.",
+   "Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces).",
+   "Tell Brenda. She's in the Whistle House, in the Hammer Yards."
+  ],
+  "city": true
+ },
  "csthief": {
   "name": "Choden the hat-maker",
   "where": "The Market Steps",

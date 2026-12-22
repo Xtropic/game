@@ -1,0 +1,35 @@
+{
+ "id": "gl-in-clanghammer-dentist",
+ "name": "The House of Useful Noises",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#kk_xx#",
+  "#_____#",
+  "#_tt__#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 4
+  }
+ ]
+}

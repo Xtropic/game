@@ -605,5 +605,15 @@
   "file": "cs-dema.webp",
   "rig": "person",
   "h": 54
+ },
+ "ch-wick": {
+  "file": "ch-wick.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "ch-hob": {
+  "file": "ch-hob.webp",
+  "rig": "person",
+  "h": 54
  }
 }

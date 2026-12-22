@@ -2,7 +2,7 @@
 
   cut(spec)      a building or stall cut-out, changed so no two are the same: "cloudspire/cut_house1|wall=e8c890,hue=40,storey=1,flip=1"
                    wall  tints the pale walls     hue  turns the painted red bands, doors and awnings (degrees)
-                   roof  tints the top third      storey  adds a floor       flip  mirrors it
+                   slate turns orange tiles this colour; roof  tints the top third      storey  adds a floor       flip  mirrors it
   made(name)     things painted here in code: sky-boats, washing lines, dye vats, shrines, lanterns, bunting...
   under(...)     what lies on the ground: cliff faces under the land's edge, stair treads, lower terraces in shade
   people(...)    townsfolk: existing painted figures in new clothes
@@ -54,6 +54,7 @@ def cut(spec):
         if "stall" in name: red = np.maximum(red, np.arange(h)[:, None] < h * .30)
         red = ndi.gaussian_filter(red * np.clip((sat - .35) / .15, 0, 1), .8)[..., None]; rgb = rgb + (_hue(rgb, float(o["hue"])) - rgb) * red
     if "wall" in o: rgb = np.where(top & (name.startswith("cloudspire/cut_h") or name == "init/init_wide"), rgb, rgb * (1 - pale) + rgb * _hex(o["wall"]) / 235 * pale)
+    if "slate" in o: r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; k = np.clip((sat - .45) / .15, 0, 1) * (r - b > 60) * ((np.arange(h) < h * .60)[:, None] | (r > 200) & (np.arange(h) < h * .82)[:, None]); k = ndi.gaussian_filter(k.astype(np.float32), .8)[..., None]; rgb = rgb * (1 - k) + rgb.max(-1, keepdims=True) * _hex(o["slate"]) / 200 * k  # orange roof tiles become slates of this colour
     if "roof" in o: rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
@@ -296,6 +297,11 @@ def under(im, raw, city, A, PX, rock):
     big = np.pad(sky, A, mode="edge"); mask = np.asarray(Image.fromarray((~big).astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
     wob = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 3); wob = np.asarray(Image.fromarray((wob / wob.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
     land = blur(mask, PX * .12) + wob * .05 > .5
+    if sky.any() and city.get("drop") == "cliff":  # looking down into a gorge: ledge under ledge, bluer as it goes, and a thread of river at the bottom
+        g = ndi.gaussian_filter(np.random.default_rng(8).standard_normal((H // 24 + 2, W // 24 + 2)), (PX / 24 * 1.1, PX / 24 * 2.4)); n = np.asarray(Image.fromarray(((g - g.min()) / (g.max() - g.min())).astype(np.float32)).resize((W, H), Image.BICUBIC)); down = 1 - np.abs(n - .5) * 2
+        band = down * 7 + wob * .10; step = np.floor(band) / 7; f = band - np.floor(band); fog = np.array([96, 116, 146], np.float32); rock_ = np.array([92, 86, 96], np.float32)
+        deep = (rock_ * (1 - step[..., None]) + fog * step[..., None]) * (.62 + .22 * step + .16 * np.clip(f * 3, 0, 1) - .10 * np.exp(-f * 14))[..., None] + (np.exp(-((f - .07) / .03) ** 2) * 9)[..., None] + (a.mean(-1, keepdims=True) - a.mean()) * .22
+        stream = np.exp(-((n - .5) / .022) ** 2)[..., None]; a = np.where(land[..., None], a, deep * (1 - stream * .8) + np.array([140, 186, 204]) * stream * .8)
     if sky.any() and city.get("cliff", 2.2):
         depth = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)  # how far below the land's lower edge each pixel is, straight down
         for y in range(H): run = np.where(land[y], 0, run + 1); depth[y] = run

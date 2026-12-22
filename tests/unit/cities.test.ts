@@ -111,3 +111,16 @@ describe("Cloudspire is a city", () => {
     expect(c.rooms.length).toBeGreaterThanOrEqual(12); expect(c.people.length).toBeGreaterThanOrEqual(35); expect(c.finds.length).toBeGreaterThanOrEqual(25); expect(c.quests.length).toBeGreaterThanOrEqual(4);
   });
 });
+
+describe("Clanghammer is a city", () => {
+  const c = CITIES.find((c) => c.id === "clanghammer")!;
+  it("is as big and as full as Mathew asked", () => {
+    expect(c.maps.length).toBe(4); for (const m of c.maps) expect(MAPS[m].rows.length * MAPS[m].rows[0].length).toBeGreaterThanOrEqual(48 * 34);
+    expect(c.rooms.length).toBeGreaterThanOrEqual(12); expect(c.people.length).toBeGreaterThanOrEqual(35); expect(c.finds.length).toBeGreaterThanOrEqual(25); expect(c.quests.length).toBeGreaterThanOrEqual(4);
+  });
+  it("stands on rock over a gorge, never on clouds, and says nothing of what is to come", () => {
+    for (const m of [...c.maps, ...c.from]) expect(Object.values(MAPS[m].legend), m).not.toContain("cloud");
+    const said = JSON.stringify(story.actors.filter((a) => c.maps.includes(a.map) || c.rooms.includes(a.map))); expect(said).not.toMatch(/Kade|Skye|Umbrax|betray|Christmas/i);
+  });
+  it("both banks of the canal can be walked, over the lock gate", () => { const seen = walk("gl-lowerworks", [15, 2]); expect(seen.has("28,16")).toBe(true); expect(seen.has("30,17")).toBe(true); });
+});

@@ -1,0 +1,39 @@
+{
+ "id": "gl-in-clanghammer-museum",
+ "name": "The Museum of Things That Nearly Worked",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#kk_x_kk#",
+  "#_______#",
+  "#_t___t_#",
+  "#_______#",
+  "#x__w__x#",
+  "#_______#",
+  "#_t___t_#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 8
+  }
+ ]
+}

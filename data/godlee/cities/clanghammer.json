@@ -1,0 +1,201 @@
+{
+ "id": "clanghammer",
+ "name": "Clanghammer",
+ "land": "clanghammer",
+ "maps": [
+  "gl-ch-yards",
+  "gl-ch-market",
+  "gl-ch-terraces",
+  "gl-ch-old"
+ ],
+ "rooms": [
+  "gl-in-clanghammer-canteen",
+  "gl-in-clanghammer-forge",
+  "gl-in-clanghammer-whistle",
+  "gl-in-clanghammer-patterns",
+  "gl-in-clanghammer-kettle",
+  "gl-in-clanghammer-clocks",
+  "gl-in-clanghammer-pies",
+  "gl-in-clanghammer-lampshop",
+  "gl-in-clanghammer-baths",
+  "gl-in-clanghammer-dentist",
+  "gl-in-clanghammer-school",
+  "gl-in-clanghammer-pigeons",
+  "gl-in-clanghammer-laundry",
+  "gl-in-clanghammer-inn",
+  "gl-in-clanghammer-nine",
+  "gl-in-clanghammer-allotment",
+  "gl-in-clanghammer-museum",
+  "gl-in-clanghammer-lamproom",
+  "gl-in-clanghammer-tinker",
+  "gl-in-clanghammer-mushrooms"
+ ],
+ "hats": [
+  {
+   "id": "ch-scuttle",
+   "name": "A very small coal scuttle",
+   "from": "Clanghammer, the Hammer Yards, behind the coal"
+  },
+  {
+   "id": "ch-funnel",
+   "name": "A copper funnel with a chin strap",
+   "from": "Clanghammer, Pipe Alley, at the end of a dead end"
+  },
+  {
+   "id": "ch-hardhat",
+   "name": "A hard hat made for a hen",
+   "from": "Clanghammer, eleven lunches"
+  }
+ ],
+ "quests": [
+  {
+   "id": "chpies",
+   "name": "Hot pies, cold tunnels",
+   "giver": "clanghammer-piemaker",
+   "steps": [
+    "Ask Ma Suds on the Cliff Terraces for something to keep the pies hot.",
+    "Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+   ]
+  },
+  {
+   "id": "chtrolley",
+   "name": "The trolley that wouldn't stop",
+   "giver": "clanghammer-dot",
+   "steps": [
+    "Catch Trundle the tea trolley. It was last seen by the big hammer in the Hammer Yards.",
+    "Trundle has gone to the Steam Market. Follow the smell of tea.",
+    "Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge."
+   ]
+  },
+  {
+   "id": "chcrane",
+   "name": "Big Marigold won't lift",
+   "giver": "clanghammer-hob",
+   "steps": [
+    "Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Barnaby Nut, in the Steam Market).",
+    "Take everything back to Hob, by the cranes in the Hammer Yards."
+   ]
+  },
+  {
+   "id": "chknock",
+   "name": "Something is knocking",
+   "giver": "clanghammer-wick",
+   "steps": [
+    "Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge).",
+    "Look at the pipes behind the lamp on the third ledge of the Cliff Terraces, on the right."
+   ]
+  },
+  {
+   "id": "chhen",
+   "name": "Eleven lunches",
+   "giver": "clanghammer-foreman",
+   "steps": [
+    "Look in the Whistle House, over the bridge from the big hammer.",
+    "Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces).",
+    "Tell Brenda. She's in the Whistle House, in the Hammer Yards."
+   ]
+  }
+ ],
+ "finds": [
+  "hat.ch-scuttle",
+  "found.clanghammer.heaps",
+  "found.clanghammer.quay",
+  "found.clanghammer.spout",
+  "found.clanghammer.underarm",
+  "found.clanghammer.chimneyfoot",
+  "found.clanghammer.spareparts",
+  "hat.ch-funnel",
+  "found.clanghammer.backrow",
+  "found.clanghammer.organback",
+  "found.clanghammer.poolside",
+  "found.clanghammer.kettlespout",
+  "found.clanghammer.crumbs",
+  "found.clanghammer.woodlouse",
+  "found.clanghammer.teacup",
+  "found.clanghammer.edge",
+  "found.clanghammer.topcorner",
+  "found.clanghammer.beans",
+  "found.clanghammer.gap",
+  "found.clanghammer.ledgeback",
+  "found.clanghammer.understair",
+  "found.clanghammer.marrow",
+  "found.clanghammer.nest",
+  "city.bess.done",
+  "found.clanghammer.grotto",
+  "found.clanghammer.landing",
+  "found.clanghammer.farbank",
+  "found.clanghammer.wheelfoot",
+  "found.clanghammer.boneyard",
+  "found.clanghammer.southhole",
+  "found.clanghammer.showcase"
+ ],
+ "people": [
+  "clanghammer-gate",
+  "clanghammer-smith",
+  "clanghammer-hammerer",
+  "clanghammer-carter",
+  "clanghammer-carter2",
+  "clanghammer-rigger",
+  "clanghammer-edge",
+  "clanghammer-sweep",
+  "clanghammer-ingot",
+  "clanghammer-canteen",
+  "clanghammer-eater",
+  "clanghammer-forgehand",
+  "clanghammer-forgeboy",
+  "clanghammer-patterner",
+  "clanghammer-plumber",
+  "clanghammer-lost",
+  "clanghammer-teaurn",
+  "clanghammer-nuts",
+  "clanghammer-rusty",
+  "clanghammer-organist",
+  "clanghammer-twin1",
+  "clanghammer-twin2",
+  "clanghammer-statuefan",
+  "clanghammer-bather",
+  "clanghammer-rubber",
+  "clanghammer-kettle",
+  "clanghammer-poet",
+  "clanghammer-clocker",
+  "clanghammer-clockgirl",
+  "clanghammer-piemaker",
+  "clanghammer-lamper",
+  "clanghammer-bathman",
+  "clanghammer-noises",
+  "clanghammer-liftman",
+  "clanghammer-washer",
+  "clanghammer-kiddo",
+  "clanghammer-telescope",
+  "clanghammer-postie",
+  "clanghammer-coalman",
+  "clanghammer-singer",
+  "clanghammer-planter",
+  "clanghammer-sitter",
+  "clanghammer-teacher",
+  "clanghammer-pupil",
+  "clanghammer-pigeons",
+  "clanghammer-laundress",
+  "clanghammer-innkeep",
+  "clanghammer-ninegran",
+  "clanghammer-leek",
+  "clanghammer-miner",
+  "clanghammer-digger",
+  "clanghammer-wheeler",
+  "clanghammer-fishy",
+  "clanghammer-echo",
+  "clanghammer-lampgirl",
+  "clanghammer-sleeper",
+  "clanghammer-curator",
+  "clanghammer-visitor",
+  "clanghammer-mushroomer",
+  "clanghammer-dot",
+  "clanghammer-hob",
+  "clanghammer-wick",
+  "clanghammer-foreman"
+ ],
+ "from": [
+  "gl-clanghammer",
+  "gl-lowerworks"
+ ]
+}
