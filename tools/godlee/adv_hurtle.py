@@ -164,7 +164,7 @@ def build(A):
     r = Rails(A, m); a = r.lay((14, 14), (18, 14)); e = r.lay((18, 14), (18, 7), (20, 7)); b = r.lay((18, 14), (25, 14)); f = r.lay((25, 14), (25, 21)); g = r.lay((25, 14), (35, 14), gap=[(x, 14) for x in range(29, 33)]); z = r.lay((3, 6), (13, 6))
     r.fork((18, 14), F("la.p"), "w", "n", "e"); r.fork((25, 14), F("la.q"), "w", "s", "e"); r.draw(); D, E_, F_, G_ = (14, 14), (20, 7), (25, 21), (35, 14); doff, eoff, foff, goff = (13, 13), (21, 8), (25, 23), (37, 14); m.fill(11, 12, 13, 14, "o"); m.fill(35, 15, 38, 16, "o"); m.fill(36, 13, 38, 14, "o"); m.fill(20, 8, 22, 9, "o"); m.fill(24, 22, 27, 24, "o")
     RIDE[LA] = (a + b[1:] + g[1:])[::-1]; lamp(m, (7, 9), (24, 5), (23, 26)); [m.items.append(dict(pic="made/tunnel", x=x, y=6, w=2, dy=.25)) for x in (1.9, 12.1)]
-    lever(m, "lever1", 12, 11, "la.p", "The first points swing: up to the lamp store.", "The first points swing: straight on down the line."); lever(m, "lever2", 23, 8, "la.q", "The far points swing: down to the old stables.", "The far points swing: straight on, over the river, and hold on!")
+    lever(m, "lever1", 12, 11, "la.p", "The first points swing: up to the lamp store.", "The first points swing: straight on down the line."); lever(m, "lever2", 23, 8, "la.q", "The far points swing: down to the ponies' stop.", "The far points swing: straight on, over the river, and hold on!")
     zoom1 = zoom(m, "lamps", z, ["HELLOOOO! I'm MAGNUS! Pleased to MEET y—", "*...and he's gone. The canyon says \"eet y, eet y, eet y\" for quite a long time.", "L:Hello! Um. Goodbye!"])
     A.zone(m, (4, 7, 11, 14), {"not": F("zoom1")}, [sett(**{F("zoom1"): True}), *zoom1])
     cart(m, "lcart", "la.c", [D, E_, F_, G_], [
@@ -183,7 +183,7 @@ def build(A):
     A.loose(m, 2, 12, 1, "joan", ["*Charlee pushes his nose between the stones and sneezes out a cloud of dust.", "L:There's a hole behind here!"]); m.fill(1, 12, 1, 12, "o"); A.find("joanbox", LA, 1, 12, ["*A lunch tin. LITTLE JOAN, HANDS OFF. In it: a very old jam tart that nobody should ever eat, and thirty coins for the summer fair.", "*Charlee is quite sure that somebody should eat it."], 30)
     winnie(m, 8, 23, A.lines(W, [iff({"not": F("w2")}, A.lines(W, ["Bing bong! This is the Red Canyon. Change here for the Red Canyon.", "L:How did you get here before us?", "*Winnie taps a tiny door marked STAFF ONLY, and says nothing.", sett(**{F("w2"): True})])), "There are TWO sets of points on this line. The near lever's up there. The far one's in the lamp store, at the end of the first track.", "So you'll have to go the wrong way first. I like that about railways."]))
     way(m, [(5, 28), (6, 28)], (HA, 31, 5), "down", more={"ha.c": 2}); m.fill(5, 27, 6, 27, "o"); way(m, [(39, 0), (40, 0)], (GR, 3, 15), "right", leave=[iff({"not": Q(3)}, [sett(**{Q(3): True})])])
-    A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("la.c"): 3}}, "You're across! Follow the path up.", (39, 1)); A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("la.c"): 2}}, "The old stables. Have a look round, then ride back.", F_)
+    A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("la.c"): 3}}, "You're across! Follow the path up.", (39, 1)); A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("la.c"): 2}}, "The old ponies' stop. Have a look round, then ride back.", F_)
     A.aim(m, {"flag": [Q(1), F("la.q")], "not": F("done"), "atLeast": {F("la.c"): 1}}, "The far points are set. Ride back to the start.", E_); A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("la.c"): 1}}, "The far points lever is in here. Pull it!", (23, 8))
     A.aim(m, {"flag": [Q(1), F("la.p"), F("la.q")], "not": F("done")}, "Both points are set for straight on. Ride the cart!", D); A.aim(m, {"flag": [Q(1), F("la.q")], "not": F("done")}, "Now pull the near lever too, so the cart goes straight on.", (12, 11)); A.aim(m, {"flag": Q(1), "not": F("done")}, "Ride the cart, and see where the track goes.", D)
 
@@ -251,7 +251,7 @@ def build(A):
     A.rest(m, 32, 20, "*An old miners' tea room, with a kettle on the fire. Lee and Charlee warm their toes and their paws, and Winnie sells them both a biscuit.")
     m.prop("made/teatable", 34, 19, 2.6, solid=2); m.prop("made/crates", 40, 24, 2, solid=2); m.prop("made/barrels", 29, 27, 1.8, solid=1); [m.prop("made/crystal:8fb8f0", x, y, 1.7, solid=1) or m.light(x, y, 3, "8fb8f0") for x, y in ((4, 28), (41, 19), (5, 5))]
     A.shoved("block", m, 34, 24, "hs-block", (37, 20), ["*The stone block drops onto the plate. Under the grass something heavy rolls over, and the gate on the path slides up.", "L:Every door in here is worked by weight. Whoever built this place really, REALLY liked weighing things."], name="A stone block", hint="Push it onto the square plate: walk into it, and keep walking.")
-    A.gate(m, 37, 12, 2, "wheel", shut={"not": "set.hurtle-block"}); A.thing("stonedoor", WH, 37, 12, "A heavy gate", ["*No handle and no lock. A chain runs down the wall and under the floor, towards a square plate."], when={"not": "set.hurtle-block"})
+    m.decal("made/weightplate", 36.95, 20, 1.1); A.gate(m, 37, 12, 2, "wheel", shut={"not": "set.hurtle-block"}); A.thing("stonedoor", WH, 37, 12, "A heavy gate", ["*No handle and no lock. A chain runs down the wall and under the floor, towards a square plate."], when={"not": "set.hurtle-block"})
     A.thing("wheel", WH, 19, 22, "The great wheel", ["*It's taller than a house, and it's been turning since before Granny was born.", "L:The water falls into the buckets on one side, and that side gets heavier, so down it goes. Then the next bucket fills. Round and round and round.", "*Charlee watches it for a while, and has to sit down."]); m.fill(16, 22, 19, 23, "o"); m._cover(19, 22, 19, 22, "L")
     A.find("nest", WH, 5, 23, ["*A few tickets have dropped out of the nest. ADMIT ONE. ADMIT ONE. ADMIT ONE. And a handful of coins, still warm."], 35); A.find("lifttop", WH, 14, 4, ["*A biscuit tin on a high ledge. No biscuits. Two honey salves, and a note: \"BISCUITS MOVED, BECAUSE OF KEITH.\""], ["salve", "salve"])
     A.loose(m, 43, 22, 1, "tea", ["*Loose stones. Behind them, something smells wonderful.", "L:Good nose, Charlee."]); m.fill(44, 22, 44, 23, "o"); A.find("teatin", WH, 44, 23, ["*The secret biscuits! They're thirty years old. They're harder than the cliff. But the tin is full of wages."], 60)
@@ -364,6 +364,7 @@ def build(A):
     for i, mid_ in enumerate((WE, GL, WH, GR, LA, HA)):
         w = RIDE[mid_]; ex = A.thing(f"ride{i}", mid_, *w[0], "The Express", [], look="hs-express", when={"flag": F("grand")}); ex.pop("talk")
         home += ([goto(mid_, *w[0], "down")] if i else []) + [toast(CRY[mid_]), hop(w[0]), {"ride": dict(who=f"hurtle-ride{i}", path=[list(p) for p in w], **leap(w))}] + ([{"sfx": "splash"}] if mid_ == GR else [])
+    for mid_ in RIDE: A.maps[mid_].aims.insert(0, dict(when={"flag": F("grand")}, text="Hold on to your hat! And your dog!"))
     S["hurtle.home"] = home + [sett(**{F("grand"): 0}), goto(HA, 20, 19, "down")]
 
     # the way in: a stair beside the great engine hall, up into the hills
@@ -553,6 +554,8 @@ def art(A):
         for x in (.3, 3.1): bar(im, (x, .04), (x, 2.08), .14, IRON, k)
     @thing(1.8, 1.2)
     def bigplate(im, d, k, _="1"): box(im, .02, .04, 1.78, 1.16, (122, 118, 126), k, .08, .75, 1.15); q = ImageDraw.Draw(im); [q.line((x * k, .14 * k, (x + .16) * k, 1.06 * k), fill=(232, 178, 62), width=13) for x in (.2, .55, .9, 1.25, 1.5)]
+    @thing(1.1, 1)
+    def weightplate(im, d, k, _="1"): box(im, .04, .06, 1.06, .95, (150, 142, 138), k, .08, .75, 1.15); q = ImageDraw.Draw(im); q.rounded_rectangle((.18 * k, .18 * k, .92 * k, .83 * k), 18, outline=(232, 178, 62), width=11); words(im, k, "1", .55, .28, .4, (104, 92, 88))
     @thing(1, 2)
     def chainpull(im, d, k, _="1"):
         bar(im, (.2, 1.95), (.2, .1), .12, WOOD, k); bar(im, (.16, .16), (.8, .16), .12, WOOD, k); q = ImageDraw.Draw(im); [q.ellipse((.64 * k, (.24 + i * .13) * k, .74 * k, (.39 + i * .13) * k), outline=(96, 100, 112), width=8) for i in range(8)]; disc(im, .69, 1.4, .12, RED, k)
@@ -709,7 +712,11 @@ def art(A):
     @thing(6, 5)
     def redarch(im, d, k, _="1"):  # an arch the frost has carved
         P = [(.1, 4.95), (.3, 2.6), (.9, 1.0), (2.2, .2), (3.9, .15), (5.2, .9), (5.8, 2.4), (5.95, 4.95), (4.35, 4.95), (4.3, 3.0), (3.8, 2.0), (3.0, 1.65), (2.2, 2.0), (1.75, 3.0), (1.75, 4.95)]
-        shade(im, (0, 0, 6 * k, 5 * k), (214, 112, 70), lambda m: m.polygon([(x * k, y * k) for x, y in P], fill=255), .6, 1.25, 6); a = np.array(im).astype(np.float32); y = np.arange(a.shape[0])[:, None] / k + .12 * np.sin(np.arange(a.shape[1])[None] / k * 1.7); b = 1 + .13 * np.sin(y * 7.5) + .05 * np.sin(y * 19); a[..., :3] = np.clip(a[..., :3] * b[..., None], 0, 255); im.paste(Image.fromarray(a.astype(np.uint8), "RGBA"), (0, 0))
+        n = len(P); C = [P[0]]
+        for i in range(n - 1):  # a smooth line through the points
+            p0, p1, p2, p3 = P[max(0, i - 1)], P[i], P[i + 1], P[min(n - 1, i + 2)]
+            sharp = 4.9 < p1[1] and 4.9 < p2[1]; C += [p2] if sharp else [tuple(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d_) * t * t + (3 * b - a - 3 * c + d_) * t ** 3) for a, b, c, d_ in zip(p0, p1, p2, p3)) for t in np.linspace(.1, 1, 10)]
+        shade(im, (0, 0, 6 * k, 5 * k), (214, 112, 70), lambda m: m.polygon([(x * k, y * k) for x, y in C], fill=255), .6, 1.25, 6); a = np.array(im).astype(np.float32); y = np.arange(a.shape[0])[:, None] / k + .12 * np.sin(np.arange(a.shape[1])[None] / k * 1.7); b = 1 + .13 * np.sin(y * 7.5) + .05 * np.sin(y * 19); a[..., :3] = np.clip(a[..., :3] * b[..., None], 0, 255); im.paste(Image.fromarray(a.astype(np.uint8), "RGBA"), (0, 0))
     @thing(2.2, 2.8)
     def parasol(im, d, k, col="e8564e"):  # a tea table under a striped parasol
         c = A.rgbof(col); bar(im, (1.1, 2.7), (1.1, .4), .09, CREAM, k); shade(im, (.2 * k, 1.8 * k, 2 * k, 2.4 * k), CREAM, lambda m: m.ellipse((.35 * k, 1.85 * k, 1.85 * k, 2.3 * k), fill=255), .85, 1.05); [box(im, x, 1.82, x + .2, 2.02, c, k, .04) for x in (.65, 1.3)]

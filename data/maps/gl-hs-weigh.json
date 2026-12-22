@@ -165,6 +165,12 @@
  "aims": [
   {
    "when": {
+    "flag": "hurtle.grand"
+   },
+   "text": "Hold on to your hat! And your dog!"
+  },
+  {
+   "when": {
     "flag": [
      "quest.hurtle.1",
      "hurtle.prize"

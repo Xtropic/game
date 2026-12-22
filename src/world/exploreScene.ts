@@ -1474,7 +1474,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
-      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -7 : 7); f.sprite.y = y - 3 + sway; }
+      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -5 : 5); f.sprite.y = y - 9 + sway; }
     }
     if (r.at < end) return;
     this.rail = null; if (this.eye) this.eye.back = true;

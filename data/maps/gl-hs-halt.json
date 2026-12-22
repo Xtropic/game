@@ -66,6 +66,12 @@
  "aims": [
   {
    "when": {
+    "flag": "hurtle.grand"
+   },
+   "text": "Hold on to your hat! And your dog!"
+  },
+  {
+   "when": {
     "not": "quest.hurtle.1"
    },
    "text": "Somebody in a very big cap is waving. Talk to her.",

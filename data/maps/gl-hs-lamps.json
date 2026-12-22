@@ -118,6 +118,12 @@
  "aims": [
   {
    "when": {
+    "flag": "hurtle.grand"
+   },
+   "text": "Hold on to your hat! And your dog!"
+  },
+  {
+   "when": {
     "flag": "quest.hurtle.1",
     "not": "hurtle.done",
     "atLeast": {
@@ -138,7 +144,7 @@
      "hurtle.la.c": 2
     }
    },
-   "text": "The old stables. Have a look round, then ride back.",
+   "text": "The old ponies' stop. Have a look round, then ride back.",
    "at": [
     25,
     21
