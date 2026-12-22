@@ -1,4 +1,5 @@
 import { GODLEE, HERO, PARTNER } from "../edition/edition";
+import { CITIES } from "../edition/cities";
 import { capWorn, newCaps } from "../edition/caps";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
 // HD on top. What happens here comes from the story data: who is where, what they say, what stepping on a door
@@ -91,6 +92,9 @@ const WAIT_DAYS = 3;
 export const VIEW_W = 320, VIEW_H = 180;
 const WALK = 60, RUN = 104; // pixels per second
 const NO_ANCHOR = { x: 0, y: 0 };
+/** Rooms behind doors (gl-in-...), and the quarters of every city (their old town included). */
+const inRoom = (id?: string): boolean => !!id?.startsWith("gl-in-");
+const CITY_MAPS = new Set(CITIES.flatMap((c) => [...c.maps, ...c.from]));
 const BOX = { w: 10, h: 6, ox: 1, oy: 11 }; // player's collision box at the feet, relative to the sprite's top-left
 /** Most travelling companions beside Rhea (Ash not counted): the battle line has six places. */
 const MAX_TRAVEL = 5;
@@ -298,7 +302,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Puts the player on a map, at pixel x, y (or the map's spawn), and rebuilds what's shown. */
   private load(id: string, x?: number, y?: number, facing?: Facing): void {
     const file = this.maps[id]; if (!file) throw new Error(`no map ${id}`);
-    if (this.map && this.map.file.id !== id) sfx.door();
+    const from = this.map?.file.id; if (from && from !== id) sfx.door();
     if (file.rest && this.map && this.map.file.id !== id) queueMicrotask(() => this.rest(file.name));
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
     this.atmos.setMap(this.map);
@@ -317,7 +321,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.setPainted(id);
     this.trail = []; this.steam.clear(); this.hp = 100; this.zonesIn.clear(); this.settle = true;
     this.regionNow = this.currentRegion();
-    if (file.world && this.game?.flags) this.showBanner(file.name);
+    if ((file.world || (from !== id && !inRoom(from) && CITY_MAPS.has(id))) && this.game?.flags) this.showBanner(file.name); // each quarter of a city says its name as Lee walks in
     if (this.regionNow && this.game?.flags && REGIONS[this.regionNow]?.kind === "hidden") this.enterRegion(this.regionNow); // arriving straight into a hidden land finds it
     if (this.untilEncounter <= 0) this.untilEncounter = this.encounterGap();
     this.lastTile = this.tileKey();
@@ -329,15 +333,16 @@ export class ExploreScene implements Scene, StoryHost {
   /** God Lee: swap the baked tiles for the place's painting once its pictures have loaded. */
   private setPainted(id: string): void {
     this.clearFigs();
-    if (this.painted) { this.painted.destroy(); this.painted = null; }
+    const old = this.painted; this.painted = null;
     this.ground.visible = true; this.world.renderable = true;
-    const def = GODLEE ? paintedMap(id) : undefined; if (!def) return;
+    const def = GODLEE ? paintedMap(id) : undefined; if (!def) { old?.destroy(); return; }
     const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE); this.painted = place;
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
     // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
     this.world.renderable = false;
     const giveUp = setTimeout(() => { if (this.painted === place && !place.ready) this.world.renderable = true; }, 12000);
-    void place.load().then(() => {
+    const loading = place.load(); old?.destroy(); // the new place takes hold of its pictures before the old one lets go
+    void loading.then(() => {
       clearTimeout(giveUp);
       if (this.painted !== place) { place.destroy(); return; }
       this.world.renderable = true;
@@ -1542,7 +1547,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.painted.update(dt, t);
       const stage = String(this.flags.stage ?? ""), lit = this.flags.light === "dusk" || this.flags.light === "night";
       this.painted.setWellBroken(!!this.flags.glWellBroken);
-      this.painted.setBuilt((k) => !!this.flags[k]);
+      this.painted.setBuilt((k) => !!this.flags[k]); this.painted.setStory(this.where());
       this.painted.setFestival(lit && ["g3", "g4", "g5", "g6", "g7", "g108"].includes(stage), lit && (stage === "g3" || stage === "g108")); // g108: the second Lantern Night
       const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
         const f = this.figFor(sp, look); if (!f) return;
@@ -1571,8 +1576,10 @@ export class ExploreScene implements Scene, StoryHost {
     // camera: centre on the player, clamped to the map, whole pixels only
     const vw = this.game.width / this.zoom, vh = this.game.height / this.zoom;
     // a painting with an apron shows the land round the place: the camera may roam over it, never past it
-    const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
-    const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
+    // (a room: only its own walls, the back one a row taller than its map, so nobody's head is cut off by empty dark below)
+    const room = GODLEE && !!this.painted?.ready && inRoom(this.map.file.id);
+    const ap = room ? { x: 0, y: TILE } : this.painted?.apronPx ?? { x: 0, y: 0 };
+    const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + (room ? 1 : 2) * ap.y;
     const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, p.x + ap.x + 6 - vw / 2))) - ap.x;
     const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, p.y + ap.y + 9 - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking

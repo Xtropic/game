@@ -88,11 +88,12 @@ class District:
         else: s.C.G["steps"].append({"map": s.id, "at": [dx, y], "do": s.C.lines(None, knock)})
         assert y + 1 < s.h and LETTERS[s.g[y + 1][dx]] in WALK, (s.id, "nothing to stand on at the door", dx, y); return dx, y
 
-    def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12):
-        """A thing standing on tiles x.. along row y (its foot). solid: how many tiles it blocks across (0: walk through it)."""
+    def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12, **more):
+        """A thing standing on tiles x.. along row y (its foot). solid: how many tiles it blocks across (0: walk through it).
+        when={"flag": ..., "not": ...}: only there while that holds (story.ts Cond); flat=True: lies on the ground."""
         n = max(1, round(w)) if solid is None else solid
         if n: s._cover(int(x), y - deep + 1, int(x) + n - 1, y, "L")
-        s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy))
+        s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy, **more))
     def hang(s, pic, x, y, w, up=1.6):
         """Hung overhead across the way: people pass under it. y is the row it hangs over; up, how high."""
         s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=-up, hang=True))

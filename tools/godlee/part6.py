@@ -114,7 +114,7 @@ def add(G):
         goto(SM, 15, 11, "up"),
         n("The well fills. People shout and laugh and splash each other. A little girl pours a whole jug over her own head."),
         say("sunfolk", "Water! Look! WATER!"),
-        sett(glQanat=True),
+        sett(glQanat=True), toast("All over Sunmarch, the fountains start to sing."),
         stage("g62"),
     ]
     S["azarGo"] = [
@@ -324,8 +324,8 @@ def add(G):
         actor("still", LH, 9, 12, "glint", [run("still")], {"stage": "g60", "not": "glStill"}, "Lee's workshop crate"),
         actor("azar", SM, 15, 7, "azar", [run("azarGo")], {"stage": SUN}, "Speedy Azar"),
         actor("kade-sm", SM, 3, 11, "kade", [say("kade", "It's so hot my eyebrows are sweating.")], {"stage": SUN}),
-        actor("sm1", SM, 13, 12, "fisher", [say("sunfolk", "The towers catch the wind at the top and send it down into the house. Cool as a cave inside.")], {"stage": SUN}, "A Sunmarcher"),
-        actor("sm2", SM, 18, 12, "kid", [say("sunfolk", "Want a carpet? It's magic. No it isn't. It's wool. Want one?")], {"stage": SUN}, "A Sunmarcher"),
+        actor("sm1", SM, 13, 12, "sm-man3", [say("sunfolk", "The towers catch the wind at the top and send it down into the house. Cool as a cave inside.")], {"stage": SUN}, "A Sunmarcher"),
+        actor("sm2", SM, 18, 12, "sm-kid2", [say("sunfolk", "Want a carpet? It's magic. No it isn't. It's wool. Want one?")], {"stage": SUN}, "A Sunmarcher"),
         actor("oyun", FM, 16, 8, "oyun", [run("oyun")], {"stage": ["g64", "g65"]}),
         actor("aslak", FM, 7, 14, "aslak", [say("aslak", "My hounds. All of them. Even old Birch, who's never run off in his life.")], {"stage": ["g64", "g65"]}),
         actor("kade-fm", FM, 9, 12, "kade", [run("kadeHurt")], {"stage": "g67"}),

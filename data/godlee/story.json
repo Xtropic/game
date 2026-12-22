@@ -232,6 +232,8 @@
   "sunmarch-spicer": "Mother Anar of the hundred smells",
   "sunmarch-teapourer": "Uncle Teymur, who pours",
   "sunmarch-teaguest2": "A man telling a very long story",
+  "sunmarch-teaguest3": "A man who has heard it before",
+  "sunmarch-teaguest4": "A woman who came in for one glass",
   "sunmarch-potter": "Golbahar the potter",
   "sunmarch-baker": "Nader the baker",
   "sunmarch-weigher": "Madam Roshan of the scales",
@@ -279,6 +281,7 @@
   "sunmarch-rostam": "Rahman the camel driver",
   "sunmarch-hamid": "Hamid, the proudest boy in Sunmarch",
   "sunmarch-pudding": "Pudding the camel",
+  "sunmarch-pudding2": "Pudding, the most beautiful camel in the world",
   "sunmarch-judge": "The camel judge",
   "sunmarch-camelA": "A camel called Tuesday",
   "sunmarch-camelB": "A camel called Wednesday",
@@ -754,12 +757,284 @@
    "gl-sunmarch": [
     15,
     17
+   ],
+   "gl-sm-lanes": [
+    23,
+    32
+   ],
+   "gl-sm-bazaar": [
+    23,
+    1
+   ],
+   "gl-sm-gate": [
+    1,
+    10
+   ],
+   "gl-sm-stars": [
+    23,
+    32
+   ],
+   "gl-garden": [
+    14,
+    20
+   ],
+   "gl-in-sunmarch-carpets": [
+    5,
+    7
+   ],
+   "gl-in-sunmarch-spices": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-teahouse": [
+    5,
+    7
+   ],
+   "gl-in-sunmarch-potter": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-bread": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-scales": [
+    3,
+    6
+   ],
+   "gl-in-sunmarch-coppers": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-cats": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-badgir": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-rose": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-granny": [
+    3,
+    7
+   ],
+   "gl-in-sunmarch-chess": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-poet": [
+    3,
+    6
+   ],
+   "gl-in-sunmarch-bath": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-music": [
+    4,
+    6
+   ],
+   "gl-in-sunmarch-observatory": [
+    5,
+    9
+   ],
+   "gl-in-sunmarch-library": [
+    5,
+    8
+   ],
+   "gl-in-sunmarch-school": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-paper": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-lens": [
+    3,
+    6
+   ],
+   "gl-in-sunmarch-inn": [
+    5,
+    8
+   ],
+   "gl-in-sunmarch-stables": [
+    5,
+    7
+   ],
+   "gl-in-sunmarch-vet": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-cistern": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-letters": [
+    3,
+    6
+   ],
+   "gl-in-windtower": [
+    4,
+    5
+   ],
+   "gl-in-bluedoor": [
+    4,
+    5
+   ],
+   "gl-in-brass": [
+    4,
+    5
+   ],
+   "gl-in-seedhouse": [
+    4,
+    5
    ]
   },
   "g62": {
    "gl-sunmarch": [
     15,
     6
+   ],
+   "gl-sm-lanes": [
+    23,
+    32
+   ],
+   "gl-sm-bazaar": [
+    23,
+    1
+   ],
+   "gl-sm-gate": [
+    1,
+    10
+   ],
+   "gl-sm-stars": [
+    23,
+    32
+   ],
+   "gl-garden": [
+    14,
+    20
+   ],
+   "gl-in-sunmarch-carpets": [
+    5,
+    7
+   ],
+   "gl-in-sunmarch-spices": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-teahouse": [
+    5,
+    7
+   ],
+   "gl-in-sunmarch-potter": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-bread": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-scales": [
+    3,
+    6
+   ],
+   "gl-in-sunmarch-coppers": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-cats": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-badgir": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-rose": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-granny": [
+    3,
+    7
+   ],
+   "gl-in-sunmarch-chess": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-poet": [
+    3,
+    6
+   ],
+   "gl-in-sunmarch-bath": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-music": [
+    4,
+    6
+   ],
+   "gl-in-sunmarch-observatory": [
+    5,
+    9
+   ],
+   "gl-in-sunmarch-library": [
+    5,
+    8
+   ],
+   "gl-in-sunmarch-school": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-paper": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-lens": [
+    3,
+    6
+   ],
+   "gl-in-sunmarch-inn": [
+    5,
+    8
+   ],
+   "gl-in-sunmarch-stables": [
+    5,
+    7
+   ],
+   "gl-in-sunmarch-vet": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-cistern": [
+    4,
+    7
+   ],
+   "gl-in-sunmarch-letters": [
+    3,
+    6
+   ],
+   "gl-in-windtower": [
+    4,
+    5
+   ],
+   "gl-in-bluedoor": [
+    4,
+    5
+   ],
+   "gl-in-brass": [
+    4,
+    5
+   ],
+   "gl-in-seedhouse": [
+    4,
+    5
    ]
   },
   "g64": {
@@ -2891,7 +3166,7 @@
    "map": "gl-sunmarch",
    "x": 13,
    "y": 12,
-   "look": "fisher",
+   "look": "sm-man3",
    "talk": [
     {
      "say": "sunfolk",
@@ -2911,7 +3186,7 @@
    "map": "gl-sunmarch",
    "x": 18,
    "y": 12,
-   "look": "kid",
+   "look": "sm-kid2",
    "talk": [
     {
      "say": "sunfolk",
@@ -9501,7 +9776,7 @@
    "map": "gl-in-bluedoor",
    "x": 3,
    "y": 2,
-   "look": "fisher",
+   "look": "sm-man2",
    "talk": [
     {
      "if": {
@@ -9527,7 +9802,7 @@
    "map": "gl-in-brass",
    "x": 5,
    "y": 3,
-   "look": "hettymum",
+   "look": "sm-woman3",
    "talk": [
     {
      "choose": "Parveen makes the finest brasswork in Sunmarch, and can turn Lee's wrench into a masterpiece. Buy something?",
@@ -9563,7 +9838,7 @@
    "map": "gl-in-seedhouse",
    "x": 5,
    "y": 4,
-   "look": "hettymum",
+   "look": "sm-woman5",
    "talk": [
     {
      "run": "inGardenHouse"
@@ -14803,7 +15078,7 @@
    "map": "gl-sm-bazaar",
    "x": 22,
    "y": 7,
-   "look": "sm-kid1",
+   "look": "sm-kid3",
    "talk": [
     {
      "say": "sunmarch-gatekid",
@@ -15661,6 +15936,60 @@
    "name": "A man telling a very long story"
   },
   {
+   "id": "sunmarch-teaguest3",
+   "map": "gl-in-sunmarch-teahouse",
+   "x": 7,
+   "y": 4,
+   "look": "sm-man2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-teaguest3",
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-teaguest3",
+       "text": "\"This is the fourteenth time. Last time, the fish was a goat.\""
+      }
+     ]
+    }
+   ],
+   "name": "A man who has heard it before"
+  },
+  {
+   "id": "sunmarch-teaguest4",
+   "map": "gl-in-sunmarch-teahouse",
+   "x": 3,
+   "y": 6,
+   "look": "sm-woman2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-teaguest4",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-teaguest4",
+       "text": "\"I only came in for one glass of tea. I can't go till I know what the fish said.\""
+      }
+     ]
+    }
+   ],
+   "name": "A woman who came in for one glass"
+  },
+  {
    "id": "sunmarch-potter",
    "map": "gl-in-sunmarch-potter",
    "x": 4,
@@ -15722,7 +16051,7 @@
        "then": [
         {
          "say": "sunmarch-potter",
-         "text": "\"The bazaar has gone quiet. That's your doing.\""
+         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
         }
        ],
        "else": [
@@ -15769,7 +16098,7 @@
          "then": [
           {
            "say": "sunmarch-baker",
-           "text": "\"My tea is for friends. You used to be one.\""
+           "text": "\"We remember who marched on us.\""
           }
          ],
          "else": [
@@ -15885,7 +16214,7 @@
        "then": [
         {
          "say": "sunmarch-weigher",
-         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+         "text": "\"The bazaar has gone quiet. That's your doing.\""
         }
        ],
        "else": [
@@ -15994,7 +16323,7 @@
            "then": [
             {
              "say": "sunmarch-copper",
-             "text": "\"We remember who marched on us.\""
+             "text": "\"My tea is for friends. You used to be one.\""
             }
            ],
            "else": [
@@ -16349,7 +16678,7 @@
        "then": [
         {
          "say": "sunmarch-shade",
-         "text": "\"The bazaar has gone quiet. That's your doing.\""
+         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
         }
        ],
        "else": [
@@ -16386,7 +16715,7 @@
      "then": [
       {
        "say": "sunmarch-lost",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -16443,7 +16772,7 @@
      "then": [
       {
        "say": "sunmarch-sweeper",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -16518,7 +16847,7 @@
      "then": [
       {
        "say": "sunmarch-lemon",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -16549,7 +16878,7 @@
      "then": [
       {
        "say": "sunmarch-courtgran",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -16608,7 +16937,7 @@
      "then": [
       {
        "say": "sunmarch-mending",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -16639,7 +16968,7 @@
      "then": [
       {
        "say": "sunmarch-catlady",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -16726,7 +17055,7 @@
        "then": [
         {
          "say": "sunmarch-badgir",
-         "text": "\"We remember who marched on us.\""
+         "text": "\"My tea is for friends. You used to be one.\""
         }
        ],
        "else": [
@@ -16825,7 +17154,7 @@
            "then": [
             {
              "say": "sunmarch-rosemaker",
-             "text": "\"The bazaar has gone quiet. That's your doing.\""
+             "text": "\"Walk on, Lee. We've nothing to sell you today.\""
             }
            ],
            "else": [
@@ -16875,7 +17204,7 @@
      "then": [
       {
        "say": "sunmarch-bibigol",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -16989,7 +17318,7 @@
        "then": [
         {
          "say": "sunmarch-chessman",
-         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+         "text": "\"The bazaar has gone quiet. That's your doing.\""
         }
        ],
        "else": [
@@ -17022,7 +17351,7 @@
      "then": [
       {
        "say": "sunmarch-chessbro",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -17079,7 +17408,7 @@
        "then": [
         {
          "say": "sunmarch-poet",
-         "text": "\"The bazaar has gone quiet. That's your doing.\""
+         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
         }
        ],
        "else": [
@@ -17112,10 +17441,27 @@
      "then": [
       {
        "say": "sunmarch-bathman",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
+      {
+       "if": {
+        "flag": "glQanat"
+       },
+       "then": [
+        {
+         "say": "sunmarch-bathman",
+         "text": "\"Fresh water, all the way from the mountains! In you go. Mind the elbows.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-bathman",
+         "text": "\"No new water till the qanat runs. This is last week's. We're all sharing it. It's mostly elbows.\""
+        }
+       ]
+      },
       {
        "say": "sunmarch-bathman",
        "text": "\"The fire's under the FLOOR. Hot smoke runs through little tunnels under your feet. Warm toes in a stone house!\""
@@ -17191,7 +17537,7 @@
        "then": [
         {
          "say": "sunmarch-lute",
-         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+         "text": "\"The bazaar has gone quiet. That's your doing.\""
         }
        ],
        "else": [
@@ -17549,7 +17895,7 @@
                  "then": [
                   {
                    "say": "sunmarch-mahvash",
-                   "text": "\"We remember who marched on us.\""
+                   "text": "\"My tea is for friends. You used to be one.\""
                   }
                  ],
                  "else": [
@@ -17587,7 +17933,7 @@
                    "then": [
                     {
                      "say": "sunmarch-mahvash",
-                     "text": "\"We remember who marched on us.\""
+                     "text": "\"My tea is for friends. You used to be one.\""
                     }
                    ],
                    "else": [
@@ -17625,7 +17971,7 @@
                      "then": [
                       {
                        "say": "sunmarch-mahvash",
-                       "text": "\"We remember who marched on us.\""
+                       "text": "\"My tea is for friends. You used to be one.\""
                       }
                      ],
                      "else": [
@@ -17663,7 +18009,7 @@
                        "then": [
                         {
                          "say": "sunmarch-mahvash",
-                         "text": "\"We remember who marched on us.\""
+                         "text": "\"My tea is for friends. You used to be one.\""
                         }
                        ],
                        "else": [
@@ -17745,13 +18091,13 @@
      "then": [
       {
        "say": "sunmarch-starclerk",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
       {
        "say": "sunmarch-starclerk",
-       "text": "\"One thousand and twenty-two. I've drawn every star you can see from the roof, and how bright it is.\""
+       "text": "\"One thousand and twenty-two. That's how many stars there are in the great star book. I'm checking every single one, and how bright it is.\""
       },
       {
        "say": "sunmarch-starclerk",
@@ -17784,7 +18130,7 @@
      "then": [
       {
        "say": "sunmarch-librarian",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -17984,7 +18330,7 @@
                "then": [
                 {
                  "say": "sunmarch-teacher",
-                 "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+                 "text": "\"The bazaar has gone quiet. That's your doing.\""
                 }
                ],
                "else": [
@@ -18111,7 +18457,7 @@
                      "then": [
                       {
                        "say": "sunmarch-teacher",
-                       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+                       "text": "\"The bazaar has gone quiet. That's your doing.\""
                       }
                      ],
                      "else": [
@@ -18261,7 +18607,7 @@
            "then": [
             {
              "say": "sunmarch-yahya",
-             "text": "\"We remember who marched on us.\""
+             "text": "\"My tea is for friends. You used to be one.\""
             }
            ],
            "else": [
@@ -18317,7 +18663,7 @@
          "then": [
           {
            "say": "sunmarch-lensgrinder",
-           "text": "\"The bazaar has gone quiet. That's your doing.\""
+           "text": "\"Walk on, Lee. We've nothing to sell you today.\""
           }
          ],
          "else": [
@@ -18361,7 +18707,7 @@
      "then": [
       {
        "say": "sunmarch-dialman",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -18396,7 +18742,7 @@
      "then": [
       {
        "say": "sunmarch-gazer",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -18427,7 +18773,7 @@
      "then": [
       {
        "say": "sunmarch-sleeper",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -18454,7 +18800,7 @@
      "then": [
       {
        "say": "sunmarch-dryer",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -18485,7 +18831,7 @@
      "then": [
       {
        "say": "sunmarch-gardener2",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -18529,7 +18875,7 @@
      "then": [
       {
        "say": "sunmarch-arguer1",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -18560,7 +18906,7 @@
      "then": [
       {
        "say": "sunmarch-arguer2",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -18596,7 +18942,7 @@
    "talk": [
     {
      "say": "",
-     "text": "THE THREE SHADOW STONES. Touch where the shadow points: first thing in the morning, then at noon, then last thing in the evening."
+     "text": "THE THREE SHADOW STONES. Look at the great sundial. Touch the stone its shadow points to. Then watch the sun go round, and do it again. And again."
     },
     {
      "say": "",
@@ -18630,6 +18976,10 @@
       {
        "say": "",
        "text": "Lee puts his hand on the west stone. The sun comes up in the EAST, so the morning shadow falls this way. It starts to glow."
+      },
+      {
+       "say": "",
+       "text": "And look! The sun slides up the sky, and the shadow on the great sundial swings round."
       },
       {
        "set": {
@@ -18670,6 +19020,10 @@
          "text": "Noon! The sun's as high as it goes, and the shadow's as short as it gets. The north stone glows too."
         },
         {
+         "say": "",
+         "text": "Down slides the sun, and round goes the shadow..."
+        },
+        {
          "set": {
           "city.shadow.2": true
          }
@@ -18678,7 +19032,7 @@
        "else": [
         {
          "say": "",
-         "text": "Nothing. It's not noon yet. Something comes before noon."
+         "text": "Nothing. The shadow isn't pointing here. Not yet."
         }
        ]
       }
@@ -18742,7 +19096,7 @@
        "else": [
         {
          "say": "",
-         "text": "Nothing. The first stone goes dark again. It isn't evening yet."
+         "text": "Nothing. The shadow isn't pointing here, and now all the stones have gone dark. Back to the morning!"
         },
         {
          "set": {
@@ -19063,7 +19417,7 @@
                  "then": [
                   {
                    "say": "sunmarch-darya",
-                   "text": "\"The bazaar has gone quiet. That's your doing.\""
+                   "text": "\"Walk on, Lee. We've nothing to sell you today.\""
                   }
                  ],
                  "else": [
@@ -19114,7 +19468,7 @@
                    "then": [
                     {
                      "say": "sunmarch-darya",
-                     "text": "\"The bazaar has gone quiet. That's your doing.\""
+                     "text": "\"Walk on, Lee. We've nothing to sell you today.\""
                     }
                    ],
                    "else": [
@@ -19165,7 +19519,7 @@
                      "then": [
                       {
                        "say": "sunmarch-darya",
-                       "text": "\"The bazaar has gone quiet. That's your doing.\""
+                       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
                       }
                      ],
                      "else": [
@@ -19268,7 +19622,7 @@
      "then": [
       {
        "say": "sunmarch-gatewatch",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -19299,7 +19653,7 @@
      "then": [
       {
        "say": "sunmarch-wallman",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -19329,7 +19683,7 @@
    "talk": [
     {
      "say": "sunmarch-walkid",
-     "text": "\"My mum's on the night caravan. She steers by the stars. See that big dune? She'll come round that.\""
+     "text": "\"My mum's on the night caravan. She's bringing me a present. See that big dune? She'll come round that.\""
     },
     {
      "say": "sunmarch-walkid",
@@ -19382,7 +19736,7 @@
        "then": [
         {
          "say": "sunmarch-rostam",
-         "text": "\"We remember who marched on us.\""
+         "text": "\"My tea is for friends. You used to be one.\""
         }
        ],
        "else": [
@@ -19481,7 +19835,7 @@
                  "then": [
                   {
                    "say": "sunmarch-hamid",
-                   "text": "\"The bazaar has gone quiet. That's your doing.\""
+                   "text": "\"Walk on, Lee. We've nothing to sell you today.\""
                   }
                  ],
                  "else": [
@@ -19519,7 +19873,7 @@
                    "then": [
                     {
                      "say": "sunmarch-hamid",
-                     "text": "\"The bazaar has gone quiet. That's your doing.\""
+                     "text": "\"Walk on, Lee. We've nothing to sell you today.\""
                     }
                    ],
                    "else": [
@@ -19557,7 +19911,7 @@
                      "then": [
                       {
                        "say": "sunmarch-hamid",
-                       "text": "\"The bazaar has gone quiet. That's your doing.\""
+                       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
                       }
                      ],
                      "else": [
@@ -19675,7 +20029,27 @@
      ]
     }
    ],
+   "when": {
+    "not": "quest.smcamel.3"
+   },
    "name": "Pudding the camel"
+  },
+  {
+   "id": "sunmarch-pudding2",
+   "map": "gl-sm-gate",
+   "x": 29,
+   "y": 24,
+   "look": "sm-camel5",
+   "talk": [
+    {
+     "say": "",
+     "text": "Pudding turns her head, very slowly, so that Lee can see her best side. Then the other side. That's her best side too."
+    }
+   ],
+   "when": {
+    "flag": "quest.smcamel.4"
+   },
+   "name": "Pudding, the most beautiful camel in the world"
   },
   {
    "id": "sunmarch-judge",
@@ -19691,7 +20065,7 @@
      "then": [
       {
        "say": "sunmarch-judge",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -19713,11 +20087,11 @@
    "talk": [
     {
      "say": "",
-     "text": "A camel's hump isn't full of water. It's full of fat, like a packed lunch it carries on its back."
+     "text": "Camels walk both left legs first, then both right legs. So riding one feels like being in a small boat."
     },
     {
      "say": "",
-     "text": "Tuesday looks as if she has packed for two."
+     "text": "Tuesday sways, just standing still. She's practising."
     }
    ],
    "name": "A camel called Tuesday"
@@ -19768,13 +20142,13 @@
      "then": [
       {
        "say": "sunmarch-caravan",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
       {
        "say": "sunmarch-caravan",
-       "text": "\"We go at night. Cooler, and the stars show us the way. In the day we put the tents up and sleep.\""
+       "text": "\"See the last camel? She wears the bell. While I can hear it, I know nobody's been left behind. If it stops, we ALL stop.\""
       },
       {
        "say": "sunmarch-caravan",
@@ -19839,7 +20213,7 @@
            "then": [
             {
              "say": "sunmarch-zari",
-             "text": "\"We remember who marched on us.\""
+             "text": "\"My tea is for friends. You used to be one.\""
             }
            ],
            "else": [
@@ -19877,7 +20251,7 @@
      "then": [
       {
        "say": "sunmarch-sandman",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -19899,7 +20273,7 @@
    "map": "gl-sm-gate",
    "x": 11,
    "y": 24,
-   "look": "sm-kid3",
+   "look": "sm-kid4",
    "talk": [
     {
      "say": "sunmarch-twinA",
@@ -19926,7 +20300,7 @@
      "then": [
       {
        "say": "sunmarch-innkeep",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -19960,7 +20334,7 @@
      "then": [
       {
        "say": "sunmarch-guest",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -20043,7 +20417,7 @@
        "then": [
         {
          "say": "sunmarch-stablegirl",
-         "text": "\"We remember who marched on us.\""
+         "text": "\"My tea is for friends. You used to be one.\""
         }
        ],
        "else": [
@@ -20086,7 +20460,7 @@
          "then": [
           {
            "say": "sunmarch-doctor",
-           "text": "\"The bazaar has gone quiet. That's your doing.\""
+           "text": "\"Walk on, Lee. We've nothing to sell you today.\""
           }
          ],
          "else": [
@@ -20202,7 +20576,7 @@
        "then": [
         {
          "say": "sunmarch-writer",
-         "text": "\"My tea is for friends. You used to be one.\""
+         "text": "\"We remember who marched on us.\""
         }
        ],
        "else": [
@@ -20585,37 +20959,56 @@
    "look": "glint",
    "talk": [
     {
+     "fade": "Night, on the star terrace."
+    },
+    {
+     "set": {
+      "light": "night"
+     }
+    },
+    {
      "say": "",
-     "text": "Lee waits for the first stars. It gets cold. Charlee makes a good blanket."
+     "text": "The stars come out. It gets cold. Charlee makes a good blanket."
     },
     {
      "say": "",
      "text": "Slowly, slowly, the whole sky turns, like a wheel. Because the EARTH is turning. But one star, right in the middle of the wheel, stays still."
     },
     {
-     "choose": "Which star never moves?",
+     "say": "rhea",
+     "text": "\"That's the one! But there are THOUSANDS up there. How do I find it?\""
+    },
+    {
+     "choose": "How does Lee find the star that never moves?",
      "options": [
       {
-       "label": "The brightest star",
+       "label": "Shut his eyes and point",
        "do": [
         {
          "say": "",
-         "text": "Nothing. That one's sliding across the sky with all the others. The one we want sits still, over the north."
+         "text": "Lee watches that one for a while. It slides across the sky with all the others. Bother."
+        },
+        {
+         "say": "",
+         "text": "He's sure he saw a picture of the way to find it. It was on the wall, in the observatory."
+        },
+        {
+         "fade": "Morning. Lee comes down for breakfast."
+        },
+        {
+         "set": {
+          "light": "day"
+         }
         }
        ]
       },
       {
-       "label": "The one that's winking",
+       "label": "Find the Plough, and follow the line its last two stars make",
        "do": [
         {
          "say": "",
-         "text": "Nothing. That one's sliding across the sky with all the others. The one we want sits still, over the north."
-        }
-       ]
-      },
-      {
-       "label": "The North Star",
-       "do": [
+         "text": "Up from the end of the Plough, five times as far again... there! The North Star."
+        },
         {
          "say": "",
          "text": "Lee presses the North Star on the lid. Click."
@@ -20625,12 +21018,41 @@
          "text": "Inside, on blue velvet, is a brass astrolabe, no bigger than a biscuit. A whole sky you can hold in your hand."
         },
         {
+         "fade": "Morning."
+        },
+        {
+         "set": {
+          "light": "day"
+         }
+        },
+        {
          "set": {
           "quest.smshadow.5": true
          }
         },
         {
          "toast": "Go back to Mahvash, Mistress of the Stars."
+        }
+       ]
+      },
+      {
+       "label": "Pick the brightest one",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee watches that one for a while. It slides across the sky with all the others. Bother."
+        },
+        {
+         "say": "",
+         "text": "He's sure he saw a picture of the way to find it. It was on the wall, in the observatory."
+        },
+        {
+         "fade": "Morning. Lee comes down for breakfast."
+        },
+        {
+         "set": {
+          "light": "day"
+         }
         }
        ]
       }
@@ -20653,7 +21075,7 @@
    "map": "gl-in-sunmarch-cistern",
    "x": 4,
    "y": 3,
-   "look": "sm-jars",
+   "look": "glint",
    "talk": [
     {
      "say": "",
@@ -20692,7 +21114,7 @@
    "map": "gl-in-sunmarch-cistern",
    "x": 4,
    "y": 3,
-   "look": "sm-jars",
+   "look": "glint",
    "talk": [
     {
      "say": "rhea",
@@ -21236,8 +21658,8 @@
   {
    "id": "wild-sm-bazaar",
    "map": "gl-sm-bazaar",
-   "x": 4,
-   "y": 18,
+   "x": 43,
+   "y": 17,
    "look": "glint",
    "talk": [
     {
@@ -21252,7 +21674,7 @@
   {
    "id": "wild-sm-lanes",
    "map": "gl-sm-lanes",
-   "x": 36,
+   "x": 37,
    "y": 24,
    "look": "glint",
    "talk": [
@@ -21268,7 +21690,7 @@
   {
    "id": "wild-sm-stars",
    "map": "gl-sm-stars",
-   "x": 12,
+   "x": 13,
    "y": 16,
    "look": "glint",
    "talk": [
@@ -21284,7 +21706,7 @@
   {
    "id": "wild-sm-gate",
    "map": "gl-sm-gate",
-   "x": 18,
+   "x": 14,
    "y": 23,
    "look": "glint",
    "talk": [
@@ -30919,7 +31341,7 @@
    "do": [
     {
      "say": "",
-     "text": "A lamp shop. Lee gives one lamp a rub, just in case. Nothing. He gives it one more. Still nothing."
+     "text": "A lamp shop. A sign says: CLOSED WHEN DARK. Lee thinks that might be a mistake."
     }
    ]
   },
@@ -31597,7 +32019,7 @@
    "do": [
     {
      "say": "",
-     "text": "A sign: FORTUNES TOLD. Under it: BACK SOON. (I KNEW YOU'D ASK.)"
+     "text": "A sign: LOST CAMELS FOUND. Under it, in smaller writing: HAS ANYBODY SEEN MY CAMEL?"
     }
    ]
   },
@@ -42738,6 +43160,9 @@
     "set": {
      "glQanat": true
     }
+   },
+   {
+    "toast": "All over Sunmarch, the fountains start to sing."
    },
    {
     "stage": "g62"
