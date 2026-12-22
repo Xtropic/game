@@ -51,7 +51,7 @@
    "name": "The thief of hats",
    "giver": "cloudspire-choden",
    "steps": [
-    "Catch the hat thief. It's by the tea stalls on the middle step of the market.",
+    "Catch the hat thief! It's hopping about the market: first along the stalls on the middle step, then down on the bottom street.",
     "The thief went over the roofs to the Weavers' Quarter. Look among the washing lines.",
     "The thief swung off to the Cloud Docks. Something's sitting by the cranes."
    ]
@@ -155,6 +155,7 @@
   "cloudspire-ice",
   "cloudspire-copper",
   "cloudspire-lham",
+  "cloudspire-pem",
   "cloudspire-dumpling",
   "cloudspire-jigme",
   "cloudspire-post",
@@ -196,7 +197,9 @@
   "cloudspire-tinker",
   "cloudspire-cheese",
   "cloudspire-tsering",
-  "cloudspire-pem"
+  "cloudspire-out1",
+  "cloudspire-out2",
+  "cloudspire-out3"
  ],
  "from": [
   "gl-cloudspire",

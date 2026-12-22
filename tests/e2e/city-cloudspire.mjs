@@ -11,15 +11,15 @@ export default async function cloudspire({ page, ex, flags, shot, read, pick, pa
   let d = await talk("cloudspire-warden"); await house("teahouse", async () => { await talk("cloudspire-teakeep"); });
   // the thief of hats
   await talk("cloudspire-choden"); await pick("I'll catch it!"); await tour("market");
-  for (let i = 0; i < 12 && !(await flags())["quest.csthief.1.run6"]; i++) { const at = await page.evaluate(() => { const a = window.__lull.scene().shown.find((s) => /^q-csthief-1run/.test(s.a.id))?.a; return a && [a.x, a.y]; }); if (!at) break; await walk(at[0], at[1], true); await read(); } // it bounds off each time Lee gets close
-  if (!(await flags())["quest.csthief.1.run6"]) fail("the chase stopped"); else ok("chased it right round the market");
+  for (let i = 0; i < 16 && !(await flags())["quest.csthief.1.run9"]; i++) { const at = await page.evaluate(() => { const a = window.__lull.scene().shown.find((s) => /^q-csthief-1run/.test(s.a.id))?.a; return a && [a.x, a.y]; }); if (!at) break; await walk(at[0], at[1], true); await read(); } // it bounds off each time Lee gets close
+  if (!(await flags())["quest.csthief.1.run9"]) fail("the chase stopped"); else ok("chased it right round the market");
   await talk("q-csthief-1-find"); await shot("3-thief"); if (!(await flags())["quest.csthief.2"]) fail("the monkey didn't run"); else ok("the monkey is off over the roofs");
   // the lost yak
   await talk("cloudspire-pem"); await pick("I'll find her"); await talk("cloudspire-chimi"); if (!(await flags())["quest.csyak.2"]) fail("Chimi said nothing about the yak"); else ok("a clue from the tea stall");
   await talk("cloudspire-find-backlane"); if (!(await flags())["found.cloudspire.backlane"]) fail("the chest in the lane didn't open"); else ok("a chest in the back lane");
   await walk(22, 24); await shot("4-market-low"); await through(21, 33, WV, "down to the Weavers' Quarter"); await shot("5-weavers");
   d = await talk("cloudspire-wash"); if (!(await flags())["quest.csyak.3"]) fail("no clue from the washerwoman"); else ok("a clue from the washing");
-  for (let i = 0; i < 8 && !(await flags())["quest.csthief.2.run2"]; i++) { const at = await page.evaluate(() => { const a = window.__lull.scene().shown.find((s) => /^q-csthief-2run/.test(s.a.id))?.a; return a && [a.x, a.y]; }); if (!at) break; await walk(at[0], at[1], true); await read(); }
+  for (let i = 0; i < 8 && !(await flags())["quest.csthief.2.run3"]; i++) { const at = await page.evaluate(() => { const a = window.__lull.scene().shown.find((s) => /^q-csthief-2run/.test(s.a.id))?.a; return a && [a.x, a.y]; }); if (!at) break; await walk(at[0], at[1], true); await read(); }
   d = await talk("q-csthief-2-find"); await pick("Sit down, yawn, and look at something else"); if (!(await flags())["quest.csthief.3"]) fail("the monkey wasn't fooled"); else ok("the monkey took the biscuit");
   await walk(30, 19); await shot("6-dyeyard"); await tour("weavers"); await house("looms", async () => { await talk("cloudspire-singer"); });
   await through(47, 26, DK, "over the rope bridge to the Undercliff"); await shot("7-undercliff"); await house("tinker"); await walk(25, 19); await shot("8-cave");

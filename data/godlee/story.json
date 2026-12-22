@@ -167,6 +167,7 @@
   "cloudspire-ice": "Tenpa the ice-seller",
   "cloudspire-copper": "Dorji, who beats copper pots",
   "cloudspire-lham": "Lham the basket-weaver",
+  "cloudspire-pem": "Grandmother Pem",
   "cloudspire-dumpling": "Dumpling",
   "cloudspire-jigme": "Jigme",
   "cloudspire-post": "Postman Gembo",
@@ -213,9 +214,13 @@
   "q-csthief-1run3-find": "The thief",
   "q-csthief-1run4-find": "The thief",
   "q-csthief-1run5-find": "The thief",
+  "q-csthief-1run6-find": "The thief",
+  "q-csthief-1run7-find": "The thief",
+  "q-csthief-1run8-find": "The thief",
   "q-csthief-1-find": "The thief",
   "q-csthief-2run0-find": "The thief",
   "q-csthief-2run1-find": "The thief",
+  "q-csthief-2run2-find": "The thief",
   "q-csthief-2-find": "The thief",
   "q-csthief-3-find": "The thief",
   "tsering": "Tsering",
@@ -226,8 +231,10 @@
   "q-csmap-3-find": "X marks the spot",
   "dema": "Dema",
   "q-csbell-3-find": "The great bell",
-  "cloudspire-pem": "Grandmother Pem",
   "q-csyak-3-find": "Dumpling the yak",
+  "cloudspire-out1": "Tsomo",
+  "cloudspire-out2": "Old Penjor",
+  "cloudspire-out3": "Nima",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -10343,26 +10350,27 @@
          "text": "\"I'm only out because it's my job to be out. I don't like it.\""
         }
        ],
-       "else": []
-      },
-      {
-       "if": {
-        "flag": "kd.broken.cloudspire"
-       },
-       "then": [
-        {
-         "say": "cloudspire-warden",
-         "text": "\"Oh. It's you. We heard what you did.\""
-        }
-       ],
        "else": [
         {
-         "say": "cloudspire-warden",
-         "text": "\"Welcome to the Market Steps! Weavers down the far stairs. Docks through the east gate. Monastery up the pilgrim stair.\""
-        },
-        {
-         "say": "cloudspire-warden",
-         "text": "\"If you get lost, follow your nose. If it smells of yak, turn round.\""
+         "if": {
+          "flag": "kd.broken.cloudspire"
+         },
+         "then": [
+          {
+           "say": "cloudspire-warden",
+           "text": "\"Oh. It's you. We heard what you did.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "cloudspire-warden",
+           "text": "\"Welcome to the Market Steps! Weavers down the far stairs. Docks through the east gate. Monastery up the pilgrim stair.\""
+          },
+          {
+           "say": "cloudspire-warden",
+           "text": "\"If you get lost, follow your nose. If it smells of yak, turn round.\""
+          }
+         ]
         }
        ]
       }
@@ -10386,18 +10394,6 @@
       {
        "say": "cloudspire-chimi",
        "text": "\"I've nothing to say to you today.\""
-      }
-     ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "cloudspire.hush"
-     },
-     "then": [
-      {
-       "say": "",
-       "text": "There's nobody at the tables. She's made tea for forty, out of habit."
       }
      ],
      "else": []
@@ -10430,26 +10426,39 @@
      "else": [
       {
        "if": {
-        "flag": "kd.broken.cloudspire"
+        "flag": "cloudspire.hush"
        },
        "then": [
         {
-         "say": "cloudspire-chimi",
-         "text": "\"I've nothing to say to you today.\""
+         "say": "",
+         "text": "There's nobody at the tables. She's made tea for forty, out of habit."
         }
        ],
        "else": [
         {
-         "say": "cloudspire-chimi",
-         "text": "\"Tea! Hot tea! Two sips and you'll grow a moustache!\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"Really?\""
-        },
-        {
-         "say": "cloudspire-chimi",
-         "text": "\"No. But it's very good tea.\""
+         "if": {
+          "flag": "kd.broken.cloudspire"
+         },
+         "then": [
+          {
+           "say": "cloudspire-chimi",
+           "text": "\"I've nothing to say to you today.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "cloudspire-chimi",
+           "text": "\"Tea! Hot tea! Two sips and you'll grow a moustache!\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"Really?\""
+          },
+          {
+           "say": "cloudspire-chimi",
+           "text": "\"No. But it's very good tea.\""
+          }
+         ]
         }
        ]
       }
@@ -10559,19 +10568,20 @@
        "text": "The Deputy Mayor is the only one left on the street. She has not run away. She has, however, eaten the evacuation notice."
       }
      ],
-     "else": []
-    },
-    {
-     "say": "",
-     "text": "A goat in a very small sash that says DEPUTY MAYOR. Nobody else wanted the job."
-    },
-    {
-     "say": "",
-     "text": "It looks at Lee. A goat's pupils are wide, flat bars, so it can see nearly all the way round without turning its head."
-    },
-    {
-     "say": "",
-     "text": "It is keeping an eye on the whole market. It is also eating the minutes of the last meeting."
+     "else": [
+      {
+       "say": "",
+       "text": "A goat in a very small sash that says DEPUTY MAYOR. Nobody else wanted the job."
+      },
+      {
+       "say": "",
+       "text": "It looks at Lee. A goat's pupils are wide, flat bars, so it can see nearly all the way round without turning its head."
+      },
+      {
+       "say": "",
+       "text": "It is keeping an eye on the whole market. It is also eating the minutes of the last meeting."
+      }
+     ]
     }
    ],
    "name": "The Deputy Mayor"
@@ -11043,7 +11053,10 @@
      ]
     }
    ],
-   "name": "Tsomo of the Thousand Cups"
+   "name": "Tsomo of the Thousand Cups",
+   "when": {
+    "not": "cloudspire.out"
+   }
   },
   {
    "id": "cloudspire-teaguest",
@@ -11091,18 +11104,6 @@
       {
        "say": "cloudspire-choden",
        "text": "\"You were our friend. That's the hard part.\""
-      }
-     ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "cloudspire.hush"
-     },
-     "then": [
-      {
-       "say": "cloudspire-choden",
-       "text": "\"Quick! Come away from the open! ...Oh. It's you. Nobody's buying hats. Nobody's OUT.\""
       }
      ],
      "else": []
@@ -11176,18 +11177,31 @@
                "do": [
                 {
                  "if": {
-                  "flag": "kd.broken.cloudspire"
+                  "flag": "cloudspire.hush"
                  },
                  "then": [
                   {
                    "say": "cloudspire-choden",
-                   "text": "\"You were our friend. That's the hard part.\""
+                   "text": "\"Quick! Come away from the open! ...Oh. It's you. Nobody's buying hats. Nobody's OUT.\""
                   }
                  ],
                  "else": [
                   {
-                   "say": "cloudspire-choden",
-                   "text": "\"Hats! Warm hats, tall hats, hats for goats!\""
+                   "if": {
+                    "flag": "kd.broken.cloudspire"
+                   },
+                   "then": [
+                    {
+                     "say": "cloudspire-choden",
+                     "text": "\"You were our friend. That's the hard part.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "cloudspire-choden",
+                     "text": "\"Hats! Warm hats, tall hats, hats for goats!\""
+                    }
+                   ]
                   }
                  ]
                 }
@@ -11214,18 +11228,31 @@
                  "do": [
                   {
                    "if": {
-                    "flag": "kd.broken.cloudspire"
+                    "flag": "cloudspire.hush"
                    },
                    "then": [
                     {
                      "say": "cloudspire-choden",
-                     "text": "\"You were our friend. That's the hard part.\""
+                     "text": "\"Quick! Come away from the open! ...Oh. It's you. Nobody's buying hats. Nobody's OUT.\""
                     }
                    ],
                    "else": [
                     {
-                     "say": "cloudspire-choden",
-                     "text": "\"Hats! Warm hats, tall hats, hats for goats!\""
+                     "if": {
+                      "flag": "kd.broken.cloudspire"
+                     },
+                     "then": [
+                      {
+                       "say": "cloudspire-choden",
+                       "text": "\"You were our friend. That's the hard part.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "cloudspire-choden",
+                       "text": "\"Hats! Warm hats, tall hats, hats for goats!\""
+                      }
+                     ]
                     }
                    ]
                   }
@@ -11241,7 +11268,7 @@
                },
                "then": [
                 {
-                 "choose": "Catch the hat thief. It's by the tea stalls on the middle step of the market.",
+                 "choose": "Catch the hat thief! It's hopping about the market: first along the stalls on the middle step, then down on the bottom street.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -11252,18 +11279,31 @@
                    "do": [
                     {
                      "if": {
-                      "flag": "kd.broken.cloudspire"
+                      "flag": "cloudspire.hush"
                      },
                      "then": [
                       {
                        "say": "cloudspire-choden",
-                       "text": "\"You were our friend. That's the hard part.\""
+                       "text": "\"Quick! Come away from the open! ...Oh. It's you. Nobody's buying hats. Nobody's OUT.\""
                       }
                      ],
                      "else": [
                       {
-                       "say": "cloudspire-choden",
-                       "text": "\"Hats! Warm hats, tall hats, hats for goats!\""
+                       "if": {
+                        "flag": "kd.broken.cloudspire"
+                       },
+                       "then": [
+                        {
+                         "say": "cloudspire-choden",
+                         "text": "\"You were our friend. That's the hard part.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "cloudspire-choden",
+                         "text": "\"Hats! Warm hats, tall hats, hats for goats!\""
+                        }
+                       ]
                       }
                      ]
                     }
@@ -11308,7 +11348,7 @@
                }
               },
               {
-               "toast": "Catch the hat thief. It's by the tea stalls on the middle step of the market."
+               "toast": "Catch the hat thief! It's hopping about the market: first along the stalls on the middle step, then down on the bottom street."
               }
              ]
             },
@@ -11800,6 +11840,280 @@
    }
   },
   {
+   "id": "cloudspire-pem",
+   "map": "gl-cs-market",
+   "x": 6,
+   "y": 30,
+   "look": "cs-pem",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire"
+     },
+     "then": [
+      {
+       "say": "cloudspire-pem",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": []
+    },
+    {
+     "if": {
+      "flag": "quest.csyak.end"
+     },
+     "then": [
+      {
+       "say": "cloudspire-pem",
+       "text": "\"She goes up to the monastery on Tuesdays now. They've given her a cushion. Well. Nine cushions.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.csyak.4"
+       },
+       "then": [
+        {
+         "say": "cloudspire-pem",
+         "text": "\"DUMPLING! Oh, you big hairy pudding, where have you BEEN?\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"She's been meditating. The monks say she's very good at it.\""
+        },
+        {
+         "say": "",
+         "text": "Dumpling breathes out, slowly. She does look wiser. She also looks like she's eaten a curtain."
+        },
+        {
+         "set": {
+          "quest.csyak.end": true
+         }
+        },
+        {
+         "pay": -50,
+         "then": []
+        },
+        {
+         "add": {
+          "have.buttertea": 1
+         }
+        },
+        {
+         "toast": "Found: 50 coin and Butter tea"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.csyak.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.csyak.3"
+           },
+           "then": [
+            {
+             "choose": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "cloudspire.hush"
+                 },
+                 "then": [
+                  {
+                   "say": "cloudspire-pem",
+                   "text": "\"I ought to be inside. But somebody has to see to the yaks.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.cloudspire"
+                   },
+                   "then": [
+                    {
+                     "say": "cloudspire-pem",
+                     "text": "\"I've nothing to say to you today.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "cloudspire-pem",
+                     "text": "\"I've got eleven yaks. I used to have twelve, but I count better now.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.csyak.2"
+             },
+             "then": [
+              {
+               "choose": "Ask the washerwoman in the Weavers' Quarter.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "cloudspire.hush"
+                   },
+                   "then": [
+                    {
+                     "say": "cloudspire-pem",
+                     "text": "\"I ought to be inside. But somebody has to see to the yaks.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.cloudspire"
+                     },
+                     "then": [
+                      {
+                       "say": "cloudspire-pem",
+                       "text": "\"I've nothing to say to you today.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "cloudspire-pem",
+                       "text": "\"I've got eleven yaks. I used to have twelve, but I count better now.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.csyak.1"
+               },
+               "then": [
+                {
+                 "choose": "Ask Auntie Chimi at the tea stall if she's seen a yak.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "cloudspire.hush"
+                     },
+                     "then": [
+                      {
+                       "say": "cloudspire-pem",
+                       "text": "\"I ought to be inside. But somebody has to see to the yaks.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.cloudspire"
+                       },
+                       "then": [
+                        {
+                         "say": "cloudspire-pem",
+                         "text": "\"I've nothing to say to you today.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "cloudspire-pem",
+                         "text": "\"I've got eleven yaks. I used to have twelve, but I count better now.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "cloudspire-pem",
+           "text": "\"Have you seen a yak? Brown. Big. Kind eyes. Answers to Dumpling.\""
+          },
+          {
+           "say": "cloudspire-pem",
+           "text": "\"She's not run away. She's just... friendly. She wanders in, and people are too polite to say anything.\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll find her",
+             "do": [
+              {
+               "set": {
+                "quest.csyak.1": true
+               }
+              },
+              {
+               "toast": "Ask Auntie Chimi at the tea stall if she's seen a yak."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Grandmother Pem"
+  },
+  {
    "id": "cloudspire-dumpling",
    "map": "gl-cs-market",
    "x": 4,
@@ -11870,72 +12184,6 @@
     "flag": "quest.csdye.end"
    },
    "name": "New flags"
-  },
-  {
-   "id": "cloudspire-kites0",
-   "map": "gl-cs-market",
-   "x": 8,
-   "y": 11,
-   "look": "cs-kites",
-   "talk": [
-    {
-     "set": {
-      "seen.cloudspire-kites0": true
-     }
-    },
-    {
-     "say": "",
-     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
-    }
-   ],
-   "when": {
-    "flag": "cloudspire.done"
-   },
-   "name": "Kites"
-  },
-  {
-   "id": "cloudspire-kites1",
-   "map": "gl-cs-market",
-   "x": 26,
-   "y": 11,
-   "look": "cs-kites",
-   "talk": [
-    {
-     "set": {
-      "seen.cloudspire-kites1": true
-     }
-    },
-    {
-     "say": "",
-     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
-    }
-   ],
-   "when": {
-    "flag": "cloudspire.done"
-   },
-   "name": "Kites"
-  },
-  {
-   "id": "cloudspire-kites2",
-   "map": "gl-cs-market",
-   "x": 43,
-   "y": 21,
-   "look": "cs-kites",
-   "talk": [
-    {
-     "set": {
-      "seen.cloudspire-kites2": true
-     }
-    },
-    {
-     "say": "",
-     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
-    }
-   ],
-   "when": {
-    "flag": "cloudspire.done"
-   },
-   "name": "Kites"
   },
   {
    "id": "cloudspire-dyed0",
@@ -12249,7 +12497,7 @@
      "then": [
       {
        "say": "cloudspire-post",
-       "text": "\"I've nothing to say to you today.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
@@ -12285,7 +12533,7 @@
      "then": [
       {
        "say": "cloudspire-socks",
-       "text": "\"You were our friend. That's the hard part.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": [
@@ -12321,19 +12569,7 @@
      "then": [
       {
        "say": "cloudspire-wash",
-       "text": "\"We're busy.\""
-      }
-     ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "cloudspire.hush"
-     },
-     "then": [
-      {
-       "say": "cloudspire-wash",
-       "text": "\"I'll be quick. I don't like being out from under a roof, not since those ships.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": []
@@ -12366,22 +12602,35 @@
      "else": [
       {
        "if": {
-        "flag": "kd.broken.cloudspire"
+        "flag": "cloudspire.hush"
        },
        "then": [
         {
          "say": "cloudspire-wash",
-         "text": "\"We're busy.\""
+         "text": "\"I'll be quick. I don't like being out from under a roof, not since those ships.\""
         }
        ],
        "else": [
         {
-         "say": "cloudspire-wash",
-         "text": "\"Hang the washing up high, where the wind can get at it. Moving air carries the wet away. That's all drying is.\""
-        },
-        {
-         "say": "cloudspire-wash",
-         "text": "\"Mind the green shirt. It bites. ...No, it doesn't. I just don't like it.\""
+         "if": {
+          "flag": "kd.broken.cloudspire"
+         },
+         "then": [
+          {
+           "say": "cloudspire-wash",
+           "text": "\"Oh. It's you. We heard what you did.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "cloudspire-wash",
+           "text": "\"Hang the washing up high, where the wind can get at it. Moving air carries the wet away. That's all drying is.\""
+          },
+          {
+           "say": "cloudspire-wash",
+           "text": "\"Mind the green shirt. It bites. ...No, it doesn't. I just don't like it.\""
+          }
+         ]
         }
        ]
       }
@@ -12404,19 +12653,7 @@
      "then": [
       {
        "say": "cloudspire-dyer",
-       "text": "\"Oh. It's you. We heard what you did.\""
-      }
-     ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "cloudspire.hush"
-     },
-     "then": [
-      {
-       "say": "cloudspire-dyer",
-       "text": "\"I keep looking up. I've dyed the same sock four times.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": []
@@ -12915,22 +13152,35 @@
              "else": [
               {
                "if": {
-                "flag": "kd.broken.cloudspire"
+                "flag": "cloudspire.hush"
                },
                "then": [
                 {
                  "say": "cloudspire-dyer",
-                 "text": "\"Oh. It's you. We heard what you did.\""
+                 "text": "\"I keep looking up. I've dyed the same sock four times.\""
                 }
                ],
                "else": [
                 {
-                 "say": "cloudspire-dyer",
-                 "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
-                },
-                {
-                 "say": "cloudspire-dyer",
-                 "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
+                 "if": {
+                  "flag": "kd.broken.cloudspire"
+                 },
+                 "then": [
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"I've nothing to say to you today.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
+                  }
+                 ]
                 }
                ]
               }
@@ -13035,22 +13285,35 @@
                    "else": [
                     {
                      "if": {
-                      "flag": "kd.broken.cloudspire"
+                      "flag": "cloudspire.hush"
                      },
                      "then": [
                       {
                        "say": "cloudspire-dyer",
-                       "text": "\"Oh. It's you. We heard what you did.\""
+                       "text": "\"I keep looking up. I've dyed the same sock four times.\""
                       }
                      ],
                      "else": [
                       {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
-                      },
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
+                       "if": {
+                        "flag": "kd.broken.cloudspire"
+                       },
+                       "then": [
+                        {
+                         "say": "cloudspire-dyer",
+                         "text": "\"I've nothing to say to you today.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "cloudspire-dyer",
+                         "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
+                        },
+                        {
+                         "say": "cloudspire-dyer",
+                         "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
+                        }
+                       ]
                       }
                      ]
                     }
@@ -13124,7 +13387,7 @@
      "then": [
       {
        "say": "cloudspire-silk",
-       "text": "\"I've nothing to say to you today.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
@@ -13164,7 +13427,7 @@
      "then": [
       {
        "say": "cloudspire-watchman",
-       "text": "\"You were our friend. That's the hard part.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": [
@@ -13200,7 +13463,7 @@
      "then": [
       {
        "say": "cloudspire-balcony",
-       "text": "\"We're busy.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
@@ -13236,7 +13499,7 @@
      "then": [
       {
        "say": "cloudspire-loomer",
-       "text": "\"Oh. It's you. We heard what you did.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": []
@@ -13312,7 +13575,7 @@
        "then": [
         {
          "say": "cloudspire-loomer",
-         "text": "\"Oh. It's you. We heard what you did.\""
+         "text": "\"I've nothing to say to you today.\""
         }
        ],
        "else": [
@@ -13349,7 +13612,7 @@
      "then": [
       {
        "say": "cloudspire-singer",
-       "text": "\"I've nothing to say to you today.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
@@ -13380,7 +13643,7 @@
      "then": [
       {
        "say": "cloudspire-tailor",
-       "text": "\"You were our friend. That's the hard part.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": [
@@ -13415,7 +13678,7 @@
      "then": [
       {
        "say": "cloudspire-toys",
-       "text": "\"We're busy.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": []
@@ -13520,7 +13783,7 @@
          "then": [
           {
            "say": "cloudspire-toys",
-           "text": "\"We're busy.\""
+           "text": "\"Oh. It's you. We heard what you did.\""
           }
          ],
          "else": [
@@ -13543,7 +13806,10 @@
      ]
     }
    ],
-   "name": "Old Penjor the toy-maker"
+   "name": "Old Penjor the toy-maker",
+   "when": {
+    "not": "cloudspire.out"
+   }
   },
   {
    "id": "cloudspire-cushy",
@@ -13559,7 +13825,7 @@
      "then": [
       {
        "say": "cloudspire-cushy",
-       "text": "\"Oh. It's you. We heard what you did.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": [
@@ -13823,7 +14089,7 @@
      "then": [
       {
        "say": "cloudspire-abbot",
-       "text": "\"I've nothing to say to you today.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
@@ -13862,7 +14128,7 @@
      "then": [
       {
        "say": "cloudspire-librarian",
-       "text": "\"You were our friend. That's the hard part.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": [
@@ -13893,7 +14159,7 @@
      "then": [
       {
        "say": "cloudspire-dema",
-       "text": "\"We're busy.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": []
@@ -14179,7 +14445,7 @@
                        "then": [
                         {
                          "say": "cloudspire-dema",
-                         "text": "\"We're busy.\""
+                         "text": "\"Oh. It's you. We heard what you did.\""
                         }
                        ],
                        "else": [
@@ -14304,7 +14570,7 @@
                      "then": [
                       {
                        "say": "cloudspire-dema",
-                       "text": "\"We're busy.\""
+                       "text": "\"Oh. It's you. We heard what you did.\""
                       }
                      ],
                      "else": [
@@ -14435,7 +14701,7 @@
                            "then": [
                             {
                              "say": "cloudspire-dema",
-                             "text": "\"We're busy.\""
+                             "text": "\"Oh. It's you. We heard what you did.\""
                             }
                            ],
                            "else": [
@@ -14538,7 +14804,7 @@
          "then": [
           {
            "say": "cloudspire-dema",
-           "text": "\"We're busy.\""
+           "text": "\"Oh. It's you. We heard what you did.\""
           }
          ],
          "else": [
@@ -14620,19 +14886,20 @@
          "text": "He is sweeping very quietly, and looking at the sky between sweeps."
         }
        ],
-       "else": []
-      },
-      {
-       "say": "cloudspire-sweeper",
-       "text": "\"Every morning I sweep the leaves. Every night the wind puts them back.\""
-      },
-      {
-       "say": "cloudspire-sweeper",
-       "text": "\"The Abbot says that's the lesson. I think it's just leaves.\""
-      },
-      {
-       "say": "cloudspire-sweeper",
-       "text": "\"Shall I tell you a secret? He counts his coins round the back of the monastery, where he thinks nobody goes.\""
+       "else": [
+        {
+         "say": "cloudspire-sweeper",
+         "text": "\"Every morning I sweep the leaves. Every night the wind puts them back.\""
+        },
+        {
+         "say": "cloudspire-sweeper",
+         "text": "\"The Abbot says that's the lesson. I think it's just leaves.\""
+        },
+        {
+         "say": "cloudspire-sweeper",
+         "text": "\"Shall I tell you a secret? He counts his coins round the back of the monastery, where he thinks nobody goes.\""
+        }
+       ]
       }
      ]
     }
@@ -14653,7 +14920,7 @@
      "then": [
       {
        "say": "cloudspire-pilgrim",
-       "text": "\"Oh. It's you. We heard what you did.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": [
@@ -14689,7 +14956,7 @@
      "then": [
       {
        "say": "cloudspire-flags",
-       "text": "\"I've nothing to say to you today.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
@@ -14824,19 +15091,7 @@
      "then": [
       {
        "say": "cloudspire-nun",
-       "text": "\"You were our friend. That's the hard part.\""
-      }
-     ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "cloudspire.hush"
-     },
-     "then": [
-      {
-       "say": "cloudspire-nun",
-       "text": "\"The marigolds don't know there's anything wrong. I come out here to stand next to them.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": []
@@ -14869,22 +15124,35 @@
      "else": [
       {
        "if": {
-        "flag": "kd.broken.cloudspire"
+        "flag": "cloudspire.hush"
        },
        "then": [
         {
          "say": "cloudspire-nun",
-         "text": "\"You were our friend. That's the hard part.\""
+         "text": "\"The marigolds don't know there's anything wrong. I come out here to stand next to them.\""
         }
        ],
        "else": [
         {
-         "say": "cloudspire-nun",
-         "text": "\"Bend down. Now you're as tall as a bee. See how the petals point at the middle? The flower is telling the bee where to go.\""
-        },
-        {
-         "say": "cloudspire-nun",
-         "text": "\"I talk to the marigolds. They're better listeners than the lotuses. The lotuses are a bit stuck up.\""
+         "if": {
+          "flag": "kd.broken.cloudspire"
+         },
+         "then": [
+          {
+           "say": "cloudspire-nun",
+           "text": "\"We're busy.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "cloudspire-nun",
+           "text": "\"Bend down. Now you're as tall as a bee. See how the petals point at the middle? The flower is telling the bee where to go.\""
+          },
+          {
+           "say": "cloudspire-nun",
+           "text": "\"I talk to the marigolds. They're better listeners than the lotuses. The lotuses are a bit stuck up.\""
+          }
+         ]
         }
        ]
       }
@@ -14907,7 +15175,7 @@
      "then": [
       {
        "say": "cloudspire-stars",
-       "text": "\"We're busy.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
@@ -14947,7 +15215,7 @@
      "then": [
       {
        "say": "cloudspire-sand",
-       "text": "\"Oh. It's you. We heard what you did.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": [
@@ -14986,7 +15254,7 @@
      "then": [
       {
        "say": "cloudspire-horns",
-       "text": "\"I've nothing to say to you today.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
@@ -15021,7 +15289,7 @@
      "then": [
       {
        "say": "cloudspire-cookm",
-       "text": "\"You were our friend. That's the hard part.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": []
@@ -15119,7 +15387,7 @@
            "then": [
             {
              "say": "cloudspire-cookm",
-             "text": "\"You were our friend. That's the hard part.\""
+             "text": "\"We're busy.\""
             }
            ],
            "else": [
@@ -15165,7 +15433,7 @@
      "then": [
       {
        "say": "cloudspire-hermit",
-       "text": "\"We're busy.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
@@ -15591,7 +15859,7 @@
      "then": [
       {
        "say": "cloudspire-pilot",
-       "text": "\"Oh. It's you. We heard what you did.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": [
@@ -15627,7 +15895,7 @@
      "then": [
       {
        "say": "cloudspire-lobsang",
-       "text": "\"I've nothing to say to you today.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
@@ -15663,7 +15931,7 @@
      "then": [
       {
        "say": "cloudspire-lobsang2",
-       "text": "\"You were our friend. That's the hard part.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": [
@@ -15695,7 +15963,7 @@
      "then": [
       {
        "say": "cloudspire-wind",
-       "text": "\"We're busy.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
@@ -15826,7 +16094,7 @@
      "then": [
       {
        "say": "cloudspire-fisher",
-       "text": "\"Oh. It's you. We heard what you did.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": [
@@ -15866,19 +16134,7 @@
      "then": [
       {
        "say": "cloudspire-porter",
-       "text": "\"I've nothing to say to you today.\""
-      }
-     ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "cloudspire.hush"
-     },
-     "then": [
-      {
-       "say": "cloudspire-porter",
-       "text": "\"Nobody to carry for. I miss moaning about it.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": []
@@ -15948,18 +16204,31 @@
                "do": [
                 {
                  "if": {
-                  "flag": "kd.broken.cloudspire"
+                  "flag": "cloudspire.hush"
                  },
                  "then": [
                   {
                    "say": "cloudspire-porter",
-                   "text": "\"I've nothing to say to you today.\""
+                   "text": "\"Nobody to carry for. I miss moaning about it.\""
                   }
                  ],
                  "else": [
                   {
-                   "say": "cloudspire-porter",
-                   "text": "\"Everything in this city goes up or down on somebody's back. Usually mine.\""
+                   "if": {
+                    "flag": "kd.broken.cloudspire"
+                   },
+                   "then": [
+                    {
+                     "say": "cloudspire-porter",
+                     "text": "\"You were our friend. That's the hard part.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "cloudspire-porter",
+                     "text": "\"Everything in this city goes up or down on somebody's back. Usually mine.\""
+                    }
+                   ]
                   }
                  ]
                 }
@@ -16052,7 +16321,7 @@
      "then": [
       {
        "say": "cloudspire-under",
-       "text": "\"You were our friend. That's the hard part.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": [
@@ -16084,7 +16353,7 @@
      "then": [
       {
        "say": "cloudspire-bridge",
-       "text": "\"We're busy.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
@@ -16139,7 +16408,7 @@
      "then": [
       {
        "say": "cloudspire-nima",
-       "text": "\"Oh. It's you. We heard what you did.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": []
@@ -16236,7 +16505,7 @@
          "then": [
           {
            "say": "cloudspire-nima",
-           "text": "\"Oh. It's you. We heard what you did.\""
+           "text": "\"I've nothing to say to you today.\""
           }
          ],
          "else": [
@@ -16255,7 +16524,10 @@
      ]
     }
    ],
-   "name": "Nima the boat-builder"
+   "name": "Nima the boat-builder",
+   "when": {
+    "not": "cloudspire.out"
+   }
   },
   {
    "id": "cloudspire-master",
@@ -16271,7 +16543,7 @@
      "then": [
       {
        "say": "cloudspire-master",
-       "text": "\"I've nothing to say to you today.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
@@ -16298,7 +16570,7 @@
      "then": [
       {
        "say": "cloudspire-tinker",
-       "text": "\"You were our friend. That's the hard part.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": []
@@ -16324,7 +16596,7 @@
          "then": [
           {
            "say": "cloudspire-tinker",
-           "text": "\"You were our friend. That's the hard part.\""
+           "text": "\"We're busy.\""
           }
          ],
          "else": [
@@ -16368,7 +16640,7 @@
      "then": [
       {
        "say": "cloudspire-cheese",
-       "text": "\"We're busy.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
@@ -16618,6 +16890,160 @@
    "name": "Something glinting"
   },
   {
+   "id": "cloudspire-cover13",
+   "map": "gl-cs-market",
+   "x": 13,
+   "y": 15,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover13": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
+   "id": "cloudspire-cover16",
+   "map": "gl-cs-market",
+   "x": 16,
+   "y": 15,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover16": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
+   "id": "cloudspire-cover28",
+   "map": "gl-cs-market",
+   "x": 28,
+   "y": 15,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover28": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
+   "id": "cloudspire-cover31",
+   "map": "gl-cs-market",
+   "x": 31,
+   "y": 15,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover31": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
+   "id": "cloudspire-cover34",
+   "map": "gl-cs-market",
+   "x": 34,
+   "y": 15,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover34": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
+   "id": "cloudspire-cover29",
+   "map": "gl-cs-market",
+   "x": 29,
+   "y": 19,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover29": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
+   "id": "cloudspire-cover32",
+   "map": "gl-cs-market",
+   "x": 32,
+   "y": 19,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover32": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
    "id": "q-csthief-1run0-find",
    "map": "gl-cs-market",
    "x": 9,
@@ -16651,8 +17077,8 @@
   {
    "id": "q-csthief-1run1-find",
    "map": "gl-cs-market",
-   "x": 17,
-   "y": 14,
+   "x": 14,
+   "y": 17,
    "look": "cs-thief",
    "talk": [
     {
@@ -16664,7 +17090,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "Round the fountain!"
+     "toast": "Boing!"
     }
    ],
    "when": {
@@ -16687,8 +17113,8 @@
   {
    "id": "q-csthief-1run2-find",
    "map": "gl-cs-market",
-   "x": 26,
-   "y": 16,
+   "x": 19,
+   "y": 15,
    "look": "cs-thief",
    "talk": [
     {
@@ -16700,7 +17126,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "Under the bunting!"
+     "toast": "Past the fountain!"
     }
    ],
    "when": {
@@ -16716,15 +17142,15 @@
    },
    "name": "The thief",
    "from": [
-    17,
-    14
+    14,
+    17
    ]
   },
   {
    "id": "q-csthief-1run3-find",
    "map": "gl-cs-market",
-   "x": 33,
-   "y": 17,
+   "x": 25,
+   "y": 15,
    "look": "cs-thief",
    "talk": [
     {
@@ -16736,7 +17162,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "Down the steps!"
+     "toast": "Under the bunting!"
     }
    ],
    "when": {
@@ -16752,15 +17178,15 @@
    },
    "name": "The thief",
    "from": [
-    26,
-    16
+    19,
+    15
    ]
   },
   {
    "id": "q-csthief-1run4-find",
    "map": "gl-cs-market",
-   "x": 36,
-   "y": 24,
+   "x": 30,
+   "y": 16,
    "look": "cs-thief",
    "talk": [
     {
@@ -16772,7 +17198,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "Along the bottom street!"
+     "toast": "It stops to wave the hat. Cheeky!"
     }
    ],
    "when": {
@@ -16788,15 +17214,15 @@
    },
    "name": "The thief",
    "from": [
-    33,
-    17
+    25,
+    15
    ]
   },
   {
    "id": "q-csthief-1run5-find",
    "map": "gl-cs-market",
-   "x": 29,
-   "y": 24,
+   "x": 34,
+   "y": 18,
    "look": "cs-thief",
    "talk": [
     {
@@ -16808,7 +17234,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "It's slowing down..."
+     "toast": "It's making for the steps!"
     }
    ],
    "when": {
@@ -16824,8 +17250,116 @@
    },
    "name": "The thief",
    "from": [
-    36,
-    24
+    30,
+    16
+   ]
+  },
+  {
+   "id": "q-csthief-1run6-find",
+   "map": "gl-cs-market",
+   "x": 35,
+   "y": 23,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run7": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Down the steps, and along the bottom street!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run6"
+    ],
+    "not": [
+     "quest.csthief.1.run7",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    34,
+    18
+   ]
+  },
+  {
+   "id": "q-csthief-1run7-find",
+   "map": "gl-cs-market",
+   "x": 30,
+   "y": 23,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run8": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Boing!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run7"
+    ],
+    "not": [
+     "quest.csthief.1.run8",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    35,
+    23
+   ]
+  },
+  {
+   "id": "q-csthief-1run8-find",
+   "map": "gl-cs-market",
+   "x": 25,
+   "y": 24,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run9": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "It's slowing down..."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run8"
+    ],
+    "not": [
+     "quest.csthief.1.run9",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    30,
+    23
    ]
   },
   {
@@ -16859,7 +17393,7 @@
    "when": {
     "flag": [
      "quest.csthief.1",
-     "quest.csthief.1.run6"
+     "quest.csthief.1.run9"
     ],
     "not": [
      "quest.csthief.2",
@@ -16868,7 +17402,7 @@
    },
    "name": "The thief",
    "from": [
-    29,
+    25,
     24
    ]
   },
@@ -16940,6 +17474,42 @@
    ]
   },
   {
+   "id": "q-csthief-2run2-find",
+   "map": "gl-cs-weavers",
+   "x": 18,
+   "y": 16,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.2.run3": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Under the washing!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.2",
+     "quest.csthief.2.run2"
+    ],
+    "not": [
+     "quest.csthief.2.run3",
+     "quest.csthief.3",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    22,
+    14
+   ]
+  },
+  {
    "id": "q-csthief-2-find",
    "map": "gl-cs-weavers",
    "x": 12,
@@ -17002,7 +17572,7 @@
    "when": {
     "flag": [
      "quest.csthief.2",
-     "quest.csthief.2.run2"
+     "quest.csthief.2.run3"
     ],
     "not": [
      "quest.csthief.3",
@@ -17011,8 +17581,8 @@
    },
    "name": "The thief",
    "from": [
-    22,
-    14
+    18,
+    16
    ]
   },
   {
@@ -17076,7 +17646,7 @@
      "then": [
       {
        "say": "cloudspire-tsering",
-       "text": "\"Oh. It's you. We heard what you did.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": []
@@ -17259,7 +17829,7 @@
                    "then": [
                     {
                      "say": "cloudspire-tsering",
-                     "text": "\"Oh. It's you. We heard what you did.\""
+                     "text": "\"I've nothing to say to you today.\""
                     }
                    ],
                    "else": [
@@ -17347,7 +17917,7 @@
                  "then": [
                   {
                    "say": "cloudspire-tsering",
-                   "text": "\"Oh. It's you. We heard what you did.\""
+                   "text": "\"I've nothing to say to you today.\""
                   }
                  ],
                  "else": [
@@ -17441,7 +18011,7 @@
                        "then": [
                         {
                          "say": "cloudspire-tsering",
-                         "text": "\"Oh. It's you. We heard what you did.\""
+                         "text": "\"I've nothing to say to you today.\""
                         }
                        ],
                        "else": [
@@ -17806,7 +18376,8 @@
     },
     {
      "set": {
-      "cloudspire.hush": false
+      "cloudspire.hush": false,
+      "cloudspire.out": true
      }
     },
     {
@@ -17828,253 +18399,6 @@
     ]
    },
    "name": "The great bell"
-  },
-  {
-   "id": "cloudspire-pem",
-   "map": "gl-cs-market",
-   "x": 6,
-   "y": 30,
-   "look": "cs-pem",
-   "talk": [
-    {
-     "if": {
-      "flag": "kd.broken.cloudspire"
-     },
-     "then": [
-      {
-       "say": "cloudspire-pem",
-       "text": "\"I've nothing to say to you today.\""
-      }
-     ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "cloudspire.hush"
-     },
-     "then": [
-      {
-       "say": "cloudspire-pem",
-       "text": "\"I ought to be inside. But somebody has to see to the yaks.\""
-      }
-     ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "quest.csyak.end"
-     },
-     "then": [
-      {
-       "say": "cloudspire-pem",
-       "text": "\"She goes up to the monastery on Tuesdays now. They've given her a cushion. Well. Nine cushions.\""
-      }
-     ],
-     "else": [
-      {
-       "if": {
-        "flag": "quest.csyak.4"
-       },
-       "then": [
-        {
-         "say": "cloudspire-pem",
-         "text": "\"DUMPLING! Oh, you big hairy pudding, where have you BEEN?\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"She's been meditating. The monks say she's very good at it.\""
-        },
-        {
-         "say": "",
-         "text": "Dumpling breathes out, slowly. She does look wiser. She also looks like she's eaten a curtain."
-        },
-        {
-         "set": {
-          "quest.csyak.end": true
-         }
-        },
-        {
-         "pay": -50,
-         "then": []
-        },
-        {
-         "add": {
-          "have.buttertea": 1
-         }
-        },
-        {
-         "toast": "Found: 50 coin and Butter tea"
-        }
-       ],
-       "else": [
-        {
-         "if": {
-          "flag": "quest.csyak.1"
-         },
-         "then": [
-          {
-           "if": {
-            "flag": "quest.csyak.3"
-           },
-           "then": [
-            {
-             "choose": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.",
-             "options": [
-              {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "if": {
-                  "flag": "kd.broken.cloudspire"
-                 },
-                 "then": [
-                  {
-                   "say": "cloudspire-pem",
-                   "text": "\"I've nothing to say to you today.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "cloudspire-pem",
-                   "text": "\"I've got eleven yaks. I used to have twelve, but I count better now.\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ],
-           "else": [
-            {
-             "if": {
-              "flag": "quest.csyak.2"
-             },
-             "then": [
-              {
-               "choose": "Ask the washerwoman in the Weavers' Quarter.",
-               "options": [
-                {
-                 "label": "I'm on it",
-                 "do": []
-                },
-                {
-                 "label": "Just chat",
-                 "do": [
-                  {
-                   "if": {
-                    "flag": "kd.broken.cloudspire"
-                   },
-                   "then": [
-                    {
-                     "say": "cloudspire-pem",
-                     "text": "\"I've nothing to say to you today.\""
-                    }
-                   ],
-                   "else": [
-                    {
-                     "say": "cloudspire-pem",
-                     "text": "\"I've got eleven yaks. I used to have twelve, but I count better now.\""
-                    }
-                   ]
-                  }
-                 ]
-                }
-               ]
-              }
-             ],
-             "else": [
-              {
-               "if": {
-                "flag": "quest.csyak.1"
-               },
-               "then": [
-                {
-                 "choose": "Ask Auntie Chimi at the tea stall if she's seen a yak.",
-                 "options": [
-                  {
-                   "label": "I'm on it",
-                   "do": []
-                  },
-                  {
-                   "label": "Just chat",
-                   "do": [
-                    {
-                     "if": {
-                      "flag": "kd.broken.cloudspire"
-                     },
-                     "then": [
-                      {
-                       "say": "cloudspire-pem",
-                       "text": "\"I've nothing to say to you today.\""
-                      }
-                     ],
-                     "else": [
-                      {
-                       "say": "cloudspire-pem",
-                       "text": "\"I've got eleven yaks. I used to have twelve, but I count better now.\""
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ]
-                }
-               ],
-               "else": [
-                {
-                 "toast": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights."
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "cloudspire-pem",
-           "text": "\"Have you seen a yak? Brown. Big. Kind eyes. Answers to Dumpling.\""
-          },
-          {
-           "say": "cloudspire-pem",
-           "text": "\"She's not run away. She's just... friendly. She wanders in, and people are too polite to say anything.\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
-            {
-             "label": "I'll find her",
-             "do": [
-              {
-               "set": {
-                "quest.csyak.1": true
-               }
-              },
-              {
-               "toast": "Ask Auntie Chimi at the tea stall if she's seen a yak."
-              }
-             ]
-            },
-            {
-             "label": "Not now",
-             "do": []
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "name": "Grandmother Pem"
   },
   {
    "id": "q-csyak-3-find",
@@ -18550,6 +18874,306 @@
    "name": "The washing pot"
   },
   {
+   "id": "cloudspire-kites0",
+   "map": "gl-cs-market",
+   "x": 8,
+   "y": 11,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites0": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-kites1",
+   "map": "gl-cs-market",
+   "x": 26,
+   "y": 11,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites1": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-kites2",
+   "map": "gl-cs-market",
+   "x": 43,
+   "y": 21,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites2": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-kites3",
+   "map": "gl-cs-weavers",
+   "x": 24,
+   "y": 8,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites3": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-kites4",
+   "map": "gl-cs-weavers",
+   "x": 39,
+   "y": 15,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites4": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-kites5",
+   "map": "gl-cs-heights",
+   "x": 41,
+   "y": 19,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites5": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-kites6",
+   "map": "gl-cs-heights",
+   "x": 29,
+   "y": 23,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites6": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-kites7",
+   "map": "gl-cs-docks",
+   "x": 22,
+   "y": 15,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites7": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-kites8",
+   "map": "gl-cs-docks",
+   "x": 40,
+   "y": 15,
+   "look": "cs-kites",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-kites8": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."
+    }
+   ],
+   "when": {
+    "flag": "quest.csbell.4"
+   },
+   "name": "Kites"
+  },
+  {
+   "id": "cloudspire-out1",
+   "map": "gl-cs-market",
+   "x": 27,
+   "y": 13,
+   "look": "cs-tsomo",
+   "talk": [
+    {
+     "say": "",
+     "text": "Tsomo, Old Penjor and Nima are all standing in the street at once."
+    },
+    {
+     "say": "cloudspire-out1",
+     "text": "\"After you!\""
+    },
+    {
+     "say": "",
+     "text": "\"No, no, after YOU!\" \"I couldn't possibly!\" They all start laughing, and they can't stop."
+    },
+    {
+     "say": "",
+     "text": "Then they all go in for tea, together. It takes them quite a while to get through the door."
+    },
+    {
+     "set": {
+      "cloudspire.out": false
+     }
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.out"
+   },
+   "name": "Tsomo"
+  },
+  {
+   "id": "cloudspire-out2",
+   "map": "gl-cs-market",
+   "x": 25,
+   "y": 13,
+   "look": "cs-penjor",
+   "talk": [
+    {
+     "say": "",
+     "text": "Tsomo, Old Penjor and Nima are all standing in the street at once."
+    },
+    {
+     "say": "cloudspire-out2",
+     "text": "\"After you!\""
+    },
+    {
+     "say": "",
+     "text": "\"No, no, after YOU!\" \"I couldn't possibly!\" They all start laughing, and they can't stop."
+    },
+    {
+     "say": "",
+     "text": "Then they all go in for tea, together. It takes them quite a while to get through the door."
+    },
+    {
+     "set": {
+      "cloudspire.out": false
+     }
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.out"
+   },
+   "name": "Old Penjor"
+  },
+  {
+   "id": "cloudspire-out3",
+   "map": "gl-cs-market",
+   "x": 29,
+   "y": 13,
+   "look": "cs-nima",
+   "talk": [
+    {
+     "say": "",
+     "text": "Tsomo, Old Penjor and Nima are all standing in the street at once."
+    },
+    {
+     "say": "cloudspire-out3",
+     "text": "\"After you!\""
+    },
+    {
+     "say": "",
+     "text": "\"No, no, after YOU!\" \"I couldn't possibly!\" They all start laughing, and they can't stop."
+    },
+    {
+     "say": "",
+     "text": "Then they all go in for tea, together. It takes them quite a while to get through the door."
+    },
+    {
+     "set": {
+      "cloudspire.out": false
+     }
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.out"
+   },
+   "name": "Nima"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -18904,8 +19528,8 @@
   {
    "id": "wild-cs-market",
    "map": "gl-cs-market",
-   "x": 38,
-   "y": 25,
+   "x": 34,
+   "y": 27,
    "look": "glint",
    "talk": [
     {
@@ -18920,8 +19544,8 @@
   {
    "id": "wild-cs-weavers",
    "map": "gl-cs-weavers",
-   "x": 21,
-   "y": 8,
+   "x": 38,
+   "y": 5,
    "look": "glint",
    "talk": [
     {
@@ -18936,7 +19560,7 @@
   {
    "id": "wild-cs-heights",
    "map": "gl-cs-heights",
-   "x": 32,
+   "x": 25,
    "y": 21,
    "look": "glint",
    "talk": [
@@ -28932,10 +29556,10 @@
   {
    "map": "gl-cs-market",
    "area": [
-    15,
     12,
-    19,
-    16
+    15,
+    16,
+    19
    ],
    "when": {
     "flag": [
@@ -28958,17 +29582,17 @@
      "sfx": "hop"
     },
     {
-     "toast": "Round the fountain!"
+     "toast": "Boing!"
     }
    ]
   },
   {
    "map": "gl-cs-market",
    "area": [
-    24,
-    14,
-    28,
-    18
+    17,
+    13,
+    21,
+    17
    ],
    "when": {
     "flag": [
@@ -28991,17 +29615,17 @@
      "sfx": "hop"
     },
     {
-     "toast": "Under the bunting!"
+     "toast": "Past the fountain!"
     }
    ]
   },
   {
    "map": "gl-cs-market",
    "area": [
-    31,
-    15,
-    35,
-    19
+    23,
+    13,
+    27,
+    17
    ],
    "when": {
     "flag": [
@@ -29024,17 +29648,17 @@
      "sfx": "hop"
     },
     {
-     "toast": "Down the steps!"
+     "toast": "Under the bunting!"
     }
    ]
   },
   {
    "map": "gl-cs-market",
    "area": [
-    34,
-    22,
-    38,
-    26
+    28,
+    14,
+    32,
+    18
    ],
    "when": {
     "flag": [
@@ -29057,17 +29681,17 @@
      "sfx": "hop"
     },
     {
-     "toast": "Along the bottom street!"
+     "toast": "It stops to wave the hat. Cheeky!"
     }
    ]
   },
   {
    "map": "gl-cs-market",
    "area": [
-    27,
-    22,
-    31,
-    26
+    32,
+    16,
+    36,
+    20
    ],
    "when": {
     "flag": [
@@ -29084,6 +29708,105 @@
     {
      "set": {
       "quest.csthief.1.run6": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "It's making for the steps!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    33,
+    21,
+    37,
+    25
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run6"
+    ],
+    "not": [
+     "quest.csthief.1.run7",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run7": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Down the steps, and along the bottom street!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    28,
+    21,
+    32,
+    25
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run7"
+    ],
+    "not": [
+     "quest.csthief.1.run8",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run8": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Boing!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    23,
+    22,
+    27,
+    26
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run8"
+    ],
+    "not": [
+     "quest.csthief.1.run9",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run9": true
      }
     },
     {
@@ -29156,6 +29879,39 @@
     },
     {
      "toast": "Round the corner!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-weavers",
+   "area": [
+    16,
+    14,
+    20,
+    18
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.2",
+     "quest.csthief.2.run2"
+    ],
+    "not": [
+     "quest.csthief.2.run3",
+     "quest.csthief.3",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.2.run3": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Under the washing!"
     }
    ]
   },
@@ -42225,9 +42981,18 @@
     "stage": "g100"
    },
    {
-    "set": {
-     "cloudspire.hush": false
-    }
+    "if": {
+     "flag": "quest.csbell.1",
+     "not": "quest.csbell.4"
+    },
+    "then": [],
+    "else": [
+     {
+      "set": {
+       "cloudspire.hush": false
+      }
+     }
+    ]
    },
    {
     "goto": {
