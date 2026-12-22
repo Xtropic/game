@@ -740,8 +740,11 @@ part10.add(globals())
 districts.add(globals())
 hidden.add(globals())
 interiors.add(globals())
+_were = ({id(a) for a in actors}, set(S), {id(t) for t in steps})  # the first story, before the cities and adventure places came
 import cities; cities.add(globals())  # cities and towns: every city_*.py (cities.py says how to add one)
 import adventures; adventures.add(globals())  # adventure places: every adv_*.py (adventures.py says how to add one)
+
+import purse; purse.lighten([a for a in actors if id(a) not in _were[0]], [S[k] for k in S if k not in _were[1]], [t for t in steps if id(t) not in _were[2]])
 
 # Brain Sparks (audit 9: choosing didn't matter in science questions): the right answer first time earns a Brain Spark
 # and 10 coin, once per question. The count shows in the notebook's Ranks page.

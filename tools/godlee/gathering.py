@@ -131,7 +131,7 @@ def add(G):
             return False
         assert walk(S[script]), (script, start)
 
-    after("omelette", "Behind the tents, Daddy and the cooks", iff({"flag": "higglebridge.done"}, [n("Nettie Plank and the bargees of Higglebridge brought the eggs. They tried to pay Daddy for taking them.")]))
+    after("omelette", "Behind the tents, Daddy and the cooks", iff({"flag": "higglebridge.done"}, [n("Mabel Plank and the bargees of Higglebridge brought the eggs. They tried to pay Daddy for taking them.")]))
     after("council10", "At the end of the row, Lee plants", iff({"flag": "morning.done", "not": "kd.broken.sunmarch"}, [n("Somebody has hung mirrors all down the ridge, from the House of a Thousand Mornings. Each one catches the light and hands it on to the next, as far as the very last tent.")]))
     after("council10", "Charlee sneezes, decisively.", iff({"flag": "humdrum.done"}, [n("The ground begins to hum. It's low, and it goes right down into your socks. One by one, along the whole ridge, people hum back.")]))
     after("armyWon", "The Gloam's army breaks", iff({"flag": "kettle.done"}, [n("Far away, over the hills, one deep bell begins to ring. It isn't a warning. It's Hrefna. All's well.")]))
