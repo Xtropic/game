@@ -2,7 +2,7 @@
 signposts, tracks, treehouses, lanterns, leaf piles. Found by advart.py by its name."""
 import math
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 import cityart
 from cityart import INK, rgbof, shade, thing
 from advart import BRASS, _figure, _glow, _p
@@ -30,6 +30,11 @@ def mwcrown(im, d, k, arg="0"): mwtree(im, d, k, arg, bare=True)  # the top of a
 def decks(im, raw, A, PX):
     """The treetop walkways: a wooden edge you could fall off, a long drop under it, and a rope rail all round."""
     q = ImageDraw.Draw(im, "RGBA"); th, tw = len(raw), len(raw[0]); flat = lambda x, y: 0 <= x < tw and 0 <= y < th and raw[y][x] in ("plank", "exit", "door"); on = lambda x, y: flat(x, y) or (0 <= x < tw and 0 <= y < th and raw[y][x] in ("stall", "campfire") and flat(x - 1, y) + flat(x + 1, y) + flat(x, y - 1) + flat(x, y + 1) > 1); rope, post = (232, 206, 150, 255), (112, 74, 46, 255)
+    # everywhere that isn't deck, the forest floor, far below: soft russet and gold, out of focus
+    r = np.random.default_rng(7); far = Image.new("RGB", (im.width // 8, im.height // 8), (112, 62, 52)); f = ImageDraw.Draw(far)
+    for _ in range(im.width * im.height // 9000): x, y, z = r.uniform(0, far.width), r.uniform(0, far.height), r.uniform(3, 11); f.ellipse((x - z, y - z * .7, x + z, y + z * .7), fill=[(146, 78, 50), (124, 58, 56), (168, 104, 54), (92, 54, 58), (134, 92, 52)][int(r.integers(5))])
+    hole = Image.new("L", im.size, 255); h = ImageDraw.Draw(hole); [h.rectangle(((x + A if x else 0) * PX, (y + A) * PX, ((x + A + 1) if x < tw - 1 else tw + 2 * A) * PX - 1, (y + A + 1) * PX - 1), fill=0) for y in range(th) for x in range(tw) if on(x, y)]
+    im.paste(far.filter(ImageFilter.GaussianBlur(3)).resize(im.size, Image.BICUBIC), (0, 0), hole)
     for y in range(th):
         for x in range(tw):
             if not on(x, y): continue
@@ -214,10 +219,20 @@ def mwwhisper(im, d, k, _="1"):  # a whisperling: russet fur, a feathery tail an
 
 
 @thing(1.6, .8)
-def mwspecs(im, d, k, _="1"):  # a pair of spectacles made of twigs
+def mwspecs(im, d, k, arg="1"):  # a pair of spectacles made of twigs
     q = ImageDraw.Draw(im)
     for w, c in ((.13, INK[:3]), (.08, (170, 116, 66))): [q.ellipse(_rect(k, x - .28, .14, x + .28, .7), outline=c, width=int(w * k)) for x in (.42, 1.18)]; q.arc(_rect(k, .62, .24, .98, .6), 200, 340, fill=c, width=int(w * k))
-    [q.ellipse(_rect(k, x - .2, .22, x + .2, .62), fill=(200, 236, 250, 120)) for x in (.42, 1.18)]
+    [q.ellipse(_rect(k, x - .2, .22, x + .2, .62), fill=(200, 236, 250, 120) if arg != "dusty" else (150, 146, 142, 235)) for x in (.42, 1.18)]
+
+
+@thing(2.4, 1.5)
+def mwfrogs(im, d, k, arg="5"):  # frogs on a lily pad
+    _oval(im, k, .06, .55, 2.34, 1.42, (92, 168, 84)); q = ImageDraw.Draw(im); q.polygon(_p(k, (1.2, 1.0), (1.75, 1.5), (2.15, 1.38)), fill=(0, 0, 0, 0))
+    for i in range(int(arg)):
+        x, y = (.45, .82, 1.2, 1.58, 1.95, 1.2)[i], (.86, .66, .92, .66, .84, 1.24)[i]
+        _oval(im, k, x - .2, y - .16, x + .2, y + .14, (126, 206, 74), .75, 1.2, 3)
+        for s in (-1, 1): _oval(im, k, x + s * .1 - .065, y - .26, x + s * .1 + .065, y - .12, (150, 222, 96), .9, 1.1, 2); q = ImageDraw.Draw(im); q.ellipse(_rect(k, x + s * .1 - .026, y - .22, x + s * .1 + .026, y - .16), fill=(30, 26, 40))
+        q.arc(_rect(k, x - .1, y - .1, x + .1, y + .06), 20, 160, fill=(40, 60, 30), width=max(2, int(.02 * k)))
 
 
 if __name__ == "__main__":  # python3 tools/godlee/advart_muddlewood.py battle: Bramblebeard's picture for the fight

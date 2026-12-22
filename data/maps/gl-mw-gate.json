@@ -51,6 +51,7 @@
    "when": {
     "flag": "muddlewood.friend",
     "not": [
+     "muddlewood.treasure",
      "muddlewood.out",
      "muddlewood.done"
     ]

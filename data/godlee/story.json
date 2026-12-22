@@ -21262,6 +21262,11 @@
          },
          "then": [
           {
+           "set": {
+            "named.gl-pardon": true
+           }
+          },
+          {
            "kith": {
             "species": "veil-mistwing",
             "level": 5,
@@ -21272,8 +21277,7 @@
           },
           {
            "set": {
-            "humdrum.pardon": true,
-            "named.gl-pardon": true
+            "humdrum.pardon": true
            }
           },
           {
@@ -21334,6 +21338,11 @@
            },
            "then": [
             {
+             "set": {
+              "named.gl-pardon": true
+             }
+            },
+            {
              "kith": {
               "species": "veil-mistwing",
               "level": 5,
@@ -21344,8 +21353,7 @@
             },
             {
              "set": {
-              "humdrum.pardon": true,
-              "named.gl-pardon": true
+              "humdrum.pardon": true
              }
             },
             {
@@ -22973,6 +22981,72 @@
     "flag": "glNeedle"
    },
    "name": "A signpost"
+  },
+  {
+   "id": "muddlewood-peep0",
+   "map": "gl-orchard",
+   "x": 30,
+   "y": 9,
+   "look": "mw-peep0",
+   "facing": "down",
+   "when": {
+    "flag": "glNeedle"
+   }
+  },
+  {
+   "id": "muddlewood-peep1",
+   "map": "gl-orchard",
+   "x": 31,
+   "y": 9,
+   "look": "mw-peep1",
+   "facing": "down",
+   "when": {
+    "flag": "glNeedle"
+   }
+  },
+  {
+   "id": "muddlewood-peep2",
+   "map": "gl-orchard",
+   "x": 30,
+   "y": 13,
+   "look": "mw-peep2",
+   "facing": "down",
+   "when": {
+    "flag": "glNeedle"
+   }
+  },
+  {
+   "id": "muddlewood-peep3",
+   "map": "gl-orchard",
+   "x": 31,
+   "y": 14,
+   "look": "mw-peep0",
+   "facing": "down",
+   "when": {
+    "flag": "glNeedle"
+   }
+  },
+  {
+   "id": "muddlewood-peep4",
+   "map": "gl-orchard",
+   "x": 31,
+   "y": 8,
+   "look": "mw-peep1",
+   "facing": "down",
+   "when": {
+    "flag": "glNeedle"
+   }
+  },
+  {
+   "id": "muddlewood-peep5",
+   "map": "gl-orchard",
+   "x": 31,
+   "y": 13,
+   "look": "mw-peep2",
+   "facing": "down",
+   "when": {
+    "flag": "glNeedle"
+   }
   },
   {
    "id": "muddlewood-twig",
@@ -25017,7 +25091,7 @@
    ],
    "when": {
     "flag": "muddlewood.hid0",
-    "not": "muddlewood.specs"
+    "not": "muddlewood.popped"
    },
    "name": "A pile of leaves"
   },
@@ -25034,7 +25108,7 @@
     }
    ],
    "when": {
-    "flag": "muddlewood.specs"
+    "flag": "muddlewood.popped"
    },
    "name": "A pile of leaves"
   },
@@ -25115,7 +25189,7 @@
    ],
    "when": {
     "flag": "muddlewood.hid2",
-    "not": "muddlewood.specs"
+    "not": "muddlewood.popped"
    },
    "name": "A pile of leaves"
   },
@@ -25132,7 +25206,7 @@
     }
    ],
    "when": {
-    "flag": "muddlewood.specs"
+    "flag": "muddlewood.popped"
    },
    "name": "A pile of leaves"
   },
@@ -25209,7 +25283,7 @@
    ],
    "when": {
     "flag": "muddlewood.hid4",
-    "not": "muddlewood.specs"
+    "not": "muddlewood.popped"
    },
    "name": "A pile of leaves"
   },
@@ -25226,7 +25300,7 @@
     }
    ],
    "when": {
-    "flag": "muddlewood.specs"
+    "flag": "muddlewood.popped"
    },
    "name": "A pile of leaves"
   },
@@ -25377,6 +25451,11 @@
          },
          "then": [
           {
+           "set": {
+            "named.gl-psst": true
+           }
+          },
+          {
            "kith": {
             "species": "orchard-ringtail",
             "level": 9,
@@ -25387,8 +25466,7 @@
           },
           {
            "set": {
-            "muddlewood.psst": true,
-            "named.gl-psst": true
+            "muddlewood.psst": true
            }
           },
           {
@@ -25672,7 +25750,7 @@
    "id": "muddlewood-badger2",
    "map": "gl-mw-oak",
    "x": 22,
-   "y": 13,
+   "y": 16,
    "look": "mw-guardian",
    "talk": [
     {
@@ -25683,9 +25761,60 @@
     "eq": {
      "muddlewood.bp": 2
     },
-    "not": "muddlewood.friend"
+    "not": [
+     "muddlewood.friend",
+     "muddlewood.seeing"
+    ]
    },
    "name": "Bramblebeard"
+  },
+  {
+   "id": "muddlewood-badgersees",
+   "map": "gl-mw-oak",
+   "x": 22,
+   "y": 16,
+   "look": "mw-friend",
+   "facing": "down",
+   "when": {
+    "flag": "muddlewood.seeing",
+    "not": "muddlewood.friend"
+   }
+  },
+  {
+   "id": "muddlewood-climber0",
+   "map": "gl-mw-oak",
+   "x": 19,
+   "y": 15,
+   "look": "mw-whisper",
+   "facing": "down",
+   "when": {
+    "flag": "muddlewood.climb",
+    "not": "muddlewood.friend"
+   }
+  },
+  {
+   "id": "muddlewood-climber1",
+   "map": "gl-mw-oak",
+   "x": 25,
+   "y": 14,
+   "look": "mw-whisper",
+   "facing": "down",
+   "when": {
+    "flag": "muddlewood.climb",
+    "not": "muddlewood.friend"
+   }
+  },
+  {
+   "id": "muddlewood-climber2",
+   "map": "gl-mw-oak",
+   "x": 26,
+   "y": 15,
+   "look": "mw-whisper",
+   "facing": "down",
+   "when": {
+    "flag": "muddlewood.climb",
+    "not": "muddlewood.friend"
+   }
   },
   {
    "id": "muddlewood-log0",
@@ -26093,15 +26222,11 @@
            }
           },
           {
-           "say": "",
-           "text": "Up through the red, out through the gold, and for one long moment there's nothing over them but sky, and nothing under them but every colour there is."
-          },
-          {
            "say": "ash",
            "text": "\"AROOOOO!\""
           },
           {
-           "fade": "Boing."
+           "fade": "Up through the red, out through the gold. And for one long moment there's nothing over them but sky."
           },
           {
            "goto": {
@@ -58988,6 +59113,12 @@
     "mood": "tender"
    },
    {
+    "look": {
+     "x": 22,
+     "y": 15
+    }
+   },
+   {
     "say": "",
     "text": "The old badger sits down in the leaves with a bump. His sides are heaving."
    },
@@ -59004,6 +59135,11 @@
     "text": "Lee climbs up on a root, and hooks the spectacles over his ears, one, and then the other."
    },
    {
+    "set": {
+     "muddlewood.seeing": true
+    }
+   },
+   {
     "say": "",
     "text": "Bramblebeard blinks. He looks at Lee. He looks at Charlee. He looks up, and up, at all that red and gold."
    },
@@ -59017,7 +59153,16 @@
    },
    {
     "say": "",
-    "text": "A leaf behind him says psst. He turns round. There they are, ears and all."
+    "text": "A leaf beside him says psst."
+   },
+   {
+    "set": {
+     "muddlewood.climb": true
+    }
+   },
+   {
+    "say": "",
+    "text": "He turns round. There they are, ears and all."
    },
    {
     "say": "muddlewood-badger",
@@ -59025,12 +59170,7 @@
    },
    {
     "say": "",
-    "text": "They climb up his back, one after another, and sit down in the moss, where they always used to."
-   },
-   {
-    "set": {
-     "muddlewood.friend": true
-    }
+    "text": "They sit down round his feet, in the warm, where they always used to."
    },
    {
     "say": "muddlewood-badger",
@@ -59038,7 +59178,7 @@
    },
    {
     "say": "muddlewood-badger",
-    "text": "\"I'm slow, and I don't care for boats. \""
+    "text": "\"I'm slow, and I don't care for boats.\""
    },
    {
     "if": {
@@ -59060,6 +59200,18 @@
       "text": "\"But if you ever light a lamp because you need somebody, I shall see it now. And I'll come.\""
      }
     ]
+   },
+   {
+    "say": "",
+    "text": "He ambles off to a patch of sun, to read a leaf."
+   },
+   {
+    "look": null
+   },
+   {
+    "set": {
+     "muddlewood.friend": true
+    }
    },
    {
     "sfx": "clank"

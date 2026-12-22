@@ -154,11 +154,19 @@
    "when": {
     "flag": "muddlewood.friend",
     "not": [
+     "muddlewood.treasure",
      "muddlewood.out",
      "muddlewood.done"
     ]
    },
    "text": "Bramblebeard is waiting by the Grandfather Oak, and so is the way home."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
   },
   {
    "when": {

@@ -98,9 +98,9 @@
    "at": [
     [
      21,
-     12,
+     15,
      23,
-     13
+     16
     ]
    ]
   }
@@ -140,7 +140,7 @@
    "text": "He's by the oak. Go and stand in front of him.",
    "at": [
     22,
-    14
+    17
    ]
   },
   {
@@ -172,6 +172,13 @@
     7,
     14
    ]
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
   }
  ]
 }

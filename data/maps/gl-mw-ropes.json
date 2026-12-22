@@ -90,6 +90,7 @@
    "when": {
     "flag": "muddlewood.friend",
     "not": [
+     "muddlewood.treasure",
      "muddlewood.out",
      "muddlewood.done"
     ]
@@ -105,6 +106,13 @@
     ]
    },
    "text": "The spectacles belong at the Grandfather Oak, past the Lantern Glade."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
   },
   {
    "when": {
