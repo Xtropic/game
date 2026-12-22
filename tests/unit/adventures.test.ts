@@ -137,7 +137,7 @@ function spot(n: Now): Spot {
  *  worked out once for each way the rest can be. leads: what it can all lead to; ends: for each corner of it he could work himself
  *  into and not get back from, which of those are still open to him (so he must be able to finish from one of them). */
 interface Room { leads: Next[]; ends: { open: number[]; how: string }[]; plan: Plan }
-interface Node { n: Now; to: number[]; leads: number[]; from: number; why: string }
+interface Node { n: Now; to: number[]; leads: number[]; from: number; why: string; /** where he is if he saves here and loads: what is put right on the way in is put right round him */ loaded: number }
 interface Plan { ids: Map<string, number>; nodes: Node[]; leads: Next[]; leadIds: Map<string, number>; near: Set<string>; got: Set<string>; nohint: string[] }
 /** What is put right each time he comes in: pushed things, fallen planks. */
 const mended = (m: string): string[] => [...(MAPS[m].resets ?? []), ...place(m).actors.filter((a) => a.push).map((a) => `at.${a.id}`)];
@@ -146,7 +146,7 @@ function room(n0: Now, mild: (f: string) => boolean, care: Set<string>): Room {
   const asks = place(n0.map).asks, name = (m: Now): string => `${localKey(m)}|${spot(m).low}`, k0 = name(n0), known = rooms.get(k0); if (known) return known;
   const steady = n0.map + "|" + asks.filter((f) => !mild(f)).map((f) => String(n0.flags[f] || "")).join("|"), loose = asks.filter((f) => mild(f) && care.has(f));
   let P = plans.get(steady); if (!P) { P = { ids: new Map(), nodes: [], leads: [], leadIds: new Map(), near: new Set(), got: new Set(), nohint: [] }; plans.set(steady, P); }
-  const { ids, nodes, leads, leadIds, near, got, nohint } = P, add = (m: Now, from: number, why: string): number => { const k = name(m); let j = ids.get(k); if (j === undefined) { j = nodes.length; ids.set(k, j); nodes.push({ n: m, to: [], leads: [], from, why }); } return j; };
+  const { ids, nodes, leads, leadIds, near, got, nohint } = P, add = (m: Now, from: number, why: string): number => { const k = name(m); let j = ids.get(k); if (j === undefined) { j = nodes.length; ids.set(k, j); nodes.push({ n: m, to: [], leads: [], from, why, loaded: -1 }); } return j; };
   const first = nodes.length, root = add(n0, -1, "");
   for (let i = first; i < nodes.length; i++) {
     if (nodes.length > 60000) throw new Error(`${n0.map}: too many ways to push things about; make the space smaller`);
@@ -163,12 +163,15 @@ function room(n0: Now, mild: (f: string) => boolean, care: Set<string>): Room {
         const k = `${t.map},${t.x},${t.y},${Object.keys(all).sort().map((f) => `${f}=${all[f] ?? ""}`).join()}`; let j = leadIds.get(k); if (j === undefined) { j = leads.length; leadIds.set(k, j); leads.push({ ...t, set: all }); } outs.add(j);
       }
     }
+    const put = mended(n0.map).filter((f) => me.n.flags[f] && !(f.startsWith("at.") && me.n.flags[f.replace("at.", "set.")]));
+    if (put.length) { const flags = { ...me.n.flags }; for (const f of put) delete flags[f]; me.loaded = add(settle({ ...me.n, flags }), i, "save and load"); }
     me.to = [...tos]; me.leads = [...outs];
   }
   // the corners he can't come back from: groups of situations that lead only to one another (Tarjan's way of finding them)
-  const num = new Int32Array(nodes.length).fill(-1), low = new Int32Array(nodes.length), group = new Int32Array(nodes.length).fill(-1), stack: number[] = [], ends: Room["ends"] = [], open = new Set<number>(), work: [number, number][] = [[root, 0]]; let count = 0, groups = 0;
-  while (work.length) {
-    const w = work[work.length - 1], v = w[0], to = nodes[v].to; if (num[v] < 0) { num[v] = low[v] = count++; stack.push(v); for (const l of nodes[v].leads) open.add(l); }
+  const num = new Int32Array(nodes.length).fill(-1), low = new Int32Array(nodes.length), group = new Int32Array(nodes.length).fill(-1), stack: number[] = [], ends: Room["ends"] = [], open = new Set<number>(), work: [number, number][] = [[root, 0]], loads: number[] = []; let count = 0, groups = 0;
+  while (work.length || loads.length) { // loading is somewhere he can end up, but never counts as a way out of trouble
+    if (!work.length) { const v = loads.pop()!; if (num[v] < 0) work.push([v, 0]); continue; }
+    const w = work[work.length - 1], v = w[0], to = nodes[v].to; if (num[v] < 0) { num[v] = low[v] = count++; stack.push(v); for (const l of nodes[v].leads) open.add(l); if (nodes[v].loaded >= 0) loads.push(nodes[v].loaded); }
     if (w[1] < to.length) { const u = to[w[1]++]; if (num[u] < 0) work.push([u, 0]); else if (group[u] < 0) low[v] = Math.min(low[v], num[u]); continue; }
     work.pop(); if (work.length) { const u = work[work.length - 1][0]; low[u] = Math.min(low[u], low[v]); }
     if (low[v] !== num[v]) continue;

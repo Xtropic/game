@@ -36,10 +36,10 @@
   "~~~RRRR,,oooooooooo,,,,,,,,,,,,LRRRRR~~~",
   "~~~RRRR,,oooooooooo,,,,,,,,,,,,RRRRR~~~~",
   "~~~~RRRR,oo,,,,,,,,,,,,,,,,,,,RRRRR~~~~~",
-  "~~~~RRRRRoo,,,,,,,,,,,,,,,L,RRRRRR~~~~~~",
+  "~~~~RRRRRoo,,,,,,,,,,,,,,,,,RRRRRR~~~~~~",
   "~~~~~RRRRoo,,L,,,,,,,,,,,,,RRRRRR~~~~~~~",
   "~~~~~~RRRooRR,,,,,,,,,,,,,RRRRR~~~~~~~~~",
-  "~~~~~~RRRooRRRRRR,,,,,,,,RRRRR~~~~~~~~~~",
+  "~~~~~~RRRooRRRRRR,,,,,,L,RRRRR~~~~~~~~~~",
   "~~~~~~RRRooRRRRRRRRRRRRRRRRRR~~~~~~~~~~~",
   "~~~~~~RRRooRRRRRRRRRRRRRRRRR~~~~~~~~~~~~",
   "~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -79,6 +79,16 @@
   }
  ],
  "aims": [
+  {
+   "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
   {
    "when": {
     "not": "humdrum.plug"

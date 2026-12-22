@@ -3,6 +3,7 @@
  "name": "The Say-Again Caves",
  "music": "town",
  "legend": {
+  ",": "grass",
   "L": "stall",
   "R": "rock",
   "e": "exit",
@@ -36,9 +37,9 @@
   "RRRoooooLooooRRRRRRRooooooooooooooooooRRRRRRRR",
   "RRRooooooooooooooooooooooooLoRRRRRRRRRRRRRRRRR",
   "RRRoooooooooooooooooooooooooRRRRRRRRRRRRRRRRRR",
-  "RRRRRooooooLoRRRRRRRRRooooRRRRRRRoooooooRRRRRR",
-  "RRRRRRoooooRRRRRRRRRRRRRooRRRRRRooLoooooRRRRRR",
-  "RRRRRRooRRRRRRRRRRRRRRRRooooooooooooooLoRRRRRR",
+  "RRRRRooooooLoRRRRRRRRRooooRRRRRRR,,,,,,,RRRRRR",
+  "RRRRRRoooooRRRRRRRRRRRRRooRRRRRR,,L,,,,,RRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRooooo,,,,,,,,,L,RRRRRR",
   "RRRRRRooRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
   "RRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
  ],
@@ -50,7 +51,340 @@
    "y": 29
   }
  ],
- "states": [],
+ "states": [
+  {
+   "when": {
+    "not": "humdrum.call32"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     14,
+     11,
+     15,
+     14
+    ],
+    [
+     20,
+     11,
+     21,
+     11
+    ],
+    [
+     19,
+     12,
+     20,
+     14
+    ],
+    [
+     16,
+     13,
+     18,
+     14
+    ],
+    [
+     21,
+     13,
+     21,
+     14
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call32"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     22,
+     10,
+     23,
+     11
+    ],
+    [
+     25,
+     10,
+     25,
+     14
+    ],
+    [
+     24,
+     11,
+     24,
+     16
+    ],
+    [
+     26,
+     11,
+     26,
+     15
+    ],
+    [
+     23,
+     12,
+     23,
+     16
+    ],
+    [
+     27,
+     12,
+     27,
+     14
+    ],
+    [
+     22,
+     13,
+     22,
+     16
+    ],
+    [
+     28,
+     13,
+     30,
+     14
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call31"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     9,
+     5,
+     10,
+     19
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call31"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     9,
+     3,
+     33,
+     4
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call31"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     34,
+     3,
+     35,
+     9
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call30"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     41,
+     7,
+     42,
+     10
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call22"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     26,
+     26,
+     27,
+     26
+    ],
+    [
+     26,
+     29,
+     28,
+     29
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call22"
+   },
+   "kind": "grass",
+   "look": "dark",
+   "at": [
+    [
+     33,
+     27,
+     39,
+     27
+    ],
+    [
+     32,
+     28,
+     33,
+     29
+    ],
+    [
+     35,
+     28,
+     39,
+     28
+    ],
+    [
+     29,
+     29,
+     31,
+     29
+    ],
+    [
+     34,
+     29,
+     37,
+     29
+    ],
+    [
+     39,
+     29,
+     39,
+     29
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call22"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     24,
+     28,
+     25,
+     30
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call21"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     36,
+     17,
+     37,
+     22
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call21"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     29,
+     23,
+     35,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call20"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     21,
+     18,
+     22,
+     21
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call11"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     14,
+     25,
+     20,
+     26
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call10"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     5,
+     18,
+     5,
+     22
+    ],
+    [
+     4,
+     19,
+     4,
+     22
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call32"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     31,
+     13,
+     31,
+     14
+    ]
+   ]
+  }
+ ],
  "lights": [
   {
    "x": 7,
@@ -312,7 +646,7 @@
   },
   {
    "x": 17,
-   "y": 24,
+   "y": 25,
    "r": 3.2,
    "color": 16769162
   },
@@ -324,25 +658,25 @@
   },
   {
    "x": 35,
-   "y": 25,
+   "y": 23,
    "r": 3.2,
    "color": 9429247
   },
   {
-   "x": 39,
-   "y": 21,
+   "x": 37,
+   "y": 20,
    "r": 3.2,
    "color": 10551224
   },
   {
    "x": 32,
-   "y": 15,
+   "y": 12,
    "r": 3.2,
    "color": 16769162
   },
   {
    "x": 41,
-   "y": 10,
+   "y": 9,
    "r": 3.2,
    "color": 16751328
   },
@@ -354,7 +688,7 @@
   },
   {
    "x": 15,
-   "y": 4,
+   "y": 3,
    "r": 3.2,
    "color": 10551224
   },
@@ -366,7 +700,7 @@
   },
   {
    "x": 32,
-   "y": 4,
+   "y": 3,
    "r": 3.2,
    "color": 9429247
   },
@@ -384,12 +718,22 @@
   },
   {
    "x": 17,
-   "y": 14,
+   "y": 13,
    "r": 3.2,
    "color": 10551224
   }
  ],
  "aims": [
+  {
+   "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
   {
    "when": {
     "flag": "humdrum.seen",
@@ -427,7 +771,7 @@
    "when": {
     "not": "humdrum.done"
    },
-   "text": "It's too dark to see far. Shout from the stone and listen.",
+   "text": "Every way on is pitch dark. Shout from the stone, and listen to what comes back.",
    "at": [
     8,
     25

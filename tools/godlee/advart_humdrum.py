@@ -243,6 +243,17 @@ def hdthrum(im, d, k, _="1"): _woolly(im, k, .1, .1, 4.0, .86)  # the voice of t
 def hdhullo(im, d, k, _="1"): _woolly(im, k, .1, .1, 4.0, 1.12)
 
 
+@thing(.3, 2.2)
+def hdpost(im, d, k, _="1"): _box(im, k, .06, .06, .24, 2.16, (150, 104, 62), .05)  # holds up a washing line
+
+
+@thing(3, 3.1)
+def hdpardon(im, d, k, _="1"):  # a small lilac hushwing, wound up in blue wool
+    _figure(im, k, "battle/canopy-glider.webp", .1, .02, 2.7, tint=(150, 124, 214, .72)); r = np.random.default_rng(6); q = ImageDraw.Draw(im)
+    for i in range(15): a = r.uniform(-.5, .5); x, y, w, h = 1.42 + r.uniform(-.18, .18), 1.5 + (i - 7) * .1, r.uniform(.5, .72), r.uniform(.12, .24); [q.arc(_rect(k, x - w, y - h, x + w, y + h), 10 + a * 60, 200 + a * 60, fill=c, width=int(z * k)) for c, z in ((INK, .1), ((86, 146, 220), .065))]
+    q.line(_p(k, (2.0, 2.1), (2.4, 2.5), (2.2, 2.85), (2.8, 3.0)), fill=(86, 146, 220), width=int(.06 * k), joint="curve")
+
+
 if __name__ == "__main__":  # python3 tools/godlee/advart_humdrum.py battle: Thrum's picture for the fight
     import json, sys
-    B = "public-godlee/battle/"; q = cityart.made("hdthrum"); q = q.crop(q.getbbox()); q.save(B + "hd-thrum.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["hd-thrum"] = {"file": "hd-thrum.webp", "rig": "beast", "h": 74, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)
+    B = "public-godlee/battle/"; q = cityart.made("hdthrum"); q = q.crop(q.getbbox()); q.save(B + "hd-thrum.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["hd-thrum"] = {"file": "hd-thrum.webp", "rig": "beast", "h": 106, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)

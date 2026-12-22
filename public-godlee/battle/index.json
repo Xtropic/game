@@ -817,7 +817,7 @@
  "hd-thrum": {
   "file": "hd-thrum.webp",
   "rig": "beast",
-  "h": 74,
+  "h": 106,
   "left": true
  },
  "mw-twig": {
@@ -1060,5 +1060,11 @@
   "h": 44,
   "left": true,
   "file": "gg-bigcrab.webp"
+ },
+ "mw-guardian": {
+  "file": "mw-guardian.webp",
+  "rig": "beast",
+  "h": 92,
+  "left": true
  }
 }

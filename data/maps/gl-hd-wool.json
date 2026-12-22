@@ -190,6 +190,16 @@
  "aims": [
   {
    "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
+  {
+   "when": {
     "flag": "humdrum.tune",
     "not": "humdrum.done"
    },
@@ -247,7 +257,7 @@
     "flag": "humdrum.wv",
     "not": "humdrum.tune"
    },
-   "text": "Play the pipes like the knitted picture: low first. The long one is on the right.",
+   "text": "Play the three pipes in the same order as the knitted picture.",
    "at": [
     36,
     12
@@ -263,9 +273,6 @@
     9
    ]
   }
- ],
- "resets": [
-  "humdrum.wv"
  ],
  "winds": [
   {

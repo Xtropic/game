@@ -716,6 +716,8 @@ def build(mid, pats):
                 k = wood.get((min(max(tx, 0), tw - 1), min(max(ty, 0), th - 1)))
                 if not k or (not edge(tx, ty) and wr.random() < .42): continue
                 j = .16 if edge(tx, ty) else .5; X, Y, s = tx + wr.uniform(-j, j), ty + wr.uniform(-j, j) * .7, wr.uniform(1.0, 1.22) if edge(tx, ty) else wr.uniform(1.15, 1.9)
+                for up in (1, 2):  # a crown never grows up over the path behind it, or Lee would stand on treetops
+                    if ty - up >= 0 and any(0 <= tx + a < tw and 0 <= ty - up < th and (tx + a, ty - up) not in wood for a in (-1, 0, 1)): s = min(s, up + .02); Y = max(Y, ty - .02); break
                 ops.append(((Y + A + 1) * PX - 1, len(ops), lambda X=X, Y=Y, s=s, k=k: draw_small(im, k, (X + A + .5 - s / 2) * PX, (Y + A + 1 - s) * PX, s * PX, s * PX, region)))
     for tx, ty, k in trees:
         ops.append(((ty + A + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=k: draw_small(im, k, (tx + A) * PX, (ty + A) * PX, PX, PX, region)))

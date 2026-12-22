@@ -146,6 +146,16 @@
  "aims": [
   {
    "when": {
+    "flag": "muddlewood.friend",
+    "not": [
+     "muddlewood.out",
+     "muddlewood.done"
+    ]
+   },
+   "text": "Bramblebeard is waiting by the Grandfather Oak, and so is the way home."
+  },
+  {
+   "when": {
     "flag": "muddlewood.specs",
     "not": "muddlewood.done"
    },

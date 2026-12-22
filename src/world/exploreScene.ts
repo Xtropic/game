@@ -1624,7 +1624,13 @@ export class ExploreScene implements Scene, StoryHost {
     if (g.t < g.dur) return;
     this.glide = null; if (g.ride) { this.landed = [Math.sign(Math.round(g.dx / TILE)), Math.sign(Math.round(g.dy / TILE))]; for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; } }
     else if (this.landed) { const [lx, ly] = this.landed; this.landed = null; this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + lx * 15; f.sprite.y = this.player.y + (lx ? 2 : ly * 14); } } // off the boat: they land on the bank with him, not in the water
-    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
+    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); if (g.fly) this.beside(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
+  }
+
+  /** After a flight whoever is with Lee comes down next to him, on ground, not trailing back over the gap. */
+  private beside(): void {
+    const [tx, ty] = this.feetTile(), at = [[1, 0], [-1, 0], [0, -1], [0, 1]].find(([a, b]) => !this.map.solidAt(tx + a, ty + b)) ?? [0, 0];
+    this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + at[0] * TILE; f.sprite.y = this.player.y + at[1] * TILE + (isBeast(f.look) ? 6 : 0); }
   }
 
   private runaways = new Map<string, { at: { x: number; y: number }; to: [number, number]; ran: number; puffed: number; shy: number; dodges: number; path: [number, number][] }>();

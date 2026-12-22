@@ -141,6 +141,16 @@
  "aims": [
   {
    "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
+  {
+   "when": {
     "flag": "humdrum.mill",
     "not": "humdrum.wedge"
    },
@@ -152,11 +162,11 @@
   },
   {
    "when": {
-    "flag": "humdrum.nw",
-    "not": [
-     "humdrum.wedge",
+    "flag": [
+     "humdrum.nw",
      "humdrum.v1"
-    ]
+    ],
+    "not": "humdrum.wedge"
    },
    "text": "Turn the second arrow, so the wind blows at the windmill.",
    "at": [
@@ -169,7 +179,18 @@
     "flag": "humdrum.v1",
     "not": "humdrum.wedge"
    },
-   "text": "The windmill gets no wind this way. Point the big arrow left again.",
+   "text": "Now the wind blows on the left. Stand in it, and let it carry him over.",
+   "at": [
+    9,
+    17
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.flown",
+    "not": "humdrum.wedge"
+   },
+   "text": "The gate needs the windmill, and the windmill needs wind. What does the big arrow do?",
    "at": [
     22,
     21
@@ -179,9 +200,9 @@
    "when": {
     "not": "humdrum.wedge"
    },
-   "text": "Stand in front of the wind hole on the left, and let it carry him over.",
+   "text": "The wind is blowing over the gap on the right. Stand in it, and hold on tight!",
    "at": [
-    8,
+    33,
     17
    ]
   },
@@ -214,7 +235,7 @@
     -1
    ],
    "when": {
-    "not": "humdrum.v1"
+    "flag": "humdrum.v1"
    }
   },
   {
@@ -229,7 +250,7 @@
     -1
    ],
    "when": {
-    "flag": "humdrum.v1"
+    "not": "humdrum.v1"
    }
   },
   {
@@ -244,10 +265,8 @@
     0
    ],
    "when": {
-    "not": [
-     "humdrum.v1",
-     "humdrum.v2"
-    ]
+    "flag": "humdrum.v1",
+    "not": "humdrum.v2"
    }
   },
   {
