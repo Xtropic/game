@@ -324,7 +324,7 @@ export class BattleScene implements Scene {
     const council = all.filter((k) => kindOf(k) === "council");
     const items = all.filter((k) => !council.includes(k) && this.s.pack[k] !== undefined && kindOf(k) === "heal"); // salves and bandages from the pack
     const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k) && !council.includes(k) && !items.includes(k));
-    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE && !this.charleeIn() ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
+    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
   }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };
@@ -675,6 +675,7 @@ export class BattleScene implements Scene {
   /** The line for now: "Press Left or Right" first if what it asks for is in another move group. */
   private coachLine(): string {
     const c = this.def.coach, s = this.s, u = acting(s), f = this.game.flags;
+    if (this.mode === "over") return this.easier() ? `Too tough? Press ${keyFor("cancel")} for gentler fights (Story). Menu > Settings changes it back.` : "";
     if (this.qte) return (this.qte.mode === "hit" ? c?.hit : this.qte.mode === "brace" ? c?.brace : undefined) ?? "";
     if (this.mode === "busy") return (s.phase === "foe" ? c?.brace : s.phase === "ally" ? c?.hit : undefined) ?? ""; // up before the ring, so there's time to read it
     if (!u || u.side !== "ally" || this.autoBattle || (this.mode !== "menu" && this.mode !== "target")) return "";
@@ -691,6 +692,7 @@ export class BattleScene implements Scene {
       if (this.def.pack && !given.length && c.run) return steer(["run"], c.run);
     }
     if (this.rescueTip) return `${PARTNER} took that blow for you, but he can only do it once a fight! Heal up, or finish them fast.`;
+    if (GODLEE && all.includes("gl.whistle") && s.units.some((x) => x.side === "foe" && x.species) && !s.units.some((x) => x.calmed)) return steer(["gl.whistle"], "Pick Soft whistle to calm a critter, then it may make friends."); // the one tip that matters here, until one is calm
     if (GODLEE) {
       const first: [string, (k: string) => boolean, (name: string) => string][] = [
         ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER} has raced in to help! Pick ${nm}.`],
@@ -1002,7 +1004,7 @@ export class BattleScene implements Scene {
       else if (!a.bonded) { const f = (s.focus[a.id] ?? 0) / FOCUS_FULL; p.roundRect(bx, yy + 16, bw, 3, 1.5).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 3, 1.5).fill({ color: f >= 1 ? 0xffd060 : 0x8ab0d0 }); }
     });
     for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
-    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Team move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
+    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     if (!GODLEE || this.teamOn()) p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0 && (!GODLEE || this.teamOn())) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor("guide")}: guide`}`;

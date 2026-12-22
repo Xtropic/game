@@ -9544,7 +9544,7 @@
   {
    "id": "wild-puddlebrook",
    "map": "gl-puddlebrook",
-   "x": 26,
+   "x": 18,
    "y": 7,
    "look": "glint",
    "talk": [
@@ -12252,7 +12252,7 @@
   {
    "id": "q-bertram-15",
    "map": "gl-puddlebrook",
-   "x": 17,
+   "x": 26,
    "y": 7,
    "look": "rc-bertram",
    "talk": [

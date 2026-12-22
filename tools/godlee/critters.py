@@ -149,7 +149,7 @@ def add(G):
     for i, (m, backdrop, level, kinds, kit) in enumerate(SPOTS):
         if not os.path.exists(os.path.join(MAPS, f"{m}.json")): continue
         taken = [(a["x"], a["y"]) for a in actors if a["map"] == m]
-        at = spot_on(m, taken, i % 2)
+        at = {"gl-puddlebrook": (18, 7)}.get(m) or spot_on(m, taken, i % 2)  # Lee's first catch: open grass, not behind the cottage roof (critter audit 14)
         if not at: continue
         allies = [dict(u) for u in battles[kit]["units"] if u["side"] == "ally" and u["id"] in ("rhea", "ash")]
         for u in allies:
@@ -161,7 +161,7 @@ def add(G):
                              at=FOE_AT[j], hp=14 + 4 * level, kith=True, level=level, species=k["species"], temperament=k["temper"]))
         bid = f"gl-wild-{m[3:]}"
         battles[bid] = dict(id=bid, name=f"Wild critters: {a['name'].lower()}s and a {b['name'].lower()}", backdrop=backdrop,
-                            intro=["Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."],
+                            intro=["Wild critters! Lee's Soft whistle (on the Team tab) calms one. A calm critter may make friends after the fight."],
                             won="The critters settle down", lost="The critters scatter", units=[*allies, *foes])
         S[f"wild.{m[3:]}"] = [
             n(f"Something rustles. A {a['name'].lower()}? Something small is watching Lee."),

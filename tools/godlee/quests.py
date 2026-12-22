@@ -227,7 +227,7 @@ def add(G):
                 else:
                     wild, bid = battles[f"gl-wild-{m[3:]}"], f"gl-quest-{rid}"
                     battles[bid] = {**wild, "id": bid, "name": f"A favour for {c['name']}: {wild['name'].split(': ', 1)[-1]}", "units": [dict(u) for u in wild["units"]],
-                                    "intro": [f"Calm them for {c['name']}! Lee's Soft whistle (under Charlee) calms a critter."]}
+                                    "intro": [f"Calm them for {c['name']}! Lee's Soft whistle (on the Team tab) calms a critter."]}
                     S[f"quest.{rid}.fight"] = [n("Critters! Here's the trouble."), {"battle": bid, "win": [n("The critters settle down and wander off, calm as anything."), *done],
                                                                                    "lose": [n("The critters scatter. Try again when Lee's ready.")]}]
                     actors.append(actor(f"q-{rid}-fight", m, x, y, "glint", [run(f"quest.{rid}.fight")], when, f"For {c['name'].split()[-1]}: critters here"))
