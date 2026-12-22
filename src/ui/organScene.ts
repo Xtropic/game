@@ -26,7 +26,7 @@ export class OrganScene extends MiniScene {
       else { this.wrong++; this.clock = 0; this.phase = "oops"; }
     } else if ((this.phase === "good" || this.phase === "oops") && this.clock > 1.3) {
       this.at = 0; this.clock = -0.2;
-      if (this.phase === "oops") this.phase = "listen"; else if (this.n + 1 < TUNES.length) { this.n++; this.phase = "listen"; } else { this.won = true; this.phase = "free"; sfx.join(); }
+      if (this.phase === "oops") this.phase = "listen"; else if (this.n + 1 < TUNES.length) { this.n++; this.phase = "listen"; } else { this.won = true; this.phase = "free"; sfx.win(); }
     } else if (this.phase === "free" && hit >= 0) this.sound(hit);
     this.draw();
   }

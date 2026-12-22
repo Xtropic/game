@@ -50,3 +50,23 @@ describe("a build with no recordings", () => {
     expect(await asked({ "1234abcd": "0123" })).toEqual(["vo/index.json", "vo/packs.json"]);
   });
 });
+
+describe("packed voices don't pile up in memory", () => {
+  it("keeps the two packs used last, and lets go of each line once it is over", async () => {
+    const lines = ["a", "b", "c"].map((t) => lineHash("mum", t));
+    const packs = Object.fromEntries(lines.map((h, i) => [h, [i, 0, 1]])), index = Object.fromEntries(lines.map((h) => [h, "1"]));
+    const real = { fetch: globalThis.fetch, Audio: globalThis.Audio, make: URL.createObjectURL, drop: URL.revokeObjectURL };
+    const live = new Set<string>(); let n = 0, fetched = 0;
+    globalThis.fetch = (async (u: string) => { if (u.includes("pack-")) fetched++; return { ok: true, json: async () => (u.endsWith("index.json") ? index : packs), arrayBuffer: async () => new ArrayBuffer(4) }; }) as never;
+    globalThis.Audio = class { src = ""; volume = 1; ended = false; paused = false; play() { return Promise.resolve(); } pause() { /* silent */ } } as never;
+    URL.createObjectURL = () => { const u = `blob:${n++}`; live.add(u); return u; }; URL.revokeObjectURL = (u) => { live.delete(u); };
+    try {
+      const v = new Voices(), kept = () => (v as unknown as { packData: Map<number, unknown> }).packData.size; await v.load();
+      const say = async (t: string) => { expect(v.play("mum", t)).toBe(true); await new Promise((r) => setTimeout(r)); };
+      for (const t of ["a", "b", "a", "b", "c"]) { await say(t); expect(live.size).toBe(1); expect(kept()).toBeLessThanOrEqual(2); }
+      expect(fetched).toBe(3);
+      await say("a"); expect(fetched).toBe(4); // let go when "c" came, so fetched again (from the browser's own store)
+      v.stop(); expect(live.size).toBe(0);
+    } finally { globalThis.fetch = real.fetch; globalThis.Audio = real.Audio; URL.createObjectURL = real.make; URL.revokeObjectURL = real.drop; }
+  });
+});

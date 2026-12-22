@@ -13,6 +13,7 @@ import { readable, safe, sofa } from "../ui/safe";
 import { settings } from "../core/settings";
 import { sfx } from "../audio/music";
 import { GROUPS, GROUP_NAME, QUIET, TOPICS, topic, type GuideTopic } from "./topics";
+import { GODLEE } from "../edition/edition";
 
 type Flags = Record<string, boolean | number | string>;
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -106,7 +107,7 @@ export class GuideScene implements Scene {
       const want = this.mode.at, ps = this.picks(), at = want ? ps.findIndex((t) => t.id === want) : -1;
       const unread = ps.findIndex((t) => !this.f[`guide.read.${t.id}`]);
       this.sel = Math.max(0, at >= 0 ? at : unread);
-    } else sfx.join();
+    } else sfx.quest();
     this.view.eventMode = "static";
     this.draw();
   }
@@ -155,7 +156,7 @@ export class GuideScene implements Scene {
     const id = this.queue.shift(); if (id && read) this.f[`guide.read.${id}`] = 1;
     this.page = 0;
     if (!this.queue.length) { sfx.next(); this.close(); return; }
-    sfx.join(); this.T = 0.2; this.draw();
+    sfx.quest(); this.T = 0.2; this.draw();
   }
   private close(): void { if (this.game.scenes.top === this) this.game.scenes.pop(); }
 
@@ -247,7 +248,7 @@ export class GuideScene implements Scene {
       y += rowH + 2;
     }
     const left = TOPICS.length - ps.length;
-    if (left > 0) { const more = new Text({ text: `${left} more page${left > 1 ? "s" : ""} open as you meet new things.`, style: serif(readable(fs - 3), "#8a7e68", false, listW - 8) }); more.x = x0 + 18; more.y = y + 8; this.view.addChild(more); }
+    if (left > 0) { const more = new Text({ text: GODLEE ? `${left} more to find!` : `${left} more page${left > 1 ? "s" : ""} open as you meet new things.`, style: serif(readable(fs - 3), "#8a7e68", false, listW - 8) }); more.x = x0 + 18; more.y = y + 8; this.view.addChild(more); }
     this.listScroll.wrap(this.view, listFrom, { x: x0 + 8, y: top - 2, w: listW + 8, h: listH + 2 });
     if (this.sel !== this.shownSel) this.listScroll.show(selY, selH);
     this.shownSel = this.sel;

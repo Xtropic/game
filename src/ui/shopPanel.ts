@@ -82,7 +82,7 @@ export class ShopPanel {
   private buyNow(): void {
     const [id, list] = this.shop.wares[this.i], price = priceAt(this.game.flags, this.id, list);
     const block = this.upBlock(id); if (block) { this.msg = block; sfx.bump(); return; }
-    if (buy(this.game, id, price)) { this.msg = upgrade(id) ? `Done! It's ${weaponName("rhea", this.game.gear.rhea)} now.` : FITTINGS[id] ? `Bought: ${wareInfo(id).name}. Fit it in Menu > Gear.` : `Bought: ${wareInfo(id).name}. In the pack now.`; sfx.join(); }
+    if (buy(this.game, id, price)) { this.msg = upgrade(id) ? `Done! It's ${weaponName("rhea", this.game.gear.rhea)} now.` : FITTINGS[id] ? `Bought: ${wareInfo(id).name}. Fit it in Menu > Gear.` : `Bought: ${wareInfo(id).name}. In the pack now.`; if (upgrade(id)) sfx.quest(); else sfx.pickup(); }
     else this.msg = `Not enough coin: it costs ${price}, you have ${this.game.coin}.`;
   }
 

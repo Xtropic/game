@@ -247,7 +247,7 @@ export class LightScene extends MiniScene {
         ps.forEach((p, i) => { const ex = p.x - at.x, ey = p.y - at.y, along = ex * dx + ey * dy, side = Math.abs(ex * dy) + Math.abs(ey * dx); if (along > 0) { const d = along + side * 2; if (d < bestD) { bestD = d; bestI = i; } } });
         if (bestI >= 0) { this.cur = bestI; sfx.next(); }
       }
-      if (this.ok() && at) { this.puzzle.turn(at.x, at.y); sfx.bump(); if (this.puzzle.solved()) { this.phase = "lit"; this.clock = 0; sfx.join();
+      if (this.ok() && at) { this.puzzle.turn(at.x, at.y); sfx.bump(); if (this.puzzle.solved()) { this.phase = "lit"; this.clock = 0; sfx.win();
         this.rec.cleared |= 1 << this.li; if (this.puzzle.turns <= this.pars[this.li]) this.rec.par |= 1 << this.li; } }
     } else if (this.phase === "lit") { if (this.inp.wasPressed("cancel")) { this.finish(this.rank()); return; } this.clock += dt; if (this.clock > 1.4 && this.ok()) { if (this.li + 1 >= LEVELS.length) this.phase = "over"; else { this.li++; this.load(); this.phase = "play"; } } }
     else if (this.ok() || this.inp.wasPressed("cancel")) this.finish(this.rank());
@@ -400,7 +400,7 @@ export class LeafScene extends MiniScene {
       this.intro("Leaf Catch", "Catch the falling leaves in the basket before they touch the ground.\nLeaves don't fall straight: they swing from side to side. Move to where a leaf is GOING to be.");
       this.hud.text = this.hud.text.replace("Expert: 2 salves. Master: a cap.\n\n", "");
       this.place();
-      if (this.ok()) { this.phase = "play"; sfx.join(); }
+      if (this.ok()) { this.phase = "play"; sfx.choose(); }
       if (this.inp.wasPressed("cancel")) { this.phase = "play"; this.left = 0; }
       return;
     }
@@ -418,7 +418,7 @@ export class LeafScene extends MiniScene {
         else if (l.y > 1 && l.y < 2) { l.y = 9; this.missed++; }
       }
       this.leaves = this.leaves.filter((l) => l.y < 2);
-      if (this.left <= 0) { this.phase = "end"; this.leaves = []; sfx.join(); }
+      if (this.left <= 0) { this.phase = "end"; this.leaves = []; sfx.win(); }
     }
     // leaves
     for (const l of this.leaves) {

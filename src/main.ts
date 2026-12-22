@@ -12,7 +12,9 @@ import { MAPS, STORY } from "./world/content";
 import { bakeWorld } from "./art/worldTiles";
 import { WorldMap } from "./world/map";
 import { fromOldWorld } from "./world/oldWorld";
-import { TRACK_NAMES, attachSound, audio } from "./audio/music";
+import { GuideScene } from "./guide/guideScene";
+import { padState } from "./core/input";
+import { TRACK_NAMES, attachSound, audio, menuSound, sfx } from "./audio/music";
 import { settings, type Settings } from "./core/settings";
 import { TouchControls } from "./core/touch";
 import { device } from "./core/device";
@@ -59,6 +61,14 @@ async function boot(): Promise<void> {
   if (TouchControls.wanted() || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
   // sound: starts on the first press; N switches music, effects and voices on and off together
   attachSound(window); game.pads.onPress.push(() => audio.start());
+  if (GODLEE) audio.start(); // straight away where the browser allows it (a new game loads the page afresh, and its first scene has music); otherwise the first press wakes it
+  // every menu answers every press
+  const menuUp = (): boolean => { const t = game.scenes.top; return t === scene ? scene.panelUp : t instanceof BattleScene ? t.mode === "menu" || t.mode === "target" || t.mode === "over" : t instanceof TitleScene || t instanceof DuelScene || t instanceof GuideScene || (t instanceof ArmyScene && t.phase === "over"); };
+  let wasUp = false, wasPanel = false, asked = 0;
+  if (GODLEE) { game.beforeStep = () => { wasUp = menuUp(); wasPanel = scene.panelUp; asked = audio.asked; }; game.afterStep = () => {
+    if (game.scenes.top === scene && scene.panelUp !== wasPanel && asked === audio.asked) sfx.bump(); // a page opened or shut
+    else menuSound(wasUp, asked, game.input);
+  }; }
   document.addEventListener("visibilitychange", () => { if (document.hidden) game.voices.stop(); });
   game.voices.muted = !audio.on;
   // settings from the menu: levels, voices, always run
@@ -67,12 +77,19 @@ async function boot(): Promise<void> {
   // screen size: bigger on a TV (Edge on Xbox) so words read from the sofa; the menu can change it
   const zoomNow = () => game.setZoom(settings.get("screenSize") || device.autoZoom(), settings.get("screenEdges"));
   zoomNow(); settings.onChange(zoomNow); window.addEventListener("resize", zoomNow);
-  setupTv(game, scene);
+  setupTv(game, scene, !!skip);
   // a controller picked up (or put down for the keyboard or a finger): redraw, so every prompt names the right buttons
   device.onChange(() => game.scenes.resize(game.width, game.height));
-  audio.onChange((on) => { game.voices.muted = !on; if (!on) game.voices.stop(); scene.toast(on ? "Sound on (N)" : "Sound off (N)"); });
+  audio.onChange((on) => { game.voices.muted = !on; if (!on) game.voices.stop(); scene.toast((on ? "Sound on" : "Sound off") + (padState.used ? "" : " (N)")); });
+  let fight: BattleScene | null = null, rung: BattleScene | null = null;
   setInterval(() => {
     const top = [...game.scenes.all].reverse().find((s) => s.id !== "guide"); // the Guide keeps the music of whatever it's over
+    // God Lee: a fight that ends says so, and the place's own music comes back while the result is on screen
+    if (GODLEE && top instanceof BattleScene) fight = top;
+    if (fight && fight !== rung && fight.mode === "over") { rung = fight; (fight.s.escaped ? sfx.door : fight.s.phase === "won" ? sfx.win : sfx.lose)(); } // heard even if the result was hurried past
+    if (fight === rung && top !== fight) fight = rung = null;
+    if (GODLEE && top === fight && fight?.mode === "over") return audio.track(scene.musicNow());
+    if (GODLEE && top instanceof ArmyScene && top.phase === "over") return audio.track(scene.musicNow());
     audio.track(top instanceof DuelScene ? "duel" : top instanceof ArmyScene ? top.music : (top as { music?: string } | undefined)?.music ?? scene.musicNow());
   }, 300);
   // Saved without being asked: every half minute if anything has changed, and whenever the page is put away. Never in the middle

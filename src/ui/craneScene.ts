@@ -45,7 +45,7 @@ export class CraneScene extends MiniScene {
     this.draw();
   }
   private start(n: number): void { this.n = n; this.out = LIFTS[n].from; this.high = 0; this.over = 0; if (n === 0) this.back = 0.05; }
-  private won(): void { this.phase = "won"; this.over = 0; sfx.join(); }
+  private won(): void { this.phase = "won"; this.over = 0; sfx.win(); }
 
   private draw(): void {
     const { W, H } = this, g = this.g.clear(), u = Math.min(W / 16, H / 9), L = LIFTS[this.n], ink = 0x2a1a12;
