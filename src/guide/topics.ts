@@ -8,7 +8,7 @@
 /** pad / padHead: the same page while a controller is in use (otherwise the keyboard text, with pad words). */
 import { GODLEE } from "../edition/edition";
 
-export interface GuidePage { head: string; text: string; touch?: string; touchHead?: string; pad?: string; padHead?: string; }
+export interface GuidePage { head: string; text: string; touch?: string; touchHead?: string; pad?: string; padHead?: string; /** Kept in the Guide but left off the card, so a card stays short (Lee has just done it, or it can wait). */ more?: true; }
 export interface GuideTopic { id: string; group: string; title: string; pages: GuidePage[]; }
 
 export const GROUPS = ["Basics", "Battles", "Your company", "Thornwick", "Kith", "Command"] as const;
@@ -157,8 +157,8 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Levels", text: "Fights give experience. Each level makes you stronger. Menu > Party shows how." },
   ] },
   { id: "battles", group: "Battles", title: "Battles", pages: [
-    { head: "Turns", text: "Pick a move, then a target. Quick fighters go first." },
-    { head: "Timing", text: "Press {space} as the ring closes: a perfect hit does 1.5x. Do it on a blue ring to block.", touch: "Tap as the ring closes: a perfect hit does 1.5x. Tap on a blue ring to block." },
+    { head: "Turns", more: true, text: "Pick a move, then a target. Quick fighters go first." },
+    { head: "Timing", more: true, text: "Press {space} as the ring closes: a perfect hit does 1.5x. Do it on a blue ring to block.", touch: "Tap as the ring closes: a perfect hit does 1.5x. Tap on a blue ring to block." },
     { head: "Winning", text: "The mark over a foe shows its next move. Break their NERVE (top right) and they run." },
     { head: "Help", text: "{timing}: auto timing. {auto}: auto battle. Both are in Settings." },
   ] },
@@ -183,13 +183,11 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Team", text: "{company}: everyone who joined. Menu > Party picks who comes along." },
   ] },
   { id: "gear", group: "Your company", title: "Gear", pages: [
-    { head: "Traders", text: "Look for a gold SHOP sign over someone's head. Traders sell salves, gadget parts, lucky charms, outfits and wrench upgrades for coin." },
-    { head: "Coin", text: "Lee earns coin by winning fights, and 10 more for each science question he gets right first time (a Brain Spark)." },
-    { head: "Gear", text: "Menu > Gear: fit one gadget part, one lucky charm and one outfit. Parts and charms change Lee's strengths; outfits give extra health in every fight." },
-    { head: "Recruits", text: "People can join the lighthouse: council members when they take a chair, friends when Lee helps their town, and people he meets when he asks them. Menu > Party picks up to two friends and one critter to travel with Lee. They fight beside him, lead companies in army battles, and let the lighthouse grow." },
-    { head: "The lighthouse works", text: "Nan's ledger by the cottage door builds the lighthouse up: a workshop (gadgets hit harder), a watchtower (see every foe's plan), a training yard, a critter kennel, a council hall, a herb garden and Ami's dock (sail back to any land). Each costs coin and needs enough recruits." },
-    { head: "Council call", text: "Everyone sitting on the Lantern Council can help in a fight. Choose the Council group (left and right switch groups), then who to call. Only one call a fight, so pick well: Dr Panic heals everyone, Captain Ami's cannon soaks every foe, Brakk hits hard." },
-    { head: "The wrench", text: "Traders upgrade Lee's wrench in order: Tuned, Turbo, then Master, where he picks a Gear Spinner (tougher) or a Spark Wrench (harder hits). Missed one? Later traders can do it too." },
+    { head: "Fitting", text: "Menu > Gear: fit one gadget part, one lucky charm and one outfit. Swap them any time." },
+    { head: "Shops", text: "A gold SHOP sign means a trader. They sell parts, charms, outfits and wrench upgrades." },
+    { head: "Coin", more: true, text: "Fights give coin. So does each science question Lee gets right first time (a Brain Spark): 10 coin." },
+    { head: "The wrench", more: true, text: "Traders upgrade it in order: Tuned, Turbo, then Master. At Master, pick a Gear Spinner (tougher) or a Spark Wrench (harder hits). Missed one? Later traders can do it too." },
+    { head: "Council call", more: true, text: "Everyone on the Lantern Council can help, once a fight. Find the Council group with left and right, then pick who to call." },
   ] },
   // the hands-on tutorials end on these (Nan's ledger, the Kingdom page, the army drill)
   { id: "thornwick", group: "Your company", title: "Nan's ledger", pages: [
@@ -209,6 +207,10 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Winning", text: "Break their nerve, or hold out till the time runs out." },
   ] },
 ];
+
+/** God Lee: these go straight into the Guide with no card. The opening, or a friend's prompt in the fight, already says it
+ *  at the moment it is needed, and saying it twice only holds Lee up. */
+export const QUIET = new Set<string>(GODLEE ? ["basics", "levels", "focus", "kithcall"] : []);
 
 export const TOPICS: GuideTopic[] = GODLEE
   ? [...GL_TOPICS, ...LULL_TOPICS.filter((t) => !GL_TOPICS.some((g) => g.id === t.id))]
