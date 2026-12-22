@@ -186,6 +186,8 @@ export class PaintedPlace {
   private figTex: Record<string, Texture> = {};
   private rig: Record<string, RigInfo> = {};
   ready = false;
+  /** How big people are drawn here (1 = as painted). */
+  people = 1;
   private festive = new Container();
   private crowd: Container[] = [];
   private sx = 1; private sy = 1;
@@ -283,9 +285,9 @@ export class PaintedPlace {
     this.festive.visible = false; this.over.addChild(this.festive);
     for (const c of d.crowd ?? []) {
       const tex = this.figTex[c.file];
-      const body = makePuppet(tex, this.rig[c.file]), hh = this.rig[c.file]?.bot ?? tex.height, k = (c.h * sy) / hh;
+      const body = makePuppet(tex, this.rig[c.file]), hh = this.rig[c.file]?.bot ?? tex.height, k = (c.h * sy * this.people) / hh;
       body.scale.set(c.flip ? -k : k, k); if (c.tint) for (const ch of body.children) (ch as Container).tint = Number.parseInt(c.tint.slice(1), 16);
-      const v = new Container(), sh = new Sprite(T.shadow); sh.anchor.set(0.5); sh.scale.set((c.h * sy) / 90, (c.h * sy) / 180); sh.alpha = 0.7; v.addChild(sh, body);
+      const v = new Container(), sh = new Sprite(T.shadow); sh.anchor.set(0.5); sh.scale.set((c.h * sy * this.people) / 90, (c.h * sy * this.people) / 180); sh.alpha = 0.7; v.addChild(sh, body);
       v.position.set(c.x * sx, c.y * sy); v.visible = false; const ph = Math.random() * 7;
       this.anim.push((_dt, t) => { body.y = -Math.max(0, Math.sin(t * 3 + ph)) * 0.6; }); // bobbing, cheering
       this.crowd.push(v); this.depth.push({ view: v, feet: v.y });
@@ -315,7 +317,7 @@ export class PaintedPlace {
     const f = PEOPLE.figs[look], sheet = f && this.figTex[f.file]; if (!f || !sheet) return null;
     const tex = f.r ? new Texture({ source: sheet.source, frame: new Rectangle(...f.r) }) : sheet;
     const rig = f.still ? undefined : this.rig[f.r ? look : f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
-    const px = f.h * 16, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
+    const px = f.h * 16 * this.people, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
     const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set(px / (f.dog ? 40 : 90), px / (f.dog ? 90 : 180)); sh.alpha = 0.8;
     body.scale.set(scale); view.addChild(sh, body);
     return { view, body, flip: rig?.stance?.flip ?? 1, base: scale, face: 1, walk: 0, amt: 0, hpx: px, dog: !!f.dog };
