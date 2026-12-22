@@ -422,7 +422,7 @@ export class BasePanel {
     const f = this.f, g = this.host.game, own = owner(f, r.id), m = marchOf(f), out: { label: string; note: string; do: (dir: number) => void }[] = [];
     if (own === "lee") {
       const w = wallOf(f, r.id), cost = WALL_COST[w + 1];
-      out.push({ label: cost ? `Build walls (level ${w + 1}): ${cost} coin` : "Walls: as strong as they get", note: "Walls make a realm much harder to take.", do: () => {
+      out.push({ label: cost ? `Build walls (level ${w + 1}): ${cost} coin` : "Walls: as strong as they get", note: "Walls make it much harder to take, and help you hold it.", do: () => {
         if (!cost) { this.msg = "The walls are as strong as they get."; return; }
         if (g.coin < cost) { this.msg = `Walls cost ${cost} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= cost; f[`kd.wall.${r.id}`] = w + 1; sfx.pickup(); this.msg = `${r.name} has level ${w + 1} walls.`; } });
@@ -455,7 +455,7 @@ export class BasePanel {
       if (o !== "lee") return `${who}${canAttack(f, id) ? " · can march on it" : ""}`;
       const ally = LANDS[REALM[id].land] && !f[`kd.own.${id}`] ? `${LANDS[REALM[id].land]} (ally)` : "Ours";
       return `${ally}${f[`kd.rift.${REALM[id].land}`] && !f[`kd.own.${id}`] ? " · rift!" : ""}${f[`kd.unrest.${id}`] ? " · unrest!" : ""}${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${this.name(garrisonOf(f, id)!)}` : ""}`; };
-    this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No realms stand with the lighthouse yet.");
+    this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No regions stand with the lighthouse yet.");
     const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
     let y = b.y;
     // Lee's map of Haloria: gold for the lighthouse's realms, red for the Armada's, a ring round the one picked, an arrow for a march
@@ -471,7 +471,7 @@ export class BasePanel {
     y += mh + 8;
     y += this.text(r.name, x, y, fs + 5, "#fff4dc", true, w).height + 4;
     y += this.text(r.blurb, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
-    if (!kingdomOpen(f)) { this.text("Lee is far from home just now. The realms look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
+    if (!kingdomOpen(f)) { this.text("Lee is far from home just now. His regions look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
     if (owner(f, r.id) === "lee") {
       y += this.text(`Sends ${r.income} coin a day. Defence ${Math.round(defence(f, r.id, garrisonOf(f, r.id) ? this.host.officer?.(garrisonOf(f, r.id)!) : undefined))}.`, x, y, fs - 1, "#b8d0a0", false, w).height + 4;
       const nd = need(f, r.id), gd = garrisonOf(f, r.id), hd = hold(f, r.id, gd ? this.host.officer?.(gd) : undefined);
