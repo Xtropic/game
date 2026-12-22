@@ -160,7 +160,7 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Turns", more: true, text: "Pick a move, then a target. Quick fighters go first." },
     { head: "Timing", more: true, text: "Press {space} as the ring closes: a perfect hit does 1.5x. Do it on a blue ring to block.", touch: "Tap as the ring closes: a perfect hit does 1.5x. Tap on a blue ring to block." },
     { head: "Winning", text: "The mark over a foe shows its next move. Break their NERVE (top right) and they run." },
-    { head: "Help", text: "{timing}: auto timing. {auto}: auto battle. Both are in Settings." },
+    { head: "Help", more: true, text: "{timing}: auto timing. {auto}: auto battle. Both are in Settings." },
   ] },
   { id: "kithcall", group: "Battles", title: "Charlee and the team move", pages: [
     { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and if Lee gets badly hurt he races in to save him, with his helping moves." },

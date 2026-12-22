@@ -6,8 +6,8 @@
  "intro": [
   "Sid has a steel bucket on his head. Lee has a magnet on his wrench."
  ],
- "won": "CLONK! The bucket sticks to the wrench.",
- "lost": "Sid keeps his bucket. For now.",
+ "won": "CLONK! Got it!",
+ "lost": "Sid keeps his bucket!",
  "coach": {
   "by": "Daddy",
   "menu": "Wrench combo! Go for the bucket!",

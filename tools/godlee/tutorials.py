@@ -106,7 +106,7 @@ def add(G):
     battles["gl-tut-pillow"] = {
         "id": "gl-tut-pillow", "name": "Pillow fight with Scarecrow Sid", "backdrop": "yard", "practice": True,
         "intro": ["A pillow fight with Scarecrow Sid. Daddy works his arms. Nobody gets hurt. Except maybe the straw."],
-        "won": "Sid falls over! Daddy surrenders for him.", "lost": "Sid wins this one. Rematch later!",
+        "won": "Sid falls over!", "lost": "Sid wins this one!",  # the banner crosses the fight: keep it under about 24 letters
         "coach": {"by": "Daddy", "menu": "Pick Wrench combo. Then pick Sid!", "target": "Now choose Sid. He's the one with the pillow!",
                   "hit": "Press {space} just as the ring closes!", "brace": "Sid's swinging! Press {space} on the blue ring to block!"},
         "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
@@ -135,7 +135,7 @@ def add(G):
     battles["gl-tut-sock"] = {
         "id": "gl-tut-sock", "name": "Pinchy the crab", "backdrop": "yard", "practice": True,
         "intro": ["Pinchy, Mrs Haddock's crab. He steals fish. He hates smells."],
-        "won": "Pinchy scuttles off", "lost": "Pinchy keeps the fish. For now.",
+        "won": "Pinchy scuttles off", "lost": "Pinchy keeps the fish!",
         "pack": {"sock": 1},
         "coach": {"by": "Mrs Haddock", "pack": "Your pack is at the end of the list. Throw the smelly sock at Pinchy!",
                   "run": "Ha! Now pick Run, right at the end. That's how you leave a fight.",
@@ -170,7 +170,7 @@ def add(G):
     battles["gl-tut-gear"] = {
         "id": "gl-tut-gear", "name": "Sid and his steel bucket", "backdrop": "yard", "practice": True,
         "intro": ["Sid has a steel bucket on his head. Lee has a magnet on his wrench."],
-        "won": "CLONK! The bucket sticks to the wrench.", "lost": "Sid keeps his bucket. For now.",
+        "won": "CLONK! Got it!", "lost": "Sid keeps his bucket!",
         "coach": {"by": "Daddy", "menu": "Wrench combo! Go for the bucket!", "hit": "Press {space} just as the ring closes!",
                   "brace": "Sid's swinging! Press {space} on the blue ring to block!"},
         "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
