@@ -18,24 +18,24 @@
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoooRRRR",
   "RRRRRRRRRRRRRRRRRRRRooooRRRRRRRRRRRRoooooRRR",
-  "RRRRRRRRRRRRRRRRoooooooooooRRRRRRRRoooLoooRR",
+  "RRRRRRRRRRRRRRRRoooooooooooRRRRRRRRoLLLoooRR",
   "RRRRRRRRRRRRRooooooooooooooooooRRRRoooooooRR",
-  "RRRRRRwwwRRRoooooooooooooooooooLoRRoooooooRR",
-  "RRRRRwwwwwoooooooooooooooooooooooooooooooRRR",
+  "RRRRRRwwwRRRooooooooooooooooLooLoRRoooooooRR",
+  "RRRRRwwwwwoooooooLoooooooooooLLoooooooooLRRR",
   "RRRRRRwwwoooooooooooooooooooooooooooooooRRRR",
-  "RRRRRRRRRRoooooooooooooooooooooooooRRRRRRRRR",
-  "RRRRRRRRRRooooLoooooowwwwoooooooooooRRRRRRRR",
-  "RRRRRRRRRRoooooooowwwwwwwwwoooooooooRRRRRRRR",
-  "RRRRRRRRRRRoooooowwwwwwwwwwwoooooooRRRRRRRRR",
+  "RRRRRRRRRRoooooooooooooooooooooLLooRRRRRRRRR",
+  "RRRRRRRRRRoLooLoooooowwwwoooooooooooRRRRRRRR",
+  "RRRRRRRRRRoooooooowwwwwwwwwooooooLooRRRRRRRR",
+  "RRRRRRRRRRRoLLooowwwwwwwwwwwoooooooRRRRRRRRR",
   "RRRRRRRRRRRoooooowwwwwwwwwwwoooooooooooooRRR",
-  "RRRRRRRRRRRRoooooowwwwwwwwwooooooooooooooRRR",
+  "RRRRRRRRRRRRoooooowwwwwwwwwooLoooooooooooRRR",
   "RRRRRRRRRRRRLoooooowwwwwwwwwwwwwwoRRRRRooRRR",
   "RRRRRRRRRRRRRooooooowwwwwowwwwwwwRRRRRRooRRR",
   "RRRRRRRRRRRRRooooooooooooowwwwwwwRRRRRRooRRR",
-  "RRRRRRRRRRRRRRoooooooooooooooooRRRRRRRRooRRR",
+  "RRRRRRRRRRRRRRooLooooooooooooooRRRRRRRRooRRR",
   "RRRRRRRRRRRRRRoLooooooooooooLoRRRRRRRRRooRRR",
-  "RRRRRRRRRRRRRRRoooooooooooooRRRRRRRRRRRooRRR",
-  "RRRRRRRRRRRRRRRRRoooooooooRRRRRooooooooooRRR",
+  "RRRRRRRRRRRRRRRoLLoooooooLLoRRRRRRRRRRRooRRR",
+  "RRRRRRRRRRRRRRRRRooLooooooRRRRRooooooooooRRR",
   "RRRRRRRRRRRRRRRRRRRRRooRRRRRRRRooooooooooRRR",
   "RRRRRRRRRRRRRRRRRRRRRooRRRRRRRRooRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRooRRRRRRRRoooooRRRRRRRR",
@@ -280,6 +280,42 @@
    "y": 30,
    "r": 3,
    "color": 15267071
+  },
+  {
+   "x": 22,
+   "y": 17,
+   "r": 6.5,
+   "color": 16773312
+  },
+  {
+   "x": 14,
+   "y": 20,
+   "r": 4.4,
+   "color": 16773312
+  },
+  {
+   "x": 31,
+   "y": 14,
+   "r": 4.4,
+   "color": 16773312
+  },
+  {
+   "x": 38,
+   "y": 9,
+   "r": 4,
+   "color": 16773312
+  },
+  {
+   "x": 17,
+   "y": 11,
+   "r": 3.2,
+   "color": 16762992
+  },
+  {
+   "x": 28,
+   "y": 10,
+   "r": 3.2,
+   "color": 16762992
   }
  ],
  "aims": [
@@ -359,7 +395,7 @@
   }
  ],
  "dark": {
-  "alpha": 0.52,
+  "alpha": 0.18,
   "lamp": 5
  }
 }

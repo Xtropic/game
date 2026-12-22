@@ -83,7 +83,8 @@
  "quiet": [
   "gurgle.wick",
   "gurgle.wickwaits",
-  "gurgle.turned"
+  "gurgle.turned",
+  "gurgle.sent"
  ],
  "apart": [
   "gurgle-pup"
