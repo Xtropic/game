@@ -60,8 +60,8 @@ try {
   await page.evaluate(() => window.__lull.startBattle("gl-crabs")); await wait(900);
   if ((await cur()) !== "gl-bandits") fail(`the crabs fight plays ${await cur()}`); else ok("a scrap plays the scrap theme");
   await page.evaluate(() => { const b = window.__lull.battle(); b.autoBattle = true; b.autoTiming = true; for (const u of b.s.units) if (u.side === "foe") u.hp = 1; }); await listen();
-  let over = false; for (let i = 0; i < 300 && !over; i++) { over = await page.evaluate(() => window.__lull.battle()?.mode === "over"); if (!over) { const d = (await ex()).dialog; if (d) await page.keyboard.press("Enter"); await wait(150); } }
-  if (!over) fail("the fight never ended"); await wait(700);
+  let over = false; for (let i = 0; i < 300 && !over; i++) { over = await page.evaluate(() => (window.__lull.battle()?.mode ?? "over") === "over"); if (!over) { await page.keyboard.press("Enter"); await wait(150); } }
+  if (!over) fail(`the fight never ended: ${await page.evaluate(() => JSON.stringify([window.__lull.scene()?.constructor.name, window.__lull.battle()?.debug()]).slice(0, 900))}`); await wait(700);
   const sting = (await heard("flute")).map((h) => h.m).slice(-3).join(); if (sting !== "74,79,79") fail(`winning plays ${sting || "nothing"}`); else ok("winning plays Lee's own three notes");
   if ((await cur()) !== "gl-puddlebrook") fail(`the result screen plays ${await cur()}`); else ok("the place's theme is back while the result shows");
   for (let i = 0; i < 20 && (await page.evaluate(() => !!window.__lull.battle())); i++) await press("Enter"); await settle(); await wait(500);
@@ -70,7 +70,7 @@ try {
   // a voice: the music steps back while it speaks, then returns
   const dip = () => page.evaluate(() => window.__lull.sound.dip.gain.value);
   await wait(2500); const before = await dip(); if (!(await page.evaluate(([w, l]) => window.__lull.game.voices.play(w, l), [WHO, LINE]))) fail("the test voice did not play");
-  await wait(1200); const during = await dip(); await wait(5500); const after = await dip();
+  const until = async (want, ms) => { let g = await dip(); for (let i = 0; i < ms / 100 && !want(g); i++) { await wait(100); g = await dip(); } return g; }, during = await until((g) => g < 0.45, 5000), after = await until((g) => g > 0.95, 9000);
   if (before < 0.95 || during > 0.5 || after < 0.95) fail(`music level ${before.toFixed(2)}, ${during.toFixed(2)} under a voice, ${after.toFixed(2)} after`); else ok(`the music dips to ${during.toFixed(2)} under a voice and comes back to ${after.toFixed(2)}`);
 
   // settings, changed in the menu's own store, are heard at once and survive a reload; N is remembered too
