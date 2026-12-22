@@ -47,6 +47,8 @@ HOW TO ADD AN ADVENTURE PLACE
        *A.ride([(x, y), ...], "<actor id>")         steps: a cart runs along a track with him in it (solo=True: without him)
        A.ladder("l", m, (x, y), (to x, to y), "Climb down?")    the way back, always there
        sunbeams, mirrors, coloured glass, prisms and sun-locks: see advbeams.py
+       {"gaze": [x, y]}   a story step: the camera goes to look at what he has just set going, then comes back
+       A.music = "gl-..."; A.tracks = {map id: track}   music of its own (src/audio/music.ts)
        A.rest(m, x, y)   a camp fire: everyone well again, game saved       A.fight(...)   a battle, easier early, harder late
        A.aim(m, cond, "What to do next", (x, y))    the goal line and needle: the FIRST whose condition holds. The hint within reach.
      Any of the city kit: A.person, A.thing, A.find, A.hat, A.charm, A.recruit...   m.prop(..., when=cond) is there only then.
@@ -174,6 +176,7 @@ class Cave(District):
         t = s._tiles([tiles]); whens = when if isinstance(when, list) else [when or {}]
         for x, y in t: s.put(x, y, "o"); s.wet.add((x, y)); s.pours[(x, y)] = {"lava": "^", "water": "="}.get(look, "?") if when is None or look != "lava" else "+"
         for w in whens: s.states.append(dict(when=w, kind="water", at=boxes(t), look=look))
+        if look == "lava" and when is None: s.look.setdefault("lava", []).extend(boxes(t))
         if glow:
             left = sorted(t, key=lambda p: (p[1], p[0]))
             while left:
@@ -223,7 +226,7 @@ class Cave(District):
         if s.wade: water.insert(0, dict(when=s.C.higher(1), kind=LETTERS[s.floor], at=boxes(s.wade), look=s.C.stuff))  # water round the stepping stones, that he can cross
         states = water + [{k: v for k, v in st.items() if k != "late"} for st in sorted(s.states, key=lambda q: q.get("late", False))]
         s.look.update(wet=boxes(sorted(s.wet)), ledges=s.ledges); s.art["cave"] = s.look; super().write()
-        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"beams": s.beams} if s.beams else {}), **({"winds": s.winds} if s.winds else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK])} if s.slips else {}))
+        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"beams": s.beams} if s.beams else {}), **({"warm": True} if getattr(s, "warm", False) else {}), **({"vents": s.vents} if getattr(s, "vents", None) else {}), **({"winds": s.winds} if s.winds else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK])} if s.slips else {}))
         if s.dark is not None: m["dark"] = dict(alpha=s.dark, lamp=s.lamp)
         with open(p, "w") as f: json.dump(m, f, indent=1, ensure_ascii=False); f.write("\n")
 
@@ -396,7 +399,7 @@ class Adventure(City):
         """Saves the place (the city kit writes the maps and rooms), then its own list for the game."""
         A.folder = "adventures"; os.makedirs(os.path.join(DATA, "godlee", "adventures"), exist_ok=True); bad = [f"{m.id}: nothing can stand at {m.bad}\n{m.show()}" for m in A.maps.values() if m.bad]; assert not bad, "\n".join(bad)
         super().write(); p = os.path.join(DATA, "godlee", "cities", A.pid + ".json"); d = json.load(open(p)); os.remove(p)
-        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet, apart=A.apart, first=A.first)
+        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet, apart=A.apart, first=A.first, **({"tracks": A.tracks} if getattr(A, "tracks", None) else {}))
         with open(os.path.join(DATA, "godlee", "adventures", A.pid + ".json"), "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
 
 

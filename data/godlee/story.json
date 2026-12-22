@@ -19067,6 +19067,13 @@
            "text": "Rust squeals. Under the floor something goes glug, and then the pool finds the old channel and goes pouring down it."
           },
           {
+           "gaze": [
+            36,
+            18
+           ],
+           "secs": 2.4
+          },
+          {
            "sfx": "splash"
           },
           {
@@ -19178,6 +19185,13 @@
              "sfx": "clank"
             },
             {
+             "gaze": [
+              35,
+              27
+             ],
+             "secs": 1.8
+            },
+            {
              "say": "",
              "text": "Warm water goes gurgling the wrong way, down to a big stone bath."
             },
@@ -19246,6 +19260,13 @@
                "sfx": "clank"
               },
               {
+               "gaze": [
+                14,
+                24
+               ],
+               "secs": 1.8
+              },
+              {
                "sfx": "splash"
               },
               {
@@ -19274,6 +19295,13 @@
               },
               {
                "sfx": "clank"
+              },
+              {
+               "gaze": [
+                35,
+                27
+               ],
+               "secs": 1.8
               },
               {
                "say": "",
@@ -19311,6 +19339,13 @@
               },
               {
                "sfx": "clank"
+              },
+              {
+               "gaze": [
+                14,
+                24
+               ],
+               "secs": 1.8
               },
               {
                "sfx": "splash"
@@ -19473,6 +19508,81 @@
    "name": "Thick green moss"
   },
   {
+   "id": "kettle-notice",
+   "map": "gl-emberglen",
+   "x": 31,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "\"THE ALL'S WELL BELL HAS STOPPED. NINE DAYS NOW. MY PEOPLE CAN'T SLEEP FOR LISTENING FOR IT. GRIMMA, OF ASHFELL.\""
+    },
+    {
+     "say": "",
+     "text": "And underneath, in rounder writing: \"NOR CAN MINE. IT'S THE ONE THING WE NEVER ARGUED ABOUT. BOLLI, OF STEAMRIFT.\""
+    },
+    {
+     "say": "",
+     "text": "And then, in both: \"WILL SOMEBODY BRAVE PLEASE GO AND LOOK? UP THE STAIR IN THE CLIFF, ON THE BLACK SAND BEACH.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"They've both signed it. Together!\""
+    },
+    {
+     "say": "ash",
+     "text": "\"Wuff!\""
+    },
+    {
+     "set": {
+      "kettle.sent": true
+     }
+    },
+    {
+     "toast": "New: the All's Well bell has stopped. Up the stair on the Black Sand Beach, to the east."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g64",
+     "g65",
+     "g67",
+     "g69",
+     "g70",
+     "g72",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g85",
+     "g89",
+     "g90",
+     "g91",
+     "g93",
+     "g95",
+     "g99",
+     "g100",
+     "g103",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "not": "quest.kettle.1"
+   },
+   "name": "A notice"
+  },
+  {
    "id": "kettle-ketil-stair",
    "map": "gl-uk-stair",
    "x": 11,
@@ -19485,8 +19595,86 @@
      },
      "then": [
       {
-       "say": "kettle-ketil",
-       "text": "\"Gran's back on the bell. She says I may ring it on Sundays. She says I'm to ring it ONCE.\""
+       "if": {
+        "flag": "met.hrefna"
+       },
+       "then": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"I'm the lava-watcher now! Me! Gran handed me the rope and said, \"Ring it every morning. ONCE.\" Then she packed her herring.\""
+        },
+        {
+         "say": "kettle-ketil",
+         "text": "\"She writes to me. It says, \"DO NOT FUSS.\" That's all it ever says. I've kept every one.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"Gran lets me ring the bell on Sundays. She says I'm to ring it ONCE.\""
+        }
+       ]
+      },
+      {
+       "if": {
+        "stage": [
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"All's well! And do you know, I don't even have to check. But I do. Every hour. Gran said.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g60",
+           "g61",
+           "g62",
+           "g64",
+           "g65",
+           "g67",
+           "g69",
+           "g70",
+           "g72",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g85",
+           "g89",
+           "g90",
+           "g91",
+           "g93",
+           "g95",
+           "g99",
+           "g100",
+           "g103",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "kettle-ketil",
+           "text": "\"More ships than birds, some mornings. So I ring it twice. Once for the valley, and once so THEY can hear it.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "kettle-ketil",
+           "text": "\"I look up, when I ring it. There've been grey ships going over. High up. I wave. They never wave back.\""
+          }
+         ]
+        }
+       ]
       }
      ],
      "else": [
@@ -19589,6 +19777,13 @@
              "sfx": "clank"
             },
             {
+             "gaze": [
+              18,
+              20
+             ],
+             "secs": 1.8
+            },
+            {
              "sfx": "splash"
             },
             {
@@ -19644,6 +19839,13 @@
                },
                "then": [
                 {
+                 "gaze": [
+                  39,
+                  9
+                 ],
+                 "secs": 1.8
+                },
+                {
                  "sfx": "splash"
                 },
                 {
@@ -19651,6 +19853,13 @@
                 }
                ],
                "else": [
+                {
+                 "gaze": [
+                  34,
+                  7
+                 ],
+                 "secs": 1.8
+                },
                 {
                  "say": "",
                  "text": "The water runs a little way along the east channel, and stops against a rusty iron shutter."
@@ -19682,6 +19891,13 @@
                "sfx": "clank"
               },
               {
+               "gaze": [
+                18,
+                20
+               ],
+               "secs": 1.8
+              },
+              {
                "sfx": "splash"
               },
               {
@@ -19706,6 +19922,13 @@
                },
                "then": [
                 {
+                 "gaze": [
+                  39,
+                  9
+                 ],
+                 "secs": 1.8
+                },
+                {
                  "sfx": "splash"
                 },
                 {
@@ -19713,6 +19936,13 @@
                 }
                ],
                "else": [
+                {
+                 "gaze": [
+                  34,
+                  7
+                 ],
+                 "secs": 1.8
+                },
                 {
                  "say": "",
                  "text": "The water runs a little way along the east channel, and stops against a rusty iron shutter."
@@ -20545,6 +20775,13 @@
                "text": "The water rushes along the channel, past the stone drum, and all the way to the far end."
               },
               {
+               "gaze": [
+                34,
+                24
+               ],
+               "secs": 1.8
+              },
+              {
                "sfx": "splash"
               },
               {
@@ -20555,6 +20792,13 @@
               {
                "say": "",
                "text": "The water rushes along the channel, and then most of it escapes through a gap in the side."
+              },
+              {
+               "gaze": [
+                18,
+                23
+               ],
+               "secs": 1.8
               },
               {
                "sfx": "splash"
@@ -20811,6 +21055,13 @@
        "text": "Stone grinds on stone. The gate lifts, and a fat orange tongue of lava comes creeping down the groove."
       },
       {
+       "gaze": [
+        20,
+        6
+       ],
+       "secs": 2.4
+      },
+      {
        "say": "",
        "text": "The ice starts to sweat. It drips. It creaks. And then the whole wall slumps into the hollow with a long wet SPLOSH."
       },
@@ -20864,6 +21115,13 @@
         {
          "say": "",
          "text": "The melted ice pours down the little channel and over the lava."
+        },
+        {
+         "gaze": [
+          20,
+          8
+         ],
+         "secs": 1.8
         },
         {
          "sfx": "splash"
@@ -21072,6 +21330,13 @@
       {
        "say": "",
        "text": "Another red gate, another slow orange tongue. It slides along the trough and curls up at the foot of the frozen waterfall."
+      },
+      {
+       "gaze": [
+        13,
+        17
+       ],
+       "secs": 2.6
       },
       {
        "say": "",
@@ -21717,7 +21982,7 @@
     },
     {
      "say": "rhea",
-     "text": "\"Obsidian. It's lava that cooled so quickly there wasn't time to grow a single crystal. So it's glass!\""
+     "text": "\"Obsidian. It's a thick, sticky sort of lava, full of the same stuff as sand. It cooled before any crystals could grow in it. So it's glass!\""
     },
     {
      "say": "rhea",
@@ -22102,6 +22367,13 @@
        "text": "A gate lifts, far off across the lake. High on the east wall, lava trickles down behind a great plug of old blue ice."
       },
       {
+       "gaze": [
+        44,
+        12
+       ],
+       "secs": 2.4
+      },
+      {
        "say": "",
        "text": "It groans. It drips. Then half the wall lets go, and a river's worth of cold water drops into the tank on the east island. BOOOOSH."
       },
@@ -22156,6 +22428,13 @@
         {
          "say": "",
          "text": "The whole tank empties itself into the lake, straight down the middle."
+        },
+        {
+         "gaze": [
+          26,
+          18
+         ],
+         "secs": 2.4
         },
         {
          "sfx": "splash"
@@ -22560,73 +22839,20 @@
      "then": [
       {
        "if": {
-        "stage": [
-         "g108",
-         "g109",
-         "g110"
-        ]
-       },
-       "then": [
-        {
-         "say": "kettle-hrefna",
-         "text": "\"All's well. And do you know, for once I don't even have to check.\""
-        }
-       ],
-       "else": [
-        {
-         "if": {
-          "stage": [
-           "g60",
-           "g61",
-           "g62",
-           "g64",
-           "g65",
-           "g67",
-           "g69",
-           "g70",
-           "g72",
-           "g79",
-           "g80",
-           "g81",
-           "g82",
-           "g83",
-           "g85",
-           "g89",
-           "g90",
-           "g91",
-           "g93",
-           "g95",
-           "g99",
-           "g100",
-           "g103",
-           "g108",
-           "g109",
-           "g110"
-          ]
-         },
-         "then": [
-          {
-           "say": "kettle-hrefna",
-           "text": "\"More ships than birds, some mornings. So I ring her twice. Once for the valley, and once so THEY can hear it.\""
-          }
-         ],
-         "else": [
-          {
-           "say": "kettle-hrefna",
-           "text": "\"I ring her every morning, and I look up while I do it. There's been grey ships over the valley. High up. They never ring back.\""
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "if": {
         "flag": "chair.nan"
        },
        "then": [
         {
          "say": "hrefna",
-         "text": "\"A lighthouse? With a watch that wants keeping, and a view? I've looked at the same wall for sixty years. When do we start?\""
+         "text": "\"Now then. A lamp like that wants a proper watch kept, and I've looked at the same wall for sixty years. Ketil! Here's the rope. It's your bell now. Every morning. ONCE.\""
+        },
+        {
+         "say": "kettle-ketil",
+         "text": "\"...ME?\""
+        },
+        {
+         "say": "hrefna",
+         "text": "\"You walked through a volcano with a teapot. You'll do. Lee, I'll fetch my herring.\""
         },
         {
          "set": {
@@ -27554,8 +27780,8 @@
   {
    "id": "q-beachkid-find",
    "map": "gl-emberglen",
-   "x": 7,
-   "y": 8,
+   "x": 27,
+   "y": 12,
    "look": "glint",
    "talk": [
     {
@@ -28439,8 +28665,8 @@
   {
    "id": "q-bjarki-8",
    "map": "gl-emberglen",
-   "x": 28,
-   "y": 12,
+   "x": 17,
+   "y": 7,
    "look": "rc-bjarki",
    "talk": [
     {
@@ -28491,8 +28717,8 @@
   {
    "id": "q-sigga-9",
    "map": "gl-emberglen",
-   "x": 15,
-   "y": 8,
+   "x": 22,
+   "y": 12,
    "look": "rc-sigga",
    "talk": [
     {
@@ -36960,7 +37186,7 @@
     {
      "hop": {
       "x": 45,
-      "y": 21,
+      "y": 23,
       "how": "bounce"
      }
     }
@@ -36970,7 +37196,7 @@
    "map": "gl-uk-throat",
    "at": [
     44,
-    22
+    21
    ],
    "do": [
     {
@@ -37006,7 +37232,7 @@
     {
      "hop": {
       "x": 44,
-      "y": 16,
+      "y": 15,
       "how": "bounce"
      }
     }
@@ -39001,6 +39227,25 @@
     },
     {
      "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "area": [
+    42,
+    22,
+    48,
+    30
+   ],
+   "when": {
+    "not": "kettle.thrown"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.thrown": true
+     }
     }
    ]
   },
@@ -57458,20 +57703,41 @@
   ],
   "uk.ketil": [
    {
+    "if": {
+     "flag": "kettle.sent"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Somebody is waving at Lee with both arms."
+     },
+     {
+      "say": "kettle-ketil",
+      "text": "\"Did you see the notice? Did the CHIEFS send you? Which one? ...BOTH? Grimma AND Bolli? On the same bit of PAPER?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"They'd both signed it. One of them had crossed out the other one's full stop.\""
+     },
+     {
+      "say": "",
+      "text": "Ketil has to sit down for a moment."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Somebody is waving at Lee with both arms."
+     },
+     {
+      "say": "kettle-ketil",
+      "text": "\"Have you come about the bell? You must have! The chiefs have asked for help. BOTH of them. Grimma and Bolli, on the same bit of paper! That's never happened in my whole life.\""
+     }
+    ]
+   },
+   {
     "say": "kettle-ketil",
     "text": "\"Halt! Who goes... oh! You're the lighthouse lot! Oh, brilliant. Hello. I'm Ketil. Assistant lava-watcher. It's an old word for KETTLE. My mum says it's because I'm always about to boil over.\""
-   },
-   {
-    "say": "kettle-ketil",
-    "text": "\"The chiefs sent you? Which one? ...BOTH? Grimma AND Bolli? At the same time? In the same ROOM?\""
-   },
-   {
-    "say": "rhea",
-    "text": "\"They were shouting. But they were shouting the same thing.\""
-   },
-   {
-    "say": "",
-    "text": "Ketil has to sit down for a moment."
    },
    {
     "say": "rhea",
@@ -57603,12 +57869,33 @@
     "mood": "home"
    },
    {
-    "say": "kettle-hrefna",
-    "text": "\"You've a lamp out on that headland, I hear. If the day ever comes when it's lit for the likes of us, I'll see it. And I'll come. I walk slowly, but I don't stop.\""
+    "if": {
+     "stage": [
+      "g108",
+      "g109",
+      "g110"
+     ]
+    },
+    "then": [
+     {
+      "say": "kettle-hrefna",
+      "text": "\"I saw that lamp of yours, the night it was lit for all of us. Right through the crack in the roof. I'd have come sooner, if I'd had a rope.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "kettle-hrefna",
+      "text": "\"You've a lamp out on that headland, I hear. If the day ever comes when it's lit for all of us, this bell will answer it. You'll hear it from there. That's a promise.\""
+     },
+     {
+      "say": "",
+      "text": "She holds out her hand. They shake on it."
+     }
+    ]
    },
    {
     "say": "kettle-hrefna",
-    "text": "\"This was the first thing I ever found down here. I was nine. I've been saving it for somebody who'd look after it.\""
+    "text": "\"This was the first thing I ever found in here. I was nine. I've been saving it for somebody who'd look after it.\""
    },
    {
     "pay": -90,
@@ -57636,7 +57923,15 @@
     "then": [
      {
       "say": "hrefna",
-      "text": "\"A lighthouse? With a watch that wants keeping, and a view? I've looked at the same wall for sixty years. When do we start?\""
+      "text": "\"Now then. A lamp like that wants a proper watch kept, and I've looked at the same wall for sixty years. Ketil! Here's the rope. It's your bell now. Every morning. ONCE.\""
+     },
+     {
+      "say": "kettle-ketil",
+      "text": "\"...ME?\""
+     },
+     {
+      "say": "hrefna",
+      "text": "\"You walked through a volcano with a teapot. You'll do. Lee, I'll fetch my herring.\""
      },
      {
       "set": {

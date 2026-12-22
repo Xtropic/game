@@ -73,13 +73,14 @@
  "from": [
   "gl-blacksand"
  ],
- "music": "gl-mystery",
+ "music": "gl-kettle",
  "goal": "kettle.done",
  "level": "kettle.none",
  "quiet": [
   "kettle.clinker",
   "kettle.dial",
-  "kettle.seen"
+  "kettle.seen",
+  "kettle.sent"
  ],
  "apart": [],
  "first": {
@@ -87,5 +88,8 @@
   "glStar": true,
   "glKind": true,
   "chair.nan": true
+ },
+ "tracks": {
+  "gl-uk-heart": "gl-kettle-heart"
  }
 }

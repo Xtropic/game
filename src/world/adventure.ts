@@ -77,7 +77,7 @@ function paint(map: WorldMap, wet: Set<number>, look: string, lines: number): { 
   x0--; y0--; x1++; y1++;
   const at = (f: (x: number, y: number) => number) => { const g = new Float32Array((W + 6) * (H + 6)); for (let y = -3; y < H + 3; y++) for (let x = -3; x < W + 3; x++) g[(y + 3) * (W + 6) + x + 3] = f(x, y); return g; };
   const rock = at((x, y) => { const k = map.baseAt(x, y); return k === null || ROCK.has(k) ? 1 : 0; });
-  const full = at((x, y) => { const k = map.baseAt(x, y); return k === null || ROCK.has(k) || WET.has(k) || wet.has(y * W + x) ? 1 : 0; });
+  const full = at((x, y) => { const k = map.baseAt(x, y); return k === null || ROCK.has(k) || (WET.has(k) && look === "water") || wet.has(y * W + x) ? 1 : 0; }); // lava stops at the edge of a pool, water runs into it
   const far = at((x, y) => { let n = 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const X = x + a, Y = y + b; n += X < 0 || Y < 0 || X >= W || Y >= H || full[(Y + 3) * (W + 6) + X + 3] ? 1 : 0; } return n / 25; });
   const still = at((x, y) => { const k = map.baseAt(x, y); return k !== null && WET.has(k) && !wet.has(y * W + x) ? 1 : 0; }); // water in the painting already: this only runs up to it
   const get = (g: Float32Array, u: number, v: number) => { const x = Math.floor(u), y = Math.floor(v), a = u - x, b = v - y, i = (y + 3) * (W + 6) + x + 3; return (g[i] * (1 - a) + g[i + 1] * a) * (1 - b) + (g[i + W + 6] * (1 - a) + g[i + W + 7] * a) * b; };
@@ -86,8 +86,8 @@ function paint(map: WorldMap, wet: Set<number>, look: string, lines: number): { 
     const x = x0 + (px + 0.5) / R, y = y0 + (py + 0.5) / R, u = x - 0.5, v = y - 0.5; // tile centres sit on whole numbers
     if (u < -2 || v < -2 || u > W || v > H) continue;
     const wob = wobble(x, y), wall = get(rock, u, v) + wob - 0.5, w = get(full, u, v) + wob - 0.5; // inside the walls, and inside the water
-    const pool = get(still, u, v); if (w <= 0 || wall > 0.06 || pool > 0.95) continue;
-    const i = (py * c.width + px) * 4, soft = look === "dark" ? Math.min(1, w * 3) : Math.min(1, w * 16) * Math.min(1, (0.06 - wall) * 14) * (1 - pool);
+    const pool = get(still, u, v); if (w <= 0 || wall > 0.06 || pool > 0.6) continue;
+    const i = (py * c.width + px) * 4, soft = look === "dark" ? Math.min(1, w * 3) : Math.min(1, w * 16) * Math.min(1, (0.06 - wall) * 14) * Math.min(1, (0.6 - pool) * 5);
     const q = Math.sin(x * 2.3 + 1.7 * Math.sin(y * 1.9 + lines * 2)) + Math.sin(y * 2.9 + 1.5 * Math.sin(x * 1.7 - lines * 2.6) + lines), line = L.lines ? Math.max(0, 1 - Math.abs(q) * 5.5) : 0;
     if (lines) { im.data[i] = rgb[0]; im.data[i + 1] = rgb[1]; im.data[i + 2] = rgb[2]; im.data[i + 3] = 255 * line * 0.5 * soft; continue; } // the second set of lines, on its own, fades in and out over the first
     const d = Math.max(0, Math.min(1, (get(far, u, v) - 0.55) / 0.45)), foam = L.lines ? Math.max(0, 1 - w / 0.07) : 0, m = (k: 0 | 1 | 2) => { const base = L.near[k] + (L.deep[k] - L.near[k]) * d; const lit = base + (rgb[k] - base) * line * 0.34 || base; return lit + (L.edge[k] - lit) * foam * 0.85; };
@@ -102,9 +102,14 @@ export class Floods {
   readonly under = new Container(); readonly over = new Container();
   private made = new Map<string, { view: Container; shimmer: Sprite | null; want: number }>();
   private map: WorldMap | null = null;
+  /** Where lava is now, and the steam that roars up where water has just put it out. */
+  private hot = new Set<number>(); private puffs: { x: number; y: number; t: number; r: number }[] = []; private steam = new Graphics();
 
   /** Shows what is on now. A map just walked into shows it at once; after that it changes slowly enough to watch. */
   show(map: WorldMap, on: MapState[]): boolean {
+    const hot = new Set<number>(); for (const s of on) if (s.look === "lava") for (const [a, b, c, d] of s.at) for (let y = b; y <= d; y++) for (let x = a; x <= c; x++) hot.add(y * map.width + x);
+    if (map === this.map) for (const i of this.hot) if (!hot.has(i)) for (let k = 0; k < 2; k++) this.puffs.push({ x: (i % map.width) * 16 + 3 + Math.random() * 10, y: ((i / map.width) | 0) * 16 + 4 + Math.random() * 9, t: -Math.random() * 0.7, r: 7 + Math.random() * 8 });
+    this.hot = hot;
     const fresh = map !== this.map; if (fresh) { this.clear(); this.map = map; }
     let news = false; const now = new Set<string>();
     for (const look of new Set(on.map((s) => s.look).filter((l): l is string => !!l))) {
@@ -123,9 +128,14 @@ export class Floods {
     return news && !fresh;
   }
   update(dt: number, t: number): void {
+    if (this.puffs.length) {
+      if (!this.steam.parent) this.over.addChild(this.steam); this.steam.clear();
+      for (const p of this.puffs) { p.t += dt; const k = p.t / 2.4; if (k > 0 && k < 1) this.steam.circle(p.x + Math.sin(p.t * 3 + p.x) * 3, p.y - 26 * k, p.r * (0.5 + k)).fill({ color: 0xffffff, alpha: 0.42 * Math.min(1, k * 6) * (1 - k) }); }
+      this.puffs = this.puffs.filter((p) => p.t < 2.4); if (!this.puffs.length) this.steam.clear();
+    }
     for (const m of this.made.values()) { m.view.alpha += Math.max(-dt / 0.9, Math.min(dt / 0.9, m.want - m.view.alpha)); m.view.visible = m.view.alpha > 0.01; if (m.shimmer) m.shimmer.alpha = 0.5 + 0.5 * Math.sin(t * 1.4); }
   }
-  clear(): void { for (const m of this.made.values()) m.view.destroy({ children: true, texture: true, textureSource: true }); this.made.clear(); this.map = null; }
+  clear(): void { for (const m of this.made.values()) m.view.destroy({ children: true, texture: true, textureSource: true }); this.made.clear(); this.map = null; this.puffs = []; this.steam.clear(); }
 }
 
 /** Sunbeams, as thick as a rope, with dust dancing in them (tools/godlee/advbeams.py works out where they run). */

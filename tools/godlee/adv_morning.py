@@ -29,7 +29,7 @@ STARS = dict(gold=[[[250, 214, 120], [246, 190, 90]], [236, 208, 160], [170, 118
 
 def build(A):
     G = A.G; S, sett, toast, iff, opt, choose, n, say, fade, goto = (G[k] for k in ("S", "sett", "toast", "iff", "opt", "choose", "n", "say", "fade", "goto")); mood = lambda m: {"mood": m}
-    A.place("morning", "The House of a Thousand Mornings", land="sunmarch", region="sun"); A.lv = "morning.none"
+    A.place("morning", "The House of a Thousand Mornings", land="sunmarch", region="sun"); A.lv = "morning.none"; A.music = "gl-mornings"
     M, P, H, GN = "morning-mahin", "morning-parvaneh", "morning-hodhod", "morning-golnar"; G["cast"].update({M: "Mahin", P: "Parvaneh", H: "Hodhod", GN: "Golnar"})
     A.hat("turban", "A very small turban with a very large feather", "The House of a Thousand Mornings, up on the high roof"); A.hat("teacosy2", "A mirrored cap that throws sparkles at everybody", "The House of a Thousand Mornings, behind the Mirror Hall")
     A.charm("gl-morningglass", slot="charm", name="Morning glass", mods={"heart": 2, "wits": 2}, note="A little round mirror that has seen a thousand mornings. A mirror keeps none of the light it's given. It passes it all on.")
@@ -45,7 +45,7 @@ def build(A):
     hod = lambda m, x, y, *r, **k: A.person(f"hodhod-{m[6:]}", m, x, y, "mm-hodhod", "Hodhod", says(H, *r), warm=True, **k)
     def court(id, name, w, h, start, tiles, wall, niche, band, star=(250, 238, 210), tall=2.2, sand=((244, 206, 142), .7, 1.14), **look):
         """A court dug out of the sand: tiled floor, arched walls, and the dunes on top."""
-        m = A.cave(id, name, w, h, start, dark=None, open=True, face=wall, top="f0cc90", bed="4c94a8", tall=tall, px=60, grade={"sand": sand, "grass": ((120, 188, 84), .7, 1.12), "cobble": ((240, 220, 190), .7, 1.1)}); m.look.update(turf="sand", tiles=STARS[tiles], arches=[niche, band, star, 2.0], **look); return m
+        m = A.cave(id, name, w, h, start, dark=None, open=True, face=wall, top="d8a468", bed="4c94a8", tall=tall, px=60, grade={"sand": sand, "grass": ((120, 188, 84), .7, 1.12), "cobble": ((240, 220, 190), .7, 1.1)}); m.look.update(lift=True, turf="sand", tiles=STARS[tiles], arches=[niche, band, star, 2.0], **look); return m
     def rooftops(m, *at):
         """What shows of the rest of the house above the sand: domes and wind towers out on the dunes, to look at."""
         for x, y, w, c in at: m.decal(f"made/dome:{c}" if c else "made/windtower", x, y, w)

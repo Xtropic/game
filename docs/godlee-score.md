@@ -45,6 +45,9 @@ a stage's everyday place music (`town`, `road`...) gives way to the land's theme
 | Tidewhistle (village, mangroves; bell tower softly) | gl-tidewhistle | Stilt village. Rocking wave bass, the great tide bell every two bars, the theme on flute. |
 | Emberglen (valley, black sand) | gl-emberglen | Hot springs and two clans. One clan calls a bar of the theme low on flute, the other answers high; crackling ground. |
 | Sunmarch (town, garden) | gl-sunmarch | Desert caravan. A camel-gait drum, a drone, quick hammered-string repeats, the theme in Hijaz with a little turn. |
+| The Rainbow Kettle (five sunny maps) | gl-kettle | A burbling walk up the mountain: skipping bass, bubbles popping up a chord, the theme on bells, then flute, and a kettle's whistle. |
+| The Kettle's Heart | gl-kettle-heart | The same, slow and glowing, over a deep warm hum. |
+| The House of a Thousand Mornings | gl-mornings | Light from mirror to mirror: hammered strings chasing up a scale, small bells, and the theme coming in like the sun. |
 | Frostmoor (camp, ice gorge; frozen lake and Skyreef softly) | gl-frostmoor | The steppe. A throat-singing drone with overtones whistling above it, a galloping drum, an eagle's cry. |
 | The Gloam (plain, keep, grey wall, Spire top; Hall of Doors softly) | gl-gloam | The Grey motif at its strongest, in octaves over semitone drones; once in a long while one far bell plays the head of Lee's theme. |
 | Captain Ami's ship | gl-ami | Her shanty (below). |

@@ -453,7 +453,7 @@
    "when": {
     "not": "kettle.heat"
    },
-   "text": "Ice blocks the way. What could melt it? Try the red wheel.",
+   "text": "A wall of ice! What have you seen on this mountain that could melt it?",
    "at": [
     14,
     9

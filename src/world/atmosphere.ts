@@ -106,9 +106,9 @@ export class Atmosphere {
   setMap(map: WorldMap): void {
     this.map = map; this.motes = [];
     this.lamps = []; this.fires = []; this.warmWater = []; this.water = []; this.grass = [];
-    const warm = WARM.has(map.file.id);
+    const warm = WARM.has(map.file.id) || !!map.file.warm; for (const v of map.file.vents ?? []) for (let i = 0; i < 9; i++) this.warmWater.push(v);
     for (let ty = 0; ty < map.height; ty++) for (let tx = 0; tx < map.width; tx++) {
-      const k = map.kindAt(tx, ty); if (!k) continue;
+      const k = map.file.states ? map.baseAt(tx, ty) : map.kindAt(tx, ty); if (!k) continue; // an adventure place's lava and floods are drawn (and glint) by themselves
       const l = LAMPS[k];
       if (l && !(k === "townground" && !map.file.world) && !(k === "cave" && !UNDER.has(map.file.id))) {
         // a lit window sits just above its door; everything else glows from its middle
