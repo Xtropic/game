@@ -431,6 +431,46 @@
     "file": "gg-pup.webp",
     "h": 0.85,
     "still": true
+   },
+   "bd-grumble": {
+    "file": "bd-grumble.webp",
+    "h": 2.7,
+    "still": true
+   },
+   "gl-captaincrab": {
+    "file": "gl-captaincrab.webp",
+    "h": 4.0,
+    "still": true
+   },
+   "gl-weighmaster": {
+    "file": "gl-weighmaster.webp",
+    "h": 4.6,
+    "still": true
+   },
+   "gl-weighmaster-happy": {
+    "file": "gl-weighmaster-happy.webp",
+    "h": 4.6,
+    "still": true
+   },
+   "hd-thrum": {
+    "file": "hd-thrum.webp",
+    "h": 3.5,
+    "still": true
+   },
+   "mm-simurgh": {
+    "file": "mm-simurgh.webp",
+    "h": 3.6,
+    "still": true
+   },
+   "mw-guardian": {
+    "file": "mw-guardian.webp",
+    "h": 3.2,
+    "still": true
+   },
+   "uk-grum": {
+    "file": "uk-grum.webp",
+    "h": 3.0,
+    "still": true
    }
   }
  },

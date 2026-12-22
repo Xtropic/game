@@ -608,5 +608,47 @@
   "rig": "beast",
   "h": 28,
   "left": true
+ },
+ "bd-grumble": {
+  "file": "bd-grumble.webp",
+  "rig": "beast",
+  "h": 66,
+  "left": true
+ },
+ "gl-captaincrab": {
+  "file": "gl-captaincrab.webp",
+  "rig": "beast",
+  "h": 80,
+  "left": true
+ },
+ "gl-weighmaster": {
+  "file": "gl-weighmaster.webp",
+  "rig": "beast",
+  "h": 84,
+  "left": true
+ },
+ "hd-thrum": {
+  "file": "hd-thrum.webp",
+  "rig": "beast",
+  "h": 72,
+  "left": true
+ },
+ "mm-simurgh": {
+  "file": "mm-simurgh.webp",
+  "rig": "beast",
+  "h": 74,
+  "left": true
+ },
+ "mw-guardian": {
+  "file": "mw-guardian.webp",
+  "rig": "beast",
+  "h": 66,
+  "left": true
+ },
+ "uk-grum": {
+  "file": "uk-grum.webp",
+  "rig": "beast",
+  "h": 66,
+  "left": true
  }
 }
