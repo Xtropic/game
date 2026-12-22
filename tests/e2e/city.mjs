@@ -65,7 +65,9 @@ try {
   const talk = async (id) => {
     const at = await find(id); if (!at) { fail(`${id} isn't here (${(await ex()).map})`); return read(); }
     if (!(await walk(at[0], at[1], true))) return read(); const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
-    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150); await press("Enter", 300); return read();
+    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150);
+    for (let i = 0; i < 3; i++) { await press("Enter", 100); if (await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.dialog || s.dialog.open || s.runner.busy; }, null, { timeout: 2500 }).then(() => true).catch(() => false)) break; } // a busy machine can miss a press
+    await page.waitForTimeout(150); return read();
   };
   /** Runs after someone who runs away (Actor.flee) until Lee catches them and they talk; then reads on. */
   const chase = async (id) => {
