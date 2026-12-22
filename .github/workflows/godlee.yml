@@ -19,6 +19,7 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx vitest run
+      - run: echo '{}' > public-godlee/vo/index.json # the family voices are private: this build has none, and must not ask for them
       - run: npx vite build --mode godlee
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist-godlee, retention-days: 1 }
