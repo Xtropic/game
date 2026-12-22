@@ -108,7 +108,7 @@ export class Floods {
   /** Shows what is on now. A map just walked into shows it at once; after that it changes slowly enough to watch. */
   show(map: WorldMap, on: MapState[]): boolean {
     const hot = new Set<number>(); for (const s of on) if (s.look === "lava") for (const [a, b, c, d] of s.at) for (let y = b; y <= d; y++) for (let x = a; x <= c; x++) hot.add(y * map.width + x);
-    if (map === this.map) for (const i of this.hot) if (!hot.has(i)) for (let k = 0; k < 2; k++) this.puffs.push({ x: (i % map.width) * 16 + 3 + Math.random() * 10, y: ((i / map.width) | 0) * 16 + 4 + Math.random() * 9, t: -Math.random() * 0.7, r: 7 + Math.random() * 8 });
+    if (map === this.map) for (const i of this.hot) if (!hot.has(i)) for (let k = 0; k < 3; k++) this.puffs.push({ x: (i % map.width) * 16 + 3 + Math.random() * 10, y: ((i / map.width) | 0) * 16 + 4 + Math.random() * 9, t: -Math.random() * 0.7, r: 7 + Math.random() * 8 });
     this.hot = hot;
     const fresh = map !== this.map; if (fresh) { this.clear(); this.map = map; }
     let news = false; const now = new Set<string>();
@@ -130,7 +130,7 @@ export class Floods {
   update(dt: number, t: number): void {
     if (this.puffs.length) {
       if (!this.steam.parent) this.over.addChild(this.steam); this.steam.clear();
-      for (const p of this.puffs) { p.t += dt; const k = p.t / 2.4; if (k > 0 && k < 1) this.steam.circle(p.x + Math.sin(p.t * 3 + p.x) * 3, p.y - 26 * k, p.r * (0.5 + k)).fill({ color: 0xffffff, alpha: 0.42 * Math.min(1, k * 6) * (1 - k) }); }
+      for (const p of this.puffs) { p.t += dt; const k = p.t / 2.4; if (k > 0 && k < 1) this.steam.circle(p.x + Math.sin(p.t * 3 + p.x) * 3, p.y - 26 * k, p.r * (0.5 + k)).fill({ color: 0xffffff, alpha: 0.2 * Math.min(1, k * 6) * (1 - k) }); }
       this.puffs = this.puffs.filter((p) => p.t < 2.4); if (!this.puffs.length) this.steam.clear();
     }
     for (const m of this.made.values()) { m.view.alpha += Math.max(-dt / 0.9, Math.min(dt / 0.9, m.want - m.view.alpha)); m.view.visible = m.view.alpha > 0.01; if (m.shimmer) m.shimmer.alpha = 0.5 + 0.5 * Math.sin(t * 1.4); }

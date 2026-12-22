@@ -431,7 +431,7 @@ def build(mid, pats):
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
-    if city and "cave" in city: kinds = [[common if turf and k == "rock" else k for k in r] for r in kinds]
+    if city and "cave" in city: kinds = [[common if turf and k == "rock" or k == "water" and city["cave"].get("lift") else k for k in r] for r in kinds]  # (lift: advart draws the pools, so they mustn't be here too)
     if inside: kinds = [["plank" if k == "path" else k for k in r] for r in kinds]
     pots = []
     if inside:  # an indoor plant is a pot on the floor, not a patch of grass

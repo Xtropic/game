@@ -1277,7 +1277,7 @@ export class ExploreScene implements Scene, StoryHost {
     const cx = this.player.x + BOX.ox + BOX.w / 2, cy = this.player.y + BOX.oy + BOX.h / 2;
     const d = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[this.player.facing];
     const fx = cx + d[0] * 10, fy = cy + d[1] * 10;
-    let best: Shown | undefined, bd = 20;
+    let best: Shown | undefined, bd = this.map.file.states ? 25 : 20; // in an adventure place, standing right beside a thing is enough, whichever way he faces
     for (const s of this.shown) { if (!s.a.talk) continue; const ax = s.a.x * TILE + 8, ay = s.a.y * TILE + 8, dist = Math.min(Math.hypot(ax - fx, ay - fy), Math.hypot(ax - cx, ay - cy) + 4); if (dist < bd) { bd = dist; best = s; } }
     return best;
   }
