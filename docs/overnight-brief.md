@@ -28,7 +28,12 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
 - Every new thing gets a short, fun, hands-on lesson the first time.
 - Charlee the dog doesn't fight. He cheers, sniffs things out, and saves Lee from one knock-out blow per fight.
 - Fights should be winnable with sensible play and losable with careless play. Losing is kind: a retry from just before.
-- No white patches or halos on any picture. One face per person. No two houses alike side by side.
+- **People (22 December):** "You have enough characters drawn for all recruitable characters now... just use generic looking,
+  repeatable townspeople for NPCs with slight changes depending on where they're from." So: no new paintings of people. Recruits
+  use figures already painted. Townspeople are generic and may repeat across the game, with clothes and colours changed a little
+  for their land (`FOLK` in the city kit does this); just don't stand two the same side by side. New creatures and guardians may
+  still be asked for in `docs/pictures-wanted-<place>.md`. Auditors: repeated townspeople are not a fault.
+- No white patches or halos on any picture. A named story character or recruit keeps one face everywhere. No two houses alike side by side.
 - Lands, places, people and enemies each have their own music (`docs/godlee-score.md`).
 
 ## Rules
@@ -44,4 +49,6 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
 - Building artwork is in `tools/godlee/props/`. Painting needs `pip install numpy scipy pillow`; see the top of `cities.py`.
 - Browser tests: run them where you are if you can (`npm i --no-save playwright && npx playwright install --with-deps chromium`), or
   push: `.github/workflows/godlee.yml` builds and plays them on every push to `cloud/**` and `claude/**`.
+- GitHub runs about 20 jobs at once for everybody. On a branch it plays only the browser tests you changed, plus two quick ones.
+  Put `[full]` in the commit message to run them all, and only do that when you're nearly done.
 - Commit messages end with `Co-Authored-By: Claude Code <noreply@anthropic.com>`.
