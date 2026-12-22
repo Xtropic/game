@@ -310,7 +310,7 @@ def add(G):
             say("brakk", "No. It's the sulphur. It stings. Everybody's eyes sting. Shut up."),
             n("Bolli hands him a bun. He cries a bit more."),
         ]),
-        n("Kade sits a little apart, turning his compass over and over in his hands."),
+        mood("tender"), n("Kade sits a little apart, turning his compass over and over in his hands."),
         mood(""),
     ]
 

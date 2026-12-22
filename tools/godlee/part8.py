@@ -122,7 +122,7 @@ def add(G):
     # ---------------- Kade's side ----------------
     S["kadeEyes"] = [
         fade("Far away, on a grey ship."),
-        mood("kade"),
+        mood("kadesad"),
         n("Kade sits in the dark hold with his knees pulled up. Nobody on the ship talks to him. He doesn't blame them."),
         n("When the cook isn't looking, he slips the bread from his own supper into his coat. Later, down in the hold, he pushes it through the bars of a small cage."),
         n("Pip takes it with grey fingers. She's lost all her colour now. But she still smiles at him. That's the worst part."),

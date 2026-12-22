@@ -19452,7 +19452,7 @@
     "text": "Charlee throws his head back and howls along. When they both run out of breath, the whole square goes quiet, apart from a seagull."
    },
    {
-    "mood": "tension"
+    "mood": "jude"
    },
    {
     "say": "",
@@ -19480,6 +19480,9 @@
      {
       "label": "\"You've ruined everything!\"",
       "do": [
+       {
+        "mood": "sad"
+       },
        {
         "say": "rhea",
         "text": "\"A whole year I built that! You've ruined everything!\""
@@ -19514,6 +19517,9 @@
       ]
      }
     ]
+   },
+   {
+    "mood": "heroic"
    },
    {
     "say": "",
@@ -25466,6 +25472,9 @@
       "text": "\"I know everything that happens here. For instance: the bell tower has a back way. Up the old rope shaft, from the cellar. The troopers don't know about it.\""
      },
      {
+      "mood": "mystery"
+     },
+     {
       "say": "clatter",
       "text": "\"And I read the grey ship's papers last night. I read everything I'm not supposed to.\""
      },
@@ -25492,6 +25501,9 @@
      {
       "say": "",
       "text": "He walks off down the jetty. Charlee goes after him."
+     },
+     {
+      "mood": "funny"
      },
      {
       "say": "clatter",
@@ -27147,6 +27159,9 @@
       "text": "Bolli hands him a bun. He cries a bit more."
      }
     ]
+   },
+   {
+    "mood": "tender"
    },
    {
     "say": "",
@@ -29852,7 +29867,7 @@
     "fade": "Far away, on a grey ship."
    },
    {
-    "mood": "kade"
+    "mood": "kadesad"
    },
    {
     "say": "",
