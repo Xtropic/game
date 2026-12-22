@@ -28,7 +28,7 @@ jobs:
         run: |
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
-            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "city", "adventure", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10"];
+            const usual = ["critters", "league", "critter-equip", "critter-card", "critter-breed", "critter-drill", "difficulty"];
             const want = (process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t))) + "\n");'
   play:
