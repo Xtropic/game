@@ -60,7 +60,7 @@
    ],
    "kith": true,
    "name": "Clinkerback",
-   "look": "kilnmole:#7a4a3a",
+   "look": "uk-clinkerback",
    "skills": [
     "nip",
     "c.plates"
@@ -78,7 +78,7 @@
    ],
    "kith": true,
    "name": "Clinkerback",
-   "look": "kilnmole:#7a4a3a",
+   "look": "uk-clinkerback",
    "skills": [
     "nip",
     "c.plates"
@@ -96,7 +96,7 @@
    ],
    "kith": true,
    "name": "Cross clinkerback",
-   "look": "kilnmole:#7a4a3a",
+   "look": "uk-clinkerback",
    "skills": [
     "nip",
     "c.plates"

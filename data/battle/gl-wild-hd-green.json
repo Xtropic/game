@@ -51,7 +51,7 @@
   {
    "id": "w1",
    "name": "Hushwing",
-   "look": "canopy-glider:#8f7fd0",
+   "look": "hd-hushwing",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -91,7 +91,7 @@
   {
    "id": "w3",
    "name": "Hushwing",
-   "look": "canopy-glider:#8f7fd0",
+   "look": "hd-hushwing",
    "side": "foe",
    "row": "back",
    "skills": [
