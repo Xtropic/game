@@ -205,6 +205,7 @@
   "g21": "Find the tea shop on Cloudspire (west of the square). \"Ask for the tea.\"",
   "g22?glNextLeaves": "Nan's last chore: catch leaves on the sky trail (south-west of the tea shop).",
   "g22?glNextPour": "Nan's next chore: pour the tea (the big teapot in the tea shop).",
+  "g22?glNextSweep": "Nan's next chore: sweep the tea shop floor. Then catch leaves on the sky trail.",
   "g22": "Nan's first chore: sweep the tea shop floor. Then pour the tea, then catch leaves on the sky trail.",
   "g23": "See Keeper Wren in the creature garden (far west).",
   "g24": "Someone's racing sky-boats at the docks (east).",
@@ -21442,6 +21443,19 @@
     "add": {
      "glChores": 1
     }
+   },
+   {
+    "if": {
+     "flag": "glChorePour",
+     "not": "glChoreSweep"
+    },
+    "then": [
+     {
+      "set": {
+       "glNextSweep": true
+      }
+     }
+    ]
    },
    {
     "if": {
