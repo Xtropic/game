@@ -78,7 +78,10 @@ def cut(spec):
     if name == "clanghammer/enginehall": yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; a[..., 3][ndi.binary_dilation((a[..., 2] - a[..., 0] > 10) & (yy > a.shape[0] * .6) & (xx < a.shape[1] * .16), iterations=2)] = 0  # a sliver of its old background
     if "roof" in o and name in ROOFS:
         k = Image.new("L", (a.shape[1], h), 0); ImageDraw.Draw(k).polygon([(x * a.shape[1], y * h) for x, y in ROOFS[name]], fill=255); k = (np.asarray(k.filter(ImageFilter.GaussianBlur(5))) / 255)[..., None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k
-    elif "roof" in o and not name.startswith(("gloam/", "clanghammer/brickhouse", "greyford/farmhouse", "lighthouse/keeper")): k = np.clip((.46 - np.arange(h) / h) / .20, 0, 1)[:, None, None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k  # fades out down the eaves: a hard edge would show as a line
+    elif "roof" in o and ("snow" in o or not name.startswith(("gloam/", "clanghammer/brickhouse", "greyford/farmhouse", "lighthouse/keeper"))): k = np.clip((.46 - np.arange(h) / h) / .20, 0, 1)[:, None, None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k  # fades out down the eaves: a hard edge would show as a line
+    if "snow" in o:  # winter: the grass and flowers round its foot are under snow
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; k = ((g > b * 1.18) & (g > r * .93) & (sat > .22) & ((np.arange(h) > h * .62)[:, None])).astype(np.float32); k = np.clip(ndi.gaussian_filter(ndi.binary_dilation(k > 0, iterations=3).astype(np.float32), 1.5), 0, 1)[..., None]
+        v = 205 + 45 * np.clip(rgb.mean(-1, keepdims=True) / 150, 0, 1); rgb = rgb * (1 - k) + v * np.array([.96, .98, 1.0]) * k
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
     return ImageOps.mirror(im) if o.get("flip") else im
@@ -987,7 +990,7 @@ def people(figs, name="folk", tall=None):
     """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
     and lists them in public-godlee/painted/index.json (and their legs in rig.json).
     figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
-    drawn here, crop=only the top share of it, head=share of the height left alone, skinhue=(from, to) degrees that are skin, inside the boxes skinat=[(x0, y0, x1, y1), ...] (shares of the picture), skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    drawn here, crop=only the top share of it, head=share of the height left alone, skinhue=(from, to) degrees that are skin, inside the boxes skinat=[(x0, y0, x1, y1), ...] (shares of the picture), skin=how bright skin is, still=no walking legs, boots=(colour, where they start), battle=a recruit, who
     keeps a picture of their own for the join card and the battle line; or for something drawn here, how it stands there:
     battle=dict(rig="beast", h=26, left=True)); fights=True if it is only ever seen in a fight}.
     new=True: dressed by dress() instead, which finds their skin by their own face and has hats, hair colours and beards.
@@ -1016,9 +1019,12 @@ def people(figs, name="folk", tall=None):
             a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
             if o.get("tint"):  # grey clothes have no colour to turn: dye them
                 g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
+            if o.get("boots"):  # warm felt boots over bare legs and sandals: (rrggbb, how far down they start)
+                y = int(a.shape[0] * o["boots"][1]); q = a[y:, :, :3]; l = q.mean(-1, keepdims=True); a[y:, :, :3] = np.where(l < 58, q, np.clip(_hex(o["boots"][0]) * np.clip(.62 + l / 480, .7, 1.15), 0, 255))
             if o.get("grey"): y0, y1 = (int(v * a.shape[0]) for v in o["grey"]); c = a[y0:y1, :, :3]; m = (np.clip((c.max(-1) - c.min(-1) - 95) / 40, 0, 1) * np.clip((c[..., 0] - c[..., 1] - 45) / 30, 0, 1))[..., None]; a[y0:y1, :, :3] = c * (1 - m) + np.clip(c.mean(-1, keepdims=True) * 1.15 + 62, 0, 255) * m  # red hair or beard, gone grey
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
             if o.get("wear"): im = hat(im, *(o["wear"] if isinstance(o["wear"], tuple) else (o["wear"],)))
+            if o.get("flip") and not legs: im = ImageOps.mirror(im)  # an animal, facing the other way
         if o.get("extra") == "sash":  # the Deputy Mayor's
             W, H = im.size; q = Image.new("RGBA", (W * 3, H * 3), (0, 0, 0, 0)); ImageDraw.Draw(q).line([(W * 3 * a, H * 3 * b) for a, b in ((.40, .33), (.40, .42), (.36, .52), (.29, .60), (.21, .64))], fill=(196, 44, 48, 255), width=int(W * .17), joint="curve"); ImageDraw.Draw(q).line([(W * 3 * a, H * 3 * b) for a, b in ((.40, .33), (.40, .42), (.36, .52), (.29, .60), (.21, .64))], fill=(240, 200, 84, 255), width=int(W * .035), joint="curve")
             q = q.resize((W, H), Image.LANCZOS); q.putalpha(Image.fromarray((np.asarray(q)[..., 3] * (np.asarray(im)[..., 3] > 128)).astype(np.uint8))); im.alpha_composite(q)

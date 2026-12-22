@@ -349,7 +349,13 @@ class City:
                     return [iff({"flag": f"{q(k)}.{rest[0]}"}, togo(rest[1:], more), togo(rest[1:], (*more, parts[rest[0]]["left"])))]
                 if len(parts) == 1: mine = onward
                 elif all("left" in p_ for p_ in parts): mine = [sett(**{f"{q(k)}.{j}": True}), *togo([i for i in range(len(parts)) if i != j])]
-                else: mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, [toast(f"That's one. {st['todo']}")])]
+                else:
+                    def todo_left(j, i=0, names=()):  # says who, or what, is still to be found
+                        if i == len(parts): return [toast("Good! Still to go: " + " and ".join(names) + ".")]
+                        if i == j: return todo_left(j, i + 1, names)
+                        p2 = parts[i]; nm = p2.get("name") or next(b["name"] for b in C.actors if b["id"] == f"{C.pid}-{p2['who']}").split(",")[0]
+                        return [iff({"flag": f"{q(k)}.{i}"}, todo_left(j, i + 1, names), todo_left(j, i + 1, (*names, nm)))]
+                    mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, todo_left(j))]
                 stop = [q(k + 1)] + ([f"{q(k)}.{j}"] if len(parts) > 1 else [])
                 if "who" in p:
                     b = next(b for b in C.actors if b["id"] == f"{C.pid}-{p['who']}")

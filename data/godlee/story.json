@@ -365,7 +365,7 @@
   "frostmoor-fur": "Dorj the boot-seller",
   "frostmoor-cold": "An old man with ice in his beard",
   "frostmoor-lama": "The lama with the broom",
-  "frostmoor-goat": "A goat who knows the way out",
+  "frostmoor-queuegoat": "A goat in the queue",
   "frostmoor-queue": "A lady behind the goat",
   "frostmoor-crunch": "Zaya, who listens to snow",
   "frostmoor-wool": "Sarnai the camel-hair seller",
@@ -386,6 +386,7 @@
   "frostmoor-stones": "A lady with three stones",
   "frostmoor-snouts": "Naran, who's counting",
   "frostmoor-goatboy": "Tulga, who's in charge of the yaks",
+  "frostmoor-goat": "A goat who knows the way out",
   "frostmoor-horses": "Enkhee, who looks after the horses",
   "frostmoor-kidrider": "Maralaa, on a barrel",
   "frostmoor-eagler": "Aisulu the eagle hunter",
@@ -845,6 +846,66 @@
   "g53@gl-eg-tube": "The story goes on back in the old valley.",
   "g54@gl-eg-tube": "The story goes on back in the old valley.",
   "g55@gl-eg-tube": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-green": "The story goes on back in the old valley.",
   "g20?tut.gear": "Daddy has something to tell Lee. Talk to him again at the ferry rail."
  },
  "goals": {
@@ -13207,7 +13268,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+           "if": {
+            "flag": "quest.chpies.2.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chpies.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Millrace Mags."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chpies.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Miss Pinion."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Miss Pinion and Millrace Mags."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -13920,7 +14017,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Chester Nut, in the Steam Market)."
+           "if": {
+            "flag": "quest.chcrane.1.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chcrane.1.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Ma Suds."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chcrane.1.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: A great lump of iron."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: A great lump of iron and Ma Suds."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -14376,7 +14509,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces)."
+           "if": {
+            "flag": "quest.chhen.2.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chhen.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Bubbles."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chhen.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Bath-master Olaf."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Bath-master Olaf and Bubbles."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -14655,7 +14824,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces)."
+           "if": {
+            "flag": "quest.chhen.2.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chhen.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Bubbles."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chhen.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Mr Crumble."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Mr Crumble and Bubbles."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -15076,7 +15281,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Chester Nut, in the Steam Market)."
+           "if": {
+            "flag": "quest.chcrane.1.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chcrane.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Chester Nut."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chcrane.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: A great lump of iron."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: A great lump of iron and Chester Nut."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -15593,7 +15834,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+           "if": {
+            "flag": "quest.chpies.2.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chpies.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Millrace Mags."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chpies.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Sal the rigger."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Sal the rigger and Millrace Mags."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -15727,7 +16004,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces)."
+           "if": {
+            "flag": "quest.chhen.2.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chhen.2.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Bath-master Olaf."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chhen.2.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Mr Crumble."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Mr Crumble and Bath-master Olaf."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -15778,7 +16091,19 @@
            ],
            "else": [
             {
-             "toast": "That's one. Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge)."
+             "if": {
+              "flag": "quest.chknock.1.0"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Gran at Number Nine."
+              }
+             ]
             }
            ]
           }
@@ -15890,7 +16215,19 @@
          ],
          "else": [
           {
-           "toast": "That's one. Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge)."
+           "if": {
+            "flag": "quest.chknock.1.1"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: ."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Bubbles."
+            }
+           ]
           }
          ]
         }
@@ -16532,7 +16869,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+           "if": {
+            "flag": "quest.chpies.2.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chpies.2.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Miss Pinion."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chpies.2.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Sal the rigger."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Sal the rigger and Miss Pinion."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -18176,7 +18549,43 @@
      ],
      "else": [
       {
-       "toast": "That's one. Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Chester Nut, in the Steam Market)."
+       "if": {
+        "flag": "quest.chcrane.1.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.chcrane.1.2"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: ."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Chester Nut."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.chcrane.1.2"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: Ma Suds."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Ma Suds and Chester Nut."
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -28515,7 +28924,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+           "if": {
+            "flag": "quest.eggeyser.1.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.eggeyser.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Big Helga the smith."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.eggeyser.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Leif."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Leif and Big Helga the smith."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -28609,7 +29054,7 @@
       },
       {
        "say": "emberglen-backs",
-       "text": "\"I come here to think. Then somebody comes round the corner and says \"What are you thinking about?\"\""
+       "text": "\"I come here to think. Then somebody comes round the corner and says 'What are you thinking about?'\""
       },
       {
        "say": "rhea",
@@ -28768,7 +29213,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+           "if": {
+            "flag": "quest.eggeyser.1.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.eggeyser.1.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Thora the shepherd."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.eggeyser.1.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Leif."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Leif and Thora the shepherd."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -29578,7 +30059,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+           "if": {
+            "flag": "quest.eggeyser.1.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.eggeyser.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Big Helga the smith."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.eggeyser.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Thora the shepherd."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Thora the shepherd and Big Helga the smith."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -31321,7 +31838,7 @@
     },
     {
      "say": "",
-     "text": "Somebody has put out a row of chairs. There's a goat in the best one."
+     "text": "Somebody has put out a row of chairs. One of them has a goat's hoofprints on it."
     },
     {
      "choose": "Sit down and wait for Old Grumbler?",
@@ -31821,7 +32338,7 @@
    "name": "The lama with the broom"
   },
   {
-   "id": "frostmoor-goat",
+   "id": "frostmoor-queuegoat",
    "map": "gl-fm-market",
    "x": 12,
    "y": 21,
@@ -33034,7 +33551,7 @@
                    },
                    "then": [
                     {
-                     "choose": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+                     "choose": "Talk to Grandfather Sukh about the box. (The Winter Market, the ger with the red band, right by the river, at the west end.)",
                      "options": [
                       {
                        "label": "I'm on it",
@@ -33090,7 +33607,7 @@
                  }
                 },
                 {
-                 "toast": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)"
+                 "toast": "Talk to Grandfather Sukh about the box. (The Winter Market, the ger with the red band, right by the river, at the west end.)"
                 }
                ]
               },
@@ -34162,7 +34679,7 @@
            "do": [
             {
              "say": "",
-             "text": "Lee thinks. No, that wasn't it. Somebody told him to keep to the bits with stalls on. Somebody by a gate..."
+             "text": "Lee thinks. No, that wasn't it. Somebody by a gate told him to mind the ice. Now, who was that?"
             }
            ]
           },
@@ -34171,7 +34688,7 @@
            "do": [
             {
              "say": "",
-             "text": "Lee thinks. No, that wasn't it. Somebody told him to keep to the bits with stalls on. Somebody by a gate..."
+             "text": "Lee thinks. No, that wasn't it. Somebody by a gate told him to mind the ice. Now, who was that?"
             }
            ]
           }
@@ -34730,6 +35247,142 @@
    "name": "Something glinting"
   },
   {
+   "id": "frostmoor-post1",
+   "map": "gl-frostmoor",
+   "x": 14,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.frostmoor-post1": true
+     }
+    },
+    {
+     "say": "",
+     "text": "UP: THE WINTER MARKET. HOT DUMPLINGS. LEFT: THE RING CAMP. MIND THE GOAT."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "The signpost"
+  },
+  {
+   "id": "frostmoor-post2",
+   "map": "gl-frostmoor",
+   "x": 3,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.frostmoor-post2": true
+     }
+    },
+    {
+     "say": "",
+     "text": "LEFT: THE RING CAMP. MIND THE GOAT. Something has eaten the corner of the sign."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "The signpost"
+  },
+  {
    "id": "frostmoor-hush1",
    "map": "gl-frostmoor",
    "x": 15,
@@ -34738,7 +35391,7 @@
    "talk": [
     {
      "say": "frostmoor-hush1",
-     "text": "\"Not tonight, little one. Go and sit with your friend by the fire.\""
+     "text": "\"Not tonight, little one. Go and sit with your friend. He needs you.\""
     }
    ],
    "when": {
@@ -34755,7 +35408,7 @@
    "talk": [
     {
      "say": "frostmoor-hush2",
-     "text": "\"Not tonight, little one. Go and sit with your friend by the fire.\""
+     "text": "\"Not tonight, little one. Go and sit with your friend. He needs you.\""
     }
    ],
    "when": {
@@ -34789,7 +35442,7 @@
    "map": "gl-fm-ring",
    "x": 36,
    "y": 17,
-   "look": "fm-yak",
+   "look": "fm-yakback",
    "talk": [
     {
      "say": "",
@@ -36088,7 +36741,19 @@
        ],
        "else": [
         {
-         "toast": "That's one. Ask who saw or heard something: Ivy, by Tumble Lane in Cobblers' Row, and Perkin, on the jetty past the bridge at Duckpaddle Wharf."
+         "if": {
+          "flag": "quest.hgpumpkin.2.1"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: ."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Perkin."
+          }
+         ]
         }
        ]
       }
@@ -37528,7 +38193,19 @@
        ],
        "else": [
         {
-         "toast": "That's one. Ask who saw or heard something: Ivy, by Tumble Lane in Cobblers' Row, and Perkin, on the jetty past the bridge at Duckpaddle Wharf."
+         "if": {
+          "flag": "quest.hgpumpkin.2.0"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: ."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Ivy."
+          }
+         ]
         }
        ]
       }
@@ -39247,7 +39924,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+           "if": {
+            "flag": "quest.smcamel.1.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smcamel.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Behzad."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smcamel.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Ziba."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Ziba and Behzad."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -39686,7 +40399,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes)."
+           "if": {
+            "flag": "quest.smwater.2.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smwater.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Shahrzad of the wind tower."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smwater.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Roxana."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Roxana and Shahrzad of the wind tower."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -39767,7 +40516,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter)."
+           "if": {
+            "flag": "quest.smjars.4.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smjars.4.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Baba Rahim."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smjars.4.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Bibi Gol."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Bibi Gol and Baba Rahim."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -39886,7 +40671,43 @@
              ],
              "else": [
               {
-               "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+               "if": {
+                "flag": "quest.smthing.1.1"
+               },
+               "then": [
+                {
+                 "if": {
+                  "flag": "quest.smthing.1.2"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: ."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Faramarz."
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.smthing.1.2"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: Old Rostam at the chess board."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Old Rostam at the chess board and Faramarz."
+                  }
+                 ]
+                }
+               ]
               }
              ]
             }
@@ -40766,7 +41587,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes)."
+           "if": {
+            "flag": "quest.smwater.2.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smwater.2.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Roxana."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smwater.2.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Golbahar the potter."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Golbahar the potter and Roxana."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -40851,7 +41708,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+           "if": {
+            "flag": "quest.smcamel.1.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smcamel.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Behzad."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smcamel.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Bibi Mahin the carpet-mender."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Bibi Mahin the carpet-mender and Behzad."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -40963,7 +41856,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter)."
+           "if": {
+            "flag": "quest.smjars.4.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smjars.4.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Baba Rahim."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smjars.4.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Nader the baker."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Nader the baker and Baba Rahim."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -41066,7 +41995,43 @@
              ],
              "else": [
               {
-               "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+               "if": {
+                "flag": "quest.smthing.1.0"
+               },
+               "then": [
+                {
+                 "if": {
+                  "flag": "quest.smthing.1.2"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: ."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Faramarz."
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.smthing.1.2"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: Madam Roshan of the scales."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Madam Roshan of the scales and Faramarz."
+                  }
+                 ]
+                }
+               ]
               }
              ]
             }
@@ -41266,7 +42231,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+           "if": {
+            "flag": "quest.smcamel.1.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smcamel.1.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Ziba."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smcamel.1.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Bibi Mahin the carpet-mender."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Bibi Mahin the carpet-mender and Ziba."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -42606,7 +43607,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter)."
+           "if": {
+            "flag": "quest.smjars.4.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smjars.4.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Bibi Gol."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smjars.4.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Nader the baker."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Nader the baker and Bibi Gol."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -44563,7 +45600,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes)."
+           "if": {
+            "flag": "quest.smwater.2.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.smwater.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Shahrzad of the wind tower."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smwater.2.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Golbahar the potter."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Golbahar the potter and Shahrzad of the wind tower."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -44709,7 +45782,43 @@
              ],
              "else": [
               {
-               "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+               "if": {
+                "flag": "quest.smthing.1.0"
+               },
+               "then": [
+                {
+                 "if": {
+                  "flag": "quest.smthing.1.1"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: ."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Old Rostam at the chess board."
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.smthing.1.1"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: Madam Roshan of the scales."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Madam Roshan of the scales and Old Rostam at the chess board."
+                  }
+                 ]
+                }
+               ]
               }
              ]
             }
@@ -46560,7 +47669,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge."
+           "if": {
+            "flag": "quest.twbells.1.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.twbells.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Clay Dabber."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.twbells.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Something jingling."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Something jingling and Clay Dabber."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -46656,7 +47801,43 @@
              ],
              "else": [
               {
-               "toast": "That's one. Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in)."
+               "if": {
+                "flag": "quest.twpost.1.1"
+               },
+               "then": [
+                {
+                 "if": {
+                  "flag": "quest.twpost.1.2"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: ."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Mrs Purl."
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.twpost.1.2"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: Cook Dollop."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Cook Dollop and Mrs Purl."
+                  }
+                 ]
+                }
+               ]
               }
              ]
             }
@@ -47466,7 +48647,43 @@
              ],
              "else": [
               {
-               "toast": "That's one. Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in)."
+               "if": {
+                "flag": "quest.twpost.1.0"
+               },
+               "then": [
+                {
+                 "if": {
+                  "flag": "quest.twpost.1.1"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: ."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Cook Dollop."
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.twpost.1.1"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: Finn Reedy."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Finn Reedy and Cook Dollop."
+                  }
+                 ]
+                }
+               ]
               }
              ]
             }
@@ -47565,7 +48782,43 @@
              ],
              "else": [
               {
-               "toast": "That's one. Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in)."
+               "if": {
+                "flag": "quest.twpost.1.0"
+               },
+               "then": [
+                {
+                 "if": {
+                  "flag": "quest.twpost.1.2"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: ."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Mrs Purl."
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.twpost.1.2"
+                 },
+                 "then": [
+                  {
+                   "toast": "Good! Still to go: Finn Reedy."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Good! Still to go: Finn Reedy and Mrs Purl."
+                  }
+                 ]
+                }
+               ]
               }
              ]
             }
@@ -47725,7 +48978,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge."
+           "if": {
+            "flag": "quest.twbells.1.0"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.twbells.1.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Joiner Tarn."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.twbells.1.1"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Something jingling."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Something jingling and Joiner Tarn."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -48755,7 +50044,43 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge."
+           "if": {
+            "flag": "quest.twbells.1.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.twbells.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: ."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Clay Dabber."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.twbells.1.2"
+             },
+             "then": [
+              {
+               "toast": "Good! Still to go: Joiner Tarn."
+              }
+             ],
+             "else": [
+              {
+               "toast": "Good! Still to go: Joiner Tarn and Clay Dabber."
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -89031,7 +90356,7 @@
    "id": "wild-frostmoor",
    "map": "gl-frostmoor",
    "x": 20,
-   "y": 7,
+   "y": 8,
    "look": "glint",
    "talk": [
     {
@@ -89039,7 +90364,128 @@
     }
    ],
    "when": {
-    "flag": "glKind"
+    "flag": "glKind",
+    "stage": [
+     "g1",
+     "g2",
+     "g3",
+     "g4",
+     "g5",
+     "g6",
+     "g7",
+     "g8",
+     "g9",
+     "g10",
+     "g11",
+     "g12",
+     "g13",
+     "g14",
+     "g15",
+     "g16",
+     "g17",
+     "g18",
+     "g19",
+     "g20",
+     "g21",
+     "g22",
+     "g23",
+     "g24",
+     "g25",
+     "g26",
+     "g27",
+     "g28",
+     "g29",
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110",
+     "g111",
+     "g112",
+     "g113",
+     "g114",
+     "g115",
+     "g116",
+     "g117",
+     "g118",
+     "g119",
+     "g120"
+    ]
    },
    "name": "Something rustling"
   },
@@ -89526,7 +90972,7 @@
   {
    "id": "ring-frost-crown",
    "map": "gl-frostmoor",
-   "x": 27,
+   "x": 28,
    "y": 13,
    "look": "glint",
    "talk": [
@@ -89535,7 +90981,128 @@
     }
    ],
    "when": {
-    "flag": "glKind"
+    "flag": "glKind",
+    "stage": [
+     "g1",
+     "g2",
+     "g3",
+     "g4",
+     "g5",
+     "g6",
+     "g7",
+     "g8",
+     "g9",
+     "g10",
+     "g11",
+     "g12",
+     "g13",
+     "g14",
+     "g15",
+     "g16",
+     "g17",
+     "g18",
+     "g19",
+     "g20",
+     "g21",
+     "g22",
+     "g23",
+     "g24",
+     "g25",
+     "g26",
+     "g27",
+     "g28",
+     "g29",
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110",
+     "g111",
+     "g112",
+     "g113",
+     "g114",
+     "g115",
+     "g116",
+     "g117",
+     "g118",
+     "g119",
+     "g120"
+    ]
    },
    "name": "The Frostmoor Crown"
   },
@@ -90709,7 +92276,7 @@
    "id": "q-eagler-find",
    "map": "gl-frostmoor",
    "x": 13,
-   "y": 7,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -91890,8 +93457,8 @@
   {
    "id": "q-temur-12",
    "map": "gl-frostmoor",
-   "x": 23,
-   "y": 6,
+   "x": 22,
+   "y": 7,
    "look": "rc-temur",
    "talk": [
     {
@@ -91900,15 +93467,11 @@
    ],
    "when": {
     "flag": [
-     "glOyun",
+     "glHounds",
      "chair.nan"
     ],
     "not": "met.temur",
     "stage": [
-     "g64",
-     "g65",
-     "g66",
-     "g67",
      "g68",
      "g69",
      "g100",
@@ -129700,6 +131263,10 @@
       "text": "\"Who could tell? It was night. It was grey. There's no sun to steer by in a blizzard.\""
      },
      {
+      "say": "oyun",
+      "text": "\"And if you're cold, the Winter Market is up the north path. Hot dumplings. Somebody there may have heard something.\""
+     },
+     {
       "set": {
        "glOyun": true
       }
@@ -145633,7 +147200,7 @@
   "story.sigga.9": [
    {
     "say": "sigga",
-    "text": "\"Forty years our clans argued over that spring. You got them asking questions instead of shouting.\""
+    "text": "\"Our clans stopped speaking, all because of that spring. You got them asking questions instead of shouting.\""
    },
    {
     "say": "sigga",

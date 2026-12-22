@@ -2,7 +2,7 @@
 
 Done flag: **`frostmoor.done`** (set when the quest "The letter that never got there", id `fmletter`, ends; `tools/godlee/city_frostmoor.py`).
 
-1. **Sent.** Grandmother Oyun, back by her fire once the hounds are home (actor `frostmoor-oyun`, stages g68, g69 and g100 on). With grey ships about, people shut their doors,
+1. **Sent.** Grandmother Oyun, back by her fire once the hounds are home (actor `frostmoor-oyun`, in practice from g100, when Lee can next visit; at g64 she already points him to the Winter Market). With grey ships about, people shut their doors,
    and that's when you lose somebody and don't notice. Old Sukh the post rider has stopped coming to the fire.
    (Lee can also find the quest by himself from g64: Batu, at the south end of the Winter Market.)
    *For Bluedeep:* Oyun sends Lee there as well. Please add your line to this same actor (`sent()` in `city_frostmoor.py`), so there is only ever one Oyun.

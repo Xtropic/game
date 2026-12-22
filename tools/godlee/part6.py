@@ -204,6 +204,7 @@ def add(G):
             say("oyun", "Three nights ago a grey blizzard came. Not white snow: grey. In the morning every sled-hound was gone. Aslak's hounds, my hounds, all of them. No tracks. The wind filled them in."),
             say(LEE, "Which way did the blizzard come from?"),
             say("oyun", "Who could tell? It was night. It was grey. There's no sun to steer by in a blizzard."),
+            say("oyun", "And if you're cold, the Winter Market is up the north path. Hot dumplings. Somebody there may have heard something."),
             sett(glOyun=True),
         ], [say("oyun", "Warm your hands. Then find our hounds.")]),
     ]
