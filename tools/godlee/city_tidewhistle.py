@@ -34,10 +34,18 @@ def build(C):
 
 
 def ways(C):
-    C.patch(TW, {(16, 21): "path", (16, 22): "exit", (21, 2): "steps", (21, 1): "exit"})
-    for x, y, to, tx, ty, face in ((16, 22, ST, 23, 1, "down"), (21, 1, RI, 23, 31, "up")):
+    C.patch(TW, {(16, 21): "plank", (16, 22): "plank", (16, 23): "exit", (21, 2): "plank", (21, 1): "plank", (21, 0): "exit"})
+    for x, y, to, tx, ty, face in ((16, 23, ST, 23, 1, "down"), (21, 0, RI, 23, 31, "up")):
         C.way(TW, x, y, to, tx, ty, face); C.steps[-1]["when"] = {"stage": OPEN}
         C.steps.append({"map": TW, "at": [x, y], "do": C.lines(None, ["*A rope across the way says: SLIPPERY! COME BACK WHEN IT'S DRY."])})
+    # the square itself: the real bell tower, and stilt houses whose painted doors are where the doors are
+    house = lambda pic, x, y, w, deep=3: dict(pic=pic, x=x - w * .025, y=y, w=w * 1.05, deep=deep)
+    hung = lambda pic, x, y, w, up: dict(pic=pic, x=x, y=y, w=w, dy=-up, hang=True)
+    C.repaint(TW, [house(TOWER, 15, 6, 4, 5), house(HUT + "|roof=d8a070", 5, 10, 4), house(HB + "|wall=f0e0c0,flip=1", 24, 10, 4), house(HA + "|wall=dce8d8,flip=1", 6, 16, 4), house(HUT + "|roof=8898b8", 23, 16, 4), house(HC + "|roof=e0876a", 10, 19, 4),
+                   dict(pic=BASKET, x=10.7, y=11, w=1.7), dict(pic=TEA, x=12.7, y=11, w=1.7), dict(pic=POTS, x=19.7, y=11, w=1.7), dict(pic=COAL, x=21.7, y=11, w=1.7), dict(pic="made/crates", x=13, y=20, w=2.8),
+                   hung("made/bunting:1", 9.4, 10, 5.4, 2.2), hung("made/bunting:1", 18.6, 10, 5.4, 2.2), hung("made/washing:3", 14.2, 17, 4.6, 2.1), hung("made/washing:8", 9, 8, 5, 2)],
+              [(x, y) for x0, y0, x1, y1 in ((15, 2, 18, 6), (5, 8, 8, 10), (24, 8, 27, 10), (6, 14, 9, 16), (23, 14, 26, 16), (10, 17, 13, 19), (11, 11, 11, 11), (13, 11, 13, 11), (20, 11, 20, 11), (22, 11, 22, 11), (13, 20, 15, 20)) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)],
+              grade={"cobble": ((246, 226, 206), .6, 1.06)})
     for g, where in C.G["goals"].items():
         if g in OPEN and TW in where: where.update({ST: [23, 1], RI: [23, 32]})
 
@@ -144,7 +152,7 @@ def ridge(C):
     # over the top
     h(HA + "|wall=e8e4f0,flip=1", 27, 8, 4, room="limpets"); h(LONG + "|wall=fbe8dc", 21, 8, 3, knock=["*A tailor's. In the window is a tiny coat with eight sleeves. It says: SOLD."]); h(STORE + "|hue=0", 18, 8, 3, knock=["*Round house, round door, round windows. The table inside is square. It's all anyone here ever talks about."])
     # down the west side of the second turn
-    h(COTTAGE + "|flip=1", 12, 14, 4, room="potter"); h(TURFA + "|flip=1", 13, 20, 4, knock=["*\"Shh!\" says a voice. \"The baby's asleep!\" \"WAAAAH!\" says the baby. \"Well, she WAS.\""])
+    h(COTTAGE + "|flip=1", 12, 14, 4, room="potter"); h(LONG + "|wall=f4e0c8,flip=1", 13, 20, 4, knock=["*\"Shh!\" says a voice. \"The baby's asleep!\" \"WAAAAH!\" says the baby. \"Well, she WAS.\""])
     # the Tip
     h(TOWER + "|wall=fbe6d8", 23, 15, 2, room="tip", wide=1.5)
     for c, spots in (("R", ((30, 13), (6, 9), (37, 24), (13, 29), (35, 13), (18, 3), (21, 24), (27, 23), (12, 9))), ("T", ((25, 26), (12, 28), (11, 12), (19, 23), (42, 18), (41, 22), (36, 8), (31, 14), (24, 7), (14, 9), (32, 28), (10, 6), (30, 2)))):
