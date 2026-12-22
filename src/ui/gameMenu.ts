@@ -338,8 +338,8 @@ export class GameMenu {
     const done = r.label === "Finished";
     line(r.label, fs + 6, "#fff4dc", true, 10);
     for (const q of r.quests) {
-      line(q.name + (q.where === r.label ? "" : `  ·  ${q.where}`), fs, done ? "#a89a80" : "#e0c070", true, 2);
-      line(q.text, fs, done ? "#a89a80" : "#e8dcc0", false, 14);
+      line(q.name + (q.where === r.label ? "" : `  ·  ${q.where}`), fs, done ? "#a89a80" : "#e0c070", !done, done ? 8 : 2);
+      if (!done) line(q.text, fs, "#e8dcc0", false, 14); // finished ones take one line each
     }
   }
 
