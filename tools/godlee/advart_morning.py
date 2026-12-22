@@ -158,6 +158,14 @@ def bigwindow(im, d, k, _="1"):  # an orosi: a sash window of hundreds of bits o
             if y > .98 - .82 * (1 - abs(x - 1.1) / 1.04) and .2 < x < 2.02 and y < 2.42: q.polygon(_p(k, (x, y - .11), (x + .1, y), (x, y + .11), (x - .1, y)), fill=cs[int(r.integers(len(cs)))], outline=(96, 62, 36), width=4)
 
 
+@thing(10, 9.4)
+def medallion(im, d, k, _="1"):  # the great round star in the middle of the hall: sixteen points inside sixteen points
+    q = ImageDraw.Draw(im); q.ellipse((.1 * k, .1 * k, 9.9 * k, 9.3 * k), fill=(250, 214, 120), outline=INK, width=14); q.ellipse((.4 * k, .38 * k, 9.6 * k, 9.02 * k), fill=(30, 62, 136), outline=(250, 238, 210), width=12)
+    def ring(r, n, col, dent, line=9, turn=0.): q.polygon([((5 + math.cos(i * math.pi / n + turn) * r * (1 if i % 2 == 0 else dent)) * k, (4.7 + math.sin(i * math.pi / n + turn) * r * .94 * (1 if i % 2 == 0 else dent)) * k) for i in range(2 * n)], fill=col, outline=(250, 238, 210), width=line)
+    ring(4.5, 16, (46, 160, 176), .82); ring(3.75, 16, (36, 84, 164), .80, turn=math.pi / 16); ring(3.05, 16, (240, 184, 84), .80); ring(2.4, 8, (28, 58, 128), .76); ring(1.75, 8, (54, 178, 184), .74, turn=math.pi / 8); ring(1.05, 8, (250, 232, 180), .7)
+    for i in range(16): a = i * math.pi / 8 + math.pi / 16; star(q, k, 5 + math.cos(a) * 4.15, 4.7 + math.sin(a) * 3.9, .2, (250, 214, 120), 5)
+
+
 # ---------------------------------------------------------------- creatures: paintings already in the repo, made into somebody new
 @thing(3, 3)
 def hodhod(im, d, k, _="1"):  # a hoopoe: peach body, black and white bars, a fan of a crest and a long curved bill

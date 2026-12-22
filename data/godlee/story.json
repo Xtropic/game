@@ -23687,8 +23687,8 @@
   {
    "id": "morning-farid",
    "map": "gl-mm-roofs",
-   "x": 9,
-   "y": 14,
+   "x": 12,
+   "y": 18,
    "look": "mm-digger",
    "talk": [
     {
@@ -40018,6 +40018,13 @@
     {
      "say": "",
      "text": "In the middle, on a round stone, thousands and thousands of pieces of broken mirror are lying in a heap."
+    },
+    {
+     "gaze": [
+      25,
+      16
+     ],
+     "secs": 3.2
     },
     {
      "say": "",
@@ -58448,7 +58455,7 @@
          "morning.w.all": true,
          "morning.w.up": true,
          "morning.w.side": true,
-         "morning.w.pane": 0
+         "morning.w.pane": 2
         }
        },
        {
@@ -58548,7 +58555,7 @@
          "morning.w.all": true,
          "morning.w.up": true,
          "morning.w.side": true,
-         "morning.w.pane": 0
+         "morning.w.pane": 2
         }
        },
        {
@@ -58658,7 +58665,7 @@
          "morning.w.all": true,
          "morning.w.up": true,
          "morning.w.side": true,
-         "morning.w.pane": 0
+         "morning.w.pane": 2
         }
        },
        {
