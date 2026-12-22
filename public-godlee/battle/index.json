@@ -35,7 +35,8 @@
  "mistwing": {
   "file": "mistwing.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "glass-delver": {
   "file": "glass-delver.webp",
@@ -1147,8 +1148,7 @@
  "heir-first-light": {
   "file": "heir-first-light.webp",
   "rig": "beast",
-  "h": 34,
-  "left": true
+  "h": 34
  },
  "heir-first-loftbuck": {
   "file": "heir-first-loftbuck.webp",
