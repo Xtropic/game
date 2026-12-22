@@ -15,6 +15,10 @@ D, KEEP, K = "public-godlee/painted/lighthouse/", os.path.expanduser("~/code/god
 if not os.path.exists(KEEP): os.makedirs(KEEP); [os.replace(f, KEEP + os.path.basename(f)) for f in glob.glob(D + "*")]
 im = Image.open(KEEP + "ground.webp").convert("RGB"); r = np.random.default_rng(3)
 
+def paper(q, box):  # white paper left between the cottage wall and the beam beside it
+    a = np.asarray(q.convert("RGB").crop(box)).astype(int); return Image.fromarray(((a.min(-1) > 175) & (np.ptp(a, -1) < 26)).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))
+im.paste(im.crop((1890, 398, 1931, 480)), (1827, 398), paper(im, (1827, 398, 1868, 480)))
+
 # the bare squares: grass from beside them, with a soft ragged edge
 for x, y, dx, dy in ((19, 6, 2, 0), (23, 6, -2, 0), (20, 13, 2, 0), (24, 13, -2, 0), (9, 13, 2, 0), (18.1, 16.2, 2.2, -1.6)):
     a = [int((v - .2) * K) for v in (x, y)]; s = int(1.42 * K); p = im.crop((a[0] + int(dx * K), a[1] + int(dy * K), a[0] + int(dx * K) + s, a[1] + int(dy * K) + s))
@@ -36,7 +40,7 @@ for x in range(1664, 2572, 148): d.rectangle((x, 2694, x + 26, 2738), fill=(92, 
 
 things = []  # (picture, x, foot row, width, extras): on the sheet, in front of whoever stands behind
 def put(pic, x, y, w, base=None, **e): q = A.picture(pic if "/" in pic else "made/" + pic) if isinstance(pic, str) else pic; things.append((q.resize((round(w * K), round(q.height * w * K / q.width)), Image.LANCZOS), x, y + 1.08, dict(e, base=base if base is not None else y + .75)))
-for f in json.load(open(KEEP + "fronts.json")): q = Image.open(KEEP + f["f"]).convert("RGBA"); things.append((q, f["x"], f["y"] + q.height / K, dict(base=f["base"])))
+for f in json.load(open(KEEP + "fronts.json")): q = Image.open(KEEP + f["f"]).convert("RGBA"); f["f"] == "front1.webp" and q.paste((0, 0, 0, 0), (478, 167), paper(q, (478, 167, 519, 249))); things.append((q, f["x"], f["y"] + q.height / K, dict(base=f["base"])))
 for b in ("workshop", 25.5, 9, 3.6), ("kennel", 6.5, 13, 3.2), ("garden", 22.5, 4, 3.2), ("hall", 13.5, 14, 3.8): q = Image.open(KEEP + f"b-{b[0]}.webp").convert("RGBA"); w = b[3] * q.width / q.height; put(q, b[1] - w / 2, b[2] - 1.08, w, base=b[2], when=f"hq.{b[0]}1")
 put("lookout", 26.15, 4.1, 2.7, when="hq.tower1"); put("sailboat", 20.7, 19.4, 4.0, when="hq.dock1"); put("rowboat:c0563e", 9.6, 19.5, 2.9)
 # always there: his home
