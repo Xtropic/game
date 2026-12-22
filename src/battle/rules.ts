@@ -170,12 +170,13 @@ export const DIFFICULTY_NAMES = ["Story", "Normal", "Hard"];
 export function setDifficulty(s: BattleState, d: Difficulty): void {
   if (d === 1 || (GODLEE && (s.def.practice || s.def.coach))) return; // lessons stay as written
   const b = s.boost ?? { hp: 1, hit: 1 }; // Story is gentler than the fight as written, whatever the boost
-  const hp = d === 0 ? 0.65 / b.hp : 1.3;
-  s.foeDmg = d === 0 ? 0.7 / b.hit : 1.25;
-  if (GODLEE) s.nerve = (s.nerve ?? 1) / hp; // nerve keeps step with health, so a fight is never over before anyone is beaten
+  const more = FOES.hard[s.def.id ?? ""] ?? 1; // how much of Hard's extra this fight takes
+  const hp = d === 0 ? 0.65 / b.hp : 1 + 0.3 * more;
+  s.foeDmg = d === 0 ? 0.7 / b.hit : 1 + 0.25 * more;
+  if (GODLEE) s.nerve = (s.nerve ?? 1) / hp; // nerve keeps step with health
   for (const f of sideOf(s, "foe")) {
     f.maxHp = Math.max(1, Math.round(f.maxHp * hp)); f.hp = f.maxHp;
-    if (d === 0) f.shield = false; else if (!s.def.mustBurst) f.shield = true;
+    if (d === 0) f.shield = false; else if (!s.def.mustBurst && s.spark) f.shield = true; // a shield does nothing before Lee has his Light
   }
 }
 const god = (k: string) => k.startsWith("god.");
@@ -260,9 +261,10 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
   if (GODLEE && units.some((u) => u.id === "rhea" && u.side === "ally")) for (const u of units) if (u.id === "ash" && u.side === "ally") { u.benched = true; u.gone = true; } // Mathew 21 Dec: Charlee isn't in battles unless Lee is in real trouble (where Lee is Charlee, in part 8, he fights)
   // Mathew 21 Dec: "Make fights harder", by who is fighting: Lee alone (the fights were written for Lee and Charlee) gets softer foes, a full party much tougher ones (tutorial and practice fights stay as written)
   const friends = units.filter((u) => u.side === "ally" && !u.bonded && u.id !== "rhea" && !u.gone).length;
-  const own = /^gl-(wild|quest)-/.test(def.id ?? "") ? FOES.wild + 0.2 * friends : def.tough ?? 0; let boost = !GODLEE || def.practice || def.coach ? { hp: 1, hit: 1 } : own ? { hp: own, hit: own } : !friends && units.some((u) => u.side === "ally" && u.bonded === "rhea" && u.id !== "ash") ? FOES.pair : FOES.party[Math.min(friends, FOES.party.length - 1)], steep = own ? 1 : FOES.steep[def.id ?? ""] ?? 1; if (steep !== 1) boost = { hp: boost.hp * Math.sqrt(steep), hit: boost.hit * steep };
+  const own = /^gl-(wild|quest)-/.test(def.id ?? "") ? FOES.wild + 0.2 * friends : def.tough ?? 0; let boost = !GODLEE || def.practice || def.coach ? { hp: 1, hit: 1 } : own ? { hp: own, hit: own } : !friends && units.some((u) => u.side === "ally" && u.bonded === "rhea" && u.id !== "ash") ? FOES.pair : friends === 1 && units.some((u) => u.side === "ally" && u.bonded && u.species && u.id !== "ash") ? FOES.trio : FOES.party[Math.min(friends, FOES.party.length - 1)], steep = own ? 1 : FOES.steep[def.id ?? ""] ?? 1; if (steep !== 1) boost = { hp: boost.hp * Math.sqrt(steep), hit: boost.hit * steep };
   if (boost.hp !== 1 || boost.hit !== 1) for (const u of units) if (u.side === "foe") { u.maxHp = Math.round(u.maxHp * boost.hp); u.hp = u.maxHp; u.weapon *= boost.hit; }
-  const nerve = muster(units) / boost.hp; // hardier foes hold their nerve longer in step (critter audit 12: they ran with their health hardly touched)
+  const weight = muster(units) / boost.hp, total = units.reduce((n, u) => n + (u.side === "foe" ? u.maxHp : 0), 0);
+  const nerve = GODLEE ? Math.min(weight, FOES.nerve / total) : weight; // God Lee: foes run when about a quarter of their health is left, however hardy they are (critter audit 13)
   foeKits(units, book);
   const s: BattleState = { boost, def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries({ ...pack, ...Object.fromEntries(Object.entries(def.pack ?? {}).map(([k, n]) => [k, (pack[k] ?? 0) + n])) }).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council" || (GODLEE && book[k]?.kind === "heal")))), used: {}, early: [], firstStrike: false };
   planIntents(s, book, rng);
@@ -282,10 +284,16 @@ export const FOES = {
   party: [{ hp: 0.85, hit: 0.8 }, { hp: 1.4, hit: 1.5 }, { hp: 1.75, hit: 2.05 }, { hp: 2, hit: 2.25 }],
   /** Lee with his critter and nobody else. */
   pair: { hp: 1.07, hit: 1.1 },
+  /** Lee and one friend, with a critter or two (they made this party too strong: critter audit 13). */
+  trio: { hp: 1.5, hit: 1.7 },
   /** Story fights written much harder than their neighbours: their blows times this, their health times its square root. */
   steep: { "gl-bell": 0.6, "gl-vent": 0.55, "gl-qanat": 0.6, "gl-raiders": 0.65, "gl-gorge": 0.55, "gl-lhraid": 0.5, "gl-cages": 0.85 } as Record<string, number>,
   /** Wild and quest critters (often Lee alone early on), and 0.2 more for each friend with him; League rings set their own (BattleDef.tough). */
   wild: 1.3,
+  /** Fights that jump too far on Hard: the share of Hard's extra health and blows they take. */
+  hard: { "gl-greyford": 0.4, "gl-road8c": 0.4 } as Record<string, number>,
+  /** How fast nerve goes against the foes' total health: higher, and they run with more health left. */
+  nerve: 110,
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
 export const TANDEM = { hp: 0.3, hit: 0.27, nerve: 0.31 };

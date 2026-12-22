@@ -1072,7 +1072,7 @@ export class ExploreScene implements Scene, StoryHost {
         if (GODLEE) for (const u of s.units) if (u.side === "ally" && u.compat !== undefined && u.bonded && this.game.kith[u.id]) { // side by side: a little closer each fight, and Lee sees it grow
           const k = this.game.kith[u.id], was = compatWith(this.flags, u.bonded, k).pct; foughtTogether(this.flags, u.bonded, u.id);
           const pct = compatWith(this.flags, u.bonded, k).pct, who = u.bonded === "rhea" ? "Lee" : RECRUIT[u.bonded]?.short ?? u.bonded;
-          if (pct > was) pals.push(`${who} and ${k.name} ${pct}% \u2665`);
+          if (pct > was) pals.push(`${who} and ${k.name} ${pct}% \u2665${was < PAL_COVER && pct >= PAL_COVER ? " Great friends!" : ""}`);
           if (was < PAL_COVER && pct >= PAL_COVER) great.push(`${who} and ${k.name} are great friends now! ${k.name} will jump in front of any blow for ${u.bonded === "rhea" ? "him" : "them"}, even a piercing one.`);
         }
         for (const u of s.units) if (u.side === "ally" && u.kith && this.game.kith[u.id]) ups.push(...this.game.kithFought(u.id, s.deeds[u.id], xp));
@@ -1080,8 +1080,8 @@ export class ExploreScene implements Scene, StoryHost {
         if (id.startsWith("patrol-") && this.rng() < 0.35) { this.game.flags["have.bandage"] = Number(this.game.flags["have.bandage"] ?? 0) + 1; ups.push("A roll of clean bandages lies where one of the Wardens fell. You take it."); }
         this.refresh();
         if (GODLEE) { // one short line straight away, not a list of numbers after the story has moved on
-          const lv = ups.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => `${m[1]} is now level ${m[2]}!`);
-          const line = [purse ? `+${purse} coin` : "", ...lv, ...pals].filter(Boolean).join("  ·  ");
+          const lv = ups.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => [m[1], m[2]]), same = lv.length > 2 && lv.every((m) => m[1] === lv[0][1]);
+          const line = [pals.join("  ·  "), [purse ? `+${purse} coin` : "", ...(same ? [`Everyone is now level ${lv[0][1]}!`] : lv.map(([who, n]) => `${who} is now level ${n}!`))].filter(Boolean).join("  ·  ")].filter(Boolean).join("\n"); // the hearts first, on their own line
           if (line) this.toast(line);
           ups.length = 0; ups.push(...great);
         }

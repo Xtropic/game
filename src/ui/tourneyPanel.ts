@@ -106,7 +106,8 @@ export class TourneyPanel {
     }
     const fy = y0 + H - (device.taps ? 48 : 42);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
-    if (this.msg) this.text(this.msg, x0 + 16, fy, fs, "#e8b8a0", false, W - (device.taps ? 140 : 32));
+    const alone = GODLEE && this.team.length === 1 && t.size > 1 ? `Only ${g.kith[this.team[0]]?.name}? This ring is much harder alone.` : "";
+    if (this.msg || alone) this.text(this.msg || alone, x0 + 16, fy, fs, "#e8b8a0", false, W - (device.taps ? 140 : 32));
     if (device.taps) {
       const cb = new Graphics().roundRect(x0 + W - 112, fy + 6, 96, 34, 7).fill(0x2a2016).roundRect(x0 + W - 112, fy + 6, 96, 34, 7).stroke({ color: GOLD, width: 1 });
       cb.eventMode = "static"; cb.cursor = "pointer"; cb.on("pointertap", () => this.close()); this.view.addChild(cb);

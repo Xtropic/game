@@ -383,7 +383,7 @@ export class BasePanel {
     const next = list[(list.indexOf(now) + 1) % list.length];
     const from = next && taken.has(next) ? Object.keys(this.f).find((x) => x.startsWith("buddy.") && this.f[x] === next) : undefined; if (from) delete this.f[from]; // moved straight from another owner
     if (next) this.f[`buddy.${id}`] = next; else delete this.f[`buddy.${id}`];
-    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights right beside them as a team.` : `${this.name(id)} has no critter now.`; sfx.bump();
+    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights right beside ${id === "rhea" ? "him" : "them"} as a team.` : `${this.name(id)} has no critter now.`; sfx.bump();
   }
   private drawBuddies(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ids = this.buddyFriends(), g = this.host.game;
@@ -405,6 +405,7 @@ export class BasePanel {
     const loves = lovesOf(this.f, id).map((x) => LORE.families[x]?.name.toLowerCase()).filter(Boolean);
     if (loves.length) y += this.text(`${this.name(id)} gets on best with ${loves.join(", ").replace(/, ([^,]*)$/, " and $1")}.`, x, y, fs - 1, "#ffb8c8", false, w).height + 4;
     if (best.length) y += this.text(`${k ? "Others" : "Best"} for ${this.name(id)}: ${best.map(({ q, p }) => `${q.name} ${p}%`).join(", ")}.`, x, y, fs - 1, "#ffb8c8", false, w).height + 6;
+    if (!this.f[`coach.${TABS[this.tab]}`]) return; // the lesson box below says what to do, and needs the room
     if (this.i === ids.length - 1) y += this.text("Only Lee and the friends travelling with him are listed: take a friend along (Menu > Party) to give them a critter.", x, y, fs - 2, "#a8c0d8", false, w).height + 6;
     this.text(say("Enter to choose the next critter. Equipped critters travel with their owner, so they can't train or breed until you take them back.", "Tap again to choose the next critter."), x, y + 4, fs - 2, "#9a8e78", false, w);
   }
@@ -670,6 +671,7 @@ export class BasePanel {
     const fy = y0 + H - footH + 4;
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     const coachH = this.drawCoach(x0, fy, W, fs); // the Try it box sits in the footer's own room, never over the page
+    if (coachOn && this.f[`coach.${TABS[this.tab]}`]) { this.draw(); return; } // the lesson has just ended: give its room back to the page
     if (this.msg) this.text(this.msg, x0 + 16, fy + coachH, fs, "#cfe8b0", false, W - 32);
     const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + coachH + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
     if (touch && (keys.x < x0 + 16 || short)) keys.visible = false;

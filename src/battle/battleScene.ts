@@ -765,20 +765,22 @@ export class BattleScene implements Scene {
     if (best) this.choice = { skill: k, target: best.id };
   }
 
+  /** Lost twice: gentler fights are offered here, since a story fight can't be left to find the Settings page. */
+  private easier(): boolean { return GODLEE && this.s.phase === "lost" && !this.s.escaped && !this.def.noRout && this.losses >= 1 && settings.get("difficulty") !== 0; }
   private done(): void {
-    if (this.s.phase === "lost" && !this.s.escaped) {
+    if (this.s.phase === "lost" && !this.s.escaped && !this.def.noRout) { // a League round is lost for good: the ring sends the team home with some advice
       this.losses++; this.reset();
       if (GODLEE && this.losses >= 2 && !this.autoTiming) { // a kid who keeps mistiming gets a hand, and is told how to get more
         this.autoTiming = true;
         this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Tough one! Auto timing is on", col: "#ffe39a", dur: 3, size: 9 });
-        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} turns it off. For gentler fights: Menu > Settings > Story.`, col: "#f2e3c4", dur: 3.4, size: 5 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} turns it off.`, col: "#f2e3c4", dur: 3.4, size: 5 });
       }
       return;
     }
     for (const id of this.coachOffered) this.game.flags[`coach.${id}`] = true; // a first-time prompt lasts one fight
     const s = this.s, cb = this.opts.onDone;
     this.game.scenes.pop();
-    cb?.(s.escaped ?? "won", s);
+    cb?.(s.escaped ?? (s.phase === "lost" ? "lost" : "won"), s);
   }
 
   update(dt: number): void {
@@ -813,7 +815,8 @@ export class BattleScene implements Scene {
         if (inp.wasPressed("cancel")) this.mode = "menu";
         else if (inp.wasPressed("confirm") && ts.length) this.choice = { skill: ks[this.cursor], target: ts[Math.min(this.tcursor, ts.length - 1)].id };
       }
-    } else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
+    } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); this.done(); return; }
+    else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
 
     // the battle speed setting hurries the animations along, but never a timing ring
     if (!this.qte) { if (!this.saving) dt *= settings.get("battleSpeed"); this.dt = dt; }
@@ -962,7 +965,7 @@ export class BattleScene implements Scene {
       t.x = x + 20 + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
-    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : `Press ${keyFor("confirm")} to try again`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
+    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : this.def.noRout ? "Tap to leave the ring" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : this.def.noRout ? `Press ${keyFor("confirm")} to leave the ring` : `Press ${keyFor("confirm")} to try again${this.easier() ? `, or ${keyFor("cancel")} to try with gentler fights (Story)` : ""}`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
     if (!this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it
