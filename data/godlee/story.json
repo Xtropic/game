@@ -232,6 +232,8 @@
   "glitterway-nergui6": "Nergui",
   "nergui": "Nergui",
   "glitterway-nergui7": "Nergui",
+  "glitterway-grumble5": "Old Grumble",
+  "glitterway-grumble6": "Old Grumble",
   "glitterway-grumble4": "Old Grumble",
   "gurgle-pearl": "Pearl",
   "gurgle-prof": "Professor Plunge",
@@ -15994,11 +15996,11 @@
         },
         {
          "say": "",
-         "text": "Somebody waves from an island in the middle. He's holding a paddle in one hand, and a cup of tea in the other."
+         "text": "The paddle is on the island, with Nergui."
         },
         {
          "say": "rhea",
-         "text": "\"Of course he is.\""
+         "text": "\"Of course it is.\""
         }
        ],
        "else": [
@@ -16011,7 +16013,8 @@
      ]
     }
    ],
-   "name": "A floe"
+   "name": "A floe",
+   "deck": 8
   },
   {
    "id": "glitterway-fern-1",
@@ -16242,7 +16245,7 @@
       },
       {
        "say": "",
-       "text": "The slab sinks under the sledge. Somewhere a chain rattles, and the door of ice slides up into the roof."
+       "text": "The slab sinks under the sledge. Somewhere a chain rattles, and the door of ice slides down into the snow."
       },
       {
        "say": "rhea",
@@ -16280,42 +16283,29 @@
    "look": "bd-nergui",
    "talk": [
     {
-     "if": {
-      "flag": "glitterway.beat"
-     },
-     "then": [
-      {
-       "say": "glitterway-nergui",
-       "text": "\"It's gone quiet. No more ice quakes. What did you DO?\""
-      }
-     ],
-     "else": [
-      {
-       "say": "glitterway-nergui",
-       "text": "\"There you are! What kept you? I fell off a lovely cliff. Straight here. Landed on a cushion.\""
-      },
-      {
-       "say": "glitterway-nergui",
-       "text": "\"This was Sarnai's camp. She came all this way with a sledge, a stove and forty pounds of cheese.\""
-      },
-      {
-       "say": "rhea",
-       "text": "\"Why would you bring forty pounds of cheese?\""
-      },
-      {
-       "say": "glitterway-nergui",
-       "text": "\"Nobody knows! She didn't even LIKE cheese.\""
-      },
-      {
-       "say": "glitterway-nergui",
-       "text": "\"The ice door past the slide won't open. There's a slab, and it wants something heavy. I tried sitting on it. Not enough lunch.\""
-      }
-     ]
+     "say": "glitterway-nergui",
+     "text": "\"There you are! What kept you? I fell off a lovely cliff. Straight here. Landed on a cushion.\""
+    },
+    {
+     "say": "glitterway-nergui",
+     "text": "\"This was Sarnai's camp. She came all this way with a sledge, a stove and forty pounds of cheese.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Why would you bring forty pounds of cheese?\""
+    },
+    {
+     "say": "glitterway-nergui",
+     "text": "\"Nobody knows! She didn't even LIKE cheese.\""
+    },
+    {
+     "say": "glitterway-nergui",
+     "text": "\"The ice door past the slide won't open. There's a slab, and it wants something heavy. I tried sitting on it. Not enough lunch.\""
     }
    ],
    "when": {
     "flag": "quest.glitterway.4",
-    "not": "glitterway.beat"
+    "not": "quest.glitterway.5"
    },
    "name": "Nergui"
   },
@@ -16333,13 +16323,13 @@
      "then": [
       {
        "say": "",
-       "text": "The tallest flower in the garden. A frostmoth is asleep on it, with its wings folded like a letter."
+       "text": "The tallest flower in the field. A frostmoth is asleep on it, with its wings folded like a letter."
       }
      ],
      "else": [
       {
        "say": "",
-       "text": "The tallest flower in the garden. One of its petals opens. It has eyes on."
+       "text": "The tallest flower in the field. One of its petals opens. It has eyes on."
       },
       {
        "say": "",
@@ -17985,6 +17975,11 @@
              "fade": "Wheeeeeeeeee!"
             },
             {
+             "set": {
+              "glitterway.evening": true
+             }
+            },
+            {
              "goto": {
               "map": "gl-gw-mouth",
               "x": 14,
@@ -18009,7 +18004,11 @@
                 17
                ],
                [
-                14,
+                15,
+                18
+               ],
+               [
+                19,
                 18
                ]
               ]
@@ -18093,7 +18092,11 @@
                 17
                ],
                [
-                14,
+                15,
+                18
+               ],
+               [
+                19,
                 18
                ]
               ]
@@ -18150,7 +18153,7 @@
   {
    "id": "glitterway-nergui7",
    "map": "gl-gw-mouth",
-   "x": 17,
+   "x": 21,
    "y": 18,
    "look": "bd-nergui",
    "talk": [
@@ -18225,7 +18228,8 @@
           },
           {
            "set": {
-            "met.nergui": true
+            "met.nergui": true,
+            "glitterway.settled": true
            }
           },
           {
@@ -18268,6 +18272,45 @@
    "name": "Nergui"
   },
   {
+   "id": "glitterway-grumble5",
+   "map": "gl-gw-mouth",
+   "x": 22,
+   "y": 9,
+   "look": "bd-grumble",
+   "talk": [
+    {
+     "say": "",
+     "text": "He looks at Lee, and breathes out."
+    }
+   ],
+   "when": {
+    "flag": "glitterway.coming",
+    "not": "glitterway.came"
+   },
+   "name": "Old Grumble"
+  },
+  {
+   "id": "glitterway-grumble6",
+   "map": "gl-gw-mouth",
+   "x": 23,
+   "y": 18,
+   "look": "bd-grumble",
+   "talk": [
+    {
+     "say": "",
+     "text": "Old Grumble leans on Nergui. Nergui leans on Old Grumble. Neither of them is in any hurry."
+    }
+   ],
+   "when": {
+    "flag": [
+     "glitterway.done",
+     "glitterway.came"
+    ],
+    "not": "glitterway.settled"
+   },
+   "name": "Old Grumble"
+  },
+  {
    "id": "glitterway-grumble4",
    "map": "gl-gw-mouth",
    "x": 9,
@@ -18297,7 +18340,7 @@
     }
    ],
    "when": {
-    "flag": "glitterway.done"
+    "flag": "glitterway.settled"
    },
    "name": "Old Grumble"
   },
@@ -33087,6 +33130,18 @@
      }
     },
     {
+     "if": {
+      "flag": "glitterway.came"
+     },
+     "then": [
+      {
+       "set": {
+        "glitterway.settled": true
+       }
+      }
+     ]
+    },
+    {
      "goto": {
       "map": "gl-frostmoor",
       "x": 22,
@@ -33109,6 +33164,18 @@
      }
     },
     {
+     "if": {
+      "flag": "glitterway.came"
+     },
+     "then": [
+      {
+       "set": {
+        "glitterway.settled": true
+       }
+      }
+     ]
+    },
+    {
      "goto": {
       "map": "gl-frostmoor",
       "x": 22,
@@ -33129,6 +33196,18 @@
      "set": {
       "glitterway.evening": false
      }
+    },
+    {
+     "if": {
+      "flag": "glitterway.came"
+     },
+     "then": [
+      {
+       "set": {
+        "glitterway.settled": true
+       }
+      }
+     ]
     },
     {
      "goto": {
@@ -36265,10 +36344,10 @@
   {
    "map": "gl-gw-drip",
    "area": [
-    36,
-    4,
-    45,
-    8
+    33,
+    3,
+    46,
+    6
    ],
    "when": {
     "not": "glitterway.beetles"
@@ -36302,6 +36381,25 @@
         {
          "say": "",
          "text": "The beetles bow politely, bump heads, and go back to being boulders."
+        },
+        {
+         "look": {
+          "x": 21,
+          "y": 5,
+          "secs": 2.6
+         }
+        },
+        {
+         "say": "",
+         "text": "Far out on an island in the lake, somebody is waving a paddle."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Hello! Are you all right?\""
+        },
+        {
+         "say": "glitterway-nergui",
+         "text": "\"PERFECTLY! No hurry!\""
         }
        ]
       }
@@ -36318,6 +36416,25 @@
         {
          "say": "",
          "text": "The beetles bow politely, bump heads, and go back to being boulders."
+        },
+        {
+         "look": {
+          "x": 21,
+          "y": 5,
+          "secs": 2.6
+         }
+        },
+        {
+         "say": "",
+         "text": "Far out on an island in the lake, somebody is waving a paddle."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Hello! Are you all right?\""
+        },
+        {
+         "say": "glitterway-nergui",
+         "text": "\"PERFECTLY! No hurry!\""
         }
        ]
       }
@@ -54190,7 +54307,7 @@
    },
    {
     "say": "",
-    "text": "Nergui is sitting by the pool with a fresh cup of tea."
+    "text": "Nergui is waiting by the pool."
    },
    {
     "say": "rhea",
@@ -54205,7 +54322,42 @@
    },
    {
     "say": "",
-    "text": "Something very large is coming round the end of the glacier, very slowly. It's Old Grumble. He's walked all the way down."
+    "text": "Something very large is coming out of the Blue Door, very slowly. It's Old Grumble. He's walked all the way down."
+   },
+   {
+    "set": {
+     "glitterway.coming": true
+    }
+   },
+   {
+    "ride": {
+     "who": "glitterway-grumble5",
+     "path": [
+      [
+       22,
+       9
+      ],
+      [
+       22,
+       13
+      ],
+      [
+       23,
+       16
+      ],
+      [
+       23,
+       18
+      ]
+     ],
+     "solo": true,
+     "soft": true
+    }
+   },
+   {
+    "set": {
+     "glitterway.came": true
+    }
    },
    {
     "say": "",

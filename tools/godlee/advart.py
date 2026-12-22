@@ -52,6 +52,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
         return ndi.map_coordinates(g, [Y - .5 + A + 1, X - .5 + A + 1], order=1, mode="nearest") + wob - .5
     def cover(boxes): s = {(x, y) for x0, y0, x1, y1 in boxes for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; return field(lambda x, y: (x, y) in s or raw[y][x] in ROCK)
     wall = field(lambda x, y: raw[y][x] in ROCK) > 0; tex = np.tile(rock, (H // rock.shape[0] + 1, W // rock.shape[1] + 1, 1))[:H, :W].mean(-1, keepdims=True); tex = tex / tex.mean()
+    if art.get("cap"): lum = rock.mean(-1); lum = lum / ndi.gaussian_filter(lum, PX * .2, mode="wrap"); tex = np.tile(lum, (H // rock.shape[0] + 1, W // rock.shape[1] + 1))[:H, :W, None]  # only the cracks: the patches' own light and dark makes a tartan on a coloured cliff
     small = lambda s, k=1.: np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), s).astype(np.float32)).resize((W, H), Image.BICUBIC))
     grain = small((1.2, 1.2)); grain = grain / grain.std(); big = small((7, 7)); big = big / big.std()
     # ---- the floor
@@ -86,9 +87,11 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     run = np.full(W, 1e6, np.float32); above = np.zeros((H, W), np.float32)
     for y in range(H): run = np.where(wall[y], run + 1, 0); above[y] = run
     tall = art.get("tall", 1.7) * PX * (1 + .07 * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
-    if art.get("cap"): face &= blur(face.astype(np.float32), PX * .34) > .46  # no dead straight cuts where a wall ends
+    if art.get("cap"): face &= blur(face.astype(np.float32), PX * .5) > .48  # no dead straight cuts where a wall ends
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
-    fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
+    fcol = np.array(art["face"], np.float32)
+    for (x0, y0, x1, y1), c in art.get("faces", []): m = np.clip(np.minimum(np.minimum(X - x0, x1 - X), np.minimum(Y - y0, y1 - Y)) / .5 + .12 * big, 0, 1)[..., None]; fcol = fcol * (1 - m) + np.array(c, np.float32) * m  # a stretch of the wall made of something else
+    fc = fcol * tex ** .8 * (.50 + .62 * t + (.0 if art.get("cap") else .055) * streak + (.018 if art.get("cap") else .07) * np.sin(below / PX * 13 + big * 1.6) + (.06 * big if art.get("cap") else 0))[..., None]
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
     if art.get("cap"):  # outdoors, high ground under snow: soft drifts in the colour of the light, with blue in the hollows

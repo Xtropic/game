@@ -16,7 +16,7 @@ const parts = [
     await a.fight("gl-adv-glitterway-rimewings-late"); await a.has("the Rimewings settle", f("wings")); await a.shot("05-wings"); await a.use("cores2"); await a.use("find-teacup"); await a.use("find-page1"); await a.has("the first page", f("page1")); await a.through(36, 0, DR);
   },
   async (a) => { // the falls
-    await a.to(12, 31); await a.shot("06-falls"); await a.wheel("v-gap1"); await a.to(12, 18); await a.shot("07-pillar"); await a.wheel("v-gap2"); await a.to(24, 17); await a.wheel("bend-1"); await a.shot("08-bend"); await a.to(40, 7);
+    await a.to(12, 31); await a.shot("06-falls"); await a.wheel("v-gap1"); await a.to(12, 18); await a.shot("07-pillar"); await a.wheel("v-gap2"); await a.to(24, 17); await a.wheel("bend-1"); await a.shot("08-bend"); await a.to(40, 5);
     await a.fight("gl-adv-glitterway-beetles-late"); await a.has("the beetles bow", f("beetles")); await a.shot("09-bigfall"); await a.use("floe"); await a.wheel("v-lake1"); await a.use("nergui3"); await a.has("the paddle", f("paddle")); await a.use("find-page2"); await a.shot("10-island");
     await a.wheel("v-lake1"); await a.use("floe"); await a.choose("Row across"); await a.shot("11-floe"); await a.through(6, 0, GA);
   },
@@ -32,7 +32,7 @@ const parts = [
   },
   async (a) => { // the Clear Hall, and home under the lights
     await a.to(9, 22); await a.shot("23-bank"); await a.to(17, 12); await a.has("he has seen her", f("her")); await a.shot("23-her"); for (const t of ["m-hair", "m-tummy", "m-ear", "m-tusk", "great"]) await a.use(t); await a.has("she is safe", f("cold")); await a.use("nergui6"); await a.shot("24-frost");
-    await a.use("chest"); await a.has("the treasure", f("chest"), "have.gl-bluecoat"); await a.shot("25-chest"); await a.use("chute"); await a.choose("Hold on tight!"); await a.has("the end", f("done"), f("evening")); await a.read(); await a.shot("26-aurora"); await a.use("grumble4"); await a.shot("28-cheese");
+    await a.use("chest"); await a.has("the treasure", f("chest"), "have.gl-bluecoat"); await a.shot("25-chest"); await a.use("chute"); await a.choose("Hold on tight!"); await a.has("the end", f("done"), f("evening")); await a.read(); await a.shot("26-aurora"); await a.use("grumble6"); await a.shot("28-leaning");
     await a.use("nergui7"); const s = await a.state(); if (s.choosing) await a.choose("Come with us!"); await a.read(); await a.shot("27-joined"); await a.through(22, 27, FM); if ((await a.state()).stage !== "g64") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
   },
 ];

@@ -132,17 +132,12 @@ def peak(im, d, k, col="c8dcf4"):  # a mountain a long way off
     over(im, lambda q: q.rectangle((0, 4.3 * k, 9 * k, 5 * k), fill=(255, 255, 255, 235)), k * .24); a = np.array(im); a[..., 3] = (a[..., 3] * np.clip((im.height - np.arange(im.height)) / (.9 * k), 0, 1)[:, None] * np.clip(np.minimum(np.arange(im.width), im.width - np.arange(im.width)) / (.7 * k), 0, 1)[None]).astype(np.uint8); im.paste(Image.fromarray(a, "RGBA"))
 
 
-@thing(13.2, 3.4)
-def earthbank(im, d, k, _="1"):  # frozen ground: hard brown earth with roots in it, and ice wedges where cracks have filled, sliver by sliver
-    r = np.random.default_rng(4); xs = np.linspace(.15, 13.05, 34); top = [.62 + 1.9 * (abs(x - 6.6) / 6.5) ** 5 + .16 * math.sin(x * 1.7) + r.uniform(-.06, .06) for x in xs]; foot = [3.16 + .10 * math.sin(x * 2.3) for x in xs]
-    poly(im, k, list(zip(xs, top)) + list(zip(xs, foot))[::-1], (156, 108, 68), .6, 1.18, 4); M = np.asarray(im)[..., 3] > 0
-    def on(fn, blur=0): g = Image.new("RGBA", im.size, (0, 0, 0, 0)); fn(ImageDraw.Draw(g)); g = g.filter(ImageFilter.GaussianBlur(blur)) if blur else g; a = np.array(g); a[..., 3] = np.where(M, a[..., 3], 0); im.alpha_composite(Image.fromarray(a, "RGBA"))
-    on(lambda q: [q.line(P(k, (x, y), (x + w / 2, y + r.uniform(-.09, .09)), (x + w, y + r.uniform(-.1, .1))), fill=(96, 64, 42, 105), width=int(r.integers(6, 16)), joint="curve") for x, y, w in zip(r.uniform(.2, 12, 60), r.uniform(.8, 3.1, 60), r.uniform(.6, 1.8, 60))], 3)
-    on(lambda q: [q.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=(196, 160, 116, 200), outline=(98, 66, 44, 255), width=4) for x, y, z in zip(r.uniform(.6, 12.6, 26), r.uniform(1.3, 3.0, 26), r.uniform(.05, .14, 26))])
-    on(lambda q: [q.line(P(k, (x, y), (x + a, y + .3), (x + b, y + .62), (x + b * 1.6, y + .85)), fill=(214, 186, 142, 255), width=8, joint="curve") for x, y, a, b in zip(r.uniform(.8, 12.4, 26), r.uniform(.7, 1.3, 26), r.uniform(-.1, .1, 26), r.uniform(-.25, .25, 26))])
-    for x, z in ((3.1, .34), (6.9, .42), (10.2, .3)): poly(im, k, [(x - z, .74), (x + z, .72), (x + z * .4, 1.7), (x + .03, 2.75), (x - z * .35, 1.6)], (186, 228, 244), .78, 1.2, 3)
-    poly(im, k, [(x, t - .16 - .08 * math.sin(x * 3)) for x, t in zip(xs, top)] + [(x, t + .13 + .1 * abs(math.sin(x * 2.1))) for x, t in list(zip(xs, top))[::-1]], (252, 253, 255), .93, 1.02, 2)
-    over(im, lambda q: q.polygon(P(k, *[(x, f - .12 - .10 * abs(math.sin(x * 1.3))) for x, f in zip(xs, foot)], (13.1, 3.36), (.1, 3.36)), fill=(244, 251, 255, 255)), 7)
+@thing(7, 2.3)
+def earthbits(im, d, k, _="1"):  # what sticks out of frozen ground: roots, pebbles, and ice wedges where cracks have filled, sliver by sliver
+    r = np.random.default_rng(4)
+    for x, y, z in zip(r.uniform(.2, 6.8, 22), r.uniform(.7, 2.1, 22), r.uniform(.05, .13, 22)): oval(im, k, x, y, z, z * .75, (192, 156, 112), .7, 1.15, 2)
+    for x, y, a, b in zip(r.uniform(.3, 6.7, 20), r.uniform(.05, .6, 20), r.uniform(-.1, .1, 20), r.uniform(-.25, .25, 20)): ImageDraw.Draw(im).line(P(k, (x, y), (x + a, y + .28), (x + b, y + .56), (x + b * 1.6, y + .78)), fill=(214, 186, 142, 255), width=8, joint="curve")
+    for x, z in ((1.2, .26), (3.7, .34), (6.0, .24)): poly(im, k, [(x - z, .04), (x + z, .02), (x + z * .4, .95), (x + .03, 1.95), (x - z * .35, .85)], (186, 228, 244), .78, 1.2, 3)
 
 
 @thing(3, 7)
@@ -185,11 +180,11 @@ def slab(im, d, k, _="1"):  # a slab that sinks under something heavy, with a sl
     poly(im, k, [(.05, .12), (.95, .06), (1.05, .9), (.1, .95)], (132, 140, 154), .7, 1.15); q = ImageDraw.Draw(im); q.line(P(k, (.24, .52), (.32, .64), (.86, .64)), fill=(240, 214, 120), width=16, joint="curve"); q.rectangle((.38 * k, .36 * k, .8 * k, .55 * k), outline=(240, 214, 120), width=12)
 
 
-@thing(3, 2.3)
-def floe(im, d, k, _="1"):  # a slab of ice big enough to stand on: the pale edge under the water is most of it
-    over(im, lambda q: q.polygon(P(k, (.05, .9), (.5, .5), (2.4, .42), (2.95, .95), (2.7, 1.8), (1.6, 2.25), (.5, 1.95)), fill=(120, 226, 232, 150)), k * .04)
-    poly(im, k, [(.3, .72), (.8, .42), (2.1, .38), (2.7, .74), (2.62, 1.1), (1.7, 1.42), (.6, 1.3)], (132, 200, 226), .65, 1.15); poly(im, k, [(.3, .7), (.8, .4), (2.1, .36), (2.7, .72), (2.5, .98), (1.65, 1.2), (.66, 1.1)], (244, 251, 255), .86, 1.03, 3)
-    over(im, lambda q: (q.line(P(k, (.9, .6), (1.4, .72), (1.7, .62)), fill=(*ICE, 220), width=8), q.line(P(k, (1.9, .9), (2.2, .8)), fill=(*ICE, 220), width=8)))
+@thing(3, 1.7)
+def floe(im, d, k, _="1"):  # a slab of ice big enough to stand on, with its pale foot showing through the water all round
+    over(im, lambda q: q.polygon(P(k, (.03, .8), (.5, .3), (2.5, .24), (2.97, .8), (2.75, 1.35), (1.7, 1.66), (.5, 1.45)), fill=(120, 226, 232, 165)), k * .04)
+    poly(im, k, [(.2, .62), (.7, .2), (2.3, .16), (2.82, .66), (2.7, 1.1), (1.7, 1.44), (.5, 1.28)], (132, 200, 226), .7, 1.12); poly(im, k, [(.2, .6), (.7, .16), (2.3, .12), (2.82, .62), (2.62, .92), (1.65, 1.2), (.55, 1.06)], (246, 252, 255), .88, 1.03, 3)
+    over(im, lambda q: (q.line(P(k, (.9, .5), (1.4, .66), (1.7, .54)), fill=(*ICE, 220), width=8), q.line(P(k, (1.9, .85), (2.2, .74)), fill=(*ICE, 220), width=8)))
 
 
 @thing(4.2, 3)

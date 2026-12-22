@@ -80,11 +80,11 @@ export type Step =
   /** The camera slides over to a tile for a moment, so Lee sees what he has just done, and comes back. */
   | { look: { x: number; y: number; secs?: number } }
   /** An actor (a mine cart) runs along a list of tiles, with Lee aboard, or by itself (solo). It doesn't stay there: set the flag that says where it is now straight after. */
-  | { ride: { who: string; path: [number, number][]; solo?: boolean } };
+  | { ride: { who: string; path: [number, number][]; solo?: boolean; /** somebody walking, not a cart: slow, and no clatter */ soft?: boolean } };
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
-export interface Actor { id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; }
+export interface Actor { /** something he stands on top of while it carries him (an ice floe): how many pixels above its foot */ deck?: number; id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; }
 export interface StepTrigger { map: string; at: [number, number]; when?: Cond; do: Step[]; }
 export interface Zone { map: string; area: [number, number, number, number]; when?: Cond; do: Step[]; }
 export interface Look { map?: string; tile: string; when?: Cond; do: Step[]; }
@@ -174,7 +174,7 @@ export interface StoryHost {
   /** Shows a tile on this map for a moment. */
   lookAt?(x: number, y: number, secs: number, done: () => void): void;
   /** Runs an actor along a path of tiles, with the hero aboard unless solo. */
-  roll?(who: string, path: [number, number][], solo: boolean, done: () => void): void;
+  roll?(who: string, path: [number, number][], solo: boolean, done: () => void, soft?: boolean): void;
 }
 
 export class StoryRunner {
@@ -251,8 +251,8 @@ export class StoryRunner {
     if ("minigame" in st) { if (!this.host.minigame) return; this.block(); this.host.minigame(st.minigame, this.resume); return; }
     if ("look" in st) { if (!this.host.lookAt) return; this.block(); this.host.lookAt(st.look.x, st.look.y, st.look.secs ?? 1.6, this.resume); return; }
     if ("ride" in st) {
-      const { who, path, solo } = st.ride, end = path[path.length - 1];
-      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
+      const { who, path, solo, soft } = st.ride, end = path[path.length - 1];
+      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, soft); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
       return;
     }
     if ("hop" in st) { if (st.hop.with) f[`at.${st.hop.with}`] = `${st.hop.x},${st.hop.y}`; if (!this.host.hop) return; this.block(); this.host.hop(st.hop.x, st.hop.y, st.hop.with, this.resume, st.hop.fly, st.hop.how); return; }
