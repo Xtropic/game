@@ -20,7 +20,6 @@
 ## cloud/clanghammer
 - `C.errand("chcold", ..., "The lighthouse")`: no map has that name, it is "The old lighthouse". Mended here.
 - Snooze now has two jobs to offer at g35: the Hurtlestone mine (`gathering.py`) and the cold Old Workings (`part3.py`). She gives the mine first. Is that the right order, on the same visit?
-- `gl-ch-yards` 35,24 was never reached and the hot pies never delivered in the first joined run (clanghammer2). Look at the next one.
 
 ## cloud/cloudspire and cloud/sunmarch
 - `cities.py`: Cloudspire's chase loop used the name `when`, which is now one of `quest()`'s arguments, so "The thief of hats" never started. Mended here.
@@ -36,6 +35,7 @@
 - `adv_humdrum.py` line 198 took the first thing a rope ladder says to be its question, but things now remember being looked at first. Mended here.
 
 ## cloud/adv-mine-ship (Hurtlestone Mine)
+- `adv-hurtle` fails in gl-hs-glitter: the Weighmaster (`weighm`) isn't there when the test looks for it, with Lee at (13,14). The same on its own branch at 1708645.
 - Its test pretends that loading a saved game puts the carts back. The game no longer does that (this branch's own change), so the test found a trap that isn't there. Mended here in `tests/unit/adventures.test.ts`.
 
 ## cloud/sea-caves (the Gurgles)
