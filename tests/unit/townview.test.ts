@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TOWN, isTown } from "../../src/world/painted";
+import { TOWN, isTown } from "../../src/world/town";
 
 describe("towns and cities feel big (Mathew 2026-12-22)", () => {
   it("counts towns and city districts as towns, and rooms, roads and adventures as not", () => {

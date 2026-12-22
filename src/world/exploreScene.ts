@@ -58,7 +58,8 @@ import { LeafScene, LightScene, PottleScene, ShadowScene, WhyScene } from "../ui
 import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
-import { isTown, PaintedPlace, TOWN, battleBg, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
+import { PaintedPlace, battleBg, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
+import { TOWN, isTown } from "./town";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
@@ -331,14 +332,9 @@ export class ExploreScene implements Scene, StoryHost {
     this.clearFigs();
     if (this.painted) { this.painted.destroy(); this.painted = null; }
     this.ground.visible = true; this.world.renderable = true;
-<<<<<<< ours
     const def = GODLEE ? paintedMap(id) : undefined; if (!def) return;
     const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE); this.painted = place;
-=======
-    if (!def) return;
-    const sky = def.sky !== false && !Object.values(this.map.file.legend).includes("iwall"); // no cloud shadows in a room or under the ground
-    const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE, sky); this.painted = place; if (isTown(id)) place.people = TOWN.people;
->>>>>>> theirs
+    if (isTown(id)) place.people = TOWN.people;
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
     // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
     this.world.renderable = false;
