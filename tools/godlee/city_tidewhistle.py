@@ -2,7 +2,7 @@
 south of the square, and the Ridge, one long street that winds round the shell's own spiral to the Tip. Open once the bell has
 rung and Lee has come back by boat (g50). Sea all round. Drawn and wired by cities.py."""
 import math
-from townart import strung
+from strung import strung
 
 TW, ST, RI = "gl-tidewhistle", "gl-tw-stilts", "gl-tw-ridge"
 HUT, HA, HB, HC, FISH, NET, TURFA, TURFB, LONG, STORE, COTTAGE, TOWER = ("tidewhistle/reefhut", "tidewhistle/house_a", "tidewhistle/house_b", "tidewhistle/house_c", "puddlebrook/fishmarket", "puddlebrook/netloft", "emberglen/turfhouse_a",

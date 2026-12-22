@@ -213,12 +213,6 @@ def pole(im, d, k, _="1"):  # what a washing line or a string of flags is tied t
     box(im, k, .13, .1, .27, 3.55, WOOD); ell(im, k, .2, .1, .1, .08, (196, 72, 52), line=3)
 
 
-def strung(m, pic, x, y, w, up):
-    """A line hung over the way between two thin poles: people walk under it, and past the poles."""
-    m.hang(pic, x, y, w, up)
-    for px in (x - .15, x + w - .15): m.prop("made/pole", px, y, .33, solid=0)
-
-
 # ---- more for Tidewhistle ----
 @thing(2.4, 1.9)
 def octopus(im, d, k, _="1"):  # in a rock pool, holding a tiny bell

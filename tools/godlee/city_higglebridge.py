@@ -2,7 +2,7 @@
 town of lanes round a clock that's always wrong, and Duckpaddle Wharf, on both banks of the river Paddle with shops on its bridge.
 Everybody here haggles backwards: buyers offer more, sellers ask for less. Woods and fields all round. Drawn and wired by cities.py."""
 
-from townart import strung
+from strung import strung
 
 BS, MK, WH = "gl-brookside", "gl-hg-haggle", "gl-hg-wharf"
 NET, SALT, FISH, WATER, FARM, STORE, LONG, MILL, HALL, TOWER = ("puddlebrook/netloft", "puddlebrook/salthut", "puddlebrook/fishmarket", "puddlebrook/watermill", "greyford/farmhouse", "frostmoor/storehouse",
@@ -93,7 +93,7 @@ def haggle(C):
     # the market
     for x, y, p in ((23, 17, BASKET), (26, 17, POTS), (29, 17, COAL), (23, 20, TEA + "|flip=1"), (28, 20, BASKET + "|hue=18,flip=1"), (36, 17, POTS), (42, 17, COAL + "|flip=1"), (17, 20, POTS + "|flip=1")): m.prop(p, x, y, 2.1, solid=2)
     for x, y in ((22, 15), (27, 15), (35, 15), (18, 26), (27, 26)): strung(m, "made/bunting:1", x, y, 5, 2.4)
-    for x, y in ((21, 14), (33, 14), (34, 18), (44, 19), (24, 25), (30, 25), (16, 28), (16, 10), (41, 9), (27, 9), (34, 24), (25, 31)): m.prop("made/planter", x, y, 1)
+    for x, y in ((21, 14), (33, 14), (34, 18), (44, 19), (24, 25), (30, 25), (16, 28), (16, 10), (41, 9), (27, 9), (34, 24), (23, 31)): m.prop("made/planter", x, y, 1)
     for x, y in ((22, 16), (32, 19), (39, 17), (16, 23), (33, 26), (42, 10), (22, 10)): m.prop("made/lantern", x, y, 1)
     m.prop("made/crates", 32, 17, 2); m.prop("made/barrels", 19, 18, 1.8); m.prop("made/crates", 36, 19, 2); m.prop("made/barrels", 28, 28, 1.8, solid=0); m.prop("made/crates", 42, 28, 1, solid=1); m.prop("made/flowerbed:e0607c", 36, 10, 3); m.prop("made/flowerbed:f2a82c", 41, 19, 3); m.prop("made/flowerbed:b070c8", 23, 10, 3)
     strung(m, "made/washing:4", 17.5, 28, 4.8, 1.8); strung(m, "made/washing:9", 32, 11, 4.8, 1.8)
