@@ -256,4 +256,4 @@ def hdpardon(im, d, k, _="1"):  # a small lilac hushwing, wound up in blue wool
 
 if __name__ == "__main__":  # python3 tools/godlee/advart_humdrum.py battle: Thrum's picture for the fight
     import json, sys
-    B = "public-godlee/battle/"; q = cityart.made("hdthrum"); q = q.crop(q.getbbox()); q.save(B + "hd-thrum.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["hd-thrum"] = {"file": "hd-thrum.webp", "rig": "beast", "h": 122, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)
+    B = "public-godlee/battle/"; q = cityart.made("hdthrum"); q = q.crop(q.getbbox()); q.save(B + "hd-thrum.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["hd-thrum"] = {"file": "hd-thrum.webp", "rig": "beast", "h": 106, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)
