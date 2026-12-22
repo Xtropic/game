@@ -419,19 +419,22 @@ def add(G):
         stage("g35"),
         mood(""),
     ]
+    # yes or no; ch.settled (finished, or turned down for now) is what her next job waits for, so she never hands out two at once
+    coldAsk = [choose("Go and see why the Old Workings are cold?", opt("I'll go", [say("snooze", "Good. Take a scarf."), sett(**{"quest.chcold.1": True}), toast("New in Favours: find out why the Old Workings are still cold.")]),
+                      opt("Not just now", [say("snooze", "Fair enough. They've got blankets. Ask me again when you've got a minute."), sett(**{"ch.settled": True})]))]
     S["snoozeTalk"] = [
         iff({"stage": "g34", "flag": "glEngine"}, [say("snooze", "Ready to try them again?"), run("passPrep")], [
             iff({"stage": "g34"}, [say("snooze", "Engine hall. Gears, water, valve. Go!")],
                 [iff({"flag": "ch.warm", "not": "ch.thanked"}, [  # Clanghammer's part of the thread (docs/threads/clanghammer.md): she sends him below, if he hasn't been already
                     say("snooze", "I've had a letter from the Old Workings. The heat's come back on! They say it was one shut valve, and a boy with a dog."),
                     say("snooze", "We were so busy on the gate that nobody went down to tell them. I walked past the top of that stair twice, Lee, and I didn't go down. You did."),
-                    say("snooze", "It just says WARM, and it's got forty names on it. I'm keeping it with the good bolts."), sett(**{"ch.thanked": True, "ch.sent": True, "quest.chcold.end": True})],
+                    say("snooze", "It just says WARM, and it's got forty names on it. I'm keeping it with the good bolts."), sett(**{"ch.thanked": True, "ch.sent": True, "ch.settled": True, "quest.chcold.end": True})],
                   [iff({"not": "ch.warm"}, [iff({"not": "ch.sent"}, [
                       say("snooze", "Lee. It's been bothering me all night. Well, everything does. The engine's running, but I've had a letter from the folk down in the Old Workings. They're STILL cold."),
                       say("snooze", "They don't know why it stopped. They don't know it's mended. We were so busy on the gate that nobody went down to tell them."),
-                      say("snooze", "Would you go? In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. And see why the heat's not getting there."),
-                      sett(**{"ch.sent": True, "quest.chcold.1": True}), toast("New in Favours: find out why the Old Workings are still cold.")],
-                    [say("snooze", "The Old Workings are still cold, Lee. In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.")])],
+                      say("snooze", "Would you go? In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. And see why the heat's not getting there."), sett(**{"ch.sent": True}), *coldAsk],
+                    [iff({"flag": "quest.chcold.1"}, [say("snooze", "The Old Workings are still cold, Lee. In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.")],
+                      [say("snooze", "The Old Workings are still cold, Lee. Have you got time for them now?"), *coldAsk])])],
                   [say("snooze", "Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.")])])]),
         ]),
     ]

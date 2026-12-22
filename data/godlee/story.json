@@ -40084,6 +40084,7 @@
           "set": {
            "ch.thanked": true,
            "ch.sent": true,
+           "ch.settled": true,
            "quest.chcold.end": true
           }
          }
@@ -40113,18 +40114,99 @@
              },
              {
               "set": {
-               "ch.sent": true,
-               "quest.chcold.1": true
+               "ch.sent": true
               }
              },
              {
-              "toast": "New in Favours: find out why the Old Workings are still cold."
+              "choose": "Go and see why the Old Workings are cold?",
+              "options": [
+               {
+                "label": "I'll go",
+                "do": [
+                 {
+                  "say": "snooze",
+                  "text": "\"Good. Take a scarf.\""
+                 },
+                 {
+                  "set": {
+                   "quest.chcold.1": true
+                  }
+                 },
+                 {
+                  "toast": "New in Favours: find out why the Old Workings are still cold."
+                 }
+                ]
+               },
+               {
+                "label": "Not just now",
+                "do": [
+                 {
+                  "say": "snooze",
+                  "text": "\"Fair enough. They've got blankets. Ask me again when you've got a minute.\""
+                 },
+                 {
+                  "set": {
+                   "ch.settled": true
+                  }
+                 }
+                ]
+               }
+              ]
              }
             ],
             "else": [
              {
-              "say": "snooze",
-              "text": "\"The Old Workings are still cold, Lee. In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.\""
+              "if": {
+               "flag": "quest.chcold.1"
+              },
+              "then": [
+               {
+                "say": "snooze",
+                "text": "\"The Old Workings are still cold, Lee. In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.\""
+               }
+              ],
+              "else": [
+               {
+                "say": "snooze",
+                "text": "\"The Old Workings are still cold, Lee. Have you got time for them now?\""
+               },
+               {
+                "choose": "Go and see why the Old Workings are cold?",
+                "options": [
+                 {
+                  "label": "I'll go",
+                  "do": [
+                   {
+                    "say": "snooze",
+                    "text": "\"Good. Take a scarf.\""
+                   },
+                   {
+                    "set": {
+                     "quest.chcold.1": true
+                    }
+                   },
+                   {
+                    "toast": "New in Favours: find out why the Old Workings are still cold."
+                   }
+                  ]
+                 },
+                 {
+                  "label": "Not just now",
+                  "do": [
+                   {
+                    "say": "snooze",
+                    "text": "\"Fair enough. They've got blankets. Ask me again when you've got a minute.\""
+                   },
+                   {
+                    "set": {
+                     "ch.settled": true
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
              }
             ]
            }

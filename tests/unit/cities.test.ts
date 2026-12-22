@@ -136,7 +136,9 @@ describe("Clanghammer is a city", () => {
   });
   it("Snooze's errand makes sense in either order", () => {
     const s = story.actors.find((a) => a.id === "snooze-lh")!, f: Flags = { stage: "g35", glEngine: true, "chair.snooze": true };
-    expect(talk(s, f).join()).toMatch(/STILL cold/); expect(talk(s, f).join()).toMatch(/still cold, Lee/); f["ch.warm"] = true; expect(talk(s, f).join()).toMatch(/WARM/); expect(talk(s, f).join()).toMatch(/kettle/);
+const no = (l: string, i: number): number => (l === "Not just now" ? 9 : -i);
+    expect(talk(s, f, no).join()).toMatch(/STILL cold/); expect(f["ch.settled"]).toBe(true); expect(f["quest.chcold.1"]).toBeFalsy(); // turned down: she may talk of other things
+    expect(talk(s, f).join()).toMatch(/time for them now/); expect(f["quest.chcold.1"]).toBe(true); expect(talk(s, f).join()).toMatch(/still cold, Lee/); f["ch.warm"] = true; expect(talk(s, f).join()).toMatch(/WARM/); expect(talk(s, f).join()).toMatch(/kettle/);
     const g: Flags = { stage: "g35", glEngine: true, "chair.snooze": true, "ch.warm": true }; expect(talk(s, g).join()).not.toMatch(/STILL/); expect(talk(s, g).join()).toMatch(/kettle/);
   });
   it("follows the grey ships as the story goes on, and gives nothing away", () => {
