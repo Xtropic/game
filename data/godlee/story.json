@@ -2829,7 +2829,45 @@
    "look": "grimma",
    "talk": [
     {
-     "run": "grimma"
+     "if": {
+      "stage": [
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69"
+      ],
+      "not": [
+       "kettle.done",
+       "quest.kettle.1",
+       "sent.kettle",
+       "kd.broken.emberglen"
+      ]
+     },
+     "then": [
+      {
+       "run": "send.kettle.grimma"
+      }
+     ],
+     "else": [
+      {
+       "run": "grimma"
+      }
+     ]
     }
    ],
    "when": {
@@ -2849,7 +2887,45 @@
    "look": "bolli",
    "talk": [
     {
-     "run": "bolli"
+     "if": {
+      "stage": [
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69"
+      ],
+      "not": [
+       "kettle.done",
+       "quest.kettle.1",
+       "sent.kettle",
+       "kd.broken.emberglen"
+      ]
+     },
+     "then": [
+      {
+       "run": "send.kettle.bolli"
+      }
+     ],
+     "else": [
+      {
+       "run": "bolli"
+      }
+     ]
     }
    ],
    "when": {
@@ -32887,33 +32963,71 @@
    "talk": [
     {
      "if": {
-      "flag": "kd.broken.emberglen"
+      "stage": [
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69"
+      ],
+      "not": [
+       "kettle.done",
+       "quest.kettle.1",
+       "sent.kettle",
+       "kd.broken.emberglen"
+      ]
      },
      "then": [
       {
-       "say": "grimma",
-       "text": "\"You sent soldiers into our valley, Lee. Ashfell and Steamrift both remember.\""
-      },
-      {
-       "say": "grimma",
-       "text": "\"If you ever want to say sorry, you know where the steps are.\""
+       "run": "send.kettle.grimma-home"
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "kd.rift.emberglen"
+        "flag": "kd.broken.emberglen"
        },
        "then": [
         {
          "say": "grimma",
-         "text": "\"We're still not friends on this, Lee.\""
+         "text": "\"You sent soldiers into our valley, Lee. Ashfell and Steamrift both remember.\""
+        },
+        {
+         "say": "grimma",
+         "text": "\"If you ever want to say sorry, you know where the steps are.\""
         }
        ],
        "else": [
         {
-         "say": "grimma",
-         "text": "\"The spring's warm on both sides. I check every morning. With my toe.\""
+         "if": {
+          "flag": "kd.rift.emberglen"
+         },
+         "then": [
+          {
+           "say": "grimma",
+           "text": "\"We're still not friends on this, Lee.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "grimma",
+           "text": "\"The spring's warm on both sides. I check every morning. With my toe.\""
+          }
+         ]
         }
        ]
       }
@@ -32960,29 +33074,67 @@
    "talk": [
     {
      "if": {
-      "flag": "kd.broken.emberglen"
+      "stage": [
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69"
+      ],
+      "not": [
+       "kettle.done",
+       "quest.kettle.1",
+       "sent.kettle",
+       "kd.broken.emberglen"
+      ]
      },
      "then": [
       {
-       "say": "bolli",
-       "text": "\"I'm not angry, Lee. I'm sad. I thought we were friends.\""
+       "run": "send.kettle.bolli-home"
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "kd.rift.emberglen"
+        "flag": "kd.broken.emberglen"
        },
        "then": [
         {
          "say": "bolli",
-         "text": "\"Grimma's still upset with you. I hope you two can sort it out.\""
+         "text": "\"I'm not angry, Lee. I'm sad. I thought we were friends.\""
         }
        ],
        "else": [
         {
-         "say": "bolli",
-         "text": "\"Bun? Baked in the hot ground all day. Grimma had three. She says she had one.\""
+         "if": {
+          "flag": "kd.rift.emberglen"
+         },
+         "then": [
+          {
+           "say": "bolli",
+           "text": "\"Grimma's still upset with you. I hope you two can sort it out.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "bolli",
+           "text": "\"Bun? Baked in the hot ground all day. Grimma had three. She says she had one.\""
+          }
+         ]
         }
        ]
       }
@@ -49202,6 +49354,141 @@
      {
       "say": "",
       "text": "News from the herald: Haloria is safe. Loughlan has been seen wearing a hat that belongs to the Mayor. The Mayor would like it back."
+     }
+    ]
+   },
+   {
+    "set": {
+     "glNotes": 0,
+     "glNotesFull": false
+    }
+   },
+   {
+    "if": {
+     "stage": [
+      "g51",
+      "g52",
+      "g53",
+      "g54",
+      "g55",
+      "g56",
+      "g57",
+      "g58",
+      "g59",
+      "g60",
+      "g61",
+      "g62",
+      "g63",
+      "g64",
+      "g65",
+      "g66",
+      "g67",
+      "g68",
+      "g69"
+     ],
+     "not": [
+      "kettle.done",
+      "glNotesFull"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Pinned underneath, a note from Grimma and Bolli: \"We are BOTH writing this. The All's Well bell has stopped. Please see if Hrefna is all right. The stair is at the Black Sand Beach.\""
+     },
+     {
+      "add": {
+       "glNotes": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNotes": 3
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNotesFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g30",
+      "g31",
+      "g32",
+      "g33",
+      "g34",
+      "g35",
+      "g36",
+      "g37",
+      "g38",
+      "g39",
+      "g40",
+      "g41",
+      "g42",
+      "g43",
+      "g44",
+      "g45",
+      "g46",
+      "g47",
+      "g48",
+      "g49",
+      "g50",
+      "g51",
+      "g52",
+      "g53",
+      "g54",
+      "g55",
+      "g56",
+      "g57",
+      "g58",
+      "g59",
+      "g60",
+      "g61",
+      "g62",
+      "g63",
+      "g64",
+      "g65",
+      "g66",
+      "g67",
+      "g68",
+      "g69"
+     ],
+     "not": [
+      "gurgle.done",
+      "glNotesFull"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Pinned underneath, a note from Old Salt: \"The seals are still crying down by the old sea caves. Pearl could do with a hand. And a dog.\""
+     },
+     {
+      "add": {
+       "glNotes": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNotes": 3
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNotesFull": true
+        }
+       }
+      ]
      }
     ]
    }
@@ -71624,6 +71911,66 @@
     "card": [
      "army"
     ]
+   }
+  ],
+  "send.kettle.grimma": [
+   {
+    "say": "grimma",
+    "text": "\"The All's Well bell. It's rung every morning of my life. Nine days now, and nothing. My people can't sleep for listening for it.\""
+   },
+   {
+    "say": "grimma",
+    "text": "\"The watchers' path starts at the stair on the Black Sand Beach. Would you look? ...PLEASE. There. I said it.\""
+   },
+   {
+    "set": {
+     "sent.kettle": true
+    }
+   }
+  ],
+  "send.kettle.bolli": [
+   {
+    "say": "bolli",
+    "text": "\"Have you heard the All's Well bell? No! Nobody has! Both clans wake up by it. It's the one thing we never argued about.\""
+   },
+   {
+    "say": "bolli",
+    "text": "\"Old Hrefna's up there, looking after it. Somebody should see if she's all right. There's a stair on the Black Sand Beach.\""
+   },
+   {
+    "set": {
+     "sent.kettle": true
+    }
+   }
+  ],
+  "send.kettle.grimma-home": [
+   {
+    "say": "grimma",
+    "text": "\"The All's Well bell. It's rung every morning of my life. Nine days now, and nothing. My people can't sleep for listening for it.\""
+   },
+   {
+    "say": "grimma",
+    "text": "\"The watchers' path starts at the stair on the Black Sand Beach. Would you look? ...PLEASE. There. I said it.\""
+   },
+   {
+    "set": {
+     "sent.kettle": true
+    }
+   }
+  ],
+  "send.kettle.bolli-home": [
+   {
+    "say": "bolli",
+    "text": "\"Have you heard the All's Well bell? No! Nobody has! Both clans wake up by it. It's the one thing we never argued about.\""
+   },
+   {
+    "say": "bolli",
+    "text": "\"Old Hrefna's up there, looking after it. Somebody should see if she's all right. There's a stair on the Black Sand Beach.\""
+   },
+   {
+    "set": {
+     "sent.kettle": true
+    }
    }
   ],
   "wrenLetter": [
