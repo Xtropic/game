@@ -39,8 +39,10 @@ import glob, importlib, json, math, os, random, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "..", "..", "data"); MAPS = os.path.join(DATA, "maps")
 LETTERS = {"~": "cloud", "-": "water", ",": "grass", ".": "path", ":": "cobble", "_": "plank", "b": "bridge", "s": "steps", "e": "exit", "d": "door", "H": "roof", "h": "wall", "S": "stonewall",
            "c": "cliff", "R": "rock", "m": "flowers", "f": "fence", "p": "flag", "x": "crate", "T": "tree", "P": "pines", "L": "stall", "y": "hay", "F": "campfire", "%": "sand", "*": "snow", "i": "ice", "o": "cavefloor", "G": "gate", "O": "boiler"}
+# drawn here as one thing, but another in the game: it lets Lee walk through "pines", and has no "ice" (which people walk on)
+GAME = {"pines": "tree", "ice": "plank"}
 KIND = {v: k for k, v in LETTERS.items()}
-WALK = {"grass", "path", "cobble", "plank", "bridge", "steps", "exit", "door", "flowers", "flag", "sand", "snow", "cavefloor"}  # src/world/map.ts: not solid
+WALK = {"grass", "path", "cobble", "plank", "bridge", "steps", "exit", "door", "flowers", "flag", "sand", "snow", "ice", "cavefloor"}  # src/world/map.ts: not solid
 
 
 class District:
@@ -110,8 +112,9 @@ class District:
         for x, y in s.doors:  # a wall drawn later, or a crate put there by tidy(), would leave a painted door that does nothing
             assert LETTERS[s.g[y][x]] == "door" and LETTERS[s.g[y + 1][x]] in WALK, (s.id, "a door is blocked", x, y, "by", LETTERS[s.g[y][x]], "/", LETTERS[s.g[y + 1][x]])
         rows = ["".join(r) for r in s.g]; used = sorted(set("".join(rows)))
-        m = {"id": s.id, "name": s.name, "music": s.music, "legend": {c: LETTERS[c] for c in used}, "rows": rows, "entities": [{"id": "start", "kind": "spawn", "x": s.start[0], "y": s.start[1]}]}
+        m = {"id": s.id, "name": s.name, "music": s.music, "legend": {c: GAME.get(LETTERS[c], LETTERS[c]) for c in used}, "rows": rows, "entities": [{"id": "start", "kind": "spawn", "x": s.start[0], "y": s.start[1]}]}
         with open(os.path.join(MAPS, s.id + ".json"), "w") as f: json.dump(m, f, indent=1); f.write("\n")
+        s.art["drawn"] = [[x, y, LETTERS[c]] for y, r in enumerate(rows) for x, c in enumerate(r) if LETTERS[c] in GAME]  # what to paint there
         s.art.update(covered=s.covered, sideways=s.sideways, items=[{k: v for k, v in i.items() if k != "house"} for i in s.items])
 
 
@@ -144,6 +147,7 @@ class City:
         """Changes tiles of a map drawn elsewhere (maps.py): {(x, y): kind}. Repaint that map afterwards."""
         p = os.path.join(MAPS, m + ".json"); d = json.load(open(p)); rows = [list(r) for r in d["rows"]]
         for (x, y), kind in tiles.items():
+            kind = GAME.get(kind, kind)
             c = next((k for k, v in d["legend"].items() if v == kind), None)
             if not c: c = next(k for k in KIND[kind] + "0123456789" if k not in d["legend"]); d["legend"][c] = kind
             rows[y][x] = c

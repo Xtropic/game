@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { StoryRunner, holds, type Actor, type Flags, type Step, type StoryHost } from "../../src/story/story";
 import { MAPS } from "../../src/world/content";
-import { WorldMap } from "../../src/world/map";
+import { TILE_DEFS, WorldMap } from "../../src/world/map";
 import { CITIES } from "../../src/edition/cities";
 import { HATS } from "../../src/edition/hats";
 import { TRACKS, placeTheme } from "../../src/audio/music";
@@ -118,5 +118,11 @@ describe("Cloudspire is a city", () => {
     const c = CITIES.find((c) => c.id === "cloudspire")!;
     expect(c.maps.length).toBe(4); for (const m of c.maps) expect(MAPS[m].rows.length * MAPS[m].rows[0].length).toBeGreaterThanOrEqual(48 * 34);
     expect(c.rooms.length).toBeGreaterThanOrEqual(12); expect(c.people.length).toBeGreaterThanOrEqual(35); expect(c.finds.length).toBeGreaterThanOrEqual(25); expect(c.quests.length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe("the city kit's maps", () => {
+  it("use only tiles the game has, and nobody walks through a pine", () => {
+    for (const c of CITIES) for (const m of c.maps) for (const k of Object.values(MAPS[m].legend)) { expect(TILE_DEFS[k as keyof typeof TILE_DEFS], `${m}: ${k}`).toBeTruthy(); expect(k, m).not.toBe("pines"); }
   });
 });
