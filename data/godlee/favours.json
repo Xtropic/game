@@ -871,34 +871,9 @@
   "name": "Granny Ylva",
   "where": "Granny Ylva's house",
   "steps": [
-   "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is quickest.)",
+   "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)",
    "Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom).",
    "Take the shawl back to Granny Runa."
-  ],
-  "city": true
- },
- "fmswap": {
-  "name": "Batu, who wants to ride",
-  "where": "The Winter Market",
-  "steps": [
-   "Ask Tsend about the bell. He's on the frozen river, by the pots.",
-   "Ask M\u00f6nkh the felt-maker for boots. (The Ring Camp, the blue-banded ger at the top left.)",
-   "Ask Tulga at the pens for a basket of dried yak dung. Yes, really.",
-   "Ask Auntie Khulan for six dumplings. (The Dumpling Pot, at the Winter Market.)",
-   "Take the dumplings to Tulga, at the pens.",
-   "Take the basket to M\u00f6nkh the felt-maker.",
-   "Take the boots to Tsend, on the ice."
-  ],
-  "city": true
- },
- "fmsong": {
-  "name": "Nomin the fiddle-player",
-  "where": "The Song Ger",
-  "steps": [
-   "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
-   "Take the horsehair to Nomin, in the Song Ger.",
-   "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
-   "Go to the yak and her calf, in the pens."
   ],
   "city": true
  }

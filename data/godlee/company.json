@@ -1313,28 +1313,5 @@
   "down": [
    "grit"
   ]
- },
- {
-  "id": "batu",
-  "name": "Batu",
-  "role": "Post rider",
-  "row": "front",
-  "skills": [
-   "r.dash",
-   "r.orders"
-  ],
-  "job": "scout",
-  "look": "fm-batu",
-  "short": "Batu",
-  "when": {
-   "flag": "met.batu"
-  },
-  "arch": "rider",
-  "up": [
-   "finesse"
-  ],
-  "down": [
-   "might"
-  ]
  }
 ]
