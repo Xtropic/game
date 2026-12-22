@@ -1307,7 +1307,7 @@ export class ExploreScene implements Scene, StoryHost {
           ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
       if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
         const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
-        setTimeout(() => { const news = rivalNews(String(this.flags.stage ?? "")); const said = rival("before"); this.runner.run([...said.slice(0, -1), ...(news ? [{ say: t.rival!.who, text: news }] : []), ...said.slice(-1)]); wait(); }, 600);
+        setTimeout(() => { const news = t.needs ? rivalNews(String(this.flags.stage ?? "")) : ""; /* not at the first show: she has yet to say who she is */ const said = rival("before"); this.runner.run([...said.slice(0, -1), ...(news ? [{ say: t.rival!.who, text: news }] : []), ...said.slice(-1)]); wait(); }, 600);
       } else setTimeout(fight, i ? 600 : 200);
     };
     round(0);
@@ -1796,7 +1796,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (GODLEE) this.applyNames();
     if (this.namer.open) { if (!this.namer.update(inp)) this.settle = true; return; }
-    if (GODLEE && this.flags.stage === "g67" && !this.flags["tip.rings"] && this.flags["won.tourney.puddle-show"] && this.free()) { this.flags["tip.rings"] = true; const c = ringsClosing(this.flags); if (c) this.toast(`The Critter League: ${c}`); }
+    if (GODLEE && (this.flags.stage === "g64" || this.flags.stage === "g65") && !this.flags["tip.rings"] && this.flags["won.tourney.puddle-show"] && this.free()) { this.flags["tip.rings"] = true; const c = ringsClosing(this.flags); if (c) this.toast(`The Critter League: ${c}`); }
     if (GODLEE && !this.flags["tip.sniff"] && this.flags.stage !== "g1" && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
     if (GODLEE && this.nameQueue.length && !this.runner.busy && !this.dialog.open && !this.menu.open && this.game.scenes.top === this) this.askName(this.nameQueue.shift()!);
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }

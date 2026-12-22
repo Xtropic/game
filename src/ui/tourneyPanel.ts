@@ -9,6 +9,7 @@ import { critterName } from "../edition/critters";
 import { names, ringsClosing, cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
 import { sfx } from "../audio/music";
 import { GODLEE } from "../edition/edition";
+import { readable, safe, sofa } from "./safe";
 
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -22,6 +23,7 @@ export class TourneyPanel {
   private go: (t: Tourney, team: Kith[]) => void = () => {};
   private team: string[] = [];
   private i = 0;
+  private top = 0; // the first critter shown, when there are more than fit
   private msg = "";
   private w = 800;
   private h = 600;
@@ -29,7 +31,7 @@ export class TourneyPanel {
   constructor() { this.view.visible = false; }
   show(game: Game, id: string, w: number, h: number, away: (id: string) => boolean, go: (t: Tourney, team: Kith[]) => void): void {
     const t = tourney(id); if (!t) return;
-    this.game = game; this.t = t; this.away = away; this.go = go; this.w = w; this.h = h; this.i = 0; this.msg = ""; this.team = [];
+    this.game = game; this.t = t; this.away = away; this.go = go; this.w = w; this.h = h; this.i = this.top = 0; this.msg = ""; this.team = [];
     this.open = true; this.view.visible = true; sfx.bump(); this.draw();
   }
   close(): void { this.open = false; this.view.visible = false; this.view.removeChildren().forEach((c) => c.destroy({ children: true })); }
@@ -41,6 +43,7 @@ export class TourneyPanel {
     if (!this.open) return false;
     if (inp.wasPressed("menu") || inp.wasPressed("cancel")) { this.close(); return false; }
     const n = this.able().length + 1;
+    if (inp.wasPressed("up") || inp.wasPressed("down")) this.msg = ""; // a warning goes once he moves on
     if (inp.wasPressed("up")) this.i = (this.i + n - 1) % n;
     else if (inp.wasPressed("down")) this.i = (this.i + 1) % n;
     else if (inp.wasPressed("confirm")) this.pick(this.i);
@@ -65,6 +68,7 @@ export class TourneyPanel {
   }
 
   private text(s: string, x: number, y: number, size: number, fill: string, bold = false, wrap = 0): Text {
+    if (GODLEE) size = readable(size);
     const t = new Text({ text: s, style: { ...serif(size, fill, bold), ...(wrap ? { wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(size * 1.35) } : {}) } });
     t.x = Math.round(x); t.y = Math.round(y); this.view.addChild(t); return t;
   }
@@ -76,8 +80,8 @@ export class TourneyPanel {
 
   private draw(): void {
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const w = this.w, h = this.h, W = Math.min(760, w - 16), H = Math.min(h > w ? 900 : 560, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
-    const small = W < 560, fs = small ? (device.touch ? 14 : 13) : 15, t = this.t, g = this.game, f = g.flags;
+    const w = this.w, h = this.h, far = GODLEE && sofa() && w > h, m = safe(w, h), W = far ? Math.min(1000, w - 2 * m.x) : Math.min(760, w - 16), H = far ? Math.min(760, h - 2 * m.y) : Math.min(h > w ? 900 : 560, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const small = W < 560, fs = small ? (device.touch ? 14 : 13) : far ? 18 : 15, t = this.t, g = this.game, f = g.flags;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     this.text(t.name, x0 + 16, y0 + 12, fs + 6, "#fff4dc", true);
@@ -90,22 +94,32 @@ export class TourneyPanel {
     const closing = ringsClosing(f); if (closing) y += this.text(closing, x0 + 16, y - 4, fs - 1, "#b8e0a0", true, W - 32).height + 8;
     const able = this.able(), rowH = Math.max(fs + 20, device.touch ? 44 : 0), x = x0 + 14, lw = W - 28;
     if (!able.length) y += this.text(`None of your kith can enter: this event is for ${rankName(t.needs) === "Unranked" ? "kith with no rank yet" : `${rankName(t.needs)}-ranked kith`}.`, x + 4, y, fs - 1, "#e8b8a0", false, lw).height + 8;
-    able.forEach((k, i) => {
-      const on = i === this.i, inTeam = this.team.includes(k.id);
+    // only as many critters as fit: the row into the ring, the lesson and the footer always stay on the panel
+    const fy = y0 + H - (device.taps ? 48 : 42), lesson = GODLEE && able.length > 0 && !f["coach.League"], n = able.length;
+    const room = fy - 12 - y - rowH - (lesson ? Math.round(readable(fs) * 2.7) + 34 : 10), fits = Math.floor(room / rowH) >= n;
+    const shown = fits ? n : Math.max(1, Math.floor((room - fs - 14) / rowH));
+    if (this.i < n) this.top = Math.max(Math.min(this.top, this.i), this.i - shown + 1);
+    this.top = Math.max(0, Math.min(this.top, n - shown));
+    able.slice(this.top, this.top + shown).forEach((k, at) => {
+      const i = this.top + at, on = i === this.i, inTeam = this.team.includes(k.id);
       this.row(x, y, lw, rowH - 4, on, () => { this.i = i; this.pick(i); this.draw(); });
       this.text(`${inTeam ? "☑" : "☐"}  ${k.name}`, x + 10, y + 7, fs, on ? "#fff4dc" : "#e8dcc0", on);
       const r = this.text(`${critterName(k.species) ?? SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${rankName(kithRank(f, k.id))}`, 0, y + 8, fs - 2, "#a89a80"); r.x = x + lw - r.width - 10;
       y += rowH;
     });
+    if (!fits) {
+      const more = this.text(`${this.top + 1} to ${this.top + shown} of ${n}${device.taps ? " (tap for more)" : ""}`, x + 10, y + 3, fs - 2, "#a89a80");
+      more.eventMode = "static"; more.cursor = "pointer"; more.on("pointertap", () => { this.i = this.top = this.top + shown >= n ? 0 : this.top + shown; this.draw(); });
+      y += fs + 14;
+    }
     const go = able.length, on = this.i === go;
     this.row(x, y + 6, lw, rowH, on, () => { this.i = go; this.pick(go); if (this.open) this.draw(); });
     this.text(this.team.length ? `Into the ring with ${names(this.team.map((id) => g.kith[id]).filter(Boolean))} (${t.fee} coin)` : "Into the ring (choose kith first)", x + 10, y + 13, fs, on ? "#fff4dc" : "#e0c070", true);
-    if (GODLEE && able.length && !f["coach.League"]) { // the hands-on lesson the first time at a ring (Mathew 21 Dec)
+    if (lesson) { // the hands-on lesson the first time at a ring (Mathew 21 Dec)
       const tip = this.text(`Try it: ${this.team.length ? `now go down to Into the ring and press ${keyFor("confirm")} to fight!` : `pick a critter with Up and Down, and press ${keyFor("confirm")} to put it in your team.`}`, x + 12, y + rowH + 22, fs, "#fff4b0", true, lw - 24);
       const box = new Graphics().roundRect(x, y + rowH + 14, lw, tip.height + 16, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x, y + rowH + 14, lw, tip.height + 16, 8).stroke({ color: 0xffd860, width: 2 });
       this.view.removeChild(tip); this.view.addChild(box, tip);
     }
-    const fy = y0 + H - (device.taps ? 48 : 42);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     const alone = GODLEE && this.team.length === 1 && t.size > 1 ? `Only ${g.kith[this.team[0]]?.name}? This ring is much harder alone.` : "";
     if (this.msg || alone) this.text(this.msg || alone, x0 + 16, fy, fs, "#e8b8a0", false, W - (device.taps ? 140 : 32));

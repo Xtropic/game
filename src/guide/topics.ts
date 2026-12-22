@@ -97,17 +97,17 @@ const LULL_TOPICS: GuideTopic[] = [
     { head: "The pens", text: "Kith that aren't travelling stay in Thornwick's pens. On the Pens page, choose each one's feed, pen and work. Better pens offer more choices. Rest as its work lets a kith recover." },
     { head: "Breeding", text: "With a breeding wing, any two grown kith can be bred: one litter a day. Two of the same family give a foal of their own kind. Two from different families give a cross, a new kind of kith that is neither parent, and every pair of families has its own cross. Breed a cross with a kith of a third family and the foal can be another new kind again. A foal takes after both parents: their potential, some traits and moves, and temperament. A line bred true for generations grows stronger, and a better wing passes on more. Some kith have never been seen; they come only from the right pair in the right conditions." },
   ] },
-  { id: "training", group: "Kith", title: "Kith care and training", pages: [
+  { id: "training", group: "Kith", title: "Care and training", pages: [
     { head: "Energy and spirits", text: "Every kith has energy and spirits. Drills and hard pen work tire it; a rest day or a night in the pens brings energy back. Spirits rise with good sessions and time with you, and fall with poor ones. Low spirits make drills teach less." },
     { head: "Time together", text: "The first row on the Training page spends time with one kith: it raises its bond and spirits. Once a day." },
     { head: "Drills", text: "Each drill trains one attribute, and each is a short game you can play: press {confirm} on a drill to attend it, and the game's rules show before it starts. Or set it as the daily drill (Left and Right, or the Daily button), and the keeper runs it each day the kith has the energy. The keeper's best is Good; only a session you attend can be Great or Perfect. A first Perfect at a drill teaches the kith a new technique." },
     { head: "Take care", text: "Driving a tired kith through hard drills is a risk for some. A good keeper notices the signs first." },
   ] },
-  { id: "roads", group: "Kith", title: "Kith expeditions", pages: [
+  { id: "roads", group: "Kith", title: "Expeditions", pages: [
     { head: "Sending a kith off", text: "On the Roads page, a kith staying at Thornwick can be sent off with a drover on one expedition. Each has one goal: a rare fitting to bring back, or a technique to learn. It takes some days, and the kith is away meanwhile." },
     { head: "Coming home", text: "When it returns, the attribute named on the expedition is tested against how hard it is (the page shows the odds). Pass or fail, the kith gets better at it and gains experience. The goal itself is met only on a pass, and only the first time. A curious kith finds more." },
   ] },
-  { id: "tourney", group: "Kith", title: "Kith tournaments", pages: [
+  { id: "tourney", group: "Kith", title: "Tournaments", pages: [
     { head: "Ranks", text: "A kith's rank is earned only by winning an event: Unranked, Yearling, Terrace, Valley, Cloudline, Crown. Each event takes kith of the rank just below its own, so a kith climbs one rank per win." },
     { head: "Into the ring", text: "Choose up to two or three of your kith (the event says how many) and pay the fee. You don't fight: your kith do, round after round, and the health they lose carries from one round to the next. Lose a round and you're out. Win the final and every kith that went in takes the rank, with the purse and the prize. Winning an event again pays a smaller purse." },
   ] },
@@ -165,7 +165,7 @@ const GL_TOPICS: GuideTopic[] = [
   { id: "kithcall", group: "Battles", title: "Charlee and the team move", pages: [
     { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and once a fight he jumps in front of the blow that would knock Lee out." },
     { head: "Compatibility", text: "Everyone gets on best with one kind of critter. Fighting side by side adds more, and good friends hit harder. Only a favourite kind can become great friends (80% or more). See the ledger's Equip page." },
-    { head: "More critters, tougher fights", text: "Each equipped critter makes foes tougher: more health and harder hits. But time your presses well and your critters hit harder and help you block. Good timing wins!" },
+    { head: "More critters, tougher fights", text: "Each equipped critter makes foes tougher: more health and harder hits. But time your presses well and your critters hit harder and help you block. A missed press makes them weaker." },
     { head: "TEAM", text: "Good hits fill TEAM. At 40, your critter can do its big team move." },
     { head: "Sniff", text: "Out exploring, press X (or Q) and Charlee sniffs out treasure and hiding critters nearby." },
   ] },
@@ -190,8 +190,31 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Coin", more: true, text: "Fights give coin. So does each science question Lee gets right first time (a Brain Spark): 10 coin." },
     { head: "The wrench", more: true, text: "Traders upgrade it in order: Tuned, Turbo, then Master. At Master, pick a Gear Spinner (tougher) or a Spark Wrench (harder hits). Missed one? Later traders can do it too." },
     { head: "Council call", more: true, text: "Everyone on the Lantern Council can help, once a fight. Find the Council group with left and right, then pick who to call." },
-    { head: "Recruits", more: true, text: "Council members, friends Lee has helped and people he asks can all join the lighthouse. Menu > Party picks two friends to travel with Lee, and equips critters to him and to them." },
+    { head: "Recruits", more: true, text: "Council members, friends Lee has helped and people he asks can all join the lighthouse. Menu > Party picks who travels with Lee, and equips critters to him and to them." },
     { head: "The lighthouse works", more: true, text: "Nan's ledger by the cottage door builds things: a workshop, a watchtower, a training yard, a critter kennel, a council hall, a herb garden and Ami's dock. Each costs coin and needs enough recruits." },
+  ] },
+  // critters: God Lee's own short pages (the engine's long ones named another game's ranks and places)
+  { id: "wild", group: "Battles", title: "Wild critters", pages: [
+    { head: "Calming", text: "Whistle at a wild critter, and time the three notes. At 100% it's calm and stops fighting." },
+    { head: "Making friends", text: "Then offer it food. Every family of critters has a favourite. If it trusts Lee, it joins him." },
+  ] },
+  { id: "pens", group: "Kith", title: "Critter pens and breeding", pages: [
+    { head: "Pens", text: "Pick what each critter eats, where it sleeps and what it does. That shapes how it grows." },
+    { head: "Breeding", text: "Two critters of level 8 or more can have a baby, once a day. Then the parents go off to the wild meadows." },
+    { head: "Better babies", more: true, text: "The more its parents were trained, the more a baby can grow. Different families can make a new kind." },
+  ] },
+  { id: "training", group: "Kith", title: "Care and training", pages: [
+    { head: "Care", text: "Drills tire a critter out, and rest brings its energy back. Time together lifts its spirits, once a day." },
+    { head: "Drills", text: "Every drill is a short game. Play it well and the critter learns more." },
+    { head: "Daily drill", more: true, text: "Pick a daily drill and the keeper runs it. Only Lee's own drills can be Great or Perfect." },
+  ] },
+  { id: "roads", group: "Kith", title: "Expeditions", pages: [
+    { head: "Setting off", text: "Send a critter from the kennel on a trip. Each trip has a goal, takes a few days and shows the odds." },
+    { head: "Coming home", text: "Goal or no goal, it comes back stronger. Sometimes a wild critter follows it home." },
+  ] },
+  { id: "tourney", group: "Kith", title: "Tournaments", pages: [
+    { head: "Ranks", text: "Critters climb one rank at a time: Grub, Sprout, Flyer, Champion, Legend. Win a ring to go up." },
+    { head: "Into the ring", text: "Lee calls the moves from outside the ring. Critters stay hurt between rounds. Win them all for the prize." },
   ] },
   // the hands-on tutorials end on these (Nan's ledger, the Kingdom page, the army drill)
   { id: "thornwick", group: "Your company", title: "Nan's ledger", pages: [

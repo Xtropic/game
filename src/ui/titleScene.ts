@@ -59,14 +59,15 @@ export class TitleScene implements Scene {
   private gone = false;
   private go(fn: () => void): void { if (this.gone) return; this.gone = true; sfx.quest(); if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(fn, 0); }
 
-  private askLevel(fn: () => void): void { this.confirming = false; this.picking = fn; this.pick = settings.get("difficulty") === 0 ? 0 : 1; sfx.bump(); this.draw(); }
+  private askLevel(fn: () => void): void { this.confirming = false; this.picking = fn; this.pick = settings.get("difficulty"); sfx.bump(); this.draw(); }
 
   update(dt: number): void {
     if (!padState.used && typeof navigator !== "undefined" && [...(navigator.getGamepads?.() ?? [])].some((g) => !!g)) markPad();
     this.t += dt;
     const inp = this.game.input;
     if (this.picking) {
-      if (inp.wasPressed("up") || inp.wasPressed("down") || inp.wasPressed("left") || inp.wasPressed("right")) { this.pick = 1 - this.pick; sfx.bump(); }
+      if (inp.wasPressed("up") || inp.wasPressed("left")) { this.pick = (this.pick + 2) % 3; sfx.bump(); }
+      if (inp.wasPressed("down") || inp.wasPressed("right")) { this.pick = (this.pick + 1) % 3; sfx.bump(); }
       if (inp.wasPressed("confirm")) { settings.set("difficulty", this.pick); this.go(this.picking); return; }
       if (inp.wasPressed("cancel")) { this.picking = null; sfx.bump(); }
     } else if (this.confirming) {
@@ -103,15 +104,15 @@ export class TitleScene implements Scene {
     this.shade.clear().rect(0, 0, W, H).fill({ color: 0x0a0614, alpha: 0.22 });
     this.grad.x = 0; this.grad.y = 0; this.grad.width = W * 0.65; this.grad.height = H;
     if (device.tv && !padState.used) markPad(); // an Xbox is played with a controller: say A and B from the first screen
-    const s = Math.min(1, W / 1100);
-    const LV = [["STORY", "Gentle fights. Never get stuck."], ["NORMAL", "A real challenge!"]];
+    const s = this.picking ? Math.min(1, W / 1100, H / 700) : Math.min(1, W / 1100), top = this.picking ? H * 0.42 : H * 0.48; // three levels need the room
+    const LV = [["STORY", "Gentle fights. Never get stuck."], ["NORMAL", "A real challenge!"], ["HARD", "Tougher foes, with shields!"]];
     for (let k = 0; k < this.items.length; k++) {
       const it = this.items[k], o = this.options[k];
       if (this.picking) {
         const lv = LV[k]; it.visible = !!lv; if (!lv) continue;
         const on = k === this.pick;
         it.text = `${on ? "▶ " : "   "}${lv[0]}\n     ${lv[1]}`; it.style.fill = on ? "#ffd451" : "#fff4dc";
-        it.scale.set(s * 0.8); it.x = W * 0.07; it.y = H * 0.48 + 44 * s + k * 104 * s;
+        it.scale.set(s * 0.8); it.x = W * 0.07; it.y = top + 34 * s + k * 86 * s;
         continue;
       }
       it.visible = !!o && !this.confirming;
@@ -124,11 +125,11 @@ export class TitleScene implements Scene {
     }
     const ok = device.taps ? "Tap" : keyFor("confirm"), back = keyFor("cancel");
     this.hint.text = this.picking
-      ? `How hard should the fights be?${"\n".repeat(9)}You can change this any time: Menu > Settings > Difficulty.\n${ok}: choose     ${back}: go back`
+      ? `How hard should the fights be?${"\n".repeat(13)}You can change this any time: Menu > Settings > Difficulty.\n${ok}: choose     ${back}: go back`
       : this.confirming
       ? `Start a brand new game?\n${this.losing()}\n\n${ok}: yes, start again     ${back}: no, go back`
       : `${ok} to choose${this.game.saves.kept ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
     this.hint.scale.set(s);
-    this.hint.x = W * 0.07; this.hint.y = this.confirming || this.picking ? H * 0.48 : H * 0.48 + this.options.length * 64 * s + 16;
+    this.hint.x = W * 0.07; this.hint.y = this.confirming || this.picking ? top : H * 0.48 + this.options.length * 64 * s + 16;
   }
 }
