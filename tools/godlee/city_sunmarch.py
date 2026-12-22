@@ -54,6 +54,9 @@ H = {
     "starlodge": dict(w=4.2, H=2.3, wall=WHITE, roof="flat", door=TURQ, frame=None, win="wood", rows=1, band="tile", dp=.6),
     "inkmaker": dict(w=3.2, H=2.7, wall=ROSE, roof="step", door=BLUE, frame=None, win="slit", rows=2, awn=BLUE),
     "clockhouse": dict(w=4.2, H=2.5, wall=OCHRE, roof="dome", cap=BLUE, door=RED, frame="brick", win="glass", rows=2, band="zig"),
+    "translators": dict(w=5.2, H=2.4, wall=ROSE, roof="domes", cap=TURQ, door=BLUE, frame="tile", win="glass", rows=2, dp=.48),
+    "globes": dict(w=4.2, H=2.3, wall=CREAM, roof="vault", door=RED, frame="brick", win="glass", rows=1, band="tile", dp=.55),
+    "kites": dict(w=3.2, H=2.6, wall=OCHRE, roof="dome", cap=TURQ, door=GREEN, frame=None, win="wood", rows=2, dp=.42),
     # the Caravan Gate
     "stables": dict(w=5.2, H=1.9, wall=CLAY, roof="flat", door=WOOD, frame="brick", win="slit", rows=1, awn=(120, 140, 84), dp=.5),
     "cistern": dict(w=4.6, H=1.2, wall=SAND, roof="dome", cap=MUD, door=BLUE, frame="tile", win=None, rows=1, tw=[(.08, .9, 2.6), (.95, .9, 2.6)], dp=.5),
@@ -62,6 +65,13 @@ H = {
     "guards": dict(w=3.2, H=3.2, wall=CLAY, roof="step", door=BLUE, frame=None, win="slit", rows=2, band="zig"),
     "bakers2": dict(w=4.2, H=2.0, wall=HONEY, roof="domes", cap=MUD, door=WOOD, frame=None, win="glass", rows=1, awn=SAFF, dp=.35),
     "letters": dict(w=3.2, H=2.5, wall=CREAM, roof="dome", cap=GREEN, door=TURQ, frame="tile", win="glass", rows=2),
+}
+# plain houses whose doors are round the other side: they fill the streets
+FILL = {
+    "f1": dict(w=3.2, H=2.9, wall=SAND, roof="flat", win="wood", rows=2, tw=[(.6, .6, 1.7)]), "f2": dict(w=3.2, H=2.6, wall=CLAY, roof="dome", cap=MUD, win="slit", rows=2),
+    "f3": dict(w=3.2, H=3.2, wall=CREAM, roof="step", win="glass", rows=2, bal=1, tw=[(.3, .6, 1.5)]), "f4": dict(w=3.2, H=2.4, wall=OCHRE, roof="vault", win="wood", rows=1, band="zig"),
+    "f5": dict(w=3.2, H=2.8, wall=ROSE, roof="step", win="slit", rows=2, tw=[(.75, .6, 1.8)]), "f6": dict(w=3.2, H=2.5, wall=HONEY, roof="domes", cap=MUD, win="glass", rows=1, band="tile"),
+    "f7": dict(w=3.2, H=3.0, wall=WHITE, roof="flat", win="wood", rows=2, bal=1, tw=[(.25, .55, 2.0)]),
 }
 SR, SL = .15, .40  # how steeply the front and the side wall run back
 def side(o): return o.get("l", .27 * o["w"])
@@ -173,9 +183,10 @@ def art(A):
             if o.get("band"):
                 b = .26 * k; (tiles(f, 0, top, rw, top + b, b * .96), tiles(g, 0, top, lw, top + b, b * .96, ((30, 68, 122), (186, 180, 164), (44, 126, 132), (180, 138, 54)))) if o["band"] == "tile" else (zig(f, 0, top, rw, top + b, col), zig(g, 0, top, lw, top + b, dark(col, .78)))
             dw, dh = .62 * k, min(1.22 * k, hh * .62); dh = dh if rows == 1 or h > 2.4 else hh * .5
-            door(f, dx, hh, dw, dh, o["door"], o.get("frame"), col, k); ww, wh = .40 * k, .56 * k
+            door(f, dx, hh, dw, dh, o["door"], o.get("frame"), col, k) if "door" in o else None; ww, wh = .40 * k, .56 * k
             if o.get("win"):
                 clear = dw * .5 + (.30 * k if o.get("frame") else .1 * k) + ww * .75
+                if "door" not in o: clear = -1
                 for i in range(int(r / .95) + 1):
                     x = rw * (i + .5) / (int(r / .95) + 1)
                     if abs(x - dx) > clear: window(f, x, hh - .52 * k, ww, wh, o["win"], col)
@@ -225,7 +236,7 @@ def art(A):
                     x, y = X + t * rw, Y - t * SR * rw + 4; q.polygon([(x - 30, y - 52), (x + 30, y - 52), (x + 22, y), (x - 22, y)], fill=(178, 92, 58), outline=INK, width=5)
                     for j in range(9): a = -2.8 + j * .31; q.line((x, y - 50, x + math.cos(a) * 52, y - 60 + math.sin(a) * 62), fill=(74, 130, 70) if j % 2 else (106, 160, 84), width=11)
         return TW, TH, fn
-    for i, (name, o) in enumerate(H.items()): A.MADE["sm-" + name] = house(o, 11 + i * 13)
+    for i, (name, o) in enumerate({**H, **FILL}.items()): A.MADE["sm-" + name] = house(o, 11 + i * 13)
 
     def cyl(im, cx, y, R, h, flat, light=1.0):  # wraps a flat wall round a round tower
         a = np.asarray(flat).astype(np.float32); fh, fw = a.shape[:2]; R, h = int(R), int(h); xs = np.arange(-R, R); u = (np.arcsin(np.clip(xs / R, -1, 1)) / math.pi + .5) * (fw - 1); drop = (np.sqrt(np.clip(1 - (xs / R) ** 2, 0, 1)) * R * .20).astype(int); mx = int(R * .20) + 1
@@ -310,10 +321,6 @@ def art(A):
         for v in (0, 1): d.line([p(u / 20, v) for u in range(21)], fill=(*INK[:3], 230), width=7)
         for u in (0, 1): d.line([p(u, v / 8) for v in range(9)], fill=(*INK[:3], 230), width=7)
         for u, v in ((0, 0), (1, 0), (0, 1), (1, 1)): x, y = p(u, v); d.ellipse((x - 12, y - 12, x + 12, y + 12), fill=(150, 100, 58), outline=INK, width=4)
-
-    @T(2.4, 1.5)
-    def sm_light(im, d, k, _="1"):  # a pool of sun from a hole in the bazaar's roof
-        d.ellipse((.2 * k, .2 * k, 2.2 * k, 1.3 * k), fill=(255, 238, 170, 120)); m = im.getchannel("A").filter(ImageFilter.GaussianBlur(k * .09)); im.paste((255, 240, 176), (0, 0, *im.size)); im.putalpha(m)
 
     @T(2.8, 3.5)
     def sm_palm(im, d, k, seed="1"):
@@ -411,6 +418,18 @@ def art(A):
             A.rope(d, k, .1 * k, y * k, 3.45 * k, y * k, .06 * k)
             for i in range(5): x = .28 + i * .63; c = ((250, 244, 226), (244, 232, 202), (238, 240, 236))[(i + int(y * 2)) % 3]; shade(im, (x * k - 6, y * k, (x + .5) * k + 6, (y + .74) * k), c, lambda m: m.polygon([(x * k, (y + .05) * k), ((x + .5) * k, (y + .05) * k), ((x + .52) * k, (y + .68) * k), ((x - .01) * k, (y + .71) * k)], fill=255), .88, 1.04)
 
+    @T(4, 2.6)
+    def sm_rug(im, d, k, seed="1"):  # a carpet on the floor, to walk on
+        sd = int(seed); c, c2, c3, pale = A.CLOTH[sd % 7], A.CLOTH[(sd + 1) % 7], A.CLOTH[(sd + 3) % 7], (246, 228, 184)
+        for f in range(20): y = (.14 + f * .122) * k; d.line((.02 * k, y, 3.98 * k, y), fill=pale, width=7)
+        shade(im, (.1 * k, 0, 3.9 * k, 2.6 * k), c, lambda m: m.rectangle((.16 * k, .06 * k, 3.84 * k, 2.54 * k), fill=255), .86, 1.08); q = ImageDraw.Draw(im); B = lambda a: ((.16 + a) * k, (.06 + a) * k, (3.84 - a) * k, (2.54 - a) * k)
+        q.rectangle(B(.09), outline=pale, width=9); q.rectangle(B(.15), outline=c2, width=48); q.rectangle(B(.34), outline=pale, width=9)
+        for i in range(15): [q.polygon([((.36 + i * .234) * k, (y - .055) * k), ((.42 + i * .234) * k, y * k), ((.36 + i * .234) * k, (y + .055) * k), ((.30 + i * .234) * k, y * k)], fill=pale) for y in (.295, 2.305)]
+        for sx, sy, cc in ((1.02, .72, c2), (.84, .58, pale), (.64, .44, c3), (.36, .26, pale), (.18, .13, c2)): q.polygon([((2 + math.cos(a * math.pi / 8) * sx * (1 if a % 2 == 0 else .80)) * k, (1.3 + math.sin(a * math.pi / 8) * sy * (1 if a % 2 == 0 else .80)) * k) for a in range(16)], fill=cc)
+        for x, y in ((.86, .72), (3.14, .72), (.86, 1.88), (3.14, 1.88)): q.ellipse(((x - .13) * k, (y - .13) * k, (x + .13) * k, (y + .13) * k), fill=c3, outline=pale, width=8)
+    for w_ in range(5, 10):  # warm lamplight over a room's stone floor
+        for h_ in range(4, 9): A.MADE[f"sm-warm{w_}x{h_}"] = (w_, h_, lambda im, d, k, _=None: d.rectangle((0, 0, *im.size), fill=(244, 170, 92, 78)))
+
     def tent(c1, c2):
         def fn(im, d, k, _="1"):
             shade(im, (0, .3 * k, 4.6 * k, 3.3 * k), (236, 218, 180), lambda m: m.polygon([(.35 * k, 1.5 * k), (4.25 * k, 1.5 * k), (4.45 * k, 3.2 * k), (.15 * k, 3.2 * k)], fill=255), .7, 1.05); q = ImageDraw.Draw(im); n = 14
@@ -496,6 +515,9 @@ def wet(C, who, yes, no):
 def put(m, name, x, y, **k): return m.house("made/sm-" + name, x, y, int(H[name]["w"]), door=doorat(name), **k)
 
 
+def fill(m, name, x, y, deep=3): m.prop("made/sm-" + name, x, y, int(FILL[name]["w"]) + .1 if name in FILL else int(name[6]), deep=deep, solid=int(FILL[name]["w"]) if name in FILL else int(name[6]))
+
+
 def ways(C):
     """The gates from the old square (north, south and south-east; the story's own roads are left alone) and from the Garden (west and north)."""
     C.patch(SM, {**{(x, y): "trail" for x in (8, 9) for y in range(1, 8)}, (8, 0): "exit", (9, 0): "exit", **{(x, y): "trail" for x in (24, 25) for y in range(17, 21)}, (24, 21): "exit", (25, 21): "exit", **{(x, 18): "trail" for x in range(26, 31)}, (31, 18): "exit"})
@@ -510,36 +532,37 @@ def citywall(m, y, x0, x1, seed=1):
 
 
 def bazaar(C):
-    m = C.district(BZ, "The Grand Bazaar", start=(23, 5), fill="rock", edge="dunes", grade={"cobble": ((226, 176, 120), .8, 1.12), "path": ((226, 186, 130), .4, 1.05)}, shade=[(3, 16.9, 22, 20.2, .30), (26, 16.9, 45, 20.2, .30), (21.9, 5, 26.1, 26, .16)], quality=72)
+    m = C.district(BZ, "The Grand Bazaar", start=(23, 5), fill="rock", edge="dunes", grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((226, 176, 120), .8, 1.12), "path": ((226, 186, 130), .4, 1.05)}, shade=[(3, 16.9, 22, 21.5, .36), (26, 16.9, 45, 21.5, .36), (21.9, 5, 26.1, 26, .18)], quality=72)
     m.land(1, 4, 46, 32, "%", 1.2, 3); m.rect(3, 4, 44, 31, ":"); m.rect(23, 0, 24, 4, "."); m.rect(0, 17, 3, 18, "."); m.rect(44, 17, 47, 18, ".")
     m.exit([(23, 0)], SM, 24, 20, "up"); m.exit([(24, 0)], SM, 25, 20, "up"); m.exit([(0, 17)], LN, 1, 20, "right"); m.exit([(0, 18)], LN, 1, 21, "right"); m.exit([(47, 17)], CG, 1, 24, "right"); m.exit([(47, 18)], CG, 1, 25, "right")
     # the city wall, with a towered gate to the old square
     citywall(m, 4, 3, 20); citywall(m, 4, 27, 44, 2); m.rect(2, 4, 2, 16, "S"); m.rect(2, 19, 2, 32, "S"); m.rect(45, 4, 45, 16, "S"); m.rect(45, 19, 45, 32, "S"); citywall(m, 32, 3, 44, 3)
     m.prop("made/sm-round", 19.9, 5, 2.4, solid=0); m.prop("made/sm-round", 25.7, 5, 2.4, solid=0); [m.put(x, 5, "S") or m.covered.append([x, 5]) for x in (20, 21, 26, 27)]; m.hang("made/sm-arch", 21.6, 5, 4.8, 1.5)
+    for n, x, y in (("arcade3:1", 13, 9), ("arcade3:4", 19, 9), ("arcade4:3", 37, 9), ("arcade3:2", 8, 16), ("arcade3:6", 15, 16), ("arcade3:8", 31, 16), ("arcade3:5", 37, 16), ("arcade4:4", 7, 25), ("arcade3:3", 15, 25), ("arcade4:7", 18, 25), ("arcade3:9", 30, 25), ("arcade5:1", 37, 25)): fill(m, n, x, y)
     # shops along the top street
-    put(m, "carpethall", 3, 9, room="carpets"); put(m, "spicehouse", 10, 9, room="spices"); put(m, "kebab", 16, 9, knock=["*Smoke comes out of the keyhole. \"IT'S MEANT TO DO THAT!\" somebody shouts."])
-    put(m, "teahouse", 29, 9, room="teahouse"); put(m, "tailor", 36, 9, knock=["*A tailor pokes his head out. He measures Lee's nose, writes it down, and shuts the door."]); put(m, "potter", 41, 9, room="potter")
+    put(m, "carpethall", 3, 9, room="carpets"); put(m, "spicehouse", 9, 9, room="spices"); put(m, "kebab", 16, 9, knock=["*Smoke comes out of the keyhole. \"IT'S MEANT TO DO THAT!\" somebody shouts."])
+    put(m, "teahouse", 28, 9, room="teahouse"); put(m, "tailor", 33, 9, knock=["*A tailor pokes his head out. He measures Lee's nose, writes it down, and shuts the door."]); put(m, "potter", 41, 9, room="potter")
     # the covered lanes, crossing in the middle
-    put(m, "breadhouse", 4, 16, room="bread"); put(m, "slippers", 10, 16, knock=["*Hundreds of slippers, all lefts. A note: THE RIGHTS ARRIVE ON THURSDAY."]); put(m, "lampshop", 16, 16, knock=["*A lamp shop. Lee gives one lamp a rub, just in case. Nothing. He gives it one more. Still nothing."])
-    put(m, "sweets", 28, 16, knock=["*The sweet-maker is stretching a rope of toffee as long as the street. \"Can't stop!\" she shouts. \"If I stop, it wins!\""]); put(m, "scales", 34, 16, room="scales"); put(m, "coppers", 39, 16, room="coppers")
+    put(m, "breadhouse", 4, 16, room="bread"); put(m, "slippers", 11, 16, knock=["*Hundreds of slippers, all lefts. A note: THE RIGHTS ARRIVE ON THURSDAY."]); put(m, "lampshop", 18, 16, knock=["*A lamp shop. Lee gives one lamp a rub, just in case. Nothing. He gives it one more. Still nothing."])
+    put(m, "sweets", 27, 16, knock=["*The sweet-maker is stretching a rope of toffee as long as the street. \"Can't stop!\" she shouts. \"If I stop, it wins!\""]); put(m, "scales", 34, 16, room="scales"); put(m, "coppers", 40, 16, room="coppers")
     # the back streets
-    put(m, "melons", 4, 26, knock=["*Somebody inside is knocking on melons. Knock. Knock. \"Come in!\" says somebody else, every single time."]); put(m, "keys", 11, 26, knock=["*The key-maker's shop. Shut. He's locked himself out."])
-    put(m, "cushions", 29, 26, knock=["*WHUMP. Giggling. WHUMP. Somebody is testing the cushions very, very carefully."]); put(m, "nuts", 37, 26, knock=["*Pistachios, floor to ceiling. The door won't open. The pistachios are leaning on it."])
+    put(m, "melons", 3, 25, knock=["*Somebody inside is knocking on melons. Knock. Knock. \"Come in!\" says somebody else, every single time."]); put(m, "keys", 12, 25, knock=["*The key-maker's shop. Shut. He's locked himself out."])
+    put(m, "cushions", 26, 25, knock=["*WHUMP. Giggling. WHUMP. Somebody is testing the cushions very, very carefully."]); put(m, "nuts", 34, 25, knock=["*Pistachios, floor to ceiling. The door won't open. The pistachios are leaning on it."])
     for x, y, p in ((4, 20, "clanghammer/stall_coal|hue=35"), (7, 20, "cloudspire/cut_basketstall|hue=200"), (12, 20, "cloudspire/cut_teastall|hue=330,flip=1"), (15, 20, "clanghammer/stall_pots|hue=150"), (18, 20, "cloudspire/cut_basketstall|hue=60,flip=1"),
-                    (28, 20, "cloudspire/cut_basketstall|hue=280"), (31, 20, "clanghammer/stall_coal|hue=100,flip=1"), (36, 20, "clanghammer/stall_pots|hue=210,flip=1"), (39, 20, "cloudspire/cut_teastall|hue=140"), (42, 20, "cloudspire/cut_basketstall|hue=20,flip=1"),
-                    (16, 26, "cloudspire/cut_teastall|hue=200"), (41, 26, "clanghammer/stall_coal|hue=230,flip=1")): m.prop(p, x, y, 2.1, solid=2)
-    for x in (5, 9.4, 14, 18.4, 28, 32.4, 36.6, 41): m.prop("made/sm-light", x, 18, 2.4, solid=0)
+                    (28, 20, "cloudspire/cut_basketstall|hue=280"), (31, 20, "clanghammer/stall_coal|hue=100,flip=1"), (36, 20, "clanghammer/stall_pots|hue=210,flip=1"), (39, 20, "cloudspire/cut_teastall|hue=140"), (42, 20, "cloudspire/cut_basketstall|hue=20,flip=1"),): m.prop(p, x, y, 2.1, solid=2)
     for x, y in ((3, 14), (12, 14), (27, 14), (36, 14)): m.hang("made/bunting:1", x, y + 3, 5, 2.8)
     m.hang("made/sm-arch", 21.5, 14, 5, 1.6); m.hang("made/sm-arch:white", 21.5, 23, 5, 1.6)
     m.prop("made/sm-fountain", 22.6, 28, 2.8, solid=3, deep=2)
-    # the carpet yard, bottom left; the copper yard, bottom right
-    for x, y, s in ((4, 30, 1), (8, 30, 4), (12, 30, 2), (16, 30, 5)): m.prop(f"made/sm-rack:{s}", x, y, 3.3, solid=3)
-    m.prop("made/sm-rolls", 8, 11, 2.2); m.prop("made/sm-rolls:3", 19, 26, 2.2)
-    for x, y in ((30, 30), (34, 30), (38, 30)): m.prop("made/sm-copper", x, y, 2.6)
-    m.prop("made/spices", 14, 8, 2); m.prop("made/spices", 13, 12, 2); m.prop("made/sm-jars", 38, 12, 2.4, solid=2); m.prop("made/sm-sacks", 34, 12, 2.1); m.prop("made/crates", 42, 30, 2)
+    # the carpet yard, bottom left; the copper yard, bottom right: each behind a wall
+    for x0, x1, gaps in ((3, 20, (9, 10, 18)), (27, 44, (30, 38, 39))): [m.put(x, 28, "S") for x in range(x0, x1 + 1) if x not in gaps]
+    [m.put(x, y, "S") for x in (20, 27) for y in (29, 30)]
+    for x, y, s in ((3, 30, 1), (7, 30, 4), (11, 30, 2), (15, 30, 5)): m.prop(f"made/sm-rack:{s}", x, y, 3.3, solid=3)
+    m.prop("made/sm-rolls", 7, 12, 2.2); m.prop("made/sm-seat:4", 40, 12, 2.7)
+    for x, y in ((28, 30), (32, 30), (36, 30)): m.prop("made/sm-copper", x, y, 2.6)
+    m.prop("made/spices", 13, 12, 2); m.prop("made/sm-jars", 38, 12, 2.4, solid=2); m.prop("made/sm-sacks", 34, 12, 2.1); m.prop("made/crates", 41, 30, 2); m.rect(3, 31, 44, 31, "S")
     m.prop("made/sm-seat:1", 27, 12, 2.7); m.prop("made/sm-seat:0", 31, 12, 2.7)
-    for x, y in ((21, 12), (26, 12), (21, 25), (26, 25), (3, 28), (43, 28), (9, 14), (33, 14)): m.prop("made/sm-lamp", x, y, 1)
-    for x, y in ((8, 7), (34, 8), (39, 8), (15, 15), (33, 16), (38, 15), (9, 25), (35, 25)): m.prop("made/planter", x, y, 1)
+    for x, y in ((21, 12), (26, 12), (22, 26), (25, 26), (5, 11), (43, 26), (22, 15), (25, 15)): m.prop("made/sm-lamp", x, y, 1)
+    for x, y in ((8, 10), (36, 10), (14, 16), (33, 17), (11, 26), (33, 26), (22, 10), (25, 10)): m.prop("made/planter", x, y, 1)
 
     C.room("carpets", "The Carpet Hall", ["kkk__kkk", "________", "_s____s_", "________", "_s____s_", "________"]); C.room("spices", "The House of a Hundred Smells", ["kkkk_kk", "_______", "_ttt__x", "_______", "x_____x", "_______"])
     C.room("teahouse", "The Leaning Teapot", ["m_ckk__m", "________", "_t____t_", "________", "_t____t_", "________"]); C.room("potter", "The Potter's House", ["kk_kk_c", "_______", "_tt____", "_______", "k_____k", "_______"])
@@ -551,12 +574,12 @@ def bazaar(C):
     P("saffron", BZ, 15, 12, "sm-woman1", "Laleh the spice-seller", ["Smell this one. Cumin! Now this. Cinnamon! That's tree bark, all rolled up. You've been eating a tree.", "L:And this one?", "That's my foot powder. Put it back."])
     P("soupman", BZ, 17, 12, "sm-man6", "Karim, who sells soup", ["A man stood here sniffing my soup all day. So I said, \"Pay me for the smell!\"", "*Karim folds his arms.", "And the judge said, \"Fair enough.\" She rattled some coins in her hand. \"There. The sound of money, for the smell of soup.\"", "I've been thinking about it for nine years."])
     P("counter", BZ, 24, 16, "sm-elder1", "Grandfather Homayun, who sits in the middle", ["This spot has a name. It means \"four ways\". Sit here long enough, and everybody you know walks past.", "L:How long have you sat here?", "Since I was looking for my wife. She's over there. She knows where I am. We're both very happy."])
-    P("knots", BZ, 7, 28, "sm-gran2", "Bibi Mahin the carpet-mender", ["Knot, knot, knot, snip. One big carpet can have a million knots, every one tied by hand. This one's older than me.", "The mice made this hole in one night. It'll take me till spring. I don't hate mice. I just think about them a lot."])
-    P("carpetkid", BZ, 11, 28, "sm-kid2", "Sohrab, who is under a carpet", ["*A carpet is walking about by itself. It has feet.", "I'm looking for the flying one. You have to try them ALL. It's science."], warm=True)
-    P("tapper", BZ, 33, 28, "sm-man1", "Javad, who taps", ["*Tink tink tink. TONK. Tink tink tink. TONK.", "Every time you hit copper, it gets harder. Hit it too much and it cracks. So you warm it up, and it goes soft again.", "L:What are you making?", "WHAT?"])
-    P("melonman", BZ, 9, 27, "sm-man2", "Farhad the melon man", ["A ripe melon sounds deep. Like this. *Donk.* Not ripe? *Dink.*", "*Lee taps the melon. Donk. He taps Charlee. Charlee is not ripe."])
-    P("shopper", BZ, 41, 28, "sm-woman5", "Auntie Simin, with nine bags", ["I came out for one onion.", "*Lee looks at the nine bags.", "I forgot the onion."])
-    P("cat1", BZ, 30, 22, "sm-cat1", "A cat on nobody's cushion", ["*A cat is asleep on the best cushion in the bazaar. The price tag is on the cat."], warm=True)
+    P("knots", BZ, 6, 29, "sm-gran2", "Bibi Mahin the carpet-mender", ["Knot, knot, knot, snip. One big carpet can have a million knots, every one tied by hand. This one's older than me.", "The mice made this hole in one night. It'll take me till spring. I don't hate mice. I just think about them a lot."])
+    P("carpetkid", BZ, 17, 29, "sm-kid2", "Sohrab, who is under a carpet", ["*A carpet is walking about by itself. It has feet.", "I'm looking for the flying one. You have to try them ALL. It's science."], warm=True)
+    P("tapper", BZ, 34, 29, "sm-man1", "Javad, who taps", ["*Tink tink tink. TONK. Tink tink tink. TONK.", "Every time you hit copper, it gets harder. Hit it too much and it cracks. So you warm it up, and it goes soft again.", "L:What are you making?", "WHAT?"])
+    P("melonman", BZ, 7, 26, "sm-man2", "Farhad the melon man", ["A ripe melon sounds deep. Like this. *Donk.* Not ripe? *Dink.*", "*Lee taps the melon. Donk. He taps Charlee. Charlee is not ripe."])
+    P("shopper", BZ, 40, 27, "sm-woman5", "Auntie Simin, with nine bags", ["I came out for one onion.", "*Lee looks at the nine bags.", "I forgot the onion."])
+    P("cat1", BZ, 30, 26, "sm-cat1", "A cat on nobody's cushion", ["*A cat is asleep on the best cushion in the bazaar. The price tag is on the cat."], warm=True)
     P("carpetman", "in:carpets", 4, 1, "sm-man3", "Master Ardeshir of the Carpet Hall", ["Look closely. This whole carpet is a garden. See the four streams? The trees? The ducks?", "People who lived in the desert rolled up a garden and took it with them. Then, on a cold floor, in the winter: spring!", "L:That one's got a duck upside down.", "...I was hoping nobody would see that."])
     P("spicer", "in:spices", 4, 1, "sm-woman6", "Mother Anar of the hundred smells", ["Red, yellow, brown, green. This is pepper. This is turmeric. It dyes your fingers yellow for a week. This one's a secret."])
     P("teapourer", "in:teahouse", 5, 1, "sm-man5", "Uncle Teymur, who pours", ["The higher you pour it, the more it cools on the way down. Watch! *He lifts the pot up over his head.", "*It goes in the glass. Mostly. Charlee is now slightly tea.", "Put the sugar between your teeth, and drink the tea THROUGH it. Grown-ups will tell you not to. They all do it."])
@@ -574,16 +597,16 @@ def bazaar(C):
     F = C.find
     F("bzcorner", BZ, 3, 6, "*Behind the Carpet Hall is a gap just big enough for a boy and a dog. Somebody has been saving coins in an old slipper.", 40)
     F("bzpots", BZ, 44, 5, "*Round the back of the potter's house are all the pots that went wrong. In the wonkiest one of all: rose sherbet, still cold.", "sherbet")
-    F("bzwall", BZ, 27, 7, "*Between the tower and the tea house, someone has left a chest, and gone off and forgotten which tower.", 45, "sm-chest", "A forgotten chest")
-    F("bzyard", BZ, 20, 30, "*Under the last carpet on the last rack, where nobody ever looks: a purse with a very old knot in it.", 35)
-    F("bzcopper", BZ, 44, 31, "*A copper pot is lying in the corner, upside down. Lee lifts it up. Six stuffed dates and one very surprised beetle.", "dates")
-    F("bzpipe", BZ, 3, 23, "*A dead end. But the bricks at the end are loose, and behind the bricks is a tin of honey salve, and a note: FOR WHOEVER GETS LOST.", "salve")
+    F("bzwall", BZ, 26, 7, "*Between the tower and the tea house, someone has left a chest, and gone off and forgotten which tower.", 45, "sm-chest", "A forgotten chest")
+    F("bzyard", BZ, 19, 30, "*Under the last carpet on the last rack, where nobody ever looks: a purse with a very old knot in it.", 35)
+    F("bzcopper", BZ, 44, 30, "*A copper pot is lying in the corner, upside down. Lee lifts it up. Six stuffed dates and one very surprised beetle.", "dates")
+    F("bzpipe", BZ, 3, 21, "*A dead end. But the bricks at the end are loose, and behind the bricks is a tin of honey salve, and a note: FOR WHOEVER GETS LOST.", "salve")
     F("bzpots2", "in:potter", 5, 4, "*On the bottom shelf, inside a jug shaped like a cow: a little pile of coins. The cow looks relieved.", 20)
     C.wild(BZ, "sand", 13, ["sand-brineback", "dune-strider"], "gl-spar6")
 
 
 def lanes(C):
-    m = C.district(LN, "The Lanes of the Wind Towers", start=(23, 31), fill="rock", edge="dunes", grade={"cobble": ((236, 206, 158), .8, 1.2), "path": ((230, 192, 140), .4, 1.05)}, shade=[(2, 19.8, 46, 22, .10)], quality=72)
+    m = C.district(LN, "The Lanes of the Wind Towers", start=(23, 31), fill="rock", edge="dunes", grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((240, 200, 150), .85, 1.08), "path": ((230, 192, 140), .4, 1.05)}, shade=[(2, 9.9, 46, 12, .20), (2, 19.6, 46, 22, .22), (22, 22, 26, 31, .20), (9, 13, 15, 19.6, .12), (33, 13, 38, 19.6, .12), (2, 4, 46, 6.5, .22)], quality=72)
     m.rect(2, 5, 45, 31, ":"); m.rect(23, 31, 24, 33, "."); m.rect(0, 20, 3, 21, "."); m.rect(44, 20, 47, 21, "."); m.rect(44, 10, 47, 11, ".")
     m.exit([(23, 33)], SM, 8, 1); m.exit([(24, 33)], SM, 9, 1); m.exit([(0, 20)], BZ, 1, 17, "right"); m.exit([(0, 21)], BZ, 1, 18, "right"); m.exit([(47, 20)], GD, 1, 14, "right"); m.exit([(47, 21)], GD, 1, 15, "right"); m.exit([(47, 10)], OB, 1, 8, "right"); m.exit([(47, 11)], OB, 1, 9, "right")
     # walls first: courtyards that open one into another, each by a single gap
@@ -593,9 +616,10 @@ def lanes(C):
     V(8, 12, 19, 13); V(15, 12, 19, 17, 18); V(32, 12, 19, 13); V(38, 14, 19, 17)
     E(12, 2, 14, 11, 12); E(12, 16, 31, 23, 24); E(12, 33, 45, 42)
     E(22, 2, 21, 6, 17); E(22, 26, 45, 30, 41); V(12, 23, 31, 30); V(35, 23, 31, 24); V(21, 23, 31, 28); V(26, 23, 31, 25)
-    [E(9, a, b) for a, b in ((12, 13), (18, 20), (32, 33), (37, 38))]; V(24, 5, 6)  # the back lane behind the top houses has only three ways in
-    put(m, "cats", 3, 9, room="cats"); put(m, "tall1", 9, 9, knock=["*Somebody very high up shouts, \"WHO IS IT?\" By the time Lee has answered, they've forgotten the question."]); put(m, "twins", 14, 9, knock=["*Two doors in one. \"Not here, try next door!\" says a voice. \"Not HERE, try next door!\" says exactly the same voice."])
-    put(m, "badgir", 21, 9, room="badgir"); put(m, "rosehouse", 28, 9, room="rose"); put(m, "leaning", 34, 9, knock=["*The house leans a bit. The man at the window leans the other way, to help."]); put(m, "quiet", 39, 9, knock=["*Shh. A sign says: EVERYBODY SLEEPS AT NOON. Then, underneath: EVEN YOU."])
+    V(24, 5, 6)  # the back lane behind the top houses has only three ways in
+    for n, x, y in (("f1", 11, 9), ("f2", 18, 9), ("f3", 31, 9), ("f4", 41, 9), ("f5", 9, 28), ("f6", 32, 28), ("f7", 42, 28)): fill(m, n, x, y)
+    put(m, "cats", 3, 9, room="cats"); put(m, "tall1", 8, 9, knock=["*Somebody very high up shouts, \"WHO IS IT?\" By the time Lee has answered, they've forgotten the question."]); put(m, "twins", 14, 9, knock=["*Two doors in one. \"Not here, try next door!\" says a voice. \"Not HERE, try next door!\" says exactly the same voice."])
+    put(m, "badgir", 21, 9, room="badgir"); put(m, "rosehouse", 27, 9, room="rose"); put(m, "leaning", 34, 9, knock=["*The house leans a bit. The man at the window leans the other way, to help."]); put(m, "quiet", 37, 9, knock=["*Shh. A sign says: EVERYBODY SLEEPS AT NOON. Then, underneath: EVEN YOU."])
     put(m, "granny", 3, 18, room="granny"); put(m, "chess", 10, 18, room="chess"); put(m, "tall2", 34, 18, knock=["*A basket comes down on a rope. There's a note in it. ONE LEMON PLEASE. The basket goes back up, disappointed."]); put(m, "poet", 40, 18, room="poet")
     put(m, "bath", 4, 28, room="bath"); put(m, "music", 15, 28, room="music"); put(m, "weaver", 28, 28, knock=["*Clack, swish. Clack, swish. The weaver has run out of blue. He's not happy. He's making it a sunset instead."]); put(m, "sleepers", 38, 28, knock=["*Lee can hear three different kinds of snoring. It's nearly a tune."])
     # the Court of the Four Winds, in the middle
@@ -608,20 +632,21 @@ def lanes(C):
     for x, y in ((22, 21), (25, 25), (22, 29), (19, 11), (32, 11), (3, 11), (43, 21), (13, 21), (33, 21), (9, 25)): m.prop("made/sm-lamp", x, y, 1)
     for x, y in ((9, 14), (13, 15), (26, 14), (34, 14), (45, 14), (13, 24), (27, 24), (45, 28), (3, 24), (18, 14), (28, 14)): m.prop("made/planter", x, y, 1)
     m.hang("made/sm-arch", 21.1, 22, 5, 1.4); m.hang("made/sm-arch:white", 21.1, 30, 5, 1.4); m.hang("made/washing:21", 2.6, 13, 5, 1.9); m.hang("made/washing:22", 39.6, 23, 5, 1.7); m.hang("made/washing:23", 27, 24, 4.6, 1.8); m.hang("made/bunting:1", 21.6, 13, 5, 2.4); m.hang("made/washing:24", 33.5, 12, 4.4, 1.8)
+    for x, y, w in ((22.2, 12, 3.6), (10.2, 12, 3.6), (41.5, 12, 2), (5.5, 22, 2), (16.5, 22, 2), (29.5, 22, 2), (40.5, 22, 2)): m.hang("made/sm-arch", x, y, w, -.05)
 
     C.room("cats", "The House of Too Many Cats", ["b_kk_b", "______", "_t__y_", "______", "m____m", "______"]); C.room("badgir", "Under the Wind Tower", ["m_kwk_m", "_______", "_______", "tt___tt", "_______", "_______"])
     C.room("rose", "The Rosewater House", ["cc_kkk", "______", "_mm_mm", "______", "x_____", "______"]); C.room("granny", "Bibi Gol's Kitchen", ["ck_kk", "_____", "_tt__", "_____", "b____", "_____"]); C.room("chess", "The Chess Room", ["__kk__", "_t__t_", "______", "_t__t_", "______", "______"])
-    C.room("poet", "The Poet's House", ["kkk_b", "_____", "_t__m", "_____", "_____"]); C.room("bath", "The Bath-house of Stars", ["m_www_m", "_______", "__www__", "_______", "b_____b", "_______"]); C.room("music", "The House That Hums", ["k__kk_", "______", "_t___x", "______", "______"])
+    C.room("poet", "The Poet's House", ["kkk_b", "_____", "_t__m", "_____", "_____"]); C.room("bath", "The Bath-house of Stars", ["m_www_m", "__www__", "__www__", "_______", "b_____b", "_______"]); C.room("music", "The House That Hums", ["k__kk_", "______", "_t___x", "______", "______"])
 
     P = C.person
     P("shade", LN, 19, 19, "sm-elder2", "Uncle Siavash, who moves his chair", ["I've moved this chair eleven times today. I follow the shade.", "L:Doesn't the shade ever stop?", "Never. It thinks it's running away. But look: it always comes back in the morning."])
     P("lost", LN, 23, 26, "sm-man2", "A man with a map, upside down", ["I came here to buy a spoon. That was on Monday.", "The lanes twist on purpose, you know. Hot wind can't run round corners. It gives up.", "L:Straight on, through the arch, and you're out.", "Oh! But I've made so many friends."])
-    P("windgirl", LN, 24, 11, "sm-kid4", "Niloufar, watching the towers", ["See the tall slots? The wind goes in at the top and falls down inside. My nose is always the first to know.", "If there's no wind, the hot air inside floats UP and out, and pulls cool air in at the bottom. So it works even when it isn't working!"], warm=True)
-    P("sweeper", LN, 36, 11, "sm-woman5", "Tahmineh, who sweeps up the desert", ["Every day the desert comes in. Every day I put it out again.", "Sand is only rocks that got tired. Tiny bits of quartz, mostly. The same stuff that's in a crystal."])
+    P("windgirl", LN, 27, 11, "sm-kid4", "Niloufar, watching the towers", ["See the tall slots? The wind goes in at the top and falls down inside. My nose is always the first to know.", "If there's no wind, the hot air inside floats UP and out, and pulls cool air in at the bottom. So it works even when it isn't working!"], warm=True)
+    P("sweeper", LN, 39, 11, "sm-woman5", "Tahmineh, who sweeps up the desert", ["Every day the desert comes in. Every day I put it out again.", "Sand is only rocks that got tired. Tiny bits of quartz, mostly. The same stuff that's in a crystal."])
     P("hide1", LN, 14, 16, "sm-kid3", "Parviz, counting", ["Ninety-eight. Ninety-nine. A hundred! Coming, ready or not!", "*He opens his eyes, and looks at Lee.", "Found you! ...Were you playing? You were REALLY good."], warm=True)
     P("hide2", LN, 44, 30, "sm-kid1", "Mina, hiding", ["Shhh. I've been hiding since breakfast. I'm winning.", "L:I think he's looking for you.", "I KNOW. I can see him from here. He's walked past nine times."], warm=True)
     P("lemon", LN, 33, 20, "sm-woman2", "Soraya, who lives opposite", ["That basket comes down every day and asks for a lemon. So yesterday I gave it a lemon.", "Today it came down and said, THANK YOU. NOW I NEED TWO."])
-    P("courtgran", LN, 27, 19, "sm-gran1", "Bibi Touba, sitting down", ["Lean in, I'll tell you a secret. A house here is plain on the outside. All the pretty bits are INSIDE, round the courtyard.", "People should be like that too. And some of them are."])
+    P("courtgran", LN, 28, 19, "sm-gran1", "Bibi Touba, sitting down", ["Lean in, I'll tell you a secret. A house here is plain on the outside. All the pretty bits are INSIDE, round the courtyard.", "People should be like that too. And some of them are."])
     P("cat2", LN, 11, 13, "sm-cat2", "A cat in a patch of sun", ["*This cat is asleep. It opens one eye, sees Charlee, and closes it again. Not worth it."], warm=True)
     P("cat3", LN, 5, 24, "sm-cat3", "A cat with an appointment", ["*The cat is waiting outside the bath-house. Cats hate water. This one seems to have forgotten."], warm=True)
     P("mending", LN, 32, 29, "sm-man1", "Kamran, up to his elbows in mud", ["Mud, water and chopped straw. That's a wall, that is. The straw holds it together so it doesn't crack.", "Every spring we put a new coat on. The houses round here have been getting dressed for hundreds of years."])
@@ -640,7 +665,7 @@ def lanes(C):
     C.thing("pool", LN, 20, 16, "The pool of the Four Winds", [C.G["iff"]({"flag": "glQanat"}, C.lines(None, ["*The pool is full, and very still. When the wind comes over the water, it comes out cooler. The whole courtyard is breathing."]), C.lines(None, ["*There's only a hand's depth left in the pool. Somebody has put up a sign: FOR THE BIRDS."]))])
     F = C.find
     F("lnback", LN, 13, 6, "*Behind the houses is a lane that isn't on any map. In it is a chest that isn't in any house.", 50, "sm-chest", "A chest that isn't on the map")
-    F("lnroof", LN, 27, 6, "*Something fell off a roof last night, when everyone was sleeping up there to keep cool. It's a cushion with a pocket. In the pocket: coins.", 40)
+    F("lnroof", LN, 30, 6, "*Something fell off a roof last night, when everyone was sleeping up there to keep cool. It's a cushion with a pocket. In the pocket: coins.", 40)
     F("lncat", LN, 2, 18, "*A cat was sitting on something shiny. The cat has gone for lunch.", 25)
     F("lnyard", LN, 13, 31, "*The smallest courtyard in the city. There's just room for one boy, one dog, and one jar of rose salve.", "salve")
     F("lnwell", LN, 36, 30, "*A dead end, with a painted door on it. Not a real door. Somebody painted it for a joke, and hid a purse behind the painted doormat.", 45)
@@ -651,12 +676,14 @@ def lanes(C):
 
 
 def stars(C):
-    m = C.district(OB, "The Observatory Quarter", start=(23, 31), fill="rock", edge="dunes", grade={"cobble": ((226, 216, 196), .8, 1.18), "path": ((232, 206, 160), .5, 1.1), "grass": ((116, 156, 84), .3, 1.05)}, quality=72)
+    m = C.district(OB, "The Observatory Quarter", start=(23, 31), fill="rock", edge="dunes", grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((226, 216, 196), .8, 1.18), "path": ((232, 206, 160), .5, 1.1), "grass": ((116, 156, 84), .3, 1.05)}, quality=72)
     m.land(1, 1, 46, 32, "%", 1.2, 9); m.rect(2, 3, 45, 31, "%"); m.rect(3, 15, 44, 23, ":"); m.rect(22, 24, 25, 33, ":"); m.rect(0, 8, 14, 9, "."); m.rect(13, 8, 14, 15, "."); m.rect(3, 29, 44, 30, "."); m.rect(44, 26, 47, 27, "."); m.rect(43, 16, 44, 30, "."); m.rect(16, 15, 31, 15, ":")
     m.exit([(23, 33)], GD, 22, 1); m.exit([(24, 33)], GD, 23, 1); m.exit([(0, 8)], LN, 46, 10, "left"); m.exit([(0, 9)], LN, 46, 11, "left"); m.exit([(47, 26)], CG, 30, 1); m.exit([(47, 27)], CG, 31, 1)
     # the great observatory and its scholars' houses
-    m.house("made/sm-observatory", 20, 14, 7, door=.5, deep=5, room="observatory"); put(m, "library", 5, 14, room="library"); put(m, "school", 38, 14, room="school"); put(m, "clockhouse", 31, 12, knock=["*Tick. Drip. Tick. Drip. It's a clock that runs on water. \"It's never late!\" says somebody. \"But it does get a bit damp.\""])
-    put(m, "papermill", 4, 28, room="paper"); put(m, "inkmaker", 12, 28, knock=["*A hand comes out of the letter box. It is completely blue. It waves."]); put(m, "lens", 29, 28, room="lens"); put(m, "starlodge", 36, 28, knock=["*It's the middle of the day, so all the star-gazers are in bed. A sign says: PLEASE KNOCK AFTER DARK."])
+    m.house("made/sm-observatory", 20, 14, 7, door=.5, deep=5, room="observatory"); put(m, "library", 5, 14, room="library"); put(m, "school", 38, 14, room="school"); put(m, "clockhouse", 29, 14, knock=["*Tick. Drip. Tick. Drip. It's a clock that runs on water. \"It's never late!\" says somebody. \"But it does get a bit damp.\""])
+    put(m, "papermill", 4, 28, room="paper"); put(m, "inkmaker", 12, 28, knock=["*A hand comes out of the letter box. It is completely blue. It waves."]); put(m, "lens", 28, 28, room="lens"); put(m, "starlodge", 36, 28, knock=["*It's the middle of the day, so all the star-gazers are in bed. A sign says: PLEASE KNOCK AFTER DARK."])
+    put(m, "translators", 4, 6, knock=["*Four people are reading one book out loud, in four languages, at the same time. They all get to the joke together."]); put(m, "globes", 32, 28, knock=["*Globes, big and small. \"The world is ROUND,\" says somebody. \"So it keeps rolling off my desk.\""]); put(m, "kites", 16, 28, knock=["*A kite-maker's. Lee knocks. Something goes RRRIP. \"...Come back tomorrow,\" says a very small voice."])
+    for n, x, y in (("arcade4:3", 33, 14), ("arcade3:6", 16, 14), ("f3", 10, 6), ("f6", 13, 6)): fill(m, n, x, y)
     # the sundial in the square, with its three shadow stones, and gardens in straight lines
     m.prop("made/sm-sundial", 21.2, 20, 5.6, solid=6, deep=2)
     m.rect(5, 18, 14, 22, ","); m.rect(33, 18, 41, 22, ","); m.rect(5, 20, 14, 20, "-"); m.rect(33, 20, 41, 20, "-"); m.rect(9, 18, 10, 22, ":"); m.rect(37, 18, 37, 22, ":")
@@ -667,20 +694,20 @@ def stars(C):
     for x, y, s in ((6, 19, 1), (12, 19, 2), (39, 22, 3), (34, 19, 1)): m.prop(f"made/sm-pome:{s}", x, y, 2.1, solid=2)
     m.prop("made/sm-rings", 17, 17, 1.9, solid=2); m.prop("made/sm-rings", 28.1, 17, 1.9, solid=2)
     for x in (8, 13): m.prop("made/sm-paper", x, 31, 3.5, solid=4)
-    m.prop("made/sm-jars", 9, 27, 2.4, solid=2); m.prop("made/sm-seat:1", 33, 31, 2.7); m.prop("made/sm-seat:5", 28, 31, 2.7); m.prop("made/crates", 16, 28, 2); m.prop("made/crates", 40, 31, 2)
-    for x, y in ((21, 24), (26, 24), (21, 29), (26, 29), (18, 21), (29, 22), (12, 10), (15, 12)): m.prop("made/sm-lamp", x, y, 1)
+    m.prop("made/sm-jars", 9, 27, 2.4, solid=2); m.prop("made/sm-seat:1", 33, 31, 2.7); m.prop("made/sm-seat:5", 28, 31, 2.7); m.prop("made/crates", 40, 31, 2)
+    for x, y in ((21, 24), (26, 24), (21, 29), (26, 29), (18, 21), (29, 22), (12, 10), (12, 14)): m.prop("made/sm-lamp", x, y, 1)
     # the star terrace: up the steps, top right, for looking at the sky
     m.rect(33, 3, 45, 6, ":"); m.wall(33, 7, 45, 7); m.rect(32, 3, 32, 7, "S"); m.stairs(40, 7, 41, 7); m.prop("made/sm-rings", 36, 5, 1.8, solid=2); m.prop("made/sm-seat:0", 42, 4, 2.7); m.prop("made/sm-lamp", 34, 4, 1); m.prop("made/sm-lamp", 39, 4, 1)
     # and rough ground behind, with palms
-    for x, y, s in ((3, 5, 1), (8, 4, 2), (15, 5, 3), (18, 4, 1), (28, 4, 2), (29, 8, 3), (3, 12, 2), (17, 10, 3), (45, 22, 1), (2, 26, 2), (18, 30, 1)): m.prop(f"made/sm-palm:{s}", x - .9, y, 2.8, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
-    m.dots("R", (6, 6), (12, 4), (19, 7), (30, 6), (45, 12))
+    for x, y, s in ((2, 6, 1), (18, 5, 1), (21, 5, 3), (27, 5, 2), (30, 8, 3), (3, 12, 2), (17, 9, 3), (45, 22, 1), (2, 26, 2), (44, 9, 1)): m.prop(f"made/sm-palm:{s}", x - .9, y, 2.8, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
+    m.dots("R", (24, 4), (30, 5), (45, 12)); m.rect(32, 9, 43, 11, ","); m.prop("made/sm-pool", 35, 11, 4.2, solid=4, deep=2); m.prop("made/sm-pome:2", 32, 11, 2.1, solid=2); m.prop("made/sm-pome:3", 41, 11, 2.1, solid=2); m.dots("m", (34, 9), (40, 9), (33, 9))  # the scholars' own little garden
 
     C.room("observatory", "Inside the Observatory", ["k_kkkkk_k", "_________", "__t___t__", "_________", "_________", "t_______t", "_________", "_________"]); C.room("library", "The House of Borrowed Books", ["kkkk_kkkk", "_________", "_tt___tt_", "_________", "kk_____kk", "_________", "_________"])
     C.room("school", "The School of the Missing Thing", ["kk___kk", "_______", "_t_t_t_", "_______", "_t_t_t_", "_______"]); C.room("paper", "The Paper Makers", ["ww_kk_c", "_______", "_tt__x_", "_______", "x_____x", "_______"]); C.room("lens", "The Bent-Light Workshop", ["kk_kk", "_____", "_tt__", "_____", "x____"])
 
     P = C.person
     P("mahvash", "in:observatory", 4, 2, "sm-woman3", "Mahvash, Mistress of the Stars", ["Shh. The stars are asleep. They're up all night, you know."])
-    P("starclerk", "in:observatory", 7, 4, "sm-man5", "Kourosh, who writes down stars", ["One thousand and twenty-two. I've drawn every star you can see from the roof, and how bright it is.", "This smudge isn't a star. It's a little cloud. We don't know what it is yet.", "L:I do! That's a galaxy. It's MILLIONS of stars, really far away.", "*Kourosh sits down on the floor for a bit."])
+    P("starclerk", "in:observatory", 7, 4, "sm-man5", "Kourosh, who writes down stars", ["One thousand and twenty-two. I've drawn every star you can see from the roof, and how bright it is.", "This smudge isn't a star. It's a little cloud. We don't know what it is yet.", "L:I do! That's a galaxy. It's BILLIONS of stars, really, really far away.", "*Kourosh sits down on the floor for a bit."])
     P("librarian", "in:library", 4, 1, "sm-gran1", "Khanom Dana, who minds the books", ["We send people all over the world to borrow books. Then we copy them out, in our own words, and send them back.", "That's how a good idea stays alive. You pass it on. Like a cold. But better."])
     P("reader", "in:library", 7, 3, "sm-kid2", "Omid, who has read the end first", ["Don't tell anyone, but I always read the last page first. In THIS one, they find it in the well."], warm=True)
     P("teacher", "in:school", 3, 1, "sm-woman4", "Mistress Farzaneh, who teaches numbers", ["When we don't know a number, we just call it \"the Thing\". Then we chase it till it's got nowhere to hide."])
@@ -691,7 +718,7 @@ def stars(C):
     P("gazer", OB, 38, 5, "sm-woman2", "Parvaneh, on the star terrace", ["Do you know the stars called Aldebaran, and Altair, and Deneb? Those are OUR words. \"The follower.\" \"The flying one.\" \"The tail.\"", "People here looked up, and gave them names, and the names went all round the world."])
     P("sleeper", OB, 44, 5, "sm-man6", "A star-gazer, fast asleep", ["*He's fast asleep with a telescope-shaped thing under his arm. It's a rolling pin. It has been a very long night."])
     P("dryer", OB, 12, 30, "sm-woman5", "Nargol, hanging up paper", ["Don't sneeze! That's two hundred pages. If the wind gets up, the whole city gets a letter with nothing in it.", "When it's dry, I rub each one with a smooth stone till it shines. Then the pen slides."])
-    P("gardener2", OB, 13, 19, "sm-elder3", "Baba Rahim, who waters in straight lines", ["Straight lines, four corners, one stream in the middle. If you're lost in the desert, it's nice to come home to something tidy."])
+    P("gardener2", OB, 10, 19, "sm-elder3", "Baba Rahim, who waters in straight lines", ["Straight lines, four corners, one stream in the middle. If you're lost in the desert, it's nice to come home to something tidy."])
     P("arguer1", OB, 18, 23, "sm-gran2", "A scholar", ["The earth is a ball! When there's an eclipse, its shadow on the moon is always round.", "And we've measured how big it is. With a mountain, a sunny day and some very careful sums."])
     P("arguer2", OB, 19, 23, "sm-man2", "Another scholar", ["I AGREE with her. I just like shouting."])
     P("bird", OB, 35, 30, "sm-kid4", "Shirin, folding", ["I'm folding a hundred birds. This is a hundred and four. I can't stop."], warm=True)
@@ -707,7 +734,7 @@ def stars(C):
             said("*Nothing. The first stone goes dark again. It isn't evening yet.") + [sett(**{f + ".1": False, f + ".2": False})])])]); C.finds.append(f + ".done")
     F = C.find
     F("obback", OB, 23, 6, "*Right round the back of the observatory, somebody has dropped a whole week's pocket money. They must have been looking up.", 45)
-    F("obpalms", OB, 5, 4, "*Three palms, one rock, and under the rock, a chest. Whoever hid it drew an X on it. Then they drew an arrow pointing at the X. Subtle.", 55, "sm-chest", "A chest with an X on it")
+    F("obpalms", OB, 7, 3, "*Behind the translators' house is a rock, and under the rock, a chest. Whoever hid it drew an X on it. Then they drew an arrow pointing at the X. Subtle.", 55, "sm-chest", "A chest with an X on it")
     F("obterrace", OB, 45, 3, "*The highest corner of the star terrace. Somebody left their midnight snack. Pebble bread, wrapped in a star map.", "pebblebread")
     F("obpaper", OB, 17, 31, "*Behind the drying paper, a page has blown off. It says: DEAR FINDER, HAVE THESE. SIGNED, THE WIND.", 30)
     F("obgarden", OB, 41, 21, "*In the far corner of the garden, where the bees go, is a honey salve. The bees seem very proud of it.", "salve")
@@ -716,41 +743,43 @@ def stars(C):
 
 
 def gate(C):
-    m = C.district(CG, "The Caravan Gate", start=(4, 11), fill="rock", edge="dunes", grade={"path": ((222, 180, 122), .5, .98), "cobble": ((214, 178, 128), .8, 1.05), "grass": ((150, 160, 80), .4, 1.0)}, quality=72)
+    m = C.district(CG, "The Caravan Gate", start=(4, 11), fill="rock", edge="dunes", grade={"rock": ((216, 160, 96), 1, 1.0), "path": ((222, 180, 122), .5, .98), "cobble": ((214, 178, 128), .8, 1.05), "grass": ((150, 160, 80), .4, 1.0)}, quality=72)
     m.land(1, 1, 38, 32, "%", 1.0, 13); m.rect(2, 3, 37, 31, "%"); m.land(38, 12, 46, 25, "%", 1.4, 6); m.rect(37, 14, 40, 22, "%")
     m.rect(0, 10, 34, 11, "."); m.rect(0, 24, 34, 25, "."); m.rect(30, 0, 31, 24, "."); m.rect(31, 17, 42, 19, "."); m.rect(15, 12, 16, 23, ".")
     m.exit([(0, 10)], SM, 30, 18, "left"); m.exit([(0, 11)], SM, 30, 18, "left"); m.exit([(0, 24)], BZ, 46, 17, "left"); m.exit([(0, 25)], BZ, 46, 18, "left"); m.exit([(30, 0)], OB, 46, 26, "left"); m.exit([(31, 0)], OB, 46, 27, "left")
     # the city wall down the east side: up the steps, along the top, and a view over the dunes; the great gate in the middle
     for y0, y1, s in ((3, 14, 8), (22, 31, 27)):
         m.rect(35, y0, 35, y1, "S"); m.rect(36, y0, 37, y1, ":"); m.rect(38, y0, 38, y1, "S"); m.rect(35, y0 - 1, 38, y0 - 1, "S"); m.rect(35, y1, 38, y1, "S"); m.stairs(35, s, 35, s + 1, across=True)
+    citywall(m, 3, 2, 29, 2); citywall(m, 3, 32, 34); citywall(m, 32, 2, 34, 1); [m.put(1, y, "S") for y in range(3, 33) if y not in (10, 11, 24, 25)]; m.hang("made/sm-arch", 28.6, 3, 4.8, -.05); m.rect(2, 31, 34, 31, "S")
     m.prop("made/sm-round", 35.2, 15, 2.7, solid=0); m.prop("made/sm-round", 35.2, 22, 2.7, solid=0); [m.put(x, 15, "S") or m.covered.append([x, 15]) for x in (35, 36, 37)]; [m.covered.append([x, 22]) for x in (35, 36, 37)]
-    m.house("made/sm-caravanserai", 4, 8, 10, door=.5, deep=4, room="inn"); put(m, "stables", 17, 8, room="stables"); put(m, "vet", 24, 8, room="vet")
+    m.house("made/sm-caravanserai", 4, 8, 10, door=.5, deep=4, room="inn"); put(m, "stables", 16, 8, room="stables"); put(m, "vet", 24, 8, room="vet")
     put(m, "cistern", 4, 17, room="cistern"); put(m, "ropes", 9, 17, knock=["*Rope, rope, rope. One rope goes up through the ceiling. Somebody at the top shouts, \"DON'T PULL TH-\" Lee has pulled it."]); put(m, "guards", 32, 8, knock=["*The guards' house. Four helmets, four spears, and four pairs of very fluffy slippers."])
     put(m, "bakers2", 18, 16, knock=["*Travelling bread. It's baked hard, so it lasts for weeks. Lee knocks on the door with one. The door dents."]); put(m, "letters", 26, 16, room="letters")
+    for n, x, y in (("arcade4:5", 22, 16), ("f2", 13, 17), ("f1", 21, 8)): fill(m, n, x, y)
     for name, x, y, k in (("red", 3, 22, "*A tent full of cushions. A tent full of snoring. The two things are probably connected."), ("blue", 9, 22, "*\"Come in, come in!\" says a voice. Then: \"No, wait. I've sat on the tent pole.\""), ("dark", 19, 22, "*This tent is woven from goat hair. When it rains, the hair swells up and shuts all the holes. Clever goats."),
                           ("green", 4, 29, "*Three old ladies are playing cards for buttons. One of them has ALL the buttons."), ("purple", 25, 29, "*A sign: FORTUNES TOLD. Under it: BACK SOON. (I KNEW YOU'D ASK.)")): m.house("made/sm-tent-" + name, x, y, 4, door=.5, knock=[k], wide=1.12)
     m.prop("made/sm-trough", 20, 12, 3.9, solid=4); m.prop("made/sm-trough", 25, 21, 3.9, solid=4)
     for x, y in ((9, 26), (22, 28), (30, 27)): m.put(x, y, "F")
-    m.dots("y", (23, 9), (22, 7), (28, 13), (29, 21), (14, 9)); m.prop("made/sm-sacks", 13, 14, 2.1); m.prop("made/sm-sacks", 32, 12, 2.1); m.prop("made/sm-sacks", 11, 29, 2.1); m.prop("made/sm-jars", 2, 14, 2.4, solid=2); m.prop("made/sm-jars", 23, 17, 2.4, solid=2)
+    m.dots("y", (20, 9), (28, 12), (29, 21), (14, 9)); m.prop("made/sm-sacks", 13, 13, 2.1); m.prop("made/sm-sacks", 32, 12, 2.1); m.prop("made/sm-sacks", 11, 29, 2.1); m.prop("made/sm-jars", 2, 14, 2.4, solid=2)
     m.prop("made/sm-seat:1", 11, 27, 2.7); m.prop("made/sm-rack:2", 14, 30, 3.3, solid=3); m.prop("made/sm-rack:6", 19, 30, 3.3, solid=3); m.prop("made/sm-rolls:4", 31, 30, 2.2)
-    for x, y, s in ((2, 5, 1), (28, 4, 2), (33, 4, 3), (2, 20, 2), (14, 20, 3), (33, 22, 1), (2, 31, 3), (33, 31, 2), (22, 4, 1), (43, 15, 2)): m.prop(f"made/sm-palm:{s}", x - .9, y, 2.8, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
+    for x, y, s in ((2, 5, 1), (29, 7, 2), (14, 21, 3), (33, 23, 1), (2, 30, 3), (33, 30, 2), (43, 15, 2)): m.prop(f"made/sm-palm:{s}", x - .9, y, 2.8, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
     for x, y in ((29, 9), (32, 16), (34, 16), (34, 21), (7, 12), (17, 26), (12, 23)): m.prop("made/sm-lamp", x, y, 1)
-    m.dots("R", (44, 21), (41, 23), (16, 5), (24, 31)); m.hang("made/bunting:1", 3, 23, 5, 1.6); m.hang("made/bunting:1", 18, 25, 5, 1.8)
+    m.dots("R", (44, 21), (41, 23)); m.hang("made/bunting:1", 3, 23, 5, 1.6); m.hang("made/bunting:1", 18, 25, 5, 1.8)
 
-    C.room("inn", "The Thousand and One Beds", ["b_b_c_b_b", "_________", "_________", "b_ttt___b", "_________", "yy_____xx", "_________"], rest=True); C.room("stables", "The Camel Stables", ["y_y_y_yy", "________", "yy______", "________", "x______x", "________"]); C.room("vet", "The Camel Doctor", ["kk_kk_", "______", "_tt__y", "______", "x_____", "______"])
+    C.room("inn", "The Thousand and One Beds", ["b_b_c_b_b", "_________", "_________", "b_ttt___b", "_________", "yy_____xx", "_________"], rest=True); C.room("stables", "The Camel Stables", ["y_y_y_yy", "________", "yyy_____", "________", "x____yyy", "________"]); C.room("vet", "The Camel Doctor", ["kk_kk_", "______", "_tt__y", "______", "x_____", "______"])
     C.room("cistern", "The Water House", ["w_www_w", "_______", "x_____x", "_______", "_______", "_______"]); C.room("letters", "The Letter-writer's", ["kkk_k", "_____", "_tt__", "_____", "_____"])
 
     P = C.person
     P("darya", CG, 6, 19, "sm-darya", "Darya, who sells water", [])
     P("gatewatch", CG, 33, 20, "sm-man3", "Captain Bahador of the gate", ["Out there? Sand. Then more sand. Then, for a change, sand.", "One day's walk, and there's an inn. One more day, there's another. All the way across. That's what an inn like ours is FOR."])
     P("wallman", CG, 36, 6, "sm-elder2", "Old Shapur, who watches the dunes", ["Listen. On a hot dry day, when the sand slides, that big dune SINGS. Mmmmmmm. Deep, like a giant humming.", "L:Is it a monster?", "It's just sand! Millions of round grains, all rubbing past each other at once. I used to be scared. Now I hum along."])
-    P("walkid", CG, 37, 29, "sm-kid1", "Laila, waiting for the caravan", ["My mum's on the night caravan. She steers by the stars. See that big dune? She'll come round that.", "I'm not worried. I've just come to look. Every day. At the same time."], warm=True)
+    P("walkid", CG, 37, 27, "sm-kid1", "Laila, waiting for the caravan", ["My mum's on the night caravan. She steers by the stars. See that big dune? She'll come round that.", "I'm not worried. I've just come to look. Every day. At the same time."], warm=True)
     P("rostam", CG, 18, 13, "sm-man2", "Rahman the camel driver", ["Eleven days on a camel. ELEVEN. Do you know which bit of me hurts? All of it. But one bit more."])
     P("hamid", CG, 26, 24, "sm-kid2", "Hamid, the proudest boy in Sunmarch", ["This is Pudding. She is the best camel in the world. She has bitten nearly everybody."])
     P("pudding", CG, 28, 24, "sm-camel2", "Pudding the camel", ["*Pudding looks at Lee. She chews. She looks at Charlee. She chews the other way.", "*Then she blows a very large raspberry."], warm=True)
     P("judge", CG, 20, 26, "sm-gran3", "The camel judge", ["I have judged camels for forty years. I've been sneezed on by the very best."])
     P("camelA", CG, 23, 13, "sm-camel1", "A camel called Tuesday", ["*A camel's hump isn't full of water. It's full of fat, like a packed lunch it carries on its back.", "*Tuesday looks as if she has packed for two."], warm=True)
-    P("camelB", CG, 25, 14, "sm-camel4", "A camel called Wednesday", ["*Wednesday has two rows of eyelashes, and can shut her nose. Both are for keeping out sand.", "*She is shutting her nose now. It may be because of Charlee."], warm=True)
+    P("camelB", CG, 20, 19, "sm-camel4", "A camel called Wednesday", ["*Wednesday has two rows of eyelashes, and can shut her nose. Both are for keeping out sand.", "*She is shutting her nose now. It may be because of Charlee."], warm=True)
     P("camelC", CG, 40, 16, "sm-camel3", "A camel ready to go", ["*Big, soft, flat feet. They spread out, so she doesn't sink in the sand. Snowshoes, for a desert."], warm=True)
     P("caravan", CG, 41, 20, "sm-woman1", "Banafsheh, packing for the desert", ["We go at night. Cooler, and the stars show us the way. In the day we put the tents up and sleep.", "Rule one: check your boots for scorpions. Rule two: check your BED for scorpions. There isn't a rule three. You're already awake."])
     P("zari", CG, 8, 26, "sm-gran1", "Maman Zari, who feeds the caravans", ["Barley, beans, herbs, noodles. One pot, forty drivers, no leftovers. Last week they ate the ladle."])
@@ -769,13 +798,13 @@ def gate(C):
     fix("gardener2", ["Listen! The channel's full again. Hear it? It's saying hello to everybody."], ["The channel's dry. So I carry a cup to each tree. One each. The big one's sulking."])
 
     C.board("cgboard", CG, 12, 12, ["*TODAY: THE MOST BEAUTIFUL CAMEL IN THE WORLD. A contest! See the judge, by the tents. No biting.", "*LAST YEAR'S WINNER: nobody. It bit the judge.", "*WANTED: a cook. The last one was eaten. SORRY: that should say, the last ONION was eaten."])
-    C.thing("view", CG, 37, 11, "The view over the dunes", ["*From up here, the desert goes on for ever. The wind has combed it into long, long waves.", "*The dunes are walking. The wind blows sand up one side, and it slides down the other. A few steps every year. They're in no hurry."])
+    C.thing("view", CG, 37, 9, "The view over the dunes", ["*From up here, the desert goes on for ever. The wind has combed it into long, long waves.", "*The dunes are walking. The wind blows sand up one side, and it slides down the other. A few steps every year. They're in no hurry."])
     F = C.find
     F("cgwall", CG, 36, 4, "*The very end of the city wall. A soldier must have sat here, a long time ago. He left a little row of coins, and a drawing of a camel with a rude face.", 50)
     F("cgsouth", CG, 36, 30, "*At this end of the wall there's a chest, bolted shut. The bolt is made of cheese. Charlee opens it.", 55, "sm-chest", "A chest on the wall")
     F("cgdune", CG, 45, 18, "*Out past the gate, half buried in the first dune: a crystal, shaped just like a rose. It grew there, all by itself, in the sand.", "gl-desertrose")
     F("cgtents", CG, 2, 28, "*Behind the last tent, somebody has buried a jar to keep it cool. Rose sherbet! Lee buries the empty jar again, very politely.", "sherbet")
-    F("cginn", CG, 15, 4, "*Behind the inn is where the camels keep things they've taken from people. Three hats, one shoe, and somebody's purse.", 40)
+    F("cginn", CG, 15, 5, "*Behind the inn is where the camels keep things they've taken from people. Three hats, one shoe, and somebody's purse.", 40)
     F("cgbales", CG, 34, 14, "*Something has rolled down behind the guard house. It's a honey salve, and it's been hiding from the guards.", "salve")
     F("cgstall", "in:stables", 7, 3, "*Something in the hay goes clink. Camels don't clink.", 25)
     C.wild(CG, "sand", 14, ["sand-brineback", "dune-strider"], "gl-spar6")
@@ -853,3 +882,23 @@ def quests(C):
 # how the old square's and the garden's finished paintings are joined to the city: <venv>/python tools/godlee/cities.py join sunmarch
 JOIN = [dict(mid=SM, ways=[(8.05, -3, 9.95, 7.6), (24.05, 17, 25.95, 25), (25.5, 18.1, 35, 18.95)], src=(29.15, 1, 29.85, 7), things=[("made/sm-arch", 7, .6, 4), ("made/sm-arch", 23, 21.6, 4)]),
         dict(mid=GD, ways=[(22.05, -3, 23.95, 2.9), (-3, 14.05, 1.6, 15.95)], src=(14.2, 19.2, 14.9, 21), things=[("made/sm-arch", 21, .5, 4)])]
+
+
+# the rooms' own furnishings, painted over the plain ones: (picture, column, the row it stands on, width), counted inside the walls
+ROOMART = {
+    "carpets": [("rug:1", 2.45, 4.6, 3.1), ("rack:1", .2, 2, 2.2), ("rack:4", 5.6, 2, 2.2), ("rack:2", .2, 4, 2.2), ("rack:5", 5.6, 4, 2.2)], "spices": [("rug:6", 1.4, 4.7, 4), ("made/spices", 1.3, 2.1, 2.4), ("made/spices", 5.7, 2, 1.3), ("made/spices", 0, 4, 1.3), ("made/spices", 5.7, 4, 1.3)],
+    "teahouse": [("rug:3", 2.6, 4.4, 2.8), ("seat:1", .1, 2, 2.4), ("seat:0", 5.5, 2, 2.4), ("seat:5", .1, 4, 2.4), ("seat:3", 5.5, 4, 2.4)], "potter": [("rug:4", 1.7, 4.7, 3.6), ("jars", .9, 2, 2.2), ("jars", 0, 4, 1.4), ("jars", 5.6, 4, 1.4)],
+    "bread": [("rug:2", 1.2, 4.8, 3.6)], "scales": [("rug:0", .7, 4.7, 3.6), ("copper", 1.2, 2, 2.6)], "coppers": [("rug:5", 1.5, 4.8, 4), ("copper", 1.7, 2, 2.6), ("copper", 5.4, 2, 1.6)],
+    "cats": [("rug:3", 1.2, 4.7, 3.6), ("cat:6a6058", .1, -.1, .85), ("cat:e8dcc8", 5.1, -.1, .85), ("cat:d8a070", 1.05, 1.75, .9), ("cat:b0785a", 4.05, 1.8, .9)], "badgir": [("rug:1", 2.1, 4.7, 2.8), ("seat:6", -.1, 3, 2.2), ("seat:2", 4.9, 3, 2.2)],
+    "rose": [("rug:5", 1.3, 4.8, 3.6), ("jars", 0, 4, 1.3)], "granny": [("rug:0", 1.2, 4.8, 3.3), ("seat:3", .8, 2, 2.3)], "chess": [("rug:3", 1.9, 4.7, 2.2)], "poet": [("rug:5", .8, 4.6, 3.4)], "bath": [("pool", 1.55, 2.1, 3.9)], "music": [("rug:2", 1.1, 4.6, 3.8)],
+    "observatory": [("rug:1", 2.3, 6.6, 4.4), ("rings", 1.7, 2, 1.6), ("rings", 5.7, 2, 1.6)], "library": [("rug:0", 2.4, 5.7, 4.2)], "school": [], "paper": [("rug:4", 1.6, 4.8, 3.8), ("paper", .8, 2, 2.4)], "lens": [("rug:1", 1.1, 4.7, 3.4)],
+    "inn": [("rug:6", 2.4, 5.8, 4.2)], "stables": [("camel-sit", 0, 2, 3), ("camel-dark", 5, 4, 3)], "vet": [("rug:3", 1.3, 4.8, 3.6)], "cistern": [("trough", 1.8, .1, 3.4), ("jars", 0, 2, 1.4), ("jars", 5.6, 2, 1.4)], "letters": [("rug:6", .8, 4.6, 3.4)],
+}
+def rooms():
+    import json, os
+    for r, things in ROOMART.items():
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "maps", f"gl-in-sunmarch-{r}.json")
+        if not os.path.exists(p): continue  # before the first run of part1.py
+        d = json.load(open(p)); w, h = len(d["rows"][0]) - 2, len(d["rows"]) - 2
+        yield dict(mid=f"gl-in-sunmarch-{r}", ways=[], things=[(f"made/sm-warm{w}x{h}", 1, h + 1, w)] + [(p if p.startswith("made/") else "made/sm-" + p, x + 1, y + 2, w_) for p, x, y, w_ in things])
+JOIN += rooms()

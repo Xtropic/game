@@ -15,7 +15,7 @@ export default async function sunmarch({ page, ex, flags, shot, read, pick, pain
 
   await through(47, 17, CG, "east to the Caravan Gate"); await walk(16, 20); await shot("sm-5-gate"); await talk("sunmarch-zari"); await has("quest.smspoon.2", "a spoon for some dates");
   await ask("sunmarch-darya", "I'll find the thief"); await house("cistern", async () => { await talk("q-smwater-1-find"); }); await has("quest.smwater.2", "the clues on the jar"); await house("stables", async () => { await talk("sunmarch-stablegirl"); }); await house("inn");
-  await ask("sunmarch-hamid", "Anything for Pudding"); await walk(36, 11); await shot("sm-6-wall"); await talk("sunmarch-view"); await walk(43, 18); await shot("sm-7-dunes"); await talk("sunmarch-find-cgdune"); await has("have.gl-desertrose", "a desert rose in the first dune"); await tour("sm-gate");
+  await ask("sunmarch-hamid", "Anything for Pudding"); await walk(36, 9); await shot("sm-6-wall"); await talk("sunmarch-view"); await walk(43, 18); await shot("sm-7-dunes"); await talk("sunmarch-find-cgdune"); await has("have.gl-desertrose", "a desert rose in the first dune"); await tour("sm-gate");
 
   await through(30, 0, OB, "north to the Observatory Quarter"); await walk(24, 24); await shot("sm-8-stars"); await house("paper", async () => { await talk("sunmarch-yahya"); }); await has("quest.smspoon.3", "dates for paper");
   for (const w of ["stonew", "stonen", "stonee"]) await talk(`sunmarch-${w}`); await has("city.shadow.done", "PUZZLE DONE: the three shadow stones");

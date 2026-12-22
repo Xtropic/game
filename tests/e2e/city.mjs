@@ -1,4 +1,4 @@
-// Walks Cloudspire, God Lee's first city, in a real browser with real key presses (build it first; DIST=<folder> plays
+// Walks Cloudspire (or, with CITY=sunmarch, Sunmarch: city-sunmarch.mjs), God Lee's first city, in a real browser with real key presses (build it first; DIST=<folder> plays
 // that build). Lee starts in the old square, takes the new stair down to the Market Steps, goes through the Weavers'
 // Quarter, the Undercliff and Cloud Docks and Monastery Heights, talks to people, goes in and out of houses, finishes
 // the lost-yak quest and the hat-thief quest, and walks home. FULL=1 also walks up to every person and every find in
@@ -68,7 +68,7 @@ try {
   };
   const door = (map, room) => page.evaluate(([map, room]) => window.__lull.scene().story.steps.find((s) => s.map === map && s.do[0]?.goto?.map === room).at, [map, room]);
   const house = async (id, act) => {
-    const map = (await ex()).map, room = `gl-in-cloudspire-${id}`, d = await door(map, room); await through(d[0], d[1], room, `into ${id}`); await shot(`in-${id}`); if (act) await act();
+    const map = (await ex()).map, room = `gl-in-${process.env.CITY ?? "cloudspire"}-${id}`, d = await door(map, room); await through(d[0], d[1], room, `into ${id}`); await shot(`in-${id}`); if (act) await act();
     const e = await door(room, map); await through(e[0], e[1], map, `out of ${id}`);
   };
   const tour = async (name) => { // up to every person and thing on this map, the nearest first
@@ -80,6 +80,8 @@ try {
     ok(`${name}: walked up to all ${n} people and things in ${Math.round(walked - t0)} s at a run`);
   };
 
+  if (process.env.CITY === "sunmarch") await (await import("./city-sunmarch.mjs")).default({ page, ex, flags, shot, read, pick, painted, walk, through, talk, house, tour, ok, fail });
+  else {
   // ---- Lee is new in Cloudspire (Part 2, g23), in the middle of the old square ----
   await page.evaluate((CS) => { const l = window.__lull, g = l.game; Object.assign(g.flags, { opened: true, stage: "g23", glKind: true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(CS, 16, 14); g.scenes.top.changed(); }, CS);
   await page.waitForTimeout(800); await read(); await painted();
@@ -108,6 +110,7 @@ try {
   await through(30, 6, "gl-terraces", "the rope bridge to the Terraces"); await shot("15-terraces"); await through(7, 0, HT, "the Terraces' stair up to the monastery"); await through(0, 20, "gl-kitemeadow", "along the ridge to the Kite Meadow"); await shot("16-kitemeadow");
   await through(15, 19, CS, "down the cliff stair to the old town"); await walk(16, 14); ok("home in the old square");
   const st = (await ex()).stage; if (st !== "g23") fail(`the story moved to ${st}`); else ok("the story hasn't moved");
+  }
   console.log(`  walked for ${Math.floor(walked / 60)} min ${Math.round(walked % 60)} s at a run (${Math.round(walked * 104 / 60 / 60 * 10) / 10} min at walking pace), not counting any talking`);
   if (errs.length) fail(errs.join("\n"));
 } finally { await b.close(); server.close(); }

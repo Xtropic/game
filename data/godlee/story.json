@@ -15268,8 +15268,8 @@
   {
    "id": "sunmarch-knots",
    "map": "gl-sm-bazaar",
-   "x": 7,
-   "y": 28,
+   "x": 6,
+   "y": 29,
    "look": "sm-gran2",
    "talk": [
     {
@@ -15349,8 +15349,8 @@
   {
    "id": "sunmarch-carpetkid",
    "map": "gl-sm-bazaar",
-   "x": 11,
-   "y": 28,
+   "x": 17,
+   "y": 29,
    "look": "sm-kid2",
    "talk": [
     {
@@ -15367,8 +15367,8 @@
   {
    "id": "sunmarch-tapper",
    "map": "gl-sm-bazaar",
-   "x": 33,
-   "y": 28,
+   "x": 34,
+   "y": 29,
    "look": "sm-man1",
    "talk": [
     {
@@ -15406,8 +15406,8 @@
   {
    "id": "sunmarch-melonman",
    "map": "gl-sm-bazaar",
-   "x": 9,
-   "y": 27,
+   "x": 7,
+   "y": 26,
    "look": "sm-man2",
    "talk": [
     {
@@ -15437,8 +15437,8 @@
   {
    "id": "sunmarch-shopper",
    "map": "gl-sm-bazaar",
-   "x": 41,
-   "y": 28,
+   "x": 40,
+   "y": 27,
    "look": "sm-woman5",
    "talk": [
     {
@@ -15473,7 +15473,7 @@
    "id": "sunmarch-cat1",
    "map": "gl-sm-bazaar",
    "x": 30,
-   "y": 22,
+   "y": 26,
    "look": "sm-cat1",
    "talk": [
     {
@@ -16107,7 +16107,7 @@
   {
    "id": "sunmarch-find-bzwall",
    "map": "gl-sm-bazaar",
-   "x": 27,
+   "x": 26,
    "y": 7,
    "look": "sm-chest",
    "talk": [
@@ -16136,7 +16136,7 @@
   {
    "id": "sunmarch-find-bzyard",
    "map": "gl-sm-bazaar",
-   "x": 20,
+   "x": 19,
    "y": 30,
    "look": "glint",
    "talk": [
@@ -16166,7 +16166,7 @@
    "id": "sunmarch-find-bzcopper",
    "map": "gl-sm-bazaar",
    "x": 44,
-   "y": 31,
+   "y": 30,
    "look": "glint",
    "talk": [
     {
@@ -16196,7 +16196,7 @@
    "id": "sunmarch-find-bzpipe",
    "map": "gl-sm-bazaar",
    "x": 3,
-   "y": 23,
+   "y": 21,
    "look": "glint",
    "talk": [
     {
@@ -16392,7 +16392,7 @@
   {
    "id": "sunmarch-windgirl",
    "map": "gl-sm-lanes",
-   "x": 24,
+   "x": 27,
    "y": 11,
    "look": "sm-kid4",
    "talk": [
@@ -16410,7 +16410,7 @@
   {
    "id": "sunmarch-sweeper",
    "map": "gl-sm-lanes",
-   "x": 36,
+   "x": 39,
    "y": 11,
    "look": "sm-woman5",
    "talk": [
@@ -16516,7 +16516,7 @@
   {
    "id": "sunmarch-courtgran",
    "map": "gl-sm-lanes",
-   "x": 27,
+   "x": 28,
    "y": 19,
    "look": "sm-gran1",
    "talk": [
@@ -17269,7 +17269,7 @@
   {
    "id": "sunmarch-find-lnroof",
    "map": "gl-sm-lanes",
-   "x": 27,
+   "x": 30,
    "y": 6,
    "look": "glint",
    "talk": [
@@ -17737,7 +17737,7 @@
       },
       {
        "say": "rhea",
-       "text": "\"I do! That's a galaxy. It's MILLIONS of stars, really far away.\""
+       "text": "\"I do! That's a galaxy. It's BILLIONS of stars, really, really far away.\""
       },
       {
        "say": "",
@@ -18400,7 +18400,7 @@
   {
    "id": "sunmarch-gardener2",
    "map": "gl-sm-stars",
-   "x": 13,
+   "x": 10,
    "y": 19,
    "look": "sm-elder3",
    "talk": [
@@ -18715,13 +18715,13 @@
   {
    "id": "sunmarch-find-obpalms",
    "map": "gl-sm-stars",
-   "x": 5,
-   "y": 4,
+   "x": 7,
+   "y": 3,
    "look": "sm-chest",
    "talk": [
     {
      "say": "",
-     "text": "Three palms, one rock, and under the rock, a chest. Whoever hid it drew an X on it. Then they drew an arrow pointing at the X. Subtle."
+     "text": "Behind the translators' house is a rock, and under the rock, a chest. Whoever hid it drew an X on it. Then they drew an arrow pointing at the X. Subtle."
     },
     {
      "set": {
@@ -19250,7 +19250,7 @@
    "id": "sunmarch-walkid",
    "map": "gl-sm-gate",
    "x": 37,
-   "y": 29,
+   "y": 27,
    "look": "sm-kid1",
    "talk": [
     {
@@ -19651,8 +19651,8 @@
   {
    "id": "sunmarch-camelB",
    "map": "gl-sm-gate",
-   "x": 25,
-   "y": 14,
+   "x": 20,
+   "y": 19,
    "look": "sm-camel4",
    "talk": [
     {
@@ -20173,7 +20173,7 @@
    "id": "sunmarch-view",
    "map": "gl-sm-gate",
    "x": 37,
-   "y": 11,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -20309,7 +20309,7 @@
    "id": "sunmarch-find-cginn",
    "map": "gl-sm-gate",
    "x": 15,
-   "y": 4,
+   "y": 5,
    "look": "glint",
    "talk": [
     {
@@ -21162,8 +21162,8 @@
   {
    "id": "wild-sm-bazaar",
    "map": "gl-sm-bazaar",
-   "x": 27,
-   "y": 14,
+   "x": 4,
+   "y": 18,
    "look": "glint",
    "talk": [
     {
@@ -21178,8 +21178,8 @@
   {
    "id": "wild-sm-lanes",
    "map": "gl-sm-lanes",
-   "x": 19,
-   "y": 25,
+   "x": 36,
+   "y": 24,
    "look": "glint",
    "talk": [
     {
@@ -21194,8 +21194,8 @@
   {
    "id": "wild-sm-stars",
    "map": "gl-sm-stars",
-   "x": 31,
-   "y": 15,
+   "x": 12,
+   "y": 16,
    "look": "glint",
    "talk": [
     {
@@ -21210,7 +21210,7 @@
   {
    "id": "wild-sm-gate",
    "map": "gl-sm-gate",
-   "x": 17,
+   "x": 18,
    "y": 23,
    "look": "glint",
    "talk": [
@@ -30813,7 +30813,7 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    37,
+    34,
     9
    ],
    "do": [
@@ -30826,7 +30826,7 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    12,
+    13,
     16
    ],
    "do": [
@@ -30839,7 +30839,7 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    18,
+    20,
     16
    ],
    "do": [
@@ -30852,7 +30852,7 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    30,
+    29,
     16
    ],
    "do": [
@@ -30865,8 +30865,8 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    6,
-    26
+    5,
+    25
    ],
    "do": [
     {
@@ -30878,8 +30878,8 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    13,
-    26
+    14,
+    25
    ],
    "do": [
     {
@@ -30891,8 +30891,8 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    31,
-    26
+    28,
+    25
    ],
    "do": [
     {
@@ -30904,8 +30904,8 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    38,
-    26
+    35,
+    25
    ],
    "do": [
     {
@@ -31053,7 +31053,7 @@
   {
    "map": "gl-sm-lanes",
    "at": [
-    10,
+    9,
     9
    ],
    "do": [
@@ -31092,7 +31092,7 @@
   {
    "map": "gl-sm-lanes",
    "at": [
-    41,
+    39,
     9
    ],
    "do": [
@@ -31246,8 +31246,8 @@
   {
    "map": "gl-sm-stars",
    "at": [
-    33,
-    12
+    31,
+    14
    ],
    "do": [
     {
@@ -31279,6 +31279,45 @@
     {
      "say": "",
      "text": "It's the middle of the day, so all the star-gazers are in bed. A sign says: PLEASE KNOCK AFTER DARK."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    7,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Four people are reading one book out loud, in four languages, at the same time. They all get to the joke together."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    34,
+    28
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Globes, big and small. \"The world is ROUND,\" says somebody. \"So it keeps rolling off my desk.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    17,
+    28
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A kite-maker's. Lee knocks. Something goes RRRIP. \"...Come back tomorrow,\" says a very small voice."
     }
    ]
   },
@@ -31678,7 +31717,7 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    12,
+    11,
     9
    ],
    "do": [
@@ -31702,7 +31741,7 @@
     {
      "goto": {
       "map": "gl-sm-bazaar",
-      "x": 12,
+      "x": 11,
       "y": 10,
       "facing": "down"
      }
@@ -31712,7 +31751,7 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    32,
+    31,
     9
    ],
    "do": [
@@ -31736,7 +31775,7 @@
     {
      "goto": {
       "map": "gl-sm-bazaar",
-      "x": 32,
+      "x": 31,
       "y": 10,
       "facing": "down"
      }
@@ -31848,7 +31887,7 @@
   {
    "map": "gl-sm-bazaar",
    "at": [
-    41,
+    42,
     16
    ],
    "do": [
@@ -31872,7 +31911,7 @@
     {
      "goto": {
       "map": "gl-sm-bazaar",
-      "x": 41,
+      "x": 42,
       "y": 17,
       "facing": "down"
      }
@@ -31950,7 +31989,7 @@
   {
    "map": "gl-sm-lanes",
    "at": [
-    30,
+    29,
     9
    ],
    "do": [
@@ -31974,7 +32013,7 @@
     {
      "goto": {
       "map": "gl-sm-lanes",
-      "x": 30,
+      "x": 29,
       "y": 10,
       "facing": "down"
      }
@@ -32290,7 +32329,7 @@
   {
    "map": "gl-sm-stars",
    "at": [
-    31,
+    30,
     28
    ],
    "do": [
@@ -32314,7 +32353,7 @@
     {
      "goto": {
       "map": "gl-sm-stars",
-      "x": 31,
+      "x": 30,
       "y": 29,
       "facing": "down"
      }
@@ -32358,7 +32397,7 @@
   {
    "map": "gl-sm-gate",
    "at": [
-    20,
+    19,
     8
    ],
    "do": [
@@ -32382,7 +32421,7 @@
     {
      "goto": {
       "map": "gl-sm-gate",
-      "x": 20,
+      "x": 19,
       "y": 9,
       "facing": "down"
      }
