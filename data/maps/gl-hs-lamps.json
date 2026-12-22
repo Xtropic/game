@@ -120,7 +120,7 @@
    "when": {
     "flag": "hurtle.grand"
    },
-   "text": "Hold on to your hat! Ring the bell! (the talk button)"
+   "text": "Hold on to your hat! Press {confirm} to ring the bell!"
   },
   {
    "when": {

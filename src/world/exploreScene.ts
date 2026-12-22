@@ -584,7 +584,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** The goal line for a stage. "<stage>?<flag>" (first set flag wins) and "<stage>@<map>" refine the plain one. */
   private objectiveFor(stage: string): string {
-    const aim = aimNow(this.map.file, this.where()); if (aim) return aim.text; // an adventure place says what to try next
+    const aim = aimNow(this.map.file, this.where()); if (aim) return aim.text.replace("{confirm}", keyFor("confirm")); // an adventure place says what to try next
     const o = this.story.objectives;
     for (const k of Object.keys(o)) if (k.startsWith(stage + "?") && this.flags[k.slice(stage.length + 1)]) return o[k];
     return o[`${stage}@${this.map.file.id}`] ?? o[stage] ?? "";

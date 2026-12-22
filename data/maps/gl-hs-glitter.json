@@ -195,7 +195,7 @@
    "when": {
     "flag": "hurtle.grand"
    },
-   "text": "Hold on to your hat! Ring the bell! (the talk button)"
+   "text": "Hold on to your hat! Press {confirm} to ring the bell!"
   },
   {
    "when": {
@@ -211,7 +211,7 @@
      "hurtle.gl.c": 2
     }
    },
-   "text": "Magnus is out, but the bridge has gone. Near points over the water, far points (up on the ledge) to the gap, then ring.",
+   "text": "The bridge has gone! Send the cart back into the gap.",
    "at": [
     8,
     13

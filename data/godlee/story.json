@@ -27325,6 +27325,11 @@
        "label": "Wheeee!",
        "do": [
         {
+         "set": {
+          "hurtle.far5": 0
+         }
+        },
+        {
          "sfx": "squeal"
         },
         {
@@ -39709,7 +39714,8 @@
     },
     {
      "set": {
-      "hurtle.gr.p": true
+      "hurtle.gr.p": true,
+      "hurtle.far3": true
      }
     },
     {
@@ -39727,7 +39733,8 @@
     },
     {
      "set": {
-      "hurtle.gr.p": true
+      "hurtle.gr.p": true,
+      "hurtle.far3": true
      }
     },
     {
@@ -39762,7 +39769,8 @@
     },
     {
      "set": {
-      "hurtle.gr.p": true
+      "hurtle.gr.p": true,
+      "hurtle.far3": true
      }
     },
     {
@@ -39780,7 +39788,8 @@
     },
     {
      "set": {
-      "hurtle.gr.p": true
+      "hurtle.gr.p": true,
+      "hurtle.far3": true
      }
     },
     {
@@ -40057,7 +40066,8 @@
     },
     {
      "set": {
-      "hurtle.gl.q": true
+      "hurtle.gl.q": true,
+      "hurtle.far5": true
      }
     },
     {
@@ -40076,7 +40086,8 @@
     },
     {
      "set": {
-      "hurtle.gl.q": true
+      "hurtle.gl.q": true,
+      "hurtle.far5": true
      }
     },
     {
@@ -40112,7 +40123,8 @@
     },
     {
      "set": {
-      "hurtle.gl.q": true
+      "hurtle.gl.q": true,
+      "hurtle.far5": true
      }
     },
     {
@@ -40131,7 +40143,8 @@
     },
     {
      "set": {
-      "hurtle.gl.q": true
+      "hurtle.gl.q": true,
+      "hurtle.far5": true
      }
     },
     {
