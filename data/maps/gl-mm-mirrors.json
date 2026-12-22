@@ -250,8 +250,52 @@
      7
     ],
     [
+     13,
+     14
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.c"
+    ],
+    "not": [
+     "morning.m.s",
+     "morning.m.a"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     13,
+     14
+    ],
+    [
      13.0,
-     4.45
+     28.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.c"
+    ],
+    "not": [
+     "morning.m.s",
+     "morning.m.a"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     13,
+     14
+    ],
+    [
+     5.45,
+     14.0
     ]
    ],
    "color": 16764732,
@@ -272,52 +316,8 @@
      7
     ],
     [
-     13,
-     14
-    ]
-   ],
-   "color": 16764732,
-   "when": {
-    "flag": [
-     "morning.m.c",
-     "morning.m.a"
-    ],
-    "not": [
-     "morning.m.s"
-    ]
-   }
-  },
-  {
-   "pts": [
-    [
-     13,
-     14
-    ],
-    [
      13.0,
-     28.55
-    ]
-   ],
-   "color": 16764732,
-   "when": {
-    "flag": [
-     "morning.m.c",
-     "morning.m.a"
-    ],
-    "not": [
-     "morning.m.s"
-    ]
-   }
-  },
-  {
-   "pts": [
-    [
-     13,
-     14
-    ],
-    [
-     5.45,
-     14.0
+     4.45
     ]
    ],
    "color": 16764732,
@@ -409,31 +409,13 @@
      7
     ],
     [
-     3.45,
-     7.0
-    ]
-   ],
-   "color": 16764732,
-   "when": {
-    "not": [
-     "morning.m.a"
-    ]
-   }
-  },
-  {
-   "pts": [
-    [
-     13,
-     7
-    ],
-    [
      26,
      7
     ]
    ],
    "color": 16764732,
    "when": {
-    "flag": [
+    "not": [
      "morning.m.a"
     ]
    }
@@ -451,10 +433,8 @@
    ],
    "color": 16764732,
    "when": {
-    "flag": [
-     "morning.m.a"
-    ],
     "not": [
+     "morning.m.a",
      "morning.m.c"
     ]
    }
@@ -473,8 +453,10 @@
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.m.a",
      "morning.m.c"
+    ],
+    "not": [
+     "morning.m.a"
     ]
    }
   },
@@ -492,10 +474,10 @@
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.m.a",
      "morning.m.c"
     ],
     "not": [
+     "morning.m.a",
      "morning.m.s"
     ]
    }
@@ -514,9 +496,11 @@
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.m.a",
      "morning.m.c",
      "morning.m.s"
+    ],
+    "not": [
+     "morning.m.a"
     ]
    }
   },
@@ -534,11 +518,11 @@
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.m.a",
      "morning.m.c",
      "morning.m.s"
     ],
     "not": [
+     "morning.m.a",
      "morning.m.e"
     ]
    }
@@ -557,10 +541,30 @@
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.m.a",
      "morning.m.c",
      "morning.m.s",
      "morning.m.e"
+    ],
+    "not": [
+     "morning.m.a"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     13,
+     7
+    ],
+    [
+     3.45,
+     7.0
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.a"
     ]
    }
   }

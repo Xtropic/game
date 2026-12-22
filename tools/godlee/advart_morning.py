@@ -73,7 +73,7 @@ def dome(im, d, k, col="36b2b8"):  # a tiled dome, up to its shoulders in sand
     q.rectangle((.55 * k, 3.36 * k, 4.45 * k, 3.72 * k), fill=LAPIS, outline=INK, width=6)
     for i in range(10): star(q, k, .78 + i * .38, 3.54, .14, (250, 238, 210), 3)
     shade(im, (2.32 * k, .02 * k, 2.68 * k, .62 * k), BRASS, lambda m: (m.ellipse((2.38 * k, .22 * k, 2.62 * k, .5 * k), fill=255), m.polygon(_p(k, (2.44, .3), (2.5, .03), (2.56, .3)), fill=255)), line=3)
-    sand = [(0, 4.6), (0, 4.2)] + [(i * .25, 4.18 + .14 * math.sin(i * .8)) for i in range(21)] + [(5, 4.6)]; ImageDraw.Draw(im).polygon(_p(k, *sand), fill=(244, 214, 160))
+    sand = [(0, 4.6), (0, 4.34)] + [(i * .125, 4.3 - .62 * math.exp(-((i * .125 - .42) / .42) ** 2) - .66 * math.exp(-((i * .125 - 4.55) / .44) ** 2) - .16 * math.exp(-((i * .125 - 2.3) / .8) ** 2)) for i in range(41)] + [(5, 4.6)]; ImageDraw.Draw(im).polygon(_p(k, *sand), fill=(244, 214, 160))
     a = np.array(im); h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w] / k; low = np.clip((yy - 3.9) * 4, 0, 1); keep = np.clip(np.minimum(np.minimum(xx, 5 - xx) / .7, (4.6 - yy) / .4), 0, 1); a[..., 3] = (a[..., 3] * (1 - low + low * keep)).astype(np.uint8); im.paste(Image.fromarray(a))  # the sand it stands in has no edge
 
 
@@ -102,7 +102,7 @@ def cypress(im, d, k, _="1"): poly(im, k, (52, 116, 72), [(.55, .06), (.78, .8),
 @thing(1.4, 1.2)
 def rosebush(im, d, k, col="e85a80"):
     c = rgbof(col); [shade(im, ((x - z) * k - 5, (y - z) * k - 5, (x + z) * k + 5, (y + z) * k + 5), (74, 148, 78), lambda m: m.ellipse(((x - z) * k, (y - z * .85) * k, (x + z) * k, (y + z * .85) * k), fill=255), .6, 1.3, 3) for x, y, z in ((.42, .74, .34), (.98, .74, .34), (.7, .52, .38))]
-    for x, y in ((.34, .62), (.62, .4), (.92, .42), (1.1, .74), (.72, .72), (.48, .9), (.92, .92)): shade(im, ((x - .13) * k, (y - .13) * k, (x + .13) * k, (y + .13) * k), c, lambda m: m.ellipse(((x - .1) * k, (y - .09) * k, (x + .1) * k, (y + .09) * k), fill=255), .75, 1.3, 3); ImageDraw.Draw(im).arc(((x - .05) * k, (y - .05) * k, (x + .05) * k, (y + .05) * k), 30, 290, fill=tuple(int(v * .65) for v in c), width=6)
+    for x, y in ((.34, .62), (.62, .4), (.92, .42), (1.1, .74), (.72, .72), (.48, .9), (.92, .92)): shade(im, ((x - .13) * k, (y - .13) * k, (x + .13) * k, (y + .13) * k), c, lambda m: m.ellipse(((x - .1) * k, (y - .09) * k, (x + .1) * k, (y + .09) * k), fill=255), .75, 1.3, 3); q = ImageDraw.Draw(im); [q.arc(((x + dx - .055) * k, (y + dy - .05) * k, (x + dx + .055) * k, (y + dy + .05) * k), t, t + 130, fill=tuple(int(v * .72) for v in c), width=5) for dx, dy, t in ((0, .02, 20), (-.025, -.02, 140), (.03, -.02, 260))]; q.ellipse(((x - .02) * k, (y - .02) * k, (x + .02) * k, (y + .02) * k), fill=(244, 206, 110))  # petals folded round a gold middle
 
 
 @thing(1.8, 2.2)
@@ -197,6 +197,39 @@ def pillar(im, d, k, _="1"):  # a tiled column: a stone foot, a band of stars, a
         for i in range(n): x = 1.1 - w / 2 + (i + .5) * w / n; poly(im, k, (TURQ, (250, 226, 170), TURQ)[j], [(x - w / n / 2, y - .12), (x + w / n / 2, y - .12), (x + w / n / 2, y + .1), (x, y + .24), (x - w / n / 2, y + .1)], .75, 1.2, 4)
 
 
+def _shards(im, k, pts, seed=5):
+    r = np.random.default_rng(seed); q = ImageDraw.Draw(im)
+    for x, y, z in pts:
+        a = r.uniform(0, 6.28); p = [((x + math.cos(a + t) * z * r.uniform(.6, 1.1)) * k, (y + math.sin(a + t) * z * r.uniform(.5, 1)) * k) for t in (0, 1.7, 3.3, 4.7)]
+        q.polygon(p, fill=((236, 250, 255), (178, 220, 238), (255, 226, 150), (250, 196, 170), (200, 214, 246))[r.integers(5)], outline=(96, 116, 150), width=3); q.line((p[0], p[1]), fill=(255, 255, 255), width=5)
+@thing(4.4, 2.2)
+def mirrorheap(im, d, k, _="1"):  # thousands of pieces of broken mirror, in a glittering heap
+    d.ellipse((.2 * k, 1.5 * k, 4.2 * k, 2.16 * k), fill=(40, 40, 80, 80)); r = np.random.default_rng(4); pts = []
+    for i in range(420): x = r.normal(2.2, .8); h = max(0, 1.5 * math.exp(-((x - 2.2) / .85) ** 2)); y = 1.94 - r.uniform(0, 1) * h; pts.append((min(4.1, max(.3, x)), y, r.uniform(.07, .17)))
+    _shards(im, k, sorted(pts, key=lambda p: p[1])); _glow(im, k, 2.2, 1.2, .8, (255, 244, 200), 70)
+@thing(4.8, 5.4)
+def mirrorswirl(im, d, k, _="1"):  # the same pieces in the air, finding their places: a bird, nearly
+    b = Image.open("public-godlee/battle/mm-simurgh.webp").convert("RGBA"); al = np.asarray(b)[..., 3]; r = np.random.default_rng(6); s = 4.2 / b.height; pts = []
+    while len(pts) < 520:
+        x, y = r.integers(b.width), r.integers(b.height)
+        if al[y, x] > 128: f = r.normal(0, .10), r.normal(0, .10); pts.append((.65 + x * s + f[0], .9 + y * s + f[1], r.uniform(.05, .12)))
+    for i in range(110): t = i / 110; a = t * 19; w = .5 + 1.5 * t; pts.append((2.4 + math.cos(a) * w, 5.1 - t * 4.6 + math.sin(a) * .28, r.uniform(.04, .1)))
+    _glow(im, k, 2.4, 2.9, 1.7, (255, 232, 160), 120); _shards(im, k, [p for p in pts if .1 < p[0] < 4.7 and .1 < p[1] < 5.3])
+
+
+@thing(1, 1)
+def sandstep(im, d, k, way="h"):  # one tile of shallow sandstone steps, going down (h) or sideways (v)
+    for i in range(3):
+        a, b = i / 3 * k, (i + 1) / 3 * k
+        for (p, q), c in (((a, b), (236, 200, 150)), ((b - .07 * k, b), (168, 122, 82)), ((a, a + .03 * k), (252, 226, 184))): d.rectangle((0, p, k, q) if way == "h" else (p, 0, q, k), fill=c)
+
+
+@thing(1.1, 2.6)
+def polishladder(im, d, k, _="1"):  # the ladder that somebody ought to have come and held
+    q = ImageDraw.Draw(im); [q.line(_p(k, (x0, .1), (x1, 2.5)), fill=c, width=int(w * k)) for x0, x1 in ((.36, .16), (.74, .94)) for w, c in ((.13, INK), (.085, WOOD))]
+    for i in range(6): y = .4 + i * .38; g = .19 + (y - .1) / 2.4 * .2; [q.line(_p(k, (.55 - g, y), (.55 + g, y)), fill=c, width=int(w * k)) for w, c in ((.11, INK), (.07, (190, 138, 84)))]
+
+
 @thing(1.2, 1.2)
 def sunplate(im, d, k, _="1"):  # a worn brass sun in the floor
     d.rounded_rectangle((.06 * k, .06 * k, 1.14 * k, 1.14 * k), 26, fill=(204, 176, 130), outline=(120, 86, 54), width=8); star(d, k, .6, .6, .46, (232, 186, 84), 6); star(d, k, .6, .6, .26, (252, 232, 160), 4)
@@ -206,6 +239,26 @@ def sunplate(im, d, k, _="1"):  # a worn brass sun in the floor
 def spade(im, d, k, _="1"):  # stuck in the sand, for now
     shade(im, (.4 * k, .1 * k, .62 * k, 1.3 * k), WOOD, lambda m: m.rectangle((.45 * k, .2 * k, .56 * k, 1.24 * k), fill=255), line=4); q = ImageDraw.Draw(im); q.rounded_rectangle((.3 * k, .08 * k, .7 * k, .22 * k), 20, fill=WOOD, outline=INK, width=6)
     poly(im, k, (170, 180, 192), [(.28, 1.02), (.73, 1.02), (.73, 1.5), (.28, 1.5)], .7, 1.25, 5); q = ImageDraw.Draw(im); q.polygon(_p(k, (.04, 1.68), (.2, 1.46), (.5, 1.36), (.8, 1.46), (.97, 1.68)), fill=(244, 214, 160))
+
+
+@thing(2.4, 2)
+def housesign(im, d, k, _="1"):  # a signpost like Sunmarch's own
+    shade(im, (1.1 * k, .5 * k, 1.3 * k, 2 * k), WOOD, lambda m: m.rectangle((1.13 * k, .5 * k, 1.27 * k, 1.95 * k), fill=255), .7, 1.1); poly(im, k, (222, 180, 116), [(.06, .12), (2.02, .12), (2.36, .52), (2.02, .92), (.06, .92)], .85, 1.1, 5); q = ImageDraw.Draw(im);
+    from PIL import ImageFont
+    f = next((p for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf") if __import__("os").path.exists(p)), None); z = ImageFont.truetype(f, int(.33 * k)) if f else ImageFont.load_default(int(.33 * k))
+    for i, w in enumerate(("HOUSE OF", "MORNINGS")): q.text((1.12 * k, (.35 + i * .35) * k), w, fill=(70, 40, 26), font=z, anchor="mm")
+
+
+@thing(1.2, 2.3)
+def gatepost(im, d, k, _="1"):  # one side of the garden's east gate, tiled like Sunmarch's arches, with a gold sun on top
+    shade(im, (.1 * k, .5 * k, 1.1 * k, 2.28 * k), (240, 230, 208), lambda m: (m.rectangle((.2 * k, .7 * k, 1.0 * k, 2.24 * k), fill=255), m.rectangle((.12 * k, 2.02 * k, 1.08 * k, 2.26 * k), fill=255), m.rectangle((.12 * k, .56 * k, 1.08 * k, .78 * k), fill=255)), .7, 1.12, 5)
+    q = ImageDraw.Draw(im); q.rectangle((.2 * k, .84 * k, 1.0 * k, 1.2 * k), fill=LAPIS, outline=INK, width=5); star(q, k, .6, 1.02, .16, CREAM, 3); star(q, k, .6, .34, .28, (250, 206, 96), 5)
+
+
+@thing(2.6, 1.6)
+def shaft(im, d, k, _="1"):  # the hole the water-lift goes down, with a stone rim
+    d.rounded_rectangle((.04 * k, .04 * k, 2.56 * k, 1.56 * k), 24, fill=(206, 176, 132), outline=(120, 86, 54), width=8)
+    for i in range(6): v = 62 - i * 9; d.rectangle(((.2 + i * .04) * k, (.18 + i * .11) * k, (2.4 - i * .04) * k, 1.42 * k), fill=(v + 12, v + 4, v))
 
 
 @thing(1.3, 2)

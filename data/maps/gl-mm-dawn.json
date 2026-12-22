@@ -76,6 +76,23 @@
   },
   {
    "when": {
+    "flag": "morning.dawn",
+    "not": "morning.done"
+   },
+   "text": "The second sunrise!"
+  },
+  {
+   "when": {
+    "not": "morning.met"
+   },
+   "text": "The last hall of all. Something is glittering in the middle.",
+   "at": [
+    25,
+    10
+   ]
+  },
+  {
+   "when": {
     "not": "morning.done"
    },
    "text": "She's too bright to look at. Could her own light be turned round, and sent back to her? (Hodhod can help.)",
@@ -97,7 +114,15 @@
      26
     ]
    ],
-   "color": 16764732
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.met"
+    ],
+    "not": [
+     "morning.d.back"
+    ]
+   }
   },
   {
    "pts": [
@@ -112,6 +137,9 @@
    ],
    "color": 16764732,
    "when": {
+    "flag": [
+     "morning.met"
+    ],
     "not": [
      "morning.d.one"
     ]
@@ -131,6 +159,7 @@
    "color": 16764732,
    "when": {
     "flag": [
+     "morning.met",
      "morning.d.one"
     ]
    }
@@ -149,6 +178,7 @@
    "color": 16764732,
    "when": {
     "flag": [
+     "morning.met",
      "morning.d.one",
      "morning.hush"
     ]
@@ -168,6 +198,7 @@
    "color": 16764732,
    "when": {
     "flag": [
+     "morning.met",
      "morning.d.one",
      "morning.hush"
     ],
@@ -190,6 +221,7 @@
    "color": 16764732,
    "when": {
     "flag": [
+     "morning.met",
      "morning.d.one",
      "morning.hush"
     ],
@@ -213,6 +245,7 @@
    "color": 16764732,
    "when": {
     "flag": [
+     "morning.met",
      "morning.d.one",
      "morning.hush",
      "morning.d.three"
@@ -236,6 +269,7 @@
    "color": 16764732,
    "when": {
     "flag": [
+     "morning.met",
      "morning.d.one",
      "morning.hush",
      "morning.d.two"

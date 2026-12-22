@@ -1,7 +1,7 @@
 """Sunbeams and mirrors for an adventure place (part of the adventure kit; the game draws them with Beams in src/world/adventure.ts).
 
     B = advbeams.Light(A, m, "mm.a")                a puzzle on map m; its flags start "mm.a."
-    B.sun(x, y, "right")                            a beam of sunshine comes in over that tile, going right (left, up, down)
+    B.sun(x, y, "right")                            a beam of sunshine comes in over that tile, going right (left, up, down); when: a flag, only once that is so
     B.mirror("one", x, y)                           Lee turns it with the button: it lies "/" or, turned, "\\". turned=True starts it the other way
     B.fixed(x, y, "/", when=None)                   something that turns the beam by itself; when: (flag, True or False), e.g. water lying still
     B.glass("pane", x, y, ["red", "blue"])          coloured glass in a frame: the button changes the pane
@@ -25,8 +25,8 @@ class Light:
     def __init__(B, A, m, key): B.A, B.m, B.key, B.suns, B.at, B.locks, B.pairs, B.first = A, m, key, [], {}, {}, [], []
     def f(B, k): return f"{B.key}.{k}"
     def _stand(B, x, y): B.m._cover(x, y, x, y, "L")
-    def sun(B, x, y, way, pic="made/suneye"):
-        B.suns.append((x, y, DIR[way]))
+    def sun(B, x, y, way, pic="made/suneye", when=None):
+        B.suns.append((x, y, DIR[way], {when: True} if when else {}))
         if pic: B.m.prop(f"{pic}:{way}", x - .1, y, 1.2, solid=0, dy=.1); B._stand(x, y)
     def mirror(B, id, x, y, turned=False, name="A sun mirror", when=None, pic="made/sunmirror", w=1.4):
         """when: the flag that says it is there at all (a mirror wheeled into place)."""
@@ -41,7 +41,7 @@ class Light:
     def block(B, x, y, when): B.at[(x, y)] = ("block", when)
     def stop(B, x, y): B.at[(x, y)] = ("stop",)
     def lock(B, id, x, y, then=None, colour=None, pic="made/sunlock", name="A sun-lock", said=None, w=1.4):
-        B.at[(x, y)] = ("lock", id); B.locks[id] = dict(then=then, colour=colour, lit=[], wrong=[]); tag = f":{colour or 'gold'}"; lit = B.f(id)
+        B.at[(x, y)] = ("lock", id); B.locks[id] = dict(then=then, colour=colour, lit=[], wrong=[], pic=f"{pic}:{colour or 'gold'}", w=w); tag = f":{colour or 'gold'}"; lit = B.f(id)
         B.m.items.append(dict(pic=pic + tag, x=x + .5 - w / 2, y=y, w=w, dy=.1, when={"not": lit})); B.m.items.append(dict(pic=pic + tag + "+", x=x + .5 - w / 2, y=y, w=w, dy=.1, when={"flag": lit})); B._stand(x, y)
         B.A.thing(f"{B.key.split('.')[-1]}-{id}", B.m.id, x, y, name, [B.A.iff({"flag": lit}, B.A.do("*The stone sun is shining, and warm to touch."), B.A.do(*(said or ["*A sun cut in the stone, with a dull glass middle. It's waiting for some light."])))])
     def both(B, id, names, then): B.pairs.append((id, names, then))
@@ -95,7 +95,7 @@ class Light:
 
     def finish(B, done, leave, after="It's just right where it is. Leave it be."):
         A, m = B.A, B.m; out = []; done = done if "." in done else B.f(done)
-        for x, y, d in B.suns: B._trace(x, y, d, {}, None, out)
+        for x, y, d, w0 in B.suns: B._trace(x, y, d, w0, None, out)
         have = set()
         for w, p, c in out:
             k = (tuple(sorted(w.items(), key=str)), tuple(p), c)
@@ -105,7 +105,10 @@ class Light:
         def lit(flag, conds, then):
             uniq = []; [uniq.append(c) for c in conds if c not in uniq]; assert uniq, (m.id, flag, "no way of turning the mirrors lights it"); ways[flag] = uniq
             for c in uniq: q = B.cond(c); steps.append(A.iff({**q, "not": [*q.get("not", []), flag]}, [A.sett(**{flag: True}), A.sfx("ding"), *(settle if flag == done else []), *A.lines(None, then)]))
+        spots = {it[1]: xy for xy, it in B.at.items() if it[0] == "lock"}
         for id, L in B.locks.items():
+            if L["then"] is None:  # one of two that must shine together: it glows while the light is on it, and dulls again when it isn't
+                for w in L["lit"]: q = B.cond(w); m.items.append(dict(pic=L["pic"] + "+", x=spots[id][0] + .5 - L["w"] / 2, y=spots[id][1], w=L["w"], dy=.11, when={**q, "not": [*q.get("not", []), B.f(id)]}))
             if L["then"] is not None: lit(B.f(id), L["lit"], L["then"])
             for w in L["wrong"]: q = B.cond(w); steps.append(A.iff({**q, "not": [*q.get("not", []), B.f(id)]}, [A.toast(f"The sun-lock only answers to {L['colour']} light.")]))
         for id, names, then in B.pairs:
