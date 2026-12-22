@@ -89,7 +89,7 @@ export class DerbyScene implements Scene {
       const rolls = this.race.runners[0].rolls;
       this.race.step(dt);
       if (this.race.runners[0].rolls > rolls) sfx.bump();
-      if (this.race.done()) { this.phase = "over"; sfx.join(); }
+      if (this.race.done()) { this.phase = "over"; sfx.win(); }
     } else if (ok || inp.wasPressed("cancel")) this.finish(this.race.rank());
     this.draw();
   }
