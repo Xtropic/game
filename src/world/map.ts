@@ -34,6 +34,8 @@ export interface MapFile {
   music?: string;
   /** A town, inn or camp where the party can rest and heal fully. */
   rest?: boolean;
+  /** A ship that leans: the flag that says how (0 left, 1 level, 2 right). The whole picture tips a little with her. */
+  leans?: string;
   legend: Record<string, TileKind>;
   rows: string[];
   entities: MapEntity[];
