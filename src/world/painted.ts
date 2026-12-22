@@ -173,6 +173,16 @@ export interface Depth { view: Container; feet: number; }
 /** God Lee battles are fought on the painting of the place they start in: the last ground loaded, and where on it the hero stood. */
 export const battleBg = { src: null as CanvasImageSource | null, w: 0, h: 0, fx: 0.5, fy: 0.5 };
 
+// A city's pictures are big: they are let go once Lee has left, or walking round it would fill an Xbox's memory. But the same
+// place can be shown again at once (loading a save there, trying a fight again), so each picture counts who is using it and
+// goes only when nobody is: letting one go while it is being loaded again would leave the place without its painting.
+const users = new Map<string, number>();
+const keep = (url: string): void => { users.set(url, (users.get(url) ?? 0) + 1); };
+const letGo = (url: string): void => {
+  users.set(url, (users.get(url) ?? 1) - 1);
+  setTimeout(() => { if (users.get(url) === 0) { users.delete(url); void Assets.unload(url); } }, 1500);
+};
+
 export class PaintedPlace {
   readonly under = new Container(); // ground, sea, sway: drawn below people
   apronFrac = { ax: 0, ay: 0, mw: 1, mh: 1 };
@@ -194,6 +204,7 @@ export class PaintedPlace {
   /** Loads every picture; until then the scene keeps its tiles. */
   async load(): Promise<void> {
     const d = this.def, base = BASE + d.dir, T = fxTextures();
+    if (d.sheet) { this.big = [base + d.ground, base + d.sheet]; for (const url of this.big) keep(url); }
     const [ground, fronts, foliage, sheet] = await Promise.all([
       Assets.load<Texture>(base + d.ground),
       typeof d.fronts === "string" ? fetch(base + d.fronts).then((r) => r.json() as Promise<{ f: string; x: number; y: number; base: number; k: number }[]>) : Promise.resolve([]),
@@ -322,9 +333,10 @@ export class PaintedPlace {
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
 
   destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
-    // a city's pictures are big: let them go when Lee leaves, or walking round it would fill an Xbox's memory
-    if (this.def.sheet) for (const f of [this.def.ground, this.def.sheet]) void Assets.unload(BASE + this.def.dir + f);
+    for (const url of this.big.splice(0)) letGo(url);
   }
+  /** A city's big pictures, kept while it is showing or loading. */
+  private big: string[] = [];
 }
 
 /** Moves a figure: feet at x, y; facing -1 left / 1 right; moving (0..1). Legs cycle with distance (no sliding). */
