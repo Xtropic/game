@@ -26709,6 +26709,20 @@
    "name": "The Express"
   },
   {
+   "id": "hurtle-chsign",
+   "map": "gl-clanghammer",
+   "x": 7,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "TO THE HILLS, AN HOUR ON FOOT. Under it, in chalk: HURTLESTONE HALT. MIND THE CARTS. NOBODY KNOWS WHO'S SENDING THEM."
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
    "id": "hurtle-magnus1",
    "map": "gl-hs-halt",
    "x": 17,
@@ -26982,7 +26996,7 @@
   {
    "id": "wild-clanghammer",
    "map": "gl-clanghammer",
-   "x": 8,
+   "x": 23,
    "y": 8,
    "look": "glint",
    "talk": [
@@ -28406,8 +28420,8 @@
   {
    "id": "q-founder-find",
    "map": "gl-clanghammer",
-   "x": 24,
-   "y": 7,
+   "x": 9,
+   "y": 16,
    "look": "glint",
    "talk": [
     {
@@ -28613,8 +28627,8 @@
   {
    "id": "q-nell-find",
    "map": "gl-clanghammer",
-   "x": 10,
-   "y": 16,
+   "x": 27,
+   "y": 7,
    "look": "glint",
    "talk": [
     {
@@ -37680,8 +37694,8 @@
     {
      "goto": {
       "map": "gl-clanghammer",
-      "x": 12,
-      "y": 1,
+      "x": 8,
+      "y": 2,
       "facing": "down"
      }
     }
@@ -37697,8 +37711,8 @@
     {
      "goto": {
       "map": "gl-clanghammer",
-      "x": 12,
-      "y": 1,
+      "x": 8,
+      "y": 2,
       "facing": "down"
      }
     }
@@ -37714,8 +37728,8 @@
     {
      "goto": {
       "map": "gl-clanghammer",
-      "x": 12,
-      "y": 1,
+      "x": 8,
+      "y": 2,
       "facing": "down"
      }
     }
@@ -37731,8 +37745,8 @@
     {
      "goto": {
       "map": "gl-clanghammer",
-      "x": 12,
-      "y": 1,
+      "x": 8,
+      "y": 2,
       "facing": "down"
      }
     }
@@ -37748,8 +37762,8 @@
     {
      "goto": {
       "map": "gl-clanghammer",
-      "x": 12,
-      "y": 1,
+      "x": 8,
+      "y": 2,
       "facing": "down"
      }
     }
@@ -38334,7 +38348,7 @@
   {
    "map": "gl-clanghammer",
    "at": [
-    12,
+    8,
     0
    ],
    "do": [
@@ -38397,7 +38411,7 @@
        "then": [
         {
          "say": "",
-         "text": "A path goes up into the hills behind the engine hall. Not now, though. Clanghammer needs him here."
+         "text": "A stair goes up into the hills beside the engine hall. Not now, though. Clanghammer needs him here."
         }
        ],
        "else": [
@@ -38408,7 +38422,7 @@
          "then": [
           {
            "say": "",
-           "text": "A steep little path, up behind the engine hall. After an hour's climb there's nothing but heather, wind, and a very faint clickety-clack."
+           "text": "A steep little stair, up beside the engine hall. After an hour's climb there's nothing but heather, wind, and a very faint clickety-clack."
           },
           {
            "set": {
@@ -38431,7 +38445,7 @@
      "else": [
       {
        "say": "",
-       "text": "A path goes up into the hills behind the engine hall. Not now, though. Clanghammer needs him here."
+       "text": "A stair goes up into the hills beside the engine hall. Not now, though. Clanghammer needs him here."
       }
      ]
     }
@@ -38440,7 +38454,7 @@
   {
    "map": "gl-clanghammer",
    "at": [
-    13,
+    9,
     0
    ],
    "do": [
@@ -38503,7 +38517,7 @@
        "then": [
         {
          "say": "",
-         "text": "A path goes up into the hills behind the engine hall. Not now, though. Clanghammer needs him here."
+         "text": "A stair goes up into the hills beside the engine hall. Not now, though. Clanghammer needs him here."
         }
        ],
        "else": [
@@ -38514,7 +38528,7 @@
          "then": [
           {
            "say": "",
-           "text": "A steep little path, up behind the engine hall. After an hour's climb there's nothing but heather, wind, and a very faint clickety-clack."
+           "text": "A steep little stair, up beside the engine hall. After an hour's climb there's nothing but heather, wind, and a very faint clickety-clack."
           },
           {
            "set": {
@@ -38537,7 +38551,7 @@
      "else": [
       {
        "say": "",
-       "text": "A path goes up into the hills behind the engine hall. Not now, though. Clanghammer needs him here."
+       "text": "A stair goes up into the hills beside the engine hall. Not now, though. Clanghammer needs him here."
       }
      ]
     }

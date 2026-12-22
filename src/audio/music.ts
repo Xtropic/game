@@ -233,6 +233,15 @@ const GL: Record<string, Track> = {
     if (i % 2 === 1) v("tick", 0, t, e, 0.03, o);
     if (n % 64 >= 32) { const p = (n % 64) - 32, nt = lee(p); if (nt) v("flute", nt[0] + (p === 15 ? -1 : 0), t, e * 0.5, 0.12, o); }
     if (n % 64 === 30) v("bell", 66, t, e, 0.04, o); } },
+  // the Hurtlestone Mine: clickety-clack, clickety-clack, with a tune that keeps nearly falling off the end of the rails
+  "gl-hurtle": { bpm: 120, vol: 0.46, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [[45, 52, 57, 60], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [45, 52, 57, 60], [48, 55, 60, 64], [41, 48, 53, 57], [40, 47, 52, 56]][b];
+    if (i % 4 === 0) v("drum", 0, t, e, i === 0 ? 0.17 : 0.11, o);
+    if (i % 4 === 0 || i % 4 === 1) v("tick", 0, t, e, i % 4 === 0 ? 0.05 : 0.03, o);
+    if (i === 0 || i === 3 || i === 6) v("bass", c[i === 3 ? 1 : 0] - 12, t, e * 1.5, 0.2, o);
+    if (i % 2 === 1) v("pluck", c[[1, 2, 3, 2][(i - 1) / 2]] + 12, t, e * 0.8, 0.055, o);
+    const m = [[0, 76], [3, 74], [4, 72], [8, 69], [16, 72], [19, 71], [20, 69], [24, 67], [32, 76], [35, 77], [36, 79], [40, 81], [44, 79], [48, 77], [51, 76], [52, 74], [56, 76]], q = m.find((x) => x[0] === n % 64);
+    if (q && n % 128 >= 32) v("flute", q[1], t, e * 2.2, 0.1, o);
+    if (n % 128 === 126) v("bell", 83, t, e * 4, 0.05, o); } },
   // heroic: Lee steps up. The theme bold on flute, doubled by bells the second time, over driving plucks and drums.
   "gl-heroic": { bpm: 100, vol: 0.55, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [G_CH[0], G_CH[1], G_CH[2], G_CH[0], G_CH[4], G_CH[1], G_CH[2], G_CH[2]][b];
     v("pluck", c[[1, 2, 3, 2][i % 4]] + 12, t, e, 0.06, o);

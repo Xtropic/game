@@ -132,7 +132,7 @@ def build(A):
            "My aunt Bea's at the other end of this speaking pipe, so there's always a grown-up listening. SAY HELLO, AUNT BEA!", "*A pipe on the wall says: \"Mind your heads, wear the helmets, and Winnie, stop shouting.\"", "Rule one of the railway: nobody ever walks on the rails. That's what the carts are for. Rule two: hold on to your dog."]
     start = A.lines(W, ask) + [choose("Help Uncle Magnus get off?", opt("We'll stop that cart", [*A.lines(W, ["Bing bong! All aboard! The mine is up the hill. The first cart's by the platform."]), sett(**{Q(1): True}), toast("New: carts. Stand by the cart and climb in. The lever changes which way it goes.")]), opt("Not yet", A.lines(W, ["The next cart is the same cart. It'll wait."])))]
     winnie(m, 12, 18, [iff({"flag": F("done")}, A.lines(W, ["Bing bong! We've had eleven passengers this week! Nine of them were Uncle Magnus.", "The Express is at the end of the platform. All the way down and all the way back, no changes. Hold on to your dog."]), [iff({"flag": Q(1)}, A.lines(W, ["Hop in the cart! And if you keep landing in the hay, look at the gold arrow on the track, and pull the lever."]), start)])])
-    way(m, [(0, 19), (0, 20), (0, 21), (0, 22), (0, 23)], (CH, 12, 1), "down"); m.fill(31, 4, 32, 5, "."); m.fill(29, 6, 34, 7, ".")
+    way(m, [(0, 19), (0, 20), (0, 21), (0, 22), (0, 23)], (CH, 8, 2), "down"); m.fill(31, 4, 32, 5, "."); m.fill(29, 6, 34, 7, ".")
     way(m, [(31, 3), (32, 3)], (LA, 5, 27), "up", leave=[iff({"not": Q(2)}, [sett(**{Q(2): True})])])
     A.aim(m, {"not": Q(1)}, "Somebody in a very big cap is waving. Talk to her.", (12, 18)); A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("ha.c"): 2}}, "Up the hill! Go into the mine.", (31, 4))
     A.aim(m, {"flag": [Q(1), F("ha.p")], "not": F("done")}, "The points are set for the mine. Climb into the cart by the platform.", P); A.aim(m, {"flag": [Q(1), F("hayed")], "not": F("done")}, "Pull the points lever on the platform, then ride the cart.", (16, 14)); A.aim(m, {"flag": Q(1), "not": F("done")}, "Climb into the red cart by the platform.", P)
@@ -333,15 +333,20 @@ def build(A):
     m.prop("made/barrels", 4, 12, 1.8, solid=1); m.prop("made/crates", 17, 12, 2, solid=2); m.prop("made/bench", 25, 12, 2, solid=2); m.prop("made/oldcart", 36, 12, 2, solid=2); m.prop("made/ropecoil", 24, 26, 1.2, solid=1); m.prop("made/stamps", 33, 25, 2, solid=2)
     m.look["decals"].insert(0, ["made/tiles", 29.6, 15.6, 9]); dress(A, m, 40, 6, ("made/pebbles:c09078", 1, 2), ("made/tickets", 1.1, 4), ("made/boards", 1.4, 2), ("made/cracks", 1.4, 3), ("made/oldrail", 1.8, 1))
 
-    # the way in: a path behind the great engine hall, up into the hills
-    G["steps"] += [{"map": CH, "at": [x, 0], "do": [iff({"stage": after(35)}, [iff({"stage": "g34"}, L("*A path goes up into the hills behind the engine hall. Not now, though. Clanghammer needs him here."), [iff({"not": F("been")}, L("*A steep little path, up behind the engine hall. After an hour's climb there's nothing but heather, wind, and a very faint clickety-clack.") + [sett(**{F("been"): True})]), goto(HA, 2, 20, "right")])], L("*A path goes up into the hills behind the engine hall. Not now, though. Clanghammer needs him here."))]} for x in (12, 13)]
-    A.patch(CH, {(12, 0): "exit", (13, 0): "exit"})
+    # the way in: a stair beside the great engine hall, up into the hills
+    G["steps"] += [{"map": CH, "at": [x, 0], "do": [iff({"stage": after(35)}, [iff({"stage": "g34"}, L("*A stair goes up into the hills beside the engine hall. Not now, though. Clanghammer needs him here."), [iff({"not": F("been")}, L("*A steep little stair, up beside the engine hall. After an hour's climb there's nothing but heather, wind, and a very faint clickety-clack.") + [sett(**{F("been"): True})]), goto(HA, 2, 20, "right")])], L("*A stair goes up into the hills beside the engine hall. Not now, though. Clanghammer needs him here."))]} for x in (8, 9)]
+    A.patch(CH, {(8, 0): "exit", (9, 0): "exit", (8, 1): "steps", (9, 1): "steps"})
+    A.thing("chsign", CH, 7, 3, "A signpost", ["*TO THE HILLS, AN HOUR ON FOOT. Under it, in chalk: HURTLESTONE HALT. MIND THE CARTS. NOBODY KNOWS WHO'S SENDING THEM."])
     A.recruit("magnus", "Magnus Plum", "Cart rider", "front", ["r.dash", "r.lift"], "build", "hs-magnus", ("vanguard", ["might", "grit"], ["finesse"]), short="Magnus")
     A.person("magnus1", HA, 17, 19, "hs-magnus", "Magnus Plum", [iff({"flag": "chair.nan"}, A.lines(M, ["Lee! I've been thinking. I've been round that mine four hundred and six times, and the best bit was when somebody came to get me.", "I'm strong as a cart and nearly as fast. If your lighthouse ever needs pushing anywhere, I'm your man."]) + [choose("Ask Magnus to join the lighthouse?", opt("\"Come with us!\"", [say(M, "HELLOOOO, LIGHTHOUSE!"), sett(**{"met.magnus": True}), toast("Magnus Plum joins the lighthouse! Menu > Party: choose who travels with Lee.")]), opt("\"Not just yet.\"", A.lines(M, ["I'll be here. I'm not going ANYWHERE. It's lovely."])))], A.lines(M, ["I'm standing still! Look at me! I could do this all day!"]))], when={"flag": F("done"), "not": ["met.magnus", "recruited.magnus"]}, warm=True)
     for sp, fam, nm, tem, look in (("mine-gloamer", "gloamer", "Lantern moth", "curious", "gl-lampmoth"), ("coin-delver", "delver", "Copper beetle", "stubborn", "gl-copperbeetle"), ("crystal-brineback", "brineback", "Crystal crab", "proud", "gl-crystalcrab")): critters.KINDS[sp] = critters.K(sp, fam, nm, "", tem); critters.OWN[sp] = look
     A.quests.append(dict(id="hurtle", name="The man who can't get off", giver=W, steps=["Ride the cart up to the Hurtlestone Mine.", "Get past the two sets of points in the Lamp Galleries.", "Cross the gap in the Green Deep, and open the gate.", "Share out the river in the Wheel Hall.", "Send Magnus into the hay at the Glitter Sidings.", "Make a cart that weighs exactly eight, and see to the Weighmaster."])); A.where = {"hurtle": ("Winnie Wagstaff", HA)}
     for mid, fs in LEVERS.items(): A.maps[mid].resets += [F(k) for k in fs]
     A.goal(F("done"), quiet=[F(k) for k in ("flicker", "threw", "hayed", "rode", "river", "bell3", "w2", "w3", "w4", "w5", "met6", "tried", "been", "zoom")])
+
+
+# how the way in is joined to Clanghammer's finished painting: python3 tools/godlee/cities.py join hurtle
+JOIN = [dict(mid=CH, ways=[], stairs=[(8.05, 0, 9.95, 2.35)], things=[("made/noticepost", 6.95, 3.9, 1.1), ("made/heather", 7.1, 1.3, 1.1)])]
 
 
 def art(A):
