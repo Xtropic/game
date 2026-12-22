@@ -1,0 +1,89 @@
+{
+ "id": "gl-adv-kettle-quarrel",
+ "name": "The ice and the ember",
+ "backdrop": "fire",
+ "intro": [
+  "One's hot, one's cold, and they've both been waiting for somebody new to argue with.",
+  "Water squirt on the hot one. Lantern on the cold one."
+ ],
+ "won": "They forget what it was about",
+ "lost": "Caught in the middle of an argument",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Cinder cat",
+   "look": "gl-hearthling:#d86a30",
+   "skills": [
+    "pounce",
+    "c.sizzle"
+   ],
+   "hp": 52,
+   "level": 8
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Frost cat",
+   "look": "gl-fog-cat:#bfe6ff",
+   "skills": [
+    "pounce",
+    "nip"
+   ],
+   "hp": 52,
+   "level": 8
+  }
+ ]
+}

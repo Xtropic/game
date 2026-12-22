@@ -1,0 +1,72 @@
+{
+ "id": "gl-adv-glitterway-grumble",
+ "name": "Old Grumble",
+ "backdrop": "snow",
+ "intro": [
+  "Old Grumble has been woken up. He is NOT a morning person.",
+  "He's dripping wet from the thaw. What does Frost spray do to wet things?"
+ ],
+ "won": "Old Grumble is properly awake",
+ "lost": "Flattened by a yawn",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    188,
+    106
+   ],
+   "kith": true,
+   "name": "Old Grumble",
+   "look": "bd-grumble",
+   "skills": [
+    "maul",
+    "c.boom",
+    "c.horns",
+    "c.fog"
+   ],
+   "hp": 56,
+   "states": {
+    "wet": 3
+   },
+   "level": 3
+  }
+ ],
+ "boss": true
+}

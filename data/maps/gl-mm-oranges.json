@@ -1,0 +1,309 @@
+{
+ "id": "gl-mm-oranges",
+ "name": "The Court of Oranges",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "-": "water",
+  ":": "cobble",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "s": "steps"
+ },
+ "rows": [
+  "RRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRR::RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRR::RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRR::RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRR::RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR:L:::::::::::::::L:::::L::::::::::::::L:RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::L::::::::::::::::::::::::::::::::::L::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR:::::::::::::::::::---::::::::::::::::::RRRR",
+  "RRRR:::,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
+  "RRRR:::,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
+  "RRRR:::L,,L,,::,L,,L,::---::L,,L,,::L,,,,:::RRRR",
+  "RRRR:::,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
+  "RRRR:::,,L,,,::,,,L,,:::::::,,L,,,::,,,L,:::RRRR",
+  "RRRR::::::::::::::::::-----:::::::::::::::::RRRR",
+  "RRRR::-------::-------------------::------::RRRR",
+  "RRRR::-------::-------------------::------::RRRR",
+  "RRRR::::::::::::::::::-----:::::::::::::::::RRRR",
+  "RRRR:::,,L,,,::,,,L,,:::::::,,L,,,::,,,L,:::RRRR",
+  "RRRR::L,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
+  "RRRR:::,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
+  "RRRR:::L,,L,,::,L,,L,::---::L,,L,,::L,,,,:::RRRR",
+  "RRRR:::,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
+  "RRRR:::::::::::::::::::---:sssssssssssssssssRRRR",
+  "RRRR::L::::::::::::::::---:s::::::::::::::::RRRR",
+  "RRRR:::::::::::::::::::::::s::::::::::::::::RRRR",
+  "RRRR:::::::::::::::::::::::s:L::::::::::::::RRRR",
+  "RRRR:::::::::::::::::::::::s::::::::::::::::RRRR",
+  "RRRR:::::::::::::::::::::::s::::::::::::::::RRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 8,
+   "y": 2
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "flag": "set.morning-cart"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     41,
+     26,
+     41,
+     26
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.o.court"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     38,
+     31,
+     39,
+     31
+    ]
+   ]
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "morning.o.court",
+    "not": "morning.done"
+   },
+   "text": "Through the cedar door, to the pools.",
+   "at": [
+    38,
+    33
+   ]
+  },
+  {
+   "when": {
+    "not": "set.morning-cart"
+   },
+   "text": "The light has to go right round the garden, to the stone sun on the left. There's a corner with no mirror in it...",
+   "at": [
+    41,
+    27
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.o.court"
+   },
+   "text": "Light the stone sun on the left. Follow the beam, and see what stops it. (Hodhod can help.)",
+   "at": [
+    7,
+    21
+   ]
+  }
+ ],
+ "beams": [
+  {
+   "pts": [
+    [
+     6,
+     8
+    ],
+    [
+     41,
+     8
+    ]
+   ],
+   "color": 16764732
+  },
+  {
+   "pts": [
+    [
+     41,
+     8
+    ],
+    [
+     41.0,
+     4.45
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "not": [
+     "morning.o.one"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     41,
+     8
+    ],
+    [
+     41,
+     26
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     41,
+     26
+    ],
+    [
+     24,
+     26
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one",
+     "set.morning-cart"
+    ],
+    "not": [
+     "morning.o.cart"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     24,
+     26
+    ],
+    [
+     6,
+     26
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one",
+     "set.morning-cart",
+     "morning.quiet"
+    ],
+    "not": [
+     "morning.o.cart"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     6,
+     26
+    ],
+    [
+     6.0,
+     30.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one",
+     "set.morning-cart",
+     "morning.quiet"
+    ],
+    "not": [
+     "morning.o.cart",
+     "morning.o.low"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     6,
+     26
+    ],
+    [
+     6,
+     21
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one",
+     "set.morning-cart",
+     "morning.quiet",
+     "morning.o.low"
+    ],
+    "not": [
+     "morning.o.cart"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     41,
+     26
+    ],
+    [
+     43.55,
+     26.0
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one",
+     "set.morning-cart",
+     "morning.o.cart"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     41,
+     26
+    ],
+    [
+     41.0,
+     30.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one"
+    ],
+    "not": [
+     "set.morning-cart"
+    ]
+   }
+  }
+ ]
+}

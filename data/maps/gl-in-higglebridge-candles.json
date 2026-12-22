@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-higglebridge-candles",
+ "name": "Dip and Daughter, Candles",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "########",
+  "#kk_c_k#",
+  "#______#",
+  "#_t__t_#",
+  "#______#",
+  "#______#",
+  "####e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 5
+  }
+ ]
+}

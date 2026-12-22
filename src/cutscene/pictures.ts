@@ -1,5 +1,6 @@
 // The paintings a cut scene draws with. Each is loaded once, one at a time (the place paintings are huge, and an Xbox
 // has little memory), and only the piece that's drawn is kept, until the scene is over.
+import { Image } from "../core/files";
 import type { G } from "./kit";
 
 type Made = { cv: HTMLCanvasElement | null; done: boolean };

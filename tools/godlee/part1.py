@@ -39,7 +39,8 @@ objectives = {
     "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
     "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
     "g2": "Take the Lantern Launcher to Mayor Pennyworth by the well in the square.",
-    "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
+    "g3": "Plenty of time before the contest at sundown. See Mrs Haddock's stall, down the steps to the harbour.",
+    "g3?tut.shop": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
     "g4": "The Launcher shot off east. Chase it out of town along the cliff path (east edge of the square). Charlee has the scent!",
     "g4@gl-cliffpath": "Chase the Launcher east along the cliff path. Charlee has the scent!",
     "g5": "Charlee has the scent. Keep going east to the old quarry.",
@@ -58,12 +59,12 @@ SH, PB, CP, QY = "gl-shed", "gl-puddlebrook", "gl-cliffpath", "gl-quarry"
 goals = {
     "g1": {SH: [4, 6], PB: [6, 6]},
     "g2": {SH: [4, 6], PB: [17, 10]},
-    "g3": {SH: [4, 6], PB: [17, 10]},
+    "g3": {SH: [4, 6], PB + "?tut.shop": [17, 10], PB: [15, 17], "gl-harbour?tut.shop": [16, 1], "gl-harbour": [21, 6]},
     "g4": {PB: [31, 12], CP: [33, 5]},
     "g5": {PB: [31, 12], CP: [33, 5], QY: [10, 8]},
     "g6": {QY: [10, 8]},
     "g7": {QY: [0, 7], CP: [0, 5], PB: [11, 5], SH: [2, 5]},
-    "g8": {SH: [4, 6], PB: [20, 7], PB + "?glFlourAsked": [16, 16]},
+    "g8": {SH: [4, 6], PB + "?glFlour": [20, 7], PB + "?glFlourAsked": [16, 16], PB: [20, 7]},
     "g9": {SH: [4, 6], PB: [16, 12]},
     "g12": {SH: [2, 5]},
 }
@@ -213,12 +214,12 @@ S["fisher"] = [
     say("fisher", "Clear sky tonight. Good for lanterns. Good for falling stars too, my old mum used to say."),
     say(LEE, "They're not really stars. They're bits of space rock burning up in the air. Have you ever seen one land?"),
     say("fisher", "Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning. The Moon pulls the sea into a bulge, and the bulge has gone round the other way."),
-    iff({"not": "glWater"}, [
+    iff({"not": "glLaozi"}, [
         say("fisher", "See them sea cliffs? Hard rock. And the sea's only water. But it's winning. The cliffs are always falling, a bit every winter."),
         say("fisher", "There was a wise old fellow, Laozi, a long way off and a long time ago. Said nothing's softer than water, and nothing beats it at wearing down the hard things."),
         say(LEE, "So soft can beat hard. If it keeps going."),
         say("fisher", "Now you're thinking like the sea."),
-        sett(glWater=True),
+        sett(glLaozi=True),
     ]),
   ]),
 ]
@@ -419,7 +420,7 @@ S["crumbJob"] = [
         sett(glFlourAsked=True),
     ], [
         iff({"flag": "glFlour", "not": "glFlourDone"}, [
-            say("baker", "You star! Here, a lantern bun, still warm. One for the hound too, before he takes it."),
+            say("baker", "You star! Here, a lantern bun, still warm. One for the hound too, before he takes it. Go and eat them by the old well, love. Best seat in town."),
             n("Charlee is already licking crumbs off his nose. Nobody saw him move."),
             sett(glFlourDone=True), run("dayCheck"),
         ], [say("baker", "Off you go, I've buns in the oven.")]),
@@ -738,11 +739,16 @@ part10.add(globals())
 districts.add(globals())
 hidden.add(globals())
 interiors.add(globals())
+_were = ({id(a) for a in actors}, set(S), {id(t) for t in steps})  # the first story, before the cities and adventure places came
+import cities; cities.add(globals())  # cities and towns: every city_*.py (cities.py says how to add one)
+import adventures; adventures.add(globals())  # adventure places: every adv_*.py (adventures.py says how to add one)
+
+import purse; purse.lighten([a for a in actors if id(a) not in _were[0]], [S[k] for k in S if k not in _were[1]], [t for t in steps if id(t) not in _were[2]])
 
 # Brain Sparks (audit 9: choosing didn't matter in science questions): the right answer first time earns a Brain Spark
 # and 10 coin, once per question. The count shows in the notebook's Ranks page.
 QUIZ = [("chorePour", 1), ("choreLeaves", 0), ("lamp", 0), ("mayorHerald", 0), ("engine", 0), ("engineGo", 0), ("fog", 0),
-        ("brakkLH", 0), ("voyage", 0), ("clatterHunt", 0), ("reservoir", 0), ("tansy", 0), ("socratic", 0),
+        ("brakkTrials", 0), ("voyage", 0), ("clatterHunt", 0), ("reservoir", 0), ("tansy", 0), ("socratic", 0),
         ("still", 0), ("crossing", 0), ("gerDoors", 0), ("judeWhy", 0), ("roadStart", 0), ("lastDoor", 0), ("haldis", 0), ("sunkBell", 0)]
 def _spark(key):
     return iff({"not": key}, [{"set": {key: True}}, {"add": {"brainSparks": 1}}, {"pay": -10, "then": []}, toast("Sharp thinking! +1 Brain Spark, +10 coin")])
@@ -783,7 +789,7 @@ TRADER_LINE = {"gl-market": "The market stall sells honey salves, tea, gadget pa
                "gl-ember": "Hrafn sells hot bread, salves, lava-glass charms, a lens, a thick wool coat, and early wrench upgrades.",
                "gl-sun": "Parveen makes the finest brasswork in Sunmarch, and can turn Lee's wrench into a masterpiece.",
                "gl-frost": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master."}
-TRADER_LOOK = {"in-brass": "hettymum", "fl-fish": "hettymum", "in-weaver": "baker", "in-hotbread": "fisher"}
+TRADER_LOOK = {"in-brass": "sm-woman3", "fl-fish": "hettymum", "in-weaver": "baker", "in-hotbread": "fisher"}
 for a in actors:
     if a["id"] in TRADERS:
         shop = TRADERS[a["id"]]
@@ -796,10 +802,12 @@ treasures.add(globals())  # treasures for the kingdom and the critters
 critters.add(globals())  # wild critters to befriend in every realm
 import lore; lore.build()  # the Critter Book: families, kinds, personalities, named critters
 import quests; quests.add(globals())  # favours asked by district recruits, and people from the story who join
+cities.finish(globals())
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
 import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
+import gathering; gathering.add(globals())  # the story thread: who sends Lee to the places off the road, and where each is remembered
 
 story = {
     "id": "godlee",
@@ -813,7 +821,7 @@ story = {
         {"near": "jude", "range": 3, "do": [n("Lee does the Bap Banap dance. Jude does it too, much faster and much worse, and falls over laughing."), say("jude", "Encore, old chap! ENCORE!")]},
         {"near": "pottle", "range": 3, "do": [n("Lee does the Bap Banap dance. Mr Pottle watches with great seriousness, then does exactly the same dance, perfectly, without smiling once.")]},
         {"near": "mayor", "range": 3, "do": [say("mayor", "Is that... is that what young people do now? Splendid. Splendid!")]},
-    ], "hazards": [], "scripts": S,
+    ], "hazards": globals().get("hazards", []), "scripts": S,
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w") as f:

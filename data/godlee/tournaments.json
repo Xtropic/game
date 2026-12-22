@@ -7,6 +7,32 @@
   "Champion",
   "Legend"
  ],
+ "rivalNews": [
+  {
+   "since": 31,
+   "text": "Mine wouldn't go down the Greyford road today. They just sat down and growled at nothing."
+  },
+  {
+   "since": 34,
+   "text": "You're the one who got Greyford's colours back! Mine will walk down that road again now."
+  },
+  {
+   "since": 41,
+   "text": "Grey ships went over last night. My lot hid under the bed. So did I."
+  },
+  {
+   "since": 50,
+   "text": "Mine all sleep in one big pile now. They only do that when something's coming."
+  },
+  {
+   "since": 64,
+   "text": "They don't growl at the grey ships any more. They stand in front of me instead."
+  },
+  {
+   "since": 108,
+   "text": "Mine sleep all over the place again, upside down, feet everywhere. That's how I know it's really over."
+  }
+ ],
  "events": [
   {
    "id": "puddle-show",
@@ -21,6 +47,18 @@
    "prize": {
     "coin": 40,
     "item": "salve"
+   },
+   "tough": 1.1,
+   "rival": {
+    "who": "posy",
+    "before": [
+     "A girl with leaves in her hair waves from the far corner.",
+     "I'm Posy, and this is Truffle. He bites. Good luck!"
+    ],
+    "after": [
+     "Posy shakes Lee's hand, very seriously.",
+     "I'll bring somebody new next time."
+    ]
    },
    "rounds": [
     {
@@ -52,14 +90,14 @@
      "name": "The final",
      "foes": [
       {
-       "species": "market-reedcat",
+       "species": "reedcat",
        "level": 6,
-       "name": "Sir Scruff"
+       "name": "Truffle"
       },
       {
-       "species": "reedcat",
+       "species": "market-reedcat",
        "level": 5,
-       "name": "Twiglet"
+       "name": "Sir Scruff"
       }
      ]
     }
@@ -78,6 +116,18 @@
    "prize": {
     "coin": 90,
     "fitting": "gl-feather"
+   },
+   "tough": 1.3,
+   "rival": {
+    "who": "posy",
+    "before": [
+     "Posy again, red-cheeked from the climb.",
+     "This is Daisy. She and Truffle share a blanket. They're best friends."
+    ],
+    "after": [
+     "",
+     "Truffle's teaching Daisy to growl. You just wait."
+    ]
    },
    "rounds": [
     {
@@ -114,14 +164,14 @@
      "name": "The final",
      "foes": [
       {
-       "species": "spirecrest",
+       "species": "terrace-doe",
        "level": 10,
-       "name": "Emperor Fluff"
+       "name": "Daisy"
       },
       {
-       "species": "terrace-doe",
+       "species": "reedcat",
        "level": 9,
-       "name": "Nettle"
+       "name": "Truffle"
       }
      ]
     }
@@ -140,6 +190,18 @@
    "prize": {
     "coin": 160,
     "fitting": "gl-brass"
+   },
+   "tough": 1.7,
+   "rival": {
+    "who": "posy",
+    "before": [
+     "Posy is bouncing on her toes.",
+     "Truffle and Daisy had a baby! Meet Tumble. Whiskers from Dad, long legs from Mum."
+    ],
+    "after": [
+     "Posy scratches Tumble's ears.",
+     "He's only little. Truffle and Daisy live in the meadows now. They send leaves."
+    ]
    },
    "rounds": [
     {
@@ -181,14 +243,14 @@
      "name": "The final",
      "foes": [
       {
-       "species": "coal-delver",
+       "species": "ridgecat",
        "level": 13,
-       "name": "The Boiler"
+       "name": "Tumble"
       },
       {
-       "species": "clay-delver",
+       "species": "coal-delver",
        "level": 12,
-       "name": "Kiln"
+       "name": "The Boiler"
       }
      ]
     }
@@ -207,6 +269,18 @@
    "prize": {
     "coin": 260,
     "fitting": "gl-ember"
+   },
+   "tough": 1.7,
+   "rival": {
+    "who": "posy",
+    "before": [
+     "",
+     "I read about crossing a puffwing with a cinder pup. So I did. This is Lampwick. He's warm!"
+    ],
+    "after": [
+     "",
+     "You're really good at this. One ring left. I'll be there."
+    ]
    },
    "rounds": [
     {
@@ -248,14 +322,14 @@
      "name": "The final",
      "foes": [
       {
-       "species": "cinder-hearthling",
+       "species": "emberwing",
        "level": 16,
-       "name": "Old Magma"
+       "name": "Lampwick"
       },
       {
-       "species": "sootwing",
+       "species": "ridgecat",
        "level": 15,
-       "name": "Flue"
+       "name": "Tumble"
       },
       {
        "species": "cinder-hearthling",
@@ -279,6 +353,18 @@
    "prize": {
     "coin": 500,
     "fitting": "gl-frostbead"
+   },
+   "tough": 1.75,
+   "rival": {
+    "who": "posy",
+    "before": [
+     "Posy has icicles on her scarf and the biggest grin on the ice.",
+     "Last one. All three of mine are ones I bred myself. No going easy!"
+    ],
+    "after": [
+     "Posy laughs so hard she sits down on the ice.",
+     "Best bout ever. None of them ran off, did you see? Not yours, and not mine."
+    ]
    },
    "rounds": [
     {
@@ -320,19 +406,19 @@
      "name": "The final",
      "foes": [
       {
-       "species": "cliff-bellower",
+       "species": "roarcat",
        "level": 19,
-       "name": "Grandfather Frost"
+       "name": "Thunderpaws"
       },
       {
-       "species": "snow-strider",
+       "species": "emberwing",
        "level": 18,
-       "name": "Aurora"
+       "name": "Lampwick"
       },
       {
-       "species": "fog-reedcat",
+       "species": "ridgecat",
        "level": 18,
-       "name": "Whisper"
+       "name": "Tumble"
       }
      ]
     }

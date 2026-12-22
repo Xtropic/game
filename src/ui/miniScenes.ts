@@ -16,12 +16,12 @@ const style = (size: number, fill = "#fff4dc") => ({ fontFamily: FONT, fontSize:
 export const rankName = (r: number): string => (r ? RANK_NAMES[r - 1] : "");
 
 /** What every minigame screen shares: a backdrop, a title/hint line, a bottom line, and leaving with a rank. */
-abstract class MiniScene implements Scene {
+export abstract class MiniScene implements Scene {
   abstract readonly id: string;
   readonly music = "town";
   readonly view = new Container();
   /** Paintings behind, the live drawing, painted people, a veil for the title and result cards, then the words. */
-  protected back = new Sprite();
+  protected wall = new Sprite();
   protected g = new Graphics();
   protected mid = new Container();
   protected veil = new Graphics();
@@ -32,15 +32,15 @@ abstract class MiniScene implements Scene {
   protected phase = "intro";
   protected gone = false;
   constructor(protected best: number, private onDone: (rank: number) => void) {}
-  enter(game: Game): void { this.game = game; this.view.addChild(this.back, this.g, this.mid, this.veil, this.hud, this.foot); this.setup(); }
+  enter(game: Game): void { this.game = game; this.view.addChild(this.wall, this.g, this.mid, this.veil, this.hud, this.foot); this.setup(); }
   exit(): void { for (const t of this.pics.values()) t.destroy(true); this.pics.clear(); dropPictures(); }
   private pics = new Map<string, Texture>();
   /** A piece of a place painting behind everything, cropped round fx, fy (0..1). */
   protected backdrop(id: string, fx: number, fy: number, zoom: number, dim = 0): void {
     const cv = keep(`mini|${id}`, `painted/${id}/ground.webp`, (im) => { const iw = im.naturalWidth, ih = im.naturalHeight, cw = Math.min(iw / zoom, (ih * 16) / 9), ch = (cw * 9) / 16, sx = Math.max(0, Math.min(iw - cw, fx * iw - cw / 2)), sy = Math.max(0, Math.min(ih - ch, fy * ih - ch / 2)); return canvas(1280, 720, dim ? `brightness(${1 - dim})` : "none", (c) => c.drawImage(im, sx, sy, cw, ch, 0, 0, 1280, 720)); });
     if (!cv) return;
-    if (!this.pics.has(id)) { const t = Texture.from(cv); this.pics.set(id, t); this.back.texture = t; }
-    const k = Math.max(this.W / 1280, this.H / 720); this.back.scale.set(k); this.back.x = (this.W - 1280 * k) / 2; this.back.y = (this.H - 720 * k) / 2;
+    if (!this.pics.has(id)) { const t = Texture.from(cv); this.pics.set(id, t); this.wall.texture = t; }
+    const k = Math.max(this.W / 1280, this.H / 720); this.wall.scale.set(k); this.wall.x = (this.W - 1280 * k) / 2; this.wall.y = (this.H - 720 * k) / 2;
   }
   /** A painting of somebody (feet at the sprite's x, y), h tall once it has loaded. */
   protected person(src: string): Sprite { const sp = new Sprite(); sp.anchor.set(0.5, 1); Assets.load<Texture>(src).then((t) => { if (!sp.destroyed) sp.texture = t; }).catch(() => undefined); this.mid.addChild(sp); return sp; }
@@ -137,7 +137,7 @@ export class PottleScene extends MiniScene {
   private draw(): void {
     if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), p = this.game2;
-    this.back.visible = true; this.backdrop("puddlebrook", 0.2, 0.5, 2.6); this.dimAll(0);
+    this.wall.visible = true; this.backdrop("puddlebrook", 0.2, 0.5, 2.6); this.dimAll(0);
     this.hud.style.fontSize = this.phase === "intro" || this.phase === "over" ? 20 : 26;
     const showing = this.phase === "show" && this.showAt < p.shown.length && this.clock >= 0 && this.clock < this.stepTime() * 0.8 ? p.shown[this.showAt] : null;
     const doing = showing ? showing.move : this.phase === "copy" && this.flash > 0 ? this.lastPress : null;

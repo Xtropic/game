@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-cloudspire-boatshed",
+ "name": "Nima's Boat Shed",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#x_kkk_xx_#",
+  "#_________#",
+  "#__sssss__#",
+  "#__sssss__#",
+  "#x_______t#",
+  "#_________#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 6
+  }
+ ]
+}

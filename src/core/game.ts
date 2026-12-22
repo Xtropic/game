@@ -4,7 +4,7 @@ import { Gamepads } from "./gamepad";
 import type { TouchControls } from "./touch";
 import { SceneStack } from "./scene";
 import { device } from "./device";
-import { SaveStore, browserKV } from "./save";
+import { SaveStore, type KV } from "./save";
 import { Voices } from "../audio/voice";
 import { addXp, gains, person, type Attr, type Progress } from "../cast/attributes";
 import type { Loadout } from "../gear/weapons";
@@ -23,10 +23,13 @@ export class Game {
   /** On-screen controls and tilt walking on phones and tablets (set at boot on touch screens). */
   touch?: TouchControls;
   readonly pads = new Gamepads(this.input, () => this.app.canvas as HTMLCanvasElement | undefined);
-  readonly saves = new SaveStore(browserKV());
+  readonly saves: SaveStore;
   readonly scenes = new SceneStack(this);
   readonly stage = new Container();
   readonly voices = new Voices();
+  constructor(kv: KV) { this.saves = new SaveStore(kv); }
+  /** The page is about to start again on another save (New Game, Load): this game must not be saved over it on the way out. */
+  leaving = false;
   playSeconds = 0;
   /** Story and world state that goes into save files. */
   flags: Record<string, boolean | number | string> = {};
@@ -81,14 +84,16 @@ export class Game {
   /**
    * Draws everything `z` times bigger (a TV across the room): the host is laid out `z` times smaller and scaled
    * back up, so every screen lays out as on a smaller screen, and the renderers draw `z` times finer to stay sharp.
+   * `edges` draws it in from every side by that many hundredths of the screen, for a TV that cuts its edges off.
    */
-  setZoom(z: number): void {
+  setZoom(z: number, edges = 0): void {
     const host = this.host; if (!host) return;
     z = Math.max(1, z);
-    const key = `${z}:${innerWidth}x${innerHeight}`; if (key === this.zoomKey) return; this.zoomKey = key; device.zoom = z;
-    Object.assign(host.style, z === 1 ? { width: "", height: "", right: "", bottom: "", transform: "", transformOrigin: "" }
-      : { width: `${innerWidth / z}px`, height: `${innerHeight / z}px`, right: "auto", bottom: "auto", transform: `scale(${z})`, transformOrigin: "0 0" });
-    this.app.renderer.resolution = Math.min(4, this.baseRes * z);
+    const key = `${z}:${edges}:${innerWidth}x${innerHeight}`; if (key === this.zoomKey) return; this.zoomKey = key; device.zoom = z;
+    Object.assign(host.style, z === 1 && !edges ? { width: "", height: "", right: "", bottom: "", transform: "", transformOrigin: "" }
+      : { width: `${innerWidth * (1 - edges / 50) / z}px`, height: `${innerHeight * (1 - edges / 50) / z}px`, right: "auto", bottom: "auto", transform: `translate(${innerWidth * edges / 100}px, ${innerHeight * edges / 100}px) scale(${z})`, transformOrigin: "0 0" });
+    // never finer than 1080 lines on a TV: an Xbox gives a web page little memory, and a 4K picture takes four times as much
+    this.app.renderer.resolution = Math.min(4, this.baseRes * z, device.tv ? 1080 / (innerHeight / z) : 4);
     this.app.resize();
   }
 
@@ -101,12 +106,22 @@ export class Game {
     this.app.stage.addChild(this.stage);
     this.input.attach(window);
     this.app.renderer.on("resize", (w: number, h: number) => this.scenes.resize(w, h));
+    // The console took the graphics back (short of memory, or after a long sleep). PixiJS redraws everything when they return;
+    // if they don't, start the page again from the last save.
+    let gone = 0;
+    this.app.canvas.addEventListener("webglcontextlost", () => { clearTimeout(gone); gone = window.setTimeout(() => location.reload(), 6000); });
+    this.app.canvas.addEventListener("webglcontextrestored", () => {
+      clearTimeout(gone);
+      // PixiJS 8 forgets the old pictures in 16 of its texture places, but a place with more keeps black squares: forget them all
+      (this.app.renderer as unknown as { texture: { resetState?: () => void } }).texture.resetState?.();
+    });
     this.app.ticker.add((t) => this.frame(t.deltaMS / 1000));
   }
 
   /** Advance by real elapsed seconds: fixed-step updates, then one render pass. */
   frame(elapsed: number): void {
     this.pads.poll(Math.min(elapsed, 0.1));
+    if (this.pads.away) { this.scenes.render(0); return; } // no controller: everything waits
     this.touch?.poll();
     this.acc += Math.min(elapsed, 0.25);
     while (this.acc >= STEP) {

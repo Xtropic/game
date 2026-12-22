@@ -1,0 +1,84 @@
+{
+ "id": "gl-adv-humdrum-rattlers",
+ "name": "Rattle beetles",
+ "backdrop": "scree",
+ "intro": [
+  "Rattle beetles. They can't see in the dark, so they listen. All this noise has fetched them.",
+  "Hard shells! Squirt them first, then zap."
+ ],
+ "won": "The beetles rattle away",
+ "lost": "Rattled",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Rattle beetle",
+   "look": "glass-delver:#7090c0",
+   "skills": [
+    "nip",
+    "c.sting"
+   ],
+   "hp": 28,
+   "level": 4
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Rattle beetle",
+   "look": "glass-delver:#7090c0",
+   "skills": [
+    "nip",
+    "c.sting"
+   ],
+   "hp": 28,
+   "level": 4
+  }
+ ]
+}

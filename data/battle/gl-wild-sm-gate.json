@@ -1,0 +1,114 @@
+{
+ "id": "gl-wild-sm-gate",
+ "name": "Wild critters: sand crabs and a dune strider",
+ "backdrop": "sand",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (on the Team tab) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Sand crab",
+   "look": "gl-sand-crab",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 70,
+   "kith": true,
+   "level": 14,
+   "species": "sand-brineback",
+   "temperament": "gentle"
+  },
+  {
+   "id": "w2",
+   "name": "Dune strider",
+   "look": "gl-strider",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.kick"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 70,
+   "kith": true,
+   "level": 14,
+   "species": "dune-strider",
+   "temperament": "skittish"
+  },
+  {
+   "id": "w3",
+   "name": "Sand crab",
+   "look": "gl-sand-crab",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 70,
+   "kith": true,
+   "level": 14,
+   "species": "sand-brineback",
+   "temperament": "gentle"
+  }
+ ]
+}

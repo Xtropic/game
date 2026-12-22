@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-sunmarch-granny",
+ "name": "Bibi Gol's Kitchen",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#ck_kk#",
+  "#_____#",
+  "#_tt__#",
+  "#_____#",
+  "#b____#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 6
+  }
+ ]
+}
