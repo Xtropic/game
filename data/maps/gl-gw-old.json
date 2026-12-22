@@ -3,10 +3,11 @@
  "name": "The Clear Hall",
  "music": "town",
  "legend": {
-  "%": "sand",
+  "*": "snow",
   "L": "stall",
   "R": "rock",
-  "e": "exit"
+  "e": "exit",
+  "i": "ice"
  },
  "rows": [
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -19,25 +20,25 @@
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRR%%%%%%%RRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRR%%%%%%%%%%%%%%%%%%%%RRRRRRRRR",
-  "RRRRRRRRRRR%%%%%%%%%%%%%%%%%%%%%%%%RRRRRRR",
-  "RRRRRRRRRRR%%%%%%%%%%%%%%%%%%%%%%L%%%RRRRR",
-  "RRRRRRRRRR%%%%%%%%%%%%%%%%%%%%%%%%%%%RRRRR",
-  "RRRRRRRRRRR%%%%%%%%%%%%%%%%%%%%%%%%%RRRRRR",
-  "RRRRRRRRRRRR%%%%%%%%%%%%%%%%%%%%%%%RRRRRRR",
-  "RRRRRRRRRRRRRR%%%%%%%%%%%%%%%%%%R%%RRRRRRR",
-  "RRRRRRRRRRRRRRRR%%%%%%%%%%RRRRRRR%%%RRRRRR",
-  "RRRRRRR%%%%RR%%%%%%%%RRRRRRRRRRR%%%%%%%RRR",
-  "RRRRR%%%%%%%%%%%%%%%%RRRRRRRRRR%%%%%L%%%RR",
-  "RRRR%%%%%%%%%%%%%%%%%RRRRRRRRRR%%%%%%%%%RR",
-  "RRRR%%%%%%%%%%%%%%%%%RRRRRRRRRRR%%%%%%%%RR",
-  "RRRRR%%%%%%%%%%%%%%%%RRRRRRRRRRR%%%%%LLRRR",
-  "RRRRRR%%%%%%%RRRRRRRRRRRRRRRRRRRR%%%%RRRRR",
-  "RRRRRR%%%%%%RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRR%%%%%%RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRR%%%%%%RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRR%%%%%%RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRR********************RRRRRRRRR",
+  "RRRRRRRRRRR************************RRRRRRR",
+  "RRRRRRRRRRRiiiiiiiiiiiiiiiii*****L***RRRRR",
+  "RRRRRRRRRRiiiiiiiiiiiiiiiiiii********RRRRR",
+  "RRRRRRRRRRRiiiiiiiiiiiiiiiiiii******RRRRRR",
+  "RRRRRRRRRRRRiiiiiiiiiiiiiii********RRRRRRR",
+  "RRRRRRRRRRRRRRiiiiiiiiiiiiii****R**RRRRRRR",
+  "RRRRRRRRRRRRRRRRiiiiiiiiiiRRRRRRR***RRRRRR",
+  "RRRRRRR****RR********RRRRRRRRRRR*******RRR",
+  "RRRRR****************RRRRRRRRRR*****L***RR",
+  "RRRR*****************RRRRRRRRRR*********RR",
+  "RRRR*****************RRRRRRRRRRR********RR",
+  "RRRRR****************RRRRRRRRRRR*******RRR",
+  "RRRRRR*******RRRRRRRRRRRRRRRRRRRR****RRRRR",
+  "RRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRReeeeeeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
  ],
  "entities": [
@@ -55,7 +56,7 @@
    "when": {
     "not": "glitterway.her"
    },
-   "text": "It's very quiet. Go and see what Sarnai found.",
+   "text": "It's very quiet. Slide up and see what Sarnai found.",
    "at": [
     21,
     12

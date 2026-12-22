@@ -59,7 +59,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   };
   const actor = (name) => page.evaluate((id) => { const a = window.__lull.scene().shown.find((s) => s.a.id === id)?.a; return a && [a.x, a.y]; }, name[0] === "=" ? name.slice(1) : `${id}-${name}`); // "=hb-salt": somebody who isn't this place's own
   /** Turns to face a tile next to Lee. */
-  const face = async (x, y) => { const s = await state(), dx = Math.sign(x - s.tile[0]), dy = Math.sign(y - s.tile[1]); await tap(KEY[dx && dy ? `${dx},0` : `${dx},${dy}`]); };
+  const face = async (x, y) => { const s = await state(), dx = Math.sign(x - s.tile[0]), dy = Math.sign(y - s.tile[1]); const k = KEY[dx && dy ? `${dx},0` : `${dx},${dy}`]; await page.keyboard.down(k); await frame(2); await page.keyboard.up(k); await frame(); }; // held for two frames: a tap between two slow ones never turns him
   /** Walks up to somebody or something, turns to it and presses the button. */
   const use = async (name) => {
     const at = await actor(name); if (!at) { const s = await state(); fail(`${name} isn't here (${s.map})`); throw new Error(`no ${name}`); }

@@ -79,13 +79,14 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     run = np.full(W, 1e6, np.float32); above = np.zeros((H, W), np.float32)
     for y in range(H): run = np.where(wall[y], run + 1, 0); above[y] = run
     tall = art.get("tall", 1.7) * PX * (1 + .07 * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
+    if art.get("cap"): face &= blur(face.astype(np.float32), PX * .34) > .46  # no dead straight cuts where a wall ends
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
     fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
     if art.get("cap"):  # outdoors, high ground under snow: soft drifts in the colour of the light, with blue in the hollows
         drift = small((11, 16)); drift = drift / drift.std(); fine = small((2.4, 5)); fine = fine / fine.std(); hollow = np.clip(-drift * .5 - .1, 0, 1)[..., None] * .30; cap = np.array(art["top"], np.float32) * (1 + .035 * drift + .012 * fine)[..., None]; cap = cap * (1 - hollow) + cap * np.array(art["cap"], np.float32) / 255 * hollow
-        near_edge = np.exp(-np.maximum(0, dist) * 1.6)[..., None]; cap = cap * (1 + .05 * near_edge)
+        near_edge = np.exp(-np.maximum(0, dist) * 1.6)[..., None]; cap = cap * (1 + .05 * near_edge); k = np.clip(dist / .55, 0, 1)[..., None]; bank = np.array(art["cap"], np.float32) * .86; cap = bank + (cap - bank) * k ** .8; cap = np.where((np.abs(dist - .5) < .07)[..., None], np.minimum(255, cap * 1.12 + 10), cap)  # a snow bank all round: blue in its own shade, white along the top
     tp = cap if art.get("cap") else turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
     a = np.where(wall[..., None], np.where(face[..., None], fc, tp), a)
     rim = wall & (np.abs(below - tall) < PX * .05); lip = wall & ~face & (above < PX * .07); a = np.where((rim | lip)[..., None], np.minimum(255, np.array(art["face"], np.float32) * 1.42), a)

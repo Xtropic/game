@@ -148,9 +148,9 @@ export class ExploreScene implements Scene, StoryHost {
   private winds = new Winds(); private windMap = "";
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; even?: boolean; done: () => void } | null = null;
-  private shoving = 0;
+  private shoving = 0; private landed = false;
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
-  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; sprite?: Sprite; clack: number; done: () => void } | null = null;
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; who: string; clack: number; done: () => void } | null = null;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** After each slide on the ice, a breath before the next; which way the last one went; and when he last bumped. */
   private iceRest = 0; private iceAcross = false; private iceBump = 0;
@@ -1079,6 +1079,7 @@ export class ExploreScene implements Scene, StoryHost {
       const extra = companyUnits(def, friends, critters, lee + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
+    if (def.units.some((u) => "states" in u)) def = { ...def, units: def.units.map((u) => structuredClone(u)) }; // foes that start wet or cold must start so on a retry too
     const id = def.id;
     this.game.scenes.push(new BattleScene(def, SKILLS, {
       levels: this.game.levels(),
@@ -1403,6 +1404,7 @@ export class ExploreScene implements Scene, StoryHost {
     // God Lee: a dark backing so the goal reads from the sofa over sky, snow or sand
     this.objBack.clear();
     if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(6, 4, this.objective.x + this.objective.width + 12 - 6, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.toastLabel.text) { const y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 18 : 0); this.toastLabel.y = y; this.objBack.roundRect(6, y - 6, this.toastLabel.width + 22, this.toastLabel.height + 12, 8).fill({ color: 0x120c08, alpha: 0.6 }); } // on snow or sand the words need something dark behind them
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
     const cx = 26, cy = 12 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
@@ -1498,14 +1500,14 @@ export class ExploreScene implements Scene, StoryHost {
   roll(who: string, path: [number, number][], solo: boolean, done: () => void): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, sprite: this.shown.find((s) => s.a.id === who)?.sprite, clack: 0, done }; FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, done }; FUNNY.clank();
   }
   private rollOn(dt: number): void {
     const r = this.rail!, end = r.len[r.len.length - 1], top = 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
     let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
     if ((r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
-    const sway = Math.sin(r.at * 0.24) * 0.5 * (r.v / top); if (r.sprite) { r.sprite.x = x; r.sprite.y = y + sway; }
+    const sway = Math.sin(r.at * 0.24) * 0.5 * (r.v / top); const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; if (cart) { cart.x = x; cart.y = y + sway; } // looked up afresh: the map makes new sprites when its painting arrives, even half way along
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
@@ -1521,7 +1523,8 @@ export class ExploreScene implements Scene, StoryHost {
     for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
     if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
-    this.glide = null; if (g.ride) for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; }
+    this.glide = null; if (g.ride) { this.landed = true; for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; } }
+    else if (this.landed) { this.landed = false; this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + Math.sign(Math.round(g.dx)) * 9; f.sprite.y = this.player.y + 3; } } // off the boat: they land on the bank with him, not in the water
     this.lastTile = this.tileKey(); if (g.ride) this.refresh(); g.done();
   }
 

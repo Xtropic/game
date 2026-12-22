@@ -60,6 +60,9 @@
     "c.sting"
    ],
    "hp": 24,
+   "states": {
+    "wet": 3
+   },
    "level": 2
   },
   {
@@ -78,6 +81,9 @@
     "c.shell"
    ],
    "hp": 28,
+   "states": {
+    "wet": 3
+   },
    "level": 2
   }
  ]

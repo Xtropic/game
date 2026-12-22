@@ -14799,52 +14799,65 @@
    "talk": [
     {
      "if": {
-      "flag": "glitterway.done"
+      "flag": "recruited.nergui"
      },
      "then": [
       {
        "say": "glitterway-tuya",
-       "text": "\"Uncle Nergui says you found something wonderful. He won't tell me what. He just keeps smiling at his soup.\""
+       "text": "\"Uncle Nergui's gone to live in a lighthouse! He's left me in charge of the glacier. I've told it to behave.\""
       }
      ],
      "else": [
       {
-       "say": "glitterway-tuya",
-       "text": "\"This path goes up to Old Creaker. It's a glacier. That's a river, but made of ice.\""
-      },
-      {
        "if": {
-        "stage": [
-         "g64",
-         "g65"
-        ]
+        "flag": "glitterway.done"
        },
        "then": [
         {
          "say": "glitterway-tuya",
-         "text": "\"Before the hounds went missing, they kept howling at it. Every night, ever since the grey ships flew over the top. Grandmother Oyun says a hound only howls like that for somebody who's been left behind.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"Who's up there?\""
-        },
-        {
-         "say": "glitterway-tuya",
-         "text": "\"Only my uncle Nergui. And he isn't left behind. He's just slow. Will you go and see?\""
+         "text": "\"Uncle Nergui says you found something wonderful. He won't tell me what. He just keeps smiling at his soup.\""
         }
        ],
        "else": [
         {
          "say": "glitterway-tuya",
-         "text": "\"The hounds are home, but they won't stop howling at it. Grandmother Oyun says a hound only howls like that for somebody who's been left behind.\""
+         "text": "\"This path goes up to Old Creaker. It's a glacier. That's a river, but made of ice.\""
         },
         {
-         "say": "rhea",
-         "text": "\"Who's up there?\""
-        },
-        {
-         "say": "glitterway-tuya",
-         "text": "\"Only my uncle Nergui. And he isn't left behind. He's just slow. Will you go and see?\""
+         "if": {
+          "stage": [
+           "g64",
+           "g65"
+          ]
+         },
+         "then": [
+          {
+           "say": "glitterway-tuya",
+           "text": "\"Before the hounds went missing, they kept howling at it. Every night, ever since the grey ships flew over the top. Grandmother Oyun says a hound only howls like that for somebody who's been left behind.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"Who's up there?\""
+          },
+          {
+           "say": "glitterway-tuya",
+           "text": "\"Only my uncle Nergui. And he isn't left behind. He's just slow. Will you go and see?\""
+          }
+         ],
+         "else": [
+          {
+           "say": "glitterway-tuya",
+           "text": "\"The hounds are home, but they won't stop howling at it. Grandmother Oyun says a hound only howls like that for somebody who's been left behind.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"Who's up there?\""
+          },
+          {
+           "say": "glitterway-tuya",
+           "text": "\"Only my uncle Nergui. And he isn't left behind. He's just slow. Will you go and see?\""
+          }
+         ]
         }
        ]
       }
@@ -14905,7 +14918,7 @@
       },
       {
        "say": "glitterway-nergui",
-       "text": "\"It's MOVING! Twelve centimetres since yesterday. For a glacier, that's a gallop!\""
+       "text": "\"It's MOVING! Twelve centimetres since yesterday. For Old Creaker, that's a gallop!\""
       },
       {
        "say": "glitterway-nergui",
@@ -15055,8 +15068,21 @@
    "look": "glint",
    "talk": [
     {
-     "say": "",
-     "text": "A round felt tent. A note is pinned to the door: \"GONE TO WATCH THE GLACIER. BACK BY SPRING.\""
+     "if": {
+      "flag": "recruited.nergui"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A note is pinned to the door: \"GONE TO SEE IF A LIGHTHOUSE MOVES. PLEASE FEED GRUMBLE.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A round felt tent. A note is pinned to the door: \"GONE TO WATCH THE GLACIER. BACK BY SPRING.\""
+      }
+     ]
     }
    ],
    "name": "Nergui's ger"
@@ -15074,11 +15100,11 @@
     },
     {
      "say": "rhea",
-     "text": "\"You drill them out of a glacier. Every layer is one winter's snow, and the bubbles are air from the day it was squashed shut.\""
+     "text": "\"You drill them out of a glacier. Every layer is a year's snow, and the bubbles are air from when it was squashed shut.\""
     },
     {
      "say": "rhea",
-     "text": "\"So you can find out what the air was like before anybody was here to breathe it. That's a time machine made of ice.\""
+     "text": "\"So you can find out what the air was like thousands and thousands of years ago. That's a time machine made of ice.\""
     }
    ],
    "name": "Sticks of ice"
@@ -16219,7 +16245,7 @@
    ],
    "when": {
     "flag": "quest.glitterway.4",
-    "not": "glitterway.done"
+    "not": "glitterway.beat"
    },
    "name": "Nergui"
   },
@@ -16383,7 +16409,7 @@
          }
         },
         {
-         "toast": "Roly the mossroller joins! Menu > Party: choose a critter to travel with Lee."
+         "toast": "A mossroller joins! Menu > Party: choose a critter to travel with Lee."
         }
        ]
       },
@@ -17317,7 +17343,7 @@
     },
     {
      "say": "",
-     "text": "One eye opens. Then the other. He's been asleep for three weeks, he's soaking wet, and somebody has opened all the windows."
+     "text": "One eye opens. Then the other. He's been asleep for weeks and weeks, he's soaking wet, and somebody has opened all the windows."
     },
     {
      "choose": "Old Grumble puts his head down.",
@@ -17363,7 +17389,7 @@
             },
             {
              "say": "rhea",
-             "text": "\"She went home the quick way, down the other side. She must have thought he'd follow. And he thought she'd be back.\""
+             "text": "\"She must have gone home by the quick way down, and never been able to climb back up. And nobody told him.\""
             },
             {
              "say": "rhea",
@@ -17428,7 +17454,7 @@
             },
             {
              "say": "rhea",
-             "text": "\"She went home the quick way, down the other side. She must have thought he'd follow. And he thought she'd be back.\""
+             "text": "\"She must have gone home by the quick way down, and never been able to climb back up. And nobody told him.\""
             },
             {
              "say": "rhea",
@@ -17532,7 +17558,15 @@
       },
       {
        "say": "glitterway-nergui",
-       "text": "\"He's still HERE? Oh, the poor old lad. ...The cheese! Forty pounds of cheese! It was for HIM!\""
+       "text": "\"She hurt her leg on the way down, and she never could climb again. She was always asking people to go up for her. We thought she wanted somebody to look at the VIEW.\""
+      },
+      {
+       "say": "",
+       "text": "He takes off his goggles and wipes them."
+      },
+      {
+       "say": "glitterway-nergui",
+       "text": "\"He's still here? Oh, the poor old lad. ...The cheese! Forty pounds of cheese! It was for HIM!\""
       }
      ],
      "else": [
@@ -17553,7 +17587,7 @@
    ],
    "when": {
     "flag": "quest.glitterway.5",
-    "not": "glitterway.done"
+    "not": "glitterway.cold"
    },
    "name": "Nergui"
   },
@@ -17587,7 +17621,7 @@
    "talk": [
     {
      "say": "rhea",
-     "text": "\"In frozen mammoths, people have found their last meal, still inside. Grass, and moss, and buttercups. So we know there were buttercups here once, where there's only ice.\""
+     "text": "\"In frozen mammoths, people have found their last meal, still inside. Grass, and moss, and buttercups. So we know there were buttercups where mammoths lived, even though it's only ice and mud there now.\""
     },
     {
      "say": "",
@@ -17832,7 +17866,7 @@
    "map": "gl-gw-old",
    "x": 37,
    "y": 23,
-   "look": "glint",
+   "look": "bd-sledge",
    "talk": [
     {
      "if": {
@@ -17855,15 +17889,60 @@
            },
            "then": [
             {
-             "say": "",
-             "text": "WHEEEEEEEEEEE!"
+             "ride": {
+              "who": "glitterway-chute",
+              "path": [
+               [
+                37,
+                23
+               ],
+               [
+                38,
+                25
+               ],
+               [
+                38,
+                28
+               ],
+               [
+                38,
+                31
+               ]
+              ]
+             }
+            },
+            {
+             "fade": "Wheeeeeeeeee!"
             },
             {
              "goto": {
               "map": "gl-gw-mouth",
-              "x": 13,
+              "x": 14,
               "y": 10,
               "facing": "down"
+             }
+            },
+            {
+             "ride": {
+              "who": "glitterway-sledge2",
+              "path": [
+               [
+                13,
+                10
+               ],
+               [
+                13,
+                14
+               ],
+               [
+                13,
+                17
+               ],
+               [
+                14,
+                18
+               ]
+              ]
              }
             }
            ],
@@ -17894,11 +17973,60 @@
              }
             },
             {
+             "ride": {
+              "who": "glitterway-chute",
+              "path": [
+               [
+                37,
+                23
+               ],
+               [
+                38,
+                25
+               ],
+               [
+                38,
+                28
+               ],
+               [
+                38,
+                31
+               ]
+              ]
+             }
+            },
+            {
+             "fade": "Wheeeeeeeeee!"
+            },
+            {
              "goto": {
               "map": "gl-gw-mouth",
-              "x": 13,
+              "x": 14,
               "y": 10,
               "facing": "down"
+             }
+            },
+            {
+             "ride": {
+              "who": "glitterway-sledge2",
+              "path": [
+               [
+                13,
+                10
+               ],
+               [
+                13,
+                14
+               ],
+               [
+                13,
+                17
+               ],
+               [
+                14,
+                18
+               ]
+              ]
              }
             },
             {
@@ -17933,10 +18061,27 @@
    "name": "Sarnai's other sledge"
   },
   {
+   "id": "glitterway-sledge2",
+   "map": "gl-gw-mouth",
+   "x": 13,
+   "y": 10,
+   "look": "bd-sledge",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's ready for another go. You'd have to climb all the way up again first."
+    }
+   ],
+   "when": {
+    "flag": "glitterway.done"
+   },
+   "name": "Sarnai's other sledge"
+  },
+  {
    "id": "glitterway-nergui7",
    "map": "gl-gw-mouth",
-   "x": 15,
-   "y": 10,
+   "x": 17,
+   "y": 18,
    "look": "bd-nergui",
    "talk": [
     {
@@ -18055,7 +18200,7 @@
   {
    "id": "glitterway-grumble4",
    "map": "gl-gw-mouth",
-   "x": 26,
+   "x": 9,
    "y": 19,
    "look": "bd-grumble",
    "talk": [
@@ -32255,7 +32400,7 @@
        "goto": {
         "map": "gl-gw-mouth",
         "x": 22,
-        "y": 26,
+        "y": 24,
         "facing": "up"
        }
       }
@@ -35431,7 +35576,7 @@
    "do": [
     {
      "say": "",
-     "text": "The biggest waterfall of all. It's as tall as the lighthouse, and it stands there like candle wax: blue at the bottom, and green as a bottle at the top."
+     "text": "The biggest waterfall of all. It's as tall as a house, and it stands there like candle wax: blue at the bottom, and green as a bottle at the top."
     },
     {
      "say": "rhea",
@@ -35609,7 +35754,7 @@
     },
     {
      "say": "",
-     "text": "The glacier stops here. Beside it is a high bank of golden-brown earth, as hard as brick, with tiny roots still in it."
+     "text": "The glacier stops here. Beside the path is a high bank of brown earth, as hard as brick, with tiny roots still in it."
     },
     {
      "say": "rhea",
@@ -35643,7 +35788,7 @@
     },
     {
      "say": "",
-     "text": "A wall of clear ice, as tall as a house. The sun is shining right through it, and blue light ripples over the snow, over Charlee, over Lee's hands."
+     "text": "A hall with no roof, and walls of clear ice as tall as houses. The sun is shining right through them, and blue light ripples over the snow, over Charlee, over Lee's hands."
     },
     {
      "say": "",
@@ -53345,7 +53490,7 @@
    },
    {
     "say": "",
-    "text": "Nergui is sitting beside the hole with a fresh cup of tea."
+    "text": "Nergui is sitting by the pool with a fresh cup of tea."
    },
    {
     "say": "rhea",

@@ -60,6 +60,9 @@
     "nip"
    ],
    "hp": 24,
+   "states": {
+    "cold": 3
+   },
    "level": 2
   },
   {
@@ -78,6 +81,9 @@
     "c.sting"
    ],
    "hp": 24,
+   "states": {
+    "cold": 3
+   },
    "level": 2
   },
   {
@@ -96,6 +102,9 @@
     "c.gust"
    ],
    "hp": 34,
+   "states": {
+    "cold": 3
+   },
    "level": 3
   }
  ]

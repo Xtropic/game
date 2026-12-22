@@ -183,7 +183,7 @@ class Cave(District):
             if n <= 0: break
             pic, w = r.choice(pics); x, y = r.uniform(-1, s.w - w + 1), r.randrange(1, s.h); h = math.ceil(s.look["tall"]) + low  # its foot stands well above the wall's lit face
             if not all(rock(a, b) for a in range(int(x) - 1, int(x + w) + 2) for b in range(y - math.ceil(w), y + h)) or any(abs(x + w / 2 - a) < gap + w / 2 and abs(y - b) < gap for a, b in put): continue
-            s.items.append(dict(pic=pic, x=round(x, 2), y=y, w=w, dy=0)); put.append((x + w / 2, y)); n -= 1
+            s.items.append(dict(pic=pic, x=round(x, 2), y=y, w=w, dy=0, **(dict(when={"not": "never"}, flat=True) if any(q in pic for q in ("crevasse", "peak")) else {}))); put.append((x + w / 2, y)); n -= 1
     def ice(s, *where):
         t = s._tiles(where)
         for x, y in t: s.put(x, y, "i")
