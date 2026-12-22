@@ -32,6 +32,13 @@ removes the single file. For a map-only picture, move the file from `painted/peo
 | `uk-grumhot` | `people/uk-grumhot.webp` | left | 3.0 | Grumblecrust in the same pose, asleep, every crack glowing (steam: draw it in the game) | the Rainbow Kettle |
 | `uk-clinker` | `battle/uk-clinker.webp`, `people/uk-clinker.webp` | left | 0.95, 26 | A candle pup with a flame on its tail | the Rainbow Kettle |
 | `uk-clinkerback` | `battle/uk-clinkerback.webp`, `people/uk-clinkerback.webp` | left | 1.1, 28 | A lava hedgehog | the Rainbow Kettle |
+| `uk-moth` | `battle/uk-moth.webp`, `people/uk-moth.webp` | left | 0.8, 26 | An ember moth | the Rainbow Kettle |
+| `gl-coralnewt` | `battle/gl-coralnewt.webp` | left | 0.9, 26 | A coral newt with coral-branch gills | the Groaning Countess |
+| `mm-hodhod` | `people/mm-hodhod.webp` | left | 0.9 | Hodhod the hoopoe, wing out like a tour guide | the House of a Thousand Mornings |
+| `mm-glintcat` | `battle/mm-glintcat.webp`, `people/mm-glintcat.webp` | left | 0.9, 26 | A glint cat kitten | the House of a Thousand Mornings |
+| `mm-beetle` | `battle/mm-beetle.webp`, `people/mm-beetle.webp` | left | 0.8, 24 | A mirrorback beetle | the House of a Thousand Mornings |
+| `bd-grumbleice` | `people/bd-grumbleice.webp` | left | 2.7 | Old Grumble asleep on his feet, iced blue, icicles on his chin | the Glitterway |
+| `bd-mossroller` | `battle/bd-mossroller.webp`, `people/bd-mossroller.webp` | left | 0.8, 22 | A mossroller | the Glitterway |
 
 ## Not painted
 - People: none, by Mathew's rule. That includes the repaints of Fizz, Nasrin, Tam and the grey sailor asked for in `pictures-wanted-look.md`.

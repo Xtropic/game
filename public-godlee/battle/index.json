@@ -697,5 +697,35 @@
   "rig": "beast",
   "h": 26,
   "left": true
+ },
+ "bd-mossroller": {
+  "file": "bd-mossroller.webp",
+  "rig": "beast",
+  "h": 22,
+  "left": true
+ },
+ "gl-coralnewt": {
+  "file": "gl-coralnewt.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "mm-beetle": {
+  "file": "mm-beetle.webp",
+  "rig": "beast",
+  "h": 24,
+  "left": true
+ },
+ "mm-glintcat": {
+  "file": "mm-glintcat.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "uk-moth": {
+  "file": "uk-moth.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
  }
 }

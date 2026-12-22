@@ -526,6 +526,36 @@
     "file": "gl-bootcrab.webp",
     "h": 0.9,
     "still": true
+   },
+   "bd-grumbleice": {
+    "file": "bd-grumbleice.webp",
+    "h": 2.7,
+    "still": true
+   },
+   "bd-mossroller": {
+    "file": "bd-mossroller.webp",
+    "h": 0.8,
+    "still": true
+   },
+   "mm-beetle": {
+    "file": "mm-beetle.webp",
+    "h": 0.8,
+    "still": true
+   },
+   "mm-hodhod": {
+    "file": "mm-hodhod.webp",
+    "h": 0.9,
+    "still": true
+   },
+   "mm-glintcat": {
+    "file": "mm-glintcat.webp",
+    "h": 0.9,
+    "still": true
+   },
+   "uk-moth": {
+    "file": "uk-moth.webp",
+    "h": 0.8,
+    "still": true
    }
   }
  },
