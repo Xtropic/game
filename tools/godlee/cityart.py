@@ -20,7 +20,7 @@ PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/
 STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
 
 
-PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
+PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .42, .07, .56), (0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
            "tidewhistle/house_a": [(.955, .5, 1, .62), (.09, .1, .16, .16)], "tidewhistle/house_b": [(.905, .66, 1, .83), (.925, .28, 1, .5)], "tidewhistle/house_c": [(.80, .395, .90, .60), (.90, .30, 1, .42)], "lighthouse/keeper_cottage": [(.895, .29, .96, .50)]}
 SLABS = {"lighthouse/keeper_cottage": [(0, .84, .25, 1)]}  # a corner of blue ground left on
 # where the roof is, as shares of the picture, for the ones whose eaves slope
@@ -53,6 +53,9 @@ def cut(spec):
     for x0, y0, x1, y1 in SLABS.get(name, ()):
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = b[..., 2] > b[..., 0] + 8; b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
     if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
+    if name == "tidewhistle/belltower":  # planks behind the bell, where a scrap was cut away
+        H, W = a.shape[:2]; y0, y1, x0, x1 = int(.355 * H), int(.45 * H), int(.09 * W), int(.215 * W); b = a[y0:y1, x0:x1]; g = b[..., :3]; odd = (b[..., 3] < 250) | (g[..., 1] > g[..., 0] - 22) & (g.max(-1) > 60)
+        m = ndi.binary_dilation(odd, iterations=4); wood = np.array([np.median(r[~k], 0) if (~k).sum() > 4 else (0, 0, 0) for r, k in zip(g, m)]); wood[wood.sum(-1) < 30] = (116, 72, 44); b[m, :3] = np.broadcast_to(wood[:, None], g.shape)[m]; b[m, 3] = 255
     # scraps of white left between a building and its flags and ropes
     lab, n = ndi.label((a[..., :3].min(-1) > 236) & (a[..., 3] > 0)); edge = ndi.binary_dilation(a[..., 3] < 40, iterations=3)
     sizes = ndi.sum(np.ones_like(lab), lab, range(1, n + 1)) if n else []; touch = set(np.unique(lab[edge])) - {0}

@@ -369,6 +369,9 @@ def _draw(dr, kind, x, y, w, h, region):
         cx, cy = x + w / 2, y + h / 2
         dr.ellipse((cx - w * 0.45, cy - h * 0.2, cx + w * 0.45, cy + h * 0.45), fill=sh)
         dr.rounded_rectangle((cx - w * 0.42, cy - h * 0.35, cx + w * 0.42, cy + h * 0.3), radius=16, fill=(222, 186, 96), outline=(150, 116, 50), width=3)
+        for i in range(26):  # straw, and two bands of string, so it reads as a bale
+            sx, sy = cx + w * (.34 * np.sin(i * 7.3)), cy - h * .03 + h * (.24 * np.sin(i * 4.1)); dr.line((sx - w * .06, sy, sx + w * .06, sy + h * .03 * np.sin(i)), fill=(188, 148, 66) if i % 2 else (246, 220, 140), width=2)
+        for k in (-.2, .2): dr.line((cx + w * k, cy - h * .34, cx + w * k, cy + h * .29), fill=(140, 92, 48), width=4)
     elif kind == "cave":
         dr.ellipse((x - w * 0.1, y + h * 0.05, x + w * 1.1, y + h * 1.1), fill=(20, 16, 14, 245))
         dr.ellipse((x + w * 0.1, y + h * 0.3, x + w * 0.9, y + h * 1.05), fill=(6, 4, 4, 255))
