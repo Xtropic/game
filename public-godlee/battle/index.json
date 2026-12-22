@@ -318,8 +318,7 @@
  "ridgecat": {
   "file": "ridgecat.webp",
   "rig": "beast",
-  "h": 34,
-  "left": true
+  "h": 34
  },
  "saltminer": {
   "file": "saltminer.webp",
@@ -645,7 +644,8 @@
  "marsh-bellow": {
   "file": "marsh-bellow.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": true
  },
  "saltcrag": {
   "file": "saltcrag.webp",
