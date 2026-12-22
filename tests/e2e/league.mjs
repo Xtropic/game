@@ -2,6 +2,7 @@
 // plays another build). Enters the Puddlebrook Pet Show from its signpost with a befriended critter, wins it on auto
 // battle, checks the rank and purse, then sends a critter on a training trip from the ledger and lets the days pass
 // until it comes back. Screens to test-results/league-*.png.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { readFileSync, mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -16,7 +17,7 @@ mkdirSync("test-results", { recursive: true });
 const SMALL = { width: 640, height: 360 }, TV = { width: 1920, height: 1080 };
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { ...SMALL } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.addInitScript(() => { Element.prototype.requestFullscreen = () => Promise.resolve(); }); // a full-screen window can't change size for the photographs
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const key = async (k, ms = 400) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };

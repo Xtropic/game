@@ -1,6 +1,7 @@
 // Every battlefield in God Lee, seen in the game: all 28 regions, two defences and the three story army battles
 // (Mathew 2026-12-21: "each regions battlefield should look different"; "the battle field should also match the surrounding
 // terrain type"). Screens to test-results/field-<id>-<a|d>.png. IDS=red-dunes,cloudspire:d plays only those.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -11,7 +12,7 @@ let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = tr
 mkdirSync("test-results", { recursive: true });
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g.flags, { stage: "g66", "chair.nan": true, "chair.brakk": true, "chair.marisol": true, "chair.snooze": true, "tut.ledger": true, tutLedger: true, "guide.army": 1 }); l.goto("gl-lighthouse", 14, 12); g.scenes.top.changed?.(); }); await page.waitForTimeout(3000);
   for (let i = 0; i < 60; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog && !d.busy && !d.joining && !d.fading) break; await page.keyboard.press("Enter"); await page.waitForTimeout(300); }
