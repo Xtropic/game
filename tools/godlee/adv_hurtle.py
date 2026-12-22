@@ -110,9 +110,9 @@ def build(A):
                 w = is_(F(flag), i, len(stops) - 1); w = {**w, **({"flag": F(load)} if full else {"not": F(load)})} if load else w
                 t = talk[i][full] if isinstance(talk[i], tuple) else talk[i]; a = A.thing(f"{id}-{i}{'f' if full else ''}", m.id, *at, name, L(*(t or [])), look="hs-cartfull" if full else look, when=w or None)
                 if not t: a.pop("talk")  # out of reach
-    leap = lambda path: {"jump": sorted((path.index((28, 14)), path.index((33, 14))))} if (30, 14) in path and (28, 14) in path and (33, 14) in path else {}
-    aboard = lambda who, frm, path, flag, i, off, after=(): [hop(frm), {"ride": dict(who=f"hurtle-{who}", path=[list(p) for p in path], **leap(path))}, sett(**{F(flag): i}), *after, hop(off)]
-    alone = lambda who, path, flag, i: [{"ride": dict(who=f"hurtle-{who}", path=[list(p) for p in path], solo=True)}, sett(**{F(flag): i})]
+    leap = lambda path: ((28, 14), (33, 14)) if {(28, 14), (30, 14), (33, 14)} <= set(path) else None  # the gap over the river
+    aboard = lambda who, frm, path, flag, i, off, after=(): [hop(frm), *A.ride(path, f"hurtle-{who}", jump=leap(path)), sett(**{F(flag): i}), *after, hop(off)]
+    alone = lambda who, path, flag, i: [*A.ride(path, f"hurtle-{who}", solo=True), sett(**{F(flag): i})]
     def lamp(m, *at):
         for x, y in at: m.prop("made/pitprop", x, y, 3, solid=0); m._cover(int(x), y, int(x), y, "L"); m._cover(int(x) + 2, y, int(x) + 2, y, "L"); m.light(x + 1, y, 3.6, "ffc878")
     def zoom(m, id, path, lines):  # Magnus goes by, and gets a few more words out
@@ -335,8 +335,8 @@ def build(A):
     a = A.thing("wcart", WE, 8, 17, "The weighing cart", ["*An empty cart, waiting to be sent."], look="hs-cart")
     weigh = lambda w: {10: ["TEN. TOO HEAVY. BACK YOU GO.", "L:Six and four is ten. Two too many."], 7: ["SEVEN. TOO LIGHT. BACK YOU GO.", "L:Three and four is seven. Ooh, so close!"], 5: ["FIVE. TOO LIGHT. BACK YOU GO.", "L:Three and two is only five."]}[w]
     def trip(p, q, w):
-        path = s0 + p[1:] + mid[1:] + q[1:] + end[1:]; out = [{"ride": dict(who="hurtle-wcart", path=[list(t) for t in path], solo=True)}]
-        if w != 8: return out + A.lines(K, weigh(w)) + [{"ride": dict(who="hurtle-wcart", path=[list(t) for t in path[::-1]], solo=True)}, sett(**{F("tried"): True})]
+        path = s0 + p[1:] + mid[1:] + q[1:] + end[1:]; out = [*A.ride(path, "hurtle-wcart", solo=True)]
+        if w != 8: return out + A.lines(K, weigh(w)) + [*A.ride(path[::-1], "hurtle-wcart", solo=True), sett(**{F("tried"): True})]
         return out + [G["run"]("hurtle.eight")]
     S["hurtle.send"] = [iff({"flag": F("we.a")}, [iff({"flag": F("we.b")}, trip(a1, b1, 5), trip(a1, b0, 7))], [iff({"flag": F("we.b")}, trip(a0, b1, 8), trip(a0, b0, 10))])]
     guard = A.fight("weighmaster", "The Weighmaster", [dict(name="The Weighmaster", look="gl-weighmaster", skills=["c.plates", "c.boom"], hp=190, level=9)], ["The Weighmaster! It wants to weigh EVERYTHING: Lee, Charlee, the snow.", "It's all iron and brass. What do Squirt and Zap do together?"], "The Weighmaster sits down with a clank", "TOO LIGHT. BACK YOU GO.", boss=True, backdrop="lamproom", kit="gl-spar6", grown=LATER, late=5)
@@ -373,7 +373,7 @@ def build(A):
     home = [sett(**{F("grand"): True})]
     for i, mid_ in enumerate((WE, GL, WH, GR, LA, HA)):
         w = RIDE[mid_]; ex = A.thing(f"ride{i}", mid_, *w[0], "The Express", [], look="hs-express", when={"flag": F("grand")}); ex.pop("talk")
-        home += ([goto(mid_, *w[0], "down")] if i else []) + [toast(CRY[mid_]), hop(w[0]), {"ride": dict(who=f"hurtle-ride{i}", path=[list(p) for p in w], **leap(w))}] + ([{"sfx": "splash"}] if mid_ == GR else [])
+        home += ([goto(mid_, *w[0], "down")] if i else []) + [toast(CRY[mid_]), hop(w[0]), *A.ride(w, f"hurtle-ride{i}", jump=leap(w))] + ([{"sfx": "splash"}] if mid_ == GR else [])
     for mid_ in RIDE: A.maps[mid_].aims.insert(0, dict(when={"flag": F("grand")}, text="Hold on to your hat! Press {confirm} to ring the bell!"))
     S["hurtle.home"] = home + [sett(**{F("grand"): 0}), goto(HA, 20, 19, "down")]
 
