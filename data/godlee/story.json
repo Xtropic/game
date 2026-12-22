@@ -28373,7 +28373,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.1"
+    "not": "gurgle.fell.gg-store.1",
+    "flag": "gurgle.fell.gg-store.0"
    },
    "do": [
     {
@@ -28393,7 +28394,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.2"
+    "not": "gurgle.fell.gg-store.2",
+    "flag": "gurgle.fell.gg-store.1"
    },
    "do": [
     {
@@ -28413,7 +28415,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.3"
+    "not": "gurgle.fell.gg-store.3",
+    "flag": "gurgle.fell.gg-store.2"
    },
    "do": [
     {
@@ -28433,7 +28436,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.4"
+    "not": "gurgle.fell.gg-store.4",
+    "flag": "gurgle.fell.gg-store.3"
    },
    "do": [
     {
