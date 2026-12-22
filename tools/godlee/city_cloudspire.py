@@ -142,7 +142,7 @@ def weavers(C):
     b(H2 + "|hue=20,wall=e0c0a0", 25, 29, 4, knock=["*A granny opens the door, gives Lee a boiled sweet, and shuts it again. It's the best door yet."]); b(HALL + "|hue=-12,roof=d8b070", 30, 29, 8, room="looms"); b(H1 + "|hue=140,wall=f4e4d8", 40, 29, 4, knock=["*Nobody answers, but the curtain twitches. Then the other curtain. Then the first one again."])
     # alleys walled off at one end, and walls right across a lane: you have to go round
     m.dots("S", (11, 8), (24, 8), (29, 8), (38, 8), (13, 15), (39, 15), (13, 22), (18, 22), (25, 22), (44, 22), (8, 29), (13, 29), (24, 29), (29, 29), (39, 29))
-    for x, y in ((17, 9), (31, 9), (10, 16), (27, 23), (39, 9)): m.rect(x, y, x, y + 1, "S")
+    for x, y in ((19, 9), (31, 9), (11, 16), (27, 23), (39, 9)): m.rect(x, y, x, y + 1, "S")
     m.rect(25, 11, 25, 15, "S"); m.rect(25, 18, 25, 21, "S"); m.rect(45, 6, 46, 24, "~")
     # the dye yard: walls, four gates, six great vats
     m.rect(26, 11, 37, 11, "S"); m.rect(26, 20, 37, 20, "S"); m.rect(26, 11, 26, 20, "S"); m.rect(37, 11, 37, 20, "S"); m.rect(31, 11, 32, 11, ":"); m.rect(29, 20, 30, 20, ":"); m.rect(26, 16, 26, 17, ":"); m.rect(37, 17, 37, 18, ":")
