@@ -22,7 +22,7 @@ Go through every one of these, and say for each what you did and what you saw:
    the ground; white patches or halos round pictures; anything floating; labels over labels; text off the screen. Does what lies
    round the edge match what is really outside this place? Clouds only round sky places.
 4. PEOPLE AND WORDS. Read every line. British English. Short, clear and funny in light moments; no jokes in serious ones. No two
-   people saying the same thing. One face per person. Every fact true: check each one, and be strict.
+   people saying the same thing. Named characters and recruits keep one face; repeated generic townspeople are fine. Every fact true: check each one, and be strict.
 5. STORY. Nothing hints at what comes later. Above all, nothing suggests that Kade lies. It fits the land, the people and the
    stage of the story when Lee can be there. Recruits and quests make sense if done in any order.
 6. PLAY. Is it fun? Where did you get bored? Are quests and puzzles different from each other? Does each puzzle teach, then
@@ -36,3 +36,8 @@ Report: PASS or FAIL first. Then a ranked list, worst first: what is wrong, wher
 smallest fix. Mark each one Blocker, Major or Minor. PASS needs no Blockers and no Majors. Then say what you could not check. If
 you find nothing wrong, you have not looked hard enough: look again before you say so. Finish with the three changes that would
 make it most fun, even if it passes.
+
+## Adventure places: bright and varied
+Mathew, 22 December: caves are "very dark and can get boring"; he wants "different vibrant places". Except in the Gurgles, fail a
+place if fewer than two thirds of its screens are in the open air and bright, if two of its maps look alike, or if a map is gloomy
+for any reason but a short puzzle. Put a picture of every map side by side before you judge.
