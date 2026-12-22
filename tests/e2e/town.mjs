@@ -39,7 +39,7 @@ async function play(id, part, only) {
   const c = json(`data/godlee/cities/${id}.json`), T = TOWNS[id], tag = `${id}/${part}${only !== undefined ? " " + only : ""}`, mine = [...c.from, ...c.maps, ...c.rooms];
   const fail = (m) => { console.error(`FAIL ${tag}: ${m}`); failed++; }, ok = (m) => console.log(`ok ${tag}: ${m}`);
   const page = await (await b.newContext({ viewport: part === "photos" ? { width: 1280, height: 720 } : { width: 320, height: 180 } })).newPage(); if (part !== "photos") await page.addInitScript(fast, Number(process.env.SPEED ?? 16)); page.on("pageerror", (e) => fail("page error: " + e.message)); page.setDefaultTimeout(60000);
-  await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.waitForFunction(() => window.__lull?.explore, null, { timeout: 20000 });
+  await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.waitForFunction(() => window.__lull?.explore, null, { timeout: 90000 }); // four games start at once here: a slow machine took over 20 s (one on its own takes about 3)
   const press = (k) => page.evaluate((k) => window.__tap(k), k);
   const ex = () => page.evaluate(() => window.__lull.explore()), flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
   const read = async () => { const d = await page.evaluate(() => window.__read()); if (d.endless) fail("the talking never ends"); return d; };
