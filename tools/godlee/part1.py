@@ -787,7 +787,7 @@ TRADER_LINE = {"gl-market": "The market stall sells honey salves, tea, gadget pa
                "gl-ember": "Hrafn sells hot bread, salves, lava-glass charms, a lens, a thick wool coat, and early wrench upgrades.",
                "gl-sun": "Parveen makes the finest brasswork in Sunmarch, and can turn Lee's wrench into a masterpiece.",
                "gl-frost": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master."}
-TRADER_LOOK = {"in-brass": "hettymum", "fl-fish": "hettymum", "in-weaver": "baker", "in-hotbread": "fisher"}
+TRADER_LOOK = {"in-brass": "sm-woman3", "fl-fish": "hettymum", "in-weaver": "baker", "in-hotbread": "fisher"}
 for a in actors:
     if a["id"] in TRADERS:
         shop = TRADERS[a["id"]]

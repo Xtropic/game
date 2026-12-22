@@ -94,11 +94,12 @@ class District:
         else: s.C.G["steps"].append({"map": s.id, "at": [dx, y], "do": s.C.lines(None, knock)})
         assert y + 1 < s.h and LETTERS[s.g[y + 1][dx]] in WALK, (s.id, "nothing to stand on at the door", dx, y); return dx, y
 
-    def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12):
-        """A thing standing on tiles x.. along row y (its foot). solid: how many tiles it blocks across (0: walk through it)."""
+    def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12, **more):
+        """A thing standing on tiles x.. along row y (its foot). solid: how many tiles it blocks across (0: walk through it).
+        when={"flag": ..., "not": ...}: only there while that holds (story.ts Cond); flat=True: lies on the ground."""
         n = max(1, round(w)) if solid is None else solid
         if n: s._cover(int(x), y - deep + 1, int(x) + n - 1, y, "L")
-        s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy))
+        s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy, **more))
     def hang(s, pic, x, y, w, up=1.6):
         """Hung overhead across the way: people pass under it. y is the row it hangs over; up, how high."""
         s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=-up, hang=True))
@@ -268,7 +269,7 @@ class City:
         company.COMPANY[:] = [c for c in company.COMPANY if c["id"] != id] + [dict(id=id, name=name, role=role, row=row, skills=skills, job=job, look=look, join={"auto": {"flag": f"met.{id}"}})]
         company.ARCH[id] = arch; C.cast[id] = name
 
-    def quest(C, id, name, giver, ask, steps, done, reward, after, yes="I'll help", recruit=None, join=None, join_later=None, needs=None):
+    def quest(C, id, name, giver, ask, steps, done, reward, after, yes="I'll help", recruit=None, join=None, join_later=None, needs=None, when=None, wait=()):
         """An adventure. giver: a C.person id. ask: their lines, then Lee says yes or no. done: when Lee comes back. after: from then on.
         steps, in order; each has todo="Find...", and is one of
           dict(at=(map, x, y), look=, name=, talk=[...])          someone or something that turns up there while it's wanted
@@ -278,7 +279,8 @@ class City:
         a part may have left="the monastery": then Lee is told only what is still to do.
         any of them may have ask=(question, right, [wrong, wrong], right reply, wrong reply): only the right answer moves on.
         recruit: they join the lighthouse at the end (line `join`); before Lee has one, they say `join_later` and wait.
-        needs: a story flag; until it is set the giver just chats."""
+        needs: a story flag; until it is set the giver just chats.
+        when: a condition for asking at all; until then they say `wait`."""
         G, S = C.G, C.S; iff, sett, toast, opt, choose = (G[k] for k in ("iff", "sett", "toast", "opt", "choose")); q = lambda k: f"quest.{id}.{k}"
         a = next(a for a in C.actors if a["id"] == f"{C.pid}-{giver}"); plain = a["talk"]; cid = a["id"]; gname = C.cast[cid]; gone = [f"recruited.{recruit}"] if recruit else []
         def asked(who, st, then):
@@ -315,6 +317,7 @@ class City:
         busy = [toast(steps[-1]["todo"])]  # the newest step outermost, or the reminder would always be the first one
         for k in range(1, len(steps) + 1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
         start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
+        if when: start = [iff(when, start, C.lines(cid, list(wait)))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
         if needs: a["talk"] = [iff({"flag": needs}, a["talk"], plain)]
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}

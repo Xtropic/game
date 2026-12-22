@@ -139,6 +139,9 @@ export class Atmosphere {
   }
 
   private lamp = 0;
+  /** Nothing glints: the channels here are dry. */
+  dry(): void { this.water = []; this.warmWater = []; }
+
   /** The story's light for this map, re-read on every refresh. */
   setLight(light: string): void {
     const id = this.map?.file.id ?? "";

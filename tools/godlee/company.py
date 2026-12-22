@@ -62,7 +62,7 @@ COMPANY = [
     dict(id="gale", name="Gale", role="Rigger", row="front", skills=["r.shield", "r.cannon"], job="build", look="greysailor", join={"auto": {"flag": "met.gale"}}),
     dict(id="bjarki", name="Bjarki", role="Messenger", row="back", skills=["r.dash", "r.sling"], job="scout", look="kid", join={"auto": {"flag": "met.bjarki"}}),
     dict(id="sigga", name="Spring-keeper Sigga", role="Spring-keeper", row="back", skills=["r.steam", "r.tonic"], job="heal", look="tidewhistler2", join={"auto": {"flag": "met.sigga"}}),
-    dict(id="shirin", name="Caravan-master Shirin", role="Caravan-master", row="front", skills=["r.dash", "r.orders"], job="trade", look="sunny", join={"auto": {"flag": "met.shirin"}}),
+    dict(id="shirin", name="Camel-master Shirin", role="Camel-master", row="front", skills=["r.dash", "r.orders"], job="trade", look="sunny", join={"auto": {"flag": "met.shirin"}}),
     dict(id="kaveh", name="Old Kaveh", role="Qanat digger", row="front", skills=["r.hammer", "r.roots"], job="build", look="fisher", join={"auto": {"flag": "met.kaveh"}}),
     dict(id="temur", name="Temur", role="Hound-keeper", row="back", skills=["r.frost", "r.sling"], job="kith", look="tidewhistler1", join={"auto": {"flag": "met.temur"}}),
     dict(id="fenwick", name="Sergeant Fenwick", role="Drill sergeant", row="front", skills=["r.orders", "r.shield"], job="teach", look="scout", join={"auto": {"flag": "met.fenwick"}}),
@@ -115,7 +115,7 @@ def add(G):
                  "Harbourmistress Doldrum": "Doldrum", "Chief Grimma": "Grimma", "Chief Bolli": "Bolli", "Speedy Azar": "Azar",
                  "Grandmother Oyun": "Oyun", "Champion Tashi": "Tashi", "Reef keeper Kai": "Kai", "Captain Ami": "Ami",
                  "Well-digger Clem": "Clem", "Stoker Tock": "Tock", "Keeper Wren": "Wren", "Master Lhamo": "Lhamo", "Spring-keeper Sigga": "Sigga",
-                 "Caravan-master Shirin": "Shirin", "Old Kaveh": "Kaveh", "Sergeant Fenwick": "Fenwick", "Big Bertram": "Bertram", "Postwoman Peg": "Peg",
+                 "Camel-master Shirin": "Shirin", "Old Kaveh": "Kaveh", "Sergeant Fenwick": "Fenwick", "Big Bertram": "Bertram", "Postwoman Peg": "Peg",
                  "Net-mender Oona": "Oona", "Star-reader Nasrin": "Nasrin", "Ice-keeper Bahram": "Bahram", "Brother Tenzin": "Tenzin"}
         e["short"] = SHORT.get(c["name"], c["name"])  # fits beside a health bar in battle
         if "chair" in j: e["when"] = {"flag": f"chair.{j['chair']}"}

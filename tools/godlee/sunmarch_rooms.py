@@ -42,6 +42,22 @@ ROOM = {
 def mapid(name): return next(m for m in (f"gl-in-sunmarch-{name}", f"gl-in-{name}") if os.path.exists(os.path.join(MAPS, m + ".json")))
 
 
+def plate(im, x, y, w, h, text, col=(38, 74, 128), ink=(252, 240, 208)):
+    """A painted name board, centred on x, y: letters big enough to read from the sofa."""
+    from PIL import ImageDraw, ImageFont
+    q = ImageDraw.Draw(im); q.rounded_rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), 18, fill=col, outline=DARK, width=7); q.rounded_rectangle((x - w / 2 + 12, y - h / 2 + 12, x + w / 2 - 12, y + h / 2 - 12), 10, outline=GOLD, width=5); z = h * .8
+    while ImageFont.load_default(size=int(z)).getlength(text) > w - 60: z *= .95
+    q.text((x, y), text, fill=ink, font=ImageFont.load_default(size=int(z)), anchor="mm", stroke_width=2, stroke_fill=ink)
+
+
+def cracks(q, x0, y0, x1, y1, k):
+    """Dried-up mud."""
+    for i in range(7):
+        x, y = x0 + (x1 - x0) * ((i * .37 + .1) % 1), y0 + (y1 - y0) * ((i * .61 + .2) % 1); p = [(x, y)]
+        for j in range(3): x += k * .12 * math.cos(i * 2.1 + j); y += k * .06 * math.sin(i * 3.3 + j * 2); p.append((x, y))
+        q.line(p, fill=(132, 100, 72), width=6)
+
+
 def art(A, T, plaster, archpts, tiles, zig):
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter
@@ -186,6 +202,11 @@ def art(A, T, plaster, archpts, tiles, zig):
         p = A.rope(d, k, 0, k * .08, 5 * k, k * .08, k * .34); cols = ((214, 86, 58), (240, 190, 74), (52, 152, 160), (244, 232, 204), (150, 74, 120))
         for i in range(1, 24): x, y = p[i]; c = cols[(i + int(seed)) % 5]; shade(im, (x - 28, y - 6, x + 30, y + k * .34), c, lambda m: m.polygon([(x - 24, y), (x + 24, y), (x, y + k * .3)], fill=255), .78, 1.12, 2)
 
+    @T(5, 2.8)
+    def sm_pennantpoles(im, d, k, seed="1"):  # the same, strung between two poles
+        for x in (.08, 4.92): d.line((x * k, .04 * k, x * k, 2.76 * k), fill=INK, width=30); d.line((x * k, .04 * k, x * k, 2.75 * k), fill=(158, 106, 62), width=19); d.ellipse((x * k - 20, 0, x * k + 20, 38), fill=GOLD, outline=INK, width=4)
+        im.alpha_composite(A.made("sm-pennants:" + seed).resize((int(4.84 * k), int(1.0 * k)), Image.LANCZOS), (int(.08 * k), int(.08 * k)))
+
     # ------------------------------------------------ rugs that aren't the star rug
     @T(4, 2.6)
     def sm_gardenrug(im, d, k, _="1"):  # a garden carpet: four beds, four streams, a pool in the middle, trees, and ducks (one upside down)
@@ -205,6 +226,31 @@ def art(A, T, plaster, archpts, tiles, zig):
             else: [q.line([((x0 + dx + .06 * (j % 2)) * k, (.07 + j * .1235) * k) for j in range(21)], fill=PALE if n_ % 2 else c2, width=9) for n_, dx in enumerate((.08, .18, .28))]
 
     # ------------------------------------------------ the old square and the garden
+    @T(2.4, 2.0)
+    def sm_sign(im, d, k, text="THE LANES>"):  # a signpost; < or > says which way it points
+        shade(im, (1.1 * k, .5 * k, 1.3 * k, 2 * k), WOOD, lambda m: m.rectangle((1.13 * k, .5 * k, 1.27 * k, 1.95 * k), fill=255), .7, 1.1); t = text.strip("<>"); L, Rr = text.startswith("<"), text.endswith(">"); p = [(.34 if L else .06, .12), (2.06 if Rr else 2.34, .12), *([(2.37, .52)] if Rr else []), (2.06 if Rr else 2.34, .92), (.34 if L else .06, .92), *([(.03, .52)] if L else [])]
+        shade(im, (0, .05 * k, 2.4 * k, 1 * k), (222, 180, 116), lambda m: m.polygon([(x * k, y * k) for x, y in p], fill=255), .85, 1.1); q = D(im); words = t.split(" ") if len(t) > 9 else [t]; cx = (1.3 if L else 1.1 if Rr else 1.2) * k; z = (.36 if len(words) > 1 else .44) * k
+        while max(font(z).getlength(w_) for w_ in words) > 1.72 * k: z *= .95
+        for i, w_ in enumerate(words): q.text((cx, (.52 + (i - (len(words) - 1) / 2) * .36) * k), w_, fill=(70, 40, 26), font=font(z), anchor="mm", stroke_width=3, stroke_fill=(70, 40, 26))
+
+    @T(1, 1.0)
+    def sm_stone(im, d, k, lit=""):  # a shadow stone, with a little sun cut in it
+        if lit: g = Image.new("RGBA", im.size, (255, 214, 110, 0)); D(g).ellipse((0, .05 * k, k, .98 * k), fill=(255, 214, 110, 150)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .08)))
+        c = (250, 206, 110) if lit else (176, 170, 164); shade(im, (.1 * k, .2 * k, .9 * k, .98 * k), c, lambda m: (m.ellipse((.14 * k, .26 * k, .86 * k, .76 * k), fill=255), m.rectangle((.14 * k, .5 * k, .86 * k, .74 * k), fill=255), m.ellipse((.14 * k, .5 * k, .86 * k, .96 * k), fill=255)), .62, 1.2); q = D(im); s_ = (255, 250, 214) if lit else (118, 110, 106); x, y = .5 * k, .5 * k; q.ellipse((x - .11 * k, y - .08 * k, x + .11 * k, y + .08 * k), fill=s_); [q.line((x + math.cos(a) * .15 * k, y + math.sin(a) * .11 * k, x + math.cos(a) * .25 * k, y + math.sin(a) * .18 * k), fill=s_, width=9) for a in (i * math.pi / 4 for i in range(8))]
+
+    def rill(n, up):
+        def fn(im, d, k, dry=""):  # a straight stone channel, running or dry
+            w, h = (1.5 * k, n * k) if up else (n * k, 1.5 * k); st = (232, 212, 174); bed = (190, 158, 118) if dry else (58, 158, 186); shade(im, (0, 0, w, h), st, lambda m: m.rectangle((3, 3, w - 3, h - 3), fill=255), .88, 1.08, 2); q = D(im); a = .24 * k
+            b = (a, 0, w - a, h) if up else (0, a, w, h - a); q.rectangle(b, fill=bed); lip = dark(bed, .62)
+            if up: q.rectangle((a, 0, a + .1 * k, h), fill=lip); q.line((a, 0, a, h), fill=INK, width=5); q.line((w - a, 0, w - a, h), fill=INK, width=5)
+            else: q.rectangle((0, a, w, a + .14 * k), fill=lip); q.line((0, a, w, a), fill=INK, width=5); q.line((0, h - a, w, h - a), fill=INK, width=5)
+            for i in range(n * 2): z = i * .5 * k; [q.line((x, z, x + a, z) if up else (z, x, z, x + a), fill=dark(st, .72), width=4) for x in ((0, w - a) if up else (0, h - a))]
+            for i in range(n):
+                if dry: (cracks(q, .3 * k, (i + .1) * k, 1.1 * k, (i + .9) * k, k) if up else cracks(q, (i + .1) * k, .45 * k, (i + .8) * k, 1.1 * k, k)) if i % 2 == 0 else None
+                else: [q.arc((x_, y_, x_ + .5 * k, y_ + .2 * k), 190, 350, fill=(206, 240, 244), width=6) for x_, y_ in (((.4 + .15 * (i % 2)) * k, (i + .3) * k), ((.55 - .1 * (i % 2)) * k, (i + .75) * k))] if up else [q.arc((x_, y_, x_ + .5 * k, y_ + .2 * k), 190, 350, fill=(206, 240, 244), width=6) for x_, y_ in (((i + .1) * k, .5 * k), ((i + .45) * k, .85 * k))]
+        return fn
+    for n in (4, 9, 11): A.MADE[f"sm-rill{n}"] = (n, 1.5, rill(n, False))
+    A.MADE["sm-rillv6"] = (1.5, 6, rill(6, True))
     @T(1.8, 2.4)
     def sm_well(im, d, k, _="1"):  # the town well: a tiled ring, a winch and a bucket
         st = (226, 206, 168); shade(im, (.05 * k, 1.2 * k, 1.75 * k, 2.38 * k), st, lambda m: (m.ellipse((.1 * k, 1.22 * k, 1.7 * k, 1.86 * k), fill=255), m.rectangle((.1 * k, 1.54 * k, 1.7 * k, 2.02 * k), fill=255), m.ellipse((.1 * k, 1.7 * k, 1.7 * k, 2.34 * k), fill=255)), .66, 1.12); q = D(im); q.ellipse((.28 * k, 1.31 * k, 1.52 * k, 1.78 * k), fill=(40, 32, 34), outline=INK, width=5)
@@ -236,6 +282,11 @@ def art(A, T, plaster, archpts, tiles, zig):
         [shade(im, ((x - .13) * k, .28 * k, (x + .13) * k, .8 * k), c, lambda m: (m.rectangle(((x - .1) * k, .5 * k, (x + .1) * k, .8 * k), fill=255), m.pieslice(((x - .12) * k, .34 * k, (x + .12) * k, .66 * k), 180, 360, fill=255)), .7, 1.1, 3) for x in (.6, 1.2, 1.8)]
         q = D(im); X, Y = .72 * k, 5.06 * k; q.polygon(archpts(X, Y, .74 * k, 1.2 * k), fill=dark(c, .62), outline=INK, width=5); q.polygon(archpts(X, Y, .56 * k, 1.02 * k), fill=(70, 132, 96), outline=INK, width=5); q.line((X, Y, X, 4.1 * k), fill=(40, 80, 58), width=6); q.polygon(archpts(1.62 * k, 4.6 * k, .34 * k, .5 * k), fill=(74, 48, 38), outline=INK, width=5)
         for x, y in ((.36, 1.56), (1.96, 1.54), (1.45, .24)): q.ellipse(((x - .12) * k, (y - .07) * k, (x + .1) * k, (y + .07) * k), fill=(238, 238, 242), outline=INK, width=3); q.ellipse(((x + .04) * k, (y - .15) * k, (x + .15) * k, (y - .04) * k), fill=(206, 212, 224), outline=INK, width=3)
+
+    @T(4, 1.7)
+    def sm_runner(im, d, k, _="1"):  # a length of red carpet laid down the road
+        shade(im, (0, 0, 4 * k, 1.7 * k), (190, 52, 46), lambda m: m.rectangle((0, .05 * k, 4 * k, 1.65 * k), fill=255), .92, 1.05, 2); q = D(im)
+        for y in (.16, 1.5): q.rectangle((0, y * k, 4 * k, (y + .07) * k), fill=GOLD); [q.polygon([((i * .4 + .2) * k, (y + (.22 if y < 1 else -.18)) * k), ((i * .4 + .28) * k, (y + (.3 if y < 1 else -.1)) * k), ((i * .4 + .2) * k, (y + (.38 if y < 1 else -.02)) * k), ((i * .4 + .12) * k, (y + (.3 if y < 1 else -.1)) * k)], fill=PALE) for i in range(10)]
 
     # ------------------------------------------------ back walls, one to a room, two tiles high
     def deco(im, what, x, k, col):  # x: pixels
