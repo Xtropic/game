@@ -33,7 +33,13 @@ ROOM = {
     "vet": dict(wall=(206, 226, 208), floor=(228, 214, 186), shelf="bottles", table="bottles", band="tile", deco=(("chartcamel", .82),)),
     "cistern": dict(wall=(150, 170, 174), floor=(176, 188, 184), shelf="jars", band="wet", deco=(("arches", .5),)),
     "letters": dict(wall=(196, 208, 226), floor=(220, 194, 154), shelf="scrolls", table="ink", band="writing", deco=(("pigeon", .68),)),
+    # the houses round the old square, and the garden's
+    "windtower": dict(wall=(232, 216, 182), floor=(214, 206, 184), shelf="books", table="feast", band="lattice", deco=(("shaft", .56),)),
+    "bluedoor": dict(wall=(126, 160, 196), floor=(224, 200, 162), shelf="lutes", table="lute", band="tile", deco=(("window", .42), ("tar", .66))),
+    "brass": dict(wall=(200, 146, 100), floor=(200, 156, 112), shelf="copper", band="zig", deco=(("trays", .5),)),
+    "seedhouse": dict(wall=(206, 214, 170), floor=(216, 186, 144), shelf="jars", table="bottles", band="zig", deco=(("strings", .5),)),
 }
+def mapid(name): return next(m for m in (f"gl-in-sunmarch-{name}", f"gl-in-{name}") if os.path.exists(os.path.join(MAPS, m + ".json")))
 
 
 def art(A, T, plaster, archpts, tiles, zig):
@@ -291,8 +297,7 @@ def art(A, T, plaster, archpts, tiles, zig):
         return fn
     A.MADE["sm-backdrop"] = None
     for name, o in ROOM.items():
-        p = os.path.join(MAPS, f"gl-in-sunmarch-{name}.json")
-        if os.path.exists(p): tw = len(json.load(open(p))["rows"][0]); A.MADE["sm-back-" + name] = (tw, 2, back(tw, o))
+        tw = len(json.load(open(os.path.join(MAPS, mapid(name) + ".json")))["rows"][0]); A.MADE["sm-back-" + name] = (tw, 2, back(tw, o))
     A.MADE.pop("sm-backdrop")
 
 
@@ -300,7 +305,7 @@ def dress(C, special):
     """special: {room: [(picture, column, foot row, width[, lift]), ...]}: a room's own rugs and big things, counted inside the walls.
     Whatever those don't cover is furnished from the plan: every shelf stocked, every table laid, by the room's trade."""
     for r, o in ROOM.items():
-        mid, _ex, _h, region = C.rooms[r]; rows = json.load(open(os.path.join(MAPS, mid + ".json")))["rows"]; tw = len(rows[0]); covered = []; own, laid = [], []
+        mid, region = mapid(r), "sun"; rows = json.load(open(os.path.join(MAPS, mid + ".json")))["rows"]; tw = len(rows[0]); covered = []; own, laid = [], []
         for p, x, y, w, *lift in special.get(r, []):
             flat = p.startswith(("rug", "kilim", "gardenrug")); it = dict(pic=p if p.startswith("made/") else "made/sm-" + p, x=x + 1, y=y + 1, w=w, dy=-lift[0] if lift else .1); (laid if flat else own).append({**it, **({"flat": True} if flat else {})})
             if not flat and not p.startswith("cat:"): covered += [[xx, int(y) + 1] for xx in range(int(x + 1.3), int(x + w + .7) + 1) if xx < tw - 1 and rows[int(y) + 1][xx] not in "_#e"]

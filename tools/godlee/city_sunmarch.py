@@ -921,5 +921,6 @@ ROOMART = {
     "rose": [("rug:5", 1.45, 4.6, 3.1)], "granny": [("kilim:0", 1.2, 4.7, 3.2), ("seat:3", .8, 2, 2.3)], "chess": [("rug:1", 1.9, 4.8, 2.2)], "poet": [("rug:5", 1.0, 3.9, 3)], "bath": [("pool", 1.55, 2, 3.9)], "music": [("kilim:2", 1.45, 3.9, 3.1)],
     "observatory": [("rug:1", 2.3, 6.6, 4.4), ("rings", 1.7, 2, 1.6), ("rings", 5.7, 2, 1.6)], "library": [("rug:0", 2.4, 5.7, 4.2)], "paper": [("paper", .8, 2, 2.4)], "lens": [("kilim:1", 1.15, 3.9, 2.7)],
     "inn": [("kilim:6", 2.4, 5.8, 4.2)], "stables": [("camel-sit", 0, 2, 3), ("camel-dark", 5, 4, 3)], "vet": [("rug:3", 1.45, 4.6, 3.1)], "cistern": [("jars", 0, 2, 1.4), ("jars", 5.6, 2, 1.4)], "letters": [("rug:6", 1.0, 3.9, 3)],
+    "windtower": [("kilim:4", 1.55, 2.85, 2.6)], "bluedoor": [("rug:1", 1.55, 2.85, 2.6)], "brass": [("rug:0", 1.55, 2.85, 2.6), ("copper", .8, 2, 2.4)], "seedhouse": [("kilim:3", 1.55, 2.85, 2.6)],
 }
 def furnish(C): import sunmarch_rooms; sunmarch_rooms.dress(C, ROOMART)
