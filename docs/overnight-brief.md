@@ -43,6 +43,10 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
 - No spoilers. Nothing may hint at what comes later in the story, above all that Kade lies.
 - Every fact must be true. Never recreate an existing game's names, characters, levels, look or signature puzzles.
 - Don't edit `src/battle/rules.ts` or `src/battle/battleScene.ts`: another session owns the battle code. Report faults there.
+- **Towns feel bigger than they are (22 December):** "keep the characters small comparative to the houses in towns and cities and zoom
+  the camera in closer to the characters and not showing the whole city in one shot". Done for every town and district in `isTown`
+  and `TOWN` (`src/world/painted.ts`): one view is now about 13 x 7 tiles, with people drawn at 0.8. So a sign, a quest-giver or a way
+  out must be findable within that view, and houses may be tall. Add your map's prefix to `isTown` if it is a town and isn't there.
 - **One game, not a pile of parts (22 December):** it must not feel "disjointed or like there's nothing tying all this disparate
   events, adventures and games together". So every place and big quest answers four questions in what people actually say:
   who sends Lee, and why now; what it has to do with the main story; what he brings back that matters later; and who mentions it
