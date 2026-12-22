@@ -70,11 +70,12 @@ try {
   const back = await page.evaluate(() => Object.keys(window.__lull.game.flags).filter((k) => k.startsWith("exp.") && !k.startsWith("exp.done.") && window.__lull.game.flags[k]));
   if (back.length) fail(`still away after 4 days: ${back}`); else ok("the critter came back from its trip");
   // many critters: the lit row is always on the page, and the row into the ring never leaves the panel
-  await page.evaluate(() => { const l = window.__lull, s = l.game.scenes.top; for (let i = 0; i < 9; i++) s.addKith({ species: "reedcat", level: 9, id: `many-${i}`, name: `Many${i}` }); s.changed(); });
+  await page.evaluate(() => { const l = window.__lull, s = l.game.scenes.top; for (let i = 0; i < 9; i++) s.addKith({ species: "reedcat", level: 9, id: `many-${i}`, name: `Many${i}` }); s.checkJoins(true); s.changed(); }); // quietly: no welcome card and naming for each
   await page.waitForTimeout(600); for (let i = 0; i < 40; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining) break; await key("Enter", 300); }
   const lit = (name) => page.evaluate((n) => { const b = window.__lull.game.scenes.top.base, a = b.scroller.area, p = b.view.toGlobal({ x: 0, y: a.y }).y, q = b.view.toGlobal({ x: 0, y: a.y + a.h }).y; let hit = null;
     const walk = (o) => { if (typeof o.text === "string" && o.text.startsWith(`${n} · level`)) { const r = o.getBounds(); hit = r.y >= p && r.y + r.height <= q; } for (const c of o.children ?? []) walk(c); }; walk(b.view); return hit; }, name);
   await key("KeyL", 600); for (let i = 0; i < 9 && (await page.evaluate(() => window.__lull.game.scenes.top.base.tab)) !== 7; i++) await key("ArrowRight", 400);
+  if (!(await page.evaluate(() => window.__lull.game.scenes.top.base.open))) { await shot("6-no-ledger"); throw new Error("the ledger did not open: " + JSON.stringify(await ex()).slice(0, 600)); }
   await key("Enter", 400);
   const names = await page.evaluate(() => { const s = window.__lull.game.scenes.top; return s.base.host.kithHere().map((id) => window.__lull.game.kith[id].name); }), lost = [];
   for (let i = 0; i < names.length; i++) { if (!(await lit(names[i]))) lost.push(names[i]); if (i < names.length - 1) await key("ArrowDown", 120); }

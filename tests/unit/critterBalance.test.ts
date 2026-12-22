@@ -68,7 +68,8 @@ describe.skipIf(!GODLEE)("critter balance: equipped critters in tandem", () => {
     const avg = (rs: { left: number }[]) => rs.reduce((a, r) => a + r.left, 0) / rs.length;
     const rounds = (rs: { rounds: number }[]) => rs.reduce((a, r) => a + r.rounds, 0) / rs.length;
     const wins = (rs: { win: number }[]) => rs.reduce((a, r) => a + r.win, 0) / rs.length;
-    expect(avg(one)).toBeGreaterThan(avg(none) - 0.02); // a critter on Lee costs him nothing
+    // Mathew 22 Dec, asked whether one critter should help more with good timing: "Help more" (about 5 to 8 points of health; it was 2)
+    expect(avg(one), "one critter, well timed").toBeGreaterThan(avg(none) + 0.04); expect(avg(one)).toBeLessThan(avg(none) + 0.1);
     // (a check that three critters make well-timed fights longer than one does went on 22 Dec: Mathew wants good timing rewarded, so only bad timing has to be harder)
     // Mathew 22 Dec: "make it more than just slightly easier if they have good timing but keep harder with bad timing".
     // Good timing: three critters leave Lee's side clearly healthier (none 74%, three about 87%), in fights that are neither a walkover nor a slog.

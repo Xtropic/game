@@ -23,10 +23,13 @@ try {
   await key("ArrowDown", 300); await key("Enter", 900);
   let over = false;
   for (let i = 0; i < 1200 && !over; i++) {
-    const d = await page.evaluate(() => { const bt = window.__lull.battle(); if (!bt) return null; bt.autoTiming = false; bt.autoBattle = false; return { mode: bt.debug().mode, phase: bt.s.phase }; });
+    const d = await page.evaluate(() => { const bt = window.__lull.battle(); if (!bt) return null; bt.autoTiming = false; bt.autoBattle = false; const mode = bt.debug().mode;
+      // pressed in the page, in the same breath as the look: a press sent afterwards could land on the loss screen and close it unseen
+      if (mode !== "over") { const e = { code: "Enter", key: "Enter", bubbles: true }; dispatchEvent(new KeyboardEvent("keydown", e)); setTimeout(() => dispatchEvent(new KeyboardEvent("keyup", e)), 60); }
+      return { mode, phase: bt.s.phase }; });
     if (!d) { await page.waitForTimeout(200); continue; }
     if (d.mode === "over") { if (d.phase !== "lost") { fail(`a lone level 1 critter with no timing did not lose: ${d.phase}`); break; } over = true; break; }
-    await key("Enter", 150);
+    await page.waitForTimeout(150);
   }
   if (over) {
     await page.waitForTimeout(500); await shot("2-lost"); const w = await words();
