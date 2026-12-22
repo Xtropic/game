@@ -314,6 +314,7 @@ export class LightScene extends MiniScene {
 export class ShadowScene extends MiniScene {
   readonly id = "cave";
   private s: ShadowGame;
+  private past: ShadowGame["round"] | null = null; // the one just answered: the game itself has already moved on
   private sel = { i: 0 };
   private said = "";
   constructor(rng: Rng, best: number, onDone: (rank: number) => void) { super(best, onDone); this.s = new ShadowGame(rng); }
@@ -326,7 +327,7 @@ export class ShadowScene extends MiniScene {
       if (i >= 0) {
         if (!s.topLit && i === 0) { s.lightTop(); sfx.door(); this.sel.i = 0; }
         else {
-          const k = s.topLit ? i : i - 1, rd = s.round, ok = s.pick(k);
+          const k = s.topLit ? i : i - 1, rd = s.round, ok = s.pick(k); this.past = rd;
           this.said = ok ? `Yes! It was ${rd.answer.name}.` : `No: it was ${rd.answer.name}.`;
           ok ? sfx.pickup() : sfx.miss();
           this.phase = "said"; this.sel.i = 0;
@@ -363,7 +364,7 @@ export class ShadowScene extends MiniScene {
     this.backdrop("qanat", 0.3, 0.25, 2.2, 0.55); this.dimAll(0);
     const wallX = W * 0.06, wallW = W * 0.4, wallY = H * 0.14, wallH = H * 0.42;
     g.roundRect(wallX, wallY, wallW, wallH, 18).fill(0x7a5638); for (let i = 6; i > 0; i--) g.ellipse(wallX + wallW / 2, wallY + wallH / 2, (wallW / 2) * (i / 6.2), (wallH / 2) * (i / 6.2)).fill({ color: 0xffc878, alpha: 0.11 }); // cave wall, lit by the lamp in front
-    g.ellipse(wallX + wallW / 2, wallY + wallH + H * 0.16, wallW / 2, H * 0.12).fill(s.topLit ? 0x7a5a3a : 0x2a2018); // the floor patch under the overhead lamp
+    g.ellipse(wallX + wallW / 2, wallY + wallH + H * 0.16, wallW / 2, H * 0.12).fill(s.topLit || this.phase === "said" ? 0x7a5a3a : 0x2a2018); // the floor patch under the overhead lamp
     this.hideList();
     if (this.phase === "intro") {
       this.intro("SHADOW CAVE", "Something is making a shadow on the wall. What is it?\nCan't tell? Light the lamp above it for a second shadow.\nBut only if you need to!");
@@ -373,7 +374,7 @@ export class ShadowScene extends MiniScene {
       this.hud.text = `${s.right} of ${s.rounds.length} right.${s.wasted ? `\nYou lit the overhead lamp ${s.wasted} time${s.wasted > 1 ? "s" : ""} when the wall already told you.` : ""}${s.guesses ? `\nYou guessed ${s.guesses} time${s.guesses > 1 ? "s" : ""} when one shadow couldn't tell you.` : ""}\nRank: ${rankName(s.rank())}\n\n${this.press()} to finish`;
       this.card(0.25); return;
     }
-    const rd = s.done ? s.rounds[s.rounds.length - 1] : s.round, size = Math.min(wallW, wallH) * 0.5;
+    const rd = this.phase === "said" && this.past ? this.past : s.done ? s.rounds[s.rounds.length - 1] : s.round, size = Math.min(wallW, wallH) * 0.5;
     this.outline(rd.answer.front, wallX + wallW / 2, wallY + wallH / 2, size, 0x1a1008, 0.9);
     if (s.topLit || this.phase === "said") this.outline(rd.answer.top, wallX + wallW / 2, wallY + wallH + H * 0.16, size * 0.6, 0x1a1008, 0.85, true);
     if (this.phase === "said") {
