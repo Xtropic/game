@@ -205,6 +205,7 @@ def draw_small(im, kind, x, y, w, h, region):
 
 
 mid_now = [""]
+LEAVES = []  # an adventure place's own leaf colours
 
 
 def _draw(dr, kind, x, y, w, h, region):
@@ -270,6 +271,7 @@ def _draw(dr, kind, x, y, w, h, region):
         elif kind == "pines" or region == "frost":
             dr.rectangle((cx - w * 0.05, base_y - h * 0.3, cx + w * 0.05, base_y), fill=(90, 64, 40))
             dark, lite = ((34, 78, 50), (60, 112, 66)) if region != "root" else ((24, 56, 40), (40, 80, 52))
+            if LEAVES: lite = LEAVES[int(rr.integers(len(LEAVES)))]; dark = tuple(int(c * .58) for c in lite)
             dark, lite = tuple(min(255, int(c * tint)) for c in dark), tuple(min(255, int(c * tint)) for c in lite)
             for i, (wd, top) in enumerate(((0.48, 0.55), (0.38, 0.85), (0.27, 1.12))):
                 yb = base_y - h * (0.18 + i * 0.28)
@@ -284,6 +286,7 @@ def _draw(dr, kind, x, y, w, h, region):
             g0 = (52, 104, 46) if region != "root" else (34, 70, 40)
             if region == "ember": g0 = (70, 100, 50)
             if region == "tide": g0 = (40, 92, 52)
+            if LEAVES: g0 = LEAVES[int(rr.integers(len(LEAVES)))]
             g0 = tuple(min(255, int(c * tint)) for c in g0)
             for (ox, oy, r0) in ((-0.22, -0.62, 0.3), (0.22, -0.6, 0.3), (0, -0.82, 0.32), (-0.1, -0.5, 0.28), (0.12, -0.48, 0.26)):
                 dr.ellipse((cx + w * (ox - r0), base_y + h * (oy - r0), cx + w * (ox + r0), base_y + h * (oy + r0)), fill=g0)
@@ -488,7 +491,7 @@ def build(mid, pats):
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
     if city:
         im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region))
-        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), quilt(H, W, pats[turf], turf, region) if turf else None)
+        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), quilt(H, W, pats.get(turf) or pats["sand"], turf, region) if turf else None)
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}
@@ -654,6 +657,15 @@ def build(mid, pats):
         ops.append(((by + A + 1) * PX, len(ops), lambda bx=bx, by=by: draw_small(im, "boulder", (bx + A) * PX, (by + A) * PX, PX, PX, region)))
     for px_, py_ in pots:
         ops.append(((py_ + A + 1) * PX - 1, len(ops), lambda tx=px_, ty=py_: draw_small(im, "pot", (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
+    wild = bool(city and "cave" in city); LEAVES[:] = [tuple(c) for c in city["cave"].get("leaves", [])] if wild else []; wr = np.random.default_rng(tw * 31 + th)
+    if wild:  # an adventure place's woods: trees of every size, wherever they fell, never in rows (and thinner deep in, where the next tree hides them)
+        wood = {(x, y): k for x, y, k in trees}; edge = lambda x, y: any((min(max(x + a, 0), tw - 1), min(max(y + b, 0), th - 1)) not in wood for a in (-1, 0, 1) for b in (-1, 0, 1)); trees = []
+        for ty in range(-A, th + A):
+            for tx in range(-A, tw + A):
+                k = wood.get((min(max(tx, 0), tw - 1), min(max(ty, 0), th - 1)))
+                if not k or (not edge(tx, ty) and wr.random() < .42): continue
+                j = .16 if edge(tx, ty) else .5; X, Y, s = tx + wr.uniform(-j, j), ty + wr.uniform(-j, j) * .7, wr.uniform(1.0, 1.22) if edge(tx, ty) else wr.uniform(1.15, 1.9)
+                ops.append(((Y + A + 1) * PX - 1, len(ops), lambda X=X, Y=Y, s=s, k=k: draw_small(im, k, (X + A + .5 - s / 2) * PX, (Y + A + 1 - s) * PX, s * PX, s * PX, region)))
     for tx, ty, k in trees:
         ops.append(((ty + A + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=k: draw_small(im, k, (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
     # trees past the border too, where the map's edge is forest, so the woods carry on
@@ -661,7 +673,7 @@ def build(mid, pats):
         for tx in range(TW):
             if A <= ty < A + th and A <= tx < A + tw: continue
             ey, ex = min(max(ty - A, 0), th - 1), min(max(tx - A, 0), tw - 1)
-            if raw[ey][ex] in ("tree", "pines"):
+            if raw[ey][ex] in ("tree", "pines") and not wild:
                 ops.append(((ty + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=raw[ey][ex]: draw_small(im, k, tx * PX, ty * PX, PX, PX, region)))
     for it in (city or {}).get("items", []):  # its buildings and things, each painted once and kept as a walk-behind front
         def place(it=it):

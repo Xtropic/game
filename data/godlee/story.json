@@ -30043,12 +30043,12 @@
      9
     ]
    ],
-   "spreadEvery": 0.34,
+   "spreadEvery": 0.36,
    "spreadBy": 0,
    "max": 0,
    "on": "",
    "burn": 0,
-   "wait": 3,
+   "wait": 5,
    "fail": [
     {
      "say": "",
