@@ -76,12 +76,13 @@ export class SaveStore {
     if (!d || (left.length && d.playSeconds < 60)) return { put: [] }; // under a minute isn't worth keeping
     // the same game further back is replaced; every other game keeps a place: the longest, the latest of the rest, then empty slots
     const all = [d, ...left.filter((x) => !(x.flags.gid && x.flags.gid === d.flags.gid && x.playSeconds <= d.playSeconds))].sort((a, b) => b.playSeconds - a.playSeconds);
-    const [old, ...rest] = all, last = [...rest].sort((a, b) => b.savedAt.localeCompare(a.savedAt))[0], more = rest.filter((x) => x !== last);
     const free = (["1", "2", "3"] as Slot[]).filter((s) => !this.read(s)), put: [Slot, SaveData][] = [];
+    const lost = all.length > 2 && !free[0] ? all.pop() : undefined; // no slot empty: the shortest goes
+    const [old, ...rest] = all, last = [...rest].sort((a, b) => b.savedAt.localeCompare(a.savedAt))[0], more = rest.filter((x) => x !== last);
     if (more[0] && free[0]) put.push([free[0], more[0]]);
     if (last) put.push(["last", last]);
     put.push(["old", old]);
-    return { put, lost: free[0] ? undefined : more[0] };
+    return { put, lost };
   }
   /** A game that New Game or a load would lose, because every place is taken: say so first. */
   get wouldLose(): SaveData | undefined { return this.plan().lost; }

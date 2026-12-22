@@ -72,8 +72,10 @@ describe("the spare copy", () => {
   it("New Game twice keeps the longest game and the last one", () => {
     const { s } = at(new MemoryKV()); s.write("auto", game(50, 9000)); s.shelve(); expect(s.read("auto")).toBeNull();
     s.write("auto", game(1, 60)); s.shelve(); expect(s.read("old")!.coin).toBe(50); expect(s.read("last")!.coin).toBe(1);
-    s.write("auto", game(7, 18000)); s.shelve(); expect(s.read("old")!.coin).toBe(7); expect(s.read("last")!.coin).toBe(50);
-    s.write("auto", game(2, 5)); s.shelve(); expect(s.read("last")!.coin).toBe(50);
+    // (which of the two shorter ones is "last" goes by the clock, so only that all three are kept)
+    const coins = () => s.list().map((x) => s.read(x.slot)!.coin).sort((a, b) => a - b);
+    s.write("auto", game(7, 18000)); s.shelve(); expect(s.read("old")!.coin).toBe(7); expect(coins()).toEqual([1, 7, 50]);
+    s.write("auto", game(2, 5)); s.shelve(); expect(coins()).toEqual([1, 7, 50]);
   });
   it("never loses a third game while there's a slot for it, and says so when there isn't", () => {
     const { s } = at(new MemoryKV()), g = (gid: string, secs: number) => ({ ...game(secs, secs), flags: { stage: "g9", gid } }), has = () => s.list().map((x) => x.playSeconds).sort((a, b) => a - b);
