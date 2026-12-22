@@ -62,6 +62,7 @@ import { PaintedPlace, battleBg, paintedMap, poseFig, type Fig as PaintFig } fro
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
+import { NAME_MOST, NamePanel } from "../ui/namePanel";
 import { champions, roundBattle, type Tourney } from "../kith/tourney";
 import { away as awayOn, expeditionDay } from "../kith/expedition";
 import type { Kith } from "../kith/kith";
@@ -162,6 +163,7 @@ export class ExploreScene implements Scene, StoryHost {
   private base = new BasePanel();
   private shop = new ShopPanel();
   private ring = new TourneyPanel();
+  private namer = new NamePanel();
   private baseStage = "";
   /** The Guide: always on screen, glowing with a count while there's a page the player hasn't read. */
   private guideButton = new Container();
@@ -251,7 +253,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.world.addChild(this.ground, this.steamLayer, this.people, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
-    this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
+    this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
     this.hud.addChild(this.joins.view); // a new friend's card shows over the ledger too (a baby born in the pens)
     this.menuButton.eventMode = "static"; this.menuButton.cursor = "pointer"; this.menuButton.alpha = 0.8;
     this.menuButton.on("pointertap", () => { if (this.free()) this.openMenu(); });
@@ -530,7 +532,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.menuButton.x = w - this.menuButton.width - 16; this.menuButton.y = h - 32;
     this.guideShown = ""; // re-place the Guide button
     this.ledgerButton.x = w - this.ledgerButtonBg.width - 16; this.ledgerButton.y = h - 66;
-    this.menu.resize(w, h); this.base.resize(w, h); this.shop.resize(w, h); this.ring.resize(w, h);
+    this.menu.resize(w, h); this.base.resize(w, h); this.shop.resize(w, h); this.ring.resize(w, h); this.namer.resize(w, h);
     this.banner.x = w / 2; this.banner.y = 64;
     this.cover.clear().rect(0, 0, w, h).fill(0x000000); this.cover.alpha = 0;
     this.caption.style.wordWrapWidth = Math.min(640, w - 40); this.caption.anchor.set(0.5); this.caption.x = w / 2; this.caption.y = h / 2; this.caption.alpha = 0;
@@ -757,7 +759,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Nothing else is on screen or running: the menu can open. */
   /** The player can walk about now (for the phone's tilt and stick). */
   canWalk(): boolean { return this.free() && !this.ended; }
-  private free(): boolean { return !this.dialog.open && !this.runner.busy && !this.fading && !this.ended && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && this.game.scenes.top === this; }
+  private free(): boolean { return !this.dialog.open && !this.runner.busy && !this.fading && !this.ended && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open && this.game.scenes.top === this; }
 
   openMenu(tab?: string): void {
     this.menu.show({
@@ -830,8 +832,8 @@ export class ExploreScene implements Scene, StoryHost {
     return `${name} travels with Lee${critter ? "" : " and fights beside him"}!`;
   }
 
-  /** God Lee: a new critter's name. Three friendly names to pick from, its kind's name, or Lee types one (the
-   *  on-screen keyboard on a console). The choice lands in flag name.<id>, which applyNames turns into its name. */
+  /** God Lee: a new critter's name. Three friendly names to pick from, its kind's name, or Lee spells one
+   *  out on the letter pad (ui/namePanel.ts). The choice lands in flag name.<id>, which applyNames turns into its name. */
   private askName(id: string): void {
     const k = this.game.kith[id]; if (!k) return;
     if (this.base.open) this.base.close(); // name it now, while it's new (a baby born in the pens)
@@ -843,7 +845,7 @@ export class ExploreScene implements Scene, StoryHost {
       ...picks.map((nm) => ({ label: nm, do: [{ set: { [`name.${id}`]: nm } }] })),
       ...(k.name !== Kind ? [{ label: `Keep "${k.name}"`, do: [] }] : []),
       { label: `Just "${Kind}"`, do: [{ set: { [`name.${id}`]: Kind } }] },
-      { label: "Type a name of my own", do: [{ set: { [`name.${id}`]: "?type" } }] },
+      { label: "Spell out a name of my own", do: [{ set: { [`name.${id}`]: "?type" } }] },
     ] }]);
   }
   /** Gives critters the names Lee chose (askName). */
@@ -852,9 +854,12 @@ export class ExploreScene implements Scene, StoryHost {
       if (!key.startsWith("name.")) continue;
       const id = key.slice(5), k = this.game.kith[id], v = String(this.flags[key]); delete this.flags[key];
       if (!k) continue;
-      const typed = v === "?type" ? (typeof window !== "undefined" && window.prompt ? window.prompt(`A name for ${k.name}:`, k.name) : null) : v;
-      const nm = (typed ?? "").replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, 14);
-      if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
+      const give = (typed: string): void => {
+        const nm = typed.replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, NAME_MOST);
+        if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
+      };
+      if (v === "?type") this.namer.show(glKindOf(id, k.species), this.screen.w, this.screen.h, (nm) => (nm ? give(nm) : this.askName(id))); // backed out: the choice of names again
+      else give(v);
     }
   }
 
@@ -1150,11 +1155,12 @@ export class ExploreScene implements Scene, StoryHost {
   private runTourney(t: Tourney, team: Kith[]): void {
     this.game.coin -= t.fee;
     for (const k of team) delete this.flags[`health.${k.id}`];
+    const rival = (when: "before" | "after") => (t.rival ? [["", t.rival[when][0]], [t.rival.who, t.rival[when][1]]] : []).filter(([, text]) => text).map(([say, text]) => ({ say, text }));
     const round = (i: number): void => {
       if (i >= t.rounds.length) {
         const c = champions(this.flags, t, team); this.game.coin += c.coin;
         sfx.join(); this.save("auto");
-        this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text }))]);
+        this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text })), ...rival("after")]);
         return;
       }
       const top = Math.max(...t.rounds[i].foes.map((x) => x.level));
@@ -1163,7 +1169,7 @@ export class ExploreScene implements Scene, StoryHost {
           ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
       if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
         const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
-        setTimeout(() => { this.runner.run([{ say: "", text: t.rival!.before }]); wait(); }, 600);
+        setTimeout(() => { this.runner.run(rival("before")); wait(); }, 600);
       } else setTimeout(fight, i ? 600 : 200);
     };
     round(0);
@@ -1461,12 +1467,13 @@ export class ExploreScene implements Scene, StoryHost {
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (GODLEE) this.applyNames();
+    if (this.namer.open) { if (!this.namer.update(inp)) this.settle = true; return; }
     if (GODLEE && !this.flags["tip.sniff"] && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
     if (GODLEE && this.nameQueue.length && !this.runner.busy && !this.dialog.open && !this.menu.open && this.game.scenes.top === this) this.askName(this.nameQueue.shift()!);
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
     if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); else if (inp.wasPressed("up")) this.company.scroll(-1); else if (inp.wasPressed("down")) this.company.scroll(1); return; }
     if (this.notes.open) { if (!this.notes.update(inp)) this.toggleNotes(); return; }
-    if (this.pageWait && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open) { const d = this.pageWait; this.pageWait = null; d(); }
+    if (this.pageWait && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open) { const d = this.pageWait; this.pageWait = null; d(); }
     if (this.menu.open) { if (!this.menu.update(inp)) this.settle = true; return; }
     if (this.base.open) { if (!this.base.update(inp)) this.settle = true; return; }
     if (this.shop.open) { if (!this.shop.update(inp)) this.settle = true; return; }
@@ -1694,7 +1701,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Back (Edge on Xbox, Android): on the open world (nothing else showing) it opens the menu; anywhere else it is Esc. */
   backOpensMenu(): boolean {
     return this.game.scenes.top === this && !this.fading && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open
-      && !this.base.open && !this.shop.open && !this.ring.open && !this.ended && !this.dialog.open && !this.runner.busy;
+      && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open && !this.ended && !this.dialog.open && !this.runner.busy;
   }
 
   /** Read-only view for tests and debugging. */

@@ -24,7 +24,7 @@ export interface Tourney {
   /** God Lee: how much hardier and harder-hitting this ring's critters are (tests/unit/league.test.ts). */
   tough?: number;
   /** God Lee: the friendly rival who brings the final's team, and what she says before it and after Lee wins. */
-  rival?: { name: string; before: string; after: string };
+  rival?: { who: string; before: [string, string]; after: [string, string] }; // [what Lee sees, what she says]
 }
 export const KITH_RANKS = data.ranks as string[];
 export const TOURNEYS = data.events as unknown as Tourney[];
@@ -92,7 +92,6 @@ export function champions(f: Flags, t: Tourney, team: Kith[]): { coin: number; l
   lines.push(`${team.map((k) => k.name).join(" and ")} ${team.length > 1 ? "are" : "is"} ${rankName(t.gives)}-ranked now.`);
   const coin = first ? t.prize.coin : Math.round(t.prize.coin / 3);
   lines.push(`The purse: ${coin} coin.`);
-  if (t.rival) lines.push(t.rival.after);
   const thing = first ? t.prize.fitting ?? t.prize.item : undefined;
   if (thing) {
     f[`have.${thing}`] = (typeof f[`have.${thing}`] === "number" ? (f[`have.${thing}`] as number) : 0) + 1;
