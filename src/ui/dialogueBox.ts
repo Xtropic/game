@@ -117,7 +117,7 @@ export class DialogueBox {
     this.optTexts.forEach((t) => { t.style.fontSize = optFs; t.style.lineHeight = Math.round(optFs * 1.3); t.style.wordWrapWidth = x + bw - tx - 40; optH += Math.max(t.height, touch ? 30 : 0) + optGap; });
     if (optH) optH += 10;
     const textBlock = (stack ? head + 12 + textH : 12 + nameH + textH) + 16;
-    const bh = Math.min(h - 24, Math.max(stack ? 0 : this.size + 24, 110, textBlock) + optH), y = h - bh - edge;
+    const bh = Math.min(h - 24, Math.max(stack || !port ? 0 : this.size + 24, port ? 110 : 84, textBlock) + optH), y = h - bh - edge;
     this.box.clear().roundRect(x, y, bw, bh, 10).fill({ color: 0x14100c, alpha: 0.94 }).stroke({ color: 0x6b5236, width: 2 });
     // taps anywhere advance the line (a phone has no Enter key); choices still need a tap on an option
     this.catcher.clear().rect(0, 0, w, h).fill({ color: 0, alpha: 0.001 }); this.catcher.visible = !this.options;

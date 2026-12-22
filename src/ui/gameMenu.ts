@@ -511,11 +511,11 @@ export class GameMenu {
     "Screen size": "How big everything is drawn. Auto makes it bigger on a TV (Edge on Xbox). Pick bigger if the words are hard to read from the sofa.",
     "Full screen": "Fills the whole screen, with no browser bar. Esc comes back out.",
     "Tilt to walk": "Phones and tablets: tilt the screen to walk, further to run. Off, or where tilt can't be read, drag on the left half of the screen instead.",
-    Controller: GODLEE ? "Left stick or D-pad: walk, and move through lists.\nA: talk, choose, and time your hits.\nB: back. While walking, B opens this menu.\nX: dance.  Y: party.  LB: notebook.  RT: run.\nIn a fight, LB: auto battle.  LT: auto timing.\n\nOn Xbox, hold the Menu button and choose 'Use game controls' first." : "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
+    Controller: GODLEE ? "Left stick or D-pad: walk, and move through lists.\nA: talk, choose, and time your hits.\nB: back. While walking, B opens this menu.\nX: Charlee sniffs about.  Y: party.  LB: notebook.  RT: run.\nIn a fight, LB: auto battle.  LT: auto timing.\n\nOn Xbox, hold the Menu button and choose 'Use game controls' first." : "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
   };
 
   private saveRows(): { label: string; sub: string; act: () => void }[] {
-    const g = this.host.game, list = g.saves.list(), info = (s: Slot) => { const d = list.find((x) => x.slot === s); return d ? `${new Date(d.savedAt).toLocaleString()} · ${Math.floor(d.playSeconds / 3600)}h ${Math.floor((d.playSeconds % 3600) / 60)}m` : "Empty"; };
+    const g = this.host.game, list = g.saves.list(), info = (s: Slot) => { const d = list.find((x) => x.slot === s); return d ? `${new Date(d.savedAt).toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} · ${Math.floor(d.playSeconds / 3600)}h ${Math.floor((d.playSeconds % 3600) / 60)}m` : "Empty"; };
     const rows: { label: string; sub: string; act: () => void }[] = [];
     for (const s of ["1", "2", "3"] as Slot[]) rows.push({ label: `Save to slot ${s}`, sub: info(s), act: () => {
       const go = () => { this.host.save(s); if (g.saves.failed) { this.msg = `Couldn't save to slot ${s}: this browser isn't keeping saves (private window, or storage full).`; sfx.bump(); } else { this.msg = `Saved to slot ${s}.`; sfx.pickup(); } };
@@ -801,7 +801,7 @@ export class GameMenu {
   private drawItems(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const g = this.host.game, ids = itemsOwned(g.flags);
     this.list(ids.map((id) => ({ label: `${ITEMS[id].name}  ×${owned(g.flags, id)}` })), b, listW, fs, GODLEE ? `You carry nothing to use yet. Coin: ${g.coin}. Traders in each town sell salves.` : "You carry nothing to use yet.");
-    if (GODLEE && ids.length) this.text(`Coin: ${g.coin}`, b.x, b.y + b.h - fs - 4, fs, "#e0c070", true);
+    if (GODLEE && ids.length) this.text(`Coin: ${g.coin}`, b.x, b.y + b.h - Math.round(fs * 1.35) - 6, fs, "#e0c070", true);
     const id = ids[this.i]; if (!id) return;
     const it = ITEMS[id], x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;

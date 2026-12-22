@@ -48,6 +48,7 @@ export function teach(game: Game, ...ids: string[]): boolean {
   const fresh = ids.filter((id) => topic(id) && !met(game.flags, id));
   for (const id of fresh) game.flags[`guide.${id}`] = 1;
   const show = fresh.filter((id) => !QUIET.has(id));
+  for (const id of fresh) if (QUIET.has(id)) game.flags[`guide.read.${id}`] = 1; // no "new" badge for what he has just been told
   if (!show.length || !cardsOn()) return false;
   const top = game.scenes.top;
   if (top instanceof GuideScene) { top.enqueue(show); return true; }
