@@ -47,12 +47,12 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
     for (let tries = 0; tries < 14; tries++) {
       const path = await route(x, y, beside); if (!path) { const s = await state(); fail(`${map}: no way from ${s.tile} to ${x},${y}`); await p.shot(`noway-${short(map)}-${x}-${y}`); throw new Error("no way"); }
       if (path.length === 1) { const s = await state(); return s; }
-      await frame(2); await page.keyboard.down("Shift"); let i = 0, stop = false;
+      await frame(2); await page.keyboard.down("Shift"); let i = 0, stop = false, last = "";
       while (i < path.length - 1 && !stop) {
         const dx = path[i + 1][0] - path[i][0], dy = path[i + 1][1] - path[i][1]; let j = i + 1; while (j + 1 < path.length && path[j + 1][0] - path[j][0] === dx && path[j + 1][1] - path[j][1] === dy) j++;
-        const what = await leg(KEY[`${dx},${dy}`], path[j][0], path[j][1], dx, dy); walked += j - i; if (what !== "there") stop = true; i = j;
+        const what = await leg(KEY[`${dx},${dy}`], path[j][0], path[j][1], dx, dy); walked += j - i; last = what; if (what !== "there") stop = true; i = j;
       }
-      await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && path.length < 3) return s; // stepping there set something off (a ledge he hops down)
+      await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
       if (s.map !== map || s.top !== "explore" || s.choosing) { if (s.map !== map) await ready(); return s; }
     }
     fail(`${map}: never got to ${x},${y}`); throw new Error("never got there");
