@@ -109,12 +109,12 @@ def boathook(im, d, k, _="1"): bar(im, (.45, 3.95), (.45, .5), .12, PALE, k); po
 def _boots(im, k, spots):
     P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee", "battle", "gl-bootcrab.webp"); crab = Image.open(P).convert("RGBA"); arr = np.asarray(crab).astype(np.float32); dyed = {}
     for x, foot, h, hue, flip in spots:
-        if hue not in dyed: a = arr.copy(); a[..., :3] = cityart._hue(a[..., :3], hue); dyed[hue] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+        if hue not in dyed: a = arr.copy(); a[..., :3] = a[..., :3] if hue is None else cityart._hue(a[..., :3], hue); dyed[hue] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
         q = dyed[hue].resize((int(crab.width * h * k / crab.height), int(h * k)), Image.LANCZOS); im.alpha_composite(q.transpose(Image.FLIP_LEFT_RIGHT) if flip else q, (int(x * k), int((foot - h) * k)))
 HUES = (150, 60, 220, 300, 100, 190, 260)
-@thing(12.4, 2.95)
+@thing(14, 2.95)
 def march(im, d, k, _="1"):  # boot, boot, boot, boot: four rows of them, very nearly in step
-    _boots(im, k, [(.05 + i * 1.12 + (j % 2) * .5, 1.35 + j * .5 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
+    _boots(im, k, [(.05, 2.3, 1.15, None, False)] + [(1.6 + i * 1.12 + (j % 2) * .5, 1.35 + j * .5 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
 @thing(4.6, 2.3)
 def party(im, d, k, n="1"):  # a knot of dancers, facing every way
     n = int(n); _boots(im, k, [(.05 + i * .85 + (j % 2) * .4, 1.4 + j * .8 - .14 * ((i + j + n) % 3), .86 + .06 * ((i + n) % 4), HUES[(i * 3 + j + n) % 7], (i + j + n) % 2) for j in range(2) for i in range(5)][:9])
@@ -311,9 +311,10 @@ def critters():
     top = 268 - int(crab.height * .62); im.alpha_composite(crab, (92, top)); m = np.asarray(im).copy(); m[290:, :, 3] = 0; im = Image.fromarray(m, "RGBA"); im.alpha_composite(boot)  # he looks out over the top
     claw = crab.crop((0, int(crab.height * .5), int(w * .44), crab.height)); im.alpha_composite(claw, (92, top + int(crab.height * .5))); im = im.crop(im.getchannel("A").getbbox())
     out = {"gl-bootcrab": (im, "gl-reef-crab"), "gl-bossparrot": (dye(op("mistwing"), 165, 1.5, 1.05), "mistwing"), "gl-coralnewt": (dye(op("gl-tide-newt"), 150, 1.1, 1.12), "gl-tide-newt"), "gl-captaincrab": (Image.open(f"{P}/gl-captaincrab.webp").convert("RGBA"), None)}
+    out["gl-tingull"] = (made("tingull").resize((520, 520), Image.LANCZOS), None)
     for n, (q, like) in out.items():
         if os.path.exists(f"{P}/{n}.webp"): q = Image.open(f"{P}/{n}.webp").convert("RGBA")
-        q.save(f"{B}/{n}.webp", quality=88, method=4); idx[n] = dict(file=n + ".webp", rig="beast", h={"gl-captaincrab": 80, "gl-bossparrot": 28}.get(n, 26), left=True)
+        q.save(f"{B}/{n}.webp", quality=88, method=4); idx[n] = dict(file=n + ".webp", rig="beast", h={"gl-captaincrab": 80, "gl-tingull": 60, "gl-bossparrot": 28}.get(n, 26), left=True)
     json.dump(idx, open(f"{B}/index.json", "w"), indent=1)
 
 

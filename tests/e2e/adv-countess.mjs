@@ -21,7 +21,7 @@ const parts = [
   },
   async (a) => { // the rigging: left, right, level
     await a.shot("06-rigging"); await a.use("find-nesthat"); await a.has("a hat for Loughlan", "hat.captainhat"); await a.shot("07-nest"); await a.to(7, 22); await lean(a, "sail1");
-    await a.to(19, 22); await lean(a, "sail2"); await a.shot("08-yards"); await a.to(28, 19); await a.shot("08b-gull"); await a.to(30, 19); await a.fight("gl-adv-countess-gulls"); await a.has("the gull has gone", f("gulls")); await a.use("find-yardpurse"); await lean(a, "sail3", M); await a.shot("09-level"); await again(a, "still up the mast");
+    await a.to(19, 22); await lean(a, "sail2"); await a.shot("08-yards"); await a.to(28, 19); await a.shot("08b-gull"); const pecks = a.page.waitForFunction(() => window.__lull.game.scenes.top !== window.__lull.scene(), null, { timeout: 90000, polling: 50 }).then(() => a.wait(5000)).then(() => a.page.screenshot({ path: "test-results/adventure-countess-08c-gullfight.jpg", type: "jpeg", quality: 84 })).catch(() => {}); await a.to(30, 19); await a.fight("gl-adv-countess-gulls"); await pecks; await a.has("the gull has gone", f("gulls")); await a.use("find-yardpurse"); await lean(a, "sail3", M); await a.shot("09-level"); await again(a, "still up the mast");
     await a.use("handle"); await a.has("the hatch handle", f("handle")); await a.use("spy"); await a.shot("10-crowsnest"); await a.use("zip"); await a.choose("Wheeee!"); await a.read(); if ((await a.state()).map !== LG) a.fail("the rope didn't go down to the beach");
     await lean(a, "winch"); await a.through(30, 12, DK); await a.shot("11-hatch"); await a.through(7, 7, GD);
   },

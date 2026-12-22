@@ -55287,7 +55287,8 @@
             },
             {
              "set": {
-              "countess.knocked": true
+              "countess.knocked": true,
+              "quest.countess.6": true
              }
             },
             {
@@ -55441,7 +55442,10 @@
    ],
    "when": {
     "flag": "countess.knocked",
-    "not": "countess.aboard"
+    "not": [
+     "countess.aboard",
+     "countess.marching"
+    ]
    },
    "name": "Bosun Bootle"
   },
@@ -55599,8 +55603,8 @@
   {
    "id": "countess-party4",
    "map": "gl-gc-ballroom",
-   "x": 2,
-   "y": 14,
+   "x": 3,
+   "y": 13,
    "look": "gc-crew",
    "talk": [
     {
@@ -116711,6 +116715,10 @@
      "text": "A seagull the size of a pony is sitting on the yard, wearing a biscuit tin and looking at Charlee's ears."
     },
     {
+     "say": "",
+     "text": "Behind it is a much smaller gull, with no tin, who has only come to watch."
+    },
+    {
      "say": "rhea",
      "text": "\"Those are attached. Leave them ALONE.\""
     },
@@ -140600,12 +140608,6 @@
     "text": "The silver bosun's call is in Menu > Gear. Lee can wear it as a lucky charm."
    },
    {
-    "set": {
-     "countess.done": true,
-     "quest.countess.end": true
-    }
-   },
-   {
     "add": {
      "have.gl-bosuncall": 1
     }
@@ -140619,8 +140621,8 @@
    },
    {
     "look": {
-     "x": 24,
-     "y": 13,
+     "x": 23,
+     "y": 21,
      "stay": true,
      "secs": 1.6
     }
@@ -140708,6 +140710,12 @@
    {
     "say": "rhea",
     "text": "\"Charlee, what do you think would happen if I turned the ship's wheel NOW?\""
+   },
+   {
+    "set": {
+     "countess.done": true,
+     "quest.countess.end": true
+    }
    },
    {
     "toast": "The Groaning Countess is finished! There's a quick way down to the beach by the golden doors."

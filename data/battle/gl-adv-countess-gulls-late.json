@@ -60,7 +60,7 @@
    ],
    "kith": true,
    "name": "Enormous gull",
-   "look": "gull",
+   "look": "gl-tingull",
    "skills": [
     "peck",
     "c.gust"
@@ -78,7 +78,7 @@
     120
    ],
    "kith": true,
-   "name": "Gull",
+   "name": "Its small friend",
    "look": "gull:#8a949e",
    "skills": [
     "peck"

@@ -448,6 +448,26 @@
    "when": {
     "flag": [
      "quest.countess.1",
+     "countess.aboard"
+    ],
+    "not": "countess.done"
+   },
+   "text": "They're home. ALL of them!"
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
+     "countess.marching"
+    ],
+    "not": "countess.done"
+   },
+   "text": "Boot, boot, boot, boot! Here they come!"
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
      "countess.knocked"
     ],
     "not": "countess.done"

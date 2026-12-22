@@ -4385,7 +4385,7 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1579,
+     1733,
      664,
      144,
      144
@@ -4409,7 +4409,7 @@
     "r": [
      0,
      664,
-     1190,
+     1344,
      283
     ]
    },
@@ -4418,7 +4418,7 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1443,
+     1597,
      664,
      134,
      153
@@ -4473,7 +4473,7 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1192,
+     1346,
      664,
      249,
      249
@@ -49855,7 +49855,7 @@
     "base": 5.75,
     "k": 0.010417,
     "when": {
-     "flag": "countess.done"
+     "flag": "countess.smile"
     }
    },
    {
@@ -49870,7 +49870,7 @@
     "base": 5.75,
     "k": 0.010417,
     "when": {
-     "flag": "countess.done"
+     "flag": "countess.smile"
     }
    },
    {
@@ -49885,7 +49885,7 @@
     "base": 5.75,
     "k": 0.010417,
     "when": {
-     "flag": "countess.done"
+     "flag": "countess.smile"
     }
    },
    {
@@ -49927,7 +49927,7 @@
     "base": 7.75,
     "k": 0.010417,
     "when": {
-     "flag": "countess.done"
+     "flag": "countess.smile"
     }
    },
    {
@@ -50567,6 +50567,10 @@
   "ground": "ground.webp",
   "apron": 3,
   "interim": true,
+  "fight": [
+   33.6,
+   17.6
+  ],
   "sheet": "sheet.webp",
   "fronts": [
    {

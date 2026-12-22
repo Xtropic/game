@@ -1132,5 +1132,11 @@
   "rig": "beast",
   "h": 26,
   "left": true
+ },
+ "gl-tingull": {
+  "file": "gl-tingull.webp",
+  "rig": "beast",
+  "h": 60,
+  "left": true
  }
 }
