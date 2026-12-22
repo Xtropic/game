@@ -801,7 +801,7 @@
  "uk-grum": {
   "file": "uk-grum.webp",
   "rig": "beast",
-  "h": 62,
+  "h": 66,
   "left": true
  },
  "uk-hrefna": {
@@ -817,7 +817,7 @@
  "hd-thrum": {
   "file": "hd-thrum.webp",
   "rig": "beast",
-  "h": 106,
+  "h": 72,
   "left": true
  },
  "mw-twig": {
@@ -1045,7 +1045,7 @@
  },
  "gg-keycrab": {
   "rig": "beast",
-  "h": 31,
+  "h": 33,
   "left": true,
   "file": "gg-keycrab.webp"
  },
@@ -1057,14 +1057,14 @@
  },
  "gg-bigcrab": {
   "rig": "beast",
-  "h": 44,
+  "h": 46,
   "left": true,
   "file": "gg-bigcrab.webp"
  },
  "mw-guardian": {
   "file": "mw-guardian.webp",
   "rig": "beast",
-  "h": 92,
+  "h": 66,
   "left": true
  },
  "mm-glintcat": {
@@ -1082,13 +1082,37 @@
  "mm-simurgh": {
   "file": "mm-simurgh.webp",
   "rig": "beast",
-  "h": 78,
+  "h": 76,
   "left": true
  },
  "mm-parvaneh": {
   "file": "mm-parvaneh.webp",
   "rig": "person",
   "h": 54,
+  "left": true
+ },
+ "gl-captaincrab": {
+  "file": "gl-captaincrab.webp",
+  "rig": "beast",
+  "h": 80,
+  "left": true
+ },
+ "hd-beetle": {
+  "file": "hd-beetle.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "hd-hushwing": {
+  "file": "hd-hushwing.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "mw-critter": {
+  "file": "mw-critter.webp",
+  "rig": "beast",
+  "h": 24,
   "left": true
  }
 }

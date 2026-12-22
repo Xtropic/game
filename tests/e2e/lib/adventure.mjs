@@ -10,6 +10,7 @@ const KEY = { "1,0": "ArrowRight", "-1,0": "ArrowLeft", "0,1": "ArrowDown", "0,-
 export const adventure = (id, start, story) => play(`adventure-${id}`, async (p) => {
   const { page, fail, state, flags, frame, tap } = p, short = (m) => m.slice(6); let walked = 0;
   await page.setViewportSize(SMALL);
+  if (process.env.SLOW) await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: Number(process.env.SLOW) }); // SLOW=8 plays it as a slow machine would, a few pictures a second
   await page.evaluate(([s]) => { const l = window.__lull, f = l.game.flags; Object.assign(f, { opened: true, light: "day", "tip.sniff": true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }, s.flags); if (s.xp) l.game.giveXp("rhea", s.xp); const e = l.scene(); e.runner.queue = []; e.runner.waiting = false; l.goto(s.map, s.x, s.y); e.follow(["ash"]); e.changed(); }, [start]);
   const ready = async () => { await page.waitForFunction(() => { const s = window.__lull.scene(); return s.painted?.ready && s.world.renderable; }, null, { timeout: 60000 }).catch(() => fail("this place has no painting showing")); };
   await p.read(); await ready();
@@ -28,34 +29,34 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
     }
     return null;
   }, [x, y, beside]);
-  /** Holds a direction until Lee has passed the middle of that tile, is stopped, or something happens. */
-  const leg = async (key, x, y, dx, dy) => {
+  /** Holds a direction until Lee has passed the middle of that tile (soon: has set foot on it), is stopped, or something happens. */
+  const leg = async (key, x, y, dx, dy, soon = false) => {
     await page.keyboard.down(key);
-    const what = await page.evaluate(([x, y, dx, dy]) => new Promise((done) => {
+    const what = await page.evaluate(([x, y, dx, dy, soon]) => new Promise((done) => {
       const l = window.__lull, s = l.scene(), map = s.map.file.id, g = l.game, pos = () => `${s.player.x},${s.player.y}`; let at = pos(), t = g.playSeconds;
       const f = () => {
         if (s.map.file.id !== map || s.runner.busy || s.dialog.open || g.scenes.top !== s || s.fading) return done("happened");
         if (s.glide) { t = g.playSeconds; return requestAnimationFrame(f); }
-        if ((dx ? (s.player.x - (x * 16 + 2)) * dx : (s.player.y - (y * 16 - 2)) * dy) >= -0.5) return done("there");
+        if ((dx ? (s.player.x - (x * 16 + 2)) * dx : (s.player.y - (y * 16 - 2)) * dy) >= -0.5 || (soon && s.feetTile().join() === `${x},${y}`)) return done("there");
         if (pos() !== at) { at = pos(); t = g.playSeconds; } else if (g.playSeconds - t > 0.7) return done("stopped"); requestAnimationFrame(f);
       }; requestAnimationFrame(f);
-    }), [x, y, dx, dy]);
+    }), [x, y, dx, dy, soon]);
     await page.keyboard.up(key); return what;
   };
   /** Walks (at a run) to a tile, or beside it. Reads whatever comes up on the way and goes on. */
-  const to = async (x, y, beside = false) => {
+  const to = async (x, y, beside = false, gently = false) => {
     const map = (await state()).map;
     for (let tries = 0; tries < 14; tries++) {
       const path = await route(x, y, beside); if (!path) { const s = await state(); fail(`${map}: no way from ${s.tile} to ${x},${y}`); await p.shot(`noway-${short(map)}-${x}-${y}`); throw new Error("no way"); }
       if (path.length === 1) { const s = await state(); return s; }
-      await frame(2); await page.keyboard.down("Shift"); let i = 0, stop = false, last = "";
+      await frame(2); const care = gently || tries > 1; if (!care) await page.keyboard.down("Shift"); /* a slow machine draws so seldom that at a run he can hop right over a tile, and back, for ever: then he walks, and lets go sooner */ let i = 0, stop = false, last = "";
       while (i < path.length - 1 && !stop) {
         const dx = Math.sign(path[i + 1][0] - path[i][0]), dy = Math.sign(path[i + 1][1] - path[i][1]); let j = i + 1; while (j + 1 < path.length && path[j + 1][0] - path[j][0] === dx && path[j + 1][1] - path[j][1] === dy) j++;
         const off = await page.evaluate(([x, y, dx]) => { const p = window.__lull.scene().player; return dx ? p.y - (y * 16 - 2) : p.x - (x * 16 + 2); }, [path[i][0], path[i][1], dx]);
         if (Math.abs(off) > 3) { const d = -Math.sign(off); await leg(KEY[dx ? `0,${d}` : `${d},0`], path[i][0], path[i][1], dx ? 0 : d, dx ? d : 0); } // into the middle of the path first
-        const what = await leg(KEY[`${dx},${dy}`], path[j][0], path[j][1], dx, dy); walked += j - i; last = what; if (what !== "there") stop = true; i = j;
+        const what = await leg(KEY[`${dx},${dy}`], path[j][0], path[j][1], dx, dy, tries > 1 && j === path.length - 1); walked += j - i; last = what; if (what !== "there") stop = true; i = j;
       }
-      await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
+      if (!care) await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
       if (s.map !== map || s.top !== "explore" || s.choosing) { if (s.map !== map) await ready(); return s; }
     }
     fail(`${map}: never got to ${x},${y}; ${JSON.stringify(await page.evaluate(() => { const s = window.__lull.scene(); return [s.player.x, s.player.y, s.feetTile()]; }))} by ${JSON.stringify(await route(x, y, beside))}`); throw new Error("never got there");
@@ -78,12 +79,14 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   const wheel = async (name, want) => { const s = await use(name); if (s.choosing) await p.choose(want); await p.read(); await frame(3); return flags(); };
   /** Goes through a door, a cave mouth or a passage. */
   const through = async (x, y, map) => { const s = await to(x, y); if (s.map !== map) { fail(`${x},${y} led to ${s.map}, not ${map}`); throw new Error("wrong way"); } console.log(`ok: through to ${short(map)}`); return s; };
-  /** Shoves whatever stands at that side of Lee so many tiles. */
+  /** Shoves whatever stands at that side of Lee so many tiles. One too many (a slow machine is slow to let go of the key) is shoved back, as a player would. */
   const shove = async (name, dx, dy, n) => {
-    for (let k = 0; k < n; k++) {
-      const [x, y] = await actor(name); await to(x - dx, y - dy); await frame(2); await page.keyboard.down(KEY[`${dx},${dy}`]);
-      await page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || (!s.glide && a && (a.x !== x || a.y !== y)); }, [`${id}-${name}`, x, y], { timeout: 20000 }).catch(async () => fail(`${name} wouldn't move from ${x},${y}: ${await page.evaluate(() => { const s = window.__lull.scene(); return JSON.stringify([s.player.x, s.player.y, s.player.facing, s.feetTile(), s.shoving, s.settle, s.glide && 1, window.__lull.game.input.axis()]); })}`));
-      await page.keyboard.up(KEY[`${dx},${dy}`]); await p.read();
+    const from = await actor(name); let left = n;
+    for (let k = 0; k < n + 4 && left; k++) {
+      const [x, y] = await actor(name), d = Math.sign(left), a = dx * d, b = dy * d, key = KEY[`${a},${b}`]; await to(x - a, y - b, false, true); await frame(2); await page.keyboard.down(key);
+      const went = await page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || s.glide || (a && (a.x !== x || a.y !== y)); }, [`${id}-${name}`, x, y], { timeout: 20000 }).catch(async () => { fail(`${name} wouldn't move from ${x},${y}: ${await page.evaluate(() => { const s = window.__lull.scene(); return JSON.stringify([s.player.x, s.player.y, s.player.facing, s.feetTile(), s.shoving, s.settle, s.glide && 1, window.__lull.game.input.axis()]); })}`); });
+      await page.keyboard.up(key); if (!went) return; await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.glide && !s.runner.busy || s.dialog.open; }); await p.read(); await frame(2);
+      const now = await actor(name); if (!now || (await flags())[`set.${id}-${name}`]) return; left = n - ((now[0] - from[0]) * dx + (now[1] - from[1]) * dy);
     }
   };
   /** A photograph at TV size, exactly as it is now. */

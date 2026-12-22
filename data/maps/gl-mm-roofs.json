@@ -97,6 +97,13 @@
  "aims": [
   {
    "when": {
+    "flag": "morning.dawn",
+    "not": "morning.done"
+   },
+   "text": "The second sunrise!"
+  },
+  {
+   "when": {
     "not": "quest.morning.1"
    },
    "text": "Somebody is digging on the roof. Talk to her.",
@@ -109,20 +116,20 @@
    "when": {
     "not": "morning.r.gate"
    },
-   "text": "Turn the mirror to send the sunbeam down to the stone sun.",
+   "text": "Send the sunbeam down to the stone sun. Something up there might turn it.",
    "at": [
     15,
-    15
+    18
    ]
   },
   {
    "when": {
     "not": "morning.s.stair"
    },
-   "text": "Two mirrors this time: along, down, and back.",
+   "text": "Light the second stone sun. Follow the beam: where does it go wrong? (Hodhod can help.)",
    "at": [
-    41,
-    11
+    29,
+    20
    ]
   },
   {
@@ -242,8 +249,8 @@
      19
     ],
     [
-     45.55,
-     19.0
+     29,
+     19
     ]
    ],
    "color": 16764732,
@@ -263,8 +270,8 @@
      19
     ],
     [
-     29,
-     19
+     45.55,
+     19.0
     ]
    ],
    "color": 16764732,
@@ -273,6 +280,54 @@
      "morning.s.two",
      "morning.s.three"
     ]
+   }
+  },
+  {
+   "pts": [
+    [
+     49,
+     5.800000000000001
+    ],
+    [
+     -2,
+     15.7
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
+   }
+  },
+  {
+   "pts": [
+    [
+     49,
+     6.4
+    ],
+    [
+     -2,
+     16.0
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
+   }
+  },
+  {
+   "pts": [
+    [
+     49,
+     7.0
+    ],
+    [
+     -2,
+     16.3
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
    }
   }
  ]

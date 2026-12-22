@@ -16,15 +16,15 @@
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::::RRRR",
-  "RRRR:::::::::L:::::::::::::::::::::L::::::L:RRRR",
+  "RRRR:::::::::L::::::::::::L::::::::L::::::L:RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::RRRRRRRR::::RRRRR::::::RRRRRRRRR",
+  "RRRR::::L:::::::RRRRRRRR::::RRRRR::::::RRRRRRRRR",
+  "RRRR::::::::::::RRRRRRRR:L::RRRRR::L:::RRRRRRRRR",
   "RRRR::::::::::::RRRRRRRR:::::::::::::::RRRRRRRRR",
-  "RRRR::::L:::::::RRRRRRRR:::::::::::::::RRRRRRRRR",
-  "RRRR::::::::::::RRRRRRRR:L::RRRRR::::::RRRRRRRRR",
-  "RRRR::::::::::::RRRRRRRR::::RRRRR::L:::RRRRRRRRR",
-  "RRRR::::::::::::::::::::::::RRRRR:::::::::::RRRR",
-  "RRRR:L:::::::L::::::::::::L:RRRRR:::::::::::RRRR",
-  "e:::::::::::::::::::::::::::RRRRR:::::::LL::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR:L:::::::L::::::::::::L::::::::L::::::::RRRR",
+  "e:::::::::::::::::::::::::::::::::::::::::::RRRR",
   "e:::::::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR::::::::::RRRRRRRRR:::::::::::::::::::::RRRR",
@@ -36,7 +36,7 @@
   "RRRR:::::::::::::::::::::::::::::::::::::::::::R",
   "RRRRRRRRRRRR::::::::::::::L:::::::::::L:::::RRRR",
   "RRRRRRRRRRRR::::::::::::L:::::::::::::::::::RRRR",
-  "RRRRRRRRRRRR:::LL:::::::::::::::::::::::::::RRRR",
+  "RRRRRRRRRRRR::::::::::::::::::::::::::::::::RRRR",
   "RRRRRRRRRRRR::::::::::::::::::::::::::::::::RRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRR",
@@ -97,29 +97,9 @@
   },
   {
    "when": {
-    "not": "morning.m.a"
+    "flag": "morning.m.s"
    },
-   "text": "One beam, two halves. Start with the half that goes up: turn its first mirror.",
-   "at": [
-    13,
-    8
-   ]
-  },
-  {
-   "when": {
-    "not": "morning.m.c"
-   },
-   "text": "Now it runs along the top. Turn the next mirror to send it down.",
-   "at": [
-    35,
-    6
-   ]
-  },
-  {
-   "when": {
-    "not": "morning.m.b"
-   },
-   "text": "Now the other half: turn the mirror in the middle, to send it down.",
+   "text": "Two stone suns at the same moment. One half of the light has nothing to do yet...",
    "at": [
     26,
     15
@@ -129,9 +109,9 @@
    "when": {
     "not": "morning.done"
    },
-   "text": "One more: turn the bottom mirror to the right.",
+   "text": "One stone sun is lit already. But they must both shine at the SAME moment. (Hodhod can help.)",
    "at": [
-    26,
+    38,
     26
    ]
   }
@@ -170,14 +150,184 @@
      14
     ],
     [
-     26.0,
-     4.45
+     26,
+     7
     ]
    ],
    "color": 16764732,
    "when": {
     "not": [
-     "morning.m.b"
+     "morning.m.s"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     26,
+     7
+    ],
+    [
+     35,
+     7
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "not": [
+     "morning.m.s",
+     "morning.m.c"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     35,
+     7
+    ],
+    [
+     35,
+     11
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "not": [
+     "morning.m.s",
+     "morning.m.c",
+     "morning.m.n"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     35,
+     7
+    ],
+    [
+     35.0,
+     4.45
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.n"
+    ],
+    "not": [
+     "morning.m.s",
+     "morning.m.c"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     26,
+     7
+    ],
+    [
+     13,
+     7
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.c"
+    ],
+    "not": [
+     "morning.m.s"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     13,
+     7
+    ],
+    [
+     13.0,
+     4.45
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.c"
+    ],
+    "not": [
+     "morning.m.s",
+     "morning.m.a"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     13,
+     7
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.c",
+     "morning.m.a"
+    ],
+    "not": [
+     "morning.m.s"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     13,
+     14
+    ],
+    [
+     13.0,
+     28.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.c",
+     "morning.m.a"
+    ],
+    "not": [
+     "morning.m.s"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     13,
+     14
+    ],
+    [
+     5.45,
+     14.0
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.c",
+     "morning.m.a"
+    ],
+    "not": [
+     "morning.m.s"
     ]
    }
   },
@@ -195,28 +345,7 @@
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.m.b"
-    ]
-   }
-  },
-  {
-   "pts": [
-    [
-     26,
-     25
-    ],
-    [
-     11.45,
-     25.0
-    ]
-   ],
-   "color": 16764732,
-   "when": {
-    "flag": [
-     "morning.m.b"
-    ],
-    "not": [
-     "morning.m.d"
+     "morning.m.s"
     ]
    }
   },
@@ -234,7 +363,28 @@
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.m.b",
+     "morning.m.s"
+    ],
+    "not": [
+     "morning.m.d"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     26,
+     25
+    ],
+    [
+     11.45,
+     25.0
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.s",
      "morning.m.d"
     ]
    }
@@ -277,7 +427,7 @@
      7
     ],
     [
-     35,
+     26,
      7
     ]
    ],
@@ -291,11 +441,11 @@
   {
    "pts": [
     [
-     35,
+     26,
      7
     ],
     [
-     35.0,
+     26.0,
      4.45
     ]
    ],
@@ -312,12 +462,12 @@
   {
    "pts": [
     [
-     35,
+     26,
      7
     ],
     [
-     35,
-     12
+     26,
+     14
     ]
    ],
    "color": 16764732,
@@ -325,6 +475,92 @@
     "flag": [
      "morning.m.a",
      "morning.m.c"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     26,
+     14
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.a",
+     "morning.m.c"
+    ],
+    "not": [
+     "morning.m.s"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     26,
+     14
+    ],
+    [
+     35,
+     14
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.a",
+     "morning.m.c",
+     "morning.m.s"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     35,
+     14
+    ],
+    [
+     35,
+     11
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.a",
+     "morning.m.c",
+     "morning.m.s"
+    ],
+    "not": [
+     "morning.m.e"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     35,
+     14
+    ],
+    [
+     35.0,
+     18.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.m.a",
+     "morning.m.c",
+     "morning.m.s",
+     "morning.m.e"
     ]
    }
   }

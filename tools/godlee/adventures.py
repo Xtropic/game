@@ -55,8 +55,9 @@ HOW TO ADD AN ADVENTURE PLACE
        *A.ride([(x, y), ...], "<actor id>")         steps: a cart runs along a track with him in it (solo=True: without him)
        A.ladder("l", m, (x, y), (to x, to y), "Climb down?")    the way back, always there
        sunbeams, mirrors, coloured glass, prisms and sun-locks: see advbeams.py
-       {"gaze": [x, y]}   a story step: the camera goes to look at what he has just set going, then comes back
-       A.music = "gl-..."; A.tracks = {map id: track}   music of its own (src/audio/music.ts)
+       A.look(x, y)                                 in a script: the camera goes there and stays while they talk. Show him everything the words describe
+       A.tunes[map id] = "gl-puddlebrook"           a map with a tune of its own
+       dial() waits for the camera by itself: after={1: [A.look(x, y, .9), ...]} and the change happens once it is there
        A.rest(m, x, y)   a camp fire: everyone well again, game saved       A.fight(...)   a battle, easier early, harder late
        A.aim(m, cond, "What to do next", (x, y))    the goal line and needle: the FIRST whose condition holds. The hint within reach.
      Any of the city kit: A.person, A.thing, A.find, A.hat, A.charm, A.recruit...   m.prop(..., when=cond) is there only then.
@@ -281,7 +282,7 @@ def boxes(tiles):
 
 class Adventure(City):
     stuff = "water"
-    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.seen, A.quiet, A.apart, A.opens, A.first = music, None, None, [], [], [], None, {"stage": "g8", "glStar": True}; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
+    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.seen, A.quiet, A.apart, A.opens, A.tunes, A.first = music, None, None, [], [], [], None, {}, {"stage": "g8", "glStar": True}; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
     def outside(A, id, name, w, h, start, style="meadow", **kw):
         """An area in the open air, in daylight. style: OUTDOORS below (what lies round it, and its colours); change any of them with kw.
         "high" and "snowhigh" stand above the clouds: fill() or land() ground on the sky, and there is a view down on every side."""
@@ -335,11 +336,18 @@ class Adventure(City):
         m._cover(x, y, x, y, "L"); turn = [A.iff({"flag": warm}, [A.sett(**{warm: False}), A.toast(down)], [A.sett(**{warm: True}), A.toast(up)]), A.sfx("clank"), *A.lines(None, list(also))]
         if first: turn = [A.iff({"not": f"{A.pid}.vented"}, A.lines(None, list(first)) + [A.sett(**{f"{A.pid}.vented": True})]), *turn]
         return A.thing(id, m.id, x, y, name, turn)
+    def watched(A, change, steps):
+        """If these steps send the camera somewhere (A.look), the change waits until it is there to see it; otherwise it comes first."""
+        sees = lambda q: any("look" in st or "if" in st and (sees(st["then"]) or sees(st.get("else", []))) for st in q)
+        for k, st in enumerate(steps):
+            if "look" in st: return [*steps[:k + 1], change, *steps[k + 1:]]
+            if "if" in st and (sees(st["then"]) or sees(st.get("else", []))): return [*steps[:k], {**st, "then": A.watched(change, st["then"]), "else": A.watched(change, st.get("else", []))}, *steps[k + 1:]]
+        return [change, *steps]
     def dial(A, id, m, x, y, flag, names, after=None, name="A sluice wheel", ask="The wheel points to {}. Turn it to...", locked=None, first=(), look="made/wheel"):
         """Something with several positions, kept in a flag of its own (0, unset, is names[0]): water sent left or right, a mirror turned.
         after: {position: steps}. locked: (condition, what is said) once it needn't turn again, so a finished puzzle stays finished."""
         m.prop(look, x - .3, y, 1.6, solid=0, dy=.05); m._cover(x, y, x, y, "L"); after = after or {}
-        at = lambda now: [A.choose(ask.format(names[now]), *[A.opt(q[0].upper() + q[1:], [A.sett(**{flag: i}), A.sfx("clank"), *A.lines(None, after.get(i, []))]) for i, q in enumerate(names) if i != now], A.opt("Leave it", []))]
+        at = lambda now: [A.choose(ask.format(names[now]), *[A.opt(q[0].upper() + q[1:], [A.sfx("clank"), *A.watched(A.sett(**{flag: i}), A.lines(None, after.get(i, [])))]) for i, q in enumerate(names) if i != now], A.opt("Leave it", []))]
         do = at(0)
         for i in range(1, len(names)): do = [A.iff({"eq": {flag: i}}, at(i), do)]
         if first: do = [A.iff({"not": f"{A.pid}.dial"}, A.lines(None, list(first)) + [A.sett(**{f"{A.pid}.dial": True})]), *do]
@@ -357,9 +365,9 @@ class Adventure(City):
         flag = f"{A.pid}.open.{id}"; shut = {"not": flag} if key else shut; m.items.append(dict(pic=pic, x=x, y=y, w=w, dy=.1, when=shut)); m.states.append(dict(when=shut, kind="stonewall", at=[[x, y - deep + 1, x + w - 1, y]], late=True))
         if key: A.thing(f"gate-{id}", m.id, x + (w - 1) // 2, y, name, [A.iff({"flag": key}, A.lines(None, [open_]) + [A.sett(**{flag: True}), A.sfx("clank")], A.lines(None, need if isinstance(need, list) else [need]))], when={"not": flag})
         return flag
-    def shoved(A, id, m, x, y, look, onto, then, name="A heavy crate", hint="Push it: walk into it and keep walking."):
+    def shoved(A, id, m, x, y, look, onto, then, name="A heavy crate", plate="made/plate", hint="Push it: walk into it and keep walking."):
         """A block Lee can push. On its plate it stays for good; anywhere else it goes back when he leaves the map."""
-        aid = f"{A.pid}-{id}"; done = f"set.{aid}"; here = {"eq": {f"at.{aid}": f"{onto[0]},{onto[1]}"}}; m.decal("made/plate", onto[0] - .05, onto[1], 1.1)
+        aid = f"{A.pid}-{id}"; done = f"set.{aid}"; here = {"eq": {f"at.{aid}": f"{onto[0]},{onto[1]}"}}; m.decal(plate, onto[0] - .05, onto[1], 1.1)
         a = A.thing(id, m.id, x, y, name, [A.iff({"flag": done}, A.lines(None, ["It's just where it needs to be."]), A.lines(None, [hint, "If it gets stuck in a corner, leave and come back: it will be where it started."]))], look=look); a["push"] = [A.iff({**here, "not": done}, [A.sett(**{done: True}), A.sfx("clank"), *A.lines(None, then)])]; return done
     def lamps(A, id, m, at, then, wrong, lit="ffe28c", pic="made/moonlamp", name="A lamp shaped like the Moon", on_="The lamp is lit. It stays lit!", still="Its little flame burns steadily.", wide=1.1, sfx="ding", free=False):
         """Lamps to light in order: at = [(x, y, picture argument), ...] in the right order. A wrong one puts them all out.
@@ -378,10 +386,10 @@ class Adventure(City):
     def drop(A, m, at, to, text=None, when=None):
         """A ledge he hops down. One way: make sure there is another way back up."""
         for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "do": A.lines(None, [text] if text else []) + [{"hop": {"x": to[0], "y": to[1]}}], **({"when": when} if when else {})})
-    def geyser(A, m, x, y, to, id, first=(), back=False, pic="made/geyser"):
+    def geyser(A, m, x, y, to, id, first=(), back=False, pic="made/geyser", then=(), up=0):
         """A vent that throws him up to a ledge (to), when he steps on it. back: it is on the ledge, for the way home. first: said once."""
-        flag = f"{A.pid}.geyser"; m.decal(pic, x - .3, y - .3, 1.6)
-        A.steps.append({"map": m.id, "at": [x, y], "do": [A.iff({"not": flag}, A.lines(None, list(first)) + [A.sett(**{flag: True})]) if first else {"sfx": "splash"}, {"sfx": "splash"}, A.toast("WHOOOOSH!"), {"hop": {"x": to[0], "y": to[1], "how": "bounce"}}]})
+        flag = f"{A.pid}.geyser"; m.decal(pic, x - .3, y - .3 - up, 1.6)
+        A.steps.append({"map": m.id, "at": [x, y], "do": [A.iff({"not": flag}, A.lines(None, list(first)) + [A.sett(**{flag: True})]) if first else {"sfx": "splash"}, {"sfx": "splash"}, A.toast("WHOOOOSH!"), {"hop": {"x": to[0], "y": to[1], "how": "bounce"}}, *then]})
     def lever(A, id, m, x, y, flag, pics, name="A lever", after=(), w=1.6, dy=.05, dx=.3):
         for p, when in ((pics[0], {"not": flag}), (pics[1], {"flag": flag})): m.items.append(dict(pic=p, x=x - dx, y=y, w=w, dy=dy, when=when))
         m._cover(x, y, x, y, "L"); return A.thing(id, m.id, x, y, name, [A.sfx("clank"), A.iff({"flag": flag}, [A.sett(**{flag: False})], [A.sett(**{flag: True})]), *A.lines(None, list(after))])
@@ -396,9 +404,12 @@ class Adventure(City):
     def chute(A, m, at, to, text=None, when=None):
         """A slope he slides down: a leaf pile, a snowy bank, a polished root. One way: give him another way up."""
         for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "do": A.lines(None, [text] if text else []) + [{"hop": {"x": to[0], "y": to[1], "how": "slide"}}], **({"when": when} if when else {})})
-    def ride(A, path, look, solo=False, then=()):
-        """Steps for a talk or a script: a cart (an actor's id) runs along a list of tiles with Lee and Charlee in it, or by itself (solo)."""
-        return [{"ride": dict(who=look, path=[list(p) for p in path], **({"solo": True} if solo else {}))}, *A.lines(None, list(then))]
+    def look(A, x, y, secs=None): return {"look": dict(x=x, y=y, stay=True, **({"secs": secs} if secs else {}))}  # in a script: the camera goes there and stays while they talk, until the next look or the end
+    def ride(A, path, look, solo=False, then=(), float=False, jump=None):
+        """Steps for a talk or a script: a cart (an actor's id) runs along a list of tiles with Lee and Charlee in it, or by itself (solo).
+        float: drifting or swimming, slow and quiet (a raft, a duck, a seal).
+        jump: (i, j): it flies over a gap in the track, from path[i] to path[j]."""
+        return [{"ride": dict(who=look, path=[list(p) for p in path], **({"solo": True} if solo else {}), **({"float": True} if float else {}), **({"jump": list(jump)} if jump else {}))}, *A.lines(None, list(then))]
     def ladder(A, id, m, at, to, ask="Climb down the rope ladder?", name="A rope ladder", pic="made/ropeladder", w=1.0, when=None):
         m.items.append(dict(pic=pic, x=at[0] + .5 - w / 2, y=at[1], w=w, dy=.1, **({"when": when} if when else {}))); m._cover(*at, *at, "L"); return A.thing(id, m.id, *at, name, [A.choose(ask, A.opt("Yes", [{"hop": {"x": to[0], "y": to[1]}}]), A.opt("Not yet", []))], when=when)
     def crumble(A, m, at, text="The plank drops away behind him!"):
@@ -412,7 +423,7 @@ class Adventure(City):
         """A hidden way: stones across it until he looks closer (Charlee can smell it: it counts as something hidden)."""
         flag = f"found.{A.pid}.{id}"; m.items.append(dict(pic="made/rubble", x=x - .1, y=y, w=w + .2, dy=.05, when={"not": flag})); m.states.append(dict(when={"not": flag}, kind="stonewall", at=[[x, y, x + w - 1, y]], late=True))
         A.thing(f"loose-{id}", m.id, x + (w - 1) // 2, y, name, A.lines(None, talk) + [A.sett(**{flag: True}), A.sfx("clank")], when={"not": flag}); return flag
-    def chase(A, m, sources, when, fail, secs=.36, wait=2.5): A.G.setdefault("hazards", []).append(dict(map=m.id, when=when, kind="flood", sources=[list(p) for p in sources], spreadEvery=secs, spreadBy=0, max=0, on="", burn=0, wait=wait, fail=A.lines(None, fail)))
+    def chase(A, m, sources, when, fail, secs=.2, wait=3, heel=6.5): A.G.setdefault("hazards", []).append(dict(map=m.id, when=when, kind="flood", sources=[list(p) for p in sources], spreadEvery=secs, spreadBy=0, max=0, on="", burn=0, wait=wait, heel=heel, fail=A.lines(None, fail)))
     def rest(A, m, x, y, text="A little fire of dry driftwood. Lee and Charlee warm their toes and their paws."): m._cover(x, y, x, y, "F"); m.items.append(dict(pic="made/campfire", x=x - .1, y=y, w=1.2, dy=.05)); m.light(x, y, 4.2, "ffa040"); return A.thing("rest-" + m.id[6:], m.id, x, y, "Rest by the fire", A.lines(None, [text]) + [{"heal": True}, A.toast("Everyone feels better. Game saved.")])
 
     # ---- fights, hints, ways
@@ -442,7 +453,7 @@ class Adventure(City):
         """Saves the place (the city kit writes the maps and rooms), then its own list for the game."""
         A.folder = "adventures"; os.makedirs(os.path.join(DATA, "godlee", "adventures"), exist_ok=True); bad = [f"{m.id}: nothing can stand at {m.bad}\n{m.show()}" for m in A.maps.values() if m.bad]; assert not bad, "\n".join(bad)
         super().write(); p = os.path.join(DATA, "godlee", "cities", A.pid + ".json"); d = json.load(open(p)); os.remove(p)
-        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet, apart=A.apart, first=A.first, **({"opens": A.opens} if A.opens else {}), **({"tracks": A.tracks} if getattr(A, "tracks", None) else {}))
+        d.update(music=A.music, tunes=A.tunes, goal=A.end, level=A.lv, quiet=A.quiet, apart=A.apart, first=A.first, **({"opens": A.opens} if A.opens else {}))
         with open(os.path.join(DATA, "godlee", "adventures", A.pid + ".json"), "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
 
 

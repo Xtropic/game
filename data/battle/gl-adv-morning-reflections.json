@@ -64,8 +64,8 @@
    "skills": [
     "baton"
    ],
-   "hp": 52,
-   "level": 9
+   "hp": 72,
+   "level": 12
   },
   {
    "id": "f2",
@@ -81,8 +81,8 @@
    "skills": [
     "baton"
    ],
-   "hp": 52,
-   "level": 9
+   "hp": 72,
+   "level": 12
   }
  ]
 }

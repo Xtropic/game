@@ -68,12 +68,16 @@
   "kettle-grumhot",
   "kettle-grum",
   "kettle-hrefna",
-  "kettle-ketil-heart"
+  "kettle-ketil-heart",
+  "kettle-ketil-bell"
  ],
  "from": [
   "gl-blacksand"
  ],
  "music": "gl-kettle",
+ "tunes": {
+  "gl-uk-heart": "gl-kettle-heart"
+ },
  "goal": "kettle.done",
  "level": "kettle.none",
  "quiet": [
@@ -88,8 +92,5 @@
   "glStar": true,
   "glKind": true,
   "chair.nan": true
- },
- "tracks": {
-  "gl-uk-heart": "gl-kettle-heart"
  }
 }

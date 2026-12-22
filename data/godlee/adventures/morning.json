@@ -50,6 +50,7 @@
  ],
  "people": [
   "morning-mahin",
+  "morning-farid",
   "morning-hodhod-roofs",
   "morning-golnar",
   "morning-hodhod-oranges",
@@ -59,8 +60,8 @@
   "morning-hodhod-mirrors",
   "morning-simurghlit",
   "morning-simurgh",
-  "morning-mahin2",
   "morning-parvaneh2",
+  "morning-golnar2",
   "morning-kitten",
   "morning-hodhod-dawn"
  ],
@@ -68,6 +69,7 @@
   "gl-garden"
  ],
  "music": "gl-mornings",
+ "tunes": {},
  "goal": "morning.done",
  "level": "morning.none",
  "quiet": [
@@ -75,7 +77,8 @@
   "morning.mirror",
   "morning.still",
   "morning.been",
-  "morning.parv"
+  "morning.parv",
+  "morning.sent"
  ],
  "apart": [],
  "first": {

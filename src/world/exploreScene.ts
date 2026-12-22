@@ -160,7 +160,7 @@ export class ExploreScene implements Scene, StoryHost {
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; even?: boolean; done: () => void } | null = null;
   private shoving = 0; private landed: [number, number] | null = null; // which way a boat was going, till they are ashore
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
-  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
   /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** After each slide on the ice, a breath before the next; which way the last one went; and when he last bumped. */
@@ -629,7 +629,7 @@ export class ExploreScene implements Scene, StoryHost {
   private edge = { x: 8, y: 8 };
 
   /** The music that fits where the hero is now. */
-  musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")], this.flags); }
+  musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, this.front ? "skirmish" : String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")], this.flags); }
 
   snapshot(): ExploreState { return { map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing }; }
 
@@ -729,7 +729,7 @@ export class ExploreScene implements Scene, StoryHost {
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
-  changed(): void { this.settled = !!this.map.file.states; if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
+  changed(): void { this.settled = !!this.map.file.states; if (this.settled) this.sceneRan = true; /* a lever pulled is kept too */ if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
   /** Each time the story moves on: the rank's pay and what pacts and held nations send in. A promotion says what it opens. */
   private commandTick(): void {
@@ -1550,9 +1550,6 @@ export class ExploreScene implements Scene, StoryHost {
     });
   }
 
-  /** The camera goes to look at something Lee has just set going, stays a moment, and comes back. */
-  private gazing: { x: number; y: number; t0: number; secs: number; done: () => void } | null = null;
-  gaze(x: number, y: number, secs: number, done: () => void): void { this.gazing = { x: x * TILE, y: y * TILE, t0: performance.now() / 1000, secs, done }; }
   /** Lee hops to a tile here, or rides there on an actor (the hop step). */
   hop(x: number, y: number, ride: string | undefined, done: () => void, fly = false, how?: "bounce" | "slide"): void {
     const p = this.player, dx = x * TILE + 2 - p.x, dy = y * TILE - 2 - p.y, far = Math.hypot(dx, dy), boat = this.shown.find((s) => s.a.id === ride);
@@ -1598,36 +1595,36 @@ export class ExploreScene implements Scene, StoryHost {
     if (e.back && Math.hypot(p.x - s.x, p.y - s.y) < 1.5) this.eye = null;
     return s;
   }
-  private looking: { t: number; done: () => void } | null = null;
+  private looking: { t: number; stay: boolean; done: () => void } | null = null;
   /** The camera slides away to show Lee what he has just done, then comes back to him. */
-  lookAt(x: number, y: number, secs: number, done: () => void): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, done }; }
+  lookAt(x: number, y: number, secs: number, done: () => void, stay = false): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, stay, done }; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
-  roll(who: string, path: [number, number][], solo: boolean, done: () => void, jump?: [number, number]): void {
+  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number]): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, jump, done }; FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, jump, done }; if (float) sfx.water(); else FUNNY.clank();
   }
   private rollOn(dt: number): void {
     if (this.painted && !this.painted.ready && this.world.renderable === false) return; // a ride on a new map waits for its picture
-    const r = this.rail!, end = r.len[r.len.length - 1], top = 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
+    const r = this.rail!, end = r.len[r.len.length - 1], top = r.float ? 62 : 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
     let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
     const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); this.jolt = 0.45; }
-    if (!air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
-    const sway = Math.sin(r.at * 0.24) * 0.5 * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; if (cart) { cart.x = x; cart.y = y + sway; } // looked up afresh: the map makes new sprites when its painting arrives, even half way along
+    if (!r.float && !air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
+    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; /* looked up every time: everybody is made afresh when a late picture arrives */ if (cart) { cart.x = x; cart.y = y + sway; }
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
       p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -3 : 3); f.sprite.y = y - 1 + sway; }
     }
     if (r.at < end) return;
-    this.rail = null; if (this.eye) this.eye.back = true;
+    this.rail = null; this.sceneRan = true; /* the camera comes back when the scene ends, or goes on to the next look */ if (this.eye && !this.runner.busy) this.eye.back = true;
     if (!r.solo) { p.y = y; for (const f of this.followers) { f.sprite.x = p.x; f.sprite.y = p.y; f.sprite.visible = true; } this.lastTile = this.tileKey(); }
     r.done();
   }
   private glideOn(dt: number): void {
     const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride || g.even ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
-    for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
+    for (const w of g.who) { if ((w.o as Partial<Sprite>).destroyed) continue; w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
     if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
     this.glide = null; if (g.ride) { this.landed = [Math.sign(Math.round(g.dx / TILE)), Math.sign(Math.round(g.dy / TILE))]; for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; } }
@@ -1685,7 +1682,9 @@ export class ExploreScene implements Scene, StoryHost {
   /** Water coming down the passages behind Lee: a rounded front with foam at its lip. Caught, he's washed back to try again. */
   private chase(hz: Hazard, dt: number): void {
     if (!this.front) { this.front = distances(this.map, hz.sources); this.steamT = 0; sfx.water(); }
-    this.steamT += dt; const reach = (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery, t = this.game.playSeconds, g = this.steamLayer, wet: [number, number, number][] = [];
+    this.steamT += dt; const lee = this.front.get(this.feetTile().join()), lag = lee === undefined || !hz.heel || this.steamT < (hz.wait ?? 0) ? 0 : lee - hz.heel - (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery;
+    if (lag > 0) this.steamT += Math.min(lag * hz.spreadEvery, dt * 1.6); // it never falls far behind him: he can always see it coming
+    const reach = (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery, t = this.game.playSeconds, g = this.steamLayer, wet: [number, number, number][] = [];
     for (const [k, d] of this.front) if (d < reach) { const [x, y] = k.split(",").map(Number); wet.push([x * TILE + 8, y * TILE + 8, Math.min(1, reach - d)]); }
     for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 14.5 * s).fill(0xe4fbff);
     for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 12.5 * s).fill(0x2f93ad);
@@ -1747,8 +1746,9 @@ export class ExploreScene implements Scene, StoryHost {
       if (f.t >= 2.5) { this.fading = null; this.cover.alpha = 0; this.caption.alpha = 0; }
       return;
     }
-    if (this.rail) { this.rollOn(dt); return; }
-    if (this.looking) { const l = this.looking; if ((l.t -= dt) <= 0) { this.looking = null; if (this.eye) this.eye.back = true; l.done(); } return; }
+    if (this.rail) { if (!this.rail.solo && inp.wasPressed("confirm")) FUNNY.ding(); this.rollOn(dt); return; } // a bell to ring on the way
+    if (this.looking) { const l = this.looking; if ((l.t -= dt) <= 0) { this.looking = null; if (this.eye && !l.stay) this.eye.back = true; l.done(); } return; }
+    if (this.eye && !this.eye.back && !this.runner.busy) this.eye.back = true; // the scene is over: back to Lee
     if (this.glide) { this.glideOn(dt); return; }
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
@@ -1907,11 +1907,7 @@ export class ExploreScene implements Scene, StoryHost {
     // a painting with an apron shows the land round the place: the camera may roam over it, never past it
     const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
-    let see = this.watch(p);
-    if (this.gazing) {
-      const e = this.gazing, u = performance.now() / 1000 - e.t0, go = 0.7, ease = (k: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, k))), k = u < go + e.secs ? ease(u / go) : 1 - ease((u - go - e.secs) / go);
-      see = { x: see.x + (e.x - see.x) * k, y: see.y + (e.y - see.y) * k }; if (u > 2 * go + e.secs) { this.gazing = null; e.done(); }
-    }
+    const see = this.watch(p);
     const rb = this.roomBox();
     const cx = rb && rb.w <= vw + 1 ? rb.x + (rb.w - vw) / 2 : (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
     let cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - (this.map.file.lift ?? 0) * TILE - vh / 2))) - ap.y;

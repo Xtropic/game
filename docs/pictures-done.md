@@ -12,6 +12,19 @@ removes the single file. For a map-only picture, move the file from `painted/peo
 | `gl-lampcrab` | `battle/gl-lampcrab.webp`, `people/gl-lampcrab.webp` | left, nearly front on | 1.2, 28 | Wick the lamp crab, inside a lit brass lantern | the Gurgles |
 | `gg-clonk2` | `people/gg-clonk2.webp` | the viewer | 3.2 | Old Clonk delighted, in his copper pot | the Gurgles |
 | `gg-pup` | `people/gg-pup.webp` | right | 0.85 | Button, a grey seal pup in his white coat | the Gurgles |
+| `hd-thrum` | `battle/hd-thrum.webp`, `people/hd-thrum.webp` | left | 3.5, 72 | Thrum, the voice of the mountain (guardian) | the Humdrums |
+| `mw-guardian` | `battle/mw-guardian.webp`, `people/mw-guardian.webp` | left | 3.2, 66 | The mossy old badger in twig spectacles (guardian) | the Muddlewood |
+| `gl-weighmaster` | `battle/gl-weighmaster.webp`, `people/gl-weighmaster.webp` | the viewer (battle entry marked left) | 4.6, 84 | The Weighmaster, stern (guardian) | the Hurtlestone Mine |
+| `gl-weighmaster-happy` | `people/gl-weighmaster-happy.webp` | the viewer | 4.6 | The same machine and pose, delighted, needle dead centre | the Hurtlestone Mine |
+| `gl-captaincrab` | `battle/gl-captaincrab.webp`, `people/gl-captaincrab.webp` | left | 4.0, 80 | The Captain, jammed in a ship's stove, tipping his hat (guardian) | the Groaning Countess |
+| `uk-grum` | `battle/uk-grum.webp`, `people/uk-grum.webp` | left | 3.0, 66 | Grumblecrust the basalt tortoise (guardian) | the Rainbow Kettle |
+| `mm-simurgh` | `battle/mm-simurgh.webp`, `people/mm-simurgh.webp` | left | 3.6, 74 | The Simurgh of the Mirrors (guardian) | the House of a Thousand Mornings |
+| `bd-grumble` | `battle/bd-grumble.webp`, `people/bd-grumble.webp` | left | 2.7, 66 | Old Grumble, awake, icicle in his ear (guardian) | the Glitterway |
+| `gg-bat` | `people/gg-bat.webp` | the viewer | 0.6 | A furry brown bat, asleep upside down | the Gurgles |
+| `hd-hullo` | `people/hd-hullo.webp` | left | 0.8 | Hullo, the shy pale blue calf | the Humdrums |
+| `hd-hushwing` | `battle/hd-hushwing.webp`, `people/hd-hushwing.webp` | left, nearly front on | 0.9, 26 | A sleepy, grumpy lilac hushwing | the Humdrums |
+| `hd-beetle` | `battle/hd-beetle.webp` | left | 0.9, 26 | A sock beetle with its stripy sock | the Humdrums |
+| `mw-critter` | `battle/mw-critter.webp`, `people/mw-critter.webp` | left | 0.8, 24 | A whisperling with leaf ears | the Muddlewood |
 
 ## Not painted
 - People: none, by Mathew's rule. That includes the repaints of Fizz, Nasrin, Tam and the grey sailor asked for in `pictures-wanted-look.md`.

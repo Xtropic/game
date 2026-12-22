@@ -74,6 +74,7 @@ def dome(im, d, k, col="36b2b8"):  # a tiled dome, up to its shoulders in sand
     for i in range(10): star(q, k, .78 + i * .38, 3.54, .14, (250, 238, 210), 3)
     shade(im, (2.32 * k, .02 * k, 2.68 * k, .62 * k), BRASS, lambda m: (m.ellipse((2.38 * k, .22 * k, 2.62 * k, .5 * k), fill=255), m.polygon(_p(k, (2.44, .3), (2.5, .03), (2.56, .3)), fill=255)), line=3)
     sand = [(0, 4.6), (0, 4.2)] + [(i * .25, 4.18 + .14 * math.sin(i * .8)) for i in range(21)] + [(5, 4.6)]; ImageDraw.Draw(im).polygon(_p(k, *sand), fill=(244, 214, 160))
+    a = np.array(im); h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w] / k; low = np.clip((yy - 3.9) * 4, 0, 1); keep = np.clip(np.minimum(np.minimum(xx, 5 - xx) / .7, (4.6 - yy) / .4), 0, 1); a[..., 3] = (a[..., 3] * (1 - low + low * keep)).astype(np.uint8); im.paste(Image.fromarray(a))  # the sand it stands in has no edge
 
 
 @thing(2, 4)
@@ -158,6 +159,14 @@ def bigwindow(im, d, k, _="1"):  # an orosi: a sash window of hundreds of bits o
             if y > .98 - .82 * (1 - abs(x - 1.1) / 1.04) and .2 < x < 2.02 and y < 2.42: q.polygon(_p(k, (x, y - .11), (x + .1, y), (x, y + .11), (x - .1, y)), fill=cs[int(r.integers(len(cs)))], outline=(96, 62, 36), width=4)
 
 
+@thing(10, 9.4)
+def medallion(im, d, k, _="1"):  # the great round star in the middle of the hall: sixteen points inside sixteen points
+    q = ImageDraw.Draw(im); q.ellipse((.1 * k, .1 * k, 9.9 * k, 9.3 * k), fill=(250, 214, 120), outline=INK, width=14); q.ellipse((.4 * k, .38 * k, 9.6 * k, 9.02 * k), fill=(30, 62, 136), outline=(250, 238, 210), width=12)
+    def ring(r, n, col, dent, line=9, turn=0.): q.polygon([((5 + math.cos(i * math.pi / n + turn) * r * (1 if i % 2 == 0 else dent)) * k, (4.7 + math.sin(i * math.pi / n + turn) * r * .94 * (1 if i % 2 == 0 else dent)) * k) for i in range(2 * n)], fill=col, outline=(250, 238, 210), width=line)
+    ring(4.5, 16, (46, 160, 176), .82); ring(3.75, 16, (36, 84, 164), .80, turn=math.pi / 16); ring(3.05, 16, (240, 184, 84), .80); ring(2.4, 8, (28, 58, 128), .76); ring(1.75, 8, (54, 178, 184), .74, turn=math.pi / 8); ring(1.05, 8, (250, 232, 180), .7)
+    for i in range(16): a = i * math.pi / 8 + math.pi / 16; star(q, k, 5 + math.cos(a) * 4.15, 4.7 + math.sin(a) * 3.9, .2, (250, 214, 120), 5)
+
+
 # ---------------------------------------------------------------- creatures: paintings already in the repo, made into somebody new
 @thing(3, 3)
 def hodhod(im, d, k, _="1"):  # a hoopoe: peach body, black and white bars, a fan of a crest and a long curved bill
@@ -177,21 +186,32 @@ def _mosaic(a, n, seed, tint):
     g = (r.random(n) > .88)[L]; col = np.where(g[..., None], np.minimum(255, col * .3 + 190), col); return np.dstack([np.clip(col, 0, 255), a[..., 3]])
 
 
-@thing(5.6, 5.4)
-def simurgh(im, d, k, arg="0"):  # the Simurgh of the Mirrors. "1": blazing with her own light
-    q = ImageDraw.Draw(im)
-    for i in range(7):  # a sweep of long tail feathers, each with an eye
-        t = i / 6; end = (3.2 + 2.1 * math.cos(-.5 + t * 1.5), 3.2 + 1.9 * math.sin(-.5 + t * 1.5)); mid = (3.4 + .8 * math.cos(-.2 + t * 1.3), 2.9 + 1.2 * math.sin(-.2 + t * 1.3)); path = [(((1 - u) ** 2 * 2.7 + 2 * u * (1 - u) * mid[0] + u * u * end[0]) * k, ((1 - u) ** 2 * 3.0 + 2 * u * (1 - u) * mid[1] + u * u * end[1]) * k) for u in np.linspace(0, 1, 14)]
-        q.line(path, fill=(150, 150, 150, 255), width=int(.26 * k), joint="curve"); q.ellipse(((end[0] - .28) * k, (end[1] - .28) * k, (end[0] + .28) * k, (end[1] + .28) * k), fill=(205, 205, 205, 255)); q.ellipse(((end[0] - .12) * k, (end[1] - .12) * k, (end[0] + .12) * k, (end[1] + .12) * k), fill=(60, 60, 60, 255))
-    for s, (cx, cy) in ((-1, (2.0, 2.5)), (1, (3.0, 2.4))):  # wings held up and out
-        for i in range(8): an = -math.pi / 2 + s * (.15 + i * .2); ln = 2.15 - .12 * i; x1, y1 = cx + math.cos(an) * ln, cy + math.sin(an) * ln; q.line(_p(k, (cx, cy), (x1, y1)), fill=(120 + i * 14,) * 3 + (255,), width=int(.27 * k)); q.ellipse(((x1 - .14) * k, (y1 - .14) * k, (x1 + .14) * k, (y1 + .14) * k), fill=(120 + i * 14,) * 3 + (255,))
-    bird = Image.new("RGBA", im.size, (0, 0, 0, 0)); _figure(bird, k, "battle/gl-spirecrest.webp", .7, .8, 3.3, sat=.2, light=1.05); im.alpha_composite(bird); a = np.asarray(im).astype(np.float32); face = np.asarray(bird).astype(np.float32)
-    out = _mosaic(a, 1500, 4, [(196, 226, 236), (120, 206, 214), (240, 196, 176), (226, 232, 246), (90, 170, 206), (250, 222, 160)]); yy, xx = np.mgrid[0:im.height, 0:im.width] / k; head = np.clip(1.25 - np.hypot(xx - 1.42, yy - 1.72) / .42, 0, 1) * (face[..., 3] > 100); lum = face[..., :3].mean(-1, keepdims=True); soft = lum * np.array((.98, 1.02, 1.06)) + 18
-    out[..., :3] = out[..., :3] * (1 - head[..., None]) + np.clip(soft, 0, 255) * head[..., None]
-    if arg == "1": out[..., :3] = np.clip(out[..., :3] * .55 + np.array((255, 244, 200)) * .62, 0, 255)
-    res = Image.fromarray(out.astype(np.uint8)); ink = Image.fromarray((ndi.binary_dilation(out[..., 3] > 90, iterations=5) * 255).astype(np.uint8)); im.paste((0, 0, 0, 0), (0, 0, *im.size))
-    if arg == "1": _glow(im, k, 2.6, 2.6, 2.3, (255, 232, 150), 200)
-    im.paste(INK, (0, 0), ink); im.alpha_composite(res)
+@thing(2.2, 4.2)
+def pillar(im, d, k, _="1"):  # a tiled column: a stone foot, a band of stars, and a crown like a honeycomb
+    d.ellipse((.1 * k, 3.5 * k, 2.1 * k, 4.15 * k), fill=(70, 40, 40, 90)); shade(im, (.2 * k, 3.2 * k, 2.0 * k, 4.0 * k), (236, 200, 164), lambda m: (m.rectangle((.28 * k, 3.4 * k, 1.92 * k, 3.72 * k), fill=255), m.ellipse((.28 * k, 3.5 * k, 1.92 * k, 3.96 * k), fill=255), m.ellipse((.28 * k, 3.18 * k, 1.92 * k, 3.6 * k), fill=255)), .65, 1.15, 5)
+    shade(im, (.44 * k, .8 * k, 1.76 * k, 3.6 * k), (198, 84, 82), lambda m: (m.rectangle((.5 * k, .9 * k, 1.7 * k, 3.4 * k), fill=255), m.ellipse((.5 * k, 3.24 * k, 1.7 * k, 3.54 * k), fill=255)), .5, 1.3, 5); q = ImageDraw.Draw(im)
+    for y in (1.25, 2.75): q.rectangle((.5 * k, y * k, 1.7 * k, (y + .44) * k), fill=LAPIS, outline=INK, width=6); [star(q, k, 1.1 + x, y + .22, r, CREAM, 4) for x, r in ((-.42, .13), (0, .18), (.42, .13))]
+    for i in range(3): q.line(_p(k, (.74 + i * .36, 1.75), (.74 + i * .36, 2.7)), fill=(232, 130, 110), width=12)
+    for j, (y, w) in enumerate(((.78, 1.3), (.5, 1.64), (.22, 1.98))):
+        n = 4 + j
+        for i in range(n): x = 1.1 - w / 2 + (i + .5) * w / n; poly(im, k, (TURQ, (250, 226, 170), TURQ)[j], [(x - w / n / 2, y - .12), (x + w / n / 2, y - .12), (x + w / n / 2, y + .1), (x, y + .24), (x - w / n / 2, y + .1)], .75, 1.2, 4)
+
+
+@thing(1.2, 1.2)
+def sunplate(im, d, k, _="1"):  # a worn brass sun in the floor
+    d.rounded_rectangle((.06 * k, .06 * k, 1.14 * k, 1.14 * k), 26, fill=(204, 176, 130), outline=(120, 86, 54), width=8); star(d, k, .6, .6, .46, (232, 186, 84), 6); star(d, k, .6, .6, .26, (252, 232, 160), 4)
+
+
+@thing(1, 1.7)
+def spade(im, d, k, _="1"):  # stuck in the sand, for now
+    shade(im, (.4 * k, .1 * k, .62 * k, 1.3 * k), WOOD, lambda m: m.rectangle((.45 * k, .2 * k, .56 * k, 1.24 * k), fill=255), line=4); q = ImageDraw.Draw(im); q.rounded_rectangle((.3 * k, .08 * k, .7 * k, .22 * k), 20, fill=WOOD, outline=INK, width=6)
+    poly(im, k, (170, 180, 192), [(.28, 1.02), (.73, 1.02), (.73, 1.5), (.28, 1.5)], .7, 1.25, 5); q = ImageDraw.Draw(im); q.polygon(_p(k, (.04, 1.68), (.2, 1.46), (.5, 1.36), (.8, 1.46), (.97, 1.68)), fill=(244, 214, 160))
+
+
+@thing(1.3, 2)
+def clothpost(im, d, k, _="1"):  # a post with a long strip of indigo cloth on it, and writing
+    shade(im, (.2 * k, .1 * k, .42 * k, 1.96 * k), WOOD, lambda m: m.rectangle((.25 * k, .16 * k, .38 * k, 1.92 * k), fill=255), line=5); poly(im, k, (56, 66, 156), [(.3, .3), (1.16, .38), (1.1, .9), (1.2, 1.36), (.98, 1.28), (.78, 1.4), (.34, 1.3)], .7, 1.3, 5); q = ImageDraw.Draw(im)
+    for i in range(4): q.line([((.46 + j * .06) * k, (.56 + i * .19 + .025 * math.sin(j * 2.3 + i)) * k) for j in range(9 - (i == 3) * 4)], fill=(250, 238, 210), width=9)
 
 
 @thing(3, 3)
@@ -213,6 +233,6 @@ def battle():
     import json
     import cityart
     d = "public-godlee/battle/"; idx = json.load(open(d + "index.json"))
-    for look, pic, h, px in (("mm-glintcat", "glintcat", 28, 420), ("mm-mirrorback", "mirrorback", 24, 420), ("mm-simurgh", "simurgh", 78, 640)):
+    for look, pic, h, px in (("mm-glintcat", "glintcat", 28, 420), ("mm-mirrorback", "mirrorback", 24, 420)):
         q = cityart.made(pic); q = q.crop(q.getbbox()); q.thumbnail((px, px)); q.save(d + look + ".webp", quality=88, method=4); idx[look] = {"file": look + ".webp", "rig": "beast", "h": h, "left": True}
     json.dump(idx, open(d + "index.json", "w"), indent=1)

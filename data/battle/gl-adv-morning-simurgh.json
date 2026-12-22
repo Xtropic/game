@@ -4,7 +4,7 @@
  "backdrop": "sand",
  "intro": [
   "She isn't angry. She wants to see what you do.",
-  "The Simurgh of the Mirrors. She dazzles, and she's quick. Wait for the wing to drop, and block."
+  "The Simurgh of the Mirrors. Plain blows slide off her mirrors. Put two different tricks together and make a reaction: that cracks her shield."
  ],
  "won": "The Simurgh folds her wings",
  "lost": "Dazzled",
@@ -62,12 +62,13 @@
    "name": "The Simurgh of the Mirrors",
    "look": "mm-simurgh",
    "skills": [
-    "peck",
+    "c.sting",
     "c.gust",
     "c.glim"
    ],
-   "hp": 136,
-   "level": 10
+   "hp": 190,
+   "shield": true,
+   "level": 13
   }
  ],
  "boss": true

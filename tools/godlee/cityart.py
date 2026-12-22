@@ -827,9 +827,9 @@ def trim(im, D, A, k):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def join(mid, ways, stairs=(), things=(), src=None, stone=False, rims=False):
+def join(mid, ways, stairs=(), things=(), src=None, stone=False, rims=False, soft=.05):
     """Paints new ways onto a finished painting, where a city joins an old town.
-    ways: [(x0, y0, x1, y1)] in tiles, stone: worn stone steps on a buttress of rock; laid with the stones of the path at src (a box in tiles of that same painting);
+    ways: [(x0, y0, x1, y1)] in tiles, stone: worn stone steps on a buttress of rock; laid with the stones of the path at src (a box in tiles of that same painting), or at a box of its own given fifth;
     stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/god-lee-private/art/city-backup."""
     P = "public-godlee/painted"; e = json.load(open(f"{P}/index.json"))[mid]; f = f"{P}/{e['dir']}{e['ground']}"; keep = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")
     if not os.path.exists(keep): os.makedirs(os.path.dirname(keep), exist_ok=True); Image.open(f).save(keep, lossless=True)
@@ -838,10 +838,10 @@ def join(mid, ways, stairs=(), things=(), src=None, stone=False, rims=False):
     if ways:
         s = np.asarray(im.crop(box(src)).convert("RGB")); m = np.zeros((im.height, im.width), np.float32); tex = np.zeros((im.height, im.width, 3), np.float32)
         for b in ways:
-            x0, y0, x1, y1 = box(b); X0, Y0, X1, Y1 = x0, y0, x1, y1; x0, y0, x1, y1 = max(0, x0 - int(k)), max(0, y0 - int(k)), min(im.width, x1 + int(k)), min(im.height, y1 + int(k)); t = np.concatenate([s, s[:, ::-1]], 1); t = np.concatenate([t, t[::-1]], 0)  # at its own size, so its stones match the rest
+            x0, y0, x1, y1 = box(b[:4]); s = np.asarray(im.crop(box(b[4] if len(b) > 4 else src)).convert("RGB")); X0, Y0, X1, Y1 = x0, y0, x1, y1; x0, y0, x1, y1 = max(0, x0 - int(k)), max(0, y0 - int(k)), min(im.width, x1 + int(k)), min(im.height, y1 + int(k)); t = np.concatenate([s, s[:, ::-1]], 1); t = np.concatenate([t, t[::-1]], 0)  # at its own size, so its stones match the rest
             t = np.tile(t, ((y1 - y0) // t.shape[0] + 1, (x1 - x0) // t.shape[1] + 1, 1))[: y1 - y0, : x1 - x0]
             m[Y0:Y1, X0:X1] = 1; tex[y0:y1, x0:x1] = t  # stones a little past the edge, so it can wander
-        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * .05);         rock = np.asarray(im.convert("RGB")).astype(np.float32); m = np.clip((ndi.gaussian_filter(m, k * .10) + wob / wob.std() * .24 - .5) * 5 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.6) * (tex.sum(-1) > 0)
+        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * soft);         rock = np.asarray(im.convert("RGB")).astype(np.float32); m = np.clip((ndi.gaussian_filter(m, k * .10) + wob / wob.std() * .24 - .5) * 5 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.6) * (tex.sum(-1) > 0)
         dark = ndi.gaussian_filter((ndi.gaussian_filter(rock, (k * .1, k * .1, 0)).mean(-1) < 100).astype(np.float32), k * .1)  # rock beside it: an inked edge and a shadow, as round the rest of the town
         tex = tex * (1 - .45 * np.clip(dark * 1.6, 0, 1) * (1 - np.clip((m - .5) * 2, 0, 1)))[..., None]; ink = (np.clip(1 - np.abs(m - .5) * 2.6, 0, 1) * np.clip(dark * 2.2 - .3, 0, 1))[..., None]
         im = Image.fromarray(np.clip((rock * (1 - m[..., None]) + tex * m[..., None]) * (1 - ink) + np.array([34, 28, 28]) * ink, 0, 255).astype(np.uint8)).convert("RGBA")

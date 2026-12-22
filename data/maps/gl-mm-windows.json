@@ -18,9 +18,9 @@
   "RRRR:::LL:::::LL::::::::::::LL:::::LL:::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR:::::::::::::::::::L::::::::::::::::::RRRR",
-  "RRRR::::::::::::::::::::::::::::::::::L:::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
-  "RRRR:::::::::::::::::::::::::LL:::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR::::::::::::::::::::::::RRRRRRRR::::::RRRR",
   "RRRR::::::::::::::::::::::::RRRRRRRR:L::::RRRR",
@@ -81,32 +81,54 @@
   },
   {
    "when": {
-    "not": "morning.w.blue"
+    "not": "morning.w.gold",
+    "flag": [
+     "morning.w.blue",
+     "morning.w.red"
+    ]
    },
-   "text": "Blue light for the blue stone sun, at the top. Change the pane of glass.",
+   "text": "Two lit! Only the gold stone sun left, down on the right.",
    "at": [
-    11,
-    17
+    37,
+    25
    ]
   },
   {
    "when": {
-    "not": "morning.w.red"
+    "not": "morning.w.red",
+    "flag": [
+     "morning.w.blue",
+     "morning.w.gold"
+    ]
    },
-   "text": "Red light for the red stone sun, down and to the left.",
+   "text": "Two lit! Only the red stone sun left, down on the left.",
+   "at": [
+    9,
+    25
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.w.blue",
+    "flag": [
+     "morning.w.red",
+     "morning.w.gold"
+    ]
+   },
+   "text": "Two lit! Only the blue stone sun left, at the top.",
    "at": [
     23,
-    25
+    9
    ]
   },
   {
    "when": {
     "not": "morning.done"
    },
-   "text": "Gold light for the gold stone sun, down and to the right.",
+   "text": "Three stone suns, and each wants its own colour of light. Light all three.",
    "at": [
-    23,
-    25
+    11,
+    17
    ]
   }
  ],

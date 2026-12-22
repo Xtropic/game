@@ -248,6 +248,18 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
   });
 });
 
+describe("secrets that must be earned", () => {
+  // where he could walk with everything else in the place done, but not this
+  it.each([["the kettle's hat", "gl-uk-frost", [5, 2], [30, 2], "set.kettle-hotstone", ["kettle.heat", "kettle.cool", "kettle.fall", "kettle.s4", "kettle.quarrel"]]] as [string, string, [number, number], [number, number], string, string[]][])("%s can't be reached any other way", (_n, id, from, prize, needs, done) => {
+    const reach = (extra: string[]): boolean => {
+      const flags = Object.fromEntries([...done, ...extra].map((f) => [f, true])), m = new WorldMap(MAPS[id]); m.apply(statesOn(MAPS[id], { flags, map: id }));
+      const seen = new Set<string>(), todo = [from]; while (todo.length) { const [x, y] = todo.pop()!; if (seen.has(key(x, y)) || m.solidAt(x, y)) continue; seen.add(key(x, y)); todo.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
+      return [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([a, b]) => seen.has(key(prize[0] + a, prize[1] + b)));
+    };
+    expect(reach([])).toBe(false); expect(reach([needs])).toBe(true);
+  });
+});
+
 describe("the kit's own steps", () => {
   it("Lee slides over ice until something stops him, it ends, or there's a way out", () => {
     const ice = slippery({ slippery: [[2, 0, 8, 0]] } as never), all = () => true, no = () => false;

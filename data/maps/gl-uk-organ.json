@@ -451,7 +451,7 @@
    "when": {
     "not": "set.kettle-drum"
    },
-   "text": "Push the stone drum into the gap in the channel.",
+   "text": "The water's off. Now, what would fill that gap?",
    "at": [
     18,
     21

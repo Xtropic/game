@@ -20,27 +20,27 @@
   "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
   "RRRRR,,,,,:::::::::L:::::::::::L::::::::::,,,,,RRRRR",
   "RRRRR,,,,,:::::L:::::::::::::::::::L::::::,,,,,RRRRR",
-  "RRRRR,L,,,::::::::::::::::::::::::RRR:::::,L,,,RRRRR",
-  "RRRRR,,,,,::::::::::::::::::::::::RRR:::::,,,,,RRRRR",
-  "RRRRR,,,,,:::RRR::::::::::::::::::RRR:::::,,,,,RRRRR",
-  "RRRRR,,,,L:::RRR::::::::::::::::::::::::::,,,,,RRRRR",
-  "RRRRR,,,,,:::RRR::::::::::::::::::::::::::,L,,,RRRRR",
+  "RRRRR,L,,,::::::::::::::::::::::::::::::::,L,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::LL::::::,,,,,RRRRR",
+  "RRRRR,,,,L::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,:::LL:::::::::::::::::::::::::::,L,,,RRRRR",
   "RRRRR,,,,,::::::::::::::::::::::::::::::L:,,,,,RRRRR",
   "RRRRR,L,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
   "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
   "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
-  "RRRRR,,,,,:::::::::::::::::::::::RRR::::::,,,,,RRRRR",
-  "RRRRR,,,,,:::RRR:::::::::::::::::RRR::::::,,,,,RRRRR",
-  "RRRRR,,,,,:::RRR:::::::::::::::::RRR::::::,L,,,RRRRR",
-  "RRRRR,L,,,:::RRR::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,:::::::::::::::::::::::LL:::::::,L,,,RRRRR",
+  "RRRRR,L,,,:::LL:::::::::::::::::::::::::::,,,,,RRRRR",
   "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
   "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
   "RRRRR,,,,,::::::::::::::::::::::::::::::::,L,,,RRRRR",
   "RRRRR,,,L,::-------::::::::::::::-------::,,,,,RRRRR",
   "RRRRR,,,,,::-------::::::L:::::::-------L:,,,,,RRRRR",
-  "RRRRR,,,,,::-------::RRR::::RRR::-------::,,,,,RRRRR",
-  "RRRRR,L,,,:::::::::::RRR::::RRR:::::::::::,L,,,RRRRR",
-  "RRRRR,,,,,:::::::::::RRR::::RRR:L:::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::-------::::::::::::::-------::,,,,,RRRRR",
+  "RRRRR,L,,,::::::::::::::::::::::::::::::::,L,,,RRRRR",
+  "RRRRR,,,,,:::::::::::LL:::::LL::L:::::::::,,,,,RRRRR",
   "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
   "RRRRR,,,,,::::L:::::::::::::::::::::L:::::,,,,,RRRRR",
   "RRRRR,,,,,:::::::::L::::::::::::::::::::::,,,,,RRRRR",
@@ -65,17 +65,6 @@
  "aims": [
   {
    "when": {
-    "flag": "morning.dawn",
-    "not": "morning.done"
-   },
-   "text": "Talk to the Simurgh.",
-   "at": [
-    25,
-    19
-   ]
-  },
-  {
-   "when": {
     "flag": "morning.d.back",
     "not": "morning.dawn"
    },
@@ -87,42 +76,12 @@
   },
   {
    "when": {
-    "not": "morning.d.one"
+    "not": "morning.done"
    },
-   "text": "Turn her own light round and send it back. Start with the mirror below her.",
+   "text": "She's too bright to look at. Could her own light be turned round, and sent back to her? (Hodhod can help.)",
    "at": [
     25,
     27
-   ]
-  },
-  {
-   "when": {
-    "not": "morning.hush"
-   },
-   "text": "The fountain is breaking up the beam. Turn its tap.",
-   "at": [
-    32,
-    30
-   ]
-  },
-  {
-   "when": {
-    "not": "morning.d.two"
-   },
-   "text": "Turn the right-hand mirror, to send the light up.",
-   "at": [
-    40,
-    27
-   ]
-  },
-  {
-   "when": {
-    "not": "morning.done"
-   },
-   "text": "Last mirror: send the light back to her.",
-   "at": [
-    40,
-    15
    ]
   }
  ],
@@ -147,8 +106,8 @@
      26
     ],
     [
-     4.45,
-     26.0
+     15,
+     26
     ]
    ],
    "color": 16764732,
@@ -202,8 +161,8 @@
      26
     ],
     [
-     40.0,
-     33.55
+     40,
+     14
     ]
    ],
    "color": 16764732,
@@ -213,26 +172,6 @@
      "morning.hush"
     ],
     "not": [
-     "morning.d.two"
-    ]
-   }
-  },
-  {
-   "pts": [
-    [
-     40,
-     26
-    ],
-    [
-     40,
-     14
-    ]
-   ],
-   "color": 16764732,
-   "when": {
-    "flag": [
-     "morning.d.one",
-     "morning.hush",
      "morning.d.two"
     ]
    }
@@ -252,10 +191,10 @@
    "when": {
     "flag": [
      "morning.d.one",
-     "morning.hush",
-     "morning.d.two"
+     "morning.hush"
     ],
     "not": [
+     "morning.d.two",
      "morning.d.three"
     ]
    }
@@ -267,7 +206,7 @@
      14
     ],
     [
-     30,
+     27,
      14
     ]
    ],
@@ -276,9 +215,79 @@
     "flag": [
      "morning.d.one",
      "morning.hush",
-     "morning.d.two",
      "morning.d.three"
+    ],
+    "not": [
+     "morning.d.two"
     ]
+   }
+  },
+  {
+   "pts": [
+    [
+     40,
+     26
+    ],
+    [
+     40.0,
+     33.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.d.one",
+     "morning.hush",
+     "morning.d.two"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     24.3,
+     15
+    ],
+    [
+     23.88,
+     -3
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
+   }
+  },
+  {
+   "pts": [
+    [
+     25,
+     15
+    ],
+    [
+     25.0,
+     -3
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
+   }
+  },
+  {
+   "pts": [
+    [
+     25.7,
+     15
+    ],
+    [
+     26.12,
+     -3
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
    }
   }
  ]

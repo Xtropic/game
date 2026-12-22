@@ -513,7 +513,7 @@ const PLACE_OF: Record<string, string> = {};
 for (const [track, maps] of Object.entries(PLACES)) for (const m of maps) PLACE_OF[m] = track;
 /** A city's or town's districts play their land's theme, its rooms the soft one (data/godlee/cities/*.json). */
 function cityTheme(map: string): string | undefined {
-  const a = ADVENTURES.find((p) => p.maps.includes(map) || p.rooms.includes(map)); if (a) return a.tracks?.[map] ?? a.music;
+  const a = ADVENTURES.find((p) => p.maps.includes(map) || p.rooms.includes(map)); if (a) return a.tunes?.[map] ?? a.music;
   const c = CITIES.find((c) => c.maps.includes(map) || c.rooms.includes(map));
   return c && (c.rooms.includes(map) ? `gl-${c.land}-soft` : `gl-${c.land}`);
 }

@@ -79,14 +79,37 @@ def _ice(im, k, pts, seed):
 def icewall(im, d, k, _="1"): _ice(im, k, [(.04, .5), (.3, .2), (.62, .42), (.95, .06), (1.3, .36), (1.62, .14), (1.96, .5), (1.96, 3.82), (.04, 3.82)], 3)
 
 
+def _fall(im, k, w, h, frozen):
+    """A waterfall coming over a broken edge of rock into its own spray: frozen, or running."""
+    r = np.random.default_rng(3); n = 9; top = [(w * i / n, .16 + r.uniform(0, .2) + (.16 if i in (0, n) else 0)) for i in range(n + 1)]; sides = lambda y: (.12 + .07 * math.sin(y * 3.1), w - .12 - .07 * math.sin(y * 2.3 + 1))
+    left = [(sides(y)[0], y) for y in np.linspace(h - .3, .4, 7)]; right = [(sides(y)[1], y) for y in np.linspace(.4, h - .3, 7)]; body = [(max(.12, min(w - .12, x)), y) for x, y in top] + right + left
+    poly(im, k, (150, 208, 232) if frozen else (104, 186, 220), body, .72, 1.25, 3); q = ImageDraw.Draw(im)
+    if frozen:
+        for i in range(15): x = .25 + (w - .5) * i / 14; ln = r.uniform(.5, .95) * h; ww = r.uniform(.07, .15); y0 = .3 + r.uniform(0, .2); c = int(r.integers(-18, 24)); poly(im, k, (178 + c, 224 + c // 2, 242), [(x - ww, y0), (x + ww, y0), (x + ww * .7, y0 + ln * .6), (x, min(h - .12, y0 + ln)), (x - ww * .7, y0 + ln * .6)], .72, 1.25, 2); ImageDraw.Draw(im).line(_p(k, (x - ww * .3, y0 + .1), (x - .02, min(h - .3, y0 + ln * .7))), fill=(244, 252, 255), width=8)
+    else:
+        for i in range(int(w * h * 6)): x, y, ln = r.uniform(.2, w - .2), r.uniform(.3, h - .7), r.uniform(.25, .8); q.line(_p(k, (x, y), (x + r.uniform(-.02, .02), min(h - .3, y + ln))), fill=(232, 248, 255), width=int(r.integers(4, 13)))
+    for i in range(n):  # the broken lip it comes over
+        x, y = (top[i][0] + top[i + 1][0]) / 2, (top[i][1] + top[i + 1][1]) / 2; z = w / n * r.uniform(.5, .72); c = (228, 240, 248) if frozen else (120, 104, 98); shade(im, ((x - z) * k - 4, (y - .2) * k, (x + z) * k + 4, (y + .16) * k), c, lambda m: m.ellipse(((x - z) * k, (y - .17) * k, (x + z) * k, (y + .11) * k), fill=255), .7, 1.2, 2)
+    for i in range(int(w * 9)): x, z = r.uniform(.05, w - .05), r.uniform(.1, .26); y = h - .22 + r.uniform(-.1, .08); _glow(im, k, x, y, z, (244, 251, 255), 90 if frozen else 150)
+
+
 @thing(3.4, 3.4)
-def icefall(im, d, k, arg="0"):  # a waterfall, frozen ("0") or running ("1")
-    if arg == "0":
-        for i, (x, w, h) in enumerate(((.4, .32, 2.5), (.95, .4, 3.0), (1.6, .46, 3.2), (2.25, .42, 2.9), (2.85, .36, 2.4))): _ice(im, k, [(x - w, .08), (x + w, .08), (x + w * .8, h * .6), (x + w * .3, h), (x - w * .1, h - .3), (x - w * .8, h * .5)], i + 7)
-        return
-    shade(im, (.06 * k, .05 * k, 3.34 * k, 3.3 * k), (96, 180, 214), lambda m: m.polygon(_p(k, (.15, .08), (3.25, .08), (3.1, 3.0), (2.4, 3.25), (1.0, 3.25), (.3, 3.0)), fill=255), .75, 1.25, 3); q = ImageDraw.Draw(im); r = np.random.default_rng(3)
-    for i in range(46): x, y, n = r.uniform(.28, 3.1), r.uniform(.1, 2.3), r.uniform(.3, .9); q.line(_p(k, (x, y), (x + r.uniform(-.03, .03), y + n)), fill=(226, 246, 255, 200), width=int(r.integers(5, 15)))
-    for i in range(20): x, z = r.uniform(.3, 3.1), r.uniform(.08, .2); q.ellipse(((x - z) * k, (3.12 - z * .7) * k, (x + z) * k, (3.12 + z * .7) * k), fill=(240, 251, 255, 220))
+def icefall(im, d, k, arg="0"): _fall(im, k, 3.4, 3.4, arg == "0")
+
+
+@thing(4.6, 2.5)
+def icefallwide(im, d, k, arg="0"): _fall(im, k, 4.6, 2.5, arg == "0")
+
+
+@thing(1.1, 1)
+def flameplate(im, d, k, _="1"):  # where the warm stone goes: a flame cut in the stone
+    shade(im, (0, 0, 1.1 * k, 1 * k), (164, 154, 150), lambda m: m.rounded_rectangle((.05 * k, .06 * k, 1.05 * k, .95 * k), 24, fill=255), .7, 1.15); q = ImageDraw.Draw(im); q.rounded_rectangle((.17 * k, .18 * k, .93 * k, .83 * k), 20, outline=(96, 88, 84), width=9)
+    for w_, h_, c in ((.2, .5, (222, 104, 44)), (.12, .32, (250, 196, 90))): q.polygon(_p(k, (.55, .74 - h_), (.55 + w_ * .7, .74 - h_ * .5), (.55 + w_, .66), (.55 + w_ * .5, .76), (.55 - w_ * .5, .76), (.55 - w_, .66), (.55 - w_ * .5, .74 - h_ * .4)), fill=c)
+
+
+@thing(1.1, 1)
+def drumplate(im, d, k, _="1"):  # a worn ring where something round used to sit
+    shade(im, (.02 * k, .02 * k, 1.08 * k, .98 * k), (96, 88, 88), lambda m: m.ellipse((.07 * k, .06 * k, 1.03 * k, .94 * k), fill=255), .7, 1.1); q = ImageDraw.Draw(im); q.ellipse((.2 * k, .18 * k, .9 * k, .82 * k), outline=(170, 160, 156), width=14)
 
 
 @thing(1.1, 1.6)
@@ -140,9 +163,9 @@ def pump(im, d, k, _="1"):
 
 @thing(5.2, 4.7)
 def grumbridge(im, d, k, _="1"):  # Grumblecrust from above, fast asleep across the gap: his shell is the bridge
-    G = (92, 96, 92)
-    for x, y in ((.75, 1.3), (4.45, 1.3), (.75, 3.4), (4.45, 3.4)): shade(im, ((x - .5) * k, (y - .42) * k, (x + .5) * k, (y + .42) * k), (118, 104, 84), lambda m: m.ellipse(((x - .45) * k, (y - .36) * k, (x + .45) * k, (y + .36) * k), fill=255))
-    shade(im, (1.95 * k, 3.7 * k, 3.25 * k, 4.7 * k), (130, 114, 90), lambda m: m.ellipse((2.02 * k, 3.72 * k, 3.18 * k, 4.62 * k), fill=255)); [poly(im, k, (70, 66, 64), [(x, 3.98), (x + s_ * .3, 4.12), (x + s_ * .42, 4.42), (x + s_ * .22, 4.24), (x + .02, 4.16)], .7, 1.2, 4) for x, s_ in ((2.12, -1), (3.08, 1))]; q = ImageDraw.Draw(im); [q.arc((x * k, 4.16 * k, (x + .24) * k, 4.34 * k), 10, 170, fill=INK, width=12) for x in (2.2, 2.76)]
+    G = (74, 82, 94)
+    for x, y in ((.75, 1.3), (4.45, 1.3), (.75, 3.4), (4.45, 3.4)): shade(im, ((x - .5) * k, (y - .42) * k, (x + .5) * k, (y + .42) * k), (78, 82, 90), lambda m: m.ellipse(((x - .45) * k, (y - .36) * k, (x + .45) * k, (y + .36) * k), fill=255))
+    shade(im, (1.95 * k, 3.7 * k, 3.25 * k, 4.7 * k), (92, 90, 88), lambda m: m.ellipse((2.02 * k, 3.72 * k, 3.18 * k, 4.62 * k), fill=255)); [poly(im, k, (70, 66, 64), [(x, 3.98), (x + s_ * .3, 4.12), (x + s_ * .42, 4.42), (x + s_ * .22, 4.24), (x + .02, 4.16)], .7, 1.2, 4) for x, s_ in ((2.12, -1), (3.08, 1))]; q = ImageDraw.Draw(im); [q.arc((x * k, 4.16 * k, (x + .24) * k, 4.34 * k), 10, 170, fill=INK, width=12) for x in (2.2, 2.76)]
     shade(im, (.6 * k, .05 * k, 4.6 * k, 4.15 * k), G, lambda m: m.ellipse((.68 * k, .1 * k, 4.52 * k, 4.08 * k), fill=255), .5, 1.35, 6); q = ImageDraw.Draw(im); s = .5
     for i in range(-3, 4):
         for j in range(-3, 4):
@@ -236,10 +259,14 @@ def bandrock(im, d, k, _="1"):
     for y, c in ((.62, (250, 214, 120)), (.86, (252, 236, 200)), (1.08, (158, 206, 156)), (1.28, (224, 122, 102))): x0, x1 = .24 - (y - .6) * .16, 1.3 + (y - .6) * .26; q.line(_p(k, (x0, y + .05), ((x0 + x1) / 2, y - .06), (x1, y + .06)), fill=c, width=int(.1 * k), joint="curve")
 
 
-@thing(1.6, 1.6)
-def ukgeyser(im, d, k, _="1"):  # a geyser's mouth: a little round pool in a knobbly cup of pale stone
-    for i in range(13): a = i * .483; x, y = .8 + math.cos(a) * .58, .8 + math.sin(a) * .5; shade(im, ((x - .2) * k, (y - .18) * k, (x + .2) * k, (y + .18) * k), (240, 222, 188) if i % 2 else (250, 200, 120), lambda m: m.ellipse(((x - .17) * k, (y - .14) * k, (x + .17) * k, (y + .14) * k), fill=255), .75, 1.12, 3)
-    shade(im, (.28 * k, .34 * k, 1.32 * k, 1.26 * k), (70, 196, 214), lambda m: m.ellipse((.3 * k, .37 * k, 1.3 * k, 1.23 * k), fill=255), .65, 1.4, 3); q = ImageDraw.Draw(im); [q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(236, 252, 255, 220)) for x, y, z in ((.62, .7, .06), (.95, .66, .08), (.8, .95, .07), (1.05, .95, .05), (.6, .92, .04))]
+@thing(1.6, 2.9)
+def ukgeyser(im, d, k, _="1"):  # a geyser, grumbling: a knobbly cup of pale stone, and water leaping out of it
+    for i in range(13): a = i * .483; x, y = .8 + math.cos(a) * .58, 2.1 + math.sin(a) * .5; shade(im, ((x - .2) * k, (y - .18) * k, (x + .2) * k, (y + .18) * k), (240, 222, 188) if i % 2 else (250, 200, 120), lambda m: m.ellipse(((x - .17) * k, (y - .14) * k, (x + .17) * k, (y + .14) * k), fill=255), .75, 1.12, 3)
+    shade(im, (.28 * k, 1.64 * k, 1.32 * k, 2.56 * k), (70, 196, 214), lambda m: m.ellipse((.3 * k, 1.67 * k, 1.3 * k, 2.53 * k), fill=255), .65, 1.4, 3); q = ImageDraw.Draw(im)
+    for s_, w_, h_ in ((-1, .34, 1.0), (1, .34, 1.0), (-1, .17, 1.5), (1, .17, 1.5)): q.line([((.8 + s_ * w_ * t) * k, (2.05 - h_ * 4 * t * (1 - t) * .9) * k) for t in np.linspace(0, 1, 14)], fill=(238, 251, 255, 235), width=int(.075 * k), joint="curve")
+    q.line(_p(k, (.8, 2.1), (.8, .45)), fill=(246, 253, 255, 240), width=int(.13 * k)); r = np.random.default_rng(2)
+    for i in range(30): x, y, z = .8 + r.normal(0, .2), r.uniform(.25, 1.9), r.uniform(.02, .05); q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(255, 255, 255, 235))
+    for x, y, z in ((.62, .5, .24), (1.0, .42, .26), (.8, .24, .2)): _glow(im, k, x, y, z, (255, 255, 255), 110)
 
 
 @thing(1.6, 3)

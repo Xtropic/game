@@ -65,8 +65,8 @@
     "nip",
     "c.glim"
    ],
-   "hp": 44,
-   "level": 9
+   "hp": 46,
+   "level": 12
   },
   {
    "id": "f2",
@@ -84,7 +84,7 @@
     "c.sting"
    ],
    "hp": 48,
-   "level": 9
+   "level": 12
   },
   {
    "id": "f3",
@@ -102,7 +102,7 @@
     "c.sting"
    ],
    "hp": 48,
-   "level": 9
+   "level": 12
   }
  ]
 }

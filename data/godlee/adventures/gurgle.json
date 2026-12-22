@@ -72,6 +72,7 @@
   "gurgle-clonk",
   "gurgle-clonk2",
   "gurgle-pup",
+  "gurgle-clonk3",
   "gurgle-prof5",
   "gurgle-prof6"
  ],
@@ -79,6 +80,9 @@
   "gl-harbour"
  ],
  "music": "gl-mystery",
+ "tunes": {
+  "gl-gg-shore": "gl-puddlebrook"
+ },
  "goal": "gurgle.done",
  "level": "gg.tide",
  "quiet": [
@@ -86,6 +90,10 @@
   "gurgle.wickwaits",
   "gurgle.turned",
   "gurgle.sent",
+  "gurgle.washed",
+  "gurgle.present1",
+  "gurgle.present2",
+  "gurgle.present3",
   "gurgle.saw.w-shore1",
   "gurgle.saw.w-shore2",
   "gurgle.saw.w-gullet1",
@@ -97,7 +105,8 @@
   "gurgle.saw.w-clock"
  ],
  "apart": [
-  "gurgle-pup"
+  "gurgle-pup",
+  "gurgle-clonk3"
  ],
  "first": {
   "stage": "g8",
