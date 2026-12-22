@@ -257,7 +257,6 @@ class City:
             if who not in stay: n = (a.get("when") or {}).get("not", []); a["when"] = {**(a.get("when") or {}), "not": [*(n if isinstance(n, list) else [n]), flag]}
             elif stay[who]:
                 a["talk"] = [C.G["iff"]({"flag": flag}, C.lines(a["id"], stay[who]), a["talk"])]
-                if a["id"] in C.chill: C.chill[a["id"]] = (C.chill[a["id"]][0], a["talk"])  # still their plain chat: no second cold line
     def afterwards(C, who, talk, flag=None):
         """What someone says, once, when Lee has put things right here (<place>.done, or another flag)."""
         a = next(a for a in C.actors if a["id"] == f"{C.pid}-{who}"); told = f"told.{a['id']}"
