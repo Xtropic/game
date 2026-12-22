@@ -480,11 +480,6 @@ sys.modules.setdefault("advart", sys.modules[__name__])
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
 
 
-import glob, importlib  # noqa: E402  (each place's own things: advart_<id>.py, found by its name)
-if __name__ == "__main__": sys.modules["advart"] = sys.modules["__main__"]
-for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
-
-
 if __name__ == "__main__":
     base = set(MADE) - {"washing", "bunting", "vat", "skyboat", "chorten"}; specs = sys.argv[2:] or ["made/" + s for s in ("wheel", "raft", "raftup", "rowboat", "soapcrate", "plate", "gate", "moonlamp:1", "moonlamp:2l", "moonlamp:3l", "mural", "crystals", "glowthreads", "stalagmite", "rockpool", "weed", "starfish", "anchor", "rubble", "rotplank", "tideclock:0", "tideclock:1", "cauldron", "soapbars", "lightshaft", "pedestal:1", "hole")]
     S = Image.new("RGB", (1800, 1500), (70, 74, 84)); x = y = 0
