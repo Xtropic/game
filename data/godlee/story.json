@@ -278,7 +278,6 @@
   "tidewhistle-dryfeet": "A Tidewhistler with dry feet",
   "tidewhistle-pointer": "A man with sandy boots",
   "q-twbells-1a-find": "Something jingling",
-  "q-twbells-2-find": "Three empty hooks",
   "limpet": "Limpet",
   "q-twpost-2-find": "The last parcel",
   "tashi": "Champion Tashi",
@@ -18561,7 +18560,7 @@
   {
    "id": "tidewhistle-limpet",
    "map": "gl-tw-stilts",
-   "x": 22,
+   "x": 19,
    "y": 18,
    "look": "th-limpet",
    "talk": [
@@ -18950,7 +18949,7 @@
            },
            "then": [
             {
-             "choose": "Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge, by the pink steps.",
+             "choose": "Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside.",
              "options": [
               {
                "label": "I'm on it",
@@ -19105,7 +19104,7 @@
                }
               },
               {
-               "toast": "Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge, by the pink steps."
+               "toast": "Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside."
               }
              ]
             },
@@ -19711,7 +19710,7 @@
        ],
        "else": [
         {
-         "toast": "That's one. Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge, by the pink steps."
+         "toast": "That's one. Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside."
         }
        ]
       }
@@ -19904,7 +19903,7 @@
    "talk": [
     {
      "say": "",
-     "text": "NORTH: the square. SOUTH: Low Row, then the sea, then more sea. WEST: Crab Garden, and the way round to the Ridge. EAST: boatyard. DOWN: wet."
+     "text": "NORTH: the square. SOUTH: the market, then Low Row, then more sea. WEST: Crab Garden, and the way round to the Ridge. EAST: boatyard. DOWN: wet."
     }
    ],
    "name": "A signpost"
@@ -20009,7 +20008,7 @@
   {
    "id": "tidewhistle-homeboat0",
    "map": "gl-tw-stilts",
-   "x": 10,
+   "x": 21,
    "y": 29,
    "look": "th-boat",
    "talk": [
@@ -20826,7 +20825,7 @@
        ],
        "else": [
         {
-         "toast": "That's one. Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge, by the pink steps."
+         "toast": "That's one. Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside."
         }
        ]
       }
@@ -20936,7 +20935,7 @@
    "map": "gl-tw-ridge",
    "x": 29,
    "y": 17,
-   "look": "th-post",
+   "look": "th-slide",
    "talk": [
     {
      "say": "",
@@ -20952,8 +20951,36 @@
          "sfx": "squeal"
         },
         {
+         "goto": {
+          "map": "gl-tw-ridge",
+          "x": 24,
+          "y": 9,
+          "facing": "left"
+         }
+        },
+        {
          "say": "",
-         "text": "Round! And round! And ROUND! Charlee's ears stream out behind him like two flags."
+         "text": "ROUND the top!"
+        },
+        {
+         "goto": {
+          "map": "gl-tw-ridge",
+          "x": 9,
+          "y": 14,
+          "facing": "down"
+         }
+        },
+        {
+         "say": "",
+         "text": "And ROUND the side! Charlee's ears stream out behind him like two flags."
+        },
+        {
+         "goto": {
+          "map": "gl-tw-ridge",
+          "x": 20,
+          "y": 29,
+          "facing": "right"
+         }
         },
         {
          "say": "ash",
@@ -21237,7 +21264,7 @@
         },
         {
          "say": "tidewhistle-harbour",
-         "text": "\"Go down the long walkway, south of the square, to the Stilt Rows. Ask for Bellamy Brine. He's the one with the ears.\""
+         "text": "\"Go down the long walkway, south of the square, to the Stilt Rows. Ask for Bellamy Brine. He's in the market, by the notice board. He's the one with the ears.\""
         }
        ]
       }
@@ -21509,14 +21536,143 @@
    "look": "th-rack",
    "talk": [
     {
+     "if": {
+      "flag": "quest.twbells.2",
+      "not": [
+       "quest.twbells.3"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Three empty hooks, with three labels: LOW, MIDDLE and HIGH."
+      },
+      {
+       "say": "",
+       "text": "Lee taps the tiny bell. Tinnng! It shakes so fast it's nearly a squeak. He taps the great big one. Dommmm. It shakes slowly, and he can feel it in his tummy."
+      },
+      {
+       "choose": "Which bell goes on the hook marked LOW?",
+       "options": [
+        {
+         "label": "The great big one",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Big things shake slowly, and that makes a low note. Little things shake fast, and that makes a high one.\""
+          },
+          {
+           "say": "",
+           "text": "He ties them on, with ropes long enough to reach. Big one on LOW. Middle one on MIDDLE. Tiny one on HIGH."
+          },
+          {
+           "set": {
+            "quest.twbells.3": true
+           }
+          },
+          {
+           "toast": "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
+          }
+         ]
+        },
+        {
+         "label": "The tiny one",
+         "do": [
+          {
+           "say": "",
+           "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
+          }
+         ]
+        },
+        {
+         "label": "The middle one",
+         "do": [
+          {
+           "say": "",
+           "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Three empty hooks, labelled LOW, MIDDLE and HIGH. The wind blows through where the bells should be. It sounds a bit sad."
+      }
+     ]
+    }
+   ],
+   "name": "Three empty hooks"
+  },
+  {
+   "id": "tidewhistle-light0",
+   "map": "gl-tw-stilts",
+   "x": 6,
+   "y": 32,
+   "look": "th-lampboat",
+   "talk": [
+    {
      "say": "",
-     "text": "Three empty hooks, labelled LOW, MIDDLE and HIGH. The wind blows through where the bells should be. It sounds a bit sad."
+     "text": "Its little lamp is bobbing up and down."
     }
    ],
    "when": {
-    "not": "quest.twbells.2"
+    "flag": "tw.boats1"
    },
-   "name": "Three empty hooks"
+   "name": "A boat coming home"
+  },
+  {
+   "id": "tidewhistle-light1",
+   "map": "gl-tw-stilts",
+   "x": 12,
+   "y": 31,
+   "look": "th-lampboat2",
+   "talk": [
+    {
+     "say": "",
+     "text": "Its little lamp is bobbing up and down."
+    }
+   ],
+   "when": {
+    "flag": "tw.boats2"
+   },
+   "name": "A boat coming home"
+  },
+  {
+   "id": "tidewhistle-light2",
+   "map": "gl-tw-stilts",
+   "x": 14,
+   "y": 33,
+   "look": "th-lampboat",
+   "talk": [
+    {
+     "say": "",
+     "text": "Its little lamp is bobbing up and down."
+    }
+   ],
+   "when": {
+    "flag": "tw.boats2"
+   },
+   "name": "A boat coming home"
+  },
+  {
+   "id": "tidewhistle-light3",
+   "map": "gl-tw-stilts",
+   "x": 3,
+   "y": 30,
+   "look": "th-lampboat2",
+   "talk": [
+    {
+     "say": "",
+     "text": "Its little lamp is bobbing up and down."
+    }
+   ],
+   "when": {
+    "flag": "tw.boats2"
+   },
+   "name": "A boat coming home"
   },
   {
    "id": "tidewhistle-belllow",
@@ -21654,12 +21810,47 @@
          "text": "It rolls down the Ridge and over the rooftops. A porch bell answers. Then another. Then all of them, all the way down to the sea."
         },
         {
+         "goto": {
+          "map": "gl-tw-stilts",
+          "x": 9,
+          "y": 30,
+          "facing": "down"
+         }
+        },
+        {
          "say": "",
-         "text": "Far out on the water, one little light turns round and starts for home. Then another. Then six."
+         "text": "Out at the end of the jetty, Lee holds his breath. It's very quiet. Then..."
+        },
+        {
+         "set": {
+          "tw.boats1": true
+         }
+        },
+        {
+         "say": "",
+         "text": "A light! One little boat turns round and starts for home."
+        },
+        {
+         "set": {
+          "tw.boats2": true
+         }
+        },
+        {
+         "sfx": "porchbells"
+        },
+        {
+         "say": "",
+         "text": "Then another. And another! Somebody out there is singing the words."
         },
         {
          "say": "rhea",
          "text": "\"Somebody should have kept it playing for them. Well. Somebody is now.\""
+        },
+        {
+         "set": {
+          "tw.boats1": false,
+          "tw.boats2": false
+         }
         },
         {
          "set": {
@@ -21717,7 +21908,7 @@
    "id": "tidewhistle-song",
    "map": "gl-in-tidewhistle-tip",
    "x": 5,
-   "y": 4,
+   "y": 1,
    "look": "th-song",
    "talk": [
     {
@@ -21802,7 +21993,7 @@
          ],
          "else": [
           {
-           "toast": "That's one. Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge, by the pink steps."
+           "toast": "That's one. Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside."
           }
          ]
         }
@@ -21831,77 +22022,6 @@
     ]
    },
    "name": "Something jingling"
-  },
-  {
-   "id": "q-twbells-2-find",
-   "map": "gl-in-tidewhistle-tip",
-   "x": 3,
-   "y": 1,
-   "look": "th-rack",
-   "talk": [
-    {
-     "say": "",
-     "text": "Three empty hooks, with three labels: LOW, MIDDLE and HIGH."
-    },
-    {
-     "say": "",
-     "text": "Lee taps the tiny bell. Tinnng! It shakes so fast it's nearly a squeak. He taps the great big one. Dommmm. It shakes slowly, and he can feel it in his tummy."
-    },
-    {
-     "choose": "Which bell goes on the hook marked LOW?",
-     "options": [
-      {
-       "label": "The great big one",
-       "do": [
-        {
-         "say": "rhea",
-         "text": "\"Big things shake slowly, and that makes a low note. Little things shake fast, and that makes a high one.\""
-        },
-        {
-         "say": "",
-         "text": "Up they go. Big one on LOW. Middle one on MIDDLE. Tiny one on HIGH."
-        },
-        {
-         "set": {
-          "quest.twbells.3": true
-         }
-        },
-        {
-         "toast": "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
-        }
-       ]
-      },
-      {
-       "label": "The tiny one",
-       "do": [
-        {
-         "say": "",
-         "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
-        }
-       ]
-      },
-      {
-       "label": "The middle one",
-       "do": [
-        {
-         "say": "",
-         "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "when": {
-    "flag": [
-     "quest.twbells.2"
-    ],
-    "not": [
-     "quest.twbells.3",
-     "recruited.twbells"
-    ]
-   },
-   "name": "Three empty hooks"
   },
   {
    "id": "q-twpost-2-find",
@@ -22429,7 +22549,7 @@
   {
    "id": "wild-tw-ridge",
    "map": "gl-tw-ridge",
-   "x": 24,
+   "x": 29,
    "y": 26,
    "look": "glint",
    "talk": [

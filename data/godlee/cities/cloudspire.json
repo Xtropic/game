@@ -192,6 +192,7 @@
   "cloudspire-tsering",
   "cloudspire-pem"
  ],
+ "faraway": [],
  "from": [
   "gl-cloudspire",
   "gl-terraces",
