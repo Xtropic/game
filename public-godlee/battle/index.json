@@ -103,7 +103,8 @@
  "gl-strider": {
   "file": "gl-strider.webp",
   "rig": "beast",
-  "h": 36
+  "h": 36,
+  "left": true
  },
  "gl-bellower": {
   "file": "gl-bellower.webp",
