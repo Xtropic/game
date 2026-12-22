@@ -760,15 +760,15 @@
   "file": "gg-prof.webp"
  },
  "gl-lampcrab": {
-  "file": "gl-lampcrab.webp",
   "rig": "beast",
-  "h": 28,
-  "left": true
+  "h": 30,
+  "left": true,
+  "file": "gl-lampcrab.webp"
  },
  "gg-clonk": {
-  "file": "gg-clonk.webp",
   "rig": "beast",
-  "h": 72
+  "h": 72,
+  "file": "gg-clonk.webp"
  },
  "gl-lampmoth": {
   "file": "gl-lampmoth.webp",

@@ -167,25 +167,6 @@ def medallion(im, d, k, _="1"):  # the great round star in the middle of the hal
     for i in range(16): a = i * math.pi / 8 + math.pi / 16; star(q, k, 5 + math.cos(a) * 4.15, 4.7 + math.sin(a) * 3.9, .2, (250, 214, 120), 5)
 
 
-# ---------------------------------------------------------------- creatures: paintings already in the repo, made into somebody new
-@thing(3, 3)
-def hodhod(im, d, k, _="1"):  # a hoopoe: peach body, black and white bars, a fan of a crest and a long curved bill
-    _figure(im, k, "battle/gl-spirecrest.webp", .55, .1, 1.95, hue=-22, sat=.8, light=1.12); a = np.asarray(im).astype(np.float32).copy(); yy, xx = np.mgrid[0:im.height, 0:im.width].astype(np.float32) / k; al = a[..., 3] > 60
-    wing = al & (((xx - 1.95) * .8 + (yy - 1.75) * .6) ** 2 / .62 + ((xx - 1.95) * -.6 + (yy - 1.75) * .8) ** 2 / .07 < 1); bar = np.sin((xx * .85 + yy * .55) * 21) > 0; a[..., :3] = np.where(wing[..., None], np.where(bar[..., None], a[..., :3] * .16, 238 + a[..., :3] * .06), a[..., :3])
-    im.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(lay); x0, y0 = 1.05, .74
-    for i in range(7): t = -2.55 + i * .30; x1, y1 = x0 + math.cos(t) * .66, y0 + math.sin(t) * .6; q.line(_p(k, (x0, y0), (x1, y1)), fill=INK, width=int(.19 * k)); q.line(_p(k, (x0, y0), (x1, y1)), fill=(246, 160, 104), width=int(.14 * k)); q.ellipse(((x1 - .1) * k, (y1 - .1) * k, (x1 + .1) * k, (y1 + .1) * k), fill=(34, 28, 30))
-    out = Image.alpha_composite(lay, im); im.paste(out); q = ImageDraw.Draw(im); pts = [((.70 - .66 * t) * k, (1.03 + .30 * t * t) * k) for t in np.linspace(0, 1, 12)]; q.line(pts, fill=(60, 50, 50), width=int(.075 * k), joint="curve")
-
-
-def _mosaic(a, n, seed, tint):
-    """Turns a picture into cut mirror pieces: each shard one flat, bright colour with a pale edge."""
-    h, w = a.shape[:2]; r = np.random.default_rng(seed); pts = np.stack([r.uniform(0, h, n), r.uniform(0, w, n)], 1); seeds = np.zeros((h, w), bool); lab = np.zeros((h, w), int)
-    for i, (y, x) in enumerate(pts.astype(int)): seeds[y, x] = True; lab[y, x] = i
-    d, (iy, ix) = ndi.distance_transform_edt(~seeds, return_indices=True); L = lab[iy, ix]; lum = a[..., :3].mean(-1); on = a[..., 3] > 90; tot = np.bincount(L[on], minlength=n); mean = np.bincount(L[on], lum[on], minlength=n) / np.maximum(tot, 1)
-    pal = np.array(tint, np.float32); pick = pal[r.integers(len(pal), size=n)]; shine = r.uniform(.72, 1.3, n); col = pick[L] * ((.26 + mean / 330) * shine)[L][..., None]; e = (L != np.roll(L, 2, 0)) | (L != np.roll(L, 2, 1)); col = np.where(e[..., None], col * .4 + np.array((250, 252, 255)) * .6, col)
-    g = (r.random(n) > .88)[L]; col = np.where(g[..., None], np.minimum(255, col * .3 + 190), col); return np.dstack([np.clip(col, 0, 255), a[..., 3]])
-
-
 @thing(2.2, 4.2)
 def pillar(im, d, k, _="1"):  # a tiled column: a stone foot, a band of stars, and a crown like a honeycomb
     d.ellipse((.1 * k, 3.5 * k, 2.1 * k, 4.15 * k), fill=(70, 40, 40, 90)); shade(im, (.2 * k, 3.2 * k, 2.0 * k, 4.0 * k), (236, 200, 164), lambda m: (m.rectangle((.28 * k, 3.4 * k, 1.92 * k, 3.72 * k), fill=255), m.ellipse((.28 * k, 3.5 * k, 1.92 * k, 3.96 * k), fill=255), m.ellipse((.28 * k, 3.18 * k, 1.92 * k, 3.6 * k), fill=255)), .65, 1.15, 5)
@@ -265,27 +246,3 @@ def shaft(im, d, k, _="1"):  # the hole the water-lift goes down, with a stone r
 def clothpost(im, d, k, _="1"):  # a post with a long strip of indigo cloth on it, and writing
     shade(im, (.2 * k, .1 * k, .42 * k, 1.96 * k), WOOD, lambda m: m.rectangle((.25 * k, .16 * k, .38 * k, 1.92 * k), fill=255), line=5); poly(im, k, (56, 66, 156), [(.3, .3), (1.16, .38), (1.1, .9), (1.2, 1.36), (.98, 1.28), (.78, 1.4), (.34, 1.3)], .7, 1.3, 5); q = ImageDraw.Draw(im)
     for i in range(4): q.line([((.46 + j * .06) * k, (.56 + i * .19 + .025 * math.sin(j * 2.3 + i)) * k) for j in range(9 - (i == 3) * 4)], fill=(250, 238, 210), width=9)
-
-
-@thing(3, 3)
-def glintcat(im, d, k, _="1"):
-    _figure(im, k, "battle/sandcat.webp", .1, .1, 2.8, hue=8, sat=1.35, light=1.05); a = np.asarray(im).astype(np.float32).copy(); r = np.random.default_rng(8); q = ImageDraw.Draw(im)
-    for _ in range(900):
-        x, y = r.uniform(.4, 2.8), r.uniform(1.25, 2.7); i, j = int(y * k), int(x * k)
-        if a[i, j, 3] > 200 and a[max(0, i - 30):i + 30, max(0, j - 30):j + 30, 3].min() > 200 and r.random() < .16: z = r.uniform(.03, .06); q.polygon(_p(k, (x, y - z), (x + z, y), (x, y + z), (x - z, y)), fill=[(206, 240, 250), (255, 246, 206), (150, 220, 226)][int(r.integers(3))], outline=(140, 110, 80), width=3)
-
-
-@thing(3, 2.4)
-def mirrorback(im, d, k, _="1"):
-    _figure(im, k, "battle/gl-coal-beetle.webp", .1, .1, 2.8); a = np.asarray(im).astype(np.float32); lum = a[..., :3].mean(-1, keepdims=True); yy, xx = np.mgrid[0:im.height, 0:im.width] / k; back = np.clip(1.4 - np.hypot((xx - 1.85) / .95, (yy - .85) / .62), 0, 1) ** .4; m = _mosaic(a, 260, 9, [(150, 226, 230), (214, 240, 246), (110, 196, 214)])[..., :3]
-    a2 = a.copy(); a2[..., :3] = np.clip(a[..., :3] * (1 - back[..., None]) + (m * .75 + lum * 1.1) * back[..., None], 0, 255); im.paste(Image.fromarray(a2.astype(np.uint8)))
-
-
-def battle():
-    """The creatures' pictures for a fight:  python3 -c "import sys; sys.path.insert(0, 'tools/godlee'); import advart_morning as a; a.battle()" """
-    import json
-    import cityart
-    d = "public-godlee/battle/"; idx = json.load(open(d + "index.json"))
-    for look, pic, h, px in (("mm-glintcat", "glintcat", 28, 420), ("mm-mirrorback", "mirrorback", 24, 420)):
-        q = cityart.made(pic); q = q.crop(q.getbbox()); q.thumbnail((px, px)); q.save(d + look + ".webp", quality=88, method=4); idx[look] = {"file": look + ".webp", "rig": "beast", "h": h, "left": True}
-    json.dump(idx, open(d + "index.json", "w"), indent=1)
