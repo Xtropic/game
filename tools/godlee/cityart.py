@@ -54,7 +54,7 @@ def cut(spec):
         if "stall" in name: red = np.maximum(red, np.arange(h)[:, None] < h * .30)
         red = ndi.gaussian_filter(red * np.clip((sat - .35) / .15, 0, 1), .8)[..., None]; rgb = rgb + (_hue(rgb, float(o["hue"])) - rgb) * red
     if "wall" in o: rgb = np.where(top & (name.startswith("cloudspire/cut_h") or name == "init/init_wide"), rgb, rgb * (1 - pale) + rgb * _hex(o["wall"]) / 235 * pale)
-    if "roof" in o: rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
+    if "roof" in o: k = np.clip((.46 - np.arange(h) / h) / .20, 0, 1)[:, None, None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k  # fades out down the eaves: a hard edge would show as a line
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
     return ImageOps.mirror(im) if o.get("flip") else im
@@ -413,17 +413,145 @@ def workbench(im, d, k, _="1"):  # cogs, springs and somebody else's screwdriver
     q = ImageDraw.Draw(im); [q.arc(((1.4 + i * .08) * k, .68 * k, (1.62 + i * .08) * k, .98 * k), 0, 360, fill=(170, 176, 184), width=6) for i in range(6)]
 
 
+def _dabs(im, r, pts, cols, size, k):
+    """Paints foliage as many small brush marks, the light ones last and nearer the top left."""
+    d = ImageDraw.Draw(im)
+    for (x, y, t) in sorted(pts, key=lambda p: p[2] + r.uniform(-.18, .18)):
+        c = cols[int(np.clip(t * len(cols), 0, len(cols) - 1))]; v = r.integers(-9, 10); q = size * r.uniform(.6, 1.25) * k; a = r.uniform(0, 3.14); ca, sa = math.cos(a), math.sin(a)
+        d.polygon([(x * k + u * q * ca - w * q * sa, y * k + u * q * sa + w * q * ca) for u, w in ((-1, 0), (-.45, -.5), (.4, -.48), (1, 0), (.4, .48), (-.45, .5))], fill=tuple(int(np.clip(b + v, 0, 255)) for b in c) + (255,))
+
+
+@thing(2.2, 2.7)
+def tree(im, d, k, seed="1"):  # a round-headed tree, painted leaf by leaf; tree:<n> for another
+    r = np.random.default_rng(int(seed) + 40); cx = 1.1 + r.uniform(-.06, .06); bark = (104, 74, 50)
+    shade(im, ((cx - .2) * k, 1.6 * k, (cx + .2) * k, 2.66 * k), bark, lambda m: m.polygon([((cx - .09) * k, 1.5 * k), ((cx + .09) * k, 1.5 * k), ((cx + .13) * k, 2.45 * k), ((cx + .24) * k, 2.62 * k), ((cx - .24) * k, 2.62 * k), ((cx - .13) * k, 2.45 * k)], fill=255), .5, 1.2, 5)
+    blobs = [(cx, .95, .74)] + [(cx + math.cos(a) * r.uniform(.42, .56), .98 + math.sin(a) * r.uniform(.34, .48), r.uniform(.36, .48)) for a in np.linspace(0, 6.28, 7)[:-1] + r.uniform(0, 1)]; pts = []
+    for bx, by, br in blobs:
+        for _ in range(int(520 * br)): a, q = r.uniform(0, 6.28), br * math.sqrt(r.uniform(0, 1)); x, y = bx + math.cos(a) * q, by + math.sin(a) * q * .88; pts.append((x, y, .52 - (x - bx) / br * .22 - (y - by) / br * .40 - (y - .95) * .16))
+    base = [(30, 62, 34), (42, 84, 40), (58, 108, 46), (80, 132, 54), (110, 158, 66), (150, 186, 84)]; tint = r.uniform(-14, 14); _dabs(im, r, [(x, y + .04, .02) for x, y, _ in pts[::2]], [(24, 46, 30)], .085, k); _dabs(im, r, pts, [(int(c[0] + tint), c[1], c[2]) for c in base], .062, k)
+
+
+@thing(1.9, 3.0)
+def pine(im, d, k, seed="1"):  # a mountain pine, painted bough by bough; pine:<n> for another
+    r = np.random.default_rng(int(seed) + 80); cx = .95; n = 7; tall = r.uniform(.0, .25)
+    shade(im, ((cx - .1) * k, 2.3 * k, (cx + .1) * k, 2.95 * k), (96, 66, 44), lambda m: m.polygon([((cx - .07) * k, 2.2 * k), ((cx + .07) * k, 2.2 * k), ((cx + .15) * k, 2.93 * k), ((cx - .15) * k, 2.93 * k)], fill=255), .5, 1.2, 5)
+    for i in range(n - 1, -1, -1):
+        t = i / (n - 1); y0 = .10 + tall + t * (1.95 - tall); w = .16 + t * .68 * r.uniform(.92, 1.08); h = .34 + t * .26; pts = []
+        for _ in range(int(90 + 260 * t)): u = r.uniform(-1, 1); v = r.uniform(0, 1); x = cx + u * w * (.25 + .75 * v); y = y0 + v * h + abs(u) ** 1.6 * h * .32; pts.append((x, y, .60 - v * .42 - u * .20 + r.uniform(-.06, .06)))
+        _dabs(im, r, [(x, y + .05, 0) for x, y, _ in pts[::2]], [(14, 36, 34)], .07, k); _dabs(im, r, pts, [(20, 50, 42), (28, 68, 52), (38, 88, 60), (58, 110, 70), (92, 142, 90)], .052, k)
+
+
+@thing(1.1, 1.05)
+def wool(im, d, k, col="d8cdb8"):  # a basket of fleece or yarn
+    c = rgbof(col); r = np.random.default_rng(sum(c)); 
+    for x, y, q in ((.34, .36, .2), (.72, .36, .2), (.53, .26, .23), (.42, .46, .2), (.66, .46, .2)): shade(im, ((x - q) * k, (y - q) * k, (x + q) * k, (y + q) * k), c, lambda m: m.ellipse(((x - q) * k, (y - q) * k, (x + q) * k, (y + q) * k), fill=255), .62, 1.18, 4); [d.arc(((x - q * u) * k, (y - q * .9) * k, (x + q * u) * k, (y + q * .9) * k), r.uniform(100, 150), 300, fill=tuple(int(v * .72) for v in c), width=5) for u in (.75, .4)]
+    shade(im, (.1 * k, .46 * k, 1.0 * k, 1.02 * k), (178, 130, 74), lambda m: m.polygon([(.10 * k, .48 * k), (.98 * k, .48 * k), (.88 * k, 1.0 * k), (.20 * k, 1.0 * k)], fill=255), .6, 1.2, 5)
+    for i in range(5): [d.line(((.13 + i * .02 + j * .13) * k, (.53 + i * .10) * k, (.20 + i * .02 + j * .13) * k, (.53 + i * .10) * k), fill=(112, 76, 40), width=9) for j in range(6 if i % 2 else 5)]
+    d.line((.08 * k, .48 * k, 1.0 * k, .48 * k), fill=(134, 94, 50), width=20)
+
+
+@thing(1.15, .95)
+def firewood(im, d, k, _="1"):  # a neat stack of logs, ends on
+    r = np.random.default_rng(6)
+    for row, n in ((2, 4), (1, 3), (0, 2)):
+        for i in range(n): x, y, q = .575 + (i - (n - 1) / 2) * .26, .24 + row * .235, .135; c = (int(206 + r.integers(-14, 12)), int(166 + r.integers(-12, 10)), 112); shade(im, ((x - q) * k, (y - q) * k, (x + q) * k, (y + q) * k), c, lambda m: m.ellipse(((x - q) * k, (y - q) * k, (x + q) * k, (y + q) * k), fill=255), .72, 1.1, 9); [d.ellipse(((x - q * u) * k, (y - q * u) * k, (x + q * u) * k, (y + q * u) * k), outline=(150, 108, 66), width=4) for u in (.72, .45, .18)]
+
+
+@thing(1.0, 1.1)
+def jars(im, d, k, col="8a4a34"):  # two tall glazed jars with cloth lids
+    c = rgbof(col)
+    for x, y, q, cc in ((.68, .98, .26, tuple(int(v * .8) for v in c)), (.33, 1.06, .29, c)):
+        shade(im, ((x - q) * k, (y - .8) * k, (x + q) * k, y * k), cc, lambda m: (m.ellipse(((x - q) * k, (y - .62) * k, (x + q) * k, (y - .06) * k), fill=255), m.polygon([((x - q * .9) * k, (y - .3) * k), ((x + q * .9) * k, (y - .3) * k), ((x + q * .55) * k, y * k), ((x - q * .55) * k, y * k)], fill=255)), .5, 1.35, 5)
+        shade(im, ((x - q * .7) * k, (y - .78) * k, (x + q * .7) * k, (y - .5) * k), (214, 190, 140), lambda m: m.ellipse(((x - q * .66) * k, (y - .76) * k, (x + q * .66) * k, (y - .52) * k), fill=255), .7, 1.15, 5); d.line(((x - q * .6) * k, (y - .57) * k, (x + q * .6) * k, (y - .57) * k), fill=(150, 60, 46), width=10)
+
+
 def picture(spec): return made(spec[5:]) if spec.startswith("made/") else cut(spec)
 
 
 # ---------------------------------------------------------------- the ground of a city
-def under(im, raw, city, A, PX, rock):
-    """Paints cliff faces below the land's edge (where it stands over cloud), stair treads, and shade on lower terraces."""
+def _stones(H, W, PX, base, seed, low=.24, high=.34, wide=(.34, .8), vary=11):
+    """A field of laid stones: rows of uneven blocks, each a little different, lit from above. Returns HxWx3 floats."""
+    r = np.random.default_rng(seed); im = Image.new("RGB", (W, H), tuple(int(c * .46) for c in base)); d = ImageDraw.Draw(im); y = 0.0
+    while y < H:
+        h = PX * r.uniform(low, high); x = -PX * r.uniform(0, .5)
+        while x < W:
+            w = PX * r.uniform(*wide); v = r.normal(0, vary); warm = r.normal(0, 4); c = tuple(int(np.clip(b + v + k, 0, 255)) for b, k in zip(base, (warm, 0, -warm))); g = max(1, PX * .022)
+            q = (x + g, y + g, x + w - g, y + h - g); rad = PX * .06
+            d.rounded_rectangle(q, rad, fill=tuple(int(k * .74) for k in c)); d.rounded_rectangle((q[0], q[1], q[2], q[3] - PX * .035), rad, fill=c)
+            d.line((q[0] + rad, q[1] + 1, q[2] - rad, q[1] + 1), fill=tuple(min(255, int(k * 1.17)) for k in c), width=max(1, int(PX * .03))); x += w
+        y += h
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(PX * .008))).astype(np.float32)
+
+
+def _grain(rock, H, W):
+    """The light and dark of a painted rock, to lay over things drawn in code so they look painted too."""
+    g = np.tile(rock.mean(-1), (H // rock.shape[0] + 1, W // rock.shape[1] + 1))[:H, :W]; low = blur(g, 24); return np.clip(1 + (g - low) / 128 * .55, .72, 1.25)[..., None]
+
+
+def masonry(im, wall, PX, rock, colour=(168, 152, 132), band=(142, 58, 44)):
+    """Mountain walls for a city's grid of wall tiles (True where there's wall, margin included): uneven stones under a coping of
+    pale slabs, a painted band along the high ones, grass and shadow at the foot. A wall running away from you shows its top."""
+    H, W = im.height, im.width; TH, TW = wall.shape; r = np.random.default_rng(8); at = lambda x, y: 0 <= y < TH and 0 <= x < TW and wall[y, x]
+    face = _stones(H, W, PX, colour, 5) * _grain(rock, H, W); slab = _stones(H, W, PX, tuple(min(255, int(c * 1.24)) for c in colour), 6, .40, .5, (.6, 1.0), 7) * _grain(rock, H, W)
+    a = np.asarray(im.convert("RGB")).astype(np.float32).copy(); sh = Image.new("L", im.size, 0); sd = ImageDraw.Draw(sh); top = int(PX * .30); bands, feet = [], []
+    for y in range(TH):
+        for x in range(TW):
+            if not wall[y, x]: continue
+            up = y; down = y
+            while at(x, up - 1): up -= 1
+            while at(x, down + 1): down += 1
+            x0 = x1 = x
+            while at(x0 - 1, y): x0 -= 1
+            while at(x1 + 1, y): x1 += 1
+            high = down - up == 1 and x1 - x0 >= 3; X, Y = x * PX, y * PX; b = np.s_[Y:Y + PX, X:X + PX]
+            if down - y >= (2 if high else 1): a[b] = slab[b]
+            else:
+                a[b] = face[b] * np.linspace(1.04, .84 if y == down else .98, PX)[:, None, None]
+                if y == up: a[Y:Y + top, X:X + PX] = slab[Y:Y + top, X:X + PX]; a[Y + top:Y + top + int(PX * .07), X:X + PX] *= .6
+                elif not (high and y == down): a[Y:Y + int(PX * .06), X:X + PX] *= .66
+                if high and y == up: bands.append((X, Y))
+                if y == down: feet.append((X, Y + PX)); sd.rectangle((X, Y + PX - 2, X + PX, Y + PX + PX * .24), fill=120)
+            for dx, k in ((-1, 0), (1, PX - 3)):
+                if not at(x + dx, y): a[Y:Y + PX, X + k:X + k + 3] *= .6
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im, "RGBA")
+    for X, Y in bands:  # the red-brown band with white moons that runs round holy and important walls in the mountains
+        y0, y1 = Y + PX * .46, Y + PX * .74; d.rectangle((X, y0, X + PX, y1), fill=band + (215,)); d.line((X, y0, X + PX, y0), fill=(226, 184, 96, 230), width=max(2, int(PX * .03))); d.line((X, y1, X + PX, y1), fill=(70, 28, 22, 200), width=max(2, int(PX * .03)))
+        q = PX * .085; d.ellipse((X + PX * .5 - q, (y0 + y1) / 2 - q, X + PX * .5 + q, (y0 + y1) / 2 + q), fill=(240, 230, 208, 235))
+    for X, Y in feet:  # tufts where rain runs down
+        for _ in range(int(r.integers(0, 4))):
+            x, g = X + r.uniform(0, PX), (int(r.integers(70, 112)), int(r.integers(118, 152)), int(r.integers(48, 70)), 255)
+            for k in range(5): d.line((x, Y + PX * .03, x + (k - 2) * PX * .045, Y - PX * r.uniform(.08, .2)), fill=g, width=max(2, int(PX * .03)))
+    dark = Image.new("RGBA", im.size, (24, 18, 26, 0)); dark.putalpha(Image.fromarray(np.where(np.kron(wall, np.ones((PX, PX), bool)), 0, np.asarray(sh.filter(ImageFilter.GaussianBlur(PX * .1)))).astype(np.uint8))); im.alpha_composite(dark); return im
+
+
+def treads(im, boxes, PX, rock, colour=(186, 172, 150)):
+    """Broad worn stone stairs in boxes (x0, y0, x1, y1, across) of pixels, between two low stone kerbs."""
+    H, W = im.height, im.width; a = np.asarray(im.convert("RGB")).astype(np.float32).copy(); g = _grain(rock, H, W); r = np.random.default_rng(12)
+    for x0, y0, x1, y1, across in boxes:
+        n = (x1 - x0 if across else y1 - y0); m = (y1 - y0 if across else x1 - x0); step = PX / 3; t = np.arange(n) % step / step; row = (np.arange(n) // step).astype(int)
+        lum = np.where(t < .70, 1.05 - .10 * t, .60 + .12 * (1 - t)); lum[t < .09] = 1.22; lum = lum * (1 + r.normal(0, .025, row.max() + 1))[row]; q = np.repeat(lum[:, None], m, 1)
+        for k in range(row.max() + 1):  # joints between the slabs, and the hollow that feet have worn
+            ys = np.nonzero(row == k)[0]
+            for j in r.uniform(.12, .88, max(1, int(m / PX))): j = int(j * m); q[ys[0]:ys[-1] + 1, j:j + max(2, int(PX * .03))] *= .72
+        q = q * (1 + .06 * np.sin(np.linspace(0, math.pi, m)))[None, :]; e = int(PX * .15); q[:, :e] = 1.12; q[:, -e:] = 1.12; q[:, e:e + int(PX * .07)] *= .66; q[:, -e - 3:-e] *= .7; q[:, :2] = q[:, -2:] = .55
+        for k in range(0, n, int(PX * .62)): q[k:k + 3, :e] *= .7; q[k:k + 3, -e:] *= .7
+        if across: q = q.T
+        a[y0:y1, x0:x1] = np.array(colour, np.float32) * q[..., None] * g[y0:y1, x0:x1]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+
+
+def under(im, raw, city, A, PX, rock, cloud=None):
+    """cloud: the sky texture, laid right up to the land's own edge, so no white ring is left between the two.
+    Paints cliff faces below the land's edge (where it stands over cloud), stair treads, and shade on lower terraces."""
     th, tw = len(raw), len(raw[0]); a = np.asarray(im.convert("RGB")).astype(np.float32).copy(); H, W = a.shape[:2]
     sky = np.array([[k == "cloud" for k in r] for r in raw]); r = np.random.default_rng(4)
     big = np.pad(sky, A, mode="edge"); mask = np.asarray(Image.fromarray((~big).astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
     wob = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 3); wob = np.asarray(Image.fromarray((wob / wob.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
     land = blur(mask, PX * .12) + wob * .05 > .5
+    if cloud is not None and sky.any():
+        wob2 = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 4); wob2 = np.asarray(Image.fromarray((wob2 / wob2.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
+        built = np.pad(np.array([[k in ("plank", "bridge", "steps", "stonewall") for k in row] for row in raw]), A, mode="edge"); built = np.kron(built, np.ones((PX, PX), bool)); land = (blur(np.kron(~big, np.ones((PX, PX), np.float32)), PX * .30) + wob * .05 + wob2 * .07 > .5) | built  # wandering, but never where something is built
+        soft = np.clip(ndi.gaussian_filter(land.astype(np.float32), 1.1), 0, 1)[..., None]; a = cloud * (1 - soft) + a * soft
     if sky.any() and city.get("cliff", 2.2):
         depth = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)  # how far below the land's lower edge each pixel is, straight down
         for y in range(H): run = np.where(land[y], 0, run + 1); depth[y] = run
@@ -438,6 +566,14 @@ def under(im, raw, city, A, PX, rock):
     for x0, y0, x1, y1, dark in city.get("shade", []): d.rectangle(((x0 + A) * PX, (y0 + A) * PX, (x1 + A) * PX, (y1 + A) * PX), fill=(30, 24, 48, int(dark * 255)))
     la = np.array(lay.filter(ImageFilter.GaussianBlur(PX * .25))); la[..., 3] = np.where(land, la[..., 3], 0); im.alpha_composite(Image.fromarray(la)); d = ImageDraw.Draw(im, "RGBA")
     at = lambda x, y: raw[min(max(y, 0), th - 1)][min(max(x, 0), tw - 1)]
+    if city.get("stone"):  # stairs as broad stone steps, each flight drawn whole
+        st = np.array([[at(x, y) == "steps" for x in range(-A, tw + A)] for y in range(-A, th + A)]); boxes = []
+        while st.any():
+            y0, x0 = (int(v) for v in np.argwhere(st)[0]); x1, y1 = x0, y0
+            while x1 + 1 < st.shape[1] and st[y0, x1 + 1]: x1 += 1
+            while y1 + 1 < st.shape[0] and st[y1 + 1, x0:x1 + 1].all(): y1 += 1
+            st[y0:y1 + 1, x0:x1 + 1] = False; boxes.append((x0 * PX, y0 * PX, (x1 + 1) * PX, (y1 + 1) * PX, any(a0 <= x0 - A <= a1 and b0 <= y0 - A <= b1 for a0, b0, a1, b1 in city.get("sideways", []))))
+        return treads(im, boxes, PX, rock)
     for y in range(-A, th + A):  # stairs: lit treads, dark risers, carrying on past the map's edge
         for x in range(-A, tw + A):
             if at(x, y) != "steps": continue
@@ -487,12 +623,102 @@ def pack(pics, width=2048, gap=2):
     return sheet, at
 
 
-def people(figs, name="folk"):
+def face(im):
+    """Where a figure's face is, and its skin colour: (x0, y0, x1, y1), rgb. The biggest patch of skin near the top."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32); H, W = a.shape[:2]; n = int(H * .36); q = a[:n]; r, g, b = q[..., 0], q[..., 1], q[..., 2]; mx = q[..., :3].max(-1); sat = (mx - q[..., :3].min(-1)) / np.maximum(mx, 1)
+    m = (q[..., 3] > 200) & (r > 135) & (r > g + 8) & (g > b) & (sat > .10) & (sat < .58) & (r - b < 150); m = ndi.binary_opening(m, iterations=max(1, H // 210)); lab, k = ndi.label(m)
+    if not k: return None, None
+    sl = ndi.find_objects(lab); size = ndi.sum(m, lab, range(1, k + 1)); ax = np.nonzero(a[: H // 2, :, 3].max(0) > 128)[0].mean()
+    i = max(range(k), key=lambda i: size[i] * (1.0 - .9 * min(1, sl[i][0].start / n)) * (1 - .5 * min(1, abs((sl[i][1].start + sl[i][1].stop) / 2 - ax) / (W / 2))))
+    ys, xs = np.nonzero(lab == i + 1); x0, x1 = np.percentile(xs, 3), np.percentile(xs, 97); y0, y1 = ys.min(), ys.min() + min(np.percentile(ys, 99) - ys.min(), (x1 - x0) * 1.35)
+    return (float(x0), float(y0), float(x1), float(y1)), np.median(q[lab == i + 1][:, :3], 0)
+
+
+def _near(rgb, ref, wide):
+    """How much each pixel is the colour ref, in any light: 1 the same, 0 not."""
+    lum = rgb.mean(-1, keepdims=True); c = rgb / np.maximum(lum, 12); d = np.abs(c - ref / max(ref.mean(), 12)).sum(-1); return np.clip((wide - d) / (wide * .35), 0, 1)
+
+
+def _hat(d, kind, col, f, k):
+    """Draws something to wear. f: the face box; k: pixels to a hundredth of the face's width."""
+    x0, y0, x1, y1 = f; cx, w, h = (x0 + x1) / 2, x1 - x0, y1 - y0; ln = max(2, int(w * .035)); c = tuple(int(v) for v in rgbof(col)); dk = tuple(int(v * .62) for v in c); lt = tuple(min(255, int(v * 1.25)) for v in c)
+    if kind == "wool":  # a knitted hat with ear flaps and a bobble
+        d.pieslice((cx - w * .74, y0 - h * .62, cx + w * .74, y0 + h * .62), 180, 360, fill=c, outline=INK, width=ln); [d.arc((cx - w * .74 + i * w * .16, y0 - h * .58, cx + w * .74 - i * w * .16, y0 + h * .58), 182, 358, fill=dk, width=max(1, ln // 2)) for i in (1, 2, 3)]
+        for sx in (-1, 1): d.polygon([(cx + sx * w * .74, y0 - h * .04), (cx + sx * w * .52, y0 - h * .04), (cx + sx * w * .58, y0 + h * .46), (cx + sx * w * .70, y0 + h * .46)], fill=c, outline=INK)
+        d.rounded_rectangle((cx - w * .76, y0 - h * .14, cx + w * .76, y0 + h * .06), h * .08, fill=lt, outline=INK, width=ln); d.ellipse((cx - w * .16, y0 - h * .80, cx + w * .16, y0 - h * .54), fill=lt, outline=INK, width=ln)
+    elif kind == "felt":  # a round felt hat with a turned-up brim
+        d.rounded_rectangle((cx - w * .48, y0 - h * .62, cx + w * .48, y0 + h * .02), h * .24, fill=c, outline=INK, width=ln); d.rounded_rectangle((cx - w * .80, y0 - h * .14, cx + w * .80, y0 + h * .05), h * .09, fill=dk, outline=INK, width=ln); d.line((cx - w * .46, y0 - h * .20, cx + w * .46, y0 - h * .20), fill=(226, 184, 96), width=ln * 2)
+    elif kind == "straw":  # a wide sun hat
+        d.ellipse((cx - w * 1.18, y0 - h * .20, cx + w * 1.18, y0 + h * .16), fill=c, outline=INK, width=ln); d.pieslice((cx - w * .56, y0 - h * .62, cx + w * .56, y0 + h * .44), 180, 360, fill=c, outline=INK, width=ln); d.rectangle((cx - w * .54, y0 - h * .19, cx + w * .54, y0 - h * .07), fill=dk)
+    elif kind == "scarf":  # a headscarf
+        d.pieslice((cx - w * .72, y0 - h * .46, cx + w * .72, y0 + h * .58), 178, 362, fill=c, outline=INK, width=ln); [d.ellipse((cx + dx * w - w * .05, y0 + dy * h - w * .05, cx + dx * w + w * .05, y0 + dy * h + w * .05), fill=lt) for dx, dy in ((-.4, -.12), (-.14, -.28), (.16, -.24), (.42, -.1), (0, -.06))]
+    elif kind == "band":  # a woven headband
+        d.rounded_rectangle((cx - w * .60, y0 - h * .06, cx + w * .60, y0 + h * .09), h * .05, fill=c, outline=INK, width=max(1, ln // 2)); [d.rectangle((cx + i * w * .2 - w * .04, y0 - h * .03, cx + i * w * .2 + w * .04, y0 + h * .06), fill=(238, 214, 150)) for i in (-2, -1, 0, 1, 2)]
+    elif kind == "basket":  # over the whole head, for somebody who is hiding
+        d.polygon([(cx - w * .62, y0 - h * .52), (cx + w * .62, y0 - h * .52), (cx + w * .86, y1 + h * .04), (cx - w * .86, y1 + h * .04)], fill=c, outline=INK)
+        for i in range(7): y = y0 - h * .52 + i * (h * 1.56) / 7; e = w * (.62 + .24 * i / 7); [d.rectangle((cx - e + j * e / 4 + (e / 8 if i % 2 else 0), y + ln, cx - e + (j + .8) * e / 4 + (e / 8 if i % 2 else 0), y + h * .19), fill=lt if (i + j) % 2 else dk) for j in range(8 if not i % 2 else 7)]
+        d.rounded_rectangle((cx - w * .92, y1 - h * .04, cx + w * .92, y1 + h * .12), h * .06, fill=dk, outline=INK, width=ln)
+    elif kind == "glasses":
+        y = y0 + h * .50
+        for sx in (-1, 1): d.ellipse((cx + sx * w * .24 - w * .19, y - w * .17, cx + sx * w * .24 + w * .19, y + w * .17), outline=c + (255,), width=ln, fill=(255, 255, 255, 46))
+        d.line((cx - w * .06, y, cx + w * .06, y), fill=c, width=ln)
+    elif kind == "beard":
+        d.pieslice((cx - w * .40, y0 + h * .34, cx + w * .40, y0 + h * 1.42), 8, 172, fill=c, outline=INK, width=max(1, ln // 2)); d.ellipse((cx - w * .15, y0 + h * .80, cx + w * .15, y0 + h * .90), fill=(168, 84, 70))
+    elif kind == "moustache":
+        for sx in (-1, 1): d.pieslice((cx + min(0, sx) * w * .36 - w * .02, y0 + h * .62, cx + max(0, sx) * w * .36 + w * .02, y0 + h * .94), 180, 360, fill=c, outline=INK, width=max(1, ln // 2))
+
+
+def dress(im, o):
+    """One figure made into somebody new. hue, light: their clothes; hair=rrggbb: the colour of the hair (or hat) they have;
+    bare=True: bare arms and legs, so look for skin in shadow as well (brown clothes may count as skin: only where it's needed);
+    swap=[(rrggbb, rrggbb)]: a beard or hair of one colour for another; long: how far down long hair goes; pale: dyes white cloth;
+    erase=[boxes]: something they were holding, taken away; wear=[(kind, rrggbb), ...]: basket, wool, felt, straw, scarf, band, glasses, beard, moustache; flip: facing the other way;
+    face=(x0, y0, x1, y1): where the face is, if it isn't found right. Skin, wherever it shows, is left alone.
+    Returns the picture and how many pixels taller the hat has made it."""
+    im = im.convert("RGBA"); f, skin = face(im); a = np.array(im).astype(np.float32)
+    for x0, y0, x1, y1 in o.get("erase", ()): a[y0:y1, x0:x1, 3] = 0
+    if o.get("erase"): lab, _ = ndi.label(a[..., 3] > 60); a[..., 3] *= lab == np.bincount(lab[lab > 0]).argmax()  # and any scraps left of it
+    if o.get("face"): x0, y0, x1, y1 = f = o["face"]; q = a[int(y0 + (y1 - y0) * .3):int(y1 - (y1 - y0) * .1), int(x0 + (x1 - x0) * .2):int(x1 - (x1 - x0) * .2)].reshape(-1, 4); q = q[q[:, 0] > 140]; skin = np.median(q[:, :3], 0) if len(q) else skin
+    rgb = a[..., :3]; H, W = rgb.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]
+    mx = rgb.max(-1); sat = (mx - rgb.min(-1)) / np.maximum(mx, 1); isskin = _near(rgb, skin, o.get("skin", .20)) * (mx > skin.max() * .60) if skin is not None else 0;
+    if o.get("bare"): isskin = np.maximum(isskin, _near(rgb, skin * (.74, .56, .50), .24) * (mx > skin.max() * .42))  # bare arms and legs in shadow too
+    x0, y0, x1, y1 = f; fw = x1 - x0
+    hd = (xx > x0 - fw * .62) & (xx < x1 + fw * .62) & (yy < y1 + (y1 - y0) * .10); inface = (xx > x0) & (xx < x1) & (yy > y0 + (y1 - y0) * .18) & (yy < y1); hairw = 0
+    if o.get("hair"):
+        spot = (np.abs(xx - (x0 + x1) / 2) < fw * .34) & (yy < y0 - (y1 - y0) * .06) & (yy > y0 - (y1 - y0) * .42) & (a[..., 3] > 220) & (mx > 24)
+        if spot.sum() > 20:
+            ref = np.median(rgb[spot], 0); to = _hex(o["hair"]); reach = ((yy < H * o["long"]) if o.get("long") else (yy < y1 + (y1 - y0) * .12) & (xx > x0 - fw) & (xx < x1 + fw)) & ~inface; reach = np.clip(ndi.gaussian_filter(reach.astype(np.float32), 2), 0, 1); l = rgb.mean(-1); close = _near(rgb, ref, .55 if ref.mean() > 60 else 1.1) * np.clip((ref.mean() * 2.1 + 30 - l) / 30, 0, 1)
+            hairw = ndi.gaussian_filter(close * reach * (1 - isskin), .7); k = np.clip(l / max(ref.mean(), 26), .28, 1.9)[..., None]; rgb = rgb * (1 - hairw[..., None]) + np.clip(to * k, 0, 255) * hairw[..., None]
+    for was, to in o.get("swap", ()):  # one colour for another round the head: a beard, or hair under a hat
+        z = (yy < y1 + (y1 - y0) * 1.1) & (xx > x0 - fw * .9) & (xx < x1 + fw * .9) & ((yy > y0 + (y1 - y0) * .55) | ~((xx > x0) & (xx < x1))); ref = _hex(was); q = ndi.gaussian_filter(_near(rgb, ref, .62) * z * (1 - _near(rgb, skin, .16)), .6); k = np.clip(rgb.mean(-1) / ref.mean(), .3, 1.9)[..., None]
+        rgb = rgb * (1 - q[..., None]) + np.clip(_hex(to) * k, 0, 255) * q[..., None]; hairw = np.maximum(hairw, q)
+    w = np.clip((sat - .10) / .12, 0, 1) * (1 - isskin) * (1 - hd * 1.0) * (1 - hairw); w = ndi.gaussian_filter(w, .8)[..., None]
+    rgb = rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w
+    if o.get("pale"): q = ndi.gaussian_filter(np.clip((.17 - sat) / .06, 0, 1) * np.clip((mx - 120) / 40, 0, 1) * (1 - hd) * (1 - isskin), .8)[..., None]; rgb = rgb * (1 - q) + rgb * _hex(o["pale"]) / 235 * q  # dyes white cloth
+    a[..., :3] = np.clip(rgb, 0, 255); im = Image.fromarray(a.astype(np.uint8), "RGBA")
+    up = 0
+    if o.get("wear"):
+        fh = y1 - y0; up = max(0, int(math.ceil(max({"wool": .84, "felt": .66, "straw": .66, "scarf": .5, "basket": .6}.get(k, 0) for k, _ in o["wear"]) * fh - y0)) + 2); side = int(max(0, fw * 1.25 - (x0 + x1) / 2, fw * 1.25 - (W - (x0 + x1) / 2))) if any(k == "straw" for k, _ in o["wear"]) else 0
+        big = Image.new("RGBA", (W + 2 * side, H + up), (0, 0, 0, 0)); big.paste(im, (side, up)); lay = Image.new("RGBA", (big.width * 3, big.height * 3), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for kind, col in o["wear"]: _hat(d, kind, col, ((x0 + side) * 3, (y0 + up) * 3, (x1 + side) * 3, (y1 + up) * 3), 1)
+        big.alpha_composite(lay.resize(big.size, Image.LANCZOS)); im = big
+    return ImageOps.mirror(im) if o.get("flip") else im, up
+
+
+def _shorter(im, legs, tall):
+    k = tall / im.height; im = im.resize((max(1, round(im.width * k)), tall), Image.LANCZOS)
+    if legs: legs = {**legs, **{q: round(legs[q] * k) for q in ("w", "h", "crotch", "knee", "bot")}, "split": round(legs["split"] * k, 1)}; legs.pop("stance", None)
+    return im, legs
+
+
+def people(figs, name="folk", tall=None):
     """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
     and lists them in public-godlee/painted/index.json (and their legs in rig.json).
     figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
     drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
-    keeps a picture of their own for the join card and the battle line)}."""
+    keeps a picture of their own for the join card and the battle line)}.
+    new=True: dressed by dress() instead, which finds their skin by their own face and has hats, hair colours and beards.
+    tall: nobody's picture is taller than this (a grown-up is about 220 pixels high on a television)."""
     P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; D = f"{P}/{pe['dir']}"; rp = D + pe["rig"]; rig = json.load(open(rp)); pics = {}
     for look, o in figs.items():
         old = pe["figs"].get(o.get("of")); f = look + ".webp"; entry = {k: v for k, v in (old or {}).items() if k != "r"}
@@ -500,6 +726,12 @@ def people(figs, name="folk"):
         else:
             im = Image.open(os.path.expanduser(o["src"]) if o.get("src") else D + old["file"]).convert("RGBA")
             if old and old.get("r"): x, y, w, h = old["r"]; im = im.crop((x, y, x + w, y + h))
+        legs = rig.get(o["of"] if old.get("r") else old["file"]) if old else None
+        if o.get("new"):
+            im, up = dress(im, o); n = im.height - up
+            if legs: legs = {k: v for k, v in legs.items() if k != "stance"} if o.get("flip") else dict(legs); legs.update(w=im.width, h=im.height, crotch=legs["crotch"] + up, knee=legs["knee"] + up, bot=legs["bot"] + up, split=im.width - legs["split"] if o.get("flip") else legs["split"] + (im.width - legs["w"]) / 2)
+            o = {**o, "h": round(o.get("h", entry["h"]) * (n + up) / n, 3)}
+        elif not o.get("made"):
             a = np.array(im).astype(np.float32); rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
             r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; skin = (r > 150) & (r > g) & (g > b) & (sat > .12) & (sat < .5) & (mx > o.get("skin", 175))
             w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
@@ -507,16 +739,18 @@ def people(figs, name="folk"):
             a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255); im = Image.fromarray(a.astype(np.uint8), "RGBA")
         if "h" in o: entry["h"] = o["h"]
         if o.get("still"): entry["still"] = True
-        legs = rig.get(o["of"] if old.get("r") else old["file"]) if old else None
         if o.get("battle"):  # a recruit fights in the same clothes
             bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); im.save(D + f, quality=88, method=4); im.save(f"{bf}/{f}", quality=88, method=4)
             bi[look] = {**bi.get(o["of"], {"rig": "person", "h": 54}), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
             if legs: rig[f] = legs
         else:
+            if tall and im.height > tall: im, legs = _shorter(im, legs, tall)
             pics[look] = im; entry["file"] = name + "-folk.webp"
-            if legs: rig[look] = legs
+            if legs and not o.get("still"): rig[look] = legs
+            else: rig.pop(look, None)
             if os.path.exists(D + f): os.remove(D + f); rig.pop(f, None)
         pe["figs"][look] = entry
+    for look in [k for k, v in pe["figs"].items() if v["file"] == name + "-folk.webp" and k not in figs]: del pe["figs"][look]; rig.pop(look, None)  # people who have moved away
     sheet, at = pack(pics); sheet.save(D + name + "-folk.webp", quality=88, method=4)
     for look, r in at.items(): pe["figs"][look]["r"] = r
     json.dump(idx, open(f"{P}/index.json", "w"), indent=1); json.dump(rig, open(rp, "w"))

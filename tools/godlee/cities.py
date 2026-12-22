@@ -322,4 +322,4 @@ if __name__ == "__main__" and sys.argv[1:2] == ["join"]:
     for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module("city_" + name).JOIN]
 if __name__ == "__main__" and sys.argv[1:2] == ["people"]:
     import cityart
-    for name in sys.argv[2:]: folk = importlib.import_module("city_" + name).FOLK; cityart.people(folk, name); print(name, len(folk), "figures")
+    for name in sys.argv[2:]: folk = importlib.import_module("city_" + name).FOLK; cityart.people(folk, name, tall=330); print(name, len(folk), "figures")
