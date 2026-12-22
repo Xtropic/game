@@ -2,7 +2,8 @@
 // Plays four of them with real key presses for every guided step, and checks the friend's prompt on screen at each
 // step and the "How it works" card at the end (?guide turns cards on under the test browser):
 //   1 Daddy's pillow fight (Orla's first talk): Wrench combo, timed presses, a block        card: battles
-//   2 Mrs Haddock's stall: buy with her free coin, throw the smelly sock at Pinchy, Run       cards: items, thrown, leaving
+//   2 Mrs Haddock's stall: buy with her free coin, throw the smelly sock at Pinchy, Run       card: items
+//   2b Daddy on the sky-ferry: fit the magnet head on the Gear page, try it on Sid            card: gear
 //   3 Nan's ledger: the Buildings page, then a wall and a guard on the Kingdom page          cards: thornwick, kingdom
 //   3b a friend who has just joined: pick them on the Party page                            card: company
 //   4 Snooze's drill before the Clanghammer pass: council, an order, pause                   card: army
@@ -74,7 +75,7 @@ try {
   await page.waitForTimeout(900); await shot("1-pillow");
   let said = await fight();
   console.log("  Daddy said:", said.join(" | "));
-  for (const [what, re] of [["menu", /Pick Wrench combo/], ["target", /choose me/], ["hit", /just as the ring closes/], ["brace", /blue ring to block/]])
+  for (const [what, re] of [["menu", /Pick Wrench combo/], ["target", /Now choose Sid/], ["hit", /just as the ring closes/], ["brace", /blue ring to block/]])
     if (!said.some((l) => re.test(l))) fail(`no ${what} prompt from Daddy`); else ok(`Daddy's ${what} prompt`);
   if (!said.every((l) => !/\{/.test(l))) fail("a prompt still has a {placeholder}");
   await settle((t) => t.id === "guide");
@@ -104,8 +105,32 @@ try {
   await settle((t) => t.id === "guide");
   await settle(); await shot("5-stall-after");
   f = await F();
-  for (const c of ["items", "thrown", "leaving"]) if (!cards.has(c)) fail(`no ${c} card at the end of the stall`); else ok(`${c} card shown`);
+  if (!cards.has("items")) fail("no items card at the end of the stall"); else ok("items card shown");
+  if (cards.has("thrown") || cards.has("leaving")) fail("the stall ends on more than one card"); else ok("just the one card");
   if (!f["tut.shop"] || f["have.sock"]) fail(`stall lesson not finished (tut.shop ${f["tut.shop"]}, socks kept ${f["have.sock"]})`); else ok("stall lesson done; the sock was for that fight only");
+
+  // ---------------- 2b. Daddy on the sky-ferry: the Gear page ----------------
+  await page.evaluate(() => { const l = window.__lull; Object.assign(l.game.flags, { stage: "g20", glEgg: false }); l.goto("gl-ferry", 11, 4); });
+  await page.waitForTimeout(700); await settle();
+  await run("ferryDad");
+  t = await settle((t) => t.menu);
+  if (!t.menu) fail("Daddy's lesson did not open the Gear page");
+  else {
+    ok("Daddy's lesson opens the Gear page");
+    await key("Enter", 300); await shot("5b-gear-slots"); // Lee, then the gadget part
+    await key("Enter", 300); await shot("5c-gear-pick");
+    await key("Enter", 300); // the magnet head is the only one he has
+    const fitted = await page.evaluate(() => window.__lull.game.gear.rhea?.work);
+    if (fitted !== "gl-magnet") fail(`the magnet head was not fitted (${fitted})`); else ok("the magnet head is on the wrench");
+    await key("Tab", 400);
+    await settle((t) => t.id === "battle");
+    if ((await top()).id !== "battle") fail("no go at Sid with the magnet"); else { ok("Lee tries it on Sid"); await page.waitForTimeout(900); await shot("5d-gear-sid"); await fight(); }
+    await settle((t) => t.id === "guide"); await shot("5e-gear-card"); await settle();
+    f = await F();
+    if (!cards.has("gear") || !f["tut.gear"]) fail("no gear card / gear lesson unfinished"); else ok("gear card shown; gear lesson done");
+    const o = (await top()).objective ?? await page.evaluate(() => window.__lull.scene().objective.text);
+    if (!/Talk to him again/.test(o)) fail(`after the lesson the goal says: ${o}`); else ok("the goal sends Lee back to Daddy");
+  }
 
   // ---------------- 3. Nan's ledger and the Kingdom page ----------------
   await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g.flags, { stage: "g42", glLight: 2, "chair.nan": true, "chair.brakk": true, "chair.snooze": true, glNeedle: true, "recruited.founder": true, "guide.thornwick": 1, "guide.kingdom": 1 }); g.giveXp("rhea", 3000); l.goto("gl-lighthouse", 14, 12); g.scenes.top.changed(); });

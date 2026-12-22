@@ -252,7 +252,8 @@
   "g103": "The top of the Grey Spire. Face Lord Umbrax.",
   "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
   "g109": "Something is happening in the old quarry.",
-  "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames."
+  "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
+  "g20?tut.gear": "Daddy has something to tell Lee. Talk to him again at the ferry rail."
  },
  "goals": {
   "g1": {
@@ -18840,6 +18841,16 @@
       "text": "\"I'm getting it in early.\""
      },
      {
+      "if": {
+       "not": "tut.spar"
+      },
+      "then": [
+       {
+        "run": "tutSpar"
+       }
+      ]
+     },
+     {
       "say": "",
       "text": "Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."
      },
@@ -18858,16 +18869,6 @@
      {
       "say": "",
       "text": "Charlee steals a slice of toast from the windowsill on the way past."
-     },
-     {
-      "if": {
-       "not": "tut.spar"
-      },
-      "then": [
-       {
-        "run": "tutSpar"
-       }
-      ]
      },
      {
       "stage": "g2"
@@ -20708,86 +20709,99 @@
    {
     "if": {
      "stage": "g20",
-     "not": "glEgg"
+     "not": "tut.gear"
     },
     "then": [
      {
-      "mood": "family"
-     },
-     {
-      "say": "",
-      "text": "Daddy is leaning on the rail, watching the clouds."
-     },
-     {
-      "say": "dad",
-      "text": "\"Lee. Can I tell you something I've never told anyone? Not even Orla.\""
-     },
-     {
-      "say": "rhea",
-      "text": "\"Is it about the burping?\""
-     },
-     {
-      "say": "dad",
-      "text": "\"It is not about the burping. It's my dreams. My two big dreams. Ever since I was your age.\""
-     },
-     {
-      "say": "dad",
-      "text": "\"I want to eat the biggest egg in the world.\""
-     },
-     {
-      "say": "",
-      "text": "Charlee's ears go up. Eggs are one of his favourite things."
-     },
-     {
-      "say": "dad",
-      "text": "\"I tried an ostrich egg once. Took me all afternoon. Still wasn't enough.\""
-     },
-     {
-      "say": "rhea",
-      "text": "\"An ostrich egg weighs about as much as two dozen hen's eggs. It's the biggest egg of any bird alive.\""
-     },
-     {
-      "say": "rhea",
-      "text": "\"But the biggest egg ever laid belonged to the elephant bird, on Madagascar. It's extinct now. One of its eggs held as much as about a hundred and fifty hen's eggs.\""
-     },
-     {
-      "say": "",
-      "text": "Daddy stares out at the clouds. His eyes have gone shiny."
-     },
-     {
-      "say": "dad",
-      "text": "\"A hundred and fifty. One day, Lee. One day.\""
-     },
-     {
-      "say": "",
-      "text": "Then Daddy goes slowly green, leans over the rail, and is sick into a cloud. Which rather spoils the moment."
-     },
-     {
-      "say": "dad",
-      "text": "\"...Don't tell Orla.\""
-     },
-     {
-      "say": "rhea",
-      "text": "\"You said two dreams. What's the other one?\""
-     },
-     {
-      "say": "dad",
-      "text": "\"The other one is... delicate. I want to slap a bald man on the head. Very hard. Just once. With his permission, obviously.\""
-     },
-     {
-      "say": "dad",
-      "text": "\"There's something about a shiny head, Lee. It calls to you.\""
-     },
-     {
-      "set": {
-       "glEgg": true
-      }
+      "run": "tutGear"
      }
     ],
     "else": [
      {
-      "say": "dad",
-      "text": "\"I'm fine. I'm absolutely fine. Is the ferry still swaying? It's swaying.\""
+      "if": {
+       "stage": "g20",
+       "not": "glEgg"
+      },
+      "then": [
+       {
+        "mood": "family"
+       },
+       {
+        "say": "",
+        "text": "Daddy is leaning on the rail, watching the clouds."
+       },
+       {
+        "say": "dad",
+        "text": "\"Lee. Can I tell you something I've never told anyone? Not even Orla.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"Is it about the burping?\""
+       },
+       {
+        "say": "dad",
+        "text": "\"It is not about the burping. It's my dreams. My two big dreams. Ever since I was your age.\""
+       },
+       {
+        "say": "dad",
+        "text": "\"I want to eat the biggest egg in the world.\""
+       },
+       {
+        "say": "",
+        "text": "Charlee's ears go up. Eggs are one of his favourite things."
+       },
+       {
+        "say": "dad",
+        "text": "\"I tried an ostrich egg once. Took me all afternoon. Still wasn't enough.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"An ostrich egg weighs about as much as two dozen hen's eggs. It's the biggest egg of any bird alive.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"But the biggest egg ever laid belonged to the elephant bird, on Madagascar. It's extinct now. One of its eggs held as much as about a hundred and fifty hen's eggs.\""
+       },
+       {
+        "say": "",
+        "text": "Daddy stares out at the clouds. His eyes have gone shiny."
+       },
+       {
+        "say": "dad",
+        "text": "\"A hundred and fifty. One day, Lee. One day.\""
+       },
+       {
+        "say": "",
+        "text": "Then Daddy goes slowly green, leans over the rail, and is sick into a cloud. Which rather spoils the moment."
+       },
+       {
+        "say": "dad",
+        "text": "\"...Don't tell Orla.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"You said two dreams. What's the other one?\""
+       },
+       {
+        "say": "dad",
+        "text": "\"The other one is... delicate. I want to slap a bald man on the head. Very hard. Just once. With his permission, obviously.\""
+       },
+       {
+        "say": "dad",
+        "text": "\"There's something about a shiny head, Lee. It calls to you.\""
+       },
+       {
+        "set": {
+         "glEgg": true
+        }
+       }
+      ],
+      "else": [
+       {
+        "say": "dad",
+        "text": "\"I'm fine. I'm absolutely fine. Is the ferry still swaying? It's swaying.\""
+       }
+      ]
      }
     ]
    }
@@ -41721,9 +41735,89 @@
    },
    {
     "card": [
-     "items",
-     "thrown",
-     "leaving"
+     "items"
+    ]
+   }
+  ],
+  "tutGear": [
+   {
+    "mood": "funny"
+   },
+   {
+    "set": {
+     "guide.gear": 1
+    }
+   },
+   {
+    "say": "dad",
+    "text": "\"Lee! You left this in the shed. A magnet head for your wrench!\""
+   },
+   {
+    "add": {
+     "have.gl-magnet": 1
+    }
+   },
+   {
+    "toast": "Got a magnet head"
+   },
+   {
+    "say": "dad",
+    "text": "\"Let's fit it. Pick Gadget part, then the magnet head.\""
+   },
+   {
+    "menu": "party",
+    "tab": "Gear",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "fitted.gl-magnet"
+    },
+    "then": [],
+    "else": [
+     {
+      "say": "dad",
+      "text": "\"It's still in your pocket! Have another go.\""
+     },
+     {
+      "menu": "party",
+      "tab": "Gear",
+      "wait": true
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "fitted.gl-magnet"
+    },
+    "then": [
+     {
+      "say": "dad",
+      "text": "\"Now try it on Sid. Yes, I packed Sid. He's never been on a holiday.\""
+     },
+     {
+      "battle": "gl-tut-gear"
+     },
+     {
+      "say": "dad",
+      "text": "\"It stuck! Steel's mostly iron, and magnets love iron. I knew that. I did.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "dad",
+      "text": "\"No rush. It's in Menu, then Gear, any time.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.gear": true
+    }
+   },
+   {
+    "card": [
+     "gear"
     ]
    }
   ],

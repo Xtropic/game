@@ -8,7 +8,8 @@ scarecrows), and it ends on the system's "How it works" card (the card step). Wh
 marked met (guide.<id>) so it doesn't pop up halfway through; the card step shows it at the end.
 
   pillow fight   Orla, Part 1 (g1)          Daddy: timing, blocking                          card: battles
-  market stall   Puddlebrook harbour        Mrs Haddock: buy with a free coin, throw a sock, run   items, thrown, leaving
+  market stall   Puddlebrook harbour        Mrs Haddock: buy with a free coin, throw a sock, run   items
+  gear page      the sky-ferry (g20)        Daddy: fit a magnet head, then try it on Sid           gear
   ledger         the lighthouse, chair.nan  Nan: Buildings page, a free wall and a guard          thornwick, kingdom
   party page     the first friend Lee asks  that friend: pick them on the Party page              company
   army drill     the Clanghammer pass       Snooze: council, an order, pause, against scarecrows  army
@@ -126,8 +127,8 @@ def add(G):
         sett(**{"tut.spar": True}),
         card("battles"),
     ]
-    g1 = next(st for st in S["mum"] if st.get("if") == {"stage": "g1"})["then"]  # Orla's first talk: the fight comes just before Lee is sent off (stage g2)
-    at = next(i for i, st in enumerate(g1) if st.get("stage") == "g2")
+    g1 = next(st for st in S["mum"] if st.get("if") == {"stage": "g1"})["then"]  # Orla's first talk: the fight breaks it in two, so Lee plays before he has read for long
+    at = next(i for i, st in enumerate(g1) if str(st.get("text", "")).startswith("Orla checks her watch"))
     g1.insert(at, iff({"not": "tut.spar"}, [run("tutSpar")]))
 
     # ---------------- the market stall: one free coin's worth, a smelly sock, and how to leave a fight ----------------
@@ -160,10 +161,41 @@ def add(G):
         {"battle": "gl-tut-sock"},
         say("stall", "Ha! He's gone all wobbly. Thanks, love. Come back any time."),
         sett(**{"tut.shop": True}),
-        card("items", "thrown", "leaving"),
+        card("items"),  # he has just thrown something and run: those two go straight into the Guide
     ]
     stall = next(a for a in actors if a["id"] == "hb-market")
     stall["talk"] = [iff({"not": "tut.shop"}, [iff({"stage": "g1", "not": "tut.spar"}, [say("stall", "Busy, busy, love! Come back in a tick.")], [run("tutShop")])], stall["talk"])]  # the pillow fight first
+
+    # ---------------- the Gear page: Daddy, on the sky-ferry (everyone passes), before he tells Lee about the egg ----------------
+    battles["gl-tut-gear"] = {
+        "id": "gl-tut-gear", "name": "Sid and his steel bucket", "backdrop": "yard", "practice": True,
+        "intro": ["Sid has a steel bucket on his head. Lee has a magnet on his wrench."],
+        "won": "CLONK! The bucket sticks to the wrench.", "lost": "Sid keeps his bucket. For now.",
+        "coach": {"by": "Daddy", "menu": "Wrench combo! Go for the bucket!", "hit": "Press {space} just as the ring closes!",
+                  "brace": "Sid's swinging! Press {space} on the blue ring to block!"},
+        "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
+                  unit("sid", "Scarecrow Sid", "scarecrow", "foe", "front", [178, 104], ["gl.pillow"], hp=20, level=1)],
+    }
+    fitted = lambda then, els: iff({"flag": "fitted.gl-magnet"}, then, els)
+    gear_page = {"menu": "party", "tab": "Gear", "wait": True}
+    S["tutGear"] = [
+        {"mood": "funny"},  # score cue (docs/godlee-score.md)
+        hush("gear"),
+        say("dad", "Lee! You left this in the shed. A magnet head for your wrench!"),
+        {"add": {"have.gl-magnet": 1}}, toast("Got a magnet head"),
+        say("dad", "Let's fit it. Pick Gadget part, then the magnet head."),
+        gear_page,
+        fitted([], [say("dad", "It's still in your pocket! Have another go."), gear_page]),
+        fitted([
+            say("dad", "Now try it on Sid. Yes, I packed Sid. He's never been on a holiday."),
+            {"battle": "gl-tut-gear"},
+            say("dad", "It stuck! Steel's mostly iron, and magnets love iron. I knew that. I did."),
+        ], [say("dad", "No rush. It's in Menu, then Gear, any time.")]),
+        sett(**{"tut.gear": True}),
+        card("gear"),
+    ]
+    S["ferryDad"][:] = [iff({"stage": "g20", "not": "tut.gear"}, [run("tutGear")], list(S["ferryDad"]))]  # the egg is the next talk
+    G["objectives"]["g20?tut.gear"] = "Daddy has something to tell Lee. Talk to him again at the ferry rail."  # after "g20?glEgg", which wins once it's set
 
     # ---------------- Nan's ledger and the Kingdom page: the lighthouse, once Nan has her chair ----------------
     def after_chair(lst, i, st):
