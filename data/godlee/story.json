@@ -18926,54 +18926,38 @@
          ],
          "else": [
           {
-           "if": {
-            "flag": [
-             "quest.csthief.2",
-             "quest.csthief.2.run1"
-            ],
-            "not": [
-             "quest.csthief.2.run2",
-             "quest.csthief.3",
-             "recruited.csthief"
-            ]
-           },
-           "then": [
+           "say": "cloudspire-choden",
+           "text": "\"STOP! THIEF! My best red hat! It took me a MONTH!\""
+          },
+          {
+           "say": "",
+           "text": "Something small with a stripy tail goes hopping along the roof above the tea stall. It is wearing a very good hat."
+          },
+          {
+           "say": "cloudspire-choden",
+           "text": "\"It's that treeloper again. It never even PAYS. You've got quick feet. Will you catch it?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
             {
-             "say": "cloudspire-choden",
-             "text": "\"STOP! THIEF! My best red hat! It took me a MONTH!\""
-            },
-            {
-             "say": "",
-             "text": "Something small with a stripy tail goes hopping along the roof above the tea stall. It is wearing a very good hat."
-            },
-            {
-             "say": "cloudspire-choden",
-             "text": "\"It's that treeloper again. It never even PAYS. You've got quick feet. Will you catch it?\""
-            },
-            {
-             "choose": "Help?",
-             "options": [
+             "label": "I'll catch it!",
+             "do": [
               {
-               "label": "I'll catch it!",
-               "do": [
-                {
-                 "set": {
-                  "quest.csthief.1": true
-                 }
-                },
-                {
-                 "toast": "Catch the hat thief. It's by the tea stalls on the middle step of the market."
-                }
-               ]
+               "set": {
+                "quest.csthief.1": true
+               }
               },
               {
-               "label": "Not now",
-               "do": []
+               "toast": "Catch the hat thief. It's by the tea stalls on the middle step of the market."
               }
              ]
+            },
+            {
+             "label": "Not now",
+             "do": []
             }
-           ],
-           "else": []
+           ]
           }
          ]
         }

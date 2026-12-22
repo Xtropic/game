@@ -340,9 +340,9 @@ class City:
                 else:
                     run, prev = p.get("chase", ()), None
                     for i, ((cx, cy), seen) in enumerate(run):
-                        go = [sett(**{f"{q(k)}.run{i + 1}": True}), {"sfx": "hop"}, toast(seen)]; when = {"flag": [q(k), *([f"{q(k)}.run{i}"] if i else [])], "not": [f"{q(k)}.run{i + 1}", *stop, f"recruited.{id}"]}
-                        r_ = G["actor"](f"q-{id}-{k}run{i}-find", p["at"][0], cx, cy, p["look"], go, when, p.get("name", "Look here")); C.cast[r_["id"]] = p.get("name", "Someone"); r_.update({"from": prev} if prev else {}); C.actors.append(r_); prev = [cx, cy]
-                        G["zones"].append({"map": p["at"][0], "area": [cx - 2, cy - 2, cx + 2, cy + 2], "when": when, "do": go})
+                        go = [sett(**{f"{q(k)}.run{i + 1}": True}), {"sfx": "hop"}, toast(seen)]; now = {"flag": [q(k), *([f"{q(k)}.run{i}"] if i else [])], "not": [f"{q(k)}.run{i + 1}", *stop, f"recruited.{id}"]}
+                        r_ = G["actor"](f"q-{id}-{k}run{i}-find", p["at"][0], cx, cy, p["look"], go, now, p.get("name", "Look here")); C.cast[r_["id"]] = p.get("name", "Someone"); r_.update({"from": prev} if prev else {}); C.actors.append(r_); prev = [cx, cy]
+                        G["zones"].append({"map": p["at"][0], "area": [cx - 2, cy - 2, cx + 2, cy + 2], "when": now, "do": go})
                     m, x, y = C.at(*p["at"]); aid = f"q-{id}-{k}{'abcdef'[j] if len(parts) > 1 else ''}-find"; C.cast[aid] = p.get("name", "Someone"); speaks = aid if p.get("look", "glint") != "glint" else None
                     C.actors.append(G["actor"](aid, m, x, y, p.get("look", "glint"), C.lines(speaks, p["talk"]) + asked(speaks, p, mine), {"flag": [q(k), *([f"{q(k)}.run{len(run)}"] if run else [])], "not": stop + [f"recruited.{id}"]}, p.get("name", "Look here")))
                     if prev: C.actors[-1]["from"] = prev
