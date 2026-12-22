@@ -16638,6 +16638,24 @@
    "name": "Freydis the gardener"
   },
   {
+   "id": "emberglen-chart",
+   "map": "gl-in-emberglen-hut",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The whole wall is covered in drawings of the same pool of water. Under every one it says NOT YET."
+    },
+    {
+     "say": "",
+     "text": "There are three hundred and six of them. The last one just says ZZZZ."
+    }
+   ],
+   "name": "Una's wall of drawings"
+  },
+  {
    "id": "emberglen-board2",
    "map": "gl-eg-steamrift",
    "x": 8,
@@ -27916,7 +27934,7 @@
     {
      "goto": {
       "map": "gl-eg-ashfell",
-      "x": 46,
+      "x": 45,
       "y": 16,
       "facing": "left"
      }
