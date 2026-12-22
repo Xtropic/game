@@ -243,7 +243,7 @@ ARMIES = {
         wonNote="The fort is Lee's.", lostNote="Everyone gets back to camp. Try again.",
     ),
     "gl-spire": dict(
-        simple=True, foe="gloam", hard=1.08, quit="Have a rest", most=6, tip="The ridge is high ground. Let them climb up to you.",
+        simple=True, foe="gloam", quit="Have a rest", most=6, tip="The ridge is high ground. Let them climb up to you.",
         name="The Grey Spire", hold=170, look="gloam",
         intro=["Every realm has come. Before the Grey Spire, the Gloam's last army is waiting.",
                "Break their army, or be the side that's doing better when night falls."],

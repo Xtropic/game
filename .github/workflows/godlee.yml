@@ -21,7 +21,7 @@ jobs:
       - run: npx tsc --noEmit
       - run: npx vitest run
       # God Lee's own rules and balance (the plain run above is The Lull's, where these are skipped)
-      - run: npx vitest run --mode godlee tests/unit/{namePanel,partyBalance,league,leaguePace,soloBalance,critterBalance,compat,charlee,critterBreeding,battles2,battles3,godleeBattles,godleeLater,godleeGoals,critter-card,company,battlefields}.test.ts
+      - run: npx vitest run --mode godlee tests/unit/{namePanel,partyBalance,league,leaguePace,soloBalance,critterBalance,compat,charlee,critterBreeding,battles2,battles3,godleeBattles,godleeLater,godleeGoals,critter-card,company,battlefields,armyBalance,rifts,kingdom}.test.ts
       - run: echo '{}' > public-godlee/vo/index.json && echo '{}' > public-godlee/vo/packs.json # the family voices are private: this build has none, and must not ask for them
       - run: npx vite build --mode godlee
       - run: node tools/pack.mjs # fails if the build has too many files, or a picture is in no pack
@@ -38,7 +38,7 @@ jobs:
           fi
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
-            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "adventure", "adv-hurtle", "adv-countess", "adventure-glitterway", "adventure-humdrum", "adventure-kettle", "adventure-muddlewood", "adventure-morning", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10", "godlee-whole", "clanghammer", "clanghammer2", "city-cloudspire", "city-sunmarch", "towns", "town", "league-loss", "xbox", "long", "city-cloudspire2"];
+            const usual = ["kingdom", "army", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "adventure", "adv-hurtle", "adv-countess", "adventure-glitterway", "adventure-humdrum", "adventure-kettle", "adventure-muddlewood", "adventure-morning", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10", "godlee-whole", "clanghammer", "clanghammer2", "city-cloudspire", "city-sunmarch", "towns", "town", "league-loss", "xbox", "long", "city-cloudspire2"];
             const want = [...new Set((process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean))];
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t) && t !== "shots")) + "\n"); // shots.mjs is a camera, not a test'
   play:

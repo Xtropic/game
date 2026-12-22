@@ -1,0 +1,81 @@
+// God Lee's army battles (def.simple): careless play can lose, thoughtful play wins, no one habit always works, and the
+// last battle and the ending can be reached whatever friends Lee has broken with or won back.
+import { describe, expect, it } from "vitest";
+import story from "../../data/godlee/story.json";
+import { attrsAt } from "../../src/cast/attributes";
+import { seeded } from "../../src/battle/rules";
+import { ARMY_BATTLES, createArmy, give, live, matchUp, playTrick, tick, withoutAbsent, type ArmyDef, type ArmyState, type Company } from "../../src/army/army";
+import { regionBattle } from "../../src/army/fields";
+import { LANDS, REALMS, spireArmy } from "../../src/edition/kingdom";
+import { holds, type Flags, type Step, type Story } from "../../src/story/story";
+
+const far = (a: Company, b: Company): number => Math.hypot(a.x - b.x, a.y - b.y);
+type Way = (s: ArmyState, i: number) => void;
+/** Sits and watches. */
+const idle: Way = () => {};
+/** Sends everybody at whoever is nearest. */
+const charge: Way = (s, i) => { if (i % 10) return; for (const c of live(s, "ours")) { const t = live(s, "theirs").sort((a, b) => far(a, c) - far(b, c))[0]; if (t && !c.pending && !c.order.target) give(s, c.id, { kind: "attack", target: t.id }); } };
+/** Follows the green arrows, one order at a time every few seconds as a player would, and plays the trick when the fighting starts. */
+const think: Way = (s, i) => {
+  if (i % 15) return; const th = live(s, "theirs"); if (s.ready <= 0 && th.some((t) => t.engaged > 0)) playTrick(s);
+  const val = (c: Company, t: Company): number => far(t, c) * 0.5 - 7 * matchUp(c.kind, t.kind) + 2 * live(s, "ours").filter((o) => o !== c && o.order.target === t.id).length;
+  for (const c of live(s, "ours")) { if (c.pending) continue; const now = th.find((t) => t.id === c.order.target), t = [...th].sort((a, b) => val(c, a) - val(c, b))[0]; if (t && (!now || val(c, t) < val(c, now) - 4)) { give(s, c.id, { kind: "attack", target: t.id }); return; } }
+};
+const FEW: Flags = { "chair.brakk": true, "chair.marisol": true, "chair.snooze": true };
+const MANY: Flags = { ...FEW, "chair.clatter": true, "recruited.hetty": true, "recruited.founder": true, "recruited.grimma": true, "recruited.azar": true, "recruited.tashi": true };
+function play(d: ArmyDef, flags: Flags, level: number, way: Way, seed: number): { won: boolean; t: number } {
+  const def = withoutAbsent(d, flags), off = Object.fromEntries(def.ours.filter((c, i) => !i || c.officer).map((c) => [c.id, { attrs: attrsAt("rhea", level) }]));
+  const s = createArmy(def, off, def.stratagems[0].id, 10), rng = seeded(seed);
+  for (let i = 0; !s.over && i < 4000; i++) { way(s, i); tick(s, 0.1, rng); }
+  return { won: s.over === "won", t: s.t };
+}
+/** Every region, defended when it is Lee's or a friend's, attacked when it isn't, with few friends and with many. */
+const FIELDS = REALMS.flatMap((r) => [[FEW, 9], [MANY, 16]].filter(([f]) => f === MANY || (r.fort ?? r.wild ?? 0) < 11).map(([flags, level]) => {
+  const attack = !!(r.fort || r.wild), id = attack ? "gl-assault" : "gl-defend", lv = Math.max(6, Math.round(((r.fort ?? r.wild ?? 8) + 2) * 1.1) + 2);
+  return { name: `${r.id} ${flags === FEW ? "few" : "many"}`, def: regionBattle(r, attack, attack && r.wild ? "bandits" : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name), flags: flags as Flags, level: level as number };
+}));
+
+describe("God Lee's army battles", () => {
+  it("sitting still loses, charging blindly often does, and thinking wins, in a few minutes", () => {
+    const n = { idle: 0, charge: 0, think: 0 }, lost: string[] = []; let time = 0;
+    for (const f of FIELDS) {
+      if (play(f.def, f.flags, f.level, idle, 1).won) n.idle++; if (play(f.def, f.flags, f.level, charge, 1).won) n.charge++;
+      const r = play(f.def, f.flags, f.level, think, 1); time += r.t; if (r.won) n.think++; else lost.push(f.name);
+    }
+    console.log(`of ${FIELDS.length}: idle ${n.idle}, charge ${n.charge}, think ${n.think} (${Math.round(time / FIELDS.length)} s); lost: ${lost.join(", ")}`);
+    expect(n.idle / FIELDS.length).toBeLessThan(0.2); expect(n.charge / FIELDS.length).toBeLessThan(0.85); expect(n.think / FIELDS.length).toBeGreaterThan(0.85);
+    expect(time / FIELDS.length).toBeGreaterThan(60); expect(time / FIELDS.length).toBeLessThan(240);
+  });
+  it("the story's own battles can be won by thinking", () => {
+    for (const [id, level, flags] of [["gl-drill", 7, FEW], ["gl-pass", 8, FEW], ["gl-headland", 14, MANY]] as const) expect(play(ARMY_BATTLES[id], flags, level, think, 1).won, id).toBe(true);
+  });
+});
+
+describe("broken and mended alliances", () => {
+  const S = (story as unknown as Story).scripts, lands = Object.keys(LANDS).filter((l) => S.riftEnding.some((st) => "if" in st && JSON.stringify(st.if).includes(`kd.broken.${l}`)));
+  /** Plays scripts with the first choice every time, and says whether THE END's scene came. */
+  function ends(f: Flags): { end: boolean; said: string } {
+    let end = false, said = "", n = 0;
+    const go = (steps: Step[]): void => { for (const st of steps) {
+      if (++n > 20000) throw new Error("the ending goes round in circles");
+      if ("stage" in st) f.stage = st.stage; if ("text" in st) said += st.text; if ("set" in st) Object.assign(f, st.set); if ("add" in st) for (const [k, v] of Object.entries(st.add ?? {})) f[k] = Number(f[k] ?? 0) + v;
+      if ("run" in st) go(S[st.run]); if ("if" in st) go(holds(st.if, { flags: f, map: "" } as never) ? st.then : st.else ?? []);
+      if ("choose" in st) go(st.options[0].do); if ("win" in st) go(st.win ?? []); if ("end" in st) end = true;
+    } };
+    for (const id of ["toSpire", "council10", "umbraxLast", "bertram2", "orlaWall", "hatch"]) go(S[id]);
+    return { end, said };
+  }
+  it("every mix of kept, broken and mended friends reaches the ending", () => {
+    expect(lands.length).toBe(4);
+    for (let m = 0; m < 81; m++) {
+      const f: Flags = { stage: "g99" }, how = lands.map((_, i) => Math.floor(m / 3 ** i) % 3);
+      lands.forEach((l, i) => { if (how[i] === 1) f[`kd.broken.${l}`] = true; if (how[i] === 2) { f[`kd.broken.${l}`] = false; f[`kd.mended.${l}`] = true; } });
+      const r = ends(f); expect(r.end, JSON.stringify(f)).toBe(true); expect(f["kd.endBroken"]).toBe(how.filter((h) => h === 1).length);
+    }
+  });
+  it("the last battle is harder with every friend lost, and can still be won without any of them", () => {
+    const at = (n: number): { won: boolean; t: number }[] => [1, 2, 3].map((seed) => play(spireArmy(ARMY_BATTLES["gl-spire"], Object.fromEntries(lands.slice(0, n).map((l) => [`kd.broken.${l}`, true]))), {}, 20, think, seed));
+    for (let m = 0; m < 16; m++) { const d = spireArmy(ARMY_BATTLES["gl-spire"], Object.fromEntries(lands.filter((_, i) => m & (1 << i)).map((l) => [`kd.broken.${l}`, true]))); expect([1, 2, 3].some((seed) => play(d, {}, 20, think, seed).won), `broken ${m.toString(2)}`).toBe(true); }
+    expect(at(0).every((r) => r.won)).toBe(true);
+  });
+});

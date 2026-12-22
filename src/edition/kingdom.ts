@@ -220,5 +220,5 @@ const SPIRE_CO: Record<string, string> = { clang: "clanghammer", ember: "embergl
 export function spireArmy<D extends { hard?: number; ours: { id: string }[]; theirs: { level?: number }[] }>(def: D, f: Flags): D {
   const lost = Object.values(SPIRE_CO).filter((l) => f[`kd.broken.${l}`]).length;
   if (!lost) return def;
-  return { ...def, hard: (def.hard ?? 1) * (1 + 0.05 * lost), ours: def.ours.filter((c) => !(SPIRE_CO[c.id] && f[`kd.broken.${SPIRE_CO[c.id]}`])), theirs: def.theirs.map((c) => ({ ...c, level: (c.level ?? 6) + lost })) };
+  return { ...def, hard: (def.hard ?? 1) * (1 + 0.02 * lost), ours: def.ours.filter((c) => !(SPIRE_CO[c.id] && f[`kd.broken.${SPIRE_CO[c.id]}`])), theirs: def.theirs.map((c) => ({ ...c, level: (c.level ?? 6) + lost })) };
 }
