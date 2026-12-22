@@ -20,6 +20,10 @@ PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/
 STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
 
 
+PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)]}
+SIGNS = {"puddlebrook/fishmarket": [(.445, .737, .487, .785), (.632, .733, .712, .80), (.868, .685, .892, .76)]}
+
+
 def _hex(h): return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
 
 
@@ -37,6 +41,10 @@ def cut(spec):
     if name.startswith("init/"):  # painted on white: take the white round it away
         lab, _ = ndi.label(a[..., :3].min(-1) > 238); a[..., 3] = np.where(lab == lab[0, 0], 0, 255)
         a[..., 3] = ndi.gaussian_filter(ndi.binary_erosion(a[..., 3] > 0, iterations=2).astype(np.float32) * 255, .8)
+    for x0, y0, x1, y1 in PATCHES.get(name, ()):  # scraps of white paper the cutting-out missed
+        H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = (b[..., :3].min(-1) > 196) & (np.ptp(b[..., :3], axis=-1) < 26); b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
+    for x0, y0, x1, y1 in SIGNS.get(name, ()):  # a plain painted board, not made-up writing
+        H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; b[..., :3] = (226, 200, 152); b[::9, :, :3] = (206, 176, 126)
     if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
     # scraps of white left between a building and its flags and ropes
     lab, n = ndi.label((a[..., :3].min(-1) > 236) & (a[..., 3] > 0)); edge = ndi.binary_dilation(a[..., 3] < 40, iterations=3)
@@ -75,6 +83,7 @@ def own(name):
     """A thing only one place has: its city_<id>.py may have art(A), which adds drawings to MADE."""
     import glob, importlib; here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [here] * (here not in sys.path)
     for p in sorted(glob.glob(os.path.join(here, "city_*.py"))): getattr(importlib.import_module(os.path.basename(p)[:-3]), "art", lambda A: None)(sys.modules[__name__])
+    if name not in MADE: sys.modules.setdefault("cityart", sys.modules[__name__]); import townart  # noqa: F401  the medium towns' own things
     return MADE[name]
 
 

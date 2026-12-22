@@ -697,5 +697,15 @@
   "rig": "person",
   "h": 54,
   "left": true
+ },
+ "hg-tuppence": {
+  "rig": "person",
+  "h": 54,
+  "file": "hg-tuppence.webp"
+ },
+ "th-limpet": {
+  "file": "th-limpet.webp",
+  "rig": "person",
+  "h": 54
  }
 }

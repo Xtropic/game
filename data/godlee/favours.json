@@ -800,53 +800,6 @@
   ],
   "story": true
  },
- "chpies": {
-  "name": "Mr Crumble",
-  "where": "The Upper Crust",
-  "steps": [
-   "Ask Ma Suds on the Cliff Terraces for something to keep the pies hot.",
-   "Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
-  ],
-  "city": true
- },
- "chtrolley": {
-  "name": "Dot Sprocket, inventor (aged nine)",
-  "where": "The Hammer Yards",
-  "steps": [
-   "Catch Trundle the tea trolley. It was last seen by the big hammer in the Hammer Yards.",
-   "Trundle has gone to the Steam Market. Follow the smell of tea.",
-   "Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge."
-  ],
-  "city": true
- },
- "chcrane": {
-  "name": "Hob the crane driver",
-  "where": "The Hammer Yards",
-  "steps": [
-   "Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Barnaby Nut, in the Steam Market).",
-   "Take everything back to Hob, by the cranes in the Hammer Yards."
-  ],
-  "city": true
- },
- "chknock": {
-  "name": "Wick the lamplighter",
-  "where": "Wick's Lamp Room",
-  "steps": [
-   "Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge).",
-   "Look at the tall pipes on the third ledge of the Cliff Terraces, on the right."
-  ],
-  "city": true
- },
- "chhen": {
-  "name": "Under-foreman Crisp",
-  "where": "The Hammer Yards",
-  "steps": [
-   "Look in the Whistle House, over the bridge from the big hammer.",
-   "Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces).",
-   "Tell Brenda. She's in the Whistle House, in the Hammer Yards."
-  ],
-  "city": true
- },
  "csthief": {
   "name": "Choden the hat-maker",
   "where": "The Market Steps",
@@ -904,55 +857,45 @@
   ],
   "city": true
  },
- "smspoon": {
-  "name": "Pouri the trader",
-  "where": "The Grand Bazaar",
+ "hgpumpkin": {
+  "name": "Mrs Marrable",
+  "where": "The Haggle",
   "steps": [
-   "Swap the wooden spoon. Somebody by the tents at the Caravan Gate feeds forty drivers, and they ate her ladle.",
-   "Swap the dates. The old paper maker (Observatory Quarter, bottom left) forgets to eat.",
-   "Swap the paper. Somebody in the Lanes of the Wind Towers has been writing on her walls.",
-   "Swap the cushion. A camel driver by the trough at the Caravan Gate has been sitting down for eleven days.",
-   "Swap the bell for a copper kettle. The coppersmith is in the Grand Bazaar, at the right-hand end of the covered lane."
+   "Look for clues in Mrs Marrable's garden, at the top of Tumble Lane.",
+   "Ask who saw or heard something: Ivy, by Tumble Lane in Cobblers' Row, and Perkin, on the jetty past the bridge at Duckpaddle Wharf.",
+   "Look at the end of Tumble Lane, where it meets the river, and work out what happened.",
+   "Follow the river to the far end of Duckpaddle Wharf. Look by the wobbly bridge."
   ],
   "city": true
  },
- "smshadow": {
-  "name": "Mahvash, Mistress of the Stars",
-  "where": "Inside the Observatory",
+ "hgswap": {
+  "name": "Tuppence",
+  "where": "The Haggle",
   "steps": [
-   "Look for the riddle on the great sundial, outside the observatory.",
-   "Ask somebody who follows the shade all day long. He sits in the big courtyard, in the Lanes of the Wind Towers.",
-   "Start in the middle of the Grand Bazaar, where the four lanes meet. Go north, up to the gate, and look by the towers.",
-   "Take the box up to the star terrace (Observatory Quarter, top right)."
+   "Swap the button. Nettie Plank the bargee is on the quay at Duckpaddle Wharf, holding her trousers up.",
+   "Swap the rope. Alby's on the green in the Haggle, and his goat keeps wandering off.",
+   "Swap the cheese. Old Wilf minds the bridge at Duckpaddle Wharf, and he's missed his lunch.",
+   "Swap the boathook. Miss Rusk's scrapyard is on the north side of Duckpaddle Wharf, the round house with the thatched roof.",
+   "Take the hammer to the clock tower, in the square in the Haggle."
   ],
   "city": true
  },
- "smwater": {
-  "name": "Darya, who sells water",
-  "where": "The Caravan Gate",
+ "twbells": {
+  "name": "Bellamy Brine, bell-tuner",
+  "where": "The Stilt Rows",
   "steps": [
-   "Look at the jars in the water house (the Caravan Gate, on the left, with two wind towers).",
-   "Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes).",
-   "Go back to the jars in the water house, and work it out."
+   "Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge.",
+   "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge.",
+   "Play the Goodnight Tune. The words are on the wall of the Bell Room."
   ],
   "city": true
  },
- "smcamel": {
-  "name": "Hamid, the proudest boy in Sunmarch",
-  "where": "The Caravan Gate",
+ "twpost": {
+  "name": "Limpet",
+  "where": "The Stilt Rows",
   "steps": [
-   "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
-   "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid.",
-   "Take Pudding to the camel judge, in front of the tents."
-  ],
-  "city": true
- },
- "smthing": {
-  "name": "Mistress Farzaneh, who teaches numbers",
-  "where": "The School of the Missing Thing",
-  "steps": [
-   "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
-   "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
+   "Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in).",
+   "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
   ],
   "city": true
  }

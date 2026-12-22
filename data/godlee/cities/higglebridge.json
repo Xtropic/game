@@ -1,0 +1,107 @@
+{
+ "id": "higglebridge",
+ "name": "Higglebridge",
+ "land": "puddlebrook",
+ "maps": [
+  "gl-hg-haggle",
+  "gl-hg-wharf"
+ ],
+ "rooms": [
+  "gl-in-higglebridge-pies",
+  "gl-in-higglebridge-snails",
+  "gl-in-higglebridge-clock",
+  "gl-in-higglebridge-weigh",
+  "gl-in-higglebridge-candles",
+  "gl-in-higglebridge-cheese",
+  "gl-in-higglebridge-twins",
+  "gl-in-higglebridge-mill",
+  "gl-in-higglebridge-barge",
+  "gl-in-higglebridge-scrap",
+  "gl-in-higglebridge-ducks",
+  "gl-in-higglebridge-paint",
+  "gl-in-higglebridge-rope"
+ ],
+ "hats": [
+  {
+   "id": "hg-teapot",
+   "name": "A knitted teapot hat, with a spout",
+   "from": "Higglebridge, the Haggle, behind Pudding Lane"
+  }
+ ],
+ "quests": [
+  {
+   "id": "hgpumpkin",
+   "name": "Who took Big Maureen?",
+   "giver": "higglebridge-marrable",
+   "steps": [
+    "Look for clues in Mrs Marrable's garden, at the top of Tumble Lane.",
+    "Ask who saw or heard something: Ivy, by Tumble Lane in Cobblers' Row, and Perkin, on the jetty past the bridge at Duckpaddle Wharf.",
+    "Look at the end of Tumble Lane, where it meets the river, and work out what happened.",
+    "Follow the river to the far end of Duckpaddle Wharf. Look by the wobbly bridge."
+   ]
+  },
+  {
+   "id": "hgswap",
+   "name": "A button for a clock",
+   "giver": "higglebridge-tuppence",
+   "steps": [
+    "Swap the button. Nettie Plank the bargee is on the quay at Duckpaddle Wharf, holding her trousers up.",
+    "Swap the rope. Alby's on the green in the Haggle, and his goat keeps wandering off.",
+    "Swap the cheese. Old Wilf minds the bridge at Duckpaddle Wharf, and he's missed his lunch.",
+    "Swap the boathook. Miss Rusk's scrapyard is on the north side of Duckpaddle Wharf, the round house with the thatched roof.",
+    "Take the hammer to the clock tower, in the square in the Haggle."
+   ]
+  }
+ ],
+ "finds": [
+  "found.higglebridge.sock",
+  "hat.hg-teapot",
+  "found.higglebridge.garden",
+  "found.higglebridge.hedge",
+  "found.higglebridge.weed",
+  "found.higglebridge.alley",
+  "found.higglebridge.yard",
+  "found.higglebridge.cellar",
+  "found.higglebridge.scales",
+  "found.higglebridge.jetty",
+  "found.higglebridge.island",
+  "found.higglebridge.millrace",
+  "found.higglebridge.backgarden",
+  "found.higglebridge.underbridge",
+  "found.higglebridge.lastlane",
+  "found.higglebridge.scrapheap"
+ ],
+ "people": [
+  "higglebridge-mayor",
+  "higglebridge-tuppence",
+  "higglebridge-marrable",
+  "higglebridge-goatherd",
+  "higglebridge-goat",
+  "higglebridge-gent",
+  "higglebridge-gran",
+  "higglebridge-twin1",
+  "higglebridge-twin2",
+  "higglebridge-lodger",
+  "higglebridge-pies",
+  "higglebridge-snail",
+  "higglebridge-weigher",
+  "higglebridge-candle",
+  "higglebridge-cheese",
+  "higglebridge-bargee",
+  "higglebridge-bridge",
+  "higglebridge-angler",
+  "higglebridge-nan",
+  "higglebridge-porter",
+  "higglebridge-child",
+  "higglebridge-swan",
+  "higglebridge-miller",
+  "higglebridge-bargekid",
+  "higglebridge-scrap",
+  "higglebridge-ducks",
+  "higglebridge-paint",
+  "higglebridge-rope"
+ ],
+ "from": [
+  "gl-brookside"
+ ]
+}

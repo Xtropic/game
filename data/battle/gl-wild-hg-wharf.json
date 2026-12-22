@@ -1,0 +1,112 @@
+{
+ "id": "gl-wild-hg-wharf",
+ "name": "Wild critters: pond hoppers and a market thornpup",
+ "backdrop": "marsh",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Pond hopper",
+   "look": "gl-newt",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.splash"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 4,
+   "species": "fen-wadeskin",
+   "temperament": "gentle"
+  },
+  {
+   "id": "w2",
+   "name": "Market thornpup",
+   "look": "gl-market-thornpup",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "pounce",
+    "nip"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 4,
+   "species": "market-reedcat",
+   "temperament": "curious"
+  },
+  {
+   "id": "w3",
+   "name": "Pond hopper",
+   "look": "gl-newt",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip",
+    "c.splash"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 30,
+   "kith": true,
+   "level": 4,
+   "species": "fen-wadeskin",
+   "temperament": "gentle"
+  }
+ ]
+}
