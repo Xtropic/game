@@ -16,7 +16,7 @@ FOLK = {k.replace("_", "-"): v for k, v in dict(  # one figure each: nobody here
     eg_drips=dict(of="rc-beachkid", hue=80, light=.9, h=1.35), eg_tubekid=dict(of="fen", hue=-30, light=.85, h=1.45), eg_shep=dict(of="rc-nell", hue=20), eg_backs=dict(of="doldrum", hue=20, light=.8), eg_chief=dict(of="rc-tam", hue=0, light=.85),
     eg_hallcook=dict(of="rc-hetty", hue=-40, light=.9, h=1.2), eg_wooler=dict(of="rc-sonam", hue=-25, light=.9), eg_smith=dict(of="rc-founder", hue=-15, light=.8), eg_ylva=dict(of="rc-hesketh", hue=-60, light=.85), eg_bunker=dict(of="rc-gale", hue=170, light=.9),
     # Steamrift: blues, greens and yellows
-    eg_una=dict(of="rc-moss", hue=150, hair="d8a048", long=.3, new=True, bare=True, wear=[("wool", "3a86a8")], battle=True), eg_runa=dict(of="rc-lhamo", hue=190, light=1.2), eg_welcome=dict(of="rc-kaveh", hue=180, light=1.1), eg_rift=dict(of="greysailor", hue=-60), eg_bunstall=dict(of="tidewhistler1", hue=0, light=1.05),
+    eg_una=dict(of="rc-moss", hue=150, hair="d8a048", long=.3, new=True, bare=True, pale="4a90b0", wear=[("band", "d05a3c")], battle=True), eg_runa=dict(of="rc-lhamo", hue=190, light=1.2), eg_welcome=dict(of="rc-kaveh", hue=180, light=1.1), eg_rift=dict(of="greysailor", hue=-60), eg_bunstall=dict(of="tidewhistler1", hue=0, light=1.05),
     eg_bunkid=dict(of="rc-mo", hue=60, h=1.1), eg_washer=dict(of="rc-herder", hue=190, skin=150), eg_bather=dict(of="rc-tenzin", hue=160), eg_colours=dict(of="rc-peg", hue=60), eg_pipes=dict(of="riveter", hue=-30), eg_steamkid=dict(of="kid", hue=60, head=.42),
     eg_lostash=dict(of="rc-clem", hue=20, light=.8, new=True, bare=True, wear=[("basket", "b08a50")]), eg_mudder=dict(of="rc-oona", hue=-150), eg_bunner=dict(of="baker", hue=190), eg_bathkeep=dict(of="tidewhistler2", hue=0, light=1.05), eg_duckman=dict(of="fisher", hue=150, new=True, bare=True, hair="5a86a8"), eg_green=dict(of="rc-roya", hue=110),
     eg_spout=dict(made="geyser", h=9), eg_ram=dict(of="cs-goat", hue=0, light=.7, head=0, h=1.2), eg_chest=dict(of="cs-chest")).items()}
@@ -109,15 +109,16 @@ def ashfell(C):
     h = houses(m)
     h(LONG + "|hue=-12", 21, 11, 6, deep=5, room="hall")
     h(TA, 4, 7, 4, room="wool"); h(LONG + "|wall=b8b0a4,roof=a0a070", 10, 7, 3, knock=["*A drying shed. Four hundred fish look at Lee. Lee shuts the door."]); h(TB + "|wall=c8c0b4", 14, 7, 4, knock=["*A deep voice says, \"We gave at the last eruption.\""])
-    h(TB + "|roof=b0a078", 32, 8, 4, room="ylva"); h(TA + "|hue=-20,wall=c0b8ac", 37, 8, 4, knock=["*Somebody is telling somebody else to wipe their feet. Somebody else says it's a TURF house. It's MADE of mud."])
+    h(TB + "|roof=b0a078", 32, 8, 4, room="ylva"); h(TA + "|hue=8,wall=b8b0a4,roof=a89868", 37, 8, 4, knock=["*Somebody is telling somebody else to wipe their feet. Somebody else says it's a TURF house. It's MADE of mud."])
     h(FARM + "|wall=b4b0ac", 5, 13, 4, knock=["*A sign says: BEWARE OF THE CAT. The cat is asleep on the sign."]); h(BARN + "|wall=a8a4a0", 10, 13, 3, knock=["*Small and stony and full of soot. A brush comes out of the chimney, waves, and goes back in."]); h(TA + "|roof=a8b080", 13, 13, 4, knock=["*Three people inside are being very quiet, so that whoever is knocking goes away."])
     h(LONG + "|wall=a8a098,roof=8c8c68,hue=-20", 33, 14, 6, deep=5, room="forge"); h(BARN, 41, 14, 4, knock=["*A tiny window opens. A tiny hand gives Lee a tiny turnip. The tiny window shuts."])
     h(BARN + "|wall=c8c0b0", 12, 23, 3, knock=["*The hay loft. Something in it says \"baa\". Something else says \"SHH\"."]); h(LONG + "|roof=98a068", 17, 23, 5, room="bunk"); h(TB + "|hue=15", 26, 23, 4, knock=["*Lee knocks. The whole roof goes \"baa\". There's a sheep up there, eating the house."])
     h(FARM + "|wall=c4c0ba", 7, 30, 4, knock=["*Somebody inside is snoring in time with somebody next door."]); h(TA + "|hue=10,roof=b8a880", 14, 30, 4, knock=["*Somebody next door is snoring in time with somebody over there."]); h(LONG + "|hue=20", 20, 30, 3, knock=["*Peat, stacked to the roof. It's very old squashed plants, dried out, and it burns slow and warm."])
     h(LONG + "|hue=-25,wall=c4bcb0", 30, 30, 5, deep=4, knock=["*A sign says: LAVA TUBE LAMPS FOR HIRE. Under it: OUT OF LAMPS. Under that: IT'S NOT FAR, YOU'LL BE FINE."])
     yards(m, (8, 5, 9, 7), (13, 5, 13, 7), (18, 6, 18, 7), (4, 10, 17, 10), (36, 6, 36, 8), (27, 8, 28, 12), (20, 9, 20, 12), (39, 11, 40, 14), (31, 10, 32, 13), (15, 21, 16, 24), (22, 21, 22, 23), (25, 21, 25, 23), (30, 21, 31, 24), (11, 28, 11, 30), (18, 27, 19, 30), (23, 27, 24, 30), (35, 27, 36, 30), (29, 27, 29, 30), (20, 12, 27, 12))
+    m.prop("made/shopsign:anvil", 38, 15, .9); m.prop("made/shopsign:shield", 22, 12, .9); m.prop("made/shopsign:game", 36, 8, .9)
     # the long fire, seats and stalls round it
-    m.rect(21, 15, 26, 15, "F"); m.covered += [[x, 15] for x in range(21, 27)]; m.flat("made/longfire", 20.7, 15, 6.6); m.prop(COAL + "|hue=-20", 27, 13, 2.1, solid=2); m.prop(POTS + "|hue=-15", 19, 18, 2.1, solid=2); m.prop("made/barrels", 27, 18, 1.8)
+    m.rect(21, 15, 26, 15, "F"); m.covered += [[x, 15] for x in range(21, 27)]; m.flat("made/longfire", 20.7, 15, 6.6); m.prop(COAL + "|hue=12", 27, 13, 2.1, solid=2); m.prop(POTS + "|hue=-15", 19, 18, 2.1, solid=2); m.prop("made/barrels", 27, 18, 1.8)
     # the sheepfold: a pen with one gate, and a hay heap
     m.rect(4, 18, 10, 18, "f"); m.rect(10, 19, 10, 22, "f"); m.rect(4, 19, 4, 22, "f"); m.rect(5, 22, 6, 22, "f"); m.rect(8, 22, 9, 22, "f"); m.prop("made/haystack", 5, 19, 1.5, solid=1); m.prop("made/haystack", 9, 20, 1.5, solid=1); [m.prop("made/sheep:" + c, x, y, 1.2, solid=1) for x, y, c in ((7, 19, "f0ece0"), (5, 21, "6a5a4c"), (9, 21, "f0ece0"))]; m.rect(3, 17, 10, 17, "R")
     # the smoke yard: fish racks and barrels, with a low wall round it
@@ -134,7 +135,7 @@ def ashfell(C):
     C.room("bunk", "The Shepherds' Bunkhouse", ["b_b_b_b", "_______", "_______", "___t__k", "_______"], rest=True, tables=["mug"], things=[("made/rug:4a5a6a", 1.6, 2, 3.8), ("made/firewood", 0, 3, 1.1, 1)])
 
     P = C.person
-    P("gate", AF, 43, 17, "eg-gate", "Orm, who guards the gate", [sw(C, "gate", ["Welcome to Ashfell! Steamrifts are allowed in now. I've been practising. \"Hello.\" See? Didn't hurt a bit."], ["Halt! Are you a Steamrift?", "L:No, I'm Lee.", "Good. I've got a list of what to do about Steamrifts. I've lost it. It just said FROWN."]),
+    P("gate", AF, 43, 17, "eg-gate", "Orm, who guards the gate", [sw(C, "gate", flag="glDebateDone", after=["Welcome to Ashfell! Steamrifts are allowed in now. I've been practising. \"Hello.\" See? Didn't hurt a bit."], before=["Halt! Are you a Steamrift?", "L:No, I'm Lee.", "Good. I've got a list of what to do about Steamrifts. I've lost it. It just said FROWN."]),
       "Clan hall's straight on. The lava tube is down at the bottom, on the right."])
     P("teller", AF, 21, 16, "eg-teller", "Old Hallgrim, who tends the Long Fire", [now(C, "teller", ["AHHH-CHOO! *The Long Fire goes out in the middle. He lights it again.* That's nine times today. These grey sneezes."], ["Everybody's come to stand by my fire. The big spring's gone cold, and they're frightened. I'm not. Well. I'm holding a poker."]), "This fire's been burning for a hundred years.", "L:The same fire?", "I went to bed ONCE. We don't talk about it.",
       "In the old days every hall had a long fire down the middle. Everyone sat along both sides, so nobody had the worst seat."])
@@ -144,13 +145,13 @@ def ashfell(C):
     P("lava2", AF, 4, 15, "eg-lava2", "Tinna", ["He says the floor is lava. But it's COLD lava. So I'm allowed to stand on it.", "I've explained this to him. He just jumps about."], warm=True)
     P("moss", AF, 16, 9, "eg-moss", "Solveig, who looks after the moss", [tide(C, "moss", ["Something big has been standing on my moss, up by the lava. Square feet. And grey dust in every footprint. I don't like it."], ["So it was that grey drill, all along! Look at the state of my moss. I've put up a little sign. It says SORRY, MOSS."], ["There's grey dust on the wind again. From the east. I've put a blanket over the moss."], ["Come and see! New moss, right on the edge of the old drill hole. It's as big as your thumbnail. It's not scared of ANYTHING."], "glVent"),
       "Mind the rest of it! It's one of the first things to grow on new lava. But it's slow. One footprint can take years and years to mend.", "*Charlee lifts up all his paws. He can only manage three."])
-    P("ledger", AF, 31, 11, "eg-ledger", "Uncle Thorbjorn", [sw(C, "ledger", ["I went to a Steamrift birthday party on Tuesday. They sang. I had cake. I'm keeping very calm about it."], ["I haven't spoken to my cousin for a month, because he's a Steamrift.", "He lives a long way off. Four minutes' walk.", "...I do miss his soup."])])
+    P("ledger", AF, 31, 11, "eg-ledger", "Uncle Thorbjorn", [sw(C, "ledger", ["I went to a Steamrift birthday party on Tuesday. They sang. I had cake. I'm keeping very calm about it."], [C.G["iff"]({"flag": "glDebateDone"}, C.lines("emberglen-ledger", ["We shook hands! Me and my cousin! First time in a month. He's got very soft hands. He puts it down to the mud."]), C.lines("emberglen-ledger", ["I haven't spoken to my cousin for a month, because he's a Steamrift.", "He lives a long way off. Four minutes' walk.", "...I do miss his soup."]))])])
     P("tubekid", AF, 41, 31, "eg-tubekid", "Dag, who knows the tube", ["That's no ordinary cave. It's a lava TUBE. A river of lava went along here once, and its skin went hard, like the top of a custard.", "Then all the runny stuff drained away, and left a tunnel. It goes right under the town!", "Say something. It echoes.", "L:HELLO!", "*HELLO... Hello... hello... woof.", "*Charlee looks behind him."])
     P("shep", AF, 7, 24, "eg-shep", "Thora the shepherd", [now(C, "shep", ["Choo! Sorry. Grey sniffles. I'd take the lot of them up the hill, but I just want to sit down."], ["Biscuit won't come out from behind the hay. He KNOWS. Something's wrong with the ground."]), "Sheep like to follow. Goats like to go first. So I've got one goat, Biscuit, and he's in charge of ninety sheep.", "Where he goes, they all go. Last week he went to the bakery."])
     P("ram", AF, 7, 20, "eg-ram", "Biscuit", ["*Biscuit looks at Lee as if Lee is late.", "*He looks at the sky. He looks at Charlee. He sighs through his nose."], warm=True)
     P("backs", AF, 13, 26, "eg-backs", "Hild, who came here to think", ["This lane's called the Backs, because it's all backs.", "I come here to think. Then somebody comes round the corner and says \"What are you thinking about?\"", "L:What are you thinking about?", "THERE it is."])
     P("chief", "in:hall", 3, 1, "eg-chief", "Ulf the hall-keeper", ["This is the clan hall. Mind the shield. Mind the other shield. Mind the... yes. That one.", "The walls are two metres of turf and stone. You could shout in here and the sheep outside wouldn't look up.", "*Lee shouts. Outside, very faintly, a sheep says \"What?\" It might have said \"baa\"."])
-    P("hallcook", "in:hall", 2, 5, "eg-hallcook", "Asa, who's stirring the pot", ["Lamb soup. My job is stirring. I've been promoted. I used to be Not Touching."], warm=True)
+    P("hallcook", "in:hall", 2, 5, "eg-hallcook", "Asa, who counts the spoons", ["It's lamb soup tonight. My job is Counting Spoons. I've been promoted. I used to be Not Touching."], warm=True)
     P("wooler", "in:wool", 3, 1, "eg-wooler", "Bera the wool-spinner", ["Our sheep wear two coats at once. A long shiny one on top that keeps off the rain, and a soft fluffy one underneath that keeps in the warm.", "Spin them together, and you've got a jumper you could wear in a snowstorm.", "L:Don't the sheep mind?", "They're delighted. YOU try wearing two coats in July."])
     P("smith", "in:forge", 4, 3, "eg-smith", "Big Helga the smith", ["Look at the colour of the iron. Red's hot. Orange is hotter. Yellow's hotter still. The colour tells you when to hit it.", "The bellows blow air on the fire. Fire needs air to burn. More air, more hot.", "*CLANG. Charlee goes and stands outside. CLANG. Charlee goes and stands further outside."])
     P("ylva", "in:ylva", 1, 2, "eg-ylva", "Granny Ylva", ["Sit down, sit down. Not there, that's my thinking chair. Not there, that's my OTHER thinking chair."])
@@ -177,7 +178,7 @@ def steamrift(C):
     m.rect(4, 17, 19, 19, ":"); lane(m, ".", 2, (3, 25), (23, 25)); lane(m, ".", 1, (10, 19), (10, 25)); lane(m, ".", 1, (3, 17), (3, 25)); lane(m, ".", 1, (20, 17), (20, 25))
     lane(m, ".", 1, (8, 26), (8, 31), (22, 31), (22, 26)); m.rect(10, 30, 13, 31, "o"); m.rect(11, 29, 12, 29, "o"); lane(m, ".", 1, (8, 31), (3, 31), (3, 28))
     lane(m, ".", 2, (26, 5), (44, 5)); lane(m, ".", 2, (26, 6), (26, 12)); lane(m, ".", 2, (43, 6), (43, 12))
-    m.rect(26, 12, 44, 22, "%"); m.rect(30, 22, 41, 22, ","); [m.rect(26, y, 44, y + 1, "_") for y in (12, 16, 20)]; [m.rect(x, y, x + 1, y + 1, "_") for x, y in ((26, 14), (32, 14), (43, 14), (28, 18), (39, 18))]; [m.rect(x, 12, x + 1, 22, "_") for x in (43,)]
+    m.rect(26, 12, 44, 22, "_"); m.rect(30, 22, 41, 22, ","); [m.rect(26, y, 44, y + 1, "_") for y in (12, 16, 20)]; [m.rect(x, y, x + 1, y + 1, "_") for x, y in ((26, 14), (32, 14), (43, 14), (28, 18), (39, 18))]; [m.rect(x, 12, x + 1, 22, "_") for x in (43,)]
     lane(m, ".", 2, (27, 25), (28, 28), (44, 28)); lane(m, ".", 1, (28, 22), (28, 25)); lane(m, ".", 2, (43, 22), (43, 28))
     for y0, y1 in ((5, 6), (14, 15), (25, 26)):                                                    # three bridges over the rift
         for y in range(y0, y1 + 1):
@@ -194,6 +195,7 @@ def steamrift(C):
     h(LONG + "|wall=e0e8f4,roof=b8c090", 29, 4, 4, room="hut"); h(TB + "|hue=180,wall=f0e8d0", 40, 4, 4, knock=["*A sign says: WE LIVE NEXT TO A GEYSER. YES, WE KNOW. YES, IT'S LOUD. YES, WE LIKE IT."])
     h(TB + "|hue=165,wall=e6f0f0", 27, 11, 3, knock=["*A very small, very steamy, very hot house. Every window is open. Every window has somebody's feet sticking out of it."]); h(TA + "|hue=60,wall=f4ecd4", 39, 11, 4, knock=["*The queue for the baths starts here. There's nobody in it. A sign says: YOU ARE SECOND."])
     h(LONG + "|roof=a0d8b8,wall=dcf4e6,hue=120", 31, 27, 5, deep=4, room="green"); h(TB + "|hue=215,wall=e6e0f0", 38, 27, 4, knock=["*It's warm, it's steamy and it smells of cabbage. It's the house, or it's the person. Lee doesn't ask."])
+    m.prop("made/shopsign:towel", 36, 12, .9); m.prop("made/shopsign:bun", 14, 13, .9) if m.g[13][14] in ",." else None; m.prop("made/chairs", 33, 4, 2.6, solid=0)
     # hot pools, set like bricks, with boardwalks between them
     for x, y, w in ((29, 14, 3), (35, 14, 3), (39, 14, 3), (31, 18, 3), (35, 18, 3), (41, 18, 2)): pool(m, x, y, w)
     pool(m, 35, 2, 4); pool(m, 6, 8, 3); pool(m, 16, 8, 3, 1); pool(m, 5, 21, 2, 1)
@@ -201,10 +203,10 @@ def steamrift(C):
  
     # bun square: ovens in the ground, stalls and barrels
     for x, y, p in ((5, 18, BUNS + "|hue=190"), (8, 18, BASKET + "|hue=150"), (12, 18, POTS + "|hue=200,flip=1"), (17, 18, BASKET + "|hue=60,flip=1")): m.prop(p, x, y, 2.1, solid=2)
-    m.prop("made/vat:8a7a68", 15, 17, 1.8, solid=2); m.prop("made/barrels", 18, 7, 1.8); m.prop("made/crates", 5, 10, 2); 
+    m.prop("made/crates", 15, 17, 2); m.prop("made/barrels", 18, 7, 1.8); m.prop("made/crates", 5, 10, 2); 
     m.prop("made/barrels", 32, 23, 1.8); m.prop("clanghammer/boiler|hue=160", 11, 9, 1.4, solid=1); m.prop("clanghammer/boiler|hue=190", 38, 23, 1.4, solid=1)
     # the mud pots, in a hollow of their own
-    lane(m, ".", 1, (37, 29), (37, 31), (29, 31)); m.rect(29, 32, 35, 32, "."); [m.prop("made/vat:" + c, x, 32, 2) for x, c in ((29, "7a6a58"), (32, "9a8a78"))]
+    lane(m, ".", 1, (37, 29), (37, 31), (29, 31)); m.rect(29, 32, 35, 32, "."); [pool(m, x, 32, 2, 1, "mudpot") for x in (29, 32)]
     for x, y, i in ((7, 9, 31), (14.6, 10, 32), (28, 9, 33), (32.2, 32.4, 34), (14, 22, 35)): m.hang(f"made/washing:{i}", x, y, 4.8, 1.9)
     for x, y in ((14, 10), (4, 20), (18, 20), (30, 24), (40, 6), (29, 7), (9, 7), (37, 24)): m.prop("made/planter", x, y, 1)
     for x, y in ((2, 13), (20, 13), (27, 13), (9, 27), (27, 24), (45, 13), (19, 27), (35, 6), (30, 29)): m.prop("made/lantern", x, y, 1) if m.g[y][x] in ",.:_" else None
@@ -234,8 +236,8 @@ def steamrift(C):
     P("bunner", "in:buns", 5, 1, "eg-bunner", "Bolli's sister Svana", ["He's the chief. I'm the one who can actually bake.", "The buns stay down in the warm for a whole day. Slow and gentle. If you hurry a bun, it sulks."])
     P("bathkeep", "in:baths", 7, 1, "eg-bathkeep", "Idunn, keeper of the baths", [now(C, "bathkeep", ["No sneezing in the pools, please. ...Ah... CHOO. Oh, bother. That was me."], ["Everybody OUT! The water's going cold! Walk, don't run! ...All right, you can run."]), "Rule one: wash first. Rule two: no running. Rule three: no geese.", "L:Why no geese?", "*She points to a dent in the wall. She doesn't say anything else.", {"heal": True}, "*Lee puts his feet in. Aaaaah. Everyone feels a great deal better."])
     P("duckman", "in:baths", 4, 3, "eg-duckman", "Grandpa Ketill and his stone", ["Watch this, watch this. It's a rock. A real rock. And... plop. It FLOATS!", "It's pumice. It came out of a volcano, all frothy, and it went hard with the bubbles still in. I've been doing this trick for sixty years."])
-    P("green", "in:green", 5, 3, "eg-green", "Freydis the gardener", ["It's freezing outside, and look: tomatoes! We run the hot spring water under the beds, so the roots think it's summer.", "I grew a banana last year. ONE. We had a party for it."])
-    C.thing("chart", "in:hut", 1, 1, "Una's wall of drawings", ["*The whole wall is covered in drawings of the same pool of water. Under every one it says NOT YET.", "*There are three hundred and six of them. The last one just says ZZZZ."])
+    P("green", "in:green", 5, 3, "eg-green", "Freydis the gardener", ["It's freezing outside, and look: tomato plants! We run the hot spring water under the beds, so the roots think it's summer.", "I grew a banana last year. ONE. We had a party for it."])
+    C.thing("chart", "in:hut", 1, 1, "Una's drawings", ["*A heap of drawings, all of the same pool of water. Under every one it says NOT YET.", "*There are three hundred and six of them. The last one just says ZZZZ."])
     C.shop("gl-skyr", "bathkeep", "The Bath House counter", "Towels are free. Coming back with them is the difficult bit.", [["skyr", 10], ["ashcake", 7], ["salve", 14], ["willowbark", 10], ["gl-pumice", 55]], "Idunn sells skyr, hot-spring eggs, and stones that float.")
     C.board("board2", SR, 8, 16, ["*NOTICE: Whoever is putting washing powder in the hot pools: the bubbles have reached the school. Please stop.", "*LOST: my place in the queue.", "*WANTED: somebody to remember where the buns are. Good pay. Bring a spade."])
 
@@ -243,7 +245,7 @@ def steamrift(C):
     C.find("cap", "in:baths", 0, 5, "*A frilly bath cap is hanging on a hook. It has a duck on it. The label says LOST PROPERTY, 9 YEARS. It's a baby's size.", "hat.eg-shower")
     C.find("rocks", SR, 3, 28, "*The dead end past the lava tube. Nobody comes here except the steam. And a chest, which is nice and warm to sit on.", 45, "eg-chest", "A warm chest")
     C.find("nook", SR, 44, 21, "*In the last corner of the boardwalk, tied under a plank to keep it warm: a purse. A label says: BIRTHDAY MONEY. DO NOT SPEND ON BUNS.", 30)
-    C.find("behindbath", SR, 28, 8, "*Round the back of the baths, where the steam comes out, there's an egg in a sock. It's perfectly boiled.", "ashcake")
+    C.find("behindbath", SR, 30, 9, "*Round the back of the baths, where the steam comes out, there's an egg in a sock. It's perfectly boiled.", "ashcake")
     C.find("terrace", SR, 34, 2, "*Right behind Old Grumbler, where no sensible person would stand: a chest. The lid is dented. Quite a lot has landed on it.", 50, "eg-chest", "A dented chest")
     C.find("buried", SR, 19, 19, "*A soft patch in Bun Square. Charlee digs. It isn't a bun. It's a jar of coins, with a note. DEAR ME. HERE IS WHERE I PUT IT. LOVE, ME.", 35)
     C.find("tomato", "in:green", 0, 3, "*Between the tomatoes there's a pot of honey salve with a tiny flag in it. The flag says: NOT A TOMATO.", "salve")
@@ -288,6 +290,20 @@ def art(A):
             for _i in range(int(5 * w)): x, y, z = r.uniform(.2, .8) * W * k, r.uniform(.1, .6) * H * k, r.uniform(.14, .34) * k; sd.ellipse((x - z * 1.4, y - z * .7, x + z * 1.4, y + z * .7), fill=(255, 255, 255, 46))
             im.alpha_composite(st.filter(ImageFilter.GaussianBlur(k * .12)))
         draw.__name__ = f"hotspring{w}{h}"; thing(w + .5, h + .35)(draw)
+    def mud(im, d, k, _="1"):  # a pot of hot mud, going blup
+        W, H = 2.5, 1.35; r = np.random.default_rng(3)
+        for f, c in ((1.0, (120, 106, 92)), (.9, (150, 134, 116)), (.78, (128, 112, 96)), (.6, (142, 126, 108))):
+            lay = Image.new("RGBA", im.size, c + (0,)); ImageDraw.Draw(lay).polygon(blob(W / 2 * k, H / 2 * k, W / 2 * k * .97 * f, H / 2 * k * .95 * f, 5), fill=c + (255,)); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .02)))
+        q = ImageDraw.Draw(im)
+        for _i in range(9): a, f, z = r.uniform(0, 6.28), r.uniform(.1, .62), r.uniform(.07, .17) * k; x, y = W / 2 * k + math.cos(a) * W / 2 * k * f, H / 2 * k + math.sin(a) * H / 2 * k * f; q.ellipse((x - z, y - z * .7, x + z, y + z * .7), fill=(166, 150, 130), outline=(92, 80, 68), width=5); q.arc((x - z * .7, y - z * .5, x + z * .2, y + z * .2), 180, 280, fill=(222, 210, 192), width=5)
+    mud.__name__ = "mudpot21"; thing(2.5, 1.35)(mud)
+    def lava(W, H, name):
+        def draw(im, d, k, _="1"):  # crusted black on top, and glowing underneath
+            r = np.random.default_rng(int(W * 7)); lay = Image.new("RGBA", im.size, (255, 92, 20, 0)); ImageDraw.Draw(lay).polygon(blob(W / 2 * k, H / 2 * k, W * .47 * k, H * .45 * k, 2), fill=(255, 104, 26, 255)); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .10))); q = ImageDraw.Draw(im); n = int(W * H * 7)
+            for i in range(n):
+                a, f = i * 2.4, (i / n) ** .5 * .93; x, y, z = W / 2 + math.cos(a) * W * .45 * f, H / 2 + math.sin(a) * H * .42 * f, r.uniform(.17, .27); p = [((x + math.cos(b) * z * r.uniform(.8, 1.15) * 1.25) * k, (y + math.sin(b) * z * r.uniform(.8, 1.15) * .85) * k) for b in np.linspace(0, 6.28, 8)[:-1]]; v = int(r.uniform(34, 58)); q.polygon(p, fill=(v, v - 4, v - 6), outline=(150, 46, 16), width=4)
+        draw.__name__ = name; thing(W, H)(draw)
+    lava(6, 3.6, "lavafield"); lava(1.4, 1.3, "lavavent")
     for wh in ((4, 2), (3, 2), (2, 2), (3, 1), (2, 1)): spring(*wh)
 
     @thing(6.6, 1.5)
@@ -313,6 +329,21 @@ def art(A):
         shade(im, (.08 * k, .04 * k, 1.24 * k, .86 * k), c, lambda m: ([m.ellipse(((x - .17) * k, (y - .15) * k, (x + .17) * k, (y + .15) * k), fill=255) for x, y in pts], m.ellipse((.26 * k, .2 * k, 1.06 * k, .74 * k), fill=255)), .72, 1.08); q = ImageDraw.Draw(im)
         for x, y in pts: q.arc(((x - .12) * k, (y - .1) * k, (x + .12) * k, (y + .1) * k), 200, 340, fill=tuple(int(v * .8) for v in c), width=5)
         shade(im, (0, .26 * k, .4 * k, .72 * k), (62, 52, 50), lambda m: m.ellipse((.05 * k, .3 * k, .34 * k, .68 * k), fill=255)); q = ImageDraw.Draw(im); q.ellipse((.12 * k, .42 * k, .18 * k, .48 * k), fill=(250, 246, 230)); q.ellipse((.28 * k, .3 * k, .44 * k, .4 * k), fill=(62, 52, 50), outline=INK, width=3)
+
+    @thing(3.2, 1.2)
+    def chairs(im, d, k, _="1"):
+        for i, c in enumerate(((176, 126, 74), (150, 100, 60), (186, 140, 86), (140, 96, 58))):
+            x = .1 + i * .78; [d.rectangle(((x + j) * k, .75 * k, (x + j + .07) * k, 1.14 * k), fill=INK) for j in (.03, .46)]; shade(im, (x * k, 0, (x + .6) * k, .7 * k), c, lambda m, x=x: m.rounded_rectangle(((x + .02) * k, .08 * k, (x + .54) * k, .62 * k), 18, fill=255)); shade(im, (x * k, .5 * k, (x + .62) * k, .9 * k), c, lambda m, x=x: m.rounded_rectangle((x * k, .6 * k, (x + .57) * k, .82 * k), 12, fill=255), .7, 1.3); d = ImageDraw.Draw(im)
+
+    @thing(1.0, 1.5)
+    def shopsign(im, d, k, what="towel"):  # a board by a door that shows what's inside
+        for x in (.2, .74): d.rectangle((x * k, .9 * k, (x + .07) * k, 1.45 * k), fill=INK)
+        shade(im, (0, 0, k, 1.1 * k), (206, 168, 112), lambda m: m.rounded_rectangle((.06 * k, .1 * k, .94 * k, .98 * k), 30, fill=255)); q = ImageDraw.Draw(im); dark = (58, 44, 38)
+        if what == "anvil": q.polygon([(.16 * k, .36 * k), (.8 * k, .36 * k), (.8 * k, .5 * k), (.6 * k, .58 * k), (.6 * k, .7 * k), (.72 * k, .82 * k), (.28 * k, .82 * k), (.4 * k, .7 * k), (.4 * k, .58 * k), (.3 * k, .5 * k)], fill=dark)
+        elif what == "shield": q.ellipse((.2 * k, .24 * k, .8 * k, .84 * k), fill=(168, 58, 44), outline=dark, width=10); q.line((.5 * k, .24 * k, .5 * k, .84 * k), fill=(236, 214, 150), width=16); q.line((.2 * k, .54 * k, .8 * k, .54 * k), fill=(236, 214, 150), width=16); q.ellipse((.41 * k, .45 * k, .59 * k, .63 * k), fill=dark)
+        elif what == "bun": q.pieslice((.18 * k, .28 * k, .82 * k, 1.1 * k), 180, 360, fill=(214, 140, 66), outline=dark, width=8); [q.line((x * k, .42 * k, (x + .06) * k, .56 * k), fill=(250, 226, 170), width=9) for x in (.36, .47, .58)]
+        elif what == "game": [q.rectangle(((.2 + i * .15) * k, (.26 + j * .15) * k, (.35 + i * .15) * k, (.41 + j * .15) * k), fill=(dark if (i + j) % 2 else (240, 224, 186))) for i in range(4) for j in range(4)]
+        else: q.ellipse((.18 * k, .52 * k, .82 * k, .84 * k), fill=(72, 160, 190), outline=dark, width=8); [q.arc(((x - .06) * k, .2 * k, (x + .08) * k, .5 * k), 90, 270, fill=(120, 150, 160), width=11) for x in (.36, .52, .68)]
 
     @thing(1.3, 1.8)
     def signpost(im, d, k, _="1"):
@@ -350,9 +381,9 @@ def quests(C):
     C.recruit("una", "Una", "Geyser-watcher", "back", ["r.steam", "r.orders"], "scout", "eg-una", ("scholar", ["wits"], ["grit"]))
     C.person("una", SR, 39, 6, "eg-una", "Una the geyser-watcher", ["Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.", "Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser."])
     up = "eg.up"; sett, run, iff = (C.G[k] for k in ("sett", "run", "iff"))
-    C.G["S"]["egWhoosh"] = [sett(**{up: True}), {"sfx": "burp"}, *C.lines(None, ["*WHOOOOOOOOSH!"]), sett(**{up: False})]
+    C.G["S"]["egWhoosh"] = [sett(**{up: True, "view.up": 4}), {"sfx": "burp"}, *C.lines(None, ["*WHOOOOOOOOSH!"]), sett(**{up: False, "view.up": 0})]
     C.thing("spout", SR, 36, 3, "Old Grumbler, going off", ["*WHOOSH!"], "eg-spout", {"flag": up})
-    C.thing("chairs", SR, 34, 5, "A row of chairs", ["*Somebody has put out nine chairs. There's a goat in the best one.", C.G["choose"]("Sit down and wait for Old Grumbler?", C.G["opt"]("Wait... wait... NOW!", [run("egWhoosh"), *C.lines(None, ["*Everybody claps. Charlee is wet again."])]), C.G["opt"]("Not now", []))], when={"flag": "quest.eggeyser.end"})
+    C.thing("chairs", SR, 34, 4, "A row of chairs", ["*Somebody has put out a row of chairs. There's a goat in the best one.", C.G["choose"]("Sit down and wait for Old Grumbler?", C.G["opt"]("Wait... wait... NOW!", [run("egWhoosh"), *C.lines(None, ["*Everybody claps. Charlee is wet again."])]), C.G["opt"]("Not now", []))], when={"flag": "quest.eggeyser.end"})
     C.quest("eggeyser", "The geyser that couldn't tell the time", "una", ["Shh. That's Old Grumbler. He's a geyser. He goes off, WHOOSH, higher than a house!", "Everybody says he does it whenever he likes. I don't think so. I think he's got a PATTERN. But I fell asleep, and I missed him. Three times.", "Other people must have noticed. Will you ask them what time it was?"],
         [dict(todo="Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell).", parts=[
             dict(who="washer", talk=["Old Grumbler? I'll say! He went off at ONE o'clock. I jumped so high, I landed in my own washing."]),
@@ -360,7 +391,7 @@ def quests(C):
             dict(who="smith", talk=["FOUR o'clock. My hammer was up in the air, and the whole floor went BRRRR. I hit the bucket. It was a good bucket."])]),
          dict(todo="Tell Una the three times: one o'clock, half past two, four o'clock.", who="una", talk=["One o'clock. Half past two. Four o'clock. Hang on. Hang ON.", "*She writes them in the steam on a window. She counts on her fingers. She borrows some of Lee's."],
               ask=("\"One o'clock, half past two, four o'clock. So when's the next one?\"", "Half past five", ["Five o'clock", "Whenever he likes"], ["Half past five! It's an hour and a half, EVERY time!", "L:That's in one minute.", "...THAT'S IN ONE MINUTE! Go and look! Not too close!"], "Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.")),
-         dict(todo="Quick! Go and watch Old Grumbler, by the big pool on the terrace.", at=(SR, 37, 4), look="glint", name="Old Grumbler", talk=["*The pool goes very flat, and very quiet.", "*It goes down a bit, like a breath in.", "*Glup.", {"set": {"eg.up": True}}, "*WHOOOOOOOOOSH! A great white tower of steam and water goes up, and up, and up, and stands there roaring.", "L:HALF PAST FIVE! HE'S ON TIME!", C.G["iff"]({"eq": {"light": "day"}}, C.lines(None, ["*The sun shines through it, and there's a rainbow, right over the town."]), C.lines(None, ["*It's so tall that it seems to be holding up the sky."])), {"sfx": "burp"}, {"set": {"eg.up": False}}, "*Then it all comes down again. Quite a lot of it comes down on Charlee."])],
+         dict(todo="Quick! Go and watch Old Grumbler, by the big pool on the terrace.", at=(SR, 37, 4), look="glint", name="Old Grumbler", talk=["*The pool goes very flat, and very quiet.", "*It goes down a bit, like a breath in.", "*Glup.", {"set": {"eg.up": True, "view.up": 4}}, "*WHOOOOOOOOOSH! A great white tower of steam and water goes up, and up, and up, and stands there roaring.", "L:HALF PAST FIVE! HE'S ON TIME!", C.G["iff"]({"eq": {"light": "day"}}, C.lines(None, ["*The sun shines through it, and there's a rainbow, right over the town."]), C.lines(None, ["*It's so tall that it seems to be holding up the sky."])), {"sfx": "burp"}, {"set": {"eg.up": False, "view.up": 0}}, "*Then it all comes down again. Quite a lot of it comes down on Charlee."])],
         ["He's not grumpy at all. He's PUNCTUAL!", "*She laughs so much that she has to sit down.", "Nobody ever asked him. They just said he couldn't be guessed. Here, have my old watch. I've got a better clock now. It's forty metres tall."], [70, "gl-steamwatch"],
         ["Next one in an hour and a half. EVERYONE'S coming."], yes="I'll ask them", recruit="una",
         join="You've got a sea with tides, up at your lighthouse? They come and go, with a PATTERN? Let me get my boots.", join_later=["If you ever live somewhere with something big to watch, tell me. I'm very good at watching. I'm better at it when I'm awake."])
@@ -370,7 +401,7 @@ def quests(C):
     C.quest("eggame", "The longest game in the world", "ylva", ["See this board? The king sits in the middle. He has to get to the edge, and everyone else has to stop him. People have played it since there were longships.",
         "I'm playing against my friend Runa. We were the spring-keepers, once, she and I. One from each clan. It takes two to turn the great tap, one on each side.", "Then we had a row. She said I'd moved twice. I said she'd EATEN a piece. We both went home cross. That was forty years ago.",
         sw(C, "ylva", ["We still send our moves. But we've never once visited. Neither of us likes to go first."], ["We still send our moves. But neither of us likes to go first. And now the clans aren't speaking, either."]), "The boy who takes them has hurt his toe. Would you take her my move? Tell her: \"Your king is in trouble, you old turnip.\""],
-        [dict(todo="Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)", who="runa", talk=["\"Old turnip\"? She called me a TURNIP? Oh, that's lovely. She's in a good mood.", "*She moves a piece on a board just like Ylva's. Then she frowns.", "Now, my king wants to get out. You've got young eyes. What can you see?", "*Lee looks. To the north there are two black stones. To the east, three. To the south there's one, hiding behind a mug. To the west there's only a biscuit crumb."],
+        [dict(todo="Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)", who="runa", talk=["She called me an old TURNIP? Oh, that's lovely. She's in a good mood.", "*She moves a piece on a board just like Ylva's. Then she frowns.", "Now, my king wants to get out. You've got young eyes. What can you see?", "*Lee looks. To the north there are two black stones. To the east, three. To the south there's one, hiding behind a mug. To the west there's only a biscuit crumb."],
               ask=("Which way should the king go?", "West, past the crumb", ["North, he can squeeze through", "South, behind the mug"], ["West! He's out! He's at the edge! I've... I've WON.", "*She looks at the board for a long time. She doesn't look very happy about it.", "Forty years. And I can't even see her face.", "L:You could. It's four minutes' walk.", "...Is that all it is? I'd need my good shawl. It's on the washing line, by the mud pots."], "*There's a stone in the way there, dear. Even I can see that, and I've got my eyes shut.")),
          dict(todo="Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom).", at=(SR, 35, 32), look="glint", name="A good shawl", talk=["*It's blue, with a black border. Blue for Steamrift. Black for Ashfell. Somebody knitted it a long time ago, and somebody has looked after it ever since."]),
          dict(todo="Take the shawl back to Granny Runa.", who="runa", talk=["She made me this, you know. The winter we were nine. I never told anyone who it was from.", "*She puts it on. She stands up very straight.", "Right. I'm off. Don't help me. I know where I'm going. I've known for forty years."])],
@@ -382,13 +413,14 @@ def quests(C):
     G = C.G; say, iff = G["say"], G["iff"]
     G["S"]["egSent"] = [iff({"flag": "emberglen.done"}, [
         say("grimma", "Ylva and Runa come up every morning now. They turn the tap together, and they tell us both off."), say("bolli", "It's never run better. We've got one pan of buns between two clans. Well. Between Grimma, mostly.")], [
+        iff({"flag": "eg.sent"}, [G["n"]("Both chiefs look at their boots. \"Ylva,\" they say. \"Upper row, in Ashfell. Take a cushion.\"")], [G["sett"](**{"eg.sent": True}),
         say("grimma", "The spring belongs to both clans now. So every morning we meet at the tap. And every morning, nobody knows who turns it."), say("bolli", "There used to be two keepers, one from each side. Ylva, over in Ashfell. Runa, over in Steamrift. Then they had a row about a board game, and went home, and nobody's done it properly since."),
-        say(G["LEE"], "And nobody ever went to ask them?"), say("grimma", "...It's been forty years. It's a bit embarrassing."), say("bolli", "They might talk to you, though. Start with Ylva. Upper row, in Ashfell. Take a cushion. She talks.")])]
+        say(G["LEE"], "And nobody ever went to ask them?"), say("grimma", "...It's been forty years. It's a bit embarrassing."), say("bolli", "They might talk to you, though. Start with Ylva. Upper row, in Ashfell. Take a cushion. She talks.")])])]
 
 
 # how the old town's painting is joined to the new districts: <venv>/python tools/godlee/cities.py join emberglen
 JOIN = [dict(mid=EM, ways=[(-3, 11.05, 5.6, 11.95), (30.05, 11.5, 30.95, 15.9), (30.05, 15.05, 37, 15.95)], src=(8, 11.1, 12.5, 11.9),
-             things=[("made/lantern", 1.4, 10.9, 1), ("made/lantern", 31.3, 13.9, 1), ("made/signpost", 1.5, 13.0, 1.2), ("made/signpost", 30.9, 15.0, 1.2)])]
+             things=[("made/lantern", 1.4, 10.9, 1), ("made/lantern", 31.3, 13.9, 1), ("made/lavafield", 25.5, 5.0, 6), ("made/lavavent", 24.8, 4.0, 1.4), ("made/signpost", 1.5, 13.0, 1.2), ("made/signpost", 30.9, 15.0, 1.2)])]
 
 
 def guide(C):

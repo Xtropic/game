@@ -812,7 +812,7 @@
  },
  "csmap": {
   "name": "Tsering the map-maker",
-  "where": "The Folded Map",
+  "where": "The Market Steps",
   "steps": [
    "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
    "Take the pieces to Tsering in the Folded Map (the market, middle step, on the right).",
@@ -869,7 +869,7 @@
  },
  "eggame": {
   "name": "Granny Ylva",
-  "where": "Granny Ylva's house",
+  "where": "Ashfell Ledges",
   "steps": [
    "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)",
    "Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom).",
@@ -890,7 +890,7 @@
  },
  "fmsong": {
   "name": "Nomin the fiddle-player",
-  "where": "The Song Ger",
+  "where": "The Winter Market",
   "steps": [
    "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
    "Take the horsehair to Nomin, in the Song Ger.",

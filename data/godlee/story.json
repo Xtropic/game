@@ -230,7 +230,7 @@
   "emberglen-ram": "Biscuit",
   "emberglen-backs": "Hild, who came here to think",
   "emberglen-chief": "Ulf the hall-keeper",
-  "emberglen-hallcook": "Asa, who's stirring the pot",
+  "emberglen-hallcook": "Asa, who counts the spoons",
   "emberglen-wooler": "Bera the wool-spinner",
   "emberglen-smith": "Big Helga the smith",
   "emberglen-ylva": "Granny Ylva",
@@ -386,8 +386,12 @@
   "g43": "Clatter's back way: into the bell tower (north).",
   "g49": "",
   "g50": "Hear both chiefs: Grimma (west) and Bolli (east).",
-  "g51": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-  "g52": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
+  "g51?emHorn": "Now get everyone talking. Blow the old horn at the Speaking Rock, at the top of the old valley.",
+  "g51?emTansy": "Help Dr Tansy Panic with the grey sniffles. She's at the bottom of the old valley.",
+  "g51": "Prove where the heat comes from: look in the spring cave (north-west).",
+  "g52?emHorn": "Now get everyone talking. Blow the old horn at the Speaking Rock, at the top of the old valley.",
+  "g52?emTansy": "Help Dr Tansy Panic with the grey sniffles. She's at the bottom of the old valley.",
+  "g52": "Prove where the heat comes from: look in the spring cave (north-west).",
   "g53": "The debate: the Speaking Rock (north).",
   "g54": "The great spring has gone cold. Find out why: the lava field (north-east).",
   "g55": "Something is glinting in the cooling lava.",
@@ -775,6 +779,58 @@
     8
    ]
   },
+  "g51": {
+   "gl-emberglen?emHorn": [
+    16,
+    5
+   ],
+   "gl-emberglen?emTansy": [
+    12,
+    16
+   ],
+   "gl-emberglen": [
+    6,
+    4
+   ],
+   "gl-eg-ashfell": [
+    46,
+    16
+   ],
+   "gl-eg-steamrift": [
+    0,
+    15
+   ],
+   "gl-eg-tube": [
+    1,
+    8
+   ]
+  },
+  "g52": {
+   "gl-emberglen?emHorn": [
+    16,
+    5
+   ],
+   "gl-emberglen?emTansy": [
+    12,
+    16
+   ],
+   "gl-emberglen": [
+    6,
+    4
+   ],
+   "gl-eg-ashfell": [
+    46,
+    16
+   ],
+   "gl-eg-steamrift": [
+    0,
+    15
+   ],
+   "gl-eg-tube": [
+    1,
+    8
+   ]
+  },
   "g53": {
    "gl-emberglen": [
     16,
@@ -970,34 +1026,6 @@
   "g109": {
    "gl-quarry": [
     9,
-    8
-   ]
-  },
-  "g51": {
-   "gl-eg-ashfell": [
-    46,
-    16
-   ],
-   "gl-eg-steamrift": [
-    0,
-    15
-   ],
-   "gl-eg-tube": [
-    1,
-    8
-   ]
-  },
-  "g52": {
-   "gl-eg-ashfell": [
-    46,
-    16
-   ],
-   "gl-eg-steamrift": [
-    0,
-    15
-   ],
-   "gl-eg-tube": [
-    1,
     8
    ]
   }
@@ -10169,104 +10197,78 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.csthief.end"
+      "flag": "kd.broken.cloudspire",
+      "not": "quest.csthief.1"
      },
      "then": [
       {
        "say": "cloudspire-choden",
-       "text": "\"I leave an apricot on the roof every morning now. Haven't lost a hat since.\""
+       "text": "\"We're busy.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.csthief.4"
+        "flag": "quest.csthief.end"
        },
        "then": [
         {
          "say": "cloudspire-choden",
-         "text": "\"My HAT! You... you SWAPPED for it? In all these years I never once thought of asking it what it wanted.\""
-        },
-        {
-         "say": "",
-         "text": "She turns the hat round. There's a bite out of the brim."
-        },
-        {
-         "say": "cloudspire-choden",
-         "text": "\"I can't sell this now. Take it. Don't you know somebody very small who likes hats?\""
-        },
-        {
-         "set": {
-          "quest.csthief.end": true
-         }
-        },
-        {
-         "pay": -60,
-         "then": []
-        },
-        {
-         "toast": "Found: 60 coin"
-        },
-        {
-         "set": {
-          "hat.cs-fox": true
-         }
-        },
-        {
-         "toast": "Hat found: Choden's best red hat (a little bit chewed)"
+         "text": "\"I leave an apricot on the roof every morning now. Haven't lost a hat since.\""
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "quest.csthief.1"
+          "flag": "quest.csthief.4"
          },
          "then": [
           {
+           "say": "cloudspire-choden",
+           "text": "\"My HAT! You... you SWAPPED for it? In all these years I never once thought of asking it what it wanted.\""
+          },
+          {
+           "say": "",
+           "text": "She turns the hat round. There's a bite out of the brim."
+          },
+          {
+           "say": "cloudspire-choden",
+           "text": "\"I can't sell this now. Take it. Don't you know somebody very small who likes hats?\""
+          },
+          {
+           "set": {
+            "quest.csthief.end": true
+           }
+          },
+          {
+           "pay": -60,
+           "then": []
+          },
+          {
+           "toast": "Found: 60 coin"
+          },
+          {
+           "set": {
+            "hat.cs-fox": true
+           }
+          },
+          {
+           "toast": "Hat found: Choden's best red hat (a little bit chewed)"
+          }
+         ],
+         "else": [
+          {
            "if": {
-            "flag": "quest.csthief.3"
+            "flag": "quest.csthief.1"
            },
            "then": [
             {
-             "choose": "The monkey swung off to the Cloud Docks. Something's sitting by the cranes.",
-             "options": [
-              {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "if": {
-                  "flag": "kd.broken.cloudspire"
-                 },
-                 "then": [
-                  {
-                   "say": "cloudspire-choden",
-                   "text": "\"You were our friend. That's the hard part.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "cloudspire-choden",
-                   "text": "\"Hats! Warm hats, tall hats, hats for goats!\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ],
-           "else": [
-            {
              "if": {
-              "flag": "quest.csthief.2"
+              "flag": "quest.csthief.3"
              },
              "then": [
               {
-               "choose": "The monkey went over the roofs to the Weavers' Quarter. Look among the washing lines.",
+               "choose": "The monkey swung off to the Cloud Docks. Something's sitting by the cranes.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -10300,11 +10302,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csthief.1"
+                "flag": "quest.csthief.2"
                },
                "then": [
                 {
-                 "choose": "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
+                 "choose": "The monkey went over the roofs to the Weavers' Quarter. Look among the washing lines.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -10337,47 +10339,87 @@
                ],
                "else": [
                 {
-                 "toast": "The monkey swung off to the Cloud Docks. Something's sitting by the cranes."
+                 "if": {
+                  "flag": "quest.csthief.1"
+                 },
+                 "then": [
+                  {
+                   "choose": "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.cloudspire"
+                       },
+                       "then": [
+                        {
+                         "say": "cloudspire-choden",
+                         "text": "\"You were our friend. That's the hard part.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "cloudspire-choden",
+                         "text": "\"Hats! Warm hats, tall hats, hats for goats!\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "The monkey swung off to the Cloud Docks. Something's sitting by the cranes."
+                  }
+                 ]
                 }
                ]
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "cloudspire-choden",
-           "text": "\"STOP! THIEF! My best red hat! It took me a MONTH!\""
-          },
-          {
-           "say": "",
-           "text": "Something small with a stripy tail goes hopping along the roof above the tea stall. It is wearing a very good hat."
-          },
-          {
-           "say": "cloudspire-choden",
-           "text": "\"It's that monkey again. It never even PAYS. You've got quick feet. Will you catch it?\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+           ],
+           "else": [
             {
-             "label": "I'll catch it!",
-             "do": [
-              {
-               "set": {
-                "quest.csthief.1": true
-               }
-              },
-              {
-               "toast": "Catch the thief monkey. It's by the tea stalls on the middle step of the market."
-              }
-             ]
+             "say": "cloudspire-choden",
+             "text": "\"STOP! THIEF! My best red hat! It took me a MONTH!\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "",
+             "text": "Something small with a stripy tail goes hopping along the roof above the tea stall. It is wearing a very good hat."
+            },
+            {
+             "say": "cloudspire-choden",
+             "text": "\"It's that monkey again. It never even PAYS. You've got quick feet. Will you catch it?\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll catch it!",
+               "do": [
+                {
+                 "set": {
+                  "quest.csthief.1": true
+                 }
+                },
+                {
+                 "toast": "Catch the thief monkey. It's by the tea stalls on the middle step of the market."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -10940,136 +10982,173 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.csdye.end"
+      "flag": "kd.broken.cloudspire",
+      "not": "quest.csdye.1"
      },
      "then": [
       {
        "say": "cloudspire-dyer",
-       "text": "\"Ooh! Look at that blue go. ...Sorry. I never get tired of it.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.csdye.3"
+        "flag": "quest.csdye.end"
        },
        "then": [
         {
          "say": "cloudspire-dyer",
-         "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
-        },
-        {
-         "say": "cloudspire-dyer",
-         "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
-        },
-        {
-         "set": {
-          "quest.csdye.end": true
-         }
-        },
-        {
-         "pay": -40,
-         "then": []
-        },
-        {
-         "toast": "Found: 40 coin"
-        },
-        {
-         "add": {
-          "have.gl-splashscarf": 1
-         }
-        },
-        {
-         "toast": "Found: Scarf of every colour"
+         "text": "\"Ooh! Look at that blue go. ...Sorry. I never get tired of it.\""
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "quest.csdye.1"
+          "flag": "quest.csdye.3"
          },
          "then": [
           {
+           "say": "cloudspire-dyer",
+           "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
+          },
+          {
+           "say": "cloudspire-dyer",
+           "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
+          },
+          {
+           "set": {
+            "quest.csdye.end": true
+           }
+          },
+          {
+           "pay": -40,
+           "then": []
+          },
+          {
+           "toast": "Found: 40 coin"
+          },
+          {
+           "add": {
+            "have.gl-splashscarf": 1
+           }
+          },
+          {
+           "toast": "Found: Scarf of every colour"
+          }
+         ],
+         "else": [
+          {
            "if": {
-            "flag": "quest.csdye.2"
+            "flag": "quest.csdye.1"
            },
            "then": [
             {
              "if": {
-              "flag": "quest.csdye.2",
-              "not": [
-               "quest.csdye.3"
-              ]
+              "flag": "quest.csdye.2"
              },
              "then": [
               {
-               "say": "cloudspire-dyer",
-               "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
-              },
-              {
-               "choose": "Which pot should the yellow cloth go into next, to make it green?",
-               "options": [
+               "if": {
+                "flag": "quest.csdye.2",
+                "not": [
+                 "quest.csdye.3"
+                ]
+               },
+               "then": [
                 {
-                 "label": "The green one, but quickly",
-                 "do": [
-                  {
-                   "say": "cloudspire-dyer",
-                   "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                  }
-                 ]
+                 "say": "cloudspire-dyer",
+                 "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
                 },
                 {
-                 "label": "The blue one",
-                 "do": [
+                 "choose": "Which pot should the yellow cloth go into next, to make it green?",
+                 "options": [
                   {
-                   "say": "",
-                   "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
+                   "label": "The green one, but quickly",
+                   "do": [
+                    {
+                     "say": "cloudspire-dyer",
+                     "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
+                    }
+                   ]
                   },
                   {
-                   "say": "cloudspire-dyer",
-                   "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
+                   "label": "The blue one",
+                   "do": [
+                    {
+                     "say": "",
+                     "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
+                    },
+                    {
+                     "say": "cloudspire-dyer",
+                     "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
+                    },
+                    {
+                     "set": {
+                      "quest.csdye.3": true
+                     }
+                    },
+                    {
+                     "say": "cloudspire-dyer",
+                     "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
+                    },
+                    {
+                     "say": "cloudspire-dyer",
+                     "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
+                    },
+                    {
+                     "set": {
+                      "quest.csdye.end": true
+                     }
+                    },
+                    {
+                     "pay": -40,
+                     "then": []
+                    },
+                    {
+                     "toast": "Found: 40 coin"
+                    },
+                    {
+                     "add": {
+                      "have.gl-splashscarf": 1
+                     }
+                    },
+                    {
+                     "toast": "Found: Scarf of every colour"
+                    }
+                   ]
                   },
                   {
-                   "set": {
-                    "quest.csdye.3": true
-                   }
-                  },
-                  {
-                   "say": "cloudspire-dyer",
-                   "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
-                  },
-                  {
-                   "say": "cloudspire-dyer",
-                   "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
-                  },
-                  {
-                   "set": {
-                    "quest.csdye.end": true
-                   }
-                  },
-                  {
-                   "pay": -40,
-                   "then": []
-                  },
-                  {
-                   "toast": "Found: 40 coin"
-                  },
-                  {
-                   "add": {
-                    "have.gl-splashscarf": 1
-                   }
-                  },
-                  {
-                   "toast": "Found: Scarf of every colour"
+                   "label": "The red one",
+                   "do": [
+                    {
+                     "say": "cloudspire-dyer",
+                     "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
+                    }
+                   ]
                   }
                  ]
-                },
+                }
+               ],
+               "else": [
                 {
-                 "label": "The red one",
-                 "do": [
+                 "if": {
+                  "flag": "kd.broken.cloudspire"
+                 },
+                 "then": [
                   {
                    "say": "cloudspire-dyer",
-                   "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
+                   "text": "\"I've nothing to say to you today.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
                   }
                  ]
                 }
@@ -11079,22 +11158,133 @@
              "else": [
               {
                "if": {
-                "flag": "kd.broken.cloudspire"
+                "flag": "quest.csdye.1"
                },
                "then": [
                 {
-                 "say": "cloudspire-dyer",
-                 "text": "\"I've nothing to say to you today.\""
+                 "choose": "Fetch bright petals from the garden on Monastery Heights.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "quest.csdye.2",
+                      "not": [
+                       "quest.csdye.3"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "say": "cloudspire-dyer",
+                       "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
+                      },
+                      {
+                       "choose": "Which pot should the yellow cloth go into next, to make it green?",
+                       "options": [
+                        {
+                         "label": "The green one, but quickly",
+                         "do": [
+                          {
+                           "say": "cloudspire-dyer",
+                           "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
+                          }
+                         ]
+                        },
+                        {
+                         "label": "The blue one",
+                         "do": [
+                          {
+                           "say": "",
+                           "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
+                          },
+                          {
+                           "say": "cloudspire-dyer",
+                           "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
+                          },
+                          {
+                           "set": {
+                            "quest.csdye.3": true
+                           }
+                          },
+                          {
+                           "say": "cloudspire-dyer",
+                           "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
+                          },
+                          {
+                           "say": "cloudspire-dyer",
+                           "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
+                          },
+                          {
+                           "set": {
+                            "quest.csdye.end": true
+                           }
+                          },
+                          {
+                           "pay": -40,
+                           "then": []
+                          },
+                          {
+                           "toast": "Found: 40 coin"
+                          },
+                          {
+                           "add": {
+                            "have.gl-splashscarf": 1
+                           }
+                          },
+                          {
+                           "toast": "Found: Scarf of every colour"
+                          }
+                         ]
+                        },
+                        {
+                         "label": "The red one",
+                         "do": [
+                          {
+                           "say": "cloudspire-dyer",
+                           "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.cloudspire"
+                       },
+                       "then": [
+                        {
+                         "say": "cloudspire-dyer",
+                         "text": "\"I've nothing to say to you today.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "cloudspire-dyer",
+                         "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
+                        },
+                        {
+                         "say": "cloudspire-dyer",
+                         "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
                 }
                ],
                "else": [
                 {
-                 "say": "cloudspire-dyer",
-                 "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
-                },
-                {
-                 "say": "cloudspire-dyer",
-                 "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
+                 "toast": "Take the petals back to Master Phuntsho in the dye yard."
                 }
                ]
               }
@@ -11103,168 +11293,34 @@
            ],
            "else": [
             {
-             "if": {
-              "flag": "quest.csdye.1"
-             },
-             "then": [
-              {
-               "choose": "Fetch bright petals from the garden on Monastery Heights.",
-               "options": [
-                {
-                 "label": "I'm on it",
-                 "do": []
-                },
-                {
-                 "label": "Just chat",
-                 "do": [
-                  {
-                   "if": {
-                    "flag": "quest.csdye.2",
-                    "not": [
-                     "quest.csdye.3"
-                    ]
-                   },
-                   "then": [
-                    {
-                     "say": "cloudspire-dyer",
-                     "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
-                    },
-                    {
-                     "choose": "Which pot should the yellow cloth go into next, to make it green?",
-                     "options": [
-                      {
-                       "label": "The green one, but quickly",
-                       "do": [
-                        {
-                         "say": "cloudspire-dyer",
-                         "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                        }
-                       ]
-                      },
-                      {
-                       "label": "The blue one",
-                       "do": [
-                        {
-                         "say": "",
-                         "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
-                        },
-                        {
-                         "say": "cloudspire-dyer",
-                         "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
-                        },
-                        {
-                         "set": {
-                          "quest.csdye.3": true
-                         }
-                        },
-                        {
-                         "say": "cloudspire-dyer",
-                         "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
-                        },
-                        {
-                         "say": "cloudspire-dyer",
-                         "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
-                        },
-                        {
-                         "set": {
-                          "quest.csdye.end": true
-                         }
-                        },
-                        {
-                         "pay": -40,
-                         "then": []
-                        },
-                        {
-                         "toast": "Found: 40 coin"
-                        },
-                        {
-                         "add": {
-                          "have.gl-splashscarf": 1
-                         }
-                        },
-                        {
-                         "toast": "Found: Scarf of every colour"
-                        }
-                       ]
-                      },
-                      {
-                       "label": "The red one",
-                       "do": [
-                        {
-                         "say": "cloudspire-dyer",
-                         "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                        }
-                       ]
-                      }
-                     ]
-                    }
-                   ],
-                   "else": [
-                    {
-                     "if": {
-                      "flag": "kd.broken.cloudspire"
-                     },
-                     "then": [
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"I've nothing to say to you today.\""
-                      }
-                     ],
-                     "else": [
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
-                      },
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ]
-                }
-               ]
-              }
-             ],
-             "else": [
-              {
-               "toast": "Take the petals back to Master Phuntsho in the dye yard."
-              }
-             ]
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "cloudspire-dyer",
-           "text": "\"Disaster! The festival flags need green, and my green pot's gone off. It smells like a frog's birthday.\""
-          },
-          {
-           "say": "cloudspire-dyer",
-           "text": "\"I've plenty of blue. But I need something else to go with it. Bright petals, fresh picked. They grow in Sister Choki's garden, up at the monastery.\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
-            {
-             "label": "I'll get the petals",
-             "do": [
-              {
-               "set": {
-                "quest.csdye.1": true
-               }
-              },
-              {
-               "toast": "Fetch bright petals from the garden on Monastery Heights."
-              }
-             ]
+             "say": "cloudspire-dyer",
+             "text": "\"Disaster! The festival flags need green, and my green pot's gone off. It smells like a frog's birthday.\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "cloudspire-dyer",
+             "text": "\"I've plenty of blue. But I need something else to go with it. Bright petals, fresh picked. They grow in Sister Choki's garden, up at the monastery.\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll get the petals",
+               "do": [
+                {
+                 "set": {
+                  "quest.csdye.1": true
+                 }
+                },
+                {
+                 "toast": "Fetch bright petals from the garden on Monastery Heights."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -11894,73 +11950,21 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.csbell.end"
+      "flag": "kd.broken.cloudspire",
+      "not": "quest.csbell.1"
      },
      "then": [
       {
-       "if": {
-        "flag": "chair.nan"
-       },
-       "then": [
-        {
-         "say": "dema",
-         "text": "\"You need a bell for foggy nights, up at your lighthouse. And you need somebody who isn't afraid of the dark any more. That's me.\""
-        },
-        {
-         "set": {
-          "met.dema": true
-         }
-        },
-        {
-         "toast": "Dema the bell-ringer joins the lighthouse! Menu > Party: choose who travels with Lee."
-        }
-       ],
-       "else": [
-        {
-         "say": "cloudspire-dema",
-         "text": "\"The little monks come and listen every windy night now. We bring cushions.\""
-        }
-       ]
+       "say": "cloudspire-dema",
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.csbell.4"
+        "flag": "quest.csbell.end"
        },
        "then": [
-        {
-         "say": "cloudspire-dema",
-         "text": "\"It's the WIND? It's just my bell, singing along?\""
-        },
-        {
-         "say": "",
-         "text": "She goes right up to the tower, and puts both hands on the wall, and listens. She's smiling."
-        },
-        {
-         "say": "cloudspire-dema",
-         "text": "\"Don't block it up. I like it now. It was never a ghost. It was a duet.\""
-        },
-        {
-         "set": {
-          "quest.csbell.end": true
-         }
-        },
-        {
-         "pay": -70,
-         "then": []
-        },
-        {
-         "toast": "Found: 70 coin"
-        },
-        {
-         "add": {
-          "have.gl-bellbead": 1
-         }
-        },
-        {
-         "toast": "Found: Little bronze bell"
-        },
         {
          "if": {
           "flag": "chair.nan"
@@ -11982,7 +11986,7 @@
          "else": [
           {
            "say": "cloudspire-dema",
-           "text": "\"If you ever live somewhere with a bell, I'd like to come and ring it.\""
+           "text": "\"The little monks come and listen every windy night now. We bring cushions.\""
           }
          ]
         }
@@ -11990,54 +11994,80 @@
        "else": [
         {
          "if": {
-          "flag": "quest.csbell.1"
+          "flag": "quest.csbell.4"
          },
          "then": [
           {
+           "say": "cloudspire-dema",
+           "text": "\"It's the WIND? It's just my bell, singing along?\""
+          },
+          {
+           "say": "",
+           "text": "She goes right up to the tower, and puts both hands on the wall, and listens. She's smiling."
+          },
+          {
+           "say": "cloudspire-dema",
+           "text": "\"Don't block it up. I like it now. It was never a ghost. It was a duet.\""
+          },
+          {
+           "set": {
+            "quest.csbell.end": true
+           }
+          },
+          {
+           "pay": -70,
+           "then": []
+          },
+          {
+           "toast": "Found: 70 coin"
+          },
+          {
+           "add": {
+            "have.gl-bellbead": 1
+           }
+          },
+          {
+           "toast": "Found: Little bronze bell"
+          },
+          {
            "if": {
-            "flag": "quest.csbell.3"
+            "flag": "chair.nan"
            },
            "then": [
             {
-             "choose": "Go back to the great bell and work it out.",
-             "options": [
-              {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "if": {
-                  "flag": "kd.broken.cloudspire"
-                 },
-                 "then": [
-                  {
-                   "say": "cloudspire-dema",
-                   "text": "\"Oh. It's you. We heard what you did.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "cloudspire-dema",
-                   "text": "\"Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault.\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
+             "say": "dema",
+             "text": "\"You need a bell for foggy nights, up at your lighthouse. And you need somebody who isn't afraid of the dark any more. That's me.\""
+            },
+            {
+             "set": {
+              "met.dema": true
+             }
+            },
+            {
+             "toast": "Dema the bell-ringer joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
             {
+             "say": "cloudspire-dema",
+             "text": "\"If you ever live somewhere with a bell, I'd like to come and ring it.\""
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.csbell.1"
+           },
+           "then": [
+            {
              "if": {
-              "flag": "quest.csbell.2"
+              "flag": "quest.csbell.3"
              },
              "then": [
               {
-               "choose": "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).",
+               "choose": "Go back to the great bell and work it out.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -12071,11 +12101,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csbell.1"
+                "flag": "quest.csbell.2"
                },
                "then": [
                 {
-                 "choose": "Look inside the bell tower (top right of Monastery Heights).",
+                 "choose": "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -12108,47 +12138,87 @@
                ],
                "else": [
                 {
-                 "toast": "Go back to the great bell and work it out."
+                 "if": {
+                  "flag": "quest.csbell.1"
+                 },
+                 "then": [
+                  {
+                   "choose": "Look inside the bell tower (top right of Monastery Heights).",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.cloudspire"
+                       },
+                       "then": [
+                        {
+                         "say": "cloudspire-dema",
+                         "text": "\"Oh. It's you. We heard what you did.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "cloudspire-dema",
+                         "text": "\"Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Go back to the great bell and work it out."
+                  }
+                 ]
                 }
                ]
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "cloudspire-dema",
-           "text": "\"Shh. Listen. I ring the bell three times a day. But lately it hums on its own. At night. With nobody there.\""
-          },
-          {
-           "say": "cloudspire-dema",
-           "text": "\"The little monks say it's a ghost. I'm not scared. I just don't go in any more. Or near it. Or look at it.\""
-          },
-          {
-           "say": "cloudspire-dema",
-           "text": "\"You like finding things out, don't you? Would you... look at it for me?\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+           ],
+           "else": [
             {
-             "label": "I'll go and look",
-             "do": [
-              {
-               "set": {
-                "quest.csbell.1": true
-               }
-              },
-              {
-               "toast": "Look inside the bell tower (top right of Monastery Heights)."
-              }
-             ]
+             "say": "cloudspire-dema",
+             "text": "\"Shh. Listen. I ring the bell three times a day. But lately it hums on its own. At night. With nobody there.\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "cloudspire-dema",
+             "text": "\"The little monks say it's a ghost. I'm not scared. I just don't go in any more. Or near it. Or look at it.\""
+            },
+            {
+             "say": "cloudspire-dema",
+             "text": "\"You like finding things out, don't you? Would you... look at it for me?\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll go and look",
+               "do": [
+                {
+                 "set": {
+                  "quest.csbell.1": true
+                 }
+                },
+                {
+                 "toast": "Look inside the bell tower (top right of Monastery Heights)."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -13146,127 +13216,141 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.csparcel.end"
+      "flag": "kd.broken.cloudspire",
+      "not": "quest.csparcel.1"
      },
      "then": [
       {
        "say": "cloudspire-porter",
-       "text": "\"The knee's much better, thank you. It's the other one now.\""
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.csparcel.2"
+        "flag": "quest.csparcel.end"
        },
        "then": [
         {
          "say": "cloudspire-porter",
-         "text": "\"All three? Already? And you're not even puffing!\""
-        },
-        {
-         "say": "cloudspire-porter",
-         "text": "\"Here. Half of what I'd get. And a tip, from an old porter: up is hard on the lungs, down is hard on the knees, and biscuits help with both.\""
-        },
-        {
-         "set": {
-          "quest.csparcel.end": true
-         }
-        },
-        {
-         "pay": -55,
-         "then": []
-        },
-        {
-         "toast": "Found: 55 coin"
-        },
-        {
-         "add": {
-          "have.momo": 1
-         }
-        },
-        {
-         "toast": "Found: Steamed momo"
+         "text": "\"The knee's much better, thank you. It's the other one now.\""
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "quest.csparcel.1"
+          "flag": "quest.csparcel.2"
          },
          "then": [
+          {
+           "say": "cloudspire-porter",
+           "text": "\"All three? Already? And you're not even puffing!\""
+          },
+          {
+           "say": "cloudspire-porter",
+           "text": "\"Here. Half of what I'd get. And a tip, from an old porter: up is hard on the lungs, down is hard on the knees, and biscuits help with both.\""
+          },
+          {
+           "set": {
+            "quest.csparcel.end": true
+           }
+          },
+          {
+           "pay": -55,
+           "then": []
+          },
+          {
+           "toast": "Found: 55 coin"
+          },
+          {
+           "add": {
+            "have.momo": 1
+           }
+          },
+          {
+           "toast": "Found: Steamed momo"
+          }
+         ],
+         "else": [
           {
            "if": {
             "flag": "quest.csparcel.1"
            },
            "then": [
             {
-             "choose": "Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights).",
-             "options": [
+             "if": {
+              "flag": "quest.csparcel.1"
+             },
+             "then": [
               {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
+               "choose": "Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights).",
+               "options": [
                 {
-                 "if": {
-                  "flag": "kd.broken.cloudspire"
-                 },
-                 "then": [
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
                   {
-                   "say": "cloudspire-porter",
-                   "text": "\"You were our friend. That's the hard part.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "cloudspire-porter",
-                   "text": "\"Everything in this city goes up or down on somebody's back. Usually mine.\""
+                   "if": {
+                    "flag": "kd.broken.cloudspire"
+                   },
+                   "then": [
+                    {
+                     "say": "cloudspire-porter",
+                     "text": "\"You were our friend. That's the hard part.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "cloudspire-porter",
+                     "text": "\"Everything in this city goes up or down on somebody's back. Usually mine.\""
+                    }
+                   ]
                   }
                  ]
                 }
                ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
               }
              ]
             }
            ],
            "else": [
             {
-             "toast": "Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "cloudspire-porter",
-           "text": "\"Ow, ow, ow. It's my knee. It's these stairs. There are four thousand and six, and I've met all of them.\""
-          },
-          {
-           "say": "cloudspire-porter",
-           "text": "\"Three parcels left, and they're all over the city. Would you? Young knees are a wonderful thing.\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
-            {
-             "label": "Give them here",
-             "do": [
-              {
-               "set": {
-                "quest.csparcel.1": true
-               }
-              },
-              {
-               "toast": "Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
-              }
-             ]
+             "say": "cloudspire-porter",
+             "text": "\"Ow, ow, ow. It's my knee. It's these stairs. There are four thousand and six, and I've met all of them.\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "cloudspire-porter",
+             "text": "\"Three parcels left, and they're all over the city. Would you? Young knees are a wonderful thing.\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "Give them here",
+               "do": [
+                {
+                 "set": {
+                  "quest.csparcel.1": true
+                 }
+                },
+                {
+                 "toast": "Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -13909,73 +13993,21 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.csmap.end"
+      "flag": "kd.broken.cloudspire",
+      "not": "quest.csmap.1"
      },
      "then": [
       {
-       "if": {
-        "flag": "chair.nan"
-       },
-       "then": [
-        {
-         "say": "tsering",
-         "text": "\"A lighthouse full of people who go off the edge of the map? I've been waiting for that my whole life. Let me get my pens.\""
-        },
-        {
-         "set": {
-          "met.tsering": true
-         }
-        },
-        {
-         "toast": "Tsering the map-maker joins the lighthouse! Menu > Party: choose who travels with Lee."
-        }
-       ],
-       "else": [
-        {
-         "say": "cloudspire-tsering",
-         "text": "\"I've drawn the whole city now. The Weavers' Quarter took nine goes and I cried twice.\""
-        }
-       ]
+       "say": "cloudspire-tsering",
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.csmap.4"
+        "flag": "quest.csmap.end"
        },
        "then": [
-        {
-         "say": "cloudspire-tsering",
-         "text": "\"They said sorry. All three of them. And nobody ever knew.\""
-        },
-        {
-         "say": "",
-         "text": "Tsering reads it twice. Then she blows her nose on something that turns out to be the north coast."
-        },
-        {
-         "say": "cloudspire-tsering",
-         "text": "\"The lens is yours. It's a map-maker's loupe. And half the coins. We're sharing, remember.\""
-        },
-        {
-         "set": {
-          "quest.csmap.end": true
-         }
-        },
-        {
-         "pay": -100,
-         "then": []
-        },
-        {
-         "toast": "Found: 100 coin"
-        },
-        {
-         "add": {
-          "have.gl-loupe": 1
-         }
-        },
-        {
-         "toast": "Found: Map-maker's loupe"
-        },
         {
          "if": {
           "flag": "chair.nan"
@@ -13997,7 +14029,7 @@
          "else": [
           {
            "say": "cloudspire-tsering",
-           "text": "\"If you ever have a place of your own that needs maps, come and find me. I travel light. I travel with nine bags, but they're light.\""
+           "text": "\"I've drawn the whole city now. The Weavers' Quarter took nine goes and I cried twice.\""
           }
          ]
         }
@@ -14005,24 +14037,176 @@
        "else": [
         {
          "if": {
-          "flag": "quest.csmap.1"
+          "flag": "quest.csmap.4"
          },
          "then": [
           {
+           "say": "cloudspire-tsering",
+           "text": "\"They said sorry. All three of them. And nobody ever knew.\""
+          },
+          {
+           "say": "",
+           "text": "Tsering reads it twice. Then she blows her nose on something that turns out to be the north coast."
+          },
+          {
+           "say": "cloudspire-tsering",
+           "text": "\"The lens is yours. It's a map-maker's loupe. And half the coins. We're sharing, remember.\""
+          },
+          {
+           "set": {
+            "quest.csmap.end": true
+           }
+          },
+          {
+           "pay": -100,
+           "then": []
+          },
+          {
+           "toast": "Found: 100 coin"
+          },
+          {
+           "add": {
+            "have.gl-loupe": 1
+           }
+          },
+          {
+           "toast": "Found: Map-maker's loupe"
+          },
+          {
            "if": {
-            "flag": "quest.csmap.3"
+            "flag": "chair.nan"
            },
            "then": [
             {
-             "choose": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end.",
-             "options": [
+             "say": "tsering",
+             "text": "\"A lighthouse full of people who go off the edge of the map? I've been waiting for that my whole life. Let me get my pens.\""
+            },
+            {
+             "set": {
+              "met.tsering": true
+             }
+            },
+            {
+             "toast": "Tsering the map-maker joins the lighthouse! Menu > Party: choose who travels with Lee."
+            }
+           ],
+           "else": [
+            {
+             "say": "cloudspire-tsering",
+             "text": "\"If you ever have a place of your own that needs maps, come and find me. I travel light. I travel with nine bags, but they're light.\""
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.csmap.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.csmap.3"
+             },
+             "then": [
               {
-               "label": "I'm on it",
-               "do": []
-              },
+               "choose": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "quest.csmap.2",
+                    "not": [
+                     "quest.csmap.3"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "say": "cloudspire-tsering",
+                     "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
+                    },
+                    {
+                     "say": "cloudspire-tsering",
+                     "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
+                    },
+                    {
+                     "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
+                     "options": [
+                      {
+                       "label": "It's very old there",
+                       "do": [
+                        {
+                         "say": "cloudspire-tsering",
+                         "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
+                        }
+                       ]
+                      },
+                      {
+                       "label": "It's very steep there",
+                       "do": [
+                        {
+                         "say": "cloudspire-tsering",
+                         "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
+                        },
+                        {
+                         "set": {
+                          "quest.csmap.3": true
+                         }
+                        },
+                        {
+                         "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
+                        }
+                       ]
+                      },
+                      {
+                       "label": "It's very flat there",
+                       "do": [
+                        {
+                         "say": "cloudspire-tsering",
+                         "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.cloudspire"
+                     },
+                     "then": [
+                      {
+                       "say": "cloudspire-tsering",
+                       "text": "\"I've nothing to say to you today.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "cloudspire-tsering",
+                       "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
               {
-               "label": "Just chat",
-               "do": [
+               "if": {
+                "flag": "quest.csmap.2"
+               },
+               "then": [
                 {
                  "if": {
                   "flag": "quest.csmap.2",
@@ -14100,183 +14284,97 @@
                   }
                  ]
                 }
-               ]
-              }
-             ]
-            }
-           ],
-           "else": [
-            {
-             "if": {
-              "flag": "quest.csmap.2"
-             },
-             "then": [
-              {
-               "if": {
-                "flag": "quest.csmap.2",
-                "not": [
-                 "quest.csmap.3"
-                ]
-               },
-               "then": [
-                {
-                 "say": "cloudspire-tsering",
-                 "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
-                },
-                {
-                 "say": "cloudspire-tsering",
-                 "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
-                },
-                {
-                 "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
-                 "options": [
-                  {
-                   "label": "It's very old there",
-                   "do": [
-                    {
-                     "say": "cloudspire-tsering",
-                     "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                    }
-                   ]
-                  },
-                  {
-                   "label": "It's very steep there",
-                   "do": [
-                    {
-                     "say": "cloudspire-tsering",
-                     "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
-                    },
-                    {
-                     "set": {
-                      "quest.csmap.3": true
-                     }
-                    },
-                    {
-                     "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
-                    }
-                   ]
-                  },
-                  {
-                   "label": "It's very flat there",
-                   "do": [
-                    {
-                     "say": "cloudspire-tsering",
-                     "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                    }
-                   ]
-                  }
-                 ]
-                }
                ],
                "else": [
                 {
                  "if": {
-                  "flag": "kd.broken.cloudspire"
+                  "flag": "quest.csmap.1"
                  },
                  "then": [
                   {
-                   "say": "cloudspire-tsering",
-                   "text": "\"I've nothing to say to you today.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "cloudspire-tsering",
-                   "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ],
-             "else": [
-              {
-               "if": {
-                "flag": "quest.csmap.1"
-               },
-               "then": [
-                {
-                 "choose": "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
-                 "options": [
-                  {
-                   "label": "I'm on it",
-                   "do": []
-                  },
-                  {
-                   "label": "Just chat",
-                   "do": [
+                   "choose": "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
+                   "options": [
                     {
-                     "if": {
-                      "flag": "quest.csmap.2",
-                      "not": [
-                       "quest.csmap.3"
-                      ]
-                     },
-                     "then": [
-                      {
-                       "say": "cloudspire-tsering",
-                       "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
-                      },
-                      {
-                       "say": "cloudspire-tsering",
-                       "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
-                      },
-                      {
-                       "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
-                       "options": [
-                        {
-                         "label": "It's very old there",
-                         "do": [
-                          {
-                           "say": "cloudspire-tsering",
-                           "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                          }
-                         ]
-                        },
-                        {
-                         "label": "It's very steep there",
-                         "do": [
-                          {
-                           "say": "cloudspire-tsering",
-                           "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
-                          },
-                          {
-                           "set": {
-                            "quest.csmap.3": true
-                           }
-                          },
-                          {
-                           "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
-                          }
-                         ]
-                        },
-                        {
-                         "label": "It's very flat there",
-                         "do": [
-                          {
-                           "say": "cloudspire-tsering",
-                           "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                          }
-                         ]
-                        }
-                       ]
-                      }
-                     ],
-                     "else": [
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
                       {
                        "if": {
-                        "flag": "kd.broken.cloudspire"
+                        "flag": "quest.csmap.2",
+                        "not": [
+                         "quest.csmap.3"
+                        ]
                        },
                        "then": [
                         {
                          "say": "cloudspire-tsering",
-                         "text": "\"I've nothing to say to you today.\""
+                         "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
+                        },
+                        {
+                         "say": "cloudspire-tsering",
+                         "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
+                        },
+                        {
+                         "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
+                         "options": [
+                          {
+                           "label": "It's very old there",
+                           "do": [
+                            {
+                             "say": "cloudspire-tsering",
+                             "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
+                            }
+                           ]
+                          },
+                          {
+                           "label": "It's very steep there",
+                           "do": [
+                            {
+                             "say": "cloudspire-tsering",
+                             "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
+                            },
+                            {
+                             "set": {
+                              "quest.csmap.3": true
+                             }
+                            },
+                            {
+                             "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
+                            }
+                           ]
+                          },
+                          {
+                           "label": "It's very flat there",
+                           "do": [
+                            {
+                             "say": "cloudspire-tsering",
+                             "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
+                            }
+                           ]
+                          }
+                         ]
                         }
                        ],
                        "else": [
                         {
-                         "say": "cloudspire-tsering",
-                         "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
+                         "if": {
+                          "flag": "kd.broken.cloudspire"
+                         },
+                         "then": [
+                          {
+                           "say": "cloudspire-tsering",
+                           "text": "\"I've nothing to say to you today.\""
+                          }
+                         ],
+                         "else": [
+                          {
+                           "say": "cloudspire-tsering",
+                           "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
+                          }
+                         ]
                         }
                        ]
                       }
@@ -14284,52 +14382,52 @@
                     }
                    ]
                   }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
+                  }
                  ]
-                }
-               ],
-               "else": [
-                {
-                 "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
                 }
                ]
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "cloudspire-tsering",
-           "text": "\"Mind the floor, it's drying. The FLOOR is drying. I ran out of paper.\""
-          },
-          {
-           "say": "cloudspire-tsering",
-           "text": "\"My great-grandmother drew a treasure map of this city. Then her three children had a row about it, and tore it in three.\""
-          },
-          {
-           "say": "cloudspire-tsering",
-           "text": "\"One bit went to the weavers. One went up to the monastery. One went down to the docks. I can read any map in the world, but only if it's all in one place.\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+           ],
+           "else": [
             {
-             "label": "I'll find the pieces",
-             "do": [
-              {
-               "set": {
-                "quest.csmap.1": true
-               }
-              },
-              {
-               "toast": "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks."
-              }
-             ]
+             "say": "cloudspire-tsering",
+             "text": "\"Mind the floor, it's drying. The FLOOR is drying. I ran out of paper.\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "cloudspire-tsering",
+             "text": "\"My great-grandmother drew a treasure map of this city. Then her three children had a row about it, and tore it in three.\""
+            },
+            {
+             "say": "cloudspire-tsering",
+             "text": "\"One bit went to the weavers. One went up to the monastery. One went down to the docks. I can read any map in the world, but only if it's all in one place.\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll find the pieces",
+               "do": [
+                {
+                 "set": {
+                  "quest.csmap.1": true
+                 }
+                },
+                {
+                 "toast": "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -14677,104 +14775,78 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.csyak.end"
+      "flag": "kd.broken.cloudspire",
+      "not": "quest.csyak.1"
      },
      "then": [
       {
        "say": "cloudspire-pem",
-       "text": "\"She goes up to the monastery on Tuesdays now. They've given her a cushion. Well. Nine cushions.\""
+       "text": "\"I've nothing to say to you today.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.csyak.4"
+        "flag": "quest.csyak.end"
        },
        "then": [
         {
          "say": "cloudspire-pem",
-         "text": "\"DUMPLING! Oh, you big hairy pudding, where have you BEEN?\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"She's been meditating. The monks say she's very good at it.\""
-        },
-        {
-         "say": "",
-         "text": "Dumpling breathes out, slowly. She does look wiser. She also looks like she's eaten a curtain."
-        },
-        {
-         "set": {
-          "quest.csyak.end": true
-         }
-        },
-        {
-         "pay": -50,
-         "then": []
-        },
-        {
-         "toast": "Found: 50 coin"
-        },
-        {
-         "add": {
-          "have.buttertea": 1
-         }
-        },
-        {
-         "toast": "Found: Butter tea"
+         "text": "\"She goes up to the monastery on Tuesdays now. They've given her a cushion. Well. Nine cushions.\""
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "quest.csyak.1"
+          "flag": "quest.csyak.4"
          },
          "then": [
           {
+           "say": "cloudspire-pem",
+           "text": "\"DUMPLING! Oh, you big hairy pudding, where have you BEEN?\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"She's been meditating. The monks say she's very good at it.\""
+          },
+          {
+           "say": "",
+           "text": "Dumpling breathes out, slowly. She does look wiser. She also looks like she's eaten a curtain."
+          },
+          {
+           "set": {
+            "quest.csyak.end": true
+           }
+          },
+          {
+           "pay": -50,
+           "then": []
+          },
+          {
+           "toast": "Found: 50 coin"
+          },
+          {
+           "add": {
+            "have.buttertea": 1
+           }
+          },
+          {
+           "toast": "Found: Butter tea"
+          }
+         ],
+         "else": [
+          {
            "if": {
-            "flag": "quest.csyak.3"
+            "flag": "quest.csyak.1"
            },
            "then": [
             {
-             "choose": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.",
-             "options": [
-              {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "if": {
-                  "flag": "kd.broken.cloudspire"
-                 },
-                 "then": [
-                  {
-                   "say": "cloudspire-pem",
-                   "text": "\"You were our friend. That's the hard part.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "cloudspire-pem",
-                   "text": "\"I've got eleven yaks. I used to have twelve, but I count better now.\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ],
-           "else": [
-            {
              "if": {
-              "flag": "quest.csyak.2"
+              "flag": "quest.csyak.3"
              },
              "then": [
               {
-               "choose": "Ask the washerwoman in the Weavers' Quarter.",
+               "choose": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -14808,11 +14880,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csyak.1"
+                "flag": "quest.csyak.2"
                },
                "then": [
                 {
-                 "choose": "Ask Auntie Chimi at the tea stall if she's seen a yak.",
+                 "choose": "Ask the washerwoman in the Weavers' Quarter.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -14845,43 +14917,83 @@
                ],
                "else": [
                 {
-                 "toast": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights."
+                 "if": {
+                  "flag": "quest.csyak.1"
+                 },
+                 "then": [
+                  {
+                   "choose": "Ask Auntie Chimi at the tea stall if she's seen a yak.",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.cloudspire"
+                       },
+                       "then": [
+                        {
+                         "say": "cloudspire-pem",
+                         "text": "\"You were our friend. That's the hard part.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "cloudspire-pem",
+                         "text": "\"I've got eleven yaks. I used to have twelve, but I count better now.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights."
+                  }
+                 ]
                 }
                ]
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "cloudspire-pem",
-           "text": "\"Have you seen a yak? Brown. Big. Kind eyes. Answers to Dumpling.\""
-          },
-          {
-           "say": "cloudspire-pem",
-           "text": "\"She's not run away. She's just... friendly. She wanders in, and people are too polite to say anything.\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+           ],
+           "else": [
             {
-             "label": "I'll find her",
-             "do": [
-              {
-               "set": {
-                "quest.csyak.1": true
-               }
-              },
-              {
-               "toast": "Ask Auntie Chimi at the tea stall if she's seen a yak."
-              }
-             ]
+             "say": "cloudspire-pem",
+             "text": "\"Have you seen a yak? Brown. Big. Kind eyes. Answers to Dumpling.\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "cloudspire-pem",
+             "text": "\"She's not run away. She's just... friendly. She wanders in, and people are too polite to say anything.\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll find her",
+               "do": [
+                {
+                 "set": {
+                  "quest.csyak.1": true
+                 }
+                },
+                {
+                 "toast": "Ask Auntie Chimi at the tea stall if she's seen a yak."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -14961,7 +15073,7 @@
      "else": [
       {
        "if": {
-        "flag": "glVent"
+        "flag": "glDebateDone"
        },
        "then": [
         {
@@ -15298,16 +15410,29 @@
        ],
        "else": [
         {
-         "say": "emberglen-ledger",
-         "text": "\"I haven't spoken to my cousin for a month, because he's a Steamrift.\""
-        },
-        {
-         "say": "emberglen-ledger",
-         "text": "\"He lives a long way off. Four minutes' walk.\""
-        },
-        {
-         "say": "emberglen-ledger",
-         "text": "\"...I do miss his soup.\""
+         "if": {
+          "flag": "glDebateDone"
+         },
+         "then": [
+          {
+           "say": "emberglen-ledger",
+           "text": "\"We shook hands! Me and my cousin! First time in a month. He's got very soft hands. He puts it down to the mud.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "emberglen-ledger",
+           "text": "\"I haven't spoken to my cousin for a month, because he's a Steamrift.\""
+          },
+          {
+           "say": "emberglen-ledger",
+           "text": "\"He lives a long way off. Four minutes' walk.\""
+          },
+          {
+           "say": "emberglen-ledger",
+           "text": "\"...I do miss his soup.\""
+          }
+         ]
         }
        ]
       }
@@ -15576,10 +15701,10 @@
    "talk": [
     {
      "say": "emberglen-hallcook",
-     "text": "\"Lamb soup. My job is stirring. I've been promoted. I used to be Not Touching.\""
+     "text": "\"It's lamb soup tonight. My job is Counting Spoons. I've been promoted. I used to be Not Touching.\""
     }
    ],
-   "name": "Asa, who's stirring the pot"
+   "name": "Asa, who counts the spoons"
   },
   {
    "id": "emberglen-wooler",
@@ -15733,142 +15858,116 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.eggame.end"
+      "flag": "kd.broken.emberglen",
+      "not": "quest.eggame.1"
      },
      "then": [
       {
        "say": "emberglen-ylva",
-       "text": "\"We're on game two. I should think it'll be done in about forty years.\""
-      },
-      {
-       "say": "emberglen-ylva",
-       "text": "\"Best thing you ever carried, that move.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.eggame.4"
+        "flag": "quest.eggame.end"
        },
        "then": [
         {
-         "say": "",
-         "text": "Granny Runa is sitting in Ylva's thinking chair. Ylva is letting her. They are holding hands, and shouting."
+         "say": "emberglen-ylva",
+         "text": "\"We're on game two. I should think it'll be done in about forty years.\""
         },
         {
          "say": "emberglen-ylva",
-         "text": "\"She WON! After forty years! Look at her smug face! Oh, I've missed that face.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"So the game's over?\""
-        },
-        {
-         "say": "emberglen-ylva",
-         "text": "\"Over? Don't be silly. Best of three.\""
-        },
-        {
-         "if": {
-          "flag": "glVent"
-         },
-         "then": [
-          {
-           "say": "emberglen-ylva",
-           "text": "\"And tomorrow we're going up to that tap, the two of us, to show those chiefs how it's done. Both hands on the wheel. And you say \"after you\".\""
-          }
-         ],
-         "else": [
-          {
-           "say": "emberglen-ylva",
-           "text": "\"And if those chiefs ever stop shouting, we'll show them how to turn that tap. Both hands on the wheel. And you say \"after you\".\""
-          }
-         ]
-        },
-        {
-         "say": "emberglen-ylva",
-         "text": "\"Here. This is the king. He's had a long walk, and he deserves a rest. You look after him.\""
-        },
-        {
-         "say": "emberglen-ylva",
-         "text": "\"You live by a big lamp, don't you? If you ever light it for us, we'll come. Both of us. We'll argue the whole way.\""
-        },
-        {
-         "set": {
-          "emberglen.done": true
-         }
-        },
-        {
-         "set": {
-          "quest.eggame.end": true
-         }
-        },
-        {
-         "pay": -60,
-         "then": []
-        },
-        {
-         "toast": "Found: 60 coin"
-        },
-        {
-         "add": {
-          "have.gl-tafl": 1
-         }
-        },
-        {
-         "toast": "Found: The king from the longest game"
+         "text": "\"Best thing you ever carried, that move.\""
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "quest.eggame.1"
+          "flag": "quest.eggame.4"
          },
          "then": [
           {
+           "say": "",
+           "text": "Granny Runa is sitting in Ylva's thinking chair. Ylva is letting her. They are holding hands, and shouting."
+          },
+          {
+           "say": "emberglen-ylva",
+           "text": "\"She WON! After forty years! Look at her smug face! Oh, I've missed that face.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"So the game's over?\""
+          },
+          {
+           "say": "emberglen-ylva",
+           "text": "\"Over? Don't be silly. Best of three.\""
+          },
+          {
            "if": {
-            "flag": "quest.eggame.3"
+            "flag": "glVent"
            },
            "then": [
             {
-             "choose": "Take the shawl back to Granny Runa.",
-             "options": [
-              {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "if": {
-                  "flag": "kd.broken.emberglen"
-                 },
-                 "then": [
-                  {
-                   "say": "emberglen-ylva",
-                   "text": "\"Oh. It's you. We heard what you did.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "emberglen-ylva",
-                   "text": "\"Sit down, sit down. Not there, that's my thinking chair. Not there, that's my OTHER thinking chair.\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
+             "say": "emberglen-ylva",
+             "text": "\"And tomorrow we're going up to that tap, the two of us, to show those chiefs how it's done. Both hands on the wheel. And you say \"after you\".\""
             }
            ],
            "else": [
             {
+             "say": "emberglen-ylva",
+             "text": "\"And if those chiefs ever stop shouting, we'll show them how to turn that tap. Both hands on the wheel. And you say \"after you\".\""
+            }
+           ]
+          },
+          {
+           "say": "emberglen-ylva",
+           "text": "\"Here. This is the king. He's had a long walk, and he deserves a rest. You look after him.\""
+          },
+          {
+           "say": "emberglen-ylva",
+           "text": "\"You live by a big lamp, don't you? If you ever light it for us, we'll come. Both of us. We'll argue the whole way.\""
+          },
+          {
+           "set": {
+            "emberglen.done": true
+           }
+          },
+          {
+           "set": {
+            "quest.eggame.end": true
+           }
+          },
+          {
+           "pay": -60,
+           "then": []
+          },
+          {
+           "toast": "Found: 60 coin"
+          },
+          {
+           "add": {
+            "have.gl-tafl": 1
+           }
+          },
+          {
+           "toast": "Found: The king from the longest game"
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.eggame.1"
+           },
+           "then": [
+            {
              "if": {
-              "flag": "quest.eggame.2"
+              "flag": "quest.eggame.3"
              },
              "then": [
               {
-               "choose": "Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom).",
+               "choose": "Take the shawl back to Granny Runa.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -15902,11 +16001,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.eggame.1"
+                "flag": "quest.eggame.2"
                },
                "then": [
                 {
-                 "choose": "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)",
+                 "choose": "Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom).",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -15939,68 +16038,108 @@
                ],
                "else": [
                 {
-                 "toast": "Take the shawl back to Granny Runa."
+                 "if": {
+                  "flag": "quest.eggame.1"
+                 },
+                 "then": [
+                  {
+                   "choose": "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.emberglen"
+                       },
+                       "then": [
+                        {
+                         "say": "emberglen-ylva",
+                         "text": "\"Oh. It's you. We heard what you did.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "emberglen-ylva",
+                         "text": "\"Sit down, sit down. Not there, that's my thinking chair. Not there, that's my OTHER thinking chair.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Take the shawl back to Granny Runa."
+                  }
+                 ]
                 }
                ]
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "emberglen-ylva",
-           "text": "\"See this board? The king sits in the middle. He has to get to the edge, and everyone else has to stop him. People have played it since there were longships.\""
-          },
-          {
-           "say": "emberglen-ylva",
-           "text": "\"I'm playing against my friend Runa. We were the spring-keepers, once, she and I. One from each clan. It takes two to turn the great tap, one on each side.\""
-          },
-          {
-           "say": "emberglen-ylva",
-           "text": "\"Then we had a row. She said I'd moved twice. I said she'd EATEN a piece. We both went home cross. That was forty years ago.\""
-          },
-          {
-           "if": {
-            "flag": "glVent"
-           },
-           "then": [
-            {
-             "say": "emberglen-ylva",
-             "text": "\"We still send our moves. But we've never once visited. Neither of us likes to go first.\""
-            }
            ],
            "else": [
             {
              "say": "emberglen-ylva",
-             "text": "\"We still send our moves. But neither of us likes to go first. And now the clans aren't speaking, either.\""
-            }
-           ]
-          },
-          {
-           "say": "emberglen-ylva",
-           "text": "\"The boy who takes them has hurt his toe. Would you take her my move? Tell her: \"Your king is in trouble, you old turnip.\"\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+             "text": "\"See this board? The king sits in the middle. He has to get to the edge, and everyone else has to stop him. People have played it since there were longships.\""
+            },
             {
-             "label": "I'll take it to her",
-             "do": [
+             "say": "emberglen-ylva",
+             "text": "\"I'm playing against my friend Runa. We were the spring-keepers, once, she and I. One from each clan. It takes two to turn the great tap, one on each side.\""
+            },
+            {
+             "say": "emberglen-ylva",
+             "text": "\"Then we had a row. She said I'd moved twice. I said she'd EATEN a piece. We both went home cross. That was forty years ago.\""
+            },
+            {
+             "if": {
+              "flag": "glVent"
+             },
+             "then": [
               {
-               "set": {
-                "quest.eggame.1": true
-               }
-              },
+               "say": "emberglen-ylva",
+               "text": "\"We still send our moves. But we've never once visited. Neither of us likes to go first.\""
+              }
+             ],
+             "else": [
               {
-               "toast": "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)"
+               "say": "emberglen-ylva",
+               "text": "\"We still send our moves. But neither of us likes to go first. And now the clans aren't speaking, either.\""
               }
              ]
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "emberglen-ylva",
+             "text": "\"The boy who takes them has hurt his toe. Would you take her my move? Tell her: \"Your king is in trouble, you old turnip.\"\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll take it to her",
+               "do": [
+                {
+                 "set": {
+                  "quest.eggame.1": true
+                 }
+                },
+                {
+                 "toast": "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)"
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -16935,7 +17074,7 @@
        "then": [
         {
          "say": "emberglen-runa",
-         "text": "\"\"Old turnip\"? She called me a TURNIP? Oh, that's lovely. She's in a good mood.\""
+         "text": "\"She called me an old TURNIP? Oh, that's lovely. She's in a good mood.\""
         },
         {
          "say": "",
@@ -17212,7 +17351,7 @@
      "else": [
       {
        "say": "emberglen-green",
-       "text": "\"It's freezing outside, and look: tomatoes! We run the hot spring water under the beds, so the roots think it's summer.\""
+       "text": "\"It's freezing outside, and look: tomato plants! We run the hot spring water under the beds, so the roots think it's summer.\""
       },
       {
        "say": "emberglen-green",
@@ -17232,14 +17371,14 @@
    "talk": [
     {
      "say": "",
-     "text": "The whole wall is covered in drawings of the same pool of water. Under every one it says NOT YET."
+     "text": "A heap of drawings, all of the same pool of water. Under every one it says NOT YET."
     },
     {
      "say": "",
      "text": "There are three hundred and six of them. The last one just says ZZZZ."
     }
    ],
-   "name": "Una's wall of drawings"
+   "name": "Una's drawings"
   },
   {
    "id": "emberglen-board2",
@@ -17354,8 +17493,8 @@
   {
    "id": "emberglen-find-behindbath",
    "map": "gl-eg-steamrift",
-   "x": 28,
-   "y": 8,
+   "x": 30,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -17734,73 +17873,21 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.eggeyser.end"
+      "flag": "kd.broken.emberglen",
+      "not": "quest.eggeyser.1"
      },
      "then": [
       {
-       "if": {
-        "flag": "chair.nan"
-       },
-       "then": [
-        {
-         "say": "una",
-         "text": "\"You've got a sea with tides, up at your lighthouse? They come and go, with a PATTERN? Let me get my boots.\""
-        },
-        {
-         "set": {
-          "met.una": true
-         }
-        },
-        {
-         "toast": "Una the geyser-watcher joins the lighthouse! Menu > Party: choose who travels with Lee."
-        }
-       ],
-       "else": [
-        {
-         "say": "emberglen-una",
-         "text": "\"Next one in an hour and a half. EVERYONE'S coming.\""
-        }
-       ]
+       "say": "emberglen-una",
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.eggeyser.4"
+        "flag": "quest.eggeyser.end"
        },
        "then": [
-        {
-         "say": "emberglen-una",
-         "text": "\"He's not grumpy at all. He's PUNCTUAL!\""
-        },
-        {
-         "say": "",
-         "text": "She laughs so much that she has to sit down."
-        },
-        {
-         "say": "emberglen-una",
-         "text": "\"Nobody ever asked him. They just said he couldn't be guessed. Here, have my old watch. I've got a better clock now. It's forty metres tall.\""
-        },
-        {
-         "set": {
-          "quest.eggeyser.end": true
-         }
-        },
-        {
-         "pay": -70,
-         "then": []
-        },
-        {
-         "toast": "Found: 70 coin"
-        },
-        {
-         "add": {
-          "have.gl-steamwatch": 1
-         }
-        },
-        {
-         "toast": "Found: Una's geyser watch"
-        },
         {
          "if": {
           "flag": "chair.nan"
@@ -17822,7 +17909,7 @@
          "else": [
           {
            "say": "emberglen-una",
-           "text": "\"If you ever live somewhere with something big to watch, tell me. I'm very good at watching. I'm better at it when I'm awake.\""
+           "text": "\"Next one in an hour and a half. EVERYONE'S coming.\""
           }
          ]
         }
@@ -17830,24 +17917,188 @@
        "else": [
         {
          "if": {
-          "flag": "quest.eggeyser.1"
+          "flag": "quest.eggeyser.4"
          },
          "then": [
           {
+           "say": "emberglen-una",
+           "text": "\"He's not grumpy at all. He's PUNCTUAL!\""
+          },
+          {
+           "say": "",
+           "text": "She laughs so much that she has to sit down."
+          },
+          {
+           "say": "emberglen-una",
+           "text": "\"Nobody ever asked him. They just said he couldn't be guessed. Here, have my old watch. I've got a better clock now. It's forty metres tall.\""
+          },
+          {
+           "set": {
+            "quest.eggeyser.end": true
+           }
+          },
+          {
+           "pay": -70,
+           "then": []
+          },
+          {
+           "toast": "Found: 70 coin"
+          },
+          {
+           "add": {
+            "have.gl-steamwatch": 1
+           }
+          },
+          {
+           "toast": "Found: Una's geyser watch"
+          },
+          {
            "if": {
-            "flag": "quest.eggeyser.3"
+            "flag": "chair.nan"
            },
            "then": [
             {
-             "choose": "Quick! Go and watch Old Grumbler, by the big pool on the terrace.",
-             "options": [
+             "say": "una",
+             "text": "\"You've got a sea with tides, up at your lighthouse? They come and go, with a PATTERN? Let me get my boots.\""
+            },
+            {
+             "set": {
+              "met.una": true
+             }
+            },
+            {
+             "toast": "Una the geyser-watcher joins the lighthouse! Menu > Party: choose who travels with Lee."
+            }
+           ],
+           "else": [
+            {
+             "say": "emberglen-una",
+             "text": "\"If you ever live somewhere with something big to watch, tell me. I'm very good at watching. I'm better at it when I'm awake.\""
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.eggeyser.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.eggeyser.3"
+             },
+             "then": [
               {
-               "label": "I'm on it",
-               "do": []
-              },
+               "choose": "Quick! Go and watch Old Grumbler, by the big pool on the terrace.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "quest.eggeyser.2",
+                    "not": [
+                     "quest.eggeyser.3"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "say": "emberglen-una",
+                     "text": "\"One o'clock. Half past two. Four o'clock. Hang on. Hang ON.\""
+                    },
+                    {
+                     "say": "",
+                     "text": "She writes them in the steam on a window. She counts on her fingers. She borrows some of Lee's."
+                    },
+                    {
+                     "choose": "\"One o'clock, half past two, four o'clock. So when's the next one?\"",
+                     "options": [
+                      {
+                       "label": "Five o'clock",
+                       "do": [
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                        }
+                       ]
+                      },
+                      {
+                       "label": "Whenever he likes",
+                       "do": [
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                        }
+                       ]
+                      },
+                      {
+                       "label": "Half past five",
+                       "do": [
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Half past five! It's an hour and a half, EVERY time!\""
+                        },
+                        {
+                         "say": "rhea",
+                         "text": "\"That's in one minute.\""
+                        },
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"...THAT'S IN ONE MINUTE! Go and look! Not too close!\""
+                        },
+                        {
+                         "set": {
+                          "quest.eggeyser.3": true
+                         }
+                        },
+                        {
+                         "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.emberglen"
+                     },
+                     "then": [
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"I've nothing to say to you today.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.\""
+                      },
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
               {
-               "label": "Just chat",
-               "do": [
+               "if": {
+                "flag": "quest.eggeyser.2"
+               },
+               "then": [
                 {
                  "if": {
                   "flag": "quest.eggeyser.2",
@@ -17937,207 +18188,109 @@
                   }
                  ]
                 }
-               ]
-              }
-             ]
-            }
-           ],
-           "else": [
-            {
-             "if": {
-              "flag": "quest.eggeyser.2"
-             },
-             "then": [
-              {
-               "if": {
-                "flag": "quest.eggeyser.2",
-                "not": [
-                 "quest.eggeyser.3"
-                ]
-               },
-               "then": [
-                {
-                 "say": "emberglen-una",
-                 "text": "\"One o'clock. Half past two. Four o'clock. Hang on. Hang ON.\""
-                },
-                {
-                 "say": "",
-                 "text": "She writes them in the steam on a window. She counts on her fingers. She borrows some of Lee's."
-                },
-                {
-                 "choose": "\"One o'clock, half past two, four o'clock. So when's the next one?\"",
-                 "options": [
-                  {
-                   "label": "Five o'clock",
-                   "do": [
-                    {
-                     "say": "emberglen-una",
-                     "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
-                    }
-                   ]
-                  },
-                  {
-                   "label": "Whenever he likes",
-                   "do": [
-                    {
-                     "say": "emberglen-una",
-                     "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
-                    }
-                   ]
-                  },
-                  {
-                   "label": "Half past five",
-                   "do": [
-                    {
-                     "say": "emberglen-una",
-                     "text": "\"Half past five! It's an hour and a half, EVERY time!\""
-                    },
-                    {
-                     "say": "rhea",
-                     "text": "\"That's in one minute.\""
-                    },
-                    {
-                     "say": "emberglen-una",
-                     "text": "\"...THAT'S IN ONE MINUTE! Go and look! Not too close!\""
-                    },
-                    {
-                     "set": {
-                      "quest.eggeyser.3": true
-                     }
-                    },
-                    {
-                     "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
-                    }
-                   ]
-                  }
-                 ]
-                }
                ],
                "else": [
                 {
                  "if": {
-                  "flag": "kd.broken.emberglen"
+                  "flag": "quest.eggeyser.1"
                  },
                  "then": [
                   {
-                   "say": "emberglen-una",
-                   "text": "\"I've nothing to say to you today.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "emberglen-una",
-                   "text": "\"Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.\""
-                  },
-                  {
-                   "say": "emberglen-una",
-                   "text": "\"Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser.\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ],
-             "else": [
-              {
-               "if": {
-                "flag": "quest.eggeyser.1"
-               },
-               "then": [
-                {
-                 "choose": "Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell).",
-                 "options": [
-                  {
-                   "label": "I'm on it",
-                   "do": []
-                  },
-                  {
-                   "label": "Just chat",
-                   "do": [
+                   "choose": "Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell).",
+                   "options": [
                     {
-                     "if": {
-                      "flag": "quest.eggeyser.2",
-                      "not": [
-                       "quest.eggeyser.3"
-                      ]
-                     },
-                     "then": [
-                      {
-                       "say": "emberglen-una",
-                       "text": "\"One o'clock. Half past two. Four o'clock. Hang on. Hang ON.\""
-                      },
-                      {
-                       "say": "",
-                       "text": "She writes them in the steam on a window. She counts on her fingers. She borrows some of Lee's."
-                      },
-                      {
-                       "choose": "\"One o'clock, half past two, four o'clock. So when's the next one?\"",
-                       "options": [
-                        {
-                         "label": "Five o'clock",
-                         "do": [
-                          {
-                           "say": "emberglen-una",
-                           "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
-                          }
-                         ]
-                        },
-                        {
-                         "label": "Whenever he likes",
-                         "do": [
-                          {
-                           "say": "emberglen-una",
-                           "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
-                          }
-                         ]
-                        },
-                        {
-                         "label": "Half past five",
-                         "do": [
-                          {
-                           "say": "emberglen-una",
-                           "text": "\"Half past five! It's an hour and a half, EVERY time!\""
-                          },
-                          {
-                           "say": "rhea",
-                           "text": "\"That's in one minute.\""
-                          },
-                          {
-                           "say": "emberglen-una",
-                           "text": "\"...THAT'S IN ONE MINUTE! Go and look! Not too close!\""
-                          },
-                          {
-                           "set": {
-                            "quest.eggeyser.3": true
-                           }
-                          },
-                          {
-                           "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
-                          }
-                         ]
-                        }
-                       ]
-                      }
-                     ],
-                     "else": [
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
                       {
                        "if": {
-                        "flag": "kd.broken.emberglen"
+                        "flag": "quest.eggeyser.2",
+                        "not": [
+                         "quest.eggeyser.3"
+                        ]
                        },
                        "then": [
                         {
                          "say": "emberglen-una",
-                         "text": "\"I've nothing to say to you today.\""
+                         "text": "\"One o'clock. Half past two. Four o'clock. Hang on. Hang ON.\""
+                        },
+                        {
+                         "say": "",
+                         "text": "She writes them in the steam on a window. She counts on her fingers. She borrows some of Lee's."
+                        },
+                        {
+                         "choose": "\"One o'clock, half past two, four o'clock. So when's the next one?\"",
+                         "options": [
+                          {
+                           "label": "Five o'clock",
+                           "do": [
+                            {
+                             "say": "emberglen-una",
+                             "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                            }
+                           ]
+                          },
+                          {
+                           "label": "Whenever he likes",
+                           "do": [
+                            {
+                             "say": "emberglen-una",
+                             "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                            }
+                           ]
+                          },
+                          {
+                           "label": "Half past five",
+                           "do": [
+                            {
+                             "say": "emberglen-una",
+                             "text": "\"Half past five! It's an hour and a half, EVERY time!\""
+                            },
+                            {
+                             "say": "rhea",
+                             "text": "\"That's in one minute.\""
+                            },
+                            {
+                             "say": "emberglen-una",
+                             "text": "\"...THAT'S IN ONE MINUTE! Go and look! Not too close!\""
+                            },
+                            {
+                             "set": {
+                              "quest.eggeyser.3": true
+                             }
+                            },
+                            {
+                             "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+                            }
+                           ]
+                          }
+                         ]
                         }
                        ],
                        "else": [
                         {
-                         "say": "emberglen-una",
-                         "text": "\"Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.\""
-                        },
-                        {
-                         "say": "emberglen-una",
-                         "text": "\"Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser.\""
+                         "if": {
+                          "flag": "kd.broken.emberglen"
+                         },
+                         "then": [
+                          {
+                           "say": "emberglen-una",
+                           "text": "\"I've nothing to say to you today.\""
+                          }
+                         ],
+                         "else": [
+                          {
+                           "say": "emberglen-una",
+                           "text": "\"Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.\""
+                          },
+                          {
+                           "say": "emberglen-una",
+                           "text": "\"Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser.\""
+                          }
+                         ]
                         }
                        ]
                       }
@@ -18145,52 +18298,52 @@
                     }
                    ]
                   }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+                  }
                  ]
-                }
-               ],
-               "else": [
-                {
-                 "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
                 }
                ]
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "emberglen-una",
-           "text": "\"Shh. That's Old Grumbler. He's a geyser. He goes off, WHOOSH, higher than a house!\""
-          },
-          {
-           "say": "emberglen-una",
-           "text": "\"Everybody says he does it whenever he likes. I don't think so. I think he's got a PATTERN. But I fell asleep, and I missed him. Three times.\""
-          },
-          {
-           "say": "emberglen-una",
-           "text": "\"Other people must have noticed. Will you ask them what time it was?\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+           ],
+           "else": [
             {
-             "label": "I'll ask them",
-             "do": [
-              {
-               "set": {
-                "quest.eggeyser.1": true
-               }
-              },
-              {
-               "toast": "Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
-              }
-             ]
+             "say": "emberglen-una",
+             "text": "\"Shh. That's Old Grumbler. He's a geyser. He goes off, WHOOSH, higher than a house!\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "emberglen-una",
+             "text": "\"Everybody says he does it whenever he likes. I don't think so. I think he's got a PATTERN. But I fell asleep, and I missed him. Three times.\""
+            },
+            {
+             "say": "emberglen-una",
+             "text": "\"Other people must have noticed. Will you ask them what time it was?\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll ask them",
+               "do": [
+                {
+                 "set": {
+                  "quest.eggeyser.1": true
+                 }
+                },
+                {
+                 "toast": "Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -18230,12 +18383,12 @@
    "id": "emberglen-chairs",
    "map": "gl-eg-steamrift",
    "x": 34,
-   "y": 5,
+   "y": 4,
    "look": "glint",
    "talk": [
     {
      "say": "",
-     "text": "Somebody has put out nine chairs. There's a goat in the best one."
+     "text": "Somebody has put out a row of chairs. There's a goat in the best one."
     },
     {
      "choose": "Sit down and wait for Old Grumbler?",
@@ -18285,7 +18438,8 @@
     },
     {
      "set": {
-      "eg.up": true
+      "eg.up": true,
+      "view.up": 4
      }
     },
     {
@@ -18320,7 +18474,8 @@
     },
     {
      "set": {
-      "eg.up": false
+      "eg.up": false,
+      "view.up": 0
      }
     },
     {
@@ -19166,172 +19321,82 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.fmsong.end"
+      "flag": "kd.broken.frostmoor",
+      "not": "quest.fmsong.1"
      },
      "then": [
       {
        "say": "frostmoor-nomin",
-       "text": "\"They've called the calf Lee. I hope you don't mind. It's a girl.\""
+       "text": "\"You were our friend. That's the hard part.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.fmsong.5"
+        "flag": "quest.fmsong.end"
        },
        "then": [
         {
          "say": "frostmoor-nomin",
-         "text": "\"Grandmother Dulmaa brought my fiddle back herself. She told me. She let it feed? She really did? Oh.\""
-        },
-        {
-         "say": "",
-         "text": "Nomin sits down, and doesn't say anything for a bit."
-        },
-        {
-         "say": "frostmoor-nomin",
-         "text": "\"I don't know why it works. My grandmother didn't know, either. Maybe everybody just needs somebody to say it to them enough times.\""
-        },
-        {
-         "say": "frostmoor-nomin",
-         "text": "\"This string's left over. You keep it.\""
-        },
-        {
-         "set": {
-          "quest.fmsong.end": true
-         }
-        },
-        {
-         "pay": -60,
-         "then": []
-        },
-        {
-         "toast": "Found: 60 coin"
-        },
-        {
-         "add": {
-          "have.gl-horsehair": 1
-         }
-        },
-        {
-         "toast": "Found: Horsehair bow string"
+         "text": "\"They've called the calf Lee. I hope you don't mind. It's a girl.\""
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "quest.fmsong.1"
+          "flag": "quest.fmsong.5"
          },
          "then": [
           {
+           "say": "frostmoor-nomin",
+           "text": "\"Grandmother Dulmaa brought my fiddle back herself. She told me. She let it feed? She really did? Oh.\""
+          },
+          {
+           "say": "",
+           "text": "Nomin sits down, and doesn't say anything for a bit."
+          },
+          {
+           "say": "frostmoor-nomin",
+           "text": "\"I don't know why it works. My grandmother didn't know, either. Maybe everybody just needs somebody to say it to them enough times.\""
+          },
+          {
+           "say": "frostmoor-nomin",
+           "text": "\"This string's left over. You keep it.\""
+          },
+          {
+           "set": {
+            "quest.fmsong.end": true
+           }
+          },
+          {
+           "pay": -60,
+           "then": []
+          },
+          {
+           "toast": "Found: 60 coin"
+          },
+          {
+           "add": {
+            "have.gl-horsehair": 1
+           }
+          },
+          {
+           "toast": "Found: Horsehair bow string"
+          }
+         ],
+         "else": [
+          {
            "if": {
-            "flag": "quest.fmsong.4"
+            "flag": "quest.fmsong.1"
            },
            "then": [
             {
-             "choose": "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)",
-             "options": [
-              {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "if": {
-                  "flag": "quest.fmsong.2",
-                  "not": [
-                   "quest.fmsong.3"
-                  ]
-                 },
-                 "then": [
-                  {
-                   "say": "frostmoor-nomin",
-                   "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
-                  },
-                  {
-                   "choose": "\"So. Which one sings the low note?\"",
-                   "options": [
-                    {
-                     "label": "The one nearest the horse",
-                     "do": [
-                      {
-                       "say": "frostmoor-nomin",
-                       "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
-                      }
-                     ]
-                    },
-                    {
-                     "label": "The fat one",
-                     "do": [
-                      {
-                       "say": "frostmoor-nomin",
-                       "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
-                      },
-                      {
-                       "say": "",
-                       "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
-                      },
-                      {
-                       "say": "frostmoor-nomin",
-                       "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
-                      },
-                      {
-                       "set": {
-                        "quest.fmsong.3": true
-                       }
-                      },
-                      {
-                       "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
-                      }
-                     ]
-                    },
-                    {
-                     "label": "The thin one",
-                     "do": [
-                      {
-                       "say": "frostmoor-nomin",
-                       "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ],
-                 "else": [
-                  {
-                   "if": {
-                    "flag": "kd.broken.frostmoor"
-                   },
-                   "then": [
-                    {
-                     "say": "frostmoor-nomin",
-                     "text": "\"I've nothing to say to you today.\""
-                    }
-                   ],
-                   "else": [
-                    {
-                     "say": "frostmoor-nomin",
-                     "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
-                    }
-                   ]
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ],
-           "else": [
-            {
              "if": {
-              "flag": "quest.fmsong.3"
+              "flag": "quest.fmsong.4"
              },
              "then": [
               {
-               "choose": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
+               "choose": "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)",
                "options": [
                 {
                  "label": "I'm on it",
@@ -19429,85 +19494,99 @@
              "else": [
               {
                "if": {
-                "flag": "quest.fmsong.2"
+                "flag": "quest.fmsong.3"
                },
                "then": [
                 {
-                 "if": {
-                  "flag": "quest.fmsong.2",
-                  "not": [
-                   "quest.fmsong.3"
-                  ]
-                 },
-                 "then": [
+                 "choose": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
+                 "options": [
                   {
-                   "say": "frostmoor-nomin",
-                   "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
+                   "label": "I'm on it",
+                   "do": []
                   },
                   {
-                   "choose": "\"So. Which one sings the low note?\"",
-                   "options": [
+                   "label": "Just chat",
+                   "do": [
                     {
-                     "label": "The one nearest the horse",
-                     "do": [
+                     "if": {
+                      "flag": "quest.fmsong.2",
+                      "not": [
+                       "quest.fmsong.3"
+                      ]
+                     },
+                     "then": [
                       {
                        "say": "frostmoor-nomin",
-                       "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                       "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
+                      },
+                      {
+                       "choose": "\"So. Which one sings the low note?\"",
+                       "options": [
+                        {
+                         "label": "The one nearest the horse",
+                         "do": [
+                          {
+                           "say": "frostmoor-nomin",
+                           "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                          }
+                         ]
+                        },
+                        {
+                         "label": "The fat one",
+                         "do": [
+                          {
+                           "say": "frostmoor-nomin",
+                           "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
+                          },
+                          {
+                           "say": "",
+                           "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
+                          },
+                          {
+                           "say": "frostmoor-nomin",
+                           "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
+                          },
+                          {
+                           "set": {
+                            "quest.fmsong.3": true
+                           }
+                          },
+                          {
+                           "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
+                          }
+                         ]
+                        },
+                        {
+                         "label": "The thin one",
+                         "do": [
+                          {
+                           "say": "frostmoor-nomin",
+                           "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.frostmoor"
+                       },
+                       "then": [
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"I've nothing to say to you today.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
+                        }
+                       ]
                       }
                      ]
-                    },
-                    {
-                     "label": "The fat one",
-                     "do": [
-                      {
-                       "say": "frostmoor-nomin",
-                       "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
-                      },
-                      {
-                       "say": "",
-                       "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
-                      },
-                      {
-                       "say": "frostmoor-nomin",
-                       "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
-                      },
-                      {
-                       "set": {
-                        "quest.fmsong.3": true
-                       }
-                      },
-                      {
-                       "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
-                      }
-                     ]
-                    },
-                    {
-                     "label": "The thin one",
-                     "do": [
-                      {
-                       "say": "frostmoor-nomin",
-                       "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ],
-                 "else": [
-                  {
-                   "if": {
-                    "flag": "kd.broken.frostmoor"
-                   },
-                   "then": [
-                    {
-                     "say": "frostmoor-nomin",
-                     "text": "\"I've nothing to say to you today.\""
-                    }
-                   ],
-                   "else": [
-                    {
-                     "say": "frostmoor-nomin",
-                     "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
                     }
                    ]
                   }
@@ -19517,99 +19596,85 @@
                "else": [
                 {
                  "if": {
-                  "flag": "quest.fmsong.1"
+                  "flag": "quest.fmsong.2"
                  },
                  "then": [
                   {
-                   "choose": "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
-                   "options": [
+                   "if": {
+                    "flag": "quest.fmsong.2",
+                    "not": [
+                     "quest.fmsong.3"
+                    ]
+                   },
+                   "then": [
                     {
-                     "label": "I'm on it",
-                     "do": []
+                     "say": "frostmoor-nomin",
+                     "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
                     },
                     {
-                     "label": "Just chat",
-                     "do": [
+                     "choose": "\"So. Which one sings the low note?\"",
+                     "options": [
                       {
-                       "if": {
-                        "flag": "quest.fmsong.2",
-                        "not": [
-                         "quest.fmsong.3"
-                        ]
-                       },
-                       "then": [
+                       "label": "The one nearest the horse",
+                       "do": [
                         {
                          "say": "frostmoor-nomin",
-                         "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
-                        },
-                        {
-                         "choose": "\"So. Which one sings the low note?\"",
-                         "options": [
-                          {
-                           "label": "The one nearest the horse",
-                           "do": [
-                            {
-                             "say": "frostmoor-nomin",
-                             "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
-                            }
-                           ]
-                          },
-                          {
-                           "label": "The fat one",
-                           "do": [
-                            {
-                             "say": "frostmoor-nomin",
-                             "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
-                            },
-                            {
-                             "say": "",
-                             "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
-                            },
-                            {
-                             "say": "frostmoor-nomin",
-                             "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
-                            },
-                            {
-                             "set": {
-                              "quest.fmsong.3": true
-                             }
-                            },
-                            {
-                             "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
-                            }
-                           ]
-                          },
-                          {
-                           "label": "The thin one",
-                           "do": [
-                            {
-                             "say": "frostmoor-nomin",
-                             "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
-                            }
-                           ]
-                          }
-                         ]
-                        }
-                       ],
-                       "else": [
-                        {
-                         "if": {
-                          "flag": "kd.broken.frostmoor"
-                         },
-                         "then": [
-                          {
-                           "say": "frostmoor-nomin",
-                           "text": "\"I've nothing to say to you today.\""
-                          }
-                         ],
-                         "else": [
-                          {
-                           "say": "frostmoor-nomin",
-                           "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
-                          }
-                         ]
+                         "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
                         }
                        ]
+                      },
+                      {
+                       "label": "The fat one",
+                       "do": [
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
+                        },
+                        {
+                         "say": "",
+                         "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
+                        },
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
+                        },
+                        {
+                         "set": {
+                          "quest.fmsong.3": true
+                         }
+                        },
+                        {
+                         "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
+                        }
+                       ]
+                      },
+                      {
+                       "label": "The thin one",
+                       "do": [
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.frostmoor"
+                     },
+                     "then": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"I've nothing to say to you today.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
                       }
                      ]
                     }
@@ -19618,7 +19683,111 @@
                  ],
                  "else": [
                   {
-                   "toast": "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)"
+                   "if": {
+                    "flag": "quest.fmsong.1"
+                   },
+                   "then": [
+                    {
+                     "choose": "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
+                     "options": [
+                      {
+                       "label": "I'm on it",
+                       "do": []
+                      },
+                      {
+                       "label": "Just chat",
+                       "do": [
+                        {
+                         "if": {
+                          "flag": "quest.fmsong.2",
+                          "not": [
+                           "quest.fmsong.3"
+                          ]
+                         },
+                         "then": [
+                          {
+                           "say": "frostmoor-nomin",
+                           "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
+                          },
+                          {
+                           "choose": "\"So. Which one sings the low note?\"",
+                           "options": [
+                            {
+                             "label": "The one nearest the horse",
+                             "do": [
+                              {
+                               "say": "frostmoor-nomin",
+                               "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                              }
+                             ]
+                            },
+                            {
+                             "label": "The fat one",
+                             "do": [
+                              {
+                               "say": "frostmoor-nomin",
+                               "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
+                              },
+                              {
+                               "say": "",
+                               "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
+                              },
+                              {
+                               "say": "frostmoor-nomin",
+                               "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
+                              },
+                              {
+                               "set": {
+                                "quest.fmsong.3": true
+                               }
+                              },
+                              {
+                               "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
+                              }
+                             ]
+                            },
+                            {
+                             "label": "The thin one",
+                             "do": [
+                              {
+                               "say": "frostmoor-nomin",
+                               "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ],
+                         "else": [
+                          {
+                           "if": {
+                            "flag": "kd.broken.frostmoor"
+                           },
+                           "then": [
+                            {
+                             "say": "frostmoor-nomin",
+                             "text": "\"I've nothing to say to you today.\""
+                            }
+                           ],
+                           "else": [
+                            {
+                             "say": "frostmoor-nomin",
+                             "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)"
+                    }
+                   ]
                   }
                  ]
                 }
@@ -19626,49 +19795,49 @@
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "frostmoor-nomin",
-           "text": "\"Listen.\""
-          },
-          {
-           "say": "",
-           "text": "She draws the bow. It goes: skrrrk."
-          },
-          {
-           "say": "frostmoor-nomin",
-           "text": "\"My strings have snapped, both of them. And today of all days.\""
-          },
-          {
-           "say": "frostmoor-nomin",
-           "text": "\"There's a yak at the Ring Camp who's had a calf, much too early, in all this cold. And she won't look at it. She won't let it feed.\""
-          },
-          {
-           "say": "frostmoor-nomin",
-           "text": "\"There's an old song for that. People sing it to a mother camel who won't look at her baby. I don't know if it works on yaks. But I can't even try it without strings. Will you help?\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+           ],
+           "else": [
             {
-             "label": "I'll get you some strings",
-             "do": [
-              {
-               "set": {
-                "quest.fmsong.1": true
-               }
-              },
-              {
-               "toast": "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp."
-              }
-             ]
+             "say": "frostmoor-nomin",
+             "text": "\"Listen.\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "",
+             "text": "She draws the bow. It goes: skrrrk."
+            },
+            {
+             "say": "frostmoor-nomin",
+             "text": "\"My strings have snapped, both of them. And today of all days.\""
+            },
+            {
+             "say": "frostmoor-nomin",
+             "text": "\"There's a yak at the Ring Camp who's had a calf, much too early, in all this cold. And she won't look at it. She won't let it feed.\""
+            },
+            {
+             "say": "frostmoor-nomin",
+             "text": "\"There's an old song for that. People sing it to a mother camel who won't look at her baby. I don't know if it works on yaks. But I can't even try it without strings. Will you help?\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll get you some strings",
+               "do": [
+                {
+                 "set": {
+                  "quest.fmsong.1": true
+                 }
+                },
+                {
+                 "toast": "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -19787,86 +19956,21 @@
    "talk": [
     {
      "if": {
-      "flag": "quest.fmletter.end"
+      "flag": "kd.broken.frostmoor",
+      "not": "quest.fmletter.1"
      },
      "then": [
       {
-       "if": {
-        "flag": "chair.nan"
-       },
-       "then": [
-        {
-         "say": "batu",
-         "text": "\"I've been thinking. There are lots of people the grey ships have cut off. Nobody's bringing them any letters. A lighthouse could send some. If it had a rider.\""
-        },
-        {
-         "set": {
-          "met.batu": true
-         }
-        },
-        {
-         "toast": "Batu, who wants to ride joins the lighthouse! Menu > Party: choose who travels with Lee."
-        }
-       ],
-       "else": [
-        {
-         "say": "frostmoor-batu",
-         "text": "\"He's told that story every night this week. It's got a wolf in it now.\""
-        }
-       ]
+       "say": "frostmoor-batu",
+       "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.fmletter.5"
+        "flag": "quest.fmletter.end"
        },
        "then": [
-        {
-         "say": "frostmoor-batu",
-         "text": "\"You DID it? It got there?\""
-        },
-        {
-         "say": "",
-         "text": "Batu runs all the way to his grandfather's ger. Lee hears the bell go ting. Then he doesn't hear anything for a while."
-        },
-        {
-         "say": "",
-         "text": "When Batu comes back, his nose is very red. He says it's the cold."
-        },
-        {
-         "say": "frostmoor-batu",
-         "text": "\"He's coming to the fire tonight. He wants to tell everybody the news. HIS news.\""
-        },
-        {
-         "say": "frostmoor-batu",
-         "text": "\"He says you're to keep the bell. And he says, that big lamp of yours: if you ever light it for us, we'll come. He says a rider can see a lamp from a very long way off.\""
-        },
-        {
-         "set": {
-          "frostmoor.done": true
-         }
-        },
-        {
-         "set": {
-          "quest.fmletter.end": true
-         }
-        },
-        {
-         "pay": -70,
-         "then": []
-        },
-        {
-         "toast": "Found: 70 coin"
-        },
-        {
-         "add": {
-          "have.gl-postbell": 1
-         }
-        },
-        {
-         "toast": "Found: The post rider's spare bell"
-        },
         {
          "if": {
           "flag": "chair.nan"
@@ -19888,7 +19992,7 @@
          "else": [
           {
            "say": "frostmoor-batu",
-           "text": "\"If you ever need something carried, fast, you ring that bell. I'll hear it.\""
+           "text": "\"He's told that story every night this week. It's got a wolf in it now.\""
           }
          ]
         }
@@ -19896,54 +20000,93 @@
        "else": [
         {
          "if": {
-          "flag": "quest.fmletter.1"
+          "flag": "quest.fmletter.5"
          },
          "then": [
           {
+           "say": "frostmoor-batu",
+           "text": "\"You DID it? It got there?\""
+          },
+          {
+           "say": "",
+           "text": "Batu runs all the way to his grandfather's ger. Lee hears the bell go ting. Then he doesn't hear anything for a while."
+          },
+          {
+           "say": "",
+           "text": "When Batu comes back, his nose is very red. He says it's the cold."
+          },
+          {
+           "say": "frostmoor-batu",
+           "text": "\"He's coming to the fire tonight. He wants to tell everybody the news. HIS news.\""
+          },
+          {
+           "say": "frostmoor-batu",
+           "text": "\"He says you're to keep the bell. And he says, that big lamp of yours: if you ever light it for us, we'll come. He says a rider can see a lamp from a very long way off.\""
+          },
+          {
+           "set": {
+            "frostmoor.done": true
+           }
+          },
+          {
+           "set": {
+            "quest.fmletter.end": true
+           }
+          },
+          {
+           "pay": -70,
+           "then": []
+          },
+          {
+           "toast": "Found: 70 coin"
+          },
+          {
+           "add": {
+            "have.gl-postbell": 1
+           }
+          },
+          {
+           "toast": "Found: The post rider's spare bell"
+          },
+          {
            "if": {
-            "flag": "quest.fmletter.4"
+            "flag": "chair.nan"
            },
            "then": [
             {
-             "choose": "Run and tell the other Odval! She's at the south gate of the Winter Market.",
-             "options": [
-              {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "if": {
-                  "flag": "kd.broken.frostmoor"
-                 },
-                 "then": [
-                  {
-                   "say": "frostmoor-batu",
-                   "text": "\"Oh. It's you. We heard what you did.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "frostmoor-batu",
-                   "text": "\"Riders used to carry the post right across the steppe. A new horse at every camp, and off again! They could go further in a day than most people went in a week.\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
+             "say": "batu",
+             "text": "\"I've been thinking. There are lots of people the grey ships have cut off. Nobody's bringing them any letters. A lighthouse could send some. If it had a rider.\""
+            },
+            {
+             "set": {
+              "met.batu": true
+             }
+            },
+            {
+             "toast": "Batu, who wants to ride joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
             {
+             "say": "frostmoor-batu",
+             "text": "\"If you ever need something carried, fast, you ring that bell. I'll hear it.\""
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.fmletter.1"
+           },
+           "then": [
+            {
              "if": {
-              "flag": "quest.fmletter.3"
+              "flag": "quest.fmletter.4"
              },
              "then": [
               {
-               "choose": "Find the girl on the west side of the Ring Camp, who keeps her door open.",
+               "choose": "Run and tell the other Odval! She's at the south gate of the Winter Market.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -19977,11 +20120,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.fmletter.2"
+                "flag": "quest.fmletter.3"
                },
                "then": [
                 {
-                 "choose": "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
+                 "choose": "Find the girl on the west side of the Ring Camp, who keeps her door open.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -20015,11 +20158,11 @@
                "else": [
                 {
                  "if": {
-                  "flag": "quest.fmletter.1"
+                  "flag": "quest.fmletter.2"
                  },
                  "then": [
                   {
-                   "choose": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+                   "choose": "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
                    "options": [
                     {
                      "label": "I'm on it",
@@ -20052,7 +20195,47 @@
                  ],
                  "else": [
                   {
-                   "toast": "Run and tell the other Odval! She's at the south gate of the Winter Market."
+                   "if": {
+                    "flag": "quest.fmletter.1"
+                   },
+                   "then": [
+                    {
+                     "choose": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+                     "options": [
+                      {
+                       "label": "I'm on it",
+                       "do": []
+                      },
+                      {
+                       "label": "Just chat",
+                       "do": [
+                        {
+                         "if": {
+                          "flag": "kd.broken.frostmoor"
+                         },
+                         "then": [
+                          {
+                           "say": "frostmoor-batu",
+                           "text": "\"Oh. It's you. We heard what you did.\""
+                          }
+                         ],
+                         "else": [
+                          {
+                           "say": "frostmoor-batu",
+                           "text": "\"Riders used to carry the post right across the steppe. A new horse at every camp, and off again! They could go further in a day than most people went in a week.\""
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Run and tell the other Odval! She's at the south gate of the Winter Market."
+                    }
+                   ]
                   }
                  ]
                 }
@@ -20060,41 +20243,41 @@
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "frostmoor-batu",
-           "text": "\"Can you keep a secret? It's my grandfather. Sukh. He was the best post rider there ever was.\""
-          },
-          {
-           "say": "frostmoor-batu",
-           "text": "\"He's got a little box, and he won't let me open it. He says there's one letter in there. ONE that never got delivered. In his whole life.\""
-          },
-          {
-           "say": "frostmoor-batu",
-           "text": "\"He used to come to the fire every night and tell everybody the news. Now he just sits and looks at the box. He won't talk to me about it. He might talk to you.\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+           ],
+           "else": [
             {
-             "label": "I'll talk to him",
-             "do": [
-              {
-               "set": {
-                "quest.fmletter.1": true
-               }
-              },
-              {
-               "toast": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)"
-              }
-             ]
+             "say": "frostmoor-batu",
+             "text": "\"Can you keep a secret? It's my grandfather. Sukh. He was the best post rider there ever was.\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "frostmoor-batu",
+             "text": "\"He's got a little box, and he won't let me open it. He says there's one letter in there. ONE that never got delivered. In his whole life.\""
+            },
+            {
+             "say": "frostmoor-batu",
+             "text": "\"He used to come to the fire every night and tell everybody the news. Now he just sits and looks at the box. He won't talk to me about it. He might talk to you.\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll talk to him",
+               "do": [
+                {
+                 "set": {
+                  "quest.fmletter.1": true
+                 }
+                },
+                {
+                 "toast": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)"
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
@@ -42849,6 +43032,38 @@
         "stage": "g52"
        }
       ]
+     },
+     {
+      "set": {
+       "emHorn": false,
+       "emTansy": false
+      }
+     },
+     {
+      "if": {
+       "flag": "glDye"
+      },
+      "then": [
+       {
+        "if": {
+         "flag": "glFairTest"
+        },
+        "then": [
+         {
+          "set": {
+           "emHorn": true
+          }
+         }
+        ],
+        "else": [
+         {
+          "set": {
+           "emTansy": true
+          }
+         }
+        ]
+       }
+      ]
      }
     ]
    }
@@ -51723,7 +51938,8 @@
   "egWhoosh": [
    {
     "set": {
-     "eg.up": true
+     "eg.up": true,
+     "view.up": 4
     }
    },
    {
@@ -51735,7 +51951,8 @@
    },
    {
     "set": {
-     "eg.up": false
+     "eg.up": false,
+     "view.up": 0
     }
    }
   ],
@@ -51756,24 +51973,42 @@
     ],
     "else": [
      {
-      "say": "grimma",
-      "text": "\"The spring belongs to both clans now. So every morning we meet at the tap. And every morning, nobody knows who turns it.\""
-     },
-     {
-      "say": "bolli",
-      "text": "\"There used to be two keepers, one from each side. Ylva, over in Ashfell. Runa, over in Steamrift. Then they had a row about a board game, and went home, and nobody's done it properly since.\""
-     },
-     {
-      "say": "rhea",
-      "text": "\"And nobody ever went to ask them?\""
-     },
-     {
-      "say": "grimma",
-      "text": "\"...It's been forty years. It's a bit embarrassing.\""
-     },
-     {
-      "say": "bolli",
-      "text": "\"They might talk to you, though. Start with Ylva. Upper row, in Ashfell. Take a cushion. She talks.\""
+      "if": {
+       "flag": "eg.sent"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Both chiefs look at their boots. \"Ylva,\" they say. \"Upper row, in Ashfell. Take a cushion.\""
+       }
+      ],
+      "else": [
+       {
+        "set": {
+         "eg.sent": true
+        }
+       },
+       {
+        "say": "grimma",
+        "text": "\"The spring belongs to both clans now. So every morning we meet at the tap. And every morning, nobody knows who turns it.\""
+       },
+       {
+        "say": "bolli",
+        "text": "\"There used to be two keepers, one from each side. Ylva, over in Ashfell. Runa, over in Steamrift. Then they had a row about a board game, and went home, and nobody's done it properly since.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"And nobody ever went to ask them?\""
+       },
+       {
+        "say": "grimma",
+        "text": "\"...It's been forty years. It's a bit embarrassing.\""
+       },
+       {
+        "say": "bolli",
+        "text": "\"They might talk to you, though. Start with Ylva. Upper row, in Ashfell. Take a cushion. She talks.\""
+       }
+      ]
      }
     ]
    }
