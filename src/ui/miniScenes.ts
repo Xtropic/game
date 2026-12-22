@@ -247,7 +247,7 @@ export class LightScene extends MiniScene {
         ps.forEach((p, i) => { const ex = p.x - at.x, ey = p.y - at.y, along = ex * dx + ey * dy, side = Math.abs(ex * dy) + Math.abs(ey * dx); if (along > 0) { const d = along + side * 2; if (d < bestD) { bestD = d; bestI = i; } } });
         if (bestI >= 0) { this.cur = bestI; sfx.next(); }
       }
-      if (this.ok() && at) { this.puzzle.turn(at.x, at.y); sfx.bump(); if (this.puzzle.solved()) { this.phase = "lit"; this.clock = 0; sfx.join();
+      if (this.ok() && at) { this.puzzle.turn(at.x, at.y); sfx.bump(); if (this.puzzle.solved()) { this.phase = "lit"; this.clock = 0; sfx.win();
         this.rec.cleared |= 1 << this.li; if (this.puzzle.turns <= this.pars[this.li]) this.rec.par |= 1 << this.li; } }
     } else if (this.phase === "lit") { if (this.inp.wasPressed("cancel")) { this.finish(this.rank()); return; } this.clock += dt; if (this.clock > 1.4 && this.ok()) { if (this.li + 1 >= LEVELS.length) this.phase = "over"; else { this.li++; this.load(); this.phase = "play"; } } }
     else if (this.ok() || this.inp.wasPressed("cancel")) this.finish(this.rank());

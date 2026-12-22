@@ -316,7 +316,7 @@ export class BasePanel {
     if (this.f[`coach.${page}`]) return 0;
     const steps = this.coachSteps(); if (!steps) return 0;
     const at = steps.findIndex((st) => !st.done());
-    if (at < 0) { this.f[`coach.${page}`] = true; this.msg = `You've got it! That's how the ${TAB_NAMES[page].toLowerCase()} page works.`; sfx.join(); return 0; }
+    if (at < 0) { this.f[`coach.${page}`] = true; this.msg = `You've got it! That's how the ${TAB_NAMES[page].toLowerCase()} page works.`; sfx.quest(); return 0; }
     const t = this.text(`Try it (${at + 1} of ${steps.length}): ${steps[at].text}`, 0, 0, fs, "#fff4b0", true, W - 60);
     const h = t.height + 14, y = fy, box = new Graphics().roundRect(x0 + 18, y, W - 36, h, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x0 + 18, y, W - 36, h, 8).stroke({ color: 0xffd860, width: 2 });
     this.view.removeChild(t); this.view.addChild(box, t); t.x = x0 + 30; t.y = y + 7;
