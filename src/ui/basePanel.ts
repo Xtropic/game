@@ -9,8 +9,7 @@
 //   Make      what the workshop and the infirmary make each day
 //   Roads     kith expeditions: send a kith staying here off after one goal (a rare thing, or a technique)
 // Keys as in the menu: Left/Right change page, Up/Down move, Enter picks, Esc steps back or closes. All tappable.
-import { Assets } from "../core/files";
-import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import { keyFor, padState, type Input } from "../core/input";
 import { device, kb, say } from "../core/device";

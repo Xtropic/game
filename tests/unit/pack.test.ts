@@ -57,7 +57,7 @@ describe("loading from packs", () => {
     vi.stubGlobal("document", { querySelector: () => (meta ? { getAttribute: () => meta } : null) });
     vi.stubGlobal("fetch", async (u: string) => { asked.push(u); return existsSync(join(dist, u)) ? new Response(readFileSync(join(dist, u))) : new Response("", { status: 404 }); });
     vi.resetModules();
-    return { asked, files: await import("../../src/core/files") };
+    return { asked, files: await import("../../src/core/files"), Assets: (await import("pixi.js")).Assets };
   }
 
   for (const text of [false, true]) it(`reads each file back from ${text ? "text" : "binary"} packs, asking for a pack once and letting it go after`, async () => {
@@ -90,7 +90,7 @@ describe("loading from packs", () => {
   it("shares a texture until it is unloaded, and lets go of places left long ago but not what a recent one shares", async () => {
     for (const f of ["a", "b", "c", "both"]) put(`map/${f}.webp`, f); pack(dist, false);
     vi.stubGlobal("createImageBitmap", async () => ({ width: 2, height: 2 }));
-    const { files } = await page(true), load = (f: string) => files.Assets.load(`map/${f}.webp`);
+    const { files, Assets } = await page(true), load = (f: string) => Assets.load(`map/${f}.webp`);
     const a = await load("a"), both = await load("both");
     expect(await load("a")).toBe(a);
     files.cameTo(["map/a.webp", "map/both.webp"], 2); files.cameTo(["map/b.webp"], 2); files.cameTo(["map/c.webp", "map/both.webp"], 2);
@@ -114,7 +114,7 @@ it("every file of the game that loads a picture or JSON does it through core/fil
   for (const f of readdirSync(root, { recursive: true }) as string[]) {
     if (!f.endsWith(".ts") || /^(core\/files|audio\/voice|three\/)/.test(f)) continue; // voices have packs of their own; three/ is a test page
     const s = readFileSync(join(root, f), "utf8"), ours = s.match(/import \{([^}]*)\} from "[^"]*core\/files"/)?.[1].split(",").map((n) => n.trim()) ?? [];
-    for (const [name, use] of [["Assets", /\bAssets\.(load|unload|add)/], ["Image", /new Image\(/], ["fetch", /(?<![\w.])fetch\(/]] as const) if (use.test(s) && !ours.includes(name)) bad.push(`${f}: import ${name} from core/files`);
+    for (const [name, use] of [["Image", /new Image\(/], ["fetch", /(?<![\w.])fetch\(/]] as const) if (use.test(s) && !ours.includes(name)) bad.push(`${f}: import ${name} from core/files`);
   }
   expect(bad).toEqual([]);
 });

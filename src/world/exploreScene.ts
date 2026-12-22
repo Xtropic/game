@@ -1,4 +1,3 @@
-import { Assets } from "../core/files";
 import { GODLEE, HERO, PARTNER } from "../edition/edition";
 import { capWorn, newCaps } from "../edition/caps";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
@@ -6,7 +5,7 @@ import { capWorn, newCaps } from "../edition/caps";
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
 import { keyFor, padState, padWords } from "../core/input";
 import { device, say } from "../core/device";
-import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";

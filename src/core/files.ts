@@ -1,9 +1,8 @@
 // The one way in for pictures and JSON. A published page may only hold so many files, so tools/pack.mjs packs the build's
-// small files into a few packs and names their index in index.html (<meta name="packs">). Assets, fetch and Image here
-// stand in for PixiJS's and the browser's own: they take a file from its pack if it has one, else load it as usual, so
-// dev and unpacked builds work as before. Import them from here in any file that loads something; tests/unit/pack.test.ts
-// fails if one doesn't.
-import { Assets as PixiAssets, ImageSource, Texture } from "pixi.js";
+// small files into a few packs and names their index in index.html (<meta name="packs">). In a packed build PixiJS's own
+// Assets.load looks in the packs first, so it is used as ever; for fetch and Image, import the ones here, which stand in for
+// the browser's (tests/unit/pack.test.ts fails if a file doesn't). A file in no pack, or in an unpacked build, loads as usual.
+import { Assets, ImageSource, Texture } from "pixi.js";
 
 /** path -> [pack, offset, length] */
 interface Index { packs: string[]; files: Record<string, [number, number, number]> }
@@ -51,26 +50,24 @@ export async function fetch(path: string): Promise<Response> {
 }
 
 const textures = new Map<string, Promise<Texture>>();
+/** Made straight from the bytes, the way PixiJS makes its own: no blob: address, which a page's rules may refuse to fetch. */
 async function texture(path: string): Promise<Texture> {
-  const b = await packed(path); if (!b) return PixiAssets.load<Texture>(path);
-  // made straight from the bytes, the way PixiJS makes its own: no blob: address, which a page's rules may refuse to fetch
+  const b = await packed(path); if (!b) throw new Error(`${path} is in no pack`);
   return new Texture({ source: new ImageSource({ resource: await createImageBitmap(b), alphaMode: "premultiply-alpha-on-upload", label: path }), label: path });
 }
-export const Assets = {
-  load<T = Texture>(path: string): Promise<T> {
-    if (!packs()) return PixiAssets.load<T>(path);
+if (packs()) {
+  const load = Assets.load.bind(Assets) as (...a: unknown[]) => Promise<unknown>, unload = Assets.unload.bind(Assets);
+  Assets.load = (async (what: unknown, ...rest: unknown[]) => {
+    const path = typeof what === "string" ? clean(what) : ""; if (!(await packs())!.files[path]) return load(what, ...rest);
     let t = textures.get(path);
     if (!t) { t = texture(path); textures.set(path, t); t.catch(() => textures.delete(path)); }
-    return t as Promise<T>;
-  },
-  async unload(path: string): Promise<void> {
-    if (!packs()) return PixiAssets.unload(path);
-    const t = textures.get(path); if (!t) return;
-    textures.delete(path);
-    if (PixiAssets.cache.has(path)) return PixiAssets.unload(path);
-    (await t).destroy(true);
-  },
-};
+    return t;
+  }) as typeof Assets.load;
+  Assets.unload = async (what) => {
+    const path = typeof what === "string" ? clean(what) : "", t = textures.get(path); if (!t) return unload(what);
+    textures.delete(path); (await t).destroy(true);
+  };
+}
 
 /** An <img> whose src may name a packed file. Until its bytes arrive it is not complete, like any picture still loading. */
 export const Image = function (): HTMLImageElement {

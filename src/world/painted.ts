@@ -6,8 +6,8 @@
 //   - painted cut-out figures for whoever has one (Lee, Charlee, some townsfolk): a puppet whose legs walk.
 // Positions in the index are in "painting space" (the painting's own layout size, e.g. 1152 x 768); fronts and
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
-import { Assets, cameTo, fetch } from "../core/files";
-import { Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
+import { cameTo, fetch } from "../core/files";
+import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
@@ -209,7 +209,7 @@ export class PaintedPlace {
     const ax = (d.apron ?? 0) * sx, ay = (d.apron ?? 0) * sy;
     const res = (ground.source as unknown as { resource?: CanvasImageSource }).resource;
     if (res) { battleBg.src = res; battleBg.w = ground.source.width; battleBg.h = ground.source.height; }
-    cameTo([d.ground, ...fronts.map((f) => f.f), ...foliage.map((f) => f.f), ...(d.builds ?? []).map((b) => b.file), "well.webp", "flag.webp"].map((f) => base + f));
+    cameTo([d.ground, ...fronts.map((f) => f.f), ...foliage.map((f) => f.f), ...(d.builds ?? []).map((b) => b.file), ...(d.well ? ["well.webp"] : []), ...(d.flags?.length ? ["flag.webp"] : [])].map((f) => base + f));
     this.apronFrac = { ax, ay, mw, mh };
     const g = new Sprite(ground); g.position.set(-ax, -ay); g.scale.set((mw + 2 * ax) / ground.width, (mh + 2 * ay) / ground.height); this.under.addChild(g);
     // swaying foliage (a slow displacement wobble)
