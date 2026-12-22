@@ -69,12 +69,14 @@ try {
   };
   /** Runs after someone who runs away (Actor.flee) until Lee catches them and they talk; then reads on. */
   const chase = async (id) => {
-    const t0 = Date.now(); let k = "";
+    const t0 = Date.now(); let k = "", still = 0, last = "";
     while (Date.now() - t0 < 240000) {
       const s = await page.evaluate((id) => { const s = window.__lull.scene(), a = s.shown?.find((q) => q.a.id === id)?.a, [fx, fy] = s.feetTile(); return { talking: s.runner.busy || s.dialog.open, at: a && [Math.round(a.x), Math.round(a.y)], fx, fy, ox: s.player.x - fx * 16 - 2, oy: s.player.y - fy * 16 + 2, px: s.player.x - a?.x * 16 - 2, py: s.player.y - a?.y * 16 + 2 }; }, id);
       if (s.talking || !s.at) break;
       const p = await route(s.at[0], s.at[1], false); let want = p?.length > 1 ? (p[1][0] > p[0][0] ? "ArrowRight" : p[1][0] < p[0][0] ? "ArrowLeft" : p[1][1] > p[0][1] ? "ArrowDown" : "ArrowUp") : Math.abs(s.px) > Math.abs(s.py) ? (s.px > 0 ? "ArrowLeft" : "ArrowRight") : s.py > 0 ? "ArrowUp" : "ArrowDown";
       if (p?.length > 1) { if (/Left|Right/.test(want) && Math.abs(s.oy) > 2) want = s.oy > 0 ? "ArrowUp" : "ArrowDown"; else if (/Up|Down/.test(want) && Math.abs(s.ox) > 2) want = s.ox > 0 ? "ArrowLeft" : "ArrowRight"; } // squarely round corners
+      const here = `${s.ox},${s.oy},${s.fx},${s.fy}`; still = here === last ? still + 1 : 0; last = here;
+      if (still > 6) { want = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"][Math.floor(still / 4) % 4]; if (k) await page.keyboard.up(k); k = ""; await page.keyboard.down(want); await page.waitForTimeout(250); await page.keyboard.up(want); continue; } // up against somebody: step aside
       if (want !== k) { if (k) await page.keyboard.up(k); await page.keyboard.down("Shift"); await page.keyboard.down(want); k = want; } await page.waitForTimeout(40);
     }
     if (k) await page.keyboard.up(k); await page.keyboard.up("Shift"); ok(`${id} caught after ${Math.round((Date.now() - t0) / 1000)} s`); return read();
