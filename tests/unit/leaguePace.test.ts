@@ -21,7 +21,7 @@ import b13 from "../../data/battle/gl-cages.json";
 import b14 from "../../data/battle/gl-skarra9.json";
 import { GODLEE } from "../../src/edition/edition";
 import { xpForFoe } from "../../src/cast/attributes";
-import { TOURNEYS, rivalNews, roundBattle } from "../../src/kith/tourney";
+import { TOURNEYS, ringsClosing, rivalNews, roundBattle } from "../../src/kith/tourney";
 import { addKithXp, trainCap, wildKith, type Kith } from "../../src/kith/kith";
 import { act, acting, afterBattle, autoChoice, createBattle, endRound, foeAct, foeQueue, seeded, type BattleDef, type BattleState, type SkillBook } from "../../src/battle/rules";
 
@@ -67,6 +67,13 @@ describe.skipIf(!GODLEE)("the League at a story player's pace", { timeout: 24000
   });
 });
 
+describe.skipIf(!GODLEE)("the rings say when they are about to close", () => {
+  it("only from Frostmoor until Lee leaves it, and not once the Crown is won", () => {
+    for (const stage of ["g31", "g62", "g69", "g70", "g100", "g110"]) expect(ringsClosing({ stage }), stage).toBe("");
+    for (const stage of ["g64", "g65", "g67"]) expect(ringsClosing({ stage }), stage).toMatch(/Every ring is open now/);
+    expect(ringsClosing({ stage: "g67", "won.tourney.frost-crown": true })).toBe("");
+  });
+});
 describe.skipIf(!GODLEE)("Posy's news follows the story", () => {
   it("gives the latest line the story has reached, and none too early", () => {
     expect(rivalNews("g23")).toBe(""); expect(rivalNews("")).toBe("");
