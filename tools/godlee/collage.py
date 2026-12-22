@@ -412,6 +412,7 @@ def build(mid, pats):
     th, tw = len(rows), len(rows[0]); A = APRON
     region, cuts = REGION.get(mid, ("puddle", [])); city = CITY.get(mid)
     raw = [[L.get(c, "grass") for c in r] for r in rows]
+    for x, y, k in (city or {}).get("drawn", ()): raw[y][x] = k  # pines and ice, which the game knows as trees and planks
     if city:  # a way out looks like the stair, bridge or street that leads to it
         for y in range(th):
             for x in range(tw):
@@ -686,7 +687,7 @@ def build(mid, pats):
     dname = mid.replace("gl-", "")
     os.makedirs(f"{OUT}/{dname}", exist_ok=True)
     for f in glob.glob(f"{OUT}/{dname}/front*.webp"): os.remove(f)
-    entry = {"dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True, **({"sky": False} if city and city.get("sky") is False else {})}  # sky: False under the ground (no cloud shadows)
+    entry = {"dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True, **({"sky": False} if city and city.get("sky") is False else {}), **({"fight": list(city["fight"])} if city and city.get("fight") else {})}  # sky: False under the ground (no cloud shadows)
     if city and inside: fronts = []  # a room's things are part of its picture
     elif city:  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files
         SH = 96; seen = {}
@@ -697,7 +698,7 @@ def build(mid, pats):
             at[key] = [x, y, q.width, q.height]; x += q.width + 2; row = max(row, q.height)
         sheet = Image.new("RGBA", (2048, y + row), (0, 0, 0, 0))
         for key, q in seen.items(): sheet.paste(q, tuple(at[key][:2]))
-        if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=84, method=4)
+        if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=78 if len(seen) > 50 else 84, method=4)
         entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6)} for pic, q, X, Y, foot in fronts])
     im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 74) if city and not inside else 82, method=4)
     if os.path.exists(f"{OUT}/{dname}/fronts.json"): os.remove(f"{OUT}/{dname}/fronts.json")

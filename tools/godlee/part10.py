@@ -26,7 +26,7 @@ def add(G):
     S["toSpire"] = [
         fade("The edge of the Gloam. The night before the battle."),
         sett(light="night"),
-        stage("g100"),
+        stage("g100"), iff({"flag": "quest.csbell.1", "not": "quest.csbell.4"}, [], [sett(**{"cloudspire.hush": False})]),  # by now Cloudspire has come out by itself, if Lee never rang the bell
         goto(CAMP, 2, 7, "right"),
         {"regroup": True},
         iff({"flag": ["glForgaveKade"]}, [sett(glKadeWith=True)]),

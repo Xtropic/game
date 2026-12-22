@@ -120,7 +120,18 @@ def spot_on(map_id, taken, which, open_around=7, extra=()):
              and sum(kind_s(x + dx, y + dy) in walk for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= open_around
              and all(abs(x - tx) + abs(y - ty) > 2 for tx, ty in taken)]
     if not found: return None
-    return found[(len(found) * (2 * which + 1)) // 4 % len(found)]
+    first = (len(found) * (2 * which + 1)) // 4 % len(found)
+    def parts(full):  # how many separate pieces the open ground falls into round everybody standing on it
+        free, k = seen - full, 0
+        while free:
+            todo, k = [free.pop()], k + 1
+            while todo:
+                x, y = todo.pop()
+                for t in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if t in free: free.remove(t); todo.append(t)
+        return k
+    was = parts(set(taken)); blocks = lambda t: parts({*taken, t}) > was  # a critter there would shut something off (the mouth of an alley, say)
+    return next((t for t in found[first:] + found[:first] if not blocks(t)), found[first])
 
 
 def add(G):

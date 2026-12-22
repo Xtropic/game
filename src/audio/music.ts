@@ -720,6 +720,11 @@ export const FUNNY = {
       el.play().catch(() => FUNNY.squeal());
     } catch { FUNNY.squeal(); }
   },
+  /** Boing, boing: something small bounding away. */
+  hop(): void {
+    const a = audio.ctx; if (!a) return;
+    for (let i = 0; i < 3; i++) { const t = a.currentTime + i * 0.16, o = a.createOscillator(), g = a.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(300 + i * 70, t); o.frequency.exponentialRampToValueAtTime(760 + i * 120, t + 0.1); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15); o.connect(g).connect(audio.sfxBus); o.start(t); o.stop(t + 0.17); }
+  },
   /** A big man's wobble ending in a long, high, wavering kettle squeal. */
   squeal(): void {
     const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();

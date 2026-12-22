@@ -17,6 +17,8 @@ export interface PaintedDef {
   /** Tiles of surrounding land the ground painting shows past the map on every side (it spans -apron .. size + apron);
    *  the camera may roam into it, so a place's edges show the land round it, never the void. Collision stays on the map. */
   apron?: number;
+  /** A city: the middle of an open bit of ground (tiles) to show behind critter fights, so nobody fights on a roof. */
+  fight?: [number, number];
   /** false: under the ground, where no cloud can throw a shadow. */
   sky?: boolean;
   sea?: number; foamY?: number; well?: [number, number]; flags?: [number, number][];
@@ -196,6 +198,8 @@ export class PaintedPlace {
   private figTex: Record<string, Texture> = {};
   private rig: Record<string, RigInfo> = {};
   ready = false;
+  /** The whole ground painting, for the picture behind a fight. */
+  photo: { src: CanvasImageSource; w: number; h: number } | null = null;
   /** How big people are drawn here (1 = as painted). */
   people = 1;
   private festive = new Container();
@@ -226,8 +230,9 @@ export class PaintedPlace {
 
     const ax = (d.apron ?? 0) * sx, ay = (d.apron ?? 0) * sy;
     const res = (ground.source as unknown as { resource?: CanvasImageSource }).resource;
-    if (res) { battleBg.src = res; battleBg.w = ground.source.width; battleBg.h = ground.source.height; }
+    if (res) { this.photo = { src: res, w: ground.source.width, h: ground.source.height }; battleBg.src = res; battleBg.w = ground.source.width; battleBg.h = ground.source.height; }
     this.apronFrac = { ax, ay, mw, mh };
+    this.groundTex = ground;
     const g = new Sprite(ground); g.position.set(-ax, -ay); g.scale.set((mw + 2 * ax) / ground.width, (mh + 2 * ay) / ground.height); this.under.addChild(g);
     // swaying foliage (a slow displacement wobble)
     if (folTex.length) {
@@ -271,7 +276,7 @@ export class PaintedPlace {
     // chimney smoke, cloud shadows, butterflies
     (d.chimneys ?? []).forEach(([cx, cy]) => { const puffs: { s: Sprite; t: number }[] = []; for (let i = 0; i < 9; i++) { const s = new Sprite(T.smoke); s.anchor.set(0.5); this.over.addChild(s); puffs.push({ s, t: (i / 9) * 4 }); }
       this.anim.push((dt) => puffs.forEach((p) => { p.t = (p.t + dt) % 4; const k = p.t / 4; p.s.x = cx * sx + Math.sin(k * 5 + cx) * 2 + k * 10; p.s.y = cy * sy - k * 26; p.s.scale.set((0.5 + k * 2.2) * 0.22); p.s.alpha = (1 - k) * 0.55 * Math.min(1, k * 8); })); });
-    if (this.sky) for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = /^(frost|fm-)/.test(d.dir) ? 0.22 : /^(ember|eg-)/.test(d.dir) ? 0.3 : 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
+    if (this.sky) for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = /^(frost|fm-)/.test(d.dir) ? 0.22 : 0.32; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
       this.anim.push((dt) => { s.x += dt * 3.2; s.y += dt * 0.8; if (s.x > mw) { s.x = -s.width; s.y = Math.random() * mh - 100; } }); }
     (d.flowers ?? []).forEach(([bx, by], i) => { const s = new Sprite(i % 2 ? T.fly1 : T.fly0); s.anchor.set(0.5); this.over.addChild(s);
       this.anim.push((_dt, t) => { s.x = bx * sx + Math.sin(t * 0.7 + i) * 14 + Math.sin(t * 2.3 + i) * 3; s.y = by * sy + Math.cos(t * 0.9 + i * 2) * 7 - 7; s.scale.x = (1.4 * Math.abs(Math.sin(t * 14 + i)) + 0.2) * 0.3; s.scale.y = 0.42; }); });
@@ -312,6 +317,22 @@ export class PaintedPlace {
     this.ready = true;
   }
 
+  private groundTex: Texture | null = null;
+  /** A room narrower than the screen: its walls carry on to either side, fading into the shadow of the rest of the house (never black bars).
+   *  b: the room with its walls, map px; the top two tiles are its back wall. */
+  carryWalls(b: { x: number; y: number; w: number; h: number }): void {
+    const g = this.groundTex; if (!g) return; const T = this.sx, { ax, ay, mw } = this.apronFrac, k = g.width / (mw + 2 * ax), top = 2 * this.sy, dark = new Graphics();
+    const cut = (x: number, y: number, w: number, h: number): Texture => new Texture({ source: g.source, frame: new Rectangle(Math.round((x + ax) * k), Math.round((y + ay) * k), Math.floor(w * k), Math.floor(h * k)) });
+    for (const side of [-1, 1]) {
+      const wall = side < 0 ? b.x : b.x + b.w - T, back = cut(b.x, b.y, T, top), front = cut(side < 0 ? wall : wall + T * 0.25, b.y + top, T * 0.75, b.h - top);
+      for (let i = 0; i < 12; i++) {
+        const x = side < 0 ? b.x - (i + 1) * T : b.x + b.w + i * T;
+        for (const [t, y, h] of [[back, b.y, top], [front, b.y + top, b.h - top]] as const) { const s = new Sprite(t); s.position.set(x, y); s.width = T + 0.4; s.height = h; this.under.addChild(s); }
+        dark.rect(x, b.y + top, 0.7, b.h - top).fill({ color: 0x000000, alpha: 0.3 }).rect(x, b.y, T + 0.4, b.h).fill({ color: 0x120c08, alpha: Math.min(0.62, 0.06 + i * 0.08) });
+      }
+    }
+    this.under.addChild(dark);
+  }
   private builds: { flag: string; view: Sprite }[] = [];
   /** Shows the buildings whose flags are set. */
   setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = has(b.flag); }

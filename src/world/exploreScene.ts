@@ -185,7 +185,7 @@ export class ExploreScene implements Scene, StoryHost {
   private lineDone: (() => void) | null = null;
   private choiceDone: ((i: number) => void) | null = null;
   private runner!: StoryRunner;
-  private toastLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#f2e3c4", wordWrap: true, wordWrapWidth: 520, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.8 } } });
+  private toastLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#fff6e0", stroke: { color: 0x120c08, width: 4 }, wordWrap: true, wordWrapWidth: 520, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.8 } } });
   private toastTime = 0;
   private openKey = "";
   private objective = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: GODLEE ? 16 : 14, fill: GODLEE ? "#fff6e0" : "#e8dcc0", wordWrap: true, wordWrapWidth: 420, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.9 } } });
@@ -197,6 +197,9 @@ export class ExploreScene implements Scene, StoryHost {
   private ended: Container | null = null;
   private lastTile = "";
   private zonesIn = new Set<number>();
+  /** Someone bounding from one place to another in a chase. */
+  private hop: { id: string; t: number; d: number; dx: number; dy: number } | null = null;
+  private hopMap: WorldMap | null = null;
   private steam = new Set<string>();
   private steamT = 0;
   private hp = 100;
@@ -367,6 +370,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
       for (const d of place.depth) this.people.addChild(d.view);
       if (this.roomBox()) place.under.addChildAt(new Graphics().rect(-2000, -2000, 6000, 6000).fill(0x16110e), 0); // the dark of the rest of the house, as far as the screen goes
+      { const b = this.roomBox(); if (b) place.carryWalls(b); }
       if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
     }).catch(() => { clearTimeout(giveUp); if (this.painted === place) { this.painted = null; this.world.renderable = true; } });
@@ -406,6 +410,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && this.flags.glGodLee && (this.game.gear.rhea?.tier ?? 0) < NAMED) {
       const l = this.game.gear.rhea ?? { tier: 0 }; this.game.gear.rhea = { ...l, tier: NAMED, branch: l.branch ?? "reaper" };
     }
+    const were = new Set(this.shown.map((s) => s.a.id)), here = this.hopMap === this.map; this.hopMap = this.map; // on this same map a moment ago
     for (const s of this.shown) { this.dropFig(s.sprite); s.sprite.destroy(); }
     this.shown = [];
     for (const t of this.shopSigns) t.destroy(); this.shopSigns = [];
@@ -418,6 +423,7 @@ export class ExploreScene implements Scene, StoryHost {
       const sprite = new Sprite(a.look === "note" ? this.noteTex : a.look === "glint" ? this.glintTex : frames.down[0]);
       this.placeActor(sprite, a);
       this.people.addChild(sprite); this.shown.push({ a, sprite, frames });
+      if (a.from && here && !were.has(a.id)) { const dx = (a.from[0] - a.x) * TILE, dy = (a.from[1] - a.y) * TILE; this.hop = { id: a.id, t: 0, d: Math.max(0.5, Math.hypot(dx, dy) / 190), dx, dy }; }
       if (GODLEE && (a as Actor & { trader?: boolean }).trader) {
         const sign = new Text({ text: "SHOP", style: { fontFamily: "Georgia, serif", fontSize: 6, fontWeight: "bold", fill: "#ffd451", stroke: { color: 0x3a2208, width: 2 } }, resolution: 8 });
         sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * 0.88; sign.zIndex = 1e6;
@@ -1046,7 +1052,12 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Puts a battle over the map; on a win, records it, shares out experience, and continues the story. */
   startBattle(which: string | BattleDef, onWin?: () => void, onLose?: () => void): void {
-    if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
+    const spot = this.painted?.def.fight, whole = this.painted?.photo;
+    if (GODLEE && spot && this.painted?.ready && whole) { // in a city: a close view of open ground, not a slice of rooftops (paintBattleBg shows .42 of the width it's given)
+      const d = this.painted.def, a = d.apron ?? 0, k = whole.w / (d.space[0] + 2 * a), w = 11 * k, h = (w * 9) / 16, c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h);
+      c.getContext("2d")!.drawImage(whole.src, (spot[0] + a) * k - w / 2, (spot[1] + a) * k - h / 2, w, h, 0, 0, c.width, c.height);
+      battleBg.src = c; battleBg.w = c.width / 0.42; battleBg.h = c.height; battleBg.fx = 0; battleBg.fy = 0;
+    } else if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
     const found = typeof which === "string" ? BATTLES[which] : which; if (!found) throw new Error(`no battle ${String(which)}`);
     if (GODLEE) for (const u of found.units) if (u.side === "foe" && u.species) this.flags[`seen.${u.species}`] = true; // the Critter Book notes every kind Lee meets
     // a written fight with "party": whoever is travelling with the hero fights it, against the foes it names
@@ -1556,6 +1567,7 @@ export class ExploreScene implements Scene, StoryHost {
     });
     // idle actors breathe: kith shift their weight now and then
     const t = this.game.playSeconds;
+    for (const s of this.shown) if (s.a.look === "glint") s.sprite.alpha = this.flags[`seen.${s.a.id}`] ? 0.3 : 1; // looked at already
     for (const s of this.shown) if (isBeast(s.a.look)) s.sprite.texture = s.frames.down[Math.floor(t * 1.5 + s.a.x) % 2];
     // depth: things lower on screen draw in front
     const feetOf = (x: number, y: number): [number, number] => [x + BOX.ox + BOX.w / 2, y + BOX.oy + BOX.h];
@@ -1587,7 +1599,10 @@ export class ExploreScene implements Scene, StoryHost {
         place(f.sprite, f.look, fx, fy, f.facing, p.moving);
       }
       if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
-      for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
+      const h = this.hop; if (h) { h.t += dt; if (h.t >= h.d) this.hop = null; }
+      for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
+        if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
+        place(n.sprite, n.a.look, fx, fy, "down", false); }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
     }
     depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });
