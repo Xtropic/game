@@ -1,8 +1,9 @@
 {
  "id": "gl-uk-throat",
- "name": "The Long Throat",
+ "name": "The Geyser Field",
  "music": "town",
  "legend": {
+  ",": "grass",
   "-": "water",
   "L": "stall",
   "R": "rock",
@@ -11,36 +12,36 @@
  },
  "rows": [
   "RRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoooRRRRRRRRR",
-  "RRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoooRRRRRRRRR",
-  "RRRRRoooooooRRRRRRRRRRRRRRRoooRRRRRRRRoooRRRRRRRRR",
-  "RRRRRoooooooooRRRRRRRoooo-----oooRRRRRoooRRRRooRRR",
-  "RRRoooooooooooooRRRRooooo-----oooooooooooRRRooooRR",
-  "RRooooooooooooooRRRRoooooooooooooooLoRoooooooLLoRR",
-  "RRoooooooooooooooooooooooooooooooooooooooooooooooR",
-  "RRooLooooooooooooooooooooooLoooooooooooooooooooooR",
-  "RRRooooooooooooooooooooooooooooooooooooooooooooooR",
-  "RRRRoooooooooLooRooooooooooooooooLoRRRoooRooooooRR",
-  "RRRRRRooooRRoRRRRooooooooooooooooRRRRRoooRRooooLRR",
-  "RRRRRRRRooRRRRRRRooooRLoooooooooRRRRRRoooRRoooooRR",
-  "RRRRRRRRooRRRRRRRooooRRRooooooRRRRRRRRoooRRRooooRR",
-  "RRRRRRRoooRRRRRRRooooRRRRRRRRRRRRRRRRRoooRRRoooRRR",
-  "RRRRRoooooooRRRRRooooRRRRRRRRRRRRRRRRRoooRRRooRRRR",
-  "RRRRRRoooooRRRRRRooooRRRRRRRRRRRRRRRRRoooRRRooRRRR",
-  "RRRRRRRRRRRRRRRRRooooRRRRRRRRRRRRRRRRRoooRRRooRRRR",
-  "RRRoooooooooooooooooooooRRRRRRRRRRRRRRoooRRRooRRRR",
-  "RRRoooooooooooooooooooooRRRRRRRRRRRRRRoooRRRooRRRR",
-  "RRRoooooooooooooooooooooRRRRRRRRRRRRRRoooRRRooRRRR",
-  "RRRRRRRoooooooooooooRRRRRRRRRRRRRRRRRRoooRRRooRRRR",
-  "RRRRRoooooooooooooooRRRRRRRRRRRRRRRRRRoooRRooooRRR",
-  "RRRRLoooooooooooooooRRRRRRRRRRRRRRRRRRRRRoooooooRR",
-  "RRRooooooooooooooooooRRRRRRRRRRRRRRRRRRRRoooooooRR",
-  "RRRooooooooooooooooooRRRRRRRRRRRRRRRRRRRoooooooooR",
-  "RRRoooooooooooooooLooRRRRRRRRRRRRRRRRRRRoooooooooR",
-  "RRRooooooooooooooooooRRRRRRRRRRRRRRRRRRRRoooooooRR",
-  "RRRRRooooooooooooooRRRRRRRRRRRRRRRRRRRRRRRRRoooRRR",
-  "RRRRRRRRoooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
+  "RRRRR,,RRRRRRRRRRRR-------RRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRR,,RRRRR-RRRRR--------RRRRRRRRRRRRoooRRRRRRRRR",
+  "RRRRR,,RRR----RRRRRR-----RRRRRRRRRRRRRoooRRRRRRRRR",
+  "RRRRR,,,,,,,RRRRRRRRRRRRRRR,,,RRRRRRRRoooRRRRRRRRR",
+  "RRRRR,,,,,,,,,RRRRRRR,,,,-----,,,RRRRRoooRRRR,,RRR",
+  "RRR,,,,,,,,,,,,,RRRRooooo-----oooooooooooRRR,,,,RR",
+  "RR,,,,,,,,,,,,,,RRRRo,,,,,,,,,,,,,,L,Rooo,,,,LL,RR",
+  "RR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ooo,,,,,,,,R",
+  "RR,,L,,,,,,,,,,,,,,,,,,,,,,L,,,,,,,,,,ooo,,,,,,,,R",
+  "RRR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ooo,,,,,,,,R",
+  "RRRR,,,,,,,,,L,,R,,,o,,,,,,,,,,,,L,RRRoooR,,,,,,RR",
+  "RRRRRR,,,,RR,RRRR,,,o,,,,,,,,,,,,R---RoooRR,,,,LRR",
+  "R-----RRRRRRRRRRR,,,oRL,,,,,,,,,R----RoooRR,,,,,RR",
+  "R------RRRRRRRRRR,,,oRRR,,,,,,---R---RoooRRR,,,,RR",
+  "R-----,,,,,,,RRRR,,,oRRRRR---------RRRoooRRR,,,RRR",
+  "RRRRR,,,,,,,,,RRR,,,oRRRR----------RRRoooRRR,,RRRR",
+  "RRRRRRR,,,,,RRRRR,,,oRRRRR---------RRRoooRRR,,RRRR",
+  "RRRRRRRRRRRRRRRRR,,,oRRRRRRRRR---RRRRRoooRRR,,--RR",
+  "RRRoooooooooooooooooooooRRR---RRRRRRRRoooR-------R",
+  "RRRoooooooooooooooooooooRR-----RRRRRRRoooRR-----RR",
+  "RRRoooooooooooooooooooooRRR---RRRRRRRRoooRRR,,RRRR",
+  "RRRRRRR,,,,,,,,,,,,,RRRRRRRRRRR--RRRRRoooRRR,,RRRR",
+  "RRRRR,,,,,,,,,,,,,,,RRRRRRRRR-----RRRRoooRR,,,,RRR",
+  "RRRRL,,,,,,,,,,,,,,,RRRRRRRR-------RRRRRR,,,,,,,RR",
+  "RRR,,,,,,,,,,,,,,,,,,RRRRRR--------RRRRRR,,,,,,,RR",
+  "RRR,,,,,,,,,,,,,,,,,,RRRRRR--------RRRRR,,,,,,,,,R",
+  "RRR,,,,,,,,,,,,,,,L,,RRRRRRR-------RRRRR,,,,,,,,,R",
+  "RRR,,,,,,,,,,,,,,,,,,RR-------RRRRRRRRRRR,,,,,,,RR",
+  "RRRRR,,,,,,,,,,,,,,RRR----------RRRRRRRRRRRR,,,RRR",
+  "RRRRRRRR,,,,,RRRRRRRRRR--------RRRRRRRRRRRRR,,RRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRR"
  ],
  "entities": [
@@ -236,20 +237,6 @@
     ]
    ],
    "look": "water"
-  },
-  {
-   "when": {
-    "not": "found.kettle.throatnook"
-   },
-   "kind": "stonewall",
-   "at": [
-    [
-     8,
-     13,
-     9,
-     13
-    ]
-   ]
   }
  ],
  "lights": [
@@ -446,10 +433,10 @@
     "flag": "kettle.s2",
     "not": "kettle.done"
    },
-   "text": "On down the tunnel.",
+   "text": "Let the geyser throw you over the pool, and go on.",
    "at": [
-    44,
-    30
+    45,
+    17
    ]
   },
   {
@@ -508,9 +495,5 @@
     10
    ]
   }
- ],
- "dark": {
-  "alpha": 0.7,
-  "lamp": 5
- }
+ ]
 }

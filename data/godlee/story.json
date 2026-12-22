@@ -17980,6 +17980,26 @@
       {
        "say": "",
        "text": "It's set to the lava. The crust is thick now. It's proper rock, and it will stay."
+      },
+      {
+       "if": {
+        "not": "kettle.caddy"
+       },
+       "then": [
+        {
+         "say": "rhea",
+         "text": "\"I wonder what the other way does. Just a quick go.\""
+        },
+        {
+         "say": "",
+         "text": "Glug, glug, splosh. Down in the old stone bath, something bobs up with a clonk."
+        },
+        {
+         "set": {
+          "kettle.caddy": true
+         }
+        }
+       ]
       }
      ],
      "else": [
@@ -18039,7 +18059,7 @@
             },
             {
              "say": "",
-             "text": "Ketil's voice, from up the stairs: \"Ooh! Is that a FOOT bath?\""
+             "text": "Ketil's voice, from up the hill: \"Ooh! Is that a FOOT bath?\""
             }
            ]
           },
@@ -18137,7 +18157,7 @@
               },
               {
                "say": "",
-               "text": "Ketil's voice, from up the stairs: \"Ooh! Is that a FOOT bath?\""
+               "text": "Ketil's voice, from up the hill: \"Ooh! Is that a FOOT bath?\""
               }
              ]
             },
@@ -18218,11 +18238,11 @@
    "talk": [
     {
      "say": "",
-     "text": "A warm breath of air is coming out between these stones. Charlee sneezes into it, and it sneezes back."
+     "text": "Somebody has piled these stones up on purpose. Charlee sneezes into the gap, and it sneezes back."
     },
     {
      "say": "rhea",
-     "text": "\"There's a hollow behind here!\""
+     "text": "\"There's a way through behind here!\""
     },
     {
      "set": {
@@ -18247,7 +18267,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A little round bubble in the rock, where gas got trapped when the lava was runny. Somebody has used it as a larder: a pot of honey salve, and a very old bun."
+     "text": "A tiny private pool, with a stone for a seat and a towel on a peg. On the seat: a pot of honey salve, and a very old bun."
     },
     {
      "set": {
@@ -18267,6 +18287,28 @@
     "not": "found.kettle.stairbox"
    },
    "name": "Something glinting"
+  },
+  {
+   "id": "kettle-colours",
+   "map": "gl-uk-stair",
+   "x": 31,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Blue in the middle, bright as a kingfisher. Then a ring of yellow. Then orange. Then rusty red."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Those colours are ALIVE. They're billions of tiny living things, too small to see. Each kind likes a different heat, so they grow in rings.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"The middle's just very deep, very clear, and very, very hot. So nobody paddles. Charlee. NOBODY.\""
+    }
+   ],
+   "name": "The rainbow pool"
   },
   {
    "id": "kettle-moss",
@@ -18691,34 +18733,9 @@
    "name": "A clinkerback"
   },
   {
-   "id": "kettle-loose-throatnook",
-   "map": "gl-uk-throat",
-   "x": 8,
-   "y": 13,
-   "look": "glint",
-   "talk": [
-    {
-     "say": "",
-     "text": "These stones aren't stuck down. Somebody has piled them up, quite neatly, to hide something."
-    },
-    {
-     "set": {
-      "found.kettle.throatnook": true
-     }
-    },
-    {
-     "sfx": "clank"
-    }
-   ],
-   "when": {
-    "not": "found.kettle.throatnook"
-   },
-   "name": "Loose stones"
-  },
-  {
    "id": "kettle-find-throatbox",
    "map": "gl-uk-throat",
-   "x": 6,
+   "x": 7,
    "y": 16,
    "look": "glint",
    "talk": [
@@ -18757,7 +18774,7 @@
    "talk": [
     {
      "say": "",
-     "text": "The rock lies in folds, like a rug somebody has pushed against a wall."
+     "text": "Under the moss the rock lies in folds, like a rug somebody has pushed against a wall."
     },
     {
      "say": "rhea",
@@ -18765,10 +18782,10 @@
     },
     {
      "say": "rhea",
-     "text": "\"And this whole tunnel's the same. The outside went hard, the inside ran away downhill, and it left an empty pipe. It's a lava tube!\""
+     "text": "\"And the moss is the greenest green I've ever seen. It can take a hundred years to grow this thick. Tread softly, Charlee.\""
     }
    ],
-   "name": "A floor like coiled rope"
+   "name": "Rock like coiled rope"
   },
   {
    "id": "kettle-ketil-throat",
@@ -18809,7 +18826,7 @@
         },
         {
          "say": "kettle-ketil",
-         "text": "\"The shutter on the east side has lost its handle. Gran keeps a spare in the cave down on the west. Send the water west first.\""
+         "text": "\"The shutter on the east side has lost its handle. Gran keeps a spare in the hollow down on the west. Send the water west first.\""
         }
        ]
       }
@@ -18854,7 +18871,7 @@
        "else": [
         {
          "say": "",
-         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+         "text": "Bong. Bink. BLARP. The whole valley makes a noise like a cow falling down the stairs."
         },
         {
          "sfx": "trump"
@@ -18919,7 +18936,7 @@
        "else": [
         {
          "say": "",
-         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+         "text": "Bong. Bink. BLARP. The whole valley makes a noise like a cow falling down the stairs."
         },
         {
          "sfx": "trump"
@@ -18985,7 +19002,7 @@
        "else": [
         {
          "say": "",
-         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+         "text": "Bong. Bink. BLARP. The whole valley makes a noise like a cow falling down the stairs."
         },
         {
          "sfx": "trump"
@@ -19052,7 +19069,7 @@
        "else": [
         {
          "say": "",
-         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+         "text": "Bong. Bink. BLARP. The whole valley makes a noise like a cow falling down the stairs."
         },
         {
          "sfx": "trump"
@@ -19123,7 +19140,7 @@
         },
         {
          "say": "",
-         "text": "Five notes, low to high, climbing up the hall one on top of the other. And the hall sings them back."
+         "text": "Five notes, low to high, climbing up the cliffs one on top of the other. And the cliffs sing them back."
         },
         {
          "say": "",
@@ -19143,7 +19160,7 @@
        "else": [
         {
          "say": "",
-         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+         "text": "Bong. Bink. BLARP. The whole valley makes a noise like a cow falling down the stairs."
         },
         {
          "sfx": "trump"
@@ -19198,7 +19215,7 @@
    "talk": [
     {
      "say": "",
-     "text": "The walls are made of hundreds of stone pillars, packed together like pencils in a box. Nearly every one has six sides."
+     "text": "The cliffs are made of hundreds of stone pillars, packed together like pencils in a box. Nearly every one has six sides."
     },
     {
      "say": "rhea",
@@ -19508,7 +19525,7 @@
      "else": [
       {
        "say": "kettle-ketil",
-       "text": "\"Hit the stones and they sing. I tried for tea in here, but the kettle joined in.\""
+       "text": "\"Hit the stones and they sing. I tried to make tea, but the kettle joined in.\""
       },
       {
        "say": "kettle-ketil",
@@ -19644,7 +19661,7 @@
     },
     {
      "say": "rhea",
-     "text": "\"Ice, in a volcano! Cold air's heavy. It sinks down in here in the winter, and it can't get out again. Some lava caves have ice in them all year round.\""
+     "text": "\"Ice, on a volcano! It's the toe of a glacier. Snow falls up on top year after year, squashes into ice, and slides downhill, so slowly you'd never see it move.\""
     },
     {
      "say": "rhea",
@@ -19878,7 +19895,7 @@
     },
     {
      "say": "rhea",
-     "text": "\"Hello, you. You've come the wrong way, haven't you? The warm's all back there.\""
+     "text": "\"Hello, you. You've come the wrong way, haven't you? The warm's all back there, on the rainbow side.\""
     },
     {
      "say": "",
@@ -20070,7 +20087,7 @@
      "then": [
       {
        "say": "",
-       "text": "It burns with a steady gold flame."
+       "text": "It cracks and flaps in the wind, as if it had waited weeks to do it."
       }
      ],
      "else": [
@@ -20104,7 +20121,7 @@
           },
           {
            "say": "",
-           "text": "The third lamp catches. The light goes into the black glass and out again, from wall to wall to wall, until the whole garden is full of little gold stars."
+           "text": "The third flag runs up its pole and snaps open in the wind. Red, yellow, blue, one on every hill."
           },
           {
            "say": "",
@@ -20112,10 +20129,10 @@
           },
           {
            "say": "rhea",
-           "text": "\"It's a rule, isn't it? You can't go down until all three are lit. So you can always see your way home.\""
+           "text": "\"It's a rule, isn't it? You can't go in until all three are flying. So anybody looking knows where you are.\""
           },
           {
-           "toast": "All three lamps are lit! The way down is open."
+           "toast": "All three flags are up! The way in is open."
           },
           {
            "mood": ""
@@ -20123,7 +20140,7 @@
          ],
          "else": [
           {
-           "toast": "The lamp is lit!"
+           "toast": "Up it goes!"
           }
          ]
         }
@@ -20141,7 +20158,7 @@
      ]
     }
    ],
-   "name": "A lava-watcher's lamp"
+   "name": "A lava-watcher's flagpole"
   },
   {
    "id": "kettle-lamps-1",
@@ -20157,7 +20174,7 @@
      "then": [
       {
        "say": "",
-       "text": "It burns with a steady gold flame."
+       "text": "It cracks and flaps in the wind, as if it had waited weeks to do it."
       }
      ],
      "else": [
@@ -20191,7 +20208,7 @@
           },
           {
            "say": "",
-           "text": "The third lamp catches. The light goes into the black glass and out again, from wall to wall to wall, until the whole garden is full of little gold stars."
+           "text": "The third flag runs up its pole and snaps open in the wind. Red, yellow, blue, one on every hill."
           },
           {
            "say": "",
@@ -20199,10 +20216,10 @@
           },
           {
            "say": "rhea",
-           "text": "\"It's a rule, isn't it? You can't go down until all three are lit. So you can always see your way home.\""
+           "text": "\"It's a rule, isn't it? You can't go in until all three are flying. So anybody looking knows where you are.\""
           },
           {
-           "toast": "All three lamps are lit! The way down is open."
+           "toast": "All three flags are up! The way in is open."
           },
           {
            "mood": ""
@@ -20210,7 +20227,7 @@
          ],
          "else": [
           {
-           "toast": "The lamp is lit!"
+           "toast": "Up it goes!"
           }
          ]
         }
@@ -20228,7 +20245,7 @@
      ]
     }
    ],
-   "name": "A lava-watcher's lamp"
+   "name": "A lava-watcher's flagpole"
   },
   {
    "id": "kettle-lamps-2",
@@ -20244,7 +20261,7 @@
      "then": [
       {
        "say": "",
-       "text": "It burns with a steady gold flame."
+       "text": "It cracks and flaps in the wind, as if it had waited weeks to do it."
       }
      ],
      "else": [
@@ -20278,7 +20295,7 @@
           },
           {
            "say": "",
-           "text": "The third lamp catches. The light goes into the black glass and out again, from wall to wall to wall, until the whole garden is full of little gold stars."
+           "text": "The third flag runs up its pole and snaps open in the wind. Red, yellow, blue, one on every hill."
           },
           {
            "say": "",
@@ -20286,10 +20303,10 @@
           },
           {
            "say": "rhea",
-           "text": "\"It's a rule, isn't it? You can't go down until all three are lit. So you can always see your way home.\""
+           "text": "\"It's a rule, isn't it? You can't go in until all three are flying. So anybody looking knows where you are.\""
           },
           {
-           "toast": "All three lamps are lit! The way down is open."
+           "toast": "All three flags are up! The way in is open."
           },
           {
            "mood": ""
@@ -20297,7 +20314,7 @@
          ],
          "else": [
           {
-           "toast": "The lamp is lit!"
+           "toast": "Up it goes!"
           }
          ]
         }
@@ -20315,7 +20332,7 @@
      ]
     }
    ],
-   "name": "A lava-watcher's lamp"
+   "name": "A lava-watcher's flagpole"
   },
   {
    "id": "kettle-grille",
@@ -20326,13 +20343,35 @@
    "talk": [
     {
      "say": "",
-     "text": "A notice: \"NO WATCHER GOES DOWN TILL ALL THREE LAMPS ARE LIT. THAT MEANS YOU, KETIL.\""
+     "text": "A notice: \"NO WATCHER GOES IN TILL ALL THREE FLAGS ARE UP. THAT MEANS YOU, KETIL.\""
     }
    ],
    "when": {
     "not": "kettle.lamps"
    },
    "name": "An iron grille"
+  },
+  {
+   "id": "kettle-stripes",
+   "map": "gl-uk-glass",
+   "x": 40,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Pink, then gold, then cream, then green, then pink again, as if somebody had iced a whole mountain and couldn't choose."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Hot water and steam have been soaking through this rock for thousands of years, and changing what's in it. Iron goes red and yellow, like rust. Every stripe's a different mixture.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee rolls in it. Now there are striped hills and a striped dog."
+    }
+   ],
+   "name": "The striped hills"
   },
   {
    "id": "kettle-glass",
@@ -20387,11 +20426,11 @@
    "talk": [
     {
      "say": "",
-     "text": "An ember moth sits on the wall, wings out flat, warming itself at nothing in particular."
+     "text": "An ember moth sits on the wall, wings out flat, sunning itself on the pinkest stripe it could find."
     },
     {
      "say": "rhea",
-     "text": "\"There must be a lamp near here that used to be lit. It remembers.\""
+     "text": "\"It thinks this pink bit is the biggest flower in the world.\""
     }
    ],
    "name": "An ember moth"
@@ -20506,7 +20545,7 @@
      "then": [
       {
        "say": "kettle-ketil",
-       "text": "\"Three lamps. Gran'll have seen that, right down at the bottom. She'll know somebody's coming!\""
+       "text": "\"Three flags! They pull a wire, and it rings a little bell in the hut. Gran'll know somebody's coming!\""
       },
       {
        "say": "kettle-ketil",
@@ -20516,11 +20555,11 @@
      "else": [
       {
        "say": "kettle-ketil",
-       "text": "\"Three watchers' lamps in here. All three have to be lit before the grille goes up. Any order you like. Keep to the walls and you'll find them.\""
+       "text": "\"Three watchers' flags, on three hills. All three have to be up before the grille opens. Any order you like.\""
       },
       {
        "say": "kettle-ketil",
-       "text": "\"I made tea in the dark. I think it's tea. Something in it is moving.\""
+       "text": "\"I made tea with a sprig of something. I think it's tea. It's gone the same colour as the hills.\""
       }
      ]
     }
@@ -21926,8 +21965,8 @@
   {
    "id": "wild-uk-glass",
    "map": "gl-uk-glass",
-   "x": 33,
-   "y": 24,
+   "x": 38,
+   "y": 23,
    "look": "glint",
    "talk": [
     {
@@ -32531,7 +32570,7 @@
      "else": [
       {
        "say": "",
-       "text": "A cave mouth in the black cliff, breathing warm air. There's a rope across it, and a sign: LAVA-WATCHERS ONLY. IF THE BELL RANG THIS MORNING, ALL IS WELL."
+       "text": "A stair cut in the black cliff, going up and up into bright steam. There's a rope across it, and a sign: LAVA-WATCHERS ONLY. IF THE BELL RANG THIS MORNING, ALL IS WELL."
       }
      ]
     }
@@ -32594,9 +32633,193 @@
      "else": [
       {
        "say": "",
-       "text": "A cave mouth in the black cliff, breathing warm air. There's a rope across it, and a sign: LAVA-WATCHERS ONLY. IF THE BELL RANG THIS MORNING, ALL IS WELL."
+       "text": "A stair cut in the black cliff, going up and up into bright steam. There's a rope across it, and a sign: LAVA-WATCHERS ONLY. IF THE BELL RANG THIS MORNING, ALL IS WELL."
       }
      ]
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "at": [
+    45,
+    17
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "kettle.geyser"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The ground rumbles. The puddle Lee is standing in goes suddenly, suspiciously flat."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Uh oh. Charlee, hold on to your ears.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's a geyser! Deep down the water gets hotter than boiling, but the weight of the water on top stops it bubbling. Then a little bit spills over, and...\""
+      },
+      {
+       "set": {
+        "kettle.geyser": true
+       }
+      }
+     ]
+    },
+    {
+     "sfx": "splash"
+    },
+    {
+     "toast": "WHOOOOSH!"
+    },
+    {
+     "hop": {
+      "x": 45,
+      "y": 21,
+      "high": 64
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "at": [
+    44,
+    22
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "kettle.geyser"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The ground rumbles. The puddle Lee is standing in goes suddenly, suspiciously flat."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Uh oh. Charlee, hold on to your ears.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's a geyser! Deep down the water gets hotter than boiling, but the weight of the water on top stops it bubbling. Then a little bit spills over, and...\""
+      },
+      {
+       "set": {
+        "kettle.geyser": true
+       }
+      }
+     ]
+    },
+    {
+     "sfx": "splash"
+    },
+    {
+     "toast": "WHOOOOSH!"
+    },
+    {
+     "hop": {
+      "x": 44,
+      "y": 16,
+      "high": 64
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "at": [
+    8,
+    11
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "kettle.geyser"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The ground rumbles. The puddle Lee is standing in goes suddenly, suspiciously flat."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Uh oh. Charlee, hold on to your ears.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's a geyser! Deep down the water gets hotter than boiling, but the weight of the water on top stops it bubbling. Then a little bit spills over, and...\""
+      },
+      {
+       "set": {
+        "kettle.geyser": true
+       }
+      }
+     ]
+    },
+    {
+     "sfx": "splash"
+    },
+    {
+     "toast": "WHOOOOSH!"
+    },
+    {
+     "hop": {
+      "x": 9,
+      "y": 16,
+      "high": 64
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "at": [
+    11,
+    16
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "kettle.geyser"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The ground rumbles. The puddle Lee is standing in goes suddenly, suspiciously flat."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Uh oh. Charlee, hold on to your ears.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's a geyser! Deep down the water gets hotter than boiling, but the weight of the water on top stops it bubbling. Then a little bit spills over, and...\""
+      },
+      {
+       "set": {
+        "kettle.geyser": true
+       }
+      }
+     ]
+    },
+    {
+     "sfx": "splash"
+    },
+    {
+     "toast": "WHOOOOSH!"
+    },
+    {
+     "hop": {
+      "x": 10,
+      "y": 11,
+      "high": 64
+     }
     }
    ]
   },
@@ -32834,7 +33057,8 @@
     31
    ],
    "when": {
-    "not": "kettle.crust1"
+    "not": "kettle.crust1",
+    "flag": "kettle.crust0"
    },
    "do": [
     {
@@ -32854,7 +33078,8 @@
     31
    ],
    "when": {
-    "not": "kettle.crust2"
+    "not": "kettle.crust2",
+    "flag": "kettle.crust1"
    },
    "do": [
     {
@@ -32874,7 +33099,8 @@
     31
    ],
    "when": {
-    "not": "kettle.crust3"
+    "not": "kettle.crust3",
+    "flag": "kettle.crust2"
    },
    "do": [
     {
@@ -32894,7 +33120,8 @@
     31
    ],
    "when": {
-    "not": "kettle.crust4"
+    "not": "kettle.crust4",
+    "flag": "kettle.crust3"
    },
    "do": [
     {
@@ -32914,7 +33141,8 @@
     31
    ],
    "when": {
-    "not": "kettle.crust5"
+    "not": "kettle.crust5",
+    "flag": "kettle.crust4"
    },
    "do": [
     {
@@ -33849,7 +34077,7 @@
     },
     {
      "say": "",
-     "text": "The heap of black stones in the corner uncurls. So does the one next to it. They have noses."
+     "text": "The heap of black stones in the sunshine uncurls. So does the one next to it. They have noses."
     },
     {
      "say": "rhea",
@@ -33969,11 +34197,11 @@
     },
     {
      "say": "",
-     "text": "Small orange lights come spiralling down from the roof. One lands on Lee's lamp and gives it a kiss."
+     "text": "Big orange wings come spiralling down out of the sun. One moth lands on Lee's cap badge and gives it a kiss."
     },
     {
      "say": "rhea",
-     "text": "\"Um. I think they're in love with my lamp.\""
+     "text": "\"Um. I think it's in love with my hat.\""
     },
     {
      "say": "",
@@ -34021,7 +34249,7 @@
         },
         {
          "say": "",
-         "text": "The moths settle on the columns, like a hundred tiny candles. The biggest one gives the lamp one last, sad look."
+         "text": "The moths settle on the columns, like a hundred tiny candles. The biggest one gives the hat one last, sad look."
         }
        ]
       }
@@ -34037,7 +34265,7 @@
         },
         {
          "say": "",
-         "text": "The moths settle on the columns, like a hundred tiny candles. The biggest one gives the lamp one last, sad look."
+         "text": "The moths settle on the columns, like a hundred tiny candles. The biggest one gives the hat one last, sad look."
         }
        ]
       }
@@ -34068,7 +34296,7 @@
      }
     },
     {
-     "toast": "Across the Organ Hall!"
+     "toast": "Across the Organ Cliffs!"
     }
    ]
   },
@@ -51877,7 +52105,7 @@
    },
    {
     "say": "kettle-ketil",
-    "text": "\"We look after the bell. Deep down under the Kettle there's a hut, with thermometers, and a bell on a wire that goes all the way up to the valley. Every morning somebody rings it. It means ALL'S WELL. Both clans get up by it.\""
+    "text": "\"We look after the bell. Right in the heart of the Kettle there's a hut, with thermometers, and a bell on a wire that goes all the way up to the valley. Every morning somebody rings it. It means ALL'S WELL. Both clans get up by it.\""
    },
    {
     "say": "kettle-ketil",
@@ -51901,7 +52129,7 @@
    },
    {
     "say": "kettle-ketil",
-    "text": "\"I know all the old water wheels. I'd go myself, I'm not scared of anything! Except sheep. It's just, the rule is nobody goes down alone.\""
+    "text": "\"I know all the old water wheels. I'd go myself, I'm not scared of anything! Except sheep. It's just, the rule is nobody goes alone.\""
    },
    {
     "say": "ash",
@@ -51909,10 +52137,10 @@
    },
    {
     "say": "kettle-ketil",
-    "text": "\"Three of us! Then that's allowed. I'll bring the teapot.\""
+    "text": "\"Three of us! Then that's allowed. It's the prettiest walk in the world, honest. Only, bits of it are on fire. I'll bring the teapot.\""
    },
    {
-    "choose": "Go down and find Hrefna?",
+    "choose": "Go and find Hrefna?",
     "options": [
      {
       "label": "Let's go",
@@ -51931,7 +52159,7 @@
         "text": "\"Rule two: there's always time for tea.\""
        },
        {
-        "toast": "New: the Underkettle. Water turns lava into rock you can walk on."
+        "toast": "New: the Rainbow Kettle. Water turns lava into rock you can walk on."
        }
       ]
      },
@@ -52021,7 +52249,7 @@
     }
    },
    {
-    "toast": "THE UNDERKETTLE: DONE! +90 coin, 2 honey salves and the Heart of the Kettle (a charm)."
+    "toast": "THE RAINBOW KETTLE: DONE! +90 coin, 2 honey salves and the Heart of the Kettle (a charm)."
    },
    {
     "if": {

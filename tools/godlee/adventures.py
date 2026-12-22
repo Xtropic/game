@@ -155,6 +155,12 @@ class Cave(District):
     def lava(s, tiles, when=None): return s.poured("lava", tiles, when, "ff7a2c")
     def stream(s, tiles, when=None): return s.poured("water", tiles, when)
 
+    def ground(s, pick):
+        """What lies underfoot outdoors: pick(x, y) gives a letter (grass, sand, snow...) for each plain floor tile. Call it last. Tiles that
+        lava or water pours over keep their dark rock, so a crossing always looks like one."""
+        for y in range(s.h):
+            for x in range(s.w):
+                if s.g[y][x] == "o" and (x, y) not in s.pours: s.g[y][x] = pick(x, y)
     def show(s): return "   " + "".join(str(x % 10) for x in range(s.w)) + "\n" + "\n".join(f"{y:2d} " + "".join(" " if c == "R" else str(s.floods.get((x, y), s.pours.get((x, y), c) if c == "o" else c)) for x, c in enumerate(r)) for y, r in enumerate(s.g))
     def light(s, x, y, r, colour="ffb45a", when=None): s.lights.append({k: v for k, v in dict(x=x, y=y, r=r, color=int(colour, 16), when=when).items() if v is not None})
     def shroud(s, x0, y0, x1, y1, until):
@@ -270,6 +276,10 @@ class Adventure(City):
     def drop(A, m, at, to, text=None, when=None):
         """A ledge he hops down. One way: make sure there is another way back up."""
         for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "do": A.lines(None, [text] if text else []) + [{"hop": {"x": to[0], "y": to[1]}}], **({"when": when} if when else {})})
+    def geyser(A, m, x, y, to, id, first=(), back=False):
+        """A vent that throws him up to a ledge (to), when he steps on it. back: it is on the ledge, for the way home. first: said once."""
+        flag = f"{A.pid}.geyser"; m.decal("made/geyser", x - .3, y - .3, 1.6)
+        A.steps.append({"map": m.id, "at": [x, y], "do": [A.iff({"not": flag}, A.lines(None, list(first)) + [A.sett(**{flag: True})]) if first else {"sfx": "splash"}, {"sfx": "splash"}, A.toast("WHOOOOSH!"), {"hop": {"x": to[0], "y": to[1], "high": 64}}]})
     def crumble(A, m, at, text="The plank drops away behind him!"):
         """Rotten planks over water, in the order he'll cross them. Each falls once he is on the next. They are mended when he comes back to the map."""
         for i, (x, y) in enumerate(at):

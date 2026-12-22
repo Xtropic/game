@@ -1428,13 +1428,13 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** Lee hops to a tile here, or rides there on an actor (the hop step). */
-  hop(x: number, y: number, ride: string | undefined, done: () => void): void {
+  hop(x: number, y: number, ride: string | undefined, done: () => void, high?: number): void {
     const p = this.player, dx = x * TILE + 2 - p.x, dy = y * TILE - 2 - p.y, far = Math.hypot(dx, dy), boat = this.shown.find((s) => s.a.id === ride);
     if (Math.abs(dx) > 4 || Math.abs(dy) > 4) p.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
     const who = [p, ...(boat ? [boat.sprite] : [])].map((o) => ({ o, x: o.x, y: o.y }));
     if (ride) for (const f of this.followers) f.sprite.visible = false; // squeezed in beside him
     if (!ride) sfx.swing();
-    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : Math.max(0.35, far / 90), arc: ride ? 0 : 9, who, dx, dy, ride: !!ride, done };
+    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : Math.max(high ? 1.1 : 0.35, far / 90), arc: ride ? 0 : high ?? 9, who, dx, dy, ride: !!ride, done };
   }
   /** Walking into something he can shove: after a moment's push it slides one tile, and Lee with it. */
   private shove(ax: number, ay: number, dt: number): void {

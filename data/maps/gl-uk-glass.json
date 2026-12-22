@@ -1,8 +1,10 @@
 {
  "id": "gl-uk-glass",
- "name": "The Glass Garden",
+ "name": "The Painted Hills",
  "music": "town",
  "legend": {
+  "%": "sand",
+  "-": "water",
   "L": "stall",
   "R": "rock",
   "e": "exit",
@@ -10,40 +12,40 @@
  },
  "rows": [
   "RRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRooooooRRRRRRRRRRRRRRoooRRRRRRRRRRRRRRRRRRR",
-  "RRRRRoooooooooRRRRRRRRoooooooooooRRRRRRRRRRRRRRR",
-  "RRRRooooooooLooRRRRRRoooLooLooooooRRRRRRRRRRRRRR",
-  "RRRooooooooooooooooooooooooooooooLRRRRRRRoooRRRR",
-  "RRRoooooooooooooooooooooooooooooooRRRRRRoooooRRR",
-  "RRRoooooooooooooRRRRRRooooooooooooooooooooooooRR",
-  "RRRRoLoooooooooRRRRRRRRooooooooooooooooooooooLoR",
-  "RRRRRoooLoooooRRRRRRRRRoooooooLRRRRRRRoooooooooR",
-  "RRRRRRRRRooooooooRRRRRRRRoooooRRRRRRRRooooooooRR",
-  "RRRRRRRRRRRRoooLooLRRRRRRRRRRRRRRRRRRRooooooooRR",
-  "RRRRRRRRRRRoooooooooRRRRRRRRRRRRRRRRRRRooooooLRR",
-  "RRRRRRRRRRRoLoooooooRRRRRRRRRRRRRRRRRRRoLoooooRR",
-  "RRRRRRRRRRRRRoooooRRRRRRRRRRRRRRRRRRRRRRooooooRR",
-  "RRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRoooRRRR",
-  "RRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
-  "RRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
-  "RRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
-  "RRRRRRRRRRRRRooooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
-  "RRRRRRRRRRRooooooooooRRRRRRRRRRRRRRRooooooooRRRR",
-  "RRRRRRRRRoooooooooooLoRRRRRRRRRRRRRoooooooooRRRR",
-  "RRRRRRRRRooooooooooooooRRRRRRRRRRRoLoooooooooRRR",
-  "RRRRRRRRooooooooooooooooooooooooooooooooooLoooRR",
-  "RRRRRRRRooooooooooooooooooooooooooooooooooooooRR",
-  "RRRRRRRRRoLoooooooooooRRooRRRRRRRRooooooooooooRR",
-  "RRRRRRRRRRoooooooooLoRRRooRRRRRRRRLooooooooLooRR",
-  "RRRRRRRRRRRRooooRRRRRRRRooRRRRRRRRooooooooooRRRR",
-  "RRRRRRRRRRRRRRooRRRRRRRRooRRRRRRRRRRoooooRRRRRRR",
-  "RRRRRRRRRRRRRRooRRRRRRRRooooooooooooooRRRRRRRRRR",
-  "RRRRRRRRRRRRRRooRRRRRRRRooooooooooooooRRRRRRRRRR",
-  "RRRRRRRRRRRRRRooRRRRRRRRooooooooooooooRRRRRRRRRR",
-  "RRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR%%RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR%%RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR%%%%%%RRRRRRRRRRRRRR%%%RRRRRRRRRRRRRRRRRRR",
+  "RRRRR%%%%%%%%%RRRRRRRR%%%%%%%%%%%RRRRRRRRRRRRRRR",
+  "RRRR%%%%%%%%L%%RRRRRR%%%L%%L%%%%%%RRRRRRRRRRRRRR",
+  "RRR%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%LRRRRRRR%%%RRRR",
+  "RRR%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%RRRRRR%%%%%RRR",
+  "RRR%%%%%%%%%%%%%RRRRRR%%%%%%%%%%%%%%%%%%%%%%%%RR",
+  "RRRR%L%%%%%%%%%RRRRRRRR%%%%%%%%%%%%%%%%%%%%%%L%R",
+  "RRRRR%%%L%%%%%RRRRRRRRR%%%%%%%LRRRRRRR%%%%%%%%%R",
+  "RRRRRRRRR%%%%%%%%RRRRRRRR%%%%%RRRRRRRR%%%%%%%%RR",
+  "RRRRRRRRRRRR%%%L%%L--------RRRRRRRRRRR%%%%%%%%RR",
+  "RRRRRRRRRRR%%%%%%%%%-------RRRRRRRRRRRR%%%%%%LRR",
+  "RRRRRRRRRRR%L%%%%%%%-------RRRRRRRRRRRR%L%%%%%RR",
+  "RRRRRRRRRRRRR%%%%%---------RRRRRRRRRRRRR%%%%%%RR",
+  "RRRRRRRRRRRRRRR%%RR------------RRRRRRRRRR%%%RRRR",
+  "RRRRRRRRRRRRRRR%%RRRR---R-------RRRRRRRRRR%%RRRR",
+  "R-----RRRRRRRRR%%RRRRRRRR--------RRRRRRRRR%%RRRR",
+  "R------RRRRRRRR%%RRRRRRRR-------RRRRRRRRRR%%RRRR",
+  "R------RRRRRR%%%%RRRRRRRRRR---RRRRRRRRRRRR%%RRRR",
+  "R-----RRRRR%%%%%%%%%%RRRRRRRRRRRRRRR%%%%%%%%RRRR",
+  "R----RRRR%%%%%%%%%%%L%RRRRRRRRRRRRR%%%%%%%%%RRRR",
+  "RRR-RRRRR%%%%%%%%%%%%%%RRRRRRRRRRR%L%%%%%%%%%RRR",
+  "RRRRRRRR%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%L%%%RR",
+  "RRRRRRRR%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%RR",
+  "RRRRRRRRR%L%%%%%%%%%%%RR%%RRRRRRRR%%%%%%%%%%%%RR",
+  "RRRRRRRRRR%%%%%%%%%L%RRR%%RRRRRRRRL%%%%%%%%L%%RR",
+  "RRRRRRRRRRRR%%%%RRRRRRRR%%RRRRRRRR%%%%%%%%%%RRRR",
+  "RRRRR--RRRRRRR%%RRRR-RRR%%RRRRRRRRRR%%%%%RRR--RR",
+  "R--------RRRRR%%RRR---RR%%%%%ooooooo%%RRRRR----R",
+  "R---------RRRR%%RRR----R%%%%%ooooooo%%RRRRR----R",
+  "R---------RRRR%%RRR---RR%%%%%ooooooo%%RRRRR----R",
+  "RRRRRR-RRRRRRR%%RRRRRRRRRRRRRRRRRRRRRRRRRRR----R",
+  "RRRRRRRRRRRRRR%%RRRRRRRRRRRRRRRRRRRRRRRRRRR----R",
   "RRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
  ],
  "entities": [
@@ -295,7 +297,7 @@
      "kettle.lamps.0"
     ]
    },
-   "text": "Light the three watchers' lamps. The first is along to the right.",
+   "text": "Raise the three watchers' flags. The first is along to the right.",
    "at": [
     27,
     6
@@ -308,7 +310,7 @@
      "kettle.lamps.1"
     ]
    },
-   "text": "Find the next lamp: right to the end, and down.",
+   "text": "Find the next flagpole: right to the end, and down.",
    "at": [
     42,
     25
@@ -318,7 +320,7 @@
    "when": {
     "not": "kettle.lamps"
    },
-   "text": "One more lamp: all the way left, then up.",
+   "text": "One more flag: all the way left, then up.",
    "at": [
     15,
     13
@@ -328,15 +330,20 @@
    "when": {
     "not": "kettle.done"
    },
-   "text": "The grille is up. Down to the Kettle's Heart.",
+   "text": "The grille is up. In you go, to the Kettle's Heart.",
    "at": [
     14,
     33
    ]
   }
  ],
- "dark": {
-  "alpha": 0.86,
-  "lamp": 4
- }
+ "resets": [
+  "kettle.crust0",
+  "kettle.crust1",
+  "kettle.crust2",
+  "kettle.crust3",
+  "kettle.crust4",
+  "kettle.crust5",
+  "kettle.crust6"
+ ]
 }

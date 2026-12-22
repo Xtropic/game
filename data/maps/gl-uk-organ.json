@@ -1,8 +1,9 @@
 {
  "id": "gl-uk-organ",
- "name": "The Organ Hall",
+ "name": "The Organ Cliffs",
  "music": "town",
  "legend": {
+  ",": "grass",
   "-": "water",
   "L": "stall",
   "R": "rock",
@@ -11,36 +12,36 @@
  },
  "rows": [
   "RRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRoooooooRooooooRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRooooooooooooooooooooooRRRRRRRRRRR",
-  "RRRRRRRRRRoooooooLoooooooooooLoooooooRRRRRRRRR",
-  "RRRRRRRRRooooooooooooooooooooooooooooooRRRRRRR",
-  "RRRRRRRRooooLooooooooooooooooooooooooooRRRRRRR",
-  "RRRRRRRRRoooooooooooooooooooooooooLooooRRRRRRR",
-  "RRRRRRRRRRoooooooooooooLoooooooooooooRRRRRRRRR",
-  "RRRRRRRRRRRRRooooooooooooooooooooooRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRoooooRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRo----ooRRRooooooooRooooooooRRRRRRRRRRRRR",
-  "RRRRRRo----oooooooooooooooooooLoooooooRRRRRRRR",
-  "RRRRRRoooooooLoLoooooooooooooLoooooooooooRRRRR",
-  "RRRRRoooooooooooooooooooooooooooooooooooooRRRR",
-  "RRRRRRoooooooooLoooooooooooooLoooooooooooRRRRR",
-  "RRRRRRoooooooooooooooooooooooooooooooooRRRRRRR",
-  "RRRRRRoooooooooooooooooooooooooooooooooRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRRRRRRRRR",
+  "R-----RRRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRRR-----R",
+  "R------RRRRRRRRRR,,,,,,,R,,,,,,RRRRRRRR------R",
+  "R-----RRRRRRR,,,,,,,,,,,,,,,,,,,,,,RRRR------R",
+  "RRR-RRRRRR,,,,,,,L,,,,,,,,,,,L,,,,,,,RRR-----R",
+  "RRRRRRRRR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RR----R",
+  "RRRRRRRR,,,,L,,,,,,,,,,,,,,,,,,,,,,,,,,RRR--RR",
+  "RRRRRRRRR,,,,,,,,,,,,,,,,,,,,,,,,,L,,,,RRRRRRR",
+  "RRRRRRRRRR,,,,,,,,,,,,,L,,,,,,,,,,,,,RRRRRRRRR",
+  "RRRRRRRRRRRRR,,,,,,,,,,,,,,,,,,,,,,RRRRRRRRRRR",
+  "RR-----RRRRRRRRRRRRR,,,,,RRRRRRRRRRRRRR-----RR",
+  "R------RRRRRRRRRRRRRRR,,RRRRRRRRRRRRRR------RR",
+  "RR-----RRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRR-----RR",
+  "RRRRRRRRRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR,----,,RRR,,,,,,,,R,,,,,,,,RRRRRRRRRRRRR",
+  "RRRRRR,----,,,,,,,,,,,,,,,,,,,L,,,,,,,RRRRRRRR",
+  "RRRRRR,,,,o,,L,L,,,,,,,,,,,,,L,,,,,,,,,,,RRRRR",
+  "RRRRR,,,,,o,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRRR",
+  "RRRRRR,,,,o,,,,L,,,,,,,,,,,,,L,,,,,,,,,,,RRRRR",
+  "RRRRRR,,,,ooooooooooooooooooooooooo,,,,RRRRRRR",
+  "RRRRRR,,,,,,,,,,,,o,,,,,,,,,,,,,,,o,,,,RRRRRRR",
   "RRRoooooooooooooooooooooooooooooooooooooooooRR",
   "RRRoooooooooooooooooooooooooooooooooooooooooRR",
   "RRRoooooooooooooooooooooooooooooooooooooooooRR",
-  "RRRRRRRRoooooooooRRRRRRRRRRRRRooooooooRRRRRRRR",
-  "RRRRRooooooooooooooRRRRRRRRooooooooooooooRRRRR",
-  "RRRRooooooooooooooooRRRRRRooooooooooooooooRRRR",
-  "RRRRRoooooooooooooooRRRRRRooooooooooooooooRRRR",
-  "RRRRRRRRRRRoooooRRRRRRRRRRRRRRoooooooooRRRRRRR",
+  "RRRRRRRR,,,,,,,,,RRRRRRRRRRRRR,,,,,,,,RRRRRRRR",
+  "RRRRR,,,,,,,,,,,,,,RR-----R,,,,,,,,,,,,,,RRRRR",
+  "RRRR,,,,,,,,,,,,,,,,------,,,,,,,,,,,,,,,,RRRR",
+  "RRRRR,,,,,,,,,,,,,,,R-----,,,,,,,,,,,,,,,,RRRR",
+  "RRRRRRRRRRR,,,,,RRRRRRR--RRRRR,,,,,,,,,RRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRR"
  ],
  "entities": [
@@ -406,7 +407,7 @@
     "flag": "kettle.s3",
     "not": "kettle.done"
    },
-   "text": "Cold air is coming up from below. Go down.",
+   "text": "Cold air is coming up the path. Follow it.",
    "at": [
     36,
     30
@@ -479,9 +480,5 @@
     23
    ]
   }
- ],
- "dark": {
-  "alpha": 0.55,
-  "lamp": 5.4
- }
+ ]
 }

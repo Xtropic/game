@@ -8,31 +8,9 @@ One screen is about 16 x 9 tiles. Each place is six maps, each about 36 x 24 or 
 - Sunmarch's well is dry at g61 because of the needle in the qanat. The palace has its own water and must not fix, or explain, the well.
 - Neither place mentions Kade, the Armada's plans, or anything after its own stage. Both can be done late, in any order.
 
-## 1. THE UNDERKETTLE (Emberglen, from g51)
-**Why go.** The lava-watchers keep an "All's Well" bell deep under the Kettle. It has rung every morning for two hundred years,
-and nine days ago it stopped. A small new lava stream has crossed the watchers' path. Old Hrefna is on the far side, cut off,
-with forty jars of pickled herring. Reach her, and ring the bell for both clans.
-**Helper.** Ketil, her grandson, apprentice lava-watcher. His name is an old Norse word for kettle, which is true. He carries a teapot,
-wants to brew the perfect cup at every stop, and is afraid of nothing in the world except sheep.
-**The idea.** Water turns lava to rock you can walk on; heat opens what water can't.
-| Map | Looks like | Puzzle |
-|---|---|---|
-| The Steaming Stair | moss, daylight, warm pools | TEACH: lift one sluice, water runs down one channel, one stream of lava goes black |
-| The Long Throat | a lava tube: ropy floor, stone drips | One spring, two places that need it: send it left, cross, then send it right |
-| The Organ Hall | six-sided basalt columns | Small idea: columns that ring. Long ones low, short ones high. Blocks to push into a channel |
-| The Frost Pocket | blue ice inside a black tunnel | TWIST: let the lava through to melt an ice wall. The melt is the water for the next step |
-| The Glass Garden | black glass, yellow sulphur, dark | Small idea: finding the way by lamplight |
-| The Kettle's Heart | the lava lake and the watchers' hut | COMBINE: water, then heat, then water, and the guardian |
-**Guardian.** Grumblecrust, a huge old tortoise of cooled lava who has gone to sleep on the path because it is warm. While its shell
-glows, blows do little. Water makes the crust go hard and slow, and then a tap counts. It is not wicked: a lost iron
-thermometer is stuck between two plates, and it itches. Afterwards it lies down across the lava and is the bridge.
-**Recruit.** Hrefna, lava-watcher. ("Nine days, and nobody asked me where their socks were. Lovely.")
-**Way out.** The watchers' steam lift, from the hut to the top, working both ways once Lee has used it.
-**True things to use.** Lava that cools fast on top makes a crust and drains away underneath, leaving a tunnel. Basalt shrinks as it cools and
-cracks into columns, mostly six-sided. Obsidian is lava that cooled too fast to grow crystals. Some lava tubes hold ice all
-year, because cold air sinks in and stays. In 1973 the people of Heimaey, in Iceland, pumped sea water on to lava for months
-and saved their harbour. Water makes about 1,700 times its own space of steam, so nobody should ever try this at home.
-Watchers really do use tilt meters, thermometers and gas sensors.
+## 1. THE RAINBOW KETTLE (Emberglen, from g51)
+Built: see the note at the top of `tools/godlee/adv_kettle.py`. It was drawn as tunnels (the Underkettle) and moved up on to the sunny
+slopes when Mathew asked for bright, open places: five maps in daylight and one short glowing one inside. The puzzles, people and story are the same.
 
 ## 2. THE HOUSE OF A THOUSAND MORNINGS (Sunmarch, from g61)
 **Why go.** Sunmarch's own people are uncovering it, led by Mahin, whose family has kept its story. Its halls were lit by one sunbeam passed from

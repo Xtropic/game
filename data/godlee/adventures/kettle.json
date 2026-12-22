@@ -1,6 +1,6 @@
 {
  "id": "kettle",
- "name": "The Underkettle",
+ "name": "The Rainbow Kettle",
  "land": "emberglen",
  "maps": [
   "gl-uk-stair",
@@ -15,25 +15,25 @@
   {
    "id": "woollykettle",
    "name": "A hat knitted to fit a kettle",
-   "from": "The Underkettle, frozen into the wall of the Frost Pocket"
+   "from": "The Rainbow Kettle, frozen into the Glacier's Toe"
   },
   {
    "id": "watcher",
    "name": "A lava-watcher's leather cap",
-   "from": "The Underkettle, over the thin crust in the Glass Garden"
+   "from": "The Rainbow Kettle, over the thin crust in the Painted Hills"
   }
  ],
  "quests": [
   {
    "id": "kettle",
-   "name": "All's Well under the Kettle",
+   "name": "All's Well at the Kettle",
    "giver": "kettle-ketil",
    "steps": [
-    "Cross the Steaming Stair, in the cliff on the Black Sand Beach. Water turns lava to rock.",
-    "Get over both streams in the Long Throat.",
-    "Make the Organ Hall sing, and mend its leak.",
-    "Get through the ice in the Frost Pocket. Try heat.",
-    "Light the watchers' three lamps in the Glass Garden.",
+    "Cross the Rainbow Steps, up the stair from the Black Sand Beach. Water turns lava to rock.",
+    "Get over both streams in the Geyser Field.",
+    "Make the Organ Cliffs sing, and mend the leak.",
+    "Get past the ice at the Glacier's Toe. Try heat.",
+    "Raise the watchers' three flags in the Painted Hills.",
     "Reach the hut in the Kettle's Heart.",
     "Ring the All's Well bell!"
    ]
@@ -77,8 +77,7 @@
  "quiet": [
   "kettle.clinker",
   "kettle.dial",
-  "kettle.seen",
-  "kettle.caddy"
+  "kettle.seen"
  ],
  "apart": [],
  "first": {

@@ -191,9 +191,10 @@ class City:
         a = next(a for a in C.actors if a["id"] == f"{C.pid}-{who}"); o = C.G["opt"]
         a["talk"] = [C.G["choose"](line + " Buy something?", o("Look at what's for sale", [{"shop": id}]), o("Just chat", a["talk"]), o("Not now", []))]; a["trader"] = True
 
-    def wild(C, m, backdrop, level, kinds, kit="gl-spar3"):
+    def wild(C, m, backdrop, level, kinds, kit="gl-spar3", at=None):
         """Wild critters to befriend, rustling somewhere on this map (critters.py picks the spot)."""
         import critters; critters.SPOTS.append((m, backdrop, level, kinds, kit))
+        if at: critters.PLACED[m] = at
 
     # ---------------- quests ----------------
     def recruit(C, id, name, role, row, skills, job, look, arch, short=None):
@@ -307,7 +308,7 @@ def finish(G):
 
 if __name__ == "__main__" and sys.argv[1:2] == ["join"]:
     import cityart
-    for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module("city_" + name).JOIN]
+    for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module(next(p for p in ("city_", "adv_") if os.path.exists(os.path.join(HERE, p + name + ".py"))) + name).JOIN]
 if __name__ == "__main__" and sys.argv[1:2] == ["people"]:
     import cityart, advart  # noqa: F401  (advart draws the adventure places' creatures)
     for name in sys.argv[2:]: folk = importlib.import_module(next(p for p in ("city_", "adv_") if os.path.exists(os.path.join(HERE, p + name + ".py"))) + name).FOLK; cityart.people(folk, name); print(name, len(folk), "figures")

@@ -401,6 +401,13 @@ def paste_cut(im, path, box, flip):
 
 
 # ---------------------------------------------------------------- one map
+def turfed(H, W, pats, turf, region, city):
+    """What grows (or lies) on top of the cliffs outdoors, in this place's own colour."""
+    tex = quilt(H, W, pats[turf] if turf in pats else pats["sand"], turf, region)
+    if turf in city["grade"]: c, t, mul = city["grade"][turf]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
+    return tex
+
+
 def build(mid, pats):
     global PX
     if mid in CITY and PX != CITY[mid]["px"]:  # a city's ground is painted a little smaller (it is huge); its buildings stay sharp, on their own sheet
@@ -488,7 +495,7 @@ def build(mid, pats):
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
     if city:
         im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region))
-        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), quilt(H, W, pats[turf], turf, region) if turf else None)
+        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), turfed(H, W, pats, turf, region, city) if turf else None)
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}

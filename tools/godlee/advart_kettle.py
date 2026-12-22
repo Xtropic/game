@@ -179,3 +179,71 @@ def steamlift(im, d, k, _="1"):  # a basket on a rail over a steam pipe
     for y in (2.3, 2.6, 2.9, 3.15): q.line(_p(k, (.26, y), (1.96, y)), fill=(120, 82, 46), width=9)
     for x in range(8): a = .34 + x * .21; q.line(_p(k, (a, 2.05), (a + (.9 - a) * .1, 3.3)), fill=(134, 92, 52), width=7)
     shade(im, (.06 * k, 1.84 * k, 2.14 * k, 2.12 * k), (206, 158, 98), lambda m: m.rounded_rectangle((.1 * k, 1.9 * k, 2.1 * k, 2.06 * k), 18, fill=255)); shade(im, (2.7 * k, 1.1 * k, 3 * k, 1.45 * k), (196, 62, 48), lambda m: m.ellipse((2.72 * k, 1.14 * k, 2.96 * k, 1.38 * k), fill=255))
+
+
+# ---------------------------------------------------------------- flat on the ground, and bright
+def _blades(im, k, c, n, w, h, seed, tip=None):
+    r = np.random.default_rng(seed); q = ImageDraw.Draw(im)
+    for i in range(n):
+        x = w * (.2 + .6 * i / max(1, n - 1)); l = r.uniform(-.22, .22) + (x / w - .5) * .3; u = h * r.uniform(.55, .9); col = tuple(int(min(255, v * r.uniform(.75, 1.2))) for v in c); q.line(_p(k, (x, h * .94), (x + l * .4, h * .94 - u * .55), (x + l, h * .94 - u)), fill=col, width=int(k * .05), joint="curve")
+        if tip: z = .06; q.ellipse(((x + l - z) * k, (h * .94 - u - z) * k, (x + l + z) * k, (h * .94 - u + z) * k), fill=tip)
+
+
+@thing(1, .7)
+def tuft(im, d, k, col="8cc850"): _blades(im, k, rgbof(col), 9, 1, .7, sum(rgbof(col)))
+
+
+@thing(1, .7)
+def buttercups(im, d, k, _="1"): _blades(im, k, (96, 160, 60), 7, 1, .7, 6, (255, 220, 60))
+
+
+@thing(1.1, .6)
+def pebbles(im, d, k, col="c8a890"):
+    c = rgbof(col); r = np.random.default_rng(sum(c))
+    for i in range(5): x, y, z = r.uniform(.2, .9), r.uniform(.15, .45), r.uniform(.05, .13); shade(im, ((x - z) * k - 4, (y - z) * k - 4, (x + z) * k + 4, (y + z) * k + 4), tuple(v * r.uniform(.8, 1.1) for v in c), lambda m: m.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=255), .7, 1.2, 2)
+
+
+@thing(1.1, 1.3)
+def lupins(im, d, k, col="9a5ad0"):  # tall spikes of flowers, wide at the bottom and pointed at the top
+    c = rgbof(col); r = np.random.default_rng(sum(c)); q = ImageDraw.Draw(im)
+    for x0 in (.25, .8, .52): [q.line(_p(k, (x0, 1.2), (x0 + dx, .95 + abs(dx) * .3)), fill=(92, 150, 84), width=int(.06 * k)) for dx in (-.24, -.12, .12, .24)]
+    for x, h in ((.25, .7), (.82, .8), (.53, 1.05)):
+        q.line(_p(k, (x, 1.2), (x, 1.2 - h)), fill=(84, 140, 76), width=int(.04 * k)); n = int(h / .085)
+        for j in range(n):
+            y = 1.12 - h + j * .085 - .02; w = .03 + .1 * (j / n) ** .8
+            for s in (-1, 0, 1): z = .045 + .012 * (j / n); v = .8 + .35 * r.random() + (.2 if s < 0 else 0); q.ellipse(((x + s * w - z) * k, (y - z) * k, (x + s * w + z) * k, (y + z) * k), fill=tuple(int(min(255, a * v)) for a in c))
+
+
+@thing(1.1, .6)
+def snowtuft(im, d, k, _="1"):
+    for x, y, z in ((.35, .38, .2), (.7, .34, .26), (.55, .42, .2)): shade(im, ((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), (238, 248, 255), lambda m: m.ellipse(((x - z) * k, (y - z * .6) * k, (x + z) * k, (y + z * .6) * k), fill=255), .86, 1.05, 1)
+
+
+@thing(.8, .5)
+def glasschip(im, d, k, _="1"):
+    for a in ([(.1, .4), (.3, .1), (.42, .42)], [(.45, .42), (.6, .2), (.72, .4)]): poly(im, k, (58, 50, 74), a, .6, 1.5, 3); ImageDraw.Draw(im).line(_p(k, a[0], a[1]), fill=(240, 236, 255), width=6)
+
+
+@thing(1.6, 1.5)
+def mossrock(im, d, k, _="1"):
+    shade(im, (.05 * k, .3 * k, 1.55 * k, 1.45 * k), (132, 128, 122), lambda m: m.polygon(_p(k, (.1, 1.38), (.16, .8), (.5, .42), (1.05, .36), (1.44, .78), (1.5, 1.38)), fill=255), .5, 1.25)
+    shade(im, (.08 * k, .24 * k, 1.5 * k, 1.0 * k), (142, 206, 74), lambda m: m.polygon(_p(k, (.13, .92), (.18, .74), (.5, .36), (1.05, .3), (1.44, .7), (1.47, .95), (1.2, .78), (1.02, .98), (.75, .74), (.5, .96), (.32, .78)), fill=255), .7, 1.25, 3)
+
+
+@thing(1.6, 1.5)
+def bandrock(im, d, k, _="1"):
+    out = _p(k, (.08, 1.4), (.2, .7), (.62, .22), (1.1, .3), (1.46, .85), (1.52, 1.4)); shade(im, (0, .15 * k, 1.6 * k, 1.46 * k), (246, 170, 150), lambda m: m.polygon(out, fill=255), .75, 1.15, 5); q = ImageDraw.Draw(im)
+    for y, c in ((.62, (250, 214, 120)), (.86, (252, 236, 200)), (1.08, (158, 206, 156)), (1.28, (224, 122, 102))): x0, x1 = .24 - (y - .6) * .16, 1.3 + (y - .6) * .26; q.line(_p(k, (x0, y + .05), ((x0 + x1) / 2, y - .06), (x1, y + .06)), fill=c, width=int(.1 * k), joint="curve")
+
+
+@thing(1.6, 1.6)
+def geyser(im, d, k, _="1"):  # a geyser's mouth: a little round pool in a knobbly cup of pale stone
+    for i in range(13): a = i * .483; x, y = .8 + math.cos(a) * .58, .8 + math.sin(a) * .5; shade(im, ((x - .2) * k, (y - .18) * k, (x + .2) * k, (y + .18) * k), (240, 222, 188) if i % 2 else (250, 200, 120), lambda m: m.ellipse(((x - .17) * k, (y - .14) * k, (x + .17) * k, (y + .14) * k), fill=255), .75, 1.12, 3)
+    shade(im, (.28 * k, .34 * k, 1.32 * k, 1.26 * k), (70, 196, 214), lambda m: m.ellipse((.3 * k, .37 * k, 1.3 * k, 1.23 * k), fill=255), .65, 1.4, 3); q = ImageDraw.Draw(im); [q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(236, 252, 255, 220)) for x, y, z in ((.62, .7, .06), (.95, .66, .08), (.8, .95, .07), (1.05, .95, .05), (.6, .92, .04))]
+
+
+@thing(1.6, 3)
+def watchflag(im, d, k, arg="1"):  # one of the watchers' three flags: 1 red, 2 yellow, 3 blue;  "l": flying
+    c = ((222, 62, 54), (246, 196, 48), (56, 120, 206))[int(arg[0]) - 1]; up = arg.endswith("l"); poly(im, k, STONE, [(.2, 2.95), (.3, 2.62), (.72, 2.62), (.82, 2.95)]); shade(im, (.42 * k, .1 * k, .62 * k, 2.8 * k), (226, 214, 196), lambda m: m.rectangle((.46 * k, .16 * k, .57 * k, 2.72 * k), fill=255)); shade(im, (.36 * k, .0, .68 * k, .28 * k), BRASS, lambda m: m.ellipse((.41 * k, .04 * k, .62 * k, .24 * k), fill=255), line=3)
+    if up: poly(im, k, c, [(.58, .3), (.9, .22), (1.2, .36), (1.55, .26), (1.5, .74), (1.55, 1.12), (1.2, 1.2), (.9, 1.06), (.58, 1.16)], .72, 1.22); q = ImageDraw.Draw(im); q.ellipse((.86 * k, .5 * k, 1.22 * k, .86 * k), fill=(255, 250, 236)); q.pieslice((.92 * k, .56 * k, 1.16 * k, .84 * k), 0, 180, fill=c); q.rectangle((1.0 * k, .46 * k, 1.08 * k, .6 * k), fill=(255, 250, 236))
+    else: shade(im, (.26 * k, 2.1 * k, .8 * k, 2.66 * k), c, lambda m: m.rounded_rectangle((.3 * k, 2.16 * k, .76 * k, 2.6 * k), 34, fill=255), .7, 1.15)

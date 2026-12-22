@@ -1,8 +1,10 @@
 {
  "id": "gl-uk-frost",
- "name": "The Frost Pocket",
+ "name": "The Glacier's Toe",
  "music": "town",
  "legend": {
+  "*": "snow",
+  "-": "water",
   "F": "campfire",
   "L": "stall",
   "R": "rock",
@@ -12,38 +14,38 @@
  },
  "rows": [
   "RRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRooRRRRRRRRRRRooooRRRRRRoooRRRRRRRRRRRRRRR",
-  "RRRRRooRRRRRRRRRRRooooRRRRoooooooRRRRRRRRRRRRR",
-  "RRRRRooRoooooRRRRRRooRRRRRRoooooooooooRRRRRRRR",
-  "RRRRooooooooooRRRRRooRRRRRRRoooooooooooRRRRRRR",
-  "RRRooooooooooLooRRRooRRRRRRoooooooooFoooRRRRRR",
-  "RRoLoooooooooooooooooooosooooooooooooooooRRRRR",
-  "RRoooooooooooooooooooooosooooooooooooooooRRRRR",
-  "RRooooooooooooLooooooooosoooooooooooooooLRRRRR",
-  "RRRoLoooooooooooRRRooRRRRooooooooooooooooRRRRR",
-  "RRRRoooooooooLoRRRRooRRRRooLoooooooooooooRRRRR",
-  "RRRRRRRRRooooooooooooRRRRRoooooooooooooLoRRRRR",
-  "RRRRRRRRRRRRoooooRRooRRRRRRRRoooooooooooRRRRRR",
-  "RRRRRRRRRRRRoooooRRooRRRRRRRRRRRoooooRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRsssRRRRRRRRRRR",
-  "RRRRRRRRRRooooRRRRRRRRRRRRRRRRRRsssRRRRRRRRRRR",
-  "RRRRRRRRRRoooooooooooooooooRRRoooooRRRRRRRRRRR",
-  "RRRRRRRRooooooooooooooooooooooooooooooooooRRRR",
-  "RRRRRRRRooooooooooooooooooooooLooooooooooooRRR",
-  "RRRRRRRRoooooooooooooooooooooooooooooLooooooRR",
-  "RRRRRRRRoooooooooooooooooooooooooooooooooooRRR",
-  "RRRRRRRRooooooooooooooooooooooooooooooooooRRRR",
+  "RRRRR**RRRRRRRRRRRooooRRRRRR***RRRRRRRRRRRRRRR",
+  "RRRRR**RRRRRRRRRRRooooRRRR*******RRRRRRRRRRRRR",
+  "RRRRR**R*****RRRRRRooRRRRRR***********RRRRRRRR",
+  "RRRR**********RRRRRooRRRRRRR***********RRRRRRR",
+  "RRR**********L**RRRooRRRRRR*********F***RRRRRR",
+  "RR*L***************oo***s****************RRRRR",
+  "RR*****************oo***s****************RRRRR",
+  "RR************L****oo***s***************LRRRRR",
+  "RRR*L***********RRRooRRRR****************RRRRR",
+  "RRRR*********L*RRRRooRRRR**L*************RRRRR",
+  "RRRRRRRRR*******oooooRRRRR*************L*RRRRR",
+  "RR-----RRRRR**oooRRooRRRRRRRR***********RRRRRR",
+  "R------RRRRR**oooRRooRRRRRRRRRRR*****RR-----RR",
+  "RR-----RRRRRRRRRRRRRRRRRRRRRRRRRsssRRR------RR",
+  "RRRR--RRRRooooRRRRRRRRRRRRRRRRRRsssRRRR-----RR",
+  "RRRRRRRRRRoooooooooooooo***RRR*****RRRRRR-RRRR",
+  "RRRRRRRR******o***************************RRRR",
+  "RRRRRRRR******o***************L************RRR",
+  "RRRRRRRR******o**********************L******RR",
+  "RRRRRRRR******o****************************RRR",
+  "RRRRRRRR******o***************************RRRR",
   "RRRoooooooooooooooooooooooooooooooooooooooooRR",
   "RRRoooooooooooooooooooooooooooooooooooooooooRR",
   "RRRoooooooooooooooooooooooooooooooooooooooooRR",
-  "RRRRRRRRRRRoooooooooooooooRoooooooRRRRRRRRRRRR",
-  "RRRRRRRRRRRoooooooooooooooooooooooooooRRRRRRRR",
-  "RRRRRRRRRRoooooooLooooooooooooooooooooooRRRRRR",
-  "RRRRRRRRRRoooLooooooooooooooooooooooooooRRRRRR",
-  "RRRRRRRRRRRoooooooooooooooooooooooLooooRRRRRRR",
-  "RRRRRRRRRRRRooooooooooooooooooooooooRRRRRRRRRR",
-  "RRRRRRRRRRRRooRRRRRRoooooooooRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRR***************R*******RRRRRRRRRRRR",
+  "RRRRRRRRRRR***************************RRRRRRRR",
+  "RRRRRRRRRR*******L**********************RRRRRR",
+  "RRRRRRRRRR***L**************************RRRRRR",
+  "RRRRRRRRRRR***********************L****RRRRRRR",
+  "RR-----RRRRR************************R-------RR",
+  "R------RRRRR**RRRRRR*********----RRRR--------R",
+  "RRR---RRRRRR**RRRRRRRRRR---------RRRRR------RR",
   "RRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
  ],
  "entities": [
@@ -491,15 +493,11 @@
    "when": {
     "not": "kettle.done"
    },
-   "text": "Down into the dark.",
+   "text": "On down, to the striped hills.",
    "at": [
     12,
     32
    ]
   }
- ],
- "dark": {
-  "alpha": 0.4,
-  "lamp": 5.6
- }
+ ]
 }

@@ -53,7 +53,10 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     def cover(boxes): s = {(x, y) for x0, y0, x1, y1 in boxes for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; return field(lambda x, y: (x, y) in s or raw[y][x] in ROCK)
     wall = field(lambda x, y: raw[y][x] in ROCK) > 0; tex = np.tile(rock, (H // rock.shape[0] + 1, W // rock.shape[1] + 1, 1))[:H, :W].mean(-1, keepdims=True); tex = tex / tex.mean()
     small = lambda s, k=1.: np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), s).astype(np.float32)).resize((W, H), Image.BICUBIC))
+    streaks = lambda p: np.stack([np.interp((X * p[1] + Y * p[2] + .5 * big) % len(p[0]), np.arange(len(p[0]) + 1), [c[i] for c in p[0]] + [p[0][0][i]]) for i in range(3)], -1).astype(np.float32)
     grain = small((1.2, 1.2)); grain = grain / grain.std(); big = small((7, 7)); big = big / big.std()
+    if art.get("bands"):  # striped hills: [colours, how they slant across, and down, how strong] over floor and hilltops alike
+        p = art["bands"]; q = streaks(p); a, turf = (g * (1 - p[3]) + q * (g.mean(-1, keepdims=True) / max(1, g.mean())) ** .8 * p[3] for g in (a, turf))
     # ---- the floor
     near = lambda m: np.asarray(Image.fromarray((ndi.distance_transform_edt(m[::4, ::4]) * 4 / PX).astype(np.float32)).resize((W, H), Image.BILINEAR))
     if art.get("wet"):
@@ -66,6 +69,9 @@ def cave(im, raw, art, A, PX, rock, turf=None):
         t = dep / (PX * .62); f = (dep > 0) & (t < 1) & ~wall; col = np.array(art["face"], np.float32); a = np.where(f[..., None], col * tex * (1.0 - .5 * t)[..., None] * (1 + .10 * np.sin(Y * 22 + big))[..., None], a)
         a = np.where(up[..., None], a * (1.1 + .16 * np.exp(-(g / .05) ** 2))[..., None], a)
     out = near(~wall); a *= (1 - .42 * np.exp(-out * 3.2))[..., None]
+    if art.get("rim"):  # hot spring colours: mats of tiny living things in rings round the pool, each kind at the heat it likes
+        w = field(lambda x, y: raw[y][x] == "water"); near_ = near(~(w > 0)); c = np.array(art["rim"], np.float32); n = len(c); u = np.clip(near_ * 2.4 + .16 * big, 0, n - .01); i = u.astype(int); f = np.clip((u - i - .75) * 4, 0, 1)[..., None]
+        col = (c[i] * (1 - f) + c[np.minimum(i + 1, n - 1)] * f) * (1 + .05 * grain[..., None]); m = np.clip((n - .3 - u) * 2.2, 0, 1)[..., None] * .86; a, turf = (g * (1 - m) + col * (.72 + .28 * g.mean(-1, keepdims=True) / g.mean()) * m for g in (a, turf))
     if any("water" in row for row in raw):  # water that never goes away, drawn just as the game draws the tide
         w = field(lambda x, y: raw[y][x] in ROCK or raw[y][x] == "water"); d = np.clip(near(w > 0) / 2.2, 0, 1); q = np.sin(X * 2.3 + 1.7 * np.sin(Y * 1.9)) + np.sin(Y * 2.9 + 1.5 * np.sin(X * 1.7)); line = np.clip(1 - np.abs(q) * 5.5, 0, 1); foam = np.clip(1 - w / .07, 0, 1) * (w > 0)
         c = np.array((92, 196, 204), np.float32) + (np.array((16, 92, 128), np.float32) - np.array((92, 196, 204), np.float32)) * d[..., None]; c = c + (np.array((210, 248, 255)) - c) * (line * .34)[..., None]; c = c + (np.array((232, 252, 255)) - c) * (foam * .85)[..., None]
@@ -78,6 +84,9 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     tall = art.get("tall", 1.7) * PX * (1 + .07 * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
     fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
+    if art.get("columns"):  # stone columns, side by side, each lit on its left
+        u = X * 2.3 + .35 * np.sin(np.floor(X * 2.3) * 2.7); e = u - np.floor(u); fc = fc * (np.where(e < .12, .52, np.where(e < .5, 1.22, .92)) * (1 + .10 * np.sin(np.floor(u) * 5.1)))[..., None]
+    if art.get("bands"): fc = fc * .45 + streaks([art["bands"][0], .15, 1.7]) * tex ** .8 * (.45 + .5 * t)[..., None] * .55
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
     tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.16 + .84 * np.exp(-np.maximum(0, dist - .35) * 1.15))[..., None]

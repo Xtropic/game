@@ -635,5 +635,10 @@
   "rig": "beast",
   "h": 62,
   "left": true
+ },
+ "uk-hrefna": {
+  "file": "uk-hrefna.webp",
+  "rig": "person",
+  "h": 54
  }
 }

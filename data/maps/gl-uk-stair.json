@@ -1,8 +1,9 @@
 {
  "id": "gl-uk-stair",
- "name": "The Steaming Stair",
+ "name": "The Rainbow Steps",
  "music": "town",
  "legend": {
+  "%": "sand",
   ",": "grass",
   "-": "water",
   "L": "stall",
@@ -12,36 +13,36 @@
  },
  "rows": [
   "RRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRooRRRRRRRRRRoooooRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRooRRRRRRRRRoooooooRRRRRRRoooooRRRRRRRRRRR",
-  "RRRRRoo,,,,,,,RRRRoooRRRRRRRoooo------RRRRRRRR",
-  "RRRRR,,,,,,,,,,RRRooRRRRRRoooooo------oRRRRRRR",
-  "RRR,,,,,,,,,,,,,RRooRRRRRooLLoooooooooooRRRRRR",
-  "RR,,,,,,,,,,,,,oooooooooooooooooooooooooRRRRRR",
-  "RR,,,,,,,,,,,,,ooooooooooooooLoooooooooooRRRRR",
-  "RR,,,,,,,,,,,,,oooooooooooooooooooooooLooRRRRR",
-  "RRRL,,,,,,,,,L,,RRRRRRRRRoooooooooooooooRRRRRR",
-  "RRRR,,,,,,,,,,,,RRRRRRRRRoooooooooooooooRRRRRR",
-  "RRRRRR,,,,RR,RRRRRRRRRRRRRRooooooooooooRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRoooooooRRoRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRoooooooooooooooooooooRRRR",
-  "RRRRRRRRRRRRRRRRRRRoooooLooooooooooooooooLooRR",
-  "RRRRRRRRRRRRRRRRRRRRoooooooooooooooooooooooRRR",
+  "RRRRR%%RRRRRRRRRRRRRR------RRRRRRRRRRRRRRRR-RR",
+  "RRRRR%%RRRRRRRRRR%%%%%------RRRRRRRRRRRR-----R",
+  "RRRRR%%RRRRRRRRR%%%%%%%----RRR%%%%%RRRR------R",
+  "RRRRR%%,,,,,,,RRRR%%%RRRRRRR%%%%------RR-----R",
+  "RRRRR,,,,,,,,,,RRR%%RRRRRR%%%%%%------%RRR--RR",
+  "RRR,,,,,,,,,,,,,RR%%RRRRR%%LL%%%%%%%%o%%RRRRRR",
+  "RR,,,,,,,,,,,,,%%%%%%%%%%%%%%%%%%%%%%o%%RRRRRR",
+  "RR,,,,,,,,,,,,,%%%%%%%%%%%%%%L%%%%%%%o%%%RRRRR",
+  "RR,,,,,,,,,,,,,%%%%%%%%%%%%%%%%%%%%%%oL%%RR--R",
+  "RRRL,,,,,,,,,L,,RRRRRRRRR%%%%%%%%%%%%o%%RRR--R",
+  "RRRR,,,,,,,,,,,,RRRRRRRR-%%%%%%%%%%%%o%%RRR--R",
+  "RRRRRR,,,,RR,R-----R------R%%%%%%%%%%o%RRRR--R",
+  "RRRRRRRRRRRRRR-----RRRR-RRRR%%%%%%%RRoRRRRR--R",
+  "R-------RRRRRRRRRRRRR%%%%%%%%%%%%%%%%o%%%%RRRR",
+  "R-------RRRRRRRRRRR%%%%%L%%%%%%%%%%%%o%%%L%%RR",
+  "R------RRRRRRRRRRRRR%%%%%%%%%%%%%%%%%o%%%%%RRR",
   "RRRRRRRRRRRRRooooooooooooooooooooooooooooooooR",
   "RRRRRRRRRRRRRooooooooooooooooooooooooooooooooR",
-  "RRRRRRoooRRRRooooooooooooooooooooooooooooooooR",
-  "RRRRooooooooRoooRRRRRRooooooooooooooooRRRRRRRR",
-  "RRRoLoooooooRoooRRRooooooooooooooooooooooRRRRR",
-  "RRooooooooooooooRooooooooooooooooooooooooooRRR",
-  "RRoooooooooooooooooooooooooooooooooooooooLoRRR",
-  "RRoooooooooooooooooooLooooooooooooooooooooRRRR",
-  "RRooooooooooRoooRRRRoooooooooooooooooooRRRRRRR",
-  "RRRLooooooooRoooooooooooRRRoooooooooooRRRRRRRR",
-  "RRRRooooooooRoooRRRRRRRR-----oooooooooRRRRRRRR",
-  "RRRRoooooooRRoooRRRRRRRR-----RRRRRooooRRRRRRRR",
-  "RRRRRoooooRRRoooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR%%%RRRRooooooooooooooooooooooooooooooooR",
+  "RRRR%%%%%%%%RoooRRRRRR%%%%%%%%%%%%%%%%RRRRRRRR",
+  "RRR%L%%%%%%%RoooRRR%%%%%%%%%%%%%%%%%%%%%%RRRRR",
+  "RR%%%%%%%%%%%oooR%%%%%%%%%%%%%%%%%%%%%%%%%%RRR",
+  "RR%%%%%%%%%%%ooo%%%%%%%%%%%%%%%%%%%%%%%%%L%RRR",
+  "RR%%%%%%%%%%%ooo%%%%%L%%%%%%%%%%%%%%%%%%%%RRRR",
+  "RR%%%%%%%%%%RoooRRRR%%%%%%%%%%%%%%%%%%%RRRRRRR",
+  "RRRL%%%%%%%%RoooooooooooRRR%%%%%%%ooooRRRRRRRR",
+  "RRRR%%%%%%%%RoooRRRRRRRR-----oooooooooRR-----R",
+  "RRRR%%%%%%%RRoooRRRRRRRR-----RRRRRoooo-------R",
+  "R----%%%%%RRRoooRR-------RRRRRRRRRRRRR-------R",
+  "R------%%RRRRRRRR----------RRRRRRRRRRRRR-----R",
   "RRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
  ],
  "entities": [
@@ -421,15 +422,11 @@
    "when": {
     "not": "kettle.done"
    },
-   "text": "Down the tunnel at the bottom.",
+   "text": "Down the path at the bottom, to the green field.",
    "at": [
     7,
     30
    ]
   }
- ],
- "dark": {
-  "alpha": 0.42,
-  "lamp": 6
- }
+ ]
 }
