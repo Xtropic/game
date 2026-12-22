@@ -33,3 +33,8 @@ it.each([["higglebridge", ["mayor", "bargee", "bridge", "miller"], "hgswap"], ["
   expect(JSON.stringify(story).split(`"${town}.done":true`).length, "set in one place").toBe(2);
   const giver = story.actors.find((a) => JSON.stringify(a.talk ?? "").includes(`"${town}.done":true`))!; expect(JSON.stringify(giver.talk)).toContain(`quest.${quest}.end`);
 });
+it("the flour story holds together whenever Lee does it", () => {
+  const done = { "higglebridge.done": true, "quest.hgswap.end": true };
+  expect(talk(who("miller"), { stage: "g31" })).toContain("piling up"); expect(talk(who("miller"), { stage: "g31", ...done })).not.toContain("piling up");
+  expect(talk(who("bargee"), { stage: "g50", ...done })).toContain("If that lamp's ever lit"); expect(talk(who("bargee"), { stage: "g110", ...done })).not.toContain("lamp");
+});
