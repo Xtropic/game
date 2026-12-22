@@ -59,19 +59,20 @@
     98
    ],
    "kith": true,
-   "name": "Crystal crab",
+   "name": "Queen crystal crab",
    "look": "gl-crystalcrab",
    "skills": [
     "nip",
     "c.pinch"
    ],
-   "hp": 97,
+   "hp": 151,
+   "shield": true,
    "level": 13
   },
   {
    "id": "f2",
    "side": "foe",
-   "row": "front",
+   "row": "back",
    "at": [
     194,
     120
@@ -83,27 +84,8 @@
     "nip",
     "c.pinch"
    ],
-   "hp": 97,
-   "level": 13
-  },
-  {
-   "id": "f3",
-   "side": "foe",
-   "row": "back",
-   "at": [
-    224,
-    102
-   ],
-   "kith": true,
-   "name": "Queen crystal crab",
-   "look": "gl-crystalcrab",
-   "skills": [
-    "nip",
-    "c.pinch"
-   ],
-   "hp": 139,
-   "shield": true,
-   "level": 14
+   "hp": 71,
+   "level": 12
   }
  ]
 }

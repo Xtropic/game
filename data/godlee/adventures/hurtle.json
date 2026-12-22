@@ -69,10 +69,13 @@
   "gl-clanghammer"
  ],
  "music": "gl-hurtle",
+ "tunes": {},
  "goal": "hurtle.done",
  "level": null,
  "quiet": [
   "hurtle.flicker",
+  "hurtle.hint3",
+  "hurtle.hint5",
   "hurtle.threw",
   "hurtle.asked",
   "hurtle.hayed",

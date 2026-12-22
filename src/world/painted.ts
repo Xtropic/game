@@ -62,6 +62,8 @@ export async function loadPaintedIndex(base = "painted/"): Promise<void> {
   } catch { /* no paintings: tiles it is */ }
 }
 const peopleTex: Record<string, Promise<Texture>> = {};
+/** How many places on show, or on their way, want each big picture. */
+const inUse = new Map<string, number>();
 const personTex = (file: string): Promise<Texture> => (peopleTex[file] ??= Assets.load<Texture>(BASE + PEOPLE.dir + file));
 export const paintedMap = (id: string): PaintedDef | undefined => INDEX[id];
 
@@ -220,7 +222,10 @@ export class PaintedPlace {
   get apronPx(): { x: number; y: number } { const a = this.ready ? this.def.apron ?? 0 : 0; return { x: a * this.sx, y: a * this.sy }; }
 
   /** Loads every picture; until then the scene keeps its tiles. */
-  async load(): Promise<void> {
+  private loading: Promise<void> | null = null; private gone = false;
+  private get heavy(): string[] { return this.def.sheet && this.def.ground ? [this.def.ground, this.def.sheet].map((f) => BASE + this.def.dir + f) : []; }
+  load(): Promise<void> { for (const f of this.heavy) inUse.set(f, (inUse.get(f) ?? 0) + 1); return (this.loading ??= this.fetchAll()); }
+  private async fetchAll(): Promise<void> {
     const d = this.def, base = BASE + d.dir, T = fxTextures();
     if (d.sheet || d.piece) { this.big = [base + d.ground, ...(d.sheet ? [base + d.sheet] : [])]; for (const url of this.big) keep(url); }
     const [picture, fronts, foliage, sheet] = await Promise.all([
