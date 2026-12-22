@@ -872,7 +872,7 @@ export class ExploreScene implements Scene, StoryHost {
       company: () => this.joinedIds(),
       health: () => this.health(), setHealth: (h) => this.setHealth(h),
       save: (slot) => this.save(slot),
-      load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; this.game.saves.write("auto", rest); this.game.leaving = true; void this.game.saves.settled().then(() => location.reload()); },
+      load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; if (slot !== "auto") { this.save("auto"); this.game.saves.shelve(); } /* the game being played is kept too */ this.game.saves.write("auto", rest); this.game.leaving = true; void this.game.saves.settled().then(() => location.reload()); },
     }, this.screen.w, this.screen.h, tab);
   }
 
@@ -1786,6 +1786,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.settled) { this.settled = false; this.zones(); if (this.runner.busy) return; } // God Lee: every finished scene is kept, so a reload never repeats it
     if (this.pendingAuto && !this.fading) { this.pendingAuto = false; this.save("auto"); }
     this.runAway(dt); if (this.runner.busy) return;
+    if (!this.world.renderable) { if (inp.wasPressed("menu") || inp.wasPressed("cancel")) this.openMenu(); return; } // the painting hasn't arrived: nobody walks about in the dark
     this.hazard(dt);
     if (this.runner.busy) return;
     if (this.teachNow(dt)) return;
@@ -2032,7 +2033,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Read-only view for tests and debugging. */
   debug() {
     return { three: this.w3 && !this.world.visible ? this.w3.moodNow : null, map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing, dialog: this.dialog.text, note: this.dialog.noteShown, choosing: this.dialog.choosing, speaking: this.dialog.speaking, zoom: this.zoom,
-      region: this.map.regionAt(...this.feetTile()), stage: String(this.flags.stage ?? ""), objective: this.objective.text, followers: this.followers.map((f) => f.id), seen: this.followers.filter((f) => f.sprite.visible).map((f) => f.id), busy: this.runner.busy, fading: !!this.fading, ended: !!this.ended, hp: this.hp, joining: this.joins.showing };
+      region: this.map.regionAt(...this.feetTile()), stage: String(this.flags.stage ?? ""), objective: this.objective.text, followers: this.followers.map((f) => f.id), seen: this.followers.filter((f) => f.sprite.visible).map((f) => f.id), busy: this.runner.busy || !this.world.renderable, fading: !!this.fading, ended: !!this.ended, hp: this.hp, joining: this.joins.showing };
   }
 }
 

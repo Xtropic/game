@@ -110,7 +110,11 @@ export class Game {
     // if they don't, start the page again from the last save.
     let gone = 0;
     this.app.canvas.addEventListener("webglcontextlost", () => { clearTimeout(gone); gone = window.setTimeout(() => location.reload(), 6000); });
-    this.app.canvas.addEventListener("webglcontextrestored", () => clearTimeout(gone));
+    this.app.canvas.addEventListener("webglcontextrestored", () => {
+      clearTimeout(gone);
+      // PixiJS 8 forgets the old pictures in 16 of its texture places, but a place with more keeps black squares: forget them all
+      (this.app.renderer as unknown as { texture: { resetState?: () => void } }).texture.resetState?.();
+    });
     this.app.ticker.add((t) => this.frame(t.deltaMS / 1000));
   }
 

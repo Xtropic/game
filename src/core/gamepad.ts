@@ -11,8 +11,9 @@ import { markPad, type Action, type Input } from "./input";
 const BUTTONS: Partial<Record<number, Action>> = { 0: "confirm", 1: "cancel", 2: "sing", 3: "company", 4: "notes", 5: "ledger", 6: "timing", 7: "run", 8: "auto", 9: "menu", 12: "up", 13: "down", 14: "left", 15: "right" };
 const DIRS: Action[] = ["up", "down", "left", "right"];
 const DEAD = 0.25;
-/** A stick lying still this long, this far off centre, is a worn one: that's its middle now. */
-const WORN_AFTER = 2.5, WORN_MOST = 0.65;
+/** A stick lying still this long, this far off centre, is a worn one: that's its middle now. Further off than WORN_MILD it walks
+ *  Lee, and so does a gentle push: that much is only believed of a stick that has never been seen near the middle. */
+const WORN_AFTER = 2.5, WORN_MOST = 0.65, WORN_MILD = 0.45;
 const REPEAT_AFTER = 0.38, REPEAT_EVERY = 0.11;
 const POINTER_SHOWS = 3.5;
 
@@ -34,15 +35,18 @@ export class Gamepads {
   backAt = -1e9;
   private active = -1;
   private panel?: HTMLDivElement;
-  private sticks = new Map<string, { x: number; y: number; still: number; rx: number; ry: number }>();
+  private sticks = new Map<string, { x: number; y: number; still: number; rx: number; ry: number; fine: boolean }>();
 
   /** Where a stick points, less the lean of a worn one. */
   private stick(id: string, x: number, y: number, dt: number): [number, number] {
-    let s = this.sticks.get(id); if (!s) this.sticks.set(id, s = { x, y, still: 0, rx: 0, ry: 0 });
+    let s = this.sticks.get(id); if (!s) this.sticks.set(id, s = { x, y, still: 0, rx: 0, ry: 0, fine: false });
     s.still = Math.hypot(x - s.x, y - s.y) < 0.02 ? s.still + dt : 0;
     if (!s.still) { s.x = x; s.y = y; }
-    if (s.still > WORN_AFTER && Math.hypot(x, y) < WORN_MOST) { s.rx = x; s.ry = y; }
-    return [x - s.rx, y - s.ry];
+    const far = Math.hypot(x, y);
+    if (far < DEAD) s.fine = true;
+    if (s.still > WORN_AFTER && far < (s.fine ? WORN_MILD : WORN_MOST)) { s.rx = x; s.ry = y; }
+    else if (far < Math.hypot(s.rx, s.ry) * 0.6) s.rx = s.ry = 0; // it can come back to the middle after all
+    return far > WORN_MOST ? [x, y] : [x - s.rx, y - s.ry]; // right over is a real push, whatever the middle
   }
 
   private lost(): void {
@@ -65,7 +69,7 @@ export class Gamepads {
 
   /** Read every connected pad. Call once per rendered frame with the seconds since the last call. */
   poll(dt: number): void {
-    this.clock += dt;
+    const first = !this.clock; this.clock += dt;
     let pads: Gamepad[] = [];
     try { pads = typeof navigator !== "undefined" && navigator.getGamepads ? [...navigator.getGamepads()].filter((p): p is Gamepad => !!p && p.connected) : []; } catch { /* a page that may not read pads (a frame's permissions) */ }
     if (this.active >= 0 && !pads.some((p) => p.index === this.active)) this.lost();
@@ -81,6 +85,7 @@ export class Gamepads {
       if (Math.hypot(ax, ay) > DEAD) { rx += ax; ry += ay; }
       if (p.buttons[11]?.pressed) rsClick = true;
     }
+    if (first) { this.down = want; return; } // held since before there was anything to see
     if (want.get("b1")) this.backAt = performance.now();
     if ([...want.keys()].some((k) => k[0] === "b" && !this.down.has(k))) {
       for (const f of this.onPress) f();

@@ -63,9 +63,12 @@ describe("the spare copy", () => {
     const { kv, s } = at(new MemoryKV()); s.write("auto", game(1)); s.write("auto", game(2)); kv.setItem(SAVE_PREFIX + "auto", "{half");
     expect(s.read("auto")!.coin).toBe(1); s.write("auto", game(3)); kv.setItem(SAVE_PREFIX + "auto", "{half"); expect(s.read("auto")!.coin).toBe(1);
   });
-  it("New Game keeps the longest game, not the last one", () => {
+  // was "keeps the longest game, not the last one": that lost nine minutes of play with "your old game is kept" on the screen
+  it("New Game twice keeps the longest game and the last one", () => {
     const { s } = at(new MemoryKV()); s.write("auto", game(50, 9000)); s.shelve(); expect(s.read("auto")).toBeNull();
-    s.write("auto", game(1, 60)); s.shelve(); expect(s.read("old")!.coin).toBe(50);
+    s.write("auto", game(1, 60)); s.shelve(); expect(s.read("old")!.coin).toBe(50); expect(s.read("last")!.coin).toBe(1);
+    s.write("auto", game(7, 18000)); s.shelve(); expect(s.read("old")!.coin).toBe(7); expect(s.read("last")!.coin).toBe(50);
+    s.write("auto", game(2, 5)); s.shelve(); expect(s.read("last")!.coin).toBe(50);
   });
   it("puts plain values in for broken parts instead of losing the game", () => {
     const { kv, s } = at(new MemoryKV()); kv.setItem(SAVE_PREFIX + "auto", JSON.stringify({ version: 4, flags: { stage: "g9" }, kith: { a: { species: "mix-nothing" } }, coin: "x" }));

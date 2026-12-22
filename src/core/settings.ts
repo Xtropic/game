@@ -87,6 +87,13 @@ class SettingsStore {
     try { s?.setItem(KEY, JSON.stringify(this.value)); if (k === "autoTiming") s?.setItem(OLD_AUTO, v ? "1" : "0"); } catch { /* storage may be blocked */ }
     for (const l of this.listeners) l(this.value);
   }
+  /** Keeps a second copy beside the saves, and starts from it if the first is gone. */
+  copy(kv: Store): void {
+    const k = "godlee.save.settings", s = store();
+    let mine: string | null = null; try { mine = s?.getItem(KEY) ?? null; } catch { /* blocked */ }
+    const kept = kv.getItem(k); if (!mine && kept) this.value = parseSettings(kept, null);
+    this.onChange((v) => { try { kv.setItem(k, JSON.stringify(v)); } catch { /* nowhere to keep it */ } });
+  }
   onChange(fn: (s: Settings) => void): void { this.listeners.push(fn); }
 }
 

@@ -16,7 +16,7 @@ profile afterwards: saved games belong to that profile, on that console.
 ## Try it (5 minutes)
 | Do this | Should happen |
 |---|---|
-| Look at the four corners | All words fully on the screen, easy to read from the sofa. Too small? Menu > Settings > Screen size |
+| Look at the four corners | All words fully on the screen, easy to read from the sofa. Cut off? Menu > Settings > Screen edges. Too small? Screen size |
 | Press **B** six times quickly | The game's menu opens and closes. The page never goes back to the last website |
 | Press the short **Menu** button | The game's menu opens. (If it doesn't, B does the same thing) |
 | Hold **View** (two squares) for a second | Edge goes full screen, or comes out of it. If the pad then does nothing, press the round **Xbox** button twice |
@@ -29,10 +29,13 @@ profile afterwards: saved games belong to that profile, on that console.
 
 ## Then (2 minutes)
 - Menu > Save > **Save to slot 1** at the end, to check it says "Saved to slot 1".
-- When you've finished, start him afresh: title screen > **New Game**. Your own test game is kept under Menu > Save, out of his way.
+- When you've finished, start him afresh: title screen > **New Game**. Your own test game stays under Menu > Save as
+  "the longest game you left", until he has left a longer one. If you'd rather it wasn't there, do your test on another person's
+  profile instead, or clear Edge's site data once, **before** he starts and never after.
 
 ## Good to know on the day
 - **Buttons do nothing?** Edge has the controller. Hold Menu, choose **Use game controls**.
+- **Lee walks on his own?** The stick is worn. Turn the controller off and on, and leave the stick alone for three seconds.
 - **Don't publish a new version while he's playing.** The page reloads itself on everybody's screen when you do. His saved game
   is safe, but a fight or scene he's in the middle of starts again.
 - **Don't clear Edge's cookies and site data**, don't delete the person's profile, and don't remove Edge from the console. Any of
