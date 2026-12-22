@@ -1,0 +1,181 @@
+{
+ "id": "gl-mw-oak",
+ "name": "The Grandfather Oak",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "-": "water",
+  ".": "path",
+  "L": "stall",
+  "T": "tree",
+  "e": "exit"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT,,,,,TTTTTTTTTTTTTTTTTTTT",
+  "TTTTT,---TTTTTTTT,,,LLLL,,,TTTTTTTTT,,,TTTTT",
+  "TTTTT-----,TTTTT,,,,,,,,,,,,,,TTTTT,,,,,TTTT",
+  "TTTT,,---,,TTTTL,,,,,,,,,,,,,,,TTT,,,,,,,TTT",
+  "TTTT,,,,,,,TTTT,,,,,,,,,,,,,,,,TT,,,,,,,,,TT",
+  "TTT,,,,,,,,,TTT,,,,,,,,,,,,,,,,TT,,,,L,,,,TT",
+  "TTT,,,,,,,,,TTT,,,,,,,,,,,,,,,,TTT,,,,,,,,TT",
+  "TTT,,,,,,,,,TTT,,LL,,,,,,,,,,LTTTT,,,,,,,TTT",
+  "TTTTL,,,,,,TTTTT,,,,,,,,,,,,,TTTTT,,,,,,LTTT",
+  "TTTTTT,,.TTTTTTTT,,,,,,,,,,,TTTTTTT,,.TTTTTT",
+  "TTTTTTT..TTTTTTTTT,,,,,,TTTTTTTTTTTT..TTTTTT",
+  "TTTTTTT..TTTTTTTTTTTT..TTTTTTTTTTTTT..TTTTTT",
+  "TTTTTTT..TTTTTTTTTTTT..TTTTTTTTTTTTT..TTTTTT",
+  "TTTTTTT..TTTTTTTTT,,,..,,,,TTTTTTTTT..TTTTTT",
+  "TTTTTTT..TTTTTTT,LL,,..,,,,LLTTTTTTT..TTTTTT",
+  "TTTTTTT..TTTTTT,,,,,,..,,,,,,,TTTTTT..TTTTTT",
+  "TTTTTTT.........,,,,,,,,,,,,,,........TTTTTT",
+  "TTTTTTT.........,,,,,..,,,,,,,........TTTTTT",
+  "TTTTTTTTTTTTTTTT,,,,,..,,,,,,TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..,,TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTeeTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 21,
+   "y": 29
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "below": {
+     "muddlewood.bp": 1
+    },
+    "not": "muddlewood.friend"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     12,
+     25,
+     13,
+     26
+    ]
+   ]
+  },
+  {
+   "when": {
+    "eq": {
+     "muddlewood.bp": 1
+    },
+    "not": "muddlewood.friend"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     31,
+     25,
+     32,
+     26
+    ]
+   ]
+  },
+  {
+   "when": {
+    "eq": {
+     "muddlewood.bp": 2
+    },
+    "not": "muddlewood.friend"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     21,
+     12,
+     23,
+     13
+    ]
+   ]
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The golden toadstool on the right has popped up. Bounce home!",
+   "at": [
+    36,
+    15
+   ]
+  },
+  {
+   "when": {
+    "flag": "muddlewood.friend",
+    "not": "muddlewood.done"
+   },
+   "text": "There's a little door in the oak. It's open.",
+   "at": [
+    21,
+    11
+   ]
+  },
+  {
+   "when": {
+    "flag": "muddlewood.clean",
+    "not": "muddlewood.done",
+    "eq": {
+     "muddlewood.bp": 2
+    }
+   },
+   "text": "He's by the oak. Go and stand in front of him.",
+   "at": [
+    22,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": "muddlewood.clean",
+    "not": "muddlewood.done"
+   },
+   "text": "The spectacles are clean. Knock on the log by the oak, to bring him into the open.",
+   "at": [
+    17,
+    17
+   ]
+  },
+  {
+   "when": {
+    "not": "muddlewood.done",
+    "below": {
+     "muddlewood.bp": 1
+    }
+   },
+   "text": "He's blocking the way to the water. He goes wherever there's a noise. Knock on a hollow log!",
+   "at": [
+    27,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "muddlewood.done"
+   },
+   "text": "The path on the left is clear! Follow it to the water.",
+   "at": [
+    7,
+    14
+   ]
+  }
+ ]
+}

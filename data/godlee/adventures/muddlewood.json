@@ -1,0 +1,92 @@
+{
+ "id": "muddlewood",
+ "name": "The Muddlewood",
+ "land": "puddlebrook",
+ "maps": [
+  "gl-mw-gate",
+  "gl-mw-signs",
+  "gl-mw-dell",
+  "gl-mw-ropes",
+  "gl-mw-glade",
+  "gl-mw-oak"
+ ],
+ "rooms": [],
+ "hats": [
+  {
+   "id": "mw-acorn",
+   "name": "A woolly hat shaped like an acorn cup",
+   "from": "The Muddlewood, up a wrong path"
+  },
+  {
+   "id": "mw-owl",
+   "name": "An owl-watcher's hat, with ears that work",
+   "from": "The Muddlewood, in the treetops"
+  }
+ ],
+ "quests": [
+  {
+   "id": "muddlewood",
+   "name": "The wood that lost its whisper",
+   "giver": "muddlewood-twig",
+   "steps": [
+    "Follow the whisperling tracks through the Amber Gate, east of the Greyford orchards.",
+    "Read Barnaby Twig's signs, and get through the Signpost Muddle.",
+    "Bounce across Toadstool Dell, towards the woodpecker.",
+    "Find the pulley handle in the Treetop Ropes.",
+    "Find the three whisperlings hiding in the Lantern Glade.",
+    "Help Bramblebeard to see."
+   ]
+  }
+ ],
+ "finds": [
+  "found.muddlewood.foxend",
+  "found.muddlewood.deerend",
+  "found.muddlewood.badgerend",
+  "hat.mw-acorn",
+  "found.muddlewood.wrong2",
+  "found.muddlewood.wrong3",
+  "found.muddlewood.wrong4",
+  "found.muddlewood.frogs",
+  "found.muddlewood.dellpurse",
+  "found.muddlewood.dellnook",
+  "hat.mw-owl",
+  "found.muddlewood.trombone",
+  "found.muddlewood.gladejar",
+  "found.muddlewood.gladelog",
+  "found.muddlewood.oakeast",
+  "found.muddlewood.oakwest"
+ ],
+ "people": [
+  "muddlewood-twig",
+  "muddlewood-twig2",
+  "muddlewood-owler",
+  "muddlewood-psst",
+  "muddlewood-badger0",
+  "muddlewood-badger1",
+  "muddlewood-badger2",
+  "muddlewood-badgerfriend",
+  "muddlewood-whisper3",
+  "muddlewood-nutter",
+  "muddlewood-boy",
+  "muddlewood-twig5"
+ ],
+ "from": [
+  "gl-orchard"
+ ],
+ "music": "gl-mystery",
+ "goal": "muddlewood.done",
+ "level": null,
+ "quiet": [
+  "muddlewood.psst",
+  "muddlewood.psstwaits",
+  "muddlewood.cranked",
+  "muddlewood.knocked"
+ ],
+ "apart": [],
+ "first": {
+  "stage": "g33",
+  "glStar": true,
+  "glKind": true,
+  "glNeedle": true
+ }
+}

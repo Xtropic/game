@@ -1552,6 +1552,24 @@
     "nerve": 2
    },
    "note": "A drop of black volcanic glass, as smooth as water. Obsidian is lava that cooled too fast to grow a single crystal."
+  },
+  "gl-humstone": {
+   "slot": "charm",
+   "name": "Humming stone",
+   "mods": {
+    "presence": 2,
+    "nerve": 1
+   },
+   "note": "A hollow stone with one small hole. Blow across the hole and the air inside wobbles hundreds of times a second. That wobble is the hum."
+  },
+  "gl-oakheart": {
+   "slot": "charm",
+   "name": "Oakheart acorn",
+   "mods": {
+    "grit": 2,
+    "wits": 1
+   },
+   "note": "An acorn from the Grandfather Oak. One tree can live for a thousand years, and it starts out this size."
   }
  }
 }

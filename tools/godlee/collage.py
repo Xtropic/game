@@ -111,6 +111,11 @@ def harvest():
     return pats
 
 
+def tinted(tex, g):
+    """A place's own colour for a ground: g = (colour, how much, how bright), as in a map's grade."""
+    return tex if not g else (tex * (1 - g[1]) + np.array(g[0], np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * g[1]) * g[2]
+
+
 def grade(a, kind, region):
     """Colour a patch for the region (a: HxWx3 float)."""
     lum = a.mean(-1, keepdims=True)
@@ -435,6 +440,8 @@ def build(mid, pats):
     if city and "cave" in city:  # ground the tide covers is the same ground as the rest; and outdoors the cliffs have grass on top
         flat = [k for r in raw for k in r if k in ("cavefloor", "sand", "snow", "path")]; common = max(set(flat), key=flat.count) if flat else "cavefloor"
         raw = [[common if k == "wetfloor" else k for k in r] for r in raw]; turf = city["cave"].get("open") and city["cave"].get("turf", "grass")
+    if not city:  # a bridge out over the clouds goes on being a bridge
+        raw = [["bridge" if k == "exit" and any(0 <= x + dx < tw and raw[y][x + dx] == "bridge" for dx in (-1, 1)) else k for x, k in enumerate(r)] for y, r in enumerate(raw)]
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]

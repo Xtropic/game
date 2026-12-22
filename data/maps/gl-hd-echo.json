@@ -1,0 +1,441 @@
+{
+ "id": "gl-hd-echo",
+ "name": "The Say-Again Caves",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRoooooooooooooooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRRoooooooooooooooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRooRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRooRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRooRRR",
+  "RRRRRRRRRooRRReeRRRRRoooRoRRRRRRRRooooRRRooRRR",
+  "RRRRRRRRRooRRRooRRRRoooooooRRRRRRooooooooooRRR",
+  "RRRRRRRRRooRRRooRRRooLLoooooRRRoooooLooooooRRR",
+  "RRRRRRRRRooRRRoooooooooooooooooooooooooooooRRR",
+  "RRRRRRRRRooRRRoooooooooooooooooooooooooooooRRR",
+  "RRRRRRRRRooRRRRRRRRRRooooLoRRRRRoooooooLoRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRoooRRRRRRRRRooooooRRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRRRR",
+  "RRRRLoRRRooRRRRRRRRRRooRRRRRRRRRRRRRooRRRRRRRR",
+  "RRRRooRRRooRRRRRRRRRRooRRRRRRRRRRRRRooRRRRRRRR",
+  "RRRRooRRRooRRRRRRRRRRooRRRRRRRRRRRRRooRRRRRRRR",
+  "RRRRooRRRooRRRRRRRRRRoooooRRRRRRRRRRooRRRRRRRR",
+  "RRRRooooooooRRRRRRRRRoooooooRRRRRRRRooRRRRRRRR",
+  "RRRRoooooooooRRRRRRRRoooLoooooooooooooRRRRRRRR",
+  "RRRoooooLooooRRRRRRRooooooooooooooooooRRRRRRRR",
+  "RRRooooooooooooooooooooooooLoRRRRRRRRRRRRRRRRR",
+  "RRRoooooooooooooooooooooooooRRRRRRRRRRRRRRRRRR",
+  "RRRRRooooooLoRRRRRRRRRooooRRRRRRRoooooooRRRRRR",
+  "RRRRRRoooooRRRRRRRRRRRRRooRRRRRRooLoooooRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRooooooooooooooLoRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 6,
+   "y": 29
+  }
+ ],
+ "states": [],
+ "lights": [
+  {
+   "x": 7,
+   "y": 30,
+   "r": 2.6,
+   "color": 16762992
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "r": 3,
+   "color": 11069600
+  },
+  {
+   "x": 8,
+   "y": 24,
+   "r": 2.2,
+   "color": 10470632
+  },
+  {
+   "x": 4,
+   "y": 22,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call10"
+   }
+  },
+  {
+   "x": 4,
+   "y": 19,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call10"
+   }
+  },
+  {
+   "x": 13,
+   "y": 25,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call11"
+   }
+  },
+  {
+   "x": 17,
+   "y": 25,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call11"
+   }
+  },
+  {
+   "x": 21,
+   "y": 25,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call11"
+   }
+  },
+  {
+   "x": 24,
+   "y": 23,
+   "r": 2.2,
+   "color": 10470632
+  },
+  {
+   "x": 21,
+   "y": 20,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call20"
+   }
+  },
+  {
+   "x": 21,
+   "y": 18,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call20"
+   }
+  },
+  {
+   "x": 29,
+   "y": 23,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call21"
+   }
+  },
+  {
+   "x": 33,
+   "y": 23,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call21"
+   }
+  },
+  {
+   "x": 36,
+   "y": 20,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call21"
+   }
+  },
+  {
+   "x": 24,
+   "y": 28,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call22"
+   }
+  },
+  {
+   "x": 28,
+   "y": 29,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call22"
+   }
+  },
+  {
+   "x": 36,
+   "y": 12,
+   "r": 2.2,
+   "color": 10470632
+  },
+  {
+   "x": 41,
+   "y": 11,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call30"
+   }
+  },
+  {
+   "x": 41,
+   "y": 8,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call30"
+   }
+  },
+  {
+   "x": 34,
+   "y": 8,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call31"
+   }
+  },
+  {
+   "x": 34,
+   "y": 4,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call31"
+   }
+  },
+  {
+   "x": 28,
+   "y": 3,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call31"
+   }
+  },
+  {
+   "x": 30,
+   "y": 13,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call32"
+   }
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call32"
+   }
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call32"
+   }
+  },
+  {
+   "x": 11,
+   "y": 27,
+   "r": 2.2,
+   "color": 9416944
+  },
+  {
+   "x": 27,
+   "y": 25,
+   "r": 2.2,
+   "color": 9416944
+  },
+  {
+   "x": 39,
+   "y": 15,
+   "r": 2.2,
+   "color": 11571184
+  },
+  {
+   "x": 34,
+   "y": 28,
+   "r": 2.8,
+   "color": 9105584
+  },
+  {
+   "x": 38,
+   "y": 29,
+   "r": 2.6,
+   "color": 9105584
+  },
+  {
+   "x": 22,
+   "y": 13,
+   "r": 2.4,
+   "color": 16762992
+  },
+  {
+   "x": 3,
+   "y": 26,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 12,
+   "y": 24,
+   "r": 3.2,
+   "color": 9429247
+  },
+  {
+   "x": 17,
+   "y": 24,
+   "r": 3.2,
+   "color": 16769162
+  },
+  {
+   "x": 27,
+   "y": 22,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 35,
+   "y": 25,
+   "r": 3.2,
+   "color": 9429247
+  },
+  {
+   "x": 39,
+   "y": 21,
+   "r": 3.2,
+   "color": 10551224
+  },
+  {
+   "x": 32,
+   "y": 15,
+   "r": 3.2,
+   "color": 16769162
+  },
+  {
+   "x": 41,
+   "y": 10,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "r": 3.2,
+   "color": 9429247
+  },
+  {
+   "x": 15,
+   "y": 4,
+   "r": 3.2,
+   "color": 10551224
+  },
+  {
+   "x": 25,
+   "y": 3,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 32,
+   "y": 4,
+   "r": 3.2,
+   "color": 9429247
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "r": 3.2,
+   "color": 16769162
+  },
+  {
+   "x": 10,
+   "y": 17,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 17,
+   "y": 14,
+   "r": 3.2,
+   "color": 10551224
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "humdrum.seen",
+    "not": "humdrum.done"
+   },
+   "text": "Follow the little voice.",
+   "at": [
+    14,
+    11
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.ec3",
+    "not": "humdrum.done"
+   },
+   "text": "Shout from the stone, and listen to what comes back. All of it.",
+   "at": [
+    36,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.ec2",
+    "not": "humdrum.done"
+   },
+   "text": "Shout from the stone. A slow echo means a long way through.",
+   "at": [
+    24,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.done"
+   },
+   "text": "It's too dark to see far. Shout from the stone and listen.",
+   "at": [
+    8,
+    25
+   ]
+  }
+ ],
+ "dark": {
+  "alpha": 0.44,
+  "lamp": 6
+ }
+}

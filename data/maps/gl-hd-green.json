@@ -1,0 +1,165 @@
+{
+ "id": "gl-hd-green",
+ "name": "The Rainbow Cup",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "-": "water",
+  "F": "campfire",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "~": "cloud"
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~RRReeRRR~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~RRRooRRR~~~~~~RRRRRRRRRR",
+  "~~~~~~~~~~~~~~~~RRRooRRR~~~~~~RRRRRRRRRR",
+  "~~~~~~~~~~~~~~~~RRRooRRR~~~~~~RRRRRRRRRR",
+  "~~~~~~~~~~~~~~~~RRRooRRRRRR~~~RRRRRRRRRR",
+  "~~~~~~~RRRRRRRRRRRRooRRRRRRRRRRRR,,,,,RR",
+  "~~~~~RRRRRRRRRRRRRRooRRRRRRRRRRRR,,L,,RR",
+  "~~~~RRRRRRRRRRRRRRRooRRRRRRRRRRRR,,,,,RR",
+  "~~~RRRRRRRRRRRRRRRRoo,,,RRRRRRRRR,L,,,RR",
+  "~~~RRRRRRR,,,---,,,oo,,,,,,,L,RRRRRRRRRR",
+  "~~~RRRRR,,,,-----,,oo,,,,L,,,oRRRRRRRRRR",
+  "~~RRRRR,,,,,,---,,,oo,,,,,,,,,,RRRRRR~~~",
+  "~~RRRR,,,,,,,,,,,,,oo,,,,,,,,,,,RRRRRRRR",
+  "~~RRRR,,,,,,,,,,,,,oo,,,,,,,,,,,,RRRRRRR",
+  "~~RRRR,,L,,,,,,,,oooooooooooooooooRRRRRR",
+  "~~RRR,,,,,,,,,,,,oo,,,,,,,,,,,,,ooRRRRRR",
+  "~~RRR,,,,,,,,,,,,oo,,,,,,,,,,,,,oooooooe",
+  "~~RRRR,,,,,,,---,oo,,,,,,,,,,,,,oooooooe",
+  "~~RRRR,L,,,,-----oo,,,,,,,,,,,,,,,RRRRRR",
+  "~~~RRR,,,,,,,---,oo,,,,,F,,,,,,,,RRRRRRR",
+  "~~~RRRR,,oooooooooo,,,,,,,,,,,,LRRRRR~~~",
+  "~~~RRRR,,oooooooooo,,,,,,,,,,,,RRRRR~~~~",
+  "~~~~RRRR,oo,,,,,,,,,,,,,,,,,,,RRRRR~~~~~",
+  "~~~~RRRRRoo,,,,,,,,,,,,,,,L,RRRRRR~~~~~~",
+  "~~~~~RRRRoo,,L,,,,,,,,,,,,,RRRRRR~~~~~~~",
+  "~~~~~~RRRooRR,,,,,,,,,,,,,RRRRR~~~~~~~~~",
+  "~~~~~~RRRooRRRRRR,,,,,,,,RRRRR~~~~~~~~~~",
+  "~~~~~~RRRooRRRRRRRRRRRRRRRRRR~~~~~~~~~~~",
+  "~~~~~~RRRooRRRRRRRRRRRRRRRRR~~~~~~~~~~~~",
+  "~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~RRReeRRR~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 9,
+   "y": 28
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "humdrum.plug"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     19,
+     1,
+     20,
+     7
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 24,
+   "y": 19,
+   "r": 4.2,
+   "color": 16752704
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "not": "humdrum.plug"
+   },
+   "text": "Roll the mossy boulder into the hole on the left, to stop the draught.",
+   "at": [
+    12,
+    13
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.done"
+   },
+   "text": "The north passage is calm. Up you go.",
+   "at": [
+    19,
+    1
+   ]
+  }
+ ],
+ "winds": [
+  {
+   "at": [
+    19,
+    1,
+    20,
+    7
+   ],
+   "dir": [
+    0,
+    1
+   ],
+   "when": {
+    "not": "humdrum.plug"
+   }
+  },
+  {
+   "at": [
+    13,
+    12,
+    18,
+    12
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "when": {
+    "not": "humdrum.plug"
+   }
+  },
+  {
+   "at": [
+    19,
+    8,
+    20,
+    12
+   ],
+   "dir": [
+    0,
+    1
+   ],
+   "when": {
+    "not": "humdrum.plug"
+   }
+  },
+  {
+   "at": [
+    29,
+    8,
+    34,
+    10
+   ],
+   "dir": [
+    1,
+    0
+   ],
+   "when": {
+    "flag": "humdrum.plug"
+   }
+  }
+ ]
+}

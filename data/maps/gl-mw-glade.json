@@ -1,0 +1,169 @@
+{
+ "id": "gl-mw-glade",
+ "name": "The Lantern Glade",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  ".": "path",
+  "L": "stall",
+  "T": "tree",
+  "e": "exit"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTeeTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT,,,,..,,TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTT,,,,,,,,..,,,,,TTTTTTTTTTTTTT",
+  "TTTTTTTTT,,,,,,,L,,..,,,L,,,,,TTTTTTTTTT",
+  "TTTTTTT,,,,,,,,,,,,..,,,,,,,,,,,,TTTTTTT",
+  "TTTTTTT,,,,,L,,,,,,..,,,,,,,,,,,,,,TTTTT",
+  "TTTTTT,,,,,,,,,,,,,..,,,,,,L,,,L,,,,,TTT",
+  "TTTTTTL,,L,,,,,,,,,..,,,,,,,,,,,,,,,,TTT",
+  "TTTTTT,,,,,,,,,,,,,..,L,,,,,,,,,,,,,,,TT",
+  "e....................,,,,,,,,,,,,L,,,,TT",
+  "e....................,,,,,,,,,,,,,,,,,TT",
+  "TTTTTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+  "TTTTTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,L,,TTT",
+  "TTTTTTT,,,,,,,L,L,,,,,,,L,,,,,L,,,,,,TTT",
+  "TTTTTTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTTT",
+  "TTTTTTTT,,,,,,,,,,,,,,,,,,,,,,,,,,TTTTTT",
+  "TTTTTTTT,,,,L,,,,,,,,,L,,,,L,,,,TTTTTTTT",
+  "TTTTTTTTT,,,,,,,,,,,,,,,,,,,,,TTTTTTTTTT",
+  "TTTTTTTTTTT,,,,,,,,,,,,,,,,TTTTTTTTTTTTT",
+  "TTTTTTTTTTTTT,,,,,,,,,,,TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 14
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "muddlewood.specs"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     19,
+     4,
+     20,
+     4
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 6,
+   "y": 11,
+   "r": 4.4,
+   "color": 16762960
+  },
+  {
+   "x": 12,
+   "y": 9,
+   "r": 4.4,
+   "color": 16747114
+  },
+  {
+   "x": 16,
+   "y": 7,
+   "r": 4.4,
+   "color": 9101504
+  },
+  {
+   "x": 24,
+   "y": 7,
+   "r": 4.4,
+   "color": 16762960
+  },
+  {
+   "x": 31,
+   "y": 10,
+   "r": 4.4,
+   "color": 16747114
+  },
+  {
+   "x": 34,
+   "y": 16,
+   "r": 4.4,
+   "color": 9101504
+  },
+  {
+   "x": 27,
+   "y": 20,
+   "r": 4.4,
+   "color": 16762960
+  },
+  {
+   "x": 12,
+   "y": 20,
+   "r": 4.4,
+   "color": 16747114
+  },
+  {
+   "x": 22,
+   "y": 12,
+   "r": 4.4,
+   "color": 16762960
+  },
+  {
+   "x": 16,
+   "y": 17,
+   "r": 4.4,
+   "color": 9101504
+  },
+  {
+   "x": 24,
+   "y": 17,
+   "r": 4.4,
+   "color": 16747114
+  },
+  {
+   "x": 1,
+   "y": 14,
+   "r": 3.4,
+   "color": 16048383
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "r": 3.4,
+   "color": 16762960
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "muddlewood.specs",
+    "not": "muddlewood.done"
+   },
+   "text": "The roots have opened. Take the spectacles to their owner.",
+   "at": [
+    19,
+    1
+   ]
+  },
+  {
+   "when": {
+    "not": "muddlewood.done"
+   },
+   "text": "The whisperlings are hiding in the leaves. Look for tracks that go in, and don't come out."
+  }
+ ],
+ "dark": {
+  "alpha": 0.34,
+  "lamp": 6
+ }
+}
