@@ -703,7 +703,19 @@ def under(im, raw, city, A, PX, rock, cloud=None):
             while x1 + 1 < st.shape[1] and st[y0, x1 + 1]: x1 += 1
             while y1 + 1 < st.shape[0] and st[y1 + 1, x0:x1 + 1].all(): y1 += 1
             st[y0:y1 + 1, x0:x1 + 1] = False; boxes.append((x0 * PX, y0 * PX, (x1 + 1) * PX, (y1 + 1) * PX, any(a0 <= x0 - A <= a1 and b0 <= y0 - A <= b1 for a0, b0, a1, b1 in city.get("sideways", []))))
-        return treads(im, boxes, PX, rock)
+        im = treads(im, boxes, PX, rock); d = ImageDraw.Draw(im, "RGBA")
+        for y in range(-A, th + A):  # rope rails along both sides of a bridge
+            x = -A
+            while x < tw + A:
+                n = x
+                while n < tw + A and at(n, y) == "bridge": n += 1
+                if n - x >= 2:
+                    for dy in ((0,) if at(x, y - 1) != "bridge" else ()) + ((1,) if at(x, y + 1) != "bridge" else ()):
+                        X0, X1, Y = (x + A) * PX, (n + A) * PX, (y + A + dy) * PX - PX * .06; m = max(1, round((X1 - X0) / PX / 1.5)); w = (X1 - X0) / m; hi = PX * .52
+                        for i in range(m): pts = [(X0 + w * (i + t / 10), Y - hi + math.sin(t / 10 * math.pi) * PX * .2) for t in range(11)]; [d.line((px, py, px, Y), fill=(150, 116, 74, 255), width=max(2, int(PX * .03))) for px, py in pts[2:-1:2]]; d.line(pts, fill=(92, 64, 40, 255), width=max(3, int(PX * .07))); d.line([(px, py - 1) for px, py in pts], fill=(190, 152, 100, 255), width=max(1, int(PX * .025)))
+                        for i in range(m + 1): px = min(X1 - PX * .06, max(X0 + PX * .06, X0 + w * i)); d.rounded_rectangle((px - PX * .07, Y - hi - PX * .1, px + PX * .07, Y + PX * .08), 4, fill=(112, 76, 46, 255), outline=(56, 36, 22, 255), width=2)
+                x = max(n, x + 1)
+        return im
     for y in range(-A, th + A):  # stairs: lit treads, dark risers, carrying on past the map's edge
         for x in range(-A, tw + A):
             if at(x, y) != "steps": continue
@@ -717,9 +729,9 @@ def under(im, raw, city, A, PX, rock, cloud=None):
     return im
 
 
-def join(mid, ways, stairs=(), things=(), src=None):
+def join(mid, ways, stairs=(), things=(), src=None, stone=False):
     """Paints new ways onto a finished painting, where a city joins an old town.
-    ways: [(x0, y0, x1, y1)] in tiles, laid with the stones of the path at src (a box in tiles of that same painting);
+    ways: [(x0, y0, x1, y1)] in tiles, stone: worn stone steps on a buttress of rock; laid with the stones of the path at src (a box in tiles of that same painting);
     stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/god-lee-private/art/city-backup."""
     P = "public-godlee/painted"; e = json.load(open(f"{P}/index.json"))[mid]; f = f"{P}/{e['dir']}{e['ground']}"; keep = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")
     if not os.path.exists(keep): os.makedirs(os.path.dirname(keep), exist_ok=True); Image.open(f).save(keep, lossless=True)
@@ -733,7 +745,15 @@ def join(mid, ways, stairs=(), things=(), src=None):
         wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * .05); m = np.clip((m + wob / wob.std() * .10 - .5) * 6 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.2) * (tex.sum(-1) > 0)
         im = Image.fromarray(np.clip(np.asarray(im.convert("RGB")) * (1 - m[..., None]) + tex * m[..., None], 0, 255).astype(np.uint8)).convert("RGBA")
     d = ImageDraw.Draw(im, "RGBA")
-    for b in stairs:
+    if stone and stairs:  # a buttress of rock under the stair, falling away into the cloud, and proper stone steps
+        P = int(k); rock = _stones(P * 6, P * 6, P, (150, 136, 120), 9)
+        for b in stairs:
+            x0, y0, x1, y1 = box(b); pad = int(k * .55); top = y0 + int((y1 - y0) * .30); hgt = im.height - top; W_ = x1 - x0 + 2 * pad; yy, xx = np.mgrid[0:hgt, 0:W_].astype(np.float32)
+            wob = ndi.gaussian_filter(r.standard_normal((hgt, W_)), k * .16); wob = wob / wob.std() * k * .10; edge = np.minimum(xx, W_ - xx) + wob - np.clip(yy / hgt, 0, 1) * k * .22; a_ = np.clip(edge / 5, 0, 1) * np.clip(yy / (k * .25), 0, 1) * np.clip((hgt - yy + wob) / (k * 1.1), 0, 1)
+            t = np.tile(rock, (hgt // rock.shape[0] + 1, W_ // rock.shape[1] + 1, 1))[:hgt, :W_] * (1.0 - .35 * yy / hgt)[..., None] * (.72 + .28 * np.clip(edge / (k * .4), 0, 1))[..., None]
+            im.alpha_composite(Image.fromarray(np.dstack([np.clip(t, 0, 255), a_ * 255]).astype(np.uint8), "RGBA"), (x0 - pad, top))
+        im = treads(im, [(*box(b), False) for b in stairs], P, np.clip(rock, 0, 255)); d = ImageDraw.Draw(im, "RGBA")
+    for b in stairs if not stone else ():
         x0, y0, x1, y1 = box(b); d.rectangle((x0 - 8, y0, x1 + 8, y1), fill=(84, 74, 66)); n = max(1, round((y1 - y0) / k * 4)); h = (y1 - y0) / n
         for i in range(n): v = int(r.integers(-7, 8)); Y = y0 + i * h; d.rectangle((x0, Y, x1, Y + h * .72), fill=(182 + v, 172 + v, 156 + v)); d.rectangle((x0, Y + h * .72, x1, Y + h), fill=(104, 94, 84)); d.line((x0, Y + 2, x1, Y + 2), fill=(222, 214, 200), width=3)
     for pic, x, y, w in things:
