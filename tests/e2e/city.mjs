@@ -1,6 +1,7 @@
 // Walks one of God Lee's cities or towns in a real browser with real key presses (build it first; DIST=<folder> plays that
 // build). CITY=<id> picks the place (cloudspire unless said); its own walk is tests/e2e/city-<id>.mjs, which gets the
-// helpers below. FULL=1 also walks up to every person and find on each map it tours and says how long that takes.
+// helpers below. PART=<district map id> tours just that district: up to every person and find, and in and out of every room
+// (run the districts side by side; each keeps its own log). FULL=1 also walks up to every person and find on each map it tours and says how long that takes.
 // Screens to test-results/city-*.jpg.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -16,7 +17,7 @@ const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(120000);
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
-  const press = async (k, ms = 120) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
+  const press = async (k, ms = 120) => { await page.keyboard.press(k, { delay: 45 }); await page.waitForTimeout(ms); }; // held for a few frames, as a thumb would: a tap shorter than a frame does not turn Lee round
   const ex = () => page.evaluate(() => window.__lull.explore());
   const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
   const views = []; const shot = async (n) => { const d = await ex(); views.push([n, d.map, d.x, d.y, await flags()]); }; // photographed at the end, on a TV-sized page
@@ -66,7 +67,9 @@ try {
   const talk = async (id) => {
     const at = await find(id); if (!at) { fail(`${id} isn't here (${(await ex()).map})`); return read(); }
     if (!(await walk(at[0], at[1], true))) return read(); const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
-    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150); await press("Enter", 300); return read();
+    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150); await press("Enter", 300);
+    for (let i = 0; i < 3 && !(await ex()).busy; i++) await press("Enter", 300); // a slow machine can miss one
+    return read();
   };
   const door = (map, room) => page.evaluate(([map, room]) => window.__lull.scene().story.steps.find((s) => s.map === map && s.do[0]?.goto?.map === room).at, [map, room]);
   const house = async (id, act) => {
@@ -74,7 +77,7 @@ try {
     const e = await door(room, map); await through(e[0], e[1], map, `out of ${id}`);
   };
   const tour = async (name) => { // up to every person and thing on this map, the nearest first
-    if (!process.env.FULL) return; const t0 = walked, left = new Set(await page.evaluate(() => window.__lull.scene().shown.map((s) => s.a.id))); let n = 0;
+    if (!process.env.FULL && !process.env.PART) return; const t0 = walked, left = new Set(await page.evaluate(() => window.__lull.scene().shown.map((s) => s.a.id))); let n = 0;
     while (left.size) {
       let best = null; for (const id of left) { const at = await find(id); const p = at && await route(at[0], at[1], true); if (p && (!best || p.length < best.n)) best = { id, at, n: p.length }; }
       if (!best) { fail(`${name}: can't reach ${[...left]}`); break; } left.delete(best.id); if (await walk(best.at[0], best.at[1], true)) n++; if (n % 9 === 5) await shot(`${name}-tour${n}`);
@@ -82,12 +85,19 @@ try {
     ok(`${name}: walked up to all ${n} people and things in ${Math.round(walked - t0)} s at a run`);
   };
 
-  await (await import(`./city-${CITY}.mjs`)).default({ page, press, ex, flags, shot, read, pick, painted, walk, through, find, talk, house, tour, ok, fail });
+  const part = async (map) => { // one district on its own, everyone walked up to and every room gone into
+    await page.evaluate(([map, stage]) => { const l = window.__lull, g = l.game, sp = l.scene().maps[map].entities.find((e) => e.kind === "spawn"); Object.assign(g.flags, { opened: true, stage, glKind: true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(map, sp.x, sp.y); g.scenes.top.changed(); }, [map, process.env.STAGE ?? "g23"]);
+    await page.waitForTimeout(800); await read(); await painted(); await shot(`${map}-in`); await tour(map);
+    const rooms = await page.evaluate(([map, pre]) => window.__lull.scene().story.steps.filter((s) => s.map === map && s.do[0]?.goto?.map.startsWith(pre)).map((s) => s.do[0].goto.map.slice(pre.length)), [map, `gl-in-${CITY}-`]);
+    for (const r of new Set(rooms)) await house(r, () => tour(`in-${r}`));
+  };
+  if (process.env.PART) await part(process.env.PART);
+  else await (await import(`./city-${CITY}.mjs`)).default({ page, press, ex, flags, shot, read, pick, painted, walk, through, find, talk, house, tour, ok, fail });
   // the photographs: a TV-sized page, stood where Lee was each time
   const tv = await b.newPage({ viewport: TV }); tv.setDefaultTimeout(120000); await tv.goto(page.url()); await tv.waitForFunction(() => window.__lull?.explore);
   for (const [n, m, x, y, f] of views) {
     await tv.evaluate(([m, x, y, f]) => { const s = window.__lull.scene(); Object.assign(window.__lull.game.flags, f); s.runner.queue = []; s.runner.waiting = false; s.dialog.close?.(); s.load(m, x, y, "down"); }, [m, x, y, f]);
-    await tv.waitForFunction(() => { const s = window.__lull.scene(); return s.painted?.ready && s.world.renderable; }); await tv.waitForTimeout(700); await tv.screenshot({ path: `test-results/city-${n}.jpg`, type: "jpeg", quality: 85 });
+    await tv.waitForFunction(() => { const s = window.__lull.scene(); return s.painted?.ready && s.world.renderable; }, null, { polling: 100 }).catch(() => fail(`no painting showing in the photograph ${n}`)); await tv.waitForTimeout(700); await tv.screenshot({ path: `test-results/city-${n}.jpg`, type: "jpeg", quality: 85 });
   }
   console.log(`  walked for ${Math.floor(walked / 60)} min ${Math.round(walked % 60)} s at a run (${Math.round(walked * 104 / 60 / 60 * 10) / 10} min at walking pace), not counting any talking`);
   if (errs.length) fail(errs.join("\n"));
