@@ -396,6 +396,27 @@
     "file": "rc-yangchen.webp",
     "h": 1.85
    },
+   "haddock": {
+    "file": "haddock.webp",
+    "h": 1.8
+   },
+   "pasang": {
+    "file": "pasang.webp",
+    "h": 1.8
+   },
+   "farrokh": {
+    "file": "farrokh.webp",
+    "h": 1.9
+   },
+   "norbu": {
+    "file": "norbu.webp",
+    "h": 1.5,
+    "dog": true
+   },
+   "bodge": {
+    "file": "bodge.webp",
+    "h": 2.05
+   },
    "cs-monk1": {
     "file": "cloudspire-folk.webp",
     "h": 1.85,

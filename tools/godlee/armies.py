@@ -96,7 +96,7 @@ KINGDOM_OURS = [
 
 ARMIES = {
     "gl-headland": dict(
-        name="The lighthouse headland", hold=140,
+        name="The lighthouse headland", hold=140, look="coast",
         intro=["Armada troopers are climbing the cliff path to the lighthouse. Lee's family is still out on the grass.",
                "Pick a company, then send it somewhere or at an enemy. Hold the wall gap till they give up, or break them."],
         terrain=None,
@@ -144,7 +144,7 @@ ARMIES = {
     ),
 
     "gl-pass": dict(
-        name="The Clanghammer pass", hold=150,
+        name="The Clanghammer pass", hold=150, look="rock",
         intro=["Grey Armada troopers are marching up the pass to take Clanghammer's engine.",
                "Pick a company, then send it somewhere or at an enemy. Hold the gate till they give up, or break them."],
         terrain=None,  # filled in by gen.py
@@ -237,7 +237,7 @@ ARMIES = {
         wonNote="The fort is Lee's.", lostNote="Everyone gets back to camp. Try again.",
     ),
     "gl-spire": dict(
-        name="The Grey Spire", hold=170,
+        name="The Grey Spire", hold=170, look="gloam",
         intro=["Every realm has come. Before the Grey Spire, the Gloam's last army is waiting.",
                "Break their army, or hold the ridge until they give up."],
         terrain=None,
@@ -294,3 +294,6 @@ ARMIES = {
 
 from tutorials import ARMY as _DRILL  # the drill before the first army battle (tools/godlee/tutorials.py)
 ARMIES.update(_DRILL)
+
+import battlefields  # the kingdom battles: a field of its own for every region
+battlefields.write(KINGDOM_OURS)

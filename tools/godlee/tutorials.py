@@ -39,7 +39,7 @@ def _drill_field(g):
 
 ARMY = {
     "gl-drill": dict(
-        name="Drill: the scarecrow army", attack=True, limit=240,
+        name="Drill: the scarecrow army", attack=True, look="rock", limit=240,
         intro=["Snooze's drill. The enemy is a row of scarecrows in old Armada helmets."],
         terrain=None, field=(20, 12, _drill_field),
         commander=dict(name="A scarecrow", cast="warden", level=1),
@@ -66,7 +66,7 @@ ARMY = {
 
 
 def _skills_and_items():
-    """The pillow (Daddy's only move) and the smelly sock (thrown from the pack in Mrs Haddock's practice)."""
+    """The pillow (Scarecrow Sid's only move) and the smelly sock (thrown from the pack in Mrs Haddock's practice)."""
     with open(SKILLS) as f: book = json.load(f)
     book["gl.pillow"] = {"name": "Pillow bop", "note": "Melee", "kind": "melee", "dmg": [1, 2], "icon": "paw"}
     book["sock"] = {"name": "Smelly sock", "note": "From the pack: so smelly the foe loses its move", "kind": "craft", "area": "one", "dmg": [3, 5], "proj": "pot", "stun": True}
@@ -100,25 +100,28 @@ def add(G):
         for c in reversed(conds): out = [iff(c, then, out)]
         return out
 
-    # ---------------- the pillow fight: Daddy, before Lee leaves for the Mayor (party battles: timing and blocking) ----------------
+    # ---------------- the pillow fight: Daddy sets up Scarecrow Sid, before Lee leaves for the Mayor (party battles: timing and blocking).
+    # Daddy, Orla and the grans never fight (Mathew, 21 December 2026): Daddy coaches from the side and works Sid's pillow ----------------
     battles["gl-tut-pillow"] = {
-        "id": "gl-tut-pillow", "name": "Pillow fight with Daddy", "backdrop": "yard", "practice": True,
-        "intro": ["A pillow fight with Daddy. Nobody gets hurt. Except maybe the pillow."],
-        "won": "Daddy surrenders!", "lost": "Daddy wins this one. Rematch later!",
-        "coach": {"by": "Daddy", "menu": "Pick Wrench combo. Then pick me!", "target": "Now choose me. I'm the one with the pillow!",
-                  "hit": "Press {space} just as the ring closes!", "brace": "Pillow coming! Press {space} on the blue ring to block!"},
+        "id": "gl-tut-pillow", "name": "Pillow fight with Scarecrow Sid", "backdrop": "yard", "practice": True,
+        "intro": ["A pillow fight with Scarecrow Sid. Daddy works his arms. Nobody gets hurt. Except maybe the straw."],
+        "won": "Sid falls over! Daddy surrenders for him.", "lost": "Sid wins this one. Rematch later!",
+        "coach": {"by": "Daddy", "menu": "Pick Wrench combo. Then pick Sid!", "target": "Now choose Sid. He's the one with the pillow!",
+                  "hit": "Press {space} just as the ring closes!", "brace": "Sid's swinging! Press {space} on the blue ring to block!"},
         "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
-                  unit("dad", "Daddy", "dad", "foe", "front", [178, 104], ["gl.pillow"], hp=28, level=1)],
+                  unit("sid", "Scarecrow Sid", "scarecrow", "foe", "front", [178, 104], ["gl.pillow"], hp=28, level=1)],
     }
     S["tutSpar"] = [
         {"mood": "funny"},  # score cue (docs/godlee-score.md)
         hush("battles", "leaving"),
         say("dad", "Not so fast, inventor! Lantern Night means a pillow fight. It's the law."),
+        n("Daddy props up the old scarecrow from the vegetable patch and ties a pillow to its arm."),
+        say("dad", "Meet Scarecrow Sid. Undefeated champion of the garden."),
         say("mum", "It is not the law."),
-        say("dad", "It's MY law. En garde!"),
-        n("Daddy holds up a pillow like a knight's shield. Charlee wags so hard his whole back end wobbles."),
+        say("dad", "It's MY law. Sid, en garde!"),
+        n("Daddy works Sid's pillow arm from behind like a puppet. Charlee wags so hard his whole back end wobbles."),
         {"battle": "gl-tut-pillow"},
-        say("dad", "Oof! I give up. The pillow gives up too."),
+        say("dad", "Sid is down! He gives up. The pillow gives up too."),
         say("mum", "Right. Mayor first, pillows later."),
         sett(**{"tut.spar": True}),
         card("battles"),

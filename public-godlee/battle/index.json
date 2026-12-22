@@ -470,28 +470,13 @@
   "rig": "person",
   "h": 54
  },
- "rc-bahram": {
-  "file": "rc-bahram.webp",
-  "rig": "person",
-  "h": 54
- },
  "rc-bertram": {
   "file": "rc-bertram.webp",
   "rig": "person",
   "h": 54
  },
- "rc-bramble": {
-  "file": "rc-bramble.webp",
-  "rig": "person",
-  "h": 54
- },
  "rc-crumb": {
   "file": "rc-crumb.webp",
-  "rig": "person",
-  "h": 54
- },
- "rc-fenwick": {
-  "file": "rc-fenwick.webp",
   "rig": "person",
   "h": 54
  },
@@ -550,11 +535,6 @@
   "rig": "person",
   "h": 54
  },
- "rc-tenzin": {
-  "file": "rc-tenzin.webp",
-  "rig": "person",
-  "h": 54
- },
  "rc-tock": {
   "file": "rc-tock.webp",
   "rig": "person",
@@ -593,6 +573,34 @@
   "file": "warhorn.webp",
   "rig": "beast",
   "h": 34,
+  "left": true
+ },
+ "rc-fenwick": {
+  "file": "rc-fenwick.webp",
+  "rig": "person",
+  "h": 54,
+  "left": true
+ },
+ "scarecrow": {
+  "file": "scarecrow.webp",
+  "rig": "person",
+  "h": 56,
+  "still": true
+ },
+ "rc-bramble": {
+  "file": "rc-bramble.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-tenzin": {
+  "file": "rc-tenzin.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-bahram": {
+  "file": "rc-bahram.webp",
+  "rig": "person",
+  "h": 54,
   "left": true
  },
  "cs-tash": {
