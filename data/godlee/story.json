@@ -579,6 +579,7 @@
   "countess-dparrot": "A very bossy parrot",
   "countess-nparrot": "A sleepy parrot",
   "countess-bootle-ballroom": "Bosun Bootle",
+  "countess-bootle-stove": "Bosun Bootle",
   "countess-party0": "One of the crew",
   "countess-party1": "One of the crew",
   "countess-party2": "One of the crew",
@@ -55270,7 +55271,7 @@
             },
             {
              "say": "",
-             "text": "Captain Clamp takes off his hat. He looks at it for a while."
+             "text": "Captain Clamp touches his hat. He doesn't say anything for a while."
             },
             {
              "say": "countess-captain",
@@ -55435,61 +55436,71 @@
    "look": "gc-bootle",
    "talk": [
     {
+     "run": "countess.finale"
+    }
+   ],
+   "when": {
+    "flag": "countess.knocked",
+    "not": "countess.aboard"
+   },
+   "name": "Bosun Bootle"
+  },
+  {
+   "id": "countess-bootle-stove",
+   "map": "gl-gc-ballroom",
+   "x": 11,
+   "y": 13,
+   "look": "gc-bootle",
+   "talk": [
+    {
+     "say": "countess-bootle",
+     "text": "\"Did you see us march, sir? Nearly everybody used the same foot!\""
+    },
+    {
      "if": {
-      "flag": "countess.done"
+      "not": "countess.friend"
      },
      "then": [
       {
        "say": "countess-bootle",
-       "text": "\"Did you see us march, sir? Nearly everybody used the same foot!\""
+       "text": "\"Permission to ask something, sir. Do you need a bosun? For the lighthouse? The Captain says I've got shore leave. I don't know what it IS, but I've got it.\""
       },
       {
        "if": {
-        "not": "countess.friend"
+        "flag": "glKind"
        },
        "then": [
         {
-         "say": "countess-bootle",
-         "text": "\"Permission to ask something, sir. Do you need a bosun? For the lighthouse? The Captain says I've got shore leave. I don't know what it IS, but I've got it.\""
-        },
-        {
-         "if": {
-          "flag": "glKind"
-         },
-         "then": [
+         "choose": "Take Bootle along?",
+         "options": [
           {
-           "choose": "Take Bootle along?",
-           "options": [
+           "label": "\"Welcome aboard, Bosun!\"",
+           "do": [
             {
-             "label": "\"Welcome aboard, Bosun!\"",
-             "do": [
-              {
-               "kith": {
-                "species": "saltwarden",
-                "level": 10,
-                "id": "gl-bootle",
-                "name": "Bootle",
-                "temperament": "proud"
-               }
-              },
-              {
-               "set": {
-                "countess.friend": true
-               }
-              },
-              {
-               "toast": "Bootle the boot crab joins! Menu > Party: choose a critter to travel with Lee."
-              }
-             ]
+             "kith": {
+              "species": "saltwarden",
+              "level": 10,
+              "id": "gl-bootle",
+              "name": "Bootle",
+              "temperament": "proud"
+             }
             },
             {
-             "label": "\"Enjoy your party first.\"",
-             "do": [
-              {
-               "say": "countess-bootle",
-               "text": "\"Yes, SIR. Enjoying it now, sir.\""
-              }
-             ]
+             "set": {
+              "countess.friend": true
+             }
+            },
+            {
+             "toast": "Bootle the boot crab joins! Menu > Party: choose a critter to travel with Lee."
+            }
+           ]
+          },
+          {
+           "label": "\"Enjoy your party first.\"",
+           "do": [
+            {
+             "say": "countess-bootle",
+             "text": "\"Yes, SIR. Enjoying it now, sir.\""
             }
            ]
           }
@@ -55497,31 +55508,12 @@
         }
        ]
       }
-     ],
-     "else": [
-      {
-       "run": "countess.finale"
-      }
      ]
     }
    ],
    "when": {
-    "flag": "countess.knocked",
-    "not": [
-     "countess.friend",
-     "countess.away"
-    ]
-   },
-   "name": "Bosun Bootle"
-  },
-  {
-   "id": "countess-bootle-stove",
-   "map": "gl-gc-ballroom",
-   "x": 9,
-   "y": 13,
-   "look": "gc-bootle",
-   "when": {
-    "flag": "countess.away"
+    "flag": "countess.aboard",
+    "not": "countess.friend"
    },
    "name": "Bosun Bootle"
   },
@@ -55590,8 +55582,8 @@
   {
    "id": "countess-party3",
    "map": "gl-gc-ballroom",
-   "x": 10,
-   "y": 14,
+   "x": 12,
+   "y": 15,
    "look": "gc-crew2",
    "talk": [
     {
@@ -78336,7 +78328,11 @@
      }
     },
     {
-     "toast": "Found: The Weighmaster's needle. Menu > Gear: wear it as a lucky charm."
+     "sfx": "ding"
+    },
+    {
+     "say": "",
+     "text": "The Weighmaster's needle! It's in Menu > Gear. Lee can wear it as a lucky charm."
     },
     {
      "pay": -35,
@@ -108758,6 +108754,11 @@
    ],
    "do": [
     {
+     "set": {
+      "countess.ledge": true
+     }
+    },
+    {
      "goto": {
       "map": "gl-gc-garden",
       "x": 3,
@@ -108775,6 +108776,11 @@
    ],
    "do": [
     {
+     "set": {
+      "countess.ledge": true
+     }
+    },
+    {
      "goto": {
       "map": "gl-gc-garden",
       "x": 3,
@@ -108791,6 +108797,11 @@
     17
    ],
    "do": [
+    {
+     "set": {
+      "countess.ledge": true
+     }
+    },
     {
      "goto": {
       "map": "gl-gc-garden",
@@ -140382,6 +140393,14 @@
     "text": "Up the ladder, over the deck, down the hatch and across the raft they come..."
    },
    {
+    "goto": {
+     "map": "gl-gc-ballroom",
+     "x": 9,
+     "y": 13,
+     "facing": "left"
+    }
+   },
+   {
     "set": {
      "countess.marching": true
     }
@@ -140521,8 +140540,7 @@
    {
     "set": {
      "countess.marching": false,
-     "countess.aboard": true,
-     "countess.away": true
+     "countess.aboard": true
     }
    },
    {
@@ -140571,19 +140589,26 @@
     "text": "\"Then we'll come. ALL of us. In STEP.\""
    },
    {
+    "sfx": "ding"
+   },
+   {
+    "say": "",
+    "text": "A silver bosun's call! It's a sailor's whistle. Lee blows it once, to see. Boot, boot... boot! Forty boots stamp back."
+   },
+   {
+    "say": "",
+    "text": "The silver bosun's call is in Menu > Gear. Lee can wear it as a lucky charm."
+   },
+   {
     "set": {
      "countess.done": true,
-     "quest.countess.end": true,
-     "countess.away": false
+     "quest.countess.end": true
     }
    },
    {
     "add": {
      "have.gl-bosuncall": 1
     }
-   },
-   {
-    "toast": "Found: Silver bosun's call. Menu > Gear: wear it as a lucky charm."
    },
    {
     "pay": -40,

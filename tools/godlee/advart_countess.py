@@ -112,9 +112,9 @@ def _boots(im, k, spots):
         if hue not in dyed: a = arr.copy(); a[..., :3] = cityart._hue(a[..., :3], hue); dyed[hue] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
         q = dyed[hue].resize((int(crab.width * h * k / crab.height), int(h * k)), Image.LANCZOS); im.alpha_composite(q.transpose(Image.FLIP_LEFT_RIGHT) if flip else q, (int(x * k), int((foot - h) * k)))
 HUES = (150, 60, 220, 300, 100, 190, 260)
-@thing(12.4, 3.6)
+@thing(12.4, 2.95)
 def march(im, d, k, _="1"):  # boot, boot, boot, boot: four rows of them, very nearly in step
-    _boots(im, k, [(.05 + i * 1.12 + (j % 2) * .5, 1.35 + j * .72 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
+    _boots(im, k, [(.05 + i * 1.12 + (j % 2) * .5, 1.35 + j * .5 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
 @thing(4.6, 2.3)
 def party(im, d, k, n="1"):  # a knot of dancers, facing every way
     n = int(n); _boots(im, k, [(.05 + i * .85 + (j % 2) * .4, 1.4 + j * .8 - .14 * ((i + j + n) % 3), .86 + .06 * ((i + n) % 4), HUES[(i * 3 + j + n) % 7], (i + j + n) % 2) for j in range(2) for i in range(5)][:9])
@@ -175,7 +175,7 @@ def doorway(im, d, k, n="1"):  # a golden door standing open, with the ballroom'
 def porthole(im, d, k, _="1"):  # a round window standing open, with a rope tied to it
     disc(im, .95, .95, .9, BRASS, k); disc(im, .95, .95, .68, (120, 206, 232), k, None, .85, 1.3); [disc(im, .95 + .79 * math.cos(a), .95 + .79 * math.sin(a), .06, (150, 104, 48), k) for a in np.arange(0, 6.28, .785)]; q = ImageDraw.Draw(im); q.pieslice((.3 * k, .3 * k, 1.6 * k, 1.6 * k), 20, 160, fill=(250, 236, 200)); q = ImageDraw.Draw(im); [(q.ellipse(((.95 - r) * k, (2.2 - r * .42) * k, (.95 + r) * k, (2.2 + r * .42) * k), outline=INK, width=int(.15 * k)), q.ellipse(((.95 - r + .025) * k, (2.2 - r * .42 + .025) * k, (.95 + r - .025) * k, (2.2 + r * .42 - .025) * k), outline=(222, 188, 130), width=int(.1 * k))) for r in (.62, .46, .3)]
 def _beam(n, up): return lambda im, d, k, _="1": [box(im, *((.02, i - .05, .44, i + 1.05) if up else (i - .05, .02, i + 1.05, .44)), (150, 96, 58), k, .01, .75, 1.15) for i in range(n)]
-for _n in (2, 4, 12): cityart.MADE[f"beamh{_n}"] = (_n, .46, _beam(_n, False))  # one long beam, along the edge of a pool
+for _n in (2, 4, 5, 12): cityart.MADE[f"beamh{_n}"] = (_n, .46, _beam(_n, False))  # one long beam, along the edge of a pool
 for _n in (2, 4, 7, 9, 14): cityart.MADE[f"beamv{_n}"] = (.46, _n, _beam(_n, True))
 @thing(3, 3.4)
 def ziprope(im, d, k, _="1"):  # a post, and a rope going away down to the beach
