@@ -99,6 +99,8 @@ class District:
         for x, y in at: s.put(x, y, "e"); s.C.way(s.id, x, y, to, tx, ty, face)
 
     def write(s):
+        for x, y in s.doors:  # a wall drawn later, or a crate put there by tidy(), would leave a painted door that does nothing
+            assert LETTERS[s.g[y][x]] == "door" and LETTERS[s.g[y + 1][x]] in WALK, (s.id, "a door is blocked", x, y, "by", LETTERS[s.g[y][x]], "/", LETTERS[s.g[y + 1][x]])
         rows = ["".join(r) for r in s.g]; used = sorted(set("".join(rows)))
         m = {"id": s.id, "name": s.name, "music": s.music, "legend": {c: LETTERS[c] for c in used}, "rows": rows, "entities": [{"id": "start", "kind": "spawn", "x": s.start[0], "y": s.start[1]}]}
         with open(os.path.join(MAPS, s.id + ".json"), "w") as f: json.dump(m, f, indent=1); f.write("\n")
