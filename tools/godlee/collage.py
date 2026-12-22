@@ -434,6 +434,7 @@ def build(mid, pats):
     region, cuts = REGION.get(mid, ("puddle", [])); city = CITY.get(mid)
     raw = [[L.get(c, "grass") for c in r] for r in rows]
     for x, y, k in (city or {}).get("drawn", ()): raw[y][x] = k  # pines and ice, which the game knows as trees and planks
+    if city and "draw" in city: raw = [r[:] for r in city["draw"]]  # painted from its own plan (oldplaces.py): a rounder lake, a ragged snow line, the same way through
     if city:  # a way out looks like the stair, bridge or street that leads to it
         for y in range(th):
             for x in range(tw):

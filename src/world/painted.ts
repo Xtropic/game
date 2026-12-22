@@ -9,7 +9,7 @@
 import type { Cond } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
-interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond; /** Lies on the ground, under everybody. */ flat?: boolean }
+interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond | string; /** only until this flag is set (the lighthouse grows as its council does) */ until?: string; /** Lies on the ground, under everybody. */ flat?: boolean }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string | SheetFront[]; foliage?: string;
@@ -255,7 +255,8 @@ export class PaintedPlace {
     }
     if (sheet) for (const f of d.fronts as SheetFront[]) {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
-      if (f.when) { s.visible = false; this.some.push({ view: s, when: f.when }); }
+      const when: Cond | undefined = typeof f.when === "string" || f.until ? { ...(f.when ? { flag: f.when as string } : {}), ...(f.until ? { not: f.until } : {}) } : (f.when as Cond | undefined);
+      if (when) { s.visible = false; this.some.push({ view: s, when }); }
       if (f.flat) this.under.addChild(s); else this.depth.push({ view: s, feet: f.base * wy });
     }
     // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
@@ -330,9 +331,9 @@ export class PaintedPlace {
     this.ready = true;
   }
 
-  private builds: { flag: string; view: Sprite }[] = [];
+  private builds: { flag?: string; until?: string; view: Sprite }[] = [];
   /** Shows the buildings whose flags are set. */
-  setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = has(b.flag); }
+  setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = (!b.flag || has(b.flag)) && !(b.until && has(b.until)); }
 
   private some: { view: Sprite; when: Cond }[] = [];
   /** Shows the things that are only there some of the time. */

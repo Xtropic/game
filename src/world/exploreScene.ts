@@ -594,7 +594,6 @@ export class ExploreScene implements Scene, StoryHost {
     }
   }
 
-  /** How far the words on the screen keep from its sides, and from its top and bottom. */
   resize(w: number, h: number): void {
     this.screen = { w, h };
     this.zoom = this.zoomFor(w, h);
