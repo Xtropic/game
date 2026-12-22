@@ -80,6 +80,11 @@ HOW TO ADD AN ADVENTURE PLACE
        - Painting a cave needs only this repo (advart.py draws everything; collage.py copies ground from public-godlee/painted).
          Only cityart.cut() pictures and FOLK src= paintings live outside it, in god-lee-private on the Mac.
 
+THE STORY. Read docs/story-thread.md first. Every place answers its four questions, and writes the answers in docs/threads/<id>.md: who Lee
+already knows sends him, and why this week; the one plain thing Lee says about somebody nobody came back for; their promise to come if a
+lamp is ever lit for them; and its done flag, which the story writer (cloud/story) uses at the Spire. Three people or creatures notice what
+the grey ships have changed, with lines that move on: A.as_it_goes(who, ("g12", [...]), ("g32", [...]), ("g72", [...]), ("g108", [...])).
+
 Rules: every fact true; exciting, never frightening; no joke in a serious moment; each new thing says what to press the first
 time; 4 to 6 fights with room to breathe; a rest spot; a quick way out at the end; family never fight.
 """
@@ -240,6 +245,16 @@ class Adventure(City):
         return m
     def cave(A, id, name, w, h, start, **kw): A.maps[id] = Cave(A, id, name, w, h, start, **kw); return A.maps[id]
     def do(A, *talk): return A.lines(None, list(talk))  # a scene: "*narration", "L:Lee", "C:Charlee", or story steps
+    def since(A, stage):
+        """True from this stage of the story on ("g32")."""
+        n = int(stage[1:]); return {"stage": [k for k in A.G["objectives"] if k[0] == "g" and k[1:].isdigit() and int(k[1:]) >= n]}
+    def as_it_goes(A, who, *when):
+        """What somebody says as the story moves on: ("g12", [lines]), ("g32", [lines])... in story order. The last one reached is said; before
+        the first, nothing. The grey ship comes to Puddlebrook at g12, Greyford goes grey at g32, the Armada raids the lighthouse at g72,
+        and it is over at g108. Nobody may guess at what is still to come."""
+        out = []
+        for stage, talk in when: out = [A.iff(A.since(stage), A.lines(who, talk), out)]
+        return out
     def goal(A, flag, quiet=(), apart=(), first=None):
         """quiet: flags nothing else waits for (a friend made on the way), so the test needn't try everything twice over them.
         apart: ids of people and things that are only ever seen from a distance (a pup behind bars).

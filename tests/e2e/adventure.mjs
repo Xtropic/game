@@ -6,7 +6,7 @@ const SH = "gl-gg-shore", GU = "gl-gg-gullet", LK = "gl-gg-lake", GR = "gl-gg-gr
 // The whole place in one go; PART=3 plays only that part, starting as the part before it ends (several can be run at once).
 const parts = [
   async (a) => { // the shore: who is lost, the first wheel, the raft
-    await a.through(33, 8, SH); await a.shot("01-shore"); await a.use("pearl"); await a.choose("We'll find him"); await a.has("Pearl has asked", q(1));
+    await a.use("=hb-salt"); await a.has("Old Salt sends him", f("sent")); await a.through(33, 8, SH); await a.shot("01-shore"); await a.use("pearl"); await a.choose("We'll find him"); await a.has("Pearl has asked", q(1));
     await a.use("find-raftbox"); await a.has("a box only the raft can reach", "found.gurgle.raftbox"); await a.shot("02-raft");
     await a.wheel("w-shore1"); if ((await a.flags())["gg.tide"] !== 0) a.fail("the wheel didn't let the sea out"); await a.shot("03-gully");
     await a.use("find-gullybed"); await a.through(36, 6, GU);
