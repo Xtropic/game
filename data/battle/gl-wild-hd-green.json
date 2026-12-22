@@ -3,7 +3,7 @@
  "name": "Wild critters: hushwings and a humling",
  "backdrop": "meadow",
  "intro": [
-  "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
+  "Wild critters! Lee's Soft whistle (on the Team tab) calms one. A calm critter may make friends after the fight."
  ],
  "won": "The critters settle down",
  "lost": "The critters scatter",

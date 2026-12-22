@@ -76,5 +76,16 @@ try {
   await page.evaluate(() => { const b = window.__lull.battle(); if (b) { b.autoBattle = true; b.autoTiming = true; } });
   for (let i = 0; i < 200 && (await page.evaluate(() => !!window.__lull.battle())); i++) { const d = await page.evaluate(() => window.__lull.battle()?.debug().mode); if (d === "over") await key("Enter", 1, 300); await page.waitForTimeout(250); }
   ok("the fight finished");
+  // a full party of six (Lee, two friends and a critter each): every word on the fight's panel stays inside the TV margin (5%)
+  for (let i = 0; i < 60 && (await page.evaluate(() => window.__lull.game.scenes.top.id)) !== "explore"; i++) await key("Enter", 1, 200);
+  await page.evaluate(() => { const g = window.__lull.game; g.kith.fern = { ...g.kith.rook, id: "fern", name: "Fern" }; Object.assign(g.flags, { party: "tashi,founder", "buddy.rhea": "rook", "buddy.tashi": "mossy", "buddy.founder": "fern", company: "tashi,founder,mossy,rook,fern" }); window.__lull.startBattle("gl-raiders"); });
+  await page.waitForFunction(() => window.__lull.battle()?.debug().mode === "menu", null, { timeout: 30000 }); await page.waitForTimeout(1200); await shot("e5-six");
+  const six = await page.evaluate(() => {
+    const b = window.__lull.battle(), app = window.__lull.game.app, W = app.screen.width, H = app.screen.height, x = W * 0.05 - 1, y = H * 0.05 - 1, out = [], n = b.s.units.filter((u) => u.side === "ally" && !u.benched).length;
+    let seen = 0; const walk = (o) => { if (!o.visible || o.alpha === 0) return; if (typeof o.text === "string" && o.text.trim()) { seen++; const r = o.getBounds(); if (r.x < x || r.y < y || r.x + r.width > W - x || r.y + r.height > H - y) out.push(`${o.text.slice(0, 40)} (${Math.round(r.x)},${Math.round(r.y)} to ${Math.round(r.x + r.width)},${Math.round(r.y + r.height)} of ${W}x${H})`); } for (const c of o.children ?? []) walk(c); };
+    walk(b.hud); return { n, seen, out };
+  });
+  if (six.n === 6) ok("a full party of six is in the fight"); else fail(`expected six in the party, got ${six.n}`);
+  if (six.seen && !six.out.length) ok(`all ${six.seen} pieces of text are inside the TV margin`); else fail(`text outside the TV margin (${six.seen} seen): ${six.out.join("; ")}`);
   if (errs.length) fail(errs.join("\n"));
 } finally { await b.close(); server.close(); }

@@ -47,7 +47,7 @@ SPOTS = [
     ("gl-frostmoor", "snow", 15, ["snow-strider", "fog-reedcat"], "gl-spar6"), ("gl-frozenlake", "snow", 15, ["plateau-ironback", "cliff-bellower"], "gl-spar6"),
     ("gl-underroot", "forest", 17, ["dusk-gloamer", "spire-loper"], "gl-spar6"),
 ]
-PIN = {}  # map: (x, y), where a town wants its rustling spot to be
+PIN = {"gl-puddlebrook": (18, 7)}  # Lee's first catch is on open grass, not behind the cottage roof (critter audit 14). map: (x, y), where a town wants its rustling spot to be
 PLACED = PIN  # the volcano's name for the same thing
 FOE_AT = [[168, 96], [196, 120], [224, 102]]
 
