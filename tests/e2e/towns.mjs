@@ -74,7 +74,7 @@ try {
   const talk = async (id) => {
     const at = await find(id); if (!at) { fail(`${id} isn't here (${(await ex()).map})`); return read(); }
     if (!(await walk(at[0], at[1], true))) return read(); const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
-    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150); await press("Enter", 300); return read();
+    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150); for (let k = 0; k < 4; k++) { await press("Enter", 300); const d = await ex(); if (d.dialog || d.choosing || d.busy || d.joining) break; } return read(); // (a slow machine can miss a tap)
   };
 
   const start = async () => { await page.evaluate(([stage, [m, x, y]]) => { const l = window.__lull, g = l.game; for (const k of Object.keys(g.flags)) delete g.flags[k]; Object.assign(g.flags, { opened: true, stage, glKind: true, glBellRung: true, glBallast: true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(m, x, y); g.scenes.top.changed(); }, [T.stage, T.from]); await page.waitForTimeout(500); await read(); await painted(); };

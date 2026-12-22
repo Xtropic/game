@@ -173,6 +173,8 @@ export interface Depth { view: Container; feet: number; }
 /** God Lee battles are fought on the painting of the place they start in: the last ground loaded, and where on it the hero stood. */
 export const battleBg = { src: null as CanvasImageSource | null, w: 0, h: 0, fx: 0.5, fy: 0.5 };
 
+/** How many painted places are showing or loading each big city picture. */
+const inUse = new Map<string, number>();
 export class PaintedPlace {
   readonly under = new Container(); // ground, sea, sway: drawn below people
   apronFrac = { ax: 0, ay: 0, mw: 1, mh: 1 };
@@ -194,6 +196,7 @@ export class PaintedPlace {
   /** Loads every picture; until then the scene keeps its tiles. */
   async load(): Promise<void> {
     const d = this.def, base = BASE + d.dir, T = fxTextures();
+    for (const f of this.big) inUse.set(f, (inUse.get(f) ?? 0) + 1);
     const [ground, fronts, foliage, sheet] = await Promise.all([
       Assets.load<Texture>(base + d.ground),
       typeof d.fronts === "string" ? fetch(base + d.fronts).then((r) => r.json() as Promise<{ f: string; x: number; y: number; base: number; k: number }[]>) : Promise.resolve([]),
@@ -256,7 +259,7 @@ export class PaintedPlace {
     // chimney smoke, cloud shadows, butterflies
     (d.chimneys ?? []).forEach(([cx, cy]) => { const puffs: { s: Sprite; t: number }[] = []; for (let i = 0; i < 9; i++) { const s = new Sprite(T.smoke); s.anchor.set(0.5); this.over.addChild(s); puffs.push({ s, t: (i / 9) * 4 }); }
       this.anim.push((dt) => puffs.forEach((p) => { p.t = (p.t + dt) % 4; const k = p.t / 4; p.s.x = cx * sx + Math.sin(k * 5 + cx) * 2 + k * 10; p.s.y = cy * sy - k * 26; p.s.scale.set((0.5 + k * 2.2) * 0.22); p.s.alpha = (1 - k) * 0.55 * Math.min(1, k * 8); })); });
-    for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
+    if (!d.dir.startsWith("in-")) for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); // none indoors: they'd fill a room and make it night s.blendMode = "multiply"; s.alpha = 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
       this.anim.push((dt) => { s.x += dt * 3.2; s.y += dt * 0.8; if (s.x > mw) { s.x = -s.width; s.y = Math.random() * mh - 100; } }); }
     (d.flowers ?? []).forEach(([bx, by], i) => { const s = new Sprite(i % 2 ? T.fly1 : T.fly0); s.anchor.set(0.5); this.over.addChild(s);
       this.anim.push((_dt, t) => { s.x = bx * sx + Math.sin(t * 0.7 + i) * 14 + Math.sin(t * 2.3 + i) * 3; s.y = by * sy + Math.cos(t * 0.9 + i * 2) * 7 - 7; s.scale.x = (1.4 * Math.abs(Math.sin(t * 14 + i)) + 0.2) * 0.3; s.scale.y = 0.42; }); });
@@ -323,8 +326,10 @@ export class PaintedPlace {
 
   destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
     // a city's pictures are big: let them go when Lee leaves, or walking round it would fill an Xbox's memory
-    if (this.def.sheet) for (const f of [this.def.ground, this.def.sheet]) void Assets.unload(BASE + this.def.dir + f);
+    // (a moment later, and only if nobody wants them: the same place may be loading again right now)
+    for (const f of this.big) { inUse.set(f, (inUse.get(f) ?? 1) - 1); setTimeout(() => { if (!inUse.get(f)) void Assets.unload(f); }, 1500); }
   }
+  private get big(): string[] { return this.def.sheet ? [this.def.ground, this.def.sheet].map((f) => BASE + this.def.dir + f) : []; }
 }
 
 /** Moves a figure: feet at x, y; facing -1 left / 1 right; moving (0..1). Legs cycle with distance (no sliding). */
