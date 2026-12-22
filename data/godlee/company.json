@@ -893,8 +893,8 @@
  },
  {
   "id": "shirin",
-  "name": "Caravan-master Shirin",
-  "role": "Caravan-master",
+  "name": "Camel-master Shirin",
+  "role": "Camel-master",
   "row": "front",
   "skills": [
    "r.dash",
@@ -1246,6 +1246,52 @@
   ]
  },
  {
+  "id": "hob",
+  "name": "Hob Girder",
+  "role": "Crane driver",
+  "row": "front",
+  "skills": [
+   "r.lift",
+   "r.shield"
+  ],
+  "job": "build",
+  "look": "ch-hob",
+  "short": "Hob Girder",
+  "when": {
+   "flag": "met.hob"
+  },
+  "arch": "vanguard",
+  "up": [
+   "might"
+  ],
+  "down": [
+   "wits"
+  ]
+ },
+ {
+  "id": "wick",
+  "name": "Wick",
+  "role": "Lamplighter",
+  "row": "back",
+  "skills": [
+   "r.ember",
+   "r.dash"
+  ],
+  "job": "scout",
+  "look": "ch-wick",
+  "short": "Wick",
+  "when": {
+   "flag": "met.wick"
+  },
+  "arch": "skirmisher",
+  "up": [
+   "nerve"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
   "id": "tsering",
   "name": "Tsering",
   "role": "Map-maker",
@@ -1292,6 +1338,168 @@
   ]
  },
  {
+  "id": "una",
+  "name": "Una",
+  "role": "Geyser-watcher",
+  "row": "back",
+  "skills": [
+   "r.steam",
+   "r.orders"
+  ],
+  "job": "scout",
+  "look": "eg-una",
+  "short": "Una",
+  "when": {
+   "flag": "met.una"
+  },
+  "arch": "scholar",
+  "up": [
+   "wits"
+  ],
+  "down": [
+   "grit"
+  ]
+ },
+ {
+  "id": "batu",
+  "name": "Batu",
+  "role": "Post rider",
+  "row": "front",
+  "skills": [
+   "r.dash",
+   "r.orders"
+  ],
+  "job": "scout",
+  "look": "fm-batu",
+  "short": "Batu",
+  "when": {
+   "flag": "met.batu"
+  },
+  "arch": "rider",
+  "up": [
+   "finesse"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "tuppence",
+  "name": "Tuppence",
+  "role": "Swapper",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.sling"
+  ],
+  "job": "trade",
+  "look": "hg-tuppence",
+  "short": "Tuppence",
+  "when": {
+   "flag": "met.tuppence"
+  },
+  "arch": "talker",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "pouri",
+  "name": "Pouri",
+  "role": "Trader",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.sling"
+  ],
+  "job": "trade",
+  "look": "sm-pouri",
+  "short": "Pouri",
+  "when": {
+   "flag": "met.pouri"
+  },
+  "arch": "talker",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "darya",
+  "name": "Darya",
+  "role": "Water-finder",
+  "row": "front",
+  "skills": [
+   "r.bucket",
+   "r.tonic"
+  ],
+  "job": "heal",
+  "look": "sm-darya",
+  "short": "Darya",
+  "when": {
+   "flag": "met.darya"
+  },
+  "arch": "healer",
+  "up": [
+   "wits"
+  ],
+  "down": [
+   "presence"
+  ]
+ },
+ {
+  "id": "limpet",
+  "name": "Limpet",
+  "role": "Post Runner",
+  "row": "back",
+  "skills": [
+   "r.dash",
+   "r.patch"
+  ],
+  "job": "scout",
+  "look": "th-limpet",
+  "short": "Limpet",
+  "when": {
+   "flag": "met.limpet"
+  },
+  "arch": "skirmisher",
+  "up": [
+   "finesse"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "nergui",
+  "name": "Nergui",
+  "role": "Glacier measurer",
+  "row": "back",
+  "skills": [
+   "r.frost",
+   "r.orders"
+  ],
+  "job": "scout",
+  "look": "bd-nergui",
+  "short": "Nergui",
+  "when": {
+   "flag": "met.nergui"
+  },
+  "arch": "scholar",
+  "up": [
+   "wits",
+   "grit"
+  ],
+  "down": [
+   "finesse"
+  ]
+ },
+ {
   "id": "plunge",
   "name": "Professor Plunge",
   "role": "Cave explorer",
@@ -1312,6 +1520,53 @@
   ],
   "down": [
    "might"
+  ]
+ },
+ {
+  "id": "zimba",
+  "name": "Zimba",
+  "role": "Shutter-keeper",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.patch"
+  ],
+  "job": "craft",
+  "look": "hd-zimba",
+  "short": "Zimba",
+  "when": {
+   "flag": "met.zimba"
+  },
+  "arch": "scholar",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "finesse"
+  ]
+ },
+ {
+  "id": "magnus",
+  "name": "Magnus Plum",
+  "role": "Cart rider",
+  "row": "front",
+  "skills": [
+   "r.dash",
+   "r.lift"
+  ],
+  "job": "build",
+  "look": "hs-magnus",
+  "short": "Magnus Plum",
+  "when": {
+   "flag": "met.magnus"
+  },
+  "arch": "vanguard",
+  "up": [
+   "might",
+   "grit"
+  ],
+  "down": [
+   "finesse"
   ]
  },
  {
@@ -1358,6 +1613,29 @@
   ],
   "down": [
    "might"
+  ]
+ },
+ {
+  "id": "twig",
+  "name": "Barnaby Twig",
+  "role": "Painter of signs",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "mw-twig",
+  "short": "Barnaby Twig",
+  "when": {
+   "flag": "met.twig"
+  },
+  "arch": "scholar",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "wits"
   ]
  }
 ]

@@ -58,7 +58,7 @@
    "row": "front",
    "skills": [
     "pounce",
-    "nip"
+    "c.bramble"
    ],
    "at": [
     168,
@@ -98,7 +98,7 @@
    "row": "back",
    "skills": [
     "pounce",
-    "nip"
+    "c.bramble"
    ],
    "at": [
     224,
