@@ -13,17 +13,26 @@
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { readFile, mkdir } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { extname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".map": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg" };
 
 /** The hands-on lessons Lee has had by the end of Part 3 (godlee.mjs and godlee3.mjs play them), for tests that start later. */
-export const LESSONS = { "tut.spar": true, "tut.ledger": true, "tut.drill": true };
+export const LESSONS = { "tut.spar": true, "tut.gear": true, "tut.ledger": true, "tut.drill": true };
+
+/** A family recording that is never in this public repository (.gitignore), so a build made from it can't have it: Big
+ *  Bertram's "nothing left". The game plays its own squeal instead (src/audio/music.ts). Any other missing file still fails. */
+const PRIVATE = ["/sfx/nothing-left.mp3"];
+
+/** For godlee-whole.mjs: while on, play() only collects the parts, to be played one after another in one game. */
+export const whole = { on: false, parts: [] };
 
 /** Runs one playthrough: story(p) plays, p is the player. Any thrown error or failed check fails the run, with a picture of where it stopped. */
 export async function play(name, story) {
-  const root = new URL("../../../dist-godlee/", import.meta.url).pathname;
+  if (whole.on) { whole.parts.push({ name, story }); return; }
+  const root = process.env.DIST ? resolve(process.env.DIST) : fileURLToPath(new URL("../../../dist-godlee/", import.meta.url)); // DIST=<folder> plays another build
   const server = createServer(async (req, res) => {
     try { const p = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html")); const body = await readFile(p); res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); res.end(body); }
     catch { res.writeHead(404); res.end(); }
@@ -34,7 +43,7 @@ export async function play(name, story) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && errors.push(m.text()));
-  page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${new URL(r.url()).pathname}`)); // says which file is missing; the browser's own message doesn't
+  page.on("response", (r) => r.status() >= 400 && !PRIVATE.includes(new URL(r.url()).pathname) && errors.push(`${r.status()} ${new URL(r.url()).pathname}`)); // says which file is missing; the browser's own message doesn't
   const p = player(page, name);
   try {
     await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__lull?.explore);
@@ -138,30 +147,37 @@ function player(page, name) {
     await frame();
   }
 
-  /** Holds a direction until something happens (a door, a scene, a fight), as a player walking into it would. */
-  async function walk(key, { nothing = false } = {}) {
+  /** What is going on, in one line, leaving out where Lee stands: when it changes, something has happened. */
+  const going = () => page.evaluate(() => { const l = window.__lull, e = l.explore(), s = l.scene(); return [l.game.scenes.top.id, e.map, e.stage, e.dialog, e.busy, e.fading, e.joining, s.menu.open, s.base.open, s.shop.open].join("|"); });
+
+  /**
+   * Holds a direction until something happens (a door, a scene, a fight), as a player walking into it would. before: how
+   * things were before Lee got to this tile, because a door opens the moment he steps on it, before the key goes down.
+   */
+  async function walk(key, { nothing = false, before } = {}) {
+    before ??= await going();
     await frame(2); // a new place waits for the keys to be let go
+    if ((await going()) !== before) return;
     await page.keyboard.down(key);
-    const what = await page.evaluate(() => new Promise((done) => {
-      const l = window.__lull, g = l.game, now = () => { const e = l.explore(); return [g.scenes.top.id, e.map, e.stage, e.dialog, e.busy, e.fading, e.joining].join("|"); };
-      const start = now(), pos = () => { const e = l.explore(); return `${e.x},${e.y}`; }; let at = pos(), t = g.playSeconds;
+    const what = await page.evaluate((before) => new Promise((done) => {
+      const l = window.__lull, g = l.game, now = () => { const e = l.explore(), s = l.scene(); return [g.scenes.top.id, e.map, e.stage, e.dialog, e.busy, e.fading, e.joining, s.menu.open, s.base.open, s.shop.open].join("|"); };
+      const pos = () => { const e = l.explore(); return `${e.x},${e.y}`; }; let at = pos(), t = g.playSeconds;
       const f = () => {
-        if (now() !== start) return done("");
+        if (now() !== before) return done("");
         if (pos() !== at) { at = pos(); t = g.playSeconds; } else if (g.playSeconds - t > 1.5) return done("stopped");
         requestAnimationFrame(f);
       };
       requestAnimationFrame(f);
-    }));
+    }), before);
     await page.keyboard.up(key); await frame();
     if (what && !nothing) { const s = await state(); fail(`walked ${key} at ${s.map} ${s.stage} and nothing happened (tile ${s.tile})`); await shot(`nothing-${s.map}-${s.stage}`); }
   }
   /** Walks into something from a tile, then reads what happens. */
-  const go = async (x, y, facing) => { await put(x, y, facing); await walk({ up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" }[facing]); return read(); };
+  const go = async (x, y, facing) => { const before = await going(); await put(x, y, facing); await walk({ up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" }[facing], { before }); return read(); };
   /** Talks to (or looks at) whatever is in front of that tile, then reads what they say. */
   async function talk(x, y, facing) {
-    await put(x, y, facing); await tap("Enter");
-    const s = await state();
-    if (s.top === "explore" && !s.dialog && !s.busy && !s.fading && !s.page) { fail(`nobody to talk to at ${s.map} ${s.stage}, from ${x},${y} facing ${facing}`); await shot(`nobody-${s.map}-${s.stage}`); }
+    await put(x, y, facing); const before = await going(); await tap("Enter");
+    if ((await going()) === before) { const s = await state(); fail(`nobody to talk to at ${s.map} ${s.stage}, from ${x},${y} facing ${facing}`); await shot(`nobody-${s.map}-${s.stage}`); }
     return read();
   }
 
@@ -215,8 +231,17 @@ function player(page, name) {
   }
 
   return { page, fail, wait, shot, state, flags, frame, tap, read, choose, put, walk, go, talk, expect, fight, army,
-    /** Test set-up only: starts a part where the one before it ends. */
+    whole: whole.parts.length > 0,
+    /** Leaves the game and comes back: reloads the page, which carries on from the autosave, as Continue does. */
+    leaveAndReturn: async () => {
+      const a = await state(); await frame(5); // the autosave is written once the scene is over
+      await page.reload(); await page.waitForFunction(() => window.__lull?.explore); const b = await read();
+      if (b.map !== a.map || b.stage !== a.stage || b.followers.join() !== a.followers.join()) fail(`came back to the wrong place: left ${a.map} ${a.stage} with ${a.followers}, came back to ${b.map} ${b.stage} with ${b.followers}`);
+      else console.log(`ok: left the game at ${a.map} ${a.stage} and came back to the same place`);
+    },
+    /** Test set-up only: starts a part where the one before it ends. In the whole story (godlee-whole.mjs) that part has just been played, so there is nothing to set up. */
     setUp: async ({ flags: f = {}, xp = 0, start }) => {
+      if (whole.parts.length) return read();
       await page.evaluate(([f, xp, start]) => { const l = window.__lull; Object.assign(l.game.flags, f); if (xp) l.game.giveXp("rhea", xp); l.scene().runner.run([{ run: start }]); }, [f, xp, start]);
       return read();
     } };

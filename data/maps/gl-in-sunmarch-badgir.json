@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-sunmarch-badgir",
+ "name": "Under the Wind Tower",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#m_kwk_m#",
+  "#_______#",
+  "#_______#",
+  "#tt___tt#",
+  "#_______#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 6
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "gl-in-sunmarch-inn",
+ "name": "The Sleeping Camel Inn",
+ "music": "home",
+ "rest": true,
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#b_b_c_b_b#",
+  "#_________#",
+  "#_________#",
+  "#b_ttt___b#",
+  "#_________#",
+  "#yy_____xx#",
+  "#_________#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 7
+  }
+ ]
+}

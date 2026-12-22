@@ -25,8 +25,8 @@
   "RRRRRRRR::SSSSSSSSSSSS::RRRRRRRR",
   "RRRRRR::::SooooooooooS::::RRRRRR",
   "RRRRR:::::SooooooooooS:::::RRRRR",
-  "RRRR::::::SooooooooooS::::::RRRR",
-  "RRR:::::::SooooooooooS:::::::RRR",
+  "e...::::::SooooooooooS::::::...e",
+  "e..:::::::SooooooooooS:::::::..e",
   "RR::::::::SSSSSddSSSSS::::::::RR",
   "RR::::::::::::....::::::::::::RR",
   "R::HHHHH::::::....::::::HHHHH::R",
@@ -34,14 +34,14 @@
   "e..............................e",
   "R:::::::::::L:....:L:::::::::::R",
   "R:::::::::::::....:::::::::::::R",
-  "RR:::::::::::x....x:::::::::::RR",
-  "RR::HHHH::::::....:::::HHHHH::RR",
+  "e::::::::::::x....x::::::::::::e",
+  "e:::HHHH::::::....:::::HHHHH:::e",
   "RRR:HHHH::::::....:::::HHHHH:RRR",
   "RRRRhdhh::::::....:::::hhdhhRRRR",
   "RRRRR:::::::::....::::::::~~~~RR",
   "RRRRRR::::::::....::::::::~~~~RR",
-  "RRRRRRRR::::::::::::::::RRRRRRRR",
-  "RRRRRRRRRRRRRRReeRRRRRRRRRRRRRRR"
+  "RRRRRRRR:ss:::::::::::::RRRRRRRR",
+  "RRRRRRRRReeRRRReeRRRRRRRRRRRRRRR"
  ],
  "entities": [
   {

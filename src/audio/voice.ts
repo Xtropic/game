@@ -19,7 +19,7 @@ export class Voices {
 
   async load(base = "vo/"): Promise<void> {
     try { const r = await fetch(base + "index.json"); if (r.ok) this.index = await r.json(); } catch { /* voices are optional */ }
-    if (Object.keys(this.index).length) try { const r = await fetch(base + "packs.json"); if (r.ok) this.packs = await r.json(); } catch { /* a dev build: one file per line */ }
+    if (Object.keys(this.index).length) try { const r = await fetch(base + "packs.json"); if (r.ok) this.packs = await r.json(); } catch { /* a dev build: one file per line */ } // no voices recorded: no packs to ask for
     this.base = base;
   }
   private base = "vo/";

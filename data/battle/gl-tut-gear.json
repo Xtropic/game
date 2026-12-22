@@ -1,0 +1,67 @@
+{
+ "id": "gl-tut-gear",
+ "name": "Sid and his steel nails",
+ "backdrop": "yard",
+ "practice": true,
+ "intro": [
+  "Sid is held together with steel nails. Lee has a magnet on his wrench."
+ ],
+ "won": "CLONK! Got it!",
+ "lost": "Sid keeps his nails!",
+ "coach": {
+  "by": "Daddy",
+  "menu": "Wrench combo! Go for the nails!",
+  "hit": "Press {space} just as the ring closes!",
+  "brace": "Sid's swinging! Press {space} on the blue ring to block!"
+ },
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "sid",
+   "name": "Scarecrow Sid",
+   "look": "scarecrow",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "gl.pillow"
+   ],
+   "at": [
+    178,
+    104
+   ],
+   "hp": 20,
+   "level": 1
+  }
+ ]
+}

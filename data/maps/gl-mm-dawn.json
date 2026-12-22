@@ -1,0 +1,294 @@
+{
+ "id": "gl-mm-dawn",
+ "name": "The Hall of Mornings",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "-": "water",
+  ":": "cobble",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR:::::::::RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,:::::::::L:::::::::::L::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,:::::L:::::::::::::::::::L::::::,,,,,RRRRR",
+  "RRRRR,L,,,::::::::::::::::::::::::::::::::,L,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::LL::::::,,,,,RRRRR",
+  "RRRRR,,,,L::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,:::LL:::::::::::::::::::::::::::,L,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::L:,,,,,RRRRR",
+  "RRRRR,L,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,:::::::::::::::::::::::LL:::::::,L,,,RRRRR",
+  "RRRRR,L,,,:::LL:::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,L,,,RRRRR",
+  "RRRRR,,,L,::-------::::::::::::::-------::,,,,,RRRRR",
+  "RRRRR,,,,,::-------::::::L:::::::-------L:,,,,,RRRRR",
+  "RRRRR,,,,,::-------::::::::::::::-------::,,,,,RRRRR",
+  "RRRRR,L,,,::::::::::::::::::::::::::::::::,L,,,RRRRR",
+  "RRRRR,,,,,:::::::::::LL:::::LL::L:::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::::::::::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,::::L:::::::::::::::::::::L:::::,,,,,RRRRR",
+  "RRRRR,,,,,:::::::::L::::::::::::::::::::::,,,,,RRRRR",
+  "RRRRR,,,,,:::::::::::::::::::::L::::::::::,,,,,RRRRR",
+  "RRRRRRRRRRRRRRRRRRRR::::LLL:::::RRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR::::::::::::RRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR::::::::::::RRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 25,
+   "y": 2
+  }
+ ],
+ "states": [],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "morning.d.back",
+    "not": "morning.dawn"
+   },
+   "text": "You can look at her now. Go and meet the Simurgh.",
+   "at": [
+    25,
+    18
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.done"
+   },
+   "text": "She's too bright to look at. Could her own light be turned round, and sent back to her? (Hodhod can help.)",
+   "at": [
+    25,
+    27
+   ]
+  }
+ ],
+ "beams": [
+  {
+   "pts": [
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     26
+    ]
+   ],
+   "color": 16764732
+  },
+  {
+   "pts": [
+    [
+     25,
+     26
+    ],
+    [
+     15,
+     26
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "not": [
+     "morning.d.one"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     25,
+     26
+    ],
+    [
+     36,
+     26
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.d.one"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     36,
+     26
+    ],
+    [
+     40,
+     26
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.d.one",
+     "morning.hush"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     40,
+     26
+    ],
+    [
+     40,
+     14
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.d.one",
+     "morning.hush"
+    ],
+    "not": [
+     "morning.d.two"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     40,
+     14
+    ],
+    [
+     46.55,
+     14.0
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.d.one",
+     "morning.hush"
+    ],
+    "not": [
+     "morning.d.two",
+     "morning.d.three"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     40,
+     14
+    ],
+    [
+     27,
+     14
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.d.one",
+     "morning.hush",
+     "morning.d.three"
+    ],
+    "not": [
+     "morning.d.two"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     40,
+     26
+    ],
+    [
+     40.0,
+     33.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.d.one",
+     "morning.hush",
+     "morning.d.two"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     24.3,
+     15
+    ],
+    [
+     23.88,
+     -3
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
+   }
+  },
+  {
+   "pts": [
+    [
+     25,
+     15
+    ],
+    [
+     25.0,
+     -3
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
+   }
+  },
+  {
+   "pts": [
+    [
+     25.7,
+     15
+    ],
+    [
+     26.12,
+     -3
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": "morning.dawn"
+   }
+  }
+ ]
+}

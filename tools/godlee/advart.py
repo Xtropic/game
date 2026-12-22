@@ -42,19 +42,49 @@ def litter(im, raw, A, PX, art):
     im = im.convert("RGBA"); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(.5))); return im.convert("RGB")
 
 
+def _facets(u, v, dark, pale):
+    """Cut mirror: little triangles, each turned its own way, so each has its own share of the light."""
+    i, j = np.floor(u), np.floor(v); a, b = u - i, v - j; t = (a > b) * 2 + (a + b > 1); h = np.abs(np.sin(i * 12.9898 + j * 78.233 + t * 37.7) * 43758.5453) % 1; line = np.minimum(np.abs(a - b), np.abs(a + b - 1)) < .05
+    return np.array(dark, np.float32) * (1 - h[..., None]) + np.array(pale, np.float32) * h[..., None] - 40 * line[..., None]
+def _paving(kind, u, v, two, pale):
+    """Other floors than stars: "brick" laid herringbone, "kite" (a net of triangles), "glass" (cut mirror). Gives colours, and how near a joint is, twice."""
+    A_, B_, P_ = (np.array(q, np.float32) for q in (two[0], two[-1], pale))
+    if kind == "glass": return _facets(u * 1.6, v * 1.6, two[0], pale), np.minimum(np.abs(u - np.round(u)), np.abs(v - np.round(v))), np.ones_like(u)
+    if kind == "brick":
+        u, v = (u + v) * 1.5, (v - u) * 1.5; i, j = np.floor(u), np.floor(v); a, b = u - i, v - j; k = (i - j) % 4; far = 9.
+        e = np.min([np.where(k == 1, far, a), np.where(k == 0, far, 1 - a), np.where(k == 2, far, b), np.where(k == 3, far, 1 - b)], 0); flat = k < 2; n = np.where(flat, i - (k == 1), i) * 7.3 + np.where(flat, j, j - (k == 2)) * 3.1
+        c = np.where(flat[..., None], A_, B_) * (1 + .09 * np.sin(n * 5.7))[..., None]; c = np.where((np.abs(np.sin(n * 2.1)) > .93)[..., None], P_, c); return c, e * .5, np.ones_like(u)
+    q = [u * math.cos(t) + v * math.sin(t) for t in (0, math.pi / 3, 2 * math.pi / 3)]; e = np.min([np.abs(w - np.round(w)) for w in q], 0); par = sum(np.floor(w) for w in q) % 2; six = np.floor(q[0]) * 2 + np.floor(q[1]) * 3
+    return np.where((par > 0)[..., None], P_, np.where((six % 3 == 0)[..., None], A_, B_)), e, np.ones_like(u)
+
+
 def cave(im, raw, art, A, PX, rock, turf=None):
     """im: the quilted ground so far. art: face, top (colours of the walls), tall (how high they stand, in tiles), open (True
     outdoors: the rock's top stays in daylight), bed (colour of the floor the water covers), wet, ledges, decals."""
     th, tw = len(raw), len(raw[0]); a = np.asarray(litter(im, raw, A, PX, art)).astype(np.float32).copy(); H, W = a.shape[:2]; r = np.random.default_rng(8); turf = a.copy() if turf is None else turf
     if art.get("turfgrade"): c, t, mul = art["turfgrade"]; turf = (turf * (1 - t) + np.array(c, np.float32) * turf.mean(-1, keepdims=True) / turf.mean() * t) * mul  # this place's own colour of clifftop
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx + .5) / PX - A, (yy + .5) / PX - A; wob = wobble(X, Y)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx + .5) / PX - A, (yy + .5) / PX - A; wob = wobble(X, Y) * (0 if art.get("plumb") else 1)  # plumb: built by people, so every edge is straight
     def field(fn):  # how far inside a set of tiles each pixel is, with the same rounded, wandering edge as the game's own water
         g = np.array([[1. if fn(min(max(x, 0), tw - 1), min(max(y, 0), th - 1)) else 0. for x in range(-A - 1, tw + A + 1)] for y in range(-A - 1, th + A + 1)], np.float32)
         return ndi.map_coordinates(g, [Y - .5 + A + 1, X - .5 + A + 1], order=1, mode="nearest") + wob - .5
     def cover(boxes): s = {(x, y) for x0, y0, x1, y1 in boxes for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; return field(lambda x, y: (x, y) in s or raw[y][x] in ROCK)
     wall = field(lambda x, y: raw[y][x] in ROCK) > 0; tex = np.tile(rock, (H // rock.shape[0] + 1, W // rock.shape[1] + 1, 1))[:H, :W].mean(-1, keepdims=True); tex = tex / tex.mean()
+    if art.get("cap"): lum = rock.mean(-1); lum = lum / ndi.gaussian_filter(lum, PX * .2, mode="wrap"); tex = np.tile(lum, (H // rock.shape[0] + 1, W // rock.shape[1] + 1))[:H, :W, None]  # only the cracks: the patches' own light and dark makes a tartan on a coloured cliff
     small = lambda s, k=1.: np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), s).astype(np.float32)).resize((W, H), Image.BICUBIC))
+    streaks = lambda p: np.stack([np.interp((X * p[1] + Y * p[2] + .5 * big) % len(p[0]), np.arange(len(p[0]) + 1), [c[i] for c in p[0]] + [p[0][0][i]]) for i in range(3)], -1).astype(np.float32)
     grain = small((1.2, 1.2)); grain = grain / grain.std(); big = small((7, 7)); big = big / big.std()
+    if art.get("bands"):  # striped hills: [colours, how they slant across, and down, how strong] over floor and hilltops alike
+        p = art["bands"]; q = streaks(p); a, turf = (g * (1 - p[3]) + q * (g.mean(-1, keepdims=True) / max(1, g.mean())) ** .8 * p[3] for g in (a, turf))
+    if art.get("tiles"):  # star-and-cross tiles: eight-pointed stars with crosses between, as on old Persian walls and floors. [star, cross, line, tiles across a star, how strong]
+        sc, cc, lc, z, k, *kind = art["tiles"]; kind = kind[0] if kind else ""; u, v = (X / z) % 1 - .5, (Y / z) % 1 - .5; p, q = np.abs(u), np.abs(v); sq, di = np.maximum(p, q) - .345, (p + q) / math.sqrt(2) - .345; e = np.minimum(sq, di); inn = np.minimum(np.maximum(p, q), (p + q) / math.sqrt(2)) - .15
+        if kind: c, e, inn = _paving(kind, X / z, Y / z, sc, cc)
+        odd = ((np.floor(X / z) + np.floor(Y / z)) % 2)[..., None]; c = c if kind else np.where((e < 0)[..., None], np.array(sc[0], np.float32) * (1 - odd) + np.array(sc[-1], np.float32) * odd, np.array(cc, np.float32)); c = c if kind else np.where((inn < 0)[..., None], np.array(cc, np.float32), c)
+        c = np.where(((np.abs(e) < .022) | (np.abs(inn) < .016))[..., None], np.array(lc, np.float32), c) * (1 + .05 * grain[..., None] + .05 * big[..., None]); lit = np.clip((-e) * 5, -.2, .5)[..., None]
+        lawn = lambda x, y: any(raw[y][q] in ("grass", "flowers") for q in (max(0, x - 1), min(tw - 1, x + 1)))  # a tree on a lawn stands on grass, not on a paving stone
+        on = np.clip(field(lambda x, y: raw[y][x] == "cobble" or raw[y][x] in ("stall", "crate", "campfire") and not lawn(x, y)) * 9 + .5, 0, 1)[..., None] * k; a = a * (1 - on) + c * (1 + .12 * lit) * (.80 + .20 * a.mean(-1, keepdims=True) / max(1, a.mean())) * on
+    for x0, y0, w, h, cols in art.get("splash", []):  # sunshine through a coloured window, thrown long across the floor
+        u, v = (X - x0 - (Y - y0) * .35) / w, (Y - y0) / h; inside = (u > 0) & (u < 1) & (v > 0) & (v < 1); i, j = np.floor(u * w * 1.6 + v * h * .8), np.floor(v * h * .8 - u * w * 1.6); pick_ = ((i * 3 + j * 5) % len(cols)).astype(int) % len(cols); c = np.array(cols, np.float32)[pick_]
+        lead = (np.abs((u * w * 1.6 + v * h * .8) % 1 - .5) > .44) | (np.abs((v * h * .8 - u * w * 1.6) % 1 - .5) > .44); m = (inside * np.clip(np.minimum(np.minimum(u, 1 - u) * w, np.minimum(v, 1 - v) * h) * 3, 0, 1) * np.where(lead, .12, .62) * (1 - .35 * np.clip(v, 0, 1)))[..., None]; a = a * (1 - m) + np.minimum(255, c * (.55 + .6 * a.mean(-1, keepdims=True) / 200)) * m
     # ---- the floor
     near = lambda m: np.asarray(Image.fromarray((ndi.distance_transform_edt(m[::4, ::4]) * 4 / PX).astype(np.float32)).resize((W, H), Image.BILINEAR))
     if art.get("wet"):
@@ -77,25 +107,59 @@ def cave(im, raw, art, A, PX, rock, turf=None):
         t = dep / (PX * .62); f = (dep > 0) & (t < 1) & ~wall; col = np.array(art["face"], np.float32); a = np.where(f[..., None], col * tex * (1.0 - .5 * t)[..., None] * (1 + .10 * np.sin(Y * 22 + big))[..., None], a)
         a = np.where(up[..., None], a * (1.1 + .16 * np.exp(-(g / .05) ** 2))[..., None], a)
     out = near(~wall); a *= (1 - .42 * np.exp(-out * 3.2))[..., None]
+    sea_ = {(x, y) for x0, y0, x1, y1 in art.get("sea", []) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}
+    if art.get("rim"):  # hot spring colours: mats of tiny living things in rings round the pool, each kind at the heat it likes
+        w = field(lambda x, y: raw[y][x] == "water" and (x, y) not in sea_); near_ = near(~(w > 0)); c = np.array(art["rim"], np.float32); n = len(c); u = np.clip(near_ * 2.4 + .16 * big, 0, n - .01); i = u.astype(int); f = np.clip((u - i - .75) * 4, 0, 1)[..., None]
+        col = (c[i] * (1 - f) + c[np.minimum(i + 1, n - 1)] * f) * (1 + .05 * grain[..., None]); m = np.clip((n - .3 - u) * 2.2, 0, 1)[..., None] * .86; m_rim, col_rim = m, col * .95; a, turf = (g * (1 - m) + col * (.72 + .28 * g.mean(-1, keepdims=True) / g.mean()) * m for g in (a, turf))
+    if sea_:  # the open sea, with its beach of black sand
+        b_ = np.clip(1.5 - near(~(field(lambda x, y: (x, y) in sea_) > 0)) + .15 * big, 0, 1)[..., None]; a, turf = (g * (1 - b_ * .9) + np.array((66, 64, 70), np.float32) * (1 + .12 * grain[..., None]) * b_ * .9 for g in (a, turf)); beach_ = b_
     if any("water" in row for row in raw):  # water that never goes away, drawn just as the game draws the tide
         w = field(lambda x, y: raw[y][x] in ROCK or raw[y][x] == "water"); d = np.clip(near(w > 0) / 2.2, 0, 1); q = np.sin(X * 2.3 + 1.7 * np.sin(Y * 1.9)) + np.sin(Y * 2.9 + 1.5 * np.sin(X * 1.7)); line = np.clip(1 - np.abs(q) * 5.5, 0, 1); foam = np.clip(1 - w / .07, 0, 1) * (w > 0)
         c = np.array((92, 196, 204), np.float32) + (np.array((16, 92, 128), np.float32) - np.array((92, 196, 204), np.float32)) * d[..., None]; c = c + (np.array((210, 248, 255)) - c) * (line * .34)[..., None]; c = c + (np.array((232, 252, 255)) - c) * (foam * .85)[..., None]
         al = (np.clip(w * 16, 0, 1) * np.maximum(foam * .9, .72 + .22 * d))[..., None]; a = a * (1 - al) + c * al
+    if art.get("lava"):  # lava that never goes out: the same colours as the game's own, so a fight beside it has it too
+        s_ = {(x, y) for x0, y0, x1, y1 in art["lava"] for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; w = field(lambda x, y: (x, y) in s_ or raw[y][x] in ROCK); d = np.clip(near(w > 0) / 2.2, 0, 1)[..., None]; q = np.sin(X * 2.3 + 1.7 * np.sin(Y * 1.9)) + np.sin(Y * 2.9 + 1.5 * np.sin(X * 1.7)); line = np.clip(1 - np.abs(q) * 5.5, 0, 1)[..., None]
+        c = np.array((255, 176, 60), np.float32) * (1 - d) + np.array((214, 60, 16), np.float32) * d; c = c + (np.array((255, 232, 120)) - c) * line * .34; al = np.clip(w * 16, 0, 1)[..., None] * ~wall[..., None]; a = a * (1 - al) + c * al
     # ---- the walls
     run = np.full(W, 1e6, np.float32); below = np.zeros((H, W), np.float32)
     for y in range(H - 1, -1, -1): run = np.where(wall[y], run + 1, 0); below[y] = run
     run = np.full(W, 1e6, np.float32); above = np.zeros((H, W), np.float32)
     for y in range(H): run = np.where(wall[y], run + 1, 0); above[y] = run
-    tall = art.get("tall", 1.7) * PX * (1 + .07 * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
+    if art.get("lift") and not art.get("plumb"):  # cliffs that round off at their ends instead of stopping in a straight slice
+        low = below.copy()
+        for q in range(4, int(PX * .95), 4):
+            for s_ in (-q, q): mv = np.roll(below, s_, 1); mv[:, : max(0, s_)] = 1e6; mv[:, W + min(0, s_):] = 1e6; low = np.minimum(low, mv + (q / PX) ** 2 * 1.5 * PX)
+        below = np.where(wall, low, below)
+    tall = art.get("tall", 1.7) * PX * (1 + (0 if art.get("plumb") else .07) * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
+    if art.get("cap") and not art.get("plumb"): face &= blur(face.astype(np.float32), PX * .34) > .46  # no dead straight cuts where a wall ends
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
-    fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
-    if art.get("crag"):  # weathered rock: lumps and hollows of every size, no stripes
+    fcol = np.array(art["face"], np.float32)
+    for (x0, y0, x1, y1), c in art.get("faces", []): m = np.clip(np.minimum(np.minimum(X - x0, x1 - X), np.minimum(Y - y0, y1 - Y)) / .5 + .12 * big, 0, 1)[..., None]; fcol = fcol * (1 - m) + np.array(c, np.float32) * m  # a stretch of the wall made of something else
+    fc = fcol * tex ** .8 * (.50 + .62 * t + (.0 if art.get("cap") else .055) * streak + (.018 if art.get("cap") else .07) * np.sin(below / PX * 13 + big * 1.6) + (.06 * big if art.get("cap") else 0))[..., None]
+    if art.get("crag") and not art.get("cap"):  # weathered rock: lumps and hollows of every size, no stripes
         sm = lambda s_, seed: np.array(Image.fromarray(ndi.gaussian_filter(np.random.default_rng(seed).standard_normal((H // 8, W // 8)), s_).astype(np.float32)).resize((W, H), Image.BICUBIC)); n = [q / q.std() for q in (sm((1.1, .8), 21), sm((2.6, 1.8), 22), sm((5, 6), 23))]
-        fc = np.array(art["face"], np.float32) * tex ** .7 * (.52 + .60 * t + .05 * n[0] + .07 * n[1] + .06 * n[2])[..., None]
+        fc = fcol * tex ** .7 * (.52 + .60 * t + .05 * n[0] + .07 * n[1] + .06 * n[2])[..., None]
+    if art.get("arches"):  # a wall of the house: pointed niches in a row, and a band of tiles along the top. [niche, band, band's stars, how wide a niche is]
+        nc, bc, st, z, *glint = art["arches"]; u = np.abs((X / z) % 1 - .5) * 2; top_ = .70 - .30 * np.clip(u / .62, 0, 1) ** 2.2; niche = (u < .62) & (t < top_) & (t > .04); edge_ = (np.abs(u - .62) < .05) & (t < .40) | (np.abs(t - top_) < .035) & (u < .64)
+        fc = np.where(niche[..., None], np.array(nc, np.float32) * (.62 + .5 * t + .10 * u)[..., None], fc)
+        if glint: fc = np.where(niche[..., None], _facets(X * 3.2, below / PX * 3.2, nc, (250, 252, 255)), fc)  # each niche full of cut mirror
+        fc = np.where(edge_[..., None], np.array(art["face"], np.float32) * 1.3, fc); band = (t > .76) & (t < .95); s_ = np.maximum(np.abs((X * 2.4) % 1 - .5), np.abs((t - .855) / .19)) ; di_ = np.abs((X * 2.4) % 1 - .5) + np.abs((t - .855) / .19)
+        fc = np.where(band[..., None], np.where((di_ < .42)[..., None], np.array(st, np.float32), np.array(bc, np.float32)) * (.92 + .08 * tex), fc); fc = np.where((band & ((np.abs(t - .77) < .012) | (np.abs(t - .94) < .012)))[..., None], np.array((250, 240, 214), np.float32), fc)
+    if art.get("columns"):  # stone columns, side by side, each lit on its left
+        u = X * 2.3 + .35 * np.sin(np.floor(X * 2.3) * 2.7); e = u - np.floor(u); fc = fc * (np.where(e < .12, .52, np.where(e < .5, 1.22, .92)) * (1 + .10 * np.sin(np.floor(u) * 5.1)))[..., None]
+    if art.get("bands"): fc = fc * .45 + streaks([art["bands"][0], .15, 1.7]) * tex ** .8 * (.45 + .5 * t)[..., None] * .55
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
-    tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
+    if art.get("cap"):  # outdoors, high ground under snow: soft drifts in the colour of the light, with blue in the hollows
+        drift = small((11, 16)); drift = drift / drift.std(); fine = small((2.4, 5)); fine = fine / fine.std(); hollow = np.clip(-drift * .5 - .1, 0, 1)[..., None] * .30; cap = np.array(art["top"], np.float32) * (1 + .035 * drift + .012 * fine)[..., None]; cap = cap * (1 - hollow) + cap * np.array(art["cap"], np.float32) / 255 * hollow
+        near_edge = np.exp(-np.maximum(0, dist) * 1.6)[..., None]; cap = cap * (1 + .05 * near_edge); k = np.clip(dist / .55, 0, 1)[..., None]; bank = np.array(art["cap"], np.float32) * .86; cap = bank + (cap - bank) * k ** .8; cap = np.where((np.abs(dist - .5) < .07)[..., None], np.minimum(255, cap * 1.12 + 10), cap)  # a snow bank all round: blue in its own shade, white along the top
+    tp = cap if art.get("cap") else turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
+    if art.get("lift"):  # the high ground Lee can't reach: rougher, and washed towards its own colour, with a dark drop where it falls away below him
+        tp = tp * (1 - .46) + np.array(art["top"], np.float32) * tex ** 1.2 * (1 + .09 * grain[..., None]) * .46; drop = np.clip(1 - above / (PX * .34), 0, 1); tp = tp * (1 - .58 * drop[..., None])
+    if sea_: tp = tp * (1 - beach_ * .9) + np.array((66, 64, 70), np.float32) * (1 + .12 * grain[..., None]) * beach_ * .9
     a = np.where(wall[..., None], np.where(face[..., None], fc, tp), a)
+    if art.get("rim"):  # the rings again, over the cliffs' feet and tops, so nothing chops them off
+        k_ = np.where(face, .12, 1.)[..., None] * wall[..., None] * m_rim; a = a * (1 - k_) + col_rim * k_
     rim = wall & (np.abs(below - tall) < PX * .05); lip = wall & ~face & (above < PX * .07); a = np.where((rim | lip)[..., None], np.minimum(255, np.array(art["face"], np.float32) * 1.42), a)
     foot = wall & (below < PX * .12); a = np.where(foot[..., None], a * .62, a)
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
@@ -504,6 +568,7 @@ def wreck(im, d, k, arg="dry"):  # the Saucy Sprat, on her side in the mud. "sun
 import glob, importlib, os  # noqa: E402
 sys.modules.setdefault("advart", sys.modules[__name__])
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
+
 
 if __name__ == "__main__":
     base = set(MADE) - {"washing", "bunting", "vat", "skyboat", "chorten"}; specs = sys.argv[2:] or ["made/" + s for s in ("wheel", "raft", "raftup", "rowboat", "soapcrate", "plate", "gate", "moonlamp:1", "moonlamp:2l", "moonlamp:3l", "mural", "crystals", "glowthreads", "stalagmite", "rockpool", "weed", "starfish", "anchor", "rubble", "rotplank", "tideclock:0", "tideclock:1", "cauldron", "soapbars", "lightshaft", "pedestal:1", "hole")]

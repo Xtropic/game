@@ -17,7 +17,7 @@ OUT = os.path.join(ROOT, "data", "godlee", "lore.json")
 SPECIES = json.load(open(os.path.join(ROOT, "data", "kith", "species.json")))["species"]
 
 FAMILIES = {
-    "reedcat": dict(name="Thornpups", lore="Small hunters with a coat of soft spines that stand up when they're cross. Haloria's oldest story says the first thornpup slept in a rose bush to keep warm, and woke up prickly. Raised kindly, they're as soft as kittens and follow their friends everywhere.",
+    "reedcat": dict(name="Thornpups", lore="Small hunters with a ruff of fur that bristles up when they're cross. Haloria's oldest story says the first thornpup slept in a rose bush to keep warm, and woke up prickly. Raised kindly, they're as soft as kittens and follow their friends everywhere.",
                     real="Real cats and foxes can swivel each ear on its own, so they can listen in two directions at once."),
     "wadeskin": dict(name="Pond hoppers", lore="Smooth, damp critters of ponds, ditches and puddles. They hatch in water and climb out on legs later. Fishermen say a pond with a hopper in it never goes stagnant, because hoppers eat every bit of rotting weed.",
                      real="Real newts can grow back a lost leg or tail, bones and all, and even parts of their eyes."),
@@ -100,7 +100,7 @@ STARTERS = {"glass-delver": "a click beetle that flips itself up with a snap", "
 # chance: how often it happens when everything is right. coat: the colour their family's figure is painted in.
 SECRETS = [
     dict(id="sx-glimmerpaw", name="Glimmerpaw", family="reedcat", parents=["reedcat", "reedcat"], needs=["bond:100"], chance=0.12, coat="#e8d8ff",
-         lore="A thornpup with a coat the soft lilac of a clear winter night, whose spines glitter like frost. Only two thornpups that love Lee completely can have one.",
+         lore="A thornpup with a coat the soft lilac of a clear winter night, whose ruff glitters like frost. Only two thornpups that love Lee completely can have one.",
          hint="Two thornpups who trust Lee with all their hearts..."),
     dict(id="sx-thunderpuff", name="Thunderpuff", family="mistwing", parents=["mistwing", "bellower"], needs=["temper:bold"], chance=0.12, coat="#9ab0e8",
          lore="A storm-blue puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",

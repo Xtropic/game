@@ -80,11 +80,13 @@ export type Step =
   /** The camera slides over to a tile for a moment, so Lee sees what he has just done, and comes back. */
   | { look: { x: number; y: number; secs?: number; /** stays there while the talking goes on, until the next look or the end of the scene */ stay?: boolean } }
   /** An actor (a mine cart) runs along a list of tiles, with Lee aboard, or by itself (solo). It doesn't stay there: set the flag that says where it is now straight after. */
-  | { ride: { who: string; path: [number, number][]; solo?: boolean; /** drifting or swimming, not on wheels: slow and quiet */ float?: boolean; /** where the track has a gap: the cart flies from one tile of the path to another (their places in the list) */ jump?: [number, number]; /** a ball: it turns over and over as it goes */ turn?: boolean } };
+  | { ride: { who: string; path: [number, number][]; solo?: boolean; /** drifting or swimming, not on wheels: slow and quiet */ float?: boolean; /** somebody walking: slower still, and no sound */ soft?: boolean; /** where the track has a gap: the cart flies from one tile of the path to another (their places in the list) */ jump?: [number, number]; /** a ball: it turns over and over as it goes */ turn?: boolean } };
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
-export interface Actor { id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; }
+export interface Actor { /** something he stands on top of while it carries him (an ice floe): how many pixels above its foot */ deck?: number; id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; /** God Lee: where they come hopping from when they turn up (a chase). */ from?: [number, number];
+  /** Runs away from the hero inside this box (x0, y0, x1, y1), and stops for breath now and then. Caught by touching it: then it talks. */
+  flee?: [number, number, number, number]; }
 export interface StepTrigger { map: string; at: [number, number]; when?: Cond; do: Step[]; }
 export interface Zone { map: string; area: [number, number, number, number]; when?: Cond; do: Step[]; }
 export interface Look { map?: string; tile: string; when?: Cond; do: Step[]; }
@@ -98,7 +100,8 @@ export interface Story {
   start: { map: string; x: number; y: number; facing: "up" | "down" | "left" | "right"; stage: string; hero: string; set?: Flags };
   cast: Record<string, string>;
   objectives: Record<string, string>;
-  /** Where the goal needle points: stage -> map id (or "map?flag", which wins while the flag is set) -> tile. */
+  /** Where the goal needle points: stage -> map id -> tile. "map?flag" wins while the flag is set, "map?!flag" while it
+   *  isn't (first match first), so a stage with several jobs points at the next one still to do. See goalFor. */
   goals?: Record<string, Record<string, [number, number]>>;
   actors: Actor[];
   steps: StepTrigger[];
@@ -174,7 +177,7 @@ export interface StoryHost {
   /** Shows a tile on this map for a moment. */
   lookAt?(x: number, y: number, secs: number, done: () => void, stay?: boolean): void;
   /** Runs an actor along a path of tiles, with the hero aboard unless solo. */
-  roll?(who: string, path: [number, number][], solo: boolean, done: () => void, float?: boolean, jump?: [number, number], turn?: boolean): void;
+  roll?(who: string, path: [number, number][], solo: boolean, done: () => void, float?: boolean, jump?: [number, number], soft?: boolean, turn?: boolean): void;
 }
 
 export class StoryRunner {
@@ -252,7 +255,7 @@ export class StoryRunner {
     if ("look" in st) { if (!this.host.lookAt) return; this.block(); this.host.lookAt(st.look.x, st.look.y, st.look.secs ?? (st.look.stay ? 0.8 : 1.6), this.resume, st.look.stay); return; }
     if ("ride" in st) {
       const { who, path, solo } = st.ride, end = path[path.length - 1];
-      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, st.ride.float, st.ride.jump, st.ride.turn); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
+      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, st.ride.float, st.ride.jump, st.ride.soft, st.ride.turn); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
       return;
     }
     if ("hop" in st) { if (st.hop.with) f[`at.${st.hop.with}`] = `${st.hop.x},${st.hop.y}`; if (!this.host.hop) return; this.block(); this.host.hop(st.hop.x, st.hop.y, st.hop.with, this.resume, st.hop.fly, st.hop.how); return; }
@@ -346,4 +349,51 @@ export function checkStory(s: Story, maps: Set<string>, battles: Set<string>): s
   for (const [k, sc] of Object.entries(s.scripts)) walk(sc, `script ${k}`);
   if (s.start && !maps.has(s.start.map)) errs.push(`start: no map ${s.start.map}`);
   return errs;
+}
+
+/** The goal tile a stage names on one map, if any. */
+function goalOn(s: Story, flags: Flags, map: string): [number, number] | null {
+  const g = s.goals?.[String(flags.stage ?? "")]; if (!g) return null;
+  for (const [k, v] of Object.entries(g)) {
+    const [m, f] = k.split("?"); if (m !== map || !f) continue;
+    if (f[0] === "!" ? !flags[f.slice(1)] : flags[f]) return v;
+  }
+  return g[map] ?? null;
+}
+
+/** Every map a script could take the player to right now, looking into every answer they could give (but not past a fight). */
+function leadsTo(s: Story, steps: Step[], w: Where, seen = new Set<string>()): string[] {
+  const out: string[] = [];
+  for (const st of steps) {
+    if ("goto" in st) out.push(st.goto.map);
+    else if ("if" in st) out.push(...leadsTo(s, holds(st.if, w) ? st.then : st.else ?? [], w, seen));
+    else if ("choose" in st) for (const o of st.options) { if (holds(o.when, w)) out.push(...leadsTo(s, o.do, w, seen)); }
+    else if ("run" in st) { if (!seen.has(st.run)) { seen.add(st.run); out.push(...leadsTo(s, s.scripts[st.run] ?? [], w, seen)); } }
+  }
+  return out;
+}
+
+/** Where the goal needle points on the map Lee is on: the stage's goal here or, if he has wandered off to a place the
+ *  stage says nothing about, the door or boat that starts the shortest way back to one. */
+export function goalFor(s: Story, w: Where): [number, number] | null {
+  if (!s.goals?.[String(w.flags.stage ?? "")]) return null;
+  const here = goalOn(s, w.flags, w.map); if (here) return here;
+  const seen = new Set([w.map]);
+  let edge: { map: string; first: [number, number] | null }[] = [{ map: w.map, first: null }];
+  while (edge.length) {
+    const next: typeof edge = [];
+    for (const e of edge) {
+      const at: Where = { flags: w.flags, map: e.map };
+      const ways = [...s.steps.filter((x) => x.map === e.map && holds(x.when, at)).map((x) => ({ to: x.at, do: x.do })),
+        ...s.actors.filter((a) => a.map === e.map && a.talk && holds(a.when, at)).map((a) => ({ to: [a.x, a.y] as [number, number], do: a.talk! }))];
+      for (const way of ways) for (const map of leadsTo(s, way.do, at)) {
+        if (seen.has(map)) continue; seen.add(map);
+        const first = e.first ?? way.to;
+        if (goalOn(s, w.flags, map)) return first;
+        next.push({ map, first });
+      }
+    }
+    edge = next;
+  }
+  return null;
 }
