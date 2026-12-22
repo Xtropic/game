@@ -51,6 +51,12 @@ await play("godlee2", async ({ page, fail, wait, shot, state, flags, tap, read, 
   await expect("Spark", (s) => s.stage === "g29");
   if ((await flags()).glLight !== 2) fail("Lee did not reach Spark");
   await shot("spark");
+  // out of the ruined arena, down to the tea shop and to bed: morning comes at the lighthouse
+  await go(10, 14, "down");
+  await expect("out of the arena", (s) => s.map === "gl-cloudspire" && s.stage === "g29");
+  await go(8, 12, "up");
+  await go(3, 5, "left");
+  await expect("end of Part 2, at the lighthouse", (s) => s.map === "gl-lighthouse" && s.stage === "g30");
   /** A wild critter Lee calmed may wait to be offered a treat: say goodbye to it. */
   async function letItGo() { if ((await state()).choosing) await choose("Let it go"); }
 });
