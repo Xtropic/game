@@ -239,7 +239,7 @@ def build(A):
     A.aim(m, {"flag": W["lake"], "not": F("paddle")}, "The man on the island has the paddle. How could Lee reach him?", (33, 3)); A.aim(m, {"not": F("paddle")}, "The lake is frozen. Slide to the island.", (20, 4)); A.aim(m, {"not": W["lake"]}, "Got the paddle. Now the floe needs open water.", (33, 3)); A.aim(m, None, "Ride the floe across, and go on up.", (5, 2))
 
     # ================================================================ 4. The Feather Garden
-    m = A.cave(GA, "The Flower Field", 54, 38, (8, 34), dark=None, open=True, tall=1.7, face="b48ce0", top="ffe2ef", cap="b49cf0", bed="d2d0ff", grade={"rock": [[255, 206, 228], .95, 1.5], "snow": [[255, 206, 226], .8, 1.0], "ice": [[186, 176, 246], .6, 1.0], "cavefloor": [[250, 178, 206], .8, 1.3]})
+    m = A.cave(GA, "The Flower Field", 54, 38, (8, 34), dark=None, open=True, tall=1.7, face="b48ce0", top="ffe2ef", cap="b49cf0", bed="d2d0ff", grade={"rock": [[255, 206, 228], .95, 1.5], "snow": [[255, 206, 226], .8, 1.0], "ice": [[186, 176, 246], .6, 1.0], "cavefloor": [[255, 206, 226], .97, 1.42]})
     m.fill(6, 32, 12, 37, "*"); m.room(10, 28, 9, 3, "*"); m.fill(17, 28, 22, 30, "*"); m.fill(20, 31, 30, 34, "*")
     lay(A, m, 24, 21, D1, "sledge") ; m.fill(32, 18, 38, 20, "*"); m.room(37, 14, 11, 4, "*"); m.fill(7, 15, 28, 18, "*")
     lay(A, m, 4, 5, M1, "fern", (W["fern"], None)); m.fill(2, 10, 3, 12, "*"); m.fill(16, 0, 22, 3, "*"); m.put(19, 4, "*")
