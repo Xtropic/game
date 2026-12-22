@@ -39,7 +39,7 @@ HOW TO ADD AN ADVENTURE PLACE
      The test takes a few seconds and prints the exact steps that trap him, room by room, with where he is standing and the level.
      It ends "2566 of the whole place": keep that under about 20,000 (it stops at 60,000). To see a map as letters:  print(m.show())
 
-     NEW PEOPLE AND CREATURES. Make a stand-in now: advart.py shows how to turn a painting already in the repo into somebody new
+     NEW CREATURES (people are always existing figures in other clothes: Mathew, 22 December). Make a stand-in now: advart.py shows how to turn a painting already in the repo into somebody new
      (lampcrab, clonk, sealpup, plunge), and FOLK takes made="<name>". For a proper painting, push docs/pictures-wanted-<branch>.md
      on your branch: for each, its id, what it is, map figure, battle figure or both, height, and which way it faces. A painter on
      Mathew's Mac works through these until 10:00 on 22 December. Finished pictures arrive on origin/cloud/pictures, listed in

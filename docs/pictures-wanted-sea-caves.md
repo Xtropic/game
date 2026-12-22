@@ -11,7 +11,5 @@ bottom of the picture, no white edge or halo. Kind and funny, never frightening.
 | `gg-pup` | Button: a grey seal pup three weeks old in his fluffy white coat, enormous dark eyes. Real seal: whiskers, front flippers with small claws, back flippers | map | 0.85 | right |
 | `gg-sealmum` | His mum: a grown grey seal lying on sand, dark speckles, gentle and worried | map | 1.4 | right |
 | `gg-bat` | A small furry brown bat asleep upside down, wrapped in its own wings | map | 0.6 | the viewer |
-| `gg-prof` | Professor Plunge, cave explorer, about sixty: tin hat with a lit candle on it, round brass spectacles, a very large grey moustache, purple waistcoat, braces, rolled-up trousers. Pompous, warm, a bit muddy | map and battle (one picture, whole figure, feet apart for walking) | 2.1 | the viewer |
-| `gg-pearl` | Pearl, nine and three quarters: yellow knitted jumper, wellington boots, a home-made lifeboat badge, wind-blown black hair. Not the same face as any other child in the game | map | 1.4 | the viewer |
 
-`gg-profstuck` is cut from the top of `gg-prof`, so it needs no picture of its own.
+Creatures only: Professor Plunge and Pearl are existing figures in different clothes, by Mathew's rule of 22 December.
