@@ -3650,7 +3650,7 @@
   "go": "Black water between the ice. Get across before the fighting starts.",
   "trick": {
    "id": "sing",
-   "name": "Let the ice sing",
+   "name": "Let the ice boom",
    "text": "At dusk the frozen lake booms and howls as it cools. Lee knows why. They don't.",
    "opinions": {
     "hero": "\"Ice shrinks when it gets colder, and it cracks. It sounds like a whale.\""
@@ -3784,7 +3784,7 @@
   "go": "Black water between the ice. Get across before the fighting starts.",
   "trick": {
    "id": "sing",
-   "name": "Let the ice sing",
+   "name": "Let the ice boom",
    "text": "At dusk the frozen lake booms and howls as it cools. Lee knows why. They don't.",
    "opinions": {
     "hero": "\"Ice shrinks when it gets colder, and it cracks. It sounds like a whale.\""

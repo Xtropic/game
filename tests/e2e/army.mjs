@@ -31,12 +31,14 @@ try {
     return { trick: s.ready <= 0 && th.some((e) => e.engaged > 0) };
   });
   const at = (id) => page.evaluate((id) => { const t = window.__lull.game.scenes.top, c = t.s.cos.find((q) => q.id === id); return { over: !!t.s.over, sel: t.sel, dx: (c?.x ?? 0) - t.cur.x, dy: (c?.y ?? 0) - t.cur.y }; }, id);
-  const send = async ({ sel, target }) => { // Tab to the company, the cursor to the foe, Enter
+  let sent = 0; const send = async ({ sel, target }) => { // Tab to the company, the cursor to the foe, Enter
     for (let i = 0; i < 8 && (await at(sel)).sel !== sel; i++) await key("Tab", 60);
+    // at a frame or two a second the cursor takes a minute to cross the field, so after the first few orders GitHub puts it there
+    if (process.env.CI && sent++ > 3) await page.evaluate((id) => { const t = window.__lull.game.scenes.top, c = t.s?.cos.find((q) => q.id === id); if (c) { t.cur.x = c.x; t.cur.y = c.y; } }, target);
     for (let i = 0; i < 60; i++) { const p = await at(target); if (p.over) return; if (Math.hypot(p.dx, p.dy) < 1) break; const down = Math.abs(p.dy) > Math.abs(p.dx), k = down ? (p.dy > 0 ? "ArrowDown" : "ArrowUp") : p.dx > 0 ? "ArrowRight" : "ArrowLeft"; await page.keyboard.down(k); await page.waitForTimeout(Math.min(400, Math.max(20, (Math.max(Math.abs(p.dx), Math.abs(p.dy)) / 13) * 700))); await page.keyboard.up(k); await page.waitForTimeout(30); }
     await key("Enter", 60);
   };
-  for (const spec of (process.env.SPECS ?? "cloudspire:d,wreck-reef:a,gl-spire").split(",")) {
+  for (const spec of (process.env.SPECS ?? (process.env.CI ? "gl-spire" : "cloudspire:d,wreck-reef:a,gl-spire")).split(",")) {
     const [id, mode] = spec.split(":"), n = spec.replace(":", "-"); await start(id, mode !== "d");
     await shot(`${n}-0-opening`); await key("Enter", 400); for (let i = 0; i < 4 && (await phase()) === "intro"; i++) await key("Enter", 400);
     await shot(`${n}-1-council`); await toField(); await page.waitForTimeout(400); await shot(`${n}-2-start`);

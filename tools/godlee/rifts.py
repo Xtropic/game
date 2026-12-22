@@ -359,6 +359,6 @@ def add(G):
 
     # After THE END: Nan tells Lee which lands are still lost, and that the ledger can march on them now.
     nan = next(a for a in actors if a["id"] == "nan-after")
-    nan["talk"] = [iff({"flag": f"kd.broken.{k}"}, [
-        say("nan", f"{NAME[k]} never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on {NAME[k]} now. But talking is always worth one more try."),
+    nan["talk"] = [iff({"flag": f"kd.broken.{k}", "not": f"kd.won.{k}"}, [
+        say("nan", f"{NAME[k]} never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on {NAME[k]} now, if you must. Or leave them be. That's allowed too."),
     ]) for k in LANDS] + nan["talk"]

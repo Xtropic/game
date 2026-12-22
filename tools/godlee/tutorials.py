@@ -57,7 +57,7 @@ ARMY = {
         stratagems=[dict(id="shout", name="Everyone shouts BOO", text="Every riveter shouts BOO at once. The scarecrows don't flinch, but it feels great.",
                          opinions={"hero": "\"Sound is just the air wobbling. Lots of wobbling!\""}, effect=dict(power=dict(kind="cheer", secs=3, does="Your side gets its courage back.")))],
         won="The scarecrows are routed", lost="The scarecrows hold. Somehow.",
-        wonNote="Not one scarecrow ran away. They can't.", lostNote="Snooze laughs. You know how it works now.",
+        wonNote="For scarecrows, they put up quite a fight.", lostNote="Snooze laughs. You know how it works now.",
         coach=dict(by="Snooze", council="The war council. This is who's coming, and what beats what. Now press To battle!",
                    steps=[  # what finishes each step: src/army/army.ts, ArmyDef.coach
                        dict(say="Swords beat spears. Move the cursor onto the scarecrows with broomsticks, then {pick}!", until="foot>pike"),

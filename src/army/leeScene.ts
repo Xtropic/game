@@ -12,7 +12,7 @@ import { sfx } from "../audio/music";
 import { teach } from "../guide/guideScene";
 import { RECRUIT } from "../edition/company";
 import { ArmyScene } from "./armyScene";
-import { BEATS, TRICK_WAIT, brings, give, heart, live, matchUp, playTrick, standing, terrainAt, tick, timeLeft, worth, type Company, type Kind } from "./army";
+import { BEATS, TRICK_WAIT, brings, give, heart, live, matchUp, playTrick, standing, terrainAt, tick, timeLeft, worth, type Company, type Kind, type PowerKind } from "./army";
 import { LOOKS, PLAIN } from "./looks";
 import { paintGround } from "./ground";
 import { FOOT, KIND_WORD, TALL, badge, leader, soldier, type Troop } from "./troops";
@@ -21,8 +21,13 @@ const BLUE = 0x3a78e0, RED = 0xd83a2a, GOOD = 0x6fe06a, BAD = 0xff6a50, GOLD = 0
 const font = (size: number, fill: number | string, bold = true) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
 const barColour = (hp: number): number => (hp > 0.5 ? 0x6fd06a : hp > 0.25 ? 0xf0b030 : 0xf04a30);
 /** How a company looks between frames. */
-interface Seen { ang: number; state: string; cheer: number; shown: number; shot: number; mark: string; /** 0 to 1: how far our bar has risen above their heads, out of a scrum. */ lift: number; }
-interface Bit { kind: "arrow" | "puff" | "word" | "paper" | "star"; t: number; life: number; x: number; y: number; dx: number; dy: number; col: number; text?: Text; }
+interface Seen { ang: number; state: string; cheer: number; shown: number; shot: number; mark: string; /** 0 to 1: how far our bar has risen above their heads, out of a scrum. */ lift: number; /** A trick is working on them. */ trick: boolean; }
+interface Bit { kind: "arrow" | "puff" | "word" | "paper" | "star"; t: number; life: number; x: number; y: number; dx: number; dy: number; col: number; text?: Text; big?: number; }
+/** How a trick shows on the field: whose side it works on, what they say, the colour they turn and what drifts over them. */
+const TRICK_LOOK: Record<PowerKind, { on: "ours" | "theirs"; say: string; tint: number; puff: number; puffs: number }> = {
+  blind: { on: "theirs", say: "I can't see!", tint: 0x9aa4b8, puff: 0xe8ecf4, puffs: 16 }, slow: { on: "theirs", say: "So... slow...", tint: 0x88b4d8, puff: 0xffffff, puffs: 16 }, scare: { on: "theirs", say: "Eek!", tint: 0xd8c8ff, puff: 0xd8c8ff, puffs: 4 },
+  charge: { on: "ours", say: "Faster!", tint: 0xffe08a, puff: 0xffd040, puffs: 14 }, cheer: { on: "ours", say: "Braver!", tint: 0xc8ffb0, puff: 0xffe070, puffs: 10 },
+};
 interface Spot { x: number; y: number; w: number; h: number; on: () => void; alt?: () => void; }
 
 export class LeeArmyScene extends ArmyScene {
@@ -118,7 +123,7 @@ export class LeeArmyScene extends ArmyScene {
     if (!this.taught) { this.taught = true; if (!this.def.coach && teach(this.game, "army")) return; }
     this.clock += dt;
     if (this.phase === "intro") { if (inp.wasPressed("confirm")) this.next(); return; }
-    if (this.phase === "council" || (this.phase === "over" && this.clock - this.overAt > 1)) { this.menu(); return; }
+    if (this.phase === "council" || (this.phase === "over" && this.clock - this.overAt >= 1.6)) { this.menu(); return; }
     if (this.phase === "over") return;
     const a = inp.axis(), cols = this.def.terrain[0].length, rows = this.def.terrain.length;
     if (a.x || a.y) { this.cur.on = true; const sp = (inp.isHeld("run") ? 24 : 13) * dt; this.cur.x = Math.max(0, Math.min(cols - 0.01, this.cur.x + a.x * sp)); this.cur.y = Math.max(0, Math.min(rows - 0.01, this.cur.y + a.y * sp)); }
@@ -134,7 +139,7 @@ export class LeeArmyScene extends ArmyScene {
     if (!live(this.s, "ours").some((c) => c.id === this.sel)) this.sel = live(this.s, "ours")[0]?.id ?? null;
     this.fightTick -= dt * this.speed; if (this.fightTick <= 0 && live(this.s).some((c) => c.engaged > 0.5)) { this.fightTick = 0.55; sfx.swing(); }
     if (this.s.over && this.step()) { this.s.over = null; this.key = ""; } // the drill isn't done till every step is
-    if (this.s.over) { this.phase = "over"; this.overAt = this.clock; this.focus = -1; this.spots = []; this.key = ""; this.banner?.text.destroy(); this.banner = undefined; if (this.s.over === "won") sfx.join(); else sfx.miss(); }
+    if (this.s.over) { this.phase = "over"; this.overAt = this.clock; this.focus = -1; this.spots = []; this.key = ""; this.banner?.text.destroy(); this.banner = undefined; if (this.s.over === "won") { sfx.join(); this.shout("Hooray! We did it!", GOLD); } else sfx.miss(); }
   }
   /** The council and the result: move between the buttons, A presses, X the other thing a row can do. */
   private menu(): void {
@@ -226,7 +231,7 @@ export class LeeArmyScene extends ArmyScene {
     const placed: { x: number; y: number; hw: number }[] = [];
     const won = this.phase === "over" && s.over === "won", me = live(s, "ours").find((q) => q.id === this.sel);
     for (const co of s.cos) {
-      let v = this.seen.get(co.id); if (!v || (v.state === "gone" && co.state === "ok")) { v = { ang: co.facing, state: co.state, cheer: 0, shown: 0, shot: 0, mark: "", lift: 0 }; this.seen.set(co.id, v); }
+      let v = this.seen.get(co.id); if (!v || (v.state === "gone" && co.state === "ok")) { v = { ang: co.facing, state: co.state, cheer: 0, shown: 0, shot: 0, mark: "", lift: 0, trick: false }; this.seen.set(co.id, v); }
       if (v.state === "ok" && co.state === "routing") this.ran(co);
       v.state = co.state; if (co.state === "gone") continue;
       const foes = live(s, co.side === "ours" ? "theirs" : "ours").map((e) => ({ e, d: Math.hypot(e.x - co.x, e.y - co.y) })).sort((a, b) => a.d - b.d);
@@ -236,13 +241,14 @@ export class LeeArmyScene extends ArmyScene {
       v.shown = n; v.cheer = Math.max(0, v.cheer - dt);
       const fx = Math.cos(v.ang), fy = Math.sin(v.ang), sx = -fy, sy = fx, right = Math.abs(fx) > 0.25 ? fx > 0 : co.side === "ours" ? co.x < mid : co.x > mid, rout = co.state === "routing";
       const moving = rout || co.shaken > 0 || (co.order.kind !== "hold" && co.engaged <= 0), fighting = co.engaged > 0.5 && !rout && co.shaken <= 0, party = (won && co.side === "ours") || v.cheer > 0;
+      const power = s.power > 0 ? s.trick?.effect.power?.kind : undefined, trick = power && !rout && TRICK_LOOK[power].on === co.side ? power : undefined; // the trick shows on everybody it works on, for as long as it works
       const run = rout ? !right : right, scale = (c * (big ? 1.36 : 1.24)) / TALL, seed = co.id.length * 1.7 + co.id.charCodeAt(co.id.length - 1), troop = co.side === "ours" ? "ours" : this.them;
       for (let i = 0; i < n; i++) {
         const row = Math.floor(i / per), q = (i % per) - (per - 1) / 2 + (row % 2) * 0.35, ph = now * 9 + i * 2.1 + seed;
         const lunge = fighting ? Math.max(0, Math.sin(ph * 0.75)) * c * 0.22 : 0, hop = party ? Math.abs(Math.sin(now * 7 + i)) * c * 0.35 : moving && sim ? Math.abs(Math.sin(ph)) * c * 0.07 : 0;
         const x = co.x * c + sx * q * gx + fx * (0.25 * c - row * gy + lunge) + (rout ? Math.sin(i * 5 + now * 6) * c * 0.3 : 0), y = co.y * c + sy * q * gx + fy * (0.25 * c - row * gy + lunge);
         const sp = this.sprite(`${co.id}:${i}`, soldier(r, co.kind, troop, moving && sim > 0 && Math.sin(ph) > 0)); sp.anchor.set(FOOT.x, FOOT.y); sp.scale.set(run ? scale : -scale, scale);
-        sp.x = x; sp.y = y - hop; sp.zIndex = y; sp.rotation = (fighting ? Math.sin(ph * 0.75) * 0.22 : 0) * (run ? 1 : -1); sp.tint = fighting && s.t - co.hitAt < 0.12 && i % 3 === Math.floor(now * 8) % 3 ? 0xffb0a0 : 0xffffff;
+        sp.x = x; sp.y = y - hop; sp.zIndex = y; sp.rotation = (fighting ? Math.sin(ph * 0.75) * 0.22 : 0) * (run ? 1 : -1); sp.tint = trick ? TRICK_LOOK[trick].tint : fighting && s.t - co.hitAt < 0.12 && i % 3 === Math.floor(now * 8) % 3 ? 0xffb0a0 : 0xffffff;
         if (i % 2 === 0) u.ellipse(x, y, c * 0.3, c * 0.1).fill({ color: 0x000000, alpha: 0.2 });
       }
       // whoever leads them, standing in front; Charlee stays at Lee's heels
@@ -265,6 +271,9 @@ export class LeeArmyScene extends ArmyScene {
         if (Math.random() < sim * 5) this.bits.push({ kind: "puff", t: 0, life: 0.6, x: co.x + fx * 0.7 + (Math.random() - 0.5) * 1.8, y: co.y + fy * 0.6 + 0.2, dx: 0, dy: -0.5, col: 0xffffff });
         const e = foes[0]?.e; if (co.side === "ours" && e && v.mark !== e.id) { v.mark = e.id; const m = matchUp(co.kind, e.kind); if (m) this.word(co.x, co.y - 2.2, `${KIND_WORD[m > 0 ? co.kind : e.kind]} beat ${KIND_WORD[m > 0 ? e.kind : co.kind].toLowerCase()}!`, m > 0 ? GOOD : BAD); }
       }
+      if (trick && !v.trick) this.word(co.x, co.y - 1.6, TRICK_LOOK[trick].say, co.side === "ours" ? GOOD : 0xffffff);
+      v.trick = !!trick;
+      if (trick && sim && Math.random() < sim * TRICK_LOOK[trick].puffs) this.bits.push({ kind: trick === "cheer" ? "star" : "puff", t: 0, life: 1.1, x: co.x + (Math.random() - 0.5) * 2.6, y: co.y + (Math.random() - 0.7) * 1.8, dx: 0.3, dy: -0.25, col: TRICK_LOOK[trick].puff, big: 2.6 });
       if (co.shaken > 0) o.circle(bx, by - c * 2.4, c * 0.3).fill({ color: 0xffffff }).rect(bx - 1.5, by - c * 2.58, 3, c * 0.2).fill({ color: RED }).circle(bx, by - c * 2.27, 1.8).fill({ color: RED });
       // the ring round the one picked, and where it's off to
       if (me && co === me && this.phase === "field") {
@@ -278,7 +287,7 @@ export class LeeArmyScene extends ArmyScene {
       o.roundRect(x0 - 1.5, y0 - 1.5, w + 3, 9, 4).fill({ color: 0x1a120c }).roundRect(x0, y0, Math.max(3, w * hp), 6, 3).fill({ color: barColour(hp) });
       badge(o, co.kind, x0 - c * 0.2, y0 + 3, c * 0.42, co.side === "ours" ? BLUE : RED);
       if (me && co.side === "theirs" && this.phase === "field") { // who the one picked beats (green, up), and who beats it (red, down)
-        const m = matchUp(me.kind, co.kind), ax = co.x * c, ay = co.y * c - c * (L ? 2.35 : 1.75) + Math.sin(now * 5) * 2;
+        const m = matchUp(me.kind, co.kind), ax = x0 - c * 0.62 - 12, ay = y0 + 3 + Math.sin(now * 5) * 2; // beside their own badge, so there's no doubt whose it is
         if (m > 0) o.poly([ax - 9, ay + 5, ax, ay - 8, ax + 9, ay + 5]).fill({ color: GOOD }).stroke({ color: 0x1a120c, width: 2 }); else if (m < 0) o.poly([ax - 9, ay - 6, ax, ay + 7, ax + 9, ay - 6]).fill({ color: BAD }).stroke({ color: 0x1a120c, width: 2 });
       }
       let t = this.names.get(co.id); if (!t) { t = new Text({ text: this.whoIs(co), style: { ...font(16, co.side === "ours" ? 0xe4f0ff : 0xffe0d4), stroke: { color: 0x1a120c, width: 4 } } }); t.anchor.set(0.5, 0); this.words.addChildAt(t, 0); this.names.set(co.id, t); }
@@ -316,7 +325,7 @@ export class LeeArmyScene extends ArmyScene {
       b.t += dt; b.x += b.dx * dt; b.y += b.dy * dt; const f = b.t / b.life; if (f >= 1) { b.text?.destroy(); return false; }
       const x = b.x * c, y = b.y * c;
       if (b.kind === "arrow") { const lift = Math.sin(f * Math.PI) * c * 1.3, a = Math.atan2(b.dy - Math.cos(f * Math.PI) * 7, b.dx), k = c * 0.35; o.moveTo(x - Math.cos(a) * k, y - lift - Math.sin(a) * k).lineTo(x + Math.cos(a) * k, y - lift + Math.sin(a) * k).stroke({ color: b.col, width: 2.4, cap: "round" }); }
-      else if (b.kind === "puff") o.circle(x, y, c * (0.15 + f * 0.35)).fill({ color: b.col, alpha: 0.4 * (1 - f) });
+      else if (b.kind === "puff") o.circle(x, y, c * (0.15 + f * 0.35) * (b.big ?? 1)).fill({ color: b.col, alpha: 0.4 * (1 - f) });
       else if (b.kind === "star") o.star(x, y, 5, c * 0.28, c * 0.12, f * 4).fill({ color: b.col, alpha: 1 - f });
       else if (b.kind === "paper") o.rect(x + Math.sin(b.t * 5 + b.x) * c * 0.3, y, 6, 4 + 5 * Math.abs(Math.sin(b.t * 9))).fill({ color: b.col, alpha: Math.min(1, (1 - f) * 3) });
       else if (b.text) { b.text.x = x; b.text.y = y; b.text.alpha = Math.min(1, (1 - f) * 2.5); }
@@ -347,10 +356,10 @@ export class LeeArmyScene extends ArmyScene {
   }
   private drawPanel(): void {
     const s = this.s, ours = s.cos.filter((c) => c.side === "ours" && c.state === "ok"), left = Math.ceil(timeLeft(s) / 5) * 5;
-    const key = [this.phase, this.introAt, this.focus, this.stepNo, this.sel, this.paused, this.speed, left, padState.used, s.ready > 0, s.power > 0, s.waiting.map((c) => c.id).join(), ours.map((c) => c.id + this.status(c)[0]).join(), this.stratagem.join(), JSON.stringify(this.officerOf), this.def.ours.map((c) => c.id).join(), this.phase === "over" && this.clock - this.overAt > 1].join("|");
+    const key = [this.phase, this.introAt, this.focus, this.stepNo, this.sel, this.paused, this.speed, left, padState.used, s.ready > 0, s.power > 0, s.waiting.map((c) => c.id).join(), ours.map((c) => c.id + this.status(c)[0]).join(), this.stratagem.join(), JSON.stringify(this.officerOf), this.def.ours.map((c) => c.id).join(), this.phase === "over" && Math.min(4, Math.floor((this.clock - this.overAt) / 0.8))].join("|");
     if (key === this.key) return; this.key = key;
     this.panel.removeChildren().forEach((x) => x.destroy({ children: true })); this.spots = []; this.cardBars = []; this.trickBar = undefined; this.drawLesson(); this.bars.eventMode = "none";
-    if (this.phase === "intro") this.drawIntro(); else if (this.phase === "council") this.drawCouncil(); else { const f = this.focus; if (this.phase === "over") this.focus = -1; this.drawCards(ours, left); if (this.phase === "over") { this.focus = f; this.spots = []; this.drawOver(); } } // only the result's own buttons take the focus
+    if (this.phase === "intro") this.drawIntro(); else if (this.phase === "council") this.drawCouncil(); else { const f = this.focus; if (this.phase === "over") this.focus = -1; this.drawCards(ours, left); if (this.phase === "over") { this.focus = f; this.spots = []; if (this.s.over !== "won" || this.clock - this.overAt >= 1.6) this.drawOver(); } } // only the result's own buttons take the focus
   }
   private txt(t: string, x: number, y: number, size: number, fill: number | string = 0xf2e3c4, bold = true, wrap = 0, line = 0): Text { const o = new Text({ text: t, style: { ...font(size, fill, bold), ...(wrap ? { wordWrap: true, wordWrapWidth: wrap } : {}), ...(line ? { stroke: { color: 0x1a120c, width: line } } : {}), lineHeight: Math.round(size * 1.28) } }); o.x = x; o.y = y; this.panel.addChild(o); return o; }
   private fit(t: Text, w: number): Text { if (t.width > w) t.scale.set(w / t.width); return t; }
@@ -436,7 +445,7 @@ export class LeeArmyScene extends ArmyScene {
       if (on) { const a = this.txt(st.text, rx + 14, ry + 34, 16, 0xd8ccb4, false, rw - 28); if (a.height > 60) a.scale.set(60 / a.height); this.fit(this.txt(st.effect.power?.does ?? "", rx + 14, ry + 97, 16, 0xffe39a), rw - 28); } ry += H + 8;
     }
     if (this.def.back) this.button(device.taps ? this.tried ? "Go home" : "Not now" : `${padState.used ? "B" : "Esc"}: ${this.tried ? "Go home" : "Not now"}`, x + bw - 234 - 186, foot - 60, 170, 46, () => this.leave());
-    this.button(device.taps ? "To battle!" : `${padState.used ? "A" : "Enter"}: To battle!`, x + bw - 234, foot - 60, 210, 46, () => this.toField(), true);
+    this.button(device.taps ? "To battle!" : `${this.focus === this.spots.length ? (padState.used ? "A: " : "Enter: ") : ""}To battle!`, x + bw - 234, foot - 60, 210, 46, () => this.toField(), true);
   }
   /** Swaps a company with one waiting (or one waiting with the last that starts). */
   private swap(id: string): void {
@@ -452,7 +461,7 @@ export class LeeArmyScene extends ArmyScene {
     yy += mid(won ? `${this.def.won}. ${this.def.wonNote ?? ""}` : `${this.def.lost}. Nobody is hurt, only out of puff.`, yy, 20, 0xf2e3c4) + 8;
     if (won) { const star = [...s.cos, ...s.waiting].filter((c) => c.side === "ours").sort((a, b) => b.broke * 100 + b.kills - a.broke * 100 - a.kills)[0]; if (star) mid(`Star of the battle: ${star.name}${star.broke ? `, who sent ${star.broke} running` : ""}!`, yy, 20, GOLD, true); }
     else { yy += mid(`Tip: ${this.tip()}`, yy, 19, 0xcfe8b0) + 8; if (this.def.stake) mid(this.def.stake, yy, 19, 0xffc8b8, true); }
-    if (this.clock - this.overAt <= 1) return; // a moment to see it, so a button being mashed doesn't skip it
+    if (this.clock - this.overAt < (won ? 2.4 : 1.6)) return; // a moment to see it, so a button being mashed doesn't skip it
     if (won) this.button("Hooray!", x + bw / 2 - 90, y + bh - 60, 180, 44, () => this.finish(), true);
     else { this.button("Try again", x + bw / 2 - 210, y + bh - 60, 200, 44, () => this.again(), true); this.button(this.def.quit ?? "Go home", x + bw / 2 + 10, y + bh - 60, 200, 44, () => this.finish()); }
   }

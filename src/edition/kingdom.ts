@@ -85,7 +85,7 @@ const stageNum = (f: Flags): number => Number(String(f.stage ?? "").slice(1)) ||
 const num = (f: Flags, k: string): number => (typeof f[k] === "number" ? (f[k] as number) : 0);
 
 /** The kingdom runs while Lee is at home in the story: from Nan's chair to Part 6, and after the Spire. */
-export function kingdomOpen(f: Flags): boolean { const st = stageNum(f); return !!f["chair.nan"] && ((st >= 30 && st <= 69) || st >= 100); }
+export function kingdomOpen(f: Flags): boolean { const st = stageNum(f); return !!f["chair.nan"] && ((st >= 30 && st <= 70) || st >= 100); }
 
 export type Owner = "lee" | "grey" | "wild" | "rival" | "far";
 /** A land's regions are on Lee's banner from its stage on, unless Lee broke with it (kd.broken.<land>). */
@@ -127,7 +127,7 @@ export function strength(f: Flags, id: string): number { const r = REALM[id]; re
 
 /** How much holding a region Lee took needs (walls and a guard): bandit country settles fast; a region another land held for years may revolt. It eases as the days go by. */
 export function need(f: Flags, id: string): number {
-  const was = f[`kd.was.${id}`]; if (typeof was !== "string") return 0;
+  const was = f[`kd.was.${id}`]; if (typeof was !== "string" || (was === "grey" && !REALM[id]?.fort && !REALM[id]?.wild)) return 0; // a friend's own town won back from the Armada is glad to be free: it never rises up
   const base = was === "wild" ? 3 : was === "grey" ? 5 : 9, held = num(f, "kd.day") - num(f, `kd.taken.${id}`);
   return Math.max(0, base - Math.floor(held / 8));
 }
@@ -170,7 +170,9 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
     return { coin, lines: [...lines, news(f, siegeResult(f, m, officer, rng))] };
   }
   // the Armada sets out from a fort next to one of Lee's realms, against the weakest realm it can reach
-  const targets = REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee").map((to) => ({ from: g.id, to })));
+  // (never Puddlebrook, where Lee's from, and never while it already holds two of his friends' regions: a player who leaves the ledger alone doesn't lose the lot)
+  const lost = REALMS.filter((r) => !r.fort && !r.wild && owner(f, r.id) === "grey").length;
+  const targets = lost >= 2 ? [] : REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee" && n !== "puddlebrook").map((to) => ({ from: g.id, to })));
   if (targets.length && rng() < 0.3) {
     targets.sort((a, b) => defence(f, a.to, officer(a.to)) - defence(f, b.to, officer(b.to)));
     const t = targets[0], warn = 2 + Math.min(4, tower); // watchtower levels, plus one for the compass
@@ -208,7 +210,7 @@ export function attackResult(f: Flags, id: string, won: boolean, sent = false): 
   f[`kd.own.${id}`] = "lee"; f[`kd.was.${id}`] = betray ? "rival" : o; f[`kd.taken.${id}`] = num(f, "kd.day"); delete f[`kd.unrest.${id}`];
   const first = !f[`kd.won.${id}`]; f[`kd.won.${id}`] = true;
   const coin = Math.round((first ? 40 + 10 * (r.fort ?? r.wild ?? 4) : 20) * (sent ? 0.5 : 1)); // a friend sent alone brings back half of what Lee would have found
-  const keep = ` Now hold it: walls and a friend on guard, or it may rise up against Lee.`;
+  const keep = !need(f, id) ? "" : ` Now hold it: walls and a friend on guard, or it may rise up against Lee.`;
   if (o === "wild") return { coin, line: `${r.name} is cleared of ${r.foe ?? "bandits"}! ${coin} coin from their hideout.${keep}` };
   if (o === "grey") return { coin, line: `${r.name} is free! ${first ? `The Armada left its war chest behind: ${coin} coin.` : `${coin} coin from the stores they left.`} It sends coin each day now.${keep}` };
   return { coin, line: `${r.name} is Lee's now, but its people have been ${LANDS[r.land]}'s for a very long time. It will take strong walls and a good guard to keep it.${broke}` };

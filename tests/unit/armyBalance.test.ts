@@ -15,12 +15,13 @@ type Way = (s: ArmyState, i: number) => void;
 const idle: Way = () => {};
 /** Sends everybody at whoever is nearest. */
 const charge: Way = (s, i) => { if (i % 10) return; for (const c of live(s, "ours")) { const t = live(s, "theirs").sort((a, b) => far(a, c) - far(b, c))[0]; if (t && !c.pending && !c.order.target) give(s, c.id, { kind: "attack", target: t.id }); } };
-/** Follows the green arrows, one order at a time every few seconds as a player would, and plays the trick when the fighting starts. */
-const think: Way = (s, i) => {
-  if (i % 15) return; const th = live(s, "theirs"); if (s.ready <= 0 && th.some((t) => t.engaged > 0)) playTrick(s);
-  const val = (c: Company, t: Company): number => far(t, c) * 0.5 - 7 * matchUp(c.kind, t.kind) + 2 * live(s, "ours").filter((o) => o !== c && o.order.target === t.id).length;
+/** Follows the green arrows (`good` 7), whoever is nearest (0) or the red ones (-7), one order at a time every few seconds as a player would, and plays the trick when the fighting starts. */
+const pick = (good: number): Way => (s, i) => {
+  if (i % 20) return; const th = live(s, "theirs"); if (s.ready <= 0 && th.some((t) => t.engaged > 0)) playTrick(s);
+  const val = (c: Company, t: Company): number => far(t, c) * 0.5 - good * matchUp(c.kind, t.kind) + 2 * live(s, "ours").filter((o) => o !== c && o.order.target === t.id).length;
   for (const c of live(s, "ours")) { if (c.pending) continue; const now = th.find((t) => t.id === c.order.target), t = [...th].sort((a, b) => val(c, a) - val(c, b))[0]; if (t && (!now || val(c, t) < val(c, now) - 4)) { give(s, c.id, { kind: "attack", target: t.id }); return; } }
 };
+const think = pick(7), nearest = pick(0), wrong = pick(-7);
 const FEW: Flags = { "chair.brakk": true, "chair.marisol": true, "chair.snooze": true };
 const MANY: Flags = { ...FEW, "chair.clatter": true, "recruited.hetty": true, "recruited.founder": true, "recruited.grimma": true, "recruited.azar": true, "recruited.tashi": true };
 function play(d: ArmyDef, flags: Flags, level: number, way: Way, seed: number): { won: boolean; t: number } {
@@ -46,9 +47,17 @@ describe("God Lee's army battles", () => {
     expect(n.idle / FIELDS.length).toBeLessThan(0.2); expect(n.charge / FIELDS.length).toBeLessThan(0.85); expect(n.think / FIELDS.length).toBeGreaterThan(0.85);
     expect(time / FIELDS.length).toBeGreaterThan(60); expect(time / FIELDS.length).toBeLessThan(240);
   });
+  it("who fights whom matters, even with the trick: the right match-ups win far more than the wrong ones", { timeout: 60000 }, () => {
+    for (const attack of [true, false]) {
+      const fs = FIELDS.filter((f) => !!f.def.attack === attack), share = (way: Way) => fs.filter((f) => play(f.def, f.flags, f.level, way, 2).won).length / fs.length, r = share(think), n = share(nearest), w = share(wrong);
+      console.log(`${attack ? "marching" : "defending"}: right match-ups ${r.toFixed(2)}, whoever is nearest ${n.toFixed(2)}, wrong match-ups ${w.toFixed(2)}`);
+      expect(r).toBeGreaterThan(0.88); expect(n).toBeLessThan(r); expect(w).toBeLessThan(r - 0.25);
+    }
+    for (const lv of [5, 8, 11, 17]) { const w = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES["gl-pass"], FEW, lv, wrong, seed).won).length; expect(w, `the pass by the wrong match-ups, level ${lv}`).toBeLessThan(2); expect(play(ARMY_BATTLES["gl-pass"], FEW, lv, idle, 1).won, "sitting still at the pass").toBe(false); }
+  });
   it("the story's own battles can be won by thinking, however strong Lee has grown", () => {
-    const rate: string[] = [];
-    for (const [id, from, to, flags] of [["gl-drill", 3, 24, {}], ["gl-pass", 5, 30, FEW], ["gl-pass", 5, 30, { ...FEW, glCrayonTrick: true }], ["gl-headland", 8, 32, MANY], ["gl-spire", 14, 44, MANY], ["gl-spire", 14, 44, {}]] as [string, number, number, Flags][])
+    const rate: string[] = []; // each a good way either side of the level Lee really is by then (the pass comes at about 10)
+    for (const [id, from, to, flags] of [["gl-drill", 3, 24, {}], ["gl-pass", 5, 26, FEW], ["gl-pass", 5, 26, { ...FEW, glCrayonTrick: true }], ["gl-headland", 8, 32, MANY], ["gl-spire", 14, 44, MANY], ["gl-spire", 14, 44, {}]] as [string, number, number, Flags][])
       for (let lv = from; lv <= to; lv += 3) { const w = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, think, seed).won).length, i = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, idle, seed).won).length; rate.push(`${id} L${lv}: ${w}/4 idle ${i}`); expect(w, `${id} at level ${lv}`).toBeGreaterThanOrEqual(3); }
     console.log(rate.join("; "));
   }, 60000);

@@ -433,7 +433,7 @@ export class BasePanel {
         if (next) f[`kd.garrison.${r.id}`] = next; else delete f[`kd.garrison.${r.id}`];
         this.msg = next ? `${this.name(next)} guards ${r.name}.` : `Nobody guards ${r.name} now.`; sfx.bump(); } });
       if (m && m.to === r.id && this.host.lead) out.push({ label: "Lead the defence yourself", note: "Fight the battle now, with every company you have.", do: () => {
-        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won); }); } });
+        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won); }, () => {}); } });
     }
     if (own === "lee" && LANDS[r.land] && f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`]) out.push({ label: `Make peace with ${LANDS[r.land]}`, note: "Talk it through and stay friends. The rift closes, and Lee can't march on them.", do: () => {
       delete f[`kd.rift.${r.land}`]; sfx.pickup(); this.msg = `Lee and ${LANDS[r.land]} shake hands. Friends again.`; } });
@@ -465,21 +465,22 @@ export class BasePanel {
       const ally = LANDS[REALM[id].land] && !f[`kd.own.${id}`] ? `${LANDS[REALM[id].land]} (ally)` : "Ours";
       return `${ally}${f[`kd.rift.${REALM[id].land}`] && !f[`kd.own.${id}`] ? " · rift!" : ""}${f[`kd.unrest.${id}`] ? " · unrest!" : ""}${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${RECRUIT[garrisonOf(f, id)!]?.short ?? this.name(garrisonOf(f, id)!)}` : ""}`; };
     this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No regions stand with the lighthouse yet.");
-    const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
+    const r = rs[this.i]; let x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
     let y = b.y;
     // Lee's map of Haloria: gold for the lighthouse's realms, red for the Armada's, a ring round the one picked, an arrow for a march
     const choosing = this.sub === "realm"; // choosing what to do: the map steps aside so every action and its warning fit on screen
-    const mw = choosing ? 0 : Math.round(Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = choosing ? -8 : Math.round(mw * 0.708); // leave room below for the realm and what to do there
+    const wide = !choosing && w > 640, mw = choosing ? 0 : Math.round(wide ? Math.min(w * 0.54, (b.h - (fs + 8) * 5) / 0.708) : Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = choosing ? -8 : Math.round(mw * 0.708); // leave room below for the realm and what to do there
     if (choosing) { /* no map while choosing */ } else if (KINGDOM_MAP) {
       const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp); const fog = fogTexture(f); if (fog) { const fg = new Sprite(fog); fg.x = x; fg.y = y; fg.width = mw; fg.height = mh; this.view.addChild(fg); }
       const g = new Graphics(), at = (id: string): [number, number] => [x + (MAP_AT[id]?.[0] ?? 0.5) * mw, y + (MAP_AT[id]?.[1] ?? 0.5) * mh];
       if (m) { const [ax, ay] = at(m.from), [bx, by] = at(m.to); g.moveTo(ax, ay).lineTo(bx, by).stroke({ color: 0xd04020, width: 4, alpha: 0.9 }); }
       for (const q of rs) { if (!mapSeen(f, MAP_AT[q.id]?.[0] ?? 0.5, MAP_AT[q.id]?.[1] ?? 0.5)) continue; const [px, py] = at(q.id), o = owner(f, q.id); g.circle(px, py, q.fort || q.wild ? 5 : 7).fill({ color: o === "lee" ? 0xf0c040 : o === "wild" ? 0x8a7a5a : o === "rival" ? 0x8a50c0 : 0xc03020 }).stroke({ color: 0x1a1208, width: 2 }); if (q.id === r.id) g.circle(px, py, 12).stroke({ color: 0xffffff, width: 3 }); }
       this.view.addChild(g);
-      // the key to the map, where there is room beside it
-      const kx = x + mw + 18; if (w - mw > 200) [["Lee's side", 0xf0c040], ["The Armada", 0xc03020], ["Bandits", 0x8a7a5a], ...(rs.some((q) => owner(f, q.id) === "rival") ? [["Fell out with Lee", 0x8a50c0]] : []), ...(m ? [["A march: red line", 0xd04020]] : [])].forEach(([t, col], k) => { g.circle(kx, y + 14 + k * (fs + 12), 7).fill({ color: col as number }).stroke({ color: 0x1a1208, width: 2 }); this.text(t as string, kx + 16, y + 14 + k * (fs + 12) - fs * 0.62, fs - 2, "#d8ccb4"); });
+      // the key to the map, under it, where there is room
+      if (wide) [["Lee's side", 0xf0c040], ["The Armada", 0xc03020], ["Bandits", 0x8a7a5a], ...(rs.some((q) => owner(f, q.id) === "rival") ? [["Fell out with Lee", 0x8a50c0]] : [])].reduce((kx, [t, col]) => { const ky = y + mh + 16; g.circle(kx, ky, 7).fill({ color: col as number }).stroke({ color: 0x1a1208, width: 2 }); return kx + 14 + this.text(t as string, kx + 12, ky - fs * 0.62, fs - 3, "#d8ccb4").width + 14; }, x + 8);
     } else if (!KINGDOM_LOADING) { KINGDOM_LOADING = true; Assets.load<Texture>(`${import.meta.env.BASE_URL}map/haloria.webp`).then((t) => { KINGDOM_MAP = t; if (this.open) this.draw(); }).catch(() => {}); }
-    y += mh + 8;
+    const under = { x, y: y + mh + 32, w: mw }; // the last news goes under the map, or at the foot where there is no room
+    if (wide) { x += mw + 22; w -= mw + 22; } else y += mh + 8;
     y += this.text(r.name, x, y, fs + 5, "#fff4dc", true, w).height + 4;
     y += this.text(r.blurb, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
     if (!kingdomOpen(f)) { this.text("Lee is far from home just now. His regions look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
@@ -489,7 +490,7 @@ export class BasePanel {
       if (nd) y += this.text(hd >= nd ? `Held firmly (needs ${nd}, has ${Math.round(hd)}).` : `Not held firmly enough: needs ${nd}, has ${Math.round(hd)}. Build walls or put a stronger friend on guard, or it may rise up.`, x, y, fs - 1, hd >= nd ? "#b8d0a0" : "#e8b8a0", hd < nd, w).height + 4;
       if (f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`] && !f[`kd.own.${r.id}`]) y += this.text(`A rift with ${LANDS[r.land]}: make peace, or march on them (it breaks the alliance).`, x, y, fs - 1, "#e8c890", true, w).height + 4;
       if (m && m.to === r.id) y += this.text(`The Armada from ${the(m.from)} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
-    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day, but it must be held.` : owner(f, r.id) === "rival" ? `Lee can only march on ${LANDS[r.land]} after the Gloam is beaten. Talking to them first is better.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
+    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day, but it must be held.` : owner(f, r.id) === "rival" ? `Lee can only march on ${LANDS[r.land]} once the Gloam is beaten. Say sorry before then, if they give him the chance, and they may be friends again.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
     y += 6;
     const acts = this.realmActs();
     acts.forEach((a, k) => {
@@ -500,8 +501,7 @@ export class BasePanel {
       y += 8;
     });
     if (acts.length && this.sub !== "realm") this.text(say("Enter to choose what to do here.", "Tap again to choose what to do here."), x, y, fs - 2, "#9a8e78", false, w);
-    const beside = w - mw > 300; // the last news: next to the map under its key, or at the foot where there is no room
-    if (f["kd.lastNews"] && !(beside && choosing)) this.text(String(f["kd.lastNews"]), beside ? x + mw + 12 : x, beside ? b.y + (fs + 12) * 5 + 8 : b.y + b.h - fs * 3, fs - 2, "#cfe8b0", false, beside ? w - mw - 20 : w);
+    if (f["kd.lastNews"] && !choosing) this.text(String(f["kd.lastNews"]), wide ? under.x : x, wide ? under.y : b.y + b.h - fs * 3, fs - 2, "#cfe8b0", false, wide ? under.w : w);
   }
 
   private sendOff(): void {

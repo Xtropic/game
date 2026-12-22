@@ -128,7 +128,7 @@ TYPES = {
     "dunes": (dunes, ("sun", "Put the sun behind us", "Lee waits until the sun is low behind his side. The others can't see a thing.", "The low sun's right in their eyes. Hats won't help.", "blind"), "Get to the top of the dunes first. High ground keeps you safe."),
     "gardens": (gardens, ("sluice", "Open the sluice gate", "Water floods the bottom path and everyone on it gets wet socks. Nobody fights well in wet socks.", "Water always finds the lowest place. That's them.", "slow"), "Water in between, and little bridges. Hit them on the bridges."),
     "steppe": (steppe, ("fires", "Light a hundred campfires", "Lee's side lights ten fires each. From far away it looks like an enormous army.", "They'll count the fires and times it by ten. Wrong, but scary.", "scare"), "Wide open: riders go where they like. Keep spears near your bows."),
-    "icefield": (icefield, ("sing", "Let the ice sing", "At dusk the frozen lake booms and howls as it cools. Lee knows why. They don't.", "Ice shrinks when it gets colder, and it cracks. It sounds like a whale.", "slow"), "Black water between the ice. Whoever is crossing gets hurt more."),
+    "icefield": (icefield, ("sing", "Let the ice boom", "At dusk the frozen lake booms and howls as it cools. Lee knows why. They don't.", "Ice shrinks when it gets colder, and it cracks. It sounds like a whale.", "slow"), "Black water between the ice. Whoever is crossing gets hurt more."),
 }
 # the same ground when Lee is the one attacking
 GO = {

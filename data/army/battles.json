@@ -2988,7 +2988,8 @@
    },
    "simple": true,
    "foe": "armada",
-   "hard": 1.35,
+   "hard": 1.42,
+   "grow": 0.08,
    "quit": "Carry on",
    "tip": "One gap in the wall. Hold it, and watch the rocks on the right.",
    "name": "The lighthouse headland",
@@ -3336,7 +3337,7 @@
    },
    "simple": true,
    "foe": "armada",
-   "hard": 1.45,
+   "hard": 1.58,
    "quit": "Have a rest",
    "tip": "One bridge over the stream. Hit them while they're crossing.",
    "name": "The Clanghammer pass",
@@ -3927,7 +3928,7 @@
    "attack": true,
    "intro": [
     "Lee's companies are camped before the Armada's fort.",
-    "This time you're attacking. Break every company they have. Go through the gate, or round."
+    "This time you're attacking. Break every company they have."
    ],
    "terrain": [
     ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
@@ -4766,7 +4767,7 @@
    ],
    "won": "The scarecrows are routed",
    "lost": "The scarecrows hold. Somehow.",
-   "wonNote": "Not one scarecrow ran away. They can't.",
+   "wonNote": "For scarecrows, they put up quite a fight.",
    "lostNote": "Snooze laughs. You know how it works now.",
    "coach": {
     "by": "Snooze",

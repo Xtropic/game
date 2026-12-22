@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, marchOf, need, odds, owner, siegeResult } from "../../src/edition/kingdom";
 import { mapSeen } from "../../src/ui/mapFog";
+import { seeded } from "../../src/battle/rules";
 import { NEUTRAL } from "../../src/cast/attributes";
 
 describe("God Lee kingdom", () => {
@@ -44,6 +45,19 @@ describe("God Lee kingdom", () => {
     attackResult(f, "bramble-downs", true); f["kd.wall.bramble-downs"] = 1;
     for (let d = 0; d < 3; d++) kingdomDay(f, 0, () => undefined, 0, () => 0.9);
     expect(owner(f, "bramble-downs")).toBe("lee");
+  });
+  it("a friend's town won back from the Armada is glad to be free, and never throws Lee out", () => {
+    const f: Record<string, string | number | boolean> = { stage: "g40", "chair.nan": true, "kd.own.clanghammer": "grey" };
+    const a = attackResult(f, "clanghammer", true); expect(a.line).toMatch(/free/); expect(a.line).not.toMatch(/rise up/);
+    for (let d = 0; d < 10; d++) kingdomDay(f, 0, () => undefined, 0, () => 0.9);
+    expect(owner(f, "clanghammer")).toBe("lee");
+  });
+  it("a player who leaves the ledger alone never loses Puddlebrook, nor more than two of his friends' regions", () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const f: Record<string, string | number | boolean> = { stage: "g30", "chair.nan": true }, rng = seeded(seed);
+      for (let st = 30; st <= 70; st++) { f.stage = `g${st}`; kingdomDay(f, 0, () => undefined, 0, rng); }
+      const lost = REALMS.filter((r) => !r.fort && !r.wild && owner(f, r.id) === "grey").map((r) => r.id); expect(lost.length).toBeLessThanOrEqual(2); expect(lost).not.toContain("puddlebrook");
+    }
   });
   it("an ally can be marched on only in a story rift, and it breaks the alliance", () => {
     const f: Record<string, string | number | boolean> = { stage: "g40", "chair.nan": true };

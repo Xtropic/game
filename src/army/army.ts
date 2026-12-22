@@ -205,6 +205,8 @@ function nextCell(s: ArmyState, x: number, y: number, tx: number, ty: number): [
 const dist = (a: Company, b: Company): number => Math.hypot(a.x - b.x, a.y - b.y);
 const angDiff = (a: number, b: number): number => { let d = Math.abs(a - b) % (Math.PI * 2); return d > Math.PI ? Math.PI * 2 - d : d; };
 
+/** simple: a good match-up, a bad one, what a company does to those it's touching but not fighting, and the room friends and foes keep (foes stay in reach). */
+const T = { up: 2.3, down: 0.35, spill: 0.3, room: 1.6, foe: 1.1 };
 /** Advances the battle by dt seconds. */
 export function tick(s: ArmyState, dt: number, rng: () => number): void {
   if (s.over) return;
@@ -263,6 +265,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     }
     c.facing = ang; c.fatigue = Math.min(1, c.fatigue + dt * (c.kind === "horse" ? 0.012 : 0.008));
   }
+  if (s.def.simple) elbowRoom(s, dt);
   // fighting
   const loss = new Map<Company, number>();
   const hurt = (who: Company, n: number, by: Company) => { loss.set(who, (loss.get(who) ?? 0) + n); by.kills += n; };
@@ -279,7 +282,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
         const m = matchUp(a.kind, b.kind), ter = terrainAt(s, b.x, b.y), side = angDiff(Math.atan2(a.y - b.y, a.x - b.x), b.facing);
         const back = melee && side > 1.9 ? 1.35 : 1; if (back > 1) b.flanked = Math.max(b.flanked, 0.3);
         const ground = ter === "ford" ? 1.4 : ter === "hill" ? 0.75 : ter === "woods" ? (shoot ? 0.45 : 0.8) : ter === "gate" || ter === "yard" ? 0.85 : 1;
-        const k = pow * (m > 0 ? 1.7 : m < 0 ? 0.6 : 1) * ground * back * (b.order.dig && b.order.kind === "hold" ? 0.8 : 1) * (b.shaken > 0 ? 1.4 : 1) * (a.kind === "bow" ? command.volley(a.attrs) * (melee ? 0.6 : 0.95) : command.attack(a.attrs));
+        const k = pow * (m > 0 ? T.up : m < 0 ? T.down : 1) * (melee && a.order.target && a.order.target !== b.id ? T.spill : 1) * ground * back * (b.order.dig && b.order.kind === "hold" ? 0.8 : 1) * (b.shaken > 0 ? 1.4 : 1) * (a.kind === "bow" ? command.volley(a.attrs) * (melee ? 0.6 : 0.95) : command.attack(a.attrs));
         const n = a.men * 0.0115 * k * dt * (0.8 + rng() * 0.4);
         hurt(b, n, a); b.hitAt = s.t; if (m > 0) b.badHurt += n;
         if (melee) { a.engaged = b.engaged = 1; } else { a.facing = Math.atan2(b.y - a.y, b.x - a.x); a.engaged = Math.max(a.engaged, 0.1); }
@@ -344,6 +347,15 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
   else if (s.def.hold && s.t >= s.def.hold) s.over = "won";
   else if (s.def.attack && s.t >= attackLimit(s.def)) s.over = "lost";
 }
+/** simple: companies shuffle apart, so none stand on top of each other and you can see who is fighting whom. */
+function elbowRoom(s: ArmyState, dt: number): void {
+  const cos = live(s);
+  cos.forEach((a, i) => { for (const b of cos.slice(i + 1)) {
+    const want = a.side === b.side ? T.room : T.foe, d = dist(a, b); if (d >= want) continue;
+    const ang = d > 0.05 ? Math.atan2(b.y - a.y, b.x - a.x) : i, by = Math.min((want - d) / 2, dt * 0.8);
+    for (const [c, k] of [[a, -1], [b, 1]] as const) { const x = c.x + Math.cos(ang) * by * k, y = c.y + Math.sin(ang) * by * k; if (TER[terrainAt(s, x, c.y)].pass) c.x = x; if (TER[terrainAt(s, c.x, y)].pass) c.y = y; }
+  } });
+}
 /** simple: who does what without being told, and who marches on next. */
 function sensible(s: ArmyState, dt: number): void {
   s.ready = Math.max(0, s.ready - dt); s.power = Math.max(0, s.power - dt);
@@ -365,7 +377,7 @@ function sensible(s: ArmyState, dt: number): void {
     s.waiting.splice(s.waiting.indexOf(next), 1); s.cos.push(next); s.nextIn[side] = 4;
     const y = side === "ours" ? 0.8 : H - 0.8; let x = side === "ours" ? s.def.ours[0].at[0] : s.def.terrain[0].length / 2;
     for (let k = 0; k < 40; k++) { const q = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (TER[terrainAt(s, q, y)].pass && !live(s).some((o) => Math.hypot(o.x - q, o.y - y) < 1.6)) { x = q; break; } }
-    next.x = x; next.y = y; s.log.push(side === "ours" ? `${next.name} march on to help!` : `Here come more: ${next.name}!`);
+    next.x = x; next.y = y; s.log.push(side === "ours" ? `${next.name} march on to help!` : `Here come more: ${next.name.replace(/^More /, "")}!`);
   }
 }
 /** simple: seconds till the day is over, when whoever is doing better wins. */
