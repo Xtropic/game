@@ -15529,6 +15529,20 @@
    "name": "The capstan"
   },
   {
+   "id": "countess-chairs",
+   "map": "gl-gc-deck",
+   "x": 9,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Five tiny deckchairs, all facing the beach. The one in the middle is worn quite thin. The other four have never been sat in."
+    }
+   ],
+   "name": "Tiny deckchairs"
+  },
+  {
    "id": "countess-bell",
    "map": "gl-gc-deck",
    "x": 22,

@@ -25,6 +25,19 @@ LEVEL = {"atLeast": {"gc.lean": 1}, "below": {"gc.lean": 2}}
 OFF_LEFT, OFF_RIGHT = {"atLeast": {"gc.lean": 1}}, {"below": {"gc.lean": 2}}  # not leaning left; not leaning right
 
 
+def lining(m, tones):
+    """The ship's own timbers, plank by plank, wherever a map inside her has no floor (and never over the face of a wall)."""
+    import random
+    r = random.Random(7); solid = lambda x, y: m.g[min(max(y, 0), m.h - 1)][min(max(x, 0), m.w - 1)] == "R"; ok = lambda x, y: all(solid(x + i, y + j) for i in (-1, 0, 1) for j in range(-1, 4)); out = []
+    for y in range(-2, m.h + 2):
+        x = -3 - r.randint(0, 2)
+        while x < m.w + 3:
+            n = next((n for n in (r.choice((4, 4, 3)), 3, 2) if all(ok(x + i, y) for i in range(n))), 0)
+            if n: out.append([f"made/lining{n}:{r.choice(tones)}", x, y, n])
+            x += n or 1
+    m.look["decals"][:0] = out
+
+
 def build(A):
     G = A.G; S, sett, toast, iff, choose, opt, say, fade, goto = (G[k] for k in ("S", "sett", "toast", "iff", "choose", "opt", "say", "fade", "goto")); L = lambda *t: A.lines(None, list(t))
     A.place("countess", "The Groaning Countess", land="tidewhistle", region="tide", music="gl-countess"); A.opens = "g41"; A.first = {"stage": "g41", "glStar": True, "glKind": True, "chair.nan": True}
@@ -53,8 +66,8 @@ def build(A):
     m.items.append(dict(pic="made/hull", x=17.6, y=12, w=26, dy=-.35)); m.items.append(dict(pic="made/ropeladderlow", x=29.5, y=13, w=1.1, dy=0, when=RIGHT)); m.items.append(dict(pic="made/ropeladderhigh", x=29.5, y=10, w=1.1, dy=0, when=OFF_RIGHT))
     tip("winch", m, 26, 17, [0, 2], "A big iron winch", ["*A winch on the beach, with a rope as thick as Lee's arm. It goes all the way up to the top of the ship's mast.", "L:If I wind it in, it'll pull the top of her this way. The whole ship will lean!", "*Lee winds. Charlee helps, by barking."], pic="made/winch")
     A.rest(m, 8, 20, "*A driftwood fire, with something orange bubbling in a pot. Lee and Charlee warm their toes and their paws. It's marmalade.")
-    for x, y, c in ((21, 21, "ff7a8c"), (23, 15, "ffb04a"), (39, 24, "c07ae0"), (4, 24, "ff7a8c"), (15, 10, "ffb04a"), (43, 15, "ff7a8c"), (20, 24, "c07ae0"), (5, 11, "ff7a8c")): m.items.append(dict(pic="made/coral:" + c, x=x, y=y, w=2.4, dy=.2))
-    for x, y in ((6, 15), (15, 21), (36, 21), (38, 16), (12, 9)): m.prop("made/palm", x - .8, y, 2.8, solid=0); m._cover(x, y, x, y, "L")
+    for x, y, c in ((21, 21, "ff7a8c"), (22, 14, "ffb04a"), (39, 24, "c07ae0"), (4, 24, "ff7a8c"), (15, 10, "ffb04a"), (43, 15, "ff7a8c"), (20, 24, "c07ae0"), (5, 11, "ff7a8c")): m.items.append(dict(pic="made/coral:" + c, x=x, y=y, w=2.4, dy=.2))
+    for x, y in ((6, 15), (15, 21), (36, 21), (38, 16), (12, 9)): m.items.append(dict(pic="made/palm", x=x - .8, y=y, w=2.8, dy=.1, hang=True)); m._cover(x, y, x, y, "L")
     m.prop("made/crates", 34, 16, 2, solid=2); m.prop("made/barrels", 23, 18, 1.8, solid=1); m.prop("made/crewtents", 11, 16, 4.4, solid=4)
     ask = ["*A small crab in a large boot is standing on a box. He salutes. He uses the wrong claw, notices, and does it again.", "HALT! Who goes there? Is it pirates? If it's pirates, please come back tomorrow, we're not ready.", "L:I'm Lee. This is Charlee. We're not pirates.",
            "Bosun Bootle, of the good ship Groaning Countess! That's her. She's a bit stuck. She's been a bit stuck for eleven years.", "L:What are you all doing on the beach?", "Waiting, sir! There was a storm. The Captain looked at us, and he said, \"GO. That's an ORDER.\" So we went.", "And every night since then, we hear him.", "*Everybody on the beach goes quiet. Out on the ship, something knocks. Knock, knock... knock.",
@@ -78,8 +91,11 @@ def build(A):
     slide(m, [8, 12, 10, 13], LEFT); slide(m, [30, 12, 32, 13], RIGHT); slide(m, [14, 5, 15, 11], LEFT, "made/cargotall"); slide(m, [26, 5, 27, 11], RIGHT, "made/cargotall")
     first = ["*A capstan: a great wooden wheel on its side. Lee leans on a bar. Under the deck, something very heavy starts to roll.", "L:It moves the ballast! That's the heavy stuff at the bottom of a ship. Put it on one side, and she leans that way.", "*Every single thing on the deck that isn't tied down goes for a slide. So does Charlee."]
     tip("cap1", m, 20, 17, [0, 2], "The capstan", first); tip("cap2", m, 20, 9, [0, 2], "The capstan"); tip("cap3", m, 6, 10, [0, 2], "The capstan"); tip("cap4", m, 35, 10, [0, 2], "The capstan")
-    for x, y in ((12, 17), (30, 17)): m._cover(x, y, x, y, "L"); m.items.append(dict(pic="made/mast", x=x - 4, y=y, w=9, dy=.1))
-    m.prop("made/crates", 34, 19, 2, solid=2); m.prop("made/barrels", 5, 18, 1.8, solid=1); m.prop("made/ropecoil", 25, 19, 1.2, solid=1); m.prop("made/ropecoil", 9, 8, 1.2, solid=1); m.prop("made/shipbell", 22, 7, 1.4, solid=1); m.prop("made/orangebox", 31, 8, 2, solid=2); [m.items.append(dict(pic="made/shiprail", x=x, y=y, w=6.1, dy=-.05, hang=y > 10)) for y in (5, 22) for x in (3, 9, 15, 21.0 if y == 5 else 23, 27 if y == 5 else 29, 33)]
+    for x, y in ((12, 17), (30, 17)): m._cover(x, y, x, y, "L"); m.items.append(dict(pic="made/mast", x=x - 4, y=y, w=9, dy=.1, hang=True))
+    m.prop("made/crates", 34, 19, 2, solid=2); m.prop("made/barrels", 5, 18, 1.8, solid=1); m.prop("made/ropecoil", 25, 19, 1.2, solid=1); m.prop("made/ropecoil", 9, 8, 1.2, solid=1); m.prop("made/shipbell", 22, 7, 1.4, solid=1); m.prop("made/orangebox", 31, 8, 2, solid=2); [m.items.append(dict(pic="made/shiprail", x=x, y=y, w=6.1, dy=-.05, hang=y > 10)) for y in (5, 22) for x in ((3, 9, 15, 21, 27, 32.9) if y == 5 else (3, 9, 13.9, 23, 29, 32.9))]
+    m.look["decals"] += [["made/compassrose", 14, 15.6, 5], ["made/fallenoranges", 32.5, 9.4, 1.3], ["made/fallenoranges", 29.4, 9, 1.1], ["made/fallenoranges", 13, 19.4, 1.1], ["made/starfish", 27.5, 20.5, .7], ["made/shellbits", 4, 15.2, 1]]; m.items.append(dict(pic="made/sockline", x=22.4, y=14, w=8, dy=.15, hang=True)); m._cover(22, 14, 22, 14, "L"); m._cover(30, 14, 30, 14, "L")
+    for i, c in enumerate(("e8584e", "3f8fd0", "f0b83c", "58b070", "c07ae0")): m.prop("made/deckchair:" + c, 7 + i * 1.0, 20, .95, solid=0); m._cover(7 + i, 20, 7 + i, 20, "L")
+    m.prop("made/mopbucket", 17, 8, 1.3, solid=1); m.prop("made/barrels", 11, 10, 1.7, solid=1); m.prop("made/mopbucket", 36, 15, 1.3, solid=1); A.thing("chairs", DK, 9, 20, "Tiny deckchairs", ["*Five tiny deckchairs, all facing the beach. The one in the middle is worn quite thin. The other four have never been sat in."])
     A.thing("bell", DK, 22, 7, "The ship's bell", ["*THE GROANING COUNTESS, it says, all round the rim.", "L:Why's she called Groaning?", "*The ship says, very slowly and very loudly: \"Grrrooooooaaan.\"", "L:Oh. It's the wood! All those planks, rubbing on each other when she moves."])
     A.thing("box", DK, 31, 8, "A box of oranges", ["*Wrinkled as walnuts. The label says: ONE A DAY. NO EXCUSES. CAPT. CLAMP.", "L:Sailors used to get really ill, with scurvy. Then they found out that oranges and lemons stop it. It's the vitamin C.", "*Charlee tries one. Charlee will never be the same."])
     fight1 = A.fight("parrots", "The parrots who run the ship", [dict(name="Bossy parrot", look="gl-bossparrot", skills=["peck", "c.gust"], hp=42, level=9), dict(name="Bossier parrot", look="gl-bossparrot", skills=["peck", "c.gust"], hp=42, level=9), dict(name="Bossiest parrot", look="gl-bossparrot", skills=["peck", "c.boom"], hp=60, level=9, back=True)], ["Parrots! They think they're in charge.", "They're light. What happens if you launch one?"], "The parrots go off in a huff", "WALK THE PLANK! WALK THE PLANK!", backdrop="lagoon", kit="gl-spar6", grown=LATER, late=5)
@@ -94,9 +110,9 @@ def build(A):
     # ================================================================ 3. The Rigging
     m = A.outside(RG, "The Rigging", 42, 30, (8, 23), style="high", grade={"plank": [[236, 196, 140], .6, 1.16], "cloud": [[86, 186, 214], .9, .86]}); m.art["cliff"] = 0  # looking down on the lagoon from the top of the masts
     m.look["decals"].append(["made/deckbelow", 9, 9, 22])
-    for b in ((4, 21, 12, 25), (18, 19, 25, 24), (30, 15, 37, 20), (18, 5, 25, 10), (26, 8, 34, 9), (4, 6, 10, 10)): m.fill(*b, "_"); m.look["decals"].append(["made/mastdown" + (":2" if b[0] == 4 and b[1] == 21 else ""), b[0], b[3] + 1, b[2] - b[0] + 1])
+    for b in ((4, 21, 12, 25), (18, 19, 25, 24), (30, 15, 37, 20), (18, 5, 25, 10), (26, 8, 34, 9), (4, 6, 10, 10)): m.fill(*b, "_"); m.look["decals"].append(["made/mastdown" + (":2" if b[0] == 4 and b[1] == 21 else ":3" if b[0] == 26 else ""), b[0], b[3] + 1, b[2] - b[0] + 1])
     span(m, [13, 22, 17, 23], LEFT, "made/yard"); span(m, [26, 19, 29, 20], RIGHT, "made/yard"); span(m, [31, 10, 33, 14], LEVEL, "made/net"); span(m, [6, 11, 8, 20], RIGHT, "made/netlong")
-    for x, y, w, c in ((13, 8, 9, "e8584e"), (1, 20, 9, "3f8fd0"), (27, 27, 9, "f0b83c")): m.items.append(dict(pic="made/bigsail:" + c, x=x, y=y + 2, w=w, dy=0, hang=True))
+    for x, y, w, c in ((11, 7, 7, "e8584e"), (10.6, 17, 7, "3f8fd0"), (26.2, 26, 7, "f0b83c")): m.items.append(dict(pic="made/bigsail:" + c, x=x, y=y + 2, w=w, dy=0, hang=True))
     sailtalk = ["*Lee hauls on a rope. Over his head, an enormous striped sail swings round and goes WHUMP.", "L:The wind pushes on the sail, and the sail's up high, so it pushes the whole ship over. Haul it the other way, and she'll lean the other way!"]
     tip("sail1", m, 6, 23, [0, 2], "A sail rope", sailtalk, pic="made/sailrope"); tip("sail2", m, 22, 22, [0, 2], "A sail rope", pic="made/sailrope"); tip("sail5", m, 5, 8, [0, 2], "A sail rope", pic="made/sailrope")
     three = ["*Two ropes here, one for each side.", "L:If I pull them both the same, she'll sit up STRAIGHT. Left, right... or level!"]; tip("sail3", m, 35, 18, [0, 1, 2], "Two sail ropes", three, pic="made/sailrope"); tip("sail4", m, 23, 7, [0, 1, 2], "Two sail ropes", pic="made/sailrope")
@@ -127,7 +143,7 @@ def build(A):
     A.find("orangehat", GD, 27, 16, ["*Half an orange, dried hard as wood, with a bit of string to go under your chin. Somebody small has worn this. Somebody small was very proud of it."], "hat.halforange", name="Half an orange"); A.find("mudcoins", GD, 32, 12, ["*Something shiny in the mud. Coins, and a brass button with an anchor on it."], 50); A.find("ledgesalve", GD, 6, 19, ["*Tucked in the roots: a honey salve, and a note. FOR SCRAPED CLAWS."], "salve")
     A.door(m, [(18, 29), (19, 29), (20, 29), (21, 29)], (DK, 8, 8), "down"); m.fill(18, 28, 21, 28, ","); A.door(m, [(1, 15), (1, 16), (1, 17)], (BL, 40, 16), "left", do=[iff({"not": Q(5)}, [sett(**{Q(5): True})])])
     for w, t, at in (({"flag": [Q(1), F("untied")], **LEFT}, "The raft is floating! Walk across it.", (10, 16)), ({"flag": [Q(1), F("untied")]}, "The raft's loose, but it's lying on the bottom. What would make it float?", (19, 18)), ({"flag": [Q(1), F("hook")]}, "Got the boathook. Undo the raft, on the left.", (12, 21)), ({"flag": Q(1), **RIGHT}, "The water's all on the right. Something tall is sticking up out of it...", (19, 18)), ({"flag": Q(1)}, "There's a door on the far left, over the water. Find a way to use that raft.", (12, 21))): A.aim(m, {**w, "not": F("done")}, t, at)
-    sky(m, ",", "sand", [[158, 100, 62], .95, .92]); dress(A, m, 80, 35, ("made/hullplank", 3.4, 3), ("made/hullplank:2", 3.0, 2), on="R"); [m.look["decals"].append(["made/sunpatch", x, y, 5]) for x, y in ((15, 12), (30, 13), (3, 14), (21, 20))]; dress(A, m, 60, 34, ("made/flowers:ffffff", 1.1, 4), ("made/fallenoranges", 1, 4), ("made/fern", 1.2, 4), ("made/flowers:ffb04a", 1.1, 2))
+    sky(m, ",", "sand", [[158, 100, 62], .95, .92]); lining(m, "12"); [m.look["decals"].append(["made/sunpatch", x, y, 5]) for x, y in ((15, 12), (30, 13), (3, 14), (21, 20))]; dress(A, m, 60, 34, ("made/flowers:ffffff", 1.1, 4), ("made/fallenoranges", 1, 4), ("made/fern", 1.2, 4), ("made/flowers:ffb04a", 1.1, 2))
 
     # ================================================================ 5. The Ballroom, and the Captain's Gallery
     m = A.cave(BL, "The Ballroom", 46, 30, (40, 16), dark=None, open=True, face="a83a4e", top="7a2438", tall=3.0, grade={"plank": [[236, 184, 116], .6, 1.14]})
@@ -168,7 +184,8 @@ def build(A):
     A.door(m, [(44, 15), (44, 16), (44, 17)], (GD, 3, 16), "right")
     for w, t, at in (({"flag": [Q(1), F("knocked")]}, "Tell Bosun Bootle what the Captain was really saying!", (15, 19)), ({"flag": [Q(1), F("beat")]}, "The Captain won't listen. Is there something he WOULD know, if he heard it?", (6, 14)), ({"flag": [Q(1), F("home")]}, "The golden doors are open. Something in there is knocking.", (12, 16)), ({"flag": Q(1)}, "Roll the brass globe home, by leaning the ship. Follow the groove in the floor!", (28, 22))): A.aim(m, {**w, "not": F("done")}, t, at)
     m.resets += [F("globe")]  # the globe rolls back to its start while nobody is looking
-    sky(m, "_", "sand", [[150, 52, 74], .92, .95]); dress(A, m, 80, 36, ("made/hullplank:3", 3.4, 3), ("made/hullplank:3", 2.8, 2), on="R")
+    sky(m, "_", "sand", [[150, 52, 74], .92, .95]); lining(m, "34"); m.look["decals"] += [["made/rug", 3, 14.6, 8.4], ["made/rug:3f8f7a", 25.4, 20.6, 6]]
+    m.items += [dict(pic="made/bunting", x=x, y=6, w=8, dy=.2, hang=True, when={"flag": F("done")}) for x in (16, 24.5, 33)] + [dict(pic="made/bunting", x=3, y=9, w=8, dy=0, hang=True, when={"flag": F("done")})]
 
     for sp, fam, nm, tem, look in (("saltwarden", "brineback", "Boot crab", "proud", "gl-bootcrab"), ("courier-mistwing", "mistwing", "Bossy parrot", "bold", "gl-bossparrot"), ("canal-wadeskin", "wadeskin", "Coral newt", "gentle", "gl-coralnewt")): critters.KINDS[sp] = critters.K(sp, fam, nm, "", tem); critters.OWN[sp] = look
     A.quests.append(dict(id="countess", name="Knock, knock... knock", giver=B, steps=["Lean the ship towards the beach, and climb aboard.", "Get across the Sunny Deck.", "Find the hatch handle, up in the Rigging.", "Cross the Orange Garden.", "Roll the globe home, and talk to the Captain."])); A.where = {"countess": ("Bosun Bootle", LG)}

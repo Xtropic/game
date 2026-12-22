@@ -69,6 +69,7 @@ def ropeladderlow(im, d, k, _="1"): _ladder(im, k, 5.9)
 def ropeladderhigh(im, d, k, _="1"): _ladder(im, k, 2.5)
 @thing(2.8, 3.8)
 def palm(im, d, k, _="1"):
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((.85 * k, 3.45 * k, 2.1 * k, 3.8 * k), fill=(40, 30, 30, 105)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .07)))
     P = [(1.4 + .35 * math.sin(t * 2.2), 3.7 - 2.6 * t) for t in np.linspace(0, 1, 14)]
     for a, b, i in zip(P, P[1:], range(20)): bar(im, a, b, .3 - .008 * i, (186, 138, 88) if i % 2 else (164, 116, 70), k)
     x, y = P[-1]
@@ -82,6 +83,37 @@ def deckbelow(im, d, k, _="1"):  # the ship's own deck, a long way down
     q.rectangle((4 * k, 6 * k, 16 * k, 7 * k), fill=(244, 230, 204, 210)); [q.ellipse(((x - .4) * k, 6.1 * k, (x + .4) * k, 6.9 * k), fill=(120, 80, 56, 170)) for x in (7, 13)]; im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .05)))
 @thing(3.4, .8)
 def hullplank(im, d, k, n="1"): box(im, .04, .06, 3.36, .72, {"1": (150, 96, 60), "2": (134, 84, 52), "3": (150, 62, 74)}[n], k, .04, .85, 1.12); [disc(im, x, .39, .05, (84, 60, 48), k) for x in (.2, 3.2)]; q = ImageDraw.Draw(im); [q.line((.3 * k, y * k, 3.0 * k, (y + .03) * k), fill=(112, 70, 44), width=5) for y in (.27, .5)]
+def _lining(im, k, w, n): c = {"1": (150, 96, 60), "2": (138, 86, 54), "3": (150, 58, 72), "4": (136, 50, 66)}[n]; box(im, .01, .01, w - .01, .99, c, k, .03, .86, 1.1); q = ImageDraw.Draw(im); [q.line((.2 * k, y * k, (w - .25) * k, (y + .03) * k), fill=tuple(int(v * .84) for v in c), width=4) for y in (.3, .66)]; [disc(im, x, y, .045, (96, 62, 48), k) for x in (.16, w - .16) for y in (.25, .75)]
+@thing(4, 1)
+def lining4(im, d, k, n="1"): _lining(im, k, 4, n)
+@thing(3, 1)
+def lining3(im, d, k, n="1"): _lining(im, k, 3, n)
+@thing(2, 1)
+def lining2(im, d, k, n="1"): _lining(im, k, 2, n)
+@thing(5, 4)
+def compassrose(im, d, k, _="1"):  # painted on the deck, a bit worn
+    q = ImageDraw.Draw(im); q.ellipse((.5 * k, .1 * k, 4.5 * k, 3.9 * k), outline=(62, 104, 146, 210), width=int(.12 * k)); q.ellipse((.8 * k, .38 * k, 4.2 * k, 3.62 * k), outline=(196, 74, 62, 200), width=int(.06 * k))
+    for i in range(8):
+        a = i * math.pi / 4; r = (1.75, 1.0)[i % 2]; P = lambda t, z: ((2.5 + math.cos(t) * z) * k, (2 + math.sin(t) * z * .95) * k); q.polygon([P(a, r), P(a + .4, .42), (2.5 * k, 2 * k)], fill=(196, 74, 62, 215) if i % 2 == 0 else (62, 104, 146, 205)); q.polygon([P(a, r), P(a - .4, .42), (2.5 * k, 2 * k)], fill=(250, 240, 214, 215))
+@thing(8, 2.8)
+def sockline(im, d, k, _="1"):  # forty single socks, drying
+    for x in (.15, 7.85): bar(im, (x, 2.75), (x, .3), .14, WOOD, k)
+    dip = lambda x: .45 + .35 * math.sin((x - .15) / 7.7 * math.pi); rope(im, [(x, dip(x)) for x in np.linspace(.15, 7.85, 20)], k, .05)
+    for i, c in enumerate(((232, 88, 78), (64, 146, 208), (240, 184, 60), (92, 176, 112), (196, 122, 224), (244, 146, 70), (250, 240, 220), (232, 88, 78), (64, 146, 208), (92, 176, 112))): x = .7 + i * .72; y = dip(x); poly(im, [(x - .13, y), (x + .13, y), (x + .13, y + .55), (x + .36, y + .68), (x + .3, y + .88), (x - .06, y + .86), (x - .13, y + .7)], c, k, .85, 1.15, 3); bar(im, (x - .13, y + .14), (x + .13, y + .14), .08, (250, 246, 232), k)
+@thing(1, 1.1)
+def deckchair(im, d, k, col="e8584e"): c = rgbof(col); [bar(im, a, b, .08, PALE, k) for a, b in (((.12, 1.02), (.8, .2)), ((.2, .55), (.88, 1.02)))]; [poly(im, [(x, .2), (x + .13, .2), (x + .06, .82), (x - .07, .82)], c if i % 2 else (252, 246, 230), k, .85, 1.1, 2) for i, x in enumerate((.28, .4, .52, .64))]
+@thing(1.4, 1.4)
+def mopbucket(im, d, k, _="1"): bar(im, (.5, .8), (1.2, .06), .09, PALE, k); poly(im, [(.15, .6), (.95, .6), (.85, 1.3), (.25, 1.3)], (96, 164, 190), k); disc(im, .55, .6, .4, (190, 232, 244), k, .12); [disc(im, x, .52, .09, (250, 252, 255), k) for x in (.35, .55, .72)]
+@thing(8, 5)
+def rug(im, d, k, col="3f6fb0"):
+    c = rgbof(col); q = ImageDraw.Draw(im)
+    for r, f in ((0, (92, 40, 52)), (.1, GOLD), (.32, c), (.75, CREAM), (.9, c), (1.5, GOLD), (1.62, (176, 58, 72))): q.ellipse(((.1 + r) * k, (.1 + r * .8) * k, (7.9 - r) * k, (4.9 - r * .8) * k), fill=f)
+    for i in range(20): a = i * math.pi / 10; x, y = 4 + 3.32 * math.cos(a), 2.5 + 1.98 * math.sin(a); q.ellipse(((x - .1) * k, (y - .1) * k, (x + .1) * k, (y + .1) * k), fill=(252, 232, 160))
+    P = [(4 + (1.7 if i % 2 == 0 else .8) * math.cos(i * math.pi / 8), 2.5 + (1.05 if i % 2 == 0 else .5) * math.sin(i * math.pi / 8)) for i in range(16)]; q.polygon([(x * k, y * k) for x, y in P], fill=GOLD, outline=INK)
+@thing(9, 1.6)
+def bunting(im, d, k, _="1"):
+    dip = lambda x: .1 + .6 * math.sin(x / 9 * math.pi); rope(im, [(x, dip(x)) for x in np.linspace(.05, 8.95, 24)], k, .05)
+    for i in range(12): x = .4 + i * .72; y = dip(x + .25); poly(im, [(x, y), (x + .5, y), (x + .25, y + .62)], [(232, 88, 78), (64, 146, 208), (240, 184, 60), (92, 176, 112)][i % 4], k, .85, 1.12, 3)
 @thing(5, 4)
 def sunpatch(im, d, k, _="1"): g = Image.new("RGBA", im.size, (255, 248, 200, 0)); ImageDraw.Draw(g).polygon([(1 * k, .4 * k), (4.4 * k, .2 * k), (3.9 * k, 3.5 * k), (.5 * k, 3.7 * k)], fill=(255, 248, 200, 74)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .22)))
 @thing(4.4, 2)
@@ -95,7 +127,7 @@ def deckhouse(im, d, k, _="1"): _house(im, k, 5.8)
 def deckhouselong(im, d, k, _="1"): _house(im, k, 9.7)
 @thing(9, 9)
 def mast(im, d, k, _="1"):
-    bar(im, (4.5, 8.95), (4.5, .3), .46, WOOD, k); w = 3.9
+    bar(im, (4.5, 8.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 8.65 * k, 5.4 * k, 8.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))
     for i in range(8): x0, x1 = .6 + i * w / 4, .6 + (i + 1) * w / 4; poly(im, [(x0, 1.1), (x1, 1.1), (x1, 1.75 + .12 * math.sin(i * 1.9)), (x0, 1.75 + .12 * math.sin((i - 1) * 1.9))], (232, 88, 78) if i % 2 else (252, 246, 230), k, .82, 1.1)
     bar(im, (.3, 1.0), (8.7, 1.0), .24, WOOD, k); bar(im, (4.5, 1.2), (4.5, .3), .4, WOOD, k); disc(im, 4.5, .28, .22, GOLD, k); [rope(im, [(4.5 + s * 3.9, 1.1), (4.5 + s * .5, 8.4)], k, .04) for s in (-1, 1)]
 def _fade(im, k, y0, y1): a = np.asarray(im).astype(np.float32).copy(); h = a.shape[0]; t = np.clip(1 - (np.arange(h) / k - y0) / (y1 - y0), 0, 1); a[..., 3] *= t[:, None]; im.paste(Image.fromarray(a.astype(np.uint8), "RGBA"))
@@ -104,6 +136,7 @@ def mastdown(im, d, k, n="1"):  # what holds a platform up: a thick edge, two br
     poly(im, [(4.05, .2), (4.95, .2), (4.72, 7.9), (4.28, 7.9)], WOOD, k, .6, 1.2); [bar(im, (x, .5), (4.5 + s_ * .2, 3.1), .3, (150, 100, 62), k) for x, s_ in ((1.0, -1), (8.0, 1))]
     for y in (3.0, 3.35, 5.2): bar(im, (4.0, y), (5.0, y), .14, (214, 182, 126), k)
     _fade(im, k, 2.6, 7.6); box(im, .03, 0, 8.97, .5, (168, 114, 70), k, .04)
+    if n == "3": _fade(im, k, 2.2, 4.6)
     if n == "2": a = np.asarray(im).copy(); a[:int(1.02 * k), int(3.95 * k):int(5.95 * k), 3] = 0; im.paste(Image.fromarray(a, "RGBA"))
 @thing(9, 9)
 def bigsail(im, d, k, col="e8584e"):

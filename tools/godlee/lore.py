@@ -44,6 +44,12 @@ FAMILIES = {
 }
 
 KINDS = {  # the wild kinds Lee can find (tools/godlee/critters.py KINDS)
+    "mine-gloamer": "A soft gold moth from the Hurtlestone Mine. It sleeps in old lamps, and wakes up if you ask it nicely.",
+    "coin-delver": "A beetle as bright as a new penny. It polishes itself all day, and is very hard to argue with.",
+    "crystal-brineback": "A crab with crystals growing all over its shell. It sits very still among real ones, and thinks nobody has noticed.",
+    "saltwarden": "A small crab who lives in a large boot, and keeps it beautifully polished. Boot crabs love orders, marching, and marmalade.",
+    "courier-mistwing": "A loud pink puffwing from the Groaning Countess. It copies whatever it hears the most, so be careful what you say near one.",
+    "canal-wadeskin": "A pink hopper of the warm lagoons. It takes one bath a day, and the bath lasts all day.",
     "reedcat": "The thornpup of the meadows: quick, brave and a little bit grumpy until it knows you.",
     "market-reedcat": "A golden thornpup that grew up in town. It knows every market stall, and which baker drops the most crumbs.",
     "fog-reedcat": "A pale thornpup of the cold moors, so quiet in the fog that you only see it when it wants to be seen.",
