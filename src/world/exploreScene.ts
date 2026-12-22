@@ -29,7 +29,7 @@ import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
 import { MAPS } from "./content";
-import { Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slippery, statesOn } from "./adventure";
+import { Aurora, Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slideTo, slippery, statesOn } from "./adventure";
 import { Winds } from "./wind";
 
 /** Where a town's map stands on the world map (its place there shares the map's id, less any "town-"), for its 3D surroundings. */
@@ -143,14 +143,17 @@ export class ExploreScene implements Scene, StoryHost {
   private paintedAt = 0;
   /** An adventure place's water and dark, drawn over the painted ground (src/world/adventure.ts). */
   private floods = new Floods();
+  private aurora = new Aurora();
   /** Wind you can see, and the blanket it carries Lee on (src/world/wind.ts). */
   private winds = new Winds(); private windMap = "";
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
-  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
+  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; even?: boolean; done: () => void } | null = null;
   private shoving = 0;
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
   private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; sprite?: Sprite; clack: number; done: () => void } | null = null;
   private eye: { x: number; y: number; back: boolean } | null = null;
+  /** After each slide on the ice, a breath before the next; which way the last one went; and when he last bumped. */
+  private iceRest = 0; private iceAcross = false; private iceBump = 0;
   /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
   private front: Map<string, number> | null = null;
   private people = new Container();
@@ -226,7 +229,7 @@ export class ExploreScene implements Scene, StoryHost {
     // God Lee's painted maps are high-definition art, so the zoom needn't be a whole number: show about 9 tiles
     // of height in landscape and about 7 tiles of width in portrait, so Lee stays big on a phone as well as a TV.
     if (GODLEE && !this.map?.file.world) {
-      const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : 9) * TILE)); // a phone on its side: closer still
+      const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : 9) * TILE)) / (this.map?.file.wide ?? 1); // a phone on its side: closer still
       // never any dead space past a place's edges (Mathew 2026-12-11): a small room is zoomed until it fills the screen
       const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 };
       return m ? Math.max(z, w / (m.width * TILE + 2 * ap.x), h / (m.height * TILE + 2 * ap.y)) : z;
@@ -266,7 +269,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.runner = new StoryRunner(this.story, this);
     if (!this.flags.stage) this.beginStory();
     this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.people, this.floods.over, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
-    this.view.addChild(this.world, this.hud);
+    this.view.addChild(this.world, this.aurora.view, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
     this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
     this.hud.addChild(this.joins.view); // a new friend's card shows over the ledger too (a baby born in the pens)
@@ -1482,7 +1485,25 @@ export class ExploreScene implements Scene, StoryHost {
     this.shoving += dt; if (this.shoving < 0.18) return;
     this.shoving = 0; const dx = Math.sign(ax), dy = Math.sign(ay), to = pushTo(this.map, (x, y) => this.shown.some(({ a }) => a !== s.a && a.x === x && a.y === y), s.a.x, s.a.y, dx, dy);
     if (!to) { sfx.bump(); this.shoving = -0.4; return; }
-    sfx.bump(); this.glide = { t: 0, dur: 0.26, arc: 0, who: [{ o: p, x: p.x, y: p.y, dx: s.a.x * TILE + 2 - p.x, dy: s.a.y * TILE - 2 - p.y }, { o: s.sprite, x: s.sprite.x, y: s.sprite.y }], dx: dx * TILE, dy: dy * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
+    const alone = this.map.kindAt(s.a.x + dx, s.a.y + dy) === "ice", far = Math.abs(to[0] - s.a.x) + Math.abs(to[1] - s.a.y); // on ice it shoots off by itself
+    sfx.bump(); this.glide = { t: 0, dur: alone ? 0.1 + far * 0.09 : 0.26, arc: 0, even: alone, who: [...(alone ? [] : [{ o: p, x: p.x, y: p.y, dx: s.a.x * TILE + 2 - p.x, dy: s.a.y * TILE - 2 - p.y }]), { o: s.sprite, x: s.sprite.x, y: s.sprite.y }], dx: dx * (alone ? far : 1) * TILE, dy: dy * (alone ? far : 1) * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
+  }
+  /** Sets Lee sliding from ice tile x, y (he is on it, or has just stepped onto it), to come to rest exactly on a tile. */
+  private iceSlide(x: number, y: number, dx: number, dy: number): boolean {
+    const p = this.player, [tx, ty] = slideTo(this.map, (u, v) => this.shown.some(({ a }) => !a.pickup && a.x === u && a.y === v), x, y, dx, dy), gx = tx * TILE + 2 - p.x, gy = ty * TILE - 2 - p.y, far = Math.hypot(gx, gy);
+    if (far < 1) return false;
+    if (far > TILE) sfx.swing();
+    this.iceAcross = dx !== 0; this.shoving = 0;
+    this.glide = { t: 0, dur: Math.max(0.06, far / 150), arc: 0, even: true, who: [{ o: p, x: p.x, y: p.y }], dx: gx, dy: gy, ride: false, done: () => { this.iceRest = 0.09; this.lastTile = ""; this.arrived(); } };
+    return true;
+  }
+  /** Standing on ice: a push off in one of four directions. */
+  private onIce(ax: number, ay: number, dt: number): void {
+    this.iceBump -= dt; if ((this.iceRest -= dt) > 0) return;
+    const [tx, ty] = this.feetTile(), ways: [number, number][] = [[Math.sign(ax), 0], [0, Math.sign(ay)]]; if (this.iceAcross) ways.reverse(); // both keys held: the one he isn't already going
+    for (const [dx, dy] of ways) if ((dx || dy) && this.iceSlide(tx, ty, dx, dy)) { this.player.facing = dx ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up"; return; }
+    if (!ax !== !ay) this.shove(ax, ay, dt);
+    if (this.iceBump <= 0 && !this.glide) { sfx.bump(); this.iceBump = 0.5; }
   }
   private seen = { x: 0, y: 0, t: 0 };
   /** Where the camera looks: at Lee, or at a cart he has sent off by itself, sliding there and back rather than jumping. */
@@ -1516,7 +1537,7 @@ export class ExploreScene implements Scene, StoryHost {
     r.done();
   }
   private glideOn(dt: number): void {
-    const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
+    const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride || g.even ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
     for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
     if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
@@ -1633,6 +1654,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.player.moving = a.x !== 0 || a.y !== 0;
     if (!this.player.moving) return;
     if (a.x) this.player.facing = a.x > 0 ? "right" : "left"; else this.player.facing = a.y > 0 ? "down" : "up";
+    const [ix, iy] = this.feetTile(); if (this.map.kindAt(ix, iy) === "ice") { this.player.moving = false; this.onIce(a.x, a.y, dt); return; }
     const len = Math.hypot(a.x, a.y), sp = (inp.isHeld("run") ? RUN : WALK) * dt * (this.map.file.world ? WORLD_PACE : 1);
     const bx = this.player.x + BOX.ox, by = this.player.y + BOX.oy;
     const moved = this.map.move(bx, by, BOX.w, BOX.h, (a.x / len) * sp, (a.y / len) * sp);
@@ -1659,6 +1681,11 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.player.x !== was.x || this.player.y !== was.y) {
       this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
       if (this.trail.length > 200) this.trail.length = 200;
+    }
+    const [jx, jy] = this.feetTile();
+    if (this.map.kindAt(jx, jy) === "ice") { // stepped onto the ice: off he goes, the way he stepped
+      if (jx !== ix && jy !== iy) { this.player.x = was.x; this.player.y = was.y; return; }
+      if (this.iceSlide(jx, jy, jx - ix, jy - iy)) return;
     }
     this.arrived();
   }
@@ -1692,6 +1719,7 @@ export class ExploreScene implements Scene, StoryHost {
     const depth: { o: Container; k: number }[] = [p.sprite, ...this.shown.map((n) => n.sprite), ...this.followers.map((f) => f.sprite)].map((o) => ({ o, k: o.y + o.height }));
     this.winds.update(t, { x: -this.world.x / this.zoom, y: -this.world.y / this.zoom, w: this.game.width / this.zoom, h: this.game.height / this.zoom }); this.winds.carry(this.glide?.fly ? { x: p.x + BOX.ox + BOX.w / 2, y: p.y - 6 } : null, t);
     this.floods.update(Math.max(0, Math.min(0.1, t - this.airAt)), t);
+    this.aurora.update(!!this.map.file.aurora && holds(this.map.file.aurora, this.where()), Math.max(0, Math.min(0.1, t - this.airAt)), t, this.screen.w, this.screen.h, p.x);
     if (this.painted?.ready) {
       const dt = Math.max(0, Math.min(0.1, t - this.paintedAt)); this.paintedAt = t;
       this.painted.update(dt, t);

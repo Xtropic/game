@@ -3,7 +3,7 @@
 // game's own collision, conditions and scripts; only the pictures and the fights (which can be tried again) are left out.
 import { describe, expect, it } from "vitest";
 import { StoryRunner, holds, type Cond, type Flags, type Actor, type Hazard, type Step, type StepTrigger, type Story, type StoryHost, type Value, type Zone } from "../../src/story/story";
-import { aimNow, distances, placed, pushTo, resetPlace, slideFrom, slippery, statesOn } from "../../src/world/adventure";
+import { aimNow, distances, placed, pushTo, resetPlace, slideFrom, slideTo, slippery, statesOn } from "../../src/world/adventure";
 import { MAPS } from "../../src/world/content";
 import { WorldMap } from "../../src/world/map";
 import { ADVENTURES } from "../../src/edition/cities";
@@ -93,6 +93,7 @@ const DIRS = [[0, 1], [0, -1], [1, 0], [-1, 0]] as const;
 /** Everywhere he can walk from here without anything happening, and everything that could happen next. */
 function spot(n: Now): Spot {
   const l = local(n), p = place(n.map), W = p.map.width, H = p.map.height, me0 = n.y * W + n.x, known = l.at.get(me0); if (known) return known;
+  p.map.apply(statesOn(MAPS[n.map], n)); const into = new Map<number, number[]>(), icy = (x: number, y: number): boolean => p.map.kindAt(x, y) === "ice", full = (x: number, y: number): boolean => !!l.solid[y * W + x]; let ice = false;
   const seen = new Uint8Array(W * H), todo = [me0], next: Next[] = [], quiet: number[] = [], links: [number, number][] = []; let low = 1e9, size = 0;
   const changes = (r: Omit<Next, "why">, x: number, y: number): boolean => r.map !== n.map || r.x !== x || r.y !== y || Object.entries(r.set).some(([f, v]) => (n.flags[f] || undefined) !== (v || undefined));
   const could = (steps: Step[], x: number, y: number, why: string, over?: Flags): boolean => { let any = false; for (const r of outcomes(steps, { ...n, x, y, flags: over ? { ...n.flags, ...over } : n.flags })) { if (over) r.set = { ...over, ...r.set }; if (changes(r, x, y)) { any = true; next.push({ ...r, why }); } } return any; };
@@ -103,6 +104,10 @@ function spot(n: Now): Spot {
     if (went) continue;
     quiet.push(t); if (t < low) low = t;
     for (const [dx, dy] of DIRS) {
+      if (!p.slip.size) { // tiles of ice (and none of the slippery ground below)
+        const slides = icy(x, y) || icy(x + dx, y + dy), to = slides ? slideTo(p.map, full, x, y, dx, dy) : [x + dx, y + dy], u = to[1] * W + to[0]; ice ||= slides;
+        if (to[0] < 0 || to[1] < 0 || to[0] >= W || to[1] >= H || u === t) continue; todo.push(u); if (!into.get(u)?.push(t)) into.set(u, [t]); continue;
+      }
       let a = x + dx, b = y + dy; if (a < 0 || b < 0 || a >= W || b >= H || l.solid[b * W + a]) continue;
       if (p.slip.size) [a, b] = slideFrom(p.slip, (q, r) => q >= 0 && r >= 0 && q < W && r < H && !l.solid[r * W + q], (q, r) => ["exit", "door"].includes(p.map.kindAt(q, r) ?? "") || !!p.steps.get(key(q, r))?.some((s) => holds(s.when, n)), a, b, dx, dy);
       if (p.slip.size) links.push([t, b * W + a]); todo.push(b * W + a);
@@ -112,6 +117,9 @@ function spot(n: Now): Spot {
     const back = new Map<number, number[]>(); for (const [a, b] of links) back.set(b, [...(back.get(b) ?? []), a]); const home = new Set([me0]), q = [me0]; while (q.length) for (const a of back.get(q.pop()!) ?? []) if (!home.has(a)) { home.add(a); q.push(a); }
     for (const t of quiet) if (!home.has(t)) oneWay.add(`${n.map} ${t % W},${(t / W) | 0}`);
   }
+  // sliding is one way: this spot is only the tiles he can get back here from; anywhere else he slides to is a spot of its own
+  let home = quiet; if (ice) { const back = new Set([me0]), q = [me0], still = new Set(quiet); while (q.length) for (const u of into.get(q.pop()!) ?? []) if (still.has(u) && !back.has(u)) { back.add(u); q.push(u); }
+    home = quiet.filter((t) => back.has(t)); low = Math.min(me0, ...home); for (const t of quiet) if (!back.has(t)) next.push({ map: n.map, x: t % W, y: (t / W) | 0, set: {}, why: `slide ${t % W},${(t / W) | 0}` }); }
   const near: string[] = [];
   for (const h of p.hazards) if (h.fail && holds(h.when, n)) could(h.fail, n.x, n.y, "caught by the water");
   for (const a of l.here) {
@@ -119,10 +127,10 @@ function spot(n: Now): Spot {
     near.push(a.id); if (a.talk) could(a.talk, by[0][0], by[0][1], a.id);
     if (a.push && !n.flags[`set.${a.id}`]) for (const [x, y, dx, dy] of by) {
       p.map.apply(statesOn(MAPS[n.map], n)); const to = pushTo(p.map, (q, r) => l.here.some((b) => b.id !== a.id && b.x === q && b.y === r), a.x, a.y, dx, dy);
-      if (to) could(a.push, x + dx, y + dy, `push ${a.id} ${dx},${dy}`, { [`at.${a.id}`]: to.join() });
+      const alone = icy(a.x + dx, a.y + dy); if (to) could(a.push, alone ? x : x + dx, alone ? y : y + dy, `push ${a.id} ${dx},${dy}`, { [`at.${a.id}`]: to.join() });
     }
   }
-  const out: Spot = { low: low === 1e9 ? me0 : low, next, near, size }; for (const t of quiet) l.at.set(t, out); l.at.set(me0, out); return out;
+  const out: Spot = { low: low === 1e9 ? me0 : low, next, near, size }; for (const t of home) l.at.set(t, out); l.at.set(me0, out); return out;
 }
 
 /** Everything he can do on a map that only matters while he is there (shoving a crate about, turning the wheel, losing a plank),

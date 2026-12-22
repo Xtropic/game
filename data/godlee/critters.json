@@ -104,6 +104,26 @@
   "look": "gl-treeloper",
   "family": "treeloper"
  },
+ "veil-mistwing": {
+  "name": "Rimewing",
+  "look": "bd-rimewing",
+  "family": "mistwing"
+ },
+ "ice-gloamer": {
+  "name": "Frostmoth",
+  "look": "bd-frostmoth",
+  "family": "gloamer"
+ },
+ "siege-delver": {
+  "name": "Rime beetle",
+  "look": "bd-rimebeetle",
+  "family": "delver"
+ },
+ "drove-cat": {
+  "name": "Mossroller",
+  "look": "bd-mossroller",
+  "family": "reedcat"
+ },
  "dock-brineback": {
   "name": "Lamp crab",
   "look": "gl-lampcrab",

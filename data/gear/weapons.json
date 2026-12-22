@@ -1515,6 +1515,25 @@
     "nerve": 1
    },
    "note": "A little brass wheel from the tide clock. It turns once every 12 hours and 25 minutes: the time from one high tide to the next."
+  },
+  "gl-bluecoat": {
+   "slot": "outfit",
+   "name": "Sarnai's glacier coat",
+   "hp": 30,
+   "mods": {
+    "grit": 2,
+    "nerve": 1
+   },
+   "note": "Felt outside, fur inside. Warm coats don't make heat. They trap still air, and stop you losing yours."
+  },
+  "gl-slitgoggles": {
+   "slot": "charm",
+   "name": "Wooden snow goggles",
+   "mods": {
+    "finesse": 2,
+    "nerve": 1
+   },
+   "note": "Bright snow can burn your eyes. Two thin slits let in just enough light to see by. People in the far north have made goggles like these for about two thousand years."
   }
  }
 }
