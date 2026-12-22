@@ -210,6 +210,7 @@ lh.rect(16, 11, 16, 15, "."); lh.rect(15, 16, 17, 16, "s"); lh.rect(16, 17, 16, 
 for (x, y) in [(19, 6), (23, 6), (20, 13), (24, 13), (9, 13)]: lh.put(x, y, "x")  # building plots
 for (x, y) in [(27, 6), (3, 11), (25, 3)]: lh.put(x, y, "T")
 for (x, y) in [(10, 15), (22, 15)]: lh.put(x, y, "R")
+for (x, y) in [(18, 14), (19, 14), (8, 7), (13, 6), (17, 14), (22, 11), (15, 1), (18, 1)]: lh.put(x, y, "f")  # the bench, four lamps and the washing line's posts (headland.py paints them)
 lh.rect(17, 2, 20, 3, "m")
 lh.put(29, 10, "e"); lh.put(28, 10, ".")
 save("gl-lighthouse", "The old lighthouse", "home", LEGEND_LH, lh, (6, 8))

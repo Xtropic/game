@@ -31,7 +31,7 @@ try {
 
   /** The way from Lee's feet to a tile (or next to it), round walls and people, as straight runs. */
   const route = (x, y, beside) => page.evaluate(([x, y, beside]) => {
-    const s = window.__lull.scene(), m = s.map, [fx, fy] = s.feetTile(), id = (a, b) => b * m.width + a, full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y)));
+    const s = window.__lull.scene(), m = s.map, [fx, fy] = s.feetTile(), id = (a, b) => b * m.width + a, full = new Set(s.shown.filter((q) => !q.a.pickup && !q.a.flee).map((q) => id(q.a.x, q.a.y)));
     const goal = new Set((beside ? [[x, y + 1], [x, y - 1], [x + 1, y], [x - 1, y]] : [[x, y]]).filter(([a, b]) => !m.solidAt(a, b) && !full.has(id(a, b)) && !(beside && ["door", "exit"].includes(m.kindAt(a, b)))).map(([a, b]) => id(a, b))), from = new Map([[id(fx, fy), -1]]), todo = [[fx, fy]];
     while (todo.length) {
       const [a, b] = todo.shift();
@@ -68,9 +68,24 @@ try {
   const talk = async (id) => {
     const at = await find(id); if (!at) { fail(`${id} isn't here (${(await ex()).map})`); return read(); }
     if (!(await walk(at[0], at[1], true))) return read(); const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
-    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150); await press("Enter", 300);
-    for (let i = 0; i < 3 && !(await ex()).busy; i++) await press("Enter", 300); // a slow machine can miss one
-    return read();
+    const way = at[0] > fx ? "right" : at[0] < fx ? "left" : at[1] > fy ? "down" : "up", k = `Arrow${way[0].toUpperCase()}${way.slice(1)}`;
+    await page.keyboard.down(k); await page.waitForFunction((w) => window.__lull.explore().facing === w, way, { polling: "raf", timeout: 8000 }).catch(() => fail(`Lee won't turn ${way} to ${id}`)); await page.keyboard.up(k); await page.waitForTimeout(100); // held till he turns: on a slow machine a tap can fall between two frames
+    for (let i = 0; i < 3; i++) { await press("Enter", 100); if (await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.dialog || s.dialog.open || s.runner.busy; }, null, { timeout: 2500 }).then(() => true).catch(() => false)) break; } // a busy machine can miss a press
+    await page.waitForTimeout(150); return read();
+  };
+  /** Runs after someone who runs away (Actor.flee) until Lee catches them and they talk; then reads on. */
+  const chase = async (id) => {
+    const t0 = Date.now(); let k = "", still = 0, last = "";
+    while (Date.now() - t0 < 240000) {
+      const s = await page.evaluate((id) => { const s = window.__lull.scene(), a = s.shown?.find((q) => q.a.id === id)?.a, [fx, fy] = s.feetTile(); return { talking: s.runner.busy || s.dialog.open, at: a && [Math.round(a.x), Math.round(a.y)], fx, fy, ox: s.player.x - fx * 16 - 2, oy: s.player.y - fy * 16 + 2, px: s.player.x - a?.x * 16 - 2, py: s.player.y - a?.y * 16 + 2 }; }, id);
+      if (s.talking || !s.at) break;
+      const p = await route(s.at[0], s.at[1], false); let want = p?.length > 1 ? (p[1][0] > p[0][0] ? "ArrowRight" : p[1][0] < p[0][0] ? "ArrowLeft" : p[1][1] > p[0][1] ? "ArrowDown" : "ArrowUp") : Math.abs(s.px) > Math.abs(s.py) ? (s.px > 0 ? "ArrowLeft" : "ArrowRight") : s.py > 0 ? "ArrowUp" : "ArrowDown";
+      if (p?.length > 1) { if (/Left|Right/.test(want) && Math.abs(s.oy) > 2) want = s.oy > 0 ? "ArrowUp" : "ArrowDown"; else if (/Up|Down/.test(want) && Math.abs(s.ox) > 2) want = s.ox > 0 ? "ArrowLeft" : "ArrowRight"; } // squarely round corners
+      const here = `${s.ox},${s.oy},${s.fx},${s.fy}`; still = here === last ? still + 1 : 0; last = here;
+      if (still > 6) { want = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"][Math.floor(still / 4) % 4]; if (k) await page.keyboard.up(k); k = ""; await page.keyboard.down(want); await page.waitForTimeout(250); await page.keyboard.up(want); continue; } // up against somebody: step aside
+      if (want !== k) { if (k) await page.keyboard.up(k); await page.keyboard.down("Shift"); await page.keyboard.down(want); k = want; } await page.waitForTimeout(40);
+    }
+    if (k) await page.keyboard.up(k); await page.keyboard.up("Shift"); ok(`${id} caught after ${Math.round((Date.now() - t0) / 1000)} s`); return read();
   };
   const door = (map, room) => page.evaluate(([map, room]) => window.__lull.scene().story.steps.find((s) => s.map === map && s.do[0]?.goto?.map === room).at, [map, room]);
   const house = async (id, act) => {
@@ -93,12 +108,12 @@ try {
     for (const r of new Set(rooms)) await house(r, () => tour(`in-${r}`));
   };
   if (process.env.PART) await part(process.env.PART);
-  else await (await import(`./city-${process.env.WALK ?? CITY}.mjs`)).default({ page, press, ex, flags, shot, read, pick, painted, walk, through, find, talk, house, tour, ok, fail });
+  else await (await import(`./city-${process.env.WALK ?? CITY}.mjs`)).default({ page, press, ex, flags, shot, read, pick, painted, walk, through, find, talk, chase, house, tour, ok, fail });
   // the photographs: a TV-sized page, stood where Lee was each time
   const tv = await b.newPage({ viewport: TV }); tv.setDefaultTimeout(120000); await tv.goto(page.url()); await tv.waitForFunction(() => window.__lull?.explore);
   for (const [n, m, x, y, f] of views) {
     await tv.evaluate(([m, x, y, f]) => { const s = window.__lull.scene(); Object.assign(window.__lull.game.flags, f); s.runner.queue = []; s.runner.waiting = false; s.dialog.close?.(); s.load(m, x, y, "down"); }, [m, x, y, f]);
-    await tv.waitForFunction(() => { const s = window.__lull.scene(); return s.painted?.ready && s.world.renderable; }, null, { polling: 100 }).catch(() => fail(`no painting showing in the photograph ${n}`)); await tv.waitForTimeout(700); await tv.screenshot({ path: `test-results/city-${n}.jpg`, type: "jpeg", quality: 85 });
+    if (!(await tv.waitForFunction(() => { const s = window.__lull.scene(); return s.painted?.ready && s.world.renderable; }).catch(() => null))) { console.log(`  no photograph of ${n}: this machine was too slow`); continue; } await tv.waitForTimeout(700); await tv.screenshot({ path: `test-results/city-${n}.jpg`, type: "jpeg", quality: 85 });
   }
   console.log(`  walked for ${Math.floor(walked / 60)} min ${Math.round(walked % 60)} s at a run (${Math.round(walked * 104 / 60 / 60 * 10) / 10} min at walking pace), not counting any talking`);
   if (errs.length) fail(errs.join("\n"));

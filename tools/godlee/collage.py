@@ -20,6 +20,7 @@ import fcntl, glob, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from scipy.ndimage import gaussian_filter, map_coordinates, label as cc_label, find_objects
+from scipy import ndimage as ndi
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cityart  # noqa: E402
@@ -67,6 +68,9 @@ if os.path.exists(_INJ): REGION.update({k: (v, []) for k, v in json.load(open(_I
 CITY = {}
 for _p in glob.glob(os.path.join(os.path.dirname(__file__), "city_art", "*.json")): CITY.update(json.load(open(_p)))
 REGION.update({k: (v["region"], []) for k, v in CITY.items()})
+if any("cave" in v for v in CITY.values()): import advart  # noqa: E402  (the adventure places' pictures and rock walls)
+for _p in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "adv_*.py")):  # a place may paint its own pictures: def art(cityart), called as it is imported
+    if "\ndef art(" in open(_p).read(): __import__(os.path.basename(_p)[:-3])
 SKIP = {("gl-lighthouse", "water")}  # its sea is painted by surround.py, not a source to copy from
 TENTS = ["spirecamp/tent_a", "spirecamp/tent_b"]
 MACHINES = ["clanghammer/boiler"]
@@ -107,6 +111,11 @@ def harvest():
     return pats
 
 
+def tinted(tex, g):
+    """A place's own colour for a ground: g = (colour, how much, how bright), as in a map's grade."""
+    return tex if not g else (tex * (1 - g[1]) + np.array(g[0], np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * g[1]) * g[2]
+
+
 def grade(a, kind, region):
     """Colour a patch for the region (a: HxWx3 float)."""
     lum = a.mean(-1, keepdims=True)
@@ -133,6 +142,12 @@ def grade(a, kind, region):
     if region == "sunk":
         return a * 0.6 + np.array([10, 40, 50], np.float32) * 0.4 * lum / 128
     return a
+
+
+def plain(patches):
+    """The grass patches with nothing half cut off in them (the edge of a pale stone, a bit of a lamp): the plainest half."""
+    odd = lambda a: float(((a[..., 0] > 188) & (a[..., 1] > 180) & (a[..., 2] < 175)).mean())
+    return sorted(patches, key=odd)[: max(8, len(patches) // 2)]
 
 
 def quilt(H, W, patches, kind, region):
@@ -201,11 +216,14 @@ def draw_small(im, kind, x, y, w, h, region):
     """Paint one small solid thing in the box (pixels), on its own layer so shadows and highlights blend."""
     M, up = int(PX * 0.9), int(h * 1.3)
     layer = Image.new("RGBA", (int(w) + 2 * M, int(h) + 2 * M + up), (0, 0, 0, 0))
+    tree_at[0] = int(x / PX) * 7919 + int(y / PX) * 104729  # every tree its own size, lean and green
     _draw(ImageDraw.Draw(layer), kind, M, M + up, w, h, region)
     im.alpha_composite(layer, (int(x) - M, int(y) - M - up))
 
 
 mid_now = [""]
+tree_at = [0]
+LEAVES = []  # an adventure place's own leaf colours
 
 
 def _draw(dr, kind, x, y, w, h, region):
@@ -254,7 +272,7 @@ def _draw(dr, kind, x, y, w, h, region):
         dr.ellipse((cx - w * 0.2, top, cx + w * 0.2, top + h * 0.2), fill=(196, 150, 76), outline=(96, 64, 24), width=3)
         dr.line((cx - w * 0.1, top + h * 0.25, cx - w * 0.22, bot - h * 0.2), fill=(240, 210, 140, 160), width=6)
     elif kind in ("tree", "pines"):
-        rr = np.random.default_rng(int(x * 7 + y * 13))
+        rr = np.random.default_rng(tree_at[0])
         k = rr.uniform(1.2, 1.75); cx, base_y = x + w / 2 + rr.uniform(-w * 0.32, w * 0.32), y + h * 0.9 + rr.uniform(-h * 0.25, h * 0.2)
         w, h = w * k, h * k
         tint = rr.uniform(0.82, 1.15)
@@ -271,6 +289,7 @@ def _draw(dr, kind, x, y, w, h, region):
         elif kind == "pines" or region == "frost":
             dr.rectangle((cx - w * 0.05, base_y - h * 0.3, cx + w * 0.05, base_y), fill=(90, 64, 40))
             dark, lite = ((34, 78, 50), (60, 112, 66)) if region != "root" else ((24, 56, 40), (40, 80, 52))
+            if LEAVES: lite = LEAVES[int(rr.integers(len(LEAVES)))]; dark = tuple(int(c * .58) for c in lite)
             dark, lite = tuple(min(255, int(c * tint)) for c in dark), tuple(min(255, int(c * tint)) for c in lite)
             for i, (wd, top) in enumerate(((0.48, 0.55), (0.38, 0.85), (0.27, 1.12))):
                 yb = base_y - h * (0.18 + i * 0.28)
@@ -285,6 +304,7 @@ def _draw(dr, kind, x, y, w, h, region):
             g0 = (52, 104, 46) if region != "root" else (34, 70, 40)
             if region == "ember": g0 = (70, 100, 50)
             if region == "tide": g0 = (40, 92, 52)
+            if LEAVES: g0 = LEAVES[int(rr.integers(len(LEAVES)))]
             g0 = tuple(min(255, int(c * tint)) for c in g0)
             for (ox, oy, r0) in ((-0.22, -0.62, 0.3), (0.22, -0.6, 0.3), (0, -0.82, 0.32), (-0.1, -0.5, 0.28), (0.12, -0.48, 0.26)):
                 dr.ellipse((cx + w * (ox - r0), base_y + h * (oy - r0), cx + w * (ox + r0), base_y + h * (oy + r0)), fill=g0)
@@ -402,6 +422,13 @@ def paste_cut(im, path, box, flip):
 
 
 # ---------------------------------------------------------------- one map
+def turfed(H, W, pats, turf, region, city):
+    """What grows (or lies) on top of the cliffs outdoors, in this place's own colour."""
+    tex = quilt(H, W, plain(pats[turf]) if turf == "grass" and len(pats.get(turf, [])) > 12 else pats.get(turf) or pats["sand"], turf, region)
+    if turf in city["grade"]: c, t, mul = city["grade"][turf]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
+    return tex
+
+
 def build(mid, pats):
     global PX
     if mid in CITY and PX != CITY[mid]["px"]:  # a city's ground is painted a little smaller (it is huge); its buildings stay sharp, on their own sheet
@@ -413,19 +440,28 @@ def build(mid, pats):
     region, cuts = REGION.get(mid, ("puddle", [])); city = CITY.get(mid)
     raw = [[L.get(c, "grass") for c in r] for r in rows]
     for x, y, k in (city or {}).get("drawn", ()): raw[y][x] = k  # pines and ice, which the game knows as trees and planks
+    if city and "draw" in city: raw = [r[:] for r in city["draw"]]  # painted from its own plan (oldplaces.py): a rounder lake, a ragged snow line, the same way through
     if city:  # a way out looks like the stair, bridge or street that leads to it
         for y in range(th):
             for x in range(tw):
-                if raw[y][x] == "exit": raw[y][x] = next((raw[y + dy][x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] in ("steps", "bridge", "plank", "path", "cobble")), "path")
+                if raw[y][x] == "exit": raw[y][x] = next((raw[y + dy][x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] in ("steps", "bridge", "plank", "path", "cobble", "cavefloor", "sand", *(("snow", "grass", "ice") if "cave" in city else ()))), "path")
+    if city and "cave" in city:  # ground the tide covers is the same ground as the rest; and outdoors the cliffs have grass on top
+        flat = [k for r in raw for k in r if k in ("cavefloor", "sand", "snow", "path")]; common = max(set(flat), key=flat.count) if flat else "cavefloor"
+        raw = [[common if k == "wetfloor" else k for k in r] for r in raw]; turf = city["cave"].get("open") and city["cave"].get("turf", "grass")
+    if not city:  # a bridge out over the clouds goes on being a bridge
+        raw = [["bridge" if k == "exit" and any(0 <= x + dx < tw and raw[y][x + dx] == "bridge" for dx in (-1, 1)) else k for x, k in enumerate(r)] for y, r in enumerate(raw)]
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
+    if city and "cave" in city: kinds = [[common if turf and k == "rock" or k == "water" and city["cave"].get("lift") else k for k in r] for r in kinds]  # (lift: advart draws the pools, so they mustn't be here too)
+    if city and city.get("channels"): kinds = [["cobble" if k == "water" else k for k in r] for r in kinds]  # its water is drawn as things (dry, or running), so none is painted in
     if inside: kinds = [["plank" if k == "path" else k for k in r] for r in kinds]
     pots = []
     if inside:  # an indoor plant is a pot on the floor, not a patch of grass
         floor = max(("plank", "cobble", "cavefloor", "sand"), key=lambda f: sum(r.count(f) for r in kinds))
         pots = [(x, y) for y in range(th) for x in range(tw) if raw[y][x] == "flowers"]
         for x, y in pots: kinds[y][x] = floor
+        if inside and city and city.get("floor"): kinds = [[city["floor"] if k in ("cobble", "plank") else k for k in r] for r in kinds]
     elif region == "frost": kinds = [["ice" if raw[y][x] == "plank" else k for x, k in enumerate(r)] for y, r in enumerate(kinds)]
     mid_now[0] = mid
     TREE = {"tree", "pines"}
@@ -459,6 +495,7 @@ def build(mid, pats):
     masks = {}
     for k in present:
         m = np.kron((K == k).astype(np.float32), np.ones((lo, lo), np.float32))
+        if k == "ice" and city and "cave" in city: masks[k] = gaussian_filter(m, lo * 0.34); continue  # rounded, but still true to its tiles
         if k in ("plank", "ice"): masks[k] = gaussian_filter(m, lo * 0.08); continue  # built or flat: crisp, exactly on its tiles
         masks[k] = map_coordinates(gaussian_filter(m, lo * 0.3), [wy, wx], order=1, mode="nearest")
         if k == "cloud" and city and not inside: masks[k] *= .02  # the land runs on a little way under the clouds; cityart.under cuts its edge
@@ -468,6 +505,8 @@ def build(mid, pats):
         src = k if k in pats else {"snow": "sand", "iwall": "plank", "cavefloor": "rock", "cliff": "rock", "pines": "tree", "tree": "pines",
                                    "plank": "path", "cloud": "water", "sand": "path", "ice": "water"}.get(k, "grass")
         if src not in pats: src = "grass"
+        if k == "rock" and city and city.get("edge") == "dunes" and "sand" in pats: src = "sand"  # the rim between a town and the dunes is sand, without the rock's cracks
+        if src == "grass" and city and "cave" in city and len(pats[src]) > 12: pats = {**pats, src: plain(pats[src])}
         tex = planks(H, W, region) if k == "plank" else ice(H, W) if k == "ice" else quilt(H, W, pats[src], k, region)
         if city and k in city["grade"]:  # this place's own colour of stone, grass...
             c, t, mul = city["grade"][k]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
@@ -475,6 +514,7 @@ def build(mid, pats):
         if k == "cloud": cloudtex = tex
         wgt = np.asarray(Image.fromarray((stack[i] * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32)[..., None] / 255
         out += tex * wgt
+    if city: own = {tuple(c) for c in city["covered"]}; trees = [t for t in trees if t[:2] not in own]; boulders = [b for b in boulders if b not in own]  # the place draws these itself
     # ambient shading: darken ground next to rock, cliff, trees and solids
     occl = np.zeros((TH, TW), np.float32)
     for y in range(th):
@@ -487,7 +527,10 @@ def build(mid, pats):
     im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
     if city:
-        if not inside: im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), cloudtex if "cloud" in present else None)
+        wood = np.pad(np.array([[k in TREE for k in q] for q in raw]), A, mode="edge"); deep = gaussian_filter(np.kron(ndi.binary_erosion(wood, np.ones((3, 3)), border_value=1).astype(np.float32), np.ones((8, 8), np.float32)), 5)
+        deep = np.asarray(Image.fromarray(deep).resize(im.size, Image.BILINEAR))[..., None] * .9; a = np.asarray(im).astype(np.float32); a[..., :3] = a[..., :3] * (1 - deep) + np.array((36, 66, 34), np.float32) * (.6 + a[..., :3].mean(-1, keepdims=True) / 320) * deep  # leaf shade under thick woods
+        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA"); im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), cloudtex if "cloud" in present else None)
+        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), turfed(H, W, pats, turf, region, city) if turf else None)
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}
@@ -512,6 +555,10 @@ def build(mid, pats):
             "frost": ((176, 150, 116), PX * 3, PX * 3, (170, 50, 50)),
             "puddle": ((226, 220, 204), PX * 3, PX * 3, None),
         }.get(region, (base, bw, bh, None))
+        if city and city.get("walls"):  # this room's own walls (cities.py: C.room(walls=...))
+            how, col = city["walls"]; base = cityart.rgbof(col); dark = tuple(int(v * .62) for v in base)
+            bw, bh, band = {"plaster": (PX * 3, PX * 3, dark), "wood": (int(PX * .3), PX * 3, None), "tile": (int(PX * .25), int(PX * .25), dark), "stone": (int(PX * .8), int(PX * .42), None),
+                            "plate": (int(PX * 1.2), int(PX * .8), None), "glass": (int(PX * .5), int(PX * .7), dark), "brick": (int(PX * .42), int(PX * .2), None)}[how]
     stone = city and not inside and city.get("stone")  # mountain masonry (cityart.masonry) instead of plain bricks: C.district(..., stone=True)
     if stone: im = cityart.masonry(im, np.array([[bool(is_wall(tx, ty)) for tx in range(TW)] for ty in range(TH)]), PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), **(stone if isinstance(stone, dict) else {}))
     for ty in range(TH):
@@ -661,6 +708,17 @@ def build(mid, pats):
         ops.append(((by + A + 1) * PX, len(ops), lambda bx=bx, by=by: draw_small(im, "boulder", (bx + A) * PX, (by + A) * PX, PX, PX, region)))
     for px_, py_ in pots:
         ops.append(((py_ + A + 1) * PX - 1, len(ops), lambda tx=px_, ty=py_: draw_small(im, "pot", (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
+    wild = bool(city and "cave" in city); LEAVES[:] = [tuple(c) for c in city["cave"].get("leaves", [])] if wild else []; wr = np.random.default_rng(tw * 31 + th)
+    if wild:  # an adventure place's woods: trees of every size, wherever they fell, never in rows (and thinner deep in, where the next tree hides them)
+        wood = {(x, y): k for x, y, k in trees}; edge = lambda x, y: any((min(max(x + a, 0), tw - 1), min(max(y + b, 0), th - 1)) not in wood for a in (-1, 0, 1) for b in (-1, 0, 1)); trees = []
+        for ty in range(-A, th + A):
+            for tx in range(-A, tw + A):
+                k = wood.get((min(max(tx, 0), tw - 1), min(max(ty, 0), th - 1)))
+                if not k or (not edge(tx, ty) and wr.random() < .42): continue
+                j = .16 if edge(tx, ty) else .5; X, Y, s = tx + wr.uniform(-j, j), ty + wr.uniform(-j, j) * .7, wr.uniform(1.0, 1.22) if edge(tx, ty) else wr.uniform(1.15, 1.9)
+                for up in (1, 2):  # a crown never grows up over the path behind it, or Lee would stand on treetops
+                    if ty - up >= 0 and any(0 <= tx + a < tw and 0 <= ty - up < th and (tx + a, ty - up) not in wood for a in (-1, 0, 1)): s = min(s, up + .02); Y = max(Y, ty - .02); break
+                ops.append(((Y + A + 1) * PX - 1, len(ops), lambda X=X, Y=Y, s=s, k=k: draw_small(im, k, (X + A + .5 - s / 2) * PX, (Y + A + 1 - s) * PX, s * PX, s * PX, region)))
     for tx, ty, k in trees:
         ops.append(((ty + A + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=k: draw_small(im, k, (tx + A) * PX, (ty + A) * PX, PX, PX, region)))
     # trees past the border too, where the map's edge is forest, so the woods carry on
@@ -668,26 +726,29 @@ def build(mid, pats):
         for tx in range(TW):
             if A <= ty < A + th and A <= tx < A + tw: continue
             ey, ex = min(max(ty - A, 0), th - 1), min(max(tx - A, 0), tw - 1)
-            if raw[ey][ex] in ("tree", "pines"):
+            if raw[ey][ex] in ("tree", "pines") and not wild:
                 ops.append(((ty + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=raw[ey][ex]: draw_small(im, k, tx * PX, ty * PX, PX, PX, region)))
     for it in (city or {}).get("items", []):  # its buildings and things, each painted once and kept as a walk-behind front
         def place(it=it):
             q = cityart.picture(it["pic"]); w = int(it["w"] * PX); q = q.resize((w, int(q.height * w / q.width)), Image.LANCZOS)
             if q.height < (it.get("deep", 0) - .3) * PX: print(f"  WARNING {mid}: {it['pic']} at {it['x']},{it['y']} is {q.height / PX:.1f} tiles tall but blocks {it['deep']}")
             X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
+            more = {k: it[k] for k in ("when", "flat", "spin") if it.get(k)}
+            if it.get("when"): return fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, more))  # there only at times, so never on the ground's own picture; flat: always under his feet
             if it.get("flat"): return im.alpha_composite(q, (max(0, X), max(0, Y)))  # on the ground: never in front of anyone
-            if not it.get("hang"):
+            if not it.get("hang") and not it.get("noshadow"):
                 m = int(PX * .5); sh = Image.new("RGBA", (w + 2 * m, int(PX * .6) + 2 * m), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((m + w * .03, m, m + w * .99, m + PX * .6), fill=(0, 0, 0, 100))
                 im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(PX * .15)), (max(0, X - m), int((it["y"] + 1 + A) * PX - PX * .38) - m))
-            im.alpha_composite(q, (max(0, X), max(0, Y)))
-            fronts.append((it["pic"], q, X, Y, (it["y"] + 1 + A) * PX))
+            if not it.get("when"): im.alpha_composite(q, (max(0, X), max(0, Y)))  # a thing that comes and goes with the story is never painted in
+            if not it.get("flat"): fronts.append((it["pic"], q, X, Y, (it["y"] + 1 + A) * PX, more))
         ops.append((0 if it.get("flat") else (it["y"] + 1 + A) * PX + (PX * .5 if it.get("hang") else 0), len(ops), place))
     for _, _, f in sorted(ops, key=lambda o: (o[0], o[1])): f()
     # write
     dname = mid.replace("gl-", "")
     os.makedirs(f"{OUT}/{dname}", exist_ok=True)
     for f in glob.glob(f"{OUT}/{dname}/front*.webp"): os.remove(f)
-    entry = {"dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True, **({"sky": False} if city and city.get("sky") is False else {}), **({"fight": list(city["fight"])} if city and city.get("fight") else {})}  # sky: False under the ground (no cloud shadows)
+    calm = {"clouds": False} if city and city.get("edge") == "dunes" else {}  # no clouds over the desert
+    entry = {**calm, "dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True, **({"sky": False} if city and city.get("sky") is False else {}), **({"fight": list(city["fight"])} if city and city.get("fight") else {})}  # sky: False under the ground (no cloud shadows)
     if city and inside: fronts = []  # a room's things are part of its picture
     elif city:  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files
         SH = 96; seen = {}
@@ -699,7 +760,12 @@ def build(mid, pats):
         sheet = Image.new("RGBA", (2048, y + row), (0, 0, 0, 0))
         for key, q in seen.items(): sheet.paste(q, tuple(at[key][:2]))
         if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=78 if len(seen) > 50 else 84, method=4)
-        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6)} for pic, q, X, Y, foot in fronts])
+        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6), **(more[0] if more else {})} for pic, q, X, Y, foot, *more in fronts])
+        if "cave" in city: entry["cave"] = True
+    for f in glob.glob(f"{OUT}/{dname}/swap*.webp"): os.remove(f)
+    for i, it in enumerate((city or {}).get("swaps", [])):  # things that change when Lee has done something: the game shows each by its flag
+        q = cityart.picture(it["pic"]); w = round(it["w"] * 96); q = q.resize((w, round(q.height * w / q.width)), Image.LANCZOS); q.save(f"{OUT}/{dname}/swap{i}.webp", quality=86, method=4)
+        entry.setdefault("builds", []).append({"file": f"swap{i}.webp", "x": round(it["x"] + it["w"] / 2, 3), "y": round(it["y"] + 1 + it["dy"], 3), "h": round(q.height / 96, 3), "flag": it["flag"]})
     im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 74) if city and not inside else 82, method=4)
     if os.path.exists(f"{OUT}/{dname}/fronts.json"): os.remove(f"{OUT}/{dname}/fronts.json")
     if fronts and not city:

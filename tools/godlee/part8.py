@@ -165,10 +165,10 @@ def add(G):
             say("rootwarden", "Our seed vault. A seed from every plant in Haloria, kept cold and dry. If the grey ever drains a forest, we can plant it again."),
             iff(AS_DOG, [
                 say("brakk", "Charlee's sniffing the jars. He's found one that smells of Lee."),
-                say("rootwarden", "Ah. Your boy came through here a few days ago, in a grey cage on a grey cart. He dropped this through the bars."),
+                say("rootwarden", "Ah. Your boy came through here a few days ago. The grey ship can't land in the trees, so they'd put him on a cart, in a cage. He dropped this through the bars."),
                 n("A chicken nugget. Slightly squashed. Charlee eats it, very solemnly."),
             ], [
-                say("rootwarden", "A golden dog went by in a grey cage a few days ago. He barked at our door the whole way past. Like he wanted someone to know he'd been."),
+                say("rootwarden", "A golden dog went by a few days ago. The grey ship can't land in the trees, so they'd put him on a cart, in a cage. He barked at our door the whole way past. Like he wanted someone to know he'd been."),
                 n("Lee has to turn away for a moment."),
             ]),
             say("rootwarden", "The grey wall is a day east. When this is over, the lighthouse will always have a friend down here."),
@@ -204,7 +204,8 @@ def add(G):
         n("The slab guardian crumbles into a pile of grey gravel, and is still."),
         sett(glWallGuard=True),
         n("Kade's compass is twitching. The needle isn't pointing north at all now. It's pointing at one particular spot in the wall, and quivering."),
-        say(LEE, "Kade tuned it to the wall's one weak spot. That's why he left it for me."),
+        iff(AS_DOG, [say("brakk", "He's tuned it to the wall's one weak spot. That's why he left it for us.")],
+            [say(LEE, "Kade tuned it to the wall's one weak spot. That's why he left it for me.")]),
         n("There, low down, almost invisible: a hairline crack, just wide enough for one person. Or one dog."),
         iff(AS_DOG, [
             say("brakk", "I'm not fitting through that. Go on, Charlee. I'll go round and find another way. Bring him back."),
@@ -245,7 +246,7 @@ def add(G):
     LEE_U2, battles = G["LEE_U2"], G["battles"]
     trooper = lambda id, row, at, hp, lvl, **kw: unit(id, "Armada trooper", "scout", "foe", row, at, ["baton"], cast="warden", hp=hp, level=lvl, **kw)
     BRAKK_LEAD = unit("brakk", "Brakk", "brakk", "ally", "front", [86, 94], ["baton", "strike", "guard"], cast="brakk", hp=130, level=14)
-    CHARLEE_B = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=40, kith=True, bonded="brakk")
+    CHARLEE_B = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=40, kith=True, bonded="brakk", level=12)
     road = [trooper("pt1", "front", [168, 100], 46, 11, shield=True), trooper("pt2", "front", [192, 122], 44, 11), trooper("pt3", "back", [222, 104], 44, 11)]
     guard = lambda: [unit("slab", "Slab guardian", "slabguardian", "foe", "front", [186, 104], ["baton", "gl.drain"], cast="warden", hp=120, level=12, shield=True)]
     battles.update({

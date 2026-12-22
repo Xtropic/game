@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-clanghammer-patterns",
+ "name": "The Pattern Loft",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "########",
+  "#ssssss#",
+  "#______#",
+  "#_tt__x#",
+  "#______#",
+  "#x___t_#",
+  "####e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 5
+  }
+ ]
+}

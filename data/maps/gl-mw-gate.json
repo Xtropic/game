@@ -1,0 +1,98 @@
+{
+ "id": "gl-mw-gate",
+ "name": "The Amber Gate",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "-": "water",
+  ".": "path",
+  "L": "stall",
+  "T": "tree",
+  "e": "exit"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT,,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT,,,,,,TTTTTTTTTTTTTTTT,,TT,TTTTTTTTT",
+  "TTTT,,,,,,,TTTTTTTTTTTTTTL,,,,L,TTTTTTTT",
+  "TTTT,,,,,,TTTTTTTTTTTTTT,,,,,,,,,TTTTTTT",
+  "TTTTTT,,,,TTTTTTTTTTTTTTLL,,,,,........e",
+  "TTTTTT..TTTTTTTTTTTTTTTT,,,,,,,........e",
+  "TTTTTT..,TTTTTTTTTTTTTTTT,,,,,,,TTTTTTTT",
+  "TTTT,,..,,,TTTTTTT,,,TTTTTT,,,TTTTTTTTTT",
+  "TTT,,,..,,,,TTTTT,,,,,,TTTT..TTTTTTTTTTT",
+  "TT,,,,,,,,,.....,,,--,,TTTT..TTTTTTTTTTT",
+  "e.......,,,......,,,,,,TTTT..TTTTTTTTTTT",
+  "e.......,,,,,TTTT,,,,TTTTTT..TTTTTTTTTTT",
+  "TTT,,,,,..,LTTTTTTTTTTTTTTT..TTTTTTTTTTT",
+  "TTT,,,,,..,,TTTTTTTTTTTTTT,..TTTTTTTTTTT",
+  "TTTTT,TT..TTTTTTTTTTTTTTL,,..,LTTTTTTTTT",
+  "TTTTTTTT..TTTTTTTTTTTTT,,,,,,,,TTTTTTTTT",
+  "TTTTTTTT..TTTTTTTTTTTTT,,,,,,,,,TTTTTTTT",
+  "TTTTTTTT...............,,,,,,,.......TTT",
+  "TTTTTTTT................,,,,,,.......TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT,,,,TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 2,
+   "y": 12
+  }
+ ],
+ "states": [],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "muddlewood.friend",
+    "not": [
+     "muddlewood.out",
+     "muddlewood.done"
+    ]
+   },
+   "text": "Bramblebeard is waiting by the Grandfather Oak, and so is the way home."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.specs",
+    "not": [
+     "muddlewood.friend",
+     "muddlewood.done"
+    ]
+   },
+   "text": "The spectacles belong at the Grandfather Oak, past the Lantern Glade."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.out",
+    "not": "muddlewood.done"
+   },
+   "text": "Barnaby Twig is waving a paintbrush at them!",
+   "at": [
+    9,
+    13
+   ]
+  },
+  {
+   "when": {
+    "not": "quest.muddlewood.1"
+   },
+   "text": "Somebody is painting a signpost. Say hello.",
+   "at": [
+    9,
+    13
+   ]
+  },
+  {
+   "when": {
+    "not": "muddlewood.done"
+   },
+   "text": "Follow the whisperling tracks: four round toes and a leaf-shaped heel."
+  }
+ ]
+}

@@ -29,9 +29,10 @@ def add(G):
         "g55": "Something is glinting in the cooling lava.",
         "g59": "",
     })
+    # what is left to do between hearing the chiefs and the debate: the cave, the sniffles, the horn
     goals.update({
-        "g50": {EM: [6, 9]},
-        **{st: {EM + "?emHorn": [16, 5], EM + "?emTansy": [12, 16], EM: [6, 4]} for st in ("g51", "g52")},
+        "g50": {EM + "?!glHeardAsh": [7, 11], EM: [25, 11]},
+        **{st: {EM + "?emHorn": [16, 5], EM + "?emTansy": [12, 16], EM: [6, 3], SC + "?!glDye": [7, 7], SC: [7, 9]} for st in ("g51", "g52")},
         "g53": {EM: [16, 5]},
         "g54": {EM: [24, 4]},
         "g55": {EM: [24, 5]},
@@ -42,6 +43,8 @@ def add(G):
         mood("home"),
         n("A letter is waiting on the table, sealed with black wax that smells faintly of rotten eggs."),
         say("nan", "From Emberglen. Two clans, one hot spring, and they've been shouting across it for a month. And now the whole town's sneezing grey. They want the council's help."),
+        say("nan", "A hot spring... Oh. That was on my list, Lee. On the bit that got torn off."),
+        say(LEE, "Then the Armada's got it on theirs."),
         say("nan", "There's a tide road. A stone causeway over the sand. Twice a day the sea covers it."),
         say(LEE, "Then we cross at low water. The tide clock said low water's at noon."),
         iff({"flag": "chair.brakk"}, [
@@ -314,7 +317,7 @@ def add(G):
             say("brakk", "No. It's the sulphur. It stings. Everybody's eyes sting. Shut up."),
             n("Bolli hands him a bun. He cries a bit more."),
         ]),
-        n("Kade sits a little apart, turning his compass over and over in his hands."),
+        n("Kade spins his little brass compass on the table and guesses where it will stop. He is always wrong."),
         mood(""),
     ]
 
@@ -327,7 +330,7 @@ def add(G):
             say(LEE, "\"The grey sickness has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\""),
             n("Lee turns it over. On the back, in a different hand, grey and cramped and pressed hard into the paper:"),
             say(LEE, "\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\""),
-            n("Below it, a signature. Lee knows the name. Skarra said it in the square at home, the night everything started."),
+            n("Below it, a signature. Lee knows the name. Skarra said it in the square at home, the day everything started."),
             say(LEE, "Umbrax."),
             mood("sad"), n("Lee reads it again. Then he sits down, right there on the black rock, because his legs have stopped working."),
             say(LEE, "Lord Umbrax is Nan's son."),

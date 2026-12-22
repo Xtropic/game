@@ -1,0 +1,112 @@
+{
+ "id": "gl-wild-hd-green",
+ "name": "Wild critters: hushwings and a humling",
+ "backdrop": "meadow",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Hushwing",
+   "look": "canopy-glider:#8f7fd0",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "veil-mistwing",
+   "temperament": "skittish"
+  },
+  {
+   "id": "w2",
+   "name": "Humling",
+   "look": "gl-bellower:#9fb4d8",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.boom"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "cloud-bellower",
+   "temperament": "gentle"
+  },
+  {
+   "id": "w3",
+   "name": "Hushwing",
+   "look": "canopy-glider:#8f7fd0",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "veil-mistwing",
+   "temperament": "skittish"
+  }
+ ]
+}

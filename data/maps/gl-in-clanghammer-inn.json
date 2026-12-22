@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-clanghammer-inn",
+ "name": "The Last Ledge Inn",
+ "music": "home",
+ "rest": true,
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#b_b_b_c#",
+  "#_______#",
+  "#_______#",
+  "#ss___t_#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 5
+  }
+ ]
+}

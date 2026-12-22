@@ -18,18 +18,21 @@ def add(G):
                  "sunny": "Sergeant Sunny", "sunfolk": "A Sunmarcher", "frostfolk": "A herder"})
 
     objectives.update({
-        "g60": "Build a water still, then find Speedy Azar's caravan (the jetty).",
+        "g60?glStill": "Water still made. Off to Speedy Azar's caravan: go down to the jetty.",
+        "g60": "Build a water still at Lee's workshop crate, then go down to the jetty for Speedy Azar's caravan.",
         "g61": "Sunmarch's well is dry. Go down the qanat (south of the square).",
         "g62": "Water's back. Tell Speedy Azar at the caravanserai (north).",
+        "g64?glOyun": "Which way did the hounds go? Look closely at the gers: something about their doors is odd.",
         "g64": "The sled-hounds are lost. Ask Grandmother Oyun (the fire), then find which way they went.",
         "g65": "Follow Charlee's nose east, to the ice gorge.",
         "g67": "Back at camp. Talk to Kade.",
         "g69": "",
     })
     goals.update({
-        "g61": {SM: [15, 17]},
+        "g60": {LH + "?!glStill": [9, 12], LH: [16, 17]},
+        "g61": {SM: [15, 17], QN: [12, 3]},
         "g62": {SM: [15, 6]},
-        "g64": {FM: [16, 9]},
+        "g64": {FM + "?glOyun": [19, 5], FM: [16, 8]},
         "g65": {FM: [30, 12], IG: [11, 6]},
         "g67": {FM: [9, 13]},
     })
@@ -46,7 +49,9 @@ def add(G):
         ], [
             say("marisol", "News from out east, mate. Grey ships over Sunmarch: its wells are drying up. And up in Frostmoor, every sled-hound went missing in one night."),
         ]),
+        say("nan", "The old water. And the moor. That's the bottom of the page, Lee. That's all of it."),
         say("nan", "The eastern road. Sunmarch first, then over the pass to Frostmoor. The caravans cross the desert from Emberglen's far side."),
+        say("kade", "I'd fly you there. But it's all grey ships, out east. They own the sky."),
         say("marisol", "Speedy Azar's caravan heads off tomorrow arvo. But she won't take anyone who can't make their own water. Desert rule."),
         mood("mystery"), n("Nan presses a small wooden box into Lee's hands. It's tied shut with string."),
         say("nan", "For the road. Don't open it unless you're frightened. Of yourself, I mean. You'll know."),
@@ -114,15 +119,18 @@ def add(G):
         goto(SM, 15, 11, "up"),
         n("The well fills. People shout and laugh and splash each other. A little girl pours a whole jug over her own head."),
         say("sunfolk", "Water! Look! WATER!"),
-        sett(glQanat=True),
+        sett(glQanat=True), toast("All over Sunmarch, the fountains start to sing."),
         stage("g62"),
     ]
     S["azarGo"] = [
         mood("wonder"),
         iff({"stage": "g62"}, [
-            say("azar", "You fixed the qanat. Then you can ride with my caravan. Over the desert tonight, to the foot of the Frostmoor pass by morning."),
-            say("azar", "We travel at night. Cooler. And the stars show the way."),
-            run("crossing"),
+            iff({"flag": "sunmarch.done"}, [say("azar", "Every jar full, and old Behrooz down off his wall! I've been trying to get him down since the ships came. Now, then.")],
+                [say("azar", "The water's back. But the jars are still empty, all over the city. Everyone's afraid the grey ships will take it again. And the old water-master won't believe a word of it."),
+                 say("azar", "If you've got time, find Pouri, in the Grand Bazaar. Through the south-east arch. If you haven't, the city will still be here.")]),
+            say("azar", "You fixed the qanat. So you can ride with me. Over the desert tonight, to the foot of the Frostmoor pass by morning."),
+            choose("Ride with Azar?", opt("Ride tonight", [say("azar", "We travel at night. Cooler. And the stars show the way."), run("crossing")]),
+                   opt("Not yet", [say("azar", "Good. The camels haven't finished arguing.")])),
         ], [iff({"stage": "g61"}, [say("azar", "The well first. Then we talk.")], [say("azar", "We leave when the camels say so.")])]),
     ]
 
@@ -212,7 +220,7 @@ def add(G):
                        say(LEE, "Nobody lines up five doors by accident. They face south, away from the cold north wind and towards the sun. The doors are a compass!"),
                    ])),
             say("oyun", "My grandmother's grandmother put her door to the south. You're quick, lightbulb."),
-            say(LEE, "And the wind here blows from the north. So that grey blizzard drove your hounds south and east, downwind. If they ran from it, they went that way."),
+            say(LEE, "And the wind here blows from the north. So that blizzard drove your hounds south and east, downwind. If they ran from it, they went that way."),
             n("Lee points south-east. Charlee puts his nose down in the snow on that side of the kennels, snuffles, sneezes, and sets off towards the east edge of camp, tail straight out."),
             say(LEE, "A dog's nose has hundreds of millions of smell receptors. Ours has a few million. If anyone can find them under snow, it's Charlee."),
             sett(glNorth=True),
@@ -240,7 +248,7 @@ def add(G):
         n("Sergeant Sunny, running, swings her baton back, and hits the ice."),
         n("The bridge drops a hand's width. Kade slips, falls onto a ledge below, and cries out. He clutches his leg. The pup is safe, wriggling inside his coat."),
         mood("dread"),
-        n("Lee's whole body goes hot. The Light comes out of him on its own, the way it did that very first time on Lantern Night. White. Wild. He can't stop it."),
+        n("Lee's whole body goes hot. The Light comes out of him on its own, the way it did that very first time, in the square at home. White. Wild. He can't stop it."),
         n("The burst hits the ice bridge, and the whole thing shatters into a thousand glittering pieces."),
         n("Charlee leaps. He catches Kade's hood in his teeth and hauls him up the side of the gorge. A slab of falling ice catches Charlee's back leg. He yelps, once."),
         n("Then it is quiet. Snow drifts down. Sunny and her troopers are gone."),
@@ -255,7 +263,7 @@ def add(G):
         mood("tender"),
         n("Grandmother Oyun binds Kade's leg. Charlee lies by the fire, licking his back paw. When he gets up, he limps."),
         iff({"flag": "chair.panic"}, [
-            n("Dr Tansy Panic arrives by sky-boat at sunset, calm as ever, and checks them both. A twisted knee for Kade. A badly bruised leg for Charlee. Rest, she says. No running for either of them."),
+            n("Dr Tansy Panic comes over the pass on a supply sledge at sunset, calm as ever, and checks them both. A twisted knee for Kade. A badly bruised leg for Charlee. Rest, she says. No running for either of them."),
         ]),
     ]
     S["kadeHurt"] = [
@@ -302,6 +310,9 @@ def add(G):
         stage("g69"),
         mood("tender"), say("nan", "You're home. Come here."),
         n("Nan hugs him, hard, and doesn't ask anything. She looks at his wrist, and then at his face, and pours the tea."),
+        say("nan", "They've been to every place I wrote down. There's only one light left they haven't got."),
+        n("Above them, the great lamp turns."),
+        say("nan", "But the sky's been empty for days. So let's have your family here, while it's quiet."),
         run("toVisit"),
     ]
 
@@ -325,8 +336,8 @@ def add(G):
         actor("still", LH, 9, 12, "glint", [run("still")], {"stage": "g60", "not": "glStill"}, "Lee's workshop crate"),
         actor("azar", SM, 15, 7, "azar", [run("azarGo")], {"stage": SUN}, "Speedy Azar"),
         actor("kade-sm", SM, 3, 11, "kade", [say("kade", "It's so hot my eyebrows are sweating.")], {"stage": SUN}),
-        actor("sm1", SM, 13, 12, "fisher", [say("sunfolk", "The towers catch the wind at the top and send it down into the house. Cool as a cave inside.")], {"stage": SUN}, "A Sunmarcher"),
-        actor("sm2", SM, 18, 12, "kid", [say("sunfolk", "Want a carpet? It's magic. No it isn't. It's wool. Want one?")], {"stage": SUN}, "A Sunmarcher"),
+        actor("sm1", SM, 13, 12, "sm-man3", [say("sunfolk", "The towers catch the wind at the top and send it down into the house. Cool as a cave inside.")], {"stage": SUN}, "A Sunmarcher"),
+        actor("sm2", SM, 18, 12, "sm-kid2", [say("sunfolk", "Want a carpet? It's magic. No it isn't. It's wool. Want one?")], {"stage": SUN}, "A Sunmarcher"),
         actor("oyun", FM, 16, 8, "oyun", [run("oyun")], {"stage": ["g64", "g65"]}),
         actor("aslak", FM, 7, 14, "fm-aslak", [say("aslak", "My hounds. All of them. Even old Birch, who's never run off in his life.")], {"stage": ["g64", "g65"]}),
         actor("kade-fm", FM, 9, 12, "kade", [run("kadeHurt")], {"stage": "g67"}),

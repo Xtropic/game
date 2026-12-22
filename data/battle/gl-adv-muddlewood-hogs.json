@@ -1,0 +1,106 @@
+{
+ "id": "gl-adv-muddlewood-hogs",
+ "name": "Bramble pups",
+ "backdrop": "forest",
+ "intro": [
+  "Bramble pups! They curl up and roll at people. It's a game. It's their game.",
+  "When one rolls, block just as it lands."
+ ],
+ "won": "They roll away, giggling",
+ "lost": "Bowled over",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Bramble pup",
+   "look": "gl-thornpup:#b0603a",
+   "skills": [
+    "nip",
+    "c.bramble"
+   ],
+   "hp": 34,
+   "level": 7
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Bramble pup",
+   "look": "gl-thornpup:#b0603a",
+   "skills": [
+    "nip",
+    "c.bramble"
+   ],
+   "hp": 34,
+   "level": 7
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Big bramble pup",
+   "look": "gl-thornpup:#b0603a",
+   "skills": [
+    "nip",
+    "c.bramble"
+   ],
+   "hp": 46,
+   "level": 8
+  }
+ ]
+}

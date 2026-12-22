@@ -15,7 +15,7 @@ const style = (size: number, fill = "#fff4dc") => ({ fontFamily: FONT, fontSize:
 export const rankName = (r: number): string => (r ? RANK_NAMES[r - 1] : "");
 
 /** What every minigame screen shares: a backdrop, a title/hint line, a bottom line, and leaving with a rank. */
-abstract class MiniScene implements Scene {
+export abstract class MiniScene implements Scene {
   abstract readonly id: string;
   readonly music = "town";
   readonly view = new Container();
