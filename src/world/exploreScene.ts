@@ -152,7 +152,6 @@ export class ExploreScene implements Scene, StoryHost {
   private tilt = 0;
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
   private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
-  /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
   private front: Map<string, number> | null = null;
@@ -1478,6 +1477,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (e.back && Math.hypot(p.x - s.x, p.y - s.y) < 1.5) this.eye = null;
     return s;
   }
+  /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   private looking: { t: number; stay: boolean; done: () => void } | null = null;
   /** The camera slides away to show Lee what he has just done, then comes back to him. */
   lookAt(x: number, y: number, secs: number, done: () => void, stay = false): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, stay, done }; }
@@ -1485,7 +1485,7 @@ export class ExploreScene implements Scene, StoryHost {
   roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number]): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, float, who, clack: 0, jump, done }; if (float) sfx.water(); else FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, jump, done }; if (float) sfx.water(); else FUNNY.clank();
   }
   private rollOn(dt: number): void {
     if (this.painted && !this.painted.ready && this.world.renderable === false) return; // a ride on a new map waits for its picture

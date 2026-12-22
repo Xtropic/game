@@ -77,11 +77,11 @@ def palm(im, d, k, _="1"):
     [disc(im, x + dx, y + .15, .14, (140, 92, 54), k) for dx in (-.15, .14)]
 @thing(22, 13)
 def deckbelow(im, d, k, _="1"):  # the ship's own deck, a long way down
-    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g); P = [(1, 6.5), (3, 3.6), (17, 3.4), (21.4, 6.5), (17, 9.6), (3, 9.4)]; q.polygon([(x * k, y * k) for x, y in P], fill=(196, 146, 96, 150), outline=(140, 84, 60, 190), width=int(.25 * k))
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g); P = [(1, 6.5), (3, 3.6), (17, 3.4), (21.4, 6.5), (17, 9.6), (3, 9.4)]; q.polygon([(x * k, y * k) for x, y in P], fill=(214, 154, 94, 205), outline=(176, 74, 58, 230), width=int(.25 * k))
     for y in np.arange(4, 9.3, .5): q.line((2.6 * k, y * k, 17.6 * k, y * k), fill=(150, 104, 70, 90), width=int(.05 * k))
-    q.rectangle((4 * k, 6 * k, 16 * k, 7 * k), fill=(238, 222, 196, 150)); [q.ellipse(((x - .4) * k, 6.1 * k, (x + .4) * k, 6.9 * k), fill=(120, 80, 56, 170)) for x in (7, 13)]; im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .05)))
+    q.rectangle((4 * k, 6 * k, 16 * k, 7 * k), fill=(244, 230, 204, 210)); [q.ellipse(((x - .4) * k, 6.1 * k, (x + .4) * k, 6.9 * k), fill=(120, 80, 56, 170)) for x in (7, 13)]; im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .05)))
 @thing(3.4, .8)
-def hullplank(im, d, k, n="1"): box(im, .04, .06, 3.36, .72, (150, 96, 60) if n == "1" else (134, 84, 52), k, .04, .85, 1.12); [disc(im, x, .39, .05, (84, 60, 48), k) for x in (.2, 3.2)]; q = ImageDraw.Draw(im); [q.line((.3 * k, y * k, 3.0 * k, (y + .03) * k), fill=(112, 70, 44), width=5) for y in (.27, .5)]
+def hullplank(im, d, k, n="1"): box(im, .04, .06, 3.36, .72, {"1": (150, 96, 60), "2": (134, 84, 52), "3": (150, 62, 74)}[n], k, .04, .85, 1.12); [disc(im, x, .39, .05, (84, 60, 48), k) for x in (.2, 3.2)]; q = ImageDraw.Draw(im); [q.line((.3 * k, y * k, 3.0 * k, (y + .03) * k), fill=(112, 70, 44), width=5) for y in (.27, .5)]
 @thing(5, 4)
 def sunpatch(im, d, k, _="1"): g = Image.new("RGBA", im.size, (255, 248, 200, 0)); ImageDraw.Draw(g).polygon([(1 * k, .4 * k), (4.4 * k, .2 * k), (3.9 * k, 3.5 * k), (.5 * k, 3.7 * k)], fill=(255, 248, 200, 74)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .22)))
 @thing(4.4, 2)
@@ -98,9 +98,16 @@ def mast(im, d, k, _="1"):
     bar(im, (4.5, 8.95), (4.5, .3), .46, WOOD, k); w = 3.9
     for i in range(8): x0, x1 = .6 + i * w / 4, .6 + (i + 1) * w / 4; poly(im, [(x0, 1.1), (x1, 1.1), (x1, 1.75 + .12 * math.sin(i * 1.9)), (x0, 1.75 + .12 * math.sin((i - 1) * 1.9))], (232, 88, 78) if i % 2 else (252, 246, 230), k, .82, 1.1)
     bar(im, (.3, 1.0), (8.7, 1.0), .24, WOOD, k); bar(im, (4.5, 1.2), (4.5, .3), .4, WOOD, k); disc(im, 4.5, .28, .22, GOLD, k); [rope(im, [(4.5 + s * 3.9, 1.1), (4.5 + s * .5, 8.4)], k, .04) for s in (-1, 1)]
-@thing(9, 7)
+def _fade(im, k, y0, y1): a = np.asarray(im).astype(np.float32).copy(); h = a.shape[0]; t = np.clip(1 - (np.arange(h) / k - y0) / (y1 - y0), 0, 1); a[..., 3] *= t[:, None]; im.paste(Image.fromarray(a.astype(np.uint8), "RGBA"))
+@thing(9, 8)
+def mastdown(im, d, k, n="1"):  # what holds a platform up: a thick edge, two braces, and the mast going down and down until the sea haze hides it
+    poly(im, [(4.05, .2), (4.95, .2), (4.72, 7.9), (4.28, 7.9)], WOOD, k, .6, 1.2); [bar(im, (x, .5), (4.5 + s_ * .2, 3.1), .3, (150, 100, 62), k) for x, s_ in ((1.0, -1), (8.0, 1))]
+    for y in (3.0, 3.35, 5.2): bar(im, (4.0, y), (5.0, y), .14, (214, 182, 126), k)
+    _fade(im, k, 2.6, 7.6); box(im, .03, 0, 8.97, .5, (168, 114, 70), k, .04)
+    if n == "2": a = np.asarray(im).copy(); a[:int(1.02 * k), int(3.95 * k):int(5.95 * k), 3] = 0; im.paste(Image.fromarray(a, "RGBA"))
+@thing(9, 9)
 def bigsail(im, d, k, col="e8584e"):
-    c = rgbof(col); bar(im, (4.5, 6.95), (4.5, .1), .4, WOOD, k)
+    c = rgbof(col); bar(im, (4.5, 8.95), (4.5, .1), .4, WOOD, k); _fade(im, k, 6.2, 8.9)
     for i in range(8):
         a, b = .3 + i * 1.05, .3 + (i + 1) * 1.05; dip = lambda x: .5 * math.sin((x - .3) / 8.4 * math.pi); poly(im, [(a, .8), (b, .8), (b, 5.2 + dip(b)), (a, 5.2 + dip(a))], c if i % 2 else (252, 246, 230), k, .8, 1.12)
     bar(im, (.1, .7), (8.9, .7), .26, WOOD, k)
@@ -173,10 +180,14 @@ def critters():
     B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee", "battle"); idx = json.load(open(f"{B}/index.json")); P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "countess")
     op = lambda n: Image.open(f"{B}/{n}.webp").convert("RGBA")
     def dye(im, hue, sat=1., light=1.): a = np.asarray(im).astype(np.float32).copy(); o = cityart._hue(a[..., :3], hue); m = o.mean(-1, keepdims=True); a[..., :3] = np.clip((m + (o - m) * sat) * light, 0, 255); return Image.fromarray(a.astype(np.uint8), "RGBA")
-    crab = op("gl-reef-crab"); w = 520; crab = crab.resize((w, int(crab.height * w / crab.width)), Image.LANCZOS); im = Image.new("RGBA", (560, 520), (0, 0, 0, 0)); k = 100
-    boot = Image.new("RGBA", (560 * 2, 520 * 2), (0, 0, 0, 0)); k2 = 200  # drawn big, then shrunk
-    poly(boot, [(1.75, .25), (3.85, .1), (4.0, 1.9), (4.6, 2.9), (4.95, 4.2), (4.9, 4.75), (1.3, 4.8), (1.2, 4.0), (1.75, 3.0)], (150, 92, 56), k2, .55, 1.25, 6); poly(boot, [(1.15, 4.6), (5.05, 4.55), (5.05, 4.98), (1.1, 5.0)], (74, 48, 40), k2); poly(boot, [(1.65, .2), (3.95, .05), (3.98, .55), (1.68, .72)], (196, 134, 86), k2); [rope(boot, [(2.0, y), (3.3, y - .22)], k2, .07, (240, 222, 178)) for y in (1.2, 1.7, 2.2, 2.7)]; rope(boot, [(3.3, 2.5), (4.3, 2.2), (4.7, 1.5)], k2, .07, (240, 222, 178))
-    boot = boot.resize((560, 520), Image.LANCZOS); im.alpha_composite(crab, (0, 520 - crab.height - 4)); im.alpha_composite(boot.crop((0, 0, 560, 380)).resize((400, 271), Image.LANCZOS), (150, 0)); face = crab.crop((0, 0, 330, crab.height)); im.alpha_composite(face, (0, 520 - crab.height - 4)); im = im.crop(im.getchannel("A").getbbox())
+    crab = op("gl-reef-crab"); w = 400; crab = crab.resize((w, int(crab.height * w / crab.width)), Image.LANCZOS); im = Image.new("RGBA", (560, 700), (0, 0, 0, 0)); k2 = 200  # the boot is drawn big, then shrunk
+    boot = Image.new("RGBA", (1120, 1400), (0, 0, 0, 0)); LACE = (240, 222, 178)
+    poly(boot, [(1.75, 2.75), (4.35, 2.75), (4.3, 4.3), (4.45, 5.6), (4.4, 6.5), (.5, 6.5), (.35, 5.8), (.6, 5.25), (1.2, 4.95), (1.8, 4.55)], (164, 100, 60), k2, .6, 1.25, 6); poly(boot, [(.32, 6.3), (4.5, 6.3), (4.55, 6.75), (3.2, 6.75), (3.05, 6.62), (.3, 6.62)], (84, 54, 44), k2)
+    shade(boot, (.4 * k2, 5.1 * k2, 1.6 * k2, 6.4 * k2), (188, 124, 78), lambda m: m.pieslice((.45 * k2, 5.2 * k2, 2.3 * k2, 7.3 * k2), 180, 262, fill=255), .7, 1.25, 4); box(boot, 1.55, 2.5, 4.5, 3.1, (206, 144, 92), k2, .22)
+    for y in (3.45, 3.9, 4.35): rope(boot, [(1.9, y), (2.75, y + .2)], k2, .09, LACE); rope(boot, [(1.9, y + .22), (2.75, y - .02)], k2, .09, LACE)
+    rope(boot, [(2.3, 4.65), (1.75, 5.0), (1.95, 5.35)], k2, .08, LACE); rope(boot, [(2.3, 4.65), (2.8, 4.95), (2.65, 5.3)], k2, .08, LACE); boot = boot.resize((560, 700), Image.LANCZOS)
+    top = 268 - int(crab.height * .62); im.alpha_composite(crab, (92, top)); m = np.asarray(im).copy(); m[290:, :, 3] = 0; im = Image.fromarray(m, "RGBA"); im.alpha_composite(boot)  # he looks out over the top
+    claw = crab.crop((0, int(crab.height * .5), int(w * .44), crab.height)); im.alpha_composite(claw, (92, top + int(crab.height * .5))); im = im.crop(im.getchannel("A").getbbox())
     out = {"gl-bootcrab": (im, "gl-reef-crab"), "gl-bossparrot": (dye(op("mistwing"), 165, 1.5, 1.05), "mistwing"), "gl-coralnewt": (dye(op("gl-tide-newt"), 150, 1.1, 1.12), "gl-tide-newt"), "gl-captaincrab": (Image.open(f"{P}/gl-captaincrab.webp").convert("RGBA"), None)}
     for n, (q, like) in out.items():
         if os.path.exists(f"{P}/{n}.webp"): q = Image.open(f"{P}/{n}.webp").convert("RGBA")

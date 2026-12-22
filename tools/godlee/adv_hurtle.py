@@ -110,7 +110,7 @@ def build(A):
                 w = is_(F(flag), i, len(stops) - 1); w = {**w, **({"flag": F(load)} if full else {"not": F(load)})} if load else w
                 t = talk[i][full] if isinstance(talk[i], tuple) else talk[i]; a = A.thing(f"{id}-{i}{'f' if full else ''}", m.id, *at, name, L(*(t or [])), look="hs-cartfull" if full else look, when=w or None)
                 if not t: a.pop("talk")  # out of reach
-    leap = lambda path: ((28, 14), (33, 14)) if {(28, 14), (30, 14), (33, 14)} <= set(path) else None  # the gap over the river
+    leap = lambda path: sorted((list(path).index((28, 14)), list(path).index((33, 14)))) if {(28, 14), (30, 14), (33, 14)} <= set(path) else None  # the gap over the river
     aboard = lambda who, frm, path, flag, i, off, after=(): [hop(frm), *A.ride(path, f"hurtle-{who}", jump=leap(path)), sett(**{F(flag): i}), *after, hop(off)]
     alone = lambda who, path, flag, i: [*A.ride(path, f"hurtle-{who}", solo=True), sett(**{F(flag): i})]
     def lamp(m, *at):

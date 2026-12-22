@@ -80,7 +80,7 @@ export type Step =
   /** The camera slides over to a tile for a moment, so Lee sees what he has just done, and comes back. */
   | { look: { x: number; y: number; secs?: number; /** stays there while the talking goes on, until the next look or the end of the scene */ stay?: boolean } }
   /** An actor (a mine cart) runs along a list of tiles, with Lee aboard, or by itself (solo). It doesn't stay there: set the flag that says where it is now straight after. */
-  | { ride: { who: string; path: [number, number][]; solo?: boolean; /** Where the track has a gap: the cart flies from one tile of the path to another (their places in the list). */ jump?: [number, number]; /** drifting or swimming, not on wheels: slow and quiet */ float?: boolean } };
+  | { ride: { who: string; path: [number, number][]; solo?: boolean; /** drifting or swimming, not on wheels: slow and quiet */ float?: boolean; /** where the track has a gap: the cart flies from one tile of the path to another (their places in the list) */ jump?: [number, number] } };
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
@@ -251,8 +251,8 @@ export class StoryRunner {
     if ("minigame" in st) { if (!this.host.minigame) return; this.block(); this.host.minigame(st.minigame, this.resume); return; }
     if ("look" in st) { if (!this.host.lookAt) return; this.block(); this.host.lookAt(st.look.x, st.look.y, st.look.secs ?? (st.look.stay ? 0.8 : 1.6), this.resume, st.look.stay); return; }
     if ("ride" in st) {
-      const { who, path, solo, jump } = st.ride, end = path[path.length - 1];
-      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, st.ride.float, jump); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
+      const { who, path, solo } = st.ride, end = path[path.length - 1];
+      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, st.ride.float, st.ride.jump); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
       return;
     }
     if ("hop" in st) { if (st.hop.with) f[`at.${st.hop.with}`] = `${st.hop.x},${st.hop.y}`; if (!this.host.hop) return; this.block(); this.host.hop(st.hop.x, st.hop.y, st.hop.with, this.resume, st.hop.fly, st.hop.how); return; }

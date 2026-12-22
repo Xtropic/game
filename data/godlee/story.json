@@ -20327,7 +20327,7 @@
      "then": [
       {
        "say": "",
-       "text": "She's asleep on the warm sand, with Button's chin on her back. She opens one eye, looks at Lee for a long moment, and closes it again."
+       "text": "She's asleep on the warm sand, with Button curled up beside her. She opens one eye, looks at Lee for a long moment, and closes it again."
       },
       {
        "if": {
@@ -20373,7 +20373,7 @@
          "then": [
           {
            "say": "",
-           "text": "All the seals are lying in a ring, with the smallest ones in the middle. Nobody taught them to do that."
+           "text": "All the seals have shuffled in close together, big ones on the outside. Nobody taught them to do that."
           }
          ],
          "else": [
@@ -20555,7 +20555,7 @@
          "then": [
           {
            "say": "",
-           "text": "All the seals are lying in a ring, with the smallest ones in the middle. Nobody taught them to do that."
+           "text": "All the seals have shuffled in close together, big ones on the outside. Nobody taught them to do that."
           }
          ],
          "else": [
@@ -20701,119 +20701,372 @@
    "map": "gl-gg-shore",
    "x": 33,
    "y": 16,
-   "look": "gg-pup",
+   "look": "gg-pupleft",
    "talk": [
     {
      "if": {
-      "not": "gurgle.present"
+      "not": "gurgle.present1"
      },
      "then": [
       {
        "say": "",
-       "text": "Button looks at Lee. He looks at the sea. He has had an idea."
+       "text": "Button bounces up and down. He's got a ball of seaweed. He drops it on Lee's boot."
       },
       {
-       "ride": {
-        "who": "gurgle-button2",
-        "path": [
-         [
-          33,
-          16
-         ],
-         [
-          33,
-          18
-         ],
-         [
-          37,
-          19
-         ],
-         [
-          39,
-          18
-         ],
-         [
-          36,
-          18
-         ],
-         [
-          33,
-          16
+       "choose": "Throw it for him?",
+       "options": [
+        {
+         "label": "Throw it as far as you can!",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Go on, then. FETCH!\""
+          },
+          {
+           "say": "ash",
+           "text": "\"Wuff!\""
+          },
+          {
+           "ride": {
+            "who": "gurgle-button2",
+            "path": [
+             [
+              33,
+              16
+             ],
+             [
+              34,
+              18
+             ],
+             [
+              38,
+              19
+             ],
+             [
+              37,
+              18
+             ],
+             [
+              33,
+              16
+             ]
+            ],
+            "solo": true,
+            "float": true
+           }
+          },
+          {
+           "say": "",
+           "text": "He's back! It isn't the seaweed. It's a honey salve. It has been slightly chewed."
+          },
+          {
+           "say": "rhea",
+           "text": "\"That's... not what I threw. Thank you, Button!\""
+          },
+          {
+           "add": {
+            "have.salve": 1
+           }
+          },
+          {
+           "set": {
+            "gurgle.present1": true
+           }
+          },
+          {
+           "toast": "Found: a honey salve"
+          }
          ]
-        ],
-        "solo": true,
-        "float": true
-       }
-      },
-      {
-       "say": "",
-       "text": "He comes back with a present in his mouth, and drops it on Lee's boot. It's a honey salve. It has been slightly chewed."
-      },
-      {
-       "say": "rhea",
-       "text": "\"For me? Thank you, Button!\""
-      },
-      {
-       "add": {
-        "have.salve": 1
-       }
-      },
-      {
-       "set": {
-        "gurgle.present": true
-       }
-      },
-      {
-       "toast": "Found: a honey salve"
+        },
+        {
+         "label": "Not now",
+         "do": [
+          {
+           "say": "",
+           "text": "Button puts his chin on it, and waits."
+          }
+         ]
+        }
+       ]
       }
      ],
      "else": [
       {
-       "say": "",
-       "text": "Button rolls onto his back and sneezes. Then he's off again. He wants Lee to watch."
-      },
-      {
-       "ride": {
-        "who": "gurgle-button2",
-        "path": [
-         [
-          33,
-          16
-         ],
-         [
-          34,
-          18
-         ],
-         [
-          38,
-          19
-         ],
-         [
-          35,
-          20
-         ],
-         [
-          32,
-          18
-         ],
-         [
-          33,
-          16
+       "if": {
+        "not": "gurgle.present2"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Button bounces up and down. He's got a ball of seaweed. He drops it on Lee's boot."
+        },
+        {
+         "choose": "Throw it for him?",
+         "options": [
+          {
+           "label": "Throw it as far as you can!",
+           "do": [
+            {
+             "say": "rhea",
+             "text": "\"Go on, then. FETCH!\""
+            },
+            {
+             "say": "ash",
+             "text": "\"Wuff!\""
+            },
+            {
+             "ride": {
+              "who": "gurgle-button2",
+              "path": [
+               [
+                33,
+                16
+               ],
+               [
+                32,
+                18
+               ],
+               [
+                28,
+                19
+               ],
+               [
+                30,
+                18
+               ],
+               [
+                33,
+                16
+               ]
+              ],
+              "solo": true,
+              "float": true
+             }
+            },
+            {
+             "say": "",
+             "text": "He's back! It isn't the seaweed. It's somebody's enormous spotty underpants."
+            },
+            {
+             "say": "rhea",
+             "text": "\"Oh no. Oh no, no, no. Whose ARE these?\""
+            },
+            {
+             "say": "",
+             "text": "Charlee looks out to sea and pretends he doesn't know anybody."
+            },
+            {
+             "pay": -10,
+             "then": []
+            },
+            {
+             "say": "rhea",
+             "text": "\"Hang on. There's ten coin in the pocket. Who has a pocket in their PANTS?\""
+            },
+            {
+             "set": {
+              "gurgle.present2": true
+             }
+            }
+           ]
+          },
+          {
+           "label": "Not now",
+           "do": [
+            {
+             "say": "",
+             "text": "Button puts his chin on it, and waits."
+            }
+           ]
+          }
          ]
-        ],
-        "solo": true,
-        "float": true
-       }
-      },
-      {
-       "say": "rhea",
-       "text": "\"He'll lose the white fluff soon and get a proper waterproof coat. Then there'll be no stopping him.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "not": "gurgle.present3"
+         },
+         "then": [
+          {
+           "say": "",
+           "text": "Button bounces up and down. He's got a ball of seaweed. He drops it on Lee's boot."
+          },
+          {
+           "choose": "Throw it for him?",
+           "options": [
+            {
+             "label": "Throw it as far as you can!",
+             "do": [
+              {
+               "say": "rhea",
+               "text": "\"Go on, then. FETCH!\""
+              },
+              {
+               "say": "ash",
+               "text": "\"Wuff!\""
+              },
+              {
+               "ride": {
+                "who": "gurgle-button2",
+                "path": [
+                 [
+                  33,
+                  16
+                 ],
+                 [
+                  35,
+                  18
+                 ],
+                 [
+                  39,
+                  19
+                 ],
+                 [
+                  40,
+                  18
+                 ],
+                 [
+                  36,
+                  18
+                 ],
+                 [
+                  33,
+                  16
+                 ]
+                ],
+                "solo": true,
+                "float": true
+               }
+              },
+              {
+               "say": "",
+               "text": "He's gone a long time. Then he's back, puffing, dragging something nearly as big as he is."
+              },
+              {
+               "say": "",
+               "text": "It's the anchor off a toy boat, a teapot, and eleven feet of string. The teapot is full of coins."
+              },
+              {
+               "say": "rhea",
+               "text": "\"Button. You are the best at fetching in the whole world.\""
+              },
+              {
+               "say": "ash",
+               "text": "\"...Wuff?\""
+              },
+              {
+               "say": "rhea",
+               "text": "\"Joint best.\""
+              },
+              {
+               "pay": -30,
+               "then": []
+              },
+              {
+               "set": {
+                "gurgle.present3": true
+               }
+              },
+              {
+               "toast": "Button is Lee's friend for life!"
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": [
+              {
+               "say": "",
+               "text": "Button puts his chin on it, and waits."
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "",
+           "text": "Button bounces up and down. He's got a ball of seaweed. He drops it on Lee's boot."
+          },
+          {
+           "choose": "Throw it for him?",
+           "options": [
+            {
+             "label": "Throw it as far as you can!",
+             "do": [
+              {
+               "say": "rhea",
+               "text": "\"Go on, then. FETCH!\""
+              },
+              {
+               "say": "ash",
+               "text": "\"Wuff!\""
+              },
+              {
+               "ride": {
+                "who": "gurgle-button2",
+                "path": [
+                 [
+                  33,
+                  16
+                 ],
+                 [
+                  34,
+                  18
+                 ],
+                 [
+                  38,
+                  19
+                 ],
+                 [
+                  36,
+                  18
+                 ],
+                 [
+                  32,
+                  18
+                 ],
+                 [
+                  33,
+                  16
+                 ]
+                ],
+                "solo": true,
+                "float": true
+               }
+              },
+              {
+               "say": "",
+               "text": "He's back! With the seaweed! He looks extremely surprised about it."
+              },
+              {
+               "say": "rhea",
+               "text": "\"He'll lose the white fluff soon and get a proper waterproof coat. Then there'll be no stopping him.\""
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": [
+              {
+               "say": "",
+               "text": "Button puts his chin on it, and waits."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }
    ],
    "when": {
-    "flag": "gurgle.done"
+    "flag": "gurgle.back"
    },
    "name": "Button"
   },
@@ -21030,8 +21283,8 @@
   {
    "id": "gurgle-prof1",
    "map": "gl-gg-gullet",
-   "x": 30,
-   "y": 27,
+   "x": 27,
+   "y": 26,
    "look": "gg-prof",
    "talk": [
     {
@@ -22131,6 +22384,11 @@
      ]
     }
    ],
+   "when": {
+    "below": {
+     "gg.tide": 1
+    }
+   },
    "name": "The old wreck"
   },
   {
@@ -23828,7 +24086,7 @@
        "else": [
         {
          "say": "",
-         "text": "He's snug in the water. It takes nearly all the weight of that bell. He isn't going anywhere."
+         "text": "He's snug in the water. There's air trapped up inside that bell, and it's floating him like a cork. He isn't going anywhere."
         }
        ]
       }
@@ -24066,7 +24324,7 @@
          "then": [
           {
            "say": "gurgle-prof",
-           "text": "\"That bell weighs a ton, but the water's holding it up for him. Take away the water, and let's see how he likes it!\""
+           "text": "\"That bell weighs a ton, but there's air trapped in it, so the water's holding it up for him. Take away the water, and let's see how he likes it!\""
           }
          ],
          "else": [
@@ -24093,7 +24351,7 @@
   {
    "id": "gurgle-prof6",
    "map": "gl-gg-shore",
-   "x": 39,
+   "x": 37,
    "y": 9,
    "look": "gg-prof",
    "talk": [
@@ -48617,7 +48875,7 @@
    "on": "",
    "burn": 0,
    "wait": 3.5,
-   "heel": 0,
+   "heel": 10,
    "fail": [
     {
      "say": "",
@@ -65805,7 +66063,7 @@
    {
     "set": {
      "gurgle.done": true,
-     "at.gurgle-pearl": "39,11"
+     "at.gurgle-pearl": "39,8"
     }
    },
    {
@@ -65819,17 +66077,77 @@
    {
     "look": {
      "x": 33,
-     "y": 16,
+     "y": 17,
      "stay": true
     }
    },
    {
     "say": "",
-    "text": "Down at the edge of the sea, something small and white pops out of the waves. The big seal lifts her head."
+    "text": "Down at the edge of the sea, something small and white pops out of the waves."
+   },
+   {
+    "set": {
+     "gurgle.back": true
+    }
+   },
+   {
+    "ride": {
+     "who": "gurgle-button2",
+     "path": [
+      [
+       38,
+       19
+      ],
+      [
+       36,
+       18
+      ],
+      [
+       34,
+       18
+      ],
+      [
+       33,
+       16
+      ]
+     ],
+     "solo": true,
+     "float": true
+    }
    },
    {
     "say": "",
-    "text": "She doesn't make a sound. She just goes to him, as fast as she can go, and puts her nose against his nose."
+    "text": "The big seal lifts her head. She doesn't make a sound. She just goes to him, as fast as she can go."
+   },
+   {
+    "ride": {
+     "who": "gurgle-sealmum",
+     "path": [
+      [
+       32,
+       15
+      ],
+      [
+       31,
+       16
+      ],
+      [
+       32,
+       16
+      ]
+     ],
+     "solo": true,
+     "float": true
+    }
+   },
+   {
+    "set": {
+     "at.gurgle-sealmum": "32,16"
+    }
+   },
+   {
+    "say": "",
+    "text": "She puts her nose against his nose."
    },
    {
     "say": "",
@@ -65838,7 +66156,7 @@
    {
     "look": {
      "x": 40,
-     "y": 10,
+     "y": 9,
      "stay": true
     }
    },

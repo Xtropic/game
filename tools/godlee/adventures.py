@@ -350,8 +350,9 @@ class Adventure(City):
     def look(A, x, y, secs=None): return {"look": dict(x=x, y=y, stay=True, **({"secs": secs} if secs else {}))}  # in a script: the camera goes there and stays while they talk, until the next look or the end
     def ride(A, path, look, solo=False, then=(), float=False, jump=None):
         """Steps for a talk or a script: a cart (an actor's id) runs along a list of tiles with Lee and Charlee in it, or by itself (solo).
-        float: drifting or swimming, slow and quiet (a raft, a duck, a seal). jump: (tile, tile) of the path where the track has a gap: the cart flies over it."""
-        return [{"ride": dict(who=look, path=[list(p) for p in path], **({"solo": True} if solo else {}), **({"float": True} if float else {}), **({"jump": sorted(list(path).index(t) for t in jump)} if jump else {}))}, *A.lines(None, list(then))]
+        float: drifting or swimming, slow and quiet (a raft, a duck, a seal).
+        jump: (i, j): it flies over a gap in the track, from path[i] to path[j]."""
+        return [{"ride": dict(who=look, path=[list(p) for p in path], **({"solo": True} if solo else {}), **({"float": True} if float else {}), **({"jump": list(jump)} if jump else {}))}, *A.lines(None, list(then))]
     def ladder(A, id, m, at, to, ask="Climb down the rope ladder?", name="A rope ladder", pic="made/ropeladder", w=1.0, when=None):
         m.items.append(dict(pic=pic, x=at[0] + .5 - w / 2, y=at[1], w=w, dy=.1, **({"when": when} if when else {}))); m._cover(*at, *at, "L"); return A.thing(id, m.id, *at, name, [A.choose(ask, A.opt("Yes", [{"hop": {"x": to[0], "y": to[1]}}]), A.opt("Not yet", []))], when=when)
     def crumble(A, m, at, text="The plank drops away behind him!"):

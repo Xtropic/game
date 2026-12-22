@@ -94,9 +94,9 @@ def build(A):
     # ================================================================ 3. The Rigging
     m = A.outside(RG, "The Rigging", 42, 30, (8, 23), style="high", grade={"plank": [[236, 196, 140], .6, 1.16], "cloud": [[86, 186, 214], .9, .86]}); m.art["cliff"] = 0  # looking down on the lagoon from the top of the masts
     m.look["decals"].append(["made/deckbelow", 9, 9, 22])
-    for b in ((4, 21, 12, 25), (18, 19, 25, 24), (30, 15, 37, 20), (18, 5, 25, 10), (26, 8, 34, 9), (4, 6, 10, 10)): m.fill(*b, "_")
+    for b in ((4, 21, 12, 25), (18, 19, 25, 24), (30, 15, 37, 20), (18, 5, 25, 10), (26, 8, 34, 9), (4, 6, 10, 10)): m.fill(*b, "_"); m.look["decals"].append(["made/mastdown" + (":2" if b[0] == 4 and b[1] == 21 else ""), b[0], b[3] + 1, b[2] - b[0] + 1])
     span(m, [13, 22, 17, 23], LEFT, "made/yard"); span(m, [26, 19, 29, 20], RIGHT, "made/yard"); span(m, [31, 10, 33, 14], LEVEL, "made/net"); span(m, [6, 11, 8, 20], RIGHT, "made/netlong")
-    for x, y, w, c in ((13, 8, 9, "e8584e"), (1, 20, 9, "3f8fd0"), (27, 27, 9, "f0b83c")): m.items.append(dict(pic="made/bigsail:" + c, x=x, y=y, w=w, dy=0))
+    for x, y, w, c in ((13, 8, 9, "e8584e"), (1, 20, 9, "3f8fd0"), (27, 27, 9, "f0b83c")): m.items.append(dict(pic="made/bigsail:" + c, x=x, y=y + 2, w=w, dy=0, hang=True))
     sailtalk = ["*Lee hauls on a rope. Over his head, an enormous striped sail swings round and goes WHUMP.", "L:The wind pushes on the sail, and the sail's up high, so it pushes the whole ship over. Haul it the other way, and she'll lean the other way!"]
     tip("sail1", m, 6, 23, [0, 2], "A sail rope", sailtalk, pic="made/sailrope"); tip("sail2", m, 22, 22, [0, 2], "A sail rope", pic="made/sailrope"); tip("sail5", m, 5, 8, [0, 2], "A sail rope", pic="made/sailrope")
     three = ["*Two ropes here, one for each side.", "L:If I pull them both the same, she'll sit up STRAIGHT. Left, right... or level!"]; tip("sail3", m, 35, 18, [0, 1, 2], "Two sail ropes", three, pic="made/sailrope"); tip("sail4", m, 23, 7, [0, 1, 2], "Two sail ropes", pic="made/sailrope")
@@ -168,7 +168,7 @@ def build(A):
     A.door(m, [(44, 15), (44, 16), (44, 17)], (GD, 3, 16), "right")
     for w, t, at in (({"flag": [Q(1), F("knocked")]}, "Tell Bosun Bootle what the Captain was really saying!", (15, 19)), ({"flag": [Q(1), F("beat")]}, "The Captain won't listen. Is there something he WOULD know, if he heard it?", (6, 14)), ({"flag": [Q(1), F("home")]}, "The golden doors are open. Something in there is knocking.", (12, 16)), ({"flag": Q(1)}, "Roll the brass globe home, by leaning the ship. Follow the groove in the floor!", (28, 22))): A.aim(m, {**w, "not": F("done")}, t, at)
     m.resets += [F("globe")]  # the globe rolls back to its start while nobody is looking
-    sky(m, "_", "sand", [[150, 52, 74], .92, .95])
+    sky(m, "_", "sand", [[150, 52, 74], .92, .95]); dress(A, m, 80, 36, ("made/hullplank:3", 3.4, 3), ("made/hullplank:3", 2.8, 2), on="R")
 
     for sp, fam, nm, tem, look in (("saltwarden", "brineback", "Boot crab", "proud", "gl-bootcrab"), ("courier-mistwing", "mistwing", "Bossy parrot", "bold", "gl-bossparrot"), ("canal-wadeskin", "wadeskin", "Coral newt", "gentle", "gl-coralnewt")): critters.KINDS[sp] = critters.K(sp, fam, nm, "", tem); critters.OWN[sp] = look
     A.quests.append(dict(id="countess", name="Knock, knock... knock", giver=B, steps=["Lean the ship towards the beach, and climb aboard.", "Get across the Sunny Deck.", "Find the hatch handle, up in the Rigging.", "Cross the Orange Garden.", "Roll the globe home, and talk to the Captain."])); A.where = {"countess": ("Bosun Bootle", LG)}
