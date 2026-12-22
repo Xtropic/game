@@ -16,6 +16,7 @@ export const TITLE = GODLEE ? "God Lee" : "The Lull";
 const SWAPS: [RegExp, string][] = GODLEE ? [
   [/\bRhea sings the foal song\b/g, "Lee whistles for Charlee"], [/\bRhea hums a phrase of the foal song\b/g, "Lee whistles a little tune"], [/\bhum them back\b/g, "whistle them back"],
   [/\bthe drover's pace\b/g, "a steady pace"], [/\bthe drover's band\b/g, "the steady band"], [/\bbefore the whole post\b/g, "in front of everyone"], [/\bbelow the bathhouse\b/g, "below the lighthouse"],
+  [/\bfor hard bones and long marches\b/g, "for strong bones and long walks"], [/\bwhat an army can spare; wiry and wary\b/g, "small meals; light and careful"], [/\branging ahead of the column\b/g, "exploring ahead of everyone"], [/\blying beside the hurt in the infirmary\b/g, "keeping poorly friends company"], // the pens' hints
   [/\bkind of kith\b/g, "kind of critter"], [/\bthe kith are\b/g, "the critters are"], [/\bThe kith are\b/g, "The critters are"], [/\bwhich kith\b/g, "which critter"], [/\byearlings\b/g, "youngsters"], [/\byearling\b/g, "youngster"], [/\bYearling\b/g, "Youngster"],
   [/\bthe foal song\b/g, "Lee's whistle"], [/\bfoal song\b/g, "whistle"], [/\bFoal song\b/g, "Whistle"],
   [/\bRhea's\b/g, "Lee's"], [/\bRhea\b/g, "Lee"],

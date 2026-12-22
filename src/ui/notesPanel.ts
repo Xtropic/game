@@ -1,5 +1,6 @@
 // Notes: every word the story has explained so far, so a player who skipped past a note can look it up (J).
 // God Lee's notebook has tabs (Notes, Big ideas, Combo Book, Hats, Ranks): left/right (or LB/RB) switch, up/down scroll.
+import { sfx } from "../audio/music";
 import FAVOURS from "../../data/godlee/favours.json";
 import { keyFor, padState, type Input } from "../core/input";
 import { readable, safe, sofa } from "./safe";
@@ -46,10 +47,10 @@ export class NotesPanel {
   update(inp: Input): boolean {
     if (inp.wasPressed("cancel") || inp.wasPressed("notes") && !GODLEE) return false;
     const n = this.tabs.length;
-    if (inp.wasPressed("left") || inp.wasPressed("notes")) { this.tab = (this.tab + n - 1) % n; this.scroll = 0; this.draw(); }
-    else if (inp.wasPressed("right") || inp.wasPressed("ledger")) { this.tab = (this.tab + 1) % n; this.scroll = 0; this.draw(); }
-    else if (inp.wasPressed("down")) { this.scroll = Math.min(this.scroll + 1, Math.max(0, this.tabs[this.tab].entries.length - 1)); this.draw(); }
-    else if (inp.wasPressed("up")) { this.scroll = Math.max(0, this.scroll - 1); this.draw(); }
+    if (inp.wasPressed("left") || inp.wasPressed("notes")) { this.tab = (this.tab + n - 1) % n; this.scroll = 0; this.draw(); sfx.bump(); }
+    else if (inp.wasPressed("right") || inp.wasPressed("ledger")) { this.tab = (this.tab + 1) % n; this.scroll = 0; this.draw(); sfx.bump(); }
+    else if (inp.wasPressed("down")) { this.scroll = Math.min(this.scroll + 1, Math.max(0, this.tabs[this.tab].entries.length - 1)); this.draw(); sfx.bump(); }
+    else if (inp.wasPressed("up")) { this.scroll = Math.max(0, this.scroll - 1); this.draw(); sfx.bump(); }
     return true;
   }
 

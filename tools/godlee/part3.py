@@ -260,7 +260,7 @@ def add(G):
             {"battle": "gl-greyford", "win": [
                 mood("wonder"),
                 n("Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."),
-                n("The needle cracks right down the middle."),
+                sfx("crack"), n("The needle cracks right down the middle."),
                 sett(light="day"),  # the place gets its colour back on screen (exploreScene.ts), under the next line
                 n("Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
                 n("People blink, and stretch, and look at each other. Somebody starts crying with relief. A dog barks."),

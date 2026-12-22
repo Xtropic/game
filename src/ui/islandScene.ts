@@ -254,7 +254,7 @@ export const MILESTONES: Record<Milestone, { note: string; say: string }> = {
 
 export class IslandScene implements Scene {
   readonly id = "island";
-  readonly music = "lull";
+  readonly music = "wonder";
   readonly view = new Container();
   private g = new Graphics();
   private fx = new Graphics();
@@ -312,7 +312,7 @@ export class IslandScene implements Scene {
     for (const m of this.sim.events.splice(0)) this.queue.push(MILESTONES[m].say);
     for (const s of this.sim.newSpecies.splice(0)) this.queue.push(`New species: the ${s}!`);
     this.bannerT -= dt;
-    if (this.bannerT <= 0 && this.queue.length) { this.banner.text = this.queue.shift()!; this.bannerT = 3; sfx.join(); }
+    if (this.bannerT <= 0 && this.queue.length) { this.banner.text = this.queue.shift()!; this.bannerT = 3; sfx.quest(); }
     if (this.bannerT <= 0) this.banner.text = "";
     this.draw();
   }
