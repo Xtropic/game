@@ -1,0 +1,503 @@
+{
+ "id": "gl-uk-frost",
+ "name": "The Glacier's Toe",
+ "music": "town",
+ "legend": {
+  "*": "snow",
+  "-": "water",
+  "F": "campfire",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "s": "steps"
+ },
+ "rows": [
+  "RRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRR**RRRRRRRRRRRooooRRRRRR***RRRRRRRRRRRRRRR",
+  "RRRRR**RRRRRRRRRRRooooRRRR*******RRRRRRRRRRRRR",
+  "RRRRR**R*****RRRRRRooRRRRRR***********RRRRRRRR",
+  "RRRR**********RRRRRooRRRRRRR***********RRRRRRR",
+  "RRR**********L**RRRooRRRRRR*********F***RRRRRR",
+  "RR*L***************oo***s****************RRRRR",
+  "RR*****************oo***s****************RRRRR",
+  "RR************L****oo***s***************LRRRRR",
+  "RRR*L***********RRRooRRRR****************RRRRR",
+  "RRRR*********L*RRRRooRRRR**L*************RRRRR",
+  "RRRRRRRRR*******oooooRRRRR*************L*RRRRR",
+  "RR-----RRRRR**oooRRooRRRRRRRR***********RRRRRR",
+  "R------RRRRR**oooRRooRRRRRRRRRRR*****RR-----RR",
+  "RR-----RRRRRRRRRRRRRRRRRRRRRRRRRsssRRR------RR",
+  "RRRR--RRRRooooRRRRRRRRRRRRRRRRRRsssRRRR-----RR",
+  "RRRRRRRRRRoooooooooooooo***RRR*****RRRRRR-RRRR",
+  "RRRRRRRR******o***************************RRRR",
+  "RRRRRRRR******o***************L************RRR",
+  "RRRRRRRR******o**********************L******RR",
+  "RRRRRRRR******o****************************RRR",
+  "RRRRRRRR******o***************************RRRR",
+  "RRRoooooooooooooooooooooooooooooooooooooooooRR",
+  "RRRoooooooooooooooooooooooooooooooooooooooooRR",
+  "RRRoooooooooooooooooooooooooooooooooooooooooRR",
+  "RRRRRRRRRRR***************R*******RRRRRRRRRRRR",
+  "RRRRRRRRRRR***************************RRRRRRRR",
+  "RRRRRRRRRR*******L**********************RRRRRR",
+  "RRRRRRRRRR***L**************************RRRRRR",
+  "RRRRRRRRRRR***********************L****RRRRRRR",
+  "RR-----RRRRR************************R-------RR",
+  "R------RRRRR**RRRRRR*********----RRRR--------R",
+  "RRR---RRRRRR**RRRRRRRRRR---------RRRRR------RR",
+  "RRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 2
+  }
+ ],
+ "states": [
+  {
+   "when": {},
+   "kind": "water",
+   "at": [
+    [
+     18,
+     1,
+     21,
+     2
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "flag": "kettle.heat",
+    "not": "kettle.cool"
+   },
+   "kind": "water",
+   "at": [
+    [
+     19,
+     3,
+     20,
+     13
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "flag": "kettle.heat"
+   },
+   "kind": "water",
+   "at": [
+    [
+     14,
+     12,
+     16,
+     13
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "flag": "kettle.cool"
+   },
+   "kind": "water",
+   "at": [
+    [
+     16,
+     11,
+     18,
+     11
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {},
+   "kind": "water",
+   "at": [
+    [
+     3,
+     22,
+     11,
+     24
+    ],
+    [
+     17,
+     22,
+     43,
+     24
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": "kettle.fall"
+   },
+   "kind": "water",
+   "at": [
+    [
+     12,
+     22,
+     16,
+     24
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "flag": "kettle.fall"
+   },
+   "kind": "water",
+   "at": [
+    [
+     20,
+     16,
+     23,
+     16
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "flag": "kettle.fall"
+   },
+   "kind": "water",
+   "at": [
+    [
+     15,
+     16,
+     19,
+     16
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "flag": "kettle.fall"
+   },
+   "kind": "water",
+   "at": [
+    [
+     14,
+     16,
+     14,
+     21
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "flag": "kettle.fall"
+   },
+   "kind": "water",
+   "at": [
+    [
+     10,
+     15,
+     13,
+     16
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "kettle.heat"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     21,
+     6,
+     22,
+     8
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "set.kettle-hotstone"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     28,
+     3,
+     29,
+     4
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.heat"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     18,
+     3,
+     19,
+     3
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.fall"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     10,
+     16,
+     12,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "kettle.fall"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     10,
+     16,
+     12,
+     16
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 19.5,
+   "y": 1.5,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 19.5,
+   "y": 4.5,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "flag": "kettle.heat",
+    "not": "kettle.cool"
+   }
+  },
+  {
+   "x": 19.5,
+   "y": 8.5,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "flag": "kettle.heat",
+    "not": "kettle.cool"
+   }
+  },
+  {
+   "x": 19.5,
+   "y": 12.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "flag": "kettle.heat",
+    "not": "kettle.cool"
+   }
+  },
+  {
+   "x": 5.0,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 9.5,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 19.0,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 24.0,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 29.0,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 34.0,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 39.0,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 42.5,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 14.0,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": "kettle.fall"
+   }
+  },
+  {
+   "x": 21.5,
+   "y": 16.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "flag": "kettle.fall"
+   }
+  },
+  {
+   "x": 17.0,
+   "y": 16.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "flag": "kettle.fall"
+   }
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "r": 3,
+   "color": 13167871
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "r": 4.5,
+   "color": 13167871
+  },
+  {
+   "x": 34,
+   "y": 8,
+   "r": 5,
+   "color": 13167871
+  },
+  {
+   "x": 30,
+   "y": 2,
+   "r": 2.6,
+   "color": 13167871
+  },
+  {
+   "x": 14,
+   "y": 15,
+   "r": 3.4,
+   "color": 13167871
+  },
+  {
+   "x": 30,
+   "y": 20,
+   "r": 4,
+   "color": 13167871
+  },
+  {
+   "x": 24,
+   "y": 28,
+   "r": 4,
+   "color": 13167871
+  },
+  {
+   "x": 13,
+   "y": 32,
+   "r": 2.6,
+   "color": 13167871
+  },
+  {
+   "x": 36,
+   "y": 5,
+   "r": 4,
+   "color": 16756848
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "not": "kettle.heat"
+   },
+   "text": "Ice blocks the way. What could melt it? Try the red wheel.",
+   "at": [
+    14,
+    9
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.cool"
+   },
+   "text": "The melted ice has filled the hollow. Turn the blue wheel.",
+   "at": [
+    13,
+    9
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.fall"
+   },
+   "text": "On through the ice, and down. The waterfall is frozen solid. Warm it up.",
+   "at": [
+    30,
+    17
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.s4"
+   },
+   "text": "The waterfall made a bridge. Cross over.",
+   "at": [
+    13,
+    23
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.done"
+   },
+   "text": "On down, to the striped hills.",
+   "at": [
+    12,
+    32
+   ]
+  }
+ ]
+}

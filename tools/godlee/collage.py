@@ -411,6 +411,13 @@ def paste_cut(im, path, box, flip):
 
 
 # ---------------------------------------------------------------- one map
+def turfed(H, W, pats, turf, region, city):
+    """What grows (or lies) on top of the cliffs outdoors, in this place's own colour."""
+    tex = quilt(H, W, pats.get(turf) or pats["sand"], turf, region)
+    if turf in city["grade"]: c, t, mul = city["grade"][turf]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
+    return tex
+
+
 def build(mid, pats):
     global PX
     if mid in CITY and PX != CITY[mid]["px"]:  # a city's ground is painted a little smaller (it is huge); its buildings stay sharp, on their own sheet
@@ -503,7 +510,7 @@ def build(mid, pats):
         wood = np.pad(np.array([[k in TREE for k in q] for q in raw]), A, mode="edge"); deep = gaussian_filter(np.kron(ndi.binary_erosion(wood, np.ones((3, 3)), border_value=1).astype(np.float32), np.ones((8, 8), np.float32)), 5)
         deep = np.asarray(Image.fromarray(deep).resize(im.size, Image.BILINEAR))[..., None] * .9; a = np.asarray(im).astype(np.float32); a[..., :3] = a[..., :3] * (1 - deep) + np.array((36, 66, 34), np.float32) * (.6 + a[..., :3].mean(-1, keepdims=True) / 320) * deep  # leaf shade under thick woods
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA"); im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), cloudtex if "cloud" in present else None)
-        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), quilt(H, W, pats.get(turf) or pats["sand"], turf, region) if turf else None)
+        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), turfed(H, W, pats, turf, region, city) if turf else None)
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}

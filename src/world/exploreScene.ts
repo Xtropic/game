@@ -204,7 +204,7 @@ export class ExploreScene implements Scene, StoryHost {
   private lineDone: (() => void) | null = null;
   private choiceDone: ((i: number) => void) | null = null;
   private runner!: StoryRunner;
-  private toastLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#f2e3c4", wordWrap: true, wordWrapWidth: 520, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.8 } } });
+  private toastLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: GODLEE ? 18 : 16, fill: GODLEE ? "#fff6e0" : "#f2e3c4", ...(GODLEE ? { stroke: { color: 0x2a1a08, width: 4 } } : {}), wordWrap: true, wordWrapWidth: 520, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.8 } } });
   private toastTime = 0;
   private openKey = "";
   private objective = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: GODLEE ? 16 : 14, fill: GODLEE ? "#fff6e0" : "#e8dcc0", wordWrap: true, wordWrapWidth: 420, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.9 } } });
@@ -248,7 +248,7 @@ export class ExploreScene implements Scene, StoryHost {
   private ledgerButtonBg = new Graphics();
   private ledgerButtonLabel = new Text({ text: "\u{1F4D6} Ledger [L]", style: { fontFamily: "Georgia, serif", fontSize: 13, fontWeight: "bold", fill: "#2a1a08" } });
   private ledgerNew = new Text({ text: "NEW", style: { fontFamily: "Georgia, serif", fontSize: 10, fontWeight: "bold", fill: "#ffffff", stroke: { color: 0xa02010, width: 3 } } });
-  private placeLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#f6ecd4", fontStyle: "italic", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 1 } } });
+  private placeLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#fff6e0", fontStyle: "italic", ...(GODLEE ? { stroke: { color: 0x2a1a08, width: 4 } } : {}), dropShadow: { color: 0, distance: 1, blur: 3, alpha: 1 } } });
   private banner = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 20, fill: "#f2e3c4", align: "center", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
   private bannerTime = 0;
   /** Random numbers for chance meetings; tests can replace it to make them predictable. */

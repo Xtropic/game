@@ -1,0 +1,484 @@
+{
+ "id": "gl-uk-organ",
+ "name": "The Organ Cliffs",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "-": "water",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRRRRRRRRR",
+  "R-----RRRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRRR-----R",
+  "R------RRRRRRRRRR,,,,,,,R,,,,,,RRRRRRRR------R",
+  "R-----RRRRRRR,,,,,,,,,,,,,,,,,,,,,,RRRR------R",
+  "RRR-RRRRRR,,,,,,,L,,,,,,,,,,,L,,,,,,,RRR-----R",
+  "RRRRRRRRR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RR----R",
+  "RRRRRRRR,,,,L,,,,,,,,,,,,,,,,,,,,,,,,,,RRR--RR",
+  "RRRRRRRRR,,,,,,,,,,,,,,,,,,,,,,,,,L,,,,RRRRRRR",
+  "RRRRRRRRRR,,,,,,,,,,,,,L,,,,,,,,,,,,,RRRRRRRRR",
+  "RRRRRRRRRRRRR,,,,,,,,,,,,,,,,,,,,,,RRRRRRRRRRR",
+  "RR-----RRRRRRRRRRRRR,,,,,RRRRRRRRRRRRRR-----RR",
+  "R------RRRRRRRRRRRRRRR,,RRRRRRRRRRRRRR------RR",
+  "RR-----RRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRR-----RR",
+  "RRRRRRRRRRRRRRRRRRRRRR,,RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR,----,,RRR,,,,,,,,R,,,,,,,,RRRRRRRRRRRRR",
+  "RRRRRR,----,,,,,,,,,,,,,,,,,,,L,,,,,,,RRRRRRRR",
+  "RRRRRR,,,,o,,L,L,,,,,,,,,,,,,L,,,,,,,,,,,RRRRR",
+  "RRRRR,,,,,o,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRRR",
+  "RRRRRR,,,,o,,,,L,,,,,,,,,,,,,L,,,,,,,,,,,RRRRR",
+  "RRRRRR,,,,ooooooooooooooooooooooooo,,,,RRRRRRR",
+  "RRRRRR,,,,,,,,,,,,o,,,,,,,,,,,,,,,o,,,,RRRRRRR",
+  "RRRoooooooooooooooooooooooooooooooooooooooooRR",
+  "RRRoooooooooooooooooooooooooooooooooooooooooRR",
+  "RRRoooooooooooooooooooooooooooooooooooooooooRR",
+  "RRRRRRRR,,,,,,,,,RRRRRRRRRRRRR,,,,,,,,RRRRRRRR",
+  "RRRRR,,,,,,,,,,,,,,RR-----R,,,,,,,,,,,,,,RRRRR",
+  "RRRR,,,,,,,,,,,,,,,,------,,,,,,,,,,,,,,,,RRRR",
+  "RRRRR,,,,,,,,,,,,,,,R-----,,,,,,,,,,,,,,,,RRRR",
+  "RRRRRRRRRRR,,,,,RRRRRRR--RRRRR,,,,,,,,,RRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 22,
+   "y": 2
+  }
+ ],
+ "states": [
+  {
+   "when": {},
+   "kind": "water",
+   "at": [
+    [
+     3,
+     23,
+     15,
+     25
+    ],
+    [
+     21,
+     23,
+     31,
+     25
+    ],
+    [
+     37,
+     23,
+     43,
+     25
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w4",
+     "kettle.s3"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     16,
+     23,
+     20,
+     25
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "flag": "set.kettle-drum",
+    "not": "kettle.s3"
+   },
+   "kind": "water",
+   "at": [
+    [
+     16,
+     23,
+     20,
+     25
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w4",
+     "kettle.s3"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     32,
+     23,
+     36,
+     25
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": [
+     "set.kettle-drum",
+     "kettle.s3"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     32,
+     23,
+     36,
+     25
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "flag": "kettle.w4"
+   },
+   "kind": "water",
+   "at": [
+    [
+     10,
+     18,
+     10,
+     21
+    ],
+    [
+     11,
+     21,
+     17,
+     21
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "flag": "kettle.w4",
+    "not": "set.kettle-drum"
+   },
+   "kind": "water",
+   "at": [
+    [
+     18,
+     21,
+     18,
+     22
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "flag": [
+     "kettle.w4",
+     "set.kettle-drum"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     18,
+     21,
+     34,
+     21
+    ],
+    [
+     34,
+     22,
+     34,
+     22
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "kettle.song"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     22,
+     14,
+     23,
+     14
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 5.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 10.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 14.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 23.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 28.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 31.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 39.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 42.5,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 18.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.w4",
+     "kettle.s3"
+    ]
+   }
+  },
+  {
+   "x": 18.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "flag": "set.kettle-drum",
+    "not": "kettle.s3"
+   }
+  },
+  {
+   "x": 34.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.w4",
+     "kettle.s3"
+    ]
+   }
+  },
+  {
+   "x": 34.0,
+   "y": 24.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "set.kettle-drum",
+     "kettle.s3"
+    ]
+   }
+  },
+  {
+   "x": 23,
+   "y": 2,
+   "r": 2.6,
+   "color": 16767392
+  },
+  {
+   "x": 23,
+   "y": 8,
+   "r": 5,
+   "color": 13160703
+  },
+  {
+   "x": 9,
+   "y": 18,
+   "r": 3,
+   "color": 10477792
+  },
+  {
+   "x": 24,
+   "y": 18,
+   "r": 4,
+   "color": 13160703
+  },
+  {
+   "x": 37,
+   "y": 29,
+   "r": 2.8,
+   "color": 11067647
+  },
+  {
+   "x": 12,
+   "y": 28,
+   "r": 3,
+   "color": 16756848
+  },
+  {
+   "x": 29,
+   "y": 6,
+   "r": 3.4,
+   "color": 13160703,
+   "when": {
+    "flag": "kettle.song.0"
+   }
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "r": 3.4,
+   "color": 13160703,
+   "when": {
+    "flag": "kettle.song.1"
+   }
+  },
+  {
+   "x": 34,
+   "y": 9,
+   "r": 3.4,
+   "color": 13160703,
+   "when": {
+    "flag": "kettle.song.2"
+   }
+  },
+  {
+   "x": 17,
+   "y": 6,
+   "r": 3.4,
+   "color": 13160703,
+   "when": {
+    "flag": "kettle.song.3"
+   }
+  },
+  {
+   "x": 23,
+   "y": 10,
+   "r": 3.4,
+   "color": 13160703,
+   "when": {
+    "flag": "kettle.song.4"
+   }
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "kettle.s3",
+    "not": "kettle.done"
+   },
+   "text": "Cold air is coming up the path. Follow it.",
+   "at": [
+    36,
+    30
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.song"
+   },
+   "text": "Ring the five stones in order. The picture on the stone door shows how.",
+   "at": [
+    22,
+    13
+   ]
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w4",
+     "set.kettle-drum"
+    ]
+   },
+   "text": "Turn the wheel to start the water, and watch where it goes.",
+   "at": [
+    13,
+    19
+   ]
+  },
+  {
+   "when": {
+    "flag": "kettle.w4",
+    "not": "set.kettle-drum"
+   },
+   "text": "It leaks! Shut the water off, then push the stone drum into the gap.",
+   "at": [
+    13,
+    19
+   ]
+  },
+  {
+   "when": {
+    "not": "set.kettle-drum"
+   },
+   "text": "Push the stone drum into the gap in the channel.",
+   "at": [
+    18,
+    21
+   ]
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w4",
+     "kettle.s3"
+    ]
+   },
+   "text": "Leak mended. Start the water again!",
+   "at": [
+    13,
+    19
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.s3"
+   },
+   "text": "Over the black rock on the right.",
+   "at": [
+    35,
+    23
+   ]
+  }
+ ]
+}

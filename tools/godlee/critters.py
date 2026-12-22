@@ -48,6 +48,7 @@ SPOTS = [
     ("gl-underroot", "forest", 17, ["dusk-gloamer", "spire-loper"], "gl-spar6"),
 ]
 PIN = {}  # map: (x, y), where a town wants its rustling spot to be
+PLACED = PIN  # the volcano's name for the same thing
 FOE_AT = [[168, 96], [196, 120], [224, 102]]
 
 # The Critter League: five rings, one rank each. A critter enters the ring of the rank just above its own.

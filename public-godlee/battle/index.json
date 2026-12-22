@@ -802,5 +802,16 @@
   "file": "hs-magnus.webp",
   "rig": "person",
   "h": 54
+ },
+ "uk-grum": {
+  "file": "uk-grum.webp",
+  "rig": "beast",
+  "h": 62,
+  "left": true
+ },
+ "uk-hrefna": {
+  "file": "uk-hrefna.webp",
+  "rig": "person",
+  "h": 54
  }
 }

@@ -212,6 +212,12 @@ class Cave(District):
     def lava(s, tiles, when=None): return s.poured("lava", tiles, when, "ff7a2c")
     def stream(s, tiles, when=None): return s.poured("water", tiles, when)
 
+    def ground(s, pick):
+        """What lies underfoot outdoors: pick(x, y) gives a letter (grass, sand, snow...) for each plain floor tile. Call it last. Tiles that
+        lava or water pours over keep their dark rock, so a crossing always looks like one."""
+        for y in range(s.h):
+            for x in range(s.w):
+                if s.g[y][x] == "o" and (x, y) not in s.pours: s.g[y][x] = pick(x, y)
     def show(s): return "   " + "".join(str(x % 10) for x in range(s.w)) + "\n" + "\n".join(f"{y:2d} " + "".join(" " if c == "R" else str(s.floods.get((x, y), s.pours.get((x, y), c) if c == "o" else c)) for x, c in enumerate(r)) for y, r in enumerate(s.g))
     wide = None  # m.wide = 1.4: shows that much more at once, for a sight too big for the screen
     def aurora(s, when): s.lights_ = when  # evening, and the northern lights, while this holds
@@ -364,6 +370,10 @@ class Adventure(City):
     def drop(A, m, at, to, text=None, when=None):
         """A ledge he hops down. One way: make sure there is another way back up."""
         for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "do": A.lines(None, [text] if text else []) + [{"hop": {"x": to[0], "y": to[1]}}], **({"when": when} if when else {})})
+    def geyser(A, m, x, y, to, id, first=(), back=False):
+        """A vent that throws him up to a ledge (to), when he steps on it. back: it is on the ledge, for the way home. first: said once."""
+        flag = f"{A.pid}.geyser"; m.decal("made/geyser", x - .3, y - .3, 1.6)
+        A.steps.append({"map": m.id, "at": [x, y], "do": [A.iff({"not": flag}, A.lines(None, list(first)) + [A.sett(**{flag: True})]) if first else {"sfx": "splash"}, {"sfx": "splash"}, A.toast("WHOOOOSH!"), {"hop": {"x": to[0], "y": to[1], "how": "bounce"}}]})
     def lever(A, id, m, x, y, flag, pics, name="A lever", after=(), w=1.6, dy=.05, dx=.3):
         for p, when in ((pics[0], {"not": flag}), (pics[1], {"flag": flag})): m.items.append(dict(pic=p, x=x - dx, y=y, w=w, dy=dy, when=when))
         m._cover(x, y, x, y, "L"); return A.thing(id, m.id, x, y, name, [A.sfx("clank"), A.iff({"flag": flag}, [A.sett(**{flag: False})], [A.sett(**{flag: True})]), *A.lines(None, list(after))])

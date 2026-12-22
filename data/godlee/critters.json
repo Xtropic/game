@@ -104,44 +104,19 @@
   "look": "gl-treeloper",
   "family": "treeloper"
  },
- "veil-mistwing": {
-  "name": "Rimewing",
-  "look": "bd-rimewing",
-  "family": "mistwing"
- },
- "ice-gloamer": {
-  "name": "Frostmoth",
-  "look": "bd-frostmoth",
-  "family": "gloamer"
- },
- "siege-delver": {
-  "name": "Rime beetle",
-  "look": "bd-rimebeetle",
-  "family": "delver"
- },
- "drove-cat": {
-  "name": "Mossroller",
-  "look": "bd-mossroller",
-  "family": "reedcat"
- },
  "dock-brineback": {
   "name": "Lamp crab",
   "look": "gl-lampcrab",
   "family": "brineback"
  },
- "mine-gloamer": {
-  "name": "Lantern moth",
-  "look": "gl-lampmoth",
+ "ember-gloamer": {
+  "name": "Ember moth",
+  "look": "gl-gloamer:#ffa03c",
   "family": "gloamer"
  },
- "coin-delver": {
-  "name": "Copper beetle",
-  "look": "gl-copperbeetle",
-  "family": "delver"
- },
- "crystal-brineback": {
-  "name": "Crystal crab",
-  "look": "gl-crystalcrab",
-  "family": "brineback"
+ "candle-hearthling": {
+  "name": "Candle pup",
+  "look": "gl-hearthling:#ffc070",
+  "family": "hearthling"
  }
 }

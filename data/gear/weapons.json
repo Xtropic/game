@@ -1543,6 +1543,15 @@
     "wits": 2
    },
    "note": "The gold needle from a very old weighing machine. It always knows when things are in balance."
+  },
+  "gl-heartglass": {
+   "slot": "charm",
+   "name": "Heart of the Kettle",
+   "mods": {
+    "might": 2,
+    "nerve": 2
+   },
+   "note": "A drop of black volcanic glass, as smooth as water. Obsidian is lava that cooled too fast to grow a single crystal."
   }
  }
 }

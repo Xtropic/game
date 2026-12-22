@@ -1,0 +1,432 @@
+{
+ "id": "gl-uk-stair",
+ "name": "The Rainbow Steps",
+ "music": "town",
+ "legend": {
+  "%": "sand",
+  ",": "grass",
+  "-": "water",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "R--RR%%R------RRRRRRR------RRRRRRRRRRRRRRRR-RR",
+  "R---R%%--------RR%%%%%------RRRRRRRRRRRR-----R",
+  "R----%%R------RR%%%%%%%----RRR%%%%%RRRR------R",
+  "R---R%%,,,,,,,RRRR%%%RRRRRRR%%%%------RR-----R",
+  "R--RR,,,,,,,,,,RRR%%RRRRRR%%%%%%------%RRR--RR",
+  "RRR,,,,,,,,,,,,,RR%%RRRRR%%LL%%%%%%%%o%%RRRRRR",
+  "RR,,,,,,,,,,,,,%%%%%%%%%%%%%%%%%%%%%%o%%RRRRRR",
+  "RR,,,,,,,,,,,,,%%%%%%%%%%%%%%L%%%%%%%o%%%RRRRR",
+  "RR,,,,,,,,,,,,,%%%%%%%%%%%%%%%%%%%%%%oL%%RR--R",
+  "RRRL,,,,,,,,,L,,RRRRRRRRR%%%%%%%%%%%%o%%RRR--R",
+  "RRRR,,,,,,,,,,,,RRRRRRRR-%%%%%%%%%%%%o%%RRR--R",
+  "RRRRRR,,,,RR,R-----R------R%%%%%%%%%%o%RRRR--R",
+  "RRRRRRRRRRRRRR-----RRRR-RRRR%%%%%%%RRoRRRRR--R",
+  "R-------RRRRRRRRRRRRR%%%%%%%%%%%%%%%%o%%%%RRRR",
+  "R-------RRRRRRRRRRR%%%%%L%%%%%%%%%%%%o%%%L%%RR",
+  "R------RRRRRRRRRRRRR%%%%%%%%%%%%%%%%%o%%%%%RRR",
+  "RRRRRRRRRRRRRooooooooooooooooooooooooooooooooR",
+  "RRRRRRRRRRRRRooooooooooooooooooooooooooooooooR",
+  "RRRRRR%%%RRRRooooooooooooooooooooooooooooooooR",
+  "RRRR%%%%%%%%RoooRRRRRR%%%%%%%%%%%%%%%%RRRRRRRR",
+  "RRR%L%%%%%%%RoooRRR%%%%%%%%%%%%%%%%%%%%%%RRRRR",
+  "RR%%%%%%%%%%%oooR%%%%%%%%%%%%%%%%%%%%%%%%%%RRR",
+  "RR%%%%%%%%%%%ooo%%%%%%%%%%%%%%%%%%%%%%%%%L%RRR",
+  "RR%%%%%%%%%%%ooo%%%%%L%%%%%%%%%%%%%%%%%%%%RRRR",
+  "RR%%%%%%%%%%RoooRRRR%%%%%%%%%%%%%%%%%%%RRRRRRR",
+  "RRRL%%%%%%%%RoooooooooooRRR%%%%%%%ooooRRRRRRRR",
+  "RRRR%%%%%%%%RoooRRRRRRRR-----oooooooooRR-----R",
+  "RRRR%%%%%%%RRoooRRRRRRRR-----RRRRRoooo-------R",
+  "R----%%%%%RRRoooRR-------RRRRRRRRRRRRR-------R",
+  "R------%%RRRRRRRR----------RRRRRRRRRRRRR-----R",
+  "RRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 2
+  }
+ ],
+ "states": [
+  {
+   "when": {},
+   "kind": "water",
+   "at": [
+    [
+     13,
+     17,
+     33,
+     19
+    ],
+    [
+     39,
+     17,
+     44,
+     19
+    ],
+    [
+     13,
+     20,
+     15,
+     22
+    ],
+    [
+     13,
+     27,
+     15,
+     29
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w1",
+     "kettle.s0"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     34,
+     17,
+     38,
+     19
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w2",
+     "kettle.s1"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     13,
+     23,
+     15,
+     26
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w2": 1
+    },
+    "not": "kettle.s1"
+   },
+   "kind": "water",
+   "at": [
+    [
+     13,
+     23,
+     15,
+     26
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "flag": "kettle.w1"
+   },
+   "kind": "water",
+   "at": [
+    [
+     37,
+     6,
+     37,
+     16
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w2": 2
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     16,
+     26,
+     23,
+     26
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w2": 1
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     34,
+     26,
+     37,
+     28
+    ],
+    [
+     29,
+     27,
+     33,
+     27
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "found.kettle.stairnook"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     18,
+     6,
+     19,
+     6
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 14.8,
+   "y": 18.3,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 20.0,
+   "y": 18.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 25.0,
+   "y": 18.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 30.0,
+   "y": 18.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 33.0,
+   "y": 18.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 41.0,
+   "y": 18.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 44.0,
+   "y": 18.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 14.0,
+   "y": 21.5,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 14.0,
+   "y": 28.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 36.0,
+   "y": 18.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.w1",
+     "kettle.s0"
+    ]
+   }
+  },
+  {
+   "x": 14.0,
+   "y": 24.5,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.w2",
+     "kettle.s1"
+    ]
+   }
+  },
+  {
+   "x": 14.0,
+   "y": 24.5,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "eq": {
+     "kettle.w2": 1
+    },
+    "not": "kettle.s1"
+   }
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "r": 5,
+   "color": 16773324
+  },
+  {
+   "x": 9,
+   "y": 8,
+   "r": 6,
+   "color": 16773324
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "r": 2.6,
+   "color": 16773324
+  },
+  {
+   "x": 34,
+   "y": 5,
+   "r": 3.6,
+   "color": 10477792
+  },
+  {
+   "x": 26,
+   "y": 27,
+   "r": 3,
+   "color": 10477792
+  },
+  {
+   "x": 7,
+   "y": 29,
+   "r": 2.6,
+   "color": 16756848
+  },
+  {
+   "x": 29,
+   "y": 23,
+   "r": 4,
+   "color": 16756848
+  },
+  {
+   "x": 23,
+   "y": 8,
+   "r": 3,
+   "color": 16756848
+  },
+  {
+   "x": 38,
+   "y": 9,
+   "r": 2.2,
+   "color": 15257680
+  },
+  {
+   "x": 3,
+   "y": 26,
+   "r": 2.2,
+   "color": 15257680
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "not": "quest.kettle.1"
+   },
+   "text": "Somebody is waving. Say hello.",
+   "at": [
+    11,
+    9
+   ]
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w1",
+     "kettle.s0"
+    ]
+   },
+   "text": "Turn the wheel by the warm pool.",
+   "at": [
+    29,
+    9
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.s0"
+   },
+   "text": "Walk over the black rock.",
+   "at": [
+    35,
+    18
+   ]
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w2": 2
+    },
+    "not": "kettle.s1"
+   },
+   "text": "That did it! Cross the black rock to the left.",
+   "at": [
+    14,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.s1"
+   },
+   "text": "The second wheel can send water two ways. Send it to the lava.",
+   "at": [
+    21,
+    25
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.done"
+   },
+   "text": "Down the path at the bottom, to the green field.",
+   "at": [
+    7,
+    30
+   ]
+  }
+ ]
+}

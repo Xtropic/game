@@ -1,0 +1,91 @@
+{
+ "id": "kettle",
+ "name": "The Rainbow Kettle",
+ "land": "emberglen",
+ "maps": [
+  "gl-uk-stair",
+  "gl-uk-throat",
+  "gl-uk-organ",
+  "gl-uk-frost",
+  "gl-uk-glass",
+  "gl-uk-heart"
+ ],
+ "rooms": [],
+ "hats": [
+  {
+   "id": "woollykettle",
+   "name": "A hat knitted to fit a kettle",
+   "from": "The Rainbow Kettle, frozen into the Glacier's Toe"
+  },
+  {
+   "id": "watcher",
+   "name": "A lava-watcher's leather cap",
+   "from": "The Rainbow Kettle, over the thin crust in the Painted Hills"
+  }
+ ],
+ "quests": [
+  {
+   "id": "kettle",
+   "name": "All's Well at the Kettle",
+   "giver": "kettle-ketil",
+   "steps": [
+    "Cross the Rainbow Steps, up the stair from the Black Sand Beach. Water turns lava to rock.",
+    "Get over both streams in the Geyser Field.",
+    "Make the Organ Cliffs sing, and mend the leak.",
+    "Get past the ice at the Glacier's Toe. Try heat.",
+    "Raise the watchers' three flags in the Painted Hills.",
+    "Reach the hut in the Kettle's Heart.",
+    "Ring the All's Well bell!"
+   ]
+  }
+ ],
+ "finds": [
+  "found.kettle.caddy",
+  "found.kettle.stairbox",
+  "found.kettle.throatbox",
+  "found.kettle.organchest",
+  "found.kettle.pipes",
+  "hat.woollykettle",
+  "found.kettle.icecoins",
+  "hat.watcher",
+  "found.kettle.glassbox",
+  "found.kettle.glassbeads",
+  "found.kettle.lakebox",
+  "found.kettle.eastbox"
+ ],
+ "people": [
+  "kettle-ketil-stair",
+  "kettle-clinker0",
+  "kettle-clinker1",
+  "kettle-ketil-throat",
+  "kettle-orri",
+  "kettle-ketil-organ",
+  "kettle-clinker",
+  "kettle-ketil-frost",
+  "kettle-unn",
+  "kettle-lampmoth",
+  "kettle-ketil-glass",
+  "kettle-grumhot",
+  "kettle-grum",
+  "kettle-hrefna",
+  "kettle-ketil-heart"
+ ],
+ "from": [
+  "gl-blacksand"
+ ],
+ "music": "gl-mystery",
+ "goal": "kettle.done",
+ "level": "kettle.none",
+ "quiet": [
+  "kettle.clinker",
+  "kettle.dial",
+  "kettle.seen"
+ ],
+ "apart": [],
+ "first": {
+  "stage": "g51",
+  "glStar": true,
+  "glKind": true,
+  "chair.nan": true
+ }
+}
