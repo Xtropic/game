@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lineHash } from "../../src/audio/voice";
+import { Voices, lineHash } from "../../src/audio/voice";
 import { mapLines } from "../../src/world/lines";
 import type { MapFile } from "../../src/world/map";
 import { voicedLines } from "../../src/story/story";
@@ -35,5 +35,18 @@ describe("voice lines", () => {
     expect(Object.keys(maps).length).toBeGreaterThan(0);
     const spoken = mapLines(Object.values(maps)[0]);
     for (const l of spoken) expect(idx[lineHash(l.who, l.text)]).toBeUndefined();
+  });
+});
+
+describe("a build with no recordings", () => {
+  const asked = async (index: Record<string, string>): Promise<string[]> => {
+    const urls: string[] = [], real = globalThis.fetch;
+    globalThis.fetch = (async (u: string) => { urls.push(u); return { ok: true, json: async () => (u.endsWith("index.json") ? index : {}) }; }) as never;
+    try { await new Voices().load(); } finally { globalThis.fetch = real; }
+    return urls;
+  };
+  it("doesn't ask for the packed voices it hasn't got", async () => {
+    expect(await asked({})).toEqual(["vo/index.json"]);
+    expect(await asked({ "1234abcd": "0123" })).toEqual(["vo/index.json", "vo/packs.json"]);
   });
 });
