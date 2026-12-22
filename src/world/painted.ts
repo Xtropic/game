@@ -14,6 +14,9 @@ export interface PaintedDef {
   fronts?: string | SheetFront[]; foliage?: string;
   /** Cities: every front is a piece (r: x, y, w, h) of this one picture, listed right here in fronts. */
   sheet?: string;
+  /** A city's rooms share pictures: ground is the shared one, r this room's piece of it (x, y, w, h), at where that sits
+   *  in the room's whole picture, and size how big that is (the rest is the dark of the house). */
+  piece?: { r: [number, number, number, number]; at: [number, number]; size: [number, number] };
   /** Tiles of surrounding land the ground painting shows past the map on every side (it spans -apron .. size + apron);
    *  the camera may roam into it, so a place's edges show the land round it, never the void. Collision stays on the map. */
   apron?: number;
@@ -194,6 +197,7 @@ export class PaintedPlace {
   readonly depth: Depth[] = [];      // fronts and props: sorted with people
   private anim: ((dt: number, t: number) => void)[] = [];
   private figTex: Record<string, Texture> = {};
+  private own?: Texture; // a room's picture, cut from the one its city's rooms share
   private rig: Record<string, RigInfo> = {};
   ready = false;
   private festive = new Container();
@@ -206,13 +210,15 @@ export class PaintedPlace {
   /** Loads every picture; until then the scene keeps its tiles. */
   async load(): Promise<void> {
     const d = this.def, base = BASE + d.dir, T = fxTextures();
-    if (d.sheet) { this.big = [base + d.ground, base + d.sheet]; for (const url of this.big) keep(url); }
-    const [ground, fronts, foliage, sheet] = await Promise.all([
+    if (d.sheet || d.piece) { this.big = [base + d.ground, ...(d.sheet ? [base + d.sheet] : [])]; for (const url of this.big) keep(url); }
+    const [picture, fronts, foliage, sheet] = await Promise.all([
       Assets.load<Texture>(base + d.ground),
       typeof d.fronts === "string" ? fetch(base + d.fronts).then((r) => r.json() as Promise<{ f: string; x: number; y: number; base: number; k: number }[]>) : Promise.resolve([]),
       d.foliage ? fetch(base + d.foliage).then((r) => r.json() as Promise<{ f: string; x: number; y: number; k: number }[]>) : Promise.resolve([]),
       d.sheet ? Assets.load<Texture>(base + d.sheet) : Promise.resolve(null),
     ]);
+    const pc = d.piece, whole = pc && (picture.source as unknown as { resource?: CanvasImageSource }).resource;
+    const ground = pc && whole ? this.own = canvasTex(...pc.size, (x) => { x.fillStyle = "#16110e"; x.fillRect(0, 0, ...pc.size); x.drawImage(whole, ...pc.r, ...pc.at, pc.r[2], pc.r[3]); }) : picture;
     this.rig = RIGS;
     const files = [...new Set([...Object.values(PEOPLE.figs).map((f) => f.file), ...(d.crowd ?? []).map((c) => c.file)])];
     const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => personTex(f)),
@@ -335,6 +341,7 @@ export class PaintedPlace {
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
 
   destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
+    this.own?.destroy(true); this.own = undefined;
     for (const url of this.big.splice(0)) letGo(url);
   }
   /** A city's big pictures, kept while it is showing or loading. */

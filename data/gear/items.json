@@ -112,6 +112,24 @@
       "name": "Hot ginger brew",
       "heal": 0.3,
       "text": "It fizzes, it steams, and it goes right up your nose."
+    },
+    "dates": {
+      "who": "one",
+      "name": "Stuffed dates",
+      "heal": 0.35,
+      "text": "Sweet, sticky, and with a walnut hidden in the middle, like a present."
+    },
+    "sherbet": {
+      "who": "one",
+      "name": "Rose sherbet",
+      "heal": 0.3,
+      "text": "Cold water, sugar and rose petals. The word sherbet comes from the old desert word for a drink."
+    },
+    "pebblebread": {
+      "who": "one",
+      "name": "Pebble bread",
+      "heal": 0.45,
+      "text": "Baked on a bed of hot little stones, so it's all bumps. Check for pebbles before you bite."
     }
   }
 }

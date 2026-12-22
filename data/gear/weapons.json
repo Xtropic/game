@@ -1316,6 +1316,74 @@
     "grit": 2
    },
    "note": "Leave it by the forge all day and it keeps your hands warm all night. Brick lets its heat go slowly."
+  },
+  "gl-astrolabe": {
+   "slot": "charm",
+   "name": "Pocket astrolabe",
+   "mods": {
+    "wits": 2,
+    "finesse": 1
+   },
+   "note": "A brass map of the sky that turns. Point it at a star, and it tells you the time."
+  },
+  "gl-starlamp": {
+   "slot": "charm",
+   "name": "Star-hole lantern",
+   "mods": {
+    "presence": 2,
+    "heart": 1
+   },
+   "note": "Hundreds of tiny star-shaped holes. Light it, and the whole room is full of sky."
+  },
+  "gl-claycup": {
+   "slot": "charm",
+   "name": "Sweating clay cup",
+   "mods": {
+    "grit": 2,
+    "wits": 1
+   },
+   "note": "It leaks a tiny bit, on purpose. That's what keeps your drink cool."
+  },
+  "gl-scales": {
+   "slot": "charm",
+   "name": "Little brass scales",
+   "mods": {
+    "wits": 2
+   },
+   "note": "Whatever you do to one side, do to the other. That's most of algebra."
+  },
+  "gl-desertrose": {
+   "slot": "charm",
+   "name": "Desert rose",
+   "mods": {
+    "grit": 2
+   },
+   "note": "It's not a flower. It's a crystal called gypsum that grew in wet sand, in the shape of petals."
+  },
+  "gl-camelbell": {
+   "slot": "charm",
+   "name": "Camel bell",
+   "mods": {
+    "nerve": 1,
+    "presence": 1
+   },
+   "note": "Clonk. Clonk. So a caravan can find its own tail in the dark."
+  },
+  "gl-bluetile": {
+   "slot": "charm",
+   "name": "Turquoise tile",
+   "mods": {
+    "heart": 2
+   },
+   "note": "Glaze is a thin skin of glass, melted on in a kiln. The blue comes from copper."
+  },
+  "gl-paperbird": {
+   "slot": "charm",
+   "name": "Folded paper bird",
+   "mods": {
+    "finesse": 2
+   },
+   "note": "Made from an old shirt. No, really: the best paper starts as rags."
   }
  }
 }

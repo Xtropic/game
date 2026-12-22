@@ -103,7 +103,7 @@ describe.each(CITIES.map((c) => [c.name, c] as const))("%s", (_name, c) => {
       for (let k = 1; k <= q.steps.length; k++) {
         for (const a of shown().filter((a) => wants(a) && (a.id !== giver.id || JSON.stringify(a.talk).includes(`"quest.${q.id}.${k + 1}":true`)))) {
           if (flags[`quest.${q.id}.${k + 1}`]) break;
-          for (let t = 0; t < 4 && !flags[`quest.${q.id}.${k + 1}`]; t++) talk(a, flags, (l, i) => (l === "Just chat" ? 50 : ((i + 3 - t) % 3))); // try each answer in turn
+          for (let t = 0; t < 4 && !flags[`quest.${q.id}.${k + 1}`]; t++) talk(a, flags, (l, i) => (l === "Just chat" ? (a.id === giver.id ? -99 : 50) : ((i + 3 - t) % 3))); // try each answer in turn; a step with the giver must never hide behind "just chat"
         }
         expect(flags[`quest.${q.id}.${k + 1}`], `step ${k}: ${q.steps[k - 1]}`).toBe(true);
       }
@@ -113,9 +113,9 @@ describe.each(CITIES.map((c) => [c.name, c] as const))("%s", (_name, c) => {
   });
 });
 
-describe("Cloudspire is a city", () => {
+describe.each(["cloudspire", "sunmarch"])("%s is a city", (id) => {
   it("is as big and as full as Mathew asked", () => {
-    const c = CITIES.find((c) => c.id === "cloudspire")!;
+    const c = CITIES.find((c) => c.id === id)!;
     expect(c.maps.length).toBe(4); for (const m of c.maps) expect(MAPS[m].rows.length * MAPS[m].rows[0].length).toBeGreaterThanOrEqual(48 * 34);
     expect(c.rooms.length).toBeGreaterThanOrEqual(12); expect(c.people.length).toBeGreaterThanOrEqual(35); expect(c.finds.length).toBeGreaterThanOrEqual(25); expect(c.quests.length).toBeGreaterThanOrEqual(4);
   });

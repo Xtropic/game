@@ -24,6 +24,8 @@ HOW TO ADD A CITY OR TOWN
      <venv>/python tools/godlee/collage.py <map ids>    paints it (QC=<folder> also gets small pictures to look at)
      <venv>/python tools/godlee/cities.py join <id>     paints new paths and stairs onto a finished painting (the file's JOIN list);
                                                         a map marked "interim" in painted/index.json is just repainted with collage.py
+     <venv>/python tools/godlee/cities.py rooms <id>    last: packs its rooms' pictures onto a few shared ones (the game's page may hold only
+                                                        512 files). Run it again after repainting any room
      npx vitest run tests/unit/cities.test.ts           the same checks on what the game really loads
      CITY=<id> node tests/e2e/city.mjs                  walks it in a real browser (write its walk in city-<id>.mjs, like Cloudspire's)
 
@@ -265,8 +267,7 @@ class City:
         finish = C.lines(cid, done) + [sett(**{q("end"): True})] + C.gives(reward) + ([iff({"flag": "chair.nan"}, joins, C.lines(cid, join_later))] if recruit else [])
         for k, st in enumerate(steps, 1):
             parts = st.get("parts", [st]); last = k == len(steps); nxt = f"Go back to {gname}." if last else steps[k]["todo"]
-            onward = [sett(**{q(k + 1): True}), toast(nxt)]
-            if last and st.get("who") == giver: onward = [sett(**{q(k + 1): True})] + finish  # the giver is right here: no need to ask twice
+            onward = [sett(**{q(k + 1): True})] + (finish if last and st.get("who") == giver else [toast(nxt)])  # the last step is with the giver: straight on to the thank-you
             for j, p in enumerate(parts):
                 mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, [toast(f"That's one. {st['todo']}")])] if len(parts) > 1 else onward
                 stop = [q(k + 1)] + ([f"{q(k)}.{j}"] if len(parts) > 1 else [])
@@ -277,8 +278,8 @@ class City:
                     m, x, y = C.at(*p["at"]); aid = f"q-{id}-{k}{'abcdef'[j] if len(parts) > 1 else ''}-find"; C.cast[aid] = p.get("name", "Someone"); speaks = aid if p.get("look", "glint") != "glint" else None
                     C.actors.append(G["actor"](aid, m, x, y, p.get("look", "glint"), C.lines(speaks, p["talk"]) + asked(speaks, p, mine), {"flag": [q(k)], "not": stop + [f"recruited.{id}"]}, p.get("name", "Look here")))
         end = [iff({"flag": "chair.nan"}, joins, C.lines(cid, after))] if recruit else C.lines(cid, after)
-        busy = [toast(steps[-1]["todo"])]  # the newest step outermost, or the reminder would always be the first one
-        for k in range(1, len(steps) + 1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
+        busy = [toast(steps[-1]["todo"])]
+        for k in range(1, len(steps) + 1): mine = any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])); busy = [iff({"flag": q(k)}, a["talk"] if mine else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
         start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}
@@ -354,6 +355,26 @@ def finish(G):
 if __name__ == "__main__" and sys.argv[1:2] == ["join"]:
     import cityart
     for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module("city_" + name).JOIN]
+def pack_rooms(name, per=7):
+    """Moves a place's rooms from a picture each onto shared ones, `per` rooms to a picture, without the dark round them."""
+    import shutil, cityart
+    from PIL import Image
+    P = os.path.join(HERE, "..", "..", "public-godlee", "painted"); idx = json.load(open(f"{P}/index.json")); rooms = json.load(open(os.path.join(DATA, "godlee", "cities", name + ".json")))["rooms"]; D = f"in-{name}-rooms/"; ims, info = {}, {}
+    for mid in rooms:
+        e = idx[mid]; q = Image.open(f"{P}/{e['dir']}{e['ground']}").convert("RGB")
+        if "piece" in e: (x, y, w, h), at, size = e["piece"]["r"], e["piece"]["at"], e["piece"]["size"]; q = q.crop((x, y, x + w, y + h))
+        else: size = list(q.size); k = q.width // (e["space"][0] + 2 * e["apron"]); a = e["apron"] * k; at = [a, a - k]; q = q.crop((a, a - k, q.width - a, q.height - a))  # the map, and the back wall's top row
+        ims[mid], info[mid] = q, (at, size)
+    os.makedirs(P + "/" + D, exist_ok=True); [os.remove(f) for f in glob.glob(f"{P}/{D}*.webp")]
+    for i in range(0, len(rooms), per):
+        sheet, at = cityart.pack({m: ims[m].convert("RGBA") for m in rooms[i:i + per]}, 2700); f = f"rooms{i // per}.webp"; sheet.convert("RGB").save(f"{P}/{D}{f}", quality=82, method=4); print(f, sheet.size, os.path.getsize(f"{P}/{D}{f}") // 1024, "KB")
+        for m, r in at.items():
+            old = idx[m]["dir"]; idx[m] = {**{k: v for k, v in idx[m].items() if k not in ("dir", "ground", "piece")}, "dir": D, "ground": f, "piece": dict(r=r, at=info[m][0], size=info[m][1])}
+            if old != D: shutil.rmtree(f"{P}/{old}")
+    with open(f"{P}/index.json", "w") as f: json.dump(idx, f, indent=1)
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["rooms"]: [pack_rooms(n) for n in sys.argv[2:]]
 if __name__ == "__main__" and sys.argv[1:2] == ["people"]:
     import cityart
     for name in sys.argv[2:]: folk = importlib.import_module("city_" + name).FOLK; cityart.people(folk, name, tall=330); print(name, len(folk), "figures")
