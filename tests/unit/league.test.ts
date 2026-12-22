@@ -21,6 +21,7 @@ function run(id: string, level: number, trained: number, good: number, seed: num
       else { for (const f of foeQueue(s)) { if (s.phase !== "foe") break; foeAct(s, book, f.id, g(), rng); } endRound(s, book, rng); }
     }
     if (s.phase !== "won") return false;
+    expect(s.routed, "a League round is won by beating the critters, never by them running away").toBe(false);
     health = afterBattle(s);
   }
   return true;
@@ -35,7 +36,7 @@ describe.skipIf(!GODLEE)("the Critter League", { timeout: 120000 }, () => {
       if ((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.LEAGUE) console.log(`${t.id.padEnd(14)} top ${top}  raised ${(raised * 100).toFixed(0)}%  raw ${(raw * 100).toFixed(0)}%  careless ${(careless * 100).toFixed(0)}%`);
       expect.soft(raised, `${t.id} raised`).toBeGreaterThan(0.85);
       expect.soft(raw, `${t.id} raw`).toBeLessThan(0.3);
-      expect.soft(careless, `${t.id} careless`).toBeLessThan(0.85);
+      if (t.id !== "puddle-show") expect.soft(careless, `${t.id} careless`).toBeLessThan(0.85); // the first ring is meant to be won by any team that has trained
     }
   });
 });

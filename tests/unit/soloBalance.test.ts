@@ -11,7 +11,7 @@ import { act, acting, autoChoice, createBattle, endRound, foeAct, foeQueue, seed
 const book = skills as unknown as SkillBook;
 const DEFS = import.meta.glob<BattleDef>("../../data/battle/gl-*.json", { eager: true, import: "default" });
 /** Each fight, Lee's level there, and his Light. */
-const AT: [string, number, number][] = [["gl-thornpups", 2, 0], ["gl-scouts", 3, 0], ["gl-clash1", 3, 2], ["gl-brakk", 4, 2], ["gl-armada", 4, 2], ["gl-greyford", 5, 2], ["gl-bell", 6, 2], ["gl-flood", 6, 2], ["gl-crabs", 6, 2], ["gl-steamwings", 7, 2], ["gl-qanat", 8, 2], ["gl-raiders", 9, 2], ["gl-gorge", 9, 2],
+const AT: [string, number, number][] = [["gl-thornpups", 2, 0], ["gl-scouts", 3, 0], ["gl-clash1", 3, 1], ["gl-brakk", 4, 1], ["gl-armada", 4, 1], ["gl-greyford", 5, 2], ["gl-bell", 6, 2], ["gl-flood", 6, 2], ["gl-crabs", 6, 2], ["gl-steamwings", 7, 2], ["gl-qanat", 8, 2], ["gl-raiders", 9, 2], ["gl-gorge", 9, 2],
   ["gl-lhraid", 11, 3], ["gl-road8", 12, 3], ["gl-wallc", 13, 3], ["gl-cages", 14, 3], ["gl-skarra9", 15, 3], ["gl-umbrax", 17, 4]];
 /** The fights after Wren gives Lee his first critter (it is equipped to him straight away). */
 const FROM_WREN = new Set(AT.map((a) => a[0]).filter((id) => !["gl-thornpups", "gl-scouts"].includes(id)));

@@ -123,7 +123,7 @@ export class BattleScene implements Scene {
   /** God Lee: the Old Light in Lee, if he has it yet. */
   private light(): void {
     const st = this.opts.spark ?? 0; if (st > 0 && this.s.units.some((u) => u.id === "rhea")) this.s.spark = { stage: st, meter: 0, burst: 0, dizzy: false, hero: "rhea", sealed: !!this.opts.sealed };
-    if (this.s.spark) setDifficulty(this.s, settings.get("difficulty") as Difficulty);
+    if (GODLEE || this.s.spark) setDifficulty(this.s, settings.get("difficulty") as Difficulty);
   }
 
   enter(game: Game): void {
@@ -930,7 +930,7 @@ export class BattleScene implements Scene {
     // meters along the top (and everything after) sit still while the camera leans in
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (GODLEE && !this.teamOn()) { /* no critter beside Lee and no Charlee yet: no TEAM bar */ } else if (GODLEE) { textFX(g, "TEAM", 17, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 4.5); barFX(g, 30, 6, 38, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2); } else textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); if (!GODLEE) barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
-    if (s.phase !== "won") { textFX(g, "NERVE", 198, 7, "#d8c8a0", 5); barFX(g, 210, 6, 40, s.resolve / 100, "#d06a5a", 2); }
+    if (s.phase !== "won" && !s.def.noRout && !(GODLEE && s.def.boss)) { textFX(g, "NERVE", 198, 7, "#d8c8a0", 5); barFX(g, 210, 6, 40, s.resolve / 100, "#d06a5a", 2); }
     if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (this.impact) { const c = this.cam, z = c.z, cx = Math.max(CW / 2 / z, Math.min(CW - CW / 2 / z, c.x)), cy = Math.max(CH / 2 / z, Math.min(CH - CH / 2 / z, c.y)); drawImpact(g, this.cv.width, this.cv.height, ((this.impact.x - cx) * z + CW / 2) * k, ((this.impact.y - cy) * z + CH / 2) * k, this.impact.t, this.impact.col); }

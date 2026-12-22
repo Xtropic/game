@@ -163,7 +163,8 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Help", text: "{timing}: auto timing. {auto}: auto battle. Both are in Settings." },
   ] },
   { id: "kithcall", group: "Battles", title: "Charlee and the team move", pages: [
-    { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and if Lee gets badly hurt he races in to save him, with his helping moves." },
+    { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and once a fight he jumps in front of the blow that would knock Lee out." },
+    { head: "Compatibility", text: "Everyone gets on best with one kind of critter. Fighting side by side adds more, and good friends hit harder. See the ledger's Equip page." },
     { head: "TEAM", text: "Good hits fill TEAM. At 40, your critter can do its big team move." },
     { head: "Sniff", text: "Out exploring, press X (or Q) and Charlee sniffs out treasure and hiding critters nearby." },
   ] },

@@ -9,7 +9,7 @@ import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
-import { foughtTogether } from "../kith/compat";
+import { PAL_COVER, foughtTogether } from "../kith/compat";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
@@ -677,6 +677,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
     if (raid) return [...back, raid].join(" ");
+    if (GODLEE && back.length) return [...back, out.lines.slice(0, 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
     const said = [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
     return said;
   }
@@ -688,7 +689,7 @@ export class ExploreScene implements Scene, StoryHost {
       const [gs, gn] = String(f["base.waited"] ?? "").split(":"), done = gs === String(f.stage ?? "") ? Number(gn) || 0 : 0;
       if (done >= WAIT_DAYS && f.stage !== "g110") return "That's enough waiting for now. The lighthouse keeps working while Lee is away: a day passes each time the story moves on.";
       f["base.waited"] = `${String(f.stage ?? "")}:${done + 1}`;
-      return `A day passes at the lighthouse. ${this.baseWork()}`.trim();
+      return `A day passes at the lighthouse.\n${this.baseWork()}`.trim();
     }
     if (here !== "thornwick" && !here.startsWith("thornwick-")) return "You can only wait out a day at Thornwick. On the road, days pass as you travel.";
     const st = String(f.stage ?? ""), [ws, wn] = String(f["base.waited"] ?? "").split(":"), waited = ws === st ? Number(wn) || 0 : 0;
@@ -866,7 +867,7 @@ export class ExploreScene implements Scene, StoryHost {
     let swapped = "";
     if (next) { const had = equippedOf(f, next); if (had && this.game.kith[had]) swapped = ` ${this.game.kith[had].name} goes back to the kennel.`; f[`buddy.${next}`] = id; }
     this.save("auto"); sfx.pickup();
-    return next ? `${name} is with ${who(next)} now (compatibility ${compatWith(f, next, this.game.kith[id]).pct}%): it fights right beside them as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
+    return next ? `${name} is with ${who(next)} now (compatibility ${compatWith(f, next, this.game.kith[id]).pct}%): it fights right beside ${next === "rhea" ? "him" : "them"} as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
   }
   /** God Lee, older saves: a critter that was in the party is equipped to Lee instead (critters take no party place). */
   private glCritterOutOfParty(): void {
@@ -1061,16 +1062,22 @@ export class ExploreScene implements Scene, StoryHost {
         const purse = def.practice ? 0 : s.units.filter((u) => u.side === "foe").reduce((n, u) => n + coinForFoe(u.stats ? u.level : undefined, !!u.species || !!u.kith), 0);
         if (purse) { this.game.coin += purse; ups.push(`You take ${purse} coin from the field.`); }
         // owned kith that fought learn from what they did, and grow
-        if (GODLEE) for (const u of s.units) if (u.side === "ally" && u.compat !== undefined && u.bonded) foughtTogether(this.flags, u.bonded, u.id); // side by side: a little closer each fight
+        const pals: string[] = [], great: string[] = [];
+        if (GODLEE) for (const u of s.units) if (u.side === "ally" && u.compat !== undefined && u.bonded && this.game.kith[u.id]) { // side by side: a little closer each fight, and Lee sees it grow
+          const k = this.game.kith[u.id], was = compatWith(this.flags, u.bonded, k).pct; foughtTogether(this.flags, u.bonded, u.id);
+          const pct = compatWith(this.flags, u.bonded, k).pct, who = u.bonded === "rhea" ? "Lee" : RECRUIT[u.bonded]?.short ?? u.bonded;
+          if (pct > was) pals.push(`${who} and ${k.name} ${pct}% \u2665`);
+          if (was < PAL_COVER && pct >= PAL_COVER) great.push(`${who} and ${k.name} are great friends now! ${k.name} will jump in front of any blow for ${u.bonded === "rhea" ? "him" : "them"}, even a piercing one.`);
+        }
         for (const u of s.units) if (u.side === "ally" && u.kith && this.game.kith[u.id]) ups.push(...this.game.kithFought(u.id, s.deeds[u.id], xp));
         // Wardens carry field dressings; now and then one is left on the road
         if (id.startsWith("patrol-") && this.rng() < 0.35) { this.game.flags["have.bandage"] = Number(this.game.flags["have.bandage"] ?? 0) + 1; ups.push("A roll of clean bandages lies where one of the Wardens fell. You take it."); }
         this.refresh();
         if (GODLEE) { // one short line straight away, not a list of numbers after the story has moved on
           const lv = ups.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => `${m[1]} is now level ${m[2]}!`);
-          const line = [purse ? `+${purse} coin` : "", ...lv].filter(Boolean).join("  ·  ");
+          const line = [purse ? `+${purse} coin` : "", ...lv, ...pals].filter(Boolean).join("  ·  ");
           if (line) this.toast(line);
-          ups.length = 0;
+          ups.length = 0; ups.push(...great);
         }
         onWin?.();
         this.runner.run([...ups.map((text) => ({ say: "", text })), ...this.befriendSteps(s)]);
@@ -1150,8 +1157,14 @@ export class ExploreScene implements Scene, StoryHost {
         this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text }))]);
         return;
       }
-      setTimeout(() => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
-        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. Your kith limp out of the ring to a little applause.` }]); }), i ? 600 : 200);
+      const top = Math.max(...t.rounds[i].foes.map((x) => x.level));
+      const fight = () => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
+        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. Your kith limp out of the ring to a little applause.` },
+          ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
+      if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
+        const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
+        setTimeout(() => { this.runner.run([{ say: "", text: t.rival!.before }]); wait(); }, 600);
+      } else setTimeout(fight, i ? 600 : 200);
     };
     round(0);
   }

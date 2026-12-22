@@ -41,10 +41,11 @@ export function compat(f: Flags, owner: string, arch: string | undefined, name: 
   const nature = (LORE.personalities[t]?.name ?? t).toLowerCase(), why: string[] = [];
   let pct = COMPAT.base;
   if (loved) { pct += COMPAT.love; why.push(`${name} loves ${LORE.families[loved].name.toLowerCase()}`); }
-  if (t === a || t === b) { pct += COMPAT.suits; why.push(`${nature} suits ${name}`); } else if (t === no) { pct += COMPAT.clash; why.push(`${nature} gets on ${name}'s nerves`); }
+  if (t === a || t === b) { pct += COMPAT.suits; why.push(`${cap(nature)} critters suit ${name}`); } else if (t === no) { pct += COMPAT.clash; why.push(`${cap(nature)} critters get on ${name}'s nerves`); }
   if (n) { pct += Math.min(COMPAT.mostFights, n) * COMPAT.perFight; why.push(`${n === 1 ? "1 fight" : n >= COMPAT.mostFights ? "many fights" : `${n} fights`} side by side`); }
   return { pct: Math.max(10, Math.min(100, pct)), why };
 }
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 /** How hard the critter fights beside its owner: 1 at 50%, a quarter harder at 100%. */
 export const compatPower = (pct: number): number => 0.75 + pct / 200;
 export const compatWord = (pct: number): string => (pct >= PAL_COVER ? "great friends" : pct >= 60 ? "good friends" : pct >= 40 ? "getting along" : "not sure about each other");

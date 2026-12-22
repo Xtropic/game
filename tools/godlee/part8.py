@@ -245,7 +245,7 @@ def add(G):
     LEE_U2, battles = G["LEE_U2"], G["battles"]
     trooper = lambda id, row, at, hp, lvl, **kw: unit(id, "Armada trooper", "scout", "foe", row, at, ["baton"], cast="warden", hp=hp, level=lvl, **kw)
     BRAKK_LEAD = unit("brakk", "Brakk", "brakk", "ally", "front", [86, 94], ["baton", "strike", "guard"], cast="brakk", hp=130, level=14)
-    CHARLEE_B = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=40, kith=True, bonded="brakk")
+    CHARLEE_B = unit(CHARLEE, "Charlee", "ash", "ally", "front", [62, 124], [], hp=40, kith=True, bonded="brakk", level=12)
     road = [trooper("pt1", "front", [168, 100], 46, 11, shield=True), trooper("pt2", "front", [192, 122], 44, 11), trooper("pt3", "back", [222, 104], 44, 11)]
     guard = lambda: [unit("slab", "Slab guardian", "slabguardian", "foe", "front", [186, 104], ["baton", "gl.drain"], cast="warden", hp=120, level=12, shield=True)]
     battles.update({

@@ -70,6 +70,8 @@ export interface BattleDef { id: string; name: string; backdrop: string; intro: 
   mustBurst?: boolean;
   /** A boss fight: no nerve rout, it ends only when the boss's side is down. */
   boss?: boolean;
+  /** God Lee: these foes never lose their nerve and run (League rings). */
+  noRout?: boolean;
   /** God Lee: the foes' health and blows times this, instead of the usual boost (League rings). */
   tough?: number;
   /** God Lee's hands-on tutorials: a friend's prompt for each step (see Coach), and things put in the pack for this fight only. */
@@ -166,10 +168,11 @@ export const SPARK_TURNS = [0, 2, 3, 4, 0];
 export type Difficulty = 0 | 1 | 2;
 export const DIFFICULTY_NAMES = ["Story", "Normal", "Hard"];
 export function setDifficulty(s: BattleState, d: Difficulty): void {
-  if (d === 1) return;
+  if (d === 1 || (GODLEE && (s.def.practice || s.def.coach))) return; // lessons stay as written
   const b = s.boost ?? { hp: 1, hit: 1 }; // Story is gentler than the fight as written, whatever the boost
   const hp = d === 0 ? 0.65 / b.hp : 1.3;
   s.foeDmg = d === 0 ? 0.7 / b.hit : 1.25;
+  if (GODLEE) s.nerve = (s.nerve ?? 1) / hp; // nerve keeps step with health, so a fight is never over before anyone is beaten
   for (const f of sideOf(s, "foe")) {
     f.maxHp = Math.max(1, Math.round(f.maxHp * hp)); f.hp = f.maxHp;
     if (d === 0) f.shield = false; else if (!s.def.mustBurst) f.shield = true;
@@ -257,9 +260,9 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
   if (GODLEE && units.some((u) => u.id === "rhea" && u.side === "ally")) for (const u of units) if (u.id === "ash" && u.side === "ally") { u.benched = true; u.gone = true; } // Mathew 21 Dec: Charlee isn't in battles unless Lee is in real trouble (where Lee is Charlee, in part 8, he fights)
   // Mathew 21 Dec: "Make fights harder", by who is fighting: Lee alone (the fights were written for Lee and Charlee) gets softer foes, a full party much tougher ones (tutorial and practice fights stay as written)
   const friends = units.filter((u) => u.side === "ally" && !u.bonded && u.id !== "rhea" && !u.gone).length;
-  const own = /^gl-(wild|quest)-/.test(def.id ?? "") ? FOES.wild : def.tough ?? 0, boost = !GODLEE || def.practice || def.coach ? { hp: 1, hit: 1 } : own ? { hp: own, hit: own } : !friends && units.some((u) => u.side === "ally" && u.bonded === "rhea" && u.id !== "ash") ? FOES.pair : FOES.party[Math.min(friends, FOES.party.length - 1)];
+  const own = /^gl-(wild|quest)-/.test(def.id ?? "") ? FOES.wild + 0.2 * friends : def.tough ?? 0; let boost = !GODLEE || def.practice || def.coach ? { hp: 1, hit: 1 } : own ? { hp: own, hit: own } : !friends && units.some((u) => u.side === "ally" && u.bonded === "rhea" && u.id !== "ash") ? FOES.pair : FOES.party[Math.min(friends, FOES.party.length - 1)], steep = own ? 1 : FOES.steep[def.id ?? ""] ?? 1; if (steep !== 1) boost = { hp: boost.hp * Math.sqrt(steep), hit: boost.hit * steep };
   if (boost.hp !== 1 || boost.hit !== 1) for (const u of units) if (u.side === "foe") { u.maxHp = Math.round(u.maxHp * boost.hp); u.hp = u.maxHp; u.weapon *= boost.hit; }
-  const nerve = muster(units);
+  const nerve = muster(units) / boost.hp; // hardier foes hold their nerve longer in step (critter audit 12: they ran with their health hardly touched)
   foeKits(units, book);
   const s: BattleState = { boost, def, units, phase: "ally", turn: 0, round: 1, bond: 0, resolve: 100, nerve, routed: false, log: [...def.intro], deeds: {}, focus: {}, pack: Object.fromEntries(Object.entries({ ...pack, ...Object.fromEntries(Object.entries(def.pack ?? {}).map(([k, n]) => [k, (pack[k] ?? 0) + n])) }).filter(([k, n]) => n > 0 && (book[k]?.kind === "craft" || book[k]?.kind === "council" || (GODLEE && book[k]?.kind === "heal")))), used: {}, early: [], firstStrike: false };
   planIntents(s, book, rng);
@@ -276,20 +279,22 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
  *  careful play wins nearly always, careless play can lose). */
 export const FOES = {
   /** By how many friends fight beside Lee: none, one, two, three. */
-  party: [{ hp: 0.85, hit: 0.8 }, { hp: 1.6, hit: 1.7 }, { hp: 2.2, hit: 2.4 }, { hp: 2.5, hit: 2.6 }],
+  party: [{ hp: 0.85, hit: 0.8 }, { hp: 1.4, hit: 1.5 }, { hp: 1.75, hit: 2.05 }, { hp: 2, hit: 2.25 }],
   /** Lee with his critter and nobody else. */
-  pair: { hp: 1.1, hit: 1.05 },
-  /** Wild and quest critters (often Lee alone early on); League rings set their own (BattleDef.tough). */
+  pair: { hp: 1.07, hit: 1.1 },
+  /** Story fights written much harder than their neighbours: their blows times this, their health times its square root. */
+  steep: { "gl-bell": 0.6, "gl-vent": 0.55, "gl-qanat": 0.6, "gl-raiders": 0.65, "gl-gorge": 0.55, "gl-lhraid": 0.5, "gl-cages": 0.85 } as Record<string, number>,
+  /** Wild and quest critters (often Lee alone early on), and 0.2 more for each friend with him; League rings set their own (BattleDef.tough). */
   wild: 1.3,
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-export const TANDEM = { hp: 0.08, hit: 0.05, more: 1.2, nerve: 0.14 };
+export const TANDEM = { hp: 0.3, hit: 0.27, nerve: 0.31 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 4.5; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
 export const PET_FOLLOW = 2.5;
 /** How much harder Lee's own equipped critter joins in. */
-export const LEE_PET = 1.5;
+export const LEE_PET = 1.2;
 export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 0 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
 const SPARE_SPOTS: [number, number][] = [[206, 130], [246, 92], [182, 128], [252, 116], [158, 110], [230, 82]];
 export function muster(units: Unit[]): number {
@@ -297,9 +302,8 @@ export function muster(units: Unit[]): number {
   // God Lee: equipped critters fight in tandem and take no party place, but they make the side stronger, so the foes
   // grow hardier and hit harder for each one (tuned in tests/unit/critterBalance.test.ts)
   const pets = GODLEE ? units.filter((u) => u.side === "ally" && u.bonded && u.species && u.id !== "ash").length : 0; // every equipped critter (Mathew 21 Dec: harder the more are equipped)
-  const pow = pets * (1 + TANDEM.more * Math.max(0, pets - 1)); // each one more counts a little more than the last
-  if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pow)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pow; }
-  const steady = 1 + TANDEM.nerve * pow; // and they hold their nerve longer: the critters' many small hits would otherwise rout them in a round
+  if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pets)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pets; }
+  const steady = 1 + TANDEM.nerve * pets; // and they hold their nerve longer: the critters' many small hits would otherwise rout them in a round
   if (!foes.length || takers <= MUSTER.base) return 1 / steady;
   const named = (n: string) => foes.filter((f) => f.name === n).length;
   // the rank and file: anyone there's more than one of, or in a wild pack the least of them (never a pack's leader)
@@ -785,7 +789,7 @@ export function endRound(s: BattleState, book: SkillBook, rng: Rng): void {
 export function checkEnd(s: BattleState, ev: BattleEvent[]): boolean {
   if (s.phase === "won" || s.phase === "lost") return true;
   const standing = sideOf(s, "foe").filter(alive);
-  if (!standing.length || (s.resolve <= 0 && !s.def.boss)) {
+  if (!standing.length || (s.resolve <= 0 && !s.def.boss && !s.def.noRout)) {
     s.phase = "won"; s.routed = standing.length > 0;
     if (s.routed) { for (const f of standing) { f.gone = true; f.intent = null; } ev.push({ t: "rout", ids: standing.map((f) => f.id) }); }
     s.log.push(s.routed ? (GODLEE ? (s.units.filter((x) => x.side === "foe").length > 1 ? "They lose their nerve and run." : "They lose their nerve and back away.") : "The patrol's nerve breaks. They run.") : (GODLEE ? "The fight is won." : "The trail goes quiet."));
