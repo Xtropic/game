@@ -637,6 +637,8 @@ def build(mid, pats):
                     q, X, Y = paste_cut(im, path, b, flip)
                     fronts.append((f"front{len(fronts)}.webp", q, X, Y, b[3]))
                 ops.append((box[3], len(ops), put))
+    if inside and region == "cloud" and city:  # odd boxes in a mountain room are jars, logs and wool
+        city = {**city, "items": city["items"] + [dict(pic=("made/jars", "made/firewood", "made/wool:c8b890", "made/jars:3a6a7a")[(x * 7 + y * 3) % 4], x=x, y=y, w=1.0, dy=.08) for y in range(th) for x in range(tw) if S[y, x] == "crate"]}; S[S == "crate"] = ""
     if city and city.get("stone") and not inside:  # its trees and odd boxes are pictures too, so Lee can walk behind them
         n = lambda x, y, m: (x * 7 + y * 13 + x * y) % m + 1; odd = ("made/jars", "made/firewood", "made/wool:c8b890", "made/jars:3a6a7a")
         city = {**city, "items": city["items"] + [dict(pic=("made/tree:%d" if k == "tree" else "made/pine:%d") % n(x, y, 4), x=x - (.6 if k == "tree" else .45) + n(y, x, 5) * .05 - .15, y=y, w=(2.2 if k == "tree" else 1.9) * (.9 + n(x, y, 3) * .06), dy=.05) for x, y, k in trees]
