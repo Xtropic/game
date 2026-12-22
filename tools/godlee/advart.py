@@ -88,6 +88,9 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     tall = art.get("tall", 1.7) * PX * (1 + .07 * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
     fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
+    if art.get("crag"):  # weathered rock: lumps and hollows of every size, no stripes
+        sm = lambda s_, seed: np.array(Image.fromarray(ndi.gaussian_filter(np.random.default_rng(seed).standard_normal((H // 8, W // 8)), s_).astype(np.float32)).resize((W, H), Image.BICUBIC)); n = [q / q.std() for q in (sm((1.1, .8), 21), sm((2.6, 1.8), 22), sm((5, 6), 23))]
+        fc = np.array(art["face"], np.float32) * tex ** .7 * (.52 + .60 * t + .05 * n[0] + .07 * n[1] + .06 * n[2])[..., None]
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
     tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
