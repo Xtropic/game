@@ -63,7 +63,7 @@ ROCKY = dict(fill="rock", drop="cliff", rise=1.7, music="caves")
 
 
 def yards(C):
-    m = C.district(YD, "The Hammer Yards", start=(2, 8), grade={"cobble": ((150, 140, 136), .6, .98), "path": ((176, 144, 112), .5, .85), "rock": ((112, 98, 92), .55, .82), "cliff": ((92, 104, 132), .8, .62), "water": ((60, 140, 160), .5, .9)}, **ROCKY)
+    m = C.district(YD, "The Hammer Yards", start=(2, 8), grade={"cobble": ((150, 140, 136), .6, .98), "path": ((176, 144, 112), .5, .85), "rock": ((112, 98, 92), .55, .82), "cliff": ((138, 126, 118), .7, .85), "water": ((60, 140, 160), .5, .9)}, river=[(43, -4), (43, 2), (46.5, 7), (49, 14), (47.5, 21), (45.5, 26), (40, 31.5), (36.5, 34), (37, 38)], **ROCKY)
     # the gorge, down the east side and round the corner
     m.rect(40, 0, 47, 33, "c"); m.rect(34, 29, 47, 33, "c"); m.rect(36, 0, 47, 4, "c")
     m.land(1, 3, 15, 12, ":", 1, 3); m.land(14, 3, 36, 20, ":", 1, 5); m.land(33, 6, 44, 28, ":", 1.2, 8); m.land(2, 16, 17, 31, ":", 1, 4); m.land(17, 20, 35, 30, ":", 1, 6)
@@ -190,7 +190,7 @@ def market(C):
 
 
 def terraces(C):
-    m = C.district(TR, "The Cliff Terraces", start=(45, 12), grade={"cobble": ((176, 164, 156), .6, 1.05), "grass": ((116, 134, 82), .3, .95), "path": ((186, 160, 130), .5, .95), "rock": ((120, 106, 100), .5, .84), "cliff": ((96, 112, 146), .8, .7)}, cliff=2.1, wallcolour=[132, 116, 104], **ROCKY)
+    m = C.district(TR, "The Cliff Terraces", start=(45, 12), grade={"cobble": ((176, 164, 156), .6, 1.05), "grass": ((116, 134, 82), .3, .95), "path": ((186, 160, 130), .5, .95), "rock": ((120, 106, 100), .5, .84), "cliff": ((146, 134, 124), .7, .9)}, cliff=2.1, wallcolour=[132, 116, 104], river=[(4, -4), (3, 1), (.5, 6), (-.6, 11), (-2.3, 17), (-2.2, 23), (-.5, 28), (5, 34.5), (14, 35.6), (24, 35), (33, 36), (44, 35), (52, 37)], **ROCKY)
     m.rect(0, 0, 44, 33, "c"); m.rect(7, 0, 47, 2, "R"); m.rect(44, 0, 47, 33, "R")
     T = [(8, 2, 45, 8), (4, 9, 46, 15), (2, 16, 44, 22), (5, 23, 45, 29)]                          # four ledges, one above the other
     for i, (x0, y0, x1, y1) in enumerate(T): m.land(x0, y0, x1, y1, ",", .8, 11 + i); m.land(x0 + 1, y0, x1 - 1, y1, ":", .8, 21 + i)
@@ -199,7 +199,7 @@ def terraces(C):
     m.rect(45, 12, 46, 13, "."); m.exit([(47, 12), (47, 13)], CH, 2, 14, "right"); m.stairs(9, 29, 10, 32); m.exit([(9, 33), (10, 33)], MK, 5, 3, "down")
     for x, y in ((15, 8), (9, 15), (12, 22), (33, 22)): m.rect(x, y, x, y + 1, "s"); m.flat("made/ladder", x + .02, y + 1, .96)           # ladders
     for x, y in ((38, 8), (25, 15), (40, 22)): m.stairs(x, y, x + 1, y + 1)                                                      # and stairs
-    m.rect(0, 20, 2, 21, "_"); m.rect(0, 19, 1, 21, "_"); m.rect(29, 29, 34, 30, "_"); m.rect(30, 31, 33, 31, "_")                             # two decks out over the gorge
+    m.rect(1, 20, 3, 21, "_"); m.rect(1, 19, 2, 21, "_"); m.rect(29, 29, 34, 30, "_"); m.rect(30, 31, 33, 31, "_")                             # two decks out over the gorge
     h = H(m)
     # top ledge
     h(FARM + "|roof=8ca0a8,wall=f0e4d2", 10, 5, 4, knock=["*\"Mind the step!\" shouts somebody. There is no step. There's quite a lot of sky, though."]); h(MILL + "|hue=190,wall=e4d8cc", 17, 5, 3, knock=["*A family of nine lives here. All nine have a cold. Lee backs away slowly."]); h(BRICK + "|wall=f2e2c6,roof=a87c68", 22, 5, 4, room="school")
@@ -218,6 +218,7 @@ def terraces(C):
             m.prop("made/lift", x - 1, y, 3, deep=1); m.put(x, y, "e"); C.steps.append({"map": TR, "at": [x, y], "do": C.lines(None, words) + [C.G["goto"](TR, tx, ty + 1, "down")]})
     lift((20, 26), (27, 5), ["*Clunk. Rattle. Whirrrr. On the other end of the cable there's a great iron weight. When it goes down, the lift goes up, so the engine hardly has to pull at all."])
     lift((42, 26), (23, 12), ["*Clunk. Rattle. Ding. There's a little seat. Charlee has it."])
+    m.rect(44, 2, 44, 5, "R"); m.rect(8, 3, 8, 4, "c")
     for x, y, i in ((5, 14, 31), (30, 14, 32), (12, 21, 33), (24, 21, 34), (35, 21, 35), (13.5, 28, 36), (36, 28, 37), (16, 7, 38), (39, 7, 39)): m.hang(f"made/washing:{i}", x, y, 4.7, 1.9)
     m.prop("made/chimney", 14.3, 4, 1.4, solid=1); m.prop("made/chimney:8a4a38", 37.2, 11, 1.5, solid=1); m.prop("made/chimney:9c5440", 32.2, 18, 1.4, solid=1); m.prop("made/pipewall", 38, 18, 2.4, solid=2); m.prop("made/pipewall", 9, 25, 2.2, solid=2)
     for x, y in ((11, 7), (24, 7), (44, 6), (6, 14), (20, 14), (36, 14), (8, 21), (30, 21), (14, 28), (39, 28)): m.prop("made/planter", x, y, 1)
@@ -235,7 +236,7 @@ def terraces(C):
     P("liftman", TR, 45, 14, "ch-liftman", "Uplift the lift-man", ["Two lifts, four ladders, and one hundred and ninety-one steps. That's the Cliff Terraces. We've all got VERY good legs.", "One lift's along here, and goes down to the bottom. The other's up on the top ledge. Mind the doors. There aren't any doors."])
     P("washer", TR, 13, 14, "ch-wash", "Ma Suds", ["On a cliff, the wind blows up as well as along. So the washing dries from underneath. It's the best drying in the world.", "It's also why nobody here wears a kilt."])
     P("kiddo", TR, 24, 14, "ch-boy", "Wilf", ["I'm going to jump off the edge with an umbrella.", "L:Don't do that.", "That's what everyone says. That's why I'm only doing it off the bottom step.", "*He does. He falls exactly one step. He is delighted."], warm=True)
-    P("telescope", TR, 1, 20, "ch-gran2", "Granny Vane, who watches the gorge", ["Best view in Clanghammer. See the swallows? They're BELOW us. We're looking down on birds.", "Look at the rock over there. Stripes! Each stripe was mud, once, at the bottom of a sea. The lowest ones are the oldest. It's a cake, and it took millions of years to bake."])
+    P("telescope", TR, 2, 20, "ch-gran2", "Granny Vane, who watches the gorge", ["Best view in Clanghammer. See the swallows? They're BELOW us. We're looking down on birds.", "Look at the rock over there. Stripes! Each stripe was mud, once, at the bottom of a sea. The lowest ones are the oldest. It's a cake, and it took millions of years to bake."])
     P("postie", TR, 27, 21, "ch-shopper", "Posy the post", ["Number One is on the top ledge. Number Two is on the bottom. Number Three is next to Number Forty.", "Whoever numbered this street was sliding down it at the time."])
     P("coalman", TR, 33, 21, "ch-carter", "Hod the coal-man", ["Coal's old forest. Really! Giant swampy plants, from before there were any dinosaurs, squashed flat for three hundred million years.", "Every lump of it's a bit of very old sunshine. You're welcome."])
     P("singer", TR, 17, 27, "ch-inn", "A man who sings while he does the steps", ["*Step one! La! Step two! La la! Step three! ...* I've got a hundred and eighty-eight verses to go. Don't wait for me."])
@@ -249,7 +250,7 @@ def terraces(C):
     P("ninegran", "in:nine", 3, 1, "ch-gran2", "Gran at Number Nine", ["Come in, come in, wipe your feet. Not you, love. The dog's already done his. What lovely manners.", "I've lived on this ledge for eighty years. I've never once dropped anything off the edge. ...One husband. But he was wearing a rope."])
     P("leek", "in:allotment", 4, 1, "ch-digger", "Mr Leek", ["Glass lets the sunshine in, and keeps the warm from blowing away. So it's always spring in here.", "This is my prize marrow. I read to it. It likes the sad ones."])
     C.board("board3", TR, 40, 14, ["*THE CLIFF TERRACES. Please do not lean on the view.", "*WOULD WHOEVER is knocking on the pipes at night please STOP. Signed, everyone. Under that: IT'S NOT US. Signed, everyone.", "*LADDER RACES on Sunday. Up only. We learned our lesson about down."])
-    C.find("edge", TR, 0, 19, "*Hanging under the very end of the deck, on a bent nail, over more air than Lee has ever seen in one place: a purse. He lies on his tummy. Charlee sits on his legs. Got it.", 50)
+    C.find("edge", TR, 1, 19, "*Hanging under the very end of the deck, on a bent nail, over more air than Lee has ever seen in one place: a purse. He lies on his tummy. Charlee sits on his legs. Got it.", 50)
     C.find("topcorner", TR, 9, 4, "*The highest, furthest corner of the highest ledge. Somebody has left a chest up here with a note. WELL CLIMBED.", 50, "ch-chest", "A chest on the top ledge")
     C.find("beans", TR, 43, 6, "*Behind the last house, a row of upside-down flower pots. Lee looks under the third one. It's always the third one.", "salve")
     C.find("gap", TR, 22, 17, "*In the gap behind the houses, a kite, a boot, a doll's arm and eleven coins. The wind puts everything here in the end.", 32)

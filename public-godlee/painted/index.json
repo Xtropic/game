@@ -1625,9 +1625,9 @@
   ],
   "S": 1,
   "ground": "ground.webp",
-  "fronts": "fronts.json",
   "apron": 3,
-  "interim": true
+  "interim": true,
+  "fronts": "fronts.json"
  },
  "gl-mangroves": {
   "dir": "mangroves/",
@@ -8221,5 +8221,225 @@
     "k": 0.010417
    }
   ]
+ },
+ "gl-in-clanghammer-allotment": {
+  "dir": "in-clanghammer-allotment/",
+  "space": [
+   9,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-baths": {
+  "dir": "in-clanghammer-baths/",
+  "space": [
+   9,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-canteen": {
+  "dir": "in-clanghammer-canteen/",
+  "space": [
+   9,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-clocks": {
+  "dir": "in-clanghammer-clocks/",
+  "space": [
+   8,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-dentist": {
+  "dir": "in-clanghammer-dentist/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-forge": {
+  "dir": "in-clanghammer-forge/",
+  "space": [
+   10,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-inn": {
+  "dir": "in-clanghammer-inn/",
+  "space": [
+   9,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-kettle": {
+  "dir": "in-clanghammer-kettle/",
+  "space": [
+   9,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-lamproom": {
+  "dir": "in-clanghammer-lamproom/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-lampshop": {
+  "dir": "in-clanghammer-lampshop/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-laundry": {
+  "dir": "in-clanghammer-laundry/",
+  "space": [
+   8,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-museum": {
+  "dir": "in-clanghammer-museum/",
+  "space": [
+   9,
+   10
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-mushrooms": {
+  "dir": "in-clanghammer-mushrooms/",
+  "space": [
+   8,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-nine": {
+  "dir": "in-clanghammer-nine/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-patterns": {
+  "dir": "in-clanghammer-patterns/",
+  "space": [
+   8,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-pies": {
+  "dir": "in-clanghammer-pies/",
+  "space": [
+   8,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-pigeons": {
+  "dir": "in-clanghammer-pigeons/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-school": {
+  "dir": "in-clanghammer-school/",
+  "space": [
+   8,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-tinker": {
+  "dir": "in-clanghammer-tinker/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-clanghammer-whistle": {
+  "dir": "in-clanghammer-whistle/",
+  "space": [
+   7,
+   6
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
  }
 }

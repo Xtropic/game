@@ -11757,7 +11757,7 @@
   {
    "id": "clanghammer-telescope",
    "map": "gl-ch-terraces",
-   "x": 1,
+   "x": 2,
    "y": 20,
    "look": "ch-gran2",
    "talk": [
@@ -12357,7 +12357,7 @@
   {
    "id": "clanghammer-find-edge",
    "map": "gl-ch-terraces",
-   "x": 0,
+   "x": 1,
    "y": 19,
    "look": "glint",
    "talk": [
