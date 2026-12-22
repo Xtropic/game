@@ -268,6 +268,25 @@ def art(A):
         G_ = plaster(3.0 * k, 3.9 * k, OCHRE, 8); g = ImageDraw.Draw(G_); tiles(g, .06 * k, .08 * k, 2.94 * k, 3.9 * k, .32 * k); g.rectangle((.42 * k, .46 * k, 2.58 * k, 3.9 * k), fill=(44, 92, 150), outline=INK, width=6); g.polygon(archpts(1.5 * k, 3.9 * k, 1.9 * k, 3.2 * k), fill=dark(HONEY, .74), outline=INK, width=7); g.polygon(archpts(1.5 * k, 3.9 * k, 1.5 * k, 2.6 * k), fill=(70, 46, 36)); door(g, 1.5 * k, 3.9 * k, 1.1 * k, 1.8 * k, WOOD, None, HONEY, k)
         im.alpha_composite(G_, (int(3.7 * k), int(1.2 * k))); q.rectangle((3.7 * k, 1.2 * k, 6.7 * k, 5.1 * k), outline=INK, width=8); [finial(q, x * k, 1.2 * k, .34 * k) for x in (3.85, 6.55)]
 
+    def arcade(n):  # a row of open shops under arches, with a roof of little domes: what fills a street between its houses
+        def fn(im, d, k, seed="1"):
+            sd = int(seed); r = np.random.default_rng(sd); col = (OCHRE, HONEY, SAND, CREAM, CLAY)[sd % 5]; W = n * k; top = 1.55 * k; bot = 3.78 * k
+            d.polygon([(.05 * k, top), (.30 * k, .55 * k), (W - .30 * k, .55 * k), (W - .05 * k, top)], fill=dark(col, 1.0), outline=INK, width=6)
+            for z, sc in ((.92, .78), (1.42, 1.0)):
+                for i in range(n): ball(im, (i + .5) * k + (0 if sc == 1 else .02 * k), z * k, .40 * k * sc, .40 * k * sc, dark(col, 1.03), rib=3); q = ImageDraw.Draw(im); q.ellipse(((i + .5) * k - 9, (z - .39 * sc) * k - 7, (i + .5) * k + 9, (z - .39 * sc) * k + 5), fill=INK)
+            F = plaster(W - .06 * k, bot - top, col, sd + 90); f = ImageDraw.Draw(F); w, h_ = F.size; (tiles(f, 0, .06 * k, w, .26 * k, .2 * k) if sd % 3 == 0 else zig(f, 0, .06 * k, w, .28 * k, col))
+            for i in range(n):
+                x = (i + .5) * w / n; f.polygon(archpts(x, h_, .84 * k, 1.84 * k), fill=INK); f.polygon(archpts(x, h_, .78 * k, 1.77 * k), fill=(74, 48, 36)); c = A.CLOTH[(sd * 2 + i * 3) % 7]; g = (sd + i * 2) % 5; y = h_ - .62 * k
+                f.ellipse((x - .11 * k, y - .92 * k, x + .11 * k, y - .66 * k), fill=(255, 206, 104)); f.rectangle((x - .36 * k, y, x + .36 * k, h_ - .06 * k), fill=(140, 92, 54), outline=INK, width=5); f.polygon([(x - .36 * k, y), (x + .36 * k, y), (x + .36 * k, y + .30 * k), (x, y + .42 * k), (x - .36 * k, y + .30 * k)], fill=c, outline=INK, width=4)
+                if g == 0: [f.polygon([(x + (j - 1) * .23 * k - 32, y), (x + (j - 1) * .23 * k + 32, y), (x + (j - 1) * .23 * k, y - .26 * k)], fill=q_, outline=INK, width=4) for j, q_ in enumerate(((226, 172, 44), (190, 60, 38), (120, 138, 62)))]                    # spices
+                elif g == 1: [f.rounded_rectangle((x - .30 * k, y - (j + 1) * .11 * k, x + .30 * k, y - j * .11 * k), 12, fill=A.CLOTH[(sd + j + i) % 7], outline=INK, width=4) for j in range(4)]                                                                         # folded cloth
+                elif g == 2: [f.ellipse((x + dx * k - .10 * k, y - dy * k - .10 * k, x + dx * k + .10 * k, y - dy * k + .10 * k), fill=q_, outline=INK, width=4) for dx, dy, q_ in ((-.22, .10, (226, 126, 50)), (0, .10, (206, 54, 44)), (.22, .10, (226, 126, 50)), (-.11, .27, (206, 54, 44)), (.11, .27, (232, 178, 58)))]  # fruit
+                elif g == 3: [(f.ellipse((x + dx * k - .10 * k, y - .24 * k, x + dx * k + .10 * k, y), fill=q_, outline=INK, width=4), f.rectangle((x + dx * k - 9, y - .40 * k, x + dx * k + 9, y - .20 * k), fill=q_, outline=INK, width=3)) for dx, q_ in ((-.23, (208, 116, 62)), (0, (54, 160, 168)), (.23, (230, 180, 80)))]  # jugs
+                else: [f.ellipse((x + dx * k - .13 * k, y - .30 * k, x + dx * k + .13 * k, y - .04 * k), fill=q_, outline=INK, width=4) for dx, q_ in ((-.2, (230, 180, 80)), (.12, (208, 116, 62)))]                                                                          # brass trays
+            im.alpha_composite(F, (int(.03 * k), int(top))); q = ImageDraw.Draw(im); q.rectangle((.03 * k, top, W - .03 * k, bot), outline=INK, width=7)
+        return n, 3.82, fn
+    for n in (3, 4, 5): A.MADE[f"sm-arcade{n}"] = arcade(n)
+
     @T(2.7, 5.0)
     def sm_round(im, d, k, _="1"):  # a round tower of the city wall
         F = plaster(1.15 * k * math.pi, 3.7 * k, HONEY, 3); f = ImageDraw.Draw(F); W, hh = F.size; zig(f, 0, .55 * k, W, .85 * k, HONEY); [window(f, W * x, 2.0 * k, .4 * k, .6 * k, "slit", HONEY) for x in (.3, .5, .7)]; [f.line((0, y * k, W, y * k), fill=dark(HONEY, .78), width=4) for y in (1.3, 2.4, 3.0)]
@@ -294,7 +313,7 @@ def art(A):
 
     @T(2.4, 1.5)
     def sm_light(im, d, k, _="1"):  # a pool of sun from a hole in the bazaar's roof
-        d.ellipse((.2 * k, .2 * k, 2.2 * k, 1.3 * k), fill=(255, 238, 170, 105)); im.paste(im.filter(ImageFilter.GaussianBlur(k * .09)))
+        d.ellipse((.2 * k, .2 * k, 2.2 * k, 1.3 * k), fill=(255, 238, 170, 120)); m = im.getchannel("A").filter(ImageFilter.GaussianBlur(k * .09)); im.paste((255, 240, 176), (0, 0, *im.size)); im.putalpha(m)
 
     @T(2.8, 3.5)
     def sm_palm(im, d, k, seed="1"):
