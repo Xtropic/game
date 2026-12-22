@@ -11,7 +11,8 @@ Every builder follows it for their own place.
   person who sends Lee stands somewhere else, write the line in `docs/threads/<place>.md` and the story writer puts it in.
 - Then fill in `docs/threads/<place>.md`: the four answers, the line ids, and the exact name of your done flag.
 - Don't have two quests of the same kind: one swap chain, one "ghost that turns out to be science" and one crab in the wrong shell in the whole
-  game. The Gurgles keeps the crab, Clanghammer the ghost, Sunmarch the swap chain. Everybody else changes theirs to something new.
+  game. The Gurgles keeps the crab, Clanghammer the ghost, Higglebridge the swap chain. Sunmarch and Frostmoor (swaps), Cloudspire and
+  the Countess (ghosts), Tidewhistle and the Countess (crabs) change theirs to something new.
 - Adventure places have moved into the open air since this was written: keep the link, and change the details to fit your place.
 - Optional places can be done early, late or never. Nothing in them may break if so, and nobody may give away what happens later.
 
