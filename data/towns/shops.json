@@ -480,6 +480,58 @@
      24
     ]
    ]
+  },
+  "gl-forge": {
+   "name": "The Ashfell Forge",
+   "note": "If it's hot, don't touch it. If it isn't hot, it was a minute ago.",
+   "wares": [
+    [
+     "up:1",
+     24
+    ],
+    [
+     "up:2",
+     68
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "gl-olivine",
+     65
+    ],
+    [
+     "gl-brass",
+     78
+    ]
+   ]
+  },
+  "gl-skyr": {
+   "name": "The Bath House counter",
+   "note": "Towels are free. Coming back with them is the difficult bit.",
+   "wares": [
+    [
+     "skyr",
+     10
+    ],
+    [
+     "ashcake",
+     7
+    ],
+    [
+     "salve",
+     14
+    ],
+    [
+     "willowbark",
+     10
+    ],
+    [
+     "gl-pumice",
+     55
+    ]
+   ]
   }
  }
 }

@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-emberglen-runa",
+ "name": "Granny Runa's house",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#m_c_k#",
+  "#_____#",
+  "#__t__#",
+  "#_____#",
+  "#m___b#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 6
+  }
+ ]
+}

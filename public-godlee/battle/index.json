@@ -613,5 +613,10 @@
   "rig": "person",
   "h": 56,
   "still": true
+ },
+ "eg-una": {
+  "file": "eg-una.webp",
+  "rig": "person",
+  "h": 54
  }
 }

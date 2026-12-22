@@ -217,6 +217,45 @@
   "q-csbell-3-find": "The great bell",
   "cloudspire-pem": "Grandmother Pem",
   "q-csyak-3-find": "Dumpling the yak",
+  "emberglen-gate": "Orm, who guards the gate",
+  "emberglen-teller": "Old Hallgrim, who tends the Long Fire",
+  "emberglen-smoke": "Gudrun the fish-smoker",
+  "emberglen-cobble": "Bork, who builds walls",
+  "emberglen-lava1": "Kari",
+  "emberglen-lava2": "Tinna",
+  "emberglen-moss": "Solveig, who looks after the moss",
+  "emberglen-ledger": "Uncle Thorbjorn",
+  "emberglen-tubekid": "Dag, who knows the tube",
+  "emberglen-shep": "Thora the shepherd",
+  "emberglen-ram": "Biscuit",
+  "emberglen-backs": "Hild, who came here to think",
+  "emberglen-chief": "Ulf the hall-keeper",
+  "emberglen-hallcook": "Asa, who's stirring the pot",
+  "emberglen-wooler": "Bera the wool-spinner",
+  "emberglen-smith": "Big Helga the smith",
+  "emberglen-ylva": "Granny Ylva",
+  "emberglen-bunker": "Skuli, who has just come off the hill",
+  "emberglen-welcome": "Snorri, who says hello",
+  "emberglen-rift": "Finn, who stares at the rift",
+  "emberglen-bunstall": "Magni the bun-seller",
+  "emberglen-bunkid": "Pip-Pip",
+  "emberglen-washer": "Leif, who washes everything",
+  "emberglen-bather": "A man who's been in the bath since lunch",
+  "emberglen-colours": "Embla, who paints the pools",
+  "emberglen-pipes": "Jokull the pipe-mender",
+  "emberglen-steamkid": "Birta, who won't look down",
+  "emberglen-lostash": "Someone hiding behind a hood",
+  "emberglen-mudder": "Ragga, who is covered in mud",
+  "emberglen-runa": "Granny Runa",
+  "emberglen-bunner": "Bolli's sister Svana",
+  "emberglen-bathkeep": "Idunn, keeper of the baths",
+  "emberglen-duckman": "Grandpa Ketill and his stone",
+  "emberglen-green": "Freydis the gardener",
+  "una": "Una",
+  "emberglen-una": "Una the geyser-watcher",
+  "q-eggeyser-3-find": "Old Grumbler",
+  "emberglen-runa2": "Granny Runa",
+  "q-eggame-2-find": "A good shawl",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -14694,6 +14733,2781 @@
    "name": "Dumpling the yak"
   },
   {
+   "id": "emberglen-gate",
+   "map": "gl-eg-ashfell",
+   "x": 43,
+   "y": 17,
+   "look": "eg-gate",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-gate",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glDebateDone"
+       },
+       "then": [
+        {
+         "say": "emberglen-gate",
+         "text": "\"Welcome to Ashfell! Steamrifts are allowed in now. I've been practising. \"Hello.\" See? Didn't hurt a bit.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "emberglen-gate",
+         "text": "\"Halt! Are you a Steamrift?\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"No, I'm Lee.\""
+        },
+        {
+         "say": "emberglen-gate",
+         "text": "\"Good. I've got a list of what to do about Steamrifts. I've lost it. It just said FROWN.\""
+        }
+       ]
+      },
+      {
+       "say": "emberglen-gate",
+       "text": "\"Clan hall's straight on. The lava tube is down at the bottom, on the right.\""
+      }
+     ]
+    }
+   ],
+   "name": "Orm, who guards the gate"
+  },
+  {
+   "id": "emberglen-teller",
+   "map": "gl-eg-ashfell",
+   "x": 21,
+   "y": 16,
+   "look": "eg-teller",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-teller",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-teller",
+       "text": "\"This fire's been burning for a hundred years.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"The same fire?\""
+      },
+      {
+       "say": "emberglen-teller",
+       "text": "\"I went to bed ONCE. We don't talk about it.\""
+      },
+      {
+       "say": "emberglen-teller",
+       "text": "\"In the old days every hall had a long fire down the middle. Everyone sat along both sides, so nobody had the worst seat.\""
+      }
+     ]
+    }
+   ],
+   "name": "Old Hallgrim, who tends the Long Fire"
+  },
+  {
+   "id": "emberglen-smoke",
+   "map": "gl-eg-ashfell",
+   "x": 35,
+   "y": 23,
+   "look": "eg-smoke",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-smoke",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-smoke",
+       "text": "\"Fish! Dried fish! Hang it up in the cold wind for weeks, and it goes as hard as a plank.\""
+      },
+      {
+       "say": "emberglen-smoke",
+       "text": "\"Then you hit it with a hammer, and put butter on it.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"The fish or the hammer?\""
+      },
+      {
+       "say": "emberglen-smoke",
+       "text": "\"...Nobody's ever asked.\""
+      }
+     ]
+    }
+   ],
+   "name": "Gudrun the fish-smoker"
+  },
+  {
+   "id": "emberglen-cobble",
+   "map": "gl-eg-ashfell",
+   "x": 25,
+   "y": 18,
+   "look": "eg-cobble",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-cobble",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-cobble",
+       "text": "\"This black rock is basalt. It poured out of Old Smoulder as red-hot lava, and then it cooled down.\""
+      },
+      {
+       "say": "emberglen-cobble",
+       "text": "\"My house used to be a river. Think about THAT when you sit on my step.\""
+      }
+     ]
+    }
+   ],
+   "name": "Bork, who builds walls"
+  },
+  {
+   "id": "emberglen-lava1",
+   "map": "gl-eg-ashfell",
+   "x": 6,
+   "y": 16,
+   "look": "eg-lava1",
+   "talk": [
+    {
+     "say": "emberglen-lava1",
+     "text": "\"The floor is lava!\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"It really is, though.\""
+    },
+    {
+     "say": "emberglen-lava1",
+     "text": "\"I KNOW! I've been winning for six years!\""
+    }
+   ],
+   "name": "Kari"
+  },
+  {
+   "id": "emberglen-lava2",
+   "map": "gl-eg-ashfell",
+   "x": 4,
+   "y": 15,
+   "look": "eg-lava2",
+   "talk": [
+    {
+     "say": "emberglen-lava2",
+     "text": "\"He says the floor is lava. But it's COLD lava. So I'm allowed to stand on it.\""
+    },
+    {
+     "say": "emberglen-lava2",
+     "text": "\"I've explained this to him. He just jumps about.\""
+    }
+   ],
+   "name": "Tinna"
+  },
+  {
+   "id": "emberglen-moss",
+   "map": "gl-eg-ashfell",
+   "x": 16,
+   "y": 9,
+   "look": "eg-moss",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-moss",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-moss",
+       "text": "\"Mind the moss! It's one of the first things to grow on new lava. But it's slow. One footprint can take years and years to mend.\""
+      },
+      {
+       "say": "",
+       "text": "Charlee lifts up all his paws. He can only manage three."
+      }
+     ]
+    }
+   ],
+   "name": "Solveig, who looks after the moss"
+  },
+  {
+   "id": "emberglen-ledger",
+   "map": "gl-eg-ashfell",
+   "x": 34,
+   "y": 10,
+   "look": "eg-ledger",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-ledger",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glDebateDone"
+       },
+       "then": [
+        {
+         "say": "emberglen-ledger",
+         "text": "\"I went to a Steamrift birthday party on Tuesday. They sang. I had cake. I'm keeping very calm about it.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "emberglen-ledger",
+         "text": "\"I haven't spoken to my cousin for a month, because he's a Steamrift.\""
+        },
+        {
+         "say": "emberglen-ledger",
+         "text": "\"He lives a long way off. Four minutes' walk.\""
+        },
+        {
+         "say": "emberglen-ledger",
+         "text": "\"...I do miss his soup.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Uncle Thorbjorn"
+  },
+  {
+   "id": "emberglen-tubekid",
+   "map": "gl-eg-ashfell",
+   "x": 41,
+   "y": 31,
+   "look": "eg-tubekid",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-tubekid",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-tubekid",
+       "text": "\"That's no ordinary cave. It's a lava TUBE. A river of lava went along here once, and its skin went hard, like the top of a custard.\""
+      },
+      {
+       "say": "emberglen-tubekid",
+       "text": "\"Then all the runny stuff drained away, and left a tunnel. It goes right under the town!\""
+      },
+      {
+       "say": "emberglen-tubekid",
+       "text": "\"Say something. It echoes.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"HELLO!\""
+      },
+      {
+       "say": "",
+       "text": "HELLO... Hello... hello... woof."
+      },
+      {
+       "say": "",
+       "text": "Charlee looks behind him."
+      }
+     ]
+    }
+   ],
+   "name": "Dag, who knows the tube"
+  },
+  {
+   "id": "emberglen-shep",
+   "map": "gl-eg-ashfell",
+   "x": 7,
+   "y": 24,
+   "look": "eg-shep",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.eggeyser.1",
+      "not": [
+       "quest.eggeyser.2",
+       "quest.eggeyser.1.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "emberglen-shep",
+       "text": "\"He went at HALF PAST TWO. I know, because Biscuit looked round. Biscuit never looks round.\""
+      },
+      {
+       "say": "",
+       "text": "Biscuit does not look round."
+      },
+      {
+       "set": {
+        "quest.eggeyser.1.1": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.eggeyser.1.0",
+         "quest.eggeyser.1.1",
+         "quest.eggeyser.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.eggeyser.2": true
+         }
+        },
+        {
+         "toast": "Tell Una the three times: one o'clock, half past two, four o'clock."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.emberglen"
+       },
+       "then": [
+        {
+         "say": "emberglen-shep",
+         "text": "\"We're busy.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "emberglen-shep",
+         "text": "\"Sheep like to follow. Goats like to go first. So I've got one goat, Biscuit, and he's in charge of ninety sheep.\""
+        },
+        {
+         "say": "emberglen-shep",
+         "text": "\"Where he goes, they all go. Last week he went to the bakery.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Thora the shepherd"
+  },
+  {
+   "id": "emberglen-ram",
+   "map": "gl-eg-ashfell",
+   "x": 7,
+   "y": 20,
+   "look": "eg-ram",
+   "talk": [
+    {
+     "say": "",
+     "text": "Biscuit looks at Lee as if Lee is late."
+    },
+    {
+     "say": "",
+     "text": "He looks at the sky. He looks at Charlee. He sighs through his nose."
+    }
+   ],
+   "name": "Biscuit"
+  },
+  {
+   "id": "emberglen-backs",
+   "map": "gl-eg-ashfell",
+   "x": 13,
+   "y": 26,
+   "look": "eg-backs",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-backs",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-backs",
+       "text": "\"This lane's called the Backs, because it's all backs.\""
+      },
+      {
+       "say": "emberglen-backs",
+       "text": "\"I come here to think. Then somebody comes round the corner and says \"What are you thinking about?\"\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"What are you thinking about?\""
+      },
+      {
+       "say": "emberglen-backs",
+       "text": "\"THERE it is.\""
+      }
+     ]
+    }
+   ],
+   "name": "Hild, who came here to think"
+  },
+  {
+   "id": "emberglen-chief",
+   "map": "gl-in-emberglen-hall",
+   "x": 4,
+   "y": 2,
+   "look": "eg-chief",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-chief",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-chief",
+       "text": "\"This is the clan hall. Mind the shield. Mind the other shield. Mind the... yes. That one.\""
+      },
+      {
+       "say": "emberglen-chief",
+       "text": "\"The walls are two metres of turf and stone. You could shout in here and the sheep outside wouldn't look up.\""
+      },
+      {
+       "say": "",
+       "text": "Lee shouts. Outside, very faintly, a sheep says \"What?\" It might have said \"baa\"."
+      }
+     ]
+    }
+   ],
+   "name": "Ulf the hall-keeper"
+  },
+  {
+   "id": "emberglen-hallcook",
+   "map": "gl-in-emberglen-hall",
+   "x": 3,
+   "y": 6,
+   "look": "eg-hallcook",
+   "talk": [
+    {
+     "say": "emberglen-hallcook",
+     "text": "\"Lamb soup. My job is stirring. I've been promoted. I used to be Not Touching.\""
+    }
+   ],
+   "name": "Asa, who's stirring the pot"
+  },
+  {
+   "id": "emberglen-wooler",
+   "map": "gl-in-emberglen-wool",
+   "x": 4,
+   "y": 2,
+   "look": "eg-wooler",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-wooler",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-wooler",
+       "text": "\"Our sheep wear two coats at once. A long shiny one on top that keeps off the rain, and a soft fluffy one underneath that keeps in the warm.\""
+      },
+      {
+       "say": "emberglen-wooler",
+       "text": "\"Spin them together, and you've got a jumper you could wear in a snowstorm.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Don't the sheep mind?\""
+      },
+      {
+       "say": "emberglen-wooler",
+       "text": "\"They're delighted. YOU try wearing two coats in July.\""
+      }
+     ]
+    }
+   ],
+   "name": "Bera the wool-spinner"
+  },
+  {
+   "id": "emberglen-smith",
+   "map": "gl-in-emberglen-forge",
+   "x": 5,
+   "y": 4,
+   "look": "eg-smith",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.eggeyser.1",
+      "not": [
+       "quest.eggeyser.2",
+       "quest.eggeyser.1.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "emberglen-smith",
+       "text": "\"FOUR o'clock. My hammer was up in the air, and the whole floor went BRRRR. I hit the bucket. It was a good bucket.\""
+      },
+      {
+       "set": {
+        "quest.eggeyser.1.2": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.eggeyser.1.0",
+         "quest.eggeyser.1.1",
+         "quest.eggeyser.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.eggeyser.2": true
+         }
+        },
+        {
+         "toast": "Tell Una the three times: one o'clock, half past two, four o'clock."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "choose": "Big Helga tunes up wrenches, and sells green gems she finds inside the lava. Buy something?",
+       "options": [
+        {
+         "label": "Look at what's for sale",
+         "do": [
+          {
+           "shop": "gl-forge"
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "if": {
+            "flag": "kd.broken.emberglen"
+           },
+           "then": [
+            {
+             "say": "emberglen-smith",
+             "text": "\"We're busy.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "emberglen-smith",
+             "text": "\"Look at the colour of the iron. Red's hot. Orange is hotter. Yellow's hotter still. The colour tells you when to hit it.\""
+            },
+            {
+             "say": "emberglen-smith",
+             "text": "\"The bellows blow air on the fire. Fire needs air to burn. More air, more hot.\""
+            },
+            {
+             "say": "",
+             "text": "CLANG. Charlee goes and stands outside. CLANG. Charlee goes and stands further outside."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not now",
+         "do": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Big Helga the smith",
+   "trader": true
+  },
+  {
+   "id": "emberglen-ylva",
+   "map": "gl-in-emberglen-ylva",
+   "x": 2,
+   "y": 3,
+   "look": "eg-ylva",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.eggame.end"
+     },
+     "then": [
+      {
+       "say": "emberglen-ylva",
+       "text": "\"We're on game two. I should think it'll be done in about forty years.\""
+      },
+      {
+       "say": "emberglen-ylva",
+       "text": "\"Best thing you ever carried, that move.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.eggame.4"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Granny Runa is sitting in Ylva's thinking chair. Ylva is letting her. They are holding hands, and shouting."
+        },
+        {
+         "say": "emberglen-ylva",
+         "text": "\"She WON! After forty years! Look at her smug face! Oh, I've missed that face.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"So the game's over?\""
+        },
+        {
+         "say": "emberglen-ylva",
+         "text": "\"Over? Don't be silly. Best of three.\""
+        },
+        {
+         "say": "emberglen-ylva",
+         "text": "\"Here. This is the king. He's had a long walk, and he deserves a rest. You look after him.\""
+        },
+        {
+         "set": {
+          "quest.eggame.end": true
+         }
+        },
+        {
+         "pay": -60,
+         "then": []
+        },
+        {
+         "toast": "Found: 60 coin"
+        },
+        {
+         "add": {
+          "have.gl-tafl": 1
+         }
+        },
+        {
+         "toast": "Found: The king from the longest game"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.eggame.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.eggame.1"
+           },
+           "then": [
+            {
+             "choose": "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is quickest.)",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.emberglen"
+                 },
+                 "then": [
+                  {
+                   "say": "emberglen-ylva",
+                   "text": "\"Oh. It's you. We heard what you did.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "emberglen-ylva",
+                   "text": "\"Sit down, sit down. Not there, that's my thinking chair. Not there, that's my OTHER thinking chair.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.eggame.2"
+             },
+             "then": [
+              {
+               "choose": "Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom).",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.emberglen"
+                   },
+                   "then": [
+                    {
+                     "say": "emberglen-ylva",
+                     "text": "\"Oh. It's you. We heard what you did.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "emberglen-ylva",
+                     "text": "\"Sit down, sit down. Not there, that's my thinking chair. Not there, that's my OTHER thinking chair.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.eggame.3"
+               },
+               "then": [
+                {
+                 "choose": "Take the shawl back to Granny Runa.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.emberglen"
+                     },
+                     "then": [
+                      {
+                       "say": "emberglen-ylva",
+                       "text": "\"Oh. It's you. We heard what you did.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "emberglen-ylva",
+                       "text": "\"Sit down, sit down. Not there, that's my thinking chair. Not there, that's my OTHER thinking chair.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Take the shawl back to Granny Runa."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "emberglen-ylva",
+           "text": "\"See this board? The king sits in the middle. He has to get to the edge, and everyone else has to stop him. People have played it since there were longships.\""
+          },
+          {
+           "say": "emberglen-ylva",
+           "text": "\"I'm playing against my friend Runa. We started when we were young. It's been forty years.\""
+          },
+          {
+           "if": {
+            "flag": "glDebateDone"
+           },
+           "then": [
+            {
+             "say": "emberglen-ylva",
+             "text": "\"She's a Steamrift, you see. The clans are friends again now, but we've never once visited. Neither of us likes to go first.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "emberglen-ylva",
+             "text": "\"She's a Steamrift, you see. And I'm an Ashfell. We're not supposed to visit. So we send our moves.\""
+            }
+           ]
+          },
+          {
+           "say": "emberglen-ylva",
+           "text": "\"The boy who takes them has hurt his toe. Would you take her my move? Tell her: \"Your king is in trouble, you old turnip.\"\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll take it to her",
+             "do": [
+              {
+               "set": {
+                "quest.eggame.1": true
+               }
+              },
+              {
+               "toast": "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is quickest.)"
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Granny Ylva"
+  },
+  {
+   "id": "emberglen-bunker",
+   "map": "gl-in-emberglen-bunk",
+   "x": 6,
+   "y": 3,
+   "look": "eg-bunker",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-bunker",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-bunker",
+       "text": "\"Every autumn we go up the hills and bring ALL the sheep home at once. Thousands. Then everyone finds their own by the nick in its ear.\""
+      },
+      {
+       "say": "emberglen-bunker",
+       "text": "\"Then we sleep for a week. Have a lie down, there's a bed free.\""
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "",
+       "text": "Lee has a lie down. Everyone feels a great deal better. Charlee's bed was the warmest."
+      }
+     ]
+    }
+   ],
+   "name": "Skuli, who has just come off the hill"
+  },
+  {
+   "id": "emberglen-board1",
+   "map": "gl-eg-ashfell",
+   "x": 35,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "NOTICE: The Clan Hall roof needs mowing. Bring your own sheep."
+    },
+    {
+     "say": "",
+     "text": "LOST: one eyebrow. Left. Last seen near the forge."
+    },
+    {
+     "say": "",
+     "text": "FOR SALE: rocks. Any size. Please. We have so many."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "emberglen-find-sheephat",
+   "map": "gl-eg-ashfell",
+   "x": 6,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody has knitted a hat for a lamb. The lamb has thrown it in the hay. It would fit a baby's head exactly. It even has ear holes, but they're in the wrong place."
+    },
+    {
+     "set": {
+      "hat.eg-sheep": true
+     }
+    },
+    {
+     "set": {
+      "hat.eg-sheep": true
+     }
+    },
+    {
+     "toast": "Hat found: A woolly hat knitted for a very small sheep"
+    }
+   ],
+   "when": {
+    "not": "hat.eg-sheep"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-find-ledge",
+   "map": "gl-eg-ashfell",
+   "x": 44,
+   "y": 2,
+   "look": "eg-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "A high black ledge with nobody on it. From here you can see Old Smoulder, all the way to the top. And behind a rock, there's a chest."
+    },
+    {
+     "set": {
+      "found.emberglen.ledge": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.ledge"
+   },
+   "name": "A chest on the ledge"
+  },
+  {
+   "id": "emberglen-find-crack",
+   "map": "gl-eg-ashfell",
+   "x": 25,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A crack in the lava, right behind the clan hall. Somebody has been hiding their pocket money in it. For about eighty years, by the look of the coins."
+    },
+    {
+     "set": {
+      "found.emberglen.crack": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.crack"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-find-backs",
+   "map": "gl-eg-ashfell",
+   "x": 4,
+   "y": 28,
+   "look": "eg-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "The very end of the Backs. There's an old chest with a jug on top, a cat on top of the jug, and a look on top of the cat. Lee waits. The cat moves. Lee does not mention it."
+    },
+    {
+     "set": {
+      "found.emberglen.backs": true
+     }
+    },
+    {
+     "pay": -35,
+     "then": []
+    },
+    {
+     "toast": "Found: 35 coin"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.backs"
+   },
+   "name": "A chest with a cat on"
+  },
+  {
+   "id": "emberglen-find-obsidian",
+   "map": "gl-eg-ashfell",
+   "x": 3,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something shiny in the crack, as black as a wet seal. It's obsidian: lava that cooled so fast it turned to glass. Somebody has wrapped it round with string for luck."
+    },
+    {
+     "set": {
+      "found.emberglen.obsidian": true
+     }
+    },
+    {
+     "add": {
+      "have.gl-ember": 1
+     }
+    },
+    {
+     "toast": "Found: Lava glass bead"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.obsidian"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-find-smokeyard",
+   "map": "gl-eg-ashfell",
+   "x": 38,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the fish racks, out of the smoke: a honey salve. It smells of honey. And fish. Mostly fish."
+    },
+    {
+     "set": {
+      "found.emberglen.smokeyard": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.smokeyard"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-find-bunkbed",
+   "map": "gl-in-emberglen-bunk",
+   "x": 3,
+   "y": 1,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the mattress: eleven coins and a note. DEAR SKULI, STOP LOOKING UNDER MY MATTRESS."
+    },
+    {
+     "set": {
+      "found.emberglen.bunkbed": true
+     }
+    },
+    {
+     "pay": -11,
+     "then": []
+    },
+    {
+     "toast": "Found: 11 coin"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.bunkbed"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-welcome",
+   "map": "gl-eg-steamrift",
+   "x": 3,
+   "y": 16,
+   "look": "eg-welcome",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-welcome",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glDebateDone"
+       },
+       "then": [
+        {
+         "say": "emberglen-welcome",
+         "text": "\"Welcome! Welcome! We've got Ashfells visiting! I've said hello to all of them. Some of them said it BACK.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "emberglen-welcome",
+         "text": "\"Welcome to Steamrift! Unless you're an Ashfell. Then... oh, I'm no good at this. Welcome anyway.\""
+        }
+       ]
+      },
+      {
+       "say": "emberglen-welcome",
+       "text": "\"Buns on the right. Baths over the bridge. Don't touch ANYTHING that bubbles.\""
+      }
+     ]
+    }
+   ],
+   "name": "Snorri, who says hello"
+  },
+  {
+   "id": "emberglen-rift",
+   "map": "gl-eg-steamrift",
+   "x": 18,
+   "y": 16,
+   "look": "eg-rift",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-rift",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-rift",
+       "text": "\"Look down there. The ground's splitting in two! That side goes that way. This side goes this way.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"How fast?\""
+      },
+      {
+       "say": "emberglen-rift",
+       "text": "\"About as fast as your fingernails grow. I've been watching for nine years. It's SO exciting.\""
+      }
+     ]
+    }
+   ],
+   "name": "Finn, who stares at the rift"
+  },
+  {
+   "id": "emberglen-bunstall",
+   "map": "gl-eg-steamrift",
+   "x": 7,
+   "y": 19,
+   "look": "eg-bunstall",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-bunstall",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-bunstall",
+       "text": "\"Buns! We bury the dough in the hot ground, and the volcano bakes it. No wood. No smoke. No washing up.\""
+      },
+      {
+       "say": "emberglen-bunstall",
+       "text": "\"The only trouble is remembering where you buried them.\""
+      },
+      {
+       "say": "",
+       "text": "He looks at a very large square of very bare earth."
+      }
+     ]
+    }
+   ],
+   "name": "Magni the bun-seller"
+  },
+  {
+   "id": "emberglen-bunkid",
+   "map": "gl-eg-steamrift",
+   "x": 13,
+   "y": 19,
+   "look": "eg-bunkid",
+   "talk": [
+    {
+     "say": "emberglen-bunkid",
+     "text": "\"I found a bun! It was in the ground!\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Is it yours?\""
+    },
+    {
+     "say": "emberglen-bunkid",
+     "text": "\"It's INSIDE me now.\""
+    }
+   ],
+   "name": "Pip-Pip"
+  },
+  {
+   "id": "emberglen-washer",
+   "map": "gl-eg-steamrift",
+   "x": 30,
+   "y": 17,
+   "look": "eg-washer",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.eggeyser.1",
+      "not": [
+       "quest.eggeyser.2",
+       "quest.eggeyser.1.0"
+      ]
+     },
+     "then": [
+      {
+       "say": "emberglen-washer",
+       "text": "\"Old Grumbler? I'll say! He went off at ONE o'clock. I jumped so high, I landed in my own washing.\""
+      },
+      {
+       "set": {
+        "quest.eggeyser.1.0": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.eggeyser.1.0",
+         "quest.eggeyser.1.1",
+         "quest.eggeyser.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.eggeyser.2": true
+         }
+        },
+        {
+         "toast": "Tell Una the three times: one o'clock, half past two, four o'clock."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.emberglen"
+       },
+       "then": [
+        {
+         "say": "emberglen-washer",
+         "text": "\"I've nothing to say to you today.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "emberglen-washer",
+         "text": "\"Hot water for nothing, day and night! Rain sinks down to the hot rock, gets warm, and comes back up. I just hold out the sock.\""
+        },
+        {
+         "say": "emberglen-washer",
+         "text": "\"That pool's for washing. That pool's for cooking. That pool's too hot for anyone. Never, ever mix them up.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Leif, who washes everything"
+  },
+  {
+   "id": "emberglen-bather",
+   "map": "gl-eg-steamrift",
+   "x": 35,
+   "y": 17,
+   "look": "eg-bather",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-bather",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "He is wrapped in a towel, and as pink as a prawn."
+      },
+      {
+       "say": "emberglen-bather",
+       "text": "\"Look at my fingers! All wrinkly! They say wrinkles help you grip things when they're wet. Like the tread on a boot.\""
+      },
+      {
+       "say": "emberglen-bather",
+       "text": "\"I could grip a FISH.\""
+      }
+     ]
+    }
+   ],
+   "name": "A man who's been in the bath since lunch"
+  },
+  {
+   "id": "emberglen-colours",
+   "map": "gl-eg-steamrift",
+   "x": 40,
+   "y": 16,
+   "look": "eg-colours",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-colours",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-colours",
+       "text": "\"See the orange round the edge? And the green? That's not paint. It's alive. Tiny, tiny living things, too small to see, and they LOVE hot water.\""
+      },
+      {
+       "say": "emberglen-colours",
+       "text": "\"Different ones like different hotness. So every colour is a sort of thermometer.\""
+      }
+     ]
+    }
+   ],
+   "name": "Embla, who paints the pools"
+  },
+  {
+   "id": "emberglen-pipes",
+   "map": "gl-eg-steamrift",
+   "x": 10,
+   "y": 6,
+   "look": "eg-pipes",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-pipes",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-pipes",
+       "text": "\"This pipe goes from the hot spring to the school, then to the baths, then under the street. In winter the snow melts all by itself, in a stripe.\""
+      },
+      {
+       "say": "emberglen-pipes",
+       "text": "\"The cats walk to school on it. They don't go IN. They just like the walk.\""
+      }
+     ]
+    }
+   ],
+   "name": "Jokull the pipe-mender"
+  },
+  {
+   "id": "emberglen-steamkid",
+   "map": "gl-eg-steamrift",
+   "x": 24,
+   "y": 26,
+   "look": "eg-steamkid",
+   "talk": [
+    {
+     "say": "emberglen-steamkid",
+     "text": "\"This bridge is fine. I'm fine. How deep is it?\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Very.\""
+    },
+    {
+     "say": "emberglen-steamkid",
+     "text": "\"I said I'm FINE.\""
+    }
+   ],
+   "name": "Birta, who won't look down"
+  },
+  {
+   "id": "emberglen-lostash",
+   "map": "gl-eg-steamrift",
+   "x": 6,
+   "y": 26,
+   "look": "eg-lostash",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-lostash",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glDebateDone"
+       },
+       "then": [
+        {
+         "say": "emberglen-lostash",
+         "text": "\"Remember me? The hood? I don't need it now! I just come for the buns!\""
+        },
+        {
+         "say": "emberglen-lostash",
+         "text": "\"...I still wear it sometimes. It's a good hood.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "emberglen-lostash",
+         "text": "\"Shh! I'm an Ashfell. I'm in DISGUISE. I come for the buns.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Your badge says ASHFELL.\""
+        },
+        {
+         "say": "",
+         "text": "He puts his hand over it."
+        },
+        {
+         "say": "emberglen-lostash",
+         "text": "\"What badge?\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Someone hiding behind a hood"
+  },
+  {
+   "id": "emberglen-mudder",
+   "map": "gl-eg-steamrift",
+   "x": 34,
+   "y": 32,
+   "look": "eg-mudder",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-mudder",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-mudder",
+       "text": "\"The mud pots go blup, blup, blup. Hot gas comes up from below and has to push through the mud. Each bubble has a little think first.\""
+      },
+      {
+       "say": "emberglen-mudder",
+       "text": "\"It's lovely for your skin. Don't use THAT one, it's boiling. Use the bucket.\""
+      }
+     ]
+    }
+   ],
+   "name": "Ragga, who is covered in mud"
+  },
+  {
+   "id": "emberglen-runa",
+   "map": "gl-in-emberglen-runa",
+   "x": 4,
+   "y": 3,
+   "look": "eg-runa",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.eggame.3",
+      "not": [
+       "quest.eggame.4"
+      ]
+     },
+     "then": [
+      {
+       "say": "emberglen-runa",
+       "text": "\"She made me this, you know. The winter we were nine. I never told anyone who it was from.\""
+      },
+      {
+       "say": "",
+       "text": "She puts it on. She stands up very straight."
+      },
+      {
+       "say": "emberglen-runa",
+       "text": "\"Right. I'm off. Don't help me. I know where I'm going. I've known for forty years.\""
+      },
+      {
+       "set": {
+        "quest.eggame.4": true
+       }
+      },
+      {
+       "toast": "Go back to Granny Ylva."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.eggame.1",
+        "not": [
+         "quest.eggame.2"
+        ]
+       },
+       "then": [
+        {
+         "say": "emberglen-runa",
+         "text": "\"\"Old turnip\"? She called me a TURNIP? Oh, that's lovely. She's in a good mood.\""
+        },
+        {
+         "say": "",
+         "text": "She moves a piece on a board just like Ylva's. Then she frowns."
+        },
+        {
+         "say": "emberglen-runa",
+         "text": "\"Now, my king wants to get out. You've got young eyes. What can you see?\""
+        },
+        {
+         "say": "",
+         "text": "Lee looks. To the north there are two black stones. To the east, three. To the south there's one, hiding behind a mug. To the west there's only a biscuit crumb."
+        },
+        {
+         "choose": "Which way should the king go?",
+         "options": [
+          {
+           "label": "South, behind the mug",
+           "do": [
+            {
+             "say": "",
+             "text": "There's a stone in the way there, dear. Even I can see that, and I've got my eyes shut."
+            }
+           ]
+          },
+          {
+           "label": "West, past the crumb",
+           "do": [
+            {
+             "say": "emberglen-runa",
+             "text": "\"West! He's out! He's at the edge! I've... I've WON.\""
+            },
+            {
+             "say": "",
+             "text": "She looks at the board for a long time. She doesn't look very happy about it."
+            },
+            {
+             "say": "emberglen-runa",
+             "text": "\"Forty years. And I can't even see her face.\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"You could. It's four minutes' walk.\""
+            },
+            {
+             "say": "emberglen-runa",
+             "text": "\"...Is that all it is? I'd need my good shawl. It's on the washing line, by the mud pots.\""
+            },
+            {
+             "set": {
+              "quest.eggame.2": true
+             }
+            },
+            {
+             "toast": "Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom)."
+            }
+           ]
+          },
+          {
+           "label": "North, he can squeeze through",
+           "do": [
+            {
+             "say": "",
+             "text": "There's a stone in the way there, dear. Even I can see that, and I've got my eyes shut."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen"
+         },
+         "then": [
+          {
+           "say": "emberglen-runa",
+           "text": "\"We're busy.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "emberglen-runa",
+           "text": "\"Come in, dear! Wipe your feet! Wipe the dog's feet! Wipe... no, that's all of them.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "quest.eggame.4"
+   },
+   "name": "Granny Runa"
+  },
+  {
+   "id": "emberglen-bunner",
+   "map": "gl-in-emberglen-buns",
+   "x": 6,
+   "y": 2,
+   "look": "eg-bunner",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-bunner",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-bunner",
+       "text": "\"He's the chief. I'm the one who can actually bake.\""
+      },
+      {
+       "say": "emberglen-bunner",
+       "text": "\"The buns stay down in the warm for a whole day. Slow and gentle. If you hurry a bun, it sulks.\""
+      }
+     ]
+    }
+   ],
+   "name": "Bolli's sister Svana"
+  },
+  {
+   "id": "emberglen-bathkeep",
+   "map": "gl-in-emberglen-baths",
+   "x": 8,
+   "y": 2,
+   "look": "eg-bathkeep",
+   "talk": [
+    {
+     "choose": "Idunn sells skyr, hot-spring eggs, and stones that float. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-skyr"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen"
+         },
+         "then": [
+          {
+           "say": "emberglen-bathkeep",
+           "text": "\"I've nothing to say to you today.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "emberglen-bathkeep",
+           "text": "\"Rule one: wash first. Rule two: no running. Rule three: no geese.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"Why no geese?\""
+          },
+          {
+           "say": "",
+           "text": "She points to a dent in the wall. She doesn't say anything else."
+          },
+          {
+           "heal": true
+          },
+          {
+           "say": "",
+           "text": "Lee puts his feet in. Aaaaah. Everyone feels a great deal better."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Idunn, keeper of the baths",
+   "trader": true
+  },
+  {
+   "id": "emberglen-duckman",
+   "map": "gl-in-emberglen-baths",
+   "x": 5,
+   "y": 4,
+   "look": "eg-duckman",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-duckman",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-duckman",
+       "text": "\"Watch this, watch this. It's a rock. A real rock. And... plop. It FLOATS!\""
+      },
+      {
+       "say": "emberglen-duckman",
+       "text": "\"It's pumice. It came out of a volcano, all frothy, and it went hard with the bubbles still in. I've been doing this trick for sixty years.\""
+      }
+     ]
+    }
+   ],
+   "name": "Grandpa Ketill and his stone"
+  },
+  {
+   "id": "emberglen-green",
+   "map": "gl-in-emberglen-green",
+   "x": 6,
+   "y": 4,
+   "look": "eg-green",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-green",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-green",
+       "text": "\"It's freezing outside, and look: tomatoes! We run the hot spring water under the beds, so the roots think it's summer.\""
+      },
+      {
+       "say": "emberglen-green",
+       "text": "\"I grew a banana last year. ONE. We had a party for it.\""
+      }
+     ]
+    }
+   ],
+   "name": "Freydis the gardener"
+  },
+  {
+   "id": "emberglen-board2",
+   "map": "gl-eg-steamrift",
+   "x": 8,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "NOTICE: Whoever is putting washing powder in the hot pools: the bubbles have reached the school. Please stop."
+    },
+    {
+     "say": "",
+     "text": "LOST: my place in the queue."
+    },
+    {
+     "say": "",
+     "text": "WANTED: somebody to remember where the buns are. Good pay. Bring a spade."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "emberglen-find-cap",
+   "map": "gl-in-emberglen-baths",
+   "x": 1,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A frilly bath cap is hanging on a hook. It has a duck on it. The label says LOST PROPERTY, 9 YEARS. It's a baby's size."
+    },
+    {
+     "set": {
+      "hat.eg-shower": true
+     }
+    },
+    {
+     "set": {
+      "hat.eg-shower": true
+     }
+    },
+    {
+     "toast": "Hat found: A frilly bath cap with a duck on it"
+    }
+   ],
+   "when": {
+    "not": "hat.eg-shower"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-find-rocks",
+   "map": "gl-eg-steamrift",
+   "x": 3,
+   "y": 28,
+   "look": "eg-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "The dead end past the lava tube. Nobody comes here except the steam. And a chest, which is nice and warm to sit on."
+    },
+    {
+     "set": {
+      "found.emberglen.rocks": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.rocks"
+   },
+   "name": "A warm chest"
+  },
+  {
+   "id": "emberglen-find-nook",
+   "map": "gl-eg-steamrift",
+   "x": 44,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "In the last corner of the boardwalk, tied under a plank to keep it warm: a purse. A label says: BIRTHDAY MONEY. DO NOT SPEND ON BUNS."
+    },
+    {
+     "set": {
+      "found.emberglen.nook": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.nook"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-find-behindbath",
+   "map": "gl-eg-steamrift",
+   "x": 29,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the bath house, where the steam comes out, there's an egg in a sock. It's perfectly boiled."
+    },
+    {
+     "set": {
+      "found.emberglen.behindbath": true
+     }
+    },
+    {
+     "add": {
+      "have.ashcake": 1
+     }
+    },
+    {
+     "toast": "Found: Mud-pot egg"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.behindbath"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-find-terrace",
+   "map": "gl-eg-steamrift",
+   "x": 34,
+   "y": 2,
+   "look": "eg-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "Right behind Old Grumbler, where no sensible person would stand: a chest. The lid is dented. Quite a lot has landed on it."
+    },
+    {
+     "set": {
+      "found.emberglen.terrace": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.terrace"
+   },
+   "name": "A dented chest"
+  },
+  {
+   "id": "emberglen-find-buried",
+   "map": "gl-eg-steamrift",
+   "x": 19,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A soft patch in Bun Square. Charlee digs. It isn't a bun. It's a jar of coins, with a note. DEAR ME. HERE IS WHERE I PUT IT. LOVE, ME."
+    },
+    {
+     "set": {
+      "found.emberglen.buried": true
+     }
+    },
+    {
+     "pay": -35,
+     "then": []
+    },
+    {
+     "toast": "Found: 35 coin"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.buried"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-find-tomato",
+   "map": "gl-in-emberglen-green",
+   "x": 1,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Between the tomatoes there's a pot of honey salve with a tiny flag in it. The flag says: NOT A TOMATO."
+    },
+    {
+     "set": {
+      "found.emberglen.tomato": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.emberglen.tomato"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "emberglen-sign1",
+   "map": "gl-emberglen",
+   "x": 2,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A signpost points west. It says ASHFELL LEDGES, in very neat, very straight letters."
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
+   "id": "emberglen-sign2",
+   "map": "gl-emberglen",
+   "x": 31,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A signpost points east. It says STEAMRIFT POOLS! with a smiley face. Underneath: BUNS!"
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
+   "id": "emberglen-una",
+   "map": "gl-eg-steamrift",
+   "x": 39,
+   "y": 6,
+   "look": "eg-una",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.eggeyser.end"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "una",
+         "text": "\"You've got a sea with tides, up at your lighthouse? They come and go, with a PATTERN? Let me get my boots.\""
+        },
+        {
+         "set": {
+          "met.una": true
+         }
+        },
+        {
+         "toast": "Una the geyser-watcher joins the lighthouse! Menu > Party: choose who travels with Lee."
+        }
+       ],
+       "else": [
+        {
+         "say": "emberglen-una",
+         "text": "\"Next one in an hour and a half. I've put out chairs. EVERYONE'S coming. Even Biscuit.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.eggeyser.4"
+       },
+       "then": [
+        {
+         "say": "emberglen-una",
+         "text": "\"He's not grumpy at all. He's PUNCTUAL!\""
+        },
+        {
+         "say": "",
+         "text": "She laughs so much that she has to sit down."
+        },
+        {
+         "say": "emberglen-una",
+         "text": "\"Nobody ever asked him. They just said he couldn't be guessed. Here, have my old watch. I've got a better clock now. It's forty metres tall.\""
+        },
+        {
+         "set": {
+          "quest.eggeyser.end": true
+         }
+        },
+        {
+         "pay": -70,
+         "then": []
+        },
+        {
+         "toast": "Found: 70 coin"
+        },
+        {
+         "add": {
+          "have.gl-steamwatch": 1
+         }
+        },
+        {
+         "toast": "Found: Una's geyser watch"
+        },
+        {
+         "if": {
+          "flag": "chair.nan"
+         },
+         "then": [
+          {
+           "say": "una",
+           "text": "\"You've got a sea with tides, up at your lighthouse? They come and go, with a PATTERN? Let me get my boots.\""
+          },
+          {
+           "set": {
+            "met.una": true
+           }
+          },
+          {
+           "toast": "Una the geyser-watcher joins the lighthouse! Menu > Party: choose who travels with Lee."
+          }
+         ],
+         "else": [
+          {
+           "say": "emberglen-una",
+           "text": "\"If you ever live somewhere with something big to watch, tell me. I'm very good at watching. I'm better at it when I'm awake.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.eggeyser.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.eggeyser.1"
+           },
+           "then": [
+            {
+             "choose": "Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell).",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "quest.eggeyser.2",
+                  "not": [
+                   "quest.eggeyser.3"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "say": "emberglen-una",
+                   "text": "\"One o'clock. Half past two. Four o'clock. Hang on. Hang ON.\""
+                  },
+                  {
+                   "say": "",
+                   "text": "She writes them in the steam on a window. She counts on her fingers. She borrows some of Lee's."
+                  },
+                  {
+                   "choose": "\"One o'clock, half past two, four o'clock. So when's the next one?\"",
+                   "options": [
+                    {
+                     "label": "Five o'clock",
+                     "do": [
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Whenever he likes",
+                     "do": [
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Half past five",
+                     "do": [
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"Half past five! It's an hour and a half, EVERY time!\""
+                      },
+                      {
+                       "say": "rhea",
+                       "text": "\"That's in one minute.\""
+                      },
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"...THAT'S IN ONE MINUTE! Go and look! Not too close!\""
+                      },
+                      {
+                       "set": {
+                        "quest.eggeyser.3": true
+                       }
+                      },
+                      {
+                       "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.emberglen"
+                   },
+                   "then": [
+                    {
+                     "say": "emberglen-una",
+                     "text": "\"Oh. It's you. We heard what you did.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "emberglen-una",
+                     "text": "\"Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.\""
+                    },
+                    {
+                     "say": "emberglen-una",
+                     "text": "\"Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.eggeyser.2"
+             },
+             "then": [
+              {
+               "choose": "Tell Una the three times: one o'clock, half past two, four o'clock.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "quest.eggeyser.2",
+                    "not": [
+                     "quest.eggeyser.3"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "say": "emberglen-una",
+                     "text": "\"One o'clock. Half past two. Four o'clock. Hang on. Hang ON.\""
+                    },
+                    {
+                     "say": "",
+                     "text": "She writes them in the steam on a window. She counts on her fingers. She borrows some of Lee's."
+                    },
+                    {
+                     "choose": "\"One o'clock, half past two, four o'clock. So when's the next one?\"",
+                     "options": [
+                      {
+                       "label": "Five o'clock",
+                       "do": [
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                        }
+                       ]
+                      },
+                      {
+                       "label": "Whenever he likes",
+                       "do": [
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                        }
+                       ]
+                      },
+                      {
+                       "label": "Half past five",
+                       "do": [
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Half past five! It's an hour and a half, EVERY time!\""
+                        },
+                        {
+                         "say": "rhea",
+                         "text": "\"That's in one minute.\""
+                        },
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"...THAT'S IN ONE MINUTE! Go and look! Not too close!\""
+                        },
+                        {
+                         "set": {
+                          "quest.eggeyser.3": true
+                         }
+                        },
+                        {
+                         "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.emberglen"
+                     },
+                     "then": [
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"Oh. It's you. We heard what you did.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.\""
+                      },
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.eggeyser.3"
+               },
+               "then": [
+                {
+                 "choose": "Quick! Go and watch Old Grumbler, by the big pool on the terrace.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "quest.eggeyser.2",
+                      "not": [
+                       "quest.eggeyser.3"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "say": "emberglen-una",
+                       "text": "\"One o'clock. Half past two. Four o'clock. Hang on. Hang ON.\""
+                      },
+                      {
+                       "say": "",
+                       "text": "She writes them in the steam on a window. She counts on her fingers. She borrows some of Lee's."
+                      },
+                      {
+                       "choose": "\"One o'clock, half past two, four o'clock. So when's the next one?\"",
+                       "options": [
+                        {
+                         "label": "Five o'clock",
+                         "do": [
+                          {
+                           "say": "emberglen-una",
+                           "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                          }
+                         ]
+                        },
+                        {
+                         "label": "Whenever he likes",
+                         "do": [
+                          {
+                           "say": "emberglen-una",
+                           "text": "\"Hmm. How long from one till half past two? And from half past two till four? Is it the same? Then add that on again.\""
+                          }
+                         ]
+                        },
+                        {
+                         "label": "Half past five",
+                         "do": [
+                          {
+                           "say": "emberglen-una",
+                           "text": "\"Half past five! It's an hour and a half, EVERY time!\""
+                          },
+                          {
+                           "say": "rhea",
+                           "text": "\"That's in one minute.\""
+                          },
+                          {
+                           "say": "emberglen-una",
+                           "text": "\"...THAT'S IN ONE MINUTE! Go and look! Not too close!\""
+                          },
+                          {
+                           "set": {
+                            "quest.eggeyser.3": true
+                           }
+                          },
+                          {
+                           "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.emberglen"
+                       },
+                       "then": [
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Oh. It's you. We heard what you did.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.\""
+                        },
+                        {
+                         "say": "emberglen-una",
+                         "text": "\"Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "emberglen-una",
+           "text": "\"Shh. That's Old Grumbler. He's a geyser. He goes off, WHOOSH, higher than a house!\""
+          },
+          {
+           "say": "emberglen-una",
+           "text": "\"Everybody says he does it whenever he likes. I don't think so. I think he's got a PATTERN. But I fell asleep, and I missed him. Three times.\""
+          },
+          {
+           "say": "emberglen-una",
+           "text": "\"Other people must have noticed. Will you ask them what time it was?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll ask them",
+             "do": [
+              {
+               "set": {
+                "quest.eggeyser.1": true
+               }
+              },
+              {
+               "toast": "Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Una the geyser-watcher",
+   "when": {
+    "not": [
+     "recruited.una",
+     "met.una"
+    ]
+   }
+  },
+  {
+   "id": "q-eggeyser-3-find",
+   "map": "gl-eg-steamrift",
+   "x": 37,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The pool goes very flat, and very quiet."
+    },
+    {
+     "say": "",
+     "text": "It goes down a bit, like a breath in."
+    },
+    {
+     "say": "",
+     "text": "Glup."
+    },
+    {
+     "say": "",
+     "text": "WHOOOOOOOOOSH! A great white tower of steam and water goes up, and up, and up, and stands there roaring, with a rainbow in it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"HALF PAST FIVE! HE'S ON TIME!\""
+    },
+    {
+     "say": "",
+     "text": "Then it all comes down again. Quite a lot of it comes down on Charlee."
+    },
+    {
+     "set": {
+      "quest.eggeyser.4": true
+     }
+    },
+    {
+     "toast": "Go back to Una the geyser-watcher."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.eggeyser.3"
+    ],
+    "not": [
+     "quest.eggeyser.4",
+     "recruited.eggeyser"
+    ]
+   },
+   "name": "Old Grumbler"
+  },
+  {
+   "id": "emberglen-runa2",
+   "map": "gl-in-emberglen-ylva",
+   "x": 4,
+   "y": 3,
+   "look": "eg-runa",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "emberglen-runa2",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "emberglen-runa2",
+       "text": "\"Four minutes! It's four minutes' walk! I've got SOUP that takes longer.\""
+      },
+      {
+       "say": "emberglen-runa2",
+       "text": "\"She cheats, you know. I've missed it so much.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "quest.eggame.4"
+   },
+   "name": "Granny Runa"
+  },
+  {
+   "id": "q-eggame-2-find",
+   "map": "gl-eg-steamrift",
+   "x": 35,
+   "y": 32,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's blue, with a black border. Blue for Steamrift. Black for Ashfell. Somebody knitted it a long time ago, and somebody has looked after it ever since."
+    },
+    {
+     "set": {
+      "quest.eggame.3": true
+     }
+    },
+    {
+     "toast": "Take the shawl back to Granny Runa."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.eggame.2"
+    ],
+    "not": [
+     "quest.eggame.3",
+     "recruited.eggame"
+    ]
+   },
+   "name": "A good shawl"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -15094,6 +17908,38 @@
    "name": "Something rustling"
   },
   {
+   "id": "wild-eg-ashfell",
+   "map": "gl-eg-ashfell",
+   "x": 28,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.eg-ashfell"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-eg-steamrift",
+   "map": "gl-eg-steamrift",
+   "x": 10,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.eg-steamrift"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
    "id": "ring-puddle-show",
    "map": "gl-puddlebrook",
    "x": 21,
@@ -15145,7 +17991,7 @@
    "id": "ring-ember-cup",
    "map": "gl-emberglen",
    "x": 15,
-   "y": 14,
+   "y": 15,
    "look": "glint",
    "talk": [
     {
@@ -17325,7 +20171,7 @@
   {
    "id": "q-sigga-9",
    "map": "gl-emberglen",
-   "x": 15,
+   "x": 17,
    "y": 8,
    "look": "rc-sigga",
    "talk": [
@@ -24564,6 +27410,875 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    46,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 2,
+      "y": 11,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    46,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 2,
+      "y": 11,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    46,
+    17
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 2,
+      "y": 11,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    38,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-steamrift",
+      "x": 11,
+      "y": 30,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    39,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-steamrift",
+      "x": 12,
+      "y": 30,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    11,
+    7
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A drying shed. Four hundred fish look at Lee. Lee shuts the door."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    16,
+    7
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A deep voice says, \"We gave at the last eruption.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    39,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody is telling somebody else to wipe their feet. Somebody else says it's a TURF house. It's MADE of mud."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    7,
+    13
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign says: BEWARE OF THE CAT. The cat is asleep on the sign."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    10,
+    13
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Tall and thin and full of soot. A brush comes out of the chimney, waves, and goes back in."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    15,
+    13
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Three people inside are being very quiet, so that whoever is knocking goes away."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    43,
+    14
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A tiny window opens. A tiny hand gives Lee a tiny turnip. The tiny window shuts."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    14,
+    23
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The hay loft. Something in it says \"baa\". Something else says \"SHH\"."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    28,
+    23
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Lee knocks. The whole roof goes \"baa\". There's a sheep up there, eating the house."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    9,
+    30
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody inside is snoring in time with somebody next door."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    16,
+    30
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody next door is snoring in time with somebody over there."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    21,
+    30
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Peat, stacked to the roof. It's very old squashed plants, dried out, and it burns slow and warm."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    32,
+    30
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign says: LAVA TUBE LAMPS FOR HIRE. Under it: OUT OF LAMPS. Under that: IT'S NOT FAR, YOU'LL BE FINE."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    0,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 31,
+      "y": 15,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 31,
+      "y": 15,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    0,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-emberglen",
+      "x": 31,
+      "y": 15,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    11,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-ashfell",
+      "x": 38,
+      "y": 30,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    12,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-ashfell",
+      "x": 39,
+      "y": 30,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    6,
+    4
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Splash. Splash. \"Is it raining?\" shouts a voice. \"No,\" says Lee. \"Then I'm still in the bath,\" says the voice."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    9,
+    4
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The pipe house. Every pipe goes glug. One of them goes glug-glug, and thinks it's special."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    17,
+    4
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Lee knocks. A wet footprint walks up to the door from the other side, all by itself. No, it's just a very small child."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    11,
+    13
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The towel store. Lee opens the door. It takes nine minutes to get all the towels back in."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    6,
+    24
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Someone is singing about soup, to some soup."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    14,
+    24
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign says: ROCKS BOUGHT. Under it: EXCEPT FROM ASHFELL. THEY WON'T STOP."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    19,
+    24
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Soap. Bars and bars of soap. It's the cleanest shed in the world, and it's making Lee feel grubby."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    17,
+    30
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "\"Who is it?\" \"Lee.\" \"Lee WHO?\" \"...I'm not telling a joke, I'm just Lee.\" \"Oh. Shame.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    42,
+    4
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign says: WE LIVE NEXT TO A GEYSER. YES, WE KNOW. YES, IT'S LOUD. YES, WE LIKE IT."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    28,
+    11
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A very tall, very thin, very hot house. Every window is open. Every window has somebody's feet sticking out of it."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    42,
+    11
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The queue for the baths starts here. There's nobody in it. A sign says: YOU ARE SECOND."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    40,
+    27
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "It's warm, it's steamy and it smells of cabbage. It's the house, or it's the person. Lee doesn't ask."
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    0,
+    11
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-ashfell",
+      "x": 46,
+      "y": 16,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "at": [
+    33,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-steamrift",
+      "x": 1,
+      "y": 15,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    24,
+    11
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-hall",
+      "x": 5,
+      "y": 8,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-hall",
+   "at": [
+    5,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-ashfell",
+      "x": 24,
+      "y": 12,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    6,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-wool",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-wool",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-ashfell",
+      "x": 6,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    34,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-ylva",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-ylva",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-ashfell",
+      "x": 34,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    36,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-forge",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-forge",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-ashfell",
+      "x": 36,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "at": [
+    19,
+    23
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-bunk",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-bunk",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-ashfell",
+      "x": 19,
+      "y": 24,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    6,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-runa",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-runa",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-steamrift",
+      "x": 6,
+      "y": 14,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    17,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-buns",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-buns",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-steamrift",
+      "x": 17,
+      "y": 14,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    36,
+    11
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-baths",
+      "x": 5,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-baths",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-steamrift",
+      "x": 36,
+      "y": 12,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    30,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-hut",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-hut",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-steamrift",
+      "x": 30,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "at": [
+    33,
+    27
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-emberglen-green",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-emberglen-green",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-eg-steamrift",
+      "x": 33,
+      "y": 28,
+      "facing": "down"
+     }
+    }
+   ]
   }
  ],
  "zones": [
@@ -25553,6 +29268,46 @@
     {
      "say": "",
      "text": "Dry tufts of sea thrift, and crusts of yellow lichen."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "tile": "boiler",
+   "do": [
+    {
+     "say": "",
+     "text": "A hot pool, as blue as a marble, with steam curling off it. Lee holds a hand over it, high up. Whoa. You don't touch one of these. Not even with a toe."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-steamrift",
+   "tile": "water",
+   "do": [
+    {
+     "say": "",
+     "text": "The rift. The water is so clear and so cold that Lee can see every stone at the bottom, a long, long way down."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "tile": "campfire",
+   "do": [
+    {
+     "say": "",
+     "text": "The fire crackles. It smells of peat, and somebody's toast."
+    }
+   ]
+  },
+  {
+   "map": "gl-eg-ashfell",
+   "tile": "hay",
+   "do": [
+    {
+     "say": "",
+     "text": "Hay, cut in summer, for the sheep to eat in winter. It still smells of sunshine."
     }
    ]
   }
@@ -43021,6 +46776,66 @@
       "do": [
        {
         "battle": "gl-wild-cs-heights",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.eg-ashfell": [
+   {
+    "say": "",
+    "text": "Something rustles. A cinder pup? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-eg-ashfell",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.eg-steamrift": [
+   {
+    "say": "",
+    "text": "Something rustles. A sootwing? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-eg-steamrift",
         "win": [],
         "lose": [
          {

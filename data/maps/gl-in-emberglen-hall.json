@@ -1,0 +1,39 @@
+{
+ "id": "gl-in-emberglen-hall",
+ "name": "Ashfell Clan Hall",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "##########",
+  "#k_kkk_kk#",
+  "#________#",
+  "#tt____tt#",
+  "#tt_cc_tt#",
+  "#tt_cc_tt#",
+  "#________#",
+  "#m______m#",
+  "#________#",
+  "#####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 8
+  }
+ ]
+}

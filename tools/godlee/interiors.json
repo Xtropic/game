@@ -51,5 +51,15 @@
  "gl-in-cloudspire-boatshed": "cloud",
  "gl-in-cloudspire-harbour": "cloud",
  "gl-in-cloudspire-tinker": "cloud",
- "gl-in-cloudspire-cheese": "cloud"
+ "gl-in-cloudspire-cheese": "cloud",
+ "gl-in-emberglen-hall": "ember",
+ "gl-in-emberglen-wool": "ember",
+ "gl-in-emberglen-ylva": "ember",
+ "gl-in-emberglen-forge": "ember",
+ "gl-in-emberglen-bunk": "ember",
+ "gl-in-emberglen-runa": "ember",
+ "gl-in-emberglen-buns": "ember",
+ "gl-in-emberglen-baths": "ember",
+ "gl-in-emberglen-hut": "ember",
+ "gl-in-emberglen-green": "ember"
 }
