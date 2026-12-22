@@ -6,6 +6,7 @@
 // - A vignette over the screen, stronger in the dark.
 import { Container, Graphics, RenderTexture, Sprite, Texture, type Renderer } from "pixi.js";
 import { TILE, type TileKind, type WorldMap } from "./map";
+import type { MapLight } from "./adventure";
 
 /** The colour and depth of the dark for each kind of light the story sets. Day and snow have none. */
 const DARK: Record<string, { color: number; alpha: number }> = {
@@ -115,19 +116,31 @@ export class Atmosphere {
       if (k === "wetfloor" && warm && hash(tx, ty) > 0.85) this.warmWater.push([tx, ty]);
       if (GRASSY.has(k)) this.grass.push([tx, ty]);
     }
+    this.own = this.lamps; this.litKey = ""; this.wire();
+    this.rt?.destroy(true); this.rt = null;
+  }
+  private own: Lamp[] = []; private litKey = "";
+  /** The lamps alight now in an adventure place, on top of the map's own. */
+  lit(lights: MapLight[]): void {
+    const key = lights.map((l) => `${l.x},${l.y}`).join(";"); if (key === this.litKey) return;
+    this.litKey = key; this.lamps = [...this.own, ...lights.map((l) => ({ x: l.x * TILE + 8, y: l.y * TILE + 8, r: l.r * TILE, color: l.color ?? 0xffb45a, flicker: 0.05, glow: 0.34, seed: hash(l.x, l.y) * 100 }))]; this.wire();
+  }
+  private wire(): void {
     for (const s of [...this.cuts, ...this.glows]) s.destroy();
     this.cuts = []; this.glows = [];
     for (const l of [...this.lamps, null]) { // null: Rhea's own light
       const cut = new Sprite(this.disc); cut.anchor.set(0.5); cut.blendMode = "erase"; this.cutter.addChild(cut); this.cuts.push(cut);
       const g = new Sprite(this.disc); g.anchor.set(0.5); g.blendMode = "add"; g.tint = l?.color ?? 0xfff0d8; this.glow.addChildAt(g, 0); this.glows.push(g);
     }
-    this.rt?.destroy(true); this.rt = null;
   }
 
+  private lamp = 0;
   /** The story's light for this map, re-read on every refresh. */
   setLight(light: string): void {
     const id = this.map?.file.id ?? "";
     const indoor = INDOORS.has(id) && light !== "evening" && light !== "steam" && light !== "fire";
+    const own = this.map?.file.dark; this.lamp = own?.lamp ?? 0;
+    if (own) { this.mode = { dark: { color: 0x04050a, alpha: own.alpha }, tint: null, light, outdoor: false }; this.dark.visible = this.glow.visible = true; return; }
     const dark = UNDER.has(id) ? DARK.under : indoor ? null : DARK[light] ?? null;
     this.mode = { dark, tint: indoor ? null : TINT[light] ?? null, light, outdoor: !INDOORS.has(id) };
     this.dark.visible = this.glow.visible = !!dark;
@@ -152,8 +165,8 @@ export class Atmosphere {
         const near = x > view.x - 120 && x < view.x + view.w + 120 && y > view.y - 120 && y < view.y + view.h + 120;
         cut.visible = g.visible = near && (!!l || d.alpha >= 0.5); if (!cut.visible) return;
         const f = l ? 1 + l.flicker * (Math.sin(t * 7.3 + l.seed) * 0.6 + Math.sin(t * 13.1 + l.seed * 2) * 0.4) : 1;
-        const r = (l ? l.r : 44 + d.alpha * 18) * f;
-        cut.x = x; cut.y = y; cut.width = cut.height = r * 2; cut.alpha = l ? 0.95 : 0.55;
+        const r = (l ? l.r : this.lamp * TILE || 44 + d.alpha * 18) * f;
+        cut.x = x; cut.y = y; cut.width = cut.height = r * 2; cut.alpha = l ? 0.95 : this.lamp ? 0.85 : 0.55;
         g.x = x; g.y = y; g.width = g.height = r * (l ? 1.15 : 1.0); g.alpha = (l ? l.glow : 0.06) * Math.min(1, d.alpha * 1.6) * f;
       });
       renderer.render({ container: this.cutter, target: this.rt, clear: true });

@@ -741,6 +741,7 @@ districts.add(globals())
 hidden.add(globals())
 interiors.add(globals())
 import cities; cities.add(globals())  # cities and towns: every city_*.py (cities.py says how to add one)
+import adventures; adventures.add(globals())  # adventure places: every adv_*.py (adventures.py says how to add one)
 
 # Brain Sparks (audit 9: choosing didn't matter in science questions): the right answer first time earns a Brain Spark
 # and 10 coin, once per question. The count shows in the notebook's Ranks page.
@@ -817,7 +818,7 @@ story = {
         {"near": "jude", "range": 3, "do": [n("Lee does the Bap Banap dance. Jude does it too, much faster and much worse, and falls over laughing."), say("jude", "Encore, old chap! ENCORE!")]},
         {"near": "pottle", "range": 3, "do": [n("Lee does the Bap Banap dance. Mr Pottle watches with great seriousness, then does exactly the same dance, perfectly, without smiling once.")]},
         {"near": "mayor", "range": 3, "do": [say("mayor", "Is that... is that what young people do now? Splendid. Splendid!")]},
-    ], "hazards": [], "scripts": S,
+    ], "hazards": globals().get("hazards", []), "scripts": S,
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w") as f:

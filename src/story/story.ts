@@ -15,6 +15,8 @@ export interface Cond {
   eq?: Record<string, Value>;
   /** Numbers that must be at least this much (an unset number counts as 0). */
   atLeast?: Record<string, number>;
+  /** Numbers that must be less than this (an unset number counts as 0): the tide is below... */
+  below?: Record<string, number>;
   /** God Lee: this flag holds the current stage (something already done this chapter; see the mark step). */
   sameStage?: string;
   hero?: string;
@@ -72,16 +74,18 @@ export type Step =
   /** A short cinematic scene (src/cutscene/scenes.ts). Usually woven in at load from src/cutscene/hooks.ts. */
   | { cut: string }
   /** God Lee: play a minigame (src/edition/minigames.ts); the script waits until it's over. */
-  | { minigame: string };
+  | { minigame: string }
+  /** Lee hops to a tile on this map (off a ledge, onto a stone); `with` an actor's id, he rides across on it (a boat), and it stays where it lands. */
+  | { hop: { x: number; y: number; with?: string } };
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
-export interface Actor { id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; }
+export interface Actor { id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; }
 export interface StepTrigger { map: string; at: [number, number]; when?: Cond; do: Step[]; }
 export interface Zone { map: string; area: [number, number, number, number]; when?: Cond; do: Step[]; }
 export interface Look { map?: string; tile: string; when?: Cond; do: Step[]; }
 export interface Song { when?: Cond; near?: string; range?: number; do: Step[]; }
-export interface Hazard { map: string; when?: Cond; kind: "steam" | "fire"; sources: [number, number][]; spreadEvery: number; spreadBy: number; max: number; on: string; burn: number; fail: Step[]; }
+export interface Hazard { map: string; when?: Cond; kind: "steam" | "fire" | "flood"; sources: [number, number][]; spreadEvery: number; spreadBy: number; max: number; on: string; burn: number; fail: Step[]; /** flood: water that comes down the passages from its sources, one more tile every spreadEvery seconds, after a head start of `wait` seconds. */ wait?: number; }
 
 export interface Story {
   id: string;
@@ -122,6 +126,7 @@ export function holds(c: Cond | undefined, w: Where): boolean {
   if (list(c.not).some((f) => !!w.flags[f])) return false;
   if (c.eq && Object.entries(c.eq).some(([k, v]) => w.flags[k] !== v)) return false;
   if (c.atLeast && Object.entries(c.atLeast).some(([k, v]) => Number(w.flags[k] ?? 0) < v)) return false;
+  if (c.below && Object.entries(c.below).some(([k, v]) => Number(w.flags[k] ?? 0) >= v)) return false;
   if (c.sameStage !== undefined && w.flags[c.sameStage] !== stage) return false;
   if (c.hero !== undefined && (w.flags.hero ?? "rhea") !== c.hero) return false;
   if (c.map !== undefined && !list(c.map).includes(w.map)) return false;
@@ -160,6 +165,8 @@ export interface StoryHost {
   cutscene?(id: string, done: () => void): void;
   /** Plays a minigame; done when it ends. */
   minigame?(id: string, done: () => void): void;
+  /** Moves the hero to a tile on this map in one hop, or riding on an actor. */
+  hop?(x: number, y: number, ride: string | undefined, done: () => void): void;
 }
 
 export class StoryRunner {
@@ -234,6 +241,7 @@ export class StoryRunner {
     if ("loseKith" in st) { this.host.loseKith?.(st.loseKith); f[`lost.${st.loseKith}`] = true; this.host.changed(); return; }
     if ("kith" in st) { this.host.addKith?.(st.kith); f[`kith.${st.kith.id}`] = true; this.host.changed(); return; }
     if ("minigame" in st) { if (!this.host.minigame) return; this.block(); this.host.minigame(st.minigame, this.resume); return; }
+    if ("hop" in st) { if (st.hop.with) f[`at.${st.hop.with}`] = `${st.hop.x},${st.hop.y}`; if (!this.host.hop) return; this.block(); this.host.hop(st.hop.x, st.hop.y, st.hop.with, this.resume); return; }
     if ("cut" in st) { if (!this.host.cutscene) return; this.block(); this.host.cutscene(st.cut, this.resume); return; }
     if ("set" in st || "add" in st) {
       for (const [k, v] of Object.entries(st.set ?? {})) f[k] = v;
@@ -273,7 +281,7 @@ export function storyLines(s: Story): { who: string; text: string }[] {
       if ("duel" in st || "army" in st) { walk(st.win); walk(st.lose); }
     }
   };
-  for (const a of s.actors) { walk(a.talk); walk(a.touch); }
+  for (const a of s.actors) { walk(a.talk); walk(a.touch); walk(a.push); }
   for (const g of [...s.steps, ...s.zones, ...s.looks, ...s.songs]) walk(g.do);
   for (const h of s.hazards) walk(h.fail);
   for (const sc of Object.values(s.scripts)) walk(sc);
@@ -315,7 +323,7 @@ export function checkStory(s: Story, maps: Set<string>, battles: Set<string>): s
       if ("duel" in st || "army" in st) { walk(st.win, where); walk(st.lose, where); }
     }
   };
-  for (const a of s.actors) { if (!maps.has(a.map)) errs.push(`actor ${a.id}: no map ${a.map}`); walk(a.talk, `actor ${a.id}`); walk(a.touch, `actor ${a.id}`); }
+  for (const a of s.actors) { if (!maps.has(a.map)) errs.push(`actor ${a.id}: no map ${a.map}`); walk(a.talk, `actor ${a.id}`); walk(a.touch, `actor ${a.id}`); walk(a.push, `actor ${a.id}`); }
   s.steps.forEach((g, i) => { if (!maps.has(g.map)) errs.push(`step ${i}: no map ${g.map}`); walk(g.do, `step ${i} on ${g.map}`); });
   s.zones.forEach((g, i) => walk(g.do, `zone ${i}`));
   s.looks.forEach((g, i) => walk(g.do, `look ${i}`));

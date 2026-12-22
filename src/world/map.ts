@@ -1,4 +1,6 @@
 // Map data: authored as rows of characters with a legend, so maps are readable and diffable as text.
+import type { Aim, MapLight, MapState } from "./adventure";
+
 export const TILE = 16; // pixels per tile in the 320 x 180 world
 
 export type TileKind =
@@ -40,6 +42,8 @@ export interface MapFile {
   regions?: { legend: Record<string, string>; rows: string[] };
   places?: Place[];
   ways?: Way[];
+  /** An adventure place (src/world/adventure.ts): tiles that change, lamps, how dark it is and how far Lee's own lamp reaches, and what he's trying to do here. */
+  states?: MapState[]; lights?: MapLight[]; dark?: { alpha: number; lamp: number }; aims?: Aim[];
 }
 
 export const TILE_DEFS: Record<TileKind, TileDef> = {
@@ -121,6 +125,7 @@ export class WorldMap {
   readonly width: number;
   readonly height: number;
   private kinds: TileKind[];
+  private base: TileKind[];
   /** Solid kinds the story has opened (the lower gate, once the night run starts). */
   readonly open = new Set<TileKind>();
   /** Extra solid tiles decided by the story (shut ways on the world map). */
@@ -133,6 +138,7 @@ export class WorldMap {
     this.height = file.rows.length;
     this.width = file.rows[0].length;
     this.kinds = file.rows.flatMap((r) => [...r].map((ch) => file.legend[ch]));
+    this.base = this.kinds;
     if (file.regions) this.regionIds = file.regions.rows.flatMap((r) => [...r].map((ch) => file.regions!.legend[ch] ?? null));
   }
 
@@ -147,6 +153,15 @@ export class WorldMap {
   kindAt(tx: number, ty: number): TileKind | null {
     if (tx < 0 || ty < 0 || tx >= this.width || ty >= this.height) return null;
     return this.kinds[ty * this.width + tx];
+  }
+
+  /** What a tile is before anything changes it. */
+  baseAt(tx: number, ty: number): TileKind | null { return tx < 0 || ty < 0 || tx >= this.width || ty >= this.height ? null : this.base[ty * this.width + tx]; }
+  /** Lays an adventure place's changes over the map as drawn: later ones win. */
+  apply(on: MapState[]): void {
+    if (!on.length) { this.kinds = this.base; return; }
+    this.kinds = [...this.base];
+    for (const s of on) for (const [x0, y0, x1, y1] of s.at) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) this.kinds[y * this.width + x] = s.kind;
   }
 
   /** Off-map counts as solid so nothing can walk out of the world. */

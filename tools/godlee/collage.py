@@ -66,6 +66,7 @@ if os.path.exists(_INJ): REGION.update({k: (v, []) for k, v in json.load(open(_I
 CITY = {}
 for _p in glob.glob(os.path.join(os.path.dirname(__file__), "city_art", "*.json")): CITY.update(json.load(open(_p)))
 REGION.update({k: (v["region"], []) for k, v in CITY.items()})
+if any("cave" in v for v in CITY.values()): import advart  # noqa: E402  (the adventure places' pictures and rock walls)
 SKIP = {("gl-lighthouse", "water")}  # its sea is painted by surround.py, not a source to copy from
 TENTS = ["spirecamp/tent_a", "spirecamp/tent_b"]
 MACHINES = ["clanghammer/boiler"]
@@ -413,7 +414,8 @@ def build(mid, pats):
     if city:  # a way out looks like the stair, bridge or street that leads to it
         for y in range(th):
             for x in range(tw):
-                if raw[y][x] == "exit": raw[y][x] = next((raw[y + dy][x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] in ("steps", "bridge", "plank", "path", "cobble")), "path")
+                if raw[y][x] == "exit": raw[y][x] = next((raw[y + dy][x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] in ("steps", "bridge", "plank", "path", "cobble", "cavefloor", "sand")), "path")
+        if "cave" in city: raw = [["sand" if k == "wetfloor" else k for k in r] for r in raw]
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
@@ -483,6 +485,7 @@ def build(mid, pats):
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
     if city:
         im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region))
+        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region))
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}
@@ -662,11 +665,11 @@ def build(mid, pats):
             q = cityart.picture(it["pic"]); w = int(it["w"] * PX); q = q.resize((w, int(q.height * w / q.width)), Image.LANCZOS)
             if q.height < (it.get("deep", 0) - .3) * PX: print(f"  WARNING {mid}: {it['pic']} at {it['x']},{it['y']} is {q.height / PX:.1f} tiles tall but blocks {it['deep']}")
             X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
-            if not it.get("hang"):
+            if not it.get("hang") and not it.get("when"):
                 m = int(PX * .5); sh = Image.new("RGBA", (w + 2 * m, int(PX * .6) + 2 * m), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((m + w * .03, m, m + w * .99, m + PX * .6), fill=(0, 0, 0, 100))
                 im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(PX * .15)), (max(0, X - m), int((it["y"] + 1 + A) * PX - PX * .38) - m))
-            im.alpha_composite(q, (max(0, X), max(0, Y)))
-            fronts.append((it["pic"], q, X, Y, (it["y"] + 1 + A) * PX))
+            if not it.get("when"): im.alpha_composite(q, (max(0, X), max(0, Y)))
+            fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, it.get("when")))  # flat: walked on, so always under his feet
         ops.append(((it["y"] + 1 + A) * PX + (PX * .5 if it.get("hang") else 0), len(ops), place))
     for _, _, f in sorted(ops, key=lambda o: (o[0], o[1])): f()
     # write
@@ -684,7 +687,8 @@ def build(mid, pats):
         sheet = Image.new("RGBA", (2048, y + row), (0, 0, 0, 0))
         for key, q in seen.items(): sheet.paste(q, tuple(at[key][:2]))
         if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=84, method=4)
-        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6)} for pic, q, X, Y, foot in fronts])
+        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6), **({"when": when[0]} if when and when[0] else {})} for pic, q, X, Y, foot, *when in fronts])
+        if "cave" in city: entry["cave"] = True
     im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 74) if city else 82, method=4)
     if os.path.exists(f"{OUT}/{dname}/fronts.json"): os.remove(f"{OUT}/{dname}/fronts.json")
     if fronts and not city:

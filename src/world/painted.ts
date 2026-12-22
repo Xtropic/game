@@ -6,9 +6,10 @@
 //   - painted cut-out figures for whoever has one (Lee, Charlee, some townsfolk): a puppet whose legs walk.
 // Positions in the index are in "painting space" (the painting's own layout size, e.g. 1152 x 768); fronts and
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
+import type { Cond } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
-interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number }
+interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string | SheetFront[]; foliage?: string;
@@ -17,6 +18,7 @@ export interface PaintedDef {
   /** Tiles of surrounding land the ground painting shows past the map on every side (it spans -apron .. size + apron);
    *  the camera may roam into it, so a place's edges show the land round it, never the void. Collision stays on the map. */
   apron?: number;
+  /** Under the ground: no cloud shadows drift over it. */ cave?: boolean;
   sea?: number; foamY?: number; well?: [number, number]; flags?: [number, number][];
   chimneys?: [number, number][]; flowers?: [number, number][];
   /** Festival dressing (Lantern Night): strings of paper lanterns between these points, and a crowd. */
@@ -223,7 +225,7 @@ export class PaintedPlace {
     }
     if (sheet) for (const f of d.fronts as SheetFront[]) {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
-      this.depth.push({ view: s, feet: f.base * wy });
+      this.depth.push({ view: s, feet: f.base * wy }); if (f.when) this.some.push({ view: s, when: f.when });
     }
     // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
     if (d.sea) {
@@ -256,7 +258,7 @@ export class PaintedPlace {
     // chimney smoke, cloud shadows, butterflies
     (d.chimneys ?? []).forEach(([cx, cy]) => { const puffs: { s: Sprite; t: number }[] = []; for (let i = 0; i < 9; i++) { const s = new Sprite(T.smoke); s.anchor.set(0.5); this.over.addChild(s); puffs.push({ s, t: (i / 9) * 4 }); }
       this.anim.push((dt) => puffs.forEach((p) => { p.t = (p.t + dt) % 4; const k = p.t / 4; p.s.x = cx * sx + Math.sin(k * 5 + cx) * 2 + k * 10; p.s.y = cy * sy - k * 26; p.s.scale.set((0.5 + k * 2.2) * 0.22); p.s.alpha = (1 - k) * 0.55 * Math.min(1, k * 8); })); });
-    for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
+    for (let i = 0; i < (d.cave ? 0 : 3); i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
       this.anim.push((dt) => { s.x += dt * 3.2; s.y += dt * 0.8; if (s.x > mw) { s.x = -s.width; s.y = Math.random() * mh - 100; } }); }
     (d.flowers ?? []).forEach(([bx, by], i) => { const s = new Sprite(i % 2 ? T.fly1 : T.fly0); s.anchor.set(0.5); this.over.addChild(s);
       this.anim.push((_dt, t) => { s.x = bx * sx + Math.sin(t * 0.7 + i) * 14 + Math.sin(t * 2.3 + i) * 3; s.y = by * sy + Math.cos(t * 0.9 + i * 2) * 7 - 7; s.scale.x = (1.4 * Math.abs(Math.sin(t * 14 + i)) + 0.2) * 0.3; s.scale.y = 0.42; }); });
@@ -300,6 +302,10 @@ export class PaintedPlace {
   private builds: { flag: string; view: Sprite }[] = [];
   /** Shows the buildings whose flags are set. */
   setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = has(b.flag); }
+
+  private some: { view: Sprite; when: Cond }[] = [];
+  /** Shows the things that are only there some of the time. */
+  setSome(ok: (c: Cond) => boolean): void { for (const s of this.some) s.view.visible = ok(s.when); }
 
   private wellSprite: Sprite | null = null;
   /** God Lee: after Lee's Burst the old well lies broken (a prop takes its place) until it is rebuilt. */
