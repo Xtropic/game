@@ -43,6 +43,12 @@ HOW TO ADD AN ADVENTURE PLACE
      The test takes a few seconds and prints the exact steps that trap him, room by room, with where he is standing and the level.
      It ends "2566 of the whole place": keep that under about 20,000 (it stops at 60,000). To see a map as letters:  print(m.show())
 
+     NEW PEOPLE AND CREATURES. Make a stand-in now: advart.py shows how to turn a painting already in the repo into somebody new
+     (lampcrab, clonk, sealpup, plunge), and FOLK takes made="<name>". For a proper painting, push docs/pictures-wanted-<branch>.md
+     on your branch: for each, its id, what it is, map figure, battle figure or both, height, and which way it faces. A painter on
+     Mathew's Mac works through these until 10:00 on 22 December. Finished pictures arrive on origin/cloud/pictures, listed in
+     docs/pictures-done.md: fetch and merge that branch every so often. Never wait for it.
+
   8. Traps for the next builder:
        - m.shroud(x0, y0, x1, y1, until={"flag": "..."}) is thick dark that lifts. It only hides: put a gate where he mustn't go.
        - things only ever seen from a distance (a pup behind bars) go in A.goal(..., apart=["pup"]).
@@ -72,11 +78,16 @@ cond = lambda *cs: {k: v for c in cs if c for k, v in c.items()}
 
 class Cave(District):
     """One area: solid rock (or cliff) that rooms and tunnels are carved from."""
-    def __init__(s, A, id, name, w, h, start, dark=.72, lamp=4.6, open=False, music="town", px=64, face="8a7a68", top="4c4238", bed="6a7468", tall=1.7, vein=None, grade=None, fill="rock"):
+    def __init__(s, A, id, name, w, h, start, dark=.72, lamp=4.6, open=False, music="town", px=72, face="8a7a68", top="4c4238", bed="6a7468", tall=1.7, vein=None, grade=None, fill="rock"):
         super().__init__(A, id, name, w, h, start, fill=fill, music=music, px=px, grade=grade)
+<<<<<<< HEAD
         s.dark, s.lamp, s.floods, s.ledges, s.states, s.lights, s.aims, s.wet, s.bad, s.resets, s.shrouds = dark, lamp, {}, [], [], [], [], set(), [], [], []; s.winds = []; rgb = lambda c: [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+=======
+        s.dark, s.lamp, s.floods, s.ledges, s.states, s.lights, s.aims, s.wet, s.bad, s.resets, s.shrouds, s.wade = dark, lamp, {}, [], [], [], [], set(), [], [], [], []; rgb = lambda c: [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+>>>>>>> origin/cloud/sea-caves
         s.look = dict(face=rgb(face), top=rgb(top), bed=rgb(bed), tall=tall, open=open, vein=rgb(vein) if vein else None, decals=[]); s.art["quality"] = 78
 
+    floor = "o"  # what the stones and shoals count as underfoot
     def put(s, x, y, c):
         super().put(x, y, c)
         if c not in "wL": s.floods.pop((x, y), None); s.wet.discard((x, y))  # dry ground laid over a flooded tile stays dry; a thing standing in it doesn't dry it
@@ -119,7 +130,8 @@ class Cave(District):
     def flood(s, n, *where):
         for x, y in s._tiles(where): s.put(x, y, "w"); s.floods[(x, y)] = n; s.wet.add((x, y))
     def stones(s, *at):
-        for x, y in at: s.floods[(x, y)] = 2; s.look["decals"].append(["made/stepstone", x - .02, y + .02, 1.04])
+        half = {**s.C.higher(1), **s.C.lower(2)}
+        for x, y in at: s.floods[(x, y)] = 2; s.wade.append((x, y)); s.look["decals"].append(["made/stepstone", x - .02, y + .02, 1.04]); s.items.append(dict(pic="made/stepstone", x=x - .02, y=y, w=1.04, dy=.02, when=half, flat=True))
     def ledge(s, n, *where, c="o"):
         t = s._tiles(where)
         for x, y in t: s.put(x, y, c); s.floods.pop((x, y), None); s.wet.discard((x, y))
@@ -154,6 +166,7 @@ class Cave(District):
         by = {}
         for p, n in s.floods.items(): by.setdefault(n, []).append(p)
         water = [dict(when=s.C.higher(n), kind="water", at=boxes(sorted(t)), look=s.C.stuff) for n, t in sorted(by.items())]
+        if s.wade: water.insert(0, dict(when=s.C.higher(1), kind=LETTERS[s.floor], at=boxes(s.wade), look=s.C.stuff))  # water round the stepping stones, that he can cross
         states = water + [{k: v for k, v in st.items() if k != "late"} for st in sorted(s.states, key=lambda q: q.get("late", False))]
         s.look.update(wet=boxes(sorted(s.wet)), ledges=s.ledges); s.art["cave"] = s.look; super().write()
         p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"winds": s.winds} if s.winds else {}))

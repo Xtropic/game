@@ -15297,7 +15297,7 @@
    "map": "gl-gg-gullet",
    "x": 5,
    "y": 17,
-   "look": "gg-lampcrab",
+   "look": "gl-lampcrab",
    "talk": [
     {
      "say": "",
@@ -15314,7 +15314,7 @@
    "map": "gl-gg-gullet",
    "x": 10,
    "y": 14,
-   "look": "gg-lampcrab",
+   "look": "gl-lampcrab",
    "talk": [
     {
      "say": "",
@@ -15335,7 +15335,7 @@
    "map": "gl-gg-gullet",
    "x": 11,
    "y": 17,
-   "look": "gg-lampcrab",
+   "look": "gl-lampcrab",
    "talk": [
     {
      "say": "",
@@ -16717,7 +16717,7 @@
    "map": "gl-gg-grotto",
    "x": 35,
    "y": 9,
-   "look": "gg-lampcrab",
+   "look": "gl-lampcrab",
    "talk": [
     {
      "if": {

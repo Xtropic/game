@@ -61,6 +61,23 @@
      "gg.tide": 1
     }
    },
+   "kind": "cavefloor",
+   "at": [
+    [
+     14,
+     15,
+     22,
+     15
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
    "kind": "water",
    "at": [
     [

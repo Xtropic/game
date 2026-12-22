@@ -136,6 +136,7 @@ export class ExploreScene implements Scene, StoryHost {
   private ground = new Sprite();
   /** God Lee: the painted version of this place, when it has one (src/world/painted.ts). */
   private painted: PaintedPlace | null = null;
+  private paintedId = "";
   /** Painted figures standing in for pixel sprites, by the sprite they replace. */
   private figs = new Map<Sprite, PaintFig>();
   private paintedAt = 0;
@@ -341,6 +342,8 @@ export class ExploreScene implements Scene, StoryHost {
   /** God Lee: swap the baked tiles for the place's painting once its pictures have loaded. */
   private setPainted(id: string): void {
     this.clearFigs();
+    if (this.painted?.ready && this.paintedId === id) return; // the same place again (caught by the wave, back to the start): its painting is still up
+    this.paintedId = id;
     if (this.painted) { this.painted.destroy(); this.painted = null; }
     this.ground.visible = true; this.world.renderable = true;
     const def = GODLEE ? paintedMap(id) : undefined; if (!def) return;
@@ -581,6 +584,8 @@ export class ExploreScene implements Scene, StoryHost {
   /** An autosave asked for in the middle of a scene: written once the scene is over, so a reload never lands half-way through one. */
   private pendingAuto = false;
   private sceneRan = false;
+  /** Something has just changed in an adventure place: see whether that starts a scene where Lee is standing. */
+  private settled = false;
   save(slot: Slot): void {
     if (slot === "auto" && (this.runner.busy || this.dialog.open)) { this.pendingAuto = true; return; }
     const s = this.snapshot();
@@ -662,7 +667,7 @@ export class ExploreScene implements Scene, StoryHost {
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
-  changed(): void { if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
+  changed(): void { this.settled = !!this.map.file.states; if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
   /** Each time the story moves on: the rank's pay and what pacts and held nations send in. A promotion says what it opens. */
   private commandTick(): void {
@@ -1411,15 +1416,19 @@ export class ExploreScene implements Scene, StoryHost {
       if (st) { this.runner.run(st.do); return; }
       if (this.map.file.world && this.worldStep(tx, ty)) return;
     }
+    this.zones(w, tx, ty);
+    const px = this.player.x + 6, py = this.player.y + 14;
+    const hit = this.shown.find((s) => s.a.touch && Math.hypot(s.a.x * TILE + 8 - px, s.a.y * TILE + 8 - py) < 14);
+    if (hit) this.runner.run(hit.a.touch!);
+  }
+  /** Scenes that start when Lee is somewhere: checked as he walks, and in an adventure place also as soon as something there changes (the water rises, and out pops a professor). */
+  private zones(w = this.where(), tx = this.feetTile()[0], ty = this.feetTile()[1]): void {
     this.story.zones.forEach((z, i) => {
       if (z.map !== w.map) return;
       const inside = tx >= z.area[0] && ty >= z.area[1] && tx <= z.area[2] && ty <= z.area[3];
       if (inside && !this.zonesIn.has(i) && holds(z.when, w)) { this.zonesIn.add(i); this.runner.run(z.do); }
       if (!inside) this.zonesIn.delete(i);
     });
-    const px = this.player.x + 6, py = this.player.y + 14;
-    const hit = this.shown.find((s) => s.a.touch && Math.hypot(s.a.x * TILE + 8 - px, s.a.y * TILE + 8 - py) < 14);
-    if (hit) this.runner.run(hit.a.touch!);
   }
 
   /** Lee hops to a tile here, or rides there on an actor (the hop step). */
@@ -1537,7 +1546,8 @@ export class ExploreScene implements Scene, StoryHost {
       return;
     }
     if (this.runner.busy) { this.sceneRan = true; return; }
-    if (GODLEE && this.sceneRan && !this.fading && !this.ended) { this.sceneRan = false; this.pendingAuto = true; } // God Lee: every finished scene is kept, so a reload never repeats it
+    if (GODLEE && this.sceneRan && !this.fading && !this.ended) { this.sceneRan = false; this.pendingAuto = true; }
+    if (this.settled) { this.settled = false; this.zones(); if (this.runner.busy) return; } // God Lee: every finished scene is kept, so a reload never repeats it
     if (this.pendingAuto && !this.fading) { this.pendingAuto = false; this.save("auto"); }
     this.hazard(dt);
     if (this.runner.busy) return;
