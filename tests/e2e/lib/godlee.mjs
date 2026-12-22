@@ -67,7 +67,7 @@ function player(page, name) {
   const state = () => page.evaluate(() => {
     const l = window.__lull, t = l.game.scenes.top, s = l.scene(), e = l.explore();
     return { top: t.id, page: s.shop.open ? "shop" : s.base.open ? "ledger" : s.menu.open ? "menu" : "", tab: s.base.open ? s.base.tab : -1, tile: s.feetTile(),
-      map: e.map, stage: e.stage, dialog: e.dialog, choosing: e.choosing, busy: e.busy, fading: e.fading, joining: e.joining, ended: e.ended, followers: e.followers };
+      map: e.map, stage: e.stage, dialog: e.dialog, choosing: e.choosing, busy: e.busy || (t.id === "explore" && s.world.renderable === false) /* the place's painting is still coming, and nobody can walk or talk until it has */, fading: e.fading, joining: e.joining, ended: e.ended, followers: e.followers };
   });
   const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
   /** Waits until the game has run n more frames (so a key just pressed has been used). */
@@ -133,8 +133,12 @@ function player(page, name) {
     await tap("Enter"); return read();
   }
 
+  /** Waits for the place's painting: until it is up, the game (rightly) lets nobody walk or talk in the dark. */
+  const lit = () => page.waitForFunction(() => window.__lull.game.scenes.top.id !== "explore" || window.__lull.scene().world.renderable !== false, null, { timeout: 60000 });
+
   /** Puts Lee on a tile, once it's sure he could have walked there from where he stands. */
   async function put(x, y, facing) {
+    await lit();
     const r = await page.evaluate(([x, y, f]) => {
       const s = window.__lull.scene(), m = s.map, key = (a, b) => `${a},${b}`;
       const ok = (a, b) => !m.boxBlocked(a * 16 + 3, b * 16 + 9, 10, 6) && !s.blockedByActor(a * 16 + 3, b * 16 + 9);
@@ -155,7 +159,7 @@ function player(page, name) {
    * things were before Lee got to this tile, because a door opens the moment he steps on it, before the key goes down.
    */
   async function walk(key, { nothing = false, before } = {}) {
-    before ??= await going();
+    await lit(); before ??= await going();
     await frame(2); // a new place waits for the keys to be let go
     if ((await going()) !== before) return;
     await page.keyboard.down(key);

@@ -19,6 +19,8 @@ const parts = [
     await a.shot("12-ropes"); await bounce(a, "spring1", 8, 13); await fly(a, 6, 13, 6, 20); await a.shot("12b-branch"); await a.to(20, 13); await a.shot("13-treehouse"); await a.use("owler"); await a.use("handle"); await a.has("the handle", f("handle")); await a.use("rest-ropes"); await a.use("crank2"); await a.has("the bridge has swung", f("bridge")); await a.use("crank2"); await a.to(18, 21); await a.use("crank"); await a.shot("14-bridge"); await a.to(29, 21); await a.fight("gl-adv-muddlewood-loopers"); await a.read(); await a.shot("15-loopers"); await a.use("find-trombone"); await bounce(a, "spring2", 30, 14); await a.use("find-lookout"); await a.shot("15b-lookout"); await fly(a, 28, 13, 25, 13); await a.shot("15c-slide"); await fly(a, 6, 13, 6, 20); await a.use("pulley"); await a.choose("Up we go!"); await landed(a, 37, 9, "the basket"); await a.shot("16-deck"); await bounce(a, "spring3", 37, 2); await a.use("find-owlhat"); await a.shot("16b-top"); await fly(a, 39, 2, 39, 6); await a.use("slide"); await a.choose("WHEEEE!"); if ((await a.state()).map !== MA) a.fail("the slide didn't reach the gate"); else console.log("ok: all the way down the slide");
   },
   async (a) => { // hide and seek
+    // the leaf slide is a treat that ends back at the gate: walking the whole way, he goes round again, now that the woods are open
+    if ((await a.state()).map === MA) { await a.through(39, 6, MB); await a.through(0, 5, MC); await bounce(a, "b0", 33, 17); await bounce(a, "b1up", 23, 8); await bounce(a, "b3left", 13, 14); await bounce(a, "b4up", 8, 8); await a.use("bigcap"); await a.use("pulley"); await a.choose("Up we go!"); await landed(a, 37, 9, "the basket again"); await a.through(43, 8, ME); console.log("ok: round again, all the way to the glade"); }
     await a.shot("17-glade"); await a.to(19, 14); await a.fight("gl-adv-muddlewood-moths"); await a.read(); await a.use("roots"); await a.use("pile1"); await a.shot("18-pile"); for (const n of [0, 2, 4]) for (let t = 0; t < 3 && !(await a.flags())[f(`hid${n}`)]; t++) await a.use(`pile${n}`); await a.has("all three whisperlings", f("specs")); await a.shot("19-found"); await a.use("psst"); await a.choose("Come with us"); await a.has("Psst comes too", f("psst")); await a.use("find-gladejar"); await a.through(19, 0, MF);
   },
   async (a) => { // the oak
@@ -27,5 +29,7 @@ const parts = [
   },
 ];
 const had = [[q(1), q(2)], [f("knows"), f("hogs"), q(3)], [f("up"), q(4)], [f("handle"), f("bridge"), f("pulley"), f("loopers"), q(5)], [f("hid0"), f("hid2"), f("hid4"), f("specs"), f("moths"), q(6)]];
+// PART=5 from the gate, as it is when the whole place is played: FROM=gate
 const from = [[OR, 28, 10], [MB, 22, 27], [MC, 41, 24], [MD, 6, 23], [ME, 1, 14], [MF, 21, 29]], only = Number(process.env.PART ?? 0), i = Math.max(0, only - 1);
+if (process.env.FROM === "gate") from[4] = [MA, 9, 10];
 await adventure("muddlewood", { map: from[i][0], x: from[i][1], y: from[i][2], flags: { stage: "g33", glStar: true, glKind: true, glNeedle: true, ...Object.fromEntries(had.slice(0, i).flat().map((k) => [k, true])) } }, async (a) => { for (const part of only ? [parts[i]] : parts) await part(a); });

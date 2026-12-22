@@ -48,10 +48,10 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
     await page.keyboard.up(key); return what;
   };
   /** Walks (at a run) to a tile, or beside it. Reads whatever comes up on the way and goes on. */
-  const to = async (x, y, beside = false, gently = false) => {
+  const to = async (x, y, beside = false, gently = false, maybe = false) => {
     const map = (await state()).map;
     for (let tries = 0; tries < 14; tries++) {
-      const path = await route(x, y, beside); if (!path) { const s = await state(); fail(`${map}: no way from ${s.tile} to ${x},${y}`); await p.shot(`noway-${short(map)}-${x}-${y}`); throw new Error("no way"); }
+      const path = await route(x, y, beside); if (!path) { const s = await state(); if (maybe) return s; /* the test has its own answer to being carried off somewhere else */ fail(`${map}: no way from ${s.tile} to ${x},${y}`); await p.shot(`noway-${short(map)}-${x}-${y}`); throw new Error("no way"); }
       if (path.length === 1) { const s = await state(); return s; }
       await frame(2); const care = gently || tries > 1; if (!care) await page.keyboard.down("Shift"); /* a slow machine draws so seldom that at a run he can hop right over a tile, and back, for ever: then he walks, and lets go sooner */ let i = 0, stop = false, last = "";
       while (i < path.length - 1 && !stop) {
@@ -91,6 +91,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
       const went = await page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || s.glide || (a && (a.x !== x || a.y !== y)); }, [`${id}-${name}`, x, y], { timeout: 20000 }).catch(async () => { fail(`${name} wouldn't move from ${x},${y}: ${await page.evaluate(() => { const s = window.__lull.scene(); return JSON.stringify([s.player.x, s.player.y, s.player.facing, s.feetTile(), s.shoving, s.settle, s.glide && 1, window.__lull.game.input.axis()]); })}`); });
       await page.keyboard.up(key); if (!went) return; await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.glide && !s.runner.busy || s.dialog.open; }); await p.read(); await frame(2);
       const now = await actor(name); if (!now || (await flags())[`set.${id}-${name}`]) return; left = n - ((now[0] - from[0]) * dx + (now[1] - from[1]) * dy);
+      if (left < 0 && (await page.evaluate(([x, y, a, b]) => { const m = window.__lull.scene().map; return m.kindAt(x, y) === "ice" || m.kindAt(a, b) === "ice"; }, [x, y, ...now]))) return; // on ice it slides till something stops it: that isn't one too many
     }
   };
   /** A photograph at TV size, exactly as it is now. */

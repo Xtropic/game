@@ -25,6 +25,7 @@ const SMALL = { width: 640, height: 360 }, TV = { width: 1920, height: 1080 };
 const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(60000);
+  if (process.env.SLOW) await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: Number(process.env.SLOW) }); // SLOW=6 plays it about as slowly as GitHub's machines do
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const press = async (k, ms = 120) => { await page.keyboard.press(k, { delay: k.startsWith("Arrow") ? 70 : 0 }); await page.waitForTimeout(ms); };
   const ex = () => page.evaluate(() => window.__lull.explore());

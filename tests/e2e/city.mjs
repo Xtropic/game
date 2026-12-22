@@ -17,6 +17,7 @@ const SMALL = { width: 640, height: 360 }, TV = { width: 1920, height: 1080 }; /
 const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(120000);
+  if (process.env.SLOW) await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: Number(process.env.SLOW) }); // SLOW=6 plays it about as slowly as GitHub's machines do
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const press = async (k, ms = 120) => { await page.keyboard.press(k, { delay: 45 }); await page.waitForTimeout(ms); }; // held for a few frames, as a thumb would: a tap shorter than a frame does not turn Lee round
   const ex = () => page.evaluate(() => window.__lull.explore());
@@ -73,19 +74,38 @@ try {
     for (let i = 0; i < 3; i++) { await press("Enter", 100); if (await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.dialog || s.dialog.open || s.runner.busy; }, null, { timeout: 2500 }).then(() => true).catch(() => false)) break; } // a busy machine can miss a press
     await page.waitForTimeout(150); return read();
   };
-  /** Runs after someone who runs away (Actor.flee) until Lee catches them and they talk; then reads on. */
+  /** Runs after someone who runs away (Actor.flee) until Lee catches them and they talk; then reads on. The way is worked
+   *  out afresh and the keys changed on every frame the game draws: steered from out here, a slow machine's Lee is always
+   *  running to where they were a second ago, and never catches anybody. */
   const chase = async (id) => {
-    const t0 = Date.now(); let k = "", still = 0, last = "";
-    while (Date.now() - t0 < 240000) {
-      const s = await page.evaluate((id) => { const s = window.__lull.scene(), a = s.shown?.find((q) => q.a.id === id)?.a, [fx, fy] = s.feetTile(); return { talking: s.runner.busy || s.dialog.open, at: a && [Math.round(a.x), Math.round(a.y)], fx, fy, ox: s.player.x - fx * 16 - 2, oy: s.player.y - fy * 16 + 2, px: s.player.x - a?.x * 16 - 2, py: s.player.y - a?.y * 16 + 2 }; }, id);
-      if (s.talking || !s.at) break;
-      const p = await route(s.at[0], s.at[1], false); let want = p?.length > 1 ? (p[1][0] > p[0][0] ? "ArrowRight" : p[1][0] < p[0][0] ? "ArrowLeft" : p[1][1] > p[0][1] ? "ArrowDown" : "ArrowUp") : Math.abs(s.px) > Math.abs(s.py) ? (s.px > 0 ? "ArrowLeft" : "ArrowRight") : s.py > 0 ? "ArrowUp" : "ArrowDown";
-      if (p?.length > 1) { if (/Left|Right/.test(want) && Math.abs(s.oy) > 2) want = s.oy > 0 ? "ArrowUp" : "ArrowDown"; else if (/Up|Down/.test(want) && Math.abs(s.ox) > 2) want = s.ox > 0 ? "ArrowLeft" : "ArrowRight"; } // squarely round corners
-      const here = `${s.ox},${s.oy},${s.fx},${s.fy}`; still = here === last ? still + 1 : 0; last = here;
-      if (still > 6) { want = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"][Math.floor(still / 4) % 4]; if (k) await page.keyboard.up(k); k = ""; await page.keyboard.down(want); await page.waitForTimeout(250); await page.keyboard.up(want); continue; } // up against somebody: step aside
-      if (want !== k) { if (k) await page.keyboard.up(k); await page.keyboard.down("Shift"); await page.keyboard.down(want); k = want; } await page.waitForTimeout(40);
-    }
-    if (k) await page.keyboard.up(k); await page.keyboard.up("Shift"); ok(`${id} caught after ${Math.round((Date.now() - t0) / 1000)} s`); return read();
+    const t0 = Date.now();
+    const caught = await page.evaluate((id) => new Promise((done) => {
+      const CODES = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" }, key = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true }));
+      const end = performance.now() + 240000; let k = "", still = 0, last = "", aside = 0;
+      const hold = (way) => { if (way === k) return; if (k) key("keyup", CODES[k]); k = way; if (k) key("keydown", CODES[k]); };
+      const stop = (how) => { hold(""); key("keyup", "ShiftLeft"); done(how); };
+      const wayTo = (s, x, y) => {
+        const m = s.map, [fx, fy] = s.feetTile(), n = (a, b) => b * m.width + a, full = new Set(s.shown.filter((q) => !q.a.pickup && !q.a.flee).map((q) => n(q.a.x, q.a.y))), from = new Map([[n(fx, fy), -1]]), todo = [[fx, fy]];
+        for (const [a, b] of todo) {
+          if (a === x && b === y) { const p = []; for (let i = n(a, b); i !== -1; i = from.get(i)) p.unshift([i % m.width, Math.floor(i / m.width)]); return p; }
+          for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const c = a + dx, d = b + dy; if (from.has(n(c, d)) || m.solidAt(c, d) || full.has(n(c, d)) || ["door", "exit"].includes(m.kindAt(c, d))) continue; from.set(n(c, d), n(a, b)); todo.push([c, d]); }
+        }
+        return null;
+      };
+      key("keydown", "ShiftLeft");
+      const f = () => {
+        const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a;
+        if (s.runner.busy || s.dialog.open) return stop("caught"); if (!a) return stop("gone"); if (performance.now() > end) return stop("too quick for him");
+        const [fx, fy] = s.feetTile(), ox = s.player.x - fx * 16 - 2, oy = s.player.y - fy * 16 + 2, px = s.player.x - a.x * 16 - 2, py = s.player.y - a.y * 16 + 2, p = wayTo(s, Math.round(a.x), Math.round(a.y));
+        let want = p?.length > 1 ? (p[1][0] > fx ? "right" : p[1][0] < fx ? "left" : p[1][1] > fy ? "down" : "up") : Math.abs(px) > Math.abs(py) ? (px > 0 ? "left" : "right") : py > 0 ? "up" : "down";
+        if (p?.length > 1) { if (/left|right/.test(want) && Math.abs(oy) > 2) want = oy > 0 ? "up" : "down"; else if (/up|down/.test(want) && Math.abs(ox) > 2) want = ox > 0 ? "left" : "right"; } // squarely round corners
+        const here = `${s.player.x},${s.player.y}`; still = here === last ? still + 1 : 0; last = here;
+        if (still > 12) { aside = 8; still = 0; } if (aside > 0) { aside--; want = ["up", "right", "down", "left"][Math.floor(performance.now() / 700) % 4]; } // up against somebody: step aside
+        hold(want); requestAnimationFrame(f);
+      }; requestAnimationFrame(f);
+    }), id);
+    if (caught !== "too quick for him") ok(`${id} ${caught} after ${Math.round((Date.now() - t0) / 1000)} s`); else fail(`${id}: ${caught}, after ${Math.round((Date.now() - t0) / 1000)} s`);
+    return read();
   };
   const door = (map, room) => page.evaluate(([map, room]) => window.__lull.scene().story.steps.find((s) => s.map === map && s.do[0]?.goto?.map === room).at, [map, room]);
   const house = async (id, act) => {

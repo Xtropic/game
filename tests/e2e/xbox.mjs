@@ -92,7 +92,7 @@ try {
   await g.f.evaluate(() => { window.__pad.buttons[1] = { pressed: true, value: 1 }; }); await g.wait(60); await g.page.goBack({ timeout: 1500 }).catch(() => undefined); await g.f.evaluate(() => { window.__pad.buttons[1] = { pressed: false, value: 0 }; }); await g.wait(300);
   check(await menuOpen(), "B that arrives twice (as a button and as Back) counts once"); await g.btn(B);
   // naming a critter with the pad: the browser's own box does nothing on a claude.ai page
-  await g.f.evaluate(() => { const l = window.__lull; l.game.flags["name.ash"] = "?type"; }); await g.wait(400); check((await g.top()) === "name", "a name of his own opens the letters");
+  await g.f.evaluate(() => { const l = window.__lull; l.game.flags["name.ash"] = "?type"; }); await g.wait(400); check(await g.f.evaluate(() => window.__lull.scene().namer.open), "a name of his own opens the letters");
   await g.btn(RIGHT); await g.btn(A); await g.btn(DOWN); await g.btn(A); await g.shot("name"); await g.btn(MENU); await g.wait(300); check((await g.f.evaluate(() => window.__lull.game.kith.ash.name)) === "Bi", "letters picked on the pad make the name");
   await g.f.evaluate(() => { window.__lull.game.kith.ash.name = "Charlee"; });
   // the console takes the graphics back and returns them
