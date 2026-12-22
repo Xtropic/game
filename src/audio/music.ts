@@ -710,6 +710,11 @@ export const TRACK_NAMES = (): string[] => [...Object.keys(TRACKS), ...Object.ke
 const CLIP_FROM = 0, CLIP_TO = 0;
 let clipEl: HTMLAudioElement | undefined;
 export const FUNNY = {
+  /** One note on the steam organ: a breathy pipe with a little wobble. */
+  pipe(hz = 261.63): void {
+    const a = audio.ctx, out = audio.sfxBus; if (!a || !out) return; const t = a.currentTime, g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.04); g.gain.setValueAtTime(0.2, t + 0.32); g.gain.linearRampToValueAtTime(0, t + 0.55); g.connect(out);
+    for (const [m, v] of [[1, 1], [2, 0.42], [3, 0.2], [4, 0.1]]) { const o = a.createOscillator(), q = a.createGain(); o.type = "sine"; o.frequency.value = hz * m; q.gain.value = v; o.connect(q); q.connect(g); o.start(t); o.stop(t + 0.6); }
+  },
   nothingleft(): void {
     const a = audio.ctx; if (!a) return;
     try {

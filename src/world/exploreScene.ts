@@ -56,6 +56,7 @@ import { TrainingScene } from "../ui/trainingScene";
 import { DerbyScene } from "../ui/derbyScene";
 import { LeafScene, LightScene, PottleScene, ShadowScene, WhyScene } from "../ui/miniScenes";
 import { CraneScene } from "../ui/craneScene";
+import { OrganScene } from "../ui/organScene";
 import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
@@ -597,6 +598,7 @@ export class ExploreScene implements Scene, StoryHost {
     }
     if (id === "leaves") { this.game.scenes.push(new LeafScene(this.rng, (n) => { this.flags.glLeaves = n; done(); })); return; }
     if (id === "crane") { this.game.scenes.push(new CraneScene((won) => { if (won) this.flags["won.crane"] = true; done(); })); return; }
+    if (id === "organ") { this.game.scenes.push(new OrganScene((won) => { if (won) this.flags["won.organ"] = true; done(); })); return; }
     const game = MINIGAMES.find((m) => m.id === id);
     if (!game) { done(); return; }
     const best = Number(this.flags[`rank.${id}`] ?? 0);
