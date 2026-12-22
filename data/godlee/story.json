@@ -214,7 +214,7 @@
   "g32": "Greyford has gone grey. Find out why.",
   "g33": "Look through the map room shelves, top of the tower.",
   "g34": "Fly to Clanghammer and get the great engine going.",
-  "g35": "Cloud round the headland. Someone's ringing a sky-ship's bell (the jetty).",
+  "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
   "g36": "The council is gathering at the round table, top of the tower.",
   "g40": "Talk to Captain Ami on deck.",
   "g41": "Tidewhistle is sinking. Lighten the shell (the float house, south), read the tide clock (the square) and find whoever knows the bell tower's secrets (the bell market).",
@@ -3154,7 +3154,7 @@
    "map": "gl-puddlebrook",
    "x": 13,
    "y": 12,
-   "look": "kid",
+   "look": "hetty",
    "talk": [
     {
      "say": "hetty",
@@ -7595,7 +7595,7 @@
    "map": "gl-harbour",
    "x": 21,
    "y": 5,
-   "look": "baker",
+   "look": "haddock",
    "talk": [
     {
      "if": {
@@ -8951,7 +8951,7 @@
    "map": "gl-in-monk",
    "x": 4,
    "y": 2,
-   "look": "fisher",
+   "look": "rc-tenzin",
    "talk": [
     {
      "if": {
@@ -9003,7 +9003,7 @@
    "map": "gl-in-herder",
    "x": 3,
    "y": 3,
-   "look": "kid",
+   "look": "rc-yangchen",
    "talk": [
     {
      "if": {
@@ -22529,7 +22529,7 @@
    },
    {
     "say": "",
-    "text": "The lighthouse stands on a grassy headland at the very end of the mountain, where the clouds wash against the cliffs like surf. Its paint has peeled. Its windows are thick with salt."
+    "text": "The lighthouse stands on a grassy headland at the very end of the mountain road, where the sea washes against the cliffs. Its paint has peeled. Its windows are thick with salt."
    },
    {
     "say": "nan",
@@ -22601,7 +22601,7 @@
          },
          {
           "say": "",
-          "text": "The lens gathers it into one beam of gold that shoots out across the clouds, so bright that birds turn to look."
+          "text": "The lens gathers it into one beam of gold that shoots out across the sea, so bright that birds turn to look."
          }
         ]
        },
@@ -22638,7 +22638,7 @@
          },
          {
           "say": "",
-          "text": "The lens catches it, bends it, gathers it. A beam of gold shoots out across the clouds, so bright that birds turn to look."
+          "text": "The lens catches it, bends it, gathers it. A beam of gold shoots out across the sea, so bright that birds turn to look."
          }
         ]
        }
@@ -22751,7 +22751,7 @@
     "else": [
      {
       "say": "",
-      "text": "The great lamp turns slowly, throwing its beam far out over the clouds."
+      "text": "The great lamp turns slowly, throwing its beam far out over the sea."
      }
     ]
    }
@@ -24174,7 +24174,7 @@
    },
    {
     "say": "",
-    "text": "Cloud rolls in round the headland, thick and white. Somewhere out in it, a sky-ship's bell is clanging. Clang. Clang. Then a voice, very cross."
+    "text": "Fog rolls in round the headland, thick and white. Somewhere out in it, a ship's bell is clanging. Clang. Clang. Then a voice, very cross."
    },
    {
     "say": "marisol",
@@ -24273,7 +24273,7 @@
    },
    {
     "say": "",
-    "text": "Out of the cloud glides a sky-ship, tall and blue, with patched sails and a great patched balloon above them. It slides up to the jetty as neatly as a cat onto a cushion."
+    "text": "Out of the fog glides a ship, tall and blue, with great patched sails. It slides up to the jetty as neatly as a cat onto a cushion."
    },
    {
     "set": {
@@ -24517,7 +24517,7 @@
        },
        {
         "say": "",
-        "text": "He folds his arms and looks out at the clouds."
+        "text": "He folds his arms and looks out at the sea."
        },
        {
         "say": "brakk",
@@ -41562,23 +41562,31 @@
     "text": "\"Not so fast, inventor! Lantern Night means a pillow fight. It's the law.\""
    },
    {
+    "say": "",
+    "text": "Daddy props up the old scarecrow from the vegetable patch and ties a pillow to its arm."
+   },
+   {
+    "say": "dad",
+    "text": "\"Meet Scarecrow Sid. Undefeated champion of the garden.\""
+   },
+   {
     "say": "mum",
     "text": "\"It is not the law.\""
    },
    {
     "say": "dad",
-    "text": "\"It's MY law. En garde!\""
+    "text": "\"It's MY law. Sid, en garde!\""
    },
    {
     "say": "",
-    "text": "Daddy holds up a pillow like a knight's shield. Charlee wags so hard his whole back end wobbles."
+    "text": "Daddy works Sid's pillow arm from behind like a puppet. Charlee wags so hard his whole back end wobbles."
    },
    {
     "battle": "gl-tut-pillow"
    },
    {
     "say": "dad",
-    "text": "\"Oof! I give up. The pillow gives up too.\""
+    "text": "\"Sid is down! He gives up. The pillow gives up too.\""
    },
    {
     "say": "mum",
