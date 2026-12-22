@@ -52,8 +52,11 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
       await frame(2); const care = gently || tries > 1; if (!care) await page.keyboard.down("Shift"); /* a slow machine draws so seldom that at a run he can hop right over a tile, and back, for ever: then he walks, and lets go sooner */ let i = 0, stop = false, last = "";
       while (i < path.length - 1 && !stop) {
         const dx = Math.sign(path[i + 1][0] - path[i][0]), dy = Math.sign(path[i + 1][1] - path[i][1]); let j = i + 1; while (j + 1 < path.length && path[j + 1][0] - path[j][0] === dx && path[j + 1][1] - path[j][1] === dy) j++;
-        const off = await page.evaluate(([x, y, dx]) => { const p = window.__lull.scene().player; return dx ? p.y - (y * 16 - 2) : p.x - (x * 16 + 2); }, [path[i][0], path[i][1], dx]);
-        if (Math.abs(off) > 3) { const d = -Math.sign(off); await leg(KEY[dx ? `0,${d}` : `${d},0`], path[i][0], path[i][1], dx ? 0 : d, dx ? d : 0); } // into the middle of the path first
+        const offset = () => page.evaluate(([x, y, dx]) => { const p = window.__lull.scene().player; return dx ? p.y - (y * 16 - 2) : p.x - (x * 16 + 2); }, [path[i][0], path[i][1], dx]);
+        for (let n = 0, off = await offset(); n < 12 && Math.abs(off) > 3; n++, off = await offset()) { // into the middle of the path first. On a slow machine one step can carry him past it, so he has a few goes
+          const d = -Math.sign(off); if (n === 1 && !care) await page.keyboard.up("Shift"); await leg(KEY[dx ? `0,${d}` : `${d},0`], path[i][0], path[i][1], dx ? 0 : d, dx ? d : 0); if ((await page.evaluate(() => window.__lull.scene().map.file.id)) !== map) break;
+        }
+        if (!care) await page.keyboard.down("Shift");
         const what = await leg(KEY[`${dx},${dy}`], path[j][0], path[j][1], dx, dy, tries > 1 && j === path.length - 1); walked += j - i; last = what; if (what !== "there") stop = true; i = j;
       }
       if (!care) await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
