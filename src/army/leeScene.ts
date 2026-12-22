@@ -364,7 +364,7 @@ export class LeeArmyScene extends ArmyScene {
   private chart(x: number, y: number, w: number): void {
     const g = new Graphics(), ks: Kind[] = ["foot", "pike", "horse", "bow", "foot"], d = (w - 30) / 4; this.panel.addChild(g);
     ks.forEach((k, i) => { badge(g, k, x + 15 + i * d, y + 15, 14, 0x5a6a80); if (i < 4) { const a = x + 15 + i * d + 19, b = a + d - 38; g.moveTo(a, y + 15).lineTo(b, y + 15).stroke({ color: GOOD, width: 3 }).poly([b - 1, y + 9, b + 7, y + 15, b - 1, y + 21]).fill({ color: GOOD }); } });
-    ks.forEach((k, i) => { const t = this.fit(this.txt(KIND_WORD[k], 0, y + 31, 16, 0xd8ccb4), d - 6); t.x = Math.max(x - 4, x + 15 + i * d - t.width / 2); });
+    ks.forEach((k, i) => { const t = this.fit(this.txt(KIND_WORD[k], 0, y + 31, 16, 0xd8ccb4), d - 6); t.x = Math.max(x, Math.min(x + w - t.width, x + 15 + i * d - t.width / 2)); });
   }
 
   private drawCards(ours: Company[], left: number): void {
@@ -379,7 +379,7 @@ export class LeeArmyScene extends ArmyScene {
     for (const c of ours) { this.card(c, x + 8, y, pw - 16, 49); y += 54; }
     const rest = this.s.waiting.filter((c) => c.side === "ours"); if (rest.length) this.txt(`Waiting at camp: ${rest.length}`, x + 14, y + 2, 16, 0xbfd4f0);
     // from the bottom up: the chart, the buttons, the trick
-    let b = y0 + H - 60; this.chart(x + 14, b, pw - 28); b -= 48;
+    let b = y0 + H - 60; this.chart(x + 6, b, pw - 12); b -= 48;
     this.button(`${k("Space", "X")}${this.paused ? "Go!" : "Pause"}`, x + 10, b, (pw - 28) / 2, 40, () => this.stop(), this.paused); this.button(`${k("T", "LT")}Speed ${this.speed}`, x + 18 + (pw - 28) / 2, b, (pw - 28) / 2, 40, () => { this.speed = this.speed % 3 + 1; });
     if (st) { b -= 92; this.button("", x + 10, b, pw - 20, 84, () => this.trick(), ready); this.trickBar = { x: x + 18, y: b + 72, w: pw - 36, h: 7 };
       this.fit(this.txt(`${k("R", "Y")}${st.name}`, x + 20, b + 5, 19, ready ? GOLD : 0xa89878), pw - 40); const d = this.txt(this.s.power > 0 ? "It's working!" : ready ? st.effect.power!.does : "Getting ready again...", x + 20, b + 28, 16, ready || this.s.power > 0 ? 0xf2e3c4 : 0xa89878, false, pw - 40); d.style.lineHeight = 19; }
