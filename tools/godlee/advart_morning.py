@@ -131,6 +131,11 @@ def sundoorside(im, d, k, _="1"):
     for y in (.1, .68, 1.26, 1.84, 2.42): shade(im, (.2 * k, y * k, .7 * k, (y + .56) * k), (152, 98, 58), lambda m: m.rounded_rectangle((.26 * k, y * k, .64 * k, (y + .5) * k), 16, fill=255), .6, 1.25); star(ImageDraw.Draw(im), k, .45, y + .25, .15, (236, 184, 74), 4)
 
 
+@thing(1, 2.4)
+def carpetrope(im, d, k, _="1"):  # a carpet hung over a rope: closed, but politely
+    q = ImageDraw.Draw(im); q.line(_p(k, (.5, .1), (.5, 2.3)), fill=INK, width=20); shade(im, (.14 * k, .3 * k, .86 * k, 2.2 * k), (184, 52, 50), lambda m: m.rectangle((.18 * k, .34 * k, .82 * k, 2.14 * k), fill=255), .8, 1.15); q = ImageDraw.Draw(im); q.rectangle((.27 * k, .46 * k, .73 * k, 2.02 * k), outline=(248, 210, 116), width=9); [star(q, k, .5, y, .17, c, 4) for y, c in ((.78, LAPIS), (1.24, (248, 210, 116)), (1.7, LAPIS))]
+
+
 @thing(2.4, 1.6)
 def awning(im, d, k, _="1"):  # a shade cloth stretched so tight that it bounces
     q = ImageDraw.Draw(im); [q.line(_p(k, (x, .5), (x, 1.55)), fill=INK, width=24) or q.line(_p(k, (x, .5), (x, 1.55)), fill=WOOD, width=15) for x in (.16, 2.24)]

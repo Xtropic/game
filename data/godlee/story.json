@@ -24638,7 +24638,7 @@
    "id": "morning-hodhod-windows",
    "map": "gl-mm-windows",
    "x": 26,
-   "y": 19,
+   "y": 13,
    "look": "mm-hodhod",
    "talk": [
     {
@@ -39551,9 +39551,9 @@
   {
    "map": "gl-mm-mirrors",
    "area": [
-    24,
-    17,
-    37,
+    23,
+    16,
+    29,
     24
    ],
    "when": {

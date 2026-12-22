@@ -132,14 +132,13 @@ export class Floods {
 export class Beams {
   readonly view = new Graphics();
   private on: MapBeam[] = []; private key = ""; private since = 9;
-  constructor() { this.view.blendMode = "add"; }
   /** Shows these; true if something changed on a map he was already on. */
   show(on: MapBeam[], map: string): boolean { const key = map + "|" + JSON.stringify(on), news = key !== this.key && this.key.startsWith(map + "|"); if (key !== this.key) { this.since = news ? 0 : 9; this.on = on; this.key = key; } return news; }
   update(dt: number, t: number): void {
     const g = this.view; g.clear(); if (!this.on.length) return; this.since += dt; const k = Math.min(1, 0.35 + this.since * 1.6), breath = 0.92 + 0.08 * Math.sin(t * 1.7);
     for (const b of this.on) {
-      const p = b.pts.map(([x, y]) => [x * 16 + 8, y * 16 + 6]), c = b.color ?? 0xffe9a0;
-      for (const [w, a] of [[15, 0.1], [9, 0.18], [4.5, 0.4], [1.8, 0.75]] as const) { g.moveTo(p[0][0], p[0][1]); for (const q of p.slice(1)) g.lineTo(q[0], q[1]); g.stroke({ width: w, color: w < 2 ? 0xffffff : c, alpha: a * k * breath, cap: "round", join: "round" }); }
+      const p = b.pts.map(([x, y]) => [x * 16 + 8, y * 16 + 6]), c = b.color ?? 0xffcf3c;
+      for (const [w, a] of [[14, 0.16], [9.5, 0.3], [6, 0.62], [2.2, 0.95]] as const) { g.moveTo(p[0][0], p[0][1]); for (const q of p.slice(1)) g.lineTo(q[0], q[1]); g.stroke({ width: w, color: w < 2 ? 0xffffff : c, alpha: a * k * breath, cap: "round", join: "round" }); }
       for (let i = 1; i < p.length; i++) { const [x0, y0] = p[i - 1], [x1, y1] = p[i], far = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(far / 11); for (let j = 0; j < n; j++) { const u = (j / n + t * 0.02 * (1 + (j % 3))) % 1, s = Math.sin(t * 1.3 + j * 2.4) * 4; g.circle(x0 + (x1 - x0) * u + (y1 === y0 ? 0 : s), y0 + (y1 - y0) * u + (y1 === y0 ? s : 0), 0.7 + 0.3 * Math.sin(t * 3 + j)).fill({ color: 0xffffff, alpha: 0.5 * k }); } }
     }
   }

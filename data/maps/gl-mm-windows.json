@@ -20,23 +20,23 @@
   "RRRR:::::::::::::::::::L::::::::::::::::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::L:::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
-  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR:::::::::::::::::::::::::LL:::::::::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::RRRRRRRR::::::RRRR",
+  "RRRR::::::::::::::::::::::::RRRRRRRR:L::::RRRR",
+  "e:::::::::::::::::::::::::::RRRRRRRR:::::::::e",
+  "e::::L:::::L:::::::::::L::::RRRRRRRR:::::::::e",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
-  "e::::::::::::::::::::::::::::::::::::::::::::e",
-  "e::::L:::::L:::::::::::L:::::::::::::::::::::e",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
-  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
-  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
-  "RRRR::::::::::::LL::::::::::::::::::::::::RRRR",
-  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR:::::::RRRRRRRR:::::::::::::::::::::::RRRR",
+  "RRRR::LL:::RRRRRRRR:::::::::::::::::::::::RRRR",
+  "RRRR:::::::RRRRRRRR:::::::L:::::::::::::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
   "RRRR:::::L:::::::::::::L:::::::::::::L::::RRRR",
   "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
-  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
-  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::RRRRR:::::::::RRRR",
+  "RRRR:L::::::::::::::L:::::::RRRRR:::::::::RRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -83,7 +83,7 @@
    "when": {
     "not": "morning.w.blue"
    },
-   "text": "Blue light for the blue stone sun, at the top. Turn the pane, then the first mirror.",
+   "text": "Blue light for the blue stone sun, at the top. Change the pane of glass.",
    "at": [
     11,
     17
@@ -122,7 +122,7 @@
      16
     ]
    ],
-   "color": 16771488
+   "color": 16764732
   },
   {
    "pts": [
@@ -343,7 +343,7 @@
      16
     ]
    ],
-   "color": 16760880,
+   "color": 16752152,
    "when": {
     "eq": {
      "morning.w.pane": 2
@@ -361,7 +361,7 @@
      8
     ]
    ],
-   "color": 16760880,
+   "color": 16752152,
    "when": {
     "not": [
      "morning.w.up"
@@ -382,7 +382,7 @@
      24
     ]
    ],
-   "color": 16760880,
+   "color": 16752152,
    "when": {
     "flag": [
      "morning.w.up"
@@ -403,7 +403,7 @@
      24
     ]
    ],
-   "color": 16760880,
+   "color": 16752152,
    "when": {
     "flag": [
      "morning.w.up"
@@ -427,7 +427,7 @@
      24
     ]
    ],
-   "color": 16760880,
+   "color": 16752152,
    "when": {
     "flag": [
      "morning.w.up",

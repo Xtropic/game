@@ -64,7 +64,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   const use = async (name) => {
     const at = await actor(name); if (!at) { const s = await state(); fail(`${name} isn't here (${s.map})`); throw new Error(`no ${name}`); }
     const s = await to(at[0], at[1], true); if (s.choosing || s.top !== "explore") return s;
-    for (let k = 0; k < 3; k++) { await face(...at); await frame(2); await tap("Enter"); await frame(2); const t = await state(); if (t.busy || t.dialog || t.choosing || t.top !== "explore" || !(await actor(name))) break; } // a busy machine can miss a press
+    const was = JSON.stringify(await flags()); for (let k = 0; k < 3; k++) { await face(...at); await frame(2); await tap("Enter"); await frame(2); const t = await state(); if (t.busy || t.dialog || t.choosing || t.top !== "explore" || !(await actor(name)) || JSON.stringify(await flags()) !== was) break; } // a busy machine can miss a press
     return p.read();
   };
   /** Uses a wheel and, if it has three settings, picks one. */

@@ -16,7 +16,7 @@ Everything is worked out from real reflection: a flat mirror at 45 degrees turns
 from cities import LETTERS, WALK
 
 DIR = {"right": (1, 0), "left": (-1, 0), "up": (0, -1), "down": (0, 1)}
-COLOUR = {None: 0xffe9a0, "red": 0xff5a48, "blue": 0x58a0ff, "gold": 0xffc030, "green": 0x58e080, "violet": 0xc080ff}
+COLOUR = {None: 0xffcf3c, "red": 0xff5a48, "blue": 0x58a0ff, "gold": 0xff9e18, "green": 0x58e080, "violet": 0xc080ff}
 bounce = lambda d, k: (-d[1], -d[0]) if k == "/" else (d[1], d[0])
 
 

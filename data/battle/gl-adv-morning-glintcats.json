@@ -62,10 +62,10 @@
    "name": "Glint cat",
    "look": "mm-glintcat",
    "skills": [
-    "pounce",
+    "nip",
     "c.glim"
    ],
-   "hp": 42,
+   "hp": 36,
    "level": 8
   },
   {
@@ -80,10 +80,10 @@
    "name": "Glint cat",
    "look": "mm-glintcat",
    "skills": [
-    "pounce",
+    "nip",
     "c.glim"
    ],
-   "hp": 42,
+   "hp": 36,
    "level": 8
   },
   {
@@ -98,11 +98,11 @@
    "name": "Queen of the cats",
    "look": "mm-glintcat",
    "skills": [
-    "pounce",
+    "nip",
     "c.glim"
    ],
-   "hp": 50,
-   "level": 9
+   "hp": 42,
+   "level": 8
   }
  ]
 }
