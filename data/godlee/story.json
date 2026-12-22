@@ -3285,7 +3285,7 @@
   },
   "g95": {
    "gl-gloam": [
-    30,
+    29,
     11
    ],
    "gl-clanghammer": [
@@ -3379,8 +3379,8 @@
     17
    ],
    "gl-puddlebrook": [
-    16,
-    10
+    18,
+    13
    ],
    "gl-clanghammer": [
     0,
@@ -6591,8 +6591,8 @@
   {
    "id": "bertram-ln2",
    "map": "gl-puddlebrook",
-   "x": 16,
-   "y": 10,
+   "x": 18,
+   "y": 13,
    "look": "bertram",
    "talk": [
     {
@@ -94064,7 +94064,7 @@
   {
    "id": "ring-puddle-show",
    "map": "gl-puddlebrook",
-   "x": 21,
+   "x": 23,
    "y": 14,
    "look": "glint",
    "talk": [
@@ -95822,8 +95822,8 @@
   {
    "id": "q-crumb-0",
    "map": "gl-puddlebrook",
-   "x": 29,
-   "y": 13,
+   "x": 4,
+   "y": 14,
    "look": "rc-crumb",
    "talk": [
     {
@@ -96320,7 +96320,7 @@
    "id": "q-gale-6",
    "map": "gl-lighthouse",
    "x": 15,
-   "y": 11,
+   "y": 15,
    "look": "rc-gale",
    "talk": [
     {
@@ -96373,7 +96373,7 @@
   {
    "id": "q-gale-7",
    "map": "gl-lighthouse",
-   "x": 7,
+   "x": 24,
    "y": 9,
    "look": "rc-gale",
    "talk": [
@@ -96681,8 +96681,8 @@
   {
    "id": "q-tam-14",
    "map": "gl-lighthouse",
-   "x": 16,
-   "y": 9,
+   "x": 13,
+   "y": 6,
    "look": "rc-tam",
    "talk": [
     {
@@ -97019,7 +97019,7 @@
   {
    "id": "hq-b-kennel",
    "map": "gl-lighthouse",
-   "x": 6,
+   "x": 5,
    "y": 13,
    "look": "glint",
    "talk": [
@@ -97125,7 +97125,7 @@
   {
    "id": "hq-b-hall",
    "map": "gl-lighthouse",
-   "x": 13,
+   "x": 14,
    "y": 14,
    "look": "glint",
    "talk": [
@@ -97924,7 +97924,7 @@
   {
    "id": "rift-farrokh",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 10,
    "y": 11,
    "look": "farrokh",
    "talk": [
@@ -98316,7 +98316,7 @@
   {
    "id": "amends-sunmarch-1",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 10,
    "y": 11,
    "look": "farrokh",
    "talk": [
@@ -98380,7 +98380,7 @@
   {
    "id": "amends-sunmarch-2",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 10,
    "y": 11,
    "look": "farrokh",
    "talk": [
@@ -100540,7 +100540,7 @@
   {
    "map": "gl-gloam",
    "at": [
-    30,
+    29,
     10
    ],
    "do": [
@@ -101524,7 +101524,7 @@
   {
    "map": "gl-brookside",
    "at": [
-    18,
+    20,
     5
    ],
    "do": [
@@ -101548,7 +101548,7 @@
     {
      "goto": {
       "map": "gl-brookside",
-      "x": 18,
+      "x": 20,
       "y": 6,
       "facing": "down"
      }
@@ -101558,7 +101558,7 @@
   {
    "map": "gl-brookside",
    "at": [
-    7,
+    8,
     6
    ],
    "do": [
@@ -101582,7 +101582,7 @@
     {
      "goto": {
       "map": "gl-brookside",
-      "x": 7,
+      "x": 8,
       "y": 7,
       "facing": "down"
      }

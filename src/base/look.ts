@@ -27,7 +27,7 @@ export const WORKS: Record<string, Mark[][]> = {
 
 /** God Lee's lighthouse: the ground each building stands on (roof and wall tiles), once it is built. */
 const solid = (x0: number, x1: number, y0: number): Mark[] => { const out: Mark[] = []; for (let x = x0; x <= x1; x++) out.push([x, y0, "H"], [x, y0 + 1, "h"]); return out; };
-export const GL_WORKS: Record<string, Mark[]> = { workshop: solid(24, 26, 7), kennel: solid(5, 7, 11), garden: solid(21, 23, 2), hall: solid(12, 14, 12) };
+export const GL_WORKS: Record<string, Mark[]> = { workshop: solid(24, 27, 7), kennel: solid(4, 6, 11), garden: solid(21, 23, 2), hall: solid(12, 15, 12) };
 
 /** Thornwick's map with the works built so far drawn in. Other maps come back unchanged. */
 export function withWorks(file: MapFile, f: Flags): MapFile {

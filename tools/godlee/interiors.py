@@ -192,7 +192,7 @@ def add(G):
     S["inMill"] = [say("millwife", "No candles in here, love. Flour dust floating in the air can catch fire all at once from one spark."),
                    say("millwife", "So we sweep every day and keep the lamps outside. My husband says I'm fussy. The mill's still standing, isn't it?"),
                    n("Everything in the mill is very gently shaking. So is Mrs Dunn. So, after a minute, is Lee.")]
-    ROOMS.append((BS, (18, 5), "mill", "The water mill", "puddle", [
+    ROOMS.append((BS, (20, 5), "mill", "The water mill", "puddle", [
         "yy__xx",
         "______",
         "__tt__",
@@ -203,7 +203,7 @@ def add(G):
                          say(LEE, "He told me he won all of these.")]
     S["inGrannyTin"] = [n("Granny's biscuit tin. Inside: no biscuits, just buttons, string, and three spare reading glasses."),
                         find("in.grannySalve", "salve", "Under the buttons is a honey salve with a label in Granny's writing: FOR LEE'S KNEES.")]
-    ROOMS.append((BS, (7, 6), "grans", "Grandad and Granny's cottage", "puddle", [
+    ROOMS.append((BS, (8, 6), "grans", "Grandad and Granny's cottage", "puddle", [
         "kkk_m__",
         "_______",
         "b__t___",

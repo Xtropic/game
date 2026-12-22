@@ -22,7 +22,7 @@ def add(G):
         "g95": "Into the grey keep (east).",
         "g99": "",
     })
-    goals.update({"g90": {GL: [10, 8]}, "g91": {GL: [10, 7], HD: [14, 4]}, "g93": {GL: [20, 8]}, "g95": {GL: [30, 11]}})
+    goals.update({"g90": {GL: [10, 8]}, "g91": {GL: [10, 7], HD: [14, 4]}, "g93": {GL: [20, 8]}, "g95": {GL: [29, 11]}})
 
     # ---------------- the grey land ----------------
     S["toGloam"] = [
@@ -259,7 +259,7 @@ def add(G):
         {"map": HD, "at": [0, 4], "do": [goto(GL, 10, 8, "down")]},
         {"map": HD, "at": [14, 4], "do": [run("lastDoor")]},
         {"map": GL, "at": [0, 8], "do": [n("The crack in the wall is behind you. There's no going back now.")]},
-        {"map": GL, "at": [30, 10], "do": [iff({"stage": "g95"}, [run("umbrax")], [n("The grey keep. Its door is shut tight.")])]},
+        {"map": GL, "at": [29, 10], "do": [iff({"stage": "g95"}, [run("umbrax")], [n("The grey keep. Its door is shut tight.")])]},
     ] + [{"map": HD, "at": [x, 1], "do": [run("trickDoor")]} for x in (2, 4, 6, 8, 10, 12)]
       + [{"map": HD, "at": [x + 1, 7], "do": [run("trickDoor")]} for x in (2, 4, 6, 8, 10, 12)])
     G["looks"].extend([

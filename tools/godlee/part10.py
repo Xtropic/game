@@ -21,7 +21,7 @@ def add(G):
         "g109": "Something is happening in the old quarry.",
         "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
     })
-    goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [13, 17], PB: [16, 10]}, "g109": {QY: [9, 8]}})
+    goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [13, 17], PB: [18, 13]}, "g109": {QY: [9, 8]}})
 
     # ---------------- the night before ----------------
     S["toSpire"] = [
@@ -207,7 +207,7 @@ def add(G):
         actor("kade-camp", CAMP, 15, 8, "kade", [say("kade", "Pip's with Orla. She's teaching her about small print. Pip loves it. Pip's going to be a solicitor.")], {"stage": "g100", "flag": "glKadeWith"}),
         actor("skye-camp", CAMP, 20, 8, "skye", [say("skye", "Dad made me a cup of tea. He didn't say a word. Best tea I've ever had.")], {"stage": "g100", "flag": "glSkyeHome"}, "Skye"),
         actor("umbrax-top", TOP, 7, 4, "umbrax", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
-        actor("bertram-ln2", PB, 16, 10, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
+        actor("bertram-ln2", PB, 18, 13, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
         actor("mum-wall", PB, 13, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
         actor("hetty-ln2", PB, 13, 12, "hetty", [iff({"flag": "glKeptLight"}, [say("hetty", "You said you'd find a way to get it back. And you DID! I'm not grey! Look! I'm PINK!")], [say("hetty", "I'm not grey! Look! I'm PINK!")])], {"stage": "g108"}, "Hetty"),
         actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "I say, Lee! BAP BANAP! Tally-ho!"), run("bsJude")], {"stage": "g108"}),

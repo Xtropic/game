@@ -83,7 +83,9 @@ t.rect(14, 15, 15, 17, "."); t.put(16, 17, "x")  # the flour cart at the top of 
 t.rect(23, 12, 30, 12, "."); t.rect(5, 14, 10, 14, "."); t.put(6, 14, "."); t.rect(10, 14, 10, 14, ".")
 t.rect(30, 11, 31, 13, "."); t.put(31, 12, "e")
 t.rect(0, 8, 4, 8, "."); t.put(0, 8, "e")          # the lane west to Brookside (the harbour is down the steps)
-save("gl-puddlebrook", "Puddlebrook", "town", LEGEND_TOWN, t, (11, 7))
+save("gl-puddlebrook", "Puddlebrook", "town", LEGEND_TOWN, t, (11, 7),
+     lights=[dict(x=x, y=y, r=r, color=c, when={"stage": ["g3", "g108"]}) for x, y, r, c in ((12, 10, 3, 0xffb45a), (15, 9, 2.6, 0xff9a70), (19, 10, 3, 0xffb45a), (10, 7, 2.4, 0xffd070), (17, 7, 2.4, 0xff9a70), (22, 8, 2.4, 0xffd070), (12, 13, 3, 0xffc870), (15, 13, 3.4, 0xffc870), (20, 13, 3, 0xffc870), (13, 17, 2.8, 0xffc870))]
+     + [dict(x=16, y=11, r=6.5, color=0xffc870, when={"stage": "g108", "flag": "glBertramLit"}), dict(x=24, y=11, r=4, color=0xffb45a, when={"stage": "g108", "flag": "glBertramLit"}), dict(x=8, y=10, r=4, color=0xffb45a, when={"stage": "g108", "flag": "glBertramLit"})])  # the light of the paper lanterns, the stalls and Bertram's great lantern
 
 # ---------------- Lee's shed: half-built gadgets everywhere ----------------
 LEGEND_SHED = {"#": "iwall", "_": "plank", "t": "table", "x": "crate", "k": "shelf", "b": "bed", "e": "exit"}
@@ -378,7 +380,7 @@ for x in range(20, 40):
 for (x, y) in [(4, 3), (7, 10), (11, 2), (14, 11), (17, 4), (23, 10), (26, 2), (29, 11), (33, 3), (36, 10), (9, 6), (31, 8)]: er.put(x, y, "T")
 for (x, y) in [(13, 4), (21, 3), (27, 9), (35, 5)]: er.put(x, y, "R")
 er.rect(18, 1, 19, 12, "~"); er.rect(18, 6, 19, 7, "b")                                  # a cold river
-er.put(30, 4, "x")                                                                      # the old dig mound
+er.put(30, 3, "T"); er.put(30, 4, "x")                                                                      # the old dig mound
 er.rect(0, 6, 39, 6, "."); er.rect(18, 6, 19, 6, "b"); er.put(0, 6, "e"); er.put(39, 6, "e")
 save("gl-eastroad", "The eastern road", "road", LEGEND_ER, er, (1, 6))
 
@@ -406,9 +408,9 @@ for (x, y) in [(3, 3), (6, 13), (12, 2), (14, 14), (18, 3), (4, 8)]: gl.rect(x, 
 gl.rect(8, 3, 13, 7, "S"); gl.put(10, 7, "d")                                                       # the Hall of Doors
 for (x, y) in [(16, 7), (16, 11), (9, 12)]: gl.put(x, y, "p")                                       # needle spires
 gl.rect(21, 1, 24, 16, "R"); gl.rect(21, 8, 24, 8, "b")                                             # the grey bridge over nothing
-gl.rect(28, 5, 32, 10, "S"); gl.put(30, 10, "d")                                                    # Umbrax's keep
+gl.rect(28, 5, 32, 10, "S"); gl.put(29, 10, "d")                                                    # Umbrax's keep
 gl.put(26, 13, "w")
-gl.rect(0, 8, 20, 8, "."); gl.rect(25, 8, 27, 8, "."); gl.rect(27, 8, 27, 11, "."); gl.rect(28, 11, 30, 11, ".")
+gl.rect(0, 8, 20, 8, "."); gl.rect(25, 8, 27, 8, "."); gl.rect(27, 8, 27, 11, "."); gl.rect(28, 11, 29, 11, ".")
 gl.put(0, 8, "e")
 save("gl-gloam", "The Gloam", "sombre", LEGEND_GL, gl, (1, 8))
 
@@ -442,7 +444,7 @@ LEGEND_ST = {"#": "iwall", "_": "plank", "w": "well", "e": "exit", "S": "stonewa
 st = G(15, 12, "_")
 st.rect(0, 0, 14, 0, "#"); st.rect(0, 11, 14, 11, "#"); st.rect(0, 0, 0, 11, "#"); st.rect(14, 0, 14, 11, "#")
 st.put(7, 3, "w"); st.put(4, 2, "p"); st.put(10, 2, "p"); st.put(2, 6, "S"); st.put(12, 6, "S"); st.put(7, 11, "e")
-save("gl-spiretop", "The top of the Grey Spire", "sombre", LEGEND_ST, st, (7, 10))
+save("gl-spiretop", "The top of the Grey Spire", "sombre", LEGEND_ST, st, (7, 10), lights=[dict(x=7, y=3, r=4.6, color=0xffe0a0), dict(x=7, y=7, r=4), *[dict(x=x, y=y, r=2.8, color=0xc8b0ff) for x, y in ((4, 2), (10, 2), (2, 5), (12, 5))]])
 
 # ---------------- Puddlebrook's districts (Mathew 2026-12-12: towns must be big enough for an adventure) ----------------
 # The Harbour: down the cliff steps. Sand, the quay and two piers, Old Salt's hut, the net loft, the fish market,
@@ -476,11 +478,11 @@ bs = G(34, 22, ",")
 bs.rect(0, 0, 33, 0, "T"); bs.rect(0, 21, 33, 21, "T"); bs.rect(0, 0, 0, 21, "T"); bs.rect(0, 0, 3, 5, "P")
 bs.rect(33, 0, 33, 21, "T"); bs.rect(33, 7, 33, 9, ","); bs.put(33, 8, "e")
 bs.rect(14, 1, 15, 20, "~"); bs.rect(13, 13, 13, 16, "~")       # the brook, with a bend
-house(bs, 16, 2, 6, 4, 18); bs.put(16, 6, "x")                  # the water mill; its wheel turns in the brook
-house(bs, 5, 3, 6, 4, 7); bs.rect(5, 2, 10, 2, "m")             # Grandad and Granny's cottage
+house(bs, 16, 2, 6, 4, 20); bs.put(16, 6, "x")                  # the water mill; its wheel turns in the brook
+house(bs, 5, 3, 6, 4, 8); bs.rect(5, 2, 10, 2, "m")             # Grandad and Granny's cottage
 bs.rect(3, 11, 10, 11, "f"); bs.rect(3, 11, 3, 16, "f"); bs.rect(10, 11, 10, 16, "f"); bs.rect(4, 12, 9, 16, "m")  # the allotment
 bs.put(7, 11, "."); bs.rect(7, 9, 7, 10, ".")                   # the allotment gate
-bs.rect(1, 8, 32, 8, "."); bs.put(7, 7, "."); bs.rect(18, 6, 18, 7, ".")
+bs.rect(1, 8, 32, 8, "."); bs.put(8, 7, "."); bs.rect(20, 6, 20, 7, ".")
 bs.rect(14, 8, 15, 8, "b")
 bs.rect(24, 3, 29, 5, "P"); bs.put(25, 6, "x")                  # the old log at the edge of the woods
 bs.put(16, 16, "R"); bs.put(17, 18, "R"); bs.rect(22, 12, 30, 18, "T"); bs.rect(23, 13, 29, 17, ",")  # a little clearing in the trees

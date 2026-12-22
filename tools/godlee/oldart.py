@@ -356,6 +356,70 @@ def rubble(im, d, k, col="8a8890"):
 
 
 # ---------------------------------------------------------------- one-offs for a single place
+@thing(4.2, 3.3)
+def kennelhouse(im, d, k, _="1"):  # the critter kennel: three doors, for big critters, dogs and very small ones
+    b, o, p = pen(im, k); r = np.random.default_rng(6); wall = (206, 160, 104)
+    for i in range(13): b(.3 + i * .277, 1.7, .3 + i * .277 + .272, 3.04, A.dim3(wall, r.uniform(.9, 1.08)), .01, .72, 1.15, 3)
+    p([(.02, 1.9), (.55, .95), (3.65, .95), (4.18, 1.9)], (190, 84, 56)); [line(d, k, [(.02 + i * .32, 1.88), (.55 + i * .238, .97)], (140, 58, 42), .02) for i in range(1, 13)]; [line(d, k, [(.55 - t * .53, .95 + t * .95), (3.65 + t * .53, .95 + t * .95)], (150, 62, 44), .02) for t in (.34, .67)]
+    p([(1.2, 1.72), (2.1, .3), (3.0, 1.72), (2.86, 3.06), (1.34, 3.06)], A.dim3(wall, 1.08)); [line(d, k, [(x, .3 + abs(x - 2.1) * 1.58 + .1), (x, 3.0)], A.dim3(wall, .72), .018) for x in (1.45, 1.7, 1.95, 2.25, 2.5, 2.75)]
+    [line(d, k, q, INK, .2) or line(d, k, q, (190, 84, 56), .14) for q in ([(1.0, 1.98), (2.1, .24)], [(3.2, 1.98), (2.1, .24)])]
+    def arch(x, w, h):  # a dark way in, with straw just inside
+        for c, g in (((112, 74, 46), .09), ((52, 38, 34), 0)): d.rounded_rectangle(((x - w / 2 - g) * k, (3.06 - h - g) * k, (x + w / 2 + g) * k, 3.06 * k + w * k), int((w / 2 + g) * k), fill=c, outline=INK, width=4)
+        d.rectangle(((x - w / 2 - .12) * k, 3.06 * k, (x + w / 2 + .12) * k, 3.3 * k), fill=(0, 0, 0, 0)); [line(d, k, [(x + v, 3.05), (x + v + r.uniform(-.1, .1), 3.05 - r.uniform(.08, .22))], (232, 196, 104), .03) for v in r.uniform(-w / 2 + .05, w / 2 - .05, int(w * 26))]
+    arch(2.1, .92, 1.3); arch(.86, .56, .74); arch(3.42, .36, .46)
+    o(1.84, .84, 2.36, 1.36, (250, 232, 190), .8, 1.05); o(1.98, 1.08, 2.22, 1.28, (112, 74, 46), .9, 1.1, 1); [o(x - .05, y - .05, x + .05, y + .06, (112, 74, 46), .9, 1.1, 1) for x, y in ((1.94, 1.06), (2.04, .97), (2.16, .97), (2.26, 1.06))]
+    [d.ellipse(((x - .06) * k, (y - .06) * k, (x + .06) * k, (y + .06) * k), fill=(250, 240, 214), outline=INK, width=2) for x in (3.24, 3.64) for y in (2.22, 2.32)]; line(d, k, [(3.24, 2.27), (3.64, 2.27)], (250, 240, 214), .07)
+    o(2.74, 2.96, 3.18, 3.2, (78, 122, 176)); o(2.8, 2.98, 3.12, 3.1, (140, 206, 226), .9, 1.15, 2)
+
+
+@thing(4.0, 3.3)
+def glasshouse(im, d, k, _="1"):  # the herb garden: a little greenhouse with beds either side of its door
+    b, o, p = pen(im, k); r = np.random.default_rng(3); frame = (244, 238, 220); leaf = ((86, 148, 74), (112, 170, 82), (64, 122, 74), (140, 178, 90))
+    p([(.4, 1.4), (2, .25), (3.6, 1.4), (3.6, 2.9), (.4, 2.9)], (160, 208, 204), .85, 1.12)
+    for i in range(26): x, y = r.uniform(.55, 3.45), r.uniform(1.75, 2.5); w = r.uniform(.1, .2); o(x - w, y - w, x + w, y + w * .8, leaf[i % 4], .7, 1.2, 2)
+    for i in range(9): x, y = r.uniform(.6, 3.4), r.uniform(1.7, 2.3); o(x - .05, y - .05, x + .05, y + .05, ((214, 90, 74), (240, 196, 84), (190, 130, 200))[i % 3], .8, 1.2, 1)
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g); [q.polygon([(x * k, 2.5 * k), ((x + .3) * k, 2.5 * k), ((x + .75) * k, 1.0 * k), ((x + .45) * k, 1.0 * k)], fill=(255, 255, 255, 60)) for x in (.6, 2.55)]; im.alpha_composite(g); d = ImageDraw.Draw(im)
+    b(.36, 2.5, 3.64, 2.98, (172, 104, 78), .02); [line(d, k, [(.38, y), (3.62, y)], (128, 74, 58), .02) for y in (2.66, 2.82)]
+    [line(d, k, q, INK, .13) or line(d, k, q, frame, .085) for q in [[(x, 2.52), (x, 1.42 - (1.6 - abs(x - 2)) * .7)] for x in (.42, 1.0, 1.5, 2.5, 3.0, 3.58)] + [[(.4, 1.95), (3.6, 1.95)], [(.4, 1.42), (3.6, 1.42)], [(.3, 1.48), (2, .24)], [(3.7, 1.48), (2, .24)]]]
+    b(1.52, 1.62, 2.48, 3.06, frame, .03); b(1.64, 1.74, 2.36, 2.34, (150, 200, 200), .03, .85, 1.15, 3); b(1.64, 2.46, 2.36, 2.96, (92, 150, 110), .03, .8, 1.15, 3); o(2.24, 2.36, 2.34, 2.46, BRASS, .8, 1.2, 2)
+    for x0 in (.06, 2.62):
+        for i in range(9): x = x0 + .14 + i * .13; line(d, k, [(x, 3.02), (x + r.uniform(-.06, .06), 2.76 - r.uniform(0, .16))], leaf[i % 4], .05); o(x - .08, 2.7 - r.uniform(0, .1), x + .08, 2.92, leaf[(i + 1) % 4], .7, 1.2, 2)
+        b(x0, 2.96, x0 + 1.32, 3.22, WOOD, .02, .7, 1.2, 3)
+
+
+@thing(2.8, 1.2)
+def log(im, d, k, _="1"):  # a fallen tree, mossy on top, its rings showing at one end
+    b, o, p = pen(im, k); r = np.random.default_rng(9); b(.3, .3, 2.7, 1.08, (124, 88, 58), .3, .55, 1.25); [line(d, k, [(.7 + r.uniform(0, .5), y), (2.1 + r.uniform(0, .4), y + .02)], (86, 58, 38), .025) for y in (.5, .62, .76, .9, .98)]
+    for i in range(16): x = r.uniform(.55, 2.5); o(x - .16, .2 + r.uniform(0, .08), x + .16, .42 + r.uniform(0, .08), ((104, 146, 72), (126, 166, 84))[i % 2], .7, 1.2, 2)
+    o(.06, .3, .66, 1.1, (214, 172, 116)); [d.arc(((.36 - q) * k, (.7 - q * 1.33) * k, (.36 + q) * k, (.7 + q * 1.33) * k), 0, 360, fill=(150, 108, 68), width=3) for q in (.07, .14, .21)]; b(1.7, .1, 1.86, .4, (124, 88, 58), .05, .6, 1.2, 3)
+
+
+@thing(2.6, 4.6)
+def slab(im, d, k, seed="1"):  # a tower of the Gloam: one smooth block, no windows, no door, a needle on top
+    b, o, p = pen(im, k); r = np.random.default_rng(int(seed) + 4); h = r.uniform(1.1, 1.7); lean = r.uniform(-.06, .06); c = A.dim3((138, 138, 150), r.uniform(.9, 1.08)); e = 1.62 + r.uniform(-.1, .1)
+    line(d, k, [(1.3 + lean, h), (1.3 + lean * 2, h - .95)], INK, .1); line(d, k, [(1.3 + lean, h), (1.3 + lean * 2, h - .93)], (120, 104, 156), .055); glowing(im, k, 1.3 + lean * 2, h - .95, .2, (176, 150, 255), 150)
+    p([(.3 + lean, h + .1), (e + lean, h + .3), (e, 4.5), (.22, 4.2)], c, .8, 1.12); p([(e + lean, h + .3), (2.3 + lean, h), (2.4, 4.12), (e, 4.5)], A.dim3(c, .66), .85, 1.05); p([(.3 + lean, h + .1), (1.0 + lean, h - .12), (2.3 + lean, h), (e + lean, h + .3)], A.dim3(c, 1.2), .9, 1.1)
+    [line(ImageDraw.Draw(im), k, [(.3 + lean * (1 - t), h + .1 + (4.1 - h) * t), (e + lean * (1 - t), h + .3 + (4.2 - h) * t), (2.32 + lean * (1 - t), h + (4.12 - h) * t)], A.dim3(c, .78), .02) for t in (.3, .62)]
+
+
+@thing(1.0, 3.2)
+def needle(im, d, k, _="1"):  # a needle spire: the grey pours out of it
+    b, o, p = pen(im, k); glowing(im, k, .5, .5, .3, (176, 150, 255), 130); o(.08, 2.78, .92, 3.16, (92, 90, 104)); p([(.5, .08), (.68, 2.96), (.5, 3.04), (.32, 2.96)], (150, 148, 166), .7, 1.2); p([(.5, .08), (.68, 2.96), (.5, 3.04)], (96, 92, 116), .8, 1.1, 2); [b(.5 - w, y, .5 + w, y + .1, (112, 92, 158), .02, .7, 1.3, 2) for y, w in ((1.0, .13), (1.7, .17), (2.4, .2))]
+
+
+@thing(1.2, 1.4)
+def cage(im, d, k, _="1"):  # an iron cage with its door open and nobody in it
+    b, o, p = pen(im, k); d.rectangle((.12 * k, .3 * k, 1.08 * k, 1.2 * k), fill=(40, 36, 46, 150)); b(.06, 1.14, 1.14, 1.34, IRON, .03); b(.06, .18, 1.14, .34, IRON, .03); [b(x, .3, x + .06, 1.2, (118, 122, 132), .02, .7, 1.3, 2) for x in (.1, .27, .44, .92, 1.04)]; p([(.6, .36), (.88, .46), (.88, 1.32), (.6, 1.16)], (74, 76, 86), .8, 1.1, 2); o(.5, .04, .7, .22, IRON, .7, 1.2, 3)
+
+
+@thing(3.6, 1.7)
+def mound(im, d, k, _="1"):  # old earth, dug over once and grown green, with a root across it
+    b, o, p = pen(im, k); r = np.random.default_rng(12); P = [(1.8 - 1.75 * math.cos(t), 1.62 - 1.3 * math.sin(t) ** .8 * (1 + .05 * math.sin(t * 7))) for t in np.linspace(0, math.pi, 40)]; p(P, (128, 94, 66), .62, 1.25)
+    for i in range(46): x = r.uniform(.4, 3.2); top = np.interp(x, [q[0] for q in P], [q[1] for q in P]); y = r.uniform(top + .12, 1.5); o(x - .05, y - .03, x + .05, y + .03, A.dim3((128, 94, 66), r.uniform(.7, 1.25)), .8, 1.2, 1)
+    for i in range(60): x = r.uniform(.3, 3.3); top = np.interp(x, [q[0] for q in P], [q[1] for q in P]); line(d, k, [(x, top + .12), (x + r.uniform(-.08, .08), top - r.uniform(.02, .12))], ((104, 144, 80), (134, 168, 92), (84, 122, 74))[i % 3], .035)
+    line(d, k, [(.2, 1.5), (.9, 1.12), (1.6, 1.2), (2.3, .98), (3.1, 1.3), (3.45, 1.56)], INK, .16); line(d, k, [(.2, 1.5), (.9, 1.12), (1.6, 1.2), (2.3, .98), (3.1, 1.3), (3.45, 1.56)], (112, 78, 54), .11); o(1.35, 1.24, 2.0, 1.6, (54, 38, 32), .8, 1.1, 3)
+
+
 @thing(2.8, 7.2)
 def mast(im, d, k, col="e8dcc0"):  # a ship's mast and full sail, seen from the deck
     c = rgbof(col); b, o, p = pen(im, k); b(1.28, .1, 1.52, 7.1, (140, 94, 58), .05); [b(.1, y, 2.7, y + .14, (112, 74, 46), .05) for y in (.7, 4.4)]; p([(.24, .84), (2.56, .84), (2.72, 2.6), (2.5, 4.42), (.3, 4.42), (.08, 2.6)], c, .74, 1.1); [line(d, k, [(x, .9), (x + (x - 1.4) * .16, 2.6), (x, 4.36)], A.dim3(c, .84), .025) for x in (.75, 1.4, 2.05)]
@@ -408,7 +472,7 @@ def mushrooms(im, d, k, col="6fd8c0"):  # they glow
 
 @thing(1.6, 1.7)
 def spring(im, d, k, _="1"):  # a stone basin with water welling up
-    b, o, p = pen(im, k); o(.06, .7, 1.54, 1.56, STONE); o(.2, .78, 1.4, 1.36, (70, 148, 176), .8, 1.25, 3); [d.arc(((.8 - q) * k, (1.05 - q * .45) * k, (.8 + q) * k, (1.05 + q * .45) * k), 0, 360, fill=(190, 230, 240), width=5) for q in (.16, .32, .46)]; [line(ImageDraw.Draw(im), k, [(.8, 1.0), (.8 + s * .14, .6), (.8 + s * .3, .92)], (214, 240, 248), .035) for s in (-1, 1)]
+    b, o, p = pen(im, k); o(.06, .7, 1.54, 1.56, STONE); o(.2, .78, 1.4, 1.36, (70, 148, 176), .8, 1.25, 3); [d.arc(((.8 - q) * k, (1.05 - q * .45) * k, (.8 + q) * k, (1.05 + q * .45) * k), 0, 360, fill=(190, 230, 240), width=5) for q in (.16, .32, .46)]; [o(x - .05, y - .05, x + .05, y + .03, (226, 246, 250), .85, 1.1, 2) for x, y in ((.7, .98), (.88, 1.0), (.8, 1.08), (1.02, 1.12), (.56, 1.08))]
 
 
 @thing(3.4, 2.3)
