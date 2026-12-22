@@ -241,6 +241,14 @@ def spade(im, d, k, _="1"):  # stuck in the sand, for now
     poly(im, k, (170, 180, 192), [(.28, 1.02), (.73, 1.02), (.73, 1.5), (.28, 1.5)], .7, 1.25, 5); q = ImageDraw.Draw(im); q.polygon(_p(k, (.04, 1.68), (.2, 1.46), (.5, 1.36), (.8, 1.46), (.97, 1.68)), fill=(244, 214, 160))
 
 
+@thing(2.4, 2)
+def housesign(im, d, k, _="1"):  # a signpost like Sunmarch's own
+    shade(im, (1.1 * k, .5 * k, 1.3 * k, 2 * k), WOOD, lambda m: m.rectangle((1.13 * k, .5 * k, 1.27 * k, 1.95 * k), fill=255), .7, 1.1); poly(im, k, (222, 180, 116), [(.06, .12), (2.02, .12), (2.36, .52), (2.02, .92), (.06, .92)], .85, 1.1, 5); q = ImageDraw.Draw(im);
+    from PIL import ImageFont
+    f = next((p for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf") if __import__("os").path.exists(p)), None); z = ImageFont.truetype(f, int(.33 * k)) if f else ImageFont.load_default(int(.33 * k))
+    for i, w in enumerate(("HOUSE OF", "MORNINGS")): q.text((1.12 * k, (.35 + i * .35) * k), w, fill=(70, 40, 26), font=z, anchor="mm")
+
+
 @thing(1.3, 2)
 def clothpost(im, d, k, _="1"):  # a post with a long strip of indigo cloth on it, and writing
     shade(im, (.2 * k, .1 * k, .42 * k, 1.96 * k), WOOD, lambda m: m.rectangle((.25 * k, .16 * k, .38 * k, 1.92 * k), fill=255), line=5); poly(im, k, (56, 66, 156), [(.3, .3), (1.16, .38), (1.1, .9), (1.2, 1.36), (.98, 1.28), (.78, 1.4), (.34, 1.3)], .7, 1.3, 5); q = ImageDraw.Draw(im)

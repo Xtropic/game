@@ -39,7 +39,8 @@ objectives = {
     "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
     "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
     "g2": "Take the Lantern Launcher to Mayor Pennyworth by the well in the square.",
-    "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
+    "g3": "Plenty of time before the contest at sundown. See Mrs Haddock's stall, down the steps to the harbour.",
+    "g3?tut.shop": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
     "g4": "The Launcher shot off east. Chase it out of town along the cliff path (east edge of the square). Charlee has the scent!",
     "g4@gl-cliffpath": "Chase the Launcher east along the cliff path. Charlee has the scent!",
     "g5": "Charlee has the scent. Keep going east to the old quarry.",
@@ -58,7 +59,7 @@ SH, PB, CP, QY = "gl-shed", "gl-puddlebrook", "gl-cliffpath", "gl-quarry"
 goals = {
     "g1": {SH: [4, 6], PB: [6, 6]},
     "g2": {SH: [4, 6], PB: [17, 10]},
-    "g3": {SH: [4, 6], PB: [17, 10]},
+    "g3": {SH: [4, 6], PB + "?tut.shop": [17, 10], PB: [15, 17], "gl-harbour?tut.shop": [16, 1], "gl-harbour": [21, 6]},
     "g4": {PB: [31, 12], CP: [33, 5]},
     "g5": {PB: [31, 12], CP: [33, 5], QY: [10, 8]},
     "g6": {QY: [10, 8]},
@@ -740,8 +741,11 @@ part10.add(globals())
 districts.add(globals())
 hidden.add(globals())
 interiors.add(globals())
+_were = ({id(a) for a in actors}, set(S), {id(t) for t in steps})  # the first story, before the cities and adventure places came
 import cities; cities.add(globals())  # cities and towns: every city_*.py (cities.py says how to add one)
 import adventures; adventures.add(globals())  # adventure places: every adv_*.py (adventures.py says how to add one)
+
+import purse; purse.lighten([a for a in actors if id(a) not in _were[0]], [S[k] for k in S if k not in _were[1]], [t for t in steps if id(t) not in _were[2]])
 
 # Brain Sparks (audit 9: choosing didn't matter in science questions): the right answer first time earns a Brain Spark
 # and 10 coin, once per question. The count shows in the notebook's Ranks page.
@@ -787,7 +791,7 @@ TRADER_LINE = {"gl-market": "The market stall sells honey salves, tea, gadget pa
                "gl-ember": "Hrafn sells hot bread, salves, lava-glass charms, a lens, a thick wool coat, and early wrench upgrades.",
                "gl-sun": "Parveen makes the finest brasswork in Sunmarch, and can turn Lee's wrench into a masterpiece.",
                "gl-frost": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master."}
-TRADER_LOOK = {"in-brass": "hettymum", "fl-fish": "hettymum", "in-weaver": "baker", "in-hotbread": "fisher"}
+TRADER_LOOK = {"in-brass": "sm-woman3", "fl-fish": "hettymum", "in-weaver": "baker", "in-hotbread": "fisher"}
 for a in actors:
     if a["id"] in TRADERS:
         shop = TRADERS[a["id"]]

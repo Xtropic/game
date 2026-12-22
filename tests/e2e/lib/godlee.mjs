@@ -20,7 +20,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".map": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg" };
 
 /** The hands-on lessons Lee has had by the end of Part 3 (godlee.mjs and godlee3.mjs play them), for tests that start later. */
-export const LESSONS = { "tut.spar": true, "tut.ledger": true, "tut.drill": true };
+export const LESSONS = { "tut.spar": true, "tut.gear": true, "tut.ledger": true, "tut.drill": true };
 
 /** A family recording that is never in this public repository (.gitignore), so a build made from it can't have it: Big
  *  Bertram's "nothing left". The game plays its own squeal instead (src/audio/music.ts). Any other missing file still fails. */

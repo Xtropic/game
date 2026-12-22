@@ -1,0 +1,290 @@
+{
+ "id": "gl-gw-drip",
+ "name": "The Frozen Falls",
+ "music": "town",
+ "legend": {
+  "*": "snow",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "i": "ice"
+ },
+ "rows": [
+  "RRRReeeeeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRR*****RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRR*****RRiiiLiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRR",
+  "RRRR******Riiiiiiii***iiiLiiiii*L*RRRR*****RRRRRRR",
+  "RRR*******Riiiiiiii***iiiiiiiii***************RRRR",
+  "RRR*******iiiiiiiiiiiiiiiiiiiii****************RRR",
+  "RRR*L*****Riiiiiiiiiiiiiiiiiiii*****************RR",
+  "RRRR******RiiLiiiiiiiiiiiiiiiii****************RRR",
+  "RRRRRRRRRRRiiiiiiiiiiiiiiiiiiiR*****L*********RRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR********RRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*****RRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*****RRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*RRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiiiiiiiiRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiLiiiiiiiiiiiRRRRRRR",
+  "RRRRRRRRRRR*****RRRRRRRRRL*iiiiiiiiiLiiiiiiiRRRRRR",
+  "RRRRRR**************i***LRiiiiiiiiiiiiiiiiiiRRRRRR",
+  "RRRRRR***L**********i*****iiiiiiLiiiiiiiiiiiRRRRRR",
+  "RRRRRR*L************i****RiiiiiiiiiiiiiiiiiiRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRiiiiiiiiiiiiiiiiRRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRRiiiiiiiiiiiiiiRRRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRR********RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR************RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR**L***********RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRR***************RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR**********L**RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRR***********RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRReeeeeeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 12,
+   "y": 34
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "flag": "glitterway.warm.gap"
+   },
+   "kind": "water",
+   "at": [
+    [
+     10,
+     22,
+     15,
+     24
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "glitterway.warm.gap"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     20,
+     16,
+     20,
+     16
+    ],
+    [
+     20,
+     17,
+     20,
+     17
+    ],
+    [
+     20,
+     18,
+     20,
+     18
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "glitterway.warm.bend"
+   },
+   "kind": "water",
+   "at": [
+    [
+     26,
+     16,
+     26,
+     16
+    ],
+    [
+     37,
+     20,
+     37,
+     20
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "glitterway.warm.bend"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     39,
+     13,
+     39,
+     13
+    ],
+    [
+     40,
+     19,
+     40,
+     19
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "glitterway.warm.lake"
+   },
+   "kind": "water",
+   "at": [
+    [
+     11,
+     2,
+     29,
+     2
+    ],
+    [
+     11,
+     3,
+     18,
+     8
+    ],
+    [
+     22,
+     3,
+     30,
+     7
+    ],
+    [
+     19,
+     5,
+     21,
+     8
+    ],
+    [
+     22,
+     8,
+     29,
+     8
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "flag": "glitterway.warm.lake"
+   },
+   "kind": "water",
+   "at": [
+    [
+     10,
+     5,
+     10,
+     5
+    ]
+   ],
+   "look": "water"
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "glitterway.done"
+   },
+   "text": "Old Creaker is safe. Slide about as much as you like. The way back to camp is south."
+  },
+  {
+   "when": {
+    "flag": "glitterway.warm.gap",
+    "not": "glitterway.curtain"
+   },
+   "text": "Water in the way. Is there a way to freeze it?",
+   "at": [
+    9,
+    29
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.curtain"
+   },
+   "text": "The pool is frozen. Slide across!",
+   "at": [
+    12,
+    20
+   ]
+  },
+  {
+   "when": {
+    "not": [
+     "glitterway.beetles",
+     "glitterway.warm.gap"
+    ]
+   },
+   "text": "An ice pillar blocks the path. Warm it up!",
+   "at": [
+    10,
+    17
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.beetles"
+   },
+   "text": "Go east, and find a way across the bend. The wheel changes the ice.",
+   "at": [
+    40,
+    12
+   ]
+  },
+  {
+   "when": {
+    "flag": "glitterway.warm.lake",
+    "not": "glitterway.paddle"
+   },
+   "text": "The man on the island has the paddle. How could Lee reach him?",
+   "at": [
+    33,
+    3
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.paddle"
+   },
+   "text": "The lake is frozen. Slide to the island.",
+   "at": [
+    20,
+    4
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.warm.lake"
+   },
+   "text": "Got the paddle. Now the floe needs open water.",
+   "at": [
+    33,
+    3
+   ]
+  },
+  {
+   "text": "Ride the floe across, and go on up.",
+   "at": [
+    5,
+    2
+   ]
+  }
+ ],
+ "lift": 1.4
+}

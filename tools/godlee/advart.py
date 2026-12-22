@@ -31,7 +31,7 @@ def litter(im, raw, A, PX, art):
             if r.random() < (.55 if edge else .10):
                 X, Y = x + r.uniform(.15, .85), y + r.uniform(.2, .8)
                 for _ in range(int(r.integers(1, 6 if edge else 3))): pebble(X + r.normal(0, .22), Y + r.normal(0, .14), r.uniform(.03, .10 if edge else .06))
-            if k == "sand" and r.random() < .10:  # a shell
+            if k == "sand" and art.get("shells", True) and r.random() < .10:  # a shell
                 px, py = at(x + r.uniform(.2, .8), y + r.uniform(.2, .8)); z = PX * r.uniform(.06, .09); c = ((250, 226, 206), (244, 196, 186), (236, 214, 170))[int(r.integers(3))]; q.pieslice((px - z, py - z, px + z, py + z), 200, 340, fill=c, outline=(150, 110, 90)); [q.line((px, py, px + math.cos(g) * z, py + math.sin(g) * z), fill=(170, 124, 104)) for g in (3.9, 4.3, 4.71, 5.1, 5.5)]
             if k != "sand" and r.random() < .05:  # a crack
                 px, py = at(x + r.uniform(.2, .8), y + r.uniform(.2, .8)); g = r.uniform(0, 6.3); pts = [(px, py)]
@@ -62,12 +62,14 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     """im: the quilted ground so far. art: face, top (colours of the walls), tall (how high they stand, in tiles), open (True
     outdoors: the rock's top stays in daylight), bed (colour of the floor the water covers), wet, ledges, decals."""
     th, tw = len(raw), len(raw[0]); a = np.asarray(litter(im, raw, A, PX, art)).astype(np.float32).copy(); H, W = a.shape[:2]; r = np.random.default_rng(8); turf = a.copy() if turf is None else turf
+    if art.get("turfgrade"): c, t, mul = art["turfgrade"]; turf = (turf * (1 - t) + np.array(c, np.float32) * turf.mean(-1, keepdims=True) / turf.mean() * t) * mul  # this place's own colour of clifftop
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx + .5) / PX - A, (yy + .5) / PX - A; wob = wobble(X, Y) * (0 if art.get("plumb") else 1)  # plumb: built by people, so every edge is straight
     def field(fn):  # how far inside a set of tiles each pixel is, with the same rounded, wandering edge as the game's own water
         g = np.array([[1. if fn(min(max(x, 0), tw - 1), min(max(y, 0), th - 1)) else 0. for x in range(-A - 1, tw + A + 1)] for y in range(-A - 1, th + A + 1)], np.float32)
         return ndi.map_coordinates(g, [Y - .5 + A + 1, X - .5 + A + 1], order=1, mode="nearest") + wob - .5
     def cover(boxes): s = {(x, y) for x0, y0, x1, y1 in boxes for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; return field(lambda x, y: (x, y) in s or raw[y][x] in ROCK)
     wall = field(lambda x, y: raw[y][x] in ROCK) > 0; tex = np.tile(rock, (H // rock.shape[0] + 1, W // rock.shape[1] + 1, 1))[:H, :W].mean(-1, keepdims=True); tex = tex / tex.mean()
+    if art.get("cap"): lum = rock.mean(-1); lum = lum / ndi.gaussian_filter(lum, PX * .2, mode="wrap"); tex = np.tile(lum, (H // rock.shape[0] + 1, W // rock.shape[1] + 1))[:H, :W, None]  # only the cracks: the patches' own light and dark makes a tartan on a coloured cliff
     small = lambda s, k=1.: np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), s).astype(np.float32)).resize((W, H), Image.BICUBIC))
     streaks = lambda p: np.stack([np.interp((X * p[1] + Y * p[2] + .5 * big) % len(p[0]), np.arange(len(p[0]) + 1), [c[i] for c in p[0]] + [p[0][0][i]]) for i in range(3)], -1).astype(np.float32)
     grain = small((1.2, 1.2)); grain = grain / grain.std(); big = small((7, 7)); big = big / big.std()
@@ -129,11 +131,14 @@ def cave(im, raw, art, A, PX, rock, turf=None):
             for s_ in (-q, q): mv = np.roll(below, s_, 1); mv[:, : max(0, s_)] = 1e6; mv[:, W + min(0, s_):] = 1e6; low = np.minimum(low, mv + (q / PX) ** 2 * 1.5 * PX)
         below = np.where(wall, low, below)
     tall = art.get("tall", 1.7) * PX * (1 + (0 if art.get("plumb") else .07) * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
+    if art.get("cap") and not art.get("plumb"): face &= blur(face.astype(np.float32), PX * .34) > .46  # no dead straight cuts where a wall ends
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
-    fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
-    if art.get("crag"):  # weathered rock: lumps and hollows of every size, no stripes
+    fcol = np.array(art["face"], np.float32)
+    for (x0, y0, x1, y1), c in art.get("faces", []): m = np.clip(np.minimum(np.minimum(X - x0, x1 - X), np.minimum(Y - y0, y1 - Y)) / .5 + .12 * big, 0, 1)[..., None]; fcol = fcol * (1 - m) + np.array(c, np.float32) * m  # a stretch of the wall made of something else
+    fc = fcol * tex ** .8 * (.50 + .62 * t + (.0 if art.get("cap") else .055) * streak + (.018 if art.get("cap") else .07) * np.sin(below / PX * 13 + big * 1.6) + (.06 * big if art.get("cap") else 0))[..., None]
+    if art.get("crag") and not art.get("cap"):  # weathered rock: lumps and hollows of every size, no stripes
         sm = lambda s_, seed: np.array(Image.fromarray(ndi.gaussian_filter(np.random.default_rng(seed).standard_normal((H // 8, W // 8)), s_).astype(np.float32)).resize((W, H), Image.BICUBIC)); n = [q / q.std() for q in (sm((1.1, .8), 21), sm((2.6, 1.8), 22), sm((5, 6), 23))]
-        fc = np.array(art["face"], np.float32) * tex ** .7 * (.52 + .60 * t + .05 * n[0] + .07 * n[1] + .06 * n[2])[..., None]
+        fc = fcol * tex ** .7 * (.52 + .60 * t + .05 * n[0] + .07 * n[1] + .06 * n[2])[..., None]
     if art.get("arches"):  # a wall of the house: pointed niches in a row, and a band of tiles along the top. [niche, band, band's stars, how wide a niche is]
         nc, bc, st, z, *glint = art["arches"]; u = np.abs((X / z) % 1 - .5) * 2; top_ = .70 - .30 * np.clip(u / .62, 0, 1) ** 2.2; niche = (u < .62) & (t < top_) & (t > .04); edge_ = (np.abs(u - .62) < .05) & (t < .40) | (np.abs(t - top_) < .035) & (u < .64)
         fc = np.where(niche[..., None], np.array(nc, np.float32) * (.62 + .5 * t + .10 * u)[..., None], fc)
@@ -145,7 +150,10 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     if art.get("bands"): fc = fc * .45 + streaks([art["bands"][0], .15, 1.7]) * tex ** .8 * (.45 + .5 * t)[..., None] * .55
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
-    tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
+    if art.get("cap"):  # outdoors, high ground under snow: soft drifts in the colour of the light, with blue in the hollows
+        drift = small((11, 16)); drift = drift / drift.std(); fine = small((2.4, 5)); fine = fine / fine.std(); hollow = np.clip(-drift * .5 - .1, 0, 1)[..., None] * .30; cap = np.array(art["top"], np.float32) * (1 + .035 * drift + .012 * fine)[..., None]; cap = cap * (1 - hollow) + cap * np.array(art["cap"], np.float32) / 255 * hollow
+        near_edge = np.exp(-np.maximum(0, dist) * 1.6)[..., None]; cap = cap * (1 + .05 * near_edge); k = np.clip(dist / .55, 0, 1)[..., None]; bank = np.array(art["cap"], np.float32) * .86; cap = bank + (cap - bank) * k ** .8; cap = np.where((np.abs(dist - .5) < .07)[..., None], np.minimum(255, cap * 1.12 + 10), cap)  # a snow bank all round: blue in its own shade, white along the top
+    tp = cap if art.get("cap") else turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
     if art.get("lift"):  # the high ground Lee can't reach: rougher, and washed towards its own colour, with a dark drop where it falls away below him
         tp = tp * (1 - .46) + np.array(art["top"], np.float32) * tex ** 1.2 * (1 + .09 * grain[..., None]) * .46; drop = np.clip(1 - above / (PX * .34), 0, 1); tp = tp * (1 - .58 * drop[..., None])
     if sea_: tp = tp * (1 - beach_ * .9) + np.array((66, 64, 70), np.float32) * (1 + .12 * grain[..., None]) * beach_ * .9
@@ -559,11 +567,6 @@ def wreck(im, d, k, arg="dry"):  # the Saucy Sprat, on her side in the mud. "sun
 # a place's own pictures live beside it, in advart_<id>.py
 import glob, importlib, os  # noqa: E402
 sys.modules.setdefault("advart", sys.modules[__name__])
-for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
-
-
-import glob, importlib  # noqa: E402  (each place's own things: advart_<id>.py, found by its name)
-if __name__ == "__main__": sys.modules["advart"] = sys.modules["__main__"]
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
 
 

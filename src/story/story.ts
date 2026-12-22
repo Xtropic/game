@@ -80,11 +80,13 @@ export type Step =
   /** The camera slides over to a tile for a moment, so Lee sees what he has just done, and comes back. */
   | { look: { x: number; y: number; secs?: number; /** stays there while the talking goes on, until the next look or the end of the scene */ stay?: boolean } }
   /** An actor (a mine cart) runs along a list of tiles, with Lee aboard, or by itself (solo). It doesn't stay there: set the flag that says where it is now straight after. */
-  | { ride: { who: string; path: [number, number][]; solo?: boolean; /** drifting or swimming, not on wheels: slow and quiet */ float?: boolean; /** where the track has a gap: the cart flies from one tile of the path to another (their places in the list) */ jump?: [number, number] } };
+  | { ride: { who: string; path: [number, number][]; solo?: boolean; /** drifting or swimming, not on wheels: slow and quiet */ float?: boolean; /** somebody walking: slower still, and no sound */ soft?: boolean; /** where the track has a gap: the cart flies from one tile of the path to another (their places in the list) */ jump?: [number, number] } };
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
-export interface Actor { id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; }
+export interface Actor { /** something he stands on top of while it carries him (an ice floe): how many pixels above its foot */ deck?: number; id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; /** God Lee: where they come hopping from when they turn up (a chase). */ from?: [number, number];
+  /** Runs away from the hero inside this box (x0, y0, x1, y1), and stops for breath now and then. Caught by touching it: then it talks. */
+  flee?: [number, number, number, number]; }
 export interface StepTrigger { map: string; at: [number, number]; when?: Cond; do: Step[]; }
 export interface Zone { map: string; area: [number, number, number, number]; when?: Cond; do: Step[]; }
 export interface Look { map?: string; tile: string; when?: Cond; do: Step[]; }
@@ -175,7 +177,7 @@ export interface StoryHost {
   /** Shows a tile on this map for a moment. */
   lookAt?(x: number, y: number, secs: number, done: () => void, stay?: boolean): void;
   /** Runs an actor along a path of tiles, with the hero aboard unless solo. */
-  roll?(who: string, path: [number, number][], solo: boolean, done: () => void, float?: boolean, jump?: [number, number]): void;
+  roll?(who: string, path: [number, number][], solo: boolean, done: () => void, float?: boolean, jump?: [number, number], soft?: boolean): void;
 }
 
 export class StoryRunner {
@@ -253,7 +255,7 @@ export class StoryRunner {
     if ("look" in st) { if (!this.host.lookAt) return; this.block(); this.host.lookAt(st.look.x, st.look.y, st.look.secs ?? (st.look.stay ? 0.8 : 1.6), this.resume, st.look.stay); return; }
     if ("ride" in st) {
       const { who, path, solo } = st.ride, end = path[path.length - 1];
-      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, st.ride.float, st.ride.jump); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
+      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, st.ride.float, st.ride.jump, st.ride.soft); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
       return;
     }
     if ("hop" in st) { if (st.hop.with) f[`at.${st.hop.with}`] = `${st.hop.x},${st.hop.y}`; if (!this.host.hop) return; this.block(); this.host.hop(st.hop.x, st.hop.y, st.hop.with, this.resume, st.hop.fly, st.hop.how); return; }

@@ -169,7 +169,7 @@ export function train(f: Flags, k: Kith, d: Drill, score: number, attended: bool
   // the words
   const now = kithAttrs(k), g = Object.entries(gains).map(([a]) => `${a[0].toUpperCase()}${a.slice(1)} ${was[a as Attr]} \u2192 ${now[a as Attr]}`).join(", "); // what it was and is now
   const A = `${d.attr[0].toUpperCase()}${d.attr.slice(1)}`;
-  lines.push(`${k.name}: ${grade.name}. ${g ? `Drilled ${g}.` : `${A} stays ${now[d.attr]} this time${grade.points ? "" : ": it learned a little, no more"}.`}`.trim());
+  lines.push(`${k.name}: ${grade.name}. ${g ? `Drilled ${g}.` : `${A} stays ${now[d.attr]} this time${grade.points ? "" : "; it still got some practice in"}.`}`.trim());
   if (capped) lines.push(`${k.name}'s ${capped} is as far as drills can take it. Levels will do the rest.`);
   if (spirits < 30 && grade.points > 0) lines.push(`${k.name}'s spirits are low, and it showed.`);
   if (trait) lines.push(`${k.name} learned a technique: ${trait.replace(/-/g, " ")} (${TRAITS[trait] ?? ""}).`);

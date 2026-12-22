@@ -1,0 +1,230 @@
+{
+ "id": "gl-hs-lamps",
+ "name": "The Red Canyon",
+ "music": "town",
+ "legend": {
+  "%": "sand",
+  "-": "water",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR---RReeRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR---RR%%RRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRR%RRRRRR---RR%%RRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRR%%%%%%%RRRR---RR%%RRRRR",
+  "RRRR%%%%%%%RRRRRRRRRRL%%%%%%L%%%RR---RR%%RRRRR",
+  "RRRR%%%%%%L%%RRRRRRR%%%%L%L%%%%%%R---RR%%RRRRR",
+  "RRRLLLLLLLLLLLRRRRRR%%%%%%%%%%%%%R---RR%%RRRRR",
+  "RRR%%%%%%%%%%%RRRRLLL%%%%%%%%%L%%R---RR%%RRRRR",
+  "RRR%%%%%%%%%%%%-----%%%L%%%%LL%%%----R%%%%RRRR",
+  "RR%L%%%L%L%%%%%-----%%%%%%%%%%%------%%%%%LRRR",
+  "RR%%%%%%%%%%%%%%-------------------RR%%%%%%%RR",
+  "RR%L%%%%%%%%L%%%-------------------R%%%%%%%%RR",
+  "R%%%%%%%%%%%%%%%-------------------R%%%%%%%L%R",
+  "RR%%%%%%%%%%%%%--------------------R%%%%%%%%%R",
+  "RRR%%%%%%%%%%%L--------------------L%%%%%%%L%R",
+  "RRRR%%%%LL%%RRR--------------------%%%%%%%%%%R",
+  "RRRRR%%%%%RRRRR--------------------%%%%%%%%%%R",
+  "RRRRR%%RRRRRRRR--------------------R%%%%%%%%%R",
+  "RRRR%%%%%%RRRRR--------------------R%LL%%LL%%R",
+  "RR%%%%%%%%%RRRR--------------------R%%%%%%%%RR",
+  "R%%%%%%%%%%%R----------------------RRLL%%%LLRR",
+  "R%L%%%%%%%%%R----------------------RR%%%%%%RRR",
+  "R%%%%%%%%L%%R------RRRR%%%%%%%%RRRRRRR%%%%RRRR",
+  "R%%%%%%%%%%RR------R%%%%%%%%%%%%%RRRRRRRRRRRRR",
+  "RR%L%%%%%%LRR------%%%%%%%%%%%%%%RRRRRRRRRRRRR",
+  "RRR%%%%%%%%RR------%%%%%%%%%%%%L%%RRRRRRRRRRRR",
+  "RRRR%%%%%LRRR------%%LLL%L%%%LL%%RRRRRRRRRRRRR",
+  "RRRRR%%RRRRRR------RR%%%%%%%%%%%RRRRRRRRRRRRRR",
+  "RRRRReeRRRRRR------RRRRR%%%%%RRRRRRRRRRRRRRRRR",
+  "RRRRR%%RRRRRR------RRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 27
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "found.hurtle.joan"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     2,
+     12,
+     2,
+     12
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 8,
+   "y": 9,
+   "r": 3.6,
+   "color": 16763000
+  },
+  {
+   "x": 25,
+   "y": 5,
+   "r": 3.6,
+   "color": 16763000
+  },
+  {
+   "x": 24,
+   "y": 26,
+   "r": 3.6,
+   "color": 16763000
+  },
+  {
+   "x": 12,
+   "y": 11,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 23,
+   "y": 8,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "r": 2.4,
+   "color": 16764784
+  },
+  {
+   "x": 29,
+   "y": 4,
+   "r": 2.4,
+   "color": 16764784
+  },
+  {
+   "x": 31,
+   "y": 7,
+   "r": 2.4,
+   "color": 16764784
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "hurtle.grand"
+   },
+   "text": "Hold on to your hat! Press {confirm} to ring the bell!"
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.la.c": 3
+    }
+   },
+   "text": "You're across! Follow the path up.",
+   "at": [
+    39,
+    1
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.la.c": 2
+    }
+   },
+   "text": "The old ponies' stop. Have a look round, then ride back.",
+   "at": [
+    25,
+    21
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.la.q"
+    ],
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.la.c": 1
+    }
+   },
+   "text": "The far points are set. Ride back to the start.",
+   "at": [
+    20,
+    7
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.la.c": 1
+    }
+   },
+   "text": "The far points lever is in here. Pull it!",
+   "at": [
+    23,
+    8
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.la.p",
+     "hurtle.la.q"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Both points are set for straight on. Ride the cart!",
+   "at": [
+    14,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.la.q"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Now pull the near lever too, so the cart goes straight on.",
+   "at": [
+    12,
+    11
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done"
+   },
+   "text": "Ride the cart, and see where the track goes.",
+   "at": [
+    14,
+    14
+   ]
+  }
+ ],
+ "resets": [
+  "hurtle.la.p",
+  "hurtle.la.q",
+  "hurtle.la.c"
+ ]
+}

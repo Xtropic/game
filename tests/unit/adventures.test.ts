@@ -3,7 +3,7 @@
 // game's own collision, conditions and scripts; only the pictures and the fights (which can be tried again) are left out.
 import { describe, expect, it } from "vitest";
 import { StoryRunner, holds, type Cond, type Flags, type Actor, type Hazard, type Step, type StepTrigger, type Story, type StoryHost, type Value, type Zone } from "../../src/story/story";
-import { aimNow, distances, placed, pushTo, resetPlace, slideFrom, slippery, statesOn } from "../../src/world/adventure";
+import { aimNow, distances, placed, pushTo, resetPlace, slideFrom, slideTo, slippery, statesOn } from "../../src/world/adventure";
 import { MAPS } from "../../src/world/content";
 import { WorldMap } from "../../src/world/map";
 import { ADVENTURES } from "../../src/edition/cities";
@@ -60,7 +60,7 @@ const remembered = new Map<Step[], { asks: string[]; was: Map<string, Omit<Next,
 /** Everything a script could do, one result for each way of answering. Remembered by the flags it asks about. */
 function outcomes(steps: Step[], from: Now): Omit<Next, "why">[] {
   let m = remembered.get(steps); if (!m) { m = { asks: [...asked(steps), ...(JSON.stringify(steps).includes('"goto"') ? pushers : [])], was: new Map() }; remembered.set(steps, m); }
-  const k = m.asks.map((f) => String(from.flags[f] ?? "")).join("|"); let was = m.was.get(k);
+  const k = `${from.flags.stage}|` + m.asks.map((f) => String(from.flags[f] ?? "")).join("|"); let was = m.was.get(k);
   if (!was) {
     was = []; const todo: number[][] = [[]], me: Now = { ...from, x: -1, y: -1 }; // -1: wherever he was
     while (todo.length) { const a = todo.pop()!, r = run(steps, me, a); if (r.asked >= 0) for (let i = 0; i < r.asked; i++) todo.push([...a, i]); else was.push(r.to); }
@@ -93,6 +93,7 @@ const DIRS = [[0, 1], [0, -1], [1, 0], [-1, 0]] as const;
 /** Everywhere he can walk from here without anything happening, and everything that could happen next. */
 function spot(n: Now): Spot {
   const l = local(n), p = place(n.map), W = p.map.width, H = p.map.height, me0 = n.y * W + n.x, known = l.at.get(me0); if (known) return known;
+  p.map.apply(statesOn(MAPS[n.map], n)); const into = new Map<number, number[]>(), icy = (x: number, y: number): boolean => p.map.kindAt(x, y) === "ice", full = (x: number, y: number): boolean => !!l.solid[y * W + x]; let ice = false;
   const seen = new Uint8Array(W * H), todo = [me0], next: Next[] = [], quiet: number[] = [], links: [number, number][] = []; let low = 1e9, size = 0;
   const changes = (r: Omit<Next, "why">, x: number, y: number): boolean => r.map !== n.map || r.x !== x || r.y !== y || Object.entries(r.set).some(([f, v]) => (n.flags[f] || undefined) !== (v || undefined));
   const could = (steps: Step[], x: number, y: number, why: string, over?: Flags): boolean => { let any = false; for (const r of outcomes(steps, { ...n, x, y, flags: over ? { ...n.flags, ...over } : n.flags })) { if (over) r.set = { ...over, ...r.set }; if (changes(r, x, y)) { any = true; next.push({ ...r, why }); } } return any; };
@@ -103,6 +104,10 @@ function spot(n: Now): Spot {
     if (went) continue;
     quiet.push(t); if (t < low) low = t;
     for (const [dx, dy] of DIRS) {
+      if (!p.slip.size) { // tiles of ice (and none of the slippery ground below)
+        const slides = icy(x, y) || icy(x + dx, y + dy), to = slides ? slideTo(p.map, full, x, y, dx, dy) : [x + dx, y + dy], u = to[1] * W + to[0]; ice ||= slides;
+        if (to[0] < 0 || to[1] < 0 || to[0] >= W || to[1] >= H || u === t) continue; todo.push(u); if (!into.get(u)?.push(t)) into.set(u, [t]); continue;
+      }
       let a = x + dx, b = y + dy; if (a < 0 || b < 0 || a >= W || b >= H || l.solid[b * W + a]) continue;
       if (p.slip.size) [a, b] = slideFrom(p.slip, (q, r) => q >= 0 && r >= 0 && q < W && r < H && !l.solid[r * W + q], (q, r) => ["exit", "door"].includes(p.map.kindAt(q, r) ?? "") || !!p.steps.get(key(q, r))?.some((s) => holds(s.when, n)), a, b, dx, dy);
       if (p.slip.size) links.push([t, b * W + a]); todo.push(b * W + a);
@@ -112,6 +117,9 @@ function spot(n: Now): Spot {
     const back = new Map<number, number[]>(); for (const [a, b] of links) back.set(b, [...(back.get(b) ?? []), a]); const home = new Set([me0]), q = [me0]; while (q.length) for (const a of back.get(q.pop()!) ?? []) if (!home.has(a)) { home.add(a); q.push(a); }
     for (const t of quiet) if (!home.has(t)) oneWay.add(`${n.map} ${t % W},${(t / W) | 0}`);
   }
+  // sliding is one way: this spot is only the tiles he can get back here from; anywhere else he slides to is a spot of its own
+  let home = quiet; if (ice) { const back = new Set([me0]), q = [me0], still = new Set(quiet); while (q.length) for (const u of into.get(q.pop()!) ?? []) if (still.has(u) && !back.has(u)) { back.add(u); q.push(u); }
+    home = quiet.filter((t) => back.has(t)); low = Math.min(me0, ...home); for (const t of quiet) if (!back.has(t)) next.push({ map: n.map, x: t % W, y: (t / W) | 0, set: {}, why: `slide ${t % W},${(t / W) | 0}` }); }
   const near: string[] = [];
   for (const h of p.hazards) if (h.fail && holds(h.when, n)) could(h.fail, n.x, n.y, "caught by the water");
   for (const a of l.here) {
@@ -119,17 +127,17 @@ function spot(n: Now): Spot {
     near.push(a.id); if (a.talk) could(a.talk, by[0][0], by[0][1], a.id);
     if (a.push && !n.flags[`set.${a.id}`]) for (const [x, y, dx, dy] of by) {
       p.map.apply(statesOn(MAPS[n.map], n)); const to = pushTo(p.map, (q, r) => l.here.some((b) => b.id !== a.id && b.x === q && b.y === r), a.x, a.y, dx, dy);
-      if (to) could(a.push, x + dx, y + dy, `push ${a.id} ${dx},${dy}`, { [`at.${a.id}`]: to.join() });
+      const alone = icy(a.x + dx, a.y + dy); if (to) could(a.push, alone ? x : x + dx, alone ? y : y + dy, `push ${a.id} ${dx},${dy}`, { [`at.${a.id}`]: to.join() });
     }
   }
-  const out: Spot = { low: low === 1e9 ? me0 : low, next, near, size }; for (const t of quiet) l.at.set(t, out); l.at.set(me0, out); return out;
+  const out: Spot = { low: low === 1e9 ? me0 : low, next, near, size }; for (const t of home) l.at.set(t, out); l.at.set(me0, out); return out;
 }
 
 /** Everything he can do on a map that only matters while he is there (shoving a crate about, turning the wheel, losing a plank),
  *  worked out once for each way the rest can be. leads: what it can all lead to; ends: for each corner of it he could work himself
  *  into and not get back from, which of those are still open to him (so he must be able to finish from one of them). */
 interface Room { leads: Next[]; ends: { open: number[]; how: string }[]; plan: Plan }
-interface Node { n: Now; to: number[]; leads: number[]; from: number; why: string }
+interface Node { n: Now; to: number[]; leads: number[]; from: number; why: string; /** where he is if he saves here and loads: what is put right on the way in is put right round him */ loaded: number }
 interface Plan { ids: Map<string, number>; nodes: Node[]; leads: Next[]; leadIds: Map<string, number>; near: Set<string>; got: Set<string>; nohint: string[] }
 /** What is put right each time he comes in: pushed things, fallen planks. */
 const mended = (m: string): string[] => [...(MAPS[m].resets ?? []), ...place(m).actors.filter((a) => a.push).map((a) => `at.${a.id}`)];
@@ -138,7 +146,7 @@ function room(n0: Now, mild: (f: string) => boolean, care: Set<string>): Room {
   const asks = place(n0.map).asks, name = (m: Now): string => `${localKey(m)}|${spot(m).low}`, k0 = name(n0), known = rooms.get(k0); if (known) return known;
   const steady = n0.map + "|" + asks.filter((f) => !mild(f)).map((f) => String(n0.flags[f] || "")).join("|"), loose = asks.filter((f) => mild(f) && care.has(f));
   let P = plans.get(steady); if (!P) { P = { ids: new Map(), nodes: [], leads: [], leadIds: new Map(), near: new Set(), got: new Set(), nohint: [] }; plans.set(steady, P); }
-  const { ids, nodes, leads, leadIds, near, got, nohint } = P, add = (m: Now, from: number, why: string): number => { const k = name(m); let j = ids.get(k); if (j === undefined) { j = nodes.length; ids.set(k, j); nodes.push({ n: m, to: [], leads: [], from, why }); } return j; };
+  const { ids, nodes, leads, leadIds, near, got, nohint } = P, add = (m: Now, from: number, why: string): number => { const k = name(m); let j = ids.get(k); if (j === undefined) { j = nodes.length; ids.set(k, j); nodes.push({ n: m, to: [], leads: [], from, why, loaded: -1 }); } return j; };
   const first = nodes.length, root = add(n0, -1, "");
   for (let i = first; i < nodes.length; i++) {
     if (nodes.length > 60000) throw new Error(`${n0.map}: too many ways to push things about; make the space smaller`);
@@ -158,9 +166,10 @@ function room(n0: Now, mild: (f: string) => boolean, care: Set<string>): Room {
     me.to = [...tos]; me.leads = [...outs];
   }
   // the corners he can't come back from: groups of situations that lead only to one another (Tarjan's way of finding them)
-  const num = new Int32Array(nodes.length).fill(-1), low = new Int32Array(nodes.length), group = new Int32Array(nodes.length).fill(-1), stack: number[] = [], ends: Room["ends"] = [], open = new Set<number>(), work: [number, number][] = [[root, 0]]; let count = 0, groups = 0;
-  while (work.length) {
-    const w = work[work.length - 1], v = w[0], to = nodes[v].to; if (num[v] < 0) { num[v] = low[v] = count++; stack.push(v); for (const l of nodes[v].leads) open.add(l); }
+  const num = new Int32Array(nodes.length).fill(-1), low = new Int32Array(nodes.length), group = new Int32Array(nodes.length).fill(-1), stack: number[] = [], ends: Room["ends"] = [], open = new Set<number>(), work: [number, number][] = [[root, 0]], loads: number[] = []; let count = 0, groups = 0;
+  while (work.length || loads.length) { // loading is somewhere he can end up, but never counts as a way out of trouble
+    if (!work.length) { const v = loads.pop()!; if (num[v] < 0) work.push([v, 0]); continue; }
+    const w = work[work.length - 1], v = w[0], to = nodes[v].to; if (num[v] < 0) { num[v] = low[v] = count++; stack.push(v); for (const l of nodes[v].leads) open.add(l); if (nodes[v].loaded >= 0) loads.push(nodes[v].loaded); }
     if (w[1] < to.length) { const u = to[w[1]++]; if (num[u] < 0) work.push([u, 0]); else if (group[u] < 0) low[v] = Math.min(low[v], num[u]); continue; }
     work.pop(); if (work.length) { const u = work[work.length - 1][0]; low[u] = Math.min(low[u], low[v]); }
     if (low[v] !== num[v]) continue;
@@ -181,6 +190,7 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
     expect(A.maps.reduce((n, m) => n + MAPS[m].rows.length * MAPS[m].rows[0].length, 0) / 144).toBeGreaterThanOrEqual(25);
     for (const h of A.hats) expect(HATS.some((x) => x.id === h.id)).toBe(true); expect(ways.length).toBeGreaterThan(0);
   });
+  it("is shut until the story gets there", () => { for (const w of A.opens ? ways : []) for (const stage of [`g${Number(A.opens!.slice(1)) - 1}`, "g21"]) for (const r of outcomes(w.do, { map: w.map, x: w.at[0], y: w.at[1], flags: { ...A.first, stage } })) expect(mine(r.map), `open at ${stage}`).toBe(false); });
   it.each([["the day it opens", A.first], ["years later, with a lighthouse of his own", { ...A.first, stage: "g110", glStar: true, glKind: true, "chair.nan": true }]] as [string, Flags][])("can be finished, and can never trap him, whatever he does (%s)", async (_w, first) => {
     const inStates = asked(parts.states), quiet = new Set(A.quiet), care = new Set<string>();
     for (const m of A.maps) for (const f of place(m).asks) if (!quiet.has(f) && (!/^(found|hat)\./.test(f) || inStates.has(f))) care.add(f);
@@ -228,7 +238,7 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
   it("every fight can be won early on with poor timing on Story, and with good timing on Normal", () => {
     const mineB = Object.values(battles).filter((b) => b.id.startsWith(`gl-adv-${A.id}-`)); expect(mineB.length).toBeGreaterThanOrEqual(8); expect(mineB.length).toBeLessThanOrEqual(12);
     for (const def of mineB.filter((b) => !b.id.endsWith("-late"))) for (const seed of [1, 2, 3, 4, 5, 6]) for (const [grade, diff] of [["none", 0], ["good", 1]] as const) {
-      const rng = seeded(seed), s = createBattle(def, skills as unknown as SkillBook, rng); s.spark = { stage: 0, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; setDifficulty(s, diff);
+      const rng = seeded(seed), s = createBattle(def, skills as unknown as SkillBook, rng, A.opens ? { rhea: 6 } : {}); s.spark = { stage: 0, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; setDifficulty(s, diff);
       for (let i = 0; i < 500 && s.phase !== "won" && s.phase !== "lost"; i++) {
         if (s.phase === "ally") { const u = acting(s)!, c = autoChoice(s, skills as unknown as SkillBook, u)!; act(s, skills as unknown as SkillBook, u.id, c.skill, c.target, [grade, grade, grade], rng); }
         else if (s.phase === "foe") { for (const f of foeQueue(s)) { if (s.phase !== "foe") break; foeAct(s, skills as unknown as SkillBook, f.id, "none", rng); } endRound(s, skills as unknown as SkillBook, rng); }

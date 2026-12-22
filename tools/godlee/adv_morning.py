@@ -71,7 +71,7 @@ def build(A):
     A.find("roofcoins", RF, 44, 18, ["*Coins in the gutter. The wind has polished them till they shine."], 25)
     A.thing("tower", RF, 18, 12, "A wind tower", ["*Cool air breathes out of the bottom of it. Charlee parks himself in the way, and his ears blow back.", "L:It's a wind-catcher. The slots at the top grab the breeze and send it down into the house. It's hundreds of years older than an electric fan, and it never needs plugging in."])
     A.patch(GD, {(27, 11): "cobble"})
-    A.thing("note", GD, 13, 16, "A note on a post", ["*A long strip of indigo cloth, tied to a post by the garden path, with writing on it.", "*\"TO THE SMALL ONE WHO ASKS QUESTIONS. THE CARAVAN ROAD USED TO HAVE A LIGHT ON IT, BRIGHTER THAN ANY STAR. NOW IT'S DARK, AND I STEER BY GUESSING. I DON'T LIKE GUESSING.\"",
+    A.thing("note", GD, 13, 15, "A note on a post", ["*A long strip of indigo cloth, tied to a post by the garden path, with writing on it.", "*\"TO THE SMALL ONE WHO ASKS QUESTIONS. THE CARAVAN ROAD USED TO HAVE A LIGHT ON IT, BRIGHTER THAN ANY STAR. NOW IT'S DARK, AND I STEER BY GUESSING. I DON'T LIKE GUESSING.\"",
         "*\"THERE'S A HOUSE BEYOND THIS GARDEN. TURN RIGHT AT THE FOUNTAIN, OUT BY THE EAST GATE, AND LOOK FOR A WOMAN WITH A SPADE AND A TEAPOT. GO SLOWLY. SPEEDY AZAR.\"", "L:That's me! I'm the small one who asks questions. ...Am I small?", "*Charlee looks the other way.", sett(**{F("sent"): True}), toast("New: a dark house in the dunes. Turn right at the fountain, and out by the east gate.")], look="mm-post", when={"stage": OPEN, "not": Q(1)})
     ask = [iff({"flag": F("sent")}, A.lines(M, ["Peace on you, and mind the dome. You're Lee. Azar said you'd come. She said, \"He's small, he asks questions, and he fixed a boiler.\""]), A.lines(M, ["Peace on you, and mind the dome. You aren't from the town. They never come before Thursday."])), "L:What is this place?", "The House of a Thousand Mornings. You're standing on its roof. The rest is underneath you.",
            "My family has looked after it for eight hundred years. One sunbeam comes in up here. Mirrors pass it on, room to room to room, and out through the top of the great hall, down the caravan road. Travellers steered by it. They called it the second sunrise.",
@@ -244,4 +244,4 @@ def build(A):
     A.goal(F("done"), quiet=[F("kitten"), F("mirror"), F("still"), F("been"), F("parv"), F("sent"), F("bells"), F("stir")], first={"stage": "g61", "glStar": True, "glKind": True, "chair.nan": True})
 
 
-JOIN = [dict(mid=GD, ways=[(26.5, 10.95, 27.75, 11.95, (20, 11.15, 23, 11.8)), (29.2, 8.3, 35, 9.8, (17, 19.6, 23, 20.6))], src=(13.2, 19.2, 14.8, 21.6), soft=.22, things=[("made/dome:36b2b8", 31.1, 13.4, 3.4)])]
+JOIN = [dict(mid=GD, ways=[(26.3, 10.9, 28.3, 11.95, (20, 10.3, 24, 11.5)), (29.2, 8.3, 35, 9.8, (17, 19.6, 23, 20.6))], src=(13.2, 19.2, 14.8, 21.6), soft=.22, things=[("made/housesign", 28.6, 8.2, 2.3), ("made/dome:36b2b8", 31.1, 13.4, 3.4)])]

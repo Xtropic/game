@@ -1,0 +1,300 @@
+{
+ "id": "gl-hd-pipes",
+ "name": "The Pipe Peaks",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "~": "cloud"
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RRReeRRR~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RRRooRRR~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RRRooRRR~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RRRooRRR~~~",
+  "~RRRRRRRRRRRRRRRRRRRRR~RRRRRRRRRRRRRooRRRRRR",
+  "~RRRRRRRRRRRRRRRRRRRRR~RRRRRRRRRRRRRooRRRRRR",
+  "~RRRRRRRRRRRRRRRRRRRRR~RRRRRRRRRRRRRooRRRRRR",
+  "~RRRRRRRRRRRRRRRRRRRRR~RRRRRRRRRRRRRooRRRRRR",
+  "~RRRoooooooooLooooo~~~~~~~ooooLLoooooooooRRR",
+  "~RRRooooooooooooooo~~~~~~~oooooooooooooooRRR",
+  "~RRRooooooooooooooo~~~~~~~oooooooooooooooRRR",
+  "~RRRooooooooLoooLoo~~~~~~~ooLLoLoooooooooRRR",
+  "~R~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
+  "~R~~~~~~~~~~~~~~~~~oooooo~~~~~~~~~~~~~~~~~RR",
+  "~R~~~~~~~~~~~~~~~~~oooooo~~~~~~~~~~~~~~~~~R~",
+  "~R~~~~~~~~~~~~~~~~~oooLoo~~~~~~~~~~~~~~~~~R~",
+  "~R~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~R~",
+  "~RRRooooooooooooooooooooooooooooooooooooRRR~",
+  "~RRRooooLLooooooooooooooooLLoooooLLoooooRRR~",
+  "~RRRRRRRRoooooooooooooooooooooooRRRRRRRRRRR~",
+  "~RRRRRRRooooooooooooooLooooooooooRRRRRRRRRR~",
+  "~~~~RRRoooooLoooooooooooooooooooooRRR~~~~~~~",
+  "~~~~RRRoooooooooooooooooooooooooooRRR~~~~~~~",
+  "~~~~RRRRooooooooooooooooooooooLooRRRR~~~~~~~",
+  "~~~~RRRRRRooooooooooooooooooooooRRRRR~~~~~~~",
+  "~~~~~RRRRRRRRooRRRRooooooooooRRRRRRR~~~~~~~~",
+  "~~~~~~~RRRRooooRRRRRRooRRRRRRRRRRRR~~~~~~~~~",
+  "~~~~~~~RRRoooooooRRRRooRRRRRRRRR~~~~~~~~~~~~",
+  "~~~~~~~RRRRoooooRRRRRooRRR~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~RRRRRRRRRRRRRReeRRR~~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 21,
+   "y": 27
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": [
+     "humdrum.mill",
+     "humdrum.wedge"
+    ]
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     36,
+     6,
+     37,
+     6
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "found.humdrum.pipenookway"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     13,
+     25,
+     14,
+     25
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 21,
+   "y": 27,
+   "r": 3.4,
+   "color": 13624575
+  },
+  {
+   "x": 8,
+   "y": 14,
+   "r": 3,
+   "color": 11061480
+  },
+  {
+   "x": 33,
+   "y": 14,
+   "r": 3,
+   "color": 11061480
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "r": 3.4,
+   "color": 16762992
+  },
+  {
+   "x": 22,
+   "y": 20,
+   "r": 3.4,
+   "color": 16762992
+  },
+  {
+   "x": 31,
+   "y": 8,
+   "r": 3.6,
+   "color": 16767120
+  },
+  {
+   "x": 37,
+   "y": 9,
+   "r": 2.6,
+   "color": 16762992
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "r": 4,
+   "color": 14192736
+  },
+  {
+   "x": 16,
+   "y": 11,
+   "r": 2.2,
+   "color": 15773792
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
+  {
+   "when": {
+    "flag": "humdrum.mill",
+    "not": "humdrum.wedge"
+   },
+   "text": "The windmill is turning and the gate is up! Ride the wind across to the right.",
+   "at": [
+    18,
+    9
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "humdrum.nw",
+     "humdrum.v1"
+    ],
+    "not": "humdrum.wedge"
+   },
+   "text": "Turn the second arrow, so the wind blows at the windmill.",
+   "at": [
+    13,
+    9
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.v1",
+    "not": "humdrum.wedge"
+   },
+   "text": "Now the wind blows on the left. Stand in it, and let it carry him over.",
+   "at": [
+    9,
+    17
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.flown",
+    "not": "humdrum.wedge"
+   },
+   "text": "The gate needs the windmill, and the windmill needs wind. What does the big arrow do?",
+   "at": [
+    22,
+    21
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.wedge"
+   },
+   "text": "The wind is blowing over the gap on the right. Stand in it, and hold on tight!",
+   "at": [
+    33,
+    17
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.done"
+   },
+   "text": "Through the gate and on.",
+   "at": [
+    36,
+    1
+   ]
+  }
+ ],
+ "resets": [
+  "humdrum.v1",
+  "humdrum.v2",
+  "humdrum.mill"
+ ],
+ "winds": [
+  {
+   "at": [
+    8,
+    11,
+    9,
+    17
+   ],
+   "dir": [
+    0,
+    -1
+   ],
+   "when": {
+    "flag": "humdrum.v1"
+   }
+  },
+  {
+   "at": [
+    33,
+    11,
+    34,
+    17
+   ],
+   "dir": [
+    0,
+    -1
+   ],
+   "when": {
+    "not": "humdrum.v1"
+   }
+  },
+  {
+   "at": [
+    4,
+    9,
+    9,
+    10
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "when": {
+    "flag": "humdrum.v1",
+    "not": "humdrum.v2"
+   }
+  },
+  {
+   "at": [
+    10,
+    9,
+    30,
+    10
+   ],
+   "dir": [
+    1,
+    0
+   ],
+   "when": {
+    "flag": "humdrum.mill"
+   }
+  },
+  {
+   "at": [
+    22,
+    11,
+    27,
+    13
+   ],
+   "dir": [
+    -1,
+    0
+   ]
+  }
+ ]
+}

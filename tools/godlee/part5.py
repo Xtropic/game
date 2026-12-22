@@ -20,25 +20,19 @@ def add(G):
 
     objectives.update({
         "g50": "Hear both chiefs: Grimma (west) and Bolli (east).",
-        "g51": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-        "g52": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-        **{f"{g}?{k}": t for g in ("g51", "g52") for k, t in (
-            ("glOnlyHorn", "Call the debate: blow the old horn at the Speaking Rock (north)."),
-            ("glOnlyTansy", "Help Dr Tansy Panic with the sniffles (south)."),
-            ("glOnlyCave", "Prove where the heat comes from (the spring cave, north-west)."),
-            ("glDye", "Help Dr Tansy Panic with the sniffles (south), and call a debate (the horn, north)."),
-            ("chair.panic", "Prove where the heat comes from (the spring cave, north-west), and call a debate (the horn, north)."),
-            ("glDebateCalled", "Prove where the heat comes from (the spring cave, north-west), and help Dr Tansy Panic with the sniffles (south)."))},
+        **{k: v for st in ("g51", "g52") for k, v in {
+            st + "?emHorn": "Now get everyone talking. Blow the old horn at the Speaking Rock, at the top of the old valley.",
+            st + "?emTansy": "Help Dr Tansy Panic with the grey sniffles. She's at the bottom of the old valley.",
+            st: "Prove where the heat comes from: look in the spring cave (north-west)."}.items()},  # emberCheck sets the flags
         "g53": "The debate: the Speaking Rock (north).",
         "g54": "The great spring has gone cold. Find out why: the lava field (north-east).",
         "g55": "Something is glinting in the cooling lava.",
         "g59": "",
     })
     # what is left to do between hearing the chiefs and the debate: the cave, the sniffles, the horn
-    JOBS = {EM + "?!glDye": [6, 3], EM + "?!chair.panic": [12, 17], EM: [17, 4], SC + "?!glDye": [7, 7], SC: [7, 9]}
     goals.update({
         "g50": {EM + "?!glHeardAsh": [7, 11], EM: [25, 11]},
-        "g51": JOBS, "g52": JOBS,
+        **{st: {EM + "?emHorn": [16, 5], EM + "?emTansy": [12, 16], EM: [6, 3], SC + "?!glDye": [7, 7], SC: [7, 9]} for st in ("g51", "g52")},
         "g53": {EM: [16, 5]},
         "g54": {EM: [24, 4]},
         "g55": {EM: [24, 5]},
@@ -176,8 +170,8 @@ def add(G):
         iff({"atLeast": {"glEmber": 3}}, [
             say(LEE, "Proof, a cure, and a debate. Tonight, at the Speaking Rock."),
             stage("g53"),
-        ], [iff({"stage": "g51"}, [stage("g52")]),
-            *[iff({"flag": [a, b]}, [sett(**{only: True})]) for only, a, b in (("glOnlyHorn", "glDye", "chair.panic"), ("glOnlyTansy", "glDye", "glDebateCalled"), ("glOnlyCave", "chair.panic", "glDebateCalled"))]]),  # the objective names what's left
+        ], [iff({"stage": "g51"}, [stage("g52")]), sett(emHorn=False, emTansy=False),
+            iff({"flag": "glDye"}, [iff({"flag": "glFairTest"}, [sett(emHorn=True)], [sett(emTansy=True)])])]),
     ]
 
     # ---------------- the Speaking Rock ----------------

@@ -1,0 +1,39 @@
+{
+ "id": "gl-in-sunmarch-observatory",
+ "name": "Inside the Observatory",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#k_kkkkk_k#",
+  "#_________#",
+  "#__t___t__#",
+  "#_________#",
+  "#_________#",
+  "#t_______t#",
+  "#_________#",
+  "#_________#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 8
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "id": "tidewhistle",
+ "name": "Tidewhistle",
+ "land": "tidewhistle",
+ "maps": [
+  "gl-tw-stilts",
+  "gl-tw-ridge"
+ ],
+ "rooms": [
+  "gl-in-tidewhistle-post",
+  "gl-in-tidewhistle-sponges",
+  "gl-in-tidewhistle-chowder",
+  "gl-in-tidewhistle-nets",
+  "gl-in-tidewhistle-boats",
+  "gl-in-tidewhistle-fiddle",
+  "gl-in-tidewhistle-purl",
+  "gl-in-tidewhistle-cook",
+  "gl-in-tidewhistle-stars",
+  "gl-in-tidewhistle-limpets",
+  "gl-in-tidewhistle-potter",
+  "gl-in-tidewhistle-tip"
+ ],
+ "hats": [
+  {
+   "id": "tw-gull",
+   "name": "A hat with a seagull on it (it might just be a seagull)",
+   "from": "Tidewhistle, behind Bobbing Row"
+  }
+ ],
+ "quests": [
+  {
+   "id": "twbells",
+   "name": "Three missing bells",
+   "giver": "tidewhistle-tuner",
+   "steps": [
+    "Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge.",
+    "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge.",
+    "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
+   ]
+  },
+  {
+   "id": "twpost",
+   "name": "The soggy post",
+   "giver": "tidewhistle-limpet",
+   "steps": [
+    "Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in).",
+    "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+   ]
+  }
+ ],
+ "finds": [
+  "hat.tw-gull",
+  "found.tidewhistle.backwalk",
+  "found.tidewhistle.sandisle",
+  "found.tidewhistle.underjetty",
+  "found.tidewhistle.yardend",
+  "found.tidewhistle.jettyend",
+  "found.tidewhistle.shed",
+  "found.tidewhistle.thinend",
+  "found.tidewhistle.goldcurl",
+  "found.tidewhistle.westside",
+  "found.tidewhistle.ledge",
+  "found.tidewhistle.topwalk",
+  "found.tidewhistle.pots"
+ ],
+ "people": [
+  "tidewhistle-limpet",
+  "tidewhistle-tuner",
+  "tidewhistle-eel",
+  "tidewhistle-diver",
+  "tidewhistle-netkid",
+  "tidewhistle-oldgran",
+  "tidewhistle-captain",
+  "tidewhistle-crab",
+  "tidewhistle-chowder",
+  "tidewhistle-sponge",
+  "tidewhistle-netter",
+  "tidewhistle-boats",
+  "tidewhistle-fiddle",
+  "tidewhistle-ridgekid",
+  "tidewhistle-wall",
+  "tidewhistle-sleeper",
+  "tidewhistle-thinend",
+  "tidewhistle-tourist",
+  "tidewhistle-purl",
+  "tidewhistle-cook",
+  "tidewhistle-stars",
+  "tidewhistle-limpetman",
+  "tidewhistle-potter",
+  "tidewhistle-harbour",
+  "tidewhistle-dryfeet",
+  "tidewhistle-pointer"
+ ],
+ "from": [
+  "gl-tidewhistle"
+ ]
+}

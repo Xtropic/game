@@ -9,7 +9,7 @@ says "land" (nations control lands and regions).
 Four story points, each an envoy at the lighthouse in a stage window, ending in a choice:
   Clanghammer (g35-36, back from the pass): Foreman Bodge wants to sell the engine's coal to the Armada.
   Emberglen (g60, the week before the caravan): Chief Grimma wants to dam the shared spring.
-  Sunmarch (g70, visiting day): Caravan Boss Farrokh wants Lee to stop sending water to Frostmoor.
+  Sunmarch (g70, visiting day): Farrokh the merchant wants Lee to stop sending water to Frostmoor.
   Cloudspire (once Lee holds Yak Pass): Elder Pasang wants the yaks' summer grazing back.
 Three chances to make amends once a land is broken: its leader comes to the lighthouse (any free stage up to
 g70), again on visiting day (g70, if the first chance came earlier), and to the camp the night before the battle (g100).
@@ -36,7 +36,7 @@ REGIONS = {"clanghammer": ["clanghammer", "lower-works"], "emberglen": ["embergl
 # who speaks for each land, their look, and where they stand at the lighthouse and at the camp
 LEADER = {"clanghammer": ("bodge", "bodge", "Foreman Bodge", (5, 9), (4, 6)),
           "emberglen": ("grimma", "grimma", "Chief Grimma", (8, 11), (8, 6)),
-          "sunmarch": ("farrokh", "farrokh", "Caravan Boss Farrokh", (11, 11), (22, 8)),
+          "sunmarch": ("farrokh", "farrokh", "Farrokh the merchant", (11, 11), (22, 8)),
           "cloudspire": ("pasang", "pasang", "Elder Pasang", (18, 8), (16, 11))}
 AMENDS_COST = 150
 def after(a): return [s for s in HQ if int(s[1:]) >= a]
@@ -46,7 +46,7 @@ def add(G):
     say, n, sett, toast, iff, opt, choose, actor, run, mood = (G[k] for k in ("say", "n", "sett", "toast", "iff", "opt", "choose", "actor", "run", "mood"))
     S, actors, cast = G["S"], G["actors"], G["cast"]
     LEE = G["LEE"]
-    cast.update({"bodge": "Foreman Bodge", "pasang": "Elder Pasang", "farrokh": "Caravan Boss Farrokh"})  # Farrokh, not Speedy Azar: Azar may already have joined Lee by Part 6
+    cast.update({"bodge": "Foreman Bodge", "pasang": "Elder Pasang", "farrokh": "Farrokh the merchant"})  # Farrokh, not Speedy Azar: Azar may already have joined Lee by Part 6
 
     def stakes(land, what):
         return [
@@ -114,7 +114,7 @@ def add(G):
 
     # ---------------- Sunmarch: water for Frostmoor ----------------
     S["riftSun"] = [
-        n("Caravan Boss Farrokh ties his camel to the lighthouse fence. The camel starts eating the fence."),
+        n("Farrokh the merchant ties his camel to the lighthouse fence. The camel starts eating the fence."),
         say(LEE, "Your camel's eating my fence."),
         say("farrokh", "He's called Speedy, after Azar. She says it's the nicest thing anybody's ever named after her. He eats speedily."),
         mood("tension"),
@@ -259,18 +259,18 @@ def add(G):
             [say("grimma", "You sent soldiers into our valley, Lee. Ashfell and Steamrift both remember."),
              say("grimma", "If you ever want to say sorry, you know where the steps are.")],
             [say("grimma", "We're still not friends on this, Lee.")],
-            [say("grimma", "The spring's warm on both sides. I check every morning. With my toe.")]),
+            [say("grimma", "The spring's warm on both sides. I check every morning. With my toe."), run("egSent")]),
             {"stage": after(56)}, "Chief Grimma"),
         actor("bolli-home", EM, 25, 11, "bolli", mood3("emberglen",
             [say("bolli", "I'm not angry, Lee. I'm sad. I thought we were friends.")],
             [say("bolli", "Grimma's still upset with you. I hope you two can sort it out.")],
-            [say("bolli", "Bun? Baked in the hot ground all day. Grimma had three. She says she had one.")]),
+            [say("bolli", "Bun? Baked in the hot ground all day. Grimma had three. She says she had one."), run("egSent")]),
             {"stage": after(56)}, "Chief Bolli"),
         actor("farrokh-home", SM, 15, 7, "farrokh", mood3("sunmarch",
             [say("farrokh", "My caravans don't stop for the lighthouse any more, Lee. Maybe one day. Not today.")],
             [say("farrokh", "We're not friends on this, Lee. Not while the water goes north.")],
             [say("farrokh", "Speedy says hello. Speedy also says your fence was delicious.")]),
-            {"stage": after(63)}, "Caravan Boss Farrokh"),
+            {"stage": after(63)}, "Farrokh the merchant"),
         actor("pasang-home", CS, 22, 10, "pasang", mood3("cloudspire",
             [say("pasang", "You marched on Cloudspire, Lee. I remember the boy who chased the bandits away. I miss him.")],
             [say("pasang", "We are not friends on this, Lee. The herds are hungry.")],

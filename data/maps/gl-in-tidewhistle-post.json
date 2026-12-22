@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-tidewhistle-post",
+ "name": "The Wet Post Office",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#kk_kk#",
+  "#_____#",
+  "#_tt__#",
+  "#_____#",
+  "#x___x#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 5
+  }
+ ]
+}
