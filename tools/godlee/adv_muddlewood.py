@@ -24,14 +24,14 @@ def build(A):
     G["cast"].update({T: "Barnaby Twig, Official Painter of Signs", BB: "Bramblebeard", WH: "Something in the leaves"})
     A.hat("mw-acorn", "A woolly hat shaped like an acorn cup", "The Muddlewood, up a wrong path"); A.hat("mw-owl", "An owl-watcher's hat, with ears that work", "The Muddlewood, in the treetops")
     A.charm("gl-oakheart", slot="charm", name="Oakheart acorn", mods={"grit": 2, "wits": 1}, note="An acorn from the Grandfather Oak. One tree can live for a thousand years, and it starts out this size.")
-    def tracks(m, kind, *at): [m.decal(f"made/mwprint:{kind}{d}", x + .05, y + .1, .85) for x, y, d in at]
+    def tracks(m, kind, *at): [m.decal(f"made/mwprint:{kind}{d}", x - .12, y - .02, 1.24) for x, y, d in at]
     def tree(m, *at):
         for x, y, c in at: m.prop(f"made/mwtree:{c}", x - .7, y, 2.4, solid=0); m.g[y][x] in "T-" or m._cover(x, y, x, y, "L")
     path = lambda m, *p: m.tunnel(list(p), c="."); go_on = lambda m: (lambda f, t, at=None: A.aim(m, f, t, at))
     def sign(id, m, x, y, way, words): m.prop(f"made/mwsign:{way}", x - .4, y, 1.8, solid=0); m._cover(x, y, x, y, "L"); return A.thing(id, m.id, x, y, "A signpost", words)
 
     # ================================================================ 1. The Amber Gate
-    m = A.outside(MA, "The Amber Gate", 40, 24, (2, 12), style="meadow", leaves="f2b632 ee8a2a f4c850 e06a28 d8a030", grade={"grass": ((224, 172, 74), .62, 1.12), "path": ((206, 150, 96), .4, 1.0)})
+    m = A.outside(MA, "The Amber Gate", 40, 24, (2, 12), style="meadow", leaves="f2b632 ee8a2a f4c850 e06a28 d8a030", grade={"grass": ((240, 176, 70), .75, 1.35), "path": ((206, 150, 96), .4, 1.0)})
     m.room(7, 12, 5, 4, ","); path(m, (0, 12), (6, 12)); path(m, (6, 4), (6, 9)); m.room(7, 4, 3, 2, ","); path(m, (11, 11), (17, 11)); m.room(19, 11, 3, 2, ","); path(m, (8, 14), (8, 19)); path(m, (8, 19), (24, 19)); m.room(27, 18, 4, 3, ","); path(m, (30, 19), (35, 19)); path(m, (27, 7), (27, 15)); m.room(28, 6, 4, 3, ","); path(m, (31, 6), (39, 6))
     tracks(m, "f", (6, 9, UP), (7, 7, UP), (6, 5, UP)); tracks(m, "d", (12, 11, RIGHT), (14, 12, RIGHT), (16, 11, RIGHT)); tracks(m, "w", (6, 14, RIGHT), (8, 16, DOWN), (9, 18, DOWN), (11, 20, RIGHT), (14, 19, RIGHT), (17, 20, RIGHT), (20, 19, RIGHT), (23, 20, RIGHT), (27, 15, UP), (28, 12, UP), (27, 9, UP), (32, 7, RIGHT), (35, 6, RIGHT), (37, 7, RIGHT)); tracks(m, "b", (30, 20, RIGHT), (32, 19, RIGHT), (34, 20, RIGHT))
     m.fill(19, 11, 20, 11, "-"); tree(m, (3, 9, "1"), (11, 14, "0"), (24, 16, "2b"), (30, 4, "3"), (25, 4, "1"), (30, 16, "0")); m.prop("made/mwpile:0", 10, 9, 2.2, solid=0); m.prop("made/mwlog", 24, 6, 2, solid=2)
@@ -49,7 +49,7 @@ def build(A):
     go = go_on(m); go({"flag": F("out"), "not": F("done")}, "Barnaby Twig is waving a paintbrush at them!", (9, 13)); go({"not": Q(1)}, "Somebody is painting a signpost. Say hello.", (9, 13)); go({"not": F("done")}, "Follow the whisperling tracks: four round toes and a leaf-shaped heel.")
 
     # ================================================================ 2. The Signpost Muddle
-    m = A.outside(MB, "The Signpost Muddle", 44, 30, (22, 27), style="meadow", leaves="d8304a e85a7a c82848 f0808c b82a5a", grade={"grass": ((214, 120, 120), .62, 1.08), "path": ((232, 190, 160), .6, 1.15)})
+    m = A.outside(MB, "The Signpost Muddle", 44, 30, (22, 27), style="meadow", leaves="d8304a e85a7a c82848 f0808c b82a5a", grade={"grass": ((240, 138, 140), .8, 1.35), "path": ((232, 190, 160), .6, 1.15)})
     path(m, (22, 24), (22, 29)); m.room(22, 24, 3, 2, ","); path(m, (10, 24), (19, 24)); m.room(8, 24, 3, 2, ","); path(m, (25, 24), (35, 24)); path(m, (35, 17), (35, 24)); m.room(35, 15, 3, 2, ","); path(m, (38, 15), (40, 15)); m.fill(39, 12, 41, 16, ","); path(m, (24, 15), (32, 15)); m.room(22, 15, 3, 2, ","); path(m, (12, 15), (19, 15)); m.room(9, 15, 3, 2, ","); path(m, (22, 7), (22, 12)); m.room(22, 5, 3, 2, ","); path(m, (25, 5), (34, 5)); m.room(36, 5, 3, 2, ","); path(m, (0, 5), (19, 5))
     A.door(m, [(22, 29), (23, 29)], (MA, 38, 6), "left"); A.door(m, [(0, 5), (0, 6)], (MC, 41, 24), "left", do=[iff({"not": Q(3)}, [sett(**{Q(3): True})])])
     sign("sign1", m, 21, 23, "l", ["*An arrow, pointing left. Under it: THE MIDDLE OF THE WOOD. PROBABLY.", iff({"not": F("knows")}, A.lines(None, ["L:Hmm. I wonder if we should trust it."]), A.lines(None, ["L:Left. So, right."]))])
@@ -99,7 +99,7 @@ def build(A):
     go({"flag": PULLEY, "not": F("done")}, "Wind the basket up to the high deck, and go right.", (42, 8)); go({"flag": [HANDLE, SB], "not": F("done")}, "Got the handle! Fit it to the pulley on the far deck.", (32, 21)); go({"flag": HANDLE, "not": F("done")}, "Got the handle! Swing the bridge round to the far deck.", (23, 13)); go({"flag": SB, "not": F("done")}, "The pulley on this deck has no handle. Look by the treehouse: swing the bridge back.", (27, 21)); go({"not": F("done")}, "Over the rope bridge to the treehouse.", (20, 13))
 
     # ================================================================ 5. The Lantern Glade
-    m = A.outside(ME, "The Lantern Glade", 40, 28, (1, 14), style="meadow", leaves="a05ac0 c86ad0 7a58c8 e07ab8", grade={"grass": ((116, 104, 190), .7, 1.1), "path": ((190, 170, 220), .6, 1.1)}); m.dark, m.lamp = .34, 6; SPECS = F("specs")
+    m = A.outside(ME, "The Lantern Glade", 40, 28, (1, 14), style="meadow", leaves="a05ac0 c86ad0 7a58c8 e07ab8", grade={"grass": ((128, 112, 214), .8, 1.3), "path": ((190, 170, 220), .6, 1.1)}); m.dark, m.lamp = .34, 6; SPECS = F("specs")
     m.room(20, 15, 16, 9, ","); path(m, (0, 14), (18, 14)); path(m, (19, 0), (19, 14)); A.door(m, [(0, 14), (0, 15)], (MD, 41, 8), "left"); A.door(m, [(19, 0), (20, 0)], (MF, 21, 29), "up", do=[iff({"not": Q(6)}, [sett(**{Q(6): True})])])
     for i, (x, y, c) in enumerate(((6, 12, 1), (12, 10, 2), (16, 8, 3), (24, 8, 1), (31, 11, 2), (34, 17, 3), (27, 21, 1), (12, 21, 2), (22, 13, 1), (16, 18, 3), (24, 18, 2))): m.prop(f"made/mwlantern:{c}", x, y, 1.1, solid=1); m.light(x, y - 1, 4.4, ("ffc850", "ff8a6a", "8ae0c0")[c - 1])
     m.light(1, 14, 3.4, "f4e0ff"); m.light(20, 2, 3.4, "ffc850"); H = lambda i: F(f"hid{i}"); all3 = [H(0), H(2), H(4)]
@@ -123,7 +123,7 @@ def build(A):
     go = go_on(m); go({"flag": SPECS, "not": F("done")}, "The roots have opened. Take the spectacles to their owner.", (19, 1)); go({"not": F("done")}, "The whisperlings are hiding in the leaves. Look for tracks that go in, and don't come out.")
 
     # ================================================================ 6. The Grandfather Oak
-    m = A.outside(MF, "The Grandfather Oak", 44, 32, (21, 29), style="meadow", leaves="b82a2a d8402c 8a2438 e86a34", grade={"grass": ((196, 84, 58), .6, 1.05), "path": ((226, 180, 128), .6, 1.15)}); BP, CLEAN, BEAT = "muddlewood.bp", F("clean"), F("beat"); at = lambda k: {"eq": {BP: k}}
+    m = A.outside(MF, "The Grandfather Oak", 44, 32, (21, 29), style="meadow", leaves="b82a2a d8402c 8a2438 e86a34", grade={"grass": ((224, 92, 56), .82, 1.3), "path": ((226, 180, 128), .6, 1.15)}); BP, CLEAN, BEAT = "muddlewood.bp", F("clean"), F("beat"); at = lambda k: {"eq": {BP: k}}
     m.room(22, 25, 8, 3, ","); path(m, (21, 26), (21, 31)); path(m, (21, 17), (21, 23)); m.room(22, 14, 8, 5, ","); path(m, (7, 25), (14, 25)); path(m, (7, 17), (7, 25)); m.room(7, 14, 4, 4, ","); path(m, (30, 25), (36, 25)); path(m, (36, 17), (36, 25)); m.room(37, 14, 4, 4, ","); m.room(7, 11, 2, 1, "-")
     A.door(m, [(21, 31), (22, 31)], (ME, 19, 2), "down"); m.items.append(dict(pic="made/mwtree:0", x=17.6, y=10, w=9, dy=.1)); m._cover(20, 10, 23, 10, "L")
     # 0: in front of the left-hand path; 1: the right-hand path; 2: in the middle, by the oak

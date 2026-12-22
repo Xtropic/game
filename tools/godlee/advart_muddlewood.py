@@ -109,3 +109,8 @@ def mwspecs(im, d, k, _="1"):  # a pair of spectacles made of twigs
     q = ImageDraw.Draw(im)
     for w, c in ((.13, INK[:3]), (.08, (170, 116, 66))): [q.ellipse(_rect(k, x - .28, .14, x + .28, .7), outline=c, width=int(w * k)) for x in (.42, 1.18)]; q.arc(_rect(k, .62, .24, .98, .6), 200, 340, fill=c, width=int(w * k))
     [q.ellipse(_rect(k, x - .2, .22, x + .2, .62), fill=(200, 236, 250, 120)) for x in (.42, 1.18)]
+
+
+if __name__ == "__main__":  # python3 tools/godlee/advart_muddlewood.py battle: Bramblebeard's picture for the fight
+    import json
+    B = "public-godlee/battle/"; q = cityart.made("mwbadger"); q = q.crop(q.getbbox()); q.save(B + "mw-guardian.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["mw-guardian"] = {"file": "mw-guardian.webp", "rig": "beast", "h": 60, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)

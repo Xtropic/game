@@ -645,5 +645,11 @@
   "rig": "person",
   "h": 54,
   "file": "mw-twig.webp"
+ },
+ "mw-guardian": {
+  "file": "mw-guardian.webp",
+  "rig": "beast",
+  "h": 60,
+  "left": true
  }
 }

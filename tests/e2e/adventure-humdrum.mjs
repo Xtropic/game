@@ -1,18 +1,9 @@
 // The Humdrums, the top of the hollow mountain (tools/godlee/adv_humdrum.py), played from the Kite Meadow to the treasure and
 // home again with real key presses. Build first: npx vite build --mode godlee. Pictures: test-results/adventure-humdrum-*.jpg.
 // The whole place in one go; PART=3 plays only that part, starting as the part before it ends (several can run at once).
-import { adventure } from "./lib/adventure.mjs";
+import { adventure } from "./lib/adventure.mjs"; import { fly, ladder } from "./lib/fly.mjs";
 
 const LD = "gl-hd-step", PP = "gl-hd-pipes", EC = "gl-hd-echo", MO = "gl-hd-green", WO = "gl-hd-wool", HO = "gl-hd-hollow", KM = "gl-kitemeadow", q = (n) => `quest.humdrum.${n}`, f = (n) => `humdrum.${n}`;
-/** Walks up to a tile that carries him off (the wind, a slide), steps onto it, and says where Lee came down. */
-const fly = async (a, x, y, tx, ty) => {
-  let from = null; for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) if (!from && !(await a.page.evaluate(([x, y]) => { const s = window.__lull.scene(); return s.story.steps.some((t) => t.map === s.map.file.id && t.at[0] === x && t.at[1] === y); }, [x + dx, y + dy])) && (await a.route(x + dx, y + dy, false))) from = [dx, dy];
-  if (!from) { a.fail(`no way to the wind at ${x},${y}`); throw new Error("no way"); } const [dx, dy] = from, key = dx > 0 ? "ArrowLeft" : dx < 0 ? "ArrowRight" : dy > 0 ? "ArrowUp" : "ArrowDown";
-  await a.to(x + dx, y + dy); await a.page.keyboard.down(key); await a.page.waitForFunction(() => { const s = window.__lull.scene(); return s.glide || s.runner.busy || s.dialog.open; }, null, { timeout: 20000 }).catch(() => a.fail(`no wind at ${x},${y}`)); await a.page.keyboard.up(key);
-  for (let i = 0; i < 6; i++) { await a.read(); await a.page.waitForFunction(() => !window.__lull.scene().glide, null, { timeout: 20000 }); await a.frame(2); } const s = await a.state(), t = s.tile;
-  if (Math.abs(t[0] - tx) + Math.abs(t[1] - ty) > 1) a.fail(`carried from ${x},${y} to ${t}, not ${tx},${ty}`); else console.log(`ok: carried over to ${tx},${ty}`);
-};
-const ladder = async (a, id, want = "Yes") => { await a.use(id); await a.choose(want); };
 const parts = [
   async (a) => { // the ledge: a shouting woman, and a wind that won't let him in
     await a.shot("00-meadow"); await a.through(0, 7, LD); await a.shot("01-ledge"); await a.use("zimba"); await a.choose("We'll find out"); await a.has("Zimba has asked, and given him the Flapper", q(1));
