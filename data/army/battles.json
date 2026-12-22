@@ -4384,13 +4384,51 @@
     {
      "id": "r-kite",
      "officer": "kiteboy",
+     "name": "Pema's kite flyers",
+     "kind": "bow",
+     "at": [
+      20,
+      1
+     ],
+     "unless": "glSkyeHome",
+     "if": "recruited.kiteboy"
+    },
+    {
+     "id": "r-kites",
+     "officer": "kiteboy",
      "name": "Pema and Skye's kite flyers",
      "kind": "bow",
      "at": [
       20,
       1
      ],
-     "if": "recruited.kiteboy"
+     "if": [
+      "recruited.kiteboy",
+      "glSkyeHome"
+     ]
+    },
+    {
+     "id": "r-critters",
+     "officer": "wren",
+     "name": "Wren's critters",
+     "kind": "horse",
+     "at": [
+      29,
+      3.7
+     ],
+     "level": 8,
+     "if": "won.tourney.hammer-bout"
+    },
+    {
+     "id": "r-crown",
+     "name": "The Crown champions",
+     "kind": "horse",
+     "at": [
+      6.4,
+      3.5
+     ],
+     "level": 10,
+     "if": "won.tourney.frost-crown"
     },
     {
      "id": "r-beach",

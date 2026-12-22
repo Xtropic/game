@@ -266,7 +266,11 @@ ARMIES = {
             dict(id="r-yak", officer="herder", name="Dorji's yak riders", kind="horse", at=[2, 2.5], **{"if": "recruited.herder"}),
             dict(id="r-reef", officer="reefkeeper", name="Kai's reef keepers", kind="pike", at=[25, 3.5], **{"if": "recruited.reefkeeper"}),
             dict(id="r-rope", officer="haldis", name="Haldis's rope team", kind="pike", at=[9.5, 3.8], **{"if": "recruited.haldis"}),
-            dict(id="r-kite", officer="kiteboy", name="Pema and Skye's kite flyers", kind="bow", at=[20, 1], **{"if": "recruited.kiteboy"}),
+            dict(id="r-kite", officer="kiteboy", name="Pema's kite flyers", kind="bow", at=[20, 1], unless="glSkyeHome", **{"if": "recruited.kiteboy"}),
+            dict(id="r-kites", officer="kiteboy", name="Pema and Skye's kite flyers", kind="bow", at=[20, 1], **{"if": ["recruited.kiteboy", "glSkyeHome"]}),
+            # the Critter League: win its third ring and Wren brings the critters; win the last and the Crown's champions come too
+            dict(id="r-critters", officer="wren", name="Wren's critters", kind="horse", at=[29, 3.7], level=8, **{"if": "won.tourney.hammer-bout"}),
+            dict(id="r-crown", name="The Crown champions", kind="horse", at=[6.4, 3.5], level=10, **{"if": "won.tourney.frost-crown"}),
             dict(id="r-beach", officer="beachkid", name="Hekla's beachcombers", kind="bow", at=[4, 0.8], **{"if": "recruited.beachkid"}),
         ],
         theirs=[

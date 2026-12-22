@@ -42,7 +42,9 @@ try {
     await shot(`drill-${n}-intro`); await key("Enter", 1, 300);
     await page.waitForFunction(() => window.__lull.game.scenes.top.phase === "play", null, { timeout: 30000 }).catch(() => {}); // a busy machine can be slow to count in
     const st = () => page.evaluate(() => { const m = window.__lull.game.scenes.top.mini; return m ? m.status() : ""; });
-    const t1 = await st(); await page.waitForTimeout(3000); const t2 = await st();
+    const t1 = await st(); // a slow machine runs the game slowly: give the timer up to 45 seconds to lose one
+    if (/\d+s left/.test(t1)) await page.waitForFunction((was) => { const m = window.__lull.game.scenes.top.mini; return !m || Number((m.status().match(/(\d+)s left/) ?? [])[1]) < was; }, Number(t1.match(/(\d+)s left/)[1]), { timeout: 45000 }).catch(() => {});
+    const t2 = await st();
     const s1 = Number((t1.match(/(\d+)s left/) ?? [])[1]), s2 = Number((t2.match(/(\d+)s left/) ?? [])[1]);
     if (s1 && s2 && !(s2 < s1)) fail(`drill ${n} timer stuck at ${s1}s`); else if (s1) ok(`drill ${n} timer runs (${s1}s -> ${s2}s)`); else ok(`drill ${n} has no timer: ${t1}`);
     for (let i = 0; i < 20; i++) { await page.keyboard.press(keys[n]); await page.waitForTimeout(150); }

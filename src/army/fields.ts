@@ -32,7 +32,7 @@ export function regionBattle(region: { id: string; name: string }, attack: boole
   ];
   const who = holder === "bandits" ? them[0].name : holder === "land" ? `${land}'s home guard` : "The Armada";
   return {
-    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.9 : 1.02) : 1.06, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${region.name}`, look: f.look, tip: f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
+    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.88 : 0.96) : 1.06, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${region.name}`, look: f.look, tip: f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
     commander: { ...base.commander, name: holder === "bandits" ? "Their chief" : base.commander.name, level },
     intro: attack ? [`${who} ${/s$/.test(who) && holder === "bandits" ? "hold" : "holds"} ${region.name}.`, base.intro[1]] : [`The Grey Armada has marched on ${region.name}.`, base.intro[1]],
     ...(attack ? { won: `${region.name} is won`, lost: "Driven back to camp", wonNote: holder === "armada" ? base.wonNote : `${region.name} is Lee's now.`, lostNote: "Everyone gets back to camp. Try again." } : {}),

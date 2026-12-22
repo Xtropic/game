@@ -1,0 +1,126 @@
+{
+ "id": "gl-adv-countess-newts-late",
+ "name": "Bath time",
+ "backdrop": "lagoon",
+ "intro": [
+  "Four coral newts, and you've just let their bath out.",
+  "They're soaking wet. You know what to do about wet things."
+ ],
+ "won": "The newts go off to find a puddle",
+ "lost": "Splashed right off your feet",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Coral newt",
+   "look": "gl-coralnewt",
+   "skills": [
+    "nip",
+    "c.splash"
+   ],
+   "hp": 84,
+   "level": 14
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Coral newt",
+   "look": "gl-coralnewt",
+   "skills": [
+    "nip",
+    "c.splash"
+   ],
+   "hp": 84,
+   "level": 14
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Coral newt",
+   "look": "gl-coralnewt",
+   "skills": [
+    "nip",
+    "c.splash"
+   ],
+   "hp": 84,
+   "level": 14
+  },
+  {
+   "id": "f4",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    240,
+    124
+   ],
+   "kith": true,
+   "name": "Grandmother newt",
+   "look": "gl-coralnewt",
+   "skills": [
+    "nip",
+    "c.splash"
+   ],
+   "hp": 109,
+   "level": 14
+  }
+ ]
+}

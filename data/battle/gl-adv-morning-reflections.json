@@ -1,0 +1,88 @@
+{
+ "id": "gl-adv-morning-reflections",
+ "name": "The other Lees",
+ "backdrop": "sand",
+ "intro": [
+  "They know all your moves. They're YOUR moves.",
+  "But they're only as thick as glass. They can't take being knocked up in the air."
+ ],
+ "won": "They bow, and step back into the wall",
+ "lost": "Beaten by himself",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Another Lee",
+   "look": "rhea",
+   "skills": [
+    "baton"
+   ],
+   "hp": 72,
+   "level": 12
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Yet another Lee",
+   "look": "rhea",
+   "skills": [
+    "baton"
+   ],
+   "hp": 72,
+   "level": 12
+  }
+ ]
+}

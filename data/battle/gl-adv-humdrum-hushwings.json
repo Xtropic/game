@@ -1,0 +1,102 @@
+{
+ "id": "gl-adv-humdrum-hushwings",
+ "name": "Hushwings",
+ "backdrop": "scree",
+ "intro": [
+  "Hushwings! They were asleep in the pipes, and somebody has just landed on their doorstep.",
+  "They fly. Whatever goes up can be knocked down: try the Launcher."
+ ],
+ "won": "The hushwings flap back to bed",
+ "lost": "Fanned into a corner",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Hushwing",
+   "look": "canopy-glider:#8f7fd0",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "hp": 24,
+   "level": 3
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Hushwing",
+   "look": "canopy-glider:#8f7fd0",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "hp": 24,
+   "level": 3
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Grumpy hushwing",
+   "look": "canopy-glider:#8f7fd0",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "hp": 30,
+   "level": 3
+  }
+ ]
+}

@@ -5,6 +5,7 @@ import { GODLEE, PARTNER } from "../edition/edition";
 import { CAP, drawCap, type Cap } from "../edition/caps";
 import { keyFor, padState } from "../core/input";
 import { device } from "../core/device";
+import { readable, safe, sofa } from "../ui/safe";
 import type { Loadout } from "../gear/weapons";
 import { foeTheme, sfx } from "../audio/music";
 import { keys as padKeys, openGuide, teach } from "../guide/guideScene";
@@ -99,6 +100,8 @@ export class BattleScene implements Scene {
   private partyText: Text[] = [];
   private hint = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 14, fill: "#9a8e78" } });
   private hudRect = { x: 0, y: 0, w: 0, h: 0 };
+  /** How far the fight's words stay in from the sides and the bottom: clear of a TV's cut-off edges on the sofa. */
+  private inset = { x: 20, y: 0 };
   private narrow = false;
   private barW = 110;
   /** Touch screens: commands are framed buttons big enough for a thumb, and there are buttons for what keys do. */
@@ -123,7 +126,7 @@ export class BattleScene implements Scene {
   /** God Lee: the Old Light in Lee, if he has it yet. */
   private light(): void {
     const st = this.opts.spark ?? 0; if (st > 0 && this.s.units.some((u) => u.id === "rhea")) this.s.spark = { stage: st, meter: 0, burst: 0, dizzy: false, hero: "rhea", sealed: !!this.opts.sealed };
-    if (this.s.spark) setDifficulty(this.s, settings.get("difficulty") as Difficulty);
+    if (GODLEE || this.s.spark) setDifficulty(this.s, settings.get("difficulty") as Difficulty);
   }
 
   enter(game: Game): void {
@@ -143,7 +146,7 @@ export class BattleScene implements Scene {
     // after a loss the party falls back and binds its wounds: the retry starts as hurt as they came in, but never below half
     const back = Object.fromEntries(Object.entries(this.opts.health ?? {}).map(([k, v]) => [k, Math.max(RETRY_FLOOR, v)]));
     this.s = createBattle(this.def, this.book, this.rng, this.opts.levels, this.opts.gear, this.opts.kith, back, this.opts.pack); this.s.songBoost = this.opts.songBoost; if (this.opts.hq) Object.assign(this.s, this.opts.hq); this.light();
-    this.vis.clear(); this.fx = [];
+    this.vis.clear(); this.fx = []; this.rescueTip = false;
     for (const u of this.s.units) this.vis.set(u.id, { ox: u.side === "ally" ? -70 : 80, oy: 0, kx: 0, hop: 0, fall: 0, flash: 0, pose: "run", run: 0, flee: false, out: !!u.benched, fade: u.benched ? 0 : 1 }); // a benched Charlee isn't drawn
     this.mode = "busy"; this.choice = null; this.qte = null;
     this.co = this.flow();
@@ -153,6 +156,8 @@ export class BattleScene implements Scene {
   resize(w: number, h: number): void {
     this.touchHud = device.touch;
     let hudH = this.touchHud && w > h ? Math.round(Math.max(124, Math.min(170, h * 0.3))) : Math.round(Math.max(150, Math.min(210, h * 0.27)));
+    this.inset = sofa() && !this.touchHud ? safe(w, h) : { x: 20, y: 0 };
+    if (this.inset.y) hudH += 24; // room for the same rows above the edge
     const ah = h - hudH;
     this.sw = Math.min(w, (ah * 16) / 9); this.sh = (this.sw * 9) / 16;
     this.sx = Math.round((w - this.sw) / 2); this.sy = Math.round(Math.max(0, (ah - this.sh) / 2));
@@ -182,13 +187,13 @@ export class BattleScene implements Scene {
     const narrow = w < 720;
     this.narrow = narrow;
     const col1 = Math.max(220, Math.min(340, w * 0.34)), col3 = Math.max(170, Math.min(280, w * 0.3));
-    this.cmdTitle.x = x + 20; this.cmdTitle.y = y + 12;
-    this.cmdNote.x = x + 20; this.cmdNote.y = y + h - (narrow ? 58 : 28); this.cmdNote.style.wordWrap = true; this.cmdNote.style.wordWrapWidth = narrow ? w - 40 : col1 + 260;
+    this.cmdTitle.x = x + this.inset.x; this.cmdTitle.y = y + 12;
+    this.cmdNote.x = x + this.inset.x; this.cmdNote.y = y + h - (narrow ? 58 : 28) - Math.max(0, this.inset.y - 8); this.cmdNote.style.wordWrap = true; this.cmdNote.style.wordWrapWidth = narrow ? w - 40 : col1 + 260;
     this.logText.visible = !narrow;
     this.logText.x = x + col1 + 24; this.logText.y = y + 14; this.logText.style.wordWrapWidth = Math.max(120, w - col1 - col3 - 60);
-    this.party.x = narrow ? x + Math.round(w * 0.5) : x + w - col3 - 20; this.party.y = y + (narrow ? 44 : 14);
+    this.party.x = narrow ? x + Math.round(w * 0.5) : x + w - col3 - this.inset.x; this.party.y = y + (narrow ? 44 : 14);
     this.barW = narrow ? Math.max(50, Math.min(110, w * 0.5 - 100)) : 110;
-    this.hint.x = x + w - 20; this.hint.y = y + h - 24; this.hint.anchor.set(1, 0);
+    this.hint.style.fontSize = readable(14); this.cmdNote.style.fontSize = readable(this.cmdNote.style.fontSize as number); this.hint.x = x + w - this.inset.x; this.hint.y = y + h - 24 - Math.max(0, this.inset.y - 4); this.hint.anchor.set(1, 0);
     this.partyAt = null;
     if (this.touchHud) {
       this.logText.visible = false;
@@ -324,7 +329,7 @@ export class BattleScene implements Scene {
     const council = all.filter((k) => kindOf(k) === "council");
     const items = all.filter((k) => !council.includes(k) && this.s.pack[k] !== undefined && kindOf(k) === "heal"); // salves and bandages from the pack
     const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k) && !council.includes(k) && !items.includes(k));
-    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE && !this.charleeIn() ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
+    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
   }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };
@@ -349,10 +354,12 @@ export class BattleScene implements Scene {
   private teamOn(): boolean { const hero = this.s.spark?.hero ?? "rhea"; return this.charleeIn() || this.s.units.some((x) => x.bonded === hero && x.species && x.id !== "ash" && !x.gone); }
   /** Whether Charlee is in this fight (he runs in only when Lee is in trouble). */
   private charleeIn(): boolean { const c = this.s.units.find((x) => x.id === "ash"); return !!c && !c.benched && !c.gone; }
+  /** Whether Lee still has a wild critter to calm here (the whistle tip is the only one until he has). */
+  private calming(): boolean { const lee = this.s.units.find((x) => x.id === (this.s.spark?.hero ?? "rhea")); return GODLEE && !!lee && skillsFor(this.s, lee, this.book).includes("gl.whistle") && this.s.units.some((x) => x.side === "foe" && x.species) && !this.s.units.some((x) => x.calmed); }
   /** The hands-on lesson the first time Lee (or a friend) has an equipped critter in a fight: order its move. */
   private petTip(u: Unit | null | undefined): string | undefined {
     if (!GODLEE || !this.opts.petCoach || !u || this.mode !== "menu") return undefined;
-    const pet = kithsOf(this.s, u).find((x) => x.species && x.id !== "ash"); if (!pet) return undefined;
+    const pet = kithsOf(this.s, u).find((x) => x.species && x.id !== "ash"); if (!pet || this.coachLine() || this.calming()) return undefined; // one tip at a time: the boxed one, and the whistle lesson, go first
     const onPet = this.groups(u)[this.group]?.name === pet.name;
     return onPet ? `Try it: pick one of ${pet.name}'s moves and press ${keyFor("confirm")}. ${pet.name} makes it, much harder than when it joins in by itself.` : `Try it: press Right until the ${pet.name} tab, to order ${pet.name}'s own moves!`;
   }
@@ -575,13 +582,16 @@ export class BattleScene implements Scene {
         const v = this.vis.get(e.id)!, foe = unit(this.s, e.id).side === "foe"; v.pose = "down";
         this.co2.push((function* (self: BattleScene): Co { yield* self.frames(0.38, (p) => { v.fall = p; }); if (!foe) return; yield 0.35; yield* self.frames(0.6, (p) => { v.fade = 1 - p; }); v.out = true; })(this));
       } else if (e.t === "rescue") { // Charlee runs in from the side to save Lee
+        this.saving = true;
         const v = this.vis.get(e.id)!; v.out = false; v.fade = 1; v.ox = -120; v.pose = "run"; sfx.join?.();
         this.banner = { text: `${PARTNER.toUpperCase()} TO THE RESCUE!`, t: 0, good: true };
         if (GODLEE && !this.game.flags["coach.rescue"]) { this.rescueTip = true; this.coachOffered.add("rescue"); } // first time: say what just happened
-        yield* this.moveTo(e.id, unit(this.s, e.id).at[0], unit(this.s, e.id).at[1], 0.6); v.pose = "idle";
+        yield* this.moveTo(e.id, unit(this.s, e.id).at[0], unit(this.s, e.id).at[1], 0.5); v.pose = "brace"; yield 0.45; // in front of Lee long enough to be seen
+        const foe = this.s.units.find((x) => x.id === e.foe); if (foe && alive(foe)) { const [fx, fy] = this.pos(foe); yield* this.moveTo(e.id, fx - 26, fy + 6, 0.35); v.pose = "lunge"; }
       } else if (e.t === "bolt") {
+        this.saving = false;
         const u = unit(this.s, e.id), v = this.vis.get(e.id)!; v.flee = true; this.co2.push(this.moveTo(u.id, u.at[0] - 140, u.at[1], 0.8));
-        this.addFx({ kind: "grade", x: this.pos(u)[0], y: this.top(u), text: `${u.name} bolts`, col: "#c8b8a8", dur: 1.1, size: 6 });
+        this.addFx({ kind: "grade", x: this.pos(u)[0], y: this.top(u), text: GODLEE && u.id === "ash" ? "Back to the side!" : `${u.name} bolts`, col: "#c8b8a8", dur: 1.1, size: 6 });
       } else if (e.t === "heal" || e.t === "steady") {
         const t = unit(this.s, e.target), [x, y] = this.pos(t);
         if (e.amt) this.addFx({ kind: "num", x, y: this.top(t) + 8, text: "+" + e.amt, col: "#a8e89a", dur: 1 });
@@ -662,6 +672,8 @@ export class BattleScene implements Scene {
   private coachShown = "";
   private coachOffered = new Set<string>();
   private rescueTip = false;
+  /** Charlee's save plays at normal speed whatever the battle speed setting, so it can be seen. */
+  private saving = false;
   /** Which first-time prompt each move answers. */
   private coachKind(k: string): string | undefined {
     const kind = this.book[k]?.kind;
@@ -670,6 +682,7 @@ export class BattleScene implements Scene {
   /** The line for now: "Press Left or Right" first if what it asks for is in another move group. */
   private coachLine(): string {
     const c = this.def.coach, s = this.s, u = acting(s), f = this.game.flags;
+    if (this.mode === "over") return this.easier() ? `Too tough? Press ${keyFor("cancel")} for gentler fights (Story). Menu > Settings changes it back.` : "";
     if (this.qte) return (this.qte.mode === "hit" ? c?.hit : this.qte.mode === "brace" ? c?.brace : undefined) ?? "";
     if (this.mode === "busy") return (s.phase === "foe" ? c?.brace : s.phase === "ally" ? c?.hit : undefined) ?? ""; // up before the ring, so there's time to read it
     if (!u || u.side !== "ally" || this.autoBattle || (this.mode !== "menu" && this.mode !== "target")) return "";
@@ -686,6 +699,7 @@ export class BattleScene implements Scene {
       if (this.def.pack && !given.length && c.run) return steer(["run"], c.run);
     }
     if (this.rescueTip) return `${PARTNER} took that blow for you, but he can only do it once a fight! Heal up, or finish them fast.`;
+    if (all.includes("gl.whistle") && this.calming()) return steer(["gl.whistle"], "Pick Soft whistle to calm a critter, then it may make friends."); // the one tip that matters here, until one is calm
     if (GODLEE) {
       const first: [string, (k: string) => boolean, (name: string) => string][] = [
         ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER} has raced in to help! Pick ${nm}.`],
@@ -760,26 +774,29 @@ export class BattleScene implements Scene {
     if (best) this.choice = { skill: k, target: best.id };
   }
 
+  /** Lost twice: gentler fights are offered here, since a story fight can't be left to find the Settings page. */
+  private easier(): boolean { return GODLEE && this.s.phase === "lost" && !this.s.escaped && !this.def.noRout && this.losses >= 1 && settings.get("difficulty") !== 0; }
   private done(): void {
-    if (this.s.phase === "lost" && !this.s.escaped) {
+    if (this.s.phase === "lost" && !this.s.escaped && !this.def.noRout) { // a League round is lost for good: the ring sends the team home with some advice
       this.losses++; this.reset();
       if (GODLEE && this.losses >= 2 && !this.autoTiming) { // a kid who keeps mistiming gets a hand, and is told how to get more
         this.autoTiming = true;
         this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Tough one! Auto timing is on", col: "#ffe39a", dur: 3, size: 9 });
-        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} switches it back off. Menu > Settings > Difficulty: Story makes every fight gentler.`, col: "#f2e3c4", dur: 3.4, size: 5 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} turns it off.`, col: "#f2e3c4", dur: 3.4, size: 5 });
       }
       return;
     }
     for (const id of this.coachOffered) this.game.flags[`coach.${id}`] = true; // a first-time prompt lasts one fight
     const s = this.s, cb = this.opts.onDone;
     this.game.scenes.pop();
-    cb?.(s.escaped ?? "won", s);
+    cb?.(s.escaped ?? (s.phase === "lost" ? "lost" : "won"), s);
   }
 
   update(dt: number): void {
     const inp = this.game.input;
     if (!this.qte && this.teachNow()) return;
-    if (inp.wasPressed("guide") && !this.qte) { openGuide(this.game, "battles"); return; }
+    if (GODLEE && this.inset.x !== (sofa() && !this.touchHud ? safe(this.game.width, this.game.height).x : 20)) this.resize(this.game.width, this.game.height); // a pad has just been picked up
+    if ((inp.wasPressed("guide") || (GODLEE && inp.wasPressed("menu"))) && !this.qte) { openGuide(this.game, "battles"); return; }
     this.dt = dt; this.time += dt;
     if (inp.wasPressed("timing")) this.toggleAuto();
     if (inp.wasPressed("auto") || inp.wasPressed("notes")) this.toggleAutoBattle(); // View or LB on a pad
@@ -808,10 +825,12 @@ export class BattleScene implements Scene {
         if (inp.wasPressed("cancel")) this.mode = "menu";
         else if (inp.wasPressed("confirm") && ts.length) this.choice = { skill: ks[this.cursor], target: ts[Math.min(this.tcursor, ts.length - 1)].id };
       }
-    } else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
+    } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); this.done();
+      this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Story fights are on: gentler from now", col: "#cfe8b0", dur: 3.4, size: 7 }); return; }
+    else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
 
     // the battle speed setting hurries the animations along, but never a timing ring
-    if (!this.qte) { dt *= settings.get("battleSpeed"); this.dt = dt; }
+    if (!this.qte) { if (!this.saving) dt *= settings.get("battleSpeed"); this.dt = dt; }
     // coroutines
     this.co2 = this.co2.filter((c) => !c.next().done);
     if (this.co) {
@@ -925,7 +944,7 @@ export class BattleScene implements Scene {
     // meters along the top (and everything after) sit still while the camera leans in
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (GODLEE && !this.teamOn()) { /* no critter beside Lee and no Charlee yet: no TEAM bar */ } else if (GODLEE) { textFX(g, "TEAM", 17, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 4.5); barFX(g, 30, 6, 38, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2); } else textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); if (!GODLEE) barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
-    if (s.phase !== "won") { textFX(g, "NERVE", 198, 7, "#d8c8a0", 5); barFX(g, 210, 6, 40, s.resolve / 100, "#d06a5a", 2); }
+    if (s.phase !== "won" && !s.def.noRout && !(GODLEE && s.def.boss)) { const ny = this.inset.y ? 13 : 7; textFX(g, "NERVE", 198, ny, "#d8c8a0", 5); barFX(g, 210, ny - 1, 40, s.resolve / 100, "#d06a5a", 2); }
     if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (this.impact) { const c = this.cam, z = c.z, cx = Math.max(CW / 2 / z, Math.min(CW - CW / 2 / z, c.x)), cy = Math.max(CH / 2 / z, Math.min(CH - CH / 2 / z, c.y)); drawImpact(g, this.cv.width, this.cv.height, ((this.impact.x - cx) * z + CW / 2) * k, ((this.impact.y - cy) * z + CH / 2) * k, this.impact.t, this.impact.col); }
@@ -954,14 +973,14 @@ export class BattleScene implements Scene {
       const ap = (sk as { apply?: string }).apply, stc = s.spark && ap ? STATE_LOOK[ap]?.col : undefined;
       t.text = `${on ? "▸ " : "   "}${sk.name}${sk.kind === "craft" ? ` ×${s.pack[ks[i]] ?? 0}` : ""}`; t.style.fill = big ? "#ffd890" : this.isCmd(ks[i]) ? (on ? "#bfe0ff" : "#9ab8d0") : stc ? (on ? "#ffffff" : stc) : on ? "#ffe39a" : "#cfc3aa";
       const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), col = Math.floor(i / per);
-      t.x = x + 20 + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
+      t.x = x + this.inset.x + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
-    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : `Press ${keyFor("confirm")} to try again`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
+    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : this.def.noRout ? "Tap to leave the ring" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : this.def.noRout ? `Press ${keyFor("confirm")} to leave the ring` : `Press ${keyFor("confirm")} to try again${this.easier() ? `, or ${keyFor("cancel")} to try with gentler fights (Story)` : ""}`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
     if (!this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it
-      const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), right = x + 20 + Math.ceil(ks.length / per) * 180, col3 = Math.max(170, Math.min(280, this.hudRect.w * 0.3)), end = x + this.hudRect.w - col3 - 36;
+      const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), right = x + this.inset.x + Math.ceil(ks.length / per) * 180, col3 = Math.max(170, Math.min(280, this.hudRect.w * 0.3)), end = x + this.hudRect.w - col3 - this.inset.x - 16;
       const lx = Math.max(x + Math.max(220, Math.min(340, this.hudRect.w * 0.34)) + 24, right + 8);
       this.logText.x = lx; this.logText.style.wordWrapWidth = Math.max(0, end - lx); this.logText.visible = end - lx >= 140;
     }
@@ -993,10 +1012,11 @@ export class BattleScene implements Scene {
       else if (!a.bonded) { const f = (s.focus[a.id] ?? 0) / FOCUS_FULL; p.roundRect(bx, yy + 16, bw, 3, 1.5).fill({ color: 0x2a201a }); if (f > 0) p.roundRect(bx, yy + 16, bw * f, 3, 1.5).fill({ color: f >= 1 ? 0xffd060 : 0x8ab0d0 }); }
     });
     for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
-    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Team move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
-    p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
+    const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
+    if (!GODLEE || this.teamOn()) p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0 && (!GODLEE || this.teamOn())) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
-    this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor("guide")}: guide`}`;
+    this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor(GODLEE && padState.used ? "menu" : "guide")}: guide`}`;
+    if (this.inset.y) { this.cmdNote.style.wordWrapWidth = this.hint.x - this.hint.width - this.cmdNote.x - 24; this.cmdNote.y = this.hint.y + this.hint.height - this.cmdNote.height; } // the note fills the line up to the hints; a longer one grows upwards
   }
 
   private hpText: Text[] = [];

@@ -1,0 +1,233 @@
+{
+ "id": "gl-gw-garden",
+ "name": "The Flower Field",
+ "music": "town",
+ "legend": {
+  "*": "snow",
+  "-": "water",
+  "F": "campfire",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "i": "ice",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRReeeeeeeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRRRRRRRRR*****RRRR",
+  "RRRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRRRRR***********RR",
+  "RRRRRRRiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRR*RR******RRRR",
+  "RRRRRRiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRRR-----RRRR",
+  "RRRRRiiiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRR-----RRRR",
+  "RRRRRiiiiiiiiiiiiiiiiii*LRRRRRRRRRRRRRRRRRRRR-----RRRR",
+  "RR**RiiiiiiiiiiiiiiiiiiRRRRRRRRRRR*****RR*RRRR***RRRRR",
+  "RR***iLiiiiiiiiiiiiiiiiRRRRRRR***L**L***L********RRRRR",
+  "RR**RRiiiiiiiiiiiiiiiiRRRRRR***************L****RRRRRR",
+  "RRRRRRRiiiiiiiiiiiiiiRRRRRR**********************RRRRR",
+  "RRRRRRRR*RRRRRRRRRRRRRRRRRR**L****oooooo*****L***RRRRR",
+  "RRRRRRR**L*******L********L**********************RRRRR",
+  "RRRRRRR************************L****************RRRRRR",
+  "RRRRRRR**********************R****L*******L***RRRRRRRR",
+  "RRRRRRR*****L*********L******RRR**********RRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiLLiiiRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiiiiiiiLRRRRRRRRRRRRRRR",
+  "RRRRRR**********RRRRRRRRRiiiiiLiiiiiiiiRRRRRRRRRRRRRRR",
+  "RR*LLL******LL*****RRRRRRiLiiii*LiiiiiiRRRRRRRRRRRRRRR",
+  "R**LLL***F****LL****RRRRRLiiiLiiiiiiLiiRRRRRRRRRRRRRRR",
+  "R**********************R*iiiiiiiiiiiiiiRRRRRRRRRRRRRRR",
+  "RR**L******************RRRiiiiiLiiiiLiRRRRRRRRRRRRRRRR",
+  "RRRR*******************RRRRR*RRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRR******RRRRRR*******L***RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR*******RRRRRRR***********RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR*******RRRRRRR***********RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR*******RRRRRRRL**********RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR*******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR*******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRReeeeeeeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 8,
+   "y": 34
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "flag": "glitterway.warm.fern"
+   },
+   "kind": "water",
+   "at": [
+    [
+     11,
+     8,
+     11,
+     8
+    ],
+    [
+     20,
+     8,
+     20,
+     8
+    ],
+    [
+     6,
+     12,
+     6,
+     12
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "glitterway.warm.fern"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     18,
+     6,
+     18,
+     6
+    ],
+    [
+     14,
+     7,
+     14,
+     7
+    ],
+    [
+     7,
+     8,
+     7,
+     8
+    ],
+    [
+     16,
+     9,
+     16,
+     9
+    ],
+    [
+     13,
+     13,
+     13,
+     13
+    ],
+    [
+     20,
+     13,
+     20,
+     13
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.fell.gw-garden.0"
+   },
+   "kind": "plank",
+   "at": [
+    [
+     47,
+     9,
+     47,
+     9
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.fell.gw-garden.1"
+   },
+   "kind": "plank",
+   "at": [
+    [
+     47,
+     8,
+     47,
+     8
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.fell.gw-garden.2"
+   },
+   "kind": "plank",
+   "at": [
+    [
+     47,
+     7,
+     47,
+     7
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "set.glitterway-sledge"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     35,
+     22,
+     35,
+     22
+    ]
+   ]
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "glitterway.done"
+   },
+   "text": "Old Creaker is safe. Slide about as much as you like. The way back to camp is south."
+  },
+  {
+   "when": {
+    "not": "set.glitterway-sledge"
+   },
+   "text": "The door needs something heavy on the slab. Push the sledge across the ice.",
+   "at": [
+    29,
+    32
+   ]
+  },
+  {
+   "when": {
+    "not": "quest.glitterway.5"
+   },
+   "text": "Go through the ice flowers, and along to the skating pond. The way up is in its far corner.",
+   "at": [
+    8,
+    15
+   ]
+  },
+  {
+   "text": "The way up is at the far side of the skating pond.",
+   "at": [
+    19,
+    5
+   ]
+  }
+ ],
+ "resets": [
+  "glitterway.fell.gw-garden.0",
+  "glitterway.fell.gw-garden.1",
+  "glitterway.fell.gw-garden.2"
+ ]
+}

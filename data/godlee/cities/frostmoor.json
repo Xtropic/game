@@ -1,0 +1,136 @@
+{
+ "id": "frostmoor",
+ "name": "Frostmoor",
+ "land": "frostmoor",
+ "maps": [
+  "gl-fm-market",
+  "gl-fm-ring"
+ ],
+ "rooms": [
+  "gl-in-frostmoor-sukh",
+  "gl-in-frostmoor-kitchen",
+  "gl-in-frostmoor-song",
+  "gl-in-frostmoor-hall",
+  "gl-in-frostmoor-games",
+  "gl-in-frostmoor-post",
+  "gl-in-frostmoor-scarf",
+  "gl-in-frostmoor-felt",
+  "gl-in-frostmoor-elder",
+  "gl-in-frostmoor-doctor",
+  "gl-in-frostmoor-school",
+  "gl-in-frostmoor-eagle"
+ ],
+ "hats": [
+  {
+   "id": "fm-teapot",
+   "name": "A tiny felt hat with a very pointy top",
+   "from": "Frostmoor, the Winter Market, behind the carpets"
+  },
+  {
+   "id": "fm-ovoo",
+   "name": "The stone heap's woolly hat",
+   "from": "Frostmoor, the Ring Camp, by the stone heap"
+  }
+ ],
+ "quests": [
+  {
+   "id": "fmletter",
+   "name": "The letter that never got there",
+   "giver": "frostmoor-batu",
+   "steps": [
+    "Talk to Grandfather Sukh about the box. (The Winter Market, the ger with the red band, right by the river, at the west end.)",
+    "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
+    "Find the girl on the west side of the Ring Camp, who keeps her door open.",
+    "Run and tell the other Odval! She's at the south gate of the Winter Market."
+   ]
+  },
+  {
+   "id": "fmsong",
+   "name": "A song for a yak",
+   "giver": "frostmoor-nomin",
+   "steps": [
+    "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
+    "Take the horsehair to Nomin, in the Song Ger.",
+    "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
+    "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)"
+   ]
+  }
+ ],
+ "finds": [
+  "hat.fm-teapot",
+  "found.frostmoor.woodpile",
+  "found.frostmoor.eastend",
+  "found.frostmoor.shrine",
+  "found.frostmoor.frozen",
+  "found.frostmoor.bones",
+  "found.frostmoor.hall",
+  "hat.fm-ovoo",
+  "found.frostmoor.wood",
+  "found.frostmoor.maze",
+  "found.frostmoor.rock",
+  "found.frostmoor.behindbig",
+  "found.frostmoor.saddles",
+  "found.frostmoor.westend",
+  "fm.goat.done"
+ ],
+ "people": [
+  "frostmoor-gate",
+  "frostmoor-tsend",
+  "frostmoor-teaman",
+  "frostmoor-ice",
+  "frostmoor-fur",
+  "frostmoor-cold",
+  "frostmoor-lama",
+  "frostmoor-queuegoat",
+  "frostmoor-queue",
+  "frostmoor-crunch",
+  "frostmoor-wool",
+  "frostmoor-back",
+  "frostmoor-sukh",
+  "frostmoor-cook",
+  "frostmoor-eater",
+  "frostmoor-throat",
+  "frostmoor-nomin",
+  "frostmoor-bookkeep",
+  "frostmoor-lost",
+  "frostmoor-bones",
+  "frostmoor-batu",
+  "frostmoor-resting",
+  "frostmoor-scarves",
+  "frostmoor-welcome",
+  "frostmoor-ringman",
+  "frostmoor-stones",
+  "frostmoor-snouts",
+  "frostmoor-goatboy",
+  "frostmoor-goat",
+  "frostmoor-horses",
+  "frostmoor-kidrider",
+  "frostmoor-eagler",
+  "frostmoor-eagler2",
+  "frostmoor-sled",
+  "frostmoor-wood",
+  "frostmoor-sleepy",
+  "frostmoor-felter",
+  "frostmoor-elder",
+  "frostmoor-dulmaa",
+  "frostmoor-teacher",
+  "frostmoor-pupil",
+  "frostmoor-yak1",
+  "frostmoor-yak2",
+  "frostmoor-yak3",
+  "frostmoor-yak4",
+  "frostmoor-hush1",
+  "frostmoor-hush2",
+  "frostmoor-odval2",
+  "frostmoor-yakmum",
+  "frostmoor-yakcalf",
+  "frostmoor-dulmaa2",
+  "frostmoor-loose1",
+  "frostmoor-loose2",
+  "frostmoor-loose3"
+ ],
+ "faraway": [],
+ "from": [
+  "gl-frostmoor"
+ ]
+}

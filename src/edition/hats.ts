@@ -1,6 +1,8 @@
 // God Lee: Loughlan's hat collection. He hates a cold head, so he "borrows" other people's woolly hats.
 // Pure comedy (Mathew 2026-12-10): no story role. Each hat is a find or a story moment; the Notebook's Hats tab lists them.
 
+import { ADVENTURES, CITIES } from "./cities";
+
 export interface Hat { id: string; name: string; from: string; got: (f: Record<string, unknown>) => boolean; }
 
 const has = (k: string) => (f: Record<string, unknown>) => !!f[k];
@@ -25,6 +27,13 @@ export const HATS: Hat[] = [
   { id: "sunmarch", name: "A camel driver's wool cap", from: "Sunmarch, among the caravanserai bales", got: has("hat.sunmarch") },
   { id: "frostmoor", name: "A herder's fur-lined hat", from: "Frostmoor, by a storehouse on legs", got: has("hat.frostmoor") },
   { id: "quarry", name: "A quarryman's lost balaclava", from: "The old quarry", got: has("hat.quarry") },
+  ...[...CITIES, ...ADVENTURES].flatMap((c) => c.hats.map((h) => ({ ...h, got: has(`hat.${h.id}`) }))), // hats lost in the cities and towns
 ];
+
+/** The hat Lee found last (flags keep the order they were set in), for the second Lantern Night's "{hat}". */
+export function lastHat(f: Record<string, unknown>): string {
+  const id = Object.keys(f).filter((k) => k.startsWith("hat.") && f[k]).pop()?.slice(4);
+  return (HATS.find((h) => h.id === id) ?? HATS[0]).name.replace(/^(An?|The) /, (w) => w.toLowerCase());
+}
 
 export const hatsOwned = (f: Record<string, unknown>): Hat[] => HATS.filter((h) => h.got(f));

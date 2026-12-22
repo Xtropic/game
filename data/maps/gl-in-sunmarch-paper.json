@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-sunmarch-paper",
+ "name": "The Paper Makers",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#ww_kk_c#",
+  "#_______#",
+  "#_tt__x_#",
+  "#_______#",
+  "#x_____x#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 6
+  }
+ ]
+}

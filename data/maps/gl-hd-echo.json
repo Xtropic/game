@@ -1,0 +1,803 @@
+{
+ "id": "gl-hd-echo",
+ "name": "The Say-Again Caves",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRoooooooooooooooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRRoooooooooooooooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRooRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRooRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRooRRRRRooRRR",
+  "RRRRRRRRRooRRReeRRRRRoooRoRRRRRRRRooooRRRooRRR",
+  "RRRRRRRRRooRRRooRRRRoooooooRRRRRRooooooooooRRR",
+  "RRRRRRRRRooRRRooRRRooLLoooooRRRoooooLooooooRRR",
+  "RRRRRRRRRooRRRoooooooooooooooooooooooooooooRRR",
+  "RRRRRRRRRooRRRoooooooooooooooooooooooooooooRRR",
+  "RRRRRRRRRooRRRRRRRRRRooooLoRRRRRoooooooLoRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRoooRRRRRRRRRooooooRRRRRR",
+  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRRRR",
+  "RRRRLoRRRooRRRRRRRRRRooRRRRRRRRRRRRRooRRRRRRRR",
+  "RRRRooRRRooRRRRRRRRRRooRRRRRRRRRRRRRooRRRRRRRR",
+  "RRRRooRRRooRRRRRRRRRRooRRRRRRRRRRRRRooRRRRRRRR",
+  "RRRRooRRRooRRRRRRRRRRoooooRRRRRRRRRRooRRRRRRRR",
+  "RRRRooooooooRRRRRRRRRoooooooRRRRRRRRooRRRRRRRR",
+  "RRRRoooooooooRRRRRRRRoooLoooooooooooooRRRRRRRR",
+  "RRRoooooLooooRRRRRRRooooooooooooooooooRRRRRRRR",
+  "RRRooooooooooooooooooooooooLoRRRRRRRRRRRRRRRRR",
+  "RRRoooooooooooooooooooooooooRRRRRRRRRRRRRRRRRR",
+  "RRRRRooooooLoRRRRRRRRRooooRRRRRRR,,,,,,,RRRRRR",
+  "RRRRRRoooooRRRRRRRRRRRRRooRRRRRR,,L,,,,,RRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRooooo,,,,,,,,,L,RRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 6,
+   "y": 29
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "humdrum.call32"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     14,
+     11,
+     15,
+     14
+    ],
+    [
+     20,
+     11,
+     21,
+     11
+    ],
+    [
+     19,
+     12,
+     20,
+     14
+    ],
+    [
+     16,
+     13,
+     18,
+     14
+    ],
+    [
+     21,
+     13,
+     21,
+     14
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call32"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     22,
+     10,
+     23,
+     11
+    ],
+    [
+     25,
+     10,
+     25,
+     14
+    ],
+    [
+     24,
+     11,
+     24,
+     16
+    ],
+    [
+     26,
+     11,
+     26,
+     15
+    ],
+    [
+     23,
+     12,
+     23,
+     16
+    ],
+    [
+     27,
+     12,
+     27,
+     14
+    ],
+    [
+     22,
+     13,
+     22,
+     16
+    ],
+    [
+     28,
+     13,
+     30,
+     14
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call31"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     9,
+     5,
+     10,
+     19
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call31"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     9,
+     3,
+     33,
+     4
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call31"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     34,
+     3,
+     35,
+     9
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call30"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     41,
+     7,
+     42,
+     10
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call22"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     26,
+     26,
+     27,
+     26
+    ],
+    [
+     26,
+     29,
+     28,
+     29
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call22"
+   },
+   "kind": "grass",
+   "look": "dark",
+   "at": [
+    [
+     33,
+     27,
+     39,
+     27
+    ],
+    [
+     32,
+     28,
+     33,
+     29
+    ],
+    [
+     35,
+     28,
+     39,
+     28
+    ],
+    [
+     29,
+     29,
+     31,
+     29
+    ],
+    [
+     34,
+     29,
+     37,
+     29
+    ],
+    [
+     39,
+     29,
+     39,
+     29
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call22"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     24,
+     28,
+     25,
+     30
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call21"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     36,
+     17,
+     37,
+     22
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call21"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     29,
+     23,
+     35,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call20"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     21,
+     18,
+     22,
+     21
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call11"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     14,
+     25,
+     20,
+     26
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call10"
+   },
+   "kind": "cavefloor",
+   "look": "dark",
+   "at": [
+    [
+     5,
+     18,
+     5,
+     22
+    ],
+    [
+     4,
+     19,
+     4,
+     22
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.call32"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     31,
+     13,
+     31,
+     14
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 7,
+   "y": 30,
+   "r": 2.6,
+   "color": 16762992
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "r": 3,
+   "color": 11069600
+  },
+  {
+   "x": 8,
+   "y": 24,
+   "r": 2.2,
+   "color": 10470632
+  },
+  {
+   "x": 4,
+   "y": 22,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call10"
+   }
+  },
+  {
+   "x": 4,
+   "y": 19,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call10"
+   }
+  },
+  {
+   "x": 13,
+   "y": 25,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call11"
+   }
+  },
+  {
+   "x": 17,
+   "y": 25,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call11"
+   }
+  },
+  {
+   "x": 21,
+   "y": 25,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call11"
+   }
+  },
+  {
+   "x": 24,
+   "y": 23,
+   "r": 2.2,
+   "color": 10470632
+  },
+  {
+   "x": 21,
+   "y": 20,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call20"
+   }
+  },
+  {
+   "x": 21,
+   "y": 18,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call20"
+   }
+  },
+  {
+   "x": 29,
+   "y": 23,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call21"
+   }
+  },
+  {
+   "x": 33,
+   "y": 23,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call21"
+   }
+  },
+  {
+   "x": 36,
+   "y": 20,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call21"
+   }
+  },
+  {
+   "x": 24,
+   "y": 28,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call22"
+   }
+  },
+  {
+   "x": 28,
+   "y": 29,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call22"
+   }
+  },
+  {
+   "x": 36,
+   "y": 12,
+   "r": 2.2,
+   "color": 10470632
+  },
+  {
+   "x": 41,
+   "y": 11,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call30"
+   }
+  },
+  {
+   "x": 41,
+   "y": 8,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call30"
+   }
+  },
+  {
+   "x": 34,
+   "y": 8,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call31"
+   }
+  },
+  {
+   "x": 34,
+   "y": 4,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call31"
+   }
+  },
+  {
+   "x": 28,
+   "y": 3,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call31"
+   }
+  },
+  {
+   "x": 30,
+   "y": 13,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call32"
+   }
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call32"
+   }
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "r": 2.6,
+   "color": 10470632,
+   "when": {
+    "flag": "humdrum.call32"
+   }
+  },
+  {
+   "x": 11,
+   "y": 27,
+   "r": 2.2,
+   "color": 9416944
+  },
+  {
+   "x": 27,
+   "y": 25,
+   "r": 2.2,
+   "color": 9416944
+  },
+  {
+   "x": 39,
+   "y": 15,
+   "r": 2.2,
+   "color": 11571184
+  },
+  {
+   "x": 34,
+   "y": 28,
+   "r": 2.8,
+   "color": 9105584
+  },
+  {
+   "x": 38,
+   "y": 29,
+   "r": 2.6,
+   "color": 9105584
+  },
+  {
+   "x": 22,
+   "y": 13,
+   "r": 2.4,
+   "color": 16762992
+  },
+  {
+   "x": 3,
+   "y": 26,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 12,
+   "y": 24,
+   "r": 3.2,
+   "color": 9429247
+  },
+  {
+   "x": 17,
+   "y": 25,
+   "r": 3.2,
+   "color": 16769162
+  },
+  {
+   "x": 27,
+   "y": 22,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 35,
+   "y": 23,
+   "r": 3.2,
+   "color": 9429247
+  },
+  {
+   "x": 37,
+   "y": 20,
+   "r": 3.2,
+   "color": 10551224
+  },
+  {
+   "x": 32,
+   "y": 12,
+   "r": 3.2,
+   "color": 16769162
+  },
+  {
+   "x": 41,
+   "y": 9,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "r": 3.2,
+   "color": 9429247
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "r": 3.2,
+   "color": 10551224
+  },
+  {
+   "x": 25,
+   "y": 3,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 32,
+   "y": 3,
+   "r": 3.2,
+   "color": 9429247
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "r": 3.2,
+   "color": 16769162
+  },
+  {
+   "x": 10,
+   "y": 17,
+   "r": 3.2,
+   "color": 16751328
+  },
+  {
+   "x": 17,
+   "y": 13,
+   "r": 3.2,
+   "color": 10551224
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
+  {
+   "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "text": "WHEEEEEE!"
+  },
+  {
+   "when": {
+    "flag": "humdrum.seen",
+    "not": "humdrum.done"
+   },
+   "text": "Follow the little voice.",
+   "at": [
+    14,
+    11
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.call32",
+    "not": "humdrum.done"
+   },
+   "text": "The bars are open. Who's in there?",
+   "at": [
+    28,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.ec3",
+    "not": "humdrum.done"
+   },
+   "text": "Shout from the stone, and listen to what comes back. All of it.",
+   "at": [
+    36,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.ec2",
+    "not": "humdrum.done"
+   },
+   "text": "Shout from the stone. A slow echo means a long way through.",
+   "at": [
+    24,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.done"
+   },
+   "text": "Every way on is pitch dark. Shout from the stone, and listen to what comes back.",
+   "at": [
+    8,
+    25
+   ]
+  }
+ ],
+ "dark": {
+  "alpha": 0.44,
+  "lamp": 6
+ }
+}

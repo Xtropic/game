@@ -1,0 +1,108 @@
+{
+ "id": "gl-adv-morning-glintcats",
+ "name": "The glint cats",
+ "backdrop": "sand",
+ "intro": [
+  "Glint cats! They roll in mirror dust until they sparkle.",
+  "They dazzle. Put your lamp away and use something sticky: glue one, then launch it."
+ ],
+ "won": "The cats lose interest",
+ "lost": "Sat on by cats",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Glint cat",
+   "look": "mm-glintcat",
+   "skills": [
+    "nip",
+    "c.glim"
+   ],
+   "hp": 44,
+   "level": 11
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Glint cat",
+   "look": "mm-glintcat",
+   "skills": [
+    "nip",
+    "c.glim"
+   ],
+   "hp": 44,
+   "level": 11
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Queen of the cats",
+   "look": "mm-glintcat",
+   "skills": [
+    "nip",
+    "c.glim"
+   ],
+   "hp": 54,
+   "level": 11
+  }
+ ]
+}

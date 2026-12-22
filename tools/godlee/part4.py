@@ -24,7 +24,7 @@ def add(G):
     })
     goals.update({
         "g40": {SH: [9, 5]},
-        "g41": {TW: [16, 11]},
+        "g41": {TW + "?!glBallast": [12, 19], TW + "?!glTideClock": [16, 11], TW: [12, 12]},
         "g43": {TW: [16, 7], BH: [6, 5]},
     })
 
@@ -125,10 +125,8 @@ def add(G):
             say("clatter", "And I read the grey ship's papers last night. I read everything I'm not supposed to."),
             n("She pulls out a crumpled sheet. Most of it is lists of barrels. But one line says: ONE PASSENGER, SMALL, YELLOW COAT. TO THE GLOAM."),
             say("clatter", "The Gloam. The grey land far to the east, past the edge of every map. Nobody who goes there comes back."),
-            n("Kade has gone completely still."),
             say(LEE, "Kade. Yellow coat. Pip's got a yellow coat."),
             say("kade", "Lots of kids have yellow coats. Pip's at our aunt's. I told you."),
-            n("He walks off down the jetty. Charlee goes after him."),
             say("clatter", "Your lighthouse. It has a council, I hear. With a chair for a spymaster."),
             say(LEE, "How do you know that?"),
             say("clatter", "I'm a spy. Keep up."),
@@ -209,7 +207,6 @@ def add(G):
         n("The sailor looks at him for a long time."),
         mood("sad"), say("sailor", "There's a little girl on the flagship. Yellow coat. She sings to the troopers at night, so she doesn't get scared. Some of them have started humming along."),
         say("sailor", "I thought you should know. Seeing as you came back."),
-        n("Kade turns away and stares at the sea."),
         run("tideAfter"),
     ]
     S["tideAfter"] = [

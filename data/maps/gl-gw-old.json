@@ -1,0 +1,95 @@
+{
+ "id": "gl-gw-old",
+ "name": "The Clear Hall",
+ "music": "town",
+ "legend": {
+  "*": "snow",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "i": "ice"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRR********************RRRRRRRRR",
+  "RRRRRRRRRRR************************RRRRRRR",
+  "RRRRRRRRRRRiiiiiiiiiiiiiiiii*****L***RRRRR",
+  "RRRRRRRRRRiiiiiiiiiiiiiiiiiii********RRRRR",
+  "RRRRRRRRRRRiiiiiiiiiiiiiiiiii*******RRRRRR",
+  "RRRRRRRRRRRRiiiiiiiiiiiiiiii*******RRRRRRR",
+  "RRRRRRRRRRRRRRiiiiiiiiiiii******R**RRRRRRR",
+  "RRRRRRRRRRRRRRRRiiiiiiii**RRRRRRR***RRRRRR",
+  "RRRRRRR****RR********RRRRRRRRRRR*******RRR",
+  "RRRRR****************RRRRRRRRRR*****L***RR",
+  "RRRR*****************RRRRRRRRRR*********RR",
+  "RRRR*****************RRRRRRRRRRR********RR",
+  "RRRRR****************RRRRRRRRRRR*******RRR",
+  "RRRRRR*******RRRRRRRRRRRRRRRRRRRR****RRRRR",
+  "RRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRReeeeeeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 8,
+   "y": 26
+  }
+ ],
+ "states": [],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "not": "glitterway.her"
+   },
+   "text": "It's very quiet. Slide up and see what Sarnai found.",
+   "at": [
+    21,
+    12
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.cold"
+   },
+   "text": "Turn off the great steam wheel, before she thaws.",
+   "at": [
+    33,
+    14
+   ]
+  },
+  {
+   "when": {
+    "not": "glitterway.chest"
+   },
+   "text": "She's safe. Open Sarnai's chest, round the corner.",
+   "at": [
+    36,
+    21
+   ]
+  },
+  {
+   "text": "The sledge is the quick way out.",
+   "at": [
+    37,
+    24
+   ]
+  }
+ ],
+ "wide": 1.4,
+ "lift": 1.9
+}

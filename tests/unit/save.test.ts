@@ -17,5 +17,6 @@ describe("saves", () => {
   });
   it("upgrades a version-0 save", () => { const d = migrate({ place }); expect(d.version).toBe(SAVE_VERSION); expect(d.flags).toEqual({}); expect(d.playSeconds).toBe(0); });
   it("upgrades a version-1 save with no levels yet", () => { const d = migrate({ version: 1, place, flags: { a: 1 }, playSeconds: 5 }); expect(d.version).toBe(SAVE_VERSION); expect(d.party).toEqual({}); expect(d.gear).toEqual({}); expect(d.coin).toBe(0); expect(d.kith).toEqual({}); expect(d.flags).toEqual({ a: 1 }); });
-  it("refuses a save from a newer version", () => { expect(() => migrate({ version: 99 })).toThrow(); });
+  // It used to be refused, which read as "no save" and let the next autosave wipe it: putting the published game back a version would have cost Lee everything.
+  it("reads a save from a newer version as it is", () => { expect(migrate({ version: 99, place, flags: { a: 1 }, extra: 1 })).toMatchObject({ place, flags: { a: 1 } }); });
 });
