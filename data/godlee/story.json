@@ -16084,7 +16084,7 @@
    "id": "gurgle-find-oars",
    "map": "gl-gg-lake",
    "x": 26,
-   "y": 13,
+   "y": 14,
    "look": "glint",
    "talk": [
     {
@@ -18940,6 +18940,64 @@
           {
            "label": "We'll stop that cart",
            "do": [
+            {
+             "if": {
+              "stage": [
+               "g50",
+               "g51",
+               "g52",
+               "g53",
+               "g54",
+               "g55",
+               "g56",
+               "g57",
+               "g58",
+               "g59",
+               "g60",
+               "g61",
+               "g62",
+               "g63",
+               "g64",
+               "g65",
+               "g66",
+               "g67",
+               "g68",
+               "g69"
+              ]
+             },
+             "then": [
+              {
+               "say": "hurtle-winnie",
+               "text": "\"And watch the sky. The grey ships go over every day now. Aunt Bea counts them, and she's stopped telling me the number.\""
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "stage": [
+                 "g100",
+                 "g101",
+                 "g102",
+                 "g103",
+                 "g104",
+                 "g105",
+                 "g106",
+                 "g107",
+                 "g108",
+                 "g109",
+                 "g110"
+                ]
+               },
+               "then": [],
+               "else": [
+                {
+                 "say": "hurtle-winnie",
+                 "text": "\"And watch the sky. Two grey ships went over on Monday. They didn't stop and they didn't wave. Clanghammer wants copper for its gate now, and all the copper's up THERE.\""
+                }
+               ]
+              }
+             ]
+            },
             {
              "say": "hurtle-winnie",
              "text": "\"Bing bong! All aboard! The mine is up the hill. The first cart's by the platform.\""
@@ -22668,6 +22726,64 @@
          "set": {
           "hurtle.w4": true
          }
+        }
+       ]
+      },
+      {
+       "if": {
+        "stage": [
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ]
+       },
+       "then": [
+        {
+         "say": "hurtle-winnie",
+         "text": "\"I used to wave at every ship that went over. Now I just hold on to my hat until they've gone.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103",
+           "g104",
+           "g105",
+           "g106",
+           "g107",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [],
+         "else": [
+          {
+           "say": "hurtle-winnie",
+           "text": "\"I put the big parasols up so the grey ships can't see the sandwiches.\""
+          }
+         ]
         }
        ]
       },
@@ -26484,6 +26600,64 @@
     {
      "say": "hurtle-weigh",
      "text": "\"WINNIE. EXACTLY RIGHT. MAGNUS. EXACTLY RIGHT, AND FULL OF SANDWICHES.\""
+    },
+    {
+     "if": {
+      "stage": [
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69"
+      ]
+     },
+     "then": [
+      {
+       "say": "hurtle-weigh",
+       "text": "\"GREY SHIPS: ELEVEN. LAMPS STILL LIT IN THE VALLEY: ALL OF THEM. I COUNT THEM EVERY NIGHT NOW.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [],
+       "else": [
+        {
+         "say": "hurtle-weigh",
+         "text": "\"GREY SHIP, NOON. I WEIGHED ITS SHADOW. IT WEIGHS NOTHING. I DO NOT LIKE IT.\""
+        }
+       ]
+      }
+     ]
     }
    ],
    "when": {
@@ -26854,7 +27028,7 @@
       },
       {
        "say": "hurtle-magnus",
-       "text": "\"I'm strong as a cart and nearly as fast. If your lighthouse ever needs pushing anywhere, I'm your man.\""
+       "text": "\"The biggest lamp in the world, and you go out and fetch people home to it? I'd like to be on the fetching side for a change. I'm strong as a cart and nearly as fast.\""
       },
       {
        "choose": "Ask Magnus to join the lighthouse?",
@@ -40727,12 +40901,12 @@
      9
     ]
    ],
-   "spreadEvery": 0.34,
+   "spreadEvery": 0.36,
    "spreadBy": 0,
    "max": 0,
    "on": "",
    "burn": 0,
-   "wait": 3,
+   "wait": 5,
    "fail": [
     {
      "say": "",
@@ -57839,6 +58013,64 @@
     "text": "\"Well, somebody ought to tell it. This was a rope across the way on: DANGER, MAGNUS. I don't think we need that any more, do we?\""
    },
    {
+    "if": {
+     "stage": [
+      "g50",
+      "g51",
+      "g52",
+      "g53",
+      "g54",
+      "g55",
+      "g56",
+      "g57",
+      "g58",
+      "g59",
+      "g60",
+      "g61",
+      "g62",
+      "g63",
+      "g64",
+      "g65",
+      "g66",
+      "g67",
+      "g68",
+      "g69"
+     ]
+    },
+    "then": [
+     {
+      "say": "hurtle-magnus",
+      "text": "\"You see a lot from a runaway cart. There's a whole line of grey ships beyond the ridge now, and the hills under them have gone the colour of dishwater.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "stage": [
+        "g100",
+        "g101",
+        "g102",
+        "g103",
+        "g104",
+        "g105",
+        "g106",
+        "g107",
+        "g108",
+        "g109",
+        "g110"
+       ]
+      },
+      "then": [],
+      "else": [
+       {
+        "say": "hurtle-magnus",
+        "text": "\"You get a good view from a runaway cart. There's a grey ship been hanging about over the ridge. It's not after copper. It just... looks at the lamps.\""
+       }
+      ]
+     }
+    ]
+   },
+   {
     "set": {
      "hurtle.magnus": true,
      "quest.hurtle.6": true
@@ -59093,6 +59325,14 @@
        },
        {
         "say": "rhea",
+        "text": "\"Somebody should have walked up here years ago and said thank you. So. Thank you.\""
+       },
+       {
+        "say": "",
+        "text": "For a long time the Weighmaster doesn't say anything at all. A small drip of oil runs down its dial."
+       },
+       {
+        "say": "rhea",
         "text": "\"The mine's shut. There aren't any more full carts. But there's lots of people who'd love a ride.\""
        },
        {
@@ -59122,6 +59362,14 @@
        {
         "say": "ash",
         "text": "\"Wuff!\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"We live in a lighthouse. If you ever see the big lamp lit for you, will you come?\""
+       },
+       {
+        "say": "hurtle-weigh",
+        "text": "\"I WILL COME. I WILL COUNT EVERYBODY IN. I AM VERY GOOD AT COUNTING.\""
        },
        {
         "set": {
@@ -59169,6 +59417,14 @@
        },
        {
         "say": "rhea",
+        "text": "\"Somebody should have walked up here years ago and said thank you. So. Thank you.\""
+       },
+       {
+        "say": "",
+        "text": "For a long time the Weighmaster doesn't say anything at all. A small drip of oil runs down its dial."
+       },
+       {
+        "say": "rhea",
         "text": "\"The mine's shut. There aren't any more full carts. But there's lots of people who'd love a ride.\""
        },
        {
@@ -59198,6 +59454,14 @@
        {
         "say": "ash",
         "text": "\"Wuff!\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"We live in a lighthouse. If you ever see the big lamp lit for you, will you come?\""
+       },
+       {
+        "say": "hurtle-weigh",
+        "text": "\"I WILL COME. I WILL COUNT EVERYBODY IN. I AM VERY GOOD AT COUNTING.\""
        },
        {
         "set": {

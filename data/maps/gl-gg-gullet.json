@@ -21,7 +21,7 @@
   "RRRRRooooooRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
   "RRRRRooooRRRRRRRRRRRooRRRRRRRoooooooRRRRRR",
   "RRRRRRRooRRRRRRRRRRoooLRRRRooooooooooooRRR",
-  "RRRRRRRooRRRRRRRRRRoooooooooooooooooLooRRR",
+  "RRRRRRRooRRRRRRRRRRoooooooooooLoooooLooRRR",
   "RRRRRRRooooRRRRRRRoooooooooLoooooooooooRRR",
   "RRRRRoooooooRRRRRRRooooooRRRRoooooRRRRRRRR",
   "RRRRooooooooLRRRRRRRoooRRRRRRRRoooRRRRRRRR",
@@ -32,13 +32,13 @@
   "RRRRooooooooRRRRRRRRRRRRRRRRRRRwwwRRRRRRRR",
   "RRRRRRRwoooRRRRRRRRRRRRRRRRRRRRoooRRRRRRRR",
   "RRRRRRRwwRRRRRRRRRRRRRRRRRRRRRRoooRRRRRRRR",
-  "RRRRRRRwwRRRRRRRRRoooooRRRRRRooooooooRRRRR",
+  "RRRRRRRwwRRRRRRRRRoooLoRRRRRRooooooooRRRRR",
   "RRRRRRRwwRRRRRRRRoooooooooRooLooooooooRRRR",
   "RRRRRRRwwRRRRRRRooLooooooLooooooooooooRRRR",
   "RRRRRRRwwRRRRRRRoooooooooooooooooooooRRRRR",
   "RRRRRRRwwRRRRRRRoooooooooooooooooooooRRRRR",
   "RRRRRRRwwwwwwwwwwooooooooooooooooooLoRRRRR",
-  "RRRRRRRwwwwwwwwwwooooooooooRRoooooooRRRRRR",
+  "RRRRRRRwwwwwwwwwwooooooooooRRooooLLLRRRRRR",
   "RRRRRRRRRRRRwwRRRooooooooRRRRRoooooRRRRRRR",
   "RRRRRRRRRRRwwwwwRRRooooRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRwwwwwwwRRRooRRRRRRRRRRRRRRRRRRRR",
@@ -204,6 +204,18 @@
    "y": 15,
    "r": 2.4,
    "color": 16767392
+  },
+  {
+   "x": 21,
+   "y": 22,
+   "r": 3,
+   "color": 16762992
+  },
+  {
+   "x": 30,
+   "y": 11,
+   "r": 3,
+   "color": 16762992
   },
   {
    "x": 5,

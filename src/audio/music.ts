@@ -698,6 +698,10 @@ export const sfx = {
     audio.voice("drum", 0, tt - 6 * e, 0.3, 0.45, out);
     [74, 78, 81, 86].forEach((m, i) => audio.voice("bell", m, tt + i * 0.06, 0.6, 0.06, out));
   },
+  /** Off a mushroom, up into the air. */
+  boing(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [48, 55, 62, 69, 74].forEach((m, i) => audio.voice("pluck", m, t + i * 0.045, 0.16, 0.2 - i * 0.025, audio.sfxBus)); },
+  /** Off your feet and away: one long slippery rush. */
+  slide(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("whoosh", 0, t, 0.7, 0.14, audio.sfxBus); [76, 72, 69, 64].forEach((m, i) => audio.voice("flute", m, t + i * 0.09, 0.12, 0.06, audio.sfxBus)); },
   /** Cart wheels over a gap in the rails: clickety-clack, brighter the faster it goes. */
   rail(k: number): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.07, 0.1 + 0.12 * k, audio.sfxBus); audio.voice("pluck", 50 + Math.round(5 * k), t + 0.075, 0.07, 0.04 + 0.05 * k, audio.sfxBus); },
   /** Water rushing in or draining out: a long wash and a few drips. */
@@ -744,6 +748,16 @@ export const FUNNY = {
   },
   /** Iron on iron: a gate, a latch, something heavy dropping into place. */
   clank(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.2, 0.4, audio.sfxBus); audio.voice("bell", 52, t + 0.02, 0.25, 0.09, audio.sfxBus); audio.voice("bell", 59, t + 0.14, 0.3, 0.05, audio.sfxBus); },
+  /** A shutter opens and the wind gets up: one long rush of air, swelling and dying away. */
+  wind(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [[0, 0.09], [0.22, 0.15], [0.5, 0.1]].forEach(([d, v]) => audio.voice("whoosh", 0, t + d, 1.1, v, audio.sfxBus)); },
+  /** A shout, and the shout coming back off a wall: straight away, or after a long wait. */
+  echoquick(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [[0, 0.2], [0.16, 0.13]].forEach(([d, v]) => { audio.voice("flute", 69, t + d, 0.13, v, audio.sfxBus); audio.voice("flute", 65, t + d + 0.13, 0.2, v, audio.sfxBus); }); },
+  echoslow(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [[0, 0.2], [1.1, 0.09], [2.1, 0.045]].forEach(([d, v]) => { audio.voice("flute", 69, t + d, 0.13, v, audio.sfxBus); audio.voice("flute", 65, t + d + 0.13, 0.25, v, audio.sfxBus); }); },
+  echonone(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("flute", 69, t, 0.13, 0.2, audio.sfxBus); audio.voice("flute", 65, t + 0.13, 0.12, 0.12, audio.sfxBus); },
+  /** The mountain's own low hum. */
+  hum(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [38, 45, 50].forEach((m, i) => audio.voice("flute", m, t + i * 0.25, 2.6, 0.16, audio.sfxBus)); },
+  /** Three pipes, longest to shortest: the longer the pipe, the lower the note. */
+  pipelow(): void { sfx.note(50); }, pipemid(): void { sfx.note(57); }, pipehigh(): void { sfx.note(66); },
   /** A lamp catching light. */
   ding(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [76, 83, 88].forEach((m, i) => audio.voice("bell", m, t + i * 0.08, 0.5, 0.07, audio.sfxBus)); },
   /** Something dropping into water. */

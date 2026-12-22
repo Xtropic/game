@@ -89,5 +89,12 @@
   "hurtle.grand"
  ],
  "apart": [],
+ "first": {
+  "stage": "g35",
+  "glStar": true,
+  "glEngine": true,
+  "glKind": true,
+  "chair.nan": true
+ },
  "opens": "g35"
 }
