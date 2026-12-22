@@ -41,7 +41,7 @@ jobs:
   play:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: ${{ matrix.test == 'godlee-whole' && 180 || 45 }} # the whole story in one go takes about two hours here
     strategy: { fail-fast: false, matrix: { test: "${{ fromJson(needs.build.outputs.tests) }}" } }
     steps:
       - uses: actions/checkout@v4
