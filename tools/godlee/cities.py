@@ -242,11 +242,23 @@ class City:
         if not warm: C.coldof[aid] = C.coldlines[C.cold % len(C.coldlines)]; C.cold += 1  # put round everything they say, quests and shops too, in write()
         a = C.G["actor"](aid, m, x, y, look, t, when, name); C.actors.append(a); C.folkids.append(aid); return a
 
-    def tale(C, who, before, raid, later, last, end):
+    def tale(C, who, before, raid, later, last, end, rung=None):
         """What someone says as the main story goes on: before the grey ships come to the Clash, just after, once the lighthouse has its
-        council (g36), when everyone is getting ready (g100), and once it is over (g104 on). For C.person(...): talk=C.tale("id", ...)."""
+        council (g36), when everyone is getting ready (g100), and once it is over (g104 on). For C.person(...): talk=C.tale("id", ...).
+        rung: what they say, once, when Lee has put things right here (<place>.done); until then they stay as they were just after the raid."""
         iff = C.G["iff"]; st = lambda a, b: [f"g{i}" for i in range(a, b + 1)]; t = lambda x: C.lines(f"{C.pid}-{who}", x)
-        return [iff({"stage": st(104, 110)}, t(end), [iff({"stage": st(100, 103)}, t(last), [iff({"stage": st(36, 99)}, t(later), [iff({"flag": "glClashDone"}, t(raid), t(before))])])])]
+        return [iff({"stage": st(104, 110)}, t(end), [iff({"stage": st(100, 103)}, t(last), [iff({"flag": f"{C.pid}.done", "not": f"told.{C.pid}-{who}"}, [C.G["sett"](**{f"told.{C.pid}-{who}": True}), *t(rung)], [iff({"flag": f"{C.pid}.done"}, t(later), [iff({"flag": "glClashDone"}, t(raid), t(before))])]) if rung else iff({"stage": st(36, 99)}, t(later), [iff({"flag": "glClashDone"}, t(raid), t(before))])])])]
+    def hush(C, flag, stay):
+        """While flag is set (after a raid, say) the streets empty: everyone out of doors goes in, but for those in stay, {person id: a worried line said first}."""
+        for a in C.actors:
+            who = a["id"][len(C.pid) + 1:]
+            if a["id"] not in C.folkids or a["map"] not in C.maps: continue
+            if who not in stay: n = (a.get("when") or {}).get("not", []); a["when"] = {**(a.get("when") or {}), "not": [*(n if isinstance(n, list) else [n]), flag]}
+            elif stay[who]: a["talk"] = [C.G["iff"]({"flag": flag}, C.lines(a["id"], stay[who]), []), *a["talk"]]
+    def afterwards(C, who, talk):
+        """What someone says, once, when Lee has put things right here (<place>.done)."""
+        a = next(a for a in C.actors if a["id"] == f"{C.pid}-{who}"); told = f"told.{a['id']}"
+        a["talk"] = [C.G["iff"]({"flag": f"{C.pid}.done", "not": told}, [C.G["sett"](**{told: True}), *C.lines(a["id"], talk)], a["talk"])]
     def thing(C, id, m, x, y, name, talk, look="glint", when=None):
         """Something to look at. Its sparkle fades once Lee has looked, so what he hasn't found yet stands out (exploreScene.ts)."""
         m, x, y = C.at(m, x, y); seen = [] if id.startswith("find-") else [C.G["sett"](**{f"seen.{C.pid}-{id}": True})]; a = C.G["actor"](f"{C.pid}-{id}", m, x, y, look, seen + C.lines(None, talk), when, name); C.actors.append(a); return a
@@ -429,7 +441,7 @@ def finish(G):
     for C in DONE:
         for to, ways in C.guides.items():
             for at in G["goals"].values():
-                if to in at: [at.setdefault(m, list(xy)) for m, xy in ways.items()]
+                if to in at: [at.setdefault(m, list(xy)) for m, xy in [*ways.items(), *((r[0], (r[1], r[2] - 1)) for r in C.rooms.values())]]  # in a room, the door
         for q in C.quests: who, m = C.where[q["id"]]; m = next((C.doors[r][0] for r, v in C.rooms.items() if v[0] == m), m); d[q["id"]] = dict(name=who, where=json.load(open(os.path.join(MAPS, m + ".json")))["name"], steps=q["steps"], city=True)
         d.update(C.errands)
     with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")

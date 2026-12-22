@@ -406,6 +406,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
       for (const d of place.depth) this.people.addChild(d.view);
       if (this.roomBox()) place.under.addChildAt(new Graphics().rect(-2000, -2000, 6000, 6000).fill(0x16110e), 0); // the dark of the rest of the house, as far as the screen goes
+      { const b = this.roomBox(); if (b) place.carryWalls(b); }
       if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
     }).catch(() => { clearTimeout(giveUp); if (this.painted === place) { this.painted = null; this.world.renderable = true; } });

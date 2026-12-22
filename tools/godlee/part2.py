@@ -451,7 +451,7 @@ def add(G):
         n("In the chaos, nobody saw Skarra's troopers in the tea shop. Nan's old Lightkeeper journal, the one she kept under the counter, is gone."),
         n("And when Kade comes running back across the empty arena, he's alone."),
         say("kade", "Pip. I can't find Pip. She was right behind me. She was RIGHT behind me."),
-        sett(glClashDone=True),
+        sett(**{"glClashDone": True, "cloudspire.hush": True}),  # the city goes indoors (city_cloudspire.py)
         run("spark"),
     ]
     S["spark"] = [
