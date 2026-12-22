@@ -53,7 +53,7 @@ try {
     console.log("  rounds fought:", rounds, JSON.stringify(f));
     if (!f.won) fail("the Pet Show was not won with two level 8-9 critters"); else ok(`Pet Show won: rank ${f.rank}, coin ${f.coin}`);
     for (let i = 0; i < 20 && (await ex()).dialog; i++) { await listen(); await key("Enter", 400); }
-    if (posy.size === 3) ok("Posy says hello, gives her news of the story, and speaks after the final: " + [...posy].join(" / ")); else fail(`Posy spoke ${posy.size} times, not 3 (hello, her news, after): ${[...posy].join(" / ")}`);
+    if (posy.size === 2) ok("Posy says hello and speaks after the final, with no story news before she has said who she is: " + [...posy].join(" / ")); else fail(`Posy spoke ${posy.size} times, not 2 (hello, after): ${[...posy].join(" / ")}`);
     await shot("3-after");
   }
   // a training trip from the ledger

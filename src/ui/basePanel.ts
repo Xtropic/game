@@ -638,7 +638,7 @@ export class BasePanel {
     const top = st.y + st.height + 12;
     this.view.addChild(new Graphics().rect(x0 + 12, top - 6, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     const msgLines = GODLEE ? Math.max(1, Math.ceil(this.msg.length / 105)) : 1, coachOn = GODLEE && !this.f[`coach.${TABS[this.tab]}`] && !!this.coachSteps();
-    const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : 46 + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) + (coachOn ? Math.round(fs * 2.8) + 24 : 0) : 0); // a long day report and the Try it box get room of their own
+    const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : (far ? 54 : 46) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) + (coachOn ? Math.round(fs * 2.8) + 24 : 0) : 0); // a long day report and the Try it box get room of their own
     let body = { x: x0 + 14, y: top, w: W - 28, h: y0 + H - footH - top };
     let listW = Math.round(small ? Math.min(160, body.w * 0.42) : Math.min(far ? 340 : 260, body.w * 0.33));
     if (this.tab !== this.lastPage) { this.lastPage = this.tab; this.scroller.reset(); }
