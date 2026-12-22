@@ -11,27 +11,27 @@ removes the single file. For a map-only picture, move the file from `painted/peo
 |---|---|---|---|---|---|
 | `gl-lampcrab` | `battle/gl-lampcrab.webp`, `people/gl-lampcrab.webp` | left, nearly front on | 1.2, 28 | Wick the lamp crab, inside a lit brass lantern | the Gurgles |
 | `gg-clonk2` | `people/gurgle-folk.webp` | the viewer | 3.2 | Old Clonk delighted, in his copper pot | the Gurgles |
-| `gg-pup` | `people/gurgle-folk.webp` | right | 0.85 | Button, a grey seal pup in his white coat | the Gurgles |
-| `hd-thrum` | `battle/hd-thrum.webp`, `people/humdrum-folk.webp` | left | 3.5, 72 | Thrum, the voice of the mountain (guardian) | the Humdrums |
-| `mw-guardian` | `battle/mw-guardian.webp`, `people/muddlewood-folk.webp` | left | 3.2, 66 | The mossy old badger in twig spectacles (guardian) | the Muddlewood |
+| `gg-pup` | `people/gurgle-folk.webp` | right | 0.85 | Button, a pup made of sea foam, mostly eyes | the Gurgles |
+| `hd-thrum` | `battle/hd-thrum.webp`, `people/humdrum-folk.webp` | left | 3.5, 72 | Thrum, the voice of the mountain, a great cloud-headed creature with horns (guardian) | the Humdrums |
+| `mw-guardian` | `battle/mw-guardian.webp`, `people/muddlewood-folk.webp` | left | 3.2, 66 | Bramblebeard the mossback, ferns and three toadstools on his back, twig spectacles (guardian) | the Muddlewood |
 | `gl-weighmaster` | `battle/gl-weighmaster.webp`, `people/gl-weighmaster.webp` | the viewer (battle entry marked left) | 4.6, 84 | The Weighmaster, stern (guardian) | the Hurtlestone Mine |
 | `gl-weighmaster-happy` | `people/gl-weighmaster-happy.webp` | the viewer | 4.6 | The same machine and pose, delighted, needle dead centre | the Hurtlestone Mine |
 | `gl-captaincrab` | `battle/gl-captaincrab.webp`, `people/gl-captaincrab.webp` | left | 4.0, 80 | The Captain, jammed in a ship's stove, tipping his hat (guardian) | the Groaning Countess |
 | `uk-grum` | `battle/uk-grum.webp`, `people/kettle-folk.webp` | left | 3.0, 66 | Grumblecrust the basalt tortoise (guardian) | the Rainbow Kettle |
 | `mm-simurgh` | `battle/mm-simurgh.webp`, `people/morning-folk.webp` | left | 3.6, 74 | The Simurgh of the Mirrors (guardian) | the House of a Thousand Mornings |
 | `bd-grumble` | `battle/bd-grumble.webp`, `people/glitterway-folk.webp` | left | 2.7, 66 | Old Grumble, awake, icicle in his ear (guardian) | the Glitterway |
-| `gg-bat` | `people/gurgle-folk.webp` | the viewer | 0.6 | A furry brown bat, asleep upside down | the Gurgles |
-| `hd-hullo` | `people/humdrum-folk.webp` | left | 0.8 | Hullo, the shy pale blue calf | the Humdrums |
+| `gg-bat` | `people/gurgle-folk.webp` | the viewer | 0.6 | A furry little bat hanging by a stalk, its wings like a big purple flower | the Gurgles |
+| `hd-hullo` | `people/humdrum-folk.webp` | left | 0.8 | Hullo, a shy young one of Thrum's kind | the Humdrums |
 | `hd-hushwing` | `battle/hd-hushwing.webp`, `people/hd-hushwing.webp` | left, nearly front on | 0.9, 26 | A sleepy, grumpy lilac hushwing | the Humdrums |
-| `hd-beetle` | `battle/hd-beetle.webp` | left | 0.9, 26 | A sock beetle with its stripy sock | the Humdrums |
-| `mw-critter` | `battle/mw-critter.webp`, `people/mw-critter.webp` | left | 0.8, 24 | A whisperling with leaf ears | the Muddlewood |
+| `hd-beetle` | `battle/hd-beetle.webp` | left | 0.9, 26 | A yarn beetle, a walking ball of wool | the Humdrums |
+| `mw-critter` | `battle/mw-critter.webp`, `people/mw-critter.webp` | left | 0.8, 24 | A whisperling of another world | the Muddlewood |
 | `gg-clonk` | `battle/gg-clonk.webp`, `people/gg-clonk.webp` | the viewer | 4.0, 72 | Old Clonk, cross, under his bronze bell: the very same crab and face as `gg-clonk2` (4.0 tiles with the bell, so the crab himself matches `gg-clonk2` at 3.2) | the Gurgles |
 | `gl-bootcrab` | `battle/gl-bootcrab.webp`, `people/gl-bootcrab.webp` | left | 0.9, 26 | A boot crab saluting from an old brown boot | the Groaning Countess |
 | `gl-bossparrot` | `battle/gl-bossparrot.webp`, `people/gl-bossparrot.webp` | left | 0.9, 28 | A round, bossy parrot, mid-shout | the Groaning Countess |
 | `uk-grumhot` | `people/kettle-folk.webp` | left | 3.0 | Grumblecrust in the same pose, asleep, every crack glowing (steam: draw it in the game) | the Rainbow Kettle |
-| `uk-clinker` | `battle/uk-clinker.webp`, `people/kettle-folk.webp` | left | 0.95, 26 | A candle pup with a flame on its tail | the Rainbow Kettle |
+| `uk-clinker` | `battle/uk-clinker.webp`, `people/kettle-folk.webp` | left | 0.95, 26 | A candle pup of golden wax, its flame on the top of its head | the Rainbow Kettle |
 | `uk-clinkerback` | `battle/uk-clinkerback.webp`, `people/kettle-folk.webp` | left | 1.1, 28 | A lava hedgehog | the Rainbow Kettle |
-| `uk-moth` | `battle/uk-moth.webp`, `people/kettle-folk.webp` | left | 0.8, 26 | An ember moth | the Rainbow Kettle |
+| `uk-moth` | `battle/uk-moth.webp`, `people/kettle-folk.webp` | left | 0.8, 26 | An ember moth, four petal wings lit from inside | the Rainbow Kettle |
 | `gl-coralnewt` | `battle/gl-coralnewt.webp` | left | 0.9, 26 | A coral newt with coral-branch gills | the Groaning Countess |
 | `mm-hodhod` | `people/morning-folk.webp` | left | 0.9 | Hodhod the hoopoe, wing out like a tour guide | the House of a Thousand Mornings |
 | `mm-glintcat` | `battle/mm-glintcat.webp`, `people/morning-folk.webp` | left | 0.9, 26 | A glint cat kitten | the House of a Thousand Mornings |
