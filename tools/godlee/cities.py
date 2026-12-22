@@ -282,6 +282,7 @@ class City:
         for k in range(1, len(steps) + 1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
         start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
+        a["talk"] = [iff({"flag": f"kd.broken.{C.landid}", "not": q(1)}, [G["say"](cid, C.coldlines[len(id) % len(C.coldlines)])], a["talk"])]  # nobody asks a favour of someone who marched on their land
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}
         C.quests.append(dict(id=id, name=name, giver=a["id"], steps=[s["todo"] for s in steps])); C.where = getattr(C, "where", {}); C.where[id] = (gname, a["map"])
 
@@ -348,7 +349,7 @@ def finish(G):
     """Called from part1.py after quests: lists the cities' quests on the notebook's Favours page."""
     p = os.path.join(DATA, "godlee", "favours.json"); d = json.load(open(p))
     for C in DONE:
-        for q in C.quests: who, m = C.where[q["id"]]; d[q["id"]] = dict(name=who, where=json.load(open(os.path.join(MAPS, m + ".json")))["name"], steps=q["steps"], city=True)
+        for q in C.quests: who, m = C.where[q["id"]]; m = next((C.doors[r][0] for r, v in C.rooms.items() if v[0] == m), m); d[q["id"]] = dict(name=who, where=json.load(open(os.path.join(MAPS, m + ".json")))["name"], steps=q["steps"], city=True)
     with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
 
 
