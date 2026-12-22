@@ -1615,7 +1615,7 @@ export class ExploreScene implements Scene, StoryHost {
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
     const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); this.jolt = 0.45; }
     if (!r.float && !r.soft && !air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
-    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; /* looked up every time: everybody is made afresh when a late picture arrives */ if (cart) { cart.x = x; cart.y = y + sway; if (r.turn) { const h = cart.texture.height * Math.abs(cart.scale.y) / 2, a = (Math.abs(bx - ax) >= Math.abs(by - ay) ? Math.sign(bx - ax) || 1 : 1) * (r.at / h); cart.rotation = a; cart.x -= Math.sin(a) * h; cart.y += (Math.cos(a) - 1) * h; } }
+    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; /* looked up every time: everybody is made afresh when a late picture arrives */ if (cart) { cart.x = x; cart.y = y + sway; }
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
@@ -1903,7 +1903,10 @@ export class ExploreScene implements Scene, StoryHost {
       const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
       for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
         if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
-        place(n.sprite, n.a.look, fx, fy, "down", false); if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }
+        place(n.sprite, n.a.look, fx, fy, "down", false);
+        const ball = this.figs.get(n.sprite) as (PaintFig & { over?: boolean }) | undefined, rolls = !!this.rail?.turn && this.rail.who === n.a.id; // a ball turns over as it rolls, about its own middle, and never leaves its groove
+        if (ball && (rolls || ball.over)) { const r = this.rail, hh = (ball.hpx ?? 16) / 2; let i = 1; if (r) while (i < r.len.length - 1 && r.len[i] < r.at) i++; const a = rolls && r ? (r.at / hh) * (r.pts[i] && r.pts[i][0] < r.pts[i - 1][0] ? -1 : 1) : 0; ball.over = rolls; ball.body.rotation = a; ball.body.position.set(-Math.sin(a) * hh, (Math.cos(a) - 1) * hh); }
+        if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
     }
     depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });
