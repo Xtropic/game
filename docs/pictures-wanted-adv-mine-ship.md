@@ -14,10 +14,10 @@ ground, no shadow, no writing, and nothing that looks like a character from an e
 | `gl-copperbeetle` | Copper beetle: a stout beetle with a shell gone green like old copper, bright pink-orange metal showing where it is scratched | battle | 26 | left |
 | `gl-crystalcrab` | Crystal crab: a chunky crab with clear violet crystals growing out of its shell, and glassy claws | battle | 28 | left |
 
-## The Groaning Countess (Tidewhistle), a wrecked ship that tilts
+## The Groaning Countess (Tidewhistle), a bright wreck in a sunny coral lagoon that tilts
 | id | what it is | used for | height | faces |
 |---|---|---|---|---|
-| `gl-captaincrab` | The guardian: a giant hermit crab squeezed into a ship's iron stove for a shell, far too small for him, wearing a captain's hat and a gold-braided coat collar. Grumpy because he's uncomfortable | both | 4 tiles, 80 | left |
+| `gl-captaincrab` | The guardian: a giant orange hermit crab squeezed into a ship's iron stove for a shell, far too small for him, wearing a captain's hat with gold braid. Grumpy because he's uncomfortable, not scary | both | 4 tiles, 80 | left |
 | `gl-captaincrab-happy` | The same crab in a big round copper diving helmet for a shell, hat still on, blissfully comfortable | map | 4 tiles | left |
-| `gl-bootcrab` | Boot crab: a small hermit crab living in an old leather boot, laces trailing | both | 0.9 tiles, 26 | left |
-| `gl-bellowfish` | A round, comical puffed-up fish with a trumpet-shaped mouth, sitting on its fins | battle | 26 | left |
+| `gl-bootcrab` | Boot crab: a small, bright hermit crab living in an old leather boot, laces trailing | both | 0.9 tiles, 26 | left |
+| `gl-bossparrot` | A round, very bossy parrot in scarlet, yellow and blue, beak open mid-shout, chest puffed out | both | 0.9 tiles, 28 | left |
