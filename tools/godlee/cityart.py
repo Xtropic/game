@@ -380,8 +380,9 @@ def people(figs, name="folk"):
     """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
     and lists them in public-godlee/painted/index.json (and their legs in rig.json).
     figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
-    drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
-    keeps a picture of their own for the join card and the battle line)}."""
+    drawn here, crop=only the top share of it, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    keeps a picture of their own for the join card and the battle line; or for something drawn here, how it stands there:
+    battle=dict(rig="beast", h=26, left=True))}."""
     P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; D = f"{P}/{pe['dir']}"; rp = D + pe["rig"]; rig = json.load(open(rp)); pics = {}
     for look, o in figs.items():
         old = pe["figs"].get(o.get("of")); f = look + ".webp"; entry = {k: v for k, v in (old or {}).items() if k != "r"}
@@ -397,12 +398,13 @@ def people(figs, name="folk"):
             if o.get("grey"): y0, y1 = (int(v * a.shape[0]) for v in o["grey"]); c = a[y0:y1, :, :3]; m = (np.clip((c.max(-1) - c.min(-1) - 95) / 40, 0, 1) * np.clip((c[..., 0] - c[..., 1] - 45) / 30, 0, 1))[..., None]; a[y0:y1, :, :3] = c * (1 - m) + np.clip(c.mean(-1, keepdims=True) * 1.15 + 62, 0, 255) * m  # red hair or beard, gone grey
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
             if o.get("wear"): im = hat(im, *(o["wear"] if isinstance(o["wear"], tuple) else (o["wear"],)))
+        if o.get("crop"): im = im.crop((0, 0, im.width, int(im.height * o["crop"])))
         if "h" in o: entry["h"] = o["h"]
         if o.get("still"): entry["still"] = True
         legs = rig.get(o["of"] if old.get("r") else old["file"]) if old else None
         if o.get("battle"):  # a recruit fights in the same clothes
             bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); im.save(D + f, quality=88, method=4); im.save(f"{bf}/{f}", quality=88, method=4)
-            bi[look] = {**bi.get(o["of"], {"rig": "person", "h": 54}), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
+            bi[look] = {**(o["battle"] if isinstance(o["battle"], dict) else bi.get(o.get("of"), {"rig": "person", "h": 54})), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
             if legs: rig[f] = legs
         else:
             pics[look] = im; entry["file"] = name + "-folk.webp"

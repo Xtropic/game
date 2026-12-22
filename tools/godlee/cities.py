@@ -309,5 +309,5 @@ if __name__ == "__main__" and sys.argv[1:2] == ["join"]:
     import cityart
     for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module(next(p for p in ("city_", "adv_") if os.path.exists(os.path.join(HERE, p + name + ".py"))) + name).JOIN]
 if __name__ == "__main__" and sys.argv[1:2] == ["people"]:
-    import cityart
+    import cityart, advart  # noqa: F401  (advart draws the adventure places' creatures)
     for name in sys.argv[2:]: folk = importlib.import_module(next(p for p in ("city_", "adv_") if os.path.exists(os.path.join(HERE, p + name + ".py"))) + name).FOLK; cityart.people(folk, name); print(name, len(folk), "figures")
