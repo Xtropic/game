@@ -29,7 +29,6 @@
 
 ## claude/keen-ride (Rainbow Kettle, House of a Thousand Mornings)
 - `adventure-kettle` fails: in gl-uk-organ Lee stops at (26,9) and never reaches (29,6).
-- Its parts of the story say `mornings`, but the place is `morning`, so nobody sent Lee there and nobody remembered it afterwards. Mended here in `gathering.py`.
 - `src/kith/compat.ts` had no critter that Parvaneh loves. Mended here (mistwing).
 - The camera's `gaze` step and cloud/sea-caves' `look` step do the same thing. So do `tracks` here and `tunes` there. Agree on one of each.
 
@@ -44,15 +43,15 @@
 - `src/world/adventure.ts` and the `ride` step now differ from cloud/adv-mine-ship's: `float` here, `jump` there. Both are wanted.
 
 ## cloud/story
-- `gathering.py`: see `mornings` above. `countess` has lines, but no place has been built.
+- `gathering.py` said `mornings`, but the place is `morning`, so nobody sent Lee there and nobody remembered it afterwards. Mended here. `countess` has lines, but no place has been built.
 
 ## polish branches
 - polish-xbox and critters each built a screen for typing a name, and polish-xbox and polish-menus each built a safe edge for a television. One of each is kept.
 - `src/ui/quests.ts` must learn each new place's two letters. Missing were mm, mw, gw, fm; and uk was put in Frostmoor but is Emberglen's.
 
 ## Everybody: names used for two different people
-Old Karma / Karma the juggler; Barnaby Nut / Barnaby Twig; Finn at the rift / Finn Reedy; Wilf / Old Wilf; Nettie / Nettie Plank; Sonam the friend / Sonam the tea picker; Dorji the herder / Dorji of the copper pots; Pip / Pip-Pip.
+Old Karma / Karma the juggler; Barnaby Nut / Barnaby Twig; Finn at the rift / Finn Reedy; Wilf / Old Wilf; Nettie / Nettie Plank; Dorji the herder / Dorji of the copper pots; Pip / Pip-Pip.
 "Something enormous" is both Old Grumble (Glitterway) and Grumhot (Kettle).
 
 ## Everybody: money
-Gifts of coins add up to about 8,100, against 485 before the cities and adventures came. Nobody has yet compared this with what the shops charge.
+Gifts of coins written into the story add up to about 8,400 (a little less in one game, where some are either/or), against 485 before the cities and adventures came. One of every single thing in all 28 God Lee shops costs about 2,900. Fights pay on top. So once two or three cities are done, money stops mattering. Either halve the gifts or give Lee something big to save for.
