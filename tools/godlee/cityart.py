@@ -70,9 +70,16 @@ def thing(w, h):
     return deco
 
 
+def own(name):
+    """A thing only one place has: its city_<id>.py may have art(A), which adds drawings to MADE."""
+    import glob, importlib; here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [here] * (here not in sys.path)
+    for p in sorted(glob.glob(os.path.join(here, "city_*.py"))): getattr(importlib.import_module(os.path.basename(p)[:-3]), "art", lambda A: None)(sys.modules[__name__])
+    return MADE[name]
+
+
 @lru_cache(None)
 def made(spec):
-    name, _, arg = spec.partition(":"); w, h, fn = MADE[name]; k = U * SS
+    name, _, arg = spec.partition(":"); w, h, fn = (MADE.get(name) or own(name)); k = U * SS
     im = Image.new("RGBA", (int(w * k), int(h * k)), (0, 0, 0, 0)); fn(im, ImageDraw.Draw(im), k, *([arg] if arg else []))
     im = im.resize((int(w * U), int(h * U)), Image.LANCZOS); a = np.asarray(im).astype(np.float32).copy()
     r = np.random.default_rng(sum(map(ord, spec)))  # a painted grain
@@ -305,6 +312,12 @@ def under(im, raw, city, A, PX, rock):
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); lay = Image.new("RGBA", im.size, (30, 24, 48, 0)); d = ImageDraw.Draw(lay)
     for x0, y0, x1, y1, dark in city.get("shade", []): d.rectangle(((x0 + A) * PX, (y0 + A) * PX, (x1 + A) * PX, (y1 + A) * PX), fill=(30, 24, 48, int(dark * 255)))
     la = np.array(lay.filter(ImageFilter.GaussianBlur(PX * .25))); la[..., 3] = np.where(land, la[..., 3], 0); im.alpha_composite(Image.fromarray(la)); d = ImageDraw.Draw(im, "RGBA")
+    if city.get("edge") == "dunes":  # the rock that joins the map's edge is open desert, the same dunes as round the old town (surround.py)
+        import surround
+        m = surround.from_border(np.pad(np.array([[k == "rock" for k in r_] for r_ in raw]), A, mode="edge")); m = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
+        m = np.clip((blur(m, PX * .22) + wob * .06 - .5) * 7 + .5, 0, 1)[..., None]; a = np.asarray(im.convert("RGB")).astype(np.float32)
+        lee = 1 - .22 * np.clip(blur(1 - m[..., 0], PX * .3) * 2, 0, 1)[..., None] * m; a = a * (1 - m) + surround.dunes(H, W, (247, 205, 128), (226, 166, 88), (170, 108, 58), 21 + len(raw[0]) + sum(map(ord, "".join(raw[th // 2]))) % 50, PX) * lee * m
+        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im, "RGBA")
     at = lambda x, y: raw[min(max(y, 0), th - 1)][min(max(x, 0), tw - 1)]
     for y in range(-A, th + A):  # stairs: lit treads, dark risers, carrying on past the map's edge
         for x in range(-A, tw + A):

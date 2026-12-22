@@ -1290,5 +1290,51 @@
   "down": [
    "might"
   ]
+ },
+ {
+  "id": "pouri",
+  "name": "Pouri",
+  "role": "Trader",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.sling"
+  ],
+  "job": "trade",
+  "look": "sm-pouri",
+  "short": "Pouri",
+  "when": {
+   "flag": "met.pouri"
+  },
+  "arch": "talker",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "darya",
+  "name": "Darya",
+  "role": "Water-finder",
+  "row": "front",
+  "skills": [
+   "r.bucket",
+   "r.tonic"
+  ],
+  "job": "heal",
+  "look": "sm-darya",
+  "short": "Darya",
+  "when": {
+   "flag": "met.darya"
+  },
+  "arch": "healer",
+  "up": [
+   "wits"
+  ],
+  "down": [
+   "presence"
+  ]
  }
 ]

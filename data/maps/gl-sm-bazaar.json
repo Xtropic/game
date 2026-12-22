@@ -1,0 +1,60 @@
+{
+ "id": "gl-sm-bazaar",
+ "name": "The Grand Bazaar",
+ "music": "town",
+ "legend": {
+  ".": "path",
+  ":": "cobble",
+  "H": "roof",
+  "L": "stall",
+  "R": "rock",
+  "S": "stonewall",
+  "d": "door",
+  "e": "exit",
+  "h": "wall"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRSLLLLLLLLLLLLLLLLLL::..::LLLLLLLLLLLLLLLLLLSRR",
+  "RRS:::::::::::::::::SS::::SS:::::::::::::::::SRR",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRSHHHHHL:HHHH::HHH::::::::::HHHHH::HHH::HHHHSRR",
+  "RRSHHHHH::HHHHLLHHH::::::::::HHHHHL:HHHL:HHHHSRR",
+  "RRShhdhh::hhdh::hdh::::::::::hhhdh::hdh::hhdhSRR",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRS:::::LL:::::::::::::::::::::::::::::::::::SRR",
+  "RRS::::::::::LL::::LLL::::LLLL:LLLLL::LL:::::SRR",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRS:HHHH:LHHH:::HHHH::::::::HHHH:LHHH::HHHH::SRR",
+  "RRS:HHHH::HHH::LHHHH::::::::HHHH::HHH:LHHHH::SRR",
+  "RRS:hhdh::hhd:::hhdh::::::::hhdh:Lhdh::hhdh::SRR",
+  "e...::::::::::::::::::::::::::::::::::::::::...e",
+  "e...::::::::::::::::::::::::::::::::::::::::...e",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRS:LL:LL:::LL:LL:LL::::::::LL:LL:::LL:LL:LL:SRR",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRS:HHHH:::HHH:::::::::::::::HHHH::::HHH:::::SRR",
+  "RRS:HHHH:L:HHH:::::::L::::L::HHHH::L:HHH:::::SRR",
+  "RRS:hhdh:::hhd::LL:LL::::::::hhdh::::hdh:LL::SRR",
+  "RRS:::::::::::::::::::LLL::::::::::::::::::::SRR",
+  "RRSL::::::::::::::::::LLL::::::::::::::::::L:SRR",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRS:LLL:LLL:LLL:LLL:::::::::::LLL:LLL:LLL:LL:SRR",
+  "RRS::::::::::::::::::::::::::::::::::::::::::SRR",
+  "RRSLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLSRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 23,
+   "y": 5
+  }
+ ]
+}

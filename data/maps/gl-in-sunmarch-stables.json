@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-sunmarch-stables",
+ "name": "The Camel Stables",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "##########",
+  "#y_y_y_yy#",
+  "#________#",
+  "#yy______#",
+  "#________#",
+  "#x______x#",
+  "#________#",
+  "#####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 6
+  }
+ ]
+}

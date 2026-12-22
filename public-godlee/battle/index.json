@@ -605,5 +605,16 @@
   "file": "cs-dema.webp",
   "rig": "person",
   "h": 54
+ },
+ "sm-pouri": {
+  "file": "sm-pouri.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "sm-darya": {
+  "file": "sm-darya.webp",
+  "rig": "person",
+  "h": 54,
+  "left": true
  }
 }

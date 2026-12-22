@@ -1,0 +1,60 @@
+{
+ "id": "gl-sm-lanes",
+ "name": "The Lanes of the Wind Towers",
+ "music": "town",
+ "legend": {
+  ".": "path",
+  ":": "cobble",
+  "H": "roof",
+  "L": "stall",
+  "R": "rock",
+  "S": "stonewall",
+  "d": "door",
+  "e": "exit",
+  "h": "wall"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSR",
+  "RS::::::::::::::::::::::S:::::::::::::::::::::SR",
+  "RS::::::::::::::::::::::S:::::::::::::::::::::SR",
+  "RS:HHHH::HHH::HHHH:::HHHHH::HHHH::HHH::HHHH:::SR",
+  "RS:HHHH::HHH::HHHH:::HHHHH::HHHH::HHH::HHHH:::SR",
+  "RS:hhdh::hdhSShhdhSSShhdhh::hhdhSShdhSShhdh:::SR",
+  "RS::::::::::::::::::::::::::::::::::::::::::...e",
+  "RS:L:::::::::::::::L::::::::::::L:::::::::::...e",
+  "RSSSSSSSSSS::SSSSSSSSSS::SSSSSSSSSSSSSSSSS:SSSSR",
+  "RS:::::::::::::S::::::::::::::::::::::::::::::SR",
+  "RS:::LL:SL::LL:S::L:::::::L:L:::S:L:LLS::::::LSR",
+  "RS::::::S::::L:S:LL::LLLL::::LL:S:::::S::::LL:SR",
+  "RS:HHHH:S:HHHH:S:::::LLLL:::::::S:HHH:S:HHHH::SR",
+  "RS:HHHH:S:HHHH::::::::::::::::::S:HHH:::HHHH::SR",
+  "RS:hhdh:S:hhdh::::LLL::::::LLL::S:hhd:S:hhdh::SR",
+  "RS::::::S::::::S::::::::::::::::S:::::S:::::::SR",
+  "e...::::::::::::::::::::::::::::::::::::::::...e",
+  "e...:::::::::L::::::::L::::LL::::L:::::::::L...e",
+  "RSSSSS:SSSSSSSSSS:SSSS::::SSSS:SSSSSSSSSS:SSSSSR",
+  "RS::::::::::S::::::::S::::S::::::::S::::::::::SR",
+  "RS:L::::::::SL:::LL::S::::SL::::::::::::::::::SR",
+  "RSL::::::L::S::::::::S:::L:::::L:::S:::LLL::L:SR",
+  "RS::HHHHH:::S::HHHH::S::::S:HHHH:::S::HHHH::::SR",
+  "RS::HHHHH:::S::HHHH::S::::S:HHHH:::S::HHHH::::SR",
+  "RS::hhhdh:::S::hhdh:::::::S:hhdh:::S::hhdh:::LSR",
+  "RS::::::::::S::::::::SL:::S::::::::S::::::::::SR",
+  "RS:::::::::::::::::::S::::S::::::::S::::::::::SR",
+  "RS::::::::::S::::LL::S:..:S:LLL::::S::::::LL::SR",
+  "RSSSSSSSSSSSSSSSSSSSSSS..SSSSSSSSSSSSSSSSSSSSSSR",
+  "RRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 23,
+   "y": 31
+  }
+ ]
+}

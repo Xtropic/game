@@ -217,6 +217,89 @@
   "q-csbell-3-find": "The great bell",
   "cloudspire-pem": "Grandmother Pem",
   "q-csyak-3-find": "Dumpling the yak",
+  "sunmarch-gatekid": "Bijan, who knows the way",
+  "sunmarch-pouri": "Pouri the trader",
+  "sunmarch-saffron": "Laleh the spice-seller",
+  "sunmarch-soupman": "Karim, who sells soup",
+  "sunmarch-counter": "Grandfather Homayun, who sits in the middle",
+  "sunmarch-knots": "Bibi Mahin the carpet-mender",
+  "sunmarch-carpetkid": "Sohrab, who is under a carpet",
+  "sunmarch-tapper": "Javad, who taps",
+  "sunmarch-melonman": "Farhad the melon man",
+  "sunmarch-shopper": "Auntie Simin, with nine bags",
+  "sunmarch-cat1": "A cat on nobody's cushion",
+  "sunmarch-carpetman": "Master Ardeshir of the Carpet Hall",
+  "sunmarch-spicer": "Mother Anar of the hundred smells",
+  "sunmarch-teapourer": "Uncle Teymur, who pours",
+  "sunmarch-teaguest2": "A man telling a very long story",
+  "sunmarch-potter": "Golbahar the potter",
+  "sunmarch-baker": "Nader the baker",
+  "sunmarch-weigher": "Madam Roshan of the scales",
+  "sunmarch-copper": "Usta Davud the coppersmith",
+  "sunmarch-shade": "Uncle Siavash, who moves his chair",
+  "sunmarch-lost": "A man with a map, upside down",
+  "sunmarch-windgirl": "Niloufar, watching the towers",
+  "sunmarch-sweeper": "Tahmineh, who sweeps up the desert",
+  "sunmarch-hide1": "Parviz, counting",
+  "sunmarch-hide2": "Mina, hiding",
+  "sunmarch-lemon": "Soraya, who lives opposite",
+  "sunmarch-courtgran": "Bibi Touba, sitting down",
+  "sunmarch-cat2": "A cat in a patch of sun",
+  "sunmarch-cat3": "A cat with an appointment",
+  "sunmarch-mending": "Kamran, up to his elbows in mud",
+  "sunmarch-catlady": "Khanom Pari, and cats",
+  "sunmarch-badgir": "Shahrzad of the wind tower",
+  "sunmarch-rosemaker": "Ziba, who catches smells",
+  "sunmarch-bibigol": "Bibi Gol, who is cooking",
+  "sunmarch-chessman": "Old Rostam at the chess board",
+  "sunmarch-chessbro": "His brother",
+  "sunmarch-poet": "Golnar the poet",
+  "sunmarch-bathman": "Bahman of the bath-house",
+  "sunmarch-lute": "Behzad, who is tuning",
+  "sunmarch-mahvash": "Mahvash, Mistress of the Stars",
+  "sunmarch-starclerk": "Kourosh, who writes down stars",
+  "sunmarch-librarian": "Khanom Dana, who minds the books",
+  "sunmarch-reader": "Omid, who has read the end first",
+  "sunmarch-teacher": "Mistress Farzaneh, who teaches numbers",
+  "sunmarch-pupil": "Kaveh the small, doing sums",
+  "sunmarch-yahya": "Master Yahya the paper maker",
+  "sunmarch-lensgrinder": "Haytham, who bends light",
+  "sunmarch-dialman": "Iraj, who sweeps the sundial",
+  "sunmarch-gazer": "Parvaneh, on the star terrace",
+  "sunmarch-sleeper": "A star-gazer, fast asleep",
+  "sunmarch-dryer": "Nargol, hanging up paper",
+  "sunmarch-gardener2": "Baba Rahim, who waters in straight lines",
+  "sunmarch-arguer1": "A scholar",
+  "sunmarch-arguer2": "Another scholar",
+  "sunmarch-bird": "Shirin, folding",
+  "sunmarch-darya": "Darya, who sells water",
+  "sunmarch-gatewatch": "Captain Bahador of the gate",
+  "sunmarch-wallman": "Old Shapur, who watches the dunes",
+  "sunmarch-walkid": "Laila, waiting for the caravan",
+  "sunmarch-rostam": "Rahman the camel driver",
+  "sunmarch-hamid": "Hamid, the proudest boy in Sunmarch",
+  "sunmarch-pudding": "Pudding the camel",
+  "sunmarch-judge": "The camel judge",
+  "sunmarch-camelA": "A camel called Tuesday",
+  "sunmarch-camelB": "A camel called Wednesday",
+  "sunmarch-camelC": "A camel ready to go",
+  "sunmarch-caravan": "Banafsheh, packing for the desert",
+  "sunmarch-zari": "Maman Zari, who feeds the caravans",
+  "sunmarch-sandman": "Mirza, who collects sand",
+  "sunmarch-twinA": "Azadeh, digging",
+  "sunmarch-innkeep": "Mother Homa of the inn",
+  "sunmarch-guest": "A traveller with sand in his ears",
+  "sunmarch-stablegirl": "Roxana, who runs the stables",
+  "sunmarch-doctor": "Doctor Mehri, camel doctor",
+  "sunmarch-writer": "Faramarz, who writes other people's letters",
+  "pouri": "Pouri",
+  "q-smshadow-1-find": "Tiny writing on the sundial",
+  "q-smshadow-3-find": "A brick with a sun on it",
+  "q-smshadow-4-find": "The brass rings on the terrace",
+  "darya": "Darya",
+  "q-smwater-1-find": "The clay jars",
+  "q-smwater-3-find": "The clay jars",
+  "q-smcamel-3-find": "Pudding, looking her best",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -14694,6 +14777,5989 @@
    "name": "Dumpling the yak"
   },
   {
+   "id": "sunmarch-gatekid",
+   "map": "gl-sm-bazaar",
+   "x": 22,
+   "y": 7,
+   "look": "sm-kid1",
+   "talk": [
+    {
+     "say": "sunmarch-gatekid",
+     "text": "\"Four lanes, one middle! That's the whole secret of the bazaar. If you're lost, go to the middle.\""
+    },
+    {
+     "say": "sunmarch-gatekid",
+     "text": "\"Left for the Lanes. Right for the Caravan Gate. Straight on for sweets. I always go straight on.\""
+    }
+   ],
+   "name": "Bijan, who knows the way"
+  },
+  {
+   "id": "sunmarch-pouri",
+   "map": "gl-sm-bazaar",
+   "x": 27,
+   "y": 10,
+   "look": "sm-pouri",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smspoon.end"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "pouri",
+         "text": "\"Your lighthouse needs a trader. I've seen your shopping. Somebody sold you a bent spring for thirty coins, and you said THANK YOU. I'm coming.\""
+        },
+        {
+         "set": {
+          "met.pouri": true
+         }
+        },
+        {
+         "toast": "Pouri the trader joins the lighthouse! Menu > Party: choose who travels with Lee."
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-pouri",
+         "text": "\"Grandpa says he'll bet me I can't swap the kettle for a camel. Hmm.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.smspoon.6"
+       },
+       "then": [
+        {
+         "say": "sunmarch-pouri",
+         "text": "\"A KETTLE! From a SPOON! Grandpa! GRANDPA! LOOK!\""
+        },
+        {
+         "say": "",
+         "text": "Far away, there is the sound of an old man falling into a basket."
+        },
+        {
+         "say": "sunmarch-pouri",
+         "text": "\"You know what the trick was? Nobody got cheated. Everybody just swapped what they had too much of, for what they needed.\""
+        },
+        {
+         "set": {
+          "quest.smspoon.end": true
+         }
+        },
+        {
+         "pay": -90,
+         "then": []
+        },
+        {
+         "toast": "Found: 90 coin"
+        },
+        {
+         "add": {
+          "have.gl-starlamp": 1
+         }
+        },
+        {
+         "toast": "Found: Star-hole lantern"
+        },
+        {
+         "if": {
+          "flag": "chair.nan"
+         },
+         "then": [
+          {
+           "say": "pouri",
+           "text": "\"Your lighthouse needs a trader. I've seen your shopping. Somebody sold you a bent spring for thirty coins, and you said THANK YOU. I'm coming.\""
+          },
+          {
+           "set": {
+            "met.pouri": true
+           }
+          },
+          {
+           "toast": "Pouri the trader joins the lighthouse! Menu > Party: choose who travels with Lee."
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-pouri",
+           "text": "\"If you ever run a big place, with lots of things to buy, come and get me. You'd be robbed without me.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.smspoon.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.smspoon.1"
+           },
+           "then": [
+            {
+             "choose": "Swap the wooden spoon. Somebody by the tents at the Caravan Gate feeds forty drivers, and they ate her ladle.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.sunmarch"
+                 },
+                 "then": [
+                  {
+                   "say": "sunmarch-pouri",
+                   "text": "\"The bazaar has gone quiet. That's your doing.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "sunmarch-pouri",
+                   "text": "\"Everything in this street belongs to somebody else. It just doesn't know it yet.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smspoon.2"
+             },
+             "then": [
+              {
+               "choose": "Swap the dates. The old paper maker (Observatory Quarter, bottom left) forgets to eat.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.sunmarch"
+                   },
+                   "then": [
+                    {
+                     "say": "sunmarch-pouri",
+                     "text": "\"The bazaar has gone quiet. That's your doing.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "sunmarch-pouri",
+                     "text": "\"Everything in this street belongs to somebody else. It just doesn't know it yet.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.smspoon.3"
+               },
+               "then": [
+                {
+                 "choose": "Swap the paper. Somebody in the Lanes of the Wind Towers has been writing on her walls.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.sunmarch"
+                     },
+                     "then": [
+                      {
+                       "say": "sunmarch-pouri",
+                       "text": "\"The bazaar has gone quiet. That's your doing.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "sunmarch-pouri",
+                       "text": "\"Everything in this street belongs to somebody else. It just doesn't know it yet.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.smspoon.4"
+                 },
+                 "then": [
+                  {
+                   "choose": "Swap the cushion. A camel driver by the trough at the Caravan Gate has been sitting down for eleven days.",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.sunmarch"
+                       },
+                       "then": [
+                        {
+                         "say": "sunmarch-pouri",
+                         "text": "\"The bazaar has gone quiet. That's your doing.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "sunmarch-pouri",
+                         "text": "\"Everything in this street belongs to somebody else. It just doesn't know it yet.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "quest.smspoon.5"
+                   },
+                   "then": [
+                    {
+                     "choose": "Swap the bell for a copper kettle. The coppersmith is in the Grand Bazaar, at the right-hand end of the covered lane.",
+                     "options": [
+                      {
+                       "label": "I'm on it",
+                       "do": []
+                      },
+                      {
+                       "label": "Just chat",
+                       "do": [
+                        {
+                         "if": {
+                          "flag": "kd.broken.sunmarch"
+                         },
+                         "then": [
+                          {
+                           "say": "sunmarch-pouri",
+                           "text": "\"The bazaar has gone quiet. That's your doing.\""
+                          }
+                         ],
+                         "else": [
+                          {
+                           "say": "sunmarch-pouri",
+                           "text": "\"Everything in this street belongs to somebody else. It just doesn't know it yet.\""
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Swap the bell for a copper kettle. The coppersmith is in the Grand Bazaar, at the right-hand end of the covered lane."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-pouri",
+           "text": "\"Psst. You. Can you keep a secret? I made a silly bet with my grandpa.\""
+          },
+          {
+           "say": "sunmarch-pouri",
+           "text": "\"I said I could swap this old wooden spoon for a shiny copper kettle. No money! Just swaps. Each one a tiny bit better.\""
+          },
+          {
+           "say": "sunmarch-pouri",
+           "text": "\"He laughed so much he fell in a basket. But I can't leave my stall! Will you do the swapping?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "Give me the spoon",
+             "do": [
+              {
+               "set": {
+                "quest.smspoon.1": true
+               }
+              },
+              {
+               "toast": "Swap the wooden spoon. Somebody by the tents at the Caravan Gate feeds forty drivers, and they ate her ladle."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Pouri the trader",
+   "when": {
+    "not": [
+     "recruited.pouri",
+     "met.pouri"
+    ]
+   }
+  },
+  {
+   "id": "sunmarch-saffron",
+   "map": "gl-sm-bazaar",
+   "x": 15,
+   "y": 12,
+   "look": "sm-woman1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-saffron",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-saffron",
+       "text": "\"Smell this one. Cumin! Now this. Cinnamon! That's tree bark, all rolled up. You've been eating a tree.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"And this one?\""
+      },
+      {
+       "say": "sunmarch-saffron",
+       "text": "\"That's my foot powder. Put it back.\""
+      }
+     ]
+    }
+   ],
+   "name": "Laleh the spice-seller"
+  },
+  {
+   "id": "sunmarch-soupman",
+   "map": "gl-sm-bazaar",
+   "x": 17,
+   "y": 12,
+   "look": "sm-man6",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-soupman",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-soupman",
+       "text": "\"A man stood here sniffing my soup all day. So I said, \"Pay me for the smell!\"\""
+      },
+      {
+       "say": "",
+       "text": "Karim folds his arms."
+      },
+      {
+       "say": "sunmarch-soupman",
+       "text": "\"And the judge said, \"Fair enough.\" She rattled some coins in her hand. \"There. The sound of money, for the smell of soup.\"\""
+      },
+      {
+       "say": "sunmarch-soupman",
+       "text": "\"I've been thinking about it for nine years.\""
+      }
+     ]
+    }
+   ],
+   "name": "Karim, who sells soup"
+  },
+  {
+   "id": "sunmarch-counter",
+   "map": "gl-sm-bazaar",
+   "x": 24,
+   "y": 16,
+   "look": "sm-elder1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-counter",
+       "text": "\"We remember who marched on us.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-counter",
+       "text": "\"This spot has a name. It means \"four ways\". Sit here long enough, and everybody you know walks past.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"How long have you sat here?\""
+      },
+      {
+       "say": "sunmarch-counter",
+       "text": "\"Since I was looking for my wife. She's over there. She knows where I am. We're both very happy.\""
+      }
+     ]
+    }
+   ],
+   "name": "Grandfather Homayun, who sits in the middle"
+  },
+  {
+   "id": "sunmarch-knots",
+   "map": "gl-sm-bazaar",
+   "x": 7,
+   "y": 28,
+   "look": "sm-gran2",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smcamel.1",
+      "not": [
+       "quest.smcamel.2",
+       "quest.smcamel.1.0"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-knots",
+       "text": "\"Tassels? For a camel? For PUDDING? She ate my chair!\""
+      },
+      {
+       "say": "sunmarch-knots",
+       "text": "\"...Oh, all right. Red ones. And tell her I still want the chair back.\""
+      },
+      {
+       "set": {
+        "quest.smcamel.1.0": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.smcamel.1.0",
+         "quest.smcamel.1.1",
+         "quest.smcamel.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.smcamel.2": true
+         }
+        },
+        {
+         "toast": "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-knots",
+         "text": "\"The bazaar has gone quiet. That's your doing.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-knots",
+         "text": "\"Knot, knot, knot, snip. One big carpet can have a million knots, every one tied by hand. This one's older than me.\""
+        },
+        {
+         "say": "sunmarch-knots",
+         "text": "\"The mice made this hole in one night. It'll take me till spring. I don't hate mice. I just think about them a lot.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Bibi Mahin the carpet-mender"
+  },
+  {
+   "id": "sunmarch-carpetkid",
+   "map": "gl-sm-bazaar",
+   "x": 11,
+   "y": 28,
+   "look": "sm-kid2",
+   "talk": [
+    {
+     "say": "",
+     "text": "A carpet is walking about by itself. It has feet."
+    },
+    {
+     "say": "sunmarch-carpetkid",
+     "text": "\"I'm looking for the flying one. You have to try them ALL. It's science.\""
+    }
+   ],
+   "name": "Sohrab, who is under a carpet"
+  },
+  {
+   "id": "sunmarch-tapper",
+   "map": "gl-sm-bazaar",
+   "x": 33,
+   "y": 28,
+   "look": "sm-man1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-tapper",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Tink tink tink. TONK. Tink tink tink. TONK."
+      },
+      {
+       "say": "sunmarch-tapper",
+       "text": "\"Every time you hit copper, it gets harder. Hit it too much and it cracks. So you warm it up, and it goes soft again.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"What are you making?\""
+      },
+      {
+       "say": "sunmarch-tapper",
+       "text": "\"WHAT?\""
+      }
+     ]
+    }
+   ],
+   "name": "Javad, who taps"
+  },
+  {
+   "id": "sunmarch-melonman",
+   "map": "gl-sm-bazaar",
+   "x": 9,
+   "y": 27,
+   "look": "sm-man2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-melonman",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-melonman",
+       "text": "\"A ripe melon sounds deep. Like this. *Donk.* Not ripe? *Dink.*\""
+      },
+      {
+       "say": "",
+       "text": "Lee taps the melon. Donk. He taps Charlee. Charlee is not ripe."
+      }
+     ]
+    }
+   ],
+   "name": "Farhad the melon man"
+  },
+  {
+   "id": "sunmarch-shopper",
+   "map": "gl-sm-bazaar",
+   "x": 41,
+   "y": 28,
+   "look": "sm-woman5",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-shopper",
+       "text": "\"We remember who marched on us.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-shopper",
+       "text": "\"I came out for one onion.\""
+      },
+      {
+       "say": "",
+       "text": "Lee looks at the nine bags."
+      },
+      {
+       "say": "sunmarch-shopper",
+       "text": "\"I forgot the onion.\""
+      }
+     ]
+    }
+   ],
+   "name": "Auntie Simin, with nine bags"
+  },
+  {
+   "id": "sunmarch-cat1",
+   "map": "gl-sm-bazaar",
+   "x": 30,
+   "y": 22,
+   "look": "sm-cat1",
+   "talk": [
+    {
+     "say": "",
+     "text": "A cat is asleep on the best cushion in the bazaar. The price tag is on the cat."
+    }
+   ],
+   "name": "A cat on nobody's cushion"
+  },
+  {
+   "id": "sunmarch-carpetman",
+   "map": "gl-in-sunmarch-carpets",
+   "x": 5,
+   "y": 2,
+   "look": "sm-man3",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-carpetman",
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-carpetman",
+       "text": "\"Look closely. This whole carpet is a garden. See the four streams? The trees? The ducks?\""
+      },
+      {
+       "say": "sunmarch-carpetman",
+       "text": "\"People who lived in the desert rolled up a garden and took it with them. Then, on a cold floor, in the winter: spring!\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"That one's got a duck upside down.\""
+      },
+      {
+       "say": "sunmarch-carpetman",
+       "text": "\"...I was hoping nobody would see that.\""
+      }
+     ]
+    }
+   ],
+   "name": "Master Ardeshir of the Carpet Hall"
+  },
+  {
+   "id": "sunmarch-spicer",
+   "map": "gl-in-sunmarch-spices",
+   "x": 5,
+   "y": 2,
+   "look": "sm-woman6",
+   "talk": [
+    {
+     "choose": "Mother Anar sells stuffed dates, rose sherbet, and odd things people have dug up in the desert. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-spice"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.sunmarch"
+         },
+         "then": [
+          {
+           "say": "sunmarch-spicer",
+           "text": "\"My tea is for friends. You used to be one.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-spicer",
+           "text": "\"Red, yellow, brown, green. This is pepper. This is turmeric. It dyes your fingers yellow for a week. This one's a secret.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Mother Anar of the hundred smells",
+   "trader": true
+  },
+  {
+   "id": "sunmarch-teapourer",
+   "map": "gl-in-sunmarch-teahouse",
+   "x": 6,
+   "y": 2,
+   "look": "sm-man5",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-teapourer",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-teapourer",
+       "text": "\"The higher you pour it, the more it cools on the way down. Watch! *He lifts the pot up over his head.\""
+      },
+      {
+       "say": "",
+       "text": "It goes in the glass. Mostly. Charlee is now slightly tea."
+      },
+      {
+       "say": "sunmarch-teapourer",
+       "text": "\"Put the sugar between your teeth, and drink the tea THROUGH it. Grown-ups will tell you not to. They all do it.\""
+      }
+     ]
+    }
+   ],
+   "name": "Uncle Teymur, who pours"
+  },
+  {
+   "id": "sunmarch-teaguest2",
+   "map": "gl-in-sunmarch-teahouse",
+   "x": 2,
+   "y": 4,
+   "look": "sm-elder2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-teaguest2",
+       "text": "\"We remember who marched on us.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-teaguest2",
+       "text": "\"...so THEN the fish said to the king... no, wait. It was the king who said it to the fish. I'll start again.\""
+      },
+      {
+       "say": "",
+       "text": "The whole table groans. Nobody leaves."
+      }
+     ]
+    }
+   ],
+   "name": "A man telling a very long story"
+  },
+  {
+   "id": "sunmarch-potter",
+   "map": "gl-in-sunmarch-potter",
+   "x": 4,
+   "y": 2,
+   "look": "sm-woman7",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smwater.2",
+      "not": [
+       "quest.smwater.3",
+       "quest.smwater.2.0"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-potter",
+       "text": "\"Darya's jars? I made those. Plain clay, no glaze. Plain clay's full of holes, but they're much too small to see.\""
+      },
+      {
+       "say": "sunmarch-potter",
+       "text": "\"Glaze is like a coat of glass. I put that on when I want to keep water IN. She said she wanted hers plain. She said the water tastes nicer.\""
+      },
+      {
+       "set": {
+        "quest.smwater.2.0": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.smwater.2.0",
+         "quest.smwater.2.1",
+         "quest.smwater.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.smwater.3": true
+         }
+        },
+        {
+         "toast": "Go back to the jars in the water house, and work it out."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-potter",
+         "text": "\"The bazaar has gone quiet. That's your doing.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-potter",
+         "text": "\"Round and round, and you hardly touch it. The clay does the going up. I just tell it when to stop.\""
+        },
+        {
+         "say": "",
+         "text": "Lee has a go. He makes a bowl. Then a plate. Then a sort of sad hat."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Golbahar the potter"
+  },
+  {
+   "id": "sunmarch-baker",
+   "map": "gl-in-sunmarch-bread",
+   "x": 4,
+   "y": 2,
+   "look": "sm-man4",
+   "talk": [
+    {
+     "choose": "Nader sells pebble bread, still hot and still bumpy. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-pebble"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.sunmarch"
+         },
+         "then": [
+          {
+           "say": "sunmarch-baker",
+           "text": "\"My tea is for friends. You used to be one.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-baker",
+           "text": "\"No tray! I throw the dough onto hot pebbles. Hundreds of them. That's how the bread gets its bumps.\""
+          },
+          {
+           "say": "sunmarch-baker",
+           "text": "\"Pick the stones out before you eat it. My uncle didn't. He rattled till Friday.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Nader the baker",
+   "trader": true
+  },
+  {
+   "id": "sunmarch-weigher",
+   "map": "gl-in-sunmarch-scales",
+   "x": 4,
+   "y": 2,
+   "look": "sm-gran3",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smthing.1",
+      "not": [
+       "quest.smthing.2",
+       "quest.smthing.1.0"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-weigher",
+       "text": "\"Ah, Farzaneh sent you! Look at the scales. On this side: one bag of nuts, and 2 loose nuts. On that side: 7 nuts. It balances perfectly.\""
+      },
+      {
+       "choose": "How many nuts are in the bag?",
+       "options": [
+        {
+         "label": "7",
+         "do": [
+          {
+           "say": "sunmarch-weigher",
+           "text": "\"Hmm. Then it would tip over. Take the 2 loose nuts off. Now, to be fair, take 2 off the other side...\""
+          }
+         ]
+        },
+        {
+         "label": "5",
+         "do": [
+          {
+           "say": "sunmarch-weigher",
+           "text": "\"Yes! Take 2 off THIS side and 2 off THAT side, and it still balances. So the bag is 5. Whatever you do to one side, do to the other.\""
+          },
+          {
+           "set": {
+            "quest.smthing.1.0": true
+           }
+          },
+          {
+           "if": {
+            "flag": [
+             "quest.smthing.1.0",
+             "quest.smthing.1.1",
+             "quest.smthing.1.2"
+            ]
+           },
+           "then": [
+            {
+             "set": {
+              "quest.smthing.2": true
+             }
+            },
+            {
+             "toast": "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
+            }
+           ],
+           "else": [
+            {
+             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "9",
+         "do": [
+          {
+           "say": "sunmarch-weigher",
+           "text": "\"Hmm. Then it would tip over. Take the 2 loose nuts off. Now, to be fair, take 2 off the other side...\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-weigher",
+         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-weigher",
+         "text": "\"If it doesn't balance, it isn't fair. That goes for apples, and for brothers.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Madam Roshan of the scales"
+  },
+  {
+   "id": "sunmarch-copper",
+   "map": "gl-in-sunmarch-coppers",
+   "x": 4,
+   "y": 2,
+   "look": "sm-elder3",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smspoon.5",
+      "not": [
+       "quest.smspoon.6"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-copper",
+       "text": "\"Everyone creeps up on me! I'm hammering, I turn round, and there's a customer. I nearly swallow the hammer. I need a bell for my door.\""
+      },
+      {
+       "say": "sunmarch-copper",
+       "text": "\"But a whole KETTLE for one bell? Ha! No. My kettles are worth ten bells.\""
+      },
+      {
+       "choose": "How does Lee haggle?",
+       "options": [
+        {
+         "label": "Smile, ask about his work, and ring the bell so he can hear how good it is",
+         "do": [
+          {
+           "say": "",
+           "text": "Lee asks how he made the kettle. It takes half an hour. There's tea. There are pictures of his grandchildren."
+          },
+          {
+           "say": "",
+           "text": "Then Lee holds up the bell. Tinnnnnng. It hangs in the air like a star."
+          },
+          {
+           "say": "sunmarch-copper",
+           "text": "\"...Oh, that's lovely. Go on, then. One bell, one kettle. And you're both happy, and so am I. THAT is a good bargain.\""
+          },
+          {
+           "set": {
+            "quest.smspoon.6": true
+           }
+          },
+          {
+           "toast": "Go back to Pouri the trader."
+          }
+         ]
+        },
+        {
+         "label": "Shout that his kettles are rubbish",
+         "do": [
+          {
+           "say": "",
+           "text": "Usta Davud folds his arms. That isn't how you haggle. Haggling is supposed to be friendly."
+          }
+         ]
+        },
+        {
+         "label": "Give up and go home",
+         "do": [
+          {
+           "say": "",
+           "text": "Usta Davud folds his arms. That isn't how you haggle. Haggling is supposed to be friendly."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "choose": "Usta Davud sells bells, tiles and coils, and he'll tune up Lee's wrench while he's at it. Buy something?",
+       "options": [
+        {
+         "label": "Look at what's for sale",
+         "do": [
+          {
+           "shop": "gl-coppersmith"
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "if": {
+            "flag": "kd.broken.sunmarch"
+           },
+           "then": [
+            {
+             "say": "sunmarch-copper",
+             "text": "\"We remember who marched on us.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "sunmarch-copper",
+             "text": "\"Copper pots cook best. The heat runs right through them. But copper's not good to eat off, so I line the inside with shiny tin.\""
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not now",
+         "do": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Usta Davud the coppersmith",
+   "trader": true
+  },
+  {
+   "id": "sunmarch-bzboard",
+   "map": "gl-sm-bazaar",
+   "x": 19,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "NOTICE: Will the person who bought half a carpet please come back for the other half."
+    },
+    {
+     "say": "",
+     "text": "LOST: my place in the queue. I was behind the man with the goose."
+    },
+    {
+     "say": "",
+     "text": "TODAY'S RULE: No camels in the covered lanes. This means YOU, Pudding."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "sunmarch-fount",
+   "map": "gl-sm-bazaar",
+   "x": 24,
+   "y": 29,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "glQanat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The fountain sings to itself. There's no pump. The water starts higher up, in the mountains, and it still wants to get back to where it was."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The fountain has stopped. One last drip hangs off the spout, thinks about it, and drops."
+      }
+     ]
+    }
+   ],
+   "name": "The four-ways fountain"
+  },
+  {
+   "id": "sunmarch-find-bzcorner",
+   "map": "gl-sm-bazaar",
+   "x": 3,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the Carpet Hall is a gap just big enough for a boy and a dog. Somebody has been saving coins in an old slipper."
+    },
+    {
+     "set": {
+      "found.sunmarch.bzcorner": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.bzcorner"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-bzpots",
+   "map": "gl-sm-bazaar",
+   "x": 44,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Round the back of the potter's house are all the pots that went wrong. In the wonkiest one of all: rose sherbet, still cold."
+    },
+    {
+     "set": {
+      "found.sunmarch.bzpots": true
+     }
+    },
+    {
+     "add": {
+      "have.sherbet": 1
+     }
+    },
+    {
+     "toast": "Found: Rose sherbet"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.bzpots"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-bzwall",
+   "map": "gl-sm-bazaar",
+   "x": 27,
+   "y": 7,
+   "look": "sm-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "Between the tower and the tea house, someone has left a chest, and gone off and forgotten which tower."
+    },
+    {
+     "set": {
+      "found.sunmarch.bzwall": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.bzwall"
+   },
+   "name": "A forgotten chest"
+  },
+  {
+   "id": "sunmarch-find-bzyard",
+   "map": "gl-sm-bazaar",
+   "x": 20,
+   "y": 30,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the last carpet on the last rack, where nobody ever looks: a purse with a very old knot in it."
+    },
+    {
+     "set": {
+      "found.sunmarch.bzyard": true
+     }
+    },
+    {
+     "pay": -35,
+     "then": []
+    },
+    {
+     "toast": "Found: 35 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.bzyard"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-bzcopper",
+   "map": "gl-sm-bazaar",
+   "x": 44,
+   "y": 31,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A copper pot is lying in the corner, upside down. Lee lifts it up. Six stuffed dates and one very surprised beetle."
+    },
+    {
+     "set": {
+      "found.sunmarch.bzcopper": true
+     }
+    },
+    {
+     "add": {
+      "have.dates": 1
+     }
+    },
+    {
+     "toast": "Found: Stuffed dates"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.bzcopper"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-bzpipe",
+   "map": "gl-sm-bazaar",
+   "x": 3,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A dead end. But the bricks at the end are loose, and behind the bricks is a tin of honey salve, and a note: FOR WHOEVER GETS LOST."
+    },
+    {
+     "set": {
+      "found.sunmarch.bzpipe": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.bzpipe"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-bzpots2",
+   "map": "gl-in-sunmarch-potter",
+   "x": 6,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "On the bottom shelf, inside a jug shaped like a cow: a little pile of coins. The cow looks relieved."
+    },
+    {
+     "set": {
+      "found.sunmarch.bzpots2": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.bzpots2"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-shade",
+   "map": "gl-sm-lanes",
+   "x": 19,
+   "y": 19,
+   "look": "sm-elder2",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smshadow.2",
+      "not": [
+       "quest.smshadow.3"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-shade",
+       "text": "\"Which way does the noon shadow point? Ha! At LAST. Somebody's asked me something.\""
+      },
+      {
+       "say": "sunmarch-shade",
+       "text": "\"The sun climbs up in the east, goes across the SOUTH, and slides down in the west. Now you tell me.\""
+      },
+      {
+       "choose": "Where does the shadow point at noon?",
+       "options": [
+        {
+         "label": "Round and round",
+         "do": [
+          {
+           "say": "sunmarch-shade",
+           "text": "\"No, no. The sun's in the south, my friend. And a shadow always runs AWAY from the sun.\""
+          }
+         ]
+        },
+        {
+         "label": "North, away from the sun",
+         "do": [
+          {
+           "say": "sunmarch-shade",
+           "text": "\"North! Every single day. I've checked. I've had time.\""
+          },
+          {
+           "say": "sunmarch-shade",
+           "text": "\"And if you want a place to start from, start where the four ways meet, in the bazaar. That's where everything starts.\""
+          },
+          {
+           "set": {
+            "quest.smshadow.3": true
+           }
+          },
+          {
+           "toast": "Start in the middle of the Grand Bazaar, where the four lanes meet. Go north, up to the gate, and look by the towers."
+          }
+         ]
+        },
+        {
+         "label": "South, at the sun",
+         "do": [
+          {
+           "say": "sunmarch-shade",
+           "text": "\"No, no. The sun's in the south, my friend. And a shadow always runs AWAY from the sun.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-shade",
+         "text": "\"The bazaar has gone quiet. That's your doing.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-shade",
+         "text": "\"I've moved this chair eleven times today. I follow the shade.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Doesn't the shade ever stop?\""
+        },
+        {
+         "say": "sunmarch-shade",
+         "text": "\"Never. It thinks it's running away. But look: it always comes back in the morning.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Uncle Siavash, who moves his chair"
+  },
+  {
+   "id": "sunmarch-lost",
+   "map": "gl-sm-lanes",
+   "x": 23,
+   "y": 26,
+   "look": "sm-man2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-lost",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-lost",
+       "text": "\"I came here to buy a spoon. That was on Monday.\""
+      },
+      {
+       "say": "sunmarch-lost",
+       "text": "\"The lanes twist on purpose, you know. Hot wind can't run round corners. It gives up.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Straight on, through the arch, and you're out.\""
+      },
+      {
+       "say": "sunmarch-lost",
+       "text": "\"Oh! But I've made so many friends.\""
+      }
+     ]
+    }
+   ],
+   "name": "A man with a map, upside down"
+  },
+  {
+   "id": "sunmarch-windgirl",
+   "map": "gl-sm-lanes",
+   "x": 24,
+   "y": 11,
+   "look": "sm-kid4",
+   "talk": [
+    {
+     "say": "sunmarch-windgirl",
+     "text": "\"See the tall slots? The wind goes in at the top and falls down inside. My nose is always the first to know.\""
+    },
+    {
+     "say": "sunmarch-windgirl",
+     "text": "\"If there's no wind, the hot air inside floats UP and out, and pulls cool air in at the bottom. So it works even when it isn't working!\""
+    }
+   ],
+   "name": "Niloufar, watching the towers"
+  },
+  {
+   "id": "sunmarch-sweeper",
+   "map": "gl-sm-lanes",
+   "x": 36,
+   "y": 11,
+   "look": "sm-woman5",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-sweeper",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-sweeper",
+       "text": "\"Every day the desert comes in. Every day I put it out again.\""
+      },
+      {
+       "say": "sunmarch-sweeper",
+       "text": "\"Sand is only rocks that got tired. Tiny bits of quartz, mostly. The same stuff that's in a crystal.\""
+      }
+     ]
+    }
+   ],
+   "name": "Tahmineh, who sweeps up the desert"
+  },
+  {
+   "id": "sunmarch-hide1",
+   "map": "gl-sm-lanes",
+   "x": 14,
+   "y": 16,
+   "look": "sm-kid3",
+   "talk": [
+    {
+     "say": "sunmarch-hide1",
+     "text": "\"Ninety-eight. Ninety-nine. A hundred! Coming, ready or not!\""
+    },
+    {
+     "say": "",
+     "text": "He opens his eyes, and looks at Lee."
+    },
+    {
+     "say": "sunmarch-hide1",
+     "text": "\"Found you! ...Were you playing? You were REALLY good.\""
+    }
+   ],
+   "name": "Parviz, counting"
+  },
+  {
+   "id": "sunmarch-hide2",
+   "map": "gl-sm-lanes",
+   "x": 44,
+   "y": 30,
+   "look": "sm-kid1",
+   "talk": [
+    {
+     "say": "sunmarch-hide2",
+     "text": "\"Shhh. I've been hiding since breakfast. I'm winning.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"I think he's looking for you.\""
+    },
+    {
+     "say": "sunmarch-hide2",
+     "text": "\"I KNOW. I can see him from here. He's walked past nine times.\""
+    }
+   ],
+   "name": "Mina, hiding"
+  },
+  {
+   "id": "sunmarch-lemon",
+   "map": "gl-sm-lanes",
+   "x": 33,
+   "y": 20,
+   "look": "sm-woman2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-lemon",
+       "text": "\"We remember who marched on us.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-lemon",
+       "text": "\"That basket comes down every day and asks for a lemon. So yesterday I gave it a lemon.\""
+      },
+      {
+       "say": "sunmarch-lemon",
+       "text": "\"Today it came down and said, THANK YOU. NOW I NEED TWO.\""
+      }
+     ]
+    }
+   ],
+   "name": "Soraya, who lives opposite"
+  },
+  {
+   "id": "sunmarch-courtgran",
+   "map": "gl-sm-lanes",
+   "x": 27,
+   "y": 19,
+   "look": "sm-gran1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-courtgran",
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-courtgran",
+       "text": "\"Lean in, I'll tell you a secret. A house here is plain on the outside. All the pretty bits are INSIDE, round the courtyard.\""
+      },
+      {
+       "say": "sunmarch-courtgran",
+       "text": "\"People should be like that too. And some of them are.\""
+      }
+     ]
+    }
+   ],
+   "name": "Bibi Touba, sitting down"
+  },
+  {
+   "id": "sunmarch-cat2",
+   "map": "gl-sm-lanes",
+   "x": 11,
+   "y": 13,
+   "look": "sm-cat2",
+   "talk": [
+    {
+     "say": "",
+     "text": "This cat is asleep. It opens one eye, sees Charlee, and closes it again. Not worth it."
+    }
+   ],
+   "name": "A cat in a patch of sun"
+  },
+  {
+   "id": "sunmarch-cat3",
+   "map": "gl-sm-lanes",
+   "x": 5,
+   "y": 24,
+   "look": "sm-cat3",
+   "talk": [
+    {
+     "say": "",
+     "text": "The cat is waiting outside the bath-house. Cats hate water. This one seems to have forgotten."
+    }
+   ],
+   "name": "A cat with an appointment"
+  },
+  {
+   "id": "sunmarch-mending",
+   "map": "gl-sm-lanes",
+   "x": 32,
+   "y": 29,
+   "look": "sm-man1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-mending",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-mending",
+       "text": "\"Mud, water and chopped straw. That's a wall, that is. The straw holds it together so it doesn't crack.\""
+      },
+      {
+       "say": "sunmarch-mending",
+       "text": "\"Every spring we put a new coat on. The houses round here have been getting dressed for hundreds of years.\""
+      }
+     ]
+    }
+   ],
+   "name": "Kamran, up to his elbows in mud"
+  },
+  {
+   "id": "sunmarch-catlady",
+   "map": "gl-in-sunmarch-cats",
+   "x": 4,
+   "y": 2,
+   "look": "sm-gran3",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-catlady",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-catlady",
+       "text": "\"This is Noodle. That's Biscuit. That's Not Biscuit. That's Seventeen.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"How many have you got?\""
+      },
+      {
+       "say": "sunmarch-catlady",
+       "text": "\"None. They've got me.\""
+      }
+     ]
+    }
+   ],
+   "name": "Khanom Pari, and cats"
+  },
+  {
+   "id": "sunmarch-badgir",
+   "map": "gl-in-sunmarch-badgir",
+   "x": 4,
+   "y": 3,
+   "look": "sm-woman3",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smwater.2",
+      "not": [
+       "quest.smwater.3",
+       "quest.smwater.2.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-badgir",
+       "text": "\"Feel the wind from the tower? Now lick your hand, and hold it up.\""
+      },
+      {
+       "say": "",
+       "text": "Lee licks his hand. It goes cold!"
+      },
+      {
+       "say": "sunmarch-badgir",
+       "text": "\"When water dries up into the air, it takes some heat away with it. That's why we hang a wet mat under the tower. Cold air, for free!\""
+      },
+      {
+       "set": {
+        "quest.smwater.2.2": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.smwater.2.0",
+         "quest.smwater.2.1",
+         "quest.smwater.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.smwater.3": true
+         }
+        },
+        {
+         "toast": "Go back to the jars in the water house, and work it out."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-badgir",
+         "text": "\"We remember who marched on us.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-badgir",
+         "text": "\"Stand here. No, HERE. Right under it. *A cool wind drops down on Lee's head.\""
+        },
+        {
+         "say": "sunmarch-badgir",
+         "text": "\"The tower catches the wind, right up where it's fresh, and pours it down into the room. No fire, no engine. Just a clever hole.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Shahrzad of the wind tower"
+  },
+  {
+   "id": "sunmarch-rosemaker",
+   "map": "gl-in-sunmarch-rose",
+   "x": 3,
+   "y": 2,
+   "look": "sm-woman4",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smcamel.1",
+      "not": [
+       "quest.smcamel.2",
+       "quest.smcamel.1.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-rosemaker",
+       "text": "\"A whole CAMEL? You'll want the big bottle. You'll want the bucket.\""
+      },
+      {
+       "say": "",
+       "text": "She thinks a bit."
+      },
+      {
+       "say": "sunmarch-rosemaker",
+       "text": "\"You'll want the bucket and a very long brush.\""
+      },
+      {
+       "set": {
+        "quest.smcamel.1.1": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.smcamel.1.0",
+         "quest.smcamel.1.1",
+         "quest.smcamel.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.smcamel.2": true
+         }
+        },
+        {
+         "toast": "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "choose": "Ziba sells rose sherbet and rose salve, and a few pretty things from round the city. Buy something?",
+       "options": [
+        {
+         "label": "Look at what's for sale",
+         "do": [
+          {
+           "shop": "gl-rose"
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "if": {
+            "flag": "kd.broken.sunmarch"
+           },
+           "then": [
+            {
+             "say": "sunmarch-rosemaker",
+             "text": "\"The bazaar has gone quiet. That's your doing.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "sunmarch-rosemaker",
+             "text": "\"We pick the roses before the sun comes up. That's when they smell the most.\""
+            },
+            {
+             "say": "sunmarch-rosemaker",
+             "text": "\"Then we boil them. The smell floats up with the steam. We cool the steam, and it turns back into water. Rose water!\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"So you've put a smell in a bottle.\""
+            },
+            {
+             "say": "sunmarch-rosemaker",
+             "text": "\"That's the best way anyone's ever said it.\""
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not now",
+         "do": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Ziba, who catches smells",
+   "trader": true
+  },
+  {
+   "id": "sunmarch-bibigol",
+   "map": "gl-in-sunmarch-granny",
+   "x": 3,
+   "y": 2,
+   "look": "sm-gran2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-bibigol",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-bibigol",
+       "text": "\"Sit! Eat! You're too thin. The dog's too thin. Everybody's too thin.\""
+      },
+      {
+       "say": "sunmarch-bibigol",
+       "text": "\"The best bit of the rice is the crunchy bit at the bottom of the pot. Families have fallen out over it. Here. Quick. Before my sister sees.\""
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "",
+       "text": "Lee eats it. It's the best thing that has ever happened to rice. Everyone feels better."
+      }
+     ]
+    }
+   ],
+   "name": "Bibi Gol, who is cooking"
+  },
+  {
+   "id": "sunmarch-chessman",
+   "map": "gl-in-sunmarch-chess",
+   "x": 3,
+   "y": 3,
+   "look": "sm-elder1",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smthing.1",
+      "not": [
+       "quest.smthing.2",
+       "quest.smthing.1.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-chessman",
+       "text": "\"A puzzle? Good. It's still his move, so I've got time. I took some of my brother's pieces. Then I took the same again. Now I've got 8 of them.\""
+      },
+      {
+       "choose": "How many did he take the first time?",
+       "options": [
+        {
+         "label": "2",
+         "do": [
+          {
+           "say": "sunmarch-chessman",
+           "text": "\"No. The same, twice, makes 8. So what's half of it?\""
+          }
+         ]
+        },
+        {
+         "label": "4",
+         "do": [
+          {
+           "say": "sunmarch-chessman",
+           "text": "\"Four! Two Things make 8, so one Thing is half of that. You're quick. Will you play my brother? I'd be so grateful.\""
+          },
+          {
+           "set": {
+            "quest.smthing.1.1": true
+           }
+          },
+          {
+           "if": {
+            "flag": [
+             "quest.smthing.1.0",
+             "quest.smthing.1.1",
+             "quest.smthing.1.2"
+            ]
+           },
+           "then": [
+            {
+             "set": {
+              "quest.smthing.2": true
+             }
+            },
+            {
+             "toast": "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
+            }
+           ],
+           "else": [
+            {
+             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "8",
+         "do": [
+          {
+           "say": "sunmarch-chessman",
+           "text": "\"No. The same, twice, makes 8. So what's half of it?\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-chessman",
+         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-chessman",
+         "text": "\"Do you know why we say \"checkmate\"? It's from the old words here. \"Shah mat.\" The king is stuck.\""
+        },
+        {
+         "say": "sunmarch-chessman",
+         "text": "\"I've been playing my brother since we were seven. It's his move. It's been his move for two years.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Old Rostam at the chess board"
+  },
+  {
+   "id": "sunmarch-chessbro",
+   "map": "gl-in-sunmarch-chess",
+   "x": 4,
+   "y": 3,
+   "look": "sm-man5",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-chessbro",
+       "text": "\"We remember who marched on us.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-chessbro",
+       "text": "\"Don't rush me.\""
+      }
+     ]
+    }
+   ],
+   "name": "His brother"
+  },
+  {
+   "id": "sunmarch-poet",
+   "map": "gl-in-sunmarch-poet",
+   "x": 3,
+   "y": 2,
+   "look": "sm-woman6",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smspoon.3",
+      "not": [
+       "quest.smspoon.4"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-poet",
+       "text": "\"PAPER! Look at my walls. I've had to write on the walls. And the cat.\""
+      },
+      {
+       "say": "",
+       "text": "It's true. The cat says: \"O moon\"."
+      },
+      {
+       "say": "sunmarch-poet",
+       "text": "\"Take my fattest cushion. A poet should sit on something hard anyway. It keeps you awake.\""
+      },
+      {
+       "set": {
+        "quest.smspoon.4": true
+       }
+      },
+      {
+       "toast": "Swap the cushion. A camel driver by the trough at the Caravan Gate has been sitting down for eleven days."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-poet",
+         "text": "\"The bazaar has gone quiet. That's your doing.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-poet",
+         "text": "\"In this city, everyone knows poems. The baker does. The judge does. If you forget a line, the whole street helps.\""
+        },
+        {
+         "say": "sunmarch-poet",
+         "text": "\"I'm writing one now. It's about the moon. \"O moon, you are round.\" ...It gets better.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Golnar the poet"
+  },
+  {
+   "id": "sunmarch-bathman",
+   "map": "gl-in-sunmarch-bath",
+   "x": 2,
+   "y": 2,
+   "look": "sm-man6",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-bathman",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-bathman",
+       "text": "\"The fire's under the FLOOR. Hot smoke runs through little tunnels under your feet. Warm toes in a stone house!\""
+      },
+      {
+       "say": "sunmarch-bathman",
+       "text": "\"See the glass eyes in the roof? They let the light in, and keep the heat in. And on a clear night, stars.\""
+      }
+     ]
+    }
+   ],
+   "name": "Bahman of the bath-house"
+  },
+  {
+   "id": "sunmarch-lute",
+   "map": "gl-in-sunmarch-music",
+   "x": 4,
+   "y": 3,
+   "look": "sm-man4",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smcamel.1",
+      "not": [
+       "quest.smcamel.2",
+       "quest.smcamel.1.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-lute",
+       "text": "\"A song for a camel. Hmm. Camel drivers really do sing to their camels, you know. The camels walk in time to it.\""
+      },
+      {
+       "say": "",
+       "text": "He plays a slow, swaying tune. Clonk-a-clonk, clonk-a-clonk. Charlee walks round in a circle to it. It works!"
+      },
+      {
+       "set": {
+        "quest.smcamel.1.2": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.smcamel.1.0",
+         "quest.smcamel.1.1",
+         "quest.smcamel.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.smcamel.2": true
+         }
+        },
+        {
+         "toast": "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-lute",
+         "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-lute",
+         "text": "\"A short string is high. A long string is low. A tight string is higher still. PING. ...And that's too tight.\""
+        },
+        {
+         "say": "",
+         "text": "He holds up two halves of a string, sadly. It's his ninth today."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Behzad, who is tuning"
+  },
+  {
+   "id": "sunmarch-lnboard",
+   "map": "gl-sm-lanes",
+   "x": 27,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "HOW NOT TO GET LOST: Keep one hand on the wall. If the wall ends, start again."
+    },
+    {
+     "say": "",
+     "text": "LOST: a small boy. Very good at hiding. Dinner is ready. FOUND: he smelled the dinner."
+    },
+    {
+     "say": "",
+     "text": "Please don't shout into the wind towers. We can hear you in the bath."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "sunmarch-pool",
+   "map": "gl-sm-lanes",
+   "x": 20,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "glQanat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The pool is full, and very still. When the wind comes over the water, it comes out cooler. The whole courtyard is breathing."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "There's only a hand's depth left in the pool. Somebody has put up a sign: FOR THE BIRDS."
+      }
+     ]
+    }
+   ],
+   "name": "The pool of the Four Winds"
+  },
+  {
+   "id": "sunmarch-find-lnback",
+   "map": "gl-sm-lanes",
+   "x": 13,
+   "y": 6,
+   "look": "sm-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the houses is a lane that isn't on any map. In it is a chest that isn't in any house."
+    },
+    {
+     "set": {
+      "found.sunmarch.lnback": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.lnback"
+   },
+   "name": "A chest that isn't on the map"
+  },
+  {
+   "id": "sunmarch-find-lnroof",
+   "map": "gl-sm-lanes",
+   "x": 27,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something fell off a roof last night, when everyone was sleeping up there to keep cool. It's a cushion with a pocket. In the pocket: coins."
+    },
+    {
+     "set": {
+      "found.sunmarch.lnroof": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.lnroof"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-lncat",
+   "map": "gl-sm-lanes",
+   "x": 2,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A cat was sitting on something shiny. The cat has gone for lunch."
+    },
+    {
+     "set": {
+      "found.sunmarch.lncat": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.lncat"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-lnyard",
+   "map": "gl-sm-lanes",
+   "x": 13,
+   "y": 31,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The smallest courtyard in the city. There's just room for one boy, one dog, and one jar of rose salve."
+    },
+    {
+     "set": {
+      "found.sunmarch.lnyard": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.lnyard"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-lnwell",
+   "map": "gl-sm-lanes",
+   "x": 36,
+   "y": 30,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A dead end, with a painted door on it. Not a real door. Somebody painted it for a joke, and hid a purse behind the painted doormat."
+    },
+    {
+     "set": {
+      "found.sunmarch.lnwell": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.lnwell"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-lnpome",
+   "map": "gl-sm-lanes",
+   "x": 45,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the pomegranate tree, wrapped in a leaf: stuffed dates. There's a bite out of one. It's a very small bite."
+    },
+    {
+     "set": {
+      "found.sunmarch.lnpome": true
+     }
+    },
+    {
+     "add": {
+      "have.dates": 1
+     }
+    },
+    {
+     "toast": "Found: Stuffed dates"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.lnpome"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-mirrorcap",
+   "map": "gl-sm-lanes",
+   "x": 34,
+   "y": 30,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Round the last corner, something is winking in the sun. It's a tiny cap covered in tiny mirrors. Lee can see forty very small Lees."
+    },
+    {
+     "set": {
+      "hat.sm-mirror": true
+     }
+    },
+    {
+     "set": {
+      "hat.sm-mirror": true
+     }
+    },
+    {
+     "toast": "Hat found: A round felt cap sewn all over with tiny mirrors"
+    }
+   ],
+   "when": {
+    "not": "hat.sm-mirror"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-mahvash",
+   "map": "gl-in-sunmarch-observatory",
+   "x": 5,
+   "y": 3,
+   "look": "sm-woman3",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smshadow.end"
+     },
+     "then": [
+      {
+       "say": "sunmarch-mahvash",
+       "text": "\"Twenty years! And it was behind the TEA HOUSE.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.smshadow.5"
+       },
+       "then": [
+        {
+         "say": "sunmarch-mahvash",
+         "text": "\"An astrolabe! With it you can find the time, and the way home, and how tall a tower is, just by looking at a star.\""
+        },
+        {
+         "say": "",
+         "text": "She looks at it for a long time. Then she gives it back."
+        },
+        {
+         "say": "sunmarch-mahvash",
+         "text": "\"It's not for me. It was for whoever followed the shadow. She'd have liked you.\""
+        },
+        {
+         "set": {
+          "quest.smshadow.end": true
+         }
+        },
+        {
+         "pay": -70,
+         "then": []
+        },
+        {
+         "toast": "Found: 70 coin"
+        },
+        {
+         "add": {
+          "have.gl-astrolabe": 1
+         }
+        },
+        {
+         "toast": "Found: Pocket astrolabe"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.smshadow.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.smshadow.1"
+           },
+           "then": [
+            {
+             "choose": "Look for the riddle on the great sundial, outside the observatory.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.sunmarch"
+                 },
+                 "then": [
+                  {
+                   "say": "sunmarch-mahvash",
+                   "text": "\"We remember who marched on us.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "sunmarch-mahvash",
+                   "text": "\"Shh. The stars are asleep. They're up all night, you know.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smshadow.2"
+             },
+             "then": [
+              {
+               "choose": "Ask somebody who follows the shade all day long. He sits in the big courtyard, in the Lanes of the Wind Towers.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.sunmarch"
+                   },
+                   "then": [
+                    {
+                     "say": "sunmarch-mahvash",
+                     "text": "\"We remember who marched on us.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "sunmarch-mahvash",
+                     "text": "\"Shh. The stars are asleep. They're up all night, you know.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.smshadow.3"
+               },
+               "then": [
+                {
+                 "choose": "Start in the middle of the Grand Bazaar, where the four lanes meet. Go north, up to the gate, and look by the towers.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.sunmarch"
+                     },
+                     "then": [
+                      {
+                       "say": "sunmarch-mahvash",
+                       "text": "\"We remember who marched on us.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "sunmarch-mahvash",
+                       "text": "\"Shh. The stars are asleep. They're up all night, you know.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.smshadow.4"
+                 },
+                 "then": [
+                  {
+                   "choose": "Take the box up to the star terrace (Observatory Quarter, top right).",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.sunmarch"
+                       },
+                       "then": [
+                        {
+                         "say": "sunmarch-mahvash",
+                         "text": "\"We remember who marched on us.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "sunmarch-mahvash",
+                         "text": "\"Shh. The stars are asleep. They're up all night, you know.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Take the box up to the star terrace (Observatory Quarter, top right)."
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-mahvash",
+           "text": "\"My teacher's teacher's teacher hid something in this city, and left a riddle. Nobody's solved it. I've tried for twenty years.\""
+          },
+          {
+           "say": "sunmarch-mahvash",
+           "text": "\"I'm very good at stars. I'm terrible at riddles. It starts at the great sundial, just outside. Would you like a go?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I love riddles",
+             "do": [
+              {
+               "set": {
+                "quest.smshadow.1": true
+               }
+              },
+              {
+               "toast": "Look for the riddle on the great sundial, outside the observatory."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Mahvash, Mistress of the Stars"
+  },
+  {
+   "id": "sunmarch-starclerk",
+   "map": "gl-in-sunmarch-observatory",
+   "x": 8,
+   "y": 5,
+   "look": "sm-man5",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-starclerk",
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-starclerk",
+       "text": "\"One thousand and twenty-two. I've drawn every star you can see from the roof, and how bright it is.\""
+      },
+      {
+       "say": "sunmarch-starclerk",
+       "text": "\"This smudge isn't a star. It's a little cloud. We don't know what it is yet.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"I do! That's a galaxy. It's MILLIONS of stars, really far away.\""
+      },
+      {
+       "say": "",
+       "text": "Kourosh sits down on the floor for a bit."
+      }
+     ]
+    }
+   ],
+   "name": "Kourosh, who writes down stars"
+  },
+  {
+   "id": "sunmarch-librarian",
+   "map": "gl-in-sunmarch-library",
+   "x": 5,
+   "y": 2,
+   "look": "sm-gran1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-librarian",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-librarian",
+       "text": "\"We send people all over the world to borrow books. Then we copy them out, in our own words, and send them back.\""
+      },
+      {
+       "say": "sunmarch-librarian",
+       "text": "\"That's how a good idea stays alive. You pass it on. Like a cold. But better.\""
+      }
+     ]
+    }
+   ],
+   "name": "Khanom Dana, who minds the books"
+  },
+  {
+   "id": "sunmarch-reader",
+   "map": "gl-in-sunmarch-library",
+   "x": 8,
+   "y": 4,
+   "look": "sm-kid2",
+   "talk": [
+    {
+     "say": "sunmarch-reader",
+     "text": "\"Don't tell anyone, but I always read the last page first. In THIS one, they find it in the well.\""
+    }
+   ],
+   "name": "Omid, who has read the end first"
+  },
+  {
+   "id": "sunmarch-teacher",
+   "map": "gl-in-sunmarch-school",
+   "x": 4,
+   "y": 2,
+   "look": "sm-woman4",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smthing.end"
+     },
+     "then": [
+      {
+       "say": "sunmarch-teacher",
+       "text": "\"The Thing is always hiding somewhere. That's what makes it fun.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.smthing.3"
+       },
+       "then": [
+        {
+         "say": "sunmarch-teacher",
+         "text": "\"Do you know what you've just done? ALGEBRA. That's an old word from round here. It means putting broken bits back together.\""
+        },
+        {
+         "say": "sunmarch-teacher",
+         "text": "\"A clever man wrote a book about it, long ago, and the whole world borrowed it.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"That was algebra? But it was FUN.\""
+        },
+        {
+         "say": "sunmarch-teacher",
+         "text": "\"Shh. Don't tell the others.\""
+        },
+        {
+         "set": {
+          "quest.smthing.end": true
+         }
+        },
+        {
+         "pay": -60,
+         "then": []
+        },
+        {
+         "toast": "Found: 60 coin"
+        },
+        {
+         "add": {
+          "have.gl-scales": 1
+         }
+        },
+        {
+         "toast": "Found: Little brass scales"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.smthing.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.smthing.1"
+           },
+           "then": [
+            {
+             "choose": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "quest.smthing.2",
+                  "not": [
+                   "quest.smthing.3"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "say": "sunmarch-teacher",
+                   "text": "\"5, 4 and 6! Splendid. Now for the box. The lock wants one more number. Put all your Things together, and then take away what you started with.\""
+                  },
+                  {
+                   "choose": "5 and 4 and 6, all added up. And Lee started with nothing at all, so take away zero.",
+                   "options": [
+                    {
+                     "label": "15",
+                     "do": [
+                      {
+                       "say": "",
+                       "text": "Click! The lid pops open."
+                      },
+                      {
+                       "say": "sunmarch-teacher",
+                       "text": "\"And don't laugh at zero. It means \"nothing\", and it's the cleverest number there is. Try writing a hundred without it.\""
+                      },
+                      {
+                       "set": {
+                        "quest.smthing.3": true
+                       }
+                      },
+                      {
+                       "toast": "Go back to Mistress Farzaneh, who teaches numbers."
+                      }
+                     ]
+                    },
+                    {
+                     "label": "14",
+                     "do": [
+                      {
+                       "say": "sunmarch-teacher",
+                       "text": "\"Ooh, close. Count it on your fingers. Borrow the dog's toes if you run out.\""
+                      }
+                     ]
+                    },
+                    {
+                     "label": "546",
+                     "do": [
+                      {
+                       "say": "sunmarch-teacher",
+                       "text": "\"Ooh, close. Count it on your fingers. Borrow the dog's toes if you run out.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.sunmarch"
+                   },
+                   "then": [
+                    {
+                     "say": "sunmarch-teacher",
+                     "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "sunmarch-teacher",
+                     "text": "\"When we don't know a number, we just call it \"the Thing\". Then we chase it till it's got nowhere to hide.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smthing.2"
+             },
+             "then": [
+              {
+               "choose": "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "quest.smthing.2",
+                    "not": [
+                     "quest.smthing.3"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "say": "sunmarch-teacher",
+                     "text": "\"5, 4 and 6! Splendid. Now for the box. The lock wants one more number. Put all your Things together, and then take away what you started with.\""
+                    },
+                    {
+                     "choose": "5 and 4 and 6, all added up. And Lee started with nothing at all, so take away zero.",
+                     "options": [
+                      {
+                       "label": "15",
+                       "do": [
+                        {
+                         "say": "",
+                         "text": "Click! The lid pops open."
+                        },
+                        {
+                         "say": "sunmarch-teacher",
+                         "text": "\"And don't laugh at zero. It means \"nothing\", and it's the cleverest number there is. Try writing a hundred without it.\""
+                        },
+                        {
+                         "set": {
+                          "quest.smthing.3": true
+                         }
+                        },
+                        {
+                         "toast": "Go back to Mistress Farzaneh, who teaches numbers."
+                        }
+                       ]
+                      },
+                      {
+                       "label": "14",
+                       "do": [
+                        {
+                         "say": "sunmarch-teacher",
+                         "text": "\"Ooh, close. Count it on your fingers. Borrow the dog's toes if you run out.\""
+                        }
+                       ]
+                      },
+                      {
+                       "label": "546",
+                       "do": [
+                        {
+                         "say": "sunmarch-teacher",
+                         "text": "\"Ooh, close. Count it on your fingers. Borrow the dog's toes if you run out.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.sunmarch"
+                     },
+                     "then": [
+                      {
+                       "say": "sunmarch-teacher",
+                       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "sunmarch-teacher",
+                       "text": "\"When we don't know a number, we just call it \"the Thing\". Then we chase it till it's got nowhere to hide.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-teacher",
+           "text": "\"Do you like hide and seek? This is hide and seek with NUMBERS.\""
+          },
+          {
+           "say": "sunmarch-teacher",
+           "text": "\"I've hidden three of them, all over the city. Three friends of mine will each give you a puzzle. In every puzzle there's a number missing. We call it the Thing.\""
+          },
+          {
+           "say": "sunmarch-teacher",
+           "text": "\"Find all three Things, and bring them back to me. Then you can open my box.\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "Hide and seek!",
+             "do": [
+              {
+               "set": {
+                "quest.smthing.1": true
+               }
+              },
+              {
+               "toast": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Mistress Farzaneh, who teaches numbers"
+  },
+  {
+   "id": "sunmarch-pupil",
+   "map": "gl-in-sunmarch-school",
+   "x": 6,
+   "y": 4,
+   "look": "sm-kid3",
+   "talk": [
+    {
+     "say": "sunmarch-pupil",
+     "text": "\"If I have three pomegranates and I give you one, what have I got?\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Two?\""
+    },
+    {
+     "say": "sunmarch-pupil",
+     "text": "\"A sad face. I love pomegranates.\""
+    }
+   ],
+   "name": "Kaveh the small, doing sums"
+  },
+  {
+   "id": "sunmarch-yahya",
+   "map": "gl-in-sunmarch-paper",
+   "x": 4,
+   "y": 2,
+   "look": "sm-elder1",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smspoon.2",
+      "not": [
+       "quest.smspoon.3"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-yahya",
+       "text": "\"Lunch? Is it lunch? I had lunch on... what day is it?\""
+      },
+      {
+       "say": "",
+       "text": "He eats eleven dates, very fast."
+      },
+      {
+       "say": "sunmarch-yahya",
+       "text": "\"Here. My best paper. It used to be a sultan's pyjamas.\""
+      },
+      {
+       "set": {
+        "quest.smspoon.3": true
+       }
+      },
+      {
+       "toast": "Swap the paper. Somebody in the Lanes of the Wind Towers has been writing on her walls."
+      }
+     ],
+     "else": [
+      {
+       "choose": "Master Yahya sells paper birds and little lenses, and keeps sherbet for thirsty scholars. Buy something?",
+       "options": [
+        {
+         "label": "Look at what's for sale",
+         "do": [
+          {
+           "shop": "gl-paper"
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "if": {
+            "flag": "kd.broken.sunmarch"
+           },
+           "then": [
+            {
+             "say": "sunmarch-yahya",
+             "text": "\"We remember who marched on us.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "sunmarch-yahya",
+             "text": "\"Old shirts! Torn sheets! Socks! We soak them, and bash them to mush, and scoop the mush up on a flat sieve. When it dries: paper.\""
+            },
+            {
+             "say": "sunmarch-yahya",
+             "text": "\"So be nice to your vest. One day it could be a poem.\""
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not now",
+         "do": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Master Yahya the paper maker",
+   "trader": true
+  },
+  {
+   "id": "sunmarch-lensgrinder",
+   "map": "gl-in-sunmarch-lens",
+   "x": 4,
+   "y": 2,
+   "look": "sm-man3",
+   "talk": [
+    {
+     "choose": "Haytham sells lenses, crystals, and desert roses that never need watering. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-lenses"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.sunmarch"
+         },
+         "then": [
+          {
+           "say": "sunmarch-lensgrinder",
+           "text": "\"The bazaar has gone quiet. That's your doing.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-lensgrinder",
+           "text": "\"Light goes in straight lines. But push it through a fat bit of glass, and it bends.\""
+          },
+          {
+           "say": "sunmarch-lensgrinder",
+           "text": "\"You don't see with a beam that comes OUT of your eyes, you know. People used to think so. Light bounces off things and comes IN.\""
+          },
+          {
+           "say": "",
+           "text": "Lee stares very hard at a biscuit. No beam. Fair enough."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Haytham, who bends light",
+   "trader": true
+  },
+  {
+   "id": "sunmarch-dialman",
+   "map": "gl-sm-stars",
+   "x": 28,
+   "y": 20,
+   "look": "sm-man1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-dialman",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-dialman",
+       "text": "\"The best clock in the world. It never needs winding up, and it's never once been wrong.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"What about at night?\""
+      },
+      {
+       "say": "sunmarch-dialman",
+       "text": "\"At night it has a rest. Like everybody else.\""
+      }
+     ]
+    }
+   ],
+   "name": "Iraj, who sweeps the sundial"
+  },
+  {
+   "id": "sunmarch-gazer",
+   "map": "gl-sm-stars",
+   "x": 38,
+   "y": 5,
+   "look": "sm-woman2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-gazer",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-gazer",
+       "text": "\"Do you know the stars called Aldebaran, and Altair, and Deneb? Those are OUR words. \"The follower.\" \"The flying one.\" \"The tail.\"\""
+      },
+      {
+       "say": "sunmarch-gazer",
+       "text": "\"People here looked up, and gave them names, and the names went all round the world.\""
+      }
+     ]
+    }
+   ],
+   "name": "Parvaneh, on the star terrace"
+  },
+  {
+   "id": "sunmarch-sleeper",
+   "map": "gl-sm-stars",
+   "x": 44,
+   "y": 5,
+   "look": "sm-man6",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-sleeper",
+       "text": "\"We remember who marched on us.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "He's fast asleep with a telescope-shaped thing under his arm. It's a rolling pin. It has been a very long night."
+      }
+     ]
+    }
+   ],
+   "name": "A star-gazer, fast asleep"
+  },
+  {
+   "id": "sunmarch-dryer",
+   "map": "gl-sm-stars",
+   "x": 12,
+   "y": 30,
+   "look": "sm-woman5",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-dryer",
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-dryer",
+       "text": "\"Don't sneeze! That's two hundred pages. If the wind gets up, the whole city gets a letter with nothing in it.\""
+      },
+      {
+       "say": "sunmarch-dryer",
+       "text": "\"When it's dry, I rub each one with a smooth stone till it shines. Then the pen slides.\""
+      }
+     ]
+    }
+   ],
+   "name": "Nargol, hanging up paper"
+  },
+  {
+   "id": "sunmarch-gardener2",
+   "map": "gl-sm-stars",
+   "x": 13,
+   "y": 19,
+   "look": "sm-elder3",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-gardener2",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glQanat"
+       },
+       "then": [
+        {
+         "say": "sunmarch-gardener2",
+         "text": "\"Listen! The channel's full again. Hear it? It's saying hello to everybody.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-gardener2",
+         "text": "\"The channel's dry. So I carry a cup to each tree. One each. The big one's sulking.\""
+        }
+       ]
+      },
+      {
+       "say": "sunmarch-gardener2",
+       "text": "\"Straight lines, four corners, one stream in the middle. If you're lost in the desert, it's nice to come home to something tidy.\""
+      }
+     ]
+    }
+   ],
+   "name": "Baba Rahim, who waters in straight lines"
+  },
+  {
+   "id": "sunmarch-arguer1",
+   "map": "gl-sm-stars",
+   "x": 18,
+   "y": 23,
+   "look": "sm-gran2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-arguer1",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-arguer1",
+       "text": "\"The earth is a ball! When there's an eclipse, its shadow on the moon is always round.\""
+      },
+      {
+       "say": "sunmarch-arguer1",
+       "text": "\"And we've measured how big it is. With a mountain, a sunny day and some very careful sums.\""
+      }
+     ]
+    }
+   ],
+   "name": "A scholar"
+  },
+  {
+   "id": "sunmarch-arguer2",
+   "map": "gl-sm-stars",
+   "x": 19,
+   "y": 23,
+   "look": "sm-man2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-arguer2",
+       "text": "\"We remember who marched on us.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-arguer2",
+       "text": "\"I AGREE with her. I just like shouting.\""
+      }
+     ]
+    }
+   ],
+   "name": "Another scholar"
+  },
+  {
+   "id": "sunmarch-bird",
+   "map": "gl-sm-stars",
+   "x": 35,
+   "y": 30,
+   "look": "sm-kid4",
+   "talk": [
+    {
+     "say": "sunmarch-bird",
+     "text": "\"I'm folding a hundred birds. This is a hundred and four. I can't stop.\""
+    }
+   ],
+   "name": "Shirin, folding"
+  },
+  {
+   "id": "sunmarch-obboard",
+   "map": "gl-sm-stars",
+   "x": 30,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "THE THREE SHADOW STONES. Touch where the shadow points: first thing in the morning, then at noon, then last thing in the evening."
+    },
+    {
+     "say": "",
+     "text": "A HINT, because people keep asking: a shadow always points AWAY from the sun."
+    },
+    {
+     "say": "",
+     "text": "Tonight: STARS. Tomorrow night: MORE STARS. Bring a cushion."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "sunmarch-stonew",
+   "map": "gl-sm-stars",
+   "x": 19,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "city.shadow.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The west stone is glowing, warm and steady."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Lee puts his hand on the west stone. The sun comes up in the EAST, so the morning shadow falls this way. It starts to glow."
+      },
+      {
+       "set": {
+        "city.shadow.1": true,
+        "city.shadow.2": false
+       }
+      }
+     ]
+    }
+   ],
+   "name": "The west stone"
+  },
+  {
+   "id": "sunmarch-stonen",
+   "map": "gl-sm-stars",
+   "x": 23,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "city.shadow.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The north stone is glowing, warm and steady."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "city.shadow.1"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Noon! The sun's as high as it goes, and the shadow's as short as it gets. The north stone glows too."
+        },
+        {
+         "set": {
+          "city.shadow.2": true
+         }
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Nothing. It's not noon yet. Something comes before noon."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The north stone"
+  },
+  {
+   "id": "sunmarch-stonee",
+   "map": "gl-sm-stars",
+   "x": 28,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "city.shadow.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The east stone is glowing, warm and steady."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "city.shadow.2"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "The sun goes down in the west, and the shadow stretches out east, long and thin. The last stone glows..."
+        },
+        {
+         "say": "",
+         "text": "...and with a rumble, a little drawer slides out of the great sundial. It's full of old coins, and one crystal rose."
+        },
+        {
+         "set": {
+          "city.shadow.done": true
+         }
+        },
+        {
+         "pay": -50,
+         "then": []
+        },
+        {
+         "toast": "Found: 50 coin"
+        },
+        {
+         "add": {
+          "have.gl-desertrose": 1
+         }
+        },
+        {
+         "toast": "Found: Desert rose"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Nothing. The first stone goes dark again. It isn't evening yet."
+        },
+        {
+         "set": {
+          "city.shadow.1": false,
+          "city.shadow.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The east stone"
+  },
+  {
+   "id": "sunmarch-find-obback",
+   "map": "gl-sm-stars",
+   "x": 23,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Right round the back of the observatory, somebody has dropped a whole week's pocket money. They must have been looking up."
+    },
+    {
+     "set": {
+      "found.sunmarch.obback": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.obback"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-obpalms",
+   "map": "gl-sm-stars",
+   "x": 5,
+   "y": 4,
+   "look": "sm-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "Three palms, one rock, and under the rock, a chest. Whoever hid it drew an X on it. Then they drew an arrow pointing at the X. Subtle."
+    },
+    {
+     "set": {
+      "found.sunmarch.obpalms": true
+     }
+    },
+    {
+     "pay": -55,
+     "then": []
+    },
+    {
+     "toast": "Found: 55 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.obpalms"
+   },
+   "name": "A chest with an X on it"
+  },
+  {
+   "id": "sunmarch-find-obterrace",
+   "map": "gl-sm-stars",
+   "x": 45,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The highest corner of the star terrace. Somebody left their midnight snack. Pebble bread, wrapped in a star map."
+    },
+    {
+     "set": {
+      "found.sunmarch.obterrace": true
+     }
+    },
+    {
+     "add": {
+      "have.pebblebread": 1
+     }
+    },
+    {
+     "toast": "Found: Pebble bread"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.obterrace"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-obpaper",
+   "map": "gl-sm-stars",
+   "x": 17,
+   "y": 31,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the drying paper, a page has blown off. It says: DEAR FINDER, HAVE THESE. SIGNED, THE WIND."
+    },
+    {
+     "set": {
+      "found.sunmarch.obpaper": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.obpaper"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-obgarden",
+   "map": "gl-sm-stars",
+   "x": 41,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "In the far corner of the garden, where the bees go, is a honey salve. The bees seem very proud of it."
+    },
+    {
+     "set": {
+      "found.sunmarch.obgarden": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.obgarden"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-obbook",
+   "map": "gl-in-sunmarch-library",
+   "x": 9,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody has used a coin for a bookmark. And another. And another. Whoever it was never got past page nine."
+    },
+    {
+     "set": {
+      "found.sunmarch.obbook": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.obbook"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-darya",
+   "map": "gl-sm-gate",
+   "x": 6,
+   "y": 19,
+   "look": "sm-darya",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smwater.end"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "darya",
+         "text": "\"Salt water all round you, and not a drop to drink? You need somebody who knows about water. And who's nearly a detective.\""
+        },
+        {
+         "set": {
+          "met.darya": true
+         }
+        },
+        {
+         "toast": "Darya, who sells water joins the lighthouse! Menu > Party: choose who travels with Lee."
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-darya",
+         "text": "\"I've told all my customers. \"One cup for the wind.\" They think it's a poem.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.smwater.4"
+       },
+       "then": [
+        {
+         "say": "sunmarch-darya",
+         "text": "\"The AIR? It was the air the whole time? And that's why it's always so lovely and cold?\""
+        },
+        {
+         "say": "",
+         "text": "She pats the biggest jar, very gently."
+        },
+        {
+         "say": "sunmarch-darya",
+         "text": "\"One cup a night. That's not stealing. That's wages.\""
+        },
+        {
+         "set": {
+          "quest.smwater.end": true
+         }
+        },
+        {
+         "pay": -70,
+         "then": []
+        },
+        {
+         "toast": "Found: 70 coin"
+        },
+        {
+         "add": {
+          "have.gl-claycup": 1
+         }
+        },
+        {
+         "toast": "Found: Sweating clay cup"
+        },
+        {
+         "if": {
+          "flag": "chair.nan"
+         },
+         "then": [
+          {
+           "say": "darya",
+           "text": "\"Salt water all round you, and not a drop to drink? You need somebody who knows about water. And who's nearly a detective.\""
+          },
+          {
+           "set": {
+            "met.darya": true
+           }
+          },
+          {
+           "toast": "Darya, who sells water joins the lighthouse! Menu > Party: choose who travels with Lee."
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-darya",
+           "text": "\"If you ever live somewhere with a really good mystery, send for me. I'll bring my own water.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.smwater.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.smwater.1"
+           },
+           "then": [
+            {
+             "choose": "Look at the jars in the water house (the Caravan Gate, on the left, with two wind towers).",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.sunmarch"
+                 },
+                 "then": [
+                  {
+                   "say": "sunmarch-darya",
+                   "text": "\"The bazaar has gone quiet. That's your doing.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "glQanat"
+                   },
+                   "then": [
+                    {
+                     "say": "sunmarch-darya",
+                     "text": "\"The water's back! I can sell it again! I mean, share it. I mean, sell it cheaply.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "sunmarch-darya",
+                     "text": "\"The well's dry, so every drop counts. We've still got what's in the water house. It's dark and cool in there, and the water keeps for months.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smwater.2"
+             },
+             "then": [
+              {
+               "choose": "Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes).",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.sunmarch"
+                   },
+                   "then": [
+                    {
+                     "say": "sunmarch-darya",
+                     "text": "\"The bazaar has gone quiet. That's your doing.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "glQanat"
+                     },
+                     "then": [
+                      {
+                       "say": "sunmarch-darya",
+                       "text": "\"The water's back! I can sell it again! I mean, share it. I mean, sell it cheaply.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "sunmarch-darya",
+                       "text": "\"The well's dry, so every drop counts. We've still got what's in the water house. It's dark and cool in there, and the water keeps for months.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.smwater.3"
+               },
+               "then": [
+                {
+                 "choose": "Go back to the jars in the water house, and work it out.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.sunmarch"
+                     },
+                     "then": [
+                      {
+                       "say": "sunmarch-darya",
+                       "text": "\"The bazaar has gone quiet. That's your doing.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": "glQanat"
+                       },
+                       "then": [
+                        {
+                         "say": "sunmarch-darya",
+                         "text": "\"The water's back! I can sell it again! I mean, share it. I mean, sell it cheaply.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "sunmarch-darya",
+                         "text": "\"The well's dry, so every drop counts. We've still got what's in the water house. It's dark and cool in there, and the water keeps for months.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Go back to the jars in the water house, and work it out."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-darya",
+           "text": "\"There's a THIEF. Every night I fill my big clay jars, right up to the top. I put the lids on. I lock the door.\""
+          },
+          {
+           "say": "sunmarch-darya",
+           "text": "\"And every morning, there's a cup missing from every jar. Lids on. Door locked. Nobody's been in!\""
+          },
+          {
+           "say": "sunmarch-darya",
+           "text": "\"I've got three suspects and no clues. Will you be my detective?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll find the thief",
+             "do": [
+              {
+               "set": {
+                "quest.smwater.1": true
+               }
+              },
+              {
+               "toast": "Look at the jars in the water house (the Caravan Gate, on the left, with two wind towers)."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Darya, who sells water",
+   "when": {
+    "not": [
+     "recruited.darya",
+     "met.darya"
+    ]
+   }
+  },
+  {
+   "id": "sunmarch-gatewatch",
+   "map": "gl-sm-gate",
+   "x": 33,
+   "y": 20,
+   "look": "sm-man3",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-gatewatch",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-gatewatch",
+       "text": "\"Out there? Sand. Then more sand. Then, for a change, sand.\""
+      },
+      {
+       "say": "sunmarch-gatewatch",
+       "text": "\"One day's walk, and there's an inn. One more day, there's another. All the way across. That's what an inn like ours is FOR.\""
+      }
+     ]
+    }
+   ],
+   "name": "Captain Bahador of the gate"
+  },
+  {
+   "id": "sunmarch-wallman",
+   "map": "gl-sm-gate",
+   "x": 36,
+   "y": 6,
+   "look": "sm-elder2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-wallman",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-wallman",
+       "text": "\"Listen. On a hot dry day, when the sand slides, that big dune SINGS. Mmmmmmm. Deep, like a giant humming.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Is it a monster?\""
+      },
+      {
+       "say": "sunmarch-wallman",
+       "text": "\"It's just sand! Millions of round grains, all rubbing past each other at once. I used to be scared. Now I hum along.\""
+      }
+     ]
+    }
+   ],
+   "name": "Old Shapur, who watches the dunes"
+  },
+  {
+   "id": "sunmarch-walkid",
+   "map": "gl-sm-gate",
+   "x": 37,
+   "y": 29,
+   "look": "sm-kid1",
+   "talk": [
+    {
+     "say": "sunmarch-walkid",
+     "text": "\"My mum's on the night caravan. She steers by the stars. See that big dune? She'll come round that.\""
+    },
+    {
+     "say": "sunmarch-walkid",
+     "text": "\"I'm not worried. I've just come to look. Every day. At the same time.\""
+    }
+   ],
+   "name": "Laila, waiting for the caravan"
+  },
+  {
+   "id": "sunmarch-rostam",
+   "map": "gl-sm-gate",
+   "x": 18,
+   "y": 13,
+   "look": "sm-man2",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smspoon.4",
+      "not": [
+       "quest.smspoon.5"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-rostam",
+       "text": "\"Is that... is that a CUSHION?\""
+      },
+      {
+       "say": "",
+       "text": "He puts it on the ground, sits on it, and shuts his eyes. A tear rolls down his cheek."
+      },
+      {
+       "say": "sunmarch-rostam",
+       "text": "\"Take my best brass bell. Take my camel. No, not the camel. Take the bell.\""
+      },
+      {
+       "set": {
+        "quest.smspoon.5": true
+       }
+      },
+      {
+       "toast": "Swap the bell for a copper kettle. The coppersmith is in the Grand Bazaar, at the right-hand end of the covered lane."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-rostam",
+         "text": "\"We remember who marched on us.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-rostam",
+         "text": "\"Eleven days on a camel. ELEVEN. Do you know which bit of me hurts? All of it. But one bit more.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Rahman the camel driver"
+  },
+  {
+   "id": "sunmarch-hamid",
+   "map": "gl-sm-gate",
+   "x": 26,
+   "y": 24,
+   "look": "sm-kid2",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smcamel.end"
+     },
+     "then": [
+      {
+       "say": "sunmarch-hamid",
+       "text": "\"She wants to be looked at ALL the time now. If you stop looking, she sits on you.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.smcamel.4"
+       },
+       "then": [
+        {
+         "say": "sunmarch-hamid",
+         "text": "\"SHE WON! Pudding won! She's the most beautiful camel in the WORLD!\""
+        },
+        {
+         "say": "",
+         "text": "Pudding burps. It smells of roses and ribbon."
+        },
+        {
+         "say": "sunmarch-hamid",
+         "text": "\"She won't wear the bonnet now. She says she doesn't need it. Well, she sat on me. Do you know anybody very small, who likes hats?\""
+        },
+        {
+         "set": {
+          "quest.smcamel.end": true
+         }
+        },
+        {
+         "pay": -80,
+         "then": []
+        },
+        {
+         "toast": "Found: 80 coin"
+        },
+        {
+         "set": {
+          "hat.sm-bonnet": true
+         }
+        },
+        {
+         "toast": "Hat found: A pink camel bonnet, with holes for the ears"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.smcamel.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.smcamel.1"
+           },
+           "then": [
+            {
+             "choose": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.sunmarch"
+                 },
+                 "then": [
+                  {
+                   "say": "sunmarch-hamid",
+                   "text": "\"The bazaar has gone quiet. That's your doing.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "sunmarch-hamid",
+                   "text": "\"This is Pudding. She is the best camel in the world. She has bitten nearly everybody.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.smcamel.2"
+             },
+             "then": [
+              {
+               "choose": "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.sunmarch"
+                   },
+                   "then": [
+                    {
+                     "say": "sunmarch-hamid",
+                     "text": "\"The bazaar has gone quiet. That's your doing.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "sunmarch-hamid",
+                     "text": "\"This is Pudding. She is the best camel in the world. She has bitten nearly everybody.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.smcamel.3"
+               },
+               "then": [
+                {
+                 "choose": "Take Pudding to the camel judge, in front of the tents.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.sunmarch"
+                     },
+                     "then": [
+                      {
+                       "say": "sunmarch-hamid",
+                       "text": "\"The bazaar has gone quiet. That's your doing.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "sunmarch-hamid",
+                       "text": "\"This is Pudding. She is the best camel in the world. She has bitten nearly everybody.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Take Pudding to the camel judge, in front of the tents."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-hamid",
+           "text": "\"There's a beauty contest. For CAMELS. It's real! People come from all over. And Pudding's going to win.\""
+          },
+          {
+           "say": "",
+           "text": "Lee looks at Pudding. There's a sock in her mouth. It isn't her sock."
+          },
+          {
+           "say": "sunmarch-hamid",
+           "text": "\"She just needs... a bit of help. She needs tassels, a wash that smells nice, and a song to walk in to. I can't leave her. She eats people's tents. Please?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "Anything for Pudding",
+             "do": [
+              {
+               "set": {
+                "quest.smcamel.1": true
+               }
+              },
+              {
+               "toast": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Hamid, the proudest boy in Sunmarch"
+  },
+  {
+   "id": "sunmarch-pudding",
+   "map": "gl-sm-gate",
+   "x": 28,
+   "y": 24,
+   "look": "sm-camel2",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smcamel.2",
+      "not": [
+       "quest.smcamel.3"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Lee scrubs. Hamid scrubs. Pudding smells of roses at one end. Nobody wants to do the other end. Charlee does the other end."
+      },
+      {
+       "say": "",
+       "text": "On go the tassels. On goes a hat. She looks in the trough and sees herself."
+      },
+      {
+       "say": "",
+       "text": "Pudding stops chewing. She lifts up her chin. She flutters both rows of eyelashes. She KNOWS."
+      },
+      {
+       "set": {
+        "quest.smcamel.3": true
+       }
+      },
+      {
+       "toast": "Take Pudding to the camel judge, in front of the tents."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Pudding looks at Lee. She chews. She looks at Charlee. She chews the other way."
+      },
+      {
+       "say": "",
+       "text": "Then she blows a very large raspberry."
+      }
+     ]
+    }
+   ],
+   "name": "Pudding the camel"
+  },
+  {
+   "id": "sunmarch-judge",
+   "map": "gl-sm-gate",
+   "x": 20,
+   "y": 26,
+   "look": "sm-gran3",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-judge",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-judge",
+       "text": "\"I have judged camels for forty years. I've been sneezed on by the very best.\""
+      }
+     ]
+    }
+   ],
+   "name": "The camel judge"
+  },
+  {
+   "id": "sunmarch-camelA",
+   "map": "gl-sm-gate",
+   "x": 23,
+   "y": 13,
+   "look": "sm-camel1",
+   "talk": [
+    {
+     "say": "",
+     "text": "A camel's hump isn't full of water. It's full of fat, like a packed lunch it carries on its back."
+    },
+    {
+     "say": "",
+     "text": "Tuesday looks as if she has packed for two."
+    }
+   ],
+   "name": "A camel called Tuesday"
+  },
+  {
+   "id": "sunmarch-camelB",
+   "map": "gl-sm-gate",
+   "x": 25,
+   "y": 14,
+   "look": "sm-camel4",
+   "talk": [
+    {
+     "say": "",
+     "text": "Wednesday has two rows of eyelashes, and can shut her nose. Both are for keeping out sand."
+    },
+    {
+     "say": "",
+     "text": "She is shutting her nose now. It may be because of Charlee."
+    }
+   ],
+   "name": "A camel called Wednesday"
+  },
+  {
+   "id": "sunmarch-camelC",
+   "map": "gl-sm-gate",
+   "x": 40,
+   "y": 16,
+   "look": "sm-camel3",
+   "talk": [
+    {
+     "say": "",
+     "text": "Big, soft, flat feet. They spread out, so she doesn't sink in the sand. Snowshoes, for a desert."
+    }
+   ],
+   "name": "A camel ready to go"
+  },
+  {
+   "id": "sunmarch-caravan",
+   "map": "gl-sm-gate",
+   "x": 41,
+   "y": 20,
+   "look": "sm-woman1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-caravan",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-caravan",
+       "text": "\"We go at night. Cooler, and the stars show us the way. In the day we put the tents up and sleep.\""
+      },
+      {
+       "say": "sunmarch-caravan",
+       "text": "\"Rule one: check your boots for scorpions. Rule two: check your BED for scorpions. There isn't a rule three. You're already awake.\""
+      }
+     ]
+    }
+   ],
+   "name": "Banafsheh, packing for the desert"
+  },
+  {
+   "id": "sunmarch-zari",
+   "map": "gl-sm-gate",
+   "x": 8,
+   "y": 26,
+   "look": "sm-gran1",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smspoon.1",
+      "not": [
+       "quest.smspoon.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-zari",
+       "text": "\"Is that a SPOON? I've been stirring with my shoe!\""
+      },
+      {
+       "say": "sunmarch-zari",
+       "text": "\"Take these dates. A whole box. No, don't thank me. Don't tell anyone about the shoe, either.\""
+      },
+      {
+       "set": {
+        "quest.smspoon.2": true
+       }
+      },
+      {
+       "toast": "Swap the dates. The old paper maker (Observatory Quarter, bottom left) forgets to eat."
+      }
+     ],
+     "else": [
+      {
+       "choose": "Maman Zari sells food for the road, and loose robes to keep the sun off. Buy something?",
+       "options": [
+        {
+         "label": "Look at what's for sale",
+         "do": [
+          {
+           "shop": "gl-caravan"
+          }
+         ]
+        },
+        {
+         "label": "Just chat",
+         "do": [
+          {
+           "if": {
+            "flag": "kd.broken.sunmarch"
+           },
+           "then": [
+            {
+             "say": "sunmarch-zari",
+             "text": "\"We remember who marched on us.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "sunmarch-zari",
+             "text": "\"Barley, beans, herbs, noodles. One pot, forty drivers, no leftovers. Last week they ate the ladle.\""
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not now",
+         "do": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Maman Zari, who feeds the caravans",
+   "trader": true
+  },
+  {
+   "id": "sunmarch-sandman",
+   "map": "gl-sm-gate",
+   "x": 25,
+   "y": 11,
+   "look": "sm-elder3",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-sandman",
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-sandman",
+       "text": "\"Red sand. White sand. Pink sand. This jar's from the far side of the desert. This jar's from my shoe.\""
+      },
+      {
+       "say": "sunmarch-sandman",
+       "text": "\"Look at it close up, and every grain is a tiny jewel. I've got nine million jewels. I'm the richest man in Sunmarch.\""
+      }
+     ]
+    }
+   ],
+   "name": "Mirza, who collects sand"
+  },
+  {
+   "id": "sunmarch-twinA",
+   "map": "gl-sm-gate",
+   "x": 11,
+   "y": 24,
+   "look": "sm-kid3",
+   "talk": [
+    {
+     "say": "sunmarch-twinA",
+     "text": "\"I'm digging to the other side of the world. I started yesterday.\""
+    },
+    {
+     "say": "",
+     "text": "The hole is as deep as a bucket. In fact it has a bucket in it."
+    }
+   ],
+   "name": "Azadeh, digging"
+  },
+  {
+   "id": "sunmarch-innkeep",
+   "map": "gl-in-sunmarch-inn",
+   "x": 6,
+   "y": 3,
+   "look": "sm-woman5",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-innkeep",
+       "text": "\"My tea is for friends. You used to be one.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-innkeep",
+       "text": "\"Travellers sleep here, camels sleep there. Sometimes they get mixed up. We don't talk about it.\""
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "",
+       "text": "Lee has a lie-down and a bowl of soup. Everyone feels a great deal better."
+      }
+     ]
+    }
+   ],
+   "name": "Mother Homa of the inn"
+  },
+  {
+   "id": "sunmarch-guest",
+   "map": "gl-in-sunmarch-inn",
+   "x": 8,
+   "y": 5,
+   "look": "sm-man5",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-guest",
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunmarch-guest",
+       "text": "\"I've walked for forty days. I've seen the singing dunes, and a lake that wasn't there.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"A mirage! It's really the sky. Hot air by the ground bends the light.\""
+      },
+      {
+       "say": "sunmarch-guest",
+       "text": "\"I KNOW that now. I was already in my swimming trunks.\""
+      }
+     ]
+    }
+   ],
+   "name": "A traveller with sand in his ears"
+  },
+  {
+   "id": "sunmarch-stablegirl",
+   "map": "gl-in-sunmarch-stables",
+   "x": 5,
+   "y": 3,
+   "look": "sm-woman7",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smwater.2",
+      "not": [
+       "quest.smwater.3",
+       "quest.smwater.2.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-stablegirl",
+       "text": "\"Was it a camel? Ha! A thirsty camel can drink a hundred litres in ten minutes. That's a whole BATH.\""
+      },
+      {
+       "say": "sunmarch-stablegirl",
+       "text": "\"If a camel had got in, there wouldn't be a cup missing. There'd be a cup LEFT.\""
+      },
+      {
+       "set": {
+        "quest.smwater.2.1": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.smwater.2.0",
+         "quest.smwater.2.1",
+         "quest.smwater.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.smwater.3": true
+         }
+        },
+        {
+         "toast": "Go back to the jars in the water house, and work it out."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-stablegirl",
+         "text": "\"We remember who marched on us.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-stablegirl",
+         "text": "\"Camels don't smell. YOU smell. That's what they told me to tell you.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Roxana, who runs the stables"
+  },
+  {
+   "id": "sunmarch-doctor",
+   "map": "gl-in-sunmarch-vet",
+   "x": 4,
+   "y": 2,
+   "look": "sm-woman2",
+   "talk": [
+    {
+     "choose": "Doctor Mehri sells salves, bandages and bells. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-camel"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.sunmarch"
+         },
+         "then": [
+          {
+           "say": "sunmarch-doctor",
+           "text": "\"The bazaar has gone quiet. That's your doing.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-doctor",
+           "text": "\"Say aah. ...Not you. The camel. ...No, really not you.\""
+          },
+          {
+           "say": "sunmarch-doctor",
+           "text": "\"Camels chew their food, swallow it, then bring it back up and chew it again. So don't stand in front of one that's just had lunch.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Doctor Mehri, camel doctor",
+   "trader": true
+  },
+  {
+   "id": "sunmarch-writer",
+   "map": "gl-in-sunmarch-letters",
+   "x": 4,
+   "y": 2,
+   "look": "sm-man4",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.smthing.1",
+      "not": [
+       "quest.smthing.2",
+       "quest.smthing.1.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "sunmarch-writer",
+       "text": "\"I've got one! Yesterday I wrote some letters. Today I wrote 3 more than that. And today I wrote 9.\""
+      },
+      {
+       "choose": "How many did he write yesterday?",
+       "options": [
+        {
+         "label": "3",
+         "do": [
+          {
+           "say": "sunmarch-writer",
+           "text": "\"No, no. Today was MORE. So yesterday was less. Take 3 away from the 9.\""
+          }
+         ]
+        },
+        {
+         "label": "6",
+         "do": [
+          {
+           "say": "sunmarch-writer",
+           "text": "\"Six! And five of them just said \"send socks\".\""
+          },
+          {
+           "set": {
+            "quest.smthing.1.2": true
+           }
+          },
+          {
+           "if": {
+            "flag": [
+             "quest.smthing.1.0",
+             "quest.smthing.1.1",
+             "quest.smthing.1.2"
+            ]
+           },
+           "then": [
+            {
+             "set": {
+              "quest.smthing.2": true
+             }
+            },
+            {
+             "toast": "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
+            }
+           ],
+           "else": [
+            {
+             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "12",
+         "do": [
+          {
+           "say": "sunmarch-writer",
+           "text": "\"No, no. Today was MORE. So yesterday was less. Take 3 away from the 9.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "sunmarch-writer",
+         "text": "\"My tea is for friends. You used to be one.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-writer",
+         "text": "\"People tell me what they want to say, and I write it down nicely. This one's from a camel driver to his mum.\""
+        },
+        {
+         "say": "sunmarch-writer",
+         "text": "\"\"Dear Mum. Sand. Love, Yusuf.\" I've made it a bit longer.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Faramarz, who writes other people's letters"
+  },
+  {
+   "id": "sunmarch-cgboard",
+   "map": "gl-sm-gate",
+   "x": 12,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "TODAY: THE MOST BEAUTIFUL CAMEL IN THE WORLD. A contest! See the judge, by the tents. No biting."
+    },
+    {
+     "say": "",
+     "text": "LAST YEAR'S WINNER: nobody. It bit the judge."
+    },
+    {
+     "say": "",
+     "text": "WANTED: a cook. The last one was eaten. SORRY: that should say, the last ONION was eaten."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "sunmarch-view",
+   "map": "gl-sm-gate",
+   "x": 37,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "From up here, the desert goes on for ever. The wind has combed it into long, long waves."
+    },
+    {
+     "say": "",
+     "text": "The dunes are walking. The wind blows sand up one side, and it slides down the other. A few steps every year. They're in no hurry."
+    }
+   ],
+   "name": "The view over the dunes"
+  },
+  {
+   "id": "sunmarch-find-cgwall",
+   "map": "gl-sm-gate",
+   "x": 36,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The very end of the city wall. A soldier must have sat here, a long time ago. He left a little row of coins, and a drawing of a camel with a rude face."
+    },
+    {
+     "set": {
+      "found.sunmarch.cgwall": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.cgwall"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-cgsouth",
+   "map": "gl-sm-gate",
+   "x": 36,
+   "y": 30,
+   "look": "sm-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "At this end of the wall there's a chest, bolted shut. The bolt is made of cheese. Charlee opens it."
+    },
+    {
+     "set": {
+      "found.sunmarch.cgsouth": true
+     }
+    },
+    {
+     "pay": -55,
+     "then": []
+    },
+    {
+     "toast": "Found: 55 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.cgsouth"
+   },
+   "name": "A chest on the wall"
+  },
+  {
+   "id": "sunmarch-find-cgdune",
+   "map": "gl-sm-gate",
+   "x": 45,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Out past the gate, half buried in the first dune: a crystal, shaped just like a rose. It grew there, all by itself, in the sand."
+    },
+    {
+     "set": {
+      "found.sunmarch.cgdune": true
+     }
+    },
+    {
+     "add": {
+      "have.gl-desertrose": 1
+     }
+    },
+    {
+     "toast": "Found: Desert rose"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.cgdune"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-cgtents",
+   "map": "gl-sm-gate",
+   "x": 2,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the last tent, somebody has buried a jar to keep it cool. Rose sherbet! Lee buries the empty jar again, very politely."
+    },
+    {
+     "set": {
+      "found.sunmarch.cgtents": true
+     }
+    },
+    {
+     "add": {
+      "have.sherbet": 1
+     }
+    },
+    {
+     "toast": "Found: Rose sherbet"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.cgtents"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-cginn",
+   "map": "gl-sm-gate",
+   "x": 15,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the inn is where the camels keep things they've taken from people. Three hats, one shoe, and somebody's purse."
+    },
+    {
+     "set": {
+      "found.sunmarch.cginn": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.cginn"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-cgbales",
+   "map": "gl-sm-gate",
+   "x": 34,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something has rolled down behind the guard house. It's a honey salve, and it's been hiding from the guards."
+    },
+    {
+     "set": {
+      "found.sunmarch.cgbales": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.cgbales"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "sunmarch-find-cgstall",
+   "map": "gl-in-sunmarch-stables",
+   "x": 8,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something in the hay goes clink. Camels don't clink."
+    },
+    {
+     "set": {
+      "found.sunmarch.cgstall": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.sunmarch.cgstall"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "q-smshadow-1-find",
+   "map": "gl-sm-stars",
+   "x": 24,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Round the rim, in letters as small as ants: \"WHEN I AM SHORTEST, FOLLOW ME.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's a shadow! A shadow's talking!\""
+    },
+    {
+     "choose": "When is a shadow shortest?",
+     "options": [
+      {
+       "label": "In the early morning",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee thinks about the last time his shadow was long and thin. That was near bedtime. So when is it short?"
+        }
+       ]
+      },
+      {
+       "label": "At sunset",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee thinks about the last time his shadow was long and thin. That was near bedtime. So when is it short?"
+        }
+       ]
+      },
+      {
+       "label": "At noon, when the sun is highest",
+       "do": [
+        {
+         "say": "rhea",
+         "text": "\"The sun's nearly on top of you, so your shadow's all squashed up by your feet. Noon!\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"But which WAY does it point? I need somebody who really, really knows about shade.\""
+        },
+        {
+         "set": {
+          "quest.smshadow.2": true
+         }
+        },
+        {
+         "toast": "Ask somebody who follows the shade all day long. He sits in the big courtyard, in the Lanes of the Wind Towers."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.smshadow.1"
+    ],
+    "not": [
+     "quest.smshadow.2",
+     "recruited.smshadow"
+    ]
+   },
+   "name": "Tiny writing on the sundial"
+  },
+  {
+   "id": "q-smshadow-3-find",
+   "map": "gl-sm-bazaar",
+   "x": 25,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "North from the crossing. Past the tea. Past the lamps. And there, low down by the tower: a brick with a sun on it."
+    },
+    {
+     "say": "",
+     "text": "It slides out. Behind it is a round brass box, shut tight. On the lid is a picture of the night sky, and one star is missing."
+    },
+    {
+     "say": "",
+     "text": "\"WHICH OF US NEVER MOVES? SHOW ME THE STAR, FROM THE HIGHEST SEAT.\""
+    },
+    {
+     "set": {
+      "quest.smshadow.4": true
+     }
+    },
+    {
+     "toast": "Take the box up to the star terrace (Observatory Quarter, top right)."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.smshadow.3"
+    ],
+    "not": [
+     "quest.smshadow.4",
+     "recruited.smshadow"
+    ]
+   },
+   "name": "A brick with a sun on it"
+  },
+  {
+   "id": "q-smshadow-4-find",
+   "map": "gl-sm-stars",
+   "x": 36,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Lee waits for the first stars. It gets cold. Charlee makes a good blanket."
+    },
+    {
+     "say": "",
+     "text": "Slowly, slowly, the whole sky turns, like a wheel. Because the EARTH is turning. But one star, right in the middle of the wheel, stays still."
+    },
+    {
+     "choose": "Which star never moves?",
+     "options": [
+      {
+       "label": "The brightest star",
+       "do": [
+        {
+         "say": "",
+         "text": "Nothing. That one's sliding across the sky with all the others. The one we want sits still, over the north."
+        }
+       ]
+      },
+      {
+       "label": "The one that's winking",
+       "do": [
+        {
+         "say": "",
+         "text": "Nothing. That one's sliding across the sky with all the others. The one we want sits still, over the north."
+        }
+       ]
+      },
+      {
+       "label": "The North Star",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee presses the North Star on the lid. Click."
+        },
+        {
+         "say": "",
+         "text": "Inside, on blue velvet, is a brass astrolabe, no bigger than a biscuit. A whole sky you can hold in your hand."
+        },
+        {
+         "set": {
+          "quest.smshadow.5": true
+         }
+        },
+        {
+         "toast": "Go back to Mahvash, Mistress of the Stars."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.smshadow.4"
+    ],
+    "not": [
+     "quest.smshadow.5",
+     "recruited.smshadow"
+    ]
+   },
+   "name": "The brass rings on the terrace"
+  },
+  {
+   "id": "q-smwater-1-find",
+   "map": "gl-in-sunmarch-cistern",
+   "x": 4,
+   "y": 3,
+   "look": "sm-jars",
+   "talk": [
+    {
+     "say": "",
+     "text": "Lee gets out his magnifying glass. It's really a bottle top. He looks through it anyway."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Clue one. No drips on the floor. Clue two. The jar feels WET on the outside.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Clue three. It's boiling hot today, but this water's freezing. That's funny. Who cooled it down?\""
+    },
+    {
+     "set": {
+      "quest.smwater.2": true
+     }
+    },
+    {
+     "toast": "Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes)."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.smwater.1"
+    ],
+    "not": [
+     "quest.smwater.2",
+     "recruited.smwater"
+    ]
+   },
+   "name": "The clay jars"
+  },
+  {
+   "id": "q-smwater-3-find",
+   "map": "gl-in-sunmarch-cistern",
+   "x": 4,
+   "y": 3,
+   "look": "sm-jars",
+   "talk": [
+    {
+     "say": "rhea",
+     "text": "\"Tiny holes. A wet outside. Cold water. And drying takes the heat away...\""
+    },
+    {
+     "choose": "Who's drinking the water?",
+     "options": [
+      {
+       "label": "The air! It soaks through the clay and dries up",
+       "do": [
+        {
+         "say": "rhea",
+         "text": "\"The water creeps out through the tiny holes. Then the hot wind dries it up. And that takes the heat away, and THAT'S what keeps the rest cold!\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"The jar isn't being robbed. It's SWEATING. Just like us!\""
+        },
+        {
+         "set": {
+          "quest.smwater.4": true
+         }
+        },
+        {
+         "toast": "Go back to Darya, who sells water."
+        }
+       ]
+      },
+      {
+       "label": "A very small camel",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee thinks about it. But there were no footprints. And why would a thief leave the water COLDER than he found it?"
+        }
+       ]
+      },
+      {
+       "label": "A ghost with a straw",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee thinks about it. But there were no footprints. And why would a thief leave the water COLDER than he found it?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.smwater.3"
+    ],
+    "not": [
+     "quest.smwater.4",
+     "recruited.smwater"
+    ]
+   },
+   "name": "The clay jars"
+  },
+  {
+   "id": "q-smcamel-3-find",
+   "map": "gl-sm-gate",
+   "x": 23,
+   "y": 24,
+   "look": "sm-camel5",
+   "talk": [
+    {
+     "say": "",
+     "text": "The music plays. Clonk-a-clonk. Pudding walks past the judge like a queen going to a very good party."
+    },
+    {
+     "say": "",
+     "text": "\"Lovely neck,\" says the judge. \"Good, droopy lips. Splendid feet. One last question, for the handler.\""
+    },
+    {
+     "choose": "\"Why does a camel have such long, beautiful eyelashes?\"",
+     "options": [
+      {
+       "label": "To keep the sand out of her eyes",
+       "do": [
+        {
+         "say": "",
+         "text": "\"Correct! Beautiful AND useful. The best things are both.\" The judge pins a gold ribbon on Pudding."
+        },
+        {
+         "say": "",
+         "text": "Pudding eats the ribbon."
+        },
+        {
+         "say": "",
+         "text": "The judge pins on another ribbon. Pudding eats the judge's list of winners."
+        },
+        {
+         "say": "",
+         "text": "\"Well,\" says the judge. \"That settles it. There's nobody else on the list.\""
+        },
+        {
+         "set": {
+          "quest.smcamel.4": true
+         }
+        },
+        {
+         "toast": "Go back to Hamid, the proudest boy in Sunmarch."
+        }
+       ]
+      },
+      {
+       "label": "To flirt with other camels",
+       "do": [
+        {
+         "say": "",
+         "text": "The judge raises one eyebrow. Pudding blinks at Lee, slowly, as if she's trying to help. There's a lot of sand about."
+        }
+       ]
+      },
+      {
+       "label": "To sweep the floor",
+       "do": [
+        {
+         "say": "",
+         "text": "The judge raises one eyebrow. Pudding blinks at Lee, slowly, as if she's trying to help. There's a lot of sand about."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.smcamel.3"
+    ],
+    "not": [
+     "quest.smcamel.4",
+     "recruited.smcamel"
+    ]
+   },
+   "name": "Pudding, looking her best"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -14968,7 +21034,7 @@
   {
    "id": "wild-sunmarch",
    "map": "gl-sunmarch",
-   "x": 6,
+   "x": 2,
    "y": 9,
    "look": "glint",
    "talk": [
@@ -15086,6 +21152,70 @@
    "talk": [
     {
      "run": "wild.cs-heights"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-sm-bazaar",
+   "map": "gl-sm-bazaar",
+   "x": 27,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.sm-bazaar"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-sm-lanes",
+   "map": "gl-sm-lanes",
+   "x": 19,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.sm-lanes"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-sm-stars",
+   "map": "gl-sm-stars",
+   "x": 31,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.sm-stars"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-sm-gate",
+   "map": "gl-sm-gate",
+   "x": 17,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.sm-gate"
     }
    ],
    "when": {
@@ -15764,8 +21894,8 @@
   {
    "id": "q-nasrin",
    "map": "gl-garden",
-   "x": 5,
-   "y": 11,
+   "x": 14,
+   "y": 10,
    "look": "rc-nasrin",
    "talk": [
     {
@@ -16411,8 +22541,8 @@
   {
    "id": "q-roya-find",
    "map": "gl-sunmarch",
-   "x": 28,
-   "y": 11,
+   "x": 12,
+   "y": 14,
    "look": "glint",
    "talk": [
     {
@@ -17417,8 +23547,8 @@
   {
    "id": "q-kaveh-11",
    "map": "gl-sunmarch",
-   "x": 11,
-   "y": 13,
+   "x": 16,
+   "y": 14,
    "look": "rc-kaveh",
    "talk": [
     {
@@ -24547,6 +30677,1802 @@
       "map": "gl-cs-docks",
       "x": 26,
       "y": 31,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    23,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 24,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    24,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 25,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    0,
+    17
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 1,
+      "y": 20,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    0,
+    18
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 1,
+      "y": 21,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    47,
+    17
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 1,
+      "y": 24,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    47,
+    18
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 1,
+      "y": 25,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    17,
+    9
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Smoke comes out of the keyhole. \"IT'S MEANT TO DO THAT!\" somebody shouts."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    37,
+    9
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A tailor pokes his head out. He measures Lee's nose, writes it down, and shuts the door."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    12,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Hundreds of slippers, all lefts. A note: THE RIGHTS ARRIVE ON THURSDAY."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    18,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A lamp shop. Lee gives one lamp a rub, just in case. Nothing. He gives it one more. Still nothing."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    30,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The sweet-maker is stretching a rope of toffee as long as the street. \"Can't stop!\" she shouts. \"If I stop, it wins!\""
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    6,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody inside is knocking on melons. Knock. Knock. \"Come in!\" says somebody else, every single time."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    13,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The key-maker's shop. Shut. He's locked himself out."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    31,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "WHUMP. Giggling. WHUMP. Somebody is testing the cushions very, very carefully."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    38,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Pistachios, floor to ceiling. The door won't open. The pistachios are leaning on it."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    23,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 8,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    24,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 9,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    0,
+    20
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 1,
+      "y": 17,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    0,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 1,
+      "y": 18,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    47,
+    20
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-garden",
+      "x": 1,
+      "y": 14,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    47,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-garden",
+      "x": 1,
+      "y": 15,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    47,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 1,
+      "y": 8,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    47,
+    11
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 1,
+      "y": 9,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    10,
+    9
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody very high up shouts, \"WHO IS IT?\" By the time Lee has answered, they've forgotten the question."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    16,
+    9
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Two doors in one. \"Not here, try next door!\" says a voice. \"Not HERE, try next door!\" says exactly the same voice."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    35,
+    9
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The house leans a bit. The man at the window leans the other way, to help."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    41,
+    9
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Shh. A sign says: EVERYBODY SLEEPS AT NOON. Then, underneath: EVEN YOU."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    36,
+    18
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A basket comes down on a rope. There's a note in it. ONE LEMON PLEASE. The basket goes back up, disappointed."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    30,
+    28
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Clack, swish. Clack, swish. The weaver has run out of blue. He's not happy. He's making it a sunset instead."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    40,
+    28
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Lee can hear three different kinds of snoring. It's nearly a tune."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    23,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-garden",
+      "x": 22,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    24,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-garden",
+      "x": 23,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    0,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 46,
+      "y": 10,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    0,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 46,
+      "y": 11,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    47,
+    26
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 30,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    47,
+    27
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 31,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    33,
+    12
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Tick. Drip. Tick. Drip. It's a clock that runs on water. \"It's never late!\" says somebody. \"But it does get a bit damp.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    13,
+    28
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A hand comes out of the letter box. It is completely blue. It waves."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    38,
+    28
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "It's the middle of the day, so all the star-gazers are in bed. A sign says: PLEASE KNOCK AFTER DARK."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    0,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 30,
+      "y": 18,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    0,
+    11
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sunmarch",
+      "x": 30,
+      "y": 18,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    0,
+    24
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 46,
+      "y": 17,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    0,
+    25
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 46,
+      "y": 18,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    30,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 46,
+      "y": 26,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    31,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 46,
+      "y": 27,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    11,
+    17
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Rope, rope, rope. One rope goes up through the ceiling. Somebody at the top shouts, \"DON'T PULL TH-\" Lee has pulled it."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    33,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The guards' house. Four helmets, four spears, and four pairs of very fluffy slippers."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    20,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Travelling bread. It's baked hard, so it lasts for weeks. Lee knocks on the door with one. The door dents."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    5,
+    22
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A tent full of cushions. A tent full of snoring. The two things are probably connected."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    11,
+    22
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "\"Come in, come in!\" says a voice. Then: \"No, wait. I've sat on the tent pole.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    21,
+    22
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "This tent is woven from goat hair. When it rains, the hair swells up and shuts all the holes. Clever goats."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    6,
+    29
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Three old ladies are playing cards for buttons. One of them has ALL the buttons."
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    27,
+    29
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign: FORTUNES TOLD. Under it: BACK SOON. (I KNEW YOU'D ASK.)"
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    8,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 23,
+      "y": 32,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    9,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 24,
+      "y": 32,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    24,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 23,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    25,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 24,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "at": [
+    31,
+    18
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 1,
+      "y": 10,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    22,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 23,
+      "y": 32,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    23,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 24,
+      "y": 32,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    0,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 46,
+      "y": 20,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-garden",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 46,
+      "y": 21,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    5,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-carpets",
+      "x": 5,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-carpets",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 5,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    12,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-spices",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-spices",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 12,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    32,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-teahouse",
+      "x": 5,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-teahouse",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 32,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    43,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-potter",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-potter",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 43,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    6,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-bread",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-bread",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 6,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    35,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-scales",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-scales",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 35,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-bazaar",
+   "at": [
+    41,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-coppers",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-coppers",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-bazaar",
+      "x": 41,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    5,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-cats",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-cats",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 5,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    23,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-badgir",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-badgir",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 23,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    30,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-rose",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-rose",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 30,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    5,
+    18
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-granny",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-granny",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 5,
+      "y": 19,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    12,
+    18
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-chess",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-chess",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 12,
+      "y": 19,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    42,
+    18
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-poet",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-poet",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 42,
+      "y": 19,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    7,
+    28
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-bath",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-bath",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 7,
+      "y": 29,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-lanes",
+   "at": [
+    17,
+    28
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-music",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-music",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-lanes",
+      "x": 17,
+      "y": 29,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    23,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-observatory",
+      "x": 5,
+      "y": 8,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-observatory",
+   "at": [
+    5,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 23,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    8,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-library",
+      "x": 5,
+      "y": 7,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-library",
+   "at": [
+    5,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 8,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    41,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-school",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-school",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 41,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    6,
+    28
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-paper",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-paper",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 6,
+      "y": 29,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-stars",
+   "at": [
+    31,
+    28
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-lens",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-lens",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-stars",
+      "x": 31,
+      "y": 29,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    9,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-inn",
+      "x": 5,
+      "y": 7,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-inn",
+   "at": [
+    5,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 9,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    20,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-stables",
+      "x": 5,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-stables",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 20,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    26,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-vet",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-vet",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 26,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    6,
+    17
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-cistern",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-cistern",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 6,
+      "y": 18,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-sm-gate",
+   "at": [
+    27,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-sunmarch-letters",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-sunmarch-letters",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-sm-gate",
+      "x": 27,
+      "y": 17,
       "facing": "down"
      }
     }
@@ -43008,6 +50934,126 @@
       "do": [
        {
         "battle": "gl-wild-cs-heights",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.sm-bazaar": [
+   {
+    "say": "",
+    "text": "Something rustles. A sand crab? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-sm-bazaar",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.sm-lanes": [
+   {
+    "say": "",
+    "text": "Something rustles. A dune strider? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-sm-lanes",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.sm-stars": [
+   {
+    "say": "",
+    "text": "Something rustles. A dune strider? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-sm-stars",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.sm-gate": [
+   {
+    "say": "",
+    "text": "Something rustles. A sand crab? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-sm-gate",
         "win": [],
         "lose": [
          {

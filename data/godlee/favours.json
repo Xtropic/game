@@ -856,5 +856,57 @@
    "Take the petals back to Master Phuntsho in the dye yard."
   ],
   "city": true
+ },
+ "smspoon": {
+  "name": "Pouri the trader",
+  "where": "The Grand Bazaar",
+  "steps": [
+   "Swap the wooden spoon. Somebody by the tents at the Caravan Gate feeds forty drivers, and they ate her ladle.",
+   "Swap the dates. The old paper maker (Observatory Quarter, bottom left) forgets to eat.",
+   "Swap the paper. Somebody in the Lanes of the Wind Towers has been writing on her walls.",
+   "Swap the cushion. A camel driver by the trough at the Caravan Gate has been sitting down for eleven days.",
+   "Swap the bell for a copper kettle. The coppersmith is in the Grand Bazaar, at the right-hand end of the covered lane."
+  ],
+  "city": true
+ },
+ "smshadow": {
+  "name": "Mahvash, Mistress of the Stars",
+  "where": "Inside the Observatory",
+  "steps": [
+   "Look for the riddle on the great sundial, outside the observatory.",
+   "Ask somebody who follows the shade all day long. He sits in the big courtyard, in the Lanes of the Wind Towers.",
+   "Start in the middle of the Grand Bazaar, where the four lanes meet. Go north, up to the gate, and look by the towers.",
+   "Take the box up to the star terrace (Observatory Quarter, top right)."
+  ],
+  "city": true
+ },
+ "smwater": {
+  "name": "Darya, who sells water",
+  "where": "The Caravan Gate",
+  "steps": [
+   "Look at the jars in the water house (the Caravan Gate, on the left, with two wind towers).",
+   "Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes).",
+   "Go back to the jars in the water house, and work it out."
+  ],
+  "city": true
+ },
+ "smcamel": {
+  "name": "Hamid, the proudest boy in Sunmarch",
+  "where": "The Caravan Gate",
+  "steps": [
+   "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
+   "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid.",
+   "Take Pudding to the camel judge, in front of the tents."
+  ],
+  "city": true
+ },
+ "smthing": {
+  "name": "Mistress Farzaneh, who teaches numbers",
+  "where": "The School of the Missing Thing",
+  "steps": [
+   "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
+   "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
+  ],
+  "city": true
  }
 }
