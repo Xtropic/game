@@ -231,7 +231,7 @@ export class CompanyPanel {
       if (cy + rowH > y0 + H) return;
       const pic = portrait(m, 54); pic.x = cx; pic.y = cy;
       const name = new Text({ text: m.name + (m.kith && !GODLEE ? "  (kith)" : ""), style: serif(17, "#fff4dc", true) }); name.x = cx + 64; name.y = cy + 4;
-      const what = new Text({ text: m.what, style: { ...serif(16, "#d8ccb4"), wordWrap: true, wordWrapWidth: colW - 90 } }); what.x = cx + 64; what.y = cy + 27;
+      const what = new Text({ text: m.what.replace(/ Joins the lighthouse!.*/s, ""), style: { ...serif(16, "#d8ccb4"), wordWrap: true, wordWrapWidth: colW - 90 } }); what.x = cx + 64; what.y = cy + 27;
       this.view.addChild(pic, new Graphics().rect(cx, cy, 54, 54).stroke({ color: 0xe0c070, width: 1 }), name, what);
     });
   }
