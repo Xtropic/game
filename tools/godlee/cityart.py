@@ -335,20 +335,22 @@ def under(im, raw, city, A, PX, rock):
     return im
 
 
-def join(mid, ways, stairs=(), things=(), src=None):
+def join(mid, ways, stairs=(), things=(), src=None, soft=.05):
     """Paints new ways onto a finished painting, where a city joins an old town.
-    ways: [(x0, y0, x1, y1)] in tiles, laid with the stones of the path at src (a box in tiles of that same painting);
-    stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/god-lee-private/art/city-backup."""
+    ways: [(x0, y0, x1, y1)] in tiles, laid with the stones of the path at src (a box in tiles of that same painting), or at a box of its own given fifth;
+    soft: how gently the edges fade, in tiles (sand has no edge); stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/god-lee-private/art/city-backup."""
     P = "public-godlee/painted"; e = json.load(open(f"{P}/index.json"))[mid]; f = f"{P}/{e['dir']}{e['ground']}"; keep = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")
     if not os.path.exists(keep): os.makedirs(os.path.dirname(keep), exist_ok=True); Image.open(f).save(keep, lossless=True)
     im = Image.open(keep).convert("RGBA"); A = e.get("apron", 0); k = im.width / (e["space"][0] / e["S"] + 2 * A); box = lambda b: tuple(int((v + A) * k) for v in b); r = np.random.default_rng(2)
     if ways:
         s = np.asarray(im.crop(box(src)).convert("RGB")); m = np.zeros((im.height, im.width), np.float32); tex = np.zeros((im.height, im.width, 3), np.float32)
         for b in ways:
-            x0, y0, x1, y1 = box(b); t = s if (y1 - y0 > x1 - x0) == (s.shape[0] > s.shape[1]) else np.rot90(s); t = np.asarray(Image.fromarray(t).resize((max(1, int(t.shape[1] * (y1 - y0) / t.shape[0])), y1 - y0) if x1 - x0 >= y1 - y0 else (x1 - x0, max(1, int(t.shape[0] * (x1 - x0) / t.shape[1])))))
+            x0, y0, x1, y1 = box(b[:4]); s = np.asarray(im.crop(box(b[4] if len(b) > 4 else src)).convert("RGB")); t = s if (y1 - y0 > x1 - x0) == (s.shape[0] > s.shape[1]) else np.rot90(s); t = np.asarray(Image.fromarray(t).resize((max(1, int(t.shape[1] * (y1 - y0) / t.shape[0])), y1 - y0) if x1 - x0 >= y1 - y0 else (x1 - x0, max(1, int(t.shape[0] * (x1 - x0) / t.shape[1])))))
             t = np.concatenate([t, t[:, ::-1]], 1) if x1 - x0 >= y1 - y0 else np.concatenate([t, t[::-1]], 0); t = np.tile(t, ((y1 - y0) // t.shape[0] + 1, (x1 - x0) // t.shape[1] + 1, 1))[: y1 - y0, : x1 - x0]
-            m[y0:y1, x0:x1] = 1; tex[y0:y1, x0:x1] = t
-        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * .05); m = np.clip((m + wob / wob.std() * .10 - .5) * 6 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.2) * (tex.sum(-1) > 0)
+            m[y0:y1, x0:x1] = 1; g = int(k * soft * 3) if soft >= .1 else 0  # a soft edge needs something to fade into
+            if g: t = np.pad(t, ((g, g), (g, g), (0, 0)), "reflect"); a0, b0 = max(0, y0 - g), max(0, x0 - g); t = t[a0 - y0 + g:, b0 - x0 + g:][: m.shape[0] - a0, : m.shape[1] - b0]; tex[a0:a0 + t.shape[0], b0:b0 + t.shape[1]] = t
+            else: tex[y0:y1, x0:x1] = t
+        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * soft); m = np.clip((m + wob / wob.std() * .10 - .5) * (6 if soft < .1 else 2) + .5, 0, 1); m = ndi.gaussian_filter(m, 1.2) * (tex.sum(-1) > 0)
         im = Image.fromarray(np.clip(np.asarray(im.convert("RGB")) * (1 - m[..., None]) + tex * m[..., None], 0, 255).astype(np.uint8)).convert("RGBA")
     d = ImageDraw.Draw(im, "RGBA")
     for b in stairs:
