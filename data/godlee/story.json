@@ -440,6 +440,66 @@
   "g53@gl-eg-tube": "The story goes on back in the old valley.",
   "g54@gl-eg-tube": "The story goes on back in the old valley.",
   "g55@gl-eg-tube": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-hall": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-wool": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-ylva": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-forge": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-bunk": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-runa": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-buns": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-baths": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-hut": "The story goes on back in the old valley.",
+  "g50@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g51@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g52@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g53@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g54@gl-in-emberglen-green": "The story goes on back in the old valley.",
+  "g55@gl-in-emberglen-green": "The story goes on back in the old valley.",
   "g64?glOyun": "Which way did the blizzard blow? Look at the ger doors in Oyun's camp."
  },
  "goals": {
@@ -15918,7 +15978,7 @@
       },
       {
        "say": "emberglen-backs",
-       "text": "\"I come here to think. Then somebody comes round the corner and says \"What are you thinking about?\"\""
+       "text": "\"I come here to think. Then somebody comes round the corner and says 'What are you thinking about?'\""
       },
       {
        "say": "rhea",
@@ -18736,7 +18796,7 @@
    "talk": [
     {
      "say": "",
-     "text": "Somebody has put out a row of chairs. There's a goat in the best one."
+     "text": "Somebody has put out a row of chairs. One of them has a goat's hoofprints on it."
     },
     {
      "choose": "Sit down and wait for Old Grumbler?",
@@ -22376,7 +22436,7 @@
    "talk": [
     {
      "say": "frostmoor-hush1",
-     "text": "\"Not tonight, little one. Go and sit with your friend by the fire.\""
+     "text": "\"Not tonight, little one. Go and sit with your friend. He needs you.\""
     }
    ],
    "when": {
@@ -22393,7 +22453,7 @@
    "talk": [
     {
      "say": "frostmoor-hush2",
-     "text": "\"Not tonight, little one. Go and sit with your friend by the fire.\""
+     "text": "\"Not tonight, little one. Go and sit with your friend. He needs you.\""
     }
    ],
    "when": {
@@ -45430,7 +45490,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"And the wind here blows from the north. So last night's blizzard drove your hounds south and east, downwind. If they ran from it, they went that way.\""
+      "text": "\"And the wind here blows from the north. So that grey blizzard drove your hounds south and east, downwind. If they ran from it, they went that way.\""
      },
      {
       "say": "",

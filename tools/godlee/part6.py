@@ -212,7 +212,7 @@ def add(G):
                        say(LEE, "Nobody lines up five doors by accident. They face south, away from the cold north wind and towards the sun. The doors are a compass!"),
                    ])),
             say("oyun", "My grandmother's grandmother put her door to the south. You're quick, lightbulb."),
-            say(LEE, "And the wind here blows from the north. So last night's blizzard drove your hounds south and east, downwind. If they ran from it, they went that way."),
+            say(LEE, "And the wind here blows from the north. So that grey blizzard drove your hounds south and east, downwind. If they ran from it, they went that way."),
             n("Lee points south-east. Charlee puts his nose down in the snow on that side of the kennels, snuffles, sneezes, and sets off towards the east edge of camp, tail straight out."),
             say(LEE, "A dog's nose has hundreds of millions of smell receptors. Ours has a few million. If anyone can find them under snow, it's Charlee."),
             sett(glNorth=True),

@@ -18,8 +18,8 @@ FOLK = {k.replace("_", "-"): v for k, v in dict(  # everyone dressed for the col
     fm_batu=dict(of="rc-yangchen", hue=170, skin=140, battle=True, boots=("a8623a", .815)), fm_nomin=dict(of="rc-solongo", hue=-25, light=.9), fm_tsend=dict(of="rc-saran", hue=0, light=.95, flip=1), fm_cook=dict(of="oyun", hue=-25),
     fm_sukh=dict(of="pasang", hue=0, light=.9), fm_singer=dict(of="rc-yangchen", hue=110, skin=140, h=1.95, boots=("7a5236", .815)), fm_carver=dict(of="rc-yangchen", hue=-30, h=1.85, boots=("8a6a4a", .815)), fm_granny1=dict(of="oyun", hue=150, skin=140), fm_granny2=dict(of="oyun", hue=255, skin=140),
     fm_woman1=dict(of="rc-haldis", hue=0), fm_woman2=dict(of="rc-solongo", hue=-60, h=1.8), fm_felter=dict(of="oyun", hue=60, skin=140), fm_trader=dict(of="pasang", hue=-40, skin=140), fm_lama=dict(of="rc-lungten", hue=0),
-    fm_eagler1=dict(of="pasang", hue=25, light=.9), fm_eagler2=dict(of="rc-eagler", hue=-15, light=.9), fm_herder1=dict(of="rc-saran", hue=25, light=.9), fm_herder2=dict(of="pasang", hue=15, light=.8), fm_horse=dict(of="rc-yangchen", hue=20, light=.85, h=1.9),
-    fm_kid1=dict(of="rc-yangchen", hue=-15, h=1.2), fm_kid2=dict(of="rc-yangchen", hue=-60, h=1.25), fm_kid3=dict(of="rc-flick", hue=-20, h=1.2), fm_kid4=dict(of="rc-beachkid", hue=20, h=1.25), fm_boy=dict(of="rc-yangchen", hue=60, h=1.5),
+    fm_eagler1=dict(of="pasang", hue=25, light=.9), fm_eagler2=dict(of="rc-eagler", hue=-15, light=.9), fm_herder1=dict(of="rc-saran", hue=25, light=.9), fm_herder2=dict(of="pasang", hue=15, light=.8), fm_horse=dict(of="rc-yangchen", hue=20, light=.85, h=1.9, boots=("6e4c34", .815)),
+    fm_kid1=dict(of="rc-yangchen", hue=-15, h=1.2, boots=("9a6440", .815)), fm_kid2=dict(of="rc-yangchen", hue=-60, h=1.25, boots=("7a5a6a", .815)), fm_kid3=dict(of="rc-flick", hue=-20, h=1.2), fm_kid4=dict(of="rc-beachkid", hue=20, h=1.25), fm_boy=dict(of="rc-yangchen", hue=60, h=1.5, boots=("8a6242", .815)),
     fm_odval=dict(of="rc-saran", hue=0, light=1.15), fm_sled=dict(of="rc-haldis", hue=25), fm_aslak=dict(of="pasang", hue=-25, light=1.05),
     fm_yak=dict(of="cs-yak", hue=-5, light=.75, head=0, h=1.6), fm_yakback=dict(of="cs-yak", hue=-5, light=.75, head=0, h=1.6, flip=1), fm_yak2=dict(of="cs-yak", hue=0, light=.5, head=0, h=1.65), fm_yak3=dict(of="cs-yak", hue=8, light=1.3, head=0, h=1.5), fm_calf=dict(of="cs-yak", hue=8, light=1.25, head=0, h=.8), fm_goat=dict(of="cs-goat", h=1.1), fm_goat2=dict(of="cs-goat", tint="6e4c34", light=.7, head=0, h=1.0), fm_chest=dict(of="cs-chest")).items()}
 for _v in FOLK.values(): _v.pop("erase", None)
@@ -93,7 +93,7 @@ def ways(C):
     camp(C); C.way(FM, 15, 0, MK, 23, 32, "up"); C.way(FM, 0, 19, RC, 45, 20, "left")
     # after the ice gorge, while somebody's hurt, nobody goes shopping: the ways out are kept, kindly, till the morning
     for id, x, y, look, name in (("hush1", 15, 1, "fm-granny2", "A quiet neighbour"), ("hush2", 1, 19, "fm-herder2", "A quiet herder")):
-        C.person(id, FM, x, y, look, name, ["Not tonight, little one. Go and sit with your friend by the fire."], when={"stage": "g67"}, warm=True)
+        C.person(id, FM, x, y, look, name, ["Not tonight, little one. Go and sit with your friend. He needs you."], when={"stage": "g67"}, warm=True)
 
 
 def market(C):
