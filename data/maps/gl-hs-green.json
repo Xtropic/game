@@ -173,7 +173,42 @@
    "when": {
     "flag": "hurtle.grand"
    },
-   "text": "Hold on to your hat! And your dog!"
+   "text": "Hold on to your hat! Ring the bell! (the talk button)"
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gate3",
+     "hurtle.far3"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The gate's open! Go on through.",
+   "at": [
+    45,
+    18
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gate3"
+    ],
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.gr.c": 1
+    },
+    "below": {
+     "hurtle.gr.c": 2
+    }
+   },
+   "text": "The gate's open! Over the bridge and through it.",
+   "at": [
+    20,
+    16
+   ]
   },
   {
    "when": {
@@ -183,10 +218,47 @@
     ],
     "not": "hurtle.done"
    },
-   "text": "The gate's open! Over the bridge and through it.",
+   "text": "The gate's open, but the bridge has gone. Points straight down, then ring the bell till the cart fills the gap.",
    "at": [
-    45,
-    18
+    13,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far3"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3",
+     "hurtle.hint3"
+    ]
+   },
+   "text": "Open the gate! That iron plate wants something HEAVY on it.",
+   "at": [
+    36,
+    12
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": [
+     "hurtle.done",
+     "hurtle.gate3",
+     "hurtle.hint3",
+     "hurtle.far3"
+    ],
+    "below": {
+     "hurtle.gr.c": 1
+    }
+   },
+   "text": "Get across the gap. What could you put in it?",
+   "at": [
+    18,
+    16
    ]
   },
   {

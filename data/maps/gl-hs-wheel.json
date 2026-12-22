@@ -163,7 +163,7 @@
    "when": {
     "flag": "hurtle.grand"
    },
-   "text": "Hold on to your hat! And your dog!"
+   "text": "Hold on to your hat! Ring the bell! (the talk button)"
   },
   {
    "when": {
@@ -234,7 +234,7 @@
     ],
     "not": "hurtle.done"
    },
-   "text": "The tank's full, but the bridge is up. Turn the river back to the wheel, THEN ride.",
+   "text": "The tank's full. But the bridge has gone up! How will you get over the river?",
    "at": [
     17,
     8

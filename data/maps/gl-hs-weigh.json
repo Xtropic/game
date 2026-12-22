@@ -34,7 +34,7 @@
   "RRR*************************************RRRR",
   "RRR********L*LL*********************LL**RRRR",
   "RRR*************************************RRRR",
-  "RRRR*LLL********************LL***LL****RRRRR",
+  "RRRR*LLL********LLLLL*******LL***LL****RRRRR",
   "RRRR*****L**************L**************RRRRR",
   "RRRRRRRRRRRRRRRRRRRRRR*****RRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -167,7 +167,7 @@
    "when": {
     "flag": "hurtle.grand"
    },
-   "text": "Hold on to your hat! And your dog!"
+   "text": "Hold on to your hat! Ring the bell! (the talk button)"
   },
   {
    "when": {

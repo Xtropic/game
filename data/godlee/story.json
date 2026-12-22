@@ -20140,6 +20140,14 @@
             },
             {
              "say": "hurtle-winnie",
+             "text": "\"Aunt Bea thinks it began when Clanghammer's great engine woke up again. The old ropes run all the way up here from the engine hall, and they started to pull.\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"Ah. Um. That might have been me.\""
+            },
+            {
+             "say": "hurtle-winnie",
              "text": "\"Bing bong! All aboard! The mine is up the hill. The first cart's by the platform.\""
             },
             {
@@ -22037,6 +22045,11 @@
             {
              "say": "rhea",
              "text": "\"Not heavy enough. It needs something IN it.\""
+            },
+            {
+             "set": {
+              "hurtle.hint3": true
+             }
             }
            ],
            "else": [
@@ -22872,6 +22885,11 @@
             {
              "say": "rhea",
              "text": "\"Not heavy enough. It needs something IN it.\""
+            },
+            {
+             "set": {
+              "hurtle.hint3": true
+             }
             }
            ],
            "else": [
@@ -23109,7 +23127,7 @@
     },
     {
      "say": "rhea",
-     "text": "\"Copper's one of the only metals you can just find, lying about in the ground, already metal. People were hammering it into beads thousands and thousands of years ago.\""
+     "text": "\"Copper's one of the few metals you can just find, lying about in the ground, already metal. People were hammering it into beads thousands and thousands of years ago.\""
     }
    ],
    "name": "A lump of copper"
@@ -23269,6 +23287,14 @@
       {
        "say": "hurtle-winnie",
        "text": "\"I wonder what happens if it stops right in the middle of that gap?\""
+      },
+      {
+       "set": {
+        "hurtle.hint3": true
+       }
+      },
+      {
+       "toast": "Winnie has put the next step up on the goal line."
       }
      ]
     }
@@ -25657,6 +25683,11 @@
                  }
                 },
                 {
+                 "set": {
+                  "hurtle.hint5": true
+                 }
+                },
+                {
                  "toast": "The plate only sinks a little. The cart's too light."
                 }
                ],
@@ -27018,6 +27049,11 @@
                  }
                 },
                 {
+                 "set": {
+                  "hurtle.hint5": true
+                 }
+                },
+                {
                  "toast": "The plate only sinks a little. The cart's too light."
                 }
                ],
@@ -27254,6 +27290,24 @@
    "name": "The hopper chain"
   },
   {
+   "id": "hurtle-slidefoot",
+   "map": "gl-hs-glitter",
+   "x": 18,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Water comes sheeting down the smooth rock and splashes at the bottom. Lee tries to climb it. He gets one step up, and slides back. So does Charlee, on his tummy."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Too slippery to climb. It only goes one way: down, from over there.\""
+    }
+   ],
+   "name": "The bottom of a slide"
+  },
+  {
    "id": "hurtle-zip",
    "map": "gl-hs-glitter",
    "x": 26,
@@ -27303,7 +27357,7 @@
     },
     {
      "say": "rhea",
-     "text": "\"Amethyst. It's quartz with a tiny bit of iron in it. Most of the sand on a beach is quartz too, all worn down small.\""
+     "text": "\"Amethyst. It's quartz with a tiny bit of iron in it. On most beaches, a lot of the sand is quartz too, all worn down small.\""
     },
     {
      "say": "",
@@ -27513,42 +27567,76 @@
    "talk": [
     {
      "if": {
-      "flag": "hurtle.free"
+      "flag": "hurtle.done"
      },
      "then": [
       {
        "say": "hurtle-winnie",
-       "text": "\"HE STOPPED! Bing BONG! Did you see the HAY? Go and talk to him, he's over by the haystack!\""
+       "text": "\"Bing bong! This is the Crystal Hollow. There is hay on the line. There will always be hay on the line.\""
       }
      ],
      "else": [
       {
        "if": {
-        "not": "hurtle.w5"
+        "flag": "hurtle.magnus"
        },
        "then": [
         {
          "say": "hurtle-winnie",
-         "text": "\"Bing bong! This is the Crystal Hollow, the prettiest station on the line. Please don't lick the crystals.\""
-        },
+         "text": "\"He's off! Up to the Summit with you. The way out's at the far end, past the haystack.\""
+        }
+       ],
+       "else": [
         {
-         "say": "",
-         "text": "Charlee stops licking a crystal."
-        },
-        {
-         "set": {
-          "hurtle.w5": true
-         }
+         "if": {
+          "flag": "hurtle.free"
+         },
+         "then": [
+          {
+           "say": "hurtle-winnie",
+           "text": "\"HE STOPPED! Bing BONG! Did you see the HAY? Go and talk to him, he's over by the haystack!\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "not": "hurtle.w5"
+           },
+           "then": [
+            {
+             "say": "hurtle-winnie",
+             "text": "\"Bing bong! This is the Crystal Hollow, the prettiest station on the line. Please don't lick the crystals.\""
+            },
+            {
+             "say": "",
+             "text": "Charlee stops licking a crystal."
+            },
+            {
+             "set": {
+              "hurtle.w5": true
+             }
+            }
+           ]
+          },
+          {
+           "say": "hurtle-winnie",
+           "text": "\"Uncle Magnus comes round that top corner. If the loop points swung the other way, he'd go straight into the hay!\""
+          },
+          {
+           "say": "hurtle-winnie",
+           "text": "\"A heavy cart on the iron plate would do it. But the cart has to be a bridge first, so you can reach the hopper chain. And the lever for THAT is up on the high ledge.\""
+          },
+          {
+           "set": {
+            "hurtle.hint5": true
+           }
+          },
+          {
+           "toast": "Winnie has put the next step up on the goal line."
+          }
+         ]
         }
        ]
-      },
-      {
-       "say": "hurtle-winnie",
-       "text": "\"Uncle Magnus comes round that top corner. If the loop points swung the other way, he'd go straight into the hay!\""
-      },
-      {
-       "say": "hurtle-winnie",
-       "text": "\"A heavy cart on the iron plate would do it. But the cart has to be a bridge first, so you can reach the hopper chain. And the lever for THAT is up on the high ledge.\""
       }
      ]
     }
@@ -39395,9 +39483,35 @@
      }
     },
     {
+     "if": {
+      "flag": "hurtle.gate3"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gr.p": 0,
+        "hurtle.gr.c": 1
+       }
+      }
+     ]
+    },
+    {
      "set": {
       "hurtle.gr.p": true
      }
+    },
+    {
+     "if": {
+      "flag": "hurtle.gate3"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gr.p": 0,
+        "hurtle.gr.c": 1
+       }
+      }
+     ]
     }
    ]
   },
@@ -39434,9 +39548,35 @@
      }
     },
     {
+     "if": {
+      "flag": "hurtle.gate3"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gr.p": 0,
+        "hurtle.gr.c": 1
+       }
+      }
+     ]
+    },
+    {
      "set": {
       "hurtle.gr.p": true
      }
+    },
+    {
+     "if": {
+      "flag": "hurtle.gate3"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gr.p": 0,
+        "hurtle.gr.c": 1
+       }
+      }
+     ]
     }
    ]
   },
@@ -39573,9 +39713,35 @@
      }
     },
     {
+     "if": {
+      "flag": "hurtle.gate3"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gr.p": 0,
+        "hurtle.gr.c": 1
+       }
+      }
+     ]
+    },
+    {
      "set": {
       "hurtle.gr.p": true
      }
+    },
+    {
+     "if": {
+      "flag": "hurtle.gate3"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gr.p": 0,
+        "hurtle.gr.c": 1
+       }
+      }
+     ]
     }
    ]
   },
@@ -39600,9 +39766,35 @@
      }
     },
     {
+     "if": {
+      "flag": "hurtle.gate3"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gr.p": 0,
+        "hurtle.gr.c": 1
+       }
+      }
+     ]
+    },
+    {
      "set": {
       "hurtle.gr.p": true
      }
+    },
+    {
+     "if": {
+      "flag": "hurtle.gate3"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gr.p": 0,
+        "hurtle.gr.c": 1
+       }
+      }
+     ]
     }
    ]
   },
@@ -39639,9 +39831,37 @@
      }
     },
     {
+     "if": {
+      "flag": "hurtle.free"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gl.q": 0,
+        "hurtle.gl.p": true,
+        "hurtle.gl.c": 2
+       }
+      }
+     ]
+    },
+    {
      "set": {
       "hurtle.gl.q": true
      }
+    },
+    {
+     "if": {
+      "flag": "hurtle.free"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gl.q": 0,
+        "hurtle.gl.p": true,
+        "hurtle.gl.c": 2
+       }
+      }
+     ]
     }
    ]
   },
@@ -39678,9 +39898,37 @@
      }
     },
     {
+     "if": {
+      "flag": "hurtle.free"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gl.q": 0,
+        "hurtle.gl.p": true,
+        "hurtle.gl.c": 2
+       }
+      }
+     ]
+    },
+    {
      "set": {
       "hurtle.gl.q": true
      }
+    },
+    {
+     "if": {
+      "flag": "hurtle.free"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gl.q": 0,
+        "hurtle.gl.p": true,
+        "hurtle.gl.c": 2
+       }
+      }
+     ]
     }
    ]
   },
@@ -39752,6 +40000,16 @@
       "y": 20,
       "facing": "right"
      }
+    },
+    {
+     "set": {
+      "hurtle.we.a": true
+     }
+    },
+    {
+     "set": {
+      "hurtle.we.a": true
+     }
     }
    ]
   },
@@ -39768,6 +40026,16 @@
       "x": 3,
       "y": 20,
       "facing": "right"
+     }
+    },
+    {
+     "set": {
+      "hurtle.we.a": true
+     }
+    },
+    {
+     "set": {
+      "hurtle.we.a": true
      }
     }
    ]
@@ -39793,9 +40061,37 @@
      }
     },
     {
+     "if": {
+      "flag": "hurtle.free"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gl.q": 0,
+        "hurtle.gl.p": true,
+        "hurtle.gl.c": 2
+       }
+      }
+     ]
+    },
+    {
      "set": {
       "hurtle.gl.q": true
      }
+    },
+    {
+     "if": {
+      "flag": "hurtle.free"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gl.q": 0,
+        "hurtle.gl.p": true,
+        "hurtle.gl.c": 2
+       }
+      }
+     ]
     }
    ]
   },
@@ -39820,9 +40116,37 @@
      }
     },
     {
+     "if": {
+      "flag": "hurtle.free"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gl.q": 0,
+        "hurtle.gl.p": true,
+        "hurtle.gl.c": 2
+       }
+      }
+     ]
+    },
+    {
      "set": {
       "hurtle.gl.q": true
      }
+    },
+    {
+     "if": {
+      "flag": "hurtle.free"
+     },
+     "then": [
+      {
+       "set": {
+        "hurtle.gl.q": 0,
+        "hurtle.gl.p": true,
+        "hurtle.gl.c": 2
+       }
+      }
+     ]
     }
    ]
   },

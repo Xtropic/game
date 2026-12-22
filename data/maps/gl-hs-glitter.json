@@ -195,7 +195,101 @@
    "when": {
     "flag": "hurtle.grand"
    },
-   "text": "Hold on to your hat! And your dog!"
+   "text": "Hold on to your hat! Ring the bell! (the talk button)"
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.free"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.far5"
+    ],
+    "below": {
+     "hurtle.gl.c": 2
+    }
+   },
+   "text": "Magnus is out, but the bridge has gone. Near points over the water, far points (up on the ledge) to the gap, then ring.",
+   "at": [
+    8,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.free"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.far5"
+    ],
+    "atLeast": {
+     "hurtle.gl.c": 3
+    }
+   },
+   "text": "The bridge has gone. Ring the cart home, and set the points for the gap.",
+   "at": [
+    8,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.free"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.far5"
+    ]
+   },
+   "text": "The cart is a bridge. Walk across!",
+   "at": [
+    21,
+    22
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far5"
+    ],
+    "not": [
+     "hurtle.done",
+     "hurtle.free",
+     "hurtle.hint5"
+    ]
+   },
+   "text": "Swing Magnus into the hay! That iron plate wants something heavy.",
+   "at": [
+    32,
+    15
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": [
+     "hurtle.done",
+     "hurtle.free",
+     "hurtle.hint5",
+     "hurtle.far5"
+    ],
+    "below": {
+     "hurtle.gl.c": 1
+    }
+   },
+   "text": "Send Magnus into the hay. First, get over the water! (Winnie knows this line, if you're stuck.)",
+   "at": [
+    6,
+    19
+   ]
   },
   {
    "when": {
