@@ -282,7 +282,7 @@
   "frostmoor-fur": "Dorj the boot-seller",
   "frostmoor-cold": "An old man with ice in his beard",
   "frostmoor-lama": "The lama with the broom",
-  "frostmoor-goat": "A goat who knows the way out",
+  "frostmoor-queuegoat": "A goat in the queue",
   "frostmoor-queue": "A lady behind the goat",
   "frostmoor-crunch": "Zaya, who listens to snow",
   "frostmoor-wool": "Sarnai the camel-hair seller",
@@ -303,6 +303,7 @@
   "frostmoor-stones": "A lady with three stones",
   "frostmoor-snouts": "Naran, who's counting",
   "frostmoor-goatboy": "Tulga, who's in charge of the yaks",
+  "frostmoor-goat": "A goat who knows the way out",
   "frostmoor-horses": "Enkhee, who looks after the horses",
   "frostmoor-kidrider": "Maralaa, on a barrel",
   "frostmoor-eagler": "Aisulu the eagle hunter",
@@ -23640,7 +23641,7 @@
    "name": "The lama with the broom"
   },
   {
-   "id": "frostmoor-goat",
+   "id": "frostmoor-queuegoat",
    "map": "gl-fm-market",
    "x": 12,
    "y": 21,

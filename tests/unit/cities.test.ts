@@ -127,3 +127,10 @@ describe("the city kit's maps", () => {
     for (const c of CITIES) for (const m of c.maps) for (const k of Object.values(MAPS[m].legend)) { expect(TILE_DEFS[k as keyof typeof TILE_DEFS], `${m}: ${k}`).toBeTruthy(); expect(k, m).not.toBe("pines"); }
   });
 });
+
+describe("everybody in the story", () => {
+  it("has an id of their own", () => {
+    const ids = (godlee as unknown as Story).actors.map((a) => a.id), twice = ids.filter((id, i) => ids.indexOf(id) !== i);
+    expect(twice).toEqual([]);
+  });
+});
