@@ -81,6 +81,11 @@ HOW TO ADD AN ADVENTURE PLACE
        - Painting a cave needs only this repo (advart.py draws everything; collage.py copies ground from public-godlee/painted).
          Only cityart.cut() pictures and FOLK src= paintings live outside it, in god-lee-private on the Mac.
 
+THE STORY. Read docs/story-thread.md first. Every place answers its four questions, and writes the answers in docs/threads/<id>.md: who Lee
+already knows sends him, and why this week; the one plain thing Lee says about somebody nobody came back for; their promise to come if a
+lamp is ever lit for them; and its done flag, which the story writer (cloud/story) uses at the Spire. Three people or creatures notice what
+the grey ships have changed, with lines that move on: A.as_it_goes(who, ("g12", [...]), ("g32", [...]), ("g72", [...]), ("g108", [...])).
+
 Rules: every fact true; exciting, never frightening; no joke in a serious moment; each new thing says what to press the first
 time; 4 to 6 fights with room to breathe; a rest spot; a quick way out at the end; family never fight.
 """
@@ -193,16 +198,19 @@ class Cave(District):
     def wind(s, x0, y0, x1, y1, way, when=None, wall=False):
         d = {"up": [0, -1], "down": [0, 1], "left": [-1, 0], "right": [1, 0]}[way]; s.winds.append({k: v for k, v in dict(at=[x0, y0, x1, y1], dir=d, when=when).items() if v is not None})
         if wall: s.states.append(dict(when=when, kind="stonewall", at=[[x0, y0, x1, y1]], late=True))
-    def slippery(s, *where, pic=None):
+    def slippery(s, *where, colour="cdeefa"):
         """Ice, wet leaves, polished stone: Lee slides straight on over it until something stops him or it ends. The test checks he can
-        always get back to wherever he slid from. Put rocks and logs on it to stop against: that is the puzzle."""
-        s.slips += s._tiles(where)
+        always get back to wherever he slid from. Put rocks and logs on it to stop against: that is the puzzle.
+        It is painted shiny in this colour (ice; "e0a050" for wet leaves), so he can see where it is."""
+        t = s._tiles(where); s.slips += t; s.look.setdefault("slick", []).append([boxes(t), [int(colour[i:i + 2], 16) for i in (0, 2, 4)]])
     def decal(s, pic, x, y, w): s.look["decals"].append([pic, x, y, w])
     def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12, when=None):
         """As in a city; when: it is only there (and only in the way) while this holds."""
-        if not when: return super().prop(pic, x, y, w, deep, solid, dy)
-        n = max(1, round(w)) if solid is None else solid
-        if n: s.states.append(dict(when=when, kind="stall", at=[[int(x), y - deep + 1, int(x) + n - 1, y]], late=True))
+        n = max(1, round(w)) if solid is None else solid; x0 = math.floor(x + .45)  # a picture nudged a little to the left still stands on its own tile
+        if not when:
+            if n: s._cover(x0, y - deep + 1, x0 + n - 1, y, "L")
+            s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy)); return
+        if n: s.states.append(dict(when=when, kind="stall", at=[[x0, y - deep + 1, x0 + n - 1, y]], late=True))
         s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy, when=when))
 
     def write(s):
@@ -215,7 +223,7 @@ class Cave(District):
         if s.wade: water.insert(0, dict(when=s.C.higher(1), kind=LETTERS[s.floor], at=boxes(s.wade), look=s.C.stuff))  # water round the stepping stones, that he can cross
         states = water + [{k: v for k, v in st.items() if k != "late"} for st in sorted(s.states, key=lambda q: q.get("late", False))]
         s.look.update(wet=boxes(sorted(s.wet)), ledges=s.ledges); s.art["cave"] = s.look; super().write()
-        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"winds": s.winds} if s.winds else {}), **({"beams": s.beams} if s.beams else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK]), "states": states} if s.slips else {}))
+        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"beams": s.beams} if s.beams else {}), **({"winds": s.winds} if s.winds else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK])} if s.slips else {}))
         if s.dark is not None: m["dark"] = dict(alpha=s.dark, lamp=s.lamp)
         with open(p, "w") as f: json.dump(m, f, indent=1, ensure_ascii=False); f.write("\n")
 
@@ -245,6 +253,16 @@ class Adventure(City):
         return m
     def cave(A, id, name, w, h, start, **kw): A.maps[id] = Cave(A, id, name, w, h, start, **kw); return A.maps[id]
     def do(A, *talk): return A.lines(None, list(talk))  # a scene: "*narration", "L:Lee", "C:Charlee", or story steps
+    def since(A, stage):
+        """True from this stage of the story on ("g32")."""
+        n = int(stage[1:]); return {"stage": [k for k in A.G["objectives"] if k[0] == "g" and k[1:].isdigit() and int(k[1:]) >= n]}
+    def as_it_goes(A, who, *when):
+        """What somebody says as the story moves on: ("g12", [lines]), ("g32", [lines])... in story order. The last one reached is said; before
+        the first, nothing. The grey ship comes to Puddlebrook at g12, Greyford goes grey at g32, the Armada raids the lighthouse at g72,
+        and it is over at g108. Nobody may guess at what is still to come."""
+        out = []
+        for stage, talk in when: out = [A.iff(A.since(stage), A.lines(who, talk), out)]
+        return out
     def goal(A, flag, quiet=(), apart=(), first=None):
         """quiet: flags nothing else waits for (a friend made on the way), so the test needn't try everything twice over them.
         apart: ids of people and things that are only ever seen from a distance (a pup behind bars).

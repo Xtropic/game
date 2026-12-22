@@ -1507,7 +1507,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Actors block like walls, except notes lying on the ground. */
   private blockedByActor(x: number, y: number): boolean {
-    return this.shown.some(({ a }) => { if (a.pickup) return false; if (a.push) return x < a.x * TILE + 15 && x + BOX.w > a.x * TILE + 1 && y < a.y * TILE + 15 && y + BOX.h > a.y * TILE + 1; /* a crate fills its tile, so he can't brush past it */ const nx = a.x * TILE + 2 + BOX.ox, ny = a.y * TILE - 2 + BOX.oy; return x < nx + BOX.w && x + BOX.w > nx && y < ny + BOX.h && y + BOX.h > ny; });
+    return this.shown.some(({ a }) => { if (a.pickup) return false; if (a.push) return x < a.x * TILE + 14 && x + BOX.w > a.x * TILE + 2 && y < a.y * TILE + 13 && y + BOX.h > a.y * TILE + 3; /* a crate fills its tile, so he can't brush past it */ const nx = a.x * TILE + 2 + BOX.ox, ny = a.y * TILE - 2 + BOX.oy; return x < nx + BOX.w && x + BOX.w > nx && y < ny + BOX.h && y + BOX.h > ny; });
   }
 
   /** Water coming down the passages behind Lee: a rounded front with foam at its lip. Caught, he's washed back to try again. */

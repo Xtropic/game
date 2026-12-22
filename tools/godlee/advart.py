@@ -71,6 +71,9 @@ def cave(im, raw, art, A, PX, rock, turf=None):
         w = cover(art["wet"]); m = np.clip(w * 5, 0, 1)[..., None]; deep = np.clip(near(w > 0) / 2.5, 0, 1)[..., None]
         bed = np.array(art.get("bed", (96, 104, 92)), np.float32) * (1 - .30 * deep) * (1 + .05 * grain[..., None] + .05 * big[..., None]); q = np.sin(X * .8 + Y * 5.4 + 1.3 * np.sin(X * .9 + big)) ; bed = bed * (1 + .07 * q[..., None])
         a = a * (1 - m * .82) + bed * m * .82; a *= 1 - .28 * np.exp(-(w / .05) ** 2)[..., None] * (w > -.2)[..., None]
+    for where, colour in art.get("slick", []):  # ice, wet leaves: smooth, with long shines across it
+        w = cover(where); w = np.where(field(lambda x, y: raw[y][x] in ROCK) > 0, 0, w); m = (np.clip(w * 8, 0, 1) * .72)[..., None]; q = np.sin((X * .9 + Y * 1.5) + .5 * np.sin(X * .7 - Y * .4)); shine = (np.clip(1 - np.abs(q) * 7, 0, 1) * .55 + np.clip(1 - np.abs(np.sin((X * .9 + Y * 1.5) * .5 + 1.1)) * 13, 0, 1) * .4)[..., None]
+        base = np.array(colour, np.float32) * (.94 + .03 * big[..., None]); a = a * (1 - m) + (base + (255 - base) * shine) * m; a = np.where((np.abs(w - .02) < .03)[..., None], a * .55 + 255 * .45, a)
     if art.get("ledges"):  # a shelf of rock standing up out of the water: its top is dry, its face is steep and slippery
         s = {(x, y) for x0, y0, x1, y1 in art["ledges"] for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; g = field(lambda x, y: (x, y) in s); up = g > 0; run = np.full(W, 1e6, np.float32); dep = np.zeros((H, W), np.float32)
         for y in range(H): run = np.where(up[y], 0, run + 1); dep[y] = run
