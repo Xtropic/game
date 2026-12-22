@@ -149,7 +149,7 @@ export class ExploreScene implements Scene, StoryHost {
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
   private shoving = 0;
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
-  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; sprite?: Sprite; clack: number; done: () => void } | null = null;
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; sprite?: Sprite; clack: number; done: () => void } | null = null;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
   private front: Map<string, number> | null = null;
@@ -317,7 +317,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.map && this.map.file.id !== id) sfx.door();
     if (file.rest && this.map && this.map.file.id !== id) queueMicrotask(() => this.rest(file.name));
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
-    resetPlace(file, this.story.actors, this.flags); this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.front = null;
+    if (this.loaded) resetPlace(file, this.story.actors, this.flags); this.loaded = true; /* not when a saved game opens: his cart, raft or crate must be just where he left it, or he could be stranded */ this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.looking = null; this.front = null;
     this.atmos.setMap(this.map);
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
@@ -576,7 +576,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** The music that fits where the hero is now. */
-  musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")], this.flags); }
+  musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, this.front ? "skirmish" : String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")], this.flags); }
 
   snapshot(): ExploreState { return { map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing }; }
 
@@ -1259,7 +1259,7 @@ export class ExploreScene implements Scene, StoryHost {
   private drawWounds(): void {
     const h = this.health(), names: Record<string, string> = { rhea: HERO, tam: "Tamsin", ash: PARTNER, brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
     const parts = Object.entries(h).filter(([, v]) => v < (GODLEE ? 0.9 : 0.995)).map(([id, v]) => `${names[id] ?? this.game.kith[id]?.name ?? RECRUIT[id]?.short ?? this.story.cast[id] ?? id} ${Math.round(v * 100)}%`);
-    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? "Sleep in a bed at home or at a friend's to heal." : "Rest in a town or camp to heal fully."}` : "";
+    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? this.map?.file.states ? "Rest by a camp fire, or sleep in a bed at home, to heal." : "Sleep in a bed at home or at a friend's to heal." : "Rest in a town or camp to heal fully."}` : "";
   }
 
   // ---- input and movement ----
@@ -1413,6 +1413,8 @@ export class ExploreScene implements Scene, StoryHost {
   }
   private feetTile(): [number, number] { return [Math.floor((this.player.x + BOX.ox + BOX.w / 2) / TILE), Math.floor((this.player.y + BOX.oy + BOX.h / 2) / TILE)]; }
 
+  /** A map has been walked into since this scene began (the first one is where a save was made). */
+  private loaded = false;
   private slip = new Set<string>();
   /** On ice or wet leaves Lee can't stop: he slides on the way he was going, with Charlee spinning along behind. */
   private slide(tx: number, ty: number): boolean {
@@ -1447,9 +1449,6 @@ export class ExploreScene implements Scene, StoryHost {
     });
   }
 
-  /** The camera goes to look at something Lee has just set going, stays a moment, and comes back. */
-  private gazing: { x: number; y: number; t0: number; secs: number; there: (() => void) | null; done: () => void } | null = null;
-  gaze(x: number, y: number, secs: number, there: () => void, done: () => void): void { this.gazing = { x: x * TILE, y: y * TILE, t0: performance.now() / 1000, secs, there, done }; }
   /** Lee hops to a tile here, or rides there on an actor (the hop step). */
   hop(x: number, y: number, ride: string | undefined, done: () => void, fly = false, how?: "bounce" | "slide"): void {
     const p = this.player, dx = x * TILE + 2 - p.x, dy = y * TILE - 2 - p.y, far = Math.hypot(dx, dy), boat = this.shown.find((s) => s.a.id === ride);
@@ -1477,25 +1476,28 @@ export class ExploreScene implements Scene, StoryHost {
     if (e.back && Math.hypot(p.x - s.x, p.y - s.y) < 1.5) this.eye = null;
     return s;
   }
+  private looking: { t: number; stay: boolean; done: () => void } | null = null;
+  /** The camera slides away to show Lee what he has just done, then comes back to him. */
+  lookAt(x: number, y: number, secs: number, done: () => void, stay = false): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, stay, done }; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
-  roll(who: string, path: [number, number][], solo: boolean, done: () => void): void {
+  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, sprite: this.shown.find((s) => s.a.id === who)?.sprite, clack: 0, done }; FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, sprite: this.shown.find((s) => s.a.id === who)?.sprite, clack: 0, float, done }; if (float) sfx.water(); else FUNNY.clank();
   }
   private rollOn(dt: number): void {
-    const r = this.rail!, end = r.len[r.len.length - 1], top = 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
+    const r = this.rail!, end = r.len[r.len.length - 1], top = r.float ? 62 : 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
     let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
-    if ((r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
-    const sway = Math.sin(r.at * 0.24) * 0.5 * (r.v / top); if (r.sprite) { r.sprite.x = x; r.sprite.y = y + sway; }
+    if (!r.float && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
+    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top); if (r.sprite) { r.sprite.x = x; r.sprite.y = y + sway; }
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
       p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -7 : 7); f.sprite.y = y - 3 + sway; }
     }
     if (r.at < end) return;
-    this.rail = null; if (this.eye) this.eye.back = true;
+    this.rail = null; /* the camera comes back when the scene ends, or goes on to the next look */ if (this.eye && !this.runner.busy) this.eye.back = true;
     if (!r.solo) { p.y = y; for (const f of this.followers) { f.sprite.x = p.x; f.sprite.y = p.y; f.sprite.visible = true; } this.lastTile = this.tileKey(); }
     r.done();
   }
@@ -1516,11 +1518,22 @@ export class ExploreScene implements Scene, StoryHost {
   /** Water coming down the passages behind Lee: a rounded front with foam at its lip. Caught, he's washed back to try again. */
   private chase(hz: Hazard, dt: number): void {
     if (!this.front) { this.front = distances(this.map, hz.sources); this.steamT = 0; sfx.water(); }
-    this.steamT += dt; const reach = (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery, t = this.game.playSeconds, g = this.steamLayer, wet: [number, number, number][] = [];
+    this.steamT += dt; const lee = this.front.get(this.feetTile().join()), lag = lee === undefined || !hz.heel || this.steamT < (hz.wait ?? 0) ? 0 : lee - hz.heel - (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery;
+    if (lag > 0) this.steamT += Math.min(lag * hz.spreadEvery, dt * 1.6); // it never falls far behind him: he can always see it coming
+    const reach = (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery, t = this.game.playSeconds, g = this.steamLayer, wet: [number, number, number][] = [];
     for (const [k, d] of this.front) if (d < reach) { const [x, y] = k.split(",").map(Number); wet.push([x * TILE + 8, y * TILE + 8, Math.min(1, reach - d)]); }
     for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 14.5 * s).fill(0xe4fbff);
     for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 12.5 * s).fill(0x2f93ad);
     for (const [x, y, s] of wet) if (s === 1 && Math.sin(t * 6 + x * 1.3 + y * 0.7) > 0.5) g.ellipse(x + Math.sin(t * 3 + y) * 4, y + Math.cos(t * 2 + x) * 3, 4, 1).fill({ color: 0xd8f6ff, alpha: 0.8 });
+    // what the wave has picked up on its way: soap, socks, bubbles, all tumbling along at its lip
+    for (const [x, y, s] of wet) {
+      const h = Math.abs(Math.sin(x * 12.9 + y * 78.2) * 43758.5) % 1, near = this.front.get(`${(x - 8) / TILE},${(y - 8) / TILE}`)! > reach - 5; if (!near || h > 0.75) continue;
+      const a = t * (3 + h * 5) + h * 9, cx = x + Math.sin(t * 4 + h * 20) * 5, cy = y + Math.cos(t * 5 + h * 30) * 4, col = [0xf4a0be, 0xaadcd2, 0xf6e296, 0xbeb4e8, 0xe8823c][Math.floor(h * 50) % 5], u = Math.cos(a), v = Math.sin(a);
+      if (h < 0.3) g.poly([[-4, -2.5], [4, -2.5], [4, 2.5], [-4, 2.5]].flatMap(([p, q]) => [cx + p * u - q * v, cy + p * v + q * u])).fill(col).stroke({ color: 0x3e2618, width: 0.5 });
+      else if (h < 0.42) g.poly([[-4, -4], [0, -4], [0, 1], [5, 1], [5, 4], [-4, 4]].flatMap(([p, q]) => [cx + p * u - q * v, cy + p * v + q * u])).fill(col).stroke({ color: 0x3e2618, width: 0.5 });
+      else g.circle(cx, cy - 2 * s, 1.5 + h * 3).fill({ color: 0xffffff, alpha: 0.45 }).stroke({ color: 0xffffff, width: 0.5 });
+    }
+    if (reach > 0 && Math.floor(this.steamT / 0.8) !== Math.floor((this.steamT - dt) / 0.8)) sfx.water();
     const [tx, ty] = this.feetTile(), d = this.front.get(`${tx},${ty}`);
     if (d !== undefined && d + 0.6 < reach) { this.front = null; g.clear(); this.runner.run(hz.fail); }
   }
@@ -1570,6 +1583,8 @@ export class ExploreScene implements Scene, StoryHost {
       return;
     }
     if (this.rail) { this.rollOn(dt); return; }
+    if (this.looking) { const l = this.looking; if ((l.t -= dt) <= 0) { this.looking = null; if (this.eye && !l.stay) this.eye.back = true; l.done(); } return; }
+    if (this.eye && !this.eye.back && !this.runner.busy) this.eye.back = true; // the scene is over: back to Lee
     if (this.glide) { this.glideOn(dt); return; }
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
@@ -1710,12 +1725,7 @@ export class ExploreScene implements Scene, StoryHost {
     // a painting with an apron shows the land round the place: the camera may roam over it, never past it
     const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
-    let see = this.watch(p);
-    if (this.gazing) {
-      const e = this.gazing, u = performance.now() / 1000 - e.t0, go = 0.7, ease = (k: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, k))), k = u < go + e.secs ? ease(u / go) : 1 - ease((u - go - e.secs) / go);
-      if (e.there && u > go + 0.25) { const f = e.there; e.there = null; f(); }
-      see = { x: see.x + (e.x - see.x) * k, y: see.y + (e.y - see.y) * k }; if (u > 2 * go + e.secs) { this.gazing = null; e.done(); }
-    }
+    const see = this.watch(p);
     const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
     const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
