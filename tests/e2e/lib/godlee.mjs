@@ -13,7 +13,8 @@
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { readFile, mkdir } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { extname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".map": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg" };
@@ -23,7 +24,7 @@ export const LESSONS = { "tut.spar": true, "tut.ledger": true, "tut.drill": true
 
 /** Runs one playthrough: story(p) plays, p is the player. Any thrown error or failed check fails the run, with a picture of where it stopped. */
 export async function play(name, story) {
-  const root = new URL("../../../dist-godlee/", import.meta.url).pathname;
+  const root = process.env.DIST ? resolve(process.env.DIST) : fileURLToPath(new URL("../../../dist-godlee/", import.meta.url)); // DIST=<folder> plays another build
   const server = createServer(async (req, res) => {
     try { const p = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html")); const body = await readFile(p); res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); res.end(body); }
     catch { res.writeHead(404); res.end(); }
@@ -138,30 +139,37 @@ function player(page, name) {
     await frame();
   }
 
-  /** Holds a direction until something happens (a door, a scene, a fight), as a player walking into it would. */
-  async function walk(key, { nothing = false } = {}) {
+  /** What is going on, in one line, leaving out where Lee stands: when it changes, something has happened. */
+  const going = () => page.evaluate(() => { const l = window.__lull, e = l.explore(), s = l.scene(); return [l.game.scenes.top.id, e.map, e.stage, e.dialog, e.busy, e.fading, e.joining, s.menu.open, s.base.open, s.shop.open].join("|"); });
+
+  /**
+   * Holds a direction until something happens (a door, a scene, a fight), as a player walking into it would. before: how
+   * things were before Lee got to this tile, because a door opens the moment he steps on it, before the key goes down.
+   */
+  async function walk(key, { nothing = false, before } = {}) {
+    before ??= await going();
     await frame(2); // a new place waits for the keys to be let go
+    if ((await going()) !== before) return;
     await page.keyboard.down(key);
-    const what = await page.evaluate(() => new Promise((done) => {
-      const l = window.__lull, g = l.game, now = () => { const e = l.explore(); return [g.scenes.top.id, e.map, e.stage, e.dialog, e.busy, e.fading, e.joining].join("|"); };
-      const start = now(), pos = () => { const e = l.explore(); return `${e.x},${e.y}`; }; let at = pos(), t = g.playSeconds;
+    const what = await page.evaluate((before) => new Promise((done) => {
+      const l = window.__lull, g = l.game, now = () => { const e = l.explore(), s = l.scene(); return [g.scenes.top.id, e.map, e.stage, e.dialog, e.busy, e.fading, e.joining, s.menu.open, s.base.open, s.shop.open].join("|"); };
+      const pos = () => { const e = l.explore(); return `${e.x},${e.y}`; }; let at = pos(), t = g.playSeconds;
       const f = () => {
-        if (now() !== start) return done("");
+        if (now() !== before) return done("");
         if (pos() !== at) { at = pos(); t = g.playSeconds; } else if (g.playSeconds - t > 1.5) return done("stopped");
         requestAnimationFrame(f);
       };
       requestAnimationFrame(f);
-    }));
+    }), before);
     await page.keyboard.up(key); await frame();
     if (what && !nothing) { const s = await state(); fail(`walked ${key} at ${s.map} ${s.stage} and nothing happened (tile ${s.tile})`); await shot(`nothing-${s.map}-${s.stage}`); }
   }
   /** Walks into something from a tile, then reads what happens. */
-  const go = async (x, y, facing) => { await put(x, y, facing); await walk({ up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" }[facing]); return read(); };
+  const go = async (x, y, facing) => { const before = await going(); await put(x, y, facing); await walk({ up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" }[facing], { before }); return read(); };
   /** Talks to (or looks at) whatever is in front of that tile, then reads what they say. */
   async function talk(x, y, facing) {
-    await put(x, y, facing); await tap("Enter");
-    const s = await state();
-    if (s.top === "explore" && !s.dialog && !s.busy && !s.fading && !s.page) { fail(`nobody to talk to at ${s.map} ${s.stage}, from ${x},${y} facing ${facing}`); await shot(`nobody-${s.map}-${s.stage}`); }
+    await put(x, y, facing); const before = await going(); await tap("Enter");
+    if ((await going()) === before) { const s = await state(); fail(`nobody to talk to at ${s.map} ${s.stage}, from ${x},${y} facing ${facing}`); await shot(`nobody-${s.map}-${s.stage}`); }
     return read();
   }
 

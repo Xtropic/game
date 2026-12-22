@@ -8,7 +8,7 @@ await play("godlee6", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await expect("at the lighthouse", (s) => s.map === "gl-lighthouse" && s.stage === "g60");
   await talk(8, 12, "up"); await choose("Talk her round"); // the rift envoy from Emberglen
   if ((await flags())["riftScene.emberglen"] !== "talked") fail("Chief Grimma wasn't talked round");
-  await talk(9, 13, "up"); await choose(0);
+  await talk(10, 12, "left"); await choose(0); // Lee's workshop crate
   await go(16, 16, "down");
   await expect("Sunmarch", (s) => s.map === "gl-sunmarch" && s.stage === "g61");
   await shot("sunmarch");

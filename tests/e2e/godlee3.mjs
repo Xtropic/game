@@ -14,9 +14,9 @@ await play("godlee3", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await expect("lamp lit: go home", (s) => s.stage === "g31");
   if (!(await flags())["chair.nan"]) fail("Nan didn't take the keeper's chair");
   await go(6, 8, "down");
-  await go(17, 17, "down"); // Lee's first steps on the headland: Nan calls him over for her ledger lesson
+  await go(16, 14, "down"); // Lee's first steps on the headland: Nan calls him over for her ledger lesson
   if (!(await flags())["tut.ledger"]) fail("Nan's ledger lesson didn't play"); else console.log("ok: Nan's ledger lesson");
-  await talk(17, 18, "down"); await choose(0);
+  await talk(16, 19, "right"); await choose(0);
   await expect("home in Puddlebrook", (s) => s.map === "gl-puddlebrook");
   await shot("home");
   await talk(17, 11, "up"); await choose(0);
@@ -32,10 +32,10 @@ await play("godlee3", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await talk(2, 2, "up");
   await expect("map room: Clanghammer", (s) => s.stage === "g34");
   await go(6, 8, "down");
-  await talk(17, 18, "down"); await choose(0);
+  await talk(16, 19, "right"); await choose(0);
   await expect("Clanghammer", (s) => s.map === "gl-clanghammer");
   await go(15, 8, "up"); await choose(0);
-  await talk(26, 17, "down");
+  await talk(25, 18, "right"); // the pool by the south houses
   await go(15, 8, "up"); await choose(0); await choose(0);
   await army("gl-drill"); // Snooze's scarecrows, before the real thing
   await army("gl-pass");

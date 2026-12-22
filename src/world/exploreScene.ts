@@ -81,7 +81,7 @@ import { newTerm } from "../story/terms";
 import { NotesPanel } from "../ui/notesPanel";
 import { GameMenu } from "../ui/gameMenu";
 import type { Slot } from "../core/save";
-import { StoryRunner, holds, partyOf, type Actor, type KithGift, type Step, type Story, type StoryHost, type Where } from "../story/story";
+import { StoryRunner, goalFor, holds, partyOf, type Actor, type KithGift, type Step, type Story, type StoryHost, type Where } from "../story/story";
 
 /** Where resting is free (home, friends), what an inn charges per wounded fighter, and how far a barn night heals. */
 const FREE_REST = new Set(["camp", "umes", "thornwick", "gl-in-home", "gl-in-grans"]), INN_COST = 4, BARN_REST = 0.7;
@@ -406,6 +406,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.player.sprite.parent) this.people.addChild(this.player.sprite);
     const stage = String(this.flags.stage ?? "");
     this.objective.text = this.objectiveFor(stage);
+    this.goal = goalFor(this.story, this.where());
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
     if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - 16;
     this.atmos.setLight(String(this.flags.light ?? "day"));
@@ -1344,17 +1345,12 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   private tileKey(): string { const [tx, ty] = this.feetTile(); return `${this.map.file.id}:${tx},${ty}`; }
-  /** The goal tile for this stage on this map, if the story names one. */
-  private goalTile(): [number, number] | null {
-    const g = this.story.goals?.[String(this.flags.stage ?? "")]; if (!g) return null;
-    const id = this.map.file.id;
-    for (const [k, v] of Object.entries(g)) { const [m, flag] = k.split("?"); if (m === id && flag && this.flags[flag]) return v; }
-    return g[id] ?? null;
-  }
+  /** Where the goal needle points (worked out when the story changes, not every frame). */
+  private goal: [number, number] | null = null;
   private objBack = new Graphics();
   private drawNeedle(): void {
     const n = this.needle; n.clear();
-    const goal = this.objective.text && !this.runner.busy ? this.goalTile() : null;
+    const goal = this.objective.text && !this.runner.busy ? this.goal : null;
     this.objective.x = goal ? 46 : 16;
     // God Lee: a dark backing so the goal reads from the sofa over sky, snow or sand
     this.objBack.clear();
