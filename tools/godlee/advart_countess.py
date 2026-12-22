@@ -106,13 +106,18 @@ def deckchair(im, d, k, col="e8584e"): c = rgbof(col); [bar(im, a, b, .08, PALE,
 def mopbucket(im, d, k, _="1"): bar(im, (.5, .8), (1.2, .06), .09, PALE, k); poly(im, [(.15, .6), (.95, .6), (.85, 1.3), (.25, 1.3)], (96, 164, 190), k); disc(im, .55, .6, .4, (190, 232, 244), k, .12); [disc(im, x, .52, .09, (250, 252, 255), k) for x in (.35, .55, .72)]
 @thing(.9, 4)
 def boathook(im, d, k, _="1"): bar(im, (.45, 3.95), (.45, .5), .12, PALE, k); [bar(im, (.45, y), (.45, y + .3), .13, (232, 88, 78), k) for y in (1.0, 1.7)]; q = ImageDraw.Draw(im); q.arc((.42 * k, .08 * k, .82 * k, .6 * k), 180, 60, fill=INK, width=int(.15 * k)); q.arc((.44 * k, .1 * k, .8 * k, .58 * k), 184, 56, fill=GOLD, width=int(.1 * k)); poly(im, [(.36, .55), (.54, .55), (.45, .02)], GOLD, k)
-@thing(9, 1.6)
-def march(im, d, k, _="1"):  # boot, boot, boot, boot: very nearly in step
-    P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee", "battle", "gl-bootcrab.webp"); crab = Image.open(P).convert("RGBA")
-    for i, (hue, h, up) in enumerate(((None, 1.3, .05), (150, 1.1, .2), (60, 1.2, 0), (150, 1.05, .12), (60, 1.1, .22), (None, 1.0, .02), (150, 1.15, .16), (60, 1.0, .06))):
-        q = crab.resize((int(crab.width * h * k / crab.height), int(h * k)), Image.LANCZOS)
-        if hue is not None: a = np.asarray(q).astype(np.float32).copy(); a[..., :3] = cityart._hue(a[..., :3], hue); q = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
-        im.alpha_composite(q, (int((.05 + i * 1.1) * k), int((1.55 - h - up) * k)))
+def _boots(im, k, spots):
+    P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee", "battle", "gl-bootcrab.webp"); crab = Image.open(P).convert("RGBA"); arr = np.asarray(crab).astype(np.float32); dyed = {}
+    for x, foot, h, hue, flip in spots:
+        if hue not in dyed: a = arr.copy(); a[..., :3] = cityart._hue(a[..., :3], hue); dyed[hue] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+        q = dyed[hue].resize((int(crab.width * h * k / crab.height), int(h * k)), Image.LANCZOS); im.alpha_composite(q.transpose(Image.FLIP_LEFT_RIGHT) if flip else q, (int(x * k), int((foot - h) * k)))
+HUES = (150, 60, 220, 300, 100, 190, 260)
+@thing(11.5, 3.6)
+def march(im, d, k, _="1"):  # boot, boot, boot, boot: four rows of them, very nearly in step
+    _boots(im, k, [(.05 + i * 1.12 + (j % 2) * .5, 1.35 + j * .72 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .92 + .1 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
+@thing(4.6, 2.3)
+def party(im, d, k, n="1"):  # a knot of dancers, facing every way
+    n = int(n); _boots(im, k, [(.05 + i * .85 + (j % 2) * .4, 1.4 + j * .8 - .14 * ((i + j + n) % 3), .92 + .08 * ((i + n) % 4), HUES[(i * 3 + j + n) % 7], (i + j + n) % 2) for j in range(2) for i in range(5)][:9])
 def _panel(im, k, n, w):  # the inside wall of a ship: upright boards, a rail and a skirting board
     c, r = ((206, 150, 96), (150, 96, 58)) if n == "1" else ((190, 66, 84), GOLD); [box(im, i * .5 + .01, .15, (i + 1) * .5 - .01, 2.8, tuple(int(v * (1 - .06 * (i % 2))) for v in c), k, .02, .8, 1.12) for i in range(2 * w)]; box(im, 0, 0, w, .26, r, k, .03); box(im, 0, 1.85, w, 2.02, r, k, .02); box(im, 0, 2.7, w, 3, r, k, .03)
 @thing(2, 3)
@@ -151,11 +156,11 @@ def _house(im, k, w): box(im, .05, 1.0, w - .05, 2.75, (240, 226, 196), k, .04, 
 def deckhouse(im, d, k, _="1"): _house(im, k, 5.8)
 @thing(9.7, 2.8)
 def deckhouselong(im, d, k, _="1"): _house(im, k, 9.7)
-@thing(9, 9)
+@thing(9, 14)
 def mast(im, d, k, _="1"):
-    bar(im, (4.5, 8.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 8.65 * k, 5.4 * k, 8.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))
+    bar(im, (4.5, 13.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 13.65 * k, 5.4 * k, 13.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))
     for i in range(8): x0, x1 = .6 + i * w / 4, .6 + (i + 1) * w / 4; poly(im, [(x0, 1.1), (x1, 1.1), (x1, 1.75 + .12 * math.sin(i * 1.9)), (x0, 1.75 + .12 * math.sin((i - 1) * 1.9))], (232, 88, 78) if i % 2 else (252, 246, 230), k, .82, 1.1)
-    bar(im, (.3, 1.0), (8.7, 1.0), .24, WOOD, k); bar(im, (4.5, 1.2), (4.5, .3), .4, WOOD, k); disc(im, 4.5, .28, .22, GOLD, k); [rope(im, [(4.5 + s * 3.9, 1.1), (4.5 + s * .5, 8.4)], k, .04) for s in (-1, 1)]
+    bar(im, (.3, 1.0), (8.7, 1.0), .24, WOOD, k); bar(im, (4.5, 1.2), (4.5, .3), .4, WOOD, k); disc(im, 4.5, .28, .22, GOLD, k); [rope(im, [(4.5 + s * 3.9, 1.1), (4.5 + s * .5, 13.4)], k, .04) for s in (-1, 1)]
 def _fade(im, k, y0, y1): a = np.asarray(im).astype(np.float32).copy(); h = a.shape[0]; t = np.clip(1 - (np.arange(h) / k - y0) / (y1 - y0), 0, 1); a[..., 3] *= t[:, None]; im.paste(Image.fromarray(a.astype(np.uint8), "RGBA"))
 @thing(9, 8)
 def mastdown(im, d, k, n="1"):  # what holds a platform up: a thick edge, two braces, and the mast going down and down until the sea haze hides it
@@ -215,6 +220,19 @@ def glasswindow(im, d, k, col="e8584e"):  # coloured glass, with the sun behind 
     for i in range(6):
         for j in range(8): x, y = .3 + i * .35, .3 + j * .37; L.polygon([((x + .17) * k, y * k), ((x + .34) * k, (y + .18) * k), ((x + .17) * k, (y + .35) * k), (x * k, (y + .18) * k)], fill=pal[int(r.integers(5))] + (255,)); L.polygon([((x + .36) * k, (y + .2) * k), ((x + .5) * k, (y + .36) * k), ((x + .36) * k, (y + .52) * k), ((x + .2) * k, (y + .36) * k)], fill=pal[int(r.integers(5))] + (255,))
     im.paste(lay, (0, 0), m)
+@thing(2.2, 5)
+def rafttied(im, d, k, n="1"):  # hatch covers, lying along the bank with a rope round them
+    [box(im, i * .44, .05, (i + 1) * .44 - .02, 4.6, tuple(int(c * (1 - .07 * (i % 2))) for c in (206, 150, 92)), k, .03, .85, 1.12) for i in range(5)]; [rope(im, [(0, y), (2.2, y + .06)], k, .1) for y in (.6, 4.0)]
+    if n == "1": rope(im, [(1.9, 4.0), (2.05, 4.5), (1.7, 4.95)], k, .1, (226, 96, 74))
+@thing(3.6, 2)
+def farship(im, d, k, _="1"):  # the Countess from a long way off, hazy
+    q = made("hull"); q = q.resize((int(3.4 * k), int(q.height * 3.4 * k / q.width)), Image.LANCZOS); a = np.asarray(q).astype(np.float32).copy(); a[..., :3] = a[..., :3] * .62 + np.array([120, 196, 216]) * .38; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((.1 * k, 1.35 * k, 3.5 * k, 1.8 * k), fill=(230, 250, 252, 120)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .08))); im.alpha_composite(Image.fromarray(a.astype(np.uint8), "RGBA"), (int(.1 * k), int(.12 * k)))
+@thing(1.4, 1.6)
+def tinysign(im, d, k, _="1"): bar(im, (.7, 1.55), (.7, .8), .12, WOOD, k); box(im, .1, .1, 1.3, .95, CREAM, k, .05); poly(im, [(.35, .55), (.95, .55), (.85, .75), (.45, .75)], (206, 82, 66), k, .9, 1.1, 2); poly(im, [(.62, .2), (.62, .5), (.86, .5)], (64, 146, 208), k, .9, 1.1, 2); [disc(im, .25 + i * .15, .85, .025, INK, k) for i in range(7)]
+@thing(1, .34)
+def trimh(im, d, k, n="1"): box(im, -.05, .02, 1.05, .32, ((150, 96, 58), GOLD)[n == "2"], k, .01, .75, 1.15)
+@thing(.34, 1)
+def trimv(im, d, k, n="1"): box(im, .02, -.05, .32, 1.05, ((150, 96, 58), GOLD)[n == "2"], k, .01, .75, 1.15)
 @thing(4, 5)
 def glasslight(im, d, k, col="e8584e"):  # its colours, lying on the floor
     c = rgbof(col); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g)

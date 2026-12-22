@@ -21,16 +21,16 @@
   "RRRRRRRRRRRRRRRR,,,,,,,RRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRR,,,,,,,,,,RRRR,,,,,,,,,,,,RRR",
   "RRRRRRRR,,,,,,,,,,,,,,,,,L,RR,,,,,,LL,,,,RRR",
-  "RRRRRRRR,,,,,,,,,,,,,,,,,,,,R,,,,,,,,,,,,RRR",
-  "RR,,,L,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,,,,,,RRR",
-  "RR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR",
-  "RR,,L,,,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,RRR",
-  "Re,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR",
+  "RRRRRRRR,,,,,,,,,,,,,,,,,,,RR,,,,,,,,,,,,RRR",
+  "RR,,,L,,,,,,,,,,,L,,,,,,,,,RR,,,,,,,,,,,,RRR",
+  "RR,,,,,,,,,,,,,,,,,,,,,,,,,RR,,,,,,,,,,,,RRR",
+  "RR,,L,,,,,,,,,,,,,,,,,L,,,,RR,,,,,,,,,,,,RRR",
+  "Re,,,,,,,,,,,,,,,,,,,,,,,,,RR,,,,,,,,,,,,RRR",
   "Re,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR",
   "Re,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR",
   "RR,,,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,,,,RRR",
-  "RR,L,,,,,,,,,,,,,,,,,,,,,,,,R,,,,,,,,,,,,RRR",
-  "RR,,,,,,,,,,,,,,,,,,,,F,,,,,R,,,,,,,,,,,,RRR",
+  "RR,L,,,,,,,,,,,,,,,,,,,,,,,RR,,,,,,,,,,,,RRR",
+  "RR,,,,,,,,,,,,,,,,,,,,F,,,,RR,,,,,,,,,,,,RRR",
   "RRRRRRRR,,,,,,,L,,,,,,,,,,,RR,,L,,,,,,,,,RRR",
   "RRRRRRRR,,,,,,,,,,,,,,,,L,,RR,,,,,,,,,,,,RRR",
   "RRRRRRRRRRRRRRR,,,,,,,,,,,RRRRRRRRRRRRRRRRRR",
@@ -116,6 +116,22 @@
      16
     ]
    ]
+  },
+  {
+   "when": {
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     26,
+     16,
+     28,
+     18
+    ]
+   ]
   }
  ],
  "lights": [
@@ -148,28 +164,13 @@
    "when": {
     "flag": [
      "quest.countess.1",
-     "quest.countess.5",
-     "countess.untied"
-    ],
-    "not": "countess.done"
-   },
-   "text": "The raft has gone aground. Lean her left, and it'll float again.",
-   "at": [
-    4,
-    14
-   ]
-  },
-  {
-   "when": {
-    "flag": [
-     "quest.countess.1",
      "countess.untied"
     ],
     "not": "countess.done"
    },
    "text": "The raft's loose, but it's lying on the bottom. What would make it float?",
    "at": [
-    19,
+    10,
     18
    ]
   },
@@ -196,6 +197,34 @@
     "not": "countess.done"
    },
    "text": "The water's all on the right. Something tall is sticking up out of it...",
+   "at": [
+    19,
+    18
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.countess.1",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    },
+    "not": "countess.done"
+   },
+   "text": "The way through is clear! What's that tall pole, over on the right?",
+   "at": [
+    37,
+    18
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.countess.1",
+    "not": "countess.done"
+   },
+   "text": "The water has gone from the right, but the cargo has slid across the way. Not left, not right...",
    "at": [
     19,
     18

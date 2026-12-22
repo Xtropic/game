@@ -15262,7 +15262,7 @@
    "map": "gl-gc-lagoon",
    "x": 9,
    "y": 18,
-   "look": "gc-crew",
+   "look": "gc-crew3",
    "talk": [
     {
      "if": {
@@ -15277,7 +15277,7 @@
      "else": [
       {
        "say": "",
-       "text": "A crab in a wellington. He's polishing it with a second, smaller crab."
+       "text": "A crab in a purple boot. He's polishing it with a second, smaller crab."
       },
       {
        "say": "countess-crew0",
@@ -15436,7 +15436,7 @@
    "map": "gl-mangroves",
    "x": 32,
    "y": 10,
-   "look": "glint",
+   "look": "gc-sign",
    "talk": [
     {
      "say": "",
@@ -15562,7 +15562,50 @@
   {
    "id": "countess-cap4",
    "map": "gl-gc-deck",
-   "x": 35,
+   "x": 30,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "atLeast": {
+       "gc.lean": 2
+      }
+     },
+     "then": [
+      {
+       "set": {
+        "gc.lean": 0
+       }
+      },
+      {
+       "sfx": "groan"
+      },
+      {
+       "toast": "Creeeak... groan. She leans to the LEFT!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "gc.lean": 2
+       }
+      },
+      {
+       "sfx": "groan"
+      },
+      {
+       "toast": "Groan... creeeak. She leans to the RIGHT!"
+      }
+     ]
+    }
+   ],
+   "name": "The capstan"
+  },
+  {
+   "id": "countess-cap5",
+   "map": "gl-gc-deck",
+   "x": 37,
    "y": 10,
    "look": "glint",
    "talk": [
@@ -16949,7 +16992,29 @@
        "sfx": "clank"
       },
       {
-       "toast": "The raft is loose! It'll float across when there's water under it."
+       "if": {
+        "below": {
+         "gc.lean": 1
+        }
+       },
+       "then": [
+        {
+         "look": {
+          "x": 10,
+          "y": 16,
+          "stay": true,
+          "secs": 1.4
+         }
+        },
+        {
+         "toast": "The raft is loose! Off it floats, right across the gap."
+        }
+       ],
+       "else": [
+        {
+         "toast": "The raft is loose! It'll float across when there's water under it."
+        }
+       ]
       }
      ],
      "else": [
@@ -17007,8 +17072,8 @@
   {
    "id": "countess-find-orangehat",
    "map": "gl-gc-garden",
-   "x": 27,
-   "y": 16,
+   "x": 23,
+   "y": 11,
    "look": "glint",
    "talk": [
     {
@@ -17092,6 +17157,62 @@
     "not": "found.countess.ledgesalve"
    },
    "name": "Something glinting"
+  },
+  {
+   "id": "countess-newt0",
+   "map": "gl-gc-garden",
+   "x": 35,
+   "y": 14,
+   "look": "gc-newt",
+   "when": {
+    "not": "countess.newts",
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "name": "A coral newt"
+  },
+  {
+   "id": "countess-newt1",
+   "map": "gl-gc-garden",
+   "x": 37,
+   "y": 13,
+   "look": "gc-newt",
+   "when": {
+    "not": "countess.newts",
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "name": "A coral newt"
+  },
+  {
+   "id": "countess-newt2",
+   "map": "gl-gc-garden",
+   "x": 38,
+   "y": 15,
+   "look": "gc-newt",
+   "when": {
+    "not": "countess.newts",
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "name": "A coral newt"
+  },
+  {
+   "id": "countess-newt3",
+   "map": "gl-gc-garden",
+   "x": 36,
+   "y": 12,
+   "look": "gc-newt2",
+   "when": {
+    "not": "countess.newts",
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "name": "A coral newt"
   },
   {
    "id": "countess-globe0",
@@ -19294,8 +19415,8 @@
   {
    "id": "countess-march",
    "map": "gl-gc-ballroom",
-   "x": 41,
-   "y": 16,
+   "x": 38,
+   "y": 17,
    "look": "gc-march",
    "when": {
     "flag": "countess.marching"
@@ -44446,6 +44567,34 @@
    "do": [
     {
      "if": {
+      "flag": "countess.home"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "atLeast": {
+         "gc.lean": 1
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "gc.lean": 0
+         }
+        },
+        {
+         "sfx": "groan"
+        },
+        {
+         "toast": "Groooan... she settles over to the LEFT."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "if": {
       "not": "quest.countess.5"
      },
      "then": [
@@ -44475,6 +44624,34 @@
    "do": [
     {
      "if": {
+      "flag": "countess.home"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "atLeast": {
+         "gc.lean": 1
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "gc.lean": 0
+         }
+        },
+        {
+         "sfx": "groan"
+        },
+        {
+         "toast": "Groooan... she settles over to the LEFT."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "if": {
       "not": "quest.countess.5"
      },
      "then": [
@@ -44502,6 +44679,34 @@
     17
    ],
    "do": [
+    {
+     "if": {
+      "flag": "countess.home"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "atLeast": {
+         "gc.lean": 1
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "gc.lean": 0
+         }
+        },
+        {
+         "sfx": "groan"
+        },
+        {
+         "toast": "Groooan... she settles over to the LEFT."
+        }
+       ]
+      }
+     ]
+    },
     {
      "if": {
       "not": "quest.countess.5"
@@ -63912,6 +64117,47 @@
   ],
   "mgKai": [
    {
+    "mood": "wonder"
+   },
+   {
+    "if": {
+     "flag": "glMangrove"
+    },
+    "then": [
+     {
+      "say": "reefkeeper",
+      "text": "\"Mind the mudskippers. They've got right of way.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "reefkeeper",
+      "text": "\"Welcome to the mangroves! Trees that live in the sea. Nothing else would dare.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"They stand on their roots like stilts, like the houses in Tidewhistle. And see those little spikes sticking up out of the mud? They're roots too. They breathe for the tree, because the mud has hardly any air in it.\""
+     },
+     {
+      "say": "reefkeeper",
+      "text": "\"And they drink sea water, and keep the salt out. The roots slow the waves down, too. The mangroves protect Tidewhistle from storms. Nobody thanks them.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Thank you, mangroves.\""
+     },
+     {
+      "say": "",
+      "text": "Charlee barks at a mangrove, politely."
+     },
+     {
+      "set": {
+       "glMangrove": true
+      }
+     }
+    ]
+   },
+   {
     "if": {
      "stage": [
       "g41",
@@ -63968,7 +64214,7 @@
      },
      {
       "say": "reefkeeper",
-      "text": "\"See that crooked old ship, off the end of the pier? Every night I hear knocking from her. Knock, knock... knock. Nobody's ever gone to ask why.\""
+      "text": "\"You've got good eyes. See that crooked old ship, out past the end of the pier? Something on her knocks, every single night. Knock, knock... knock. It frightens the fish, and it puzzles me.\""
      },
      {
       "say": "rhea",
@@ -63977,47 +64223,6 @@
      {
       "say": "reefkeeper",
       "text": "\"...You know, I don't think they have. There's a sandbank, when the tide's out. It starts where the pier stops.\""
-     }
-    ]
-   },
-   {
-    "mood": "wonder"
-   },
-   {
-    "if": {
-     "flag": "glMangrove"
-    },
-    "then": [
-     {
-      "say": "reefkeeper",
-      "text": "\"Mind the mudskippers. They've got right of way.\""
-     }
-    ],
-    "else": [
-     {
-      "say": "reefkeeper",
-      "text": "\"Welcome to the mangroves! Trees that live in the sea. Nothing else would dare.\""
-     },
-     {
-      "say": "rhea",
-      "text": "\"They stand on their roots like stilts, like the houses in Tidewhistle. And see those little spikes sticking up out of the mud? They're roots too. They breathe for the tree, because the mud has hardly any air in it.\""
-     },
-     {
-      "say": "reefkeeper",
-      "text": "\"And they drink sea water, and keep the salt out. The roots slow the waves down, too. The mangroves protect Tidewhistle from storms. Nobody thanks them.\""
-     },
-     {
-      "say": "rhea",
-      "text": "\"Thank you, mangroves.\""
-     },
-     {
-      "say": "",
-      "text": "Charlee barks at a mangrove, politely."
-     },
-     {
-      "set": {
-       "glMangrove": true
-      }
      }
     ]
    }
@@ -66085,136 +66290,128 @@
      "who": "countess-march",
      "path": [
       [
-       41,
-       16
-      ],
-      [
-       40,
-       16
-      ],
-      [
-       39,
-       16
-      ],
-      [
        38,
-       16
+       17
       ],
       [
        37,
-       16
+       17
       ],
       [
        36,
-       16
+       17
       ],
       [
        35,
-       16
+       17
       ],
       [
        34,
-       16
+       17
       ],
       [
        33,
-       16
+       17
       ],
       [
        32,
-       16
+       17
       ],
       [
        31,
-       16
+       17
       ],
       [
        30,
-       16
+       17
       ],
       [
        29,
-       16
+       17
       ],
       [
        28,
-       16
+       17
       ],
       [
        27,
-       16
+       17
       ],
       [
        26,
-       16
+       17
       ],
       [
        25,
-       16
+       17
       ],
       [
        24,
-       16
+       17
       ],
       [
        23,
-       16
+       17
       ],
       [
        22,
-       16
+       17
       ],
       [
        21,
-       16
+       17
       ],
       [
        20,
-       16
+       17
       ],
       [
        19,
-       16
+       17
       ],
       [
        18,
-       16
+       17
       ],
       [
        17,
-       16
+       17
       ],
       [
        16,
-       16
+       17
       ],
       [
        15,
-       16
+       17
       ],
       [
        14,
-       16
+       17
       ],
       [
        13,
-       16
+       17
       ],
       [
        12,
-       16
+       17
       ],
       [
        11,
-       16
+       17
       ],
       [
        10,
-       16
+       17
       ],
       [
        9,
-       16
+       17
+      ],
+      [
+       8,
+       17
       ]
      ],
      "solo": true
