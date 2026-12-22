@@ -1,10 +1,11 @@
 // A stall in one of the larger towns (data/towns/shops.json): a list of wares, items and fittings, bought with coin.
 // Up/Down move, Enter buys one, Esc closes. All tappable.
 import { device } from "../core/device";
+import { readable, safe, sofa } from "./safe";
 import { GODLEE } from "../edition/edition";
 import { Container, Graphics, Text } from "pixi.js";
 import type { Game } from "../core/game";
-import { keyFor, type Input } from "../core/input";
+import { keyFor, padState, type Input } from "../core/input";
 import data from "../../data/towns/shops.json";
 import { ITEMS, owned } from "../gear/items";
 import { FITTINGS, KEEPSAKES, MASTERWORK, TIERS, fittingSummary, weaponName, type Loadout } from "../gear/weapons";
@@ -86,14 +87,15 @@ export class ShopPanel {
   }
 
   private text(s: string, x: number, y: number, size: number, fill: string, bold = false, wrap = 0): Text {
+    size = readable(size);
     const t = new Text({ text: s, style: { ...serif(size, fill, bold), ...(wrap ? { wordWrap: true, wordWrapWidth: wrap } : {}) } });
     t.x = Math.round(x); t.y = Math.round(y); this.view.addChild(t); return t;
   }
 
   private draw(): void {
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const w = this.w, h = this.h, W = Math.min(720, w - 16), H = Math.min(h > w ? 900 : 520, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
-    const small = W < 560, fs = small ? (device.touch ? 14 : 13) : 15, s = this.shop, g = this.game;
+    const w = this.w, h = this.h, far = sofa() && w > h, m = safe(w, h), W = Math.min(far ? 1000 : 720, w - 2 * m.x), H = Math.min(h > w ? 900 : far ? 640 : 520, h - 2 * m.y), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const small = W < 560, fs = small ? (device.touch ? 14 : 13) : far ? 18 : 15, s = this.shop, g = this.game;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     this.text(s.name, x0 + 16, y0 + 12, fs + 6, "#fff4dc", true);
@@ -117,7 +119,7 @@ export class ShopPanel {
     dy += this.text(info.text, dx, dy, fs - 1, "#d8ccb4", false, dw).height + 10;
     const block = this.upBlock(id);
     if (block) this.text(block, dx, dy, fs - 1, "#e8b8a0", false, dw); else this.text(g.coin >= price ? (device.taps ? `Tap it again to buy one for ${price} coin.` : `${keyFor("confirm")} to buy one for ${price} coin.`) : `Costs ${price} coin.`, dx, dy, fs - 1, g.coin >= price ? "#cfe8b0" : "#e8b8a0", false, dw);
-    const fy = y0 + H - (device.taps ? 48 : 42);
+    const fy = y0 + H - (device.taps ? 48 : far ? 58 : 42);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     if (this.msg) this.text(this.msg, x0 + 16, fy, fs, "#cfe8b0", false, W - (device.taps ? 140 : 32));
     if (device.taps) {
@@ -126,6 +128,7 @@ export class ShopPanel {
       const ct = this.text("Close  ✕", 0, 0, 14, "#f0c060", true); ct.x = x0 + W - 112 + (96 - ct.width) / 2; ct.y = fy + 6 + (34 - ct.height) / 2; ct.eventMode = "none";
       return;
     }
+    if (padState.used) { const k = this.text(`${keyFor("confirm")}: buy   ·   ${keyFor("cancel")}: leave the shop`, 0, fy + 28, 16, "#b8a888"); k.x = x0 + W - k.width - 16; return; }
     const keys = this.text(small ? `${keyFor("cancel")} closes` : `${keyFor("up")}/${keyFor("down")} choose · ${keyFor("confirm")} buys · ${keyFor("cancel")} closes`, 0, fy + 20, 12, "#8a7e68"); keys.x = x0 + W - keys.width - 16;
     const closeBtn = this.text("Close", x0 + 16, fy + 20, 12, "#e0c070", true); closeBtn.eventMode = "static"; closeBtn.cursor = "pointer"; closeBtn.on("pointertap", () => this.close());
   }

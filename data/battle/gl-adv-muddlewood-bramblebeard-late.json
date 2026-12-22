@@ -1,0 +1,75 @@
+{
+ "id": "gl-adv-muddlewood-bramblebeard-late",
+ "name": "Bramblebeard",
+ "backdrop": "forest",
+ "intro": [
+  "Bramblebeard, guardian of the Muddlewood. Four hundred years old, and he has never once been knocked over.",
+  "He digs down, and comes up behind the front row. Watch for the ground to shake.",
+  "He's strong, but he can't see. Dazzle won't work. Wobble will!"
+ ],
+ "won": "He sits down, out of puff",
+ "lost": "Shooed out of the wood",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    188,
+    106
+   ],
+   "kith": true,
+   "name": "Bramblebeard",
+   "look": "mw-guardian",
+   "skills": [
+    "maul",
+    "c.dig",
+    "c.bramble"
+   ],
+   "hp": 414,
+   "level": 18
+  }
+ ],
+ "boss": true
+}

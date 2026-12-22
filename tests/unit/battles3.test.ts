@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { GODLEE } from "../../src/edition/edition";
 import skills from "../../data/battle/skills.json";
 import pups from "../../data/battle/gl-thornpups.json";
 import scoutsP1 from "../../data/battle/gl-scouts.json";
@@ -35,7 +36,11 @@ describe("Audit fixes to God Lee's battles", () => {
     expect(previewReaction(s, book, "gl.zap", unit(s, "tp1"))?.name).toBe("Shock Chain");
     expect(previewReaction(s, book, "gl.combo", unit(s, "tp1"))).toBeNull();
   });
-  it("Charlee's own moves are offered once a fight", () => {
+  it.skipIf(!GODLEE)("Charlee's own moves are not on Lee's menu: he only steps in to save him (Mathew, 21 Dec 2026)", () => {
+    const s = fight(pups);
+    for (const k of PARTNER_MOVES) expect(skillsFor(s, unit(s, "rhea"), book)).not.toContain(k);
+  });
+  it.skipIf(GODLEE)("a partner's own moves are offered once a fight", () => {
     const s = fight(pups);
     for (const k of PARTNER_MOVES) expect(skillsFor(s, unit(s, "rhea"), book)).toContain(k);
     unit(s, "tp3").shield = true;

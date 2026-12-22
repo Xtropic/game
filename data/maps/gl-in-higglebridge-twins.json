@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-higglebridge-twins",
+ "name": "The House with a Line Down the Middle",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#b_k_k_b#",
+  "#_______#",
+  "#_t___t_#",
+  "#_______#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 5
+  }
+ ]
+}

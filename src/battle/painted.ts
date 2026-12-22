@@ -4,6 +4,7 @@
 // tail and scissors its legs when it runs. Listed in public/battle/index.json as
 //   { "rhea": { "file": "rhea.png", "rig": "person", "h": 51 } }
 // where h is the height in stage units. A look with no painting falls back to the drawn figure.
+import { Image, fetch } from "../core/files";
 import type { Pose } from "./art";
 import { drawPuppet, puppetGait, puppetOf } from "./puppet";
 
@@ -127,15 +128,25 @@ function field(rig: Rig, u: number, v: number, o: Pose, lean: number, aspect: nu
 }
 
 const COLS = 12, ROWS = 18;
+/** A see-through figure is painted solid here first: its cells overlap by a hair, which shows as a grid when each is see-through. */
+let ghost: HTMLCanvasElement | null = null;
 
 /** Draws painted figure `look` with its feet at (x, y) in stage units, facing right unless flipped. */
-export function drawPainted(g: CanvasRenderingContext2D, look: string, x: number, y: number, o: Pose, K: number, coat?: string): void {
+export function drawPainted(g: CanvasRenderingContext2D, look: string, x: number, y: number, o: Pose, K: number, coat?: string, fallen?: number): void {
   const p = painted[look]; if (!p) return;
+  const see = g.globalAlpha * (1 - (o.fall ?? 0) * 0.25);
+  if (see < 0.999) {
+    const half = Math.ceil(p.h * K * Math.max(1, p.img.width / p.img.height) * 1.3), c = (ghost ??= document.createElement("canvas")), gg = c.getContext("2d")!;
+    c.width = c.height = half * 2; // also wipes it
+    gg.translate(half, half); drawPainted(gg, look, 0, 0, { ...o, fall: undefined }, K, coat, o.fall);
+    g.save(); g.globalAlpha = see; g.drawImage(c, x * K - half, y * K - half); g.restore();
+    return;
+  }
   if (p.left) o = { ...o, flip: !o.flip }; // a painting that faces left turns the other way
   if (p.still) o = { ...o, run: 0, walked: undefined };
   const { rig } = p, img = coat ? tintedImage(look, coat) : p.img, iw = p.img.width, ih = p.img.height, H = p.h * K, W = H * iw / ih;
   // out in the world a person walks as a cut-out puppet: legs apart from the body, swinging from the hips
-  const pp = o.stride != null && rig === "person" && !o.fall ? puppetOf(img as HTMLImageElement) : null;
+  const pp = o.stride != null && rig === "person" && !fallen ? puppetOf(img as HTMLImageElement) : null;
   // a walker given the distance it has covered: turn the legs to match it, so the planted foot stays put
   if (pp && o.walked != null) o = { ...o, run: o.walked / puppetGait(pp, o.stride ?? 0.5) };
   if (pp) {
@@ -168,7 +179,7 @@ export function drawPainted(g: CanvasRenderingContext2D, look: string, x: number
   if (o.flip) g.scale(-1, 1);
   // ground shadow
   if (o.stride == null) { g.fillStyle = "rgba(5,5,15,.45)"; g.beginPath(); g.ellipse(0, 0, W * (rig === "beast" ? 0.42 : 0.3), H * 0.03, 0, 0, 7); g.fill(); }
-  if (o.fall) { g.rotate(-o.fall * 1.45); g.globalAlpha *= 1 - o.fall * 0.25; }
+  if (fallen) g.rotate(-fallen * 1.45);
   const bob = o.run && o.stride == null ? -Math.abs(Math.cos(o.run)) * 0.02 : 0;
   g.translate((o.lunge ? 0.06 : 0) * H - flash * 0.03 * H, bob * H);
   g.scale(1, squash);

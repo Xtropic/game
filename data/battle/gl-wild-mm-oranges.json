@@ -1,0 +1,114 @@
+{
+ "id": "gl-wild-mm-oranges",
+ "name": "Wild critters: glint cats and a mirrorback",
+ "backdrop": "sand",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (on the Team tab) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Glint cat",
+   "look": "mm-glintcat",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "pounce",
+    "c.bramble"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 66,
+   "kith": true,
+   "level": 13,
+   "species": "lantern-cat",
+   "temperament": "curious"
+  },
+  {
+   "id": "w2",
+   "name": "Mirrorback",
+   "look": "mm-mirrorback",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.sting"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 66,
+   "kith": true,
+   "level": 13,
+   "species": "coin-delver",
+   "temperament": "proud"
+  },
+  {
+   "id": "w3",
+   "name": "Glint cat",
+   "look": "mm-glintcat",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "pounce",
+    "c.bramble"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 66,
+   "kith": true,
+   "level": 13,
+   "species": "lantern-cat",
+   "temperament": "curious"
+  }
+ ]
+}

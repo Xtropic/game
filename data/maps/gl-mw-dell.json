@@ -1,0 +1,90 @@
+{
+ "id": "gl-mw-dell",
+ "name": "Toadstool Dell",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "-": "water",
+  "L": "stall",
+  "T": "tree",
+  "e": "exit"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTT,,,,,TTTTTTTTTTTTTTT-----TTTTTTTTTTTT",
+  "TTTT,L,,,,,,,---------------------TTTTTTTTTT",
+  "TTT,,,,,L,,,,-------,,,,------------TTTTTTTT",
+  "TTT,,,,,,,,,,----,L,,,,,,---------,,,TTTTTTT",
+  "TTT,,,,,,,,L,----,,,,,,,L,-------,,,L,TTTTTT",
+  "TTTTT,,,,,,,,-----,,,,,,,---------,,,--TTTTT",
+  "TTTTT--,,,,---------,,L,---------------TTTTT",
+  "TTTT------------------------------------TTTT",
+  "TTTT------------------------------------TTTT",
+  "TTT----------------------------,,,------TTTT",
+  "TTT-------,,,L---------------,L,,,,,-----TTT",
+  "TT-------,L,,,,,------------,,,,,,L,,----TTT",
+  "TT-------,,,,,,,,-----------,,,,,,,,,----TTT",
+  "TT------,,,,,,,,,------------,,,,,,,,----TTT",
+  "TTT-----,,,,,,L,,------------,,L,,,,-----TTT",
+  "TTT------,,,,,,,--------------,,,-------TTTT",
+  "TTTT------,,,---------------------------TTTT",
+  "TTTT-----------------,,,,---------------TTTT",
+  "TTTTT---------------,,,,,,,,---------,,,TTTT",
+  "TTTTTTT-------------,,,,,,,,-------,L,,,,,,T",
+  "TTTTTTTTT-----------,,,,,L,------,,,,,,,,,,T",
+  "TTTTTTTTTTTT---------,,,,--------,,,,,,,,,,e",
+  "TTTTTTTTTTTTTTT------------------,,L,,,,,,,e",
+  "TTTTTTTTTTTTTTTT--------------TTTT,,,,,,,,,T",
+  "TTTTTTTTTTTTTTTTTT----------TTTTTTTT,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTT-----TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 41,
+   "y": 24
+  }
+ ],
+ "states": [],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "muddlewood.friend",
+    "not": [
+     "muddlewood.treasure",
+     "muddlewood.out",
+     "muddlewood.done"
+    ]
+   },
+   "text": "Bramblebeard is waiting by the Grandfather Oak, and so is the way home."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.specs",
+    "not": [
+     "muddlewood.friend",
+     "muddlewood.done"
+    ]
+   },
+   "text": "The spectacles belong at the Grandfather Oak, past the Lantern Glade."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
+  },
+  {
+   "when": {
+    "not": "muddlewood.done"
+   },
+   "text": "Bounce over the water on the toadstools. Stop and listen for the woodpecker!"
+  }
+ ]
+}

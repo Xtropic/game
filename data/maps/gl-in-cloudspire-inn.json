@@ -1,0 +1,38 @@
+{
+ "id": "gl-in-cloudspire-inn",
+ "name": "The Snoring Yak Inn",
+ "music": "home",
+ "rest": true,
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#b_b_b_b_c#",
+  "#_________#",
+  "#__tt_____#",
+  "#________m#",
+  "#ss____ss_#",
+  "#_________#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 6
+  }
+ ]
+}

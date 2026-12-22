@@ -1,0 +1,74 @@
+{
+ "id": "gl-adv-kettle-grumblecrust-late",
+ "name": "Grumblecrust",
+ "backdrop": "fire",
+ "intro": [
+  "Cold water on hot rock: his shell has gone stiff, and he can hardly turn round.",
+  "Grumblecrust, who is as old as the mountain and has a very sore back. Wet him, zap him, knock him up!"
+ ],
+ "won": "Grumblecrust sits down",
+ "lost": "Sat on by a volcano",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    188,
+    106
+   ],
+   "kith": true,
+   "name": "Grumblecrust",
+   "look": "uk-grum",
+   "skills": [
+    "maul",
+    "c.plates",
+    "c.boom"
+   ],
+   "hp": 262,
+   "level": 14
+  }
+ ],
+ "boss": true
+}

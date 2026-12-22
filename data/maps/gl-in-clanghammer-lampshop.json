@@ -1,0 +1,35 @@
+{
+ "id": "gl-in-clanghammer-lampshop",
+ "name": "The Lamp Shop",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#sssss#",
+  "#_____#",
+  "#_t__x#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 4
+  }
+ ]
+}

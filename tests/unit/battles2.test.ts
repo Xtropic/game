@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { GODLEE } from "../../src/edition/edition";
 import skills from "../../data/battle/skills.json";
 import pups from "../../data/battle/gl-thornpups.json";
 import scoutsP1 from "../../data/battle/gl-scouts.json";
 // Part 1 keeps the bag small; from Part 2 Lee has every gadget: the same scouts, with the full kit
 const scouts = { ...scoutsP1, units: scoutsP1.units.map((u) => (u.id === "rhea" ? { ...u, skills: [...new Set([...u.skills, "gl.popbang", "gl.lantern", "smoke", "gl.shove"])] } : u)) };
-import { act, createBattle, endRound, seeded, unit, type BattleDef, type BattleState, type SkillBook } from "../../src/battle/rules";
+import { foeAct, act, createBattle, endRound, seeded, unit, type BattleDef, type BattleState, type SkillBook } from "../../src/battle/rules";
 
 const book = skills as unknown as SkillBook;
 function fight(def: unknown, godLee = true): BattleState {
@@ -46,11 +47,12 @@ describe("Battles 2.0 (God Lee)", () => {
     const ev2 = act(s2, book, lee(s2), "gl.shove", "sc1", ["none"], seeded(3));
     expect(ev2.find((e) => e.t === "reaction")).toMatchObject({ name: "Domino" });
   });
-  it("Charlee's follow-up on an airborne foe is the Ear Glide Drop team-up", () => {
+  // Changed 21 Dec 2026: Charlee no longer fights beside Lee (Mathew), so the Ear Glide Drop is how he hits back when he saves him.
+  it.skipIf(!GODLEE)("Charlee hits back with the Ear Glide Drop when he saves Lee, and only once a fight", () => {
     const s = fight(pups);
-    unit(s, "tp1").states = { airborne: 2 };
-    const ev = act(s, book, lee(s), "gl.combo", "tp1", ["good", "good", "good"], seeded(4));
-    expect(ev.find((e) => e.t === "reaction")).toMatchObject({ name: "Ear Glide Drop" });
+    const drops: number[] = [];
+    for (let i = 1; i <= 40 && s.phase !== "lost"; i++) { unit(s, "rhea").hp = drops.length > 1 ? 0 : 1; s.phase = "foe"; const ev = foeAct(s, book, "tp1", "none", seeded(i)); if (ev.some((e) => e.t === "rescue")) { drops.push(i); expect(ev.find((e) => e.t === "reaction")).toMatchObject({ name: "Ear Glide Drop", target: "tp1" }); } if (unit(s, "rhea").hp <= 0) break; }
+    expect(drops.length).toBe(1);
   });
   it("states wear off after two rounds", () => {
     const s = fight(pups);

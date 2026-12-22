@@ -26,7 +26,7 @@ BUILDINGS = [
     ("garden", "Herb garden", ["Pick 20 coin of herbs each time Lee's story moves on.", "40 coin and a salve.", "60 coin and two salves."],
      [(50, 1), (120, 4), (220, 7)], (22, 4)),
     ("dock", "Ami's dock", ["Captain Ami's boat sails Lee to any land he has been to, and back."],
-     [(120, 3)], (16, 18)),
+     [(120, 3)], (18, 19)), # on the wide end of the jetty: at (16, 18) it shut the only way to Kade's boat
 ]
 
 # jobs done at each building (src/cast/attributes.ts JOBS), a line about it, and days of building work per level
@@ -63,6 +63,7 @@ DOCK = [("gl-puddlebrook", "Puddlebrook", 16, 12, 30), ("gl-greyvillage", "Greyf
 
 def add(G):
     say, n, run, goto, sett, toast, iff, opt, choose, fade = (G[k] for k in ("say", "n", "run", "goto", "sett", "toast", "iff", "opt", "choose", "fade"))
+    mood = G["mood"]
     S, actors, actor = G["S"], G["actors"], G["actor"]
     LH = "gl-lighthouse"
 
@@ -72,8 +73,11 @@ def add(G):
             n("Nan's ledger: everything the lighthouse could be. A building costs coin, needs enough people, and takes days to build."),
             n("Friends who stay at the lighthouse work each day: building, trading, crafting, teaching. Jobs are on the ledger's second page."),
             n("And the Kingdom page: every realm Lee has helped now stands with the lighthouse and sends coin. The Grey Armada holds forts beside them. Build walls, choose who guards each realm, and march on the forts."),
+            n("From the top of the tower at night, every land at peace is one more light."),
             n("Critters who make friends with Lee live at the kennel: the ledger has pages to raise, train, pair up and send them on trips."),
             sett(glLedgerTold=True)]),
+        # the first time Lee opens the ledger after marching on a friend (rifts.py)
+        *[iff({"flag": f"kd.broken.{k}", "not": "glNanSaid"}, [mood("sad"), n("Nan is reading the page over his shoulder."), say("nan", "You can take a place, Lee. You can't take a friend."), sett(glNanSaid=True), mood("")]) for k in ("cloudspire", "clanghammer", "emberglen", "sunmarch")],
         {"menu": "base"},
     ]
     actors.append(actor("hq-works", LH, 10, 6, "glint", [run("hqWorks")], {"stage": HQ_STAGES, "flag": "chair.nan"}, "Nan's ledger"))
@@ -105,4 +109,5 @@ def add(G):
     S["hqDock"] = [say("marisol", "Where to, mate? She's quick as, and she never gets seasick. I do, but she doesn't."), choose("Where should Ami's boat go?", *dests)]
     S["hqDockBack"] = [say("marisol", "Back to the lighthouse, mate?"), choose("Sail home?", opt("Yes, back to the lighthouse", [fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up")]), opt("Not yet", []))]
     for m, name, x, y, after in DOCK:
-        actors.append(actor(f"hq-boat-{m}", m, x + 1, y, "glint", [run("hqDockBack")], {"stage": HQ_STAGES, "flag": "hq.dock1"}, "Ami's boat"))
+        side = -1 if m == "gl-tidewhistle" else 1  # Tidewhistle's jetty is one tile wide: the boat waits on its sea side, or Lee can never get ashore
+        actors.append(actor(f"hq-boat-{m}", m, x + side, y, "glint", [run("hqDockBack")], {"stage": HQ_STAGES, "flag": "hq.dock1"}, "Ami's boat"))

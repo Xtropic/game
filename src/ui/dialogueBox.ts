@@ -7,6 +7,8 @@ import type { Voices } from "../audio/voice";
 import { sfx } from "../audio/music";
 import { settings } from "../core/settings";
 import { device } from "../core/device";
+import { safe, sofa } from "./safe";
+import { keyFor } from "../core/input";
 import type { Line } from "../world/lines";
 
 const CPS = 48; // characters per second when typing out a line with no recording
@@ -99,22 +101,23 @@ export class DialogueBox {
     const narrow = w < 560, touch = device.touch;
     // phones held upright: a small face beside the name, and the words below it across the whole box
     const stack = narrow && h > w;
+    const far = sofa() && !narrow, edge = far ? safe(w, h).y : 12; // on a TV: bigger words, clear of the edge
     this.size = stack ? 60 : narrow ? 92 : 132;
-    const bw = Math.min(w - 24, 820), x = (w - bw) / 2;
+    const bw = Math.min(w - 24, far ? 940 : 820), x = (w - bw) / 2;
     const tx = port && !stack ? x + this.size + 30 : x + 20;
     const textW = x + bw - tx - 20;
-    const fs = narrow ? (touch ? 17 : 16) : 18, lh = Math.round(fs * 1.38);
+    const fs = narrow ? (touch ? 17 : 16) : far ? 21 : 18, lh = Math.round(fs * 1.38);
     this.body.style.fontSize = fs; this.body.style.lineHeight = lh; this.body.style.wordWrapWidth = textW;
     // measure the whole line, so the box is tall enough for all of it before it types out
     const full = this.line?.text ?? ""; this.body.text = full; const textH = Math.max(lh, this.body.height); this.body.text = full.slice(0, Math.floor(this.shown));
     const nameH = this.line?.name ? 26 : 4;
     const head = stack && port ? this.size + 8 : 0;
-    const optFs = narrow ? (touch ? 16 : 15) : 17, optGap = touch ? 12 : 8;
+    const optFs = narrow ? (touch ? 16 : 15) : far ? 20 : 17, optGap = touch ? 12 : 8;
     let optH = 0;
     this.optTexts.forEach((t) => { t.style.fontSize = optFs; t.style.lineHeight = Math.round(optFs * 1.3); t.style.wordWrapWidth = x + bw - tx - 40; optH += Math.max(t.height, touch ? 30 : 0) + optGap; });
     if (optH) optH += 10;
     const textBlock = (stack ? head + 12 + textH : 12 + nameH + textH) + 16;
-    const bh = Math.min(h - 24, Math.max(stack ? 0 : this.size + 24, 110, textBlock) + optH), y = h - bh - 12;
+    const bh = Math.min(h - 24, Math.max(stack || !port ? 0 : this.size + 24, this.options ? 0 : port ? 110 : 84, textBlock) + optH), y = h - bh - edge;
     this.box.clear().roundRect(x, y, bw, bh, 10).fill({ color: 0x14100c, alpha: 0.94 }).stroke({ color: 0x6b5236, width: 2 });
     // taps anywhere advance the line (a phone has no Enter key); choices still need a tap on an option
     this.catcher.clear().rect(0, 0, w, h).fill({ color: 0, alpha: 0.001 }); this.catcher.visible = !this.options;
@@ -127,13 +130,13 @@ export class DialogueBox {
     }
     if (stack && port) { this.name.x = x + this.size + 26; this.name.y = y + 12 + this.size / 2 - 10; this.body.x = x + 20; this.body.y = y + 12 + head; }
     else { this.name.x = tx; this.name.y = y + 14; this.body.x = tx; this.body.y = y + (this.line?.name ? 40 : 18); }
-    this.name.style.fontSize = narrow && touch ? 17 : 16;
+    this.name.style.fontSize = narrow && touch ? 17 : far ? 18 : 16;
     this.more.x = x + bw - 22; this.more.y = y + bh - 22;
     this.noteText.visible = this.noteBox.visible = !!this.note;
     this.noteBox.clear();
     if (this.note) {
-      this.noteText.style.wordWrapWidth = bw - 40; this.noteText.style.fontSize = narrow ? 14 : 15;
-      this.noteText.text = `${this.note.name}: ${this.note.note}${device.taps ? "" : "  (J: all notes)"}`;
+      this.noteText.style.wordWrapWidth = bw - 40; this.noteText.style.fontSize = narrow ? 14 : far ? 17 : 15; this.noteText.style.lineHeight = far ? 23 : 20;
+      this.noteText.text = `${this.note.name}: ${this.note.note}${device.taps ? "" : `  (${keyFor("notes")}: all notes)`}`;
       const nh = this.noteText.height + 16, ny = y - nh - 6;
       this.noteBox.roundRect(x + 10, ny, bw - 20, nh, 8).fill({ color: 0x2a2416, alpha: 0.95 }).stroke({ color: 0xb89a5a, width: 1.5 });
       this.noteText.x = x + 22; this.noteText.y = ny + 8;

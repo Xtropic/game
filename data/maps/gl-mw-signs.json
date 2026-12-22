@@ -1,0 +1,100 @@
+{
+ "id": "gl-mw-signs",
+ "name": "The Signpost Muddle",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  ".": "path",
+  "L": "stall",
+  "T": "tree",
+  "e": "exit"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTT,,,TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT,L,,,,TTTTTTT,,,,,,,TTTT",
+  "e....................,,,,........,,,,,,,TTTT",
+  "e....................,,,,.........,,,,,TTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT,,,TTTTTTTTTTT,,,TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTT,,,TT",
+  "TTTTTTTT,,,TTTTTTTTTTL..,TTTTTTTT,L,,TT,,,TT",
+  "TTTTTTT,,,,,TTTTTTT,,,,,,TTTTTTT,,,,,,,,,,TT",
+  "TTTTTT,,,,,,,........,,,,,........,,,,.,,,TT",
+  "TTTTTT,,,,,,,........,,,,.........,,,,.,,,TT",
+  "TTTTTTTT,,,,TTTTTTTTT,,,TTTTTTTTTT,,,TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT,,,TTTT..TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT,,,L,TTT..TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT,,,TTTT..TTTTTTT",
+  "TTTTTTT,,,TTTTTTTTTTT,,,,TTTTTTTTTT..TTTTTTT",
+  "TTTTTT,,,,,TTTTTTTT,,L,,L,TTTTTTTTT..TTTTTTT",
+  "TTTTT,,,,,,,.........,,,,............TTTTTTT",
+  "TTTTT,,,,,,,.........,,,,............TTTTTTT",
+  "TTTTTTT,,,,TTTTTTTTTT,,,TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTeeTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 22,
+   "y": 27
+  }
+ ],
+ "states": [],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "muddlewood.friend",
+    "not": [
+     "muddlewood.treasure",
+     "muddlewood.out",
+     "muddlewood.done"
+    ]
+   },
+   "text": "Bramblebeard is waiting by the Grandfather Oak, and so is the way home."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.specs",
+    "not": [
+     "muddlewood.friend",
+     "muddlewood.done"
+    ]
+   },
+   "text": "The spectacles belong at the Grandfather Oak, past the Lantern Glade."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
+  },
+  {
+   "when": {
+    "not": "muddlewood.knows"
+   },
+   "text": "Barnaby Twig is by the first sign. Ask him about it.",
+   "at": [
+    24,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "muddlewood.done"
+   },
+   "text": "Twig's signs mix up left and right, every time. But never up. Read them, and choose!"
+  }
+ ]
+}

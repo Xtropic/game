@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-frostmoor-games",
+ "name": "The Bone Players' ger",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#k_kkk#",
+  "#_____#",
+  "#_sss_#",
+  "#____b#",
+  "#_____#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 6
+  }
+ ]
+}

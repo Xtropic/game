@@ -8,7 +8,8 @@ scarecrows), and it ends on the system's "How it works" card (the card step). Wh
 marked met (guide.<id>) so it doesn't pop up halfway through; the card step shows it at the end.
 
   pillow fight   Orla, Part 1 (g1)          Daddy: timing, blocking                          card: battles
-  market stall   Puddlebrook harbour        Mrs Haddock: buy with a free coin, throw a sock, run   items, thrown, leaving
+  market stall   Puddlebrook harbour        Mrs Haddock: buy with a free coin, throw a sock, run   items
+  gear page      the sky-ferry (g20)        Daddy: fit a magnet head, then try it on Sid           gear
   ledger         the lighthouse, chair.nan  Nan: Buildings page, a free wall and a guard          thornwick, kingdom
   party page     the first friend Lee asks  that friend: pick them on the Party page              company
   army drill     the Clanghammer pass       Snooze: council, an order, pause, against scarecrows  army
@@ -91,6 +92,7 @@ def add(G):
     S, actors, zones, cast, battles = G["S"], G["actors"], G["zones"], G["cast"], G["battles"]
     LEE_U, CHARLEE_U, LEE = G["LEE_U"], G["CHARLEE_U"], G["LEE"]
     card = lambda *ids: {"card": list(ids)}
+    learned = lambda *ids: {"set": {k: 1 for i in ids for k in (f"guide.{i}", f"guide.read.{i}")}}  # he has just done it: in the Guide, with no "new" badge
     hush = lambda *ids: {"set": {f"guide.{i}": 1 for i in ids}}  # met: no card halfway through; the card step shows it at the end
     cast.update({"stall": "Mrs Haddock"})
     _skills_and_items()
@@ -105,7 +107,7 @@ def add(G):
     battles["gl-tut-pillow"] = {
         "id": "gl-tut-pillow", "name": "Pillow fight with Scarecrow Sid", "backdrop": "yard", "practice": True,
         "intro": ["A pillow fight with Scarecrow Sid. Daddy works his arms. Nobody gets hurt. Except maybe the straw."],
-        "won": "Sid falls over! Daddy surrenders for him.", "lost": "Sid wins this one. Rematch later!",
+        "won": "Sid falls over!", "lost": "Sid wins this one!",  # the banner crosses the fight: keep it under about 24 letters
         "coach": {"by": "Daddy", "menu": "Pick Wrench combo. Then pick Sid!", "target": "Now choose Sid. He's the one with the pillow!",
                   "hit": "Press {space} just as the ring closes!", "brace": "Sid's swinging! Press {space} on the blue ring to block!"},
         "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
@@ -113,7 +115,7 @@ def add(G):
     }
     S["tutSpar"] = [
         {"mood": "funny"},  # score cue (docs/godlee-score.md)
-        hush("battles", "leaving"),
+        hush("battles"), learned("leaving"),
         say("dad", "Not so fast, inventor! Lantern Night means a pillow fight. It's the law."),
         n("Daddy props up the old scarecrow from the vegetable patch and ties a pillow to its arm."),
         say("dad", "Meet Scarecrow Sid. Undefeated champion of the garden."),
@@ -126,18 +128,18 @@ def add(G):
         sett(**{"tut.spar": True}),
         card("battles"),
     ]
-    g1 = next(st for st in S["mum"] if st.get("if") == {"stage": "g1"})["then"]  # Orla's first talk: the fight comes just before Lee is sent off (stage g2)
-    at = next(i for i, st in enumerate(g1) if st.get("stage") == "g2")
+    g1 = next(st for st in S["mum"] if st.get("if") == {"stage": "g1"})["then"]  # Orla's first talk: the fight breaks it in two, so Lee plays before he has read for long
+    at = next(i for i, st in enumerate(g1) if str(st.get("text", "")).startswith("Orla checks her watch"))
     g1.insert(at, iff({"not": "tut.spar"}, [run("tutSpar")]))
 
     # ---------------- the market stall: one free coin's worth, a smelly sock, and how to leave a fight ----------------
     battles["gl-tut-sock"] = {
         "id": "gl-tut-sock", "name": "Pinchy the crab", "backdrop": "yard", "practice": True,
         "intro": ["Pinchy, Mrs Haddock's crab. He steals fish. He hates smells."],
-        "won": "Pinchy scuttles off", "lost": "Pinchy keeps the fish. For now.",
+        "won": "Pinchy scuttles off", "lost": "Pinchy keeps the fish!",
         "pack": {"sock": 1},
         "coach": {"by": "Mrs Haddock", "pack": "Your pack is at the end of the list. Throw the smelly sock at Pinchy!",
-                  "run": "Ha! Now pick Run, right at the end. That's how you leave a fight.",
+                  "run": "Ha! Now pick Run. That's how you leave a fight.",
                   "brace": "Pinchy's coming! Press {space} on the blue ring to block!"},
         "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
                   unit("pinchy", "Pinchy", "glcrab", "foe", "front", [178, 104], ["nip"], hp=30, kith=True, level=1)],
@@ -147,7 +149,7 @@ def add(G):
                          [say("stall", "Nothing? Here, have a salve anyway. I'll take the coin back."), {"add": {"have.salve": 1}}, {"pay": 15, "then": []}]))]
     S["tutShop"] = [
         {"mood": "funny"},  # score cue (docs/godlee-score.md)
-        hush("items", "thrown", "leaving"),
+        hush("items"), learned("thrown", "leaving"),
         say("stall", "A new customer! First one's on me, love. Here's 15 coin."),
         {"pay": -15, "then": []}, toast("+15 coin from Mrs Haddock"),
         say("stall", "Buy a honey salve. It heals. Choose it and buy it."),
@@ -160,10 +162,41 @@ def add(G):
         {"battle": "gl-tut-sock"},
         say("stall", "Ha! He's gone all wobbly. Thanks, love. Come back any time."),
         sett(**{"tut.shop": True}),
-        card("items", "thrown", "leaving"),
+        card("items"),  # he has just thrown something and run: those two go straight into the Guide
     ]
     stall = next(a for a in actors if a["id"] == "hb-market")
     stall["talk"] = [iff({"not": "tut.shop"}, [iff({"stage": "g1", "not": "tut.spar"}, [say("stall", "Busy, busy, love! Come back in a tick.")], [run("tutShop")])], stall["talk"])]  # the pillow fight first
+
+    # ---------------- the Gear page: Daddy, on the sky-ferry (everyone passes), before he tells Lee about the egg ----------------
+    battles["gl-tut-gear"] = {
+        "id": "gl-tut-gear", "name": "Sid and his steel nails", "backdrop": "yard", "practice": True,
+        "intro": ["Sid is held together with steel nails. Lee has a magnet on his wrench."],
+        "won": "CLONK! Got it!", "lost": "Sid keeps his nails!",
+        "coach": {"by": "Daddy", "menu": "Wrench combo! Go for the nails!", "hit": "Press {space} just as the ring closes!",
+                  "brace": "Sid's swinging! Press {space} on the blue ring to block!"},
+        "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
+                  unit("sid", "Scarecrow Sid", "scarecrow", "foe", "front", [178, 104], ["gl.pillow"], hp=20, level=1)],
+    }
+    fitted = lambda then, els: iff({"flag": "fitted.gl-magnet"}, then, els)
+    gear_page = {"menu": "party", "tab": "Gear", "wait": True}
+    S["tutGear"] = [
+        {"mood": "funny"},  # score cue (docs/godlee-score.md)
+        hush("gear"),
+        say("dad", "Lee! You left this in the shed. A magnet head for your wrench!"),
+        {"add": {"have.gl-magnet": 1}}, toast("Got a magnet head"),
+        say("dad", "Let's fit it. Pick Gadget part, then the magnet head."),
+        gear_page,
+        fitted([], [say("dad", "It's still in your pocket! Have another go."), gear_page]),
+        fitted([
+            say("dad", "Now try it on Sid. Yes, I packed Sid. He's never been on a holiday."),
+            {"battle": "gl-tut-gear"},
+            say("dad", "It stuck! Steel's mostly iron, and magnets love iron. I knew that. I did."),
+        ], [say("dad", "No rush. It's in Menu, then Gear, any time.")]),
+        sett(**{"tut.gear": True}),
+        card("gear"),
+    ]
+    S["ferryDad"][:] = [iff({"stage": "g20", "not": "tut.gear"}, [run("tutGear")], list(S["ferryDad"]))]  # the egg is the next talk
+    G["objectives"]["g20?tut.gear"] = "Daddy has something to tell Lee. Talk to him again at the ferry rail."  # after "g20?glEgg", which wins once it's set
 
     # ---------------- Nan's ledger and the Kingdom page: the lighthouse, once Nan has her chair ----------------
     def after_chair(lst, i, st):
