@@ -62685,13 +62685,13 @@
          "then": [
           {
            "say": "gurgle-pearl",
-           "text": "\"That's her mum. Button's only three weeks old. He's still got his white fluff, he can hardly swim. He went in there after a fish, on the last big tide, and he hasn't come out.\""
+           "text": "\"That's her mum. Button's only three weeks old. He's still all foam, he can hardly swim. He went in there after a fish, on the last big tide, and he hasn't come out.\""
           }
          ],
          "else": [
           {
            "say": "gurgle-pearl",
-           "text": "\"That's her mum. Button's only three weeks old. He's still got his white fluff, he can hardly swim. All the seals have been singing at the sky ever since that star came down. I think he went after the light. He went in there on the last big tide, and he hasn't come out.\""
+           "text": "\"That's her mum. Button's only three weeks old. He's still all foam, he can hardly swim. All the seals have been singing at the sky ever since that star came down. I think he went after the light. He went in there on the last big tide, and he hasn't come out.\""
           }
          ]
         },
@@ -64228,7 +64228,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A furry little bat, upside down and fast asleep, with its wings wrapped round it like a blanket."
+     "text": "A furry little bat, dangling from the roof by a stalk and fast asleep, with its wings spread out behind it like a big purple flower."
     },
     {
      "say": "rhea",
@@ -64250,7 +64250,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A furry little bat, upside down and fast asleep, with its wings wrapped round it like a blanket."
+     "text": "A furry little bat, dangling from the roof by a stalk and fast asleep, with its wings spread out behind it like a big purple flower."
     },
     {
      "say": "rhea",
@@ -64272,7 +64272,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A furry little bat, upside down and fast asleep, with its wings wrapped round it like a blanket."
+     "text": "A furry little bat, dangling from the roof by a stalk and fast asleep, with its wings spread out behind it like a big purple flower."
     },
     {
      "say": "rhea",
@@ -89180,7 +89180,7 @@
       },
       {
        "say": "muddlewood-twig",
-       "text": "\"And old Bramblebeard, the badger who looks after the place, has been charging at everybody ever since. The postwoman. The miller. ME! He's known me since I was a brushstroke!\""
+       "text": "\"And old Bramblebeard, the mossback who looks after the place, has been charging at everybody ever since. The postwoman. The miller. ME! He's known me since I was a brushstroke!\""
       },
       {
        "say": "rhea",
@@ -89438,7 +89438,7 @@
    "talk": [
     {
      "say": "",
-     "text": "Five toes in a row, and long claws. The badger has dug an enormous hole, all on his own, and thrown out four tree roots and an old tin."
+     "text": "Five toes in a row, and long claws. The mossback has dug an enormous hole, all on his own, and thrown out four tree roots and an old tin."
     },
     {
      "say": "rhea",
@@ -92018,7 +92018,7 @@
       },
       {
        "say": "",
-       "text": "An enormous old badger fills the path from side to side. There's moss on his back, and a toadstool, and he's glaring straight at a tree."
+       "text": "An enormous old mossback fills the path from side to side. There are ferns on his back, and three toadstools, and he's glaring straight at a tree."
       },
       {
        "say": "rhea",
@@ -92072,7 +92072,7 @@
       },
       {
        "say": "",
-       "text": "An enormous old badger fills the path from side to side. There's moss on his back, and a toadstool, and he's glaring straight at a tree."
+       "text": "An enormous old mossback fills the path from side to side. There are ferns on his back, and three toadstools, and he's glaring straight at a tree."
       },
       {
        "say": "rhea",
@@ -92237,7 +92237,7 @@
           },
           {
            "say": "",
-           "text": "The ground shakes. The old badger thunders off to where the noise was, skids, and stands guard over a log."
+           "text": "The ground shakes. The old mossback thunders off to where the noise was, skids, and stands guard over a log."
           },
           {
            "say": "rhea",
@@ -92316,7 +92316,7 @@
           },
           {
            "say": "",
-           "text": "The ground shakes. The old badger thunders off to where the noise was, skids, and stands guard over a log."
+           "text": "The ground shakes. The old mossback thunders off to where the noise was, skids, and stands guard over a log."
           },
           {
            "say": "rhea",
@@ -92395,7 +92395,7 @@
           },
           {
            "say": "",
-           "text": "The ground shakes. The old badger thunders off to where the noise was, skids, and stands guard over a log."
+           "text": "The ground shakes. The old mossback thunders off to where the noise was, skids, and stands guard over a log."
           },
           {
            "say": "rhea",
@@ -121646,7 +121646,7 @@
     },
     {
      "say": "",
-     "text": "It waits. It tips its great woolly head, and listens. Nothing comes back."
+     "text": "It waits. It tips its great cloudy head, and listens. Nothing comes back."
     },
     {
      "say": "",
@@ -123705,7 +123705,7 @@
     },
     {
      "say": "",
-     "text": "An enormous old badger is standing guard across the path on the left. He's glaring straight at a bush."
+     "text": "An enormous old mossback is standing guard across the path on the left. He's glaring straight at a bush."
     },
     {
      "say": "rhea",
@@ -144546,7 +144546,7 @@
    },
    {
     "say": "",
-    "text": "The bars slide up into the roof. And out from behind them comes a small white furry face, wriggling like mad."
+    "text": "The bars slide up into the roof. And out from behind them comes a small round white face, mostly eyes, wriggling like mad."
    },
    {
     "say": "rhea",
@@ -144913,7 +144913,7 @@
    },
    {
     "say": "",
-    "text": "It comes back from every wall at once, warm and huge, and it goes right down into Lee's socks. Thrum's ears come up. His whole face changes."
+    "text": "It comes back from every wall at once, warm and huge, and it goes right down into Lee's socks. Thrum's horns come up. His whole face changes."
    },
    {
     "say": "rhea",
@@ -148798,7 +148798,7 @@
    },
    {
     "say": "",
-    "text": "The old badger sits down in the leaves with a bump. His sides are heaving."
+    "text": "The old mossback sits down in the leaves with a bump. His sides are heaving."
    },
    {
     "say": "muddlewood-badger",
