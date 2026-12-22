@@ -232,10 +232,12 @@
   "gurgle-prof2": "Professor Plunge",
   "gurgle-prof3": "Professor Plunge",
   "gurgle-wick": "A very small lamp crab",
+  "gurgle-wick2": "A very small lamp crab",
   "gurgle-prof4": "Professor Plunge",
   "gurgle-clonk": "Old Clonk",
   "gurgle-clonk2": "Old Clonk",
   "gurgle-pup": "Button",
+  "gurgle-clonk3": "Old Clonk",
   "gurgle-prof5": "Professor Plunge",
   "plunge": "Professor Plunge",
   "gurgle-prof6": "Professor Plunge",
@@ -7218,8 +7220,77 @@
          "text": "\"Lee! Over here, lad. You've got good ears. Do an old man a favour.\""
         },
         {
-         "say": "fisher",
-         "text": "\"It's the seals. They've not been right since that star came down. Singing at the sky half the night, all nineteen of them.\""
+         "if": {
+          "stage": [
+           "g12",
+           "g13",
+           "g20",
+           "g21",
+           "g22",
+           "g23",
+           "g24",
+           "g25",
+           "g26",
+           "g27",
+           "g29",
+           "g30",
+           "g31",
+           "g32",
+           "g33",
+           "g34",
+           "g35",
+           "g36",
+           "g40",
+           "g41",
+           "g43",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g64",
+           "g65",
+           "g67",
+           "g69",
+           "g70",
+           "g72",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g85",
+           "g89",
+           "g90",
+           "g91",
+           "g93",
+           "g95",
+           "g99",
+           "g100",
+           "g103",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "fisher",
+           "text": "\"It's the seals. They've not been right for days. Singing at the rocks half the night, all nineteen of them.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "fisher",
+           "text": "\"It's the seals. They've not been right since that star came down. Singing at the sky half the night, all nineteen of them.\""
+          }
+         ]
         },
         {
          "say": "fisher",
@@ -14834,6 +14905,25 @@
       },
       {
        "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-shore1"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-shore1": true
+         }
+        },
+        {
+         "look": {
+          "x": 27,
+          "y": 12,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ],
      "else": [
@@ -14844,6 +14934,25 @@
       },
       {
        "toast": "Glug, glug, GURGLE. The water is coming up!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-shore1"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-shore1": true
+         }
+        },
+        {
+         "look": {
+          "x": 27,
+          "y": 12,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ]
     }
@@ -15079,7 +15188,7 @@
          "then": [
           {
            "say": "gurgle-pearl",
-           "text": "\"Salt says no lamps on the beach after dark, in case they see us. I still count the seals every night. I do it by feel. Nineteen. All here.\""
+           "text": "\"Salt says no lamps on the beach after dark, in case they see us. I still count the seals every night. I do it by feel. There should be nineteen.\""
           }
          ],
          "else": [
@@ -15267,7 +15376,7 @@
            "then": [
             {
              "say": "gurgle-pearl",
-             "text": "\"Salt says no lamps on the beach after dark, in case they see us. I still count the seals every night. I do it by feel. Nineteen. All here.\""
+             "text": "\"Salt says no lamps on the beach after dark, in case they see us. I still count the seals every night. I do it by feel. There should be nineteen.\""
             }
            ],
            "else": [
@@ -15457,7 +15566,7 @@
            "then": [
             {
              "say": "gurgle-pearl",
-             "text": "\"Salt says no lamps on the beach after dark, in case they see us. I still count the seals every night. I do it by feel. Nineteen. All here.\""
+             "text": "\"Salt says no lamps on the beach after dark, in case they see us. I still count the seals every night. I do it by feel. There should be nineteen.\""
             }
            ],
            "else": [
@@ -15590,16 +15699,154 @@
          ]
         },
         {
-         "say": "gurgle-pearl",
-         "text": "\"You're Lee! You're the one with the rocket! Listen. No, really listen. Can you hear it?\""
+         "if": {
+          "stage": [
+           "g12",
+           "g13",
+           "g20",
+           "g21",
+           "g22",
+           "g23",
+           "g24",
+           "g25",
+           "g26",
+           "g27",
+           "g29",
+           "g30",
+           "g31",
+           "g32",
+           "g33",
+           "g34",
+           "g35",
+           "g36",
+           "g40",
+           "g41",
+           "g43",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g64",
+           "g65",
+           "g67",
+           "g69",
+           "g70",
+           "g72",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g85",
+           "g89",
+           "g90",
+           "g91",
+           "g93",
+           "g95",
+           "g99",
+           "g100",
+           "g103",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "gurgle-pearl",
+           "text": "\"Lee! I hoped it would be you. Listen. No, really listen. Can you hear it?\""
+          }
+         ],
+         "else": [
+          {
+           "say": "gurgle-pearl",
+           "text": "\"You're Lee! You're the one with the rocket! Listen. No, really listen. Can you hear it?\""
+          }
+         ]
         },
         {
          "say": "",
          "text": "From the rocks across the gully comes a long, sad call. A grey seal lies at the edge of the sea, staring at a cave in the cliff."
         },
         {
-         "say": "gurgle-pearl",
-         "text": "\"That's her mum. Button's only three weeks old. He's still got his white fluff, he can hardly swim. All the seals have been singing at the sky ever since that star came down. I think he went after the light. He went in there on the last big tide, and he hasn't come out.\""
+         "if": {
+          "stage": [
+           "g12",
+           "g13",
+           "g20",
+           "g21",
+           "g22",
+           "g23",
+           "g24",
+           "g25",
+           "g26",
+           "g27",
+           "g29",
+           "g30",
+           "g31",
+           "g32",
+           "g33",
+           "g34",
+           "g35",
+           "g36",
+           "g40",
+           "g41",
+           "g43",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g64",
+           "g65",
+           "g67",
+           "g69",
+           "g70",
+           "g72",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g85",
+           "g89",
+           "g90",
+           "g91",
+           "g93",
+           "g95",
+           "g99",
+           "g100",
+           "g103",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "gurgle-pearl",
+           "text": "\"That's her mum. Button's only three weeks old. He's still got his white fluff, he can hardly swim. He went in there after a fish, on the last big tide, and he hasn't come out.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "gurgle-pearl",
+           "text": "\"That's her mum. Button's only three weeks old. He's still got his white fluff, he can hardly swim. All the seals have been singing at the sky ever since that star came down. I think he went after the light. He went in there on the last big tide, and he hasn't come out.\""
+          }
+         ]
         },
         {
          "say": "rhea",
@@ -16050,17 +16297,117 @@
   {
    "id": "gurgle-button2",
    "map": "gl-gg-shore",
-   "x": 34,
+   "x": 33,
    "y": 16,
    "look": "gg-pup",
    "talk": [
     {
-     "say": "",
-     "text": "Button rolls onto his back and sneezes."
-    },
-    {
-     "say": "rhea",
-     "text": "\"He'll lose the white fluff soon and get a proper waterproof coat. Then there'll be no stopping him.\""
+     "if": {
+      "not": "gurgle.present"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Button looks at Lee. He looks at the sea. He has had an idea."
+      },
+      {
+       "ride": {
+        "who": "gurgle-button2",
+        "path": [
+         [
+          33,
+          16
+         ],
+         [
+          33,
+          18
+         ],
+         [
+          37,
+          19
+         ],
+         [
+          39,
+          18
+         ],
+         [
+          36,
+          18
+         ],
+         [
+          33,
+          16
+         ]
+        ],
+        "solo": true,
+        "float": true
+       }
+      },
+      {
+       "say": "",
+       "text": "He comes back with a present in his mouth, and drops it on Lee's boot. It's a honey salve. It has been slightly chewed."
+      },
+      {
+       "say": "rhea",
+       "text": "\"For me? Thank you, Button!\""
+      },
+      {
+       "add": {
+        "have.salve": 1
+       }
+      },
+      {
+       "set": {
+        "gurgle.present": true
+       }
+      },
+      {
+       "toast": "Found: a honey salve"
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Button rolls onto his back and sneezes. Then he's off again. He wants Lee to watch."
+      },
+      {
+       "ride": {
+        "who": "gurgle-button2",
+        "path": [
+         [
+          33,
+          16
+         ],
+         [
+          34,
+          18
+         ],
+         [
+          38,
+          19
+         ],
+         [
+          35,
+          20
+         ],
+         [
+          32,
+          18
+         ],
+         [
+          33,
+          16
+         ]
+        ],
+        "solo": true,
+        "float": true
+       }
+      },
+      {
+       "say": "rhea",
+       "text": "\"He'll lose the white fluff soon and get a proper waterproof coat. Then there'll be no stopping him.\""
+      }
+     ]
     }
    ],
    "when": {
@@ -16089,6 +16436,25 @@
       },
       {
        "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-gullet1"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-gullet1": true
+         }
+        },
+        {
+         "look": {
+          "x": 10,
+          "y": 27,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ],
      "else": [
@@ -16099,6 +16465,25 @@
       },
       {
        "toast": "Glug, glug, GURGLE. The water is coming up!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-gullet1"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-gullet1": true
+         }
+        },
+        {
+         "look": {
+          "x": 10,
+          "y": 27,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ]
     }
@@ -16126,6 +16511,25 @@
       },
       {
        "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-gullet2"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-gullet2": true
+         }
+        },
+        {
+         "look": {
+          "x": 32,
+          "y": 18,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ],
      "else": [
@@ -16136,6 +16540,25 @@
       },
       {
        "toast": "Glug, glug, GURGLE. The water is coming up!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-gullet2"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-gullet2": true
+         }
+        },
+        {
+         "look": {
+          "x": 32,
+          "y": 18,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ]
     }
@@ -16754,6 +17177,25 @@
           },
           {
            "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+          },
+          {
+           "if": {
+            "not": "gurgle.saw.w-lake1"
+           },
+           "then": [
+            {
+             "set": {
+              "gurgle.saw.w-lake1": true
+             }
+            },
+            {
+             "look": {
+              "x": 24,
+              "y": 17,
+              "secs": 1.9
+             }
+            }
+           ]
           }
          ]
         },
@@ -16767,6 +17209,25 @@
           },
           {
            "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+          },
+          {
+           "if": {
+            "not": "gurgle.saw.w-lake1"
+           },
+           "then": [
+            {
+             "set": {
+              "gurgle.saw.w-lake1": true
+             }
+            },
+            {
+             "look": {
+              "x": 24,
+              "y": 17,
+              "secs": 1.9
+             }
+            }
+           ]
           }
          ]
         },
@@ -16798,6 +17259,25 @@
             },
             {
              "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+            },
+            {
+             "if": {
+              "not": "gurgle.saw.w-lake1"
+             },
+             "then": [
+              {
+               "set": {
+                "gurgle.saw.w-lake1": true
+               }
+              },
+              {
+               "look": {
+                "x": 24,
+                "y": 17,
+                "secs": 1.9
+               }
+              }
+             ]
             }
            ]
           },
@@ -16811,6 +17291,25 @@
             },
             {
              "toast": "Glug, glug, GURGLE. The water is coming up!"
+            },
+            {
+             "if": {
+              "not": "gurgle.saw.w-lake1"
+             },
+             "then": [
+              {
+               "set": {
+                "gurgle.saw.w-lake1": true
+               }
+              },
+              {
+               "look": {
+                "x": 24,
+                "y": 17,
+                "secs": 1.9
+               }
+              }
+             ]
             }
            ]
           },
@@ -16835,6 +17334,25 @@
             },
             {
              "toast": "Glug, glug, GURGLE. The water is coming up!"
+            },
+            {
+             "if": {
+              "not": "gurgle.saw.w-lake1"
+             },
+             "then": [
+              {
+               "set": {
+                "gurgle.saw.w-lake1": true
+               }
+              },
+              {
+               "look": {
+                "x": 24,
+                "y": 17,
+                "secs": 1.9
+               }
+              }
+             ]
             }
            ]
           },
@@ -16848,6 +17366,25 @@
             },
             {
              "toast": "Glug, glug, GURGLE. The water is coming up!"
+            },
+            {
+             "if": {
+              "not": "gurgle.saw.w-lake1"
+             },
+             "then": [
+              {
+               "set": {
+                "gurgle.saw.w-lake1": true
+               }
+              },
+              {
+               "look": {
+                "x": 24,
+                "y": 17,
+                "secs": 1.9
+               }
+              }
+             ]
             }
            ]
           },
@@ -17460,6 +17997,25 @@
       },
       {
        "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-grotto"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-grotto": true
+         }
+        },
+        {
+         "look": {
+          "x": 15,
+          "y": 23,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ],
      "else": [
@@ -17470,6 +18026,25 @@
       },
       {
        "toast": "Glug, glug, GURGLE. The water is coming up!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-grotto"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-grotto": true
+         }
+        },
+        {
+         "look": {
+          "x": 15,
+          "y": 23,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ]
     }
@@ -17707,7 +18282,7 @@
    "id": "gurgle-glow",
    "map": "gl-gg-grotto",
    "x": 5,
-   "y": 17,
+   "y": 15,
    "look": "glint",
    "talk": [
     {
@@ -17835,18 +18410,31 @@
    "map": "gl-gg-grotto",
    "x": 35,
    "y": 9,
-   "look": "gl-lampcrab",
+   "look": "gg-wick",
    "talk": [
     {
-     "if": {
-      "flag": "gurgle.wickwaits"
-     },
-     "then": [
+     "say": "",
+     "text": "A very small crab in a very small lantern. Its light has gone out. It taps the glass with one claw, sadly."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Hold still, little one.\""
+    },
+    {
+     "say": "",
+     "text": "Lee opens the tiny door, trims the wick, and lights it from his own lamp. The crab's whole face glows."
+    },
+    {
+     "set": {
+      "gurgle.wicklit": true
+     }
+    },
+    {
+     "choose": "It won't stop looking at him.",
+     "options": [
       {
-       "if": {
-        "flag": "glKind"
-       },
-       "then": [
+       "label": "Hold out a hand",
+       "do": [
         {
          "say": "",
          "text": "\"The tiny crab climbs onto Lee's boot, and holds on tight.\""
@@ -17890,30 +18478,49 @@
           }
          ]
         }
-       ],
-       "else": [
+       ]
+      },
+      {
+       "label": "Wave goodbye",
+       "do": [
         {
          "say": "",
-         "text": "The little crab blinks its lantern twice. It's still waiting."
+         "text": "The crab waves back, with great feeling. It'll be here if he changes his mind."
         }
        ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": [
+     "gurgle.wick",
+     "gurgle.wicklit"
+    ]
+   },
+   "name": "A very small lamp crab"
+  },
+  {
+   "id": "gurgle-wick2",
+   "map": "gl-gg-grotto",
+   "x": 35,
+   "y": 9,
+   "look": "gg-wicklit",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.wickwaits",
+      "not": "glKind"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The little crab blinks its lantern twice. It's still waiting."
       }
      ],
      "else": [
       {
-       "say": "",
-       "text": "A very small crab in a very small lantern. Its light has gone out. It taps the glass with one claw, sadly."
-      },
-      {
-       "say": "rhea",
-       "text": "\"Hold still, little one.\""
-      },
-      {
-       "say": "",
-       "text": "Lee opens the tiny door, trims the wick, and lights it from his own lamp. The crab's whole face glows."
-      },
-      {
-       "choose": "It won't stop looking at him.",
+       "choose": "The tiny lantern shines up at him.",
        "options": [
         {
          "label": "Hold out a hand",
@@ -17964,11 +18571,11 @@
          ]
         },
         {
-         "label": "Wave goodbye",
+         "label": "Not today",
          "do": [
           {
            "say": "",
-           "text": "The crab waves back, with great feeling. It'll be here if he changes his mind."
+           "text": "The crab nods, very seriously, and goes on glowing."
           }
          ]
         }
@@ -17978,6 +18585,7 @@
     }
    ],
    "when": {
+    "flag": "gurgle.wicklit",
     "not": "gurgle.wick"
    },
    "name": "A very small lamp crab"
@@ -18035,6 +18643,25 @@
       },
       {
        "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-store"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-store": true
+         }
+        },
+        {
+         "look": {
+          "x": 16,
+          "y": 15,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ],
      "else": [
@@ -18045,6 +18672,25 @@
       },
       {
        "toast": "Glug, glug, GURGLE. The water is coming up!"
+      },
+      {
+       "if": {
+        "not": "gurgle.saw.w-store"
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.saw.w-store": true
+         }
+        },
+        {
+         "look": {
+          "x": 16,
+          "y": 15,
+          "secs": 1.9
+         }
+        }
+       ]
       }
      ]
     }
@@ -18341,6 +18987,25 @@
             },
             {
              "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+            },
+            {
+             "if": {
+              "not": "gurgle.saw.w-clock"
+             },
+             "then": [
+              {
+               "set": {
+                "gurgle.saw.w-clock": true
+               }
+              },
+              {
+               "look": {
+                "x": 23,
+                "y": 17,
+                "secs": 1.9
+               }
+              }
+             ]
             }
            ]
           },
@@ -18354,6 +19019,25 @@
             },
             {
              "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+            },
+            {
+             "if": {
+              "not": "gurgle.saw.w-clock"
+             },
+             "then": [
+              {
+               "set": {
+                "gurgle.saw.w-clock": true
+               }
+              },
+              {
+               "look": {
+                "x": 23,
+                "y": 17,
+                "secs": 1.9
+               }
+              }
+             ]
             }
            ]
           },
@@ -18385,6 +19069,25 @@
               },
               {
                "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+              },
+              {
+               "if": {
+                "not": "gurgle.saw.w-clock"
+               },
+               "then": [
+                {
+                 "set": {
+                  "gurgle.saw.w-clock": true
+                 }
+                },
+                {
+                 "look": {
+                  "x": 23,
+                  "y": 17,
+                  "secs": 1.9
+                 }
+                }
+               ]
               }
              ]
             },
@@ -18398,6 +19101,25 @@
               },
               {
                "toast": "Glug, glug, GURGLE. The water is coming up!"
+              },
+              {
+               "if": {
+                "not": "gurgle.saw.w-clock"
+               },
+               "then": [
+                {
+                 "set": {
+                  "gurgle.saw.w-clock": true
+                 }
+                },
+                {
+                 "look": {
+                  "x": 23,
+                  "y": 17,
+                  "secs": 1.9
+                 }
+                }
+               ]
               }
              ]
             },
@@ -18422,6 +19144,25 @@
               },
               {
                "toast": "Glug, glug, GURGLE. The water is coming up!"
+              },
+              {
+               "if": {
+                "not": "gurgle.saw.w-clock"
+               },
+               "then": [
+                {
+                 "set": {
+                  "gurgle.saw.w-clock": true
+                 }
+                },
+                {
+                 "look": {
+                  "x": 23,
+                  "y": 17,
+                  "secs": 1.9
+                 }
+                }
+               ]
               }
              ]
             },
@@ -18435,6 +19176,25 @@
               },
               {
                "toast": "Glug, glug, GURGLE. The water is coming up!"
+              },
+              {
+               "if": {
+                "not": "gurgle.saw.w-clock"
+               },
+               "then": [
+                {
+                 "set": {
+                  "gurgle.saw.w-clock": true
+                 }
+                },
+                {
+                 "look": {
+                  "x": 23,
+                  "y": 17,
+                  "secs": 1.9
+                 }
+                }
+               ]
               }
              ]
             },
@@ -18674,7 +19434,7 @@
     }
    ],
    "when": {
-    "not": "gurgle.housed"
+    "not": "gurgle.popped"
    },
    "name": "Old Clonk"
   },
@@ -18704,7 +19464,7 @@
    "map": "gl-gg-clock",
    "x": 29,
    "y": 20,
-   "look": "glint",
+   "look": "gg-pot",
    "talk": [
     {
      "say": "",
@@ -18733,7 +19493,7 @@
     }
    ],
    "when": {
-    "not": "gurgle.housed"
+    "not": "gurgle.popped"
    },
    "name": "A soap-boiler's copper"
   },
@@ -18750,9 +19510,27 @@
     }
    ],
    "when": {
-    "not": "gurgle.housed"
+    "not": "gurgle.swum"
    },
    "name": "Button"
+  },
+  {
+   "id": "gurgle-clonk3",
+   "map": "gl-gg-clock",
+   "x": 22,
+   "y": 17,
+   "look": "gg-clonk2",
+   "talk": [
+    {
+     "say": "",
+     "text": "CLINK!"
+    }
+   ],
+   "when": {
+    "flag": "gurgle.popped",
+    "not": "gurgle.housed"
+   },
+   "name": "Old Clonk"
   },
   {
    "id": "gurgle-bars",
@@ -18835,6 +19613,7 @@
       {
        "set": {
         "gurgle.rush": true,
+        "gurgle.wave": true,
         "gg.tide": 0
        }
       },
@@ -18923,7 +19702,7 @@
      "then": [
       {
        "say": "plunge",
-       "text": "\"A lighthouse, you say? Those grey ships take the light out of places, and I have spent my whole life carrying one into dark holes. You need me, dear boy, and I need somewhere with a cellar. I'm yours!\""
+       "text": "\"A lighthouse, you say? Those grey ships took the light out of places, and I have spent my whole life carrying one into dark holes. You need me, dear boy, and I need somewhere with a cellar. I'm yours!\""
       },
       {
        "set": {
@@ -39163,7 +39942,7 @@
    "do": [
     {
      "if": {
-      "not": "gurgle.rush"
+      "not": "gurgle.wave"
      },
      "then": [
       {
@@ -39193,7 +39972,7 @@
    "do": [
     {
      "if": {
-      "not": "gurgle.rush"
+      "not": "gurgle.wave"
      },
      "then": [
       {
@@ -39223,7 +40002,8 @@
    "do": [
     {
      "set": {
-      "gurgle.out": true
+      "gurgle.out": true,
+      "gurgle.wave": false
      }
     },
     {
@@ -39245,7 +40025,8 @@
    "do": [
     {
      "set": {
-      "gurgle.out": true
+      "gurgle.out": true,
+      "gurgle.wave": false
      }
     },
     {
@@ -39257,6 +40038,44 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-gg-clock",
+   "at": [
+    39,
+    20
+   ],
+   "do": [
+    {
+     "hop": {
+      "x": 39,
+      "y": 23
+     }
+    }
+   ],
+   "when": {
+    "flag": "gurgle.rush",
+    "not": "gurgle.out"
+   }
+  },
+  {
+   "map": "gl-gg-clock",
+   "at": [
+    40,
+    20
+   ],
+   "do": [
+    {
+     "hop": {
+      "x": 39,
+      "y": 23
+     }
+    }
+   ],
+   "when": {
+    "flag": "gurgle.rush",
+    "not": "gurgle.out"
+   }
   },
   {
    "map": "gl-hs-halt",
@@ -41030,10 +41849,10 @@
   {
    "map": "gl-gg-clock",
    "area": [
-    18,
-    22,
-    26,
-    27
+    12,
+    19,
+    32,
+    24
    ],
    "when": {
     "not": "gurgle.clonkmet"
@@ -41043,8 +41862,22 @@
      "mood": "mystery"
     },
     {
+     "look": {
+      "x": 21,
+      "y": 9,
+      "stay": true
+     }
+    },
+    {
      "say": "",
      "text": "The biggest cave of all. A great brass clock fills the far wall, silent, with a hole in its face."
+    },
+    {
+     "look": {
+      "x": 22,
+      "y": 16,
+      "stay": true
+     }
     },
     {
      "say": "",
@@ -41066,12 +41899,26 @@
      "text": "\"That must be Nettie's crab. Old Clonk. He's been guarding this place for a hundred years.\""
     },
     {
+     "look": {
+      "x": 8,
+      "y": 11,
+      "stay": true
+     }
+    },
+    {
      "say": "",
-     "text": "Behind him, through a gap in the rock, something small and white sneezes."
+     "text": "Behind some bars, over on the far side, something small and white sneezes."
     },
     {
      "say": "rhea",
      "text": "\"BUTTON! He's in there! And Clonk's sitting right in front of the way out.\""
+    },
+    {
+     "look": {
+      "x": 22,
+      "y": 16,
+      "stay": true
+     }
     },
     {
      "say": "ash",
@@ -42418,6 +43265,63 @@
    "map": "gl-gg-clock",
    "when": {
     "flag": "gurgle.rush",
+    "not": [
+     "gurgle.out",
+     "gurgle.washed"
+    ]
+   },
+   "kind": "flood",
+   "sources": [
+    [
+     39,
+     7
+    ],
+    [
+     40,
+     9
+    ]
+   ],
+   "spreadEvery": 0.19,
+   "spreadBy": 0,
+   "max": 0,
+   "on": "",
+   "burn": 0,
+   "wait": 2.1,
+   "heel": 6.5,
+   "fail": [
+    {
+     "say": "",
+     "text": "WHOOSH! The wave picks Lee and Charlee up, spins them round like socks in a wash, and puts them down again, very clean."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Pfff! Again! Come on, Charlee!\""
+    },
+    {
+     "set": {
+      "gurgle.washed": true
+     }
+    },
+    {
+     "fade": "Glug."
+    },
+    {
+     "goto": {
+      "map": "gl-gg-clock",
+      "x": 36,
+      "y": 11,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-clock",
+   "when": {
+    "flag": [
+     "gurgle.rush",
+     "gurgle.washed"
+    ],
     "not": "gurgle.out"
    },
    "kind": "flood",
@@ -42431,12 +43335,13 @@
      9
     ]
    ],
-   "spreadEvery": 0.36,
+   "spreadEvery": 0.22,
    "spreadBy": 0,
    "max": 0,
    "on": "",
    "burn": 0,
-   "wait": 5,
+   "wait": 3.5,
+   "heel": 0,
    "fail": [
     {
      "say": "",
@@ -42445,6 +43350,11 @@
     {
      "say": "rhea",
      "text": "\"Pfff! Again! Come on, Charlee!\""
+    },
+    {
+     "set": {
+      "gurgle.washed": true
+     }
     },
     {
      "fade": "Glug."
@@ -59332,12 +60242,48 @@
     "mood": "wonder"
    },
    {
+    "look": {
+     "x": 29,
+     "y": 19,
+     "stay": true
+    }
+   },
+   {
     "say": "",
-    "text": "The water rises. The great copper pot rocks, and lifts, and floats, light as a paper boat. It comes drifting round the pool, turning slowly, and bumps against the bell."
+    "text": "The water rises. The great copper pot rocks, and lifts, and floats, light as a paper boat."
+   },
+   {
+    "ride": {
+     "who": "gurgle-copper",
+     "path": [
+      [
+       29,
+       20
+      ],
+      [
+       27,
+       19
+      ],
+      [
+       25,
+       18
+      ],
+      [
+       24,
+       17
+      ]
+     ],
+     "solo": true,
+     "float": true
+    }
+   },
+   {
+    "say": "",
+    "text": "It bumps against the bell. Bong."
    },
    {
     "say": "rhea",
-    "text": "\"Even a heavy thing floats if it's hollow enough. The water pushes up as hard as the water it's shoved out of the way.\""
+    "text": "\"Even a heavy thing floats if it's hollow enough. The water pushes up as hard as the weight of the water it shoves out of the way.\""
    },
    {
     "say": "",
@@ -59351,6 +60297,11 @@
     "sfx": "clank"
    },
    {
+    "set": {
+     "gurgle.popped": true
+    }
+   },
+   {
     "say": "",
     "text": "And then he's in. He fits. He has room to spare. He turns all the way round, twice, just because he can."
    },
@@ -59360,7 +60311,7 @@
    },
    {
     "say": "",
-    "text": "Then he reaches out one enormous claw and taps the lamp in Lee's hand. Tink, tink, tink. And he taps his own copper chest."
+    "text": "Then he reaches out one enormous claw and points at the lamp in Lee's hand. Tink, tink, tink. And he taps his own copper chest."
    },
    {
     "say": "rhea",
@@ -59372,7 +60323,45 @@
    },
    {
     "say": "",
-    "text": "He shuffles to one side with a bow. And through the gap behind him, paddling like mad, comes a small white furry face."
+    "text": "He shuffles to one side with a bow."
+   },
+   {
+    "ride": {
+     "who": "gurgle-clonk3",
+     "path": [
+      [
+       22,
+       17
+      ],
+      [
+       24,
+       14
+      ],
+      [
+       27,
+       12
+      ]
+     ],
+     "solo": true,
+     "float": true
+    }
+   },
+   {
+    "set": {
+     "gurgle.housed": true,
+     "quest.gurgle.7": true
+    }
+   },
+   {
+    "look": {
+     "x": 8,
+     "y": 11,
+     "stay": true
+    }
+   },
+   {
+    "say": "",
+    "text": "The bars slide up into the roof. And out from behind them comes a small white furry face, wriggling like mad."
    },
    {
     "say": "rhea",
@@ -59383,18 +60372,57 @@
     "text": "\"Wuff wuff WUFF!\""
    },
    {
+    "ride": {
+     "who": "gurgle-pup",
+     "path": [
+      [
+       7,
+       11
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       17,
+       12
+      ],
+      [
+       20,
+       15
+      ],
+      [
+       25,
+       18
+      ],
+      [
+       31,
+       20
+      ]
+     ],
+     "solo": true,
+     "float": true
+    }
+   },
+   {
+    "set": {
+     "gurgle.swum": true
+    }
+   },
+   {
     "say": "",
-    "text": "Button swims three times round Charlee, sneezes on him, and shoots away down the deep channel toward the sea."
+    "text": "Flop, flop, flop, SPLASH. Button shoots away down the deep channel toward the sea."
+   },
+   {
+    "look": {
+     "x": 36,
+     "y": 11,
+     "stay": true
+    }
    },
    {
     "say": "",
     "text": "Behind the clock something goes ding. The iron gate on the right swings open."
-   },
-   {
-    "set": {
-     "gurgle.housed": true,
-     "quest.gurgle.7": true
-    }
    },
    {
     "toast": "The clock's own store is open. Go and see!"
@@ -59408,12 +60436,25 @@
     "mood": "tender"
    },
    {
+    "set": {
+     "gurgle.done": true,
+     "at.gurgle-pearl": "39,11"
+    }
+   },
+   {
     "say": "",
     "text": "The old stone door bursts open, and Lee, Charlee and the Professor come tumbling out into the daylight on a slosh of water and bubbles."
    },
    {
     "say": "gurgle-pearl",
     "text": "\"LEE! You're all right! You're... why do you smell of lavender?\""
+   },
+   {
+    "look": {
+     "x": 33,
+     "y": 16,
+     "stay": true
+    }
    },
    {
     "say": "",
@@ -59426,6 +60467,13 @@
    {
     "say": "",
     "text": "Nobody says anything for a while. Even Charlee sits down."
+   },
+   {
+    "look": {
+     "x": 40,
+     "y": 10,
+     "stay": true
+    }
    },
    {
     "mood": "home"
@@ -59457,7 +60505,6 @@
    },
    {
     "set": {
-     "gurgle.done": true,
      "quest.gurgle.end": true
     }
    },
@@ -59471,7 +60518,7 @@
     "then": [
      {
       "say": "plunge",
-      "text": "\"A lighthouse, you say? Those grey ships take the light out of places, and I have spent my whole life carrying one into dark holes. You need me, dear boy, and I need somewhere with a cellar. I'm yours!\""
+      "text": "\"A lighthouse, you say? Those grey ships took the light out of places, and I have spent my whole life carrying one into dark holes. You need me, dear boy, and I need somewhere with a cellar. I'm yours!\""
      },
      {
       "set": {

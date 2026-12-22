@@ -3,7 +3,7 @@
  "name": "Something in the wreck",
  "backdrop": "scree",
  "intro": [
-  "The wreck has lodgers.",
+  "The wreck has lodgers. Barnacle Bill has lived in it longest, and he butts.",
   "New idea: when their rings close, block just as they land and it hardly hurts."
  ],
  "won": "They wander off, grumbling",
@@ -71,13 +71,13 @@
     120
    ],
    "kith": true,
-   "name": "Big lamp crab",
-   "look": "gl-lampcrab",
+   "name": "Barnacle Bill",
+   "look": "gg-bigcrab",
    "skills": [
-    "nip",
-    "c.pinch"
+    "c.horns",
+    "c.shell"
    ],
-   "hp": 34,
+   "hp": 36,
    "level": 2
   }
  ]

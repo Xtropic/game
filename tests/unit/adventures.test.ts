@@ -222,8 +222,8 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
     const never = parts.actors.filter((a) => a.talk && !near.has(a.id) && !(A.apart ?? []).includes(a.id)).map((a) => a.id); if (_w.startsWith("years")) expect(never, "can't be walked up to").toEqual([]);
     expect([...new Set(hints)].slice(0, 5), "no goal line here").toEqual([]); // the goal line always says what to do next
   }, 120000);
-  it("a chasing flood reaches everywhere, but never faster than a walk", () => {
-    for (const h of story.hazards.filter((h) => mine(h.map) && h.kind === "flood")) { const map = new WorldMap(MAPS[h.map]); expect(distances(map, h.sources).size).toBeGreaterThan(50); expect(1 / h.spreadEvery).toBeLessThan(60 / 16); expect(h.wait).toBeGreaterThan(1); }
+  it("a chasing flood reaches everywhere, slower than a run but not than a stroll", () => {
+    for (const h of story.hazards.filter((h) => mine(h.map) && h.kind === "flood")) { const map = new WorldMap(MAPS[h.map]); expect(distances(map, h.sources).size).toBeGreaterThan(50); expect(1 / h.spreadEvery).toBeLessThan((104 / 16) * 0.85); expect(h.wait).toBeGreaterThan(2); }
   });
   it("every fight can be won early on with poor timing on Story, and with good timing on Normal", () => {
     const mineB = Object.values(battles).filter((b) => b.id.startsWith(`gl-adv-${A.id}-`)); expect(mineB.length).toBeGreaterThanOrEqual(8); expect(mineB.length).toBeLessThanOrEqual(12);

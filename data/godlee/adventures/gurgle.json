@@ -67,10 +67,12 @@
   "gurgle-prof2",
   "gurgle-prof3",
   "gurgle-wick",
+  "gurgle-wick2",
   "gurgle-prof4",
   "gurgle-clonk",
   "gurgle-clonk2",
   "gurgle-pup",
+  "gurgle-clonk3",
   "gurgle-prof5",
   "gurgle-prof6"
  ],
@@ -78,16 +80,31 @@
   "gl-harbour"
  ],
  "music": "gl-mystery",
+ "tunes": {
+  "gl-gg-shore": "gl-puddlebrook"
+ },
  "goal": "gurgle.done",
  "level": "gg.tide",
  "quiet": [
   "gurgle.wick",
   "gurgle.wickwaits",
   "gurgle.turned",
-  "gurgle.sent"
+  "gurgle.sent",
+  "gurgle.washed",
+  "gurgle.present",
+  "gurgle.saw.w-shore1",
+  "gurgle.saw.w-shore2",
+  "gurgle.saw.w-gullet1",
+  "gurgle.saw.w-gullet2",
+  "gurgle.saw.w-lake1",
+  "gurgle.saw.w-lake2",
+  "gurgle.saw.w-grotto",
+  "gurgle.saw.w-store",
+  "gurgle.saw.w-clock"
  ],
  "apart": [
-  "gurgle-pup"
+  "gurgle-pup",
+  "gurgle-clonk3"
  ],
  "first": {
   "stage": "g8",

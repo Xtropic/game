@@ -382,11 +382,11 @@ def people(figs, name="folk"):
     figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
     drawn here, crop=only the top share of it, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
     keeps a picture of their own for the join card and the battle line; or for something drawn here, how it stands there:
-    battle=dict(rig="beast", h=26, left=True))}."""
+    battle=dict(rig="beast", h=26, left=True)); fights=True if it is only ever seen in a fight}."""
     P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; D = f"{P}/{pe['dir']}"; rp = D + pe["rig"]; rig = json.load(open(rp)); pics = {}
     for look, o in figs.items():
         old = pe["figs"].get(o.get("of")); f = look + ".webp"; entry = {k: v for k, v in (old or {}).items() if k != "r"}
-        if o.get("made"): im = made(o["made"]); entry = dict(h=o["h"], still=True)
+        if o.get("made"): im = made(o["made"]); entry = dict(h=o.get("h", 1), still=True)
         else:
             im = Image.open(os.path.expanduser(o["src"]) if o.get("src") else D + old["file"]).convert("RGBA")
             if old and old.get("r"): x, y, w, h = old["r"]; im = im.crop((x, y, x + w, y + h))
@@ -403,8 +403,11 @@ def people(figs, name="folk"):
         if o.get("still"): entry["still"] = True
         legs = rig.get(o["of"] if old.get("r") else old["file"]) if old else None
         if o.get("battle"):  # a recruit fights in the same clothes
-            bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); im.save(D + f, quality=88, method=4); im.save(f"{bf}/{f}", quality=88, method=4)
+            bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json"))
+            if not o.get("fights"): im.save(D + f, quality=88, method=4)
+            im.save(f"{bf}/{f}", quality=88, method=4)
             bi[look] = {**(o["battle"] if isinstance(o["battle"], dict) else bi.get(o.get("of"), {"rig": "person", "h": 54})), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
+            if o.get("fights"): continue  # only ever seen in a fight: no map picture
             if legs: rig[f] = legs
         else:
             pics[look] = im; entry["file"] = name + "-folk.webp"

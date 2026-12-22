@@ -17,7 +17,8 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   /** The way to a tile (or to a tile beside it), round walls, water and people, never across a door or a step that would set something off. */
   const route = (x, y, beside) => page.evaluate(([x, y, beside]) => {
     const s = window.__lull.scene(), m = s.map, W = m.width, id = (a, b) => b * W + a, [fx, fy] = s.feetTile(), full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y))), w = s.where();
-    const goes = new Set(s.story.steps.filter((t) => t.map === w.map && !JSON.stringify(t.do).startsWith('[{"set"')).map((t) => id(...t.at)));
+    const f = w.flags, all = (v) => (v === undefined ? [] : [v].flat()), on = (c) => !c || (all(c.flag).every((k) => f[k]) && !all(c.not).some((k) => f[k]) && Object.entries(c.atLeast ?? {}).every(([k, v]) => Number(f[k] ?? 0) >= v) && Object.entries(c.below ?? {}).every(([k, v]) => Number(f[k] ?? 0) < v));
+    const goes = new Set(s.story.steps.filter((t) => t.map === w.map && on(t.when) && !JSON.stringify(t.do).startsWith('[{"set"')).map((t) => id(...t.at)));
     const ok = (a, b) => !m.solidAt(a, b) && !full.has(id(a, b)), goal = new Set((beside ? [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].filter(([a, b]) => !goes.has(id(a, b))) : [[x, y]]).filter(([a, b]) => ok(a, b)).map(([a, b]) => id(a, b)));
     const from = new Map([[id(fx, fy), -1]]), todo = [[fx, fy]];
     for (let i = 0; i < todo.length; i++) {
@@ -50,6 +51,8 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
       await frame(2); await page.keyboard.down("Shift"); let i = 0, stop = false, last = "";
       while (i < path.length - 1 && !stop) {
         const dx = path[i + 1][0] - path[i][0], dy = path[i + 1][1] - path[i][1]; let j = i + 1; while (j + 1 < path.length && path[j + 1][0] - path[j][0] === dx && path[j + 1][1] - path[j][1] === dy) j++;
+        const off = await page.evaluate(([x, y, dx]) => { const p = window.__lull.scene().player; return dx ? p.y - (y * 16 - 2) : p.x - (x * 16 + 2); }, [path[i][0], path[i][1], dx]);
+        if (Math.abs(off) > 3) { const d = -Math.sign(off); await leg(KEY[dx ? `0,${d}` : `${d},0`], path[i][0], path[i][1], dx ? 0 : d, dx ? d : 0); } // into the middle of the path first
         const what = await leg(KEY[`${dx},${dy}`], path[j][0], path[j][1], dx, dy); walked += j - i; last = what; if (what !== "there") stop = true; i = j;
       }
       await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
@@ -61,10 +64,15 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   /** Turns to face a tile next to Lee. */
   const face = async (x, y) => { const s = await state(), dx = Math.sign(x - s.tile[0]), dy = Math.sign(y - s.tile[1]); const k = KEY[dx && dy ? `${dx},0` : `${dx},${dy}`]; await page.keyboard.down(k); await frame(2); await page.keyboard.up(k); await frame(); /* held for two frames, as a thumb would: a tap can be over before the game looks */ };
   /** Walks up to somebody or something, turns to it and presses the button. */
+  const sum = () => page.evaluate(() => JSON.stringify(Object.entries(window.__lull.game.flags).filter(([k]) => !/^(guide|learned|tip)\./.test(k))));
   const use = async (name) => {
     const at = await actor(name); if (!at) { const s = await state(); fail(`${name} isn't here (${s.map})`); throw new Error(`no ${name}`); }
     const s = await to(at[0], at[1], true); if (s.choosing || s.top !== "explore") return s;
-    await face(...at); await tap("Enter"); return p.read();
+    for (let i = 0; i < 3; i++) { // a "New" card can come up first and take the button: then he presses it again
+      const was = await sum(); await p.read(); await face(...at); await tap("Enter"); await frame(2); const n = await state();
+      if (n.top !== "guide" && (n.dialog || n.choosing || n.busy || n.top !== "explore" || (await sum()) !== was || !(await actor(name)) || i === 2)) return p.read();
+    }
+    return p.read();
   };
   /** Uses a wheel and, if it has three settings, picks one. */
   const wheel = async (name, want) => { const s = await use(name); if (s.choosing) await p.choose(want); await p.read(); await frame(3); return flags(); };

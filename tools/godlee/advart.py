@@ -61,6 +61,13 @@ def cave(im, raw, art, A, PX, rock, turf=None):
         w = cover(art["wet"]); m = np.clip(w * 5, 0, 1)[..., None]; deep = np.clip(near(w > 0) / 2.5, 0, 1)[..., None]
         bed = np.array(art.get("bed", (96, 104, 92)), np.float32) * (1 - .30 * deep) * (1 + .05 * grain[..., None] + .05 * big[..., None]); q = np.sin(X * .8 + Y * 5.4 + 1.3 * np.sin(X * .9 + big)) ; bed = bed * (1 + .07 * q[..., None])
         a = a * (1 - m * .82) + bed * m * .82; a *= 1 - .28 * np.exp(-(w / .05) ** 2)[..., None] * (w > -.2)[..., None]
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(lay)  # what the tide leaves behind: a few puddles, and ripples in the mud
+        for x0, y0, x1, y1 in art["wet"]:
+            for ty in range(y0, y1 + 1):
+                for tx in range(x0, x1 + 1):
+                    if r.random() > .075: continue
+                    px, py, z = (tx + A + .5) * PX, (ty + A + .5) * PX, PX * r.uniform(.22, .46); g.ellipse((px - z, py - z * .5, px + z, py + z * .5), fill=(96, 170, 186, 170), outline=(60, 70, 70, 120), width=2); g.arc((px - z * .7, py - z * .34, px + z * .4, py + z * .26), 190, 285, fill=(240, 252, 255, 220), width=max(2, PX // 30))
+        q = np.asarray(lay).astype(np.float32); a = a * (1 - q[..., 3:] / 255) + q[..., :3] * q[..., 3:] / 255
     for where, colour in art.get("slick", []):  # ice, wet leaves: smooth, with long shines across it
         w = cover(where); w = np.where(field(lambda x, y: raw[y][x] in ROCK) > 0, 0, w); m = (np.clip(w * 8, 0, 1) * .72)[..., None]; q = np.sin((X * .9 + Y * 1.5) + .5 * np.sin(X * .7 - Y * .4)); shine = (np.clip(1 - np.abs(q) * 7, 0, 1) * .55 + np.clip(1 - np.abs(np.sin((X * .9 + Y * 1.5) * .5 + 1.1)) * 13, 0, 1) * .4)[..., None]
         base = np.array(colour, np.float32) * (.94 + .03 * big[..., None]); a = a * (1 - m) + (base + (255 - base) * shine) * m; a = np.where((np.abs(w - .02) < .03)[..., None], a * .55 + 255 * .45, a)
@@ -146,17 +153,27 @@ def plate(im, d, k, _="1"):  # a stone slab that sinks when something heavy sits
 
 
 @thing(2, 2)
-def gate(im, d, k, col="5c626c"):
-    c = rgbof(col); q = ImageDraw.Draw(im)
+def gate(im, d, k, col="5c626c"):  # "...-plain": no lock
+    plain = col.endswith("-plain"); c = rgbof(col[:6]); q = ImageDraw.Draw(im)
     for x in (.12, .5, .88, 1.26, 1.64): shade(im, ((x - .05) * k, .05 * k, (x + .27) * k, 1.96 * k), c, lambda m: (m.rectangle((x * k, .26 * k, (x + .18) * k, 1.92 * k), fill=255), m.polygon(_p(k, (x - .02, .28), (x + .09, .06), (x + .2, .28)), fill=255)), .5, 1.35)
     for y in (.55, 1.45): shade(im, (0, (y - .05) * k, 2 * k, (y + .25) * k), c, lambda m: m.rectangle((.03 * k, y * k, 1.97 * k, (y + .17) * k), fill=255), .6, 1.3)
+    if plain: return
     shade(im, (.72 * k, .86 * k, 1.28 * k, 1.4 * k), BRASS, lambda m: m.rounded_rectangle((.78 * k, .92 * k, 1.22 * k, 1.34 * k), 18, fill=255)); q = ImageDraw.Draw(im); q.ellipse((.94 * k, 1.0 * k, 1.06 * k, 1.12 * k), fill=INK); q.rectangle((.975 * k, 1.08 * k, 1.025 * k, 1.24 * k), fill=INK)
 
 
-@thing(.8, 2.9)
-def gateside(im, d, k, _="1"):  # a gate across a passage that runs left to right, seen end on
-    for y in (.15, .6, 1.05, 1.5, 1.95, 2.4): shade(im, (.2 * k, y * k, .6 * k, (y + .42) * k), IRON, lambda m: m.rounded_rectangle((.27 * k, y * k, .53 * k, (y + .36) * k), 20, fill=255), .55, 1.35)
-    shade(im, (.3 * k, 0, .5 * k, 2.9 * k), IRON, lambda m: m.rectangle((.34 * k, .05 * k, .46 * k, 2.85 * k), fill=255), .5, 1.25)
+@thing(1.2, 3.6)
+def gateside(im, d, k, _="1"):  # a gate across a passage that runs left to right: iron bars from a stone post at one side to a stone post at the other
+    for y in (.75, 1.2, 1.65, 2.1, 2.55): shade(im, (.1 * k, y * k, 1.1 * k, (y + .5) * k), IRON, lambda m: m.polygon(_p(k, (.2, y), (1.0, y + .16), (1.0, y + .34), (.2, y + .18)), fill=255), .6, 1.35)
+    for x in (.28, .74): shade(im, (x * k - 6, .5 * k, (x + .2) * k, 3.2 * k), IRON, lambda m: m.rectangle((x * k, .55 * k, (x + .15) * k, 3.15 * k), fill=255), .55, 1.3)
+    for y in (.0, 2.75): shade(im, (0, y * k, 1.2 * k, (y + .85) * k), STONE, lambda m: m.rounded_rectangle((.06 * k, (y + .05) * k, 1.14 * k, (y + .8) * k), 26, fill=255), .6, 1.2); ImageDraw.Draw(im).line(_p(k, (.14, y + .3), (1.06, y + .3)), fill=(96, 90, 82), width=int(.03 * k))
+
+
+@thing(3.4, 2.9)
+def stonedoor(im, d, k, arg="shut"):  # an old stone doorway, shut tight, with a little moon carved over it. "open": the slab rolled back
+    shade(im, (.1 * k, .1 * k, 3.3 * k, 2.9 * k), (150, 138, 122), lambda m: (m.pieslice((.2 * k, .15 * k, 3.2 * k, 3.6 * k), 180, 360, fill=255), m.rectangle((.2 * k, 1.8 * k, 3.2 * k, 2.86 * k), fill=255)), .65, 1.2); shade(im, (.6 * k, .6 * k, 2.8 * k, 2.88 * k), (186, 174, 154), lambda m: (m.pieslice((.68 * k, .7 * k, 2.72 * k, 3.1 * k), 180, 360, fill=255), m.rectangle((.68 * k, 1.85 * k, 2.72 * k, 2.86 * k), fill=255)), .75, 1.12); q = ImageDraw.Draw(im)
+    q.line(_p(k, (1.7, 1.25), (1.7, 2.86)), fill=(96, 86, 74), width=int(.04 * k)); q.ellipse((1.5 * k, .3 * k, 1.9 * k, .7 * k), fill=(246, 226, 160), outline=INK, width=5); q.ellipse((1.62 * k, .27 * k, 1.96 * k, .63 * k), fill=(150, 138, 122))
+    if arg == "open": q.pieslice((.68 * k, .7 * k, 2.72 * k, 3.1 * k), 180, 360, fill=(26, 40, 44)); q.rectangle((.68 * k, 1.85 * k, 2.72 * k, 2.88 * k), fill=(26, 40, 44)); q.polygon(_p(k, (.68, 1.7), (1.0, 1.5), (1.0, 2.88), (.68, 2.88)), fill=(186, 174, 154), outline=INK); q.polygon(_p(k, (2.72, 1.7), (2.4, 1.5), (2.4, 2.88), (2.72, 2.88)), fill=(150, 140, 124), outline=INK); return
+    for a, b in (((.9, 2.0), (1.4, 2.0)), ((2.0, 2.3), (2.5, 2.3))): q.line(_p(k, a, b), fill=(140, 128, 110), width=int(.03 * k))
 
 
 @thing(1.1, 2)
@@ -198,9 +215,9 @@ def crystals(im, d, k, col="8fd8f0"):
 def glowthreads(im, d, k, col="7fe8e0"):  # the sticky threads cave glow-worms hang from the roof, with a little blue light at the top of each
     c = rgbof(col); r = np.random.default_rng(12); q = ImageDraw.Draw(im)
     for i in range(34):
-        x, y, n = r.uniform(.1, 3.9), r.uniform(.05, .5), r.uniform(.5, 1.7); q.line(_p(k, (x, y), (x, y + n)), fill=(*c, 70), width=4)
+        x, y, n = r.uniform(.1, 3.9), r.uniform(.2, .6), r.uniform(.5, 1.7); q.line(_p(k, (x, y), (x, y + n)), fill=(*c, 70), width=4)
         for j in range(int(n / .12)): z = .013 + .008 * (j % 3); q.ellipse(((x - z) * k, (y + j * .12) * k, (x + z) * k, (y + j * .12 + 2 * z) * k), fill=(*c, 150))
-    for i in range(46): x, y = r.uniform(.1, 3.9), r.uniform(.03, .55); _z = r.uniform(.022, .05); q.ellipse(((x - 2.2 * _z) * k, (y - 2.2 * _z) * k, (x + 2.2 * _z) * k, (y + 2.2 * _z) * k), fill=(*c, 60)); q.ellipse(((x - _z) * k, (y - _z) * k, (x + _z) * k, (y + _z) * k), fill=(226, 255, 250, 255))
+    for i in range(46): x, y = r.uniform(.1, 3.9), r.uniform(.16, .62); _z = r.uniform(.022, .05); q.ellipse(((x - 2.2 * _z) * k, (y - 2.2 * _z) * k, (x + 2.2 * _z) * k, (y + 2.2 * _z) * k), fill=(*c, 60)); q.ellipse(((x - _z) * k, (y - _z) * k, (x + _z) * k, (y + _z) * k), fill=(226, 255, 250, 255))
 
 
 @thing(1.1, 1.9)
@@ -321,34 +338,45 @@ def _figure(im, k, src, x, y, w, sat=1., light=1., hue=0, crop=None, tint=None, 
     a[..., :3] = np.clip(rgb * (1 - m) + new * light * m, 0, 255); im.alpha_composite(Image.fromarray(a.astype(np.uint8)), (int(x * k), int(y * k))); return q.height / k
 
 
-@thing(4.2, 3.9)
-def lampcrab(im, d, k, _="1"):  # a hermit crab that lives in an old ship's lantern
-    _figure(im, k, "battle/gl-reef-crab.webp", .1, 1.0, 4.0, hue=18)
-    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); x, y = 2.05, .35  # the lantern on its back, tipped a little
-    _glow(lay, k, x + .75, y + 1.15, 1.05, (255, 214, 110), 150)
-    shade(lay, ((x + .45) * k, (y - .2) * k, (x + 1.05) * k, (y + .4) * k), BRASS, lambda m: m.ellipse(((x + .5) * k, (y - .16) * k, (x + 1.0) * k, (y + .34) * k), fill=255)); ImageDraw.Draw(lay).ellipse(((x + .62) * k, (y - .04) * k, (x + .88) * k, (y + .22) * k), fill=(0, 0, 0, 0))
-    shade(lay, ((x + .15) * k, (y + .55) * k, (x + 1.35) * k, (y + 1.85) * k), (255, 226, 130), lambda m: m.rounded_rectangle(((x + .16) * k, (y + .55) * k, (x + 1.34) * k, (y + 1.8) * k), 40, fill=255), .86, 1.1)
-    q = ImageDraw.Draw(lay); q.polygon(_p(k, (x + .62, y + 1.7), (x + .55, y + 1.3), (x + .75, y + .85), (x + .95, y + 1.3), (x + .88, y + 1.7)), fill=(255, 150, 50)); q.polygon(_p(k, (x + .68, y + 1.7), (x + .65, y + 1.42), (x + .75, y + 1.15), (x + .85, y + 1.42), (x + .82, y + 1.7)), fill=(255, 250, 200))
-    for a, b in ((-.02, .18), (1.32, 1.52)): shade(lay, ((x + a) * k, (y + .5) * k, (x + b) * k, (y + 1.9) * k), BRASS, lambda m: m.rectangle(((x + a + .03) * k, (y + .5) * k, (x + b - .03) * k, (y + 1.9) * k), fill=255))
-    shade(lay, ((x - .1) * k, (y + .2) * k, (x + 1.6) * k, (y + .7) * k), BRASS, lambda m: m.polygon(_p(k, (x + .4, y + .22), (x + 1.1, y + .22), (x + 1.58, y + .62), (x - .08, y + .62)), fill=255)); shade(lay, ((x - .15) * k, (y + 1.72) * k, (x + 1.65) * k, (y + 2.12) * k), BRASS, lambda m: m.rounded_rectangle(((x - .1) * k, (y + 1.76) * k, (x + 1.6) * k, (y + 2.08) * k), 26, fill=255))
-    im.alpha_composite(lay.rotate(-7, center=((x + .75) * k, (y + 1.9) * k), resample=Image.BICUBIC))
+MINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "gurgle", "")  # painted on the Mac
+def _recolour(im, fn):
+    """fn(rgb, r, g, b, lum) gives the new colours for the whole picture."""
+    a = np.asarray(im).astype(np.float32).copy(); rgb = a[..., :3]; a[..., :3] = np.clip(fn(rgb, rgb[..., 0], rgb[..., 1], rgb[..., 2], rgb.mean(-1)), 0, 255); im.paste(Image.fromarray(a.astype(np.uint8)))
+
+
+@thing(4, 4.7)
+def lampcrab(im, d, k, arg="lit"):  # a hermit crab that lives in an old ship's lantern. "out": gone dark; "key": wearing a key as a hat; "soap": pink and slippery; "big": an old bruiser
+    _figure(im, k, MINE + "lampcrab.webp", .15, .02, 3.7); soft = lambda m: ndi.gaussian_filter(m.astype(np.float32), 2)[..., None]
+    yy, xx = np.mgrid[0:im.size[1], 0:im.size[0]].astype(np.float32); u, v = (xx / k - .15) / 3.7, (yy / k - .02) / 4.64; face = ((u - .47) / .33) ** 2 + ((v - .605) / .15) ** 2 < 1  # his own glow stays his own
+    glass = lambda r, g, b, l: soft(~face & (r > 170) & (g > 150) & (b < g * .82) & (g > r * .72)); shell = lambda r, g, b, l: soft((r > 120) & (r > g * 1.45) & (g > b * .7)); metal = lambda r, g, b, l: soft((r > g) & (r < g * 1.45) & (r < 190) & (l > 30))
+    if arg == "out": _recolour(im, lambda c, r, g, b, l: c * (1 - glass(r, g, b, l)) + (l[..., None] * .42 + np.array((26, 32, 40))) * glass(r, g, b, l))
+    if arg == "soap": _recolour(im, lambda c, r, g, b, l: (lambda q, h: (lambda w: w * (1 - q) + (l[..., None] * .35 + np.array((140, 166, 172))) * q)(c * (1 - h) + (cityart._hue(c, -38) * .9 + 22) * h))(glass(r, g, b, l), shell(r, g, b, l)))
+    if arg == "big": _recolour(im, lambda c, r, g, b, l: (lambda m, h: c * (1 - np.maximum(m, h)) + (l[..., None] * np.array((.62, .72, .84))) * m + (c * np.array((.72, .55, .62))) * h * (1 - m))(metal(r, g, b, l), shell(r, g, b, l)))
+    q = ImageDraw.Draw(im)
+    if arg == "key":  # a big iron key, tipped over the top like a hat
+        key = Image.new("RGBA", im.size, (0, 0, 0, 0)); x, y = .55, .5; g = lambda m: (m.ellipse((x * k, (y - .42) * k, (x + .84) * k, (y + .42) * k), fill=255), m.rectangle(((x + .75) * k, (y - .12) * k, (x + 2.5) * k, (y + .12) * k), fill=255), m.rectangle(((x + 1.95) * k, y * k, (x + 2.12) * k, (y + .46) * k), fill=255), m.rectangle(((x + 2.3) * k, y * k, (x + 2.5) * k, (y + .54) * k), fill=255))
+        shade(key, (.4 * k, 0, 3.3 * k, 1.2 * k), (168, 178, 190), g, .65, 1.25, 6); ImageDraw.Draw(key).ellipse(((x + .22) * k, (y - .2) * k, (x + .62) * k, (y + .2) * k), fill=(0, 0, 0, 0)); im.alpha_composite(key.rotate(-9, center=(1.9 * k, .6 * k), resample=Image.BICUBIC))
+    if arg == "soap":
+        for bx, by, z in ((.35, .6, .24), (.75, .2, .15), (3.35, .45, .27), (3.75, 1.3, .17), (3.7, 2.9, .14), (.2, 1.7, .15), (1.5, 1.95, .14), (2.35, 2.75, .12)): q.ellipse(((bx - z) * k, (by - z) * k, (bx + z) * k, (by + z) * k), fill=(240, 250, 255, 235), outline=(140, 184, 210), width=7); q.arc(((bx - z * .6) * k, (by - z * .6) * k, (bx + z * .3) * k, (by + z * .3) * k), 180, 270, fill=(255, 255, 255), width=8)
+    if arg == "big":  # barnacles
+        for bx, by, z in ((1.05, .85, .13), (2.7, 1.35, .15), (2.45, .5, .11), (3.2, 2.2, .12), (1.6, 3.65, .13), (2.4, 3.75, .1)): shade(im, ((bx - z) * k, (by - z) * k, (bx + z) * k, (by + z) * k), (214, 206, 188), lambda m: m.ellipse(((bx - z) * k, (by - z * .8) * k, (bx + z) * k, (by + z * .8) * k), fill=255), .7, 1.15, 4); ImageDraw.Draw(im).ellipse(((bx - z * .4) * k, (by - z * .35) * k, (bx + z * .4) * k, (by + z * .3) * k), fill=(70, 60, 56))
 
 
 def _clonk(im, k, home):
     _figure(im, k, "battle/glcrab.webp", .1, .35, 5.0, sat=.95, light=1.02, hue=-6)
     shell = Image.new("RGBA", im.size, (0, 0, 0, 0)); home(shell, k); im.alpha_composite(shell)
-    _figure(im, k, "battle/glcrab.webp", .1 + 5.0 * 150 / 431, .35 + 5.0 * 172 / 431, 5.0 * 130 / 431, sat=.95, light=1.05, hue=-6, crop=(150, 172, 280, 262))  # his face looks out from under it
+    _figure(im, k, "battle/glcrab.webp", .1 + 5.0 * 150 / 431, .35 + 5.0 * 196 / 431, 5.0 * 130 / 431, sat=.95, light=1.05, hue=-6, crop=(150, 196, 280, 262))  # his face looks out from under it
 
 
 @thing(5.2, 5.3)
 def clonk(im, d, k, _="1"):  # Old Clonk, jammed into a green old ship's bell
     def bell(q, k):
-        c = (92, 142, 122); prof = [(.42, .0), (.62, .12), (.72, .4), (.78, .9), (.86, 1.35), (1.12, 1.72), (1.16, 1.9)]
-        shade(q, (1.1 * k, .2 * k, 4.1 * k, 2.6 * k), c, lambda m: m.polygon([((2.6 + s * a * 1.18) * k, (.42 + b) * k) for s, r in ((-1, prof), (1, prof[::-1])) for a, b in r], fill=255), .5, 1.35, 6)
-        shade(q, (2.25 * k, .08 * k, 2.95 * k, .6 * k), c, lambda m: m.ellipse((2.34 * k, .12 * k, 2.86 * k, .56 * k), fill=255), .6, 1.3); e = ImageDraw.Draw(q)
-        for y, w in ((.95, .9), (1.12, .92), (1.98, 1.2)): e.arc(((2.6 - w) * k, (y - .12) * k, (2.6 + w) * k, (y + .2) * k), 8, 172, fill=(56, 96, 82), width=int(.05 * k))
-        for x, y, z in ((2.0, 1.5, .16), (3.1, 1.3, .12), (2.5, 1.7, .1)): e.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=(196, 146, 70, 190))  # where the bronze still shows through
-        e.line(_p(k, (2.05, .8), (1.95, 1.6)), fill=(170, 214, 192, 170), width=int(.08 * k))
+        c = (92, 142, 122); prof = [(.42, .0), (.66, .1), (.86, .36), (.96, .9), (1.08, 1.4), (1.36, 1.84), (1.42, 2.0)]; e = [((2.6 + math.cos(t) * 1.68) * k, (2.42 + math.sin(t) * .34) * k) for t in np.linspace(0, math.pi, 24)]
+        shade(q, (.8 * k, .1 * k, 4.4 * k, 3.0 * k), c, lambda m: m.polygon([((2.6 + a * 1.18) * k, (.42 + b) * k) for a, b in prof] + e + [((2.6 - a * 1.18) * k, (.42 + b) * k) for a, b in prof[::-1]], fill=255), .5, 1.35, 6)
+        shade(q, (2.2 * k, .02 * k, 3.0 * k, .6 * k), c, lambda m: m.ellipse((2.3 * k, .06 * k, 2.9 * k, .56 * k), fill=255), .6, 1.3); g = ImageDraw.Draw(q)
+        for y, w, h in ((1.0, 1.1, .16), (1.18, 1.13, .17), (2.2, 1.56, .3)): g.arc(((2.6 - w) * k, (y - h) * k, (2.6 + w) * k, (y + h) * k), 6, 174, fill=(56, 96, 82), width=int(.05 * k))
+        for x, y, z in ((1.85, 1.75, .17), (3.35, 1.5, .13), (2.6, 1.85, .1), (3.1, 2.3, .1)): g.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=(196, 146, 70, 190))  # where the bronze still shows through
+        g.line(_p(k, (1.95, .85), (1.8, 1.8)), fill=(170, 214, 192, 170), width=int(.08 * k))
     _clonk(im, k, bell)
 
 
@@ -360,18 +388,15 @@ def clonk2(im, d, k, _="1"):  # Old Clonk in his new copper pot, with room to sp
     _clonk(im, k, pot)
 
 
-@thing(3.1, 2.65)
-def sealpup(im, d, k, _="1"):  # three weeks old, and still in his white fluff
-    _figure(im, k, "battle/gl-tide-newt.webp", .05, .02, 3.0, sat=.10, light=1.0, only=lambda r, g, b: (b > r * 1.04)); a = np.asarray(im).astype(np.float32).copy(); rgb = a[..., :3]; lum = rgb.mean(-1); body = (lum > 70) & (a[..., 3] > 40); lift = np.where(body, 158 + lum * .44, lum)[..., None]
-    fluff = ndi.gaussian_filter(np.random.default_rng(3).standard_normal(lum.shape), (4, 2)) * 60; a[..., :3] = np.where(body[..., None], np.clip(lift * np.array((1., .985, .95)) + fluff[..., None], 0, 255), rgb); im.paste(Image.fromarray(a.astype(np.uint8)))
-    q = ImageDraw.Draw(im)
-    for y0, y1 in ((-.1, .0), (.0, .08), (.1, .2)): q.line(_p(k, (2.72, .62 + y0 * .4), (3.02, .6 + y1)), fill=(90, 84, 80), width=int(.018 * k))
+@thing(3.2, 2.6)
+def sealpup(im, d, k, _="1"): _figure(im, k, MINE + "pup.webp", .05, .03, 3.1)  # three weeks old, and still in his white fluff
 
 
-@thing(3.1, 2.65)
+@thing(3.2, 2.6)
 def sealmum(im, d, k, _="1"):  # a grown grey seal: dark on top, pale underneath, speckled like a pebble
-    _figure(im, k, "battle/gl-tide-newt.webp", .05, .02, 3.0, sat=.08, light=.86); a = np.asarray(im).astype(np.float32).copy(); r = np.random.default_rng(5); n = ndi.gaussian_filter(r.standard_normal(a.shape[:2]), 9); n /= n.std(); lum = a[..., :3].mean(-1)
-    a[..., :3] *= np.where((n > 1.75) & (lum > 60) & (lum < 215), .62, 1.)[..., None]; a[..., :3] *= np.array((1.0, .98, .97)); im.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
+    _figure(im, k, MINE + "pup.webp", .05, .03, 3.1); r = np.random.default_rng(5); h, w = im.size[1], im.size[0]; n = ndi.gaussian_filter(r.standard_normal((h, w)), 7); n /= n.std(); yy = np.linspace(0, 1, h)[:, None]
+    def coat(c, r_, g, b, l): fur = np.clip((l - 120) / 60, 0, 1)[..., None]; dark = (.50 + .30 * np.clip(yy * 1.5 - .35, 0, 1))[..., None]; spots = np.where((n > 1.35) & (yy < .8), .66, 1.)[..., None]; return c * (1 - fur) + (l[..., None] * np.array((.93, .97, 1.03)) * dark * spots) * fur
+    _recolour(im, coat)
 
 
 @thing(1.3, 2.1)
@@ -442,19 +467,19 @@ def geyser(im, d, k, col="8fe0f0"):  # hot water going up like a fountain
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .025)))
 
 
-@thing(2.4, 2)
+@thing(3.6, 2.5)
 def coral(im, d, k, col="ff7a8c"):  # living coral: a whole town of tiny animals
     c = rgbof(col); r = np.random.default_rng(sum(c)); lay = Image.new("L", im.size, 0); g = ImageDraw.Draw(lay)
     def branch(x, y, an, l, w):
         if l < .12: g.ellipse(((x - w * .8) * k, (y - w * .8) * k, (x + w * .8) * k, (y + w * .8) * k), fill=255); return
         x1, y1 = x + math.cos(an) * l, y + math.sin(an) * l; g.line(_p(k, (x, y), (x1, y1)), fill=255, width=int(w * 2 * k)); g.ellipse(((x1 - w) * k, (y1 - w) * k, (x1 + w) * k, (y1 + w) * k), fill=255); [branch(x1, y1, an + s * r.uniform(.3, .65), l * r.uniform(.6, .78), w * .8) for s in (-1, 1)]
-    for x, an in ((.85, -1.9), (1.2, -1.55), (1.55, -1.2)): branch(x, 1.85, an, .52, .085)
-    shade(im, (0, 0, 2.4 * k, 2 * k), c, lambda m: m.bitmap((0, 0), lay, fill=255), .7, 1.25)
+    for x, an in ((1.45, -1.9), (1.8, -1.55), (2.15, -1.2)): branch(x, 2.38, an, .52, .085)
+    shade(im, (0, 0, 3.6 * k, 2.5 * k), c, lambda m: m.bitmap((0, 0), lay, fill=255), .7, 1.25)
 
 
 @thing(1.3, 1.1)
 def glowshell(im, d, k, col="ffd6f0"):  # a shell with a light in it
-    c = rgbof(col); _glow(im, k, .65, .6, .5, c, 170); shade(im, (.12 * k, .1 * k, 1.18 * k, 1.05 * k), c, lambda m: m.polygon([(.65 * k, 1.0 * k)] + [((.65 + math.cos(a) * .48) * k, (.68 + math.sin(a) * .52) * k) for a in np.linspace(math.pi * 1.02, math.pi * 1.98, 22)], fill=255), .85, 1.1); q = ImageDraw.Draw(im)
+    c = rgbof(col); shade(im, (.12 * k, .1 * k, 1.18 * k, 1.05 * k), c, lambda m: m.polygon([(.65 * k, 1.0 * k)] + [((.65 + math.cos(a) * .48) * k, (.68 + math.sin(a) * .52) * k) for a in np.linspace(math.pi * 1.02, math.pi * 1.98, 22)], fill=255), .85, 1.1); q = ImageDraw.Draw(im)
     for a in np.linspace(math.pi * 1.12, math.pi * 1.88, 6): q.line(_p(k, (.65, .98), (.65 + math.cos(a) * .45, .68 + math.sin(a) * .49)), fill=tuple(int(v * .78) for v in c), width=int(.025 * k))
 
 

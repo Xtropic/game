@@ -630,6 +630,24 @@
   "h": 52,
   "file": "gg-clonk.webp"
  },
+ "gg-keycrab": {
+  "rig": "beast",
+  "h": 33,
+  "left": true,
+  "file": "gg-keycrab.webp"
+ },
+ "gg-soapcrab": {
+  "rig": "beast",
+  "h": 30,
+  "left": true,
+  "file": "gg-soapcrab.webp"
+ },
+ "gg-bigcrab": {
+  "rig": "beast",
+  "h": 46,
+  "left": true,
+  "file": "gg-bigcrab.webp"
+ },
  "gl-lampmoth": {
   "file": "gl-lampmoth.webp",
   "rig": "beast",

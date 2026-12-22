@@ -21,7 +21,7 @@ F = lambda k: f"hurtle.{k}"
 Q = lambda k: f"quest.hurtle.{k}"
 FOLK = {"hs-winnie": dict(of="rc-moss", hue=185, light=.8, h=1.45, head=.27, skin=228, wear=("stationcap", .47, .045, .5)), "hs-magnus": dict(of="rc-pike", hue=265, light=.85, head=.29, wear=("lamphat", .43, .035, .56), grey=(.1, .29), battle=True),
         "hs-magcart": dict(made="magcart", h=1.9), "hs-cart": dict(made="hcart", h=1.25), "hs-cartfull": dict(made="hcart:stone", h=1.4), "hs-lift": dict(made="liftcar", h=1.7),
-        "hs-moth": dict(src="public-godlee/battle/gl-lampmoth.webp", h=.9, still=True), "hs-express": dict(made="hcart:express", h=1.3), "hs-block": dict(made="chock", h=1.45), "hs-weigh": dict(made="weighmaster", h=4.6), "hs-weigh2": dict(made="weighmaster:happy", h=4.6)}
+        "hs-moth": dict(src="public-godlee/battle/gl-lampmoth.webp", h=.9, still=True), "hs-express": dict(made="hcart:express", h=1.3), "hs-block": dict(made="chock", h=1.45), "hs-weigh": dict(src="tools/godlee/props/hurtle/gl-weighmaster.webp", h=4.6, still=True), "hs-weigh2": dict(src="tools/godlee/props/hurtle/gl-weighmaster-happy.webp", h=4.6, still=True)}
 SIDE = {(0, -1): "n", (0, 1): "s", (-1, 0): "w", (1, 0): "e"}
 
 
@@ -794,7 +794,7 @@ def paint():
     moth = dye("gl-gloamer", 122, 1.25, 1.12, purple); g = Image.new("RGBA", moth.size, (0, 0, 0, 0)); w, h = moth.size; ImageDraw.Draw(g).ellipse((w * .5, h * .52, w * .98, h * .92), fill=(255, 206, 92, 190)); g = g.filter(ImageFilter.GaussianBlur(26)); g.putalpha(Image.fromarray(np.minimum(np.asarray(g)[..., 3], np.asarray(moth)[..., 3]))); moth.alpha_composite(g)
     green = dye("gl-clay-beetle", 142, .72, .92); a = np.asarray(green).copy(); src = np.asarray(Image.open(f"{B}/gl-clay-beetle.webp").convert("RGBA")); r = np.random.default_rng(5); n = np.asarray(Image.fromarray(r.standard_normal((a.shape[0] // 22 + 2, a.shape[1] // 22 + 2)).astype(np.float32)).resize((a.shape[1], a.shape[0]), Image.BICUBIC)); m = np.clip((n - .75) * 5, 0, 1)[..., None]; a[..., :3] = a[..., :3] * (1 - m) + src[..., :3] * m
     crab = dye("gl-reef-crab", 268, .8, 1.08)
-    out = {"gl-lampmoth": (moth, "gl-gloamer"), "gl-copperbeetle": (Image.fromarray(a), "gl-clay-beetle"), "gl-crystalcrab": (crab, "gl-reef-crab"), "gl-weighmaster": (cityart.made("weighmaster"), None)}
+    out = {"gl-lampmoth": (moth, "gl-gloamer"), "gl-copperbeetle": (Image.fromarray(a), "gl-clay-beetle"), "gl-crystalcrab": (crab, "gl-reef-crab"), "gl-weighmaster": (Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "hurtle", "gl-weighmaster.webp")), None)}
     for k, (im, like) in out.items(): im.save(f"{B}/{k}.webp", quality=88, method=4); idx[k] = {**(idx[like] if like else dict(rig="beast", h=84, left=True)), "file": k + ".webp"}
     json.dump(idx, open(f"{B}/index.json", "w"), indent=1)
 
