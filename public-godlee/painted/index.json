@@ -694,25 +694,25 @@
     "h": 1.75
    },
    "hd-thrum": {
-    "h": 3.5,
+    "h": 3.6,
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
      0,
      0,
-     363,
-     420
+     403,
+     470
     ]
    },
    "hd-hullo": {
-    "h": 0.8,
+    "h": 0.95,
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     365,
+     405,
      0,
-     363,
-     420
+     403,
+     470
     ]
    },
    "hd-pardon": {
@@ -720,7 +720,7 @@
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     730,
+     810,
      0,
      408,
      420
@@ -731,7 +731,7 @@
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     1499,
+     1579,
      0,
      105,
      110
@@ -742,7 +742,7 @@
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     1140,
+     1220,
      0,
      357,
      420

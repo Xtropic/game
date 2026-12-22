@@ -634,5 +634,11 @@
   "rig": "beast",
   "h": 52,
   "file": "gg-clonk.webp"
+ },
+ "hd-thrum": {
+  "file": "hd-thrum.webp",
+  "rig": "beast",
+  "h": 74,
+  "left": true
  }
 }
