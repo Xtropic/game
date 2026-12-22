@@ -443,7 +443,7 @@ def hiding(C):
 
 def thanks(C):
     """Once the bell has rung: kites everywhere, three friends in the street, and a thank-you from each when it's all done."""
-    for m, i, x, y in ((MK, 0, 8, 11), (MK, 1, 26, 11), (MK, 2, 43, 21), (WV, 3, 25, 13), (WV, 4, 39, 15), (HT, 5, 41, 19), (HT, 6, 29, 23), (DK, 7, 22, 15), (DK, 8, 40, 15)):
+    for m, i, x, y in ((MK, 0, 8, 11), (MK, 1, 26, 11), (MK, 2, 43, 21), (WV, 3, 25, 14), (WV, 4, 39, 15), (HT, 5, 41, 19), (HT, 6, 29, 23), (DK, 7, 22, 15), (DK, 8, 40, 15)):
         C.thing(f"kites{i}", m, x, y, "Kites", ["*Old Penjor's kites. A hundred of them, all pulling at once, as if they'd like to take the city with them."], "cs-kites", {"flag": "quest.csbell.4"})
     for a in C.actors:  # the three who were waiting for each other are all outside...
         if a["id"] in ("cloudspire-teakeep", "cloudspire-toys", "cloudspire-nima"): a["when"] = {"not": "cloudspire.out"}
