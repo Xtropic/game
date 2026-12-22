@@ -72,9 +72,12 @@ export function leader(look: string, then: () => void): { fig: Texture; head: Te
   const make = (img: Pic, left: boolean) => {
     const h = 200, w = Math.max(1, Math.round((img.width / img.height) * h)), fig = document.createElement("canvas"); fig.width = w; fig.height = h;
     const g = fig.getContext("2d")!; g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, w, h);
-    // the face: a square at the top of the painting, centred on whatever is painted there
-    const top = g.getImageData(0, 0, w, Math.round(h * 0.14)).data; let sx = 0, n = 0; for (let i = 3; i < top.length; i += 4) if (top[i] > 90) { sx += ((i - 3) / 4) % w; n++; }
-    const side = img.height * 0.27, cx = n ? (sx / n / w) * img.width : img.width / 2, head = document.createElement("canvas"); head.width = head.height = 112;
+    // the face: a square at the top of the painting, centred on the skin there (so not on a kite or a pole they carry), or on the body if none shows
+    const px = g.getImageData(0, 0, w, h).data; let sum = 0, n = 0; for (let i = 3; i < px.length; i += 4) if (px[i] > 90) { sum += ((i - 3) / 4) % w; n++; }
+    const body = n ? sum / n : w / 2, near: number[] = [];
+    for (let i = 0; i < w * 48 * 4; i += 4) { const r = px[i], gr = px[i + 1], b = px[i + 2], x = (i / 4) % w; if (px[i + 3] > 200 && r > 130 && r - b > 25 && r - b < 125 && r - gr > 8 && r - gr < 75 && gr >= b - 5 && Math.abs(x - body) < 32) near.push(x); }
+    near.sort((p, q) => p - q);
+    const side = img.height * 0.27, cx = ((near.length > 30 ? near[near.length >> 1] : body) / w) * img.width, head = document.createElement("canvas"); head.width = head.height = 112;
     const q = head.getContext("2d")!; q.imageSmoothingQuality = "high"; q.drawImage(img, cx - side / 2, 0, side, side, 0, 6, 112, 112);
     const out = { fig: Texture.from(fig), head: Texture.from(head), left, w, h }; figs.set(look, out); return out;
   };

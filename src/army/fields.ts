@@ -30,11 +30,12 @@ export function regionBattle(region: { id: string; name: string }, attack: boole
     { at: 3, note: "They come by the crossings and make for the top; the crossbows follow.", orders: [{ company: "t0", via: a, to: near(14, 5) }, { company: "t1", via: b, to: near(18, 5) }, { company: "t2", via: a, to: near(15.5, 7) }, { company: `t${last}`, via: b, to: near(12, 9) }] },
     { when: "half", note: "When the attack stalls, the pikes push on.", orders: [{ company: "t2", to: near(15.5, 4.5) }] },
   ];
+  const place = region.name.replace(/^The /, "the "); // in the middle of a sentence
   const who = holder === "bandits" ? them[0].name : holder === "land" ? `${land}'s home guard` : "The Armada";
   return {
-    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.88 : 0.96) : 1.06, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${region.name}`, look: f.look, tip: f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
+    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.88 : 0.96) : 1.06, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${place}`, look: f.look, tip: f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
     commander: { ...base.commander, name: holder === "bandits" ? "Their chief" : base.commander.name, level },
-    intro: attack ? [`${who} ${/s$/.test(who) && holder === "bandits" ? "hold" : "holds"} ${region.name}.`, base.intro[1]] : [`The Grey Armada has marched on ${region.name}.`, base.intro[1]],
+    intro: attack ? [`${who} ${/s$/.test(who) && holder === "bandits" ? "hold" : "holds"} ${place}. ${base.intro[1]}`] : [`The Grey Armada has marched on ${place}. ${base.intro[1]}`],
     ...(attack ? { won: `${region.name} is won`, lost: "Driven back to camp", wonNote: holder === "armada" ? base.wonNote : `${region.name} is Lee's now.`, lostNote: "Everyone gets back to camp. Try again." } : {}),
   };
 }

@@ -50,7 +50,7 @@ export class LeeArmyScene extends ArmyScene {
     back.on("pointertap", (e: FederatedPointerEvent) => { if (this.phase !== "field") return; const p = this.troops.toLocal(e.global); this.order(p.x / this.box.c, p.y / this.box.c); });
     this.troops.sortableChildren = true;
     for (const l of [this.under, this.troops, this.over, this.words]) l.eventMode = "none";
-    this.view.addChild(back, this.under, this.troops, this.over, this.words, this.bars, this.panel, this.coachBox);
+    this.view.addChild(back, this.under, this.troops, this.over, this.words, this.panel, this.bars, this.coachBox);
   }
 
   override resize(w: number, h: number): void {
@@ -72,9 +72,11 @@ export class LeeArmyScene extends ArmyScene {
     rows.forEach((r, y) => { for (let x = -lo; x < hi; x++) { // walls and trees run on past the field's edge, to the edge of the screen
       const inside = x >= 0 && x < r.length, k = at(Math.max(0, Math.min(r.length - 1, x)), y), X = x * c, Y = y * c, n = hash(x + 40, y);
       if (k === "wall") {
-        g.rect(X, Y + c * 0.7, c + 0.5, c * 0.5).fill({ color: 0x000000, alpha: 0.18 }).rect(X, Y, c + 0.5, c).fill({ color: L.ground.wall }).rect(X, Y, c + 0.5, c * 0.36).fill({ color: L.edge.wall });
-        for (const [bx, by] of [[0.1, 0.45], [0.58, 0.45], [0.34, 0.7], [0.82, 0.7]]) g.rect(X + bx * c, Y + by * c, c * (bx > 0.7 ? 0.18 : 0.34), c * 0.18).fill({ color: L.edge.wall, alpha: 0.28 });
-        if (at(x, y - 1) !== "wall" && (n & 1)) g.rect(X + c * 0.15, Y - c * 0.2, c * 0.6, c * 0.28).fill({ color: L.edge.wall });
+        const front = at(Math.max(0, Math.min(r.length - 1, x)), y + 1) !== "wall"; // the bottom row of a wall shows its stones; behind it is its flat top
+        if (front) g.rect(X, Y + c * 0.7, c + 0.5, c * 0.5).fill({ color: 0x000000, alpha: 0.18 });
+        g.rect(X, Y, c + 0.5, c + 0.5).fill({ color: L.edge.wall }); if (front) g.rect(X, Y + c * 0.36, c + 0.5, c * 0.64).fill({ color: L.ground.wall }); else if (n % 3 === 0) g.roundRect(X + c * 0.2, Y + c * (0.2 + (n % 5) * 0.1), c * 0.5, c * 0.16, 2).fill({ color: L.ground.wall, alpha: 0.4 });
+        if (front) for (const [bx, by] of [[0.1, 0.45], [0.58, 0.45], [0.34, 0.7], [0.82, 0.7]]) g.rect(X + bx * c, Y + by * c, c * (bx > 0.7 ? 0.18 : 0.34), c * 0.18).fill({ color: L.edge.wall, alpha: 0.28 });
+        if (at(Math.max(0, Math.min(r.length - 1, x)), y - 1) !== "wall" && (n & 1)) g.rect(X + c * 0.15, Y - c * 0.2, c * 0.6, c * 0.28).fill({ color: L.edge.wall });
       } else if (k === "gate" && inside) g.rect(X, Y, c * 0.14, c).rect(X + c * 0.86, Y, c * 0.14, c).fill({ color: 0x4a3018 });
       else if (k === "woods") for (let i = 0; i < 2; i++) this.growth(g, L, X + c * (0.25 + 0.5 * ((n >> (i * 4)) & 1)), Y + c * (0.35 + 0.35 * ((n >> (i * 4 + 2)) & 1)), c * 0.42);
     } });
@@ -99,6 +101,7 @@ export class LeeArmyScene extends ArmyScene {
     give(s, me.id, { kind: "move", to: [x, y] }); sfx.choose();
   }
   private dig(): void { const c = live(this.s, "ours").find((q) => q.id === this.sel); if (!c) return; give(this.s, c.id, { kind: "hold", dig: true }); this.word(c.x, c.y - 2.4, "Dig in!", GOLD); sfx.beat(true); }
+  protected override hold(): void { this.dig(); }
   private trick(): void {
     if (!this.s.trick) return;
     if (!playTrick(this.s)) { this.word(this.def.terrain[0].length / 2, 2, `Ready in ${Math.ceil(this.s.ready)}`, 0xffffff); sfx.bump(); return; }
@@ -187,7 +190,8 @@ export class LeeArmyScene extends ArmyScene {
   // ---------------- the field ----------------
   private shout(text: string, col: number): void {
     this.banner?.text.destroy(); const t = new Text({ text, style: { ...font(30, col), stroke: { color: 0x1a120c, width: 6 }, align: "center", wordWrap: true, wordWrapWidth: this.box.fw - 40 } });
-    t.anchor.set(0.5); t.x = this.def.terrain[0].length * this.box.c / 2; t.y = this.box.c * 3.6; this.words.addChild(t); this.banner = { text: t, t: 2.4 };
+    t.anchor.set(0.5); t.x = this.def.terrain[0].length * this.box.c / 2; t.y = this.box.my + 66 - this.box.fy; // just under the winning bar, clear of the companies
+    this.words.addChild(t); this.banner = { text: t, t: 2.4 };
   }
   private word(x: number, y: number, text: string, col: number): void {
     const t = new Text({ text, style: { ...font(17, col), stroke: { color: 0x1a120c, width: 4 } } }); t.anchor.set(0.5); this.words.addChild(t);
@@ -215,6 +219,7 @@ export class LeeArmyScene extends ArmyScene {
     for (const t of this.names.values()) t.visible = false;
     if (this.tipText) this.tipText.visible = false;
     if (this.phase === "intro" || this.phase === "council") return;
+    const placed: { x: number; y: number; hw: number }[] = [];
     const won = this.phase === "over" && s.over === "won", me = live(s, "ours").find((q) => q.id === this.sel);
     for (const co of s.cos) {
       let v = this.seen.get(co.id); if (!v || (v.state === "gone" && co.state === "ok")) { v = { ang: co.facing, state: co.state, cheer: 0, shown: 0, shot: 0, mark: "" }; this.seen.set(co.id, v); }
@@ -272,7 +277,8 @@ export class LeeArmyScene extends ArmyScene {
         if (m > 0) o.poly([ax - 9, ay + 5, ax, ay - 8, ax + 9, ay + 5]).fill({ color: GOOD }).stroke({ color: 0x1a120c, width: 2 }); else if (m < 0) o.poly([ax - 9, ay - 6, ax, ay + 7, ax + 9, ay - 6]).fill({ color: BAD }).stroke({ color: 0x1a120c, width: 2 });
       }
       let t = this.names.get(co.id); if (!t) { t = new Text({ text: this.whoIs(co), style: { ...font(16, co.side === "ours" ? 0xe4f0ff : 0xffe0d4), stroke: { color: 0x1a120c, width: 4 } } }); t.anchor.set(0.5, 0); this.words.addChildAt(t, 0); this.names.set(co.id, t); }
-      t.visible = true; t.x = co.x * c; t.y = y0 + 8;
+      t.x = co.x * c; t.y = y0 + 8; // in a crowd, only the names there is room for
+      const hw = t.width / 2, hit = placed.some((q) => Math.abs(q.x - t!.x) < q.hw + hw && Math.abs(q.y - t!.y) < 16); t.visible = !hit; if (!hit) placed.push({ x: t.x, y: t.y, hw });
     }
     if (this.phase === "field" && this.cur.on) this.drawCursor(o, now, me);
   }
@@ -322,7 +328,7 @@ export class LeeArmyScene extends ArmyScene {
     g.roundRect(x - 4, y - 4, w + 8, 28, 14).fill({ color: 0x14100c, alpha: 0.95 }).stroke({ color: GOLD, width: 2 }).roundRect(x, y, w, 20, 10).fill({ color: RED }).roundRect(x, y, Math.max(20, w * this.pull), 20, 10).fill({ color: BLUE });
     g.rect(x + 8, y + 3, Math.max(4, w * this.pull - 16), 5).fill({ color: 0xffffff, alpha: 0.25 }).moveTo(x + w / 2, y - 4).lineTo(x + w / 2, y + 24).stroke({ color: 0xffffff, width: 2, alpha: 0.5 }).circle(x + w * this.pull, y + 10, 13).fill({ color: GOLD }).stroke({ color: 0x14100c, width: 3 });
     if (this.phase === "over") return;
-    for (const q of this.cardBars) { const co = this.s.cos.find((k) => k.id === q.id); if (co) { const hp = heart(co); g.roundRect(q.x, q.y, q.w, 8, 4).fill({ color: 0x3a2c20 }).roundRect(q.x, q.y, Math.max(4, q.w * hp), 8, 4).fill({ color: barColour(hp) }); } }
+    for (const q of this.cardBars) { const co = this.s.cos.find((k) => k.id === q.id); if (co) { const hp = heart(co); g.roundRect(q.x, q.y, q.w, 6, 3).fill({ color: 0x3a2c20 }).roundRect(q.x, q.y, Math.max(4, q.w * hp), 6, 3).fill({ color: barColour(hp) }); } }
     const t = this.trickBar; if (t && this.s.trick) { const f = 1 - this.s.ready / (TRICK_WAIT + (this.s.trick.effect.power?.secs ?? 0)); g.roundRect(t.x, t.y, Math.max(4, t.w * f), t.h, 4).fill({ color: f >= 1 ? GOLD : 0x8a7a50 }); }
   }
 
@@ -337,8 +343,8 @@ export class LeeArmyScene extends ArmyScene {
     const s = this.s, ours = s.cos.filter((c) => c.side === "ours" && c.state === "ok"), left = Math.ceil(timeLeft(s) / 5) * 5;
     const key = [this.phase, this.introAt, this.focus, this.stepNo, this.sel, this.paused, this.speed, left, padState.used, s.ready > 0, s.power > 0, s.waiting.map((c) => c.id).join(), ours.map((c) => c.id + this.status(c)[0]).join(), this.stratagem.join(), JSON.stringify(this.officerOf), this.def.ours.map((c) => c.id).join(), this.phase === "over" && this.clock - this.overAt > 1].join("|");
     if (key === this.key) return; this.key = key;
-    this.panel.removeChildren().forEach((x) => x.destroy({ children: true })); this.spots = []; this.cardBars = []; this.trickBar = undefined; this.drawLesson();
-    if (this.phase === "intro") this.drawIntro(); else if (this.phase === "council") this.drawCouncil(); else { this.drawCards(ours, left); if (this.phase === "over") this.drawOver(); }
+    this.panel.removeChildren().forEach((x) => x.destroy({ children: true })); this.spots = []; this.cardBars = []; this.trickBar = undefined; this.drawLesson(); this.bars.eventMode = "none";
+    if (this.phase === "intro") this.drawIntro(); else if (this.phase === "council") this.drawCouncil(); else { const f = this.focus; if (this.phase === "over") this.focus = -1; this.drawCards(ours, left); if (this.phase === "over") { this.focus = f; this.spots = []; this.drawOver(); } } // only the result's own buttons take the focus
   }
   private txt(t: string, x: number, y: number, size: number, fill: number | string = 0xf2e3c4, bold = true, wrap = 0, line = 0): Text { const o = new Text({ text: t, style: { ...font(size, fill, bold), ...(wrap ? { wordWrap: true, wordWrapWidth: wrap } : {}), ...(line ? { stroke: { color: 0x1a120c, width: line } } : {}), lineHeight: Math.round(size * 1.28) } }); o.x = x; o.y = y; this.panel.addChild(o); return o; }
   private fit(t: Text, w: number): Text { if (t.width > w) t.scale.set(w / t.width); return t; }
@@ -384,8 +390,8 @@ export class LeeArmyScene extends ArmyScene {
     const on = c.id === this.sel, g = new Graphics().roundRect(x, y, w, h, 9).fill({ color: on ? 0x5a4420 : 0x241c14 }).stroke({ color: on ? GOLD : 0x5a4a2c, width: on ? 3 : 1.5 }); g.eventMode = "static"; g.cursor = "pointer";
     g.on("pointertap", (e) => { e.stopPropagation(); this.sel = c.id; this.cur.x = c.x; this.cur.y = c.y; this.key = ""; sfx.bump(); }); this.panel.addChild(g);
     this.face(c, x + 4, y + 4, h - 8); const b = new Graphics(); badge(b, c.kind, x + h + 8, y + 15, 10, BLUE); this.panel.addChild(b);
-    const [say, col] = this.status(c); this.fit(this.txt(this.whoIs(c), x + h + 23, y + 4, 17, 0xfff4dc), w * 0.33); const t = this.fit(this.txt(say, 0, y + 5, 16, col, false), w * 0.4); t.x = x + w - 8 - t.width;
-    this.cardBars.push({ id: c.id, x: x + h + 2, y: y + h - 15, w: w - h - 12 });
+    const [say, col] = this.status(c); const tx = x + h + 23, room = x + w - 8 - tx; this.fit(this.txt(this.whoIs(c), tx, y + 1, 17, 0xfff4dc), room); this.fit(this.txt(say, tx, y + h * 0.4 - 1, 16, col, false), room);
+    this.cardBars.push({ id: c.id, x: x + h + 2, y: y + h - 10, w: w - h - 12 });
   }
 
   private drawIntro(): void {

@@ -123,7 +123,7 @@ export class ArmyScene implements Scene {
 
   // ---------------- field ----------------
   private setSpeed(n: number): void { this.speed = n; this.hudDirty = true; }
-  private hold(): void { if (this.sel) { give(this.s, this.sel, { kind: "hold" }); this.hudDirty = true; } }
+  protected hold(): void { if (this.sel) { give(this.s, this.sel, { kind: "hold" }); this.hudDirty = true; } }
   private at(e: FederatedPointerEvent): [number, number] { const p = this.field.toLocal(e.global); return [p.x / this.cell, p.y / this.cell]; }
   private tap(e: FederatedPointerEvent): void { const [x, y] = this.at(e); this.tapAt(x, y); }
   /** A tap or the cursor's A at a point on the field (in cells): choose one of ours, or order the chosen one there. */
