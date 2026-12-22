@@ -1,9 +1,9 @@
 {
  "id": "gl-adv-muddlewood-hogs",
- "name": "Bramble pups",
+ "name": "Burr cubs",
  "backdrop": "forest",
  "intro": [
-  "Bramble pups! They curl up and roll at people. It's a game. It's their game.",
+  "Burr cubs! They cover themselves in sticky burrs, and roll at people. It's a game. It's their game.",
   "When one rolls, block just as it lands."
  ],
  "won": "They roll away, giggling",
@@ -57,7 +57,7 @@
     98
    ],
    "kith": true,
-   "name": "Bramble pup",
+   "name": "Burr cub",
    "look": "gl-thornpup:#b0603a",
    "skills": [
     "nip",
@@ -75,7 +75,7 @@
     120
    ],
    "kith": true,
-   "name": "Bramble pup",
+   "name": "Burr cub",
    "look": "gl-thornpup:#b0603a",
    "skills": [
     "nip",
@@ -93,7 +93,7 @@
     102
    ],
    "kith": true,
-   "name": "Big bramble pup",
+   "name": "Big burr cub",
    "look": "gl-thornpup:#b0603a",
    "skills": [
     "nip",

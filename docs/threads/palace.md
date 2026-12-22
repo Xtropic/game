@@ -3,7 +3,7 @@ Sunmarch, from g61. Out of the east side of the Garden of Four Streams.
 
 - **Sent:** Speedy Azar. The palace's one sunbeam, passed from mirror to mirror, used to shine out along the caravan road. This
   autumn's great sandstorm buried it to the rooftops, and two caravans have been lost since (and found again). In the place already: a note from
-  her on a post just inside the garden's own gate (13, 16), which sets `morning.sent`; Mahin has one greeting for a Lee who has read it and one for a Lee who
+  her on a post just inside the garden's own gate (13, 15), which sets `morning.sent`; Mahin has one greeting for a Lee who has read it and one for a Lee who
   hasn't. Azar stands in Sunmarch, so her own line is for the story writer to add if there's room (from g61, while `quest.morning.1` is not set; set `morning.sent` too):
   - Azar: "The caravan road used to have a light on it, brighter than any star. The House of a Thousand Mornings. Now it's dark, and I
     steer by guessing. Mahin and her niece are digging it out with three spades. Go and see them. Through the garden, and out by its east gate. Tell them I sent someone small who asks questions."

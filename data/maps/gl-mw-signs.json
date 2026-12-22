@@ -29,11 +29,11 @@
   "TTTTTT,,,,,,,........,,,,.........,,,,.,,,TT",
   "TTTTTTTT,,,,TTTTTTTTT,,,TTTTTTTTTT,,,TTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT,,,TTTT..TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT,,,L,TTT..TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT,,,TTTT..TTTTTTT",
   "TTTTTTT,,,TTTTTTTTTTT,,,,TTTTTTTTTT..TTTTTTT",
-  "TTTTTT,,,,,TTTTTTTT,,L,,,,TTTTTTTTT..TTTTTTT",
+  "TTTTTT,,,,,TTTTTTTT,,L,,L,TTTTTTTTT..TTTTTTT",
   "TTTTT,,,,,,,.........,,,,............TTTTTTT",
   "TTTTT,,,,,,,.........,,,,............TTTTTTT",
   "TTTTTTT,,,,TTTTTTTTTT,,,TTTTTTTTTTTTTTTTTTTT",
@@ -56,6 +56,7 @@
    "when": {
     "flag": "muddlewood.friend",
     "not": [
+     "muddlewood.treasure",
      "muddlewood.out",
      "muddlewood.done"
     ]
@@ -71,6 +72,13 @@
     ]
    },
    "text": "The spectacles belong at the Grandfather Oak, past the Lantern Glade."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
   },
   {
    "when": {

@@ -17,10 +17,14 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
 
   /** The way to a tile (or to a tile beside it), round walls, water and people, never across a door or a step that would set something off. */
   const route = (x, y, beside) => page.evaluate(([x, y, beside]) => {
-    const s = window.__lull.scene(), m = s.map, W = m.width, id = (a, b) => b * W + a, [fx, fy] = s.feetTile(), full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y))), w = s.where();
+    let [fx, fy] = window.__lull.scene().feetTile(); const s = window.__lull.scene(), m = s.map, W = m.width, id = (a, b) => b * W + a, full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y))), w = s.where();
     const f = w.flags, all = (v) => (v === undefined ? [] : [v].flat()), on = (c) => !c || (all(c.flag).every((k) => f[k]) && !all(c.not).some((k) => f[k]) && Object.entries(c.atLeast ?? {}).every(([k, v]) => Number(f[k] ?? 0) >= v) && Object.entries(c.below ?? {}).every(([k, v]) => Number(f[k] ?? 0) < v));
     const goes = new Set(s.story.steps.filter((t) => t.map === w.map && on(t.when) && !JSON.stringify(t.do).startsWith('[{"set"')).map((t) => id(...t.at)));
     const ok = (a, b) => !m.solidAt(a, b) && !full.has(id(a, b)), goal = new Set((beside ? [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].filter(([a, b]) => !goes.has(id(a, b))) : [[x, y]]).filter(([a, b]) => ok(a, b)).map(([a, b]) => id(a, b)));
+    if (full.has(id(fx, fy))) { // leaning on somebody: his feet count as on their tile, but he's really on the one next to it, and has to set off from there
+      const off = ([a, b]) => Math.hypot(s.player.x - (a * 16 + 2), s.player.y - (b * 16 - 2)), at = [[0, 1], [1, 0], [0, -1], [-1, 0]].map(([a, b]) => [fx + a, fy + b]).filter(([a, b]) => ok(a, b)).sort((a, b) => off(a) - off(b))[0];
+      if (at) [fx, fy] = at;
+    }
     const from = new Map([[id(fx, fy), -1]]), todo = [[fx, fy]];
     for (let i = 0; i < todo.length; i++) {
       const [a, b] = todo[i], me = id(a, b); if (goal.has(me)) { const path = []; for (let k = me; k !== -1; k = from.get(k)) path.unshift([k % W, (k / W) | 0]); return path; }
@@ -31,8 +35,9 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   }, [x, y, beside]);
   /** Holds a direction until Lee has passed the middle of that tile (soon: has set foot on it), is stopped, or something happens. */
   const leg = async (key, x, y, dx, dy, soon = false) => {
-    await page.keyboard.down(key);
-    const what = await page.evaluate(([x, y, dx, dy, soon]) => new Promise((done) => {
+    // the key goes down and up inside the page, as the same events a keyboard sends: let go from out here it is late, and on a slow machine he is a tile too far by then
+    return page.evaluate(([code, x, y, dx, dy, soon]) => new Promise((end) => {
+      const send = (t) => window.dispatchEvent(new KeyboardEvent(t, { code, key: code, bubbles: true })), done = (how) => { send("keyup"); requestAnimationFrame(() => end(how)); }; send("keydown");
       const l = window.__lull, s = l.scene(), map = s.map.file.id, g = l.game, pos = () => `${s.player.x},${s.player.y}`; let at = pos(), t = g.playSeconds;
       const f = () => {
         if (s.map.file.id !== map || s.runner.busy || s.dialog.open || g.scenes.top !== s || s.fading) return done("happened");
@@ -40,20 +45,22 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
         if ((dx ? (s.player.x - (x * 16 + 2)) * dx : (s.player.y - (y * 16 - 2)) * dy) >= -0.5 || (soon && s.feetTile().join() === `${x},${y}`)) return done("there");
         if (pos() !== at) { at = pos(); t = g.playSeconds; } else if (g.playSeconds - t > 0.7) return done("stopped"); requestAnimationFrame(f);
       }; requestAnimationFrame(f);
-    }), [x, y, dx, dy, soon]);
-    await page.keyboard.up(key); return what;
+    }), [key, x, y, dx, dy, soon]);
   };
   /** Walks (at a run) to a tile, or beside it. Reads whatever comes up on the way and goes on. */
-  const to = async (x, y, beside = false, gently = false) => {
+  const to = async (x, y, beside = false, gently = false, maybe = false) => {
     const map = (await state()).map;
     for (let tries = 0; tries < 14; tries++) {
-      const path = await route(x, y, beside); if (!path) { const s = await state(); fail(`${map}: no way from ${s.tile} to ${x},${y}`); await p.shot(`noway-${short(map)}-${x}-${y}`); throw new Error("no way"); }
+      const path = await route(x, y, beside); if (!path) { const s = await state(); if (maybe) return s; /* the test has its own answer to being carried off somewhere else */ fail(`${map}: no way from ${s.tile} to ${x},${y}`); await p.shot(`noway-${short(map)}-${x}-${y}`); throw new Error("no way"); }
       if (path.length === 1) { const s = await state(); return s; }
       await frame(2); const care = gently || tries > 1; if (!care) await page.keyboard.down("Shift"); /* a slow machine draws so seldom that at a run he can hop right over a tile, and back, for ever: then he walks, and lets go sooner */ let i = 0, stop = false, last = "";
       while (i < path.length - 1 && !stop) {
         const dx = Math.sign(path[i + 1][0] - path[i][0]), dy = Math.sign(path[i + 1][1] - path[i][1]); let j = i + 1; while (j + 1 < path.length && path[j + 1][0] - path[j][0] === dx && path[j + 1][1] - path[j][1] === dy) j++;
-        const off = await page.evaluate(([x, y, dx]) => { const p = window.__lull.scene().player; return dx ? p.y - (y * 16 - 2) : p.x - (x * 16 + 2); }, [path[i][0], path[i][1], dx]);
-        if (Math.abs(off) > 3) { const d = -Math.sign(off); await leg(KEY[dx ? `0,${d}` : `${d},0`], path[i][0], path[i][1], dx ? 0 : d, dx ? d : 0); } // into the middle of the path first
+        const offset = () => page.evaluate(([x, y, dx]) => { const p = window.__lull.scene().player; return dx ? p.y - (y * 16 - 2) : p.x - (x * 16 + 2); }, [path[i][0], path[i][1], dx]);
+        for (let n = 0, off = await offset(); n < 12 && Math.abs(off) > 3; n++, off = await offset()) { // into the middle of the path first. On a slow machine one step can carry him past it, so he has a few goes
+          const d = -Math.sign(off); if (n === 1 && !care) await page.keyboard.up("Shift"); await leg(KEY[dx ? `0,${d}` : `${d},0`], path[i][0], path[i][1], dx ? 0 : d, dx ? d : 0); if ((await page.evaluate(() => window.__lull.scene().map.file.id)) !== map) break;
+        }
+        if (!care) await page.keyboard.down("Shift");
         const what = await leg(KEY[`${dx},${dy}`], path[j][0], path[j][1], dx, dy, tries > 1 && j === path.length - 1); walked += j - i; last = what; if (what !== "there") stop = true; i = j;
       }
       if (!care) await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
@@ -87,6 +94,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
       const went = await page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || s.glide || (a && (a.x !== x || a.y !== y)); }, [`${id}-${name}`, x, y], { timeout: 20000 }).catch(async () => { fail(`${name} wouldn't move from ${x},${y}: ${await page.evaluate(() => { const s = window.__lull.scene(); return JSON.stringify([s.player.x, s.player.y, s.player.facing, s.feetTile(), s.shoving, s.settle, s.glide && 1, window.__lull.game.input.axis()]); })}`); });
       await page.keyboard.up(key); if (!went) return; await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.glide && !s.runner.busy || s.dialog.open; }); await p.read(); await frame(2);
       const now = await actor(name); if (!now || (await flags())[`set.${id}-${name}`]) return; left = n - ((now[0] - from[0]) * dx + (now[1] - from[1]) * dy);
+      if (left < 0 && (await page.evaluate(([x, y, a, b]) => { const m = window.__lull.scene().map; return m.kindAt(x, y) === "ice" || m.kindAt(a, b) === "ice"; }, [x, y, ...now]))) return; // on ice it slides till something stops it: that isn't one too many
     }
   };
   /** A photograph at TV size, exactly as it is now. */

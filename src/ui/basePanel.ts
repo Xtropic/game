@@ -351,7 +351,7 @@ export class BasePanel {
     if (!st) { // not found yet: a hint of where to look, or what to breed
       y += this.text("???", x, y, fs + 6, "#8a7e68", true).height + 6;
       const sec = SECRETS.find((x) => x.id === sp);
-      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for rustling grass there${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
+      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for a rustling spot there (a small star)${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
       this.text(hint, x, y, fs - 1, "#bfae8e", false, w); return;
     }
     // its painting, its name, its lore
@@ -803,7 +803,7 @@ export class BasePanel {
         const fresh = !had.has(o.likely), pct = Math.round(o.chance * 100);
         const secret = GODLEE && secretsFor(k, m, { rng: Math.random, light: Number(f.glLight ?? 0), items: Object.keys(f).filter((x) => x.startsWith("have.") && f[x]).map((x) => x.slice(5)) }).some((x) => x.parents[0] !== "any" || x.parents[1] !== "any");
         if (secret) y += this.text("Likely baby: ???  Something about these two feels special...", x + 10, y, fs - 2, "#e8c8ff", true, w - 20).height + 4; // a secret critter is possible: say nothing more (Mathew 21 Dec)
-        else y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? ". NEW KIND!" : "."}${o.or.length ? ` Or: ${o.or.map(nm).join(", ")}.` : ""}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
+        else y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? ". NEW KIND!" : "."}${o.or.some((x) => nm(x) !== nm(o.likely)) ? ` Or: ${o.or.map(nm).filter((x) => x !== nm(o.likely)).join(", ")}.` : ""}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
         y += this.text(GODLEE ? "A baby's stars come from both parents, and the more they were trained, the more it can grow." : "A baby's stars come from both parents, so breed your best.", x + 10, y, fs - 3, "#9a8e78", false, w - 20).height + 6;
         if (onM && this.focusSpan) this.focusSpan[1] = y - this.focusSpan[0]; // choosing a partner scrolls the likely baby into view too
       }

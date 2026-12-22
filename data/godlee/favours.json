@@ -730,12 +730,8 @@
  "temur": {
   "name": "Temur",
   "where": "Frostmoor",
-  "flag": "glOyun",
+  "flag": "glHounds",
   "stages": [
-   "g64",
-   "g65",
-   "g66",
-   "g67",
    "g68",
    "g69",
    "g100",
@@ -936,7 +932,7 @@
   "name": "Batu, who wants to ride",
   "where": "The Winter Market",
   "steps": [
-   "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+   "Talk to Grandfather Sukh about the box. (The Winter Market, the ger with the red band, right by the river, at the west end.)",
    "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
    "Find the girl on the west side of the Ring Camp, who keeps her door open.",
    "Run and tell the other Odval! She's at the south gate of the Winter Market."
@@ -959,8 +955,8 @@
   "where": "The Haggle",
   "steps": [
    "Look for clues in Mrs Marrable's garden, at the top of Tumble Lane.",
-   "Ask who saw or heard something: Ivy, by Tumble Lane in Cobblers' Row, and Perkin, on the jetty past the bridge at Duckpaddle Wharf.",
-   "Look at the end of Tumble Lane, where it meets the river, and work out what happened.",
+   "Go down Tumble Lane and ask who heard something: Ivy, near the bottom, on the right. Then Perkin, down at the river, on the jetty past the bridge.",
+   "Look at the bottom of Tumble Lane, where it meets the river, and work out what happened.",
    "Follow the river to the far end of Duckpaddle Wharf. Look by the wobbly bridge."
   ],
   "city": true
@@ -969,11 +965,11 @@
   "name": "Tuppence",
   "where": "The Haggle",
   "steps": [
-   "Swap the button. Mabel Plank the bargee is on the quay at Duckpaddle Wharf, holding her trousers up.",
-   "Swap the rope. Alby's on the green in the Haggle, and his goat keeps wandering off.",
-   "Swap the cheese. Old Wilf minds the bridge at Duckpaddle Wharf, and he's missed his lunch.",
-   "Swap the boathook. Miss Rusk's scrapyard is on the north side of Duckpaddle Wharf, the round house with the thatched roof.",
-   "Take the hammer to the clock tower, in the square in the Haggle."
+   "Swap the button. Go past the clock tower and down Tumble Lane to the river. Mabel Plank is on the quay, holding her trousers up.",
+   "Swap the rope. Go back up Tumble Lane. Alby's on the green, on the left by the pond, and his goat keeps wandering off.",
+   "Swap the cheese. Go down to the river and turn right for the big bridge. Old Wilf is on it, and he's missed his lunch.",
+   "Swap the boathook. Miss Rusk's scrapyard is on this side of the river. It's the round house with the thatched roof.",
+   "Take the hammer up Tumble Lane to the clock tower, by the market."
   ],
   "city": true
  },
@@ -982,10 +978,10 @@
   "where": "The Grand Bazaar",
   "steps": [
    "Find Behrooz, the old water-master. He's up on the south end of the city wall, at the Caravan Gate.",
-   "Fill a cup at the four-ways fountain, in the middle of the bottom of the Grand Bazaar.",
+   "Fill a cup with new water, for Behrooz. The camels' trough at the Caravan Gate has a spout, near the dark tent.",
    "Take the cup to Behrooz, up on the city wall (Caravan Gate, south end).",
-   "Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter).",
-   "Go and tell Behrooz it worked. He's still up on the wall, listening."
+   "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left).",
+   "Go and tell Behrooz it worked. He's by the fountain, at the bottom of the Grand Bazaar."
   ],
   "city": true
  },
@@ -1014,9 +1010,9 @@
   "name": "Hamid, the proudest boy in Sunmarch",
   "where": "The Caravan Gate",
   "steps": [
-   "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
+   "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left).",
    "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid.",
-   "Take Pudding to the camel judge, in front of the tents."
+   "It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate)."
   ],
   "city": true
  },
@@ -1024,7 +1020,7 @@
   "name": "Mistress Farzaneh, who teaches numbers",
   "where": "The Observatory Quarter",
   "steps": [
-   "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
+   "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle).",
    "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
   ],
   "city": true
@@ -1033,8 +1029,8 @@
   "name": "Bellamy Brine, bell-tuner",
   "where": "The Stilt Rows",
   "steps": [
-   "Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge.",
-   "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge.",
+   "Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside.",
+   "Carry the three bells up the Ridge to the Tip. It's the clock tower, right in the middle. Just keep going round!",
    "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
   ],
   "city": true
@@ -1043,8 +1039,8 @@
   "name": "Limpet",
   "where": "The Stilt Rows",
   "steps": [
-   "Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in).",
-   "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+   "Three parcels, three people. Finn Reedy the fiddler lives south of the market, under the yellow roof. Mrs Purl and Cook Dollop live on the Ridge, at the way in from the old square: she's on the left, and the Cook's on the right.",
+   "One more thing fell out of the bag. Take it to the Wet Post Office, the blue roof north of the market, and dry out the label."
   ],
   "city": true
  },
@@ -1056,8 +1052,9 @@
    "Get across the Sunny Deck.",
    "Find the hatch handle, up in the Rigging.",
    "Cross the Orange Garden.",
-   "Roll the globe home, and see who's knocking.",
-   "Tell Bosun Bootle what the Captain was really saying."
+   "Roll the brass globe home.",
+   "See who's knocking, behind the golden doors.",
+   "Tell Bosun Bootle what the Captain was really saying. He's by the golden doors."
   ],
   "city": true
  },

@@ -65,6 +65,7 @@
   "morning-kitten",
   "morning-hodhod-dawn"
  ],
+ "faraway": [],
  "from": [
   "gl-garden"
  ],
@@ -78,7 +79,9 @@
   "morning.still",
   "morning.been",
   "morning.parv",
-  "morning.sent"
+  "morning.sent",
+  "morning.bells",
+  "morning.stir"
  ],
  "apart": [],
  "first": {

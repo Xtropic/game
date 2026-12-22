@@ -404,7 +404,7 @@ def add(G):
         "______",
         "__tt__",
         "______"],
-        [("in-gardener", 4, 3, "sm-woman5", run("inGardenHouse"), None, "Shirin the seed-keeper")]))
+        [("in-gardener", 4, 3, "sm-woman5", run("inGardenHouse"), None, "Parisa the seed-keeper")]))
 
     # ======================================================== Skyreef
     S["inRopeHut"] = [say("rope", "My cousin does the walking. I do the rope. Twist the fibres one way to make a strand, then twist three strands together the other way."),

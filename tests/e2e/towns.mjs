@@ -3,6 +3,7 @@
 //                     PART=rooms   in and out of every house with a room, talking to everybody inside
 //                     PART=<quest> plays that quest from the first word to the reward, walking all the way
 // Each part takes about a minute, so they can run side by side. No PART runs the lot. SHOTS=1 also photographs each stop at TV size.
+import { centre, setOff, stride, stuckOn } from "./lib/steps.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -16,7 +17,7 @@ const TOWNS = {
     hgpumpkin: ["marrable", "I'll find out", ["q-hgpumpkin-1-find", "twin1", "angler", ["q-hgpumpkin-3-find", "Nobody. She rolled down the hill and floated away!"], "q-hgpumpkin-4-find"]],
     hgswap: ["tuppence", "I'll try", ["bargee", "goatherd", "bridge", "scrap", ["q-hgswap-5-find", "Move the weight up, so it's shorter"]]] } },
   tidewhistle: { stage: "g50", from: ["gl-tidewhistle", 16, 14], quests: {
-    twbells: ["tuner", "I'll find them", [["q-twbells-1a-find", "Give her a puzzle she'll like more"], "boats", "potter", ["q-twbells-2-find", "The great big one"], "belllow", "bellhigh", "bellmid"]],
+    twbells: ["tuner", "I'll find them", [["q-twbells-1a-find", "Give her a puzzle she'll like more"], "boats", "potter", ["hooks", "The great big one"], "belllow", "bellhigh", "bellmid"]],
     twpost: ["limpet", "I'll help", [["fiddle", "The long thin one that goes PING"], ["cook", "The square one that smells of onions"], ["purl", "The round one that's snoring"], ["q-twpost-2-find", "Limpet!"]]] } },
 };
 const ID = process.env.CITY ?? "higglebridge", T = TOWNS[ID], PART = process.env.PART, meta = JSON.parse(await readFile(fileURLToPath(new URL(`../../data/godlee/cities/${ID}.json`, import.meta.url)), "utf8"));
@@ -25,6 +26,8 @@ const SMALL = { width: 640, height: 360 }, TV = { width: 1920, height: 1080 };
 const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(60000);
+  if (process.env.SLOW) await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: Number(process.env.SLOW) }); // SLOW=6 plays it about as slowly as GitHub's machines do
+  await setOff(page);
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const press = async (k, ms = 120) => { await page.keyboard.press(k, { delay: k.startsWith("Arrow") ? 70 : 0 }); await page.waitForTimeout(ms); };
   const ex = () => page.evaluate(() => window.__lull.explore());
@@ -39,7 +42,7 @@ try {
 
   /** The way from Lee's feet to a tile (or next to it), round walls and people, as straight runs. */
   const route = (x, y, beside) => page.evaluate(([x, y, beside]) => {
-    const s = window.__lull.scene(), m = s.map, [fx, fy] = s.feetTile(), id = (a, b) => b * m.width + a, full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y)));
+    const s = window.__lull.scene(), m = s.map, [fx, fy] = window.__foot(), id = (a, b) => b * m.width + a, full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y)));
     const goal = new Set((beside ? [[x, y + 1], [x, y - 1], [x + 1, y], [x - 1, y]] : [[x, y]]).filter(([a, b]) => !m.solidAt(a, b) && !full.has(id(a, b)) && !(beside && ["door", "exit"].includes(m.kindAt(a, b)))).map(([a, b]) => id(a, b))), from = new Map([[id(fx, fy), -1]]), todo = [[fx, fy]];
     while (todo.length) {
       const [a, b] = todo.shift();
@@ -57,17 +60,16 @@ try {
       const p = await route(x, y, beside); if (!p) { fail(`${map}: no way to ${x},${y}`); return false; }
       if (p.length === 1) return true;
       // Lee can stop a few pixels off a tile's middle and catch on somebody standing beside the way: tap back to the middle first, and walk after a run has failed
-      for (let n = 0; n < 12; n++) { const [ox, oy] = await page.evaluate(() => { const s = window.__lull.scene(), p = s.player, [x, y] = s.feetTile(); return [p.x - (x * 16 + 2), p.y - (y * 16 - 2)]; }); const nudge = Math.abs(ox) > 2.5 ? (ox > 0 ? "ArrowLeft" : "ArrowRight") : Math.abs(oy) > 2.5 ? (oy > 0 ? "ArrowUp" : "ArrowDown") : ""; if (!nudge) break; await page.keyboard.press(nudge, { delay: 25 }); await page.waitForTimeout(30); if ((await ex()).map !== map) return true; }
+      if (!(await centre(page, map))) return true;
       let i = 0; if (tries % 3 === 0) await page.keyboard.down("Shift");
       while (i < p.length - 1) {
         const dx = p[i + 1][0] - p[i][0], dy = p[i + 1][1] - p[i][1]; let j = i + 1; while (j + 1 < p.length && p[j + 1][0] - p[j][0] === dx && p[j + 1][1] - p[j][1] === dy) j++;
-        const k = dx > 0 ? "ArrowRight" : dx < 0 ? "ArrowLeft" : dy > 0 ? "ArrowDown" : "ArrowUp"; walked += (j - i) / RUN; await page.keyboard.down(k);
-        const there = await page.waitForFunction(([m, x, y, dx, dy]) => { const s = window.__lull.scene(), p = s.player; if (s.map.file.id !== m || s.runner.busy) return "gone"; const ox = p.x - (x * 16 + 2), oy = p.y - (y * 16 - 2); return (dx ? ox * dx : oy * dy) >= -2 ? "there" : false; }, [map, p[j][0], p[j][1], dx, dy], { polling: "raf", timeout: 4000 + (j - i) * 1500 }).then((h) => h.jsonValue()).catch(() => "stuck");
-        await page.keyboard.up(k); if (there === "stuck") break; if (there === "gone") { await page.keyboard.up("Shift"); await page.waitForTimeout(500); return (await read()).map !== map || !!(await read()); } i = j;
+        const k = dx > 0 ? "ArrowRight" : dx < 0 ? "ArrowLeft" : dy > 0 ? "ArrowDown" : "ArrowUp"; walked += (j - i) / RUN; 
+        const there = await stride(page, k, map, p[j][0], p[j][1], dx, dy); if (there === "stuck") break; if (there === "gone") { await page.keyboard.up("Shift"); await page.waitForTimeout(500); return (await read()).map !== map || !!(await read()); } i = j;
       }
       await page.keyboard.up("Shift"); const at = await page.evaluate(() => window.__lull.scene().feetTile()); if (at[0] === p.at(-1)[0] && at[1] === p.at(-1)[1]) return true;
     }
-    fail(`${map}: never got to ${x},${y}`); return false;
+    fail(`${map}: never got to ${x},${y}: ${await stuckOn(page)}`); return false;
   };
   /** Goes through a gate or door and says where Lee ends up. */
   const through = async (x, y, to, name) => { await walk(x, y); for (let i = 0; i < 40 && (await ex()).map !== to; i++) await page.waitForTimeout(150); const d = await read(); if (d.map !== to) fail(`${name}: Lee is at ${d.map}, not ${to}`); else ok(name); await painted(); };

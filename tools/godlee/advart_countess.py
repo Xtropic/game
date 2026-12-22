@@ -112,9 +112,9 @@ def _boots(im, k, spots):
         if hue not in dyed: a = arr.copy(); a[..., :3] = a[..., :3] if hue is None else cityart._hue(a[..., :3], hue); dyed[hue] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
         q = dyed[hue].resize((int(crab.width * h * k / crab.height), int(h * k)), Image.LANCZOS); im.alpha_composite(q.transpose(Image.FLIP_LEFT_RIGHT) if flip else q, (int(x * k), int((foot - h) * k)))
 HUES = (150, 60, 220, 300, 100, 190, 260)
-@thing(14, 2.95)
-def march(im, d, k, _="1"):  # boot, boot, boot, boot: four rows of them, very nearly in step
-    _boots(im, k, [(.05, 2.3, 1.15, None, False)] + [(1.6 + i * 1.12 + (j % 2) * .5, 1.35 + j * .5 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
+@thing(17.2, 2.95)
+def march(im, d, k, _="1"):  # (bare at the left, because the view trails behind him) boot, boot, boot, boot: four rows of them, very nearly in step
+    _boots(im, k, [(5.05, 2.3, 1.15, None, False)] + [(6.3 + i * 1.0 + (j % 2) * .5, 1.35 + j * .5 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
 @thing(4.6, 2.3)
 def party(im, d, k, n="1"):  # a knot of dancers, facing every way
     n = int(n); _boots(im, k, [(.05 + i * .85 + (j % 2) * .4, 1.4 + j * .8 - .14 * ((i + j + n) % 3), .86 + .06 * ((i + n) % 4), HUES[(i * 3 + j + n) % 7], (i + j + n) % 2) for j in range(2) for i in range(5)][:9])

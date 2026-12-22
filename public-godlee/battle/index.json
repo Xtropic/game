@@ -705,19 +705,19 @@
   "file": "hg-tuppence.webp"
  },
  "th-limpet": {
-  "file": "th-limpet.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "file": "th-limpet.webp"
  },
  "eg-una": {
   "file": "eg-una.webp",
   "rig": "person",
-  "h": 54
+  "h": 45
  },
  "fm-batu": {
   "file": "fm-batu.webp",
   "rig": "person",
-  "h": 54
+  "h": 44
  },
  "bd-rimewing": {
   "file": "bd-rimewing.webp",
@@ -1131,6 +1131,36 @@
   "file": "gl-coralnewt.webp",
   "rig": "beast",
   "h": 26,
+  "left": true
+ },
+ "heir-bell-bearer": {
+  "file": "heir-bell-bearer.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "heir-first-light": {
+  "file": "heir-first-light.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "heir-first-loftbuck": {
+  "file": "heir-first-loftbuck.webp",
+  "rig": "beast",
+  "h": 40,
+  "left": true
+ },
+ "heir-salt-king": {
+  "file": "heir-salt-king.webp",
+  "rig": "beast",
+  "h": 40,
+  "left": true
+ },
+ "hearthbull": {
+  "file": "hearthbull.webp",
+  "rig": "beast",
+  "h": 34,
   "left": true
  },
  "gl-tingull": {

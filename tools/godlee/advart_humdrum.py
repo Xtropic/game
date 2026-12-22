@@ -231,8 +231,12 @@ def hdheather(im, d, k, col="c060b0"):
 def _woolly(im, k, x, y, w, deep=1.):
     """One of the mountain's own beasts: a soft slate-blue coat, cream horns and face left as they are."""
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); _figure(lay, k, "battle/gl-bellower.webp", x, y, w); a = np.asarray(lay).astype(np.float32).copy(); rgb = a[..., :3]; lum = rgb.mean(-1, keepdims=True); H = a.shape[0]; yy, xx = np.mgrid[0:H, 0:a.shape[1]].astype(np.float32); X, Y = (xx / k - x) / w, (yy / k - y) / w
-    horn = ((X - .14) ** 2 / .16 ** 2 + (Y - .10) ** 2 / .13 ** 2 < 1) | ((X - .47) ** 2 / .13 ** 2 + (Y - .12) ** 2 / .16 ** 2 < 1); horn &= (rgb[..., 0] - rgb[..., 2] > 62) & (lum[..., 0] < 182); eye = (X - .33) ** 2 + (Y - .42) ** 2 < .055 ** 2
-    new = lum * np.array((.62, .76, 1.02)) + np.array((14, 18, 26)); new = new * deep; keep = (horn | eye)[..., None]; a[..., :3] = np.clip(np.where(keep, rgb, new), 0, 255); im.alpha_composite(Image.fromarray(a.astype(np.uint8)))
+    # his horns, outlined by hand on the painting (in its own pixels, 363 across)
+    m = Image.new("L", im.size, 0); q = ImageDraw.Draw(m); u = w * k / 363
+    for p in (((71, 12), (63, 12), (42, 18), (25, 32), (16, 50), (14, 65), (18, 78), (24, 87), (30, 73), (40, 59), (45, 48), (49, 38), (57, 26), (71, 17)), ((212, 0), (208, 8), (209, 25), (204, 37), (189, 49), (169, 54), (145, 58), (134, 66), (132, 78), (138, 94), (153, 106), (180, 98), (201, 89), (215, 76), (224, 55), (226, 33), (221, 14), (214, 1))): q.polygon([(x * k + a_ * u, y * k + b_ * u) for a_, b_ in p], fill=255)
+    from PIL import ImageFilter
+    horn = np.asarray(m.filter(ImageFilter.GaussianBlur(u * .8))).astype(np.float32)[..., None] / 255; eye = np.clip(1.5 - np.hypot(X - .33, Y - .42) / .036, 0, 1)[..., None]
+    new = lum * np.array((.62, .76, 1.02)) + np.array((14, 18, 26)); new = new * deep; keep = np.maximum(horn, eye); a[..., :3] = np.clip(rgb * keep + new * (1 - keep), 0, 255); im.alpha_composite(Image.fromarray(a.astype(np.uint8)))
 
 
 @thing(4.2, 4.9)

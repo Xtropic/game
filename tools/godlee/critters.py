@@ -47,7 +47,7 @@ SPOTS = [
     ("gl-frostmoor", "snow", 15, ["snow-strider", "fog-reedcat"], "gl-spar6"), ("gl-frozenlake", "snow", 15, ["plateau-ironback", "cliff-bellower"], "gl-spar6"),
     ("gl-underroot", "forest", 17, ["dusk-gloamer", "spire-loper"], "gl-spar6"),
 ]
-PIN = {}  # map: (x, y), where a town wants its rustling spot to be
+PIN = {"gl-puddlebrook": (18, 7)}  # Lee's first catch is on open grass, not behind the cottage roof (critter audit 14). map: (x, y), where a town wants its rustling spot to be
 PLACED = PIN  # the volcano's name for the same thing
 FOE_AT = [[168, 96], [196, 120], [224, 102]]
 
@@ -158,6 +158,7 @@ def spot_on(map_id, taken, which, open_around=7, extra=()):
 def add(G):
     """Called from part1.py once every part has added its actors and battles."""
     n, opt, choose, actor = (G[k] for k in ("n", "opt", "choose", "actor"))
+    quiet = lambda m: {"stage": [f"g{i}" for i in range(1, 121) if i != 67]} if m == "gl-frostmoor" else {}  # nothing sparkles in the sad scene
     S, actors, battles = G["S"], G["actors"], G["battles"]
     for i, (m, backdrop, level, kinds, kit) in enumerate(SPOTS):
         if not os.path.exists(os.path.join(MAPS, f"{m}.json")): continue
@@ -174,13 +175,13 @@ def add(G):
                              at=FOE_AT[j], hp=14 + 4 * level, kith=True, level=level, species=k["species"], temperament=k["temper"]))
         bid = f"gl-wild-{m[3:]}"
         battles[bid] = dict(id=bid, name=f"Wild critters: {a['name'].lower()}s and a {b['name'].lower()}", backdrop=backdrop,
-                            intro=["Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."],
+                            intro=["Wild critters! Lee's Soft whistle (on the Team tab) calms one. A calm critter may make friends after the fight."],
                             won="The critters settle down", lost="The critters scatter", units=[*allies, *foes])
         S[f"wild.{m[3:]}"] = [
             n(f"Something rustles. A {a['name'].lower()}? Something small is watching Lee."),
             choose("Look closer?", opt("Creep closer", [{"battle": bid, "win": [], "lose": [n("The critters scatter. They'll be back.")]}]), opt("Leave them be", [])),
         ]
-        actors.append(actor(f"wild-{m[3:]}", m, at[0], at[1], "glint", [G["run"](f"wild.{m[3:]}")], {"flag": "glKind"}, "Something rustling"))
+        actors.append(actor(f"wild-{m[3:]}", m, at[0], at[1], "glint", [G["run"](f"wild.{m[3:]}")], {"flag": "glKind", **quiet(m)}, "Something rustling"))
     G["cast"]["posy"] = "Posy"
     # the Critter League's rings: a signpost in each host town opens that ring
     for r in RINGS:
@@ -188,7 +189,7 @@ def add(G):
         at = spot_on(r["map"], taken, 1)
         if not at: continue
         S[f"ring.{r['id']}"] = [n(f"A roped ring and a chalk board: {r['name']}. Only critters in the ring: Lee calls the moves from behind the rope."), {"menu": f"tourney:{r['id']}"}]
-        actors.append(actor(f"ring-{r['id']}", r["map"], at[0], at[1], "glint", [G["run"](f"ring.{r['id']}")], {"flag": "glKind"}, r["name"]))
+        actors.append(actor(f"ring-{r['id']}", r["map"], at[0], at[1], "glint", [G["run"](f"ring.{r['id']}")], {"flag": "glKind", **quiet(r["map"])}, r["name"]))
     here = os.path.join(HERE, "..", "..", "data", "godlee")
     with open(os.path.join(here, "tournaments.json"), "w") as f:
         json.dump(dict(ranks=RANKS, rivalNews=[dict(since=a, text=b) for a, b in RIVAL_NEWS], events=[{**{k: v for k, v in r.items() if k not in ("map", "rounds")}, "rounds": [dict(name=nm, foes=foes) for nm, foes in r["rounds"]]} for r in RINGS]), f, indent=1); f.write("\n")

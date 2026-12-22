@@ -92,6 +92,10 @@ export class TitleScene implements Scene {
     this.draw();
   }
 
+  /** What becomes of the games already here. */
+  private lose?: string;
+  private losing(): string { return (this.lose ??= this.losingNow()); }
+  private losingNow(): string { const l = this.game?.saves.wouldLose; return l ? `There's no room for them all: the ${Math.max(1, Math.round(l.playSeconds / 60))}-minute game will go.` : "Your old game is kept: find it in Menu > Save."; }
   private draw(): void {
     if (this.gone || !this.game) return;
     const { W, H } = this;
@@ -122,7 +126,7 @@ export class TitleScene implements Scene {
     this.hint.text = this.picking
       ? `How hard should the fights be?${"\n".repeat(9)}You can change this any time: Menu > Settings > Difficulty.\n${ok}: choose     ${back}: go back`
       : this.confirming
-      ? `Start a brand new game?\nYour old game is kept: find it in Menu > Save.\n\n${ok}: yes, start again     ${back}: no, go back`
+      ? `Start a brand new game?\n${this.losing()}\n\n${ok}: yes, start again     ${back}: no, go back`
       : `${ok} to choose${this.game.saves.kept ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
     this.hint.scale.set(s);
     this.hint.x = W * 0.07; this.hint.y = this.confirming || this.picking ? H * 0.48 : H * 0.48 + this.options.length * 64 * s + 16;

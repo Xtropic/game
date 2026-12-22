@@ -213,12 +213,6 @@ def pole(im, d, k, _="1"):  # what a washing line or a string of flags is tied t
     box(im, k, .13, .1, .27, 3.55, WOOD); ell(im, k, .2, .1, .1, .08, (196, 72, 52), line=3)
 
 
-def strung(m, pic, x, y, w, up):
-    """A line hung over the way between two thin poles: people walk under it, and past the poles."""
-    m.hang(pic, x, y, w, up)
-    for px in (x - .15, x + w - .15): m.prop("made/pole", px, y, .33, solid=0)
-
-
 # ---- more for Tidewhistle ----
 @thing(2.4, 1.9)
 def octopus(im, d, k, _="1"):  # in a rock pool, holding a tiny bell
@@ -263,3 +257,15 @@ def parcels(im, d, k, _="1"):
 def songboard(im, d, k, _="1"):  # the words of the Goodnight Tune
     box(im, k, .05, .1, 1.55, 1.2, (84, 120, 140)); d = ImageDraw.Draw(im)
     for y, x1 in ((.34, 1.3), (.58, 1.15), (.82, 1.36), (1.02, .9)): d.line((.24 * k, y * k, x1 * k, y * k), fill=(246, 238, 214), width=13)
+
+
+@thing(3.6, 2.6)
+def lampboat(im, d, k, col="7a5a9a"):  # out at sea with its lamp lit
+    c = tuple(int(col[i:i + 2], 16) for i in (0, 2, 4)); ell(im, k, 2.55, .72, .7, .62, (255, 226, 130)); im.putalpha(im.getchannel("A").point(lambda v: v * 2 // 5)); box(im, k, 2.48, .7, 2.6, 1.6, DARK)
+    ell(im, k, 2.54, .7, .22, .26, (255, 206, 84)); poly(im, k, [(.1, 1.5), (3.5, 1.5), (3.1, 2.2), (2.7, 2.45), (.9, 2.45), (.5, 2.2)], c, .55, 1.25, 6); ell(im, k, 1.3, 1.0, .2, .2, (226, 172, 132)); poly(im, k, [(1.02, 1.55), (1.1, 1.2), (1.5, 1.2), (1.58, 1.55)], (60, 96, 120))
+
+
+@thing(2.6, 2.2)
+def slide(im, d, k, _="1"):  # the top of the groove down the shell, polished by trousers
+    poly(im, k, [(.25, .2), (2.0, .2), (2.5, 2.1), (.9, 2.1)], (206, 128, 122)); poly(im, k, [(.55, .3), (1.72, .3), (2.2, 2.08), (1.2, 2.08)], (250, 206, 196), .9, 1.1); d = ImageDraw.Draw(im)
+    for x in (.8, 1.1, 1.4): d.line((x * k, .42 * k, (x + .5) * k, 1.96 * k), fill=(255, 238, 232), width=9)

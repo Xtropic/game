@@ -24,7 +24,7 @@
   "TTTTT,---TTTTTTTT,,,LLLL,,,TTTTTTTTT,,,TTTTT",
   "TTTTT-----,TTTTT,,,,,,,,,,,,,,TTTTT,,,,,TTTT",
   "TTTT,,---,,TTTTL,,,,,,,,,,,,,,,TTT,,,,,,,TTT",
-  "TTTT,,,,,,,TTTT,,,,,,,,,,,,,,,,TT,,,,,,,,,TT",
+  "TTTT,,,,,,,TTTT,,,,,,,,,,,,,,,LTT,L,,,,,,,TT",
   "TTT,,,,,,,,,TTT,,,,,,,,,,,,,,,,TT,,,,L,,,,TT",
   "TTT,,,,,,,,,TTT,,,,,,,,,,,,,,,,TTT,,,,,,,,TT",
   "TTT,,,,,,,,,TTT,,LL,,,,,,,,,,LTTTT,,,,,,,TTT",
@@ -98,9 +98,9 @@
    "at": [
     [
      21,
-     12,
+     15,
      23,
-     13
+     16
     ]
    ]
   }
@@ -140,7 +140,7 @@
    "text": "He's by the oak. Go and stand in front of him.",
    "at": [
     22,
-    14
+    17
    ]
   },
   {
@@ -161,11 +161,7 @@
      "muddlewood.bp": 1
     }
    },
-   "text": "He's blocking the way to the water. He goes wherever there's a noise. Knock on a hollow log!",
-   "at": [
-    27,
-    24
-   ]
+   "text": "He's standing in front of the path to the water. He can't see. But he can hear."
   },
   {
    "when": {
@@ -176,6 +172,13 @@
     7,
     14
    ]
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
   }
  ]
 }

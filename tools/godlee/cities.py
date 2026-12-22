@@ -135,7 +135,7 @@ COLD = ["Oh. It's you. We heard what you did.", "I've nothing to say to you toda
 
 class City:
     def __init__(C, G, id):
-        C.G, C.id = G, id; C.S, C.actors, C.steps, C.cast = (G[k] for k in ("S", "actors", "steps", "cast"))
+        C.G, C.id = G, id; C.faraway = set(); C.S, C.actors, C.steps, C.cast = (G[k] for k in ("S", "actors", "steps", "cast"))
         C.maps, C.rooms, C.roomart, C.doors, C.hats, C.quests, C.finds, C.folkids, C.froms, C.cold, C.extra = {}, {}, {}, {}, [], [], [], [], [], 0, {}; C.coldof, C.errands, C.guides = {}, {}, {}
 
     def place(C, id, name, land, region, cold=None): C.pid, C.name, C.landid, C.region, C.coldlines = id, name, land, region, cold or COLD
@@ -264,6 +264,9 @@ class City:
     def thing(C, id, m, x, y, name, talk, look="glint", when=None):
         """Something to look at. Its sparkle fades once Lee has looked, so what he hasn't found yet stands out (exploreScene.ts)."""
         m, x, y = C.at(m, x, y); seen = [] if id.startswith("find-") else [C.G["sett"](**{f"seen.{C.pid}-{id}": True})]; a = C.G["actor"](f"{C.pid}-{id}", m, x, y, look, seen + C.lines(None, talk), when, name); C.actors.append(a); return a
+    def far(C, *a, **k):
+        """A thing Lee can see and never walk up to, like a boat out at sea."""
+        C.faraway.add(C.thing(*a, **k)["id"])
     def board(C, id, m, x, y, notices, pic="made/board"):
         """A notice board two tiles wide; its notices are read one after another."""
         C.maps[m].prop(pic, x, y, 2); return C.thing(id, m, x, y, "Notice board", notices)
@@ -349,7 +352,13 @@ class City:
                     return [iff({"flag": f"{q(k)}.{rest[0]}"}, togo(rest[1:], more), togo(rest[1:], (*more, parts[rest[0]]["left"])))]
                 if len(parts) == 1: mine = onward
                 elif all("left" in p_ for p_ in parts): mine = [sett(**{f"{q(k)}.{j}": True}), *togo([i for i in range(len(parts)) if i != j])]
-                else: mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, [toast(f"That's one. {st['todo']}")])]
+                else:
+                    def todo_left(j, i=0, names=()):  # says who, or what, is still to be found
+                        if i == len(parts): return [toast("Good! Still to go: " + " and ".join(names) + ".")]
+                        if i == j: return todo_left(j, i + 1, names)
+                        p2 = parts[i]; nm = p2.get("name") or next(b["name"] for b in C.actors if b["id"] == f"{C.pid}-{p2['who']}").split(",")[0]
+                        return [iff({"flag": f"{q(k)}.{i}"}, todo_left(j, i + 1, names), todo_left(j, i + 1, (*names, nm)))]
+                    mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, todo_left(j))]
                 stop = [q(k + 1)] + ([f"{q(k)}.{j}"] if len(parts) > 1 else [])
                 if "who" in p:
                     b = next(b for b in C.actors if b["id"] == f"{C.pid}-{p['who']}")
@@ -386,7 +395,7 @@ class City:
         with open(p, "w") as f: json.dump(d, f, indent=1)
         with open(os.path.join(HERE, "city_art", C.pid + ".json"), "w") as f: json.dump({**{m.id: m.art for m in C.maps.values()}, **C.roomart, **C.extra}, f); f.write("\n")
         C.check()
-        meta = dict(id=C.pid, name=C.name, land=C.landid, maps=list(C.maps), rooms=[r[0] for r in C.rooms.values()], hats=C.hats, quests=C.quests, finds=C.finds, people=C.folkids, **{"from": C.froms})
+        meta = dict(id=C.pid, name=C.name, land=C.landid, maps=list(C.maps), rooms=[r[0] for r in C.rooms.values()], hats=C.hats, quests=C.quests, finds=C.finds, people=C.folkids, faraway=sorted(C.faraway), **{"from": C.froms})
         with open(os.path.join(DATA, "godlee", "cities", C.pid + ".json"), "w") as f: json.dump(meta, f, indent=1, ensure_ascii=False); f.write("\n")
 
     def tidy(C, m):
@@ -419,7 +428,7 @@ class City:
                 seen.add((x, y)); todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
             cut = [(x, y) for y in range(len(g)) for x in range(len(g[0])) if ok(x, y) and (x, y) not in seen and (x, y) not in full]
             assert not cut or (mid not in C.maps and len(cut) < 3), f"{mid}: can't walk to {cut[:12]}\n" + C.show(mid, cut)
-            for a in here: assert any((a["x"] + dx, a["y"] + dy) in seen for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1))), f"{mid}: can't get to {a['id']} at {a['x']},{a['y']}\n" + C.show(mid, [])
+            for a in here: assert a["id"] in C.faraway or any((a["x"] + dx, a["y"] + dy) in seen for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1))), f"{mid}: can't get to {a['id']} at {a['x']},{a['y']}\n" + C.show(mid, [])
     def show(C, mid, cut):
         if mid not in C.maps: return ""
         g = [r[:] for r in C.maps[mid].g]
