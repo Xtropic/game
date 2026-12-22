@@ -26,7 +26,7 @@ import { GIFT_WORDS, SPECIES, kithAttrs, raisedGrit, trainCap, type Kith } from 
 import { readKith } from "../kith/upbringing";
 import { LORE, critterStory } from "../kith/lore";
 import { audio, sfx } from "../audio/music";
-import { BATTLE_SPEEDS, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
+import { BATTLE_SPEEDS, SCREEN_EDGES, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
 import { glKindOf, joinerFor, portrait } from "./joinCard";
 import { RECRUIT, compatWith, critterFightLevel, critterSkills, ownerOf } from "../edition/company";
 import { compatHearts } from "../kith/compat";
@@ -446,6 +446,7 @@ export class GameMenu {
       ...(GODLEE ? [] : [{ label: "3D world", value: () => (settings.get("world3d") ? "On" : "Off"), change: () => settings.set("world3d", !settings.get("world3d")) }]),
       ...(GODLEE && device.tv ? [] : [{ label: "Tilt to walk", value: () => (settings.get("tilt") ? "On" : "Off"), change: () => settings.set("tilt", !settings.get("tilt")) }]),
       { label: "Screen size", value: () => { const z = settings.get("screenSize"); return z ? `${Math.round(z * 100)}%` : `Auto (${Math.round(device.autoZoom() * 100)}%)`; }, change: (d) => settings.set("screenSize", cycle(SCREEN_SIZES, settings.get("screenSize"), d)) },
+      ...(device.tv ? [{ label: "Screen edges", value: () => (settings.get("screenEdges") ? `In ${settings.get("screenEdges")}%` : "Full"), change: (d: number) => settings.set("screenEdges", cycle(SCREEN_EDGES, settings.get("screenEdges"), d)) }] : []),
       ...(GODLEE && device.tv ? [] : [{ label: "Full screen", value: () => (typeof document !== "undefined" && document.fullscreenElement ? "On" : "Off"), change: () => { toggleFullscreen(); setTimeout(() => this.open && this.draw(), 300); } }]),
       { label: "Controller", value: () => { try { return typeof navigator !== "undefined" && navigator.getGamepads && [...navigator.getGamepads()].some((p) => p?.connected) ? "Connected" : "None found"; } catch { return "Not allowed here"; } }, change: () => undefined },
     ];
@@ -464,6 +465,7 @@ export class GameMenu {
     "Battle speed": "Hurries fights along. Timing rings keep their pace.",
     "Auto timing": "Hits and braces land well without pressing. T in a fight.",
     "Always run": "Run without holding Shift.",
+    "Screen edges": "If the TV cuts off words at the edges of the picture, move this up until you can read them all.",
     "Screen size": "How big everything is drawn. Auto makes it bigger on a TV (Edge on Xbox). Pick bigger if the words are hard to read from the sofa.",
     "Full screen": "Fills the whole screen, with no browser bar. Esc comes back out.",
     "Tilt to walk": "Phones and tablets: tilt the screen to walk, further to run. Off, or where tilt can't be read, drag on the left half of the screen instead.",
@@ -477,12 +479,12 @@ export class GameMenu {
       const go = () => { this.host.save(s); if (g.saves.failed) { this.msg = `Couldn't save to slot ${s}: this browser isn't keeping saves (private window, or storage full).`; sfx.bump(); } else { this.msg = `Saved to slot ${s}.`; sfx.pickup(); } };
       if (list.some((x) => x.slot === s)) { this.confirm = { text: `Save over slot ${s}?${say(" Enter to confirm, Esc to keep it.", "")}`, yes: go }; this.focus = "confirm"; } else go();
     } });
-    for (const s of ["1", "2", "3", "auto"] as Slot[]) if (list.some((x) => x.slot === s)) rows.push({ label: s === "auto" ? "Load the last autosave" : `Load slot ${s}`, sub: info(s), act: () => {
-      this.confirm = { text: `Load ${s === "auto" ? "the autosave" : `slot ${s}`}? Anything since your last save is lost.${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
+    for (const s of ["1", "2", "3", "auto", "old"] as Slot[]) if (list.some((x) => x.slot === s)) rows.push({ label: s === "auto" ? "Load the last autosave" : s === "old" ? "Load the game from before New Game" : `Load slot ${s}`, sub: info(s), act: () => {
+      this.confirm = { text: `Load ${s === "auto" ? "the autosave" : s === "old" ? "the game from before New Game" : `slot ${s}`}? Anything since your last save is lost.${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
     } });
     // Backups: a save kept in the browser can be lost if site data is cleared, so it can go to a file too.
     if (typeof document !== "undefined") {
-      rows.push({ label: "Back up to a file", sub: "Saves now, then downloads the save as a file", act: () => {
+      if (self === top) rows.push({ label: "Back up to a file", sub: "Saves now, then downloads the save as a file", act: () => {
         this.host.save("auto");
         const text = g.saves.exportText("auto"); if (!text) { sfx.bump(); return; }
         const a = document.createElement("a"), stamp = new Date().toISOString().slice(0, 10);
