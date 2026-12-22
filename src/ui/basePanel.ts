@@ -500,7 +500,8 @@ export class BasePanel {
       y += 8;
     });
     if (acts.length && this.sub !== "realm") this.text(say("Enter to choose what to do here.", "Tap again to choose what to do here."), x, y, fs - 2, "#9a8e78", false, w);
-    if (f["kd.lastNews"]) this.text(String(f["kd.lastNews"]), x, b.y + b.h - fs * 3, fs - 2, "#cfe8b0", false, w);
+    const beside = w - mw > 300; // the last news: next to the map under its key, or at the foot where there is no room
+    if (f["kd.lastNews"] && !(beside && choosing)) this.text(String(f["kd.lastNews"]), beside ? x + mw + 12 : x, beside ? b.y + (fs + 12) * 5 + 8 : b.y + b.h - fs * 3, fs - 2, "#cfe8b0", false, beside ? w - mw - 20 : w);
   }
 
   private sendOff(): void {
@@ -629,13 +630,13 @@ export class BasePanel {
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // title: what this is
     this.text(GODLEE ? "\u{1F4D6}  The lighthouse ledger" : "\u{1F4D6}  Thornwick ledger", x0 + 16, y0 + 10, small ? 18 : 22, "#f0c060", true);
-    const sub = this.text(small || GODLEE ? "Your home base" : "Your home base: party, buildings, jobs, weapons and kith", 0, y0 + (small ? 14 : 16), small ? 11 : 13, "#a89a80"); sub.x = x0 + W - sub.width - 16;
+    const sub = this.text(small || GODLEE ? "Your home base" : "Your home base: party, buildings, jobs, weapons and kith", 0, y0 + (small ? 14 : 16), small ? 11 : device.tv ? 16 : 13, "#a89a80"); sub.x = x0 + W - sub.width - 16;
     const perRow = small ? 4 : TABS.length, tw = (W - 24) / perRow, rowsH = Math.ceil(TABS.length / perRow) * 40 - 6;
     TABS.forEach((t, i) => {
       const tx = x0 + 12 + (i % perRow) * tw, ty = y0 + 44 + Math.floor(i / perRow) * 40, on = i === this.tab;
       this.view.addChild(new Graphics().roundRect(tx, ty, tw - 6, 34, 5).fill({ color: on ? 0x5a4018 : 0x221a12, alpha: 0.95 }).roundRect(tx, ty, tw - 6, 34, 5).stroke({ color: on ? GOLD : 0x4a3c28, width: on ? 2 : 1 }));
       this.hit(tx, ty, tw - 6, 34, () => { this.tab = i; this.i = 0; this.sub = "list"; });
-      const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
+      const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : device.tv ? 17 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
     });
     const short = h < 520;
     const help = this.text(`${TAB_HELP[TABS[this.tab]]}  (${device.taps ? "The Guide explains" : `${keyFor("guide")}:`} how it all works)`, x0 + 16, y0 + 44 + rowsH + 8, fs, "#fff4dc", false, W - 32);

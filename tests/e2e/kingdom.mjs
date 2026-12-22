@@ -77,7 +77,7 @@ try {
   f = await F(); if (f["kd.own.grey-watch"] !== "lee") fail(`the Grey Watch was not taken (${f["kd.own.grey-watch"]})`); else ok(`Grey Watch taken; coin ${f.coin}`);
   await ledger(2); await shot("7-after");
   // a rift with Emberglen: the warning, asked twice, called off, then gone through with and lost
-  await key("Escape", 400); await key("Escape", 400);
+  await key("Escape", 600);
   await page.evaluate(() => { const g = window.__lull.game; Object.assign(g.flags, { stage: "g60", "kd.rift.emberglen": true, "riftScene.emberglen": "rift", "recruited.grimma": true, "kd.march": "" }); g.scenes.top.changed(); }); await page.waitForTimeout(700); await settle();
   await ledger(2); await go("emberglen"); await shot("8-rift"); await key("Enter", 400);
   const at = await page.evaluate(() => window.__lull.game.scenes.top.base.realmActs().findIndex((a) => /^Break with/.test(a.label))); if (at < 0) fail("no way to march on Emberglen in a rift");
