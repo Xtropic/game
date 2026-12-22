@@ -13317,7 +13317,7 @@
     },
     {
      "say": "",
-     "text": "HAMMER YARDS: the tunnel at the top right. CLIFF TERRACES: the tunnel at the top left."
+     "text": "HAMMER YARDS: the tunnel on the right, under the pass road. CLIFF TERRACES: the tunnel on the left, under the boat landing."
     },
     {
      "say": "",
@@ -20260,7 +20260,7 @@
   {
    "id": "wild-clanghammer",
    "map": "gl-clanghammer",
-   "x": 26,
+   "x": 27,
    "y": 7,
    "look": "glint",
    "talk": [
@@ -28378,7 +28378,7 @@
      "goto": {
       "map": "gl-clanghammer",
       "x": 29,
-      "y": 5,
+      "y": 14,
       "facing": "left"
      }
     }
@@ -28395,7 +28395,7 @@
      "goto": {
       "map": "gl-clanghammer",
       "x": 29,
-      "y": 5,
+      "y": 14,
       "facing": "left"
      }
     }
@@ -28781,7 +28781,7 @@
      "goto": {
       "map": "gl-clanghammer",
       "x": 2,
-      "y": 5,
+      "y": 14,
       "facing": "right"
      }
     }
@@ -28798,7 +28798,7 @@
      "goto": {
       "map": "gl-clanghammer",
       "x": 2,
-      "y": 5,
+      "y": 14,
       "facing": "right"
      }
     }
@@ -29245,7 +29245,7 @@
    "map": "gl-clanghammer",
    "at": [
     31,
-    5
+    14
    ],
    "do": [
     {
@@ -29262,7 +29262,7 @@
    "map": "gl-clanghammer",
    "at": [
     0,
-    5
+    14
    ],
    "do": [
     {
@@ -29279,7 +29279,7 @@
    "map": "gl-clanghammer",
    "at": [
     31,
-    6
+    15
    ],
    "do": [
     {
@@ -29296,7 +29296,7 @@
    "map": "gl-clanghammer",
    "at": [
     0,
-    6
+    15
    ],
    "do": [
     {

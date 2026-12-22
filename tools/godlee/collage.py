@@ -80,7 +80,8 @@ def harvest():
         d = json.load(open(f"data/maps/{mid}.json")); L = d["legend"]; rows = d["rows"]
         th, tw = len(rows), len(rows[0])
         kinds = [[GROUND_OF.get(L.get(c, "grass"), L.get(c, "grass")) for c in r] for r in rows]
-        img = Image.open(f"{OUT}/{e['dir']}{e['ground']}").convert("RGB")
+        first = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")  # as it was before a city was joined to it (cityart.join): no lamps or stairs in the patches
+        img = Image.open(first if os.path.exists(first) else f"{OUT}/{e['dir']}{e['ground']}").convert("RGB")
         A = e.get("apron", 0)
         ppt = img.width / (tw + 2 * A)
         block = np.zeros((th, tw), bool)  # near buildings and fronts: skip

@@ -297,11 +297,11 @@ def under(im, raw, city, A, PX, rock):
     big = np.pad(sky, A, mode="edge"); mask = np.asarray(Image.fromarray((~big).astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
     wob = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 3); wob = np.asarray(Image.fromarray((wob / wob.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
     land = blur(mask, PX * .12) + wob * .05 > .5
-    if sky.any() and city.get("drop") == "cliff":  # looking down into a gorge: ledge under ledge, bluer as it goes, and a thread of river at the bottom
-        g = ndi.gaussian_filter(np.random.default_rng(8).standard_normal((H // 24 + 2, W // 24 + 2)), (PX / 24 * 1.1, PX / 24 * 2.4)); n = np.asarray(Image.fromarray(((g - g.min()) / (g.max() - g.min())).astype(np.float32)).resize((W, H), Image.BICUBIC)); down = 1 - np.abs(n - .5) * 2
-        band = down * 7 + wob * .10; step = np.floor(band) / 7; f = band - np.floor(band); fog = np.array([96, 116, 146], np.float32); rock_ = np.array([92, 86, 96], np.float32)
-        deep = (rock_ * (1 - step[..., None]) + fog * step[..., None]) * (.62 + .22 * step + .16 * np.clip(f * 3, 0, 1) - .10 * np.exp(-f * 14))[..., None] + (np.exp(-((f - .07) / .03) ** 2) * 9)[..., None] + (a.mean(-1, keepdims=True) - a.mean()) * .22
-        stream = np.exp(-((n - .5) / .022) ** 2)[..., None]; a = np.where(land[..., None], a, deep * (1 - stream * .8) + np.array([140, 186, 204]) * stream * .8)
+    if sky.any() and city.get("drop") == "cliff":  # looking down into a gorge: ledge under ledge, further and further below the land, until it's lost in blue mist
+        g = ndi.gaussian_filter(np.random.default_rng(8).standard_normal((H // 24 + 2, W // 24 + 2)), PX / 24 * 1.2); far = ndi.distance_transform_edt(~land[::8, ::8]) * 8 / PX * .85 + 1.3 * np.asarray(Image.fromarray((g / g.std()).astype(np.float32)).resize((len(land[0, ::8]), len(land[::8])), Image.BICUBIC))
+        far = np.clip(np.asarray(Image.fromarray(far.astype(np.float32)).resize((W, H), Image.BICUBIC)) + wob * .13, 0, 8); step = np.floor(far) / 8; f = far - np.floor(far); k = step[..., None]
+        deep = (np.array([104, 92, 90], np.float32) * (1 - k) + np.array([112, 130, 156], np.float32) * k) * (.60 + .28 * k); face = np.clip(1 - f / .42, 0, 1)[..., None]  # each ledge: a dark face, then its lit top
+        a = np.where(land[..., None], a, deep * (1 - .34 * face * (1 - k)) + (np.exp(-((f - .47) / .05) ** 2) * 13)[..., None] * (1 - k) + (a.mean(-1, keepdims=True) - 100) * .30 * (1 - k * .8))
     if sky.any() and city.get("cliff", 2.2):
         depth = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)  # how far below the land's lower edge each pixel is, straight down
         for y in range(H): run = np.where(land[y], 0, run + 1); depth[y] = run

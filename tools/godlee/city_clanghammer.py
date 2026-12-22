@@ -37,14 +37,14 @@ def build(C):
 
 
 def ways(C):
-    """The gates from the old town. Top town: tunnels in its north-east and north-west walls, a stair in its south wall. Lower Works: both ends of the canal,
+    """The gates from the old town. Top town: tunnels in its east and west walls, below the road, a stair in its south wall. Lower Works: both ends of the canal,
     and a stone walk over the lock gate, so both banks can be walked."""
-    C.patch(CH, {**{(x, 5): "path" for x in (28, 29, 30)}, **{(x, 6): "path" for x in (29, 30)}, (31, 5): "exit", (31, 6): "exit", **{(x, 5): "path" for x in (1, 2, 3)}, **{(x, 6): "path" for x in (1, 2)}, (0, 5): "exit", (0, 6): "exit",
+    C.patch(CH, {**{(x, y): "cobble" for x in (1, 30) for y in (14, 15)}, **{(x, y): "exit" for x in (0, 31) for y in (14, 15)},
                  (9, 20): "steps", (10, 20): "steps", (9, 21): "exit", (10, 21): "exit"})
-    for y in (5, 6): C.way(CH, 31, y, YD, 1, 8 + y - 5, "right"); C.way(CH, 0, y, TR, 46, 12 + y - 5, "left")
+    for y in (14, 15): C.way(CH, 31, y, YD, 1, y - 6, "right"); C.way(CH, 0, y, TR, 46, y - 2, "left")
     C.way(CH, 9, 21, MK, 23, 2); C.way(CH, 10, 21, MK, 24, 2)
     C.patch(LW, {(0, 9): "exit", (31, 17): "exit", **{(12, y): "steps" for y in range(12, 16)}}); C.way(LW, 0, 9, MK, 46, 19, "left"); C.way(LW, 31, 17, OD, 1, 25, "right")
-    C.thing("sign", CH, 18, 19, "A signpost", ["*THE GREAT ENGINE: straight up. You can't miss it. It's the size of a hill.", "*HAMMER YARDS: the tunnel at the top right. CLIFF TERRACES: the tunnel at the top left.", "*STEAM MARKET: the little stair, bottom left. LOWER WORKS: the big stair.", "*Under that, in very small letters: LOST? ASK SOMEBODY SOOTY."])
+    C.thing("sign", CH, 18, 19, "A signpost", ["*THE GREAT ENGINE: straight up. You can't miss it. It's the size of a hill.", "*HAMMER YARDS: the tunnel on the right, under the pass road. CLIFF TERRACES: the tunnel on the left, under the boat landing.", "*STEAM MARKET: the little stair, bottom left. LOWER WORKS: the big stair.", "*Under that, in very small letters: LOST? ASK SOMEBODY SOOTY."])
 
 
 def H(m): return lambda p, *a, **k: m.house(p, *a, door=DOOR[p.split("|")[0]], **k)
@@ -68,7 +68,7 @@ def yards(C):
     m.rect(40, 0, 47, 33, "c"); m.rect(34, 29, 47, 33, "c"); m.rect(36, 0, 47, 4, "c")
     m.land(1, 3, 15, 12, ":", 1, 3); m.land(14, 3, 36, 20, ":", 1, 5); m.land(33, 6, 44, 28, ":", 1.2, 8); m.land(2, 16, 17, 31, ":", 1, 4); m.land(17, 20, 35, 30, ":", 1, 6)
     m.rect(0, 8, 14, 9, "."); m.rect(15, 9, 17, 10, "."); m.rect(4, 11, 5, 18, "."); m.rect(18, 18, 42, 19, "."); m.rect(3, 18, 18, 19, "."); m.rect(23, 20, 24, 30, ".")
-    m.exit([(0, 8), (0, 9)], CH, 29, 5, "left"); m.stairs(23, 30, 24, 32); m.exit([(23, 33), (24, 33)], OD, 23, 3, "down")
+    m.exit([(0, 8), (0, 9)], CH, 29, 14, "left"); m.stairs(23, 30, 24, 32); m.exit([(23, 33), (24, 33)], OD, 23, 3, "down")
     m.rect(12, 13, 16, 16, "R"); m.rect(18, 21, 18, 24, "R")
     # the mill race: out of the rock, over the wheel, and away into the gorge
     m.rect(30, 2, 31, 15, "-"); m.rect(30, 15, 45, 16, "-"); m.rect(30, 9, 31, 10, "b"); m.rect(33, 15, 34, 16, "b"); m.rect(39, 15, 40, 16, "b")
@@ -190,7 +190,7 @@ def terraces(C):
     for i, (x0, y0, x1, y1) in enumerate(T): m.land(x0, y0, x1, y1, ",", .8, 11 + i); m.land(x0 + 1, y0, x1 - 1, y1, ":", .8, 21 + i)
     for y in (8, 15, 22, 29): m.rect(0, y, 44, y + 1, "c")
     m.rect(29, 2, 30, 8, "c"); m.rect(29, 6, 30, 7, "b"); m.rect(19, 16, 21, 22, "c"); m.rect(19, 20, 21, 21, "b")                         # gaps with rope bridges
-    m.rect(45, 12, 46, 13, "."); m.exit([(47, 12), (47, 13)], CH, 2, 5, "right"); m.stairs(9, 29, 10, 32); m.exit([(9, 33), (10, 33)], MK, 5, 3, "down")
+    m.rect(45, 12, 46, 13, "."); m.exit([(47, 12), (47, 13)], CH, 2, 14, "right"); m.stairs(9, 29, 10, 32); m.exit([(9, 33), (10, 33)], MK, 5, 3, "down")
     for x, y in ((15, 8), (9, 15), (12, 22), (33, 22)): m.rect(x, y, x, y + 1, "s"); m.flat("made/ladder", x + .02, y + 1, .96)           # ladders
     for x, y in ((38, 8), (25, 15), (40, 22)): m.stairs(x, y, x + 1, y + 1)                                                      # and stairs
     m.rect(0, 20, 2, 21, "_"); m.rect(0, 19, 1, 21, "_"); m.rect(29, 29, 34, 30, "_"); m.rect(30, 31, 33, 31, "_")                             # two decks out over the gorge
@@ -348,7 +348,7 @@ def quests(C):
         [dict(todo="Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge).", parts=[
             dict(who="ninegran", talk=["Every morning, love, just when the heat comes on. Knock. Knock-knock. Then it stops, once the pipe's too hot to touch.", "And again at night, when the pipe's going cold. I always knock back. It's only polite."]),
             dict(who="laundress", talk=["Funny you should ask. I hang the towels on that pipe. In the morning, when it's cold, the end of the pipe just touches my chalk mark. By lunch it's gone PAST it. By a whole finger!", "L:The pipe moves?", "It doesn't move, silly. It's a pipe. ...Does it?"])]),
-         dict(todo="Look at the pipes behind the lamp on the third ledge of the Cliff Terraces, on the right.", at=(TR, 40, 18), look="glint", name="The knocking pipe", talk=["*A long, long pipe, held to the wall by iron hoops. It's just warming up. Lee puts his hand on it, and waits, and listens.", "*Nothing. Nothing. Then the pipe gives a tiny jerk under his fingers.", "*KNOCK.", "*Charlee jumps straight into Lee's arms. Lee nearly jumps into Charlee's.", "L:Cold pipe, touching the mark. Hot pipe, past the mark. And it knocks when it's heating up, and when it's cooling down..."],
+         dict(todo="Look at the tall pipes on the third ledge of the Cliff Terraces, on the right.", at=(TR, 40, 18), look="glint", name="The knocking pipe", talk=["*A long, long pipe, held to the wall by iron hoops. It's just warming up. Lee puts his hand on it, and waits, and listens.", "*Nothing. Nothing. Then the pipe gives a tiny jerk under his fingers.", "*KNOCK.", "*Charlee jumps straight into Lee's arms. Lee nearly jumps into Charlee's.", "L:Cold pipe, touching the mark. Hot pipe, past the mark. And it knocks when it's heating up, and when it's cooling down..."],
               ask=("So who is Old Tapper?", "The pipe itself, growing as it gets hot", ["A ghost with a hammer", "A very big mouse"], ["L:Metal gets a tiny bit bigger when it's hot! The pipe's so long that all the tiny bits add up. It gets stuck in the hoop, and pushes, and pushes...", "L:...and then it slips. KNOCK! And at night it cools down and shrinks, and does it all again.", "*Lee folds up his scarf and tucks it round the pipe, inside the hoop. He waits. The pipe slides, as smooth as butter.", "*Silence. Lovely, warm, ordinary silence. Then, from every window on the ledge: \"...Has it STOPPED?\""], "*Lee thinks about it. But a ghost or a mouse wouldn't care if the pipe was hot or cold. What happens to METAL when it heats up?")),],
         ["It's the PIPE? It gets longer when it's hot, and it knocks when it slips? Oh, that's so much better than a ghost.", "I'll go round tonight with a bag of old scarves, and do every hoop on the cliff. ...I might leave one. For Gran. She'll miss having someone to knock to.", "Take this lamp. It's the best one I've got. You went and looked. That's what a lamp is for."], [80, "gl-minerlamp"],
         ["Gran still knocks good night to the pipe. And I've left it just loose enough to answer."], yes="I'll go and look", recruit="wick",
@@ -371,8 +371,8 @@ def quests(C):
 
 
 # how the old town's finished painting is joined to the city: <venv>/python tools/godlee/cities.py join clanghammer
-JOIN = [dict(mid=CH, ways=[(27.6, 4.9, 32, 7.0), (0, 4.9, 4.4, 7.0), (8.9, 18.6, 11.1, 20.1)], src=(14.4, 11.0, 16.0, 17.0), stairs=[(9, 20, 11, 22)],
-             things=[("made/steamlamp", 27.0, 5.2, 1), ("made/steamlamp", 4.0, 5.2, 1), ("made/steamlamp", 8.0, 20.3, 1), ("made/steamlamp", 11.0, 20.3, 1), ("made/signpost", 17.75, 20.1, 1.5)])]
+JOIN = [dict(mid=CH, ways=[(29.4, 14.0, 32, 16.0), (0, 14.0, 2.6, 16.0)], src=(8.9, 13.9, 12.7, 16.6), stairs=[(9, 20, 11, 22)],
+             things=[("made/steamlamp", 28.7, 14.1, 1), ("made/signpost", 28.2, 17.3, 1.5), ("made/steamlamp", 2.3, 14.1, 1), ("made/signpost", 2.3, 17.3, 1.4), ("made/steamlamp", 8.0, 20.3, 1), ("made/steamlamp", 11.0, 20.3, 1), ("made/signpost", 17.75, 20.1, 1.5)])]
 
 
 # ---------------------------------------------------------------- drawings of its own (cityart.py asks for them)

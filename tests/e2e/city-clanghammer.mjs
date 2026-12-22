@@ -8,9 +8,9 @@ export default async function ({ page, ex, flags, shot, read, pick, painted, wal
   await page.evaluate((CH) => { const l = window.__lull, g = l.game; Object.assign(g.flags, { opened: true, stage: "g34", glKind: true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(CH, 4, 12); g.scenes.top.changed(); }, CH);
   await page.waitForTimeout(800); await read(); await painted(); await shot("1-topgate");
   const says = await page.evaluate(() => window.__lull.scene().objective.text); if (!/engine/i.test(says)) fail(`the story's own objective is gone: ${says}`); else ok("the story's next step still shows");
-  await talk("clanghammer-sign"); await walk(27, 5); await shot("2-gate-east");
+  await talk("clanghammer-sign"); await walk(29, 14); await shot("2-gate-east");
   // the Hammer Yards
-  await through(31, 5, YD, "through the tunnel to the Hammer Yards"); await shot("3-yards"); await talk("clanghammer-gate");
+  await through(31, 14, YD, "through the tunnel to the Hammer Yards"); await shot("3-yards"); await talk("clanghammer-gate");
   await talk("clanghammer-dot"); await pick("I'll catch it!"); await talk("clanghammer-foreman"); await pick("I'll look"); await house("canteen", async () => { await talk("clanghammer-eater"); });
   await talk("q-chtrolley-1-find"); await need("quest.chtrolley.2", "Trundle is off to the market", "Trundle didn't run"); await walk(22, 17); await shot("4-hammer"); await house("forge");
   await house("whistle", async () => { await talk("q-chhen-1-find"); await shot("5-hen"); }); await need("quest.chhen.2", "met Brenda", "no hen"); await walk(39, 18); await shot("6-quay"); await talk("clanghammer-find-heaps"); await need("found.clanghammer.heaps", "the chest that isn't there", "the chest in the heaps didn't open"); await shot("7-heaps");
@@ -28,7 +28,7 @@ export default async function ({ page, ex, flags, shot, read, pick, painted, wal
   await through(5, 0, TR, "up the long stair to the Cliff Terraces"); await shot("21-terraces"); await talk("q-chtrolley-3-find"); await shot("22-deck"); await pick("Open the tap and let the steam out"); await need("quest.chtrolley.4", "Trundle has stopped", "Trundle jumped");
   await walk(20, 27); const low = await ex(); await walk(20, 26); await read(); await page.waitForTimeout(400); const up = await page.evaluate(() => window.__lull.scene().feetTile()); if (up[1] > 8) fail(`the lift didn't go up (${up}, ${low.map})`); else ok("the lift goes up to the top ledge"); await shot("23-top");
   await house("school", async () => { await talk("clanghammer-teacher"); }); await walk(15, 7); await walk(15, 10); ok("down a ladder"); await house("laundry", async () => { await talk("clanghammer-laundress"); }); await need("quest.chhen.3", "a warm basket for Brenda", "nobody wants a hen"); await walk(1, 19); await shot("24-view"); await house("nine"); await tour("terraces");
-  await through(47, 12, CH, "the tunnel to the top town"); await shot("25-gate-west"); await through(31, 5, YD, "and round to the Yards");
+  await through(47, 12, CH, "the tunnel to the top town"); await shot("25-gate-west"); await through(31, 14, YD, "and round to the Yards");
   await house("whistle", async () => { await talk("q-chhen-3-find"); await pick("The laundry: as warm as a hen"); }); await talk("clanghammer-foreman"); await need("quest.chhen.end", "QUEST DONE: eleven lunches", "the hen quest didn't end"); await need("hat.ch-hardhat", "a hard hat made for a hen", "no hard hat");
   await talk("clanghammer-dot"); await need("quest.chtrolley.end", "QUEST DONE: the trolley that wouldn't stop", "the trolley quest didn't end"); await through(23, 33, OD, "down the stair to the Old Workings"); await through(23, 0, YD, "and up again"); await through(0, 8, CH, "home to the top town");
   // and the story is just where he left it
