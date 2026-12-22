@@ -60,8 +60,9 @@ try {
     for (let i = 0; i < 40; i++) { const d = await ex(); if (d.choosing) break; if (!(await page.evaluate(() => !!window.__lull.battle()))) await key("Enter", 300); else await key("Enter", 200); }
     if (attempt === 1) await shot("3-treat");
     const d = await ex(); if (!d.choosing) { fail(`no treat choice after the fight: ${JSON.stringify(d).slice(0, 160)}`); break; }
-    await key("Enter", 500); // the first treat
-    for (let i = 0; i < 30; i++) { const d2 = await ex(); if (!d2.dialog && !d2.busy && !d2.joining) break; await key("Enter", 400); }
+    // hold out the treat its family likes best, as the Book says (thornpups: dried fish; pond hoppers: pond weed), both times
+    const treat = async () => { const i = await page.evaluate(() => window.__lull.game.scenes.top.dialog.optTexts.findIndex((t) => /dried fish|pond weed/.test(t.text) && !/Let it go/.test(t.text))); for (let k = 0; k < i; k++) await key("ArrowDown", 150); await key("Enter", 500); };
+    for (let i = 0; i < 30; i++) { const d2 = await ex(); if (!d2.dialog && !d2.busy && !d2.joining) break; if (d2.choosing) await treat(); else await key("Enter", 400); }
     joined = (await kith()).some((id) => id.startsWith("wild-"));
     console.log(`  try ${attempt}: ${joined ? "a critter joined" : "it turned away"}`);
   }

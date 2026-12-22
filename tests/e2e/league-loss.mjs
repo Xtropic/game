@@ -35,6 +35,6 @@ try {
     for (let i = 0; i < 12; i++) { said += (await words()) + "\n"; if (/drills first/.test(said)) { await shot("3-advice"); break; } await key("Enter", 400); }
     if (await page.evaluate(() => !!window.__lull.battle())) fail("still in a battle after losing"); else ok("the contest is over");
     if (/drills first will help/.test(said)) ok("Lee is told what to do next"); else fail("no advice after the loss");
-  } else if (!process.exitCode) fail("the round never ended");
+  } else if (!process.exitCode) { await shot("9-stuck"); fail("the round never ended: " + await page.evaluate(() => { const bt = window.__lull.battle(); return bt ? JSON.stringify({ ...bt.debug(), log: bt.s.log.slice(-8), units: bt.s.units.map((u) => [u.id, u.hp, u.maxHp, !!u.gone]) }) : "no battle on screen: " + JSON.stringify(window.__lull.explore()); })); }
   if (errs.length) fail(errs.join("\n"));
 } finally { await b.close(); server.close(); }
