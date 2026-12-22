@@ -476,8 +476,38 @@ def sailboat(im, d, k, col="2f6a8a"):  # Captain Ami's little boat, sails up
     p([(.2, 3.1), (4.05, 3.1), (3.4, 4.1), (.95, 4.1)], rgbof(col)); p([(.2, 3.02), (4.05, 3.02), (3.98, 3.22), (.28, 3.22)], (240, 230, 206), .8, 1.05); line(d, k, [(.6, 3.62), (3.7, 3.62)], (240, 230, 206), .06); [o(x, 3.36, x + .2, 3.54, (60, 50, 50), .8, 1.2, 2) for x in (1.2, 2.0, 2.8)]; p([(2.04, .08), (2.6, .2), (2.04, .34)], (204, 66, 54), .8, 1.2, 2)
 
 
+@thing(3.0, 2.3)
+def wellsplit(im, d, k, _="1"):  # the town well in two halves, its little roof on the ground
+    b, o, p = pen(im, k); r = np.random.default_rng(4); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((.2 * k, 1.6 * k, 2.8 * k, 2.26 * k), fill=(40, 30, 24, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .07)))
+    w = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(w); B, O, P = pen(w, k)
+    for x in (.72, 2.02): line(q, k, [(x, 1.1), (x, .16)], INK, .15); line(q, k, [(x, 1.1), (x, .16)], (150, 104, 64), .09)
+    B(.6, 1.0, 2.2, 1.98, STONE, .1, .7, 1.05)
+    for i in range(3):
+        y = 1.1 + i * .29; x = .64 + (i % 2) * .1
+        while x < 2.05: v = min(r.uniform(.26, .4), 2.16 - x); B(x, y, x + v - .03, y + .26, tuple(int(c) for c in np.array([(176, 164, 146), (154, 158, 164), (190, 160, 124)][int(r.integers(3))]) * r.uniform(.92, 1.08)), .06, .75, 1.2, 3); x += v
+    O(.52, .82, 2.28, 1.24, (190, 180, 164), .75, 1.2); O(.72, .9, 2.08, 1.15, (46, 40, 42), .8, 1.1, 2)
+    zig = [(1.42, 0), (1.42, .8), (1.3, 1.0), (1.48, 1.2), (1.32, 1.45), (1.46, 1.7), (1.36, 2.3)]  # split down the middle, and the halves lean apart
+    for s, far in ((-1, 0), (1, 3)):
+        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon([(x * k, y * k) for x, y in [(far, 0)] + zig + [(far, 2.3)]], fill=255); h = Image.new("RGBA", im.size, (0, 0, 0, 0)); h.paste(w, (0, 0), m); im.alpha_composite(h.rotate(-7 * s, Image.BICUBIC, center=((1.4 + s * .7) * k, 1.98 * k), translate=(int(s * .13 * k), 0)))
+    p([(1.9, 1.62), (2.86, 1.3), (2.96, 1.94), (2.0, 2.16)], (190, 84, 56)); [line(d, k, [(1.9 + i * .19, 1.62 - i * .064), (2.0 + i * .19, 2.16 - i * .044)], (140, 58, 42), .025) for i in range(1, 5)]
+    [b(x, y, x + w, y + w * .7, c, .05, .7, 1.2, 3) for x, y, w, c in ((.06, 1.96, .26, (176, 164, 146)), (.5, 2.04, .24, (154, 158, 164)), (1.2, 2.0, .3, (190, 160, 124)), (1.62, 2.08, .2, (154, 158, 164)), (1.32, 1.76, .2, (176, 164, 146)))]
+
+
+@thing(3.4, 1.9)
+def crater(im, d, k, lit="1"):  # where a piece of star came down: scorched earth thrown up in a ring
+    b, o, p = pen(im, k); r = np.random.default_rng(6)
+    if lit == "1": glowing(im, k, 1.7, .95, .62, (255, 214, 96), 150)
+    o(.3, .42, 3.1, 1.7, (118, 92, 70), .75, 1.2); o(.52, .54, 2.88, 1.52, (78, 60, 50), .7, 1.1, 2); o(.8, .7, 2.6, 1.42, (48, 38, 38), .8, 1.1, 2)
+    for i in range(26): a = i / 26 * 6.28 + r.uniform(-.1, .1); w = r.uniform(.1, .24); x, y = 1.7 + math.cos(a) * 1.32, 1.05 + math.sin(a) * .6; o(x - w / 2, y - w * .4, x + w / 2, y + w * .4, [(140, 116, 92), (112, 92, 78), (156, 136, 112)][i % 3], .65, 1.25, 2)
+    if lit == "1": glowing(im, k, 1.7, 1.02, .5, (255, 220, 110), 190)
+    c = (255, 220, 104) if lit == "1" else (140, 142, 150); p([(1.7 + math.sin(i * .628) * q * .34, 1.0 - math.cos(i * .628) * q * .32) for i in range(10) for q in [1 if i % 2 == 0 else .5]], c, .82, 1.25, 3)
+
+
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:] == ["--props"]:  # the story's own things, for the actors who are things
+        for f, n, h in (("wellbroken", "wellsplit", 260), ("starcrater", "crater", 220), ("starcrater-grey", "crater:0", 220)): q = A.picture("made/" + n); q.resize((round(q.width * h / q.height), h), Image.LANCZOS).save(f"public-godlee/painted/people/{f}.webp", quality=90, method=6)
+        sys.exit()
     names = sys.argv[2:] or [n for n, v in A.MADE.items() if getattr(v[2], "__module__", "") == __name__]; S = Image.new("RGB", (1900, 230 * math.ceil(len(names) / 10)), (150, 166, 128)); d = ImageDraw.Draw(S)
     for i, n in enumerate(names): q = A.made(n).copy(); q.thumbnail((184, 206)); S.paste(q, (i % 10 * 190 + 3, i // 10 * 230 + 18), q); d.text((i % 10 * 190 + 3, i // 10 * 230 + 3), n, fill=(0, 0, 0))
     S.save(sys.argv[1], quality=90)

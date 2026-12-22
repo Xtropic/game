@@ -211,17 +211,17 @@
    },
    "starcrater": {
     "file": "starcrater.webp",
-    "h": 0.65,
+    "h": 0.8,
     "still": true
    },
    "starcrater-grey": {
     "file": "starcrater-grey.webp",
-    "h": 0.65,
+    "h": 0.8,
     "still": true
    },
    "wellbroken": {
     "file": "wellbroken.webp",
-    "h": 1.3,
+    "h": 1.7,
     "still": true
    },
    "rc-eagler": {
