@@ -20,6 +20,13 @@ try {
   const ex = () => page.evaluate(() => window.__lull.explore());
   const kith = () => page.evaluate(() => Object.keys(window.__lull.game.kith));
   await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g.flags, { stage: "g31", glKind: "bugs", glLight: 2, "chair.nan": true, "base.lv.kennel": 1 }); g.giveXp("rhea", 900); l.game.scenes.top.changed(); });
+  // Charlee's sniff: the key makes him say where, and paw prints lead off that way
+  await page.evaluate(([x, y]) => { window.__lull.goto("gl-puddlebrook", x, y); }, [spot.x - 5, spot.y + 1]); await page.waitForTimeout(1200);
+  for (let i = 0; i < 30; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.fading && !d.joining) break; await key("Enter", 300); }
+  await page.evaluate(() => { const t = window.__lull.game.scenes.top; if (!t.followers.some((f) => f.id === "ash")) t.follow(["ash"]); });
+  await key("q", 900);
+  (await page.evaluate(() => !!window.__lull.game.scenes.top.pawLine)) ? ok("Charlee's sniff leaves a trail of paw prints") : fail("no paw prints after Charlee sniffed");
+  await shot("0-sniff");
   let joined = false;
   for (let attempt = 1; attempt <= 6 && !joined; attempt++) {
     let talked = false;

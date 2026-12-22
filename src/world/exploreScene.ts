@@ -143,6 +143,8 @@ export class ExploreScene implements Scene, StoryHost {
   private overlay = new Graphics();
   /** A small gold needle by the objective that points at the goal tile on this map. */
   private needle = new Graphics();
+  private paws = new Graphics();
+  private pawLine: { x: number; y: number; a: number; n: number; at: number } | null = null;
   private steamLayer = new Graphics();
   /** Light and air: lamps in the dark, embers, steam, snow, the vignette. */
   private atmos = new Atmosphere();
@@ -251,7 +253,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.game = game;
     this.runner = new StoryRunner(this.story, this);
     if (!this.flags.stage) this.beginStory();
-    this.world.addChild(this.ground, this.steamLayer, this.people, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
+    this.world.addChild(this.ground, this.steamLayer, this.paws, this.people, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
     this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
@@ -318,7 +320,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.ground.texture?.destroy(true);
     this.ground.texture = pixelTexture(bakeMap(this.map, { burnt: id === "larkfold" && !!this.flags.ash }));
     this.setPainted(id);
-    this.trail = []; this.steam.clear(); this.hp = 100; this.zonesIn.clear(); this.settle = true;
+    this.trail = []; this.pawLine = null; this.steam.clear(); this.hp = 100; this.zonesIn.clear(); this.settle = true;
     this.regionNow = this.currentRegion();
     if (file.world && this.game?.flags) this.showBanner(file.name);
     if (this.regionNow && this.game?.flags && REGIONS[this.regionNow]?.kind === "hidden") this.enterRegion(this.regionNow); // arriving straight into a hidden land finds it
@@ -1365,6 +1367,7 @@ export class ExploreScene implements Scene, StoryHost {
     const ns = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy < 0 ? "north" : "south") : "", ew = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx < 0 ? "west" : "east") : "";
     const way = `${ns}${ns && ew ? "-" : ""}${ew}`;
     const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "something a friend asked Lee about" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
+    this.pawLine = { x: px, y: py, a: Math.atan2(dy, dx), n: Math.min(7, steps), at: performance.now() }; // paw prints lead off the right way, too
     this.toast(`${PARTNER} sniffs, then points his nose. He smells ${what}, about ${steps} steps ${way}!`);
     return true;
   }
@@ -1378,6 +1381,18 @@ export class ExploreScene implements Scene, StoryHost {
     return g[id] ?? null;
   }
   private objBack = new Graphics();
+  /** Glowing paw prints from Lee's feet towards what Charlee smells: they appear one by one, then fade. */
+  private drawPaws(): void {
+    const g = this.paws, l = this.pawLine; g.clear(); if (!l) return;
+    const t = (performance.now() - l.at) / 1000; if (t > 4.5) { this.pawLine = null; return; }
+    const ux = Math.cos(l.a), uy = Math.sin(l.a);
+    for (let i = 0; i < l.n; i++) {
+      const alpha = Math.min(1, Math.max(0, (t - i * 0.18) * 5)) * Math.min(1, (4.5 - t) * 1.2); if (alpha <= 0) continue;
+      const side = i % 2 ? 2.5 : -2.5, d = 16 + i * 13, x = l.x + ux * d - uy * side, y = l.y + uy * d + ux * side;
+      const paw = (grow: number, fill: number): void => { g.circle(x, y, 2.4 + grow).fill({ color: fill, alpha }); for (const k of [-0.75, 0, 0.75]) g.circle(x + Math.cos(l.a + k) * 3.9, y + Math.sin(l.a + k) * 3.9, 1.15 + grow).fill({ color: fill, alpha }); };
+      paw(0.8, 0x3a2408); paw(0, 0xffd860);
+    }
+  }
   private drawNeedle(): void {
     const n = this.needle; n.clear();
     const goal = this.objective.text && !this.runner.busy ? this.goalTile() : null;
@@ -1455,7 +1470,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
     if (this.toastTime > 0) { this.toastTime -= dt; if (this.toastTime <= 0) this.toastLabel.text = ""; }
     if (this.bannerTime > 0) { this.bannerTime -= dt; this.banner.alpha = Math.min(1, this.bannerTime / 0.6); if (this.bannerTime <= 0) this.banner.text = ""; }
-    this.drawNeedle();
+    this.drawNeedle(); this.drawPaws();
     this.player.moving = false;
     if (this.fading) {
       const f = this.fading; f.t += dt;
