@@ -217,20 +217,20 @@
   "q-csbell-3-find": "The great bell",
   "cloudspire-pem": "Grandmother Pem",
   "q-csyak-3-find": "Dumpling the yak",
-  "bluedeep-nergui": "Nergui",
-  "bluedeep-tuya": "Tuya",
-  "bluedeep-wing0": "A Rimewing",
-  "bluedeep-wing1": "A Rimewing",
-  "bluedeep-beetle": "A Rime beetle",
-  "bluedeep-nergui3": "Nergui",
-  "bluedeep-nergui4": "Nergui",
-  "bluedeep-grumble": "Something enormous",
-  "bluedeep-grumble2": "Old Grumble",
-  "bluedeep-grumble3": "Old Grumble",
-  "bluedeep-nergui5": "Nergui",
-  "bluedeep-nergui6": "Nergui",
+  "glitterway-nergui": "Nergui",
+  "glitterway-tuya": "Tuya",
+  "glitterway-wing0": "A Rimewing",
+  "glitterway-wing1": "A Rimewing",
+  "glitterway-beetle": "A Rime beetle",
+  "glitterway-nergui3": "Nergui",
+  "glitterway-nergui4": "Nergui",
+  "glitterway-grumble": "Something enormous",
+  "glitterway-grumble2": "Old Grumble",
+  "glitterway-grumble3": "Old Grumble",
+  "glitterway-nergui5": "Nergui",
+  "glitterway-nergui6": "Nergui",
   "nergui": "Nergui",
-  "bluedeep-nergui7": "Nergui",
+  "glitterway-nergui7": "Nergui",
   "gurgle-pearl": "Pearl",
   "gurgle-prof": "Professor Plunge",
   "gurgle-sealmum": "Button's mum",
@@ -14730,7 +14730,7 @@
    "name": "Dumpling the yak"
   },
   {
-   "id": "bluedeep-tuya",
+   "id": "glitterway-tuya",
    "map": "gl-frostmoor",
    "x": 24,
    "y": 2,
@@ -14738,21 +14738,21 @@
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.done"
+      "flag": "glitterway.done"
      },
      "then": [
       {
-       "say": "bluedeep-tuya",
+       "say": "glitterway-tuya",
        "text": "\"Uncle Nergui says you found something wonderful. He won't tell me what. He just keeps smiling at his soup.\""
       }
      ],
      "else": [
       {
-       "say": "bluedeep-tuya",
+       "say": "glitterway-tuya",
        "text": "\"This path goes up to Old Creaker. It's a glacier. That's a river, but made of ice.\""
       },
       {
-       "say": "bluedeep-tuya",
+       "say": "glitterway-tuya",
        "text": "\"My uncle Nergui is up there, listening to it. He says something's wrong underneath. Will you go and see?\""
       },
       {
@@ -14760,7 +14760,7 @@
        "text": "\"Does the glacier talk to him?\""
       },
       {
-       "say": "bluedeep-tuya",
+       "say": "glitterway-tuya",
        "text": "\"It creaks. He writes it all down.\""
       }
      ]
@@ -14786,19 +14786,19 @@
    "name": "Tuya"
   },
   {
-   "id": "bluedeep-nergui",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-nergui",
+   "map": "gl-gw-mouth",
    "x": 21,
    "y": 20,
    "look": "bd-nergui",
    "talk": [
     {
      "if": {
-      "flag": "quest.bluedeep.1"
+      "flag": "quest.glitterway.1"
      },
      "then": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"Straight across the pool! Push off from the snow, and let the ice do the rest.\""
       }
      ],
@@ -14807,23 +14807,23 @@
        "mood": "funny"
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"Ssh! Don't rush it.\""
       },
       {
        "say": "",
-       "text": "A man in wooden goggles is staring very hard at a wall of ice as tall as a church. The wall of ice isn't doing anything."
+       "text": "A man in wooden goggles is staring very hard at a wall of blue ice as tall as a church. The ice isn't doing anything."
       },
       {
        "say": "rhea",
        "text": "\"Is it... supposed to do something?\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"It's MOVING! Twelve centimetres since yesterday. For a glacier, that's a gallop!\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"Nergui. Glacier measurer. It means No Name. My mum chose it to confuse bad luck. Mostly it confuses the post.\""
       },
       {
@@ -14831,45 +14831,45 @@
        "text": "\"I'm Lee, and this is Charlee. How can ice move?\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"Snow falls up there, year after year, and squashes the snow underneath into ice. When there's enough, the whole lot creeps downhill under its own weight, like very thick honey.\""
       },
       {
        "mood": "mystery"
       },
       {
-       "say": "bluedeep-nergui",
-       "text": "\"But there's something wrong with Old Creaker. It's the middle of winter, and the caves underneath are DRIPPING. Warm air is coming up from the bottom. And there's a rumbling, all night long. I've written down four thousand ice quakes!\""
+       "say": "glitterway-nergui",
+       "text": "\"But there's something wrong with Old Creaker. It's the middle of winter, and he's DRIPPING! Every night a freezing wind used to come pouring down off the top. It's stopped. And there's a rumbling, all night long. I've written down four thousand ice quakes!\""
       },
       {
-       "say": "bluedeep-nergui",
-       "text": "\"Right at the bottom is the Old Ground. It's been frozen hard for longer than anybody can remember. My great-grandmother Sarnai went down there once. She wouldn't say what she'd found. She only said: keep it cold.\""
+       "say": "glitterway-nergui",
+       "text": "\"Right at the top, past the Glitterway, is a place called the Clear Hall. My great-grandmother Sarnai went up there once. She wouldn't say what she'd found. She only said: keep it cold.\""
       },
       {
        "say": "rhea",
        "text": "\"And now it's getting warm.\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"I'd go myself. But I keep falling down holes.\""
       },
       {
-       "choose": "Go down and find out what's wrong?",
+       "choose": "Go up and find out what's wrong?",
        "options": [
         {
          "label": "We'll find out",
          "do": [
           {
-           "say": "bluedeep-nergui",
-           "text": "\"Splendid! The way in is the Blue Door, over the pool. It's frozen, so you can't stop and you can't turn. You just go till something stops you.\""
+           "say": "glitterway-nergui",
+           "text": "\"Splendid! The way up is through the Blue Door, over the pool. It's frozen, so you can't stop and you can't turn. You just go till something stops you.\""
           },
           {
-           "say": "bluedeep-nergui",
+           "say": "glitterway-nergui",
            "text": "\"If you get stuck, ask a route stone. Sarnai put them there. She thought of everything.\""
           },
           {
            "set": {
-            "quest.bluedeep.1": true
+            "quest.glitterway.1": true
            }
           },
           {
@@ -14881,7 +14881,7 @@
          "label": "Not yet",
          "do": [
           {
-           "say": "bluedeep-nergui",
+           "say": "glitterway-nergui",
            "text": "\"No hurry. It's a glacier.\""
           }
          ]
@@ -14893,15 +14893,15 @@
    ],
    "when": {
     "not": [
-     "quest.bluedeep.2",
-     "bluedeep.done"
+     "quest.glitterway.2",
+     "glitterway.done"
     ]
    },
    "name": "Nergui"
   },
   {
-   "id": "bluedeep-ger",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-ger",
+   "map": "gl-gw-mouth",
    "x": 12,
    "y": 21,
    "look": "glint",
@@ -14914,8 +14914,8 @@
    "name": "Nergui's ger"
   },
   {
-   "id": "bluedeep-cores",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-cores",
+   "map": "gl-gw-mouth",
    "x": 16,
    "y": 21,
    "look": "glint",
@@ -14936,8 +14936,8 @@
    "name": "Sticks of ice"
   },
   {
-   "id": "bluedeep-table",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-table",
+   "map": "gl-gw-mouth",
    "x": 39,
    "y": 21,
    "look": "glint",
@@ -14958,8 +14958,8 @@
    "name": "A rock on a stalk"
   },
   {
-   "id": "bluedeep-stake",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-stake",
+   "map": "gl-gw-mouth",
    "x": 30,
    "y": 20,
    "look": "glint",
@@ -14972,8 +14972,8 @@
    "name": "A measuring pole"
   },
   {
-   "id": "bluedeep-berg",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-berg",
+   "map": "gl-gw-mouth",
    "x": 37,
    "y": 23,
    "look": "glint",
@@ -14994,8 +14994,8 @@
    "name": "A little iceberg"
   },
   {
-   "id": "bluedeep-micesign",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-micesign",
+   "map": "gl-gw-mouth",
    "x": 6,
    "y": 23,
    "look": "glint",
@@ -15016,15 +15016,15 @@
    "name": "Balls of moss"
   },
   {
-   "id": "bluedeep-chutehole",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-chutehole",
+   "map": "gl-gw-mouth",
    "x": 13,
    "y": 9,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.done"
+      "flag": "glitterway.done"
      },
      "then": [
       {
@@ -15047,8 +15047,8 @@
    "name": "A round hole in the ice"
   },
   {
-   "id": "bluedeep-stone-first",
-   "map": "gl-bd-halls",
+   "id": "glitterway-stone-first",
+   "map": "gl-gw-halls",
    "x": 24,
    "y": 32,
    "look": "glint",
@@ -15089,8 +15089,8 @@
    "name": "A route stone"
   },
   {
-   "id": "bluedeep-stone-bounce",
-   "map": "gl-bd-halls",
+   "id": "glitterway-stone-bounce",
+   "map": "gl-gw-halls",
    "x": 28,
    "y": 14,
    "look": "glint",
@@ -15131,8 +15131,8 @@
    "name": "A route stone"
   },
   {
-   "id": "bluedeep-wing0",
-   "map": "gl-bd-halls",
+   "id": "glitterway-wing0",
+   "map": "gl-gw-halls",
    "x": 33,
    "y": 17,
    "look": "bd-wing",
@@ -15143,13 +15143,13 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.wings"
+    "flag": "glitterway.wings"
    },
    "name": "A Rimewing"
   },
   {
-   "id": "bluedeep-wing1",
-   "map": "gl-bd-halls",
+   "id": "glitterway-wing1",
+   "map": "gl-gw-halls",
    "x": 24,
    "y": 20,
    "look": "bd-wing",
@@ -15164,13 +15164,13 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.wings"
+    "flag": "glitterway.wings"
    },
    "name": "A Rimewing"
   },
   {
-   "id": "bluedeep-cores2",
-   "map": "gl-bd-halls",
+   "id": "glitterway-cores2",
+   "map": "gl-gw-halls",
    "x": 9,
    "y": 17,
    "look": "glint",
@@ -15191,8 +15191,8 @@
    "name": "Nergui's notebook"
   },
   {
-   "id": "bluedeep-find-teacup",
-   "map": "gl-bd-halls",
+   "id": "glitterway-find-teacup",
+   "map": "gl-gw-halls",
    "x": 5,
    "y": 20,
    "look": "glint",
@@ -15203,7 +15203,7 @@
     },
     {
      "set": {
-      "found.bluedeep.teacup": true
+      "found.glitterway.teacup": true
      }
     },
     {
@@ -15215,13 +15215,13 @@
     }
    ],
    "when": {
-    "not": "found.bluedeep.teacup"
+    "not": "found.glitterway.teacup"
    },
    "name": "Something glinting"
   },
   {
-   "id": "bluedeep-find-page1",
-   "map": "gl-bd-halls",
+   "id": "glitterway-find-page1",
+   "map": "gl-gw-halls",
    "x": 20,
    "y": 7,
    "look": "glint",
@@ -15236,44 +15236,49 @@
     },
     {
      "set": {
-      "found.bluedeep.page1": true
+      "glitterway.page1": true
+     }
+    },
+    {
+     "set": {
+      "found.glitterway.page1": true
      }
     }
    ],
    "when": {
-    "not": "found.bluedeep.page1"
+    "not": "found.glitterway.page1"
    },
    "name": "A page from Sarnai's notebook"
   },
   {
-   "id": "bluedeep-bend-1",
-   "map": "gl-bd-drip",
+   "id": "glitterway-bend-1",
+   "map": "gl-gw-drip",
    "x": 25,
    "y": 15,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.bend"
+      "flag": "glitterway.warm.bend"
      },
      "then": [
       {
        "set": {
-        "bluedeep.warm.bend": false
+        "glitterway.warm.bend": false
        }
       },
       {
-       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+       "toast": "The steam stops, and the wind does the rest. Crackle, crackle, CRACK!"
       }
      ],
      "else": [
       {
        "set": {
-        "bluedeep.warm.bend": true
+        "glitterway.warm.bend": true
        }
       },
       {
-       "toast": "Warm air whooshes in. Drip, drip, drip!"
+       "toast": "Hisssss! Steam runs through the pipes. Drip, drip, drip!"
       }
      ]
     },
@@ -15281,18 +15286,18 @@
      "sfx": "clank"
     }
    ],
-   "name": "A draught wheel"
+   "name": "A steam wheel"
   },
   {
-   "id": "bluedeep-stone-bend",
-   "map": "gl-bd-drip",
+   "id": "glitterway-stone-bend",
+   "map": "gl-gw-drip",
    "x": 24,
    "y": 16,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.bend"
+      "flag": "glitterway.warm.bend"
      },
      "then": [
       {
@@ -15367,58 +15372,58 @@
    "name": "A route stone"
   },
   {
-   "id": "bluedeep-v-gap1",
-   "map": "gl-bd-drip",
+   "id": "glitterway-v-gap1",
+   "map": "gl-gw-drip",
    "x": 8,
    "y": 29,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "not": "bluedeep.vented"
+      "not": "glitterway.vented"
      },
      "then": [
       {
        "say": "",
-       "text": "A brass wheel on a pipe, green with age. Under it is a neat label: \"WARM / COLD. PLEASE SHUT THE DOOR. S.\""
+       "text": "A brass wheel on a pipe, green with age. Under it is a neat label: \"STEAM ON / STEAM OFF. S.\""
       },
       {
        "say": "rhea",
-       "text": "\"It's a draught wheel! One way lets warm air up from the springs. The other way lets freezing air down from the top.\""
+       "text": "\"There are pipes under the ice, and they're hot! There must be a warm spring somewhere, sending steam all the way down here.\""
       },
       {
        "say": "rhea",
-       "text": "\"So I can melt things. Or freeze them!\""
+       "text": "\"Turn it on, and things melt. Turn it off, and that wind will freeze them solid. This is BRILLIANT.\""
       },
       {
        "set": {
-        "bluedeep.vented": true
+        "glitterway.vented": true
        }
       }
      ]
     },
     {
      "if": {
-      "flag": "bluedeep.warm.gap"
+      "flag": "glitterway.warm.gap"
      },
      "then": [
       {
        "set": {
-        "bluedeep.warm.gap": false
+        "glitterway.warm.gap": false
        }
       },
       {
-       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+       "toast": "The steam stops, and the wind does the rest. Crackle, crackle, CRACK!"
       }
      ],
      "else": [
       {
        "set": {
-        "bluedeep.warm.gap": true
+        "glitterway.warm.gap": true
        }
       },
       {
-       "toast": "Warm air whooshes in. Drip, drip, drip!"
+       "toast": "Hisssss! Steam runs through the pipes. Drip, drip, drip!"
       }
      ]
     },
@@ -15426,37 +15431,37 @@
      "sfx": "clank"
     }
    ],
-   "name": "A draught wheel"
+   "name": "A steam wheel"
   },
   {
-   "id": "bluedeep-v-gap2",
-   "map": "gl-bd-drip",
+   "id": "glitterway-v-gap2",
+   "map": "gl-gw-drip",
    "x": 9,
-   "y": 16,
+   "y": 17,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.gap"
+      "flag": "glitterway.warm.gap"
      },
      "then": [
       {
        "set": {
-        "bluedeep.warm.gap": false
+        "glitterway.warm.gap": false
        }
       },
       {
-       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+       "toast": "The steam stops, and the wind does the rest. Crackle, crackle, CRACK!"
       }
      ],
      "else": [
       {
        "set": {
-        "bluedeep.warm.gap": true
+        "glitterway.warm.gap": true
        }
       },
       {
-       "toast": "Warm air whooshes in. Drip, drip, drip!"
+       "toast": "Hisssss! Steam runs through the pipes. Drip, drip, drip!"
       }
      ]
     },
@@ -15464,37 +15469,37 @@
      "sfx": "clank"
     }
    ],
-   "name": "A draught wheel"
+   "name": "A steam wheel"
   },
   {
-   "id": "bluedeep-v-lake1",
-   "map": "gl-bd-drip",
+   "id": "glitterway-v-lake1",
+   "map": "gl-gw-drip",
    "x": 32,
    "y": 3,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.lake"
+      "flag": "glitterway.warm.lake"
      },
      "then": [
       {
        "set": {
-        "bluedeep.warm.lake": false
+        "glitterway.warm.lake": false
        }
       },
       {
-       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+       "toast": "The steam stops, and the wind does the rest. Crackle, crackle, CRACK!"
       }
      ],
      "else": [
       {
        "set": {
-        "bluedeep.warm.lake": true
+        "glitterway.warm.lake": true
        }
       },
       {
-       "toast": "Warm air whooshes in. Drip, drip, drip!"
+       "toast": "Hisssss! Steam runs through the pipes. Drip, drip, drip!"
       }
      ]
     },
@@ -15502,37 +15507,37 @@
      "sfx": "clank"
     }
    ],
-   "name": "A draught wheel"
+   "name": "A steam wheel"
   },
   {
-   "id": "bluedeep-v-lake2",
-   "map": "gl-bd-drip",
+   "id": "glitterway-v-lake2",
+   "map": "gl-gw-drip",
    "x": 4,
    "y": 6,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.lake"
+      "flag": "glitterway.warm.lake"
      },
      "then": [
       {
        "set": {
-        "bluedeep.warm.lake": false
+        "glitterway.warm.lake": false
        }
       },
       {
-       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+       "toast": "The steam stops, and the wind does the rest. Crackle, crackle, CRACK!"
       }
      ],
      "else": [
       {
        "set": {
-        "bluedeep.warm.lake": true
+        "glitterway.warm.lake": true
        }
       },
       {
-       "toast": "Warm air whooshes in. Drip, drip, drip!"
+       "toast": "Hisssss! Steam runs through the pipes. Drip, drip, drip!"
       }
      ]
     },
@@ -15540,11 +15545,11 @@
      "sfx": "clank"
     }
    ],
-   "name": "A draught wheel"
+   "name": "A steam wheel"
   },
   {
-   "id": "bluedeep-beetle",
-   "map": "gl-bd-drip",
+   "id": "glitterway-beetle",
+   "map": "gl-gw-drip",
    "x": 42,
    "y": 7,
    "look": "bd-beetle",
@@ -15555,24 +15560,24 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.beetles"
+    "flag": "glitterway.beetles"
    },
    "name": "A Rime beetle"
   },
   {
-   "id": "bluedeep-nergui3",
-   "map": "gl-bd-drip",
+   "id": "glitterway-nergui3",
+   "map": "gl-gw-drip",
    "x": 20,
    "y": 3,
    "look": "bd-nergui",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.paddle"
+      "flag": "glitterway.paddle"
      },
      "then": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"Warm the lake, then paddle over. I'll be along as soon as I've fallen down something.\""
       }
      ],
@@ -15581,7 +15586,7 @@
        "mood": "funny"
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"Hello! Sit down! I'd offer you a biscuit, but I've been here since lunchtime.\""
       },
       {
@@ -15589,27 +15594,27 @@
        "text": "\"How did you get onto an island?\""
       },
       {
-       "say": "bluedeep-nergui",
-       "text": "\"I fell down a hole. A different hole. That slab of ice over there is the ferry, and I've got the paddle, and I'm here, and it's there. It's been a very long lunchtime.\""
+       "say": "glitterway-nergui",
+       "text": "\"I fell off a cliff. Only a little one. That slab of ice over there is the ferry, and I've got the paddle, and I'm here, and it's there. It's been a very long lunchtime.\""
       },
       {
-       "say": "bluedeep-nergui",
-       "text": "\"Here, take it. Warm the lake up again and she'll float. Ice always floats. It's the only thing down here you can rely on.\""
+       "say": "glitterway-nergui",
+       "text": "\"Here, take it. Warm the lake up again and she'll float. Ice always floats. It's the only thing up here you can rely on.\""
       },
       {
        "say": "rhea",
        "text": "\"Do you want to come across?\""
       },
       {
-       "say": "bluedeep-nergui",
-       "text": "\"No, no. I'll find a hole.\""
+       "say": "glitterway-nergui",
+       "text": "\"No, no. I'll fall off something.\""
       },
       {
        "mood": ""
       },
       {
        "set": {
-        "bluedeep.paddle": true
+        "glitterway.paddle": true
        }
       },
       {
@@ -15619,13 +15624,13 @@
     }
    ],
    "when": {
-    "not": "quest.bluedeep.4"
+    "not": "quest.glitterway.4"
    },
    "name": "Nergui"
   },
   {
-   "id": "bluedeep-find-page2",
-   "map": "gl-bd-drip",
+   "id": "glitterway-find-page2",
+   "map": "gl-gw-drip",
    "x": 21,
    "y": 4,
    "look": "glint",
@@ -15640,18 +15645,23 @@
     },
     {
      "set": {
-      "found.bluedeep.page2": true
+      "glitterway.page2": true
+     }
+    },
+    {
+     "set": {
+      "found.glitterway.page2": true
      }
     }
    ],
    "when": {
-    "not": "found.bluedeep.page2"
+    "not": "found.glitterway.page2"
    },
    "name": "A page from Sarnai's notebook"
   },
   {
-   "id": "bluedeep-floe",
-   "map": "gl-bd-drip",
+   "id": "glitterway-floe",
+   "map": "gl-gw-drip",
    "x": 30,
    "y": 5,
    "look": "bd-floe",
@@ -15659,8 +15669,8 @@
     {
      "if": {
       "flag": [
-       "bluedeep.paddle",
-       "bluedeep.warm.lake"
+       "glitterway.paddle",
+       "glitterway.warm.lake"
       ]
      },
      "then": [
@@ -15673,7 +15683,7 @@
           {
            "if": {
             "eq": {
-             "at.bluedeep-floe": "10,5"
+             "at.glitterway-floe": "10,5"
             }
            },
            "then": [
@@ -15687,7 +15697,7 @@
              "hop": {
               "x": 30,
               "y": 5,
-              "with": "bluedeep-floe"
+              "with": "glitterway-floe"
              }
             },
             {
@@ -15708,7 +15718,7 @@
              "hop": {
               "x": 10,
               "y": 5,
-              "with": "bluedeep-floe"
+              "with": "glitterway-floe"
              }
             },
             {
@@ -15731,7 +15741,7 @@
      "else": [
       {
        "if": {
-        "flag": "bluedeep.warm.lake"
+        "flag": "glitterway.warm.lake"
        },
        "then": [
         {
@@ -15760,34 +15770,34 @@
    "name": "A floe"
   },
   {
-   "id": "bluedeep-fern-1",
-   "map": "gl-bd-garden",
+   "id": "glitterway-fern-1",
+   "map": "gl-gw-garden",
    "x": 24,
    "y": 9,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.fern"
+      "flag": "glitterway.warm.fern"
      },
      "then": [
       {
        "set": {
-        "bluedeep.warm.fern": false
+        "glitterway.warm.fern": false
        }
       },
       {
-       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+       "toast": "The steam stops, and the wind does the rest. Crackle, crackle, CRACK!"
       }
      ],
      "else": [
       {
        "set": {
-        "bluedeep.warm.fern": true
+        "glitterway.warm.fern": true
        }
       },
       {
-       "toast": "Warm air whooshes in. Drip, drip, drip!"
+       "toast": "Hisssss! Steam runs through the pipes. Drip, drip, drip!"
       }
      ]
     },
@@ -15795,18 +15805,18 @@
      "sfx": "clank"
     }
    ],
-   "name": "A draught wheel"
+   "name": "A steam wheel"
   },
   {
-   "id": "bluedeep-stone-sledge",
-   "map": "gl-bd-garden",
+   "id": "glitterway-stone-sledge",
+   "map": "gl-gw-garden",
    "x": 27,
    "y": 31,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "set.bluedeep-sledge"
+      "flag": "set.glitterway-sledge"
      },
      "then": [
       {
@@ -15857,15 +15867,15 @@
    "name": "A route stone"
   },
   {
-   "id": "bluedeep-stone-fern",
-   "map": "gl-bd-garden",
+   "id": "glitterway-stone-fern",
+   "map": "gl-gw-garden",
    "x": 9,
    "y": 15,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.fern"
+      "flag": "glitterway.warm.fern"
      },
      "then": [
       {
@@ -15940,15 +15950,15 @@
    "name": "A route stone"
   },
   {
-   "id": "bluedeep-sledge",
-   "map": "gl-bd-garden",
+   "id": "glitterway-sledge",
+   "map": "gl-gw-garden",
    "x": 31,
    "y": 26,
    "look": "bd-sledge",
    "talk": [
     {
      "if": {
-      "flag": "set.bluedeep-sledge"
+      "flag": "set.glitterway-sledge"
      },
      "then": [
       {
@@ -15973,14 +15983,14 @@
     {
      "if": {
       "eq": {
-       "at.bluedeep-sledge": "24,28"
+       "at.glitterway-sledge": "24,28"
       },
-      "not": "set.bluedeep-sledge"
+      "not": "set.glitterway-sledge"
      },
      "then": [
       {
        "set": {
-        "set.bluedeep-sledge": true
+        "set.glitterway-sledge": true
        }
       },
       {
@@ -15999,8 +16009,8 @@
    ]
   },
   {
-   "id": "bluedeep-rest-garden",
-   "map": "gl-bd-garden",
+   "id": "glitterway-rest-garden",
+   "map": "gl-gw-garden",
    "x": 9,
    "y": 27,
    "look": "glint",
@@ -16019,29 +16029,29 @@
    "name": "Sit by the stove"
   },
   {
-   "id": "bluedeep-nergui4",
-   "map": "gl-bd-garden",
+   "id": "glitterway-nergui4",
+   "map": "gl-gw-garden",
    "x": 11,
    "y": 29,
    "look": "bd-nergui",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.beat"
+      "flag": "glitterway.beat"
      },
      "then": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"It's gone quiet. No more ice quakes. What did you DO?\""
       }
      ],
      "else": [
       {
-       "say": "bluedeep-nergui",
-       "text": "\"There you are! What kept you? I fell down a lovely hole. Straight here. Landed on a cushion.\""
+       "say": "glitterway-nergui",
+       "text": "\"There you are! What kept you? I fell off a lovely cliff. Straight here. Landed on a cushion.\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"This was Sarnai's camp. She came all this way with a sledge, a stove and forty pounds of cheese.\""
       },
       {
@@ -16049,32 +16059,32 @@
        "text": "\"Why would you bring forty pounds of cheese?\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"That's what makes it science.\""
       },
       {
-       "say": "bluedeep-nergui",
-       "text": "\"The door past the ice hall won't open. There's a slab, and it wants something heavy. I tried sitting on it. Not enough lunch.\""
+       "say": "glitterway-nergui",
+       "text": "\"The ice door past the slide won't open. There's a slab, and it wants something heavy. I tried sitting on it. Not enough lunch.\""
       }
      ]
     }
    ],
    "when": {
-    "flag": "quest.bluedeep.4",
-    "not": "bluedeep.done"
+    "flag": "quest.glitterway.4",
+    "not": "glitterway.done"
    },
    "name": "Nergui"
   },
   {
-   "id": "bluedeep-queen",
-   "map": "gl-bd-garden",
+   "id": "glitterway-queen",
+   "map": "gl-gw-garden",
    "x": 40,
    "y": 13,
    "look": "bd-moth",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.moths"
+      "flag": "glitterway.moths"
      },
      "then": [
       {
@@ -16103,11 +16113,11 @@
            },
            "then": [
             {
-             "battle": "gl-adv-bluedeep-moths-late",
+             "battle": "gl-adv-glitterway-moths-late",
              "win": [
               {
                "set": {
-                "bluedeep.moths": true
+                "glitterway.moths": true
                }
               },
               {
@@ -16123,11 +16133,11 @@
            ],
            "else": [
             {
-             "battle": "gl-adv-bluedeep-moths",
+             "battle": "gl-adv-glitterway-moths",
              "win": [
               {
                "set": {
-                "bluedeep.moths": true
+                "glitterway.moths": true
                }
               },
               {
@@ -16144,7 +16154,7 @@
           },
           {
            "if": {
-            "flag": "bluedeep.moths"
+            "flag": "glitterway.moths"
            },
            "then": [
             {
@@ -16183,8 +16193,8 @@
    "name": "The tallest flower"
   },
   {
-   "id": "bluedeep-moss",
-   "map": "gl-bd-garden",
+   "id": "glitterway-moss",
+   "map": "gl-gw-garden",
    "x": 46,
    "y": 15,
    "look": "bd-moss",
@@ -16247,15 +16257,15 @@
    "name": "A ball of moss"
   },
   {
-   "id": "bluedeep-find-bobble",
-   "map": "gl-bd-garden",
+   "id": "glitterway-find-bobble",
+   "map": "gl-gw-garden",
    "x": 48,
    "y": 4,
    "look": "glint",
    "talk": [
     {
      "say": "",
-     "text": "Somebody has hung a hat on an icicle, and forgotten it for about a hundred years. It's frozen as stiff as a bucket."
+     "text": "Somebody has hung a hat on a spike of ice, and forgotten it for about a hundred years. It's frozen as stiff as a bucket."
     },
     {
      "say": "rhea",
@@ -16278,11 +16288,11 @@
    "when": {
     "not": "hat.bobble"
    },
-   "name": "A hat on an icicle"
+   "name": "A frozen hat"
   },
   {
-   "id": "bluedeep-thinsign",
-   "map": "gl-bd-garden",
+   "id": "glitterway-thinsign",
+   "map": "gl-gw-garden",
    "x": 45,
    "y": 11,
    "look": "glint",
@@ -16299,8 +16309,8 @@
    "name": "A little sign"
   },
   {
-   "id": "bluedeep-find-page3",
-   "map": "gl-bd-garden",
+   "id": "glitterway-find-page3",
+   "map": "gl-gw-garden",
    "x": 2,
    "y": 11,
    "look": "glint",
@@ -16311,7 +16321,7 @@
     },
     {
      "say": "",
-     "text": "\"DAY 14. All the wheels are in. Cold air is heavy, so it sinks down the big shaft by itself, right to the bottom. Nothing could possibly block a hole that size. Sarnai.\""
+     "text": "\"DAY 14. Every night, cold air comes pouring down off the high ice, through the Windgate. Cold air is HEAVY. It runs downhill like water. Nothing could possibly block a gap that size. Sarnai.\""
     },
     {
      "say": "rhea",
@@ -16319,44 +16329,49 @@
     },
     {
      "set": {
-      "found.bluedeep.page3": true
+      "glitterway.page3": true
+     }
+    },
+    {
+     "set": {
+      "found.glitterway.page3": true
      }
     }
    ],
    "when": {
-    "not": "found.bluedeep.page3"
+    "not": "found.glitterway.page3"
    },
    "name": "A page from Sarnai's notebook"
   },
   {
-   "id": "bluedeep-double-1",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-double-1",
+   "map": "gl-gw-grumble",
    "x": 6,
    "y": 28,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.one"
+      "flag": "glitterway.warm.one"
      },
      "then": [
       {
        "set": {
-        "bluedeep.warm.one": false
+        "glitterway.warm.one": false
        }
       },
       {
-       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+       "toast": "The steam stops, and the wind does the rest. Crackle, crackle, CRACK!"
       }
      ],
      "else": [
       {
        "set": {
-        "bluedeep.warm.one": true
+        "glitterway.warm.one": true
        }
       },
       {
-       "toast": "Warm air whooshes in. Drip, drip, drip!"
+       "toast": "Hisssss! Steam runs through the pipes. Drip, drip, drip!"
       }
      ]
     },
@@ -16364,37 +16379,37 @@
      "sfx": "clank"
     }
    ],
-   "name": "A draught wheel"
+   "name": "A steam wheel"
   },
   {
-   "id": "bluedeep-double-2",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-double-2",
+   "map": "gl-gw-grumble",
    "x": 27,
    "y": 28,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.two"
+      "flag": "glitterway.warm.two"
      },
      "then": [
       {
        "set": {
-        "bluedeep.warm.two": false
+        "glitterway.warm.two": false
        }
       },
       {
-       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+       "toast": "The steam stops, and the wind does the rest. Crackle, crackle, CRACK!"
       }
      ],
      "else": [
       {
        "set": {
-        "bluedeep.warm.two": true
+        "glitterway.warm.two": true
        }
       },
       {
-       "toast": "Warm air whooshes in. Drip, drip, drip!"
+       "toast": "Hisssss! Steam runs through the pipes. Drip, drip, drip!"
       }
      ]
     },
@@ -16402,23 +16417,23 @@
      "sfx": "clank"
     }
    ],
-   "name": "A draught wheel"
+   "name": "A steam wheel"
   },
   {
-   "id": "bluedeep-hatch-a",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-hatch-a",
+   "map": "gl-gw-grumble",
    "x": 36,
    "y": 4,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.hatch.a"
+      "flag": "glitterway.hatch.a"
      },
      "then": [
       {
        "say": "",
-       "text": "Warm air is pouring out of it."
+       "text": "Steam is pouring out of it."
       }
      ],
      "else": [
@@ -16428,35 +16443,35 @@
       },
       {
        "set": {
-        "bluedeep.hatch.a": true
+        "glitterway.hatch.a": true
        }
       },
       {
        "sfx": "clank"
       },
       {
-       "toast": "Warm air whooshes in. Some of the ice pillars are melting!"
+       "toast": "Hisssss! Some of the ice pillars are melting!"
       }
      ]
     }
    ],
-   "name": "An old iron hatch"
+   "name": "An old steam hatch"
   },
   {
-   "id": "bluedeep-hatch-b",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-hatch-b",
+   "map": "gl-gw-grumble",
    "x": 26,
    "y": 9,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.hatch.b"
+      "flag": "glitterway.hatch.b"
      },
      "then": [
       {
        "say": "",
-       "text": "Warm air is pouring out of it."
+       "text": "Steam is pouring out of it."
       }
      ],
      "else": [
@@ -16466,35 +16481,35 @@
       },
       {
        "set": {
-        "bluedeep.hatch.b": true
+        "glitterway.hatch.b": true
        }
       },
       {
        "sfx": "clank"
       },
       {
-       "toast": "Warm air whooshes in. Some of the ice pillars are melting!"
+       "toast": "Hisssss! Some of the ice pillars are melting!"
       }
      ]
     }
    ],
-   "name": "An old iron hatch"
+   "name": "An old steam hatch"
   },
   {
-   "id": "bluedeep-hatch-c",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-hatch-c",
+   "map": "gl-gw-grumble",
    "x": 49,
    "y": 12,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.hatch.c"
+      "flag": "glitterway.hatch.c"
      },
      "then": [
       {
        "say": "",
-       "text": "Warm air is pouring out of it."
+       "text": "Steam is pouring out of it."
       }
      ],
      "else": [
@@ -16504,35 +16519,35 @@
       },
       {
        "set": {
-        "bluedeep.hatch.c": true
+        "glitterway.hatch.c": true
        }
       },
       {
        "sfx": "clank"
       },
       {
-       "toast": "Warm air whooshes in. Some of the ice pillars are melting!"
+       "toast": "Hisssss! Some of the ice pillars are melting!"
       }
      ]
     }
    ],
-   "name": "An old iron hatch"
+   "name": "An old steam hatch"
   },
   {
-   "id": "bluedeep-stone-double",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-stone-double",
+   "map": "gl-gw-grumble",
    "x": 12,
    "y": 35,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.warm.one"
+      "flag": "glitterway.warm.one"
      },
      "then": [
       {
        "if": {
-        "flag": "bluedeep.warm.two"
+        "flag": "glitterway.warm.two"
        },
        "then": [
         {
@@ -16607,7 +16622,7 @@
      "else": [
       {
        "if": {
-        "flag": "bluedeep.warm.two"
+        "flag": "glitterway.warm.two"
        },
        "then": [
         {
@@ -16684,8 +16699,8 @@
    "name": "A route stone"
   },
   {
-   "id": "bluedeep-stone-hall",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-stone-hall",
+   "map": "gl-gw-grumble",
    "x": 36,
    "y": 18,
    "look": "glint",
@@ -16693,9 +16708,9 @@
     {
      "if": {
       "flag": [
-       "bluedeep.hatch.a",
-       "bluedeep.hatch.b",
-       "bluedeep.hatch.c"
+       "glitterway.hatch.a",
+       "glitterway.hatch.b",
+       "glitterway.hatch.c"
       ]
      },
      "then": [
@@ -16736,8 +16751,8 @@
       {
        "if": {
         "flag": [
-         "bluedeep.hatch.b",
-         "bluedeep.hatch.c"
+         "glitterway.hatch.b",
+         "glitterway.hatch.c"
         ]
        },
        "then": [
@@ -16778,8 +16793,8 @@
         {
          "if": {
           "flag": [
-           "bluedeep.hatch.a",
-           "bluedeep.hatch.c"
+           "glitterway.hatch.a",
+           "glitterway.hatch.c"
           ]
          },
          "then": [
@@ -16820,7 +16835,7 @@
           {
            "if": {
             "flag": [
-             "bluedeep.hatch.c"
+             "glitterway.hatch.c"
             ]
            },
            "then": [
@@ -16861,7 +16876,7 @@
             {
              "if": {
               "flag": [
-               "bluedeep.hatch.b"
+               "glitterway.hatch.b"
               ]
              },
              "then": [
@@ -16902,7 +16917,7 @@
               {
                "if": {
                 "flag": [
-                 "bluedeep.hatch.a"
+                 "glitterway.hatch.a"
                 ]
                },
                "then": [
@@ -16988,15 +17003,15 @@
    "name": "A route stone"
   },
   {
-   "id": "bluedeep-hair",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-hair",
+   "map": "gl-gw-grumble",
    "x": 18,
    "y": 16,
    "look": "glint",
    "talk": [
     {
      "say": "",
-     "text": "A single hair, sticking out of a crack in the rock. It's reddish brown, thick, and longer than Lee's arm."
+     "text": "A single hair, caught in a crack in a rock. It's reddish brown, thick, and longer than Lee's arm."
     },
     {
      "say": "rhea",
@@ -17007,11 +17022,11 @@
      "text": "Charlee sniffs it. His tail goes very slowly from side to side. It smells of a very long time ago."
     }
    ],
-   "name": "Something in the wall"
+   "name": "Something caught on a rock"
   },
   {
-   "id": "bluedeep-find-page4",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-find-page4",
+   "map": "gl-gw-grumble",
    "x": 22,
    "y": 16,
    "look": "glint",
@@ -17022,22 +17037,27 @@
     },
     {
      "say": "",
-     "text": "\"DAY 20. I have been to the bottom. I found HER. I shan't write down who. You'll have to go and look, like I did. Go quietly. Sarnai.\""
+     "text": "\"DAY 20. I have been to the top. I found HER. I shan't write down who. You'll have to go and look, like I did. Go quietly. Sarnai.\""
     },
     {
      "set": {
-      "found.bluedeep.page4": true
+      "glitterway.page4": true
+     }
+    },
+    {
+     "set": {
+      "found.glitterway.page4": true
      }
     }
    ],
    "when": {
-    "not": "found.bluedeep.page4"
+    "not": "found.glitterway.page4"
    },
    "name": "A page from Sarnai's notebook"
   },
   {
-   "id": "bluedeep-spring",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-spring",
+   "map": "gl-gw-grumble",
    "x": 9,
    "y": 16,
    "look": "glint",
@@ -17048,7 +17068,7 @@
     },
     {
      "if": {
-      "flag": "bluedeep.beat"
+      "flag": "glitterway.beat"
      },
      "then": [
       {
@@ -17059,7 +17079,7 @@
      "else": [
       {
        "say": "rhea",
-       "text": "\"There's always been warm air down here. So why is it winning now? What's happened to the cold?\""
+       "text": "\"There's always been warm water up here. So why is the warm winning NOW? What's happened to the cold wind?\""
       }
      ]
     }
@@ -17067,15 +17087,15 @@
    "name": "A warm pool"
   },
   {
-   "id": "bluedeep-grumble",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-grumble",
+   "map": "gl-gw-grumble",
    "x": 39,
    "y": 4,
    "look": "bd-grumbleice",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.seen"
+      "flag": "glitterway.seen"
      },
      "then": [
       {
@@ -17101,11 +17121,11 @@
       },
       {
        "say": "",
-       "text": "A huge shaggy critter is jammed in the bottom of the big shaft like a cork in a bottle. He's fast asleep, and covered in ice."
+       "text": "A huge shaggy critter is jammed in the Windgate like a cork in a bottle. He's fast asleep, and covered in ice."
       },
       {
        "say": "rhea",
-       "text": "\"He must have crawled in for a nap, and frozen there! The cold can't get past his bottom. That's why everything's melting!\""
+       "text": "\"He must have squeezed in for a nap, and frozen there! The cold wind can't get past his bottom. That's why everything's melting!\""
       },
       {
        "say": "",
@@ -17116,30 +17136,30 @@
       },
       {
        "say": "rhea",
-       "text": "\"We'll have to thaw him out. There are three old hatches round this hall. If I open all three, the warm air should do it.\""
+       "text": "\"We'll have to thaw him out. There are three old steam hatches round this ice. If I open all three, that should do it.\""
       },
       {
        "set": {
-        "bluedeep.seen": true
+        "glitterway.seen": true
        }
       },
       {
-       "toast": "Open the three hatches round the hall."
+       "toast": "Open the three steam hatches round the ice."
       }
      ]
     }
    ],
    "when": {
     "not": [
-     "bluedeep.beat",
-     "bluedeep.loose"
+     "glitterway.beat",
+     "glitterway.loose"
     ]
    },
    "name": "Something enormous"
   },
   {
-   "id": "bluedeep-grumble2",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-grumble2",
+   "map": "gl-gw-grumble",
    "x": 39,
    "y": 4,
    "look": "bd-grumble",
@@ -17163,11 +17183,11 @@
          },
          "then": [
           {
-           "battle": "gl-adv-bluedeep-grumble-late",
+           "battle": "gl-adv-glitterway-grumble-late",
            "win": [
             {
              "set": {
-              "bluedeep.beat": true
+              "glitterway.beat": true
              }
             },
             {
@@ -17180,28 +17200,28 @@
             },
             {
              "say": "",
-             "text": "He shakes himself, squeezes out of the shaft with a pop, and plods off towards the warm pool."
+             "text": "He shakes himself, squeezes out of the gap with a pop, and plods off towards the warm pool."
             },
             {
              "mood": "wonder"
             },
             {
              "say": "",
-             "text": "And behind him, down the shaft, comes the cold. It pours past Lee's knees like water: clean, sharp, freezing air, going down into the dark where it belongs."
+             "text": "And behind him, through the Windgate, comes the wind. It pours past Lee's knees like water, clean and sharp and freezing, and away down the glacier. Far below, all the dripping stops."
             },
             {
-             "toast": "The shaft is open! The way down is north."
+             "toast": "The Windgate is open! The way on is north."
             }
            ]
           }
          ],
          "else": [
           {
-           "battle": "gl-adv-bluedeep-grumble",
+           "battle": "gl-adv-glitterway-grumble",
            "win": [
             {
              "set": {
-              "bluedeep.beat": true
+              "glitterway.beat": true
              }
             },
             {
@@ -17214,17 +17234,17 @@
             },
             {
              "say": "",
-             "text": "He shakes himself, squeezes out of the shaft with a pop, and plods off towards the warm pool."
+             "text": "He shakes himself, squeezes out of the gap with a pop, and plods off towards the warm pool."
             },
             {
              "mood": "wonder"
             },
             {
              "say": "",
-             "text": "And behind him, down the shaft, comes the cold. It pours past Lee's knees like water: clean, sharp, freezing air, going down into the dark where it belongs."
+             "text": "And behind him, through the Windgate, comes the wind. It pours past Lee's knees like water, clean and sharp and freezing, and away down the glacier. Far below, all the dripping stops."
             },
             {
-             "toast": "The shaft is open! The way down is north."
+             "toast": "The Windgate is open! The way on is north."
             }
            ]
           }
@@ -17245,14 +17265,14 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.loose",
-    "not": "bluedeep.beat"
+    "flag": "glitterway.loose",
+    "not": "glitterway.beat"
    },
    "name": "Old Grumble"
   },
   {
-   "id": "bluedeep-grumble3",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-grumble3",
+   "map": "gl-gw-grumble",
    "x": 12,
    "y": 16,
    "look": "bd-grumble",
@@ -17267,24 +17287,24 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.beat"
+    "flag": "glitterway.beat"
    },
    "name": "Old Grumble"
   },
   {
-   "id": "bluedeep-nergui5",
-   "map": "gl-bd-grumble",
+   "id": "glitterway-nergui5",
+   "map": "gl-gw-grumble",
    "x": 15,
    "y": 38,
    "look": "bd-nergui",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.beat"
+      "flag": "glitterway.beat"
      },
      "then": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"Snoring? Four thousand ice quakes, and every one of them was SNORING?\""
       },
       {
@@ -17294,7 +17314,7 @@
      ],
      "else": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"Did you feel that? Ice quake number four thousand, one hundred and twelve! Magnificent!\""
       },
       {
@@ -17302,21 +17322,21 @@
        "text": "\"It went pheeeew at the end.\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"They all do. I'm writing a paper about it.\""
       }
      ]
     }
    ],
    "when": {
-    "flag": "quest.bluedeep.5",
-    "not": "bluedeep.done"
+    "flag": "quest.glitterway.5",
+    "not": "glitterway.done"
    },
    "name": "Nergui"
   },
   {
-   "id": "bluedeep-m-hair",
-   "map": "gl-bd-old",
+   "id": "glitterway-m-hair",
+   "map": "gl-gw-old",
    "x": 17,
    "y": 11,
    "look": "glint",
@@ -17331,13 +17351,13 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.her"
+    "flag": "glitterway.her"
    },
    "name": "Her coat"
   },
   {
-   "id": "bluedeep-m-tummy",
-   "map": "gl-bd-old",
+   "id": "glitterway-m-tummy",
+   "map": "gl-gw-old",
    "x": 20,
    "y": 11,
    "look": "glint",
@@ -17352,13 +17372,13 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.her"
+    "flag": "glitterway.her"
    },
    "name": "Her tummy"
   },
   {
-   "id": "bluedeep-m-ear",
-   "map": "gl-bd-old",
+   "id": "glitterway-m-ear",
+   "map": "gl-gw-old",
    "x": 23,
    "y": 11,
    "look": "glint",
@@ -17373,13 +17393,13 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.her"
+    "flag": "glitterway.her"
    },
    "name": "Her ear"
   },
   {
-   "id": "bluedeep-m-tusk",
-   "map": "gl-bd-old",
+   "id": "glitterway-m-tusk",
+   "map": "gl-gw-old",
    "x": 25,
    "y": 11,
    "look": "glint",
@@ -17394,25 +17414,25 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.her"
+    "flag": "glitterway.her"
    },
    "name": "Her tusks"
   },
   {
-   "id": "bluedeep-great",
-   "map": "gl-bd-old",
+   "id": "glitterway-great",
+   "map": "gl-gw-old",
    "x": 33,
    "y": 13,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.cold"
+      "flag": "glitterway.cold"
      },
      "then": [
       {
        "say": "",
-       "text": "It's turned as far as it will go. COLD, says the brass. The cold is staying."
+       "text": "It's turned as far as it will go. OFF, says the brass. The cold is staying."
       }
      ],
      "else": [
@@ -17421,11 +17441,11 @@
       },
       {
        "say": "",
-       "text": "The biggest wheel of all, with one word cut into the brass: COLD. Lee takes hold. Charlee takes hold of Lee."
+       "text": "The biggest wheel of all, with a card tied to it: \"KEEP HER COLD.\" Lee takes hold. Charlee takes hold of Lee."
       },
       {
        "say": "",
-       "text": "It turns. Somewhere below, a door swings shut on the warm. The new cold air comes creeping down from the shaft, and settles."
+       "text": "It turns. The hissing stops. The cold wind comes in through the gate, very softly, and settles."
       },
       {
        "say": "",
@@ -17437,23 +17457,23 @@
       },
       {
        "set": {
-        "bluedeep.cold": true
+        "glitterway.cold": true
        }
       },
       {
-       "toast": "She's safe. The Old Ground is frozen hard again."
+       "toast": "She's safe. The Clear Hall is frozen hard again."
       }
      ]
     }
    ],
    "when": {
-    "flag": "bluedeep.her"
+    "flag": "glitterway.her"
    },
    "name": "The great wheel"
   },
   {
-   "id": "bluedeep-nergui6",
-   "map": "gl-bd-old",
+   "id": "glitterway-nergui6",
+   "map": "gl-gw-old",
    "x": 21,
    "y": 14,
    "look": "bd-nergui",
@@ -17467,17 +17487,17 @@
     },
     {
      "if": {
-      "flag": "bluedeep.told"
+      "flag": "glitterway.told"
      },
      "then": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"I think I'll stay with her a little while. Sarnai left something for you, round the corner.\""
       }
      ],
      "else": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"So this is who she meant. Keep HER cold.\""
       },
       {
@@ -17485,41 +17505,41 @@
        "text": "\"Should we get her out?\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"She's safe here. Out there she'd be gone in days. We can learn from her without moving her at all. A drawing. A measurement. One hair that's fallen out by itself.\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"And next year I'll come back, and say good morning, and she'll still be here. Thank you, Lee.\""
       },
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"There's a chest round the corner with my great-grandmother's name on it. I think it's been waiting for you.\""
       },
       {
        "set": {
-        "bluedeep.told": true
+        "glitterway.told": true
        }
       }
      ]
     }
    ],
    "when": {
-    "flag": "bluedeep.cold",
-    "not": "bluedeep.done"
+    "flag": "glitterway.cold",
+    "not": "glitterway.done"
    },
    "name": "Nergui"
   },
   {
-   "id": "bluedeep-chest",
-   "map": "gl-bd-old",
+   "id": "glitterway-chest",
+   "map": "gl-gw-old",
    "x": 36,
    "y": 20,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.chest"
+      "flag": "glitterway.chest"
      },
      "then": [
       {
@@ -17530,7 +17550,7 @@
      "else": [
       {
        "if": {
-        "flag": "bluedeep.cold"
+        "flag": "glitterway.cold"
        },
        "then": [
         {
@@ -17550,7 +17570,7 @@
         },
         {
          "set": {
-          "bluedeep.chest": true
+          "glitterway.chest": true
          }
         },
         {
@@ -17580,25 +17600,25 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.her"
+    "flag": "glitterway.her"
    },
    "name": "Sarnai's chest"
   },
   {
-   "id": "bluedeep-chute",
-   "map": "gl-bd-old",
+   "id": "glitterway-chute",
+   "map": "gl-gw-old",
    "x": 37,
    "y": 23,
    "look": "glint",
    "talk": [
     {
      "if": {
-      "flag": "bluedeep.chest"
+      "flag": "glitterway.chest"
      },
      "then": [
       {
        "say": "",
-       "text": "A sledge, on the edge of a smooth round tunnel of ice. It goes down, and down, and there's a speck of daylight at the bottom. A label says: \"QUICK WAY OUT. HOLD ON TO YOUR HAT.\""
+       "text": "A sledge, at the top of a long, smooth gully of ice. It goes down, and down, and round, all the way to the glacier's foot. A label says: \"QUICK WAY OUT. HOLD ON TO YOUR HAT.\""
       },
       {
        "choose": "Ride it out?",
@@ -17608,7 +17628,7 @@
          "do": [
           {
            "if": {
-            "flag": "bluedeep.done"
+            "flag": "glitterway.done"
            },
            "then": [
             {
@@ -17617,7 +17637,7 @@
             },
             {
              "goto": {
-              "map": "gl-bd-mouth",
+              "map": "gl-gw-mouth",
               "x": 13,
               "y": 10,
               "facing": "down"
@@ -17638,7 +17658,7 @@
             },
             {
              "say": "",
-             "text": "Left! Right! Round, and round, and up the wall, and through a waterfall, and past two very surprised beetles!"
+             "text": "Left! Right! Under a frozen waterfall! Through the pink flowers! Past two very surprised beetles!"
             },
             {
              "say": "",
@@ -17646,13 +17666,13 @@
             },
             {
              "set": {
-              "bluedeep.done": true,
-              "bluedeep.rode": true
+              "glitterway.done": true,
+              "glitterway.rode": true
              }
             },
             {
              "goto": {
-              "map": "gl-bd-mouth",
+              "map": "gl-gw-mouth",
               "x": 13,
               "y": 10,
               "facing": "down"
@@ -17675,7 +17695,7 @@
      "else": [
       {
        "say": "",
-       "text": "A sledge, on the edge of a smooth round tunnel of ice. It goes all the way down to daylight."
+       "text": "A sledge, at the top of a long, smooth gully of ice. It goes all the way down to the glacier's foot."
       },
       {
        "say": "rhea",
@@ -17685,13 +17705,13 @@
     }
    ],
    "when": {
-    "flag": "bluedeep.her"
+    "flag": "glitterway.her"
    },
    "name": "Sarnai's other sledge"
   },
   {
-   "id": "bluedeep-nergui7",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-nergui7",
+   "map": "gl-gw-mouth",
    "x": 15,
    "y": 10,
    "look": "bd-nergui",
@@ -17699,16 +17719,16 @@
     {
      "if": {
       "flag": [
-       "found.bluedeep.page1",
-       "found.bluedeep.page2",
-       "found.bluedeep.page3",
-       "found.bluedeep.page4"
+       "glitterway.page1",
+       "glitterway.page2",
+       "glitterway.page3",
+       "glitterway.page4"
       ],
       "not": "hat.teacosy"
      },
      "then": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"All four of her pages! You found all of them! Then you must have this. It's my second-best tea cosy. I'm told you know somebody who wears them.\""
       },
       {
@@ -17727,7 +17747,7 @@
      "else": []
     },
     {
-     "say": "bluedeep-nergui",
+     "say": "glitterway-nergui",
      "text": "\"I've been reading about mammoths. Do you know what the babies ate?\""
     },
     {
@@ -17735,7 +17755,7 @@
      "text": "\"Milk?\""
     },
     {
-     "say": "bluedeep-nergui",
+     "say": "glitterway-nergui",
      "text": "\"Milk. And their mum's poo. Baby elephants do it too! It gives them the right sort of tiny bugs in the tummy, so they can digest grass.\""
     },
     {
@@ -17754,7 +17774,7 @@
          "label": "Come with us!",
          "do": [
           {
-           "say": "bluedeep-nergui",
+           "say": "glitterway-nergui",
            "text": "\"A lighthouse? Does it move?\""
           },
           {
@@ -17762,7 +17782,7 @@
            "text": "\"No.\""
           },
           {
-           "say": "bluedeep-nergui",
+           "say": "glitterway-nergui",
            "text": "\"Not even a LITTLE bit? ...I'd better come and check.\""
           },
           {
@@ -17794,14 +17814,14 @@
      ],
      "else": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"If you ever have a home with room for a man and a kettle, come and find me.\""
       }
      ]
     }
    ],
    "when": {
-    "flag": "bluedeep.done",
+    "flag": "glitterway.done",
     "not": [
      "met.nergui",
      "recruited.nergui"
@@ -17810,8 +17830,8 @@
    "name": "Nergui"
   },
   {
-   "id": "bluedeep-cosy",
-   "map": "gl-bd-mouth",
+   "id": "glitterway-cosy",
+   "map": "gl-gw-mouth",
    "x": 11,
    "y": 23,
    "look": "glint",
@@ -17819,15 +17839,15 @@
     {
      "if": {
       "flag": [
-       "found.bluedeep.page1",
-       "found.bluedeep.page2",
-       "found.bluedeep.page3",
-       "found.bluedeep.page4"
+       "glitterway.page1",
+       "glitterway.page2",
+       "glitterway.page3",
+       "glitterway.page4"
       ]
      },
      "then": [
       {
-       "say": "bluedeep-nergui",
+       "say": "glitterway-nergui",
        "text": "\"All four of her pages! You found all of them! Then you must have this. It's my second-best tea cosy. I'm told you know somebody who wears them.\""
       },
       {
@@ -17853,7 +17873,7 @@
    ],
    "when": {
     "flag": [
-     "bluedeep.done",
+     "glitterway.done",
      "met.nergui"
     ],
     "not": "hat.teacosy"
@@ -30895,25 +30915,25 @@
      "then": [
       {
        "if": {
-        "not": "bluedeep.been"
+        "not": "glitterway.been"
        },
        "then": [
         {
          "set": {
-          "bluedeep.been": true,
-          "bluedeep.warm.gap": true,
-          "bluedeep.warm.bend": true,
-          "bluedeep.warm.lake": true,
-          "bluedeep.warm.fern": true,
-          "bluedeep.warm.one": true,
-          "bluedeep.warm.two": true
+          "glitterway.been": true,
+          "glitterway.warm.gap": true,
+          "glitterway.warm.bend": true,
+          "glitterway.warm.lake": true,
+          "glitterway.warm.fern": true,
+          "glitterway.warm.one": true,
+          "glitterway.warm.two": true
          }
         }
        ]
       },
       {
        "goto": {
-        "map": "gl-bd-mouth",
+        "map": "gl-gw-mouth",
         "x": 22,
         "y": 26,
         "facing": "up"
@@ -30930,13 +30950,18 @@
    ]
   },
   {
-   "map": "gl-bd-mouth",
+   "map": "gl-gw-mouth",
    "at": [
     21,
     27
    ],
    "do": [
     {
+     "set": {
+      "glitterway.evening": false
+     }
+    },
+    {
      "goto": {
       "map": "gl-frostmoor",
       "x": 22,
@@ -30947,29 +30972,17 @@
    ]
   },
   {
-   "map": "gl-bd-mouth",
+   "map": "gl-gw-mouth",
    "at": [
     22,
     27
    ],
    "do": [
     {
-     "goto": {
-      "map": "gl-frostmoor",
-      "x": 22,
-      "y": 1,
-      "facing": "down"
+     "set": {
+      "glitterway.evening": false
      }
-    }
-   ]
-  },
-  {
-   "map": "gl-bd-mouth",
-   "at": [
-    23,
-    27
-   ],
-   "do": [
+    },
     {
      "goto": {
       "map": "gl-frostmoor",
@@ -30981,7 +30994,29 @@
    ]
   },
   {
-   "map": "gl-bd-mouth",
+   "map": "gl-gw-mouth",
+   "at": [
+    23,
+    27
+   ],
+   "do": [
+    {
+     "set": {
+      "glitterway.evening": false
+     }
+    },
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 22,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-mouth",
    "at": [
     22,
     7
@@ -30989,24 +31024,24 @@
    "do": [
     {
      "if": {
-      "flag": "quest.bluedeep.1"
+      "flag": "quest.glitterway.1"
      },
      "then": [
       {
        "if": {
-        "not": "quest.bluedeep.2"
+        "not": "quest.glitterway.2"
        },
        "then": [
         {
          "set": {
-          "quest.bluedeep.2": true
+          "quest.glitterway.2": true
          }
         }
        ]
       },
       {
        "goto": {
-        "map": "gl-bd-halls",
+        "map": "gl-gw-halls",
         "x": 22,
         "y": 34,
         "facing": "up"
@@ -31016,18 +31051,18 @@
      "else": [
       {
        "say": "",
-       "text": "A tall blue doorway in the ice. A deep, slow rumble comes out of it."
+       "text": "A tall blue doorway in the ice, with steps going up to a patch of bright sky. From far away comes a deep, slow rumble."
       },
       {
        "say": "rhea",
-       "text": "\"I'd better find out what this is before I go in. That man looks as if he knows.\""
+       "text": "\"I'd better find out what this place is first. That man looks as if he knows.\""
       }
      ]
     }
    ]
   },
   {
-   "map": "gl-bd-mouth",
+   "map": "gl-gw-mouth",
    "at": [
     23,
     7
@@ -31035,24 +31070,24 @@
    "do": [
     {
      "if": {
-      "flag": "quest.bluedeep.1"
+      "flag": "quest.glitterway.1"
      },
      "then": [
       {
        "if": {
-        "not": "quest.bluedeep.2"
+        "not": "quest.glitterway.2"
        },
        "then": [
         {
          "set": {
-          "quest.bluedeep.2": true
+          "quest.glitterway.2": true
          }
         }
        ]
       },
       {
        "goto": {
-        "map": "gl-bd-halls",
+        "map": "gl-gw-halls",
         "x": 22,
         "y": 34,
         "facing": "up"
@@ -31062,18 +31097,52 @@
      "else": [
       {
        "say": "",
-       "text": "A tall blue doorway in the ice. A deep, slow rumble comes out of it."
+       "text": "A tall blue doorway in the ice, with steps going up to a patch of bright sky. From far away comes a deep, slow rumble."
       },
       {
        "say": "rhea",
-       "text": "\"I'd better find out what this is before I go in. That man looks as if he knows.\""
+       "text": "\"I'd better find out what this place is first. That man looks as if he knows.\""
       }
      ]
     }
    ]
   },
   {
-   "map": "gl-bd-halls",
+   "map": "gl-gw-halls",
+   "at": [
+    20,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-mouth",
+      "x": 22,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-halls",
+   "at": [
+    21,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-mouth",
+      "x": 22,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-halls",
    "at": [
     22,
     37
@@ -31081,7 +31150,7 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-mouth",
+      "map": "gl-gw-mouth",
       "x": 22,
       "y": 9,
       "facing": "down"
@@ -31090,7 +31159,7 @@
    ]
   },
   {
-   "map": "gl-bd-halls",
+   "map": "gl-gw-halls",
    "at": [
     23,
     37
@@ -31098,7 +31167,7 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-mouth",
+      "map": "gl-gw-mouth",
       "x": 22,
       "y": 9,
       "facing": "down"
@@ -31107,7 +31176,99 @@
    ]
   },
   {
-   "map": "gl-bd-halls",
+   "map": "gl-gw-halls",
+   "at": [
+    24,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-mouth",
+      "x": 22,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-halls",
+   "at": [
+    25,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-mouth",
+      "x": 22,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-halls",
+   "at": [
+    34,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.3"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 12,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-halls",
+   "at": [
+    35,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.3"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 12,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-halls",
    "at": [
     36,
     0
@@ -31115,19 +31276,19 @@
    "do": [
     {
      "if": {
-      "not": "quest.bluedeep.3"
+      "not": "quest.glitterway.3"
      },
      "then": [
       {
        "set": {
-        "quest.bluedeep.3": true
+        "quest.glitterway.3": true
        }
       }
      ]
     },
     {
      "goto": {
-      "map": "gl-bd-drip",
+      "map": "gl-gw-drip",
       "x": 12,
       "y": 34,
       "facing": "up"
@@ -31136,7 +31297,7 @@
    ]
   },
   {
-   "map": "gl-bd-halls",
+   "map": "gl-gw-halls",
    "at": [
     37,
     0
@@ -31144,19 +31305,19 @@
    "do": [
     {
      "if": {
-      "not": "quest.bluedeep.3"
+      "not": "quest.glitterway.3"
      },
      "then": [
       {
        "set": {
-        "quest.bluedeep.3": true
+        "quest.glitterway.3": true
        }
       }
      ]
     },
     {
      "goto": {
-      "map": "gl-bd-drip",
+      "map": "gl-gw-drip",
       "x": 12,
       "y": 34,
       "facing": "up"
@@ -31165,7 +31326,99 @@
    ]
   },
   {
-   "map": "gl-bd-drip",
+   "map": "gl-gw-halls",
+   "at": [
+    38,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.3"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 12,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-halls",
+   "at": [
+    39,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.3"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 12,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-drip",
+   "at": [
+    10,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-halls",
+      "x": 36,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-drip",
+   "at": [
+    11,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-halls",
+      "x": 36,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-drip",
    "at": [
     12,
     37
@@ -31173,7 +31426,7 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-halls",
+      "map": "gl-gw-halls",
       "x": 36,
       "y": 1,
       "facing": "down"
@@ -31182,7 +31435,7 @@
    ]
   },
   {
-   "map": "gl-bd-drip",
+   "map": "gl-gw-drip",
    "at": [
     13,
     37
@@ -31190,7 +31443,7 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-halls",
+      "map": "gl-gw-halls",
       "x": 36,
       "y": 1,
       "facing": "down"
@@ -31199,7 +31452,70 @@
    ]
   },
   {
-   "map": "gl-bd-drip",
+   "map": "gl-gw-drip",
+   "at": [
+    14,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-halls",
+      "x": 36,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-drip",
+   "at": [
+    15,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-halls",
+      "x": 36,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-drip",
+   "at": [
+    4,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.4"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-garden",
+      "x": 8,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-drip",
    "at": [
     5,
     0
@@ -31207,19 +31523,19 @@
    "do": [
     {
      "if": {
-      "not": "quest.bluedeep.4"
+      "not": "quest.glitterway.4"
      },
      "then": [
       {
        "set": {
-        "quest.bluedeep.4": true
+        "quest.glitterway.4": true
        }
       }
      ]
     },
     {
      "goto": {
-      "map": "gl-bd-garden",
+      "map": "gl-gw-garden",
       "x": 8,
       "y": 34,
       "facing": "up"
@@ -31228,7 +31544,7 @@
    ]
   },
   {
-   "map": "gl-bd-drip",
+   "map": "gl-gw-drip",
    "at": [
     6,
     0
@@ -31236,19 +31552,19 @@
    "do": [
     {
      "if": {
-      "not": "quest.bluedeep.4"
+      "not": "quest.glitterway.4"
      },
      "then": [
       {
        "set": {
-        "quest.bluedeep.4": true
+        "quest.glitterway.4": true
        }
       }
      ]
     },
     {
      "goto": {
-      "map": "gl-bd-garden",
+      "map": "gl-gw-garden",
       "x": 8,
       "y": 34,
       "facing": "up"
@@ -31257,7 +31573,99 @@
    ]
   },
   {
-   "map": "gl-bd-garden",
+   "map": "gl-gw-drip",
+   "at": [
+    7,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.4"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-garden",
+      "x": 8,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-drip",
+   "at": [
+    8,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.4"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-garden",
+      "x": 8,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
+   "at": [
+    6,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 5,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
+   "at": [
+    7,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 5,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
    "at": [
     8,
     37
@@ -31265,7 +31673,7 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-drip",
+      "map": "gl-gw-drip",
       "x": 5,
       "y": 1,
       "facing": "down"
@@ -31274,7 +31682,7 @@
    ]
   },
   {
-   "map": "gl-bd-garden",
+   "map": "gl-gw-garden",
    "at": [
     9,
     37
@@ -31282,7 +31690,7 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-drip",
+      "map": "gl-gw-drip",
       "x": 5,
       "y": 1,
       "facing": "down"
@@ -31291,7 +31699,116 @@
    ]
   },
   {
-   "map": "gl-bd-garden",
+   "map": "gl-gw-garden",
+   "at": [
+    10,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 5,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
+   "at": [
+    11,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 5,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
+   "at": [
+    12,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-drip",
+      "x": 5,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
+   "at": [
+    16,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
+      "x": 10,
+      "y": 42,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
+   "at": [
+    17,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
+      "x": 10,
+      "y": 42,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
    "at": [
     18,
     0
@@ -31299,19 +31816,19 @@
    "do": [
     {
      "if": {
-      "not": "quest.bluedeep.5"
+      "not": "quest.glitterway.5"
      },
      "then": [
       {
        "set": {
-        "quest.bluedeep.5": true
+        "quest.glitterway.5": true
        }
       }
      ]
     },
     {
      "goto": {
-      "map": "gl-bd-grumble",
+      "map": "gl-gw-grumble",
       "x": 10,
       "y": 42,
       "facing": "up"
@@ -31320,7 +31837,7 @@
    ]
   },
   {
-   "map": "gl-bd-garden",
+   "map": "gl-gw-garden",
    "at": [
     19,
     0
@@ -31328,19 +31845,19 @@
    "do": [
     {
      "if": {
-      "not": "quest.bluedeep.5"
+      "not": "quest.glitterway.5"
      },
      "then": [
       {
        "set": {
-        "quest.bluedeep.5": true
+        "quest.glitterway.5": true
        }
       }
      ]
     },
     {
      "goto": {
-      "map": "gl-bd-grumble",
+      "map": "gl-gw-grumble",
       "x": 10,
       "y": 42,
       "facing": "up"
@@ -31349,18 +31866,105 @@
    ]
   },
   {
-   "map": "gl-bd-garden",
+   "map": "gl-gw-garden",
+   "at": [
+    20,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
+      "x": 10,
+      "y": 42,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
+   "at": [
+    21,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
+      "x": 10,
+      "y": 42,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
+   "at": [
+    22,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
+      "x": 10,
+      "y": 42,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-garden",
    "at": [
     47,
     8
    ],
    "when": {
-    "not": "bluedeep.fell.bd-garden.0"
+    "not": "glitterway.fell.gw-garden.0"
    },
    "do": [
     {
      "set": {
-      "bluedeep.fell.bd-garden.0": true
+      "glitterway.fell.gw-garden.0": true
      }
     },
     {
@@ -31372,19 +31976,19 @@
    ]
   },
   {
-   "map": "gl-bd-garden",
+   "map": "gl-gw-garden",
    "at": [
     47,
     7
    ],
    "when": {
-    "not": "bluedeep.fell.bd-garden.1",
-    "flag": "bluedeep.fell.bd-garden.0"
+    "not": "glitterway.fell.gw-garden.1",
+    "flag": "glitterway.fell.gw-garden.0"
    },
    "do": [
     {
      "set": {
-      "bluedeep.fell.bd-garden.1": true
+      "glitterway.fell.gw-garden.1": true
      }
     },
     {
@@ -31393,7 +31997,7 @@
    ]
   },
   {
-   "map": "gl-bd-garden",
+   "map": "gl-gw-garden",
    "at": [
     41,
     6
@@ -31412,7 +32016,41 @@
    ]
   },
   {
-   "map": "gl-bd-grumble",
+   "map": "gl-gw-grumble",
+   "at": [
+    8,
+    45
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-garden",
+      "x": 19,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    9,
+    45
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-garden",
+      "x": 19,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
    "at": [
     10,
     45
@@ -31420,7 +32058,7 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-garden",
+      "map": "gl-gw-garden",
       "x": 19,
       "y": 1,
       "facing": "down"
@@ -31429,7 +32067,7 @@
    ]
   },
   {
-   "map": "gl-bd-grumble",
+   "map": "gl-gw-grumble",
    "at": [
     11,
     45
@@ -31437,7 +32075,7 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-garden",
+      "map": "gl-gw-garden",
       "x": 19,
       "y": 1,
       "facing": "down"
@@ -31446,27 +32084,78 @@
    ]
   },
   {
-   "map": "gl-bd-grumble",
+   "map": "gl-gw-grumble",
    "at": [
-    39,
+    12,
+    45
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-garden",
+      "x": 19,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    13,
+    45
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-garden",
+      "x": 19,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    14,
+    45
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-garden",
+      "x": 19,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    36,
     0
    ],
    "do": [
     {
      "if": {
-      "not": "quest.bluedeep.6"
+      "not": "quest.glitterway.6"
      },
      "then": [
       {
        "set": {
-        "quest.bluedeep.6": true
+        "quest.glitterway.6": true
        }
       }
      ]
     },
     {
      "goto": {
-      "map": "gl-bd-old",
+      "map": "gl-gw-old",
       "x": 8,
       "y": 26,
       "facing": "up"
@@ -31475,15 +32164,189 @@
    ]
   },
   {
-   "map": "gl-bd-old",
+   "map": "gl-gw-grumble",
    "at": [
-    8,
+    37,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-old",
+      "x": 8,
+      "y": 26,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    38,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-old",
+      "x": 8,
+      "y": 26,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    39,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-old",
+      "x": 8,
+      "y": 26,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    40,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-old",
+      "x": 8,
+      "y": 26,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    41,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-old",
+      "x": 8,
+      "y": 26,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-grumble",
+   "at": [
+    42,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.glitterway.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.glitterway.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gw-old",
+      "x": 8,
+      "y": 26,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-old",
+   "at": [
+    6,
     29
    ],
    "do": [
     {
      "goto": {
-      "map": "gl-bd-grumble",
+      "map": "gl-gw-grumble",
       "x": 39,
       "y": 1,
       "facing": "down"
@@ -31492,7 +32355,41 @@
    ]
   },
   {
-   "map": "gl-bd-old",
+   "map": "gl-gw-old",
+   "at": [
+    7,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
+      "x": 39,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-old",
+   "at": [
+    8,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
+      "x": 39,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-old",
    "at": [
     9,
     29
@@ -31500,7 +32397,41 @@
    "do": [
     {
      "goto": {
-      "map": "gl-bd-grumble",
+      "map": "gl-gw-grumble",
+      "x": 39,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-old",
+   "at": [
+    10,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
+      "x": 39,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gw-old",
+   "at": [
+    11,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gw-grumble",
       "x": 39,
       "y": 1,
       "facing": "down"
@@ -32980,20 +33911,20 @@
    ]
   },
   {
-   "map": "gl-bd-halls",
+   "map": "gl-gw-halls",
    "area": [
-    21,
+    20,
     31,
-    24,
-    34
+    25,
+    35
    ],
    "when": {
-    "not": "bluedeep.whizz"
+    "not": "glitterway.whizz"
    },
    "do": [
     {
      "set": {
-      "bluedeep.whizz": true
+      "glitterway.whizz": true
      }
     },
     {
@@ -33001,34 +33932,34 @@
     },
     {
      "say": "",
-     "text": "Inside, the ice is blue. Not a bit blue. Blue all the way down, like the middle of a marble."
+     "text": "Lee comes out on top of the glacier, into the sunshine, and has to screw up his eyes. Gold snow. Blue ice. Little flags, snapping in the breeze. It goes on for ever."
     },
     {
      "say": "rhea",
-     "text": "\"Ice soaks up the red part of the light first. In an ice cube you'd never notice. When it's as thick as a house, only the blue gets through.\""
+     "text": "\"The ice really is blue! It soaks up the red part of the light first. In an ice cube you'd never notice. When it's as thick as a house, only the blue gets through.\""
     },
     {
      "say": "",
      "text": "WHOOSH! Nergui shoots past on his bottom, holding a cup of tea perfectly level."
     },
     {
-     "say": "bluedeep-nergui",
+     "say": "glitterway-nergui",
      "text": "\"Good afternoon!\""
     },
     {
      "say": "rhea",
-     "text": "\"Weren't you outside?\""
+     "text": "\"Weren't you at the bottom?\""
     },
     {
-     "say": "bluedeep-nergui",
-     "text": "\"I fell down a hole! It's much the quickest way!\""
+     "say": "glitterway-nergui",
+     "text": "\"I fell UP something! It's much the quickest way!\""
     },
     {
      "say": "",
      "text": "His voice gets smaller and smaller. Far away there is a bump."
     },
     {
-     "say": "bluedeep-nergui",
+     "say": "glitterway-nergui",
      "text": "\"Didn't spill a drop!\""
     },
     {
@@ -33037,7 +33968,7 @@
    ]
   },
   {
-   "map": "gl-bd-halls",
+   "map": "gl-gw-halls",
    "area": [
     23,
     15,
@@ -33045,16 +33976,16 @@
     20
    ],
    "when": {
-    "not": "bluedeep.wings"
+    "not": "glitterway.wings"
    },
    "do": [
     {
      "say": "",
-     "text": "Something flutters in the roof. Something else says a very rude word in Bird."
+     "text": "Something flutters overhead. Something else says a very rude word in Bird."
     },
     {
      "say": "",
-     "text": "Three round shapes drop out of the icicles and puff themselves up in front of Lee."
+     "text": "Three round shapes drop out of the sky and puff themselves up in front of Lee."
     },
     {
      "say": "rhea",
@@ -33070,11 +34001,11 @@
      },
      "then": [
       {
-       "battle": "gl-adv-bluedeep-rimewings-late",
+       "battle": "gl-adv-glitterway-rimewings-late",
        "win": [
         {
          "set": {
-          "bluedeep.wings": true
+          "glitterway.wings": true
          }
         },
         {
@@ -33090,11 +34021,11 @@
      ],
      "else": [
       {
-       "battle": "gl-adv-bluedeep-rimewings",
+       "battle": "gl-adv-glitterway-rimewings",
        "win": [
         {
          "set": {
-          "bluedeep.wings": true
+          "glitterway.wings": true
          }
         },
         {
@@ -33112,7 +34043,7 @@
    ]
   },
   {
-   "map": "gl-bd-drip",
+   "map": "gl-gw-drip",
    "area": [
     7,
     27,
@@ -33120,54 +34051,54 @@
     32
    ],
    "when": {
-    "not": "bluedeep.drip"
+    "not": "glitterway.drip"
    },
    "do": [
     {
      "set": {
-      "bluedeep.drip": true
+      "glitterway.drip": true
      }
     },
     {
      "say": "",
-     "text": "Drip. Drip. Drip-drip. Water runs down every wall. The passage ahead has turned into a pool."
+     "text": "Waterfalls! Dozens of them, blue and green, and not one of them is moving. They've frozen in the middle of falling."
     },
     {
      "say": "rhea",
-     "text": "\"Nergui's right. It's the middle of winter. All this should be frozen solid.\""
+     "text": "\"Except... drip, drip, drip. The bottoms are melting, and there's a pool right across the path. Nergui's right. That should be frozen solid.\""
     }
    ]
   },
   {
-   "map": "gl-bd-drip",
+   "map": "gl-gw-drip",
    "area": [
-    13,
-    16,
-    18,
-    18
+    12,
+    15,
+    19,
+    19
    ],
    "when": {
-    "not": "bluedeep.curtain",
-    "flag": "bluedeep.drip"
+    "not": "glitterway.curtain",
+    "flag": "glitterway.drip"
    },
    "do": [
     {
      "set": {
-      "bluedeep.curtain": true
+      "glitterway.curtain": true
      }
     },
     {
      "say": "",
-     "text": "A pillar of ice, as thick as a tree, fills the passage to the east."
+     "text": "A pillar of ice, as thick as a tree, stands right in the path to the east."
     },
     {
      "say": "rhea",
-     "text": "\"The cold froze the pool, and it froze this too. What's good for the pool is bad for the pillar. Hmm! There's another wheel in here.\""
+     "text": "\"The cold froze the pool, and it grew this as well. What's good for the pool is bad for the pillar. Hmm! There's another wheel here.\""
     }
    ]
   },
   {
-   "map": "gl-bd-drip",
+   "map": "gl-gw-drip",
    "area": [
     36,
     4,
@@ -33175,20 +34106,20 @@
     8
    ],
    "when": {
-    "not": "bluedeep.beetles"
+    "not": "glitterway.beetles"
    },
    "do": [
     {
      "say": "",
-     "text": "Sunlight! Far overhead there's a round hole in the ice, and meltwater comes tumbling down it."
+     "text": "The biggest waterfall of all. It's as tall as the lighthouse, and it stands there like candle wax: blue at the bottom, and green as a bottle at the top."
     },
     {
      "say": "rhea",
-     "text": "\"The sun melts a bit of the top, and the water drills its own hole, right through the glacier. It's called a moulin. That means a mill, because it roars like one.\""
+     "text": "\"It froze a skin at a time, from the outside in. If you put your ear on it, you can hear the river still running down the middle!\""
     },
     {
      "say": "",
-     "text": "Two boulders beside the waterfall stand up. They have legs."
+     "text": "Lee puts his ear on it. So does Charlee. Behind them, two boulders stand up. They have legs."
     },
     {
      "if": {
@@ -33196,11 +34127,11 @@
      },
      "then": [
       {
-       "battle": "gl-adv-bluedeep-beetles-late",
+       "battle": "gl-adv-glitterway-beetles-late",
        "win": [
         {
          "set": {
-          "bluedeep.beetles": true
+          "glitterway.beetles": true
          }
         },
         {
@@ -33212,11 +34143,11 @@
      ],
      "else": [
       {
-       "battle": "gl-adv-bluedeep-beetles",
+       "battle": "gl-adv-glitterway-beetles",
        "win": [
         {
          "set": {
-          "bluedeep.beetles": true
+          "glitterway.beetles": true
          }
         },
         {
@@ -33230,7 +34161,7 @@
    ]
   },
   {
-   "map": "gl-bd-garden",
+   "map": "gl-gw-garden",
    "area": [
     30,
     13,
@@ -33238,12 +34169,12 @@
     17
    ],
    "when": {
-    "not": "bluedeep.feathers"
+    "not": "glitterway.feathers"
    },
    "do": [
     {
      "set": {
-      "bluedeep.feathers": true
+      "glitterway.feathers": true
      }
     },
     {
@@ -33251,11 +34182,11 @@
     },
     {
      "say": "",
-     "text": "Lee stops. The whole cave is full of flowers. White ones, taller than he is, and every petal is a feather of ice."
+     "text": "Lee stops. The low sun has turned the whole valley pink, and it's full of flowers. They're taller than he is, and every petal is a feather of ice."
     },
     {
      "say": "rhea",
-     "text": "\"Hoar frost. When the air's cold and still, the damp in it turns straight into ice, without ever being water. It grows like a plant, but it isn't one.\""
+     "text": "\"It's frost! When the air's cold and still, the damp in it turns straight into ice, without ever being water. It grows like a plant, but it isn't one.\""
     },
     {
      "say": "",
@@ -33267,7 +34198,7 @@
    ]
   },
   {
-   "map": "gl-bd-grumble",
+   "map": "gl-gw-grumble",
    "area": [
     6,
     35,
@@ -33275,12 +34206,12 @@
     41
    ],
    "when": {
-    "not": "bluedeep.rock"
+    "not": "glitterway.rock"
    },
    "do": [
     {
      "set": {
-      "bluedeep.rock": true
+      "glitterway.rock": true
      }
     },
     {
@@ -33288,20 +34219,20 @@
     },
     {
      "say": "",
-     "text": "The floor isn't ice any more. It's bare black rock, scratched with long lines, all going the same way."
+     "text": "GREEN! After all that ice, it almost hurts. Moss as deep as a pillow, a pool of warm blue water, and steam drifting about in the sunshine."
     },
     {
      "say": "rhea",
-     "text": "\"We're right underneath! The glacier drags stones along the bottom, and they scratch the ground. It's the biggest sheet of sandpaper in the world.\""
+     "text": "\"It's the hot spring! The water's warm all winter, so the moss never freezes. This is where all Sarnai's steam comes from.\""
     },
     {
      "say": "",
-     "text": "GRRRRRNNNNNNNK. The whole cave shakes. Little stones hop on the floor. Pheeeeeeew."
+     "text": "GRRRRRNNNNNNNK. The ground shakes. Little rings run across the water. Pheeeeeeew."
     }
    ]
   },
   {
-   "map": "gl-bd-grumble",
+   "map": "gl-gw-grumble",
    "area": [
     26,
     4,
@@ -33310,24 +34241,24 @@
    ],
    "when": {
     "flag": [
-     "bluedeep.hatch.a",
-     "bluedeep.hatch.b",
-     "bluedeep.hatch.c"
+     "glitterway.hatch.a",
+     "glitterway.hatch.b",
+     "glitterway.hatch.c"
     ],
     "not": [
-     "bluedeep.loose"
+     "glitterway.loose"
     ]
    },
    "do": [
     {
      "set": {
-      "bluedeep.loose": true,
-      "bluedeep.seen": true
+      "glitterway.loose": true,
+      "glitterway.seen": true
      }
     },
     {
      "say": "",
-     "text": "Warm air roars in from three sides. Drip. Drip. CRACK! A sheet of ice slides off the big critter and smashes on the floor."
+     "text": "Steam roars in from three sides. Drip. Drip. CRACK! A sheet of ice slides off the big critter and smashes on the floor."
     },
     {
      "say": "",
@@ -33340,7 +34271,7 @@
    ]
   },
   {
-   "map": "gl-bd-old",
+   "map": "gl-gw-old",
    "area": [
     4,
     19,
@@ -33348,30 +34279,30 @@
     26
    ],
    "when": {
-    "not": "bluedeep.ground"
+    "not": "glitterway.ground"
    },
    "do": [
     {
      "set": {
-      "bluedeep.ground": true
+      "glitterway.ground": true
      }
     },
     {
      "say": "",
-     "text": "The ice stops. Here the walls are earth: brown and grey, and hard as brick, with tiny roots still in it."
+     "text": "The glacier stops here. Beside it is a high bank of golden-brown earth, as hard as brick, with tiny roots still in it."
     },
     {
      "say": "rhea",
-     "text": "\"This isn't the glacier. It's the ground underneath. It's been frozen for thousands and thousands of years. It's called permafrost.\""
+     "text": "\"This isn't ice. It's ground. It's been frozen for thousands and thousands of years, and it's never thawed. It's called permafrost.\""
     },
     {
      "say": "",
-     "text": "There's no wind, and no drip, and no rumble. Lee finds that he's whispering."
+     "text": "The sun is out, and it's very quiet. Lee finds that he's whispering."
     }
    ]
   },
   {
-   "map": "gl-bd-old",
+   "map": "gl-gw-old",
    "area": [
     15,
     11,
@@ -33379,12 +34310,12 @@
     16
    ],
    "when": {
-    "not": "bluedeep.her"
+    "not": "glitterway.her"
    },
    "do": [
     {
      "set": {
-      "bluedeep.her": true
+      "glitterway.her": true
      }
     },
     {
@@ -33392,7 +34323,7 @@
     },
     {
      "say": "",
-     "text": "A wall of clear, dark ice, as tall as a house. Lee holds up his lamp."
+     "text": "A wall of clear ice, as tall as a house. The sun is shining right through it, and blue light ripples over the snow, over Charlee, over Lee's hands."
     },
     {
      "say": "",
@@ -33428,10 +34359,10 @@
     },
     {
      "say": "rhea",
-     "text": "\"It's still too warm in here. If she thaws, there'll be nothing left of her. Charlee, we've got to shut the warm air out!\""
+     "text": "\"There's steam in the pipes here too. If she thaws, there'll be nothing left of her. Charlee, we've got to turn it off!\""
     },
     {
-     "toast": "Turn the great wheel to COLD, at the far end."
+     "toast": "Turn off the great steam wheel, at the far end."
     }
    ]
   },
@@ -51089,7 +52020,7 @@
     "text": "The sledge shoots out of the ice, over the pool, and stops in a snowdrift with a FLUMP. Two floppy ears stick out of the top."
    },
    {
-    "say": "bluedeep-nergui",
+    "say": "glitterway-nergui",
     "text": "\"What kept you?\""
    },
    {
@@ -51101,29 +52032,46 @@
     "text": "\"You were BEHIND us!\""
    },
    {
-    "say": "bluedeep-nergui",
-    "text": "\"I fell UP a hole. Don't ask me how. I'm writing a paper about it.\""
+    "say": "glitterway-nergui",
+    "text": "\"I fell past you. Twice. I waved.\""
    },
    {
     "mood": "tender"
    },
    {
+    "set": {
+     "glitterway.evening": true
+    }
+   },
+   {
     "say": "",
-    "text": "He looks up at the great blue wall. It creaks, very softly."
+    "text": "It's getting dark, and one by one the stars come out. Then something else does. A ribbon of green light, right across the sky, curling like smoke. Then another. Then pink along the edge."
    },
    {
-    "say": "bluedeep-nergui",
-    "text": "\"Hear that? No more dripping. No more snoring. That's the sound of a happy glacier.\""
+    "say": "rhea",
+    "text": "\"(very quietly) It's the aurora.\""
    },
    {
-    "say": "bluedeep-nergui",
+    "say": "rhea",
+    "text": "\"Tiny bits of the Sun come flying all the way here, and when they hit the top of the air, it glows. The green is oxygen. It's the same stuff we're breathing.\""
+   },
+   {
+    "say": "",
+    "text": "All the colours are in the ice as well, upside down. Old Creaker gives one long, slow, comfortable creak."
+   },
+   {
+    "say": "glitterway-nergui",
+    "text": "\"Hear that? No dripping. No snoring. That's the sound of a happy glacier.\""
+   },
+   {
+    "say": "glitterway-nergui",
     "text": "\"Not everyone who finds a treasure knows to leave it where it is. She'd have liked you, my great-grandmother.\""
    },
    {
     "mood": "triumph"
    },
    {
-    "toast": "The Bluedeep is finished! Go back whenever you like."
+    "toast": "The Glitterway is finished! Go back whenever you like."
    },
    {
     "sfx": "ding"

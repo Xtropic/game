@@ -1,10 +1,10 @@
 {
- "id": "gl-adv-bluedeep-beetles",
+ "id": "gl-adv-glitterway-beetles-late",
  "name": "The Rime beetles",
  "backdrop": "snow",
  "intro": [
   "Two rime beetles. Their shells are as shiny as a teapot.",
-  "They've been under the waterfall, so they're soaking wet. What does electricity do to wet things?"
+  "They've been sitting under the drips, so they're soaking wet. What does electricity do to wet things?"
  ],
  "won": "The beetles wander off",
  "lost": "Bumped by beetles",
@@ -18,9 +18,15 @@
    "skills": [
     "gl.combo",
     "gl.launch",
+    "gl.sweep",
+    "gl.shove",
     "gl.squirt",
     "gl.zap",
-    "sing"
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
    ],
    "at": [
     86,
@@ -59,8 +65,8 @@
     "nip",
     "c.sting"
    ],
-   "hp": 24,
-   "level": 2
+   "hp": 77,
+   "level": 12
   },
   {
    "id": "f2",
@@ -77,8 +83,8 @@
     "nip",
     "c.shell"
    ],
-   "hp": 28,
-   "level": 2
+   "hp": 90,
+   "level": 12
   }
  ]
 }

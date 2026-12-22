@@ -857,16 +857,16 @@
   ],
   "city": true
  },
- "bluedeep": {
+ "glitterway": {
   "name": "Nergui",
-  "where": "The Blue Door",
+  "where": "The Glacier's Foot",
   "steps": [
    "Slide across the frozen pool to the Blue Door, north of Frostmoor's camp.",
-   "Bounce up through the Slide Halls.",
-   "Use the draught wheels to get through the Drip Gallery.",
-   "Find a way through the Feather Garden.",
+   "Bounce up over the Sunny Slides.",
+   "Use the steam wheels to get past the Frozen Falls.",
+   "Find a way through the Flower Field.",
    "Find out what's making the rumbling.",
-   "Go down to the Old Ground, and keep it cold.",
+   "Go up to the Clear Hall, and keep it cold.",
    "Take the quick way out!"
   ],
   "city": true

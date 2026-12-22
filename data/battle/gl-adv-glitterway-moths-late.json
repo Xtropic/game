@@ -1,5 +1,5 @@
 {
- "id": "gl-adv-bluedeep-moths",
+ "id": "gl-adv-glitterway-moths-late",
  "name": "The Frostmoths",
  "backdrop": "snow",
  "intro": [
@@ -18,9 +18,15 @@
    "skills": [
     "gl.combo",
     "gl.launch",
+    "gl.sweep",
+    "gl.shove",
     "gl.squirt",
     "gl.zap",
-    "sing"
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
    ],
    "at": [
     86,
@@ -59,8 +65,8 @@
     "c.glim",
     "nip"
    ],
-   "hp": 24,
-   "level": 2
+   "hp": 77,
+   "level": 12
   },
   {
    "id": "f2",
@@ -77,8 +83,8 @@
     "c.glim",
     "c.sting"
    ],
-   "hp": 24,
-   "level": 2
+   "hp": 77,
+   "level": 12
   },
   {
    "id": "f3",
@@ -95,8 +101,8 @@
     "c.glim",
     "c.gust"
    ],
-   "hp": 34,
-   "level": 3
+   "hp": 109,
+   "level": 13
   }
  ]
 }

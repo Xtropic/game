@@ -80,7 +80,10 @@ def cave(im, raw, art, A, PX, rock):
     fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
-    tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.16 + .84 * np.exp(-np.maximum(0, dist - .35) * 1.15))[..., None]
+    if art.get("cap"):  # outdoors, high ground under snow: soft drifts in the colour of the light, with blue in the hollows
+        drift = small((11, 16)); drift = drift / drift.std(); fine = small((2.4, 5)); fine = fine / fine.std(); hollow = np.clip(-drift * .5 - .1, 0, 1)[..., None] * .30; cap = np.array(art["top"], np.float32) * (1 + .035 * drift + .012 * fine)[..., None]; cap = cap * (1 - hollow) + cap * np.array(art["cap"], np.float32) / 255 * hollow
+        near_edge = np.exp(-np.maximum(0, dist) * 1.6)[..., None]; cap = cap * (1 + .05 * near_edge)
+    tp = cap if art.get("cap") else turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.16 + .84 * np.exp(-np.maximum(0, dist - .35) * 1.15))[..., None]
     a = np.where(wall[..., None], np.where(face[..., None], fc, tp), a)
     rim = wall & (np.abs(below - tall) < PX * .05); lip = wall & ~face & (above < PX * .07); a = np.where((rim | lip)[..., None], np.minimum(255, np.array(art["face"], np.float32) * 1.42), a)
     foot = wall & (below < PX * .12); a = np.where(foot[..., None], a * .62, a)

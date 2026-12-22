@@ -68,6 +68,55 @@ def frostflower(im, d, k, col="cfeaff"):  # hoar frost: feathers of ice, grown s
     poly(im, k, [(.3, 1.5), (.6, 1.38), (1.1, 1.38), (1.42, 1.5), (1.2, 1.64), (.5, 1.64)], (240, 248, 255), .85, 1.03, 3)
 
 
+@thing(3, 3)
+def iceflower(im, d, k, col="ffb3dc"):  # a giant flower of ice, taller than Lee: broad see-through petals with frost along their veins
+    c = np.array(rgbof(col), float); r = np.random.default_rng(int(c.sum())); over(im, lambda q: q.ellipse((.3 * k, .3 * k, 2.7 * k, 2.9 * k), fill=(*map(int, c), 60)), k * .16)
+    for ring, n, L, y0 in ((0, 7, 1.32, 1.62), (1, 6, .98, 1.68), (2, 5, .6, 1.72)):
+        for i in sorted(range(n), key=lambda i: -abs(i - (n - 1) / 2)):
+            a = -math.pi * (.03 + .94 * (i + .5 * (ring % 2) * .5) / (n - 1)) + r.uniform(-.05, .05); a = max(-math.pi * 1.02, min(.06, a)); x, y = 1.5, y0; w = .30 * L; pt = lambda t, s_: (x + math.cos(a) * L * t - math.sin(a) * w * s_, y + math.sin(a) * L * t * .98 + math.cos(a) * w * s_)
+            pts = [pt(0, 0), pt(.3, .75), pt(.62, 1), pt(.85, .6), pt(1, 0), pt(.85, -.6), pt(.62, -1), pt(.3, -.75)]; f = tuple(int(v) for v in np.clip(c * (.86 + ring * .09) + ring * 14, 0, 255)); poly(im, k, pts, f, .72, 1.28, 3)
+            over(im, lambda q: ([q.line(P(k, pt(0, 0), pt(.94, 0)), fill=(255, 255, 255, 230), width=9)] + [q.line(P(k, pt(t, 0), pt(t + .16, s_ * .7 * (1.1 - t))), fill=(255, 255, 255, 190), width=6) for t in (.2, .36, .52, .68) for s_ in (-1, 1)]))
+    oval(im, k, 1.5, 1.66, .2, .17, (255, 226, 130), .8, 1.2, 3); poly(im, k, [(1.38, 1.8), (1.62, 1.8), (1.72, 2.76), (1.28, 2.76)], (150, 214, 220), .7, 1.2, 3)
+    for s_ in (-1, 1): poly(im, k, [(1.5, 2.6), (1.5 + s_ * .5, 2.15), (1.5 + s_ * .86, 2.3), (1.5 + s_ * .5, 2.62)], (150, 220, 212), .7, 1.2, 3)
+    poly(im, k, [(.8, 2.8), (1.15, 2.64), (1.85, 2.64), (2.2, 2.8), (1.9, 2.94), (1.1, 2.94)], (255, 250, 253), .88, 1.02, 3)
+
+
+@thing(2.4, 3.2)
+def serac(im, d, k, col="7fd8ea"):  # a tower of glacier ice
+    c = rgbof(col); r = np.random.default_rng(sum(c))
+    for x, h, w in ((.55, 1.7, .42), (1.75, 2.0, .46), (1.15, 2.95, .55)): t = 3.05 - h; poly(im, k, [(x - w, 3.05), (x - w * .8, t + h * .4), (x - w * .3, t + .05), (x + w * .15, t), (x + w * .75, t + h * .35), (x + w, 3.05)], c, .62, 1.3); shine(im, k, [(x - w * .55, t + h * .45), (x - w * .2, t + .15), (x - .02, t + .3), (x - w * .15, 2.95), (x - w * .6, 2.95)], 150); poly(im, k, [(x - w * .5, t + .26), (x - w * .25, t + .02), (x + w * .15, t - .02), (x + w * .5, t + .28), (x + w * .1, t + .2)], (255, 255, 255), .92, 1, 2)
+    poly(im, k, [(.02, 3.08), (.5, 2.84), (1.2, 2.94), (1.9, 2.82), (2.38, 3.08), (1.6, 3.18), (.7, 3.18)], (252, 252, 255), .9, 1.02, 2)
+
+
+@thing(4, 3.3)
+def icefall(im, d, k, arg="1"):  # a waterfall that has frozen in the middle of falling: blue where it's thick, green where there's iron in it
+    r = np.random.default_rng(int(arg) * 11); cols = [(64, 148, 214), (92, 190, 226), (70, 196, 172), (126, 218, 190), (178, 236, 240)]; xs = np.linspace(.2, 3.8, 15)
+    for pas in range(2):
+        for x in xs + r.uniform(-.1, .1, 15): h = r.uniform(2.1, 2.95) * (1 - .22 * abs(x - 2) / 2) - pas * .7; w = r.uniform(.15, .26); y = .1 + r.uniform(0, .12); poly(im, k, [(x - w * .7, y), (x + w * .7, y), (x + w, y + h * .55), (x + w * .6, y + h * .85), (x, y + h), (x - w * .6, y + h * .85), (x - w, y + h * .55)], cols[int(r.integers(5))], .68, 1.3, 2); shine(im, k, [(x - w * .45, y + .1), (x - w * .1, y + .1), (x - w * .1, y + h * .8), (x - w * .4, y + h * .7)], 120)
+    for x in np.linspace(.3, 3.7, 9): oval(im, k, x, 3.02 + .06 * math.sin(x * 5), .3, .2, (226, 248, 250), .84, 1.04, 2)
+    poly(im, k, [(.05, .26), (.4, .02), (1.4, .1), (2.4, 0), (3.5, .06), (3.95, .26), (3.2, .3), (2.2, .24), (1.0, .32)], (255, 255, 255), .92, 1, 2)
+
+
+@thing(1.7, 1.5)
+def fern(im, d, k, col="4fae4a"):
+    c = rgbof(col)
+    for i in range(9):
+        a = -math.pi * (.04 + .92 * i / 8); L = .82; pts = [(.85 + math.cos(a) * L * t, 1.36 + math.sin(a) * L * t * 1.25 + .34 * t * t) for t in np.linspace(0, 1, 9)]; q = ImageDraw.Draw(im); q.line(P(k, *pts), fill=(34, 84, 40), width=13, joint="curve")
+        for j, (x, y) in enumerate(pts[1:]): z = .2 * (1 - j / 9); [q.polygon(P(k, (x, y - .03), (x + s_ * z * .5 + math.cos(a) * .08, y - z * .9), (x + math.cos(a) * .1, y + .03)), fill=tuple(int(v * (.85 + .07 * j)) for v in c), outline=(34, 84, 40)) for s_ in (-1, 1)]
+
+
+@thing(2, 3)
+def snowpine(im, d, k, col="2f7f66"):
+    c = rgbof(col); over(im, lambda q: q.ellipse((.3 * k, 2.7 * k, 1.8 * k, 2.98 * k), fill=(70, 90, 140, 70)), 8); poly(im, k, [(.9, 2.4), (1.1, 2.4), (1.14, 2.9), (.86, 2.9)], (116, 80, 54))
+    for y, w, h in ((2.6, .86, 1.0), (2.0, .7, .9), (1.4, .54, .85), (.86, .36, .72)): poly(im, k, [(1 - w, y), (1 - w * .5, y - h * .45), (1, y - h), (1 + w * .5, y - h * .45), (1 + w, y), (1 + w * .4, y - .1), (1, y + .03), (1 - w * .4, y - .1)], c, .62, 1.25, 3); poly(im, k, [(1 - w * .72, y - h * .26), (1 - w * .3, y - h * .66), (1, y - h), (1 + w * .3, y - h * .66), (1 + w * .66, y - h * .3), (1 + w * .2, y - h * .44), (1 - w * .1, y - h * .3), (1 - w * .4, y - h * .42)], (250, 253, 255), .9, 1.02, 2)
+
+
+@thing(10, 7)
+def sunbeams(im, d, k, _="1"):  # sunshine coming through her ice and lying across the ground in ribbons of blue and gold
+    for i, (x, c) in enumerate(((1.6, (120, 226, 255)), (3.4, (255, 236, 150)), (5.2, (140, 232, 255)), (6.9, (255, 244, 190)), (8.3, (120, 220, 255)))): over(im, lambda q: q.polygon(P(k, (x - .5, 0), (x + .5, 0), (x + .5 + (x - 5) * .42, 6.7), (x - 1.0 + (x - 5) * .42, 6.7)), fill=(*c, 105)), k * .12)
+    a = np.array(im).astype(np.float32); a[..., 3] *= np.clip(1 - np.arange(im.height)[:, None] / im.height, 0, 1) ** .7; im.paste(Image.fromarray(a.astype(np.uint8), "RGBA"))
+
+
 @thing(5, 1.9)
 def icicles(im, d, k, seed="1"):  # a fringe of icicles, hung overhead
     r = np.random.default_rng(int(seed)); x = .15

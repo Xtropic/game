@@ -1,0 +1,89 @@
+{
+ "id": "gl-gw-mouth",
+ "name": "The Glacier's Foot",
+ "music": "town",
+ "legend": {
+  "*": "snow",
+  "-": "water",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "i": "ice"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRR",
+  "LRRRRRRRRR**************************RRRRRRRRRL",
+  "LRRRRRRRRR***L**********************RRRRRRRRLL",
+  "LLRRRRRRRR**************************RRRRRRRRRL",
+  "LRRRRRRRRRRiiiiiiiiiiiiiiiiiiiiiiiiRRRRRRRRRRL",
+  "LRRRRRRRRRiiiiiiiiiiiiiiiiLiiiiiiiiiRRRRRRRRRL",
+  "L*****RRRRiiiiLiiiiiiiiiiiiiiiiiiiiiRRRR*****L",
+  "L*****RRRRiiiiiiiiLiiiiiiiiiiiiLiiiiRRRR*****L",
+  "L*****RRRRiiiiiiiiiiiiiiiiiiiiiiiiiiRRRR*****L",
+  "L*****RRRRRiiiiiiiiiiiiiiiiiiiiiiiiRRRRR*****L",
+  "L*****RRRR**************************RRRR*****L",
+  "L*****RRRR**************************RRRR*****L",
+  "L*************************L*******L*********LL",
+  "LL*********LLLL***************L**************L",
+  "L**********LLLL*LL********************LL*****L",
+  "L********************************************L",
+  "L*****L********LL********************-----**LL",
+  "LL***********************************-----***L",
+  "L**L*********************************L*****L*L",
+  "L*L*********L********************L********L**L",
+  "LLLLLLLLLLLLLLLLLLLLLeeeLLLLLLLLLLLLLLLLLLLLLL"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 22,
+   "y": 26
+  }
+ ],
+ "states": [],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "not": [
+     "quest.glitterway.1",
+     "glitterway.done"
+    ]
+   },
+   "text": "There's a man staring at the glacier. Talk to him.",
+   "at": [
+    21,
+    20
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.glitterway.1",
+    "not": "glitterway.done"
+   },
+   "text": "Slide across the frozen pool to the Blue Door.",
+   "at": [
+    22,
+    8
+   ]
+  },
+  {
+   "when": {
+    "flag": "glitterway.done"
+   },
+   "text": "Old Creaker is safe and cold. The path back to camp is south.",
+   "at": [
+    22,
+    27
+   ]
+  }
+ ]
+}

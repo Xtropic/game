@@ -1,5 +1,5 @@
 {
- "id": "gl-adv-bluedeep-grumble",
+ "id": "gl-adv-glitterway-grumble-late",
  "name": "Old Grumble",
  "backdrop": "snow",
  "intro": [
@@ -18,9 +18,15 @@
    "skills": [
     "gl.combo",
     "gl.launch",
+    "gl.sweep",
+    "gl.shove",
     "gl.squirt",
     "gl.zap",
-    "sing"
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
    ],
    "at": [
     86,
@@ -61,8 +67,8 @@
     "c.horns",
     "c.fog"
    ],
-   "hp": 88,
-   "level": 3
+   "hp": 282,
+   "level": 13
   }
  ],
  "boss": true

@@ -19,7 +19,8 @@ HOW TO ADD AN ADVENTURE PLACE
                                    ice that melts away while it is set. A.vent("v1", m, x, y, "x.warm") turns the air warm or cold.
                                    A pushed block (A.shoved) shoots off across ice too. Every room is tried by the unit test.
      dark: 0..1; lamp: how many tiles round Lee are lit. m.light(x, y, r, colour="ffb45a", when=cond) lights a spot.
-     outdoors: dark=None, open=True.
+     outdoors: dark=None, open=True; cap="9cc4ff": the high ground is snow (colour top=, cap= the tint of its hollows).
+     m.scatter(pics, n, seed) dresses that high ground: [(picture, width), ...], wherever nobody walks.
   4. The level itself is one number in a flag (A.level("gg.tide", ["low", "half", "high"])). Water by default; look="lava" or "sand"
      (src/world/adventure.ts LOOKS) makes the same puzzle out of something else.
        A.wheel("w1", m, x, y, [0, 2])   something Lee turns to change it: with two settings it flips, with three he chooses
@@ -79,10 +80,10 @@ cond = lambda *cs: {k: v for c in cs if c for k, v in c.items()}
 
 class Cave(District):
     """One area: solid rock (or cliff) that rooms and tunnels are carved from."""
-    def __init__(s, A, id, name, w, h, start, dark=.72, lamp=4.6, open=False, music="town", px=72, face="8a7a68", top="4c4238", bed="6a7468", tall=1.7, vein=None, grade=None, fill="rock"):
+    def __init__(s, A, id, name, w, h, start, dark=.72, lamp=4.6, open=False, music="town", px=72, face="8a7a68", top="4c4238", bed="6a7468", tall=1.7, vein=None, grade=None, fill="rock", cap=None):
         super().__init__(A, id, name, w, h, start, fill=fill, music=music, px=px, grade=grade)
         s.dark, s.lamp, s.floods, s.ledges, s.states, s.lights, s.aims, s.wet, s.bad, s.resets, s.shrouds, s.wade = dark, lamp, {}, [], [], [], [], set(), [], [], [], []; rgb = lambda c: [int(c[i:i + 2], 16) for i in (0, 2, 4)]
-        s.look = dict(face=rgb(face), top=rgb(top), bed=rgb(bed), tall=tall, open=open, vein=rgb(vein) if vein else None, decals=[]); s.art["quality"] = 78
+        s.look = dict(face=rgb(face), top=rgb(top), bed=rgb(bed), tall=tall, open=open, vein=rgb(vein) if vein else None, decals=[]); s.look.update(dict(cap=rgb(cap)) if cap else {}); s.art["quality"] = 78
 
     floor = "o"  # what the stones and shoals count as underfoot
     def put(s, x, y, c):
@@ -140,6 +141,14 @@ class Cave(District):
         if up: s.items.append(dict(pic="made/raftup", x=x - .05, y=y + w - 1, w=1.1, dy=.05, flat=True))
         else: s.items.append(dict(pic="made/raft", x=x, y=y, w=w, dy=.05, flat=True))
 
+    def scatter(s, pics, n, seed=1, gap=2.2, low=2):
+        """Things standing about on the high ground (rock), clear of the walls' faces and of each other. Drawn, never in the way."""
+        r = random.Random(seed); rock = lambda x, y: x < 0 or y < 0 or x >= s.w or y >= s.h or s.g[y][x] == "R"; put = [(i["x"] + i["w"] / 2, i["y"]) for i in s.items]
+        for _ in range(n * 60):
+            if n <= 0: break
+            pic, w = r.choice(pics); x, y = r.uniform(-1, s.w - w + 1), r.randrange(1, s.h); h = math.ceil(s.look["tall"]) + low  # its foot stands well above the wall's lit face
+            if not all(rock(a, b) for a in range(int(x) - 1, int(x + w) + 2) for b in range(y - math.ceil(w), y + h)) or any(abs(x + w / 2 - a) < gap + w / 2 and abs(y - b) < gap for a, b in put): continue
+            s.items.append(dict(pic=pic, x=round(x, 2), y=y, w=w, dy=0)); put.append((x + w / 2, y)); n -= 1
     def ice(s, *where):
         t = s._tiles(where)
         for x, y in t: s.put(x, y, "i")

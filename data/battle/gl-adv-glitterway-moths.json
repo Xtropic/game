@@ -1,13 +1,13 @@
 {
- "id": "gl-adv-bluedeep-rimewings",
- "name": "The Rimewings",
+ "id": "gl-adv-glitterway-moths",
+ "name": "The Frostmoths",
  "backdrop": "snow",
  "intro": [
-  "Rimewings! They think this is their ice.",
-  "Birds hate a bang. What have you got that goes bang?"
+  "Frostmoths! They'll throw glitter in your eyes.",
+  "They're cold already, so make them hot. Hot after cold makes a thermal crack."
  ],
- "won": "The Rimewings settle down",
- "lost": "Flapped at from all sides",
+ "won": "The moths dance away",
+ "lost": "Glittered all over",
  "units": [
   {
    "id": "rhea",
@@ -53,13 +53,13 @@
     98
    ],
    "kith": true,
-   "name": "Rimewing",
-   "look": "bd-rimewing",
+   "name": "Frostmoth",
+   "look": "bd-frostmoth",
    "skills": [
-    "peck",
-    "c.gust"
+    "c.glim",
+    "nip"
    ],
-   "hp": 20,
+   "hp": 24,
    "level": 2
   },
   {
@@ -71,13 +71,13 @@
     120
    ],
    "kith": true,
-   "name": "Rimewing",
-   "look": "bd-rimewing",
+   "name": "Frostmoth",
+   "look": "bd-frostmoth",
    "skills": [
-    "peck",
-    "c.gust"
+    "c.glim",
+    "c.sting"
    ],
-   "hp": 20,
+   "hp": 24,
    "level": 2
   },
   {
@@ -89,14 +89,14 @@
     102
    ],
    "kith": true,
-   "name": "Big Rimewing",
-   "look": "bd-rimewing",
+   "name": "Queen Frostmoth",
+   "look": "bd-frostmoth",
    "skills": [
-    "peck",
-    "c.dive"
+    "c.glim",
+    "c.gust"
    ],
-   "hp": 26,
-   "level": 2
+   "hp": 34,
+   "level": 3
   }
  ]
 }
