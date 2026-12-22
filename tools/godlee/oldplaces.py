@@ -218,6 +218,7 @@ CASE = dict(puddle="mixed", tide="shells", ember="jars", cloud="cloth", sun="pot
 HUNG = dict(puddle="pans", tide="net", ember="herbs", cloud="herbs", sun="herbs", clang="tools", reef="net")
 # what makes each room somebody's own: shelf, hung and table say what is on them; crate and hay what those are; more: (picture, x, y, width) lying flat
 ROOMS = {
+    "shed": dict(shelf=["pots", "mixed", "books"], table=["table3:cog-lamp-iron"], crate=["crate:books", "barrel"], bed="b8443a", window=[5.6], hung=(3.2, "tools"), frames=[(1.6, 2), (7.6, 4)], rug=(3.4, 5.6, 3.6), glow=(5.0, 4.6)),
     "in-home": dict(shelf=["books"], table={(4, 1): "table1:mug", (8, 4): "armchair"}, crate="cot", window=[1.9, 6.6], frames=[(3.55, 2)], rug=(3.6, 6, 4.2), bed="2f4f8a", plant="1", glow=(6.6, 5.6)),
     "in-grans": dict(shelf=["mixed"], table=["table1:pie"], window=[5.6], frames=[(4.4, 5)], bed="c86a8a", glow=(3.5, 4.4), hung=None),
     "in-bakery": dict(shelf=["pots"], counter="pie", crate="crate:straw", window=[4.4], hung=(6.6, "pans"), rug=(3.7, 5.4, 3.6)),
@@ -318,7 +319,7 @@ OUT.update({f.__name__: f for f in (lamproom, bellhall, sunken, keep, spiretop, 
 def plan(name):
     p = Place(name)
     if name in OUT: OUT[name](p)
-    else: furnish(p, REGIONS["gl-" + name])
+    else: furnish(p, REGIONS.get("gl-" + name, "puddle"))
     return p
 
 

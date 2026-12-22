@@ -17203,7 +17203,7 @@
   {
    "id": "q-gale-6",
    "map": "gl-lighthouse",
-   "x": 15,
+   "x": 26,
    "y": 11,
    "look": "rc-gale",
    "talk": [
@@ -17257,7 +17257,7 @@
   {
    "id": "q-gale-7",
    "map": "gl-lighthouse",
-   "x": 7,
+   "x": 16,
    "y": 9,
    "look": "rc-gale",
    "talk": [
@@ -17536,8 +17536,8 @@
   {
    "id": "q-fenwick-13",
    "map": "gl-lighthouse",
-   "x": 26,
-   "y": 11,
+   "x": 15,
+   "y": 13,
    "look": "rc-fenwick",
    "talk": [
     {
@@ -17569,7 +17569,7 @@
   {
    "id": "q-tam-14",
    "map": "gl-lighthouse",
-   "x": 16,
+   "x": 5,
    "y": 9,
    "look": "rc-tam",
    "talk": [
