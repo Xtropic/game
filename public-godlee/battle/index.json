@@ -1119,13 +1119,13 @@
  "gl-bootcrab": {
   "file": "gl-bootcrab.webp",
   "rig": "beast",
-  "h": 24,
+  "h": 26,
   "left": true
  },
  "gl-bossparrot": {
   "file": "gl-bossparrot.webp",
   "rig": "beast",
-  "h": 30,
+  "h": 28,
   "left": true
  },
  "gl-coralnewt": {
