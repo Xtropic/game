@@ -464,7 +464,7 @@ def art(A):
 
     @A.thing(1, 2.5)
     def steamlamp(im, d, k, _="1"):
-        glow(im, k, .5, .55, .46, (255, 214, 120), 130); bar(im, k, .5, .9, .5, 2.4, .1, IRON); box(im, k, .28, 2.24, .72, 2.44, IRON, .05); box(im, k, .38, 1.55, .62, 1.66, IRON, .03)
+        glow(im, k, .5, .55, .3, (255, 214, 120), 150); bar(im, k, .5, .9, .5, 2.4, .1, IRON); box(im, k, .28, 2.24, .72, 2.44, IRON, .05); box(im, k, .38, 1.55, .62, 1.66, IRON, .03)
         poly(im, k, [(.26, .3), (.74, .3), (.64, .86), (.36, .86)], (255, 226, 138), .9, 1.12); poly(im, k, [(.5, .04), (.82, .32), (.18, .32)], (60, 96, 88)); q = D(im); q.line((.5 * k, .32 * k, .5 * k, .86 * k), fill=INK, width=7); box(im, k, .32, .84, .68, .93, IRON, .02)
 
     @A.thing(3, 3.6)
@@ -600,9 +600,9 @@ def art(A):
 
     @A.thing(1.6, 1.3)
     def mushrooms(im, d, k, _="1"):  # foxfire: toadstools that shine in the dark
-        for x, y, r in ((.45, .75, .3), (1.05, .55, .38), (1.3, .95, .22), (.75, 1.0, .18)): glow(im, k, x, y, r * 1.2, (120, 240, 200), 110); box(im, k, x - r * .22, y, x + r * .22, y + r * .9, (206, 226, 210), .03, .8, 1.1, 3); shade(im, ((x - r) * k - 8, (y - r) * k - 8, (x + r) * k + 8, y * k + 14), (112, 224, 190), lambda m: m.pieslice(((x - r) * k, (y - r * .9) * k, (x + r) * k, (y + r * .9) * k), 180, 360, fill=255), .75, 1.25, 3)
+        for x, y, r in ((.45, .75, .3), (1.05, .55, .38), (1.3, .95, .22), (.75, 1.0, .18)): glow(im, k, x, y, r * .8, (120, 240, 200), 110); box(im, k, x - r * .22, y, x + r * .22, y + r * .9, (206, 226, 210), .03, .8, 1.1, 3); shade(im, ((x - r) * k - 8, (y - r) * k - 8, (x + r) * k + 8, y * k + 14), (112, 224, 190), lambda m: m.pieslice(((x - r) * k, (y - r * .9) * k, (x + r) * k, (y + r * .9) * k), 180, 360, fill=255), .75, 1.25, 3)
     @A.thing(5, 3.4)
-    def pool(im, d, k, col="ffc470"): glow(im, k, 2.5, 1.7, 1.55, rgbof(col), 95)
+    def pool(im, d, k, col="ffc470"): [glow(im, k, 2.5, 1.7, r, rgbof(col), 34) for r in (.5, .8, 1.05)]
     @A.thing(4, 2)
     def glowworms(im, d, k, _="1"):
         r = np.random.default_rng(9)
