@@ -415,15 +415,11 @@ def build(mid, pats):
         for y in range(th):
             for x in range(tw):
                 if raw[y][x] == "exit": raw[y][x] = next((raw[y + dy][x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] in ("steps", "bridge", "plank", "path", "cobble", "cavefloor", "sand")), "path")
-<<<<<<< HEAD
-        if "cave" in city: raw = [["sand" if k == "wetfloor" else k for k in r] for r in raw]
-    else:  # a bridge out over the clouds goes on being a bridge
-        raw = [["bridge" if k == "exit" and any(0 <= x + dx < tw and raw[y][x + dx] == "bridge" for dx in (-1, 1)) else k for x, k in enumerate(r)] for y, r in enumerate(raw)]
-=======
     if city and "cave" in city:  # ground the tide covers is the same ground as the rest; and outdoors the cliffs have grass on top
         flat = [k for r in raw for k in r if k in ("cavefloor", "sand", "snow", "path")]; common = max(set(flat), key=flat.count) if flat else "cavefloor"
         raw = [[common if k == "wetfloor" else k for k in r] for r in raw]; turf = city["cave"].get("open") and city["cave"].get("turf", "grass")
->>>>>>> origin/cloud/sea-caves
+    if not city:  # a bridge out over the clouds goes on being a bridge
+        raw = [["bridge" if k == "exit" and any(0 <= x + dx < tw and raw[y][x + dx] == "bridge" for dx in (-1, 1)) else k for x, k in enumerate(r)] for y, r in enumerate(raw)]
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]

@@ -52,13 +52,8 @@ def cave(im, raw, art, A, PX, rock):
         return ndi.map_coordinates(g, [Y - .5 + A + 1, X - .5 + A + 1], order=1, mode="nearest") + wob - .5
     def cover(boxes): s = {(x, y) for x0, y0, x1, y1 in boxes for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; return field(lambda x, y: (x, y) in s or raw[y][x] in ROCK)
     wall = field(lambda x, y: raw[y][x] in ROCK) > 0; tex = np.tile(rock, (H // rock.shape[0] + 1, W // rock.shape[1] + 1, 1))[:H, :W].mean(-1, keepdims=True); tex = tex / tex.mean()
-<<<<<<< HEAD
-    small = lambda s, k=1.: np.array(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), s).astype(np.float32)).resize((W, H), Image.BICUBIC))
-    grain = small((1.2, 1.2)); grain /= grain.std(); big = small((7, 7)); big /= big.std()
-=======
     small = lambda s, k=1.: np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), s).astype(np.float32)).resize((W, H), Image.BICUBIC))
     grain = small((1.2, 1.2)); grain = grain / grain.std(); big = small((7, 7)); big = big / big.std()
->>>>>>> origin/cloud/sea-caves
     # ---- the floor
     near = lambda m: np.asarray(Image.fromarray((ndi.distance_transform_edt(m[::4, ::4]) * 4 / PX).astype(np.float32)).resize((W, H), Image.BILINEAR))
     if art.get("wet"):
@@ -81,11 +76,7 @@ def cave(im, raw, art, A, PX, rock):
     run = np.full(W, 1e6, np.float32); above = np.zeros((H, W), np.float32)
     for y in range(H): run = np.where(wall[y], run + 1, 0); above[y] = run
     tall = art.get("tall", 1.7) * PX * (1 + .07 * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
-<<<<<<< HEAD
-    streak = np.array(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak /= streak.std()
-=======
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
->>>>>>> origin/cloud/sea-caves
     fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
@@ -306,12 +297,6 @@ def hole(im, d, k, _="1"):  # a round pothole worn by a stone going round and ro
     shade(im, (0, 0, 1 * k, .95 * k), (150, 138, 122), lambda m: m.ellipse((.03 * k, .05 * k, .97 * k, .92 * k), fill=255), .75, 1.1); ImageDraw.Draw(im).ellipse((.13 * k, .15 * k, .87 * k, .82 * k), fill=(20, 18, 22))
 
 
-<<<<<<< HEAD
-# a place's own pictures live beside it, in advart_<id>.py
-import glob, importlib, os  # noqa: E402
-sys.modules.setdefault("advart", sys.modules[__name__])
-for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
-=======
 # ---------------------------------------------------------------- creatures and people: paintings already in the repo, made into somebody new
 PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee")
 def _figure(im, k, src, x, y, w, sat=1., light=1., hue=0, crop=None, tint=None, flip=False, only=None):
@@ -415,7 +400,11 @@ def wreck(im, d, k, _="1"):  # the Saucy Sprat, on her side in the mud
     for i, x in enumerate((1.0, 1.35, 4.5, 4.85)): q.ellipse(((x - .1) * k, (3.0 + .2 * (i % 2)) * k, (x + .1) * k, (3.18 + .2 * (i % 2)) * k), fill=(206, 196, 170), outline=INK, width=4)
     for x, y in ((.9, 3.6), (2.3, 3.95), (4.6, 3.75)): [q.line(_p(k, (x, y), (x + dx, y - .5)), fill=(76, 122, 60), width=int(.07 * k)) for dx in (-.16, 0, .18)]
 
->>>>>>> origin/cloud/sea-caves
+
+# a place's own pictures live beside it, in advart_<id>.py
+import glob, importlib, os  # noqa: E402
+sys.modules.setdefault("advart", sys.modules[__name__])
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
 
 if __name__ == "__main__":
     base = set(MADE) - {"washing", "bunting", "vat", "skyboat", "chorten"}; specs = sys.argv[2:] or ["made/" + s for s in ("wheel", "raft", "raftup", "rowboat", "soapcrate", "plate", "gate", "moonlamp:1", "moonlamp:2l", "moonlamp:3l", "mural", "crystals", "glowthreads", "stalagmite", "rockpool", "weed", "starfish", "anchor", "rubble", "rotplank", "tideclock:0", "tideclock:1", "cauldron", "soapbars", "lightshaft", "pedestal:1", "hole")]
