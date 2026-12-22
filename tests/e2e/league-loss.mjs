@@ -27,9 +27,9 @@ try {
   await key("ArrowDown", 300); await key("Enter", 900);
   let over = false, fought = false;
   for (let i = 0, t0 = Date.now(); Date.now() - t0 < 1500000 && !over; i++) {
-    const d = await page.evaluate(() => { const bt = window.__lull.battle(); if (!bt) return null; bt.autoTiming = false; bt.autoBattle = false; return { mode: bt.debug().mode, phase: bt.s.phase }; });
+    const d = await page.evaluate(() => { const bt = window.__lull.battle(); if (!bt) return null; bt.autoTiming = false; bt.autoBattle = false; for (const u of bt.s.units) if (u.side === "ally" && u.hp > 1) u.hp = 1; /* one knock from losing: a lucky level 1 can win this round fairly, and this test is about the loss screen */ return { mode: bt.debug().mode, phase: bt.s.phase }; });
     if (!d) { if (fought && (await page.evaluate(() => window.__lull.explore().dialog))) break; await page.waitForTimeout(200); continue; } fought = true;
-    if (d.mode === "over") { if (d.phase !== "lost") { fail(`a lone level 1 critter with no timing did not lose: ${d.phase}`); break; } over = true; break; }
+    if (d.mode === "over") { if (d.phase !== "lost") { fail(`a lone critter one knock from losing did not lose: ${d.phase}`); break; } over = true; break; }
     // Enter only when the game asks for a move: pressed blindly, it could land on the loss screen the moment that came up, and close it unread
     if (d.mode === "menu" || d.mode === "target") await key("Enter", 150); else await page.waitForTimeout(100);
   }

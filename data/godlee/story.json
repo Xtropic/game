@@ -132304,6 +132304,82 @@
    },
    {
     "if": {
+     "flag": [
+      "humdrum.done",
+      "met.wren"
+     ],
+     "not": "thanked.humdrum.wren"
+    },
+    "then": [
+     {
+      "run": "thanks.humdrum.wren"
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "humdrum.done",
+      "met.lhamo"
+     ],
+     "not": "thanked.humdrum.lhamo"
+    },
+    "then": [
+     {
+      "run": "thanks.humdrum.lhamo"
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g37",
+      "g38",
+      "g39",
+      "g40",
+      "g41",
+      "g42",
+      "g43",
+      "g44",
+      "g45",
+      "g46",
+      "g47",
+      "g48",
+      "g49",
+      "g50",
+      "g51",
+      "g52",
+      "g53",
+      "g54",
+      "g55",
+      "g56",
+      "g57",
+      "g58",
+      "g59",
+      "g60",
+      "g61",
+      "g62",
+      "g63",
+      "g64",
+      "g65",
+      "g66",
+      "g67",
+      "g68",
+      "g69"
+     ],
+     "flag": [
+      "muddlewood.done"
+     ],
+     "not": "thanked.muddlewood.nan"
+    },
+    "then": [
+     {
+      "run": "thanks.muddlewood.nan"
+     }
+    ]
+   },
+   {
+    "if": {
      "flag": "morning.done",
      "not": [
       "thanked.morning.azar",

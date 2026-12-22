@@ -20,23 +20,28 @@ mkdirSync("test-results", { recursive: true });
 const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { width: 1280, height: 720 } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  if (process.env.SLOW) await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: Number(process.env.SLOW) }); // SLOW=6 plays it about as slowly as GitHub's machines do
   await page.goto(`http://127.0.0.1:${server.address().port}/?guide`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const key = async (k, ms = 250) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
   const shot = (n) => page.screenshot({ path: `test-results/tutorials-${n}.png` });
   const F = () => page.evaluate(() => ({ ...window.__lull.game.flags, coin: window.__lull.game.coin }));
   const top = () => page.evaluate(() => { const t = window.__lull.game.scenes.top, s = window.__lull.scene(); return { id: t.id, queue: t.id === "guide" ? [...(t.mode?.ids ?? []), ...(t.queue ?? [])] : [], shop: s.shop.open, base: s.base.open, tab: s.base.open ? s.base.tab : -1, menu: s.menu.open, ...window.__lull.explore() }; });
+  /** What is going on, for a failure to say. */
+  const what = () => page.evaluate(() => { const g = window.__lull.game, s = window.__lull.scene(), e = window.__lull.explore(); return JSON.stringify({ scenes: g.scenes.all.map((x) => x.id), map: e.map, stage: e.stage, dialog: e.dialog, busy: e.busy, fading: e.fading, joining: e.joining, lit: s.world.renderable, pageWait: !!s.pageWait, tut: Object.keys(g.flags).filter((k) => k.startsWith("tut.")) }); });
   const run = (name) => page.evaluate((name) => window.__lull.scene().runner.run([{ run: name }]), name);
   const cards = new Set();
   /** Reads the story on until `until` holds (or nothing is left to read), closing any cards on the way (noting them). */
   const settle = async (until = () => false, tries = 300) => {
+    let quiet = 0;
     for (let i = 0; i < tries; i++) {
       const t = await top();
       if (process.env.TRACE) console.log("   ", t.id, t.map, t.busy ? "busy" : "", t.choosing ? "choosing" : "", (t.dialog ?? "").slice(0, 60));
       if (await until(t)) return t;
       if (t.id === "guide") { t.queue.forEach((c) => cards.add(c)); await key("Enter", 200); continue; }
       if (t.id !== "explore" || t.shop || t.base || t.menu) return t;
-      if (!t.dialog && !t.busy && !t.joining && !t.fading) return t;
-      if (t.choosing) { await key("Enter", 300); continue; }
+      // quiet three times running: a scene can take a moment to say its first words, and there are gaps between its steps
+      if (!t.dialog && !t.busy && !t.joining && !t.fading) { if (++quiet >= 3) return t; await page.waitForTimeout(150); continue; }
+      quiet = 0; if (t.choosing) { await key("Enter", 300); continue; }
       await key("Enter", 220);
     }
     return top();
@@ -117,7 +122,7 @@ try {
   await page.waitForTimeout(700); await settle();
   await run("ferryDad");
   t = await settle((t) => t.menu);
-  if (!t.menu) fail("Daddy's lesson did not open the Gear page");
+  if (!t.menu) fail(`Daddy's lesson did not open the Gear page: ${await what()}`);
   else {
     ok("Daddy's lesson opens the Gear page");
     await key("Enter", 300); await shot("5b-gear-slots"); // Lee, then the gadget part
@@ -145,7 +150,7 @@ try {
   }
   t = await settle((t) => t.base);
   const tabs = await page.evaluate(() => window.__lull.game.scenes.top.base.view.children.length);
-  if (!t.base || !tabs) fail("Nan's lesson did not open the ledger"); else ok(`ledger opened at page ${t.tab} (Buildings)`);
+  if (!t.base || !tabs) fail(`Nan's lesson did not open the ledger: ${await what()}`); else ok(`ledger opened at page ${t.tab} (Buildings)`);
   await shot("6-ledger-works");
   await key("Tab", 400); if ((await top()).base) await key("Escape", 400);
   t = await settle((t) => t.base);

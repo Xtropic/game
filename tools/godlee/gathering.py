@@ -107,6 +107,9 @@ def add(G):
             if a["id"] in who or a["id"].rsplit("-", 1)[0] in who and a["id"].startswith("q-"):
                 a["talk"] = [iff({"stage": stages(7, 69) + ["g110"], "flag": f"{p}.done", "not": [f"thanked.{p}.{speaker}"] + ([f"kd.broken.{ASKS[p]}"] if p in ASKS else [])},
                                  [run(f"thanks.{p}.{speaker}")] + (a["talk"] if a["id"] == "azar" else []), a["talk"])]
+    for p, speaker, when in (("humdrum", "wren", {"flag": "met.wren"}), ("humdrum", "lhamo", {"flag": "met.lhamo"}), ("muddlewood", "nan", {"stage": stages(37, 69)})):
+        if here(p):  # by now they live at the lighthouse and stand nowhere else: they catch Lee at the board
+            S["hqNews"].append(iff({**when, "flag": [f"{p}.done", *filter(None, [when.get("flag")])], "not": f"thanked.{p}.{speaker}"}, [run(f"thanks.{p}.{speaker}")]))
     if here("morning"):  # Azar is only in Sunmarch for a day or two: after that, a note on the lighthouse board
         S["hqNews"].append(iff({"flag": "morning.done", "not": ["thanked.morning.azar", "kd.broken.sunmarch"]}, [
             n("A postcard from Speedy Azar: \"The House is lit again. I walked past it with my eyes open. It took all morning. Thank you.\""), sett(**{"thanked.morning.azar": True})]))
