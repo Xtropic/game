@@ -205,10 +205,10 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Marching", text: "March on bandits and Armada forts to take their regions. Hold them, or they rise up." },
   ] },
   { id: "army", group: "Command", title: "Army battles", pages: [
-    { head: "Council", text: "Before the battle, pick who leads each company and one plan." },
-    { head: "Orders", text: "Click a blue company, then the ground or a red company. {space}: pause.", touch: "Tap a blue company, then the ground or a red company. Pause stops the clock.",
-      pad: "Stick: move the cursor. A on a blue company, then A on the ground or a red company. X: pause." },
-    { head: "Winning", text: "Break their nerve, or hold out till the time runs out." },
+    { head: "What beats what", text: "Swords beat spears. Spears beat riders. Riders beat bows. Bows beat swords. Look for the green arrows!" },
+    { head: "Orders", text: "Click a blue company, then the ground or a red company. {company}: your trick. {space}: pause.", touch: "Tap a blue company, then the ground or a red company. The gold button plays your trick.",
+      pad: "Stick: move the cursor. A on a blue company, then A on a red one. Y: your trick. X: pause." },
+    { head: "Winning", text: "Send them all running, or have the longer half of the bar when time runs out." },
   ] },
 ];
 
