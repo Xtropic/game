@@ -145,3 +145,25 @@ def hdsock(im, d, k, arg="0"):  # a windsock, which is a real sock. "1": the win
     shade(im, _rect(k, .22, .26, 1.76, 1.62), (232, 224, 204), lambda m: m.polygon(pts, fill=255), .85, 1.1, 5); m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon(pts, fill=255); s = Image.new("RGBA", im.size); q = ImageDraw.Draw(s)
     for i in range(5): q.rectangle(_rect(k, .2, .5 + i * .24, .8, .62 + i * .24) if arg == "0" else _rect(k, .5 + i * .24, .2, .62 + i * .24, 1.1), fill=(214, 72, 56, 255))
     im.paste(s, (0, 0), Image.fromarray(np.minimum(np.asarray(m), np.asarray(s)[..., 3])))
+
+
+@thing(2.8, 1.9)
+def hdrug(im, d, k, seed="1"):  # a round knitted rug
+    r = np.random.default_rng(int(seed) + 40)
+    for i in range(6): f = 1 - i * .165; _oval(im, k, 1.4 - 1.34 * f, .95 - .9 * f, 1.4 + 1.34 * f, .95 + .9 * f, rgbof(WOOLS[int(r.integers(8))]), .88, 1.04, 3)
+    q = ImageDraw.Draw(im)
+    for i in range(6):
+        f = 1 - i * .165 - .08
+        for a in np.arange(0, 6.28, .16 / max(f, .1)): x, y = 1.4 + math.cos(a) * 1.34 * f, .95 + math.sin(a) * .9 * f; q.line(_p(k, (x - .03, y - .02), (x, y + .03), (x + .03, y - .02)), fill=(60, 40, 34, 90), width=4)
+
+
+@thing(2, 1.2)
+def hdpebbles(im, d, k, col="8a8078"):
+    c = rgbof(col); r = np.random.default_rng(sum(c))
+    for i in range(9): x, y, z = r.uniform(.2, 1.8), r.uniform(.2, 1.0), r.uniform(.05, .15); v = r.uniform(.8, 1.2); _oval(im, k, x - z, y - z * .7, x + z, y + z * .7, tuple(min(255, a * v) for a in c), .6, 1.25, 2)
+
+
+@thing(5, 3.4)
+def hdrings(im, d, k, col="a8b4d0"):  # rings of sound, cut into the floor by somebody who once heard the mountain hum
+    c = rgbof(col); q = ImageDraw.Draw(im)
+    for i, f in enumerate((1, .82, .64, .46, .28, .12)): b = _rect(k, 2.5 - 2.4 * f, 1.7 - 1.6 * f, 2.5 + 2.4 * f, 1.7 + 1.6 * f); q.ellipse(b, outline=(30, 34, 52, 120), width=int(.075 * k)); q.ellipse(tuple(v + 7 for v in b), outline=(*c, 110), width=int(.03 * k))

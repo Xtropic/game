@@ -29,13 +29,13 @@
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~oooooooooRRR",
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~ooooooooRRRR",
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~ooooooooRRRR",
-  "RRRRRRooooo~~~~~~~~~~~oo~~~~~~~~~~oooooooRRRRR",
-  "RRRRRRRoooo~~~~~~~~~~~oo~~~~~~~~~~ooooooRRRRRR",
+  "RRRRRRooooo~~~~~~~~~~~oo~~~~~~~~~~oooLoooRRRRR",
+  "RRRRRRRooLo~~~~~~~~~~~oo~~~~~~~~~~ooooooRRRRRR",
   "RRRRRRRooooo~~~~~~~~~~oo~~~~~~~~~ooooooRRRRRRR",
   "RRRRRRRRooooo~~~~~~~~~oo~~~~~~~~oooooRRRRRRRRR",
   "RRRRRRRRRoooooooooooooooooooooooooooRRRRRRRRRR",
   "RRRRRRRRRRooooooooooooooooooooooooRRRRRRRRRRRR",
-  "RRRRRRRRRRRoooooooooooooooooooooRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRoooLooooooooooooooooLRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRooooooooooooooooooRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRoooooooooooooRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
@@ -125,6 +125,18 @@
    "y": 24,
    "r": 2.6,
    "color": 10470632
+  },
+  {
+   "x": 9,
+   "y": 20,
+   "r": 2.4,
+   "color": 10467583
+  },
+  {
+   "x": 37,
+   "y": 19,
+   "r": 2.4,
+   "color": 12618992
   }
  ],
  "aims": [
