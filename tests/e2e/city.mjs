@@ -2,7 +2,7 @@
 // that build). Lee starts in the old square, takes the new stair down to the Market Steps, goes through the Weavers'
 // Quarter, the Undercliff and Cloud Docks and Monastery Heights, talks to people, goes in and out of houses, finishes
 // the lost-yak quest and the hat-thief quest, and walks home. FULL=1 also walks up to every person and every find in
-// every district and says how long that takes. Screens to test-results/city-*.png.
+// every district and says how long that takes. Screens to test-results/city-*.jpg.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -12,14 +12,15 @@ const server = createServer(async (q, r) => { try { const p = join(root, decodeU
 let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = true; process.exitCode = 1; }, ok = (m) => console.log("ok:", m);
 mkdirSync("test-results", { recursive: true });
 const CS = "gl-cloudspire", MK = "gl-cs-market", WV = "gl-cs-weavers", HT = "gl-cs-heights", DK = "gl-cs-docks";
+const SMALL = { width: 640, height: 360 }, TV = { width: 1920, height: 1080 }; // walked small (a headless browser draws a TV picture about once a second), photographed at TV size: the same nine tiles are in view
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: Number(process.env.W ?? 1920), height: Number(process.env.H ?? 1080) } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(120000);
+  const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(120000);
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const press = async (k, ms = 120) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
   const ex = () => page.evaluate(() => window.__lull.explore());
   const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
-  const shot = (n) => page.screenshot({ path: `test-results/city-${n}.png` });
+  const views = []; const shot = async (n) => { const d = await ex(); views.push([n, d.map, d.x, d.y, await flags()]); }; // photographed at the end, on a TV-sized page
   const label = () => page.evaluate(() => (window.__lull.scene().dialog.options ?? []).map((o) => o.label));
   /** Reads on until Lee is free to walk or has a choice to make. */
   const read = async () => { for (let i = 0; i < 160; i++) { const d = await ex(); if (d.choosing) return d; if (d.dialog || d.joining) { await press("Enter"); continue; } if (d.fading || d.busy) { await page.waitForTimeout(150); continue; } return d; } return ex(); };
@@ -107,6 +108,11 @@ try {
   await through(47, 29, DK, "the east gate to the docks"); await through(0, 8, CS, "the pier back to the old town");
   await through(30, 6, "gl-terraces", "the rope bridge to the Terraces"); await shot("15-terraces"); await through(7, 0, HT, "the Terraces' stair up to the monastery"); await through(0, 20, "gl-kitemeadow", "along the ridge to the Kite Meadow"); await shot("16-kitemeadow");
   await through(15, 19, CS, "down the cliff stair to the old town"); await walk(16, 14); ok("home in the old square");
+  const tv = await b.newPage({ viewport: TV }); tv.setDefaultTimeout(120000); await tv.goto(page.url()); await tv.waitForFunction(() => window.__lull?.explore);
+  for (const [n, m, x, y, f] of views) {
+    await tv.evaluate(([m, x, y, f]) => { const s = window.__lull.scene(); Object.assign(window.__lull.game.flags, f); s.runner.queue = []; s.runner.waiting = false; s.dialog.close?.(); s.load(m, x, y, "down"); }, [m, x, y, f]);
+    await tv.waitForFunction(() => { const s = window.__lull.scene(); return s.painted?.ready && s.world.renderable; }); await tv.waitForTimeout(700); await tv.screenshot({ path: `test-results/city-${n}.jpg`, type: "jpeg", quality: 85 });
+  }
   const st = (await ex()).stage; if (st !== "g23") fail(`the story moved to ${st}`); else ok("the story hasn't moved");
   console.log(`  walked for ${Math.floor(walked / 60)} min ${Math.round(walked % 60)} s at a run (${Math.round(walked * 104 / 60 / 60 * 10) / 10} min at walking pace), not counting any talking`);
   if (errs.length) fail(errs.join("\n"));
