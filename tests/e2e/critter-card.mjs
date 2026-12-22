@@ -29,7 +29,7 @@ try {
   });
   for (let i = 0; i < 40; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog && !d.joining && !d.busy && i > 3) break; await page.keyboard.press("Enter"); await page.waitForTimeout(150); }
   // Menu > Party: Pipkin's card
-  await key("KeyM", 1, 300);
+  await key("KeyM", 1, 300); await key("KeyL", 1, 300); // the menu opens on Quests; Party is the next page
   const m = () => page.evaluate(() => { const m = window.__lull.game.scenes.top.menu; return { open: m.open, i: m.i, focus: m.focus }; });
   if (!(await m()).open) fail("M did not open the menu");
   for (let i = 0; i < 8; i++) { const t = await text(); if (/Pipkin/.test(t) && /Drills 3 \/ 12/.test(t)) break; await key("ArrowDown"); }

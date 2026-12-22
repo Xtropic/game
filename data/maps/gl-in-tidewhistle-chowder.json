@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-tidewhistle-chowder",
+ "name": "The Bottomless Pot",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#kk__ckk#",
+  "#_______#",
+  "#_ss_ss_#",
+  "#_______#",
+  "#______m#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 5
+  }
+ ]
+}

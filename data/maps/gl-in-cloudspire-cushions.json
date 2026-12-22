@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-cloudspire-cushions",
+ "name": "The House of a Hundred Cushions",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#ss___ss#",
+  "#_______#",
+  "#___t___#",
+  "#ss___ss#",
+  "#_______#",
+  "#ss___ss#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 6
+  }
+ ]
+}

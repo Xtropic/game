@@ -1,4 +1,6 @@
 import { Game } from "./core/game";
+import { SAVE_PREFIX } from "./core/save";
+import { Vault } from "./core/vault";
 import { ExploreScene } from "./world/exploreScene";
 import { BattleScene } from "./battle/battleScene";
 import { DuelScene } from "./battle/duelScene";
@@ -23,31 +25,47 @@ import { GODLEE } from "./edition/edition";
 import { setupTv } from "./core/tv";
 import { TitleScene, titleWanted } from "./ui/titleScene";
 
+/** Tests drive the page with a clean slate each time: no copy of the saves, no timed saves. With ?title they see it all. */
+const TESTING = navigator.webdriver && !location.search.includes("title");
+/** The page's own short-term notes, which a sandboxed frame may refuse. */
+const note = { take: (k: string): string | null => { try { const v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch { return null; } }, put: (k: string, v: string): void => { try { sessionStorage.setItem(k, v); } catch { /* fine */ } } };
+
 async function boot(): Promise<void> {
   document.title = TITLE; skinAllText(); applyEditionLooks();
   device.attach(window);
-  const game = new Game();
+  const vault = await Vault.open(SAVE_PREFIX, !TESTING);
+  if (!TESTING) settings.copy(vault);
+  const game = new Game(vault);
   await game.init(document.getElementById("game")!);
   await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt(), GODLEE ? loadPaintedIndex().then(() => preloadRecruitFaces()) : Promise.resolve()]);
   const saved = game.saves.read("auto");
   if (saved?.place.map === "ostrel") { const at = fromOldWorld(saved.place.x, saved.place.y, MAPS); if (at) saved.place = at; }
-  const scene = new ExploreScene(STORY, MAPS, saved && MAPS[saved.place.map] && saved.flags.stage ? saved.place : undefined);
-  if (saved && saved.flags.stage) { game.playSeconds = saved.playSeconds; game.flags = { ...saved.flags }; game.party = { ...saved.party }; game.gear = { ...saved.gear }; game.coin = saved.coin; game.kith = { ...game.kith, ...saved.kith }; }
-  game.scenes.replace(scene);
+  const going = !!(saved && saved.flags.stage);
+  if (saved && going) { game.playSeconds = saved.playSeconds; game.flags = { ...saved.flags }; game.party = { ...saved.party }; game.gear = { ...saved.gear }; game.coin = saved.coin; game.kith = { ...game.kith, ...saved.kith }; }
+  game.flags.gid ??= String(Date.now()); // which game this is, so an older copy of it is known from a different game
+  // opened twice: the tab left behind starts again from the newer save instead of writing over it
+  const again = (): void => { if (vault.overtaken && !document.hidden) { game.leaving = true; location.reload(); } };
+  vault.onOvertaken = again; document.addEventListener("visibilitychange", again); window.addEventListener("focus", again);
+  // a place that's gone from the game (or won't open) puts Lee back in the village, with everything he has
+  const home = GODLEE && going ? { map: "gl-puddlebrook" } : undefined;
+  let scene = new ExploreScene(STORY, MAPS, saved && going && MAPS[saved.place.map] ? saved.place : home);
+  try { game.scenes.replace(scene); }
+  catch (e) { if (!home) throw e; console.error(e); scene = new ExploreScene(STORY, MAPS, home); game.scenes.replace(scene); }
   // God Lee opens on a title screen: Continue, or New Game (which clears the autosave and starts from the shed)
-  const skip = sessionStorage.getItem("godlee.skipTitle"); sessionStorage.removeItem("godlee.skipTitle");
-  if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(!!(saved && saved.flags.stage), () => {}, () => { game.saves.remove("auto"); sessionStorage.setItem("godlee.skipTitle", "1"); location.reload(); }));
+  document.getElementById("loading")?.remove();
+  const skip = note.take("godlee.skipTitle");
+  if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(going, () => {}, () => { game.leaving = true; game.saves.shelve(); note.put("godlee.skipTitle", "1"); void game.saves.settled().then(() => location.reload()); }));
   // phones and tablets: tilt (or a stick) to walk, A/B/Sing/Run buttons
   if (TouchControls.wanted() || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
   // sound: starts on the first press; N switches music, effects and voices on and off together
-  attachSound(window);
+  attachSound(window); game.pads.onPress.push(() => audio.start());
   document.addEventListener("visibilitychange", () => { if (document.hidden) game.voices.stop(); });
   game.voices.muted = !audio.on;
   // settings from the menu: levels, voices, always run
   const apply = (s: Settings) => { audio.setLevels(s.music, s.effects); game.voices.volume = s.voices; if (s.voices <= 0) game.voices.stop(); game.input.runToggle = s.alwaysRun; };
   apply(settings.value); settings.onChange(apply);
   // screen size: bigger on a TV (Edge on Xbox) so words read from the sofa; the menu can change it
-  const zoomNow = () => game.setZoom(settings.get("screenSize") || device.autoZoom());
+  const zoomNow = () => game.setZoom(settings.get("screenSize") || device.autoZoom(), settings.get("screenEdges"));
   zoomNow(); settings.onChange(zoomNow); window.addEventListener("resize", zoomNow);
   setupTv(game, scene);
   // a controller picked up (or put down for the keyboard or a finger): redraw, so every prompt names the right buttons
@@ -63,6 +81,18 @@ async function boot(): Promise<void> {
     if (ended) return audio.track(scene.musicNow());
     audio.track(top instanceof DuelScene ? "duel" : top instanceof ArmyScene ? top.music : (top as { music?: string } | undefined)?.music ?? scene.musicNow());
   }, 300);
+  // Saved without being asked: every half minute if anything has changed, and whenever the page is put away. Never in the middle
+  // of a scene or a fight: those save when they end.
+  if (!TESTING) {
+    let last = "";
+    const keep = (): void => {
+      const d = scene.debug(); if (game.leaving || game.scenes.top !== scene || d.fading || d.busy || d.dialog || d.ended) return;
+      const now = JSON.stringify([d.map, d.x, d.y, game.coin, game.gear, game.party, game.flags, game.kith]); if (now === last) return;
+      last = now; scene.save("auto");
+    };
+    setInterval(() => { if (!document.hidden) keep(); }, 30_000);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) keep(); }); window.addEventListener("pagehide", keep);
+  }
   // Test and debugging hook; read-only views plus the input object so automated tests can play.
   (window as unknown as { __lull: unknown }).__lull = { game, input: game.input, explore: () => scene.debug(), scene: () => scene, saves: () => game.saves.list(),
     battle: () => { const top = game.scenes.top; return top instanceof BattleScene ? top : null; },
@@ -79,4 +109,12 @@ async function boot(): Promise<void> {
     portrait: (id: string, size = 256, talk = 0) => { const c = document.createElement("canvas"); c.width = c.height = size; drawPortrait(c.getContext("2d")!, id, size, 0.5, talk, game.buildFor(id)); return c.toDataURL(); } };
 }
 
-boot();
+// Never a black screen: if the game can't start, say so, and let any button have another go. Nothing saved is touched.
+boot().catch((e) => {
+  console.error(e);
+  const d = document.createElement("div"); d.textContent = "The game couldn't start. Your saved game is safe. Press A or Enter to try again.";
+  Object.assign(d.style, { position: "fixed", inset: "0", display: "grid", placeItems: "center", textAlign: "center", padding: "10%", background: "#0c0f12", color: "#fff4dc", font: "4vh Georgia, serif", zIndex: "90" });
+  document.body.appendChild(d);
+  const again = (): void => location.reload(); for (const ev of ["keydown", "pointerdown"]) addEventListener(ev, again);
+  setInterval(() => { if ([...(navigator.getGamepads?.() ?? [])].some((p) => p?.buttons[0].pressed)) again(); }, 100);
+});

@@ -9,9 +9,10 @@ import type { Scene } from "../core/scene";
 import { keyFor, padState, padWords } from "../core/input";
 import { device } from "../core/device";
 import { DragScroll } from "../ui/scroll";
+import { readable, safe, sofa } from "../ui/safe";
 import { settings } from "../core/settings";
 import { sfx } from "../audio/music";
-import { GROUPS, GROUP_NAME, TOPICS, topic, type GuideTopic } from "./topics";
+import { GROUPS, GROUP_NAME, QUIET, TOPICS, topic, type GuideTopic } from "./topics";
 
 type Flags = Record<string, boolean | number | string>;
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -46,10 +47,12 @@ export function cardsOn(): boolean {
 export function teach(game: Game, ...ids: string[]): boolean {
   const fresh = ids.filter((id) => topic(id) && !met(game.flags, id));
   for (const id of fresh) game.flags[`guide.${id}`] = 1;
-  if (!fresh.length || !cardsOn()) return false;
+  const show = fresh.filter((id) => !QUIET.has(id));
+  for (const id of fresh) if (QUIET.has(id)) game.flags[`guide.read.${id}`] = 1; // no "new" badge for what he has just been told
+  if (!show.length || !cardsOn()) return false;
   const top = game.scenes.top;
-  if (top instanceof GuideScene) { top.enqueue(fresh); return true; }
-  game.scenes.push(new GuideScene(game.flags, { kind: "card", ids: fresh }));
+  if (top instanceof GuideScene) { top.enqueue(show); return true; }
+  game.scenes.push(new GuideScene(game.flags, { kind: "card", ids: show }));
   return true;
 }
 
@@ -61,6 +64,8 @@ export function openGuide(game: Game, at?: string): void {
 }
 
 type Mode = { kind: "card"; ids: string[] } | { kind: "browse"; at?: string };
+/** The pages a card shows: the rest wait in the Guide. */
+const cardPages = (t: GuideTopic) => t.pages.filter((p) => !p.more);
 type Row = { group: string } | { t: GuideTopic };
 
 export class GuideScene implements Scene {
@@ -142,7 +147,7 @@ export class GuideScene implements Scene {
 
   private next(): void {
     const t = topic(this.queue[0]); if (!t) { this.skip(); return; }
-    if (this.page < t.pages.length - 1) { this.page++; sfx.bump(); this.draw(); } else this.skip(true);
+    if (this.page < cardPages(t).length - 1) { this.page++; sfx.bump(); this.draw(); } else this.skip(true);
   }
   private back(): void { if (this.page > 0) { this.page--; sfx.bump(); this.draw(); } }
   /** Done with the topic on the card. Read to the end, it counts as read; skipped, it stays marked New in the Guide. */
@@ -175,9 +180,9 @@ export class GuideScene implements Scene {
 
   private drawCard(): void {
     const t = topic(this.queue[0]); if (!t) return;
-    const small = this.w < 640, fs = small ? 15 : 18;
+    const small = this.w < 640, fs = small ? 15 : sofa() ? 20 : 18;
     const W = Math.min(760, this.w - 24);
-    const pg = t.pages[this.page];
+    const pg = cardPages(t)[this.page];
     // measure the body first, so the card fits its page
     const head = new Text({ text: (padState.used && pg.padHead ? pg.padHead : device.taps && pg.touchHead ? pg.touchHead : pg.head), style: serif(fs + 3, "#ffe39a", true, W - 64) });
     const body = new Text({ text: keys(padState.used && pg.pad ? pg.pad : device.taps && pg.touch ? pg.touch : pg.text), style: serif(fs, "#fff4dc", false, W - 64) });
@@ -195,32 +200,32 @@ export class GuideScene implements Scene {
     head.x = 32; head.y = title.y + title.height + 24; body.x = 32; body.y = head.y + head.height + 8;
     this.card.addChild(this.glow, panel, ribbon, ribbonTxt, title, rule, head, body);
     // page dots
-    const n = t.pages.length, dots = new Graphics();
+    const n = cardPages(t).length, dots = new Graphics();
     for (let i = 0; i < n; i++) dots.circle(W / 2 - (n - 1) * 9 + i * 18, H - 64, i === this.page ? 5 : 3.5).fill(i === this.page ? 0xffd070 : 0x6a5a40);
     if (n > 1) this.card.addChild(dots);
     const last = this.page >= n - 1;
     const by = H - 50;
     this.card.addChild(this.button(last ? (this.queue.length > 1 ? "Next topic  ▶" : "Got it") : "Next  ▶", W - 28, by - 8, true, () => this.next(), fs - 1));
     if (this.page > 0) this.card.addChild(this.button("◀  Back", W - 28 - (last ? 140 : 120) - 20, by - 8, false, () => this.back(), fs - 1));
-    const foot = new Text({ text: `${keyFor("confirm")}: next   ·   ${keyFor("cancel")}: skip   ·   Kept in the Guide (${keyFor("guide")})`, style: serif(fs - 4, "#a89a80", false, W - 300) });
+    const foot = new Text({ text: `${keyFor("confirm")}: next   ·   ${keyFor("cancel")}: skip   ·   Kept in the Guide (${keyFor("guide")})`, style: serif(readable(fs - 4), "#a89a80", false, W - 300) });
     foot.x = 28; foot.y = by + 2; if (!small && !device.taps) this.card.addChild(foot); else foot.destroy();
     this.view.addChild(this.card);
   }
 
   private drawBrowse(): void {
-    const small = this.w < 640, fs = small ? 14 : 16;
-    const W = Math.min(980, this.w - 16), H = this.h - 24, x0 = Math.round((this.w - W) / 2), y0 = 12;
+    const small = this.w < 640, fs = small ? 14 : sofa() ? 18 : 16, m = safe(this.w, this.h);
+    const W = Math.min(sofa() ? 1240 : 980, this.w - 2 * m.x), y0 = Math.max(12, m.y), H = this.h - 2 * y0, x0 = Math.round((this.w - W) / 2);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     const title = new Text({ text: "Guide", style: serif(small ? 22 : 26, "#fff4dc", true) }); title.x = x0 + 18; title.y = y0 + 12;
-    const sub = new Text({ text: "How everything works", style: serif(fs - 2, "#a89a80") }); sub.x = title.x + title.width + 12; sub.y = title.y + title.height - sub.height - 3;
+    const sub = new Text({ text: "How everything works", style: serif(readable(fs - 2), "#a89a80") }); sub.x = title.x + title.width + 12; sub.y = title.y + title.height - sub.height - 3;
     this.view.addChild(title, sub);
-    this.view.addChild(this.button("Close  ✕", x0 + W - 14, y0 + 12, false, () => this.close(), fs - 2));
+    if (!padState.used) this.view.addChild(this.button("Close  ✕", x0 + W - 14, y0 + 12, false, () => this.close(), fs - 2)); // a pad has B
     const ps = this.picks();
     this.sel = Math.min(this.sel, Math.max(0, ps.length - 1));
     const sel = ps[this.sel];
     if (sel) this.f[`guide.read.${sel.id}`] = 1;
     const top = y0 + 58, bottom = y0 + H - 34, stack = W < 520 && this.h > this.w;
-    const listW = stack ? W - 24 : small ? Math.min(150, W * 0.36) : 240;
+    const listW = stack ? W - 24 : small ? Math.min(150, W * 0.36) : sofa() ? 300 : 240;
     const listH = stack ? Math.min(Math.round((bottom - top) * 0.34), 230) : bottom - top;
     this.view.addChild(new Graphics().rect(x0 + 12, top - 6, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     if (this.sel !== this.shownSel) { this.textScroll.reset(); }
@@ -228,9 +233,9 @@ export class GuideScene implements Scene {
     let y = top, i = 0, selY = top, selH = 0;
     const listFrom = this.view.children.length;
     for (const r of this.rows()) {
-      if ("group" in r) { const g = new Text({ text: r.group.toUpperCase(), style: { ...serif(fs - 4, "#c8a860", true), letterSpacing: 2 } }); g.x = x0 + 18; g.y = y + 4; this.view.addChild(g); y += g.height + 8; continue; }
+      if ("group" in r) { const g = new Text({ text: r.group.toUpperCase(), style: { ...serif(readable(fs - 4), "#c8a860", true), letterSpacing: 2 } }); g.x = x0 + 18; g.y = y + 4; this.view.addChild(g); y += g.height + 8; continue; }
       const idx = i++, on = idx === this.sel, fresh = !this.f[`guide.read.${r.t.id}`];
-      const label = new Text({ text: r.t.title, style: serif(fs, on ? "#fff4dc" : "#d8ccb4", on, listW - (fresh && !on ? 62 : 24)) });
+      const label = new Text({ text: r.t.title, style: serif(fs, on ? "#fff4dc" : "#d8ccb4", on, listW - (fresh && !on ? 74 : 24)) });
       const rowH = Math.max(label.height + 8, device.touch ? 40 : 0);
       if (on) { selY = y; selH = rowH; }
       const bg = new Graphics().roundRect(x0 + 12, y, listW, rowH, 6).fill({ color: on ? SEL : 0x000000, alpha: on ? 1 : 0.001 });
@@ -238,11 +243,11 @@ export class GuideScene implements Scene {
       bg.eventMode = "static"; bg.cursor = "pointer"; bg.on("pointertap", () => { if (this.listScroll.dragged) return; this.sel = idx; this.focus = "list"; sfx.bump(); this.draw(); });
       label.x = x0 + 24; label.y = y + (rowH - label.height) / 2; label.eventMode = "none";
       this.view.addChild(bg, label);
-      if (fresh && !on) { const nb = new Text({ text: "NEW", style: serif(fs - 5, "#2a1a08", true) }); const nbg = new Graphics().roundRect(x0 + 12 + listW - nb.width - 16, y + (rowH - nb.height - 4) / 2, nb.width + 10, nb.height + 4, 4).fill(0xf0c060); nb.x = x0 + 12 + listW - nb.width - 11; nb.y = y + (rowH - nb.height) / 2; this.view.addChild(nbg, nb); }
+      if (fresh && !on) { const nb = new Text({ text: "NEW", style: serif(readable(fs - 5), "#2a1a08", true) }); const nbg = new Graphics().roundRect(x0 + 12 + listW - nb.width - 16, y + (rowH - nb.height - 4) / 2, nb.width + 10, nb.height + 4, 4).fill(0xf0c060); nb.x = x0 + 12 + listW - nb.width - 11; nb.y = y + (rowH - nb.height) / 2; this.view.addChild(nbg, nb); }
       y += rowH + 2;
     }
     const left = TOPICS.length - ps.length;
-    if (left > 0) { const more = new Text({ text: `${left} more page${left > 1 ? "s" : ""} open as you meet new things.`, style: serif(fs - 3, "#8a7e68", false, listW - 8) }); more.x = x0 + 18; more.y = y + 8; this.view.addChild(more); }
+    if (left > 0) { const more = new Text({ text: `${left} more page${left > 1 ? "s" : ""} open as you meet new things.`, style: serif(readable(fs - 3), "#8a7e68", false, listW - 8) }); more.x = x0 + 18; more.y = y + 8; this.view.addChild(more); }
     this.listScroll.wrap(this.view, listFrom, { x: x0 + 8, y: top - 2, w: listW + 8, h: listH + 2 });
     if (this.sel !== this.shownSel) this.listScroll.show(selY, selH);
     this.shownSel = this.sel;
@@ -261,7 +266,7 @@ export class GuideScene implements Scene {
       this.textScroll.wrap(this.view, from, { x: tx - 4, y: ttop, w: tw + 12, h: th });
       this.maxScroll = this.textScroll.max;
     } else this.maxScroll = 0;
-    const hint = new Text({ text: device.taps ? `Tap a topic${this.maxScroll > 0 ? "   ·   Drag the page to read on" : ""}` : `Up/Down: choose${this.maxScroll > 0 ? `   ·   ${this.focus === "list" ? `${keyFor("confirm")} or Right: read on` : "Up/Down: scroll   ·   Left: back to the list"}` : ""}   ·   ${keyFor("cancel")} or ${keyFor("guide")}: close`, style: serif(fs - 3, "#a89a80", false, W - 36) });
+    const hint = new Text({ text: device.taps ? `Tap a topic${this.maxScroll > 0 ? "   ·   Drag the page to read on" : ""}` : `${padState.used ? "D-pad" : "Up/Down"}: choose${this.maxScroll > 0 ? `   ·   ${this.focus === "list" ? `${keyFor("confirm")} : read on` : `${padState.used ? "D-pad" : "Up/Down"}: scroll   ·   ${keyFor("cancel")}: back to the list`}` : ""}   ·   ${this.focus === "list" ? `${keyFor("cancel")}: close` : ""}`, style: serif(readable(fs - 3), "#a89a80", false, W - 36) });
     hint.x = x0 + 18; hint.y = y0 + H - 26; this.view.addChild(hint);
   }
 }

@@ -1,0 +1,35 @@
+{
+ "id": "gl-in-clanghammer-nine",
+ "name": "Number Nine, Third Ledge",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "########",
+  "#sssk_b#",
+  "#______#",
+  "#_t____#",
+  "#______#",
+  "####e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 4
+  }
+ ]
+}

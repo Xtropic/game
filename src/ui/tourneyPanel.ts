@@ -6,7 +6,7 @@ import type { Game } from "../core/game";
 import { keyFor, type Input } from "../core/input";
 import { SPECIES, type Kith } from "../kith/kith";
 import { critterName } from "../edition/critters";
-import { cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
+import { names, ringsClosing, cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
 import { sfx } from "../audio/music";
 import { GODLEE } from "../edition/edition";
 
@@ -85,6 +85,9 @@ export class TourneyPanel {
     let y = y0 + 16 + fs + 14;
     y += this.text(t.blurb, x0 + 16, y, fs - 1, "#d8ccb4", false, W - 32).height + 6;
     y += this.text(`For ${rankName(t.needs) === "Unranked" ? "kith with no rank yet" : `${rankName(t.needs)}-ranked kith`}. Winners become ${rankName(t.gives)}. Up to ${t.size} go in together. Entry ${t.fee} coin. ${t.rounds.length} rounds. Purse ${f[`won.tourney.${t.id}`] ? Math.round(t.prize.coin / 3) : t.prize.coin} coin${f[`won.tourney.${t.id}`] ? " (you've won it before)" : " and a prize"}.`, x0 + 16, y, fs - 2, "#e0c070", false, W - 32).height + 12;
+    if (GODLEE) { const top = Math.max(...t.rounds.flatMap((r) => r.foes.map((x) => x.level))), sizes = Math.max(...t.rounds.map((r) => r.foes.length));
+      y += this.text(`Toughest critter there: level ${top}. Bring ${sizes} of about that level that have done some training.`, x0 + 16, y - 6, fs - 1, "#ffd890", true, W - 32).height + 6; }
+    const closing = ringsClosing(f); if (closing) y += this.text(closing, x0 + 16, y - 4, fs - 1, "#b8e0a0", true, W - 32).height + 8;
     const able = this.able(), rowH = Math.max(fs + 20, device.touch ? 44 : 0), x = x0 + 14, lw = W - 28;
     if (!able.length) y += this.text(`None of your kith can enter: this event is for ${rankName(t.needs) === "Unranked" ? "kith with no rank yet" : `${rankName(t.needs)}-ranked kith`}.`, x + 4, y, fs - 1, "#e8b8a0", false, lw).height + 8;
     able.forEach((k, i) => {
@@ -96,7 +99,7 @@ export class TourneyPanel {
     });
     const go = able.length, on = this.i === go;
     this.row(x, y + 6, lw, rowH, on, () => { this.i = go; this.pick(go); if (this.open) this.draw(); });
-    this.text(this.team.length ? `Into the ring with ${this.team.map((id) => g.kith[id]?.name).join(" and ")} (${t.fee} coin)` : "Into the ring (choose kith first)", x + 10, y + 13, fs, on ? "#fff4dc" : "#e0c070", true);
+    this.text(this.team.length ? `Into the ring with ${names(this.team.map((id) => g.kith[id]).filter(Boolean))} (${t.fee} coin)` : "Into the ring (choose kith first)", x + 10, y + 13, fs, on ? "#fff4dc" : "#e0c070", true);
     if (GODLEE && able.length && !f["coach.League"]) { // the hands-on lesson the first time at a ring (Mathew 21 Dec)
       const tip = this.text(`Try it: ${this.team.length ? `now go down to Into the ring and press ${keyFor("confirm")} to fight!` : `pick a critter with Up and Down, and press ${keyFor("confirm")} to put it in your team.`}`, x + 12, y + rowH + 22, fs, "#fff4b0", true, lw - 24);
       const box = new Graphics().roundRect(x, y + rowH + 14, lw, tip.height + 16, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x, y + rowH + 14, lw, tip.height + 16, 8).stroke({ color: 0xffd860, width: 2 });
@@ -104,7 +107,8 @@ export class TourneyPanel {
     }
     const fy = y0 + H - (device.taps ? 48 : 42);
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
-    if (this.msg) this.text(this.msg, x0 + 16, fy, fs, "#e8b8a0", false, W - (device.taps ? 140 : 32));
+    const alone = GODLEE && this.team.length === 1 && t.size > 1 ? `Only ${g.kith[this.team[0]]?.name}? This ring is much harder alone.` : "";
+    if (this.msg || alone) this.text(this.msg || alone, x0 + 16, fy, fs, "#e8b8a0", false, W - (device.taps ? 140 : 32));
     if (device.taps) {
       const cb = new Graphics().roundRect(x0 + W - 112, fy + 6, 96, 34, 7).fill(0x2a2016).roundRect(x0 + W - 112, fy + 6, 96, 34, 7).stroke({ color: GOLD, width: 1 });
       cb.eventMode = "static"; cb.cursor = "pointer"; cb.on("pointertap", () => this.close()); this.view.addChild(cb);

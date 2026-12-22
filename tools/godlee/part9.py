@@ -22,7 +22,7 @@ def add(G):
         "g95": "Into the grey keep (east).",
         "g99": "",
     })
-    goals.update({"g90": {GL: [10, 8]}, "g91": {HD: [13, 4]}, "g93": {GL: [20, 8]}, "g95": {GL: [30, 11]}})
+    goals.update({"g90": {GL: [10, 8]}, "g91": {GL: [10, 7], HD: [14, 4]}, "g93": {GL: [20, 8]}, "g95": {GL: [30, 11]}})
 
     # ---------------- the grey land ----------------
     S["toGloam"] = [
@@ -92,7 +92,7 @@ def add(G):
             say(LEE, "Charlee!"),
         ]),
         n("Footsteps. Someone is coming down the hall behind them. Kade, limping, out of breath. He pulls off his boot, and tips out a key."),
-        say("kade", "I've had it for weeks. I was waiting for the right moment. This is the right moment."),
+        say("kade", "I've had it for days. I was waiting for the right moment. This is the right moment."),
         n("He unlocks the big cage. Lee and Charlee crash into each other in a heap on the floor. Lee holds on to him for a very long time. Charlee licks every bit of his face he can reach."),
         {"follow": [CHARLEE]},
         n("Then Kade unlocks the smallest cage. A little grey girl in a yellow coat runs out, straight into his arms."),

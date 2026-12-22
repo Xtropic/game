@@ -82,7 +82,7 @@ export class DerbyScene implements Scene {
   update(dt: number): void {
     const inp = this.game.input, ok = inp.wasPressed("confirm") || inp.wasPressed("timing");
     if (this.phase === "intro") { if (ok) { this.phase = "count"; this.clock = 3; sfx.pickup(); } else if (inp.wasPressed("cancel")) this.finish(0); }
-    else if (this.phase === "count") { const was = Math.ceil(this.clock); this.clock -= dt; if (Math.ceil(this.clock) !== was) sfx.bump(); if (this.clock <= 0) this.phase = "run"; }
+    else if (this.phase === "count") { if (inp.wasPressed("cancel")) { this.finish(0); return; } const was = Math.ceil(this.clock); this.clock -= dt; if (Math.ceil(this.clock) !== was) sfx.bump(); if (this.clock <= 0) this.phase = "run"; }
     else if (this.phase === "run") {
       if (inp.wasPressed("up")) this.race.steer(-1); if (inp.wasPressed("down")) this.race.steer(1);
       if (inp.wasPressed("cancel")) { this.finish(0); return; }
@@ -91,7 +91,7 @@ export class DerbyScene implements Scene {
       if (this.race.runners[0].rolls > rolls) sfx.bump();
       if (this.race.done()) { this.phase = "over"; sfx.win(); }
     } else if (ok || inp.wasPressed("cancel")) this.finish(this.race.rank());
-    this.draw();
+    if (!this.gone) this.draw();
   }
 
   private gone = false;

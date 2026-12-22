@@ -1,0 +1,202 @@
+{
+ "id": "gl-gc-garden",
+ "name": "The Orange Garden",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "F": "campfire",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR,,,RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR,,,,,,,RRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRR,,,,,,,,,,RRRR,,,,,,,,,,,,RRR",
+  "RRRRRRRR,,,,,,,,,,,,,,,,,L,RR,,,,,,LL,,,,RRR",
+  "RRRRRRRR,,,,,,,,,,,,,,,,,,,,R,,,,,,,,,,,,RRR",
+  "RR,,,L,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,,,,,,RRR",
+  "RR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR",
+  "RR,,L,,,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,RRR",
+  "Re,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR",
+  "Re,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR",
+  "Re,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,RRR",
+  "RR,,,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,,,,RRR",
+  "RR,L,,,,,,,,,,,,,,,,,,,,,,,,R,,,,,,,,,,,,RRR",
+  "RR,,,,,,,,,,,,,,,,,,,,F,,,,,R,,,,,,,,,,,,RRR",
+  "RRRRRRRR,,,,,,,L,,,,,,,,,,,RR,,L,,,,,,,,,RRR",
+  "RRRRRRRR,,,,,,,,,,,,,,,,L,,RR,,,,,,,,,,,,RRR",
+  "RRRRRRRRRRRRRRR,,,,,,,,,,,RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRR,,,,,,,,,RRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRR,,,,,RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR,,,,RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR,,,,RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR,,,,RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRReeeeRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 20,
+   "y": 26
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     8,
+     10,
+     11,
+     22
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     29,
+     9,
+     40,
+     22
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "atLeast": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     7,
+     12,
+     7,
+     20
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.untied",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "plank",
+   "at": [
+    [
+     8,
+     15,
+     11,
+     16
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 22,
+   "y": 20,
+   "r": 4.2,
+   "color": 16752704
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
+     "countess.untied"
+    ],
+    "below": {
+     "gc.lean": 1
+    },
+    "not": "countess.done"
+   },
+   "text": "The raft is floating! Walk across it.",
+   "at": [
+    10,
+    16
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
+     "countess.untied"
+    ],
+    "not": "countess.done"
+   },
+   "text": "The raft's loose, but it's lying on the bottom. What would make it float?",
+   "at": [
+    19,
+    18
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
+     "countess.hook"
+    ],
+    "not": "countess.done"
+   },
+   "text": "Got the boathook. Undo the raft, on the left.",
+   "at": [
+    12,
+    21
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.countess.1",
+    "atLeast": {
+     "gc.lean": 2
+    },
+    "not": "countess.done"
+   },
+   "text": "The water's all on the right. Something tall is sticking up out of it...",
+   "at": [
+    19,
+    18
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.countess.1",
+    "not": "countess.done"
+   },
+   "text": "There's a door on the far left, over the water. Find a way to use that raft.",
+   "at": [
+    12,
+    21
+   ]
+  }
+ ],
+ "leans": "gc.lean"
+}

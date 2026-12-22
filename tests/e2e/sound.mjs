@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url), { chromium } = require("playwrig
 const { build } = createRequire(require.resolve("vite"))("esbuild");
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const src = process.env.SRC ?? "src/audio/music.ts"; // another branch's music.ts can be measured too
-const js = (await build({ stdin: { contents: `import * as M from "${root}${src}"; window.M = M;`, resolveDir: root, loader: "ts" }, bundle: true, write: false, format: "iife", define: { "import.meta.env.VITE_EDITION": '"godlee"', "import.meta.env.BASE_URL": '"./"' } })).outputFiles[0].text;
+const js = (await build({ stdin: { contents: `import * as M from "${root}${src}"; window.M = M;`, resolveDir: root, loader: "ts" }, bundle: true, write: false, format: "iife", define: { "import.meta.env.VITE_EDITION": '"godlee"', "import.meta.glob": "Object", "import.meta.env.BASE_URL": '"./"' } })).outputFiles[0].text;
 const fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; }, ok = (m) => console.log("ok:", m);
 const only = process.env.ONLY?.split(",");
 

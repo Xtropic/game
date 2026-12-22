@@ -1,0 +1,39 @@
+{
+ "id": "gl-in-frostmoor-hall",
+ "name": "The Trading Hall",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#ssskkksss#",
+  "#_________#",
+  "#_ss___ss_#",
+  "#_________#",
+  "#_ss___ss_#",
+  "#_________#",
+  "#x_______x#",
+  "#_________#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 8
+  }
+ ]
+}

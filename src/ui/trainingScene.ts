@@ -9,6 +9,7 @@
 //   call    Heart     Rhea hums a phrase on four notes; hum it back with the arrows
 //   show    Presence  cues slide to the line on the drum: press the matching arrow as each crosses
 // Keys: arrows / WASD, Enter or Space to press (held for the carry). Every control has an on-screen button.
+import { Image } from "../core/files";
 import { device } from "../core/device";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";

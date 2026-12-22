@@ -1,0 +1,112 @@
+{
+ "id": "gl-wild-ch-market",
+ "name": "Wild critters: market thornpups and a clay beetle",
+ "backdrop": "scree",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (on the Team tab) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Market thornpup",
+   "look": "gl-market-thornpup",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "pounce",
+    "c.bramble"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 42,
+   "kith": true,
+   "level": 7,
+   "species": "market-reedcat",
+   "temperament": "curious"
+  },
+  {
+   "id": "w2",
+   "name": "Clay beetle",
+   "look": "gl-clay-beetle",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.sting"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 42,
+   "kith": true,
+   "level": 7,
+   "species": "clay-delver",
+   "temperament": "curious"
+  },
+  {
+   "id": "w3",
+   "name": "Market thornpup",
+   "look": "gl-market-thornpup",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "pounce",
+    "c.bramble"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 42,
+   "kith": true,
+   "level": 7,
+   "species": "market-reedcat",
+   "temperament": "curious"
+  }
+ ]
+}
