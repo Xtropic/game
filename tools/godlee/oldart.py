@@ -412,6 +412,13 @@ def cage(im, d, k, _="1"):  # an iron cage with its door open and nobody in it
     b, o, p = pen(im, k); d.rectangle((.12 * k, .3 * k, 1.08 * k, 1.2 * k), fill=(40, 36, 46, 150)); b(.06, 1.14, 1.14, 1.34, IRON, .03); b(.06, .18, 1.14, .34, IRON, .03); [b(x, .3, x + .06, 1.2, (118, 122, 132), .02, .7, 1.3, 2) for x in (.1, .27, .44, .92, 1.04)]; p([(.6, .36), (.88, .46), (.88, 1.32), (.6, 1.16)], (74, 76, 86), .8, 1.1, 2); o(.5, .04, .7, .22, IRON, .7, 1.2, 3)
 
 
+@thing(1.0, 3.4)
+def ropeladder(im, d, k, _="1"):  # hanging down out of the light above, its end coiled on the floor
+    b, o, p = pen(im, k); glowing(im, k, .5, .5, .45, (190, 240, 230), 90); d = ImageDraw.Draw(im)
+    for x in (.24, .76): line(d, k, [(x, .04), (x + .03, 1.6), (x, 3.2)], INK, .1); line(d, k, [(x, .04), (x + .03, 1.6), (x, 3.2)], (214, 186, 132), .06)
+    [b(.14, y, .86, y + .11, WOOD, .02, .7, 1.25, 3) for y in np.arange(.3, 3.2, .4)]
+
+
 @thing(3.6, 1.7)
 def mound(im, d, k, _="1"):  # old earth, dug over once and grown green, with a root across it
     b, o, p = pen(im, k); r = np.random.default_rng(12); P = [(1.8 - 1.75 * math.cos(t), 1.62 - 1.3 * math.sin(t) ** .8 * (1 + .05 * math.sin(t * 7))) for t in np.linspace(0, math.pi, 40)]; p(P, (128, 94, 66), .62, 1.25)

@@ -311,7 +311,7 @@ def bellhall(p):
 def sunken(p):  # the library under the sea, shelves still standing
     p.art = dict(region="sunk", px=96, floor="cobble")
     for x, y in ((2, 2), (13, 2), (2, 5), (13, 5), (2, 8), (13, 8)): [p.put(f"bookcase3:drowned", x + i * 7 / 3, y, 7 / 3, dy=.04) for i in range(3)]
-    p.put("table2:lamp-book", 10, 4, 2, dy=.06); p.put("glow:a0f0e0", 8, 5.4, 6, flat=True); p.put("rubble:7a9a9a", 3, 11, 1.1); p.put("barrel:water", 18, 11, 1.0); p.items.insert(0, dict(pic="made/rug:2a6a78-1", x=9.05, y=7.4, w=3.9, dy=0, flat=True))
+    p.put("table2:lamp-book", 10, 4, 2, dy=.06); p.put("glow:a0f0e0", 8, 5.4, 6, flat=True); p.put("rubble:7a9a9a", 3, 11, 1.1); p.put("barrel:water", 18, 11, 1.0); p.items.insert(0, dict(pic="made/rug:2a6a78-1", x=9.05, y=7.4, w=3.9, dy=0, flat=True)); p.put("ropeladder", 13, 12, 1.0, flat=True)  # the way back up
     for x, y in ((1, 3), (19.6, 3.4), (1.2, 9.6), (15, 10.8), (6, 10.8), (12, 1.2)): p.put("tuft:reed", x, y, 1.3, flat=True); p.put("tuft:shells", x + .3, y + .5, 1.0, flat=True)
 
 
@@ -370,4 +370,4 @@ if __name__ == "__main__":
     t0 = time.time()
     for n in plans:
         if time.time() - t0 > 24 * 60: break  # the Mac is shared: 24 minutes a turn
-        K.build("gl-" + n, pats); n in ("keep", "spiretop", "doors") and hall(n); print("painted", n, int(time.time() - t0), flush=True)
+        K.build("gl-" + n, pats); n in ("keep", "spiretop", "doors", "sunken") and hall(n); print("painted", n, int(time.time() - t0), flush=True)
