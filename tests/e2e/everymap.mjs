@@ -24,7 +24,8 @@ const only = process.argv.slice(2); const list = only.length ? only : maps;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = []; page.on("pageerror", (e) => errors.push(e.message));
-const mem = () => { let kb = 0; try { for (const l of execSync("ps -eo rss=,args=").toString().split("\n")) if (/chrom|headless_shell/i.test(l) && !/ps -eo/.test(l)) kb += Number(l.trim().split(" ")[0]); } catch { /* no ps */ } return Math.round(kb / 1024); };
+const mem = () => { // Linux only: each process's own share, so memory they share is counted once
+  try { return Math.round(execSync("cat $(pgrep -f 'chrom|headless_shell' | sed 's#.*#/proc/&/smaps_rollup#') 2>/dev/null | awk '/^Pss:/{n+=$2} END{print n+0}'", { shell: "/bin/bash" }) / 1024); } catch { return 0; } };
 const cdp = await page.context().newCDPSession(page); await cdp.send("Network.enable");
 await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 20, downloadThroughput: 5e6, uploadThroughput: 1e6 }); // a 40 Mbit home connection
 const t0 = Date.now(); await page.goto(url); await page.waitForFunction(() => window.__lull?.explore);

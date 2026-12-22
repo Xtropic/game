@@ -89,13 +89,13 @@ describe("loading from packs", () => {
 
   it("shares a texture until it is unloaded, and lets go of places left long ago but not what a recent one shares", async () => {
     for (const f of ["a", "b", "c", "both"]) put(`map/${f}.webp`, f); pack(dist, false);
-    vi.stubGlobal("createImageBitmap", async () => ({ width: 2, height: 2 }));
+    const close = vi.fn(); vi.stubGlobal("createImageBitmap", async () => ({ width: 2, height: 2, close }));
     const { files, Assets } = await page(true), load = (f: string) => Assets.load(`map/${f}.webp`);
     const a = await load("a"), both = await load("both");
     expect(await load("a")).toBe(a);
     files.cameTo(["map/a.webp", "map/both.webp"], 2); files.cameTo(["map/b.webp"], 2); files.cameTo(["map/c.webp", "map/both.webp"], 2);
     await vi.waitFor(() => expect(a.destroyed).toBe(true));
-    expect(both.destroyed).toBe(false);
+    await vi.waitFor(() => expect(close).toHaveBeenCalledTimes(1)); expect(both.destroyed).toBe(false);
     expect(await load("a")).not.toBe(a);
   });
 

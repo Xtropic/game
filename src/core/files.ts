@@ -86,10 +86,16 @@ export const Image = function (): HTMLImageElement {
 } as unknown as new () => HTMLImageElement;
 
 const recent: string[][] = [];
+/** Lets a picture go at once. Closing the bitmap frees it now rather than whenever the browser gets round to it, which is
+ *  safe only here: a battle is painted on the last place's ground (world/painted.ts battleBg), never on an older one's. */
+async function letGo(path: string): Promise<void> {
+  const t = await textures.get(clean(path))?.catch(() => undefined), bitmap = t?.source?.resource as Partial<ImageBitmap> | undefined;
+  await Assets.unload(path); bitmap?.close?.();
+}
 /** Lee has come to a place that uses these pictures (its ground first): the last few places keep theirs, so a house and
  *  back is instant, and older ones let go. A big painting is about 45 MB once unpacked, and an Xbox can't hold them all. */
 export function cameTo(paths: string[], keep = 4): void {
   const at = recent.findIndex((p) => p[0] === paths[0]); if (at >= 0) recent.splice(at, 1);
   recent.push(paths);
-  while (recent.length > keep) { const old = recent.shift()!; for (const p of old) if (!recent.some((r) => r.includes(p))) void Assets.unload(p); }
+  while (recent.length > keep) { const old = recent.shift()!; for (const p of old) if (!recent.some((r) => r.includes(p))) void letGo(p); }
 }
