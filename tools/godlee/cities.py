@@ -127,7 +127,7 @@ COLD = ["Oh. It's you. We heard what you did.", "I've nothing to say to you toda
 class City:
     def __init__(C, G, id):
         C.G, C.id = G, id; C.S, C.actors, C.steps, C.cast = (G[k] for k in ("S", "actors", "steps", "cast"))
-        C.maps, C.rooms, C.roomart, C.doors, C.hats, C.quests, C.finds, C.folkids, C.froms, C.cold = {}, {}, {}, {}, [], [], [], [], [], 0
+        C.maps, C.rooms, C.roomart, C.doors, C.hats, C.quests, C.finds, C.folkids, C.froms, C.cold = {}, {}, {}, {}, [], [], [], [], [], 0; C.coldof, C.errands = {}, {}
 
     def place(C, id, name, land, region, cold=None): C.pid, C.name, C.landid, C.region, C.coldlines = id, name, land, region, cold or COLD
     def district(C, id, name, w=48, h=34, start=(1, 1), **kw): C.maps[id] = District(C, id, name, w, h, start, **kw); return C.maps[id]
@@ -216,7 +216,7 @@ class City:
     def person(C, id, m, x, y, look, name, talk, when=None, warm=False):
         """Someone who lives here. warm: they never turn cold when Lee marches on this land (animals, small children)."""
         aid = f"{C.pid}-{id}"; C.cast[aid] = name; m, x, y = C.at(m, x, y); t = C.lines(aid, talk)
-        if not warm: t = [C.G["iff"]({"flag": f"kd.broken.{C.landid}"}, [C.G["say"](aid, C.coldlines[C.cold % len(C.coldlines)])], t)]; C.cold += 1
+        if not warm: C.coldof[aid] = C.coldlines[C.cold % len(C.coldlines)]; C.cold += 1  # put round everything they say, quests and shops too, in write()
         a = C.G["actor"](aid, m, x, y, look, t, when, name); C.actors.append(a); C.folkids.append(aid); return a
 
     def thing(C, id, m, x, y, name, talk, look="glint", when=None):
@@ -261,6 +261,9 @@ class City:
         import critters; critters.SPOTS.append((m, backdrop, level, kinds, kit))
 
     # ---------------- quests ----------------
+    def errand(C, id, name, where, steps):
+        """A job given by somebody outside the city (written by hand, with the same quest.<id>.N and .end flags): listed on the Favours page."""
+        C.errands[id] = dict(name=name, where=where, steps=steps, city=True)
     def recruit(C, id, name, role, row, skills, job, look, arch, short=None):
         """Someone who can join the lighthouse as a quest's reward (company.py's words for row, skills, job, arch)."""
         import company
@@ -311,6 +314,8 @@ class City:
     # ---------------- the end ----------------
     def write(C):
         G = C.G; assert set(C.doors) == set(C.rooms), (C.pid, "doors without rooms, or rooms without doors", set(C.doors) ^ set(C.rooms))
+        for a in C.actors:  # after Lee has marched on this land: nobody trades, jokes or asks favours (warm ones apart)
+            if a["id"] in C.coldof: a["talk"] = [G["iff"]({"flag": f"kd.broken.{C.landid}"}, [G["say"](a["id"], C.coldof[a["id"]])], a["talk"])]
         for m in C.maps.values(): C.tidy(m); m.write()
         for rid, (mid, ex, h, _r) in C.rooms.items():
             dm, dx, dy = C.doors[rid]; C.way(dm, dx, dy, mid, ex, h - 2, "up"); C.way(mid, ex, h - 1, dm, dx, dy + 1, "down")
@@ -330,7 +335,8 @@ class City:
                 x, y = todo.pop()
                 if (x, y) in ok and (x, y) not in part: part.add((x, y)); todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
             ok -= part
-            if len(part) <= 3: [m.put(x, y, "x") for x, y in part]
+            if len(part) <= 3:
+                for x, y in part: m.put(x, y, "x"); m.covered.append([x, y]); m.items.append(dict(pic=f"made/box:{(x + y) % 3}", x=x, y=y, w=1, dy=.08))
 
     def check(C):
         """Every tile someone could stand on, every door, person and find can be walked to, with everybody standing in their place."""
@@ -372,6 +378,7 @@ def finish(G):
     p = os.path.join(DATA, "godlee", "favours.json"); d = json.load(open(p))
     for C in DONE:
         for q in C.quests: who, m = C.where[q["id"]]; d[q["id"]] = dict(name=who, where=json.load(open(os.path.join(MAPS, m + ".json")))["name"], steps=q["steps"], city=True)
+        d.update(C.errands)
     with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
 
 

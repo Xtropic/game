@@ -60,7 +60,8 @@ def cut(spec):
         red = ndi.gaussian_filter(red * np.clip((sat - .35) / .15, 0, 1), .8)[..., None]; rgb = rgb + (_hue(rgb, float(o["hue"])) - rgb) * red
     if "wall" in o: rgb = np.where(top & (name.startswith("cloudspire/cut_h") or name == "init/init_wide"), rgb, rgb * (1 - pale) + rgb * _hex(o["wall"]) / 235 * pale)
     if "slate" in o: r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; k = np.clip((sat - .45) / .15, 0, 1) * (r - b > 60) * ((np.arange(h) < h * .60)[:, None] | (r > 200) & (np.arange(h) < h * .82)[:, None]); k = ndi.gaussian_filter(k.astype(np.float32), .8)[..., None]; rgb = rgb * (1 - k) + rgb.max(-1, keepdims=True) * _hex(o["slate"]) / 200 * k  # orange roof tiles become slates of this colour
-    if "roof" in o and not name.startswith("gloam/"): rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
+    if name == "clanghammer/enginehall": yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; a[..., 3][ndi.binary_dilation((a[..., 2] - a[..., 0] > 10) & (yy > a.shape[0] * .6) & (xx < a.shape[1] * .16), iterations=2)] = 0  # a sliver of its old background
+    if "roof" in o and not name.startswith(("gloam/", "clanghammer/brickhouse", "greyford/farmhouse", "lighthouse/keeper")): rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
     return ImageOps.mirror(im) if o.get("flip") else im
@@ -565,21 +566,37 @@ def under(im, raw, city, A, PX, rock):
     return im
 
 
-def join(mid, ways, stairs=(), things=(), src=None):
+def trim(im, D, A, k):
+    """Takes the white rim off the houses of a finished painting: off each walk-behind front, and off the ground under it (im), which gets a dark, stony edge."""
+    a = np.asarray(im.convert("RGB")).astype(np.float32).copy(); r = np.random.default_rng(5); stone = np.array([84, 78, 74], np.float32) + ndi.gaussian_filter(r.standard_normal(a.shape[:2]), 2)[..., None] * 26
+    for f in json.load(open(D + "fronts.json")):
+        q = np.array(Image.open(D + f["f"]).convert("RGBA")); s = f["k"] * k; h, w = q.shape[:2]; X, Y = int((f["x"] + A) * k), int((f["y"] + A) * k); on = q[..., 3] > 100
+        near = on & (ndi.distance_transform_edt(np.pad(on, 1))[1:-1, 1:-1] < 16); white = near & (q[..., :3].min(-1) > 243); lab, n = ndi.label(white); touch = np.unique(lab[ndi.binary_dilation(~np.pad(on, 1), iterations=3)[1:-1, 1:-1] & white])
+        bad = ndi.binary_dilation(np.isin(lab, touch[touch > 0]), iterations=2) & near; q[..., 3][bad] = 0; Image.fromarray(q).save(D + f["f"], quality=90, method=4)
+        P = 12; m = np.asarray(Image.fromarray(np.pad((on & ~bad).astype(np.uint8) * 255, int(P / s))).resize((int(w * s) + 2 * P, int(h * s) + 2 * P))) > 128  # the house as it now is, on the ground
+        x0, y0 = max(0, X - P), max(0, Y - P); g = a[y0:Y - P + m.shape[0], x0:X - P + m.shape[1]]; m = m[y0 - (Y - P):, x0 - (X - P):][: g.shape[0], : g.shape[1]]
+        rim = ~m & (ndi.distance_transform_edt(~m) < 22) & (g.min(-1) > 168); rim = ndi.gaussian_filter(ndi.binary_dilation(rim, iterations=2).astype(np.float32) * ~m, .8)[..., None]; g[:] = g * (1 - rim) + stone[y0:y0 + g.shape[0], x0:x0 + g.shape[1]] * rim
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+
+
+def join(mid, ways, stairs=(), things=(), src=None, rims=False):
     """Paints new ways onto a finished painting, where a city joins an old town.
     ways: [(x0, y0, x1, y1)] in tiles, laid with the stones of the path at src (a box in tiles of that same painting);
     stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/god-lee-private/art/city-backup."""
     P = "public-godlee/painted"; e = json.load(open(f"{P}/index.json"))[mid]; f = f"{P}/{e['dir']}{e['ground']}"; keep = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")
     if not os.path.exists(keep): os.makedirs(os.path.dirname(keep), exist_ok=True); Image.open(f).save(keep, lossless=True)
     im = Image.open(keep).convert("RGBA"); A = e.get("apron", 0); k = im.width / (e["space"][0] / e["S"] + 2 * A); box = lambda b: tuple(int((v + A) * k) for v in b); r = np.random.default_rng(2)
+    if rims: im = trim(im, f"{P}/{e['dir']}", A, k)
     if ways:
         s = np.asarray(im.crop(box(src)).convert("RGB")); m = np.zeros((im.height, im.width), np.float32); tex = np.zeros((im.height, im.width, 3), np.float32)
         for b in ways:
-            x0, y0, x1, y1 = box(b); t = s if (y1 - y0 > x1 - x0) == (s.shape[0] > s.shape[1]) else np.rot90(s); t = np.asarray(Image.fromarray(t).resize((max(1, int(t.shape[1] * (y1 - y0) / t.shape[0])), y1 - y0) if x1 - x0 >= y1 - y0 else (x1 - x0, max(1, int(t.shape[0] * (x1 - x0) / t.shape[1])))))
-            t = np.concatenate([t, t[:, ::-1]], 1) if x1 - x0 >= y1 - y0 else np.concatenate([t, t[::-1]], 0); t = np.tile(t, ((y1 - y0) // t.shape[0] + 1, (x1 - x0) // t.shape[1] + 1, 1))[: y1 - y0, : x1 - x0]
-            m[y0:y1, x0:x1] = 1; tex[y0:y1, x0:x1] = t
-        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * .05); m = np.clip((m + wob / wob.std() * .10 - .5) * 6 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.2) * (tex.sum(-1) > 0)
-        im = Image.fromarray(np.clip(np.asarray(im.convert("RGB")) * (1 - m[..., None]) + tex * m[..., None], 0, 255).astype(np.uint8)).convert("RGBA")
+            x0, y0, x1, y1 = box(b); X0, Y0, X1, Y1 = x0, y0, x1, y1; x0, y0, x1, y1 = max(0, x0 - int(k)), max(0, y0 - int(k)), min(im.width, x1 + int(k)), min(im.height, y1 + int(k)); t = np.concatenate([s, s[:, ::-1]], 1); t = np.concatenate([t, t[::-1]], 0)  # at its own size, so its stones match the rest
+            t = np.tile(t, ((y1 - y0) // t.shape[0] + 1, (x1 - x0) // t.shape[1] + 1, 1))[: y1 - y0, : x1 - x0]
+            m[Y0:Y1, X0:X1] = 1; tex[y0:y1, x0:x1] = t  # stones a little past the edge, so it can wander
+        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * .05);         rock = np.asarray(im.convert("RGB")).astype(np.float32); m = np.clip((ndi.gaussian_filter(m, k * .10) + wob / wob.std() * .24 - .5) * 5 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.6) * (tex.sum(-1) > 0)
+        dark = ndi.gaussian_filter((ndi.gaussian_filter(rock, (k * .1, k * .1, 0)).mean(-1) < 100).astype(np.float32), k * .1)  # rock beside it: an inked edge and a shadow, as round the rest of the town
+        tex = tex * (1 - .45 * np.clip(dark * 1.6, 0, 1) * (1 - np.clip((m - .5) * 2, 0, 1)))[..., None]; ink = (np.clip(1 - np.abs(m - .5) * 2.6, 0, 1) * np.clip(dark * 2.2 - .3, 0, 1))[..., None]
+        im = Image.fromarray(np.clip((rock * (1 - m[..., None]) + tex * m[..., None]) * (1 - ink) + np.array([34, 28, 28]) * ink, 0, 255).astype(np.uint8)).convert("RGBA")
     d = ImageDraw.Draw(im, "RGBA")
     for b in stairs:
         x0, y0, x1, y1 = box(b); d.rectangle((x0 - 8, y0, x1 + 8, y1), fill=(84, 74, 66)); n = max(1, round((y1 - y0) / k * 4)); h = (y1 - y0) / n
