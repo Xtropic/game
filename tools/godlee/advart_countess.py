@@ -184,6 +184,16 @@ def ziprope(im, d, k, _="1"):  # a post, and a rope going away down to the beach
 def tingull(im, d, k, _="1"):  # a gull the size of a pony, in a biscuit tin
     [bar(im, (x, 2.5), (x, 2.05), .1, (240, 160, 110), k) for x in (1.3, 1.65)]; poly(im, [(1.9, 1.3), (2.55, 1.05), (2.45, 1.4), (1.95, 1.75)], (60, 64, 74), k); disc(im, 1.45, 1.55, .82, (250, 250, 248), k, .62, .82, 1.04); disc(im, 1.68, 1.5, .58, (176, 186, 198), k, .4); disc(im, .8, .95, .42, (250, 250, 248), k, .44, .85, 1.04)
     poly(im, [(.5, .95), (.02, 1.08), (.5, 1.2)], (246, 190, 60), k); disc(im, .68, .92, .075, (40, 34, 40), k); bar(im, (.54, .78), (.82, .84), .05, (60, 50, 54), k); poly(im, [(.34, .12), (1.24, .12), (1.28, .72), (.3, .72)], (206, 82, 66), k); poly(im, [(.3, .36), (1.27, .36), (1.27, .54), (.3, .54)], CREAM, k, .9, 1.05, 2); disc(im, .79, .14, .46, (222, 226, 234), k, .1)
+@thing(3.4, 1.7)
+def lifeboat(im, d, k, _="1"):  # a little rowing boat on its chocks, with a blanket folded in it
+    [poly(im, [(x, 1.25), (x + .5, 1.25), (x + .6, 1.65), (x - .1, 1.65)], DARK, k) for x in (.75, 2.1)]; disc(im, 1.7, .62, 1.55, (120, 78, 50), k, .36); poly(im, [(1.1, .42), (2.2, .42), (2.3, .82), (1.0, .82)], (92, 144, 190), k, .9, 1.1, 3); poly(im, [(1.05, .6), (2.25, .6), (2.27, .7), (1.03, .7)], (250, 240, 220), k, .95, 1.05, 1)
+    L = [(1.7 - 1.62 * math.cos(t), .62 + .34 * math.sin(t)) for t in np.linspace(0, math.pi, 17)]; poly(im, L + [(2.9, 1.2), (2.3, 1.42), (1.1, 1.42), (.5, 1.2)], (250, 244, 228), k, .72, 1.05); rope(im, [(x, y + .1) for x, y in L], k, .12, (206, 82, 66))
+@thing(1.2, 1.5)
+def worldsign(im, d, k, _="1"): bar(im, (.6, 1.45), (.6, .8), .12, GOLD, k); box(im, .04, .06, 1.16, .9, CREAM, k, .06, .92, 1.04); disc(im, .6, .4, .22, (86, 164, 206), k); [poly(im, P, (122, 186, 92), k, .9, 1.1, 1) for P in ([(.46, .34), (.56, .26), (.62, .38), (.52, .46)], [(.62, .46), (.72, .4), (.74, .52), (.66, .56)])]; [bar(im, (.2, y), (1.0, y), .035, (120, 60, 60), k) for y in (.7, .78)]
+@thing(7, 1.3)
+def lamps(im, d, k, _="1"):  # a string of little glass lamps, all lit
+    dip = lambda x: .12 + .34 * abs(math.sin(x / 7 * math.pi * 2)); rope(im, [(x, dip(x)) for x in np.linspace(.05, 6.95, 40)], k, .045, GOLD)
+    for i in range(12): x = .4 + i * .564; y = dip(x) + .22; c = ((255, 214, 110), (255, 150, 130), (150, 214, 250), (190, 240, 150))[i % 4]; glow(im, x, y + .05, .42, c, k, 150); disc(im, x, y, .13, c, k, .16, .95, 1.1)
 @thing(9, 14)
 def mast(im, d, k, _="1"):
     bar(im, (4.5, 13.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 13.65 * k, 5.4 * k, 13.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))

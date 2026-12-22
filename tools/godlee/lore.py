@@ -84,6 +84,8 @@ PERSONALITIES = {
 }
 
 NAMED = {  # what happened in the story, from the player's side (tools/godlee/part2.py ... part10.py)
+    "gl-bootle": "Bosun Bootle waited eleven years on a beach for one knock at a door. When it came, he marched forty crabs aboard the Groaning Countess, very nearly in step, and then asked Lee if the lighthouse needed a bosun.",
+    "gl-flicker": "Flicker was asleep in an old lamp, deep in the Hurtlestone Mine. It landed on the end of Lee's nose, folded its wings, and has gone wherever he goes ever since.",
     "gl-starter": "Wren the creature-keeper gave this critter to Lee in the creature garden, on the day he chose which kind of creature he'd understand best.",
     "gl-puffwing": "Puff was one of three cross puffwings on the sky trail. After the fight it stayed on a branch, looked at Lee with its head on one side, and hopped onto his cap for half a bun. It has been riding there ever since.",
     "gl-crab": "Pinch came out of the shell-crab scuffle at Tidewhistle and decided Lee was worth following. It still pinches, but only people it likes.",

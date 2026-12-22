@@ -50625,7 +50625,7 @@
         {
          "goto": {
           "map": "gl-gc-lagoon",
-          "x": 24,
+          "x": 28,
           "y": 18,
           "facing": "down"
          }
@@ -52503,11 +52503,46 @@
                 },
                 {
                  "say": "",
-                 "text": "Clunk. The globe drops into its hollow. All round the ballroom a hundred little glass lamps light up, and at the far end a pair of golden doors swings open."
+                 "text": "Clunk. The globe drops into its hollow."
+                },
+                {
+                 "look": {
+                  "x": 27,
+                  "y": 9,
+                  "stay": true,
+                  "secs": 1.2
+                 }
+                },
+                {
+                 "set": {
+                  "countess.lit": true
+                 }
+                },
+                {
+                 "sfx": "ding"
+                },
+                {
+                 "say": "",
+                 "text": "And all round the ballroom, a hundred little glass lamps light up, one after another."
+                },
+                {
+                 "look": {
+                  "x": 13,
+                  "y": 15,
+                  "stay": true,
+                  "secs": 1.4
+                 }
+                },
+                {
+                 "sfx": "clank"
+                },
+                {
+                 "say": "",
+                 "text": "And at the far end, a pair of golden doors swings open."
                 },
                 {
                  "say": "rhea",
-                 "text": "\"Home!\""
+                 "text": "\"HOME!\""
                 }
                ],
                "else": [
@@ -53067,11 +53102,46 @@
                 },
                 {
                  "say": "",
-                 "text": "Clunk. The globe drops into its hollow. All round the ballroom a hundred little glass lamps light up, and at the far end a pair of golden doors swings open."
+                 "text": "Clunk. The globe drops into its hollow."
+                },
+                {
+                 "look": {
+                  "x": 27,
+                  "y": 9,
+                  "stay": true,
+                  "secs": 1.2
+                 }
+                },
+                {
+                 "set": {
+                  "countess.lit": true
+                 }
+                },
+                {
+                 "sfx": "ding"
+                },
+                {
+                 "say": "",
+                 "text": "And all round the ballroom, a hundred little glass lamps light up, one after another."
+                },
+                {
+                 "look": {
+                  "x": 13,
+                  "y": 15,
+                  "stay": true,
+                  "secs": 1.4
+                 }
+                },
+                {
+                 "sfx": "clank"
+                },
+                {
+                 "say": "",
+                 "text": "And at the far end, a pair of golden doors swings open."
                 },
                 {
                  "say": "rhea",
-                 "text": "\"Home!\""
+                 "text": "\"HOME!\""
                 }
                ],
                "else": [
@@ -53310,6 +53380,228 @@
           },
           {
            "toast": "Creeeak... groan. She leans to the LEFT!"
+          },
+          {
+           "if": {
+            "flag": "countess.home"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "countess.done"
+             },
+             "then": [
+              {
+               "toast": "The whole party slides to the LEFT! Nobody spills a drop."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "atLeast": {
+               "countess.globe": 3
+              }
+             },
+             "then": [
+              {
+               "toast": "The globe rocks in its groove... and stays where it is."
+              },
+              {
+               "look": {
+                "x": 20,
+                "y": 18,
+                "stay": true,
+                "secs": 1.5
+               }
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "countess.globe": 2
+                }
+               },
+               "then": [
+                {
+                 "ride": {
+                  "who": "countess-globe2",
+                  "path": [
+                   [
+                    28,
+                    14
+                   ],
+                   [
+                    27,
+                    14
+                   ],
+                   [
+                    26,
+                    14
+                   ],
+                   [
+                    25,
+                    14
+                   ],
+                   [
+                    24,
+                    14
+                   ],
+                   [
+                    23,
+                    14
+                   ],
+                   [
+                    22,
+                    14
+                   ],
+                   [
+                    21,
+                    14
+                   ],
+                   [
+                    20,
+                    14
+                   ],
+                   [
+                    20,
+                    15
+                   ],
+                   [
+                    20,
+                    16
+                   ],
+                   [
+                    20,
+                    17
+                   ],
+                   [
+                    20,
+                    18
+                   ]
+                  ],
+                  "solo": true,
+                  "turn": true
+                 }
+                },
+                {
+                 "set": {
+                  "countess.globe": 3
+                 }
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "countess.globe": 1
+                  }
+                 },
+                 "then": [
+                  {
+                   "ride": {
+                    "who": "countess-globe1",
+                    "path": [
+                     [
+                      36,
+                      10
+                     ],
+                     [
+                      35,
+                      10
+                     ],
+                     [
+                      34,
+                      10
+                     ],
+                     [
+                      33,
+                      10
+                     ],
+                     [
+                      32,
+                      10
+                     ],
+                     [
+                      31,
+                      10
+                     ],
+                     [
+                      30,
+                      10
+                     ],
+                     [
+                      29,
+                      10
+                     ],
+                     [
+                      28,
+                      10
+                     ],
+                     [
+                      27,
+                      10
+                     ],
+                     [
+                      26,
+                      10
+                     ],
+                     [
+                      25,
+                      10
+                     ],
+                     [
+                      24,
+                      10
+                     ],
+                     [
+                      23,
+                      10
+                     ],
+                     [
+                      22,
+                      10
+                     ],
+                     [
+                      21,
+                      10
+                     ],
+                     [
+                      20,
+                      10
+                     ]
+                    ],
+                    "solo": true,
+                    "turn": true
+                   }
+                  },
+                  {
+                   "set": {
+                    "countess.globe": 0
+                   }
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "The globe rocks in its groove... and stays where it is."
+                  },
+                  {
+                   "look": {
+                    "x": 20,
+                    "y": 10,
+                    "stay": true,
+                    "secs": 1.5
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
           }
          ]
         },
@@ -53326,6 +53618,218 @@
           },
           {
            "toast": "Creak. She comes up LEVEL."
+          },
+          {
+           "if": {
+            "flag": "countess.home"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "countess.done"
+             },
+             "then": [
+              {
+               "toast": "The whole party stands up straight. \"Again!\""
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "atLeast": {
+               "countess.globe": 3
+              }
+             },
+             "then": [
+              {
+               "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+              },
+              {
+               "ride": {
+                "who": "countess-globe3",
+                "path": [
+                 [
+                  20,
+                  18
+                 ],
+                 [
+                  20,
+                  17
+                 ],
+                 [
+                  20,
+                  16
+                 ],
+                 [
+                  20,
+                  15
+                 ],
+                 [
+                  20,
+                  14
+                 ],
+                 [
+                  21,
+                  14
+                 ],
+                 [
+                  22,
+                  14
+                 ],
+                 [
+                  23,
+                  14
+                 ],
+                 [
+                  24,
+                  14
+                 ],
+                 [
+                  25,
+                  14
+                 ],
+                 [
+                  26,
+                  14
+                 ],
+                 [
+                  27,
+                  14
+                 ],
+                 [
+                  28,
+                  14
+                 ]
+                ],
+                "solo": true,
+                "turn": true
+               }
+              },
+              {
+               "set": {
+                "countess.globe": 2
+               }
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "countess.globe": 2
+                }
+               },
+               "then": [
+                {
+                 "toast": "The globe rocks in its groove... and stays where it is."
+                },
+                {
+                 "look": {
+                  "x": 28,
+                  "y": 14,
+                  "stay": true,
+                  "secs": 1.5
+                 }
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "countess.globe": 1
+                  }
+                 },
+                 "then": [
+                  {
+                   "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+                  },
+                  {
+                   "ride": {
+                    "who": "countess-globe1",
+                    "path": [
+                     [
+                      36,
+                      10
+                     ],
+                     [
+                      36,
+                      11
+                     ],
+                     [
+                      36,
+                      12
+                     ],
+                     [
+                      36,
+                      13
+                     ],
+                     [
+                      36,
+                      14
+                     ],
+                     [
+                      35,
+                      14
+                     ],
+                     [
+                      34,
+                      14
+                     ],
+                     [
+                      33,
+                      14
+                     ],
+                     [
+                      32,
+                      14
+                     ],
+                     [
+                      31,
+                      14
+                     ],
+                     [
+                      30,
+                      14
+                     ],
+                     [
+                      29,
+                      14
+                     ],
+                     [
+                      28,
+                      14
+                     ]
+                    ],
+                    "solo": true,
+                    "turn": true
+                   }
+                  },
+                  {
+                   "set": {
+                    "countess.globe": 2
+                   }
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "The globe rocks in its groove... and stays where it is."
+                  },
+                  {
+                   "look": {
+                    "x": 20,
+                    "y": 10,
+                    "stay": true,
+                    "secs": 1.5
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
           }
          ]
         },
@@ -53360,6 +53864,228 @@
             },
             {
              "toast": "Creeeak... groan. She leans to the LEFT!"
+            },
+            {
+             "if": {
+              "flag": "countess.home"
+             },
+             "then": [
+              {
+               "if": {
+                "flag": "countess.done"
+               },
+               "then": [
+                {
+                 "toast": "The whole party slides to the LEFT! Nobody spills a drop."
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "countess.globe": 3
+                }
+               },
+               "then": [
+                {
+                 "toast": "The globe rocks in its groove... and stays where it is."
+                },
+                {
+                 "look": {
+                  "x": 20,
+                  "y": 18,
+                  "stay": true,
+                  "secs": 1.5
+                 }
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "countess.globe": 2
+                  }
+                 },
+                 "then": [
+                  {
+                   "ride": {
+                    "who": "countess-globe2",
+                    "path": [
+                     [
+                      28,
+                      14
+                     ],
+                     [
+                      27,
+                      14
+                     ],
+                     [
+                      26,
+                      14
+                     ],
+                     [
+                      25,
+                      14
+                     ],
+                     [
+                      24,
+                      14
+                     ],
+                     [
+                      23,
+                      14
+                     ],
+                     [
+                      22,
+                      14
+                     ],
+                     [
+                      21,
+                      14
+                     ],
+                     [
+                      20,
+                      14
+                     ],
+                     [
+                      20,
+                      15
+                     ],
+                     [
+                      20,
+                      16
+                     ],
+                     [
+                      20,
+                      17
+                     ],
+                     [
+                      20,
+                      18
+                     ]
+                    ],
+                    "solo": true,
+                    "turn": true
+                   }
+                  },
+                  {
+                   "set": {
+                    "countess.globe": 3
+                   }
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "countess.globe": 1
+                    }
+                   },
+                   "then": [
+                    {
+                     "ride": {
+                      "who": "countess-globe1",
+                      "path": [
+                       [
+                        36,
+                        10
+                       ],
+                       [
+                        35,
+                        10
+                       ],
+                       [
+                        34,
+                        10
+                       ],
+                       [
+                        33,
+                        10
+                       ],
+                       [
+                        32,
+                        10
+                       ],
+                       [
+                        31,
+                        10
+                       ],
+                       [
+                        30,
+                        10
+                       ],
+                       [
+                        29,
+                        10
+                       ],
+                       [
+                        28,
+                        10
+                       ],
+                       [
+                        27,
+                        10
+                       ],
+                       [
+                        26,
+                        10
+                       ],
+                       [
+                        25,
+                        10
+                       ],
+                       [
+                        24,
+                        10
+                       ],
+                       [
+                        23,
+                        10
+                       ],
+                       [
+                        22,
+                        10
+                       ],
+                       [
+                        21,
+                        10
+                       ],
+                       [
+                        20,
+                        10
+                       ]
+                      ],
+                      "solo": true,
+                      "turn": true
+                     }
+                    },
+                    {
+                     "set": {
+                      "countess.globe": 0
+                     }
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "The globe rocks in its groove... and stays where it is."
+                    },
+                    {
+                     "look": {
+                      "x": 20,
+                      "y": 10,
+                      "stay": true,
+                      "secs": 1.5
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
             }
            ]
           },
@@ -53376,6 +54102,350 @@
             },
             {
              "toast": "Groan... creeeak. She leans to the RIGHT!"
+            },
+            {
+             "if": {
+              "flag": "countess.home"
+             },
+             "then": [
+              {
+               "if": {
+                "flag": "countess.done"
+               },
+               "then": [
+                {
+                 "toast": "The whole party slides to the RIGHT! Somebody cheers."
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "countess.globe": 3
+                }
+               },
+               "then": [
+                {
+                 "ride": {
+                  "who": "countess-globe3",
+                  "path": [
+                   [
+                    20,
+                    18
+                   ],
+                   [
+                    21,
+                    18
+                   ],
+                   [
+                    22,
+                    18
+                   ],
+                   [
+                    23,
+                    18
+                   ],
+                   [
+                    24,
+                    18
+                   ],
+                   [
+                    25,
+                    18
+                   ],
+                   [
+                    26,
+                    18
+                   ],
+                   [
+                    27,
+                    18
+                   ],
+                   [
+                    28,
+                    18
+                   ],
+                   [
+                    29,
+                    18
+                   ],
+                   [
+                    30,
+                    18
+                   ],
+                   [
+                    31,
+                    18
+                   ],
+                   [
+                    32,
+                    18
+                   ],
+                   [
+                    33,
+                    18
+                   ],
+                   [
+                    34,
+                    18
+                   ],
+                   [
+                    35,
+                    18
+                   ],
+                   [
+                    36,
+                    18
+                   ]
+                  ],
+                  "solo": true,
+                  "turn": true
+                 }
+                },
+                {
+                 "set": {
+                  "countess.globe": 4
+                 }
+                },
+                {
+                 "set": {
+                  "countess.home": true
+                 }
+                },
+                {
+                 "sfx": "ding"
+                },
+                {
+                 "say": "",
+                 "text": "Clunk. The globe drops into its hollow."
+                },
+                {
+                 "look": {
+                  "x": 27,
+                  "y": 9,
+                  "stay": true,
+                  "secs": 1.2
+                 }
+                },
+                {
+                 "set": {
+                  "countess.lit": true
+                 }
+                },
+                {
+                 "sfx": "ding"
+                },
+                {
+                 "say": "",
+                 "text": "And all round the ballroom, a hundred little glass lamps light up, one after another."
+                },
+                {
+                 "look": {
+                  "x": 13,
+                  "y": 15,
+                  "stay": true,
+                  "secs": 1.4
+                 }
+                },
+                {
+                 "sfx": "clank"
+                },
+                {
+                 "say": "",
+                 "text": "And at the far end, a pair of golden doors swings open."
+                },
+                {
+                 "say": "rhea",
+                 "text": "\"HOME!\""
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "countess.globe": 2
+                  }
+                 },
+                 "then": [
+                  {
+                   "ride": {
+                    "who": "countess-globe2",
+                    "path": [
+                     [
+                      28,
+                      14
+                     ],
+                     [
+                      29,
+                      14
+                     ],
+                     [
+                      30,
+                      14
+                     ],
+                     [
+                      31,
+                      14
+                     ],
+                     [
+                      32,
+                      14
+                     ],
+                     [
+                      33,
+                      14
+                     ],
+                     [
+                      34,
+                      14
+                     ],
+                     [
+                      35,
+                      14
+                     ],
+                     [
+                      36,
+                      14
+                     ],
+                     [
+                      36,
+                      13
+                     ],
+                     [
+                      36,
+                      12
+                     ],
+                     [
+                      36,
+                      11
+                     ],
+                     [
+                      36,
+                      10
+                     ]
+                    ],
+                    "solo": true,
+                    "turn": true
+                   }
+                  },
+                  {
+                   "set": {
+                    "countess.globe": 1
+                   }
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "countess.globe": 1
+                    }
+                   },
+                   "then": [
+                    {
+                     "toast": "The globe rocks in its groove... and stays where it is."
+                    },
+                    {
+                     "look": {
+                      "x": 36,
+                      "y": 10,
+                      "stay": true,
+                      "secs": 1.5
+                     }
+                    }
+                   ],
+                   "else": [
+                    {
+                     "ride": {
+                      "who": "countess-globe0",
+                      "path": [
+                       [
+                        20,
+                        10
+                       ],
+                       [
+                        21,
+                        10
+                       ],
+                       [
+                        22,
+                        10
+                       ],
+                       [
+                        23,
+                        10
+                       ],
+                       [
+                        24,
+                        10
+                       ],
+                       [
+                        25,
+                        10
+                       ],
+                       [
+                        26,
+                        10
+                       ],
+                       [
+                        27,
+                        10
+                       ],
+                       [
+                        28,
+                        10
+                       ],
+                       [
+                        29,
+                        10
+                       ],
+                       [
+                        30,
+                        10
+                       ],
+                       [
+                        31,
+                        10
+                       ],
+                       [
+                        32,
+                        10
+                       ],
+                       [
+                        33,
+                        10
+                       ],
+                       [
+                        34,
+                        10
+                       ],
+                       [
+                        35,
+                        10
+                       ],
+                       [
+                        36,
+                        10
+                       ]
+                      ],
+                      "solo": true,
+                      "turn": true
+                     }
+                    },
+                    {
+                     "set": {
+                      "countess.globe": 1
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
             }
            ]
           },
@@ -53403,6 +54473,218 @@
             },
             {
              "toast": "Creak. She comes up LEVEL."
+            },
+            {
+             "if": {
+              "flag": "countess.home"
+             },
+             "then": [
+              {
+               "if": {
+                "flag": "countess.done"
+               },
+               "then": [
+                {
+                 "toast": "The whole party stands up straight. \"Again!\""
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "countess.globe": 3
+                }
+               },
+               "then": [
+                {
+                 "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+                },
+                {
+                 "ride": {
+                  "who": "countess-globe3",
+                  "path": [
+                   [
+                    20,
+                    18
+                   ],
+                   [
+                    20,
+                    17
+                   ],
+                   [
+                    20,
+                    16
+                   ],
+                   [
+                    20,
+                    15
+                   ],
+                   [
+                    20,
+                    14
+                   ],
+                   [
+                    21,
+                    14
+                   ],
+                   [
+                    22,
+                    14
+                   ],
+                   [
+                    23,
+                    14
+                   ],
+                   [
+                    24,
+                    14
+                   ],
+                   [
+                    25,
+                    14
+                   ],
+                   [
+                    26,
+                    14
+                   ],
+                   [
+                    27,
+                    14
+                   ],
+                   [
+                    28,
+                    14
+                   ]
+                  ],
+                  "solo": true,
+                  "turn": true
+                 }
+                },
+                {
+                 "set": {
+                  "countess.globe": 2
+                 }
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "countess.globe": 2
+                  }
+                 },
+                 "then": [
+                  {
+                   "toast": "The globe rocks in its groove... and stays where it is."
+                  },
+                  {
+                   "look": {
+                    "x": 28,
+                    "y": 14,
+                    "stay": true,
+                    "secs": 1.5
+                   }
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "countess.globe": 1
+                    }
+                   },
+                   "then": [
+                    {
+                     "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+                    },
+                    {
+                     "ride": {
+                      "who": "countess-globe1",
+                      "path": [
+                       [
+                        36,
+                        10
+                       ],
+                       [
+                        36,
+                        11
+                       ],
+                       [
+                        36,
+                        12
+                       ],
+                       [
+                        36,
+                        13
+                       ],
+                       [
+                        36,
+                        14
+                       ],
+                       [
+                        35,
+                        14
+                       ],
+                       [
+                        34,
+                        14
+                       ],
+                       [
+                        33,
+                        14
+                       ],
+                       [
+                        32,
+                        14
+                       ],
+                       [
+                        31,
+                        14
+                       ],
+                       [
+                        30,
+                        14
+                       ],
+                       [
+                        29,
+                        14
+                       ],
+                       [
+                        28,
+                        14
+                       ]
+                      ],
+                      "solo": true,
+                      "turn": true
+                     }
+                    },
+                    {
+                     "set": {
+                      "countess.globe": 2
+                     }
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "The globe rocks in its groove... and stays where it is."
+                    },
+                    {
+                     "look": {
+                      "x": 20,
+                      "y": 10,
+                      "stay": true,
+                      "secs": 1.5
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
             }
            ]
           },
@@ -53419,6 +54701,350 @@
             },
             {
              "toast": "Groan... creeeak. She leans to the RIGHT!"
+            },
+            {
+             "if": {
+              "flag": "countess.home"
+             },
+             "then": [
+              {
+               "if": {
+                "flag": "countess.done"
+               },
+               "then": [
+                {
+                 "toast": "The whole party slides to the RIGHT! Somebody cheers."
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "countess.globe": 3
+                }
+               },
+               "then": [
+                {
+                 "ride": {
+                  "who": "countess-globe3",
+                  "path": [
+                   [
+                    20,
+                    18
+                   ],
+                   [
+                    21,
+                    18
+                   ],
+                   [
+                    22,
+                    18
+                   ],
+                   [
+                    23,
+                    18
+                   ],
+                   [
+                    24,
+                    18
+                   ],
+                   [
+                    25,
+                    18
+                   ],
+                   [
+                    26,
+                    18
+                   ],
+                   [
+                    27,
+                    18
+                   ],
+                   [
+                    28,
+                    18
+                   ],
+                   [
+                    29,
+                    18
+                   ],
+                   [
+                    30,
+                    18
+                   ],
+                   [
+                    31,
+                    18
+                   ],
+                   [
+                    32,
+                    18
+                   ],
+                   [
+                    33,
+                    18
+                   ],
+                   [
+                    34,
+                    18
+                   ],
+                   [
+                    35,
+                    18
+                   ],
+                   [
+                    36,
+                    18
+                   ]
+                  ],
+                  "solo": true,
+                  "turn": true
+                 }
+                },
+                {
+                 "set": {
+                  "countess.globe": 4
+                 }
+                },
+                {
+                 "set": {
+                  "countess.home": true
+                 }
+                },
+                {
+                 "sfx": "ding"
+                },
+                {
+                 "say": "",
+                 "text": "Clunk. The globe drops into its hollow."
+                },
+                {
+                 "look": {
+                  "x": 27,
+                  "y": 9,
+                  "stay": true,
+                  "secs": 1.2
+                 }
+                },
+                {
+                 "set": {
+                  "countess.lit": true
+                 }
+                },
+                {
+                 "sfx": "ding"
+                },
+                {
+                 "say": "",
+                 "text": "And all round the ballroom, a hundred little glass lamps light up, one after another."
+                },
+                {
+                 "look": {
+                  "x": 13,
+                  "y": 15,
+                  "stay": true,
+                  "secs": 1.4
+                 }
+                },
+                {
+                 "sfx": "clank"
+                },
+                {
+                 "say": "",
+                 "text": "And at the far end, a pair of golden doors swings open."
+                },
+                {
+                 "say": "rhea",
+                 "text": "\"HOME!\""
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "countess.globe": 2
+                  }
+                 },
+                 "then": [
+                  {
+                   "ride": {
+                    "who": "countess-globe2",
+                    "path": [
+                     [
+                      28,
+                      14
+                     ],
+                     [
+                      29,
+                      14
+                     ],
+                     [
+                      30,
+                      14
+                     ],
+                     [
+                      31,
+                      14
+                     ],
+                     [
+                      32,
+                      14
+                     ],
+                     [
+                      33,
+                      14
+                     ],
+                     [
+                      34,
+                      14
+                     ],
+                     [
+                      35,
+                      14
+                     ],
+                     [
+                      36,
+                      14
+                     ],
+                     [
+                      36,
+                      13
+                     ],
+                     [
+                      36,
+                      12
+                     ],
+                     [
+                      36,
+                      11
+                     ],
+                     [
+                      36,
+                      10
+                     ]
+                    ],
+                    "solo": true,
+                    "turn": true
+                   }
+                  },
+                  {
+                   "set": {
+                    "countess.globe": 1
+                   }
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "countess.globe": 1
+                    }
+                   },
+                   "then": [
+                    {
+                     "toast": "The globe rocks in its groove... and stays where it is."
+                    },
+                    {
+                     "look": {
+                      "x": 36,
+                      "y": 10,
+                      "stay": true,
+                      "secs": 1.5
+                     }
+                    }
+                   ],
+                   "else": [
+                    {
+                     "ride": {
+                      "who": "countess-globe0",
+                      "path": [
+                       [
+                        20,
+                        10
+                       ],
+                       [
+                        21,
+                        10
+                       ],
+                       [
+                        22,
+                        10
+                       ],
+                       [
+                        23,
+                        10
+                       ],
+                       [
+                        24,
+                        10
+                       ],
+                       [
+                        25,
+                        10
+                       ],
+                       [
+                        26,
+                        10
+                       ],
+                       [
+                        27,
+                        10
+                       ],
+                       [
+                        28,
+                        10
+                       ],
+                       [
+                        29,
+                        10
+                       ],
+                       [
+                        30,
+                        10
+                       ],
+                       [
+                        31,
+                        10
+                       ],
+                       [
+                        32,
+                        10
+                       ],
+                       [
+                        33,
+                        10
+                       ],
+                       [
+                        34,
+                        10
+                       ],
+                       [
+                        35,
+                        10
+                       ],
+                       [
+                        36,
+                        10
+                       ]
+                      ],
+                      "solo": true,
+                      "turn": true
+                     }
+                    },
+                    {
+                     "set": {
+                      "countess.globe": 1
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
             }
            ]
           },
@@ -53449,7 +55075,7 @@
     },
     {
      "say": "",
-     "text": "Forty tiny stools stand round it, in order of size. Lee presses one key. Plink."
+     "text": "Four tiny stools stand in front of it, in order of size, and thirty-six cushions are piled up behind. Lee presses one key. Plink."
     },
     {
      "say": "",
@@ -54057,7 +55683,7 @@
         {
          "goto": {
           "map": "gl-gc-lagoon",
-          "x": 24,
+          "x": 28,
           "y": 18,
           "facing": "down"
          }
@@ -76644,7 +78270,7 @@
      }
     },
     {
-     "toast": "Found: The Weighmaster's needle. Menu > Party: give it to someone to wear."
+     "toast": "Found: The Weighmaster's needle. Menu > Gear: wear it as a lucky charm."
     },
     {
      "pay": -35,
@@ -138883,7 +140509,7 @@
     }
    },
    {
-    "toast": "Found: Silver bosun's call. Menu > Party: give it to someone to wear."
+    "toast": "Found: Silver bosun's call. Menu > Gear: wear it as a lucky charm."
    },
    {
     "pay": -40,
