@@ -254,7 +254,7 @@
   "tidewhistle-tuner": "Bellamy Brine, bell-tuner",
   "tidewhistle-eel": "Marlow, who is watching the sea",
   "tidewhistle-diver": "Coral, a diver",
-  "tidewhistle-netkid": "A boy with a fishing net",
+  "tidewhistle-netkid": "A girl with a fishing net",
   "tidewhistle-oldgran": "Granny Kelp",
   "tidewhistle-captain": "Captain Nod",
   "tidewhistle-crab": "A very small crab",
@@ -273,9 +273,11 @@
   "tidewhistle-stars": "Pia, who watches the stars",
   "tidewhistle-limpetman": "Dr Whelk, who studies very small things",
   "tidewhistle-potter": "Clay Dabber",
+  "tidewhistle-harbour": "Harbourmistress Doldrum",
+  "tidewhistle-dryfeet": "A Tidewhistler with dry feet",
+  "tidewhistle-pointer": "A man with sandy boots",
   "q-twbells-1a-find": "Something jingling",
   "q-twbells-2-find": "Three empty hooks",
-  "q-twbells-3-find": "Three bell ropes",
   "limpet": "Limpet",
   "q-twpost-2-find": "The last parcel",
   "tashi": "Champion Tashi",
@@ -476,18 +478,6 @@
    "gl-puddlebrook?glFlourAsked": [
     16,
     16
-   ],
-   "gl-hg-haggle": [
-    46,
-    15
-   ],
-   "gl-hg-wharf": [
-    14,
-    1
-   ],
-   "gl-brookside": [
-    32,
-    8
    ]
   },
   "g9": {
@@ -498,18 +488,6 @@
    "gl-puddlebrook": [
     16,
     12
-   ],
-   "gl-hg-haggle": [
-    46,
-    15
-   ],
-   "gl-hg-wharf": [
-    14,
-    1
-   ],
-   "gl-brookside": [
-    32,
-    8
    ]
   },
   "g12": {
@@ -14809,6 +14787,87 @@
      ],
      "else": [
       {
+       "if": {
+        "stage": [
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g70",
+         "g71",
+         "g72"
+        ]
+       },
+       "then": [
+        {
+         "say": "higglebridge-mayor",
+         "text": "\"We had a town meeting about the grey ships. Everybody was frightened. So everybody brought cake. There was a LOT of cake.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107"
+        ]
+       },
+       "then": [
+        {
+         "say": "higglebridge-mayor",
+         "text": "\"I've written to the lighthouse. I said: how much help do you want? And whatever you say, we'll offer more.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "higglebridge-mayor",
+         "text": "\"It's over! I was going to make a speech. Then I thought, no. I'll just ring the bell.\""
+        }
+       ],
+       "else": []
+      },
+      {
        "say": "higglebridge-mayor",
        "text": "\"Welcome to Higglebridge, the only town in Haloria that haggles BACKWARDS!\""
       },
@@ -14908,6 +14967,27 @@
         {
          "say": "",
          "text": "\"LUNCH!\" shouts somebody. And the whole town runs."
+        },
+        {
+         "say": "higglebridge-bargee",
+         "text": "\"Is that the RIGHT time? Then I can catch the tide! Biscuit! Up! We're taking Mrs Crumb her flour!\""
+        },
+        {
+         "say": "",
+         "text": "Down at the quay the carters come out from behind their carts. One picks up a sack. Then they all do."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Everybody gave a bit more than they had to. That's how it got mended.\""
+        },
+        {
+         "say": "higglebridge-bargee",
+         "text": "\"And I'll tell you what, Lee. If that lighthouse lamp is ever lit for help, I'll come. Biscuit too. With a full boat.\""
+        },
+        {
+         "set": {
+          "higglebridge.done": true
+         }
         },
         {
          "say": "higglebridge-tuppence",
@@ -16786,6 +16866,135 @@
        ],
        "else": [
         {
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103",
+           "g104",
+           "g105",
+           "g106",
+           "g107"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-bargee",
+           "text": "\"It's very quiet on the river. Biscuit keeps looking up at the sky.\""
+          }
+         ],
+         "else": []
+        },
+        {
+         "if": {
+          "stage": [
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-bargee",
+           "text": "\"No grey ships! The carters are all back out, singing. I wish they'd stop singing.\""
+          }
+         ],
+         "else": []
+        },
+        {
+         "if": {
+          "flag": "quest.hgswap.end"
+         },
+         "then": [
+          {
+           "say": "higglebridge-bargee",
+           "text": "\"Mrs Crumb's flour got there! She sent me back a bun as big as my head. Biscuit ate it. And the bag.\""
+          },
+          {
+           "say": "higglebridge-bargee",
+           "text": "\"I meant it, Lee. If that lamp's ever lit for help, we'll come up the river.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "stage": [
+             "g30",
+             "g31",
+             "g32",
+             "g33",
+             "g34",
+             "g35",
+             "g36",
+             "g37",
+             "g38",
+             "g39"
+            ]
+           },
+           "then": [
+            {
+             "say": "higglebridge-bargee",
+             "text": "\"See those sacks? That's Mrs Crumb's flour. It should have gone ages ago. But a grey ship came over the road, and the carters all hid.\""
+            },
+            {
+             "say": "higglebridge-bargee",
+             "text": "\"I'd take it by river. But nobody can tell me when the tide turns. The town clock's wrong!\""
+            }
+           ],
+           "else": []
+          },
+          {
+           "if": {
+            "stage": [
+             "g40",
+             "g41",
+             "g42",
+             "g43",
+             "g44",
+             "g45",
+             "g46",
+             "g47",
+             "g48",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g56",
+             "g57",
+             "g58",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g63",
+             "g64",
+             "g65",
+             "g66",
+             "g67",
+             "g68",
+             "g69",
+             "g70",
+             "g71",
+             "g72"
+            ]
+           },
+           "then": [
+            {
+             "say": "higglebridge-bargee",
+             "text": "\"More grey ships went over on Monday. The carters won't go out at all now. Poor Mrs Crumb, she's still waiting for that flour.\""
+            },
+            {
+             "say": "higglebridge-bargee",
+             "text": "\"I'd take it by river. But I have to catch the tide, and the town clock's wrong!\""
+            }
+           ],
+           "else": []
+          }
+         ]
+        },
+        {
          "say": "higglebridge-bargee",
          "text": "\"That's my barge ox, Biscuit, having a think. On a road he can pull a cart. On the river he can pull a whole boatload.\""
         },
@@ -16848,6 +17057,110 @@
         }
        ],
        "else": [
+        {
+         "if": {
+          "stage": [
+           "g30",
+           "g31",
+           "g32",
+           "g33",
+           "g34",
+           "g35",
+           "g36",
+           "g37",
+           "g38",
+           "g39"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-bridge",
+           "text": "\"When the grey ship came, forty people hid under this bridge. And a pig. Nobody pushed.\""
+          }
+         ],
+         "else": []
+        },
+        {
+         "if": {
+          "stage": [
+           "g40",
+           "g41",
+           "g42",
+           "g43",
+           "g44",
+           "g45",
+           "g46",
+           "g47",
+           "g48",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g56",
+           "g57",
+           "g58",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g63",
+           "g64",
+           "g65",
+           "g66",
+           "g67",
+           "g68",
+           "g69",
+           "g70",
+           "g71",
+           "g72"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-bridge",
+           "text": "\"They still come and look, those grey ships. I look back. I've got a very good stern look.\""
+          }
+         ],
+         "else": []
+        },
+        {
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103",
+           "g104",
+           "g105",
+           "g106",
+           "g107"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-bridge",
+           "text": "\"I've swept under the bridge, and put some blankets out. Just in case anybody needs to hide again.\""
+          }
+         ],
+         "else": []
+        },
+        {
+         "if": {
+          "stage": [
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-bridge",
+           "text": "\"Nobody's hidden under the bridge since you got back. I put the blankets away. The pig was a bit sad.\""
+          }
+         ],
+         "else": []
+        },
         {
          "say": "higglebridge-bridge",
          "text": "\"This bridge has stood three hundred years, and there's not a drop of glue in it.\""
@@ -17083,6 +17396,110 @@
       }
      ],
      "else": [
+      {
+       "if": {
+        "stage": [
+         "g30",
+         "g31",
+         "g32",
+         "g33",
+         "g34",
+         "g35",
+         "g36",
+         "g37",
+         "g38",
+         "g39"
+        ]
+       },
+       "then": [
+        {
+         "say": "higglebridge-miller",
+         "text": "\"I keep on grinding, and the sacks keep on piling up. Nobody dares to drive them. I can't get to my own bed.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g70",
+         "g71",
+         "g72"
+        ]
+       },
+       "then": [
+        {
+         "say": "higglebridge-miller",
+         "text": "\"When a grey ship goes over, the wheel still turns. That's the good thing about a river. It doesn't look up.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107"
+        ]
+       },
+       "then": [
+        {
+         "say": "higglebridge-miller",
+         "text": "\"I'm grinding day and night. If people are going to be brave, they'll want toast.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "higglebridge-miller",
+         "text": "\"I slept till TEN. I've never seen ten before. It's ever so bright.\""
+        }
+       ],
+       "else": []
+      },
       {
        "say": "higglebridge-miller",
        "text": "\"The river pushes the wheel. The wheel turns the shaft. The shaft turns the stones. I sit here and eat a bun.\""
@@ -18227,6 +18644,15 @@
         },
         {
          "say": "tidewhistle-tuner",
+         "text": "\"And listen. If that lamp of yours is ever lit for help, I'll hear about it. I hear everything. And I'll bring every boat that came home tonight.\""
+        },
+        {
+         "set": {
+          "tidewhistle.done": true
+         }
+        },
+        {
+         "say": "tidewhistle-tuner",
          "text": "\"This is my first tuning fork. One tap, and it always tells you the truth. You've got the ears for it, lad.\""
         },
         {
@@ -18346,7 +18772,7 @@
                },
                "then": [
                 {
-                 "choose": "Play the Goodnight Tune. The words are on the wall of the Bell Room.",
+                 "choose": "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -18383,7 +18809,7 @@
                ],
                "else": [
                 {
-                 "toast": "Play the Goodnight Tune. The words are on the wall of the Bell Room."
+                 "toast": "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
                 }
                ]
               }
@@ -18399,7 +18825,7 @@
           },
           {
            "say": "tidewhistle-tuner",
-           "text": "\"Without them the Goodnight Tune's got three holes in it. We play it from the Tip every evening, so the boats know the way home.\""
+           "text": "\"Without them the Goodnight Tune's got three holes in it. We play it from the Tip every evening, so the boats know the way home. And some of them are still out there, going round and round in the dark.\""
           },
           {
            "say": "tidewhistle-tuner",
@@ -18454,6 +18880,87 @@
       }
      ],
      "else": [
+      {
+       "if": {
+        "stage": [
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g70",
+         "g71",
+         "g72"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-eel",
+         "text": "\"I saw grey ships last night, a long way out. Every boat rings a bell when it goes by. They don't. That's how you know.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-eel",
+         "text": "\"The grey ships have all gone one way. East. I counted till I ran out of fingers. Then I used my toes.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-eel",
+         "text": "\"Not one grey ship. I've been looking all morning. I've had to go back to just watching the sea.\""
+        }
+       ],
+       "else": []
+      },
       {
        "say": "tidewhistle-eel",
        "text": "\"The Moon's pulling on the sea, you know. All the time. That's most of what makes the tide.\""
@@ -18518,12 +19025,12 @@
      "text": "\"I caught a boot. Then I caught another boot. If I catch a pair of trousers I'm going to stop.\""
     }
    ],
-   "name": "A boy with a fishing net"
+   "name": "A girl with a fishing net"
   },
   {
    "id": "tidewhistle-oldgran",
    "map": "gl-tw-stilts",
-   "x": 34,
+   "x": 27,
    "y": 26,
    "look": "th-granny",
    "talk": [
@@ -18539,8 +19046,89 @@
      ],
      "else": [
       {
+       "if": {
+        "stage": [
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g70",
+         "g71",
+         "g72"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-oldgran",
+         "text": "\"That grey ship's drill went right through our float chambers. And I'd only just washed the floor.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-oldgran",
+         "text": "\"I've put a lamp in the window tonight. It isn't for anybody. Well. It's for everybody.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-oldgran",
+         "text": "\"I slept the whole night through. First time since the grey ship. Then a gull woke me up.\""
+        }
+       ],
+       "else": []
+      },
+      {
        "say": "tidewhistle-oldgran",
-       "text": "\"My front step's DRY. My FRONT step! First time in weeks.\""
+       "text": "\"My front step's DRY. My FRONT step! Lovely and dry.\""
       },
       {
        "say": "tidewhistle-oldgran",
@@ -18554,8 +19142,8 @@
   {
    "id": "tidewhistle-captain",
    "map": "gl-tw-stilts",
-   "x": 40,
-   "y": 18,
+   "x": 42,
+   "y": 19,
    "look": "th-captain",
    "talk": [
     {
@@ -18569,6 +19157,87 @@
       }
      ],
      "else": [
+      {
+       "if": {
+        "stage": [
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g70",
+         "g71",
+         "g72"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-captain",
+         "text": "\"I'd have chased that grey ship off myself. But my boat was still in two halves.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-captain",
+         "text": "\"If you're sailing against the grey ships, here's my advice. Know which end's the front.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-captain",
+         "text": "\"They say you won! I'd have been there. I was going very fast, the wrong way.\""
+        }
+       ],
+       "else": []
+      },
       {
        "say": "tidewhistle-captain",
        "text": "\"Built this boat myself. Every plank.\""
@@ -18714,7 +19383,7 @@
    "map": "gl-in-tidewhistle-nets",
    "x": 4,
    "y": 2,
-   "look": "th-twin",
+   "look": "th-knots",
    "talk": [
     {
      "say": "tidewhistle-netter",
@@ -18799,7 +19468,7 @@
        "else": [
         {
          "say": "tidewhistle-boats",
-         "text": "\"Wood floats because it's lighter than the water it pushes out of the way. Iron ships float too. You've just got to put enough air in the middle.\""
+         "text": "\"Wood floats because it's lighter than the same amount of water. Iron ships float too. You've just got to put enough air in the middle.\""
         },
         {
          "say": "tidewhistle-boats",
@@ -18907,16 +19576,33 @@
        ],
        "else": [
         {
-         "say": "tidewhistle-fiddle",
-         "text": "\"A tight string plays high and a loose string plays low. I had a lovely tune ready for Bell Night. It goes: diddle-iddle-iddle-PING.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"What's the ping?\""
-        },
-        {
-         "say": "tidewhistle-fiddle",
-         "text": "\"That's where the string broke.\""
+         "if": {
+          "flag": "quest.twpost.1.0"
+         },
+         "then": [
+          {
+           "say": "tidewhistle-fiddle",
+           "text": "\"New strings! Listen! Diddle-iddle-iddle-PING!\""
+          },
+          {
+           "say": "tidewhistle-fiddle",
+           "text": "\"A tight string plays high and a loose string plays low. And a string in the POST plays nothing at all.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "tidewhistle-fiddle",
+           "text": "\"A tight string plays high and a loose string plays low. I had a lovely tune ready for Bell Night. It goes: diddle-iddle-iddle-PING.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"What's the ping?\""
+          },
+          {
+           "say": "tidewhistle-fiddle",
+           "text": "\"That's where the string broke.\""
+          }
+         ]
         }
        ]
       }
@@ -18951,8 +19637,8 @@
    "id": "tidewhistle-seasign",
    "map": "gl-tw-stilts",
    "x": 22,
-   "y": 10,
-   "look": "glint",
+   "y": 9,
+   "look": "th-post",
    "talk": [
     {
      "say": "",
@@ -18960,6 +19646,137 @@
     }
    ],
    "name": "A signpost"
+  },
+  {
+   "id": "tidewhistle-parcels",
+   "map": "gl-in-tidewhistle-post",
+   "x": 5,
+   "y": 3,
+   "look": "th-parcels",
+   "talk": [
+    {
+     "say": "",
+     "text": "One is ticking. One is humming. One says THIS WAY UP on every side."
+    }
+   ],
+   "name": "A heap of parcels"
+  },
+  {
+   "id": "tidewhistle-spongepile",
+   "map": "gl-in-tidewhistle-sponges",
+   "x": 6,
+   "y": 4,
+   "look": "th-sponges",
+   "talk": [
+    {
+     "say": "",
+     "text": "Lee squeezes one. It breathes out. He says sorry to it, just in case."
+    }
+   ],
+   "name": "The best sponges"
+  },
+  {
+   "id": "tidewhistle-bigpot",
+   "map": "gl-in-tidewhistle-chowder",
+   "x": 1,
+   "y": 5,
+   "look": "th-soup",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's still bubbling. Something in there might be a carrot. It might be a very old carrot. It might be a carrot's grandad."
+    }
+   ],
+   "name": "The bottomless pot"
+  },
+  {
+   "id": "tidewhistle-knot",
+   "map": "gl-in-tidewhistle-nets",
+   "x": 5,
+   "y": 4,
+   "look": "th-knot",
+   "talk": [
+    {
+     "say": "",
+     "text": "It has a flag in it, and a spoon. Nobody is allowed to undo it, because nobody can."
+    }
+   ],
+   "name": "Little Sprat's best knot"
+  },
+  {
+   "id": "tidewhistle-ribs",
+   "map": "gl-in-tidewhistle-boats",
+   "x": 5,
+   "y": 4,
+   "look": "th-ribs",
+   "talk": [
+    {
+     "say": "",
+     "text": "The ribs come first, then the planks go round the outside. It looks like a very big fish that somebody has finished eating."
+    }
+   ],
+   "name": "A boat, nearly"
+  },
+  {
+   "id": "tidewhistle-fiddlething",
+   "map": "gl-in-tidewhistle-fiddle",
+   "x": 2,
+   "y": 4,
+   "look": "th-fiddle",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.twpost.1.0"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Four shiny new strings. It looks very pleased with itself."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Three strings, and a curly bit where the fourth one used to be."
+      }
+     ]
+    }
+   ],
+   "name": "Finn's fiddle"
+  },
+  {
+   "id": "tidewhistle-homeboat0",
+   "map": "gl-tw-stilts",
+   "x": 10,
+   "y": 29,
+   "look": "th-boat",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little lamp is still swinging on the front. Somebody has painted a new name on the side. It says: THANK YOU, LEE."
+    }
+   ],
+   "when": {
+    "flag": "quest.twbells.4"
+   },
+   "name": "A boat, home again"
+  },
+  {
+   "id": "tidewhistle-homeboat1",
+   "map": "gl-tw-stilts",
+   "x": 34,
+   "y": 29,
+   "look": "th-boat2",
+   "talk": [
+    {
+     "say": "",
+     "text": "The rope's still wet. On the seat there's a flask, a woolly hat, and a note: HEARD THE TUNE. GONE TO BED."
+    }
+   ],
+   "when": {
+    "flag": "quest.twbells.4"
+   },
+   "name": "A boat, home again"
   },
   {
    "id": "tidewhistle-find-gullhat",
@@ -19173,7 +19990,7 @@
    "map": "gl-tw-ridge",
    "x": 26,
    "y": 28,
-   "look": "th-twin",
+   "look": "th-spinner",
    "talk": [
     {
      "say": "tidewhistle-ridgekid",
@@ -19261,7 +20078,7 @@
    "map": "gl-tw-ridge",
    "x": 46,
    "y": 21,
-   "look": "th-granny",
+   "look": "th-samphire",
    "talk": [
     {
      "if": {
@@ -19296,7 +20113,7 @@
    "map": "gl-tw-ridge",
    "x": 20,
    "y": 21,
-   "look": "th-captain",
+   "look": "th-tourist",
    "talk": [
     {
      "if": {
@@ -19309,6 +20126,87 @@
       }
      ],
      "else": [
+      {
+       "if": {
+        "stage": [
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g70",
+         "g71",
+         "g72"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-tourist",
+         "text": "\"I came here to get away from the grey ships. I'm sure this street was straight when I started.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-tourist",
+         "text": "\"Is it true all the lamps are going to one place? I'd come too. If I could find the way out.\""
+        }
+       ],
+       "else": []
+      },
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "tidewhistle-tourist",
+         "text": "\"No more grey ships! I'm going home! It's... this way. Or it's that way.\""
+        }
+       ],
+       "else": []
+      },
       {
        "say": "tidewhistle-tourist",
        "text": "\"I've been round four times. I keep meeting you.\""
@@ -19344,7 +20242,7 @@
      "then": [
       {
        "say": "tidewhistle-purl",
-       "text": "\"I can't stop now, dear. My Biscuit-Paws has gone missing. He was asleep in my wool basket. Then I wrapped up the basket to post to my sister. Then I couldn't find him ANYWHERE.\""
+       "text": "\"I can't stop now, dear. My Mr Mittens has gone missing. He was asleep in my wool basket. Then I wrapped up the basket to post to my sister. Then I couldn't find him ANYWHERE.\""
       },
       {
        "choose": "Which parcel is for Mrs Purl?",
@@ -19380,7 +20278,7 @@
           },
           {
            "say": "",
-           "text": "Biscuit-Paws yawns. He'd been to the post office and back. He gives it four stars."
+           "text": "Mr Mittens yawns. He'd been to the post office and back. He gives it four stars."
           },
           {
            "set": {
@@ -19695,6 +20593,138 @@
    "name": "Clay Dabber"
   },
   {
+   "id": "tidewhistle-cat",
+   "map": "gl-in-tidewhistle-purl",
+   "x": 5,
+   "y": 4,
+   "look": "th-cat",
+   "talk": [
+    {
+     "say": "",
+     "text": "Mr Mittens is asleep on the wool. He's wearing the jumper. He opens one eye, to see if anybody has noticed. Then he shuts it."
+    }
+   ],
+   "when": {
+    "flag": "quest.twpost.1.2"
+   },
+   "name": "Mr Mittens"
+  },
+  {
+   "id": "tidewhistle-souppot",
+   "map": "gl-in-tidewhistle-cook",
+   "x": 5,
+   "y": 4,
+   "look": "th-soup",
+   "talk": [
+    {
+     "say": "",
+     "text": "Lee has a look. A pea looks back."
+    }
+   ],
+   "name": "Today's soup"
+  },
+  {
+   "id": "tidewhistle-telescope",
+   "map": "gl-in-tidewhistle-stars",
+   "x": 5,
+   "y": 3,
+   "look": "th-telescope",
+   "talk": [
+    {
+     "say": "",
+     "text": "It points straight up through the hole. The light from some of those stars set off before Granny was born. It's only just got here."
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's a really long way to come, just to be looked at.\""
+    }
+   ],
+   "name": "A telescope"
+  },
+  {
+   "id": "tidewhistle-pool",
+   "map": "gl-in-tidewhistle-limpets",
+   "x": 5,
+   "y": 4,
+   "look": "th-rockpool",
+   "talk": [
+    {
+     "say": "",
+     "text": "A starfish, three snails and a shrimp. The shrimp waves. It might be waving at Charlee."
+    }
+   ],
+   "name": "A rock pool, indoors"
+  },
+  {
+   "id": "tidewhistle-potrow",
+   "map": "gl-in-tidewhistle-potter",
+   "x": 1,
+   "y": 5,
+   "look": "th-pots",
+   "talk": [
+    {
+     "say": "",
+     "text": "Three good pots, and one that leans. The label on that one says: MY FAVOURITE."
+    }
+   ],
+   "name": "A shelf of pots"
+  },
+  {
+   "id": "tidewhistle-slide",
+   "map": "gl-tw-ridge",
+   "x": 29,
+   "y": 17,
+   "look": "th-post",
+   "talk": [
+    {
+     "say": "",
+     "text": "A smooth pink groove runs down from the Tip, round the back of the houses and out of sight. Somebody has polished it. With their trousers."
+    },
+    {
+     "choose": "Slide all the way down to the Thin End?",
+     "options": [
+      {
+       "label": "WHEEEE!",
+       "do": [
+        {
+         "sfx": "squeal"
+        },
+        {
+         "say": "",
+         "text": "Round! And round! And ROUND! Charlee's ears stream out behind him like two flags."
+        },
+        {
+         "say": "ash",
+         "text": "\"Wuff-uff-uff-uff-UFF!\""
+        },
+        {
+         "goto": {
+          "map": "gl-tw-ridge",
+          "x": 44,
+          "y": 22,
+          "facing": "down"
+         }
+        },
+        {
+         "say": "",
+         "text": "FLUMP. Lee has sand in his hat, his boots and one ear."
+        },
+        {
+         "say": "rhea",
+         "text": "\"AGAIN!\""
+        }
+       ]
+      },
+      {
+       "label": "Not just now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "The Mayor's children's secret"
+  },
+  {
    "id": "tidewhistle-tipsign",
    "map": "gl-tw-ridge",
    "x": 25,
@@ -19847,7 +20877,7 @@
    "id": "tidewhistle-find-topwalk",
    "map": "gl-tw-ridge",
    "x": 34,
-   "y": 4,
+   "y": 3,
    "look": "glint",
    "talk": [
     {
@@ -19903,55 +20933,587 @@
    "name": "Something glinting"
   },
   {
+   "id": "tidewhistle-harbour",
+   "map": "gl-tidewhistle",
+   "x": 18,
+   "y": 13,
+   "look": "doldrum",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-harbour",
+       "text": "\"Not today, Lee.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.twbells.end"
+       },
+       "then": [
+        {
+         "say": "tidewhistle-harbour",
+         "text": "\"Every boat's in. I counted them twice. Then I sat down. I've never sat down before. It's lovely.\""
+        },
+        {
+         "say": "tidewhistle-harbour",
+         "text": "\"Any time your lighthouse needs a harbour, Lee, it's got one.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "tidewhistle-harbour",
+         "text": "\"You're back! Good. We've got our great big bell again. But when that grey ship cracked the shell, the sea took three little ones off the porches.\""
+        },
+        {
+         "say": "tidewhistle-harbour",
+         "text": "\"And there are still boats out there, Lee. They steer home by those bells. They can't hear the way.\""
+        },
+        {
+         "say": "tidewhistle-harbour",
+         "text": "\"Go down the long walkway, south of the square, to the Stilt Rows. Ask for Bellamy Brine. He's the one with the ears.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g110"
+    ]
+   },
+   "name": "Harbourmistress Doldrum"
+  },
+  {
+   "id": "tidewhistle-dryfeet",
+   "map": "gl-tidewhistle",
+   "x": 14,
+   "y": 16,
+   "look": "th-dryfeet",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-dryfeet",
+       "text": "\"The tide goes out. Maybe you should too.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-dryfeet",
+       "text": "\"Have you seen the Stilt Rows? South, down the long walkway. It was all under water last time you came! Now it's only UNDER us.\""
+      },
+      {
+       "say": "tidewhistle-dryfeet",
+       "text": "\"Mind the gaps. The sea's still down there. It just isn't in my kitchen.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g110"
+    ]
+   },
+   "name": "A Tidewhistler with dry feet"
+  },
+  {
+   "id": "tidewhistle-pointer",
+   "map": "gl-tidewhistle",
+   "x": 19,
+   "y": 4,
+   "look": "th-pointer",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-pointer",
+       "text": "\"The bells went quiet when you came round the corner. So did I.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-pointer",
+       "text": "\"North goes up to the Ridge. It's one long street, and it goes round and round like a snail.\""
+      },
+      {
+       "say": "tidewhistle-pointer",
+       "text": "\"I set off for the Tip on Tuesday. I got talking.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g110"
+    ]
+   },
+   "name": "A man with sandy boots"
+  },
+  {
+   "id": "tidewhistle-southpost",
+   "map": "gl-tidewhistle",
+   "x": 17,
+   "y": 20,
+   "look": "th-post",
+   "talk": [
+    {
+     "say": "",
+     "text": "THE STILT ROWS: SOUTH. Shops, soup, boats and bells."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g110"
+    ]
+   },
+   "name": "A signpost"
+  },
+  {
+   "id": "tidewhistle-northpost",
+   "map": "gl-tidewhistle",
+   "x": 22,
+   "y": 3,
+   "look": "th-post",
+   "talk": [
+    {
+     "say": "",
+     "text": "THE RIDGE: NORTH. One street. You can't get lost. You can get dizzy."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g110"
+    ]
+   },
+   "name": "A signpost"
+  },
+  {
+   "id": "tidewhistle-hooks",
+   "map": "gl-in-tidewhistle-tip",
+   "x": 3,
+   "y": 2,
+   "look": "th-rack",
+   "talk": [
+    {
+     "say": "",
+     "text": "Three empty hooks, labelled LOW, MIDDLE and HIGH. The wind blows through where the bells should be. It sounds a bit sad."
+    }
+   ],
+   "when": {
+    "not": "quest.twbells.2"
+   },
+   "name": "Three empty hooks"
+  },
+  {
+   "id": "tidewhistle-belllow",
+   "map": "gl-in-tidewhistle-tip",
+   "x": 1,
+   "y": 3,
+   "look": "th-bell1",
+   "talk": [
+    {
+     "sfx": "belllow"
+    },
+    {
+     "say": "",
+     "text": "DOMMMM. Lee can feel it in his tummy."
+    },
+    {
+     "if": {
+      "flag": "quest.twbells.3",
+      "not": "quest.twbells.4"
+     },
+     "then": [
+      {
+       "set": {
+        "tw.low": true,
+        "tw.high": false
+       }
+      }
+     ],
+     "else": []
+    }
+   ],
+   "when": {
+    "flag": "quest.twbells.3"
+   },
+   "name": "The great big bell"
+  },
+  {
+   "id": "tidewhistle-bellhigh",
+   "map": "gl-in-tidewhistle-tip",
+   "x": 5,
+   "y": 3,
+   "look": "th-bell3",
+   "talk": [
+    {
+     "sfx": "bellhigh"
+    },
+    {
+     "say": "",
+     "text": "Tinnnng!"
+    },
+    {
+     "if": {
+      "flag": "quest.twbells.3",
+      "not": "quest.twbells.4"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "tw.low"
+       },
+       "then": [
+        {
+         "set": {
+          "tw.high": true
+         }
+        },
+        {
+         "say": "",
+         "text": "Down... then up..."
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "tw.low": false,
+          "tw.high": false
+         }
+        },
+        {
+         "say": "",
+         "text": "Pretty. But that isn't how the words go. Lee waits till it's quiet, and starts again."
+        }
+       ]
+      }
+     ],
+     "else": []
+    }
+   ],
+   "when": {
+    "flag": "quest.twbells.3"
+   },
+   "name": "The tiny bell"
+  },
+  {
+   "id": "tidewhistle-bellmid",
+   "map": "gl-in-tidewhistle-tip",
+   "x": 3,
+   "y": 3,
+   "look": "th-bell2",
+   "talk": [
+    {
+     "if": {
+      "flag": [
+       "quest.twbells.3",
+       "tw.low",
+       "tw.high"
+      ],
+      "not": "quest.twbells.4"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "quest.twbells.3",
+        "not": [
+         "quest.twbells.4"
+        ]
+       },
+       "then": [
+        {
+         "sfx": "bellmid"
+        },
+        {
+         "say": "",
+         "text": "Donnng."
+        },
+        {
+         "say": "",
+         "text": "DOWN goes the sun. UP comes the moon. And in between..."
+        },
+        {
+         "sfx": "porchbells"
+        },
+        {
+         "say": "",
+         "text": "It rolls down the Ridge and over the rooftops. A porch bell answers. Then another. Then all of them, all the way down to the sea."
+        },
+        {
+         "say": "",
+         "text": "Far out on the water, one little light turns round and starts for home. Then another. Then six."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Somebody should have kept it playing for them. Well. Somebody is now.\""
+        },
+        {
+         "set": {
+          "quest.twbells.4": true
+         }
+        },
+        {
+         "toast": "Go back to Bellamy Brine, bell-tuner."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Donnng."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "sfx": "bellmid"
+      },
+      {
+       "say": "",
+       "text": "Donnng."
+      },
+      {
+       "if": {
+        "flag": "quest.twbells.3",
+        "not": "quest.twbells.4"
+       },
+       "then": [
+        {
+         "set": {
+          "tw.low": false,
+          "tw.high": false
+         }
+        },
+        {
+         "say": "",
+         "text": "Pretty. But that isn't how the words go. Lee waits till it's quiet, and starts again."
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "quest.twbells.3"
+   },
+   "name": "The middle-sized bell"
+  },
+  {
+   "id": "tidewhistle-song",
+   "map": "gl-in-tidewhistle-tip",
+   "x": 5,
+   "y": 4,
+   "look": "th-song",
+   "talk": [
+    {
+     "say": "",
+     "text": "DOWN goes the sun. UP comes the moon. And IN BETWEEN, we'll all be home soon."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Down, up, in between. It isn't just a song. It's telling me which bells to ring!\""
+    }
+   ],
+   "name": "Words on the wall"
+  },
+  {
    "id": "q-twbells-1a-find",
    "map": "gl-tw-stilts",
    "x": 6,
    "y": 15,
-   "look": "glint",
+   "look": "th-octopus",
    "talk": [
     {
      "say": "",
-     "text": "Jingle. Jingle. A hermit crab is scuttling about in the TINY bell. It's wearing it like a hat, a coat and a house."
+     "text": "Jingle. Jingle. In a rock pool the tide left behind sits an octopus. She's got the TINY bell, and she's holding on to it with three of her arms."
     },
     {
      "say": "rhea",
-     "text": "\"That's his home now. I can't just take it.\""
+     "text": "\"She's not being naughty. She's playing.\""
     },
     {
      "choose": "How does Lee get the bell back?",
      "options": [
       {
-       "label": "Pull him out",
+       "label": "Shout until she lets go",
        "do": [
         {
          "say": "",
-         "text": "The crab tucks himself right in and shuts the door with his claw. Being frightened won't make him move. What would make him WANT to?"
+         "text": "The octopus goes red. Then she goes spotty, and holds on tighter. She's got eight arms, and Lee has only got two. What would make her WANT to let go?"
         }
        ]
       },
       {
-       "label": "Shout until he moves",
+       "label": "Give her a puzzle she'll like more",
        "do": [
         {
          "say": "",
-         "text": "The crab tucks himself right in and shuts the door with his claw. Being frightened won't make him move. What would make him WANT to?"
-        }
-       ]
-      },
-      {
-       "label": "Find him a nice empty shell, a size bigger",
-       "do": [
+         "text": "Lee finds a jar with a lid, pops a mussel inside, and screws it shut. He lowers it into the pool."
+        },
         {
          "say": "",
-         "text": "Lee puts a big, clean, empty shell on the sand, and backs away. The crab stops. He measures it with his claws. He looks both ways. POP! Out of the bell and into the shell."
+         "text": "One arm lets go of the bell. Then another. Soon all eight arms are busy. Twist. Twist. POP!"
         },
         {
          "say": "rhea",
-         "text": "\"Hermit crabs borrow empty shells, and when they grow they need a bigger one. He's moved house!\""
+         "text": "\"Octopuses love a puzzle. They really can open jars! She did that quicker than Daddy.\""
         },
         {
          "say": "",
-         "text": "He waves a claw. It's a much better house."
+         "text": "The bell is lying on the sand. The octopus is wearing the lid."
         },
         {
          "set": {
@@ -19983,6 +21545,15 @@
          ]
         }
        ]
+      },
+      {
+       "label": "Pull harder than she does",
+       "do": [
+        {
+         "say": "",
+         "text": "The octopus goes red. Then she goes spotty, and holds on tighter. She's got eight arms, and Lee has only got two. What would make her WANT to let go?"
+        }
+       ]
       }
      ]
     }
@@ -20002,9 +21573,9 @@
   {
    "id": "q-twbells-2-find",
    "map": "gl-in-tidewhistle-tip",
-   "x": 2,
+   "x": 3,
    "y": 2,
-   "look": "glint",
+   "look": "th-rack",
    "talk": [
     {
      "say": "",
@@ -20034,7 +21605,7 @@
          }
         },
         {
-         "toast": "Play the Goodnight Tune. The words are on the wall of the Bell Room."
+         "toast": "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
         }
        ]
       },
@@ -20069,81 +21640,6 @@
     ]
    },
    "name": "Three empty hooks"
-  },
-  {
-   "id": "q-twbells-3-find",
-   "map": "gl-in-tidewhistle-tip",
-   "x": 2,
-   "y": 2,
-   "look": "glint",
-   "talk": [
-    {
-     "say": "",
-     "text": "Words are painted on the wall: DOWN goes the sun. UP comes the moon. And in between, we'll all be home soon."
-    },
-    {
-     "say": "rhea",
-     "text": "\"Down, up, in between. It isn't just a song. It's telling me which bells to ring!\""
-    },
-    {
-     "choose": "Which bells does Lee ring?",
-     "options": [
-      {
-       "label": "Tiny, then middle, then big",
-       "do": [
-        {
-         "say": "",
-         "text": "Lee rings them. It's nice. But it isn't the tune. DOWN, then UP, then IN BETWEEN. Which bell is down?"
-        }
-       ]
-      },
-      {
-       "label": "Big, then middle, then tiny",
-       "do": [
-        {
-         "say": "",
-         "text": "Lee rings them. It's nice. But it isn't the tune. DOWN, then UP, then IN BETWEEN. Which bell is down?"
-        }
-       ]
-      },
-      {
-       "label": "Big, then tiny, then middle",
-       "do": [
-        {
-         "say": "",
-         "text": "DOMMMM. Tinnng. Donnng."
-        },
-        {
-         "say": "",
-         "text": "It rolls down the Ridge and over the rooftops. A porch bell answers. Then another. Then all of them, all the way down to the sea."
-        },
-        {
-         "say": "",
-         "text": "Far out on the water, one little light turns round and starts for home."
-        },
-        {
-         "set": {
-          "quest.twbells.4": true
-         }
-        },
-        {
-         "toast": "Go back to Bellamy Brine, bell-tuner."
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "when": {
-    "flag": [
-     "quest.twbells.3"
-    ],
-    "not": [
-     "quest.twbells.4",
-     "recruited.twbells"
-    ]
-   },
-   "name": "Three bell ropes"
   },
   {
    "id": "q-twpost-2-find",
@@ -20653,9 +22149,25 @@
    "name": "Something rustling"
   },
   {
+   "id": "wild-tw-stilts",
+   "map": "gl-tw-stilts",
+   "x": 7,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.tw-stilts"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
    "id": "wild-tw-ridge",
    "map": "gl-tw-ridge",
-   "x": 11,
+   "x": 24,
    "y": 26,
    "look": "glint",
    "talk": [
@@ -21045,8 +22557,8 @@
   {
    "id": "q-oona",
    "map": "gl-tidewhistle",
-   "x": 20,
-   "y": 17,
+   "x": 19,
+   "y": 8,
    "look": "rc-oona",
    "talk": [
     {
@@ -21894,8 +23406,8 @@
   {
    "id": "q-reefkeeper-fight",
    "map": "gl-tidewhistle",
-   "x": 25,
-   "y": 7,
+   "x": 23,
+   "y": 17,
    "look": "glint",
    "talk": [
     {
@@ -30689,9 +32201,6 @@
    ],
    "when": {
     "stage": [
-     "g8",
-     "g9",
-     "g13",
      "g30",
      "g31",
      "g32",
@@ -31460,14 +32969,14 @@
    "do": [
     {
      "say": "",
-     "text": "Round house, round door, round windows. The table inside is square. It's all anyone here ever talks about."
+     "text": "Round house, round walls, round roof. The table inside is square. It's all anyone here ever talks about."
     }
    ]
   },
   {
    "map": "gl-tw-ridge",
    "at": [
-    14,
+    15,
     20
    ],
    "do": [
@@ -31570,7 +33079,6 @@
      "g100",
      "g101",
      "g102",
-     "g103",
      "g104",
      "g105",
      "g106",
@@ -31587,8 +33095,24 @@
    ],
    "do": [
     {
-     "say": "",
-     "text": "A rope across the way says: SLIPPERY! COME BACK WHEN IT'S DRY."
+     "if": {
+      "stage": [
+       "g41",
+       "g43"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The walkway is under water. A rope across the way says: SLIPPERY! COME BACK WHEN IT'S DRY."
+      }
+     ],
+     "else": [
+      {
+       "say": "rhea",
+       "text": "\"Not now, Charlee. Another day.\""
+      }
+     ]
     }
    ]
   },
@@ -31634,7 +33158,6 @@
      "g100",
      "g101",
      "g102",
-     "g103",
      "g104",
      "g105",
      "g106",
@@ -31651,8 +33174,24 @@
    ],
    "do": [
     {
-     "say": "",
-     "text": "A rope across the way says: SLIPPERY! COME BACK WHEN IT'S DRY."
+     "if": {
+      "stage": [
+       "g41",
+       "g43"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The walkway is under water. A rope across the way says: SLIPPERY! COME BACK WHEN IT'S DRY."
+      }
+     ],
+     "else": [
+      {
+       "say": "rhea",
+       "text": "\"Not now, Charlee. Another day.\""
+      }
+     ]
     }
    ]
   },
@@ -32040,7 +33579,7 @@
     {
      "goto": {
       "map": "gl-in-tidewhistle-tip",
-      "x": 2,
+      "x": 3,
       "y": 4,
       "facing": "up"
      }
@@ -32050,7 +33589,7 @@
   {
    "map": "gl-in-tidewhistle-tip",
    "at": [
-    2,
+    3,
     5
    ],
    "do": [
@@ -50580,6 +52119,36 @@
       "do": [
        {
         "battle": "gl-wild-hg-wharf",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.tw-stilts": [
+   {
+    "say": "",
+    "text": "Something rustles. A reef crab? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-tw-stilts",
         "win": [],
         "lose": [
          {

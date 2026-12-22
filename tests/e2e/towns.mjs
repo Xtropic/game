@@ -12,11 +12,11 @@ const server = createServer(async (q, r) => { try { const p = join(root, decodeU
 let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = true; process.exitCode = 1; }, ok = (m) => console.log("ok:", m);
 mkdirSync("test-results", { recursive: true });
 const TOWNS = {
-  higglebridge: { stage: "g9", from: ["gl-brookside", 5, 8], quests: {
+  higglebridge: { stage: "g31", from: ["gl-brookside", 5, 8], quests: {
     hgpumpkin: ["marrable", "I'll find out", ["q-hgpumpkin-1-find", "twin1", "angler", ["q-hgpumpkin-3-find", "Nobody. She rolled down the hill and floated away!"], "q-hgpumpkin-4-find"]],
     hgswap: ["tuppence", "I'll try", ["bargee", "goatherd", "bridge", "scrap", ["q-hgswap-5-find", "Move the weight up, so it's shorter"]]] } },
   tidewhistle: { stage: "g50", from: ["gl-tidewhistle", 16, 14], quests: {
-    twbells: ["tuner", "I'll find them", [["q-twbells-1a-find", "Find him a nice empty shell, a size bigger"], "boats", "potter", ["q-twbells-2-find", "The great big one"], ["q-twbells-3-find", "Big, then tiny, then middle"]]],
+    twbells: ["tuner", "I'll find them", [["q-twbells-1a-find", "Give her a puzzle she'll like more"], "boats", "potter", ["q-twbells-2-find", "The great big one"], "belllow", "bellhigh", "bellmid"]],
     twpost: ["limpet", "I'll help", [["fiddle", "The long thin one that goes PING"], ["cook", "The square one that smells of onions"], ["purl", "The round one that's snoring"], ["q-twpost-2-find", "Limpet!"]]] } },
 };
 const ID = process.env.CITY ?? "higglebridge", T = TOWNS[ID], PART = process.env.PART, meta = JSON.parse(await readFile(fileURLToPath(new URL(`../../data/godlee/cities/${ID}.json`, import.meta.url)), "utf8"));
