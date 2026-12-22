@@ -163,7 +163,7 @@
   "gale": "Gale",
   "bjarki": "Bjarki",
   "sigga": "Spring-keeper Sigga",
-  "shirin": "Caravan-master Shirin",
+  "shirin": "Trader Shirin",
   "kaveh": "Old Kaveh",
   "temur": "Temur",
   "fenwick": "Sergeant Fenwick",
@@ -226,6 +226,18 @@
   "g50": "Hear both chiefs: Grimma (west) and Bolli (east).",
   "g51": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
   "g52": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
+  "g51?glOnlyHorn": "Call the debate: blow the old horn at the Speaking Rock (north).",
+  "g51?glOnlyTansy": "Help Dr Tansy Panic with the sniffles (south).",
+  "g51?glOnlyCave": "Prove where the heat comes from (the spring cave, north-west).",
+  "g51?glDye": "Help Dr Tansy Panic with the sniffles (south), and call a debate (the horn, north).",
+  "g51?chair.panic": "Prove where the heat comes from (the spring cave, north-west), and call a debate (the horn, north).",
+  "g51?glDebateCalled": "Prove where the heat comes from (the spring cave, north-west), and help Dr Tansy Panic with the sniffles (south).",
+  "g52?glOnlyHorn": "Call the debate: blow the old horn at the Speaking Rock (north).",
+  "g52?glOnlyTansy": "Help Dr Tansy Panic with the sniffles (south).",
+  "g52?glOnlyCave": "Prove where the heat comes from (the spring cave, north-west).",
+  "g52?glDye": "Help Dr Tansy Panic with the sniffles (south), and call a debate (the horn, north).",
+  "g52?chair.panic": "Prove where the heat comes from (the spring cave, north-west), and call a debate (the horn, north).",
+  "g52?glDebateCalled": "Prove where the heat comes from (the spring cave, north-west), and help Dr Tansy Panic with the sniffles (south).",
   "g53": "The debate: the Speaking Rock (north).",
   "g54": "The great spring has gone cold. Find out why: the lava field (north-east).",
   "g55": "Something is glinting in the cooling lava.",
@@ -1755,8 +1767,58 @@
    "look": "marisol",
    "talk": [
     {
-     "say": "marisol",
-     "text": "\"The sea's that way, mate. Probably.\""
+     "if": {
+      "stage": [
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69"
+      ],
+      "flag": "glKind",
+      "not": "glLeague"
+     },
+     "then": [
+      {
+       "run": "wrenLetter"
+      }
+     ],
+     "else": [
+      {
+       "say": "marisol",
+       "text": "\"The sea's that way, mate. Probably.\""
+      }
+     ]
     }
    ],
    "when": {
@@ -1777,7 +1839,8 @@
    "when": {
     "stage": [
      "g35",
-     "g36"
+     "g36",
+     "g60"
     ]
    }
   },
@@ -3285,8 +3348,21 @@
    "look": "hetty",
    "talk": [
     {
-     "say": "hetty",
-     "text": "\"I'm not grey! Look! I'm PINK!\""
+     "if": {
+      "flag": "glKeptLight"
+     },
+     "then": [
+      {
+       "say": "hetty",
+       "text": "\"You said you'd find a way to get it back. And you DID! I'm not grey! Look! I'm PINK!\""
+      }
+     ],
+     "else": [
+      {
+       "say": "hetty",
+       "text": "\"I'm not grey! Look! I'm PINK!\""
+      }
+     ]
     }
    ],
    "when": {
@@ -3788,7 +3864,7 @@
            "then": [
             {
              "say": "beachkid",
-             "text": "\"I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?\""
+             "text": "\"I find things. It used to be shells. Now it's bits of grey ship. You should have somebody who looks. Can I bring the crab?\""
             },
             {
              "set": {
@@ -3827,7 +3903,7 @@
                 },
                 {
                  "say": "beachkid",
-                 "text": "\"I find things. Shiny things, useful things, sometimes a crab. Can I bring the crab?\""
+                 "text": "\"I find things. It used to be shells. Now it's bits of grey ship. You should have somebody who looks. Can I bring the crab?\""
                 },
                 {
                  "set": {
@@ -4008,7 +4084,7 @@
            "then": [
             {
              "say": "roya",
-             "text": "\"A herb garden by the sea? Salt wind is hard on mint. I'd better come and see to it.\""
+             "text": "\"A place that's fighting the grey ought to have a garden in it. But salt wind is hard on mint. I'd better come and see to it.\""
             },
             {
              "set": {
@@ -4056,7 +4132,7 @@
                 },
                 {
                  "say": "roya",
-                 "text": "\"A herb garden by the sea? Salt wind is hard on mint. I'd better come and see to it.\""
+                 "text": "\"A place that's fighting the grey ought to have a garden in it. But salt wind is hard on mint. I'd better come and see to it.\""
                 },
                 {
                  "set": {
@@ -4194,7 +4270,7 @@
          "then": [
           {
            "say": "bahram",
-           "text": "\"Cold stores, fresh food, ice for sore heads. I'm coming.\""
+           "text": "\"When the well stopped, people came to me for ice, and I nearly ran out. The next town might not have an ice house. Cold stores, fresh food, ice for sore heads. I'm coming.\""
           },
           {
            "set": {
@@ -4233,7 +4309,7 @@
               },
               {
                "say": "bahram",
-               "text": "\"Cold stores, fresh food, ice for sore heads. I'm coming.\""
+               "text": "\"When the well stopped, people came to me for ice, and I nearly ran out. The next town might not have an ice house. Cold stores, fresh food, ice for sore heads. I'm coming.\""
               },
               {
                "set": {
@@ -4321,7 +4397,7 @@
                 },
                 {
                  "say": "bahram",
-                 "text": "\"Cold stores, fresh food, ice for sore heads. I'm coming.\""
+                 "text": "\"When the well stopped, people came to me for ice, and I nearly ran out. The next town might not have an ice house. Cold stores, fresh food, ice for sore heads. I'm coming.\""
                 },
                 {
                  "set": {
@@ -4451,7 +4527,7 @@
          "then": [
           {
            "say": "saran",
-           "text": "\"Forty winters on this ice. I can sit by a lighthouse for one. Bring the kettle.\""
+           "text": "\"Forty winters I've sat out here with one little lamp. I'd like to sit by a big one, while there's folk lost in the dark. Bring the kettle.\""
           },
           {
            "set": {
@@ -4618,7 +4694,7 @@
          "then": [
           {
            "say": "eagler",
-           "text": "\"My eagle can see a mouse from a mile up. She'll spot trouble before it spots you.\""
+           "text": "\"My eagle won't fly east any more. She doesn't like what's in the sky. She can see a mouse from a mile up. Let her keep watch for you.\""
           },
           {
            "set": {
@@ -4741,7 +4817,7 @@
          "then": [
           {
            "say": "solongo",
-           "text": "\"Two notes at once, from one throat. Wait till your troopers hear it. I'll come.\""
+           "text": "\"Everyone's gone quiet since the grey ships came. I don't do quiet. Two notes at once, from one throat. Wait till your lot hear it. I'll come.\""
           },
           {
            "set": {
@@ -4883,7 +4959,7 @@
              "then": [
               {
                "say": "hesketh",
-               "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
+               "text": "\"My bees went quiet the day the grey ships came over. They know. I'd sooner be where somebody's doing something about it. You lot look like you need honey cake.\""
               },
               {
                "set": {
@@ -4931,7 +5007,7 @@
                   },
                   {
                    "say": "hesketh",
-                   "text": "\"My bees can look after the orchard. You lot look like you need honey cake.\""
+                   "text": "\"My bees went quiet the day the grey ships came over. They know. I'd sooner be where somebody's doing something about it. You lot look like you need honey cake.\""
                   },
                   {
                    "set": {
@@ -5069,7 +5145,7 @@
            "then": [
             {
              "say": "pike",
-             "text": "\"I can dig, fence and lift a cow. Two out of three are useful for a lighthouse.\""
+             "text": "\"Those grey ships went right over my barn. I'm not sitting here waiting for them to come back. I can dig, fence and lift a cow. Two out of three are useful for a lighthouse.\""
             },
             {
              "set": {
@@ -5215,7 +5291,7 @@
            "then": [
             {
              "say": "nell",
-             "text": "\"Gates, sluices and stubborn machines. If it opens and shuts, I'm your woman.\""
+             "text": "\"All my life I've kept this gate, and those grey ships just flew over the top of it. I'd like to be some use. If it opens and shuts, I'm your woman.\""
             },
             {
              "set": {
@@ -5263,7 +5339,7 @@
                 },
                 {
                  "say": "nell",
-                 "text": "\"Gates, sluices and stubborn machines. If it opens and shuts, I'm your woman.\""
+                 "text": "\"All my life I've kept this gate, and those grey ships just flew over the top of it. I'd like to be some use. If it opens and shuts, I'm your woman.\""
                 },
                 {
                  "set": {
@@ -5406,7 +5482,7 @@
            "then": [
             {
              "say": "founder",
-             "text": "\"You need things built? I build things. Big things. Stand back.\""
+             "text": "\"A lamp that's been dark a hundred years, and you've got it going? You'll need somebody who can keep it standing. I build big things. Stand back.\""
             },
             {
              "set": {
@@ -5454,7 +5530,7 @@
                 },
                 {
                  "say": "founder",
-                 "text": "\"You need things built? I build things. Big things. Stand back.\""
+                 "text": "\"A lamp that's been dark a hundred years, and you've got it going? You'll need somebody who can keep it standing. I build big things. Stand back.\""
                 },
                 {
                  "set": {
@@ -5636,7 +5712,7 @@
            "then": [
             {
              "say": "reefkeeper",
-             "text": "\"The reef will look after itself for a bit. I'll come. Someone has to keep you lot hydrated.\""
+             "text": "\"Wherever a grey ship drops its anchor, the reef goes pale. I can't stop ships from here. You might. I'll come. Someone has to keep you lot hydrated.\""
             },
             {
              "set": {
@@ -5684,7 +5760,7 @@
                 },
                 {
                  "say": "reefkeeper",
-                 "text": "\"The reef will look after itself for a bit. I'll come. Someone has to keep you lot hydrated.\""
+                 "text": "\"Wherever a grey ship drops its anchor, the reef goes pale. I can't stop ships from here. You might. I'll come. Someone has to keep you lot hydrated.\""
                 },
                 {
                  "set": {
@@ -5851,7 +5927,7 @@
          "then": [
           {
            "say": "lungten",
-           "text": "\"A good teacher goes where the learning is. I hear yours involves a great deal of exploding.\""
+           "text": "\"Frightened people stop asking questions. I should like to be somewhere they haven't stopped. I hear your questions involve a great deal of exploding.\""
           },
           {
            "set": {
@@ -5908,7 +5984,7 @@
               },
               {
                "say": "lungten",
-               "text": "\"A good teacher goes where the learning is. I hear yours involves a great deal of exploding.\""
+               "text": "\"Frightened people stop asking questions. I should like to be somewhere they haven't stopped. I hear your questions involve a great deal of exploding.\""
               },
               {
                "set": {
@@ -5996,7 +6072,7 @@
                 },
                 {
                  "say": "lungten",
-                 "text": "\"A good teacher goes where the learning is. I hear yours involves a great deal of exploding.\""
+                 "text": "\"Frightened people stop asking questions. I should like to be somewhere they haven't stopped. I hear your questions involve a great deal of exploding.\""
                 },
                 {
                  "set": {
@@ -6084,7 +6160,7 @@
            "then": [
             {
              "say": "sonam",
-             "text": "\"Only the top two leaves and a bud, every time. I'm very good at being careful. Can I come?\""
+             "text": "\"Nobody likes picking on the high rows now, in case the ships come back. I'd be braver with a big light on. And I'm very good at being careful. Can I come?\""
             },
             {
              "set": {
@@ -6123,7 +6199,7 @@
                 },
                 {
                  "say": "sonam",
-                 "text": "\"Only the top two leaves and a bud, every time. I'm very good at being careful. Can I come?\""
+                 "text": "\"Nobody likes picking on the high rows now, in case the ships come back. I'd be braver with a big light on. And I'm very good at being careful. Can I come?\""
                 },
                 {
                  "set": {
@@ -6257,7 +6333,7 @@
          "then": [
           {
            "say": "herder",
-           "text": "\"I'll come. The yaks can manage. They mostly manage me.\""
+           "text": "\"The yaks smelled those grey ships before I saw them. Somebody ought to be ready, next time. I'll come. The yaks can manage. They mostly manage me.\""
           },
           {
            "set": {
@@ -6401,7 +6477,7 @@
            "then": [
             {
              "say": "tenzin",
-             "text": "\"Good tea, good answers. Your lighthouse has both now. I'll bring the kettle.\""
+             "text": "\"A light that big brings in anyone who's lost. They'll be cold, and they'll want tea. Your lighthouse should have good tea and good answers. I'll bring the kettle.\""
             },
             {
              "set": {
@@ -6458,7 +6534,7 @@
                 },
                 {
                  "say": "tenzin",
-                 "text": "\"Good tea, good answers. Your lighthouse has both now. I'll bring the kettle.\""
+                 "text": "\"A light that big brings in anyone who's lost. They'll be cold, and they'll want tea. Your lighthouse should have good tea and good answers. I'll bring the kettle.\""
                 },
                 {
                  "set": {
@@ -6559,7 +6635,7 @@
                     },
                     {
                      "say": "tenzin",
-                     "text": "\"Good tea, good answers. Your lighthouse has both now. I'll bring the kettle.\""
+                     "text": "\"A light that big brings in anyone who's lost. They'll be cold, and they'll want tea. Your lighthouse should have good tea and good answers. I'll bring the kettle.\""
                     },
                     {
                      "set": {
@@ -6699,7 +6775,7 @@
                       },
                       {
                        "say": "tenzin",
-                       "text": "\"Good tea, good answers. Your lighthouse has both now. I'll bring the kettle.\""
+                       "text": "\"A light that big brings in anyone who's lost. They'll be cold, and they'll want tea. Your lighthouse should have good tea and good answers. I'll bring the kettle.\""
                       },
                       {
                        "set": {
@@ -6816,7 +6892,7 @@
          "then": [
           {
            "say": "tashi",
-           "text": "\"A lighthouse that needs an archer? I'll bring my own arrows. And my own snacks.\""
+           "text": "\"There were grey ships over the Clash, and all I had to shoot at was a straw target. I'm not missing the next one. I'll bring my own arrows. And my own snacks.\""
           },
           {
            "set": {
@@ -6931,7 +7007,7 @@
            "then": [
             {
              "say": "kiteboy",
-             "text": "\"Can I fly kites off the top of the lighthouse? Yes? I'M IN!\""
+             "text": "\"From the top of a lighthouse I'd see a grey ship before ANYBODY. And I could fly kites off it. Yes? I'M IN!\""
             },
             {
              "set": {
@@ -6979,7 +7055,7 @@
                 },
                 {
                  "say": "kiteboy",
-                 "text": "\"Can I fly kites off the top of the lighthouse? Yes? I'M IN!\""
+                 "text": "\"From the top of a lighthouse I'd see a grey ship before ANYBODY. And I could fly kites off it. Yes? I'M IN!\""
                 },
                 {
                  "set": {
@@ -7117,7 +7193,7 @@
          "then": [
           {
            "say": "yangchen",
-           "text": "\"My calf is safe, thanks to you. Butter tea for the whole lighthouse, then!\""
+           "text": "\"My calf is safe, thanks to you. Somebody else's isn't, tonight. I'd like to help you with the next one. Butter tea for the whole lighthouse, then!\""
           },
           {
            "set": {
@@ -7271,7 +7347,7 @@
            "then": [
             {
              "say": "mo",
-             "text": "\"Zoom and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+             "text": "\"Zoom rolls up in a ball whenever a grey ship goes over. I bet he wouldn't, next to a lamp that big. Where I go, he goes. In a jar. With a leaf.\""
             },
             {
              "set": {
@@ -7310,7 +7386,7 @@
                 },
                 {
                  "say": "mo",
-                 "text": "\"Zoom and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                 "text": "\"Zoom rolls up in a ball whenever a grey ship goes over. I bet he wouldn't, next to a lamp that big. Where I go, he goes. In a jar. With a leaf.\""
                 },
                 {
                  "set": {
@@ -7420,7 +7496,7 @@
                     },
                     {
                      "say": "mo",
-                     "text": "\"Zoom and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                     "text": "\"Zoom rolls up in a ball whenever a grey ship goes over. I bet he wouldn't, next to a lamp that big. Where I go, he goes. In a jar. With a leaf.\""
                     },
                     {
                      "set": {
@@ -7574,7 +7650,7 @@
                       },
                       {
                        "say": "mo",
-                       "text": "\"Zoom and me are a team. Where I go, he goes. In a jar. With a leaf.\""
+                       "text": "\"Zoom rolls up in a ball whenever a grey ship goes over. I bet he wouldn't, next to a lamp that big. Where I go, he goes. In a jar. With a leaf.\""
                       },
                       {
                        "set": {
@@ -7938,7 +8014,7 @@
            "then": [
             {
              "say": "dunn",
-             "text": "\"A mill is just gears and patience. I've plenty of both. Count me in.\""
+             "text": "\"I can see your lamp from my top window. First night in my life I could. A lamp that turns is just gears and patience, and I've plenty of both. Count me in.\""
             },
             {
              "set": {
@@ -7986,7 +8062,7 @@
                 },
                 {
                  "say": "dunn",
-                 "text": "\"A mill is just gears and patience. I've plenty of both. Count me in.\""
+                 "text": "\"I can see your lamp from my top window. First night in my life I could. A lamp that turns is just gears and patience, and I've plenty of both. Count me in.\""
                 },
                 {
                  "set": {
@@ -8197,7 +8273,7 @@
          "then": [
           {
            "say": "haldis",
-           "text": "\"A lighthouse is just a tall thing that needs a rope. Count me in.\""
+           "text": "\"When the fog's in, your lamp's the only thing we can see from up here. I'd like it to stay lit. A lighthouse is just a tall thing that needs a rope. Count me in.\""
           },
           {
            "set": {
@@ -8235,7 +8311,7 @@
             },
             {
              "say": "haldis",
-             "text": "\"A lighthouse is just a tall thing that needs a rope. Count me in.\""
+             "text": "\"When the fog's in, your lamp's the only thing we can see from up here. I'd like it to stay lit. A lighthouse is just a tall thing that needs a rope. Count me in.\""
             },
             {
              "set": {
@@ -8321,7 +8397,7 @@
               },
               {
                "say": "haldis",
-               "text": "\"A lighthouse is just a tall thing that needs a rope. Count me in.\""
+               "text": "\"When the fog's in, your lamp's the only thing we can see from up here. I'd like it to stay lit. A lighthouse is just a tall thing that needs a rope. Count me in.\""
               },
               {
                "set": {
@@ -8442,7 +8518,7 @@
            "then": [
             {
              "say": "moss",
-             "text": "\"Up a lighthouse? That's just a cliff with windows. YES.\""
+             "text": "\"That's YOUR light? The one we can see from up here? A lighthouse is just a cliff with windows. YES. I'm coming.\""
             },
             {
              "set": {
@@ -8490,7 +8566,7 @@
                 },
                 {
                  "say": "moss",
-                 "text": "\"Up a lighthouse? That's just a cliff with windows. YES.\""
+                 "text": "\"That's YOUR light? The one we can see from up here? A lighthouse is just a cliff with windows. YES. I'm coming.\""
                 },
                 {
                  "set": {
@@ -10013,7 +10089,7 @@
          "then": [
           {
            "say": "peg",
-           "text": "\"Every letter for the lighthouse, delivered. Even the ones that smell funny.\""
+           "text": "\"My letters keep coming back. \"Nobody answers.\" I'd like to work with folk who'll go and find out why. And your post will be on time. Even the ones that smell funny.\""
           },
           {
            "set": {
@@ -10131,7 +10207,7 @@
            "then": [
             {
              "say": "fizz",
-             "text": "\"Too small for the big works? Ha! I'll build you something bigger than the foreman.\""
+             "text": "\"The foreman says I'm too small to help with the grey ships. You're not much bigger than me! I'll build you something bigger than the foreman.\""
             },
             {
              "set": {
@@ -10179,7 +10255,7 @@
                 },
                 {
                  "say": "fizz",
-                 "text": "\"Too small for the big works? Ha! I'll build you something bigger than the foreman.\""
+                 "text": "\"The foreman says I'm too small to help with the grey ships. You're not much bigger than me! I'll build you something bigger than the foreman.\""
                 },
                 {
                  "set": {
@@ -10307,7 +10383,7 @@
          "then": [
           {
            "say": "oona",
-           "text": "\"A net's only holes tied together. So's a team. I'm in.\""
+           "text": "\"The boats won't stay out after dark now. They might, with your lamp lit. A net's only holes tied together, and so's a team. I'm in.\""
           },
           {
            "set": {
@@ -10425,7 +10501,7 @@
            "then": [
             {
              "say": "katla",
-             "text": "\"I've walked on glaciers and lava. A lighthouse is easy. Lead on.\""
+             "text": "\"Folk used to ask me the way up the mountain. Now they ask me the way out. I'd sooner lead them somewhere with a light on. Lead on.\""
             },
             {
              "set": {
@@ -10464,7 +10540,7 @@
                 },
                 {
                  "say": "katla",
-                 "text": "\"I've walked on glaciers and lava. A lighthouse is easy. Lead on.\""
+                 "text": "\"Folk used to ask me the way up the mountain. Now they ask me the way out. I'd sooner lead them somewhere with a light on. Lead on.\""
                 },
                 {
                  "set": {
@@ -10601,7 +10677,7 @@
          "then": [
           {
            "say": "nasrin",
-           "text": "\"Your ships will never get lost again. Not on a clear night, anyway.\""
+           "text": "\"There's a patch of sky, over in the east, where the stars have gone dim. I want to be with somebody who's asking why. And your ships will never get lost again. Not on a clear night, anyway.\""
           },
           {
            "set": {
@@ -10640,7 +10716,7 @@
               },
               {
                "say": "nasrin",
-               "text": "\"Your ships will never get lost again. Not on a clear night, anyway.\""
+               "text": "\"There's a patch of sky, over in the east, where the stars have gone dim. I want to be with somebody who's asking why. And your ships will never get lost again. Not on a clear night, anyway.\""
               },
               {
                "set": {
@@ -10728,7 +10804,7 @@
                 },
                 {
                  "say": "nasrin",
-                 "text": "\"Your ships will never get lost again. Not on a clear night, anyway.\""
+                 "text": "\"There's a patch of sky, over in the east, where the stars have gone dim. I want to be with somebody who's asking why. And your ships will never get lost again. Not on a clear night, anyway.\""
                 },
                 {
                  "set": {
@@ -10843,7 +10919,7 @@
            "then": [
             {
              "say": "bramble",
-             "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
+             "text": "\"The press works! So I'm not needed here, and you've got people turning up hungry. I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
             },
             {
              "set": {
@@ -10885,7 +10961,7 @@
                   },
                   {
                    "say": "bramble",
-                   "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
+                   "text": "\"The press works! So I'm not needed here, and you've got people turning up hungry. I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
                   },
                   {
                    "set": {
@@ -10979,7 +11055,7 @@
                     },
                     {
                      "say": "bramble",
-                     "text": "\"A press that works! I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
+                     "text": "\"The press works! So I'm not needed here, and you've got people turning up hungry. I'll come and make juice for your lot. Apple, mostly. Sometimes pear.\""
                     },
                     {
                      "set": {
@@ -12227,7 +12303,7 @@
      "g110"
     ]
    },
-   "name": "Caravan-master Shirin"
+   "name": "Trader Shirin"
   },
   {
    "id": "q-kaveh-11",
@@ -14800,6 +14876,213 @@
     "flag": "riftScene.cloudspire"
    },
    "name": "Norbu"
+  },
+  {
+   "id": "faces-ln2",
+   "map": "gl-puddlebrook",
+   "x": 20,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Every face in the lantern light is somebody Lee knows."
+    },
+    {
+     "if": {
+      "flag": "gurgle.done",
+      "not": [
+       "night.gurgle.done"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Down on the harbour steps, Pearl is sharing a herring with Button. Button is having nearly all of it."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "glitterway.done",
+      "not": [
+       "night.glitterway.done"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Old Grumble has sat down next to Granny, and he won't budge. He likes it when she laughs."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "countess.done",
+      "not": [
+       "night.countess.done"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The boot crabs march once round the square, in step, and everybody claps."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "hurtle.done",
+      "not": [
+       "night.hurtle.done"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The Weighmaster is counting the lanterns. It has got to three hundred and six, and it has never been so happy."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "cloudspire.done",
+      "not": [
+       "night.cloudspire.done",
+       "kd.broken.cloudspire"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Dema rings the bell on the town hall, for anybody who's running late."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "clanghammer.done",
+      "not": [
+       "night.clanghammer.done",
+       "kd.broken.clanghammer"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Hob lifts the last string of bunting into place, ever so gently, with a crane made out of a ladder."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "emberglen.done",
+      "not": [
+       "night.emberglen.done",
+       "kd.broken.emberglen"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Una looks at her watch. \"Not yet,\" she says. \"Not yet. NOW.\" And a pan of Emberglen buns comes out, exactly hot enough."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "sunmarch.done",
+      "not": [
+       "night.sunmarch.done",
+       "kd.broken.sunmarch"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Darya has set out her clay jars by the well. The water's cold, and nobody has to pay for it."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "frostmoor.done",
+      "not": [
+       "night.frostmoor.done"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Batu gallops into the square with one last letter. It's for Loughlan. He eats it."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "tidewhistle.done",
+      "not": [
+       "night.tidewhistle.done"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The wind turns, and brings a tune in off the sea: every bell in Tidewhistle, playing the boats home. Captain Ami sails in to the sound of it, and doesn't get lost once."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "humdrum.done",
+      "not": [
+       "night.humdrum.done"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Mmmm, goes something enormous behind the hill. Mmm! goes something very small, a bit late."
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "ch.warm",
+      "not": [
+       "night.ch.warm",
+       "kd.broken.clanghammer"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The Old Workings have sent two hundred and twelve lamps, all lit, and all polished."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": "g108"
+   },
+   "name": "Faces in the crowd"
+  },
+  {
+   "id": "loughlan-ln2",
+   "map": "gl-puddlebrook",
+   "x": 14,
+   "y": 13,
+   "look": "loughlan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Loughlan is up long past his bedtime. He's wearing {hat}. He looks magnificent."
+    }
+   ],
+   "when": {
+    "stage": "g108"
+   },
+   "name": "Loughlan"
   }
  ],
  "steps": [
@@ -19299,7 +19582,7 @@
      },
      {
       "if": {
-       "not": "glWater"
+       "not": "glLaozi"
       },
       "then": [
        {
@@ -19320,7 +19603,7 @@
        },
        {
         "set": {
-         "glWater": true
+         "glLaozi": true
         }
        }
       ]
@@ -20051,7 +20334,7 @@
       "then": [
        {
         "say": "baker",
-        "text": "\"You star! Here, a lantern bun, still warm. One for the hound too, before he takes it.\""
+        "text": "\"You star! Here, a lantern bun, still warm. One for the hound too, before he takes it. Go and eat them by the old well, love. Best seat in town.\""
        },
        {
         "say": "",
@@ -21797,7 +22080,7 @@
    },
    {
     "say": "kade",
-    "text": "\"Tomorrow, then? Same time. Pip insists. Pip's going to marry your dog.\""
+    "text": "\"Tomorrow, then? Same time. Pip insists. Pip's going to marry your dog. Oh, and Nan Tilly wants you. Far end of the sky trail, she said.\""
    },
    {
     "set": {
@@ -22919,6 +23202,10 @@
        },
        {
         "say": "",
+        "text": "Nan says it's where every Lightkeeper has practised, since the lighthouse was built."
+       },
+       {
+        "say": "",
         "text": "This time Lee doesn't poke it. He lets a little of the Old Light run down his fingers into the water."
        },
        {
@@ -22963,12 +23250,20 @@
       "text": "Lee unrolls the torn page from Nan's journal next to them. In Nan's handwriting, it lists three places, each with a little star."
      },
      {
+      "say": "",
+      "text": "Under the third one, the page stops. Somebody has ripped the bottom off."
+     },
+     {
       "say": "rhea",
       "text": "\"\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\"\""
      },
      {
       "say": "nan",
       "text": "\"Lightwells. Places where the Old Light pools, like rainwater in a dip. I wrote that list fifty years ago.\""
+     },
+     {
+      "say": "nan",
+      "text": "\"There were more, further down. I was young, and I walked a long way.\""
      },
      {
       "say": "rhea",
@@ -23710,6 +24005,10 @@
       }
      },
      {
+      "say": "kade",
+      "text": "\"That page has little stars on it, like places on a map. And there's a whole room full of maps at the top of your tower.\""
+     },
+     {
       "stage": "g33"
      },
      {
@@ -24447,207 +24746,234 @@
     "mood": ""
    }
   ],
+  "brakkTrials": [
+   {
+    "say": "brakk",
+    "text": "\"Three trials. Beat me in two and I'm yours.\""
+   },
+   {
+    "say": "",
+    "text": "Trial one: arm-wrestling. Lee puts his elbow on the barrel. Brakk puts his elbow on the barrel. There is a short, sad thump."
+   },
+   {
+    "say": "brakk",
+    "text": "\"One to me. Trial two: move that boulder off the path. I can do it. Can you?\""
+   },
+   {
+    "choose": "The boulder's twice Lee's size. What does he do?",
+    "options": [
+     {
+      "label": "A long plank over a small rock",
+      "do": [
+       {
+        "if": {
+         "not": "bs.brakkTrials.1"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.brakkTrials.1": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
+       {
+        "say": "",
+        "text": "Lee wedges a long plank under the boulder, over a small rock, and hangs off the far end."
+       }
+      ]
+     },
+     {
+      "label": "Push it with his shoulder",
+      "do": [
+       {
+        "set": {
+         "bs.brakkTrials.1": true
+        }
+       },
+       {
+        "say": "",
+        "text": "Lee pushes until his trainers skid. Nothing. He looks at a long plank lying in the grass."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "rhea",
+    "text": "\"A lever. The little rock's the pivot. The further from it I push, the less force I need. It worked on Snooze's valve, and it'll work on this.\""
+   },
+   {
+    "say": "",
+    "text": "The boulder rolls over with a thud. Brakk scratches his head."
+   },
+   {
+    "say": "brakk",
+    "text": "\"One each. Trial three: tug of war. Just you and me. Here's the rope.\""
+   },
+   {
+    "choose": "Brakk is three times Lee's weight. How does Lee win a tug of war?",
+    "options": [
+     {
+      "label": "Dig his heels in and hope",
+      "do": [
+       {
+        "set": {
+         "bs.brakkTrials.2": true
+        }
+       },
+       {
+        "say": "",
+        "text": "Brakk tugs once, gently. Lee flies across the grass on his tummy. Spitting out grass, he spots two old pulley blocks by the jetty."
+       },
+       {
+        "say": "",
+        "text": "He runs the rope round them, back and forth, so four lengths of rope run between them."
+       }
+      ]
+     },
+     {
+      "label": "Rig the rope through pulleys",
+      "do": [
+       {
+        "if": {
+         "not": "bs.brakkTrials.2"
+        },
+        "then": [
+         {
+          "set": {
+           "bs.brakkTrials.2": true
+          }
+         },
+         {
+          "add": {
+           "brainSparks": 1
+          }
+         },
+         {
+          "pay": -10,
+          "then": []
+         },
+         {
+          "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
+         }
+        ]
+       },
+       {
+        "say": "",
+        "text": "Lee runs the rope round two old pulley blocks from the jetty, back and forth, so four lengths of rope run between them."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "say": "rhea",
+    "text": "\"A block and tackle. Four ropes share the load, so I only need to pull with about a quarter of the force. I just have to pull four times as far.\""
+   },
+   {
+    "say": "",
+    "text": "Brakk heaves. Lee pulls, and pulls, and pulls, a very long way. And Brakk, very slowly and very surprised, slides across the line."
+   },
+   {
+    "say": "",
+    "text": "He sits down in the grass and laughs his huge rumbly laugh."
+   },
+   {
+    "say": "brakk",
+    "text": "\"Two to one. Science beats muscles. Don't tell Midge.\""
+   },
+   {
+    "say": "brakk",
+    "text": "\"Guard captain, then. Anyone who wants to hurt the people in this lighthouse goes through me first.\""
+   },
+   {
+    "set": {
+     "chair.brakk": true
+    }
+   },
+   {
+    "toast": "Brakk takes the guard captain's chair."
+   },
+   {
+    "mood": ""
+   }
+  ],
   "brakkLH": [
    {
     "if": {
-     "flag": "glBrakkFair",
-     "not": "chair.brakk"
+     "flag": "chair.brakk"
     },
     "then": [
      {
-      "mood": "hope"
-     },
-     {
       "say": "brakk",
-      "text": "\"Lightbulb! I hear you need a guard captain. You beat me fair at the Clash. But the champion of Cloudspire doesn't follow just anybody.\""
-     },
-     {
-      "say": "brakk",
-      "text": "\"Three trials. Beat me in two and I'm yours.\""
-     },
-     {
-      "say": "",
-      "text": "Trial one: arm-wrestling. Lee puts his elbow on the barrel. Brakk puts his elbow on the barrel. There is a short, sad thump."
-     },
-     {
-      "say": "brakk",
-      "text": "\"One to me. Trial two: move that boulder off the path. I can do it. Can you?\""
-     },
-     {
-      "choose": "The boulder's twice Lee's size. What does he do?",
-      "options": [
-       {
-        "label": "A long plank over a small rock",
-        "do": [
-         {
-          "if": {
-           "not": "bs.brakkLH.1"
-          },
-          "then": [
-           {
-            "set": {
-             "bs.brakkLH.1": true
-            }
-           },
-           {
-            "add": {
-             "brainSparks": 1
-            }
-           },
-           {
-            "pay": -10,
-            "then": []
-           },
-           {
-            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
-           }
-          ]
-         },
-         {
-          "say": "",
-          "text": "Lee wedges a long plank under the boulder, over a small rock, and hangs off the far end."
-         }
-        ]
-       },
-       {
-        "label": "Push it with his shoulder",
-        "do": [
-         {
-          "set": {
-           "bs.brakkLH.1": true
-          }
-         },
-         {
-          "say": "",
-          "text": "Lee pushes until his trainers skid. Nothing. He looks at a long plank lying in the grass."
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "say": "rhea",
-      "text": "\"A lever. The little rock's the pivot. The further from it I push, the less force I need. It worked on Snooze's valve, and it'll work on this.\""
-     },
-     {
-      "say": "",
-      "text": "The boulder rolls over with a thud. Brakk scratches his head."
-     },
-     {
-      "say": "brakk",
-      "text": "\"One each. Trial three: tug of war. Just you and me. Here's the rope.\""
-     },
-     {
-      "choose": "Brakk is three times Lee's weight. How does Lee win a tug of war?",
-      "options": [
-       {
-        "label": "Dig his heels in and hope",
-        "do": [
-         {
-          "set": {
-           "bs.brakkLH.2": true
-          }
-         },
-         {
-          "say": "",
-          "text": "Brakk tugs once, gently. Lee flies across the grass on his tummy. Spitting out grass, he spots two old pulley blocks by the jetty."
-         },
-         {
-          "say": "",
-          "text": "He runs the rope round them, back and forth, so four lengths of rope run between them."
-         }
-        ]
-       },
-       {
-        "label": "Rig the rope through pulleys",
-        "do": [
-         {
-          "if": {
-           "not": "bs.brakkLH.2"
-          },
-          "then": [
-           {
-            "set": {
-             "bs.brakkLH.2": true
-            }
-           },
-           {
-            "add": {
-             "brainSparks": 1
-            }
-           },
-           {
-            "pay": -10,
-            "then": []
-           },
-           {
-            "toast": "Sharp thinking! +1 Brain Spark, +10 coin"
-           }
-          ]
-         },
-         {
-          "say": "",
-          "text": "Lee runs the rope round two old pulley blocks from the jetty, back and forth, so four lengths of rope run between them."
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "say": "rhea",
-      "text": "\"A block and tackle. Four ropes share the load, so I only need to pull with about a quarter of the force. I just have to pull four times as far.\""
-     },
-     {
-      "say": "",
-      "text": "Brakk heaves. Lee pulls, and pulls, and pulls, a very long way. And Brakk, very slowly and very surprised, slides across the line."
-     },
-     {
-      "say": "",
-      "text": "He sits down in the grass and laughs his huge rumbly laugh."
-     },
-     {
-      "say": "brakk",
-      "text": "\"Two to one. Science beats muscles. Don't tell Midge.\""
-     },
-     {
-      "say": "brakk",
-      "text": "\"Guard captain, then. Anyone who wants to hurt the people in this lighthouse goes through me first.\""
-     },
-     {
-      "set": {
-       "chair.brakk": true
-      }
-     },
-     {
-      "toast": "Brakk takes the guard captain's chair."
-     },
-     {
-      "mood": ""
+      "text": "\"Nobody gets past me. Nobody. Unless they've got pulleys.\""
      }
     ],
     "else": [
      {
       "if": {
-       "flag": "glBrakkTrick"
+       "flag": "glBrakkFair"
       },
       "then": [
        {
-        "say": "brakk",
-        "text": "\"You tricked me at the Clash, lightbulb. With a rope. In front of everyone.\""
-       },
-       {
-        "say": "",
-        "text": "He folds his arms and looks out at the sea."
+        "mood": "hope"
        },
        {
         "say": "brakk",
-        "text": "\"I'm not working for someone who wins like that. Not yet, anyway.\""
+        "text": "\"Lightbulb! I hear you need a guard captain. You beat me fair at the Clash. But the champion of Cloudspire doesn't follow just anybody.\""
+       },
+       {
+        "run": "brakkTrials"
        }
       ],
       "else": [
        {
-        "say": "brakk",
-        "text": "\"Nobody gets past me. Nobody. Unless they've got pulleys.\""
+        "if": {
+         "flag": "glBrakkSoft"
+        },
+        "then": [
+         {
+          "mood": "hope"
+         },
+         {
+          "say": "brakk",
+          "text": "\"Lightbulb. I hear you need a guard captain. You tricked me at the Clash. But you beat me fair at the spring. And I gave you a bun, so that's that.\""
+         },
+         {
+          "say": "brakk",
+          "text": "\"I'm still the champion of Cloudspire, though. I don't follow just anybody.\""
+         },
+         {
+          "run": "brakkTrials"
+         }
+        ],
+        "else": [
+         {
+          "say": "brakk",
+          "text": "\"You tricked me at the Clash, lightbulb. With a rope. In front of everyone.\""
+         },
+         {
+          "say": "",
+          "text": "He folds his arms and looks out at the sea."
+         },
+         {
+          "say": "brakk",
+          "text": "\"I'm not working for someone who wins like that. Not yet, anyway.\""
+         }
+        ]
        }
       ]
      }
@@ -24785,6 +25111,10 @@
     "text": "A workbench full of spare mirrors and beam splitters from the lamp."
    },
    {
+    "say": "",
+    "text": "There's a card propped against them, in Nan's handwriting: \"LIGHTKEEPER'S PRACTICE. IT'S HARDER THAN IT LOOKS.\""
+   },
+   {
     "say": "rhea",
     "text": "\"Light bounces off a mirror at the same angle it hits it. I can steer it anywhere with enough of these.\""
    },
@@ -24809,7 +25139,7 @@
   "curvedwall": [
    {
     "say": "",
-    "text": "The lamp throws big shadows of the clutter onto the curved white wall."
+    "text": "The lamp throws big shadows of the clutter onto the curved white wall. Somebody has pencilled scores in the corner. Nan's is the highest."
    },
    {
     "say": "rhea",
@@ -24845,16 +25175,7 @@
    {
     "if": {
      "stage": [
-      "g30",
-      "g31",
-      "g32",
-      "g33",
-      "g34",
-      "g35",
-      "g36",
-      "g37",
-      "g38",
-      "g39"
+      "g34"
      ]
     },
     "then": [
@@ -24993,6 +25314,24 @@
      {
       "say": "",
       "text": "News from the herald: Umbrax has fled to the Grey Spire. The whole council is ready."
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g30",
+      "g31",
+      "g32",
+      "g33",
+      "g35",
+      "g36"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "News from the herald: the lighthouse is lit, and the council still has empty chairs. Find people worth having."
      }
     ]
    },
@@ -26059,6 +26398,14 @@
    },
    {
     "say": "nan",
+    "text": "\"A hot spring... Oh. That was on my list, Lee. On the bit that got torn off.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Then the Armada's got it on theirs.\""
+   },
+   {
+    "say": "nan",
     "text": "\"There's a tide road. A stone causeway over the sand. Twice a day the sea covers it.\""
    },
    {
@@ -26644,6 +26991,51 @@
       "then": [
        {
         "stage": "g52"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": [
+        "glDye",
+        "chair.panic"
+       ]
+      },
+      "then": [
+       {
+        "set": {
+         "glOnlyHorn": true
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": [
+        "glDye",
+        "glDebateCalled"
+       ]
+      },
+      "then": [
+       {
+        "set": {
+         "glOnlyTansy": true
+        }
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": [
+        "chair.panic",
+        "glDebateCalled"
+       ]
+      },
+      "then": [
+       {
+        "set": {
+         "glOnlyCave": true
+        }
        }
       ]
      }
@@ -27557,7 +27949,15 @@
    },
    {
     "say": "nan",
+    "text": "\"The old water. And the moor. That's the bottom of the page, Lee. That's all of it.\""
+   },
+   {
+    "say": "nan",
     "text": "\"The eastern road. Sunmarch first, then over the pass to Frostmoor. The caravans cross the desert from Emberglen's far side.\""
+   },
+   {
+    "say": "kade",
+    "text": "\"I'd fly you there. But it's all grey ships, out east. They own the sky.\""
    },
    {
     "say": "marisol",
@@ -28456,7 +28856,7 @@
     "then": [
      {
       "say": "",
-      "text": "Dr Tansy Panic arrives by sky-boat at sunset, calm as ever, and checks them both. A twisted knee for Kade. A badly bruised leg for Charlee. Rest, she says. No running for either of them."
+      "text": "Dr Tansy Panic comes over the pass on a supply sledge at sunset, calm as ever, and checks them both. A twisted knee for Kade. A badly bruised leg for Charlee. Rest, she says. No running for either of them."
      }
     ]
    }
@@ -28632,6 +29032,18 @@
    {
     "say": "",
     "text": "Nan hugs him, hard, and doesn't ask anything. She looks at his wrist, and then at his face, and pours the tea."
+   },
+   {
+    "say": "nan",
+    "text": "\"They've been to every place I wrote down. There's only one light left they haven't got.\""
+   },
+   {
+    "say": "",
+    "text": "Above them, the great lamp turns."
+   },
+   {
+    "say": "nan",
+    "text": "\"But the sky's been empty for days. So let's have your family here, while it's quiet.\""
    },
    {
     "run": "toVisit"
@@ -30143,7 +30555,7 @@
        },
        {
         "say": "rootwarden",
-        "text": "\"Ah. Your boy came through here a few days ago, in a grey cage on a grey cart. He dropped this through the bars.\""
+        "text": "\"Ah. Your boy came through here a few days ago. The grey ship can't land in the trees, so they'd put him on a cart, in a cage. He dropped this through the bars.\""
        },
        {
         "say": "",
@@ -30153,7 +30565,7 @@
       "else": [
        {
         "say": "rootwarden",
-        "text": "\"A golden dog went by in a grey cage a few days ago. He barked at our door the whole way past. Like he wanted someone to know he'd been.\""
+        "text": "\"A golden dog went by a few days ago. The grey ship can't land in the trees, so they'd put him on a cart, in a cage. He barked at our door the whole way past. Like he wanted someone to know he'd been.\""
        },
        {
         "say": "",
@@ -30645,7 +31057,7 @@
    },
    {
     "say": "kade",
-    "text": "\"I've had it for weeks. I was waiting for the right moment. This is the right moment.\""
+    "text": "\"I've had it for days. I was waiting for the right moment. This is the right moment.\""
    },
    {
     "say": "",
@@ -31740,12 +32152,515 @@
    },
    {
     "if": {
+     "flag": "glSaveCrowd",
+     "not": "kd.broken.cloudspire"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The first sky-boat down is packed with people from the Grand Clash. \"You came back for us, that day,\" says the pilot. \"So.\""
+     }
+    ]
+   },
+   {
+    "if": {
      "flag": "glSkyeHome"
     },
     "then": [
      {
       "say": "",
       "text": "And at the edge of the camp, in borrowed colours, stand half of the old Armada, with Skye Pottle at their head. Her father has knitted her a hat."
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "gurgle.done",
+     "not": [
+      "glCampFull",
+      "camp.gurgle.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Something comes clanking into the camp, dripping. Old Clonk has walked the whole way along the sea bed. He is in a very good mood, for him."
+     },
+     {
+      "set": {
+       "camp.gurgle.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "glitterway.done",
+     "not": [
+      "glCampFull",
+      "camp.glitterway.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Behind the hounds, not hurrying, comes Old Grumble. He is still wearing his tag. Somebody has scratched out WAIT HERE."
+     },
+     {
+      "set": {
+       "camp.glitterway.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "countess.done",
+     "not": [
+      "glCampFull",
+      "camp.countess.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Left, right, left, right. It's the boot crabs from the Groaning Countess, marching in step. They have polished their boots."
+     },
+     {
+      "set": {
+       "camp.countess.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "hurtle.done",
+     "not": [
+      "glCampFull",
+      "camp.hurtle.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "At the top of the path the Weighmaster is counting everybody in. The needle swings, wobbles, and settles. \"ALL HERE,\" it says."
+     },
+     {
+      "set": {
+       "camp.hurtle.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "cloudspire.done",
+     "not": [
+      "glCampFull",
+      "camp.cloudspire.done",
+      "kd.broken.cloudspire"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "At the end of the ridge, Dema is ringing a bell. One by one, out of the dark, the last sky-boats come in to the sound of it."
+     },
+     {
+      "set": {
+       "camp.cloudspire.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "clanghammer.done",
+     "not": [
+      "glCampFull",
+      "camp.clanghammer.done",
+      "kd.broken.clanghammer"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "A yellow crane comes over the ridge, very slowly, on a steam cart. Behind it are eleven more steam carts. Hob is waving. He is also saying sorry to the grass."
+     },
+     {
+      "set": {
+       "camp.clanghammer.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "emberglen.done",
+     "not": [
+      "glCampFull",
+      "camp.emberglen.done",
+      "kd.broken.emberglen"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Ashfell and Steamrift are sharing one pan of buns. There's somebody from each clan holding the handle."
+     },
+     {
+      "set": {
+       "camp.emberglen.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "sunmarch.done",
+     "not": [
+      "glCampFull",
+      "camp.sunmarch.done",
+      "kd.broken.sunmarch"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Darya goes from tent to tent with a clay jar on her hip. Cold water, for every company, all the way from Sunmarch."
+     },
+     {
+      "set": {
+       "camp.sunmarch.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "frostmoor.done",
+     "not": [
+      "glCampFull",
+      "camp.frostmoor.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Batu has ridden the whole length of the ridge with a bag of post. Everybody gets a letter. Even Charlee."
+     },
+     {
+      "set": {
+       "camp.frostmoor.done": true
+      }
+     },
+     {
+      "add": {
+       "glCampFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glCampFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glCampFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "won.tourney.hammer-bout"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Keeper Wren walks in, with half the League behind her: fur, feathers, claws and all. Not one of them is on a lead."
+     }
+    ]
+   },
+   {
+    "set": {
+     "glCameAnyway": false
+    }
+   },
+   {
+    "if": {
+     "flag": "gurgle.done"
+    },
+    "then": [
+     {
+      "set": {
+       "glCameAnyway": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "glitterway.done"
+    },
+    "then": [
+     {
+      "set": {
+       "glCameAnyway": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "countess.done"
+    },
+    "then": [
+     {
+      "set": {
+       "glCameAnyway": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "hurtle.done"
+    },
+    "then": [
+     {
+      "set": {
+       "glCameAnyway": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "humdrum.done"
+    },
+    "then": [
+     {
+      "set": {
+       "glCameAnyway": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "mornings.done"
+    },
+    "then": [
+     {
+      "set": {
+       "glCameAnyway": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kettle.done"
+    },
+    "then": [
+     {
+      "set": {
+       "glCameAnyway": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "muddlewood.done"
+    },
+    "then": [
+     {
+      "set": {
+       "glCameAnyway": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "glCameAnyway"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Some of them, nobody had come for in years. They came anyway."
+     }
+    ]
+   },
+   {
+    "if": {
+     "atLeast": {
+      "glRecruits": 15
+     }
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "There aren't enough tents."
      }
     ]
    }
@@ -31763,6 +32678,17 @@
      {
       "say": "",
       "text": "Behind the tents, Daddy and the cooks of The Crumb café have built a fire under a frying pan the size of a pond."
+     },
+     {
+      "if": {
+       "flag": "higglebridge.done"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Nettie Plank and the bargees of Higglebridge brought the eggs. They tried to pay Daddy for taking them."
+       }
+      ]
      },
      {
       "say": "dad",
@@ -31816,6 +32742,22 @@
       "text": "By the fire, Nan has lit seven lanterns in a row along the ridge. One for each chair at the round table."
      },
      {
+      "say": "",
+      "text": "At the end of the row, Lee plants his own banner. That one's for everybody who hasn't got a chair."
+     },
+     {
+      "if": {
+       "flag": "mornings.done",
+       "not": "kd.broken.sunmarch"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Somebody has hung mirrors all down the ridge, from the House of a Thousand Mornings. Each one catches the light and hands it on to the next, as far as the very last tent."
+       }
+      ]
+     },
+     {
       "say": "nan",
       "text": "\"When the Light first came, it was a scary thing that happened to you. Now look at you. You decide what it does.\""
      },
@@ -31830,6 +32772,17 @@
      {
       "say": "",
       "text": "Charlee sneezes, decisively."
+     },
+     {
+      "if": {
+       "flag": "humdrum.done"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "The ground begins to hum. It's low, and it goes right down into your socks. One by one, along the whole ridge, people hum back."
+       }
+      ]
      },
      {
       "army": "gl-spire",
@@ -31855,6 +32808,17 @@
    {
     "say": "",
     "text": "The Gloam's army breaks and scatters across the grey plain. The gate of the Grey Spire swings open."
+   },
+   {
+    "if": {
+     "flag": "kettle.done"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Far away, over the hills, one deep bell begins to ring. It isn't a warning. It's Hrefna. All's well."
+     }
+    ]
    },
    {
     "fade": "Up the Grey Spire."
@@ -31895,6 +32859,10 @@
      {
       "say": "",
       "text": "Behind Lee, one by one, the council's seven lanterns come floating up the stairwell, carried on the warm air from Nan's fire below. And a golden dog stands at his side."
+     },
+     {
+      "say": "",
+      "text": "Lee tilts his hands, the way he tilts the mirrors in the lamp room. Seven beams of light swing round, and meet."
      },
      {
       "if": {
@@ -32005,6 +32973,17 @@
    {
     "say": "",
     "text": "All across the Gloam, the needle spires crack and crumble. Colour comes flooding back into the land like a tide coming in: green, then gold, then blue."
+   },
+   {
+    "if": {
+     "flag": "muddlewood.done"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The very first green thing is a cushion of moss from the Muddlewood. The Root Warden is already kneeling beside it, with that sack of seeds."
+     }
+    ]
    },
    {
     "if": {
@@ -32119,6 +33098,503 @@
       "text": "Then they do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""
      }
     ]
+   },
+   {
+    "if": {
+     "flag": "gurgle.done",
+     "not": [
+      "glNightFull",
+      "night.gurgle.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Down on the harbour steps, Pearl is sharing a herring with Button. Button is having nearly all of it."
+     },
+     {
+      "set": {
+       "night.gurgle.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "glitterway.done",
+     "not": [
+      "glNightFull",
+      "night.glitterway.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Old Grumble has sat down next to Granny, and he won't budge. He likes it when she laughs."
+     },
+     {
+      "set": {
+       "night.glitterway.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "hurtle.done",
+     "not": [
+      "glNightFull",
+      "night.hurtle.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The Weighmaster is counting the lanterns. It has got to three hundred and six, and it has never been so happy."
+     },
+     {
+      "set": {
+       "night.hurtle.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "tidewhistle.done",
+     "not": [
+      "glNightFull",
+      "night.tidewhistle.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The wind turns, and brings a tune in off the sea: every bell in Tidewhistle, playing the boats home. Captain Ami sails in to the sound of it, and doesn't get lost once."
+     },
+     {
+      "set": {
+       "night.tidewhistle.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "countess.done",
+     "not": [
+      "glNightFull",
+      "night.countess.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The boot crabs march once round the square, in step, and everybody claps."
+     },
+     {
+      "set": {
+       "night.countess.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "cloudspire.done",
+     "not": [
+      "glNightFull",
+      "night.cloudspire.done",
+      "kd.broken.cloudspire"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Dema rings the bell on the town hall, for anybody who's running late."
+     },
+     {
+      "set": {
+       "night.cloudspire.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "clanghammer.done",
+     "not": [
+      "glNightFull",
+      "night.clanghammer.done",
+      "kd.broken.clanghammer"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Hob lifts the last string of bunting into place, ever so gently, with a crane made out of a ladder."
+     },
+     {
+      "set": {
+       "night.clanghammer.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "emberglen.done",
+     "not": [
+      "glNightFull",
+      "night.emberglen.done",
+      "kd.broken.emberglen"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Una looks at her watch. \"Not yet,\" she says. \"Not yet. NOW.\" And a pan of Emberglen buns comes out, exactly hot enough."
+     },
+     {
+      "set": {
+       "night.emberglen.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "sunmarch.done",
+     "not": [
+      "glNightFull",
+      "night.sunmarch.done",
+      "kd.broken.sunmarch"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Darya has set out her clay jars by the well. The water's cold, and nobody has to pay for it."
+     },
+     {
+      "set": {
+       "night.sunmarch.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "frostmoor.done",
+     "not": [
+      "glNightFull",
+      "night.frostmoor.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Batu gallops into the square with one last letter. It's for Loughlan. He eats it."
+     },
+     {
+      "set": {
+       "night.frostmoor.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "humdrum.done",
+     "not": [
+      "glNightFull",
+      "night.humdrum.done"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Mmmm, goes something enormous behind the hill. Mmm! goes something very small, a bit late."
+     },
+     {
+      "set": {
+       "night.humdrum.done": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "ch.warm",
+     "not": [
+      "glNightFull",
+      "night.ch.warm",
+      "kd.broken.clanghammer"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "The Old Workings have sent two hundred and twelve lamps, all lit, and all polished."
+     },
+     {
+      "set": {
+       "night.ch.warm": true
+      }
+     },
+     {
+      "add": {
+       "glNightFullN": 1
+      }
+     },
+     {
+      "if": {
+       "atLeast": {
+        "glNightFullN": 4
+       }
+      },
+      "then": [
+       {
+        "set": {
+         "glNightFull": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "won.tourney.frost-crown"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Lee's critter sits beside him with the Frostmoor Crown over one ear: a Legend, and it knows it."
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "won.tourney.hammer-bout"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Lee's League critter sits beside him, very straight, in case there's a prize for sitting."
+       }
+      ]
+     }
+    ]
    }
   ],
   "bertram2": [
@@ -32172,7 +33648,7 @@
      },
      {
       "say": "",
-      "text": "Orla is sitting on the harbour wall, in the same spot as before. Lee sits down next to her."
+      "text": "Orla is sitting on the harbour wall. Lee sits down next to her."
      },
      {
       "say": "",
@@ -32238,7 +33714,24 @@
    },
    {
     "say": "",
-    "text": "Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has hardly let it out of his sight since the night it fell."
+    "text": "Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him."
+   },
+   {
+    "if": {
+     "flag": "glRefusedKade"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "He has hardly let it out of his sight since the day he got it back."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "He has hardly let it out of his sight since the night it fell."
+     }
+    ]
    },
    {
     "say": "",
@@ -34026,8 +35519,37 @@
       "text": "Out past the edge, three flat-topped towers of rock poke up through the fog, bright in the sunshine. There are little huts on the middle one. And a thin line of smoke."
      },
      {
-      "say": "kade",
-      "text": "\"Somebody lives up there? How do they even get home?\""
+      "if": {
+       "stage": [
+        "g64",
+        "g65"
+       ]
+      },
+      "then": [
+       {
+        "say": "kade",
+        "text": "\"Somebody lives up there? How do they even get home?\""
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "flag": "glKadeWith"
+        },
+        "then": [
+         {
+          "say": "kade",
+          "text": "\"Somebody lives up there? How do they even get home?\""
+         }
+        ],
+        "else": [
+         {
+          "say": "",
+          "text": "Charlee looks at the huts. He looks at the gap. Then he looks at Lee, as if to say: no."
+         }
+        ]
+       }
+      ]
      },
      {
       "say": "rhea",
@@ -34067,7 +35589,7 @@
    },
    {
     "say": "",
-    "text": "Oyun lends an old felt cover and a bundle of birch poles. Lee and Kade lash together three box kites, one behind the other, on one long rope."
+    "text": "Oyun lends an old felt cover and a bundle of birch poles. Lee lashes together three box kites, one behind the other, on one long rope."
    },
    {
     "say": "oyun",
@@ -34511,15 +36033,44 @@
    },
    {
     "say": "",
-    "text": "The camp's biggest cooking pot, turned upside down, weighted with stones, with a little bench lashed inside. Kade and Old Saran cut a big square hole in the ice and rig a tripod over it."
+    "text": "The camp's biggest cooking pot, turned upside down, weighted with stones, with a little bench lashed inside. Lee and Old Saran cut a big square hole in the ice and rig a tripod over it."
    },
    {
     "say": "rhea",
     "text": "\"Push a cup upside down into water and the air stays trapped inside it. This is the same thing, only bigger. Edmond Halley, the comet man, built a diving bell more than three hundred years ago, and sent barrels of fresh air down to it.\""
    },
    {
-    "say": "kade",
-    "text": "\"And if it all goes wrong?\""
+    "if": {
+     "stage": [
+      "g64",
+      "g65"
+     ]
+    },
+    "then": [
+     {
+      "say": "kade",
+      "text": "\"And if it all goes wrong?\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "glKadeWith"
+      },
+      "then": [
+       {
+        "say": "kade",
+        "text": "\"And if it all goes wrong?\""
+       }
+      ],
+      "else": [
+       {
+        "say": "saran",
+        "text": "\"And if it all goes wrong?\""
+       }
+      ]
+     }
+    ]
    },
    {
     "say": "rhea",
@@ -34712,15 +36263,52 @@
   "sunkUp": [
    {
     "say": "",
-    "text": "Three tugs on the rope. Up goes the bell, out of the blue, into the white, and Kade hauls them out onto the ice."
+    "text": "Three tugs on the rope. Up goes the bell, out of the blue, into the white, and strong arms haul them out onto the ice."
    },
    {
-    "say": "kade",
-    "text": "\"You were down there ages! Was it worth it?\""
-   },
-   {
-    "say": "rhea",
-    "text": "\"Kade. It was a library. Under a lake.\""
+    "if": {
+     "stage": [
+      "g64",
+      "g65"
+     ]
+    },
+    "then": [
+     {
+      "say": "kade",
+      "text": "\"You were down there ages! Was it worth it?\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Kade. It was a library. Under a lake.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "glKadeWith"
+      },
+      "then": [
+       {
+        "say": "kade",
+        "text": "\"You were down there ages! Was it worth it?\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"Kade. It was a library. Under a lake.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "saran",
+        "text": "\"You were down there ages! Was it worth it?\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"It was a library. Under a lake.\""
+       }
+      ]
+     }
+    ]
    },
    {
     "goto": {
@@ -36685,7 +38273,7 @@
   "story.tock.2": [
    {
     "say": "tock",
-    "text": "\"That engine hadn't turned in a month. You got it going with a pipe for a lever and a lot of brain.\""
+    "text": "\"That engine hadn't turned in days. You got it going with a pipe for a lever and a lot of brain.\""
    },
    {
     "say": "tock",
@@ -36729,7 +38317,11 @@
    },
    {
     "say": "wren",
-    "text": "\"Then it needs a keeper. Critters breed and train far better when someone knows each one. Lead the way.\""
+    "text": "\"Then it needs a keeper. They feel the grey coming before we do, you know. Look after them, and they'll warn you.\""
+   },
+   {
+    "say": "wren",
+    "text": "\"And bring one to the Critter League. Any critter can fight. I want to know which ones will STAY. The first ring's on Puddlebrook green.\""
    },
    {
     "set": {
@@ -36949,7 +38541,7 @@
   "story.shirin.10": [
    {
     "say": "shirin",
-    "text": "\"The well's flowing, so my camels can drink and the caravan can go on.\""
+    "text": "\"The well's flowing, so my camels can drink, and I can get back to buying and selling.\""
    },
    {
     "say": "shirin",
@@ -36965,7 +38557,7 @@
     }
    },
    {
-    "toast": "Caravan-master Shirin joins the lighthouse! Menu > Party: choose who travels with Lee."
+    "toast": "Trader Shirin joins the lighthouse! Menu > Party: choose who travels with Lee."
    },
    {
     "if": {
@@ -37163,12 +38755,124 @@
      },
      {
       "say": "",
+      "text": "From the top of the tower at night, every land at peace is one more light."
+     },
+     {
+      "say": "",
       "text": "Critters who make friends with Lee live at the kennel: the ledger has pages to raise, train, pair up and send them on trips."
      },
      {
       "set": {
        "glLedgerTold": true
       }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kd.broken.cloudspire",
+     "not": "glNanSaid"
+    },
+    "then": [
+     {
+      "mood": "sad"
+     },
+     {
+      "say": "",
+      "text": "Nan is reading the page over his shoulder."
+     },
+     {
+      "say": "nan",
+      "text": "\"You can take a place, Lee. You can't take a friend.\""
+     },
+     {
+      "set": {
+       "glNanSaid": true
+      }
+     },
+     {
+      "mood": ""
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kd.broken.clanghammer",
+     "not": "glNanSaid"
+    },
+    "then": [
+     {
+      "mood": "sad"
+     },
+     {
+      "say": "",
+      "text": "Nan is reading the page over his shoulder."
+     },
+     {
+      "say": "nan",
+      "text": "\"You can take a place, Lee. You can't take a friend.\""
+     },
+     {
+      "set": {
+       "glNanSaid": true
+      }
+     },
+     {
+      "mood": ""
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kd.broken.emberglen",
+     "not": "glNanSaid"
+    },
+    "then": [
+     {
+      "mood": "sad"
+     },
+     {
+      "say": "",
+      "text": "Nan is reading the page over his shoulder."
+     },
+     {
+      "say": "nan",
+      "text": "\"You can take a place, Lee. You can't take a friend.\""
+     },
+     {
+      "set": {
+       "glNanSaid": true
+      }
+     },
+     {
+      "mood": ""
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "kd.broken.sunmarch",
+     "not": "glNanSaid"
+    },
+    "then": [
+     {
+      "mood": "sad"
+     },
+     {
+      "say": "",
+      "text": "Nan is reading the page over his shoulder."
+     },
+     {
+      "say": "nan",
+      "text": "\"You can take a place, Lee. You can't take a friend.\""
+     },
+     {
+      "set": {
+       "glNanSaid": true
+      }
+     },
+     {
+      "mood": ""
      }
     ]
    },
@@ -37785,7 +39489,7 @@
    },
    {
     "say": "bodge",
-    "text": "\"Gold's gold, lad. Clanghammer needs new pipes, and nobody else is paying.\""
+    "text": "\"I know what they did, lad. They did it to us and all. But the pipes still want paying for, and nobody else has offered.\""
    },
    {
     "say": "",
@@ -37982,7 +39686,7 @@
    },
    {
     "say": "farrokh",
-    "text": "\"He's called Speedy. Like the runner. He eats speedily.\""
+    "text": "\"He's called Speedy, after Azar. I mind Azar's caravans while she's off helping you. He eats speedily.\""
    },
    {
     "mood": "tension"
@@ -44018,6 +45722,51 @@
     "card": [
      "army"
     ]
+   }
+  ],
+  "wrenLetter": [
+   {
+    "if": {
+     "flag": "met.wren"
+    },
+    "then": [
+     {
+      "say": "marisol",
+      "text": "\"Wren says you're taking a critter to the Critter League. Good on ya.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "marisol",
+      "text": "\"Letter for you, mate. It's from Keeper Wren, and it's got bite marks.\""
+     },
+     {
+      "say": "",
+      "text": "\"Lee. We're holding the Critter League again. Any critter can fight. I want to know which ones will STAY. The first ring's on Puddlebrook green. Wren.\""
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "hq.dock1"
+    },
+    "then": [
+     {
+      "say": "marisol",
+      "text": "\"Hop aboard any time. I'll run you to every ring there is.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "marisol",
+      "text": "\"The bridge is still down, so you'll want a boat. Build me a dock, it's in Nan's ledger, and I'll run you to every ring there is.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "glLeague": true
+    }
    }
   ]
  }

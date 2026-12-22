@@ -893,8 +893,8 @@
  },
  {
   "id": "shirin",
-  "name": "Caravan-master Shirin",
-  "role": "Caravan-master",
+  "name": "Trader Shirin",
+  "role": "Trader",
   "row": "front",
   "skills": [
    "r.dash",
