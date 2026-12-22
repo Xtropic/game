@@ -3358,7 +3358,7 @@
     "r": [
      0,
      0,
-     285,
+     326,
      330
     ]
    },
@@ -3367,9 +3367,9 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     287,
+     328,
      0,
-     422,
+     327,
      330
     ]
    },
@@ -3378,7 +3378,7 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     711,
+     657,
      0,
      318,
      330
@@ -3389,9 +3389,9 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     1031,
+     977,
      0,
-     372,
+     357,
      330
     ]
    },
@@ -3400,7 +3400,7 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     1405,
+     1336,
      0,
      329,
      330
@@ -3411,8 +3411,8 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
+     1667,
      0,
-     332,
      346,
      330
     ]
@@ -3422,7 +3422,7 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     897,
+     549,
      332,
      172,
      115
@@ -3433,7 +3433,7 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     607,
+     259,
      332,
      288,
      163
@@ -3444,7 +3444,7 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     445,
+     97,
      332,
      160,
      330
@@ -3454,7 +3454,7 @@
     "file": "glitterway-folk.webp",
     "h": 1.9,
     "r": [
-     348,
+     0,
      332,
      95,
      330
@@ -3594,7 +3594,7 @@
     "r": [
      171,
      0,
-     518,
+     324,
      330
     ]
    },
@@ -3603,9 +3603,9 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     691,
+     497,
      0,
-     518,
+     325,
      330
     ]
    },
@@ -3614,7 +3614,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     1211,
+     824,
      0,
      283,
      330
@@ -3625,7 +3625,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     1496,
+     1109,
      0,
      419,
      330
@@ -3636,8 +3636,8 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
+     1530,
      0,
-     332,
      311,
      330
     ]
@@ -3647,7 +3647,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     596,
+     163,
      332,
      275,
      330
@@ -3658,7 +3658,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     1067,
+     634,
      332,
      100,
      110
@@ -3669,7 +3669,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     1169,
+     736,
      332,
      105,
      105
@@ -3679,8 +3679,8 @@
     "file": "kettle-folk.webp",
     "h": 1.85,
     "r": [
-     313,
-     332,
+     1843,
+     0,
      118,
      330
     ]
@@ -3689,7 +3689,7 @@
     "file": "kettle-folk.webp",
     "h": 1.85,
     "r": [
-     433,
+     0,
      332,
      161,
      330
@@ -4312,7 +4312,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     873,
+     440,
      332,
      192,
      172
