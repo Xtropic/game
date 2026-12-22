@@ -664,5 +664,11 @@
   "rig": "person",
   "h": 56,
   "still": true
+ },
+ "beacon": {
+  "file": "beacon.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
  }
 }
