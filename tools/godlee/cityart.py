@@ -524,9 +524,19 @@ def longhorn(im, d, k, _="1"):  # a very long brass horn on its stand
 
 
 @thing(5, 1.5)
-def greenflags(im, d, k, _="1"):  # a line of new flags, a good half of them green
+def greenflags(im, d, k, col="green"):  # a line of new flags, a good half of them green; greenflags:dyed is orange, purple and brown
     p = rope(d, k, 0, k * .08, 5 * k, k * .08, k * .3)
-    for i in range(1, 24, 2): x, y = p[i]; c = (46, 158, 70) if i % 4 == 1 else FLAGS[(i // 2) % 5]; shade(im, (x - 50, y - 6, x + 50, y + k * .62), c, lambda m: m.polygon([(x - 44, y), (x + 44, y), (x + 40, y + k * .56), (x, y + k * .47), (x - 40, y + k * .56)], fill=255), .7, 1.2, 3)
+    for i in range(1, 24, 2): x, y = p[i]; c = ((236, 130, 40), (128, 66, 156), (122, 80, 48))[(i // 2) % 3] if col == "dyed" else (46, 158, 70) if i % 4 == 1 else FLAGS[(i // 2) % 5]; shade(im, (x - 50, y - 6, x + 50, y + k * .62), c, lambda m: m.polygon([(x - 44, y), (x + 44, y), (x + 40, y + k * .56), (x, y + k * .47), (x - 40, y + k * .56)], fill=255), .7, 1.2, 3)
+
+
+@thing(4.2, 4.6)
+def kites(im, d, k, _="1"):  # kites on long strings, all tied to one post
+    for x, y, q, c, e in ((.7, 1.0, .42, (206, 58, 46), (244, 196, 70)), (2.0, .6, .48, (52, 112, 176), (244, 240, 226)), (3.35, 1.2, .40, (240, 180, 50), (196, 60, 60)), (1.35, 2.1, .34, (70, 150, 84), (244, 236, 210)), (2.8, 2.3, .34, (150, 74, 150), (244, 200, 90))):
+        d.line([((x + (2.1 - x) * t) * k, (y + (4.5 - y) * t + math.sin(t * math.pi) * .16) * k) for t in [i / 12 for i in range(13)]], fill=(120, 104, 88, 200), width=5)
+        shade(im, ((x - q) * k, (y - q * 1.2) * k, (x + q) * k, (y + q * 1.3) * k), c, lambda m: m.polygon([(x * k, (y - q * 1.15) * k), ((x + q * .85) * k, (y - q * .1) * k), (x * k, (y + q * 1.25) * k), ((x - q * .85) * k, (y - q * .1) * k)], fill=255), .7, 1.25, 4)
+        d.polygon([(x * k, (y - q * 1.15) * k), ((x + q * .85) * k, (y - q * .1) * k), (x * k, (y - q * .1) * k)], fill=e); d.line((x * k, (y - q * 1.15) * k, x * k, (y + q * 1.25) * k), fill=INK, width=5); d.line(((x - q * .85) * k, (y - q * .1) * k, (x + q * .85) * k, (y - q * .1) * k), fill=INK, width=5)
+        for i in range(4): u, v = x + math.sin(i * 1.7) * .07 + .05, y + q * 1.35 + i * .15; d.polygon([((u - .07) * k, (v - .04) * k), ((u + .07) * k, (v + .04) * k), ((u + .07) * k, (v - .04) * k), ((u - .07) * k, (v + .04) * k)], fill=c if i % 2 else e)
+    d.rounded_rectangle((2.04 * k, 4.2 * k, 2.16 * k, 4.58 * k), 8, fill=(124, 86, 54), outline=INK, width=4)
 
 
 def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot at x, y
@@ -742,7 +752,7 @@ def join(mid, ways, stairs=(), things=(), src=None, stone=False):
             x0, y0, x1, y1 = box(b); t = s if (y1 - y0 > x1 - x0) == (s.shape[0] > s.shape[1]) else np.rot90(s); t = np.asarray(Image.fromarray(t).resize((max(1, int(t.shape[1] * (y1 - y0) / t.shape[0])), y1 - y0) if x1 - x0 >= y1 - y0 else (x1 - x0, max(1, int(t.shape[0] * (x1 - x0) / t.shape[1])))))
             t = np.concatenate([t, t[:, ::-1]], 1) if x1 - x0 >= y1 - y0 else np.concatenate([t, t[::-1]], 0); t = np.tile(t, ((y1 - y0) // t.shape[0] + 1, (x1 - x0) // t.shape[1] + 1, 1))[: y1 - y0, : x1 - x0]
             m[y0:y1, x0:x1] = 1; tex[y0:y1, x0:x1] = t
-        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * .05); m = np.clip((m + wob / wob.std() * .10 - .5) * 6 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.2) * (tex.sum(-1) > 0)
+        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * (.12 if stone else .05)); m = np.clip((m + wob / wob.std() * (.16 if stone else .10) - .5) * (4 if stone else 6) + .5, 0, 1); m = ndi.gaussian_filter(m, 1.2) * (tex.sum(-1) > 0)
         im = Image.fromarray(np.clip(np.asarray(im.convert("RGB")) * (1 - m[..., None]) + tex * m[..., None], 0, 255).astype(np.uint8)).convert("RGBA")
     d = ImageDraw.Draw(im, "RGBA")
     if stone and stairs:  # a buttress of rock under the stair, falling away into the cloud, and proper stone steps
