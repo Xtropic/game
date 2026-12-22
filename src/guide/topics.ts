@@ -165,7 +165,7 @@ const GL_TOPICS: GuideTopic[] = [
   { id: "kithcall", group: "Battles", title: "Charlee and the team move", pages: [
     { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and once a fight he jumps in front of the blow that would knock Lee out." },
     { head: "Compatibility", text: "Everyone gets on best with one kind of critter. Fighting side by side adds more, and good friends hit harder. Only a favourite kind can become great friends (80% or more). See the ledger's Equip page." },
-    { head: "More critters, tougher fights", text: "Each equipped critter helps, but foes get tougher too: more health, harder hits, and blows that push a little through a Good block. Aim for a Perfect block!" },
+    { head: "More critters, tougher fights", text: "Each equipped critter helps, but foes get tougher too: more health, harder hits, and, from the second critter on, blows that push a little through a block. Aim for a Perfect one!" },
     { head: "TEAM", text: "Good hits fill TEAM. At 40, your critter can do its big team move." },
     { head: "Sniff", text: "Out exploring, press X (or Q) and Charlee sniffs out treasure and hiding critters nearby." },
   ] },

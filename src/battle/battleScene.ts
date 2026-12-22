@@ -354,10 +354,12 @@ export class BattleScene implements Scene {
   private teamOn(): boolean { const hero = this.s.spark?.hero ?? "rhea"; return this.charleeIn() || this.s.units.some((x) => x.bonded === hero && x.species && x.id !== "ash" && !x.gone); }
   /** Whether Charlee is in this fight (he runs in only when Lee is in trouble). */
   private charleeIn(): boolean { const c = this.s.units.find((x) => x.id === "ash"); return !!c && !c.benched && !c.gone; }
+  /** Whether Lee still has a wild critter to calm here (the whistle tip is the only one until he has). */
+  private calming(): boolean { const lee = this.s.units.find((x) => x.id === (this.s.spark?.hero ?? "rhea")); return GODLEE && !!lee && skillsFor(this.s, lee, this.book).includes("gl.whistle") && this.s.units.some((x) => x.side === "foe" && x.species) && !this.s.units.some((x) => x.calmed); }
   /** The hands-on lesson the first time Lee (or a friend) has an equipped critter in a fight: order its move. */
   private petTip(u: Unit | null | undefined): string | undefined {
     if (!GODLEE || !this.opts.petCoach || !u || this.mode !== "menu") return undefined;
-    const pet = kithsOf(this.s, u).find((x) => x.species && x.id !== "ash"); if (!pet) return undefined;
+    const pet = kithsOf(this.s, u).find((x) => x.species && x.id !== "ash"); if (!pet || this.coachLine() || this.calming()) return undefined; // one tip at a time: the boxed one, and the whistle lesson, go first
     const onPet = this.groups(u)[this.group]?.name === pet.name;
     return onPet ? `Try it: pick one of ${pet.name}'s moves and press ${keyFor("confirm")}. ${pet.name} makes it, much harder than when it joins in by itself.` : `Try it: press Right until the ${pet.name} tab, to order ${pet.name}'s own moves!`;
   }
@@ -697,7 +699,7 @@ export class BattleScene implements Scene {
       if (this.def.pack && !given.length && c.run) return steer(["run"], c.run);
     }
     if (this.rescueTip) return `${PARTNER} took that blow for you, but he can only do it once a fight! Heal up, or finish them fast.`;
-    if (GODLEE && all.includes("gl.whistle") && s.units.some((x) => x.side === "foe" && x.species) && !s.units.some((x) => x.calmed)) return steer(["gl.whistle"], "Pick Soft whistle to calm a critter, then it may make friends."); // the one tip that matters here, until one is calm
+    if (all.includes("gl.whistle") && this.calming()) return steer(["gl.whistle"], "Pick Soft whistle to calm a critter, then it may make friends."); // the one tip that matters here, until one is calm
     if (GODLEE) {
       const first: [string, (k: string) => boolean, (name: string) => string][] = [
         ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER} has raced in to help! Pick ${nm}.`],
@@ -824,7 +826,7 @@ export class BattleScene implements Scene {
         else if (inp.wasPressed("confirm") && ts.length) this.choice = { skill: ks[this.cursor], target: ts[Math.min(this.tcursor, ts.length - 1)].id };
       }
     } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); this.done();
-      this.addFx({ kind: "grade", x: CW / 2, y: 45, text: "Story fights are on: gentler from now", col: "#cfe8b0", dur: 3.4, size: 7 }); return; }
+      this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Story fights are on: gentler from now", col: "#cfe8b0", dur: 3.4, size: 7 }); return; }
     else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
 
     // the battle speed setting hurries the animations along, but never a timing ring

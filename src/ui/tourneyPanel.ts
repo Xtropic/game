@@ -6,7 +6,7 @@ import type { Game } from "../core/game";
 import { keyFor, type Input } from "../core/input";
 import { SPECIES, type Kith } from "../kith/kith";
 import { critterName } from "../edition/critters";
-import { ringsClosing, cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
+import { names, ringsClosing, cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
 import { sfx } from "../audio/music";
 import { GODLEE } from "../edition/edition";
 
@@ -99,7 +99,7 @@ export class TourneyPanel {
     });
     const go = able.length, on = this.i === go;
     this.row(x, y + 6, lw, rowH, on, () => { this.i = go; this.pick(go); if (this.open) this.draw(); });
-    this.text(this.team.length ? `Into the ring with ${this.team.map((id) => g.kith[id]?.name).join(" and ")} (${t.fee} coin)` : "Into the ring (choose kith first)", x + 10, y + 13, fs, on ? "#fff4dc" : "#e0c070", true);
+    this.text(this.team.length ? `Into the ring with ${names(this.team.map((id) => g.kith[id]).filter(Boolean))} (${t.fee} coin)` : "Into the ring (choose kith first)", x + 10, y + 13, fs, on ? "#fff4dc" : "#e0c070", true);
     if (GODLEE && able.length && !f["coach.League"]) { // the hands-on lesson the first time at a ring (Mathew 21 Dec)
       const tip = this.text(`Try it: ${this.team.length ? `now go down to Into the ring and press ${keyFor("confirm")} to fight!` : `pick a critter with Up and Down, and press ${keyFor("confirm")} to put it in your team.`}`, x + 12, y + rowH + 22, fs, "#fff4b0", true, lw - 24);
       const box = new Graphics().roundRect(x, y + rowH + 14, lw, tip.height + 16, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x, y + rowH + 14, lw, tip.height + 16, 8).stroke({ color: 0xffd860, width: 2 });

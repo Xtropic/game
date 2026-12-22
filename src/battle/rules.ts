@@ -672,7 +672,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
           } else hit(s, kin, landed, f.amt, ["Follow-up", ...f.tags], ev, rng);
         }
       } else {
-        const brace = (isGood(g) ? Math.min(0.95, braceMult(g) + TANDEM.press * Math.min(2, Math.min(2, Math.max(0, petCount(s.units) - 1)))) : braceMult(g)) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
+        const brace = (isGood(g) ? Math.min(0.95, braceMult(g) + TANDEM.press * Math.min(2, Math.max(0, petCount(s.units) - 1))) : braceMult(g)) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
         const struck = hit(s, u, t, Math.max(1, Math.round(roll(rng, sk.dmg ?? [1, 1]) * brace * u.weapon * (s.foeDmg ?? 1) * party.power(statsOf(u), statsOf(t), sk.kind === "ranged" ? "ranged" : "melee"))), [], ev, rng, !!(s.spark && sk.pierce));
         if (s.spark && sk.wipe) { let any = false; for (const x of sideOf(s, u.side)) { if (x.states && Object.keys(x.states).length) any = true; delete x.states; x.brittle = 0; } if (any) { ev.push({ t: "reaction", target: u.id, name: "Grey Drain", note: "The grey soaks up the colour of everything Lee set up." }); s.log.push("The grey drains every trick Lee set up."); } }
         if (s.spark && g === "perfect" && alive(struck) && !struck.bonded && alive(u) && sk.kind !== "ranged") { // God Lee: a perfect block turns straight into a counter

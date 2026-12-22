@@ -1154,5 +1154,11 @@
   "rig": "beast",
   "h": 40,
   "left": true
+ },
+ "hearthbull": {
+  "file": "hearthbull.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
  }
 }
