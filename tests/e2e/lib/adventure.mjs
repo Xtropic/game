@@ -35,8 +35,9 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   }, [x, y, beside]);
   /** Holds a direction until Lee has passed the middle of that tile (soon: has set foot on it), is stopped, or something happens. */
   const leg = async (key, x, y, dx, dy, soon = false) => {
-    await page.keyboard.down(key);
-    const what = await page.evaluate(([x, y, dx, dy, soon]) => new Promise((done) => {
+    // the key goes down and up inside the page, as the same events a keyboard sends: let go from out here it is late, and on a slow machine he is a tile too far by then
+    return page.evaluate(([code, x, y, dx, dy, soon]) => new Promise((end) => {
+      const send = (t) => window.dispatchEvent(new KeyboardEvent(t, { code, key: code, bubbles: true })), done = (how) => { send("keyup"); requestAnimationFrame(() => end(how)); }; send("keydown");
       const l = window.__lull, s = l.scene(), map = s.map.file.id, g = l.game, pos = () => `${s.player.x},${s.player.y}`; let at = pos(), t = g.playSeconds;
       const f = () => {
         if (s.map.file.id !== map || s.runner.busy || s.dialog.open || g.scenes.top !== s || s.fading) return done("happened");
@@ -44,8 +45,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
         if ((dx ? (s.player.x - (x * 16 + 2)) * dx : (s.player.y - (y * 16 - 2)) * dy) >= -0.5 || (soon && s.feetTile().join() === `${x},${y}`)) return done("there");
         if (pos() !== at) { at = pos(); t = g.playSeconds; } else if (g.playSeconds - t > 0.7) return done("stopped"); requestAnimationFrame(f);
       }; requestAnimationFrame(f);
-    }), [x, y, dx, dy, soon]);
-    await page.keyboard.up(key); return what;
+    }), [key, x, y, dx, dy, soon]);
   };
   /** Walks (at a run) to a tile, or beside it. Reads whatever comes up on the way and goes on. */
   const to = async (x, y, beside = false, gently = false, maybe = false) => {
