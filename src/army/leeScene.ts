@@ -206,7 +206,9 @@ export class LeeArmyScene extends ArmyScene {
     t.anchor.set(0.5); t.x = this.def.terrain[0].length * this.box.c / 2; t.y = this.box.my + 66 - this.box.fy; // just under the winning bar, clear of the companies
     this.words.addChild(t); this.banner = { text: t, t: 2.4 };
   }
+  /** A few words over a company; not where somebody else's still hang, so they never pile up. */
   private word(x: number, y: number, text: string, col: number): void {
+    if (this.bits.some((b) => b.kind === "word" && b.t < 0.9 && Math.abs(b.x - x) < 5 && Math.abs(b.y - Math.max(0.5, y)) < 1.1)) return;
     const t = new Text({ text, style: { ...font(17, col), stroke: { color: 0x1a120c, width: 4 } } }); t.anchor.set(0.5); this.words.addChild(t);
     this.bits.push({ kind: "word", t: 0, life: 1.3, x, y: Math.max(0.5, y), dx: 0, dy: -0.8, col, text: t });
   }
@@ -232,7 +234,7 @@ export class LeeArmyScene extends ArmyScene {
     for (const t of this.names.values()) t.visible = false;
     if (this.tipText) this.tipText.visible = false;
     if (this.phase === "intro" || this.phase === "council") return;
-    const placed: { x: number; y: number; hw: number }[] = [];
+    const told = new Set<PowerKind>(), placed: { x: number; y: number; hw: number }[] = [];
     const won = this.phase === "over" && s.over === "won", me = live(s, "ours").find((q) => q.id === this.sel);
     for (const co of s.cos) {
       let v = this.seen.get(co.id); if (!v || (v.state === "gone" && co.state === "ok")) { v = { ang: co.facing, state: co.state, cheer: 0, shown: 0, shot: 0, mark: "", lift: 0, trick: false }; this.seen.set(co.id, v); }
@@ -275,8 +277,8 @@ export class LeeArmyScene extends ArmyScene {
         if (Math.random() < sim * 5) this.bits.push({ kind: "puff", t: 0, life: 0.6, x: co.x + fx * 0.7 + (Math.random() - 0.5) * 1.8, y: co.y + fy * 0.6 + 0.2, dx: 0, dy: -0.5, col: 0xffffff });
         const e = foes[0]?.e; if (co.side === "ours" && e && v.mark !== e.id) { v.mark = e.id; const m = matchUp(co.kind, e.kind); if (m) this.word(co.x, co.y - 2.2, `${KIND_WORD[m > 0 ? co.kind : e.kind]} beat ${KIND_WORD[m > 0 ? e.kind : co.kind].toLowerCase()}!`, m > 0 ? GOOD : BAD); }
       }
-      if (trick && !v.trick) this.word(co.x, co.y - 1.6, TRICK_LOOK[trick].say, co.side === "ours" ? GOOD : 0xffffff);
-      v.trick = !!trick;
+      if (trick && !v.trick && !told.has(trick)) this.word(co.x, co.y - 1.6, TRICK_LOOK[trick].say, co.side === "ours" ? GOOD : 0xffffff);
+      if (trick) told.add(trick); v.trick = !!trick; // one of them says it for everybody
       if (trick && sim && Math.random() < sim * TRICK_LOOK[trick].puffs) this.bits.push({ kind: trick === "cheer" ? "star" : "puff", t: 0, life: 1.1, x: co.x + (Math.random() - 0.5) * 2.6, y: co.y + (Math.random() - 0.7) * 1.8, dx: 0.3, dy: -0.25, col: TRICK_LOOK[trick].puff, big: 2.6 });
       if (co.shaken > 0) o.circle(bx, by - c * 2.4, c * 0.3).fill({ color: 0xffffff }).rect(bx - 1.5, by - c * 2.58, 3, c * 0.2).fill({ color: RED }).circle(bx, by - c * 2.27, 1.8).fill({ color: RED });
       // the ring round the one picked, and where it's off to
@@ -295,8 +297,8 @@ export class LeeArmyScene extends ArmyScene {
         if (m > 0) o.poly([ax - 9, ay + 5, ax, ay - 8, ax + 9, ay + 5]).fill({ color: GOOD }).stroke({ color: 0x1a120c, width: 2 }); else if (m < 0) o.poly([ax - 9, ay - 6, ax, ay + 7, ax + 9, ay - 6]).fill({ color: BAD }).stroke({ color: 0x1a120c, width: 2 });
       }
       let t = this.names.get(co.id); if (!t) { t = new Text({ text: this.whoIs(co), style: { ...font(16, co.side === "ours" ? 0xe4f0ff : 0xffe0d4), stroke: { color: 0x1a120c, width: 4 } } }); t.anchor.set(0.5, 0); this.words.addChildAt(t, 0); this.names.set(co.id, t); }
-      t.x = co.x * c; t.y = v.lift > 0.5 ? y0 - 24 : y0 + 8; // in a crowd, only the names there is room for
-      const hw = t.width / 2, hit = placed.some((q) => Math.abs(q.x - t!.x) < q.hw + hw && Math.abs(q.y - t!.y) < 16); t.visible = !hit; if (!hit) placed.push({ x: t.x, y: t.y, hw });
+      t.x = co.x * c; t.y = v.lift > 0.5 ? y0 - 24 : y0 + 8; // in a crowd, only the names there is room for, and the enemy's only while they aren't fighting (their badge says what they are)
+      const hw = t.width / 2, hit = placed.some((q) => Math.abs(q.x - t!.x) < q.hw + hw && Math.abs(q.y - t!.y) < 16); t.visible = !hit && !(co.side === "theirs" && co.engaged > 0); if (t.visible) placed.push({ x: t.x, y: t.y, hw });
     }
     if (this.phase === "field" && this.cur.on) this.drawCursor(o, now, me);
   }
