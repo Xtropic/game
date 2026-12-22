@@ -10,7 +10,7 @@ import { MAPS, STORY } from "./world/content";
 import { bakeWorld } from "./art/worldTiles";
 import { WorldMap } from "./world/map";
 import { fromOldWorld } from "./world/oldWorld";
-import { TRACK_NAMES, attachSound, audio } from "./audio/music";
+import { TRACK_NAMES, attachSound, audio, sfx } from "./audio/music";
 import { settings, type Settings } from "./core/settings";
 import { TouchControls } from "./core/touch";
 import { device } from "./core/device";
@@ -53,8 +53,14 @@ async function boot(): Promise<void> {
   // a controller picked up (or put down for the keyboard or a finger): redraw, so every prompt names the right buttons
   device.onChange(() => game.scenes.resize(game.width, game.height));
   audio.onChange((on) => { game.voices.muted = !on; if (!on) game.voices.stop(); scene.toast(on ? "Sound on (N)" : "Sound off (N)"); });
+  let fightOver: BattleScene | null = null;
   setInterval(() => {
     const top = [...game.scenes.all].reverse().find((s) => s.id !== "guide"); // the Guide keeps the music of whatever it's over
+    // God Lee: a fight that ends says so, and the place's own music comes back while the result is on screen
+    const ended = GODLEE && top instanceof BattleScene && top.mode === "over" ? top : null;
+    if (ended && ended !== fightOver && !ended.s.escaped) (ended.s.phase === "won" ? sfx.win : sfx.lose)();
+    fightOver = ended;
+    if (ended) return audio.track(scene.musicNow());
     audio.track(top instanceof DuelScene ? "duel" : top instanceof ArmyScene ? top.music : (top as { music?: string } | undefined)?.music ?? scene.musicNow());
   }, 300);
   // Test and debugging hook; read-only views plus the input object so automated tests can play.
