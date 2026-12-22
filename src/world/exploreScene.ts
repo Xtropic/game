@@ -772,10 +772,10 @@ export class ExploreScene implements Scene, StoryHost {
     const lines = this.baseWork(); if (lines) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
   }
   private works = "";
-  /** Redraws Thornwick in place when a building has gone up while Rhea is standing in it. */
+  /** Redraws Thornwick, or the lighthouse, in place when a building has gone up while the hero is standing in it. */
   private rebuildWorks(): void {
     if ((this.map?.file.id !== "thornwick" && this.map?.file.id !== "gl-lighthouse") || worksKey(this.flags) === this.works) return;
-    const p = this.player; this.load("thornwick", p.x, p.y, p.facing);
+    const p = this.player; this.load(this.map.file.id, p.x, p.y, p.facing);
   }
   /** A day of work at Thornwick; returns the first lines of its report. */
   private baseWork(): string {
