@@ -116,7 +116,7 @@ def add(G):
     S["riftSun"] = [
         n("Caravan Boss Farrokh ties his camel to the lighthouse fence. The camel starts eating the fence."),
         say(LEE, "Your camel's eating my fence."),
-        say("farrokh", "He's called Speedy, after Azar. I mind Azar's caravans while she's off helping you. He eats speedily."),
+        say("farrokh", "He's called Speedy, after Azar. She says it's the nicest thing anybody's ever named after her. He eats speedily."),
         mood("tension"),
         n("Farrokh stops smiling."),
         say("farrokh", "Lee. Your lighthouse has been sending barrels of our well water north to Frostmoor."),

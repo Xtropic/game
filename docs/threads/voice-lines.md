@@ -32,9 +32,9 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 | `b684179b` | Narrator | `toSpire` | At the top of the path the Weighmaster is counting everybody in. The needle swings, wobbles, and settles. ALL HERE, it says. |
 | `102a9147` | Narrator | `toSpire` | At the end of the ridge, Dema is ringing a bell. One by one, out of the dark, the last sky-boats come in to the sound of it. |
 | `7198f0a1` | Narrator | `toSpire` | A yellow crane comes over the ridge, very slowly, on a steam cart. Behind it are eleven more steam carts. Hob is waving. He is also saying sorry to the grass. |
-| `bc78b44f` | Narrator | `toSpire` | Ashfell and Steamrift are sharing one pan of buns. There's somebody from each clan holding the handle. |
-| `8d98bdff` | Narrator | `toSpire` | Darya goes from tent to tent with a clay jar on her hip. Cold water, for every company, all the way from Sunmarch. |
-| `238ac53b` | Narrator | `toSpire` | Batu has ridden the whole length of the ridge with a bag of post. Everybody gets a letter. Even Charlee. |
+| `dcf0ab45` | Narrator | `toSpire` | Both clans from Emberglen are sharing one pan of buns. Granny Ylva and Runa have brought the board game with them. They are arguing already. |
+| `984bf94b` | Narrator | `toSpire` | Old Behrooz goes from tent to tent with a copper bowl, pouring cold water for every company. One turn each. Behind him come Pouri, and the camels, and four hundred jars. |
+| `f67d0d7b` | Narrator | `toSpire` | A little bell comes ringing up the ridge. It's Batu, with a sack of letters from everybody who couldn't come. There's even one for Charlee. |
 | `81ad5049` | Narrator | `toSpire` | Keeper Wren walks in, with half the League behind her: fur, feathers, claws and all. Not one of them is on a lead. |
 | `8fa31d8f` | Narrator | `toSpire` | Some of them, nobody had come for in years. They came anyway. |
 | `a0a85d32` | Narrator | `toSpire` | There aren't enough tents. |
@@ -52,8 +52,8 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 | `3ed71bcb` | Narrator | `lanternNight2` | The boot crabs march once round the square, in step, and everybody claps. |
 | `f90cf982` | Narrator | `lanternNight2` | Dema rings the bell on the town hall, for anybody who's running late. |
 | `63360a57` | Narrator | `lanternNight2` | Hob lifts the last string of bunting into place, ever so gently, with a crane made out of a ladder. |
-| `4f2b4fa5` | Narrator | `lanternNight2` | Una looks at her watch. Not yet, she says. Not yet. NOW. And a pan of Emberglen buns comes out, exactly hot enough. |
-| `6a67b777` | Narrator | `lanternNight2` | Darya has set out her clay jars by the well. The water's cold, and nobody has to pay for it. |
+| `d188a747` | Narrator | `lanternNight2` | Granny Ylva and Runa have set up their board by the bakery. Nobody is winning. They've stopped to eat a bun. |
+| `1f43c54e` | Narrator | `lanternNight2` | Behrooz is pouring cold water by the new well. One turn each, he says. Grandad has had three. |
 | `0086e76a` | Narrator | `lanternNight2` | Batu gallops into the square with one last letter. It's for Loughlan. He eats it. |
 | `38e0f77e` | Narrator | `lanternNight2` | Mmmm, goes something enormous behind the hill. Mmm! goes something very small, a bit late. |
 | `008d3706` | Narrator | `lanternNight2` | The Old Workings have sent two hundred and twelve lamps, all lit, and all polished. |
@@ -111,10 +111,12 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 | `3d588496` | Stoker Tock | `story.tock.2` | That engine hadn't turned in days. You got it going with a pipe for a lever and a lot of brain. |
 | `e912499a` | Keeper Wren | `story.wren.3` | Then it needs a keeper. They feel the grey coming before we do, you know. Look after them, and they'll warn you. |
 | `0cbecdf9` | Keeper Wren | `story.wren.3` | And bring one to the Critter League. Any critter can fight. I want to know which ones will STAY. The first ring's on Puddlebrook green. |
-| `a461f9c3` | Trader Shirin | `story.shirin.10` | The well's flowing, so my camels can drink, and I can get back to buying and selling. |
+| `3f5dca40` | Camel-master Shirin | `story.shirin.10` | The well's flowing, so my camels can drink! I look after them all: Azar's fast ones, who carry people, and Farrokh's big slow ones, who carry everything else. |
+| `b838b0ac` | Camel-master Shirin | `story.shirin.10` | When the grey ships go over, they won't eat. They all stand in a ring, with the little ones in the middle. |
+| `43a7299e` | Camel-master Shirin | `story.shirin.10` | Animals need somewhere bright and safe, now more than ever. So I'm coming to your lighthouse. I'm good at buying things, too. You have to be, with camels. |
 | `e814769e` | Nan Tilly | `hqWorks` | You can take a place, Lee. You can't take a friend. |
 | `94d8976d` | Foreman Bodge | `riftClang` | I know what they did, lad. They did it to us and all. But the pipes still want paying for, and nobody else has offered. |
-| `7cd60d71` | Caravan Boss Farrokh | `riftSun` | He's called Speedy, after Azar. I mind Azar's caravans while she's off helping you. He eats speedily. |
+| `64341aef` | Caravan Boss Farrokh | `riftSun` | He's called Speedy, after Azar. She says it's the nicest thing anybody's ever named after her. He eats speedily. |
 | `e5dbb871` | Mrs Crumb | `send.higglebridge.in-baker` | My flour's late, love. It comes from Higglebridge, and the grey ships have frightened all the carters. |
 | `76d2c04f` | Mrs Crumb | `send.higglebridge.in-baker` | Would you go and see? It's the market road, past your Granny's. |
 | `41316fc2` | Keeper Wren | `send.humdrum.wren` | Listen. Hear that? No. That's what's wrong. This mountain hums, every evening. Three nights ago, it stopped. |

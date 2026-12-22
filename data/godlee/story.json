@@ -163,7 +163,7 @@
   "gale": "Gale",
   "bjarki": "Bjarki",
   "sigga": "Spring-keeper Sigga",
-  "shirin": "Trader Shirin",
+  "shirin": "Camel-master Shirin",
   "kaveh": "Old Kaveh",
   "temur": "Temur",
   "fenwick": "Sergeant Fenwick",
@@ -12303,7 +12303,7 @@
      "g110"
     ]
    },
-   "name": "Trader Shirin"
+   "name": "Camel-master Shirin"
   },
   {
    "id": "q-kaveh-11",
@@ -14985,7 +14985,7 @@
      "then": [
       {
        "say": "",
-       "text": "Una looks at her watch. \"Not yet,\" she says. \"Not yet. NOW.\" And a pan of Emberglen buns comes out, exactly hot enough."
+       "text": "Granny Ylva and Runa have set up their board by the bakery. Nobody is winning. They've stopped to eat a bun."
       }
      ]
     },
@@ -15000,7 +15000,7 @@
      "then": [
       {
        "say": "",
-       "text": "Darya has set out her clay jars by the well. The water's cold, and nobody has to pay for it."
+       "text": "Behrooz is pouring cold water by the new well. One turn each, he says. Grandad has had three."
       }
      ]
     },
@@ -32421,7 +32421,7 @@
     "then": [
      {
       "say": "",
-      "text": "Ashfell and Steamrift are sharing one pan of buns. There's somebody from each clan holding the handle."
+      "text": "Both clans from Emberglen are sharing one pan of buns. Granny Ylva and Runa have brought the board game with them. They are arguing already."
      },
      {
       "set": {
@@ -32461,7 +32461,7 @@
     "then": [
      {
       "say": "",
-      "text": "Darya goes from tent to tent with a clay jar on her hip. Cold water, for every company, all the way from Sunmarch."
+      "text": "Old Behrooz goes from tent to tent with a copper bowl, pouring cold water for every company. One turn each. Behind him come Pouri, and the camels, and four hundred jars."
      },
      {
       "set": {
@@ -32500,7 +32500,7 @@
     "then": [
      {
       "say": "",
-      "text": "Batu has ridden the whole length of the ridge with a bag of post. Everybody gets a letter. Even Charlee."
+      "text": "A little bell comes ringing up the ridge. It's Batu, with a sack of letters from everybody who couldn't come. There's even one for Charlee."
      },
      {
       "set": {
@@ -33386,7 +33386,7 @@
     "then": [
      {
       "say": "",
-      "text": "Una looks at her watch. \"Not yet,\" she says. \"Not yet. NOW.\" And a pan of Emberglen buns comes out, exactly hot enough."
+      "text": "Granny Ylva and Runa have set up their board by the bakery. Nobody is winning. They've stopped to eat a bun."
      },
      {
       "set": {
@@ -33426,7 +33426,7 @@
     "then": [
      {
       "say": "",
-      "text": "Darya has set out her clay jars by the well. The water's cold, and nobody has to pay for it."
+      "text": "Behrooz is pouring cold water by the new well. One turn each, he says. Grandad has had three."
      },
      {
       "set": {
@@ -38541,15 +38541,15 @@
   "story.shirin.10": [
    {
     "say": "shirin",
-    "text": "\"The well's flowing, so my camels can drink, and I can get back to buying and selling.\""
+    "text": "\"The well's flowing, so my camels can drink! I look after them all: Azar's fast ones, who carry people, and Farrokh's big slow ones, who carry everything else.\""
    },
    {
     "say": "shirin",
-    "text": "\"A camel can drink a whole bathful in minutes. And no, the hump isn't water. It's fat.\""
+    "text": "\"When the grey ships go over, they won't eat. They all stand in a ring, with the little ones in the middle.\""
    },
    {
     "say": "shirin",
-    "text": "\"I know every road in Haloria. Your lighthouse needs a trader. I'm coming.\""
+    "text": "\"Animals need somewhere bright and safe, now more than ever. So I'm coming to your lighthouse. I'm good at buying things, too. You have to be, with camels.\""
    },
    {
     "set": {
@@ -38557,7 +38557,7 @@
     }
    },
    {
-    "toast": "Trader Shirin joins the lighthouse! Menu > Party: choose who travels with Lee."
+    "toast": "Camel-master Shirin joins the lighthouse! Menu > Party: choose who travels with Lee."
    },
    {
     "if": {
@@ -39686,7 +39686,7 @@
    },
    {
     "say": "farrokh",
-    "text": "\"He's called Speedy, after Azar. I mind Azar's caravans while she's off helping you. He eats speedily.\""
+    "text": "\"He's called Speedy, after Azar. She says it's the nicest thing anybody's ever named after her. He eats speedily.\""
    },
    {
     "mood": "tension"

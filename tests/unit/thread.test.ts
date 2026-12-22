@@ -101,7 +101,7 @@ describe("the story thread", () => {
 
   it("nothing about a place shows until it's done, and never more than four of them at once", () => {
     const bare = play({ stage: "g99" }, "toSpire", "lanternNight2").join("\n");
-    for (const name of ["Clonk", "Grumble", "boot crabs", "Weighmaster", "Dema", "Hob", "Darya", "Batu", "League", "They came anyway"]) expect(bare).not.toContain(name);
+    for (const name of ["Clonk", "Grumble", "boot crabs", "Weighmaster", "Dema", "Hob", "Behrooz", "Batu", "League", "They came anyway"]) expect(bare).not.toContain(name);
     const flags: Flags = { stage: "g99" };
     for (const m of read([S.toSpire, S.lanternNight2]).matchAll(/"([\w]+\.(?:done|warm))"/g)) flags[m[1]] = true;
     const camp = play(flags, "toSpire"), night = play(flags, "lanternNight2");
