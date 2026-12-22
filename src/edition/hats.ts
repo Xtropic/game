@@ -27,4 +27,10 @@ export const HATS: Hat[] = [
   { id: "quarry", name: "A quarryman's lost balaclava", from: "The old quarry", got: has("hat.quarry") },
 ];
 
+/** The hat Lee found last (flags keep the order they were set in), for the second Lantern Night's "{hat}". */
+export function lastHat(f: Record<string, unknown>): string {
+  const id = Object.keys(f).filter((k) => k.startsWith("hat.") && f[k]).pop()?.slice(4);
+  return (HATS.find((h) => h.id === id) ?? HATS[0]).name.replace(/^(An?|The) /, (w) => w.toLowerCase());
+}
+
 export const hatsOwned = (f: Record<string, unknown>): Hat[] => HATS.filter((h) => h.got(f));

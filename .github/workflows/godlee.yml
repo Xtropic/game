@@ -41,7 +41,7 @@ jobs:
   play:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240 # the whole story on one save takes over two hours
     strategy: { fail-fast: false, matrix: { test: "${{ fromJson(needs.build.outputs.tests) }}" } }
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +51,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: dist, path: dist-godlee }
       - run: node tests/e2e/${{ matrix.test }}.mjs
+        timeout-minutes: 225 # stops before the job does, so the pictures and the log are kept
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.test }}", path: test-results, retention-days: 3, if-no-files-found: ignore }
