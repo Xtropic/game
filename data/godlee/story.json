@@ -10097,11 +10097,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csthief.1"
+            "flag": "quest.csthief.3"
            },
            "then": [
             {
-             "choose": "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
+             "choose": "The monkey swung off to the Cloud Docks. Something's sitting by the cranes.",
              "options": [
               {
                "label": "I'm on it",
@@ -10173,11 +10173,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csthief.3"
+                "flag": "quest.csthief.1"
                },
                "then": [
                 {
-                 "choose": "The monkey swung off to the Cloud Docks. Something's sitting by the cranes.",
+                 "choose": "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -10856,99 +10856,110 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csdye.1"
+            "flag": "quest.csdye.2"
            },
            "then": [
             {
-             "choose": "Fetch bright petals from the garden on Monastery Heights.",
-             "options": [
+             "if": {
+              "flag": "quest.csdye.2",
+              "not": [
+               "quest.csdye.3"
+              ]
+             },
+             "then": [
               {
-               "label": "I'm on it",
-               "do": []
+               "say": "cloudspire-dyer",
+               "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
               },
               {
-               "label": "Just chat",
-               "do": [
+               "choose": "Which pot should the yellow cloth go into next, to make it green?",
+               "options": [
                 {
-                 "if": {
-                  "flag": "quest.csdye.2",
-                  "not": [
-                   "quest.csdye.3"
-                  ]
-                 },
-                 "then": [
+                 "label": "The green one, but quickly",
+                 "do": [
                   {
                    "say": "cloudspire-dyer",
-                   "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
-                  },
-                  {
-                   "choose": "Which pot should the yellow cloth go into next, to make it green?",
-                   "options": [
-                    {
-                     "label": "The green one, but quickly",
-                     "do": [
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                      }
-                     ]
-                    },
-                    {
-                     "label": "The blue one",
-                     "do": [
-                      {
-                       "say": "",
-                       "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
-                      },
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
-                      },
-                      {
-                       "set": {
-                        "quest.csdye.3": true
-                       }
-                      },
-                      {
-                       "toast": "Go back to Master Phuntsho the dyer."
-                      }
-                     ]
-                    },
-                    {
-                     "label": "The red one",
-                     "do": [
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ],
-                 "else": [
-                  {
-                   "if": {
-                    "flag": "kd.broken.cloudspire"
-                   },
-                   "then": [
-                    {
-                     "say": "cloudspire-dyer",
-                     "text": "\"I've nothing to say to you today.\""
-                    }
-                   ],
-                   "else": [
-                    {
-                     "say": "cloudspire-dyer",
-                     "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
-                    },
-                    {
-                     "say": "cloudspire-dyer",
-                     "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
-                    }
-                   ]
+                   "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
                   }
                  ]
+                },
+                {
+                 "label": "The blue one",
+                 "do": [
+                  {
+                   "say": "",
+                   "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
+                  },
+                  {
+                   "set": {
+                    "quest.csdye.3": true
+                   }
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
+                  },
+                  {
+                   "set": {
+                    "quest.csdye.end": true
+                   }
+                  },
+                  {
+                   "pay": -40,
+                   "then": []
+                  },
+                  {
+                   "toast": "Found: 40 coin"
+                  },
+                  {
+                   "add": {
+                    "have.gl-splashscarf": 1
+                   }
+                  },
+                  {
+                   "toast": "Found: Scarf of every colour"
+                  }
+                 ]
+                },
+                {
+                 "label": "The red one",
+                 "do": [
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "kd.broken.cloudspire"
+               },
+               "then": [
+                {
+                 "say": "cloudspire-dyer",
+                 "text": "\"I've nothing to say to you today.\""
+                }
+               ],
+               "else": [
+                {
+                 "say": "cloudspire-dyer",
+                 "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
+                },
+                {
+                 "say": "cloudspire-dyer",
+                 "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
                 }
                ]
               }
@@ -10958,11 +10969,11 @@
            "else": [
             {
              "if": {
-              "flag": "quest.csdye.2"
+              "flag": "quest.csdye.1"
              },
              "then": [
               {
-               "choose": "Take the petals back to Master Phuntsho in the dye yard.",
+               "choose": "Fetch bright petals from the garden on Monastery Heights.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -11012,7 +11023,32 @@
                          }
                         },
                         {
-                         "toast": "Go back to Master Phuntsho the dyer."
+                         "say": "cloudspire-dyer",
+                         "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
+                        },
+                        {
+                         "say": "cloudspire-dyer",
+                         "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
+                        },
+                        {
+                         "set": {
+                          "quest.csdye.end": true
+                         }
+                        },
+                        {
+                         "pay": -40,
+                         "then": []
+                        },
+                        {
+                         "toast": "Found: 40 coin"
+                        },
+                        {
+                         "add": {
+                          "have.gl-splashscarf": 1
+                         }
+                        },
+                        {
+                         "toast": "Found: Scarf of every colour"
                         }
                        ]
                       },
@@ -11824,11 +11860,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csbell.1"
+            "flag": "quest.csbell.3"
            },
            "then": [
             {
-             "choose": "Look inside the bell tower (top right of Monastery Heights).",
+             "choose": "Go back to the great bell and work it out.",
              "options": [
               {
                "label": "I'm on it",
@@ -11900,11 +11936,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csbell.3"
+                "flag": "quest.csbell.1"
                },
                "then": [
                 {
-                 "choose": "Go back to the great bell and work it out.",
+                 "choose": "Look inside the bell tower (top right of Monastery Heights).",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -13831,11 +13867,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csmap.1"
+            "flag": "quest.csmap.3"
            },
            "then": [
             {
-             "choose": "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
+             "choose": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end.",
              "options": [
               {
                "label": "I'm on it",
@@ -13933,91 +13969,77 @@
              },
              "then": [
               {
-               "choose": "Take the pieces to Tsering in the Folded Map (the market, middle step, on the right).",
-               "options": [
+               "if": {
+                "flag": "quest.csmap.2",
+                "not": [
+                 "quest.csmap.3"
+                ]
+               },
+               "then": [
                 {
-                 "label": "I'm on it",
-                 "do": []
+                 "say": "cloudspire-tsering",
+                 "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
                 },
                 {
-                 "label": "Just chat",
-                 "do": [
+                 "say": "cloudspire-tsering",
+                 "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
+                },
+                {
+                 "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
+                 "options": [
                   {
-                   "if": {
-                    "flag": "quest.csmap.2",
-                    "not": [
-                     "quest.csmap.3"
-                    ]
-                   },
-                   "then": [
+                   "label": "It's very old there",
+                   "do": [
                     {
                      "say": "cloudspire-tsering",
-                     "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
-                    },
-                    {
-                     "say": "cloudspire-tsering",
-                     "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
-                    },
-                    {
-                     "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
-                     "options": [
-                      {
-                       "label": "It's very old there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                        }
-                       ]
-                      },
-                      {
-                       "label": "It's very steep there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
-                        },
-                        {
-                         "set": {
-                          "quest.csmap.3": true
-                         }
-                        },
-                        {
-                         "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
-                        }
-                       ]
-                      },
-                      {
-                       "label": "It's very flat there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                        }
-                       ]
-                      }
-                     ]
-                    }
-                   ],
-                   "else": [
-                    {
-                     "if": {
-                      "flag": "kd.broken.cloudspire"
-                     },
-                     "then": [
-                      {
-                       "say": "cloudspire-tsering",
-                       "text": "\"I've nothing to say to you today.\""
-                      }
-                     ],
-                     "else": [
-                      {
-                       "say": "cloudspire-tsering",
-                       "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
-                      }
-                     ]
+                     "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
                     }
                    ]
+                  },
+                  {
+                   "label": "It's very steep there",
+                   "do": [
+                    {
+                     "say": "cloudspire-tsering",
+                     "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
+                    },
+                    {
+                     "set": {
+                      "quest.csmap.3": true
+                     }
+                    },
+                    {
+                     "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
+                    }
+                   ]
+                  },
+                  {
+                   "label": "It's very flat there",
+                   "do": [
+                    {
+                     "say": "cloudspire-tsering",
+                     "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "kd.broken.cloudspire"
+                 },
+                 "then": [
+                  {
+                   "say": "cloudspire-tsering",
+                   "text": "\"I've nothing to say to you today.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "cloudspire-tsering",
+                   "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
                   }
                  ]
                 }
@@ -14027,11 +14049,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csmap.3"
+                "flag": "quest.csmap.1"
                },
                "then": [
                 {
-                 "choose": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end.",
+                 "choose": "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -14567,11 +14589,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csyak.1"
+            "flag": "quest.csyak.3"
            },
            "then": [
             {
-             "choose": "Ask Auntie Chimi at the tea stall if she's seen a yak.",
+             "choose": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.",
              "options": [
               {
                "label": "I'm on it",
@@ -14643,11 +14665,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csyak.3"
+                "flag": "quest.csyak.1"
                },
                "then": [
                 {
-                 "choose": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.",
+                 "choose": "Ask Auntie Chimi at the tea stall if she's seen a yak.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -14904,11 +14926,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.smspoon.1"
+            "flag": "quest.smspoon.5"
            },
            "then": [
             {
-             "choose": "Swap the wooden spoon. Somebody by the tents at the Caravan Gate feeds forty drivers, and they ate her ladle.",
+             "choose": "Swap the bell for a copper kettle. The coppersmith is in the Grand Bazaar, at the right-hand end of the covered lane.",
              "options": [
               {
                "label": "I'm on it",
@@ -14942,11 +14964,11 @@
            "else": [
             {
              "if": {
-              "flag": "quest.smspoon.2"
+              "flag": "quest.smspoon.4"
              },
              "then": [
               {
-               "choose": "Swap the dates. The old paper maker (Observatory Quarter, bottom left) forgets to eat.",
+               "choose": "Swap the cushion. A camel driver by the trough at the Caravan Gate has been sitting down for eleven days.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -15018,11 +15040,11 @@
                "else": [
                 {
                  "if": {
-                  "flag": "quest.smspoon.4"
+                  "flag": "quest.smspoon.2"
                  },
                  "then": [
                   {
-                   "choose": "Swap the cushion. A camel driver by the trough at the Caravan Gate has been sitting down for eleven days.",
+                   "choose": "Swap the dates. The old paper maker (Observatory Quarter, bottom left) forgets to eat.",
                    "options": [
                     {
                      "label": "I'm on it",
@@ -15056,11 +15078,11 @@
                  "else": [
                   {
                    "if": {
-                    "flag": "quest.smspoon.5"
+                    "flag": "quest.smspoon.1"
                    },
                    "then": [
                     {
-                     "choose": "Swap the bell for a copper kettle. The coppersmith is in the Grand Bazaar, at the right-hand end of the covered lane.",
+                     "choose": "Swap the wooden spoon. Somebody by the tents at the Caravan Gate feeds forty drivers, and they ate her ladle.",
                      "options": [
                       {
                        "label": "I'm on it",
@@ -17507,11 +17529,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.smshadow.1"
+            "flag": "quest.smshadow.4"
            },
            "then": [
             {
-             "choose": "Look for the riddle on the great sundial, outside the observatory.",
+             "choose": "Take the box up to the star terrace (Observatory Quarter, top right).",
              "options": [
               {
                "label": "I'm on it",
@@ -17545,11 +17567,11 @@
            "else": [
             {
              "if": {
-              "flag": "quest.smshadow.2"
+              "flag": "quest.smshadow.3"
              },
              "then": [
               {
-               "choose": "Ask somebody who follows the shade all day long. He sits in the big courtyard, in the Lanes of the Wind Towers.",
+               "choose": "Start in the middle of the Grand Bazaar, where the four lanes meet. Go north, up to the gate, and look by the towers.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -17583,11 +17605,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.smshadow.3"
+                "flag": "quest.smshadow.2"
                },
                "then": [
                 {
-                 "choose": "Start in the middle of the Grand Bazaar, where the four lanes meet. Go north, up to the gate, and look by the towers.",
+                 "choose": "Ask somebody who follows the shade all day long. He sits in the big courtyard, in the Lanes of the Wind Towers.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -17621,11 +17643,11 @@
                "else": [
                 {
                  "if": {
-                  "flag": "quest.smshadow.4"
+                  "flag": "quest.smshadow.1"
                  },
                  "then": [
                   {
-                   "choose": "Take the box up to the star terrace (Observatory Quarter, top right).",
+                   "choose": "Look for the riddle on the great sundial, outside the observatory.",
                    "options": [
                     {
                      "label": "I'm on it",
@@ -17861,95 +17883,114 @@
          "then": [
           {
            "if": {
-            "flag": "quest.smthing.1"
+            "flag": "quest.smthing.2"
            },
            "then": [
             {
-             "choose": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
-             "options": [
+             "if": {
+              "flag": "quest.smthing.2",
+              "not": [
+               "quest.smthing.3"
+              ]
+             },
+             "then": [
               {
-               "label": "I'm on it",
-               "do": []
+               "say": "sunmarch-teacher",
+               "text": "\"5, 4 and 6! Splendid. Now for the box. The lock wants one more number. Put all your Things together, and then take away what you started with.\""
               },
               {
-               "label": "Just chat",
-               "do": [
+               "choose": "5 and 4 and 6, all added up. And Lee started with nothing at all, so take away zero.",
+               "options": [
                 {
-                 "if": {
-                  "flag": "quest.smthing.2",
-                  "not": [
-                   "quest.smthing.3"
-                  ]
-                 },
-                 "then": [
+                 "label": "15",
+                 "do": [
                   {
-                   "say": "sunmarch-teacher",
-                   "text": "\"5, 4 and 6! Splendid. Now for the box. The lock wants one more number. Put all your Things together, and then take away what you started with.\""
+                   "say": "",
+                   "text": "Click! The lid pops open."
                   },
                   {
-                   "choose": "5 and 4 and 6, all added up. And Lee started with nothing at all, so take away zero.",
-                   "options": [
-                    {
-                     "label": "15",
-                     "do": [
-                      {
-                       "say": "",
-                       "text": "Click! The lid pops open."
-                      },
-                      {
-                       "say": "sunmarch-teacher",
-                       "text": "\"And don't laugh at zero. It means \"nothing\", and it's the cleverest number there is. Try writing a hundred without it.\""
-                      },
-                      {
-                       "set": {
-                        "quest.smthing.3": true
-                       }
-                      },
-                      {
-                       "toast": "Go back to Mistress Farzaneh, who teaches numbers."
-                      }
-                     ]
-                    },
-                    {
-                     "label": "14",
-                     "do": [
-                      {
-                       "say": "sunmarch-teacher",
-                       "text": "\"Ooh, close. Count it on your fingers. Borrow the dog's toes if you run out.\""
-                      }
-                     ]
-                    },
-                    {
-                     "label": "546",
-                     "do": [
-                      {
-                       "say": "sunmarch-teacher",
-                       "text": "\"Ooh, close. Count it on your fingers. Borrow the dog's toes if you run out.\""
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ],
-                 "else": [
+                   "say": "sunmarch-teacher",
+                   "text": "\"And don't laugh at zero. It means \"nothing\", and it's the cleverest number there is. Try writing a hundred without it.\""
+                  },
                   {
-                   "if": {
-                    "flag": "kd.broken.sunmarch"
-                   },
-                   "then": [
-                    {
-                     "say": "sunmarch-teacher",
-                     "text": "\"Walk on, Lee. We've nothing to sell you today.\""
-                    }
-                   ],
-                   "else": [
-                    {
-                     "say": "sunmarch-teacher",
-                     "text": "\"When we don't know a number, we just call it \"the Thing\". Then we chase it till it's got nowhere to hide.\""
-                    }
-                   ]
+                   "set": {
+                    "quest.smthing.3": true
+                   }
+                  },
+                  {
+                   "say": "sunmarch-teacher",
+                   "text": "\"Do you know what you've just done? ALGEBRA. That's an old word from round here. It means putting broken bits back together.\""
+                  },
+                  {
+                   "say": "sunmarch-teacher",
+                   "text": "\"A clever man wrote a book about it, long ago, and the whole world borrowed it.\""
+                  },
+                  {
+                   "say": "rhea",
+                   "text": "\"That was algebra? But it was FUN.\""
+                  },
+                  {
+                   "say": "sunmarch-teacher",
+                   "text": "\"Shh. Don't tell the others.\""
+                  },
+                  {
+                   "set": {
+                    "quest.smthing.end": true
+                   }
+                  },
+                  {
+                   "pay": -60,
+                   "then": []
+                  },
+                  {
+                   "toast": "Found: 60 coin"
+                  },
+                  {
+                   "add": {
+                    "have.gl-scales": 1
+                   }
+                  },
+                  {
+                   "toast": "Found: Little brass scales"
                   }
                  ]
+                },
+                {
+                 "label": "14",
+                 "do": [
+                  {
+                   "say": "sunmarch-teacher",
+                   "text": "\"Ooh, close. Count it on your fingers. Borrow the dog's toes if you run out.\""
+                  }
+                 ]
+                },
+                {
+                 "label": "546",
+                 "do": [
+                  {
+                   "say": "sunmarch-teacher",
+                   "text": "\"Ooh, close. Count it on your fingers. Borrow the dog's toes if you run out.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "kd.broken.sunmarch"
+               },
+               "then": [
+                {
+                 "say": "sunmarch-teacher",
+                 "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+                }
+               ],
+               "else": [
+                {
+                 "say": "sunmarch-teacher",
+                 "text": "\"When we don't know a number, we just call it \"the Thing\". Then we chase it till it's got nowhere to hide.\""
                 }
                ]
               }
@@ -17959,11 +18000,11 @@
            "else": [
             {
              "if": {
-              "flag": "quest.smthing.2"
+              "flag": "quest.smthing.1"
              },
              "then": [
               {
-               "choose": "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter.",
+               "choose": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
                "options": [
                 {
                  "label": "I'm on it",
@@ -18004,7 +18045,40 @@
                          }
                         },
                         {
-                         "toast": "Go back to Mistress Farzaneh, who teaches numbers."
+                         "say": "sunmarch-teacher",
+                         "text": "\"Do you know what you've just done? ALGEBRA. That's an old word from round here. It means putting broken bits back together.\""
+                        },
+                        {
+                         "say": "sunmarch-teacher",
+                         "text": "\"A clever man wrote a book about it, long ago, and the whole world borrowed it.\""
+                        },
+                        {
+                         "say": "rhea",
+                         "text": "\"That was algebra? But it was FUN.\""
+                        },
+                        {
+                         "say": "sunmarch-teacher",
+                         "text": "\"Shh. Don't tell the others.\""
+                        },
+                        {
+                         "set": {
+                          "quest.smthing.end": true
+                         }
+                        },
+                        {
+                         "pay": -60,
+                         "then": []
+                        },
+                        {
+                         "toast": "Found: 60 coin"
+                        },
+                        {
+                         "add": {
+                          "have.gl-scales": 1
+                         }
+                        },
+                        {
+                         "toast": "Found: Little brass scales"
                         }
                        ]
                       },
@@ -18969,11 +19043,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.smwater.1"
+            "flag": "quest.smwater.3"
            },
            "then": [
             {
-             "choose": "Look at the jars in the water house (the Caravan Gate, on the left, with two wind towers).",
+             "choose": "Go back to the jars in the water house, and work it out.",
              "options": [
               {
                "label": "I'm on it",
@@ -19071,11 +19145,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.smwater.3"
+                "flag": "quest.smwater.1"
                },
                "then": [
                 {
-                 "choose": "Go back to the jars in the water house, and work it out.",
+                 "choose": "Look at the jars in the water house (the Caravan Gate, on the left, with two wind towers).",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -19387,11 +19461,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.smcamel.1"
+            "flag": "quest.smcamel.3"
            },
            "then": [
             {
-             "choose": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
+             "choose": "Take Pudding to the camel judge, in front of the tents.",
              "options": [
               {
                "label": "I'm on it",
@@ -19463,11 +19537,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.smcamel.3"
+                "flag": "quest.smcamel.1"
                },
                "then": [
                 {
-                 "choose": "Take Pudding to the camel judge, in front of the tents.",
+                 "choose": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
                  "options": [
                   {
                    "label": "I'm on it",

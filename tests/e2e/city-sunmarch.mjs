@@ -5,13 +5,13 @@ const SM = "gl-sunmarch", GD = "gl-garden", BZ = "gl-sm-bazaar", LN = "gl-sm-lan
 export default async function sunmarch({ page, ex, flags, shot, read, pick, painted, walk, through, talk, house, tour, ok, fail }) {
   const has = async (f, good) => { if ((await flags())[f]) ok(good); else fail(`${good}: ${f} isn't set`); };
   const ask = async (id, yes) => { await talk(id); await pick(yes); };
-  await page.evaluate((SM) => { const l = window.__lull, g = l.game; Object.assign(g.flags, { opened: true, stage: "g61", glKind: true, glWild6: true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(SM, 16, 14); g.scenes.top.changed(); }, SM);
+  await page.evaluate((SM) => { const l = window.__lull, g = l.game; Object.assign(g.flags, { opened: true, light: "day", stage: "g61", glKind: true, glWild6: true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(SM, 16, 14); g.scenes.top.changed(); }, SM);
   await page.waitForTimeout(800); await read(); await painted();
   if (/qanat/i.test(await page.evaluate(() => window.__lull.scene().objective.text))) ok("the story's next step still shows"); else fail("the story's own objective is gone");
   await shot("sm-0-square"); await walk(24, 18); await shot("sm-1-southgate");
 
   await through(24, 21, BZ, "south to the Grand Bazaar"); await walk(24, 11); await shot("sm-2-bazaar"); await talk("sunmarch-gatekid"); await ask("sunmarch-pouri", "Give me the spoon"); await has("quest.smspoon.1", "Pouri's spoon");
-  await house("teahouse", async () => { await talk("sunmarch-teapourer"); }); await house("carpets"); await talk("sunmarch-find-bzwall"); await has("found.sunmarch.bzwall", "a chest by the tower"); await walk(23, 18); await shot("sm-3-crossing"); await tour("sm-bazaar"); await walk(20, 28); await shot("sm-4-yards");
+  await house("teahouse", async () => { await talk("sunmarch-teapourer"); }); await house("carpets"); await talk("sunmarch-find-bzwall"); await has("found.sunmarch.bzwall", "a chest by the tower"); await walk(23, 18); await shot("sm-3-crossing"); await tour("sm-bazaar"); await walk(10, 29); await shot("sm-4-yards");
 
   await through(47, 17, CG, "east to the Caravan Gate"); await walk(16, 20); await shot("sm-5-gate"); await talk("sunmarch-zari"); await has("quest.smspoon.2", "a spoon for some dates");
   await ask("sunmarch-darya", "I'll find the thief"); await house("cistern", async () => { await talk("q-smwater-1-find"); }); await has("quest.smwater.2", "the clues on the jar"); await house("stables", async () => { await talk("sunmarch-stablegirl"); }); await house("inn");
@@ -31,7 +31,7 @@ export default async function sunmarch({ page, ex, flags, shot, read, pick, pain
   await through(47, 18, CG, "back to the Caravan Gate"); await talk("sunmarch-rostam"); await has("quest.smspoon.5", "a cushion for a bell"); await house("cistern", async () => { await talk("q-smwater-3-find"); await pick("The air! It soaks through the clay and dries up"); }); await talk("sunmarch-darya"); await has("quest.smwater.end", "QUEST DONE: who's drinking the water?");
   await talk("sunmarch-pudding"); await talk("q-smcamel-3-find"); await shot("sm-12-contest"); await pick("To keep the sand out of her eyes"); await talk("sunmarch-hamid"); await has("hat.sm-bonnet", "QUEST DONE: the most beautiful camel in the world"); await house("letters", async () => { await talk("sunmarch-writer"); await pick("6"); }); await has("quest.smthing.2", "all three Things found");
   await through(31, 0, OB, "up to the Observatory again"); await talk("q-smshadow-4-find"); await pick("The North Star"); await house("observatory", async () => { await talk("sunmarch-mahvash"); }); await has("quest.smshadow.end", "QUEST DONE: follow the shortest shadow");
-  await house("school", async () => { await talk("sunmarch-teacher"); await pick("15"); await talk("sunmarch-teacher"); }); await has("quest.smthing.end", "QUEST DONE: the missing Thing");
+  await house("school", async () => { await talk("sunmarch-teacher"); await pick("15"); }); await has("quest.smthing.end", "QUEST DONE: the missing Thing");
   await through(23, 33, GD, "south into the Garden of Four Streams"); await shot("sm-13-garden"); await through(0, 14, LN, "west out of the garden to the Lanes"); await through(23, 33, SM, "through the arches to the old square"); await shot("sm-14-northgate");
   await through(25, 21, BZ, "down to the bazaar"); await house("coppers", async () => { await talk("sunmarch-copper"); await pick("Smile, ask about his work, and ring the bell so he can hear how good it is"); }); await talk("sunmarch-pouri"); await has("quest.smspoon.end", "QUEST DONE: one wooden spoon");
   await through(47, 17, CG, "to the gate"); await through(0, 10, SM, "home to the old square by the south-east path"); await walk(16, 14); ok("home in the old square");

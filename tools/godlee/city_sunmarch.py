@@ -67,6 +67,11 @@ H = {
     "guards": dict(w=3.2, H=3.2, wall=CLAY, roof="step", door=BLUE, frame=None, win="slit", rows=2, band="zig"),
     "bakers2": dict(w=4.2, H=2.0, wall=HONEY, roof="domes", cap=MUD, door=WOOD, frame=None, win="glass", rows=1, awn=SAFF, dp=.35),
     "letters": dict(w=3.2, H=2.5, wall=CREAM, roof="dome", cap=GREEN, door=TURQ, frame="tile", win="glass", rows=2),
+    # round the old square: the wind-tower house, the house with the blue door, the brass-maker's, and the one that's shut
+    "sqwind": dict(w=5.2, H=2.3, wall=CREAM, roof="flat", door=GREEN, frame="brick", win="wood", rows=2, band="zig", tw=[(.05, .75, 2.5)], dp=.315),
+    "sqblue": dict(w=5.2, H=2.4, wall=WHITE, roof="dome", cap=TURQ, door=BLUE, frame="tile", win="glass", rows=2, tw=[(.95, .3, 1.7)], dp=.315),
+    "sqbrass": dict(w=5.2, H=2.1, wall=OCHRE, roof="domes", cap=MUD, door=RED, frame="brick", win="glass", rows=1, awn=SAFF, band="tile", tw=[(.95, .3, 1.7)], dp=.315),
+    "sqsilk": dict(w=5.2, H=2.5, wall=ROSE, roof="step", door=TURQ, frame="tile", win="slit", rows=2, bal=1, tw=[(.05, .75, 2.0)], dp=.315),
 }
 # plain houses whose doors are round the other side: they fill the streets
 FILL = {
@@ -271,6 +276,7 @@ def art(A):
 
     @T(10.4, 5.2)
     def sm_caravanserai(im, d, k, _="1"):  # a long inn round a courtyard: a row of arches and a tall tiled gate
+        HONEY, OCHRE = ((226, 178, 142), (204, 142, 102)) if _ == "rose" else ((232, 194, 130), (222, 178, 112))
         F = plaster(10 * k, 2.7 * k, HONEY, 5); f = ImageDraw.Draw(F); h_ = 2.7 * k; d.polygon([(.2 * k, 2.4 * k), (1.0 * k, .95 * k), (9.4 * k, .95 * k), (10.2 * k, 2.4 * k)], fill=dark(HONEY, 1.1), outline=INK, width=7); d.polygon([(1.3 * k, 2.2 * k), (1.75 * k, 1.35 * k), (8.65 * k, 1.35 * k), (9.1 * k, 2.2 * k)], fill=dark(HONEY, .58), outline=INK, width=5)
         for i in range(8): x = (.62 + i * 1.25) * k; ball(im, x + .2 * k, 1.75 * k - (.0) * k, .46 * k, .34 * k, dark(HONEY, 1.0), rib=2) if i not in (3, 4) else None
         zig(f, 0, .08 * k, 10 * k, .34 * k, HONEY)
@@ -474,6 +480,7 @@ def art(A):
         c = A.rgbof(col); shade(im, (0, 0, 1.5 * k, 1.15 * k), c, lambda m: (m.ellipse((.25 * k, .36 * k, 1.4 * k, 1.08 * k), fill=255), m.ellipse((.06 * k, .40 * k, .62 * k, .94 * k), fill=255), m.polygon([(.10 * k, .56 * k), (.12 * k, .26 * k), (.32 * k, .44 * k)], fill=255), m.polygon([(.36 * k, .44 * k), (.56 * k, .26 * k), (.58 * k, .56 * k)], fill=255)), .66, 1.2); q = ImageDraw.Draw(im); q.arc((.5 * k, .62 * k, 1.36 * k, 1.12 * k), 20, 175, fill=dark(c, .6), width=17)
         for x in (.2, .42): q.arc((x * k, .60 * k, (x + .13) * k, .70 * k), 10, 170, fill=INK, width=7)
         q.polygon([(.31 * k, .72 * k), (.37 * k, .72 * k), (.34 * k, .76 * k)], fill=(206, 100, 90)); [q.arc((x * k, .38 * k, (x + .3) * k, .8 * k), 200, 320, fill=dark(c, .68), width=10) for x in (.72, .9, 1.06)]
+    import sunmarch_rooms; sunmarch_rooms.art(A, T, plaster, archpts, tiles, zig)  # everything indoors, and fires, hay, rocks and pennants
     for n in [n for n in A.MADE if n.startswith("sm_")]: A.MADE[n.replace("_", "-")] = A.MADE.pop(n)
 
 
@@ -503,7 +510,7 @@ def build(C):
     C.charm("gl-camelbell", slot="charm", name="Camel bell", mods={"nerve": 1, "presence": 1}, note="Clonk. Clonk. So a caravan can find its own tail in the dark.")
     C.charm("gl-bluetile", slot="charm", name="Turquoise tile", mods={"heart": 2}, note="Glaze is a thin skin of glass, melted on in a kiln. The blue comes from copper.")
     C.charm("gl-paperbird", slot="charm", name="Folded paper bird", mods={"finesse": 2}, note="Made from an old shirt. No, really: the best paper starts as rags.")
-    bazaar(C); lanes(C); stars(C); gate(C); ways(C); quests(C); furnish(C)
+    bazaar(C); lanes(C); stars(C); gate(C); ways(C); oldtown(C); quests(C); furnish(C)
 
 
 def wet(C, who, yes, no):
@@ -525,9 +532,32 @@ def ways(C):
     C.way(GD, 22, 0, OB, 23, 32, "up"); C.way(GD, 23, 0, OB, 24, 32, "up"); C.way(GD, 0, 14, LN, 46, 20, "left"); C.way(GD, 0, 15, LN, 46, 21, "left")
 
 
+def oldtown(C):
+    """The old square and the Garden of Four Streams, painted afresh in the city's own style. Not one of their tiles is moved."""
+    def paint(mid, items, keep=(), **art):
+        d = json.load(open(os.path.join(MAPS, mid + ".json"))); kinds = [[d["legend"][c] for c in r] for r in d["rows"]]
+        cov = [[x, y] for y, r in enumerate(kinds) for x, t in enumerate(r) if (t in ("tree", "well", "stall", "cave", "crate", "roof", "wall", "door", "stonewall") or (t == "rock" and 0 < x < 31 and 0 < y < 21)) and (x, y) not in keep]
+        C.roomart[mid] = dict(region="sun", px=96, edge="dunes", quality=76, stair=STAIR, covered=cov, items=[dict(pic=p if "/" in p else "made/sm-" + p, x=round(x, 3), y=y, w=w, dy=k.pop("dy", .12), **k) for p, x, y, w, k in items], **art)
+    def I(p, x, y, w, **k): return p, x, y, w, k
+    def arch(x, y, w=4, p="arch"): return I(p, x, y, w, hang=True, dy=-.05)
+    paint(SM, [I("caravanserai:rose", 9.8, 5, 12.4), *[I(n, x - .13, y, 5.25) for n, x, y in (("sqwind", 3, 6), ("sqblue", 23, 6), ("sqbrass", 3, 15), ("sqsilk", 23, 15))], I("well", 14.6, 10, 1.8), I("qanat", 14.3, 18, 2.4, flat=True, dy=.1),
+               *[I(f"palm:{i + 1}", x - .9, y, 2.8) for i, (x, y) in enumerate(((10, 9), (21, 9), (10, 12), (21, 12)))], *[I(p, x - .3, 14, 1.6) for p, x in (("cloudspire/cut_basketstall|hue=200", 11), ("clanghammer/stall_pots|hue=150", 13), ("cloudspire/cut_teastall|hue=330", 18), ("cloudspire/cut_basketstall|hue=60,flip=1", 20))],
+               *[I("rocks", x - .2, y, 1.4) for x, y in ((29, 17), (2, 18))], arch(7, 1), arch(23, 21), I("pennants:1", 10.5, 8, 5, hang=True, dy=-1.9), I("pennants:3", 16.4, 8, 5, hang=True, dy=-1.9)],
+          grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((226, 190, 142), .85, 1.12), "path": ((226, 186, 130), .4, 1.05)})
+    trees = [(7, 6), (11, 6), (19, 6), (23, 6), (7, 14), (11, 14), (19, 14), (23, 14)]; gd = json.load(open(os.path.join(MAPS, GD + ".json"))); assert all(gd["legend"][gd["rows"][y][x]] == "tree" for x, y in trees)
+    paint(GD, [*[I(f"wall:{1 + i % 3}", 4 + i * 4, 3, 4) for i in range(6)], *[I(f"wall:{1 + i % 3}", x, 18, w) for i, (x, w) in enumerate(((4, 5), (9, 5), (16, 4), (20, 4), (24, 4)))], I("yakhchal", 1.35, 10, 3.2), I("pigeontower", 27.8, 16, 2.4), I("fountain", 14.55, 10, 1.9),
+               *[I("palm:%d" % (i % 3 + 1), x - .9, y, 2.8) if i in (0, 3, 5, 6) else I("pome:%d" % (i % 3 + 1), x - .6, y, 2.2) for i, (x, y) in enumerate(trees)], arch(21, 1), arch(13, 18, 4, "arch:white")],
+          keep={(x, y) for x in (4, 27) for y in range(4, 18)},
+          grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((230, 208, 172), .85, 1.15), "path": ((226, 186, 130), .4, 1.05)})
+
+
 def citywall(m, y, x0, x1, seed=1):
     m.rect(x0, y, x1, y, "L"); m.covered += [[x, y] for x in range(x0, x1 + 1)]; n = round((x1 - x0 + 1) / 4); w = (x1 - x0 + 1) / n
     for i in range(n): m.prop(f"made/sm-wall:{seed + i % 3}", x0 + i * w, y, w, solid=0)
+
+
+STAIR = ((226, 196, 146), (150, 106, 66), (250, 228, 184))  # sandstone treads, their shadow, their lit edge
+def rock(m, x, y): m.prop("made/sm-rocks", x - .2, y, 1.4, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
 
 
 def bazaar(C):
@@ -549,7 +579,7 @@ def bazaar(C):
     put(m, "cushions", 26, 25, knock=["*WHUMP. Giggling. WHUMP. Somebody is testing the cushions very, very carefully."]); put(m, "nuts", 34, 25, knock=["*Pistachios, floor to ceiling. The door won't open. The pistachios are leaning on it."])
     for x, y, p in ((4, 20, "clanghammer/stall_coal|hue=35"), (7, 20, "cloudspire/cut_basketstall|hue=200"), (12, 20, "cloudspire/cut_teastall|hue=330,flip=1"), (15, 20, "clanghammer/stall_pots|hue=150"), (18, 20, "cloudspire/cut_basketstall|hue=60,flip=1"),
                     (28, 20, "cloudspire/cut_basketstall|hue=280"), (31, 20, "clanghammer/stall_coal|hue=100,flip=1"), (36, 20, "clanghammer/stall_pots|hue=210,flip=1"), (39, 20, "cloudspire/cut_teastall|hue=140"), (42, 20, "cloudspire/cut_basketstall|hue=20,flip=1"),): m.prop(p, x, y, 2.1, solid=2)
-    for x, y in ((3, 14), (12, 14), (27, 14), (36, 14)): m.hang("made/bunting:1", x, y + 3, 5, 2.8)
+    for x, y in ((3, 14), (12, 14), (27, 14), (36, 14)): m.hang("made/sm-pennants:1", x, y + 3, 5, 2.8)
     m.hang("made/sm-arch", 21.5, 14, 5, 1.6); m.hang("made/sm-arch:white", 21.5, 23, 5, 1.6)
     m.prop("made/sm-fountain", 22.6, 28, 2.8, solid=3, deep=2)
     # the carpet yard, bottom left; the copper yard, bottom right: each behind a wall
@@ -630,7 +660,7 @@ def lanes(C):
     m.prop("made/sm-jars", 12, 14, 2.4, solid=2); m.prop("made/sm-jars", 36, 14, 2.4, solid=2); m.prop("made/sm-seat:1", 39, 25, 2.7); m.prop("made/sm-rack:3", 28, 31, 3.3, solid=3); m.prop("made/sm-sacks", 17, 31, 2.1); m.prop("made/crates", 42, 31, 2)
     for x, y in ((22, 21), (25, 25), (22, 29), (19, 11), (32, 11), (3, 11), (43, 21), (13, 21), (33, 21), (9, 25)): m.prop("made/sm-lamp", x, y, 1)
     for x, y in ((9, 14), (13, 15), (26, 14), (34, 14), (45, 14), (13, 24), (27, 24), (45, 28), (3, 24), (18, 14), (28, 14)): m.prop("made/planter", x, y, 1)
-    m.hang("made/sm-arch", 21.1, 22, 5, 1.4); m.hang("made/sm-arch:white", 21.1, 30, 5, 1.4); m.hang("made/washing:21", 2.6, 13, 5, 1.9); m.hang("made/washing:22", 39.6, 23, 5, 1.7); m.hang("made/washing:23", 27, 24, 4.6, 1.8); m.hang("made/bunting:1", 21.6, 13, 5, 2.4); m.hang("made/washing:24", 33.5, 12, 4.4, 1.8)
+    m.hang("made/sm-arch", 21.1, 22, 5, 1.4); m.hang("made/sm-arch:white", 21.1, 30, 5, 1.4); m.hang("made/washing:21", 2.6, 13, 5, 1.9); m.hang("made/washing:22", 39.6, 23, 5, 1.7); m.hang("made/washing:23", 27, 24, 4.6, 1.8); m.hang("made/sm-pennants:1", 21.6, 13, 5, 2.4); m.hang("made/washing:24", 33.5, 12, 4.4, 1.8)
     for x, y, w in ((22.2, 12, 3.6), (10.2, 12, 3.6), (41.5, 12, 2), (5.5, 22, 2), (16.5, 22, 2), (29.5, 22, 2), (40.5, 22, 2)): m.hang("made/sm-arch", x, y, w, -.05)
 
     C.room("cats", "The House of Too Many Cats", ["b_kk_b", "______", "_t__y_", "______", "m____m", "______"]); C.room("badgir", "Under the Wind Tower", ["m_kwk_m", "_______", "_______", "tt___tt", "_______", "_______"])
@@ -675,7 +705,7 @@ def lanes(C):
 
 
 def stars(C):
-    m = C.district(OB, "The Observatory Quarter", start=(23, 31), fill="rock", edge="dunes", grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((226, 216, 196), .8, 1.18), "path": ((232, 206, 160), .5, 1.1), "grass": ((116, 156, 84), .3, 1.05)}, quality=72)
+    m = C.district(OB, "The Observatory Quarter", stair=STAIR, start=(23, 31), fill="rock", edge="dunes", grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((226, 216, 196), .8, 1.18), "path": ((232, 206, 160), .5, 1.1), "grass": ((116, 156, 84), .3, 1.05)}, quality=72)
     m.land(1, 1, 46, 32, "%", 1.2, 9); m.rect(2, 3, 45, 31, "%"); m.rect(3, 15, 44, 23, ":"); m.rect(22, 24, 25, 33, ":"); m.rect(0, 8, 14, 9, "."); m.rect(13, 8, 14, 15, "."); m.rect(3, 29, 44, 30, "."); m.rect(44, 26, 47, 27, "."); m.rect(43, 16, 44, 30, "."); m.rect(16, 15, 31, 15, ":")
     m.exit([(23, 33)], GD, 22, 1); m.exit([(24, 33)], GD, 23, 1); m.exit([(0, 8)], LN, 46, 10, "left"); m.exit([(0, 9)], LN, 46, 11, "left"); m.exit([(47, 26)], CG, 30, 1); m.exit([(47, 27)], CG, 31, 1)
     # the great observatory and its scholars' houses
@@ -699,7 +729,7 @@ def stars(C):
     m.rect(33, 3, 45, 6, ":"); m.wall(33, 7, 45, 7); m.rect(32, 3, 32, 7, "S"); m.stairs(40, 7, 41, 7); m.prop("made/sm-rings", 36, 5, 1.8, solid=2); m.prop("made/sm-seat:0", 42, 4, 2.7); m.prop("made/sm-lamp", 34, 4, 1); m.prop("made/sm-lamp", 39, 4, 1)
     # and rough ground behind, with palms
     for x, y, s in ((2, 6, 1), (18, 5, 1), (21, 5, 3), (27, 5, 2), (30, 8, 3), (3, 12, 2), (17, 9, 3), (45, 22, 1), (2, 26, 2), (44, 9, 1)): m.prop(f"made/sm-palm:{s}", x - .9, y, 2.8, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
-    m.dots("R", (24, 4), (30, 5), (45, 12)); m.rect(32, 9, 43, 11, ","); m.prop("made/sm-pool", 35, 11, 4.2, solid=4, deep=2); m.prop("made/sm-pome:2", 32, 11, 2.1, solid=2); m.prop("made/sm-pome:3", 41, 11, 2.1, solid=2); m.dots("m", (34, 9), (40, 9), (33, 9))  # the scholars' own little garden
+    [rock(m, x, y) for x, y in ((24, 4), (30, 5), (45, 12))]; m.rect(32, 9, 43, 11, ","); m.prop("made/sm-pool", 35, 11, 4.2, solid=4, deep=2); m.prop("made/sm-pome:2", 32, 11, 2.1, solid=2); m.prop("made/sm-pome:3", 41, 11, 2.1, solid=2); m.dots("m", (34, 9), (40, 9), (33, 9))  # the scholars' own little garden
 
     C.room("observatory", "Inside the Observatory", ["k_kkkkk_k", "_________", "__t___t__", "_________", "_________", "t_______t", "_________", "_________"]); C.room("library", "The House of Borrowed Books", ["kkkk_kkkk", "_________", "_tt___tt_", "_________", "kk_____kk", "_________", "_________"])
     C.room("school", "The School of the Missing Thing", ["kk___kk", "_______", "_t_t_t_", "_______", "_t_t_t_", "_______"]); C.room("paper", "The Paper Makers", ["ww_kk_c", "_______", "_tt__x_", "_______", "x_____x", "_______"]); C.room("lens", "The Bent-Light Workshop", ["kk_kk", "_____", "_tt__", "_____", "x____"])
@@ -742,7 +772,7 @@ def stars(C):
 
 
 def gate(C):
-    m = C.district(CG, "The Caravan Gate", start=(4, 11), fill="rock", edge="dunes", grade={"rock": ((216, 160, 96), 1, 1.0), "path": ((222, 180, 122), .5, .98), "cobble": ((214, 178, 128), .8, 1.05), "grass": ((150, 160, 80), .4, 1.0)}, quality=72)
+    m = C.district(CG, "The Caravan Gate", stair=STAIR, start=(4, 11), fill="rock", edge="dunes", grade={"rock": ((216, 160, 96), 1, 1.0), "path": ((222, 180, 122), .5, .98), "cobble": ((214, 178, 128), .8, 1.05), "grass": ((150, 160, 80), .4, 1.0)}, quality=72)
     m.land(1, 1, 38, 32, "%", 1.0, 13); m.rect(2, 3, 37, 31, "%"); m.land(38, 12, 46, 25, "%", 1.4, 6); m.rect(37, 14, 40, 22, "%")
     m.rect(0, 10, 34, 11, "."); m.rect(0, 24, 34, 25, "."); m.rect(30, 0, 31, 24, "."); m.rect(31, 17, 42, 19, "."); m.rect(15, 12, 16, 23, ".")
     m.exit([(0, 10)], SM, 30, 18, "left"); m.exit([(0, 11)], SM, 30, 18, "left"); m.exit([(0, 24)], BZ, 46, 17, "left"); m.exit([(0, 25)], BZ, 46, 18, "left"); m.exit([(30, 0)], OB, 46, 26, "left"); m.exit([(31, 0)], OB, 46, 27, "left")
@@ -758,12 +788,15 @@ def gate(C):
     for name, x, y, k in (("red", 3, 22, "*A tent full of cushions. A tent full of snoring. The two things are probably connected."), ("blue", 9, 22, "*\"Come in, come in!\" says a voice. Then: \"No, wait. I've sat on the tent pole.\""), ("dark", 19, 22, "*This tent is woven from goat hair. When it rains, the hair swells up and shuts all the holes. Clever goats."),
                           ("green", 4, 29, "*Three old ladies are playing cards for buttons. One of them has ALL the buttons."), ("purple", 25, 29, "*A sign: FORTUNES TOLD. Under it: BACK SOON. (I KNEW YOU'D ASK.)")): m.house("made/sm-tent-" + name, x, y, 4, door=.5, knock=[k], wide=1.12)
     m.prop("made/sm-trough", 20, 12, 3.9, solid=4); m.prop("made/sm-trough", 25, 21, 3.9, solid=4)
-    for x, y in ((9, 26), (22, 28), (30, 27)): m.put(x, y, "F")
-    m.dots("y", (20, 9), (28, 12), (29, 21), (14, 9)); m.prop("made/sm-sacks", 13, 13, 2.1); m.prop("made/sm-sacks", 32, 12, 2.1); m.prop("made/sm-sacks", 11, 29, 2.1); m.prop("made/sm-jars", 2, 14, 2.4, solid=2)
+    for x, y in ((9, 26), (22, 28), (30, 27)): m.prop("made/sm-fire", x - .15, y, 1.3, solid=0); m.put(x, y, "F"); m.covered.append([x, y])
+    for i, (x, y) in enumerate(((20, 9), (28, 12), (29, 21), (14, 9))): m.prop(f"made/sm-hay:{i}", x - .1, y, 1.2, solid=0); m.put(x, y, "y"); m.covered.append([x, y])
+    m.prop("made/sm-sacks", 13, 13, 2.1); m.prop("made/sm-sacks", 32, 12, 2.1); m.prop("made/sm-sacks", 11, 29, 2.1); m.prop("made/sm-jars", 2, 14, 2.4, solid=2)
     m.prop("made/sm-seat:1", 11, 27, 2.7); m.prop("made/sm-rack:2", 14, 30, 3.3, solid=3); m.prop("made/sm-rack:6", 19, 30, 3.3, solid=3); m.prop("made/sm-rolls:4", 31, 30, 2.2)
     for x, y, s in ((2, 5, 1), (29, 7, 2), (14, 21, 3), (33, 23, 1), (2, 30, 3), (33, 30, 2), (43, 15, 2)): m.prop(f"made/sm-palm:{s}", x - .9, y, 2.8, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
     for x, y in ((29, 9), (32, 16), (34, 16), (34, 21), (7, 12), (17, 26), (12, 23)): m.prop("made/sm-lamp", x, y, 1)
-    m.dots("R", (44, 21), (41, 23)); m.hang("made/bunting:1", 3, 23, 5, 1.6); m.hang("made/bunting:1", 18, 25, 5, 1.8)
+    m.put(39, 23, "%"); [rock(m, x, y) for x, y in ((44, 21), (39, 13))]; m.hang("made/sm-pennants:1", 3, 23, 5, 1.6); m.hang("made/sm-pennants:1", 18, 25, 5, 1.8)
+
+    for p, x, y, w in (("camel-sit", 21, 9, 2.9), ("camel-pale", 24, 19, 3.1), ("camel-dark", 8, 30, 2.9), ("camel", 40, 22, 3.1)): m.prop("made/sm-" + p, x, y, w, solid=3)  # the camel yards
 
     C.room("inn", "The Thousand and One Beds", ["b_b_c_b_b", "_________", "_________", "b_ttt___b", "_________", "yy_____xx", "_________"], rest=True); C.room("stables", "The Camel Stables", ["y_y_y_yy", "________", "yyy_____", "________", "x____yyy", "________"]); C.room("vet", "The Camel Doctor", ["kk_kk_", "______", "_tt__y", "______", "x_____", "______"])
     C.room("cistern", "The Water House", ["w_www_w", "_______", "x_____x", "_______", "_______", "_______"]); C.room("letters", "The Letter-writer's", ["kkk_k", "_____", "_tt__", "_____", "_____"])
@@ -878,26 +911,15 @@ def quests(C):
         ["The Thing is always hiding somewhere. That's what makes it fun."], yes="Hide and seek!")
 
 
-# how the old square's and the garden's finished paintings are joined to the city: <venv>/python tools/godlee/cities.py join sunmarch
-JOIN = [dict(mid=SM, ways=[(8.05, -3, 9.95, 7.6), (24.05, 17, 25.95, 25), (25.5, 18.1, 35, 18.95)], src=(29.15, 1, 29.85, 7), things=[("made/sm-arch", 7, .6, 4), ("made/sm-arch", 23, 21.6, 4)]),
-        dict(mid=GD, ways=[(22.05, -3, 23.95, 2.9), (-3, 14.05, 1.6, 15.95)], src=(14.2, 19.2, 14.9, 21), things=[("made/sm-arch", 21, .5, 4)])]
-
-
-# the rooms' own furnishings, painted over the plain ones: (picture, column, the row it stands on, width), counted inside the walls
+# a room's own rugs and big things (picture, column, the row it stands on, width[, lift]), counted inside the walls; the rest of its
+# furniture is worked out from its plan by sunmarch_rooms.py
 ROOMART = {
-    "carpets": [("rug:1", 2.45, 4.6, 3.1), ("rack:1", .2, 2, 2.2), ("rack:4", 5.6, 2, 2.2), ("rack:2", .2, 4, 2.2), ("rack:5", 5.6, 4, 2.2)], "spices": [("rug:6", 1.4, 4.7, 4), ("made/spices", 1.3, 2.1, 2.4), ("made/spices", 5.7, 2, 1.3), ("made/spices", 0, 4, 1.3), ("made/spices", 5.7, 4, 1.3)],
-    "teahouse": [("rug:3", 2.6, 4.4, 2.8), ("seat:1", .1, 2, 2.4), ("seat:0", 5.5, 2, 2.4), ("seat:5", .1, 4, 2.4), ("seat:3", 5.5, 4, 2.4)], "potter": [("rug:4", 1.7, 4.7, 3.6), ("jars", .9, 2, 2.2), ("jars", 0, 4, 1.4), ("jars", 5.6, 4, 1.4)],
-    "bread": [("rug:2", 1.2, 4.8, 3.6)], "scales": [("rug:0", .7, 4.7, 3.6), ("copper", 1.2, 2, 2.6)], "coppers": [("rug:5", 1.5, 4.8, 4), ("copper", 1.7, 2, 2.6), ("copper", 5.4, 2, 1.6)],
-    "cats": [("rug:3", 1.2, 4.7, 3.6), ("cat:6a6058", .1, -.1, .85), ("cat:e8dcc8", 5.1, -.1, .85), ("cat:d8a070", 1.05, 1.75, .9), ("cat:b0785a", 4.05, 1.8, .9)], "badgir": [("rug:1", 2.1, 4.7, 2.8), ("seat:6", -.1, 3, 2.2), ("seat:2", 4.9, 3, 2.2)],
-    "rose": [("rug:5", 1.3, 4.8, 3.6), ("jars", 0, 4, 1.3)], "granny": [("rug:0", 1.2, 4.8, 3.3), ("seat:3", .8, 2, 2.3)], "chess": [("rug:3", 1.9, 4.7, 2.2)], "poet": [("rug:5", .8, 4.6, 3.4)], "bath": [("pool", 1.55, 2, 3.9)], "music": [("rug:2", 1.1, 4.6, 3.8)],
-    "observatory": [("rug:1", 2.3, 6.6, 4.4), ("rings", 1.7, 2, 1.6), ("rings", 5.7, 2, 1.6)], "library": [("rug:0", 2.4, 5.7, 4.2)], "school": [], "paper": [("rug:4", 1.6, 4.8, 3.8), ("paper", .8, 2, 2.4)], "lens": [("rug:1", 1.1, 4.7, 3.4)],
-    "inn": [("rug:6", 2.4, 5.8, 4.2)], "stables": [("camel-sit", 0, 2, 3), ("camel-dark", 5, 4, 3)], "vet": [("rug:3", 1.3, 4.8, 3.6)], "cistern": [("trough", 1.8, .1, 3.4), ("jars", 0, 2, 1.4), ("jars", 5.6, 2, 1.4)], "letters": [("rug:6", .8, 4.6, 3.4)],
+    "carpets": [("gardenrug", 2.35, 4.6, 3.3), ("rack:1", .2, 2, 2.2), ("rack:4", 5.6, 2, 2.2), ("rack:2", .2, 4, 2.2), ("rack:5", 5.6, 4, 2.2)],
+    "spices": [("kilim:6", 1.4, 4.7, 4), ("made/spices", 1.3, 2.1, 2.4)], "teahouse": [("rug:3", 2.6, 4.4, 2.8), ("seat:1", .1, 2, 2.4), ("seat:0", 5.5, 2, 2.4), ("seat:5", .1, 4, 2.4), ("seat:3", 5.5, 4, 2.4)],
+    "potter": [("jars", .9, 2, 2.2)], "bread": [("kilim:2", 1.6, 4.6, 2.9)], "scales": [("rug:0", .95, 3.9, 3.1), ("balance", 1, 2, 3)], "coppers": [("rug:5", 1.7, 4.7, 3.6), ("copper", 1.7, 2, 2.6)],
+    "cats": [("rug:3", 1.45, 4.6, 3.1), ("cat:6a6058", .08, .02, .85, .62), ("cat:e8dcc8", 5.08, .02, .85, .62), ("cat:b0785a", 4.05, 2.02, .9, .55)], "badgir": [("rug:1", 2.1, 4.7, 2.8), ("seat:6", -.1, 3, 2.2), ("seat:2", 4.9, 3, 2.2)],
+    "rose": [("rug:5", 1.45, 4.6, 3.1)], "granny": [("kilim:0", 1.2, 4.7, 3.2), ("seat:3", .8, 2, 2.3)], "chess": [("rug:1", 1.9, 4.8, 2.2)], "poet": [("rug:5", 1.0, 3.9, 3)], "bath": [("pool", 1.55, 2, 3.9)], "music": [("kilim:2", 1.45, 3.9, 3.1)],
+    "observatory": [("rug:1", 2.3, 6.6, 4.4), ("rings", 1.7, 2, 1.6), ("rings", 5.7, 2, 1.6)], "library": [("rug:0", 2.4, 5.7, 4.2)], "paper": [("paper", .8, 2, 2.4)], "lens": [("kilim:1", 1.15, 3.9, 2.7)],
+    "inn": [("kilim:6", 2.4, 5.8, 4.2)], "stables": [("camel-sit", 0, 2, 3), ("camel-dark", 5, 4, 3)], "vet": [("rug:3", 1.45, 4.6, 3.1)], "cistern": [("jars", 0, 2, 1.4), ("jars", 5.6, 2, 1.4)], "letters": [("rug:6", 1.0, 3.9, 3)],
 }
-def furnish(C):
-    """Dresses the rooms: a warm floor, rugs laid flat, and the rest standing on the solid tiles of each room's plan."""
-    for r, things in ROOMART.items():
-        mid, _ex, _h, region = C.rooms[r]; rows = json.load(open(os.path.join(MAPS, mid + ".json")))["rows"]; items, covered = [], []
-        for p, x, y, w in things:
-            items.append(dict(pic=p if p.startswith("made/") else "made/sm-" + p, x=x + 1, y=y + 1, w=w, dy=.1, **({"flat": True} if p.startswith("rug") else {})))
-            if not p.startswith(("rug", "cat")): covered += [[xx, yy] for yy in range(int(y) + 1, int(y) + 2) for xx in range(int(x + 1.3), int(x + w + .7) + 1) if xx < len(rows[0]) - 1 and rows[yy][xx] not in "_#"]
-        C.roomart[mid] = dict(region=region, px=96, grade={"cobble": ((224, 172, 116), .8, 1.12)}, covered=covered, items=items, inside=True)
+def furnish(C): import sunmarch_rooms; sunmarch_rooms.dress(C, ROOMART)
