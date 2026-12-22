@@ -1,5 +1,6 @@
 // Map data: authored as rows of characters with a legend, so maps are readable and diffable as text.
 import type { Aim, MapLight, MapState } from "./adventure";
+import type { MapWind } from "./wind";
 
 export const TILE = 16; // pixels per tile in the 320 x 180 world
 
@@ -43,7 +44,7 @@ export interface MapFile {
   places?: Place[];
   ways?: Way[];
   /** An adventure place (src/world/adventure.ts): tiles that change, lamps, how dark it is and how far Lee's own lamp reaches, and what he's trying to do here. */
-  states?: MapState[]; lights?: MapLight[]; dark?: { alpha: number; lamp: number }; aims?: Aim[];
+  states?: MapState[]; winds?: MapWind[]; lights?: MapLight[]; dark?: { alpha: number; lamp: number }; aims?: Aim[];
 }
 
 export const TILE_DEFS: Record<TileKind, TileDef> = {
