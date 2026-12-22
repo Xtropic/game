@@ -495,6 +495,40 @@ def masks(im, d, k, _="1"):  # three cheerful dancing masks on hooks
         d.chord(((x - .12) * k, .54 * k, (x + .12) * k, .76 * k), 0, 180, fill=(252, 248, 236), outline=INK[:3], width=5); [d.ellipse(((x + a - .035) * k, .15 * k, (x + a + .035) * k, .24 * k), fill=(246, 238, 214)) for a in (-.12, 0, .12)]
 
 
+@thing(5.3, 3.7)
+def washline(im, d, k, seed="1"):  # washing on a line between two poles: people walk underneath
+    for x in (.12, 5.12): shade(im, ((x - .1) * k, .02 * k, (x + .1) * k, 3.66 * k), (124, 86, 54), lambda m: m.rounded_rectangle(((x - .05) * k, .06 * k, (x + .05) * k, 3.62 * k), 9, fill=255), .6, 1.25, 4); shade(im, ((x - .2) * k, 3.5 * k, (x + .2) * k, 3.7 * k), (150, 142, 130), lambda m: m.ellipse(((x - .17) * k, 3.52 * k, (x + .17) * k, 3.68 * k), fill=255), .6, 1.2, 4)
+    w = Image.new("RGBA", (int(5 * k), int(1.9 * k)), (0, 0, 0, 0)); washing(w, ImageDraw.Draw(w), k, seed); im.alpha_composite(w, (int(.13 * k), 0))
+
+
+@thing(1.7, 2.6)
+def windsock(im, d, k, _="1"):  # a striped sock on a pole that shows which way the wind blows
+    shade(im, (.2 * k, .05 * k, .42 * k, 2.58 * k), (124, 86, 54), lambda m: m.rounded_rectangle((.27 * k, .08 * k, .36 * k, 2.55 * k), 9, fill=255), .6, 1.25, 4)
+    for i in range(5):
+        x, h = .36 + i * .25, .21 - i * .022; y = .34 + i * i * .022; c = (206, 66, 48) if i % 2 == 0 else (242, 236, 222)
+        shade(im, (x * k, (y - h) * k, (x + .27) * k, (y + h + .06) * k), c, lambda m: m.polygon([(x * k, (y - h) * k), ((x + .25) * k, (y - h + .045) * k), ((x + .25) * k, (y + h) * k), (x * k, (y + h - .02) * k)], fill=255), .65, 1.2, 3)
+
+
+@thing(1.5, .95)
+def turnips(im, d, k, _="1"):  # five turnips in the air
+    for x, y in ((.2, .78), (.45, .38), (.76, .2), (1.07, .4), (1.32, .8)):
+        shade(im, ((x - .13) * k, (y - .13) * k, (x + .13) * k, (y + .15) * k), (240, 232, 226), lambda m: m.ellipse(((x - .11) * k, (y - .1) * k, (x + .11) * k, (y + .12) * k), fill=255), .8, 1.05, 3)
+        d.chord(((x - .11) * k, (y - .1) * k, (x + .11) * k, (y + .12) * k), 190, 350, fill=(170, 84, 150)); [d.line((x * k, (y - .08) * k, (x + a) * k, (y - .2) * k), fill=(74, 140, 66), width=12) for a in (-.06, .01, .07)]
+
+
+@thing(3.0, .8)
+def longhorn(im, d, k, _="1"):  # a very long brass horn on its stand
+    shade(im, (.05 * k, .1 * k, 2.95 * k, .72 * k), (206, 158, 66), lambda m: (m.polygon([(.1 * k, .2 * k), (2.3 * k, .3 * k), (2.3 * k, .48 * k), (.1 * k, .25 * k)], fill=255), m.polygon([(2.28 * k, .3 * k), (2.88 * k, .14 * k), (2.88 * k, .68 * k), (2.28 * k, .48 * k)], fill=255)), .6, 1.35, 4)
+    for x in (.7, 1.4, 2.1): d.line((x * k, (.21 + x * .035) * k, x * k, (.27 + x * .085) * k), fill=(140, 60, 44), width=22)
+    d.ellipse((2.78 * k, .14 * k, 2.96 * k, .68 * k), fill=(92, 58, 30), outline=INK[:3], width=6); d.line((2.2 * k, .5 * k, 2.1 * k, .78 * k), fill=(110, 74, 46), width=18); d.line((2.35 * k, .5 * k, 2.45 * k, .78 * k), fill=(110, 74, 46), width=18)
+
+
+@thing(5, 1.5)
+def greenflags(im, d, k, _="1"):  # a line of new flags, a good half of them green
+    p = rope(d, k, 0, k * .08, 5 * k, k * .08, k * .3)
+    for i in range(1, 24, 2): x, y = p[i]; c = (46, 158, 70) if i % 4 == 1 else FLAGS[(i // 2) % 5]; shade(im, (x - 50, y - 6, x + 50, y + k * .62), c, lambda m: m.polygon([(x - 44, y), (x + 44, y), (x + 40, y + k * .56), (x, y + k * .47), (x - 40, y + k * .56)], fill=255), .7, 1.2, 3)
+
+
 def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot at x, y
     q = ImageDraw.Draw(im); b = lambda x0, y0, x1, y1, c, r=.03: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.rounded_rectangle(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), int(r * k), fill=255), .6, 1.3, 2)
     o = lambda x0, y0, x1, y1, c: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.ellipse(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), fill=255), .6, 1.3, 2)
@@ -836,6 +870,11 @@ def people(figs, name="folk", tall=None):
             if o.get("tint"):  # grey clothes have no colour to turn: dye them
                 g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
+        if o.get("extra") == "sash":  # the Deputy Mayor's
+            W, H = im.size; q = Image.new("RGBA", (W * 3, H * 3), (0, 0, 0, 0)); ImageDraw.Draw(q).line([(W * 3 * a, H * 3 * b) for a, b in ((.40, .33), (.40, .42), (.36, .52), (.29, .60), (.21, .64))], fill=(196, 44, 48, 255), width=int(W * .17), joint="curve"); ImageDraw.Draw(q).line([(W * 3 * a, H * 3 * b) for a, b in ((.40, .33), (.40, .42), (.36, .52), (.29, .60), (.21, .64))], fill=(240, 200, 84, 255), width=int(W * .035), joint="curve")
+            q = q.resize((W, H), Image.LANCZOS); q.putalpha(Image.fromarray((np.asarray(q)[..., 3] * (np.asarray(im)[..., 3] > 128)).astype(np.uint8))); im.alpha_composite(q)
+        if o.get("extra") == "hat":  # a very good red hat, on somebody it doesn't belong to
+            up = int(im.height * .16); big = Image.new("RGBA", (im.width, im.height + up), (0, 0, 0, 0)); big.paste(im, (0, up)); q = Image.new("RGBA", (big.width * 3, big.height * 3), (0, 0, 0, 0)); w = im.width * 3 * .20; _hat(ImageDraw.Draw(q), "felt", "c8322c", (im.width * 3 * .17 - w / 2 + w * .1, up * 3 + im.height * 3 * .04, im.width * 3 * .17 + w / 2 + w * .1, up * 3 + im.height * 3 * .30), 1); big.alpha_composite(q.resize(big.size, Image.LANCZOS)); im = big; o = {**o, "h": round(o["h"] * 1.16, 3)}
         if "h" in o: entry["h"] = o["h"]
         if o.get("still"): entry["still"] = True
         if o.get("battle"):  # a recruit fights in the same clothes
