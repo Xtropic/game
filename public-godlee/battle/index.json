@@ -207,7 +207,7 @@
  "rc-kiteboy": {
   "file": "rc-kiteboy.webp",
   "rig": "person",
-  "h": 54
+  "h": 40
  },
  "rc-tashi": {
   "file": "rc-tashi.webp",
@@ -372,7 +372,7 @@
  "rc-beachkid": {
   "file": "rc-beachkid.webp",
   "rig": "person",
-  "h": 54
+  "h": 41
  },
  "rc-bjarki": {
   "file": "rc-bjarki.webp",
@@ -387,12 +387,12 @@
  "rc-fizz": {
   "file": "rc-fizz.webp",
   "rig": "person",
-  "h": 54
+  "h": 42
  },
  "rc-flick": {
   "file": "rc-flick.webp",
   "rig": "person",
-  "h": 54
+  "h": 40
  },
  "rc-gale": {
   "file": "rc-gale.webp",
@@ -417,7 +417,7 @@
  "rc-moss": {
   "file": "rc-moss.webp",
   "rig": "person",
-  "h": 54
+  "h": 45
  },
  "rc-nell": {
   "file": "rc-nell.webp",
@@ -442,7 +442,7 @@
  "rc-roya": {
   "file": "rc-roya.webp",
   "rig": "person",
-  "h": 54
+  "h": 53
  },
  "rc-saran": {
   "file": "rc-saran.webp",
@@ -463,7 +463,7 @@
  "rc-tam": {
   "file": "rc-tam.webp",
   "rig": "person",
-  "h": 54
+  "h": 47
  },
  "rc-temur": {
   "file": "rc-temur.webp",
@@ -473,7 +473,7 @@
  "rc-bertram": {
   "file": "rc-bertram.webp",
   "rig": "person",
-  "h": 54
+  "h": 62
  },
  "rc-crumb": {
   "file": "rc-crumb.webp",
@@ -493,7 +493,7 @@
  "rc-hetty": {
   "file": "rc-hetty.webp",
   "rig": "person",
-  "h": 54
+  "h": 40
  },
  "rc-kaveh": {
   "file": "rc-kaveh.webp",
@@ -503,17 +503,17 @@
  "rc-marisol": {
   "file": "rc-marisol.webp",
   "rig": "person",
-  "h": 54
+  "h": 58
  },
  "rc-mayor": {
   "file": "rc-mayor.webp",
   "rig": "person",
-  "h": 54
+  "h": 57
  },
  "rc-mo": {
   "file": "rc-mo.webp",
   "rig": "person",
-  "h": 54
+  "h": 40
  },
  "rc-nasrin": {
   "file": "rc-nasrin.webp",
@@ -523,7 +523,7 @@
  "rc-sigga": {
   "file": "rc-sigga.webp",
   "rig": "person",
-  "h": 54
+  "h": 50
  },
  "rc-snooze": {
   "file": "rc-snooze.webp",
@@ -533,7 +533,7 @@
  "rc-solongo": {
   "file": "rc-solongo.webp",
   "rig": "person",
-  "h": 54
+  "h": 50
  },
  "rc-tock": {
   "file": "rc-tock.webp",
@@ -543,7 +543,7 @@
  "rc-yangchen": {
   "file": "rc-yangchen.webp",
   "rig": "person",
-  "h": 54
+  "h": 44
  },
  "glowburrow": {
   "file": "glowburrow.webp",

@@ -238,7 +238,7 @@
    },
    "rc-kiteboy": {
     "file": "rc-kiteboy.webp",
-    "h": 1.85
+    "h": 1.3
    },
    "rc-tashi": {
     "file": "rc-tashi.webp",
@@ -246,7 +246,7 @@
    },
    "rc-beachkid": {
     "file": "rc-beachkid.webp",
-    "h": 1.85
+    "h": 1.4
    },
    "rc-bjarki": {
     "file": "rc-bjarki.webp",
@@ -257,7 +257,7 @@
     "h": 1.85
    },
    "rc-crumb": {
-    "file": "rc-crumb.webp",
+    "file": "npc0.webp",
     "h": 1.85
    },
    "rc-fenwick": {
@@ -266,11 +266,11 @@
    },
    "rc-fizz": {
     "file": "rc-fizz.webp",
-    "h": 1.85
+    "h": 1.45
    },
    "rc-flick": {
     "file": "rc-flick.webp",
-    "h": 1.85
+    "h": 1.35
    },
    "rc-gale": {
     "file": "rc-gale.webp",
@@ -297,12 +297,12 @@
     "h": 1.85
    },
    "rc-mo": {
-    "file": "rc-mo.webp",
-    "h": 1.85
+    "file": "mo.webp",
+    "h": 1.35
    },
    "rc-moss": {
     "file": "rc-moss.webp",
-    "h": 1.85
+    "h": 1.55
    },
    "rc-nell": {
     "file": "rc-nell.webp",
@@ -322,7 +322,7 @@
    },
    "rc-roya": {
     "file": "rc-roya.webp",
-    "h": 1.85
+    "h": 1.8
    },
    "rc-saran": {
     "file": "rc-saran.webp",
@@ -334,7 +334,7 @@
    },
    "rc-sigga": {
     "file": "rc-sigga.webp",
-    "h": 1.85
+    "h": 1.7
    },
    "rc-sonam": {
     "file": "rc-sonam.webp",
@@ -342,7 +342,7 @@
    },
    "rc-tam": {
     "file": "rc-tam.webp",
-    "h": 1.85
+    "h": 1.6
    },
    "rc-temur": {
     "file": "rc-temur.webp",
@@ -357,36 +357,36 @@
     "h": 1.85
    },
    "rc-bertram": {
-    "file": "rc-bertram.webp",
-    "h": 1.85
+    "file": "bertram.webp",
+    "h": 2.3
    },
    "rc-bramble": {
     "file": "rc-bramble.webp",
     "h": 1.85
    },
    "rc-hetty": {
-    "file": "rc-hetty.webp",
-    "h": 1.85
+    "file": "hetty.webp",
+    "h": 1.0
    },
    "rc-marisol": {
-    "file": "rc-marisol.webp",
-    "h": 1.85
+    "file": "marisol.webp",
+    "h": 2.0
    },
    "rc-mayor": {
-    "file": "rc-mayor.webp",
-    "h": 1.85
+    "file": "mayor.webp",
+    "h": 1.95
    },
    "rc-nasrin": {
     "file": "rc-nasrin.webp",
     "h": 1.85
    },
    "rc-snooze": {
-    "file": "rc-snooze.webp",
+    "file": "snooze.webp",
     "h": 1.85
    },
    "rc-solongo": {
     "file": "rc-solongo.webp",
-    "h": 1.85
+    "h": 1.7
    },
    "rc-tenzin": {
     "file": "rc-tenzin.webp",
@@ -394,7 +394,7 @@
    },
    "rc-yangchen": {
     "file": "rc-yangchen.webp",
-    "h": 1.85
+    "h": 1.5
    },
    "haddock": {
     "file": "haddock.webp",
