@@ -14,7 +14,7 @@ await play("godlee9", async ({ fail, flags, choose, go, expect, fight, setUp }) 
   await expect("together again, over the bridge next", (s) => s.map === "gl-gloam" && s.stage === "g93");
   await go(18, 8, "right"); await choose(0);
   await expect("Skye goes home; the keep", (s) => s.stage === "g95");
-  await go(30, 11, "up"); await choose(1);
+  await go(29, 11, "up"); await choose(1); // the keep's door is where it is painted now
   await expect("end of Part 9, on to the last battle", (s) => s.stage === "g100");
   const f = await flags();
   if (f.glLight !== 4 || !f.glGodLee || !f.glSkyeHome || !f.glUmbraxSpark || !f.glForgaveKade || !f.glGaveAll) fail("Part 9 flags wrong: " + JSON.stringify({ light: f.glLight, god: f.glGodLee, skye: f.glSkyeHome, spark: f.glUmbraxSpark, kade: f.glForgaveKade, all: f.glGaveAll }));

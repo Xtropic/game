@@ -4726,8 +4726,8 @@
    },
    {
     "file": "npc3.webp",
-    "x": 650,
-    "y": 512,
+    "x": 640,
+    "y": 545,
     "h": 52,
     "flip": false,
     "tint": "#ffffff"

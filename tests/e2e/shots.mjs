@@ -11,7 +11,7 @@ try {
   await page.evaluate(() => { const l = window.__lull; Object.assign(l.game.flags, { opened: true, stage: "g23", glKind: true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); });
   await page.waitForTimeout(600); // the opening's first line has come up by now, and is put away below
   for (const [n, m, x, y, f] of JSON.parse(process.env.SHOTS)) {
-    await page.evaluate(([m, x, y, f]) => { const l = window.__lull; Object.assign(l.game.flags, f ?? {}); const s = l.scene(); s.runner.queue = []; s.runner.waiting = false; s.dialog.close?.(); l.goto(m, x, y); l.game.scenes.top.changed?.(); if (s.joins) s.joins.length = 0; /* no welcome cards over the picture */ }, [m, x, y, f]);
+    await page.evaluate(([m, x, y, f]) => { const l = window.__lull; Object.assign(l.game.flags, f ?? {}); const s = l.scene(); s.runner.queue = []; s.runner.waiting = false; s.dialog.close?.(); l.goto(m, x, y); l.game.scenes.top.changed?.(); s.joins.queue = []; if (s.joins.showing) s.joins.close(); /* no welcome cards over the picture */ }, [m, x, y, f]);
     await page.waitForFunction(() => { const s = window.__lull.scene(); return s.painted?.ready && s.world.renderable; }, null, { polling: 100 }).catch(async () => console.error("no painting:", n, await page.evaluate(() => { const s = window.__lull.scene(); return JSON.stringify([s.map.file.id, !!s.painted, s.painted?.ready, s.world.renderable]); })));
     await page.waitForTimeout(700); await page.screenshot({ path: join(out, `${n}.jpg`), type: "jpeg", quality: 85 }); console.log(n);
   }
