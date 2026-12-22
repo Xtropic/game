@@ -427,13 +427,13 @@ def lampcrab(im, d, k, arg="lit"):  # a hermit crab that lives in an old ship's 
 
 
 @thing(3.2, 2.6)
-def sealpup(im, d, k, arg="right"): _figure(im, k, MINE + "pup.webp", .05, .03, 3.1, flip=arg == "left")  # three weeks old, and still in his white fluff
+def sealpup(im, d, k, arg="right"): _figure(im, k, MINE + "pup.webp", .15, .03, 2.9, flip=arg == "left")  # three weeks old, and still all foam
 
 
 @thing(3.2, 2.6)
 def sealmum(im, d, k, _="1"):  # a grown grey seal: dark on top, pale underneath, speckled like a pebble
-    _figure(im, k, MINE + "pup.webp", .05, .03, 3.1); r = np.random.default_rng(5); h, w = im.size[1], im.size[0]; n = ndi.gaussian_filter(r.standard_normal((h, w)), 7); n /= n.std(); yy = np.linspace(0, 1, h)[:, None]
-    def coat(c, r_, g, b, l): fur = np.clip((l - 120) / 60, 0, 1)[..., None]; dark = (.50 + .30 * np.clip(yy * 1.5 - .35, 0, 1))[..., None]; spots = np.where((n > 1.35) & (yy < .8), .66, 1.)[..., None]; return c * (1 - fur) + (l[..., None] * np.array((.93, .97, 1.03)) * dark * spots) * fur
+    _figure(im, k, MINE + "pup.webp", .15, .03, 2.9); r = np.random.default_rng(5); h, w = im.size[1], im.size[0]; n = ndi.gaussian_filter(r.standard_normal((h, w)), 7); n /= n.std(); yy = np.linspace(0, 1, h)[:, None]
+    def coat(c, r_, g, b, l): fur = np.clip((l - 120) / 60, 0, 1)[..., None]; dark = (.62 + .28 * np.clip(yy * 1.5 - .35, 0, 1))[..., None]; spots = np.where((n > 1.35) & (yy < .8), .66, 1.)[..., None]; return c * (1 - fur) + (l[..., None] * np.array((.82, .96, 1.12)) * dark * spots) * fur
     _recolour(im, coat)
 
 
