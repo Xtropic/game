@@ -422,6 +422,32 @@ def picture(spec): return made(spec[5:]) if spec.startswith("made/") else cut(sp
 
 
 # ---------------------------------------------------------------- the ground of a city
+def gorge(land, PX, rock, wob, river=None, A=3):
+    """Looking down into a deep gorge: a rock wall falling away from the land's edge, and far below, in blue haze, the valley floor with
+    its river, gravel banks and trees as small as moss. river: its bends, [(x, y), ...] in tiles; without them it follows the cliff."""
+    H, W = land.shape; q = 8; up = lambda m, how=Image.BICUBIC: np.asarray(Image.fromarray(m.astype(np.float32)).resize((W, H), how)); r = np.random.default_rng(8)
+    noise = lambda s, seed: (lambda n: n / n.std())(ndi.gaussian_filter(np.random.default_rng(seed).standard_normal((H // q + 1, W // q + 1)), PX / q * s))[: len(land[::q]), : len(land[0, ::q])]
+    d0 = ndi.distance_transform_edt(~land[::q, ::q]) * q / PX; far = up(d0); soft = up(ndi.gaussian_filter(d0, PX / q * .9) + noise(1.6, 3) * .22); lumpy = up(noise(.8, 5))
+    from scipy.interpolate import splev, splprep
+    if river:  # a smooth line through its bends
+        px, py = splev(np.linspace(0, 1, 600), splprep(np.array(river, float).T, s=0, k=min(3, len(river) - 1))[0]); m = Image.new("L", (W // q + 1, H // q + 1), 255)
+        ImageDraw.Draw(m).line([((x + A) * PX / q, (y + A) * PX / q) for x, y in zip(px, py)], fill=0, width=1); soft = 4.0 + up(ndi.gaussian_filter(ndi.distance_transform_edt(np.asarray(m) > 0) * q / PX, 1.1)[: len(d0), : len(d0[0])]) + up(noise(1, 4)) * .05
+    small = np.asarray(Image.fromarray(np.clip(rock, 0, 255).astype(np.uint8)).resize((rock.shape[1] // 3, rock.shape[0] // 3), Image.LANCZOS)).astype(np.float32); tex = np.tile(small, (H // small.shape[0] + 1, W // small.shape[1] + 1, 1))[:H, :W].mean(-1); tex = blur(tex - tex.mean(), 1.6)
+    floor = np.array([92, 112, 128], np.float32) + (lumpy * 5 + tex * .30)[..., None]  # scree and meadow, a long way down
+    wood = np.zeros((H, W), np.float32); im = Image.fromarray(np.zeros((H, W), np.uint8)); d = ImageDraw.Draw(im); lit = Image.fromarray(np.zeros((H, W), np.uint8)); dl = ImageDraw.Draw(lit)
+    for _ in range(int(H * W / PX / PX * 16)):  # the woods: clumps of tiny round trees
+        x, y = int(r.integers(W)), int(r.integers(H)); s = PX * r.uniform(.07, .15)
+        if lumpy[y, x] > .55 and abs(soft[y, x] - 4.0) > .62: d.ellipse((x - s, y - s, x + s, y + s), fill=255); dl.ellipse((x - s * .7, y - s * .85, x + s * .35, y + s * .1), fill=255)
+    wood, lit = (blur(np.asarray(i).astype(np.float32) / 255, 2)[..., None] for i in (im, lit))
+    floor = floor * (1 - wood) + np.array([58, 88, 92], np.float32) * wood; floor += lit * 16
+    away = np.abs(soft - 4.0) + lumpy * .05; bank = np.clip((.50 - away) / .22, 0, 1)[..., None] * .8; wet = np.clip((.28 - away) / .09, 0, 1)[..., None]
+    floor = floor * (1 - bank) + np.array([136, 146, 150], np.float32) * bank; floor = floor * (1 - wet) + (np.array([112, 158, 178], np.float32) + np.clip(lumpy, 0, 1)[..., None] * 26) * wet
+    t = np.clip((far + wob * .06) / 2.3, 0, 1); ledge = t * 4 - np.floor(t * 4)  # the wall: four broken shelves, darkest right under the edge
+    wall = np.array([86, 78, 80], np.float32) * (.42 + .62 * t)[..., None] + (tex * .55 + np.exp(-((ledge - .9) / .09) ** 2) * 15 - np.exp(-(ledge / .16) ** 2) * 12)[..., None]
+    k = np.clip((t - .62) / .38, 0, 1)[..., None]; k = k * k * (3 - 2 * k); wall = wall * (1 - .45 * t[..., None]) + np.array([92, 112, 128], np.float32) * .45 * t[..., None]
+    return wall * (1 - k) + floor * k
+
+
 def under(im, raw, city, A, PX, rock):
     """Paints cliff faces below the land's edge (where it stands over cloud), stair treads, and shade on lower terraces."""
     th, tw = len(raw), len(raw[0]); a = np.asarray(im.convert("RGB")).astype(np.float32).copy(); H, W = a.shape[:2]
@@ -429,11 +455,7 @@ def under(im, raw, city, A, PX, rock):
     big = np.pad(sky, A, mode="edge"); mask = np.asarray(Image.fromarray((~big).astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
     wob = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 3); wob = np.asarray(Image.fromarray((wob / wob.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
     land = blur(mask, PX * .12) + wob * .05 > .5
-    if sky.any() and city.get("drop") == "cliff":  # looking down into a gorge: ledge under ledge, further and further below the land, until it's lost in blue mist
-        g = ndi.gaussian_filter(np.random.default_rng(8).standard_normal((H // 24 + 2, W // 24 + 2)), PX / 24 * 1.2); far = ndi.distance_transform_edt(~land[::8, ::8]) * 8 / PX * .85 + 1.3 * np.asarray(Image.fromarray((g / g.std()).astype(np.float32)).resize((len(land[0, ::8]), len(land[::8])), Image.BICUBIC))
-        far = np.clip(np.asarray(Image.fromarray(far.astype(np.float32)).resize((W, H), Image.BICUBIC)) + wob * .13, 0, 8); step = np.floor(far) / 8; f = far - np.floor(far); k = step[..., None]
-        deep = (np.array([104, 92, 90], np.float32) * (1 - k) + np.array([112, 130, 156], np.float32) * k) * (.60 + .28 * k); face = np.clip(1 - f / .42, 0, 1)[..., None]  # each ledge: a dark face, then its lit top
-        a = np.where(land[..., None], a, deep * (1 - .34 * face * (1 - k)) + (np.exp(-((f - .47) / .05) ** 2) * 13)[..., None] * (1 - k) + (a.mean(-1, keepdims=True) - 100) * .30 * (1 - k * .8))
+    if sky.any() and city.get("drop") == "cliff": a = np.where(land[..., None], a, gorge(land, PX, rock, wob, city.get("river"), A))
     if sky.any() and city.get("cliff", 2.2):
         depth = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)  # how far below the land's lower edge each pixel is, straight down
         for y in range(H): run = np.where(land[y], 0, run + 1); depth[y] = run
