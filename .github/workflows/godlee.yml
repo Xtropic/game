@@ -19,7 +19,7 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx vitest run
-      - run: mkdir -p public-godlee/vo && echo '{}' > public-godlee/vo/index.json  # the private voices are never in the repo
+      - run: echo '{}' > public-godlee/vo/index.json # the family voices are private: this build has none, and must not ask for them
       - run: npx vite build --mode godlee
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist-godlee, retention-days: 1 }
@@ -28,7 +28,7 @@ jobs:
         run: |
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
-            const usual = ["city"];  // this branch: Sunmarch only
+            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "city-cloudspire", "city-sunmarch", "adventure", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10"];
             const want = (process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t))) + "\n");'
   play:
@@ -43,8 +43,7 @@ jobs:
       - run: npm ci && npm i --no-save playwright && npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with: { name: dist, path: dist-godlee }
-      - run: node tests/e2e/${{ matrix.test }}.mjs
-        env: { CITY: sunmarch }
+      - run: t=${{ matrix.test }}; case $t in city-*) CITY=${t#city-} node tests/e2e/city.mjs;; *) node tests/e2e/$t.mjs;; esac  # city-<id>: that city's own walk
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.test }}", path: test-results, retention-days: 3, if-no-files-found: ignore }

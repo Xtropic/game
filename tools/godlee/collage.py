@@ -470,6 +470,7 @@ def build(mid, pats):
         lum = tex.mean(-1); low = cityart.blur(lum, PX * 0.45); tex = tex * ((low.mean() + (low - low.mean()) * 0.3) / np.maximum(low, 1))[..., None]  # flatten broad light bands, keep colour
         wgt = np.asarray(Image.fromarray((stack[i] * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32)[..., None] / 255
         out += tex * wgt
+    if city: own = {tuple(c) for c in city["covered"]}; trees = [t for t in trees if t[:2] not in own]; boulders = [b for b in boulders if b not in own]  # the place draws these itself
     # ambient shading: darken ground next to rock, cliff, trees and solids
     occl = np.zeros((TH, TW), np.float32)
     for y in range(th):

@@ -454,11 +454,12 @@ def under(im, raw, city, A, PX, rock):
     for y in range(-A, th + A):  # stairs: lit treads, dark risers, carrying on past the map's edge
         for x in range(-A, tw + A):
             if at(x, y) != "steps": continue
+            S1, S0, S2 = map(tuple, city.get("stair", ((182, 172, 156), (104, 94, 84), (222, 214, 200)))); tint = lambda c, v: tuple(int(q + v) for q in c)  # treads, risers, lit edges: grey stone unless the district says stair=(...)
             X, Y = (x + A) * PX, (y + A) * PX; across = any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in city.get("sideways", []))
             for i in range(4):
                 o = i * PX / 4; v = int(r.integers(-7, 8))
-                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=(176 + v, 166 + v, 150 + v)); d.rectangle((X + o, Y, X + o + PX * .06, Y + PX), fill=(104, 94, 84))
-                else: d.rectangle((X, Y + o, X + PX, Y + o + PX / 4), fill=(182 + v, 172 + v, 156 + v)); d.rectangle((X, Y + o + PX * .18, X + PX, Y + o + PX / 4), fill=(104, 94, 84)); d.line((X, Y + o + 2, X + PX, Y + o + 2), fill=(222, 214, 200), width=3)
+                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=tint(S1, v - 6)); d.rectangle((X + o, Y, X + o + PX * .06, Y + PX), fill=S0)
+                else: d.rectangle((X, Y + o, X + PX, Y + o + PX / 4), fill=tint(S1, v)); d.rectangle((X, Y + o + PX * .18, X + PX, Y + o + PX / 4), fill=S0); d.line((X, Y + o + 2, X + PX, Y + o + 2), fill=S2, width=3)
             for dx, ox in ((-1, 0), (1, PX - 8)):
                 if not across and at(x + dx, y) != "steps": d.rectangle((X + ox, Y, X + ox + 8, Y + PX), fill=(84, 74, 66))
     return im

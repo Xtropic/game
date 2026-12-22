@@ -64,7 +64,9 @@ try {
   const talk = async (id) => {
     const at = await find(id); if (!at) { fail(`${id} isn't here (${(await ex()).map})`); return read(); }
     if (!(await walk(at[0], at[1], true))) return read(); const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
-    await press(at[0] > fx ? "ArrowRight" : at[0] < fx ? "ArrowLeft" : at[1] > fy ? "ArrowDown" : "ArrowUp", 150); await press("Enter", 300); return read();
+    const way = at[0] > fx ? "right" : at[0] < fx ? "left" : at[1] > fy ? "down" : "up", k = `Arrow${way[0].toUpperCase()}${way.slice(1)}`;
+    await page.keyboard.down(k); await page.waitForFunction((w) => window.__lull.explore().facing === w, way, { polling: "raf", timeout: 8000 }).catch(() => fail(`Lee won't turn ${way} to ${id}`)); await page.keyboard.up(k); await page.waitForTimeout(100); // held till he turns: on a slow machine a tap can fall between two frames
+    await press("Enter", 300); return read();
   };
   const door = (map, room) => page.evaluate(([map, room]) => window.__lull.scene().story.steps.find((s) => s.map === map && s.do[0]?.goto?.map === room).at, [map, room]);
   const house = async (id, act) => {
