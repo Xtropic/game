@@ -11,7 +11,7 @@
       "name": "Honey salve",
       "heal": 0.55,
       "who": "one",
-      "text": "Thick and golden. Keeps a deep wound clean while it closes."
+      "text": "Heals one person. Thick and golden. Keeps a deep wound clean while it closes."
     },
     "willowbark": {
       "name": "Willowbark tea",
