@@ -11,7 +11,7 @@ marked met (guide.<id>) so it doesn't pop up halfway through; the card step show
   market stall   Puddlebrook harbour        Mrs Haddock: buy with a free coin, throw a sock, run   items, thrown, leaving
   ledger         the lighthouse, chair.nan  Nan: Buildings page, a free wall and a guard          thornwick, kingdom
   party page     the first friend Lee asks  that friend: pick them on the Party page              company
-  army drill     the Clanghammer pass       Snooze: council, an order, pause, against scarecrows  army
+  army drill     the Clanghammer pass       Snooze: council, what beats what, the trick, pause  army
 Charlee's big move, finishers, things to throw and council calls are coached in whatever fight they first turn up in
 (src/battle/battleScene.ts, flags coach.*).
 
@@ -39,8 +39,8 @@ def _drill_field(g):
 
 ARMY = {
     "gl-drill": dict(
-        name="Drill: the scarecrow army", attack=True, look="rock", limit=240,
-        intro=["Snooze's drill. The enemy is a row of scarecrows in old Armada helmets."],
+        name="Drill: the scarecrow army", simple=True, attack=True, look="rock", limit=240,
+        intro=["Snooze's drill. The enemy is a field of scarecrows in old Armada helmets."],
         terrain=None, field=(20, 12, _drill_field),
         commander=dict(name="A scarecrow", cast="warden", level=1),
         ours=[
@@ -49,18 +49,21 @@ ARMY = {
             dict(id="pipes", name="The pipe gang", kind="pike", at=[14, 2.5]),
         ],
         theirs=[
-            dict(id="s-straw1", name="Scarecrows", kind="foot", at=[8, 9.5], officer="warden", level=1),
-            dict(id="s-straw2", name="More scarecrows", kind="foot", at=[13, 9.5], officer="warden", level=1),
+            dict(id="s-straw1", name="Broomstick scarecrows", kind="pike", at=[7, 9.5], officer="warden", level=1),
+            dict(id="s-straw2", name="Hobby-horse scarecrows", kind="horse", at=[14, 9.5], officer="warden", level=1),
         ],
         plan=[dict(at=999, note="The scarecrows just stand there. They're scarecrows.", orders=[])],
         stratagems=[dict(id="shout", name="Everyone shouts BOO", text="Every riveter shouts BOO at once. The scarecrows don't flinch, but it feels great.",
-                         opinions={"hero": "\"Sound is just the air wobbling. Lots of wobbling!\""}, effect=dict(enemyMorale=10))],
+                         opinions={"hero": "\"Sound is just the air wobbling. Lots of wobbling!\""}, effect=dict(power=dict(kind="cheer", secs=3, does="Your side gets its courage back.")))],
         won="The scarecrows are routed", lost="The scarecrows hold. Somehow.",
         wonNote="Not one scarecrow ran away. They can't.", lostNote="Snooze laughs. You know how it works now.",
-        coach=dict(by="Snooze", council="The war council. Pick a plan, then press To the field.",
-                   order="Move the cursor onto the red scarecrows, then {pick} to charge!",
-                   pause="Good! Now {pause}. The clock stops while you think.",
-                   done="Stopped! Give more orders, or {pause} again to carry on."),
+        coach=dict(by="Snooze", council="The war council. This is who's coming, and what beats what. Now press To battle!",
+                   steps=[  # what finishes each step: src/army/army.ts, ArmyDef.coach
+                       dict(say="Swords beat spears. Move the cursor onto the scarecrows with broomsticks, then {pick}!", until="foot>pike"),
+                       dict(say="{next} till you've got the pipe gang. Spears beat riders: send them at the hobby horses!", until="pike>horse"),
+                       dict(say="Now your trick: {trick}. You get it back after a while.", until="trick"),
+                       dict(say="Last thing: {pause}. The clock stops while you think.", until="pause"),
+                       dict(say="Stopped! Give all the orders you like, then {pause} again to carry on.", until="go")]),
     ),
 }
 
