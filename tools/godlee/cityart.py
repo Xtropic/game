@@ -575,6 +575,13 @@ def kites(im, d, k, _="1"):  # kites on long strings, all tied to one post
     d.rounded_rectangle((2.04 * k, 4.2 * k, 2.16 * k, 4.58 * k), 8, fill=(124, 86, 54), outline=INK, width=4)
 
 
+@thing(3.3, 2.3)
+def stallcover(im, d, k, col="6a7488"):  # a market stall under a cloth, tied down (it stands half a tile to the right of the middle)
+    c = rgbof(col); shade(im, (.95 * k, .1 * k, 3.25 * k, 2.28 * k), c, lambda m: m.polygon([(1.1 * k, .42 * k), (1.7 * k, .2 * k), (2.6 * k, .16 * k), (3.1 * k, .4 * k), (3.2 * k, 2.1 * k), (2.75 * k, 2.24 * k), (2.3 * k, 2.12 * k), (1.8 * k, 2.25 * k), (1.35 * k, 2.12 * k), (1.0 * k, 2.2 * k)], fill=255), .6, 1.25, 5)
+    for x in (1.45, 1.95, 2.45, 2.85): d.line((x * k, .6 * k, (x + (x - 2.1) * .12) * k, 2.05 * k), fill=tuple(int(v * .72) for v in c), width=9)
+    d.line([(1.03 * k, 1.35 * k), (1.7 * k, 1.47 * k), (2.5 * k, 1.47 * k), (3.17 * k, 1.33 * k)], fill=(214, 186, 128), width=15); d.ellipse((2.0 * k, 1.38 * k, 2.2 * k, 1.56 * k), fill=(214, 186, 128), outline=INK, width=4)
+
+
 def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot at x, y
     q = ImageDraw.Draw(im); b = lambda x0, y0, x1, y1, c, r=.03: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.rounded_rectangle(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), int(r * k), fill=255), .6, 1.3, 2)
     o = lambda x0, y0, x1, y1, c: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.ellipse(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), fill=255), .6, 1.3, 2)

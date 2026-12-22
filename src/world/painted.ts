@@ -345,7 +345,7 @@ export class PaintedPlace {
     const g = this.groundTex; if (!g) return; const T = this.sx, { ax, ay, mw } = this.apronFrac, k = g.width / (mw + 2 * ax), top = 2 * this.sy, dark = new Graphics();
     const cut = (x: number, y: number, w: number, h: number): Texture => new Texture({ source: g.source, frame: new Rectangle(Math.round((x + ax) * k), Math.round((y + ay) * k), Math.floor(w * k), Math.floor(h * k)) });
     for (const side of [-1, 1]) {
-      const wall = side < 0 ? b.x : b.x + b.w - T, back = cut(wall, b.y, T, top), front = cut(side < 0 ? wall : wall + T * 0.25, b.y + top, T * 0.75, b.h - top);
+      const wall = side < 0 ? b.x : b.x + b.w - T, back = cut(b.x, b.y, T, top), front = cut(side < 0 ? wall : wall + T * 0.25, b.y + top, T * 0.75, b.h - top);
       for (let i = 0; i < 12; i++) {
         const x = side < 0 ? b.x - (i + 1) * T : b.x + b.w + i * T;
         for (const [t, y, h] of [[back, b.y, top], [front, b.y + top, b.h - top]] as const) { const s = new Sprite(t); s.position.set(x, y); s.width = T + 0.4; s.height = h; this.under.addChild(s); }

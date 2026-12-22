@@ -452,7 +452,7 @@
     "still": true,
     "file": "cloudspire-folk.webp",
     "r": [
-     964,
+     1282,
      1660,
      96,
      96
@@ -3627,7 +3627,7 @@
     "still": true,
     "file": "cloudspire-folk.webp",
     "r": [
-     0,
+     318,
      1660,
      480,
      144
@@ -4239,7 +4239,7 @@
     "still": true,
     "file": "cloudspire-folk.webp",
     "r": [
-     482,
+     800,
      1660,
      480,
      144
@@ -4389,6 +4389,17 @@
      602,
      144,
      163
+    ]
+   },
+   "cs-stallcover": {
+    "h": 2.85,
+    "still": true,
+    "file": "cloudspire-folk.webp",
+    "r": [
+     0,
+     1660,
+     316,
+     220
     ]
    }
   }
