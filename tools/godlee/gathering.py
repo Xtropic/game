@@ -85,7 +85,7 @@ ASKS = {"kettle": "emberglen", "hurtle": "clanghammer", "morning": "sunmarch", "
 
 
 def add(G):
-    n, say, sett, iff, mood, run, actor = (G[k] for k in ("n", "say", "sett", "iff", "mood", "run", "actor"))
+    n, say, sett, iff, mood, run, actor, toast = (G[k] for k in ("n", "say", "sett", "iff", "mood", "run", "actor", "toast"))
     S, actors, cast = G["S"], G["actors"], G["cast"]
     here = lambda p: any(os.path.exists(os.path.join(HERE, f"{kind}_{p}.py")) for kind in ("adv", "city"))
     by_id = {a["id"]: a for a in actors}; by_id["q-lhamo"] = next(a for a in actors if a["id"].startswith("q-lhamo-"))
@@ -113,6 +113,13 @@ def add(G):
     if here("morning"):  # Azar is only in Sunmarch for a day or two: after that, a note on the lighthouse board
         S["hqNews"].append(iff({"flag": "morning.done", "not": ["thanked.morning.azar", "kd.broken.sunmarch"]}, [
             n("A postcard from Speedy Azar: \"The House is lit again. I walked past it with my eyes open. It took all morning. Thank you.\""), sett(**{"thanked.morning.azar": True})]))
+    # a corner message when one goes up, so that it's read: one message, even when Wren and Lhamo pin theirs together
+    for p, by, open_, flags in (("humdrum", "lhamo", stages(30, 69) + stages(100, 110), ["met.lhamo"]), ("humdrum", "wren", stages(30, 69) + stages(100, 110), ["met.wren"]),
+                                ("muddlewood", "nan", stages(37, 69), []), ("morning", "azar", stages(30, 69) + stages(100, 110), [])):
+        if here(p):
+            also = [iff({"flag": "met.wren"}, [sett(**{"pinned.humdrum.wren": True})])] if by == "lhamo" else []
+            G["zones"].append({"map": "gl-lighthouse", "area": [0, 0, 200, 200], "when": {"stage": open_, "flag": ["chair.mayor", f"{p}.done", *flags], "not": [f"thanked.{p}.{by}", f"pinned.{p}.{by}"] + (["kd.broken.sunmarch"] if by == "azar" else [])},
+                               "do": [toast("Something new is pinned to the notice board."), sett(**{f"pinned.{p}.{by}": True}), *also]})
     if pinned: S["hqNews"].extend([sett(glNotes=0, glNotesFull=False), *pinned])  # the three newest: the board is a reminder, not a list of jobs
 
     if here("higglebridge"):

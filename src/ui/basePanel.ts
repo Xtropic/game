@@ -423,7 +423,7 @@ export class BasePanel {
     const f = this.f, g = this.host.game, own = owner(f, r.id), m = marchOf(f), out: { label: string; note: string; do: (dir: number) => void }[] = [];
     if (own === "lee") {
       const w = wallOf(f, r.id), cost = WALL_COST[w + 1];
-      out.push({ label: cost ? `Build walls (level ${w + 1}): ${cost} coin` : "Walls: as strong as they get", note: "Walls make a realm much harder to take.", do: () => {
+      out.push({ label: cost ? `Build walls (level ${w + 1}): ${cost} coin` : "Walls: as strong as they get", note: "Walls make it much harder for the Armada to break in, and help you hold it.", do: () => {
         if (!cost) { this.msg = "The walls are as strong as they get."; return; }
         if (g.coin < cost) { this.msg = `Walls cost ${cost} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= cost; f[`kd.wall.${r.id}`] = w + 1; sfx.pickup(); this.msg = `${r.name} has level ${w + 1} walls.`; } });
@@ -433,7 +433,7 @@ export class BasePanel {
         if (next) f[`kd.garrison.${r.id}`] = next; else delete f[`kd.garrison.${r.id}`];
         this.msg = next ? `${this.name(next)} guards ${r.name}.` : `Nobody guards ${r.name} now.`; sfx.bump(); } });
       if (m && m.to === r.id && this.host.lead) out.push({ label: "Lead the defence yourself", note: "Fight the battle now, with every company you have.", do: () => {
-        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won); }); } });
+        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won, this.host.game); }); } });
     }
     if (own === "lee" && LANDS[r.land] && f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`]) out.push({ label: `Make peace with ${LANDS[r.land]}`, note: "Talk it through and stay friends. The rift closes, and Lee can't march on them.", do: () => {
       delete f[`kd.rift.${r.land}`]; sfx.pickup(); this.msg = `Lee and ${LANDS[r.land]} shake hands. Friends again.`; } });

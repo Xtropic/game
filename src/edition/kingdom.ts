@@ -4,6 +4,7 @@
 // few days (more with a better watchtower). Lee decides only three things, from the ledger's Kingdom page: which realms
 // get walls, which friend garrisons where, and when to march on a fort. Marches and sieges settle themselves when they
 // land (walls, the garrison's officer and the fort's strength decide), unless Lee chooses to lead the battle himself.
+// Until the story ends, a town that loses is raided (coin and a wall), not captured.
 // A day passes each time the story moves on (the same tick as the lighthouse works).
 //
 // Flags: kd.own.<id> = "lee" | "grey" (once it has changed hands), kd.wall.<id> 0..2, kd.garrison.<id> = recruit id,
@@ -108,8 +109,8 @@ export const heldBy = (f: Flags, id: string): string => { const o = owner(f, id)
 export const wallOf = (f: Flags, id: string): number => num(f, `kd.wall.${id}`);
 export const garrisonOf = (f: Flags, id: string): string | undefined => (typeof f[`kd.garrison.${id}`] === "string" && f[`kd.garrison.${id}`] ? (f[`kd.garrison.${id}`] as string) : undefined);
 
-/** The war is won: the Armada marches no more from the top of the Spire on. What it took before can still be won back. */
-export const warOver = (f: Flags): boolean => stageNum(f) >= 103;
+/** The Armada marches no more from the camp on the night before the Spire. What it took before can still be won back. */
+export const warOver = (f: Flags): boolean => stageNum(f) >= 100;
 
 export interface March { from: string; to: string; left: number; }
 export function marchOf(f: Flags): March | undefined {
@@ -166,7 +167,8 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   if (m) {
     if (owner(f, m.to) !== "lee" || owner(f, m.from) !== "grey") { f["kd.march"] = ""; return { coin, lines }; }
     if (m.left > 1) { f["kd.march"] = `${m.from}>${m.to}:${m.left - 1}`; lines.push(`The Armada from ${REALM[m.from].name} is ${m.left - 1} day${m.left - 1 === 1 ? "" : "s"} from ${REALM[m.to].name}.`); return { coin, lines }; }
-    return { coin, lines: [...lines, siegeResult(f, m, officer, rng)] };
+    const purse = { coin }; lines.push(siegeResult(f, m, officer, rng, purse));
+    return { coin: purse.coin, lines };
   }
   // the Armada sets out from a fort next to one of Lee's realms, against the weakest realm it can reach
   const targets = REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee").map((to) => ({ from: g.id, to })));
@@ -179,21 +181,43 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   return { coin, lines };
 }
 
-/** A march arrives and the realm's defenders meet it, without Lee. Returns what happened. */
-export function siegeResult(f: Flags, m: March, officer: (id: string) => Attrs | undefined, rng: () => number): string {
+/**
+ * The story's own towns (and the lighthouse, always) can't be captured while the story runs: people live, meet and feast
+ * in them, and nobody there would know (story audit, round 3). Losing still costs: see raided(). Bandit country, forts and,
+ * after the ending, towns can be taken.
+ */
+const holdsFast = (f: Flags, id: string): boolean => id === "lighthouse" || (stageNum(f) < 110 && !REALM[id].wild && !REALM[id].fort);
+/** A lost defence at a place that holds fast: up to a quarter of Lee's coin (never more than 60) and one level of wall. */
+function raided(f: Flags, id: string, purse: { coin: number }): string {
+  const took = Math.min(60, Math.floor(purse.coin / 4)), wall = wallOf(f, id);
+  purse.coin -= took; if (wall) f[`kd.wall.${id}`] = wall - 1;
+  const lost = [took ? `carried off ${took} coin` : "", wall ? "pulled down a wall" : ""].filter(Boolean).join(" and ") || "found no coin to take";
+  return `${REALM[id].name} was raided! The Armada broke in and ${lost} before everyone drove them off. ${wall ? "Build the wall again" : "Build a wall"}, or put a stronger friend on guard.`;
+}
+/** Towns the Armada captured in a save from before that rule go back to Lee, once. */
+export function townsBack(f: Flags): void {
+  if (f["kd.townsBack"]) return; f["kd.townsBack"] = true;
+  for (const r of REALMS) if (!r.wild && !r.fort) {
+    if (f[`kd.own.${r.id}`] === "grey") { if (f[`kd.broken.${r.land}`]) f[`kd.own.${r.id}`] = "lee"; else delete f[`kd.own.${r.id}`]; }
+    if (f[`kd.was.${r.id}`] === "grey") for (const k of ["was", "taken", "unrest"]) delete f[`kd.${k}.${r.id}`]; // won back already: it has no reason to rise up
+  }
+}
+
+/** A march arrives and the realm's defenders meet it, without Lee. Returns what happened; a raid takes its coin from `purse`. */
+export function siegeResult(f: Flags, m: March, officer: (id: string) => Attrs | undefined, rng: () => number, purse: { coin: number }): string {
   f["kd.march"] = "";
   const d = defence(f, m.to, officer(m.to)) + rng() * 6, a = strength(f, m.from) + rng() * 6; // the sunken atlas helps only attacks
   if (d >= a) return `${REALM[m.to].name} held! The Armada from ${REALM[m.from].name} gave up and went home.`;
-  if (m.to === "lighthouse") { f["kd.wall.lighthouse"] = Math.max(0, wallOf(f, "lighthouse") - 1); return "The Armada broke through at the lighthouse and pulled down a wall before everyone drove them off. Build it again, or put a stronger friend on guard."; }
+  if (holdsFast(f, m.to)) return raided(f, m.to, purse);
   f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`]; delete f[`kd.was.${m.to}`];
   return `${REALM[m.to].name} has fallen to the Armada. March on it from a realm next to it to win it back.`;
 }
 
 /** Lee leads the battle himself: the result of the army battle decides it. */
-export function siegeFought(f: Flags, m: March, won: boolean): string {
+export function siegeFought(f: Flags, m: March, won: boolean, purse: { coin: number }): string {
   f["kd.march"] = "";
   if (won) return `${REALM[m.to].name} held, with Lee leading the defence! The Armada from ${REALM[m.from].name} runs for home.`;
-  if (m.to === "lighthouse") { f["kd.wall.lighthouse"] = Math.max(0, wallOf(f, "lighthouse") - 1); return "The Armada broke through at the lighthouse and pulled down a wall before they were driven off."; }
+  if (holdsFast(f, m.to)) return raided(f, m.to, purse);
   f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`]; delete f[`kd.was.${m.to}`];
   return `${REALM[m.to].name} has fallen to the Armada. March on it to win it back.`;
 }

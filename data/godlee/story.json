@@ -454,7 +454,7 @@
   "sunmarch-soupman": "Karim, who sells soup",
   "sunmarch-counter": "Grandfather Homayun, who sits in the middle",
   "sunmarch-mirab2": "Behrooz, the water-master",
-  "sunmarch-knots": "Bibi Touran the carpet-mender",
+  "sunmarch-knots": "Bibi Zohreh the carpet-mender",
   "sunmarch-carpetkid": "Sohrab, who is under a carpet",
   "sunmarch-tapper": "Javad, who taps",
   "sunmarch-melonman": "Farhad the melon man",
@@ -41599,7 +41599,7 @@
      ]
     }
    ],
-   "name": "Bibi Touran the carpet-mender"
+   "name": "Bibi Zohreh the carpet-mender"
   },
   {
    "id": "sunmarch-carpetkid",
@@ -43374,12 +43374,12 @@
              },
              "then": [
               {
-               "toast": "Good! Still to go: Bibi Touran the carpet-mender."
+               "toast": "Good! Still to go: Bibi Zohreh the carpet-mender."
               }
              ],
              "else": [
               {
-               "toast": "Good! Still to go: Bibi Touran the carpet-mender and Behzad."
+               "toast": "Good! Still to go: Bibi Zohreh the carpet-mender and Behzad."
               }
              ]
             }
@@ -43916,12 +43916,12 @@
              },
              "then": [
               {
-               "toast": "Good! Still to go: Bibi Touran the carpet-mender."
+               "toast": "Good! Still to go: Bibi Zohreh the carpet-mender."
               }
              ],
              "else": [
               {
-               "toast": "Good! Still to go: Bibi Touran the carpet-mender and Ziba."
+               "toast": "Good! Still to go: Bibi Zohreh the carpet-mender and Ziba."
               }
              ]
             }
@@ -125125,6 +125125,331 @@
      "run": "tutLedger"
     }
    ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "chair.mayor",
+     "humdrum.done",
+     "met.lhamo"
+    ],
+    "not": [
+     "thanked.humdrum.lhamo",
+     "pinned.humdrum.lhamo"
+    ]
+   },
+   "do": [
+    {
+     "toast": "Something new is pinned to the notice board."
+    },
+    {
+     "set": {
+      "pinned.humdrum.lhamo": true
+     }
+    },
+    {
+     "if": {
+      "flag": "met.wren"
+     },
+     "then": [
+      {
+       "set": {
+        "pinned.humdrum.wren": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "chair.mayor",
+     "humdrum.done",
+     "met.wren"
+    ],
+    "not": [
+     "thanked.humdrum.wren",
+     "pinned.humdrum.wren"
+    ]
+   },
+   "do": [
+    {
+     "toast": "Something new is pinned to the notice board."
+    },
+    {
+     "set": {
+      "pinned.humdrum.wren": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "chair.mayor",
+     "muddlewood.done"
+    ],
+    "not": [
+     "thanked.muddlewood.nan",
+     "pinned.muddlewood.nan"
+    ]
+   },
+   "do": [
+    {
+     "toast": "Something new is pinned to the notice board."
+    },
+    {
+     "set": {
+      "pinned.muddlewood.nan": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "chair.mayor",
+     "morning.done"
+    ],
+    "not": [
+     "thanked.morning.azar",
+     "pinned.morning.azar",
+     "kd.broken.sunmarch"
+    ]
+   },
+   "do": [
+    {
+     "toast": "Something new is pinned to the notice board."
+    },
+    {
+     "set": {
+      "pinned.morning.azar": true
+     }
+    }
+   ]
   }
  ],
  "looks": [
@@ -136826,18 +137151,6 @@
     "stage": "g70"
    },
    {
-    "if": {
-     "flag": "chair.snooze",
-     "not": "kd.broken.sunmarch"
-    },
-    "then": [
-     {
-      "say": "snooze",
-      "text": "\"That's ten more barrels of Sunmarch's well water gone north. Frostmoor's is frozen solid, and there's hardly a stick of firewood to melt it.\""
-     }
-    ]
-   },
-   {
     "mood": "funny"
    },
    {
@@ -136874,6 +137187,18 @@
    },
    {
     "mood": ""
+   },
+   {
+    "if": {
+     "flag": "chair.snooze",
+     "not": "kd.broken.sunmarch"
+    },
+    "then": [
+     {
+      "say": "snooze",
+      "text": "\"That's ten more barrels of Sunmarch's well water gone north. Frostmoor's is frozen solid, and there's hardly a stick of firewood to melt it.\""
+     }
+    ]
    }
   ],
   "judeWhy": [

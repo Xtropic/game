@@ -774,7 +774,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!f["base.open"] || st === this.baseStage) return;
     if (!this.baseStage) { this.baseStage = st; return; } // a game just loaded: no day passes
     this.baseStage = st;
-    const lines = this.baseWork(); if (lines) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
+    const lines = this.baseWork(), n = Number(st.slice(1)); if (lines && !(GODLEE && n >= 70 && n <= 99)) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
   }
   private works = "";
   /** Redraws Thornwick in place when a building has gone up while Rhea is standing in it. */
@@ -1094,7 +1094,8 @@ export class ExploreScene implements Scene, StoryHost {
       }
       if (id === "thornwick-raid") { const r = raidOver(this.game.flags, this.game.coin, won); this.game.coin = r.coin; lines.unshift(r.line); }
       this.refresh(); done(won);
-      if (lines.length) this.runner.run(lines.map((text) => ({ say: "", text })));
+      if (GODLEE) { const lv = lines.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => `${m[1]} is now level ${m[2]}!`); if (lv.length) this.toast(lv.join("  ·  ")); } // one short line, as after a fight: boxes of numbers would cut into the scene
+      else if (lines.length) this.runner.run(lines.map((text) => ({ say: "", text })));
       this.save("auto");
     }, () => this.rng(), { stratagems: this.hero() === "rhea" ? rankOf(this.flags).stratagems : 1 }));
   }
@@ -1299,7 +1300,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (i >= t.rounds.length) {
         const c = champions(this.flags, t, team); this.game.coin += c.coin;
         sfx.join(); this.save("auto");
-        this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text })), ...rival("after")]);
+        this.runner.run([{ say: "", text: `${t.name}: your ${GODLEE ? "critters" : "kith"} win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text })), ...rival("after")]);
         return;
       }
       const top = Math.max(...t.rounds[i].foes.map((x) => x.level));

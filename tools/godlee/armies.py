@@ -210,7 +210,7 @@ ARMIES = {
                  opinions={"hero": "\"Sound is just air wobbling. Loud air wobbling.\""}, effect=dict(enemyMorale=10)),
         ],
         won="The Armada falls back", lost="The Armada is through the gate",
-        wonNote="The realm holds.", lostNote="The realm falls to the Armada.",
+        wonNote="The realm holds.", lostNote="The home guard falls back from the gate.",
     ),
     "gl-assault": dict(
         name="March on the fort", attack=True,

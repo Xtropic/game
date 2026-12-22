@@ -27,7 +27,6 @@ def add(G):
         sett(light="day"),
         goto(LH, 16, 15, "up"),
         stage("g70"),
-        iff({"flag": "chair.snooze", "not": "kd.broken.sunmarch"}, [say("snooze", "That's ten more barrels of Sunmarch's well water gone north. Frostmoor's is frozen solid, and there's hardly a stick of firewood to melt it.")]),
         mood("funny"),
         n("A little boat bumps against the jetty. Out climbs Orla, with Loughlan in a sling. Then Daddy, carrying the pram, a picnic basket and a deckchair. And then Jude, who is already running."),
         say("jude", "Jumping jellyfish! A LIGHTHOUSE! Lee, old chap, I'll take the top floor."),
@@ -38,6 +37,7 @@ def add(G):
         say("dad", "He looks like he needs a sandwich."),
         n("Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Ami's. Nobody can work out how."),
         mood(""),
+        iff({"flag": "chair.snooze", "not": "kd.broken.sunmarch"}, [say("snooze", "That's ten more barrels of Sunmarch's well water gone north. Frostmoor's is frozen solid, and there's hardly a stick of firewood to melt it.")]),
     ]
     S["judeWhy"] = [
         mood("jude"),

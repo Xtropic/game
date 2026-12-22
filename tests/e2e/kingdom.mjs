@@ -61,6 +61,13 @@ try {
     await page.waitForTimeout(800); await settle();
     f = await F(); if (f["kd.march"]) fail("the march was not settled after the battle"); else ok(`defence settled: ${f["kd.lastNews"]}`);
   }
+  // a lost defence at one of the story's towns: a raid, told plainly in the corner, and the town is still his
+  const before = await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g.flags, { "kd.day": 300, "kd.march": "grey-watch>puddlebrook:1", "kd.wall.puddlebrook": 1, stage: "g50" }); const c = g.coin; g.scenes.top.changed(); return c; });
+  await page.waitForTimeout(500); await shot("4b-raid");
+  const words = await page.evaluate(() => { const out = [], walk = (c) => { if (c.visible === false) return; if (typeof c.text === "string") out.push(c.text); c.children?.forEach(walk); }; walk(window.__lull.game.app.stage); return out.join(" | "); });
+  f = await F(); const said = /Puddlebrook was raided![^|]*/.exec(words)?.[0];
+  if (!said || f["kd.own.puddlebrook"] || f["kd.wall.puddlebrook"] !== 0) fail(`the raid on Puddlebrook: "${said}", owner ${f["kd.own.puddlebrook"]}, wall ${f["kd.wall.puddlebrook"]}`); else ok(`${said} (coin ${before} -> ${f.coin}, with the day's income)`);
+  await page.evaluate(() => { window.__lull.game.flags["kd.day"] = 10; }); await settle();
   // march on the Grey Watch: Lee leading
   await ledger(2); await go("grey-watch"); await key("Enter", 400); await shot("5-fort");
   const acts2 = await page.evaluate(() => window.__lull.game.scenes.top.base.realmActs().map((a) => a.label));
