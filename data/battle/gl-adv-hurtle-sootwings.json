@@ -17,9 +17,15 @@
    "skills": [
     "gl.combo",
     "gl.launch",
+    "gl.sweep",
+    "gl.shove",
     "gl.squirt",
     "gl.zap",
-    "sing"
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
    ],
    "at": [
     86,

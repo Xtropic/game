@@ -64,8 +64,8 @@
     "peck",
     "c.gust"
    ],
-   "hp": 107,
-   "level": 15
+   "hp": 88,
+   "level": 13
   },
   {
    "id": "f2",
@@ -82,8 +82,8 @@
     "peck",
     "c.gust"
    ],
-   "hp": 107,
-   "level": 15
+   "hp": 88,
+   "level": 13
   },
   {
    "id": "f3",
@@ -100,8 +100,8 @@
     "peck",
     "c.gust"
    ],
-   "hp": 142,
-   "level": 15
+   "hp": 118,
+   "level": 13
   }
  ]
 }

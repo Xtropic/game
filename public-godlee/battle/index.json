@@ -613,5 +613,34 @@
   "rig": "person",
   "h": 56,
   "still": true
+ },
+ "gl-lampmoth": {
+  "file": "gl-lampmoth.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "gl-copperbeetle": {
+  "file": "gl-copperbeetle.webp",
+  "rig": "beast",
+  "h": 24,
+  "left": true
+ },
+ "gl-crystalcrab": {
+  "file": "gl-crystalcrab.webp",
+  "rig": "beast",
+  "h": 24,
+  "left": true
+ },
+ "gl-weighmaster": {
+  "rig": "beast",
+  "h": 84,
+  "left": true,
+  "file": "gl-weighmaster.webp"
+ },
+ "hs-magnus": {
+  "file": "hs-magnus.webp",
+  "rig": "person",
+  "h": 54
  }
 }

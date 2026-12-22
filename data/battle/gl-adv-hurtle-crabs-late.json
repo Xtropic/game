@@ -65,8 +65,8 @@
     "nip",
     "c.pinch"
    ],
-   "hp": 117,
-   "level": 15
+   "hp": 97,
+   "level": 13
   },
   {
    "id": "f2",
@@ -83,8 +83,8 @@
     "nip",
     "c.pinch"
    ],
-   "hp": 117,
-   "level": 15
+   "hp": 97,
+   "level": 13
   },
   {
    "id": "f3",
@@ -101,9 +101,9 @@
     "nip",
     "c.pinch"
    ],
-   "hp": 168,
+   "hp": 139,
    "shield": true,
-   "level": 16
+   "level": 14
   }
  ]
 }

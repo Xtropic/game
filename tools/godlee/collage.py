@@ -67,6 +67,8 @@ CITY = {}
 for _p in glob.glob(os.path.join(os.path.dirname(__file__), "city_art", "*.json")): CITY.update(json.load(open(_p)))
 REGION.update({k: (v["region"], []) for k, v in CITY.items()})
 if any("cave" in v for v in CITY.values()): import advart  # noqa: E402  (the adventure places' pictures and rock walls)
+for _p in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "adv_*.py")):  # a place may paint its own pictures: def art(cityart), called as it is imported
+    if "\ndef art(" in open(_p).read(): __import__(os.path.basename(_p)[:-3])
 SKIP = {("gl-lighthouse", "water")}  # its sea is painted by surround.py, not a source to copy from
 TENTS = ["spirecamp/tent_a", "spirecamp/tent_b"]
 MACHINES = ["clanghammer/boiler"]
@@ -419,6 +421,7 @@ def build(mid, pats):
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
+    if city and city.get("cave", {}).get("cap"): kinds = [[city["cave"]["cap"] if k == "rock" else k for k in r] for r in kinds]  # outdoors: what grows on top of the cliffs
     if inside: kinds = [["plank" if k == "path" else k for k in r] for r in kinds]
     pots = []
     if inside:  # an indoor plant is a pot on the floor, not a patch of grass

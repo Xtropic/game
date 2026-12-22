@@ -17,7 +17,7 @@ from rifts import after
 HA, LA, GR, WH, GL, WE, CH = "gl-hs-halt", "gl-hs-lamps", "gl-hs-green", "gl-hs-wheel", "gl-hs-glitter", "gl-hs-weigh", "gl-clanghammer"
 F = lambda k: f"hurtle.{k}"
 Q = lambda k: f"quest.hurtle.{k}"
-FOLK = {"hs-winnie": dict(of="rc-peg", hue=185, light=.9, h=1.45, wear="stationcap"), "hs-magnus": dict(of="rc-pike", hue=265, light=.85, wear="lamphat", grey=(.05, .27), battle=True),
+FOLK = {"hs-winnie": dict(of="rc-moss", hue=185, light=.8, h=1.45, head=.27, skin=228, wear=("stationcap", .47, .045, .5)), "hs-magnus": dict(of="rc-pike", hue=265, light=.85, head=.29, wear=("lamphat", .43, .035, .56), grey=(.1, .29), battle=True),
         "hs-magcart": dict(made="magcart", h=1.9), "hs-cart": dict(made="hcart", h=1.25), "hs-cartfull": dict(made="hcart:stone", h=1.4), "hs-lift": dict(made="liftcar", h=1.7),
         "hs-moth": dict(src="public-godlee/battle/gl-lampmoth.webp", h=.9, still=True), "hs-express": dict(made="hcart:express", h=1.3), "hs-block": dict(made="chock", h=1.05), "hs-weigh": dict(made="weighmaster", h=4.6), "hs-weigh2": dict(made="weighmaster:happy", h=4.6)}
 SIDE = {(0, -1): "n", (0, 1): "s", (-1, 0): "w", (1, 0): "e"}
@@ -51,6 +51,17 @@ class Rails:
             for a, b in pairs: s.m.decal("made/rail:" + (a + b if a != b else {"w": "we", "e": "we", "n": "ns", "s": "ns"}[a]), x, y, 1)
 
 
+def dress(A, m, spots, seed, *pics, on="o,"):
+    """Scatters small painted things over bare floor, so no stretch of it is empty and nothing repeats in rows. pics: (picture, width, how many times as likely)."""
+    import random
+    r = random.Random(seed); busy = {(a["x"], a["y"]) for a in A.actors if a["map"] == m.id} | {tuple(c) for c in m.covered}; bag = [p for p in pics for _ in range(p[2])]
+    floor = [(x, y) for y in range(1, m.h - 1) for x in range(1, m.w - 1) if m.g[y][x] in on and (on != "R" or all(m.g[min(m.h - 1, y + j)][x + i] == "R" for i in (0, 1) for j in range(5))) and all((x + i, y + j) not in busy and m.g[y + j][x + i] in on for i in (-1, 0, 1) for j in (0, 1))]; r.shuffle(floor); put = []
+    for x, y in floor:
+        if len(put) >= spots: break
+        if any(abs(x - a) + abs(y - b) < 3 for a, b in put): continue
+        pic, w, _ = r.choice(bag); put.append((x, y)); m.look["decals"].insert(0, [pic, round(x + r.uniform(-.3, .3), 2), round(y + r.uniform(-.2, .3), 2), round(w * r.uniform(.8, 1.2), 2)])
+
+
 def build(A):
     G = A.G; S, sett, toast, iff, choose, opt, say, fade, goto = (G[k] for k in ("S", "sett", "toast", "iff", "choose", "opt", "say", "fade", "goto")); L = lambda *t: A.lines(None, list(t))
     A.place("hurtle", "The Hurtlestone Mine", land="clanghammer", region="clang", music="gl-hurtle"); A.opens = "g35"
@@ -63,6 +74,7 @@ def build(A):
         out = opts[0]
         for i, o in enumerate(opts[1:], 1): out = [iff({"atLeast": {f: i}}, o, out)]
         return out
+    LATER = {"stage": after(60)}
     # each map's own levers and carts are put back as they were whenever he comes in (m.resets), so no map can be left in a muddle
     LEVERS = {HA: ["ha.p", "ha.c"], LA: ["la.p", "la.q", "la.c"], GR: ["gr.p", "gr.c", "gr.l", "far3"], WH: ["wh.s", "wh.t", "wh.c", "far4"], GL: ["gl.p", "gl.q", "gl.c", "gl.l", "isle5", "far5"], WE: ["we.a", "we.b"]}
     START = {GR: {"gr.p": True}, GL: {"gl.q": True}}
@@ -125,6 +137,9 @@ def build(A):
     A.aim(m, {"not": Q(1)}, "Somebody in a very big cap is waving. Talk to her.", (12, 18)); A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("ha.c"): 2}}, "Up the hill! Go into the mine.", (31, 4))
     A.aim(m, {"flag": [Q(1), F("ha.p")], "not": F("done")}, "The points are set for the mine. Climb into the cart by the platform.", P); A.aim(m, {"flag": [Q(1), F("hayed")], "not": F("done")}, "Pull the points lever on the platform, then ride the cart.", (16, 14)); A.aim(m, {"flag": Q(1), "not": F("done")}, "Climb into the red cart by the platform.", P)
 
+    m.prop("made/bench", 5, 18, 2, solid=2); m.prop("made/signal", 21, 14, 1.1, solid=1); m.prop("made/barrels", 21, 22, 1.8, solid=1); m.prop("made/oldcart", 28, 24, 2, solid=2); m.prop("made/toolrack", 27, 5, 2, solid=2); m.look["cap"] = "grass"
+    dress(A, m, 40, 1, ("made/pebbles:a09484", 1, 3), ("made/tuft", .9, 5), ("made/heather", 1.2, 4), ("made/puddle", 1.3, 1)); dress(A, m, 90, 7, ("made/heather", 1.7, 6), ("made/tuft", 1, 3), ("made/pebbles:a09484", 1.2, 1), on="R")
+
     # ================================================================ 2. The Lamp Galleries
     m = A.cave(LA, "The Lamp Galleries", 46, 30, (4, 27), dark=.58, lamp=5, face="a8794f", top="4e3826", tall=1.9, grade={"cavefloor": [[164, 122, 84], .6, 1.05]})
     m.room(8, 10, 6.5, 6.5); m.room(6, 22, 5, 4.5); m.tunnel([(5, 14), (5, 28)], 2); m.room(26, 6, 6.5, 3.6); m.room(26, 25, 7, 3); m.room(40, 15, 4.4, 7.5); m.tunnel([(39, 1), (39, 9)], 2)
@@ -138,7 +153,7 @@ def build(A):
         [choose("Climb in?", opt("Off we go!", [iff({"flag": F("la.p")}, [iff({"flag": F("la.q")}, aboard("lcart-0", D, a + b[1:] + g[1:], "la.c", 3, goff), aboard("lcart-0", D, a + b[1:] + f[1:], "la.c", 2, foff))], aboard("lcart-0", D, a + e[1:], "la.c", 1, eoff))]), opt("Not yet", []))],
         *[[choose("Ride back to the start of the line?", opt("Climb in", aboard(f"lcart-{i}", st, path[::-1], "la.c", 0, doff)), opt("Leave it", []))] for i, st, path in ((1, E_, a + e[1:]), (2, F_, a + b[1:] + f[1:]), (3, G_, a + b[1:] + g[1:]))]])
     beetle = lambda nm, hp, lv, **k: dict(name=nm, look="gl-copperbeetle", skills=["nip", "c.sting"], hp=hp, level=lv, **k); moth = lambda nm, hp, lv, **k: dict(name=nm, look="gl-lampmoth", skills=["nip", "c.glim"], hp=hp, level=lv, **k)
-    fight1 = A.fight("moths", "The lamp store", [moth("Lantern moth", 34, 7), moth("Lantern moth", 34, 7), moth("Big lantern moth", 44, 7, back=True)], ["Lantern moths! They live in the old lamps, and they don't like visitors.", "They dazzle. Wait for the ring to close before you block."], "The moths flutter back to their lamps", "Dazzled in the lamp store", backdrop="lamproom")
+    fight1 = A.fight("moths", "The lamp store", [moth("Lantern moth", 34, 7), moth("Lantern moth", 34, 7), moth("Big lantern moth", 44, 7, back=True)], ["Lantern moths! They live in the old lamps, and they don't like visitors.", "They dazzle. Wait for the ring to close before you block."], "The moths flutter back to their lamps", "Dazzled in the lamp store", backdrop="lamproom", kit="gl-spar6", when=LATER, late=5)
     A.zone(m, (20, 3, 33, 10), {"not": F("moths")}, [mood("mystery"), "*Shelves and shelves of old miners' lamps. They ought to be dark. They aren't. Every single one is glowing.", "*One of the lamps blinks.", "L:They're not lamps. There's something living IN them!", fight1(["*The biggest moth folds its wings, looks Lee up and down, and goes back to bed in a lantern.", "L:They make their own light, like fireflies do. It hardly gives off any heat at all. That's why the glass is cold!", sett(**{F("moths"): True})]), mood("")])
     for i, (x, y) in enumerate(((22, 4), (29, 4), (31, 7))): m.prop("made/lampshelf", x - .4, y, 1.8, solid=1); m.light(x, y, 2.4, "ffcf70")
     A.thing("shelf", LA, 29, 4, "A shelf of lamps", ["*Rows of little brass lamps, each with a name on it. BIG JOAN. LITTLE JOAN. NORMAL JOAN.", "*Every miner hung their lamp back up when they came out. If there was a gap on the shelf, everybody went to look."])
@@ -153,6 +168,9 @@ def build(A):
     A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("la.c"): 3}}, "You're across! Follow the tunnel up.", (39, 1)); A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("la.c"): 2}}, "The old stables. Have a look round, then ride back.", F_)
     A.aim(m, {"flag": [Q(1), F("la.q")], "not": F("done"), "atLeast": {F("la.c"): 1}}, "The far points are set. Ride back to the start.", E_); A.aim(m, {"flag": Q(1), "not": F("done"), "atLeast": {F("la.c"): 1}}, "The far points lever is in here. Pull it!", (23, 8))
     A.aim(m, {"flag": [Q(1), F("la.p"), F("la.q")], "not": F("done")}, "Both points are set for straight on. Ride the cart!", D); A.aim(m, {"flag": [Q(1), F("la.q")], "not": F("done")}, "Now pull the near lever too, so the cart goes straight on.", (12, 11)); A.aim(m, {"flag": Q(1), "not": F("done")}, "Ride the cart, and see where the track goes.", D)
+
+    m.prop("made/toolrack", 8, 15, 2, solid=2); m.prop("made/ropecoil", 9, 26, 1.2, solid=1); m.prop("made/oldcart", 37, 20, 2, solid=2); m.prop("made/bench", 28, 8, 2, solid=2); m.prop("made/ropecoil", 42, 9, 1.2, solid=1); m.prop("made/barrels", 2, 21, 1.8, solid=1)
+    dress(A, m, 34, 2, ("made/pebbles", 1.1, 4), ("made/boards", 1.4, 2), ("made/puddle", 1.3, 1), ("made/oldrail", 1.8, 1), ("made/cracks", 1.4, 3))
 
     # ================================================================ 3. The Green Deep
     m = A.cave(GR, "The Green Deep", 48, 32, (3, 15), dark=.46, lamp=5, face="5f9a80", top="24483e", tall=2.2, vein="d08a58", bed="4e8474", grade={"cavefloor": [[104, 142, 122], .65, 1.05]})
@@ -173,7 +191,7 @@ def build(A):
     m.prop("made/chainpull", 29, 13, 1, solid=0); m._cover(29, 13, 29, 13, "L"); m.light(29, 13, 1.8, "ffd9a0")
     A.thing("chain", GR, 29, 13, "The hopper chain", by(F("gr.c"), [[iff(full, L("*The cart is as full as it'll go."), [sett(**{F("gr.l"): True}), A.sfx("clank"), *L("*Lee pulls the chain. Across the cave: rumble, rumble, CRASH. The cart under the hopper is full of stone.")])], L("*Lee pulls the chain. A few stones drop into the water. Plop. Plop.", "L:The cart needs to be under the hopper first. I'll ring the bell."), L("*Lee pulls the chain. A few stones drop into the water. Plop. Plop.", "L:The cart needs to be under the hopper first. I'll ring the bell.")]))
     A.gate(m, 42, 19, 1, "green", shut={"not": F("gate3")}, pic="made/gateside", deep=2); A.thing("gatelook", GR, 42, 18, "An iron gate", ["*A heavy gate, hung on a chain. The chain runs up the wall, over a wheel, and down to a big iron plate on the track.", "L:Put enough weight on that plate, and the gate goes up."], when={"not": F("gate3")})
-    fight2 = A.fight("beetles", "The green beetles", [beetle("Copper beetle", 40, 7), beetle("Copper beetle", 40, 7), beetle("Old green beetle", 54, 8, back=True, shield=True)], ["Copper beetles. They polish themselves on the rocks, and they've gone green, like the copper has.", "The big one's shell soaks up blows. Mix two gadgets to crack it."], "The beetles trundle off", "Rolled over by beetles", backdrop="scree")
+    fight2 = A.fight("beetles", "The green beetles", [beetle("Copper beetle", 40, 7), beetle("Copper beetle", 40, 7), beetle("Old green beetle", 54, 8, back=True, shield=True)], ["Copper beetles. They polish themselves on the rocks, and they've gone green, like the copper has.", "The big one's shell soaks up blows. Mix two gadgets to crack it."], "The beetles trundle off", "Rolled over by beetles", backdrop="scree", kit="gl-spar6", when=LATER, late=5)
     A.zone(m, (25, 17, 36, 26), {"not": F("beetles")}, [mood("tension"), "*A pile of green stones unfolds its legs, and turns round.", "L:Those aren't stones.", fight2(["*The old green beetle bows, very stiffly, and trundles off to be a stone somewhere else.", sett(**{F("beetles"): True})]), mood("")])
     zoom2 = zoom(m, "green", z, ["—OU! It keeps sending me ROUND! It says I'm not HEAVY en—", "*Zoom. Clickety-clack, clickety-clack, clickety...", "L:Not heavy enough? WHO says?", "C:Wuff?"])
     A.zone(m, (5, 12, 13, 20), {"not": F("zoom2")}, [sett(**{F("zoom2"): True}), *zoom2])
@@ -182,6 +200,7 @@ def build(A):
     m.light(20, 26, 3, "8ff0d0"); m.light(36, 10, 3, "ffd9a0"); m.light(20, 5, 3, "ffd9a0")
     A.thing("lump", GR, 39, 13, "A lump of copper", ["*As big as Lee, and the colour of a duck pond. Where a cart has bumped it, it shines pink and gold.", "L:Copper's one of the only metals you can just find, lying about in the ground, already metal. People were hammering it into beads thousands and thousands of years ago."])
     A.find("greenpool", GR, 11, 23, ["*A bottle stuck in a crack, with a cork in it. The label says EMERGENCY HONEY. It's a salve, and it's still good."], "salve"); A.find("greenback", GR, 40, 24, ["*Behind the crystals there's a heap of old copper coins, all gone green. Charlee's nose finds one more."], 45)
+    m.fill(34, 27, 35, 29, "o")
     A.loose(m, 34, 27, 2, "wire", ["*Charlee scrabbles at the stones. A little one rolls away, and behind it something gleams."]); m.fill(34, 28, 35, 29, "o"); A.find("wire", GR, 35, 29, ["*A whole reel of bright new copper wire, wrapped in oily cloth so the damp couldn't turn it green. Somebody knew what they were doing."], "gl-copper")
     winnie(m, 6, 14, [iff({"flag": F("gate3")}, A.lines(W, ["Bing bong! The gate at the far side is OPEN. Mind the gap. The gap is full of cart."]), A.lines(W, [iff({"not": F("w3")}, A.lines(W, ["Bing bong! This is the Green Deep. The bridge is out. We are sorry for any splashing.", sett(**{F("w3"): True})])), "Nobody can ride that cart, but you can SEND it. Pull the bell and off it goes, all on its own.", "I wonder what happens if it stops right in the middle of that gap?"]))])
     way(m, [(0, 15), (0, 16)], (LA, 39, 2), "down", more={"la.c": 3}); way(m, [(47, 18), (47, 19)], (WH, 3, 7), "right", leave=[iff({"not": Q(4)}, [sett(**{Q(4): True})])])
@@ -190,6 +209,9 @@ def build(A):
     for w, t, at in (({"flag": [Q(1), far, F("gr.l"), F("gr.p")]}, "It's full, and the points are set for the plate. Ring the bell!", (25, 14)), ({"flag": [Q(1), far, F("gr.l")]}, "The cart's full. Now set the points for the iron plate.", (27, 13)),
                      ({"flag": [Q(1), far], "atLeast": {F("gr.c"): 1}}, "The gate needs a heavy cart on the iron plate. Ring the cart back to the hopper.", (25, 14)), ({"flag": [Q(1), far]}, "The cart's under the hopper. Pull the hopper chain to fill it.", (29, 13)),
                      ({"flag": Q(1), **is_(F("gr.c"), 1, 2)}, "The cart fills the gap. Walk across it!", (20, 16)), ({"flag": Q(1), "atLeast": {F("gr.c"): 2}}, "It went to the plate, but it's empty. Ring it back, and try the other points.", (15, 14)), ({"flag": [Q(1), F("gr.p")]}, "There's a gap in the bridge. Pull the lever so the points go straight down.", (13, 13)), ({"flag": Q(1)}, "The points go to the gap. Ring the bell to send the cart.", (15, 14))): A.aim(m, {**w, "not": [F("done"), F("gate3")]}, t, at)
+
+    m.prop("made/oldcart", 11, 19, 2, solid=2); m.prop("made/crates", 28, 19, 2, solid=2); m.prop("made/stalagmite:5a9a84", 4, 13, 1.1, solid=1); m.prop("made/stalagmite:5a9a84", 40, 21, 1.2, solid=1); m.prop("made/stalagmite:5a9a84", 36, 14, 1.1, solid=1); m.prop("made/copper", 28, 21, 1.8, solid=2); m.prop("made/ropecoil", 14, 21, 1.2, solid=1)
+    dress(A, m, 40, 3, ("made/pebbles:6fae96", 1.1, 4), ("made/moss", 1.5, 4), ("made/puddle:7fd8c0", 1.4, 2), ("made/cracks", 1.4, 2), ("made/nuggets", .8, 2))
 
     # ================================================================ 4. The Wheel Hall
     m = A.cave(WH, "The Wheel Hall", 46, 34, (3, 7), dark=.48, lamp=5, face="6f86a4", top="2e3a50", tall=2.3, bed="48667c", grade={"cavefloor": [[116, 128, 150], .65, 1.05]})
@@ -202,7 +224,7 @@ def build(A):
     cart(m, "lift", "wh.c", [TOP, BOT], [
         [iff({"flag": F("wh.t")}, [choose("Ride the lift down?", opt("Going down!", aboard("lift-0", TOP, sh, "wh.c", 1, boff, [sett(**{F("wh.t"): 0}), toast("At the bottom the tank empties itself: glug, glug, gone.")])), opt("Not yet", []))], L("*A little lift on a very steep track. It's joined by a rope, over a wheel in the roof, to a block of stone just a bit heavier than it is.", "L:So it stays at the top until something makes it heavier. There's an empty water tank in the floor. Water!", "L:A bucket of water weighs about as much as Charlee's back end. A whole tank of it is heavier than a horse."))],
         [choose("Ring to go back up?", opt("Going up!", aboard("lift-1", BOT, sh[::-1], "wh.c", 0, toff)), opt("Stay here", []))]], look="hs-lift", name="The water lift")
-    fight3 = A.fight("sootwings", "The birds in the wheel", [dict(name="Sootwing", look="gl-sootwing", skills=["peck", "c.gust"], hp=42, level=8), dict(name="Sootwing", look="gl-sootwing", skills=["peck", "c.gust"], hp=42, level=8), dict(name="Mother sootwing", look="gl-sootwing", skills=["peck", "c.gust"], hp=56, level=8, back=True)], ["Sootwings! They've got a nest up in the wheel, and Mum is NOT pleased."], "The sootwings settle on the beams", "Flapped off the ledge", backdrop="scree")
+    fight3 = A.fight("sootwings", "The birds in the wheel", [dict(name="Sootwing", look="gl-sootwing", skills=["peck", "c.gust"], hp=42, level=8), dict(name="Sootwing", look="gl-sootwing", skills=["peck", "c.gust"], hp=42, level=8), dict(name="Mother sootwing", look="gl-sootwing", skills=["peck", "c.gust"], hp=56, level=8, back=True)], ["Sootwings! They've got a nest up in the wheel, and Mum is NOT pleased."], "The sootwings settle on the beams", "Flapped off the ledge", backdrop="scree", kit="gl-spar6", when=LATER, late=5)
     A.zone(m, (4, 21, 16, 29), {"not": F("birds")}, [mood("tension"), "*Something black and feathery drops out of the dark. Then another. Then a very big one.", "L:It's all right! We're only passing!", fight3(["*The mother bird shakes out her feathers and hops back to a nest made entirely of string and tickets.", "L:We didn't touch your eggs. We didn't even know you HAD eggs. We'll go round.", sett(**{F("birds"): True})]), mood("")])
     # over the river: a kettle, a sit-down, and a door that wants a weight
     A.rest(m, 32, 20, "*An old miners' tea room, with a kettle on the fire. Lee and Charlee warm their toes and their paws, and Winnie sells them both a biscuit.")
@@ -219,9 +241,12 @@ def build(A):
     for w, t, at in (({"flag": [Q(1), over, "set.hurtle-block"]}, "The gate's open. Up the tunnel!", (37, 5)), ({"flag": [Q(1), over]}, "Push the stone block onto the square plate.", (34, 24)), ({"flag": [Q(1), F("wh.s")], **down}, "The bridge is up, because the river's in the pipe. Ride back up.", BOT), ({"flag": Q(1), **down}, "The bridge is down! Cross the river.", (26, 24)),
                      ({"flag": [Q(1), F("wh.t"), F("wh.s")]}, "The tank's full, but the bridge is up. Turn the river back to the wheel, THEN ride.", (17, 8)), ({"flag": [Q(1), F("wh.t")]}, "The tank's full AND the bridge is down. Ride the lift!", TOP), ({"flag": Q(1)}, "The lift needs water to make it heavy. Pull the river lever.", (17, 8))): A.aim(m, {**w, "not": F("done")}, t, at)
 
+    m.prop("made/barrels", 5, 10, 1.8, solid=1); m.prop("made/ropecoil", 15, 5, 1.2, solid=1); m.prop("made/crates", 6, 28, 2, solid=2); m.prop("made/oldcart", 14, 28, 2, solid=2); m.prop("made/toolrack", 31, 17, 2, solid=2); m.prop("made/bench", 29, 22, 2, solid=2); m.prop("made/stalagmite:8094b4", 40, 28, 1.2, solid=1); m.prop("made/stalagmite:8094b4", 4, 24, 1.2, solid=1)
+    dress(A, m, 44, 4, ("made/pebbles:8494b0", 1.1, 4), ("made/puddle", 1.5, 4), ("made/cracks", 1.4, 2), ("made/boards", 1.4, 1), ("made/oldrail", 1.8, 1))
+
     # ================================================================ 5. The Glitter Sidings
     m = A.cave(GL, "The Glitter Sidings", 50, 32, (4, 16), dark=.44, lamp=5, face="9a78b8", top="3c2c54", tall=2.3, vein="f0c8ff", bed="6a5490", grade={"cavefloor": [[146, 122, 164], .6, 1.05]})
-    m.room(9, 18, 7.5, 7); m.fill(0, 16, 3, 17, "o"); m.room(27, 5, 6.5, 2.8); m.room(36, 23, 11, 5.5); m.fill(19, 17, 23, 30, "-"); m.fill(14, 22, 18, 23, "o"); m.fill(24, 22, 27, 23, "o"); m.fill(46, 22, 49, 23, "o"); m.fill(14, 26, 18, 27, "o"); m.fill(24, 26, 27, 27, "o")
+    m.room(9, 18, 7.5, 7); m.fill(0, 16, 3, 17, "o"); m.room(27, 5, 6.5, 2.8); m.room(36, 23, 11, 5.5); m.fill(19, 17, 23, 30, "-"); m.fill(14, 22, 18, 23, "o"); m.fill(24, 22, 27, 23, "o"); m.fill(46, 22, 49, 23, "o"); m.fill(9, 24, 18, 27, "o"); m.fill(24, 26, 27, 27, "o")
     r = Rails(A, m); h0 = r.lay((13, 13), (17, 13)); j = r.lay((17, 13), (17, 6), (20, 6)); k0 = r.lay((17, 13), (21, 13)); br = r.lay((21, 13), (21, 21)); t0 = r.lay((21, 13), (32, 13)); lp = r.lay((48, 9), (38, 9)); on = r.lay((38, 9), (38, 4), (48, 4)); sd = r.lay((38, 9), (38, 16))
     r.fork((17, 13), F("gl.p"), "w", "n", "e"); r.fork((21, 13), F("gl.q"), "w", "s", "e"); r.fork((38, 9), F("free"), "e", "n", "s"); r.draw(); H, J, T = (13, 13), (20, 6), (32, 13); hoff, joff = (12, 14), (21, 7); m.fill(8, 13, 12, 15, "o"); m.fill(21, 6, 23, 7, "o"); m.decal("made/bigplate", 31.2, 12.8, 1.8); [m.items.append(dict(pic="made/tunnel", x=47.6, y=y, w=2, dy=.25)) for y in (4, 9)]
     m.states.append(dict(when=is_(F("gl.c"), 2, 3), kind="plank", at=[[19, 22, 23, 23]], late=True)); m.items.append(dict(pic="made/cartbridge", x=18.8, y=23, w=5.4, dy=.05, when=is_(F("gl.c"), 2, 3), flat=True)); m.prop("made/hopper", 13, 12, 2.2, solid=0, dy=-.2)
@@ -245,7 +270,7 @@ def build(A):
     A.thing("zip", GL, 26, 27, "A slide", L("*A long, smooth, wet slope of rock, going back across to where they came in. A sign says WHEEEE, with an arrow.") + [choose("Slide back to the start?", opt("Wheeee!", [{"sfx": "squeal"}, hop((17, 26))]), opt("Not now", []))]); m.prop("made/slidesign", 25.9, 27, 1.2, solid=0); m._cover(26, 27, 26, 27, "L"); m.decal("made/slide", 18.6, 26, 5.4)
     m.prop("made/haystack", 37, 18, 3, solid=3)
     crab = lambda nm, hp, lv, **k: dict(name=nm, look="gl-crystalcrab", skills=["nip", "c.pinch"], hp=hp, level=lv, **k)
-    fight4 = A.fight("crabs", "The crystal garden", [crab("Crystal crab", 46, 8), crab("Crystal crab", 46, 8), crab("Queen crystal crab", 66, 9, back=True, shield=True)], ["Crystal crabs! Hard as glass, and just as easy to crack, if you get two gadgets to meet.", "They're guarding something shiny."], "The crabs click their claws and let him by", "Chased through the crystals", backdrop="lamproom")
+    fight4 = A.fight("crabs", "The crystal garden", [crab("Crystal crab", 46, 8), crab("Crystal crab", 46, 8), crab("Queen crystal crab", 66, 9, back=True, shield=True)], ["Crystal crabs! Hard as glass, and just as easy to crack, if you get two gadgets to meet.", "They're guarding something shiny."], "The crabs click their claws and let him by", "Chased through the crystals", backdrop="lamproom", kit="gl-spar6", when=LATER, late=5)
     A.zone(m, (32, 20, 46, 28), {"not": F("crabs")}, [mood("mystery"), "*The biggest crystal in the cave stands up. It has claws.", "L:Why does EVERYTHING down here turn out to have legs?", fight4(["*The queen crab picks a small purple crystal, puts it down in front of Charlee, and pats it. Twice.", "L:I think that's a thank you for going. Come on.", sett(**{F("crabs"): True})]), mood("")])
     for x, y, c, w in ((4, 22, "b07cdc", 2.2), (10, 24, "e08ac0", 1.8), (29, 4, "8a9cf0", 1.8), (33, 26, "e08ac0", 2), (41, 27, "b07cdc", 2.4), (44, 20, "8a9cf0", 2), (6, 12, "b07cdc", 1.7)): m.prop("made/crystal:" + c, x, y, w, solid=1); m.light(x, y, 3.4, c)
     m.light(32, 13, 3, "ffd9a0"); m.light(38, 17, 3.6, "ffe0a0"); m.light(13, 13, 2.8, "ffd9a0"); m.light(44, 5, 3, "ffd9a0")
@@ -265,11 +290,14 @@ def build(A):
                      ({"flag": [Q(1), east], "atLeast": {F("gl.c"): 1}}, "Ring the cart home, so it's under the hopper.", (27, 20)), ({"flag": [Q(1), east]}, "Pull the hopper chain to fill the cart.", (31, 20)), ({"flag": [Q(1), isle, F("gl.q")]}, "Pull the lever up here, so the cart will stop in the gap.", (24, 6)), ({"flag": [Q(1), isle]}, "The far points are set for the gap. Ride back down.", J), ({"flag": Q(1), **is_(F("gl.c"), 2, 3)}, "The cart is a bridge. Walk across!", (21, 22)),
                      ({"flag": [Q(1), F("gl.q")], "atLeast": {F("gl.c"): 1}}, "Ring the bell to bring the cart home.", (8, 13)), ({"flag": [Q(1), F("gl.q"), F("gl.p")]}, "Set the near points for the high ledge.", (10, 13)), ({"flag": [Q(1), F("gl.q")]}, "Ride the cart up to the high ledge.", H), ({"flag": Q(1), "atLeast": {F("gl.c"): 1}}, "Ring the bell to bring the cart home.", (8, 13)), ({"flag": [Q(1), F("gl.p")]}, "Both points are set for the gap. Ring the bell to send the cart.", (8, 13)), ({"flag": Q(1)}, "Now set the near points to go out over the water.", (10, 13))): A.aim(m, {**w, "not": F("done")}, t, at)
 
+    m.prop("made/oldcart", 11, 19, 2, solid=2); m.prop("made/crystal:b07cdc", 13, 17, 1.5, solid=1); m.prop("made/crystal:8a9cf0", 28, 26, 1.7, solid=1); m.prop("made/crystal:e08ac0", 38, 24, 1.6, solid=1)
+    dress(A, m, 46, 5, ("made/pebbles:a890c4", 1.1, 3), ("made/shards", 1, 5), ("made/shards:e08ac0", .9, 3), ("made/cracks", 1.4, 2), ("made/puddle:c4a8f0", 1.3, 1))
+
     # ================================================================ 6. The Weighhouse
     m = A.cave(WE, "The Weighhouse", 44, 30, (3, 20), dark=.34, lamp=5.5, face="a85c46", top="4a2620", tall=2.6, vein="e8b85c", grade={"cavefloor": [[170, 132, 108], .6, 1.08]})
     m.fill(3, 8, 39, 26, "o"); m.room(21, 17, 18.5, 10); m.fill(0, 20, 3, 21, "o"); [m.fill(x, y, x, y, "R") for x in (3, 39) for y in (8, 9, 25, 26)]; m.tunnel([(20, 2), (20, 8)], 3)
     r = Rails(A, m); s0 = r.lay((8, 17), (12, 17)); a0 = r.lay((12, 17), (12, 14), (18, 14), (18, 17)); a1 = r.lay((12, 17), (12, 20), (18, 20), (18, 17)); mid = r.lay((18, 17), (21, 17)); b0 = r.lay((21, 17), (21, 14), (27, 14), (27, 17)); b1 = r.lay((21, 17), (21, 20), (27, 20), (27, 17)); end = r.lay((27, 17), (32, 17)); r.fork((12, 17), F("we.a"), "w", "n", "s"); r.fork((21, 17), F("we.b"), "w", "n", "s"); r.draw()
-    [m._cover(x, y, x, y, "L") for x0 in (13, 22) for x in range(x0, x0 + 5) for y in range(15, 20)]; m.decal("made/bigplate", 31.2, 16.8, 1.8)
+    m.decal("made/bigplate", 31.2, 16.8, 1.8)
     for x, y, t, c in ((14, 15, "6", "stone"), (14, 19, "3", "stone"), (23, 15, "4", "gem"), (23, 19, "2", "gem")): m.items.append(dict(pic=f"made/chute:{t}", x=x, y=y, w=2.2, dy=-.1)); m.light(x + 1, y, 2.6, "ffc878")
     lever(m, "la6", 9, 20, "we.a", "First points: up, under the SIX chute.", "First points: down, under the THREE chute.", name="The first lever"); lever(m, "lb6", 11, 23, "we.b", "Second points: up, under the FOUR chute.", "Second points: down, under the TWO chute.", name="The second lever")
     a = A.thing("wcart", WE, 8, 17, "The weighing cart", ["*An empty cart, waiting to be sent."], look="hs-cart")
@@ -279,7 +307,7 @@ def build(A):
         if w != 8: return out + A.lines(K, weigh(w)) + [{"ride": dict(who="hurtle-wcart", path=[list(t) for t in path[::-1]], solo=True)}, sett(**{F("tried"): True})]
         return out + [G["run"]("hurtle.eight")]
     S["hurtle.send"] = [iff({"flag": F("we.a")}, [iff({"flag": F("we.b")}, trip(a1, b1, 5), trip(a1, b0, 7))], [iff({"flag": F("we.b")}, trip(a0, b1, 8), trip(a0, b0, 10))])]
-    guard = A.fight("weighmaster", "The Weighmaster", [dict(name="The Weighmaster", look="gl-weighmaster", skills=["c.plates", "c.boom"], hp=190, level=9)], ["The Weighmaster! It wants to weigh EVERYTHING: Lee, Charlee, the floor.", "It's all iron and brass. What do Squirt and Zap do together?"], "The Weighmaster sits down with a clank", "TOO LIGHT. BACK YOU GO.", boss=True, backdrop="lamproom")
+    guard = A.fight("weighmaster", "The Weighmaster", [dict(name="The Weighmaster", look="gl-weighmaster", skills=["c.plates", "c.boom"], hp=190, level=9)], ["The Weighmaster! It wants to weigh EVERYTHING: Lee, Charlee, the floor.", "It's all iron and brass. What do Squirt and Zap do together?"], "The Weighmaster sits down with a clank", "TOO LIGHT. BACK YOU GO.", boss=True, backdrop="lamproom", kit="gl-spar6", when=LATER, late=5)
     S["hurtle.eight"] = [mood("mystery"), *A.lines(K, ["EIGHT.", "*The needle stops, dead in the middle. Every cog in the room goes quiet.", "...EIGHT. A FULL CART. THIRTY YEARS. A FULL CART!", "I HAVE WAITED SO LONG! I MUST CHECK IT! I MUST CHECK EVERYTHING! NOBODY MOVE!", "L:Oh no. It's TOO happy.", "*Two enormous iron arms unfold. One picks up a barrel. One reaches for Charlee."]), mood("armada"),
                          guard([mood("tender"), *A.lines(K, ["*The arms droop. The big brass face looks down at Lee, and its needle trembles.", "DID I DO IT WRONG?", "L:No. You did it exactly right. You did your job for thirty years, all on your own, and nobody came to tell you that you'd finished.", "...FINISHED?", "L:The mine's shut. There aren't any more full carts. But there's lots of people who'd love a ride.", "PEOPLE ARE TOO LIGHT.",
                                 "*Lee climbs up and looks at the brass card in the slot. FULL CART: 8. He pulls it out, and turns it over. There's writing on the back, in very small letters, from whoever built it.", "*PASSENGERS. ANY WEIGHT WILL DO.", "*He slides it back in, that way round. The Weighmaster looks at him. The needle swings, wobbles, and settles right in the middle.", "LEE. EXACTLY RIGHT.", "DOG. EXACTLY RIGHT.", "C:Wuff!"]), sett(**{F("beat"): True}), A.sfx("ding"), *L("*Behind it, a door that has been shut for thirty years rolls open."), toast("The strongroom is open."), mood("")])]
@@ -302,6 +330,9 @@ def build(A):
     way(m, [(0, 20), (0, 21)], (GL, 47, 22), "left")
     for w, t, at in (({"flag": [Q(1), F("prize")]}, "Tell Winnie you're ready to go home.", (24, 23)), ({"flag": [Q(1), F("beat")]}, "The strongroom is open, at the top!", (21, 4)), ({"flag": [Q(1), F("we.b")], "not": [F("done"), F("we.a"), F("beat")]}, "Six and two... that's eight! Ring the bell.", (6, 19)), ({"flag": [Q(1), F("tried")]}, "Two numbers that make EIGHT: six or three, and four or two. Pull the levers, then ring.", (9, 20)), ({"flag": Q(1)}, "Make a cart that weighs EIGHT. The levers choose the chutes, the bell sends it.", (6, 19))): A.aim(m, {**w, "not": w.get("not", F("done"))}, t, at)
 
+    m.prop("made/barrels", 4, 12, 1.8, solid=1); m.prop("made/crates", 17, 12, 2, solid=2); m.prop("made/bench", 25, 12, 2, solid=2); m.prop("made/oldcart", 36, 12, 2, solid=2); m.prop("made/ropecoil", 24, 26, 1.2, solid=1); m.prop("made/stamps", 33, 25, 2, solid=2)
+    m.look["decals"].insert(0, ["made/tiles", 29.6, 15.6, 9]); dress(A, m, 40, 6, ("made/pebbles:c09078", 1, 2), ("made/tickets", 1.1, 4), ("made/boards", 1.4, 2), ("made/cracks", 1.4, 3), ("made/oldrail", 1.8, 1))
+
     # the way in: a path behind the great engine hall, up into the hills
     G["steps"] += [{"map": CH, "at": [x, 0], "do": [iff({"stage": after(35)}, [iff({"stage": "g34"}, L("*A path goes up into the hills behind the engine hall. Not now, though. Clanghammer needs him here."), [iff({"not": F("been")}, L("*A steep little path, up behind the engine hall. After an hour's climb there's nothing but heather, wind, and a very faint clickety-clack.") + [sett(**{F("been"): True})]), goto(HA, 2, 20, "right")])], L("*A path goes up into the hills behind the engine hall. Not now, though. Clanghammer needs him here."))]} for x in (12, 13)]
     A.patch(CH, {(12, 0): "exit", (13, 0): "exit"})
@@ -310,7 +341,7 @@ def build(A):
     for sp, fam, nm, tem, look in (("mine-gloamer", "gloamer", "Lantern moth", "curious", "gl-lampmoth"), ("coin-delver", "delver", "Copper beetle", "stubborn", "gl-copperbeetle"), ("crystal-brineback", "brineback", "Crystal crab", "proud", "gl-crystalcrab")): critters.KINDS[sp] = critters.K(sp, fam, nm, "", tem); critters.OWN[sp] = look
     A.quests.append(dict(id="hurtle", name="The man who can't get off", giver=W, steps=["Ride the cart up to the Hurtlestone Mine.", "Get past the two sets of points in the Lamp Galleries.", "Cross the gap in the Green Deep, and open the gate.", "Share out the river in the Wheel Hall.", "Send Magnus into the hay at the Glitter Sidings.", "Make a cart that weighs exactly eight, and see to the Weighmaster."])); A.where = {"hurtle": ("Winnie Wagstaff", HA)}
     for mid, fs in LEVERS.items(): A.maps[mid].resets += [F(k) for k in fs]
-    A.goal(F("done"), quiet=[F(k) for k in ("flicker", "threw", "river", "bell3", "w2", "w3", "w4", "w5", "met6", "tried", "been", "zoom")])
+    A.goal(F("done"), quiet=[F(k) for k in ("flicker", "threw", "hayed", "rode", "river", "bell3", "w2", "w3", "w4", "w5", "met6", "tried", "been", "zoom")])
 
 
 def art(A):
@@ -545,6 +576,66 @@ def art(A):
         q = ImageDraw.Draw(im); [q.line((.4 * k, (.4 + i * .28) * k, .4 * k, (.68 + i * .28) * k), fill=RED if i % 2 else CREAM, width=22) for i in range(6)]
     @thing(1.05, 1.1)
     def chock(im, d, k, _="1"): box(im, .05, .12, 1.0, 1.05, (156, 146, 140), k, .06, .6, 1.25); ImageDraw.Draw(im).rounded_rectangle((.18 * k, .26 * k, .87 * k, .9 * k), 14, outline=(104, 96, 94), width=9); words(im, k, "1", .52, .36, .42, (96, 88, 88))
+    @thing(1.4, 1)
+    def pebbles(im, d, k, col="9a8a78"):
+        r = np.random.default_rng(7); c = A.rgbof(col)
+        for i in range(13): x, y, z = r.uniform(.15, 1.25), r.uniform(.2, .85), r.uniform(.035, .11); v = r.uniform(.8, 1.15); shade(im, ((x - z) * k - 5, (y - z) * k - 5, (x + z) * k + 5, (y + z) * k + 5), tuple(int(min(255, q * v)) for q in c), lambda m: m.ellipse(((x - z) * k, (y - z * .72) * k, (x + z) * k, (y + z * .72) * k), fill=255), .6, 1.25, 2)
+    @thing(1.6, 1.1)
+    def cracks(im, d, k, _="1"):
+        r = np.random.default_rng(3)
+        for i in range(4):
+            a = r.uniform(0, 6.28); p = [(.8, .55)]
+            for j in range(5): a += r.uniform(-.7, .7); p.append((p[-1][0] + .15 * math.cos(a), p[-1][1] + .1 * math.sin(a)))
+            for q, w in zip(zip(p, p[1:]), (13, 11, 9, 6, 4)): d.line([(x * k, y * k) for x, y in q], fill=(38, 28, 30, 130), width=w)
+    @thing(1.8, 1.2)
+    def boards(im, d, k, _="1"): bar(im, (.15, .4), (1.6, .62), .16, (132, 94, 62), k); bar(im, (.35, .95), (1.5, .72), .15, (116, 82, 54), k)
+    @thing(2, 1)
+    def oldrail(im, d, k, _="1"): bar(im, (.1, .3), (1.85, .55), .09, RUST, k); bar(im, (.2, .8), (1.7, .7), .09, (132, 76, 54), k)
+    @thing(1.6, 1)
+    def puddle(im, d, k, col="9cc4dc"):
+        c = A.rgbof(col); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g); q.ellipse((.12 * k, .2 * k, 1.2 * k, .8 * k), fill=(*c, 120)); q.ellipse((.6 * k, .32 * k, 1.5 * k, .86 * k), fill=(*c, 120)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .02))); q = ImageDraw.Draw(im); q.arc((.3 * k, .3 * k, 1.05 * k, .66 * k), 190, 300, fill=(255, 255, 255, 170), width=8)
+    @thing(1.6, 1.1)
+    def moss(im, d, k, _="1"):
+        r = np.random.default_rng(5); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g)
+        for i in range(90): x, y = .8 + r.normal(0, .28), .55 + r.normal(0, .17); z = r.uniform(.03, .08); q.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=((92, 176, 126), (120, 204, 148), (70, 148, 108))[i % 3] + (190,))
+        im.alpha_composite(g)
+    @thing(1, .7)
+    def nuggets(im, d, k, _="1"): [disc(im, x, y, z, c, k) for x, y, z, c in ((.25, .45, .11, (74, 164, 134)), (.5, .38, .13, (212, 122, 76)), (.74, .5, .1, (74, 164, 134)))]
+    @thing(1.2, .9)
+    def shards(im, d, k, col="b07cdc"):
+        c = A.rgbof(col)
+        for x, y, h, l in ((.25, .75, .4, -.08), (.5, .8, .6, .02), (.75, .72, .34, .1), (.95, .82, .26, .06)): shade(im, ((x - .2) * k, (y - h) * k - 4, (x + .3) * k, y * k + 4), c, lambda m: m.polygon([((x - .07) * k, y * k), ((x - .05 + l) * k, (y - h * .75) * k), ((x + l) * k, (y - h) * k), ((x + .06 + l) * k, (y - h * .7) * k), ((x + .07) * k, y * k)], fill=255), .65, 1.4, 3)
+    @thing(1, .9)
+    def tuft(im, d, k, _="1"):
+        r = np.random.default_rng(8)
+        for i in range(26): x = r.uniform(.25, .75); d.line((x * k, .85 * k, (x + r.uniform(-.22, .22)) * k, r.uniform(.15, .5) * k), fill=((150, 146, 84), (118, 128, 66), (176, 164, 100))[i % 3], width=8)
+    @thing(1.4, 1)
+    def tickets(im, d, k, _="1"):
+        r = np.random.default_rng(4)
+        for i in range(6): x, y, a = r.uniform(.25, 1.1), r.uniform(.25, .75), r.uniform(-.6, .6); bar(im, (x - .12 * math.cos(a), y - .12 * math.sin(a)), (x + .12 * math.cos(a), y + .12 * math.sin(a)), .13, ((240, 226, 196), (236, 188, 150), (206, 220, 190))[i % 3], k)
+    @thing(9, 4.4)
+    def tiles(im, d, k, _="1"):  # a square of polished floor under the Weighmaster
+        for i in range(9):
+            for j in range(4): c = (196, 150, 104) if (i + j) % 2 else (126, 74, 60); d.rectangle((i * k + 4, (j * 1.1) * k + 4, (i + 1) * k - 4, ((j + 1) * 1.1) * k - 4), fill=c + (150,))
+    @thing(2, 2.1)
+    def toolrack(im, d, k, _="1"):
+        for x in (.15, 1.85): bar(im, (x, 2.05), (x, .3), .13, WOOD, k)
+        for y in (.55, 1.4): bar(im, (.1, y), (1.9, y), .13, WOOD, k)
+        for x in (.5, 1.45): bar(im, (x, 1.95), (x, .4), .09, (176, 128, 80), k); q = ImageDraw.Draw(im); shade(im, ((x - .4) * k, .15 * k, (x + .4) * k, .6 * k), IRON, lambda m: m.polygon([((x - .36) * k, .5 * k), ((x - .1) * k, .26 * k), ((x + .1) * k, .26 * k), ((x + .36) * k, .5 * k), ((x + .06) * k, .42 * k), ((x - .06) * k, .42 * k)], fill=255), .6, 1.3)
+        bar(im, (.98, 1.95), (.98, .8), .09, (176, 128, 80), k); box(im, .8, .35, 1.16, .9, IRON, k, .1)
+    @thing(1.3, 1)
+    def ropecoil(im, d, k, _="1"):
+        for i in range(4): y = .72 - i * .13; shade(im, (.05 * k, (y - .25) * k, 1.25 * k, (y + .26) * k), (206, 168, 108), lambda m: m.ellipse((.1 * k, (y - .2) * k, 1.2 * k, (y + .2) * k), fill=255), .65, 1.2, 3)
+        ImageDraw.Draw(im).ellipse((.38 * k, .22 * k, .92 * k, .44 * k), fill=(84, 60, 40), outline=INK, width=4)
+    @thing(2, 1.6)
+    def oldcart(im, d, k, _="1"):  # a cart on its side, with a wheel gone
+        shade(im, (0, .1 * k, 2 * k, 1.5 * k), (136, 92, 76), lambda m: m.polygon([(.2 * k, .35 * k), (1.35 * k, .15 * k), (1.8 * k, 1.1 * k), (.55 * k, 1.42 * k)], fill=255), .5, 1.2, 5); shade(im, (.1 * k, .2 * k, .8 * k, 1.5 * k), (60, 44, 42), lambda m: m.polygon([(.2 * k, .35 * k), (.42 * k, .32 * k), (.75 * k, 1.36 * k), (.55 * k, 1.42 * k)], fill=255), .8, 1.1); disc(im, 1.72, .5, .2, IRON, k); disc(im, 1.72, .5, .07, RUST, k); [disc(im, x, y, .11, (138, 132, 128), k) for x, y in ((.2, 1.38), (.42, 1.46), (.1, 1.5))]
+    @thing(2, 1.2)
+    def bench(im, d, k, _="1"): [bar(im, (x, 1.15), (x, .6), .14, WOOD, k) for x in (.3, 1.7)]; box(im, .05, .42, 1.95, .7, (170, 122, 76), k, .04); box(im, .35, .16, .75, .46, (196, 62, 52), k, .05); disc(im, 1.3, .33, .13, BRASS, k)
+    @thing(1.1, 3)
+    def signal(im, d, k, _="1"): bar(im, (.55, 2.95), (.55, .2), .14, CREAM, k); bar(im, (.55, .45), (1.05, .28), .2, RED, k); disc(im, .55, .45, .13, (90, 190, 120), k); box(im, .3, 2.7, .8, 2.97, IRON, k)
+    @thing(2, 1.7)
+    def stamps(im, d, k, _="1"): box(im, .05, .8, 1.95, 1.65, WOOD, k); [(bar(im, (x, .82), (x, .4), .12, (176, 128, 80), k), disc(im, x, .3, .14, c, k)) for x, c in ((.4, RED), (.85, (64, 132, 190)), (1.3, (90, 170, 110)))]; words(im, k, "TOO LIGHT", 1, 1.05, .26, CREAM)
     @thing(2, 2.9)
     def magcart(im, d, k, _="1"):  # Magnus, going past
         pe = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee", "battle", "hs-magnus.webp")

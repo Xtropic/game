@@ -218,7 +218,7 @@ describe.each(ADVENTURES.map((a) => [a.name, a] as const))("%s", (_n, A) => {
   it("every fight can be won early on with poor timing on Story, and with good timing on Normal", () => {
     const mineB = Object.values(battles).filter((b) => b.id.startsWith(`gl-adv-${A.id}-`)); expect(mineB.length).toBeGreaterThanOrEqual(8); expect(mineB.length).toBeLessThanOrEqual(12);
     for (const def of mineB.filter((b) => !b.id.endsWith("-late"))) for (const seed of [1, 2, 3, 4, 5, 6]) for (const [grade, diff] of [["none", 0], ["good", 1]] as const) {
-      const rng = seeded(seed), s = createBattle(def, skills as unknown as SkillBook, rng); s.spark = { stage: 0, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; setDifficulty(s, diff);
+      const rng = seeded(seed), s = createBattle(def, skills as unknown as SkillBook, rng, A.opens ? { rhea: 6 } : {}); s.spark = { stage: 0, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; setDifficulty(s, diff);
       for (let i = 0; i < 500 && s.phase !== "won" && s.phase !== "lost"; i++) {
         if (s.phase === "ally") { const u = acting(s)!, c = autoChoice(s, skills as unknown as SkillBook, u)!; act(s, skills as unknown as SkillBook, u.id, c.skill, c.target, [grade, grade, grade], rng); }
         else if (s.phase === "foe") { for (const f of foeQueue(s)) { if (s.phase !== "foe") break; foeAct(s, skills as unknown as SkillBook, f.id, "none", rng); } endRound(s, skills as unknown as SkillBook, rng); }
