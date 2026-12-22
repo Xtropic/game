@@ -6882,45 +6882,49 @@
    "talk": [
     {
      "if": {
-      "flag": "kd.broken.clanghammer"
+      "flag": "kd.broken.clanghammer",
+      "not": "kd.won.clanghammer"
      },
      "then": [
       {
        "say": "nan",
-       "text": "\"Clanghammer never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Clanghammer now. But talking is always worth one more try.\""
+       "text": "\"Clanghammer never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on Clanghammer now, if you must. Or leave them be. That's allowed too.\""
       }
      ]
     },
     {
      "if": {
-      "flag": "kd.broken.emberglen"
+      "flag": "kd.broken.emberglen",
+      "not": "kd.won.emberglen"
      },
      "then": [
       {
        "say": "nan",
-       "text": "\"Emberglen never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Emberglen now. But talking is always worth one more try.\""
+       "text": "\"Emberglen never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on Emberglen now, if you must. Or leave them be. That's allowed too.\""
       }
      ]
     },
     {
      "if": {
-      "flag": "kd.broken.sunmarch"
+      "flag": "kd.broken.sunmarch",
+      "not": "kd.won.sunmarch"
      },
      "then": [
       {
        "say": "nan",
-       "text": "\"Sunmarch never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Sunmarch now. But talking is always worth one more try.\""
+       "text": "\"Sunmarch never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on Sunmarch now, if you must. Or leave them be. That's allowed too.\""
       }
      ]
     },
     {
      "if": {
-      "flag": "kd.broken.cloudspire"
+      "flag": "kd.broken.cloudspire",
+      "not": "kd.won.cloudspire"
      },
      "then": [
       {
        "say": "nan",
-       "text": "\"Cloudspire never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Cloudspire now. But talking is always worth one more try.\""
+       "text": "\"Cloudspire never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on Cloudspire now, if you must. Or leave them be. That's allowed too.\""
       }
      ]
     },
