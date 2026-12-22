@@ -36,6 +36,8 @@ const open = async (path = "/?title") => {
   return { ctx, page, f, errs, wait, btn, top, ex, settle, texts, says, reload, ready, shot: (n) => page.screenshot({ path: `test-results/xbox-${n}.png` }) };
 };
 /** From the title screen into the game. */
+/** Does something that makes the game store what it has and load its page afresh (New Game, loading a save), and waits for the new page, however long a slow machine takes over it. */
+const afresh = async (g, act) => { await g.f.evaluate(() => { window.__before = true; }); await act().catch(() => undefined); await g.f.waitForFunction(() => !window.__before && window.__lull?.explore, null, { timeout: 120000 }); await g.wait(800); };
 const play = async (g) => { for (let i = 0; i < 6 && (await g.top()) === "title"; i++) await g.btn(A, 200); await g.settle(); };
 const coin = (g) => g.f.evaluate(() => window.__lull.game.coin);
 const stored = (g) => g.f.evaluate(() => JSON.parse(localStorage.getItem("godlee.save.auto"))?.coin);
@@ -66,11 +68,10 @@ try {
   await edit("(d) => { d.place.map = 'gl-gone'; }"); await g.reload(); await play(g); check((await g.ex()).map === "gl-puddlebrook" && (await coin(g)) === 42, "a place that's gone puts him in the village with everything he has");
   // New Game keeps the old one
   await g.reload(); await g.btn(DOWN); await g.btn(A); await g.shot("newgame"); await g.btn(A);
-  await g.f.evaluate(() => { window.__before = true; }); await g.btn(A).catch(() => undefined); // the last A stores the old game and loads the page afresh, which can take a slow machine a good while
-  await g.f.waitForFunction(() => !window.__before && window.__lull?.explore, null, { timeout: 120000 }); await g.ready(); await g.settle();
+  await afresh(g, () => g.btn(A)); await g.settle();
   check((await g.ex()).stage === "g1" && (await coin(g)) === 0, "New Game starts afresh");
   check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "old")), "...and the old game is kept");
-  await g.f.evaluate(() => window.__lull.menu()); await g.f.evaluate(() => window.__lull.scene().menu.host.load("old")); await g.wait(2500); await g.ready(); check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "last" || s.slot === "old")), "the game a load replaced is kept"); await play(g); check((await coin(g)) === 42, "...and loads again from Menu > Save (and isn't saved over on the way out)");
+  await g.f.evaluate(() => window.__lull.menu()); await afresh(g, () => g.f.evaluate(() => window.__lull.scene().menu.host.load("old"))); check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "last" || s.slot === "old")), "the game a load replaced is kept"); await play(g); check((await coin(g)) === 42, "...and loads again from Menu > Save (and isn't saved over on the way out)");
 
   // ---------------------------------------------------------------- the pad
   await g.f.evaluate(() => { window.__lull.goto("gl-puddlebrook", 11, 9); }); await g.settle();
@@ -115,7 +116,7 @@ try {
 
   // ---------------------------------------------------------------- a frame that may keep nothing at all
   const s = await open("/frame"); await s.wait(1000); check(/won't keep saved games/.test(await s.texts()), "a page that can't save says so"); await s.shot("frame");
-  await play(s); check((await s.ex()).stage === "g1", "...and still plays"); await s.f.evaluate(() => { const l = window.__lull; l.game.coin = 7; l.scene().save("1"); l.game.coin = 1; l.menu(); l.scene().menu.host.load("1"); }); await s.wait(3000);
-  await s.ready(); await play(s); check((await coin(s)) === 7, "...and loading a slot works, even there"); const bad = s.errs.filter((e) => !/Tainted canvases/.test(e)); check(!bad.length, `no page errors in the frame ${bad.join(" | ")}`) /* a frame with no address of its own may not reuse its own pictures; a claude.ai page keeps saves, so it has one */;
+  await play(s); check((await s.ex()).stage === "g1", "...and still plays"); await s.f.evaluate(() => { const l = window.__lull; l.game.coin = 7; l.scene().save("1"); l.game.coin = 1; l.menu(); }); await afresh(s, () => s.f.evaluate(() => window.__lull.scene().menu.host.load("1")));
+  await play(s); check((await coin(s)) === 7, "...and loading a slot works, even there"); const bad = s.errs.filter((e) => !/Tainted canvases/.test(e)); check(!bad.length, `no page errors in the frame ${bad.join(" | ")}`) /* a frame with no address of its own may not reuse its own pictures; a claude.ai page keeps saves, so it has one */;
 } catch (e) { fail(e.stack); }
 await browser.close(); server.close(); console.log(process.exitCode ? "xbox: FAILED" : "xbox: ok");
