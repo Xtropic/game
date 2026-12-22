@@ -54,10 +54,10 @@
    "giver": "sunmarch-pouri",
    "steps": [
     "Find Behrooz, the old water-master. He's up on the south end of the city wall, at the Caravan Gate.",
-    "Fill a cup at the four-ways fountain, in the middle of the bottom of the Grand Bazaar.",
+    "Fill a cup with new water, for Behrooz. The camels' trough at the Caravan Gate has a spout, near the dark tent.",
     "Take the cup to Behrooz, up on the city wall (Caravan Gate, south end).",
-    "Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter).",
-    "Go and tell Behrooz it worked. He's still up on the wall, listening."
+    "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left).",
+    "Go and tell Behrooz it worked. He's by the fountain, at the bottom of the Grand Bazaar."
    ]
   },
   {
@@ -86,9 +86,9 @@
    "name": "The most beautiful camel in the world",
    "giver": "sunmarch-hamid",
    "steps": [
-    "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
+    "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left).",
     "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid.",
-    "Take Pudding to the camel judge, in front of the tents."
+    "It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate)."
    ]
   },
   {
@@ -96,7 +96,7 @@
    "name": "The missing Thing",
    "giver": "sunmarch-teacher",
    "steps": [
-    "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
+    "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle).",
     "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
    ]
   }
@@ -137,6 +137,7 @@
   "sunmarch-saffron",
   "sunmarch-soupman",
   "sunmarch-counter",
+  "sunmarch-mirab2",
   "sunmarch-knots",
   "sunmarch-carpetkid",
   "sunmarch-tapper",

@@ -94,7 +94,7 @@ def harvest():
             for x in range(tw):
                 if L.get(rows[y][x], "") in SOLID: block[max(0, y - 2):y + 3, max(0, x - 2):x + 3] = True
         if e.get("fronts"):
-            for f in json.load(open(f"{OUT}/{e['dir']}{e['fronts']}")):
+            for f in e["fronts"] if isinstance(e["fronts"], list) else json.load(open(f"{OUT}/{e['dir']}{e['fronts']}")):
                 block[max(0, int(f["y"]) - 1):int(f["base"]) + 2, max(0, int(f["x"]) - 1):min(tw, int(f["x"]) + 6)] = True
         for y in range(1, th - 1):
             for x in range(1, tw - 1):
@@ -756,7 +756,7 @@ def build(mid, pats):
             q = cityart.picture(it["pic"]); w = int(it["w"] * PX); q = q.resize((w, int(q.height * w / q.width)), Image.LANCZOS)
             if q.height < (it.get("deep", 0) - .3) * PX: print(f"  WARNING {mid}: {it['pic']} at {it['x']},{it['y']} is {q.height / PX:.1f} tiles tall but blocks {it['deep']}")
             X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
-            more = {k: it[k] for k in ("when", "flat", "spin") if it.get(k)}
+            more = {k: it[k] for k in ("when", "flat", "spin", "lit") if it.get(k)}
             if it.get("when"): return fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, more))  # there only at times, so never on the ground's own picture; flat: always under his feet
             if it.get("flat"): return im.alpha_composite(q, (max(0, X), max(0, Y)))  # on the ground: never in front of anyone
             if not it.get("hang") and not it.get("noshadow"):
@@ -770,7 +770,7 @@ def build(mid, pats):
     dname = mid.replace("gl-", "")
     os.makedirs(f"{OUT}/{dname}", exist_ok=True)
     for f in glob.glob(f"{OUT}/{dname}/front*.webp"): os.remove(f)
-    calm = {"clouds": False} if city and city.get("edge") == "dunes" else {}  # no clouds over the desert
+    calm = {"clouds": False} if city and (city.get("edge") == "dunes" or city.get("indoors")) else {}  # no clouds over the desert
     entry = {**calm, "dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True, **({"sky": False} if city and city.get("sky") is False else {}), **({"fight": list(city["fight"])} if city and city.get("fight") else {})}  # sky: False under the ground (no cloud shadows)
     if city and inside: fronts = []  # a room's things are part of its picture
     elif city:  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files

@@ -9,7 +9,7 @@
 import type { Cond } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
-interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond | string; /** only until this flag is set (the lighthouse grows as its council does) */ until?: string; /** Lies on the ground, under everybody. */ flat?: boolean; /** turns about its middle, this many degrees a second (a water wheel) */ spin?: number }
+interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond | string; /** only until this flag is set (the lighthouse grows as its council does) */ until?: string; /** Lies on the ground, under everybody. */ flat?: boolean; /** Shines through the dark (a starry sky). */ lit?: boolean; /** turns about its middle, this many degrees a second (a water wheel) */ spin?: number }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string | SheetFront[]; foliage?: string;
@@ -204,6 +204,7 @@ export class PaintedPlace {
   /** Where a map point (px) sits on the ground painting, 0..1 each way. */
   fracOf(x: number, y: number): [number, number] { const a = this.apronFrac; return [(x + a.ax) / (a.mw + 2 * a.ax), (y + a.ay) / (a.mh + 2 * a.ay)]; }
   readonly over = new Container();  // smoke, clouds, butterflies: above people
+  readonly lit = new Container();   // skies: over the dark
   readonly depth: Depth[] = [];      // fronts and props: sorted with people
   private anim: ((dt: number, t: number) => void)[] = [];
   private figTex: Record<string, Texture> = {};
@@ -263,7 +264,7 @@ export class PaintedPlace {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
       const when: Cond | undefined = typeof f.when === "string" || f.until ? { ...(f.when ? { flag: f.when as string } : {}), ...(f.until ? { not: f.until } : {}) } : (f.when as Cond | undefined);
       if (when) { s.visible = false; this.some.push({ view: s, when }); }
-      if (f.flat) this.under.addChild(s); else this.depth.push({ view: s, feet: f.base * wy });
+      if (f.lit) this.lit.addChild(s); else if (f.flat) this.under.addChild(s); else this.depth.push({ view: s, feet: f.base * wy });
       if (f.spin) { const v = (f.spin * Math.PI) / 180; s.anchor.set(0.5); s.x += (f.r[2] * f.k * wx) / 2; s.y += (f.r[3] * f.k * wy) / 2; this.anim.push((dt) => { if (s.visible) s.rotation += v * dt; }); }
     }
     // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
@@ -382,7 +383,7 @@ export class PaintedPlace {
 
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
 
-  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
+  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); this.lit.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
     this.own?.destroy(true); this.own = undefined;
     for (const url of this.big.splice(0)) letGo(url);
   }

@@ -16,7 +16,7 @@ await play("godlee6", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await expect("in the qanat", (s) => s.map === "gl-qanat");
   await go(9, 3, "right"); await fight("gl-qanat");
   await expect("water back", (s) => s.map === "gl-sunmarch" && s.stage === "g62");
-  await talk(15, 8, "up"); await choose(0); await choose(0);
+  await talk(15, 8, "up"); await choose("Ride tonight"); await choose("doesn't move"); await choose("mirage"); // Azar; which star is north; the lake that isn't there
   await fight("gl-raiders");
   await expect("Frostmoor", (s) => s.map === "gl-frostmoor" && s.stage === "g64");
   await shot("frostmoor");

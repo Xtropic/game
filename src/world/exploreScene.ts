@@ -359,6 +359,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
     if (this.loaded) resetPlace(file, this.story.actors, this.flags); this.loaded = true; /* not when a saved game opens: his cart, raft or crate must be just where he left it, or he could be stranded */ this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.looking = null; this.front = null;
     this.atmos.setMap(this.map); if (id === "gl-garden" && !this.flags.glQanat) this.atmos.dry();
+    if (inRoom(id)) this.banner.text = ""; // the street's name stays outside
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
     else {
@@ -406,6 +407,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.ground.visible = false;
       this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
+      this.world.addChildAt(place.lit, this.world.getChildIndex(this.overlay));
       for (const d of place.depth) this.people.addChild(d.view);
       if (this.roomBox()) place.under.addChildAt(new Graphics().rect(-2000, -2000, 6000, 6000).fill(0x16110e), 0); // the dark of the rest of the house, as far as the screen goes
       { const b = this.roomBox(); if (b) place.carryWalls(b); }
@@ -555,6 +557,19 @@ export class ExploreScene implements Scene, StoryHost {
     const info = REGIONS[r]; if (!info) return;
     if (info.kind === "hidden" && !this.flags[`found.${r}`]) { this.flags[`found.${r}`] = true; this.drawFog(); this.showBanner(`You have found ${info.name}\n${info.biome}`); this.save("auto"); }
     else this.showBanner(`${info.name}\n${info.biome}`);
+  }
+
+  /** God Lee: the house Lee is standing in front of, by the name of the room behind its door (and whether it's a shop). */
+  private houseBy(fx: number, fy: number): { name: string; x: number; y: number } | null {
+    const id = this.map.file.id; if (!GODLEE || inRoom(id) || this.runner.busy || this.banner.text) return null;
+    let best: { name: string; x: number; y: number } | null = null, near = TILE * 1.9;
+    for (const st of this.story.steps) {
+      if (st.map !== id) continue; const g = st.do[0]; if (!g || !("goto" in g) || !inRoom(g.goto.map)) continue;
+      const d = Math.hypot(st.at[0] * TILE + 8 - fx, (st.at[1] + 1) * TILE + 4 - fy); if (d >= near) continue;
+      const shop = this.story.actors.some((a) => a.map === g.goto.map && (a as Actor & { trader?: boolean }).trader);
+      near = d; best = { name: (this.maps[g.goto.map]?.name ?? "") + (shop ? " (shop)" : ""), x: st.at[0] * TILE + 8, y: st.at[1] * TILE };
+    }
+    return best;
   }
 
   private showBanner(text: string): void { this.banner.text = text; this.bannerTime = 3.2; }
@@ -1506,6 +1521,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && this.toastLabel.text && this.toastLabel.visible) this.objBack.roundRect(ox - 2, this.toastLabel.y - 6, this.toastLabel.width + 20, this.toastLabel.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (GODLEE && this.wounds.text && this.wounds.visible) this.objBack.roundRect(ox - 2, this.wounds.y - 6, this.wounds.width + 20, this.wounds.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (GODLEE && this.menuButton.visible) this.objBack.roundRect(this.menuButton.x - 8, this.menuButton.y - 5, this.menuButton.width + 16, this.menuButton.height + 10, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    // place names too: pale letters can't be read on sand, snow or cloud
+    if (GODLEE) for (const l of [this.banner, this.placeLabel]) if (l.text) this.objBack.roundRect(l.x - l.width / 2 - 10, l.y - l.height * l.anchor.y - 6, l.width + 20, l.height + 12, 8).fill({ color: 0x120c08, alpha: 0.62 * l.alpha });
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
     const cx = ox + 18, cy = oy + 4 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
@@ -1992,6 +2009,8 @@ export class ExploreScene implements Scene, StoryHost {
         else { this.placeLabel.x = (near.pl.x * TILE + 8 - Math.round(cx)) * this.zoom; this.placeLabel.y = (near.pl.y * TILE - 2 - Math.round(cy)) * this.zoom; }
       }
     }
+    const house = this.houseBy(p.x + 6, p.y + 12);
+    if (house) { this.placeLabel.text = house.name; this.placeLabel.x = (house.x - Math.round(cx)) * this.zoom; this.placeLabel.y = (house.y - 27 - Math.round(cy)) * this.zoom; }
   }
 
   /** Draws the world in 3D when it is switched on (the default) and the browser can. Returns false to fall back to 2D. */
