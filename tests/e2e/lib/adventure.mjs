@@ -28,19 +28,21 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
     }
     return null;
   }, [x, y, beside]);
+  const legs = []; // the last few walks, told if he never gets there
   /** Holds a direction until Lee has passed the middle of that tile, is stopped, or something happens. */
   const leg = async (key, x, y, dx, dy) => {
     await page.keyboard.down(key);
     const what = await page.evaluate(([x, y, dx, dy]) => new Promise((done) => {
-      const l = window.__lull, s = l.scene(), map = s.map.file.id, g = l.game, pos = () => `${s.player.x},${s.player.y}`; let at = pos(), t = g.playSeconds;
+      const l = window.__lull, s = l.scene(), map = s.map.file.id, g = l.game, pos = () => `${s.player.x},${s.player.y}`; let at = pos(), t = g.playSeconds, still = 0, since = performance.now();
       const f = () => {
         if (s.map.file.id !== map || s.runner.busy || s.dialog.open || g.scenes.top !== s || s.fading) return done("happened");
-        if (s.glide) { t = g.playSeconds; return requestAnimationFrame(f); }
+        if (s.glide) { t = g.playSeconds; still = 0; since = performance.now(); return requestAnimationFrame(f); }
         if ((dx ? (s.player.x - (x * 16 + 2)) * dx : (s.player.y - (y * 16 - 2)) * dy) >= -0.5) return done("there");
-        if (pos() !== at) { at = pos(); t = g.playSeconds; } else if (g.playSeconds - t > 0.7) return done("stopped"); requestAnimationFrame(f);
+        if (pos() !== at) { at = pos(); t = g.playSeconds; still = 0; since = performance.now(); } else if (++still > 8 && g.playSeconds - t > 0.7 && performance.now() - since > 700) return done("stopped"); // on a slow machine a key can arrive a few frames late
+        requestAnimationFrame(f);
       }; requestAnimationFrame(f);
     }), [x, y, dx, dy]);
-    await page.keyboard.up(key); return what;
+    await page.keyboard.up(key); legs.push(`${key} to ${x},${y}: ${what} at ${await page.evaluate(() => { const p = window.__lull.scene().player; return `${p?.x.toFixed(1)},${p?.y.toFixed(1)}`; })}`); if (legs.length > 12) legs.shift(); return what;
   };
   /** Walks (at a run) to a tile, or beside it. Reads whatever comes up on the way and goes on. */
   const to = async (x, y, beside = false) => {
@@ -58,7 +60,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
       await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
       if (s.map !== map || s.top !== "explore" || s.choosing) { if (s.map !== map) await ready(); return s; }
     }
-    fail(`${map}: never got to ${x},${y}; ${JSON.stringify(await page.evaluate(() => { const s = window.__lull.scene(); return [s.player.x, s.player.y, s.feetTile()]; }))} by ${JSON.stringify(await route(x, y, beside))}`); throw new Error("never got there");
+    fail(`${map}: never got to ${x},${y}; ${JSON.stringify(await page.evaluate(() => { const s = window.__lull.scene(); return [s.player.x, s.player.y, s.feetTile()]; }))} by ${JSON.stringify(await route(x, y, beside))}; last walks: ${legs.join(" | ")}`); throw new Error("never got there");
   };
   const actor = (name) => page.evaluate((id) => { const a = window.__lull.scene().shown.find((s) => s.a.id === id)?.a; return a && [a.x, a.y]; }, name[0] === "=" ? name.slice(1) : `${id}-${name}`); // "=hb-salt": somebody who isn't this place's own
   /** Turns to face a tile next to Lee. */
