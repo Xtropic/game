@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { TRACKS, TRACK_NAMES, audio, foeTheme, newsSound, placeTheme, resolveTrack, sfx, trackFor } from "../../src/audio/music";
+import { TRACKS, TRACK_NAMES, audio, foeTheme, menuSound, newsSound, placeTheme, resolveTrack, sfx, trackFor } from "../../src/audio/music";
 import godlee from "../../data/godlee/story.json";
 
 describe("God Lee's score", () => {
@@ -64,6 +64,13 @@ describe("God Lee's score", () => {
     for (const [name, tr] of Object.entries(TRACKS)) { if (name.endsWith("-soft")) continue; line = ""; for (let n = 0; n < 128; n++) tr.play(n, n, null as unknown as AudioNode, 1); if (heard.has(line)) same.push(`${name} = ${heard.get(line)}`); heard.set(line, name); }
     spy.mockRestore(); vi.restoreAllMocks();
     expect(same).toEqual([]);
+  });
+  it("a menu answers every press, and never twice", () => {
+    const rang: string[] = [], press = (k: string) => ({ wasPressed: (a: string) => a === k });
+    for (const k of ["choose", "bump"] as const) vi.spyOn(sfx, k).mockImplementation(() => { rang.push(k); });
+    menuSound(true, audio.asked, press("down")); menuSound(true, audio.asked, press("confirm")); menuSound(true, audio.asked, press("cancel"));
+    menuSound(true, audio.asked, press("none")); menuSound(false, audio.asked, press("down")); menuSound(true, audio.asked - 1, press("down"));
+    expect(rang).toEqual(["bump", "choose", "bump"]); vi.restoreAllMocks();
   });
   it("a line of news makes the right sound, and dull news makes none", () => {
     const rang: string[] = [];

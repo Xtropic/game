@@ -12,7 +12,7 @@ import { MAPS, STORY } from "./world/content";
 import { bakeWorld } from "./art/worldTiles";
 import { WorldMap } from "./world/map";
 import { fromOldWorld } from "./world/oldWorld";
-import { TRACK_NAMES, attachSound, audio, sfx } from "./audio/music";
+import { TRACK_NAMES, attachSound, audio, menuSound, sfx } from "./audio/music";
 import { settings, type Settings } from "./core/settings";
 import { TouchControls } from "./core/touch";
 import { device } from "./core/device";
@@ -59,6 +59,11 @@ async function boot(): Promise<void> {
   if (TouchControls.wanted() || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
   // sound: starts on the first press; N switches music, effects and voices on and off together
   attachSound(window); game.pads.onPress.push(() => audio.start());
+  if (GODLEE) audio.start(); // straight away where the browser allows it (a new game loads the page afresh, and its first scene has music); otherwise the first press wakes it
+  // every menu answers every press
+  const menuUp = (): boolean => { const t = game.scenes.top; return t === scene ? scene.panelUp : t instanceof BattleScene ? t.mode === "menu" || t.mode === "target" || t.mode === "over" : t instanceof TitleScene || t instanceof DuelScene; };
+  let wasUp = false, asked = 0;
+  if (GODLEE) { game.beforeStep = () => { wasUp = menuUp(); asked = audio.asked; }; game.afterStep = () => menuSound(wasUp, asked, game.input); }
   document.addEventListener("visibilitychange", () => { if (document.hidden) game.voices.stop(); });
   game.voices.muted = !audio.on;
   // settings from the menu: levels, voices, always run

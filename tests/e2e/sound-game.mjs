@@ -53,6 +53,11 @@ try {
   await listen(); await page.evaluate(() => { window.oscs = 0; }); await press("ArrowDown"); if (!(await page.evaluate(() => window.oscs))) fail("moving in a choice is silent"); else ok("moving in a choice makes a sound");
   await press("Enter"); await wait(200); if (!(await heard("bell")).length) fail("picking in a choice is silent"); else ok("picking makes a sound"); await settle();
 
+  // menus: every move and every way out is heard
+  const tok = async (k, what) => { const n = await page.evaluate(() => window.__lull.sound.asked); await press(k); await wait(150); if ((await page.evaluate(() => window.__lull.sound.asked)) === n) fail(`${what}: silent`); else ok(`${what}: heard`); };
+  await press("Escape"); await wait(300); for (const [k, w] of [["ArrowRight", "the menu's next page"], ["ArrowDown", "into the page"], ["ArrowDown", "down the page"], ["Escape", "leaving the menu"]]) await tok(k, w); await settle(); if (await page.evaluate(() => window.__lull.scene().panelUp)) await press("Escape");
+  await listen();
+
   // a scene asks for a feeling, then hands the place its theme back
   await page.evaluate(() => { window.__lull.game.flags.scene = "sad"; }); await wait(700); if ((await cur()) !== "gl-sad") fail(`a sad scene plays ${await cur()}`);
   await page.evaluate(() => { window.__lull.game.flags.scene = ""; }); await wait(700); if ((await cur()) !== "gl-puddlebrook") fail(`after the scene: ${await cur()}`); else ok("a scene's feeling plays, then the place's theme returns");
@@ -60,6 +65,7 @@ try {
   // a fight and back
   await page.evaluate(() => window.__lull.startBattle("gl-crabs")); await wait(900);
   if ((await cur()) !== "gl-bandits") fail(`the crabs fight plays ${await cur()}`); else ok("a scrap plays the scrap theme");
+  await page.waitForFunction(() => window.__lull.battle()?.mode === "menu", null, { timeout: 60000 }); await tok("ArrowDown", "moving in the fight's list");
   await page.evaluate(() => { const b = window.__lull.battle(); b.autoBattle = true; b.autoTiming = true; for (const u of b.s.units) if (u.side === "foe") u.hp = 1; }); await listen();
   let over = false; for (let i = 0; i < 300 && !over; i++) { over = await page.evaluate(() => (window.__lull.battle()?.mode ?? "over") === "over"); if (!over) { await page.keyboard.press("Enter"); await wait(150); } }
   if (!over) fail(`the fight never ended: ${await page.evaluate(() => JSON.stringify([window.__lull.scene()?.constructor.name, window.__lull.battle()?.debug()]).slice(0, 900))}`); await wait(700);

@@ -16,7 +16,12 @@ class Engine {
   ctx: AudioContext | null = null;
   private master!: GainNode;
   private verb!: ConvolverNode;
-  sfxBus!: GainNode;
+  private effects!: GainNode;
+  /** How often an effect has been asked for: menuSound (below) only speaks up when nothing else has. */
+  asked = 0;
+  /** Where every effect goes. */
+  get sfxBus(): GainNode { this.asked++; return this.effects; }
+  set sfxBus(g: GainNode) { this.effects = g; }
   private noise!: AudioBuffer;
   private bus: GainNode | null = null;
   /** All music goes through this: it dips under a voice or a fanfare and comes back, whatever track is playing. */
@@ -988,6 +993,12 @@ export function trackFor(map: string, music: string | undefined, sceneMood?: str
 }
 
 /** Starts sound on the first press, and lets N switch it on and off. */
+/** Every menu answers a press: a bell to choose, a small tok to move or go back, unless the menu made a sound of its own.
+ *  Call after each step with whether a menu is up and what was asked for before the step. */
+export function menuSound(up: boolean, asked: number, inp: { wasPressed(a: "up" | "down" | "left" | "right" | "confirm" | "cancel"): boolean }): void {
+  if (!up || audio.asked !== asked) return;
+  if (inp.wasPressed("confirm")) sfx.choose(); else if ((["up", "down", "left", "right", "cancel"] as const).some((k) => inp.wasPressed(k))) sfx.bump();
+}
 export function attachSound(target: Window): void {
   const wake = (): void => audio.start();
   target.addEventListener("keydown", (e) => { wake(); if (e.code === "KeyN" && !e.repeat) audio.setOn(!audio.on); });

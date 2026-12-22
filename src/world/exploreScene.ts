@@ -445,6 +445,8 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   private rungFor: string | null = null;
+  /** A menu, shop, ledger, ring or list has the buttons, not Lee's feet. */
+  get panelUp(): boolean { return [this.menu, this.base, this.shop, this.ring, this.company, this.notes, this.namer].some((p) => p.open); }
   /** Re-reads what has changed on this map (a rising tide, an opened gate). If the ground went from under Lee, he
    *  steps to the nearest dry tile, so nothing can ever trap him. */
   private restate(): void {
