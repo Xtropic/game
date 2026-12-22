@@ -69,14 +69,15 @@ function paint(map: WorldMap, wet: Set<number>, look: string, lines: number): { 
   const rock = at((x, y) => { const k = map.baseAt(x, y); return k === null || ROCK.has(k) ? 1 : 0; });
   const full = at((x, y) => { const k = map.baseAt(x, y); return k === null || ROCK.has(k) || WET.has(k) || wet.has(y * W + x) ? 1 : 0; });
   const far = at((x, y) => { let n = 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const X = x + a, Y = y + b; n += X < 0 || Y < 0 || X >= W || Y >= H || full[(Y + 3) * (W + 6) + X + 3] ? 1 : 0; } return n / 25; });
+  const still = at((x, y) => { const k = map.baseAt(x, y); return k !== null && WET.has(k) && !wet.has(y * W + x) ? 1 : 0; }); // water in the painting already: this only runs up to it
   const get = (g: Float32Array, u: number, v: number) => { const x = Math.floor(u), y = Math.floor(v), a = u - x, b = v - y, i = (y + 3) * (W + 6) + x + 3; return (g[i] * (1 - a) + g[i + 1] * a) * (1 - b) + (g[i + W + 6] * (1 - a) + g[i + W + 7] * a) * b; };
   const c = document.createElement("canvas"); c.width = (x1 - x0 + 1) * R; c.height = (y1 - y0 + 1) * R; const g = c.getContext("2d")!, im = g.createImageData(c.width, c.height), rgb = L.lines.split(",").map(Number);
   for (let py = 0; py < c.height; py++) for (let px = 0; px < c.width; px++) {
     const x = x0 + (px + 0.5) / R, y = y0 + (py + 0.5) / R, u = x - 0.5, v = y - 0.5; // tile centres sit on whole numbers
     if (u < -2 || v < -2 || u > W || v > H) continue;
     const wob = wobble(x, y), wall = get(rock, u, v) + wob - 0.5, w = get(full, u, v) + wob - 0.5; // inside the walls, and inside the water
-    if (w <= 0 || wall > 0.06) continue;
-    const i = (py * c.width + px) * 4, soft = look === "dark" ? Math.min(1, w * 3) : Math.min(1, w * 16) * Math.min(1, (0.06 - wall) * 14);
+    const pool = get(still, u, v); if (w <= 0 || wall > 0.06 || pool > 0.95) continue;
+    const i = (py * c.width + px) * 4, soft = look === "dark" ? Math.min(1, w * 3) : Math.min(1, w * 16) * Math.min(1, (0.06 - wall) * 14) * (1 - pool);
     const q = Math.sin(x * 2.3 + 1.7 * Math.sin(y * 1.9 + lines * 2)) + Math.sin(y * 2.9 + 1.5 * Math.sin(x * 1.7 - lines * 2.6) + lines), line = L.lines ? Math.max(0, 1 - Math.abs(q) * 5.5) : 0;
     if (lines) { im.data[i] = rgb[0]; im.data[i + 1] = rgb[1]; im.data[i + 2] = rgb[2]; im.data[i + 3] = 255 * line * 0.5 * soft; continue; } // the second set of lines, on its own, fades in and out over the first
     const d = Math.max(0, Math.min(1, (get(far, u, v) - 0.55) / 0.45)), foam = L.lines ? Math.max(0, 1 - w / 0.07) : 0, m = (k: 0 | 1 | 2) => { const base = L.near[k] + (L.deep[k] - L.near[k]) * d; const lit = base + (rgb[k] - base) * line * 0.34 || base; return lit + (L.edge[k] - lit) * foam * 0.85; };

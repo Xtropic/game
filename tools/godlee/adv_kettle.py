@@ -278,4 +278,4 @@ def build(A):
     A.goal(F("done"), quiet=[F("clinker"), F("dial"), F("seen")], first={"stage": "g51", "glStar": True, "glKind": True, "chair.nan": True})
 
 
-JOIN = [dict(mid=BB, ways=[], stairs=[(29, .2, 31, 5.0)], things=[("made/lantern", 27.9, 5.4, 1), ("made/lantern", 31.1, 5.4, 1)])]
+JOIN = [dict(mid=BB, ways=[], stairs=[(29, .2, 31, 5.0)], things=[("made/lantern", 26.9, 5.4, 1), ("made/lantern", 31.1, 5.4, 1)])]
