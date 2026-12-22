@@ -29,3 +29,6 @@ export const centre = async (page, map) => {
   }
   return true;
 };
+
+/** What is going on when Lee can't get somewhere: what is on top of the map, and what the game thinks he is doing. */
+export const stuckOn = (page) => page.evaluate(() => { const g = window.__lull.game, s = window.__lull.scene(), e = window.__lull.explore(); return JSON.stringify({ top: g.scenes.top.id, tile: s.feetTile(), off: [s.player.x - s.feetTile()[0] * 16 - 2, s.player.y - s.feetTile()[1] * 16 + 2].map(Math.round), axis: g.input.axis(), settle: s.settle, lit: s.world.renderable, busy: e.busy, dialog: e.dialog, fading: e.fading, joining: e.joining, glide: !!s.glide, pages: ["menu", "base", "shop", "ring", "namer", "notes", "company"].filter((k) => s[k]?.open), nothing: s.pageWait ? "waiting for a page" : "" }); });

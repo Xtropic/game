@@ -4,7 +4,7 @@
 // (run the districts side by side; each keeps its own log). FULL=1 also walks up to every person and find on each map it tours and says how long that takes.
 // WALK=<name> plays city-<name>.mjs instead, for a place with more than one walk.
 // Screens to test-results/city-*.jpg.
-import { centre, stride } from "./lib/steps.mjs";
+import { centre, stride, stuckOn } from "./lib/steps.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -60,7 +60,7 @@ try {
       }
       await page.keyboard.up("Shift"); const at = await page.evaluate(() => window.__lull.scene().feetTile()); if (at[0] === p.at(-1)[0] && at[1] === p.at(-1)[1]) return true;
     }
-    fail(`${map}: never got to ${x},${y}`); return false;
+    fail(`${map}: never got to ${x},${y}: ${await stuckOn(page)}`); return false;
   };
   /** Goes through a gate or door and says where Lee ends up. */
   const through = async (x, y, to, name) => { await walk(x, y); for (let i = 0; i < 40 && (await ex()).map !== to; i++) await page.waitForTimeout(150); const d = await read(); if (d.map !== to) fail(`${name}: Lee is at ${d.map}, not ${to}`); else ok(name); await painted(); };
