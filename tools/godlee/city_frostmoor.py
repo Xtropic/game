@@ -18,7 +18,7 @@ FOLK = {k.replace("_", "-"): v for k, v in dict(  # everyone dressed for the col
     fm_batu=dict(of="rc-yangchen", hue=170, skin=140, battle=True), fm_nomin=dict(of="rc-solongo", hue=-25, light=.9), fm_tsend=dict(of="rc-saran", hue=0, light=.95, flip=1), fm_cook=dict(of="oyun", hue=-25),
     fm_sukh=dict(of="pasang", hue=0, light=.9), fm_singer=dict(of="rc-yangchen", hue=110, skin=140, h=1.95), fm_carver=dict(of="rc-yangchen", hue=-30, h=1.85), fm_granny1=dict(of="oyun", hue=150, skin=140), fm_granny2=dict(of="oyun", hue=255, skin=140),
     fm_woman1=dict(of="rc-haldis", hue=0), fm_woman2=dict(of="rc-solongo", hue=-60, h=1.8), fm_felter=dict(of="oyun", hue=60, skin=140), fm_trader=dict(of="pasang", hue=-40, skin=140), fm_lama=dict(of="rc-lungten", hue=0),
-    fm_eagler1=dict(of="pasang", hue=25, light=.9), fm_eagler2=dict(of="rc-eagler", hue=-15, light=.9), fm_herder1=dict(of="rc-yangchen", hue=0, h=1.85), fm_herder2=dict(of="pasang", hue=15, light=.8), fm_horse=dict(of="rc-yangchen", hue=20, light=.85, h=1.9),
+    fm_eagler1=dict(of="pasang", hue=25, light=.9), fm_eagler2=dict(of="rc-eagler", hue=-15, light=.9), fm_herder1=dict(of="rc-saran", hue=25, light=.9), fm_herder2=dict(of="pasang", hue=15, light=.8), fm_horse=dict(of="rc-yangchen", hue=20, light=.85, h=1.9),
     fm_kid1=dict(of="rc-yangchen", hue=-15, h=1.2), fm_kid2=dict(of="rc-yangchen", hue=-60, h=1.25), fm_kid3=dict(of="rc-flick", hue=-20, h=1.2), fm_kid4=dict(of="rc-beachkid", hue=20, h=1.25), fm_boy=dict(of="rc-yangchen", hue=60, h=1.5),
     fm_odval=dict(of="rc-saran", hue=0, light=1.15), fm_sled=dict(of="rc-haldis", hue=25), fm_aslak=dict(of="pasang", hue=-25, light=1.05),
     fm_yak=dict(of="cs-yak", hue=-5, light=.75, head=0, h=1.6), fm_yak2=dict(of="cs-yak", hue=0, light=.5, head=0, h=1.65), fm_yak3=dict(of="cs-yak", hue=8, light=1.3, head=0, h=1.5), fm_calf=dict(of="cs-yak", hue=8, light=1.25, head=0, h=.8), fm_goat=dict(of="cs-goat", h=1.1), fm_goat2=dict(of="cs-goat", tint="6e4c34", light=.7, head=0, h=1.0), fm_chest=dict(of="cs-chest")).items()}
@@ -325,12 +325,12 @@ def games(C):
     a = next(a for a in C.actors if a["id"] == "frostmoor-ice")
     a["talk"] = [*a["talk"], choose("Have a slide?", opt("Wheeeeee!", [{"sfx": "squeal"}, G["goto"](MK, 7, 16, "left"), *N("*WHEEEEEEEEEE! Past the pots! Past the tea! Past a very surprised lady!", "*Lee stops. Charlee doesn't. Charlee goes past, sitting down, going round and round, looking delighted.")]), opt("Not now", []))]
     # the ankle bones: remember what she threw
-    a = next(a for a in C.actors if a["id"] == "frostmoor-bones"); L = lambda *t: C.lines(a["id"], list(t)); S = G["S"]; oops = L("Ha! No. Look harder. Again!")
+    a = next(a for a in C.actors if a["id"] == "frostmoor-bones"); L = lambda *t: C.lines(a["id"], list(t)); S = G["S"]; oops = L("Ha! No. You blinked."); again = lambda i: [choose("Another go?", opt("Yes!", [run(f"fmBones{i}")]), opt("Not now", []))]
     rounds = [("An easy one, to start.", "*She throws two bones. HORSE, then CAMEL.", "\"What was the FIRST one?\"", ["Horse", "Camel", "Goat"]), ("Not bad. Now three.", "*Click, click, click. GOAT, then SHEEP, then HORSE.", "\"What was in the MIDDLE?\"", ["Sheep", "Goat", "Horse"]),
               ("Hmm! Now a hard one. Watch my hands.", "*Four bones. CAMEL, GOAT, HORSE, GOAT. Then she sweeps ONE of them into her sleeve. Now there's a camel, a horse and a goat.", "\"Which one did I take?\"", ["Goat", "Sheep", "Camel"])]
     for i, (say, throw, q, os_) in enumerate(rounds, 1):
         win = [run(f"fmBones{i + 1}")] if i < 3 else L("...Well, I'll be jiggered. Thirty years, and I've been beaten by a boy with a dog.") + [iff({"flag": "fm.bones"}, L("Best of three hundred?"), L("Take this one. It's my second-luckiest. It always lands on horse. Nearly.") + [sett(**{"fm.bones": True}), *C.gives("gl-anklebone")])]
-        o = [opt(os_[0], win), opt(os_[1], oops + [run(f"fmBones{i}")]), opt(os_[2], oops + [run(f"fmBones{i}")])]; S[f"fmBones{i}"] = L(say) + N(throw) + [choose(q, *(o[i % 3:] + o[:i % 3]))]
+        o = [opt(os_[0], win), opt(os_[1], oops + again(i)), opt(os_[2], oops + again(i))]; S[f"fmBones{i}"] = L(say) + N(throw) + [choose(q, *(o[i % 3:] + o[:i % 3]))]
     a["talk"] = [*a["talk"], choose("Play the bones with Granny Tsetseg?", opt("Let's play!", [run("fmBones1")]), opt("Not now", []))]
     # out of doors at g67 even the lake can wait
     st = next(x for x in C.steps if x["map"] == FM and x["at"] == [0, 12]); st["do"] = [iff({"stage": "g67"}, N("*The lake can wait. Lee's place is by the fire tonight."), st["do"])]

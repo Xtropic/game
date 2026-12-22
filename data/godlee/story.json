@@ -418,24 +418,24 @@
   "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
   "g109": "Something is happening in the old quarry.",
   "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
-  "g50@gl-eg-ashfell": "Back to the old valley (east gate). Hear both chiefs: Grimma (west) and Bolli (east).",
-  "g51@gl-eg-ashfell": "Back to the old valley (east gate). Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-  "g52@gl-eg-ashfell": "Back to the old valley (east gate). Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-  "g53@gl-eg-ashfell": "Back to the old valley (east gate). The debate: the Speaking Rock (north).",
-  "g54@gl-eg-ashfell": "Back to the old valley (east gate). The great spring has gone cold. Find out why: the lava field (north-east).",
-  "g55@gl-eg-ashfell": "Back to the old valley (east gate). Something is glinting in the cooling lava.",
-  "g50@gl-eg-steamrift": "Back to the old valley (west gate). Hear both chiefs: Grimma (west) and Bolli (east).",
-  "g51@gl-eg-steamrift": "Back to the old valley (west gate). Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-  "g52@gl-eg-steamrift": "Back to the old valley (west gate). Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-  "g53@gl-eg-steamrift": "Back to the old valley (west gate). The debate: the Speaking Rock (north).",
-  "g54@gl-eg-steamrift": "Back to the old valley (west gate). The great spring has gone cold. Find out why: the lava field (north-east).",
-  "g55@gl-eg-steamrift": "Back to the old valley (west gate). Something is glinting in the cooling lava.",
-  "g50@gl-eg-tube": "Hear both chiefs: Grimma (west) and Bolli (east).",
-  "g51@gl-eg-tube": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-  "g52@gl-eg-tube": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
-  "g53@gl-eg-tube": "The debate: the Speaking Rock (north).",
-  "g54@gl-eg-tube": "The great spring has gone cold. Find out why: the lava field (north-east).",
-  "g55@gl-eg-tube": "Something is glinting in the cooling lava.",
+  "g50@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
+  "g51@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
+  "g52@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
+  "g53@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
+  "g54@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
+  "g55@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
+  "g50@gl-eg-steamrift": "The story goes on back in the old valley. Take the west gate.",
+  "g51@gl-eg-steamrift": "The story goes on back in the old valley. Take the west gate.",
+  "g52@gl-eg-steamrift": "The story goes on back in the old valley. Take the west gate.",
+  "g53@gl-eg-steamrift": "The story goes on back in the old valley. Take the west gate.",
+  "g54@gl-eg-steamrift": "The story goes on back in the old valley. Take the west gate.",
+  "g55@gl-eg-steamrift": "The story goes on back in the old valley. Take the west gate.",
+  "g50@gl-eg-tube": "The story goes on back in the old valley.",
+  "g51@gl-eg-tube": "The story goes on back in the old valley.",
+  "g52@gl-eg-tube": "The story goes on back in the old valley.",
+  "g53@gl-eg-tube": "The story goes on back in the old valley.",
+  "g54@gl-eg-tube": "The story goes on back in the old valley.",
+  "g55@gl-eg-tube": "The story goes on back in the old valley.",
   "g64?glOyun": "Which way did the blizzard blow? Look at the ger doors in Oyun's camp."
  },
  "goals": {
@@ -51795,10 +51795,24 @@
       "do": [
        {
         "say": "frostmoor-bones",
-        "text": "\"Ha! No. Look harder. Again!\""
+        "text": "\"Ha! No. You blinked.\""
        },
        {
-        "run": "fmBones1"
+        "choose": "Another go?",
+        "options": [
+         {
+          "label": "Yes!",
+          "do": [
+           {
+            "run": "fmBones1"
+           }
+          ]
+         },
+         {
+          "label": "Not now",
+          "do": []
+         }
+        ]
        }
       ]
      },
@@ -51807,10 +51821,24 @@
       "do": [
        {
         "say": "frostmoor-bones",
-        "text": "\"Ha! No. Look harder. Again!\""
+        "text": "\"Ha! No. You blinked.\""
        },
        {
-        "run": "fmBones1"
+        "choose": "Another go?",
+        "options": [
+         {
+          "label": "Yes!",
+          "do": [
+           {
+            "run": "fmBones1"
+           }
+          ]
+         },
+         {
+          "label": "Not now",
+          "do": []
+         }
+        ]
        }
       ]
      },
@@ -51842,10 +51870,24 @@
       "do": [
        {
         "say": "frostmoor-bones",
-        "text": "\"Ha! No. Look harder. Again!\""
+        "text": "\"Ha! No. You blinked.\""
        },
        {
-        "run": "fmBones2"
+        "choose": "Another go?",
+        "options": [
+         {
+          "label": "Yes!",
+          "do": [
+           {
+            "run": "fmBones2"
+           }
+          ]
+         },
+         {
+          "label": "Not now",
+          "do": []
+         }
+        ]
        }
       ]
      },
@@ -51862,10 +51904,24 @@
       "do": [
        {
         "say": "frostmoor-bones",
-        "text": "\"Ha! No. Look harder. Again!\""
+        "text": "\"Ha! No. You blinked.\""
        },
        {
-        "run": "fmBones2"
+        "choose": "Another go?",
+        "options": [
+         {
+          "label": "Yes!",
+          "do": [
+           {
+            "run": "fmBones2"
+           }
+          ]
+         },
+         {
+          "label": "Not now",
+          "do": []
+         }
+        ]
        }
       ]
      }
@@ -51928,10 +51984,24 @@
       "do": [
        {
         "say": "frostmoor-bones",
-        "text": "\"Ha! No. Look harder. Again!\""
+        "text": "\"Ha! No. You blinked.\""
        },
        {
-        "run": "fmBones3"
+        "choose": "Another go?",
+        "options": [
+         {
+          "label": "Yes!",
+          "do": [
+           {
+            "run": "fmBones3"
+           }
+          ]
+         },
+         {
+          "label": "Not now",
+          "do": []
+         }
+        ]
        }
       ]
      },
@@ -51940,10 +52010,24 @@
       "do": [
        {
         "say": "frostmoor-bones",
-        "text": "\"Ha! No. Look harder. Again!\""
+        "text": "\"Ha! No. You blinked.\""
        },
        {
-        "run": "fmBones3"
+        "choose": "Another go?",
+        "options": [
+         {
+          "label": "Yes!",
+          "do": [
+           {
+            "run": "fmBones3"
+           }
+          ]
+         },
+         {
+          "label": "Not now",
+          "do": []
+         }
+        ]
        }
       ]
      }

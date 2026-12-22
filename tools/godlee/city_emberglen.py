@@ -396,4 +396,4 @@ def guide(C):
     O, goals = C.G["objectives"], C.G["goals"]
     for m, gate, side in ((AF, [46, 16], "east"), (SR, [0, 15], "west"), (TU, [1, 8], "")):
         for st in ("g50", "g51", "g52", "g53", "g54", "g55"):
-            goals.setdefault(st, {})[m] = gate; O[f"{st}@{m}"] = f"Back to the old valley ({side} gate). " + O[st] if m != TU else O[st]
+            goals.setdefault(st, {})[m] = gate; O[f"{st}@{m}"] = f"The story goes on back in the old valley. Take the {side} gate." if m != TU else "The story goes on back in the old valley."
