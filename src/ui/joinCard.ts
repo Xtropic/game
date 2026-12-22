@@ -213,17 +213,17 @@ export class CompanyPanel {
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
     if (!this.open || !this.shown) return;
     const { members, w, h } = this.shown;
-    const W = Math.min(720, w - 32), rowH = 64, cols = W > 560 ? 2 : 1, colW = W / cols;
+    const W = Math.min(840, w - 32), rowH = 74, cols = W > 560 ? 2 : 1, colW = W / cols;
     const rows = Math.ceil(members.length / cols), H = Math.min(h - 40, 70 + rows * rowH + 30);
     const x0 = (w - W) / 2, y0 = Math.max(20, (h - H) / 2);
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0x000000, alpha: 0.55 }); dim.eventMode = "static"; dim.on("pointertap", () => this.onTap?.());
     this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: 0x14100c, alpha: 0.96 }).roundRect(x0, y0, W, H, 10).stroke({ color: 0xe0c070, width: 2 }));
     const title = new Text({ text: GODLEE ? "Lee and his friends" : "Your company", style: serif(24, "#fff4dc", true) }); title.x = x0 + 20; title.y = y0 + 14; this.view.addChild(title);
-    const hint = new Text({ text: device.taps ? (members.length ? "Tap to close" : "Nobody has joined yet. Tap to close") : members.length ? `${keyFor("company")} or ${keyFor("cancel")} to close` : `Nobody has joined yet. ${keyFor("company")} or ${keyFor("cancel")} to close`, style: serif(13, "#a89a80") }); hint.x = x0 + W - hint.width - 20; hint.y = y0 + 22; this.view.addChild(hint);
+    const hint = new Text({ text: device.taps ? (members.length ? "Tap to close" : "Nobody has joined yet. Tap to close") : members.length ? `${keyFor("company")} or ${keyFor("cancel")} to close` : `Nobody has joined yet. ${keyFor("company")} or ${keyFor("cancel")} to close`, style: serif(16, "#a89a80") }); hint.x = x0 + W - hint.width - 20; hint.y = y0 + 22; this.view.addChild(hint);
     this.rowsAll = rows; this.perPage = Math.max(1, Math.floor((H - 60) / rowH));
     if (rows > this.perPage) {
-      const more = new Text({ text: `${this.first > 0 ? "▲ " : ""}${members.length} in all${this.first + this.perPage < rows ? " ▼" : ""}${device.taps ? "" : `  ·  ${kb("Up / Down")} for more`}`, style: serif(13, "#c8b890") });
+      const more = new Text({ text: `${this.first > 0 ? "▲ " : ""}${members.length} in all${this.first + this.perPage < rows ? " ▼" : ""}${device.taps ? "" : `  ·  ${kb("Up / Down")} for more`}`, style: serif(16, "#c8b890") });
       more.x = x0 + W - more.width - 16; more.y = y0 + H - 22; this.view.addChild(more);
     }
     members.forEach((m, i) => {
@@ -232,7 +232,7 @@ export class CompanyPanel {
       if (cy + rowH > y0 + H) return;
       const pic = portrait(m, 54); pic.x = cx; pic.y = cy;
       const name = new Text({ text: m.name + (m.kith && !GODLEE ? "  (kith)" : ""), style: serif(17, "#fff4dc", true) }); name.x = cx + 64; name.y = cy + 4;
-      const what = new Text({ text: m.what, style: { ...serif(13, "#d8ccb4"), wordWrap: true, wordWrapWidth: colW - 90 } }); what.x = cx + 64; what.y = cy + 27;
+      const what = new Text({ text: m.what.replace(/ Joins the lighthouse!.*/s, ""), style: { ...serif(16, "#d8ccb4"), wordWrap: true, wordWrapWidth: colW - 90 } }); what.x = cx + 64; what.y = cy + 27;
       this.view.addChild(pic, new Graphics().rect(cx, cy, 54, 54).stroke({ color: 0xe0c070, width: 1 }), name, what);
     });
   }

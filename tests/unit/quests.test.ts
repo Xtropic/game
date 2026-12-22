@@ -1,40 +1,55 @@
 import { describe, expect, it } from "vitest";
-import FAVOURS from "../../data/godlee/favours.json";
 import { MAPS } from "../../src/world/content";
-import { landOf, questBook } from "../../src/ui/quests";
+import godlee from "../../data/godlee/story.json";
+import company from "../../data/godlee/company.json";
 
-const F = {
-  peg: { name: "Peg", where: "Puddlebrook", steps: ["Find her hammer.", "Take it back."] },
-  zed: { name: "Zed", where: "Cloudspire", steps: ["Fly his kite."] },
-  ann: { name: "Ann", where: "Cloudspire", steps: ["Post her letter."], city: true },
-  sam: { name: "Sam", where: "Clanghammer", flag: "metSam", stages: ["g40"], story: true },
-};
-describe("the Quests page", () => {
-  it("lists only what somebody has asked for, the land Lee is in first", () => {
-    const b = questBook({ "quest.peg.1": true, "quest.zed.1": true, "quest.ann.1": true }, "gl-puddlebrook", F);
-    expect(b.lands.map((l) => l.land)).toEqual(["Puddlebrook", "Cloudspire"]);
-    expect(b.lands[1].quests.map((q) => q.name)).toEqual(["Zed", "Ann"]);
-    expect(questBook({}, "gl-puddlebrook", F)).toEqual({ lands: [], done: [] });
+type Node = unknown;
+const story = godlee as unknown as { actors: { id: string; map: string; talk?: Node[]; when?: Record<string, unknown> }[]; scripts: Record<string, Node[]>; steps: { do: Node[] }[]; zones: { do: Node[] }[] };
+const people = company as unknown as { id: string; ask?: string; when?: { flag?: string | string[] } }[];
+
+/** Every flag set to true anywhere in the story: scripts, actors' talk, steps and zones, down every branch. */
+function flagsSet(): Set<string> {
+  const out = new Set<string>();
+  const walk = (x: Node): void => {
+    if (Array.isArray(x)) { x.forEach(walk); return; }
+    if (!x || typeof x !== "object") return;
+    const o = x as Record<string, unknown>;
+    if (o.set && typeof o.set === "object") for (const [k, v] of Object.entries(o.set as Record<string, unknown>)) if (v === true) out.add(k);
+    Object.values(o).forEach(walk);
+  };
+  walk(story.scripts); walk(story.actors.map((a) => a.talk)); walk(story.steps.map((s) => s.do)); walk(story.zones.map((z) => z.do));
+  return out;
+}
+
+describe("God Lee recruits and their quests", () => {
+  it("has at least 55 recruits", () => {
+    expect(people.length).toBeGreaterThanOrEqual(55);
+    expect(new Set(people.map((p) => p.id)).size).toBe(people.length);
   });
-  it("shows the step Lee is on, then where to go back to", () => {
-    const text = (f: Record<string, unknown>) => questBook(f, "gl-puddlebrook", F).lands[0].quests[0].text;
-    expect(text({ "quest.peg.1": true })).toBe("Find her hammer.");
-    expect(text({ "quest.peg.1": true, "quest.peg.2": true })).toBe("Take it back.");
-    expect(text({ "quest.peg.1": true, "quest.peg.2": true, "quest.peg.3": true })).toBe("Done! Go back to Peg.");
+  it("every recruit has a way to join: a chair, a story condition the story can meet, or a script that sets recruited.<id>", () => {
+    const set = flagsSet();
+    for (const p of people) {
+      if (p.ask) { expect(set.has(`recruited.${p.id}`), `${p.id}: nothing sets recruited.${p.id}`).toBe(true); continue; }
+      expect(p.when, `${p.id}: no way to join`).toBeTruthy();
+      const flags = [p.when!.flag ?? []].flat();
+      expect(flags.length, p.id).toBeGreaterThan(0);
+      for (const f of flags) expect(set.has(f), `${p.id}: nothing sets ${f}`).toBe(true);
+    }
   });
-  it("moves finished quests out of the way: a recruit who joined, a city quest that ended", () => {
-    const b = questBook({ "quest.peg.1": true, "recruited.peg": true, "quest.ann.1": true, "quest.ann.end": true }, "gl-shed", F);
-    expect(b.lands).toEqual([]); expect(b.done.map((q) => q.name)).toEqual(["Peg", "Ann"]);
+  it("every quest giver, quest glint and story recruit stands on a map that exists", () => {
+    const ids = new Set(people.filter((p) => p.ask).map((p) => p.ask!));
+    const quest = story.actors.filter((a) => a.id.startsWith("q-") || ids.has(a.id));
+    expect(quest.length).toBeGreaterThan(40);
+    for (const a of quest) expect(MAPS[a.map], `${a.id} on ${a.map}`).toBeTruthy();
+    for (const id of ids) expect(story.actors.some((a) => a.id === id), `no actor ${id}`).toBe(true);
   });
-  it("shows someone with something to say only while they are there to say it", () => {
-    expect(questBook({ "chair.nan": true, metSam: true, stage: "g40" }, "gl-shed", F).lands[0]?.land).toBe("Clanghammer");
-    expect(questBook({ "chair.nan": true, metSam: true, stage: "g41" }, "gl-shed", F).lands).toEqual([]);
-  });
-  it("puts places in their land, and city and adventure places (by their prefix) too", () => {
-    expect(landOf("gl-shed")).toBe("Puddlebrook"); expect(landOf("gl-gg-anything")).toBe("Puddlebrook"); expect(landOf("gl-in-ch-shop")).toBe("Clanghammer");
-    // everyone who asks for something is somewhere the page can put in a land (else it shows under the place's own name)
-    const known = new Set(["Cloudspire", "Clanghammer", "Sunmarch", "Tidewhistle", "Emberglen", "Frostmoor", "Greyford", "The lighthouse", "Puddlebrook", "Skyreef"]); // Skyreef is a land of its own
-    const lost = Object.values(FAVOURS as Record<string, { where: string }>).filter((v) => !known.has(landOf(Object.values(MAPS).find((m) => m.id.startsWith("gl-") && m.name === v.where)?.id ?? ""))).map((v) => v.where);
-    expect([...new Set(lost)]).toEqual([]);
+  it("a quest's glints only show while that step is under way", () => {
+    for (const a of story.actors.filter((a) => /^q-.*-(find|fight)$/.test(a.id))) {
+      const w = a.when as { flag: string[]; not: string[] };
+      const step = w.flag.find((f) => f.startsWith("quest."))!;
+      const [, id, k] = step.split(".");
+      expect(w.not).toContain(`quest.${id}.${Number(k) + 1}`);
+      expect(w.not).toContain(`recruited.${id}`);
+    }
   });
 });

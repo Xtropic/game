@@ -39,7 +39,8 @@ objectives = {
     "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
     "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
     "g2": "Take the Lantern Launcher to Mayor Pennyworth by the well in the square.",
-    "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
+    "g3": "Plenty of time before the contest at sundown. See Mrs Haddock's stall, down the steps to the harbour.",
+    "g3?tut.shop": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
     "g4": "The Launcher shot off east. Chase it out of town along the cliff path (east edge of the square). Charlee has the scent!",
     "g4@gl-cliffpath": "Chase the Launcher east along the cliff path. Charlee has the scent!",
     "g5": "Charlee has the scent. Keep going east to the old quarry.",
@@ -58,7 +59,7 @@ SH, PB, CP, QY = "gl-shed", "gl-puddlebrook", "gl-cliffpath", "gl-quarry"
 goals = {
     "g1": {SH: [4, 6], PB: [6, 6]},
     "g2": {SH: [4, 6], PB: [17, 10]},
-    "g3": {SH: [4, 6], PB: [17, 10]},
+    "g3": {SH: [4, 6], PB + "?tut.shop": [17, 10], PB: [15, 17], "gl-harbour?tut.shop": [16, 1], "gl-harbour": [21, 6]},
     "g4": {PB: [31, 12], CP: [33, 5]},
     "g5": {PB: [31, 12], CP: [33, 5], QY: [10, 8]},
     "g6": {QY: [10, 8]},

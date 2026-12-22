@@ -186,7 +186,7 @@ export class ExploreScene implements Scene, StoryHost {
   private fogCells: [number, number][] = [];
   private airAt = 0;
   private hud = new Container();
-  private wounds = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 13, fill: "#e8b8a0", lineHeight: 17, dropShadow: { color: "#000000", alpha: 0.9, blur: 3, distance: 1, angle: Math.PI / 2 } } });
+  private wounds = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#e8b8a0", lineHeight: 21, dropShadow: { color: "#000000", alpha: 0.9, blur: 3, distance: 1, angle: Math.PI / 2 } } });
   private joins = new JoinCards();
   /** New critters waiting for Lee to name them (askName). */
   private nameQueue: string[] = [];
@@ -623,7 +623,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.chapter.x = right - this.chapter.width; this.chapter.y = m.y + 4;
     this.meter.x = w - m.x - 152; this.meter.y = m.y + 26;
     this.toastLabel.x = x; this.toastLabel.style.wordWrapWidth = Math.min(520, right - x);
-    this.wounds.x = x; this.wounds.y = h - m.y - 36;
+    this.wounds.x = x; this.wounds.y = h - m.y - 46;
     this.menuButton.x = right - this.menuButton.width; this.menuButton.y = h - m.y - 24;
     this.ledgerButton.x = right - this.ledgerButtonBg.width; this.ledgerButton.y = h - m.y - 64;
     this.guideShown = ""; // re-place the Guide button
@@ -1504,6 +1504,8 @@ export class ExploreScene implements Scene, StoryHost {
     this.objBack.clear();
     if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(ox - 2, oy - 4, this.objective.x + this.objective.width + 14 - ox, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (GODLEE && this.toastLabel.text && this.toastLabel.visible) this.objBack.roundRect(ox - 2, this.toastLabel.y - 6, this.toastLabel.width + 20, this.toastLabel.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.wounds.text && this.wounds.visible) this.objBack.roundRect(ox - 2, this.wounds.y - 6, this.wounds.width + 20, this.wounds.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.menuButton.visible) this.objBack.roundRect(this.menuButton.x - 8, this.menuButton.y - 5, this.menuButton.width + 16, this.menuButton.height + 10, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
     const cx = ox + 18, cy = oy + 4 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;

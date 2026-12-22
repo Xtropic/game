@@ -17,7 +17,7 @@ import { landOf, questBook, type Quest } from "./quests";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { JOB_NAMES } from "../base/base";
 import { GODLEE } from "../edition/edition";
-import { CAPS, capWorn, drawCap } from "../edition/caps";
+import { CAPS, capHint, capWorn, drawCap } from "../edition/caps";
 import type { Game } from "../core/game";
 import { GROUP_NAME, TOPICS, type GuideTopic } from "../guide/topics";
 import { keys, met, teach } from "../guide/guideScene";
@@ -86,11 +86,11 @@ type Focus = "tabs" | "list" | "slots" | "pick" | "target" | "confirm";
 export const ATTR_NOTES: Record<Attr, string> = {
   might: "Strength: blows, charges, heavy work",
   grit: "Toughness: health, taking a hit",
-  finesse: "Precision: shots, timing, slipping blows",
-  nerve: "Composure: braces, holding firm",
+  finesse: GODLEE ? "Neat moves: shots and timing" : "Precision: shots, timing, slipping blows",
+  nerve: GODLEE ? "Staying brave: blocks hurt less" : "Composure: braces, holding firm",
   wits: "Cunning: acting first, reading foes",
   heart: "Care: healing, song, bonds with kith",
-  presence: "Bearing: shaking a foe's nerve, persuading",
+  presence: GODLEE ? "Making foes nervous" : "Bearing: shaking a foe's nerve, persuading",
 };
 const KITH_NOTES: Partial<Record<Attr, string>> = GODLEE ? { heart: "Loyalty: their bond with Lee", presence: "Bearing: how they carry themselves" } : { heart: "Loyalty: its bond with you", presence: "Bearing: how it carries itself" };
 
@@ -147,7 +147,7 @@ export class GameMenu {
   update(inp: Input): boolean {
     if (!this.open) return false;
     if (inp.wasPressed("menu")) { this.close(); return false; }
-    if ((inp.wasPressed("notes") || inp.wasPressed("ledger")) && (this.focus === "tabs" || this.focus === "list")) { this.msg = ""; this.goTab(this.tab + (inp.wasPressed("ledger") ? 1 : -1)); this.draw(); return true; } // LB / RB
+    if ((inp.wasPressed("notes") || inp.wasPressed("ledger")) && this.focus !== "confirm") { this.msg = ""; if (this.focus !== "tabs") this.focus = "list"; this.goTab(this.tab + (inp.wasPressed("ledger") ? 1 : -1)); this.draw(); return true; } // LB / RB
     if (this.scroller.max > 0 && (inp.wasPressed("run") || inp.wasPressed("timing"))) { this.scroller.to(this.scroller.scroll + (inp.wasPressed("run") ? 160 : -160)); return true; } // RT / LT read on when a page is longer than the screen
     const up = inp.wasPressed("up"), down = inp.wasPressed("down"), left = inp.wasPressed("left"), right = inp.wasPressed("right");
     const ok = inp.wasPressed("confirm"), back = inp.wasPressed("cancel");
@@ -242,7 +242,7 @@ export class GameMenu {
   private choose(): void {
     const tab = TABS[this.tab];
     if (tab === "Quests") { if (this.i === 0) this.close(); } // off to do it
-    else if (tab === "Party") { const m = this.members()[this.i]; if (m) this.msg = this.host.setTravelling(m.id); }
+    else if (tab === "Party") { const m = this.members()[this.i]; if (m) { this.msg = this.host.setTravelling(m.id); this.i = Math.max(0, this.members().findIndex((x) => x.id === m.id)); } } // the list puts travellers first: stay on the friend he picked
     else if (tab === "Gear") { if (this.armed()[this.i]) { this.focus = "slots"; this.slot = 0; } }
     else if (tab === "Items") {
       const id = itemsOwned(this.host.game.flags)[this.i]; if (!id) return;
@@ -252,7 +252,7 @@ export class GameMenu {
     } else if (tab === "Guide") { const t = this.guideTopics()[this.i]; this.host.guide(t?.id); }
     else if (tab === "Cap") {
       const c = CAPS[this.i], f = this.host.game.flags; if (!c) return;
-      if (!c.got(f)) { this.msg = `Not yet. ${c.how}`; return; }
+      if (!c.got(f)) { this.msg = `Not yet. ${capHint(c, f)}`; return; }
       f.glCap = c.id; this.msg = `Lee's halo is now his ${c.name.toLowerCase()} cap.`; sfx.pickup();
     }
     else if (tab === "Thornwick") { const why = this.host.ledger(); if (why) this.msg = why; }
@@ -339,8 +339,8 @@ export class GameMenu {
     const done = r.label === "Finished";
     line(r.label, fs + 6, "#fff4dc", true, 10);
     for (const q of r.quests) {
-      line(q.name + (q.where === r.label ? "" : `  ·  ${q.where}`), fs, done ? "#a89a80" : "#e0c070", true, 2);
-      line(q.text, fs, done ? "#a89a80" : "#e8dcc0", false, 14);
+      line(q.name + (q.where === r.label ? "" : `  ·  ${q.where}`), fs, done ? "#a89a80" : "#e0c070", !done, done ? 8 : 2);
+      if (!done) line(q.text, fs, "#e8dcc0", false, 14); // finished ones take one line each
     }
   }
 
@@ -387,7 +387,7 @@ export class GameMenu {
       }
       const sp = new Sprite(tex); sp.x = x; sp.y = y; sp.width = Math.min(240, w); sp.height = sp.width / 2; this.view.addChild(sp); y += sp.height + 10;
     }
-    line(got ? c.how : `How to find it: ${c.how}`, fs - 1, "#d8ccb4", false, 10);
+    line(got ? c.how : `How to find it: ${capHint(c, f)}`, fs - 1, "#d8ccb4", false, 10);
     line(Number(f.glLight ?? 0) >= 1 ? "Lee wears his cap as a halo once the Light is in him. It grows as the Light grows." : "Lee's cap. It goes everywhere he goes.", fs - 2, "#9a8e78");
     if (!this.msg && this.focus !== "tabs") this.msg = got ? say(`${keyFor("confirm")} puts it on.`, "Tap it again to put it on.") : "Not found yet.";
   }
@@ -403,7 +403,8 @@ export class GameMenu {
     const t = ts[this.i];
     if (!t || this.focus === "tabs") {
       line("The Guide", fs + 6, "#fff4dc", true, 8);
-      line(`How every part of the game works: battles, wounds, levels, your company, Thornwick, kith, ranks, duels and armies. A page opens the first time you meet something new, and stays here. ${say(keyFor("guide"), "The Guide button")} opens the Guide from anywhere, even in the middle of a fight.`, fs - 1, "#d8ccb4");
+      if (GODLEE) line(`How everything works. A page opens the first time you meet something new, and stays here. ${padState.used ? "In a fight, press Menu to open it." : `${say(keyFor("guide"), "The Guide button")} opens it any time, even in a fight.`}`, fs - 1, "#d8ccb4");
+      else line(`How every part of the game works: battles, wounds, levels, your company, Thornwick, kith, ranks, duels and armies. A page opens the first time you meet something new, and stays here. ${say(keyFor("guide"), "The Guide button")} opens the Guide from anywhere, even in the middle of a fight.`, fs - 1, "#d8ccb4");
       return;
     }
     line(t.title, fs + 6, "#fff4dc", true, 8);
@@ -773,7 +774,7 @@ export class GameMenu {
     const x = b.x + listW + 18, w = b.w - listW - 18, l = this.loadout(m.id), k = KEEPSAKES[m.id];
     let y = b.y;
     y += this.text(weaponName(m.id, l), x, y, fs + 5, "#fff4dc", true, w).height + 6;
-    y += this.text(GODLEE ? `Upgrade ${l.tier + 1} of ${TIERS.length}. Hits x${weaponPower(l).toFixed(2)}.  ·  Coin: ${g.coin}` : `${k.name}. ${TIERS[l.tier].name}, ${l.tier + 1} of ${TIERS.length}. Blows x${weaponPower(l).toFixed(2)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 4;
+    y += this.text(GODLEE ? `Upgrade ${l.tier + 1} of ${TIERS.length}${l.tier ? `. Hits ${Math.round((weaponPower(l) - 1) * 100)}% harder` : ""}  ·  Coin: ${g.coin}` : `${k.name}. ${TIERS[l.tier].name}, ${l.tier + 1} of ${TIERS.length}. Blows x${weaponPower(l).toFixed(2)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 4;
     const tech = techniques(m.id, l);
     y += this.text(GODLEE ? `${l.tier < 4 ? "Traders in the towns can upgrade the wrench for coin, so every hit lands harder." : "Golden: as strong as a wrench can get."}${l.tier >= 3 && l.branch ? ` ${k.branches.find((b) => b.id === l.branch)?.name}: ${k.branches.find((b) => b.id === l.branch)?.note}.` : ""}` : tech.length ? `Techniques: ${tech.join(", ")}` : "No techniques yet. A smith could reforge it.", x, y, fs - 1, "#bfae8e", false, w).height + 10;
     SLOTS.forEach((s, i) => {

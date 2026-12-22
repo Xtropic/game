@@ -13,7 +13,7 @@ export interface GuideTopic { id: string; group: string; title: string; pages: G
 
 export const GROUPS = ["Basics", "Battles", "Your company", "Thornwick", "Kith", "Command"] as const;
 /** What God Lee calls each guide group. */
-export const GROUP_NAME = (g: string): string => (g === "Your company" && GODLEE ? "Lee and his friends" : g);
+export const GROUP_NAME = (g: string): string => (!GODLEE ? g : ({ "Your company": "Lee and his friends", Kith: "Critters", Thornwick: "The lighthouse" } as Record<string, string>)[g] ?? g);
 
 const LULL_TOPICS: GuideTopic[] = [
   // ---------------------------------------------------------------- Basics
@@ -144,9 +144,9 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Moving", text: "Stick or arrows: walk. {run}: run. {confirm}: talk or look. Follow the gold needle.",
       touch: "Tilt or drag on the left to walk. Tap A to talk. Follow the gold needle.",
       pad: "Left stick: walk. RT: run. A: talk. Follow the gold needle." },
-    { head: "Handy keys", text: "{menu}: menu. {guide}: this Guide. {notes}: notebook. Q: dance.",
+    { head: "Handy keys", padHead: "Handy buttons", text: "{menu}: menu. {guide}: this Guide. {notes}: notebook. Q: Charlee sniffs about.",
       touchHead: "Handy buttons", touch: "Menu: everything. Guide: this Guide. B: back.",
-      pad: "Menu: menu. LB: notebook. X: dance. B: back." },
+      pad: "Menu: menu. LB: notebook. X: Charlee sniffs about. B: back." },
     { head: "On Xbox", text: "In Edge, hold Menu and pick Use game controls. Settings > Screen size makes text bigger." },
     { head: "Saving", text: "The game saves itself on every new map and after fights. Menu > Save has 3 slots too." },
   ] },

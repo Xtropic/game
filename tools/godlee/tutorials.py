@@ -92,6 +92,7 @@ def add(G):
     S, actors, zones, cast, battles = G["S"], G["actors"], G["zones"], G["cast"], G["battles"]
     LEE_U, CHARLEE_U, LEE = G["LEE_U"], G["CHARLEE_U"], G["LEE"]
     card = lambda *ids: {"card": list(ids)}
+    learned = lambda *ids: {"set": {k: 1 for i in ids for k in (f"guide.{i}", f"guide.read.{i}")}}  # he has just done it: in the Guide, with no "new" badge
     hush = lambda *ids: {"set": {f"guide.{i}": 1 for i in ids}}  # met: no card halfway through; the card step shows it at the end
     cast.update({"stall": "Mrs Haddock"})
     _skills_and_items()
@@ -114,7 +115,7 @@ def add(G):
     }
     S["tutSpar"] = [
         {"mood": "funny"},  # score cue (docs/godlee-score.md)
-        hush("battles", "leaving"),
+        hush("battles"), learned("leaving"),
         say("dad", "Not so fast, inventor! Lantern Night means a pillow fight. It's the law."),
         n("Daddy props up the old scarecrow from the vegetable patch and ties a pillow to its arm."),
         say("dad", "Meet Scarecrow Sid. Undefeated champion of the garden."),
@@ -138,7 +139,7 @@ def add(G):
         "won": "Pinchy scuttles off", "lost": "Pinchy keeps the fish!",
         "pack": {"sock": 1},
         "coach": {"by": "Mrs Haddock", "pack": "Your pack is at the end of the list. Throw the smelly sock at Pinchy!",
-                  "run": "Ha! Now pick Run, right at the end. That's how you leave a fight.",
+                  "run": "Ha! Now pick Run. That's how you leave a fight.",
                   "brace": "Pinchy's coming! Press {space} on the blue ring to block!"},
         "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
                   unit("pinchy", "Pinchy", "glcrab", "foe", "front", [178, 104], ["nip"], hp=30, kith=True, level=1)],
@@ -148,7 +149,7 @@ def add(G):
                          [say("stall", "Nothing? Here, have a salve anyway. I'll take the coin back."), {"add": {"have.salve": 1}}, {"pay": 15, "then": []}]))]
     S["tutShop"] = [
         {"mood": "funny"},  # score cue (docs/godlee-score.md)
-        hush("items", "thrown", "leaving"),
+        hush("items"), learned("thrown", "leaving"),
         say("stall", "A new customer! First one's on me, love. Here's 15 coin."),
         {"pay": -15, "then": []}, toast("+15 coin from Mrs Haddock"),
         say("stall", "Buy a honey salve. It heals. Choose it and buy it."),
@@ -168,10 +169,10 @@ def add(G):
 
     # ---------------- the Gear page: Daddy, on the sky-ferry (everyone passes), before he tells Lee about the egg ----------------
     battles["gl-tut-gear"] = {
-        "id": "gl-tut-gear", "name": "Sid and his steel bucket", "backdrop": "yard", "practice": True,
-        "intro": ["Sid has a steel bucket on his head. Lee has a magnet on his wrench."],
-        "won": "CLONK! Got it!", "lost": "Sid keeps his bucket!",
-        "coach": {"by": "Daddy", "menu": "Wrench combo! Go for the bucket!", "hit": "Press {space} just as the ring closes!",
+        "id": "gl-tut-gear", "name": "Sid and his steel nails", "backdrop": "yard", "practice": True,
+        "intro": ["Sid is held together with steel nails. Lee has a magnet on his wrench."],
+        "won": "CLONK! Got it!", "lost": "Sid keeps his nails!",
+        "coach": {"by": "Daddy", "menu": "Wrench combo! Go for the nails!", "hit": "Press {space} just as the ring closes!",
                   "brace": "Sid's swinging! Press {space} on the blue ring to block!"},
         "units": [dict(LEE_U, skills=["gl.combo", "gl.launch"]), CHARLEE_U,
                   unit("sid", "Scarecrow Sid", "scarecrow", "foe", "front", [178, 104], ["gl.pillow"], hp=20, level=1)],

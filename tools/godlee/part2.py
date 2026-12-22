@@ -19,7 +19,9 @@ def add(G):
         "g20": "Talk to Daddy at the ferry rail.",
         "g20?glEgg": "Walk down the gangplank (the right-hand end of the deck).",
         "g21": "Find the tea shop, on the west side of Cloudspire's old square. \"Ask for the tea.\"",
-        "g22": "Nan's chores: sweep the shop, pour the tea, catch leaves on the sky trail (south-west).",
+        "g22?glNextLeaves": "Nan's last chore: catch leaves on the sky trail (south-west of the tea shop).",
+        "g22?glNextPour": "Nan's next chore: pour the tea (the big teapot in the tea shop).",
+        "g22": "Nan's first chore: sweep the tea shop floor. Then pour the tea, then catch leaves on the sky trail.",
         "g23": "See Keeper Wren in the creature garden, far west of the old square.",
         "g24": "Someone's racing sky-boats at the old pier, east of the old square.",
         "g25": "Nan wants you at the far end of the sky trail.",
@@ -184,6 +186,8 @@ def add(G):
     ]
     S["choreDone"] = [
         {"add": {"glChores": 1}},
+        iff({"flag": "glChoreSweep", "not": "glChorePour"}, [sett(glNextPour=True)]),
+        iff({"flag": ["glChoreSweep", "glChorePour"]}, [sett(glNextLeaves=True)]),
         iff({"atLeast": {"glChores": 2}, "not": "glChoreRealised"}, [run("choreRealise")]),
         iff({"atLeast": {"glChores": 3}}, [run("choresAll")]),
     ]

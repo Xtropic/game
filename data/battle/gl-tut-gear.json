@@ -1,16 +1,16 @@
 {
  "id": "gl-tut-gear",
- "name": "Sid and his steel bucket",
+ "name": "Sid and his steel nails",
  "backdrop": "yard",
  "practice": true,
  "intro": [
-  "Sid has a steel bucket on his head. Lee has a magnet on his wrench."
+  "Sid is held together with steel nails. Lee has a magnet on his wrench."
  ],
  "won": "CLONK! Got it!",
- "lost": "Sid keeps his bucket!",
+ "lost": "Sid keeps his nails!",
  "coach": {
   "by": "Daddy",
-  "menu": "Wrench combo! Go for the bucket!",
+  "menu": "Wrench combo! Go for the nails!",
   "hit": "Press {space} just as the ring closes!",
   "brace": "Sid's swinging! Press {space} on the blue ring to block!"
  },
