@@ -281,11 +281,11 @@ export function createBattle(def: BattleDef, book: SkillBook, rng: Rng, levels: 
  *  careful play wins nearly always, careless play can lose). */
 export const FOES = {
   /** By how many friends fight beside Lee: none, one, two, three. */
-  party: [{ hp: 0.85, hit: 0.8 }, { hp: 1.4, hit: 1.5 }, { hp: 1.75, hit: 2.05 }, { hp: 2, hit: 2.25 }],
+  party: [{ hp: 0.73, hit: 0.7 }, { hp: 1.2, hit: 1.32 }, { hp: 1.5, hit: 1.8 }, { hp: 1.72, hit: 1.98 }],
   /** Lee with his critter and nobody else. */
-  pair: { hp: 1.07, hit: 1.1 },
+  pair: { hp: 0.92, hit: 0.97 },
   /** Lee and one friend, with a critter or two (they made this party too strong: critter audit 13). */
-  trio: { hp: 1.5, hit: 1.7 },
+  trio: { hp: 1.29, hit: 1.5 },
   /** Story fights written much harder than their neighbours: their blows times this, their health times its square root. */
   steep: { "gl-bell": 0.6, "gl-vent": 0.55, "gl-qanat": 0.6, "gl-raiders": 0.65, "gl-gorge": 0.55, "gl-lhraid": 0.5, "gl-cages": 0.85 } as Record<string, number>,
   /** Wild and quest critters (often Lee alone early on), and 0.2 more for each friend with him; League rings set their own (BattleDef.tough). */
@@ -293,7 +293,7 @@ export const FOES = {
   /** Fights that jump too far on Hard: the share of Hard's extra health and blows they take. */
   hard: { "gl-greyford": 0.4, "gl-road8c": 0.4 } as Record<string, number>,
   /** How fast nerve goes against the foes' total health: higher, and they run with more health left. */
-  nerve: 110,
+  nerve: 80,
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
 export const TANDEM = { hp: 0.3, hit: 0.27, nerve: 0.31 };
