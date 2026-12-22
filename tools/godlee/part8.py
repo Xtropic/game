@@ -204,7 +204,8 @@ def add(G):
         n("The slab guardian crumbles into a pile of grey gravel, and is still."),
         sett(glWallGuard=True),
         n("Kade's compass is twitching. The needle isn't pointing north at all now. It's pointing at one particular spot in the wall, and quivering."),
-        say(LEE, "Kade tuned it to the wall's one weak spot. That's why he left it for me."),
+        iff(AS_DOG, [say("brakk", "He's tuned it to the wall's one weak spot. That's why he left it for us.")],
+            [say(LEE, "Kade tuned it to the wall's one weak spot. That's why he left it for me.")]),
         n("There, low down, almost invisible: a hairline crack, just wide enough for one person. Or one dog."),
         iff(AS_DOG, [
             say("brakk", "I'm not fitting through that. Go on, Charlee. I'll go round and find another way. Bring him back."),

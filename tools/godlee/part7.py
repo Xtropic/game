@@ -19,7 +19,7 @@ def add(G):
         "g72": "The Armada! Get to Loughlan's pram.",
         "g79": "",
     })
-    goals.update({"g70": {LH: [20, 12]}, "g72": {LH: [10, 9]}})
+    goals.update({"g70": {LH + "?!glWhyChain": [20, 11], LH + "?!glDadTour": [17, 12], LH: [9, 8]}, "g72": {LH: [10, 9]}})
 
     # ---------------- visiting day ----------------
     S["toVisit"] = [
