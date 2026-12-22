@@ -4,9 +4,9 @@ Every line that is new or changed since the playthrough repairs (merge `e885cd3`
 gives a recording (`<id>.mp3`), so a normal run of that script records exactly these. The narrator has a recorded voice too, so
 narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits) need nothing.
 
-- **To record now: 58** (Narrator 52, Lee 2, Captain Ami 4).
-- **To record when the places are merged in: 11.** `tools/godlee/gathering.py` only writes these for places that are in the build.
-- No longer said: 7. Their recordings can go.
+- **To record now: 79** (Narrator 72, Lee 2, Captain Ami 5).
+- **To record when the places are merged in: 10.** `tools/godlee/gathering.py` only writes these for places that are in the build.
+- No longer said: 20. Their recordings can go.
 
 ## To record now
 
@@ -70,6 +70,27 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 | `a62b1cb1` | Narrator | `hqWorks` | From the top of the tower at night, every land at peace is one more light. |
 | `8314512e` | Narrator | `hqWorks` | Nan is reading the page over his shoulder. |
 | `f27f2440` | Narrator | `wrenLetter` | Lee. We're holding the Critter League again. Any critter can fight. I want to know which ones will STAY. The first ring's on Puddlebrook green. Wren. |
+| `d27f42b3` | Narrator | `wren` | Burdock joins Lee's team. |
+| `cca466f4` | Narrator | `greyNeedle` | The needle cracks right down the middle. |
+| `fb387784` | Narrator | `greyNeedle` | Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing. |
+| `841ac1d8` | Narrator | `hqNews` | A postcard from Speedy Azar: The House is lit again. I walked past it with my eyes open. It took all morning. Thank you. |
+| `d10d6ba8` | Narrator | `hqNews` | Pinned underneath, a note from Speedy Azar: The House of a Thousand Mornings has gone dark, and the caravans keep missing the road. I'm on my way there. I should arrive by spring. |
+| `d4f5a915` | Narrator | `toSpire` | Azar's caravan didn't come. The desert road behind the camp stays empty all night. |
+| `59cebfb6` | Narrator | `toSpire` | They came. Nearly all of them. Azar's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `2489bfb7` | Narrator | `toSpire` | They came. Nearly all of them. Azar's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `c152b7e9` | Narrator | `toSpire` | They came. Nearly all of them. Both clans from Emberglen, Azar's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `39ed291a` | Narrator | `toSpire` | They came. Nearly all of them. Both clans from Emberglen, Azar's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `e39eaf6f` | Narrator | `toSpire` | They came. Nearly all of them. Riveters from Clanghammer, Azar's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `2e68445c` | Narrator | `toSpire` | They came. Nearly all of them. Riveters from Clanghammer, Azar's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `f04e300a` | Narrator | `toSpire` | They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, Azar's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `8c4aaa20` | Narrator | `lanternNight2` | Hetty from Greyford is here, pink as a peach, laughing her head off at nothing. |
+| `406a5e45` | Narrator | `lanternNight2` | Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing. |
+| `0286404d` | Narrator | `lanternNight2` | Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf. |
+| `adb6281f` | Narrator | `lanternNight2` | Kade and Pip are at the long table. This time he isn't looking in through a window. Orla has put a second helping on both their plates. |
+| `3ce83a22` | Narrator | `lanternNight2` | Kade stands at the edge of the square, with Pip holding his hand. Orla looks at him for a moment. Then she pulls out two chairs. |
+| `4283d6b0` | Narrator | `pipHug` | Pip puts both arms round Charlee's neck, and he shuts his eyes. |
+| `b00fce48` | Narrator | `hatch` | Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had hatched into a Starwing. |
+| `97bc1506` | Captain Ami | `thanks.countess.marisol` | Heard you went back for that poor old captain. Good on ya, mate. Next time I hear somebody knocking, I'm stopping. Lost or not. |
 
 ## To record once the places are in the build
 
@@ -77,7 +98,6 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 |---|---|---|---|
 | `7b3d82ff` | Narrator | `hqNews` | Pinned underneath, a note from Keeper Wren: Every whisperling in the Muddlewood has gone into hiding, and the old guardian's upset. Be polite to him. |
 | `9237bd38` | Narrator | `hqNews` | Pinned underneath, a note from Grandmother Oyun: The hounds won't stop howling at the glacier. They only howl like that for somebody who's been left behind. |
-| `2ac6fa5e` | Narrator | `hqNews` | Pinned underneath, a note from Speedy Azar: The House of a Thousand Mornings has gone dark, and the caravans keep missing the road. I'd go, but I'm late. |
 | `64e24dac` | Narrator | `hqNews` | Pinned underneath, a note from Grimma and Bolli: We are BOTH writing this. The All's Well bell has stopped. Please see if Hrefna is all right. The stair is at the Black Sand Beach. |
 | `313ab50b` | Narrator | `hqNews` | Pinned underneath, a note from Captain Ami: The Groaning Countess, off Tidewhistle. Something on board's still knocking. Somebody should go and see who it is. |
 | `19daf9bd` | Narrator | `hqNews` | Pinned underneath, a note from Forewoman Snooze: No copper from the Hurtlestone Mine, and one uncle who hasn't come home. The stair's beside the engine hall. |
@@ -165,6 +185,28 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 | `ecb652ba` | Bramble | `actor q-bramble` | The press works! So I'm not needed here, and you've got people turning up hungry. I'll come and make juice for your lot. Apple, mostly. Sometimes pear. |
 | `ec8fd7a3` | Narrator | `actor faces-ln2` | Every face in the lantern light is somebody Lee knows. |
 | `6d2a7eaf` | Narrator | `actor loughlan-ln2` | Loughlan is up long past his bedtime. He's wearing {hat}. He looks magnificent. |
+| `500823ff` | Keeper Wren | `wren` | Like mammals, they make milk for their young. And every mammal has hair, you know. Even whales have a few whiskers. This thornpup's an orphan. Not all thornpups are grumpy like the ones on the cliff path: raised kindly, they're as soft as kittens. She's yours. |
+| `8e73fb0c` | Keeper Wren | `wren` | Like a newt, this one starts life in water and grows lungs later. And like a newt, it can regrow a lost leg, bones and all. |
+| `f6afe03a` | Keeper Wren | `wren` | Like birds, they have bones that are hollow, braced inside like a bridge. And birds are living dinosaurs, you know. This little one rides warm air without flapping. |
+| `a7d6d1f4` | Forewoman Snooze | `toVisit` | That's ten more barrels of Sunmarch's well water gone north. Frostmoor's is frozen solid, and there's hardly a stick of firewood to melt it. |
+| `5429b86b` | Pip | `pipHug` | Golden cloud. You're still gold. |
+| `3b8486ad` | Mahin | `mm.mahin` | Peace on you, and mind the dome. You're Lee. Azar said you'd come. He said, He's small, he asks questions, and he brought our water back. |
+| `238a84cb` | Farrokh the merchant | `riftSun` | He's called Speedy, after Azar. He says it's the nicest thing anybody's ever named after him. He eats speedily. |
+| `c42a164f` | Speedy Azar | `send.morning.azar` | It's gone dark. I walk past it with my eyes shut now. I don't like doing that. I keep falling over. |
+| `a5519b8a` | Nan Tilly | `send.muddlewood.nan-lh` | There's an old guardian in there. His eyes aren't what they were. I don't think he can tell who's a friend any more. The path's east of the Greyford orchards. |
+| `974c4629` | Old Salt | `thanks.gurgle.fisher` | Slept right through last night, all nineteen of them. So did I. First time since that star came down. |
+| `402a5fdb` | Keeper Wren | `thanks.humdrum.wren` | Hear that? It's humming again! Every critter on this mountain's gone to sleep. One of them's on my foot. |
+| `839181e7` | Master Lhamo | `thanks.humdrum.lhamo` | The mountain's humming, and every window in the street is open. You went and looked first. Thank you, Lee. |
+| `0cf93410` | Forewoman Snooze | `thanks.hurtle.snooze` | Magnus Plum is off that cart! Winnie sent me a letter. It just says BING BONG. Good work, you two. |
+| `e2dc9009` | Chief Grimma of Ashfell | `thanks.kettle.grimma` | The bell rang this morning. I cried into my porridge. Thank you. Tell NOBODY. |
+| `d2180d62` | Chief Bolli of Steamrift | `thanks.kettle.bolli` | ALL'S WELL! Did you hear it? Both clans woke up at once, and had a row about who heard it first! Thank you, Lee! |
+| `1aa29003` | Speedy Azar | `thanks.morning.azar` | The House is lit again. I walked past it with my eyes open. It took all morning. Thank you. |
+| `fc091abb` | Nan Tilly | `thanks.muddlewood.nan` | Wren says the whisperlings are out again. And the old guardian can see who his friends are. Thank you, love. |
+| `18534c2b` | Hetty | `hetty-ln2` | You came! Push me? There isn't a swing. I've looked. |
+| `6f5cef39` | Kade | `kade-ln2` | Pip keeps counting the lanterns. She was in the dark a long time. I'm letting her count. |
+| `9ad8a7a7` | Kade | `kade-ln2` | I didn't think anybody would want me here. Then Orla put a plate down in front of me. Thank you, Lee. For Pip. For all of it. |
+| `1cd90776` | Kade | `kade-after` | Orla says dinner is every Sunday. She says it isn't a question. |
+| `c52fb854` | Pip | `pip-after` | I drew Charlee again. I've used up all the yellow. |
 
 ## No longer said
 
@@ -177,3 +219,16 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 | `a95bb471` | Narrator | `kiteBuild` | Oyun lends an old felt cover and a bundle of birch poles. Lee and Kade lash together three box kites, one behind the other, on one long rope. |
 | `adce9e32` | Narrator | `sunkBell` | The camp's biggest cooking pot, turned upside down, weighted with stones, with a little bench lashed inside. Kade and Old Saran cut a big square hole in the ice and rig a tripod over it. |
 | `63b48066` | Narrator | `sunkUp` | Three tugs on the rope. Up goes the bell, out of the blue, into the white, and Kade hauls them out onto the ice. |
+| `d1610936` | Narrator | `wren` | Bramble joins Lee's team. |
+| `0c1e0d83` | Narrator | `greyNeedle` | The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing. |
+| `2ac6fa5e` | Narrator | `hqNews` | Pinned underneath, a note from Speedy Azar: The House of a Thousand Mornings has gone dark, and the caravans keep missing the road. I'd go, but I'm late. |
+| `759b1212` | Narrator | `toSpire` | Farrokh's caravan didn't come. The desert road behind the camp stays empty all night. |
+| `872ae2e9` | Narrator | `toSpire` | They came. Nearly all of them. Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `c8ad221a` | Narrator | `toSpire` | They came. Nearly all of them. Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `1e04fc5c` | Narrator | `toSpire` | They came. Nearly all of them. Both clans from Emberglen, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `46f5f0d9` | Narrator | `toSpire` | They came. Nearly all of them. Both clans from Emberglen, Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `667b8782` | Narrator | `toSpire` | They came. Nearly all of them. Riveters from Clanghammer, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `cdee11bb` | Narrator | `toSpire` | They came. Nearly all of them. Riveters from Clanghammer, Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `683db435` | Narrator | `toSpire` | They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds. |
+| `889113d1` | Narrator | `lanternNight2` | Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf. |
+| `2bcf96c1` | Narrator | `hatch` | Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had turned into a bird. |

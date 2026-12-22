@@ -3412,6 +3412,16 @@
       2.2
      ],
      "if": "recruited.hetty"
+    },
+    {
+     "id": "stokers",
+     "name": "The boiler stokers",
+     "kind": "bow",
+     "at": [
+      19,
+      2.2
+     ],
+     "unless": "recruited.hetty"
     }
    ],
    "theirs": [

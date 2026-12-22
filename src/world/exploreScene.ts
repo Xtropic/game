@@ -67,6 +67,7 @@ import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
 import { PaintedPlace, battleBg, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
+import { greyPerson, greyPlace } from "./grey";
 import { TOWN, isTown } from "./town";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
@@ -418,10 +419,10 @@ export class ExploreScene implements Scene, StoryHost {
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
   private clearFigs(): void { for (const [sp, f] of this.figs) { f.view.destroy({ children: true }); sp.renderable = true; } this.figs.clear(); }
   /** The painted figure for a pixel sprite, made on first use; null if this look has no painting here. */
-  private figFor(sprite: Sprite, look: string): PaintFig | null {
+  private figFor(sprite: Sprite, look: string, grey = false): PaintFig | null {
     if (!this.painted?.ready) return null;
     let f = this.figs.get(sprite);
-    if (!f) { const made = this.painted.figure(look); if (!made) return null; f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
+    if (!f) { const made = this.painted.figure(look, grey); if (!made) return null; f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
     sprite.renderable = false; return f;
   }
 
@@ -495,7 +496,7 @@ export class ExploreScene implements Scene, StoryHost {
     const aim = aimNow(this.map.file, this.where()); this.goal = aim ? aim.at ?? null : goalFor(this.story, this.where()); // an adventure place says what to try next
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
     if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - this.edge.x - 8;
-    this.atmos.setLight(String(this.flags.light ?? "day"));
+    this.atmos.setLight(String(this.flags.light ?? "day")); this.painted?.setGrey(greyPlace(this.map.file.id, this.flags));
     this.restate();
     this.drawFog();
     this.drawMeter(); this.drawWounds();
@@ -1909,8 +1910,8 @@ export class ExploreScene implements Scene, StoryHost {
       this.painted.setWellBroken(!!this.flags.glWellBroken);
       this.painted.setBuilt((k) => (k[0] === "!" ? !this.flags[k.slice(1)] : !!this.flags[k])); this.painted.setSome((c) => holds(c, this.where())); // "!flag": there until it's set
       this.painted.setFestival(lit && ["g3", "g4", "g5", "g6", "g7", "g108"].includes(stage), lit && (stage === "g3" || stage === "g108")); // g108: the second Lantern Night
-      const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
-        const f = this.figFor(sp, look); if (!f) return;
+      const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean, grey = false): void => {
+        const f = this.figFor(sp, look, grey); if (!f) return;
         f.view.visible = sp.visible;
         const dist = Math.hypot(fx - f.view.x, fy - f.view.y), first = f.view.x === 0 && f.view.y === 0;
         poseFig(f, fx, fy, first || dist > 12 ? 0 : dist, moving && dist > 0.01, facing === "left" ? -1 : facing === "right" ? 1 : 0, dt);
@@ -1936,7 +1937,7 @@ export class ExploreScene implements Scene, StoryHost {
       const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
       for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
         if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
-        place(n.sprite, n.a.look, fx, fy, "down", false);
+        place(n.sprite, n.a.look, fx, fy, "down", false, greyPerson(n.a.id, this.map.file.id, this.flags));
         const ball = this.figs.get(n.sprite) as (PaintFig & { over?: boolean }) | undefined, rolls = !!this.rail?.turn && this.rail.who === n.a.id; // a ball turns over as it rolls, about its own middle, and never leaves its groove
         if (ball && (rolls || ball.over)) { const r = this.rail, hh = (ball.hpx ?? 16) / 2; let i = 1; if (r) while (i < r.len.length - 1 && r.len[i] < r.at) i++; const a = rolls && r ? (r.at / hh) * (r.pts[i] && r.pts[i][0] < r.pts[i - 1][0] ? -1 : 1) : 0; ball.over = rolls; ball.body.rotation = a; ball.body.position.set(-Math.sin(a) * hh, (Math.cos(a) - 1) * hh); }
         if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }

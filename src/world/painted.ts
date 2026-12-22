@@ -86,6 +86,18 @@ function fxTextures(): Record<string, Texture> {
   return TEX;
 }
 
+/** The same picture with its colour drained, `k` times the size. Drawn once and kept: nothing to pay each frame. */
+function drainedCopy(tex: Texture, k = 1): Texture | null {
+  const src = (tex.source as unknown as { resource?: CanvasImageSource }).resource; if (!src) return null;
+  const { x, y, width: fw, height: fh } = tex.frame, w = Math.max(1, Math.round(fw * k)), h = Math.max(1, Math.round(fh * k));
+  return canvasTex(w, h, (g) => {
+    g.drawImage(src, x, y, fw, fh, 0, 0, w, h);
+    g.globalCompositeOperation = "saturation"; g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = "destination-in"; g.drawImage(src, x, y, fw, fh, 0, 0, w, h); // the fill greyed the see-through parts too
+  });
+}
+const drainedPeople: Record<string, Texture> = {};
+
 /** A walking cut-out: torso + two legs (thigh and shin), knees bend, hips shift over the planted foot. */
 export interface Puppet extends Container { /** side 0..1: how much of the movement is sideways (feet sweep only for that part) */ pose(ph: number, amt: number, side?: number): void; /** how far a planted foot reaches forward of (and back behind) its hip, in texture px */ reach: number; }
 /** Where one foot is in its step at walk phase ph: half the cycle planted, sliding back from +1 to -1 at an even
@@ -384,10 +396,37 @@ export class PaintedPlace {
   /** Lantern Night: lanterns lit (from sundown that night), and the crowd while the contest is on. */
   setFestival(lanterns: boolean, crowd: boolean): void { this.festive.visible = lanterns; for (const c of this.crowd) c.visible = crowd; }
 
-  /** A painted figure for this look, or null (then the pixel sprite stays). */
-  figure(look: string): Fig | null {
+  // The grey (Greyford, the Gloam): a drained copy of the ground and of everything standing on it is laid over the
+  // painting, and fades away over a few seconds when the colour comes back.
+  private greyWant = 0; private greyK = 0; private greyed = false; private greys: { s: Sprite; of: Sprite }[] | null = null;
+  setGrey(on: boolean): void { this.greyWant = on ? 1 : 0; if (!this.greyed) { this.greyK = this.greyWant; this.greyed = this.ready; } }
+  private fadeGrey(dt: number): void {
+    this.greyK = Math.max(this.greyWant, this.greyK - dt / 4);
+    if (this.greyK && !this.greys) {
+      this.greys = [];
+      const flat = this.under.children.filter((v) => v instanceof Sprite && v.texture.source === this.groundTex?.source);
+      for (const v of [...flat, ...this.depth.map((d) => d.view)]) {
+        const t = v instanceof Sprite && v.parent ? drainedCopy(v.texture, 0.5) : null; if (!t) continue;
+        const of = v as Sprite, s = new Sprite(t); s.anchor.copyFrom(of.anchor); this.greys.push({ s, of });
+        of.parent!.addChildAt(s, of.parent!.getChildIndex(of) + 1);
+        const d = this.depth.find((q) => q.view === of); if (d) this.depth.push({ view: s, feet: d.feet + 0.001 });
+        if (of.texture === this.groundTex) { battleBg.src = (t.source as unknown as { resource: CanvasImageSource }).resource; battleBg.w = t.width; battleBg.h = t.height; } // a fight here is grey as well
+      }
+    }
+    if (!this.greys) return;
+    for (const { s, of } of this.greys) { s.position.copyFrom(of.position); s.scale.set((of.scale.x * of.texture.width) / s.texture.width, (of.scale.y * of.texture.height) / s.texture.height); s.rotation = of.rotation; s.visible = of.visible; s.alpha = this.greyK * of.alpha; }
+    if (!this.greyK) { this.dropGreys(); if (this.photo) { battleBg.src = this.photo.src; battleBg.w = this.photo.w; battleBg.h = this.photo.h; } }
+  }
+  private dropGreys(): void {
+    for (const { s } of this.greys ?? []) { const i = this.depth.findIndex((d) => d.view === s); if (i >= 0) this.depth.splice(i, 1); s.destroy({ texture: true, textureSource: true }); }
+    this.greys = null;
+  }
+
+  /** A painted figure for this look, or null (then the pixel sprite stays). `grey`: somebody whose colour has been drained. */
+  figure(look: string, grey = false): Fig | null {
     const f = PEOPLE.figs[look], sheet = f && this.figTex[f.file]; if (!f || !sheet) return null;
-    const tex = f.r ? new Texture({ source: sheet.source, frame: new Rectangle(...f.r) }) : sheet;
+    const own = f.r ? new Texture({ source: sheet.source, frame: new Rectangle(...f.r) }) : sheet;
+    const tex = grey ? drainedPeople[look] ??= drainedCopy(own) ?? own : own;
     const rig = f.still ? undefined : this.rig[f.r ? look : f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
     const px = f.h * 16 * this.people, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
     const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set(px / (f.dog ? 40 : 90), px / (f.dog ? 90 : 180)); sh.alpha = 0.8;
@@ -395,9 +434,10 @@ export class PaintedPlace {
     return { view, body, flip: rig?.stance?.flip ?? 1, base: scale, face: 1, walk: 0, amt: 0, hpx: px, dog: !!f.dog };
   }
 
-  update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
+  update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); this.fadeGrey(dt); }
 
-  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); this.lit.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
+  destroy(): void { this.dropGreys();
+    this.under.destroy({ children: true }); this.over.destroy({ children: true }); this.lit.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
     this.own?.destroy(true); this.own = undefined;
     for (const url of this.big.splice(0)) letGo(url);
   }

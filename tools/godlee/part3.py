@@ -260,8 +260,9 @@ def add(G):
             {"battle": "gl-greyford", "win": [
                 mood("wonder"),
                 n("Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."),
-                n("The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
-                sett(light="day"),
+                n("The needle cracks right down the middle."),
+                sett(light="day"),  # the place gets its colour back on screen (exploreScene.ts), under the next line
+                n("Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
                 n("People blink, and stretch, and look at each other. Somebody starts crying with relief. A dog barks."),
                 n("By the well, the trooper dropped a satchel. Inside: a torn page in Nan's handwriting. And a crayon drawing of a golden cloud with a face."),
                 mood("tension"), say(LEE, "Kade. This is Pip's. She drew Charlee like this at the docks."),
@@ -294,12 +295,11 @@ def add(G):
             choose("Lee could give Hetty some of his own light. What does he do?",
                    opt("Give her some of his light", [
                        n("Lee takes Hetty's cold grey hands, the way she held her mum's. He lets some of his light go. Not a burst. A gift."),
-                       mood("wonder"), n("The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."),
+                       mood("wonder"), sett(glGaveHetty=True), n("The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."),
                        say("hetty", "Push me?"),
                        n("Lee pushes her, high, higher. Hetty shrieks with laughter. Her mum runs out of the house with her apron over her face."),
                        n("Lee feels cold for a moment, and a bit thin, like the end of a candle."),
                        n("Then Charlee leans against him, warm all down one side, and the cold goes away. On the way home, Charlee sleeps the whole trip."),
-                       sett(glGaveHetty=True),
                    ]),
                    opt("Keep his light for the fight ahead", [
                        say(LEE, "Hetty, I need my light. There's a whole list of places they're going to drain next. But I'll find a way to get yours back. I promise."),

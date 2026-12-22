@@ -157,6 +157,7 @@ ARMIES = {
             dict(id="bolts-w", name="Bolt throwers", kind="bow", at=[8, 1.5]),
             dict(id="bolts-e", name="Rivet slingers", kind="bow", at=[23, 1.5]),
             dict(id="tinkers", officer="hetty", name="Hetty's tinkers", kind="bow", at=[19, 2.2], **{"if": "recruited.hetty"}),
+            dict(id="stokers", name="The boiler stokers", kind="bow", at=[19, 2.2], unless="recruited.hetty"),  # the pass must hold when Hetty never joined
         ],
         theirs=[
             dict(id="a-foot1", name="Armada troopers", kind="foot", at=[13, 16], officer="warden", level=4),

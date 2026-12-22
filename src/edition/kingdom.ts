@@ -108,8 +108,12 @@ export const heldBy = (f: Flags, id: string): string => { const o = owner(f, id)
 export const wallOf = (f: Flags, id: string): number => num(f, `kd.wall.${id}`);
 export const garrisonOf = (f: Flags, id: string): string | undefined => (typeof f[`kd.garrison.${id}`] === "string" && f[`kd.garrison.${id}`] ? (f[`kd.garrison.${id}`] as string) : undefined);
 
+/** The war is won: the Armada marches no more from the top of the Spire on. What it took before can still be won back. */
+export const warOver = (f: Flags): boolean => stageNum(f) >= 103;
+
 export interface March { from: string; to: string; left: number; }
 export function marchOf(f: Flags): March | undefined {
+  if (warOver(f)) return undefined; // a march already on the road in an old save, too
   const v = f["kd.march"]; if (typeof v !== "string" || !v) return undefined;
   const m = /^(.+)>(.+):(\d+)$/.exec(v); return m ? { from: m[1], to: m[2], left: Number(m[3]) } : undefined;
 }
@@ -148,7 +152,7 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   if (income) { coin += income; lines.push(`The realms send ${income} coin.`); }
   // regions Lee took must be held: too few walls and no strong guard, and their people grumble, then rise up
   for (const r of mine) {
-    const nd = need(f, r.id); if (!nd) continue;
+    const nd = need(f, r.id); if (!nd || (warOver(f) && stageNum(f) < 110)) continue; // nobody rises up in the middle of the party
     if (hold(f, r.id, officer(r.id)) >= nd) { delete f[`kd.unrest.${r.id}`]; continue; }
     const u = num(f, `kd.unrest.${r.id}`) + 1;
     if (u < 3) { f[`kd.unrest.${r.id}`] = u; lines.push(`${r.name} grumbles${u === 2 ? " louder" : ""}: it needs stronger walls or a better friend on guard, or it will rise up. (Ledger: Kingdom)`); continue; }
@@ -157,6 +161,7 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
     for (const k of ["wall", "garrison", "was", "taken", "unrest"]) delete f[`kd.${k}.${r.id}`];
     lines.push(`${r.name} has risen up and thrown out Lee's guard! It belongs to ${heldBy(f, r.id)} again.`);
   }
+  if (warOver(f)) { f["kd.march"] = ""; return { coin, lines }; }
   const m = marchOf(f);
   if (m) {
     if (owner(f, m.to) !== "lee" || owner(f, m.from) !== "grey") { f["kd.march"] = ""; return { coin, lines }; }
