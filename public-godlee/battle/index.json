@@ -876,8 +876,7 @@
  "heir-matriarch": {
   "file": "heir-matriarch.webp",
   "rig": "beast",
-  "h": 40,
-  "left": true
+  "h": 40
  },
  "heir-storm-roost": {
   "file": "heir-storm-roost.webp",
