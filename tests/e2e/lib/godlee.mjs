@@ -39,7 +39,7 @@ export async function play(name, story) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && errors.push(m.text()));
-  page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${new URL(r.url()).pathname}`)); // says which file is missing; the browser's own message doesn't
+  page.on("response", (r) => r.status() >= 400 && !r.url().endsWith("/sfx/nothing-left.mp3") && errors.push(`${r.status()} ${new URL(r.url()).pathname}`)); // says which file is missing; the browser's own message doesn't. The one private sound is never on GitHub (.gitignore), so it isn't a fault
   const p = player(page, name);
   try {
     await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__lull?.explore);

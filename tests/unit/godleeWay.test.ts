@@ -53,7 +53,8 @@ describe("Lee can always get there", () => {
   const extras = ["dock", "kennel", "garden", "tower", "workshop", "hall", "yard"].map((b) => `hq.${b}1`).concat("chair.mayor", "chair.snooze", "chair.brakk", "chair.marisol", "chair.clatter", "chair.panic", "glSkyeHome", "glKadeWith");
   const lands: { map: string; x: number; y: number; from: string; step?: Story["steps"][number] }[] = [];
   const find = (o: unknown, from: string, step?: Story["steps"][number]): void => {
-    if (Array.isArray(o)) return o.forEach((v) => find(v, from, step));
+    // a landing on a ride's first tile is a seat in the cart, not a place to stand: the ride takes him on from there
+    if (Array.isArray(o)) return o.forEach((v, i) => { const g = v?.goto, r = g && o.slice(i, i + 4).find((n) => n?.ride)?.ride; if (r?.path?.[0]?.[0] !== g?.x || r?.path?.[0]?.[1] !== g?.y || !r) find(v, from, step); });
     if (!o || typeof o !== "object") return;
     const g = (o as { goto?: { map: string; x: number; y: number } }).goto; if (g) lands.push({ ...g, from, step });
     Object.values(o).forEach((v) => find(v, from, step));
