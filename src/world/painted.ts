@@ -44,6 +44,8 @@ let PEOPLE: PeopleDef = { dir: "people/", rig: "rig.json", figs: {} };
 let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
 let BASE = "painted/";
+// (down here so branches that add imports at the top merge without a conflict)
+import { cameTo, fetch } from "../core/files";
 /** The painted figure file for a look (in painted/people/), if there is one. */
 export const personFile = (look: string): string | undefined => (PEOPLE.figs[look] ? BASE + PEOPLE.dir + PEOPLE.figs[look].file : undefined);
 export async function loadPaintedIndex(base = "painted/"): Promise<void> {
@@ -233,6 +235,7 @@ export class PaintedPlace {
     const ax = (d.apron ?? 0) * sx, ay = (d.apron ?? 0) * sy;
     const res = (ground.source as unknown as { resource?: CanvasImageSource }).resource;
     if (res) { battleBg.src = res; battleBg.w = ground.source.width; battleBg.h = ground.source.height; }
+    cameTo([d.ground, ...fronts.map((f) => f.f), ...foliage.map((f) => f.f), ...(d.builds ?? []).map((b) => b.file), ...(d.well ? ["well.webp"] : []), ...(d.flags?.length ? ["flag.webp"] : [])].map((f) => base + f));
     this.apronFrac = { ax, ay, mw, mh };
     const g = new Sprite(ground); g.position.set(-ax, -ay); g.scale.set((mw + 2 * ax) / ground.width, (mh + 2 * ay) / ground.height); this.under.addChild(g);
     // swaying foliage (a slow displacement wobble)

@@ -1,6 +1,7 @@
 // Who has joined. When a character or a kith is recruited, a card drops in at the top of the screen with their
 // portrait, their name and what they'll do, with a short fanfare on the foal song. R opens the company: everyone
 // who has joined so far, people and kith, with their portraits and where they serve.
+import { Image } from "../core/files";
 import { keyFor } from "../core/input";
 import { device, kb } from "../core/device";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
@@ -26,7 +27,7 @@ export const glKindOf = (id: string, species: string): string => (id === "ash" ?
 const GL_ART: Record<string, string> = { "gl-crab": "glcrab" };
 /** Critters with a card picture of their own (not a battle painting). */
 const GL_CARD: Record<string, HTMLImageElement> = {};
-if (GODLEE && typeof Image !== "undefined") { const im = new Image(); im.src = "critters/starwing.webp"; GL_CARD["gl-starwing"] = im; }
+if (GODLEE && typeof document !== "undefined") { const im = new Image(); im.src = "critters/starwing.webp"; GL_CARD["gl-starwing"] = im; }
 
 import { critterName } from "../edition/critters";
 import { personFile } from "../world/painted";

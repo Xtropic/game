@@ -5,6 +5,7 @@
 // one, a soft light swells with the voice). The cast's painted portraits come from Figma's image AI.
 // Variants for how a face has changed are listed as "<id>@<variant>" (raw, ringed, hardened, heavy, lean;
 // see portraitKeys in build.ts); the most specific one that exists is shown, else the plain portrait.
+import { Image, fetch } from "../core/files";
 import { CAST, drawFig, setScale } from "../battle/art";
 import { EVEN, pickPortrait, portraitKeys, type Build } from "./build";
 import { recruit } from "../cast/recruits";
