@@ -84,13 +84,14 @@ export class Game {
   /**
    * Draws everything `z` times bigger (a TV across the room): the host is laid out `z` times smaller and scaled
    * back up, so every screen lays out as on a smaller screen, and the renderers draw `z` times finer to stay sharp.
+   * `edges` draws it in from every side by that many hundredths of the screen, for a TV that cuts its edges off.
    */
-  setZoom(z: number): void {
+  setZoom(z: number, edges = 0): void {
     const host = this.host; if (!host) return;
     z = Math.max(1, z);
-    const key = `${z}:${innerWidth}x${innerHeight}`; if (key === this.zoomKey) return; this.zoomKey = key; device.zoom = z;
-    Object.assign(host.style, z === 1 ? { width: "", height: "", right: "", bottom: "", transform: "", transformOrigin: "" }
-      : { width: `${innerWidth / z}px`, height: `${innerHeight / z}px`, right: "auto", bottom: "auto", transform: `scale(${z})`, transformOrigin: "0 0" });
+    const key = `${z}:${edges}:${innerWidth}x${innerHeight}`; if (key === this.zoomKey) return; this.zoomKey = key; device.zoom = z;
+    Object.assign(host.style, z === 1 && !edges ? { width: "", height: "", right: "", bottom: "", transform: "", transformOrigin: "" }
+      : { width: `${innerWidth * (1 - edges / 50) / z}px`, height: `${innerHeight * (1 - edges / 50) / z}px`, right: "auto", bottom: "auto", transform: `translate(${innerWidth * edges / 100}px, ${innerHeight * edges / 100}px) scale(${z})`, transformOrigin: "0 0" });
     // never finer than 1080 lines on a TV: an Xbox gives a web page little memory, and a 4K picture takes four times as much
     this.app.renderer.resolution = Math.min(4, this.baseRes * z, device.tv ? 1080 / (innerHeight / z) : 4);
     this.app.resize();

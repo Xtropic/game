@@ -26,7 +26,7 @@ import { GIFT_WORDS, SPECIES, kithAttrs, raisedGrit, trainCap, type Kith } from 
 import { readKith } from "../kith/upbringing";
 import { LORE, critterStory } from "../kith/lore";
 import { audio, sfx } from "../audio/music";
-import { BATTLE_SPEEDS, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
+import { BATTLE_SPEEDS, SCREEN_EDGES, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
 import { glKindOf, joinerFor, portrait } from "./joinCard";
 import { RECRUIT, critterFightLevel, critterSkills, ownerOf } from "../edition/company";
 import { SKILLS } from "../battle/data";
@@ -445,6 +445,7 @@ export class GameMenu {
       ...(GODLEE ? [] : [{ label: "3D world", value: () => (settings.get("world3d") ? "On" : "Off"), change: () => settings.set("world3d", !settings.get("world3d")) }]),
       ...(GODLEE && device.tv ? [] : [{ label: "Tilt to walk", value: () => (settings.get("tilt") ? "On" : "Off"), change: () => settings.set("tilt", !settings.get("tilt")) }]),
       { label: "Screen size", value: () => { const z = settings.get("screenSize"); return z ? `${Math.round(z * 100)}%` : `Auto (${Math.round(device.autoZoom() * 100)}%)`; }, change: (d) => settings.set("screenSize", cycle(SCREEN_SIZES, settings.get("screenSize"), d)) },
+      ...(device.tv ? [{ label: "Screen edges", value: () => (settings.get("screenEdges") ? `In ${settings.get("screenEdges")}%` : "Full"), change: (d: number) => settings.set("screenEdges", cycle(SCREEN_EDGES, settings.get("screenEdges"), d)) }] : []),
       ...(GODLEE && device.tv ? [] : [{ label: "Full screen", value: () => (typeof document !== "undefined" && document.fullscreenElement ? "On" : "Off"), change: () => { toggleFullscreen(); setTimeout(() => this.open && this.draw(), 300); } }]),
       { label: "Controller", value: () => { try { return typeof navigator !== "undefined" && navigator.getGamepads && [...navigator.getGamepads()].some((p) => p?.connected) ? "Connected" : "None found"; } catch { return "Not allowed here"; } }, change: () => undefined },
     ];
@@ -463,6 +464,7 @@ export class GameMenu {
     "Battle speed": "Hurries fights along. Timing rings keep their pace.",
     "Auto timing": "Hits and braces land well without pressing. T in a fight.",
     "Always run": "Run without holding Shift.",
+    "Screen edges": "If the TV cuts off words at the edges of the picture, move this up until you can read them all.",
     "Screen size": "How big everything is drawn. Auto makes it bigger on a TV (Edge on Xbox). Pick bigger if the words are hard to read from the sofa.",
     "Full screen": "Fills the whole screen, with no browser bar. Esc comes back out.",
     "Tilt to walk": "Phones and tablets: tilt the screen to walk, further to run. Off, or where tilt can't be read, drag on the left half of the screen instead.",
