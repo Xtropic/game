@@ -1,11 +1,12 @@
 // God Lee: the screens for four minigames (rules in src/edition/minis.ts). Every one works from Input actions alone,
 // so a controller plays them as well as a keyboard; prompts use keyFor(). Each ends with onDone(rank), 0 if left early.
-import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";
 import { device } from "../core/device";
 import { keyFor } from "../core/input";
+import { canvas, dropPictures, keep } from "../cutscene/pictures";
 import { RANK_NAMES } from "../edition/minigames";
 import { CHAINS, LEVELS, LightPuzzle, MOVE_KEY, MOVES, PottleGame, ShadowGame, WhyGame, lightRank, parOf, type Move, type Outline, type Shape } from "../edition/minis";
 
@@ -19,7 +20,11 @@ abstract class MiniScene implements Scene {
   abstract readonly id: string;
   readonly music = "town";
   readonly view = new Container();
+  /** Paintings behind, the live drawing, painted people, a veil for the title and result cards, then the words. */
+  protected back = new Sprite();
   protected g = new Graphics();
+  protected mid = new Container();
+  protected veil = new Graphics();
   protected hud = new Text({ text: "", style: style(19) });
   protected foot = new Text({ text: "", style: style(16, "#e8d8b8") });
   protected game!: Game;
@@ -27,8 +32,20 @@ abstract class MiniScene implements Scene {
   protected phase = "intro";
   protected gone = false;
   constructor(protected best: number, private onDone: (rank: number) => void) {}
-  enter(game: Game): void { this.game = game; this.view.addChild(this.g, this.hud, this.foot); this.setup(); }
-  exit(): void {}
+  enter(game: Game): void { this.game = game; this.view.addChild(this.back, this.g, this.mid, this.veil, this.hud, this.foot); this.setup(); }
+  exit(): void { for (const t of this.pics.values()) t.destroy(true); this.pics.clear(); dropPictures(); }
+  private pics = new Map<string, Texture>();
+  /** A piece of a place painting behind everything, cropped round fx, fy (0..1). */
+  protected backdrop(id: string, fx: number, fy: number, zoom: number, dim = 0): void {
+    const cv = keep(`mini|${id}`, `painted/${id}/ground.webp`, (im) => { const iw = im.naturalWidth, ih = im.naturalHeight, cw = Math.min(iw / zoom, (ih * 16) / 9), ch = (cw * 9) / 16, sx = Math.max(0, Math.min(iw - cw, fx * iw - cw / 2)), sy = Math.max(0, Math.min(ih - ch, fy * ih - ch / 2)); return canvas(1280, 720, dim ? `brightness(${1 - dim})` : "none", (c) => c.drawImage(im, sx, sy, cw, ch, 0, 0, 1280, 720)); });
+    if (!cv) return;
+    if (!this.pics.has(id)) { const t = Texture.from(cv); this.pics.set(id, t); this.back.texture = t; }
+    const k = Math.max(this.W / 1280, this.H / 720); this.back.scale.set(k); this.back.x = (this.W - 1280 * k) / 2; this.back.y = (this.H - 720 * k) / 2;
+  }
+  /** A painting of somebody (feet at the sprite's x, y), h tall once it has loaded. */
+  protected person(src: string): Sprite { const sp = new Sprite(); sp.anchor.set(0.5, 1); Assets.load<Texture>(src).then((t) => { if (!sp.destroyed) sp.texture = t; }).catch(() => undefined); this.mid.addChild(sp); return sp; }
+  protected stand(sp: Sprite, x: number, y: number, h: number, flip = 1): void { const k = sp.texture.height > 1 ? h / sp.texture.height : 0; sp.x = x; sp.y = y; sp.scale.set(k * flip, k); }
+  protected dimAll(a: number): void { this.veil.clear(); if (a) this.veil.rect(0, 0, this.W, this.H).fill({ color: 0x0a0610, alpha: a }); }
   resize(w: number, h: number): void { this.W = w; this.H = h; this.hud.style.wordWrapWidth = Math.min(760, w - 40); this.foot.style.wordWrapWidth = Math.min(760, w - 40); }
   protected setup(): void {}
   abstract update(dt: number): void;
@@ -37,13 +54,17 @@ abstract class MiniScene implements Scene {
   protected press(): string { return device.taps ? "Tap" : `Press ${keyFor("confirm")}`; }
   protected finish(rank: number): void { if (this.gone) return; this.gone = true; if ((this.game.scenes.top as unknown) === this) this.game.scenes.pop(); setTimeout(() => this.onDone(rank), 0); }
   protected place(): void {
-    this.hud.x = (this.W - this.hud.width) / 2; this.hud.y = 16;
-    this.foot.x = (this.W - this.foot.width) / 2; this.foot.y = this.H - this.foot.height - 14;
+    this.hud.x = (this.W - this.hud.width) / 2; this.hud.y = this.H * 0.06;
+    this.foot.x = (this.W - this.foot.width) / 2; this.foot.y = this.H * 0.94 - this.foot.height;
+    if (this.phase !== "intro" && this.phase !== "over" && this.phase !== "end") { this.plate(this.hud); this.plate(this.foot); }
   }
+  /** A dark plate, so words can be read over any picture. */
+  protected plate(t: Text): void { if (t.text) this.veil.roundRect(t.x - 18, t.y - 8, t.width + 36, t.height + 16, 14).fill({ color: 0x140c18, alpha: 0.76 }); }
+  protected readonly prizes: boolean = true;
   /** A shared intro card. */
   protected intro(title: string, body: string): void {
-    this.g.rect(0, 0, this.W, this.H).fill({ color: 0x000000, alpha: 0.62 });
-    this.hud.text = `${title}\n\n${body}\n${this.best ? `Your best: ${rankName(this.best)}. ` : ""}Expert: 2 salves. Master: a cap.\n\n${this.press()} to start · ${keyFor("cancel")} to leave`;
+    this.dimAll(0.68);
+    this.hud.text = `${title}\n\n${body}\n\n${this.prizes ? `Reach Expert to win 2 honey salves. Reach Master to win a cap.${this.best ? `\nYour best so far: ${rankName(this.best)}.` : ""}\n\n` : ""}${this.press()} to start    ${keyFor("cancel")} to leave`;
     this.foot.text = "";
   }
   /** Up/down through a list of choices; returns the index chosen this frame, or -1. */
@@ -77,8 +98,18 @@ export class PottleScene extends MiniScene {
   readonly id = "pottle";
   private game2: PottleGame;
   private clock = 0; private showAt = 0; private flash = 0; private lastPress: Move | null = null;
-  private bubble = new Text({ text: "Hmm.", style: { fontFamily: FONT, fontSize: 18, fill: "#2a2a2a" } });
-  protected setup(): void { this.view.addChild(this.bubble); }
+  /** A painted figure doing a move: k runs 0..1 through it. */
+  private act(sp: Sprite, x: number, y: number, h: number, m: Move | null, hat: number, k: number): void {
+    const t = Math.max(0, Math.min(1, k)), arc = Math.sin(t * Math.PI);
+    this.g.ellipse(x, y, h * 0.16, h * 0.03).fill({ color: 0x000000, alpha: 0.28 });
+    this.stand(sp, x, y - (m === "hop" ? arc * h * 0.2 : 0), h, m === "spin" ? Math.cos(t * Math.PI * 4) || 0.02 : 1);
+    sp.rotation = m === "bow" ? arc * 0.62 : m === "tip" ? arc * -0.06 : 0; if (m === "bow") sp.scale.y *= 1 - arc * 0.12;
+    if (m === "tip") { const hy = y - h * (0.97 + arc * 0.13), w = h * 0.12; this.hats.ellipse(x, hy, w, w * 0.34).fill(hat).stroke({ color: 0x1a120a, width: 2.5 }).ellipse(x, hy - w * 0.3, w * 0.72, w * 0.36).fill(hat).ellipse(x + w * 0.8, hy + w * 0.08, w * 0.55, w * 0.16).fill(hat).stroke({ color: 0x1a120a, width: 2 }); }
+  }
+  private bubble = new Text({ text: "Hmm.", style: { fontFamily: FONT, fontSize: 30, fontWeight: "bold", fill: "#2a2a2a" } });
+  private hats = new Graphics();
+  private pottle!: Sprite; private lee!: Sprite;
+  protected setup(): void { this.pottle = this.person("painted/people/npc3.webp"); this.lee = this.person("painted/people/lee.webp"); this.mid.addChild(this.hats, this.bubble); }
   constructor(rng: Rng, best: number, onDone: (rank: number) => void) { super(best, onDone); this.game2 = new PottleGame(rng); }
   private stepTime(): number { return Math.max(0.5, 0.95 - this.game2.round * 0.04); }
   update(dt: number): void {
@@ -106,60 +137,44 @@ export class PottleScene extends MiniScene {
   private draw(): void {
     if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), p = this.game2;
-    g.rect(0, 0, W, H).fill(0x7aa8c8); g.rect(0, H * 0.62, W, H * 0.38).fill(0x5a8a3a); // sky, lawn
-    g.rect(W * 0.2, H * 0.5, W * 0.6, H * 0.12).fill(0xc8b090); // his garden wall
-    for (let x = W * 0.2; x < W * 0.8; x += 26) g.rect(x, H * 0.5, 2, H * 0.12).fill({ color: 0x8a7050, alpha: 0.6 });
-    g.rect(W * 0.46, H * 0.36, W * 0.08, H * 0.26).fill(0x2a6a3a); // the green gate
+    this.back.visible = true; this.backdrop("puddlebrook", 0.2, 0.5, 2.6); this.dimAll(0);
+    this.hud.style.fontSize = this.phase === "intro" || this.phase === "over" ? 20 : 26;
     const showing = this.phase === "show" && this.showAt < p.shown.length && this.clock >= 0 && this.clock < this.stepTime() * 0.8 ? p.shown[this.showAt] : null;
     const doing = showing ? showing.move : this.phase === "copy" && this.flash > 0 ? this.lastPress : null;
-    this.drawPottle(W * 0.32, H * 0.74, Math.min(W, H * 1.6) * 0.0019, showing ? showing.move : null);
-    this.drawLee(W * 0.68, H * 0.74, Math.min(W, H * 1.6) * 0.0019, this.phase === "copy" || this.phase === "over" ? doing : null);
+    // whose turn it is: a warm pool of light at their feet
+    const his = this.phase === "show" || this.phase === "between", foot = H * 0.84, tall = H * 0.5;
+    g.ellipse(W * (his ? 0.3 : 0.7), foot, W * 0.12, H * 0.045).fill({ color: 0xffe08a, alpha: 0.5 });
+    this.hats.clear();
+    this.act(this.pottle, W * 0.3, foot, tall, showing ? showing.move : null, 0x3a6a2a, showing ? this.clock / (this.stepTime() * 0.8) : 0);
+    this.act(this.lee, W * 0.7, foot, tall * 1.02, this.phase === "copy" || this.phase === "over" ? doing : null, 0x6e4c2c, 1 - this.flash / 0.35);
+    const by = H * 0.24, bx = W * 0.3 + 92;
     this.bubble.visible = !!showing?.hmm;
-    if (showing?.hmm) { this.bubble.x = W * 0.32 - this.bubble.width / 2; this.bubble.y = H * 0.2 + 18 - this.bubble.height / 2; g.roundRect(W * 0.32 - 40, H * 0.2, 80, 36, 14).fill(0xffffff); g.poly([W * 0.32 - 6, H * 0.2 + 34, W * 0.32 + 6, H * 0.2 + 34, W * 0.32, H * 0.2 + 46]).fill(0xffffff); }
+    if (showing?.hmm) { this.bubble.x = bx - this.bubble.width / 2; this.bubble.y = by - this.bubble.height / 2; this.hats.roundRect(bx - 62, by - 28, 124, 56, 22).fill(0xffffff).poly([bx - 40, by + 24, bx - 14, by + 24, bx - 44, by + 48]).fill(0xffffff); }
     this.foot.text = `${keyFor("up")} Tip   ${keyFor("left")} Hop   ${keyFor("right")} Spin   ${keyFor("down")} Bow`;
-    if (this.phase === "intro") { this.intro("MR POTTLE SAYS", "Copy his moves when he stops, but only the ones with a \"Hmm.\"\nTip: remember them in chunks of two or three."); this.place(); return; }
-    this.hud.text = this.phase === "show" ? (showing ? `${showing.hmm ? "\"Hmm.\"" : "..."}   ${MOVE_NAME[showing.move]}` : "Watch Mr Pottle...")
+    if (this.phase === "intro") { this.intro("MR POTTLE SAYS", "Watch his moves. When he stops, copy them.\nIf he doesn't say \"Hmm.\", it doesn't count!"); this.place(); return; }
+    this.hud.text = this.phase === "show" ? (showing ? `${MOVE_NAME[showing.move]}${showing.hmm ? "" : "  (no \"Hmm\")"}` : "Watch Mr Pottle...")
       : this.phase === "copy" ? `Your turn: ${p.at} of ${p.seq.length}`
       : this.phase === "between" ? "\"Hmm!\" (He nods. That's a lot, for him.)"
       : `${p.best ? `You copied ${p.best} moves.` : "Not quite."} The right move was ${MOVE_NAME[p.seq[p.at]]}.\nRank: ${rankName(p.rank())}\n\n${this.press()} to finish`;
     // dots for the string so far
     const n = p.seq.length, dw = 22, x0 = (W - n * dw) / 2;
-    for (let i = 0; i < n; i++) g.circle(x0 + i * dw + dw / 2, H * 0.12 + 50, 7).fill(this.phase !== "show" && i < p.at ? 0xf2c440 : 0x3a3020);
+    for (let i = 0; i < n; i++) g.circle(x0 + i * dw + dw / 2, H * 0.09 + 50, 8).fill(this.phase !== "show" && i < p.at ? 0xf2c440 : 0x3a3020).stroke({ color: 0xfff4dc, width: 1.5 });
     this.place();
-    if (this.phase === "over") { this.hud.y = H * 0.2; g.rect(0, 0, W, H).fill({ color: 0x000000, alpha: 0.35 }); }
+    if (this.phase === "over") { this.dimAll(0.6); this.hud.y = H * 0.26; }
   }
-  private figure(x: number, y: number, s: number, m: Move | null, coat: number, hat: number, cap: boolean): void {
-    const g = this.g, t = performance.now() / 1000;
-    let lift = 0, lean = 0, flip = 1;
-    if (m === "hop") lift = 30 * s; if (m === "bow") lean = 0.6; if (m === "spin") flip = Math.cos(t * 14);
-    const by = y - lift, h = 120 * s;
-    g.ellipse(x, y + 4, 34 * s, 8).fill({ color: 0x000000, alpha: 0.2 });
-    // legs
-    g.rect(x - 12 * s, by - h * 0.42, 9 * s, h * 0.42).fill(0x3a3a4a); g.rect(x + 3 * s, by - h * 0.42, 9 * s, h * 0.42).fill(0x3a3a4a);
-    // body (leans forward for a bow)
-    const bx = x + Math.sin(lean) * h * 0.3 * flip, top = by - h * 0.42 - h * 0.38 * Math.cos(lean);
-    g.roundRect(bx - 20 * s * Math.abs(flip) - 2, top, 40 * s * Math.abs(flip) + 4, h * 0.4, 8).fill(coat);
-    const hx = bx + Math.sin(lean) * h * 0.12, hy = top - h * 0.12;
-    g.circle(hx, hy, h * 0.12).fill(0xf0c8a0);
-    if (cap) {
-      const raise = m === "tip" ? h * 0.16 : 0;
-      g.ellipse(hx, hy - h * 0.09 - raise, h * 0.15, h * 0.05).fill(hat);
-      g.roundRect(hx - h * 0.1, hy - h * 0.17 - raise, h * 0.2, h * 0.08, 4).fill(hat);
-      if (m === "tip") g.rect(hx + h * 0.1, hy - h * 0.2, 5, h * 0.2).fill(coat); // arm up to the cap
-    }
-    if (m === "spin") for (let i = 0; i < 3; i++) g.arc(bx, top + h * 0.2, h * (0.3 + i * 0.05), t * 8 + i, t * 8 + i + 1).stroke({ color: 0xffffff, width: 2, alpha: 0.5 });
-  }
-  private drawPottle(x: number, y: number, s: number, m: Move | null): void { this.figure(x, y, s, m, 0x2a8a4a, 0x5a5a4a, true); }
-  private drawLee(x: number, y: number, s: number, m: Move | null): void { this.figure(x, y, s, m, 0x2e2e34, 0x6e4c2c, true); }
 }
 
 // =============================================================== Jude's Why Chain
+/** What Jude says to a true answer, as they pile up. */
+const IMPRESSED = ["Jolly good. But WHY?", "Hm. Very well. I'll allow it.", "Great galloping custard! Truly?", "Oh, that's rather splendid.", "I was about to say that myself.", "Marvellous! My head is getting fuller."];
 export class WhyScene extends MiniScene {
   readonly id = "why";
   private w: WhyGame;
   private sel = { i: 0 };
   private clock = 0;
   private said = ""; private wasRight = false;
+  private jude!: Sprite;
+  protected setup(): void { this.jude = this.person("painted/people/jude.webp"); }
   constructor(rng: Rng, best: number, onDone: (rank: number) => void) { super(best, onDone); this.w = new WhyGame(rng); }
   /** Chains answered perfectly this game (their field notes are given out by the caller). */
   get perfect(): string[] { return this.w.perfect.map((c) => c.note); }
@@ -173,7 +188,7 @@ export class WhyScene extends MiniScene {
       if (i >= 0) {
         const step = w.step;
         this.wasRight = w.pick(i, this.clock);
-        this.said = this.wasRight ? `Lee: "${step.right}"` : `Jude: "Poppycock! You MADE THAT UP, old bean!"\nLee: "...Fine. ${step.right}"`;
+        this.said = this.wasRight ? `Jude: "${IMPRESSED[w.right % IMPRESSED.length]}"` : `Jude: "Poppycock! You MADE THAT UP, old bean!"\nLee: "...Fine. ${step.right}"`;
         this.wasRight ? sfx.pickup() : sfx.miss();
         this.phase = "said"; this.sel.i = 0;
       }
@@ -184,34 +199,35 @@ export class WhyScene extends MiniScene {
   private draw(): void {
     if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), w = this.w;
-    g.rect(0, 0, W, H).fill(0x3a2a40); g.rect(0, H * 0.7, W, H * 0.3).fill(0x5a3a2a);
-    g.circle(W * 0.12, H * 0.2, 46).fill(0xf08a3a); g.circle(W * 0.12, H * 0.27, 40).fill(0xf6d0b0); // Jude: bright ginger hair, face
-    g.circle(W * 0.105, H * 0.26, 4).fill(0x2a5aa8); g.circle(W * 0.135, H * 0.26, 4).fill(0x2a5aa8);
-    g.roundRect(W * 0.12 - 34, H * 0.27 + 36, 68, 50, 10).fill(0xc83a2a); // red jumper
+    this.backdrop("brookside", 0.62, 0.45, 2.6, 0.35); this.dimAll(0);
+    // Jude himself: he hops when he's impressed and leans in when he's asking
+    const now = performance.now() / 1000, up = this.phase === "said" && this.wasRight ? Math.abs(Math.sin(now * 7)) * H * 0.03 : 0;
+    g.ellipse(W * 0.13, H * 0.9, W * 0.07, H * 0.02).fill({ color: 0, alpha: 0.35 });
+    this.stand(this.jude, W * 0.13, H * 0.9 - up, H * 0.62); this.jude.rotation = this.phase === "said" && !this.wasRight ? Math.sin(now * 22) * 0.03 : Math.sin(now * 2) * 0.015;
     this.hideList();
     if (this.phase === "intro") {
-      this.intro("JUDE'S WHY CHAIN", "Jude must know how EVERYTHING works.\nPick the TRUE answer each time.");
+      this.intro("JUDE'S WHY CHAIN", "Jude asks \"why?\" five times running.\nPick the TRUE answer. He can smell a made-up one.");
       this.place(); return;
     }
     if (this.phase === "over") {
       const r = w.rank();
-      this.hud.text = `${w.right} of ${w.total} true answers.${r >= 4 ? "\nJude: \"Splendiferous! You're a jolly good egg.\" You win." : r >= 2 ? "\nJude: \"Jolly good show, old chap.\"" : "\nJude: \"Utter tosh, old bean! Heaps of it!\""}\nRank: ${rankName(r)}\n\n${this.press()} to finish`;
-      this.foot.text = ""; this.place(); this.hud.y = H * 0.25; return;
+      this.hud.text = `${w.right} of ${w.total} true answers.${r >= 4 ? "\nJude: \"Splendiferous! I have run out of whys. For now.\"" : r >= 2 ? "\nJude: \"Jolly good show, old chap.\"" : "\nJude: \"Utter tosh, old bean! Heaps of it!\""}\nRank: ${rankName(r)}\n\n${this.press()} to finish`;
+      this.foot.text = ""; this.place(); this.hud.y = H * 0.25; this.hud.x = W * 0.24 + Math.max(0, (W * 0.72 - this.hud.width) / 2); return;
     }
     const step = w.done ? null : w.step;
     const qn = w.ci * 5 + w.si + 1;
     if (this.phase === "ask" && step) {
       this.hud.text = `Jude: "${step.q}"`;
-      const x = Math.max(20, W * 0.22), width = Math.min(W - x - 20, 700);
-      this.hud.x = x; this.hud.y = H * 0.12;
+      const x = Math.max(20, W * 0.26), width = Math.min(W * 0.94 - x, 760);
+      this.hud.x = x; this.hud.y = H * 0.12; this.plate(this.hud);
       this.drawList(w.options, this.sel.i, x, Math.max(this.hud.y + this.hud.height + 16, H * 0.3), width);
-      this.foot.text = `Why number ${((qn - 1) % 5) + 1} of 5 · chain ${w.ci + 1} of ${w.chains.length}`;
-      this.foot.x = (W - this.foot.width) / 2; this.foot.y = H - this.foot.height - 14;
+      this.foot.text = `Why number ${((qn - 1) % 5) + 1} of 5`;
+      this.foot.x = (W - this.foot.width) / 2; this.foot.y = H * 0.94 - this.foot.height; this.plate(this.foot);
       return;
     }
     this.hud.text = `${this.said}\n\n${this.press()}`;
     this.foot.text = "";
-    this.hud.x = Math.max(20, W * 0.22); this.hud.y = H * 0.18;
+    this.g.roundRect(W * 0.245, H * 0.22, this.hud.width + 44, this.hud.height + 40, 16).fill({ color: 0x1a1220, alpha: 0.86 }); this.hud.x = W * 0.245 + 22; this.hud.y = H * 0.22 + 20;
   }
 }
 export const CHAIN_NOTES = CHAINS.map((c) => c.note);
@@ -256,7 +272,7 @@ export class LightScene extends MiniScene {
   private draw(): void {
     if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), P = this.puzzle, rows = P.grid.length, cols = P.grid[0].length;
-    g.rect(0, 0, W, H).fill(0x14161e);
+    this.backdrop("lamproom", 0.5, 0.45, 2, 0.72); this.dimAll(0);
     const cell = Math.floor(Math.min((W - 40) / cols, (H - 150) / rows)), ox = (W - cell * cols) / 2, oy = 76 + (H - 150 - cell * rows) / 2;
     const cx = (x: number) => ox + x * cell + cell / 2, cy = (y: number) => oy + y * cell + cell / 2;
     const t = performance.now() / 1000, { segs, lit } = P.trace();
@@ -276,12 +292,12 @@ export class LightScene extends MiniScene {
     }));
     if (at && this.phase === "play") g.roundRect(ox + at.x * cell + 2, oy + at.y * cell + 2, cell - 4, cell - 4, 6).stroke({ color: 0xf2c440, width: 3 });
     this.foot.text = `${keyFor("move")} pick a mirror · ${keyFor("confirm")} turn it · ${keyFor("cancel")} leave`;
-    if (this.phase === "intro") { this.intro("LIGHT BENDER", "Turn the mirrors to light every green target.\nMirrors bounce light at the angle it hits. Blue glass splits it: half through, half bounced."); this.place(); return; }
+    if (this.phase === "intro") { this.intro("LIGHT BENDER", "Turn the mirrors until the beam lights every green lamp.\nBlue glass splits the beam in two."); this.place(); return; }
     this.hud.text = this.phase === "over" ? `Every lamp lit!\nRank: ${rankName(this.rank())}\n\n${this.press()} to finish`
       : this.phase === "lit" ? `Lit! ${P.turns <= this.pars[this.li] ? "In the fewest turns." : `${P.turns} turns (it can be done in ${this.pars[this.li]}).`}${this.clock > 1.4 ? `  ${this.press()}` : ""}`
       : `Puzzle ${this.li + 1} of ${LEVELS.length} · turns ${P.turns}`;
     this.place();
-    if (this.phase === "over") { g.rect(0, 0, W, H).fill({ color: 0x000000, alpha: 0.45 }); this.hud.y = H * 0.3; }
+    if (this.phase === "over") { this.dimAll(0.6); this.hud.y = H * 0.3; }
   }
 }
 
@@ -335,13 +351,13 @@ export class ShadowScene extends MiniScene {
   private draw(): void {
     if (this.gone) return;
     const { W, H } = this, g = this.g.clear(), s = this.s;
-    g.rect(0, 0, W, H).fill(0x1a1410);
+    this.backdrop("qanat", 0.3, 0.25, 2.2, 0.55); this.dimAll(0);
     const wallX = W * 0.06, wallW = W * 0.4, wallY = H * 0.14, wallH = H * 0.42;
-    g.roundRect(wallX, wallY, wallW, wallH, 18).fill(0x8a6a48); // cave wall, lit from in front
+    g.roundRect(wallX, wallY, wallW, wallH, 18).fill(0x7a5638); for (let i = 6; i > 0; i--) g.ellipse(wallX + wallW / 2, wallY + wallH / 2, (wallW / 2) * (i / 6.2), (wallH / 2) * (i / 6.2)).fill({ color: 0xffc878, alpha: 0.11 }); // cave wall, lit by the lamp in front
     g.ellipse(wallX + wallW / 2, wallY + wallH + H * 0.16, wallW / 2, H * 0.12).fill(s.topLit ? 0x7a5a3a : 0x2a2018); // the floor patch under the overhead lamp
     this.hideList();
     if (this.phase === "intro") {
-      this.intro("SHADOW CAVE", "Name the object from its shadow on the wall.\nIf two answers cast the same shadow, light the overhead lamp. Only then!");
+      this.intro("SHADOW CAVE", "Something is making a shadow on the wall. What is it?\nCan't tell? Light the lamp above it for a second shadow.\nBut only if you need to!");
       this.place(); return;
     }
     if (this.phase === "over") {
@@ -363,7 +379,7 @@ export class ShadowScene extends MiniScene {
     let yy = top; const per = (end - top) / items.length;
     items.forEach((_, i) => { const k = s.topLit ? i : i - 1; if (k >= 0) this.icon(rd.options[k], lx + lw - 30, yy + per / 2 - 4, 13); yy += per; });
     this.foot.text = `${keyFor("move")} choose · ${keyFor("confirm")} pick · ${keyFor("cancel")} leave`;
-    this.foot.x = (W - this.foot.width) / 2; this.foot.y = H - this.foot.height - 14;
+    this.foot.x = (W - this.foot.width) / 2; this.foot.y = H * 0.94 - this.foot.height; this.plate(this.foot);
   }
 }
 
@@ -372,14 +388,17 @@ export class ShadowScene extends MiniScene {
  *  side to side as the air tips them, so the trick is to move to where a leaf WILL be. Ends with the number caught. */
 export class LeafScene extends MiniScene {
   readonly id = "mini-leaves";
+  protected readonly prizes = false;
+  private lee!: Sprite;
   private bg = new Sprite();
-  private back = new Graphics();
+  private scenery = new Graphics();
   private t = 0; private left = 25; private caught = 0; private missed = 0;
   private x = 0.5; private spawn = 0;
   private leaves: { x0: number; y: number; amp: number; freq: number; ph: number; vy: number; col: number; rot: number }[] = [];
   constructor(private rng: Rng, onDone: (caught: number) => void) { super(0, onDone); }
   protected setup(): void {
-    this.view.addChildAt(this.back, 0); this.view.addChildAt(this.bg, 0);
+    this.lee = this.person("painted/people/lee.webp"); this.view.setChildIndex(this.mid, 1);
+    this.view.addChildAt(this.scenery, 0); this.view.addChildAt(this.bg, 0);
     const c = document.createElement("canvas"); c.width = 2; c.height = 256; const x = c.getContext("2d")!; const gr = x.createLinearGradient(0, 0, 0, 256);
     gr.addColorStop(0, "#5a8ec8"); gr.addColorStop(0.7, "#bcd8ec"); gr.addColorStop(1, "#f4e8c8"); x.fillStyle = gr; x.fillRect(0, 0, 2, 256);
     this.bg.texture = Texture.from(c); this.fit();
@@ -387,23 +406,23 @@ export class LeafScene extends MiniScene {
   resize(w: number, h: number): void { super.resize(w, h); this.fit(); }
   private fit(): void {
     const { W, H } = this; this.bg.width = W; this.bg.height = H;
-    this.back.clear();
+    this.scenery.clear();
     // clouds below the mountain's edge, a tree on each side, the terrace grass
-    for (let i = 0; i < 9; i++) this.back.ellipse(((i * 0.137 + 0.05) % 1) * W, H * (0.55 + (i % 3) * 0.05), W * 0.12, H * 0.05).fill({ color: 0xffffff, alpha: 0.7 });
-    this.back.rect(0, H * 0.9, W, H * 0.1).fill(0x6a9a4a);
-    for (const tx of [W * 0.04, W * 0.96]) { this.back.rect(tx - W * 0.012, H * 0.25, W * 0.024, H * 0.66).fill(0x6a4a2a); this.back.circle(tx, H * 0.2, W * 0.09).fill(0x4a7a3a); this.back.circle(tx + W * 0.04, H * 0.27, W * 0.06).fill(0x5a8a40); }
+    for (let i = 0; i < 9; i++) this.scenery.ellipse(((i * 0.137 + 0.05) % 1) * W, H * (0.55 + (i % 3) * 0.05), W * 0.12, H * 0.05).fill({ color: 0xffffff, alpha: 0.7 });
+    this.scenery.rect(0, H * 0.9, W, H * 0.1).fill(0x6a9a4a);
+    for (const tx of [W * 0.04, W * 0.96]) { this.scenery.rect(tx - W * 0.012, H * 0.25, W * 0.024, H * 0.66).fill(0x6a4a2a); for (let i = 0; i < 26; i++) { const a = i * 2.4, r = Math.sqrt(i / 26) * W * 0.085; this.scenery.circle(tx + Math.cos(a) * r, H * 0.2 + Math.sin(a) * r, W * (0.03 + (i % 3) * 0.006)).fill([0x8a4a20, 0xb8682a, 0xd8922e, 0xa8562a, 0xe0aa40][i % 5]); } }
   }
   update(dt: number): void {
     if (this.gone) return;
     const { W, H } = this; this.g.clear();
     if (this.phase === "intro") {
-      this.intro("Leaf Catch", "Catch the falling leaves in the basket before they touch the ground.\nLeaves don't fall straight: they swing from side to side. Move to where a leaf is GOING to be.");
-      this.hud.text = this.hud.text.replace("Expert: 2 salves. Master: a cap.\n\n", "");
+      this.dimAll(0); this.intro("LEAF CATCH", "Catch the leaves in the basket before they land.\nThey swing as they fall, so go to where a leaf is GOING to be.");
       this.place();
       if (this.ok()) { this.phase = "play"; sfx.join(); }
       if (this.inp.wasPressed("cancel")) { this.phase = "play"; this.left = 0; }
       return;
     }
+    this.dimAll(0);
     if (this.phase === "play") {
       this.t += dt; this.left -= dt;
       const sp = 0.75 * dt;
@@ -428,6 +447,7 @@ export class LeafScene extends MiniScene {
       this.g.poly([...pt(-r * 1.4, 0), ...pt(0, -r * 0.6), ...pt(r * 1.4, 0), ...pt(0, r * 0.6)]).fill(l.col).stroke({ color: 0x5a3010, width: 1.5 });
       this.g.moveTo(...(pt(-r * 1.4, 0) as [number, number])).lineTo(...(pt(r * 1.4, 0) as [number, number])).stroke({ color: 0x5a3010, width: 1 });
     }
+    this.stand(this.lee, this.x * W, H * 0.97, H * 0.34); // Lee behind his basket
     // basket
     const bx = this.x * W, byy = 0.86 * H, bw = W * 0.075;
     this.g.poly([bx - bw, byy, bx + bw, byy, bx + bw * 0.75, byy + H * 0.07, bx - bw * 0.75, byy + H * 0.07]).fill(0xa8783a).stroke({ color: 0x5a3a14, width: 3 });
@@ -437,7 +457,7 @@ export class LeafScene extends MiniScene {
       this.hud.text = `Leaves caught: ${this.caught}     Time: ${Math.ceil(Math.max(0, this.left))}`;
       this.foot.text = `${keyFor("left")} / ${keyFor("right")}: move the basket`;
     } else {
-      this.g.rect(0, 0, W, H).fill({ color: 0, alpha: 0.5 });
+      this.dimAll(0.55);
       this.hud.text = `Time's up!\n\nLee caught ${this.caught} leaves.${this.caught >= 20 ? " Nan's twenty, and more!" : this.caught >= 12 ? " Not bad at all." : " The rest blew off the mountain."}\n\n${this.press()} to carry on`;
       this.foot.text = "";
       if (this.ok() || this.inp.wasPressed("cancel")) { this.finish(this.caught); return; }

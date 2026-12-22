@@ -9,8 +9,8 @@ export interface Hook {
   script: string;
   /** Text that the line must contain. Left out: the scene plays as the script starts. */
   line?: string;
-  /** Before or after that line (default before). */
-  when?: "before" | "after";
+  /** Before or after that line (default before); "end" is the end of the script, with no line. */
+  when?: "before" | "after" | "end";
 }
 
 export const HOOKS: Hook[] = [
@@ -33,6 +33,35 @@ export const HOOKS: Hook[] = [
   { scene: "tin-in-hand", script: "relapse", line: "A fresh lull, warm in the tin" },
   { scene: "halloran-falls", script: "halloranDown", line: "He goes down by the fire" },
   { scene: "halls-burn", script: "burning", line: "The brood halls are already burning", when: "after" },
+];
+
+/** God Lee's big moments (moments.ts). Each plays just before (or after) the line that tells it. */
+export const GODLEE_HOOKS: Hook[] = [
+  { scene: "gl-morning", script: "opening" },
+  { scene: "gl-greyship", script: "greyShip", line: "A shadow slides over the square" },
+  { scene: "gl-burst", script: "afterBurst", line: "Lee doesn't remember the next part" },
+  // the first friend, and the end of the Grand Clash
+  { scene: "gl-race", script: "race", line: "Off they shoot round the spire" },
+  { scene: "gl-dock", script: "race", line: "They sit on the dock with their legs over the clouds" },
+  { scene: "gl-dome", script: "nanShield", line: "Nan Tilly lifts her hands" },
+  { scene: "gl-ordinary", script: "nanShield", line: "The dome flickers out" },
+  { scene: "gl-spark", script: "spark", line: "Light comes. Not a flood this time" },
+  { scene: "gl-lamp", script: "lamp", line: "All along the edge of Cloudspire" },
+  // the lighthouse attacked
+  { scene: "gl-blaze", script: "pram", line: "Flame wraps round Lee like a cloak" },
+  { scene: "gl-greyface", script: "greyLighthouse", line: "A small girl. Grey from head to toe" },
+  { scene: "gl-lampdies", script: "greyLighthouse", line: "swings round and points at the lighthouse" },
+  // the Gloam, the Spire, home
+  { scene: "gl-reunion", script: "cages", line: "He unlocks the big cage" },
+  { scene: "gl-skye", script: "bridge9", line: "Colour floods into her face" },
+  { scene: "gl-godlee", script: "umbrax", line: "The light that comes back is every colour at once" },
+  { scene: "gl-march", script: "toSpire", line: "Tents in every colour stand on the grey ridge" },
+  { scene: "gl-spire", script: "umbraxLast", line: "At the very top of the Spire" },
+  { scene: "gl-colours", script: "umbraxEnd", line: "Colour comes flooding back into the land", when: "after" },
+  { scene: "gl-lanterns", script: "bertram2", line: "God Lee touches the lantern" },
+  { scene: "gl-hatch", script: "hatch", line: "The egg splits open" },
+  { scene: "gl-remember", script: "riftEnding", when: "end" },
+  { scene: "gl-credits", script: "hatch", line: "Thank you for playing God Lee", when: "after" },
 ];
 
 const has = (st: Step, text: string): boolean => "say" in st && st.text.includes(text);
@@ -60,7 +89,7 @@ export function weaveCutscenes(story: Story, hooks: Hook[] = HOOKS): Hook[] {
     if (!sc) { missed.push(h); continue; }
     const cut: Step = { cut: h.scene };
     const already = (list: Step[]) => list.some((s) => "cut" in s && s.cut === h.scene);
-    if (!h.line) { if (!already(sc)) sc.unshift(cut); continue; }
+    if (!h.line) { if (!already(sc)) { if (h.when === "end") sc.push(cut); else sc.unshift(cut); } continue; }
     const f = findLine(sc, h.line);
     if (!f) { missed.push(h); continue; }
     if (already(f.list)) continue;

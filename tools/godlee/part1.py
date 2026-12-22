@@ -81,8 +81,6 @@ S["opening"] = [
     mood("tender"), {"join": CHARLEE},
     n("Lee's shed smells of oil, toast and dog."),
     say(LEE, "Last bolt... and... done. Charlee, look. The Lantern Launcher. It's finished."),
-    n("Charlee lifts one enormous floppy ear, then the other, and thumps his tail on the floor."),
-    say(CHARLEE, "Wuff."),
     say(LEE, "It throws a lantern higher than the bakery chimney. Probably. Unless it blows up. It won't blow up."),
     n("Charlee looks at the Launcher. Charlee looks at Lee. Charlee slowly backs away, one paw at a time, until he is behind Lee."),
     say(LEE, "Fine. You'll see. Tonight's Lantern Night, and this year somebody wins with their brains instead of their biceps."),

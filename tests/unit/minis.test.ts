@@ -39,12 +39,12 @@ describe("Jude's Why Chain", () => {
     const longest = steps.filter((s) => s.right.length > Math.max(...s.wrong.map((w) => w.length))).length;
     expect(longest / steps.length).toBeLessThan(0.7);
   });
-  it("all right quickly is Legend, slow is Master, 7 is Pro", () => {
+  it("all right quickly is Legend, slow is Master, 3 of 5 is Pro", () => {
     const g = new WhyGame(seeded(3));
     while (!g.done) g.pick(g.answer, 4);
-    expect(g.total).toBe(10); expect(g.rank()).toBe(5); expect(g.perfect.length).toBe(2);
+    expect(g.total).toBe(5); expect(g.rank()).toBe(5); expect(g.perfect.length).toBe(1);
     const h = new WhyGame(seeded(4)); while (!h.done) h.pick(h.answer, 12); expect(h.rank()).toBe(4);
-    const k = new WhyGame(seeded(5)); let n = 0; while (!k.done) k.pick(n++ < 3 ? (k.answer + 1) % 3 : k.answer, 2); expect(k.rank()).toBe(2);
+    const k = new WhyGame(seeded(5)); let n = 0; while (!k.done) k.pick(n++ < 2 ? (k.answer + 1) % 3 : k.answer, 2); expect(k.rank()).toBe(2);
   });
 });
 

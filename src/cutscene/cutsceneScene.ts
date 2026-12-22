@@ -1,7 +1,8 @@
 // Plays a cut scene over whatever is underneath: a run of shots, each a stack of painted layers seen through a
 // moving camera (layers further back move less, so the land has depth), with cinema bars, a colour grade, cuts,
-// fades and flashes between shots, and sounds on cue. Esc (or the Skip button) ends it; Enter asks first,
-// because Enter is also how the player reads on through dialogue.
+// fades and flashes between shots, and sounds on cue. Enter hurries on to the next shot (not in a shot's first
+// moment, because Enter is also how the player reads on through dialogue); Esc (or the Skip button) ends it.
+// A scene with `hold` stays up, still moving, behind the next few lines of the story (exploreScene.ts keeps it).
 import { Container, Sprite, Text, Texture, type FederatedPointerEvent } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
@@ -9,6 +10,7 @@ import { device } from "../core/device";
 import { keyFor } from "../core/input";
 import { setScale } from "../battle/art";
 import { VH, VW, clamp01, type G } from "./kit";
+import { picturesFor, picturesHere, dropPictures } from "./pictures";
 
 export interface Cam { x: number; y: number; z: number; r?: number; }
 export interface Frame { /** seconds into the shot */ t: number; /** 0..1 through the shot */ p: number; /** seconds into the whole scene */ T: number; }
@@ -34,7 +36,11 @@ export interface Shot {
   /** How strongly lights glow (default 0.7). */
   bloom?: number;
 }
-export interface CutDef { id: string; music?: string; shots: Shot[]; }
+export interface CutDef { id: string; music?: string; shots: Shot[]; /** How many lines of the story the last shot stays behind. */ hold?: number; }
+/** How long a scene waits for its paintings before it goes on without them, in seconds. */
+const PATIENCE = 4;
+/** A shot can be hurried on from this many seconds in. */
+const HURRY_FROM = 0.5;
 
 const EASE = { inout: (p: number) => (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2), out: (p: number) => 1 - (1 - p) ** 3, in: (p: number) => p * p * p, linear: (p: number) => p };
 
@@ -46,13 +52,16 @@ export class CutsceneScene implements Scene {
   private prev = document.createElement("canvas");
   private tex: Texture | null = null;
   private sprite = new Sprite();
-  private skipText = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#d8cdb6", fontStyle: "italic" } });
+  private skipText = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 17, fill: "#e8dcc2", fontStyle: "italic" } });
   private game!: Game;
   private T = 0;
   private shot = 0;
   private st = 0;
   private cued = new Set<string>();
-  private asked = 0;
+  private needs: Set<string>[] = [];
+  private waited = 0;
+  private still = false;
+  private drawn = 0;
   private finished = false;
   /** Screenshots in tests freeze the scene on a frame. */
   hold = false;
@@ -66,50 +75,66 @@ export class CutsceneScene implements Scene {
   enter(game: Game): void {
     this.game = game;
     this.sprite.eventMode = "static";
-    this.sprite.on("pointertap", (e: FederatedPointerEvent) => { if (e.global.x > this.w - 140 && e.global.y > this.h - 70) this.end(); else this.ask(); });
+    this.sprite.on("pointertap", (e: FederatedPointerEvent) => { if (e.global.x > this.w - 140 && e.global.y > this.h - 70) this.end(); else this.hurry(); });
     this.skipText.eventMode = "static"; this.skipText.cursor = "pointer"; this.skipText.on("pointertap", () => this.end());
     this.view.addChild(this.sprite, this.skipText);
   }
-  exit(): void { this.tex?.destroy(true); }
+  exit(): void { this.tex?.destroy(true); this.tex = null; if (!this.def.hold || this.still) dropPictures(); }
+  /** Turns this into the held picture: the last shot, going on quietly behind the story's lines. */
+  asStill(game: Game, T: number): this { this.still = true; this.game = game; this.shot = this.def.shots.length - 1; this.st = this.def.shots[this.shot].dur; this.T = T; this.view.addChild(this.sprite); this.resize(game.width, game.height); return this; }
+  get time(): number { return this.T; }
 
   resize(w: number, h: number): void {
     this.w = w; this.h = h;
-    const res = Math.min(2, (window.devicePixelRatio || 1) * (device.zoom || 1)), pw = Math.min(2200, Math.round(w * res)), ph = Math.round((pw * h) / w);
+    const res = Math.min(2, (window.devicePixelRatio || 1) * (device.zoom || 1)), pw = Math.min(this.still ? 1280 : 2200, Math.round(w * res)), ph = Math.round((pw * h) / w);
     this.cv.width = pw; this.cv.height = ph; this.prev.width = pw; this.prev.height = ph;
     this.tex?.destroy(true); this.tex = Texture.from(this.cv); this.sprite.texture = this.tex;
     this.sprite.width = w; this.sprite.height = h;
-    this.skipText.anchor.set(1, 1); this.skipText.x = w - 18; this.skipText.y = h - 14;
+    this.skipText.anchor.set(1, 1); this.skipText.x = w * 0.945; this.skipText.y = h * 0.945; // inside the part every television shows
   }
 
-  private ask(): void { if (this.asked > 0) { this.end(); return; } this.asked = 2.5; }
+  /** On to the next shot. */
+  private hurry(): void { if (this.st >= HURRY_FROM && this.ready(this.shot + 1)) this.next(); }
+  private next(): void {
+    // keep the last frame of this shot for the next one to dissolve from
+    const pg = this.prev.getContext("2d")!; pg.setTransform(1, 0, 0, 1, 0, 0); pg.clearRect(0, 0, this.prev.width, this.prev.height); pg.drawImage(this.cv, 0, 0);
+    if (this.shot + 1 >= this.def.shots.length) { this.end(); return; }
+    this.shot++; this.st = 0; this.waited = 0;
+  }
+  /** Has shot n got its pictures? Asks for them the first time, by drawing the shot once where nobody sees it. */
+  private ready(n: number): boolean {
+    const s = this.def.shots[n]; if (!s) return true;
+    if (!this.needs[n]) this.needs[n] = picturesFor(() => { const g = this.prev.getContext("2d")!; for (const L of s.layers) { g.save(); L.draw(g, { t: 0, p: 0, T: 0 }); g.restore(); } });
+    return picturesHere(this.needs[n]) || this.waited > PATIENCE;
+  }
   private end(): void { if (this.finished) return; this.finished = true; this.onDone(); }
 
   update(dt: number): void {
     if (this.finished) return;
     const inp = this.game.input;
     if (inp.wasPressed("cancel")) { this.end(); return; }
-    if (inp.wasPressed("confirm")) this.ask();
-    this.asked = Math.max(0, this.asked - dt);
     if (this.hold) return;
+    if (this.T === 0 && !this.ready(0)) { this.waited += dt; return; }
+    this.ready(this.shot + 1); // ask for the next one early
+    if (inp.wasPressed("confirm")) this.hurry();
+    if (this.finished) return;
     this.T += dt; this.st += dt;
     const s = this.def.shots[this.shot];
     for (const [i, [at, fn]] of (s.cues ?? []).entries()) { const k = `${this.shot}:${i}`; if (this.st >= at && !this.cued.has(k)) { this.cued.add(k); try { fn(); } catch { /* sound may be off */ } } }
-    if (this.st >= s.dur) {
-      // keep the last frame of this shot for the next one to dissolve from
-      const pg = this.prev.getContext("2d")!; pg.setTransform(1, 0, 0, 1, 0, 0); pg.clearRect(0, 0, this.prev.width, this.prev.height); pg.drawImage(this.cv, 0, 0);
-      this.shot++; this.st = 0;
-      if (this.shot >= this.def.shots.length) { this.shot = this.def.shots.length - 1; this.end(); }
-    }
+    if (this.st >= s.dur) { if (this.ready(this.shot + 1)) this.next(); else this.waited += dt; }
   }
+  /** The held picture: called by the world while the story's lines show over it. */
+  idle(dt: number): void { this.T += dt; this.st += dt; this.drawn += dt; if (this.drawn >= 1 / 24) { this.drawn = 0; this.render(); } }
 
   render(): void {
     if (!this.tex || this.finished) return;
     const g = this.g, W = this.cv.width, H = this.cv.height, s = this.def.shots[this.shot];
     const p = clamp01(this.st / s.dur), e = EASE[s.ease ?? "inout"](p), f: Frame = { t: this.st, p, T: this.T };
     const a = s.from, b = s.to ?? s.from, cam: Cam = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: a.z + (b.z - a.z) * e, r: (a.r ?? 0) + ((b.r ?? 0) - (a.r ?? 0)) * e };
+    if (this.still) cam.y += 14 * clamp01((this.st - s.dur) / 0.7); // lifted clear of the words
     // the 320 x 180 world fits inside the screen; a tall phone sees a little more above and below
     const k = Math.min(W / VW, H / VH) * (H > W ? 1.25 : 1);
-    const sh = s.shake ? s.shake(p) : 0, jx = sh ? (Math.random() - 0.5) * sh : 0, jy = sh ? (Math.random() - 0.5) * sh * 0.7 : 0;
+    const sh = s.shake && !this.still ? s.shake(p) : 0, jx = sh ? (Math.random() - 0.5) * sh : 0, jy = sh ? (Math.random() - 0.5) * sh * 0.7 : 0;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
     g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
     setScale(1);
@@ -119,7 +144,7 @@ export class CutsceneScene implements Scene {
       if (cam.r) { g.translate(cx, cy); g.rotate(cam.r * pf); g.translate(-cx, -cy); }
       g.save(); L.draw(g, f); g.restore();
     }
-    if (s.over) { g.setTransform(k, 0, 0, k, W / 2 - (VW / 2) * k, H / 2 - (VH / 2) * k); g.save(); s.over(g, f); g.restore(); }
+    if (s.over && !this.still) { g.setTransform(k, 0, 0, k, W / 2 - (VW / 2) * k, H / 2 - (VH / 2) * k); g.save(); s.over(g, f); g.restore(); }
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
     // bloom: a tiny copy of the frame, scaled back up soft and screened over it, so lights glow
     const bw = Math.max(8, Math.round(W / 8)), bh = Math.max(8, Math.round(H / 8));
@@ -141,13 +166,14 @@ export class CutsceneScene implements Scene {
     if (into === "white") { const o = 1 - clamp01(it / 0.5); if (o > 0) { g.fillStyle = `rgba(255,250,240,${o})`; g.fillRect(0, 0, W, H); } }
     if (into === "dissolve" && this.shot > 0) { const o = 1 - clamp01(it / 1); if (o > 0) { g.globalAlpha = o; g.drawImage(this.prev, 0, 0); g.globalAlpha = 1; } }
     // out of the last shot: to black
-    if (this.shot === this.def.shots.length - 1) { const o = clamp01((this.st - (s.dur - 0.8)) / 0.8); if (o > 0) { g.fillStyle = `rgba(0,0,0,${o})`; g.fillRect(0, 0, W, H); } }
+    if (this.shot === this.def.shots.length - 1 && !this.def.hold) { const o = clamp01((this.st - (s.dur - 0.8)) / 0.8); if (o > 0) { g.fillStyle = `rgba(0,0,0,${o})`; g.fillRect(0, 0, W, H); } }
     // cinema bars slide in over the first second
     const bar = (s.bars ?? 0.11) * H * Math.min(1, this.T / 0.6);
+    if (this.T === 0) { g.fillStyle = "#000"; g.fillRect(0, 0, W, H); }
     g.fillStyle = "#000"; g.fillRect(0, 0, W, bar); g.fillRect(0, H - bar, W, bar);
     this.tex.source.update();
-    this.skipText.text = this.asked > 0 ? (device.taps ? "Tap again to skip" : `Press ${keyFor("confirm")} again to skip`) : device.taps ? "Skip ▸" : `${keyFor("cancel")} to skip`;
-    this.skipText.alpha = this.asked > 0 ? 1 : Math.max(0.35, 1 - this.T / 3);
+    this.skipText.text = device.taps ? "Skip ▸" : `${keyFor("confirm")}: next    ${keyFor("cancel")}: skip`;
+    this.skipText.alpha = Math.max(0.5, 1 - this.T / 4);
   }
 }
 
