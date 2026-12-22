@@ -416,6 +416,21 @@
    "bodge": {
     "file": "bodge.webp",
     "h": 2.05
+   },
+   "gl-lampcrab": {
+    "file": "gl-lampcrab.webp",
+    "h": 1.2,
+    "still": true
+   },
+   "gg-clonk2": {
+    "file": "gg-clonk2.webp",
+    "h": 3.2,
+    "still": true
+   },
+   "gg-pup": {
+    "file": "gg-pup.webp",
+    "h": 0.85,
+    "still": true
    }
   }
  },
