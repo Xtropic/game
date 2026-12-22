@@ -21243,7 +21243,7 @@
    "id": "tidewhistle-hooks",
    "map": "gl-in-tidewhistle-tip",
    "x": 3,
-   "y": 2,
+   "y": 1,
    "look": "th-rack",
    "talk": [
     {
@@ -21574,7 +21574,7 @@
    "id": "q-twbells-2-find",
    "map": "gl-in-tidewhistle-tip",
    "x": 3,
-   "y": 2,
+   "y": 1,
    "look": "th-rack",
    "talk": [
     {

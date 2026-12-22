@@ -26,7 +26,7 @@ const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(60000);
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
-  const press = async (k, ms = 120) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
+  const press = async (k, ms = 120) => { await page.keyboard.press(k, { delay: k.startsWith("Arrow") ? 70 : 0 }); await page.waitForTimeout(ms); };
   const ex = () => page.evaluate(() => window.__lull.explore());
   const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
   const views = []; const shot = async (n) => { const d = await ex(); views.push([n, d.map, d.x, d.y, await flags()]); }; // photographed at the end, on a TV-sized page
@@ -101,7 +101,7 @@ try {
   if (want("rooms")) { await start(); for (const r of meta.rooms) { await go(r); await shot(r); for (const id of await page.evaluate(() => window.__lull.scene().shown.map((s) => s.a.id))) { const d = await talk(id); if (d.choosing) { await pick((await label()).at(-1)); } } const out = await page.evaluate((r) => window.__lull.scene().story.steps.find((s) => s.map === r && s.do[0]?.goto).do[0].goto.map, r); await go(out); } ok(`in and out of ${meta.rooms.length} rooms`); }
   for (const [q, [giver, yes, stops]] of Object.entries(T.quests)) if (want(q)) {
     await start(); const t0 = walked, who = `${ID}-${giver}`; await visit(who, yes); if (!(await flags())[`quest.${q}.1`]) fail(`${q} didn't start`);
-    let k = 0; for (const s of stops) { const [id, answer] = [s].flat(), n = Object.keys(await flags()).length; await visit(id.startsWith("q-") ? id : `${ID}-${id}`, answer); k++; if (Object.keys(await flags()).length <= n) fail(`${q}: ${id} changed nothing`); else ok(`${q}: stop ${k}, ${id}`); }
+    let k = 0; for (const s of stops) { const [id, answer] = [s].flat(), n = JSON.stringify(await flags()); await visit(id.startsWith("q-") ? id : `${ID}-${id}`, answer); k++; if (JSON.stringify(await flags()) === n) fail(`${q}: ${id} changed nothing`); else ok(`${q}: stop ${k}, ${id}`); }
     await visit(who); const f = await flags(); if (!f[`quest.${q}.end`]) fail(`${q} didn't end`); else ok(`QUEST DONE: ${q}, ${Math.round(walked - t0)} s of running`);
     if (f.stage !== T.stage) fail(`the story moved to ${f.stage}`);
   }
