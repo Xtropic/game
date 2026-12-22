@@ -689,7 +689,7 @@ def build(mid, pats):
             q = cityart.picture(it["pic"]); w = int(it["w"] * PX); q = q.resize((w, int(q.height * w / q.width)), Image.LANCZOS)
             if q.height < (it.get("deep", 0) - .3) * PX: print(f"  WARNING {mid}: {it['pic']} at {it['x']},{it['y']} is {q.height / PX:.1f} tiles tall but blocks {it['deep']}")
             X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
-            if not it.get("hang") and not it.get("when"):
+            if not it.get("hang") and not it.get("when") and not it.get("flat"):
                 m = int(PX * .5); sh = Image.new("RGBA", (w + 2 * m, int(PX * .6) + 2 * m), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((m + w * .03, m, m + w * .99, m + PX * .6), fill=(0, 0, 0, 100))
                 im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(PX * .15)), (max(0, X - m), int((it["y"] + 1 + A) * PX - PX * .38) - m))
             if not it.get("when"): im.alpha_composite(q, (max(0, X), max(0, Y)))
