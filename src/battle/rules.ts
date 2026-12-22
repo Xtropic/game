@@ -296,7 +296,7 @@ export const FOES = {
   nerve: 80,
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-export const TANDEM = { hp: 0.3, hit: 0.27, nerve: 0.31 };
+export const TANDEM = { hp: 0.36, hit: 0.27, nerve: 0.31 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 4.5; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
