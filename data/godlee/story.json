@@ -52499,7 +52499,7 @@
                  }
                 },
                 {
-                 "sfx": "ding"
+                 "sfx": "clank"
                 },
                 {
                  "say": "",
@@ -52527,14 +52527,27 @@
                 },
                 {
                  "look": {
-                  "x": 13,
+                  "x": 14,
                   "y": 15,
                   "stay": true,
                   "secs": 1.4
                  }
                 },
                 {
+                 "set": {
+                  "countess.open": true
+                 }
+                },
+                {
                  "sfx": "clank"
+                },
+                {
+                 "look": {
+                  "x": 14,
+                  "y": 15,
+                  "stay": true,
+                  "secs": 1.2
+                 }
                 },
                 {
                  "say": "",
@@ -53098,7 +53111,7 @@
                  }
                 },
                 {
-                 "sfx": "ding"
+                 "sfx": "clank"
                 },
                 {
                  "say": "",
@@ -53126,14 +53139,27 @@
                 },
                 {
                  "look": {
-                  "x": 13,
+                  "x": 14,
                   "y": 15,
                   "stay": true,
                   "secs": 1.4
                  }
                 },
                 {
+                 "set": {
+                  "countess.open": true
+                 }
+                },
+                {
                  "sfx": "clank"
+                },
+                {
+                 "look": {
+                  "x": 14,
+                  "y": 15,
+                  "stay": true,
+                  "secs": 1.2
+                 }
                 },
                 {
                  "say": "",
@@ -54215,7 +54241,7 @@
                  }
                 },
                 {
-                 "sfx": "ding"
+                 "sfx": "clank"
                 },
                 {
                  "say": "",
@@ -54243,14 +54269,27 @@
                 },
                 {
                  "look": {
-                  "x": 13,
+                  "x": 14,
                   "y": 15,
                   "stay": true,
                   "secs": 1.4
                  }
                 },
                 {
+                 "set": {
+                  "countess.open": true
+                 }
+                },
+                {
                  "sfx": "clank"
+                },
+                {
+                 "look": {
+                  "x": 14,
+                  "y": 15,
+                  "stay": true,
+                  "secs": 1.2
+                 }
                 },
                 {
                  "say": "",
@@ -54814,7 +54853,7 @@
                  }
                 },
                 {
-                 "sfx": "ding"
+                 "sfx": "clank"
                 },
                 {
                  "say": "",
@@ -54842,14 +54881,27 @@
                 },
                 {
                  "look": {
-                  "x": 13,
+                  "x": 14,
                   "y": 15,
                   "stay": true,
                   "secs": 1.4
                  }
                 },
                 {
+                 "set": {
+                  "countess.open": true
+                 }
+                },
+                {
                  "sfx": "clank"
+                },
+                {
+                 "look": {
+                  "x": 14,
+                  "y": 15,
+                  "stay": true,
+                  "secs": 1.2
+                 }
                 },
                 {
                  "say": "",
@@ -55131,7 +55183,7 @@
     }
    ],
    "when": {
-    "not": "countess.home"
+    "not": "countess.open"
    },
    "name": "Golden doors"
   },

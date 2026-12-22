@@ -193,7 +193,12 @@ def worldsign(im, d, k, _="1"): bar(im, (.6, 1.45), (.6, .8), .12, GOLD, k); box
 @thing(7, 1.3)
 def lamps(im, d, k, _="1"):  # a string of little glass lamps, all lit
     dip = lambda x: .12 + .34 * abs(math.sin(x / 7 * math.pi * 2)); rope(im, [(x, dip(x)) for x in np.linspace(.05, 6.95, 40)], k, .045, GOLD)
-    for i in range(12): x = .4 + i * .564; y = dip(x) + .22; c = ((255, 214, 110), (255, 150, 130), (150, 214, 250), (190, 240, 150))[i % 4]; glow(im, x, y + .05, .42, c, k, 150); disc(im, x, y, .13, c, k, .16, .95, 1.1)
+    for i in range(12): x = .6 + i * .527; y = dip(x) + .22; c = ((255, 214, 110), (255, 150, 130), (150, 214, 250), (190, 240, 150))[i % 4]; glow(im, x, y + .05, .36, c, k, 150); disc(im, x, y, .13, c, k, .16, .95, 1.1)
+@thing(1.4, 1.7)
+def handlepost(im, d, k, _="1"):  # the hatch handle, hung on its hook
+    bar(im, (.7, 1.65), (.7, .15), .16, WOOD, k); bar(im, (.35, .28), (1.05, .28), .12, WOOD, k); q = ImageDraw.Draw(im)
+    for w, c in ((.2, INK), (.13, GOLD)): o = (.2 - w) / 2; q.ellipse(((.34 + o) * k, (.34 + o) * k, (1.06 - o) * k, (1.06 - o) * k), outline=c, width=int(w * k))
+    bar(im, (.7, .98), (.7, 1.3), .16, BRASS, k); poly(im, [(.95, 1.0), (1.32, 1.08), (1.28, 1.34), (.91, 1.26)], CREAM, k, .92, 1.04, 2)
 @thing(9, 14)
 def mast(im, d, k, _="1"):
     bar(im, (4.5, 13.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 13.65 * k, 5.4 * k, 13.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))
@@ -244,13 +249,13 @@ def globe(im, d, k, _="1"):  # the world, in a brass ring
     disc(im, .75, .75, .66, BRASS, k); disc(im, .75, .75, .55, (86, 164, 206), k); q = ImageDraw.Draw(im)
     for P in ([(.4, .5), (.6, .36), (.78, .48), (.7, .68), (.5, .72)], [(.82, .8), (1.0, .7), (1.12, .84), (1.0, 1.04), (.86, 1.0)], [(.5, .95), (.62, .88), (.68, 1.06), (.56, 1.14)]): q.polygon([(x * k, y * k) for x, y in P], fill=(122, 186, 92), outline=INK)
     bar(im, (.22, 1.2), (1.28, .3), .05, GOLD, k)
-@thing(18, 10.6)
+@thing(18.4, 10.6)
 def globetrack(im, d, k, _="1"):  # a brass groove in the floor: right, down and back to the middle, on to the left, down, and right again into its hollow
     P = [(1.5, .9), (17.5, .9), (17.5, 4.9), (9.5, 4.9), (1.5, 4.9), (1.5, 8.9), (17.5, 8.9)]
     for w, c in ((.62, INK), (.5, GOLD), (.26, (112, 66, 44))): q = ImageDraw.Draw(im); q.line([(x * k, y * k) for x, y in P], fill=c, width=int(w * k), joint="curve")
     q = ImageDraw.Draw(im)
     for x, y, dx, dy in ((7, .9, 1, 0), (12, .9, 1, 0), (17.5, 3, 0, 1), (13.5, 4.9, -1, 0), (5, 4.9, -1, 0), (1.5, 7, 0, 1), (6, 8.9, 1, 0), (12, 8.9, 1, 0)): q.polygon([((x + dx * .5) * k, (y + dy * .5) * k), ((x - dx * .2 - dy * .32) * k, (y - dy * .2 + dx * .32) * k), ((x - dx * .2 + dy * .32) * k, (y - dy * .2 - dx * .32) * k)], fill=(252, 226, 130), outline=INK)
-    disc(im, 9.5, 4.9, .5, GOLD, k); disc(im, 9.5, 4.9, .34, (112, 66, 44), k); q.ellipse((16.7 * k, 8.1 * k, 17.98 * k, 9.7 * k), fill=(84, 46, 38), outline=GOLD, width=int(.12 * k))
+    disc(im, 9.5, 4.9, .5, GOLD, k); disc(im, 9.5, 4.9, .34, (112, 66, 44), k); q.ellipse((16.78 * k, 7.95 * k, 18.22 * k, 9.5 * k), fill=(84, 46, 38), outline=GOLD, width=int(.12 * k))
 @thing(2.6, 3.4)
 def glasswindow(im, d, k, col="e8584e"):  # coloured glass, with the sun behind it
     c = rgbof(col); shade(im, (0, 0, 2.6 * k, 3.4 * k), GOLD, lambda m: (m.pieslice((.1 * k, .1 * k, 2.5 * k, 2.6 * k), 180, 360, fill=255), m.rectangle((.1 * k, 1.35 * k, 2.5 * k, 3.3 * k), fill=255)), .8, 1.15); q = ImageDraw.Draw(im); r = np.random.default_rng(sum(c)); pal = [c, (252, 240, 196), tuple(min(255, int(v * .6 + 100)) for v in c), (250, 206, 96), (150, 214, 232)]

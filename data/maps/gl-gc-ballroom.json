@@ -51,7 +51,7 @@
  "states": [
   {
    "when": {
-    "not": "countess.home"
+    "not": "countess.open"
    },
    "kind": "stonewall",
    "at": [
@@ -60,6 +60,384 @@
      15,
      13,
      17
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     20,
+     12,
+     24,
+     13
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     22,
+     12,
+     26,
+     13
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     24,
+     12,
+     28,
+     13
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     28,
+     15,
+     32,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     30,
+     15,
+     34,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     32,
+     15,
+     36,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     25,
+     23,
+     29,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     27,
+     23,
+     31,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     29,
+     23,
+     32,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     2,
+     20,
+     6,
+     21
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     3,
+     20,
+     6,
+     21
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     3,
+     20,
+     7,
+     21
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     31,
+     23,
+     34,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     33,
+     23,
+     36,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     33,
+     23,
+     37,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     18,
+     19,
+     22,
+     20
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     19,
+     19,
+     23,
+     20
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     20,
+     19,
+     24,
+     20
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     7,
+     10,
+     10,
+     11
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     7,
+     10,
+     11,
+     11
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.done",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     7,
+     10,
+     11,
+     11
     ]
    ]
   }
@@ -98,7 +476,7 @@
    "when": {
     "flag": [
      "quest.countess.1",
-     "countess.home"
+     "countess.open"
     ],
     "not": "countess.done"
    },
