@@ -689,6 +689,8 @@ export const sfx = {
     audio.voice("drum", 0, tt - 6 * e, 0.3, 0.45, out);
     [74, 78, 81, 86].forEach((m, i) => audio.voice("bell", m, tt + i * 0.06, 0.6, 0.06, out));
   },
+  /** Cart wheels over a gap in the rails: clickety-clack, brighter the faster it goes. */
+  rail(k: number): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.07, 0.1 + 0.12 * k, audio.sfxBus); audio.voice("pluck", 50 + Math.round(5 * k), t + 0.075, 0.07, 0.04 + 0.05 * k, audio.sfxBus); },
   /** Water rushing in or draining out: a long wash and a few drips. */
   water(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [0, 0.25, 0.55].forEach((d) => audio.voice("whoosh", 0, t + d, 0.9, 0.12, audio.sfxBus)); [83, 78, 81, 74].forEach((m, i) => audio.voice("pluck", m, t + 0.7 + i * 0.13, 0.15, 0.03, audio.sfxBus)); },
   bump(): void { const a = audio.ctx; if (a) audio.voice("step", 300, a.currentTime, 0.05, 0.08, audio.sfxBus); },
