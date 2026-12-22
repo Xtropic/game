@@ -73,6 +73,7 @@ try {
   for (const st of ["g32", "g33", "g34", "g35"]) { await page.evaluate((st) => { const l = window.__lull; l.game.flags.stage = st; l.game.scenes.top.changed(); }, st); await page.waitForTimeout(500); for (let i = 0; i < 10; i++) { const d = await ex(); if (!d.dialog) break; await key("Enter", 300); } }
   const back = await page.evaluate(() => Object.keys(window.__lull.game.flags).filter((k) => k.startsWith("exp.") && !k.startsWith("exp.done.") && window.__lull.game.flags[k]));
   if (back.length) fail(`still away after 4 days: ${back}`); else ok("the critter came back from its trip");
+  await page.setViewportSize(TV); await page.waitForTimeout(800); // what fits is judged at the size Lee sees
   // many critters: the lit row is always on the page, and the row into the ring never leaves the panel
   await page.evaluate(() => { const l = window.__lull, s = l.game.scenes.top; for (let i = 0; i < 9; i++) s.addKith({ species: "reedcat", level: 9, id: `many-${i}`, name: `Many${i}` }); s.checkJoins(true); s.changed(); }); // quietly: no welcome card and naming for each
   await page.waitForTimeout(600); for (let i = 0; i < 40; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining) break; await key("Enter", 300); }
@@ -87,6 +88,7 @@ try {
   if (names.length < 9 || lost.length) fail(`Trips: the chosen critter is off the page (${names.length} at the kennel): ${lost}`); else ok(`Trips: all ${names.length} critters come into view when chosen`);
   await key("Escape", 300); await key("Escape", 300); await key("Escape", 300);
   for (const lesson of [true, false]) {
+    await page.setViewportSize(TV); await page.waitForTimeout(800); // a photograph puts the window back to small
     const r = await page.evaluate((lesson) => { const g = window.__lull.game, s = g.scenes.top, p = s.ring; if (lesson) delete g.flags["coach.League"]; else g.flags["coach.League"] = true;
       const many = Object.fromEntries(Array.from({ length: 14 }, (_, i) => [`m${i}`, { ...g.kith["many-0"], id: `m${i}`, name: `Ringer${i}` }]));
       p.show({ flags: { ...g.flags }, kith: many, coin: 100 }, "puddle-show", p.w, p.h, () => false, () => {});
