@@ -260,6 +260,7 @@
   "morning-parvaneh": "Parvaneh",
   "morning-hodhod": "Hodhod",
   "morning-golnar": "Golnar, who minds the trees",
+  "morning-farid": "Old Farid",
   "morning-hodhod-roofs": "Hodhod",
   "morning-hodhod-oranges": "Hodhod",
   "morning-hodhod-pools": "Hodhod",
@@ -267,7 +268,6 @@
   "morning-hodhod-mirrors": "Hodhod",
   "morning-simurghlit": "A bird too bright to look at",
   "morning-simurgh": "The Simurgh of the Mirrors",
-  "morning-mahin2": "Mahin",
   "morning-parvaneh2": "Parvaneh",
   "parvaneh": "Parvaneh",
   "morning-kitten": "A very small glint cat",
@@ -23515,6 +23515,74 @@
    "name": "A wind tower"
   },
   {
+   "id": "morning-note",
+   "map": "gl-garden",
+   "x": 29,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A long strip of indigo cloth, tied to a post, with writing on it."
+    },
+    {
+     "say": "",
+     "text": "\"TO THE SMALL ONE WHO ASKS QUESTIONS. THE CARAVAN ROAD USED TO HAVE A LIGHT ON IT, BRIGHTER THAN ANY STAR. NOW IT'S DARK, AND I STEER BY GUESSING. I DON'T LIKE GUESSING.\""
+    },
+    {
+     "say": "",
+     "text": "\"THERE'S A HOUSE BEYOND THE GARDEN, AND A WOMAN WITH A SPADE. GO SLOWLY. SPEEDY AZAR.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's me! I'm the small one who asks questions. ...Am I small?\""
+    },
+    {
+     "say": "",
+     "text": "Charlee looks the other way."
+    },
+    {
+     "set": {
+      "morning.sent": true
+     }
+    },
+    {
+     "toast": "New: a dark house in the dunes, east of the garden."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g61",
+     "g62",
+     "g64",
+     "g65",
+     "g67",
+     "g69",
+     "g70",
+     "g72",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g85",
+     "g89",
+     "g90",
+     "g91",
+     "g93",
+     "g95",
+     "g99",
+     "g100",
+     "g103",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "not": "quest.morning.1"
+   },
+   "name": "A note on a post"
+  },
+  {
    "id": "morning-mahin",
    "map": "gl-mm-roofs",
    "x": 6,
@@ -23615,6 +23683,79 @@
     }
    ],
    "name": "Mahin"
+  },
+  {
+   "id": "morning-farid",
+   "map": "gl-mm-roofs",
+   "x": 9,
+   "y": 14,
+   "look": "mm-digger",
+   "talk": [
+    {
+     "say": "morning-farid",
+     "text": "\"Dig, dig, dig. I've moved that dune eleven times. It keeps coming back. I think it's fond of me.\""
+    },
+    {
+     "say": "morning-farid",
+     "text": "\"Most deserts aren't sand, you know. They're stones and gravel. We just happen to have picked the sandy bit to put a palace in.\""
+    },
+    {
+     "if": {
+      "stage": [
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "say": "morning-farid",
+       "text": "\"Not a grey ship all week. I'm finding it hard to know who to shake my spade at.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g64",
+         "g65",
+         "g67",
+         "g69",
+         "g70",
+         "g72",
+         "g79",
+         "g80",
+         "g81",
+         "g82",
+         "g83",
+         "g85",
+         "g89",
+         "g90",
+         "g91",
+         "g93",
+         "g95",
+         "g99",
+         "g100",
+         "g103"
+        ]
+       },
+       "then": [
+        {
+         "say": "morning-farid",
+         "text": "\"The grey ships go over most days. I salute them with my spade. It's not a polite salute.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "morning-farid",
+         "text": "\"Big grey thing went over at breakfast. Dropped a shadow right across my tea. I had to go and sit somewhere else.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Old Farid"
   },
   {
    "id": "morning-hodhod-roofs",
@@ -23911,6 +24052,13 @@
         {
          "say": "",
          "text": "The south fountain sinks down, burps, and stops."
+        },
+        {
+         "gaze": [
+          24,
+          26
+         ],
+         "secs": 1.5
         },
         {
          "say": "rhea",
@@ -24296,6 +24444,13 @@
          }
         },
         {
+         "gaze": [
+          31,
+          10
+         ],
+         "secs": 1.5
+        },
+        {
          "say": "",
          "text": "The fountain hops back to the west pool. The east pool settles, and settles, and goes as flat as glass."
         }
@@ -24305,6 +24460,13 @@
          "set": {
           "morning.jet": true
          }
+        },
+        {
+         "gaze": [
+          14,
+          10
+         ],
+         "secs": 1.5
         },
         {
          "say": "",
@@ -25662,23 +25824,6 @@
    "name": "The Simurgh of the Mirrors"
   },
   {
-   "id": "morning-mahin2",
-   "map": "gl-mm-dawn",
-   "x": 22,
-   "y": 30,
-   "look": "mm-mahin",
-   "talk": [
-    {
-     "say": "morning-mahin",
-     "text": "\"You can go home by the water-lift. It's quicker, and it only gets stuck on Tuesdays.\""
-    }
-   ],
-   "when": {
-    "flag": "morning.done"
-   },
-   "name": "Mahin"
-  },
-  {
    "id": "morning-parvaneh2",
    "map": "gl-mm-dawn",
    "x": 29,
@@ -25686,59 +25831,8 @@
    "look": "mm-parvaneh",
    "talk": [
     {
-     "if": {
-      "stage": [
-       "g108",
-       "g109",
-       "g110"
-      ]
-     },
-     "then": [
-      {
-       "say": "morning-parvaneh",
-       "text": "\"I flashed the whole sky this morning, and there was nobody up there to mind. It was wonderful.\""
-      }
-     ],
-     "else": [
-      {
-       "if": {
-        "stage": [
-         "g64",
-         "g65",
-         "g67",
-         "g69",
-         "g70",
-         "g72",
-         "g79",
-         "g80",
-         "g81",
-         "g82",
-         "g83",
-         "g85",
-         "g89",
-         "g90",
-         "g91",
-         "g93",
-         "g95",
-         "g99",
-         "g100",
-         "g103"
-        ]
-       },
-       "then": [
-        {
-         "say": "morning-parvaneh",
-         "text": "\"Every grey ship that comes over, I give it a flash. One day one of them might flash back.\""
-        }
-       ],
-       "else": [
-        {
-         "say": "morning-parvaneh",
-         "text": "\"I saw a grey ship from up here this morning. I turned a mirror on it, just to say hello. It went away quite fast.\""
-        }
-       ]
-      }
-     ]
+     "say": "morning-parvaneh",
+     "text": "\"You can go home by the water-lift. It's quicker, and it only gets stuck on Tuesdays.\""
     },
     {
      "if": {
@@ -27156,8 +27250,8 @@
   {
    "id": "q-nasrin",
    "map": "gl-garden",
-   "x": 5,
-   "y": 11,
+   "x": 18,
+   "y": 12,
    "look": "rc-nasrin",
    "talk": [
     {
@@ -58006,6 +58100,13 @@
       "text": "The stone sun drinks up the light, and glows, and something behind the wall goes tock, tock, CLUNK."
      },
      {
+      "gaze": [
+       23,
+       16
+      ],
+      "secs": 1.5
+     },
+     {
       "toast": "The sun-lock is lit! The cedar door swings open."
      }
     ]
@@ -58046,6 +58147,13 @@
       "text": "A slab slides away at the bottom of the roof, and the smell of oranges comes up the stairs."
      },
      {
+      "gaze": [
+       34,
+       24
+      ],
+      "secs": 1.5
+     },
+     {
       "toast": "The stairs down are open!"
      }
     ]
@@ -58053,8 +58161,21 @@
   ],
   "mm.mahin": [
    {
-    "say": "morning-mahin",
-    "text": "\"Peace on you, and mind the dome. You're Lee. Azar said you'd come. She said, \"He's small, he asks questions, and he fixed a boiler.\"\""
+    "if": {
+     "flag": "morning.sent"
+    },
+    "then": [
+     {
+      "say": "morning-mahin",
+      "text": "\"Peace on you, and mind the dome. You're Lee. Azar said you'd come. She said, \"He's small, he asks questions, and he fixed a boiler.\"\""
+     }
+    ],
+    "else": [
+     {
+      "say": "morning-mahin",
+      "text": "\"Peace on you, and mind the dome. You aren't from the town. They never come before Thursday.\""
+     }
+    ]
    },
    {
     "say": "rhea",
@@ -58165,6 +58286,13 @@
       "text": "Every leaf in the court has a bright edge. Somebody up on the wall starts to clap."
      },
      {
+      "gaze": [
+       38,
+       30
+      ],
+      "secs": 1.5
+     },
+     {
       "toast": "The garden door is open!"
      }
     ]
@@ -58208,6 +58336,13 @@
        {
         "say": "",
         "text": "Both stone suns are shining, one at each end, like two halves of a day."
+       },
+       {
+        "gaze": [
+         22,
+         28
+        ],
+        "secs": 1.5
        },
        {
         "toast": "Both sun-locks are lit! The door is open."
@@ -58258,6 +58393,13 @@
        {
         "say": "",
         "text": "Both stone suns are shining, one at each end, like two halves of a day."
+       },
+       {
+        "gaze": [
+         22,
+         28
+        ],
+        "secs": 1.5
        },
        {
         "toast": "Both sun-locks are lit! The door is open."
@@ -58319,6 +58461,13 @@
        {
         "say": "rhea",
         "text": "\"Sunlight looks white, but it's all the colours mixed up together. Red glass only lets the red through, and stops the rest. The colour was in there all the time.\""
+       },
+       {
+        "gaze": [
+         40,
+         16
+        ],
+        "secs": 1.5
        },
        {
         "toast": "All three are lit! The far door is open."
@@ -58412,6 +58561,13 @@
        {
         "say": "rhea",
         "text": "\"Sunlight looks white, but it's all the colours mixed up together. Red glass only lets the red through, and stops the rest. The colour was in there all the time.\""
+       },
+       {
+        "gaze": [
+         40,
+         16
+        ],
+        "secs": 1.5
        },
        {
         "toast": "All three are lit! The far door is open."
@@ -58517,6 +58673,13 @@
         "text": "\"Sunlight looks white, but it's all the colours mixed up together. Red glass only lets the red through, and stops the rest. The colour was in there all the time.\""
        },
        {
+        "gaze": [
+         40,
+         16
+        ],
+        "secs": 1.5
+       },
+       {
         "toast": "All three are lit! The far door is open."
        },
        {
@@ -58616,6 +58779,13 @@
       "text": "There are a hundred Lees. There are a hundred Charlees. All the Charlees wag."
      },
      {
+      "gaze": [
+       38,
+       28
+      ],
+      "secs": 1.5
+     },
+     {
       "toast": "Both together! The great door is open."
      },
      {
@@ -58664,6 +58834,13 @@
     "mood": "wonder"
    },
    {
+    "gaze": [
+     26,
+     16
+    ],
+    "secs": 1.5
+   },
+   {
     "say": "",
     "text": "Down, along, up, and back: her own light goes all the way round the hall and falls on her own feathers."
    },
@@ -58706,8 +58883,25 @@
     "text": "\"...The second sunrise. My grandmother used to lift me up to see it.\""
    },
    {
-    "say": "morning-parvaneh",
-    "text": "\"You've a lamp too, haven't you, Lee? Out on the sea. If it's ever lit for all of us, you'll know we've seen it. Every mirror in this house will turn round and face it.\""
+    "if": {
+     "stage": [
+      "g108",
+      "g109",
+      "g110"
+     ]
+    },
+    "then": [
+     {
+      "say": "morning-parvaneh",
+      "text": "\"We saw your lamp, Lee, the night it was lit for all of us. We were buried to the chimneys, and we STILL saw it. That's when I went and fetched my duster.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "morning-parvaneh",
+      "text": "\"You've a lamp too, haven't you, Lee? Out on the sea. If it's ever lit for all of us, you'll know we've seen it. Every mirror in this house will turn round and face it.\""
+     }
+    ]
    },
    {
     "mood": "home"

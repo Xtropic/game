@@ -50,6 +50,7 @@
  ],
  "people": [
   "morning-mahin",
+  "morning-farid",
   "morning-hodhod-roofs",
   "morning-golnar",
   "morning-hodhod-oranges",
@@ -59,7 +60,6 @@
   "morning-hodhod-mirrors",
   "morning-simurghlit",
   "morning-simurgh",
-  "morning-mahin2",
   "morning-parvaneh2",
   "morning-kitten",
   "morning-hodhod-dawn"
@@ -75,7 +75,8 @@
   "morning.mirror",
   "morning.still",
   "morning.been",
-  "morning.parv"
+  "morning.parv",
+  "morning.sent"
  ],
  "apart": [],
  "first": {
