@@ -193,9 +193,11 @@ class Cave(District):
     def decal(s, pic, x, y, w): s.look["decals"].append([pic, x, y, w])
     def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12, when=None):
         """As in a city; when: it is only there (and only in the way) while this holds."""
-        if not when: return super().prop(pic, x, y, w, deep, solid, dy)
-        n = max(1, round(w)) if solid is None else solid
-        if n: s.states.append(dict(when=when, kind="stall", at=[[int(x), y - deep + 1, int(x) + n - 1, y]], late=True))
+        n = max(1, round(w)) if solid is None else solid; x0 = math.floor(x + .45)  # a picture nudged a little to the left still stands on its own tile
+        if not when:
+            if n: s._cover(x0, y - deep + 1, x0 + n - 1, y, "L")
+            s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy)); return
+        if n: s.states.append(dict(when=when, kind="stall", at=[[x0, y - deep + 1, x0 + n - 1, y]], late=True))
         s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=dy, when=when))
 
     def write(s):
