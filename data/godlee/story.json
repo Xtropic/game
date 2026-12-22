@@ -21306,8 +21306,8 @@
   {
    "id": "wild-frostmoor",
    "map": "gl-frostmoor",
-   "x": 13,
-   "y": 11,
+   "x": 14,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -21482,7 +21482,7 @@
   {
    "id": "ring-frost-crown",
    "map": "gl-frostmoor",
-   "x": 28,
+   "x": 25,
    "y": 13,
    "look": "glint",
    "talk": [
@@ -22665,7 +22665,7 @@
    "id": "q-eagler-find",
    "map": "gl-frostmoor",
    "x": 12,
-   "y": 14,
+   "y": 13,
    "look": "glint",
    "talk": [
     {
@@ -23009,8 +23009,8 @@
   {
    "id": "q-solongo-fight",
    "map": "gl-frostmoor",
-   "x": 17,
-   "y": 11,
+   "x": 20,
+   "y": 8,
    "look": "glint",
    "talk": [
     {
@@ -23781,7 +23781,7 @@
   {
    "id": "q-temur-12",
    "map": "gl-frostmoor",
-   "x": 25,
+   "x": 19,
    "y": 13,
    "look": "rc-temur",
    "talk": [
@@ -34304,10 +34304,10 @@
   {
    "map": "gl-gw-old",
    "area": [
-    15,
+    14,
     11,
-    28,
-    16
+    29,
+    13
    ],
    "when": {
     "not": "glitterway.her"

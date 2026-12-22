@@ -93,7 +93,7 @@ def icefall(im, d, k, arg="1"):  # a waterfall that has frozen in the middle of 
     r = np.random.default_rng(int(arg) * 11); cols = [(64, 148, 214), (92, 190, 226), (70, 196, 172), (126, 218, 190), (178, 236, 240)]; xs = np.linspace(.2, 3.8, 15)
     for pas in range(2):
         for x in xs + r.uniform(-.1, .1, 15): h = r.uniform(2.1, 2.95) * (1 - .22 * abs(x - 2) / 2) - pas * .7; w = r.uniform(.15, .26); y = .1 + r.uniform(0, .12); poly(im, k, [(x - w * .7, y), (x + w * .7, y), (x + w, y + h * .55), (x + w * .6, y + h * .85), (x, y + h), (x - w * .6, y + h * .85), (x - w, y + h * .55)], cols[int(r.integers(5))], .68, 1.3, 2); shine(im, k, [(x - w * .45, y + .1), (x - w * .1, y + .1), (x - w * .1, y + h * .8), (x - w * .4, y + h * .7)], 120)
-    for x in np.linspace(.3, 3.7, 9): oval(im, k, x, 3.02 + .06 * math.sin(x * 5), .3, .2, (226, 248, 250), .84, 1.04, 2)
+    over(im, lambda q: q.polygon(P(k, (.05, 3.2), (.3, 2.92), (.8, 2.8), (1.5, 2.9), (2.1, 2.76), (2.9, 2.9), (3.5, 2.8), (3.95, 3.18), (3.0, 3.27), (1.2, 3.27)), fill=(246, 253, 255, 255)), 9)
     poly(im, k, [(.05, .26), (.4, .02), (1.4, .1), (2.4, 0), (3.5, .06), (3.95, .26), (3.2, .3), (2.2, .24), (1.0, .32)], (255, 255, 255), .92, 1, 2)
 
 

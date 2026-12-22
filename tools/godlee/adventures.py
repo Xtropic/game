@@ -141,7 +141,9 @@ class Cave(District):
         if up: s.items.append(dict(pic="made/raftup", x=x - .05, y=y + w - 1, w=1.1, dy=.05, flat=True))
         else: s.items.append(dict(pic="made/raft", x=x, y=y, w=w, dy=.05, flat=True))
 
-    def scatter(s, pics, n, seed=1, gap=2.2, low=2):
+    later = ()
+    def scatter(s, *a, **k): s.later = [*s.later, (a, k)]  # done last, when the map is finished
+    def _scatter(s, pics, n, seed=1, gap=2.2, low=2):
         """Things standing about on the high ground (rock), clear of the walls' faces and of each other. Drawn, never in the way."""
         r = random.Random(seed); rock = lambda x, y: x < 0 or y < 0 or x >= s.w or y >= s.h or s.g[y][x] == "R"; put = [(i["x"] + i["w"] / 2, i["y"]) for i in s.items]
         for _ in range(n * 60):
@@ -160,6 +162,8 @@ class Cave(District):
         for x, y in at: s.items += [dict(pic=pic, x=x - .1, y=y, w=1.2, dy=.1, when={"not": warm}), dict(pic="made/icestump", x=x - .05, y=y, w=1.1, dy=.02, when={"flag": warm}, flat=True)]
 
     def show(s): return "   " + "".join(str(x % 10) for x in range(s.w)) + "\n" + "\n".join(f"{y:2d} " + "".join(" " if c == "R" else str(s.floods.get((x, y), c)) for x, c in enumerate(r)) for y, r in enumerate(s.g))
+    wide = None  # m.wide = 1.4: shows that much more at once, for a sight too big for the screen
+    def aurora(s, when): s.lights_ = when  # evening, and the northern lights, while this holds
     def light(s, x, y, r, colour="ffb45a", when=None): s.lights.append({k: v for k, v in dict(x=x, y=y, r=r, color=int(colour, 16), when=when).items() if v is not None})
     def shroud(s, x0, y0, x1, y1, until):
         """Thick dark over a stretch of floor, that lifts for good once `until` holds. It hides; it never blocks the way (use a gate for that)."""
@@ -176,6 +180,7 @@ class Cave(District):
         for x0, y0, x1, y1, until in s.shrouds:  # each stretch keeps its own ground: only floor is dark, never rock
             for kind in sorted({s.g[y][x] for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)} - {"R", "L", "w", "-", "e", "d"}):
                 s.states.insert(0, dict(when=s.C.unless(until), kind=LETTERS[kind], look="dark", late=True, at=boxes([(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1) if s.g[y][x] == kind])))
+        for a, k in s.later: s._scatter(*a, **k)
         by = {}
         for p, n in s.floods.items(): by.setdefault(n, []).append(p)
         water = [dict(when=s.C.higher(n), kind="water", at=boxes(sorted(t)), look=s.C.stuff) for n, t in sorted(by.items())]
@@ -183,6 +188,8 @@ class Cave(District):
         states = water + [{k: v for k, v in st.items() if k != "late"} for st in sorted(s.states, key=lambda q: q.get("late", False))]
         s.look.update(wet=boxes(sorted(s.wet)), ledges=s.ledges); s.art["cave"] = s.look; super().write()
         p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}))
+        if s.wide: m["wide"] = s.wide
+        if getattr(s, "lights_", None): m["aurora"] = s.lights_
         if s.dark is not None: m["dark"] = dict(alpha=s.dark, lamp=s.lamp)
         with open(p, "w") as f: json.dump(m, f, indent=1, ensure_ascii=False); f.write("\n")
 

@@ -58,7 +58,7 @@
    "text": "It's very quiet. Go and see what Sarnai found.",
    "at": [
     21,
-    13
+    12
    ]
   },
   {
@@ -88,5 +88,6 @@
     24
    ]
   }
- ]
+ ],
+ "wide": 1.45
 }

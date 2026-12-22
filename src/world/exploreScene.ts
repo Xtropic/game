@@ -28,7 +28,7 @@ import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
 import { MAPS } from "./content";
-import { Floods, aimNow, distances, placed, pushTo, resetPlace, slideTo, statesOn } from "./adventure";
+import { Aurora, Floods, aimNow, distances, placed, pushTo, resetPlace, slideTo, statesOn } from "./adventure";
 
 /** Where a town's map stands on the world map (its place there shares the map's id, less any "town-"), for its 3D surroundings. */
 function aroundOf(id: string): Around | undefined {
@@ -141,6 +141,7 @@ export class ExploreScene implements Scene, StoryHost {
   private paintedAt = 0;
   /** An adventure place's water and dark, drawn over the painted ground (src/world/adventure.ts). */
   private floods = new Floods();
+  private aurora = new Aurora();
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number }[]; dx: number; dy: number; ride: boolean; even?: boolean; done: () => void } | null = null;
   private shoving = 0;
@@ -220,7 +221,7 @@ export class ExploreScene implements Scene, StoryHost {
     // God Lee's painted maps are high-definition art, so the zoom needn't be a whole number: show about 9 tiles
     // of height in landscape and about 7 tiles of width in portrait, so Lee stays big on a phone as well as a TV.
     if (GODLEE && !this.map?.file.world) {
-      const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : 9) * TILE)); // a phone on its side: closer still
+      const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : 9) * TILE)) / (this.map?.file.wide ?? 1); // a phone on its side: closer still
       // never any dead space past a place's edges (Mathew 2026-12-11): a small room is zoomed until it fills the screen
       const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 };
       return m ? Math.max(z, w / (m.width * TILE + 2 * ap.x), h / (m.height * TILE + 2 * ap.y)) : z;
@@ -260,7 +261,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.runner = new StoryRunner(this.story, this);
     if (!this.flags.stage) this.beginStory();
     this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.people, this.floods.over, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
-    this.view.addChild(this.world, this.hud);
+    this.view.addChild(this.world, this.aurora.view, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
     this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
     this.hud.addChild(this.joins.view); // a new friend's card shows over the ledger too (a baby born in the pens)
@@ -1644,6 +1645,7 @@ export class ExploreScene implements Scene, StoryHost {
     const feetOf = (x: number, y: number): [number, number] => [x + BOX.ox + BOX.w / 2, y + BOX.oy + BOX.h];
     const depth: { o: Container; k: number }[] = [p.sprite, ...this.shown.map((n) => n.sprite), ...this.followers.map((f) => f.sprite)].map((o) => ({ o, k: o.y + o.height }));
     this.floods.update(Math.max(0, Math.min(0.1, t - this.airAt)), t);
+    this.aurora.update(!!this.map.file.aurora && holds(this.map.file.aurora, this.where()), Math.max(0, Math.min(0.1, t - this.airAt)), t, this.screen.w, this.screen.h, p.x);
     if (this.painted?.ready) {
       const dt = Math.max(0, Math.min(0.1, t - this.paintedAt)); this.paintedAt = t;
       this.painted.update(dt, t);

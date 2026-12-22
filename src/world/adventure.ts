@@ -7,7 +7,7 @@
 //   ice      a kind of ground: Lee can't stop or turn on it, and slides on till something solid or rough stops him
 //   floods   (story hazards) water that chases him down a passage
 // Everything here is worked out from the flags, so a saved game always comes back the same.
-import { Container, Sprite, Texture } from "pixi.js";
+import { Container, Graphics, Sprite, Texture } from "pixi.js";
 import { holds, type Actor, type Cond, type Flags, type Where } from "../story/story";
 import type { MapFile, TileKind, WorldMap } from "./map";
 
@@ -127,3 +127,26 @@ export class Floods {
   }
   clear(): void { for (const m of this.made.values()) m.view.destroy({ children: true, texture: true, textureSource: true }); this.made.clear(); this.map = null; }
 }
+
+/** The northern lights: evening falls over the map, and ribbons of green, blue and pink light move slowly across the sky and the ice. */
+export class Aurora {
+  readonly view = new Container();
+  private night = new Graphics(); private strips: Sprite[] = []; private glow = 0; private size = "";
+  private static ribbon(): Texture {
+    const c = document.createElement("canvas"); c.width = 32; c.height = 128; const g = c.getContext("2d")!, k = g.createLinearGradient(0, 0, 0, 128), e = g.createLinearGradient(0, 0, 32, 0); // soft at both sides, so the rays melt into one curtain
+    k.addColorStop(0, "rgba(255,255,255,0)"); k.addColorStop(0.55, "rgba(255,255,255,0.35)"); k.addColorStop(0.9, "rgba(255,255,255,0.95)"); k.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = k; g.fillRect(0, 0, 32, 128); e.addColorStop(0, "rgba(0,0,0,0)"); e.addColorStop(0.5, "rgba(0,0,0,1)"); e.addColorStop(1, "rgba(0,0,0,0)"); g.globalCompositeOperation = "destination-in"; g.fillStyle = e; g.fillRect(0, 0, 32, 128); return Texture.from(c);
+  }
+  /** on: whether it is showing; w, h: the screen; ox: how far the view has moved, so the sky drifts more slowly than the ground. */
+  update(on: boolean, dt: number, t: number, w: number, h: number, ox: number): void {
+    this.glow = Math.max(0, Math.min(1, this.glow + (on ? dt : -dt) / 4)); this.view.visible = this.glow > 0; if (!this.view.visible) return;
+    if (!this.strips.length) { const tex = Aurora.ribbon(); this.view.eventMode = "none"; this.view.addChild(this.night); for (let i = 0; i < 4 * STRIPS; i++) { const s = new Sprite(tex); s.anchor.set(0.5, 1); s.blendMode = "add"; this.strips.push(s); this.view.addChild(s); } }
+    if (this.size !== `${w},${h}`) { this.size = `${w},${h}`; this.night.clear().rect(0, 0, w, h).fill({ color: 0x0a1650, alpha: 0.5 }); }
+    this.view.alpha = this.glow;
+    for (let r = 0; r < 4; r++) for (let i = 0; i < STRIPS; i++) {
+      const s = this.strips[r * STRIPS + i], u = i / (STRIPS - 1), wave = Math.sin(u * 5 + t * 0.23 + r * 1.9) + 0.5 * Math.sin(u * 11 - t * 0.31 + r), ray = 0.55 + 0.45 * Math.sin(u * 37 + t * (0.6 + r * 0.13) + r * 5);
+      s.x = u * w * 1.1 - w * 0.05 + wave * w * 0.02 - (ox * 0.04) % 9; s.y = h * (0.34 + r * 0.2 + 0.075 * wave); s.width = (w / STRIPS) * 4.6; s.height = h * (0.3 + 0.12 * ray);
+      s.tint = [0x4dffa0, 0x38e8c8, 0x6a9cff, 0xff7ad0][(r + (ray > 0.93 ? 3 : 0)) % 4]; s.alpha = (0.09 + 0.15 * ray) * Math.sin(Math.PI * Math.min(1, Math.max(0, u * 0.96 + 0.02)));
+    }
+  }
+}
+const STRIPS = 44;
