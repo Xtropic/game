@@ -260,7 +260,7 @@ def add(G):
             {"battle": "gl-greyford", "win": [
                 mood("wonder"),
                 n("Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."),
-                n("The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
+                sfx("crack"), n("The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
                 sett(light="day"),
                 n("People blink, and stretch, and look at each other. Somebody starts crying with relief. A dog barks."),
                 n("By the well, the trooper dropped a satchel. Inside: a torn page in Nan's handwriting. And a crayon drawing of a golden cloud with a face."),

@@ -96,7 +96,9 @@ class Engine {
 
   /** Someone starts or stops speaking (audio/voice.ts): the music drops under the voice, and only comes back after a
    *  breath, so it doesn't pump up and down between one line and the next. */
-  speech(on: boolean): void { if (on === this.talking) return; this.talking = on; this.dipNow(); }
+  speech(on: boolean): void { if (on) this.hush?.(); if (on === this.talking) return; this.talking = on; this.dipNow(); }
+  /** Fades out a long comic clip still going when someone speaks or the scene's music changes. */
+  hush: (() => void) | null = null;
   private dipNow(): void {
     const a = this.ctx; if (!a) return;
     const g = this.dip.gain, now = a.currentTime, rest = this.talking ? 0.4 : 1, wait = this.talking ? 0 : 1.2;
@@ -110,7 +112,7 @@ class Engine {
     if (name) name = resolveTrack(name);
     if (name && !TRACKS[name]) name = resolveTrack("lull");
     if (this.cur === name) return;
-    const was = this.cur; this.cur = name;
+    this.hush?.(); const was = this.cur; this.cur = name;
     const a = this.ctx; if (!a) return;
     const now = a.currentTime;
     // in or out of a house: the same tune carries on, only quieter or louder
@@ -842,7 +844,7 @@ export const sfx = {
   hit(): void { const a = audio.ctx; if (!a) return; audio.voice("drum", 0, a.currentTime, 0.2, 0.5, audio.sfxBus); audio.voice("tick", 0, a.currentTime, 0.1, 0.15, audio.sfxBus); },
   heal(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [69, 74, 78].forEach((m, i) => audio.voice("bell", m, t + i * 0.07, 0.3, 0.06, audio.sfxBus)); },
   swing(): void { const a = audio.ctx; if (a) audio.voice("whoosh", 0, a.currentTime, 0.25, 0.16, audio.sfxBus); },
-  note(m: number): void { const a = audio.ctx; if (a) audio.voice("flute", m, a.currentTime, 0.32, 0.2, audio.sfxBus); },
+  note(m: number): void { const a = audio.ctx; if (a) { audio.duck(1); audio.voice("flute", m, a.currentTime, 0.32, 0.2, audio.sfxBus); } }, // the music steps back while the drill has a tune or a beat of its own
   /** The recruit fanfare: the music steps back, a drum roll, a rising bell run, then the tune's opening (Lee's theme in
    *  God Lee, the foal song in the Lull) in a bright major key over a full chord. About four seconds. */
   join(): void {
@@ -887,7 +889,7 @@ export const sfx = {
   /** A clean hit in a training drill: a bright bell over a drum, pitched up the scale as a streak grows. */
   good(streak = 0): void { const a = audio.ctx; if (!a) return; const t = a.currentTime, m = [74, 76, 78, 81, 83, 86][Math.min(5, streak)]; audio.voice("drum", 0, t, 0.15, 0.3, audio.sfxBus); audio.voice("bell", m, t, 0.3, 0.08, audio.sfxBus); },
   /** A drum beat for rhythm drills. */
-  beat(accent = false): void { const a = audio.ctx; if (a) audio.voice("drum", 0, a.currentTime, 0.12, accent ? 0.35 : 0.18, audio.sfxBus); },
+  beat(accent = false): void { const a = audio.ctx; if (a) { audio.duck(1); audio.voice("drum", 0, a.currentTime, 0.12, accent ? 0.35 : 0.18, audio.sfxBus); } },
   /** A drill counting in: three ticks and a bell. */
   count(last = false): void { const a = audio.ctx; if (a) audio.voice(last ? "bell" : "tick", last ? 81 : 0, a.currentTime, 0.25, last ? 0.09 : 0.2, audio.sfxBus); },
 };
@@ -901,19 +903,35 @@ export const TRACK_NAMES = (): string[] => [...Object.keys(TRACKS), ...Object.ke
  *  effects bus so sound on/off and the effects level apply; falls back to the synth squeal if it can't load.
  *  CLIP_FROM/CLIP_TO trim it (seconds; 0 = the whole clip). */
 const CLIP_FROM = 0, CLIP_TO = 0;
+let clipGain: GainNode | null = null;
 let clipEl: HTMLAudioElement | undefined;
 const ring = (notes: [number, number][], dur: number, vel = 0.25): void => { const a = audio.ctx; if (a) for (const [m, wait] of notes) audio.voice("bell", m, a.currentTime + wait, dur, vel, audio.sfxBus); };
 export const FUNNY = {
   /** One note on the steam organ: a breathy pipe with a little wobble. */
   pipe(hz = 261.63): void {
-    const a = audio.ctx, out = audio.sfxBus; if (!a || !out) return; const t = a.currentTime, g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.04); g.gain.setValueAtTime(0.2, t + 0.32); g.gain.linearRampToValueAtTime(0, t + 0.55); g.connect(out);
+    const a = audio.ctx, out = audio.sfxBus; if (!a || !out) return; audio.duck(1.5); const t = a.currentTime, g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.04); g.gain.setValueAtTime(0.2, t + 0.32); g.gain.linearRampToValueAtTime(0, t + 0.55); g.connect(out);
     for (const [m, v] of [[1, 1], [2, 0.42], [3, 0.2], [4, 0.1]]) { const o = a.createOscillator(), q = a.createGain(); o.type = "sine"; o.frequency.value = hz * m; q.gain.value = v; o.connect(q); q.connect(g); o.start(t); o.stop(t + 0.6); }
   },
+  /** The falling star lands: a giant bell, rung under water. */
+  star(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.duck(3); audio.voice("drum", 0, t, 0.5, 0.5, audio.sfxBus); audio.voice("whoosh", 0, t, 1.4, 0.2, audio.sfxBus); for (const [m, d, v] of [[38, 0, 0.3], [45, 0.03, 0.16], [62, 0.06, 0.05]]) audio.voice("bell", m, t + d, 3.5, v, audio.sfxBus); },
+  /** Something goes up in a hurry: a launcher, a geyser. */
+  whoosh(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.3, 0.3, audio.sfxBus); audio.voice("whoosh", 0, t, 1.6, 0.4, audio.sfxBus); audio.voice("hiss", 0, t + 0.1, 0.9, 0.05, audio.sfxBus); [55, 62, 67, 74, 79].forEach((m, i) => audio.voice("pluck", m, t + 0.05 + i * 0.07, 0.15, 0.08, audio.sfxBus)); },
+  /** A grey needle cracks, and the colour comes back: a snap, then small bells. */
+  crack(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; knock(t, 900, 0.4); knock(t + 0.07, 640, 0.3); audio.voice("drum", 0, t, 0.3, 0.45, audio.sfxBus); [67, 71, 74, 79, 83].forEach((m, i) => audio.voice("bell", m, t + 0.5 + i * 0.13, 0.7, 0.06, audio.sfxBus)); },
+  /** A slap like a dinner gong. */
+  gong(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.duck(2.5); knock(t, 1100, 0.45); for (const [m, v] of [[50, 0.24], [56.4, 0.12], [61.8, 0.08]]) audio.voice("bell", m, t + 0.02, 3, v, audio.sfxBus); audio.voice("metal", 57, t + 0.02, 1, 0.05, audio.sfxBus); },
+  /** A kettle coming to the boil and starting to sing. */
+  kettle(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("hiss", 0, t, 1.8, 0.04, audio.sfxBus); [[79, 0, 0.5, 0.04], [84, 0.45, 0.4, 0.06], [88, 0.8, 1.5, 0.08]].forEach(([m, d, l, v]) => audio.voice("flute", m, t + d, l, v, audio.sfxBus)); },
+  /** One clear note, held, with a bell inside it. */
+  clear(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.duck(2.5); audio.voice("bell", 86, t, 2.5, 0.12, audio.sfxBus); audio.voice("flute", 86, t + 0.02, 2.2, 0.1, audio.sfxBus); },
   nothingleft(): void {
     const a = audio.ctx; if (!a) return;
     try {
-      if (!clipEl) { clipEl = new Audio(import.meta.env.BASE_URL + "sfx/nothing-left.mp3"); clipEl.preload = "auto"; a.createMediaElementSource(clipEl).connect(audio.sfxBus); }
-      const el = clipEl; el.currentTime = CLIP_FROM;
+      if (!clipEl) { clipEl = new Audio(import.meta.env.BASE_URL + "sfx/nothing-left.mp3"); clipEl.preload = "auto"; clipGain = a.createGain(); a.createMediaElementSource(clipEl).connect(clipGain); clipGain.connect(audio.sfxBus); }
+      const el = clipEl, g = clipGain!.gain; el.currentTime = CLIP_FROM; g.cancelScheduledValues(a.currentTime); g.setValueAtTime(0.6, a.currentTime);
+      el.onplaying = () => audio.duck((CLIP_TO || el.duration || 20) - CLIP_FROM);
+      const quiet = setTimeout.bind(null, () => el.pause(), 1500);
+      audio.hush = () => { audio.hush = null; audio.duck(0.3); g.setTargetAtTime(0, a.currentTime, 0.3); quiet(); };
       el.onerror = () => FUNNY.squeal();
       el.ontimeupdate = CLIP_TO ? () => { if (el.currentTime >= CLIP_TO) el.pause(); } : null;
       el.play().catch(() => FUNNY.squeal());

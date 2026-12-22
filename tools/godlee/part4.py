@@ -165,7 +165,7 @@ def add(G):
         mood("triumph"),
         n("Lee grips the needle with both hands, points a steady Spark down into it, and pulls."),
         n("It comes out with a shriek. Light floods back into the bronze, green and gold, and the great bell swings, all by itself, and rings."),
-        n("BONNNNG. The sound rolls out over the town, the sea, the islands. Every little bell in Tidewhistle answers it at once."),
+        sfx("bong"), n("BONNNNG. The sound rolls out over the town, the sea, the islands. Every little bell in Tidewhistle answers it at once."),
         n("Down in the town, people come out of their houses with their hands over their mouths."),
         sett(glBellRung=True),
         stage("g44"),

@@ -57,7 +57,7 @@ export class TitleScene implements Scene {
   resize(w: number, h: number): void { this.W = w; this.H = h; this.layout(); }
 
   private gone = false;
-  private go(fn: () => void): void { if (this.gone) return; this.gone = true; sfx.join(); if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(fn, 0); }
+  private go(fn: () => void): void { if (this.gone) return; this.gone = true; sfx.quest(); if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(fn, 0); }
 
   private askLevel(fn: () => void): void { this.confirming = false; this.picking = fn; this.pick = settings.get("difficulty") === 0 ? 0 : 1; sfx.bump(); this.draw(); }
 

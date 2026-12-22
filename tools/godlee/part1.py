@@ -281,6 +281,7 @@ S["contest"] = [
     say(LEE, "Okay. Okay. Fuse lit. Three... two..."),
     n("The fuse fizzes green. Fuses aren't supposed to fizz green."),
     say(LEE, "That's not my fuse."),
+    sfx("whoosh"),
     n("The Launcher leaps off the stage sideways, bounces off the well, ricochets off a stall full of buns and rockets away east over the rooftops, trailing sparks and one very surprised paper lantern."),
     n("It's Big Bertram's lantern. The winning one. Six years running."),
     n("Big Bertram, the strongest man in Puddlebrook, watches it go. His chin starts to wobble. Then his shoulders. Then all of him."),

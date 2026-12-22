@@ -125234,6 +125234,9 @@
     "text": "\"That's not my fuse.\""
    },
    {
+    "sfx": "whoosh"
+   },
+   {
     "say": "",
     "text": "The Launcher leaps off the stage sideways, bounces off the well, ricochets off a stall full of buns and rockets away east over the rooftops, trailing sparks and one very surprised paper lantern."
    },
@@ -129296,6 +129299,9 @@
         "text": "Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."
        },
        {
+        "sfx": "crack"
+       },
+       {
         "say": "",
         "text": "The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."
        },
@@ -132307,6 +132313,9 @@
     "text": "It comes out with a shriek. Light floods back into the bronze, green and gold, and the great bell swings, all by itself, and rings."
    },
    {
+    "sfx": "bong"
+   },
+   {
     "say": "",
     "text": "BONNNNG. The sound rolls out over the town, the sea, the islands. Every little bell in Tidewhistle answers it at once."
    },
@@ -133749,6 +133758,9 @@
    {
     "say": "",
     "text": "Lee jams a Spark into the drill's grey heart. It shudders, coughs out one great grey cloud, and stops. Heat rushes back down into the ground."
+   },
+   {
+    "sfx": "whoosh"
    },
    {
     "say": "",
@@ -139264,6 +139276,9 @@
     ]
    },
    {
+    "sfx": "crack"
+   },
+   {
     "say": "",
     "text": "All across the Gloam, the needle spires crack and crumble. Colour comes flooding back into the land like a tide coming in: green, then gold, then blue."
    },
@@ -139318,6 +139333,9 @@
    {
     "say": "",
     "text": "God Lee puts a spark of light into Nan Tilly's palm. Her own light, the colour of tea and toast."
+   },
+   {
+    "sfx": "kettle"
    },
    {
     "say": "",
@@ -140052,6 +140070,9 @@
     "mood": "wonder"
    },
    {
+    "sfx": "clear"
+   },
+   {
     "say": "",
     "text": "The egg splits open. Out climbs something shining and new, with wings like stained glass. It shakes itself, blinks at everyone, and sings one clear note that makes every lantern in Puddlebrook glow brighter."
    },
@@ -140094,6 +140115,9 @@
    {
     "say": "dad",
     "text": "\"Bertram. Could I ask you a small favour?\""
+   },
+   {
+    "sfx": "gong"
    },
    {
     "say": "",
@@ -143491,7 +143515,7 @@
     }
    },
    {
-    "sfx": "burp"
+    "sfx": "whoosh"
    },
    {
     "say": "",
