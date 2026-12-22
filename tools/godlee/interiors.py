@@ -231,7 +231,7 @@ def add(G):
         "______",
         "______",
         "m____m"],
-        [("in-monk", 3, 1, "fisher", run("inMonkHouse"), None, "Brother Tenzin")]))
+        [("in-monk", 3, 1, "rc-tenzin", run("inMonkHouse"), None, "Brother Tenzin")]))
 
     S["inTeaHouse"] = [say("teamaker", "Green tea, black tea, all real tea comes from the same bush. The difference is what you do to the leaves after you pick them."),
                        say("teamaker", "Black tea leaves are left to darken in the air first. Green ones are heated quickly so they stay green."),
@@ -252,7 +252,7 @@ def add(G):
         "_____",
         "b__x_",
         "_____"],
-        [("in-herder", 2, 2, "kid", run("inHerderHut"), None, "Yangchen")]))
+        [("in-herder", 2, 2, "rc-yangchen", run("inHerderHut"), None, "Yangchen")]))
 
     # ======================================================== Greyford and the Orchard
     S["inCiderBarn"] = [say("pressman", "Apples in the top, squash 'em flat, juice out the bottom. Simple."),

@@ -3307,7 +3307,7 @@
    "map": "gl-puddlebrook",
    "x": 13,
    "y": 12,
-   "look": "kid",
+   "look": "hetty",
    "talk": [
     {
      "say": "hetty",
@@ -7748,7 +7748,7 @@
    "map": "gl-harbour",
    "x": 21,
    "y": 5,
-   "look": "baker",
+   "look": "haddock",
    "talk": [
     {
      "if": {
@@ -9104,7 +9104,7 @@
    "map": "gl-in-monk",
    "x": 4,
    "y": 2,
-   "look": "fisher",
+   "look": "rc-tenzin",
    "talk": [
     {
      "if": {
@@ -9156,7 +9156,7 @@
    "map": "gl-in-herder",
    "x": 3,
    "y": 3,
-   "look": "kid",
+   "look": "rc-yangchen",
    "talk": [
     {
      "if": {
@@ -56714,23 +56714,31 @@
     "text": "\"Not so fast, inventor! Lantern Night means a pillow fight. It's the law.\""
    },
    {
+    "say": "",
+    "text": "Daddy props up the old scarecrow from the vegetable patch and ties a pillow to its arm."
+   },
+   {
+    "say": "dad",
+    "text": "\"Meet Scarecrow Sid. Undefeated champion of the garden.\""
+   },
+   {
     "say": "mum",
     "text": "\"It is not the law.\""
    },
    {
     "say": "dad",
-    "text": "\"It's MY law. En garde!\""
+    "text": "\"It's MY law. Sid, en garde!\""
    },
    {
     "say": "",
-    "text": "Daddy holds up a pillow like a knight's shield. Charlee wags so hard his whole back end wobbles."
+    "text": "Daddy works Sid's pillow arm from behind like a puppet. Charlee wags so hard his whole back end wobbles."
    },
    {
     "battle": "gl-tut-pillow"
    },
    {
     "say": "dad",
-    "text": "\"Oof! I give up. The pillow gives up too.\""
+    "text": "\"Sid is down! He gives up. The pillow gives up too.\""
    },
    {
     "say": "mum",

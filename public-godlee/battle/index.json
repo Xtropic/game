@@ -473,7 +473,8 @@
  "rc-bahram": {
   "file": "rc-bahram.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-bertram": {
   "file": "rc-bertram.webp",
@@ -493,7 +494,8 @@
  "rc-fenwick": {
   "file": "rc-fenwick.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-herder": {
   "file": "rc-herder.webp",
@@ -616,5 +618,11 @@
   "rig": "person",
   "h": 54,
   "left": true
+ },
+ "scarecrow": {
+  "file": "scarecrow.webp",
+  "rig": "person",
+  "h": 56,
+  "still": true
  }
 }
