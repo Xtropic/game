@@ -187,7 +187,8 @@
   "g1": "The Lantern Launcher is finished. Leave the shed (the door is at the bottom) and find Orla.",
   "g1@gl-puddlebrook": "Find Orla. She's by the cottages on the left of the square.",
   "g2": "Take the Lantern Launcher to Mayor Pennyworth by the well in the square.",
-  "g3": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
+  "g3": "Plenty of time before the contest at sundown. See Mrs Haddock's stall, down the steps to the harbour.",
+  "g3?tut.shop": "The contest is at sundown. Look around town, then tell the Mayor you're ready.",
   "g4": "The Launcher shot off east. Chase it out of town along the cliff path (east edge of the square). Charlee has the scent!",
   "g4@gl-cliffpath": "Chase the Launcher east along the cliff path. Charlee has the scent!",
   "g5": "Charlee has the scent. Keep going east to the old quarry.",
@@ -202,7 +203,9 @@
   "g20": "Talk to Daddy at the ferry rail.",
   "g20?glEgg": "Walk down the gangplank (the right-hand end of the deck).",
   "g21": "Find the tea shop on Cloudspire (west of the square). \"Ask for the tea.\"",
-  "g22": "Nan's chores: sweep the shop, pour the tea, catch leaves on the sky trail (south-west).",
+  "g22?glNextLeaves": "Nan's last chore: catch leaves on the sky trail (south-west of the tea shop).",
+  "g22?glNextPour": "Nan's next chore: pour the tea (the big teapot in the tea shop).",
+  "g22": "Nan's first chore: sweep the tea shop floor. Then pour the tea, then catch leaves on the sky trail.",
   "g23": "See Keeper Wren in the creature garden (far west).",
   "g24": "Someone's racing sky-boats at the docks (east).",
   "g25": "Nan wants you at the far end of the sky trail.",
@@ -281,9 +284,21 @@
     4,
     6
    ],
-   "gl-puddlebrook": [
+   "gl-puddlebrook?tut.shop": [
     17,
     10
+   ],
+   "gl-puddlebrook": [
+    15,
+    17
+   ],
+   "gl-harbour?tut.shop": [
+    16,
+    1
+   ],
+   "gl-harbour": [
+    21,
+    6
    ]
   },
   "g4": {
@@ -339,13 +354,17 @@
     4,
     6
    ],
-   "gl-puddlebrook": [
+   "gl-puddlebrook?glFlour": [
     20,
     7
    ],
    "gl-puddlebrook?glFlourAsked": [
     16,
     16
+   ],
+   "gl-puddlebrook": [
+    20,
+    7
    ]
   },
   "g9": {
@@ -385,13 +404,29 @@
    ]
   },
   "g22": {
-   "gl-teashop": [
+   "gl-teashop?!glChoreSweep": [
     2,
-    5
+    6
+   ],
+   "gl-teashop?!glChorePour": [
+    8,
+    3
+   ],
+   "gl-teashop": [
+    5,
+    7
+   ],
+   "gl-cloudspire?glChoreLeaves": [
+    8,
+    11
    ],
    "gl-cloudspire": [
     3,
     21
+   ],
+   "gl-skytrail?glChoreLeaves": [
+    0,
+    6
    ],
    "gl-skytrail": [
     15,
@@ -21302,6 +21337,34 @@
    },
    {
     "if": {
+     "flag": "glChoreSweep",
+     "not": "glChorePour"
+    },
+    "then": [
+     {
+      "set": {
+       "glNextPour": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "glChoreSweep",
+      "glChorePour"
+     ]
+    },
+    "then": [
+     {
+      "set": {
+       "glNextLeaves": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
      "atLeast": {
       "glChores": 2
      },
@@ -41567,8 +41630,13 @@
    },
    {
     "set": {
-     "guide.battles": 1,
-     "guide.leaving": 1
+     "guide.battles": 1
+    }
+   },
+   {
+    "set": {
+     "guide.leaving": 1,
+     "guide.read.leaving": 1
     }
    },
    {
@@ -41623,9 +41691,15 @@
    },
    {
     "set": {
-     "guide.items": 1,
+     "guide.items": 1
+    }
+   },
+   {
+    "set": {
      "guide.thrown": 1,
-     "guide.leaving": 1
+     "guide.read.thrown": 1,
+     "guide.leaving": 1,
+     "guide.read.leaving": 1
     }
    },
    {
