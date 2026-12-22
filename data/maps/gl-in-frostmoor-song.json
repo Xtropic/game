@@ -1,0 +1,38 @@
+{
+ "id": "gl-in-frostmoor-song",
+ "name": "The Song Ger",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#m_kkk_m#",
+  "#_______#",
+  "#b__c__b#",
+  "#b_____b#",
+  "#_______#",
+  "#x_____x#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 7
+  }
+ ]
+}

@@ -618,5 +618,10 @@
   "file": "eg-una.webp",
   "rig": "person",
   "h": 54
+ },
+ "fm-batu": {
+  "file": "fm-batu.webp",
+  "rig": "person",
+  "h": 54
  }
 }

@@ -532,6 +532,54 @@
      55
     ]
    ]
+  },
+  "gl-buuz": {
+   "name": "The Dumpling Pot",
+   "note": "Everything's hot. The bench is hot. The cook is hot. Mind the soup.",
+   "wares": [
+    [
+     "milktea",
+     11
+    ],
+    [
+     "aaruul",
+     7
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "willowbark",
+     10
+    ],
+    [
+     "gl-anklebone",
+     60
+    ]
+   ]
+  },
+  "gl-khadag": {
+   "name": "The Blue Scarf Shop",
+   "note": "Please try things on. Please take them off again.",
+   "wares": [
+    [
+     "gl-khadag",
+     65
+    ],
+    [
+     "gl-pompom",
+     30
+    ],
+    [
+     "gl-frostbead",
+     68
+    ],
+    [
+     "salve",
+     15
+    ]
+   ]
   }
  }
 }

@@ -1,0 +1,127 @@
+{
+ "id": "frostmoor",
+ "name": "Frostmoor",
+ "land": "frostmoor",
+ "maps": [
+  "gl-fm-market",
+  "gl-fm-ring"
+ ],
+ "rooms": [
+  "gl-in-frostmoor-sukh",
+  "gl-in-frostmoor-kitchen",
+  "gl-in-frostmoor-song",
+  "gl-in-frostmoor-hall",
+  "gl-in-frostmoor-games",
+  "gl-in-frostmoor-post",
+  "gl-in-frostmoor-scarf",
+  "gl-in-frostmoor-felt",
+  "gl-in-frostmoor-elder",
+  "gl-in-frostmoor-doctor",
+  "gl-in-frostmoor-school",
+  "gl-in-frostmoor-eagle"
+ ],
+ "hats": [
+  {
+   "id": "fm-teapot",
+   "name": "A tiny felt hat with a very pointy top",
+   "from": "Frostmoor, the Winter Market, behind the carpets"
+  },
+  {
+   "id": "fm-ovoo",
+   "name": "The stone heap's woolly hat",
+   "from": "Frostmoor, the Ring Camp, by the stone heap"
+  }
+ ],
+ "quests": [
+  {
+   "id": "fmswap",
+   "name": "The very long swap",
+   "giver": "frostmoor-batu",
+   "steps": [
+    "Ask Tsend about the bell. He's on the frozen river, by the pots.",
+    "Ask Mönkh the felt-maker for boots. (The Ring Camp, the blue-banded ger at the top left.)",
+    "Ask Tulga at the pens for a basket of dried yak dung. Yes, really.",
+    "Ask Auntie Khulan for six dumplings. (The Dumpling Pot, at the Winter Market.)",
+    "Take the dumplings to Tulga, at the pens.",
+    "Take the basket to Mönkh the felt-maker.",
+    "Take the boots to Tsend, on the ice."
+   ]
+  },
+  {
+   "id": "fmsong",
+   "name": "A song for a yak",
+   "giver": "frostmoor-nomin",
+   "steps": [
+    "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
+    "Take the horsehair to Nomin, in the Song Ger.",
+    "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
+    "Go to the yak and her calf, in the pens."
+   ]
+  }
+ ],
+ "finds": [
+  "hat.fm-teapot",
+  "found.frostmoor.woodpile",
+  "found.frostmoor.eastend",
+  "found.frostmoor.shrine",
+  "found.frostmoor.frozen",
+  "found.frostmoor.bones",
+  "found.frostmoor.hall",
+  "hat.fm-ovoo",
+  "found.frostmoor.wood",
+  "found.frostmoor.maze",
+  "found.frostmoor.rock",
+  "found.frostmoor.behindbig",
+  "found.frostmoor.westend"
+ ],
+ "people": [
+  "frostmoor-gate",
+  "frostmoor-tsend",
+  "frostmoor-teaman",
+  "frostmoor-ice",
+  "frostmoor-fur",
+  "frostmoor-cold",
+  "frostmoor-lama",
+  "frostmoor-goat",
+  "frostmoor-queue",
+  "frostmoor-crunch",
+  "frostmoor-wool",
+  "frostmoor-back",
+  "frostmoor-sukh",
+  "frostmoor-cook",
+  "frostmoor-eater",
+  "frostmoor-throat",
+  "frostmoor-nomin",
+  "frostmoor-bookkeep",
+  "frostmoor-lost",
+  "frostmoor-bones",
+  "frostmoor-batu",
+  "frostmoor-resting",
+  "frostmoor-scarves",
+  "frostmoor-welcome",
+  "frostmoor-ringman",
+  "frostmoor-stones",
+  "frostmoor-snouts",
+  "frostmoor-goatboy",
+  "frostmoor-goat",
+  "frostmoor-horses",
+  "frostmoor-kidrider",
+  "frostmoor-eagler",
+  "frostmoor-eagler2",
+  "frostmoor-sled",
+  "frostmoor-wood",
+  "frostmoor-sleepy",
+  "frostmoor-felter",
+  "frostmoor-elder",
+  "frostmoor-dulmaa",
+  "frostmoor-teacher",
+  "frostmoor-pupil",
+  "frostmoor-hush1",
+  "frostmoor-hush2",
+  "frostmoor-yakmum",
+  "frostmoor-yakcalf"
+ ],
+ "from": [
+  "gl-frostmoor"
+ ]
+}

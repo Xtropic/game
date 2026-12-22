@@ -1318,6 +1318,40 @@
     "wits": 2
    },
    "note": "It has no numbers. It just says NOT YET, NOT YET, NOT YET, and RUN."
+  },
+  "gl-anklebone": {
+   "slot": "charm",
+   "name": "Lucky ankle bone",
+   "mods": {
+    "finesse": 1,
+    "nerve": 1
+   },
+   "note": "A sheep's ankle bone has four sides: horse, camel, sheep and goat. Horse is the lucky one."
+  },
+  "gl-khadag": {
+   "slot": "charm",
+   "name": "Blue silk scarf",
+   "mods": {
+    "presence": 1,
+    "heart": 1
+   },
+   "note": "Blue like the sky. You give it with both hands, to show you mean it."
+  },
+  "gl-horsehair": {
+   "slot": "charm",
+   "name": "Horsehair bow string",
+   "mods": {
+    "heart": 2
+   },
+   "note": "It sang to a yak once, and she listened."
+  },
+  "gl-postbell": {
+   "slot": "charm",
+   "name": "The post rider's spare bell",
+   "mods": {
+    "finesse": 2
+   },
+   "note": "Ting, ting, ting. It means: somebody's coming, and they're in a hurry. Put the kettle on."
   }
  }
 }
