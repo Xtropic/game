@@ -149,7 +149,7 @@ export class ExploreScene implements Scene, StoryHost {
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
   private shoving = 0;
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
-  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; sprite?: Sprite; clack: number; done: () => void } | null = null;
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
   private front: Map<string, number> | null = null;
@@ -672,7 +672,7 @@ export class ExploreScene implements Scene, StoryHost {
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
-  changed(): void { this.settled = !!this.map.file.states; if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
+  changed(): void { this.settled = !!this.map.file.states; if (this.settled) this.sceneRan = true; /* a lever pulled is kept too */ if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
   /** Each time the story moves on: the rank's pay and what pacts and held nations send in. A promotion says what it opens. */
   private commandTick(): void {
@@ -1475,34 +1475,37 @@ export class ExploreScene implements Scene, StoryHost {
     if (e.back && Math.hypot(p.x - s.x, p.y - s.y) < 1.5) this.eye = null;
     return s;
   }
+  /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   private looking: { t: number; stay: boolean; done: () => void } | null = null;
   /** The camera slides away to show Lee what he has just done, then comes back to him. */
   lookAt(x: number, y: number, secs: number, done: () => void, stay = false): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, stay, done }; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
-  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false): void {
+  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number]): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, sprite: this.shown.find((s) => s.a.id === who)?.sprite, clack: 0, float, done }; if (float) sfx.water(); else FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, jump, done }; if (float) sfx.water(); else FUNNY.clank();
   }
   private rollOn(dt: number): void {
+    if (this.painted && !this.painted.ready && this.world.renderable === false) return; // a ride on a new map waits for its picture
     const r = this.rail!, end = r.len[r.len.length - 1], top = r.float ? 62 : 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
     let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
-    if (!r.float && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
-    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top); if (r.sprite) { r.sprite.x = x; r.sprite.y = y + sway; }
+    const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); this.jolt = 0.45; }
+    if (!r.float && !air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
+    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; /* looked up every time: everybody is made afresh when a late picture arrives */ if (cart) { cart.x = x; cart.y = y + sway; }
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
-      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -7 : 7); f.sprite.y = y - 3 + sway; }
+      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -3 : 3); f.sprite.y = y - 1 + sway; }
     }
     if (r.at < end) return;
-    this.rail = null; /* the camera comes back when the scene ends, or goes on to the next look */ if (this.eye && !this.runner.busy) this.eye.back = true;
+    this.rail = null; this.sceneRan = true; /* the camera comes back when the scene ends, or goes on to the next look */ if (this.eye && !this.runner.busy) this.eye.back = true;
     if (!r.solo) { p.y = y; for (const f of this.followers) { f.sprite.x = p.x; f.sprite.y = p.y; f.sprite.visible = true; } this.lastTile = this.tileKey(); }
     r.done();
   }
   private glideOn(dt: number): void {
     const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
-    for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
+    for (const w of g.who) { if ((w.o as Partial<Sprite>).destroyed) continue; w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
     if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
     this.glide = null; if (g.ride) for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; }
@@ -1581,7 +1584,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (f.t >= 2.5) { this.fading = null; this.cover.alpha = 0; this.caption.alpha = 0; }
       return;
     }
-    if (this.rail) { this.rollOn(dt); return; }
+    if (this.rail) { if (!this.rail.solo && inp.wasPressed("confirm")) FUNNY.ding(); this.rollOn(dt); return; } // a bell to ring on the way
     if (this.looking) { const l = this.looking; if ((l.t -= dt) <= 0) { this.looking = null; if (this.eye && !l.stay) this.eye.back = true; l.done(); } return; }
     if (this.eye && !this.eye.back && !this.runner.busy) this.eye.back = true; // the scene is over: back to Lee
     if (this.glide) { this.glideOn(dt); return; }
@@ -1711,8 +1714,10 @@ export class ExploreScene implements Scene, StoryHost {
       for (const f of this.followers) {
         const beast = isBeast(f.look); let [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0));
         // never stand right behind Lee's head: a follower just north of him steps to his side
-        if (GODLEE && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
-        place(f.sprite, f.look, fx, fy, f.facing, p.moving);
+        const aboard = !!this.rail && !this.rail.solo; // in the cart with Lee: peering over the front, his feet and his shadow out of sight
+        if (GODLEE && !aboard && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
+        place(f.sprite, f.look, fx, fy, aboard ? p.facing : f.facing, !aboard && p.moving);
+        const fig = this.figs.get(f.sprite); if (fig?.dog && fig.view.children[0]) fig.view.children[0].visible = !aboard;
       }
       if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
       for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
@@ -1729,7 +1734,7 @@ export class ExploreScene implements Scene, StoryHost {
     const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
-    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
+    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom); if (this.jolt > 0) { this.jolt -= 1 / 60; this.world.y += Math.round(Math.sin(this.jolt * 70) * this.jolt * 14); }
     const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
     const in3d = this.render3d(airDt, t);
     if (!in3d) this.atmos.update(airDt, t, this.game.app.renderer, p, { x: cx, y: cy, w: vw, h: vh });
