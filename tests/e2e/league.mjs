@@ -22,7 +22,8 @@ try {
   if (!ring) fail("no Pet Show signpost in the story");
   await page.evaluate(() => { const l = window.__lull, g = l.game, s = g.scenes.top;
     Object.assign(g.flags, { stage: "g31", glKind: "bugs", glLight: 2, "chair.nan": true, "base.lv.kennel": 1 }); g.coin = 100; g.giveXp("rhea", 900);
-    for (const k of [{ species: "glass-delver", level: 9, id: "gl-starter", name: "Clicker" }, { species: "reedcat", level: 8, id: "wild-reedcat-1", name: "Thornpup" }]) s.addKith(k);
+    // two levels to spare: their stars are random, and an unlucky pair at 8 and 9 can lose fairly (leaguePace.test.ts checks how hard the rings are)
+    for (const k of [{ species: "glass-delver", level: 11, id: "gl-starter", name: "Clicker" }, { species: "reedcat", level: 10, id: "wild-reedcat-1", name: "Thornpup" }]) s.addKith(k);
     s.changed(); });
   for (let i = 0; i < 30; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining) break; await key("Enter", 300); }
   let open = false;
@@ -51,7 +52,7 @@ try {
     }
     const f = await page.evaluate(() => ({ rank: window.__lull.game.flags["krank.gl-starter"], won: window.__lull.game.flags["won.tourney.puddle-show"], coin: window.__lull.game.coin }));
     console.log("  rounds fought:", rounds, JSON.stringify(f));
-    if (!f.won) fail("the Pet Show was not won with two level 8-9 critters"); else ok(`Pet Show won: rank ${f.rank}, coin ${f.coin}`);
+    if (!f.won) fail("the Pet Show was not won with two level 10-11 critters"); else ok(`Pet Show won: rank ${f.rank}, coin ${f.coin}`);
     for (let i = 0; i < 20 && (await ex()).dialog; i++) { await listen(); await key("Enter", 400); }
     if (posy.size === 2) ok("Posy says hello and speaks after the final, with no story news before she has said who she is: " + [...posy].join(" / ")); else fail(`Posy spoke ${posy.size} times, not 2 (hello, after): ${[...posy].join(" / ")}`);
     await shot("3-after");
