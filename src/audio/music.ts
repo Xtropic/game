@@ -927,6 +927,13 @@ export const FUNNY = {
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.12); g.gain.setValueAtTime(0.09, t + 1.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
     o.connect(g); g.connect(audio.sfxBus); o.start(t); v.start(t); o.stop(t + 1.75); v.stop(t + 1.75);
   },
+  /** A big wooden ship leaning over: a long low creak, up and down, and a bump at the end. */
+  groan(): void {
+    const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), v = a.createOscillator(), vg = a.createGain(), lp = a.createBiquadFilter(), g = a.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(74, t); o.frequency.linearRampToValueAtTime(128, t + 0.45); o.frequency.linearRampToValueAtTime(62, t + 1.2); v.frequency.value = 17; vg.gain.value = 9; v.connect(vg); vg.connect(o.frequency); lp.type = "lowpass"; lp.frequency.value = 620;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t + 0.15); g.gain.setValueAtTime(0.12, t + 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+    o.connect(lp); lp.connect(g); g.connect(audio.sfxBus); o.start(t); v.start(t); o.stop(t + 1.35); v.stop(t + 1.35); audio.voice("drum", 0, t + 0.95, 0.3, 0.3, audio.sfxBus);
+  },
   /** Iron on iron: a gate, a latch, something heavy dropping into place. */
   clank(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.2, 0.4, audio.sfxBus); audio.voice("bell", 52, t + 0.02, 0.25, 0.09, audio.sfxBus); audio.voice("bell", 59, t + 0.14, 0.3, 0.05, audio.sfxBus); },
   /** A shutter opens and the wind gets up: one long rush of air, swelling and dying away. */

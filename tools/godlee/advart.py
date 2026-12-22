@@ -89,7 +89,8 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     near = lambda m: np.asarray(Image.fromarray((ndi.distance_transform_edt(m[::4, ::4]) * 4 / PX).astype(np.float32)).resize((W, H), Image.BILINEAR))
     if art.get("wet"):
         w = cover(art["wet"]); m = np.clip(w * 5, 0, 1)[..., None]; deep = np.clip(near(w > 0) / 2.5, 0, 1)[..., None]
-        bed = np.array(art.get("bed", (96, 104, 92)), np.float32) * (1 - .30 * deep) * (1 + .05 * grain[..., None] + .05 * big[..., None]); q = np.sin(X * .8 + Y * 5.4 + 1.3 * np.sin(X * .9 + big)) ; bed = bed * (1 + .07 * q[..., None])
+        ev = art.get("bedrough", 1)  # less than 1: a smoother, evener floor
+        bed = np.array(art.get("bed", (96, 104, 92)), np.float32) * (1 - .30 * deep * ev) * (1 + ev * (.05 * grain[..., None] + .05 * big[..., None])); q = np.sin(X * .8 + Y * 5.4 + 1.3 * np.sin(X * .9 + big)) ; bed = bed * (1 + .07 * ev * q[..., None])
         a = a * (1 - m * .82) + bed * m * .82; a *= 1 - .28 * np.exp(-(w / .05) ** 2)[..., None] * (w > -.2)[..., None]
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(lay)  # what the tide leaves behind: a few puddles, and ripples in the mud
         for x0, y0, x1, y1 in art["wet"]:
@@ -426,32 +427,6 @@ def lampcrab(im, d, k, arg="lit"):  # a hermit crab that lives in an old ship's 
         for bx, by, z in ((1.05, .85, .13), (2.7, 1.35, .15), (2.45, .5, .11), (3.2, 2.2, .12), (1.6, 3.65, .13), (2.4, 3.75, .1)): shade(im, ((bx - z) * k, (by - z) * k, (bx + z) * k, (by + z) * k), (214, 206, 188), lambda m: m.ellipse(((bx - z) * k, (by - z * .8) * k, (bx + z) * k, (by + z * .8) * k), fill=255), .7, 1.15, 4); ImageDraw.Draw(im).ellipse(((bx - z * .4) * k, (by - z * .35) * k, (bx + z * .4) * k, (by + z * .3) * k), fill=(70, 60, 56))
 
 
-def _clonk(im, k, home):
-    _figure(im, k, "battle/glcrab.webp", .1, .35, 5.0, sat=.95, light=1.02, hue=-6)
-    shell = Image.new("RGBA", im.size, (0, 0, 0, 0)); home(shell, k); im.alpha_composite(shell)
-    _figure(im, k, "battle/glcrab.webp", .1 + 5.0 * 150 / 431, .35 + 5.0 * 196 / 431, 5.0 * 130 / 431, sat=.95, light=1.05, hue=-6, crop=(150, 196, 280, 262))  # his face looks out from under it
-
-
-@thing(5.2, 5.3)
-def clonk(im, d, k, _="1"):  # Old Clonk, jammed into a green old ship's bell
-    def bell(q, k):
-        c = (92, 142, 122); prof = [(.42, .0), (.66, .1), (.86, .36), (.96, .9), (1.08, 1.4), (1.36, 1.84), (1.42, 2.0)]; e = [((2.6 + math.cos(t) * 1.68) * k, (2.42 + math.sin(t) * .34) * k) for t in np.linspace(0, math.pi, 24)]
-        shade(q, (.8 * k, .1 * k, 4.4 * k, 3.0 * k), c, lambda m: m.polygon([((2.6 + a * 1.18) * k, (.42 + b) * k) for a, b in prof] + e + [((2.6 - a * 1.18) * k, (.42 + b) * k) for a, b in prof[::-1]], fill=255), .5, 1.35, 6)
-        shade(q, (2.2 * k, .02 * k, 3.0 * k, .6 * k), c, lambda m: m.ellipse((2.3 * k, .06 * k, 2.9 * k, .56 * k), fill=255), .6, 1.3); g = ImageDraw.Draw(q)
-        for y, w, h in ((1.0, 1.1, .16), (1.18, 1.13, .17), (2.2, 1.56, .3)): g.arc(((2.6 - w) * k, (y - h) * k, (2.6 + w) * k, (y + h) * k), 6, 174, fill=(56, 96, 82), width=int(.05 * k))
-        for x, y, z in ((1.85, 1.75, .17), (3.35, 1.5, .13), (2.6, 1.85, .1), (3.1, 2.3, .1)): g.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=(196, 146, 70, 190))  # where the bronze still shows through
-        g.line(_p(k, (1.95, .85), (1.8, 1.8)), fill=(170, 214, 192, 170), width=int(.08 * k))
-    _clonk(im, k, bell)
-
-
-@thing(5.2, 5.3)
-def clonk2(im, d, k, _="1"):  # Old Clonk in his new copper pot, with room to spare
-    def pot(q, k):
-        shade(q, (.8 * k, .0 * k, 4.4 * k, 2.6 * k), (218, 122, 62), lambda m: m.pieslice((.92 * k, .06 * k, 4.28 * k, 4.3 * k), 180, 360, fill=255), .5, 1.4, 6); shade(q, (.7 * k, 2.0 * k, 4.5 * k, 2.42 * k), (238, 152, 88), lambda m: m.rounded_rectangle((.78 * k, 2.06 * k, 4.42 * k, 2.36 * k), 36, fill=255), .75, 1.2)
-        e = ImageDraw.Draw(q); e.arc((1.25 * k, .4 * k, 3.2 * k, 3.4 * k), 195, 255, fill=(255, 220, 170), width=int(.13 * k)); [e.ellipse(((x - .05) * k, 2.16 * k, (x + .05) * k, 2.26 * k), fill=(140, 74, 36)) for x in (1.1, 1.7, 2.3, 2.9, 3.5, 4.1)]
-    _clonk(im, k, pot)
-
-
 @thing(3.2, 2.6)
 def sealpup(im, d, k, arg="right"): _figure(im, k, MINE + "pup.webp", .05, .03, 3.1, flip=arg == "left")  # three weeks old, and still in his white fluff
 
@@ -461,17 +436,6 @@ def sealmum(im, d, k, _="1"):  # a grown grey seal: dark on top, pale underneath
     _figure(im, k, MINE + "pup.webp", .05, .03, 3.1); r = np.random.default_rng(5); h, w = im.size[1], im.size[0]; n = ndi.gaussian_filter(r.standard_normal((h, w)), 7); n /= n.std(); yy = np.linspace(0, 1, h)[:, None]
     def coat(c, r_, g, b, l): fur = np.clip((l - 120) / 60, 0, 1)[..., None]; dark = (.50 + .30 * np.clip(yy * 1.5 - .35, 0, 1))[..., None]; spots = np.where((n > 1.35) & (yy < .8), .66, 1.)[..., None]; return c * (1 - fur) + (l[..., None] * np.array((.93, .97, 1.03)) * dark * spots) * fur
     _recolour(im, coat)
-
-
-@thing(1.3, 2.1)
-def bat(im, d, k, _="1"):  # asleep upside down, wrapped up in its own wings
-    fur, wing = (128, 92, 70), (92, 70, 74); q = ImageDraw.Draw(im); [q.line(_p(k, (x, .02), (x + .03, .4)), fill=INK, width=int(.07 * k)) for x in (.52, .74)]
-    shade(im, (.3 * k, .3 * k, 1.0 * k, 1.75 * k), fur, lambda m: m.ellipse((.34 * k, .32 * k, .96 * k, 1.7 * k), fill=255), .6, 1.25)
-    for s in (-1, 1): shade(im, (.1 * k, .3 * k, 1.2 * k, 1.5 * k), wing, lambda m: m.polygon(_p(k, (.65 + s * .05, .34), (.65 + s * .38, .55), (.65 + s * .46, .95), (.65 + s * .3, 1.4), (.65 + s * .02, 1.28), (.65 - s * .06, .8)), fill=255), .6, 1.3); ImageDraw.Draw(im).line(_p(k, (.65 + s * .1, .42), (.65 + s * .32, 1.3)), fill=(60, 44, 48), width=int(.03 * k))
-    for s in (-1, 1): shade(im, (.1 * k, 1.6 * k, 1.2 * k, 2.1 * k), fur, lambda m: m.polygon(_p(k, (.65 + s * .1, 1.72), (.65 + s * .3, 2.06), (.65 + s * .34, 1.6)), fill=255), .7, 1.2)
-    shade(im, (.32 * k, 1.25 * k, .98 * k, 1.9 * k), (150, 110, 84), lambda m: m.ellipse((.36 * k, 1.3 * k, .94 * k, 1.86 * k), fill=255), .7, 1.2); q = ImageDraw.Draw(im)
-    for x in (.53, .77): q.arc(((x - .08) * k, 1.5 * k, (x + .08) * k, 1.64 * k), 190, 350, fill=(40, 26, 22), width=int(.03 * k))
-    q.ellipse((.6 * k, 1.42 * k, .7 * k, 1.49 * k), fill=(70, 40, 40))
 
 
 @thing(2, 4.56)

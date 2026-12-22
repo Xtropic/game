@@ -19,15 +19,15 @@
   "RRRRRRRRRRRRRRR___________________________RRRR",
   "RR___________RR_______________________LL__RRRR",
   "RR___________RR___________________________RRRR",
-  "RR___________RR___________________________RRRR",
-  "RR___________RR___________________________RRRR",
+  "RR___LLL_____RR___________________________RRRR",
+  "RR___LLL_____RR___________________________RRRR",
   "RR___LLL_____RR___________________________RRRR",
   "RR___LLL_____RR___________________________RRRR",
   "RR___________RR___________________________RRRR",
   "RR__________________________________________eR",
   "RR__________________________________________eR",
   "RR__________________________________________eR",
-  "RR___________RR___________________________RRRR",
+  "RR___________RR_______________________L___RRRR",
   "RR___________RR___________________________RRRR",
   "RR___________RR___________________________RRRR",
   "RR________L__RR___________________________RRRR",
@@ -51,7 +51,7 @@
  "states": [
   {
    "when": {
-    "not": "countess.home"
+    "not": "countess.open"
    },
    "kind": "stonewall",
    "at": [
@@ -62,10 +62,408 @@
      17
     ]
    ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     20,
+     12,
+     24,
+     13
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     22,
+     12,
+     26,
+     13
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     24,
+     12,
+     28,
+     13
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     28,
+     15,
+     32,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     30,
+     15,
+     34,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     32,
+     15,
+     36,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     25,
+     23,
+     29,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     27,
+     23,
+     31,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     29,
+     23,
+     32,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     2,
+     20,
+     6,
+     21
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     3,
+     20,
+     6,
+     21
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     3,
+     20,
+     7,
+     21
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     31,
+     23,
+     34,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     33,
+     23,
+     36,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     33,
+     23,
+     37,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     18,
+     19,
+     22,
+     20
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     19,
+     19,
+     23,
+     20
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     20,
+     19,
+     24,
+     20
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "below": {
+     "gc.lean": 1
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     7,
+     10,
+     10,
+     11
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 1
+    },
+    "below": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     7,
+     10,
+     11,
+     11
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "countess.aboard",
+    "atLeast": {
+     "gc.lean": 2
+    }
+   },
+   "kind": "stall",
+   "at": [
+    [
+     7,
+     10,
+     11,
+     11
+    ]
+   ]
   }
  ],
  "lights": [],
  "aims": [
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
+     "countess.aboard"
+    ],
+    "not": "countess.done"
+   },
+   "text": "They're home. ALL of them!"
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
+     "countess.marching"
+    ],
+    "not": "countess.done"
+   },
+   "text": "Boot, boot, boot, boot! Here they come!"
+  },
   {
    "when": {
     "flag": [
@@ -76,7 +474,7 @@
    },
    "text": "Tell Bosun Bootle what the Captain was really saying!",
    "at": [
-    15,
+    17,
     19
    ]
   },
@@ -98,14 +496,14 @@
    "when": {
     "flag": [
      "quest.countess.1",
-     "countess.home"
+     "countess.open"
     ],
     "not": "countess.done"
    },
-   "text": "The golden doors are open. Something in there is knocking.",
+   "text": "The golden doors are open. Something big in there is knocking!",
    "at": [
-    12,
-    16
+    6,
+    14
    ]
   },
   {

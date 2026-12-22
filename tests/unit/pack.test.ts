@@ -18,7 +18,7 @@ afterEach(() => { rmSync(tmp, { recursive: true, force: true }); vi.unstubAllGlo
 
 describe("packing a build", () => {
   it("keeps the real build, with 400 more small files, under 350 files and every byte of it", () => {
-    for (const root of [dist, src]) cpSync(PUBLIC, root, { recursive: true });
+    for (const root of [dist, src]) cpSync(PUBLIC, root, { recursive: true, filter: (f) => !f.endsWith(".mp3") }); // the voices are on the Mac only, and have their own packer (tools/voice/pack.mjs)
     for (let i = 0; i < 400; i++) put(`painted/new-place-${i >> 2}/${i}.${i % 4 ? "webp" : "json"}`, Buffer.alloc(20_000 + i, i));
     const before = count(dist); pack(dist, false);
     expect(before).toBeGreaterThan(800);

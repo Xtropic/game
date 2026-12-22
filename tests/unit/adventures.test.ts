@@ -248,6 +248,37 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
   });
 });
 
+describe("the Groaning Countess asks for some thinking", () => {
+  /** The fewest times she has to be leaned to walk from one tile to beside each of the others in turn. */
+  const turns = (id: string, from: [number, number], lean: number, wheels: Record<string, number[]>, stops: { to: [number, number]; then?: string }[], had: Flags): number => {
+    const f = MAPS[id], flags: Flags = { stage: "g41", ...had }; let cost = new Map<string, number>([[`${from},${lean}`, 0]]);
+    const all = story.actors.filter((a) => a.map === id && wheels[a.id]);
+    for (const stop of stops) {
+      const maps = [0, 1, 2].map((l) => { const m = new WorldMap(f); m.apply(statesOn(f, { map: id, flags: { ...flags, "gc.lean": l } })); return m; });
+      const best = new Map(cost); let ring = [...cost.keys()];
+      for (let again = true; again;) { // until nothing gets any cheaper
+        again = false; const next: string[] = [];
+        for (const k of ring) {
+          const c = best.get(k)!, [x, y, l] = k.split(",").map(Number), go = (n: string, d: number): void => { if (d < (best.get(n) ?? 99)) { best.set(n, d); next.push(n); again = true; } };
+          for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) if (!maps[l].solidAt(x + dx, y + dy)) go(`${x + dx},${y + dy},${l}`, c);
+          for (const a of all) if (Math.abs(a.x - x) + Math.abs(a.y - y) === 1) for (const n of wheels[a.id]) if (n !== l) go(`${x},${y},${n}`, c + 1);
+        }
+        ring = next;
+      }
+      cost = new Map([...best].filter(([k]) => { const [x, y] = k.split(",").map(Number); return Math.abs(x - stop.to[0]) + Math.abs(y - stop.to[1]) <= 1; }));
+      expect(cost.size, `${stop.to} can be reached`).toBeGreaterThan(0); if (stop.then) flags[stop.then] = true;
+    }
+    return Math.min(...cost.values());
+  };
+  it("the deck takes two turns of the right capstans", () => {
+    const caps = Object.fromEntries([2, 3, 4, 5].map((n) => [`countess-cap${n}`, [0, 2]])); expect(turns("gl-gc-deck", [21, 19], 2, caps, [{ to: [37, 7] }], { "quest.countess.1": true })).toBe(2);
+  });
+  it("the garden takes two different leans, however he comes in", () => {
+    const wheels = { "countess-ball1": [0, 1, 2], "countess-ball2": [0, 1, 2] }, stops = [{ to: [37, 18] as [number, number], then: "countess.hook" }, { to: [12, 21] as [number, number], then: "countess.untied" }, { to: [2, 16] as [number, number] }];
+    for (const l of [0, 2]) expect(turns("gl-gc-garden", [20, 26], l, wheels, stops, { "quest.countess.1": true }), `leaning ${l}`).toBe(2);
+  });
+});
+
 describe("secrets that must be earned", () => {
   // where he could walk with everything else in the place done, but not this
   it.each([["the kettle's hat", "gl-uk-frost", [5, 2], [30, 2], "set.kettle-hotstone", ["kettle.heat", "kettle.cool", "kettle.fall", "kettle.s4", "kettle.quarrel"]]] as [string, string, [number, number], [number, number], string, string[]][])("%s can't be reached any other way", (_n, id, from, prize, needs, done) => {
@@ -261,6 +292,14 @@ describe("secrets that must be earned", () => {
 });
 
 describe("the kit's own steps", () => {
+  it("no picture runs off the edge of its sheet", async () => { // a ship once lost her stern this way
+    const { readFileSync } = await import("node:fs" as string) as { readFileSync: (f: string) => { toString(e: string, a: number, b: number): string; readUIntLE(at: number, n: number): number } };
+    for (const [id, m] of Object.entries(painted as unknown as Record<string, { dir: string; sheet?: string; fronts?: { r: number[] }[] }>)) {
+      if (!m.sheet || !Array.isArray(m.fronts)) continue;
+      const b = readFileSync(`public-godlee/painted/${m.dir}${m.sheet}`); if (b.toString("latin1", 12, 16) !== "VP8X") continue;
+      const w = 1 + b.readUIntLE(24, 3), h = 1 + b.readUIntLE(27, 3); for (const { r } of m.fronts) { expect(r[0] + r[2], id).toBeLessThanOrEqual(w); expect(r[1] + r[3], id).toBeLessThanOrEqual(h); }
+    }
+  });
   it("Lee slides over ice until something stops him, it ends, or there's a way out", () => {
     const ice = slippery({ slippery: [[2, 0, 8, 0]] } as never), all = () => true, no = () => false;
     expect(slideFrom(ice, all, no, 2, 0, 1, 0)).toEqual([9, 0]); expect(slideFrom(ice, (x) => x < 6, no, 2, 0, 1, 0)).toEqual([5, 0]);
