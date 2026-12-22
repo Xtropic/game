@@ -94,7 +94,7 @@ describe.each(CITIES.map((c) => [c.name, c] as const))("%s", (_name, c) => {
   });
   it.each(c.quests.map((q) => [q.name, q] as const))("the quest \"%s\" can be played to its end, before the council and after it", (_n, q) => {
     for (const council of [false, true]) {
-      const flags: Flags = { stage: council ? "g36" : "g21", ...(council ? { "chair.nan": true } : {}) };
+      const flags: Flags = { stage: council ? "g36" : "g21", ...(q.needs ? { [q.needs]: true } : {}), ...(council ? { "chair.nan": true } : {}) };
       const shown = (): Actor[] => story.actors.filter((a) => a.talk && maps.includes(a.map) && holds(a.when, { flags, map: a.map }));
       const giver = story.actors.find((a) => a.id === q.giver)!;
       const yes = (l: string, i: number): number => (l === "Just chat" ? 50 : l === "Not now" || l === "I'm on it" ? -99 : -i); // take the job; "just chat" gets past a reminder

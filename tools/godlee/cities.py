@@ -205,6 +205,11 @@ class City:
         if not warm: line = C.G["say"](aid, C.coldlines[C.cold % len(C.coldlines)]); t = [C.G["iff"]({"flag": f"kd.broken.{C.landid}"}, [line], t)]; C.chill[aid] = (line, t); C.cold += 1
         a = C.G["actor"](aid, m, x, y, look, t, when, name); C.actors.append(a); C.folkids.append(aid); return a
 
+    def tale(C, who, before, raid, later, last, end):
+        """What someone says as the main story goes on: before the grey ships come to the Clash, just after, once the lighthouse has its
+        council (g36), when everyone is getting ready (g100), and once it is over (g104 on). For C.person(...): talk=C.tale("id", ...)."""
+        iff = C.G["iff"]; st = lambda a, b: [f"g{i}" for i in range(a, b + 1)]; t = lambda x: C.lines(f"{C.pid}-{who}", x)
+        return [iff({"stage": st(104, 110)}, t(end), [iff({"stage": st(100, 103)}, t(last), [iff({"stage": st(36, 99)}, t(later), [iff({"flag": "glClashDone"}, t(raid), t(before))])])])]
     def thing(C, id, m, x, y, name, talk, look="glint", when=None):
         """Something to look at. Its sparkle fades once Lee has looked, so what he hasn't found yet stands out (exploreScene.ts)."""
         m, x, y = C.at(m, x, y); seen = [] if id.startswith("find-") else [C.G["sett"](**{f"seen.{C.pid}-{id}": True})]; a = C.G["actor"](f"{C.pid}-{id}", m, x, y, look, seen + C.lines(None, talk), when, name); C.actors.append(a); return a
@@ -216,7 +221,8 @@ class City:
         """Steps for a reward: a number is coin; "salve", "momo", "gl-feather"... an item; "hat.<id>" a hat."""
         out, got = [], []  # one message for the lot: a second would wipe out the first before anyone read it
         for g in gives if isinstance(gives, (list, tuple)) else [gives]:
-            if isinstance(g, int): out.append({"pay": -g, "then": []}); got.append(f"{g} coin")
+            if isinstance(g, dict): out.append(g)  # a story step of its own, such as a place's done flag
+            elif isinstance(g, int): out.append({"pay": -g, "then": []}); got.append(f"{g} coin")
             elif g.startswith("hat."): out.append(C.G["sett"](**{g: True})); got.append("a hat, " + next(h["name"] for h in C.hats if "hat." + h["id"] == g))
             else: out.append({"add": {f"have.{g}": 1}}); got.append(C.itemname(g))
         return out + [C.G["toast"]("Found: " + " and ".join(got))]
@@ -256,7 +262,7 @@ class City:
         company.COMPANY[:] = [c for c in company.COMPANY if c["id"] != id] + [dict(id=id, name=name, role=role, row=row, skills=skills, job=job, look=look, join={"auto": {"flag": f"met.{id}"}})]
         company.ARCH[id] = arch; C.cast[id] = name
 
-    def quest(C, id, name, giver, ask, steps, done, reward, after, yes="I'll help", recruit=None, join=None, join_later=None):
+    def quest(C, id, name, giver, ask, steps, done, reward, after, yes="I'll help", recruit=None, join=None, join_later=None, needs=None):
         """An adventure. giver: a C.person id. ask: their lines, then Lee says yes or no. done: when Lee comes back. after: from then on.
         steps, in order; each has todo="Find...", and is one of
           dict(at=(map, x, y), look=, name=, talk=[...])          someone or something that turns up there while it's wanted
@@ -264,9 +270,10 @@ class City:
           dict(parts=[step, step, ...])                           several of those, in any order
         a part may have left="the monastery": then Lee is told only what is still to do.
         any of them may have ask=(question, right, [wrong, wrong], right reply, wrong reply): only the right answer moves on.
-        recruit: they join the lighthouse at the end (line `join`); before Lee has one, they say `join_later` and wait."""
+        recruit: they join the lighthouse at the end (line `join`); before Lee has one, they say `join_later` and wait.
+        needs: a story flag; until it is set the giver just chats."""
         G, S = C.G, C.S; iff, sett, toast, opt, choose = (G[k] for k in ("iff", "sett", "toast", "opt", "choose")); q = lambda k: f"quest.{id}.{k}"
-        a = next(a for a in C.actors if a["id"] == f"{C.pid}-{giver}"); cid = a["id"]; gname = C.cast[cid]; gone = [f"recruited.{recruit}"] if recruit else []
+        a = next(a for a in C.actors if a["id"] == f"{C.pid}-{giver}"); plain = a["talk"]; cid = a["id"]; gname = C.cast[cid]; gone = [f"recruited.{recruit}"] if recruit else []
         def asked(who, st, then):
             if "ask" not in st: return then
             question, right, wrong, yes_, no_ = st["ask"]; os_ = [opt(right, C.lines(who, yes_) + then)] + [opt(w, C.lines(who, no_)) for w in wrong]; r = (len(right) + len(id)) % len(os_)
@@ -296,8 +303,9 @@ class City:
         for k in range(1, len(steps) + 1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
         start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
+        if needs: a["talk"] = [iff({"flag": needs}, a["talk"], plain)]
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}
-        C.quests.append(dict(id=id, name=name, giver=a["id"], steps=[s["todo"] for s in steps])); C.where = getattr(C, "where", {}); C.where[id] = (gname, a["map"])
+        C.quests.append(dict(id=id, name=name, giver=a["id"], steps=[s["todo"] for s in steps], **({"needs": needs} if needs else {}))); C.where = getattr(C, "where", {}); C.where[id] = (gname, a["map"])
 
     # ---------------- the end ----------------
     def write(C):
