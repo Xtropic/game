@@ -271,7 +271,7 @@ export class PaintedPlace {
     // chimney smoke, cloud shadows, butterflies
     (d.chimneys ?? []).forEach(([cx, cy]) => { const puffs: { s: Sprite; t: number }[] = []; for (let i = 0; i < 9; i++) { const s = new Sprite(T.smoke); s.anchor.set(0.5); this.over.addChild(s); puffs.push({ s, t: (i / 9) * 4 }); }
       this.anim.push((dt) => puffs.forEach((p) => { p.t = (p.t + dt) % 4; const k = p.t / 4; p.s.x = cx * sx + Math.sin(k * 5 + cx) * 2 + k * 10; p.s.y = cy * sy - k * 26; p.s.scale.set((0.5 + k * 2.2) * 0.22); p.s.alpha = (1 - k) * 0.55 * Math.min(1, k * 8); })); });
-    if (this.sky) for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = /^(frost|fm-)/.test(d.dir) ? 0.22 : 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
+    if (this.sky) for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = /^(frost|fm-)/.test(d.dir) ? 0.22 : /^(ember|eg-)/.test(d.dir) ? 0.3 : 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
       this.anim.push((dt) => { s.x += dt * 3.2; s.y += dt * 0.8; if (s.x > mw) { s.x = -s.width; s.y = Math.random() * mh - 100; } }); }
     (d.flowers ?? []).forEach(([bx, by], i) => { const s = new Sprite(i % 2 ? T.fly1 : T.fly0); s.anchor.set(0.5); this.over.addChild(s);
       this.anim.push((_dt, t) => { s.x = bx * sx + Math.sin(t * 0.7 + i) * 14 + Math.sin(t * 2.3 + i) * 3; s.y = by * sy + Math.cos(t * 0.9 + i * 2) * 7 - 7; s.scale.x = (1.4 * Math.abs(Math.sin(t * 14 + i)) + 0.2) * 0.3; s.scale.y = 0.42; }); });

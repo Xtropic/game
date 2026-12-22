@@ -203,9 +203,9 @@ export class Atmosphere {
     // the tint of day, snow or ash
     const tint = this.mode.tint;
     if (tint && this.map) a.rect(-64, -64, this.map.width * TILE + 128, this.map.height * TILE + 128).fill({ color: tint.color, alpha: tint.alpha });
-    // glints on open water, where the camera is
+    // glints on open water, where the camera is (Frostmoor's is frozen)
     const night = !!this.mode.dark && this.mode.dark.alpha > 0.5;
-    for (const [tx, ty] of this.water) {
+    for (const [tx, ty] of this.map?.file.id === "gl-frostmoor" ? [] : this.water) {
       const x = tx * TILE, y = ty * TILE;
       if (x < view.x - 16 || x > view.x + view.w || y < view.y - 16 || y > view.y + view.h) continue;
       const h = hash(tx, ty), on = Math.sin(t * (1.4 + h) + h * 40);
