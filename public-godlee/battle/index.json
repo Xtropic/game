@@ -55,7 +55,8 @@
  "glcrab": {
   "file": "glcrab.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "slabguardian": {
   "file": "slabguardian.webp",
@@ -133,7 +134,8 @@
  "gl-market-thornpup": {
   "file": "gl-market-thornpup.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "gl-spirecrest": {
   "file": "gl-spirecrest.webp",
