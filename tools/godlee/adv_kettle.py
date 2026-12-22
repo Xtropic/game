@@ -42,7 +42,7 @@ def strew(m, pic, n, seed, w=(1., 1.4), on="o,m%*", clear=()):
     r = random.Random(seed); k = 0
     for _ in range(4000):
         x, y = r.uniform(1, m.w - 2), r.uniform(1, m.h - 2); i, j = int(x + .6), int(y + .6)
-        if k < n and m.g[j][i] in on and (i, j) not in m.pours: q = r.choice(pic) if isinstance(pic, list) else pic; m.decal(q, round(x, 2), round(y, 2), round(r.uniform(*w), 2)); k += 1
+        if k < n and all(m.g[j + b][i + a] in on and (i + a, j + b) not in m.pours for a in (0, 1) for b in (-1, 0, 1) if 0 <= j + b < m.h and i + a < m.w): q = r.choice(pic) if isinstance(pic, list) else pic; m.decal(q, round(x, 2), round(y, 2), round(r.uniform(*w), 2)); k += 1
 
 
 def build(A):
@@ -83,7 +83,7 @@ def build(A):
     A.door(m, [(5, 0), (6, 0)], (BB, 29, 5), "down"); A.door(m, [(7, 31), (8, 31)], (TH, 5, 2), "down")
     for x, y, r in ((6, 2, 5), (9, 8, 6), (19, 3, 2.6)): m.light(x, y, r, "fff0cc")
     m.light(34, 5, 3.6, "9fe0e0"); m.light(26, 27, 3, "9fe0e0"); m.light(7, 29, 2.6, "ffb070"); m.light(29, 23, 4, "ffb070"); m.light(23, 8, 3, "ffb070")
-    pool(m, (4, 15, 4, 1.7), (24, 2, 4, 1.5), (42, 3, 3, 2), (44, 11, 2, 2.4), (23, 12, 3, 1), (42, 28.5, 4, 2), (21, 30, 5, 1.4), (3, 30, 3, 1.4), (16, 12.5, 3, 1.4))
+    pool(m, (11, 2, 4, 1.5), (2, 3, 2, 2.2), (4, 15, 4, 1.7), (24, 2, 4, 1.5), (42, 3, 3, 2), (44, 11, 2, 2.4), (23, 12, 3, 1), (42, 28.5, 4, 2), (21, 30, 5, 1.4), (3, 30, 3, 1.4), (16, 12.5, 3, 1.4))
     strew(m, ["made/tuft:8cc850", "made/pebbles"], 26, 3)
     for x, y in ((3, 10), (13, 10), (41, 23), (24, 15), (4, 21)): m.prop("made/basalt", x, y, 1.5, solid=1)
     for x, y in ((38, 9), (3, 26)): m.prop("made/crystals:e8d050", x, y, 1.3, solid=1); m.light(x, y, 2.2, "e8d050")
@@ -107,7 +107,7 @@ def build(A):
     ketil(ST, 11, 9, [iff({"flag": F("done")}, A.lines(K, ["Gran's back on the bell. She says I may ring it on Sundays. She says I'm to ring it ONCE."]), [iff({"flag": F("s1")}, A.lines(K, ["I've tried the water from the first pool for the tea. It tastes of eggs. EGG TEA.", "L:That's the sulphur in it.", "I know! I've drunk three cups to be sure."]), [iff({"flag": Q(1)}, A.lines(K, ["There's a wheel by the warm pool, that way. Turn it, and the water runs down to the lava.", "Second wheel's a choosy one. It can send the water to two places. One of them is a bath."]), [G["run"]("uk.ketil")])])])])
     over(m, (18, 21, 32, 25), "s0", "Over the first stream!", w1=True)
     over(m, (3, 20, 11, 30), "s1", "Across! The rock will stay now.", w2=2)
-    A.aim(m, {"not": Q(1)}, "Somebody is waving a teapot. Say hello.", (11, 9)); A.aim(m, {"not": [F("w1"), F("s0")]}, "Turn the wheel by the warm pool.", (29, 9)); A.aim(m, {"not": F("s0")}, "Walk over the black rock.", (35, 18))
+    A.aim(m, {"not": Q(1)}, "Somebody is waving. Say hello.", (11, 9)); A.aim(m, {"not": [F("w1"), F("s0")]}, "Turn the wheel by the warm pool.", (29, 9)); A.aim(m, {"not": F("s0")}, "Walk over the black rock.", (35, 18))
     A.aim(m, {"eq": {F("w2"): 2}, "not": F("s1")}, "That did it! Cross the black rock to the left.", (14, 24)); A.aim(m, {"not": F("s1")}, "The second wheel can send water two ways. Send it to the lava.", (21, 25)); A.aim(m, {"not": F("done")}, "Down the path at the bottom, to the green field.", (7, 30)); 
     G["steps"].extend({"map": BB, "at": [x, 4], "do": [iff({"stage": OPEN}, [goto(ST, 5, 2, "down")], [n("A stair cut in the black cliff, going up and up into bright steam. There's a rope across it, and a sign: LAVA-WATCHERS ONLY. IF THE BELL RANG THIS MORNING, ALL IS WELL.")])]} for x in (29, 30)); A.patch(BB, {(29, 4): "exit", (30, 4): "exit"})
 
@@ -122,7 +122,7 @@ def build(A):
     for y in (8, 9, 10): m.decal("made/slab", 20, y, 1.02)
     up = ["*The ground rumbles. The puddle Lee is standing in goes suddenly, suspiciously flat.", "L:Uh oh. Charlee, hold on to your ears.", "L:It's a geyser! Deep down the water gets hotter than boiling, but the weight of the water on top stops it bubbling. Then a little bit spills over, and..."]
     A.geyser(m, 45, 17, (45, 21), "main", first=up); A.geyser(m, 44, 22, (44, 16), "mainback", first=up); A.geyser(m, 8, 11, (9, 16), "nook", first=up); A.geyser(m, 11, 16, (10, 11), "nookback", first=up)
-    pool(m, (45, 19, 4, 1.2), (3, 14, 3, 1.6), (30, 16, 5, 2.2), (31, 25, 4, 3), (26, 29, 5, 1.6), (22, 2, 4, 1.4), (12, 3, 2, 1), (28, 20, 2.4, 1.2), (35, 13, 2, 1.4)); strew(m, ["made/tuft:a8e058", "made/buttercups", "made/buttercups", "made/pebbles"], 74, 5)
+    pool(m, (1.6, 2.5, 1.8, 2), (45, 19, 4, 1.2), (3, 14, 3, 1.6), (30, 16, 5, 2.2), (31, 25, 4, 3), (26, 29, 5, 1.6), (22, 2, 4, 1.4), (12, 3, 2, 1), (28, 20, 2.4, 1.2), (35, 13, 2, 1.4)); strew(m, ["made/tuft:a8e058", "made/buttercups", "made/buttercups", "made/pebbles"], 74, 5)
     A.door(m, [(5, 0), (6, 0)], (ST, 7, 29), "up"); A.door(m, [(44, 31), (45, 31)], (OR, 22, 2), "down")
     m.light(6, 2, 2.6, "ffd9a0"); m.light(27, 6, 4, "9fe0e0"); m.light(45, 29, 2.6, "ffb070"); m.light(45, 9, 3, "ffb070"); m.light(8, 25, 3, "ffb070"); m.light(18, 14, 2.4, "ffb070")
     for x, y in ((4, 9), (13, 11), (33, 11), (4, 24), (18, 27), (47, 12)): m.prop("made/mossrock", x, y, 1.6, solid=1)

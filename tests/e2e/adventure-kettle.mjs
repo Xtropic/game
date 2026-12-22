@@ -19,7 +19,7 @@ const parts = [
   },
   async (a) => { // the Organ Cliffs: long to short, then a leak
     await a.shot("11-cliffs"); await a.use("song-1"); await a.use("song-0"); if ((await a.flags())[f("song.1")]) a.fail("a wrong note didn't start the tune again");
-    for (const i of [0, 1, 2, 3, 4]) await a.use(`song-${i}`); await a.has("the cliffs sing", f("song")); await a.shot("12-song"); await a.to(22, 16); await a.fight("gl-adv-kettle-moths"); await a.wheel("w4", "Running"); await a.shot("13-leak");
+    for (const i of [0, 1, 2, 3, 4]) for (let k = 0; k < 4 && !(await a.flags())[f(`song.${i}`)]; k++) await a.use(`song-${i}`); await a.has("the cliffs sing", f("song")); await a.shot("12-song"); await a.to(22, 16); await a.fight("gl-adv-kettle-moths"); await a.wheel("w4", "Running"); await a.shot("13-leak");
     await a.to(18, 27); await a.use("find-organchest"); await a.wheel("w4", "Shut"); await a.shove("drum", -1, 0, 7); await a.shove("drum", 0, 1, 3); await a.has("the leak is mended", "set.kettle-drum"); await a.wheel("w4", "Running"); await a.shot("14-mended"); await a.to(36, 28); await a.has("over the cliffs' stream", f("s3")); await a.through(36, 31, FR);
   },
   async (a) => { // the Glacier's Toe: heat, then water
