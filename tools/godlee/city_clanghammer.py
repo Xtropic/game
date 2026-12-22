@@ -33,7 +33,7 @@ def build(C):
     C.hat("ch-funnel", "A copper funnel with a chin strap", "Clanghammer, Pipe Alley, at the end of a dead end")
     C.hat("ch-hardhat", "A hard hat made for a hen", "Clanghammer, eleven lunches")
     yards(C); market(C); terraces(C); old(C)
-    ways(C); lowerworks(C); quests(C); signs(C); thread(C)
+    ways(C); lowerworks(C); quests(C); signs(C); thread(C); square(C)
 
 
 # what people have seen of the grey ships, as the story goes on (docs/story-thread.md). Never more than Lee himself knows by then.
@@ -47,7 +47,7 @@ def news(C, who, *said):
 
 def thread(C):
     """Clanghammer's part of the story's thread: the valve nobody came back to open, the grey ships, and a promise. Snooze sends Lee (part3.py, snoozeTalk)."""
-    C.errand("chcold", "Forewoman Snooze", "The old lighthouse", ["Find out why the Old Workings are still cold. (Clanghammer: the tunnel on the right, the Hammer Yards, then the stair at the bottom.)"])
+    C.errand("chcold", "Forewoman Snooze", "The old lighthouse", ["Find out why the Old Workings are still cold. (Clanghammer: the gap in the rocks on the right, the Hammer Yards, then the stair at the bottom.)"])
     iff, sett, toast = (C.G[k] for k in ("iff", "sett", "toast")); L = lambda *t: C.lines(None, list(t))
     C.maps[OD].prop("made/valve", 24.7, 7, 1.6, solid=1)
     C.thing("valve", OD, 25, 7, "A great red valve", [iff({"flag": "ch.warm"}, L("*The pipe is warm. Somebody has knitted it a little hat."), [iff({"flag": "glEngine"},
@@ -75,12 +75,25 @@ def thread(C):
          ["I took the bucket away from under that hole today. We're going to put a window in."])
 
 
+def square(C):
+    """The old top town, which has always had a square and never had anybody in it: cold and worried until Lee mends the engine, and then having the time of its life."""
+    iff = C.G["iff"]; P = C.person
+    def two(id, x, y, look, name, before, after, **kw): P(id, CH, x, y, look, name, [iff({"flag": "glEngine"}, C.lines(f"clanghammer-{id}", after), C.lines(f"clanghammer-{id}", before))], **kw)
+    two("buns", 12, 13, "ch-cook", "Mrs Batch, who sells hot buns", ["Cold buns! Lovely cold buns! ...No, it's not the same, is it?", "I bake them on the engine's own pipes. No engine, no heat. I've been sitting on this one to warm it up."],
+        ["HOT BUNS! Hot off the pipe! Listen to me, I'm shouting it! I haven't been able to shout it all day!", "*She gives one to Lee, one to Charlee, and one, after thinking about it, to the engine."])
+    two("boomer", 20, 13, "ch-twin1", "Hattie, who is being the engine", ["We're being the engine, so nobody forgets how it goes. I'm BOOM.", "*She looks at the hall. She does it again, a bit more quietly."], ["BOOM! *She jumps.* It's louder than me now! It's SO much louder than me!", "I'm not even cross!"], warm=True)
+    two("hisser", 21, 13, "ch-boy", "Otis, who is also being the engine", ["I'm hiss. It's harder than it looks. You have to come in at exactly the right time.", "*Hiss."], ["Hisssssss! It's doing it WITH me! Did you hear? It came in exactly when I did!"], warm=True)
+    two("oldhand", 11, 9, "ch-pigeon", "Old Gudgeon, sixty years a stoker", ["Forty years I shovelled for her, and twenty more I've sat here to listen. I set my heart by that engine.", "*He puts his hand flat on the wall of the hall, and waits, and takes it away again."],
+        ["*He's leaning back against the warm wall of the hall, and his eyes shut. His foot is going. Boom, hiss. Boom, hiss.", "Don't tell me who mended her. I could hear it was somebody kind. They didn't force the valve."])
+    two("knitter", 22, 19, "ch-gran", "Mrs Purl, who is knitting something enormous", ["It's a blanket. For the engine. I know it's silly. But she's cold, and I had the wool."], ["She doesn't need a blanket now, does she? So I've cut a hole in it, and it's a jumper for the gate.", "It'll need sleeves. Everybody says it won't. But it will."])
+
+
 def signs(C):
     """A signpost at every gate, and the needle that leads back to the story."""
     C.toward(CH, [0, 11], {YD: [0, 8], MK: [23, 0], TR: [47, 12], OD: [23, 0], LW: [15, 0]})
     C.maps[YD].sign(3, 10, ["*LEFT, THE WAY YOU CAME IN: Clanghammer town, and the Great Engine.", "*STRAIGHT ON: the big hammer, then the cranes. DOWN THE MIDDLE ROAD, then the stair at the bottom: the Old Workings.", "*A smaller sign, nailed on crooked: PLEASE STOP ASKING THE HEN."])
     C.maps[MK].sign(26, 4, ["*UP THE STAIR: Clanghammer town, and the Great Engine.", "*LEFT: Pipe Alley, the Warm Pools, and the long stair up to the Cliff Terraces. RIGHT, past the Big Kettle: the canal and the Lower Works.", "*Somebody has added: TEA IN EVERY DIRECTION."])
-    C.maps[TR].sign(43, 11, ["*RIGHT, through the tunnel: Clanghammer town, and the Great Engine.", "*DOWN AND DOWN AND DOWN, bottom left: the long stair to the Steam Market.", "*Somebody has added: AND THEN UP AND UP AND UP."])
+    C.maps[TR].sign(43, 11, ["*RIGHT, through the gap in the rocks: Clanghammer town, and the Great Engine.", "*DOWN AND DOWN AND DOWN, bottom left: the long stair to the Steam Market.", "*Somebody has added: AND THEN UP AND UP AND UP."])
     C.maps[OD].sign(25, 4, ["*UP THE STAIR: the Hammer Yards. After that, left, for Clanghammer town and the Great Engine.", "*LEFT, along the river: the Lower Works. RIGHT: the water wheels. DOWN: Old Bess."])
 
 
@@ -92,13 +105,13 @@ def ways(C):
     for y in (14, 15): C.way(CH, 31, y, YD, 1, y - 6, "right"); C.way(CH, 0, y, TR, 46, y - 2, "left")
     C.way(CH, 9, 21, MK, 23, 2); C.way(CH, 10, 21, MK, 24, 2)
     C.patch(LW, {(0, 9): "exit", (31, 17): "exit", (15, 13): "water", **{(12, y): "steps" for y in range(12, 16)}}); C.way(LW, 0, 9, MK, 46, 19, "left"); C.way(LW, 31, 17, OD, 1, 25, "right")
-    C.thing("sign", CH, 18, 19, "A signpost", ["*THE GREAT ENGINE: straight up. You can't miss it. It's the size of a hill.", "*HAMMER YARDS: the tunnel on the right, under the pass road. CLIFF TERRACES: the tunnel on the left, under the boat landing.", "*STEAM MARKET: the little stair, bottom left. LOWER WORKS: the big stair.", "*Under that, in very small letters: LOST? ASK SOMEBODY SOOTY."])
+    C.thing("sign", CH, 18, 19, "A signpost", ["*THE GREAT ENGINE: straight up. You can't miss it. It's the size of a hill.", "*HAMMER YARDS: the gap in the rocks on the right, below the pass road. CLIFF TERRACES: the gap in the rocks on the left, below the boat landing.", "*STEAM MARKET: the little stair, bottom left. LOWER WORKS: the big stair.", "*Under that, in very small letters: LOST? ASK SOMEBODY SOOTY."])
 
 
 def lowerworks(C):
     """The old Lower Works, dressed like the rest of the city: Big Ada's foundry, the lock with a barge in it, and the great screw. Its own people and doors stay put."""
     C.dress(LW, [("clanghammer/boiler", 5.4, 6, 3.6), (BRICK + "|wall=d8b8a0", 3.6, 8, 4.2), (MILL + "|wall=cfc0b4,hue=-10", 7.7, 8, 3.2), ("made/chimney", 9.6, 5, 1.5),
-                 (BRICK + "|hue=170,wall=e6dcd0,flip=1", 20.8, 5, 4.4), ("made/screw", 24.9, 11, 3.2), ("made/workbench", 23, 9, 2.8), ("made/lockgate", 18.8, 15, 1.4), ("made/barge", 13.5, 14, 4),
+                 (BRICK + "|hue=-12,wall=e6dcd0,flip=1", 20.8, 5, 4.4), ("made/screw", 24.9, 11, 3.2), ("made/workbench", 23, 9, 2.8), ("made/lockgate", 18.8, 15, 1.4), ("made/barge", 13.5, 14, 4),
                  ("made/heap:coal", 1, 4, 2, 2), ("made/cart:hot", 12, 5, 1.8, 2), ("made/ingots", 11, 7, 1.3, 1), ("made/anvil", 9, 10, 1.2), ("made/heap:sand", 28, 4, 2.2, 2), ("made/pipewall", 28, 7, 2.2, 2),
                  ("made/cogs", 20, 8, 2.2, 2), ("made/barrels", 21, 17, 1.8, 2), ("made/crates", 5, 18, 2, 2), ("made/heap:ore", 9, 18, 2.6, 2), ("made/cart:scrap", 24, 18, 1.8, 2), ("made/crates", 27.6, 17, 1.4),
                  *[(k, x - dx, y + dy, w, *n) for x, y in ((2, 9), (13, 8), (18, 8), (29, 9), (8, 16), (18, 17), (26, 16)) for k, w, dx, dy, n in (("made/pool", 5, 2, 1.4, ("flat",)), ("made/steamlamp", 1, 0, 0, (1,)))]],
@@ -136,7 +149,7 @@ def yards(C):
     m.rect(30, 2, 31, 15, "-"); m.rect(30, 15, 45, 16, "-"); m.rect(30, 9, 31, 10, "b"); m.rect(33, 15, 34, 16, "b"); m.rect(39, 15, 40, 16, "b")
     m.flat("made/waterfall", 44.5, 20, 3)  # and over the edge it goes
     h = H(m)
-    h(BRICK + "|wall=e2b08c,hue=12", 3, 7, 4, room="canteen"); m.prop("made/chimney", 7.2, 6, 1.5, solid=1); h(MILL + "|storey=1,hue=170,wall=d8d2c4", 10, 7, 3, knock=["*The Yards' office. A sign says: IF IT'S NOT ON FIRE, IT CAN WAIT."])
+    h(BRICK + "|wall=e2b08c,hue=12", 3, 7, 4, room="canteen"); m.prop("made/chimney", 7.2, 6, 1.5, solid=1); h(MILL + "|storey=1,hue=-16,wall=d8d2c4", 10, 7, 3, knock=["*The Yards' office. A sign says: IF IT'S NOT ON FIRE, IT CAN WAIT."])
     forge(m, 15, 7); h(HALL + "|roof=a89c98,wall=e6d6c6", 19, 7, 8, room="forge"); m.prop("made/chimney:8a4a38", 27.2, 6, 1.5, solid=1)
     h(TOWER + "|wall=e8c8a0,roof=b86848", 33, 9, 3, room="whistle")
     m.prop("made/hammer", 20, 15, 6.6, deep=2, solid=6); m.prop("made/wheel", 26.6, 15.4, 5, solid=0); m.prop("made/ingots", 18, 15, 1.4, solid=1); m.prop("made/anvil", 18, 12, 1.3, solid=1); m.prop("made/anvil", 28, 9, 1.3, solid=1)
@@ -151,7 +164,7 @@ def yards(C):
     m.prop("made/cart:coal", 8, 19, 1.8, solid=2); m.prop("made/cart:hot", 20, 19, 1.8, solid=2); m.prop("made/cart:scrap", 29, 19, 1.8, solid=2); m.prop("made/cart:ore", 13, 19, 1.8, solid=2)
     m.prop("made/crates", 12, 11, 2, solid=2); m.prop("made/barrels", 6, 11, 1.8, solid=2); m.prop("made/cogs", 33, 13, 2.6, solid=2); m.block(36, 26, 2); m.swap("won.crane", 35.7, 26, 2.5, before="made/wheel:dry"); m.swap("won.crane", 36, 26, 2, after="made/crates"); m.prop("made/barrels", 42, 22, 1.8, solid=2); m.prop("made/cog", 21, 23, 1.5, solid=1); m.prop("made/heap:ore", 14, 23, 2.4, solid=2); m.prop("made/cogs", 25, 13, 2.2, solid=2); m.prop("made/crates", 37, 8, 2, solid=2); m.prop("made/heap:sand", 32, 22, 2.4, solid=2); m.prop("made/barrels", 3, 25, 1.8, solid=1); m.prop("made/ingots", 27, 16, 1.4, solid=1)
     vent(m, 14, 11); vent(m, 25, 11); vent(m, 34, 23)
-    lamps(m, (2, 11), (17, 12), (22, 11), (33, 17), (42, 17), (7, 25), (22, 29), (41, 24))
+    lamps(m, (2, 11), (17, 12), (22, 11), (33, 17), (42, 17), (7, 25), (22, 29))
     m.dots("R", (3, 5), (37, 27), (16, 30))
 
     C.room("canteen", "The Bent Spoon Canteen", ["______x", "_______", "_______", "______t", "_t__t__", "_______"], things=[("made/rug:a8542e-1", 1.6, 4.6, 4), ("made/stove", 0, 0, 3, 3), ("made/pies", 3, 0, 2.9, 3)], tables=['pie', 'mug'], walls=("brick", "98483a"), floor="plank")
@@ -195,7 +208,7 @@ def market(C):
     h = H(m)
     # Pipe Alley: three crooked rows of tall houses, with pipes across from roof to roof
     h(MILL + "|hue=10,wall=e8c8a8", 8, 8, 3, knock=["*A voice comes out of a pipe by the door. \"Who is it?\" Lee talks into the pipe. \"It's Lee.\" There's a long gurgle. \"...Did you say TREES?\""]); h(BRICK + "|wall=f0dcc0,roof=b88868", 12, 8, 4, room="clocks"); h(TOWER + "|wall=e6cdae,roof=7c94a0", 17, 8, 3, knock=["*Nobody in. The kettle inside is having a lovely time on its own."])
-    h(KEEP + "|roof=a89078", 3, 14, 4, knock=["*A sign says: PIPES MENDED. SOUP MADE. SOMETIMES IN THE SAME PIPE."]); h(BRICK + "|wall=c88a68,hue=160", 8, 14, 4, knock=["*Drip. Drip. Drip. \"I'm FIXING it!\" shouts somebody. Drip."]); h(MILL + "|storey=1,wall=dccfbe", 13, 14, 3, knock=["*Six floors, six doorbells, six people all shouting \"IT'S FOR YOU!\""]); h(SALT + "|slate=8c5a48,wall=e8d8c4", 17, 14, 4, room="lampshop")
+    h(KEEP + "|roof=a89078", 3, 14, 4, knock=["*A sign says: PIPES MENDED. SOUP MADE. SOMETIMES IN THE SAME PIPE."]); h(BRICK + "|wall=c8a088,hue=22", 8, 14, 4, knock=["*Drip. Drip. Drip. \"I'm FIXING it!\" shouts somebody. Drip."]); h(MILL + "|storey=1,wall=dccfbe", 13, 14, 3, knock=["*Six floors, six doorbells, six people all shouting \"IT'S FOR YOU!\""]); h(SALT + "|slate=8c5a48,wall=e8d8c4", 17, 14, 4, room="lampshop")
     h(TOWER2 + "|wall=e6b48c,roof=a87458", 3, 20, 3, knock=["*The tall house leans on the fat house. The fat house doesn't seem to mind."]); h(LOFT + "|slate=66727e,wall=ecdcc8", 7, 20, 4, knock=["*A very small dog barks behind the door. Charlee looks proud of it."]); h(FARM + "|roof=c09070,wall=e8d4bc", 13, 20, 4, room="pies"); m.prop("made/chimney", 17.3, 19, 1.5, solid=1)
     for x, y, w, p in ((10.4, 7, 2.2, "made/pipeh"), (15.4, 7, 2.2, "made/pipeh:5a8a80"), (6.4, 13, 2.2, "made/pipeh:5a8a80"), (11.4, 13, 2.2, "made/pipeh:9a5c46")):
         m.prop(p, x, y, w, solid=0, dy=-1.75)  # from one roof to the next: both ends go in behind the houses, and people walk under
@@ -204,13 +217,13 @@ def market(C):
     for x, y, p in ((26, 13, TEA), (31, 11, BASKET + "|hue=200"), (39, 13, POTS), (42, 13, COAL + "|hue=40,flip=1"), (26, 18, COAL), (28.2, 18, POTS + "|hue=160,flip=1"), (39, 18, TEA + "|hue=230,flip=1"), (41.2, 18, BASKET + "|hue=70"),
                     (27, 23, POTS + "|hue=60"), (30, 23, TEA + "|hue=120"), (33, 23, COAL + "|hue=200,flip=1"), (36, 23, BASKET + "|hue=300,flip=1"), (39, 23, POTS + "|hue=220,flip=1")): m.prop(p, x, y, 2.1, solid=2)
     m.prop("made/organ", 35, 6, 4.4, deep=2); m.prop("made/streetclock", 26, 10, 1.8, solid=1); m.prop("made/isopod", 40, 28, 3.6, deep=2); m.prop("made/pipewall", 42, 9, 2.6, solid=2); m.prop("made/pipewall", 27, 6, 2.6, solid=2)
-    h(BRICK + "|wall=e8d2b0,hue=30", 25, 29, 4, room="dentist"); h(MILL + "|storey=1,wall=ceb8a4,hue=200", 31, 29, 3, knock=["*A dancing school. The dance is called the Hot Pipe. You learn it very fast."]); h(STONE + "|wall=e6c8a4,roof=b88a68", 35, 29, 4, knock=["*Somebody is practising the triangle. They're up to the hard bit. Ting."])
+    h(BRICK + "|wall=e8d2b0,hue=30", 25, 29, 4, room="dentist"); h(MILL + "|storey=1,wall=ceb8a4,hue=-20", 31, 29, 3, knock=["*A dancing school. The dance is called the Hot Pipe. You learn it very fast."]); h(STONE + "|wall=e6c8a4,roof=b88a68", 35, 29, 4, knock=["*Somebody is practising the triangle. They're up to the hard bit. Ting."])
     # the warm pools
     h(HALL + "|roof=88a8a0,wall=eee6d6", 8, 25, 7, room="baths"); m.rect(3, 26, 6, 29, "-"); m.rect(9, 28, 13, 30, "-"); m.rect(16, 28, 19, 30, "-"); m.rect(7, 26, 7, 30, "_"); m.rect(8, 27, 19, 27, "_"); m.rect(14, 28, 15, 30, "_")
     vent(m, 3, 24); vent(m, 21, 28); vent(m, 25, 15); vent(m, 43, 16); vent(m, 5, 17); vent(m, 21, 6); vent(m, 12, 11); vent(m, 34, 21)
     lamps(m, (4, 7), (11, 17), (18, 17), (29, 16), (38, 16), (25, 24), (43, 24), (22, 25), (29, 5))
     m.prop("made/crates", 19, 11, 2, solid=2); m.prop("made/barrels", 3, 10, 1.8, solid=2); m.prop("made/spices", 41, 22, 2, solid=2); m.prop("made/cogs", 35, 9, 2.4, solid=2); m.prop("made/barrels", 38, 30, 1.8, solid=1); m.prop("made/planter", 24, 27, 1); m.prop("made/planter", 30, 27, 1); m.prop("made/planter", 36, 17, 1); m.prop("made/planter", 38, 26, 1)
-    m.hang("made/bunting:1", 27, 20, 5, 2.4); m.hang("made/bunting:1", 38, 20, 5, 2.4); m.hang("made/washing:21", 7, 11, 4.6, 1.7); m.hang("made/washing:22", 12, 23, 4.6, 1.7)
+    m.hang("made/bunting:1", 27, 20, 5, 2.4); m.hang("made/bunting:1", 38, 20, 5, 2.4); m.hang("made/washing:21", 7, 11, 4.6, 3.6); m.hang("made/washing:22", 9.6, 20, 4.4, 2.9)
     m.rect(43, 29, 44, 30, ":"); m.put(44, 30, "e"); C.steps.append({"map": MK, "at": [44, 30], "do": C.lines(None, ["*DO NOT SLIDE DOWN THIS. Lee looks at Charlee. Charlee looks at Lee.", "*WHEEEEEEEEEEEEEEEEEE!"]) + [C.G["goto"](OD, 4, 16, "down")]})   # the round hole behind the statue: a slide to the Old Workings
 
     C.room("kettle", "Inside the Big Kettle", ["_______", "_______", "_t__t__", "_______", "_t__t_m", "_______"], things=[("made/rug:b8683a-3", 1.4, 5, 4), ("made/stove", 0, 0, 3, 3), ("made/jars", 4, 0, 3, 3)], tables=['mug', 'pie', 'mug'], walls=("plate", "c4703e"), floor="plank")
@@ -229,7 +242,7 @@ def market(C):
     G = C.G; C.actors[-1]["talk"] += [G["choose"]("\"You have clever fingers. Would you like to play her?\"", G["opt"]("Play the steam organ", [{"minigame": "organ"}, G["iff"]({"flag": "won.organ", "not": "paid.organ"}, C.lines("clanghammer-organist", ["*Everybody in the market is clapping. A baby is clapping. A man has put down his soup to clap.", "They threw pennies! They NEVER throw pennies! Here, half are yours."]) + [G["sett"](**{"paid.organ": True}), *C.gives(40)])]), G["opt"]("Not now", []))]
     P("twin1", MK, 32, 20, "ch-twin1", "Nettie", ["We're having a contest. Who can be quiet the longest. I'm winning."], warm=True)
     P("twin2", MK, 33, 20, "ch-twin2", "Lettie", ["*She says nothing. She points at Nettie. She does a very small victory dance."], warm=True)
-    P("statuefan", MK, 39, 30, "ch-girl", "Wilf's sister Bryn", ["That's the Great Woodlouse. When the first tunnel fell in, they followed the woodlice, and the woodlice knew the way out. They like the damp, you see, and the damp was coming from the river.", "They're not insects. They're cousins of crabs. They breathe with a sort of gill, so they can't ever dry out."])
+    P("statuefan", MK, 39, 30, "ch-girl", "Wilf's sister Bryn", ["That's the Great Woodlouse. When the first tunnel fell in, they followed the woodlice, and the woodlice knew the way out. They like the damp, you see, and the damp was coming from the river.", "They're not insects. They're cousins of crabs. They breathe with a sort of gill, so they must never dry out."])
     P("bather", MK, 14, 27, "ch-inn", "A lady in a very large towel", ["The water comes from deep down, where the rocks are hot. By the time it gets here it's just right.", "I came for ten minutes. That was on Monday."])
     P("rubber", MK, 5, 25, "ch-carter2", "A man guarding a rubber duck", ["It's not mine. I'm looking after it for a friend. ...It IS mine. Its name is Admiral."])
     P("kettle", "in:kettle", 3, 1, "ch-tea", "Nettle, who runs the Big Kettle", ["Welcome inside the kettle! Everyone asks. Yes, it used to boil. No, not any more. Yes, we checked.", "When water boils it turns to steam, and steam takes up far more room than water does. That's why a kettle whistles. It's all trying to get out of one little hole."])
@@ -267,13 +280,13 @@ def terraces(C):
     m.rect(1, 20, 3, 21, "_"); m.rect(1, 19, 2, 21, "_"); m.rect(29, 29, 34, 30, "_"); m.rect(30, 31, 33, 31, "_")                             # two decks out over the gorge
     h = H(m)
     # top ledge
-    h(FARM + "|roof=8ca0a8,wall=f0e4d2", 10, 5, 4, knock=["*\"Mind the step!\" shouts somebody. There is no step. There's quite a lot of sky, though."]); h(MILL + "|hue=190,wall=e4d8cc", 17, 5, 3, knock=["*A family of nine lives here. All nine have a cold. Lee backs away slowly."]); h(BRICK + "|wall=f2e2c6,roof=a87c68", 22, 5, 4, room="school")
+    h(FARM + "|roof=8ca0a8,wall=f0e4d2", 10, 5, 4, knock=["*\"Mind the step!\" shouts somebody. There is no step. There's quite a lot of sky, though."]); h(MILL + "|hue=26,wall=dcd4cc", 17, 5, 3, knock=["*A family of nine lives here. All nine have a cold. Lee backs away slowly."]); h(BRICK + "|wall=f2e2c6,roof=a87c68", 22, 5, 4, room="school")
     h(KEEP + "|roof=c08870", 32, 5, 4, room="pigeons"); h(TOWER + "|wall=e2c0a0,roof=9c5c48", 36, 5, 3, knock=["*Somebody very high up lowers a basket on a string. There's a note in it. SHUT THE GATE. There's no gate."]); h(SALT + "|slate=6c7a8c,wall=e8dccc", 40, 5, 4, knock=["*Snoring. Then a small voice: \"Dad's on nights. Shhh.\""])
     # second ledge, where the tunnel from the top town comes out
-    h(BRICK + "|wall=cc9070,hue=8", 6, 12, 4, knock=["*A sign: NO HAWKERS, NO SINGERS, NO GOATS. A goat has eaten the corner."]); h(LOFT + "|slate=965c46,wall=f0e6da", 11, 12, 4, room="laundry"); h(MILL + "|hue=130,wall=e8dcc8,storey=1", 17, 12, 3, knock=["*Knock, knock. \"Who's there?\" Lee. \"Lee who?\" Lee thinks. \"...Just Lee.\" \"That's a terrible joke,\" says the door."])
+    h(BRICK + "|wall=cc9070,hue=8", 6, 12, 4, knock=["*A sign: NO HAWKERS, NO SINGERS, NO GOATS. A goat has eaten the corner."]); h(LOFT + "|slate=965c46,wall=f0e6da", 11, 12, 4, room="laundry"); h(MILL + "|hue=18,wall=e8dcc8,storey=1", 17, 12, 3, knock=["*Knock, knock. \"Who's there?\" Lee. \"Lee who?\" Lee thinks. \"...Just Lee.\" \"That's a terrible joke,\" says the door."])
     h(KEEP + "|roof=a08c84,wall=f4d8bc", 28, 12, 3, knock=["*Two people are arguing about the best way to stack coal. They've been married forty years. It's always this."]); h(FARM + "|roof=b88c74,wall=e2d8d0", 33, 12, 4, room="inn"); h(TOWER2 + "|wall=dcc8b4,roof=8c9ca4", 40, 12, 3, knock=["*An old man opens the door, looks at Charlee, says, \"No, thank you, we've got one,\" and shuts it."])
     # third ledge
-    h(STONE + "|wall=ecd0ac,roof=a8705c", 4, 19, 4, room="nine"); h(MILL + "|hue=-10,wall=f0dcc8", 10, 19, 3, knock=["*Something is bubbling. It smells of cabbage, socks, or both."]); h(BRICK + "|wall=e6dcd0,roof=8c98ac,hue=200", 14, 19, 4, knock=["*Brass polish and floor wax. The cleanest doorstep in the city. Lee doesn't dare stand on it."])
+    h(STONE + "|wall=ecd0ac,roof=a8705c", 4, 19, 4, room="nine"); h(MILL + "|hue=-10,wall=f0dcc8", 10, 19, 3, knock=["*Something is bubbling. It smells of cabbage, socks, or both."]); h(BRICK + "|wall=e6dcd0,hue=-14", 14, 19, 4, knock=["*Brass polish and floor wax. The cleanest doorstep in the city. Lee doesn't dare stand on it."])
     h(KEEP + "|roof=a49488,wall=f0e0d0", 23, 19, 4, knock=["*Four children are stuck in one jumper. \"We're FINE,\" say all of them."]); h(TOWER + "|wall=d0a488,roof=7c8894", 29, 19, 3, knock=["*A brass plate: MIDWIFE. A second brass plate: ALSO CLOCKS."]); h(BARN + "|roof=b49484", 34, 19, 4, knock=["*A woman is knitting a scarf for the chimney. \"It gets cold up there,\" she says."])
     # bottom ledge
     h(MILL + "|wall=dccabc,hue=40", 6, 26, 3, knock=["*The last house before the stairs. A sign says: STAIRS. Another says: MORE STAIRS."]); h(FARM + "|roof=9c90a4,wall=f0dccc", 13, 26, 4, knock=["*Somebody plays one note on a trombone. Somebody else throws a shoe."]); h(SALT + "|slate=7c6a72,wall=f0e2d0", 24, 26, 4, room="allotment"); h(BRICK + "|wall=d8b094,roof=94887c", 36, 26, 4, knock=["*A big family is counting its children. \"...Seven, eight, nine. NINE? Who's the extra one?\" Somebody small tries to look like a chair."])
@@ -284,7 +297,7 @@ def terraces(C):
     lift((20, 26), (27, 5), ["*Clunk. Rattle. Whirrrr. On the other end of the cable there's a great iron weight. When it goes down, the lift goes up, so the engine hardly has to pull at all."])
     lift((43, 26), (23, 12), ["*Clunk. Rattle. Ding. There's a little seat. Charlee has it."])
     m.rect(44, 2, 44, 5, "R"); m.rect(8, 3, 8, 4, "c")
-    for x, y, i in ((5, 14, 31), (30, 14, 32), (12, 21, 33), (35, 21, 35), (16, 7, 38)): m.hang(f"made/washing:{i}", x, y, 4.7, 1.9)
+    for x, y, i in ((5, 14, 31), (30, 14, 32), (12, 21, 33), (35, 21, 35), (16, 7, 38)): m.hang(f"made/washing:{i}", x, y, 4.7, 3.2)
     m.prop("made/chimney", 14.3, 4, 1.4, solid=1); m.prop("made/chimney:8a4a38", 37.2, 11, 1.5, solid=1); m.prop("made/chimney:9c5440", 32.2, 18, 1.4, solid=1); m.prop("made/pipewall", 38, 18, 2.4, solid=2); m.prop("made/pipewall", 9, 25, 2.2, solid=2)
     for x, y in ((11, 7), (24, 7), (44, 6), (6, 14), (20, 14), (36, 14), (8, 21), (30, 21), (14, 28), (39, 28)): m.prop("made/planter", x, y, 1)
     lamps(m, (20, 7), (32, 7), (8, 14), (32, 14), (43, 14), (4, 21), (23, 21), (37, 21), (12, 28), (28, 28))
@@ -338,7 +351,7 @@ def old(C):
     h = H(m)
     # Lantern Street
     h(HALL + "|roof=8c8498,wall=c8bcc4", 14, 8, 7, room="museum"); h(TOWER2 + "|wall=c0a890,roof=80747c", 27, 8, 3, room="lamproom"); h(STONE + "|wall=c8b4a0,roof=8c6c60", 31, 8, 4, knock=["*A house with no windows. \"What would we look at?\" says somebody inside, quite cheerfully."])
-    h(SALT + "|slate=5c5870,wall=b8aca8", 29, 29, 4, room="tinker"); h(BRICK + "|wall=b49c94,roof=70707c,hue=190", 42, 16, 4, knock=["*A miller lives here, with the wheels going round all night right under the bed. He says he can't sleep anywhere else."]); h(FARM + "|roof=80788c,wall=c0b0a8", 34, 14, 4, room="mushrooms")
+    h(SALT + "|slate=5c5870,wall=b8aca8", 29, 29, 4, room="tinker"); h(BRICK + "|wall=b49c94,hue=-18", 42, 16, 4, knock=["*A miller lives here, with the wheels going round all night right under the bed. He says he can't sleep anywhere else."]); h(FARM + "|roof=80788c,wall=c0b0a8", 34, 14, 4, room="mushrooms")
     # the wheel hall, Old Bess, and the graveyard of machines
     for y in (17, 22, 31): m.prop("made/wheel", 37.8, y + .3, 4.6, solid=0)
     m.swap("won.crane", 18.6, 20.2, 3.6, after="made/wheel"); m.swap("city.bess.done", 18, 27.05, 7.6, after="made/bessfire"); m.swap("city.bess.done", 26, 27.4, 6.2, after="made/lanterns"); m.swap("city.bess.done", 11.5, 23, 6.2, after="made/lanterns")
@@ -453,7 +466,8 @@ def quests(C):
 
 
 # how the old town's finished painting is joined to the city: <venv>/python tools/godlee/cities.py join clanghammer
-JOIN = [dict(mid=CH, rims=True, ways=[(29.4, 14.0, 32, 16.0), (0, 14.0, 2.6, 16.0)], src=(8.9, 13.9, 12.7, 16.6), stairs=[(9, 20, 11, 22)],
+JOIN = [dict(mid=CH, rims=True, patch=[(5, 18.3, 9.2, 22), (10.8, 18.8, 14, 22), (4.6, 1.2, 8.2, 3.6), (16.5, .2, 23, 2.4), (28.6, 12, 31.4, 14.2), (0, 12, 2.4, 14.4), (26, 16.8, 29, 18.6)],
+             swaps=[("made/steamup", 12.8, 15.4, 1.6, "glEngine"), ("made/steamup", 17.7, 15.4, 1.6, "glEngine"), ("made/bunting:1", 13.4, 11.4, 5.2, "glEngine"), ("made/bunting:1", 5.4, 13.2, 5.2, "glEngine"), ("made/bunting:1", 21.2, 8.6, 5.2, "glEngine")], ways=[(29.4, 14.0, 32, 16.0), (0, 14.0, 2.6, 16.0)], src=(8.9, 13.9, 12.7, 16.6), stairs=[(9, 20, 11, 22)],
              things=[("made/steamlamp", 28.7, 14.1, 1), ("made/signpost", 28.2, 17.3, 1.5), ("made/steamlamp", 2.3, 14.1, 1), ("made/signpost", 2.3, 17.3, 1.4), ("made/steamlamp", 8.0, 20.3, 1), ("made/steamlamp", 11.0, 20.3, 1), ("made/signpost", 17.75, 20.1, 1.5)])]
 
 
@@ -777,8 +791,8 @@ def art(A):
         for i in range(46):
             t = r.random(); x0, x1 = .75 + t * 1.4, .95 + t * 1.6; y = .25 + r.random() * 3.6; h = .5 + r.random() * 1.2; f = lambda v: x0 + (x1 - x0) * (v / 5)
             q.line((f(y) * k, y * k, f(y + h) * k, (y + h) * k), fill=((226, 246, 250), (150, 212, 228), (52, 126, 158))[i % 3] + (225,), width=int(r.integers(8, 20)))
-        q.line((.1 * k, .3 * k, 1.5 * k, .22 * k, 2.1 * k, .62 * k), fill=(240, 252, 254, 255), width=22); a = np.array(lay).astype(np.float32); yy = np.arange(a.shape[0])[:, None] / a.shape[0]
-        a[..., 3] *= np.clip((1.02 - yy) / .42, 0, 1); im.alpha_composite(Image.fromarray(a.astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(3))); puffs(im, k, [(1.2, 4.6, .4), (1.9, 4.8, .45), (2.5, 4.5, .3)], 90, (214, 236, 244))
+        q.line((1.2 * k, .24 * k, 1.6 * k, .24 * k, 2.1 * k, .62 * k), fill=(240, 252, 254, 255), width=22); a = np.array(lay).astype(np.float32); yy = np.arange(a.shape[0])[:, None] / a.shape[0]
+        xx = np.arange(a.shape[1])[None, :] / a.shape[1]; a[..., 3] *= np.clip((1.02 - yy) / .42, 0, 1) * np.clip(np.maximum((xx - .1) / .3, (yy - .38) / .06), 0, 1); im.alpha_composite(Image.fromarray(a.astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(3))); puffs(im, k, [(1.2, 4.6, .4), (1.9, 4.8, .45), (2.5, 4.5, .3)], 90, (214, 236, 244))
 
     @A.thing(6.2, 2.9)
     def lanterns(im, d, k, _="1"):  # a string of lamps between two posts, lit
@@ -822,6 +836,10 @@ def art(A):
     @A.thing(1.6, 2.6)
     def valve(im, d, k, _="1"):  # a fat heating pipe with a great red wheel on it
         pipe(im, k, .8, .1, .8, 2.45, .72, COPPER, (.35, 2.1)); hub(im, k, .8, 1.15, .58); box(im, k, .42, 1.78, 1.18, 2.02, (244, 232, 200), .02, .95, 1.03, 3); q = D(im); [q.line((.5 * k, y * k, 1.1 * k, y * k), fill=(92, 66, 46), width=6) for y in (1.86, 1.94)]; box(im, k, .2, 2.36, 1.4, 2.56, IRON, .03)
+
+    @A.thing(1.6, 4.4)
+    def steamup(im, d, k, _="1"):  # steam off the top of a tall boiler: its foot is the boiler's, so it's drawn in front of whatever the boiler is
+        puffs(im, k, [(.8, 1.35, .24), (.68, 1.0, .3), (.95, .72, .32), (.7, .42, .26), (1.05, .32, .2)], 185)
 
     @A.thing(1.7, 2)
     def trolley(im, d, k, _="1"):  # Trundle, a tea trolley with a boiler and ideas of its own

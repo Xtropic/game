@@ -136,9 +136,11 @@ describe("Clanghammer is a city", () => {
     for (const id of ["canteen", "hob", "wick", "nuts", "washer", "foreman", "clocker"]) { const said = talk(story.actors.find((a) => a.id === `clanghammer-${id}`)!, { stage: "g110", "chair.nan": true, "kd.broken.clanghammer": true }); expect(said.length, id).toBe(1); }
   });
   it("Snooze's errand makes sense in either order", () => {
-    const s = story.actors.find((a) => a.id === "snooze-lh")!, f: Flags = { stage: "g35", glEngine: true, "chair.snooze": true, "sent.hurtle": true }; // she has already told him about the mine
-    expect(talk(s, f).join()).toMatch(/STILL cold/); expect(talk(s, f).join()).toMatch(/still cold, Lee/); f["ch.warm"] = true; expect(talk(s, f).join()).toMatch(/WARM/); expect(talk(s, f).join()).toMatch(/kettle/);
-    const g: Flags = { stage: "g35", glEngine: true, "chair.snooze": true, "ch.warm": true, "sent.hurtle": true }; expect(talk(s, g).join()).not.toMatch(/STILL/); expect(talk(s, g).join()).toMatch(/kettle/);
+    const s = story.actors.find((a) => a.id === "snooze-lh")!, f: Flags = { stage: "g35", glEngine: true, "chair.snooze": true };
+const no = (l: string, i: number): number => (l === "Not just now" ? 9 : -i);
+    expect(talk(s, f, no).join()).toMatch(/STILL cold/); expect(f["ch.settled"]).toBe(true); expect(f["quest.chcold.1"]).toBeFalsy(); // turned down: she may talk of other things
+    expect(talk(s, f).join()).toMatch(/Hurtlestone/); expect(talk(s, f).join()).toMatch(/time for them now/); expect(f["quest.chcold.1"]).toBe(true); expect(talk(s, f).join()).toMatch(/still cold, Lee/); f["ch.warm"] = true; expect(talk(s, f).join()).toMatch(/WARM/); expect(talk(s, f).join()).toMatch(/kettle/);
+    const g: Flags = { stage: "g35", glEngine: true, "chair.snooze": true, "ch.warm": true }; expect(talk(s, g).join()).not.toMatch(/STILL|Hurtlestone/); expect(talk(s, g).join()).toMatch(/Hurtlestone/); expect(talk(s, g).join()).toMatch(/kettle/); // the mine only once the Old Workings are settled
   });
   it("follows the grey ships as the story goes on, and gives nothing away", () => {
     for (const id of ["clanghammer-gate", "clanghammer-telescope", "clanghammer-digger"]) {
