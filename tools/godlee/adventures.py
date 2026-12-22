@@ -28,6 +28,10 @@ HOW TO ADD AN ADVENTURE PLACE
        A.crumble(m, [(x, y)...])                    planks over water, each falling once Lee has moved on
        A.loose(m, x, y, 2, "...")                   loose stones across a hidden way, until Lee looks closer
        A.chase(m, sources, when, fail, secs, wait)  water that comes down the passages after him
+       m.wind(x0, y0, x1, y1, "up", when, wall=True)   wind you can see, along a lane; wall: too strong to walk into
+       A.lever("a", m, x, y, "x.flag", pics=(off, on), after=[...])   flips a flag, back and forth (a shutter, a vane)
+       A.glide(m, [(x, y)...], (dx, dy), when)      with the wind behind him, Lee sails from these tiles over a gap
+       A.ladder("l", m, (x, y), (to x, to y), "Climb down?")    the way back, always there
        A.rest(m, x, y)   a camp fire: everyone well again, game saved       A.fight(...)   a battle, easier early, harder late
        A.aim(m, cond, "What to do next", (x, y))    the goal line and needle: the FIRST whose condition holds. The hint within reach.
      Any of the city kit: A.person, A.thing, A.find, A.hat, A.charm, A.recruit...   m.prop(..., when=cond) is there only then.
@@ -77,7 +81,7 @@ class Cave(District):
     """One area: solid rock (or cliff) that rooms and tunnels are carved from."""
     def __init__(s, A, id, name, w, h, start, dark=.72, lamp=4.6, open=False, music="town", px=72, face="8a7a68", top="4c4238", bed="6a7468", tall=1.7, vein=None, grade=None, fill="rock"):
         super().__init__(A, id, name, w, h, start, fill=fill, music=music, px=px, grade=grade)
-        s.dark, s.lamp, s.floods, s.ledges, s.states, s.lights, s.aims, s.wet, s.bad, s.resets, s.shrouds, s.wade = dark, lamp, {}, [], [], [], [], set(), [], [], [], []; rgb = lambda c: [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+        s.dark, s.lamp, s.floods, s.ledges, s.states, s.lights, s.aims, s.wet, s.bad, s.resets, s.shrouds, s.wade = dark, lamp, {}, [], [], [], [], set(), [], [], [], []; s.winds = []; rgb = lambda c: [int(c[i:i + 2], 16) for i in (0, 2, 4)]
         s.look = dict(face=rgb(face), top=rgb(top), bed=rgb(bed), tall=tall, open=open, vein=rgb(vein) if vein else None, decals=[]); s.art["quality"] = 78
 
     floor = "o"  # what the stones and shoals count as underfoot
@@ -141,6 +145,9 @@ class Cave(District):
     def shroud(s, x0, y0, x1, y1, until):
         """Thick dark over a stretch of floor, that lifts for good once `until` holds. It hides; it never blocks the way (use a gate for that)."""
         s.shrouds.append((x0, y0, x1, y1, until))
+    def wind(s, x0, y0, x1, y1, way, when=None, wall=False):
+        d = {"up": [0, -1], "down": [0, 1], "left": [-1, 0], "right": [1, 0]}[way]; s.winds.append({k: v for k, v in dict(at=[x0, y0, x1, y1], dir=d, when=when).items() if v is not None})
+        if wall: s.states.append(dict(when=when, kind="stonewall", at=[[x0, y0, x1, y1]], late=True))
     def decal(s, pic, x, y, w): s.look["decals"].append([pic, x, y, w])
     def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12, when=None):
         """As in a city; when: it is only there (and only in the way) while this holds."""
@@ -159,7 +166,7 @@ class Cave(District):
         if s.wade: water.insert(0, dict(when=s.C.higher(1), kind=LETTERS[s.floor], at=boxes(s.wade), look=s.C.stuff))  # water round the stepping stones, that he can cross
         states = water + [{k: v for k, v in st.items() if k != "late"} for st in sorted(s.states, key=lambda q: q.get("late", False))]
         s.look.update(wet=boxes(sorted(s.wet)), ledges=s.ledges); s.art["cave"] = s.look; super().write()
-        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}))
+        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"winds": s.winds} if s.winds else {}))
         if s.dark is not None: m["dark"] = dict(alpha=s.dark, lamp=s.lamp)
         with open(p, "w") as f: json.dump(m, f, indent=1, ensure_ascii=False); f.write("\n")
 
@@ -238,6 +245,13 @@ class Adventure(City):
     def drop(A, m, at, to, text=None, when=None):
         """A ledge he hops down. One way: make sure there is another way back up."""
         for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "do": A.lines(None, [text] if text else []) + [{"hop": {"x": to[0], "y": to[1]}}], **({"when": when} if when else {})})
+    def lever(A, id, m, x, y, flag, pics, name="A lever", after=(), w=1.6, dy=.05, dx=.3):
+        for p, when in ((pics[0], {"not": flag}), (pics[1], {"flag": flag})): m.items.append(dict(pic=p, x=x - dx, y=y, w=w, dy=dy, when=when))
+        m._cover(x, y, x, y, "L"); return A.thing(id, m.id, x, y, name, [A.sfx("clank"), A.iff({"flag": flag}, [A.sett(**{flag: False})], [A.sett(**{flag: True})]), *A.lines(None, list(after))])
+    def glide(A, m, at, by, when, first=()):
+        for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "when": when, "do": [*A.lines(None, list(first)), {"hop": {"x": x + by[0], "y": y + by[1], "fly": True}}]})
+    def ladder(A, id, m, at, to, ask="Climb down the rope ladder?", name="A rope ladder", pic="made/ropeladder", w=1.0, when=None):
+        m.items.append(dict(pic=pic, x=at[0] + .5 - w / 2, y=at[1], w=w, dy=.1, **({"when": when} if when else {}))); m._cover(*at, *at, "L"); return A.thing(id, m.id, *at, name, [A.choose(ask, A.opt("Yes", [{"hop": {"x": to[0], "y": to[1]}}]), A.opt("Not yet", []))], when=when)
     def crumble(A, m, at, text="The plank drops away behind him!"):
         """Rotten planks over water, in the order he'll cross them. Each falls once he is on the next. They are mended when he comes back to the map."""
         for i, (x, y) in enumerate(at):
@@ -253,11 +267,11 @@ class Adventure(City):
     def rest(A, m, x, y, text="A little fire of dry driftwood. Lee and Charlee warm their toes and their paws."): m._cover(x, y, x, y, "F"); m.items.append(dict(pic="made/campfire", x=x - .1, y=y, w=1.2, dy=.05)); m.light(x, y, 4.2, "ffa040"); return A.thing("rest-" + m.id[6:], m.id, x, y, "Rest by the fire", A.lines(None, [text]) + [{"heal": True}, A.toast("Everyone feels better. Game saved.")])
 
     # ---- fights, hints, ways
-    def fight(A, id, name, foes, intro, won, lost, boss=False, backdrop="scree", late=7):
+    def fight(A, id, name, foes, intro, won, lost, boss=False, backdrop="scree", late=7, kit="gl-thornpups"):
         """foes: [dict(name, look, skills, hp, level, back=, ...)]. Early on Lee fights with what he has then; once the lighthouse is
         his, a harder one (levels up by `late`) takes its place. Losing always starts the same fight again: nothing is lost."""
         bt = A.G["battles"]; at = [[168, 98], [194, 120], [224, 102], [240, 124]] if len(foes) > 1 else [[188, 106]]
-        for tag, kit, up in (("", "gl-thornpups", 0), ("-late", "gl-spar6", late)):
+        for tag, kit, up in (("", kit, 0), ("-late", "gl-spar6", late)):
             us = [dict(u) for u in bt[kit]["units"] if u["side"] == "ally" and u["id"] in ("rhea", "ash")]
             for i, f in enumerate(foes): f = dict(f); back = f.pop("back", False); lv = f.pop("level"); us.append(dict(id=f"f{i + 1}", side="foe", row="back" if back else "front", at=at[i], kith=True, **{**f, "level": lv + up, "hp": round(f["hp"] * (1 + up * .22))}))
             bid = f"gl-adv-{A.pid}-{id}{tag}"; bt[bid] = dict(id=bid, name=name, backdrop=backdrop, intro=intro, won=won, lost=lost, units=us, **({"boss": True} if boss else {}))
