@@ -38,6 +38,11 @@ def cut(spec):
         lab, _ = ndi.label(a[..., :3].min(-1) > 238); a[..., 3] = np.where(lab == lab[0, 0], 0, 255)
         a[..., 3] = ndi.gaussian_filter(ndi.binary_erosion(a[..., 3] > 0, iterations=2).astype(np.float32) * 255, .8)
     if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
+    if name in ("lighthouse/keeper_cottage", "gloam/house"):  # scraps of its old background, under the right eave and along its left foot
+        H, W = a.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]; low, blue = a[..., :3].min(-1), a[..., 2] - a[..., 0]
+        lab, n = ndi.label((low > 214) & (xx > W * .84) & (yy > H * .2) & (yy < H * .48)); big = [i for i in range(1, n + 1) if (lab == i).sum() > 40]
+        bad = np.isin(lab, big) | ((blue > 12) & (yy > H * .74) & (xx < W * .4)) if name[0] == "l" else np.isin(lab, big)
+        a[..., 3][ndi.binary_dilation(bad, iterations=3)] = 0
     # scraps of white left between a building and its flags and ropes
     lab, n = ndi.label((a[..., :3].min(-1) > 236) & (a[..., 3] > 0)); edge = ndi.binary_dilation(a[..., 3] < 40, iterations=3)
     sizes = ndi.sum(np.ones_like(lab), lab, range(1, n + 1)) if n else []; touch = set(np.unique(lab[edge])) - {0}
@@ -55,7 +60,7 @@ def cut(spec):
         red = ndi.gaussian_filter(red * np.clip((sat - .35) / .15, 0, 1), .8)[..., None]; rgb = rgb + (_hue(rgb, float(o["hue"])) - rgb) * red
     if "wall" in o: rgb = np.where(top & (name.startswith("cloudspire/cut_h") or name == "init/init_wide"), rgb, rgb * (1 - pale) + rgb * _hex(o["wall"]) / 235 * pale)
     if "slate" in o: r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; k = np.clip((sat - .45) / .15, 0, 1) * (r - b > 60) * ((np.arange(h) < h * .60)[:, None] | (r > 200) & (np.arange(h) < h * .82)[:, None]); k = ndi.gaussian_filter(k.astype(np.float32), .8)[..., None]; rgb = rgb * (1 - k) + rgb.max(-1, keepdims=True) * _hex(o["slate"]) / 200 * k  # orange roof tiles become slates of this colour
-    if "roof" in o: rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
+    if "roof" in o and not name.startswith("gloam/"): rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
     return ImageOps.mirror(im) if o.get("flip") else im
@@ -304,8 +309,17 @@ def gatebeam(im, d, k, col="8a2f28"):  # the painted beam over a city gate
 
 # ---- for rooms
 @thing(4, 3)
-def rug(im, d, k, col="a83a34"):  # a woven rug: lies flat
-    c = rgbof(col); pale = (238, 214, 160)
+def rug(im, d, k, col="a83a34"):  # a woven rug: lies flat. "a83a34-2": in another pattern (stripes, a round one, little squares)
+    col, _, how = col.partition("-"); c = rgbof(col); pale = (238, 214, 160); deepc = tuple(int(v * .55) for v in c)
+    if how == "2":
+        shade(im, (.05 * k, .05 * k, 3.95 * k, 2.95 * k), c, lambda m: m.ellipse((.2 * k, .15 * k, 3.8 * k, 2.85 * k), fill=255), .88, 1.08, 3); q = ImageDraw.Draw(im)
+        for i, r in enumerate((.86, .72, .5, .3)): q.ellipse(((2 - 1.8 * r) * k, (1.5 - 1.35 * r) * k, (2 + 1.8 * r) * k, (1.5 + 1.35 * r) * k), fill=(pale, c, deepc, pale)[i])
+        return
+    if how in ("1", "3"):
+        shade(im, (.1 * k, .1 * k, 3.9 * k, 2.9 * k), c, lambda m: m.rectangle((.2 * k, .2 * k, 3.8 * k, 2.8 * k), fill=255), .88, 1.08, 3); q = ImageDraw.Draw(im)
+        if how == "1": [q.rectangle(((.2 + i * .3) * k, .24 * k, (.2 + i * .3 + (.16 if i % 3 else .08)) * k, 2.76 * k), fill=(pale, deepc, (92, 128, 142))[i % 3]) for i in range(1, 12)]
+        else: [q.rectangle(((.42 + i * .54) * k, (.42 + j * .56) * k, (.8 + i * .54) * k, (.82 + j * .56) * k), fill=(pale, deepc, (190, 134, 66))[(i + j) % 3]) for i in range(6) for j in range(4)]
+        return
     shade(im, (.1 * k, .1 * k, 3.9 * k, 2.9 * k), c, lambda m: m.rectangle((.2 * k, .2 * k, 3.8 * k, 2.8 * k), fill=255), .88, 1.08, 3); q = ImageDraw.Draw(im)
     for x in np.arange(.24, 3.8, .11):
         for y in (.06, 2.82): q.line((x * k, y * k, x * k, (y + .13) * k), fill=pale, width=7)
@@ -430,8 +444,37 @@ def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot a
     elif what == "jar": b(-.12, -.32, .12, 0, (126, 178, 168), .06); b(-.1, -.38, .1, -.3, (190, 150, 92))
     elif what == "lamp": b(-.12, -.06, .12, 0, (92, 88, 92)); o(-.11, -.3, .11, -.05, (255, 224, 132)); b(-.07, -.36, .07, -.28, (92, 88, 92))
     elif what == "clock": o(-.17, -.36, .17, -.02, (190, 140, 74)); o(-.12, -.31, .12, -.07, (248, 242, 226)); q.line((x * k, (y - .28) * k, x * k, (y - .19) * k, (x + .06) * k, (y - .15) * k), fill=INK[:3], width=5)
+    elif what == "teapot": o(-.2, -.3, .16, .0, (104, 62, 40)); b(-.08, -.36, .04, -.27, (126, 78, 50)); q.line(((x + .13) * k, (y - .12) * k, (x + .27) * k, (y - .24) * k), fill=(104, 62, 40), width=16); q.arc(((x - .3) * k, (y - .25) * k, (x - .14) * k, (y - .05) * k), 90, 270, fill=(104, 62, 40), width=10)
     elif what == "towel": b(-.24, -.1, .24, 0, (232, 226, 212)); b(-.22, -.18, .22, -.08, (120, 172, 188)); b(-.2, -.26, .2, -.16, (226, 170, 160))
     elif what == "iron": b(-.26, -.1, .22, 0, (96, 100, 112)); b(.06, -.12, .24, .02, (255, 150, 56))
+
+
+@thing(1, 1.7)
+def bed(im, d, k, col="a8423a"):  # a proper bed, its headboard against the wall
+    wood = (138, 92, 56); shade(im, (.02 * k, 0, .98 * k, .6 * k), wood, lambda m: m.rounded_rectangle((.06 * k, .06 * k, .94 * k, .6 * k), int(.12 * k), fill=255), .7, 1.25, 4)
+    shade(im, (.02 * k, .3 * k, .98 * k, 1.66 * k), (240, 234, 220), lambda m: m.rounded_rectangle((.08 * k, .34 * k, .92 * k, 1.56 * k), int(.08 * k), fill=255), .85, 1.05, 4); shade(im, (.16 * k, .36 * k, .84 * k, .64 * k), (252, 248, 238), lambda m: m.rounded_rectangle((.18 * k, .38 * k, .82 * k, .62 * k), int(.1 * k), fill=255), .85, 1.05, 3)
+    shade(im, (.04 * k, .7 * k, .96 * k, 1.6 * k), rgbof(col), lambda m: m.rounded_rectangle((.06 * k, .74 * k, .94 * k, 1.56 * k), int(.08 * k), fill=255), .75, 1.2, 4); q = ImageDraw.Draw(im)
+    q.rectangle((.08 * k, .74 * k, .92 * k, .86 * k), fill=(246, 238, 220)); [q.line((x * k, .9 * k, x * k, 1.52 * k), fill=dim3(rgbof(col), .8), width=6) for x in (.3, .5, .7)]; [q.line((.1 * k, y * k, .9 * k, y * k), fill=dim3(rgbof(col), .8), width=6) for y in (1.08, 1.3)]
+    shade(im, (.02 * k, 1.5 * k, .98 * k, 1.68 * k), wood, lambda m: m.rectangle((.06 * k, 1.54 * k, .94 * k, 1.66 * k), fill=255), .7, 1.2, 3)
+
+
+@thing(1, 1.1)
+def hay(im, d, k, _="1"):  # a bale of straw, tied twice
+    shade(im, (.02 * k, .2 * k, .98 * k, 1.06 * k), (222, 178, 84), lambda m: m.rounded_rectangle((.06 * k, .26 * k, .94 * k, 1.02 * k), int(.12 * k), fill=255), .7, 1.2, 4); q = ImageDraw.Draw(im); r = np.random.default_rng(3)
+    for _ in range(90): x, y = r.uniform(.1, .84), r.uniform(.32, .96); q.line((x * k, y * k, (x + r.uniform(.05, .12)) * k, (y + r.uniform(-.03, .03)) * k), fill=((246, 212, 126), (178, 132, 54))[int(r.integers(2))], width=4)
+    for x in (.3, .7): q.line((x * k, .27 * k, x * k, 1.01 * k), fill=(138, 74, 50), width=9)
+    for x in (.0, .9): [q.line((x * k + 8, y * k, (x + .1) * k - 6, (y + .05) * k), fill=(232, 190, 96), width=5) for y in (.4, .6, .86)]
+
+
+@thing(1, 1.15)
+def box(im, d, k, how="0"):  # a wooden box with a lid, sometimes open and full of something
+    c = (172, 122, 72); shade(im, (.02 * k, .3 * k, .98 * k, 1.12 * k), c, lambda m: m.rectangle((.08 * k, .38 * k, .92 * k, 1.08 * k), fill=255), .65, 1.2, 4); q = ImageDraw.Draw(im)
+    for y in (.6, .84): q.line((.1 * k, y * k, .9 * k, y * k), fill=dim3(c, .62), width=6)
+    for x in (.12, .78): q.rectangle((x * k, .4 * k, (x + .1) * k, 1.06 * k), fill=dim3(c, .82), outline=dim3(c, .5), width=3); [q.ellipse(((x + .03) * k, y * k, (x + .07) * k, (y + .04) * k), fill=(70, 60, 56)) for y in (.46, .7, .96)]
+    if how == "0": shade(im, (0, .18 * k, k, .46 * k), dim3(c, 1.12), lambda m: m.rectangle((.04 * k, .24 * k, .96 * k, .42 * k), fill=255), .8, 1.2, 4)
+    else:
+        q.rectangle((.1 * k, .3 * k, .9 * k, .42 * k), fill=(70, 48, 34)); cols = ((206, 92, 62), (222, 172, 80), (112, 146, 168)) if how == "1" else ((236, 228, 210), (168, 186, 160), (206, 170, 130))
+        for i in range(5): x = .14 + i * .15; shade(im, (x * k - 4, .12 * k, (x + .15) * k + 4, .42 * k), cols[i % 3], lambda m, x=x, i=i: m.rounded_rectangle((x * k, (.18 + .05 * (i % 2)) * k, (x + .13) * k, .41 * k), int(.05 * k), fill=255), .65, 1.25, 3)
 
 
 def _table(w, front):

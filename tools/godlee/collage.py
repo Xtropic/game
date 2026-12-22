@@ -424,6 +424,7 @@ def build(mid, pats):
         floor = max(("plank", "cobble", "cavefloor", "sand"), key=lambda f: sum(r.count(f) for r in kinds))
         pots = [(x, y) for y in range(th) for x in range(tw) if raw[y][x] == "flowers"]
         for x, y in pots: kinds[y][x] = floor
+        if inside and city and city.get("floor"): kinds = [[city["floor"] if k in ("cobble", "plank") else k for k in r] for r in kinds]
     elif region == "frost": kinds = [["ice" if raw[y][x] == "plank" else k for x, k in enumerate(r)] for y, r in enumerate(kinds)]
     mid_now[0] = mid
     TREE = {"tree", "pines"}
@@ -508,6 +509,10 @@ def build(mid, pats):
             "frost": ((176, 150, 116), PX * 3, PX * 3, (170, 50, 50)),
             "puddle": ((226, 220, 204), PX * 3, PX * 3, None),
         }.get(region, (base, bw, bh, None))
+        if city and city.get("walls"):  # this room's own walls (cities.py: C.room(walls=...))
+            how, col = city["walls"]; base = cityart.rgbof(col); dark = tuple(int(v * .62) for v in base)
+            bw, bh, band = {"plaster": (PX * 3, PX * 3, dark), "wood": (int(PX * .3), PX * 3, None), "tile": (int(PX * .25), int(PX * .25), dark), "stone": (int(PX * .8), int(PX * .42), None),
+                            "plate": (int(PX * 1.2), int(PX * .8), None), "glass": (int(PX * .5), int(PX * .7), dark), "brick": (int(PX * .42), int(PX * .2), None)}[how]
     for ty in range(TH):
         for tx in range(TW):
             if not is_wall(tx, ty): continue
@@ -688,6 +693,10 @@ def build(mid, pats):
         for key, q in seen.items(): sheet.paste(q, tuple(at[key][:2]))
         if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=84, method=4)
         entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6)} for pic, q, X, Y, foot in fronts])
+    for f in glob.glob(f"{OUT}/{dname}/swap*.webp"): os.remove(f)
+    for i, it in enumerate((city or {}).get("swaps", [])):  # things that change when Lee has done something: the game shows each by its flag
+        q = cityart.picture(it["pic"]); w = round(it["w"] * 96); q = q.resize((w, round(q.height * w / q.width)), Image.LANCZOS); q.save(f"{OUT}/{dname}/swap{i}.webp", quality=86, method=4)
+        entry.setdefault("builds", []).append({"file": f"swap{i}.webp", "x": round(it["x"] + it["w"] / 2, 3), "y": round(it["y"] + 1 + it["dy"], 3), "h": round(q.height / 96, 3), "flag": it["flag"]})
     im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 74) if city and not inside else 82, method=4)
     if os.path.exists(f"{OUT}/{dname}/fronts.json"): os.remove(f"{OUT}/{dname}/fronts.json")
     if fronts and not city:
