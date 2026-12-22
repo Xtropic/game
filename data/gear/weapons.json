@@ -1251,6 +1251,39 @@
     "grit": 2
    },
    "note": "A long, wrap-over coat worn by herders on the cold steppe, with a sash to keep the warmth in."
+  },
+  "gl-loupe": {
+   "slot": "charm",
+   "name": "Map-maker's loupe",
+   "mods": {
+    "wits": 2
+   },
+   "note": "A little lens you hold right up to your eye, to see the smallest marks on a map."
+  },
+  "gl-bellbead": {
+   "slot": "charm",
+   "name": "Little bronze bell",
+   "mods": {
+    "presence": 2
+   },
+   "note": "Bronze is copper with some tin melted in. It's harder than either of them, and it rings."
+  },
+  "gl-windcup": {
+   "slot": "charm",
+   "name": "Wind cup",
+   "mods": {
+    "finesse": 1,
+    "wits": 1
+   },
+   "note": "Four little cups on a stick. The harder the wind blows, the faster it spins, so you can measure it."
+  },
+  "gl-splashscarf": {
+   "slot": "charm",
+   "name": "Scarf of every colour",
+   "mods": {
+    "heart": 2
+   },
+   "note": "Splashed by six dye pots at once. Nobody could do it again if they tried."
   }
  }
 }

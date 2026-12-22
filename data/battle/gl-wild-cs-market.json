@@ -1,0 +1,112 @@
+{
+ "id": "gl-wild-cs-market",
+ "name": "Wild critters: puffwings and a terrace doe",
+ "backdrop": "scree",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Puffwing",
+   "look": "mistwing",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "mistwing",
+   "temperament": "skittish"
+  },
+  {
+   "id": "w2",
+   "name": "Terrace doe",
+   "look": "gl-terrace-doe",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.horns"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "terrace-doe",
+   "temperament": "gentle"
+  },
+  {
+   "id": "w3",
+   "name": "Puffwing",
+   "look": "mistwing",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 34,
+   "kith": true,
+   "level": 5,
+   "species": "mistwing",
+   "temperament": "skittish"
+  }
+ ]
+}

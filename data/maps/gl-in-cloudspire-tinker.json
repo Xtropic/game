@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-cloudspire-tinker",
+ "name": "Granny Wangmo's Workshop",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "########",
+  "#kkkkkk#",
+  "#sss___#",
+  "#_____x#",
+  "#______#",
+  "#x_____#",
+  "####e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 5
+  }
+ ]
+}

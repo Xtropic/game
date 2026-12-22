@@ -602,5 +602,16 @@
   "rig": "person",
   "h": 54,
   "left": true
+ },
+ "cs-tash": {
+  "file": "cs-tash.webp",
+  "rig": "person",
+  "h": 54,
+  "left": true
+ },
+ "cs-dema": {
+  "file": "cs-dema.webp",
+  "rig": "person",
+  "h": 54
  }
 }

@@ -740,6 +740,7 @@ part10.add(globals())
 districts.add(globals())
 hidden.add(globals())
 interiors.add(globals())
+import cities; cities.add(globals())  # cities and towns: every city_*.py (cities.py says how to add one)
 
 # Brain Sparks (audit 9: choosing didn't matter in science questions): the right answer first time earns a Brain Spark
 # and 10 coin, once per question. The count shows in the notebook's Ranks page.
@@ -798,6 +799,7 @@ treasures.add(globals())  # treasures for the kingdom and the critters
 critters.add(globals())  # wild critters to befriend in every realm
 import lore; lore.build()  # the Critter Book: families, kinds, personalities, named critters
 import quests; quests.add(globals())  # favours asked by district recruits, and people from the story who join
+cities.finish(globals())
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
