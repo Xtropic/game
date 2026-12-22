@@ -1,7 +1,7 @@
 // God Lee: Loughlan's hat collection. He hates a cold head, so he "borrows" other people's woolly hats.
 // Pure comedy (Mathew 2026-12-10): no story role. Each hat is a find or a story moment; the Notebook's Hats tab lists them.
 
-import { CITIES } from "./cities";
+import { ADVENTURES, CITIES } from "./cities";
 
 export interface Hat { id: string; name: string; from: string; got: (f: Record<string, unknown>) => boolean; }
 
@@ -27,7 +27,7 @@ export const HATS: Hat[] = [
   { id: "sunmarch", name: "A camel driver's wool cap", from: "Sunmarch, among the caravanserai bales", got: has("hat.sunmarch") },
   { id: "frostmoor", name: "A herder's fur-lined hat", from: "Frostmoor, by a storehouse on legs", got: has("hat.frostmoor") },
   { id: "quarry", name: "A quarryman's lost balaclava", from: "The old quarry", got: has("hat.quarry") },
-  ...CITIES.flatMap((c) => c.hats.map((h) => ({ ...h, got: has(`hat.${h.id}`) }))), // hats lost in the cities and towns
+  ...[...CITIES, ...ADVENTURES].flatMap((c) => c.hats.map((h) => ({ ...h, got: has(`hat.${h.id}`) }))), // hats lost in the cities and towns
 ];
 
 export const hatsOwned = (f: Record<string, unknown>): Hat[] => HATS.filter((h) => h.got(f));

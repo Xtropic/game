@@ -29,6 +29,8 @@ import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
 import { MAPS } from "./content";
+import { Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slippery, statesOn } from "./adventure";
+import { Winds } from "./wind";
 
 /** Where a town's map stands on the world map (its place there shares the map's id, less any "town-"), for its 3D surroundings. */
 function aroundOf(id: string): Around | undefined {
@@ -83,7 +85,7 @@ import { newTerm } from "../story/terms";
 import { NotesPanel } from "../ui/notesPanel";
 import { GameMenu } from "../ui/gameMenu";
 import type { Slot } from "../core/save";
-import { StoryRunner, goalFor, holds, partyOf, type Actor, type KithGift, type Step, type Story, type StoryHost, type Where } from "../story/story";
+import { StoryRunner, goalFor, holds, partyOf, type Actor, type Hazard, type KithGift, type Step, type Story, type StoryHost, type Where } from "../story/story";
 
 /** Where resting is free (home, friends), what an inn charges per wounded fighter, and how far a barn night heals. */
 const FREE_REST = new Set(["camp", "umes", "thornwick", "gl-in-home", "gl-in-grans"]), INN_COST = 4, BARN_REST = 0.7;
@@ -135,9 +137,22 @@ export class ExploreScene implements Scene, StoryHost {
   private ground = new Sprite();
   /** God Lee: the painted version of this place, when it has one (src/world/painted.ts). */
   private painted: PaintedPlace | null = null;
+  private paintedId = "";
   /** Painted figures standing in for pixel sprites, by the sprite they replace. */
   private figs = new Map<Sprite, PaintFig>();
   private paintedAt = 0;
+  /** An adventure place's water and dark, drawn over the painted ground (src/world/adventure.ts). */
+  private floods = new Floods();
+  /** Wind you can see, and the blanket it carries Lee on (src/world/wind.ts). */
+  private winds = new Winds(); private windMap = "";
+  /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
+  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
+  private shoving = 0;
+  /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; sprite?: Sprite; clack: number; done: () => void } | null = null;
+  private eye: { x: number; y: number; back: boolean } | null = null;
+  /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
+  private front: Map<string, number> | null = null;
   private people = new Container();
   private overlay = new Graphics();
   /** A small gold needle by the objective that points at the goal tile on this map. */
@@ -250,7 +265,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.game = game;
     this.runner = new StoryRunner(this.story, this);
     if (!this.flags.stage) this.beginStory();
-    this.world.addChild(this.ground, this.steamLayer, this.people, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
+    this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.people, this.floods.over, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
     this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
@@ -303,6 +318,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.map && this.map.file.id !== id) sfx.door();
     if (file.rest && this.map && this.map.file.id !== id) queueMicrotask(() => this.rest(file.name));
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
+    resetPlace(file, this.story.actors, this.flags); this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.front = null;
     this.atmos.setMap(this.map);
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
@@ -332,10 +348,12 @@ export class ExploreScene implements Scene, StoryHost {
   private setPainted(id: string): void {
     this.clearFigs();
     const def = GODLEE ? paintedMap(id) : undefined;
+    if (this.painted?.ready && this.paintedId === id) return; // the same place again (caught by the wave, back to the start): its painting is still up
+    this.paintedId = id;
     if (this.painted) { this.painted.destroy(); this.painted = null; }
     this.ground.visible = true; this.world.renderable = true;
     if (!def) return;
-    const sky = def.sky !== false && !Object.values(this.map.file.legend).includes("iwall"); // no cloud shadows in a room or under the ground
+    const sky = def.sky !== false && !def.cave && !Object.values(this.map.file.legend).includes("iwall"); // no cloud shadows in a room or under the ground
     const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE, sky); this.painted = place;
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
     // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
@@ -382,6 +400,21 @@ export class ExploreScene implements Scene, StoryHost {
     return doors;
   }
 
+  /** Re-reads what has changed on this map (a rising tide, an opened gate). If the ground went from under Lee, he
+   *  steps to the nearest dry tile, so nothing can ever trap him. */
+  private restate(): void {
+    const f = this.map.file, on = statesOn(f, this.where());
+    this.map.apply(on); if (this.floods.show(this.map, on)) sfx.water();
+    if (this.winds.show((f.winds ?? []).filter((q) => holds(q.when, this.where())), this.windMap !== f.id)) FUNNY.wind(); this.windMap = f.id;
+    this.painted?.setSome((c) => holds(c, this.where())); this.atmos.lit((f.lights ?? []).filter((l) => holds(l.when, this.where())));
+    if (!f.states?.length) return;
+    const p = this.player, stuck = (x: number, y: number) => this.map.boxBlocked(x + BOX.ox, y + BOX.oy, BOX.w, BOX.h) || this.blockedByActor(x + BOX.ox, y + BOX.oy);
+    if (!stuck(p.x, p.y)) return;
+    const [tx, ty] = this.feetTile(); let best: [number, number] | null = null, bd = 1e9;
+    for (let y = 0; y < this.map.height; y++) for (let x = 0; x < this.map.width; x++) { const d = Math.hypot(x - tx, y - ty); if (d < bd && this.map.kindAt(x, y) !== "exit" && !stuck(x * TILE + 2, y * TILE - 2)) { bd = d; best = [x, y]; } }
+    if (best) { p.x = best[0] * TILE + 2; p.y = best[1] * TILE - 2; this.trail = []; this.lastTile = this.tileKey(); }
+  }
+
   /** Re-reads the story: who is on this map now, the objective, the light, the HUD. */
   refresh(): void {
     // God Lee: becoming God Lee is the wrench's story moment: it turns Golden, whatever upgrades Lee bought before
@@ -392,7 +425,8 @@ export class ExploreScene implements Scene, StoryHost {
     this.shown = [];
     for (const t of this.shopSigns) t.destroy(); this.shopSigns = [];
     const staged = new Set<string>(); // party members a scene has placed somewhere on this map (brannoc-dawn): their follower steps aside
-    for (const a of [...this.story.actors, ...this.findActors()]) {
+    for (const a0 of [...this.story.actors, ...this.findActors()]) {
+      const a = placed(a0, this.flags);
       if (a.map !== this.map.file.id || !holds(a.when, this.where())) continue;
       if (this.followers.some((f) => f.id === a.id)) continue;
       staged.add(a.id.split("-")[0]);
@@ -410,10 +444,11 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.player.sprite.parent) this.people.addChild(this.player.sprite);
     const stage = String(this.flags.stage ?? "");
     this.objective.text = this.objectiveFor(stage);
-    this.goal = goalFor(this.story, this.where());
+    const aim = aimNow(this.map.file, this.where()); this.goal = aim ? aim.at ?? null : goalFor(this.story, this.where()); // an adventure place says what to try next
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
     if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - 16;
     this.atmos.setLight(String(this.flags.light ?? "day"));
+    this.restate();
     this.drawFog();
     this.drawMeter(); this.drawWounds();
   }
@@ -549,6 +584,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** The goal line for a stage. "<stage>?<flag>" (first set flag wins) and "<stage>@<map>" refine the plain one. */
   private objectiveFor(stage: string): string {
+    const aim = aimNow(this.map.file, this.where()); if (aim) return aim.text; // an adventure place says what to try next
     const o = this.story.objectives;
     for (const k of Object.keys(o)) if (k.startsWith(stage + "?") && this.flags[k.slice(stage.length + 1)]) return o[k];
     return o[`${stage}@${this.map.file.id}`] ?? o[stage] ?? "";
@@ -556,6 +592,8 @@ export class ExploreScene implements Scene, StoryHost {
   /** An autosave asked for in the middle of a scene: written once the scene is over, so a reload never lands half-way through one. */
   private pendingAuto = false;
   private sceneRan = false;
+  /** Something has just changed in an adventure place: see whether that starts a scene where Lee is standing. */
+  private settled = false;
   save(slot: Slot): void {
     if (slot === "auto" && (this.runner.busy || this.dialog.open)) { this.pendingAuto = true; return; }
     const s = this.snapshot();
@@ -637,7 +675,7 @@ export class ExploreScene implements Scene, StoryHost {
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
-  changed(): void { if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
+  changed(): void { this.settled = !!this.map.file.states; if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
   /** Each time the story moves on: the rank's pay and what pacts and held nations send in. A promotion says what it opens. */
   private commandTick(): void {
@@ -1394,24 +1432,96 @@ export class ExploreScene implements Scene, StoryHost {
   }
   private feetTile(): [number, number] { return [Math.floor((this.player.x + BOX.ox + BOX.w / 2) / TILE), Math.floor((this.player.y + BOX.oy + BOX.h / 2) / TILE)]; }
 
+  private slip = new Set<string>();
+  /** On ice or wet leaves Lee can't stop: he slides on the way he was going, with Charlee spinning along behind. */
+  private slide(tx: number, ty: number): boolean {
+    const [dx, dy] = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[this.player.facing], w = this.where(), full = (x: number, y: number) => this.shown.some(({ a }) => !a.pickup && a.x === x && a.y === y);
+    const stop = (x: number, y: number) => ["exit", "door"].includes(this.map.kindAt(x, y) ?? "") || this.story.steps.some((s) => s.map === w.map && s.at[0] === x && s.at[1] === y && holds(s.when, w));
+    const [ex, ey] = slideFrom(this.slip, (x, y) => !this.map.solidAt(x, y) && !full(x, y), stop, tx, ty, dx, dy); if (ex === tx && ey === ty) return false;
+    this.hop(ex, ey, undefined, () => { this.lastTile = ""; const s = this.slip; this.slip = new Set(); this.arrived(); this.slip = s; }, false, "slide"); return true;
+  }
+
   /** After moving: doors and other step triggers, zones, and anyone the player has walked into. */
   private arrived(): void {
     const key = this.tileKey(), w = this.where(), [tx, ty] = this.feetTile();
     if (key !== this.lastTile) {
       this.lastTile = key;
+      if (this.slip.size && this.slide(tx, ty)) return;
       const st = this.story.steps.find((s) => s.map === w.map && s.at[0] === tx && s.at[1] === ty && holds(s.when, w));
       if (st) { this.runner.run(st.do); return; }
       if (this.map.file.world && this.worldStep(tx, ty)) return;
     }
+    this.zones(w, tx, ty);
+    const px = this.player.x + 6, py = this.player.y + 14;
+    const hit = this.shown.find((s) => s.a.touch && Math.hypot(s.a.x * TILE + 8 - px, s.a.y * TILE + 8 - py) < 14);
+    if (hit) this.runner.run(hit.a.touch!);
+  }
+  /** Scenes that start when Lee is somewhere: checked as he walks, and in an adventure place also as soon as something there changes (the water rises, and out pops a professor). */
+  private zones(w = this.where(), tx = this.feetTile()[0], ty = this.feetTile()[1]): void {
     this.story.zones.forEach((z, i) => {
       if (z.map !== w.map) return;
       const inside = tx >= z.area[0] && ty >= z.area[1] && tx <= z.area[2] && ty <= z.area[3];
       if (inside && !this.zonesIn.has(i) && holds(z.when, w)) { this.zonesIn.add(i); this.runner.run(z.do); }
       if (!inside) this.zonesIn.delete(i);
     });
-    const px = this.player.x + 6, py = this.player.y + 14;
-    const hit = this.shown.find((s) => s.a.touch && Math.hypot(s.a.x * TILE + 8 - px, s.a.y * TILE + 8 - py) < 14);
-    if (hit) this.runner.run(hit.a.touch!);
+  }
+
+  /** Lee hops to a tile here, or rides there on an actor (the hop step). */
+  hop(x: number, y: number, ride: string | undefined, done: () => void, fly = false, how?: "bounce" | "slide"): void {
+    const p = this.player, dx = x * TILE + 2 - p.x, dy = y * TILE - 2 - p.y, far = Math.hypot(dx, dy), boat = this.shown.find((s) => s.a.id === ride);
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) p.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
+    const who = [p, ...(boat ? [boat.sprite] : [])].map((o) => ({ o, x: o.x, y: o.y }));
+    if (ride) for (const f of this.followers) f.sprite.visible = false; // squeezed in beside him
+    if (fly) FUNNY.wind(); else if (how === "bounce") sfx.boing(); else if (how === "slide") sfx.slide(); else if (!ride) sfx.swing();
+    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : fly ? Math.max(0.9, far / 70) : how === "bounce" ? Math.max(0.65, far / 95) : how === "slide" ? Math.max(0.3, far / 135) : Math.max(0.35, far / 90), arc: ride || how === "slide" ? 0 : fly ? 16 : how === "bounce" ? 30 : 9, who, dx, dy, ride: !!ride, fly, done };
+  }
+  /** Walking into something he can shove: after a moment's push it slides one tile, and Lee with it. */
+  private shove(ax: number, ay: number, dt: number): void {
+    const p = this.player, cx = p.x + BOX.ox + BOX.w / 2, cy = p.y + BOX.oy + BOX.h / 2, s = (ax === 0) !== (ay === 0) ? this.shown.find(({ a }) => a.push && !this.flags[`set.${a.id}`] && Math.abs(a.x * TILE + 8 + Math.sign(-ax) * TILE - cx) < (ax ? 8 : 9) && Math.abs(a.y * TILE + 11 + Math.sign(-ay) * (TILE - 4) - cy) < (ay ? 8 : 10)) : undefined;
+    if (!s) { this.shoving = 0; return; }
+    this.shoving += dt; if (this.shoving < 0.18) return;
+    this.shoving = 0; const dx = Math.sign(ax), dy = Math.sign(ay), to = pushTo(this.map, (x, y) => this.shown.some(({ a }) => a !== s.a && a.x === x && a.y === y), s.a.x, s.a.y, dx, dy);
+    if (!to) { sfx.bump(); this.shoving = -0.4; return; }
+    sfx.bump(); this.glide = { t: 0, dur: 0.26, arc: 0, who: [{ o: p, x: p.x, y: p.y, dx: s.a.x * TILE + 2 - p.x, dy: s.a.y * TILE - 2 - p.y }, { o: s.sprite, x: s.sprite.x, y: s.sprite.y }], dx: dx * TILE, dy: dy * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
+  }
+  private seen = { x: 0, y: 0, t: 0 };
+  /** Where the camera looks: at Lee, or at a cart he has sent off by itself, sliding there and back rather than jumping. */
+  private watch(p: { x: number; y: number }): { x: number; y: number } {
+    const e = this.eye, s = this.seen, t = this.game.playSeconds, k = Math.min(1, Math.max(0, t - s.t) * 5); s.t = t;
+    if (!e) { s.x = p.x; s.y = p.y; return p; }
+    const to = e.back ? p : e; s.x += (to.x - s.x) * k; s.y += (to.y - s.y) * k;
+    if (e.back && Math.hypot(p.x - s.x, p.y - s.y) < 1.5) this.eye = null;
+    return s;
+  }
+  /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
+  roll(who: string, path: [number, number][], solo: boolean, done: () => void): void {
+    const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
+    this.rail = { pts, len, at: 0, v: 14, solo, sprite: this.shown.find((s) => s.a.id === who)?.sprite, clack: 0, done }; FUNNY.clank();
+  }
+  private rollOn(dt: number): void {
+    const r = this.rail!, end = r.len[r.len.length - 1], top = 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
+    let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
+    const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
+    if ((r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
+    const sway = Math.sin(r.at * 0.24) * 0.5 * (r.v / top); if (r.sprite) { r.sprite.x = x; r.sprite.y = y + sway; }
+    if (r.solo) this.eye = { x, y, back: false };
+    else {
+      if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
+      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -7 : 7); f.sprite.y = y - 3 + sway; }
+    }
+    if (r.at < end) return;
+    this.rail = null; if (this.eye) this.eye.back = true;
+    if (!r.solo) { p.y = y; for (const f of this.followers) { f.sprite.x = p.x; f.sprite.y = p.y; f.sprite.visible = true; } this.lastTile = this.tileKey(); }
+    r.done();
+  }
+  private glideOn(dt: number): void {
+    const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
+    for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
+    if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
+    if (g.t < g.dur) return;
+    this.glide = null; if (g.ride) for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; }
+    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); g.done();
   }
 
   /** Actors block like walls, except notes lying on the ground. Someone the player is already standing in never blocks
@@ -1420,10 +1530,23 @@ export class ExploreScene implements Scene, StoryHost {
     return blockedBy(this.shown.map((s) => s.a), x, y, this.player.x + BOX.ox, this.player.y + BOX.oy);
   }
 
+  /** Water coming down the passages behind Lee: a rounded front with foam at its lip. Caught, he's washed back to try again. */
+  private chase(hz: Hazard, dt: number): void {
+    if (!this.front) { this.front = distances(this.map, hz.sources); this.steamT = 0; sfx.water(); }
+    this.steamT += dt; const reach = (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery, t = this.game.playSeconds, g = this.steamLayer, wet: [number, number, number][] = [];
+    for (const [k, d] of this.front) if (d < reach) { const [x, y] = k.split(",").map(Number); wet.push([x * TILE + 8, y * TILE + 8, Math.min(1, reach - d)]); }
+    for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 14.5 * s).fill(0xe4fbff);
+    for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 12.5 * s).fill(0x2f93ad);
+    for (const [x, y, s] of wet) if (s === 1 && Math.sin(t * 6 + x * 1.3 + y * 0.7) > 0.5) g.ellipse(x + Math.sin(t * 3 + y) * 4, y + Math.cos(t * 2 + x) * 3, 4, 1).fill({ color: 0xd8f6ff, alpha: 0.8 });
+    const [tx, ty] = this.feetTile(), d = this.front.get(`${tx},${ty}`);
+    if (d !== undefined && d + 0.6 < reach) { this.front = null; g.clear(); this.runner.run(hz.fail); }
+  }
+
   private hazard(dt: number): void {
     const hz = this.story.hazards.find((h) => h.map === this.map.file.id && holds(h.when, this.where()));
     this.steamLayer.clear();
-    if (!hz) { if (this.w3) this.w3.setHazard(new Set(), false); return; }
+    if (!hz) { this.front = null; if (this.w3) this.w3.setHazard(new Set(), false); return; }
+    if (hz.kind === "flood") { this.chase(hz, dt); return; }
     if (!this.steam.size) for (const [x, y] of hz.sources) this.steam.add(`${x},${y}`);
     this.steamT += dt;
     if (this.steamT > hz.spreadEvery) {
@@ -1463,6 +1586,8 @@ export class ExploreScene implements Scene, StoryHost {
       if (f.t >= 2.5) { this.fading = null; this.cover.alpha = 0; this.caption.alpha = 0; }
       return;
     }
+    if (this.rail) { this.rollOn(dt); return; }
+    if (this.glide) { this.glideOn(dt); return; }
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (GODLEE) this.applyNames();
@@ -1490,7 +1615,8 @@ export class ExploreScene implements Scene, StoryHost {
       return;
     }
     if (this.runner.busy) { this.sceneRan = true; return; }
-    if (GODLEE && this.sceneRan && !this.fading && !this.ended) { this.sceneRan = false; this.pendingAuto = true; } // God Lee: every finished scene is kept, so a reload never repeats it
+    if (GODLEE && this.sceneRan && !this.fading && !this.ended) { this.sceneRan = false; this.pendingAuto = true; }
+    if (this.settled) { this.settled = false; this.zones(); if (this.runner.busy) return; } // God Lee: every finished scene is kept, so a reload never repeats it
     if (this.pendingAuto && !this.fading) { this.pendingAuto = false; this.save("auto"); }
     this.hazard(dt);
     if (this.runner.busy) return;
@@ -1524,6 +1650,8 @@ export class ExploreScene implements Scene, StoryHost {
     }
     if (this.blockedByActor(nx, by)) nx = bx;
     if (this.blockedByActor(nx, ny)) ny = by;
+    if (Math.abs(nx - bx) < 0.01 && Math.abs(ny - by) < 0.01) this.shove(a.x, a.y, dt); else this.shoving = 0;
+    if (this.glide) return;
     const was = { x: this.player.x, y: this.player.y };
     if (this.map.file.world && Math.abs(nx - bx) < 0.01 && Math.abs(ny - by) < 0.01) this.bumpBorder(a.x, a.y);
     this.player.x = nx - BOX.ox; this.player.y = ny - BOX.oy;
@@ -1562,6 +1690,8 @@ export class ExploreScene implements Scene, StoryHost {
     // depth: things lower on screen draw in front
     const feetOf = (x: number, y: number): [number, number] => [x + BOX.ox + BOX.w / 2, y + BOX.oy + BOX.h];
     const depth: { o: Container; k: number }[] = [p.sprite, ...this.shown.map((n) => n.sprite), ...this.followers.map((f) => f.sprite)].map((o) => ({ o, k: o.y + o.height }));
+    this.winds.update(t, { x: -this.world.x / this.zoom, y: -this.world.y / this.zoom, w: this.game.width / this.zoom, h: this.game.height / this.zoom }); this.winds.carry(this.glide?.fly ? { x: p.x + BOX.ox + BOX.w / 2, y: p.y - 6 } : null, t);
+    this.floods.update(Math.max(0, Math.min(0.1, t - this.airAt)), t);
     if (this.painted?.ready) {
       const dt = Math.max(0, Math.min(0.1, t - this.paintedAt)); this.paintedAt = t;
       this.painted.update(dt, t);
@@ -1600,8 +1730,9 @@ export class ExploreScene implements Scene, StoryHost {
     // a painting with an apron shows the land round the place: the camera may roam over it, never past it
     const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
-    const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, p.x + ap.x + 6 - vw / 2))) - ap.x;
-    const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, p.y + ap.y + 9 - vh / 2))) - ap.y;
+    const see = this.watch(p);
+    const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
+    const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
     this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
@@ -1654,6 +1785,8 @@ export class ExploreScene implements Scene, StoryHost {
     }
     // on the world map, name the nearest place within two tiles
     this.placeLabel.text = "";
+    const by = this.map.file.dark || this.map.file.states ? (this.free() && !this.glide && !this.rail ? this.facingActor()?.a : undefined) : undefined; // in an adventure place, whatever Lee can use says which button
+    if (by?.name) { this.placeLabel.text = `${keyFor("confirm")}: ${by.name}`; this.placeLabel.style.fontSize = 18; this.placeLabel.x = (by.x * TILE + 8 - Math.round(cx)) * this.zoom; this.placeLabel.y = Math.max(60, (by.y * TILE - 16 - Math.round(cy)) * this.zoom); }
     if (this.map.file.world) {
       const fx = p.x + 6, fy = p.y + 12;
       const near = (this.map.file.places ?? []).map((pl) => ({ pl, d: Math.hypot(pl.x * TILE + 8 - fx, pl.y * TILE + 8 - fy) })).filter((x) => x.d < TILE * 2.2).sort((a, b) => a.d - b.d)[0];

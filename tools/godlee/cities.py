@@ -39,9 +39,9 @@ import glob, importlib, json, math, os, random, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "..", "..", "data"); MAPS = os.path.join(DATA, "maps")
 LETTERS = {"~": "cloud", "-": "water", ",": "grass", ".": "path", ":": "cobble", "_": "plank", "b": "bridge", "s": "steps", "e": "exit", "d": "door", "H": "roof", "h": "wall", "S": "stonewall",
-           "c": "cliff", "R": "rock", "m": "flowers", "f": "fence", "p": "flag", "x": "crate", "T": "tree", "P": "pines", "L": "stall", "y": "hay", "F": "campfire", "%": "sand", "*": "snow", "i": "ice", "o": "cavefloor", "G": "gate", "O": "boiler"}
+           "c": "cliff", "R": "rock", "m": "flowers", "f": "fence", "p": "flag", "x": "crate", "T": "tree", "P": "pines", "L": "stall", "y": "hay", "F": "campfire", "%": "sand", "*": "snow", "i": "ice", "o": "cavefloor", "G": "gate", "O": "boiler", "w": "wetfloor"}
 KIND = {v: k for k, v in LETTERS.items()}
-WALK = {"grass", "path", "cobble", "plank", "bridge", "steps", "exit", "door", "flowers", "flag", "sand", "snow", "cavefloor"}  # src/world/map.ts: not solid
+WALK = {"grass", "path", "cobble", "plank", "bridge", "steps", "exit", "door", "flowers", "flag", "sand", "snow", "cavefloor", "wetfloor"}  # src/world/map.ts: not solid
 
 
 class District:
@@ -380,5 +380,5 @@ def pack_rooms(name, per=7):
 
 if __name__ == "__main__" and sys.argv[1:2] == ["rooms"]: [pack_rooms(n) for n in sys.argv[2:]]
 if __name__ == "__main__" and sys.argv[1:2] == ["people"]:
-    import cityart
-    for name in sys.argv[2:]: folk = importlib.import_module("city_" + name).FOLK; cityart.people(folk, name, tall=330); print(name, len(folk), "figures")
+    import cityart, advart  # noqa: F401  (advart draws the adventure places' creatures)
+    for name in sys.argv[2:]: folk = importlib.import_module(next(p for p in ("city_", "adv_") if os.path.exists(os.path.join(HERE, p + name + ".py"))) + name).FOLK; cityart.people(folk, name, tall=330); print(name, len(folk), "figures")

@@ -1,0 +1,155 @@
+{
+ "id": "gl-gg-shore",
+ "name": "Rock-Pool Shore",
+ "music": "town",
+ "legend": {
+  "%": "sand",
+  "-": "water",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "w": "wetfloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRwwwwwwwRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR%%%%RRwwwwwwwRRR%%%%RRRRRRRR",
+  "RRRRRR%%%%%%%RR%%%%%%%%%wwwwwwwR%%%%ee%%%eeRRR",
+  "R%%%%%%%%%%%%%%%%LLL%%%%www%%%w%%%%%%%%%%%%%RR",
+  "R%%%%%%%%%%%%%%LLL%%%%%%www%%%w%%%%%%%%%%%%%RR",
+  "R%%%LL%%%%%%L%%%%%%%%%%%www%%%w%%%%%%%%%%%%%RR",
+  "R%%%%%%%%%%%%%%%%%%%%%%%wwwwwww%%%%%%%%%%LL%RR",
+  "e%%%%%%%%%%%%%%%%%%%%L%%wwwwwww%%L%%%%%%%%%%RR",
+  "e%%%%%%%%%%%%%%%%%%%%%%%wwwwwww%%%%%%%%%%%%LRR",
+  "e%%%%%%%%%%%%%%LL%%%%%%%wwwwwww%%%%L%%%%%%%%RR",
+  "%%%%%%%%LL%%%%%%%%%%%%%%wwwwwww%%%%%%%LL%%%%RR",
+  "%%%L%%%%%%%%%%%%%%L%%%%%wwwwwww%%%%%%%%%%%%%RR",
+  "%%%%%%%%%LLL%%%%%%%%%%%%wwwwwww%%%%%%%LLL%%%RR",
+  "----------------------------------------------",
+  "-----------------------------------------R----",
+  "-----------RR---------------------------------",
+  "------------R--------------------RR-----------",
+  "----------------------------------R-----------",
+  "----------------------------------------------",
+  "----------------------------------------------"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 12
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     24,
+     4,
+     30,
+     6
+    ],
+    [
+     24,
+     7,
+     26,
+     16
+    ],
+    [
+     30,
+     7,
+     30,
+     16
+    ],
+    [
+     27,
+     10,
+     29,
+     16
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "below": {
+     "gg.tide": 2
+    }
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     27,
+     7,
+     29,
+     9
+    ]
+   ]
+  },
+  {
+   "when": {
+    "atLeast": {
+     "gg.tide": 2
+    }
+   },
+   "kind": "plank",
+   "at": [
+    [
+     24,
+     8,
+     26,
+     8
+    ]
+   ]
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "quest.gurgle.1",
+    "not": "gurgle.done",
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
+   "text": "The gully is full. Turn the wheel to let the sea out.",
+   "at": [
+    21,
+    11
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.gurgle.1",
+    "not": "gurgle.done"
+   },
+   "text": "The gully is empty! Walk across the bottom and into the cave.",
+   "at": [
+    37,
+    7
+   ]
+  },
+  {
+   "when": {
+    "flag": "glStar",
+    "not": "quest.gurgle.1"
+   },
+   "text": "Somebody is calling from the rocks. Talk to the girl in the yellow jumper.",
+   "at": [
+    6,
+    12
+   ]
+  }
+ ]
+}

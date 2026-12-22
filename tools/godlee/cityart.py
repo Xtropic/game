@@ -805,8 +805,9 @@ def people(figs, name="folk", tall=None):
     """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
     and lists them in public-godlee/painted/index.json (and their legs in rig.json).
     figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
-    drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
-    keeps a picture of their own for the join card and the battle line)}.
+    drawn here, crop=only the top share of it, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    keeps a picture of their own for the join card and the battle line; or for something drawn here, how it stands there:
+    battle=dict(rig="beast", h=26, left=True))}.
     new=True: dressed by dress() instead, which finds their skin by their own face and has hats, hair colours and beards.
     tall: nobody's picture is taller than this (a grown-up is about 220 pixels high on a television)."""
     P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; D = f"{P}/{pe['dir']}"; rp = D + pe["rig"]; rig = json.load(open(rp)); pics = {}
@@ -830,11 +831,12 @@ def people(figs, name="folk", tall=None):
             if o.get("tint"):  # grey clothes have no colour to turn: dye them
                 g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
+        if o.get("crop"): im = im.crop((0, 0, im.width, int(im.height * o["crop"])))
         if "h" in o: entry["h"] = o["h"]
         if o.get("still"): entry["still"] = True
         if o.get("battle"):  # a recruit fights in the same clothes
             bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); im.save(D + f, quality=88, method=4); im.save(f"{bf}/{f}", quality=88, method=4)
-            bi[look] = {**bi.get(o["of"], {"rig": "person", "h": 54}), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
+            bi[look] = {**(o["battle"] if isinstance(o["battle"], dict) else bi.get(o.get("of"), {"rig": "person", "h": 54})), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
             if legs: rig[f] = legs
         else:
             if tall and im.height > tall: im, legs = _shorter(im, legs, tall)

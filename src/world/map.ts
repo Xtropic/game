@@ -1,12 +1,16 @@
 // Map data: authored as rows of characters with a legend, so maps are readable and diffable as text.
+import type { Aim, MapLight, MapState } from "./adventure";
+import type { MapWind } from "./wind";
+
 export const TILE = 16; // pixels per tile in the 320 x 180 world
 export const BOX = { w: 10, h: 6, ox: 1, oy: 11 }; // player's collision box at the feet, relative to the sprite's top-left
 
 /** Whether anyone (at tile x, y) stops the player's feet moving from one spot to another. Notes on the ground don't, nor
  *  does anyone he is already standing in: without that, arriving on top of somebody would trap him for good. */
-export function blockedBy(people: { x: number; y: number; pickup?: boolean }[], x: number, y: number, fromX: number, fromY: number): boolean {
+export function blockedBy(people: { x: number; y: number; pickup?: boolean; push?: unknown }[], x: number, y: number, fromX: number, fromY: number): boolean {
   return people.some((a) => {
     if (a.pickup) return false;
+    if (a.push) return x < a.x * TILE + 15 && x + BOX.w > a.x * TILE + 1 && y < a.y * TILE + 15 && y + BOX.h > a.y * TILE + 1; // a crate fills its tile, so he can't brush past it
     const ax = a.x * TILE + 2 + BOX.ox, ay = a.y * TILE - 2 + BOX.oy, on = (px: number, py: number): boolean => px < ax + BOX.w && px + BOX.w > ax && py < ay + BOX.h && py + BOX.h > ay;
     return on(x, y) && !on(fromX, fromY);
   });
@@ -51,6 +55,8 @@ export interface MapFile {
   regions?: { legend: Record<string, string>; rows: string[] };
   places?: Place[];
   ways?: Way[];
+  /** An adventure place (src/world/adventure.ts): tiles that change, lamps, how dark it is and how far Lee's own lamp reaches, and what he's trying to do here. */
+  states?: MapState[]; winds?: MapWind[]; /** slippery ground (ice, wet leaves): Lee goes on sliding until something stops him or it ends */ slippery?: [number, number, number, number][]; lights?: MapLight[]; dark?: { alpha: number; lamp: number }; aims?: Aim[]; /** flags cleared each time Lee comes in (fallen planks) */ resets?: string[];
 }
 
 export const TILE_DEFS: Record<TileKind, TileDef> = {
@@ -132,6 +138,7 @@ export class WorldMap {
   readonly width: number;
   readonly height: number;
   private kinds: TileKind[];
+  private base: TileKind[];
   /** Solid kinds the story has opened (the lower gate, once the night run starts). */
   readonly open = new Set<TileKind>();
   /** Extra solid tiles decided by the story (shut ways on the world map). */
@@ -144,6 +151,7 @@ export class WorldMap {
     this.height = file.rows.length;
     this.width = file.rows[0].length;
     this.kinds = file.rows.flatMap((r) => [...r].map((ch) => file.legend[ch]));
+    this.base = this.kinds;
     if (file.regions) this.regionIds = file.regions.rows.flatMap((r) => [...r].map((ch) => file.regions!.legend[ch] ?? null));
   }
 
@@ -158,6 +166,15 @@ export class WorldMap {
   kindAt(tx: number, ty: number): TileKind | null {
     if (tx < 0 || ty < 0 || tx >= this.width || ty >= this.height) return null;
     return this.kinds[ty * this.width + tx];
+  }
+
+  /** What a tile is before anything changes it. */
+  baseAt(tx: number, ty: number): TileKind | null { return tx < 0 || ty < 0 || tx >= this.width || ty >= this.height ? null : this.base[ty * this.width + tx]; }
+  /** Lays an adventure place's changes over the map as drawn: later ones win. */
+  apply(on: MapState[]): void {
+    if (!on.length) { this.kinds = this.base; return; }
+    this.kinds = [...this.base];
+    for (const s of on) for (const [x0, y0, x1, y1] of s.at) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) this.kinds[y * this.width + x] = s.kind;
   }
 
   /** Off-map counts as solid so nothing can walk out of the world. */

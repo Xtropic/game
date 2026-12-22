@@ -6,9 +6,10 @@
 //   - painted cut-out figures for whoever has one (Lee, Charlee, some townsfolk): a puppet whose legs walk.
 // Positions in the index are in "painting space" (the painting's own layout size, e.g. 1152 x 768); fronts and
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
+import type { Cond } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
-interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number }
+interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string | SheetFront[]; foliage?: string;
@@ -22,6 +23,7 @@ export interface PaintedDef {
   apron?: number;
   /** false: under the ground, where no cloud can throw a shadow. */
   sky?: boolean;
+  /** Under the ground: no cloud shadows drift over it. */ cave?: boolean;
   sea?: number; foamY?: number; well?: [number, number]; flags?: [number, number][];
   chimneys?: [number, number][]; flowers?: [number, number][];
   /** Festival dressing (Lantern Night): strings of paper lanterns between these points, and a crowd. */
@@ -242,7 +244,7 @@ export class PaintedPlace {
     }
     if (sheet) for (const f of d.fronts as SheetFront[]) {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
-      this.depth.push({ view: s, feet: f.base * wy });
+      this.depth.push({ view: s, feet: f.base * wy }); if (f.when) this.some.push({ view: s, when: f.when });
     }
     // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
     if (d.sea) {
@@ -319,6 +321,10 @@ export class PaintedPlace {
   private builds: { flag: string; view: Sprite }[] = [];
   /** Shows the buildings whose flags are set. */
   setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = has(b.flag); }
+
+  private some: { view: Sprite; when: Cond }[] = [];
+  /** Shows the things that are only there some of the time. */
+  setSome(ok: (c: Cond) => boolean): void { for (const s of this.some) s.view.visible = ok(s.when); }
 
   private wellSprite: Sprite | null = null;
   /** God Lee: after Lee's Burst the old well lies broken (a prop takes its place) until it is rebuilt. */

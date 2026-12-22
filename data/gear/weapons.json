@@ -1506,6 +1506,15 @@
     "finesse": 2
    },
    "note": "Ting, ting, ting. It means: somebody's coming, and they're in a hurry. Put the kettle on."
+  },
+  "gl-tidecog": {
+   "slot": "charm",
+   "name": "Moon cog",
+   "mods": {
+    "wits": 2,
+    "nerve": 1
+   },
+   "note": "A little brass wheel from the tide clock. It turns once every 12 hours and 25 minutes: the time from one high tide to the next."
   }
  }
 }

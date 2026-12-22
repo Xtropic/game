@@ -2,7 +2,7 @@
  "families": {
   "reedcat": {
    "name": "Thornpups",
-   "lore": "Small hunters with a ruff of fur that bristles up when they're cross. Haloria's oldest story says the first thornpup slept in a rose bush to keep warm, and woke up prickly. Raised kindly, they're as soft as kittens and follow their friends everywhere.",
+   "lore": "Small hunters with a coat of soft spines that stand up when they're cross. Haloria's oldest story says the first thornpup slept in a rose bush to keep warm, and woke up prickly. Raised kindly, they're as soft as kittens and follow their friends everywhere.",
    "real": "Real cats and foxes can swivel each ear on its own, so they can listen in two directions at once."
   },
   "wadeskin": {
@@ -149,7 +149,7 @@
   "highstrider": "A long-legged swinger with a gripping tail; it strides the forest floor and leaps to the canopy. Bred from a strider and a root loper.",
   "tiderunner": "A long-legged runner with webbed feet; it races across tidal flats and shallow lakes. Bred from a strider and a pond hopper.",
   "swamp-swinger": "A long-armed swimmer of flooded forests; it swings from vines and plunges into the water. Bred from a root loper and a pond hopper.",
-  "sx-glimmerpaw": "A thornpup with a coat the soft lilac of a clear winter night, whose ruff glitters like frost. Only two thornpups that love Lee completely can have one.",
+  "sx-glimmerpaw": "A thornpup with a coat the soft lilac of a clear winter night, whose spines glitter like frost. Only two thornpups that love Lee completely can have one.",
   "sx-thunderpuff": "A storm-blue puffwing that booms like a thunderclap when it takes off. Born to bold parents, it is never afraid of a storm.",
   "sx-goldclick": "A click beetle with a shell that shines like polished gold. Miners say it only hatches to parents who worked as hard as they could.",
   "sx-prismhopper": "A pale sea-green pond hopper that shimmers like the inside of a shell. It is said to appear only once Lee's own light has grown bright.",
@@ -222,25 +222,19 @@
  "where": {
   "reedcat": [
    "Puddlebrook",
-   "Greyford Orchards",
-   "The Haggle"
+   "Greyford Orchards"
   ],
   "fen-wadeskin": [
    "Puddlebrook",
-   "Brookside",
-   "Duckpaddle Wharf"
+   "Brookside"
   ],
   "market-reedcat": [
    "Brookside",
-   "Greyford Orchards",
-   "Pipe Alley and the Steam Market",
-   "The Haggle",
-   "Duckpaddle Wharf"
+   "Greyford Orchards"
   ],
   "mistwing": [
    "Cloudspire",
    "The Kite Meadow",
-   "The Cliff Terraces",
    "The Market Steps"
   ],
   "terrace-doe": [
@@ -258,68 +252,45 @@
   ],
   "coal-delver": [
    "Clanghammer",
-   "The Lower Works",
-   "The Hammer Yards",
-   "The Cliff Terraces"
+   "The Lower Works"
   ],
   "clay-delver": [
    "Clanghammer",
-   "The Lower Works",
-   "Pipe Alley and the Steam Market",
-   "The Old Workings"
+   "The Lower Works"
   ],
   "reef-brineback": [
    "Tidewhistle",
-   "The Mangrove Walk",
-   "The Stilt Rows",
-   "The Ridge"
+   "The Mangrove Walk"
   ],
   "tide-wadeskin": [
    "Tidewhistle",
    "The Mangrove Walk",
-   "The Stilt Rows",
-   "The Ridge"
+   "The Glimmer Grotto"
   ],
   "sootwing": [
    "Emberglen",
-   "The Black Sand Beach",
-   "Ashfell Ledges",
-   "Steamrift Pools"
+   "The Black Sand Beach"
   ],
   "cinder-hearthling": [
    "Emberglen",
-   "The Black Sand Beach",
-   "Ashfell Ledges",
-   "Steamrift Pools"
+   "The Black Sand Beach"
   ],
   "dune-strider": [
    "Sunmarch",
-   "The Garden of Four Streams",
-   "The Grand Bazaar",
-   "The Lanes of the Wind Towers",
-   "The Observatory Quarter",
-   "The Caravan Gate"
+   "The Garden of Four Streams"
   ],
   "sand-brineback": [
    "Sunmarch",
-   "The Garden of Four Streams",
-   "The Grand Bazaar",
-   "The Lanes of the Wind Towers",
-   "The Observatory Quarter",
-   "The Caravan Gate"
+   "The Garden of Four Streams"
   ],
   "snow-strider": [
-   "Frostmoor",
-   "The Winter Market",
-   "The Ring Camp"
+   "Frostmoor"
   ],
   "fog-reedcat": [
-   "Frostmoor",
-   "The Winter Market"
+   "Frostmoor"
   ],
   "plateau-ironback": [
-   "The Frozen Lake",
-   "The Ring Camp"
+   "The Frozen Lake"
   ],
   "cliff-bellower": [
    "The Frozen Lake"
@@ -330,9 +301,8 @@
   "spire-loper": [
    "Underroot"
   ],
-  "glass-delver": [
-   "The Hammer Yards",
-   "The Old Workings"
+  "dock-brineback": [
+   "The Glimmer Grotto"
   ]
  },
  "secrets": [
@@ -349,7 +319,7 @@
    ],
    "chance": 0.12,
    "coat": "#e8d8ff",
-   "lore": "A thornpup with a coat the soft lilac of a clear winter night, whose ruff glitters like frost. Only two thornpups that love Lee completely can have one.",
+   "lore": "A thornpup with a coat the soft lilac of a clear winter night, whose spines glitter like frost. Only two thornpups that love Lee completely can have one.",
    "hint": "Two thornpups who trust Lee with all their hearts..."
   },
   {

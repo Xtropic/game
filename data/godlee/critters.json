@@ -103,5 +103,10 @@
   "name": "Root loper",
   "look": "gl-treeloper",
   "family": "treeloper"
+ },
+ "dock-brineback": {
+  "name": "Lamp crab",
+  "look": "gl-lampcrab",
+  "family": "brineback"
  }
 }

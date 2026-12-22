@@ -1,0 +1,96 @@
+{
+ "id": "gurgle",
+ "name": "The Gurgles",
+ "land": "puddlebrook",
+ "maps": [
+  "gl-gg-shore",
+  "gl-gg-gullet",
+  "gl-gg-lake",
+  "gl-gg-grotto",
+  "gl-gg-store",
+  "gl-gg-clock"
+ ],
+ "rooms": [],
+ "hats": [
+  {
+   "id": "souwester",
+   "name": "A yellow knitted sou'wester",
+   "from": "The Gurgles, behind loose stones in the Gullet"
+  },
+  {
+   "id": "suds",
+   "name": "Nettie Suds' smuggling hat (smells of lavender)",
+   "from": "The Gurgles, across the rotten planks"
+  }
+ ],
+ "quests": [
+  {
+   "id": "gurgle",
+   "name": "Button in the Gurgles",
+   "giver": "gurgle-pearl",
+   "steps": [
+    "Cross the gully on the Rock-Pool Shore, east of the harbour, and go into the cave.",
+    "Find a way up through the Gullet.",
+    "Get the little boat across the Sleeping Lake.",
+    "Light the Moon lamps in the Glimmer Grotto.",
+    "Take the brass Moon up through the Soap Store.",
+    "Set the Tide Clock going and see to Old Clonk.",
+    "Get out with the treasure!"
+   ]
+  }
+ ],
+ "finds": [
+  "found.gurgle.raftbox",
+  "found.gurgle.gullybed",
+  "hat.souwester",
+  "found.gurgle.raftbed",
+  "found.gurgle.sumpjar",
+  "found.gurgle.lakebed1",
+  "found.gurgle.lakebed2",
+  "found.gurgle.grottobed",
+  "hat.suds",
+  "found.gurgle.sudsbox",
+  "found.gurgle.shelf"
+ ],
+ "people": [
+  "gurgle-pearl",
+  "gurgle-sealmum",
+  "gurgle-button2",
+  "gurgle-stuck",
+  "gurgle-prof1",
+  "gurgle-crab0",
+  "gurgle-crab1",
+  "gurgle-crab2",
+  "gurgle-bat0",
+  "gurgle-bat1",
+  "gurgle-bat2",
+  "gurgle-prof2",
+  "gurgle-prof3",
+  "gurgle-wick",
+  "gurgle-prof4",
+  "gurgle-clonk",
+  "gurgle-clonk2",
+  "gurgle-pup",
+  "gurgle-prof5",
+  "gurgle-prof6"
+ ],
+ "from": [
+  "gl-harbour"
+ ],
+ "music": "gl-mystery",
+ "goal": "gurgle.done",
+ "level": "gg.tide",
+ "quiet": [
+  "gurgle.wick",
+  "gurgle.wickwaits",
+  "gurgle.turned",
+  "gurgle.sent"
+ ],
+ "apart": [
+  "gurgle-pup"
+ ],
+ "first": {
+  "stage": "g8",
+  "glStar": true
+ }
+}
