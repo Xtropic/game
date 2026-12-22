@@ -777,7 +777,7 @@ def under(im, raw, city, A, PX, rock, cloud=None):
         m = np.asarray(Image.fromarray(np.pad(big, A, mode="edge").astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
         rk = blur(m, PX * .12) + wob * .05 > .5; up = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)
         for y in range(H - 1, -1, -1): run = np.where(rk[y], run + 1, 0); up[y] = run
-        tall = city["rise"] * PX * (1 + wob * .16); face = (up > 0) & (up < tall); t = np.clip(up / tall, 0, 1)[..., None]
+        tall = city["rise"] * PX * (1 + wob * city.get("crag", .16)); face = (up > 0) & (up < tall); t = np.clip(up / tall, 0, 1)[..., None]
         streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 2)), (PX / 16, 1.3)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std() * 11
         wall = np.array(city.get("wallcolour", [118, 104, 94])) * (.55 + .55 * t) + (streak + np.sin(up / PX * 7 + wob * 2) * 6)[..., None]; lip = np.exp(-np.abs(tall - up) / (PX * .05))[..., None] * (rk[..., None])
         a = np.where(face[..., None], a * .25 + wall * .75, a) + lip * 38; near = ndi.distance_transform_edt(~rk) / PX; a *= np.where(rk, 1, 1 - .42 * np.exp(-near * 3.2))[..., None]

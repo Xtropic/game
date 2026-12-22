@@ -503,6 +503,39 @@ def crater(im, d, k, lit="1"):  # where a piece of star came down: scorched eart
     c = (255, 220, 104) if lit == "1" else (140, 142, 150); p([(1.7 + math.sin(i * .628) * q * .34, 1.0 - math.cos(i * .628) * q * .32) for i in range(10) for q in [1 if i % 2 == 0 else .5]], c, .82, 1.25, 3)
 
 
+@thing(2, 8)
+def runner(im, d, k, col="4a3a78"):  # a long carpet up to somebody important
+    b, o, p = pen(im, k); c = rgbof(col); b(.1, .06, 1.9, 7.94, c, .02, .86, 1.08); q = ImageDraw.Draw(im); gold = (196, 176, 132)
+    for m, w in ((.2, 6), (.3, 3)): q.rectangle((m * k, m * k * .8, (2 - m) * k, (8 - m * .8) * k), outline=gold, width=w)
+    for i in range(7): y = 1 + i; q.polygon([(1 * k, (y - .22) * k), (1.2 * k, y * k), (1 * k, (y + .22) * k), (.8 * k, y * k)], fill=A.dim3(c, .6), outline=gold, width=3)
+
+
+@thing(19, 12)
+def icelake(im, d, k, _="1"):  # a whole lake frozen over: snow banked round it, cracks and skate marks in the ice
+    r = np.random.default_rng(8); ring = lambda q: [((9.5 + (8.6 * q) * math.cos(t) * (1 + .05 * math.sin(3 * t + 1) + .03 * math.sin(5 * t))) * k, (6 + (5.5 * q) * math.sin(t) * (1 + .06 * math.sin(2 * t + 2) + .03 * math.sin(7 * t))) * k) for t in np.linspace(0, 6.283, 90)]
+    soft = Image.new("RGBA", im.size, (150, 176, 204, 0)); ImageDraw.Draw(soft).polygon(ring(1.03), fill=(150, 176, 204, 190)); im.alpha_composite(soft.filter(ImageFilter.GaussianBlur(k * .1)))
+    n = lambda s: np.asarray(Image.fromarray(r.standard_normal((max(2, im.height // s), max(2, im.width // s))).astype(np.float32)).resize(im.size, Image.BICUBIC)); t = np.clip(n(int(k * 1.6)) * .25 + n(int(k * .5)) * .1, -1, 1)[..., None]
+    ice = np.array([196, 222, 234]) + t * np.array([26, 18, 12]); a = Image.fromarray(np.clip(ice, 0, 255).astype(np.uint8)).convert("RGBA"); m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon(ring(.985), fill=255); m = m.filter(ImageFilter.GaussianBlur(k * .03)); L = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(L)
+    for i in range(26):  # cracks that fork
+        x, y, h = r.uniform(3, 16) * k, r.uniform(2, 10) * k, r.uniform(0, 6.28)
+        for j in range(int(r.integers(3, 8))): X, Y = x + math.cos(h) * k * .5, y + math.sin(h) * k * .32; q.line((x, y, X, Y), fill=(236, 248, 252, 200), width=max(2, int(k * .025))); q.line((x, y + k * .03, X, Y + k * .03), fill=(120, 164, 190, 110), width=max(1, int(k * .015))); x, y = X, Y; h += r.uniform(-.8, .8)
+    for i in range(9): x, y, w = r.uniform(4, 14), r.uniform(2.5, 9), r.uniform(1.2, 2.6); q.arc((x * k, y * k, (x + w) * k, (y + w * .6) * k), int(r.integers(0, 180)), int(r.integers(200, 330)), fill=(240, 250, 253, 150), width=max(2, int(k * .03)))
+    a.alpha_composite(L); im.paste(a, (0, 0), Image.fromarray((np.asarray(m) * (np.asarray(m) > 0)).astype(np.uint8)))
+
+
+@thing(3.8, 5)
+def seaarch(im, d, k, _="1"):  # two legs of rock with the sky between them: he walks through underneath
+    r = np.random.default_rng(2); C = (150, 134, 114)
+    out = [(.06, 4.9), (.0, 3.4), (.2, 2.0), (.5, 1.0), (1.1, .4), (1.9, .12), (2.8, .3), (3.4, .9), (3.7, 2.1), (3.78, 3.5), (3.72, 4.9), (2.66, 4.9), (2.62, 3.6), (2.5, 2.5), (2.2, 1.9), (1.8, 1.8), (1.4, 2.1), (1.2, 2.9), (1.16, 4.9)]
+    shade(im, (0, 0, 3.8 * k, 5 * k), C, lambda m: m.polygon([(x * k, y * k) for x, y in out], fill=255), .5, 1.25, 5); m = im.getchannel("A"); L = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(L)
+    for i in range(12): y = .35 + i * .4; q.line([(x * k, (y + .16 * math.sin(x * 2.2 + i) + r.uniform(-.03, .03)) * k) for x in np.linspace(0, 3.8, 24)], fill=(84, 70, 60, 150), width=int(k * .035)); q.line([(x * k, (y + .05 + .16 * math.sin(x * 2.2 + i)) * k) for x in np.linspace(0, 3.8, 24)], fill=(206, 190, 164, 110), width=int(k * .03))
+    for x, y in ((.7, .85), (1.5, .3), (2.4, .22), (3.1, .7)): q.ellipse(((x - .3) * k, (y - .1) * k, (x + .3) * k, (y + .12) * k), fill=(112, 150, 72, 255))
+    im.paste(Image.alpha_composite(im, L), (0, 0), m)
+
+
+OURS = {n: v for n, v in A.MADE.items() if getattr(v[2], "__module__", "") == __name__}
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:] == ["--props"]:  # the story's own things, for the actors who are things
