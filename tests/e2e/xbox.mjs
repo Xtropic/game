@@ -68,7 +68,7 @@ try {
   await g.reload(); await g.btn(DOWN); await g.btn(A); await g.shot("newgame"); await g.btn(A); await g.btn(A); await g.wait(1500); await g.ready(); await g.settle();
   check((await g.ex()).stage === "g1" && (await coin(g)) === 0, "New Game starts afresh");
   check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "old")), "...and the old game is kept");
-  await g.f.evaluate(() => window.__lull.menu()); await g.f.evaluate(() => window.__lull.scene().menu.host.load("old")); await g.wait(2500); await g.ready(); await play(g); check((await coin(g)) === 42, "...and loads again from Menu > Save (and isn't saved over on the way out)");
+  await g.f.evaluate(() => window.__lull.menu()); await g.f.evaluate(() => window.__lull.scene().menu.host.load("old")); await g.wait(2500); await g.ready(); check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "last" || s.slot === "old")), "the game a load replaced is kept"); await play(g); check((await coin(g)) === 42, "...and loads again from Menu > Save (and isn't saved over on the way out)");
 
   // ---------------------------------------------------------------- the pad
   await g.f.evaluate(() => { window.__lull.goto("gl-puddlebrook", 11, 9); }); await g.settle();
@@ -79,7 +79,11 @@ try {
   await axes([0, 0, 0, 0]); await g.f.evaluate(() => { window.__gone = false; }); await g.wait(500); check(/gone to sleep/.test(await g.says()), "...until a button is pressed"); const menuOpen = () => g.f.evaluate(() => window.__lull.scene().menu.open);
   await g.btn(B); check(!/gone to sleep/.test(await g.says()) && !(await menuOpen()), "...and that press only wakes it");
   // worn sticks
-  await axes([0, 0, 0.4, 0]); await g.wait(7500); await g.btn(MENU); await g.btn(DOWN); const focus = () => g.f.evaluate(() => window.__lull.scene().menu.open); check(await focus(), "a worn right stick doesn't turn every A into a click"); await g.btn(B); await g.btn(B); await axes([0.55, 0, 0, 0]); await g.wait(3500); const p1 = await at(); await g.wait(400); check((await at()) === p1, "a worn left stick stops walking Lee about"); await axes([0, 0, 0, 0]); await g.wait(3000);
+  await axes([0, 0, 0.4, 0]); await g.wait(7500); await g.btn(MENU); await g.btn(DOWN); const focus = () => g.f.evaluate(() => window.__lull.scene().menu.open); check(await focus(), "a worn right stick doesn't turn every A into a click"); await g.btn(B); await g.btn(B); 
+  // a gentle push held still isn't a worn stick: he keeps on, and doesn't walk back when it's let go
+  const x = () => g.f.evaluate(() => window.__lull.explore().x); await axes([0, 0, 0, 0]); await g.wait(500); const x0 = await x(); await axes([-0.55, 0, 0, 0]); await g.wait(3500); await axes([0, 0, 0, 0]); await g.wait(400); const x1 = await x(); await g.wait(2500); check((await x()) <= x1 && x1 <= x0, "a gentle push isn't taken for a worn stick");
+  // worn from the moment it's switched on
+  await axes([0.55, 0, 0, 0]); await g.f.evaluate(() => { window.__gone = true; }); await g.wait(600); await g.f.evaluate(() => { window.__gone = false; }); await g.wait(300); await g.btn(A); await g.wait(3500); const p1 = await at(); await g.wait(400); check((await at()) === p1, "a worn left stick stops walking Lee about"); await axes([0, 0, 0, 0]); await g.wait(3000);
   if (await menuOpen()) await g.btn(B);
   // B is also the browser's Back: many in a row, none leaves the game
   const url = g.page.url(); for (let i = 0; i < 12; i++) { await g.page.goBack({ timeout: 1500 }).catch(() => undefined); await g.wait(250); }

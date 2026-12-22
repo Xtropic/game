@@ -34,6 +34,7 @@ async function boot(): Promise<void> {
   document.title = TITLE; skinAllText(); applyEditionLooks();
   device.attach(window);
   const vault = await Vault.open(SAVE_PREFIX, !TESTING);
+  if (!TESTING) settings.copy(vault);
   const game = new Game(vault);
   await game.init(document.getElementById("game")!);
   await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt(), GODLEE ? loadPaintedIndex().then(() => preloadRecruitFaces()) : Promise.resolve()]);
@@ -47,6 +48,7 @@ async function boot(): Promise<void> {
   try { game.scenes.replace(scene); }
   catch (e) { if (!home) throw e; console.error(e); scene = new ExploreScene(STORY, MAPS, home); game.scenes.replace(scene); }
   // God Lee opens on a title screen: Continue, or New Game (which clears the autosave and starts from the shed)
+  document.getElementById("loading")?.remove();
   const skip = note.take("godlee.skipTitle");
   if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(going, () => {}, () => { game.leaving = true; game.saves.shelve(); note.put("godlee.skipTitle", "1"); void game.saves.settled().then(() => location.reload()); }));
   // phones and tablets: tilt (or a stick) to walk, A/B/Sing/Run buttons
