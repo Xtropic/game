@@ -101,6 +101,16 @@ try {
   await g.wait(1000); const lose = await g.f.evaluate(async () => { const gl = window.__lull.game.app.renderer.gl, x = gl.getExtension("WEBGL_lose_context"); if (!x) return false; x.loseContext(); await new Promise((r) => setTimeout(r, 800)); x.restoreContext(); return true; });
   if (lose) { await g.wait(4000); const pic = (await g.shot("graphics-back")).toString("base64");
     const black = await g.f.evaluate(async (b) => { const m = await createImageBitmap(await (await fetch(`data:image/png;base64,${b}`)).blob()), c = new OffscreenCanvas(m.width, m.height).getContext("2d"); c.drawImage(m, 0, 0); const d = c.getImageData(0, 0, m.width, m.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (!d[i] && !d[i + 1] && !d[i + 2]) n++; return n / (d.length / 4); }, pic); check(black < 0.01, `no black squares where pictures were (${(black * 100).toFixed(1)}% black)`); check(await g.f.evaluate(() => !window.__lull.game.app.renderer.gl.isContextLost()), "the picture comes back after the graphics are lost (see xbox-graphics-back.png)"); }
+  // the page opened twice: the tab left behind never writes over the newer one
+  const quiet = (f) => f.waitForFunction(() => window.__lull?.explore, null, { timeout: 120000 });
+  await g.f.evaluate(() => { window.__lull.game.coin = 60; dispatchEvent(new Event("pagehide")); }); const p2 = await g.ctx.newPage(); await p2.goto(`${base}/?title`); await quiet(p2); await p2.waitForTimeout(500);
+  await p2.evaluate(() => { const l = window.__lull; while (l.game.scenes.all.length > 1) l.game.scenes.pop(); l.game.coin = 300; l.scene().save("auto"); }); await p2.waitForTimeout(500);
+  await g.f.evaluate(() => { window.__lull.game.coin = 61; window.__lull.scene().save("auto"); }).catch(() => undefined); await g.wait(1500); await g.ready(); check((await stored(g)) === 300, "an old tab doesn't save over a newer one"); await p2.close(); await play(g); check((await coin(g)) === 300, "...it starts again from the newer save");
+  // closing the game in the talk after a won fight: the scene starts again, and the fight doesn't
+  await g.f.evaluate(async () => { const l = window.__lull, s = l.scene(); l.settings.set("tutorials", false); l.settings.set("autoBattle", true); s.save("auto"); s.runner.run([{ battle: "gl-clash1", win: [{ say: "", text: "Beaten." }, { say: "", text: "Beaten, truly." }] }]); await new Promise((r) => setTimeout(r, 1500)); const b = l.battle(); for (const u of b.s.units) if (u.side === "foe") u.hp = 1; });
+  for (let i = 0; i < 120 && (await g.top()) !== "explore"; i++) await g.btn(A, 250);
+  await g.reload(); await play(g); check(await g.f.evaluate(() => !!window.__lull.game.flags["beaten.gl-clash1"]), "a fight won part-way through a scene is kept when the game is closed in the talk after it");
+  await g.f.evaluate(() => { window.__lull.scene().runner.run([{ battle: "gl-clash1", win: [{ say: "", text: "Beaten." }] }]); }); await g.wait(1200); check((await g.top()) === "explore" && (await g.ex()).dialog, "...and isn't fought again"); await g.settle();
   check(!g.errs.length, `no page errors ${g.errs.join(" | ")}`); await g.ctx.close();
 
   // ---------------------------------------------------------------- a frame that may keep nothing at all
