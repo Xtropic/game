@@ -1,0 +1,39 @@
+{
+ "id": "gl-in-cloudspire-looms",
+ "name": "The Great Loom Hall",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#kkk_k_kkk#",
+  "#_________#",
+  "#_ss___ss_#",
+  "#_________#",
+  "#_ss___ss_#",
+  "#_________#",
+  "#m_______m#",
+  "#_________#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 8
+  }
+ ]
+}

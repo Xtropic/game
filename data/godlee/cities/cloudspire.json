@@ -1,0 +1,200 @@
+{
+ "id": "cloudspire",
+ "name": "Cloudspire",
+ "land": "cloudspire",
+ "maps": [
+  "gl-cs-market",
+  "gl-cs-weavers",
+  "gl-cs-heights",
+  "gl-cs-docks"
+ ],
+ "rooms": [
+  "gl-in-cloudspire-teahouse",
+  "gl-in-cloudspire-hats",
+  "gl-in-cloudspire-inn",
+  "gl-in-cloudspire-dumplings",
+  "gl-in-cloudspire-maps",
+  "gl-in-cloudspire-looms",
+  "gl-in-cloudspire-tailor",
+  "gl-in-cloudspire-toys",
+  "gl-in-cloudspire-cushions",
+  "gl-in-cloudspire-library",
+  "gl-in-cloudspire-greathall",
+  "gl-in-cloudspire-bell",
+  "gl-in-cloudspire-kitchen",
+  "gl-in-cloudspire-hermit",
+  "gl-in-cloudspire-boatshed",
+  "gl-in-cloudspire-harbour",
+  "gl-in-cloudspire-tinker",
+  "gl-in-cloudspire-cheese"
+ ],
+ "hats": [
+  {
+   "id": "cs-tea",
+   "name": "A striped tea cosy with a hole for the spout",
+   "from": "Cloudspire, the Market Steps, under the bunting"
+  },
+  {
+   "id": "cs-sock",
+   "name": "A very long sock, worn as a hat",
+   "from": "Cloudspire, the Weavers' Quarter, beside the wool store"
+  },
+  {
+   "id": "cs-fox",
+   "name": "Choden's best red hat (a little bit chewed)",
+   "from": "Cloudspire, the thief of hats"
+  }
+ ],
+ "quests": [
+  {
+   "id": "csthief",
+   "name": "The thief of hats",
+   "giver": "cloudspire-choden",
+   "steps": [
+    "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
+    "The monkey went over the roofs to the Weavers' Quarter. Look among the washing lines.",
+    "The monkey swung off to the Cloud Docks. Something's sitting by the cranes."
+   ]
+  },
+  {
+   "id": "csmap",
+   "name": "The map in three pieces",
+   "giver": "cloudspire-tsering",
+   "steps": [
+    "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
+    "Take the pieces to Tsering in the Folded Map (the market, middle step, on the right).",
+    "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
+   ]
+  },
+  {
+   "id": "csbell",
+   "name": "The ghost in the bell tower",
+   "giver": "cloudspire-dema",
+   "steps": [
+    "Look inside the bell tower (top right of Monastery Heights).",
+    "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).",
+    "Go back to the great bell and work it out."
+   ]
+  },
+  {
+   "id": "csyak",
+   "name": "Has anyone seen Dumpling?",
+   "giver": "cloudspire-pem",
+   "steps": [
+    "Ask Auntie Chimi at the tea stall if she's seen a yak.",
+    "Ask the washerwoman in the Weavers' Quarter.",
+    "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights."
+   ]
+  },
+  {
+   "id": "csparcel",
+   "name": "Three parcels and a bad knee",
+   "giver": "cloudspire-porter",
+   "steps": [
+    "Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
+   ]
+  },
+  {
+   "id": "csdye",
+   "name": "The missing green",
+   "giver": "cloudspire-dyer",
+   "steps": [
+    "Fetch bright petals from the garden on Monastery Heights.",
+    "Take the petals back to Master Phuntsho in the dye yard."
+   ]
+  }
+ ],
+ "finds": [
+  "found.cloudspire.teahouse",
+  "found.cloudspire.deck",
+  "found.cloudspire.granary",
+  "found.cloudspire.backlane",
+  "found.cloudspire.wall",
+  "hat.cs-tea",
+  "hat.cs-sock",
+  "found.cloudspire.behind",
+  "found.cloudspire.cornerjar",
+  "found.cloudspire.well",
+  "found.cloudspire.dyepot",
+  "found.cloudspire.lane",
+  "found.cloudspire.cushion",
+  "city.wheels.done",
+  "found.cloudspire.clearing",
+  "found.cloudspire.behindz",
+  "found.cloudspire.tower",
+  "found.cloudspire.cliffedge",
+  "found.cloudspire.shelf",
+  "found.cloudspire.pier",
+  "found.cloudspire.cave",
+  "found.cloudspire.warehouse",
+  "found.cloudspire.undershack",
+  "found.cloudspire.farpier",
+  "found.cloudspire.lastledge",
+  "found.cloudspire.cellar"
+ ],
+ "people": [
+  "cloudspire-warden",
+  "cloudspire-chimi",
+  "cloudspire-spice",
+  "cloudspire-carpets",
+  "cloudspire-goat",
+  "cloudspire-grandwang",
+  "cloudspire-juggler",
+  "cloudspire-lhaden",
+  "cloudspire-twin",
+  "cloudspire-stablegirl",
+  "cloudspire-deck",
+  "cloudspire-teakeep",
+  "cloudspire-teaguest",
+  "cloudspire-choden",
+  "cloudspire-hatboy",
+  "cloudspire-innkeep",
+  "cloudspire-cook",
+  "cloudspire-jigme",
+  "cloudspire-post",
+  "cloudspire-socks",
+  "cloudspire-wash",
+  "cloudspire-dyer",
+  "cloudspire-silk",
+  "cloudspire-watchman",
+  "cloudspire-balcony",
+  "cloudspire-loomer",
+  "cloudspire-singer",
+  "cloudspire-tailor",
+  "cloudspire-toys",
+  "cloudspire-cushy",
+  "cloudspire-abbot",
+  "cloudspire-librarian",
+  "cloudspire-dema",
+  "cloudspire-sweeper",
+  "cloudspire-pilgrim",
+  "cloudspire-flags",
+  "cloudspire-nun",
+  "cloudspire-stars",
+  "cloudspire-sand",
+  "cloudspire-horns",
+  "cloudspire-cookm",
+  "cloudspire-hermit",
+  "cloudspire-pilot",
+  "cloudspire-lobsang",
+  "cloudspire-lobsang2",
+  "cloudspire-wind",
+  "cloudspire-fisher",
+  "cloudspire-porter",
+  "cloudspire-swift",
+  "cloudspire-under",
+  "cloudspire-bridge",
+  "cloudspire-goatd",
+  "cloudspire-nima",
+  "cloudspire-master",
+  "cloudspire-tinker",
+  "cloudspire-cheese",
+  "cloudspire-tsering",
+  "cloudspire-pem"
+ ],
+ "from": [
+  "gl-cloudspire",
+  "gl-terraces",
+  "gl-kitemeadow"
+ ]
+}

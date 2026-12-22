@@ -1,0 +1,414 @@
+"""Pictures for the cities and towns (tools/godlee/cities.py lays them out, tools/godlee/collage.py paints them).
+
+  cut(spec)      a building or stall cut-out, changed so no two are the same: "cloudspire/cut_house1|wall=e8c890,hue=40,storey=1,flip=1"
+                   wall  tints the pale walls     hue  turns the painted red bands, doors and awnings (degrees)
+                   roof  tints the top third      storey  adds a floor       flip  mirrors it
+  made(name)     things painted here in code: sky-boats, washing lines, dye vats, shrines, lanterns, bunting...
+  under(...)     what lies on the ground: cliff faces under the land's edge, stair treads, lower terraces in shade
+  people(...)    townsfolk: existing painted figures in new clothes
+
+See them: <venv>/python tools/godlee/cityart.py sheet.jpg [spec ...]
+"""
+import json, math, os, sys
+import numpy as np
+from functools import lru_cache
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from scipy import ndimage as ndi
+
+PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/god-lee/props/", os.path.expanduser("~/code/god-lee-private/god-lee/props/"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "")) if os.path.isdir(p)), "")  # the last is in the repo (Mathew 2026-12-22), so anyone can paint
+# floors that can be repeated to make a building taller (from, to: shares of its height)
+STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
+
+
+def _hex(h): return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
+
+
+def _hue(rgb, deg):
+    """Turns the hue of an HxWx3 float picture, keeping its light and shade."""
+    a = math.radians(deg); c, s = math.cos(a), math.sin(a); t = (1 - c) / 3; q = s / math.sqrt(3)
+    m = np.array([[c + t, t - q, t + q], [t + q, c + t, t - q], [t - q, t + q, c + t]], np.float32)
+    return np.clip(rgb @ m.T, 0, 255)
+
+
+@lru_cache(None)
+def cut(spec):
+    name, _, opts = spec.partition("|"); o = dict(p.split("=") for p in opts.split(",") if p)
+    a = np.array(Image.open(PROPS + name + ".png").convert("RGBA")).astype(np.float32)
+    if name.startswith("init/"):  # painted on white: take the white round it away
+        lab, _ = ndi.label(a[..., :3].min(-1) > 238); a[..., 3] = np.where(lab == lab[0, 0], 0, 255)
+        a[..., 3] = ndi.gaussian_filter(ndi.binary_erosion(a[..., 3] > 0, iterations=2).astype(np.float32) * 255, .8)
+    if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
+    # scraps of white left between a building and its flags and ropes
+    lab, n = ndi.label((a[..., :3].min(-1) > 236) & (a[..., 3] > 0)); edge = ndi.binary_dilation(a[..., 3] < 40, iterations=3)
+    sizes = ndi.sum(np.ones_like(lab), lab, range(1, n + 1)) if n else []; touch = set(np.unique(lab[edge])) - {0}
+    for i in touch:
+        if 60 < sizes[i - 1] < a.shape[0] * a.shape[1] * .02: a[..., 3][ndi.binary_dilation(lab == i, iterations=2)] = 0
+    if o.get("storey"):
+        t, b = (int(a.shape[0] * k) for k in STOREY[name]); a = np.concatenate([a[:b], a[t:b], a[b:]])
+    ys, xs = np.nonzero(a[..., 3] > 128); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1); sat = (mx - mn) / np.maximum(mx, 1); h = a.shape[0]
+    pale = (np.clip((.34 - sat) / .12, 0, 1) * np.clip((mx - 110) / 50, 0, 1))[..., None]
+    top = (np.arange(h) < h * .30)[:, None, None]
+    if "hue" in o:  # the reds of bands, beams and doors, and all of a stall's awning; bare wood stays wood
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; red = np.clip((r - np.maximum(g, b) - 28) / 30, 0, 1) * np.clip((g - b < (r - b) * .30) * 1.0, 0, 1)
+        if "stall" in name: red = np.maximum(red, np.arange(h)[:, None] < h * .30)
+        red = ndi.gaussian_filter(red * np.clip((sat - .35) / .15, 0, 1), .8)[..., None]; rgb = rgb + (_hue(rgb, float(o["hue"])) - rgb) * red
+    if "wall" in o: rgb = np.where(top & (name.startswith("cloudspire/cut_h") or name == "init/init_wide"), rgb, rgb * (1 - pale) + rgb * _hex(o["wall"]) / 235 * pale)
+    if "roof" in o: rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
+    a[..., :3] = np.clip(rgb, 0, 255)
+    im = Image.fromarray(a.astype(np.uint8), "RGBA")
+    return ImageOps.mirror(im) if o.get("flip") else im
+
+
+# ---------------------------------------------------------------- things painted here
+SS = 3; U = 96  # drawn three times too big, then shrunk; U: pixels to a tile
+INK = (62, 38, 24, 255)
+MADE = {}
+def thing(w, h):
+    """A drawing w x h tiles: fn(im, d, k) draws with k pixels to a tile."""
+    def deco(fn): MADE[fn.__name__] = (w, h, fn); return fn
+    return deco
+
+
+@lru_cache(None)
+def made(spec):
+    name, _, arg = spec.partition(":"); w, h, fn = MADE[name]; k = U * SS
+    im = Image.new("RGBA", (int(w * k), int(h * k)), (0, 0, 0, 0)); fn(im, ImageDraw.Draw(im), k, *([arg] if arg else []))
+    im = im.resize((int(w * U), int(h * U)), Image.LANCZOS); a = np.asarray(im).astype(np.float32).copy()
+    r = np.random.default_rng(sum(map(ord, spec)))  # a painted grain
+    g = ndi.gaussian_filter(r.standard_normal(a.shape[:2]), 1.6) * 26 + ndi.gaussian_filter(r.standard_normal(a.shape[:2]), 7) * 60
+    a[..., :3] = np.clip(a[..., :3] + g[..., None], 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def shade(im, box, col, fn, dark=.55, lite=1.25, line=4):
+    """Fills a shape (fn draws it in white on a mask) with a colour lit from the top left, edged in ink."""
+    m = Image.new("L", im.size, 0); fn(ImageDraw.Draw(m)); x0, y0, x1, y1 = (int(v) for v in box)
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1)
+    yy, xx = np.mgrid[0:y1 - y0, 0:x1 - x0].astype(np.float32); t = (xx / max(1, x1 - x0) * .45 + yy / max(1, y1 - y0) * .55)[..., None]
+    g = np.clip(np.array(col[:3], np.float32) * (lite + (dark - lite) * t), 0, 255)
+    lay = Image.fromarray(g.astype(np.uint8)); mk = m.crop((x0, y0, x1, y1))
+    ink = mk.filter(ImageFilter.MaxFilter(line * 2 + 1))
+    im.paste(INK, (x0, y0), ink); im.paste(lay, (x0, y0), mk)
+
+
+CLOTH = [(196, 62, 48), (58, 104, 164), (232, 178, 58), (74, 132, 84), (238, 232, 218), (150, 74, 130), (226, 126, 62)]
+FLAGS = [(58, 104, 178), (240, 238, 230), (206, 56, 48), (66, 142, 78), (238, 198, 62)]  # blue, white, red, green, yellow: sky, air, fire, water, earth
+def blur(a, s):
+    """A wide blur, worked out on a small copy (the same to the eye, and many times quicker on a city-sized picture)."""
+    f = max(1, int(s // 5))
+    if f == 1: return ndi.gaussian_filter(a, s)
+    h, w = a.shape[:2]; im = Image.fromarray(a.astype(np.float32)).resize((max(1, w // f), max(1, h // f)), Image.BOX)
+    return np.asarray(Image.fromarray(ndi.gaussian_filter(np.asarray(im), s / f)).resize((w, h), Image.BICUBIC))
+
+
+def rgbof(col): return tuple(int(col[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def rope(d, k, x0, y0, x1, y1, sag, n=24):
+    p = [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + math.sin(i / n * math.pi) * sag) for i in range(n + 1)]
+    d.line(p, fill=(74, 52, 34, 255), width=int(k * .035)); return p
+
+
+@thing(5, 1.9)
+def washing(im, d, k, seed="1"):
+    r = np.random.default_rng(int(seed)); p = rope(d, k, 0, k * .15, 5 * k, k * .15, k * .28)
+    x = .25
+    while x < 4.5:
+        w, h = r.uniform(.42, .8), r.uniform(.5, 1.05); c = CLOTH[r.integers(len(CLOTH))]; i = int(x / 5 * 24); y = p[i][1] / k; X = x * k
+        kind = r.integers(3)
+        if kind == 0:  # a shirt
+            pts = [(X, y * k), (X + w * k, y * k), (X + (w + .16) * k, (y + .3) * k), (X + w * k, (y + .36) * k), (X + w * .94 * k, (y + h * .8) * k), (X + w * .06 * k, (y + h * .8) * k), (X, (y + .36) * k), (X - .16 * k, (y + .3) * k)]
+        elif kind == 1: pts = [(X, y * k), (X + w * k, y * k), (X + w * .98 * k, (y + h) * k), (X + w * .5 * k, (y + h * .93) * k), (X + w * .02 * k, (y + h) * k)]
+        else: pts = [(X + w * .1 * k, y * k), (X + w * .7 * k, y * k), (X + w * .75 * k, (y + h) * k), (X + w * .46 * k, (y + h) * k), (X + w * .4 * k, (y + h * .4) * k), (X + w * .34 * k, (y + h) * k), (X + w * .05 * k, (y + h) * k)]
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]; shade(im, (min(xs) - 9, min(ys) - 9, max(xs) + 9, max(ys) + 9), c, lambda m: m.polygon(pts, fill=255), .72, 1.12)
+        for px in (X + w * .12 * k, X + w * .8 * k): ImageDraw.Draw(im).rectangle((px, y * k - 14, px + 9, y * k + 16), fill=(196, 150, 92))
+        x += w + r.uniform(.14, .4)
+
+
+@thing(5, 1.0)
+def bunting(im, d, k, _="1"):
+    p = rope(d, k, 0, k * .08, 5 * k, k * .08, k * .34)
+    for i in range(1, 24):
+        x, y = p[i]; c = FLAGS[i % 5]; shade(im, (x - 26, y - 6, x + 30, y + k * .3), c, lambda m: m.rectangle((x - 20, y, x + 20, y + k * .24), fill=255), .75, 1.1, 2)
+
+
+@thing(2, 1.7)
+def vat(im, d, k, col="c03a30"):
+    c = rgbof(col)
+    shade(im, (.05 * k, .45 * k, 1.95 * k, 1.65 * k), (150, 134, 116), lambda m: (m.ellipse((.1 * k, .75 * k, 1.9 * k, 1.6 * k), fill=255), m.rectangle((.1 * k, .62 * k, 1.9 * k, 1.18 * k), fill=255)))
+    d = ImageDraw.Draw(im)
+    for y in (.86, 1.08, 1.3): d.arc((.1 * k, (y - .42) * k, 1.9 * k, (y + .26) * k), 12, 168, fill=(92, 78, 64), width=6)
+    shade(im, (.05 * k, .15 * k, 1.95 * k, 1.05 * k), (188, 172, 150), lambda m: m.ellipse((.1 * k, .2 * k, 1.9 * k, 1.0 * k), fill=255))
+    shade(im, (.2 * k, .25 * k, 1.8 * k, .95 * k), c, lambda m: m.ellipse((.26 * k, .3 * k, 1.74 * k, .92 * k), fill=255), .75, 1.35)
+    d = ImageDraw.Draw(im)
+    for x, y, r in [(.6, .52, .2), (1.2, .64, .26), (.95, .45, .12)]: d.arc((x * k - r * k, y * k - r * k * .4, x * k + r * k, y * k + r * k * .4), 190, 350, fill=tuple(min(255, v + 60) for v in c), width=7)
+    d.line((1.2 * k, .62 * k, 1.75 * k, .02 * k), fill=(120, 82, 48), width=22)
+
+
+@thing(6, 5.2)
+def skyboat(im, d, k, col="b8402e"):
+    c = rgbof(col); pale = (240, 226, 196)
+    for x0, x1 in ((1.0, 1.5), (2.2, 2.4), (3.8, 3.6), (5.0, 4.5)): d.line((x0 * k, 2.2 * k, x1 * k, 3.9 * k), fill=(86, 62, 40), width=9)
+    shade(im, (.1 * k, 0, 5.9 * k, 2.9 * k), c, lambda m: m.ellipse((.15 * k, .08 * k, 5.85 * k, 2.8 * k), fill=255), .5, 1.35, 6)
+    for i in (-3, -1, 1, 3):  # sewn panels, every other one pale
+        cx = 3 * k; w0, w1 = (abs(i) * .82 - .36) * k, min(2.8, abs(i) * .82 + .36) * k; s = 1 if i > 0 else -1; lens = Image.new("L", im.size, 0)
+        pts = [(cx + s * w1 * math.sin(j / 40 * math.pi), (1.44 - 1.34 * math.cos(j / 40 * math.pi)) * k) for j in range(41)] + [(cx + s * w0 * math.sin(j / 40 * math.pi), (1.44 - 1.34 * math.cos(j / 40 * math.pi)) * k) for j in range(40, -1, -1)]
+        ImageDraw.Draw(lens).polygon(pts, fill=255); lum = np.asarray(im)[..., :3].astype(np.float32).mean(-1, keepdims=True) / np.mean(c)
+        im.paste(Image.fromarray(np.clip(np.array(pale) * np.clip(lum, .45, 1.08), 0, 255).astype(np.uint8)), (0, 0), lens)
+    hull = [(.75 * k, 3.75 * k), (5.45 * k, 3.75 * k), (5.0 * k, 4.75 * k), (4.4 * k, 5.05 * k), (1.7 * k, 5.05 * k), (1.1 * k, 4.75 * k)]
+    shade(im, (.6 * k, 3.6 * k, 5.6 * k, 5.15 * k), (164, 110, 62), lambda m: m.polygon(hull, fill=255), .55, 1.2, 6); d = ImageDraw.Draw(im)
+    for y in (4.05, 4.36, 4.68): d.line(((.75 + (y - 3.75) * .35) * k, y * k, (5.45 - (y - 3.75) * .45) * k, y * k), fill=(98, 62, 34), width=6)
+    shade(im, (.5 * k, 3.55 * k, 5.7 * k, 3.95 * k), (194, 142, 82), lambda m: m.rounded_rectangle((.6 * k, 3.62 * k, 5.6 * k, 3.86 * k), 20, fill=255), .7, 1.2)
+    d = ImageDraw.Draw(im)
+    for i in range(9): x = (1.1 + i * .46) * k; d.polygon([(x, 3.86 * k), (x + .34 * k, 3.86 * k), (x + .17 * k, 4.12 * k)], fill=FLAGS[i % 5])
+    shade(im, (5.2 * k, 3.9 * k, 6 * k, 5 * k), (206, 158, 74), lambda m: m.ellipse((5.36 * k, 4.0 * k, 5.6 * k, 4.8 * k), fill=255), .6, 1.3)
+
+
+@thing(3, 4)
+def chorten(im, d, k, _="1"):  # a little white shrine
+    w = (236, 230, 216)
+    shade(im, (0, 3.1 * k, 3 * k, 4 * k), w, lambda m: m.rectangle((.15 * k, 3.35 * k, 2.85 * k, 3.95 * k), fill=255), .72, 1.05)
+    shade(im, (0, 2.6 * k, 3 * k, 3.5 * k), w, lambda m: m.rectangle((.45 * k, 2.8 * k, 2.55 * k, 3.36 * k), fill=255), .72, 1.05)
+    ImageDraw.Draw(im).rectangle((.45 * k, 2.95 * k, 2.55 * k, 3.1 * k), fill=(168, 56, 42))
+    shade(im, (.5 * k, 1.3 * k, 2.5 * k, 2.9 * k), w, lambda m: m.pieslice((.72 * k, 1.5 * k, 2.28 * k, 4.1 * k), 180, 360, fill=255), .7, 1.06)
+    ImageDraw.Draw(im).rounded_rectangle((1.25 * k, 2.1 * k, 1.75 * k, 2.72 * k), 30, fill=(70, 44, 34))
+    shade(im, (1.1 * k, 1.2 * k, 1.9 * k, 1.7 * k), w, lambda m: m.rectangle((1.2 * k, 1.32 * k, 1.8 * k, 1.62 * k), fill=255), .75, 1.05)
+    shade(im, (1.1 * k, .2 * k, 1.9 * k, 1.4 * k), (214, 164, 62), lambda m: m.polygon([(1.5 * k, .3 * k), (1.75 * k, 1.34 * k), (1.25 * k, 1.34 * k)], fill=255), .6, 1.3)
+    shade(im, (1.3 * k, 0, 1.7 * k, .5 * k), (236, 192, 84), lambda m: m.ellipse((1.38 * k, .08 * k, 1.62 * k, .34 * k), fill=255))
+    d = ImageDraw.Draw(im)
+    for y in (.55, .78, 1.02): d.line(((1.5 - (y - .3) * .24) * k, y * k, (1.5 + (y - .3) * .24) * k, y * k), fill=(140, 92, 34), width=7)
+
+
+@thing(1, 1.3)
+def planter(im, d, k, _="1"):  # a painted pot of marigolds
+    shade(im, (.1 * k, .6 * k, .9 * k, 1.28 * k), (178, 84, 56), lambda m: m.polygon([(.18 * k, .7 * k), (.82 * k, .7 * k), (.72 * k, 1.22 * k), (.28 * k, 1.22 * k)], fill=255)); r = np.random.default_rng(3); q = ImageDraw.Draw(im)
+    for _i in range(26): x, y, z = r.uniform(.16, .84), r.uniform(.24, .76), r.uniform(.07, .12); q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(64 + int(r.integers(30)), 122 + int(r.integers(30)), 62), outline=(36, 78, 40), width=3)
+    for _i in range(15): x, y, z = r.uniform(.2, .8), r.uniform(.2, .66), .065; q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=((246, 178, 44), (238, 126, 40), (250, 214, 90))[int(r.integers(3))], outline=(168, 88, 24), width=3)
+
+
+@thing(3, 1.2)
+def flowerbed(im, d, k, col="f2a82c"):  # a bed of flowers with a stone edge
+    shade(im, (0, .3 * k, 3 * k, 1.2 * k), (168, 158, 144), lambda m: m.rounded_rectangle((.05 * k, .36 * k, 2.95 * k, 1.14 * k), 60, fill=255)); ImageDraw.Draw(im).rounded_rectangle((.16 * k, .46 * k, 2.84 * k, 1.02 * k), 40, fill=(92, 66, 44)); r = np.random.default_rng(5); q = ImageDraw.Draw(im); c = np.array(rgbof(col))
+    for y in np.arange(.42, .95, .13):
+        for x in np.arange(.28, 2.8, .17): X, Y, z = x + r.uniform(-.05, .05), y + r.uniform(-.05, .05), .1; q.ellipse(((X - z) * k, (Y - z) * k, (X + z) * k, (Y + z) * k), fill=(62 + int(r.integers(30)), 120 + int(r.integers(30)), 60), outline=(36, 78, 40), width=3); z = .066; q.ellipse(((X - z) * k, (Y - z - .05) * k, (X + z) * k, (Y + z - .05) * k), fill=tuple(int(v) for v in np.clip(c * r.uniform(.82, 1.15), 0, 255)), outline=tuple(int(v * .6) for v in c), width=3)
+
+
+@thing(1, 2)
+def lantern(im, d, k, _="1"):
+    d.rectangle((.44 * k, .5 * k, .56 * k, 1.95 * k), fill=INK); d.rectangle((.46 * k, .5 * k, .53 * k, 1.93 * k), fill=(132, 88, 52))
+    glow = Image.new("RGBA", im.size, (255, 196, 92, 0)); ImageDraw.Draw(glow).ellipse((.08 * k, .08 * k, .92 * k, 1.0 * k), fill=(255, 196, 92, 90)); im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(k * .06)))
+    shade(im, (.2 * k, .15 * k, .8 * k, .9 * k), (236, 142, 54), lambda m: m.rounded_rectangle((.28 * k, .26 * k, .72 * k, .8 * k), 26, fill=255), .85, 1.3)
+    shade(im, (.1 * k, .05 * k, .9 * k, .4 * k), (120, 42, 34), lambda m: m.polygon([(.5 * k, .1 * k), (.86 * k, .3 * k), (.14 * k, .3 * k)], fill=255))
+
+
+@thing(2, 1.6)
+def spices(im, d, k, _="1"):  # sacks of spice with bright peaks
+    for x, y, c in [(.5, .55, (226, 172, 44)), (1.42, .55, (190, 60, 38)), (.95, .5, (120, 138, 62)), (.42, 1.0, (166, 96, 48)), (.98, 1.05, (238, 202, 120)), (1.55, 1.0, (212, 108, 46))]:
+        shade(im, ((x - .4) * k, (y - .1) * k, (x + .4) * k, (y + .55) * k), (196, 166, 118), lambda m: m.rounded_rectangle(((x - .3) * k, y * k, (x + .3) * k, (y + .46) * k), 40, fill=255), .6, 1.15)
+        shade(im, ((x - .4) * k, (y - .5) * k, (x + .4) * k, (y + .25) * k), c, lambda m: (m.polygon([(x * k, (y - .3) * k), ((x + .26) * k, (y + .06) * k), ((x - .26) * k, (y + .06) * k)], fill=255), m.ellipse(((x - .26) * k, (y - .04) * k, (x + .26) * k, (y + .15) * k), fill=255)), .7, 1.25)
+
+
+@thing(2, 1.7)
+def barrels(im, d, k, _="1"):
+    for x, y in ((.55, .55), (1.4, .6), (.95, .95)):
+        shade(im, ((x - .45) * k, (y - .5) * k, (x + .45) * k, (y + .72) * k), (156, 104, 58), lambda m: m.rounded_rectangle(((x - .34) * k, (y - .32) * k, (x + .34) * k, (y + .6) * k), 60, fill=255), .5, 1.25)
+        q = ImageDraw.Draw(im); [q.line(((x - .34) * k, (y + dy) * k, (x + .34) * k, (y + dy) * k), fill=(88, 84, 84), width=13) for dy in (-.08, .36)]
+        shade(im, ((x - .4) * k, (y - .5) * k, (x + .4) * k, (y - .1) * k), (188, 138, 84), lambda m: m.ellipse(((x - .31) * k, (y - .42) * k, (x + .31) * k, (y - .2) * k), fill=255))
+
+
+@thing(2.4, 2)
+def crates(im, d, k, _="1"):
+    for x, y, s in ((.6, 1.35, .95), (1.7, 1.4, .9), (1.1, .62, .85)):
+        shade(im, ((x - .55) * k, (y - .55) * k, (x + .55) * k, (y + .55) * k), (176, 126, 74), lambda m: m.rectangle(((x - s / 2) * k, (y - s / 2) * k, (x + s / 2) * k, (y + s / 2) * k), fill=255), .6, 1.2)
+        q = ImageDraw.Draw(im); b = s / 2 - .07; q.rectangle(((x - b) * k, (y - b) * k, (x + b) * k, (y + b) * k), outline=(104, 66, 36), width=12); q.line(((x - b) * k, (y - b) * k, (x + b) * k, (y + b) * k), fill=(104, 66, 36), width=16)
+
+
+@thing(3, 4.6)
+def crane(im, d, k, _="1"):
+    wood = (150, 102, 58)
+    for a, b, w in (((.6, 4.4), (1.2, .9), .2), ((1.9, 4.4), (1.3, .9), .2), ((.35, 1.9), (2.8, .3), .17), ((.8, 3.2), (1.7, 3.2), .14)):
+        p = [(a[0] * k, a[1] * k), (b[0] * k, b[1] * k)]; d.line(p, fill=INK, width=int((w + .06) * k)); d.line(p, fill=wood, width=int(w * k))
+    d.line((2.7 * k, .4 * k, 2.7 * k, 2.4 * k), fill=(74, 52, 34), width=9); shade(im, (.7 * k, 1.1 * k, 1.8 * k, 2.2 * k), (178, 130, 74), lambda m: m.ellipse((.85 * k, 1.25 * k, 1.65 * k, 2.05 * k), fill=255))
+    shade(im, (2.2 * k, 2.2 * k, 3 * k, 3.2 * k), (198, 160, 108), lambda m: m.rounded_rectangle((2.38 * k, 2.4 * k, 2.98 * k, 3.05 * k), 40, fill=255))
+
+
+@thing(2, 1.8)
+def board(im, d, k, _="1"):  # a notice board
+    for x in (.3, 1.62): d.rectangle((x * k, .3 * k, (x + .12) * k, 1.75 * k), fill=INK)
+    shade(im, (.05 * k, .2 * k, 1.95 * k, 1.35 * k), (158, 108, 62), lambda m: m.rectangle((.12 * k, .34 * k, 1.88 * k, 1.28 * k), fill=255)); q = ImageDraw.Draw(im)
+    for x, y, w, h, c in ((.26, .46, .42, .5, (244, 236, 214)), (.78, .5, .46, .34, (232, 214, 170)), (1.34, .44, .4, .56, (246, 240, 224)), (.8, .92, .4, .28, (210, 222, 226))):
+        q.rectangle((x * k, y * k, (x + w) * k, (y + h) * k), fill=c, outline=(120, 92, 62), width=3); [q.line(((x + .06) * k, (y + .1 + j * .09) * k, (x + w - .06) * k, (y + .1 + j * .09) * k), fill=(120, 104, 84), width=5) for j in range(int((h - .1) / .09))]
+        q.ellipse(((x + w / 2) * k - 9, y * k, (x + w / 2) * k + 9, y * k + 18), fill=(200, 56, 44))
+    shade(im, (0, 0, 2 * k, .5 * k), (128, 48, 36), lambda m: m.polygon([(1 * k, .06 * k), (1.95 * k, .36 * k), (.05 * k, .36 * k)], fill=255))
+
+
+@thing(3, 2.2)
+def loom(im, d, k, _="1"):
+    for x in (.15, 2.7): shade(im, (x * k - 5, .1 * k, (x + .2) * k, 2.15 * k), (140, 94, 54), lambda m: m.rectangle((x * k, .15 * k, (x + .15) * k, 2.1 * k), fill=255))
+    for i in range(12): d.rectangle(((.32 + i * .197) * k, .3 * k, (.32 + (i + 1) * .197) * k, 1.8 * k), fill=CLOTH[(i * 3) % 7])
+    q = ImageDraw.Draw(im)
+    for y in np.arange(.5, 1.8, .22): q.line((.32 * k, y * k, 2.68 * k, y * k), fill=(250, 240, 214), width=5); [q.polygon([((.42 + i * .3) * k, y * k), ((.5 + i * .3) * k, (y + .09) * k), ((.58 + i * .3) * k, y * k)], fill=(120, 34, 34)) for i in range(8)]
+    for y in (.15, 1.78): shade(im, (0, (y - .05) * k, 3 * k, (y + .24) * k), (168, 116, 68), lambda m: m.rounded_rectangle((.04 * k, y * k, 2.96 * k, (y + .17) * k), 20, fill=255))
+
+
+@thing(3, 2.6)
+def lotuspond(im, d, k, _="1"):
+    shade(im, (0, .3 * k, 3 * k, 2.6 * k), (178, 170, 156), lambda m: m.ellipse((.06 * k, .5 * k, 2.94 * k, 2.5 * k), fill=255)); shade(im, (.2 * k, .6 * k, 2.8 * k, 2.4 * k), (70, 148, 168), lambda m: m.ellipse((.28 * k, .68 * k, 2.72 * k, 2.32 * k), fill=255), .7, 1.3)
+    q = ImageDraw.Draw(im)
+    for x, y in ((.8, 1.1), (1.5, 1.8), (2.1, 1.2), (1.3, 1.3), (2.0, 1.75)): q.ellipse(((x - .22) * k, (y - .12) * k, (x + .22) * k, (y + .12) * k), fill=(74, 136, 74), outline=(38, 84, 48), width=4)
+    for x, y in ((.8, 1.02), (2.1, 1.1), (1.5, 1.7)):
+        for a in (-.9, .9, -.45, .45, 0): q.polygon([(x * k, y * k), ((x + math.sin(a) * .17 - .05) * k, (y - math.cos(a) * .16) * k), ((x + math.sin(a) * .21) * k, (y - math.cos(a) * .25) * k), ((x + math.sin(a) * .17 + .05) * k, (y - math.cos(a) * .16) * k)], fill=(240, 150, 178), outline=(178, 84, 120))
+
+
+@thing(2, 1.5)
+def rockgarden(im, d, k, _="1"):
+    shade(im, (0, 0, 2 * k, 1.5 * k), (222, 206, 168), lambda m: m.rounded_rectangle((.05 * k, .1 * k, 1.95 * k, 1.45 * k), 40, fill=255), .92, 1.05); q = ImageDraw.Draw(im)
+    for i in range(5): q.arc((.12 * k, (.12 + i * .2) * k, 1.88 * k, (.62 + i * .2) * k), 200, 340, fill=(186, 166, 126), width=6)
+    for x, y, r in ((.6, .65, .26), (1.35, .9, .2), (1.2, .45, .14)): shade(im, ((x - r) * k - 8, (y - r) * k - 8, (x + r) * k + 8, (y + r) * k), (132, 128, 122), lambda m: m.ellipse(((x - r) * k, (y - r) * k, (x + r) * k, (y + r * .7) * k), fill=255), .6, 1.3)
+
+
+@thing(4, 2.6)
+def cave(im, d, k, _="1"):  # a cave mouth in a cliff: dark inside, stones round the edge
+    shade(im, (.1 * k, 0, 3.9 * k, 2.6 * k), (128, 116, 102), lambda m: m.pieslice((.15 * k, .1 * k, 3.85 * k, 5.0 * k), 180, 360, fill=255), .6, 1.15, 5)
+    q = ImageDraw.Draw(im)
+    for i in range(6): t = i / 5; q.pieslice(((.55 + t * .5) * k, (.5 + t * .35) * k, (3.45 - t * .5) * k, (4.7 - t * .3) * k), 180, 360, fill=tuple(int(v * (1 - t * .75)) for v in (58, 46, 42)))
+    r = np.random.default_rng(6)
+    for i in range(11): a = math.pi * (1 + i / 10); x, y, z = 2 * k + math.cos(a) * 1.62 * k, 2.5 * k + math.sin(a) * 2.15 * k, r.uniform(.16, .26) * k; shade(im, (x - z, y - z, x + z, y + z), (142, 130, 116), lambda m: m.ellipse((x - z, y - z * .85, x + z, y + z * .85), fill=255), .6, 1.25)
+
+
+@thing(1, 1)
+def chest(im, d, k, _="1"):
+    shade(im, (.05 * k, .2 * k, .95 * k, .98 * k), (160, 100, 50), lambda m: m.rounded_rectangle((.12 * k, .26 * k, .88 * k, .92 * k), 40, fill=255), .55, 1.25); q = ImageDraw.Draw(im)
+    q.line((.12 * k, .54 * k, .88 * k, .54 * k), fill=INK, width=8); [q.rectangle((x * k, .28 * k, (x + .08) * k, .92 * k), fill=(212, 164, 66)) for x in (.2, .72)]; q.rectangle((.43 * k, .46 * k, .57 * k, .66 * k), fill=(236, 194, 86), outline=INK, width=5)
+
+
+@thing(3, 1.4)
+def carpets(im, d, k, _="1"):
+    for i, x in enumerate((.1, .84, 1.58, 2.3)):
+        c = CLOTH[(i * 2 + 1) % 7]; shade(im, (x * k - 6, .1 * k, (x + .66) * k, 1.36 * k), c, lambda m: m.rectangle((x * k, .14 * k, (x + .6) * k, 1.3 * k), fill=255), .75, 1.12); q = ImageDraw.Draw(im)
+        q.rectangle(((x + .06) * k, .22 * k, (x + .54) * k, 1.22 * k), outline=(244, 226, 178), width=9)
+        for y in (.45, .72, .99): q.polygon([((x + .3) * k, (y - .12) * k), ((x + .45) * k, y * k), ((x + .3) * k, (y + .12) * k), ((x + .15) * k, y * k)], fill=(244, 214, 130))
+
+
+@thing(6, 1.2)
+def gatebeam(im, d, k, col="8a2f28"):  # the painted beam over a city gate
+    shade(im, (0, .3 * k, 6 * k, 1.0 * k), rgbof(col), lambda m: m.rectangle((.1 * k, .42 * k, 5.9 * k, .88 * k), fill=255), .75, 1.2); shade(im, (0, 0, 6 * k, .5 * k), (206, 158, 74), lambda m: m.polygon([(.35 * k, .08 * k), (5.65 * k, .08 * k), (6 * k, .42 * k), (0, .42 * k)], fill=255), .7, 1.2)
+    q = ImageDraw.Draw(im); [q.ellipse(((.35 + i * .48) * k, .54 * k, (.6 + i * .48) * k, .78 * k), fill=FLAGS[i % 5], outline=(250, 226, 160), width=5) for i in range(12)]
+
+
+def picture(spec): return made(spec[5:]) if spec.startswith("made/") else cut(spec)
+
+
+# ---------------------------------------------------------------- the ground of a city
+def under(im, raw, city, A, PX, rock):
+    """Paints cliff faces below the land's edge (where it stands over cloud), stair treads, and shade on lower terraces."""
+    th, tw = len(raw), len(raw[0]); a = np.asarray(im.convert("RGB")).astype(np.float32).copy(); H, W = a.shape[:2]
+    sky = np.array([[k == "cloud" for k in r] for r in raw]); r = np.random.default_rng(4)
+    big = np.pad(sky, A, mode="edge"); mask = np.asarray(Image.fromarray((~big).astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
+    wob = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 3); wob = np.asarray(Image.fromarray((wob / wob.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
+    land = blur(mask, PX * .12) + wob * .05 > .5
+    if sky.any() and city.get("cliff", 2.2):
+        depth = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)  # how far below the land's lower edge each pixel is, straight down
+        for y in range(H): run = np.where(land[y], 0, run + 1); depth[y] = run
+        tall = city.get("cliff", 2.2) * PX * (1 + wob * .10); face = (depth > 0) & (depth < tall)
+        t = np.clip(depth / np.maximum(tall, 1), 0, 1); rk = np.tile(rock, (H // rock.shape[0] + 1, W // rock.shape[1] + 1, 1))[:H, :W]
+        streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 2)), (PX / 16, 1.1)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std() * 13
+        cliff = (rk * .55 + np.array(city.get("cliffcolour", [112, 98, 84])) * .45) * (1.02 - .55 * t)[..., None] + (streak + np.sin(depth / PX * 9 + wob * 2.2) * 7)[..., None]
+        mist = np.clip((t - .55) / .45, 0, 1)[..., None] ** 1.3; lip = np.exp(-depth / (PX * .06))[..., None]
+        a = np.where(face[..., None], (cliff * (1 - mist) + a * mist) * (1 - .45 * lip), a)
+        inside = ndi.distance_transform_edt(land) / PX; a *= np.where(land, 1 - .30 * np.exp(-inside * 7), 1)[..., None]  # the rounded edge of the land itself
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); lay = Image.new("RGBA", im.size, (30, 24, 48, 0)); d = ImageDraw.Draw(lay)
+    for x0, y0, x1, y1, dark in city.get("shade", []): d.rectangle(((x0 + A) * PX, (y0 + A) * PX, (x1 + A) * PX, (y1 + A) * PX), fill=(30, 24, 48, int(dark * 255)))
+    la = np.array(lay.filter(ImageFilter.GaussianBlur(PX * .25))); la[..., 3] = np.where(land, la[..., 3], 0); im.alpha_composite(Image.fromarray(la)); d = ImageDraw.Draw(im, "RGBA")
+    at = lambda x, y: raw[min(max(y, 0), th - 1)][min(max(x, 0), tw - 1)]
+    for y in range(-A, th + A):  # stairs: lit treads, dark risers, carrying on past the map's edge
+        for x in range(-A, tw + A):
+            if at(x, y) != "steps": continue
+            X, Y = (x + A) * PX, (y + A) * PX; across = any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in city.get("sideways", []))
+            for i in range(4):
+                o = i * PX / 4; v = int(r.integers(-7, 8))
+                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=(176 + v, 166 + v, 150 + v)); d.rectangle((X + o, Y, X + o + PX * .06, Y + PX), fill=(104, 94, 84))
+                else: d.rectangle((X, Y + o, X + PX, Y + o + PX / 4), fill=(182 + v, 172 + v, 156 + v)); d.rectangle((X, Y + o + PX * .18, X + PX, Y + o + PX / 4), fill=(104, 94, 84)); d.line((X, Y + o + 2, X + PX, Y + o + 2), fill=(222, 214, 200), width=3)
+            for dx, ox in ((-1, 0), (1, PX - 8)):
+                if not across and at(x + dx, y) != "steps": d.rectangle((X + ox, Y, X + ox + 8, Y + PX), fill=(84, 74, 66))
+    return im
+
+
+def join(mid, ways, stairs=(), things=(), src=None):
+    """Paints new ways onto a finished painting, where a city joins an old town.
+    ways: [(x0, y0, x1, y1)] in tiles, laid with the stones of the path at src (a box in tiles of that same painting);
+    stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/god-lee-private/art/city-backup."""
+    P = "public-godlee/painted"; e = json.load(open(f"{P}/index.json"))[mid]; f = f"{P}/{e['dir']}{e['ground']}"; keep = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")
+    if not os.path.exists(keep): os.makedirs(os.path.dirname(keep), exist_ok=True); Image.open(f).save(keep, lossless=True)
+    im = Image.open(keep).convert("RGBA"); A = e.get("apron", 0); k = im.width / (e["space"][0] / e["S"] + 2 * A); box = lambda b: tuple(int((v + A) * k) for v in b); r = np.random.default_rng(2)
+    if ways:
+        s = np.asarray(im.crop(box(src)).convert("RGB")); m = np.zeros((im.height, im.width), np.float32); tex = np.zeros((im.height, im.width, 3), np.float32)
+        for b in ways:
+            x0, y0, x1, y1 = box(b); t = s if (y1 - y0 > x1 - x0) == (s.shape[0] > s.shape[1]) else np.rot90(s); t = np.asarray(Image.fromarray(t).resize((max(1, int(t.shape[1] * (y1 - y0) / t.shape[0])), y1 - y0) if x1 - x0 >= y1 - y0 else (x1 - x0, max(1, int(t.shape[0] * (x1 - x0) / t.shape[1])))))
+            t = np.concatenate([t, t[:, ::-1]], 1) if x1 - x0 >= y1 - y0 else np.concatenate([t, t[::-1]], 0); t = np.tile(t, ((y1 - y0) // t.shape[0] + 1, (x1 - x0) // t.shape[1] + 1, 1))[: y1 - y0, : x1 - x0]
+            m[y0:y1, x0:x1] = 1; tex[y0:y1, x0:x1] = t
+        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * .05); m = np.clip((m + wob / wob.std() * .10 - .5) * 6 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.2) * (tex.sum(-1) > 0)
+        im = Image.fromarray(np.clip(np.asarray(im.convert("RGB")) * (1 - m[..., None]) + tex * m[..., None], 0, 255).astype(np.uint8)).convert("RGBA")
+    d = ImageDraw.Draw(im, "RGBA")
+    for b in stairs:
+        x0, y0, x1, y1 = box(b); d.rectangle((x0 - 8, y0, x1 + 8, y1), fill=(84, 74, 66)); n = max(1, round((y1 - y0) / k * 4)); h = (y1 - y0) / n
+        for i in range(n): v = int(r.integers(-7, 8)); Y = y0 + i * h; d.rectangle((x0, Y, x1, Y + h * .72), fill=(182 + v, 172 + v, 156 + v)); d.rectangle((x0, Y + h * .72, x1, Y + h), fill=(104, 94, 84)); d.line((x0, Y + 2, x1, Y + 2), fill=(222, 214, 200), width=3)
+    for pic, x, y, w in things:
+        q = picture(pic); q = q.resize((int(w * k), int(q.height * w * k / q.width)), Image.LANCZOS); im.alpha_composite(q, (int((x + A) * k), int((y + A) * k) - q.height))
+    im.convert("RGB").save(f, quality=86, method=4); print(mid, "joined", os.path.getsize(f) // 1024, "KB")
+
+
+# ---------------------------------------------------------------- townsfolk
+def pack(pics, width=2048, gap=2):
+    """Lays pictures {key: image} out on one sheet. Returns the sheet and where each one is."""
+    x = y = row = 0; at = {}
+    for key, q in sorted(pics.items(), key=lambda e: -e[1].height):
+        if x + q.width > width: x, y, row = 0, y + row + gap, 0
+        at[key] = [x, y, q.width, q.height]; x += q.width + gap; row = max(row, q.height)
+    sheet = Image.new("RGBA", (width, y + row), (0, 0, 0, 0))
+    for key, q in pics.items(): sheet.paste(q, tuple(at[key][:2]))
+    return sheet, at
+
+
+def people(figs, name="folk"):
+    """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
+    and lists them in public-godlee/painted/index.json (and their legs in rig.json).
+    figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
+    drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    keeps a picture of their own for the join card and the battle line)}."""
+    P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; D = f"{P}/{pe['dir']}"; rp = D + pe["rig"]; rig = json.load(open(rp)); pics = {}
+    for look, o in figs.items():
+        old = pe["figs"].get(o.get("of")); f = look + ".webp"; entry = {k: v for k, v in (old or {}).items() if k != "r"}
+        if o.get("made"): im = made(o["made"]); entry = dict(h=o["h"], still=True)
+        else:
+            im = Image.open(os.path.expanduser(o["src"]) if o.get("src") else D + old["file"]).convert("RGBA")
+            if old and old.get("r"): x, y, w, h = old["r"]; im = im.crop((x, y, x + w, y + h))
+            a = np.array(im).astype(np.float32); rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
+            r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; skin = (r > 150) & (r > g) & (g > b) & (sat > .12) & (sat < .5) & (mx > o.get("skin", 175))
+            w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
+            w = ndi.gaussian_filter(w, .8)[..., None]
+            a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255); im = Image.fromarray(a.astype(np.uint8), "RGBA")
+        if "h" in o: entry["h"] = o["h"]
+        if o.get("still"): entry["still"] = True
+        legs = rig.get(o["of"] if old.get("r") else old["file"]) if old else None
+        if o.get("battle"):  # a recruit fights in the same clothes
+            bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); im.save(D + f, quality=88, method=4); im.save(f"{bf}/{f}", quality=88, method=4)
+            bi[look] = {**bi.get(o["of"], {"rig": "person", "h": 54}), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
+            if legs: rig[f] = legs
+        else:
+            pics[look] = im; entry["file"] = name + "-folk.webp"
+            if legs: rig[look] = legs
+            if os.path.exists(D + f): os.remove(D + f); rig.pop(f, None)
+        pe["figs"][look] = entry
+    sheet, at = pack(pics); sheet.save(D + name + "-folk.webp", quality=88, method=4)
+    for look, r in at.items(): pe["figs"][look]["r"] = r
+    json.dump(idx, open(f"{P}/index.json", "w"), indent=1); json.dump(rig, open(rp, "w"))
+
+
+if __name__ == "__main__":
+    out, specs = sys.argv[1], sys.argv[2:] or ["made/" + k for k in MADE]; S = Image.new("RGB", (1800, 1500), (116, 150, 104)); x = y = 0
+    for s in specs:
+        q = picture(s).copy(); q.thumbnail((290, 290)); S.paste(q, (x, y), q); x += 300
+        if x > 1550: x = 0; y += 295
+    S.save(out)

@@ -799,5 +799,62 @@
    "g110"
   ],
   "story": true
+ },
+ "csthief": {
+  "name": "Choden the hat-maker",
+  "where": "The Market Steps",
+  "steps": [
+   "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
+   "The monkey went over the roofs to the Weavers' Quarter. Look among the washing lines.",
+   "The monkey swung off to the Cloud Docks. Something's sitting by the cranes."
+  ],
+  "city": true
+ },
+ "csmap": {
+  "name": "Tsering the map-maker",
+  "where": "The Folded Map",
+  "steps": [
+   "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
+   "Take the pieces to Tsering in the Folded Map (the market, middle step, on the right).",
+   "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
+  ],
+  "city": true
+ },
+ "csbell": {
+  "name": "Dema the bell-ringer",
+  "where": "Monastery Heights",
+  "steps": [
+   "Look inside the bell tower (top right of Monastery Heights).",
+   "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).",
+   "Go back to the great bell and work it out."
+  ],
+  "city": true
+ },
+ "csyak": {
+  "name": "Grandmother Pem",
+  "where": "The Market Steps",
+  "steps": [
+   "Ask Auntie Chimi at the tea stall if she's seen a yak.",
+   "Ask the washerwoman in the Weavers' Quarter.",
+   "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights."
+  ],
+  "city": true
+ },
+ "csparcel": {
+  "name": "Porter Dawa",
+  "where": "The Cloud Docks",
+  "steps": [
+   "Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
+  ],
+  "city": true
+ },
+ "csdye": {
+  "name": "Master Phuntsho the dyer",
+  "where": "The Weavers' Quarter",
+  "steps": [
+   "Fetch bright petals from the garden on Monastery Heights.",
+   "Take the petals back to Master Phuntsho in the dye yard."
+  ],
+  "city": true
  }
 }

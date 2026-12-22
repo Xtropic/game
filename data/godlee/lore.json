@@ -234,15 +234,21 @@
   ],
   "mistwing": [
    "Cloudspire",
-   "The Kite Meadow"
+   "The Kite Meadow",
+   "The Market Steps"
   ],
   "terrace-doe": [
    "Cloudspire",
-   "The Terraces"
+   "The Terraces",
+   "The Market Steps",
+   "The Weavers' Quarter",
+   "Monastery Heights"
   ],
   "spirecrest": [
    "The Kite Meadow",
-   "The Terraces"
+   "The Terraces",
+   "The Weavers' Quarter",
+   "Monastery Heights"
   ],
   "coal-delver": [
    "Clanghammer",
