@@ -1,0 +1,75 @@
+{
+ "id": "gl-adv-gurgle-clonk-late",
+ "name": "Old Clonk",
+ "backdrop": "scree",
+ "intro": [
+  "Out of the water that bell weighs as much as a horse. He can hardly lift it!",
+  "Old Clonk, the guardian of the clock. Knock him up, soak him, zap him!"
+ ],
+ "won": "Clonk sits down",
+ "lost": "Bonked by a bell",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    188,
+    106
+   ],
+   "kith": true,
+   "name": "Old Clonk",
+   "look": "gg-clonk",
+   "skills": [
+    "maul",
+    "c.pinch",
+    "c.splash",
+    "c.shell"
+   ],
+   "hp": 234,
+   "level": 10
+  }
+ ],
+ "boss": true
+}

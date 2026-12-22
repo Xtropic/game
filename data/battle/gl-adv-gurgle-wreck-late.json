@@ -1,0 +1,90 @@
+{
+ "id": "gl-adv-gurgle-wreck-late",
+ "name": "Something in the wreck",
+ "backdrop": "scree",
+ "intro": [
+  "The wreck has lodgers.",
+  "New idea: when their rings close, block just as they land and it hardly hurts."
+ ],
+ "won": "They wander off, grumbling",
+ "lost": "Chased round the wreck",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Lamp crab",
+   "look": "gl-lampcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 61,
+   "level": 9
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Big lamp crab",
+   "look": "gl-lampcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 86,
+   "level": 9
+  }
+ ]
+}

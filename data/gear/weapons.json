@@ -1284,6 +1284,15 @@
     "heart": 2
    },
    "note": "Splashed by six dye pots at once. Nobody could do it again if they tried."
+  },
+  "gl-tidecog": {
+   "slot": "charm",
+   "name": "Moon cog",
+   "mods": {
+    "wits": 2,
+    "nerve": 1
+   },
+   "note": "A little brass wheel from the tide clock. It turns once every 12 hours and 25 minutes: the time from one high tide to the next."
   }
  }
 }

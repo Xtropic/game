@@ -121,6 +121,12 @@ def gate(im, d, k, col="5c626c"):
     shade(im, (.72 * k, .86 * k, 1.28 * k, 1.4 * k), BRASS, lambda m: m.rounded_rectangle((.78 * k, .92 * k, 1.22 * k, 1.34 * k), 18, fill=255)); q = ImageDraw.Draw(im); q.ellipse((.94 * k, 1.0 * k, 1.06 * k, 1.12 * k), fill=INK); q.rectangle((.975 * k, 1.08 * k, 1.025 * k, 1.24 * k), fill=INK)
 
 
+@thing(.8, 2.9)
+def gateside(im, d, k, _="1"):  # a gate across a passage that runs left to right, seen end on
+    for y in (.15, .6, 1.05, 1.5, 1.95, 2.4): shade(im, (.2 * k, y * k, .6 * k, (y + .42) * k), IRON, lambda m: m.rounded_rectangle((.27 * k, y * k, .53 * k, (y + .36) * k), 20, fill=255), .55, 1.35)
+    shade(im, (.3 * k, 0, .5 * k, 2.9 * k), IRON, lambda m: m.rectangle((.34 * k, .05 * k, .46 * k, 2.85 * k), fill=255), .5, 1.25)
+
+
 @thing(1.1, 2)
 def moonlamp(im, d, k, arg="1"):  # "1" "2" "3": a thin moon, half a moon, a full moon;  "1l": lit
     lit = arg.endswith("l"); n = int(arg[0]); body = BRASS if lit else (124, 112, 92)

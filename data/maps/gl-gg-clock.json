@@ -1,0 +1,365 @@
+{
+ "id": "gl-gg-clock",
+ "name": "The Tide Clock",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "w": "wetfloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoooRRRR",
+  "RRRRRRRRRRRRRRRRRRRRooooRRRRRRRRRRRRoooooRRR",
+  "RRRRRRRRRRRRRRRRoooooooooooRRRRRRRRoooLoooRR",
+  "RRRRRRRRRRRRRooooooooooooooooooRRRRoooooooRR",
+  "RRRRRRwwwRRRoooooooooooooooooooLoRRoooooooRR",
+  "RRRRRwwwwwoooooooooooooooooooooooooooooooRRR",
+  "RRRRRRwwwoooooooooooooooooooooooooooooooRRRR",
+  "RRRRRRRRRRoooooooooooooooooooooooooRRRRRRRRR",
+  "RRRRRRRRRRooooLoooooowwwwoooooooooooRRRRRRRR",
+  "RRRRRRRRRRoooooooowwwwwwwwwoooooooooRRRRRRRR",
+  "RRRRRRRRRRRoooooowwwwwwwwwwwoooooooRRRRRRRRR",
+  "RRRRRRRRRRRoooooowwwwwwwwwwwoooooooooooooRRR",
+  "RRRRRRRRRRRRoooooowwwwwwwwwooooooooooooooRRR",
+  "RRRRRRRRRRRRLoooooowwwwwwwwwwwwwwoRRRRRooRRR",
+  "RRRRRRRRRRRRRooooooowwwwwowwwwwwwRRRRRRooRRR",
+  "RRRRRRRRRRRRRooooooooooooowwwwwwwRRRRRRooRRR",
+  "RRRRRRRRRRRRRRoooooooooooooooooRRRRRRRRooRRR",
+  "RRRRRRRRRRRRRRoLooooooooooooLoRRRRRRRRRooRRR",
+  "RRRRRRRRRRRRRRRoooooooooooooRRRRRRRRRRRooRRR",
+  "RRRRRRRRRRRRRRRRRoooooooooRRRRRooooooooooRRR",
+  "RRRRRRRRRRRRRRRRRRRRRooRRRRRRRRooooooooooRRR",
+  "RRRRRRRRRRRRRRRRRRRRRooRRRRRRRRooRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRooRRRRRRRRoooooRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRooRRRRRRRRoooooRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRooRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRReeRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 21,
+   "y": 29
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     6,
+     10,
+     8,
+     12
+    ],
+    [
+     5,
+     11,
+     5,
+     11
+    ],
+    [
+     9,
+     11,
+     9,
+     11
+    ],
+    [
+     21,
+     14,
+     24,
+     20
+    ],
+    [
+     18,
+     15,
+     20,
+     18
+    ],
+    [
+     25,
+     15,
+     26,
+     19
+    ],
+    [
+     17,
+     16,
+     17,
+     17
+    ],
+    [
+     27,
+     16,
+     27,
+     17
+    ],
+    [
+     19,
+     19,
+     20,
+     19
+    ],
+    [
+     27,
+     19,
+     32,
+     21
+    ],
+    [
+     20,
+     20,
+     20,
+     20
+    ],
+    [
+     26,
+     20,
+     26,
+     21
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "gurgle.running"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     19,
+     7,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "gurgle.running"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     19,
+     7,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.housed"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     29,
+     20,
+     30,
+     20
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.housed"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     34,
+     11,
+     34,
+     12
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.rush"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     36,
+     17,
+     36,
+     18
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.housed"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     10,
+     11,
+     10,
+     12
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 22,
+   "y": 6,
+   "r": 5,
+   "color": 16767120,
+   "when": {
+    "flag": "gurgle.running"
+   }
+  },
+  {
+   "x": 22,
+   "y": 7,
+   "r": 3,
+   "color": 11061480,
+   "when": {
+    "not": "gurgle.running"
+   }
+  },
+  {
+   "x": 22,
+   "y": 16,
+   "r": 3.4,
+   "color": 10475752
+  },
+  {
+   "x": 38,
+   "y": 9,
+   "r": 3.4,
+   "color": 16767120
+  },
+  {
+   "x": 8,
+   "y": 11,
+   "r": 3,
+   "color": 13624575
+  },
+  {
+   "x": 36,
+   "y": 17,
+   "r": 2.6,
+   "color": 16762992
+  },
+  {
+   "x": 40,
+   "y": 22,
+   "r": 2.6,
+   "color": 16762992
+  },
+  {
+   "x": 33,
+   "y": 26,
+   "r": 2.6,
+   "color": 16762992
+  },
+  {
+   "x": 35,
+   "y": 30,
+   "r": 3,
+   "color": 15267071
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "gurgle.rush",
+    "not": "gurgle.out"
+   },
+   "text": "RUN! Down the passage on the right!",
+   "at": [
+    35,
+    30
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.running"
+   },
+   "text": "Put the brass Moon in the clock.",
+   "at": [
+    21,
+    9
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.beat",
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
+   "text": "The water is holding Clonk's bell up. Turn the brass wheel to low tide.",
+   "at": [
+    14,
+    14
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.beat"
+   },
+   "text": "Clonk can't lift his bell now. Go and face him.",
+   "at": [
+    22,
+    18
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.housed"
+   },
+   "text": "Float the copper pot over to Clonk: turn the brass wheel to high tide.",
+   "at": [
+    14,
+    14
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.rush"
+   },
+   "text": "The gate on the right is open. What did Nettie leave?",
+   "at": [
+    37,
+    9
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.done"
+   },
+   "text": "Out into the daylight!",
+   "at": [
+    35,
+    30
+   ]
+  }
+ ],
+ "dark": {
+  "alpha": 0.52,
+  "lamp": 5
+ }
+}

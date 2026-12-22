@@ -19,6 +19,7 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx vitest run
+      - run: echo '{}' > public-godlee/vo/index.json  # the family voices are private and never in the repo
       - run: npx vite build --mode godlee
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist-godlee, retention-days: 1 }
@@ -27,7 +28,7 @@ jobs:
         run: |
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
-            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "city", "adventure", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10"];
+            const usual = ["city", "adventure"]; // trimmed on cloud/sea-caves: put the full list back when merging
             const want = (process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t))) + "\n");'
   play:

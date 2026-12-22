@@ -1,0 +1,312 @@
+{
+ "id": "gl-gg-gullet",
+ "name": "The Gullet",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "w": "wetfloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRoooRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRooooooRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRoooooooRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRooooooRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRooooRRRRRRRRRRRooRRRRRRRoooooooRRRRRR",
+  "RRRRRRRooRRRRRRRRRRoooLRRRRooooooooooooRRR",
+  "RRRRRRRooRRRRRRRRRRoooooooooooooooooLooRRR",
+  "RRRRRRRooooRRRRRRRoooooooooLoooooooooooRRR",
+  "RRRRRoooooooRRRRRRRooooooRRRRoooooRRRRRRRR",
+  "RRRRooooooooLRRRRRRRoooRRRRRRRRoooRRRRRRRR",
+  "RRRRoLoooooooRRRRRRRooRRRRRRRRRoooRRRRRRRR",
+  "RRRoooooooooooRRRRRRooRRRRRRRRRoooRRRRRRRR",
+  "RRRoooooooooooRRRRRRooRRRRRRRRRwwwRRRRRRRR",
+  "RRRooooooooooRRRRRRRRRRRRRRRRRRwwwRRRRRRRR",
+  "RRRRooooooooRRRRRRRRRRRRRRRRRRRwwwRRRRRRRR",
+  "RRRRRRRwoooRRRRRRRRRRRRRRRRRRRRoooRRRRRRRR",
+  "RRRRRRRwwRRRRRRRRRRRRRRRRRRRRRRoooRRRRRRRR",
+  "RRRRRRRwwRRRRRRRRRoooooRRRRRRooooooooRRRRR",
+  "RRRRRRRwwRRRRRRRRoooooooooRooLooooooooRRRR",
+  "RRRRRRRwwRRRRRRRooLooooooLooooooooooooRRRR",
+  "RRRRRRRwwRRRRRRRoooooooooooooooooooooRRRRR",
+  "RRRRRRRwwRRRRRRRoooooooooooooooooooooRRRRR",
+  "RRRRRRRwwwwwwwwwwooooooooooooooooooLoRRRRR",
+  "RRRRRRRwwwwwwwwwwooooooooooRRoooooooRRRRRR",
+  "RRRRRRRRRRRRwwRRRooooooooRRRRRoooooRRRRRRR",
+  "RRRRRRRRRRRwwwwwRRRooooRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRwwwwwwwRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRwwwwRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 20,
+   "y": 31
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     31,
+     17,
+     33,
+     19
+    ],
+    [
+     7,
+     20,
+     7,
+     28
+    ],
+    [
+     8,
+     21,
+     8,
+     28
+    ],
+    [
+     9,
+     27,
+     16,
+     28
+    ],
+    [
+     12,
+     29,
+     13,
+     32
+    ],
+    [
+     11,
+     30,
+     11,
+     31
+    ],
+    [
+     14,
+     30,
+     15,
+     32
+    ],
+    [
+     10,
+     31,
+     10,
+     31
+    ],
+    [
+     16,
+     31,
+     16,
+     31
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "below": {
+     "gg.tide": 2
+    }
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     31,
+     13,
+     33,
+     16
+    ]
+   ]
+  },
+  {
+   "when": {
+    "atLeast": {
+     "gg.tide": 2
+    }
+   },
+   "kind": "plank",
+   "at": [
+    [
+     32,
+     17,
+     32,
+     19
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "found.gurgle.gullnook"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     7,
+     11,
+     8,
+     11
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.open.gullet"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     20,
+     7,
+     21,
+     7
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 5,
+   "y": 15,
+   "r": 2.6,
+   "color": 15773792
+  },
+  {
+   "x": 36,
+   "y": 11,
+   "r": 2.6,
+   "color": 9427184
+  },
+  {
+   "x": 21,
+   "y": 32,
+   "r": 3.2,
+   "color": 13624575
+  },
+  {
+   "x": 21,
+   "y": 15,
+   "r": 2.4,
+   "color": 16767392
+  },
+  {
+   "x": 5,
+   "y": 17,
+   "r": 2.2,
+   "color": 16765040
+  },
+  {
+   "x": 10,
+   "y": 14,
+   "r": 2.2,
+   "color": 16765040
+  },
+  {
+   "x": 11,
+   "y": 17,
+   "r": 2.2,
+   "color": 16765040
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "not": [
+     "gurgle.met",
+     "gurgle.prof"
+    ]
+   },
+   "text": "Follow the cave to the right. Charlee can hear somebody!",
+   "at": [
+    32,
+    25
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.prof"
+   },
+   "text": "Float the Professor out! Turn the wheel in his cave.",
+   "at": [
+    29,
+    23
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.key",
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
+   "text": "The key is in the low tunnel. Turn a wheel to let the water out.",
+   "at": [
+    18,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.key"
+   },
+   "text": "The water's out. Walk along the bottom of the low tunnel (left side).",
+   "at": [
+    8,
+    18
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.open.gullet",
+    "below": {
+     "gg.tide": 2
+    }
+   },
+   "text": "Got the key! Turn a wheel to fill the cave, then ride up on the raft.",
+   "at": [
+    29,
+    23
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.open.gullet"
+   },
+   "text": "Up over the raft and round to the iron gate.",
+   "at": [
+    20,
+    8
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.done"
+   },
+   "text": "Through the iron gate and on.",
+   "at": [
+    20,
+    1
+   ]
+  }
+ ],
+ "dark": {
+  "alpha": 0.7,
+  "lamp": 5
+ }
+}

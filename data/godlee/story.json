@@ -217,6 +217,28 @@
   "q-csbell-3-find": "The great bell",
   "cloudspire-pem": "Grandmother Pem",
   "q-csyak-3-find": "Dumpling the yak",
+  "gurgle-pearl": "Pearl",
+  "gurgle-prof": "Professor Plunge",
+  "gurgle-sealmum": "Button's mum",
+  "gurgle-button2": "Button",
+  "gurgle-stuck": "Someone in a hole",
+  "gurgle-prof1": "Professor Plunge",
+  "gurgle-crab0": "A lamp crab",
+  "gurgle-crab1": "A lamp crab",
+  "gurgle-crab2": "A lamp crab",
+  "gurgle-bat0": "A sleeping bat",
+  "gurgle-bat1": "A sleeping bat",
+  "gurgle-bat2": "A sleeping bat",
+  "gurgle-prof2": "Professor Plunge",
+  "gurgle-prof3": "Professor Plunge",
+  "gurgle-wick": "A very small lamp crab",
+  "gurgle-prof4": "Professor Plunge",
+  "gurgle-clonk": "Old Clonk",
+  "gurgle-clonk2": "Old Clonk",
+  "gurgle-pup": "Button",
+  "gurgle-prof5": "Professor Plunge",
+  "plunge": "Professor Plunge",
+  "gurgle-prof6": "Professor Plunge",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -14694,6 +14716,3125 @@
    "name": "Dumpling the yak"
   },
   {
+   "id": "gurgle-w-shore1",
+   "map": "gl-gg-shore",
+   "x": 21,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "not": "gurgle.turned"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A rusty iron wheel on a stone post. Under the sand, something goes glug."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's a sluice. There's a gate down there, and this wheel opens and shuts it.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"So I can let the sea into the gully, or let it out again!\""
+      },
+      {
+       "set": {
+        "gurgle.turned": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "set": {
+        "gg.tide": 0
+       }
+      },
+      {
+       "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "gg.tide": 2
+       }
+      },
+      {
+       "toast": "Glug, glug, GURGLE. The water is coming up!"
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-w-shore2",
+   "map": "gl-gg-shore",
+   "x": 33,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "set": {
+        "gg.tide": 0
+       }
+      },
+      {
+       "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "gg.tide": 2
+       }
+      },
+      {
+       "toast": "Glug, glug, GURGLE. The water is coming up!"
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-pool1",
+   "map": "gl-gg-shore",
+   "x": 8,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Limpets, clamped down tight. At high tide each one crawls off to graze on the rock, and then it goes back to its very own spot."
+    },
+    {
+     "say": "rhea",
+     "text": "\"They fit so well they leave a mark on the stone. It's called a home scar.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee tries to lick one off. The limpet wins."
+    }
+   ],
+   "name": "A rock pool"
+  },
+  {
+   "id": "gurgle-pool2",
+   "map": "gl-gg-shore",
+   "x": 15,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Red blobs like wine gums. In the water they open into flowers."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Sea anemones. They're animals, not flowers. The petals are stinging arms.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee sniffs one. It closes up. Charlee looks hurt."
+    }
+   ],
+   "name": "A rock pool"
+  },
+  {
+   "id": "gurgle-pool3",
+   "map": "gl-gg-shore",
+   "x": 38,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A hermit crab trundles past in a whelk shell. A smaller one follows it, watching the shell very closely."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Hermit crabs don't grow their own shells. They borrow empty ones, and swap for a bigger one when they get too fat.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Sometimes they queue up in order of size, and everybody swaps at once!\""
+    }
+   ],
+   "name": "A rock pool"
+  },
+  {
+   "id": "gurgle-find-raftbox",
+   "map": "gl-gg-shore",
+   "x": 28,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tin box, wedged on the rock where nobody could ever climb to it. Unless they floated."
+    },
+    {
+     "say": "",
+     "text": "Inside: some old coins, and a note. \"IF YOU CAN READ THIS, THE TIDE IS IN. NETTIE SUDS.\""
+    },
+    {
+     "set": {
+      "found.gurgle.raftbox": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.raftbox"
+   },
+   "name": "A tin box on the rock"
+  },
+  {
+   "id": "gurgle-find-gullybed",
+   "map": "gl-gg-shore",
+   "x": 25,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Down on the bottom of the gully, half buried in wet sand: a lost purse. Four crabs are using it as a bus shelter."
+    },
+    {
+     "set": {
+      "found.gurgle.gullybed": true
+     }
+    },
+    {
+     "pay": -15,
+     "then": []
+    },
+    {
+     "toast": "Found: 15 coin"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.gullybed",
+    "below": {
+     "gg.tide": 1
+    }
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "gurgle-pearl",
+   "map": "gl-gg-shore",
+   "x": 6,
+   "y": 12,
+   "look": "gg-pearl",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.done"
+     },
+     "then": [
+      {
+       "say": "gurgle-pearl",
+       "text": "\"Button waved at me this morning. Well, he scratched. But it was AT me.\""
+      },
+      {
+       "say": "gurgle-pearl",
+       "text": "\"Old Clonk comes down to the cave mouth sometimes to show off his copper. The other crabs are ever so jealous.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.gurgle.1"
+       },
+       "then": [
+        {
+         "say": "gurgle-pearl",
+         "text": "\"Turn the wheel to let the sea out of the gully, then walk across the bottom. I'll keep watch here.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "gurgle-pearl",
+         "text": "\"You're Lee! You're the one with the rocket! Listen. No, really listen. Can you hear it?\""
+        },
+        {
+         "say": "",
+         "text": "From the rocks across the gully comes a long, sad call. A grey seal lies at the edge of the sea, staring at a cave in the cliff."
+        },
+        {
+         "say": "gurgle-pearl",
+         "text": "\"That's her mum. Button's only three weeks old. He's still got his white fluff, he can hardly swim. He went in there on the last big tide and he hasn't come out.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"In the caves? What are they called?\""
+        },
+        {
+         "say": "gurgle-pearl",
+         "text": "\"The Gurgles. Because they gurgle. Nobody goes in. The sea comes up inside, and there's a hundred ways to get lost.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Charlee doesn't get lost. He's got a nose the size of a teapot.\""
+        },
+        {
+         "say": "ash",
+         "text": "\"Wuff!\""
+        },
+        {
+         "say": "gurgle-pearl",
+         "text": "\"I've told Old Salt. He's watching the tide, and he'll ring the harbour bell if anything looks wrong. Rule one of the lifeboat: nobody goes near a sea cave unless a grown-up knows, because the tide can shut the door behind you.\""
+        },
+        {
+         "say": "gurgle-pearl",
+         "text": "\"Rule two: somebody stays outside. That's me. I'm nine and three quarters. Take my lamp.\""
+        },
+        {
+         "choose": "Go in and find Button?",
+         "options": [
+          {
+           "label": "We'll find him",
+           "do": [
+            {
+             "say": "gurgle-pearl",
+             "text": "\"YES! Look, there's an old wheel by the gully. My gran said the smugglers built it. It moves the water.\""
+            },
+            {
+             "set": {
+              "quest.gurgle.1": true,
+              "gg.tide": 2
+             }
+            },
+            {
+             "toast": "New: the wheels. Press the button shown over a wheel to turn it."
+            }
+           ]
+          },
+          {
+           "label": "Not yet",
+           "do": [
+            {
+             "say": "gurgle-pearl",
+             "text": "\"All right. She'll be here. So will I.\""
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Pearl"
+  },
+  {
+   "id": "gurgle-sealmum",
+   "map": "gl-gg-shore",
+   "x": 32,
+   "y": 15,
+   "look": "gg-sealmum",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "She's asleep on the warm sand, with Button's chin on her back. She opens one eye, looks at Lee for a long moment, and closes it again."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The big seal looks at Lee with huge dark eyes. Then she looks at the cave. She makes a small sound in her throat."
+      },
+      {
+       "say": "rhea",
+       "text": "\"I know. We're going to get him.\""
+      }
+     ]
+    }
+   ],
+   "name": "Button's mum"
+  },
+  {
+   "id": "gurgle-button2",
+   "map": "gl-gg-shore",
+   "x": 34,
+   "y": 16,
+   "look": "gg-pup",
+   "talk": [
+    {
+     "say": "",
+     "text": "Button rolls onto his back and sneezes."
+    },
+    {
+     "say": "rhea",
+     "text": "\"He'll lose the white fluff soon and get a proper waterproof coat. Then there'll be no stopping him.\""
+    }
+   ],
+   "when": {
+    "flag": "gurgle.done"
+   },
+   "name": "Button"
+  },
+  {
+   "id": "gurgle-w-gullet1",
+   "map": "gl-gg-gullet",
+   "x": 18,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "set": {
+        "gg.tide": 0
+       }
+      },
+      {
+       "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "gg.tide": 2
+       }
+      },
+      {
+       "toast": "Glug, glug, GURGLE. The water is coming up!"
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-w-gullet2",
+   "map": "gl-gg-gullet",
+   "x": 29,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "set": {
+        "gg.tide": 0
+       }
+      },
+      {
+       "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "gg.tide": 2
+       }
+      },
+      {
+       "toast": "Glug, glug, GURGLE. The water is coming up!"
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-drips",
+   "map": "gl-gg-gullet",
+   "x": 25,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Drip. A drop falls from the roof, right on the point of the stone. Drip."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Every drop leaves a tiny speck of rock behind. That's a stalagmite. It might grow the width of a fingernail in a hundred years.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee sits down to watch it grow. After four seconds, he gives up."
+    }
+   ],
+   "name": "A stalagmite"
+  },
+  {
+   "id": "gurgle-mark",
+   "map": "gl-gg-gullet",
+   "x": 23,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody has chalked an arrow, and a poem."
+    },
+    {
+     "say": "",
+     "text": "\"WHEN SHE'S IN, YOU FLOAT ABOUT. YOU CAN WALK WHEN SHE GOES OUT. MIND YOUR HEAD. N. SUDS.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"She. The sea! In, you float. Out, you walk.\""
+    }
+   ],
+   "name": "Chalk on the wall"
+  },
+  {
+   "id": "gurgle-stuck",
+   "map": "gl-gg-gullet",
+   "x": 34,
+   "y": 25,
+   "look": "gg-profstuck",
+   "talk": [
+    {
+     "run": "gg.stuck"
+    }
+   ],
+   "when": {
+    "not": "gurgle.prof"
+   },
+   "name": "Someone in a hole"
+  },
+  {
+   "id": "gurgle-prof1",
+   "map": "gl-gg-gullet",
+   "x": 30,
+   "y": 27,
+   "look": "gg-prof",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.key"
+     },
+     "then": [
+      {
+       "say": "gurgle-prof",
+       "text": "\"You've got the key! Now float up on the raft, and through the iron gate. I'll be right behind you. Well, I'll be behind you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "gurgle-prof",
+       "text": "\"The key's in the low tunnel, on a crab. Let the water OUT and walk along the bottom: it starts on the far side of the first cave.\""
+      },
+      {
+       "say": "gurgle-prof",
+       "text": "\"I'd come too, but I've only just got dry.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "gurgle.prof",
+    "not": "gurgle.lake"
+   },
+   "name": "Professor Plunge"
+  },
+  {
+   "id": "gurgle-crab0",
+   "map": "gl-gg-gullet",
+   "x": 5,
+   "y": 17,
+   "look": "gg-lampcrab",
+   "talk": [
+    {
+     "say": "",
+     "text": "This one still looks a bit bald without its key."
+    }
+   ],
+   "when": {
+    "flag": "gurgle.key"
+   },
+   "name": "A lamp crab"
+  },
+  {
+   "id": "gurgle-crab1",
+   "map": "gl-gg-gullet",
+   "x": 10,
+   "y": 14,
+   "look": "gg-lampcrab",
+   "talk": [
+    {
+     "say": "",
+     "text": "The little crab waves a claw. Its lantern glows. It seems very proud of it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"The lamp crabs must polish them.\""
+    }
+   ],
+   "when": {
+    "flag": "gurgle.key"
+   },
+   "name": "A lamp crab"
+  },
+  {
+   "id": "gurgle-crab2",
+   "map": "gl-gg-gullet",
+   "x": 11,
+   "y": 17,
+   "look": "gg-lampcrab",
+   "talk": [
+    {
+     "say": "",
+     "text": "The little crab waves a claw. Its lantern glows. It seems very proud of it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"The lamp crabs must polish them.\""
+    }
+   ],
+   "when": {
+    "flag": "gurgle.key"
+   },
+   "name": "A lamp crab"
+  },
+  {
+   "id": "gurgle-loose-gullnook",
+   "map": "gl-gg-gullet",
+   "x": 7,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "There's a cold draught between these stones. Charlee pushes his nose in and wags."
+    },
+    {
+     "say": "rhea",
+     "text": "\"There's a gap behind here! Give me a paw, Charlee.\""
+    },
+    {
+     "set": {
+      "found.gurgle.gullnook": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.gullnook"
+   },
+   "name": "Loose stones"
+  },
+  {
+   "id": "gurgle-find-souwester",
+   "map": "gl-gg-gullet",
+   "x": 7,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tiny round cave. Somebody used to sleep here: there's a blanket, a candle, and a bright yellow sou'wester, knitted."
+    },
+    {
+     "say": "rhea",
+     "text": "\"A knitted rain hat. That's the worst idea for a hat I've ever seen.\""
+    },
+    {
+     "say": "",
+     "text": "Loughlan is going to love it."
+    },
+    {
+     "set": {
+      "hat.souwester": true
+     }
+    },
+    {
+     "set": {
+      "hat.souwester": true
+     }
+    },
+    {
+     "toast": "Hat found: A yellow knitted sou'wester"
+    }
+   ],
+   "when": {
+    "not": "hat.souwester"
+   },
+   "name": "Something yellow"
+  },
+  {
+   "id": "gurgle-find-raftbed",
+   "map": "gl-gg-gullet",
+   "x": 31,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under where the raft floats, there's a jam jar on the bottom, stuck in the sand. Somebody has been saving up."
+    },
+    {
+     "set": {
+      "found.gurgle.raftbed": true
+     }
+    },
+    {
+     "pay": -18,
+     "then": []
+    },
+    {
+     "toast": "Found: 18 coin"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.raftbed",
+    "below": {
+     "gg.tide": 1
+    }
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "gurgle-find-sumpjar",
+   "map": "gl-gg-gullet",
+   "x": 14,
+   "y": 31,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little side pool with a bottle in it. In the bottle: a honey salve, sealed with wax, good as new."
+    },
+    {
+     "set": {
+      "found.gurgle.sumpjar": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.sumpjar",
+    "below": {
+     "gg.tide": 1
+    }
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "gurgle-gate-gullet",
+   "map": "gl-gg-gullet",
+   "x": 20,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.key"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The key squeals. The gate squeals. Charlee joins in."
+      },
+      {
+       "set": {
+        "gurgle.open.gullet": true
+       }
+      },
+      {
+       "sfx": "clank"
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "An iron gate, rusty but strong. It's locked."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It needs a big old key. I bet somebody down here has got it.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "gurgle.open.gullet"
+   },
+   "name": "A locked gate"
+  },
+  {
+   "id": "gurgle-dropsign",
+   "map": "gl-gg-gullet",
+   "x": 23,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Painted on a barrel lid: \"QUICK WAY DOWN. BEND YOUR KNEES. N.S.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"It drops back into the first cave. One way only: too high to climb back up.\""
+    }
+   ],
+   "name": "A smuggler's sign"
+  },
+  {
+   "id": "gurgle-bat0",
+   "map": "gl-gg-gullet",
+   "x": 25,
+   "y": 10,
+   "look": "gg-bat",
+   "talk": [
+    {
+     "say": "",
+     "text": "A furry little bat, upside down and fast asleep, with its wings wrapped round it like a blanket."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Shh. They sleep all winter. If you wake one up, it uses up the fat it needs to last till spring.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee tiptoes past. It's the quietest he's ever been."
+    }
+   ],
+   "name": "A sleeping bat"
+  },
+  {
+   "id": "gurgle-bat1",
+   "map": "gl-gg-gullet",
+   "x": 26,
+   "y": 10,
+   "look": "gg-bat",
+   "talk": [
+    {
+     "say": "",
+     "text": "A furry little bat, upside down and fast asleep, with its wings wrapped round it like a blanket."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Shh. They sleep all winter. If you wake one up, it uses up the fat it needs to last till spring.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee tiptoes past. It's the quietest he's ever been."
+    }
+   ],
+   "name": "A sleeping bat"
+  },
+  {
+   "id": "gurgle-bat2",
+   "map": "gl-gg-gullet",
+   "x": 28,
+   "y": 9,
+   "look": "gg-bat",
+   "talk": [
+    {
+     "say": "",
+     "text": "A furry little bat, upside down and fast asleep, with its wings wrapped round it like a blanket."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Shh. They sleep all winter. If you wake one up, it uses up the fat it needs to last till spring.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee tiptoes past. It's the quietest he's ever been."
+    }
+   ],
+   "name": "A sleeping bat"
+  },
+  {
+   "id": "gurgle-w-lake1",
+   "map": "gl-gg-lake",
+   "x": 11,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "choose": "The water is at high tide. Turn the wheel to...",
+       "options": [
+        {
+         "label": "Low tide",
+         "do": [
+          {
+           "set": {
+            "gg.tide": 0
+           }
+          },
+          {
+           "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+          }
+         ]
+        },
+        {
+         "label": "Half tide",
+         "do": [
+          {
+           "set": {
+            "gg.tide": 1
+           }
+          },
+          {
+           "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+          }
+         ]
+        },
+        {
+         "label": "Leave it",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "atLeast": {
+         "gg.tide": 1
+        }
+       },
+       "then": [
+        {
+         "choose": "The water is at half tide. Turn the wheel to...",
+         "options": [
+          {
+           "label": "Low tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 0
+             }
+            },
+            {
+             "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+            }
+           ]
+          },
+          {
+           "label": "High tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 2
+             }
+            },
+            {
+             "toast": "Glug, glug, GURGLE. The water is coming up!"
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "The water is at low tide. Turn the wheel to...",
+         "options": [
+          {
+           "label": "Half tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 1
+             }
+            },
+            {
+             "toast": "Glug, glug, GURGLE. The water is coming up!"
+            }
+           ]
+          },
+          {
+           "label": "High tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 2
+             }
+            },
+            {
+             "toast": "Glug, glug, GURGLE. The water is coming up!"
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-w-lake2",
+   "map": "gl-gg-lake",
+   "x": 45,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "choose": "The water is at high tide. Turn the wheel to...",
+       "options": [
+        {
+         "label": "Low tide",
+         "do": [
+          {
+           "set": {
+            "gg.tide": 0
+           }
+          },
+          {
+           "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+          }
+         ]
+        },
+        {
+         "label": "Half tide",
+         "do": [
+          {
+           "set": {
+            "gg.tide": 1
+           }
+          },
+          {
+           "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+          }
+         ]
+        },
+        {
+         "label": "Leave it",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "atLeast": {
+         "gg.tide": 1
+        }
+       },
+       "then": [
+        {
+         "choose": "The water is at half tide. Turn the wheel to...",
+         "options": [
+          {
+           "label": "Low tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 0
+             }
+            },
+            {
+             "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+            }
+           ]
+          },
+          {
+           "label": "High tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 2
+             }
+            },
+            {
+             "toast": "Glug, glug, GURGLE. The water is coming up!"
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "The water is at low tide. Turn the wheel to...",
+         "options": [
+          {
+           "label": "Half tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 1
+             }
+            },
+            {
+             "toast": "Glug, glug, GURGLE. The water is coming up!"
+            }
+           ]
+          },
+          {
+           "label": "High tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 2
+             }
+            },
+            {
+             "toast": "Glug, glug, GURGLE. The water is coming up!"
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-rest-lake",
+   "map": "gl-gg-lake",
+   "x": 6,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A fire of dry driftwood, crackling away. The Professor has a pan of sausages on it. Lee and Charlee warm their toes and their paws."
+    },
+    {
+     "heal": true
+    },
+    {
+     "toast": "Everyone feels better. Game saved."
+    }
+   ],
+   "name": "Rest by the fire"
+  },
+  {
+   "id": "gurgle-prof2",
+   "map": "gl-gg-lake",
+   "x": 8,
+   "y": 26,
+   "look": "gg-prof",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.grotto"
+     },
+     "then": [
+      {
+       "say": "gurgle-prof",
+       "text": "\"I shall guard the sausages. It's dangerous work. Your dog has been looking at them.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": [
+         "gurgle.bung",
+         "gurgle.oars"
+        ]
+       },
+       "then": [
+        {
+         "say": "gurgle-prof",
+         "text": "\"A bung AND oars? Then fill the lake to the very top and that boat's as good as a ship!\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "gurgle.oars"
+         },
+         "then": [
+          {
+           "say": "gurgle-prof",
+           "text": "\"Oars! Splendid. Now, a hole in a boat wants a bung in it. That old wreck must have had one. Let the water ALL the way out and go and look.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "gurgle.bung"
+           },
+           "then": [
+            {
+             "say": "gurgle-prof",
+             "text": "\"A bung! Splendid. Now you want oars. I can see something on the island, but its sides are too steep to climb from the bottom, and the stones are drowned when it's full.\""
+            },
+            {
+             "say": "gurgle-prof",
+             "text": "\"Hmm. Not too low. Not too high. If only there were something in the MIDDLE.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "gurgle-prof",
+             "text": "\"Lee, my dear boy! I ran ahead. I got here first by falling down a different hole. Sausage?\""
+            },
+            {
+             "say": "gurgle-prof",
+             "text": "\"This wheel's a clever one. It has THREE settings: low, half and high. I'd say this lake wants all of them.\""
+            },
+            {
+             "say": "gurgle-prof",
+             "text": "\"The boat's got a hole in it and no oars. Apart from that, it's perfect.\""
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Professor Plunge"
+  },
+  {
+   "id": "gurgle-wreckbox",
+   "map": "gl-gg-lake",
+   "x": 27,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.bung"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The Saucy Sprat. She sank with a hundred bars of soap in her. It must have been the cleanest shipwreck in history."
+      }
+     ],
+     "else": [
+      {
+       "mood": "mystery"
+      },
+      {
+       "say": "",
+       "text": "An old fishing boat, lying on her side in the mud. THE SAUCY SPRAT, says the paint. Something inside goes click. Click click."
+      },
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "battle": "gl-adv-gurgle-wreck-late",
+         "win": [
+          {
+           "say": "",
+           "text": "In the bottom of the boat is a hole, and in the hole, a fat round cork."
+          },
+          {
+           "say": "rhea",
+           "text": "\"A bung! You pull it out on land to drain the boat, and you push it back in before you float her. Somebody forgot the second bit.\""
+          },
+          {
+           "set": {
+            "gurgle.bung": true
+           }
+          },
+          {
+           "toast": "Got a bung for the little boat!"
+          },
+          {
+           "pay": -12,
+           "then": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "battle": "gl-adv-gurgle-wreck",
+         "win": [
+          {
+           "say": "",
+           "text": "In the bottom of the boat is a hole, and in the hole, a fat round cork."
+          },
+          {
+           "say": "rhea",
+           "text": "\"A bung! You pull it out on land to drain the boat, and you push it back in before you float her. Somebody forgot the second bit.\""
+          },
+          {
+           "set": {
+            "gurgle.bung": true
+           }
+          },
+          {
+           "toast": "Got a bung for the little boat!"
+          },
+          {
+           "pay": -12,
+           "then": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "mood": ""
+      }
+     ]
+    }
+   ],
+   "name": "The old wreck"
+  },
+  {
+   "id": "gurgle-find-oars",
+   "map": "gl-gg-lake",
+   "x": 26,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "On the dry top of the island, under a crack in the roof where daylight comes down: a pair of oars, laid neatly side by side."
+    },
+    {
+     "say": "rhea",
+     "text": "\"You can only get here at half tide. Nettie Suds, you were sneaky.\""
+    },
+    {
+     "set": {
+      "gurgle.oars": true
+     }
+    },
+    {
+     "toast": "Got the oars!"
+    }
+   ],
+   "when": {
+    "not": "gurgle.oars"
+   },
+   "name": "A pair of oars"
+  },
+  {
+   "id": "gurgle-boat",
+   "map": "gl-gg-lake",
+   "x": 14,
+   "y": 19,
+   "look": "gg-boat",
+   "talk": [
+    {
+     "if": {
+      "flag": [
+       "gurgle.bung",
+       "gurgle.oars"
+      ],
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "choose": "Row across?",
+       "options": [
+        {
+         "label": "Row across",
+         "do": [
+          {
+           "if": {
+            "eq": {
+             "at.gurgle-boat": "39,15"
+            }
+           },
+           "then": [
+            {
+             "hop": {
+              "x": 39,
+              "y": 15
+             }
+            },
+            {
+             "hop": {
+              "x": 14,
+              "y": 19,
+              "with": "gurgle-boat"
+             }
+            },
+            {
+             "hop": {
+              "x": 13,
+              "y": 19
+             }
+            }
+           ],
+           "else": [
+            {
+             "hop": {
+              "x": 14,
+              "y": 19
+             }
+            },
+            {
+             "hop": {
+              "x": 39,
+              "y": 15,
+              "with": "gurgle-boat"
+             }
+            },
+            {
+             "hop": {
+              "x": 40,
+              "y": 15
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "not": "gurgle.bung"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "A little blue rowing boat. There's a round hole in the bottom, the size of a cork."
+        },
+        {
+         "say": "rhea",
+         "text": "\"It'll fill up like a bath. I need something to plug that.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "not": "gurgle.oars"
+         },
+         "then": [
+          {
+           "say": "",
+           "text": "The hole will take the bung nicely. But there are no oars."
+          },
+          {
+           "say": "rhea",
+           "text": "\"We could paddle with Charlee's ears.\""
+          },
+          {
+           "say": "",
+           "text": "Charlee sits on his ears."
+          }
+         ],
+         "else": [
+          {
+           "say": "",
+           "text": "The bung's in. The oars are in. But the boat is sitting on the bottom."
+          },
+          {
+           "say": "rhea",
+           "text": "\"It needs a full lake to float. All the way to high tide.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A little rowing boat"
+  },
+  {
+   "id": "gurgle-find-lakebed1",
+   "map": "gl-gg-lake",
+   "x": 33,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Out on the empty lake bed, winking in the lamplight: three silver buttons and a spoon. A crab was saving them."
+    },
+    {
+     "set": {
+      "found.gurgle.lakebed1": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.lakebed1",
+    "below": {
+     "gg.tide": 1
+    }
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "gurgle-find-lakebed2",
+   "map": "gl-gg-lake",
+   "x": 21,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Half buried in the mud: a soap dish, solid silver. Of course it is."
+    },
+    {
+     "set": {
+      "found.gurgle.lakebed2": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.lakebed2",
+    "below": {
+     "gg.tide": 1
+    }
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "gurgle-still",
+   "map": "gl-gg-lake",
+   "x": 5,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The lake doesn't make a sound. Far off, one drip falls. The ring it makes spreads, and spreads, and spreads."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's joined to the sea, deep down. When the tide pushes in out there, the whole lake breathes.\""
+    }
+   ],
+   "name": "The still black water"
+  },
+  {
+   "id": "gurgle-w-grotto",
+   "map": "gl-gg-grotto",
+   "x": 11,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "set": {
+        "gg.tide": 0
+       }
+      },
+      {
+       "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "gg.tide": 2
+       }
+      },
+      {
+       "toast": "Glug, glug, GURGLE. The water is coming up!"
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-moons-0",
+   "map": "gl-gg-grotto",
+   "x": 18,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.moons.0"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Its little flame burns steadily."
+      }
+     ],
+     "else": [
+      {
+       "if": {},
+       "then": [
+        {
+         "set": {
+          "gurgle.moons.0": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "toast": "The lamp is lit. It stays lit!"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "The lamp flares up green, burps, and goes out. So do all the others."
+        },
+        {
+         "sfx": "burp"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Wrong order. The picture on the wall must mean something.\""
+        },
+        {
+         "set": {
+          "gurgle.moons.0": false,
+          "gurgle.moons.1": false,
+          "gurgle.moons.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A lamp shaped like the Moon"
+  },
+  {
+   "id": "gurgle-moons-1",
+   "map": "gl-gg-grotto",
+   "x": 25,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.moons.1"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Its little flame burns steadily."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": [
+         "gurgle.moons.0"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.moons.1": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "toast": "The lamp is lit. It stays lit!"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "The lamp flares up green, burps, and goes out. So do all the others."
+        },
+        {
+         "sfx": "burp"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Wrong order. The picture on the wall must mean something.\""
+        },
+        {
+         "set": {
+          "gurgle.moons.0": false,
+          "gurgle.moons.1": false,
+          "gurgle.moons.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A lamp shaped like the Moon"
+  },
+  {
+   "id": "gurgle-moons-2",
+   "map": "gl-gg-grotto",
+   "x": 21,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.moons.2"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Its little flame burns steadily."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": [
+         "gurgle.moons.0",
+         "gurgle.moons.1"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "gurgle.moons.2": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "set": {
+          "gurgle.moons": true
+         }
+        },
+        {
+         "mood": "wonder"
+        },
+        {
+         "say": "",
+         "text": "The third lamp catches. All three shine out together, thin Moon, half Moon, full Moon."
+        },
+        {
+         "say": "",
+         "text": "Somewhere behind the rock there's a deep, slow click. And then the dark on the far side of the grotto simply lifts, like a curtain."
+        },
+        {
+         "say": "rhea",
+         "text": "\"They grow! That's the order. A thin Moon, then half, then full. It takes about two weeks.\""
+        },
+        {
+         "toast": "The iron gate on the right has opened!"
+        },
+        {
+         "mood": ""
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "The lamp flares up green, burps, and goes out. So do all the others."
+        },
+        {
+         "sfx": "burp"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Wrong order. The picture on the wall must mean something.\""
+        },
+        {
+         "set": {
+          "gurgle.moons.0": false,
+          "gurgle.moons.1": false,
+          "gurgle.moons.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A lamp shaped like the Moon"
+  },
+  {
+   "id": "gurgle-mural",
+   "map": "gl-gg-grotto",
+   "x": 15,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Three Moons, painted on a slab of stone. A thin one, then a half, then a full one, with arrows between them. Under them: one dot, two dots, three dots."
+    },
+    {
+     "say": "rhea",
+     "text": "\"One, two, three. It's an order! The Moon grows from thin to full.\""
+    }
+   ],
+   "name": "A picture on the wall"
+  },
+  {
+   "id": "gurgle-glow",
+   "map": "gl-gg-grotto",
+   "x": 5,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Hundreds of tiny blue lights hang from the roof on sticky, beaded threads, like a sky full of stars."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Cave glow-worms. They're not worms, they're the grubs of a little fly. The light brings insects in, and the sticky threads catch them.\""
+    },
+    {
+     "say": "",
+     "text": "It's beautiful. It is also somebody's dinner table."
+    }
+   ],
+   "name": "Threads of blue light"
+  },
+  {
+   "id": "gurgle-moongate",
+   "map": "gl-gg-grotto",
+   "x": 28,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "No keyhole and no handle. Three little Moons are cut into the bar. They aren't lit."
+    }
+   ],
+   "when": {
+    "not": "gurgle.moons"
+   },
+   "name": "A gate with no keyhole"
+  },
+  {
+   "id": "gurgle-prof3",
+   "map": "gl-gg-grotto",
+   "x": 17,
+   "y": 17,
+   "look": "gg-prof",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.moon"
+     },
+     "then": [
+      {
+       "say": "gurgle-prof",
+       "text": "\"The missing Moon! Up you go, through the top of the far cave. I'll follow at a sensible distance.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "gurgle.moons"
+       },
+       "then": [
+        {
+         "say": "gurgle-prof",
+         "text": "\"I helped. I want it written down that I helped.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "gurgle-prof",
+         "text": "\"Three lamps! Light the biggest first, I say! ...No? It burped at me. Twice.\""
+        },
+        {
+         "say": "gurgle-prof",
+         "text": "\"One's just here. One's across the low pool, so you'd want the water OUT. And one's up beyond the raft, so you'd want it IN.\""
+        },
+        {
+         "say": "gurgle-prof",
+         "text": "\"As for the order, there's a picture on the wall, but I haven't got my reading glasses.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Professor Plunge"
+  },
+  {
+   "id": "gurgle-moon",
+   "map": "gl-gg-grotto",
+   "x": 32,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "mood": "wonder"
+    },
+    {
+     "say": "",
+     "text": "On a stone stand, in a ring of blue light, sits a Moon the size of a dinner plate. It's made of brass, and there's a peg on the back."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's a piece of something. A clock! The Moon's the hand that's missing!\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"The Moon pulls the sea up into two bulges, one on each side of the world, and we spin through both. That's why there are two high tides, just over twelve hours apart. So a tide clock would need a Moon to run it.\""
+    },
+    {
+     "set": {
+      "gurgle.moon": true,
+      "quest.gurgle.5": true
+     }
+    },
+    {
+     "toast": "Got the brass Moon!"
+    },
+    {
+     "mood": ""
+    }
+   ],
+   "when": {
+    "not": "gurgle.moon"
+   },
+   "name": "A brass Moon"
+  },
+  {
+   "id": "gurgle-wick",
+   "map": "gl-gg-grotto",
+   "x": 35,
+   "y": 9,
+   "look": "gg-lampcrab",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.wickwaits"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "glKind"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "\"The tiny crab climbs onto Lee's boot, and holds on tight.\""
+        },
+        {
+         "if": {
+          "flag": "glKind"
+         },
+         "then": [
+          {
+           "kith": {
+            "species": "dock-brineback",
+            "level": 4,
+            "id": "gl-wick",
+            "name": "Wick",
+            "temperament": "curious"
+           }
+          },
+          {
+           "set": {
+            "gurgle.wick": true
+           }
+          },
+          {
+           "toast": "Wick the lamp crab joins! He waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee."
+          }
+         ],
+         "else": [
+          {
+           "set": {
+            "gurgle.wickwaits": true
+           }
+          },
+          {
+           "say": "rhea",
+           "text": "\"I haven't got anywhere to keep a crab yet. But when I have, you're first.\""
+          },
+          {
+           "say": "",
+           "text": "The crab blinks its lantern twice. It'll wait."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "The little crab blinks its lantern twice. It's still waiting."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A very small crab in a very small lantern. Its light has gone out. It taps the glass with one claw, sadly."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hold still, little one.\""
+      },
+      {
+       "say": "",
+       "text": "Lee opens the tiny door, trims the wick, and lights it from his own lamp. The crab's whole face glows."
+      },
+      {
+       "choose": "It won't stop looking at him.",
+       "options": [
+        {
+         "label": "Hold out a hand",
+         "do": [
+          {
+           "say": "",
+           "text": "\"The tiny crab climbs onto Lee's boot, and holds on tight.\""
+          },
+          {
+           "if": {
+            "flag": "glKind"
+           },
+           "then": [
+            {
+             "kith": {
+              "species": "dock-brineback",
+              "level": 4,
+              "id": "gl-wick",
+              "name": "Wick",
+              "temperament": "curious"
+             }
+            },
+            {
+             "set": {
+              "gurgle.wick": true
+             }
+            },
+            {
+             "toast": "Wick the lamp crab joins! He waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee."
+            }
+           ],
+           "else": [
+            {
+             "set": {
+              "gurgle.wickwaits": true
+             }
+            },
+            {
+             "say": "rhea",
+             "text": "\"I haven't got anywhere to keep a crab yet. But when I have, you're first.\""
+            },
+            {
+             "say": "",
+             "text": "The crab blinks its lantern twice. It'll wait."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Wave goodbye",
+         "do": [
+          {
+           "say": "",
+           "text": "The crab waves back, with great feeling. It'll be here if he changes his mind."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "gurgle.wick"
+   },
+   "name": "A very small lamp crab"
+  },
+  {
+   "id": "gurgle-find-grottobed",
+   "map": "gl-gg-grotto",
+   "x": 12,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "At the bottom of the low pool, among the crystals: a purple pebble with a hole right through it. No. It's a ring!"
+    },
+    {
+     "set": {
+      "found.gurgle.grottobed": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.grottobed",
+    "below": {
+     "gg.tide": 1
+    }
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "gurgle-w-store",
+   "map": "gl-gg-store",
+   "x": 30,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "atLeast": {
+       "gg.tide": 2
+      }
+     },
+     "then": [
+      {
+       "set": {
+        "gg.tide": 0
+       }
+      },
+      {
+       "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "gg.tide": 2
+       }
+      },
+      {
+       "toast": "Glug, glug, GURGLE. The water is coming up!"
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-log",
+   "map": "gl-gg-store",
+   "x": 13,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "THE LOG OF NETTIE SUDS, SMUGGLER."
+    },
+    {
+     "say": "",
+     "text": "\"Monday. The King has put a tax on soap. SOAP! So I shall bring it in by night, and Puddlebrook shall be clean.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's true, you know. Soap really was taxed, for more than a hundred years. People really did smuggle it.\""
+    },
+    {
+     "say": "",
+     "text": "\"Friday. My old crab, Clonk, sits on the sluice and guards the clock. He has grown again. He won't fit that bell for ever. I must find him something bigger before I go.\""
+    },
+    {
+     "say": "",
+     "text": "There aren't any more pages after that."
+    },
+    {
+     "set": {
+      "gurgle.log": true
+     }
+    }
+   ],
+   "name": "Nettie's log book"
+  },
+  {
+   "id": "gurgle-crate",
+   "map": "gl-gg-store",
+   "x": 12,
+   "y": 15,
+   "look": "gg-soap",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.gurgle-crate"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's just where it needs to be."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "It's heavy, but it slides on the wet floor. Walk into it and keep walking to push it."
+      },
+      {
+       "say": "",
+       "text": "If it gets stuck in a corner, leave and come back: it will be where it started."
+      }
+     ]
+    }
+   ],
+   "name": "A heavy crate of soap",
+   "push": [
+    {
+     "if": {
+      "eq": {
+       "at.gurgle-crate": "20,14"
+      },
+      "not": "set.gurgle-crate"
+     },
+     "then": [
+      {
+       "set": {
+        "set.gurgle-crate": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "The slab sinks under the crate. Chains rattle in the wall, and the iron gate slides up into the roof."
+      },
+      {
+       "say": "rhea",
+       "text": "\"A hundredweight of soap. That's what opens it. Nettie, you were a genius.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gurgle-soapgate",
+   "map": "gl-gg-store",
+   "x": 18,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "An iron gate with no handle. Chalked beside it: \"SOMETHING HEAVY ON THE MOON SLAB. NOT YOU, CLONK.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"There's a slab with a Moon on it, down on the lower floor.\""
+    }
+   ],
+   "name": "Chalk by the gate"
+  },
+  {
+   "id": "gurgle-prof4",
+   "map": "gl-gg-store",
+   "x": 26,
+   "y": 14,
+   "look": "gg-prof",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.gurgle-crate"
+     },
+     "then": [
+      {
+       "say": "gurgle-prof",
+       "text": "\"Onward! To the clock! I'll just finish smelling this one. Lavender.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "atLeast": {
+         "gg.tide": 1
+        }
+       },
+       "then": [
+        {
+         "say": "gurgle-prof",
+         "text": "\"The lower floor's under water and the crates are bobbing about like ducks. You can't push a thing that floats.\""
+        },
+        {
+         "say": "gurgle-prof",
+         "text": "\"There's a wheel by the soap. Let the water OUT, and they'll sit down and behave.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "gurgle-prof",
+         "text": "\"Push a crate onto that Moon slab, dear boy. I'd do it myself, but my back is in Tuesday's hole.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Professor Plunge"
+  },
+  {
+   "id": "gurgle-find-suds",
+   "map": "gl-gg-store",
+   "x": 4,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Nettie's own hiding place. A shelf, a lavender bag, and a splendid black woolly hat with a skull and crossed scrubbing brushes on it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"The scourge of the seven seas. And behind the ears.\""
+    },
+    {
+     "set": {
+      "hat.suds": true
+     }
+    },
+    {
+     "set": {
+      "hat.suds": true
+     }
+    },
+    {
+     "toast": "Hat found: Nettie Suds' smuggling hat (smells of lavender)"
+    }
+   ],
+   "when": {
+    "not": "hat.suds"
+   },
+   "name": "Something woolly"
+  },
+  {
+   "id": "gurgle-find-sudsbox",
+   "map": "gl-gg-store",
+   "x": 2,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A strongbox, with the lid left open. \"TO WHOEVER IS BRAVE ENOUGH TO CROSS MY PLANKS. WASH YOUR HANDS. N.S.\""
+    },
+    {
+     "set": {
+      "found.gurgle.sudsbox": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.sudsbox"
+   },
+   "name": "A strongbox"
+  },
+  {
+   "id": "gurgle-find-shelf",
+   "map": "gl-gg-store",
+   "x": 23,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tin of throat sweets, a hundred years old. The tin's worth something. The sweets are one big sweet now."
+    },
+    {
+     "set": {
+      "found.gurgle.shelf": true
+     }
+    },
+    {
+     "pay": -15,
+     "then": []
+    },
+    {
+     "toast": "Found: 15 coin"
+    }
+   ],
+   "when": {
+    "not": "found.gurgle.shelf"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "gurgle-w-clock",
+   "map": "gl-gg-clock",
+   "x": 14,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.running"
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "gg.tide": 2
+        }
+       },
+       "then": [
+        {
+         "choose": "The water is at high tide. Turn the wheel to...",
+         "options": [
+          {
+           "label": "Low tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 0
+             }
+            },
+            {
+             "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+            }
+           ]
+          },
+          {
+           "label": "Half tide",
+           "do": [
+            {
+             "set": {
+              "gg.tide": 1
+             }
+            },
+            {
+             "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "atLeast": {
+           "gg.tide": 1
+          }
+         },
+         "then": [
+          {
+           "choose": "The water is at half tide. Turn the wheel to...",
+           "options": [
+            {
+             "label": "Low tide",
+             "do": [
+              {
+               "set": {
+                "gg.tide": 0
+               }
+              },
+              {
+               "toast": "Gurgle, gurgle, GLUG. The water is going down!"
+              }
+             ]
+            },
+            {
+             "label": "High tide",
+             "do": [
+              {
+               "set": {
+                "gg.tide": 2
+               }
+              },
+              {
+               "toast": "Glug, glug, GURGLE. The water is coming up!"
+              }
+             ]
+            },
+            {
+             "label": "Leave it",
+             "do": []
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "choose": "The water is at low tide. Turn the wheel to...",
+           "options": [
+            {
+             "label": "Half tide",
+             "do": [
+              {
+               "set": {
+                "gg.tide": 1
+               }
+              },
+              {
+               "toast": "Glug, glug, GURGLE. The water is coming up!"
+              }
+             ]
+            },
+            {
+             "label": "High tide",
+             "do": [
+              {
+               "set": {
+                "gg.tide": 2
+               }
+              },
+              {
+               "toast": "Glug, glug, GURGLE. The water is coming up!"
+              }
+             ]
+            },
+            {
+             "label": "Leave it",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A big brass wheel, joined to the clock by a chain. It won't budge. The clock has stopped, so the wheel has too."
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "gurgle-clock",
+   "map": "gl-gg-clock",
+   "x": 21,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.running"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Tock. Tock. The brass Moon creeps round the dial. It'll take twelve hours and twenty-five minutes to get back to where it started."
+      },
+      {
+       "say": "rhea",
+       "text": "\"From one high tide to the next.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "gurgle.moon"
+       },
+       "then": [
+        {
+         "mood": "wonder"
+        },
+        {
+         "say": "",
+         "text": "Lee holds up the brass Moon. It fits into the empty hole with a soft, satisfied click."
+        },
+        {
+         "say": "",
+         "text": "For a moment, nothing. Then: tock."
+        },
+        {
+         "say": "",
+         "text": "Tock. Tock. Dust pours off a hundred cogs. The whole cave starts to hum."
+        },
+        {
+         "set": {
+          "gurgle.running": true
+         }
+        },
+        {
+         "toast": "The clock is running! The brass wheel will turn now."
+        },
+        {
+         "mood": ""
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A clock as big as a house, with the sea painted on its face. The hands are stopped. There's a round, dark hole where the Moon should be."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The Tide Clock"
+  },
+  {
+   "id": "gurgle-clonk",
+   "map": "gl-gg-clock",
+   "x": 22,
+   "y": 17,
+   "look": "gg-clonk",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.beat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Old Clonk sniffs. He tugs at the bell. It's stuck fast round his middle, two sizes too small."
+      },
+      {
+       "say": "rhea",
+       "text": "\"He's not nasty. He's just outgrown his house, and it pinches. He needs a bigger one, and I think I can see it floating about when the tide's high.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "below": {
+         "gg.tide": 1
+        }
+       },
+       "then": [
+        {
+         "mood": "heroic"
+        },
+        {
+         "say": "",
+         "text": "With no water to hold it up, the bell drops onto the stone with a CLONK that shakes dust off the roof. The crab strains. He can't lift it. He's very, very cross."
+        },
+        {
+         "choose": "Old Clonk snaps his claws.",
+         "options": [
+          {
+           "label": "Ready, Charlee?",
+           "do": [
+            {
+             "if": {
+              "flag": "chair.nan"
+             },
+             "then": [
+              {
+               "battle": "gl-adv-gurgle-clonk-late",
+               "win": [
+                {
+                 "say": "",
+                 "text": "Old Clonk sits down with a thud. He looks at his claws. He looks at Lee. And then his eyes go very wide and very wet."
+                },
+                {
+                 "mood": "sad"
+                },
+                {
+                 "say": "",
+                 "text": "He pulls at the bell. It doesn't move. It's jammed round him, so tight that it's rubbed him sore."
+                },
+                {
+                 "say": "rhea",
+                 "text": "\"Oh. Oh, Clonk. It doesn't fit any more. You've been stuck in there all this time, and nobody came back to help.\""
+                },
+                {
+                 "say": "rhea",
+                 "text": "\"Hermit crabs can't grow a shell. They have to find a bigger one. That's what Nettie was looking for.\""
+                },
+                {
+                 "mood": ""
+                },
+                {
+                 "set": {
+                  "gurgle.beat": true
+                 }
+                },
+                {
+                 "toast": "Clonk needs a bigger shell. What's that in the side pool?"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "battle": "gl-adv-gurgle-clonk",
+               "win": [
+                {
+                 "say": "",
+                 "text": "Old Clonk sits down with a thud. He looks at his claws. He looks at Lee. And then his eyes go very wide and very wet."
+                },
+                {
+                 "mood": "sad"
+                },
+                {
+                 "say": "",
+                 "text": "He pulls at the bell. It doesn't move. It's jammed round him, so tight that it's rubbed him sore."
+                },
+                {
+                 "say": "rhea",
+                 "text": "\"Oh. Oh, Clonk. It doesn't fit any more. You've been stuck in there all this time, and nobody came back to help.\""
+                },
+                {
+                 "say": "rhea",
+                 "text": "\"Hermit crabs can't grow a shell. They have to find a bigger one. That's what Nettie was looking for.\""
+                },
+                {
+                 "mood": ""
+                },
+                {
+                 "set": {
+                  "gurgle.beat": true
+                 }
+                },
+                {
+                 "toast": "Clonk needs a bigger shell. What's that in the side pool?"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Not yet",
+           "do": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "He's snug in the water. It takes nearly all the weight of that bell. He isn't going anywhere."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "gurgle.housed"
+   },
+   "name": "Old Clonk"
+  },
+  {
+   "id": "gurgle-clonk2",
+   "map": "gl-gg-clock",
+   "x": 27,
+   "y": 12,
+   "look": "gg-clonk2",
+   "talk": [
+    {
+     "say": "",
+     "text": "Old Clonk turns round slowly, so that Lee can admire his copper from every side."
+    },
+    {
+     "say": "",
+     "text": "CLINK, he says. It's a much happier noise."
+    }
+   ],
+   "when": {
+    "flag": "gurgle.housed"
+   },
+   "name": "Old Clonk"
+  },
+  {
+   "id": "gurgle-copper",
+   "map": "gl-gg-clock",
+   "x": 29,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "An enormous round copper pot, big enough to bath a cow. Nettie must have boiled her soap in it."
+    },
+    {
+     "if": {
+      "flag": "gurgle.beat"
+     },
+     "then": [
+      {
+       "say": "rhea",
+       "text": "\"It's round, it's strong, and it's HUGE. It's a perfect shell! But it weighs a ton.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Unless it floats.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "rhea",
+       "text": "\"Who would you even need a pot this big for?\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "gurgle.housed"
+   },
+   "name": "A soap-boiler's copper"
+  },
+  {
+   "id": "gurgle-pup",
+   "map": "gl-gg-clock",
+   "x": 7,
+   "y": 11,
+   "look": "gg-pup",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tiny white seal with enormous eyes. He sneezes."
+    }
+   ],
+   "when": {
+    "not": "gurgle.housed"
+   },
+   "name": "Button"
+  },
+  {
+   "id": "gurgle-bars",
+   "map": "gl-gg-clock",
+   "x": 10,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the bars, in a little pool, a tiny white seal with enormous eyes. He sneezes."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Hello, Button! Your mum's outside. We'll get you out. The way to the sea is just past that crab.\""
+    }
+   ],
+   "when": {
+    "not": "gurgle.housed"
+   },
+   "name": "Iron bars"
+  },
+  {
+   "id": "gurgle-chest",
+   "map": "gl-gg-clock",
+   "x": 38,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.rush"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Empty, except for the smell of lavender."
+      }
+     ],
+     "else": [
+      {
+       "mood": "triumph"
+      },
+      {
+       "say": "",
+       "text": "Inside the chest: a heap of silver, a small brass cog shaped like a Moon, and a letter."
+      },
+      {
+       "say": "",
+       "text": "\"You mended my clock and you were kind to my crab. So this is yours. Spend it on something silly. NETTIE SUDS.\""
+      },
+      {
+       "say": "",
+       "text": "\"P.S. When you lift the cog, the sluices open and the whole place gets a good wash. RUN.\""
+      },
+      {
+       "pay": -80,
+       "then": []
+      },
+      {
+       "add": {
+        "have.gl-tidecog": 1
+       }
+      },
+      {
+       "toast": "Found: 80 coin and the Moon cog (a charm)!"
+      },
+      {
+       "say": "rhea",
+       "text": "\"...Wait. What was that last bit?\""
+      },
+      {
+       "say": "",
+       "text": "From somewhere behind the wall comes the biggest gurgle Lee has ever heard."
+      },
+      {
+       "say": "gurgle-prof",
+       "text": "\"LEE! I've found the stairs! They're on the right! They're in FRONT of a great deal of WATER! RUN!\""
+      },
+      {
+       "set": {
+        "gurgle.rush": true,
+        "gg.tide": 0
+       }
+      },
+      {
+       "sfx": "splash"
+      },
+      {
+       "toast": "RUN! Hold the run button. Follow the gold needle!"
+      }
+     ]
+    }
+   ],
+   "name": "Nettie Suds' treasure"
+  },
+  {
+   "id": "gurgle-prof5",
+   "map": "gl-gg-clock",
+   "x": 18,
+   "y": 25,
+   "look": "gg-prof",
+   "talk": [
+    {
+     "if": {
+      "flag": "gurgle.housed"
+     },
+     "then": [
+      {
+       "say": "gurgle-prof",
+       "text": "\"Something went DING on the right-hand side. In my experience, a ding is treasure.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "gurgle.beat"
+       },
+       "then": [
+        {
+         "say": "gurgle-prof",
+         "text": "\"Poor old fellow. Now, how does one move a copper pot that weighs as much as a piano? One doesn't! One lets the SEA do it. High tide!\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "gurgle.running"
+         },
+         "then": [
+          {
+           "say": "gurgle-prof",
+           "text": "\"That bell weighs a ton, but the water's holding it up for him. Take away the water, and let's see how he likes it!\""
+          }
+         ],
+         "else": [
+          {
+           "say": "gurgle-prof",
+           "text": "\"There it is. The Tide Clock! I'm not crying. It's damp in here.\""
+          },
+          {
+           "say": "gurgle-prof",
+           "text": "\"It's stopped, though. There's a hole in it just the shape of that brass Moon you're carrying.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "gurgle.rush"
+   },
+   "name": "Professor Plunge"
+  },
+  {
+   "id": "gurgle-prof6",
+   "map": "gl-gg-shore",
+   "x": 39,
+   "y": 9,
+   "look": "gg-prof",
+   "talk": [
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "say": "plunge",
+       "text": "\"A lighthouse, you say? With a cellar? Then you'll need a man who's been stuck in things. I'm yours!\""
+      },
+      {
+       "set": {
+        "met.plunge": true
+       }
+      },
+      {
+       "toast": "Professor Plunge joins the lighthouse! Menu > Party: choose who travels with Lee."
+      },
+      {
+       "if": {
+        "not": "tut.party"
+       },
+       "then": [
+        {
+         "run": "tutParty.plunge"
+        }
+       ]
+      },
+      {
+       "if": {
+        "not": "tut.party"
+       },
+       "then": [
+        {
+         "run": "tutParty.plunge"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "gurgle-prof",
+       "text": "\"I shall be here, writing my book. \"Holes I Have Been In.\" When you've a headquarters worth exploring from, come and fetch me!\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "gurgle.done",
+    "not": [
+     "met.plunge",
+     "recruited.plunge"
+    ]
+   },
+   "name": "Professor Plunge"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -15086,6 +18227,22 @@
    "talk": [
     {
      "run": "wild.cs-heights"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-gg-grotto",
+   "map": "gl-gg-grotto",
+   "x": 28,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.gg-grotto"
     }
    ],
    "when": {
@@ -24564,6 +27721,997 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-harbour",
+   "at": [
+    33,
+    8
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "glStar"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": "g7"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "The path to the rock pools is pitch dark. Tomorrow, when it's light."
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "not": "gurgle.been"
+         },
+         "then": [
+          {
+           "set": {
+            "gurgle.been": true,
+            "gg.tide": 2
+           }
+          }
+         ]
+        },
+        {
+         "goto": {
+          "map": "gl-gg-shore",
+          "x": 1,
+          "y": 12,
+          "facing": "right"
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A rope across the path, and a sign in very neat writing: SHORE CLOSED FOR LANTERN NIGHT. NO SEALS WERE ASKED. BY ORDER, PEARL (LIFEBOAT)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-shore",
+   "at": [
+    0,
+    11
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-harbour",
+      "x": 32,
+      "y": 8,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-shore",
+   "at": [
+    0,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-harbour",
+      "x": 32,
+      "y": 8,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-shore",
+   "at": [
+    0,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-harbour",
+      "x": 32,
+      "y": 8,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-shore",
+   "at": [
+    36,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "quest.gurgle.1"
+     },
+     "then": [
+      {
+       "if": {
+        "not": "quest.gurgle.2"
+       },
+       "then": [
+        {
+         "set": {
+          "quest.gurgle.2": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-gg-gullet",
+        "x": 20,
+        "y": 31,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A cold breath of air comes out of the cave, and a sound like a very big bath emptying."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hmm. I should find out what this place is before I go poking about in it.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-shore",
+   "at": [
+    37,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "quest.gurgle.1"
+     },
+     "then": [
+      {
+       "if": {
+        "not": "quest.gurgle.2"
+       },
+       "then": [
+        {
+         "set": {
+          "quest.gurgle.2": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-gg-gullet",
+        "x": 20,
+        "y": 31,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A cold breath of air comes out of the cave, and a sound like a very big bath emptying."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hmm. I should find out what this place is before I go poking about in it.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-shore",
+   "at": [
+    41,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "gurgle.done"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-gg-clock",
+        "x": 34,
+        "y": 29,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "An old stone doorway, shut tight. There's no handle on this side. A little moon is carved over the top."
+      },
+      {
+       "say": "",
+       "text": "Charlee sniffs along the bottom of it, and sneezes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-shore",
+   "at": [
+    42,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "gurgle.done"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-gg-clock",
+        "x": 34,
+        "y": 29,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "An old stone doorway, shut tight. There's no handle on this side. A little moon is carved over the top."
+      },
+      {
+       "say": "",
+       "text": "Charlee sniffs along the bottom of it, and sneezes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-gullet",
+   "at": [
+    20,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-shore",
+      "x": 37,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-gullet",
+   "at": [
+    21,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-shore",
+      "x": 37,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-gullet",
+   "at": [
+    20,
+    17
+   ],
+   "do": [
+    {
+     "hop": {
+      "x": 20,
+      "y": 22
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-gullet",
+   "at": [
+    21,
+    17
+   ],
+   "do": [
+    {
+     "hop": {
+      "x": 20,
+      "y": 22
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-gullet",
+   "at": [
+    20,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "gurgle.lake"
+     },
+     "then": [
+      {
+       "set": {
+        "gurgle.lake": true,
+        "quest.gurgle.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gg-lake",
+      "x": 8,
+      "y": 31,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-gullet",
+   "at": [
+    21,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "gurgle.lake"
+     },
+     "then": [
+      {
+       "set": {
+        "gurgle.lake": true,
+        "quest.gurgle.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gg-lake",
+      "x": 8,
+      "y": 31,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-lake",
+   "at": [
+    8,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-gullet",
+      "x": 20,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-lake",
+   "at": [
+    9,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-gullet",
+      "x": 20,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-lake",
+   "at": [
+    6,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "gurgle.latch"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-gg-store",
+        "x": 2,
+        "y": 14,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A stout wooden door. There's a bar across it on the other side."
+      },
+      {
+       "say": "rhea",
+       "text": "\"We'll have to come at it from behind.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-lake",
+   "at": [
+    7,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "gurgle.latch"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-gg-store",
+        "x": 2,
+        "y": 14,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A stout wooden door. There's a bar across it on the other side."
+      },
+      {
+       "say": "rhea",
+       "text": "\"We'll have to come at it from behind.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-lake",
+   "at": [
+    49,
+    14
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "gurgle.grotto"
+     },
+     "then": [
+      {
+       "set": {
+        "gurgle.grotto": true,
+        "quest.gurgle.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gg-grotto",
+      "x": 2,
+      "y": 15,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-lake",
+   "at": [
+    49,
+    15
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "gurgle.grotto"
+     },
+     "then": [
+      {
+       "set": {
+        "gurgle.grotto": true,
+        "quest.gurgle.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gg-grotto",
+      "x": 2,
+      "y": 15,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-grotto",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-lake",
+      "x": 47,
+      "y": 14,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-grotto",
+   "at": [
+    0,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-lake",
+      "x": 47,
+      "y": 14,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-grotto",
+   "at": [
+    35,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-store",
+      "x": 34,
+      "y": 21,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-grotto",
+   "at": [
+    36,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-store",
+      "x": 34,
+      "y": 21,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    10,
+    20
+   ],
+   "when": {
+    "not": "gurgle.fell.gg-store.0"
+   },
+   "do": [
+    {
+     "set": {
+      "gurgle.fell.gg-store.0": true
+     }
+    },
+    {
+     "sfx": "splash"
+    },
+    {
+     "toast": "The plank drops away behind him!"
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    9,
+    20
+   ],
+   "when": {
+    "not": "gurgle.fell.gg-store.1"
+   },
+   "do": [
+    {
+     "set": {
+      "gurgle.fell.gg-store.1": true
+     }
+    },
+    {
+     "sfx": "splash"
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    8,
+    20
+   ],
+   "when": {
+    "not": "gurgle.fell.gg-store.2"
+   },
+   "do": [
+    {
+     "set": {
+      "gurgle.fell.gg-store.2": true
+     }
+    },
+    {
+     "sfx": "splash"
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    7,
+    20
+   ],
+   "when": {
+    "not": "gurgle.fell.gg-store.3"
+   },
+   "do": [
+    {
+     "set": {
+      "gurgle.fell.gg-store.3": true
+     }
+    },
+    {
+     "sfx": "splash"
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    6,
+    20
+   ],
+   "when": {
+    "not": "gurgle.fell.gg-store.4"
+   },
+   "do": [
+    {
+     "set": {
+      "gurgle.fell.gg-store.4": true
+     }
+    },
+    {
+     "sfx": "splash"
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    34,
+    23
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-grotto",
+      "x": 35,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    35,
+    23
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-grotto",
+      "x": 35,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    3,
+    16
+   ],
+   "do": [
+    {
+     "hop": {
+      "x": 3,
+      "y": 15
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    0,
+    14
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "gurgle.latch"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A stout door with a bar across it. Lee lifts the bar and pushes. Cold air, and the smell of sausages."
+      },
+      {
+       "say": "rhea",
+       "text": "\"That's the lake! It comes out right by the Professor's fire.\""
+      },
+      {
+       "set": {
+        "gurgle.latch": true
+       }
+      },
+      {
+       "toast": "Short cut open: the Soap Store to the lake."
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gg-lake",
+      "x": 6,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "gurgle.latch"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A stout door with a bar across it. Lee lifts the bar and pushes. Cold air, and the smell of sausages."
+      },
+      {
+       "say": "rhea",
+       "text": "\"That's the lake! It comes out right by the Professor's fire.\""
+      },
+      {
+       "set": {
+        "gurgle.latch": true
+       }
+      },
+      {
+       "toast": "Short cut open: the Soap Store to the lake."
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-gg-lake",
+      "x": 6,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    16,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-clock",
+      "x": 21,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "at": [
+    17,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-gg-clock",
+      "x": 21,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-clock",
+   "at": [
+    21,
+    31
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "gurgle.rush"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-gg-store",
+        "x": 16,
+        "y": 2,
+        "facing": "down"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Water is boiling up through the lower gate. Not that way!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-clock",
+   "at": [
+    22,
+    31
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "gurgle.rush"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-gg-store",
+        "x": 16,
+        "y": 2,
+        "facing": "down"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Water is boiling up through the lower gate. Not that way!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-clock",
+   "at": [
+    34,
+    31
+   ],
+   "do": [
+    {
+     "set": {
+      "gurgle.out": true
+     }
+    },
+    {
+     "goto": {
+      "map": "gl-gg-shore",
+      "x": 41,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-clock",
+   "at": [
+    35,
+    31
+   ],
+   "do": [
+    {
+     "set": {
+      "gurgle.out": true
+     }
+    },
+    {
+     "goto": {
+      "map": "gl-gg-shore",
+      "x": 41,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
   }
  ],
  "zones": [
@@ -25038,6 +29186,286 @@
    "do": [
     {
      "run": "umbraxLast"
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-gullet",
+   "area": [
+    27,
+    22,
+    37,
+    29
+   ],
+   "when": {
+    "atLeast": {
+     "gg.tide": 2
+    },
+    "not": "gurgle.prof"
+   },
+   "do": [
+    {
+     "run": "gg.pop"
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-gullet",
+   "area": [
+    4,
+    13,
+    12,
+    18
+   ],
+   "when": {
+    "not": "gurgle.key"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Three little lights come bobbing out of the dark. Lanterns, with legs. And claws. The biggest one is wearing a large iron key, tipped over one eye."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Hermit crabs! They've moved into lanterns! Um. Excuse me. Could I borrow your hat?\""
+    },
+    {
+     "say": "",
+     "text": "The crab clicks its claws. That's a no."
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "battle": "gl-adv-gurgle-keycrabs-late",
+       "win": [
+        {
+         "say": "",
+         "text": "The big crab sits down with a bump. It takes off the key, looks at it, and pushes it across the floor with one claw."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Thank you. It did suit you.\""
+        },
+        {
+         "set": {
+          "gurgle.key": true
+         }
+        },
+        {
+         "toast": "Got the iron key! It fits a gate somewhere up above."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-gurgle-keycrabs",
+       "win": [
+        {
+         "say": "",
+         "text": "The big crab sits down with a bump. It takes off the key, looks at it, and pushes it across the floor with one claw."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Thank you. It did suit you.\""
+        },
+        {
+         "set": {
+          "gurgle.key": true
+         }
+        },
+        {
+         "toast": "Got the iron key! It fits a gate somewhere up above."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-store",
+   "area": [
+    28,
+    14,
+    37,
+    18
+   ],
+   "when": {
+    "not": "gurgle.suds"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "A bubble floats past. Then another. Something giggles, or squeaks, behind the crates."
+    },
+    {
+     "say": "",
+     "text": "Three crabs come skidding out sideways on bars of pink soap, bump into each other, and blame Lee."
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "battle": "gl-adv-gurgle-suds-late",
+       "win": [
+        {
+         "set": {
+          "gurgle.suds": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The crabs slide off across the floor, still spinning, leaving a trail of bubbles."
+        },
+        {
+         "say": "",
+         "text": "Charlee has eaten a bubble. He looks as if he'd like to discuss it."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-gurgle-suds",
+       "win": [
+        {
+         "set": {
+          "gurgle.suds": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The crabs slide off across the floor, still spinning, leaving a trail of bubbles."
+        },
+        {
+         "say": "",
+         "text": "Charlee has eaten a bubble. He looks as if he'd like to discuss it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-clock",
+   "area": [
+    18,
+    22,
+    26,
+    27
+   ],
+   "when": {
+    "not": "gurgle.clonkmet"
+   },
+   "do": [
+    {
+     "mood": "mystery"
+    },
+    {
+     "say": "",
+     "text": "The biggest cave of all. A great brass clock fills the far wall, silent, with a hole in its face."
+    },
+    {
+     "say": "",
+     "text": "In the middle, in a round pool, sits an enormous bronze bell. It's green with age. Two very large claws are folded in front of it."
+    },
+    {
+     "say": "",
+     "text": "The bell opens one eye."
+    },
+    {
+     "sfx": "clank"
+    },
+    {
+     "say": "",
+     "text": "CLONK."
+    },
+    {
+     "say": "rhea",
+     "text": "\"That must be Nettie's crab. Old Clonk. He's been guarding this place for a hundred years.\""
+    },
+    {
+     "say": "",
+     "text": "Behind him, through a gap in the rock, something small and white sneezes."
+    },
+    {
+     "say": "rhea",
+     "text": "\"BUTTON! He's in there! And Clonk's sitting right in front of the way out.\""
+    },
+    {
+     "say": "ash",
+     "text": "\"Grrrr-wuff!\""
+    },
+    {
+     "say": "",
+     "text": "CLONK. The crab pulls himself down into his bell and won't look at them."
+    },
+    {
+     "set": {
+      "gurgle.clonkmet": true,
+      "quest.gurgle.6": true
+     }
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-clock",
+   "area": [
+    9,
+    6,
+    35,
+    26
+   ],
+   "when": {
+    "atLeast": {
+     "gg.tide": 2
+    },
+    "flag": "gurgle.beat",
+    "not": "gurgle.housed"
+   },
+   "do": [
+    {
+     "run": "gg.house"
+    }
+   ]
+  },
+  {
+   "map": "gl-gg-shore",
+   "area": [
+    39,
+    7,
+    43,
+    13
+   ],
+   "when": {
+    "flag": "gurgle.out",
+    "not": "gurgle.done"
+   },
+   "do": [
+    {
+     "run": "gg.finale"
     }
    ]
   },
@@ -25593,7 +30021,53 @@
    ]
   }
  ],
- "hazards": [],
+ "hazards": [
+  {
+   "map": "gl-gg-clock",
+   "when": {
+    "flag": "gurgle.rush",
+    "not": "gurgle.out"
+   },
+   "kind": "flood",
+   "sources": [
+    [
+     39,
+     7
+    ],
+    [
+     40,
+     9
+    ]
+   ],
+   "spreadEvery": 0.34,
+   "spreadBy": 0,
+   "max": 0,
+   "on": "",
+   "burn": 0,
+   "wait": 3,
+   "fail": [
+    {
+     "say": "",
+     "text": "WHOOSH! The wave picks Lee and Charlee up, spins them round like socks in a wash, and puts them down again, very clean."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Pfff! Again! Come on, Charlee!\""
+    },
+    {
+     "fade": "Glug."
+    },
+    {
+     "goto": {
+      "map": "gl-gg-clock",
+      "x": 36,
+      "y": 11,
+      "facing": "left"
+     }
+    }
+   ]
+  }
+ ],
  "scripts": {
   "opening": [
    {
@@ -42360,6 +46834,281 @@
     "text": "Lee backs out very slowly. Charlee goes first."
    }
   ],
+  "gg.stuck": [
+   {
+    "if": {
+     "not": "gurgle.met"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "A hat with a candle on it is sticking out of a hole in the floor. Under the hat is a very large moustache."
+     },
+     {
+      "say": "gurgle-prof",
+      "text": "\"Aha! A rescue party! Not that I need one. I am Professor Peregrine Plunge, the famous cave explorer, and I am EXPLORING this hole.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"You're stuck.\""
+     },
+     {
+      "say": "gurgle-prof",
+      "text": "\"I am exploring it very thoroughly. Since Tuesday.\""
+     },
+     {
+      "say": "",
+      "text": "Lee takes one arm. Charlee takes the other sleeve. They pull. Nothing moves except the moustache."
+     },
+     {
+      "say": "rhea",
+      "text": "\"It's a pothole. A stone went round and round in the tide until it drilled a hole. And you're in it like a cork in a bottle.\""
+     },
+     {
+      "say": "rhea",
+      "text": "\"Hang on. What do corks do in water?\""
+     },
+     {
+      "set": {
+       "gurgle.met": true
+      }
+     }
+    ]
+   },
+   {
+    "say": "gurgle-prof",
+    "text": "\"They FLOAT, dear boy! Is there, by any chance, a quantity of water nearby?\""
+   },
+   {
+    "toast": "Fill the cave with water to float the Professor out: turn the wheel in here."
+   }
+  ],
+  "gg.pop": [
+   {
+    "mood": "funny"
+   },
+   {
+    "say": "",
+    "text": "Water comes bubbling up through the floor of the hole. There's a long, rude, stretching sort of sound."
+   },
+   {
+    "sfx": "trump"
+   },
+   {
+    "say": "",
+    "text": "POP! The Professor shoots out like a cork, turns over once in the air, and lands on his feet with his arms out."
+   },
+   {
+    "say": "gurgle-prof",
+    "text": "\"TA-DAAA! Precisely as I planned.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"You're welcome.\""
+   },
+   {
+    "say": "gurgle-prof",
+    "text": "\"Now then! I came for the legendary Tide Clock of Nettie Suds, the cleanest smuggler who ever lived. It's right at the bottom of these caves. And I've heard a small wet sneezing noise down there, too.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"That's Button! He's a seal pup. We're looking for him.\""
+   },
+   {
+    "say": "gurgle-prof",
+    "text": "\"Then we shall look together! You go first. I am extremely brave, but I'm shy about it.\""
+   },
+   {
+    "say": "gurgle-prof",
+    "text": "\"The way on is up there, where that raft goes. But there's an iron gate, and it's locked. I saw a crab in the low tunnel wearing the key as a hat.\""
+   },
+   {
+    "set": {
+     "gurgle.prof": true,
+     "gurgle.met": true
+    }
+   },
+   {
+    "toast": "The Professor will turn up all through the caves. Stuck? Ask him for a hint."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "gg.house": [
+   {
+    "mood": "wonder"
+   },
+   {
+    "say": "",
+    "text": "The water rises. The great copper pot rocks, and lifts, and floats, light as a paper boat. It comes drifting round the pool, turning slowly, and bumps against the bell."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Even a heavy thing floats if it's hollow enough. The water pushes up as hard as the water it's shoved out of the way.\""
+   },
+   {
+    "say": "",
+    "text": "Old Clonk looks at the pot. He walks one claw round the rim. He taps it. It rings like a gong."
+   },
+   {
+    "say": "",
+    "text": "There's a grunt, a wriggle, and a POP that echoes round the cave. For one second there is a very large, very pink, very embarrassed crab."
+   },
+   {
+    "sfx": "clank"
+   },
+   {
+    "say": "",
+    "text": "And then he's in. He fits. He has room to spare. He turns all the way round, twice, just because he can."
+   },
+   {
+    "say": "",
+    "text": "CLINK!"
+   },
+   {
+    "say": "",
+    "text": "He shuffles to one side with a bow. And through the gap behind him, paddling like mad, comes a small white furry face."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Button!\""
+   },
+   {
+    "say": "ash",
+    "text": "\"Wuff wuff WUFF!\""
+   },
+   {
+    "say": "",
+    "text": "Button swims three times round Charlee, sneezes on him, and shoots away down the deep channel toward the sea."
+   },
+   {
+    "say": "",
+    "text": "Behind the clock something goes ding. The iron gate on the right swings open."
+   },
+   {
+    "set": {
+     "gurgle.housed": true,
+     "quest.gurgle.7": true
+    }
+   },
+   {
+    "toast": "The clock's own store is open. Go and see!"
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "gg.finale": [
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "The old stone door bursts open, and Lee, Charlee and the Professor come tumbling out into the daylight on a slosh of water and bubbles."
+   },
+   {
+    "say": "gurgle-pearl",
+    "text": "\"LEE! You're all right! You're... why do you smell of lavender?\""
+   },
+   {
+    "say": "",
+    "text": "Down at the edge of the sea, something small and white pops out of the waves. The big seal lifts her head."
+   },
+   {
+    "say": "",
+    "text": "She doesn't make a sound. She just goes to him, as fast as she can go, and puts her nose against his nose."
+   },
+   {
+    "say": "",
+    "text": "Nobody says anything for a while. Even Charlee sits down."
+   },
+   {
+    "mood": "home"
+   },
+   {
+    "say": "gurgle-pearl",
+    "text": "\"You did it. You went right to the bottom of the Gurgles, and you did it.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Charlee did the smelling.\""
+   },
+   {
+    "say": "gurgle-prof",
+    "text": "\"And I did the shouting!\""
+   },
+   {
+    "say": "gurgle-pearl",
+    "text": "\"This is for you. It's my lifeboat badge money. I was saving it for a rescue, and that WAS one.\""
+   },
+   {
+    "pay": -40,
+    "then": []
+   },
+   {
+    "add": {
+     "have.salve": 2
+    }
+   },
+   {
+    "set": {
+     "gurgle.done": true,
+     "quest.gurgle.end": true
+    }
+   },
+   {
+    "toast": "THE GURGLES: DONE! +40 coin, 2 honey salves. The stone door is open now: a quick way back in."
+   },
+   {
+    "if": {
+     "flag": "chair.nan"
+    },
+    "then": [
+     {
+      "say": "plunge",
+      "text": "\"A lighthouse, you say? With a cellar? Then you'll need a man who's been stuck in things. I'm yours!\""
+     },
+     {
+      "set": {
+       "met.plunge": true
+      }
+     },
+     {
+      "toast": "Professor Plunge joins the lighthouse! Menu > Party: choose who travels with Lee."
+     },
+     {
+      "if": {
+       "not": "tut.party"
+      },
+      "then": [
+       {
+        "run": "tutParty.plunge"
+       }
+      ]
+     },
+     {
+      "if": {
+       "not": "tut.party"
+      },
+      "then": [
+       {
+        "run": "tutParty.plunge"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "say": "gurgle-prof",
+      "text": "\"I shall be here, writing my book. \"Holes I Have Been In.\" When you've a headquarters worth exploring from, come and fetch me!\""
+     }
+    ]
+   },
+   {
+    "mood": ""
+   }
+  ],
   "find.tr-compass": [
    {
     "say": "",
@@ -43021,6 +47770,36 @@
       "do": [
        {
         "battle": "gl-wild-cs-heights",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.gg-grotto": [
+   {
+    "say": "",
+    "text": "Something rustles. A lamp crab? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-gg-grotto",
         "win": [],
         "lose": [
          {
@@ -49282,6 +54061,44 @@
     "card": [
      "thornwick",
      "kingdom"
+    ]
+   }
+  ],
+  "tutParty.plunge": [
+   {
+    "say": "plunge",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.plunge"
+    },
+    "then": [
+     {
+      "say": "plunge",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "plunge",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
     ]
    }
   ],

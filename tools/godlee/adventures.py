@@ -36,6 +36,17 @@ HOW TO ADD AN ADVENTURE PLACE
   7. python3 tools/godlee/part1.py; <venv>/python tools/godlee/cities.py people <id> adv; <venv>/python tools/godlee/collage.py <map ids>;
      npx vitest run tests/unit/adventures.test.ts; tests/e2e/adventure.mjs (a real browser, real key presses).
 
+  8. Traps for the next builder:
+       - flood first, then stones/ledge/raft on top of it. dry ground drawn later over a flooded tile dries it; a prop doesn't.
+       - somebody or something standing on a raft, a stepping stone or a one-tile passage blocks it. Keep them off the route.
+       - every wheel that can cut off a bank needs a second wheel on the far side, or Lee is shut out by his own tide.
+       - a wheel must stand on dry floor. If water does rise under Lee, the game puts him on the nearest dry tile.
+       - a gate across a passage going left to right is w=1, deep=2, pic="made/gateside"; up and down it is w=2, "made/gate".
+       - A.aim: the first that holds wins, so write them in story order, each with "not": the thing it asks for.
+       - maps/lists that vary only for fun (a friend, a joke) go in A.goal(..., quiet=[...]) or the test tries everything twice.
+       - Painting a cave needs only this repo (advart.py draws everything; collage.py copies ground from public-godlee/painted).
+         Only cityart.cut() pictures and FOLK src= paintings live outside it, in god-lee-private on the Mac.
+
 Rules: every fact true; exciting, never frightening; no joke in a serious moment; each new thing says what to press the first
 time; 4 to 6 fights with room to breathe; a rest spot; a quick way out at the end; family never fight.
 """
@@ -51,8 +62,12 @@ class Cave(District):
     """One area: solid rock (or cliff) that rooms and tunnels are carved from."""
     def __init__(s, A, id, name, w, h, start, dark=.72, lamp=4.6, open=False, music="town", px=64, face="8a7a68", top="4c4238", bed="6a7468", tall=1.7, vein=None, grade=None, fill="rock"):
         super().__init__(A, id, name, w, h, start, fill=fill, music=music, px=px, grade=grade)
-        s.dark, s.lamp, s.floods, s.ledges, s.states, s.lights, s.aims, s.wet = dark, lamp, {}, [], [], [], [], set(); rgb = lambda c: [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+        s.dark, s.lamp, s.floods, s.ledges, s.states, s.lights, s.aims, s.wet, s.bad = dark, lamp, {}, [], [], [], [], set(), []; rgb = lambda c: [int(c[i:i + 2], 16) for i in (0, 2, 4)]
         s.look = dict(face=rgb(face), top=rgb(top), bed=rgb(bed), tall=tall, open=open, vein=rgb(vein) if vein else None, decals=[]); s.art["quality"] = 78
+
+    def put(s, x, y, c):
+        super().put(x, y, c)
+        if c not in "wL": s.floods.pop((x, y), None); s.wet.discard((x, y))  # dry ground laid over a flooded tile stays dry; a thing standing in it doesn't dry it
 
     # ---- carving
     def room(s, cx, cy, rx, ry, c="o", seed=1):
@@ -69,7 +84,8 @@ class Cave(District):
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             assert x0 == x1 or y0 == y1, (s.id, "tunnels run straight", x0, y0, x1, y1)
             for y in range(min(y0, y1), max(y0, y1) + wide):
-                for x in range(min(x0, x1), max(x0, x1) + wide): s.put(x, y, c); out.append((x, y))
+                for x in range(min(x0, x1), max(x0, x1) + wide):
+                    if x < s.w and y < s.h: s.put(x, y, c); out.append((x, y))
         return out
     def fill(s, x0, y0, x1, y1, c): s.rect(x0, y0, x1, y1, c); return [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
     def _tiles(s, args):
@@ -79,6 +95,13 @@ class Cave(District):
             elif len(a) == 4: out += [(x, y) for y in range(a[1], a[3] + 1) for x in range(a[0], a[2] + 1)]
             else: out.append(a)
         return out
+
+    def _cover(s, x0, y0, x1, y1, c):
+        """Things stand on floor. All the misplaced ones are listed together, with the map, when the place is written."""
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if s.g[y][x] != "w" and LETTERS[s.g[y][x]] not in WALK - {"door", "exit"}: s.bad.append((x, y, LETTERS[s.g[y][x]]))
+                else: s.floods.pop((x, y), None) if c == "F" else None; s.put(x, y, c); s.covered.append([x, y])
 
     # ---- what the level does
     def flood(s, n, *where):
@@ -96,6 +119,7 @@ class Cave(District):
         if up: s.items.append(dict(pic="made/raftup", x=x - .05, y=y + w - 1, w=1.1, dy=.05, flat=True))
         else: s.items.append(dict(pic="made/raft", x=x, y=y, w=w, dy=.05, flat=True))
 
+    def show(s): return "   " + "".join(str(x % 10) for x in range(s.w)) + "\n" + "\n".join(f"{y:2d} " + "".join(" " if c == "R" else str(s.floods.get((x, y), c)) for x, c in enumerate(r)) for y, r in enumerate(s.g))
     def light(s, x, y, r, colour="ffb45a", when=None): s.lights.append({k: v for k, v in dict(x=x, y=y, r=r, color=int(colour, 16), when=when).items() if v is not None})
     def decal(s, pic, x, y, w): s.look["decals"].append([pic, x, y, w])
     def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12, when=None):
@@ -131,10 +155,12 @@ def boxes(tiles):
 
 class Adventure(City):
     stuff = "water"
-    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.outs, A.lv, A.end = music, [], None, None; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
+    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.quiet = music, None, None, []; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
     def cave(A, id, name, w, h, start, **kw): A.maps[id] = Cave(A, id, name, w, h, start, **kw); return A.maps[id]
     def do(A, *talk): return A.lines(None, list(talk))  # a scene: "*narration", "L:Lee", "C:Charlee", or story steps
-    def goal(A, flag): A.end = flag
+    def goal(A, flag, quiet=()):
+        """quiet: flags nothing else waits for (a friend made on the way), so the test needn't try everything twice over them."""
+        A.end, A.quiet = flag, list(quiet)
 
     # ---- the level
     def level(A, flag, names, look="water", up="The water is coming up!", down="The water is going down!"): A.lv, A.names, A.stuff, A.up, A.down = flag, names, look, up, down
@@ -152,6 +178,11 @@ class Adventure(City):
         if first: turn = [A.iff({"not": f"{A.pid}.turned"}, A.lines(None, list(first)) + [A.sett(**{f"{A.pid}.turned": True})]), *turn]
         if when: turn = [A.iff(when, turn, A.lines(None, need))]
         return A.thing(id, m.id, x, y, name, turn)
+
+    def find(A, id, m, x, y, *a, **k):
+        """As in a city; one lying where the water comes up is only there when the water is out."""
+        super().find(id, m, x, y, *a, **k); n = A.maps[m].floods.get((x, y)) if m in A.maps else None
+        if n: A.actors[-1]["when"].update(A.lower(n))
 
     # ---- things to work out
     def gate(A, m, x, y, w, id, key=None, need="Locked.", open_="The key turns. The gate swings back.", shut=None, pic="made/gate", name="A locked gate", deep=1):
@@ -215,8 +246,9 @@ class Adventure(City):
     def tidy(A, m): pass
     def write(A):
         """Saves the place (the city kit writes the maps and rooms), then its own list for the game."""
-        A.folder = "adventures"; os.makedirs(os.path.join(DATA, "godlee", "adventures"), exist_ok=True); super().write(); p = os.path.join(DATA, "godlee", "cities", A.pid + ".json"); d = json.load(open(p)); os.remove(p)
-        d.update(music=A.music, goal=A.end, level=A.lv)
+        A.folder = "adventures"; os.makedirs(os.path.join(DATA, "godlee", "adventures"), exist_ok=True); bad = [f"{m.id}: nothing can stand at {m.bad}\n{m.show()}" for m in A.maps.values() if m.bad]; assert not bad, "\n".join(bad)
+        super().write(); p = os.path.join(DATA, "godlee", "cities", A.pid + ".json"); d = json.load(open(p)); os.remove(p)
+        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet)
         with open(os.path.join(DATA, "godlee", "adventures", A.pid + ".json"), "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
 
 

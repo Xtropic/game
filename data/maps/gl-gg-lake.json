@@ -1,0 +1,424 @@
+{
+ "id": "gl-gg-lake",
+ "name": "The Sleeping Lake",
+ "music": "town",
+ "legend": {
+  "F": "campfire",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "w": "wetfloor"
+ },
+ "rows": [
+  "RRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRwwwwRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRwwwwwwwwwwwwwwwwwwRRRRRRRRooRRR",
+  "RRRRRRooRRRRRRRRRwwwwwwwwwwwwwwwwwwwwwRRRRRRooooRR",
+  "RRRRRRooRRRRRRRwwwwwwwwwwwwwwwwwwwLwwwwRRRRRooLoRR",
+  "RRRRRoooRRRRRRwwwwwwwwwwwwwwwwwwwwwwwwwRooooooooRR",
+  "RRRRooooooRRRwwwwwwwwwwwwwwwwwwwwwwwwwwwoooooooooR",
+  "RRRoLooooooRwwwwwwwwwwwoooooowwwwwwwwwwwoooooooooo",
+  "RRRooooooooooowwwwwwwwwooooooowwwwwwwwwwoooooooooe",
+  "RRRooooooooooowwwwwwwwwwooooowwwwwwwwwwwoooooooooe",
+  "RRRooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwoooooooooo",
+  "RRoooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwooooooooRR",
+  "RRoooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwoooooooooR",
+  "RRLLoooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwoooooLoooR",
+  "RRRooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwRRRooooLRR",
+  "RRRooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwRRRRooooRR",
+  "RRRRoooooooooowwwwwwwwwwLLLLLLwwwwwwwwwRRRRRRooRRR",
+  "RRRoooooooooooRwwwwwwwwwLLLLLLwwwwLwwwwRRRRRRRRRRR",
+  "RRoLoooooooLooRRRwwwLwwwwwwwwwwwwwwwwwRRRRRRRRRRRR",
+  "RRooooooooooooRRRRRRwwwwwwwwwwwwwwwwRRRRRRRRRRRRRR",
+  "RRooooFoooooooRRRRRRRwwwwwwwwwwwwwRRRRRRRRRRRRRRRR",
+  "RRRoooooooooooRRRRRRRRRwwwwwwwwRRRRRRRRRRRRRRRRRRR",
+  "RRRRRooooooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRoooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 8,
+   "y": 31
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     30,
+     7,
+     33,
+     26
+    ],
+    [
+     19,
+     8,
+     29,
+     12
+    ],
+    [
+     34,
+     8,
+     36,
+     24
+    ],
+    [
+     17,
+     9,
+     18,
+     14
+    ],
+    [
+     37,
+     9,
+     37,
+     24
+    ],
+    [
+     15,
+     10,
+     16,
+     14
+    ],
+    [
+     38,
+     10,
+     38,
+     23
+    ],
+    [
+     14,
+     11,
+     14,
+     14
+    ],
+    [
+     13,
+     12,
+     13,
+     13
+    ],
+    [
+     39,
+     12,
+     39,
+     21
+    ],
+    [
+     12,
+     13,
+     12,
+     13
+    ],
+    [
+     19,
+     13,
+     22,
+     14
+    ],
+    [
+     29,
+     13,
+     29,
+     13
+    ],
+    [
+     23,
+     15,
+     23,
+     27
+    ],
+    [
+     29,
+     15,
+     29,
+     27
+    ],
+    [
+     14,
+     16,
+     22,
+     22
+    ],
+    [
+     24,
+     16,
+     28,
+     27
+    ],
+    [
+     15,
+     23,
+     22,
+     23
+    ],
+    [
+     17,
+     24,
+     22,
+     24
+    ],
+    [
+     20,
+     25,
+     22,
+     25
+    ],
+    [
+     34,
+     25,
+     35,
+     25
+    ],
+    [
+     21,
+     26,
+     22,
+     26
+    ],
+    [
+     30,
+     27,
+     30,
+     27
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "atLeast": {
+     "gg.tide": 2
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     14,
+     15,
+     22,
+     15
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "below": {
+     "gg.tide": 2
+    }
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     40,
+     11,
+     42,
+     19
+    ]
+   ]
+  },
+  {
+   "when": {
+    "below": {
+     "gg.tide": 1
+    }
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     23,
+     13,
+     28,
+     14
+    ],
+    [
+     29,
+     14,
+     29,
+     14
+    ],
+    [
+     24,
+     15,
+     28,
+     15
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 26,
+   "y": 13,
+   "r": 4.6,
+   "color": 14084351
+  },
+  {
+   "x": 8,
+   "y": 32,
+   "r": 2.6,
+   "color": 16767392
+  },
+  {
+   "x": 46,
+   "y": 10,
+   "r": 3,
+   "color": 10467583
+  },
+  {
+   "x": 6,
+   "y": 26,
+   "r": 4.2,
+   "color": 16752704
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "r": 2.6,
+   "color": 16762992
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "not": [
+     "gurgle.bung"
+    ],
+    "atLeast": {
+     "gg.tide": 1
+    }
+   },
+   "text": "The wreck is under water. Turn the wheel to low tide and go and look.",
+   "at": [
+    11,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.bung"
+   },
+   "text": "Low tide! Walk out across the lake bed to the wreck.",
+   "at": [
+    26,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.oars",
+    "atLeast": {
+     "gg.tide": 2
+    }
+   },
+   "text": "Something is on the island, but the stones are drowned. Try half tide.",
+   "at": [
+    11,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.oars",
+    "below": {
+     "gg.tide": 1
+    }
+   },
+   "text": "The island's sides are too steep from down here. Try half tide.",
+   "at": [
+    11,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.oars"
+   },
+   "text": "Half tide! Cross the stepping stones to the island.",
+   "at": [
+    25,
+    14
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.grotto",
+    "below": {
+     "gg.tide": 2
+    }
+   },
+   "text": "A bung and two oars! Now fill the lake: high tide.",
+   "at": [
+    11,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.grotto",
+    "eq": {
+     "at.gurgle-boat": "39,15"
+    }
+   },
+   "text": "The far shore! Go right, into the glow.",
+   "at": [
+    48,
+    14
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.grotto"
+   },
+   "text": "The boat floats! Row across.",
+   "at": [
+    13,
+    19
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.latch"
+   },
+   "text": "Over the water and on, into the glow.",
+   "at": [
+    48,
+    14
+   ]
+  },
+  {
+   "when": {
+    "not": "gurgle.done"
+   },
+   "text": "The Soap Store door is open now (top left).",
+   "at": [
+    6,
+    1
+   ]
+  }
+ ],
+ "dark": {
+  "alpha": 0.6,
+  "lamp": 5
+ }
+}

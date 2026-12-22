@@ -856,5 +856,19 @@
    "Take the petals back to Master Phuntsho in the dye yard."
   ],
   "city": true
+ },
+ "gurgle": {
+  "name": "Pearl",
+  "where": "Rock-Pool Shore",
+  "steps": [
+   "Cross the gully on the Rock-Pool Shore, east of the harbour, and go into the cave.",
+   "Find a way up through the Gullet.",
+   "Get the little boat across the Sleeping Lake.",
+   "Light the Moon lamps in the Glimmer Grotto.",
+   "Take the brass Moon up through the Soap Store.",
+   "Set the Tide Clock going and see to Old Clonk.",
+   "Get out with the treasure!"
+  ],
+  "city": true
  }
 }

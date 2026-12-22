@@ -1,0 +1,102 @@
+{
+ "id": "gl-adv-gurgle-keycrabs",
+ "name": "The crab with the key",
+ "backdrop": "scree",
+ "intro": [
+  "Lamp crabs! They live in old lanterns instead of shells.",
+  "They're soaking wet. What does the Zap glove do to wet things?"
+ ],
+ "won": "The crabs scuttle off",
+ "lost": "Pinched on the bottom",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Lamp crab",
+   "look": "gl-lampcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 20,
+   "level": 1
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Lamp crab",
+   "look": "gl-lampcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 20,
+   "level": 1
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Crab in a hat",
+   "look": "gl-lampcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 24,
+   "level": 1
+  }
+ ]
+}
