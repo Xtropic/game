@@ -22,7 +22,7 @@ Go through every one of these, and say for each what you did and what you saw:
    the ground; white patches or halos round pictures; anything floating; labels over labels; text off the screen. Does what lies
    round the edge match what is really outside this place? Clouds only round sky places.
 4. PEOPLE AND WORDS. Read every line. British English. Short, clear and funny in light moments; no jokes in serious ones. No two
-   people saying the same thing. One face per person. Every fact true: check each one, and be strict.
+   people saying the same thing. Named characters and recruits keep one face; repeated generic townspeople are fine. Every fact true: check each one, and be strict.
 5. STORY. Nothing hints at what comes later. Above all, nothing suggests that Kade lies. It fits the land, the people and the
    stage of the story when Lee can be there. Recruits and quests make sense if done in any order.
 6. PLAY. Is it fun? Where did you get bored? Are quests and puzzles different from each other? Does each puzzle teach, then
