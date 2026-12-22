@@ -40,7 +40,8 @@
    ],
    "hp": 40,
    "kith": true,
-   "bonded": "brakk"
+   "bonded": "brakk",
+   "level": 12
   },
   {
    "id": "slab",

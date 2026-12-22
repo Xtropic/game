@@ -43,11 +43,15 @@ try {
   let named = false;
   for (let i = 0; i < 40 && !named; i++) {
     const d = await page.evaluate(() => window.__lull.explore());
-    if (d.choosing) { await shot("b4-name"); const q = await text(); if (/What will Lee call/.test(q)) ok("Lee is asked to name the baby"); await key("Enter", 1, 500); named = true; break; }
+    if (d.choosing) { await shot("b4-name"); const q = await text(); if (/What will Lee call/.test(q)) ok("Lee is asked to name the baby");
+      // spell a name on the letter pad with direction keys and Enter only, as a controller does
+      await key("ArrowUp", 1, 300); await key("Enter", 1, 500); await key("ArrowRight", 2); await key("Enter"); await key("ArrowLeft", 2); await key("Enter"); await key("ArrowRight"); await key("Enter", 1, 300);
+      await shot("b5-letters"); if (/Space \| Delete \| Done/.test(await text())) ok("the letter pad is open"); else fail("no letter pad: " + (await text()).slice(-300));
+      await key("ArrowUp"); await key("ArrowLeft"); await key("Enter", 1, 500); named = true; break; }
     if (d.dialog || d.joining) await key("Enter", 1, 400); else await page.waitForTimeout(400); // only answer what is on screen
   }
   if (!named) { await shot("b4-noname"); console.log("state:", JSON.stringify(await page.evaluate(() => { const s = window.__lull.game.scenes.top; return { q: s.nameQueue, busy: s.runner?.busy, dlg: s.dialog?.open, base: s.base?.open, menu: s.menu?.open, joins: s.joins?.showing, top: window.__lull.game.scenes.top.id, ex: window.__lull.explore() }; }))); }
   const baby = await page.evaluate(() => Object.values(window.__lull.game.kith).find((k) => k.id.startsWith("foal-")));
-  if (named && baby && !/baby$/.test(baby.name)) ok(`the baby is named ${baby.name}`); else fail(`naming failed: ${JSON.stringify(baby?.name)}`);
+  if (named && baby?.name === "Cab") ok(`the baby is named ${baby.name}`); else fail(`naming failed: ${JSON.stringify(baby?.name)}`);
   if (errs.length) fail(errs.join("\n"));
 } finally { await b.close(); server.close(); }

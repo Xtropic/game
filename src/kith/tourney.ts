@@ -7,12 +7,11 @@
 import lull from "../../data/kith/tournaments.json";
 import godlee from "../../data/godlee/tournaments.json";
 import { GODLEE } from "../edition/edition";
-import { CRITTERS } from "../edition/critters";
 const data = GODLEE ? godlee : lull;
 import speciesData from "../../data/kith/species.json";
 import { TEMPERAMENTS, type Kith, type Temperament } from "./kith";
 import type { BattleDef, UnitDef } from "../battle/rules";
-import { critterSkills } from "../edition/company";
+import { critterLook, critterSkills } from "../edition/company";
 import { FITTINGS } from "../gear/weapons";
 import { ITEMS } from "../gear/items";
 
@@ -22,6 +21,10 @@ export interface Tourney {
   id: string; name: string; where: string; land: string; needs: number; gives: number; fee: number; size: number; blurb: string;
   prize: { coin: number; fitting?: string; item?: string };
   rounds: { name: string; foes: Foe[] }[];
+  /** God Lee: how much hardier and harder-hitting this ring's critters are (tests/unit/league.test.ts). */
+  tough?: number;
+  /** God Lee: the friendly rival who brings the final's team, and what she says before it and after Lee wins. */
+  rival?: { who: string; before: [string, string]; after: [string, string] }; // [what Lee sees, what she says]
 }
 export const KITH_RANKS = data.ranks as string[];
 export const TOURNEYS = data.events as unknown as Tourney[];
@@ -30,7 +33,7 @@ export const tourney = (id: string): Tourney | undefined => TOURNEYS.find((t) =>
 const SPECIES = (speciesData as unknown as { species: { id: string; name: string; family: string }[] }).species;
 const familyOf = (sp: string): string => SPECIES.find((s) => s.id === sp)?.family ?? "reedcat";
 /** How a critter looks in the ring: God Lee's own figure for its kind, else its family's drawing. */
-const lookOf = (sp: string, id = ""): string => { if (GODLEE && CRITTERS[sp]) return CRITTERS[sp].look; const fam = familyOf(sp); return id === "ash" ? "ash" : `${fam}:${COAT[fam] ?? "#9a8a70"}`; };
+const lookOf = (sp: string, id = ""): string => { if (GODLEE) return critterLook(id, sp); const fam = familyOf(sp); return id === "ash" ? "ash" : `${fam}:${COAT[fam] ?? "#9a8a70"}`; };
 const COAT: Record<string, string> = { reedcat: "#b8a868", loftbuck: "#9a8a70" };
 
 export const kithRank = (f: Flags, id: string): number => (typeof f[`krank.${id}`] === "number" ? (f[`krank.${id}`] as number) : 0);
@@ -73,8 +76,9 @@ export function roundBattle(t: Tourney, round: number, team: Kith[], rng: () => 
   return {
     id: `tourney-${t.id}-${round}`, name: `${t.name}: ${r.name.toLowerCase()}`, backdrop: GODLEE ? ({ cloudspire: "scree", clanghammer: "scree", emberglen: "fire", frostmoor: "snow" } as Record<string, string>)[t.land] ?? "meadow" : t.land === "millcities" ? "road" : t.land === "north" ? "snow" : "meadow",
     intro: [`${t.name}, ${r.name.toLowerCase()}. ${r.foes.map((x) => x.name).join(" and ")} come${r.foes.length > 1 ? "" : "s"} into the ring.`,
-      round === 0 ? "Your kith fight for themselves here; no handler steps over the rope. Run, and you forfeit." : last ? "Win this and the rank is yours." : "What's left of their strength carries into the next round."],
+      round === 0 ? GODLEE ? "Only critters in the ring: Lee calls the moves from behind the rope. Run away, and he's out of the contest." : "Your kith fight for themselves here; no handler steps over the rope. Run, and you forfeit." : last ? "Win this and the rank is yours." : "What's left of their strength carries into the next round."],
     units: [...team.slice(0, 3).map((k, i) => kithUnit(k, ALLY_AT[i])), ...foes],
+    ...(t.tough ? { tough: t.tough, noRout: true } : {}),
     won: last ? "Champions" : `Through the ${r.name.toLowerCase()}`, lost: "Out of the ring",
   };
 }

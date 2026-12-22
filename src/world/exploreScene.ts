@@ -9,10 +9,11 @@ import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
+import { PAL_COVER, foughtTogether } from "../kith/compat";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
-import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
+import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import { LANDS, REALM, REALMS, canBetray, garrisonOf, kingdomDay, kingdomOpen, owner, spireArmy, strength } from "../edition/kingdom";
@@ -62,6 +63,7 @@ import { PaintedPlace, battleBg, paintedMap, poseFig, type Fig as PaintFig } fro
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
+import { NAME_MOST, NamePanel } from "../ui/namePanel";
 import { champions, roundBattle, type Tourney } from "../kith/tourney";
 import { away as awayOn, expeditionDay } from "../kith/expedition";
 import type { Kith } from "../kith/kith";
@@ -161,6 +163,7 @@ export class ExploreScene implements Scene, StoryHost {
   private base = new BasePanel();
   private shop = new ShopPanel();
   private ring = new TourneyPanel();
+  private namer = new NamePanel();
   private baseStage = "";
   /** The Guide: always on screen, glowing with a count while there's a page the player hasn't read. */
   private guideButton = new Container();
@@ -250,7 +253,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.world.addChild(this.ground, this.steamLayer, this.people, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
-    this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
+    this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
     this.hud.addChild(this.joins.view); // a new friend's card shows over the ledger too (a baby born in the pens)
     this.menuButton.eventMode = "static"; this.menuButton.cursor = "pointer"; this.menuButton.alpha = 0.8;
     this.menuButton.on("pointertap", () => { if (this.free()) this.openMenu(); });
@@ -530,7 +533,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.menuButton.x = w - this.menuButton.width - 16; this.menuButton.y = h - 32;
     this.guideShown = ""; // re-place the Guide button
     this.ledgerButton.x = w - this.ledgerButtonBg.width - 16; this.ledgerButton.y = h - 66;
-    this.menu.resize(w, h); this.base.resize(w, h); this.shop.resize(w, h); this.ring.resize(w, h);
+    this.menu.resize(w, h); this.base.resize(w, h); this.shop.resize(w, h); this.ring.resize(w, h); this.namer.resize(w, h);
     this.banner.x = w / 2; this.banner.y = 64;
     this.cover.clear().rect(0, 0, w, h).fill(0x000000); this.cover.alpha = 0;
     this.caption.style.wordWrapWidth = Math.min(640, w - 40); this.caption.anchor.set(0.5); this.caption.x = w / 2; this.caption.y = h / 2; this.caption.alpha = 0;
@@ -677,6 +680,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
     if (raid) return [...back, raid].join(" ");
+    if (GODLEE && back.length) return [...back, out.lines.slice(0, 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
     const said = [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
     return said;
   }
@@ -688,7 +692,7 @@ export class ExploreScene implements Scene, StoryHost {
       const [gs, gn] = String(f["base.waited"] ?? "").split(":"), done = gs === String(f.stage ?? "") ? Number(gn) || 0 : 0;
       if (done >= WAIT_DAYS && f.stage !== "g110") return "That's enough waiting for now. The lighthouse keeps working while Lee is away: a day passes each time the story moves on.";
       f["base.waited"] = `${String(f.stage ?? "")}:${done + 1}`;
-      return `A day passes at the lighthouse. ${this.baseWork()}`.trim();
+      return `A day passes at the lighthouse.\n${this.baseWork()}`.trim();
     }
     if (here !== "thornwick" && !here.startsWith("thornwick-")) return "You can only wait out a day at Thornwick. On the road, days pass as you travel.";
     const st = String(f.stage ?? ""), [ws, wn] = String(f["base.waited"] ?? "").split(":"), waited = ws === st ? Number(wn) || 0 : 0;
@@ -745,6 +749,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (have.includes(id) || id === "rhea" || id === "corran" && f.hero === "corran") continue;
       have.push(id);
       if (!quiet && id !== "ash") this.joins.push(joinerFor(id, game.kith, this.story.cast));
+      if (GODLEE && game.kith[id] && id !== "ash" && !equippedOf(f, "rhea") && !f["buddy.first"]) { f["buddy.first"] = true; f["buddy.rhea"] = id; } // Lee's first critter goes with him straight away
       if (GODLEE && !quiet && game.kith[id] && id !== "ash" && (!LORE.named[id] || id === "gl-starter") && !f[`named.${id}`]) this.nameQueue.push(id); // Lee names a new critter once its card has been seen
     }
     f.company = have.join(",");
@@ -755,7 +760,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Nothing else is on screen or running: the menu can open. */
   /** The player can walk about now (for the phone's tilt and stick). */
   canWalk(): boolean { return this.free() && !this.ended; }
-  private free(): boolean { return !this.dialog.open && !this.runner.busy && !this.fading && !this.ended && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && this.game.scenes.top === this; }
+  private free(): boolean { return !this.dialog.open && !this.runner.busy && !this.fading && !this.ended && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open && this.game.scenes.top === this; }
 
   openMenu(tab?: string): void {
     this.menu.show({
@@ -828,8 +833,8 @@ export class ExploreScene implements Scene, StoryHost {
     return `${name} travels with Lee${critter ? "" : " and fights beside him"}!`;
   }
 
-  /** God Lee: a new critter's name. Three friendly names to pick from, its kind's name, or Lee types one (the
-   *  on-screen keyboard on a console). The choice lands in flag name.<id>, which applyNames turns into its name. */
+  /** God Lee: a new critter's name. Three friendly names to pick from, its kind's name, or Lee spells one
+   *  out on the letter pad (ui/namePanel.ts). The choice lands in flag name.<id>, which applyNames turns into its name. */
   private askName(id: string): void {
     const k = this.game.kith[id]; if (!k) return;
     if (this.base.open) this.base.close(); // name it now, while it's new (a baby born in the pens)
@@ -841,7 +846,7 @@ export class ExploreScene implements Scene, StoryHost {
       ...picks.map((nm) => ({ label: nm, do: [{ set: { [`name.${id}`]: nm } }] })),
       ...(k.name !== Kind ? [{ label: `Keep "${k.name}"`, do: [] }] : []),
       { label: `Just "${Kind}"`, do: [{ set: { [`name.${id}`]: Kind } }] },
-      { label: "Type a name of my own", do: [{ set: { [`name.${id}`]: "?type" } }] },
+      { label: "Spell out a name of my own", do: [{ set: { [`name.${id}`]: "?type" } }] },
     ] }]);
   }
   /** Gives critters the names Lee chose (askName). */
@@ -850,9 +855,12 @@ export class ExploreScene implements Scene, StoryHost {
       if (!key.startsWith("name.")) continue;
       const id = key.slice(5), k = this.game.kith[id], v = String(this.flags[key]); delete this.flags[key];
       if (!k) continue;
-      const typed = v === "?type" ? (typeof window !== "undefined" && window.prompt ? window.prompt(`A name for ${k.name}:`, k.name) : null) : v;
-      const nm = (typed ?? "").replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, 14);
-      if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
+      const give = (typed: string): void => {
+        const nm = typed.replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, NAME_MOST);
+        if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
+      };
+      if (v === "?type") this.namer.show(glKindOf(id, k.species), this.screen.w, this.screen.h, (nm) => (nm ? give(nm) : this.askName(id))); // backed out: the choice of names again
+      else give(v);
     }
   }
 
@@ -865,7 +873,7 @@ export class ExploreScene implements Scene, StoryHost {
     let swapped = "";
     if (next) { const had = equippedOf(f, next); if (had && this.game.kith[had]) swapped = ` ${this.game.kith[had].name} goes back to the kennel.`; f[`buddy.${next}`] = id; }
     this.save("auto"); sfx.pickup();
-    return next ? `${name} is with ${who(next)} now: it fights right beside them as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
+    return next ? `${name} is with ${who(next)} now (compatibility ${compatWith(f, next, this.game.kith[id]).pct}%): it fights right beside ${next === "rhea" ? "him" : "them"} as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
   }
   /** God Lee, older saves: a critter that was in the party is equipped to Lee instead (critters take no party place). */
   private glCritterOutOfParty(): void {
@@ -1032,7 +1040,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends fight beside him, each with any critter they have equipped
       const trav = this.travellers();
       const friends = trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), lee = this.game.levels().rhea ?? 1;
-      const critters: Equipped[] = ["rhea", ...friends].map((owner) => { const c = this.game.kith[equippedOf(this.flags, owner) ?? ""]; return c && !awayOn(this.flags, c.id) ? { owner, id: c.id, name: c.name, species: c.species, look: critterLook(c.id, c.species), level: critterFightLevel(this.flags, c.level, lee) } : undefined; }).filter((x): x is Equipped => !!x);
+      const critters: Equipped[] = ["rhea", ...friends].map((owner) => { const c = this.game.kith[equippedOf(this.flags, owner) ?? ""]; return c && !awayOn(this.flags, c.id) ? { owner, id: c.id, name: c.name, species: c.species, look: critterLook(c.id, c.species), level: critterFightLevel(this.flags, c.level, lee), compat: compatWith(this.flags, owner, c).pct } as Equipped : undefined; }).filter((x): x is Equipped => !!x);
       const extra = companyUnits(def, friends, critters, lee + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
@@ -1060,15 +1068,22 @@ export class ExploreScene implements Scene, StoryHost {
         const purse = def.practice ? 0 : s.units.filter((u) => u.side === "foe").reduce((n, u) => n + coinForFoe(u.stats ? u.level : undefined, !!u.species || !!u.kith), 0);
         if (purse) { this.game.coin += purse; ups.push(`You take ${purse} coin from the field.`); }
         // owned kith that fought learn from what they did, and grow
+        const pals: string[] = [], great: string[] = [];
+        if (GODLEE) for (const u of s.units) if (u.side === "ally" && u.compat !== undefined && u.bonded && this.game.kith[u.id]) { // side by side: a little closer each fight, and Lee sees it grow
+          const k = this.game.kith[u.id], was = compatWith(this.flags, u.bonded, k).pct; foughtTogether(this.flags, u.bonded, u.id);
+          const pct = compatWith(this.flags, u.bonded, k).pct, who = u.bonded === "rhea" ? "Lee" : RECRUIT[u.bonded]?.short ?? u.bonded;
+          if (pct > was) pals.push(`${who} and ${k.name} ${pct}% \u2665${was < PAL_COVER && pct >= PAL_COVER ? " Great friends!" : ""}`);
+          if (was < PAL_COVER && pct >= PAL_COVER) great.push(`${who} and ${k.name} are great friends now! ${k.name} will jump in front of any blow for ${u.bonded === "rhea" ? "him" : "them"}, even a piercing one.`);
+        }
         for (const u of s.units) if (u.side === "ally" && u.kith && this.game.kith[u.id]) ups.push(...this.game.kithFought(u.id, s.deeds[u.id], xp));
         // Wardens carry field dressings; now and then one is left on the road
         if (id.startsWith("patrol-") && this.rng() < 0.35) { this.game.flags["have.bandage"] = Number(this.game.flags["have.bandage"] ?? 0) + 1; ups.push("A roll of clean bandages lies where one of the Wardens fell. You take it."); }
         this.refresh();
         if (GODLEE) { // one short line straight away, not a list of numbers after the story has moved on
-          const lv = ups.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => `${m[1]} is now level ${m[2]}!`);
-          const line = [purse ? `+${purse} coin` : "", ...lv].filter(Boolean).join("  ·  ");
+          const lv = ups.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => [m[1], m[2]]), same = lv.length > 2 && lv.every((m) => m[1] === lv[0][1]);
+          const line = [pals.join("  ·  "), [purse ? `+${purse} coin` : "", ...(same ? [`Everyone is now level ${lv[0][1]}!`] : lv.map(([who, n]) => `${who} is now level ${n}!`))].filter(Boolean).join("  ·  ")].filter(Boolean).join("\n"); // the hearts first, on their own line
           if (line) this.toast(line);
-          ups.length = 0;
+          ups.length = 0; ups.push(...great);
         }
         onWin?.();
         this.runner.run([...ups.map((text) => ({ say: "", text })), ...this.befriendSteps(s)]);
@@ -1088,17 +1103,21 @@ export class ExploreScene implements Scene, StoryHost {
     const name = k.name.toLowerCase();
     if (GODLEE) { // Lee's words, his treats, and the critter keeps its Haloria name
       gift.name = k.name;
-      const treats: [string, string][] = [["a fishy biscuit", "dried fish"], ["a beetle cake", "beetle cake"], ["a lick of salt", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
+      const treats: [string, string][] = [["some dried fish", "dried fish"], ["a beetle cake", "beetle cake"], ["a salt lick", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
         ["a strip of kelp", "kelp"], ["sticky dates", "dates"], ["a clump of cave moss", "cave moss"], ["sweet hay", "sweet hay"], ["root mash", "root mash"], ["a cloudfruit", "cloudfruit"]]; // one each family likes best (kith/befriend.ts FOOD)
       const right = foodFor(k.species!), others = treats.filter((t) => t[1] !== right).sort(() => this.rng() - 0.5), offers = [treats.find((t) => t[1] === right) ?? treats[3], ...others].slice(0, 4).sort((p, q) => p[0].localeCompare(q[0]));
+      const joinSteps = (label: string): Step[] => [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: equip it to Lee or a friend.` }];
+      // two goes with the treats: a refusal the first time leaves it still watching (critter audit 10: one refusal cost a whole new fight)
+      const offer = (go: number, list: [string, string][], r: number): Step => ({ choose: go === 1 ? `Offer the ${name} a treat?` : `One more try?`, options: [
+        ...list.map(([label, food]) => ({ label: `Hold out ${label}`, do: r < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0) + (go === 2 ? 0.1 : 0)
+          ? joinSteps(label)
+          : go === 1 ? [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and backs off a step. ${food === right ? "It loves that, but it's still too shy to come close. Try again!" : "But it's still watching. Maybe it likes something else."}` }, offer(2, food === right ? list : list.filter((t) => t[0] !== label), this.rng())]
+          : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and trots off into the grass. Maybe next time.` }] })),
+        { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },
+      ] });
       return [
         { say: "", text: `The ${name} hasn't gone far. It watches Lee. ${({ "dried fish": "Its nose twitches at something fishy.", "beetle cake": "It snaps at a passing beetle.", "salt lick": "It licks at a salty stone.", "honey bread": "It sniffs at the sweet air.", "pond weed": "It nibbles a bit of green weed.", grubs: "It scratches at the soil for grubs.", kelp: "It sniffs at a tangle of seaweed.", dates: "It noses at something sweet and sticky.", "cave moss": "It picks at a patch of damp moss.", "sweet hay": "It chews on a stalk of dry grass.", "root mash": "It digs at a fat root.", cloudfruit: "It gazes up at the fruit in a tree." } as Record<string, string>)[right] ?? ""}`.trim() },
-        { choose: `Offer the ${name} a treat?`, options: [
-          ...offers.map(([label, food]) => ({ label: `Hold out ${label}`, do: roll < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0)
-            ? [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee.` }]
-            : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and turns away. Maybe it likes something else.` }] })),
-          { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },
-        ] },
+        offer(1, offers, roll),
       ];
     }
     return [
@@ -1137,15 +1156,22 @@ export class ExploreScene implements Scene, StoryHost {
   private runTourney(t: Tourney, team: Kith[]): void {
     this.game.coin -= t.fee;
     for (const k of team) delete this.flags[`health.${k.id}`];
+    const rival = (when: "before" | "after") => (t.rival ? [["", t.rival[when][0]], [t.rival.who, t.rival[when][1]]] : []).filter(([, text]) => text).map(([say, text]) => ({ say, text }));
     const round = (i: number): void => {
       if (i >= t.rounds.length) {
         const c = champions(this.flags, t, team); this.game.coin += c.coin;
         sfx.join(); this.save("auto");
-        this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text }))]);
+        this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text })), ...rival("after")]);
         return;
       }
-      setTimeout(() => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
-        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. Your kith limp out of the ring to a little applause.` }]); }), i ? 600 : 200);
+      const top = Math.max(...t.rounds[i].foes.map((x) => x.level));
+      const fight = () => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
+        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. Your kith limp out of the ring to a little applause.` },
+          ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
+      if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
+        const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
+        setTimeout(() => { this.runner.run(rival("before")); wait(); }, 600);
+      } else setTimeout(fight, i ? 600 : 200);
     };
     round(0);
   }
@@ -1330,7 +1356,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.followers.some((f) => f.id === "ash")) return false;
     const px = this.player.x + 6, py = this.player.y + 12;
     const notFlag = (x: Shown): string | undefined => { const n = (x.a.when as { not?: string | string[] } | undefined)?.not; return Array.isArray(n) ? n[0] : n; };
-    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && (/^wild-|^q-.*-find$/.test(x.a.id) || (!!notFlag(x) && !this.flags[notFlag(x)!]))) // things that go once found (their 'not' flag still unset), never scenery
+    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && (/^wild-|^q-.*-find$/.test(x.a.id) || (!!notFlag(x) && !this.flags[notFlag(x)!] && /^(hat\.|have\.tr-|glFossil)/.test(notFlag(x)!)))) // hats, treasure, the fossil, quest finds and critters: never scenery, chores or story props
       .map((x) => ({ x, d: Math.hypot(x.a.x * TILE + 8 - px, x.a.y * TILE + 8 - py) })).sort((p, q) => p.d - q.d);
     sfx.bump();
     if (!finds.length) { this.toast(`${PARTNER} sniffs all around... nothing here. He wags at Lee anyway.`); return true; }
@@ -1338,7 +1364,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (steps <= 1) { this.toast(`${PARTNER} sits and stares at the spot right in front of Lee. It's right here!`); return true; }
     const ns = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy < 0 ? "north" : "south") : "", ew = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx < 0 ? "west" : "east") : "";
     const way = `${ns}${ns && ew ? "-" : ""}${ew}`;
-    const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "the thing a friend asked Lee to find" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
+    const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "something a friend asked Lee about" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
     this.toast(`${PARTNER} sniffs, then points his nose. He smells ${what}, about ${steps} steps ${way}!`);
     return true;
   }
@@ -1438,12 +1464,13 @@ export class ExploreScene implements Scene, StoryHost {
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (GODLEE) this.applyNames();
+    if (this.namer.open) { if (!this.namer.update(inp)) this.settle = true; return; }
     if (GODLEE && !this.flags["tip.sniff"] && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
     if (GODLEE && this.nameQueue.length && !this.runner.busy && !this.dialog.open && !this.menu.open && this.game.scenes.top === this) this.askName(this.nameQueue.shift()!);
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
     if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); else if (inp.wasPressed("up")) this.company.scroll(-1); else if (inp.wasPressed("down")) this.company.scroll(1); return; }
     if (this.notes.open) { if (!this.notes.update(inp)) this.toggleNotes(); return; }
-    if (this.pageWait && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open) { const d = this.pageWait; this.pageWait = null; d(); }
+    if (this.pageWait && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open) { const d = this.pageWait; this.pageWait = null; d(); }
     if (this.menu.open) { if (!this.menu.update(inp)) this.settle = true; return; }
     if (this.base.open) { if (!this.base.update(inp)) this.settle = true; return; }
     if (this.shop.open) { if (!this.shop.update(inp)) this.settle = true; return; }
@@ -1553,10 +1580,12 @@ export class ExploreScene implements Scene, StoryHost {
         if (pf && on && !pf.glow) { const g = new Graphics(), hp = pf.hpx ?? 24; for (let k = 6; k >= 1; k--) g.ellipse(0, -hp * 0.45, hp * 0.22 * k / 3, hp * 0.36 * k / 3).fill({ color: 0xffd860, alpha: 0.16 }); pf.glow = g; pf.view.addChildAt(g, 0); }
         if (pf?.glow) { pf.glow.visible = on; pf.body.tint = on ? 0xfff2c4 : 0xffffff; pf.glow.alpha = 0.8 + Math.sin(performance.now() / 400) * 0.2; }
       }
+      const stood: [number, number][] = []; // two followers never stand on the same spot (they did until Lee had walked far enough to string them out)
       for (const f of this.followers) {
         const beast = isBeast(f.look); let [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0));
         // never stand right behind Lee's head: a follower just north of him steps to his side
         if (GODLEE && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
+        if (GODLEE) { const side = fx >= px ? 14 : -14; for (let i = 0; i < 4 && stood.some(([x, y]) => Math.abs(x - fx) < 12 && Math.abs(y - fy) < 10); i++) fx += side; stood.push([fx, fy]); }
         place(f.sprite, f.look, fx, fy, f.facing, p.moving);
       }
       if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
@@ -1671,7 +1700,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Back (Edge on Xbox, Android): on the open world (nothing else showing) it opens the menu; anywhere else it is Esc. */
   backOpensMenu(): boolean {
     return this.game.scenes.top === this && !this.fading && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open
-      && !this.base.open && !this.shop.open && !this.ring.open && !this.ended && !this.dialog.open && !this.runner.busy;
+      && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open && !this.ended && !this.dialog.open && !this.runner.busy;
   }
 
   /** Read-only view for tests and debugging. */

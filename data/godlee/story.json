@@ -147,6 +147,7 @@
   "smelter": "A foundry hand",
   "sneezer": "A sneezing neighbour",
   "luteplayer": "The lute player",
+  "posy": "Posy",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -36091,7 +36092,7 @@
   "ring.puddle-show": [
    {
     "say": "",
-    "text": "A roped ring and a chalk board: The Puddlebrook Pet Show. Critters fight for themselves here; Lee cheers from the rope."
+    "text": "A roped ring and a chalk board: The Puddlebrook Pet Show. Only critters in the ring: Lee calls the moves from behind the rope."
    },
    {
     "menu": "tourney:puddle-show"
@@ -36100,7 +36101,7 @@
   "ring.kite-fair": [
    {
     "say": "",
-    "text": "A roped ring and a chalk board: The Kitemeadow Fair. Critters fight for themselves here; Lee cheers from the rope."
+    "text": "A roped ring and a chalk board: The Kitemeadow Fair. Only critters in the ring: Lee calls the moves from behind the rope."
    },
    {
     "menu": "tourney:kite-fair"
@@ -36109,7 +36110,7 @@
   "ring.hammer-bout": [
    {
     "say": "",
-    "text": "A roped ring and a chalk board: The Clanghammer Bout. Critters fight for themselves here; Lee cheers from the rope."
+    "text": "A roped ring and a chalk board: The Clanghammer Bout. Only critters in the ring: Lee calls the moves from behind the rope."
    },
    {
     "menu": "tourney:hammer-bout"
@@ -36118,7 +36119,7 @@
   "ring.ember-cup": [
    {
     "say": "",
-    "text": "A roped ring and a chalk board: The Ember Cup. Critters fight for themselves here; Lee cheers from the rope."
+    "text": "A roped ring and a chalk board: The Ember Cup. Only critters in the ring: Lee calls the moves from behind the rope."
    },
    {
     "menu": "tourney:ember-cup"
@@ -36127,7 +36128,7 @@
   "ring.frost-crown": [
    {
     "say": "",
-    "text": "A roped ring and a chalk board: The Frostmoor Crown. Critters fight for themselves here; Lee cheers from the rope."
+    "text": "A roped ring and a chalk board: The Frostmoor Crown. Only critters in the ring: Lee calls the moves from behind the rope."
    },
    {
     "menu": "tourney:frost-crown"

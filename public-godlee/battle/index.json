@@ -470,8 +470,19 @@
   "rig": "person",
   "h": 54
  },
+ "rc-bahram": {
+  "file": "rc-bahram.webp",
+  "rig": "person",
+  "h": 54,
+  "left": true
+ },
  "rc-bertram": {
   "file": "rc-bertram.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "rc-bramble": {
+  "file": "rc-bramble.webp",
   "rig": "person",
   "h": 54
  },
@@ -479,6 +490,12 @@
   "file": "rc-crumb.webp",
   "rig": "person",
   "h": 54
+ },
+ "rc-fenwick": {
+  "file": "rc-fenwick.webp",
+  "rig": "person",
+  "h": 54,
+  "left": true
  },
  "rc-herder": {
   "file": "rc-herder.webp",
@@ -535,6 +552,11 @@
   "rig": "person",
   "h": 54
  },
+ "rc-tenzin": {
+  "file": "rc-tenzin.webp",
+  "rig": "person",
+  "h": 54
+ },
  "rc-tock": {
   "file": "rc-tock.webp",
   "rig": "person",
@@ -548,8 +570,7 @@
  "glowburrow": {
   "file": "glowburrow.webp",
   "rig": "beast",
-  "h": 28,
-  "left": true
+  "h": 28
  },
  "starwing": {
   "file": "starwing.webp",
@@ -575,10 +596,67 @@
   "h": 34,
   "left": true
  },
- "rc-fenwick": {
-  "file": "rc-fenwick.webp",
-  "rig": "person",
-  "h": 54,
+ "canopy-crier": {
+  "file": "canopy-crier.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "echo-buck": {
+  "file": "echo-buck.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "hearthdrum": {
+  "file": "hearthdrum.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "roarcat": {
+  "file": "roarcat.webp",
+  "rig": "beast",
+  "h": 34
+ },
+ "thunder-runner": {
+  "file": "thunder-runner.webp",
+  "rig": "beast",
+  "h": 34
+ },
+ "crustcat": {
+  "file": "crustcat.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "kilnshell": {
+  "file": "kilnshell.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "marsh-bellow": {
+  "file": "marsh-bellow.webp",
+  "rig": "beast",
+  "h": 34
+ },
+ "saltcrag": {
+  "file": "saltcrag.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "saltlamp": {
+  "file": "saltlamp.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "thunderwing": {
+  "file": "thunderwing.webp",
+  "rig": "beast",
+  "h": 34,
   "left": true
  },
  "scarecrow": {
@@ -586,21 +664,5 @@
   "rig": "person",
   "h": 56,
   "still": true
- },
- "rc-bramble": {
-  "file": "rc-bramble.webp",
-  "rig": "person",
-  "h": 54
- },
- "rc-tenzin": {
-  "file": "rc-tenzin.webp",
-  "rig": "person",
-  "h": 54
- },
- "rc-bahram": {
-  "file": "rc-bahram.webp",
-  "rig": "person",
-  "h": 54,
-  "left": true
  }
 }

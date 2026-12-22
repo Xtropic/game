@@ -123,7 +123,7 @@ export class BattleScene implements Scene {
   /** God Lee: the Old Light in Lee, if he has it yet. */
   private light(): void {
     const st = this.opts.spark ?? 0; if (st > 0 && this.s.units.some((u) => u.id === "rhea")) this.s.spark = { stage: st, meter: 0, burst: 0, dizzy: false, hero: "rhea", sealed: !!this.opts.sealed };
-    if (this.s.spark) setDifficulty(this.s, settings.get("difficulty") as Difficulty);
+    if (GODLEE || this.s.spark) setDifficulty(this.s, settings.get("difficulty") as Difficulty);
   }
 
   enter(game: Game): void {
@@ -575,13 +575,16 @@ export class BattleScene implements Scene {
         const v = this.vis.get(e.id)!, foe = unit(this.s, e.id).side === "foe"; v.pose = "down";
         this.co2.push((function* (self: BattleScene): Co { yield* self.frames(0.38, (p) => { v.fall = p; }); if (!foe) return; yield 0.35; yield* self.frames(0.6, (p) => { v.fade = 1 - p; }); v.out = true; })(this));
       } else if (e.t === "rescue") { // Charlee runs in from the side to save Lee
+        this.saving = true;
         const v = this.vis.get(e.id)!; v.out = false; v.fade = 1; v.ox = -120; v.pose = "run"; sfx.join?.();
         this.banner = { text: `${PARTNER.toUpperCase()} TO THE RESCUE!`, t: 0, good: true };
         if (GODLEE && !this.game.flags["coach.rescue"]) { this.rescueTip = true; this.coachOffered.add("rescue"); } // first time: say what just happened
-        yield* this.moveTo(e.id, unit(this.s, e.id).at[0], unit(this.s, e.id).at[1], 0.6); v.pose = "idle";
+        yield* this.moveTo(e.id, unit(this.s, e.id).at[0], unit(this.s, e.id).at[1], 0.5); v.pose = "brace"; yield 0.45; // in front of Lee long enough to be seen
+        const foe = this.s.units.find((x) => x.id === e.foe); if (foe && alive(foe)) { const [fx, fy] = this.pos(foe); yield* this.moveTo(e.id, fx - 26, fy + 6, 0.35); v.pose = "lunge"; }
       } else if (e.t === "bolt") {
+        this.saving = false;
         const u = unit(this.s, e.id), v = this.vis.get(e.id)!; v.flee = true; this.co2.push(this.moveTo(u.id, u.at[0] - 140, u.at[1], 0.8));
-        this.addFx({ kind: "grade", x: this.pos(u)[0], y: this.top(u), text: `${u.name} bolts`, col: "#c8b8a8", dur: 1.1, size: 6 });
+        this.addFx({ kind: "grade", x: this.pos(u)[0], y: this.top(u), text: GODLEE && u.id === "ash" ? "Back to the side!" : `${u.name} bolts`, col: "#c8b8a8", dur: 1.1, size: 6 });
       } else if (e.t === "heal" || e.t === "steady") {
         const t = unit(this.s, e.target), [x, y] = this.pos(t);
         if (e.amt) this.addFx({ kind: "num", x, y: this.top(t) + 8, text: "+" + e.amt, col: "#a8e89a", dur: 1 });
@@ -662,6 +665,8 @@ export class BattleScene implements Scene {
   private coachShown = "";
   private coachOffered = new Set<string>();
   private rescueTip = false;
+  /** Charlee's save plays at normal speed whatever the battle speed setting, so it can be seen. */
+  private saving = false;
   /** Which first-time prompt each move answers. */
   private coachKind(k: string): string | undefined {
     const kind = this.book[k]?.kind;
@@ -760,20 +765,22 @@ export class BattleScene implements Scene {
     if (best) this.choice = { skill: k, target: best.id };
   }
 
+  /** Lost twice: gentler fights are offered here, since a story fight can't be left to find the Settings page. */
+  private easier(): boolean { return GODLEE && this.s.phase === "lost" && !this.s.escaped && !this.def.noRout && this.losses >= 1 && settings.get("difficulty") !== 0; }
   private done(): void {
-    if (this.s.phase === "lost" && !this.s.escaped) {
+    if (this.s.phase === "lost" && !this.s.escaped && !this.def.noRout) { // a League round is lost for good: the ring sends the team home with some advice
       this.losses++; this.reset();
       if (GODLEE && this.losses >= 2 && !this.autoTiming) { // a kid who keeps mistiming gets a hand, and is told how to get more
         this.autoTiming = true;
         this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Tough one! Auto timing is on", col: "#ffe39a", dur: 3, size: 9 });
-        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} switches it back off. Menu > Settings > Difficulty: Story makes every fight gentler.`, col: "#f2e3c4", dur: 3.4, size: 5 });
+        this.addFx({ kind: "grade", x: CW / 2, y: 33, text: `${keyFor("timing")} turns it off.`, col: "#f2e3c4", dur: 3.4, size: 5 });
       }
       return;
     }
     for (const id of this.coachOffered) this.game.flags[`coach.${id}`] = true; // a first-time prompt lasts one fight
     const s = this.s, cb = this.opts.onDone;
     this.game.scenes.pop();
-    cb?.(s.escaped ?? "won", s);
+    cb?.(s.escaped ?? (s.phase === "lost" ? "lost" : "won"), s);
   }
 
   update(dt: number): void {
@@ -808,10 +815,11 @@ export class BattleScene implements Scene {
         if (inp.wasPressed("cancel")) this.mode = "menu";
         else if (inp.wasPressed("confirm") && ts.length) this.choice = { skill: ks[this.cursor], target: ts[Math.min(this.tcursor, ts.length - 1)].id };
       }
-    } else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
+    } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); this.done(); return; }
+    else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
 
     // the battle speed setting hurries the animations along, but never a timing ring
-    if (!this.qte) { dt *= settings.get("battleSpeed"); this.dt = dt; }
+    if (!this.qte) { if (!this.saving) dt *= settings.get("battleSpeed"); this.dt = dt; }
     // coroutines
     this.co2 = this.co2.filter((c) => !c.next().done);
     if (this.co) {
@@ -925,7 +933,7 @@ export class BattleScene implements Scene {
     // meters along the top (and everything after) sit still while the camera leans in
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (GODLEE && !this.teamOn()) { /* no critter beside Lee and no Charlee yet: no TEAM bar */ } else if (GODLEE) { textFX(g, "TEAM", 17, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 4.5); barFX(g, 30, 6, 38, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2); } else textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); if (!GODLEE) barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
-    if (s.phase !== "won") { textFX(g, "NERVE", 198, 7, "#d8c8a0", 5); barFX(g, 210, 6, 40, s.resolve / 100, "#d06a5a", 2); }
+    if (s.phase !== "won" && !s.def.noRout && !(GODLEE && s.def.boss)) { textFX(g, "NERVE", 198, 7, "#d8c8a0", 5); barFX(g, 210, 6, 40, s.resolve / 100, "#d06a5a", 2); }
     if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (this.impact) { const c = this.cam, z = c.z, cx = Math.max(CW / 2 / z, Math.min(CW - CW / 2 / z, c.x)), cy = Math.max(CH / 2 / z, Math.min(CH - CH / 2 / z, c.y)); drawImpact(g, this.cv.width, this.cv.height, ((this.impact.x - cx) * z + CW / 2) * k, ((this.impact.y - cy) * z + CH / 2) * k, this.impact.t, this.impact.col); }
@@ -957,7 +965,7 @@ export class BattleScene implements Scene {
       t.x = x + 20 + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
-    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : `Press ${keyFor("confirm")} to try again`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
+    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : this.def.noRout ? "Tap to leave the ring" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : this.def.noRout ? `Press ${keyFor("confirm")} to leave the ring` : `Press ${keyFor("confirm")} to try again${this.easier() ? `, or ${keyFor("cancel")} to try with gentler fights (Story)` : ""}`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
     if (!this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it
@@ -994,7 +1002,7 @@ export class BattleScene implements Scene {
     });
     for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
     const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Team move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
-    p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
+    if (!GODLEE || this.teamOn()) p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0 && (!GODLEE || this.teamOn())) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor("guide")}: guide`}`;
   }
