@@ -16,17 +16,18 @@ def add(G):
     objectives.update({
         "g100": "The night before the battle. When you're ready, talk to Nan by the fire.",
         "g103": "The top of the Grey Spire. Face Lord Umbrax.",
+        "g108?glBertramLit": "Every lantern is lit! Find Orla on the harbour wall (south).",
         "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
         "g109": "Something is happening in the old quarry.",
         "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
     })
-    goals.update({"g100": {CAMP: [12, 7]}, "g103": {TOP: [7, 5]}, "g108": {PB: [16, 11]}, "g109": {QY: [9, 8]}})
+    goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [13, 17], PB: [16, 10]}, "g109": {QY: [9, 8]}})
 
     # ---------------- the night before ----------------
     S["toSpire"] = [
         fade("The edge of the Gloam. The night before the battle."),
         sett(light="night"),
-        stage("g100"),
+        stage("g100"), iff({"flag": "quest.csbell.1", "not": "quest.csbell.4"}, [], [sett(**{"cloudspire.hush": False})]),  # by now Cloudspire has come out by itself, if Lee never rang the bell
         goto(CAMP, 2, 7, "right"),
         {"regroup": True},
         iff({"flag": ["glForgaveKade"]}, [sett(glKadeWith=True)]),
@@ -34,6 +35,7 @@ def add(G):
         mood("hope"),
         n("They came. All of them. Sky-boats from Cloudspire. Riveters from Clanghammer. Sailors from Tidewhistle, both clans from Emberglen, Azar's caravan, Frostmoor's hounds, and the Root Warden with a sack of seeds."),
         n("Tents in every colour stand on the grey ridge, and the Gloam can't make a single one of them grey."),
+        iff({"flag": "glSaveCrowd", "not": "kd.broken.cloudspire"}, [n("The first sky-boat down is packed with people from the Grand Clash. \"You came back for us, that day,\" says the pilot. \"So.\"")]),
         iff({"flag": "glSkyeHome"}, [
             n("And at the edge of the camp, in borrowed colours, stand half of the old Armada, with Skye Pottle at their head. Her father has knitted her a hat."),
         ]),
@@ -55,6 +57,7 @@ def add(G):
         iff({"stage": "g100"}, [
             mood("nan"),
             n("By the fire, Nan has lit seven lanterns in a row along the ridge. One for each chair at the round table."),
+            n("At the end of the row, Lee plants his own banner. That one's for everybody who hasn't got a chair."),
             say("nan", "When the Light first came, it was a scary thing that happened to you. Now look at you. You decide what it does."),
             say("nan", "Whatever happens up there, I'm proud of you. Go on. They're waiting."),
             say(LEE, "Ready, Charlee?"),
@@ -78,6 +81,7 @@ def add(G):
             say("umbrax", "Orla. Daddy. Jude. Loughlan. Granny. Grandad. Nan Tilly. I know all their names, boy. Every one of them, I can turn grey."),
             say(LEE, "You can't. Light can only be given. You taught me that, really. You and Nan."),
             n("Behind Lee, one by one, the council's seven lanterns come floating up the stairwell, carried on the warm air from Nan's fire below. And a golden dog stands at his side."),
+            n("Lee tilts his hands, the way he tilts the mirrors in the lamp room. Seven beams of light swing round, and meet."),
             iff(KADE_WITH, [{"battle": "gl-umbrax-k", "win": [run("umbraxEnd")]}], [{"battle": "gl-umbrax", "win": [run("umbraxEnd")]}]),
         ]),
     ]
@@ -149,7 +153,7 @@ def add(G):
     S["orlaWall"] = [
         iff({"stage": "g108", "flag": "glBertramLit"}, [
             mood("family"),
-            n("Orla is sitting on the harbour wall, in the same spot as before. Lee sits down next to her."),
+            n("Orla is sitting on the harbour wall. Lee sits down next to her."),
             n("She hands him a note, folded very small. In her neat solicitor's handwriting:"),
             n("\"SMALL PRINT. One: told you to come home. Two: you did.\""),
             say(LEE, "Clause three?"),
@@ -168,7 +172,8 @@ def add(G):
     # ---------------- the egg ----------------
     S["hatch"] = [
         mood("wonder"),
-        n("Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him. He has hardly let it out of his sight since the night it fell."),
+        n("Charlee trots down into the old quarry ahead of everyone, nosing the star-stone along in front of him."),
+        iff({"flag": "glRefusedKade"}, [n("He has hardly let it out of his sight since the day he got it back.")], [n("He has hardly let it out of his sight since the night it fell.")]),
         n("He rolls it into the little crater where it first landed, and lies down beside it. It isn't grey any more. It's glowing. It has grown, too: it's as big as a pumpkin now. And there's a crack running right round it."),
         n("It was never a stone at all. It was an egg. Kept warm all this time under a golden dog's paws. The biggest egg in the world."),
         n("Everyone comes running down the quarry path. Daddy gets there first. He is holding a frying pan."),
@@ -197,14 +202,14 @@ def add(G):
     # ---------------- who stands where ----------------
     actors.extend([
         actor("dad-camp", CAMP, 9, 9, "dad", [run("omelette")], {"stage": "g100"}),
-        actor("nan-camp", CAMP, 12, 5, "nan", [run("council10")], {"stage": "g100"}),
+        actor("nan-camp", CAMP, 13, 6, "nan", [run("council10")], {"stage": "g100"}),
         actor("brakk-camp", CAMP, 18, 6, "brakk", [say("brakk", "Tomorrow, I'm going to hit SO many slabs.")], {"stage": "g100"}),
         actor("kade-camp", CAMP, 15, 8, "kade", [say("kade", "Pip's with Orla. She's teaching her about small print. Pip loves it. Pip's going to be a solicitor.")], {"stage": "g100", "flag": "glKadeWith"}),
         actor("skye-camp", CAMP, 20, 8, "skye", [say("skye", "Dad made me a cup of tea. He didn't say a word. Best tea I've ever had.")], {"stage": "g100", "flag": "glSkyeHome"}, "Skye"),
         actor("umbrax-top", TOP, 7, 4, "umbrax", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
         actor("bertram-ln2", PB, 16, 10, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
-        actor("mum-wall", PB, 15, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
-        actor("hetty-ln2", PB, 13, 12, "hetty", [say("hetty", "I'm not grey! Look! I'm PINK!")], {"stage": "g108"}, "Hetty"),
+        actor("mum-wall", PB, 13, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
+        actor("hetty-ln2", PB, 13, 12, "hetty", [iff({"flag": "glKeptLight"}, [say("hetty", "You said you'd find a way to get it back. And you DID! I'm not grey! Look! I'm PINK!")], [say("hetty", "I'm not grey! Look! I'm PINK!")])], {"stage": "g108"}, "Hetty"),
         actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "I say, Lee! BAP BANAP! Tally-ho!"), run("bsJude")], {"stage": "g108"}),
         # after the end: everyone is home, in daylight, glad to see him
         actor("egg-q", QY, 10, 8, "starcrater", [n("The star-stone. Glowing, and cracked right round.")], {"stage": "g109"}, "The star-stone"),
@@ -228,7 +233,7 @@ def add(G):
                 opt("Sail to the lighthouse (Light Bender, Shadow Cave, Island Maker)", [fade("Over the sea to the lighthouse."), goto("gl-lamproom", 6, 8, "up"), n("Captain Ami drops Lee at the lighthouse. Up the stairs, the lamp room: the mirror bench, the shadow wall and the island basin are all here. Talk to Ami by the door to sail home.")]),
                 opt("Stay in Puddlebrook", [say("marisol", "Righto. No worries. I'll be here. Probably.")]))], {"stage": "g110"}),
         actor("ami-lamp", "gl-lamproom", 8, 8, "marisol", [choose("Captain Ami is waiting by the door.",
-                opt("Sail home to Puddlebrook", [fade("Home to Puddlebrook."), goto(PB, 25, 16, "down")]),
+                opt("Sail home to Puddlebrook", [fade("Home to Puddlebrook."), goto(PB, 16, 12, "down")]),
                 opt("Stay a bit longer", [say("marisol", "Take your time, mate. The sea's not going anywhere.")]))], {"stage": "g110"}, "Captain Ami"),
         actor("skye-after", PB, 20, 8, "skye", [n("Skye and Mr Pottle are doing the gate routine. Tip. Hop, hop. Spin."), say("pottle", "Hmm.")], {"stage": "g110", "flag": "glSkyeHome"}, "Skye"),
     ])

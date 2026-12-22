@@ -1,0 +1,112 @@
+{
+ "id": "gl-wild-gg-grotto",
+ "name": "Wild critters: lamp crabs and a tide newt",
+ "backdrop": "scree",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (on the Team tab) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Lamp crab",
+   "look": "gl-lampcrab",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 26,
+   "kith": true,
+   "level": 3,
+   "species": "dock-brineback",
+   "temperament": "curious"
+  },
+  {
+   "id": "w2",
+   "name": "Tide newt",
+   "look": "gl-tide-newt",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.splash"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 26,
+   "kith": true,
+   "level": 3,
+   "species": "tide-wadeskin",
+   "temperament": "curious"
+  },
+  {
+   "id": "w3",
+   "name": "Lamp crab",
+   "look": "gl-lampcrab",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 26,
+   "kith": true,
+   "level": 3,
+   "species": "dock-brineback",
+   "temperament": "curious"
+  }
+ ]
+}

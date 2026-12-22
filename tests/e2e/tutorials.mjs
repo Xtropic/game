@@ -2,7 +2,8 @@
 // Plays four of them with real key presses for every guided step, and checks the friend's prompt on screen at each
 // step and the "How it works" card at the end (?guide turns cards on under the test browser):
 //   1 Daddy's pillow fight (Orla's first talk): Wrench combo, timed presses, a block        card: battles
-//   2 Mrs Haddock's stall: buy with her free coin, throw the smelly sock at Pinchy, Run       cards: items, thrown, leaving
+//   2 Mrs Haddock's stall: buy with her free coin, throw the smelly sock at Pinchy, Run       card: items
+//   2b Daddy on the sky-ferry: fit the magnet head on the Gear page, try it on Sid            card: gear
 //   3 Nan's ledger: the Buildings page, then a wall and a guard on the Kingdom page          cards: thornwick, kingdom
 //   3b a friend who has just joined: pick them on the Party page                            card: company
 //   4 Snooze's drill before the Clanghammer pass: council, an order, pause                   card: army
@@ -40,9 +41,11 @@ try {
     return top();
   };
   const coachNow = () => page.evaluate(() => window.__lull.battle()?.coachShown ?? "");
+  // every prompt shown in a fight, noted on each frame: on a slow machine one can come and go between two looks from here
+  await page.evaluate(() => { window.__coach = new Set(); const f = () => { const c = window.__lull.battle()?.coachShown; if (c) window.__coach.add(c); requestAnimationFrame(f); }; f(); });
   /** One battle with real keys. pick(debug) returns the skill to choose (default: the first); every ring gets a timed press. */
   const fight = async (pick = () => null, ms = 150000) => {
-    const lines = new Set(); const t0 = Date.now();
+    const lines = new Set(); const t0 = Date.now(); await page.evaluate(() => window.__coach.clear());
     while (Date.now() - t0 < ms) {
       const d = await page.evaluate(() => { const bt = window.__lull.battle(); if (!bt) return null; const q = bt.qte; return { ...bt.debug(), q: q ? { t: q.t, lead: q.lead, mode: q.mode, grade: q.grade } : null, coach: bt.coachShown }; });
       if (!d) { if ((await top()).id === "guide") { await settle(); continue; } break; }
@@ -60,7 +63,7 @@ try {
       }
       await page.waitForTimeout(40);
     }
-    return [...lines];
+    return [...new Set([...lines, ...(await page.evaluate(() => [...window.__coach]))])];
   };
 
   // ---------------- 1. the pillow fight ----------------
@@ -74,7 +77,7 @@ try {
   await page.waitForTimeout(900); await shot("1-pillow");
   let said = await fight();
   console.log("  Daddy said:", said.join(" | "));
-  for (const [what, re] of [["menu", /Pick Wrench combo/], ["target", /choose me/], ["hit", /just as the ring closes/], ["brace", /blue ring to block/]])
+  for (const [what, re] of [["menu", /Pick Wrench combo/], ["target", /Now choose Sid/], ["hit", /just as the ring closes/], ["brace", /blue ring to block/]])
     if (!said.some((l) => re.test(l))) fail(`no ${what} prompt from Daddy`); else ok(`Daddy's ${what} prompt`);
   if (!said.every((l) => !/\{/.test(l))) fail("a prompt still has a {placeholder}");
   await settle((t) => t.id === "guide");
@@ -104,8 +107,32 @@ try {
   await settle((t) => t.id === "guide");
   await settle(); await shot("5-stall-after");
   f = await F();
-  for (const c of ["items", "thrown", "leaving"]) if (!cards.has(c)) fail(`no ${c} card at the end of the stall`); else ok(`${c} card shown`);
+  if (!cards.has("items")) fail("no items card at the end of the stall"); else ok("items card shown");
+  if (cards.has("thrown") || cards.has("leaving")) fail("the stall ends on more than one card"); else ok("just the one card");
   if (!f["tut.shop"] || f["have.sock"]) fail(`stall lesson not finished (tut.shop ${f["tut.shop"]}, socks kept ${f["have.sock"]})`); else ok("stall lesson done; the sock was for that fight only");
+
+  // ---------------- 2b. Daddy on the sky-ferry: the Gear page ----------------
+  await page.evaluate(() => { const l = window.__lull; Object.assign(l.game.flags, { stage: "g20", glEgg: false }); l.goto("gl-ferry", 11, 4); });
+  await page.waitForTimeout(700); await settle();
+  await run("ferryDad");
+  t = await settle((t) => t.menu);
+  if (!t.menu) fail("Daddy's lesson did not open the Gear page");
+  else {
+    ok("Daddy's lesson opens the Gear page");
+    await key("Enter", 300); await shot("5b-gear-slots"); // Lee, then the gadget part
+    await key("Enter", 300); await shot("5c-gear-pick");
+    await key("Enter", 300); // the magnet head is the only one he has
+    const fitted = await page.evaluate(() => window.__lull.game.gear.rhea?.work);
+    if (fitted !== "gl-magnet") fail(`the magnet head was not fitted (${fitted})`); else ok("the magnet head is on the wrench");
+    await key("Tab", 400);
+    await settle((t) => t.id === "battle");
+    if ((await top()).id !== "battle") fail("no go at Sid with the magnet"); else { ok("Lee tries it on Sid"); await page.waitForTimeout(900); await shot("5d-gear-sid"); await fight(); }
+    await settle((t) => t.id === "guide"); await shot("5e-gear-card"); await settle();
+    f = await F();
+    if (!cards.has("gear") || !f["tut.gear"]) fail("no gear card / gear lesson unfinished"); else ok("gear card shown; gear lesson done");
+    const o = (await top()).objective ?? await page.evaluate(() => window.__lull.scene().objective.text);
+    if (!/Talk to him again/.test(o)) fail(`after the lesson the goal says: ${o}`); else ok("the goal sends Lee back to Daddy");
+  }
 
   // ---------------- 3. Nan's ledger and the Kingdom page ----------------
   await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g.flags, { stage: "g42", glLight: 2, "chair.nan": true, "chair.brakk": true, "chair.snooze": true, glNeedle: true, "recruited.founder": true, "guide.thornwick": 1, "guide.kingdom": 1 }); g.giveXp("rhea", 3000); l.goto("gl-lighthouse", 14, 12); g.scenes.top.changed(); });
@@ -173,9 +200,14 @@ try {
     await key("Enter", 500); // "To the field" has the focus
     a = await army();
     if (a.phase !== "field" || !/onto the red scarecrows/.test(a.coach)) fail(`no order prompt (${JSON.stringify(a)})`); else ok(`order prompt: ${a.coach}`);
-    await page.keyboard.down("ArrowDown"); // the cursor, down towards the scarecrows (a slow test browser moves it slowly)
-    for (let i = 0; i < 60 && (await page.evaluate(() => window.__lull.game.scenes.top.cur.y)) < 8; i++) await page.waitForTimeout(100);
-    await page.keyboard.up("ArrowDown"); await page.waitForTimeout(200);
+    // the cursor goes onto the nearer scarecrows, as Snooze asks (only a charge at them counts as the order): held
+    // while they are far off, then tapped, because a slow browser moves the cursor a long way in one frame
+    const straw = () => page.evaluate(() => { const t = window.__lull.game.scenes.top, c = t.s.cos.filter((q) => q.side === "theirs")[0], sel = t.s.cos.find((q) => q.id === t.sel), at = t.cur.on ? t.cur : sel; return { dx: c.x - at.x, dy: c.y - at.y }; });
+    for (let i = 0; i < 200; i++) {
+      const { dx, dy } = await straw(); if (Math.hypot(dx, dy) < 0.9) break;
+      const down = Math.abs(dy) > Math.abs(dx), far = Math.max(Math.abs(dx), Math.abs(dy)) > 4, k = down ? (dy > 0 ? "ArrowDown" : "ArrowUp") : (dx > 0 ? "ArrowRight" : "ArrowLeft");
+      await page.keyboard.down(k); await page.waitForTimeout(far ? 120 : 20); await page.keyboard.up(k); await page.waitForTimeout(80);
+    }
     await key("Enter", 400); // order the chosen company there
     a = await army(); await shot("11-drill-order");
     if (!/press Space/.test(a.coach)) fail(`no pause prompt after the order (${a.coach})`); else ok(`pause prompt: ${a.coach}`);

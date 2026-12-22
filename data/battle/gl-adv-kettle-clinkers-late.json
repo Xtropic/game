@@ -1,0 +1,108 @@
+{
+ "id": "gl-adv-kettle-clinkers-late",
+ "name": "The clinkerbacks",
+ "backdrop": "fire",
+ "intro": [
+  "Clinkerbacks! Their spines are crusted with cooled lava.",
+  "Heavy, but slow. Launch them, and they're up there for ages."
+ ],
+ "won": "The clinkerbacks trundle off",
+ "lost": "Rolled over by a hedgehog",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Clinkerback",
+   "look": "kilnmole:#7a4a3a",
+   "skills": [
+    "nip",
+    "c.plates"
+   ],
+   "hp": 80,
+   "level": 12
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Clinkerback",
+   "look": "kilnmole:#7a4a3a",
+   "skills": [
+    "nip",
+    "c.plates"
+   ],
+   "hp": 80,
+   "level": 12
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Cross clinkerback",
+   "look": "kilnmole:#7a4a3a",
+   "skills": [
+    "nip",
+    "c.plates"
+   ],
+   "hp": 92,
+   "level": 13
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "id": "gl-hd-wool",
+ "name": "The Wool Meadow",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "~": "cloud"
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~~RRReeRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~RRRRRRRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~RRRRRRRRRRRRRooRRRRRRRRRRRRR~~~~~~~",
+  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRLRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRR,,,,,,,,,,oo,,,,,,,LL,RRRRRRRRRR",
+  "RR,,,,,,RR,LL,,,,,,,oo,,,,L,,,,,RR,,,,,,RR",
+  "RR,,L,,,RR,,,,,,,LL,oo,,,,,,,,,,RR,,,L,,RR",
+  "RR,,,,,,RR,,,,,,,,,,oo,,,,,,,,,,RR,,,,,,RR",
+  "RR,,,oooooooooooooooooooooooooooooooo,,,RR",
+  "RR,,,oooooooooooooooLoooooooooooooooo,,,RR",
+  "RR,,,,,,RR,,,,,,,,,,oo,,,,,,,,,,RR,,,,,,RR",
+  "RR,LL,,,RR,,LL,,,,,,oo,,,,,,,,,,RR,LL,,,RR",
+  "RR,,,,,,RR,,,,,,,,,,oo,,,,,,,,LLRR,,,,,,RR",
+  "RRRRRRRRRR,,,,,,,,,,oo,,LL,,,,,,RRRRRRRRRR",
+  "RRRRRRRRRR,,,,,,LL,,oo,,,,,,,,,,RRRRRRRRRR",
+  "~~~~~~~RRR,,,,,,,,,,oo,L,,,,,,,,RRR~~~~~~~",
+  "~~~~~~~RRRRRooRRRRRRooRRRRRRRRRRRRR~~~~~~~",
+  "~~~~~~~RRRRRooRRRRRRooRRRRRRRRRRRRR~~~~~~~",
+  "~~~~~~~~~RRRRRRRRRRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~RRRRRRRRRRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~RRReeRRR~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 20,
+   "y": 22
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "flag": "humdrum.wv"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     8,
+     13,
+     9,
+     14
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.wv"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     32,
+     13,
+     33,
+     14
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.tune"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     20,
+     7,
+     21,
+     7
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "found.humdrum.woolnookway"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     12,
+     21,
+     13,
+     21
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 20,
+   "y": 23,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 20,
+   "y": 15,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 12,
+   "y": 11,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 29,
+   "y": 11,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 5,
+   "y": 12,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 37,
+   "y": 12,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 13,
+   "y": 18,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 28,
+   "y": 18,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 20,
+   "y": 3,
+   "r": 4,
+   "color": 16760944
+  },
+  {
+   "x": 37,
+   "y": 11,
+   "r": 3.2,
+   "color": 16769178,
+   "when": {
+    "flag": "humdrum.pipe.0"
+   }
+  },
+  {
+   "x": 26,
+   "y": 10,
+   "r": 3.2,
+   "color": 16769178,
+   "when": {
+    "flag": "humdrum.pipe.1"
+   }
+  },
+  {
+   "x": 4,
+   "y": 11,
+   "r": 3.2,
+   "color": 16769178,
+   "when": {
+    "flag": "humdrum.pipe.2"
+   }
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
+  {
+   "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "text": "WHEEEEEE!"
+  },
+  {
+   "when": {
+    "flag": "humdrum.tune",
+    "not": "humdrum.done"
+   },
+   "text": "The gate is open. Whatever is roaring is up there.",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "humdrum.pipe.0",
+     "humdrum.pipe.1"
+    ],
+    "not": [
+     "humdrum.tune",
+     "humdrum.wv"
+    ]
+   },
+   "text": "Now the short pipe, on the left.",
+   "at": [
+    5,
+    12
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "humdrum.pipe.0",
+     "humdrum.pipe.1",
+     "humdrum.wv"
+    ],
+    "not": "humdrum.tune"
+   },
+   "text": "The short pipe is behind the blanket on the left. Turn the wind round.",
+   "at": [
+    20,
+    15
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.pipe.0",
+    "not": "humdrum.tune"
+   },
+   "text": "The long pipe is humming. Now the middle one.",
+   "at": [
+    26,
+    11
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.wv",
+    "not": "humdrum.tune"
+   },
+   "text": "Play the three pipes in the same order as the knitted picture.",
+   "at": [
+    36,
+    12
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.tune"
+   },
+   "text": "Three pipes to play in order. Look at the knitted picture, and turn the arrow to lift a blanket.",
+   "at": [
+    15,
+    9
+   ]
+  }
+ ],
+ "winds": [
+  {
+   "at": [
+    8,
+    13,
+    18,
+    14
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "when": {
+    "not": "humdrum.wv"
+   }
+  },
+  {
+   "at": [
+    22,
+    13,
+    33,
+    14
+   ],
+   "dir": [
+    1,
+    0
+   ],
+   "when": {
+    "flag": "humdrum.wv"
+   }
+  }
+ ]
+}

@@ -6,20 +6,28 @@
 //   - painted cut-out figures for whoever has one (Lee, Charlee, some townsfolk): a puppet whose legs walk.
 // Positions in the index are in "painting space" (the painting's own layout size, e.g. 1152 x 768); fronts and
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
+import type { Cond } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
-interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number;
-  /** Shown only once this flag is set (when), or only until this one is (until): the lighthouse grows as its council does. */ when?: string; until?: string }
+interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond | string; /** only until this flag is set (the lighthouse grows as its council does) */ until?: string; /** Lies on the ground, under everybody. */ flat?: boolean; /** Shines through the dark (a starry sky). */ lit?: boolean; /** turns about its middle, this many degrees a second (a water wheel) */ spin?: number }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string | SheetFront[]; foliage?: string;
   /** Cities: every front is a piece (r: x, y, w, h) of this one picture, listed right here in fronts. */
   sheet?: string;
+  /** A city's rooms share pictures: ground is the shared one, r this room's piece of it (x, y, w, h), at where that sits
+   *  in the room's whole picture, and size how big that is (the rest is the dark of the house). */
+  piece?: { r: [number, number, number, number]; at: [number, number]; size: [number, number] };
   /** Tiles of surrounding land the ground painting shows past the map on every side (it spans -apron .. size + apron);
    *  the camera may roam into it, so a place's edges show the land round it, never the void. Collision stays on the map. */
   apron?: number;
+  /** A city: the middle of an open bit of ground (tiles) to show behind critter fights, so nobody fights on a roof. */
+  fight?: [number, number];
   /** false: under the ground, where no cloud can throw a shadow. */
   sky?: boolean;
+  /** Under the ground: no cloud shadows drift over it. */ cave?: boolean;
+  /** false: no cloud shadows drift over it (deserts; rooms never have any). */
+  clouds?: boolean;
   sea?: number; foamY?: number; well?: [number, number]; flags?: [number, number][];
   chimneys?: [number, number][]; flowers?: [number, number][];
   /** Festival dressing (Lantern Night): strings of paper lanterns between these points, and a crowd. */
@@ -40,6 +48,8 @@ let PEOPLE: PeopleDef = { dir: "people/", rig: "rig.json", figs: {} };
 let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
 let BASE = "painted/";
+// (down here so branches that add imports at the top merge without a conflict)
+import { cameTo, fetch } from "../core/files";
 /** The painted figure file for a look (in painted/people/), if there is one. */
 export const personFile = (look: string): string | undefined => (PEOPLE.figs[look] ? BASE + PEOPLE.dir + PEOPLE.figs[look].file : undefined);
 export async function loadPaintedIndex(base = "painted/"): Promise<void> {
@@ -52,6 +62,8 @@ export async function loadPaintedIndex(base = "painted/"): Promise<void> {
   } catch { /* no paintings: tiles it is */ }
 }
 const peopleTex: Record<string, Promise<Texture>> = {};
+/** How many places on show, or on their way, want each big picture. */
+const inUse = new Map<string, number>();
 const personTex = (file: string): Promise<Texture> => (peopleTex[file] ??= Assets.load<Texture>(BASE + PEOPLE.dir + file));
 export const paintedMap = (id: string): PaintedDef | undefined => INDEX[id];
 
@@ -63,7 +75,7 @@ function fxTextures(): Record<string, Texture> {
   const noise = canvasTex(256, 256, (nx) => { for (let i = 0; i < 900; i++) { const r = 6 + Math.random() * 26; const g = nx.createRadialGradient(0, 0, 0, 0, 0, r); const v = (Math.random() * 255) | 0; g.addColorStop(0, `rgba(${v},${255 - v},128,.55)`); g.addColorStop(1, "rgba(128,128,128,0)"); nx.save(); nx.translate(Math.random() * 256, Math.random() * 256); nx.fillStyle = g; nx.fillRect(-r, -r, 2 * r, 2 * r); nx.restore(); } });
   noise.source.addressMode = "repeat";
   TEX = {
-    shadow: canvasTex(64, 32, (x) => { const g = x.createRadialGradient(32, 16, 0, 32, 16, 30); g.addColorStop(0, "rgba(20,25,10,.55)"); g.addColorStop(1, "rgba(20,25,10,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 32); }),
+    shadow: canvasTex(64, 32, (x) => { x.scale(1, 0.5); const g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, "rgba(20,25,10,.55)"); g.addColorStop(1, "rgba(20,25,10,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); /* squashed to an oval that fits: a round one was cut off flat, top and bottom */ }),
     smoke: radial(32, [[0, "rgba(235,235,240,.75)"], [1, "rgba(235,235,240,0)"]]),
     spark: canvasTex(32, 32, (x) => { const g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.25, "rgba(255,250,220,.6)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 32, 32); x.fillStyle = "rgba(255,255,255,.9)"; x.fillRect(15, 2, 2, 28); x.fillRect(2, 15, 28, 2); }),
     cloud: canvasTex(512, 320, (x) => { for (let i = 0; i < 14; i++) { const cx = 120 + Math.random() * 272, cy = 100 + Math.random() * 120, r = 60 + Math.random() * 70; const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, "rgba(10,30,60,.5)"); g.addColorStop(1, "rgba(10,30,60,0)"); x.fillStyle = g; x.fillRect(0, 0, 512, 320); } }),
@@ -192,11 +204,17 @@ export class PaintedPlace {
   /** Where a map point (px) sits on the ground painting, 0..1 each way. */
   fracOf(x: number, y: number): [number, number] { const a = this.apronFrac; return [(x + a.ax) / (a.mw + 2 * a.ax), (y + a.ay) / (a.mh + 2 * a.ay)]; }
   readonly over = new Container();  // smoke, clouds, butterflies: above people
+  readonly lit = new Container();   // skies: over the dark
   readonly depth: Depth[] = [];      // fronts and props: sorted with people
   private anim: ((dt: number, t: number) => void)[] = [];
   private figTex: Record<string, Texture> = {};
+  private own?: Texture; // a room's picture, cut from the one its city's rooms share
   private rig: Record<string, RigInfo> = {};
   ready = false;
+  /** How big people are drawn here (1 = as painted). */
+  people = 1;
+  /** The whole ground painting, for the picture behind a fight. */
+  photo: { src: CanvasImageSource; w: number; h: number } | null = null;
   private festive = new Container();
   private crowd: Container[] = [];
   private sx = 1; private sy = 1;
@@ -205,15 +223,20 @@ export class PaintedPlace {
   get apronPx(): { x: number; y: number } { const a = this.ready ? this.def.apron ?? 0 : 0; return { x: a * this.sx, y: a * this.sy }; }
 
   /** Loads every picture; until then the scene keeps its tiles. */
-  async load(): Promise<void> {
+  private loading: Promise<void> | null = null;
+  private get heavy(): string[] { return this.def.sheet && this.def.ground ? [this.def.ground, this.def.sheet].map((f) => BASE + this.def.dir + f) : []; }
+  load(): Promise<void> { for (const f of this.heavy) inUse.set(f, (inUse.get(f) ?? 0) + 1); return (this.loading ??= this.fetchAll()); }
+  private async fetchAll(): Promise<void> {
     const d = this.def, base = BASE + d.dir, T = fxTextures();
-    if (d.sheet) { this.big = [base + d.ground, base + d.sheet]; for (const url of this.big) keep(url); }
-    const [ground, fronts, foliage, sheet] = await Promise.all([
+    if (d.sheet || d.piece) { this.big = [base + d.ground, ...(d.sheet ? [base + d.sheet] : [])]; for (const url of this.big) keep(url); }
+    const [picture, fronts, foliage, sheet] = await Promise.all([
       Assets.load<Texture>(base + d.ground),
       typeof d.fronts === "string" ? fetch(base + d.fronts).then((r) => r.json() as Promise<{ f: string; x: number; y: number; base: number; k: number }[]>) : Promise.resolve([]),
       d.foliage ? fetch(base + d.foliage).then((r) => r.json() as Promise<{ f: string; x: number; y: number; k: number }[]>) : Promise.resolve([]),
       d.sheet ? Assets.load<Texture>(base + d.sheet) : Promise.resolve(null),
     ]);
+    const pc = d.piece, whole = pc && (picture.source as unknown as { resource?: CanvasImageSource }).resource;
+    const ground = pc && whole ? this.own = canvasTex(...pc.size, (x) => { x.fillStyle = "#16110e"; x.fillRect(0, 0, ...pc.size); x.drawImage(whole, ...pc.r, ...pc.at, pc.r[2], pc.r[3]); }) : picture;
     this.rig = RIGS;
     const files = [...new Set([...Object.values(PEOPLE.figs).map((f) => f.file), ...(d.crowd ?? []).map((c) => c.file)])];
     const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => personTex(f)),
@@ -225,8 +248,10 @@ export class PaintedPlace {
 
     const ax = (d.apron ?? 0) * sx, ay = (d.apron ?? 0) * sy;
     const res = (ground.source as unknown as { resource?: CanvasImageSource }).resource;
-    if (res) { battleBg.src = res; battleBg.w = ground.source.width; battleBg.h = ground.source.height; }
+    if (res) { this.photo = { src: res, w: ground.source.width, h: ground.source.height }; battleBg.src = res; battleBg.w = ground.source.width; battleBg.h = ground.source.height; }
+    cameTo([d.ground, ...fronts.map((f) => f.f), ...foliage.map((f) => f.f), ...(d.builds ?? []).map((b) => b.file), ...(d.well ? ["well.webp"] : []), ...(d.flags?.length ? ["flag.webp"] : [])].map((f) => base + f));
     this.apronFrac = { ax, ay, mw, mh };
+    this.groundTex = ground;
     const g = new Sprite(ground); g.position.set(-ax, -ay); g.scale.set((mw + 2 * ax) / ground.width, (mh + 2 * ay) / ground.height); this.under.addChild(g);
     // swaying foliage (a slow displacement wobble)
     if (folTex.length) {
@@ -237,7 +262,10 @@ export class PaintedPlace {
     }
     if (sheet) for (const f of d.fronts as SheetFront[]) {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
-      this.depth.push({ view: s, feet: f.base * wy }); if (f.when || f.until) { s.visible = !f.when; this.builds.push({ flag: f.when, until: f.until, view: s }); }
+      const when: Cond | undefined = typeof f.when === "string" || f.until ? { ...(f.when ? { flag: f.when as string } : {}), ...(f.until ? { not: f.until } : {}) } : (f.when as Cond | undefined);
+      if (when) { s.visible = false; this.some.push({ view: s, when }); }
+      if (f.lit) this.lit.addChild(s); else if (f.flat) this.under.addChild(s); else this.depth.push({ view: s, feet: f.base * wy });
+      if (f.spin) { const v = (f.spin * Math.PI) / 180; s.anchor.set(0.5); s.x += (f.r[2] * f.k * wx) / 2; s.y += (f.r[3] * f.k * wy) / 2; this.anim.push((dt) => { if (s.visible) s.rotation += v * dt; }); }
     }
     // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
     if (d.sea) {
@@ -270,7 +298,7 @@ export class PaintedPlace {
     // chimney smoke, cloud shadows, butterflies
     (d.chimneys ?? []).forEach(([cx, cy]) => { const puffs: { s: Sprite; t: number }[] = []; for (let i = 0; i < 9; i++) { const s = new Sprite(T.smoke); s.anchor.set(0.5); this.over.addChild(s); puffs.push({ s, t: (i / 9) * 4 }); }
       this.anim.push((dt) => puffs.forEach((p) => { p.t = (p.t + dt) % 4; const k = p.t / 4; p.s.x = cx * sx + Math.sin(k * 5 + cx) * 2 + k * 10; p.s.y = cy * sy - k * 26; p.s.scale.set((0.5 + k * 2.2) * 0.22); p.s.alpha = (1 - k) * 0.55 * Math.min(1, k * 8); })); });
-    if (this.sky) for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = 0.6; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
+    if (this.sky && d.clouds !== false) for (let i = 0; i < 3; i++) { const s = new Sprite(T.cloud); s.blendMode = "multiply"; s.alpha = /^(frost|fm-)/.test(d.dir) ? 0.22 : 0.32; s.scale.set(0.7 + Math.random() * 0.4); s.x = Math.random() * mw - 150; s.y = Math.random() * mh - 100; this.over.addChild(s);
       this.anim.push((dt) => { s.x += dt * 3.2; s.y += dt * 0.8; if (s.x > mw) { s.x = -s.width; s.y = Math.random() * mh - 100; } }); }
     (d.flowers ?? []).forEach(([bx, by], i) => { const s = new Sprite(i % 2 ? T.fly1 : T.fly0); s.anchor.set(0.5); this.over.addChild(s);
       this.anim.push((_dt, t) => { s.x = bx * sx + Math.sin(t * 0.7 + i) * 14 + Math.sin(t * 2.3 + i) * 3; s.y = by * sy + Math.cos(t * 0.9 + i * 2) * 7 - 7; s.scale.x = (1.4 * Math.abs(Math.sin(t * 14 + i)) + 0.2) * 0.3; s.scale.y = 0.42; }); });
@@ -295,9 +323,9 @@ export class PaintedPlace {
     this.festive.visible = false; this.over.addChild(this.festive);
     for (const c of d.crowd ?? []) {
       const tex = this.figTex[c.file];
-      const body = makePuppet(tex, this.rig[c.file]), hh = this.rig[c.file]?.bot ?? tex.height, k = (c.h * sy) / hh;
+      const body = makePuppet(tex, this.rig[c.file]), hh = this.rig[c.file]?.bot ?? tex.height, k = (c.h * sy * this.people) / hh;
       body.scale.set(c.flip ? -k : k, k); if (c.tint) for (const ch of body.children) (ch as Container).tint = Number.parseInt(c.tint.slice(1), 16);
-      const v = new Container(), sh = new Sprite(T.shadow); sh.anchor.set(0.5); sh.scale.set((c.h * sy) / 90, (c.h * sy) / 180); sh.alpha = 0.7; v.addChild(sh, body);
+      const v = new Container(), sh = new Sprite(T.shadow); sh.anchor.set(0.5); sh.scale.set((c.h * sy * this.people) / 90, (c.h * sy * this.people) / 180); sh.alpha = 0.7; v.addChild(sh, body);
       v.position.set(c.x * sx, c.y * sy); v.visible = false; const ph = Math.random() * 7;
       this.anim.push((_dt, t) => { body.y = -Math.max(0, Math.sin(t * 3 + ph)) * 0.6; }); // bobbing, cheering
       this.crowd.push(v); this.depth.push({ view: v, feet: v.y });
@@ -311,9 +339,29 @@ export class PaintedPlace {
     this.ready = true;
   }
 
+  private groundTex: Texture | null = null;
+  /** A room narrower than the screen: its walls carry on to either side, fading into the shadow of the rest of the house (never black bars).
+   *  b: the room with its walls, map px; the top two tiles are its back wall. */
+  carryWalls(b: { x: number; y: number; w: number; h: number }): void {
+    const g = this.groundTex; if (!g) return; const T = this.sx, { ax, ay, mw } = this.apronFrac, k = g.width / (mw + 2 * ax), top = 2 * this.sy, dark = new Graphics();
+    const cut = (x: number, y: number, w: number, h: number): Texture => new Texture({ source: g.source, frame: new Rectangle(Math.round((x + ax) * k), Math.round((y + ay) * k), Math.floor(w * k), Math.floor(h * k)) });
+    for (const side of [-1, 1]) {
+      const wall = side < 0 ? b.x : b.x + b.w - T, back = cut(b.x, b.y, T, top), front = cut(side < 0 ? wall : wall + T * 0.25, b.y + top, T * 0.75, b.h - top);
+      for (let i = 0; i < 12; i++) {
+        const x = side < 0 ? b.x - (i + 1) * T : b.x + b.w + i * T;
+        for (const [t, y, h] of [[back, b.y, top], [front, b.y + top, b.h - top]] as const) { const s = new Sprite(t); s.position.set(x, y); s.width = T + 0.4; s.height = h; this.under.addChild(s); }
+        dark.rect(x, b.y + top, 0.7, b.h - top).fill({ color: 0x000000, alpha: 0.3 }).rect(x, b.y, T + 0.4, b.h).fill({ color: 0x120c08, alpha: Math.min(0.62, 0.06 + i * 0.08) });
+      }
+    }
+    this.under.addChild(dark);
+  }
   private builds: { flag?: string; until?: string; view: Sprite }[] = [];
   /** Shows the buildings whose flags are set. */
   setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = (!b.flag || has(b.flag)) && !(b.until && has(b.until)); }
+
+  private some: { view: Sprite; when: Cond }[] = [];
+  /** Shows the things that are only there some of the time. */
+  setSome(ok: (c: Cond) => boolean): void { for (const s of this.some) s.view.visible = ok(s.when); }
 
   private wellSprite: Sprite | null = null;
   /** God Lee: after Lee's Burst the old well lies broken (a prop takes its place) until it is rebuilt. */
@@ -327,7 +375,7 @@ export class PaintedPlace {
     const f = PEOPLE.figs[look], sheet = f && this.figTex[f.file]; if (!f || !sheet) return null;
     const tex = f.r ? new Texture({ source: sheet.source, frame: new Rectangle(...f.r) }) : sheet;
     const rig = f.still ? undefined : this.rig[f.r ? look : f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
-    const px = f.h * 16, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
+    const px = f.h * 16 * this.people, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
     const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set(px / (f.dog ? 40 : 90), px / (f.dog ? 90 : 180)); sh.alpha = 0.8;
     body.scale.set(scale); view.addChild(sh, body);
     return { view, body, flip: rig?.stance?.flip ?? 1, base: scale, face: 1, walk: 0, amt: 0, hpx: px, dog: !!f.dog };
@@ -335,7 +383,8 @@ export class PaintedPlace {
 
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
 
-  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
+  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); this.lit.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
+    this.own?.destroy(true); this.own = undefined;
     for (const url of this.big.splice(0)) letGo(url);
   }
   /** A city's big pictures, kept while it is showing or loading. */

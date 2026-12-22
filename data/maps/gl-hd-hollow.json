@@ -1,0 +1,396 @@
+{
+ "id": "gl-hd-hollow",
+ "name": "The Great Hollow",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "~": "cloud"
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~RRRRRRRRRRRRRRRR~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~RRRRRRRRRRRRRRRR~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~RRRooooLoooooRRR~~~~~~~~~~~~~~~",
+  "~~~~~~RRRRRRRRRRRRooooooooLoRRRRRRRRRR~~~~~~~~",
+  "~~~~RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~~~~",
+  "~~~RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~~",
+  "~~RRRRRRRRRRRRRRRRooooooooooRRRRRRRRRRRRRRRR~~",
+  "~RRRRRRRRooooooooooooooooooooooooooRRRRRRRRRR~",
+  "~RRRRRRoooooooooooooooooooooooooooooooRRRRRRR~",
+  "~RRRRRooooooo~~~~~~~~~~~~~~~~~~~ooooooooRRRRRR",
+  "RRRRRooooooo~~~~~~~~~~~~~~~~~~~~~ooooooooRRRRR",
+  "RRRRooooooo~~~~~~~~~~~~~~~~~~~~~~~ooooooooRRRR",
+  "RRRRoLooooo~~~~~~~ooLLLLLLo~~~~~~~ooooLoooRRRR",
+  "RRRRooooooo~~~~~~oooLLLLLLoo~~~~~~oooooooooRRR",
+  "RRRoooooooo~~~~~~ooooooooooo~~~~~~oooooooooRRR",
+  "RRRoooooooo~~~~~~ooooooooooo~~~~~~oooooooooRRR",
+  "RRRoooooooo~~~~~~ooooooooooo~~~~~~oooooooooRRR",
+  "RRRoooooooo~~~~~~ooooooooooo~~~~~~ooooooooRRRR",
+  "RRRoooooooo~~~~~~oooooooooLo~~~~~~ooooooooRRRR",
+  "RRRRRRooooo~~~~~~~~~~~oo~~~~~~~~~~oooLoooRRRR~",
+  "RRRRRRRooLo~~~~~~~~~~~oo~~~~~~~~~~ooooooRRRRR~",
+  "~~~RRRRooooo~~~~~~~~~~oo~~~~~~~~~ooooooRRRRR~~",
+  "~~~~RRRRooooo~~~~~~~~~oo~~~~~~~~oooooRRRRRR~~~",
+  "~~~~RRRRRoooooooooooooooooooooooooooRRRRRR~~~~",
+  "~~~~~RRRRRooooooooooooooooooooooooRRRRRR~~~~~~",
+  "~~~~~~RRRRRoooLooooooooooooooooLRRRRRRR~~~~~~~",
+  "~~~~~~~RRRRRRooooooooooooooooooRRRRRR~~~~~~~~~",
+  "~~~~~~~~RRRRRRRoooooooooooooRRRRRRR~~~~~~~~~~~",
+  "~~~~~~~~~~RRRRRRRRRRRRooRRRRRRRRRR~~~~~~~~~~~~",
+  "~~~~~~~~~~~~RRRRRRRRRRooRRRRRRR~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~RRReeRRR~~~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 22,
+   "y": 30
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "humdrum.beat"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     22,
+     19,
+     23,
+     24
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.hum"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     19,
+     17,
+     19,
+     17
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 23,
+   "y": 32,
+   "r": 3,
+   "color": 16760944
+  },
+  {
+   "x": 5,
+   "y": 15,
+   "r": 3,
+   "color": 13164799
+  },
+  {
+   "x": 39,
+   "y": 15,
+   "r": 3,
+   "color": 13164799
+  },
+  {
+   "x": 22,
+   "y": 15,
+   "r": 5,
+   "color": 14207231
+  },
+  {
+   "x": 22,
+   "y": 3,
+   "r": 4,
+   "color": 16769184
+  },
+  {
+   "x": 12,
+   "y": 24,
+   "r": 2.6,
+   "color": 10470632
+  },
+  {
+   "x": 33,
+   "y": 24,
+   "r": 2.6,
+   "color": 10470632
+  },
+  {
+   "x": 9,
+   "y": 20,
+   "r": 2.4,
+   "color": 10467583
+  },
+  {
+   "x": 37,
+   "y": 19,
+   "r": 2.4,
+   "color": 12618992
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "text": "WHEEEEEE!"
+  },
+  {
+   "when": {
+    "flag": "humdrum.treasure",
+    "not": "humdrum.done"
+   },
+   "text": "Ride the wind over the top! Stand in it, by the nest.",
+   "at": [
+    21,
+    17
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.hum",
+    "not": "humdrum.done"
+   },
+   "text": "Thrum wants to give Lee something.",
+   "at": [
+    19,
+    16
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "humdrum.beat",
+     "humdrum.shelf"
+    ],
+    "not": "humdrum.hum"
+   },
+   "text": "Pull the Great Shutter open!",
+   "at": [
+    22,
+    3
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.beat",
+    "not": [
+     "humdrum.sw",
+     "humdrum.se",
+     "humdrum.hum"
+    ]
+   },
+   "text": "Both winds are blowing! From the island, let them lift Lee to the Great Shutter.",
+   "at": [
+    18,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "humdrum.beat",
+     "humdrum.sw"
+    ],
+    "not": "humdrum.hum"
+   },
+   "text": "Open the west shutter again.",
+   "at": [
+    5,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.beat",
+    "not": "humdrum.hum"
+   },
+   "text": "Open the east shutter again.",
+   "at": [
+    38,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.isle",
+    "not": "humdrum.beat"
+   },
+   "text": "He's right there. Go and talk to him.",
+   "at": [
+    22,
+    15
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "humdrum.sw",
+     "humdrum.se"
+    ],
+    "not": "humdrum.beat"
+   },
+   "text": "No wind at all now. Open one of the shutters.",
+   "at": [
+    38,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.se",
+    "not": "humdrum.beat"
+   },
+   "text": "Now there's one wind. Stand on the left edge and let it carry him to the island.",
+   "at": [
+    10,
+    15
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.sw",
+    "not": "humdrum.beat"
+   },
+   "text": "Now there's one wind. Stand on the right edge and let it carry him to the island.",
+   "at": [
+    34,
+    15
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.clash",
+    "not": "humdrum.beat"
+   },
+   "text": "Two winds cancel each other out. What if there were only one?",
+   "at": [
+    5,
+    13
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.beat"
+   },
+   "text": "The roar is too strong to walk into. Is there a wind that could carry him over?",
+   "at": [
+    10,
+    16
+   ]
+  }
+ ],
+ "resets": [
+  "humdrum.sw",
+  "humdrum.se"
+ ],
+ "winds": [
+  {
+   "at": [
+    4,
+    15,
+    16,
+    16
+   ],
+   "dir": [
+    1,
+    0
+   ],
+   "when": {
+    "not": "humdrum.sw"
+   }
+  },
+  {
+   "at": [
+    28,
+    15,
+    40,
+    16
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "when": {
+    "not": "humdrum.se"
+   }
+  },
+  {
+   "at": [
+    17,
+    4,
+    20,
+    13
+   ],
+   "dir": [
+    0,
+    -1
+   ],
+   "when": {
+    "not": [
+     "humdrum.sw",
+     "humdrum.se"
+    ]
+   }
+  },
+  {
+   "at": [
+    22,
+    19,
+    23,
+    24
+   ],
+   "dir": [
+    0,
+    1
+   ],
+   "when": {
+    "not": "humdrum.beat"
+   }
+  },
+  {
+   "at": [
+    6,
+    5,
+    38,
+    22
+   ],
+   "dir": [
+    0,
+    -1
+   ],
+   "when": {
+    "flag": "humdrum.hum",
+    "not": "humdrum.treasure"
+   },
+   "wool": true
+  },
+  {
+   "at": [
+    20,
+    7,
+    22,
+    18
+   ],
+   "dir": [
+    0,
+    -1
+   ],
+   "when": {
+    "flag": "humdrum.hum"
+   }
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "id": "gl-mw-ropes",
+ "name": "The Treetop Ropes",
+ "music": "town",
+ "legend": {
+  "F": "campfire",
+  "L": "stall",
+  "T": "tree",
+  "_": "plank",
+  "e": "exit"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT____TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT____TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTLTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTLTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT___L__TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT_L____TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT______TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT_______e",
+  "TTTTTT_____TTTTTT_________TTTTTTTTTT_______e",
+  "TTTTTT_____TTTTTT_________TTTTTTTTTT______TT",
+  "TTTTTT____________________TTTTTTTTTT_L____TT",
+  "TTTTTT__________________F_TT_____TTTTTTTTTTT",
+  "TTTTTT_____TTTTTT_________LL_____TTTTTTTTTTT",
+  "TTTTTTLTTTTTTTTTT______L__TT_____TTTTTTTTTTT",
+  "TTTTTTLTTTTTTTTTT_________TTTTTTTTTTTTTTTTTT",
+  "TTTTTTLTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTLTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTLTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTLTTTTTTTTTT______TTT__L_____TTTTTTTTTT",
+  "TTT_______TTTTTTT_L____TTT_L____L_TTTTTTTTTT",
+  "TTT_____L_TTTTTTT______TTT________TTTTTTTTTT",
+  "TTT____________________TTT________TTTTTTTTTT",
+  "TTT____________________TTT________TTTTTTTTTT",
+  "TTT_L_____TTTTTTT______TTT__LL____TTTTTTTTTT",
+  "TTT_______TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 6,
+   "y": 23
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "muddlewood.bridge"
+   },
+   "kind": "plank",
+   "at": [
+    [
+     19,
+     16,
+     20,
+     18
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "muddlewood.bridge"
+   },
+   "kind": "plank",
+   "at": [
+    [
+     23,
+     21,
+     25,
+     22
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 24,
+   "y": 12,
+   "r": 4.2,
+   "color": 16752704
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "muddlewood.friend",
+    "not": [
+     "muddlewood.treasure",
+     "muddlewood.out",
+     "muddlewood.done"
+    ]
+   },
+   "text": "Bramblebeard is waiting by the Grandfather Oak, and so is the way home."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.specs",
+    "not": [
+     "muddlewood.friend",
+     "muddlewood.done"
+    ]
+   },
+   "text": "The spectacles belong at the Grandfather Oak, past the Lantern Glade."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.pulley",
+    "not": "muddlewood.done"
+   },
+   "text": "Wind the basket up to the high deck, and go right.",
+   "at": [
+    42,
+    8
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "muddlewood.handle",
+     "muddlewood.bridge"
+    ],
+    "not": "muddlewood.done"
+   },
+   "text": "Got the handle! Fit it to the pulley on the far deck.",
+   "at": [
+    32,
+    21
+   ]
+  },
+  {
+   "when": {
+    "flag": "muddlewood.handle",
+    "not": "muddlewood.done"
+   },
+   "text": "Got the handle! Swing the bridge round to the far deck.",
+   "at": [
+    23,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "muddlewood.bridge",
+    "not": "muddlewood.done"
+   },
+   "text": "The pulley on this deck has no handle. Look by the treehouse: swing the bridge back.",
+   "at": [
+    27,
+    21
+   ]
+  },
+  {
+   "when": {
+    "not": "muddlewood.done"
+   },
+   "text": "Over the rope bridge to the treehouse.",
+   "at": [
+    20,
+    13
+   ]
+  }
+ ]
+}

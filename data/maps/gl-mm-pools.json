@@ -1,0 +1,354 @@
+{
+ "id": "gl-mm-pools",
+ "name": "The Still Pools",
+ "music": "town",
+ "legend": {
+  "-": "water",
+  ":": "cobble",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR:L::::::::::::L::::::::L::::::::::::L:RRRR",
+  "RRRR:::::::------::::::::::::------:::::::RRRR",
+  "RRRR:::::::------::::::::::::------:::::::RRRR",
+  "RRRR:L:::::------::::::::::::------:::::L:RRRR",
+  "RRRR:::::::------::::::::::::------:::::::RRRR",
+  "RRRR:::::::------::::----::::------:::::::RRRR",
+  "RRRR:::::::::::::::--------:::::::::::::::RRRR",
+  "RRRR::::L::::::::::--------:::::::::::L:::RRRR",
+  "RRRR::::::::::::::----------::::::::::::::RRRR",
+  "RRRR::::::::::::::----------::::::::::::::RRRR",
+  "RRRR::::::::::::::----------::::::::::::::RRRR",
+  "RRRR::::----::::::----------::::::----::::RRRR",
+  "RRRR::::----:::::::--------:::::::----::::RRRR",
+  "RRRR::::----:::::::--------:::::::----::::RRRR",
+  "RRRR::::----:::::::::----:::::::::----::::RRRR",
+  "RRRR::::----::::::::::::::::::::::----::::RRRR",
+  "RRRR:L:::::::::::L::::LL::::L:::::::::::L:RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::L:::::::L::::::::::::::::L:::::::L::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR::RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 22,
+   "y": 2
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "morning.p.both"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     22,
+     29,
+     23,
+     29
+    ]
+   ]
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "morning.p.both",
+    "not": "morning.done"
+   },
+   "text": "The door is open. On to the Hall of Windows.",
+   "at": [
+    22,
+    32
+   ]
+  },
+  {
+   "when": {
+    "flag": "morning.p.left"
+   },
+   "text": "One lit! Now for the stone sun on the right.",
+   "at": [
+    39,
+    26
+   ]
+  },
+  {
+   "when": {
+    "flag": "morning.p.right"
+   },
+   "text": "One lit! Now for the stone sun on the left.",
+   "at": [
+    6,
+    26
+   ]
+  },
+  {
+   "when": {
+    "flag": "morning.still"
+   },
+   "text": "Still water is a mirror! Light both stone suns, one at each end.",
+   "at": [
+    22,
+    23
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.done"
+   },
+   "text": "Two stone suns to light. The beam lands on the water, but it's all ripples...",
+   "at": [
+    22,
+    23
+   ]
+  }
+ ],
+ "beams": [
+  {
+   "pts": [
+    [
+     5,
+     9
+    ],
+    [
+     14,
+     9
+    ]
+   ],
+   "color": 16764732
+  },
+  {
+   "pts": [
+    [
+     14,
+     9
+    ],
+    [
+     14,
+     25
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.jet"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     14,
+     25
+    ],
+    [
+     6,
+     25
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.jet"
+    ],
+    "not": [
+     "morning.p.a"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     14,
+     25
+    ],
+    [
+     31,
+     25
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.jet",
+     "morning.p.a"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     31,
+     25
+    ],
+    [
+     31,
+     9
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.jet",
+     "morning.p.a"
+    ],
+    "not": [
+     "morning.p.b"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     31,
+     25
+    ],
+    [
+     31.0,
+     28.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.jet",
+     "morning.p.a",
+     "morning.p.b"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     40,
+     9
+    ],
+    [
+     31,
+     9
+    ]
+   ],
+   "color": 16764732
+  },
+  {
+   "pts": [
+    [
+     31,
+     9
+    ],
+    [
+     31,
+     25
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "not": [
+     "morning.jet"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     31,
+     25
+    ],
+    [
+     14,
+     25
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "not": [
+     "morning.jet",
+     "morning.p.b"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     14,
+     25
+    ],
+    [
+     14.0,
+     28.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "not": [
+     "morning.jet",
+     "morning.p.b",
+     "morning.p.a"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     14,
+     25
+    ],
+    [
+     14,
+     9
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.p.a"
+    ],
+    "not": [
+     "morning.jet",
+     "morning.p.b"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     31,
+     25
+    ],
+    [
+     39,
+     25
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.p.b"
+    ],
+    "not": [
+     "morning.jet"
+    ]
+   }
+  }
+ ]
+}

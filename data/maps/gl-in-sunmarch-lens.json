@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-sunmarch-lens",
+ "name": "The Bent-Light Workshop",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#kk_kk#",
+  "#_____#",
+  "#_tt__#",
+  "#_____#",
+  "#x____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 5
+  }
+ ]
+}

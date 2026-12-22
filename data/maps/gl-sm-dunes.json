@@ -1,0 +1,37 @@
+{
+ "id": "gl-sm-dunes",
+ "name": "The open desert",
+ "music": "town",
+ "legend": {
+  "%": "sand",
+  ".": "path",
+  "L": "stall",
+  "R": "rock"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRR....................L..RRRR",
+  "RRRRR.......................RRRR",
+  "RRRRR.......................RRRR",
+  "RRRRRR%%%%LLL%%%%%LLL%%LLL%%RRRR",
+  "RRRRRR%%L%%RRRR%%%%%%%RRRR%%RRRR",
+  "RRRRRRRRRRRRLRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 15,
+   "y": 8
+  }
+ ]
+}

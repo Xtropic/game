@@ -1,0 +1,104 @@
+{
+ "id": "humdrum",
+ "name": "The Humdrums",
+ "land": "cloudspire",
+ "maps": [
+  "gl-hd-step",
+  "gl-hd-pipes",
+  "gl-hd-echo",
+  "gl-hd-green",
+  "gl-hd-wool",
+  "gl-hd-hollow"
+ ],
+ "rooms": [],
+ "hats": [
+  {
+   "id": "hd-nightcap",
+   "name": "A nightcap three metres long",
+   "from": "The Humdrums, on the ledge above the Rainbow Cup"
+  },
+  {
+   "id": "hd-teapot",
+   "name": "A knitted hat for a teapot, with a hole for the spout",
+   "from": "The Humdrums, where no echo comes back"
+  }
+ ],
+ "quests": [
+  {
+   "id": "humdrum",
+   "name": "The mountain that stopped humming",
+   "giver": "humdrum-zimba",
+   "steps": [
+    "Get past the wind on the Windy Step, west of the Kite Meadow, and go through the archway.",
+    "Send the wind to the windmill on the Pipe Peaks.",
+    "Find a way through the Say-Again Caves by shouting.",
+    "Stop the draught in the Rainbow Cup.",
+    "Play the three pipes in the Wool Meadow.",
+    "Find out what is roaring in the Great Hollow, and get the mountain humming."
+   ]
+  }
+ ],
+ "finds": [
+  "found.humdrum.stepnook",
+  "found.humdrum.lowstep",
+  "found.humdrum.pipenook",
+  "found.humdrum.eastend",
+  "found.humdrum.islet",
+  "found.humdrum.deadend1",
+  "found.humdrum.deadend2",
+  "found.humdrum.deadend3",
+  "hat.hd-teapot",
+  "found.humdrum.longway",
+  "hat.hd-nightcap",
+  "found.humdrum.ledgetin",
+  "found.humdrum.ferntin",
+  "found.humdrum.woolnook",
+  "found.humdrum.westjar"
+ ],
+ "people": [
+  "humdrum-zimba",
+  "humdrum-hullo1",
+  "humdrum-zimba2",
+  "humdrum-pardon",
+  "humdrum-zimba3",
+  "humdrum-thrum",
+  "humdrum-hullo2",
+  "humdrum-zimba4",
+  "humdrum-mender",
+  "humdrum-geese",
+  "humdrum-painter",
+  "humdrum-zimba5"
+ ],
+ "faraway": [],
+ "from": [
+  "gl-kitemeadow"
+ ],
+ "music": "gl-cloudspire-soft",
+ "tunes": {},
+ "goal": "humdrum.done",
+ "level": null,
+ "quiet": [
+  "humdrum.call10",
+  "humdrum.call11",
+  "humdrum.call20",
+  "humdrum.call21",
+  "humdrum.call22",
+  "humdrum.call30",
+  "humdrum.call31",
+  "humdrum.islet",
+  "humdrum.vented",
+  "humdrum.arrowed",
+  "humdrum.flown",
+  "humdrum.upped",
+  "humdrum.curtain",
+  "humdrum.pardon",
+  "humdrum.pardonwaits",
+  "humdrum.stone1",
+  "humdrum.stone2",
+  "humdrum.stone3"
+ ],
+ "apart": [],
+ "first": {
+  "stage": "g21"
+ }
+}

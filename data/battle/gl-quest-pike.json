@@ -3,7 +3,7 @@
  "name": "A favour for Farmer Pike: market thornpups and a thornpup",
  "backdrop": "forest",
  "intro": [
-  "Calm them for Farmer Pike! Lee's Soft whistle (under Charlee) calms a critter."
+  "Calm them for Farmer Pike! Lee's Soft whistle (on the Team tab) calms a critter."
  ],
  "won": "The critters settle down",
  "lost": "The critters scatter",
@@ -56,7 +56,7 @@
    "row": "front",
    "skills": [
     "pounce",
-    "nip"
+    "c.bramble"
    ],
    "at": [
     168,
@@ -76,7 +76,7 @@
    "row": "front",
    "skills": [
     "pounce",
-    "nip"
+    "c.bramble"
    ],
    "at": [
     196,
@@ -96,7 +96,7 @@
    "row": "back",
    "skills": [
     "pounce",
-    "nip"
+    "c.bramble"
    ],
    "at": [
     224,

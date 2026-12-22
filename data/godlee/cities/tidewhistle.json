@@ -1,0 +1,103 @@
+{
+ "id": "tidewhistle",
+ "name": "Tidewhistle",
+ "land": "tidewhistle",
+ "maps": [
+  "gl-tw-stilts",
+  "gl-tw-ridge"
+ ],
+ "rooms": [
+  "gl-in-tidewhistle-post",
+  "gl-in-tidewhistle-sponges",
+  "gl-in-tidewhistle-chowder",
+  "gl-in-tidewhistle-nets",
+  "gl-in-tidewhistle-boats",
+  "gl-in-tidewhistle-fiddle",
+  "gl-in-tidewhistle-purl",
+  "gl-in-tidewhistle-cook",
+  "gl-in-tidewhistle-stars",
+  "gl-in-tidewhistle-limpets",
+  "gl-in-tidewhistle-potter",
+  "gl-in-tidewhistle-tip"
+ ],
+ "hats": [
+  {
+   "id": "tw-gull",
+   "name": "A hat with a seagull on it (it might just be a seagull)",
+   "from": "Tidewhistle, behind Bobbing Row"
+  }
+ ],
+ "quests": [
+  {
+   "id": "twbells",
+   "name": "Three missing bells",
+   "giver": "tidewhistle-tuner",
+   "steps": [
+    "Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside.",
+    "Carry the three bells up the Ridge to the Tip. It's the clock tower, right in the middle. Just keep going round!",
+    "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
+   ]
+  },
+  {
+   "id": "twpost",
+   "name": "The soggy post",
+   "giver": "tidewhistle-limpet",
+   "steps": [
+    "Three parcels, three people. Finn Reedy the fiddler lives south of the market, under the yellow roof. Mrs Purl and Cook Dollop live on the Ridge, at the way in from the old square: she's on the left, and the Cook's on the right.",
+    "One more thing fell out of the bag. Take it to the Wet Post Office, the blue roof north of the market, and dry out the label."
+   ]
+  }
+ ],
+ "finds": [
+  "hat.tw-gull",
+  "found.tidewhistle.backwalk",
+  "found.tidewhistle.sandisle",
+  "found.tidewhistle.underjetty",
+  "found.tidewhistle.yardend",
+  "found.tidewhistle.jettyend",
+  "found.tidewhistle.shed",
+  "found.tidewhistle.thinend",
+  "found.tidewhistle.goldcurl",
+  "found.tidewhistle.westside",
+  "found.tidewhistle.ledge",
+  "found.tidewhistle.topwalk",
+  "found.tidewhistle.pots"
+ ],
+ "people": [
+  "tidewhistle-limpet",
+  "tidewhistle-tuner",
+  "tidewhistle-eel",
+  "tidewhistle-diver",
+  "tidewhistle-netkid",
+  "tidewhistle-oldgran",
+  "tidewhistle-captain",
+  "tidewhistle-crab",
+  "tidewhistle-chowder",
+  "tidewhistle-sponge",
+  "tidewhistle-netter",
+  "tidewhistle-boats",
+  "tidewhistle-fiddle",
+  "tidewhistle-ridgekid",
+  "tidewhistle-wall",
+  "tidewhistle-sleeper",
+  "tidewhistle-thinend",
+  "tidewhistle-tourist",
+  "tidewhistle-purl",
+  "tidewhistle-cook",
+  "tidewhistle-stars",
+  "tidewhistle-limpetman",
+  "tidewhistle-potter",
+  "tidewhistle-harbour",
+  "tidewhistle-dryfeet",
+  "tidewhistle-pointer"
+ ],
+ "faraway": [
+  "tidewhistle-light0",
+  "tidewhistle-light1",
+  "tidewhistle-light2",
+  "tidewhistle-light3"
+ ],
+ "from": [
+  "gl-tidewhistle"
+ ]
+}
