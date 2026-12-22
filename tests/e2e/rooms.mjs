@@ -41,7 +41,7 @@ for (const s of ins) {
   // talk to everyone in the room
   const people = story.actors.filter((a) => a.map === room);
   for (const a of people) {
-    const lines = await page.evaluate((a) => { const sc = window.__lull.scene(); const sh = sc.shown.find((x) => x.a.id === a.id); if (!sh) return -1; sc.runner.run(sh.a.talk); return 1; }, a);
+    const lines = await page.evaluate((a) => { const sc = window.__lull.scene(); const sh = sc.shown.find((x) => x.a.id === a.id); if (!sh) return -1; const t = sh.a.talk, chat = sh.a.trader && t[0]?.options?.find((o) => o.label === "Just chat"); sc.runner.run(chat ? chat.do : t); return 1; /* a trader: chat, or the shop opens and stays open */ }, a);
     if (lines < 0) { if (!a.when) fail(`${room}: ${a.id} not shown`); continue; }
     let said = 0; for (let i = 0; i < 40; i++) { const t = await ex(); if (t.choosing) { await page.keyboard.press("Enter"); } else if (t.dialog) { said++; await page.keyboard.press("Enter"); } else if (!t.busy) break; await page.waitForTimeout(90); }
     if (!said) fail(`${room}: ${a.id} said nothing`);
