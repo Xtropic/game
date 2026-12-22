@@ -22,6 +22,9 @@ notes a semitone apart ringing together. Nobody has listened to any of it. `src/
 - `battleScene.ts` uses `sfx.join` when someone comes into a fight half-way. It is a six-second fanfare in the middle of a
   fight; `sfx.good` or a short bell would fit better.
 
+- The fight's list has no sounds of its own. `menuSound`, called from `main.ts`, answers its presses. If sounds are added
+  in `battleScene.ts`, nothing needs taking out: `menuSound` keeps quiet when a menu has made a sound itself.
+
 ## For anyone adding a place
 
 Give the adventure's file a `music` of its own, or leave it to borrow a tune and add a row in `PLACES`. A row in `PLACES`
