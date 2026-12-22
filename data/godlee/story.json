@@ -19485,7 +19485,7 @@
   {
    "id": "humdrum-curtain-west",
    "map": "gl-hd-wool",
-   "x": 8,
+   "x": 9,
    "y": 13,
    "look": "glint",
    "talk": [
@@ -31239,7 +31239,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.1"
+    "not": "gurgle.fell.gg-store.1",
+    "flag": "gurgle.fell.gg-store.0"
    },
    "do": [
     {
@@ -31259,7 +31260,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.2"
+    "not": "gurgle.fell.gg-store.2",
+    "flag": "gurgle.fell.gg-store.1"
    },
    "do": [
     {
@@ -31279,7 +31281,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.3"
+    "not": "gurgle.fell.gg-store.3",
+    "flag": "gurgle.fell.gg-store.2"
    },
    "do": [
     {
@@ -31299,7 +31302,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.4"
+    "not": "gurgle.fell.gg-store.4",
+    "flag": "gurgle.fell.gg-store.3"
    },
    "do": [
     {
@@ -31824,13 +31828,6 @@
    ],
    "do": [
     {
-     "set": {
-      "humdrum.v1": false,
-      "humdrum.v2": false,
-      "humdrum.mill": false
-     }
-    },
-    {
      "goto": {
       "map": "gl-hd-step",
       "x": 8,
@@ -31847,13 +31844,6 @@
     29
    ],
    "do": [
-    {
-     "set": {
-      "humdrum.v1": false,
-      "humdrum.v2": false,
-      "humdrum.mill": false
-     }
-    },
     {
      "goto": {
       "map": "gl-hd-step",
@@ -32092,13 +32082,6 @@
    ],
    "do": [
     {
-     "set": {
-      "humdrum.v1": false,
-      "humdrum.v2": false,
-      "humdrum.mill": false
-     }
-    },
-    {
      "if": {
       "not": "quest.humdrum.3"
      },
@@ -32127,13 +32110,6 @@
     0
    ],
    "do": [
-    {
-     "set": {
-      "humdrum.v1": false,
-      "humdrum.v2": false,
-      "humdrum.mill": false
-     }
-    },
     {
      "if": {
       "not": "quest.humdrum.3"

@@ -196,6 +196,11 @@
    ]
   }
  ],
+ "resets": [
+  "humdrum.v1",
+  "humdrum.v2",
+  "humdrum.mill"
+ ],
  "winds": [
   {
    "at": [

@@ -237,6 +237,10 @@
    ]
   }
  ],
+ "resets": [
+  "humdrum.sw",
+  "humdrum.se"
+ ],
  "winds": [
   {
    "at": [

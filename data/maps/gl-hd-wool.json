@@ -262,6 +262,9 @@
    ]
   }
  ],
+ "resets": [
+  "humdrum.wv"
+ ],
  "winds": [
   {
    "at": [

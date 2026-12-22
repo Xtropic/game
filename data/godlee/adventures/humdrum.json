@@ -68,26 +68,23 @@
  "from": [
   "gl-kitemeadow"
  ],
- "first": {
-  "stage": "g21"
- },
  "music": "gl-mystery",
  "goal": "humdrum.done",
  "level": null,
  "quiet": [
   "humdrum.vented",
-  "humdrum.blown",
   "humdrum.arrowed",
   "humdrum.flown",
-  "humdrum.gust",
   "humdrum.upped",
   "humdrum.curtain",
   "humdrum.pardon",
   "humdrum.pardonwaits",
-  "humdrum.clash",
   "humdrum.stone1",
   "humdrum.stone2",
-  "humdrum.stone3",
-  "humdrum.met"
- ]
+  "humdrum.stone3"
+ ],
+ "apart": [],
+ "first": {
+  "stage": "g21"
+ }
 }

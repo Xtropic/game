@@ -77,10 +77,6 @@
  "from": [
   "gl-harbour"
  ],
- "first": {
-  "stage": "g8",
-  "glStar": true
- },
  "music": "gl-mystery",
  "goal": "gurgle.done",
  "level": "gg.tide",
@@ -88,5 +84,12 @@
   "gurgle.wick",
   "gurgle.wickwaits",
   "gurgle.turned"
- ]
+ ],
+ "apart": [
+  "gurgle-pup"
+ ],
+ "first": {
+  "stage": "g8",
+  "glStar": true
+ }
 }
