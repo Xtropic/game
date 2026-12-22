@@ -101,7 +101,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     if art.get("lift"):  # cliffs that round off at their ends instead of stopping in a straight slice
         low = below.copy()
         for q in range(4, int(PX * .95), 4):
-            for s_ in (-q, q): low = np.minimum(low, np.roll(below, s_, 1) + (q / PX) ** 2 * 1.5 * PX)
+            for s_ in (-q, q): mv = np.roll(below, s_, 1); mv[:, : max(0, s_)] = 1e6; mv[:, W + min(0, s_):] = 1e6; low = np.minimum(low, mv + (q / PX) ** 2 * 1.5 * PX)
         below = np.where(wall, low, below)
     tall = art.get("tall", 1.7) * PX * (1 + .07 * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
@@ -121,7 +121,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     if sea_: tp = tp * (1 - beach_ * .9) + np.array((66, 64, 70), np.float32) * (1 + .12 * grain[..., None]) * beach_ * .9
     a = np.where(wall[..., None], np.where(face[..., None], fc, tp), a)
     if art.get("rim"):  # the rings again, over the cliffs' feet and tops, so nothing chops them off
-        k_ = np.where(face, .5, 1.)[..., None] * wall[..., None] * m_rim; a = a * (1 - k_) + col_rim * k_
+        k_ = np.where(face, .12, 1.)[..., None] * wall[..., None] * m_rim; a = a * (1 - k_) + col_rim * k_
     rim = wall & (np.abs(below - tall) < PX * .05); lip = wall & ~face & (above < PX * .07); a = np.where((rim | lip)[..., None], np.minimum(255, np.array(art["face"], np.float32) * 1.42), a)
     foot = wall & (below < PX * .12); a = np.where(foot[..., None], a * .62, a)
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")

@@ -1448,8 +1448,8 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** The camera goes to look at something Lee has just set going, stays a moment, and comes back. */
-  private gazing: { x: number; y: number; t0: number; secs: number; done: () => void } | null = null;
-  gaze(x: number, y: number, secs: number, done: () => void): void { this.gazing = { x: x * TILE, y: y * TILE, t0: performance.now() / 1000, secs, done }; }
+  private gazing: { x: number; y: number; t0: number; secs: number; there: (() => void) | null; done: () => void } | null = null;
+  gaze(x: number, y: number, secs: number, there: () => void, done: () => void): void { this.gazing = { x: x * TILE, y: y * TILE, t0: performance.now() / 1000, secs, there, done }; }
   /** Lee hops to a tile here, or rides there on an actor (the hop step). */
   hop(x: number, y: number, ride: string | undefined, done: () => void, fly = false, how?: "bounce" | "slide"): void {
     const p = this.player, dx = x * TILE + 2 - p.x, dy = y * TILE - 2 - p.y, far = Math.hypot(dx, dy), boat = this.shown.find((s) => s.a.id === ride);
@@ -1713,6 +1713,7 @@ export class ExploreScene implements Scene, StoryHost {
     let see = this.watch(p);
     if (this.gazing) {
       const e = this.gazing, u = performance.now() / 1000 - e.t0, go = 0.7, ease = (k: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, k))), k = u < go + e.secs ? ease(u / go) : 1 - ease((u - go - e.secs) / go);
+      if (e.there && u > go + 0.25) { const f = e.there; e.there = null; f(); }
       see = { x: see.x + (e.x - see.x) * k, y: see.y + (e.y - see.y) * k }; if (u > 2 * go + e.secs) { this.gazing = null; e.done(); }
     }
     const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;

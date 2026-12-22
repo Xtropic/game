@@ -130,7 +130,7 @@ export class Floods {
   update(dt: number, t: number): void {
     if (this.puffs.length) {
       if (!this.steam.parent) this.over.addChild(this.steam); this.steam.clear();
-      for (const p of this.puffs) { p.t += dt; const k = p.t / 2.4; if (k > 0 && k < 1) this.steam.circle(p.x + Math.sin(p.t * 3 + p.x) * 3, p.y - 26 * k, p.r * (0.5 + k)).fill({ color: 0xffffff, alpha: 0.2 * Math.min(1, k * 6) * (1 - k) }); }
+      for (const p of this.puffs) { p.t += dt; const k = p.t / 2.4; if (k > 0 && k < 1) for (const q of [1, 0.78, 0.56, 0.34]) this.steam.circle(p.x + Math.sin(p.t * 3 + p.x) * 3, p.y - 26 * k, p.r * (0.6 + k) * q).fill({ color: 0xffffff, alpha: 0.075 * Math.min(1, k * 6) * (1 - k) }); }
       this.puffs = this.puffs.filter((p) => p.t < 2.4); if (!this.puffs.length) this.steam.clear();
     }
     for (const m of this.made.values()) { m.view.alpha += Math.max(-dt / 0.9, Math.min(dt / 0.9, m.want - m.view.alpha)); m.view.visible = m.view.alpha > 0.01; if (m.shimmer) m.shimmer.alpha = 0.5 + 0.5 * Math.sin(t * 1.4); }

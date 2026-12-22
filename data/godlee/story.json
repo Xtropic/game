@@ -256,6 +256,7 @@
   "kettle-grum": "Grumblecrust",
   "hrefna": "Hrefna",
   "kettle-ketil-heart": "Ketil",
+  "kettle-ketil-bell": "Ketil",
   "morning-mahin": "Mahin",
   "morning-parvaneh": "Parvaneh",
   "morning-hodhod": "Hodhod",
@@ -19055,11 +19056,6 @@
          ],
          "else": [
           {
-           "set": {
-            "kettle.w1": true
-           }
-          },
-          {
            "sfx": "clank"
           },
           {
@@ -19071,13 +19067,20 @@
             36,
             18
            ],
-           "secs": 2.4
-          },
-          {
-           "sfx": "splash"
-          },
-          {
-           "toast": "HISSSSS! The lava goes black and hard."
+           "secs": 2.4,
+           "do": [
+            {
+             "set": {
+              "kettle.w1": true
+             }
+            },
+            {
+             "sfx": "splash"
+            },
+            {
+             "toast": "HISSSSS! The lava goes black and hard."
+            }
+           ]
           },
           {
            "if": {
@@ -19164,23 +19167,18 @@
            "label": "Shut",
            "do": [
             {
+             "sfx": "clank"
+            },
+            {
              "set": {
               "kettle.w2": 0
              }
-            },
-            {
-             "sfx": "clank"
             }
            ]
           },
           {
            "label": "The old bath",
            "do": [
-            {
-             "set": {
-              "kettle.w2": 1
-             }
-            },
             {
              "sfx": "clank"
             },
@@ -19189,7 +19187,14 @@
               35,
               27
              ],
-             "secs": 1.8
+             "secs": 1.8,
+             "do": [
+              {
+               "set": {
+                "kettle.w2": 1
+               }
+              }
+             ]
             },
             {
              "say": "",
@@ -19239,23 +19244,18 @@
              "label": "Shut",
              "do": [
               {
+               "sfx": "clank"
+              },
+              {
                "set": {
                 "kettle.w2": 0
                }
-              },
-              {
-               "sfx": "clank"
               }
              ]
             },
             {
              "label": "The lava",
              "do": [
-              {
-               "set": {
-                "kettle.w2": 2
-               }
-              },
               {
                "sfx": "clank"
               },
@@ -19264,13 +19264,20 @@
                 14,
                 24
                ],
-               "secs": 1.8
-              },
-              {
-               "sfx": "splash"
-              },
-              {
-               "toast": "HISSSSS! The lava goes black and hard."
+               "secs": 1.8,
+               "do": [
+                {
+                 "set": {
+                  "kettle.w2": 2
+                 }
+                },
+                {
+                 "sfx": "splash"
+                },
+                {
+                 "toast": "HISSSSS! The lava goes black and hard."
+                }
+               ]
               }
              ]
             },
@@ -19289,11 +19296,6 @@
              "label": "The old bath",
              "do": [
               {
-               "set": {
-                "kettle.w2": 1
-               }
-              },
-              {
                "sfx": "clank"
               },
               {
@@ -19301,7 +19303,14 @@
                 35,
                 27
                ],
-               "secs": 1.8
+               "secs": 1.8,
+               "do": [
+                {
+                 "set": {
+                  "kettle.w2": 1
+                 }
+                }
+               ]
               },
               {
                "say": "",
@@ -19333,11 +19342,6 @@
              "label": "The lava",
              "do": [
               {
-               "set": {
-                "kettle.w2": 2
-               }
-              },
-              {
                "sfx": "clank"
               },
               {
@@ -19345,13 +19349,20 @@
                 14,
                 24
                ],
-               "secs": 1.8
-              },
-              {
-               "sfx": "splash"
-              },
-              {
-               "toast": "HISSSSS! The lava goes black and hard."
+               "secs": 1.8,
+               "do": [
+                {
+                 "set": {
+                  "kettle.w2": 2
+                 }
+                },
+                {
+                 "sfx": "splash"
+                },
+                {
+                 "toast": "HISSSSS! The lava goes black and hard."
+                }
+               ]
               }
              ]
             },
@@ -19512,7 +19523,7 @@
    "map": "gl-emberglen",
    "x": 31,
    "y": 10,
-   "look": "glint",
+   "look": "uk-board",
    "talk": [
     {
      "say": "",
@@ -19577,8 +19588,7 @@
      "g108",
      "g109",
      "g110"
-    ],
-    "not": "quest.kettle.1"
+    ]
    },
    "name": "A notice"
   },
@@ -19756,23 +19766,18 @@
            "label": "Shut",
            "do": [
             {
+             "sfx": "clank"
+            },
+            {
              "set": {
               "kettle.w3": 0
              }
-            },
-            {
-             "sfx": "clank"
             }
            ]
           },
           {
            "label": "The west",
            "do": [
-            {
-             "set": {
-              "kettle.w3": 1
-             }
-            },
             {
              "sfx": "clank"
             },
@@ -19781,13 +19786,20 @@
               18,
               20
              ],
-             "secs": 1.8
-            },
-            {
-             "sfx": "splash"
-            },
-            {
-             "toast": "HISSSSS! The lava goes black and hard."
+             "secs": 1.8,
+             "do": [
+              {
+               "set": {
+                "kettle.w3": 1
+               }
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              }
+             ]
             }
            ]
           },
@@ -19813,12 +19825,12 @@
              "label": "Shut",
              "do": [
               {
+               "sfx": "clank"
+              },
+              {
                "set": {
                 "kettle.w3": 0
                }
-              },
-              {
-               "sfx": "clank"
               }
              ]
             },
@@ -19826,12 +19838,12 @@
              "label": "The east",
              "do": [
               {
+               "sfx": "clank"
+              },
+              {
                "set": {
                 "kettle.w3": 2
                }
-              },
-              {
-               "sfx": "clank"
               },
               {
                "if": {
@@ -19843,13 +19855,15 @@
                   39,
                   9
                  ],
-                 "secs": 1.8
-                },
-                {
-                 "sfx": "splash"
-                },
-                {
-                 "toast": "HISSSSS! The lava goes black and hard."
+                 "secs": 1.8,
+                 "do": [
+                  {
+                   "sfx": "splash"
+                  },
+                  {
+                   "toast": "HISSSSS! The lava goes black and hard."
+                  }
+                 ]
                 }
                ],
                "else": [
@@ -19858,7 +19872,8 @@
                   34,
                   7
                  ],
-                 "secs": 1.8
+                 "secs": 1.8,
+                 "do": []
                 },
                 {
                  "say": "",
@@ -19883,11 +19898,6 @@
              "label": "The west",
              "do": [
               {
-               "set": {
-                "kettle.w3": 1
-               }
-              },
-              {
                "sfx": "clank"
               },
               {
@@ -19895,13 +19905,20 @@
                 18,
                 20
                ],
-               "secs": 1.8
-              },
-              {
-               "sfx": "splash"
-              },
-              {
-               "toast": "HISSSSS! The lava goes black and hard."
+               "secs": 1.8,
+               "do": [
+                {
+                 "set": {
+                  "kettle.w3": 1
+                 }
+                },
+                {
+                 "sfx": "splash"
+                },
+                {
+                 "toast": "HISSSSS! The lava goes black and hard."
+                }
+               ]
               }
              ]
             },
@@ -19909,12 +19926,12 @@
              "label": "The east",
              "do": [
               {
+               "sfx": "clank"
+              },
+              {
                "set": {
                 "kettle.w3": 2
                }
-              },
-              {
-               "sfx": "clank"
               },
               {
                "if": {
@@ -19926,13 +19943,15 @@
                   39,
                   9
                  ],
-                 "secs": 1.8
-                },
-                {
-                 "sfx": "splash"
-                },
-                {
-                 "toast": "HISSSSS! The lava goes black and hard."
+                 "secs": 1.8,
+                 "do": [
+                  {
+                   "sfx": "splash"
+                  },
+                  {
+                   "toast": "HISSSSS! The lava goes black and hard."
+                  }
+                 ]
                 }
                ],
                "else": [
@@ -19941,7 +19960,8 @@
                   34,
                   7
                  ],
-                 "secs": 1.8
+                 "secs": 1.8,
+                 "do": []
                 },
                 {
                  "say": "",
@@ -20734,12 +20754,12 @@
            "label": "Shut",
            "do": [
             {
+             "sfx": "clank"
+            },
+            {
              "set": {
               "kettle.w4": 0
              }
-            },
-            {
-             "sfx": "clank"
             }
            ]
           },
@@ -20758,12 +20778,12 @@
            "label": "Running",
            "do": [
             {
+             "sfx": "clank"
+            },
+            {
              "set": {
               "kettle.w4": 1
              }
-            },
-            {
-             "sfx": "clank"
             },
             {
              "if": {
@@ -20779,13 +20799,15 @@
                 34,
                 24
                ],
-               "secs": 1.8
-              },
-              {
-               "sfx": "splash"
-              },
-              {
-               "toast": "HISSSSS! The lava goes black and hard."
+               "secs": 1.8,
+               "do": [
+                {
+                 "sfx": "splash"
+                },
+                {
+                 "toast": "HISSSSS! The lava goes black and hard."
+                }
+               ]
               }
              ],
              "else": [
@@ -20798,13 +20820,15 @@
                 18,
                 23
                ],
-               "secs": 1.8
-              },
-              {
-               "sfx": "splash"
-              },
-              {
-               "toast": "HISSSSS! The lava goes black and hard."
+               "secs": 1.8,
+               "do": [
+                {
+                 "sfx": "splash"
+                },
+                {
+                 "toast": "HISSSSS! The lava goes black and hard."
+                }
+               ]
               },
               {
                "say": "rhea",
@@ -21043,11 +21067,6 @@
      ],
      "else": [
       {
-       "set": {
-        "kettle.heat": true
-       }
-      },
-      {
        "sfx": "clank"
       },
       {
@@ -21055,15 +21074,22 @@
        "text": "Stone grinds on stone. The gate lifts, and a fat orange tongue of lava comes creeping down the groove."
       },
       {
+       "say": "",
+       "text": "The ice starts to sweat. It drips. It creaks. And then the whole wall slumps into the hollow with a long wet SPLOSH."
+      },
+      {
        "gaze": [
         20,
         6
        ],
-       "secs": 2.4
-      },
-      {
-       "say": "",
-       "text": "The ice starts to sweat. It drips. It creaks. And then the whole wall slumps into the hollow with a long wet SPLOSH."
+       "secs": 2.4,
+       "do": [
+        {
+         "set": {
+          "kettle.heat": true
+         }
+        }
+       ]
       },
       {
        "sfx": "splash"
@@ -21105,11 +21131,6 @@
        },
        "then": [
         {
-         "set": {
-          "kettle.cool": true
-         }
-        },
-        {
          "sfx": "clank"
         },
         {
@@ -21121,13 +21142,20 @@
           20,
           8
          ],
-         "secs": 1.8
-        },
-        {
-         "sfx": "splash"
-        },
-        {
-         "toast": "HISSSSS! The lava goes black and hard."
+         "secs": 1.8,
+         "do": [
+          {
+           "set": {
+            "kettle.cool": true
+           }
+          },
+          {
+           "sfx": "splash"
+          },
+          {
+           "toast": "HISSSSS! The lava goes black and hard."
+          }
+         ]
         },
         {
          "say": "rhea",
@@ -21320,11 +21348,6 @@
      ],
      "else": [
       {
-       "set": {
-        "kettle.fall": true
-       }
-      },
-      {
        "sfx": "clank"
       },
       {
@@ -21332,15 +21355,22 @@
        "text": "Another red gate, another slow orange tongue. It slides along the trough and curls up at the foot of the frozen waterfall."
       },
       {
+       "say": "",
+       "text": "Nothing. Then a crack like a whip. Then the whole waterfall remembers what it is, and FALLS."
+      },
+      {
        "gaze": [
         13,
         17
        ],
-       "secs": 2.6
-      },
-      {
-       "say": "",
-       "text": "Nothing. Then a crack like a whip. Then the whole waterfall remembers what it is, and FALLS."
+       "secs": 2.6,
+       "do": [
+        {
+         "set": {
+          "kettle.fall": true
+         }
+        }
+       ]
       },
       {
        "sfx": "splash"
@@ -22194,12 +22224,12 @@
            "label": "Shut",
            "do": [
             {
+             "sfx": "clank"
+            },
+            {
              "set": {
               "kettle.w6": 0
              }
-            },
-            {
-             "sfx": "clank"
             }
            ]
           },
@@ -22207,12 +22237,12 @@
            "label": "The west",
            "do": [
             {
+             "sfx": "clank"
+            },
+            {
              "set": {
               "kettle.w6": 1
              }
-            },
-            {
-             "sfx": "clank"
             },
             {
              "sfx": "splash"
@@ -22244,12 +22274,12 @@
              "label": "Shut",
              "do": [
               {
+               "sfx": "clank"
+              },
+              {
                "set": {
                 "kettle.w6": 0
                }
-              },
-              {
-               "sfx": "clank"
               }
              ]
             },
@@ -22257,12 +22287,12 @@
              "label": "The east",
              "do": [
               {
+               "sfx": "clank"
+              },
+              {
                "set": {
                 "kettle.w6": 2
                }
-              },
-              {
-               "sfx": "clank"
               },
               {
                "sfx": "splash"
@@ -22287,12 +22317,12 @@
              "label": "The west",
              "do": [
               {
+               "sfx": "clank"
+              },
+              {
                "set": {
                 "kettle.w6": 1
                }
-              },
-              {
-               "sfx": "clank"
               },
               {
                "sfx": "splash"
@@ -22306,12 +22336,12 @@
              "label": "The east",
              "do": [
               {
+               "sfx": "clank"
+              },
+              {
                "set": {
                 "kettle.w6": 2
                }
-              },
-              {
-               "sfx": "clank"
               },
               {
                "sfx": "splash"
@@ -22355,11 +22385,6 @@
      ],
      "else": [
       {
-       "set": {
-        "kettle.plug": true
-       }
-      },
-      {
        "sfx": "clank"
       },
       {
@@ -22367,15 +22392,22 @@
        "text": "A gate lifts, far off across the lake. High on the east wall, lava trickles down behind a great plug of old blue ice."
       },
       {
-       "gaze": [
-        44,
-        12
-       ],
-       "secs": 2.4
-      },
-      {
        "say": "",
        "text": "It groans. It drips. Then half the wall lets go, and a river's worth of cold water drops into the tank on the east island. BOOOOSH."
+      },
+      {
+       "gaze": [
+        42,
+        16
+       ],
+       "secs": 2.8,
+       "do": [
+        {
+         "set": {
+          "kettle.plug": true
+         }
+        }
+       ]
       },
       {
        "sfx": "splash"
@@ -22413,11 +22445,6 @@
        },
        "then": [
         {
-         "set": {
-          "kettle.ice": true
-         }
-        },
-        {
          "sfx": "clank"
         },
         {
@@ -22434,13 +22461,20 @@
           26,
           18
          ],
-         "secs": 2.4
-        },
-        {
-         "sfx": "splash"
-        },
-        {
-         "toast": "HISSSSS! The lava goes black and hard."
+         "secs": 2.4,
+         "do": [
+          {
+           "set": {
+            "kettle.ice": true
+           }
+          },
+          {
+           "sfx": "splash"
+          },
+          {
+           "toast": "HISSSSS! The lava goes black and hard."
+          }
+         ]
         },
         {
          "say": "",
@@ -22486,12 +22520,12 @@
      ],
      "else": [
       {
+       "sfx": "clank"
+      },
+      {
        "set": {
         "kettle.spray": true
        }
-      },
-      {
-       "sfx": "clank"
       },
       {
        "say": "",
@@ -23038,6 +23072,43 @@
      ]
     }
    ],
+   "when": {
+    "not": "kettle.done"
+   },
+   "name": "Ketil"
+  },
+  {
+   "id": "kettle-ketil-bell",
+   "map": "gl-uk-heart",
+   "x": 30,
+   "y": 37,
+   "look": "uk-ketil",
+   "talk": [
+    {
+     "if": {
+      "flag": "met.hrefna"
+     },
+     "then": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"Every morning. ONCE. I've been practising on a saucepan.\""
+      },
+      {
+       "say": "kettle-ketil",
+       "text": "\"I ran all the way here behind you, you know. Over his BACK. He opened one eye. I said good morning. He shut it again.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"I ran all the way here behind you, you know. Over his BACK. He opened one eye. I said good morning. He shut it again.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "kettle.done"
+   },
    "name": "Ketil"
   },
   {
@@ -37282,6 +37353,11 @@
       "x": 45,
       "y": 23,
       "how": "bounce"
+     }
+    },
+    {
+     "set": {
+      "kettle.thrown": true
      }
     }
    ]
@@ -57922,7 +57998,7 @@
    },
    {
     "say": "",
-    "text": "Lee knots the new rope to the old bell, the way Old Salt showed him: round, back, and through its own loop."
+    "text": "Lee knots the new rope to the old bell, the way sailors do: round, back, and through its own loop."
    },
    {
     "say": "",
