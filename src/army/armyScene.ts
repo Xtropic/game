@@ -1,4 +1,4 @@
-// An army battle: first the war council (who leads which company, which stratagem, what is known of their plan),
+// An army battle (God Lee's look and controls are in leeScene.ts, built on this): first the war council (who leads which company, which stratagem, what is known of their plan),
 // then the field in real time. Click one of your companies, then the ground to move or one of theirs to attack.
 // Space pauses, Tab picks the next company, T changes speed, H tells the chosen company to hold.
 // With a controller (or the arrow keys) everything works without pointing: in the council the D-pad moves between
@@ -28,21 +28,21 @@ export class ArmyScene implements Scene {
   /** The fight's music: in God Lee, the enemy's own theme (the Armada's war drums, the Spire's warden). */
   get music(): string { return foeTheme(this.def.id) ?? "war"; }
   readonly view = new Container();
-  private game!: Game;
+  protected game!: Game;
   s!: ArmyState;
   phase: Phase = "intro";
-  private introAt = 0;
-  private officerOf: Record<string, string>;
-  private stratagem: string[];
+  protected introAt = 0;
+  protected officerOf: Record<string, string>;
+  protected stratagem: string[];
   private field = new Container();
   private ground = new Graphics();
   private marks = new Graphics();
   private labels = new Container();
   private hud = new Container();
   private W = 800; private H = 600; private cell = 20; private ox = 0; private oy = 0;
-  private sel: string | null = null;
+  protected sel: string | null = null;
   paused = false;
-  private speed = 1;
+  protected speed = 1;
   private logShown = "";
   private hudDirty = true;
   /** The war council scrolls with a drag on a small screen. */
@@ -51,13 +51,13 @@ export class ArmyScene implements Scene {
   private focusables: { x: number; y: number; w: number; h: number; on: () => void; scrolls: boolean }[] = [];
   private fi = -1;
   /** The field cursor (in cells), driven by the stick or arrow keys; shown once they're used. */
-  private cur = { x: 0, y: 0, on: false };
-  private spaceAt = -1e9;
+  protected cur = { x: 0, y: 0, on: false };
+  protected spaceAt = -1e9;
   private keys = (e: KeyboardEvent) => { if (this.phase !== "field" || this.game.scenes.top !== this) return; if (e.code === "Space") this.spaceAt = performance.now(); if (e.key === "+" || e.key === "=") this.setSpeed(Math.min(3, this.speed + 1)); else if (e.key === "-") this.setSpeed(Math.max(1, this.speed - 1)); else if (e.key === "h" || e.key === "H") this.hold(); };
 
   /** How many stratagems the council may pick (by rank). */
   private picks: number;
-  constructor(private def: ArmyDef, private pool: Officer[], private hero: Officer, private onDone: (won: boolean, s: ArmyState) => void, private rng: () => number = Math.random, opts: { stratagems?: number } = {}) {
+  constructor(protected def: ArmyDef, private pool: Officer[], private hero: Officer, private onDone: (won: boolean, s: ArmyState) => void, protected rng: () => number = Math.random, opts: { stratagems?: number } = {}) {
     this.officerOf = suggestOfficers(def, pool, hero.id);
     this.picks = Math.max(1, opts.stratagems ?? 1);
     this.stratagem = def.stratagems.slice(0, this.picks).map((x) => x.id);
@@ -78,7 +78,7 @@ export class ArmyScene implements Scene {
     const by = new Map([this.hero, ...this.pool].map((o) => [o.id, o]));
     return Object.fromEntries(Object.entries(this.officerOf).map(([c, id]) => [c, by.get(id)]));
   }
-  private build(): ArmyState {
+  protected build(): ArmyState {
     const s = createArmy(this.def, this.officers(), this.stratagem, this.hero.attrs.wits);
     for (const c of s.cos) if (c.side === "ours") c.officer = this.officerOf[c.id];
     return s;
@@ -89,7 +89,7 @@ export class ArmyScene implements Scene {
     if (this.stratagem.includes(id)) { if (this.stratagem.length > 1) this.stratagem = this.stratagem.filter((x) => x !== id); return; }
     this.stratagem = [...this.stratagem, id].slice(-this.picks);
   }
-  private nameOf(id?: string): string { return id ? [this.hero, ...this.pool].find((o) => o.id === id)?.name ?? id : "a sergeant"; }
+  protected nameOf(id?: string): string { return id ? [this.hero, ...this.pool].find((o) => o.id === id)?.name ?? id : "a sergeant"; }
 
   resize(w: number, h: number): void {
     this.W = w; this.H = h;
@@ -101,7 +101,7 @@ export class ArmyScene implements Scene {
   }
 
   // ---------------- council ----------------
-  private cycleOfficer(cid: string): void {
+  protected cycleOfficer(cid: string): void {
     if (cid === this.def.ours[0].id || cid.startsWith("ally-")) return; // the hero leads their own company; allies bring their own captains
     const taken = new Set(Object.entries(this.officerOf).filter(([c]) => c !== cid).map(([, id]) => id));
     const opts = [undefined, ...this.pool.map((o) => o.id).filter((id) => !taken.has(id))];
@@ -131,31 +131,14 @@ export class ArmyScene implements Scene {
     if (this.phase !== "field") return;
     const hit = live(this.s).filter((c) => Math.hypot(c.x - x, c.y - y) < 1.4 && !(c.side === "theirs" && c.hidden)).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
     if (hit?.side === "ours") { this.sel = hit.id; sfx.bump(); }
-    else if (this.sel && hit) { this.ordered = true; const d = give(this.s, this.sel, { kind: "attack", target: hit.id }); this.say(`Order sent: attack ${hit.name}. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
-    else if (this.sel) { if (!this.def.coach) this.ordered = true; const d = give(this.s, this.sel, { kind: "move", to: [x, y] }); this.say(`Order sent: move. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
-    this.hudDirty = true; // (the drill counts only a charge at the scarecrows as its order)
+    else if (this.sel && hit) { const d = give(this.s, this.sel, { kind: "attack", target: hit.id }); this.say(`Order sent: attack ${hit.name}. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
+    else if (this.sel) { const d = give(this.s, this.sel, { kind: "move", to: [x, y] }); this.say(`Order sent: move. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
+    this.hudDirty = true;
   }
   private say(t: string): void { this.logShown = t; this.hudDirty = true; }
 
-  /** The drill's prompts (def.coach): which step the player is on. */
-  private coachBox = new Container(); private ordered = false; private pausedOnce = false;
-  private drawCoach(): void {
-    this.coachBox.removeChildren().forEach((x) => x.destroy({ children: true }));
-    const c = this.def.coach; if (!c || this.phase === "intro" || this.phase === "over") return;
-    if (this.phase === "field" && this.paused && this.ordered) this.pausedOnce = true;
-    const line = this.phase === "council" ? c.council : !this.ordered ? c.order : !this.pausedOnce ? c.pause : this.paused ? c.done : "";
-    if (!line) return; // drilled: the rest is theirs
-    const btn = (k: string) => (k === "pause" ? (padState.used ? "press X" : device.taps ? "tap Pause" : "press Space") : padState.used ? "press A" : device.taps ? "tap them" : "press Enter");
-    const text = `${c.by}: ${line.replace(/\{(pick|pause)\}/g, (_, k: string) => btn(k))}`;
-    const fs = Math.max(16, Math.round(Math.min(this.W, this.H * 1.6) / 50)), w = Math.min(this.W - 24, fs * 32);
-    const t = new Text({ text, style: { ...serif(fs, "#fff4dc", true), align: "center", wordWrap: true, wordWrapWidth: w - 28 } });
-    const bh = t.height + 16, y0 = this.phase === "field" ? this.H - bh - 6 : 6, x0 = Math.max(6, this.phase === "field" ? this.ox + (this.def.terrain[0].length * this.cell - w) / 2 : (this.W - w) / 2); // on the field: under the ground, clear of the side panel
-    t.anchor.set(0.5, 0); t.x = x0 + w / 2; t.y = y0 + 8;
-    const g = new Graphics().roundRect(x0, y0, w, bh, 10).fill({ color: 0x14100c, alpha: 0.92 }).roundRect(x0, y0, w, bh, 10).stroke({ color: 0xe0c070, width: 2 });
-    g.eventMode = "none"; t.eventMode = "none"; this.coachBox.addChild(g, t);
-  }
-
-  private taught = false;
+  protected coachBox = new Container(); protected clock = 0;
+  protected taught = false;
   update(dt: number): void {
     const inp = this.game.input;
     if (!this.taught) { this.taught = true; if (teach(this.game, "army")) return; }
@@ -212,9 +195,9 @@ export class ArmyScene implements Scene {
     if (best < 0 && (dir === "up" || dir === "down")) best = (this.fi + (dir === "down" ? 1 : n - 1)) % n; // wrap round
     if (best >= 0) { this.fi = best; sfx.bump(); this.hudDirty = true; }
   }
-  private next(): void { this.introAt++; if (this.introAt >= this.def.intro.length) this.phase = "council"; this.hudDirty = true; sfx.bump(); }
-  private toField(): void { this.s = this.build(); this.phase = "field"; this.sel = this.def.ours[0].id; const c0 = this.s.cos.find((q) => q.id === this.sel); this.cur = { x: c0?.x ?? 0, y: c0?.y ?? 0, on: padState.used }; this.logShown = padState.used ? "Move the cursor with the left stick. A on a company of yours chooses it; A on the ground or on theirs sends it there. X pauses." : device.taps ? "Tap a company of yours, then where it should go." : "Space pauses. Click a company of yours (or move the cursor with the arrow keys and press Enter), then where it should go."; this.hudDirty = true; sfx.choose(); }
-  private finish(): void { this.game.scenes.pop(); this.onDone(this.s.over === "won", this.s); }
+  protected next(): void { this.introAt++; if (this.introAt >= this.def.intro.length) this.phase = "council"; this.hudDirty = true; sfx.bump(); }
+  protected toField(): void { this.s = this.build(); this.phase = "field"; this.sel = this.def.ours[0].id; const c0 = this.s.cos.find((q) => q.id === this.sel); this.cur = { x: c0?.x ?? 0, y: c0?.y ?? 0, on: padState.used }; this.logShown = padState.used ? "Move the cursor with the left stick. A on a company of yours chooses it; A on the ground or on theirs sends it there. X pauses." : device.taps ? "Tap a company of yours, then where it should go." : "Space pauses. Click a company of yours (or move the cursor with the arrow keys and press Enter), then where it should go."; this.hudDirty = true; sfx.choose(); }
+  protected finish(): void { this.game.scenes.pop(); this.onDone(this.s.over === "won", this.s); }
 
   // ---------------- drawing ----------------
   private drawGround(): void {
@@ -242,7 +225,7 @@ export class ArmyScene implements Scene {
   }
 
   /** One tree, bush or whatever else gives cover on this ground, standing at x, y. */
-  private growth(g: Graphics, L: Look, x: number, y: number, r: number): void {
+  protected growth(g: Graphics, L: Look, x: number, y: number, r: number): void {
     const leaf = L.leaf, trunk = 0x5a3e22, hi = 0xffffff;
     if (L.tree === "pine") g.rect(x - r * 0.12, y + r * 0.5, r * 0.24, r * 0.6).fill({ color: trunk }).poly([x, y - r * 1.3, x + r * 0.9, y + r * 0.6, x - r * 0.9, y + r * 0.6]).fill({ color: leaf }).poly([x, y - r * 1.3, x + r * 0.35, y - r * 0.5, x - r * 0.35, y - r * 0.5]).fill({ color: hi, alpha: 0.35 });
     else if (L.tree === "palm") { g.moveTo(x, y + r).lineTo(x + r * 0.2, y - r * 0.5).stroke({ color: 0x8a6438, width: r * 0.26 }); for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.3; g.moveTo(x + r * 0.2, y - r * 0.5).lineTo(x + r * 0.2 + Math.cos(a) * r * 1.15, y - r * 0.5 + Math.sin(a) * r * 0.75).stroke({ color: leaf, width: r * 0.32, cap: "round" }); } }
@@ -326,13 +309,13 @@ export class ArmyScene implements Scene {
     m.rect(co.x * c - w / 2, y, w, 3).fill({ color: 0x1a1410, alpha: 0.8 }).rect(co.x * c - w / 2, y, w * Math.max(0, co.morale / co.maxMorale), 3).fill({ color: co.side === "ours" ? 0xc8d8f0 : 0xf0c8b8, alpha });
     if (this.cell >= 14 || co.id === this.sel) { // who leads it (ours) or what it is (theirs), and how many are on their feet
       const lead = co.side === "ours" ? (co.officer === this.hero.id ? this.hero.name : RECRUIT[co.officer ?? ""]?.short ?? this.pool.find((p) => p.id === co.officer)?.name) : undefined;
-      this.tag(GODLEE ? `${lead ?? (co.side === "theirs" && this.def.coach ? co.name : k.name)} ${Math.round(co.men)}` : `${k.name[0]} ${Math.round(co.men)}`, co.x * c, y + c * 0.55, co.side === "ours" ? 0xd8e8ff : 0xffd8c8);
+      this.tag(GODLEE ? `${lead ?? k.name} ${Math.round(co.men)}` : `${k.name[0]} ${Math.round(co.men)}`, co.x * c, y + c * 0.55, co.side === "ours" ? 0xd8e8ff : 0xffd8c8);
     }
   }
 
   private drawHud(): void {
     this.hud.removeChildren().forEach((x) => x.destroy({ children: true }));
-    this.focusables = []; this.drawCoach();
+    this.focusables = [];
     let scrolls = false;
     const w = this.W, h = this.H, s = this.s, wide = w > h * 1.25;
     const px = wide ? w - Math.min(300, w * 0.28) + 8 : 12, py = wide ? 12 : this.oy + this.def.terrain.length * this.cell + 8, pw = wide ? Math.min(300, w * 0.28) - 20 : w - 24;

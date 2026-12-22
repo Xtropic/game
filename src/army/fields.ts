@@ -4,7 +4,7 @@ import data from "../../data/godlee/battlefields.json";
 import type { ArmyDef, CompanyDef, Kind, PlanStep, Stratagem } from "./army";
 
 interface Side { terrain: string[]; cross: [number, number][]; at: [number, number][]; }
-export interface Field { type: string; look: string; trick: Stratagem; bandits: { name: string; kind: Kind }[]; attack: Side; defend: Side; }
+export interface Field { type: string; look: string; tip: string; trick: Stratagem; bandits: { name: string; kind: Kind }[]; attack: Side; defend: Side; }
 export const FIELDS = data as unknown as Record<string, Field>;
 export type Holder = "armada" | "bandits" | "land";
 
@@ -32,7 +32,7 @@ export function regionBattle(region: { id: string; name: string }, attack: boole
   ];
   const who = holder === "bandits" ? them[0].name : holder === "land" ? `${land}'s home guard` : "The Armada";
   return {
-    ...base, name: `${attack ? "March on" : "Defend"} ${region.name}`, look: f.look, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
+    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.9 : 1.02) : 1.06, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${region.name}`, look: f.look, tip: f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
     commander: { ...base.commander, name: holder === "bandits" ? "Their chief" : base.commander.name, level },
     intro: attack ? [`${who} ${/s$/.test(who) && holder === "bandits" ? "hold" : "holds"} ${region.name}.`, base.intro[1]] : [`The Grey Armada has marched on ${region.name}.`, base.intro[1]],
     ...(attack ? { won: `${region.name} is won`, lost: "Driven back to camp", wonNote: holder === "armada" ? base.wonNote : `${region.name} is Lee's now.`, lostNote: "Everyone gets back to camp. Try again." } : {}),

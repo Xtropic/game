@@ -2,6 +2,7 @@
  "lighthouse": {
   "type": "coast",
   "look": "coast",
+  "tip": "The wall has one gap. Whoever holds the gap is hard to shift.",
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
@@ -10,7 +11,11 @@
     "hero": "\"The Moon pulls the sea up the beach twice a day. We just need to be on time.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -130,6 +135,7 @@
  "gull-point": {
   "type": "coast",
   "look": "cliff",
+  "tip": "The wall has one gap. Whoever holds the gap is hard to shift.",
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
@@ -138,7 +144,11 @@
     "hero": "\"The Moon pulls the sea up the beach twice a day. We just need to be on time.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [
@@ -275,6 +285,7 @@
  "grey-harbour": {
   "type": "coast",
   "look": "harbour",
+  "tip": "The wall has one gap. Whoever holds the gap is hard to shift.",
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
@@ -283,7 +294,11 @@
     "hero": "\"The Moon pulls the sea up the beach twice a day. We just need to be on time.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -403,6 +418,7 @@
  "puddlebrook": {
   "type": "downs",
   "look": "meadow",
+  "tip": "Hedges stop most arrows. Stay behind one until you're close.",
   "trick": {
    "id": "hedges",
    "name": "Creep along the hedges",
@@ -411,7 +427,11 @@
     "hero": "\"Some hedges are older than castles. Good hedges. Prickly, though.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "charge",
+     "secs": 10,
+     "does": "Your side runs faster and hits harder for a bit."
+    }
    }
   },
   "bandits": [],
@@ -531,6 +551,7 @@
  "greyford": {
   "type": "downs",
   "look": "orchard",
+  "tip": "Hedges stop most arrows. Stay behind one until you're close.",
   "trick": {
    "id": "hedges",
    "name": "Creep along the hedges",
@@ -539,7 +560,11 @@
     "hero": "\"Some hedges are older than castles. Good hedges. Prickly, though.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "charge",
+     "secs": 10,
+     "does": "Your side runs faster and hits harder for a bit."
+    }
    }
   },
   "bandits": [],
@@ -659,6 +684,7 @@
  "bramble-downs": {
   "type": "downs",
   "look": "bramble",
+  "tip": "Hedges stop most arrows. Stay behind one until you're close.",
   "trick": {
    "id": "hedges",
    "name": "Creep along the hedges",
@@ -667,7 +693,11 @@
     "hero": "\"Some hedges are older than castles. Good hedges. Prickly, though.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "charge",
+     "secs": 10,
+     "does": "Your side runs faster and hits harder for a bit."
+    }
    }
   },
   "bandits": [
@@ -804,6 +834,7 @@
  "cloudspire": {
   "type": "terraces",
   "look": "sky",
+  "tip": "Walls everywhere, with a few steps. Wait at the steps and catch them there.",
   "trick": {
    "id": "echo",
    "name": "Shout off the mountain",
@@ -812,7 +843,11 @@
     "hero": "\"Sound bounces off rock like a ball. We'll sound like loads.\""
    },
    "effect": {
-    "enemyMorale": 12
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [],
@@ -932,6 +967,7 @@
  "kite-meadow": {
   "type": "terraces",
   "look": "kite",
+  "tip": "Walls everywhere, with a few steps. Wait at the steps and catch them there.",
   "trick": {
    "id": "echo",
    "name": "Shout off the mountain",
@@ -940,7 +976,11 @@
     "hero": "\"Sound bounces off rock like a ball. We'll sound like loads.\""
    },
    "effect": {
-    "enemyMorale": 12
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [],
@@ -1060,6 +1100,7 @@
  "yak-pass": {
   "type": "snowpass",
   "look": "snow",
+  "tip": "Fallen rocks split the pass in two. Watch both sides.",
   "trick": {
    "id": "snow",
    "name": "White sheets",
@@ -1068,7 +1109,11 @@
     "hero": "\"Snow hares go white in winter so nobody spots them. Same trick.\""
    },
    "effect": {
-    "enemyMorale": 12
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [
@@ -1205,6 +1250,7 @@
  "grey-watch": {
   "type": "snowpass",
   "look": "rock",
+  "tip": "Fallen rocks split the pass in two. Watch both sides.",
   "trick": {
    "id": "snow",
    "name": "White sheets",
@@ -1213,7 +1259,11 @@
     "hero": "\"Snow hares go white in winter so nobody spots them. Same trick.\""
    },
    "effect": {
-    "enemyMorale": 12
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [],
@@ -1333,6 +1383,7 @@
  "clanghammer": {
   "type": "works",
   "look": "cobble",
+  "tip": "Two bridges over the canal. Hit them while they're crossing.",
   "trick": {
    "id": "steam",
    "name": "Let off the steam",
@@ -1341,7 +1392,11 @@
     "hero": "\"Water makes about seventeen hundred times as much steam. That's loads of fog.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "slow",
+     "secs": 14,
+     "does": "They slow right down and fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -1461,6 +1516,7 @@
  "lower-works": {
   "type": "works",
   "look": "soot",
+  "tip": "Two bridges over the canal. Hit them while they're crossing.",
   "trick": {
    "id": "steam",
    "name": "Let off the steam",
@@ -1469,7 +1525,11 @@
     "hero": "\"Water makes about seventeen hundred times as much steam. That's loads of fog.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "slow",
+     "secs": 14,
+     "does": "They slow right down and fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -1589,6 +1649,7 @@
  "slag-hills": {
   "type": "slag",
   "look": "rust",
+  "tip": "Stand on the heaps. It's much harder to be knocked off high ground.",
   "trick": {
    "id": "clatter",
    "name": "Bang every bit of scrap",
@@ -1597,7 +1658,11 @@
     "hero": "\"Metal rings because it's stiff and springy. Hit it all.\""
    },
    "effect": {
-    "enemyMorale": 11
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [
@@ -1734,6 +1799,7 @@
  "tidewhistle": {
   "type": "tidal",
   "look": "lagoon",
+  "tip": "Wading is slow and wobbly. Hit them while they're in the water.",
   "trick": {
    "id": "mud",
    "name": "Boards for the mud",
@@ -1742,7 +1808,11 @@
     "hero": "\"A board spreads your weight out, so you don't sink.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "charge",
+     "secs": 10,
+     "does": "Your side runs faster and hits harder for a bit."
+    }
    }
   },
   "bandits": [],
@@ -1870,6 +1940,7 @@
  "mangroves": {
   "type": "tidal",
   "look": "mangrove",
+  "tip": "Wading is slow and wobbly. Hit them while they're in the water.",
   "trick": {
    "id": "mud",
    "name": "Boards for the mud",
@@ -1878,7 +1949,11 @@
     "hero": "\"A board spreads your weight out, so you don't sink.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "charge",
+     "secs": 10,
+     "does": "Your side runs faster and hits harder for a bit."
+    }
    }
   },
   "bandits": [],
@@ -2006,6 +2081,7 @@
  "wreck-reef": {
   "type": "reef",
   "look": "reef",
+  "tip": "Hit them in the shallows, and don't get caught there yourself.",
   "trick": {
    "id": "lamp",
    "name": "Ghost ship",
@@ -2014,7 +2090,11 @@
     "hero": "\"It's only lamps. But they don't know that.\""
    },
    "effect": {
-    "enemyMorale": 13
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [
@@ -2159,6 +2239,7 @@
  "emberglen": {
   "type": "lava",
   "look": "ember",
+  "tip": "Only two ways over the lava. Choose which one to guard.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",
@@ -2167,7 +2248,11 @@
     "hero": "\"Hot air bends light. That's why the ground looks wet when it isn't.\""
    },
    "effect": {
-    "enemyMorale": 11
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -2287,6 +2372,7 @@
  "fire-terraces": {
   "type": "terraces",
   "look": "ember",
+  "tip": "Walls everywhere, with a few steps. Wait at the steps and catch them there.",
   "trick": {
    "id": "echo",
    "name": "Shout off the mountain",
@@ -2295,7 +2381,11 @@
     "hero": "\"Sound bounces off rock like a ball. We'll sound like loads.\""
    },
    "effect": {
-    "enemyMorale": 12
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [],
@@ -2415,6 +2505,7 @@
  "ash-fields": {
   "type": "lava",
   "look": "ash",
+  "tip": "Only two ways over the lava. Choose which one to guard.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",
@@ -2423,7 +2514,11 @@
     "hero": "\"Hot air bends light. That's why the ground looks wet when it isn't.\""
    },
    "effect": {
-    "enemyMorale": 11
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [
@@ -2560,6 +2655,7 @@
  "cinder-fort": {
   "type": "lava",
   "look": "cinder",
+  "tip": "Only two ways over the lava. Choose which one to guard.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",
@@ -2568,7 +2664,11 @@
     "hero": "\"Hot air bends light. That's why the ground looks wet when it isn't.\""
    },
    "effect": {
-    "enemyMorale": 11
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -2688,6 +2788,7 @@
  "sunmarch": {
   "type": "dunes",
   "look": "sand",
+  "tip": "Get to the top of the dunes first. High ground keeps you safe.",
   "trick": {
    "id": "sun",
    "name": "Put the sun behind us",
@@ -2696,7 +2797,11 @@
     "hero": "\"The low sun's right in their eyes. Hats won't help.\""
    },
    "effect": {
-    "enemyMorale": 11
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -2816,6 +2921,7 @@
  "red-dunes": {
   "type": "dunes",
   "look": "red",
+  "tip": "Get to the top of the dunes first. High ground keeps you safe.",
   "trick": {
    "id": "sun",
    "name": "Put the sun behind us",
@@ -2824,7 +2930,11 @@
     "hero": "\"The low sun's right in their eyes. Hats won't help.\""
    },
    "effect": {
-    "enemyMorale": 11
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [
@@ -2961,6 +3071,7 @@
  "dune-fort": {
   "type": "dunes",
   "look": "gold",
+  "tip": "Get to the top of the dunes first. High ground keeps you safe.",
   "trick": {
    "id": "sun",
    "name": "Put the sun behind us",
@@ -2969,7 +3080,11 @@
     "hero": "\"The low sun's right in their eyes. Hats won't help.\""
    },
    "effect": {
-    "enemyMorale": 11
+    "power": {
+     "kind": "blind",
+     "secs": 12,
+     "does": "They can't see: no arrows, and they fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -3089,6 +3204,7 @@
  "qanat-wells": {
   "type": "gardens",
   "look": "oasis",
+  "tip": "Water in between, and little bridges. Hit them on the bridges.",
   "trick": {
    "id": "sluice",
    "name": "Open the sluice gate",
@@ -3097,7 +3213,11 @@
     "hero": "\"Water always finds the lowest place. That's them.\""
    },
    "effect": {
-    "enemyMorale": 10
+    "power": {
+     "kind": "slow",
+     "secs": 14,
+     "does": "They slow right down and fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -3217,6 +3337,7 @@
  "frostmoor": {
   "type": "steppe",
   "look": "steppe",
+  "tip": "Wide open: riders go where they like. Keep spears near your bows.",
   "trick": {
    "id": "fires",
    "name": "Light a hundred campfires",
@@ -3225,7 +3346,11 @@
     "hero": "\"They'll count the fires and times it by ten. Wrong, but scary.\""
    },
    "effect": {
-    "enemyMorale": 13
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [],
@@ -3345,6 +3470,7 @@
  "wolf-steppe": {
   "type": "steppe",
   "look": "wolf",
+  "tip": "Wide open: riders go where they like. Keep spears near your bows.",
   "trick": {
    "id": "fires",
    "name": "Light a hundred campfires",
@@ -3353,7 +3479,11 @@
     "hero": "\"They'll count the fires and times it by ten. Wrong, but scary.\""
    },
    "effect": {
-    "enemyMorale": 13
+    "power": {
+     "kind": "scare",
+     "secs": 5,
+     "does": "Every one of them jumps back in fright."
+    }
    }
   },
   "bandits": [
@@ -3490,6 +3620,7 @@
  "ice-gorge": {
   "type": "icefield",
   "look": "ice",
+  "tip": "Black water between the ice. Whoever is crossing gets hurt more.",
   "trick": {
    "id": "sing",
    "name": "Let the ice sing",
@@ -3498,7 +3629,11 @@
     "hero": "\"Ice shrinks when it gets colder, and it cracks. It sounds like a whale.\""
    },
    "effect": {
-    "enemyMorale": 12
+    "power": {
+     "kind": "slow",
+     "secs": 14,
+     "does": "They slow right down and fight badly for a bit."
+    }
    }
   },
   "bandits": [],
@@ -3618,6 +3753,7 @@
  "ice-fort": {
   "type": "icefield",
   "look": "deepice",
+  "tip": "Black water between the ice. Whoever is crossing gets hurt more.",
   "trick": {
    "id": "sing",
    "name": "Let the ice sing",
@@ -3626,7 +3762,11 @@
     "hero": "\"Ice shrinks when it gets colder, and it cracks. It sounds like a whale.\""
    },
    "effect": {
-    "enemyMorale": 12
+    "power": {
+     "kind": "slow",
+     "secs": 14,
+     "does": "They slow right down and fight badly for a bit."
+    }
    }
   },
   "bandits": [],

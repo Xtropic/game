@@ -12,6 +12,14 @@
 //   The enemy   has a plan: phases of orders for its companies, set going by time or by what you do. Your sharpest
 //               officer's wits against its commander's decide how much of the plan you can see (intelligence)
 //   The council before the battle picks one stratagem, which changes the ground, the plan, or where you start
+//
+// God Lee's battles (def.simple) use the same field with rules a nine-year-old can hold in his head:
+//   Match-ups   foot beat pikes, pikes beat riders, riders beat bows, bows beat foot (BEATS), and it matters a lot
+//   A trick     the stratagem picked in council is a button in the battle (effect.power): press it at the right moment,
+//               and again once it is ready
+//   Reserves    only def.most companies fight at once; the rest wait, and march on when one of their side runs
+//   Good sense  a company with nothing to do takes on whoever comes close, unless it was told to hold (it digs in)
+//   Fair fights both sides are weighed up, and the foe's numbers are moved most of the way towards an even fight
 import data from "../../data/army/battles.json";
 import { attrsAt, command, type Attrs } from "../cast/attributes";
 
@@ -31,7 +39,15 @@ const TER: Record<Terrain, { move: number; shelter: number; pass: boolean }> = {
 
 export interface CompanyDef { id: string; name: string; kind: Kind; at: [number, number]; facing?: number; officer?: string; level?: number; /** Left out of the field when this story flag is set. */ unless?: string; /** Only on the field when this story flag is set (God Lee: a recruit's own company). */ if?: string; }
 export interface PlanStep { at?: number; when?: "contact" | "half"; orders: { company: string; to: [number, number]; via?: [number, number] }[]; note: string; }
-export interface Stratagem { id: string; name: string; text: string; /** Who says what about it in council: archetype -> line. */ opinions?: Record<string, string>; effect: { hide?: string[]; move?: Record<string, [number, number]>; stakes?: [number, number, number, number]; skipPlan?: number; enemyMorale?: number; /** Cells whose ground changes (a bridge raised): [x, y, legend char]. */ terrain?: [number, number, string][]; }; }
+export interface Stratagem { id: string; name: string; text: string; /** Who says what about it in council: archetype -> line. */ opinions?: Record<string, string>; effect: { /** God Lee: a button to press during the battle. */ power?: Power; hide?: string[]; move?: Record<string, [number, number]>; stakes?: [number, number, number, number]; skipPlan?: number; enemyMorale?: number; /** Cells whose ground changes (a bridge raised): [x, y, legend char]. */ terrain?: [number, number, string][]; }; }
+export type PowerKind = "scare" | "slow" | "blind" | "charge" | "cheer";
+export interface Power { kind: PowerKind; /** How long it lasts, in seconds. */ secs: number; /** What it does, in a few words. */ does: string; }
+/** What each kind beats, in God Lee's battles. */
+export const BEATS: Record<Kind, Kind> = { foot: "pike", pike: "horse", horse: "bow", bow: "foot" };
+/** How `a` does against `b`: 1 well, -1 badly, 0 evenly. */
+export const matchUp = (a: Kind, b: Kind): -1 | 0 | 1 => (BEATS[a] === b ? 1 : BEATS[b] === a ? -1 : 0);
+/** Seconds before a trick can be played again. */
+export const TRICK_WAIT = 40;
 export interface ArmyDef {
   id: string; name: string; intro: string[]; terrain: string[]; legend: Record<string, Terrain>;
   /** Seconds the player must hold, if holding wins; otherwise break them. */ hold?: number;
@@ -40,37 +56,59 @@ export interface ArmyDef {
   ours: CompanyDef[]; theirs: CompanyDef[]; commander: { name: string; cast: string; level: number };
   plan: PlanStep[]; stratagems: Stratagem[]; won: string; lost: string; /** The line under the result, when the default (a Warden road fight) doesn't fit. */ wonNote?: string; lostNote?: string;
   /** How the ground looks (src/army/looks.ts); plain green fields if left out. */ look?: string;
-  /** God Lee's hands-on drill: a friend's prompt for each step (council, send an order, pause; done shows while paused).
-   *  {pick} and {pause} become "press A", "press Space" and so on for the device. */
-  coach?: { by: string; council: string; order: string; pause: string; done: string };
+  /** God Lee's rules (see the top of the file). */ simple?: boolean;
+  /** simple: how many companies a side has on the field at once (the rest wait their turn). */ most?: number;
+  /** simple: how much harder (above 1) or easier than usual the foe is. */ hard?: number;
+  /** simple: one line on what this ground does. */ tip?: string;
+  /** simple: who they are, for how they dress and what they're called on the bar. */ foe?: "armada" | "gloam" | "bandits" | "land"; foeName?: string;
+  /** simple: the button for giving up after a loss, where "Go home" doesn't fit. */ quit?: string;
+  /** simple: a hands-on drill: a friend's prompt for each step, and what finishes it ("pike>horse": that kind sent at
+   *  that kind; "trick"; "pause"; "go"). {pick}, {next}, {trick} and {pause} become the button for the device. */
+  coach?: { by: string; council: string; steps: { say: string; until: string }[] };
 }
 export const ARMY_BATTLES = data.battles as unknown as Record<string, ArmyDef>;
 
-export interface Order { kind: "move" | "attack" | "hold"; to?: [number, number]; via?: [number, number]; target?: string; }
+export interface Order { kind: "move" | "attack" | "hold"; /** simple: told to stay put (digs in, and won't wander off after anyone). */ dig?: boolean; to?: [number, number]; via?: [number, number]; target?: string; }
 export interface Company {
   id: string; name: string; side: "ours" | "theirs"; kind: Kind; officer?: string; attrs: Attrs;
   x: number; y: number; facing: number; men: number; max: number; morale: number; maxMorale: number; fatigue: number;
   order: Order; pending: { order: Order; in: number } | null; state: "ok" | "routing" | "gone"; hidden: boolean; engaged: number; firstBlow: boolean; flanked: number; kills: number;
+  /** simple: seconds left of a fright (it runs back and can't fight), and how much hurt it took from a kind that beats it. */ shaken: number; badHurt: number; hitAt: number; broke: number;
 }
-export interface ArmyState { def: ArmyDef; t: number; cos: Company[]; planDone: number[]; stakes?: [number, number, number, number]; log: string[]; over: null | "won" | "lost"; intel: 0 | 1 | 2; }
+export interface ArmyState { def: ArmyDef; t: number; cos: Company[]; planDone: number[]; stakes?: [number, number, number, number]; log: string[]; over: null | "won" | "lost"; intel: 0 | 1 | 2;
+  /** simple: companies waiting their turn, and when the next may march on. */ waiting: Company[]; nextIn: { ours: number; theirs: number };
+  /** simple: Lee's company has had its one rest at camp. */ rested: boolean; /** simple: when he next needs telling to attack; done once he has given an order. */ nudge: number; /** simple: the trick picked in council; seconds till it is ready, and seconds left of it working. */ trick?: Stratagem; ready: number; power: number;
+}
 
 const clamp = (x: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, x));
 export const terrainAt = (s: ArmyState, x: number, y: number): Terrain => { const r = s.def.terrain[Math.floor(y)]; return r ? s.def.legend[r[Math.floor(x)]] ?? "open" : "water"; };
 
+/** simple: how many companies a side can bring in all (the ones past def.most wait their turn). */
+export const brings = (def: ArmyDef): number => (def.most ?? 5) + 3;
+/** simple: as many of theirs as of ours, so a big company of friends makes a bigger battle, not a walkover. */
+function matchNumbers(def: ArmyDef): ArmyDef {
+  const ours = def.ours.slice(0, brings(def)), n = def.theirs.length;
+  const theirs = [...def.theirs]; for (let i = 0; !def.coach && theirs.length < ours.length; i++) { const c = def.theirs[i % n]; theirs.push({ ...c, id: `${c.id}-more${Math.floor(i / n) || ""}`, name: /^(more|the other) /i.test(c.name) ? c.name : `More ${c.name.replace(/^The /, "").replace(/^[A-Z](?=[a-z])(?!rmada|loam|loudspire|langhammer|merglen|unmarch|uddlebrook|idewhistle|rostmoor|ramble)/, (x) => x.toLowerCase())}` }); }
+  return { ...def, ours, theirs };
+}
+
 /** Officers in council: the companies of our side, each with whoever leads it. Unled companies have a sergeant (level 6 warden). */
 export function createArmy(def: ArmyDef, officers: Record<string, { attrs: Attrs } | undefined>, stratagem?: string | string[], heroWits = 10): ArmyState {
+  if (def.simple) def = matchNumbers(def);
   const picked = (Array.isArray(stratagem) ? stratagem : stratagem ? [stratagem] : []).map((id) => def.stratagems.find((x) => x.id === id)).filter((x): x is Stratagem => !!x);
   for (const chosen of picked) if (chosen.effect.terrain) { const rows = def.terrain.map((r) => [...r]); for (const [x, y, ch] of chosen.effect.terrain) rows[y][x] = ch; def = { ...def, terrain: rows.map((r) => r.join("")) }; }
   const make = (c: CompanyDef, side: "ours" | "theirs"): Company => {
     const a = officers[c.id]?.attrs ?? attrsAt(c.officer ?? "warden", c.level ?? 6), k = KINDS[c.kind];
     const men = Math.round(command.unitSize(a) * k.men), mor = command.morale(a);
-    return { id: c.id, name: c.name, side, kind: c.kind, officer: c.officer, attrs: a, x: c.at[0], y: c.at[1], facing: c.facing ?? (side === "ours" ? Math.PI / 2 : -Math.PI / 2), men, max: men, morale: mor, maxMorale: mor, fatigue: 0, order: { kind: "hold" }, pending: null, state: "ok", hidden: false, engaged: 0, firstBlow: false, flanked: 0, kills: 0 };
+    return { id: c.id, name: c.name, side, kind: c.kind, officer: c.officer, attrs: a, x: c.at[0], y: c.at[1], facing: c.facing ?? (side === "ours" ? Math.PI / 2 : -Math.PI / 2), men, max: men, morale: mor, maxMorale: mor, fatigue: 0, order: { kind: "hold" }, pending: null, state: "ok", hidden: false, engaged: 0, firstBlow: false, flanked: 0, kills: 0, shaken: 0, badHurt: 0, hitAt: -9, broke: 0 };
   };
-  const s: ArmyState = { def, t: 0, cos: [...def.ours.map((c) => make(c, "ours")), ...def.theirs.map((c) => make(c, "theirs"))], planDone: [], log: [], over: null, intel: 0 };
+  const s: ArmyState = { def, t: 0, cos: [...def.ours.map((c) => make(c, "ours")), ...def.theirs.map((c) => make(c, "theirs"))], planDone: [], log: [], over: null, intel: 0, waiting: [], nextIn: { ours: 0, theirs: 0 }, rested: false, nudge: 12, ready: 0, power: 0 };
   const cmd = attrsAt(def.commander.cast, def.commander.level);
   const wits = Math.max(heroWits, ...s.cos.filter((c) => c.side === "ours").map((c) => c.attrs.wits));
   s.intel = wits >= cmd.wits + 2 ? 2 : wits >= cmd.wits - 3 ? 1 : 0;
+  if (def.simple) { evenUp(s); s.trick = picked.find((st) => st.effect.power); }
   for (const st of picked) {
+    if (def.simple) break; // a trick is played during the battle
     for (const id of st.effect.hide ?? []) { const c = s.cos.find((q) => q.id === id); if (c) { c.hidden = true; c.firstBlow = true; } }
     for (const [id, at] of Object.entries(st.effect.move ?? {})) { const c = s.cos.find((q) => q.id === id); if (c) { c.x = at[0]; c.y = at[1]; } }
     if (st.effect.stakes) s.stakes = st.effect.stakes;
@@ -80,16 +118,44 @@ export function createArmy(def: ArmyDef, officers: Record<string, { attrs: Attrs
   return s;
 }
 
+/** simple: roughly what a company is worth in a fight. */
+export const worth = (c: Company): number => c.max * c.maxMorale * clamp(command.endurance(c.attrs), 0.7, 1.5) * (c.kind === "bow" ? command.volley(c.attrs) : command.attack(c.attrs));
+/** simple: moves the foe's numbers most of the way towards an even fight, so a kingdom that has grown strong wins more
+ *  easily but never without trying; then sends the companies past def.most to wait their turn. */
+function evenUp(s: ArmyState): void {
+  const sum = (side: string) => s.cos.filter((c) => c.side === side).reduce((n, c) => n + worth(c), 0), raw = sum("theirs") / sum("ours");
+  const f = (clamp(Math.pow(raw, 0.3), 0.85, 1.2) * (s.def.hard ?? 1)) / raw;
+  for (const c of s.cos) if (c.side === "theirs") c.men = c.max = Math.max(8, Math.round(c.max * f));
+  const most = s.def.most ?? 5;
+  for (const side of ["ours", "theirs"] as const) for (const c of s.cos.filter((q) => q.side === side).slice(most)) { s.waiting.push(c); s.cos.splice(s.cos.indexOf(c), 1); }
+}
+/** simple: plays the trick, if it is ready. */
+export function playTrick(s: ArmyState): boolean {
+  const p = s.trick?.effect.power; if (!p || s.ready > 0 || s.over) return false;
+  s.power = p.secs; s.ready = TRICK_WAIT + p.secs; s.log.push(`${s.trick!.name}!`);
+  if (p.kind === "scare") for (const c of live(s, "theirs")) { c.shaken = p.secs; c.morale = Math.max(5, c.morale - c.maxMorale * 0.12); }
+  if (p.kind === "cheer") for (const c of live(s, "ours")) { c.morale = Math.min(c.maxMorale, c.morale + c.maxMorale * 0.4); c.men = Math.min(c.max, c.men + c.max * 0.1); c.fatigue = 0; }
+  return true;
+}
+const working = (s: ArmyState, k: PowerKind): boolean => s.power > 0 && s.trick?.effect.power?.kind === k;
+/** simple: how a company is bearing up, 1 fresh to 0 about to run (it runs when its nerve goes or too few are left). */
+export const heart = (c: Company): number => clamp(Math.min(c.morale / c.maxMorale, (c.men / c.max - 0.12) / 0.88), 0, 1);
+/** simple: how each side is doing, 0 to 1 (1: everybody fresh, the ones waiting too). */
+export function standing(s: ArmyState, side: "ours" | "theirs"): number {
+  const all = s.cos.filter((c) => c.side === side), rest = s.waiting.filter((c) => c.side === side);
+  return (all.reduce((n, c) => n + (c.state === "ok" ? heart(c) : 0), 0) + rest.length) / Math.max(1, all.length + rest.length);
+}
+
 export const live = (s: ArmyState, side?: "ours" | "theirs"): Company[] => s.cos.filter((c) => c.state === "ok" && (!side || c.side === side));
 /** Seconds before an order reaches a company: distance from your own company, and the officer's wits. */
 export function orderDelay(s: ArmyState, c: Company): number {
   const hq = s.cos.find((q) => q.id === s.def.ours[0].id);
   const d = hq && hq !== c && hq.state === "ok" ? Math.hypot(hq.x - c.x, hq.y - c.y) : 0;
-  return clamp(0.3 + d * 0.12 / command.tactics(c.attrs), 0.3, 6);
+  return s.def.simple ? 0.4 : clamp(0.3 + d * 0.12 / command.tactics(c.attrs), 0.3, 6);
 }
 export function give(s: ArmyState, id: string, order: Order): number {
   const c = s.cos.find((q) => q.id === id); if (!c || c.state !== "ok") return 0;
-  const d = orderDelay(s, c); c.pending = { order, in: d }; return d;
+  const d = orderDelay(s, c); c.pending = { order, in: d }; if (c.side === "ours") s.nudge = Infinity; return d;
 }
 
 /** The plan steps not yet set going, in order. */
@@ -150,8 +216,9 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     if (c.pending) { c.pending.in -= dt; if (c.pending.in <= 0) { c.order = c.pending.order; c.pending = null; } }
     c.engaged = Math.max(0, c.engaged - dt); c.flanked = Math.max(0, c.flanked - dt);
   }
+  if (s.def.simple) sensible(s, dt);
   // the enemy: anyone of theirs not on a march takes on the nearest of ours in reach
-  for (const c of live(s, "theirs")) {
+  else for (const c of live(s, "theirs")) {
     if (c.order.kind === "move") continue;
     const near = live(s, "ours").filter((o) => !o.hidden).sort((a, b) => dist(a, c) - dist(b, c))[0];
     if (near && dist(near, c) < (c.kind === "bow" ? 9 : 6) * (s.def.attack ? 0.6 : 1)) c.order = { kind: "attack", target: near.id };
@@ -159,7 +226,12 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
   // the hidden show themselves when they attack, or when the enemy blunders into them
   for (const c of live(s, "ours")) if (c.hidden && (c.order.kind === "attack" || live(s, "theirs").some((o) => dist(o, c) < 2.5))) c.hidden = false;
   // movement
+  const K = s.def.simple ? 0.5 : 1; // God Lee's fights take their time, so there is time to think
   for (const c of live(s)) {
+    if (c.shaken > 0) { // frightened: runs back a little way
+      const y = c.y + (c.side === "ours" ? -1 : 1) * dt * 0.8; if (y > 0.5 && y < s.def.terrain.length - 0.5 && TER[terrainAt(s, c.x, y)].pass) c.y = y;
+      c.facing = c.side === "ours" ? Math.PI / 2 : -Math.PI / 2; continue;
+    }
     let tx: number | undefined, ty: number | undefined;
     const tgt = c.order.target ? s.cos.find((q) => q.id === c.order.target && q.state === "ok") : undefined;
     if (c.order.kind === "attack" && !tgt) c.order = { kind: "hold" };
@@ -171,11 +243,12 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     }
     if (tx == null || ty == null) { c.fatigue = Math.max(0, c.fatigue - dt * 0.02); continue; }
     // stop to fight anyone of theirs in contact (melee companies)
-    if (c.kind !== "bow" && live(s).some((o) => o.side !== c.side && !o.hidden && dist(o, c) < 1.15)) continue;
+    // (God Lee: ours do as they're told, so a company can be pulled out of a bad fight)
+    if (c.kind !== "bow" && !(s.def.simple && c.side === "ours") && live(s).some((o) => o.side !== c.side && !o.hidden && dist(o, c) < 1.15)) continue;
     // a wall or a stream in the way: make for the gate or ford that gives the shortest way round
     if (!clear(s, c.x, c.y, tx, ty)) { const w = nextCell(s, c.x, c.y, tx, ty); if (w) [tx, ty] = w; }
     const ang = Math.atan2(ty - c.y, tx - c.x), here = TER[terrainAt(s, c.x, c.y)];
-    const sp = KINDS[c.kind].speed * here.move * (1 - c.fatigue * 0.4) * clamp(command.endurance(c.attrs), 0.7, 1.4) * 0.9;
+    const sp = KINDS[c.kind].speed * here.move * (1 - c.fatigue * 0.4) * clamp(command.endurance(c.attrs), 0.7, 1.4) * 0.9 * (c.side === "theirs" && working(s, "slow") ? 0.35 : c.side === "ours" && working(s, "charge") ? 1.6 : 1);
     const step = Math.min(Math.hypot(tx - c.x, ty - c.y), sp * dt);
     const nx = c.x + Math.cos(ang) * step, ny = c.y + Math.sin(ang) * step;
     if (TER[terrainAt(s, nx, ny)].pass) { c.x = nx; c.y = ny; }
@@ -188,12 +261,25 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
   const loss = new Map<Company, number>();
   const hurt = (who: Company, n: number, by: Company) => { loss.set(who, (loss.get(who) ?? 0) + n); by.kills += n; };
   for (const a of live(s)) {
-    if (a.hidden) continue;
+    if (a.hidden || a.shaken > 0) continue;
+    const pow = (a.side === "theirs" ? (working(s, "slow") ? 0.6 : working(s, "blind") ? 0.4 : 1) : working(s, "charge") ? 1.7 : 1) * K;
     for (const b of live(s)) {
       if (b.side === a.side || b.hidden) continue;
       const d = dist(a, b);
       const melee = d < 1.2, shoot = a.kind === "bow" && !melee && d <= KINDS.bow.range && (!a.order.target || a.order.target === b.id) && (a.engaged <= 0 || a.order.target === b.id);
       if (!melee && !shoot) continue;
+      if (s.def.simple) { // the match-up counts most, then the ground, then the side it comes from
+        if (shoot && a.side === "theirs" && working(s, "blind")) continue;
+        const m = matchUp(a.kind, b.kind), ter = terrainAt(s, b.x, b.y), side = angDiff(Math.atan2(a.y - b.y, a.x - b.x), b.facing);
+        const back = melee && side > 1.9 ? 1.35 : 1; if (back > 1) b.flanked = Math.max(b.flanked, 0.3);
+        const ground = ter === "ford" ? 1.4 : ter === "hill" ? 0.75 : ter === "woods" ? (shoot ? 0.45 : 0.8) : ter === "gate" || ter === "yard" ? 0.85 : 1;
+        const k = pow * (m > 0 ? 1.7 : m < 0 ? 0.6 : 1) * ground * back * (b.order.dig && b.order.kind === "hold" ? 0.8 : 1) * (b.shaken > 0 ? 1.4 : 1) * (a.kind === "bow" ? command.volley(a.attrs) * (melee ? 0.6 : 0.95) : command.attack(a.attrs));
+        const n = a.men * 0.0115 * k * dt * (0.8 + rng() * 0.4);
+        hurt(b, n, a); b.hitAt = s.t; if (m > 0) b.badHurt += n;
+        if (melee) { a.engaged = b.engaged = 1; } else { a.facing = Math.atan2(b.y - a.y, b.x - a.x); a.engaged = Math.max(a.engaged, 0.1); }
+        if (melee) a.facing = Math.atan2(b.y - a.y, b.x - a.x);
+        continue;
+      }
       const ka = KINDS[a.kind], kb = KINDS[b.kind], terB = TER[terrainAt(s, b.x, b.y)];
       const hill = terrainAt(s, b.x, b.y) === "hill" && terrainAt(s, a.x, a.y) !== "hill" ? 0.8 : 1;
       if (melee) {
@@ -221,15 +307,16 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     c.morale -= ((before - c.men) / c.max) * 140 / end;
   }
   for (const c of live(s)) {
-    if (c.flanked > 0) c.morale -= dt * 2.5;
+    if (c.flanked > 0 && !s.def.simple) c.morale -= dt * 2.5;
     else if (c.engaged <= 0) c.morale = Math.min(c.maxMorale, c.morale + dt * 1.2);
     // your own company steadies those near it
     const hq = s.cos.find((q) => q.id === s.def.ours[0].id);
     if (c.side === "ours" && hq && hq !== c && hq.state === "ok" && dist(hq, c) < 5) c.morale = Math.min(c.maxMorale, c.morale + dt * 0.6);
     if (c.men < c.max * 0.12 || c.morale <= 0) {
       c.state = "routing";
-      s.log.push(`${c.name} break and run.`);
-      for (const o of live(s, c.side)) if (dist(o, c) < 6) o.morale -= 12;
+      s.log.push(s.def.simple ? `${c.name} run for it!` : `${c.name} break and run.`);
+      for (const o of live(s, c.side)) if (dist(o, c) < 6) o.morale -= s.def.simple ? 5 : 12;
+      if (s.def.simple) for (const o of live(s, c.side === "ours" ? "theirs" : "ours")) if (dist(o, c) < 2.5) { o.broke++; o.morale = Math.min(o.maxMorale, o.morale + 12); }
     }
   }
   // the routed run for their own edge and leave the field
@@ -237,13 +324,46 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     // our side holds the top of the field, theirs comes from the bottom
     const ty = c.side === "ours" ? -3 : s.def.terrain.length + 2, dir = Math.sign(ty - c.y);
     c.y += dir * KINDS[c.kind].speed * 1.3 * dt; c.facing = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-    if (c.y < -1 || c.y > s.def.terrain.length + 1) c.state = "gone";
+    if (c.y < -1 || c.y > s.def.terrain.length + 1) {
+      c.state = "gone";
+      if (s.def.simple && !s.rested && c.id === s.def.ours[0].id) { // Lee gets his breath back at camp, once
+        s.rested = true; s.waiting.push({ ...c, state: "ok", men: c.max * 0.7, morale: c.maxMorale * 0.8, fatigue: 0, order: { kind: "hold" }, pending: null }); s.cos.splice(s.cos.indexOf(c), 1);
+      }
+    }
   }
-  if (!live(s, "theirs").length) s.over = "won";
-  else if (!live(s, "ours").length || s.cos.find((q) => q.id === s.def.ours[0].id)?.state !== "ok") s.over = "lost";
+  const more = (side: string) => s.waiting.some((c) => c.side === side);
+  if (!live(s, "theirs").length && !more("theirs")) s.over = "won";
+  else if (s.def.simple ? !live(s, "ours").length && !more("ours") : !live(s, "ours").length || s.cos.find((q) => q.id === s.def.ours[0].id)?.state !== "ok") s.over = "lost"; // God Lee: only when everybody has run
+  else if (s.def.simple) { if (timeLeft(s) <= 0) s.over = standing(s, "ours") > standing(s, "theirs") && !(s.def.attack && s.nudge < Infinity) ? "won" : "lost"; } // out of time: the longer half of the bar wins (but nobody takes a fort by sitting in front of it)
   else if (s.def.hold && s.t >= s.def.hold) s.over = "won";
   else if (s.def.attack && s.t >= attackLimit(s.def)) s.over = "lost";
 }
+/** simple: who does what without being told, and who marches on next. */
+function sensible(s: ArmyState, dt: number): void {
+  s.ready = Math.max(0, s.ready - dt); s.power = Math.max(0, s.power - dt);
+  const H = s.def.terrain.length, most = s.def.most ?? 5;
+  for (const c of live(s)) {
+    c.shaken = Math.max(0, c.shaken - dt); if (c.shaken > 0) continue;
+    if (c.order.kind !== "hold" || c.pending || (s.def.coach && c.side === "theirs")) continue; // scarecrows don't go anywhere
+    const foes = live(s, c.side === "ours" ? "theirs" : "ours"), bow = c.kind === "bow";
+    // ours look after themselves close by; theirs come looking, and more of them as the day goes on
+    const reach = c.order.dig ? (bow ? KINDS.bow.range : 1.2) : c.side === "ours" ? (bow ? KINDS.bow.range : 3.5) : s.def.attack && (s.t < 25 || s.nudge < Infinity) ? 5.5 : 99;
+    const best = foes.map((o) => ({ o, d: dist(o, c) })).filter((q) => q.d < reach).sort((a, b) => a.d - 3 * matchUp(c.kind, a.o.kind) * (c.side === "theirs" ? 1 : 0) - (b.d - 3 * matchUp(c.kind, b.o.kind) * (c.side === "theirs" ? 1 : 0)))[0];
+    if (best && !(c.order.dig && best.d > 1.2)) c.order = { kind: "attack", target: best.o.id };
+  }
+  if (s.def.attack && !s.def.coach && s.t > s.nudge) { s.nudge = s.t + 15; s.log.push("They won't come to you. Send someone at them!"); }
+  for (const side of ["ours", "theirs"] as const) {
+    const next = s.waiting.find((c) => c.side === side); s.nextIn[side] = Math.max(0, s.nextIn[side] - dt);
+    if (!next || live(s, side).length >= most) { s.nextIn[side] = 4; continue; }
+    if (s.nextIn[side] > 0) continue;
+    s.waiting.splice(s.waiting.indexOf(next), 1); s.cos.push(next); s.nextIn[side] = 4;
+    const y = side === "ours" ? 0.8 : H - 0.8; let x = side === "ours" ? s.def.ours[0].at[0] : s.def.terrain[0].length / 2;
+    for (let k = 0; k < 40; k++) { const q = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (TER[terrainAt(s, q, y)].pass && !live(s).some((o) => Math.hypot(o.x - q, o.y - y) < 1.6)) { x = q; break; } }
+    next.x = x; next.y = y; s.log.push(side === "ours" ? `${next.name} march on to help!` : `Here come more: ${next.name}!`);
+  }
+}
+/** simple: seconds till the day is over, when whoever is doing better wins. */
+export const timeLeft = (s: ArmyState): number => Math.max(0, (s.def.hold ?? attackLimit(s.def)) - s.t);
 export const attackLimit = (d: ArmyDef): number => d.limit ?? 420;
 
 /** Fair default officers: the best fit among those offered for each company's kind. */

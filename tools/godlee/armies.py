@@ -1,6 +1,8 @@
 """God Lee army battles. Imported by tools/army/gen.py (which writes data/army/battles.json), so they survive its reruns.
 Same rules as The Lull's: our side holds the top, theirs comes up from the bottom; the first of "ours" is Lee's own company."""
 
+from battlefields import power
+
 
 def _fill(g, x0, y0, x1, y1, ch):
     for y in range(y0, y1 + 1):
@@ -96,9 +98,10 @@ KINGDOM_OURS = [
 
 ARMIES = {
     "gl-headland": dict(
+        simple=True, foe="armada", quit="Carry on", tip="One gap in the wall. Hold it, and watch the rocks on the right.",
         name="The lighthouse headland", hold=140, look="coast",
         intro=["Armada troopers are climbing the cliff path to the lighthouse. Lee's family is still out on the grass.",
-               "Pick a company, then send it somewhere or at an enemy. Hold the wall gap till they give up, or break them."],
+               "Pick a company, then send it somewhere or at an enemy. Hold the wall gap till dark, and be the side that's doing better!"],
         terrain=None,
         field=(32, 20, headland_field),
         commander=dict(name="Captain Hask", cast="warden", level=10),
@@ -134,19 +137,20 @@ ARMIES = {
         stratagems=[
             dict(id="lamp", name="Swing the great lamp", text="Nan swings the lighthouse beam down across the cliff path. The troopers climb half-blinded.",
                  opinions={"hero": "\"The lens throws the light miles out to sea. Up close it's like staring at the sun.\""},
-                 effect=dict(enemyMorale=12)),
+                 effect=power("blind")),
             dict(id="pans", name="Pots, pans and a frying pan", text="Everyone in the cottage bangs pots and pans. Nan leads with the frying pan. The troopers come on rattled.",
                  opinions={"hero": "\"Nan with a frying pan. I'd run.\""},
-                 effect=dict(enemyMorale=8)),
+                 effect=power("scare")),
         ],
         won="The troopers fall back to their ships", lost="The troopers break through",
         wonNote="The cliff path holds.", lostNote="The troopers are through. Get to the pram!",
     ),
 
     "gl-pass": dict(
+        simple=True, foe="armada", hard=1.08, quit="Have a rest", tip="One bridge over the stream. Hit them while they're crossing.",
         name="The Clanghammer pass", hold=150, look="rock",
         intro=["Grey Armada troopers are marching up the pass to take Clanghammer's engine.",
-               "Pick a company, then send it somewhere or at an enemy. Hold the gate till they give up, or break them."],
+               "Pick a company, then send it somewhere or at an enemy. Hold on till dark, and be the side that's doing better!"],
         terrain=None,  # filled in by gen.py
         field=(32, 20, pass_field),
         commander=dict(name="The Armada captain", cast="warden", level=6),
@@ -177,18 +181,19 @@ ARMIES = {
         stratagems=[
             dict(id="steam", name="Steam from the engine vents", text="Snooze opens the engine's vents over the road. Anyone fighting in the hot, wet fog before the gate fights slower.",
                  opinions={"hero": "\"Water turns into about seventeen hundred times as much steam. That's a LOT of fog.\""},
-                 effect=dict(stakes=[12, 5, 19, 8])),
+                 effect=power("slow")),
             dict(id="whistle", name="The great engine whistle", text="Every whistle in Clanghammer blows at once. The troopers come on rattled.",
                  opinions={"hero": "\"Loud noises make people jumpy. Even grey ones.\""},
-                 effect=dict(enemyMorale=12)),
+                 effect=power("scare")),
         ],
         won="The Armada falls back down the pass", lost="Pushed back from the gate",
         wonNote="Clanghammer's gate holds.", lostNote="Snooze's riveters drag the gate shut just in time. Try again.",
     ),
     "gl-defend": dict(
+        simple=True,
         name="Defend the realm", hold=130,
         intro=["The Grey Armada has marched on the realm. Its home guard is on the wall.",
-               "Pick a company, then send it somewhere or at an enemy. Hold the gate till they give up, or break them."],
+               "Pick a company, then send it somewhere or at an enemy. Hold on till dark, and be the side that's doing better!"],
         terrain=None, field=(32, 20, realm_field),
         commander=dict(name="An Armada captain", cast="warden", level=8),
         ours=KINGDOM_OURS,
@@ -206,12 +211,13 @@ ARMIES = {
         ],
         stratagems=[
             dict(id="bells", name="Ring every bell", text="Every bell in the realm rings at once. The troopers come on rattled.",
-                 opinions={"hero": "\"Sound is just air wobbling. Loud air wobbling.\""}, effect=dict(enemyMorale=10)),
+                 opinions={"hero": "\"Sound is just air wobbling. Loud air wobbling.\""}, effect=power("cheer")),
         ],
         won="The Armada falls back", lost="The Armada is through the gate",
         wonNote="The realm holds.", lostNote="The realm falls to the Armada.",
     ),
     "gl-assault": dict(
+        simple=True, limit=300,
         name="March on the fort", attack=True,
         intro=["Lee's companies are camped before the Armada's fort.",
                "This time you're attacking. Break every company they have. Go through the gate, or round."],
@@ -230,16 +236,17 @@ ARMIES = {
                 dict(company="f-foot", via=[16, 18], to=[13, 15]), dict(company="f-foot2", via=[16, 18], to=[19, 15])]),
         ],
         stratagems=[
-            dict(id="dawn", name="Come at dawn", text="March by night and be at the ditch before the sun is up. The first blow lands before they're ready.",
-                 opinions={"hero": "\"Sleepy guards. Very sleepy guards.\""}, effect=dict(enemyMorale=10)),
+            dict(id="howl", name="Charlee's big howl", text="Charlee sits down behind the army and howls. Then everybody howls. It helps more than you'd think.",
+                 opinions={"hero": "\"Dogs howl to say 'I'm here, where are you?' And we're all here.\""}, effect=power("cheer")),
         ],
         won="The fort falls", lost="Driven back from the ditch",
         wonNote="The fort is Lee's.", lostNote="Everyone gets back to camp. Try again.",
     ),
     "gl-spire": dict(
+        simple=True, foe="gloam", hard=1.08, quit="Have a rest", most=6, tip="The ridge is high ground. Let them climb up to you.",
         name="The Grey Spire", hold=170, look="gloam",
         intro=["Every realm has come. Before the Grey Spire, the Gloam's last army is waiting.",
-               "Break their army, or hold the ridge until they give up."],
+               "Break their army, or be the side that's doing better when night falls."],
         terrain=None,
         field=(34, 24, spire_field),
         commander=dict(name="The Spire's warden", cast="warden", level=14),
@@ -282,10 +289,10 @@ ARMIES = {
         stratagems=[
             dict(id="lanterns", name="Seven lanterns", text="The Lantern Council lights seven lanterns along the ridge. Every company in their glow fights braver.",
                  opinions={"hero": "\"Light travels about three hundred thousand kilometres a second. They'll see it before they hear us.\""},
-                 effect=dict(enemyMorale=15)),
+                 effect=power("cheer")),
             dict(id="steam", name="Snooze's steam carts", text="Clanghammer's steam carts roll out and fog the crossing. Anyone fighting at the channel fights slower.",
                  opinions={"hero": "\"Fog at the crossing. They'll have to come through it to reach us.\""},
-                 effect=dict(stakes=[13, 12, 21, 16])),
+                 effect=power("slow")),
         ],
         won="The Gloam's army breaks", lost="Pushed back off the ridge",
         wonNote="The way to the Spire is open.", lostNote="The realms regroup on the ridge. Try again.",
