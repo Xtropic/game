@@ -680,23 +680,25 @@
  "gl-bootcrab": {
   "file": "gl-bootcrab.webp",
   "rig": "beast",
-  "h": 24,
+  "h": 26,
   "left": true
  },
  "gl-bossparrot": {
   "file": "gl-bossparrot.webp",
   "rig": "beast",
-  "h": 30
+  "h": 28,
+  "left": true
  },
  "gl-coralnewt": {
   "file": "gl-coralnewt.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "gl-captaincrab": {
+  "file": "gl-captaincrab.webp",
   "rig": "beast",
   "h": 80,
-  "left": true,
-  "file": "gl-captaincrab.webp"
+  "left": true
  }
 }

@@ -19513,7 +19513,7 @@
    "map": "gl-gc-ballroom",
    "x": 6,
    "y": 13,
-   "look": "gc-captain",
+   "look": "gc-captain2",
    "talk": [
     {
      "say": "countess-captain",

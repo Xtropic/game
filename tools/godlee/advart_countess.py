@@ -114,10 +114,10 @@ def _boots(im, k, spots):
 HUES = (150, 60, 220, 300, 100, 190, 260)
 @thing(11.5, 3.6)
 def march(im, d, k, _="1"):  # boot, boot, boot, boot: four rows of them, very nearly in step
-    _boots(im, k, [(.05 + i * 1.12 + (j % 2) * .5, 1.35 + j * .72 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .92 + .1 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
+    _boots(im, k, [(.05 + i * 1.12 + (j % 2) * .5, 1.35 + j * .72 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
 @thing(4.6, 2.3)
 def party(im, d, k, n="1"):  # a knot of dancers, facing every way
-    n = int(n); _boots(im, k, [(.05 + i * .85 + (j % 2) * .4, 1.4 + j * .8 - .14 * ((i + j + n) % 3), .92 + .08 * ((i + n) % 4), HUES[(i * 3 + j + n) % 7], (i + j + n) % 2) for j in range(2) for i in range(5)][:9])
+    n = int(n); _boots(im, k, [(.05 + i * .85 + (j % 2) * .4, 1.4 + j * .8 - .14 * ((i + j + n) % 3), .86 + .06 * ((i + n) % 4), HUES[(i * 3 + j + n) % 7], (i + j + n) % 2) for j in range(2) for i in range(5)][:9])
 def _panel(im, k, n, w):  # the inside wall of a ship: upright boards, a rail and a skirting board
     c, r = ((206, 150, 96), (150, 96, 58)) if n == "1" else ((190, 66, 84), GOLD); [box(im, i * .5 + .01, .15, (i + 1) * .5 - .01, 2.8, tuple(int(v * (1 - .06 * (i % 2))) for v in c), k, .02, .8, 1.12) for i in range(2 * w)]; box(im, 0, 0, w, .26, r, k, .03); box(im, 0, 1.85, w, 2.02, r, k, .02); box(im, 0, 2.7, w, 3, r, k, .03)
 @thing(2, 3)
@@ -268,7 +268,7 @@ def critters():
     out = {"gl-bootcrab": (im, "gl-reef-crab"), "gl-bossparrot": (dye(op("mistwing"), 165, 1.5, 1.05), "mistwing"), "gl-coralnewt": (dye(op("gl-tide-newt"), 150, 1.1, 1.12), "gl-tide-newt"), "gl-captaincrab": (Image.open(f"{P}/gl-captaincrab.webp").convert("RGBA"), None)}
     for n, (q, like) in out.items():
         if os.path.exists(f"{P}/{n}.webp"): q = Image.open(f"{P}/{n}.webp").convert("RGBA")
-        q.save(f"{B}/{n}.webp", quality=88, method=4); idx[n] = {**(idx[like] if like else dict(rig="beast", h=80, left=True)), "file": n + ".webp"}
+        q.save(f"{B}/{n}.webp", quality=88, method=4); idx[n] = dict(file=n + ".webp", rig="beast", h={"gl-captaincrab": 80, "gl-bossparrot": 28}.get(n, 26), left=True)
     json.dump(idx, open(f"{B}/index.json", "w"), indent=1)
 
 

@@ -942,10 +942,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     570,
-     0,
-     462,
-     589
+     837,
+     642,
+     456,
+     427
     ]
    },
    "gc-crew": {
@@ -953,10 +953,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1034,
-     0,
-     462,
-     589
+     1295,
+     642,
+     456,
+     427
     ]
    },
    "gc-crew2": {
@@ -964,10 +964,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1498,
      0,
-     462,
-     589
+     1122,
+     456,
+     427
     ]
    },
    "gc-captain": {
@@ -977,8 +977,8 @@
     "r": [
      0,
      0,
-     568,
-     600
+     606,
+     640
     ]
    },
    "gc-parrot": {
@@ -986,10 +986,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     464,
-     602,
-     434,
-     420
+     439,
+     642,
+     396,
+     463
     ]
    },
    "gc-globe": {
@@ -997,8 +997,8 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1242,
-     1193,
+     136,
+     1551,
      144,
      144
     ]
@@ -1019,8 +1019,8 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     0,
-     1193,
+     916,
+     1122,
      1104,
      345
     ]
@@ -1030,8 +1030,8 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1106,
-     1193,
+     0,
+     1551,
      134,
      153
     ]
@@ -1041,10 +1041,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     0,
-     602,
-     462,
-     589
+     458,
+     1122,
+     456,
+     427
     ]
    },
    "gc-newt": {
@@ -1052,10 +1052,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     900,
-     602,
-     498,
-     420
+     1178,
+     0,
+     437,
+     478
     ]
    },
    "gc-newt2": {
@@ -1063,10 +1063,21 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1400,
-     602,
-     498,
-     420
+     0,
+     642,
+     437,
+     478
+    ]
+   },
+   "gc-captain2": {
+    "h": 3.6,
+    "still": true,
+    "file": "countess-folk.webp",
+    "r": [
+     608,
+     0,
+     568,
+     600
     ]
    }
   }
