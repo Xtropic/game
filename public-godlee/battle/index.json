@@ -621,5 +621,40 @@
   "file": "thunder-runner.webp",
   "rig": "beast",
   "h": 34
+ },
+ "crustcat": {
+  "file": "crustcat.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "kilnshell": {
+  "file": "kilnshell.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "marsh-bellow": {
+  "file": "marsh-bellow.webp",
+  "rig": "beast",
+  "h": 34
+ },
+ "saltcrag": {
+  "file": "saltcrag.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "saltlamp": {
+  "file": "saltlamp.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "thunderwing": {
+  "file": "thunderwing.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
  }
 }
