@@ -6,7 +6,7 @@ one screen town"; the look of the older places).  Nothing here changes where Lee
 
 Each outdoor place has a function below. It gets the map as a grid of ground kinds, may redraw the ground (a rounder lake, a ragged snow line)
 and puts pictures on the solid tiles. Rooms are furnished by rule (furnish), with their own touches in ROOMS. Pictures: cityart.py and oldart.py."""
-import json, os, sys
+import json, os, sys, time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -323,7 +323,19 @@ def plan(name):
     return p
 
 
+def arena():  # a good painting with two torn flags: floor laid over them, then real flags, banners and lamps
+    import oldart, cityart as A; from PIL import Image  # noqa: E401,F401
+    P, keep = "public-godlee/painted/arena/ground.webp", os.path.expanduser("~/code/god-lee-private/art/city-backup/gl-arena.webp")
+    if not os.path.exists(keep):
+        im = Image.open(P).convert("RGB")
+        for x, src, w in ((3.02, 4.02, 100), (17.55, 15.9, 165)): im.paste(im.crop((int(src * 100), 302, int(src * 100) + w, 425)), (int(x * 100), 302))
+        im.save(keep, lossless=True)
+    red, gold = "made/pennant:c4483c", "made/pennant:e0b040"
+    A.join("gl-arena", [], things=[("made/bunting", x, 2.05, 4.6) for x in (2.0, 6.5, 11.0, 15.5)] + [(red, 3.3, 4.0, 1.3), (gold, 17.5, 4.0, 1.3), ("made/lamppost", 2.4, 4.0, 1.1), ("made/lamppost", 18.6, 4.0, 1.1), ("made/lamppost", 2.4, 14.6, 1.1), ("made/bench", 5.0, 14.7, 1.8), ("made/bench", 14.4, 14.7, 1.8)])
+
+
 if __name__ == "__main__":
+    if "arena" in sys.argv: sys.exit(arena())
     names = [a for a in sys.argv[1:] if a[0] != "-"] or list(OUT) + list(ROOMS); plans = {n: plan(n) for n in names}
     for n, p in plans.items():
         for o in p.odd: print("  WALKABLE", n, *o)
@@ -333,4 +345,7 @@ if __name__ == "__main__":
     pats = K.harvest(); K.CITY.update({"gl-" + n: p.entry() for n, p in plans.items()}); K.REGION.update({"gl-" + n: (K.CITY["gl-" + n]["region"], []) for n in plans})
     for k in pats:
         if len(pats[k]) > 40: pats[k] = [pats[k][i] for i in K.RNG.choice(len(pats[k]), 40, replace=False)]
-    for n in plans: K.build("gl-" + n, pats)
+    t0 = time.time()
+    for n in plans:
+        if time.time() - t0 > 24 * 60: break  # the Mac is shared: 24 minutes a turn
+        K.build("gl-" + n, pats); print("painted", n, int(time.time() - t0), flush=True)
