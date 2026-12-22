@@ -22,7 +22,7 @@ const parts = [
   },
   async (a) => { // the flowers
     await a.use("rest-garden"); await a.use("nergui4"); await a.shot("12-camp"); await a.to(28, 31); await a.shot("13-sledge");
-    for (const [d, n] of [[[0, 1], 1], [[-1, 0], 1]]) await a.shove("sledge", ...d, n);
+    for (const [d, n] of [[[0, 1], 1], [[-1, 0], 1]]) await pushes(a, "sledge", ...d, n);
     await a.has("the sledge is on its slab", "set.glitterway-sledge"); await a.to(37, 16); await a.has("the flowers", f("feathers")); await a.shot("14-flowers"); await a.use("queen"); await a.choose("Ready, Charlee?"); await a.fight("gl-adv-glitterway-moths-late"); await a.has("the Queen", f("moths"), "have.gl-slitgoggles");
     await a.use("moss"); await a.choose("Warm it with your breath"); await a.has("Roly joins", "kith.gl-mossroller"); await a.shot("15-roly"); await a.use("thinsign"); await a.use("find-bobble"); await a.has("a hat for Loughlan", "hat.bobble"); await a.shot("16-nook"); await a.to(41, 5); await a.page.keyboard.down("ArrowDown"); await a.page.waitForFunction(() => window.__lull.scene().feetTile()[1] >= 9 || window.__lull.scene().dialog.open, null, { timeout: 30000 }).catch(() => a.fail("no way down off the ledge")); await a.page.keyboard.up("ArrowDown"); await a.read(); await a.ready();
     await a.to(9, 16); await a.shot("17-pond"); await a.use("find-page3"); await a.use("fern-1"); await a.through(19, 0, GR);
@@ -37,6 +37,16 @@ const parts = [
   },
 ];
 const had = [[f("been"), q(1), q(2), ...W], [f("whizz"), f("wings"), f("page1"), q(3)], [f("drip"), f("curtain"), f("beetles"), f("paddle"), f("page2"), f("vented"), q(4)], [f("feathers"), f("moths"), f("page3"), "set.glitterway-sledge", "hat.bobble", q(5)], [f("rock"), f("page4"), f("hatch.a"), f("hatch.b"), f("hatch.c"), f("seen"), f("loose"), f("beat"), q(6)]];
+/** One push on the ice sends it all the way across, so count pushes here, not tiles as shove() does. */
+const pushes = async (a, name, dx, dy, n) => {
+  const key = dx ? (dx > 0 ? "ArrowRight" : "ArrowLeft") : dy > 0 ? "ArrowDown" : "ArrowUp";
+  for (let k = 0; k < n; k++) {
+    const [x, y] = await a.actor(name); await a.to(x - dx, y - dy); await a.frame(2); await a.page.keyboard.down(key);
+    const went = await a.page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), o = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || (o && (o.x !== x || o.y !== y)); }, [`glitterway-${name}`, x, y], { timeout: 20000 }).catch(() => a.fail(`${name} wouldn't move from ${x},${y}`));
+    await a.page.keyboard.up(key); if (!went) return;
+    await a.page.waitForFunction(() => { const s = window.__lull.scene(); return s.dialog.open || (!s.glide && !s.runner.busy); }); await a.read();
+  }
+};
 const from = [[FM, 22, 3], [HA, 22, 34], [DR, 12, 34], [GA, 8, 34], [GR, 10, 42], [OL, 8, 26]], only = Number(process.env.PART ?? 0), i = Math.max(0, only - 1);
 const flags = { stage: "g64", glStar: true, glOyun: true, glKind: true, "chair.nan": true, glGodLee: false, ...(only > 1 ? Object.fromEntries(had.slice(0, i).flat().map((k) => [k, true])) : {}), ...(only > 4 ? { "at.glitterway-sledge": "24,28" } : {}) };
 await adventure("glitterway", { map: from[i][0], x: from[i][1], y: from[i][2], flags, xp: 6000 }, async (a) => { for (const part of only ? [parts[i]] : parts) await part(a); });
