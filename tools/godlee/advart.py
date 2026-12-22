@@ -272,6 +272,11 @@ def hole(im, d, k, _="1"):  # a round pothole worn by a stone going round and ro
     shade(im, (0, 0, 1 * k, .95 * k), (150, 138, 122), lambda m: m.ellipse((.03 * k, .05 * k, .97 * k, .92 * k), fill=255), .75, 1.1); ImageDraw.Draw(im).ellipse((.13 * k, .15 * k, .87 * k, .82 * k), fill=(20, 18, 22))
 
 
+# a place's own pictures live beside it, in advart_<id>.py
+import glob, importlib, os  # noqa: E402
+sys.modules.setdefault("advart", sys.modules[__name__])
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
+
 if __name__ == "__main__":
     base = set(MADE) - {"washing", "bunting", "vat", "skyboat", "chorten"}; specs = sys.argv[2:] or ["made/" + s for s in ("wheel", "raft", "raftup", "rowboat", "soapcrate", "plate", "gate", "moonlamp:1", "moonlamp:2l", "moonlamp:3l", "mural", "crystals", "glowthreads", "stalagmite", "rockpool", "weed", "starfish", "anchor", "rubble", "rotplank", "tideclock:0", "tideclock:1", "cauldron", "soapbars", "lightshaft", "pedestal:1", "hole")]
     S = Image.new("RGB", (1800, 1500), (70, 74, 84)); x = y = 0
