@@ -39,13 +39,13 @@ async function play(id, part, only) {
   const c = json(`data/godlee/cities/${id}.json`), T = TOWNS[id], tag = `${id}/${part}${only !== undefined ? " " + only : ""}`, mine = [...c.from, ...c.maps, ...c.rooms];
   const fail = (m) => { console.error(`FAIL ${tag}: ${m}`); failed++; }, ok = (m) => console.log(`ok ${tag}: ${m}`);
   const page = await (await b.newContext({ viewport: part === "photos" ? { width: 1280, height: 720 } : { width: 320, height: 180 } })).newPage(); if (part !== "photos") await page.addInitScript(fast, Number(process.env.SPEED ?? 16)); page.on("pageerror", (e) => fail("page error: " + e.message)); page.setDefaultTimeout(60000);
-  await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.waitForFunction(() => window.__lull?.explore);
+  await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.waitForFunction(() => window.__lull?.explore, null, { timeout: 20000 });
   const press = (k) => page.evaluate((k) => window.__tap(k), k);
   const ex = () => page.evaluate(() => window.__lull.explore()), flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
   const read = async () => { const d = await page.evaluate(() => window.__read()); if (d.endless) fail("the talking never ends"); return d; };
   const labels = () => page.evaluate(() => (window.__lull.scene().dialog.options ?? []).map((o) => o.label));
   const pick = async (i) => { for (let k = 0; k < i; k++) await press("ArrowDown"); await press("Enter"); return read(); };
-  await page.evaluate(([m, x, y, stage]) => { const l = window.__lull, g = l.game; Object.assign(g.flags, { opened: true, stage, glKind: true, "chair.nan": true, ...(stage === "g64" ? { glOyun: true, "recruited.oyun": true } : {}), "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(m, x, y); g.scenes.top.changed(); }, [T.map, ...T.at, T.stage]);
+  await page.evaluate(([m, x, y, stage, met]) => { const l = window.__lull, g = l.game; Object.assign(g.flags, { opened: true, stage, glKind: true, "chair.nan": true, ...(met ? { glOyun: true } : {}), "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(m, x, y); g.scenes.top.changed(); }, [T.map, ...T.at, T.stage, id === "frostmoor" && part !== "photos"]);
   await page.waitForTimeout(700); if (part !== "photos") await read(); else await page.evaluate(() => { const s = window.__lull.scene(); s.runner.queue = []; s.runner.waiting = false; s.dialog.close?.(); });
   const route = (x, y, beside) => page.evaluate(([x, y, beside]) => {
     const s = window.__lull.scene(), m = s.map, [fx, fy] = s.feetTile(), id = (a, b) => b * m.width + a, full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y)));
