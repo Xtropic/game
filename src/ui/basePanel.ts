@@ -798,8 +798,9 @@ export class BasePanel {
       this.hit(x, y, w, rh, () => { this.sub = "part"; this.part = 3; this.mate = (this.mate + 1) % Math.max(1, others.length); }, onM);
       this.text("Breed with", x + 10, y + 4, fs - 2, "#a89a80");
       const c = m ? canBreed(k, m) : { ok: false, why: "" };
-      this.text(`◂ ${m ? `${m.name} (${spName(m.species) ?? m.species})` : "nobody"} ▸   ${c.ok ? "" : c.why ?? ""}`, x + 10, y + fs + 4, fs, onM ? "#fff4dc" : "#e8dcc0", onM, w - 20);
+      this.text(`◂ ${m ? `${m.name} (${spName(m.species) ?? m.species})` : "nobody"} ▸`, x + 10, y + fs + 4, fs, onM ? "#fff4dc" : "#e8dcc0", onM, w - 20);
       y += rh + 4;
+      if (!c.ok && c.why) y += this.text(c.why, x + 10, y, fs - 2, "#e8b8a0", false, w - 20).height + 4; // under the row: a long reason ran onto the next one
       if (m && c.ok) { // say what kind of foal this pair will most likely make, and whether the company has raised one before
         const o = breedOutlook(k, m), had = new Set(Object.values(g.kith).map((x) => x.species)), nm = (x: string) => spName(x) ?? x;
         const fresh = !had.has(o.likely), pct = Math.round(o.chance * 100);
@@ -881,8 +882,7 @@ export class BasePanel {
     this.text(say("Who goes? (Enter sends, Esc back)", "Who goes? Tap one to send it."), x, y, fs - 1, "#e0c070", true); y += fs + 8;
     here.forEach((id, i) => {
       const k = g.kith[id], on = i === this.part, rh = fs + 14, no = cannotSend(f, k, e, reachable(f, e.land));
-      if (y + rh > b.y + b.h) return;
-      this.hit(x, y, w, rh, () => { this.part = i; this.sendOff(); }, on);
+      this.hit(x, y, w, rh, () => { this.part = i; this.sendOff(); }, on); // the page scrolls to the lit row
       this.text(`${k.name} · level ${k.level}`, x + 10, y + 5, fs - 1, on ? "#fff4dc" : "#e8dcc0", on);
       this.text(no ?? `${Math.round(odds(k, e) * 100)}% to meet the goal`, x + w * 0.5, y + 6, fs - 3, no ? "#e8b8a0" : "#b8e0a0", false, w * 0.5 - 10);
       y += rh + 2;

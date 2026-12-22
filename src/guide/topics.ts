@@ -193,6 +193,29 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Recruits", more: true, text: "Council members, friends Lee has helped and people he asks can all join the lighthouse. Menu > Party picks who travels with Lee, and equips critters to him and to them." },
     { head: "The lighthouse works", more: true, text: "Nan's ledger by the cottage door builds things: a workshop, a watchtower, a training yard, a critter kennel, a council hall, a herb garden and Ami's dock. Each costs coin and needs enough recruits." },
   ] },
+  // critters: God Lee's own short pages (the engine's long ones named another game's ranks and places)
+  { id: "wild", group: "Battles", title: "Wild critters", pages: [
+    { head: "Calming", text: "Whistle at a wild critter, and time the three notes. At 100% it's calm and stops fighting." },
+    { head: "Making friends", text: "Then offer it food. Every family of critters has a favourite. If it trusts Lee, it joins him." },
+  ] },
+  { id: "pens", group: "Kith", title: "Critter pens and breeding", pages: [
+    { head: "Pens", text: "Pick what each critter eats, where it sleeps and what it does. That shapes how it grows." },
+    { head: "Breeding", text: "Two critters can have a baby, once a day. Then the parents leave to live in the wild meadows." },
+    { head: "Better babies", more: true, text: "The more its parents were trained, the more a baby can grow. Different families can make a new kind." },
+  ] },
+  { id: "training", group: "Kith", title: "Care and training", pages: [
+    { head: "Care", text: "Drills tire a critter out, and rest brings its energy back. Time together lifts its spirits, once a day." },
+    { head: "Drills", text: "Every drill is a short game. Play it well and the critter learns more." },
+    { head: "Daily drill", more: true, text: "Pick a daily drill and the keeper runs it. Only Lee's own drills can be Great or Perfect." },
+  ] },
+  { id: "roads", group: "Kith", title: "Expeditions", pages: [
+    { head: "Setting off", text: "Send a critter from the kennel on a trip. Each trip has a goal, takes a few days and shows the odds." },
+    { head: "Coming home", text: "Goal or no goal, it comes back stronger. Sometimes a wild critter follows it home." },
+  ] },
+  { id: "tourney", group: "Kith", title: "Tournaments", pages: [
+    { head: "Ranks", text: "Critters climb one rank at a time: Grub, Sprout, Flyer, Champion, Legend. Win a ring to go up." },
+    { head: "Into the ring", text: "The critters fight without Lee, and stay hurt between rounds. Win every round to win the prize." },
+  ] },
   // the hands-on tutorials end on these (Nan's ledger, the Kingdom page, the army drill)
   { id: "thornwick", group: "Your company", title: "Nan's ledger", pages: [
     { head: "The ledger", text: "{ledger}: Nan's ledger. Left and right change pages.", pad: "RB: Nan's ledger. Left and right change pages." },
