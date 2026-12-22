@@ -26,7 +26,7 @@ const parts = [
     await a.to(38, 24, true); await a.fight("gl-adv-morning-mixed").catch(() => {}); await a.use("window"); await a.through(45, 15, MI);
   },
   async (a) => { // the Mirror Hall: one beam in two
-    await a.shot("19-mirrors"); await a.use("prism"); await a.use("hodhod-mirrors"); await turn(a, "m-c", f("m.c")); await a.shot("20-top"); await a.to(26, 18); await a.fight("gl-adv-morning-reflections"); await turn(a, "m-s", f("m.s")); await a.has("both at once", f("m.twins")); await a.shot("21-star");
+    await a.shot("19-mirrors"); await a.use("prism"); await a.use("hodhod-mirrors"); await a.to(26, 18); await a.fight("gl-adv-morning-reflections"); await turn(a, "m-c", f("m.c")); await a.shot("20-top"); await turn(a, "m-s", f("m.s")); await a.has("both at once", f("m.twins")); await a.shot("21-star");
     await a.use("loose-mirrornook"); await a.use("find-mirrorhat"); await a.has("another hat", "hat.teacosy2"); await a.through(38, 33, DA);
   },
   async (a) => { // the Hall of Mornings
