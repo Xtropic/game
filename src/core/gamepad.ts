@@ -49,7 +49,7 @@ export class Gamepads {
     this.releaseAll(); this.away = true; this.active = -1; this.sticks.clear();
     if (typeof document === "undefined") return;
     const d = this.panel ??= document.createElement("div");
-    d.innerHTML = "<b>Your controller has gone to sleep</b><br>Press the round <b>Xbox button</b> in the middle of it to wake it up, then press <b>A</b>.<br><span style='opacity:.8;font-size:80%'>The game is waiting for you. If it won't wake, it needs new batteries or its cable.</span>";
+    d.innerHTML = "<div><b>Your controller has gone to sleep</b><br>Press the round <b>Xbox button</b> in the middle of it to wake it up, then press <b>A</b>.<br><span style='opacity:.8;font-size:80%'>The game is waiting for you. If it won't wake, it needs new batteries or its cable.</span></div>";
     Object.assign(d.style, { position: "fixed", inset: "0", display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center", padding: "0 12%", background: "rgba(12,9,6,0.88)", color: "#fff4dc", font: `${Math.max(18, Math.round(innerHeight / 34))}px Georgia, serif`, lineHeight: "1.6", zIndex: "80" });
     document.body.appendChild(d);
   }
@@ -95,6 +95,8 @@ export class Gamepads {
       this.px = Math.max(0, Math.min(w - 1, this.px + rx * sp)); this.py = Math.max(0, Math.min(h - 1, this.py + ry * sp));
       this.pointerSeen = this.clock; this.drawPointer(); this.send("pointermove");
     }
+    // back on the D-pad or left stick: the pointer goes, or A would click where it was left instead of choosing
+    if (!rx && !ry && [...want.keys()].some((k) => !this.down.has(k) && DIRS.includes((k[0] === "b" ? BUTTONS[Number(k.slice(1))] : k.slice(1)) as Action))) this.pointerSeen = -Infinity;
     const pointing = this.clock - this.pointerSeen < POINTER_SHOWS;
     if (this.pointer) this.pointer.style.opacity = pointing ? "1" : "0";
     // A (or a right stick click) clicks while the pointer shows

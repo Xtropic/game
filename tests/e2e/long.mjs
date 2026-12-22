@@ -23,7 +23,8 @@ await settle();
 const maps = await page.evaluate(() => Object.keys(window.__lull.scene().maps).filter((m) => m.startsWith("gl-"))), fights = await page.evaluate(() => ["gl-gulls", "gl-scouts", "gl-raiders"]);
 const measure = async () => {
   await cdp.send("HeapProfiler.collectGarbage"); const m = Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((x) => [x.name, x.value]));
-  const g = await page.evaluate(() => { const l = window.__lull, r = l.game.app.renderer.texture, ts = [...(r.managedTextures ?? r._managedTextures ?? [])]; let n = 0; const walk = (o) => { n++; for (const c of o.children ?? []) walk(c); }; walk(l.game.app.stage); const w = window.__work.sort((a, b) => a - b); window.__work = [];
+  const g = await page.evaluate(() => { const l = window.__lull, r = l.game.app.renderer.texture, ts = [...(r.managedTextures ?? [])].filter(Boolean); // (PixiJS leaves gaps in this list)
+ let n = 0; const walk = (o) => { n++; for (const c of o.children ?? []) walk(c); }; walk(l.game.app.stage); const w = window.__work.sort((a, b) => a - b); window.__work = [];
     return { pictures: ts.length, pictureMB: Math.round(ts.reduce((s, t) => s + (t.pixelWidth ?? 0) * (t.pixelHeight ?? 0) * 4, 0) / 1e6), shown: n, frames: w.length, work: +(w[w.length >> 1] ?? 0).toFixed(1), slow: +(w[Math.floor(w.length * 0.99)] ?? 0).toFixed(1) }; });
   return { min: +((Date.now() - t0) / 60000).toFixed(1), heapMB: Math.round(m.JSHeapUsedSize / 1e6), listeners: m.JSEventListeners, elements: m.Nodes, ...g };
 };
