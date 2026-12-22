@@ -15,7 +15,7 @@ import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
-import { LANDS, REALM, REALMS, canBetray, garrisonOf, kingdomDay, kingdomOpen, owner, spireArmy, strength } from "../edition/kingdom";
+import { LANDS, REALM, REALMS, canBetray, garrisonOf, kingdomDay, kingdomOpen, owner, spireArmy, strength, wallOf } from "../edition/kingdom";
 import { regionBattle } from "../army/fields";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
@@ -68,6 +68,7 @@ import type { Kith } from "../kith/kith";
 import { DuelScene } from "../battle/duelScene";
 import { DUELS } from "../battle/duel";
 import { ArmyScene } from "../army/armyScene";
+import { LeeArmyScene } from "../army/leeScene";
 import { ARMY_BATTLES, terrainAt, withoutAbsent, type ArmyDef } from "../army/army";
 import { rankOf, rankTick } from "../command/ranks";
 import { allies, marched, nation, tribute } from "../command/diplomacy";
@@ -715,7 +716,7 @@ export class ExploreScene implements Scene, StoryHost {
         const r = REALM[realm], str = attack ? strength(this.flags, realm) : strength(this.flags, String(this.flags["kd.march"] ?? "").split(">")[0] || realm), lv = Math.max(6, Math.round(str * 1.1) + 2);
         const id = attack ? "gl-assault" : "gl-defend", held = owner(this.flags, realm), holder = held === "wild" ? "bandits" : held === "rival" || canBetray(this.flags, realm) ? "land" : "armada";
         this.army(id, (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
-          regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name));
+          { ...regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name), ...(attack ? {} : { hard: 1.06 - 0.06 * wallOf(this.flags, realm) }) /* walls help the ones behind them */ });
       }, 200) }, this.screen.w, this.screen.h, tab);
   }
 
@@ -940,10 +941,10 @@ export class ExploreScene implements Scene, StoryHost {
     const base = over ? { ...base0, ...over } : base0;
     let def = this.withAllies(base);
     if (GODLEE && id === "gl-spire") def = spireArmy(def, this.flags); // broken alliances: fewer friends, a harder last battle
-    if (GODLEE && towerScouting(this.flags)) { const d = towerScouting(this.flags); def = { ...def, theirs: def.theirs.map((c) => ({ ...c, level: Math.max(1, (c.level ?? 6) - d) })) }; } // the watchtower scouted them
+    if (GODLEE && towerScouting(this.flags)) { const d = towerScouting(this.flags); def = { ...def, hard: (def.hard ?? 1) * (1 - 0.03 * d), theirs: def.theirs.map((c) => ({ ...c, level: Math.max(1, (c.level ?? 6) - d) })) }; } // the watchtower scouted them
     const off = (pid: string) => ({ id: pid, name: this.story.cast[pid] ?? pid, attrs: PEOPLE[pid] ? attrsAt(pid, this.game.progress(pid).level, this.game.modsOf(pid)) : recruitAttrs(pid, this.game.progress("rhea").level) });
     const hero = this.hero(), pool = this.joinedIds().filter((p) => p !== hero && !this.game.kith[p] && (PEOPLE[p] || (GODLEE && RECRUIT[p]))).map(off); // God Lee: every recruit can lead a company
-    this.game.scenes.push(new ArmyScene(def, pool, off(hero), (won, s) => {
+    this.game.scenes.push(new (def.simple ? LeeArmyScene : ArmyScene)(def, pool, off(hero), (won, s) => {
       const lines: string[] = [];
       if (won) {
         const broken = s.cos.filter((c) => c.side === "theirs" && c.state !== "ok");
