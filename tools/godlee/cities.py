@@ -110,7 +110,7 @@ COLD = ["Oh. It's you. We heard what you did.", "I've nothing to say to you toda
 class City:
     def __init__(C, G, id):
         C.G, C.id = G, id; C.S, C.actors, C.steps, C.cast = (G[k] for k in ("S", "actors", "steps", "cast"))
-        C.maps, C.rooms, C.doors, C.hats, C.quests, C.finds, C.folkids, C.froms, C.cold = {}, {}, {}, [], [], [], [], [], 0
+        C.maps, C.rooms, C.doors, C.hats, C.quests, C.finds, C.folkids, C.froms, C.cold, C.extra = {}, {}, {}, [], [], [], [], [], 0, {}
 
     def place(C, id, name, land, region, cold=None): C.pid, C.name, C.landid, C.region, C.coldlines = id, name, land, region, cold or COLD
     def district(C, id, name, w=48, h=34, start=(1, 1), **kw): C.maps[id] = District(C, id, name, w, h, start, **kw); return C.maps[id]
@@ -138,6 +138,11 @@ class City:
         d["rows"] = ["".join(r) for r in rows]
         with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
         if m not in C.froms: C.froms.append(m)
+
+    def repaint(C, m, items, covered, grade=None, cliff=None):
+        """Paints a map drawn elsewhere (maps.py) the way districts are painted: items as in District.items (pic, x, y, w, deep, hang...),
+        covered: the tiles whose old house, wall or stall they replace. It changes the picture only, never what blocks the way."""
+        C.extra[m] = dict(region=C.region, px=72, grade=grade or {}, cliff=cliff, covered=[list(c) for c in covered], sideways=[], items=[dict(dict(dy=.12), **i) for i in items])
 
     # ---------------- rooms ----------------
     def room(C, id, name, plan, region=None, rest=False):
@@ -246,7 +251,7 @@ class City:
             dm, dx, dy = C.doors[rid]; C.way(dm, dx, dy, mid, ex, h - 2, "up"); C.way(mid, ex, h - 1, dm, dx, dy + 1, "down")
         p = os.path.join(HERE, "interiors.json"); d = json.load(open(p)); d.update({mid: r for mid, _e, _h, r in C.rooms.values()})
         with open(p, "w") as f: json.dump(d, f, indent=1)
-        with open(os.path.join(HERE, "city_art", C.pid + ".json"), "w") as f: json.dump({m.id: m.art for m in C.maps.values()}, f); f.write("\n")
+        with open(os.path.join(HERE, "city_art", C.pid + ".json"), "w") as f: json.dump({**{m.id: m.art for m in C.maps.values()}, **C.extra}, f); f.write("\n")
         C.check()
         meta = dict(id=C.pid, name=C.name, land=C.landid, maps=list(C.maps), rooms=[r[0] for r in C.rooms.values()], hats=C.hats, quests=C.quests, finds=C.finds, people=C.folkids, **{"from": C.froms})
         with open(os.path.join(DATA, "godlee", "cities", C.pid + ".json"), "w") as f: json.dump(meta, f, indent=1, ensure_ascii=False); f.write("\n")
