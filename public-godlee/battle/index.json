@@ -670,5 +670,17 @@
   "rig": "beast",
   "h": 34,
   "left": true
+ },
+ "drumdigger": {
+  "file": "drumdigger.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "spraywing": {
+  "file": "spraywing.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
  }
 }

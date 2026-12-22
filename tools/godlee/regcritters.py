@@ -18,8 +18,8 @@ SPECIES = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data/kith/spec
 BIG = ("ironback", "bellower", "brineback", "loftbuck")
 # paintings that came out facing right despite the prompt (checked by eye): not flagged "left"
 RIGHT = {"dunehorn", "glowburrow", "marsh-bellow", "roarcat", "thunder-runner"}
-# paintings rejected by eye (stakes through its back; a scribbled signature on its wing): not used until repainted
-REJECT = {"drumdigger", "spraywing"}
+# paintings rejected by eye: not used until repainted
+REJECT = set()
 
 redo = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
 index = json.load(open(INDEX))
