@@ -86,6 +86,7 @@ import { settings } from "../core/settings";
 import { CutsceneScene } from "../cutscene/cutsceneScene";
 import { CUTSCENES } from "../cutscene/scenes";
 import { newTerm } from "../story/terms";
+import { safe } from "../ui/safe";
 import { NotesPanel } from "../ui/notesPanel";
 import { GameMenu } from "../ui/gameMenu";
 import type { Slot } from "../core/save";
@@ -195,10 +196,10 @@ export class ExploreScene implements Scene, StoryHost {
   /** The Guide: always on screen, glowing with a count while there's a page the player hasn't read. */
   private guideButton = new Container();
   private guideButtonBg = new Graphics();
-  private guideButtonLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fontWeight: "bold", fill: "#2a1a08" } });
+  private guideButtonLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fontWeight: "bold", fill: "#2a1a08" } });
   private guideShown = "";
   private teachAt = 0;
-  private menuButton = new Text({ text: "☰ Menu", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#f2e3c4", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
+  private menuButton = new Text({ text: "☰ Menu", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#f2e3c4", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
   private map!: WorldMap;
   private game!: Game;
   private zoom = 1;
@@ -275,8 +276,8 @@ export class ExploreScene implements Scene, StoryHost {
   /** Always on screen once Thornwick is Rhea's: a big gold Ledger button (L), pulsing until she first opens it. */
   private ledgerButton = new Container();
   private ledgerButtonBg = new Graphics();
-  private ledgerButtonLabel = new Text({ text: "\u{1F4D6} Ledger [L]", style: { fontFamily: "Georgia, serif", fontSize: 13, fontWeight: "bold", fill: "#2a1a08" } });
-  private ledgerNew = new Text({ text: "NEW", style: { fontFamily: "Georgia, serif", fontSize: 10, fontWeight: "bold", fill: "#ffffff", stroke: { color: 0xa02010, width: 3 } } });
+  private ledgerButtonLabel = new Text({ text: "\u{1F4D6} Ledger [L]", style: { fontFamily: "Georgia, serif", fontSize: 16, fontWeight: "bold", fill: "#2a1a08" } });
+  private ledgerNew = new Text({ text: "NEW", style: { fontFamily: "Georgia, serif", fontSize: 12, fontWeight: "bold", fill: "#ffffff", stroke: { color: 0xa02010, width: 3 } } });
   private placeLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#fff6e0", fontStyle: "italic", ...(GODLEE ? { stroke: { color: 0x2a1a08, width: 4 } } : {}), dropShadow: { color: 0, distance: 1, blur: 3, alpha: 1 } } });
   private banner = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 20, fill: "#f2e3c4", align: "center", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
   private bannerTime = 0;
@@ -484,7 +485,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.objective.text = this.objectiveFor(stage);
     const aim = aimNow(this.map.file, this.where()); this.goal = aim ? aim.at ?? null : goalFor(this.story, this.where()); // an adventure place says what to try next
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
-    if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - 16;
+    if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - this.edge.x - 8;
     this.atmos.setLight(String(this.flags.light ?? "day"));
     this.restate();
     this.drawFog();
@@ -594,8 +595,6 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** How far the words on the screen keep from its sides, and from its top and bottom. */
-  private get mx(): number { return device.tv ? Math.round(this.screen.w * 0.04) : 16; }
-  private get my(): number { return device.tv ? Math.round(this.screen.h * 0.04) : 10; }
   resize(w: number, h: number): void {
     this.screen = { w, h };
     this.zoom = this.zoomFor(w, h);
@@ -603,21 +602,27 @@ export class ExploreScene implements Scene, StoryHost {
     this.atmos.resize(w, h);
     this.w3?.resize(w, h);
     this.dialog.resize(w, h); this.joins.resize(w, h);
-    const mx = this.mx, my = this.my; // clear of the edges, which some TVs cut off
-    this.objective.x = mx; this.objective.y = my + 2; this.objective.style.wordWrapWidth = Math.min(420, w - 180);
-    this.chapter.x = w - this.chapter.width - mx; this.chapter.y = my + 2;
-    this.meter.x = w - 144 - mx; this.meter.y = my + 24;
-    this.toastLabel.x = mx; this.toastLabel.y = my + 46; this.toastLabel.style.wordWrapWidth = Math.min(520, w - 32);
-    this.wounds.x = mx; this.wounds.y = h - my - 34;
-    this.menuButton.x = w - this.menuButton.width - mx; this.menuButton.y = h - my - 22;
-    this.guideShown = ""; // re-place the Guide button
-    this.ledgerButton.x = w - this.ledgerButtonBg.width - mx; this.ledgerButton.y = h - my - 56;
+    this.placeHud();
     this.menu.resize(w, h); this.base.resize(w, h); this.shop.resize(w, h); this.ring.resize(w, h); this.namer.resize(w, h);
     this.banner.x = w / 2; this.banner.y = 64;
     this.cover.clear().rect(0, 0, w, h).fill(0x000000); this.cover.alpha = 0;
     this.caption.style.wordWrapWidth = Math.min(640, w - 40); this.caption.anchor.set(0.5); this.caption.x = w / 2; this.caption.y = h / 2; this.caption.alpha = 0;
     if (this.ended instanceof Text) { this.ended.x = w / 2; this.ended.y = h / 2; }
   }
+
+  /** The words over the map, clear of the edges a TV may cut off (src/ui/safe.ts). */
+  private placeHud(): void {
+    const { w, h } = this.screen, m = this.edge = safe(w, h), x = m.x + 8, right = w - x;
+    this.objective.y = m.y + 4; this.objective.style.wordWrapWidth = Math.min(420, w - 180);
+    this.chapter.x = right - this.chapter.width; this.chapter.y = m.y + 4;
+    this.meter.x = w - m.x - 152; this.meter.y = m.y + 26;
+    this.toastLabel.x = x; this.toastLabel.style.wordWrapWidth = Math.min(520, right - x);
+    this.wounds.x = x; this.wounds.y = h - m.y - 36;
+    this.menuButton.x = right - this.menuButton.width; this.menuButton.y = h - m.y - 24;
+    this.ledgerButton.x = right - this.ledgerButtonBg.width; this.ledgerButton.y = h - m.y - 64;
+    this.guideShown = ""; // re-place the Guide button
+  }
+  private edge = { x: 8, y: 8 };
 
   /** The music that fits where the hero is now. */
   musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")], this.flags); }
@@ -851,6 +856,7 @@ export class ExploreScene implements Scene, StoryHost {
       march: (id) => this.march(id),
       ledger: () => this.openLedger(),
       guide: (at) => openGuide(this.game, at),
+      objective: () => this.objective.text, needle: () => this.needle.width > 0, here: () => this.map.file.id,
       game: this.game, names: this.story.cast,
       travelling: () => [this.hero(), ...this.followers.map((f) => f.id)],
       inParty: () => partyOf(this.flags),
@@ -862,6 +868,8 @@ export class ExploreScene implements Scene, StoryHost {
     }, this.screen.w, this.screen.h, tab);
   }
 
+  /** A page over the map: the buttons under it wait. */
+  private get pageUp(): boolean { return this.menu.open || this.notes.open || this.shop.open || this.company.open; }
   private toggleNotes(): void { this.notes.toggle((id) => !!this.flags[`learned.${id}`], this.screen.w, this.screen.h, this.flags); }
 
   /** Whoever is walking with the hero now, as battle sees them: kith carry their species and level. */
@@ -1361,7 +1369,8 @@ export class ExploreScene implements Scene, StoryHost {
   private teachNow(dt: number): boolean {
     this.teachAt -= dt; if (this.teachAt > 0) return false; this.teachAt = 0.5;
     const f = this.flags, ids = ["basics"];
-    if (Object.keys(f).some((k) => k.startsWith("won.")) || Object.keys(this.game.party).length) ids.push("wounds", "levels");
+    if (Object.keys(f).some((k) => k.startsWith("won.")) || Object.keys(this.game.party).length) ids.push("levels");
+    if (this.wounds.text) ids.push("wounds"); // once somebody is hurt, not on top of the first fight's own card
     if (this.joinedIds().some((id) => id !== "ash" && !this.game.kith[id])) ids.push("company");
     if (Object.keys(ITEMS).some((id) => Number(f[`have.${id}`] ?? 0) > 0 && !ITEMS[id].battle)) ids.push("items");
     if (baseOpen(f)) ids.push("thornwick", "gear");
@@ -1478,14 +1487,17 @@ export class ExploreScene implements Scene, StoryHost {
   private drawNeedle(): void {
     const n = this.needle; n.clear();
     const goal = this.objective.text && !this.runner.busy ? this.goal : null;
-    this.objective.x = this.mx + (goal ? 30 : 0);
+    if (safe(this.screen.w, this.screen.h).x !== this.edge.x) this.placeHud(); // a pad has just been picked up
+    const ox = this.edge.x, oy = this.edge.y;
+    this.objective.x = ox + (goal ? 38 : 8);
+    this.toastLabel.y = oy + Math.max(48, this.objective.height + 26); // under the goal, however long that is
     // God Lee: a dark backing so the goal reads from the sofa over sky, snow or sand
     this.objBack.clear();
-    if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(this.mx - 10, this.my - 6, this.objective.x + this.objective.width + 22 - this.mx, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
-    if (GODLEE && this.toastLabel.text) { const y = Math.max(this.my + 40, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 18 : 0); this.toastLabel.y = y; this.objBack.roundRect(this.mx - 10, y - 6, this.toastLabel.width + 22, this.toastLabel.height + 12, 8).fill({ color: 0x120c08, alpha: 0.6 }); } // on snow or sand the words need something dark behind them
+    if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(ox - 2, oy - 4, this.objective.x + this.objective.width + 14 - ox, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.toastLabel.text && this.toastLabel.visible) this.objBack.roundRect(ox - 2, this.toastLabel.y - 6, this.toastLabel.width + 20, this.toastLabel.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
-    const cx = this.mx + 10, cy = this.my + 2 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
+    const cx = ox + 18, cy = oy + 4 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
     n.circle(cx, cy, r + 2).fill({ color: 0x1a1612, alpha: 0.75 }).stroke({ color: 0xc8a050, width: 1.5 });
     if (near) { n.circle(cx, cy, 4 + Math.sin(performance.now() / 180) * 1.5).fill(0xf2c94c); n.position.set(0, 0); n.rotation = 0; return; }
     const a = Math.atan2(dy, dx), ux = Math.cos(a), uy = Math.sin(a), px = -uy, py = ux;
@@ -1712,7 +1724,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) this.applyNames();
     if (this.namer.open) { if (!this.namer.update(inp)) this.settle = true; return; }
     if (GODLEE && this.flags.stage === "g67" && !this.flags["tip.rings"] && this.flags["won.tourney.puddle-show"] && this.free()) { this.flags["tip.rings"] = true; const c = ringsClosing(this.flags); if (c) this.toast(`The Critter League: ${c}`); }
-    if (GODLEE && !this.flags["tip.sniff"] && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
+    if (GODLEE && !this.flags["tip.sniff"] && this.flags.stage !== "g1" && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
     if (GODLEE && this.nameQueue.length && !this.runner.busy && !this.dialog.open && !this.menu.open && this.game.scenes.top === this) this.askName(this.nameQueue.shift()!);
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
     if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); else if (inp.wasPressed("up")) this.company.scroll(-1); else if (inp.wasPressed("down")) this.company.scroll(1); return; }
@@ -1875,14 +1887,14 @@ export class ExploreScene implements Scene, StoryHost {
     // Thornwick's ledger: a sign over Dorrit's crates, bobbing, so nobody has to hunt for it
     this.ledgerSign.text = ""; this.ledgerMark.clear();
     const owns = baseOpen(this.flags) && this.hero() === "rhea";
-    this.ledgerButton.visible = owns && this.game.scenes.top === this && !this.menu.open && !this.base.open && !this.dialog.open;
+    this.ledgerButton.visible = owns && this.game.scenes.top === this && !this.menu.open && !this.base.open && !this.dialog.open && !this.pageUp;
     this.wounds.visible = !this.dialog.open;
     if (this.joins.showing) this.dialog.view.visible = false; else if (this.dialog.open) this.dialog.view.visible = true;
     if (this.ledgerButton.visible) {
       const fresh = !this.flags.ledgerSeen, pulse = fresh ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 5) : 0;
       this.ledgerNew.visible = fresh;
       const lbl = device.taps ? "\u{1F4D6} Ledger" : `\u{1F4D6} Ledger [${keyFor("ledger")}]`;
-      if (this.ledgerButtonLabel.text !== lbl) { this.ledgerButtonLabel.text = lbl; this.ledgerButtonBg.clear().roundRect(0, 0, this.ledgerButtonLabel.width + 18, 26, 7).fill(0xf0c060).stroke({ color: 0x6a4410, width: 2 }); this.ledgerNew.x = this.ledgerButtonLabel.width - 22; this.ledgerButton.x = this.screen.w - this.ledgerButtonBg.width - this.mx; }
+      if (this.ledgerButtonLabel.text !== lbl) { this.ledgerButtonLabel.text = lbl; this.ledgerButtonBg.clear().roundRect(0, 0, this.ledgerButtonLabel.width + 18, 26, 7).fill(0xf0c060).stroke({ color: 0x6a4410, width: 2 }); this.ledgerNew.x = this.ledgerButtonLabel.width - 22; this.ledgerButton.x = this.screen.w - this.ledgerButtonBg.width - this.edge.x - 8; }
       this.ledgerButton.scale.set(1 + pulse * 0.06);
       this.ledgerButtonBg.tint = fresh ? (pulse > 0.5 ? 0xffffff : 0xffe8b0) : 0xffffff;
     }
@@ -1892,10 +1904,10 @@ export class ExploreScene implements Scene, StoryHost {
       this.guideShown = gl; this.guideButtonLabel.text = gl;
       this.guideButtonLabel.style.fill = unread ? "#2a1a08" : "#f2e3c4";
       this.guideButtonBg.clear().roundRect(0, 0, this.guideButtonLabel.width + 24, this.guideButtonLabel.height + 12, 8).fill(unread ? 0xf0c060 : 0x1a140e).stroke({ color: unread ? 0x6a4410 : 0xe0c070, width: 2 });
-      this.guideButton.x = this.menuButton.x - this.guideButtonBg.width - 14; this.guideButton.y = this.screen.h - this.guideButtonBg.height - this.my;
+      this.guideButton.x = this.menuButton.x - this.guideButtonBg.width - 14; this.guideButton.y = this.screen.h - this.guideButtonBg.height - this.edge.y - 2;
     }
-    this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open;
-    this.menuButton.visible = !this.dialog.open;
+    this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open && !this.pageUp;
+    this.menuButton.visible = !this.dialog.open && !this.pageUp;
     const gp = unread ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 4) : 0;
     this.guideButtonBg.tint = unread ? (gp > 0.5 ? 0xffffff : 0xffe0a0) : 0xffffff; this.guideButton.alpha = unread ? 1 : 0.85;
     const lc = this.ledgerCell();

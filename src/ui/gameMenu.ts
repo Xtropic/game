@@ -1,5 +1,6 @@
 import { DIFFICULTY_NAMES } from "../battle/rules";
 // The menu (Tab or M, or the Menu button): six pages.
+//   Quests    (God Lee) what to do next: the main story first, then what people asked for, land by land, then what's done
 //   Party     everyone in the company: level, experience, health, the seven attributes, weapon; kith too.
 //             Enter picks who travels with Rhea (the party picker); the rest wait at camp
 //   Gear      each keepsake weapon: its tier and techniques, and the two fittings in it, which can be changed
@@ -11,6 +12,8 @@ import { DIFFICULTY_NAMES } from "../battle/rules";
 // Everything can also be tapped.
 import { device, kb, say, toggleFullscreen } from "../core/device";
 import { DragScroll, type Rect } from "./scroll";
+import { readable, safe, sofa } from "./safe";
+import { landOf, questBook, type Quest } from "./quests";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { JOB_NAMES } from "../base/base";
 import { GODLEE } from "../edition/edition";
@@ -60,6 +63,11 @@ export interface MenuHost {
   march(nation: string): void;
   /** Opens Thornwick's ledger (closes the menu); says why not when it can't. */
   ledger(): string | undefined;
+  /** What the story asks of Lee now, and the map he is on. */
+  objective(): string;
+  /** Whether the gold needle is pointing at it. */
+  needle(): boolean;
+  here(): string;
   /** Opens the Guide (over the menu), at a topic if given. */
   guide(at?: string): void;
 }
@@ -68,9 +76,9 @@ interface Member { id: string; name: string; kith: boolean; unit: string; travel
 
 const CAP_TEX = new Map<string, Texture>();
 // God Lee has no Thornwick or nations; it has Lee's cap, the halo he wears in his God Lee forms
-const TABS: readonly string[] = GODLEE ? ["Party", "Gear", "Items", "Thornwick", "Cap", "Guide", "Settings", "Save"] : ["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Settings", "Save"];
+const TABS: readonly string[] = GODLEE ? ["Quests", "Party", "Gear", "Items", "Thornwick", "Cap", "Guide", "Settings", "Save"] : ["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Settings", "Save"];
 /** Pages with a list to pick from (they get the band on a narrow upright screen). */
-const LISTED = new Set<string>(["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Cap"]);
+const LISTED = new Set<string>(["Quests", "Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Cap"]);
 const ACTIONS = ["Send an envoy", "Send a gift", "Make demands", "Seal the pact", "March on them"] as const;
 type Focus = "tabs" | "list" | "slots" | "pick" | "target" | "confirm";
 
@@ -113,6 +121,10 @@ export class GameMenu {
   /** The page body scrolls with a drag when it's taller than the screen. */
   private scroller = new DragScroll();
   private lastPage = "";
+  private lastI = 0;
+  private settingNote = "";
+  /** The highlighted row on a page that scrolls as one (Settings): kept in view. */
+  private keep: { y: number; h: number } | null = null;
   /** On a narrow upright screen the list sits in a band above the page instead of beside it. */
   private band: Rect | null = null;
   /** How tall the band's list wants to be, by page (it shrinks to fit a short list). */
@@ -124,6 +136,7 @@ export class GameMenu {
     this.host = host; this.w = w; this.h = h;
     this.open = true; this.view.visible = true; this.focus = "list"; this.i = 0; this.msg = ""; this.confirm = null;
     const at = TABS.indexOf(tab ?? ""); if (at >= 0) this.tab = at; // a hands-on tutorial opens the menu at its page
+    else if (GODLEE) this.tab = 0; // "what do I do next?" is always one button away
     sfx.bump();
     this.draw();
   }
@@ -135,6 +148,7 @@ export class GameMenu {
     if (!this.open) return false;
     if (inp.wasPressed("menu")) { this.close(); return false; }
     if ((inp.wasPressed("notes") || inp.wasPressed("ledger")) && (this.focus === "tabs" || this.focus === "list")) { this.msg = ""; this.goTab(this.tab + (inp.wasPressed("ledger") ? 1 : -1)); this.draw(); return true; } // LB / RB
+    if (this.scroller.max > 0 && (inp.wasPressed("run") || inp.wasPressed("timing"))) { this.scroller.to(this.scroller.scroll + (inp.wasPressed("run") ? 160 : -160)); return true; } // RT / LT read on when a page is longer than the screen
     const up = inp.wasPressed("up"), down = inp.wasPressed("down"), left = inp.wasPressed("left"), right = inp.wasPressed("right");
     const ok = inp.wasPressed("confirm"), back = inp.wasPressed("cancel");
     if (!(up || down || left || right || ok || back)) return true;
@@ -202,6 +216,7 @@ export class GameMenu {
 
   private rowCount(): number {
     switch (TABS[this.tab]) {
+      case "Quests": return this.questRows().length;
       case "Party": return this.members().length;
       case "Gear": return this.armed().length;
       case "Items": return itemsOwned(this.host.game.flags).length;
@@ -226,7 +241,8 @@ export class GameMenu {
 
   private choose(): void {
     const tab = TABS[this.tab];
-    if (tab === "Party") { const m = this.members()[this.i]; if (m) this.msg = this.host.setTravelling(m.id); }
+    if (tab === "Quests") { if (this.i === 0) this.close(); } // off to do it
+    else if (tab === "Party") { const m = this.members()[this.i]; if (m) this.msg = this.host.setTravelling(m.id); }
     else if (tab === "Gear") { if (this.armed()[this.i]) { this.focus = "slots"; this.slot = 0; } }
     else if (tab === "Items") {
       const id = itemsOwned(this.host.game.flags)[this.i]; if (!id) return;
@@ -252,7 +268,7 @@ export class GameMenu {
   private fit(p: number): void {
     const m = this.armed()[this.i], opts = this.pickOptions(); if (!m || p >= opts.length) return;
     const g = this.host.game, s = SLOTS[this.slot], f = opts[p];
-    g.gear = equip(g.flags, g.gear, m.id, s, f);
+    g.gear = equip(g.flags, g.gear, m.id, s, f); if (f) g.flags[`fitted.${f}`] = true; // Daddy's lesson on the ferry looks for it
     this.msg = f ? `${m.name} fits the ${FITTINGS[f].name.toLowerCase()}.` : `${m.name} takes off the ${SLOT_NAME[s].toLowerCase()}.`;
     sfx.pickup();
     this.focus = "slots";
@@ -297,6 +313,35 @@ export class GameMenu {
     if (r.coin !== undefined) g.coin = r.coin;
     this.msg = r.text;
     if (r.ok) { if (a === "Seal the pact") sfx.join(); else sfx.pickup(); this.host.save("auto"); } else sfx.bump();
+  }
+
+  /** The Quests list: the main story, each land with something to do, and what's finished. */
+  private questRows(): { label: string; sub: string; quests?: Quest[] }[] {
+    const here = this.host.here(), book = questBook(this.host.game.flags, here), now = landOf(here);
+    return [{ label: "Main story", sub: "Do this next" },
+      ...book.lands.map((l) => ({ label: l.land, sub: `${l.quests.length} extra quest${l.quests.length > 1 ? "s" : ""}${l.land === now ? " · You're here" : ""}`, quests: l.quests })),
+      ...(book.done.length ? [{ label: "Finished", sub: `${book.done.length} done`, quests: book.done }] : [])];
+  }
+  private drawQuests(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
+    const rows = this.questRows(), r = rows[this.i] ?? rows[0];
+    this.list(rows, b, listW, fs, "");
+    const x = b.x + listW + 18, w = b.w - listW - 18;
+    let y = b.y;
+    const line = (t: string, size: number, fill: string, bold = false, gap = 6) => { y += this.text(t, x, y, size, fill, bold, w).height + gap; };
+    if (!r.quests) {
+      line("What to do next", fs, "#e0c070", true, 6);
+      line(this.host.objective() || "Look around and talk to people.", fs + 7, "#fff4dc", true, 14);
+      if (this.host.needle()) line("Follow the gold needle at the top of the screen.", fs, "#d8ccb4", false, 18);
+      line(rows.length > 1 ? "Extra quests are on the left. Do them in any order, whenever you like." : "When somebody asks Lee for help, it goes on this page. Talk to everyone!", fs - 1, "#a89a80");
+      if (!this.msg && this.focus !== "tabs") this.msg = say(`${keyFor("confirm")}: back to the game`, "Tap it again to go back to the game.");
+      return;
+    }
+    const done = r.label === "Finished";
+    line(r.label, fs + 6, "#fff4dc", true, 10);
+    for (const q of r.quests) {
+      line(q.name + (q.where === r.label ? "" : `  ·  ${q.where}`), fs, done ? "#a89a80" : "#e0c070", true, 2);
+      line(q.text, fs, done ? "#a89a80" : "#e8dcc0", false, 14);
+    }
   }
 
   private drawThornwick(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
@@ -469,11 +514,11 @@ export class GameMenu {
     "Screen size": "How big everything is drawn. Auto makes it bigger on a TV (Edge on Xbox). Pick bigger if the words are hard to read from the sofa.",
     "Full screen": "Fills the whole screen, with no browser bar. Esc comes back out.",
     "Tilt to walk": "Phones and tablets: tilt the screen to walk, further to run. Off, or where tilt can't be read, drag on the left half of the screen instead.",
-    Controller: GODLEE ? "Xbox controller: left stick or D-pad walk and move through lists. A talk, choose, and time your hits. B back (on the open world B opens this menu). X dance. Y party. LB notebook (auto battle in a fight). LT auto timing. RT hold to run. Menu opens this menu. On Xbox: hold the Menu button and choose 'Use game controls' first." : "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
+    Controller: GODLEE ? "Left stick or D-pad: walk, and move through lists.\nA: talk, choose, and time your hits.\nB: back. While walking, B opens this menu.\nX: Charlee sniffs about.  Y: party.  LB: notebook.  RT: run.\nIn a fight, LB: auto battle.  LT: auto timing.\n\nOn Xbox, hold the Menu button and choose 'Use game controls' first." : "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
   };
 
   private saveRows(): { label: string; sub: string; act: () => void }[] {
-    const g = this.host.game, list = g.saves.list(), info = (s: Slot) => { const d = list.find((x) => x.slot === s); return d ? `${new Date(d.savedAt).toLocaleString()} · ${Math.floor(d.playSeconds / 3600)}h ${Math.floor((d.playSeconds % 3600) / 60)}m` : "Empty"; };
+    const g = this.host.game, list = g.saves.list(), info = (s: Slot) => { const d = list.find((x) => x.slot === s); return d ? `${new Date(d.savedAt).toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} · ${Math.floor(d.playSeconds / 3600)}h ${Math.floor((d.playSeconds % 3600) / 60)}m` : "Empty"; };
     const rows: { label: string; sub: string; act: () => void }[] = [];
     for (const s of ["1", "2", "3"] as Slot[]) rows.push({ label: `Save to slot ${s}`, sub: info(s), act: () => {
       const go = () => { this.host.save(s); if (g.saves.failed) { this.msg = `Couldn't save to slot ${s}: this browser isn't keeping saves (private window, or storage full).`; sfx.bump(); } else { this.msg = `Saved to slot ${s}.`; sfx.pickup(); } };
@@ -483,7 +528,7 @@ export class GameMenu {
       this.confirm = { text: `Load ${s === "auto" ? "the autosave" : s === "old" ? "the game from before New Game" : `slot ${s}`}? Anything since your last save is lost.${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
     } });
     // Backups: a save kept in the browser can be lost if site data is cleared, so it can go to a file too.
-    if (typeof document !== "undefined") {
+    if (typeof document !== "undefined" && !device.tv) { // a console has nowhere to put a file, and no way back from its file window
       if (self === top) rows.push({ label: "Back up to a file", sub: "Saves now, then downloads the save as a file", act: () => {
         this.host.save("auto");
         const text = g.saves.exportText("auto"); if (!text) { sfx.bump(); return; }
@@ -508,6 +553,7 @@ export class GameMenu {
   private clear(): void { this.view.removeChildren().forEach((c) => c.destroy({ children: true })); }
 
   private text(t: string, x: number, y: number, size: number, fill: string, bold = false, wrap = 0): Text {
+    size = readable(size);
     const o = new Text({ text: t, style: { ...serif(size, fill, bold), ...(wrap ? { wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(size * 1.35) } : {}) } });
     o.x = x; o.y = y; this.view.addChild(o); return o;
   }
@@ -520,8 +566,8 @@ export class GameMenu {
 
   private draw(): void {
     this.clear();
-    const w = this.w, h = this.h, tall = h > w, W = Math.min(900, w - 16), H = Math.min(tall ? 1100 : 600, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
-    const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : 15;
+    const w = this.w, h = this.h, tall = h > w, far = sofa() && !tall, m = safe(w, h), W = Math.min(far ? 1240 : 900, w - 2 * m.x), H = Math.min(tall ? 1100 : far ? 760 : 600, h - 2 * m.y), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : far ? 18 : 15;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0x000000, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // tabs: one row, or two rows of four on a narrow screen so each stays big enough to read and tap
@@ -532,11 +578,11 @@ export class GameMenu {
       this.hit(tx, ty, tw - 6, tabH, () => { this.tab = i; this.i = 0; this.focus = "list"; }, on, on && this.focus === "tabs" ? 0x5a4422 : SEL);
       const label = new Text({ text: GODLEE && t === "Thornwick" ? "Lighthouse" : t, style: serif(small ? (perRow < TABS.length ? 14 : W < 420 ? 11 : 13) : 17, on ? "#fff4dc" : "#a89a80", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + tabH / 2; this.view.addChild(label);
     });
-    const short = h < 520, footH = touch ? (short ? 46 : 74) : 46;
+    const short = h < 520, footH = touch ? (short ? 46 : 74) : far ? 62 : 46;
     let body = { x: x0 + 14, y: y0 + 22 + rowsH, w: W - 28, h: H - 22 - rowsH - footH };
-    let listW = Math.round(small ? Math.min(150, body.w * 0.4) : Math.min(250, body.w * 0.32));
+    let listW = Math.round(small ? Math.min(150, body.w * 0.4) : Math.min(far ? 330 : 250, body.w * 0.32));
     const page = TABS[this.tab];
-    if (page !== this.lastPage) { this.lastPage = page; this.scroller.reset(); }
+    if (page !== this.lastPage || this.i !== this.lastI) { this.lastPage = page; this.lastI = this.i; if (page !== "Settings" && page !== "Save") this.scroller.reset(); }
     // narrow and upright: the list in a band on top, the page under it across the whole width
     this.band = null;
     if (body.w < 480 && tall && LISTED.has(page)) {
@@ -546,9 +592,10 @@ export class GameMenu {
       body = { x: body.x, y: body.y + bandH + 12, w: body.w, h: body.h - bandH - 12 };
       listW = -18;
     }
-    this.listNeed = 0;
+    this.listNeed = 0; this.keep = null;
     const from = this.view.children.length;
     switch (page) {
+      case "Quests": this.drawQuests(body, listW, fs); break;
       case "Party": this.drawParty(body, listW, fs); break;
       case "Gear": this.drawGear(body, listW, fs); break;
       case "Items": this.drawItems(body, listW, fs); break;
@@ -564,6 +611,8 @@ export class GameMenu {
     for (const k of listKids) this.view.removeChild(k);
     this.scroller.wrap(this.view, from, { x: body.x - 4, y: body.y - 4, w: body.w + 8, h: body.h + 6 });
     for (const k of listKids) this.view.addChild(k);
+    if (this.keep) this.scroller.show((this.keep as { y: number }).y, (this.keep as { h: number }).h);
+    if (this.settingNote) { const nx = body.x + Math.round(body.w * 0.56) + 24; this.text(this.settingNote, nx, body.y + 6, fs, "#d8ccb4", false, body.x + body.w - nx); this.settingNote = ""; }
     // footer: message or confirm, then the keys
     const fy = y0 + H - footH + 4;
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
@@ -576,10 +625,10 @@ export class GameMenu {
       this.button("Yes", x0 + W - 2 * bw2 - 26, by2, bw2, 40, () => { this.confirm = null; this.focus = "list"; yes(); }, true);
       this.button("No", x0 + W - bw2 - 16, by2, bw2, 40, () => { this.confirm = null; this.focus = "list"; }, false);
     }
-    const keys = this.text(padState.used ? "D-pad moves · LB/RB page · A picks · B back · Menu closes" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tab/M close" : "Arrows move · Enter picks · Esc back · Tab or M closes", 0, fy + 22, device.small(12), "#8a7e68");
+    const keys = this.text(padState.used ? `${this.scroller.max > 0 && page !== "Settings" && page !== "Save" ? "LT/RT: read on   ·   " : ""}LB/RB: page   ·   A: choose   ·   B: back` : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tab/M close" : "Arrows move · Enter picks · Esc back · Tab or M closes", 0, fy + (far ? 28 : 22), device.small(12), far ? "#b8a888" : "#8a7e68");
     keys.x = x0 + W - keys.width - 16;
     if (touch) { keys.y = fy + 38; this.button("Close  ✕", x0 + 14, short ? fy : fy + 28, 96, 36, () => this.close(), false); if (short) keys.visible = false; }
-    else { const closeBtn = this.text("Close", x0 + 16, fy + 20, 12, "#e0c070", true); closeBtn.eventMode = "static"; closeBtn.cursor = "pointer"; closeBtn.on("pointertap", () => this.close()); }
+    else if (!padState.used) { const closeBtn = this.text("Close", x0 + 16, fy + 20, 12, "#e0c070", true); closeBtn.eventMode = "static"; closeBtn.cursor = "pointer"; closeBtn.on("pointertap", () => this.close()); }
     if (touch && (keys.x < x0 + 120 || this.confirm)) keys.visible = false;
     // the band shrinks to fit a short list (or grows back for a longer one): draw once more at the right size
     if (this.band && this.listNeed > 0 && !this.refitting) { const want = Math.min(this.bandMax, this.listNeed); if (Math.abs(want - this.band.h) > 4) { this.bandNeed[page] = want; this.refitting = true; this.draw(); this.refitting = false; } }
@@ -625,6 +674,11 @@ export class GameMenu {
       };
       arrow("▲", b.y, from > 0, () => { this.i = Math.max(0, from - max); });
       arrow("▼", b.y + ah + 4, from + max < items.length, () => { this.i = Math.min(items.length - 1, from + 2 * max - 1); });
+    }
+    else if (items.length > max) { // the rest of the list is off the end: say so
+      const mark = (t: string, y: number) => { const m = this.text(t, 0, y, 14, "#f0c060", true); m.x = b.x + listW - m.width - 8; };
+      if (from > 0) mark("▲", b.y + 4);
+      if (from + max < items.length) mark("▼", b.y + max * rowH - 28);
     }
     this.tagBand(start);
   }
@@ -744,14 +798,14 @@ export class GameMenu {
       const after = { ...l, [s]: f }; if (!f) delete after[s];
       const a0 = this.attrsOf(m), a1 = this.attrsOf(m, after);
       if (y + 7 * (fs + 9) < b.y + b.h) this.drawAttrs(a1, x, y + 10, w, fs - 1, false, a0);
-    } else if (this.focus === "slots") this.text(say("Enter to change what's fitted.", "Tap a slot to change what's fitted."), x, y + 4, fs - 2, "#9a8e78");
-    else this.text(GODLEE ? say("Enter to change parts.", "Tap a slot to change its part.") : say("Enter to change fittings.", "Tap a slot to change its fitting."), x, y + 4, fs - 2, "#9a8e78");
+    } else if (this.focus === "slots") this.text(say("Up/Down: pick a slot. Enter: open it.", "Tap a slot to change what's fitted."), x, y + 4, fs - 2, "#9a8e78");
+    else this.text(GODLEE ? say("Enter: change what's fitted.", "Tap a slot to change its part.") : say("Enter to change fittings.", "Tap a slot to change its fitting."), x, y + 4, fs - 2, "#9a8e78");
   }
 
   private drawItems(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const g = this.host.game, ids = itemsOwned(g.flags);
     this.list(ids.map((id) => ({ label: `${ITEMS[id].name}  ×${owned(g.flags, id)}` })), b, listW, fs, GODLEE ? `You carry nothing to use yet. Coin: ${g.coin}. Traders in each town sell salves.` : "You carry nothing to use yet.");
-    if (GODLEE && ids.length) this.text(`Coin: ${g.coin}`, b.x, b.y + b.h - fs - 4, fs, "#e0c070", true);
+    if (GODLEE && ids.length) this.text(`Coin: ${g.coin}`, b.x, b.y + b.h - Math.round(fs * 1.35) - 6, fs, "#e0c070", true);
     const id = ids[this.i]; if (!id) return;
     const it = ITEMS[id], x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
@@ -771,7 +825,7 @@ export class GameMenu {
   }
 
   private drawSettings(b: { x: number; y: number; w: number; h: number }, fs: number): void {
-    const rows = this.settingRows(), rh = Math.max(fs + 18, device.touch ? device.row : 0), lw = Math.min(260, b.w * 0.4);
+    const rows = this.settingRows(), rh = Math.max(fs + 18, device.touch ? device.row : 0), side = b.w > 700; if (side) b = { ...b, w: Math.round(b.w * 0.56) }; const lw = Math.min(260, b.w * 0.5);
     rows.forEach((r, i) => {
       const y = b.y + i * rh, on = i === this.i && this.focus !== "tabs";
       this.hit(b.x, y, b.w, rh - 4, () => { this.i = i; this.focus = "list"; r.change(1); }, on);
@@ -783,14 +837,16 @@ export class GameMenu {
       this.view.addChild(dn, upb);
     });
     const r = rows[this.i];
-    if (r) this.text(kb(GameMenu.SETTING_NOTES[r.label] ?? ""), b.x + 10, b.y + rows.length * rh + 8, fs - 1, "#9a8e78", false, b.w - 20);
+    this.keep = { y: b.y + this.i * rh, h: rh };
+    if (r && side) this.settingNote = kb(GameMenu.SETTING_NOTES[r.label] ?? ""); // beside the list (drawn after it, so it stays put while the list scrolls)
+    else if (r) this.text(kb(GameMenu.SETTING_NOTES[r.label] ?? ""), b.x + 10, b.y + rows.length * rh + 8, fs - 1, "#9a8e78", false, b.w - 20);
   }
 
   private drawSave(b: { x: number; y: number; w: number; h: number }, fs: number): void {
     const rows = this.saveRows(), rh = fs * 2 + 18;
     rows.forEach((r, i) => {
       const y = b.y + i * rh, on = i === this.i && this.focus !== "tabs";
-      if (y + rh > b.y + b.h) return;
+      if (on) this.keep = { y, h: rh }; // the page scrolls to the row the pad is on
       this.hit(b.x, y, b.w, rh - 4, () => { this.i = i; this.focus = "list"; r.act(); }, on);
       this.text(r.label, b.x + 10, y + 5, fs + 1, on ? "#fff4dc" : "#e8dcc0", on);
       this.text(r.sub, b.x + 10, y + fs + 9, fs - 2, "#a89a80");

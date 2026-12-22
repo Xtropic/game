@@ -6,8 +6,8 @@
  "intro": [
   "A pillow fight with Scarecrow Sid. Daddy works his arms. Nobody gets hurt. Except maybe the straw."
  ],
- "won": "Sid falls over! Daddy surrenders for him.",
- "lost": "Sid wins this one. Rematch later!",
+ "won": "Sid falls over!",
+ "lost": "Sid wins this one!",
  "coach": {
   "by": "Daddy",
   "menu": "Pick Wrench combo. Then pick Sid!",
