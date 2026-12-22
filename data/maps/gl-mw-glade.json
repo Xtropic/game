@@ -13,13 +13,13 @@
   "TTTTTTTTTTTTTTTTTTTeeTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTTT,,,,TTTT",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTT,,,,L,,TTT",
+  "TTTTTTTTTTTTTTTTTTT..TTTTTTTTTT,,,,,TTTT",
   "TTTTTTTTTTTTTTT,,,,..,,TTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTT,,,,,,,,..,,,,,TTTTTTTTTTTTTT",
   "TTTTTTTTT,,,,,,,L,,..,,,L,,,,,TTTTTTTTTT",
-  "TTTTTTT,,,,,,,,,,,,..,,,,,,,,,,,,TTTTTTT",
+  "TTTTTTT,,,,,,,,,,,,..,,,,,,,,L,,,TTTTTTT",
   "TTTTTTT,,,,,L,,,,,,..,,,,,,,,,,,,,,TTTTT",
   "TTTTTT,,,,,,,,,,,,,..,,,,,,L,,,L,,,,,TTT",
   "TTTTTTL,,L,,,,,,,,,..,,,,,,,,,,,,,,,,TTT",
@@ -141,6 +141,12 @@
    "y": 2,
    "r": 3.4,
    "color": 16762960
+  },
+  {
+   "x": 33,
+   "y": 4,
+   "r": 4,
+   "color": 16762960
   }
  ],
  "aims": [
@@ -148,11 +154,19 @@
    "when": {
     "flag": "muddlewood.friend",
     "not": [
+     "muddlewood.treasure",
      "muddlewood.out",
      "muddlewood.done"
     ]
    },
    "text": "Bramblebeard is waiting by the Grandfather Oak, and so is the way home."
+  },
+  {
+   "when": {
+    "flag": "muddlewood.treasure",
+    "not": "muddlewood.done"
+   },
+   "text": "The way home is a bounce on the golden toadstool, or back to Barnaby Twig at the Amber Gate."
   },
   {
    "when": {

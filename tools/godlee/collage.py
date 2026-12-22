@@ -221,6 +221,20 @@ def draw_small(im, kind, x, y, w, h, region):
     im.alpha_composite(layer, (int(x) - M, int(y) - M - up))
 
 
+SAPLINGS = {}
+def plant(im, pic, x, y, tall, shade, wide=0):
+    """One of a place's own trees (cityart.made), its foot at x, y (tiles), so many tiles tall."""
+    h = max(12, int(round(tall * PX / 6)) * 6); key = (pic, h, PX, wide)
+    if key not in SAPLINGS: q = cityart.picture(pic); SAPLINGS[key] = q.resize((int(wide * PX) or max(8, int(q.width * h / q.height)), h), Image.LANCZOS)
+    q = SAPLINGS[key]; X, Y = int(x * PX - q.width / 2), int(y * PX - h)
+    if shade: w = int(q.width * .9); sh = Image.new("RGBA", (w + 24, int(w * .3) + 24), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((12, 12, w + 12, int(w * .3) + 12), fill=(40, 20, 20, 84)); paste(im, sh.filter(ImageFilter.GaussianBlur(5)), int(x * PX - w / 2) - 12, int(y * PX - w * .19) - 12)
+    paste(im, q, X, Y)
+def paste(im, q, x, y):
+    """alpha_composite that may hang over any edge."""
+    a, b = max(0, -x), max(0, -y)
+    if a < q.width and b < q.height and x < im.width and y < im.height: im.alpha_composite(q.crop((a, b, q.width, q.height)), (x + a, y + b))
+
+
 mid_now = [""]
 tree_at = [0]
 LEAVES = []  # an adventure place's own leaf colours
@@ -510,6 +524,7 @@ def build(mid, pats):
         tex = planks(H, W, region) if k == "plank" else ice(H, W) if k == "ice" else quilt(H, W, pats[src], k, region)
         if city and k in city["grade"]:  # this place's own colour of stone, grass...
             c, t, mul = city["grade"][k]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
+            if "cave" in city and k == "grass": lum = tex.mean(-1, keepdims=True); tex = tex * np.minimum(1, lum.mean() * 1.12 / np.maximum(lum, 1))  # pale stones in the grass would stand out like holes
         lum = tex.mean(-1); low = cityart.blur(lum, PX * 0.45); tex = tex * ((low.mean() + (low - low.mean()) * 0.3) / np.maximum(low, 1))[..., None]  # flatten broad light bands, keep colour
         if k == "cloud": cloudtex = tex
         wgt = np.asarray(Image.fromarray((stack[i] * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32)[..., None] / 255
@@ -527,10 +542,11 @@ def build(mid, pats):
     im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
     if city:
-        wood = np.pad(np.array([[k in TREE for k in q] for q in raw]), A, mode="edge"); deep = gaussian_filter(np.kron(ndi.binary_erosion(wood, np.ones((3, 3)), border_value=1).astype(np.float32), np.ones((8, 8), np.float32)), 5)
+        wood = np.pad(np.array([[k in TREE for k in q] for q in raw]), A, mode="edge"); deep = 0 * wood if city.get("cave", {}).get("trees") else gaussian_filter(np.kron(ndi.binary_erosion(wood, np.ones((3, 3)), border_value=1).astype(np.float32), np.ones((8, 8), np.float32)), 5)
         deep = np.asarray(Image.fromarray(deep).resize(im.size, Image.BILINEAR))[..., None] * .9; a = np.asarray(im).astype(np.float32); a[..., :3] = a[..., :3] * (1 - deep) + np.array((36, 66, 34), np.float32) * (.6 + a[..., :3].mean(-1, keepdims=True) / 320) * deep  # leaf shade under thick woods
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA"); im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), cloudtex if "cloud" in present else None)
         if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), turfed(H, W, pats, turf, region, city) if turf else None)
+        if city.get("cave", {}).get("decks"): im = __import__("advart_" + city["cave"]["decks"]).decks(im, raw, A, PX)
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}
@@ -715,9 +731,16 @@ def build(mid, pats):
             for tx in range(-A, tw + A):
                 k = wood.get((min(max(tx, 0), tw - 1), min(max(ty, 0), th - 1)))
                 if not k or (not edge(tx, ty) and wr.random() < .42): continue
+                up1 = city["cave"].get("decks") and 0 < ty <= th - 1 and (min(max(tx, 0), tw - 1), ty - 1) not in wood
+                if up1: continue  # the drop under a treetop deck stays open
                 j = .16 if edge(tx, ty) else .5; X, Y, s = tx + wr.uniform(-j, j), ty + wr.uniform(-j, j) * .7, wr.uniform(1.0, 1.22) if edge(tx, ty) else wr.uniform(1.15, 1.9)
                 for up in (1, 2):  # a crown never grows up over the path behind it, or Lee would stand on treetops
                     if ty - up >= 0 and any(0 <= tx + a < tw and 0 <= ty - up < th and (tx + a, ty - up) not in wood for a in (-1, 0, 1)): s = min(s, up + .02); Y = max(Y, ty - .02); break
+                if city["cave"].get("trees"):  # a place's own trees are taller than they're wide; where there's only room for a low one, it's a round bush
+                    own = city["cave"]["trees"]; pic = own[int(wr.integers(len(own)))]; s = wr.uniform(1.9, 2.3) if edge(tx, ty) else wr.uniform(2.2, 3.1)
+                    room = next((up for up in (1, 2, 3) if 0 <= ty - up < th and any(0 <= tx + a < tw and (tx + a, ty - up) not in wood for a in (-1, 0, 1))), 9); s = min(s, room + .05); wide = 0
+                    if s < 1.6: pic = pic.replace("tree:", "crown:").rstrip("b"); wide = 1.45
+                    ops.append(((Y + A + 1) * PX - 1, len(ops), lambda X=X, Y=Y, s=s, pic=pic, wide=wide: plant(im, pic, X + A + .5, Y + A + 1, s, not city["cave"].get("decks"), wide))); continue
                 ops.append(((Y + A + 1) * PX - 1, len(ops), lambda X=X, Y=Y, s=s, k=k: draw_small(im, k, (X + A + .5 - s / 2) * PX, (Y + A + 1 - s) * PX, s * PX, s * PX, region)))
     for tx, ty, k in trees:
         ops.append(((ty + A + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=k: draw_small(im, k, (tx + A) * PX, (ty + A) * PX, PX, PX, region)))

@@ -17,10 +17,14 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
 
   /** The way to a tile (or to a tile beside it), round walls, water and people, never across a door or a step that would set something off. */
   const route = (x, y, beside) => page.evaluate(([x, y, beside]) => {
-    const s = window.__lull.scene(), m = s.map, W = m.width, id = (a, b) => b * W + a, [fx, fy] = s.feetTile(), full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y))), w = s.where();
+    let [fx, fy] = window.__lull.scene().feetTile(); const s = window.__lull.scene(), m = s.map, W = m.width, id = (a, b) => b * W + a, full = new Set(s.shown.filter((q) => !q.a.pickup).map((q) => id(q.a.x, q.a.y))), w = s.where();
     const f = w.flags, all = (v) => (v === undefined ? [] : [v].flat()), on = (c) => !c || (all(c.flag).every((k) => f[k]) && !all(c.not).some((k) => f[k]) && Object.entries(c.atLeast ?? {}).every(([k, v]) => Number(f[k] ?? 0) >= v) && Object.entries(c.below ?? {}).every(([k, v]) => Number(f[k] ?? 0) < v));
     const goes = new Set(s.story.steps.filter((t) => t.map === w.map && on(t.when) && !JSON.stringify(t.do).startsWith('[{"set"')).map((t) => id(...t.at)));
     const ok = (a, b) => !m.solidAt(a, b) && !full.has(id(a, b)), goal = new Set((beside ? [[x, y + 1], [x - 1, y], [x + 1, y], [x, y - 1]].filter(([a, b]) => !goes.has(id(a, b))) : [[x, y]]).filter(([a, b]) => ok(a, b)).map(([a, b]) => id(a, b)));
+    if (full.has(id(fx, fy))) { // leaning on somebody: his feet count as on their tile, but he's really on the one next to it, and has to set off from there
+      const off = ([a, b]) => Math.hypot(s.player.x - (a * 16 + 2), s.player.y - (b * 16 - 2)), at = [[0, 1], [1, 0], [0, -1], [-1, 0]].map(([a, b]) => [fx + a, fy + b]).filter(([a, b]) => ok(a, b)).sort((a, b) => off(a) - off(b))[0];
+      if (at) [fx, fy] = at;
+    }
     const from = new Map([[id(fx, fy), -1]]), todo = [[fx, fy]];
     for (let i = 0; i < todo.length; i++) {
       const [a, b] = todo[i], me = id(a, b); if (goal.has(me)) { const path = []; for (let k = me; k !== -1; k = from.get(k)) path.unshift([k % W, (k / W) | 0]); return path; }

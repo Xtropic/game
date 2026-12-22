@@ -60,7 +60,7 @@
    ],
    "kith": true,
    "name": "Acorn looper",
-   "look": "gl-treeloper:#d08a3a",
+   "look": "branchcat",
    "skills": [
     "pounce",
     "c.swing"
@@ -78,7 +78,7 @@
    ],
    "kith": true,
    "name": "Acorn looper",
-   "look": "gl-treeloper:#d08a3a",
+   "look": "branchcat",
    "skills": [
     "pounce",
     "c.swing"

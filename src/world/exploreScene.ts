@@ -1561,7 +1561,7 @@ export class ExploreScene implements Scene, StoryHost {
     const who = [p, ...(boat ? [boat.sprite] : [])].map((o) => ({ o, x: o.x, y: o.y }));
     if (ride) for (const f of this.followers) f.sprite.visible = false; // squeezed in beside him
     if (fly) FUNNY.wind(); else if (how === "bounce") sfx.boing(); else if (how === "slide") sfx.slide(); else if (!ride) sfx.swing();
-    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : fly ? Math.max(0.9, far / 70) : how === "bounce" ? Math.max(0.65, far / 95) : how === "slide" ? Math.max(0.3, far / 135) : Math.max(0.35, far / 90), arc: ride || how === "slide" ? 0 : fly ? 16 : how === "bounce" ? 30 : 9, who, dx, dy, ride: !!ride, fly, done };
+    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : fly ? Math.max(0.9, far / 70) : how === "bounce" ? Math.max(0.65, far / 95) : how === "slide" ? Math.max(0.3, far / 135) : Math.max(0.35, far / 90), arc: ride || how === "slide" ? 0 : fly ? 16 + Math.max(0, far - 200) * 0.12 : how === "bounce" ? 30 : 9, who, dx, dy, ride: !!ride, fly, done };
   }
   /** Walking into something he can shove: after a moment's push it slides one tile, and Lee with it. */
   private shove(ax: number, ay: number, dt: number): void {
@@ -1629,11 +1629,15 @@ export class ExploreScene implements Scene, StoryHost {
   private glideOn(dt: number): void {
     const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride || g.even ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
     for (const w of g.who) { if ((w.o as Partial<Sprite>).destroyed) continue; w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
-    if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
+    if (g.fly) { this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + (g.dx < 0 ? -15 : 15); f.sprite.y = this.player.y + (isBeast(f.look) ? 6 : 0); } } // whoever is with him flies too, hanging on beside him
+    else if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
+    if (!g.ride) for (const o of [this.player.sprite, ...this.followers.map((f) => f.sprite)]) { // his shadow stays on the ground, small and faint, while he's up in the air
+      const sh = this.figs.get(o)?.view.children[0], up = g.t < g.dur ? Math.sin(k * Math.PI) : 0; if (sh) { sh.y = Math.min(32, g.arc + (g.fly ? 14 : 0)) * up; sh.alpha = 0.8 - 0.15 * up; }
+    }
     if (g.t < g.dur) return;
     this.glide = null; if (g.ride) { this.landed = [Math.sign(Math.round(g.dx / TILE)), Math.sign(Math.round(g.dy / TILE))]; for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; } }
     else if (this.landed) { const [lx, ly] = this.landed; this.landed = null; this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + lx * 15; f.sprite.y = this.player.y + (lx ? 2 : ly * 14); } } // off the boat: they land on the bank with him, not in the water
-    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); if (g.fly) this.beside(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
+    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); if (g.fly || g.arc === 30) this.beside(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
   }
 
   /** After a flight whoever is with Lee comes down next to him, on ground, not trailing back over the gap. */
