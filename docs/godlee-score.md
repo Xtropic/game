@@ -129,8 +129,8 @@ plays a God Lee track instead (`resolveTrack` in music.ts). The Lull keeps its o
   The place's own theme comes back while the result is on the screen.
 - **Voices.** The music drops about 8 decibels (dB) under a recorded voice and comes back a second or so after it stops,
   so it doesn't pump between one line and the next.
-- **The recruit fanfare** (`sfx.join`, about six seconds, the theme's opening in D) is only for someone joining, starting
-  the game and the very best training results. Everything smaller has a smaller sound.
+- **The recruit fanfare** (`sfx.join`, about six seconds, the theme's opening in D) is only for someone joining, a pact
+  sealed and the very best training results. Everything smaller has a smaller sound.
 
 ## Loudness
 
@@ -150,6 +150,13 @@ line. LUFS is the broadcast measure of loudness; nearer 0 is louder. Recorded vo
 `step` (feet, by what's underfoot), `bump` (moving in a menu or a choice, or can't), `choose`, `next`, `door`, `pickup` (something found
 or paid), `quest` (a goal done, a new idea), `level`, `hit`, `swing`, `miss`, `good`, `heal`, `win`, `lose`, `join`. A line of
 news on the screen picks its own through `newsSound` in music.ts.
+
+Every menu answers a press: `menuSound` in music.ts makes a small tok for moving or going back and a bell for choosing,
+unless the menu made a sound of its own, so a new menu only has to be named in `panelUp` (exploreScene.ts) or `menuUp` (main.ts).
+
+Big moments have one of their own, asked for by name with `sfx("...")` in a script: `star` (the falling star lands), `whoosh`
+(the Launcher, a geyser), `crack` (a grey needle breaks), `bong` (the great bell), `gong` (Daddy's slap), `kettle` (Nan's), `clear`
+(the Starwing's note). Long comic clips fade when someone speaks or the scene's music changes.
 
 ## How cues work
 
