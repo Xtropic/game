@@ -805,6 +805,7 @@ export class BasePanel {
         if (secret) y += this.text("Likely baby: ???  Something about these two feels special...", x + 10, y, fs - 2, "#e8c8ff", true, w - 20).height + 4; // a secret critter is possible: say nothing more (Mathew 21 Dec)
         else y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? ". NEW KIND!" : "."}${o.or.length ? ` Or: ${o.or.map(nm).join(", ")}.` : ""}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
         y += this.text(GODLEE ? "A baby's stars come from both parents, and the more they were trained, the more it can grow." : "A baby's stars come from both parents, so breed your best.", x + 10, y, fs - 3, "#9a8e78", false, w - 20).height + 6;
+        if (onM && this.focusSpan) this.focusSpan[1] = y - this.focusSpan[0]; // choosing a partner scrolls the likely baby into view too
       }
       const onB = this.sub === "part" && this.part === 4;
       this.hit(x, y, w, fs + 16, () => { this.sub = "part"; this.part = 4; this.breedNow(); }, onB);
