@@ -154,6 +154,30 @@
       "name": "Seaweed crisps",
       "heal": 0.25,
       "text": "Salty, green and very crunchy. Seaweed isn't really a plant like the ones on land. It has no roots: it just holds on."
+    },
+    "skyr": {
+      "who": "one",
+      "name": "Skyr and berries",
+      "heal": 0.35,
+      "text": "Thick, cold and a bit sour, with crowberries on top. The spoon stands up by itself."
+    },
+    "ashcake": {
+      "who": "one",
+      "name": "Mud-pot egg",
+      "heal": 0.25,
+      "text": "Boiled in a hot spring. The shell went grey, the inside didn't, and it only smells a little bit."
+    },
+    "aaruul": {
+      "who": "one",
+      "name": "Dried curds",
+      "heal": 0.25,
+      "text": "Milk curds, dried on the roof till they're as hard as pebbles. Suck, don't bite. They last all winter."
+    },
+    "milktea": {
+      "who": "one",
+      "name": "Salty milk tea",
+      "heal": 0.35,
+      "text": "Hot, milky and salty. The first sip is a surprise. The second is a hug."
     }
   }
 }

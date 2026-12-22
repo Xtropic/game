@@ -1438,6 +1438,74 @@
     "finesse": 1
    },
    "note": "It says: THE POST GETS THROUGH. Somebody has scratched underneath: BUT IT MIGHT BE DAMP."
+  },
+  "gl-olivine": {
+   "slot": "charm",
+   "name": "Green lava gem",
+   "mods": {
+    "finesse": 1,
+    "heart": 1
+   },
+   "note": "Olivine: green crystals that grew deep down in the melted rock, and rode up inside the lava."
+  },
+  "gl-pumice": {
+   "slot": "charm",
+   "name": "Floating stone",
+   "mods": {
+    "nerve": 2
+   },
+   "note": "Pumice is rock froth. It's so full of bubbles that it floats in the bath."
+  },
+  "gl-tafl": {
+   "slot": "charm",
+   "name": "The king from the longest game",
+   "mods": {
+    "wits": 1,
+    "heart": 1
+   },
+   "note": "He spent forty years trying to get to the edge of the board."
+  },
+  "gl-steamwatch": {
+   "slot": "charm",
+   "name": "Una's geyser watch",
+   "mods": {
+    "wits": 2
+   },
+   "note": "It has no numbers. It just says NOT YET, NOT YET, NOT YET, and RUN."
+  },
+  "gl-anklebone": {
+   "slot": "charm",
+   "name": "Lucky ankle bone",
+   "mods": {
+    "finesse": 1,
+    "nerve": 1
+   },
+   "note": "A sheep's ankle bone has four sides: horse, camel, sheep and goat. Horse is the lucky one."
+  },
+  "gl-khadag": {
+   "slot": "charm",
+   "name": "Blue silk scarf",
+   "mods": {
+    "presence": 1,
+    "heart": 1
+   },
+   "note": "Blue like the sky. You give it with both hands, to show you mean it."
+  },
+  "gl-horsehair": {
+   "slot": "charm",
+   "name": "Horsehair bow string",
+   "mods": {
+    "heart": 2
+   },
+   "note": "It sang to a yak once, and she listened."
+  },
+  "gl-postbell": {
+   "slot": "charm",
+   "name": "The post rider's spare bell",
+   "mods": {
+    "finesse": 2
+   },
+   "note": "Ting, ting, ting. It means: somebody's coming, and they're in a hurry. Put the kettle on."
   }
  }
 }

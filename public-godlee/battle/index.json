@@ -707,5 +707,15 @@
   "file": "th-limpet.webp",
   "rig": "person",
   "h": 54
+ },
+ "eg-una": {
+  "file": "eg-una.webp",
+  "rig": "person",
+  "h": 54
+ },
+ "fm-batu": {
+  "file": "fm-batu.webp",
+  "rig": "person",
+  "h": 54
  }
 }
