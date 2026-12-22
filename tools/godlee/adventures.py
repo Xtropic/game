@@ -19,6 +19,7 @@ HOW TO ADD AN ADVENTURE PLACE
          m = A.outside("gl-xx-tops", "The Tops", 48, 34, start=(3, 30), style="high")
      styles: beach lagoon meadow forest high snowhigh snow desert red (OUTDOORS below). It is always bright day, and every colour can be
      changed: face="c8785a" (the cliffs), turf="grass" (what is on top of them), grade={"grass": ((r, g, b), .5, 1.05)} (tint, how much, how bright),
+     m.look["turfgrade"] = [[r, g, b], .85, 1.0] (the same, for the clifftops),
      leaves="e88a3c d8502c f0b840" (the woods: autumn).
      meadow and forest start as solid trees and lagoon as solid sea: carve them just as a cave is carved, with c="," for grass or "%" for sand.
      high and snowhigh start as sky: put land on it and the cliffs fall away into cloud on every side, which is the view.

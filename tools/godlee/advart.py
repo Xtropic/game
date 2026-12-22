@@ -46,6 +46,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     """im: the quilted ground so far. art: face, top (colours of the walls), tall (how high they stand, in tiles), open (True
     outdoors: the rock's top stays in daylight), bed (colour of the floor the water covers), wet, ledges, decals."""
     th, tw = len(raw), len(raw[0]); a = np.asarray(litter(im, raw, A, PX, art)).astype(np.float32).copy(); H, W = a.shape[:2]; r = np.random.default_rng(8); turf = a.copy() if turf is None else turf
+    if art.get("turfgrade"): c, t, mul = art["turfgrade"]; turf = (turf * (1 - t) + np.array(c, np.float32) * turf.mean(-1, keepdims=True) / turf.mean() * t) * mul  # this place's own colour of clifftop
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx + .5) / PX - A, (yy + .5) / PX - A; wob = wobble(X, Y)
     def field(fn):  # how far inside a set of tiles each pixel is, with the same rounded, wandering edge as the game's own water
         g = np.array([[1. if fn(min(max(x, 0), tw - 1), min(max(y, 0), th - 1)) else 0. for x in range(-A - 1, tw + A + 1)] for y in range(-A - 1, th + A + 1)], np.float32)
