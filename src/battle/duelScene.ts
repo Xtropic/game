@@ -120,7 +120,7 @@ export class DuelScene implements Scene {
     this.phase = "over"; this.t = 0;
     this.log = o === "lost" ? `You go down. ${this.def.mustWin ? "Get up. Again." : "The crowd loses interest."}` : o === "yielded" ? F.lines.yield : F.lines.down;
     this.result = { text: o === "lost" ? this.def.lost : this.def.won, good: o !== "lost" };
-    if (o !== "lost") sfx.join();
+    if (o !== "lost") sfx.win(); else sfx.lose();
     this.drawHud();
   }
   private confirm(): void {
