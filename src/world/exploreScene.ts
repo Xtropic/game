@@ -903,7 +903,19 @@ export class ExploreScene implements Scene, StoryHost {
     this.refresh();
   }
 
-  battle(id: string, done: () => void): void { this.startBattle(id, done, BATTLES[id]?.practice ? done : undefined); }
+  battle(id: string, done: () => void): void {
+    if (this.flags[`beaten.${id}`]) { delete this.flags[`beaten.${id}`]; this.toast("Lee has already won this one."); setTimeout(done, 400); return; }
+    const purse = this.game.coin, practice = BATTLES[id]?.practice;
+    this.startBattle(id, () => { if (!practice) this.keepWin(id, this.game.coin - purse); done(); }, practice ? done : undefined);
+  }
+  /** A fight won part-way through a scene goes into the save from before the scene, so closing the game in the talk that
+   *  follows never means fighting it again: the scene plays from its start, and goes straight past the fight. */
+  private keepWin(id: string, coin: number): void {
+    const d = this.game.saves.read("auto"); if (!d) return;
+    const { version: _v, savedAt: _s, ...was } = d, kith = { ...was.kith };
+    for (const k of Object.keys(kith)) if (this.game.kith[k]) kith[k] = structuredClone(this.game.kith[k]);
+    this.game.saves.write("auto", { ...was, playSeconds: this.game.playSeconds, flags: { ...was.flags, [`beaten.${id}`]: true, [`won.${id}`]: true }, coin: was.coin + coin, party: { ...this.game.party }, kith });
+  }
   /** The Warden column reaches Thornwick: the alarm, then the battle. Waits for a quiet moment. */
   private raidNow(): void {
     if (!raidDue(this.flags) || this.map.file.id !== "thornwick") return;

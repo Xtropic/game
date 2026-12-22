@@ -70,12 +70,26 @@ export class SaveStore {
   /** A slot, or its spare copy if the slot itself is damaged. */
   read(slot: Slot): SaveData | null { return this.parse(this.kv.getItem(this.prefix + slot)) ?? this.parse(this.kv.getItem(`${this.prefix}${slot}.spare`)); }
 
-  /** New Game, or another save about to be loaded: the game being played steps aside into "old" or "last". */
+  /** What New Game (or a load) does with the game being played and the ones left before: where each goes, and any with no place left. */
+  private plan(): { put: [Slot, SaveData][]; lost?: SaveData } {
+    const d = this.read("auto"), left = (["old", "last"] as Slot[]).map((s) => this.read(s)).filter((x): x is SaveData => !!x);
+    if (!d || (left.length && d.playSeconds < 60)) return { put: [] }; // under a minute isn't worth keeping
+    // the same game further back is replaced; every other game keeps a place: the longest, the latest of the rest, then empty slots
+    const all = [d, ...left.filter((x) => !(x.flags.gid && x.flags.gid === d.flags.gid && x.playSeconds <= d.playSeconds))].sort((a, b) => b.playSeconds - a.playSeconds);
+    const [old, ...rest] = all, last = [...rest].sort((a, b) => b.savedAt.localeCompare(a.savedAt))[0], more = rest.filter((x) => x !== last);
+    const free = (["1", "2", "3"] as Slot[]).filter((s) => !this.read(s)), put: [Slot, SaveData][] = [];
+    if (more[0] && free[0]) put.push([free[0], more[0]]);
+    if (last) put.push(["last", last]);
+    put.push(["old", old]);
+    return { put, lost: free[0] ? undefined : more[0] };
+  }
+  /** A game that New Game or a load would lose, because every place is taken: say so first. */
+  get wouldLose(): SaveData | undefined { return this.plan().lost; }
+  /** New Game, or another save about to be loaded: the game being played steps aside. */
   shelve(): void {
-    const d = this.read("auto"), o = this.read("old"), at = (x: SaveData) => new Date(x.savedAt || Date.now());
-    if (d && (!o || d.playSeconds >= o.playSeconds)) { if (o) this.write("last", o, at(o)); this.write("old", d, at(d)); }
-    else if (d && (d.playSeconds >= 60 || !this.read("last"))) this.write("last", d, at(d)); // under a minute isn't worth losing another for
-    if (!this.failed || !d) this.remove("auto");
+    let kept = true;
+    for (const [slot, x] of this.plan().put) { this.write(slot, x, new Date(x.savedAt || Date.now())); kept &&= !this.failed; }
+    if (kept) this.remove("auto");
   }
 
   list(): SaveSummary[] {
