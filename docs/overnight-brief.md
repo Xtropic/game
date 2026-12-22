@@ -32,7 +32,8 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
   repeatable townspeople for NPCs with slight changes depending on where they're from." So: no new paintings of people. Recruits
   use figures already painted. Townspeople are generic and may repeat across the game, with clothes and colours changed a little
   for their land (`FOLK` in the city kit does this); just don't stand two the same side by side. New creatures and guardians may
-  still be asked for in `docs/pictures-wanted-<place>.md`. Auditors: repeated townspeople are not a fault.
+  still be asked for in `docs/pictures-wanted-<place>.md`. Townspeople need no portrait beside what they say ("NPCs don't need
+  profile picture"); only main characters and recruits have one. Auditors: repeated townspeople are not a fault.
 - No white patches or halos on any picture. A named story character or recruit keeps one face everywhere. No two houses alike side by side.
 - Lands, places, people and enemies each have their own music (`docs/godlee-score.md`).
 
