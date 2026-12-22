@@ -103,5 +103,90 @@
   "name": "Root loper",
   "look": "gl-treeloper",
   "family": "treeloper"
+ },
+ "saltwarden": {
+  "name": "Boot crab",
+  "look": "gl-bootcrab",
+  "family": "brineback"
+ },
+ "courier-mistwing": {
+  "name": "Bossy parrot",
+  "look": "gl-bossparrot",
+  "family": "mistwing"
+ },
+ "canal-wadeskin": {
+  "name": "Coral newt",
+  "look": "gl-coralnewt",
+  "family": "wadeskin"
+ },
+ "veil-mistwing": {
+  "name": "Hushwing",
+  "look": "canopy-glider:#8f7fd0",
+  "family": "mistwing"
+ },
+ "ice-gloamer": {
+  "name": "Frostmoth",
+  "look": "bd-frostmoth",
+  "family": "gloamer"
+ },
+ "siege-delver": {
+  "name": "Rime beetle",
+  "look": "bd-rimebeetle",
+  "family": "delver"
+ },
+ "drove-cat": {
+  "name": "Mossroller",
+  "look": "bd-mossroller",
+  "family": "reedcat"
+ },
+ "dock-brineback": {
+  "name": "Lamp crab",
+  "look": "gl-lampcrab",
+  "family": "brineback"
+ },
+ "cloud-bellower": {
+  "name": "Humling",
+  "look": "gl-bellower:#9fb4d8",
+  "family": "bellower"
+ },
+ "mine-gloamer": {
+  "name": "Lantern moth",
+  "look": "gl-lampmoth",
+  "family": "gloamer"
+ },
+ "coin-delver": {
+  "name": "Mirrorback",
+  "look": "mm-mirrorback",
+  "family": "delver"
+ },
+ "crystal-brineback": {
+  "name": "Crystal crab",
+  "look": "gl-crystalcrab",
+  "family": "brineback"
+ },
+ "ember-gloamer": {
+  "name": "Ember moth",
+  "look": "gl-gloamer:#ffa03c",
+  "family": "gloamer"
+ },
+ "candle-hearthling": {
+  "name": "Candle pup",
+  "look": "gl-hearthling:#ffc070",
+  "family": "hearthling"
+ },
+ "lantern-cat": {
+  "name": "Glint cat",
+  "look": "mm-glintcat",
+  "family": "reedcat"
+ },
+ "orchard-ringtail": {
+  "name": "Whisperling",
+  "look": "gl-treeloper:#d8703a",
+  "family": "treeloper"
+ },
+ "garden-glow": {
+  "name": "Lantern moth",
+  "look": "gl-gloamer:#c890f0",
+  "family": "gloamer"
  }
 }

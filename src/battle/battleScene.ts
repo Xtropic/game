@@ -5,6 +5,7 @@ import { GODLEE, PARTNER } from "../edition/edition";
 import { CAP, drawCap, type Cap } from "../edition/caps";
 import { keyFor, padState } from "../core/input";
 import { device } from "../core/device";
+import { readable, safe, sofa } from "../ui/safe";
 import type { Loadout } from "../gear/weapons";
 import { foeTheme, sfx } from "../audio/music";
 import { keys as padKeys, openGuide, teach } from "../guide/guideScene";
@@ -99,6 +100,8 @@ export class BattleScene implements Scene {
   private partyText: Text[] = [];
   private hint = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 14, fill: "#9a8e78" } });
   private hudRect = { x: 0, y: 0, w: 0, h: 0 };
+  /** How far the fight's words stay in from the sides and the bottom: clear of a TV's cut-off edges on the sofa. */
+  private inset = { x: 20, y: 0 };
   private narrow = false;
   private barW = 110;
   /** Touch screens: commands are framed buttons big enough for a thumb, and there are buttons for what keys do. */
@@ -153,6 +156,8 @@ export class BattleScene implements Scene {
   resize(w: number, h: number): void {
     this.touchHud = device.touch;
     let hudH = this.touchHud && w > h ? Math.round(Math.max(124, Math.min(170, h * 0.3))) : Math.round(Math.max(150, Math.min(210, h * 0.27)));
+    this.inset = sofa() && !this.touchHud ? safe(w, h) : { x: 20, y: 0 };
+    if (this.inset.y) hudH += 24; // room for the same rows above the edge
     const ah = h - hudH;
     this.sw = Math.min(w, (ah * 16) / 9); this.sh = (this.sw * 9) / 16;
     this.sx = Math.round((w - this.sw) / 2); this.sy = Math.round(Math.max(0, (ah - this.sh) / 2));
@@ -182,13 +187,13 @@ export class BattleScene implements Scene {
     const narrow = w < 720;
     this.narrow = narrow;
     const col1 = Math.max(220, Math.min(340, w * 0.34)), col3 = Math.max(170, Math.min(280, w * 0.3));
-    this.cmdTitle.x = x + 20; this.cmdTitle.y = y + 12;
-    this.cmdNote.x = x + 20; this.cmdNote.y = y + h - (narrow ? 58 : 28); this.cmdNote.style.wordWrap = true; this.cmdNote.style.wordWrapWidth = narrow ? w - 40 : col1 + 260;
+    this.cmdTitle.x = x + this.inset.x; this.cmdTitle.y = y + 12;
+    this.cmdNote.x = x + this.inset.x; this.cmdNote.y = y + h - (narrow ? 58 : 28) - Math.max(0, this.inset.y - 8); this.cmdNote.style.wordWrap = true; this.cmdNote.style.wordWrapWidth = narrow ? w - 40 : col1 + 260;
     this.logText.visible = !narrow;
     this.logText.x = x + col1 + 24; this.logText.y = y + 14; this.logText.style.wordWrapWidth = Math.max(120, w - col1 - col3 - 60);
-    this.party.x = narrow ? x + Math.round(w * 0.5) : x + w - col3 - 20; this.party.y = y + (narrow ? 44 : 14);
+    this.party.x = narrow ? x + Math.round(w * 0.5) : x + w - col3 - this.inset.x; this.party.y = y + (narrow ? 44 : 14);
     this.barW = narrow ? Math.max(50, Math.min(110, w * 0.5 - 100)) : 110;
-    this.hint.x = x + w - 20; this.hint.y = y + h - 24; this.hint.anchor.set(1, 0);
+    this.hint.style.fontSize = readable(14); this.cmdNote.style.fontSize = readable(this.cmdNote.style.fontSize as number); this.hint.x = x + w - this.inset.x; this.hint.y = y + h - 24 - Math.max(0, this.inset.y - 4); this.hint.anchor.set(1, 0);
     this.partyAt = null;
     if (this.touchHud) {
       this.logText.visible = false;
@@ -788,7 +793,8 @@ export class BattleScene implements Scene {
   update(dt: number): void {
     const inp = this.game.input;
     if (!this.qte && this.teachNow()) return;
-    if (inp.wasPressed("guide") && !this.qte) { openGuide(this.game, "battles"); return; }
+    if (GODLEE && this.inset.x !== (sofa() && !this.touchHud ? safe(this.game.width, this.game.height).x : 20)) this.resize(this.game.width, this.game.height); // a pad has just been picked up
+    if ((inp.wasPressed("guide") || (GODLEE && inp.wasPressed("menu"))) && !this.qte) { openGuide(this.game, "battles"); return; }
     this.dt = dt; this.time += dt;
     if (inp.wasPressed("timing")) this.toggleAuto();
     if (inp.wasPressed("auto") || inp.wasPressed("notes")) this.toggleAutoBattle(); // View or LB on a pad
@@ -965,14 +971,14 @@ export class BattleScene implements Scene {
       const ap = (sk as { apply?: string }).apply, stc = s.spark && ap ? STATE_LOOK[ap]?.col : undefined;
       t.text = `${on ? "▸ " : "   "}${sk.name}${sk.kind === "craft" ? ` ×${s.pack[ks[i]] ?? 0}` : ""}`; t.style.fill = big ? "#ffd890" : this.isCmd(ks[i]) ? (on ? "#bfe0ff" : "#9ab8d0") : stc ? (on ? "#ffffff" : stc) : on ? "#ffe39a" : "#cfc3aa";
       const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), col = Math.floor(i / per);
-      t.x = x + 20 + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
+      t.x = x + this.inset.x + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
     this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : this.def.noRout ? "Tap to leave the ring" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : this.def.noRout ? `Press ${keyFor("confirm")} to leave the ring` : `Press ${keyFor("confirm")} to try again${this.easier() ? `, or ${keyFor("cancel")} to try with gentler fights (Story)` : ""}`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
     if (!this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it
-      const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), right = x + 20 + Math.ceil(ks.length / per) * 180, col3 = Math.max(170, Math.min(280, this.hudRect.w * 0.3)), end = x + this.hudRect.w - col3 - 36;
+      const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), right = x + this.inset.x + Math.ceil(ks.length / per) * 180, col3 = Math.max(170, Math.min(280, this.hudRect.w * 0.3)), end = x + this.hudRect.w - col3 - this.inset.x - 16;
       const lx = Math.max(x + Math.max(220, Math.min(340, this.hudRect.w * 0.34)) + 24, right + 8);
       this.logText.x = lx; this.logText.style.wordWrapWidth = Math.max(0, end - lx); this.logText.visible = end - lx >= 140;
     }
@@ -1007,7 +1013,7 @@ export class BattleScene implements Scene {
     const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     if (!GODLEE || this.teamOn()) p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0 && (!GODLEE || this.teamOn())) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
     this.hint.visible = !this.touchHud;
-    this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor("guide")}: guide`}`;
+    this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor(GODLEE && padState.used ? "menu" : "guide")}: guide`}`;
   }
 
   private hpText: Text[] = [];

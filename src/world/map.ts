@@ -1,5 +1,21 @@
 // Map data: authored as rows of characters with a legend, so maps are readable and diffable as text.
+import type { Aim, MapBeam, MapLight, MapState } from "./adventure";
+import type { Cond } from "../story/story";
+import type { MapWind } from "./wind";
+
 export const TILE = 16; // pixels per tile in the 320 x 180 world
+export const BOX = { w: 10, h: 6, ox: 1, oy: 11 }; // player's collision box at the feet, relative to the sprite's top-left
+
+/** Whether anyone (at tile x, y) stops the player's feet moving from one spot to another. Notes on the ground don't, nor
+ *  does anyone he is already standing in: without that, arriving on top of somebody would trap him for good. */
+export function blockedBy(people: { x: number; y: number; pickup?: boolean; push?: unknown; flee?: unknown }[], x: number, y: number, fromX: number, fromY: number): boolean {
+  return people.some((a) => {
+    if (a.pickup || a.flee) return false;
+    if (a.push) return x < a.x * TILE + 14 && x + BOX.w > a.x * TILE + 2 && y < a.y * TILE + 13 && y + BOX.h > a.y * TILE + 3; // a crate fills its tile, so he can't brush past it
+    const ax = a.x * TILE + 2 + BOX.ox, ay = a.y * TILE - 2 + BOX.oy, on = (px: number, py: number): boolean => px < ax + BOX.w && px + BOX.w > ax && py < ay + BOX.h && py + BOX.h > ay;
+    return on(x, y) && !on(fromX, fromY);
+  });
+}
 
 export type TileKind =
   | "grass" | "path" | "flag" | "wall" | "roof" | "water" | "tree" | "fence" | "door" | "flowers" | "cliff"
@@ -12,6 +28,8 @@ export type TileKind =
   // Act I: the Commons camp, Millbridge, the Sallow hatchery and the waystation
   | "tent" | "campfire" | "stall" | "canal" | "bridge" | "well" | "hay" | "fire" | "crate"
   // the world map of Ostrel: one tile is a stretch of country
+  // the ice caves: Lee slides across it until something stops him (src/world/adventure.ts slideTo)
+  | "ice"
   | "sea" | "shoal" | "plains" | "meadow" | "hills" | "mount" | "snow" | "pines" | "forest" | "cloudwood" | "terraces" | "marsh"
   | "reeds" | "steppe" | "sand" | "saltpan" | "river" | "road" | "pass" | "spire" | "ashrock" | "orchard" | "townground";
 
@@ -31,6 +49,8 @@ export interface MapFile {
   music?: string;
   /** A town, inn or camp where the party can rest and heal fully. */
   rest?: boolean;
+  /** A ship that leans: the flag that says how (0 left, 1 level, 2 right). The whole picture tips a little with her. */
+  leans?: string;
   legend: Record<string, TileKind>;
   rows: string[];
   entities: MapEntity[];
@@ -40,6 +60,8 @@ export interface MapFile {
   regions?: { legend: Record<string, string>; rows: string[] };
   places?: Place[];
   ways?: Way[];
+  /** An adventure place (src/world/adventure.ts): tiles that change, lamps, how dark it is and how far Lee's own lamp reaches, and what he's trying to do here. */
+  states?: MapState[]; beams?: MapBeam[]; /** hot water: it steams; and where geysers blow */ warm?: boolean; vents?: [number, number][]; winds?: MapWind[]; /** slippery ground (ice, wet leaves): Lee goes on sliding until something stops him or it ends */ slippery?: [number, number, number, number][]; lights?: MapLight[]; dark?: { alpha: number; lamp: number }; aims?: Aim[]; /** northern lights over this map while this holds */ aurora?: Cond; /** how much more than usual to show at once, for a sight too big for the screen */ wide?: number; /** how many tiles further up the camera looks, for a sight that stands above him */ lift?: number; /** flags cleared each time Lee comes in (fallen planks) */ resets?: string[];
 }
 
 export const TILE_DEFS: Record<TileKind, TileDef> = {
@@ -96,6 +118,7 @@ export const TILE_DEFS: Record<TileKind, TileDef> = {
   hills: { kind: "hills", solid: false },
   mount: { kind: "mount", solid: true },
   snow: { kind: "snow", solid: false },
+  ice: { kind: "ice", solid: false },
   pines: { kind: "pines", solid: false },
   forest: { kind: "forest", solid: false },
   cloudwood: { kind: "cloudwood", solid: false },
@@ -121,6 +144,7 @@ export class WorldMap {
   readonly width: number;
   readonly height: number;
   private kinds: TileKind[];
+  private base: TileKind[];
   /** Solid kinds the story has opened (the lower gate, once the night run starts). */
   readonly open = new Set<TileKind>();
   /** Extra solid tiles decided by the story (shut ways on the world map). */
@@ -133,6 +157,7 @@ export class WorldMap {
     this.height = file.rows.length;
     this.width = file.rows[0].length;
     this.kinds = file.rows.flatMap((r) => [...r].map((ch) => file.legend[ch]));
+    this.base = this.kinds;
     if (file.regions) this.regionIds = file.regions.rows.flatMap((r) => [...r].map((ch) => file.regions!.legend[ch] ?? null));
   }
 
@@ -147,6 +172,15 @@ export class WorldMap {
   kindAt(tx: number, ty: number): TileKind | null {
     if (tx < 0 || ty < 0 || tx >= this.width || ty >= this.height) return null;
     return this.kinds[ty * this.width + tx];
+  }
+
+  /** What a tile is before anything changes it. */
+  baseAt(tx: number, ty: number): TileKind | null { return tx < 0 || ty < 0 || tx >= this.width || ty >= this.height ? null : this.base[ty * this.width + tx]; }
+  /** Lays an adventure place's changes over the map as drawn: later ones win. */
+  apply(on: MapState[]): void {
+    if (!on.length) { this.kinds = this.base; return; }
+    this.kinds = [...this.base];
+    for (const s of on) for (const [x0, y0, x1, y1] of s.at) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) this.kinds[y * this.width + x] = s.kind;
   }
 
   /** Off-map counts as solid so nothing can walk out of the world. */

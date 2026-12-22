@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-sunmarch-rose",
+ "name": "The Rosewater House",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "########",
+  "#cc_kkk#",
+  "#______#",
+  "#_mm_mm#",
+  "#______#",
+  "#x_____#",
+  "#______#",
+  "####e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 6
+  }
+ ]
+}

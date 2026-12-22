@@ -1,0 +1,73 @@
+{
+ "id": "gl-adv-countess-captain-late",
+ "name": "Captain Clamp",
+ "backdrop": "lagoon",
+ "intro": [
+  "Captain Clamp! He thinks you're pirates, and he is NOT giving up the ship.",
+  "Hot stove, wet floor. What does cold do to something that's hot?"
+ ],
+ "won": "The Captain sits down with a clang",
+ "lost": "OFF MY SHIP!",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    188,
+    106
+   ],
+   "kith": true,
+   "name": "Captain Clamp",
+   "look": "gl-captaincrab",
+   "skills": [
+    "c.pinch",
+    "c.sizzle"
+   ],
+   "hp": 430,
+   "level": 15
+  }
+ ],
+ "boss": true
+}

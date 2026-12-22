@@ -1,0 +1,113 @@
+{
+ "id": "gl-wild-eg-steamrift",
+ "name": "Wild critters: sootwings and a cinder pup",
+ "backdrop": "fire",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Sootwing",
+   "look": "gl-sootwing",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 62,
+   "kith": true,
+   "level": 12,
+   "species": "sootwing",
+   "temperament": "bold"
+  },
+  {
+   "id": "w2",
+   "name": "Cinder pup",
+   "look": "gl-hearthling",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.sizzle"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 62,
+   "kith": true,
+   "level": 12,
+   "species": "cinder-hearthling",
+   "temperament": "stubborn"
+  },
+  {
+   "id": "w3",
+   "name": "Sootwing",
+   "look": "gl-sootwing",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 62,
+   "kith": true,
+   "level": 12,
+   "species": "sootwing",
+   "temperament": "bold"
+  }
+ ]
+}

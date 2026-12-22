@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-higglebridge-cheese",
+ "name": "The Whiffy Cellar",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#xk_kx#",
+  "#_____#",
+  "#x___x#",
+  "#_____#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 5
+  }
+ ]
+}

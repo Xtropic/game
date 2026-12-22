@@ -47,6 +47,8 @@ SPOTS = [
     ("gl-frostmoor", "snow", 15, ["snow-strider", "fog-reedcat"], "gl-spar6"), ("gl-frozenlake", "snow", 15, ["plateau-ironback", "cliff-bellower"], "gl-spar6"),
     ("gl-underroot", "forest", 17, ["dusk-gloamer", "spire-loper"], "gl-spar6"),
 ]
+PIN = {}  # map: (x, y), where a town wants its rustling spot to be
+PLACED = PIN  # the volcano's name for the same thing
 FOE_AT = [[168, 96], [196, 120], [224, 102]]
 
 # The Critter League: five rings, one rank each. A critter enters the ring of the rank just above its own.
@@ -139,7 +141,18 @@ def spot_on(map_id, taken, which, open_around=7, extra=()):
              and sum(kind_s(x + dx, y + dy) in walk for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= open_around
              and all(abs(x - tx) + abs(y - ty) > 2 for tx, ty in taken)]
     if not found: return None
-    return found[(len(found) * (2 * which + 1)) // 4 % len(found)]
+    first = (len(found) * (2 * which + 1)) // 4 % len(found)
+    def parts(full):  # how many separate pieces the open ground falls into round everybody standing on it
+        free, k = seen - full, 0
+        while free:
+            todo, k = [free.pop()], k + 1
+            while todo:
+                x, y = todo.pop()
+                for t in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if t in free: free.remove(t); todo.append(t)
+        return k
+    was = parts(set(taken)); blocks = lambda t: parts({*taken, t}) > was  # a critter there would shut something off (the mouth of an alley, say)
+    return next((t for t in found[first:] + found[:first] if not blocks(t)), found[first])
 
 
 def add(G):
@@ -149,7 +162,7 @@ def add(G):
     for i, (m, backdrop, level, kinds, kit) in enumerate(SPOTS):
         if not os.path.exists(os.path.join(MAPS, f"{m}.json")): continue
         taken = [(a["x"], a["y"]) for a in actors if a["map"] == m]
-        at = {"gl-puddlebrook": (18, 7)}.get(m) or spot_on(m, taken, i % 2)  # Lee's first catch: open grass, not behind the cottage roof (critter audit 14)
+        at = PIN.get(m) or spot_on(m, taken, i % 2)
         if not at: continue
         allies = [dict(u) for u in battles[kit]["units"] if u["side"] == "ally" and u["id"] in ("rhea", "ash")]
         for u in allies:

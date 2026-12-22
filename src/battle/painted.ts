@@ -4,6 +4,7 @@
 // tail and scissors its legs when it runs. Listed in public/battle/index.json as
 //   { "rhea": { "file": "rhea.png", "rig": "person", "h": 51 } }
 // where h is the height in stage units. A look with no painting falls back to the drawn figure.
+import { Image, fetch } from "../core/files";
 import type { Pose } from "./art";
 import { drawPuppet, puppetGait, puppetOf } from "./puppet";
 

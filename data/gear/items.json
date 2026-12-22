@@ -11,7 +11,7 @@
       "name": "Honey salve",
       "heal": 0.55,
       "who": "one",
-      "text": "Thick and golden. Keeps a deep wound clean while it closes."
+      "text": "Heals one person. Thick and golden. Keeps a deep wound clean while it closes."
     },
     "willowbark": {
       "name": "Willowbark tea",
@@ -88,6 +88,96 @@
       "who": "one",
       "battle": true,
       "text": "Mrs Haddock's. It's been in her boot all week. Thrown in a fight."
+    },
+    "momo": {
+      "who": "one",
+      "name": "Steamed momo",
+      "heal": 0.35,
+      "text": "A fat little dumpling, pinched shut in eighteen pleats. Somebody counted."
+    },
+    "buttertea": {
+      "who": "one",
+      "name": "Butter tea",
+      "heal": 0.3,
+      "text": "Tea, salt and yak butter. It tastes like soup in disguise, and warms you right down to your socks."
+    },
+    "pasty": {
+      "who": "one",
+      "name": "Yard pasty",
+      "heal": 0.4,
+      "text": "A meal with a pie round it. The thick crust is a handle, for people with sooty fingers."
+    },
+    "gingerbrew": {
+      "who": "one",
+      "name": "Hot ginger brew",
+      "heal": 0.3,
+      "text": "It fizzes, it steams, and it goes right up your nose."
+    },
+    "dates": {
+      "who": "one",
+      "name": "Stuffed dates",
+      "heal": 0.35,
+      "text": "Sweet, sticky, and with a walnut hidden in the middle, like a present."
+    },
+    "sherbet": {
+      "who": "one",
+      "name": "Rose sherbet",
+      "heal": 0.3,
+      "text": "Cold water, sugar and rose petals. The word sherbet comes from the old desert word for a drink."
+    },
+    "pebblebread": {
+      "who": "one",
+      "name": "Pebble bread",
+      "heal": 0.45,
+      "text": "Baked on a bed of hot little stones, so it's all bumps. Check for pebbles before you bite."
+    },
+    "pumpkinpie": {
+      "who": "one",
+      "name": "Pumpkin pie",
+      "heal": 0.4,
+      "text": "Still warm. A pumpkin has seeds inside, so really it's a fruit. So this is a fruit pie. So it's healthy."
+    },
+    "picklejar": {
+      "who": "one",
+      "name": "Jar of pickles",
+      "heal": 0.25,
+      "text": "Vinegar is too sour for the germs that make food go bad, so pickles keep for months. Eating one makes your ears wiggle."
+    },
+    "chowder": {
+      "who": "one",
+      "name": "Bucket of chowder",
+      "heal": 0.45,
+      "text": "Potatoes, cream and whatever the sea was giving away today. Comes with a spoon the size of an oar."
+    },
+    "seacrisps": {
+      "who": "one",
+      "name": "Seaweed crisps",
+      "heal": 0.25,
+      "text": "Salty, green and very crunchy. Seaweed isn't really a plant like the ones on land. It has no roots: it just holds on."
+    },
+    "skyr": {
+      "who": "one",
+      "name": "Skyr and berries",
+      "heal": 0.35,
+      "text": "Thick, cold and a bit sour, with crowberries on top. The spoon stands up by itself."
+    },
+    "ashcake": {
+      "who": "one",
+      "name": "Mud-pot egg",
+      "heal": 0.25,
+      "text": "Boiled in a hot spring. The shell went grey, the inside didn't, and it only smells a little bit."
+    },
+    "aaruul": {
+      "who": "one",
+      "name": "Dried curds",
+      "heal": 0.25,
+      "text": "Milk curds, dried on the roof till they're as hard as pebbles. Suck, don't bite. They last all winter."
+    },
+    "milktea": {
+      "who": "one",
+      "name": "Salty milk tea",
+      "heal": 0.35,
+      "text": "Hot, milky and salty. The first sip is a surprise. The second is a hug."
     }
   }
 }

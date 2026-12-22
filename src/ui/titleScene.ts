@@ -1,4 +1,3 @@
-import { storageOk } from "../core/save";
 // God Lee's title screen: the painted village behind, Lee and Charlee, the name in gold, and Continue / New Game.
 // New Game over an old save asks first. Automated tests skip it (navigator.webdriver) unless the URL has ?title.
 import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
@@ -123,8 +122,8 @@ export class TitleScene implements Scene {
     this.hint.text = this.picking
       ? `How hard should the fights be?${"\n".repeat(9)}You can change this any time: Menu > Settings > Difficulty.\n${ok}: choose     ${back}: go back`
       : this.confirming
-      ? `Start a brand new game?\nYour saved game will be replaced.\n\n${ok}: yes, start again     ${back}: no, go back`
-      : `${ok} to choose${storageOk ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
+      ? `Start a brand new game?\nYour old game is kept: find it in Menu > Save.\n\n${ok}: yes, start again     ${back}: no, go back`
+      : `${ok} to choose${this.game.saves.kept ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
     this.hint.scale.set(s);
     this.hint.x = W * 0.07; this.hint.y = this.confirming || this.picking ? H * 0.48 : H * 0.48 + this.options.length * 64 * s + 16;
   }

@@ -1,0 +1,102 @@
+{
+ "id": "gl-adv-gurgle-suds",
+ "name": "The soapy crabs",
+ "backdrop": "scree",
+ "intro": [
+  "These crabs have been in the soap. They slide into you, splash you, and blow suds in your eyes.",
+  "Slippery, wet and soapy: perfect for the Zap glove."
+ ],
+ "won": "The crabs slide away, squeaking",
+ "lost": "Slipped on the soap",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Soapy crab",
+   "look": "gg-soapcrab",
+   "skills": [
+    "c.bramble",
+    "c.splash"
+   ],
+   "hp": 22,
+   "level": 2
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Soapy crab",
+   "look": "gg-soapcrab",
+   "skills": [
+    "c.bramble",
+    "nip"
+   ],
+   "hp": 22,
+   "level": 2
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Very clean crab",
+   "look": "gg-soapcrab",
+   "skills": [
+    "c.splash",
+    "c.glim"
+   ],
+   "hp": 28,
+   "level": 2
+  }
+ ]
+}
