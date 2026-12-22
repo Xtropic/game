@@ -269,7 +269,12 @@ class City:
             onward = [sett(**{q(k + 1): True}), toast(nxt)]
             if last and st.get("who") == giver: onward = [sett(**{q(k + 1): True})] + finish  # the giver is right here: no need to ask twice
             for j, p in enumerate(parts):
-                mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, [toast(f"That's one. {st['todo']}")])] if len(parts) > 1 else onward
+                def todo_left(j, i=0, names=()):  # says who, or what, is still to be found
+                    if i == len(parts): return [toast("Good! Still to go: " + " and ".join(names) + ".")]
+                    if i == j: return todo_left(j, i + 1, names)
+                    p2 = parts[i]; nm = p2.get("name") or next(b["name"] for b in C.actors if b["id"] == f"{C.pid}-{p2['who']}").split(",")[0]
+                    return [iff({"flag": f"{q(k)}.{i}"}, todo_left(j, i + 1, names), todo_left(j, i + 1, (*names, nm)))]
+                mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, todo_left(j))] if len(parts) > 1 else onward
                 stop = [q(k + 1)] + ([f"{q(k)}.{j}"] if len(parts) > 1 else [])
                 if "who" in p:
                     b = next(b for b in C.actors if b["id"] == f"{C.pid}-{p['who']}")

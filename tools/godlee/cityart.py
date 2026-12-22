@@ -56,6 +56,9 @@ def cut(spec):
     if "wall" in o: rgb = np.where(top & (name.startswith("cloudspire/cut_h") or name == "init/init_wide"), rgb, rgb * (1 - pale) + rgb * _hex(o["wall"]) / 235 * pale)
     if "slate" in o: r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; k = np.clip((sat - .45) / .15, 0, 1) * (r - b > 60) * ((np.arange(h) < h * .60)[:, None] | (r > 200) & (np.arange(h) < h * .82)[:, None]); k = ndi.gaussian_filter(k.astype(np.float32), .8)[..., None]; rgb = rgb * (1 - k) + rgb.max(-1, keepdims=True) * _hex(o["slate"]) / 200 * k  # orange roof tiles become slates of this colour
     if "roof" in o: k = np.clip((.46 - np.arange(h) / h) / .20, 0, 1)[:, None, None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k  # fades out down the eaves: a hard edge would show as a line
+    if "snow" in o:  # winter: the grass and flowers round its foot are under snow
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; k = ((g > b * 1.18) & (g > r * .93) & (sat > .22) & ((np.arange(h) > h * .62)[:, None])).astype(np.float32); k = np.clip(ndi.gaussian_filter(ndi.binary_dilation(k > 0, iterations=3).astype(np.float32), 1.5), 0, 1)[..., None]
+        v = 205 + 45 * np.clip(rgb.mean(-1, keepdims=True) / 150, 0, 1); rgb = rgb * (1 - k) + v * np.array([.96, .98, 1.0]) * k
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
     return ImageOps.mirror(im) if o.get("flip") else im
@@ -811,7 +814,7 @@ def people(figs, name="folk", tall=None):
     """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
     and lists them in public-godlee/painted/index.json (and their legs in rig.json).
     figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
-    drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, boots=(colour, where they start), battle=a recruit, who
     keeps a picture of their own for the join card and the battle line)}.
     new=True: dressed by dress() instead, which finds their skin by their own face and has hats, hair colours and beards.
     tall: nobody's picture is taller than this (a grown-up is about 220 pixels high on a television)."""
@@ -835,7 +838,10 @@ def people(figs, name="folk", tall=None):
             a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
             if o.get("tint"):  # grey clothes have no colour to turn: dye them
                 g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
+            if o.get("boots"):  # warm felt boots over bare legs and sandals: (rrggbb, how far down they start)
+                y = int(a.shape[0] * o["boots"][1]); q = a[y:, :, :3]; l = q.mean(-1, keepdims=True); a[y:, :, :3] = np.where(l < 58, q, np.clip(_hex(o["boots"][0]) * np.clip(.62 + l / 480, .7, 1.15), 0, 255))
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
+            if o.get("flip") and not legs: im = ImageOps.mirror(im)  # an animal, facing the other way
         if "h" in o: entry["h"] = o["h"]
         if o.get("still"): entry["still"] = True
         if o.get("battle"):  # a recruit fights in the same clothes
