@@ -33,7 +33,45 @@ def build(C):
     C.hat("ch-funnel", "A copper funnel with a chin strap", "Clanghammer, Pipe Alley, at the end of a dead end")
     C.hat("ch-hardhat", "A hard hat made for a hen", "Clanghammer, eleven lunches")
     yards(C); market(C); terraces(C); old(C)
-    ways(C); lowerworks(C); quests(C); signs(C)
+    ways(C); lowerworks(C); quests(C); signs(C); thread(C)
+
+
+# what people have seen of the grey ships, as the story goes on (docs/story-thread.md). Never more than Lee himself knows by then.
+MOVES = [("g34", "g34"), ("g35", "g70"), ("g72", "g83"), ("g85", "g103"), ("g108", "g110")]
+def news(C, who, *said):
+    """Puts this person's news before whatever else they say: one set of lines for each of MOVES (g34 split by whether the engine runs: the first set is before, the second after)."""
+    a = next(a for a in C.actors if a["id"] == f"clanghammer-{who}"); iff = C.G["iff"]; out = []
+    for (lo, hi), lines in reversed(list(zip(MOVES, said))): out = [iff({"stage": [f"g{i}" for i in range(int(lo[1:]), int(hi[1:]) + 1)]}, C.lines(a["id"], lines), out)]
+    a["talk"] = [iff({"flag": "kd.broken.clanghammer"}, a["talk"], [iff({"stage": "g34", "flag": "glEngine"}, C.lines(a["id"], said[1]), out), *a["talk"]])]
+
+
+def thread(C):
+    """Clanghammer's part of the story's thread: the valve nobody came back to open, the grey ships, and a promise. Snooze sends Lee (part3.py, snoozeTalk)."""
+    iff, sett, toast = (C.G[k] for k in ("iff", "sett", "toast")); L = lambda *t: C.lines(None, list(t))
+    C.maps[OD].prop("made/valve", 24.7, 7, 1.6, solid=1)
+    C.thing("valve", OD, 25, 7, "A great red valve", [iff({"flag": "ch.warm"}, L("*The pipe is warm. Somebody has knitted it a little hat."), [iff({"flag": "glEngine"},
+        L("*A pipe as fat as a barrel, stone cold, and a red wheel with a label. HEAT, FOR DOWN HERE. SHUT WHEN THE ENGINE STOPS. OPEN WHEN IT STARTS.", "*It's shut. There are a lot of small footprints in the dust in front of it. People have come to look at it, and gone away again.", "L:They waited. Somebody should have come back down.", "*Lee takes hold of the wheel. Charlee takes hold of Lee. They pull.", "*Creak. Creak. CLUNK. And then, a long way off, a gurgle. It gets nearer. The pipe shivers, and ticks, and begins to be warm.", "*All down Lantern Street, doors open. Nobody says much. They just put their hands on the pipe, one after another, and leave them there.")
+        + [sett(**{"ch.warm": True}), toast("The Old Workings are warm again. Snooze will want to know.")],
+        L("*A pipe as fat as a barrel, stone cold, and a red wheel with a label. HEAT, FOR DOWN HERE. OPEN WHEN THE ENGINE STARTS.", "*There's no point yet. The great engine isn't running."))])])
+    C.maps[OD].swap("ch.warm", 14, 13.2, 6.2, after="made/lanterns"); C.maps[OD].swap("ch.warm", 23.6, 7, 1.1, after="made/vent")
+    for who, cold in (("miner", ["*She's wearing three coats, and somebody else's hat.", "It's been cold down here since the engine stopped. We don't know why it did. We thought perhaps we'd done something.", "L:You didn't do anything. The grey ships jammed it.", "...Oh. Nobody said. Thank you for saying."]),
+                      ("lampgirl", ["The lamps are the warmest thing down here, just now. I polish them slowly.", "The heat used to come in by that big red valve near the stair. It says to open it when the engine starts. But nobody's ever come to tell us it has."])):
+        a = next(a for a in C.actors if a["id"] == f"clanghammer-{who}"); a["talk"] = [iff({"not": ["ch.warm", "kd.broken.clanghammer"]}, C.lines(a["id"], cold), a["talk"])]
+    news(C, "gate", ["Grey ships, yesterday! I counted them in. Nobody asked me to. I just thought somebody ought to know how many."],
+         ["No grey ships today. I still count. None. None. None. It's my favourite number."],
+         ["They went over us in the night, high up, no lights, and they never even slowed down. I rang the bell till my arm hurt. But you can't ring a bell as far as a lighthouse."],
+         ["Not one ship for days. The whole sky's gone quiet. I don't like it. When a hammer goes quiet, it's on its way down."],
+         ["A grey ship came in this morning, and I nearly rang the bell. Then somebody leaned out and asked, very politely, if we could paint it. They wanted yellow."])
+    news(C, "telescope", ["See that scrape on the far wall? That's where a grey ship leaned, yesterday. That rock took millions of years to get like that. It didn't even say sorry."],
+         ["The swallows went when the ships came. I put crumbs out every morning, in case. Look! Two of them are back."],
+         ["The swallows all flew off again last night, every one. They know before we do."],
+         ["There's a line of grey along the bottom of the sky, out east. It's been there a week. It isn't weather."],
+         ["The grey line's gone. I looked for it all morning, and I couldn't find where it used to be. And there are so many swallows, I've run out of crumbs."])
+    news(C, "digger", ["We heard them drilling, yesterday, right through the rock. It hurt your teeth. Then the engine stopped, and so did everything."],
+         ["They were after the hot spring, those ships. There's a hole in my ceiling. I've put a bucket under it, and a chair, so we can look up at the sky. It's quite nice, really."],
+         ["The rock's been humming again. Very far off. They've not come for us. They've gone for somebody else, and I don't feel as pleased as I thought I would."],
+         ["Half the town's got a bag packed by the door. Nobody's asked us to go anywhere. We just thought we'd like to be ready."],
+         ["I took the bucket away from under that hole today. We're going to put a window in."])
 
 
 def signs(C):
@@ -377,9 +415,9 @@ def quests(C):
             dict(who="washer", talk=["Rope? Take my number one line. It's held forty wet blankets in a gale, and once a visiting uncle.", "See how it's twisted? Lots of little threads, all wound round each other. One thread's nothing. A thousand can hold up a cow."]),
             dict(who="nuts", talk=["A pulley wheel! Best brass, one owner, hardly squeaks. For Marigold? Then it's free. She lifted my piano out of the baths.", "L:How did your piano get into the...", "We don't talk about it."])]),
          dict(todo="Take everything back to Hob, by the cranes in the Hammer Yards.", who="hob", talk=["You got them ALL? Rope's on. Wheel's on. Look at that, she's grinning.", "Now, the iron weight goes on her short arm, behind her. But how far back? That's the clever bit. Hop in. YOU'RE driving."], play="crane", lost=["No hurry. Marigold's not going anywhere. That's sort of the problem."])],
-        ["*Far below, in the Old Workings, somebody shouts. Then there's a creak, and a splash, and another creak. The new wheel is turning.", "That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.", "This was Marigold's first pulley. She wants you to have it. I asked."], [90, "gl-pulley"],
+        ["*Far below, in the Old Workings, somebody shouts. Then there's a creak, and a splash, and another creak. The new wheel is turning.", "That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.", "This was Marigold's first pulley. She wants you to have it. I asked.", "And listen. You came back up with every single bit. So if that lamp of yours ever gets lit because YOU need somebody, I'm coming. With every steam cart in this Yard. I don't care how high up it is. I've got a crane.", C.G["sett"](**{"clanghammer.done": True})], [90, "gl-pulley"],
         ["Marigold's lifting like a dream. Go and see the wheel! It's in the river, in the Old Workings, by the first bridge."], yes="I'll find them", recruit="hob",
-        join="I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.", join_later=["If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears."])
+        join="Those grey ships only came for us because they thought nobody would notice. I'd like to live somewhere that notices. And a lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.", join_later=["If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears."])
 
     # ---- the knocking in the pipes: a mystery; Wick joins ----
     C.recruit("wick", "Wick", "Lamplighter", "back", ["r.ember", "r.dash"], "scout", "ch-wick", ("skirmisher", ["nerve"], ["might"]))
@@ -390,7 +428,7 @@ def quests(C):
             dict(who="laundress", talk=["Funny you should ask. I hang the towels on that pipe. In the morning, when it's cold, the end of the pipe just touches my chalk mark. By lunch it's gone PAST it. By a whole finger!", "L:The pipe moves?", "It doesn't move, silly. It's a pipe. ...Does it?"])]),
          dict(todo="Look at the tall pipes on the third ledge of the Cliff Terraces, on the right.", at=(TR, 40, 18), look="glint", name="The knocking pipe", talk=["*A long, long pipe, held to the wall by iron hoops. It's just warming up. Lee puts his hand on it, and waits, and listens.", "*Nothing. Nothing. Then the pipe gives a tiny jerk under his fingers.", "*KNOCK.", "*Charlee jumps straight into Lee's arms. Lee nearly jumps into Charlee's.", "L:Cold pipe, touching the mark. Hot pipe, past the mark. And it knocks when it's heating up, and when it's cooling down..."],
               ask=("So who is Old Tapper?", "The pipe itself, growing as it gets hot", ["A ghost with a hammer", "A very big mouse"], ["L:Metal gets a tiny bit bigger when it's hot! The pipe's so long that all the tiny bits add up. It gets stuck in the hoop, and pushes, and pushes...", "L:...and then it slips. KNOCK! And at night it cools down and shrinks, and does it all again.", "*Lee folds up his scarf and tucks it round the pipe, inside the hoop. He waits. The pipe slides, as smooth as butter.", "*Silence. Lovely, warm, ordinary silence. Then, from every window on the ledge: \"...Has it STOPPED?\""], "*Lee thinks about it. But a ghost or a mouse wouldn't care if the pipe was hot or cold. What happens to METAL when it heats up?")),],
-        ["It's the PIPE? It gets longer when it's hot, and it knocks when it slips? Oh, that's so much better than a ghost.", "I'll go round tonight with a bag of old scarves, and do every hoop on the cliff. ...I might leave one. For Gran. She'll miss having someone to knock to.", "Take this lamp. It's the best one I've got. You went and looked. That's what a lamp is for."], [80, "gl-minerlamp"],
+        ["It's the PIPE? It gets longer when it's hot, and it knocks when it slips? Oh, that's so much better than a ghost.", "I'll go round tonight with a bag of old scarves, and do every hoop on the cliff. ...I might leave one. For Gran. She'll miss having someone to knock to.", "Take this lamp. It's the best one I've got. You went and looked. That's what a lamp is for.", "And if yours is ever lit for you, I'll see it. I always see them. I'll come."], [80, "gl-minerlamp"],
         ["Gran still knocks good night to the pipe. And I've left it just loose enough to answer."], yes="I'll go and look", recruit="wick",
         join="A lighthouse. That's just one lamp. One very, VERY big lamp. I've looked after two hundred and twelve little ones. I think I'm ready.", join_later=["If you ever find a light that needs looking after, will you tell me? I'd come. I'd run."])
 
@@ -778,6 +816,10 @@ def art(A):
         for y in (1.12, 1.28, 1.44): q.line((.14 * k, y * k, 1.56 * k, y * k), fill=(134, 94, 50), width=7)
         for i in range(12): q.line(((.2 + i * .12) * k, 1.02 * k, (.2 + i * .12) * k, 1.58 * k), fill=(150, 106, 58), width=5)
         for i in range(9): x = .12 + i * .165; y = .84 + .05 * (i % 2); oval(im, k, x, y, x + .19, y + .19, (252, 216, 88), line=2); q = D(im); q.ellipse(((x + .05) * k, (y + .06) * k, (x + .085) * k, (y + .1) * k), fill=(30, 22, 20)); q.polygon([((x + .1) * k, (y + .1) * k), ((x + .14) * k, (y + .12) * k), ((x + .1) * k, (y + .14) * k)], fill=(236, 130, 44))
+
+    @A.thing(1.6, 2.6)
+    def valve(im, d, k, _="1"):  # a fat heating pipe with a great red wheel on it
+        pipe(im, k, .8, .1, .8, 2.45, .72, COPPER, (.35, 2.1)); hub(im, k, .8, 1.15, .58); box(im, k, .42, 1.78, 1.18, 2.02, (244, 232, 200), .02, .95, 1.03, 3); q = D(im); [q.line((.5 * k, y * k, 1.1 * k, y * k), fill=(92, 66, 46), width=6) for y in (1.86, 1.94)]; box(im, k, .2, 2.36, 1.4, 2.56, IRON, .03)
 
     @A.thing(1.7, 2)
     def trolley(im, d, k, _="1"):  # Trundle, a tea trolley with a boiler and ideas of its own

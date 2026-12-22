@@ -131,5 +131,12 @@ describe("Clanghammer is a city", () => {
     for (const m of [...c.maps, ...c.from]) expect(Object.values(MAPS[m].legend), m).not.toContain("cloud");
     const said = JSON.stringify(story.actors.filter((a) => c.maps.includes(a.map) || c.rooms.includes(a.map))); expect(said).not.toMatch(/Kade|Skye|Umbrax|betray|Christmas/i);
   });
+  it("follows the grey ships as the story goes on, and gives nothing away", () => {
+    for (const id of ["clanghammer-gate", "clanghammer-telescope", "clanghammer-digger"]) {
+      const a = story.actors.find((a) => a.id === id)!, first = ["g34", "g36", "g72", "g90", "g110"].map((stage) => talk(a, { stage, glEngine: stage !== "g34" })[0]);
+      expect(new Set(first).size, id).toBe(5); expect(talk(a, { stage: "g70", glEngine: true })[0], `${id}: before the raid`).toBe(first[1]);
+    }
+    expect(JSON.stringify(story)).toContain('"clanghammer.done":true');
+  });
   it("both banks of the canal can be walked, over the lock gate", () => { const seen = walk("gl-lowerworks", [15, 2]); expect(seen.has("28,16")).toBe(true); expect(seen.has("30,17")).toBe(true); });
 });

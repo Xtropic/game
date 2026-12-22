@@ -22,12 +22,13 @@ export default async function ({ page, flags, shot, read, pick, painted, walk, t
   await house("school", async () => { await talk("clanghammer-teacher"); }); await through(47, 12, CH, "to the top town"); await through(31, 14, YD, "to the Yards");
   await talk("clanghammer-rigger"); await talk("clanghammer-hob"); await pick("I'll find them"); await need("quest.chcrane.1", "bits to find for Big Marigold"); await shot("30-crane");
   await through(23, 33, OD, "down to the Old Workings"); await talk("clanghammer-wheeler"); await need("quest.chpies.3", "three hot pies delivered"); await talk("q-chcrane-1a-find");
+  await talk("clanghammer-miner"); await talk("clanghammer-valve"); await need("ch.warm", "the heat gets down to the Old Workings"); await shot("33-warm");
   await house("lamproom", async () => { await talk("clanghammer-wick"); await pick("I'll go and look"); }); await need("quest.chknock.1", "off to look for Old Tapper");
   await through(0, 25, LW, "along the river"); await talk("clanghammer-bargee"); await walk(12, 13); await through(0, 9, MK, "to the market"); await talk("clanghammer-nuts");
   await house("pies", async () => { await talk("clanghammer-piemaker"); }); await need("quest.chpies.end", "QUEST DONE: hot pies, cold tunnels");
   await through(5, 0, TR, "up to the Terraces again"); await talk("clanghammer-washer"); await need("quest.chcrane.2", "all three bits for the crane");
   await house("nine", async () => { await talk("clanghammer-ninegran"); }); await house("laundry", async () => { await talk("clanghammer-laundress"); }); await need("quest.chknock.2", "two people have told Lee about the pipe");
   await talk("q-chknock-2-find"); await shot("31-pipe"); await pick("A very big mouse"); await talk("q-chknock-2-find"); await pick("The pipe itself, growing as it gets hot"); await need("quest.chknock.3", "it was the pipe all along");
-  await through(47, 12, CH, "to the top town"); await through(31, 14, YD, "to the Yards"); await talk("clanghammer-hob"); await drive(); await need("quest.chcrane.end", "QUEST DONE: Big Marigold lifts"); await need("met.hob", "RECRUIT: Hob joins");
+  await through(47, 12, CH, "to the top town"); await through(31, 14, YD, "to the Yards"); await talk("clanghammer-hob"); await drive(); await need("quest.chcrane.end", "QUEST DONE: Big Marigold lifts"); await need("clanghammer.done", "Hob has promised to come if the lamp is lit"); await need("met.hob", "RECRUIT: Hob joins");
   await through(23, 33, OD, "down to the Old Workings"); await house("lamproom", async () => { await talk("clanghammer-wick"); }); await need("quest.chknock.end", "QUEST DONE: something is knocking"); await need("met.wick", "RECRUIT: Wick joins"); await shot("32-lanterns");
 }

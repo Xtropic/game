@@ -421,7 +421,15 @@ def add(G):
     S["snoozeTalk"] = [
         iff({"stage": "g34", "flag": "glEngine"}, [say("snooze", "Ready to try them again?"), run("passPrep")], [
             iff({"stage": "g34"}, [say("snooze", "Engine hall. Gears, water, valve. Go!")],
-                [say("snooze", "Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.")]),
+                [iff({"not": "ch.sent"}, [  # she sends him to the rest of Clanghammer (docs/threads/clanghammer.md)
+                    say("snooze", "Lee. It's been bothering me all night. Well, everything does. The engine's running, but I've had a letter from the folk down in the Old Workings. They're STILL cold."),
+                    say("snooze", "They don't know why it stopped. They don't know it's mended. We were so busy on the gate that nobody went down to tell them."),
+                    say("snooze", "Would you go? Through the tunnel on the right, into the Hammer Yards, then down the stair. And see why the heat's not getting there."),
+                    sett(**{"ch.sent": True}), toast("Clanghammer: find out why the Old Workings are still cold. (Hammer Yards, then the stair at the bottom.)")],
+                  [iff({"flag": "ch.warm", "not": "ch.thanked"}, [
+                    say("snooze", "A valve. All that time, one shut valve. ...I walked past the top of that stair twice, Lee, and I didn't go down."),
+                    say("snooze", "Another letter came this morning. It just says WARM, and it's got forty names on it. I'm keeping it with the good bolts."), sett(**{"ch.thanked": True})],
+                  [say("snooze", "Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.")])])]),
         ]),
     ]
     S["clangLeave"] = [
