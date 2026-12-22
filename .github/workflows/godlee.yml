@@ -44,7 +44,7 @@ jobs:
   play:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240 # the whole story on one save takes over two hours
     strategy: { fail-fast: false, matrix: { test: "${{ fromJson(needs.build.outputs.tests) }}" } }
     steps:
       - uses: actions/checkout@v4
@@ -54,6 +54,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: dist, path: dist-godlee }
       - run: t=${{ matrix.test }}; case $t in towns) for c in higglebridge tidewhistle; do CITY=$c node tests/e2e/towns.mjs || bad=1; done; exit ${bad:-0};; city-*) CITY=${t#city-} node tests/e2e/city.mjs;; *) node tests/e2e/$t.mjs;; esac  # city-<id>: that city's own walk
+        timeout-minutes: 225 # stops before the job does, so the pictures and the log are kept
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.test }}", path: test-results, retention-days: 3, if-no-files-found: ignore }
