@@ -15,7 +15,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from scipy import ndimage as ndi
 
-PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/god-lee/props/", os.path.expanduser("~/code/god-lee-private/god-lee/props/"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "")) if os.path.isdir(p)), "")  # the last is in the repo (Mathew 2026-12-22), so anyone can paint
+PROPS = os.environ.get("GODLEE_PROPS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "")  # in the repo (Mathew 2026-12-22), so anyone can paint; the copies elsewhere are older and still have white paper on them
 # floors that can be repeated to make a building taller (from, to: shares of its height)
 STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
 
@@ -26,7 +26,6 @@ SLABS = {"lighthouse/keeper_cottage": [(0, .84, .25, 1)]}  # a corner of blue gr
 # where the roof is, as shares of the picture, for the ones whose eaves slope
 ROOFS = {"tidewhistle/reefhut": [(.02, .29), (.59, .10), (.64, .08), (.985, .24), (.985, .29), (.74, .335), (.5, .335), (.345, .39), (.15, .345), (.02, .31)],
          "tidewhistle/house_c": [(.0, .31), (.27, .25), (.29, .185), (.66, .15), (.70, .15), (.88, .25), (.98, .29), (.98, .315), (.5, .365), (.31, .4), (.0, .33)]}
-SIGNS = {"puddlebrook/fishmarket": [(.445, .737, .487, .785), (.632, .733, .712, .80), (.868, .685, .892, .76)]}
 
 
 def _hex(h): return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
@@ -48,8 +47,6 @@ def cut(spec):
         a[..., 3] = ndi.gaussian_filter(ndi.binary_erosion(a[..., 3] > 0, iterations=2).astype(np.float32) * 255, .8)
     for x0, y0, x1, y1 in PATCHES.get(name, ()):  # scraps of white paper the cutting-out missed
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = (b[..., :3].min(-1) > 196) & (np.ptp(b[..., :3], axis=-1) < 26); b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
-    for x0, y0, x1, y1 in SIGNS.get(name, ()):  # a plain painted board, not made-up writing
-        H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; b[..., :3] = (226, 200, 152); b[::9, :, :3] = (206, 176, 126)
     for x0, y0, x1, y1 in SLABS.get(name, ()):
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = b[..., 2] > b[..., 0] + 8; b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
     if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
