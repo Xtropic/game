@@ -16,7 +16,7 @@ import critters, lore
 
 ST, TH, OR, FR, GL, HE, BB = "gl-uk-stair", "gl-uk-throat", "gl-uk-organ", "gl-uk-frost", "gl-uk-glass", "gl-uk-heart", "gl-blacksand"
 FOLK = {"uk-ketil": dict(of="rc-bjarki", hue=165, h=1.42), "uk-hrefna": dict(of="rc-hesketh", hue=150, battle=True),
-        "uk-grumhot": dict(src="tools/godlee/props/kettle/grum-hot.png", h=3.0, still=True), "uk-grum": dict(src="tools/godlee/props/kettle/grum.png", h=3.0, still=True),
+        "uk-grumhot": dict(src="tools/godlee/props/kettle/grum-hot.png", h=3.0, still=True, head=1), "uk-grum": dict(src="public-godlee/battle/uk-grum.webp", h=3.0, still=True, head=1),
         "uk-clinker": dict(src="public-godlee/battle/gl-hearthling.webp", h=.95, still=True, hue=22, head=0, light=1.15), "uk-moth": dict(src="public-godlee/battle/gl-gloamer.webp", h=.8, still=True, hue=95, head=0, light=1.05),
         "uk-clinkerback": dict(src="public-godlee/battle/kilnmole.webp", h=1.1, still=True, hue=-14, head=0, light=.62), "uk-timer": dict(of="rc-herder", hue=200), "uk-painter": dict(of="rc-peg", hue=175),
         "uk-board": dict(made="board", h=1.5), "uk-lift": dict(made="steamlift", h=2.4),

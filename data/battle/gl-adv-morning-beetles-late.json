@@ -65,8 +65,8 @@
     "nip",
     "c.sting"
    ],
-   "hp": 92,
-   "level": 14
+   "hp": 94,
+   "level": 16
   },
   {
    "id": "f2",
@@ -83,8 +83,8 @@
     "nip",
     "c.sting"
    ],
-   "hp": 92,
-   "level": 14
+   "hp": 94,
+   "level": 16
   },
   {
    "id": "f3",
@@ -101,8 +101,8 @@
     "nip",
     "c.sting"
    ],
-   "hp": 113,
-   "level": 14
+   "hp": 118,
+   "level": 16
   }
  ]
 }

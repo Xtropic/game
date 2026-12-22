@@ -163,9 +163,9 @@ def pump(im, d, k, _="1"):
 
 @thing(5.2, 4.7)
 def grumbridge(im, d, k, _="1"):  # Grumblecrust from above, fast asleep across the gap: his shell is the bridge
-    G = (92, 96, 92)
-    for x, y in ((.75, 1.3), (4.45, 1.3), (.75, 3.4), (4.45, 3.4)): shade(im, ((x - .5) * k, (y - .42) * k, (x + .5) * k, (y + .42) * k), (118, 104, 84), lambda m: m.ellipse(((x - .45) * k, (y - .36) * k, (x + .45) * k, (y + .36) * k), fill=255))
-    shade(im, (1.95 * k, 3.7 * k, 3.25 * k, 4.7 * k), (130, 114, 90), lambda m: m.ellipse((2.02 * k, 3.72 * k, 3.18 * k, 4.62 * k), fill=255)); [poly(im, k, (70, 66, 64), [(x, 3.98), (x + s_ * .3, 4.12), (x + s_ * .42, 4.42), (x + s_ * .22, 4.24), (x + .02, 4.16)], .7, 1.2, 4) for x, s_ in ((2.12, -1), (3.08, 1))]; q = ImageDraw.Draw(im); [q.arc((x * k, 4.16 * k, (x + .24) * k, 4.34 * k), 10, 170, fill=INK, width=12) for x in (2.2, 2.76)]
+    G = (74, 82, 94)
+    for x, y in ((.75, 1.3), (4.45, 1.3), (.75, 3.4), (4.45, 3.4)): shade(im, ((x - .5) * k, (y - .42) * k, (x + .5) * k, (y + .42) * k), (78, 82, 90), lambda m: m.ellipse(((x - .45) * k, (y - .36) * k, (x + .45) * k, (y + .36) * k), fill=255))
+    shade(im, (1.95 * k, 3.7 * k, 3.25 * k, 4.7 * k), (92, 90, 88), lambda m: m.ellipse((2.02 * k, 3.72 * k, 3.18 * k, 4.62 * k), fill=255)); [poly(im, k, (70, 66, 64), [(x, 3.98), (x + s_ * .3, 4.12), (x + s_ * .42, 4.42), (x + s_ * .22, 4.24), (x + .02, 4.16)], .7, 1.2, 4) for x, s_ in ((2.12, -1), (3.08, 1))]; q = ImageDraw.Draw(im); [q.arc((x * k, 4.16 * k, (x + .24) * k, 4.34 * k), 10, 170, fill=INK, width=12) for x in (2.2, 2.76)]
     shade(im, (.6 * k, .05 * k, 4.6 * k, 4.15 * k), G, lambda m: m.ellipse((.68 * k, .1 * k, 4.52 * k, 4.08 * k), fill=255), .5, 1.35, 6); q = ImageDraw.Draw(im); s = .5
     for i in range(-3, 4):
         for j in range(-3, 4):

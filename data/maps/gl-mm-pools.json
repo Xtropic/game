@@ -84,53 +84,39 @@
   },
   {
    "when": {
-    "not": [
-     "morning.p.left",
-     "morning.jet"
-    ]
+    "flag": "morning.p.left"
    },
-   "text": "The beam lands on the west pool, but it's all ripples. Try the fountain wheel.",
+   "text": "One lit! Now for the stone sun on the right.",
    "at": [
-    22,
-    23
-   ]
-  },
-  {
-   "when": {
-    "not": "morning.p.left"
-   },
-   "text": "The west pool is still! Turn the mirror below it, to the left.",
-   "at": [
-    14,
+    39,
     26
    ]
   },
   {
    "when": {
-    "not": "morning.p.right",
-    "flag": "morning.jet"
+    "flag": "morning.p.right"
    },
-   "text": "One lit. Now still the east pool with the fountain wheel.",
+   "text": "One lit! Now for the stone sun on the left.",
    "at": [
-    22,
-    23
+    6,
+    26
    ]
   },
   {
    "when": {
-    "not": "morning.p.right"
+    "flag": "morning.still"
    },
-   "text": "The east pool is still! Turn the mirror below it, to the right.",
+   "text": "Still water is a mirror! Light both stone suns, one at each end.",
    "at": [
-    31,
-    26
+    22,
+    23
    ]
   },
   {
    "when": {
     "not": "morning.done"
    },
-   "text": "Light both stone suns.",
+   "text": "Two stone suns to light. The beam lands on the water, but it's all ripples...",
    "at": [
     22,
     23
@@ -197,8 +183,8 @@
      25
     ],
     [
-     31,
-     9
+     31.0,
+     28.55
     ]
    ],
    "color": 16764732,
@@ -219,8 +205,8 @@
      25
     ],
     [
-     31.0,
-     28.55
+     31,
+     9
     ]
    ],
    "color": 16764732,
@@ -291,7 +277,7 @@
      25
     ],
     [
-     14,
+     39,
      25
     ]
    ],
@@ -300,6 +286,27 @@
     "not": [
      "morning.jet",
      "morning.p.b"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     31,
+     25
+    ],
+    [
+     14,
+     25
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.p.b"
+    ],
+    "not": [
+     "morning.jet"
     ]
    }
   },
@@ -316,9 +323,11 @@
    ],
    "color": 16764732,
    "when": {
+    "flag": [
+     "morning.p.b"
+    ],
     "not": [
      "morning.jet",
-     "morning.p.b",
      "morning.p.a"
     ]
    }
@@ -337,29 +346,8 @@
    "color": 16764732,
    "when": {
     "flag": [
+     "morning.p.b",
      "morning.p.a"
-    ],
-    "not": [
-     "morning.jet",
-     "morning.p.b"
-    ]
-   }
-  },
-  {
-   "pts": [
-    [
-     31,
-     25
-    ],
-    [
-     39,
-     25
-    ]
-   ],
-   "color": 16764732,
-   "when": {
-    "flag": [
-     "morning.p.b"
     ],
     "not": [
      "morning.jet"

@@ -33,7 +33,7 @@
   "RRRR::-------::-------------------::------::RRRR",
   "RRRR::::::::::::::::::-----:::::::::::::::::RRRR",
   "RRRR:::,,L,,,::,,,L,,:::::::,,L,,,::,,,L,:::RRRR",
-  "RRRR:::,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
+  "RRRR::L,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
   "RRRR:::,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
   "RRRR:::L,,L,,::,L,,L,::---::L,,L,,::L,,,,:::RRRR",
   "RRRR:::,,,,,,::,,,,,,::---::,,,,,,::,,,,,:::RRRR",
@@ -41,7 +41,7 @@
   "RRRR::L::::::::::::::::---:s::::::::::::::::RRRR",
   "RRRR:::::::::::::::::::::::s::::::::::::::::RRRR",
   "RRRR:::::::::::::::::::::::s:L::::::::::::::RRRR",
-  "RRRR:::::::LL::::::::::::::s::::::::::::::::RRRR",
+  "RRRR:::::::::::::::::::::::s::::::::::::::::RRRR",
   "RRRR:::::::::::::::::::::::s::::::::::::::::RRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR::RRRRRRRR",
@@ -104,40 +104,20 @@
    "when": {
     "not": "set.morning-cart"
    },
-   "text": "A mirror is missing from the corner. Push the mirror cart on to its marked stone.",
-   "at": [
-    36,
-    27
-   ]
-  },
-  {
-   "when": {
-    "not": "morning.o.one"
-   },
-   "text": "Turn the mirror in the top right corner.",
+   "text": "The light has to go right round the garden, to the stone sun on the left. There's a corner with no mirror in it...",
    "at": [
     41,
-    9
-   ]
-  },
-  {
-   "when": {
-    "not": "morning.quiet"
-   },
-   "text": "The fountain is breaking up the beam. Turn its tap.",
-   "at": [
-    29,
-    29
+    27
    ]
   },
   {
    "when": {
     "not": "morning.o.court"
    },
-   "text": "Nearly! Follow the beam, and turn the mirror where it goes wrong.",
+   "text": "Light the stone sun on the left. Follow the beam, and see what stops it. (Hodhod can help.)",
    "at": [
-    41,
-    27
+    7,
+    21
    ]
   }
  ],
@@ -198,8 +178,8 @@
      26
     ],
     [
-     43.55,
-     26.0
+     24,
+     26
     ]
    ],
    "color": 16764732,
@@ -209,26 +189,6 @@
      "set.morning-cart"
     ],
     "not": [
-     "morning.o.cart"
-    ]
-   }
-  },
-  {
-   "pts": [
-    [
-     41,
-     26
-    ],
-    [
-     24,
-     26
-    ]
-   ],
-   "color": 16764732,
-   "when": {
-    "flag": [
-     "morning.o.one",
-     "set.morning-cart",
      "morning.o.cart"
     ]
    }
@@ -249,8 +209,78 @@
     "flag": [
      "morning.o.one",
      "set.morning-cart",
-     "morning.o.cart",
      "morning.quiet"
+    ],
+    "not": [
+     "morning.o.cart"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     6,
+     26
+    ],
+    [
+     6.0,
+     30.55
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one",
+     "set.morning-cart",
+     "morning.quiet"
+    ],
+    "not": [
+     "morning.o.cart",
+     "morning.o.low"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     6,
+     26
+    ],
+    [
+     6,
+     21
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one",
+     "set.morning-cart",
+     "morning.quiet",
+     "morning.o.low"
+    ],
+    "not": [
+     "morning.o.cart"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     41,
+     26
+    ],
+    [
+     43.55,
+     26.0
+    ]
+   ],
+   "color": 16764732,
+   "when": {
+    "flag": [
+     "morning.o.one",
+     "set.morning-cart",
+     "morning.o.cart"
     ]
    }
   },
