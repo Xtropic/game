@@ -18,7 +18,7 @@ export class Winds {
     const key = on.map((w) => w.at.join() + w.dir.join()).join(";"); if (key === this.key) return false;
     this.key = key; this.on = on; this.streaks = [];
     for (const w of this.on) {
-      const wide = w.dir[0] ? w.at[3] - w.at[1] + 1 : w.at[2] - w.at[0] + 1, long = w.dir[0] ? w.at[2] - w.at[0] + 1 : w.at[3] - w.at[1] + 1, n = Math.min(46, Math.max(5, Math.round(wide * long * 0.55)));
+      const wide = w.dir[0] ? w.at[3] - w.at[1] + 1 : w.at[2] - w.at[0] + 1, long = w.dir[0] ? w.at[2] - w.at[0] + 1 : w.at[3] - w.at[1] + 1, n = Math.min(60, Math.max(5, Math.round(wide * long * 0.7)));
       for (let i = 0; i < n; i++) this.streaks.push({ w, across: ((i * 0.618) % 1) * wide, off: (i * 0.377) % 1, speed: (7 + (i % 5)) / (long + 2), len: 0.7 + (i % 4) * 0.35, leaf: i % 9 === 4 });
     }
     return !fresh;
@@ -33,7 +33,8 @@ export class Winds {
       const fade = Math.min(1, k * 5, (1 - k) * 5), back = Math.min(p, s.len * 1.6) * T, bx = x - dir[0] * back, by = y - dir[1] * back;
       if (s.leaf) { const r = t * 6 + s.off * 9; g.poly([x + Math.cos(r) * 2.4, y + Math.sin(r) * 2.4, x + Math.cos(r + 2) * 1.3, y + Math.sin(r + 2) * 1.3, x - Math.cos(r) * 2.4, y - Math.sin(r) * 2.4, x + Math.cos(r - 2) * 1.3, y + Math.sin(r - 2) * 1.3]).fill({ color: 0x9cc05a, alpha: fade }); continue; }
       const mx = (x + bx) / 2 + (dir[1] ? sway * 14 : 0), my = (y + by) / 2 + (dir[0] ? sway * 14 : 0);
-      g.moveTo(bx, by).quadraticCurveTo(mx, my, x, y).stroke({ color: 0xeaf6ff, width: 1.1, alpha: 0.5 * fade, cap: "round" });
+      g.moveTo(bx, by + 0.7).quadraticCurveTo(mx, my + 0.7, x, y + 0.7).stroke({ color: 0x4a7fb0, width: 1.5, alpha: 0.4 * fade, cap: "round" }); // a blue edge, so it shows on pale ground too
+      g.moveTo(bx, by).quadraticCurveTo(mx, my, x, y).stroke({ color: 0xffffff, width: 1.4, alpha: 0.9 * fade, cap: "round" });
     }
   }
 

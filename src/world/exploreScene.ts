@@ -1455,7 +1455,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
     this.glide = null; if (g.ride) for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; }
-    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); g.done();
+    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
   }
 
   /** Actors block like walls, except notes lying on the ground. */
