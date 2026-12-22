@@ -9,7 +9,7 @@
 import type { Cond } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
-interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond | string; /** only until this flag is set (the lighthouse grows as its council does) */ until?: string; /** Lies on the ground, under everybody. */ flat?: boolean; /** turns about its middle, this many degrees a second (a water wheel) */ spin?: number; /** comes and goes by sliding this far (tiles), not by popping in and out: cargo on a ship */ slide?: [number, number]; /** heels over with a level flag (0, 1, 2; 1 is upright): [flag, degrees, where it turns: 0 its top, 1 its foot] */ leans?: [string, number, number] }
+interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number; /** only there while this holds (a gate, a lit lamp) */ when?: Cond | string; /** only until this flag is set (the lighthouse grows as its council does) */ until?: string; /** Lies on the ground, under everybody. */ flat?: boolean; /** turns about its middle, this many degrees a second (a water wheel) */ spin?: number; /** comes and goes by sliding this far (tiles), not by popping in and out: cargo on a ship */ slide?: [number, number, number?]; /* a third number: it goes at once, and only its coming is a slide (a crowd that moves over) */ /** heels over with a level flag (0, 1, 2; 1 is upright): [flag, degrees, where it turns: 0 its top, 1 its foot] */ leans?: [string, number, number] }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string | SheetFront[]; foliage?: string;
@@ -262,7 +262,7 @@ export class PaintedPlace {
     if (sheet) for (const f of d.fronts as SheetFront[]) {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
       const when: Cond | undefined = typeof f.when === "string" || f.until ? { ...(f.when ? { flag: f.when as string } : {}), ...(f.until ? { not: f.until } : {}) } : (f.when as Cond | undefined);
-      if (when) { s.visible = false; this.some.push({ view: s, when, slide: f.slide ? [f.slide[0] * wx, f.slide[1] * wy] : undefined, x: s.x, y: s.y }); }
+      if (when) { s.visible = false; this.some.push({ view: s, when, slide: f.slide ? [f.slide[0] * wx, f.slide[1] * wy, f.slide[2]] : undefined, x: s.x, y: s.y }); }
       if (f.flat) this.under.addChild(s); else this.depth.push({ view: s, feet: f.base * wy });
       if (f.leans) this.heel(s, f.leans, f.r[2] * f.k * wx, f.r[3] * f.k * wy);
       if (f.spin) { const v = (f.spin * Math.PI) / 180; s.anchor.set(0.5); s.x += (f.r[2] * f.k * wx) / 2; s.y += (f.r[3] * f.k * wy) / 2; this.anim.push((dt) => { if (s.visible) s.rotation += v * dt; }); }
@@ -359,14 +359,14 @@ export class PaintedPlace {
   /** Shows the buildings whose flags are set. */
   setBuilt(has: (flag: string) => boolean): void { for (const b of this.builds) b.view.visible = (!b.flag || has(b.flag)) && !(b.until && has(b.until)); }
 
-  private some: { view: Sprite; when: Cond; slide?: [number, number]; x: number; y: number; on?: boolean }[] = [];
+  private some: { view: Sprite; when: Cond; slide?: [number, number, number?]; x: number; y: number; on?: boolean }[] = [];
   /** Shows the things that are only there some of the time. */
   setSome(ok: (c: Cond) => boolean, level?: (flag: string) => number): void {
     if (level) this.level = level;
     for (const s of this.some) {
       const on = ok(s.when), first = s.on === undefined; s.on = on; if (!s.slide) { s.view.visible = on; continue; } if (!first) continue;
-      let k = on ? 1 : 0; s.view.visible = on; const [dx, dy] = s.slide;
-      this.anim.push((dt) => { const to = s.on ? 1 : 0; if (k === to) return; k = to ? Math.min(1, k + dt / 0.55) : Math.max(0, k - dt / 0.55); const e = (1 - k) ** 2; s.view.position.set(s.x + dx * e, s.y + dy * e); s.view.alpha = Math.min(1, k * 2); s.view.visible = k > 0; });
+      let k = on ? 1 : 0; s.view.visible = on; const [dx, dy, quick] = s.slide;
+      this.anim.push((dt) => { const to = s.on ? 1 : 0; if (k === to) return; k = to ? Math.min(1, k + dt / 0.55) : quick ? 0 : Math.max(0, k - dt / 0.55); const e = (1 - k) ** 2; s.view.position.set(s.x + dx * e, s.y + dy * e); s.view.alpha = quick ? 1 : Math.min(1, k * 2); s.view.visible = k > 0; });
     }
   }
   private level: (flag: string) => number = () => 1;
