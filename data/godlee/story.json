@@ -222,6 +222,11 @@
   "clanghammer-foreman": "Under-foreman Crisp",
   "q-chhen-1-find": "Something in the Whistle House",
   "q-chhen-3-find": "Brenda",
+  "clanghammer-buns": "Mrs Batch, who sells hot buns",
+  "clanghammer-boomer": "Hattie, who is being the engine",
+  "clanghammer-hisser": "Otis, who is also being the engine",
+  "clanghammer-oldhand": "Old Gudgeon, sixty years a stoker",
+  "clanghammer-knitter": "Mrs Purl, who is knitting something enormous",
   "cloudspire-warden": "Warden Tobgay",
   "cloudspire-chimi": "Auntie Chimi",
   "cloudspire-spice": "Namgay the spice-seller",
@@ -11627,7 +11632,7 @@
       },
       {
        "say": "clanghammer-statuefan",
-       "text": "\"They're not insects. They're cousins of crabs. They breathe with a sort of gill, so they can't ever dry out.\""
+       "text": "\"They're not insects. They're cousins of crabs. They breathe with a sort of gill, so they must never dry out.\""
       }
      ]
     }
@@ -14732,7 +14737,7 @@
     },
     {
      "say": "",
-     "text": "HAMMER YARDS: the tunnel on the right, under the pass road. CLIFF TERRACES: the tunnel on the left, under the boat landing."
+     "text": "HAMMER YARDS: the gap in the rocks on the right, below the pass road. CLIFF TERRACES: the gap in the rocks on the left, below the boat landing."
     },
     {
      "say": "",
@@ -16476,7 +16481,7 @@
    "talk": [
     {
      "say": "",
-     "text": "RIGHT, through the tunnel: Clanghammer town, and the Great Engine."
+     "text": "RIGHT, through the gap in the rocks: Clanghammer town, and the Great Engine."
     },
     {
      "say": "",
@@ -16579,6 +16584,220 @@
     }
    ],
    "name": "A great red valve"
+  },
+  {
+   "id": "clanghammer-buns",
+   "map": "gl-clanghammer",
+   "x": 12,
+   "y": 13,
+   "look": "ch-cook",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-buns",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glEngine"
+       },
+       "then": [
+        {
+         "say": "clanghammer-buns",
+         "text": "\"HOT BUNS! Hot off the pipe! Listen to me, I'm shouting it! I haven't been able to shout it all day!\""
+        },
+        {
+         "say": "",
+         "text": "She gives one to Lee, one to Charlee, and one, after thinking about it, to the engine."
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-buns",
+         "text": "\"Cold buns! Lovely cold buns! ...No, it's not the same, is it?\""
+        },
+        {
+         "say": "clanghammer-buns",
+         "text": "\"I bake them on the engine's own pipes. No engine, no heat. I've been sitting on this one to warm it up.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Mrs Batch, who sells hot buns"
+  },
+  {
+   "id": "clanghammer-boomer",
+   "map": "gl-clanghammer",
+   "x": 20,
+   "y": 13,
+   "look": "ch-twin1",
+   "talk": [
+    {
+     "if": {
+      "flag": "glEngine"
+     },
+     "then": [
+      {
+       "say": "clanghammer-boomer",
+       "text": "\"BOOM!\""
+      },
+      {
+       "say": "",
+       "text": "She jumps."
+      },
+      {
+       "say": "clanghammer-boomer",
+       "text": "\"It's louder than me now! It's SO much louder than me!\""
+      },
+      {
+       "say": "clanghammer-boomer",
+       "text": "\"I'm not even cross!\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-boomer",
+       "text": "\"We're being the engine, so nobody forgets how it goes. I'm BOOM.\""
+      },
+      {
+       "say": "",
+       "text": "She looks at the hall. She does it again, a bit more quietly."
+      }
+     ]
+    }
+   ],
+   "name": "Hattie, who is being the engine"
+  },
+  {
+   "id": "clanghammer-hisser",
+   "map": "gl-clanghammer",
+   "x": 21,
+   "y": 13,
+   "look": "ch-boy",
+   "talk": [
+    {
+     "if": {
+      "flag": "glEngine"
+     },
+     "then": [
+      {
+       "say": "clanghammer-hisser",
+       "text": "\"Hisssssss! It's doing it WITH me! Did you hear? It came in exactly when I did!\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-hisser",
+       "text": "\"I'm hiss. It's harder than it looks. You have to come in at exactly the right time.\""
+      },
+      {
+       "say": "",
+       "text": "Hiss."
+      }
+     ]
+    }
+   ],
+   "name": "Otis, who is also being the engine"
+  },
+  {
+   "id": "clanghammer-oldhand",
+   "map": "gl-clanghammer",
+   "x": 11,
+   "y": 9,
+   "look": "ch-pigeon",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-oldhand",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glEngine"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "He's leaning back against the warm wall of the hall, and his eyes shut. His foot is going. Boom, hiss. Boom, hiss."
+        },
+        {
+         "say": "clanghammer-oldhand",
+         "text": "\"Don't tell me who mended her. I could hear it was somebody kind. They didn't force the valve.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-oldhand",
+         "text": "\"Forty years I shovelled for her, and twenty more I've sat here to listen. I set my heart by that engine.\""
+        },
+        {
+         "say": "",
+         "text": "He puts his hand flat on the wall of the hall, and waits, and takes it away again."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Old Gudgeon, sixty years a stoker"
+  },
+  {
+   "id": "clanghammer-knitter",
+   "map": "gl-clanghammer",
+   "x": 22,
+   "y": 19,
+   "look": "ch-gran",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-knitter",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glEngine"
+       },
+       "then": [
+        {
+         "say": "clanghammer-knitter",
+         "text": "\"She doesn't need a blanket now, does she? So I've cut a hole in it, and it's a jumper for the gate.\""
+        },
+        {
+         "say": "clanghammer-knitter",
+         "text": "\"It'll need sleeves. Everybody says it won't. But it will.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-knitter",
+         "text": "\"It's a blanket. For the engine. I know it's silly. But she's cold, and I had the wool.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Mrs Purl, who is knitting something enormous"
   },
   {
    "id": "cloudspire-warden",
@@ -21875,7 +22094,7 @@
   {
    "id": "wild-clanghammer",
    "map": "gl-clanghammer",
-   "x": 27,
+   "x": 7,
    "y": 7,
    "look": "glint",
    "talk": [
@@ -23347,8 +23566,8 @@
   {
    "id": "q-founder-find",
    "map": "gl-clanghammer",
-   "x": 13,
-   "y": 15,
+   "x": 2,
+   "y": 7,
    "look": "glint",
    "talk": [
     {
@@ -23554,8 +23773,8 @@
   {
    "id": "q-nell-find",
    "map": "gl-clanghammer",
-   "x": 8,
-   "y": 7,
+   "x": 18,
+   "y": 15,
    "look": "glint",
    "talk": [
     {
@@ -27486,8 +27705,25 @@
    ],
    "do": [
     {
-     "say": "",
-     "text": "The road down the pass. Armada country. Not that way."
+     "if": {
+      "stage": [
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The road down the pass. Somebody has swept it, and put out two flower pots."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The road down the pass. Armada country. Not that way."
+      }
+     ]
     }
    ]
   },
@@ -27499,8 +27735,21 @@
    ],
    "do": [
     {
-     "say": "",
-     "text": "A riveter's cottage. Through the window, a family is huddled round a stove."
+     "if": {
+      "flag": "glEngine"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A riveter's cottage. The windows are wide open, and a family is dancing round a stove that nobody needs to light."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A riveter's cottage. Through the window, a family is huddled round a stove."
+      }
+     ]
     }
    ]
   },
@@ -39860,7 +40109,7 @@
              },
              {
               "say": "snooze",
-              "text": "\"Would you go? In Clanghammer, take the tunnel on the right, into the Hammer Yards, then the stair at the bottom. And see why the heat's not getting there.\""
+              "text": "\"Would you go? In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. And see why the heat's not getting there.\""
              },
              {
               "set": {
@@ -39875,7 +40124,7 @@
             "else": [
              {
               "say": "snooze",
-              "text": "\"The Old Workings are still cold, Lee. In Clanghammer, take the tunnel on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.\""
+              "text": "\"The Old Workings are still cold, Lee. In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.\""
              }
             ]
            }
@@ -52568,7 +52817,7 @@
   "story.tock.2": [
    {
     "say": "tock",
-    "text": "\"That engine hadn't turned in a month. You got it going with a pipe for a lever and a lot of brain.\""
+    "text": "\"That engine was stuck fast, and I'd tried everything. You got it going with a pipe for a lever and a lot of brain.\""
    },
    {
     "say": "tock",

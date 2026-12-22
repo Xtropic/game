@@ -195,7 +195,12 @@
   "clanghammer-dot",
   "clanghammer-hob",
   "clanghammer-wick",
-  "clanghammer-foreman"
+  "clanghammer-foreman",
+  "clanghammer-buns",
+  "clanghammer-boomer",
+  "clanghammer-hisser",
+  "clanghammer-oldhand",
+  "clanghammer-knitter"
  ],
  "from": [
   "gl-clanghammer",

@@ -429,9 +429,9 @@ def add(G):
                   [iff({"not": "ch.warm"}, [iff({"not": "ch.sent"}, [
                       say("snooze", "Lee. It's been bothering me all night. Well, everything does. The engine's running, but I've had a letter from the folk down in the Old Workings. They're STILL cold."),
                       say("snooze", "They don't know why it stopped. They don't know it's mended. We were so busy on the gate that nobody went down to tell them."),
-                      say("snooze", "Would you go? In Clanghammer, take the tunnel on the right, into the Hammer Yards, then the stair at the bottom. And see why the heat's not getting there."),
+                      say("snooze", "Would you go? In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. And see why the heat's not getting there."),
                       sett(**{"ch.sent": True, "quest.chcold.1": True}), toast("New in Favours: find out why the Old Workings are still cold.")],
-                    [say("snooze", "The Old Workings are still cold, Lee. In Clanghammer, take the tunnel on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.")])],
+                    [say("snooze", "The Old Workings are still cold, Lee. In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.")])],
                   [say("snooze", "Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.")])])]),
         ]),
     ]
@@ -609,8 +609,8 @@ def add(G):
         {"map": CH, "at": [15, 7], "do": [run("engine")]},
         {"map": CH, "at": [16, 7], "do": [run("engine")]},
         {"map": CH, "at": [0, 11], "do": [run("clangLeave")]},
-        {"map": CH, "at": [31, 11], "do": [n("The road down the pass. Armada country. Not that way.")]},
-        {"map": CH, "at": [5, 17], "do": [n("A riveter's cottage. Through the window, a family is huddled round a stove.")]},
+        {"map": CH, "at": [31, 11], "do": [iff({"stage": ["g108", "g109", "g110"]}, [n("The road down the pass. Somebody has swept it, and put out two flower pots.")], [n("The road down the pass. Armada country. Not that way.")])]},
+        {"map": CH, "at": [5, 17], "do": [iff({"flag": "glEngine"}, [n("A riveter's cottage. The windows are wide open, and a family is dancing round a stove that nobody needs to light.")], [n("A riveter's cottage. Through the window, a family is huddled round a stove.")])]},
         {"map": CH, "at": [25, 17], "do": [n("Locked. A sign says: GONE TO FIX THINGS.")]},
     ])
     G["looks"].extend([

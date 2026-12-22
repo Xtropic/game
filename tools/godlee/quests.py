@@ -135,7 +135,7 @@ STORY = [
          ("crumb", "An army marches on its stomach, and so does a lighthouse. I'm coming to cook for you all."), ("", "Mrs Crumb packs eleven rolling pins. Nobody asks why.")]),
     dict(id="clem", map=GV, flag="glNeedle", st=after(32), lines=[("clem", "When Greyford went grey, I sat by my well for days and forgot why I'd dug it."),
          ("clem", "Then you came, and the colour came back. I still can't find my other boot, mind."), ("rhea", "It's on your head."), ("clem", "...So it is. A lighthouse needs a well-digger. I'm coming.")]),
-    dict(id="tock", map=CH, flag="glEngine", st=after(34), lines=[("tock", "That engine hadn't turned in a month. You got it going with a pipe for a lever and a lot of brain."),
+    dict(id="tock", map=CH, flag="glEngine", st=after(34), lines=[("tock", "That engine was stuck fast, and I'd tried everything. You got it going with a pipe for a lever and a lot of brain."),
          ("tock", "I've shovelled for it all my life. It runs itself now. You look like you need a shoveller."), ("rhea", "Can you shovel things that aren't coal?"), ("tock", "Snow, soup, sandbags. Point me at it.")]),
     dict(id="wren", map=CS, flag="glKind", st=after(30), lines=[("wren", "Tilly's new one, a proper Lightkeeper! I hear you keep critters at that lighthouse."),
          ("rhea", "It's mostly a shed with a sign on it."), ("wren", "Then it needs a keeper. Critters breed and train far better when someone knows each one. Lead the way.")]),
