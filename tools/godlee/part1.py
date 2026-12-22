@@ -215,12 +215,12 @@ S["fisher"] = [
     say("fisher", "Clear sky tonight. Good for lanterns. Good for falling stars too, my old mum used to say."),
     say(LEE, "They're not really stars. They're bits of space rock burning up in the air. Have you ever seen one land?"),
     say("fisher", "Seen one? Lad, I've seen nothing but fish for sixty years. And the tide. Tide's out this morning. The Moon pulls the sea into a bulge, and the bulge has gone round the other way."),
-    iff({"not": "glWater"}, [
+    iff({"not": "glLaozi"}, [
         say("fisher", "See them sea cliffs? Hard rock. And the sea's only water. But it's winning. The cliffs are always falling, a bit every winter."),
         say("fisher", "There was a wise old fellow, Laozi, a long way off and a long time ago. Said nothing's softer than water, and nothing beats it at wearing down the hard things."),
         say(LEE, "So soft can beat hard. If it keeps going."),
         say("fisher", "Now you're thinking like the sea."),
-        sett(glWater=True),
+        sett(glLaozi=True),
     ]),
   ]),
 ]
@@ -421,7 +421,7 @@ S["crumbJob"] = [
         sett(glFlourAsked=True),
     ], [
         iff({"flag": "glFlour", "not": "glFlourDone"}, [
-            say("baker", "You star! Here, a lantern bun, still warm. One for the hound too, before he takes it."),
+            say("baker", "You star! Here, a lantern bun, still warm. One for the hound too, before he takes it. Go and eat them by the old well, love. Best seat in town."),
             n("Charlee is already licking crumbs off his nose. Nobody saw him move."),
             sett(glFlourDone=True), run("dayCheck"),
         ], [say("baker", "Off you go, I've buns in the oven.")]),
@@ -746,7 +746,7 @@ import adventures; adventures.add(globals())  # adventure places: every adv_*.py
 # Brain Sparks (audit 9: choosing didn't matter in science questions): the right answer first time earns a Brain Spark
 # and 10 coin, once per question. The count shows in the notebook's Ranks page.
 QUIZ = [("chorePour", 1), ("choreLeaves", 0), ("lamp", 0), ("mayorHerald", 0), ("engine", 0), ("engineGo", 0), ("fog", 0),
-        ("brakkLH", 0), ("voyage", 0), ("clatterHunt", 0), ("reservoir", 0), ("tansy", 0), ("socratic", 0),
+        ("brakkTrials", 0), ("voyage", 0), ("clatterHunt", 0), ("reservoir", 0), ("tansy", 0), ("socratic", 0),
         ("still", 0), ("crossing", 0), ("gerDoors", 0), ("judeWhy", 0), ("roadStart", 0), ("lastDoor", 0), ("haldis", 0), ("sunkBell", 0)]
 def _spark(key):
     return iff({"not": key}, [{"set": {key: True}}, {"add": {"brainSparks": 1}}, {"pay": -10, "then": []}, toast("Sharp thinking! +1 Brain Spark, +10 coin")])
@@ -805,6 +805,7 @@ company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
 import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
+import gathering; gathering.add(globals())  # the story thread: who sends Lee to the places off the road, and where each is remembered
 
 story = {
     "id": "godlee",

@@ -1,5 +1,6 @@
 import { GODLEE, HERO, PARTNER } from "../edition/edition";
 import { capWorn, newCaps } from "../edition/caps";
+import { lastHat } from "../edition/hats";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
 // HD on top. What happens here comes from the story data: who is where, what they say, what stepping on a door
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
@@ -603,6 +604,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   line(who: string, name: string, text: string, done: () => void): void {
     this.lineDone = done;
+    if (GODLEE) text = text.replace("{hat}", () => lastHat(this.flags));
     // the story itself explains new words as they come up; Rhea's notebook (J) quietly keeps a note of each one
     const t = newTerm(text, (id) => !!this.flags[`learned.${id}`]);
     if (t) { this.flags[`learned.${t.id}`] = true; if (GODLEE) this.toast(`New field note: ${t.name}`); }

@@ -62,6 +62,7 @@ export function canRaise(f: Flags, coin: number, b: string): RaiseCheck {
   const B = BUILDINGS[b], lv = levelOf(f, b), next = B?.levels[lv + 1];
   if (!B) return { ok: false, why: "No such building." };
   if (!next) return { ok: false, why: `The ${B.name.toLowerCase()} is as good as it gets.` };
+  if (GODLEE && b === "dock" && !f["chair.marisol"]) return { ok: false, why: "Nobody at the lighthouse has a boat to tie up yet.", level: next };
   const building = f["base.build"];
   if (building) return { ok: false, why: `The builders are busy on the ${BUILDINGS[String(building)].name.toLowerCase()}.`, level: next };
   if (next.recruits && num(f, "glRecruits") < next.recruits) return { ok: false, why: `Needs ${next.recruits} recruit${next.recruits === 1 ? "" : "s"} at the lighthouse; ${num(f, "glRecruits")} so far. Ask people you meet to join.`, level: next };
