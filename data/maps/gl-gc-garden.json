@@ -147,6 +147,23 @@
    "when": {
     "flag": [
      "quest.countess.1",
+     "countess.knocked"
+    ],
+    "below": {
+     "gc.lean": 1
+    },
+    "not": "countess.done"
+   },
+   "text": "Back through the golden door, and tell Bosun Bootle!",
+   "at": [
+    1,
+    16
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
      "countess.ledge"
     ],
     "not": "countess.done"

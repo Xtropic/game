@@ -132,6 +132,20 @@
    "when": {
     "flag": [
      "quest.countess.1",
+     "countess.knocked"
+    ],
+    "not": "countess.done"
+   },
+   "text": "Down the hatch, back to the ballroom! Bootle has to hear what the Captain was really saying.",
+   "at": [
+    7,
+    8
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
      "countess.handle"
     ],
     "not": "countess.done"

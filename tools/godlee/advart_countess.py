@@ -195,6 +195,8 @@ def lamps(im, d, k, _="1"):  # a string of little glass lamps, all lit
     dip = lambda x: .12 + .34 * abs(math.sin(x / 7 * math.pi * 2)); rope(im, [(x, dip(x)) for x in np.linspace(.05, 6.95, 40)], k, .045, GOLD)
     for i in range(12): x = .6 + i * .527; y = dip(x) + .22; c = ((255, 214, 110), (255, 150, 130), (150, 214, 250), (190, 240, 150))[i % 4]; glow(im, x, y + .05, .36, c, k, 150); disc(im, x, y, .13, c, k, .16, .95, 1.1)
 @thing(1.4, 1.7)
+def emptypost(im, d, k, _="1"): bar(im, (.7, 1.65), (.7, .15), .16, WOOD, k); bar(im, (.35, .28), (1.05, .28), .12, WOOD, k); bar(im, (.7, .34), (.7, .48), .07, GOLD, k)
+@thing(1.4, 1.7)
 def handlepost(im, d, k, _="1"):  # the hatch handle, hung on its hook
     bar(im, (.7, 1.65), (.7, .15), .16, WOOD, k); bar(im, (.35, .28), (1.05, .28), .12, WOOD, k); q = ImageDraw.Draw(im)
     for w, c in ((.2, INK), (.13, GOLD)): o = (.2 - w) / 2; q.ellipse(((.34 + o) * k, (.34 + o) * k, (1.06 - o) * k, (1.06 - o) * k), outline=c, width=int(w * k))

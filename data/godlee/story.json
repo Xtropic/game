@@ -52551,7 +52551,7 @@
                 },
                 {
                  "say": "",
-                 "text": "And at the far end, a pair of golden doors swings open."
+                 "text": "And at the far end, the golden doors slide open."
                 },
                 {
                  "say": "rhea",
@@ -53163,7 +53163,7 @@
                 },
                 {
                  "say": "",
-                 "text": "And at the far end, a pair of golden doors swings open."
+                 "text": "And at the far end, the golden doors slide open."
                 },
                 {
                  "say": "rhea",
@@ -54293,7 +54293,7 @@
                 },
                 {
                  "say": "",
-                 "text": "And at the far end, a pair of golden doors swings open."
+                 "text": "And at the far end, the golden doors slide open."
                 },
                 {
                  "say": "rhea",
@@ -54905,7 +54905,7 @@
                 },
                 {
                  "say": "",
-                 "text": "And at the far end, a pair of golden doors swings open."
+                 "text": "And at the far end, the golden doors slide open."
                 },
                 {
                  "say": "rhea",
@@ -55423,14 +55423,14 @@
     }
    ],
    "when": {
-    "not": "countess.done"
+    "not": "countess.smile"
    },
    "name": "Captain Clamp"
   },
   {
    "id": "countess-bootle-ballroom",
    "map": "gl-gc-ballroom",
-   "x": 15,
+   "x": 17,
    "y": 19,
    "look": "gc-bootle",
    "talk": [
@@ -55507,7 +55507,21 @@
    ],
    "when": {
     "flag": "countess.knocked",
-    "not": "countess.friend"
+    "not": [
+     "countess.friend",
+     "countess.away"
+    ]
+   },
+   "name": "Bosun Bootle"
+  },
+  {
+   "id": "countess-bootle-stove",
+   "map": "gl-gc-ballroom",
+   "x": 9,
+   "y": 13,
+   "look": "gc-bootle",
+   "when": {
+    "flag": "countess.away"
    },
    "name": "Bosun Bootle"
   },
@@ -55526,7 +55540,7 @@
    "id": "countess-party0",
    "map": "gl-gc-ballroom",
    "x": 3,
-   "y": 17,
+   "y": 16,
    "look": "gc-crew",
    "talk": [
     {
@@ -55535,15 +55549,15 @@
     }
    ],
    "when": {
-    "flag": "countess.done"
+    "flag": "countess.aboard"
    },
    "name": "One of the crew"
   },
   {
    "id": "countess-party1",
    "map": "gl-gc-ballroom",
-   "x": 5,
-   "y": 18,
+   "x": 4,
+   "y": 15,
    "look": "gc-crew2",
    "talk": [
     {
@@ -55552,7 +55566,7 @@
     }
    ],
    "when": {
-    "flag": "countess.done"
+    "flag": "countess.aboard"
    },
    "name": "One of the crew"
   },
@@ -55560,7 +55574,7 @@
    "id": "countess-party2",
    "map": "gl-gc-ballroom",
    "x": 8,
-   "y": 17,
+   "y": 15,
    "look": "gc-crew",
    "talk": [
     {
@@ -55569,14 +55583,14 @@
     }
    ],
    "when": {
-    "flag": "countess.done"
+    "flag": "countess.aboard"
    },
    "name": "One of the crew"
   },
   {
    "id": "countess-party3",
    "map": "gl-gc-ballroom",
-   "x": 9,
+   "x": 10,
    "y": 14,
    "look": "gc-crew2",
    "talk": [
@@ -55586,14 +55600,14 @@
     }
    ],
    "when": {
-    "flag": "countess.done"
+    "flag": "countess.aboard"
    },
    "name": "One of the crew"
   },
   {
    "id": "countess-party4",
    "map": "gl-gc-ballroom",
-   "x": 3,
+   "x": 2,
    "y": 14,
    "look": "gc-crew",
    "talk": [
@@ -55603,7 +55617,7 @@
     }
    ],
    "when": {
-    "flag": "countess.done"
+    "flag": "countess.aboard"
    },
    "name": "One of the crew"
   },
@@ -55678,7 +55692,7 @@
     }
    ],
    "when": {
-    "flag": "countess.done"
+    "flag": "countess.smile"
    },
    "name": "Captain Clamp"
   },
@@ -140506,13 +140520,15 @@
    },
    {
     "set": {
-     "countess.marching": false
+     "countess.marching": false,
+     "countess.aboard": true,
+     "countess.away": true
     }
    },
    {
     "look": {
-     "x": 6,
-     "y": 12,
+     "x": 7,
+     "y": 13,
      "stay": true,
      "secs": 1.2
     }
@@ -140524,6 +140540,11 @@
    {
     "say": "countess-captain",
     "text": "\"Pegg. Stitch. Buckle. Old Tom. You've got THIN, Tom. You've all been eating your... yes. Good. One a day.\""
+   },
+   {
+    "set": {
+     "countess.smile": true
+    }
    },
    {
     "say": "countess-captain",
@@ -140552,7 +140573,8 @@
    {
     "set": {
      "countess.done": true,
-     "quest.countess.end": true
+     "quest.countess.end": true,
+     "countess.away": false
     }
    },
    {
@@ -140585,9 +140607,73 @@
    {
     "look": {
      "x": 29,
-     "y": 21,
+     "y": 20,
      "stay": true,
-     "secs": 1.6
+     "secs": 1.2
+    }
+   },
+   {
+    "set": {
+     "gc.lean": 0
+    }
+   },
+   {
+    "sfx": "groan"
+   },
+   {
+    "look": {
+     "x": 29,
+     "y": 20,
+     "stay": true,
+     "secs": 1.3
+    }
+   },
+   {
+    "set": {
+     "gc.lean": 2
+    }
+   },
+   {
+    "sfx": "groan"
+   },
+   {
+    "look": {
+     "x": 29,
+     "y": 20,
+     "stay": true,
+     "secs": 1.3
+    }
+   },
+   {
+    "set": {
+     "gc.lean": 0
+    }
+   },
+   {
+    "sfx": "groan"
+   },
+   {
+    "look": {
+     "x": 29,
+     "y": 20,
+     "stay": true,
+     "secs": 1.3
+    }
+   },
+   {
+    "set": {
+     "gc.lean": 1
+    }
+   },
+   {
+    "sfx": "groan"
+   },
+   {
+    "look": {
+     "x": 29,
+     "y": 20,
+     "stay": true,
+     "secs": 1.3
     }
    },
    {
