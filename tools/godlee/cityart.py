@@ -2,7 +2,7 @@
 
   cut(spec)      a building or stall cut-out, changed so no two are the same: "cloudspire/cut_house1|wall=e8c890,hue=40,storey=1,flip=1"
                    wall  tints the pale walls     hue  turns the painted red bands, doors and awnings (degrees)
-                   roof  tints the top third      storey  adds a floor       flip  mirrors it
+                   slate turns orange tiles this colour; roof  tints the top third      storey  adds a floor       flip  mirrors it
   made(name)     things painted here in code: sky-boats, washing lines, dye vats, shrines, lanterns, bunting...
   under(...)     what lies on the ground: cliff faces under the land's edge, stair treads, lower terraces in shade
   people(...)    townsfolk: existing painted figures in new clothes
@@ -54,6 +54,7 @@ def cut(spec):
         if "stall" in name: red = np.maximum(red, np.arange(h)[:, None] < h * .30)
         red = ndi.gaussian_filter(red * np.clip((sat - .35) / .15, 0, 1), .8)[..., None]; rgb = rgb + (_hue(rgb, float(o["hue"])) - rgb) * red
     if "wall" in o: rgb = np.where(top & (name.startswith("cloudspire/cut_h") or name == "init/init_wide"), rgb, rgb * (1 - pale) + rgb * _hex(o["wall"]) / 235 * pale)
+    if "slate" in o: r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; k = np.clip((sat - .45) / .15, 0, 1) * (r - b > 60) * ((np.arange(h) < h * .60)[:, None] | (r > 200) & (np.arange(h) < h * .82)[:, None]); k = ndi.gaussian_filter(k.astype(np.float32), .8)[..., None]; rgb = rgb * (1 - k) + rgb.max(-1, keepdims=True) * _hex(o["slate"]) / 200 * k  # orange roof tiles become slates of this colour
     if "roof" in o: k = np.clip((.46 - np.arange(h) / h) / .20, 0, 1)[:, None, None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k  # fades out down the eaves: a hard edge would show as a line
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
@@ -72,7 +73,11 @@ def thing(w, h):
 
 @lru_cache(None)
 def made(spec):
-    name, _, arg = spec.partition(":"); w, h, fn = MADE[name]; k = U * SS
+    name, _, arg = spec.partition(":")
+    if name not in MADE:  # a city's own drawings: art(cityart) in its city_<id>.py
+        import glob, importlib
+        for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "city_*.py"))): getattr(importlib.import_module(os.path.basename(p)[:-3]), "art", lambda A: None)(sys.modules[__name__])
+    w, h, fn = MADE[name]; k = U * SS
     im = Image.new("RGBA", (int(w * k), int(h * k)), (0, 0, 0, 0)); fn(im, ImageDraw.Draw(im), k, *([arg] if arg else []))
     im = im.resize((int(w * U), int(h * U)), Image.LANCZOS); a = np.asarray(im).astype(np.float32).copy()
     r = np.random.default_rng(sum(map(ord, spec)))  # a painted grain
@@ -465,6 +470,36 @@ def jars(im, d, k, col="8a4a34"):  # two tall glazed jars with cloth lids
         shade(im, ((x - q * .7) * k, (y - .78) * k, (x + q * .7) * k, (y - .5) * k), (214, 190, 140), lambda m: m.ellipse(((x - q * .66) * k, (y - .76) * k, (x + q * .66) * k, (y - .52) * k), fill=255), .7, 1.15, 5); d.line(((x - q * .6) * k, (y - .57) * k, (x + q * .6) * k, (y - .57) * k), fill=(150, 60, 46), width=10)
 
 
+def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot at x, y
+    q = ImageDraw.Draw(im); b = lambda x0, y0, x1, y1, c, r=.03: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.rounded_rectangle(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), int(r * k), fill=255), .6, 1.3, 2)
+    o = lambda x0, y0, x1, y1, c: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.ellipse(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), fill=255), .6, 1.3, 2)
+    if what == "mug": q.arc(((x + .04) * k, (y - .2) * k, (x + .2) * k, (y - .05) * k), 270, 90, fill=INK[:3], width=8); b(-.12, -.24, .1, 0, (206, 92, 62)); o(-.12, -.28, .1, -.18, (92, 58, 40))
+    elif what == "pie": o(-.26, -.14, .26, .04, (236, 232, 222)); o(-.2, -.24, .2, -.02, (222, 164, 86)); q.line(((x - .08) * k, (y - .17) * k, (x + .08) * k, (y - .1) * k), fill=(150, 92, 44), width=5)
+    elif what == "cog":
+        for i in range(8): a = i * math.pi / 4; o(math.cos(a) * .17 - .05, math.sin(a) * .11 - .16, math.cos(a) * .17 + .05, math.sin(a) * .11 - .06, (206, 162, 76))
+        o(-.17, -.22, .17, .0, (218, 174, 84)); o(-.05, -.14, .05, -.08, (70, 60, 54))
+    elif what == "book": b(-.24, -.14, .2, 0, (70, 108, 140)); b(-.2, -.24, .22, -.13, (170, 74, 60)); q.line(((x - .16) * k, (y - .16) * k, (x + .19) * k, (y - .16) * k), fill=(244, 236, 214), width=5)
+    elif what == "jar": b(-.12, -.32, .12, 0, (126, 178, 168), .06); b(-.1, -.38, .1, -.3, (190, 150, 92))
+    elif what == "lamp": b(-.12, -.06, .12, 0, (92, 88, 92)); o(-.11, -.3, .11, -.05, (255, 224, 132)); b(-.07, -.36, .07, -.28, (92, 88, 92))
+    elif what == "clock": o(-.17, -.36, .17, -.02, (190, 140, 74)); o(-.12, -.31, .12, -.07, (248, 242, 226)); q.line((x * k, (y - .28) * k, x * k, (y - .19) * k, (x + .06) * k, (y - .15) * k), fill=INK[:3], width=5)
+    elif what == "towel": b(-.24, -.1, .24, 0, (232, 226, 212)); b(-.22, -.18, .22, -.08, (120, 172, 188)); b(-.2, -.26, .2, -.16, (226, 170, 160))
+    elif what == "iron": b(-.26, -.1, .22, 0, (96, 100, 112)); b(.06, -.12, .24, .02, (255, 150, 56))
+
+
+def _table(w, front):
+    def draw(im, d, k, on="mug"):
+        c = (164, 112, 66)
+        for x in ((.08, w - .24) if not front else ()): shade(im, (x * k - 4, .7 * k, (x + .16) * k + 4, 1.22 * k), dim3(c, .7), lambda m, x=x: m.rectangle((x * k, .7 * k, (x + .16) * k, 1.18 * k), fill=255), .6, 1.2, 2)
+        if front: shade(im, (.04 * k - 4, .7 * k, (w - .04) * k + 4, 1.24 * k), dim3(c, .8), lambda m: m.rectangle((.06 * k, .7 * k, (w - .06) * k, 1.18 * k), fill=255), .6, 1.15, 3); [ImageDraw.Draw(im).rectangle(((i + .16) * k, .86 * k, (i + .84) * k, 1.1 * k), outline=dim3(c, .5), width=6) for i in range(w)]
+        else: shade(im, (.1 * k, .72 * k, (w - .1) * k, .92 * k), dim3(c, .62), lambda m: m.rectangle((.12 * k, .72 * k, (w - .12) * k, .88 * k), fill=255), .7, 1.1, 2)
+        shade(im, (0, .36 * k, w * k, .82 * k), c, lambda m: m.rounded_rectangle((.03 * k, .4 * k, (w - .03) * k, .78 * k), int(.07 * k), fill=255), .8, 1.25, 4); q = ImageDraw.Draw(im)
+        for i in range(1, 3): q.line((.1 * k, (.4 + i * .125) * k, (w - .1) * k, (.4 + i * .125) * k), fill=dim3(c, .84), width=3)
+        for i, what in enumerate(on.split("-")): ontop(im, k, i + .5, .66, what)
+    return draw
+def dim3(c, f): return tuple(int(v * f) for v in c)
+for _w in (1, 2, 3): MADE[f"table{_w}"] = (_w, 1.25, _table(_w, False)); MADE[f"counter{_w}"] = (_w, 1.25, _table(_w, True))  # wooden tables and shop counters: made/table2:mug-book
+
+
 def picture(spec): return made(spec[5:]) if spec.startswith("made/") else cut(spec)
 
 
@@ -540,15 +575,42 @@ def treads(im, boxes, PX, rock, colour=(186, 172, 150)):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
+def gorge(land, PX, rock, wob, river=None, A=3):
+    """Looking down into a deep gorge: a rock wall falling away from the land's edge, and far below, in blue haze, the valley floor with
+    its river, gravel banks and trees as small as moss. river: its bends, [(x, y), ...] in tiles; without them it follows the cliff."""
+    H, W = land.shape; q = 8; up = lambda m, how=Image.BICUBIC: np.asarray(Image.fromarray(m.astype(np.float32)).resize((W, H), how)); r = np.random.default_rng(8)
+    noise = lambda s, seed: (lambda n: n / n.std())(ndi.gaussian_filter(np.random.default_rng(seed).standard_normal((H // q + 1, W // q + 1)), PX / q * s))[: len(land[::q]), : len(land[0, ::q])]
+    d0 = ndi.distance_transform_edt(~land[::q, ::q]) * q / PX; far = up(d0); soft = up(ndi.gaussian_filter(d0, PX / q * .9) + noise(1.6, 3) * .22); lumpy = up(noise(.8, 5))
+    from scipy.interpolate import splev, splprep
+    if river:  # a smooth line through its bends
+        px, py = splev(np.linspace(0, 1, 600), splprep(np.array(river, float).T, s=0, k=min(3, len(river) - 1))[0]); m = Image.new("L", (W // q + 1, H // q + 1), 255)
+        ImageDraw.Draw(m).line([((x + A) * PX / q, (y + A) * PX / q) for x, y in zip(px, py)], fill=0, width=1); soft = 4.0 + up(ndi.gaussian_filter(ndi.distance_transform_edt(np.asarray(m) > 0) * q / PX, 1.1)[: len(d0), : len(d0[0])]) + up(noise(1, 4)) * .05
+    small = np.asarray(Image.fromarray(np.clip(rock, 0, 255).astype(np.uint8)).resize((rock.shape[1] // 3, rock.shape[0] // 3), Image.LANCZOS)).astype(np.float32); tex = np.tile(small, (H // small.shape[0] + 1, W // small.shape[1] + 1, 1))[:H, :W].mean(-1); tex = blur(tex - tex.mean(), 1.6)
+    floor = np.array([92, 112, 128], np.float32) + (lumpy * 5 + tex * .30)[..., None]  # scree and meadow, a long way down
+    wood = np.zeros((H, W), np.float32); im = Image.fromarray(np.zeros((H, W), np.uint8)); d = ImageDraw.Draw(im); lit = Image.fromarray(np.zeros((H, W), np.uint8)); dl = ImageDraw.Draw(lit)
+    for _ in range(int(H * W / PX / PX * 16)):  # the woods: clumps of tiny round trees
+        x, y = int(r.integers(W)), int(r.integers(H)); s = PX * r.uniform(.07, .15)
+        if lumpy[y, x] > .55 and abs(soft[y, x] - 4.0) > .62: d.ellipse((x - s, y - s, x + s, y + s), fill=255); dl.ellipse((x - s * .7, y - s * .85, x + s * .35, y + s * .1), fill=255)
+    wood, lit = (blur(np.asarray(i).astype(np.float32) / 255, 2)[..., None] for i in (im, lit))
+    floor = floor * (1 - wood) + np.array([58, 88, 92], np.float32) * wood; floor += lit * 16
+    away = np.abs(soft - 4.0) + lumpy * .05; bank = np.clip((.50 - away) / .22, 0, 1)[..., None] * .8; wet = np.clip((.28 - away) / .09, 0, 1)[..., None]
+    floor = floor * (1 - bank) + np.array([136, 146, 150], np.float32) * bank; floor = floor * (1 - wet) + (np.array([112, 158, 178], np.float32) + np.clip(lumpy, 0, 1)[..., None] * 26) * wet
+    t = np.clip((far + wob * .06) / 2.3, 0, 1); ledge = t * 4 - np.floor(t * 4)  # the wall: four broken shelves, darkest right under the edge
+    wall = np.array([86, 78, 80], np.float32) * (.42 + .62 * t)[..., None] + (tex * .55 + np.exp(-((ledge - .9) / .09) ** 2) * 15 - np.exp(-(ledge / .16) ** 2) * 12)[..., None]
+    k = np.clip((t - .62) / .38, 0, 1)[..., None]; k = k * k * (3 - 2 * k); wall = wall * (1 - .45 * t[..., None]) + np.array([92, 112, 128], np.float32) * .45 * t[..., None]
+    return wall * (1 - k) + floor * k
+
+
 def under(im, raw, city, A, PX, rock, cloud=None):
     """cloud: the sky texture, laid right up to the land's own edge, so no white ring is left between the two.
     Paints cliff faces below the land's edge (where it stands over cloud), stair treads, and shade on lower terraces."""
     th, tw = len(raw), len(raw[0]); a = np.asarray(im.convert("RGB")).astype(np.float32).copy(); H, W = a.shape[:2]
-    sky = np.array([[k == "cloud" for k in r] for r in raw]); r = np.random.default_rng(4)
+    sky = np.array([[k == city.get("drop", "cloud") for k in r] for r in raw]); r = np.random.default_rng(4)
     big = np.pad(sky, A, mode="edge"); mask = np.asarray(Image.fromarray((~big).astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
     wob = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 3); wob = np.asarray(Image.fromarray((wob / wob.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
     land = blur(mask, PX * .12) + wob * .05 > .5
-    if cloud is not None and sky.any():
+    if sky.any() and city.get("drop") == "cliff": a = np.where(land[..., None], a, gorge(land, PX, rock, wob, city.get("river"), A))
+    if cloud is not None and sky.any() and city.get("drop", "cloud") == "cloud":
         wob2 = ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), 4); wob2 = np.asarray(Image.fromarray((wob2 / wob2.std()).astype(np.float32)).resize((W, H), Image.BILINEAR))
         built = np.pad(np.array([[k in ("plank", "bridge", "steps", "stonewall") for k in row] for row in raw]), A, mode="edge"); built = np.kron(built, np.ones((PX, PX), bool)); land = (blur(np.kron(~big, np.ones((PX, PX), np.float32)), PX * .30) + wob * .05 + wob2 * .07 > .5) | built  # wandering, but never where something is built
         soft = np.clip(ndi.gaussian_filter(land.astype(np.float32), 1.1), 0, 1)[..., None]; a = cloud * (1 - soft) + a * soft
@@ -562,6 +624,15 @@ def under(im, raw, city, A, PX, rock, cloud=None):
         mist = np.clip((t - .55) / .45, 0, 1)[..., None] ** 1.3; lip = np.exp(-depth / (PX * .06))[..., None]
         a = np.where(face[..., None], (cliff * (1 - mist) + a * mist) * (1 - .45 * lip), a)
         inside = ndi.distance_transform_edt(land) / PX; a *= np.where(land, 1 - .30 * np.exp(-inside * 7), 1)[..., None]  # the rounded edge of the land itself
+    if city.get("rise"):  # rock walls standing up behind the land: a lit, streaky face, dark at its foot, with a bright lip on top
+        big = np.array([[k == "rock" for k in r] for r in raw]); lab, n = ndi.label(big); big &= np.isin(lab, [i for i in range(1, n + 1) if (lab == i).sum() > 5])
+        m = np.asarray(Image.fromarray(np.pad(big, A, mode="edge").astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
+        rk = blur(m, PX * .12) + wob * .05 > .5; up = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)
+        for y in range(H - 1, -1, -1): run = np.where(rk[y], run + 1, 0); up[y] = run
+        tall = city["rise"] * PX * (1 + wob * .16); face = (up > 0) & (up < tall); t = np.clip(up / tall, 0, 1)[..., None]
+        streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 2)), (PX / 16, 1.3)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std() * 11
+        wall = np.array(city.get("wallcolour", [118, 104, 94])) * (.55 + .55 * t) + (streak + np.sin(up / PX * 7 + wob * 2) * 6)[..., None]; lip = np.exp(-np.abs(tall - up) / (PX * .05))[..., None] * (rk[..., None])
+        a = np.where(face[..., None], a * .25 + wall * .75, a) + lip * 38; near = ndi.distance_transform_edt(~rk) / PX; a *= np.where(rk, 1, 1 - .42 * np.exp(-near * 3.2))[..., None]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); lay = Image.new("RGBA", im.size, (30, 24, 48, 0)); d = ImageDraw.Draw(lay)
     for x0, y0, x1, y1, dark in city.get("shade", []): d.rectangle(((x0 + A) * PX, (y0 + A) * PX, (x1 + A) * PX, (y1 + A) * PX), fill=(30, 24, 48, int(dark * 255)))
     la = np.array(lay.filter(ImageFilter.GaussianBlur(PX * .25))); la[..., 3] = np.where(land, la[..., 3], 0); im.alpha_composite(Image.fromarray(la)); d = ImageDraw.Draw(im, "RGBA")
@@ -736,7 +807,10 @@ def people(figs, name="folk", tall=None):
             r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; skin = (r > 150) & (r > g) & (g > b) & (sat > .12) & (sat < .5) & (mx > o.get("skin", 175))
             w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
             w = ndi.gaussian_filter(w, .8)[..., None]
-            a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255); im = Image.fromarray(a.astype(np.uint8), "RGBA")
+            a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
+            if o.get("tint"):  # grey clothes have no colour to turn: dye them
+                g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
+            im = Image.fromarray(a.astype(np.uint8), "RGBA")
         if "h" in o: entry["h"] = o["h"]
         if o.get("still"): entry["still"] = True
         if o.get("battle"):  # a recruit fights in the same clothes

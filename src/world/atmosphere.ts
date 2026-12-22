@@ -112,6 +112,7 @@ export class Atmosphere {
       }
       if (k === "campfire" || k === "fire") this.fires.push([tx, ty]);
       if (WATER.has(k)) { this.water.push([tx, ty]); if (warm) this.warmWater.push([tx, ty]); }
+      if (k === "boiler" && map.file.id.startsWith("gl-ch-")) this.warmWater.push([tx, ty]); // Clanghammer's vents and kettles
       if (k === "wetfloor" && warm && hash(tx, ty) > 0.85) this.warmWater.push([tx, ty]);
       if (GRASSY.has(k)) this.grass.push([tx, ty]);
     }

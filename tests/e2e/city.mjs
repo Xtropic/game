@@ -2,6 +2,7 @@
 // build). CITY=<id> picks the place (cloudspire unless said); its own walk is tests/e2e/city-<id>.mjs, which gets the
 // helpers below. PART=<district map id> tours just that district: up to every person and find, and in and out of every room
 // (run the districts side by side; each keeps its own log). FULL=1 also walks up to every person and find on each map it tours and says how long that takes.
+// WALK=<name> plays city-<name>.mjs instead, for a place with more than one walk.
 // Screens to test-results/city-*.jpg.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -92,7 +93,7 @@ try {
     for (const r of new Set(rooms)) await house(r, () => tour(`in-${r}`));
   };
   if (process.env.PART) await part(process.env.PART);
-  else await (await import(`./city-${CITY}.mjs`)).default({ page, press, ex, flags, shot, read, pick, painted, walk, through, find, talk, house, tour, ok, fail });
+  else await (await import(`./city-${process.env.WALK ?? CITY}.mjs`)).default({ page, press, ex, flags, shot, read, pick, painted, walk, through, find, talk, house, tour, ok, fail });
   // the photographs: a TV-sized page, stood where Lee was each time
   const tv = await b.newPage({ viewport: TV }); tv.setDefaultTimeout(120000); await tv.goto(page.url()); await tv.waitForFunction(() => window.__lull?.explore);
   for (const [n, m, x, y, f] of views) {
