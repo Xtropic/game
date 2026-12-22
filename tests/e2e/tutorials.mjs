@@ -112,6 +112,7 @@ try {
   if (!said.some((l) => /pick Run/.test(l))) fail("no prompt to Run"); else ok("prompted to Run once the sock was thrown");
   await settle((t) => t.id === "guide");
   await settle(); await shot("5-stall-after");
+  for (let i = 0; i < 10 && (await top()).shop; i++) await key("Escape", 400); // Lee stands at the stall: one press too many asks for the shop again
   f = await F();
   if (!cards.has("items")) fail("no items card at the end of the stall"); else ok("items card shown");
   if (cards.has("thrown") || cards.has("leaving")) fail("the stall ends on more than one card"); else ok("just the one card");
