@@ -93,7 +93,8 @@ try {
   await g.f.evaluate(() => { window.__lull.game.kith.ash.name = "Charlee"; });
   // the console takes the graphics back and returns them
   await g.wait(1000); const lose = await g.f.evaluate(async () => { const gl = window.__lull.game.app.renderer.gl, x = gl.getExtension("WEBGL_lose_context"); if (!x) return false; x.loseContext(); await new Promise((r) => setTimeout(r, 800)); x.restoreContext(); return true; });
-  if (lose) { await g.wait(2500); await g.shot("graphics-back"); check(await g.f.evaluate(() => !window.__lull.game.app.renderer.gl.isContextLost()), "the picture comes back after the graphics are lost (see xbox-graphics-back.png)"); }
+  if (lose) { await g.wait(4000); const pic = (await g.shot("graphics-back")).toString("base64");
+    const black = await g.f.evaluate(async (b) => { const m = await createImageBitmap(await (await fetch(`data:image/png;base64,${b}`)).blob()), c = new OffscreenCanvas(m.width, m.height).getContext("2d"); c.drawImage(m, 0, 0); const d = c.getImageData(0, 0, m.width, m.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (!d[i] && !d[i + 1] && !d[i + 2]) n++; return n / (d.length / 4); }, pic); check(black < 0.01, `no black squares where pictures were (${(black * 100).toFixed(1)}% black)`); check(await g.f.evaluate(() => !window.__lull.game.app.renderer.gl.isContextLost()), "the picture comes back after the graphics are lost (see xbox-graphics-back.png)"); }
   check(!g.errs.length, `no page errors ${g.errs.join(" | ")}`); await g.ctx.close();
 
   // ---------------------------------------------------------------- a frame that may keep nothing at all
