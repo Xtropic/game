@@ -613,5 +613,27 @@
   "rig": "person",
   "h": 56,
   "still": true
+ },
+ "gg-prof": {
+  "rig": "person",
+  "h": 58,
+  "file": "gg-prof.webp"
+ },
+ "gl-lampcrab": {
+  "rig": "beast",
+  "h": 30,
+  "left": true,
+  "file": "gl-lampcrab.webp"
+ },
+ "gg-clonk": {
+  "rig": "beast",
+  "h": 52,
+  "file": "gg-clonk.webp"
+ },
+ "uk-grum": {
+  "file": "uk-grum.webp",
+  "rig": "beast",
+  "h": 62,
+  "left": true
  }
 }

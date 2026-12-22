@@ -43,7 +43,7 @@ export interface MapFile {
   places?: Place[];
   ways?: Way[];
   /** An adventure place (src/world/adventure.ts): tiles that change, lamps, how dark it is and how far Lee's own lamp reaches, and what he's trying to do here. */
-  states?: MapState[]; lights?: MapLight[]; dark?: { alpha: number; lamp: number }; aims?: Aim[];
+  states?: MapState[]; lights?: MapLight[]; dark?: { alpha: number; lamp: number }; aims?: Aim[]; /** flags cleared each time Lee comes in (fallen planks) */ resets?: string[];
 }
 
 export const TILE_DEFS: Record<TileKind, TileDef> = {

@@ -15,7 +15,7 @@ Builds a ground for the map from pieces of the paintings we already have, so it 
 The entry in public-godlee/painted/index.json is marked "interim": true; paintedmap.py replaces it when the real
 painting arrives. Needs numpy, scipy, Pillow.
 """
-import glob, json, os, sys
+import fcntl, glob, json, os, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from scipy.ndimage import gaussian_filter, map_coordinates, label as cc_label, find_objects
@@ -415,10 +415,13 @@ def build(mid, pats):
         for y in range(th):
             for x in range(tw):
                 if raw[y][x] == "exit": raw[y][x] = next((raw[y + dy][x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] in ("steps", "bridge", "plank", "path", "cobble", "cavefloor", "sand")), "path")
-        if "cave" in city: raw = [["sand" if k == "wetfloor" else k for k in r] for r in raw]
+    if city and "cave" in city:  # ground the tide covers is the same ground as the rest; and outdoors the cliffs have grass on top
+        flat = [k for r in raw for k in r if k in ("cavefloor", "sand", "snow", "path")]; common = max(set(flat), key=flat.count) if flat else "cavefloor"
+        raw = [[common if k == "wetfloor" else k for k in r] for r in raw]; turf = city["cave"].get("open") and city["cave"].get("turf", "grass")
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
+    if city and "cave" in city: kinds = [[turf if turf and k == "rock" else k for k in r] for r in kinds]
     if inside: kinds = [["plank" if k == "path" else k for k in r] for r in kinds]
     pots = []
     if inside:  # an indoor plant is a pot on the floor, not a patch of grass
@@ -697,8 +700,10 @@ def build(mid, pats):
             q.save(f"{OUT}/{dname}/{fname}", quality=88, method=4)
             fj.append({"f": fname, "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / PX, 6)})
         json.dump(fj, open(f"{OUT}/{dname}/fronts.json", "w")); entry["fronts"] = "fronts.json"  # rooms have none: no empty file
-    idx = json.load(open(f"{OUT}/index.json")); idx[mid] = entry
-    json.dump(idx, open(f"{OUT}/index.json", "w"), indent=1)
+    with open(os.path.join(tempfile.gettempdir(), "godlee-painted.lock"), "w") as lock:  # several maps can be painted at once, each by its own command
+        fcntl.flock(lock, fcntl.LOCK_EX); idx = json.load(open(f"{OUT}/index.json")); idx[mid] = entry
+        with open(f"{OUT}/index.json.new", "w") as f: json.dump(idx, f, indent=1)
+        os.replace(f"{OUT}/index.json.new", f"{OUT}/index.json")
     im.convert("RGB").resize((W // 4, H // 4)).save(os.path.join(os.environ.get("QC", "/tmp"), f"collage-{mid}.jpg"), quality=80)
     print(mid, tw, th, region, "fronts", len(fronts), os.path.getsize(f"{OUT}/{dname}/ground.webp") // 1024, "KB", flush=True)
 

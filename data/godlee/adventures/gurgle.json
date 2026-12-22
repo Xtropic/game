@@ -85,6 +85,9 @@
   "gurgle.wickwaits",
   "gurgle.turned"
  ],
+ "apart": [
+  "gurgle-pup"
+ ],
  "first": {
   "stage": "g8",
   "glStar": true
