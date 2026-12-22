@@ -20,7 +20,7 @@ PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/
 STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
 
 
-PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
+PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .42, .07, .56), (0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
            "tidewhistle/house_a": [(.955, .5, 1, .62), (.09, .1, .16, .16)], "tidewhistle/house_b": [(.905, .66, 1, .83), (.925, .28, 1, .5)], "tidewhistle/house_c": [(.80, .395, .90, .60), (.90, .30, 1, .42)], "lighthouse/keeper_cottage": [(.895, .29, .96, .50)]}
 SLABS = {"lighthouse/keeper_cottage": [(0, .84, .25, 1)]}  # a corner of blue ground left on
 # where the roof is, as shares of the picture, for the ones whose eaves slope
@@ -53,6 +53,9 @@ def cut(spec):
     for x0, y0, x1, y1 in SLABS.get(name, ()):
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = b[..., 2] > b[..., 0] + 8; b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
     if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
+    if name == "tidewhistle/belltower":  # planks behind the bell, where a scrap was cut away
+        H, W = a.shape[:2]; y0, y1, x0, x1 = int(.355 * H), int(.45 * H), int(.09 * W), int(.215 * W); b = a[y0:y1, x0:x1]; g = b[..., :3]; odd = (b[..., 3] < 250) | (g[..., 1] > g[..., 0] - 22) & (g.max(-1) > 60)
+        m = ndi.binary_dilation(odd, iterations=4); wood = np.array([np.median(r[~k], 0) if (~k).sum() > 4 else (0, 0, 0) for r, k in zip(g, m)]); wood[wood.sum(-1) < 30] = (116, 72, 44); b[m, :3] = np.broadcast_to(wood[:, None], g.shape)[m]; b[m, 3] = 255
     if name in ("lighthouse/keeper_cottage", "gloam/house"):  # scraps of its old background, under the right eave and along its left foot
         H, W = a.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]; low, blue = a[..., :3].min(-1), a[..., 2] - a[..., 0]
         lab, n = ndi.label((low > 214) & (xx > W * .84) & (yy > H * .2) & (yy < H * .48)); big = [i for i in range(1, n + 1) if (lab == i).sum() > 40]
@@ -813,12 +816,14 @@ def under(im, raw, city, A, PX, rock, cloud=None):
     for y in range(-A, th + A):  # stairs: lit treads, dark risers, carrying on past the map's edge
         for x in range(-A, tw + A):
             if at(x, y) != "steps": continue
-            S1, S0, S2 = map(tuple, city.get("stair", ((sr, sg, sb), dk, (222, 214, 200)))); tint = lambda c, v: tuple(int(q + v) for q in c)  # treads, risers, lit edges: grey stone unless the district says stair=(...)
+            S1, S0, S2 = map(tuple, city.get("stair", ((sr, sg, sb), dk, (min(255, sr + 42), min(255, sg + 44), min(255, sb + 46))))); tint = lambda c, v: tuple(int(q + v) for q in c)  # treads, risers, lit edges: grey stone unless the district says stair=(...)
             X, Y = (x + A) * PX, (y + A) * PX; across = any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in city.get("sideways", []))
             for i in range(4):
                 o = i * PX / 4; v = int(r.integers(-7, 8))
-                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=tint(S1, v - 6)); d.rectangle((X + o, Y, X + o + PX * .06, Y + PX), fill=S0)
+                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=tint(S1, v - 6)); d.rectangle((X + o, Y, X + o + PX * .09, Y + PX), fill=S0); d.line((X + o + PX * .11, Y, X + o + PX * .11, Y + PX), fill=S2, width=4)
                 else: d.rectangle((X, Y + o, X + PX, Y + o + PX / 4), fill=tint(S1, v)); d.rectangle((X, Y + o + PX * .18, X + PX, Y + o + PX / 4), fill=S0); d.line((X, Y + o + 2, X + PX, Y + o + 2), fill=S2, width=3)
+            for dy, oy in ((-1, -6), (1, PX - 8)):  # low walls beside a flight that runs sideways
+                if across and at(x, y + dy) != "steps": d.rectangle((X, Y + oy, X + PX, Y + oy + 14), fill=S0); d.rectangle((X, Y + oy, X + PX, Y + oy + 8), fill=tint(S1, 20))
             for dx, ox in ((-1, 0), (1, PX - 8)):
                 if not across and at(x + dx, y) != "steps": d.rectangle((X + ox, Y, X + ox + 8, Y + PX), fill=(84, 74, 66))
     return im

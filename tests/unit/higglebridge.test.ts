@@ -1,4 +1,7 @@
 // Higglebridge's own jokes: haggling backwards with Ma Crust pays out one pie, once; the town notices when its clock is mended.
+import hgArt from "../../tools/godlee/city_art/higglebridge.json";
+import twArt from "../../tools/godlee/city_art/tidewhistle.json";
+import { MAPS } from "../../src/world/content";
 import { expect, it } from "vitest";
 import { StoryRunner, type Actor, type Flags, type StoryHost, type Story } from "../../src/story/story";
 import godlee from "../../data/godlee/story.json";
@@ -32,4 +35,17 @@ it.each([["higglebridge", ["mayor", "bargee", "bridge", "miller"], "hgswap"], ["
   }
   expect(JSON.stringify(story).split(`"${town}.done":true`).length, "set in one place").toBe(2);
   const giver = story.actors.find((a) => JSON.stringify(a.talk ?? "").includes(`"${town}.done":true`))!; expect(JSON.stringify(giver.talk)).toContain(`quest.${quest}.end`);
+});
+it("the flour story holds together whenever Lee does it", () => {
+  const done = { "higglebridge.done": true, "quest.hgswap.end": true };
+  expect(talk(who("miller"), { stage: "g31" })).toContain("piling up"); expect(talk(who("miller"), { stage: "g31", ...done })).not.toContain("piling up");
+  expect(talk(who("bargee"), { stage: "g50", ...done })).toContain("If that lamp's ever lit"); expect(talk(who("bargee"), { stage: "g110", ...done })).not.toContain("lamp");
+});
+it("no planter, lantern or crate stands on a doorstep in the medium towns", () => {
+  for (const town of [hgArt, twArt]) for (const [id, art] of Object.entries(town as unknown as Record<string, { items: { pic: string; x: number; y: number; w: number }[] }>)) {
+    const map = MAPS[id] as unknown as { legend: Record<string, string>; rows: string[] };
+    map.rows.forEach((row, y) => [...row].forEach((c, x) => { if (map.legend[c] !== "door") return;
+      const blocks = art.items.filter((i) => /^made\/(planter|lantern|crates|barrels|flowerbed)/.test(i.pic) && i.x < x + 0.9 && i.x + i.w > x + 0.1 && i.y > y - 1 && i.y < y + 2);
+      expect(blocks, `${id} door ${x},${y}`).toEqual([]); }));
+  }
 });

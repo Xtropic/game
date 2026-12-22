@@ -429,6 +429,7 @@
   "higglebridge-weigher": "Miss Scruple of the Weigh House",
   "higglebridge-candle": "Tallow Dip",
   "higglebridge-cheese": "Mr Rindle",
+  "higglebridge-greeter": "A boy selling directions",
   "higglebridge-bargee": "Mabel Plank, bargee",
   "higglebridge-bridge": "Old Wilf, who minds the bridge",
   "higglebridge-angler": "Perkin, who is fishing",
@@ -567,7 +568,6 @@
   "tidewhistle-dryfeet": "A Tidewhistler with dry feet",
   "tidewhistle-pointer": "A man with sandy boots",
   "q-twbells-1a-find": "Something jingling",
-  "q-twbells-2-find": "Three empty hooks",
   "limpet": "Limpet",
   "q-twpost-2-find": "The last parcel",
   "countess-bootle": "Bosun Bootle",
@@ -36152,7 +36152,11 @@
       },
       {
        "say": "higglebridge-mayor",
-       "text": "\"You see? Everybody goes home feeling lovely. Try it yourself, with Ma Crust in the pie shop on Pudding Lane.\""
+       "text": "\"You see? Everybody goes home feeling lovely. Try it yourself, with Ma Crust in the pie shop on Pudding Lane. And if you like helping people, Tuppence is just down there by the stalls. She needs it.\""
+      },
+      {
+       "say": "higglebridge-mayor",
+       "text": "\"I swapped her a fish for this spade. I don't need a spade. Best swap I ever made!\""
       }
      ]
     }
@@ -36251,16 +36255,42 @@
            "text": "\"Is that the RIGHT time? Then I can catch the tide! Biscuit! Up! We're taking Mrs Crumb her flour!\""
           },
           {
-           "say": "",
-           "text": "Down at the quay the carters come out from behind their carts. One picks up a sack. Then they all do."
+           "if": {
+            "stage": "g110"
+           },
+           "then": [
+            {
+             "say": "",
+             "text": "Down at the quay all the carters run to help. Every sack in the mill goes on board."
+            }
+           ],
+           "else": [
+            {
+             "say": "",
+             "text": "Down at the quay the carters come out from behind their carts. One picks up a sack. Then they all do."
+            }
+           ]
           },
           {
            "say": "rhea",
            "text": "\"Everybody gave a bit more than they had to. That's how it got mended.\""
           },
           {
-           "say": "higglebridge-bargee",
-           "text": "\"And I'll tell you what, Lee. If that lighthouse lamp is ever lit for help, I'll come. Biscuit too. With a full boat.\""
+           "if": {
+            "stage": "g110"
+           },
+           "then": [
+            {
+             "say": "higglebridge-bargee",
+             "text": "\"And I'll tell you what, Lee. Any time you need a boat, I'll come. Biscuit too.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "higglebridge-bargee",
+             "text": "\"And I'll tell you what, Lee. If that lighthouse lamp is ever lit for help, I'll come. Biscuit too. With a full boat.\""
+            }
+           ]
           },
           {
            "set": {
@@ -36346,7 +36376,7 @@
              },
              "then": [
               {
-               "choose": "Take the hammer to the clock tower, in the square in the Haggle.",
+               "choose": "Take the hammer up Tumble Lane to the clock tower, by the market.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -36358,6 +36388,10 @@
                   {
                    "say": "higglebridge-tuppence",
                    "text": "\"Morning! Want to swap something? I'll swap anything. I swapped my surname once. Got a very nice cake for it.\""
+                  },
+                  {
+                   "say": "higglebridge-tuppence",
+                   "text": "\"The fish? That was the Mayor's. Don't tell him, but I'd have taken a much smaller fish.\""
                   }
                  ]
                 }
@@ -36371,7 +36405,7 @@
                },
                "then": [
                 {
-                 "choose": "Swap the boathook. Miss Rusk's scrapyard is on the north side of Duckpaddle Wharf, the round house with the thatched roof.",
+                 "choose": "Swap the boathook. Miss Rusk's scrapyard is on this side of the river. It's the round house with the thatched roof.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -36383,6 +36417,10 @@
                     {
                      "say": "higglebridge-tuppence",
                      "text": "\"Morning! Want to swap something? I'll swap anything. I swapped my surname once. Got a very nice cake for it.\""
+                    },
+                    {
+                     "say": "higglebridge-tuppence",
+                     "text": "\"The fish? That was the Mayor's. Don't tell him, but I'd have taken a much smaller fish.\""
                     }
                    ]
                   }
@@ -36396,7 +36434,7 @@
                  },
                  "then": [
                   {
-                   "choose": "Swap the cheese. Old Wilf minds the bridge at Duckpaddle Wharf, and he's missed his lunch.",
+                   "choose": "Swap the cheese. Go down to the river and turn right for the big bridge. Old Wilf is on it, and he's missed his lunch.",
                    "options": [
                     {
                      "label": "I'm on it",
@@ -36408,6 +36446,10 @@
                       {
                        "say": "higglebridge-tuppence",
                        "text": "\"Morning! Want to swap something? I'll swap anything. I swapped my surname once. Got a very nice cake for it.\""
+                      },
+                      {
+                       "say": "higglebridge-tuppence",
+                       "text": "\"The fish? That was the Mayor's. Don't tell him, but I'd have taken a much smaller fish.\""
                       }
                      ]
                     }
@@ -36421,7 +36463,7 @@
                    },
                    "then": [
                     {
-                     "choose": "Swap the rope. Alby's on the green in the Haggle, and his goat keeps wandering off.",
+                     "choose": "Swap the rope. Go back up Tumble Lane. Alby's on the green, on the left by the pond, and his goat keeps wandering off.",
                      "options": [
                       {
                        "label": "I'm on it",
@@ -36433,6 +36475,10 @@
                         {
                          "say": "higglebridge-tuppence",
                          "text": "\"Morning! Want to swap something? I'll swap anything. I swapped my surname once. Got a very nice cake for it.\""
+                        },
+                        {
+                         "say": "higglebridge-tuppence",
+                         "text": "\"The fish? That was the Mayor's. Don't tell him, but I'd have taken a much smaller fish.\""
                         }
                        ]
                       }
@@ -36446,7 +36492,7 @@
                      },
                      "then": [
                       {
-                       "choose": "Swap the button. Mabel Plank the bargee is on the quay at Duckpaddle Wharf, holding her trousers up.",
+                       "choose": "Swap the button. Go past the clock tower and down Tumble Lane to the river. Mabel Plank is on the quay, holding her trousers up.",
                        "options": [
                         {
                          "label": "I'm on it",
@@ -36458,6 +36504,10 @@
                           {
                            "say": "higglebridge-tuppence",
                            "text": "\"Morning! Want to swap something? I'll swap anything. I swapped my surname once. Got a very nice cake for it.\""
+                          },
+                          {
+                           "say": "higglebridge-tuppence",
+                           "text": "\"The fish? That was the Mayor's. Don't tell him, but I'd have taken a much smaller fish.\""
                           }
                          ]
                         }
@@ -36466,7 +36516,7 @@
                      ],
                      "else": [
                       {
-                       "toast": "Take the hammer to the clock tower, in the square in the Haggle."
+                       "toast": "Take the hammer up Tumble Lane to the clock tower, by the market."
                       }
                      ]
                     }
@@ -36508,7 +36558,7 @@
                  }
                 },
                 {
-                 "toast": "Swap the button. Mabel Plank the bargee is on the quay at Duckpaddle Wharf, holding her trousers up."
+                 "toast": "Swap the button. Go past the clock tower and down Tumble Lane to the river. Mabel Plank is on the quay, holding her trousers up."
                 }
                ]
               },
@@ -36644,7 +36694,7 @@
                },
                "then": [
                 {
-                 "choose": "Look at the end of Tumble Lane, where it meets the river, and work out what happened.",
+                 "choose": "Look at the bottom of Tumble Lane, where it meets the river, and work out what happened.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -36673,7 +36723,7 @@
                  },
                  "then": [
                   {
-                   "choose": "Ask who saw or heard something: Ivy, by Tumble Lane in Cobblers' Row, and Perkin, on the jetty past the bridge at Duckpaddle Wharf.",
+                   "choose": "Go down Tumble Lane and ask who heard something: Ivy, near the bottom, on the right. Then Perkin, down at the river, on the jetty past the bridge.",
                    "options": [
                     {
                      "label": "I'm on it",
@@ -36827,7 +36877,7 @@
          }
         },
         {
-         "toast": "Swap the cheese. Old Wilf minds the bridge at Duckpaddle Wharf, and he's missed his lunch."
+         "toast": "Swap the cheese. Go down to the river and turn right for the big bridge. Old Wilf is on it, and he's missed his lunch."
         }
        ],
        "else": [
@@ -36991,8 +37041,8 @@
   {
    "id": "higglebridge-twin1",
    "map": "gl-hg-haggle",
-   "x": 17,
-   "y": 26,
+   "x": 20,
+   "y": 25,
    "look": "hg-twin1",
    "talk": [
     {
@@ -37031,7 +37081,7 @@
          }
         },
         {
-         "toast": "Look at the end of Tumble Lane, where it meets the river, and work out what happened."
+         "toast": "Look at the bottom of Tumble Lane, where it meets the river, and work out what happened."
         }
        ],
        "else": [
@@ -37458,8 +37508,19 @@
      },
      "then": [
       {
+       "sfx": "bong"
+      },
+      {
        "say": "",
-       "text": "TICK. TOCK. TICK. TOCK. He sounds very pleased with himself."
+       "text": "TICK. TOCK. BONG! BONG! BONG!"
+      },
+      {
+       "say": "",
+       "text": "Outside, somebody shouts \"LUNCH!\" You can hear them all running."
+      },
+      {
+       "say": "rhea",
+       "text": "\"They do that every time.\""
       }
      ],
      "else": [
@@ -37520,6 +37581,50 @@
     "flag": "quest.hgpumpkin.end"
    },
    "name": "Big Maureen"
+  },
+  {
+   "id": "higglebridge-float1",
+   "map": "gl-hg-wharf",
+   "x": 28,
+   "y": 14,
+   "look": "hg-crew",
+   "talk": [
+    {
+     "set": {
+      "seen.higglebridge-float1": true
+     }
+    },
+    {
+     "say": "",
+     "text": "There she goes!"
+    }
+   ],
+   "when": {
+    "flag": "hg.float1"
+   },
+   "name": "Big Maureen, afloat"
+  },
+  {
+   "id": "higglebridge-float2",
+   "map": "gl-hg-wharf",
+   "x": 19,
+   "y": 14,
+   "look": "hg-crew",
+   "talk": [
+    {
+     "set": {
+      "seen.higglebridge-float2": true
+     }
+    },
+    {
+     "say": "",
+     "text": "There she goes!"
+    }
+   ],
+   "when": {
+    "flag": "hg.float2"
+   },
+   "name": "Big Maureen, afloat"
   },
   {
    "id": "higglebridge-home",
@@ -37806,10 +37911,91 @@
     },
     {
      "say": "",
-     "text": "TUMBLE LANE. Steeper than it looks. Down to Duckpaddle Wharf. PLEASE HOLD ON TO YOUR POTATOES."
+     "text": "TUMBLE LANE. Steeper than it looks. DOWN: Duckpaddle Wharf and the river. UP: Mrs Marrable's garden. PLEASE HOLD ON TO YOUR POTATOES."
     }
    ],
    "name": "A crooked signpost"
+  },
+  {
+   "id": "higglebridge-sign2",
+   "map": "gl-hg-haggle",
+   "x": 16,
+   "y": 27,
+   "look": "hg-post",
+   "talk": [
+    {
+     "set": {
+      "seen.higglebridge-sign2": true
+     }
+    },
+    {
+     "say": "",
+     "text": "STRAIGHT DOWN: DUCKPADDLE WHARF. THIS WAY: COBBLERS' ROW. BACK UP: the clock, the market and lunch, if anybody knows when that is."
+    }
+   ],
+   "name": "A fingerpost"
+  },
+  {
+   "id": "higglebridge-welcome",
+   "map": "gl-hg-haggle",
+   "x": 46,
+   "y": 14,
+   "look": "hg-post",
+   "talk": [
+    {
+     "set": {
+      "seen.higglebridge-welcome": true
+     }
+    },
+    {
+     "say": "",
+     "text": "WELCOME TO HIGGLEBRIDGE! PLEASE PAY MORE."
+    }
+   ],
+   "name": "A big wooden sign"
+  },
+  {
+   "id": "higglebridge-greeter",
+   "map": "gl-hg-haggle",
+   "x": 42,
+   "y": 15,
+   "look": "hg-stick",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.puddlebrook"
+     },
+     "then": [
+      {
+       "say": "higglebridge-greeter",
+       "text": "\"I've got nothing to say. Not even backwards.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "higglebridge-greeter",
+       "text": "\"Directions! Lovely fresh directions! I'll pay you a penny to take one.\""
+      },
+      {
+       "say": "higglebridge-greeter",
+       "text": "\"The market's straight along here. Tuppence is by the stalls, and she needs somebody clever.\""
+      },
+      {
+       "say": "higglebridge-greeter",
+       "text": "\"The river's past the clock and down Tumble Lane. And the lady shouting about a pumpkin is right up at the top.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Thanks! That's really useful.\""
+      },
+      {
+       "say": "higglebridge-greeter",
+       "text": "\"I know! I'm giving them away!\""
+      }
+     ]
+    }
+   ],
+   "name": "A boy selling directions"
   },
   {
    "id": "higglebridge-duckpond",
@@ -38083,7 +38269,7 @@
      "then": [
       {
        "say": "higglebridge-bargee",
-       "text": "\"I've got nothing to say. Not even backwards.\""
+       "text": "\"Oh. It's you. I don't feel like haggling today.\""
       }
      ],
      "else": [
@@ -38113,7 +38299,7 @@
          }
         },
         {
-         "toast": "Swap the rope. Alby's on the green in the Haggle, and his goat keeps wandering off."
+         "toast": "Swap the rope. Go back up Tumble Lane. Alby's on the green, on the left by the pond, and his goat keeps wandering off."
         }
        ],
        "else": [
@@ -38147,7 +38333,7 @@
          "then": [
           {
            "say": "higglebridge-bargee",
-           "text": "\"No grey ships! The carters are all back out, singing. I wish they'd stop singing.\""
+           "text": "\"No grey ships! I keep looking up, and it's only birds.\""
           }
          ],
          "else": []
@@ -38159,11 +38345,24 @@
          "then": [
           {
            "say": "higglebridge-bargee",
-           "text": "\"Mrs Crumb's flour got there! She sent me back a bun as big as my head. Biscuit ate it. And the bag.\""
+           "text": "\"Mrs Crumb's flour goes by river now, on every tide. She sends us back buns as big as my head. Biscuit eats them. And the bags.\""
           },
           {
-           "say": "higglebridge-bargee",
-           "text": "\"I meant it, Lee. If that lamp's ever lit for help, we'll come up the river.\""
+           "if": {
+            "stage": "g110"
+           },
+           "then": [
+            {
+             "say": "higglebridge-bargee",
+             "text": "\"Any time you need a boat, Lee, you know where we are.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "higglebridge-bargee",
+             "text": "\"I meant it, Lee. If that lamp's ever lit for help, we'll come up the river.\""
+            }
+           ]
           }
          ],
          "else": [
@@ -38275,7 +38474,7 @@
      "then": [
       {
        "say": "higglebridge-bridge",
-       "text": "\"Oh. It's you. I don't feel like haggling today.\""
+       "text": "\"We were neighbours. That's what hurts.\""
       }
      ],
      "else": [
@@ -38305,7 +38504,7 @@
          }
         },
         {
-         "toast": "Swap the boathook. Miss Rusk's scrapyard is on the north side of Duckpaddle Wharf, the round house with the thatched roof."
+         "toast": "Swap the boathook. Miss Rusk's scrapyard is on this side of the river. It's the round house with the thatched roof."
         }
        ],
        "else": [
@@ -38483,7 +38682,7 @@
          }
         },
         {
-         "toast": "Look at the end of Tumble Lane, where it meets the river, and work out what happened."
+         "toast": "Look at the bottom of Tumble Lane, where it meets the river, and work out what happened."
         }
        ],
        "else": [
@@ -38537,7 +38736,7 @@
      "then": [
       {
        "say": "higglebridge-nan",
-       "text": "\"We were neighbours. That's what hurts.\""
+       "text": "\"Not today, Lee.\""
       }
      ],
      "else": [
@@ -38568,7 +38767,7 @@
      "then": [
       {
        "say": "higglebridge-porter",
-       "text": "\"Not today, Lee.\""
+       "text": "\"I've got nothing to say. Not even backwards.\""
       }
      ],
      "else": [
@@ -38617,7 +38816,7 @@
      "then": [
       {
        "say": "higglebridge-swan",
-       "text": "\"I've got nothing to say. Not even backwards.\""
+       "text": "\"Oh. It's you. I don't feel like haggling today.\""
       }
      ],
      "else": [
@@ -38656,113 +38855,126 @@
      "then": [
       {
        "say": "higglebridge-miller",
-       "text": "\"Oh. It's you. I don't feel like haggling today.\""
+       "text": "\"We were neighbours. That's what hurts.\""
       }
      ],
      "else": [
       {
        "if": {
-        "stage": [
-         "g30",
-         "g31",
-         "g32",
-         "g33",
-         "g34",
-         "g35",
-         "g36",
-         "g37",
-         "g38",
-         "g39"
-        ]
+        "flag": "higglebridge.done"
        },
        "then": [
         {
          "say": "higglebridge-miller",
-         "text": "\"I keep on grinding, and the sacks keep on piling up. Nobody dares to drive them. I can't get to my own bed.\""
+         "text": "\"They've taken every sack! Every one! I can see my bed! I'd forgotten it was blue.\""
         }
        ],
-       "else": []
-      },
-      {
-       "if": {
-        "stage": [
-         "g40",
-         "g41",
-         "g42",
-         "g43",
-         "g44",
-         "g45",
-         "g46",
-         "g47",
-         "g48",
-         "g49",
-         "g50",
-         "g51",
-         "g52",
-         "g53",
-         "g54",
-         "g55",
-         "g56",
-         "g57",
-         "g58",
-         "g59",
-         "g60",
-         "g61",
-         "g62",
-         "g63",
-         "g64",
-         "g65",
-         "g66",
-         "g67",
-         "g68",
-         "g69",
-         "g70",
-         "g71",
-         "g72"
-        ]
-       },
-       "then": [
+       "else": [
         {
-         "say": "higglebridge-miller",
-         "text": "\"When a grey ship goes over, the wheel still turns. That's the good thing about a river. It doesn't look up.\""
-        }
-       ],
-       "else": []
-      },
-      {
-       "if": {
-        "stage": [
-         "g100",
-         "g101",
-         "g102",
-         "g103",
-         "g104",
-         "g105",
-         "g106",
-         "g107"
-        ]
-       },
-       "then": [
+         "if": {
+          "stage": [
+           "g30",
+           "g31",
+           "g32",
+           "g33",
+           "g34",
+           "g35",
+           "g36",
+           "g37",
+           "g38",
+           "g39"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-miller",
+           "text": "\"I keep on grinding, and the sacks keep on piling up. Nobody dares to drive them. I can't get to my own bed.\""
+          }
+         ],
+         "else": []
+        },
         {
-         "say": "higglebridge-miller",
-         "text": "\"I'm grinding day and night. If people are going to be brave, they'll want toast.\""
-        }
-       ],
-       "else": []
-      },
-      {
-       "if": {
-        "stage": [
-         "g110"
-        ]
-       },
-       "then": [
+         "if": {
+          "stage": [
+           "g40",
+           "g41",
+           "g42",
+           "g43",
+           "g44",
+           "g45",
+           "g46",
+           "g47",
+           "g48",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g56",
+           "g57",
+           "g58",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g63",
+           "g64",
+           "g65",
+           "g66",
+           "g67",
+           "g68",
+           "g69",
+           "g70",
+           "g71",
+           "g72"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-miller",
+           "text": "\"When a grey ship goes over, the wheel still turns. That's the good thing about a river. It doesn't look up.\""
+          }
+         ],
+         "else": []
+        },
         {
-         "say": "higglebridge-miller",
-         "text": "\"I slept till TEN. I've never seen ten before. It's ever so bright.\""
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103",
+           "g104",
+           "g105",
+           "g106",
+           "g107"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-miller",
+           "text": "\"I'm grinding day and night. If people are going to be brave, they'll want toast.\""
+          }
+         ],
+         "else": []
+        },
+        {
+         "if": {
+          "stage": [
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "higglebridge-miller",
+           "text": "\"I slept till TEN. I've never seen ten before. It's ever so bright.\""
+          }
+         ],
+         "else": []
         }
-       ],
-       "else": []
+       ]
       },
       {
        "say": "higglebridge-miller",
@@ -38805,7 +39017,7 @@
      "then": [
       {
        "say": "higglebridge-scrap",
-       "text": "\"We were neighbours. That's what hurts.\""
+       "text": "\"Not today, Lee.\""
       }
      ],
      "else": [
@@ -38835,7 +39047,7 @@
          }
         },
         {
-         "toast": "Take the hammer to the clock tower, in the square in the Haggle."
+         "toast": "Take the hammer up Tumble Lane to the clock tower, by the market."
         }
        ],
        "else": [
@@ -38868,7 +39080,7 @@
      "then": [
       {
        "say": "higglebridge-ducks",
-       "text": "\"Not today, Lee.\""
+       "text": "\"I've got nothing to say. Not even backwards.\""
       }
      ],
      "else": [
@@ -38903,7 +39115,7 @@
      "then": [
       {
        "say": "higglebridge-paint",
-       "text": "\"I've got nothing to say. Not even backwards.\""
+       "text": "\"Oh. It's you. I don't feel like haggling today.\""
       }
      ],
      "else": [
@@ -38934,7 +39146,7 @@
      "then": [
       {
        "say": "higglebridge-rope",
-       "text": "\"Oh. It's you. I don't feel like haggling today.\""
+       "text": "\"We were neighbours. That's what hurts.\""
       }
      ],
      "else": [
@@ -38965,7 +39177,7 @@
     },
     {
      "say": "",
-     "text": "Biscuit is chewing. Biscuit looks at the river. Biscuit looks at the boat. Biscuit thinks: not until Thursday."
+     "text": "Biscuit is chewing. Biscuit looks at the river. Biscuit looks at the sacks. Biscuit thinks: not before my bun."
     }
    ],
    "name": "Biscuit the barge ox"
@@ -39117,8 +39329,21 @@
      }
     },
     {
-     "say": "",
-     "text": "BOATS OUT: Mabel, Thursday, if Biscuit feels like it."
+     "if": {
+      "flag": "higglebridge.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "BOATS OUT: Mabel, every tide. Biscuit has been given a bun."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "BOATS OUT: Mabel, when somebody knows what time it is."
+      }
+     ]
     },
     {
      "say": "",
@@ -39408,7 +39633,7 @@
      }
     },
     {
-     "toast": "Ask who saw or heard something: Ivy, by Tumble Lane in Cobblers' Row, and Perkin, on the jetty past the bridge at Duckpaddle Wharf."
+     "toast": "Go down Tumble Lane and ask who heard something: Ivy, near the bottom, on the right. Then Perkin, down at the river, on the jetty past the bridge."
     }
    ],
    "when": {
@@ -39518,7 +39743,47 @@
     },
     {
      "say": "",
-     "text": "Mabel brings Biscuit and a long rope. One pull, and Big Maureen floats home up the river, with her crew on board."
+     "text": "Mabel brings Biscuit and a long rope. \"All aboard who's quacking aboard!\""
+    },
+    {
+     "set": {
+      "hg.float1": true
+     }
+    },
+    {
+     "goto": {
+      "map": "gl-hg-wharf",
+      "x": 24,
+      "y": 16,
+      "facing": "right"
+     }
+    },
+    {
+     "say": "",
+     "text": "Everybody runs to the bridge to look. Here she comes!"
+    },
+    {
+     "set": {
+      "hg.float1": false,
+      "hg.float2": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Under the bridge she goes, and out the other side. The ducks don't even look up."
+    },
+    {
+     "say": "ash",
+     "text": "\"Wuff!\""
+    },
+    {
+     "set": {
+      "hg.float2": false
+     }
+    },
+    {
+     "say": "",
+     "text": "And that's how Big Maureen went home: up the river, crew and all."
     },
     {
      "set": {
@@ -39585,6 +39850,9 @@
         {
          "say": "",
          "text": "The big hand shivers. It jumps. And high above, for the first time in years..."
+        },
+        {
+         "sfx": "bong"
         },
         {
          "say": "",
@@ -46980,7 +47248,7 @@
   {
    "id": "tidewhistle-limpet",
    "map": "gl-tw-stilts",
-   "x": 22,
+   "x": 19,
    "y": 18,
    "look": "th-limpet",
    "talk": [
@@ -47151,7 +47419,7 @@
              },
              "then": [
               {
-               "choose": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label.",
+               "choose": "One more thing fell out of the bag. Take it to the Wet Post Office, the blue roof north of the market, and dry out the label.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -47180,7 +47448,7 @@
                },
                "then": [
                 {
-                 "choose": "Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in).",
+                 "choose": "Three parcels, three people. Finn Reedy the fiddler lives south of the market, under the yellow roof. Mrs Purl and Cook Dollop live on the Ridge, at the way in from the old square: she's on the left, and the Cook's on the right.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -47204,7 +47472,7 @@
                ],
                "else": [
                 {
-                 "toast": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+                 "toast": "One more thing fell out of the bag. Take it to the Wet Post Office, the blue roof north of the market, and dry out the label."
                 }
                ]
               }
@@ -47236,7 +47504,7 @@
                  }
                 },
                 {
-                 "toast": "Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in)."
+                 "toast": "Three parcels, three people. Finn Reedy the fiddler lives south of the market, under the yellow roof. Mrs Purl and Cook Dollop live on the Ridge, at the way in from the old square: she's on the left, and the Cook's on the right."
                 }
                ]
               },
@@ -47306,8 +47574,21 @@
            "text": "\"There. No holes in it. Did you see the boats? Every one of them turned round.\""
           },
           {
-           "say": "tidewhistle-tuner",
-           "text": "\"And listen. If that lamp of yours is ever lit for help, I'll hear about it. I hear everything. And I'll bring every boat that came home tonight.\""
+           "if": {
+            "stage": "g110"
+           },
+           "then": [
+            {
+             "say": "tidewhistle-tuner",
+             "text": "\"And listen. Any time you need a boat, or fifty, ring something. I hear everything.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "tidewhistle-tuner",
+             "text": "\"And listen. If that lamp of yours is ever lit for help, I'll hear about it. I hear everything. And I'll bring every boat that came home tonight.\""
+            }
+           ]
           },
           {
            "set": {
@@ -47377,7 +47658,7 @@
                },
                "then": [
                 {
-                 "choose": "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge.",
+                 "choose": "Carry the three bells up the Ridge to the Tip. It's the clock tower, right in the middle. Just keep going round!",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -47406,7 +47687,7 @@
                  },
                  "then": [
                   {
-                   "choose": "Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge.",
+                   "choose": "Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside.",
                    "options": [
                     {
                      "label": "I'm on it",
@@ -47464,7 +47745,7 @@
                  }
                 },
                 {
-                 "toast": "Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge."
+                 "toast": "Find three bells. One is jingling in the Crab Garden, the sandy island west of the market. Joiner Tarn has seen one, in the boat shed east of the market. So has Clay the potter, up on the Ridge. He's in the grey stone house with the pot stall outside."
                 }
                ]
               },
@@ -48078,7 +48359,7 @@
            }
           },
           {
-           "toast": "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge."
+           "toast": "Carry the three bells up the Ridge to the Tip. It's the clock tower, right in the middle. Just keep going round!"
           }
          ],
          "else": [
@@ -48210,7 +48491,7 @@
                }
               },
               {
-               "toast": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+               "toast": "One more thing fell out of the bag. Take it to the Wet Post Office, the blue roof north of the market, and dry out the label."
               }
              ],
              "else": [
@@ -48347,7 +48628,7 @@
     },
     {
      "say": "",
-     "text": "NORTH: the square. SOUTH: Low Row, then the sea, then more sea. WEST: Crab Garden, and the way round to the Ridge. EAST: boatyard. DOWN: wet."
+     "text": "NORTH: the square. SOUTH: the market, then Low Row, then more sea. WEST: Crab Garden, and the way round to the Ridge. EAST: boatyard. DOWN: wet."
     }
    ],
    "name": "A signpost"
@@ -48482,7 +48763,7 @@
   {
    "id": "tidewhistle-homeboat0",
    "map": "gl-tw-stilts",
-   "x": 10,
+   "x": 21,
    "y": 29,
    "look": "th-boat",
    "talk": [
@@ -49056,7 +49337,7 @@
                }
               },
               {
-               "toast": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+               "toast": "One more thing fell out of the bag. Take it to the Wet Post Office, the blue roof north of the market, and dry out the label."
               }
              ],
              "else": [
@@ -49191,7 +49472,7 @@
                }
               },
               {
-               "toast": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+               "toast": "One more thing fell out of the bag. Take it to the Wet Post Office, the blue roof north of the market, and dry out the label."
               }
              ],
              "else": [
@@ -49387,7 +49668,7 @@
            }
           },
           {
-           "toast": "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge."
+           "toast": "Carry the three bells up the Ridge to the Tip. It's the clock tower, right in the middle. Just keep going round!"
           }
          ],
          "else": [
@@ -49552,7 +49833,7 @@
    "map": "gl-tw-ridge",
    "x": 29,
    "y": 17,
-   "look": "th-post",
+   "look": "th-slide",
    "talk": [
     {
      "set": {
@@ -49573,8 +49854,36 @@
          "sfx": "squeal"
         },
         {
+         "goto": {
+          "map": "gl-tw-ridge",
+          "x": 24,
+          "y": 9,
+          "facing": "left"
+         }
+        },
+        {
          "say": "",
-         "text": "Round! And round! And ROUND! Charlee's ears stream out behind him like two flags."
+         "text": "ROUND the top!"
+        },
+        {
+         "goto": {
+          "map": "gl-tw-ridge",
+          "x": 7,
+          "y": 14,
+          "facing": "down"
+         }
+        },
+        {
+         "say": "",
+         "text": "And ROUND the side! Charlee's ears stream out behind him like two flags."
+        },
+        {
+         "goto": {
+          "map": "gl-tw-ridge",
+          "x": 20,
+          "y": 29,
+          "facing": "right"
+         }
         },
         {
          "say": "ash",
@@ -49868,7 +50177,7 @@
         },
         {
          "say": "tidewhistle-harbour",
-         "text": "\"Go down the long walkway, south of the square, to the Stilt Rows. Ask for Bellamy Brine. He's the one with the ears.\""
+         "text": "\"Go down the long walkway, south of the square, to the Stilt Rows. Ask for Bellamy Brine. He's in the market, by the notice board. He's the one with the ears.\""
         }
        ]
       }
@@ -50042,7 +50351,7 @@
    "id": "tidewhistle-southpost",
    "map": "gl-tidewhistle",
    "x": 17,
-   "y": 20,
+   "y": 19,
    "look": "th-post",
    "talk": [
     {
@@ -50150,19 +50459,168 @@
    "look": "th-rack",
    "talk": [
     {
+     "if": {
+      "flag": "quest.twbells.2",
+      "not": [
+       "quest.twbells.3"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Three empty hooks, with three labels: LOW, MIDDLE and HIGH."
+      },
+      {
+       "say": "",
+       "text": "Lee taps the tiny bell. Tinnng! It shakes so fast it's nearly a squeak. He taps the great big one. Dommmm. It shakes slowly, and he can feel it in his tummy."
+      },
+      {
+       "choose": "Which bell goes on the hook marked LOW?",
+       "options": [
+        {
+         "label": "The great big one",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Big things shake slowly, and that makes a low note. Little things shake fast, and that makes a high one.\""
+          },
+          {
+           "say": "",
+           "text": "He ties them on, with ropes long enough to reach. Big one on LOW. Middle one on MIDDLE. Tiny one on HIGH."
+          },
+          {
+           "set": {
+            "quest.twbells.3": true
+           }
+          },
+          {
+           "toast": "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
+          }
+         ]
+        },
+        {
+         "label": "The tiny one",
+         "do": [
+          {
+           "say": "",
+           "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
+          }
+         ]
+        },
+        {
+         "label": "The middle one",
+         "do": [
+          {
+           "say": "",
+           "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "seen.tidewhistle-hooks": true
+       }
+      },
+      {
+       "say": "",
+       "text": "Three empty hooks, labelled LOW, MIDDLE and HIGH. The wind blows through where the bells should be. It sounds a bit sad."
+      }
+     ]
+    }
+   ],
+   "name": "Three empty hooks"
+  },
+  {
+   "id": "tidewhistle-light0",
+   "map": "gl-tw-stilts",
+   "x": 6,
+   "y": 32,
+   "look": "th-lampboat",
+   "talk": [
+    {
      "set": {
-      "seen.tidewhistle-hooks": true
+      "seen.tidewhistle-light0": true
      }
     },
     {
      "say": "",
-     "text": "Three empty hooks, labelled LOW, MIDDLE and HIGH. The wind blows through where the bells should be. It sounds a bit sad."
+     "text": "Its little lamp is bobbing up and down."
     }
    ],
    "when": {
-    "not": "quest.twbells.2"
+    "flag": "tw.boats1"
    },
-   "name": "Three empty hooks"
+   "name": "A boat coming home"
+  },
+  {
+   "id": "tidewhistle-light1",
+   "map": "gl-tw-stilts",
+   "x": 12,
+   "y": 31,
+   "look": "th-lampboat2",
+   "talk": [
+    {
+     "set": {
+      "seen.tidewhistle-light1": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Its little lamp is bobbing up and down."
+    }
+   ],
+   "when": {
+    "flag": "tw.boats2"
+   },
+   "name": "A boat coming home"
+  },
+  {
+   "id": "tidewhistle-light2",
+   "map": "gl-tw-stilts",
+   "x": 14,
+   "y": 33,
+   "look": "th-lampboat",
+   "talk": [
+    {
+     "set": {
+      "seen.tidewhistle-light2": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Its little lamp is bobbing up and down."
+    }
+   ],
+   "when": {
+    "flag": "tw.boats2"
+   },
+   "name": "A boat coming home"
+  },
+  {
+   "id": "tidewhistle-light3",
+   "map": "gl-tw-stilts",
+   "x": 3,
+   "y": 30,
+   "look": "th-lampboat2",
+   "talk": [
+    {
+     "set": {
+      "seen.tidewhistle-light3": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Its little lamp is bobbing up and down."
+    }
+   ],
+   "when": {
+    "flag": "tw.boats2"
+   },
+   "name": "A boat coming home"
   },
   {
    "id": "tidewhistle-belllow",
@@ -50300,12 +50758,47 @@
          "text": "It rolls down the Ridge and over the rooftops. A porch bell answers. Then another. Then all of them, all the way down to the sea."
         },
         {
+         "goto": {
+          "map": "gl-tw-stilts",
+          "x": 9,
+          "y": 30,
+          "facing": "down"
+         }
+        },
+        {
          "say": "",
-         "text": "Far out on the water, one little light turns round and starts for home. Then another. Then six."
+         "text": "Out at the end of the jetty, Lee holds his breath. It's very quiet. Then..."
+        },
+        {
+         "set": {
+          "tw.boats1": true
+         }
+        },
+        {
+         "say": "",
+         "text": "A light! One little boat turns round and starts for home."
+        },
+        {
+         "set": {
+          "tw.boats2": true
+         }
+        },
+        {
+         "sfx": "porchbells"
+        },
+        {
+         "say": "",
+         "text": "Then another. And another! Somebody out there is singing the words."
         },
         {
          "say": "rhea",
          "text": "\"Somebody should have kept it playing for them. Well. Somebody is now.\""
+        },
+        {
+         "set": {
+          "tw.boats1": false,
+          "tw.boats2": false
+         }
         },
         {
          "set": {
@@ -50368,7 +50861,7 @@
    "id": "tidewhistle-song",
    "map": "gl-in-tidewhistle-tip",
    "x": 5,
-   "y": 4,
+   "y": 1,
    "look": "th-song",
    "talk": [
     {
@@ -50453,7 +50946,7 @@
            }
           },
           {
-           "toast": "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge."
+           "toast": "Carry the three bells up the Ridge to the Tip. It's the clock tower, right in the middle. Just keep going round!"
           }
          ],
          "else": [
@@ -50523,77 +51016,6 @@
     ]
    },
    "name": "Something jingling"
-  },
-  {
-   "id": "q-twbells-2-find",
-   "map": "gl-in-tidewhistle-tip",
-   "x": 3,
-   "y": 1,
-   "look": "th-rack",
-   "talk": [
-    {
-     "say": "",
-     "text": "Three empty hooks, with three labels: LOW, MIDDLE and HIGH."
-    },
-    {
-     "say": "",
-     "text": "Lee taps the tiny bell. Tinnng! It shakes so fast it's nearly a squeak. He taps the great big one. Dommmm. It shakes slowly, and he can feel it in his tummy."
-    },
-    {
-     "choose": "Which bell goes on the hook marked LOW?",
-     "options": [
-      {
-       "label": "The great big one",
-       "do": [
-        {
-         "say": "rhea",
-         "text": "\"Big things shake slowly, and that makes a low note. Little things shake fast, and that makes a high one.\""
-        },
-        {
-         "say": "",
-         "text": "Up they go. Big one on LOW. Middle one on MIDDLE. Tiny one on HIGH."
-        },
-        {
-         "set": {
-          "quest.twbells.3": true
-         }
-        },
-        {
-         "toast": "Ring the Goodnight Tune on the three bells in the Bell Room. The words on the wall say which bell comes when."
-        }
-       ]
-      },
-      {
-       "label": "The tiny one",
-       "do": [
-        {
-         "say": "",
-         "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
-        }
-       ]
-      },
-      {
-       "label": "The middle one",
-       "do": [
-        {
-         "say": "",
-         "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "when": {
-    "flag": [
-     "quest.twbells.2"
-    ],
-    "not": [
-     "quest.twbells.3",
-     "recruited.twbells"
-    ]
-   },
-   "name": "Three empty hooks"
   },
   {
    "id": "q-twpost-2-find",
@@ -90689,7 +91111,7 @@
   {
    "id": "wild-tidewhistle",
    "map": "gl-tidewhistle",
-   "x": 15,
+   "x": 14,
    "y": 8,
    "look": "glint",
    "talk": [
@@ -91226,7 +91648,7 @@
   {
    "id": "wild-tw-ridge",
    "map": "gl-tw-ridge",
-   "x": 24,
+   "x": 29,
    "y": 26,
    "look": "glint",
    "talk": [
@@ -91817,7 +92239,7 @@
   {
    "id": "q-oona",
    "map": "gl-tidewhistle",
-   "x": 19,
+   "x": 20,
    "y": 8,
    "look": "rc-oona",
    "talk": [
@@ -92666,7 +93088,7 @@
   {
    "id": "q-reefkeeper-fight",
    "map": "gl-tidewhistle",
-   "x": 23,
+   "x": 25,
    "y": 17,
    "look": "glint",
    "talk": [
