@@ -230,7 +230,8 @@ def mammoth(im, d, k, _="1"):
     r = np.random.default_rng(14); W, H = im.size; frame = [(.1, 5.5), (.05, 2.2), (.5, .9), (1.6, .3), (3.4, .08), (5.6, .05), (7.6, .25), (9.0, .9), (9.55, 2.3), (9.5, 5.5)]
     M = Image.new("L", im.size, 0); ImageDraw.Draw(M).polygon(P(k, *frame), fill=255); M = M.filter(ImageFilter.GaussianBlur(k * .1)).point(lambda v: 255 if v > 127 else 0)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); x, y = xx / k, yy / k; glow = np.exp(-(((x - 4.7) / 3.9) ** 2 + ((y - 2.7) / 2.5) ** 2)); small = lambda s, z: np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 12, W // 12)), s).astype(np.float32)).resize((W, H), Image.BICUBIC)) * z
-    a = np.array((30, 82, 124), np.float32) + (np.array((156, 222, 240), np.float32) - np.array((30, 82, 124))) * (glow[..., None] * .95) + (small(9, 180) + small(3, 30))[..., None]
+    lo, hi, sun = np.array((44, 138, 190), np.float32), np.array((188, 244, 250), np.float32), np.array((255, 240, 176), np.float32); gold = np.exp(-(((x - 2.6) / 2.4) ** 2 + ((y - .9) / 1.7) ** 2))[..., None]  # the sun is behind it, up to the left
+    a = lo + (hi - lo) * (glow[..., None] * .95); a = a + (sun - a) * gold * .85 + (small(9, 150) + small(3, 26))[..., None]
     base = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     L = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(L); hair, dark, lite = (96, 60, 38, 255), (62, 38, 28, 255), (146, 98, 60, 255)
     body = [(1.55, 4.95), (1.5, 3.4), (1.62, 2.6), (2.1, 2.02), (3.0, 1.75), (4.0, 1.5), (4.75, 1.18), (5.2, 1.3), (5.5, 1.42), (5.75, 1.0), (6.15, .72), (6.6, .78), (6.95, 1.15), (7.12, 1.75), (7.2, 2.4), (7.0, 2.9), (6.5, 3.15), (6.2, 3.7), (6.1, 4.95), (5.2, 4.95), (5.1, 4.2), (4.4, 4.35), (3.2, 4.3), (2.6, 4.2), (2.5, 4.95)]
@@ -263,7 +264,7 @@ def mammoth(im, d, k, _="1"):
     L = L.filter(ImageFilter.GaussianBlur(k * .012)); m = np.asarray(L).astype(np.float32); t = np.clip(.74 - .3 * np.abs(small(8, 6)) - .16 * np.clip((y - 3.6) / 1.6, 0, 1), .4, .8); veil = np.asarray(base).astype(np.float32); m[..., :3] = m[..., :3] * t[..., None] + veil[..., :3] * (1 - t)[..., None]
     base.alpha_composite(Image.fromarray(m.astype(np.uint8), "RGBA"))
     over(base, lambda q: [q.line(P(k, *p), fill=(255, 255, 255, 120), width=9) for p in (((.6, 1.9), (1.3, 2.7), (1.1, 3.9)), ((3.0, .3), (3.4, 1.0), (4.1, 1.15)), ((8.3, .8), (8.8, 1.6), (8.7, 2.5)), ((2.9, 4.6), (3.7, 5.1), (4.7, 4.9)))], 3)
-    over(base, lambda q: [q.ellipse(((X - z) * k, (Y - z) * k, (X + z) * k, (Y + z) * k), outline=(236, 252, 255, 190), width=5) for X, Y, z in zip(r.uniform(.3, 9.3, 60), r.uniform(.4, 5.2, 60), r.uniform(.02, .07, 60))]); over(base, lambda q: q.polygon(P(k, (2.2, .2), (3.0, .2), (1.2, 5.5), (.4, 5.5)), fill=(255, 255, 255, 34)), k * .06)
+    over(base, lambda q: [q.ellipse(((X - z) * k, (Y - z) * k, (X + z) * k, (Y + z) * k), outline=(236, 252, 255, 190), width=5) for X, Y, z in zip(r.uniform(.3, 9.3, 60), r.uniform(.4, 5.2, 60), r.uniform(.02, .07, 60))]); [over(base, lambda q: q.polygon(P(k, (2.3 + i * .5, .2), (2.7 + i * .5, .2), (.4 + i * 2.1, 5.5), (-.5 + i * 2.1, 5.5)), fill=(255, 248, 206, 46)), k * .08) for i in range(4)]
     rim = np.asarray(M.filter(ImageFilter.MinFilter(31))).astype(np.int16); ring = (np.asarray(M).astype(np.int16) - rim) > 0; b = np.asarray(base).copy(); b[ring, :3] = (b[ring, :3] * .35 + np.array((206, 236, 246)) * .65).astype(np.uint8); b[..., 3] = np.asarray(M); im.alpha_composite(Image.fromarray(b, "RGBA"))
 
 

@@ -206,7 +206,7 @@ class Cave(District):
     def stream(s, tiles, when=None): return s.poured("water", tiles, when)
 
     def show(s): return "   " + "".join(str(x % 10) for x in range(s.w)) + "\n" + "\n".join(f"{y:2d} " + "".join(" " if c == "R" else str(s.floods.get((x, y), s.pours.get((x, y), c) if c == "o" else c)) for x, c in enumerate(r)) for y, r in enumerate(s.g))
-    wide = None  # m.wide = 1.4: shows that much more at once, for a sight too big for the screen
+    wide = lift = None  # m.wide = 1.4: shows that much more at once, for a sight too big for the screen; m.lift = 2: the camera looks that many tiles further up
     def aurora(s, when): s.lights_ = when  # evening, and the northern lights, while this holds
     def light(s, x, y, r, colour="ffb45a", when=None): s.lights.append({k: v for k, v in dict(x=x, y=y, r=r, color=int(colour, 16), when=when).items() if v is not None})
     def shroud(s, x0, y0, x1, y1, until):
@@ -239,7 +239,7 @@ class Cave(District):
         states = water + [{k: v for k, v in st.items() if k != "late"} for st in sorted(s.states, key=lambda q: q.get("late", False))]
         s.look.update(wet=boxes(sorted(s.wet)), ledges=s.ledges); s.art["cave"] = s.look; super().write()
         p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"winds": s.winds} if s.winds else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK]), "states": states} if s.slips else {}))
-        if s.wide: m["wide"] = s.wide
+        m.update({k: v for k, v in (("wide", s.wide), ("lift", s.lift)) if v})
         if getattr(s, "lights_", None): m["aurora"] = s.lights_
         if s.dark is not None: m["dark"] = dict(alpha=s.dark, lamp=s.lamp)
         with open(p, "w") as f: json.dump(m, f, indent=1, ensure_ascii=False); f.write("\n")

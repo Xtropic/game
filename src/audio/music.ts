@@ -361,6 +361,13 @@ const GL: Record<string, Track> = {
     if (i % 2 === 0) v("flute", [67, 71, 74, 71, 79, 74, 71, 74][(b * 4 + i / 2) % 8], t, e * 1.8, 0.05, o);
     if (b >= 4) { const nt = lee((b - 4) * 8 + i); if (nt) v("pluck", pent(nt[0]) - 12, t, e * 1.5, 0.07, o); }
     if (n % 128 === 100) v("flute", 91, t, e * 3, 0.04, o); } },
+  // The Glitterway: a skating waltz in sunshine. A swinging bass, sleigh ticks, glassy bells running up and down like someone
+  // sliding from boulder to boulder, and Lee's theme gliding over the top on the flute.
+  "gl-glitterway": { bpm: 104, vol: 0.5, play(n, t, o, e) { const i = n % 6, b = Math.floor(n / 6) % 16, c = [[43, 59, 62, 67], [48, 60, 64, 67], [45, 60, 64, 69], [50, 60, 66, 69]][Math.floor(b / 2) % 4];
+    if (i === 0) v("bass", c[0], t, e * 3, 0.14, o); if (i === 2 || i === 4) { v("pluck", c[1], t, e, 0.05, o); v("pluck", c[2], t, e, 0.05, o); }
+    if (i % 2 === 0) v("tick", 0, t, e, i ? 0.03 : 0.05, o); if (n % 48 === 0) v("pad", c[0] + 12, t, e * 46, 0.14, o);
+    if (b % 4 === 3) v("bell", c[1 + (i % 3)] + (i > 2 ? 24 : 12), t, e * 1.5, 0.035, o); if (n % 96 === 90) v("bell", 91, t, e * 4, 0.03, o);
+    if (b >= 4 && b < 14 && i % 2 === 0) { const nt = lee(Math.floor(((b - 4) * 6 + i) / 2)); if (nt) v("flute", nt[0], t, nt[1] * e * 1.9, 0.11, o); } } },
   // The Gloam and the Grey Spire: the Grey motif at its strongest, in octaves over semitone drones. Once in a long
   // while a single far bell plays the head of Lee's theme: hope, just about.
   "gl-gloam": { bpm: 58, vol: 0.6, play(n, t, o, e) { const i = n % 8;

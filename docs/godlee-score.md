@@ -46,6 +46,7 @@ a stage's everyday place music (`town`, `road`...) gives way to the land's theme
 | Emberglen (valley, black sand) | gl-emberglen | Hot springs and two clans. One clan calls a bar of the theme low on flute, the other answers high; crackling ground. |
 | Sunmarch (town, garden) | gl-sunmarch | Desert caravan. A camel-gait drum, a drone, quick hammered-string repeats, the theme in Hijaz with a little turn. |
 | Frostmoor (camp, ice gorge; frozen lake and Skyreef softly) | gl-frostmoor | The steppe. A throat-singing drone with overtones whistling above it, a galloping drum, an eagle's cry. |
+| The Glitterway (all six maps) | gl-glitterway | A skating waltz in sunshine: swinging bass, sleigh ticks, glassy bells sliding up and down, Lee's theme gliding over the top. |
 | The Gloam (plain, keep, grey wall, Spire top; Hall of Doors softly) | gl-gloam | The Grey motif at its strongest, in octaves over semitone drones; once in a long while one far bell plays the head of Lee's theme. |
 | Captain Ami's ship | gl-ami | Her shanty (below). |
 | Grandad and Granny's cottage | gl-grans | Their theme (below). |

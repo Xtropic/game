@@ -139,7 +139,7 @@ def stone(A, m, x, y, g, name, warm=(None, None), done=None, after=()):
 
 def build(A):
     G = A.G; S, sett, toast, iff, opt, choose, n, goto, fade = (G[k] for k in ("S", "sett", "toast", "iff", "opt", "choose", "n", "goto", "fade")); mood = lambda m: {"mood": m}; N = "glitterway-nergui"
-    A.place("glitterway", "The Glitterway", land="frostmoor", region="frost"); A.level(F("none"), []); G["cast"][N] = "Nergui"
+    A.place("glitterway", "The Glitterway", land="frostmoor", region="frost", music="gl-glitterway"); A.level(F("none"), []); G["cast"][N] = "Nergui"
     A.hat("teacosy", "Nergui's second-best tea cosy", "The Glitterway: Nergui, for all four of Sarnai's pages"); A.hat("bobble", "A bobble hat older than Grandad", "The Glitterway, across the thin ice in the Flower Field")
     A.charm("gl-bluecoat", slot="outfit", name="Sarnai's glacier coat", hp=30, mods={"grit": 2, "nerve": 1}, note="Felt outside, fur inside. Warm coats don't make heat. They trap still air, and stop you losing yours.")
     A.charm("gl-slitgoggles", slot="charm", name="Wooden snow goggles", mods={"finesse": 2, "nerve": 1}, note="Bright snow can burn your eyes. Two thin slits let in just enough light to see by. People in the far north have made goggles like these for about two thousand years.")
@@ -215,7 +215,7 @@ def build(A):
     A.aim(m, {"not": F("wings")}, "Slide from boulder to boulder, and find the way up.", (29, 24)); A.aim(m, None, "Bounce across the big slide to the way up.", (36, 3))
 
     # ================================================================ 3. The Drip Gallery
-    m = A.cave(DR, "The Frozen Falls", 50, 38, (12, 34), dark=None, open=True, tall=2.6, face="3fae9c", top="e6faf4", cap="7cc8e8", bed="aee0f0", vein="a8f0dc", grade={"rock": [[196, 236, 226], .95, 1.45], "snow": [[214, 246, 240], .7, 1.0], "ice": [[104, 190, 214], .65, 1.0]})
+    m = A.cave(DR, "The Frozen Falls", 50, 38, (12, 34), dark=None, open=True, tall=2.6, face="3fae9c", top="e6faf4", cap="7cc8e8", bed="9ce6ff", vein="a8f0dc", grade={"rock": [[196, 236, 226], .95, 1.45], "snow": [[214, 246, 240], .7, 1.0], "ice": [[104, 190, 214], .65, 1.0]})
     m.fill(10, 32, 15, 37, "*"); m.room(12, 30, 7, 3, "*"); m.fill(10, 19, 15, 27, "*"); m.pool(W["gap"], (10, 22, 15, 24)); m.room(12, 17, 6, 2, "*"); m.fill(17, 16, 24, 18, "*"); m.fill(20, 16, 20, 18, "i"); m.pillar(W["gap"], (20, 16), (20, 17), (20, 18))
     lay(A, m, 25, 12, C1, "bend", (W["bend"], None)); m.put(24, 16, "*"); stone(A, m, 24, 16, C1, "bend", (W["bend"], None)); m.fill(38, 9, 42, 11, "*"); m.room(39, 6, 8, 3, "*"); m.fill(31, 3, 33, 8, "*")
     lake = m.fill(10, 2, 30, 8, "i"); 
@@ -292,7 +292,7 @@ def build(A):
     m.items.append(dict(pic="made/mammoth", x=16.2, y=10, w=10, dy=.45)); m.items.append(dict(pic="made/frostveil", x=16.2, y=10, w=10, dy=.45, when={"flag": F("cold")}))
     A.door(m, [(6, 29), (7, 29), (8, 29), (9, 29), (10, 29), (11, 29)], (GR, 39, 1), "down")
     for x, y, w in ((5.2, 16.5, 1.3), (11.4, 16.4, 1.1), (30.4, 8.2, 1.4), (12.6, 9.4, 1.2)): m.decal("made/wedge", x, y, w)
-    m.items.append(dict(pic="made/sunbeams", x=15.6, y=17, w=11.2, dy=0, flat=True, when={"not": F("none")})); m.wide = 1.45; m.scatter([("made/snowpine:3f8a6e", 2.2), ("made/serac:ffd890", 2.2), ("made/serac:9fe4f4", 2)], 26, 6)
+    m.items.append(dict(pic="made/sunbeams", x=15.6, y=17, w=11.2, dy=0, flat=True, when={"not": F("none")})); m.wide, m.lift = 1.4, 2.6; m.scatter([("made/snowpine:3f8a6e", 2.2), ("made/serac:ffd890", 2.2), ("made/serac:9fe4f4", 2)], 26, 6)
     A.zone(m, (4, 19, 14, 26), {"not": F("ground")}, [sett(**{F("ground"): True}), "*The glacier stops here. Beside it is a high bank of golden-brown earth, as hard as brick, with tiny roots still in it.", "L:This isn't ice. It's ground. It's been frozen for thousands and thousands of years, and it's never thawed. It's called permafrost.", "*The sun is out, and it's very quiet. Lee finds that he's whispering."])
     A.zone(m, (14, 11, 29, 13), {"not": F("her")}, [sett(**{F("her"): True}), mood("wonder"), "*A wall of clear ice, as tall as a house. The sun is shining right through it, and blue light ripples over the snow, over Charlee, over Lee's hands.", "*There's a shape in it. It's bigger than a boulder. It's bigger than a ger.", "*Long brown hair, hanging down to the ground. A high, round head. Two great white tusks, curling like a ribbon.", "L:Charlee. It's a mammoth.", "*Charlee sits down. He doesn't make a sound.", "*She looks as if she's asleep. She isn't. She died a very, very long time ago. But the cold has kept every hair.",
             "L:She was never in the glacier. Glaciers are always moving. It would have carried her away. She must have lain down by a pond, one autumn, and the pond froze, and the mud covered it, and it never thawed again. Not once.", "L:That's who Sarnai found.", "*A drop of water runs down the ice, past her closed eye.", "L:There's steam in the pipes here too. If she thaws, there'll be nothing left of her. Charlee, we've got to turn it off!", toast("Turn off the great steam wheel, at the far end.")])
