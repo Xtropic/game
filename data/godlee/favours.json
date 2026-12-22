@@ -804,9 +804,9 @@
   "name": "Choden the hat-maker",
   "where": "The Market Steps",
   "steps": [
-   "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
-   "The monkey went over the roofs to the Weavers' Quarter. Look among the washing lines.",
-   "The monkey swung off to the Cloud Docks. Something's sitting by the cranes."
+   "Catch the hat thief. It's by the tea stalls on the middle step of the market.",
+   "The thief went over the roofs to the Weavers' Quarter. Look among the washing lines.",
+   "The thief swung off to the Cloud Docks. Something's sitting by the cranes."
   ],
   "city": true
  },

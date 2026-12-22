@@ -18,13 +18,13 @@ def add(G):
     objectives.update({
         "g20": "Talk to Daddy at the ferry rail.",
         "g20?glEgg": "Walk down the gangplank (the right-hand end of the deck).",
-        "g21": "Find the tea shop on Cloudspire (west of the square). \"Ask for the tea.\"",
+        "g21": "Find the tea shop, on the west side of Cloudspire's old square. \"Ask for the tea.\"",
         "g22": "Nan's chores: sweep the shop, pour the tea, catch leaves on the sky trail (south-west).",
-        "g23": "See Keeper Wren in the creature garden (far west).",
-        "g24": "Someone's racing sky-boats at the docks (east).",
+        "g23": "See Keeper Wren in the creature garden, far west of the old square.",
+        "g24": "Someone's racing sky-boats at the old pier, east of the old square.",
         "g25": "Nan wants you at the far end of the sky trail.",
         "g26": "Go back to the tea shop for the night.",
-        "g27": "The Grand Clash! Go to the arena (north).",
+        "g27": "The Grand Clash! Go to the arena, north of the old square.",
         "g29": "Rest at the tea shop.",
     })
     goals.update({
