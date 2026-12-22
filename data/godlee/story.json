@@ -9519,7 +9519,7 @@
    "map": "gl-cs-market",
    "x": 26,
    "y": 5,
-   "look": "cs-man3",
+   "look": "cs-warden",
    "talk": [
     {
      "if": {
@@ -9550,7 +9550,7 @@
    "map": "gl-cs-market",
    "x": 12,
    "y": 16,
-   "look": "cs-woman3",
+   "look": "cs-chimi",
    "talk": [
     {
      "if": {
@@ -9613,7 +9613,7 @@
    "map": "gl-cs-market",
    "x": 20,
    "y": 18,
-   "look": "cs-man1",
+   "look": "cs-namgay",
    "talk": [
     {
      "if": {
@@ -9652,7 +9652,7 @@
    "map": "gl-cs-market",
    "x": 30,
    "y": 17,
-   "look": "cs-gran2",
+   "look": "cs-ugyen",
    "talk": [
     {
      "if": {
@@ -9709,7 +9709,7 @@
    "map": "gl-cs-market",
    "x": 5,
    "y": 20,
-   "look": "cs-elder",
+   "look": "cs-wangdi",
    "talk": [
     {
      "if": {
@@ -9752,7 +9752,7 @@
    "map": "gl-cs-market",
    "x": 24,
    "y": 19,
-   "look": "cs-kid3",
+   "look": "cs-karma",
    "talk": [
     {
      "if": {
@@ -9787,7 +9787,7 @@
    "map": "gl-cs-market",
    "x": 12,
    "y": 23,
-   "look": "cs-kid1",
+   "look": "cs-lhaden",
    "talk": [
     {
      "say": "cloudspire-lhaden",
@@ -9805,7 +9805,7 @@
    "map": "gl-cs-market",
    "x": 14,
    "y": 23,
-   "look": "cs-kid2",
+   "look": "cs-sister",
    "talk": [
     {
      "say": "cloudspire-twin",
@@ -9823,7 +9823,7 @@
    "map": "gl-cs-market",
    "x": 7,
    "y": 25,
-   "look": "cs-girl1",
+   "look": "cs-zam",
    "talk": [
     {
      "if": {
@@ -9854,7 +9854,7 @@
    "map": "gl-cs-market",
    "x": 11,
    "y": 31,
-   "look": "cs-gran1",
+   "look": "cs-deck",
    "talk": [
     {
      "if": {
@@ -9893,7 +9893,7 @@
    "map": "gl-in-cloudspire-teahouse",
    "x": 5,
    "y": 2,
-   "look": "cs-woman4",
+   "look": "cs-tsomo",
    "talk": [
     {
      "if": {
@@ -9924,7 +9924,7 @@
    "map": "gl-in-cloudspire-teahouse",
    "x": 4,
    "y": 5,
-   "look": "cs-man2",
+   "look": "cs-ninecups",
    "talk": [
     {
      "if": {
@@ -9955,7 +9955,7 @@
    "map": "gl-cs-market",
    "x": 14,
    "y": 10,
-   "look": "cs-woman2",
+   "look": "cs-choden",
    "talk": [
     {
      "if": {
@@ -10185,7 +10185,7 @@
    "map": "gl-in-cloudspire-hats",
    "x": 4,
    "y": 2,
-   "look": "cs-kid1",
+   "look": "cs-hatboy",
    "talk": [
     {
      "if": {
@@ -10216,7 +10216,7 @@
    "map": "gl-in-cloudspire-inn",
    "x": 2,
    "y": 6,
-   "look": "cs-gran3",
+   "look": "cs-yeshi",
    "talk": [
     {
      "if": {
@@ -10304,7 +10304,7 @@
    "map": "gl-in-cloudspire-dumplings",
    "x": 5,
    "y": 3,
-   "look": "cs-smith",
+   "look": "cs-pelden",
    "talk": [
     {
      "choose": "Auntie Pelden sells hot momos and butter tea, and a few odd things left behind by customers. Buy something?",
@@ -10575,7 +10575,7 @@
    "map": "gl-cs-weavers",
    "x": 22,
    "y": 13,
-   "look": "cs-kid2",
+   "look": "cs-jigme",
    "talk": [
     {
      "say": "cloudspire-jigme",
@@ -10597,7 +10597,7 @@
    "map": "gl-cs-weavers",
    "x": 27,
    "y": 10,
-   "look": "cs-docker2",
+   "look": "cs-gembo",
    "talk": [
     {
      "if": {
@@ -10628,7 +10628,7 @@
    "map": "gl-cs-weavers",
    "x": 5,
    "y": 17,
-   "look": "cs-gran3",
+   "look": "cs-rabten",
    "talk": [
     {
      "if": {
@@ -10659,7 +10659,7 @@
    "map": "gl-cs-weavers",
    "x": 16,
    "y": 17,
-   "look": "cs-woman1",
+   "look": "cs-kezang",
    "talk": [
     {
      "if": {
@@ -10718,7 +10718,7 @@
    "map": "gl-cs-weavers",
    "x": 30,
    "y": 16,
-   "look": "cs-smith",
+   "look": "cs-phuntsho",
    "talk": [
     {
      "if": {
@@ -11028,7 +11028,7 @@
    "map": "gl-cs-weavers",
    "x": 32,
    "y": 22,
-   "look": "cs-woman4",
+   "look": "cs-pelmo",
    "talk": [
     {
      "if": {
@@ -11063,7 +11063,7 @@
    "map": "gl-cs-weavers",
    "x": 4,
    "y": 24,
-   "look": "cs-man3",
+   "look": "cs-samten",
    "talk": [
     {
      "if": {
@@ -11094,7 +11094,7 @@
    "map": "gl-cs-weavers",
    "x": 0,
    "y": 16,
-   "look": "cs-elder",
+   "look": "cs-balcony",
    "talk": [
     {
      "if": {
@@ -11125,7 +11125,7 @@
    "map": "gl-in-cloudspire-looms",
    "x": 5,
    "y": 3,
-   "look": "cs-woman3",
+   "look": "cs-dolkar",
    "talk": [
     {
      "if": {
@@ -11206,7 +11206,7 @@
    "map": "gl-in-cloudspire-looms",
    "x": 5,
    "y": 6,
-   "look": "cs-girl2",
+   "look": "cs-singer",
    "talk": [
     {
      "if": {
@@ -11237,7 +11237,7 @@
    "map": "gl-in-cloudspire-tailor",
    "x": 5,
    "y": 2,
-   "look": "cs-man1",
+   "look": "cs-norzom",
    "talk": [
     {
      "if": {
@@ -11272,7 +11272,7 @@
    "map": "gl-in-cloudspire-toys",
    "x": 2,
    "y": 4,
-   "look": "cs-elder",
+   "look": "cs-penjor",
    "talk": [
     {
      "if": {
@@ -11307,7 +11307,7 @@
    "map": "gl-in-cloudspire-cushions",
    "x": 4,
    "y": 2,
-   "look": "cs-gran1",
+   "look": "cs-choezom",
    "talk": [
     {
      "if": {
@@ -11566,7 +11566,7 @@
    "map": "gl-in-cloudspire-library",
    "x": 6,
    "y": 2,
-   "look": "cs-monk1",
+   "look": "cs-zangpo",
    "talk": [
     {
      "if": {
@@ -11605,7 +11605,7 @@
    "map": "gl-in-cloudspire-library",
    "x": 10,
    "y": 4,
-   "look": "cs-monk2",
+   "look": "cs-jamyang",
    "talk": [
     {
      "if": {
@@ -11918,7 +11918,7 @@
    "map": "gl-cs-heights",
    "x": 24,
    "y": 15,
-   "look": "cs-kid3",
+   "look": "cs-kuenga",
    "talk": [
     {
      "say": "cloudspire-sweeper",
@@ -11936,7 +11936,7 @@
    "map": "gl-cs-heights",
    "x": 20,
    "y": 22,
-   "look": "cs-gran2",
+   "look": "cs-nima9",
    "talk": [
     {
      "if": {
@@ -11967,7 +11967,7 @@
    "map": "gl-cs-heights",
    "x": 13,
    "y": 15,
-   "look": "cs-man1",
+   "look": "cs-phub",
    "talk": [
     {
      "if": {
@@ -11998,7 +11998,7 @@
    "map": "gl-cs-heights",
    "x": 23,
    "y": 27,
-   "look": "cs-woman4",
+   "look": "cs-choki",
    "talk": [
     {
      "if": {
@@ -12057,7 +12057,7 @@
    "map": "gl-cs-heights",
    "x": 5,
    "y": 11,
-   "look": "cs-girl2",
+   "look": "cs-yudon",
    "talk": [
     {
      "if": {
@@ -12092,7 +12092,7 @@
    "map": "gl-in-cloudspire-greathall",
    "x": 3,
    "y": 5,
-   "look": "cs-monk2",
+   "look": "cs-rinchen",
    "talk": [
     {
      "if": {
@@ -12131,7 +12131,7 @@
    "map": "gl-in-cloudspire-greathall",
    "x": 8,
    "y": 2,
-   "look": "cs-monk1",
+   "look": "cs-thinley",
    "talk": [
     {
      "if": {
@@ -12219,7 +12219,7 @@
    "map": "gl-in-cloudspire-kitchen",
    "x": 5,
    "y": 2,
-   "look": "cs-man2",
+   "look": "cs-brothercook",
    "talk": [
     {
      "if": {
@@ -12323,7 +12323,7 @@
    "map": "gl-in-cloudspire-hermit",
    "x": 4,
    "y": 2,
-   "look": "cs-elder",
+   "look": "cs-hermit",
    "talk": [
     {
      "if": {
@@ -12672,7 +12672,7 @@
    "map": "gl-cs-docks",
    "x": 13,
    "y": 8,
-   "look": "cs-racer",
+   "look": "cs-sangay",
    "talk": [
     {
      "if": {
@@ -12703,7 +12703,7 @@
    "map": "gl-cs-docks",
    "x": 25,
    "y": 8,
-   "look": "cs-smith",
+   "look": "cs-lobsang",
    "talk": [
     {
      "if": {
@@ -12734,7 +12734,7 @@
    "map": "gl-cs-docks",
    "x": 27,
    "y": 14,
-   "look": "cs-docker1",
+   "look": "cs-little",
    "talk": [
     {
      "if": {
@@ -12761,7 +12761,7 @@
    "map": "gl-cs-docks",
    "x": 43,
    "y": 4,
-   "look": "cs-man3",
+   "look": "cs-tandin",
    "talk": [
     {
      "if": {
@@ -12845,7 +12845,7 @@
    "map": "gl-cs-docks",
    "x": 21,
    "y": 2,
-   "look": "cs-elder",
+   "look": "cs-kinley",
    "talk": [
     {
      "if": {
@@ -12880,7 +12880,7 @@
    "map": "gl-cs-docks",
    "x": 8,
    "y": 14,
-   "look": "cs-docker2",
+   "look": "cs-dawa",
    "talk": [
     {
      "if": {
@@ -13022,7 +13022,7 @@
    "map": "gl-cs-docks",
    "x": 24,
    "y": 22,
-   "look": "cs-kid1",
+   "look": "cs-sherab",
    "talk": [
     {
      "say": "cloudspire-swift",
@@ -13040,7 +13040,7 @@
    "map": "gl-cs-docks",
    "x": 13,
    "y": 28,
-   "look": "cs-gran1",
+   "look": "cs-seldon",
    "talk": [
     {
      "if": {
@@ -13067,7 +13067,7 @@
    "map": "gl-cs-docks",
    "x": 33,
    "y": 29,
-   "look": "cs-girl1",
+   "look": "cs-yeshey",
    "talk": [
     {
      "if": {
@@ -13112,7 +13112,7 @@
    "map": "gl-in-cloudspire-boatshed",
    "x": 6,
    "y": 2,
-   "look": "cs-woman2",
+   "look": "cs-nima",
    "talk": [
     {
      "if": {
@@ -13143,7 +13143,7 @@
    "map": "gl-in-cloudspire-harbour",
    "x": 4,
    "y": 2,
-   "look": "cs-gran3",
+   "look": "cs-dechen",
    "talk": [
     {
      "if": {
@@ -13170,7 +13170,7 @@
    "map": "gl-in-cloudspire-tinker",
    "x": 5,
    "y": 2,
-   "look": "cs-woman3",
+   "look": "cs-wangmo",
    "talk": [
     {
      "choose": "Granny Wangmo sells springs, magnets, and a thing for catching wind, and she'll tune up Lee's wrench. Buy something?",
@@ -13228,7 +13228,7 @@
    "map": "gl-in-cloudspire-cheese",
    "x": 3,
    "y": 2,
-   "look": "cs-man2",
+   "look": "cs-chogyal",
    "talk": [
     {
      "if": {
@@ -14425,7 +14425,7 @@
    "map": "gl-cs-market",
    "x": 6,
    "y": 30,
-   "look": "cs-gran2",
+   "look": "cs-pem",
    "talk": [
     {
      "if": {
