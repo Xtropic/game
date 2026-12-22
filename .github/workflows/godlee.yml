@@ -14,6 +14,7 @@ jobs:
     outputs: { tests: "${{ steps.pick.outputs.tests }}" }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -24,12 +25,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist-godlee, retention-days: 1 }
       - id: pick
-        env: { ASKED: "${{ inputs.tests }}" }
+        env: { ASKED: "${{ inputs.tests }}", SAID: "${{ github.event.head_commit.message }}" }
         run: |
+          # The main game and the joined-up trial run everything. A branch runs the tests it has changed, plus two quick ones,
+          # so a dozen branches don't queue for hours; put [full] in the commit message to run them all.
+          if [ -z "$ASKED" ] && [ "$GITHUB_REF_NAME" != "mac/godlee" ] && [ "$GITHUB_REF_NAME" != "cloud/all" ] && [[ "$SAID" != *"[full]"* ]]; then
+            git fetch -q origin mac/godlee
+            ASKED="travel,lighthouse,$(git diff --name-only --diff-filter=AM origin/mac/godlee...HEAD -- tests/e2e | sed -E 's#.*/([^/]+)\.mjs$#\1#' | paste -sd, -)"; export ASKED
+          fi
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
             const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "city", "clanghammer", "clanghammer2", "adventure", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10"];
-            const want = (process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const want = [...new Set((process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean))];
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t))) + "\n");'
   play:
     needs: build
