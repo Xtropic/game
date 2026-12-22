@@ -293,7 +293,7 @@ def add(G):
     S["ventWon"] = [
         mood("triumph"),
         n("Lee jams a Spark into the drill's grey heart. It shudders, coughs out one great grey cloud, and stops. Heat rushes back down into the ground."),
-        n("Down in the valley, the great spring starts to steam again. Then it bubbles. Then, with a WHOOMPH, a column of hot water shoots twenty metres into the air, and rains down on both clans at once."),
+        sfx("whoosh"), n("Down in the valley, the great spring starts to steam again. Then it bubbles. Then, with a WHOOMPH, a column of hot water shoots twenty metres into the air, and rains down on both clans at once."),
         say(LEE, "A geyser! The pressure built up underground and burst out!"),
         n("Both clans are soaked, and screaming with laughter. Somebody pulls the fence down. Nobody puts it back."),
         sett(glVent=True, glCapLava=True),
@@ -317,7 +317,7 @@ def add(G):
             say("brakk", "No. It's the sulphur. It stings. Everybody's eyes sting. Shut up."),
             n("Bolli hands him a bun. He cries a bit more."),
         ]),
-        n("Kade spins his little brass compass on the table and guesses where it will stop. He is always wrong."),
+        mood("tender"), n("Kade spins his little brass compass on the table and guesses where it will stop. He is always wrong."),
         mood(""),
     ]
 

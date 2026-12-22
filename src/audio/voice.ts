@@ -2,6 +2,8 @@
 // public/vo/<hash>.mp3, where hash is FNV-1a over the UTF-16 code units of "speaker|text". The index
 // also holds each line's loudness envelope (20 samples a second, digits 0-9) so mouths follow the voice.
 
+import { audio as sound } from "./music";
+
 export function lineHash(who: string, text: string): string {
   const s = `${who}|${cleanLine(text)}`;
   let h = 0x811c9dc5;
@@ -9,6 +11,9 @@ export function lineHash(who: string, text: string): string {
   return h.toString(16).padStart(8, "0");
 }
 export const cleanLine = (t: string): string => t.replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
+
+/** Lets go of a finished line's sound (a line cut out of a pack is a copy that stays in memory until it is let go). */
+const free = (a: HTMLAudioElement): void => { if (a.src.startsWith("blob:")) URL.revokeObjectURL(a.src); };
 
 export class Voices {
   private index: Record<string, string> = {};
@@ -28,12 +33,15 @@ export class Voices {
   private packData = new Map<number, Promise<ArrayBuffer>>();
   private packed(h: string, audio: HTMLAudioElement): void {
     const [p, at, len] = this.packs![h];
-    if (!this.packData.has(p)) this.packData.set(p, fetch(`${this.base}pack-${p}.mp3`).then((r) => r.arrayBuffer()));
-    void this.packData.get(p)!.then((buf) => {
+    const got = this.packData.get(p) ?? fetch(`${this.base}pack-${p}.mp3`).then((r) => { if (!r.ok) throw new Error(`voice pack ${p}: ${r.status}`); return r.arrayBuffer(); });
+    // each pack is megabytes, and an Xbox gives a page little memory: only the two used last are kept
+    this.packData.delete(p); this.packData.set(p, got);
+    for (const old of this.packData.keys()) { if (this.packData.size <= 2) break; this.packData.delete(old); }
+    void got.then((buf) => {
       if (this.current?.audio !== audio) return; // a newer line has started
       audio.src = URL.createObjectURL(new Blob([buf.slice(at, at + len)], { type: "audio/mpeg" }));
       audio.play().catch(() => { /* blocked until the player interacts */ });
-    }).catch(() => this.packData.delete(p));
+    }).catch(() => { if (this.packData.get(p) === got) this.packData.delete(p); });
   }
 
   has(who: string, text: string): boolean { return lineHash(who, text) in this.index; }
@@ -44,17 +52,25 @@ export class Voices {
     const h = lineHash(who, text), env = this.index[h];
     if (env === undefined || this.muted || this.volume <= 0) return false;
     if (this.packs?.[h]) {
-      const audio = new Audio(); audio.volume = this.volume;
+      const audio = this.speaker(new Audio());
       this.current = { audio, env }; this.packed(h, audio);
       return true;
     }
-    const audio = new Audio(this.base + h + ".mp3"); audio.volume = this.volume;
-    audio.play().catch(() => { /* blocked until the player interacts; the line still shows */ });
+    const audio = this.speaker(new Audio(this.base + h + ".mp3"));
     this.current = { audio, env };
+    audio.play().catch(() => { /* blocked until the player interacts; the line still shows */ });
     return true;
   }
 
-  stop(): void { if (this.current) { this.current.audio.pause(); this.current = null; } }
+  /** Sets a line's volume, and has the music step back while it is really heard. */
+  private speaker(a: HTMLAudioElement): HTMLAudioElement {
+    a.volume = this.volume;
+    const heard = (on: boolean) => () => { if (!on) free(a); if (this.current?.audio === a) sound.speech(on); };
+    a.onplaying = heard(true); a.onended = a.onerror = heard(false);
+    return a;
+  }
+
+  stop(): void { if (this.current) { this.current.audio.pause(); free(this.current.audio); this.current = null; sound.speech(false); } }
 
   get playing(): boolean { return !!this.current && !this.current.audio.ended && !this.current.audio.paused; }
 

@@ -6,7 +6,13 @@ import { join } from "node:path";
 
 const dir = process.env.VO_DIR ? new URL("../../" + process.env.VO_DIR.replace(/\/?$/, "/"), import.meta.url).pathname : new URL("../../dist/vo/", import.meta.url).pathname;
 const PACK = 4 * 1024 * 1024;
-const files = readdirSync(dir).filter((f) => /^[0-9a-f]{8}\.mp3$/.test(f)).sort();
+// in the order the story says them, so a scene's lines share a pack and the game need only keep a pack or two in memory
+const root = new URL("../../data/", import.meta.url), said = new Map();
+const hash = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0; return h.toString(16).padStart(8, "0"); }; // the same as lineHash in src/audio/voice.ts
+const walk = (x) => { if (!x || typeof x !== "object") return; if (x.say && x.text) { const h = hash(`${x.say}|${x.text.replace(/[“”"]/g, "").replace(/\s+/g, " ").trim()}`); if (!said.has(h)) said.set(h, said.size); } Object.values(x).forEach(walk); };
+for (const f of ["godlee/story.json", ...readdirSync(new URL("story/", root)).filter((f) => f.endsWith(".json")).map((f) => "story/" + f)]) walk(JSON.parse(readFileSync(new URL(f, root), "utf8")));
+const at = (f) => said.get(f.slice(0, 8)) ?? Infinity;
+const files = readdirSync(dir).filter((f) => /^[0-9a-f]{8}\.mp3$/.test(f)).sort((a, b) => (at(a) === at(b) ? (a < b ? -1 : 1) : at(a) - at(b)));
 const map = {}; let pack = 0, parts = [], size = 0;
 const flush = () => { if (!parts.length) return; writeFileSync(join(dir, `pack-${pack}.mp3`), Buffer.concat(parts)); pack++; parts = []; size = 0; };
 for (const f of files) {
@@ -17,4 +23,4 @@ for (const f of files) {
 }
 flush();
 writeFileSync(join(dir, "packs.json"), JSON.stringify(map));
-console.log(`packed ${files.length} voice lines into ${pack} files`);
+console.log(`packed ${files.length} voice lines into ${pack} files, ${files.filter((f) => said.has(f.slice(0, 8))).length} of them in story order`);

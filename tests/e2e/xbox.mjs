@@ -68,7 +68,8 @@ try {
   await edit("(d) => { d.place.map = 'gl-gone'; }"); await g.reload(); await play(g); check((await g.ex()).map === "gl-puddlebrook" && (await coin(g)) === 42, "a place that's gone puts him in the village with everything he has");
   // New Game keeps the old one
   await g.reload(); await g.btn(DOWN); await g.btn(A); await g.shot("newgame"); await g.btn(A);
-  await afresh(g, () => g.btn(A)); await g.settle();
+  await afresh(g, () => g.btn(A));
+  await g.wait(2500); check(!/Using an Xbox controller/.test(await g.says()), "the controller card doesn't cover the story's first lines after New Game"); await g.settle();
   check((await g.ex()).stage === "g1" && (await coin(g)) === 0, "New Game starts afresh");
   check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "old")), "...and the old game is kept");
   await g.f.evaluate(() => window.__lull.menu()); await afresh(g, () => g.f.evaluate(() => window.__lull.scene().menu.host.load("old"))); check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "last" || s.slot === "old")), "the game a load replaced is kept"); await play(g); check((await coin(g)) === 42, "...and loads again from Menu > Save (and isn't saved over on the way out)");

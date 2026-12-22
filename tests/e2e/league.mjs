@@ -26,7 +26,8 @@ try {
   if (!ring) fail("no Pet Show signpost in the story");
   await page.evaluate(() => { const l = window.__lull, g = l.game, s = g.scenes.top;
     Object.assign(g.flags, { stage: "g31", glKind: "bugs", glLight: 2, "chair.nan": true, "base.lv.kennel": 1 }); g.coin = 100; g.giveXp("rhea", 900);
-    for (const k of [{ species: "glass-delver", level: 9, id: "gl-starter", name: "Clicker" }, { species: "reedcat", level: 8, id: "wild-reedcat-1", name: "Thornpup" }]) s.addKith(k);
+    // two levels to spare: their stars are random, and an unlucky pair at 8 and 9 can lose fairly (leaguePace.test.ts checks how hard the rings are)
+    for (const k of [{ species: "glass-delver", level: 11, id: "gl-starter", name: "Clicker" }, { species: "reedcat", level: 10, id: "wild-reedcat-1", name: "Thornpup" }]) s.addKith(k);
     s.changed(); });
   for (let i = 0; i < 30; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining) break; await key("Enter", 300); }
   let open = false;
@@ -55,9 +56,9 @@ try {
     }
     const f = await page.evaluate(() => ({ rank: window.__lull.game.flags["krank.gl-starter"], won: window.__lull.game.flags["won.tourney.puddle-show"], coin: window.__lull.game.coin }));
     console.log("  rounds fought:", rounds, JSON.stringify(f));
-    if (!f.won) fail("the Pet Show was not won with two level 8-9 critters"); else ok(`Pet Show won: rank ${f.rank}, coin ${f.coin}`);
+    if (!f.won) fail("the Pet Show was not won with two level 10-11 critters"); else ok(`Pet Show won: rank ${f.rank}, coin ${f.coin}`);
     for (let i = 0; i < 20 && (await ex()).dialog; i++) { await listen(); await key("Enter", 400); }
-    if (posy.size === 3) ok("Posy says hello, gives her news of the story, and speaks after the final: " + [...posy].join(" / ")); else fail(`Posy spoke ${posy.size} times, not 3 (hello, her news, after): ${[...posy].join(" / ")}`);
+    if (posy.size === 2) ok("Posy says hello and speaks after the final, with no story news before she has said who she is: " + [...posy].join(" / ")); else fail(`Posy spoke ${posy.size} times, not 2 (hello, after): ${[...posy].join(" / ")}`);
     await shot("3-after");
   }
   // a training trip from the ledger
@@ -72,6 +73,37 @@ try {
   for (const st of ["g32", "g33", "g34", "g35"]) { await page.evaluate((st) => { const l = window.__lull; l.game.flags.stage = st; l.game.scenes.top.changed(); }, st); await page.waitForTimeout(500); for (let i = 0; i < 10; i++) { const d = await ex(); if (!d.dialog) break; await key("Enter", 300); } }
   const back = await page.evaluate(() => Object.keys(window.__lull.game.flags).filter((k) => k.startsWith("exp.") && !k.startsWith("exp.done.") && window.__lull.game.flags[k]));
   if (back.length) fail(`still away after 4 days: ${back}`); else ok("the critter came back from its trip");
+  await page.setViewportSize(TV); await page.waitForTimeout(800); // what fits is judged at the size Lee sees
+  // many critters: the lit row is always on the page, and the row into the ring never leaves the panel
+  await page.evaluate(() => { const l = window.__lull, s = l.game.scenes.top; for (let i = 0; i < 9; i++) s.addKith({ species: "reedcat", level: 9, id: `many-${i}`, name: `Many${i}` }); s.checkJoins(true); s.changed(); }); // quietly: no welcome card and naming for each
+  await page.waitForTimeout(600); for (let i = 0; i < 40; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining) break; await key("Enter", 300); }
+  const lit = (name) => page.evaluate((n) => { const b = window.__lull.game.scenes.top.base, a = b.scroller.area, p = b.view.toGlobal({ x: 0, y: a.y }).y, q = b.view.toGlobal({ x: 0, y: a.y + a.h }).y; let hit = null;
+    const walk = (o) => { if (typeof o.text === "string" && o.text.startsWith(`${n} · level`)) { const r = o.getBounds(); hit = r.y >= p && r.y + r.height <= q; } for (const c of o.children ?? []) walk(c); }; walk(b.view); return hit; }, name);
+  await key("KeyL", 600); for (let i = 0; i < 9 && (await page.evaluate(() => window.__lull.game.scenes.top.base.tab)) !== 7; i++) await key("ArrowRight", 400);
+  if (!(await page.evaluate(() => window.__lull.game.scenes.top.base.open))) { await shot("6-no-ledger"); throw new Error("the ledger did not open: " + JSON.stringify(await ex()).slice(0, 600)); }
+  await key("Enter", 400);
+  const names = await page.evaluate(() => { const s = window.__lull.game.scenes.top; return s.base.host.kithHere().map((id) => window.__lull.game.kith[id].name); }), lost = [];
+  for (let i = 0; i < names.length; i++) { if (!(await lit(names[i]))) lost.push(names[i]); if (i < names.length - 1) await key("ArrowDown", 120); }
+  await shot("6-trips-many");
+  if (names.length < 9 || lost.length) fail(`Trips: the chosen critter is off the page (${names.length} at the kennel): ${lost}`); else ok(`Trips: all ${names.length} critters come into view when chosen`);
+  await key("Escape", 300); await key("Escape", 300); await key("Escape", 300);
+  for (const lesson of [true, false]) {
+    await page.setViewportSize(TV); await page.waitForTimeout(800); // a photograph puts the window back to small
+    const r = await page.evaluate((lesson) => { const g = window.__lull.game, s = g.scenes.top, p = s.ring; if (lesson) delete g.flags["coach.League"]; else g.flags["coach.League"] = true;
+      const many = Object.fromEntries(Array.from({ length: 14 }, (_, i) => [`m${i}`, { ...g.kith["many-0"], id: `m${i}`, name: `Ringer${i}` }]));
+      p.show({ flags: { ...g.flags }, kith: many, coin: 100 }, "puddle-show", p.w, p.h, () => false, () => {});
+      const bad = [], seen = new Set();
+      for (let i = 0; i <= 14; i++) { p.i = i; p.msg = "2 critters at most in this ring."; p.draw();
+        const t = p.view.children.filter((c) => typeof c.text === "string" && c.text).map((c) => ({ s: c.text, x: c.x, y: c.y, r: c.x + c.width, b: c.y + c.height }));
+        const box = p.view.children[1].getLocalBounds(), start = t.find((c) => c.s.startsWith("Into the ring"));
+        for (const c of t) { const m = /Ringer\d+$/.exec(c.s); if (m) seen.add(m[0]); if (c.b > box.y + box.height || c.r > box.x + box.width) bad.push(`off the panel: ${c.s}`); }
+        for (const c of t) for (const d of t) if (c !== d && c.y < d.y && c.b > d.y + 4 && c.x < d.r && d.x < c.r) bad.push(`"${c.s.slice(0, 30)}" over "${d.s.slice(0, 30)}"`);
+        if (!start) bad.push("no row into the ring"); if (i < 14 && !t.some((c) => c.s.endsWith(`Ringer${i}`))) bad.push(`Ringer${i} is chosen but not shown`); }
+      p.i = 9; p.msg = ""; p.draw(); return { bad: [...new Set(bad)], seen: seen.size }; }, lesson);
+    await page.waitForTimeout(200); await shot(`7-ring-many-${lesson ? "lesson" : "after"}`);
+    if (r.bad.length || r.seen !== 14) fail(`ring with 14 critters, ${lesson ? "lesson on" : "lesson done"} (${r.seen} seen): ${r.bad.slice(0, 5).join("; ")}`); else ok(`ring with 14 critters, ${lesson ? "lesson on" : "lesson done"}: every one can be chosen, and the row into the ring stays`);
+    await page.evaluate(() => window.__lull.game.scenes.top.ring.close());
+  }
   if (errs.length) fail(errs.join("\n"));
 } finally { await b.close(); server.close(); }
 console.log(failed ? "league: FAILED" : "league: passed");
