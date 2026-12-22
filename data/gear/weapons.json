@@ -1534,6 +1534,15 @@
     "nerve": 1
    },
    "note": "Bright snow can burn your eyes. Two thin slits let in just enough light to see by. People in the far north have made goggles like these for about two thousand years."
+  },
+  "gl-goldneedle": {
+   "slot": "charm",
+   "name": "The Weighmaster's needle",
+   "mods": {
+    "might": 2,
+    "wits": 2
+   },
+   "note": "The gold needle from a very old weighing machine. It always knows when things are in balance."
   }
  }
 }

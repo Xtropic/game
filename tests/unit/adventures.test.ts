@@ -60,7 +60,7 @@ const remembered = new Map<Step[], { asks: string[]; was: Map<string, Omit<Next,
 /** Everything a script could do, one result for each way of answering. Remembered by the flags it asks about. */
 function outcomes(steps: Step[], from: Now): Omit<Next, "why">[] {
   let m = remembered.get(steps); if (!m) { m = { asks: [...asked(steps), ...(JSON.stringify(steps).includes('"goto"') ? pushers : [])], was: new Map() }; remembered.set(steps, m); }
-  const k = m.asks.map((f) => String(from.flags[f] ?? "")).join("|"); let was = m.was.get(k);
+  const k = `${from.flags.stage}|` + m.asks.map((f) => String(from.flags[f] ?? "")).join("|"); let was = m.was.get(k);
   if (!was) {
     was = []; const todo: number[][] = [[]], me: Now = { ...from, x: -1, y: -1 }; // -1: wherever he was
     while (todo.length) { const a = todo.pop()!, r = run(steps, me, a); if (r.asked >= 0) for (let i = 0; i < r.asked; i++) todo.push([...a, i]); else was.push(r.to); }
@@ -189,6 +189,7 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
     expect(A.maps.reduce((n, m) => n + MAPS[m].rows.length * MAPS[m].rows[0].length, 0) / 144).toBeGreaterThanOrEqual(25);
     for (const h of A.hats) expect(HATS.some((x) => x.id === h.id)).toBe(true); expect(ways.length).toBeGreaterThan(0);
   });
+  it("is shut until the story gets there", () => { for (const w of A.opens ? ways : []) for (const stage of [`g${Number(A.opens!.slice(1)) - 1}`, "g21"]) for (const r of outcomes(w.do, { map: w.map, x: w.at[0], y: w.at[1], flags: { ...A.first, stage } })) expect(mine(r.map), `open at ${stage}`).toBe(false); });
   it.each([["the day it opens", A.first], ["years later, with a lighthouse of his own", { ...A.first, stage: "g110", glStar: true, glKind: true, "chair.nan": true }]] as [string, Flags][])("can be finished, and can never trap him, whatever he does (%s)", (_w, first) => {
     const inStates = asked(parts.states), quiet = new Set(A.quiet), care = new Set<string>();
     for (const m of A.maps) for (const f of place(m).asks) if (!quiet.has(f) && (!/^(found|hat)\./.test(f) || inStates.has(f))) care.add(f);
@@ -235,7 +236,7 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
   it("every fight can be won early on with poor timing on Story, and with good timing on Normal", () => {
     const mineB = Object.values(battles).filter((b) => b.id.startsWith(`gl-adv-${A.id}-`)); expect(mineB.length).toBeGreaterThanOrEqual(8); expect(mineB.length).toBeLessThanOrEqual(12);
     for (const def of mineB.filter((b) => !b.id.endsWith("-late"))) for (const seed of [1, 2, 3, 4, 5, 6]) for (const [grade, diff] of [["none", 0], ["good", 1]] as const) {
-      const rng = seeded(seed), s = createBattle(def, skills as unknown as SkillBook, rng); s.spark = { stage: 0, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; setDifficulty(s, diff);
+      const rng = seeded(seed), s = createBattle(def, skills as unknown as SkillBook, rng, A.opens ? { rhea: 6 } : {}); s.spark = { stage: 0, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; setDifficulty(s, diff);
       for (let i = 0; i < 500 && s.phase !== "won" && s.phase !== "lost"; i++) {
         if (s.phase === "ally") { const u = acting(s)!, c = autoChoice(s, skills as unknown as SkillBook, u)!; act(s, skills as unknown as SkillBook, u.id, c.skill, c.target, [grade, grade, grade], rng); }
         else if (s.phase === "foe") { for (const f of foeQueue(s)) { if (s.phase !== "foe") break; foeAct(s, skills as unknown as SkillBook, f.id, "none", rng); } endRound(s, skills as unknown as SkillBook, rng); }

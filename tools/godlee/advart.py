@@ -31,7 +31,7 @@ def litter(im, raw, A, PX, art):
             if r.random() < (.55 if edge else .10):
                 X, Y = x + r.uniform(.15, .85), y + r.uniform(.2, .8)
                 for _ in range(int(r.integers(1, 6 if edge else 3))): pebble(X + r.normal(0, .22), Y + r.normal(0, .14), r.uniform(.03, .10 if edge else .06))
-            if k == "sand" and r.random() < .10:  # a shell
+            if k == "sand" and art.get("shells", True) and r.random() < .10:  # a shell
                 px, py = at(x + r.uniform(.2, .8), y + r.uniform(.2, .8)); z = PX * r.uniform(.06, .09); c = ((250, 226, 206), (244, 196, 186), (236, 214, 170))[int(r.integers(3))]; q.pieslice((px - z, py - z, px + z, py + z), 200, 340, fill=c, outline=(150, 110, 90)); [q.line((px, py, px + math.cos(g) * z, py + math.sin(g) * z), fill=(170, 124, 104)) for g in (3.9, 4.3, 4.71, 5.1, 5.5)]
             if k != "sand" and r.random() < .05:  # a crack
                 px, py = at(x + r.uniform(.2, .8), y + r.uniform(.2, .8)); g = r.uniform(0, 6.3); pts = [(px, py)]
@@ -46,6 +46,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     """im: the quilted ground so far. art: face, top (colours of the walls), tall (how high they stand, in tiles), open (True
     outdoors: the rock's top stays in daylight), bed (colour of the floor the water covers), wet, ledges, decals."""
     th, tw = len(raw), len(raw[0]); a = np.asarray(litter(im, raw, A, PX, art)).astype(np.float32).copy(); H, W = a.shape[:2]; r = np.random.default_rng(8); turf = a.copy() if turf is None else turf
+    if art.get("turfgrade"): c, t, mul = art["turfgrade"]; turf = (turf * (1 - t) + np.array(c, np.float32) * turf.mean(-1, keepdims=True) / turf.mean() * t) * mul  # this place's own colour of clifftop
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx + .5) / PX - A, (yy + .5) / PX - A; wob = wobble(X, Y)
     def field(fn):  # how far inside a set of tiles each pixel is, with the same rounded, wandering edge as the game's own water
         g = np.array([[1. if fn(min(max(x, 0), tw - 1), min(max(y, 0), th - 1)) else 0. for x in range(-A - 1, tw + A + 1)] for y in range(-A - 1, th + A + 1)], np.float32)

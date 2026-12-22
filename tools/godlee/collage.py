@@ -69,6 +69,8 @@ CITY = {}
 for _p in glob.glob(os.path.join(os.path.dirname(__file__), "city_art", "*.json")): CITY.update(json.load(open(_p)))
 REGION.update({k: (v["region"], []) for k, v in CITY.items()})
 if any("cave" in v for v in CITY.values()): import advart  # noqa: E402  (the adventure places' pictures and rock walls)
+for _p in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "adv_*.py")):  # a place may paint its own pictures: def art(cityart), called as it is imported
+    if "\ndef art(" in open(_p).read(): __import__(os.path.basename(_p)[:-3])
 SKIP = {("gl-lighthouse", "water")}  # its sea is painted by surround.py, not a source to copy from
 TENTS = ["spirecamp/tent_a", "spirecamp/tent_b"]
 MACHINES = ["clanghammer/boiler"]

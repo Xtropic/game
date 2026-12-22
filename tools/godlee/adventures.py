@@ -23,6 +23,7 @@ HOW TO ADD AN ADVENTURE PLACE
          m = A.outside("gl-xx-tops", "The Tops", 48, 34, start=(3, 30), style="high")
      styles: beach lagoon meadow forest high snowhigh snow desert red (OUTDOORS below). It is always bright day, and every colour can be
      changed: face="c8785a" (the cliffs), turf="grass" (what is on top of them), grade={"grass": ((r, g, b), .5, 1.05)} (tint, how much, how bright),
+     m.look["turfgrade"] = [[r, g, b], .85, 1.0] (the same, for the clifftops),
      leaves="e88a3c d8502c f0b840" (the woods: autumn).
      meadow and forest start as solid trees and lagoon as solid sea: carve them just as a cave is carved, with c="," for grass or "%" for sand.
      high and snowhigh start as sky: put land on it and the cliffs fall away into cloud on every side, which is the view.
@@ -57,6 +58,7 @@ HOW TO ADD AN ADVENTURE PLACE
      Any of the city kit: A.person, A.thing, A.find, A.hat, A.charm, A.recruit...   m.prop(..., when=cond) is there only then.
   6. A.goal(flag)  says when the place is finished. tests/unit/adventures.test.ts then plays every order of doing things and
      proves that from wherever Lee can get to, he can still finish and still walk out. Never rely on "he wouldn't do that".
+     A.opens = "g35"  if it can't be reached before a stage of the story: the test starts there, and checks it is shut until then.
   7. python3 tools/godlee/part1.py; <venv>/python tools/godlee/cities.py people <id> adv; <venv>/python tools/godlee/collage.py <map ids>;
      npx vitest run tests/unit/adventures.test.ts; tests/e2e/adventure.mjs (a real browser, real key presses).
 
@@ -267,7 +269,7 @@ def boxes(tiles):
 
 class Adventure(City):
     stuff = "water"
-    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.quiet, A.apart, A.first = music, None, None, [], [], {"stage": "g8", "glStar": True}; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
+    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.quiet, A.apart, A.opens, A.first = music, None, None, [], [], None, {"stage": "g8", "glStar": True}; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
     def outside(A, id, name, w, h, start, style="meadow", **kw):
         """An area in the open air, in daylight. style: OUTDOORS below (what lies round it, and its colours); change any of them with kw.
         "high" and "snowhigh" stand above the clouds: fill() or land() ground on the sky, and there is a view down on every side."""
@@ -422,7 +424,7 @@ class Adventure(City):
         """Saves the place (the city kit writes the maps and rooms), then its own list for the game."""
         A.folder = "adventures"; os.makedirs(os.path.join(DATA, "godlee", "adventures"), exist_ok=True); bad = [f"{m.id}: nothing can stand at {m.bad}\n{m.show()}" for m in A.maps.values() if m.bad]; assert not bad, "\n".join(bad)
         super().write(); p = os.path.join(DATA, "godlee", "cities", A.pid + ".json"); d = json.load(open(p)); os.remove(p)
-        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet, apart=A.apart, first=A.first)
+        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet, apart=A.apart, first=A.first, **({"opens": A.opens} if A.opens else {}))
         with open(os.path.join(DATA, "godlee", "adventures", A.pid + ".json"), "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
 
 

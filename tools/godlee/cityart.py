@@ -801,6 +801,11 @@ def _shorter(im, legs, tall):
     return im, legs
 
 
+def hat(im, what, cx=.5, cy=.1, w=.5):
+    """Puts something drawn here on a figure's head: its middle at (cx, cy) and its width w, as shares of the picture's width and height."""
+    q = made(what); q = q.resize((max(1, int(im.width * w)), max(1, int(q.height * im.width * w / q.width))), Image.LANCZOS); up = max(0, int(q.height / 2 - cy * im.height)); out = Image.new("RGBA", (im.width, im.height + up), (0, 0, 0, 0)); out.paste(im, (0, up)); out.alpha_composite(q, (max(0, int(cx * im.width - q.width / 2)), max(0, int(cy * im.height - q.height / 2) + up))); return out
+
+
 def people(figs, name="folk", tall=None):
     """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
     and lists them in public-godlee/painted/index.json (and their legs in rig.json).
@@ -830,7 +835,9 @@ def people(figs, name="folk", tall=None):
             a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
             if o.get("tint"):  # grey clothes have no colour to turn: dye them
                 g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
+            if o.get("grey"): y0, y1 = (int(v * a.shape[0]) for v in o["grey"]); c = a[y0:y1, :, :3]; m = (np.clip((c.max(-1) - c.min(-1) - 95) / 40, 0, 1) * np.clip((c[..., 0] - c[..., 1] - 45) / 30, 0, 1))[..., None]; a[y0:y1, :, :3] = c * (1 - m) + np.clip(c.mean(-1, keepdims=True) * 1.15 + 62, 0, 255) * m  # red hair or beard, gone grey
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
+            if o.get("wear"): im = hat(im, *(o["wear"] if isinstance(o["wear"], tuple) else (o["wear"],)))
         if o.get("crop"): im = im.crop((0, 0, im.width, int(im.height * o["crop"])))
         if "h" in o: entry["h"] = o["h"]
         if o.get("still"): entry["still"] = True

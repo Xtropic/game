@@ -358,7 +358,7 @@ def finish(G):
 
 if __name__ == "__main__" and sys.argv[1:2] == ["join"]:
     import cityart
-    for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module("city_" + name).JOIN]
+    for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module(next(p for p in ("city_", "adv_") if os.path.exists(os.path.join(HERE, p + name + ".py"))) + name).JOIN]
 def pack_rooms(name, per=7):
     """Moves a place's rooms from a picture each onto shared ones, `per` rooms to a picture, without the dark round them."""
     import shutil, cityart

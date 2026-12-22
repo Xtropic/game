@@ -1521,5 +1521,29 @@
   "down": [
    "might"
   ]
+ },
+ {
+  "id": "magnus",
+  "name": "Magnus Plum",
+  "role": "Cart rider",
+  "row": "front",
+  "skills": [
+   "r.dash",
+   "r.lift"
+  ],
+  "job": "build",
+  "look": "hs-magnus",
+  "short": "Magnus Plum",
+  "when": {
+   "flag": "met.magnus"
+  },
+  "arch": "vanguard",
+  "up": [
+   "might",
+   "grit"
+  ],
+  "down": [
+   "finesse"
+  ]
  }
 ]
