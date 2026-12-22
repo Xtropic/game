@@ -17,9 +17,9 @@ const LANDS: [string, RegExp][] = [
   ["Clanghammer", /^(ch|hs|clanghammer|lowerworks|foundry|workshop)$/],
   ["Sunmarch", /^(sm|sunmarch|garden|qanat|windtower|bluedoor|brass|seedhouse)$/],
   ["Tidewhistle", /^(tw|tidewhistle|mangroves|bellhall|stilt\d|netmaker|reefhut)$/],
-  ["Emberglen", /^(eg|emberglen|blacksand|springcave|turf\d|hotbread)$/],
-  ["Frostmoor", /^(uk|frostmoor|frozenlake|icegorge|ropehut|birdhut)$/],
-  ["Greyford", /^(greyvillage|orchard|grey\d|ciderbarn)$/],
+  ["Emberglen", /^(eg|uk|emberglen|blacksand|springcave|turf\d|hotbread)$/],
+  ["Frostmoor", /^(fm|gw|frostmoor|frozenlake|icegorge|ropehut|birdhut)$/],
+  ["Greyford", /^(mw|greyvillage|orchard|grey\d|ciderbarn)$/],
   ["The lighthouse", /^(lighthouse|lamproom)$/],
   ["Puddlebrook", /^(hg|gg|higglebridge|puddlebrook|harbour|brookside|cliffpath|quarry|shed|bakery|mayor|gully|pottle|salt|netloft|fishmarket|mill|home|grans)$/],
 ];
