@@ -160,16 +160,18 @@ def gate(im, d, k, col="5c626c"):  # "...-plain": no lock
     shade(im, (.72 * k, .86 * k, 1.28 * k, 1.4 * k), BRASS, lambda m: m.rounded_rectangle((.78 * k, .92 * k, 1.22 * k, 1.34 * k), 18, fill=255)); q = ImageDraw.Draw(im); q.ellipse((.94 * k, 1.0 * k, 1.06 * k, 1.12 * k), fill=INK); q.rectangle((.975 * k, 1.08 * k, 1.025 * k, 1.24 * k), fill=INK)
 
 
-@thing(1.5, 2.5)
-def gateside(im, d, k, _="1"):  # a gate across a passage that runs left to right: iron bars, seen at a slant
-    for x, y in ((.12, .1), (.38, .22), (.64, .34), (.9, .46), (1.16, .58)): shade(im, ((x - .04) * k, y * k, (x + .24) * k, (y + 1.8) * k), IRON, lambda m: (m.rectangle((x * k, (y + .18) * k, (x + .16) * k, (y + 1.72) * k), fill=255), m.polygon(_p(k, (x - .02, y + .2), (x + .08, y + .02), (x + .18, y + .2)), fill=255)), .55, 1.35)
-    for y in (.5, 1.35): shade(im, (0, y * k, 1.5 * k, (y + .8) * k), IRON, lambda m: m.polygon(_p(k, (.06, y), (1.4, y + .6), (1.4, y + .76), (.06, y + .16)), fill=255), .65, 1.3)
+@thing(1.2, 3.6)
+def gateside(im, d, k, _="1"):  # a gate across a passage that runs left to right: iron bars from a stone post at one side to a stone post at the other
+    for y in (.75, 1.2, 1.65, 2.1, 2.55): shade(im, (.1 * k, y * k, 1.1 * k, (y + .5) * k), IRON, lambda m: m.polygon(_p(k, (.2, y), (1.0, y + .16), (1.0, y + .34), (.2, y + .18)), fill=255), .6, 1.35)
+    for x in (.28, .74): shade(im, (x * k - 6, .5 * k, (x + .2) * k, 3.2 * k), IRON, lambda m: m.rectangle((x * k, .55 * k, (x + .15) * k, 3.15 * k), fill=255), .55, 1.3)
+    for y in (.0, 2.75): shade(im, (0, y * k, 1.2 * k, (y + .85) * k), STONE, lambda m: m.rounded_rectangle((.06 * k, (y + .05) * k, 1.14 * k, (y + .8) * k), 26, fill=255), .6, 1.2); ImageDraw.Draw(im).line(_p(k, (.14, y + .3), (1.06, y + .3)), fill=(96, 90, 82), width=int(.03 * k))
 
 
 @thing(3.4, 2.9)
-def stonedoor(im, d, k, _="1"):  # an old stone doorway, shut tight, with a little moon carved over it
+def stonedoor(im, d, k, arg="shut"):  # an old stone doorway, shut tight, with a little moon carved over it. "open": the slab rolled back
     shade(im, (.1 * k, .1 * k, 3.3 * k, 2.9 * k), (150, 138, 122), lambda m: (m.pieslice((.2 * k, .15 * k, 3.2 * k, 3.6 * k), 180, 360, fill=255), m.rectangle((.2 * k, 1.8 * k, 3.2 * k, 2.86 * k), fill=255)), .65, 1.2); shade(im, (.6 * k, .6 * k, 2.8 * k, 2.88 * k), (186, 174, 154), lambda m: (m.pieslice((.68 * k, .7 * k, 2.72 * k, 3.1 * k), 180, 360, fill=255), m.rectangle((.68 * k, 1.85 * k, 2.72 * k, 2.86 * k), fill=255)), .75, 1.12); q = ImageDraw.Draw(im)
     q.line(_p(k, (1.7, 1.25), (1.7, 2.86)), fill=(96, 86, 74), width=int(.04 * k)); q.ellipse((1.5 * k, .3 * k, 1.9 * k, .7 * k), fill=(246, 226, 160), outline=INK, width=5); q.ellipse((1.62 * k, .27 * k, 1.96 * k, .63 * k), fill=(150, 138, 122))
+    if arg == "open": q.pieslice((.68 * k, .7 * k, 2.72 * k, 3.1 * k), 180, 360, fill=(26, 40, 44)); q.rectangle((.68 * k, 1.85 * k, 2.72 * k, 2.88 * k), fill=(26, 40, 44)); q.polygon(_p(k, (.68, 1.7), (1.0, 1.5), (1.0, 2.88), (.68, 2.88)), fill=(186, 174, 154), outline=INK); q.polygon(_p(k, (2.72, 1.7), (2.4, 1.5), (2.4, 2.88), (2.72, 2.88)), fill=(150, 140, 124), outline=INK); return
     for a, b in (((.9, 2.0), (1.4, 2.0)), ((2.0, 2.3), (2.5, 2.3))): q.line(_p(k, a, b), fill=(140, 128, 110), width=int(.03 * k))
 
 
@@ -212,9 +214,9 @@ def crystals(im, d, k, col="8fd8f0"):
 def glowthreads(im, d, k, col="7fe8e0"):  # the sticky threads cave glow-worms hang from the roof, with a little blue light at the top of each
     c = rgbof(col); r = np.random.default_rng(12); q = ImageDraw.Draw(im)
     for i in range(34):
-        x, y, n = r.uniform(.1, 3.9), r.uniform(.05, .5), r.uniform(.5, 1.7); q.line(_p(k, (x, y), (x, y + n)), fill=(*c, 70), width=4)
+        x, y, n = r.uniform(.1, 3.9), r.uniform(.2, .6), r.uniform(.5, 1.7); q.line(_p(k, (x, y), (x, y + n)), fill=(*c, 70), width=4)
         for j in range(int(n / .12)): z = .013 + .008 * (j % 3); q.ellipse(((x - z) * k, (y + j * .12) * k, (x + z) * k, (y + j * .12 + 2 * z) * k), fill=(*c, 150))
-    for i in range(46): x, y = r.uniform(.1, 3.9), r.uniform(.03, .55); _z = r.uniform(.022, .05); q.ellipse(((x - 2.2 * _z) * k, (y - 2.2 * _z) * k, (x + 2.2 * _z) * k, (y + 2.2 * _z) * k), fill=(*c, 60)); q.ellipse(((x - _z) * k, (y - _z) * k, (x + _z) * k, (y + _z) * k), fill=(226, 255, 250, 255))
+    for i in range(46): x, y = r.uniform(.1, 3.9), r.uniform(.16, .62); _z = r.uniform(.022, .05); q.ellipse(((x - 2.2 * _z) * k, (y - 2.2 * _z) * k, (x + 2.2 * _z) * k, (y + 2.2 * _z) * k), fill=(*c, 60)); q.ellipse(((x - _z) * k, (y - _z) * k, (x + _z) * k, (y + _z) * k), fill=(226, 255, 250, 255))
 
 
 @thing(1.1, 1.9)
@@ -475,7 +477,7 @@ def coral(im, d, k, col="ff7a8c"):  # living coral: a whole town of tiny animals
 
 @thing(1.3, 1.1)
 def glowshell(im, d, k, col="ffd6f0"):  # a shell with a light in it
-    c = rgbof(col); _glow(im, k, .65, .6, .5, c, 170); shade(im, (.12 * k, .1 * k, 1.18 * k, 1.05 * k), c, lambda m: m.polygon([(.65 * k, 1.0 * k)] + [((.65 + math.cos(a) * .48) * k, (.68 + math.sin(a) * .52) * k) for a in np.linspace(math.pi * 1.02, math.pi * 1.98, 22)], fill=255), .85, 1.1); q = ImageDraw.Draw(im)
+    c = rgbof(col); shade(im, (.12 * k, .1 * k, 1.18 * k, 1.05 * k), c, lambda m: m.polygon([(.65 * k, 1.0 * k)] + [((.65 + math.cos(a) * .48) * k, (.68 + math.sin(a) * .52) * k) for a in np.linspace(math.pi * 1.02, math.pi * 1.98, 22)], fill=255), .85, 1.1); q = ImageDraw.Draw(im)
     for a in np.linspace(math.pi * 1.12, math.pi * 1.88, 6): q.line(_p(k, (.65, .98), (.65 + math.cos(a) * .45, .68 + math.sin(a) * .49)), fill=tuple(int(v * .78) for v in c), width=int(.025 * k))
 
 

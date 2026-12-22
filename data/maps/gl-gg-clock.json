@@ -165,12 +165,12 @@
   },
   {
    "when": {
-    "not": "gurgle.housed"
+    "not": "gurgle.popped"
    },
    "kind": "stall",
    "at": [
     [
-     29,
+     28,
      20,
      30,
      20

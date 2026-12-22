@@ -78,9 +78,9 @@ export type Step =
   /** Lee hops to a tile on this map (off a ledge, onto a stone); `with` an actor's id, he rides across on it (a boat), and it stays where it lands. */
   | { hop: { x: number; y: number; with?: string; /** Carried over on the wind, hanging from a blanket. */ fly?: boolean; /** bounce: high, off something springy; slide: flat along the ground, faster and faster. */ how?: "bounce" | "slide" } }
   /** The camera slides over to a tile for a moment, so Lee sees what he has just done, and comes back. */
-  | { look: { x: number; y: number; secs?: number } }
+  | { look: { x: number; y: number; secs?: number; /** stays there while the talking goes on, until the next look or the end of the scene */ stay?: boolean } }
   /** An actor (a mine cart) runs along a list of tiles, with Lee aboard, or by itself (solo). It doesn't stay there: set the flag that says where it is now straight after. */
-  | { ride: { who: string; path: [number, number][]; solo?: boolean } };
+  | { ride: { who: string; path: [number, number][]; solo?: boolean; /** drifting or swimming, not on wheels: slow and quiet */ float?: boolean } };
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
@@ -89,7 +89,7 @@ export interface StepTrigger { map: string; at: [number, number]; when?: Cond; d
 export interface Zone { map: string; area: [number, number, number, number]; when?: Cond; do: Step[]; }
 export interface Look { map?: string; tile: string; when?: Cond; do: Step[]; }
 export interface Song { when?: Cond; near?: string; range?: number; do: Step[]; }
-export interface Hazard { map: string; when?: Cond; kind: "steam" | "fire" | "flood"; sources: [number, number][]; spreadEvery: number; spreadBy: number; max: number; on: string; burn: number; fail: Step[]; /** flood: water that comes down the passages from its sources, one more tile every spreadEvery seconds, after a head start of `wait` seconds. */ wait?: number; }
+export interface Hazard { map: string; when?: Cond; kind: "steam" | "fire" | "flood"; sources: [number, number][]; spreadEvery: number; spreadBy: number; max: number; on: string; burn: number; fail: Step[]; /** flood: water that comes down the passages from its sources, one more tile every spreadEvery seconds, after a head start of `wait` seconds. */ wait?: number; /** flood: once it is coming it keeps within this many tiles of Lee, so it is always on the screen behind him. */ heel?: number; }
 
 export interface Story {
   id: string;
@@ -172,9 +172,9 @@ export interface StoryHost {
   /** Moves the hero to a tile on this map in one hop, or riding on an actor. */
   hop?(x: number, y: number, ride: string | undefined, done: () => void, fly?: boolean, how?: "bounce" | "slide"): void;
   /** Shows a tile on this map for a moment. */
-  lookAt?(x: number, y: number, secs: number, done: () => void): void;
+  lookAt?(x: number, y: number, secs: number, done: () => void, stay?: boolean): void;
   /** Runs an actor along a path of tiles, with the hero aboard unless solo. */
-  roll?(who: string, path: [number, number][], solo: boolean, done: () => void): void;
+  roll?(who: string, path: [number, number][], solo: boolean, done: () => void, float?: boolean): void;
 }
 
 export class StoryRunner {
@@ -249,10 +249,10 @@ export class StoryRunner {
     if ("loseKith" in st) { this.host.loseKith?.(st.loseKith); f[`lost.${st.loseKith}`] = true; this.host.changed(); return; }
     if ("kith" in st) { this.host.addKith?.(st.kith); f[`kith.${st.kith.id}`] = true; this.host.changed(); return; }
     if ("minigame" in st) { if (!this.host.minigame) return; this.block(); this.host.minigame(st.minigame, this.resume); return; }
-    if ("look" in st) { if (!this.host.lookAt) return; this.block(); this.host.lookAt(st.look.x, st.look.y, st.look.secs ?? 1.6, this.resume); return; }
+    if ("look" in st) { if (!this.host.lookAt) return; this.block(); this.host.lookAt(st.look.x, st.look.y, st.look.secs ?? (st.look.stay ? 0.8 : 1.6), this.resume, st.look.stay); return; }
     if ("ride" in st) {
       const { who, path, solo } = st.ride, end = path[path.length - 1];
-      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
+      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, st.ride.float); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
       return;
     }
     if ("hop" in st) { if (st.hop.with) f[`at.${st.hop.with}`] = `${st.hop.x},${st.hop.y}`; if (!this.host.hop) return; this.block(); this.host.hop(st.hop.x, st.hop.y, st.hop.with, this.resume, st.hop.fly, st.hop.how); return; }
