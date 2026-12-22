@@ -28,6 +28,15 @@ export interface Tourney {
 }
 export const KITH_RANKS = data.ranks as string[];
 export const TOURNEYS = data.events as unknown as Tourney[];
+/** God Lee: from Frostmoor (g64) until Lee talks to Kade there (g67 ends) is the only time every ring is open: after that the
+ *  story carries him off to the last battle, and Ami's boat waits. Says so while a ring is still to be won, else "". */
+export function ringsClosing(f: Flags): string {
+  const s = Number(String(f.stage ?? "").slice(1));
+  if (!GODLEE || s < 64 || s > 67 || f["won.tourney.frost-crown"]) return "";
+  return "Every ring is open now, but only until Lee sits down with Kade at the Frostmoor camp. After that, they wait until the big battle is over.";
+}
+/** God Lee: what the rival has noticed lately, by how far the story has got ("g41" is 41); "" before there is any. */
+export const rivalNews = (stage: string): string => ((data as { rivalNews?: { since: number; text: string }[] }).rivalNews ?? []).filter((n) => Number(stage.slice(1)) >= n.since).pop()?.text ?? "";
 export const tourney = (id: string): Tourney | undefined => TOURNEYS.find((t) => t.id === id);
 
 const SPECIES = (speciesData as unknown as { species: { id: string; name: string; family: string }[] }).species;
@@ -46,7 +55,7 @@ export function entrants(f: Flags, kith: Record<string, Kith>, t: Tourney, away:
 
 /** Why this team can't go in, or null. */
 export function cannotEnter(f: Flags, coin: number, t: Tourney, team: Kith[]): string | null {
-  if (!team.length) return "Choose at least one kith to go into the ring.";
+  if (!team.length) return GODLEE ? "Choose at least one critter to go into the ring." : "Choose at least one kith to go into the ring.";
   if (team.length > t.size) return `${t.size} kith at most in this ring.`;
   const wrong = team.find((k) => kithRank(f, k.id) !== t.needs);
   if (wrong) return kithRank(f, wrong.id) > t.needs ? `${wrong.name} is ${rankName(kithRank(f, wrong.id))}-ranked: too high for this event.` : `${wrong.name} needs to be ${rankName(t.needs)}-ranked first.`;

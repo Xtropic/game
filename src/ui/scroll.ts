@@ -48,9 +48,9 @@ export class DragScroll {
     const kids = view.children.slice(from), layer = new Container();
     for (const k of kids) layer.addChild(k);
     view.addChildAt(layer, from);
+    const b = layer.getLocalBounds(); // measured before the clip goes on: a clipped layer only measures what shows, so nothing long would ever scroll
     const mask = new Graphics().rect(area.x, area.y, area.w, area.h).fill(0xffffff);
     view.addChild(mask); layer.mask = mask;
-    const b = layer.getLocalBounds();
     this.top = 0; this.max = Math.max(0, Math.ceil(b.y + b.height - (area.y + area.h) + 8));
     this.area = area; this.layer = layer;
     this.to(this.scroll);

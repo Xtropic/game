@@ -296,7 +296,8 @@ export const FOES = {
   nerve: 80,
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-export const TANDEM = { hp: 0.36, hit: 0.27, nerve: 0.31 };
+/** `over`: each level a critter stands above Lee counts as this much of another critter, so League champions don't walk through his last battles. */
+export const TANDEM = { hp: 0.36, hit: 0.27, nerve: 0.31, over: 0.035 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 4.5; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
@@ -310,8 +311,10 @@ export function muster(units: Unit[]): number {
   // God Lee: equipped critters fight in tandem and take no party place, but they make the side stronger, so the foes
   // grow hardier and hit harder for each one (tuned in tests/unit/critterBalance.test.ts)
   const pets = GODLEE ? units.filter((u) => u.side === "ally" && u.bonded && u.species && u.id !== "ash").length : 0; // every equipped critter (Mathew 21 Dec: harder the more are equipped)
-  if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pets)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pets; }
-  const steady = 1 + TANDEM.nerve * pets; // and they hold their nerve longer: the critters' many small hits would otherwise rout them in a round
+  const lee = units.find((u) => u.id === "rhea")?.level ?? Infinity;
+  const pull = pets && pets + TANDEM.over * units.reduce((n, u) => n + (u.side === "ally" && u.bonded && u.species && u.id !== "ash" ? Math.max(0, u.level - lee) : 0), 0);
+  if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pull)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pull; }
+  const steady = 1 + TANDEM.nerve * pull; // and they hold their nerve longer: the critters' many small hits would otherwise rout them in a round
   if (!foes.length || takers <= MUSTER.base) return 1 / steady;
   const named = (n: string) => foes.filter((f) => f.name === n).length;
   // the rank and file: anyone there's more than one of, or in a wild pack the least of them (never a pack's leader)

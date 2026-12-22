@@ -18,7 +18,7 @@ OUT = os.path.join(HERE, "..", "..", "data", "godlee", "critters.json")
 FIG = {"ironback": "gl-bellower", "mistwing": "mistwing", "delver": "glass-delver", "brineback": "glcrab", "reedcat": "gl-thornpup", "wadeskin": "gl-newt", "hearthling": "gl-hearthling",
        "strider": "gl-strider", "bellower": "gl-bellower", "gloamer": "gl-gloamer", "treeloper": "gl-treeloper", "loftbuck": "gl-loftbuck"}  # paintings in public-godlee/battle (art/critters/gen.sh)
 # what each family does in a fight when wild
-MOVES = {"mistwing": ["peck", "c.gust"], "delver": ["nip", "c.sting"], "brineback": ["nip", "c.pinch"], "reedcat": ["pounce", "nip"], "wadeskin": ["nip", "c.splash"], "hearthling": ["nip", "c.sizzle"],
+MOVES = {"mistwing": ["peck", "c.gust"], "delver": ["nip", "c.sting"], "brineback": ["nip", "c.pinch"], "reedcat": ["pounce", "c.bramble"], "wadeskin": ["nip", "c.splash"], "hearthling": ["nip", "c.sizzle"],
          "loftbuck": ["nip", "c.horns"], "strider": ["nip", "c.kick"], "bellower": ["nip", "c.boom"], "gloamer": ["nip", "c.glim"], "treeloper": ["pounce", "c.swing"], "ironback": ["nip", "c.plates"]}  # a family move each, like the critters Lee raises (src/edition/company.ts)
 
 # species, family, plain name, coat colour, temperament
@@ -57,6 +57,16 @@ RANKS = ["Unranked", "Grub", "Sprout", "Flyer", "Champion", "Legend"]
 # thornpup and Daisy the terrace doe are parents by the third ring: Tumble the ridgecat is their baby.
 # Each of her turns is (what Lee sees, what she says).
 def R(before, after): return dict(who="posy", before=before, after=after)
+# What Posy has noticed lately: one line before any final, the last one the story has reached (stage number, line). Her
+# critters feel the grey before people do (docs/story-thread.md). Never a hint about who anybody really is.
+RIVAL_NEWS = [
+    (31, "Mine wouldn't go down the Greyford road today. They just sat down and growled at nothing."),
+    (34, "You're the one who got Greyford's colours back! Mine will walk down that road again now."),
+    (41, "Grey ships went over last night. My lot hid under the bed. So did I."),
+    (50, "Mine all sleep in one big pile now. They only do that when something's coming."),
+    (64, "They don't growl at the grey ships any more. They stand in front of me instead."),
+    (108, "Mine sleep all over the place again, upside down, feet everywhere. That's how I know it's really over."),
+]
 def F(species, level, name): return dict(species=species, level=level, name=name)
 RINGS = [
     dict(id="puddle-show", name="The Puddlebrook Pet Show", where="Puddlebrook green", land="puddlebrook", map="gl-puddlebrook", needs=0, gives=1, fee=5, size=2,
@@ -83,7 +93,7 @@ RINGS = [
          blurb="The last ring, out on the ice where the cold wind never stops. Champions only. Win, and there is no higher rank in Haloria: Legend.",
          prize=dict(coin=500, fitting="gl-frostbead"), rounds=[("First round", [F("snow-strider", 16, "Blizzard"), F("fog-reedcat", 16, "Mist")]), ("Second round", [F("cliff-bellower", 17, "Boom"), F("snow-strider", 17, "Drift"), F("fog-reedcat", 16, "Hush")]),
                                                                 ("The final", [F("roarcat", 19, "Thunderpaws"), F("emberwing", 18, "Lampwick"), F("ridgecat", 18, "Tumble")])],
-         tough=1.75, rival=R(("Posy has icicles on her scarf and the biggest grin on the ice.", "Last one. All three of mine are ones I bred myself. No going easy!"), ("Posy laughs so hard she sits down on the ice.", "Best bout ever. Come and see their babies, one day."))),
+         tough=1.75, rival=R(("Posy has icicles on her scarf and the biggest grin on the ice.", "Last one. All three of mine are ones I bred myself. No going easy!"), ("Posy laughs so hard she sits down on the ice.", "Best bout ever. None of them ran off, did you see? Not yours, and not mine."))),
 ]
 # Training trips: a critter at the kennel goes off for a few days to learn a trick or bring something back.
 # land must be reached (LANDS below); test is the attribute it needs; trait ids are the engine's (src/kith/kith.ts TRAITS).
@@ -170,7 +180,7 @@ def add(G):
         actors.append(actor(f"ring-{r['id']}", r["map"], at[0], at[1], "glint", [G["run"](f"ring.{r['id']}")], {"flag": "glKind"}, r["name"]))
     here = os.path.join(HERE, "..", "..", "data", "godlee")
     with open(os.path.join(here, "tournaments.json"), "w") as f:
-        json.dump(dict(ranks=RANKS, events=[{**{k: v for k, v in r.items() if k not in ("map", "rounds")}, "rounds": [dict(name=nm, foes=foes) for nm, foes in r["rounds"]]} for r in RINGS]), f, indent=1); f.write("\n")
+        json.dump(dict(ranks=RANKS, rivalNews=[dict(since=a, text=b) for a, b in RIVAL_NEWS], events=[{**{k: v for k, v in r.items() if k not in ("map", "rounds")}, "rounds": [dict(name=nm, foes=foes) for nm, foes in r["rounds"]]} for r in RINGS]), f, indent=1); f.write("\n")
     # the wild kinds of each land: a critter on a trip there sometimes comes home with one of them (src/kith/expedition.ts)
     land_of = {"gl-puddlebrook": "puddlebrook", "gl-brookside": "puddlebrook", "gl-orchard": "puddlebrook", "gl-cloudspire": "cloudspire", "gl-kitemeadow": "cloudspire", "gl-terraces": "cloudspire",
                "gl-clanghammer": "clanghammer", "gl-lowerworks": "clanghammer", "gl-tidewhistle": "tidewhistle", "gl-mangroves": "tidewhistle", "gl-emberglen": "emberglen", "gl-blacksand": "emberglen",

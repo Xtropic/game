@@ -253,7 +253,8 @@
  "dunehorn": {
   "file": "dunehorn.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": true
  },
  "emberwing": {
   "file": "emberwing.webp",
@@ -823,5 +824,223 @@
   "rig": "person",
   "h": 54,
   "file": "mw-twig.webp"
+ },
+ "beacon": {
+  "file": "beacon.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "drumdigger": {
+  "file": "drumdigger.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "spraywing": {
+  "file": "spraywing.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "anthem-bellower": {
+  "file": "anthem-bellower.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "black-glass-delver": {
+  "file": "black-glass-delver.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "cavewing": {
+  "file": "cavewing.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "crystal-brineback": {
+  "file": "crystal-brineback.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "deep-gloamer": {
+  "file": "deep-gloamer.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "dune-leaper": {
+  "file": "dune-leaper.webp",
+  "rig": "beast",
+  "h": 34
+ },
+ "dusk-climber": {
+  "file": "dusk-climber.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "fen-lantern": {
+  "file": "fen-lantern.webp",
+  "rig": "beast",
+  "h": 28
+ },
+ "first-light": {
+  "file": "first-light.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "fordbuck": {
+  "file": "fordbuck.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "gale-crest": {
+  "file": "gale-crest.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "galebull": {
+  "file": "galebull.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "garden-glow": {
+  "file": "garden-glow.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "ghost-loper": {
+  "file": "ghost-loper.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "hearthcat": {
+  "file": "hearthcat.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "highstrider": {
+  "file": "highstrider.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "lanternback": {
+  "file": "lanternback.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "mangrove-loper": {
+  "file": "mangrove-loper.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "nightrunner": {
+  "file": "nightrunner.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "pardon-buck": {
+  "file": "pardon-buck.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "plated-prowler": {
+  "file": "plated-prowler.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "rootclaw": {
+  "file": "rootclaw.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "royal-strider": {
+  "file": "royal-strider.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "salt-king": {
+  "file": "salt-king.webp",
+  "rig": "beast",
+  "h": 40,
+  "left": true
+ },
+ "sandsapper": {
+  "file": "sandsapper.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "shaftbuck": {
+  "file": "shaftbuck.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "smugglers-ghost": {
+  "file": "smugglers-ghost.webp",
+  "rig": "beast",
+  "h": 28
+ },
+ "steamwader": {
+  "file": "steamwader.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "swamp-swinger": {
+  "file": "swamp-swinger.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "tiderunner": {
+  "file": "tiderunner.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "timberback": {
+  "file": "timberback.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "vowkeeper": {
+  "file": "vowkeeper.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
+ },
+ "heir-matriarch": {
+  "file": "heir-matriarch.webp",
+  "rig": "beast",
+  "h": 40
+ },
+ "heir-storm-roost": {
+  "file": "heir-storm-roost.webp",
+  "rig": "beast",
+  "h": 34,
+  "left": true
  }
 }

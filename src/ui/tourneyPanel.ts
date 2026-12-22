@@ -6,7 +6,7 @@ import type { Game } from "../core/game";
 import { keyFor, type Input } from "../core/input";
 import { SPECIES, type Kith } from "../kith/kith";
 import { critterName } from "../edition/critters";
-import { cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
+import { ringsClosing, cannotEnter, entrants, kithRank, rankName, tourney, type Tourney } from "../kith/tourney";
 import { sfx } from "../audio/music";
 import { GODLEE } from "../edition/edition";
 
@@ -87,6 +87,7 @@ export class TourneyPanel {
     y += this.text(`For ${rankName(t.needs) === "Unranked" ? "kith with no rank yet" : `${rankName(t.needs)}-ranked kith`}. Winners become ${rankName(t.gives)}. Up to ${t.size} go in together. Entry ${t.fee} coin. ${t.rounds.length} rounds. Purse ${f[`won.tourney.${t.id}`] ? Math.round(t.prize.coin / 3) : t.prize.coin} coin${f[`won.tourney.${t.id}`] ? " (you've won it before)" : " and a prize"}.`, x0 + 16, y, fs - 2, "#e0c070", false, W - 32).height + 12;
     if (GODLEE) { const top = Math.max(...t.rounds.flatMap((r) => r.foes.map((x) => x.level))), sizes = Math.max(...t.rounds.map((r) => r.foes.length));
       y += this.text(`Toughest critter there: level ${top}. Bring ${sizes} of about that level that have done some training.`, x0 + 16, y - 6, fs - 1, "#ffd890", true, W - 32).height + 6; }
+    const closing = ringsClosing(f); if (closing) y += this.text(closing, x0 + 16, y - 4, fs - 1, "#b8e0a0", true, W - 32).height + 8;
     const able = this.able(), rowH = Math.max(fs + 20, device.touch ? 44 : 0), x = x0 + 14, lw = W - 28;
     if (!able.length) y += this.text(`None of your kith can enter: this event is for ${rankName(t.needs) === "Unranked" ? "kith with no rank yet" : `${rankName(t.needs)}-ranked kith`}.`, x + 4, y, fs - 1, "#e8b8a0", false, lw).height + 8;
     able.forEach((k, i) => {
