@@ -470,7 +470,7 @@ const PLACES: Record<string, string[]> = {
   "gl-clanghammer": ["gl-clanghammer", "gl-lowerworks"], "gl-clanghammer-soft": ["gl-in-foundry", "gl-in-workshop"],
   "gl-tidewhistle": ["gl-tidewhistle", "gl-mangroves"], "gl-tidewhistle-soft": ["gl-bellhall", "gl-in-stilt1", "gl-in-stilt2", "gl-in-netmaker", "gl-in-reefhut"],
   "gl-emberglen": ["gl-emberglen", "gl-blacksand"], "gl-emberglen-soft": ["gl-in-turf1", "gl-in-turf2", "gl-in-turf3", "gl-in-hotbread"],
-  "gl-sunmarch": ["gl-sunmarch", "gl-garden"], "gl-sunmarch-soft": ["gl-in-windtower", "gl-in-bluedoor", "gl-in-brass", "gl-in-seedhouse"],
+  "gl-sunmarch": ["gl-sunmarch", "gl-garden", "gl-sm-dunes"], "gl-sunmarch-soft": ["gl-in-windtower", "gl-in-bluedoor", "gl-in-brass", "gl-in-seedhouse"],
   "gl-frostmoor": ["gl-frostmoor", "gl-icegorge"], "gl-frostmoor-soft": ["gl-frozenlake", "gl-skyreef", "gl-in-ropehut", "gl-in-birdhut"],
   "gl-gloam": ["gl-gloam", "gl-keep", "gl-spiretop", "gl-greywall"], "gl-gloam-soft": ["gl-doors"],
   "gl-ami": ["gl-ship"], "gl-grans": ["gl-in-grans"], "gl-family": ["gl-in-home"],

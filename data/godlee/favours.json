@@ -862,10 +862,10 @@
   "where": "The Grand Bazaar",
   "steps": [
    "Find Behrooz, the old water-master. He's up on the south end of the city wall, at the Caravan Gate.",
-   "Fill a cup at the four-ways fountain, in the middle of the bottom of the Grand Bazaar.",
+   "Fill a cup with new water, for Behrooz. The camels' trough at the Caravan Gate has a spout, near the dark tent.",
    "Take the cup to Behrooz, up on the city wall (Caravan Gate, south end).",
-   "Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter).",
-   "Go and tell Behrooz it worked. He's still up on the wall, listening."
+   "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (the Lanes, left), and Nader the baker (Grand Bazaar, left).",
+   "Go and tell Behrooz it worked. He's by the fountain, at the bottom of the Grand Bazaar."
   ],
   "city": true
  },

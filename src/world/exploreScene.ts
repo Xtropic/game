@@ -1366,6 +1366,9 @@ export class ExploreScene implements Scene, StoryHost {
     // God Lee: a dark backing so the goal reads from the sofa over sky, snow or sand
     this.objBack.clear();
     if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(6, 4, this.objective.x + this.objective.width + 12 - 6, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    // and the same under messages and place names: pale letters can't be read on sand, snow or cloud
+    if (GODLEE) for (const [l, x, y] of [[this.toastLabel, this.toastLabel.x, this.toastLabel.y], [this.banner, this.banner.x - this.banner.width / 2, this.banner.y]] as [Text, number, number][])
+      if (l.text) this.objBack.roundRect(x - 10, y - 6, l.width + 20, l.height + 12, 8).fill({ color: 0x120c08, alpha: 0.62 * l.alpha });
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
     const cx = 26, cy = 12 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
@@ -1589,7 +1592,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
     const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
     const in3d = this.render3d(airDt, t);
-    if (!in3d) this.atmos.update(airDt, t, this.game.app.renderer, p, { x: cx, y: cy, w: vw, h: vh });
+    if (!in3d) this.atmos.update(airDt, t, this.game.app.renderer, p, { x: cx, y: cy, w: vw, h: vh, padX: this.painted?.apronPx.x, padY: this.painted?.apronPx.y });
     // Thornwick's ledger: a sign over Dorrit's crates, bobbing, so nobody has to hunt for it
     this.ledgerSign.text = ""; this.ledgerMark.clear();
     const owns = baseOpen(this.flags) && this.hero() === "rhea";

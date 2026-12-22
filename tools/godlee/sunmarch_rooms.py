@@ -249,15 +249,33 @@ def art(A, T, plaster, archpts, tiles, zig):
                 if dry: (cracks(q, .3 * k, (i + .1) * k, 1.1 * k, (i + .9) * k, k) if up else cracks(q, (i + .1) * k, .45 * k, (i + .8) * k, 1.1 * k, k)) if i % 2 == 0 else None
                 else: [q.arc((x_, y_, x_ + .5 * k, y_ + .2 * k), 190, 350, fill=(206, 240, 244), width=6) for x_, y_ in (((.4 + .15 * (i % 2)) * k, (i + .3) * k), ((.55 - .1 * (i % 2)) * k, (i + .75) * k))] if up else [q.arc((x_, y_, x_ + .5 * k, y_ + .2 * k), 190, 350, fill=(206, 240, 244), width=6) for x_, y_ in (((i + .1) * k, .5 * k), ((i + .45) * k, .85 * k))]
         return fn
-    for n in (4, 9, 11): A.MADE[f"sm-rill{n}"] = (n, 1.5, rill(n, False))
+    for n in (4, 9, 11, 12): A.MADE[f"sm-rill{n}"] = (n, 1.5, rill(n, False))
     A.MADE["sm-rillv6"] = (1.5, 6, rill(6, True))
     @T(1.8, 2.4)
-    def sm_well(im, d, k, _="1"):  # the town well: a tiled ring, a winch and a bucket
-        st = (226, 206, 168); shade(im, (.05 * k, 1.2 * k, 1.75 * k, 2.38 * k), st, lambda m: (m.ellipse((.1 * k, 1.22 * k, 1.7 * k, 1.86 * k), fill=255), m.rectangle((.1 * k, 1.54 * k, 1.7 * k, 2.02 * k), fill=255), m.ellipse((.1 * k, 1.7 * k, 1.7 * k, 2.34 * k), fill=255)), .66, 1.12); q = D(im); q.ellipse((.28 * k, 1.31 * k, 1.52 * k, 1.78 * k), fill=(40, 32, 34), outline=INK, width=5)
+    def sm_well(im, d, k, _="1"):  # the town well: a tiled ring, a winch and a bucket; dry, or brimming
+        wet = _ != "dry"
+        st = (226, 206, 168); shade(im, (.05 * k, 1.2 * k, 1.75 * k, 2.38 * k), st, lambda m: (m.ellipse((.1 * k, 1.22 * k, 1.7 * k, 1.86 * k), fill=255), m.rectangle((.1 * k, 1.54 * k, 1.7 * k, 2.02 * k), fill=255), m.ellipse((.1 * k, 1.7 * k, 1.7 * k, 2.34 * k), fill=255)), .66, 1.12); q = D(im); q.ellipse((.28 * k, 1.31 * k, 1.52 * k, 1.78 * k), fill=(56, 156, 190) if wet else (40, 32, 34), outline=INK, width=5); [q.arc((x * k, y * k, (x + .5) * k, (y + .16) * k), 190, 350, fill=(214, 242, 246), width=7) for x, y in ((.45, 1.42), (.85, 1.55))] if wet else None
         [q.polygon([((.9 + .8 * math.sin(a)) * k, (1.72 + .3 * math.cos(a)) * k), ((.9 + .8 * math.sin(a + .22)) * k, (1.72 + .3 * math.cos(a + .22)) * k), ((.9 + .8 * math.sin(a + .22)) * k, (1.92 + .3 * math.cos(a + .22)) * k), ((.9 + .8 * math.sin(a)) * k, (1.92 + .3 * math.cos(a)) * k)], fill=((44, 98, 160), (238, 230, 208), (54, 164, 172))[i % 3]) for i, a in enumerate(j * .25 - 1.2 for j in range(10))]
         for x in (.2, 1.6): shade(im, ((x - .1) * k, .2 * k, (x + .1) * k, 1.6 * k), WOOD, lambda m: m.rectangle(((x - .07) * k, .25 * k, (x + .07) * k, 1.58 * k), fill=255), .7, 1.15)
         shade(im, (.02 * k, .32 * k, 1.78 * k, .6 * k), (166, 112, 64), lambda m: m.rounded_rectangle((.06 * k, .36 * k, 1.74 * k, .56 * k), 20, fill=255), .7, 1.2); q = D(im); [q.line((x * k, .36 * k, (x + .05) * k, .56 * k), fill=(226, 196, 140), width=9) for x in (.72, .8, .88, .96)]; q.line((.9 * k, .5 * k, .9 * k, 1.06 * k), fill=(206, 172, 116), width=9)
         shade(im, (.7 * k, 1.0 * k, 1.1 * k, 1.42 * k), (150, 92, 50), lambda m: m.polygon([(.72 * k, 1.04 * k), (1.08 * k, 1.04 * k), (1.02 * k, 1.38 * k), (.78 * k, 1.38 * k)], fill=255), .7, 1.2); D(im).line((.73 * k, 1.16 * k, 1.07 * k, 1.16 * k), fill=GOLD, width=9)
+
+    @T(1.6, .8)
+    def sm_puddle(im, d, k, _="1"): d.ellipse((.1 * k, .15 * k, 1.1 * k, .7 * k), fill=(84, 160, 184, 150)); d.ellipse((.7 * k, .08 * k, 1.5 * k, .5 * k), fill=(84, 160, 184, 150)); d.arc((.3 * k, .25 * k, .8 * k, .45 * k), 190, 340, fill=(230, 246, 248, 220), width=6)
+
+    @T(2, 2.8)
+    def sm_needle(im, d, k, _="1"):  # the Armada's grey needle, driven into the rock
+        g = Image.new("RGBA", im.size, (130, 140, 150, 0)); D(g).ellipse((.1 * k, .3 * k, 1.9 * k, 2.7 * k), fill=(130, 140, 150, 90)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .15))); shade(im, (.7 * k, .05 * k, 1.3 * k, 2.6 * k), (150, 156, 164), lambda m: m.polygon([(1.0 * k, 2.55 * k), (.76 * k, .5 * k), (.86 * k, .1 * k), (1.14 * k, .1 * k), (1.24 * k, .5 * k)], fill=255), .5, 1.35); q = D(im)
+        for y in (.5, .9, 1.3): q.line((.8 * k + (y - .5) * .1 * k, y * k, 1.2 * k - (y - .5) * .1 * k, y * k), fill=(84, 90, 100), width=12)
+        q.ellipse((.9 * k, .22 * k, 1.1 * k, .4 * k), fill=(214, 226, 236), outline=INK, width=4); [q.line((1.0 * k, 2.45 * k, (1.0 + dx) * k, 2.72 * k), fill=(80, 60, 48), width=8) for dx in (-.5, -.25, .28, .55)]
+
+    @T(2.6, 5.4)
+    def sm_shaftlight(im, d, k, _="1"):  # daylight, falling down a shaft
+        g = Image.new("RGBA", im.size, (255, 240, 190, 0)); D(g).polygon([(.95 * k, 0), (1.65 * k, 0), (2.45 * k, 5.0 * k), (.15 * k, 5.0 * k)], fill=(255, 240, 190, 84)); D(g).ellipse((.15 * k, 4.6 * k, 2.45 * k, 5.35 * k), fill=(255, 244, 204, 120)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .1)))
+
+    @T(1, 1.1)
+    def sm_tunnellamp(im, d, k, _="1"):  # an oil lamp in a niche
+        g = Image.new("RGBA", im.size, (255, 206, 104, 0)); D(g).ellipse((0, 0, k, k), fill=(255, 206, 104, 130)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .1))); d2 = D(im); d2.polygon(archpts(.5 * k, .95 * k, .5 * k, .7 * k), fill=(120, 78, 48), outline=INK, width=5); d2.ellipse((.34 * k, .74 * k, .66 * k, .92 * k), fill=(200, 126, 84), outline=INK, width=4); d2.polygon([(.44 * k, .76 * k), (.5 * k, .45 * k), (.56 * k, .76 * k)], fill=(255, 220, 130))
 
     @T(2.4, 2.1)
     def sm_qanat(im, d, k, _="1"):  # the way down to the water tunnel: brick sides, and steps going down into the dark

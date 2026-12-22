@@ -140,13 +140,15 @@ export class Atmosphere {
   resize(w: number, h: number): void { this.vignette.width = w; this.vignette.height = h; }
 
   /** Each frame: the lamps flicker, the air moves, the darkness is redrawn around the camera. */
-  update(dt: number, t: number, renderer: Renderer, hero: { x: number; y: number }, view: { x: number; y: number; w: number; h: number }): void {
+  update(dt: number, t: number, renderer: Renderer, hero: { x: number; y: number }, view: { padX?: number; padY?: number;  x: number; y: number; w: number; h: number }): void {
     const map = this.map; if (!map) return;
-    const W = map.width * TILE, H = map.height * TILE, d = this.mode.dark;
+    const px = view.padX ?? 0, py = view.padY ?? 0; // the painted land round the map gets dark too
+    const W = map.width * TILE + 2 * px, H = map.height * TILE + 2 * py, d = this.mode.dark;
     this.vignette.alpha = d ? 0.35 + d.alpha * 0.45 : this.mode.outdoor ? 0.22 : 0.4;
     // ---- the dark, with a hole for every lamp ----
     if (d) {
       if (!this.rt || this.rt.width !== W || this.rt.height !== H) { this.rt?.destroy(true); this.rt = RenderTexture.create({ width: W, height: H, resolution: 0.5 }); this.dark.texture = this.rt; }
+      this.dark.position.set(-px, -py);
       this.shade.clear().rect(0, 0, W, H).fill({ color: d.color, alpha: d.alpha });
       const all: (Lamp | null)[] = [...this.lamps, null];
       all.forEach((l, i) => {
@@ -156,7 +158,7 @@ export class Atmosphere {
         cut.visible = g.visible = near && (!!l || d.alpha >= 0.5); if (!cut.visible) return;
         const f = l ? 1 + l.flicker * (Math.sin(t * 7.3 + l.seed) * 0.6 + Math.sin(t * 13.1 + l.seed * 2) * 0.4) : 1;
         const r = (l ? l.r : 44 + d.alpha * 18) * f;
-        cut.x = x; cut.y = y; cut.width = cut.height = r * 2; cut.alpha = l ? 0.95 : 0.55;
+        cut.x = x + px; cut.y = y + py; cut.width = cut.height = r * 2; cut.alpha = l ? 0.95 : 0.55;
         g.x = x; g.y = y; g.width = g.height = r * (l ? 1.15 : 1.0); g.alpha = (l ? l.glow : 0.06) * Math.min(1, d.alpha * 1.6) * f;
       });
       renderer.render({ container: this.cutter, target: this.rt, clear: true });

@@ -92,7 +92,7 @@ await put(10, 3, "right"); await walk("ArrowRight", 300);
 await fightNow("qanat"); await read();
 await expect("water back", (s) => s.map === "gl-sunmarch" && s.stage === "g62");
 await put(15, 8, "up"); await tap("Enter"); await read();
-await choose(0); await choose(0);
+await choose(0); await read(); await choose(0); await choose(0); // ride tonight, the still star, not a lake
 await fightNow("raiders"); await read();
 await expect("Frostmoor", (s) => s.map === "gl-frostmoor" && s.stage === "g64");
 await page.screenshot({ path: "test-results/godlee6-frostmoor.png" });
