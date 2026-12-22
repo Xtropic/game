@@ -217,6 +217,9 @@ export class ExploreScene implements Scene, StoryHost {
   private ended: Container | null = null;
   private lastTile = "";
   private zonesIn = new Set<number>();
+  /** Someone bounding from one place to another in a chase. */
+  private hop: { id: string; t: number; d: number; dx: number; dy: number } | null = null;
+  private hopMap: WorldMap | null = null;
   private steam = new Set<string>();
   private steamT = 0;
   private hp = 100;
@@ -232,10 +235,27 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && !this.map?.file.world) {
       const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : isTown(this.map?.file.id ?? "") ? TOWN.tilesHigh : 9) * TILE)) / (this.map?.file.wide ?? 1); // a phone on its side: closer still
       // never any dead space past a place's edges (Mathew 2026-12-11): a small room is zoomed until it fills the screen
-      const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 };
+      const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 }, b = this.roomBox();
+      if (b && w >= h) return Math.min(w / b.w, h / b.h, h / (6.5 * TILE)); // a room that fits is shown whole: its back wall, everyone in it and its door
       return m ? Math.max(z, w / (m.width * TILE + 2 * ap.x), h / (m.height * TILE + 2 * ap.y)) : z;
     }
     const z = h > w ? Math.max(1, Math.round(w / 190)) : Math.max(1, Math.floor(Math.min(w / VIEW_W, h / VIEW_H))); return this.map?.file.world ? Math.max(1, z - 1) : z; }
+  private roomOf: WorldMap | null = null;
+  private roomBounds: { x: number; y: number; w: number; h: number } | null = null;
+  /** The walls and floor of a small painted room, in map pixels; null outdoors, and in a hall too big to show whole. */
+  private roomBox(): { x: number; y: number; w: number; h: number } | null {
+    if (!GODLEE || !this.map || !this.painted?.apronPx.y) return null;
+    if (this.roomOf !== this.map) {
+      this.roomOf = this.map; this.roomBounds = null; const m = this.map;
+      if (Object.values(m.file.legend).includes("iwall")) {
+        let x0 = m.width, x1 = 0, y0 = m.height, y1 = 0;
+        for (let y = 1; y < m.height - 1; y++) for (let x = 1; x < m.width - 1; x++) if (m.kindAt(x, y) !== "iwall") { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        const w = x1 - x0 + 3, h = y1 - y0 + 4; // a wall each side, two tiles of back wall, and the doorway
+        if (x1 >= x0 && w <= 18 && h <= 11.5) this.roomBounds = { x: (x0 - 1) * TILE, y: (y0 - 2) * TILE, w: w * TILE, h: h * TILE };
+      }
+    }
+    return this.roomBounds;
+  }
   private regionNow: string | null = null;
   private untilEncounter = 0;
   private fog = new Graphics();
@@ -372,6 +392,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
       for (const d of place.depth) this.people.addChild(d.view);
+      if (this.roomBox()) place.under.addChildAt(new Graphics().rect(-2000, -2000, 6000, 6000).fill(0x16110e), 0); // the dark of the rest of the house, as far as the screen goes
       if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
     }).catch(() => { clearTimeout(giveUp); if (this.painted === place) { this.painted = null; this.world.renderable = true; } });
@@ -426,6 +447,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && this.flags.glGodLee && (this.game.gear.rhea?.tier ?? 0) < NAMED) {
       const l = this.game.gear.rhea ?? { tier: 0 }; this.game.gear.rhea = { ...l, tier: NAMED, branch: l.branch ?? "reaper" };
     }
+    const were = new Set(this.shown.map((s) => s.a.id)), here = this.hopMap === this.map; this.hopMap = this.map; // on this same map a moment ago
     for (const s of this.shown) { this.dropFig(s.sprite); s.sprite.destroy(); }
     this.shown = [];
     for (const t of this.shopSigns) t.destroy(); this.shopSigns = [];
@@ -439,6 +461,7 @@ export class ExploreScene implements Scene, StoryHost {
       const sprite = new Sprite(a.look === "note" ? this.noteTex : a.look === "glint" ? this.glintTex : frames.down[0]);
       this.placeActor(sprite, a);
       this.people.addChild(sprite); this.shown.push({ a, sprite, frames });
+      if (a.from && here && !were.has(a.id)) { const dx = (a.from[0] - a.x) * TILE, dy = (a.from[1] - a.y) * TILE; this.hop = { id: a.id, t: 0, d: Math.max(0.5, Math.hypot(dx, dy) / 190), dx, dy }; }
       if (GODLEE && (a as Actor & { trader?: boolean }).trader) {
         const sign = new Text({ text: "SHOP", style: { fontFamily: "Georgia, serif", fontSize: 6, fontWeight: "bold", fill: "#ffd451", stroke: { color: 0x3a2208, width: 2 } }, resolution: 8 });
         sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * 0.88; sign.zIndex = 1e6;
@@ -1077,7 +1100,12 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Puts a battle over the map; on a win, records it, shares out experience, and continues the story. */
   startBattle(which: string | BattleDef, onWin?: () => void, onLose?: () => void): void {
-    if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
+    const spot = this.painted?.def.fight, whole = this.painted?.photo;
+    if (GODLEE && spot && this.painted?.ready && whole) { // in a city: a close view of open ground, not a slice of rooftops (paintBattleBg shows .42 of the width it's given)
+      const d = this.painted.def, a = d.apron ?? 0, k = whole.w / (d.space[0] + 2 * a), w = 11 * k, h = (w * 9) / 16, c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h);
+      c.getContext("2d")!.drawImage(whole.src, (spot[0] + a) * k - w / 2, (spot[1] + a) * k - h / 2, w, h, 0, 0, c.width, c.height);
+      battleBg.src = c; battleBg.w = c.width / 0.42; battleBg.h = c.height; battleBg.fx = 0; battleBg.fy = 0;
+    } else if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
     const found = typeof which === "string" ? BATTLES[which] : which; if (!found) throw new Error(`no battle ${String(which)}`);
     if (GODLEE) for (const u of found.units) if (u.side === "foe" && u.species) this.flags[`seen.${u.species}`] = true; // the Critter Book notes every kind Lee meets
     // a written fight with "party": whoever is travelling with the hero fights it, against the foes it names
@@ -1717,6 +1745,7 @@ export class ExploreScene implements Scene, StoryHost {
     });
     // idle actors breathe: kith shift their weight now and then
     const t = this.game.playSeconds;
+    for (const s of this.shown) if (s.a.look === "glint") s.sprite.alpha = this.flags[`seen.${s.a.id}`] ? 0.3 : 1; // looked at already
     for (const s of this.shown) if (isBeast(s.a.look)) s.sprite.texture = s.frames.down[Math.floor(t * 1.5 + s.a.x) % 2];
     // depth: things lower on screen draw in front
     const feetOf = (x: number, y: number): [number, number] => [x + BOX.ox + BOX.w / 2, y + BOX.oy + BOX.h];
@@ -1753,7 +1782,10 @@ export class ExploreScene implements Scene, StoryHost {
         place(f.sprite, f.look, fx, fy, f.facing, p.moving);
       }
       if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
-      for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
+      const h = this.hop; if (h) { h.t += dt; if (h.t >= h.d) this.hop = null; }
+      for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
+        if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
+        place(n.sprite, n.a.look, fx, fy, "down", false); }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
     }
     depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });
@@ -1763,8 +1795,9 @@ export class ExploreScene implements Scene, StoryHost {
     const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
     const see = this.watch(p);
-    const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
-    const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - vh / 2))) - ap.y;
+    const rb = this.roomBox();
+    const cx = rb && rb.w <= vw + 1 ? rb.x + (rb.w - vw) / 2 : (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + asee.x + 6 - vw / 2))) - ap.x;
+    const cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + asee.y + 9 - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
     this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);

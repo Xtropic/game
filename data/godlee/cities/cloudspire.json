@@ -51,9 +51,9 @@
    "name": "The thief of hats",
    "giver": "cloudspire-choden",
    "steps": [
-    "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
-    "The monkey went over the roofs to the Weavers' Quarter. Look among the washing lines.",
-    "The monkey swung off to the Cloud Docks. Something's sitting by the cranes."
+    "Catch the hat thief. It's by the tea stalls on the middle step of the market.",
+    "The thief went over the roofs to the Weavers' Quarter. Look among the washing lines.",
+    "The thief swung off to the Cloud Docks. Something's sitting by the cranes."
    ]
   },
   {
@@ -68,13 +68,14 @@
   },
   {
    "id": "csbell",
-   "name": "The ghost in the bell tower",
+   "name": "After you",
    "giver": "cloudspire-dema",
    "steps": [
-    "Look inside the bell tower (top right of Monastery Heights).",
-    "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).",
-    "Go back to the great bell and work it out."
-   ]
+    "Find out what people are waiting for: Tsomo at the Thousand Cups (the market), Old Penjor the toy-maker (the Weavers' Quarter) and Nima the boat-builder (the docks).",
+    "Go back to Dema at the bell tower and work it out.",
+    "Ring the great bell, inside the tower (top right of Monastery Heights)."
+   ],
+   "needs": "glClashDone"
   },
   {
    "id": "csyak",
@@ -130,7 +131,8 @@
   "found.cloudspire.undershack",
   "found.cloudspire.farpier",
   "found.cloudspire.lastledge",
-  "found.cloudspire.cellar"
+  "found.cloudspire.cellar",
+  "city.dye.done"
  ],
  "people": [
   "cloudspire-warden",
@@ -150,6 +152,10 @@
   "cloudspire-hatboy",
   "cloudspire-innkeep",
   "cloudspire-cook",
+  "cloudspire-ice",
+  "cloudspire-copper",
+  "cloudspire-lham",
+  "cloudspire-dumpling",
   "cloudspire-jigme",
   "cloudspire-post",
   "cloudspire-socks",

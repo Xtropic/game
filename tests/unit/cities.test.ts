@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { StoryRunner, holds, type Actor, type Flags, type Step, type StoryHost } from "../../src/story/story";
 import { MAPS } from "../../src/world/content";
-import { WorldMap } from "../../src/world/map";
+import { TILE_DEFS, WorldMap } from "../../src/world/map";
 import { CITIES } from "../../src/edition/cities";
 import { HATS } from "../../src/edition/hats";
 import { TRACKS, placeTheme } from "../../src/audio/music";
@@ -94,13 +94,14 @@ describe.each(CITIES.map((c) => [c.name, c] as const))("%s", (_name, c) => {
   });
   it.each(c.quests.map((q) => [q.name, q] as const))("the quest \"%s\" can be played to its end, before the council and after it", (_n, q) => {
     for (const council of [false, true]) {
-      const flags: Flags = { stage: council ? "g36" : "g21", ...(council ? { "chair.nan": true } : {}) };
+      const flags: Flags = { stage: council ? "g36" : "g21", ...(q.needs ? { [q.needs]: true } : {}), ...(council ? { "chair.nan": true } : {}) };
       const shown = (): Actor[] => story.actors.filter((a) => a.talk && maps.includes(a.map) && holds(a.when, { flags, map: a.map }));
       const giver = story.actors.find((a) => a.id === q.giver)!;
       const yes = (l: string, i: number): number => (l === "Just chat" ? 50 : l === "Not now" || l === "I'm on it" ? -99 : -i); // take the job; "just chat" gets past a reminder
       talk(giver, flags, yes); expect(flags[`quest.${q.id}.1`], "the giver asks").toBe(true);
       const wants = (a: Actor): boolean => JSON.stringify(a.talk).includes(`quest.${q.id}.`);
       for (let k = 1; k <= q.steps.length; k++) {
+        for (let hop = 0; hop < 12; hop++) { const runner = shown().find((a) => /run\d+-find$/.test(a.id) && a.id.startsWith(`q-${q.id}-`)); if (!runner) break; talk(runner, flags); } // a chase: from spot to spot
         for (const a of shown().filter((a) => wants(a) && (a.id !== giver.id || JSON.stringify(a.talk).includes(`"quest.${q.id}.${k + 1}":true`)))) {
           if (flags[`quest.${q.id}.${k + 1}`]) break;
           for (let t = 0; t < 4 && !flags[`quest.${q.id}.${k + 1}`]; t++) talk(a, flags, (l, i) => (l === "Just chat" ? (a.id === giver.id ? -99 : 50) : ((i + 3 - t) % 3))); // try each answer in turn; a step with the giver must never hide behind "just chat"
@@ -132,4 +133,10 @@ describe("Clanghammer is a city", () => {
     const said = JSON.stringify(story.actors.filter((a) => c.maps.includes(a.map) || c.rooms.includes(a.map))); expect(said).not.toMatch(/Kade|Skye|Umbrax|betray|Christmas/i);
   });
   it("both banks of the canal can be walked, over the lock gate", () => { const seen = walk("gl-lowerworks", [15, 2]); expect(seen.has("28,16")).toBe(true); expect(seen.has("30,17")).toBe(true); });
+});
+
+describe("the city kit's maps", () => {
+  it("use only tiles the game has, and nobody walks through a pine", () => {
+    for (const c of CITIES) for (const m of c.maps) for (const k of Object.values(MAPS[m].legend)) { expect(TILE_DEFS[k as keyof typeof TILE_DEFS], `${m}: ${k}`).toBeTruthy(); expect(k, m).not.toBe("pines"); }
+  });
 });
