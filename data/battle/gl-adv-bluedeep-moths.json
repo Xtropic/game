@@ -1,0 +1,102 @@
+{
+ "id": "gl-adv-bluedeep-moths",
+ "name": "The Frostmoths",
+ "backdrop": "snow",
+ "intro": [
+  "Frostmoths! They'll throw glitter in your eyes.",
+  "They're cold already, so make them hot. Hot after cold makes a thermal crack."
+ ],
+ "won": "The moths dance away",
+ "lost": "Glittered all over",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Frostmoth",
+   "look": "bd-frostmoth",
+   "skills": [
+    "c.glim",
+    "nip"
+   ],
+   "hp": 24,
+   "level": 2
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Frostmoth",
+   "look": "bd-frostmoth",
+   "skills": [
+    "c.glim",
+    "c.sting"
+   ],
+   "hp": 24,
+   "level": 2
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Queen Frostmoth",
+   "look": "bd-frostmoth",
+   "skills": [
+    "c.glim",
+    "c.gust"
+   ],
+   "hp": 34,
+   "level": 3
+  }
+ ]
+}

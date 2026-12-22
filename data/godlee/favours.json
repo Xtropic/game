@@ -857,6 +857,20 @@
   ],
   "city": true
  },
+ "bluedeep": {
+  "name": "Nergui",
+  "where": "The Blue Door",
+  "steps": [
+   "Slide across the frozen pool to the Blue Door, north of Frostmoor's camp.",
+   "Bounce up through the Slide Halls.",
+   "Use the draught wheels to get through the Drip Gallery.",
+   "Find a way through the Feather Garden.",
+   "Find out what's making the rumbling.",
+   "Go down to the Old Ground, and keep it cold.",
+   "Take the quick way out!"
+  ],
+  "city": true
+ },
  "gurgle": {
   "name": "Pearl",
   "where": "Rock-Pool Shore",

@@ -14,6 +14,8 @@ export type TileKind =
   // Act I: the Commons camp, Millbridge, the Sallow hatchery and the waystation
   | "tent" | "campfire" | "stall" | "canal" | "bridge" | "well" | "hay" | "fire" | "crate"
   // the world map of Ostrel: one tile is a stretch of country
+  // the ice caves: Lee slides across it until something stops him (src/world/adventure.ts slideTo)
+  | "ice"
   | "sea" | "shoal" | "plains" | "meadow" | "hills" | "mount" | "snow" | "pines" | "forest" | "cloudwood" | "terraces" | "marsh"
   | "reeds" | "steppe" | "sand" | "saltpan" | "river" | "road" | "pass" | "spire" | "ashrock" | "orchard" | "townground";
 
@@ -100,6 +102,7 @@ export const TILE_DEFS: Record<TileKind, TileDef> = {
   hills: { kind: "hills", solid: false },
   mount: { kind: "mount", solid: true },
   snow: { kind: "snow", solid: false },
+  ice: { kind: "ice", solid: false },
   pines: { kind: "pines", solid: false },
   forest: { kind: "forest", solid: false },
   cloudwood: { kind: "cloudwood", solid: false },

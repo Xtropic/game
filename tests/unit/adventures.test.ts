@@ -3,7 +3,7 @@
 // game's own collision, conditions and scripts; only the pictures and the fights (which can be tried again) are left out.
 import { describe, expect, it } from "vitest";
 import { StoryRunner, holds, type Cond, type Flags, type Step, type Story, type StoryHost } from "../../src/story/story";
-import { aimNow, distances, placed, pushTo, resetPushed, statesOn } from "../../src/world/adventure";
+import { aimNow, distances, placed, pushTo, resetPushed, slideTo, statesOn } from "../../src/world/adventure";
 import { MAPS } from "../../src/world/content";
 import { WorldMap } from "../../src/world/map";
 import { ADVENTURES } from "../../src/edition/cities";
@@ -37,11 +37,16 @@ function* outcomes(steps: Step[], from: Now): Generator<Now> {
   while (todo.length) { const a = todo.pop()!, r = run(steps, from, a); if (r.asked >= 0) for (let i = 0; i < r.asked; i++) todo.push([...a, i]); else yield r.now; }
 }
 
-const maps: Record<string, WorldMap> = {};
-function scene(n: Now) {
-  const map = (maps[n.map] ??= new WorldMap(MAPS[n.map])); map.apply(statesOn(MAPS[n.map], n));
-  const here = story.actors.filter((a) => a.map === n.map && holds(a.when, n)).map((a) => placed(a, n.flags)), full = new Set(here.filter((a) => !a.pickup).map((a) => key(a.x, a.y)));
-  return { map, here, full, free: (x: number, y: number) => !map.solidAt(x, y) && !full.has(key(x, y)) };
+// the story sorted by map, so that looking round one cave doesn't mean reading the whole game
+const by = <T extends { map: string }>(list: T[], k = (t: T) => t.map): Record<string, T[]> => { const o: Record<string, T[]> = {}; for (const t of list) (o[k(t)] ??= []).push(t); return o; };
+const actorsOn = by(story.actors), stepsAt = by(story.steps, (s) => `${s.map}:${key(s.at[0], s.at[1])}`), zonesOn = by(story.zones);
+const maps: Record<string, WorldMap> = {}, scenes = new Map<string, ReturnType<typeof look>>(); let shown = "";
+/** What a map is like now; the same again for the same flags. The map itself is shared, so it is laid out afresh when it changes. */
+function scene(n: Now) { const f = n.map + JSON.stringify(n.flags); let s = scenes.get(f); if (!s) { if (scenes.size > 400) scenes.clear(); s = look(n); scenes.set(f, s); shown = f; } else if (shown !== f) { s.map.apply(s.on); shown = f; } return s; }
+function look(n: Now) {
+  const on = statesOn(MAPS[n.map], n), map = (maps[n.map] ??= new WorldMap(MAPS[n.map])); map.apply(on);
+  const here = (actorsOn[n.map] ?? []).filter((a) => holds(a.when, n)).map((a) => placed(a, n.flags)), full = new Set(here.filter((a) => !a.pickup).map((a) => key(a.x, a.y)));
+  return { map, on, here, full, free: (x: number, y: number) => !map.solidAt(x, y) && !full.has(key(x, y)) };
 }
 /** If the water has come up under him (or a crate is back where he stands), the game moves him to the nearest free tile. */
 function settle(n: Now): Now {
@@ -51,16 +56,24 @@ function settle(n: Now): Now {
 }
 /** Everywhere he can walk from here without anything happening, and everything that could happen next. */
 function* moves(n: Now): Generator<{ to: Now; why: string }> {
-  const s = scene(n), seen = new Set<string>(), todo: [number, number][] = [[n.x, n.y]], same = (a: Now, x: number, y: number) => a.map === n.map && a.x === x && a.y === y && JSON.stringify(a.flags) === JSON.stringify(n.flags); let low = "~";
+  const s = scene(n), seen = new Set<string>(), todo: [number, number][] = [[n.x, n.y]], was = JSON.stringify(n.flags), same = (a: Now, x: number, y: number) => a.map === n.map && a.x === x && a.y === y && JSON.stringify(a.flags) === was, into = new Map<string, string[]>(); let low = "~", ice = false;
   while (todo.length) {
     const [x, y] = todo.pop()!, k = key(x, y); if (seen.has(k) || !(s.free(x, y) || (x === n.x && y === n.y))) continue; seen.add(k);
     const me: Now = { ...n, x, y }; let went = false;
-    const st = x === n.x && y === n.y ? undefined : story.steps.find((t) => t.map === n.map && t.at[0] === x && t.at[1] === y && holds(t.when, n));
+    const st = x === n.x && y === n.y ? undefined : stepsAt[`${n.map}:${k}`]?.find((t) => holds(t.when, n));
     if (st) for (const r of outcomes(st.do, me)) if (!same(r, x, y)) { went = true; yield { to: r, why: `step ${k}` }; }
-    if (!went) for (const z of story.zones) if (z.map === n.map && x >= z.area[0] && y >= z.area[1] && x <= z.area[2] && y <= z.area[3] && holds(z.when, n)) for (const r of outcomes(z.do, me)) if (!same(r, x, y)) { went = true; yield { to: r, why: `zone ${z.area}` }; }
+    if (!went) for (const z of zonesOn[n.map] ?? []) if (x >= z.area[0] && y >= z.area[1] && x <= z.area[2] && y <= z.area[3] && holds(z.when, n)) for (const r of outcomes(z.do, me)) if (!same(r, x, y)) { went = true; yield { to: r, why: `zone ${z.area}` }; }
     if (went) continue;
     if (k < low) low = k;
-    todo.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const icy = s.map.kindAt(x, y) === "ice" || s.map.kindAt(x + dx, y + dy) === "ice", to: [number, number] = icy ? slideTo(s.map, (p, q) => s.full.has(key(p, q)), x, y, dx, dy) : [x + dx, y + dy];
+      if (icy) { ice = true; if (to[0] === x && to[1] === y) continue; const t = key(to[0], to[1]); (into.get(t) ?? into.set(t, []).get(t)!).push(k); } else { const t = key(x + dx, y + dy); (into.get(t) ?? into.set(t, []).get(t)!).push(k); }
+      todo.push(to);
+    }
+  }
+  if (ice) { // sliding is one way: this region is everywhere he can get to from here, and anywhere he couldn't slide back from is a situation of its own
+    low = [...seen].sort().join(" "); const home = new Set([key(n.x, n.y)]), q = [...home]; while (q.length) for (const p of into.get(q.pop()!) ?? []) if (seen.has(p) && !home.has(p)) { home.add(p); q.push(p); }
+    for (const k of seen) if (!home.has(k)) { const [x, y] = k.split(",").map(Number); yield { to: { ...n, x, y }, why: `slide ${k}` }; }
   }
   reach = { seen, low };
   for (const a of s.here) {
@@ -70,7 +83,7 @@ function* moves(n: Now): Generator<{ to: Now; why: string }> {
     if (a.talk) for (const r of outcomes(a.talk, me)) if (!same(r, me.x, me.y)) yield { to: r, why: a.id };
     if (a.push && !n.flags[`set.${a.id}`]) for (const [x, y, dx, dy] of by) {
       const to = pushTo(s.map, (p, q) => s.here.some((b) => b.id !== a.id && b.x === p && b.y === q), a.x, a.y, dx, dy); if (!to) continue;
-      const m: Now = { ...n, x: x + dx, y: y + dy, flags: { ...n.flags, [`at.${a.id}`]: to.join() } }; for (const r of outcomes(a.push, m)) yield { to: r, why: `push ${a.id} ${dx},${dy}` };
+      const alone = s.map.kindAt(a.x + dx, a.y + dy) === "ice", m: Now = { ...n, x: alone ? x : x + dx, y: alone ? y : y + dy, flags: { ...n.flags, [`at.${a.id}`]: to.join() } }; for (const r of outcomes(a.push, m)) yield { to: r, why: `push ${a.id} ${dx},${dy}` };
     }
   }
 }
@@ -93,7 +106,7 @@ describe.each(ADVENTURES.map((a) => [a.name, a] as const))("%s", (_n, A) => {
     expect(A.maps.reduce((n, m) => n + MAPS[m].rows.length * MAPS[m].rows[0].length, 0) / 144).toBeGreaterThanOrEqual(25);
     for (const h of A.hats) expect(HATS.some((x) => x.id === h.id)).toBe(true); expect(ways.length).toBeGreaterThan(0);
   });
-  it.each([["the first morning", { stage: "g8", glStar: true }], ["years later, with a lighthouse of his own", { stage: "g110", glStar: true, glKind: true, "chair.nan": true }]] as [string, Flags][])("can be finished, and can never trap him, whatever he does (%s)", (_w, first) => {
+  it.each(A.starts ?? [["the first morning", { stage: "g8", glStar: true }], ["years later, with a lighthouse of his own", { stage: "g110", glStar: true, glKind: true, "chair.nan": true }]] as [string, Flags][])("can be finished, and can never trap him, whatever he does (%s)", (_w, first) => {
     const looks = asked(parts), quiet = new Set(A.quiet), inStates = asked(parts.states), care = [...looks].filter((f) => !quiet.has(f) && (!/^(found|hat)\./.test(f) || inStates.has(f))).sort();
     for (const a of parts.actors) if (a.push || JSON.stringify(parts).includes(`"with":"${a.id}"`)) care.push(`at.${a.id}`);
     const ids = new Map<string, number>(), all: Now[] = [], next: number[][] = [], out = new Set<number>(), done = new Set<number>(), got = new Set<string>(), why: string[] = [], from: number[] = [], could: { to: Now; why: string }[][] = []; near.clear();

@@ -217,6 +217,20 @@
   "q-csbell-3-find": "The great bell",
   "cloudspire-pem": "Grandmother Pem",
   "q-csyak-3-find": "Dumpling the yak",
+  "bluedeep-nergui": "Nergui",
+  "bluedeep-tuya": "Tuya",
+  "bluedeep-wing0": "A Rimewing",
+  "bluedeep-wing1": "A Rimewing",
+  "bluedeep-beetle": "A Rime beetle",
+  "bluedeep-nergui3": "Nergui",
+  "bluedeep-nergui4": "Nergui",
+  "bluedeep-grumble": "Something enormous",
+  "bluedeep-grumble2": "Old Grumble",
+  "bluedeep-grumble3": "Old Grumble",
+  "bluedeep-nergui5": "Nergui",
+  "bluedeep-nergui6": "Nergui",
+  "nergui": "Nergui",
+  "bluedeep-nergui7": "Nergui",
   "gurgle-pearl": "Pearl",
   "gurgle-prof": "Professor Plunge",
   "gurgle-sealmum": "Button's mum",
@@ -14716,6 +14730,3137 @@
    "name": "Dumpling the yak"
   },
   {
+   "id": "bluedeep-tuya",
+   "map": "gl-frostmoor",
+   "x": 24,
+   "y": 2,
+   "look": "bd-tuya",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.done"
+     },
+     "then": [
+      {
+       "say": "bluedeep-tuya",
+       "text": "\"Uncle Nergui says you found something wonderful. He won't tell me what. He just keeps smiling at his soup.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "bluedeep-tuya",
+       "text": "\"This path goes up to Old Creaker. It's a glacier. That's a river, but made of ice.\""
+      },
+      {
+       "say": "bluedeep-tuya",
+       "text": "\"My uncle Nergui is up there, listening to it. He says something's wrong underneath. Will you go and see?\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Does the glacier talk to him?\""
+      },
+      {
+       "say": "bluedeep-tuya",
+       "text": "\"It creaks. He writes it all down.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Tuya"
+  },
+  {
+   "id": "bluedeep-nergui",
+   "map": "gl-bd-mouth",
+   "x": 21,
+   "y": 20,
+   "look": "bd-nergui",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.bluedeep.1"
+     },
+     "then": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Straight across the pool! Push off from the snow, and let the ice do the rest.\""
+      }
+     ],
+     "else": [
+      {
+       "mood": "funny"
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Ssh! Don't rush it.\""
+      },
+      {
+       "say": "",
+       "text": "A man in wooden goggles is staring very hard at a wall of ice as tall as a church. The wall of ice isn't doing anything."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Is it... supposed to do something?\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"It's MOVING! Twelve centimetres since yesterday. For a glacier, that's a gallop!\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Nergui. Glacier measurer. It means No Name. My mum chose it to confuse bad luck. Mostly it confuses the post.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"I'm Lee, and this is Charlee. How can ice move?\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Snow falls up there, year after year, and squashes the snow underneath into ice. When there's enough, the whole lot creeps downhill under its own weight, like very thick honey.\""
+      },
+      {
+       "mood": "mystery"
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"But there's something wrong with Old Creaker. It's the middle of winter, and the caves underneath are DRIPPING. Warm air is coming up from the bottom. And there's a rumbling, all night long. I've written down four thousand ice quakes!\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Right at the bottom is the Old Ground. It's been frozen hard for longer than anybody can remember. My great-grandmother Sarnai went down there once. She wouldn't say what she'd found. She only said: keep it cold.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"And now it's getting warm.\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"I'd go myself. But I keep falling down holes.\""
+      },
+      {
+       "choose": "Go down and find out what's wrong?",
+       "options": [
+        {
+         "label": "We'll find out",
+         "do": [
+          {
+           "say": "bluedeep-nergui",
+           "text": "\"Splendid! The way in is the Blue Door, over the pool. It's frozen, so you can't stop and you can't turn. You just go till something stops you.\""
+          },
+          {
+           "say": "bluedeep-nergui",
+           "text": "\"If you get stuck, ask a route stone. Sarnai put them there. She thought of everything.\""
+          },
+          {
+           "set": {
+            "quest.bluedeep.1": true
+           }
+          },
+          {
+           "toast": "New: ice! Walk onto it and you'll slide until something stops you."
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": [
+          {
+           "say": "bluedeep-nergui",
+           "text": "\"No hurry. It's a glacier.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": [
+     "quest.bluedeep.2",
+     "bluedeep.done"
+    ]
+   },
+   "name": "Nergui"
+  },
+  {
+   "id": "bluedeep-ger",
+   "map": "gl-bd-mouth",
+   "x": 12,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A round felt tent. A note is pinned to the door: \"GONE TO WATCH THE GLACIER. BACK BY SPRING.\""
+    }
+   ],
+   "name": "Nergui's ger"
+  },
+  {
+   "id": "bluedeep-cores",
+   "map": "gl-bd-mouth",
+   "x": 16,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Long sticks of ice, lying in a rack. There are tiny bubbles in them."
+    },
+    {
+     "say": "rhea",
+     "text": "\"You drill them out of a glacier. Every layer is one winter's snow, and the bubbles are air from the day it was squashed shut.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"So you can find out what the air was like before anybody was here to breathe it. That's a time machine made of ice.\""
+    }
+   ],
+   "name": "Sticks of ice"
+  },
+  {
+   "id": "bluedeep-table",
+   "map": "gl-bd-mouth",
+   "x": 39,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A flat rock, balanced on a leg of ice like a table."
+    },
+    {
+     "say": "rhea",
+     "text": "\"The rock keeps the sun off the ice under it. All the ice round it melted, and that bit didn't. It stood in its own shade.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee looks underneath for dinner. It isn't that sort of table."
+    }
+   ],
+   "name": "A rock on a stalk"
+  },
+  {
+   "id": "bluedeep-stake",
+   "map": "gl-bd-mouth",
+   "x": 30,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Three striped poles in a row. A label says: \"ALL THREE WERE OPPOSITE THE TENT WHEN I PUT THE KETTLE ON.\" Underneath, in smaller writing: \"IN AUTUMN.\""
+    }
+   ],
+   "name": "A measuring pole"
+  },
+  {
+   "id": "bluedeep-berg",
+   "map": "gl-bd-mouth",
+   "x": 37,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A lump of ice bobs in a pool. The water's so clear that Lee can see the rest of it, going down and down."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Nine tenths of it is under the water. Water swells up when it freezes, so ice is a bit lighter than the water it came from. Just enough to float.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"If ice sank, ponds would freeze from the bottom up, and the fish would have nowhere to go.\""
+    }
+   ],
+   "name": "A little iceberg"
+  },
+  {
+   "id": "bluedeep-micesign",
+   "map": "gl-bd-mouth",
+   "x": 6,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Fluffy green balls, all over the snow. Somebody has stuck in a sign: \"GLACIER MICE. PLEASE DON'T FEED THEM. THEY'RE MOSS.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"They're real! Moss grows right round a pebble, and then the balls roll along on the ice, a couple of centimetres a day, all going the same way. Nobody's quite sure why.\""
+    },
+    {
+     "say": "",
+     "text": "One of them has a bite out of it. Charlee is looking at the sky."
+    }
+   ],
+   "name": "Balls of moss"
+  },
+  {
+   "id": "bluedeep-chutehole",
+   "map": "gl-bd-mouth",
+   "x": 13,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The bottom end of the long slide. It's much too slippery to climb. Nergui has tried. There's a dent."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A smooth round hole in the ice, high up, with a lump of snow under it. Cold air blows out. It's as slippery as soap."
+      },
+      {
+       "say": "rhea",
+       "text": "\"We'd never get up that. It's like the bottom of a slide.\""
+      }
+     ]
+    }
+   ],
+   "name": "A round hole in the ice"
+  },
+  {
+   "id": "bluedeep-stone-first",
+   "map": "gl-bd-halls",
+   "x": 24,
+   "y": 32,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "The lamp in the route stone flickers. Ask it the way?",
+     "options": [
+      {
+       "label": "Just a clue",
+       "do": [
+        {
+         "say": "",
+         "text": "Scratched in the stone, from this doorway: \"Begin like this: up, left, down. Then think.\""
+        }
+       ]
+      },
+      {
+       "label": "The whole way, please",
+       "do": [
+        {
+         "say": "",
+         "text": "Scratched in the stone, from this doorway: \"Up, left, down, right, up.\""
+        }
+       ]
+      },
+      {
+       "label": "No, I'll work it out",
+       "do": [
+        {
+         "say": "rhea",
+         "text": "\"Don't tell me. I'll get it.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A route stone"
+  },
+  {
+   "id": "bluedeep-stone-bounce",
+   "map": "gl-bd-halls",
+   "x": 28,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "The lamp in the route stone flickers. Ask it the way?",
+     "options": [
+      {
+       "label": "Just a clue",
+       "do": [
+        {
+         "say": "",
+         "text": "Scratched in the stone, from this doorway: \"Begin like this: up, left, up, right, up. Then think.\""
+        }
+       ]
+      },
+      {
+       "label": "The whole way, please",
+       "do": [
+        {
+         "say": "",
+         "text": "Scratched in the stone, from this doorway: \"Up, left, up, right, up, right, down, left, up.\""
+        }
+       ]
+      },
+      {
+       "label": "No, I'll work it out",
+       "do": [
+        {
+         "say": "rhea",
+         "text": "\"Don't tell me. I'll get it.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A route stone"
+  },
+  {
+   "id": "bluedeep-wing0",
+   "map": "gl-bd-halls",
+   "x": 33,
+   "y": 17,
+   "look": "bd-wing",
+   "talk": [
+    {
+     "say": "",
+     "text": "It has built a nest out of icicles. It looks extremely uncomfortable, and extremely proud."
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.wings"
+   },
+   "name": "A Rimewing"
+  },
+  {
+   "id": "bluedeep-wing1",
+   "map": "gl-bd-halls",
+   "x": 24,
+   "y": 20,
+   "look": "bd-wing",
+   "talk": [
+    {
+     "say": "",
+     "text": "The Rimewing slides three steps, falls over, gets up, and looks round to see if anyone noticed."
+    },
+    {
+     "say": "rhea",
+     "text": "\"I saw nothing.\""
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.wings"
+   },
+   "name": "A Rimewing"
+  },
+  {
+   "id": "bluedeep-cores2",
+   "map": "gl-bd-halls",
+   "x": 9,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A rack of ice, and a notebook. \"The top stick is from the year I was born. The bottom one fell as snow before anybody had thought of soup.\""
+    },
+    {
+     "say": "",
+     "text": "Under that: \"Slept badly. ICE QUAKE No. 3,981. It went GRRRNNNK, and then a sort of pheeeew.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Pheeeew? What sort of ice goes pheeeew?\""
+    }
+   ],
+   "name": "Nergui's notebook"
+  },
+  {
+   "id": "bluedeep-find-teacup",
+   "map": "gl-bd-halls",
+   "x": 5,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A teacup, frozen to the floor. The tea is still in it. Lee chips it free, and finds it was standing on a pile of coins."
+    },
+    {
+     "set": {
+      "found.bluedeep.teacup": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.bluedeep.teacup"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "bluedeep-find-page1",
+   "map": "gl-bd-halls",
+   "x": 20,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A page from an old notebook, in a neat round hand."
+    },
+    {
+     "say": "",
+     "text": "\"DAY 3. Measured the glacier. It has moved a hand's width since breakfast yesterday. I was overtaken by a snail. The snail looked smug. Sarnai.\""
+    },
+    {
+     "set": {
+      "found.bluedeep.page1": true
+     }
+    }
+   ],
+   "when": {
+    "not": "found.bluedeep.page1"
+   },
+   "name": "A page from Sarnai's notebook"
+  },
+  {
+   "id": "bluedeep-bend-1",
+   "map": "gl-bd-drip",
+   "x": 25,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.bend"
+     },
+     "then": [
+      {
+       "set": {
+        "bluedeep.warm.bend": false
+       }
+      },
+      {
+       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "bluedeep.warm.bend": true
+       }
+      },
+      {
+       "toast": "Warm air whooshes in. Drip, drip, drip!"
+      }
+     ]
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "name": "A draught wheel"
+  },
+  {
+   "id": "bluedeep-stone-bend",
+   "map": "gl-bd-drip",
+   "x": 24,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.bend"
+     },
+     "then": [
+      {
+       "choose": "The lamp in the route stone flickers. Ask it the way?",
+       "options": [
+        {
+         "label": "Just a clue",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Begin like this: right, up, left, turn the wheel, right. Then think.\""
+          }
+         ]
+        },
+        {
+         "label": "The whole way, please",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Right, up, left, turn the wheel, right, down, right, up, left, up.\""
+          }
+         ]
+        },
+        {
+         "label": "No, I'll work it out",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Don't tell me. I'll get it.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "choose": "The lamp in the route stone flickers. Ask it the way?",
+       "options": [
+        {
+         "label": "Just a clue",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Begin like this: right, down, right. Then think.\""
+          }
+         ]
+        },
+        {
+         "label": "The whole way, please",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Right, down, right, up, left, up.\""
+          }
+         ]
+        },
+        {
+         "label": "No, I'll work it out",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Don't tell me. I'll get it.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A route stone"
+  },
+  {
+   "id": "bluedeep-v-gap1",
+   "map": "gl-bd-drip",
+   "x": 8,
+   "y": 29,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "not": "bluedeep.vented"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A brass wheel on a pipe, green with age. Under it is a neat label: \"WARM / COLD. PLEASE SHUT THE DOOR. S.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's a draught wheel! One way lets warm air up from the springs. The other way lets freezing air down from the top.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"So I can melt things. Or freeze them!\""
+      },
+      {
+       "set": {
+        "bluedeep.vented": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "bluedeep.warm.gap"
+     },
+     "then": [
+      {
+       "set": {
+        "bluedeep.warm.gap": false
+       }
+      },
+      {
+       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "bluedeep.warm.gap": true
+       }
+      },
+      {
+       "toast": "Warm air whooshes in. Drip, drip, drip!"
+      }
+     ]
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "name": "A draught wheel"
+  },
+  {
+   "id": "bluedeep-v-gap2",
+   "map": "gl-bd-drip",
+   "x": 9,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.gap"
+     },
+     "then": [
+      {
+       "set": {
+        "bluedeep.warm.gap": false
+       }
+      },
+      {
+       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "bluedeep.warm.gap": true
+       }
+      },
+      {
+       "toast": "Warm air whooshes in. Drip, drip, drip!"
+      }
+     ]
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "name": "A draught wheel"
+  },
+  {
+   "id": "bluedeep-v-lake1",
+   "map": "gl-bd-drip",
+   "x": 32,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.lake"
+     },
+     "then": [
+      {
+       "set": {
+        "bluedeep.warm.lake": false
+       }
+      },
+      {
+       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "bluedeep.warm.lake": true
+       }
+      },
+      {
+       "toast": "Warm air whooshes in. Drip, drip, drip!"
+      }
+     ]
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "name": "A draught wheel"
+  },
+  {
+   "id": "bluedeep-v-lake2",
+   "map": "gl-bd-drip",
+   "x": 4,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.lake"
+     },
+     "then": [
+      {
+       "set": {
+        "bluedeep.warm.lake": false
+       }
+      },
+      {
+       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "bluedeep.warm.lake": true
+       }
+      },
+      {
+       "toast": "Warm air whooshes in. Drip, drip, drip!"
+      }
+     ]
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "name": "A draught wheel"
+  },
+  {
+   "id": "bluedeep-beetle",
+   "map": "gl-bd-drip",
+   "x": 42,
+   "y": 7,
+   "look": "bd-beetle",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's polishing itself on the wet ice. Lee can see his own face in it. His face has an icicle on its nose."
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.beetles"
+   },
+   "name": "A Rime beetle"
+  },
+  {
+   "id": "bluedeep-nergui3",
+   "map": "gl-bd-drip",
+   "x": 20,
+   "y": 3,
+   "look": "bd-nergui",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.paddle"
+     },
+     "then": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Warm the lake, then paddle over. I'll be along as soon as I've fallen down something.\""
+      }
+     ],
+     "else": [
+      {
+       "mood": "funny"
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Hello! Sit down! I'd offer you a biscuit, but I've been here since lunchtime.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"How did you get onto an island?\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"I fell down a hole. A different hole. That slab of ice over there is the ferry, and I've got the paddle, and I'm here, and it's there. It's been a very long lunchtime.\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Here, take it. Warm the lake up again and she'll float. Ice always floats. It's the only thing down here you can rely on.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Do you want to come across?\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"No, no. I'll find a hole.\""
+      },
+      {
+       "mood": ""
+      },
+      {
+       "set": {
+        "bluedeep.paddle": true
+       }
+      },
+      {
+       "toast": "Got the paddle! Now the floe needs open water."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "quest.bluedeep.4"
+   },
+   "name": "Nergui"
+  },
+  {
+   "id": "bluedeep-find-page2",
+   "map": "gl-bd-drip",
+   "x": 21,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A page from an old notebook, in a neat round hand."
+    },
+    {
+     "say": "",
+     "text": "\"DAY 9. Dropped lunch in the lake. ICE FLOATS. Water swells when it freezes, so ice is lighter than water. CHEESE SINKS. I am very hungry. Sarnai.\""
+    },
+    {
+     "set": {
+      "found.bluedeep.page2": true
+     }
+    }
+   ],
+   "when": {
+    "not": "found.bluedeep.page2"
+   },
+   "name": "A page from Sarnai's notebook"
+  },
+  {
+   "id": "bluedeep-floe",
+   "map": "gl-bd-drip",
+   "x": 30,
+   "y": 5,
+   "look": "bd-floe",
+   "talk": [
+    {
+     "if": {
+      "flag": [
+       "bluedeep.paddle",
+       "bluedeep.warm.lake"
+      ]
+     },
+     "then": [
+      {
+       "choose": "Row across?",
+       "options": [
+        {
+         "label": "Row across",
+         "do": [
+          {
+           "if": {
+            "eq": {
+             "at.bluedeep-floe": "10,5"
+            }
+           },
+           "then": [
+            {
+             "hop": {
+              "x": 10,
+              "y": 5
+             }
+            },
+            {
+             "hop": {
+              "x": 30,
+              "y": 5,
+              "with": "bluedeep-floe"
+             }
+            },
+            {
+             "hop": {
+              "x": 31,
+              "y": 5
+             }
+            }
+           ],
+           "else": [
+            {
+             "hop": {
+              "x": 30,
+              "y": 5
+             }
+            },
+            {
+             "hop": {
+              "x": 10,
+              "y": 5,
+              "with": "bluedeep-floe"
+             }
+            },
+            {
+             "hop": {
+              "x": 9,
+              "y": 5
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "bluedeep.warm.lake"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "A flat slab of ice, bobbing at the edge of the lake. It's big enough to stand on, but there's nothing to push it along with."
+        },
+        {
+         "say": "",
+         "text": "Somebody waves from an island in the middle. He's holding a paddle in one hand, and a cup of tea in the other."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Of course he is.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "The slab is frozen fast in the lake. It won't budge until the water's open again."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A floe"
+  },
+  {
+   "id": "bluedeep-fern-1",
+   "map": "gl-bd-garden",
+   "x": 24,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.fern"
+     },
+     "then": [
+      {
+       "set": {
+        "bluedeep.warm.fern": false
+       }
+      },
+      {
+       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "bluedeep.warm.fern": true
+       }
+      },
+      {
+       "toast": "Warm air whooshes in. Drip, drip, drip!"
+      }
+     ]
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "name": "A draught wheel"
+  },
+  {
+   "id": "bluedeep-stone-sledge",
+   "map": "gl-bd-garden",
+   "x": 27,
+   "y": 31,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.bluedeep-sledge"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "\"Well pushed,\" says the scratching on the back. She thought of everything."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A little sledge is scratched on this one, and an arrow pointing at a slab on the left. \"If it's not where it was, go out and come back in.\""
+      },
+      {
+       "choose": "The lamp in the route stone flickers. Ask it the way?",
+       "options": [
+        {
+         "label": "Just a clue",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Begin like this: up, right, down, left, push the sledge down, right, down. Then think.\""
+          }
+         ]
+        },
+        {
+         "label": "The whole way, please",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Up, right, down, left, push the sledge down, right, down, left, push the sledge left, up, right, up, up.\""
+          }
+         ]
+        },
+        {
+         "label": "No, I'll work it out",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Don't tell me. I'll get it.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A route stone"
+  },
+  {
+   "id": "bluedeep-stone-fern",
+   "map": "gl-bd-garden",
+   "x": 9,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.fern"
+     },
+     "then": [
+      {
+       "choose": "The lamp in the route stone flickers. Ask it the way?",
+       "options": [
+        {
+         "label": "Just a clue",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Begin like this: up, left, down, right, up, right. Then think.\""
+          }
+         ]
+        },
+        {
+         "label": "The whole way, please",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Up, left, down, right, up, right, turn the wheel, left, down, right, up.\""
+          }
+         ]
+        },
+        {
+         "label": "No, I'll work it out",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Don't tell me. I'll get it.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "choose": "The lamp in the route stone flickers. Ask it the way?",
+       "options": [
+        {
+         "label": "Just a clue",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Begin like this: up, right, down. Then think.\""
+          }
+         ]
+        },
+        {
+         "label": "The whole way, please",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Up, right, down, right, up.\""
+          }
+         ]
+        },
+        {
+         "label": "No, I'll work it out",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Don't tell me. I'll get it.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A route stone"
+  },
+  {
+   "id": "bluedeep-sledge",
+   "map": "gl-bd-garden",
+   "x": 31,
+   "y": 26,
+   "look": "bd-sledge",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.bluedeep-sledge"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's just where it needs to be."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Walk into it and keep walking to push it. On ice it won't stop till something stops it, just like Lee."
+      },
+      {
+       "say": "",
+       "text": "If it gets stuck in a corner, leave and come back: it will be where it started."
+      }
+     ]
+    }
+   ],
+   "name": "An old sledge",
+   "push": [
+    {
+     "if": {
+      "eq": {
+       "at.bluedeep-sledge": "24,28"
+      },
+      "not": "set.bluedeep-sledge"
+     },
+     "then": [
+      {
+       "set": {
+        "set.bluedeep-sledge": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "The slab sinks under the sledge. Somewhere a chain rattles, and the door of ice slides up into the roof."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It needed something heavy. Good old sledge!\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bluedeep-rest-garden",
+   "map": "gl-bd-garden",
+   "x": 9,
+   "y": 27,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "An iron stove, a kettle and two old cushions: Sarnai's camp. Nergui keeps it lit. Lee and Charlee get warm right down to their toes and their claws."
+    },
+    {
+     "heal": true
+    },
+    {
+     "toast": "Everyone feels better. Game saved."
+    }
+   ],
+   "name": "Sit by the stove"
+  },
+  {
+   "id": "bluedeep-nergui4",
+   "map": "gl-bd-garden",
+   "x": 11,
+   "y": 29,
+   "look": "bd-nergui",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.beat"
+     },
+     "then": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"It's gone quiet. No more ice quakes. What did you DO?\""
+      }
+     ],
+     "else": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"There you are! What kept you? I fell down a lovely hole. Straight here. Landed on a cushion.\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"This was Sarnai's camp. She came all this way with a sledge, a stove and forty pounds of cheese.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Why would you bring forty pounds of cheese?\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"That's what makes it science.\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"The door past the ice hall won't open. There's a slab, and it wants something heavy. I tried sitting on it. Not enough lunch.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "quest.bluedeep.4",
+    "not": "bluedeep.done"
+   },
+   "name": "Nergui"
+  },
+  {
+   "id": "bluedeep-queen",
+   "map": "gl-bd-garden",
+   "x": 40,
+   "y": 13,
+   "look": "bd-moth",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.moths"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The tallest flower in the garden. A frostmoth is asleep on it, with its wings folded like a letter."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The tallest flower in the garden. One of its petals opens. It has eyes on."
+      },
+      {
+       "say": "",
+       "text": "The petals are WINGS. Lee has just prodded a queen."
+      },
+      {
+       "choose": "The Queen Frostmoth looks cross.",
+       "options": [
+        {
+         "label": "Ready, Charlee?",
+         "do": [
+          {
+           "if": {
+            "flag": "chair.nan"
+           },
+           "then": [
+            {
+             "battle": "gl-adv-bluedeep-moths-late",
+             "win": [
+              {
+               "set": {
+                "bluedeep.moths": true
+               }
+              },
+              {
+               "say": "",
+               "text": "The Queen shakes herself, and a purse drops out of the flower. It's been stuck in there for years, and it's been tickling her."
+              },
+              {
+               "say": "rhea",
+               "text": "\"So THAT's why she was cross.\""
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "battle": "gl-adv-bluedeep-moths",
+             "win": [
+              {
+               "set": {
+                "bluedeep.moths": true
+               }
+              },
+              {
+               "say": "",
+               "text": "The Queen shakes herself, and a purse drops out of the flower. It's been stuck in there for years, and it's been tickling her."
+              },
+              {
+               "say": "rhea",
+               "text": "\"So THAT's why she was cross.\""
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "if": {
+            "flag": "bluedeep.moths"
+           },
+           "then": [
+            {
+             "pay": -60,
+             "then": []
+            },
+            {
+             "toast": "Found: 60 coin"
+            },
+            {
+             "add": {
+              "have.gl-slitgoggles": 1
+             }
+            },
+            {
+             "toast": "Found: Wooden snow goggles"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Back away slowly",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Sorry, Your Majesty.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The tallest flower"
+  },
+  {
+   "id": "bluedeep-moss",
+   "map": "gl-bd-garden",
+   "x": 46,
+   "y": 15,
+   "look": "bd-moss",
+   "talk": [
+    {
+     "say": "",
+     "text": "A glacier mouse: a round, fluffy ball of moss. Lee crouches down for a better look."
+    },
+    {
+     "say": "",
+     "text": "It sneezes."
+    },
+    {
+     "choose": "It's shivering.",
+     "options": [
+      {
+       "label": "Warm it with your breath",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee cups his hands round it and breathes out, slowly. Two yellow buttons pop up. Then two eyes. Then a very small smile."
+        },
+        {
+         "say": "rhea",
+         "text": "\"You're not moss at all! You're somebody!\""
+        },
+        {
+         "say": "",
+         "text": "It rolls once round his boots, bumps into Charlee's nose, and stays there."
+        },
+        {
+         "kith": {
+          "species": "drove-cat",
+          "level": 14,
+          "id": "gl-mossroller",
+          "name": "Roly",
+          "temperament": "curious"
+         }
+        },
+        {
+         "toast": "Roly the mossroller joins! Menu > Party: choose a critter to travel with Lee."
+        }
+       ]
+      },
+      {
+       "label": "Leave it to sleep",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee tiptoes away. It sneezes again."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "kith.gl-mossroller"
+   },
+   "name": "A ball of moss"
+  },
+  {
+   "id": "bluedeep-find-bobble",
+   "map": "gl-bd-garden",
+   "x": 48,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody has hung a hat on an icicle, and forgotten it for about a hundred years. It's frozen as stiff as a bucket."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Loughlan won't mind. He can thaw it.\""
+    },
+    {
+     "set": {
+      "hat.bobble": true
+     }
+    },
+    {
+     "set": {
+      "hat.bobble": true
+     }
+    },
+    {
+     "toast": "Hat found: A bobble hat older than Grandad"
+    }
+   ],
+   "when": {
+    "not": "hat.bobble"
+   },
+   "name": "A hat on an icicle"
+  },
+  {
+   "id": "bluedeep-thinsign",
+   "map": "gl-bd-garden",
+   "x": 45,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "\"THIN ICE. It will hold you once. Don't dawdle. S.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"The way back must be over that ledge.\""
+    }
+   ],
+   "name": "A little sign"
+  },
+  {
+   "id": "bluedeep-find-page3",
+   "map": "gl-bd-garden",
+   "x": 2,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A page from an old notebook, in a neat round hand."
+    },
+    {
+     "say": "",
+     "text": "\"DAY 14. All the wheels are in. Cold air is heavy, so it sinks down the big shaft by itself, right to the bottom. Nothing could possibly block a hole that size. Sarnai.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Hmm.\""
+    },
+    {
+     "set": {
+      "found.bluedeep.page3": true
+     }
+    }
+   ],
+   "when": {
+    "not": "found.bluedeep.page3"
+   },
+   "name": "A page from Sarnai's notebook"
+  },
+  {
+   "id": "bluedeep-double-1",
+   "map": "gl-bd-grumble",
+   "x": 6,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.one"
+     },
+     "then": [
+      {
+       "set": {
+        "bluedeep.warm.one": false
+       }
+      },
+      {
+       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "bluedeep.warm.one": true
+       }
+      },
+      {
+       "toast": "Warm air whooshes in. Drip, drip, drip!"
+      }
+     ]
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "name": "A draught wheel"
+  },
+  {
+   "id": "bluedeep-double-2",
+   "map": "gl-bd-grumble",
+   "x": 27,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.two"
+     },
+     "then": [
+      {
+       "set": {
+        "bluedeep.warm.two": false
+       }
+      },
+      {
+       "toast": "Freezing air whistles in. Crackle, crackle, CRACK!"
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "bluedeep.warm.two": true
+       }
+      },
+      {
+       "toast": "Warm air whooshes in. Drip, drip, drip!"
+      }
+     ]
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "name": "A draught wheel"
+  },
+  {
+   "id": "bluedeep-hatch-a",
+   "map": "gl-bd-grumble",
+   "x": 36,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.hatch.a"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Warm air is pouring out of it."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "It's rusted shut. Lee hangs on the handle. Charlee hangs on Lee. CLUNK."
+      },
+      {
+       "set": {
+        "bluedeep.hatch.a": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "toast": "Warm air whooshes in. Some of the ice pillars are melting!"
+      }
+     ]
+    }
+   ],
+   "name": "An old iron hatch"
+  },
+  {
+   "id": "bluedeep-hatch-b",
+   "map": "gl-bd-grumble",
+   "x": 26,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.hatch.b"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Warm air is pouring out of it."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "One good kick, and it squeals open. Warm air, and a smell of old pennies."
+      },
+      {
+       "set": {
+        "bluedeep.hatch.b": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "toast": "Warm air whooshes in. Some of the ice pillars are melting!"
+      }
+     ]
+    }
+   ],
+   "name": "An old iron hatch"
+  },
+  {
+   "id": "bluedeep-hatch-c",
+   "map": "gl-bd-grumble",
+   "x": 49,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.hatch.c"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Warm air is pouring out of it."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The wheel spins, and warm air comes roaring up from the springs."
+      },
+      {
+       "set": {
+        "bluedeep.hatch.c": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "toast": "Warm air whooshes in. Some of the ice pillars are melting!"
+      }
+     ]
+    }
+   ],
+   "name": "An old iron hatch"
+  },
+  {
+   "id": "bluedeep-stone-double",
+   "map": "gl-bd-grumble",
+   "x": 12,
+   "y": 35,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.warm.one"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "bluedeep.warm.two"
+       },
+       "then": [
+        {
+         "choose": "The lamp in the route stone flickers. Ask it the way?",
+         "options": [
+          {
+           "label": "Just a clue",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Begin like this: up, left, up, right, down, left, turn the wheel. Then think.\""
+            }
+           ]
+          },
+          {
+           "label": "The whole way, please",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Up, left, up, right, down, left, turn the wheel, right, turn the wheel, down, left, up, right, up.\""
+            }
+           ]
+          },
+          {
+           "label": "No, I'll work it out",
+           "do": [
+            {
+             "say": "rhea",
+             "text": "\"Don't tell me. I'll get it.\""
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "The lamp in the route stone flickers. Ask it the way?",
+         "options": [
+          {
+           "label": "Just a clue",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Begin like this: up, left, up. Then think.\""
+            }
+           ]
+          },
+          {
+           "label": "The whole way, please",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Up, left, up, right, up.\""
+            }
+           ]
+          },
+          {
+           "label": "No, I'll work it out",
+           "do": [
+            {
+             "say": "rhea",
+             "text": "\"Don't tell me. I'll get it.\""
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "bluedeep.warm.two"
+       },
+       "then": [
+        {
+         "choose": "The lamp in the route stone flickers. Ask it the way?",
+         "options": [
+          {
+           "label": "Just a clue",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Begin like this: up, left, down, right, up, turn the wheel. Then think.\""
+            }
+           ]
+          },
+          {
+           "label": "The whole way, please",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Up, left, down, right, up, turn the wheel, down, left, up, right, up.\""
+            }
+           ]
+          },
+          {
+           "label": "No, I'll work it out",
+           "do": [
+            {
+             "say": "rhea",
+             "text": "\"Don't tell me. I'll get it.\""
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "The lamp in the route stone flickers. Ask it the way?",
+         "options": [
+          {
+           "label": "Just a clue",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Begin like this: up, left, down, left. Then think.\""
+            }
+           ]
+          },
+          {
+           "label": "The whole way, please",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Up, left, down, left, up, right, up.\""
+            }
+           ]
+          },
+          {
+           "label": "No, I'll work it out",
+           "do": [
+            {
+             "say": "rhea",
+             "text": "\"Don't tell me. I'll get it.\""
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A route stone"
+  },
+  {
+   "id": "bluedeep-stone-hall",
+   "map": "gl-bd-grumble",
+   "x": 36,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": [
+       "bluedeep.hatch.a",
+       "bluedeep.hatch.b",
+       "bluedeep.hatch.c"
+      ]
+     },
+     "then": [
+      {
+       "choose": "The lamp in the route stone flickers. Ask it the way?",
+       "options": [
+        {
+         "label": "Just a clue",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Begin like this: up, right. Then think.\""
+          }
+         ]
+        },
+        {
+         "label": "The whole way, please",
+         "do": [
+          {
+           "say": "",
+           "text": "Scratched in the stone, from this doorway: \"Up, right, up, right.\""
+          }
+         ]
+        },
+        {
+         "label": "No, I'll work it out",
+         "do": [
+          {
+           "say": "rhea",
+           "text": "\"Don't tell me. I'll get it.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": [
+         "bluedeep.hatch.b",
+         "bluedeep.hatch.c"
+        ]
+       },
+       "then": [
+        {
+         "choose": "The lamp in the route stone flickers. Ask it the way?",
+         "options": [
+          {
+           "label": "Just a clue",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Begin like this: up, right, right, down, left, up, right, open the hatch, left. Then think.\""
+            }
+           ]
+          },
+          {
+           "label": "The whole way, please",
+           "do": [
+            {
+             "say": "",
+             "text": "Scratched in the stone, from this doorway: \"Up, right, right, down, left, up, right, open the hatch, left, down, left, up, right, up, right, up, right.\""
+            }
+           ]
+          },
+          {
+           "label": "No, I'll work it out",
+           "do": [
+            {
+             "say": "rhea",
+             "text": "\"Don't tell me. I'll get it.\""
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": [
+           "bluedeep.hatch.a",
+           "bluedeep.hatch.c"
+          ]
+         },
+         "then": [
+          {
+           "choose": "The lamp in the route stone flickers. Ask it the way?",
+           "options": [
+            {
+             "label": "Just a clue",
+             "do": [
+              {
+               "say": "",
+               "text": "Scratched in the stone, from this doorway: \"Begin like this: up, right, up, left, up, open the hatch. Then think.\""
+              }
+             ]
+            },
+            {
+             "label": "The whole way, please",
+             "do": [
+              {
+               "say": "",
+               "text": "Scratched in the stone, from this doorway: \"Up, right, up, left, up, open the hatch, right, up, right, up, right.\""
+              }
+             ]
+            },
+            {
+             "label": "No, I'll work it out",
+             "do": [
+              {
+               "say": "rhea",
+               "text": "\"Don't tell me. I'll get it.\""
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": [
+             "bluedeep.hatch.c"
+            ]
+           },
+           "then": [
+            {
+             "choose": "The lamp in the route stone flickers. Ask it the way?",
+             "options": [
+              {
+               "label": "Just a clue",
+               "do": [
+                {
+                 "say": "",
+                 "text": "Scratched in the stone, from this doorway: \"Begin like this: up, left, up, right, open the hatch, left, down, left. Then think.\""
+                }
+               ]
+              },
+              {
+               "label": "The whole way, please",
+               "do": [
+                {
+                 "say": "",
+                 "text": "Scratched in the stone, from this doorway: \"Up, left, up, right, open the hatch, left, down, left, up, open the hatch, right, up, right, up, right.\""
+                }
+               ]
+              },
+              {
+               "label": "No, I'll work it out",
+               "do": [
+                {
+                 "say": "rhea",
+                 "text": "\"Don't tell me. I'll get it.\""
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": [
+               "bluedeep.hatch.b"
+              ]
+             },
+             "then": [
+              {
+               "choose": "The lamp in the route stone flickers. Ask it the way?",
+               "options": [
+                {
+                 "label": "Just a clue",
+                 "do": [
+                  {
+                   "say": "",
+                   "text": "Scratched in the stone, from this doorway: \"Begin like this: up, right, right, down, left, down, right, up, right, down, open the hatch, left. Then think.\""
+                  }
+                 ]
+                },
+                {
+                 "label": "The whole way, please",
+                 "do": [
+                  {
+                   "say": "",
+                   "text": "Scratched in the stone, from this doorway: \"Up, right, right, down, left, down, right, up, right, down, open the hatch, left, up, right, open the hatch, left, down, left, up, right, up, right, up, right.\""
+                  }
+                 ]
+                },
+                {
+                 "label": "No, I'll work it out",
+                 "do": [
+                  {
+                   "say": "rhea",
+                   "text": "\"Don't tell me. I'll get it.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": [
+                 "bluedeep.hatch.a"
+                ]
+               },
+               "then": [
+                {
+                 "choose": "The lamp in the route stone flickers. Ask it the way?",
+                 "options": [
+                  {
+                   "label": "Just a clue",
+                   "do": [
+                    {
+                     "say": "",
+                     "text": "Scratched in the stone, from this doorway: \"Begin like this: up, right, open the hatch, up, left, up. Then think.\""
+                    }
+                   ]
+                  },
+                  {
+                   "label": "The whole way, please",
+                   "do": [
+                    {
+                     "say": "",
+                     "text": "Scratched in the stone, from this doorway: \"Up, right, open the hatch, up, left, up, open the hatch, right, up, right, up, right.\""
+                    }
+                   ]
+                  },
+                  {
+                   "label": "No, I'll work it out",
+                   "do": [
+                    {
+                     "say": "rhea",
+                     "text": "\"Don't tell me. I'll get it.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "choose": "The lamp in the route stone flickers. Ask it the way?",
+                 "options": [
+                  {
+                   "label": "Just a clue",
+                   "do": [
+                    {
+                     "say": "",
+                     "text": "Scratched in the stone, from this doorway: \"Begin like this: up, right, open the hatch, left, up, right, open the hatch, left, down. Then think.\""
+                    }
+                   ]
+                  },
+                  {
+                   "label": "The whole way, please",
+                   "do": [
+                    {
+                     "say": "",
+                     "text": "Scratched in the stone, from this doorway: \"Up, right, open the hatch, left, up, right, open the hatch, left, down, left, up, open the hatch, right, up, right, up, right.\""
+                    }
+                   ]
+                  },
+                  {
+                   "label": "No, I'll work it out",
+                   "do": [
+                    {
+                     "say": "rhea",
+                     "text": "\"Don't tell me. I'll get it.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A route stone"
+  },
+  {
+   "id": "bluedeep-hair",
+   "map": "gl-bd-grumble",
+   "x": 18,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A single hair, sticking out of a crack in the rock. It's reddish brown, thick, and longer than Lee's arm."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's not Charlee's. It's not a yak's. It's not anybody's.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee sniffs it. His tail goes very slowly from side to side. It smells of a very long time ago."
+    }
+   ],
+   "name": "Something in the wall"
+  },
+  {
+   "id": "bluedeep-find-page4",
+   "map": "gl-bd-grumble",
+   "x": 22,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A page from an old notebook, in a neat round hand."
+    },
+    {
+     "say": "",
+     "text": "\"DAY 20. I have been to the bottom. I found HER. I shan't write down who. You'll have to go and look, like I did. Go quietly. Sarnai.\""
+    },
+    {
+     "set": {
+      "found.bluedeep.page4": true
+     }
+    }
+   ],
+   "when": {
+    "not": "found.bluedeep.page4"
+   },
+   "name": "A page from Sarnai's notebook"
+  },
+  {
+   "id": "bluedeep-spring",
+   "map": "gl-bd-grumble",
+   "x": 9,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Warm water, bubbling up from deep in the ground. This is where the warm air comes from."
+    },
+    {
+     "if": {
+      "flag": "bluedeep.beat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It smells faintly of wet Grumble."
+      }
+     ],
+     "else": [
+      {
+       "say": "rhea",
+       "text": "\"There's always been warm air down here. So why is it winning now? What's happened to the cold?\""
+      }
+     ]
+    }
+   ],
+   "name": "A warm pool"
+  },
+  {
+   "id": "bluedeep-grumble",
+   "map": "gl-bd-grumble",
+   "x": 39,
+   "y": 4,
+   "look": "bd-grumbleice",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.seen"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Bonk, bonk. The ice is as thick as a door. He snores on."
+      },
+      {
+       "say": "rhea",
+       "text": "\"All three hatches. Then he'll come loose.\""
+      }
+     ],
+     "else": [
+      {
+       "mood": "funny"
+      },
+      {
+       "say": "",
+       "text": "GRRRRRNNNNNNNK, goes the thing in the doorway. Pheeeeeew."
+      },
+      {
+       "say": "rhea",
+       "text": "\"That's not an ice quake. That's a SNORE.\""
+      },
+      {
+       "say": "",
+       "text": "A huge shaggy critter is jammed in the bottom of the big shaft like a cork in a bottle. He's fast asleep, and covered in ice."
+      },
+      {
+       "say": "rhea",
+       "text": "\"He must have crawled in for a nap, and frozen there! The cold can't get past his bottom. That's why everything's melting!\""
+      },
+      {
+       "say": "",
+       "text": "Lee knocks on the ice. Bonk, bonk. He doesn't even twitch."
+      },
+      {
+       "mood": ""
+      },
+      {
+       "say": "rhea",
+       "text": "\"We'll have to thaw him out. There are three old hatches round this hall. If I open all three, the warm air should do it.\""
+      },
+      {
+       "set": {
+        "bluedeep.seen": true
+       }
+      },
+      {
+       "toast": "Open the three hatches round the hall."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": [
+     "bluedeep.beat",
+     "bluedeep.loose"
+    ]
+   },
+   "name": "Something enormous"
+  },
+  {
+   "id": "bluedeep-grumble2",
+   "map": "gl-bd-grumble",
+   "x": 39,
+   "y": 4,
+   "look": "bd-grumble",
+   "talk": [
+    {
+     "mood": "heroic"
+    },
+    {
+     "say": "",
+     "text": "One eye opens. Then the other. He's been asleep for three weeks, he's soaking wet, and somebody has opened all the windows."
+    },
+    {
+     "choose": "Old Grumble puts his head down.",
+     "options": [
+      {
+       "label": "Ready, Charlee?",
+       "do": [
+        {
+         "if": {
+          "flag": "chair.nan"
+         },
+         "then": [
+          {
+           "battle": "gl-adv-bluedeep-grumble-late",
+           "win": [
+            {
+             "set": {
+              "bluedeep.beat": true
+             }
+            },
+            {
+             "say": "",
+             "text": "Old Grumble stops. He blinks. Then he gives the longest yawn in the history of yawns, and an icicle falls out of his ear."
+            },
+            {
+             "say": "rhea",
+             "text": "\"You had ice in your ears! No wonder you were grumpy.\""
+            },
+            {
+             "say": "",
+             "text": "He shakes himself, squeezes out of the shaft with a pop, and plods off towards the warm pool."
+            },
+            {
+             "mood": "wonder"
+            },
+            {
+             "say": "",
+             "text": "And behind him, down the shaft, comes the cold. It pours past Lee's knees like water: clean, sharp, freezing air, going down into the dark where it belongs."
+            },
+            {
+             "toast": "The shaft is open! The way down is north."
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "battle": "gl-adv-bluedeep-grumble",
+           "win": [
+            {
+             "set": {
+              "bluedeep.beat": true
+             }
+            },
+            {
+             "say": "",
+             "text": "Old Grumble stops. He blinks. Then he gives the longest yawn in the history of yawns, and an icicle falls out of his ear."
+            },
+            {
+             "say": "rhea",
+             "text": "\"You had ice in your ears! No wonder you were grumpy.\""
+            },
+            {
+             "say": "",
+             "text": "He shakes himself, squeezes out of the shaft with a pop, and plods off towards the warm pool."
+            },
+            {
+             "mood": "wonder"
+            },
+            {
+             "say": "",
+             "text": "And behind him, down the shaft, comes the cold. It pours past Lee's knees like water: clean, sharp, freezing air, going down into the dark where it belongs."
+            },
+            {
+             "toast": "The shaft is open! The way down is north."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Give him a minute",
+       "do": [
+        {
+         "say": "",
+         "text": "He's still working out which way up he is."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.loose",
+    "not": "bluedeep.beat"
+   },
+   "name": "Old Grumble"
+  },
+  {
+   "id": "bluedeep-grumble3",
+   "map": "gl-bd-grumble",
+   "x": 12,
+   "y": 16,
+   "look": "bd-grumble",
+   "talk": [
+    {
+     "say": "",
+     "text": "Old Grumble is sitting in the warm pool, up to his chin. He's humming. It makes ripples."
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's a much better place for a nap.\""
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.beat"
+   },
+   "name": "Old Grumble"
+  },
+  {
+   "id": "bluedeep-nergui5",
+   "map": "gl-bd-grumble",
+   "x": 15,
+   "y": 38,
+   "look": "bd-nergui",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.beat"
+     },
+     "then": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Snoring? Four thousand ice quakes, and every one of them was SNORING?\""
+      },
+      {
+       "say": "",
+       "text": "He turns to the front of his notebook and starts crossing things out."
+      }
+     ],
+     "else": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"Did you feel that? Ice quake number four thousand, one hundred and twelve! Magnificent!\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"It went pheeeew at the end.\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"They all do. I'm writing a paper about it.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "quest.bluedeep.5",
+    "not": "bluedeep.done"
+   },
+   "name": "Nergui"
+  },
+  {
+   "id": "bluedeep-m-hair",
+   "map": "gl-bd-old",
+   "x": 17,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Long hairs on the outside, as thick as fishing line, and soft woolly fur underneath."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Two coats, one on top of the other. And under that, fat as thick as my hand is wide. She'd have been warm in a blizzard.\""
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.her"
+   },
+   "name": "Her coat"
+  },
+  {
+   "id": "bluedeep-m-tummy",
+   "map": "gl-bd-old",
+   "x": 20,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "rhea",
+     "text": "\"In frozen mammoths, people have found their last meal, still inside. Grass, and moss, and buttercups. So we know there were buttercups here once, where there's only ice.\""
+    },
+    {
+     "say": "",
+     "text": "Lee tries to imagine it. A wide green plain, all yellow with flowers, and a mammoth having lunch."
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.her"
+   },
+   "name": "Her tummy"
+  },
+  {
+   "id": "bluedeep-m-ear",
+   "map": "gl-bd-old",
+   "x": 23,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Her ear is tiny: not much bigger than Lee's two hands."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Elephants in hot countries have huge ears, to cool themselves down. She needed to keep her heat in. So: little ears.\""
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.her"
+   },
+   "name": "Her ear"
+  },
+  {
+   "id": "bluedeep-m-tusk",
+   "map": "gl-bd-old",
+   "x": 25,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "rhea",
+     "text": "\"A tusk grows a new layer every single day, like the rings in a tree. You can read it. How old she was. Good summers and hungry winters.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"The layers even hold a trace of the places where she ate. Scientists read one mammoth's whole life that way, and drew a map of everywhere he'd ever walked.\""
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.her"
+   },
+   "name": "Her tusks"
+  },
+  {
+   "id": "bluedeep-great",
+   "map": "gl-bd-old",
+   "x": 33,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.cold"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's turned as far as it will go. COLD, says the brass. The cold is staying."
+      }
+     ],
+     "else": [
+      {
+       "mood": "tender"
+      },
+      {
+       "say": "",
+       "text": "The biggest wheel of all, with one word cut into the brass: COLD. Lee takes hold. Charlee takes hold of Lee."
+      },
+      {
+       "say": "",
+       "text": "It turns. Somewhere below, a door swings shut on the warm. The new cold air comes creeping down from the shaft, and settles."
+      },
+      {
+       "say": "",
+       "text": "The drop of water stops, half way down the ice. Then the frost comes. It spreads across the wall in ferns and feathers, and all round her it goes still."
+      },
+      {
+       "say": "rhea",
+       "text": "\"There. You can stay just as you are.\""
+      },
+      {
+       "set": {
+        "bluedeep.cold": true
+       }
+      },
+      {
+       "toast": "She's safe. The Old Ground is frozen hard again."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.her"
+   },
+   "name": "The great wheel"
+  },
+  {
+   "id": "bluedeep-nergui6",
+   "map": "gl-bd-old",
+   "x": 21,
+   "y": 14,
+   "look": "bd-nergui",
+   "talk": [
+    {
+     "mood": "tender"
+    },
+    {
+     "say": "",
+     "text": "Nergui is standing in front of the ice. He's taken off his hat. He doesn't say anything for a long time."
+    },
+    {
+     "if": {
+      "flag": "bluedeep.told"
+     },
+     "then": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"I think I'll stay with her a little while. Sarnai left something for you, round the corner.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"So this is who she meant. Keep HER cold.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Should we get her out?\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"She's safe here. Out there she'd be gone in days. We can learn from her without moving her at all. A drawing. A measurement. One hair that's fallen out by itself.\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"And next year I'll come back, and say good morning, and she'll still be here. Thank you, Lee.\""
+      },
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"There's a chest round the corner with my great-grandmother's name on it. I think it's been waiting for you.\""
+      },
+      {
+       "set": {
+        "bluedeep.told": true
+       }
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.cold",
+    "not": "bluedeep.done"
+   },
+   "name": "Nergui"
+  },
+  {
+   "id": "bluedeep-chest",
+   "map": "gl-bd-old",
+   "x": 36,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.chest"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Empty now, except for a smell of cheese."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "bluedeep.cold"
+       },
+       "then": [
+        {
+         "mood": "triumph"
+        },
+        {
+         "say": "",
+         "text": "A red chest, and a card in a neat round hand."
+        },
+        {
+         "say": "",
+         "text": "\"FOR WHOEVER KEPT HER COLD. It's a good coat. Wear it, don't frame it. Sarnai.\""
+        },
+        {
+         "say": "",
+         "text": "Under the card is a long blue coat, with fur inside as soft as a kitten. And under the coat, wrapped in a sock, is the rest of the expedition's money."
+        },
+        {
+         "set": {
+          "bluedeep.chest": true
+         }
+        },
+        {
+         "add": {
+          "have.gl-bluecoat": 1
+         }
+        },
+        {
+         "toast": "Found: Sarnai's glacier coat"
+        },
+        {
+         "pay": -200,
+         "then": []
+        },
+        {
+         "toast": "Found: 200 coin"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A red chest with SARNAI painted on it. There's a card: \"Not yet. Is she cold enough?\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.her"
+   },
+   "name": "Sarnai's chest"
+  },
+  {
+   "id": "bluedeep-chute",
+   "map": "gl-bd-old",
+   "x": 37,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "bluedeep.chest"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A sledge, on the edge of a smooth round tunnel of ice. It goes down, and down, and there's a speck of daylight at the bottom. A label says: \"QUICK WAY OUT. HOLD ON TO YOUR HAT.\""
+      },
+      {
+       "choose": "Ride it out?",
+       "options": [
+        {
+         "label": "Hold on tight!",
+         "do": [
+          {
+           "if": {
+            "flag": "bluedeep.done"
+           },
+           "then": [
+            {
+             "say": "",
+             "text": "WHEEEEEEEEEEE!"
+            },
+            {
+             "goto": {
+              "map": "gl-bd-mouth",
+              "x": 13,
+              "y": 10,
+              "facing": "down"
+             }
+            }
+           ],
+           "else": [
+            {
+             "say": "",
+             "text": "Lee sits at the front. Charlee sits on Lee. The runners tip over the edge..."
+            },
+            {
+             "mood": "heroic"
+            },
+            {
+             "say": "",
+             "text": "WHEEEEEEEEEEEE!"
+            },
+            {
+             "say": "",
+             "text": "Left! Right! Round, and round, and up the wall, and through a waterfall, and past two very surprised beetles!"
+            },
+            {
+             "say": "",
+             "text": "Charlee's ears stream out behind him like two flags."
+            },
+            {
+             "set": {
+              "bluedeep.done": true,
+              "bluedeep.rode": true
+             }
+            },
+            {
+             "goto": {
+              "map": "gl-bd-mouth",
+              "x": 13,
+              "y": 10,
+              "facing": "down"
+             }
+            },
+            {
+             "run": "bd.finale"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A sledge, on the edge of a smooth round tunnel of ice. It goes all the way down to daylight."
+      },
+      {
+       "say": "rhea",
+       "text": "\"That's our way out. But we're not finished here.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.her"
+   },
+   "name": "Sarnai's other sledge"
+  },
+  {
+   "id": "bluedeep-nergui7",
+   "map": "gl-bd-mouth",
+   "x": 15,
+   "y": 10,
+   "look": "bd-nergui",
+   "talk": [
+    {
+     "if": {
+      "flag": [
+       "found.bluedeep.page1",
+       "found.bluedeep.page2",
+       "found.bluedeep.page3",
+       "found.bluedeep.page4"
+      ],
+      "not": "hat.teacosy"
+     },
+     "then": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"All four of her pages! You found all of them! Then you must have this. It's my second-best tea cosy. I'm told you know somebody who wears them.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"He'll never take it off.\""
+      },
+      {
+       "set": {
+        "hat.teacosy": true
+       }
+      },
+      {
+       "toast": "Hat found: Nergui's second-best tea cosy"
+      }
+     ],
+     "else": []
+    },
+    {
+     "say": "bluedeep-nergui",
+     "text": "\"I've been reading about mammoths. Do you know what the babies ate?\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Milk?\""
+    },
+    {
+     "say": "bluedeep-nergui",
+     "text": "\"Milk. And their mum's poo. Baby elephants do it too! It gives them the right sort of tiny bugs in the tummy, so they can digest grass.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee looks, for once, a little bit shocked."
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "choose": "Ask Nergui to join the lighthouse?",
+       "options": [
+        {
+         "label": "Come with us!",
+         "do": [
+          {
+           "say": "bluedeep-nergui",
+           "text": "\"A lighthouse? Does it move?\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"No.\""
+          },
+          {
+           "say": "bluedeep-nergui",
+           "text": "\"Not even a LITTLE bit? ...I'd better come and check.\""
+          },
+          {
+           "set": {
+            "met.nergui": true
+           }
+          },
+          {
+           "toast": "Nergui joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.nergui"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not just now",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"If you ever have a home with room for a man and a kettle, come and find me.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "bluedeep.done",
+    "not": [
+     "met.nergui",
+     "recruited.nergui"
+    ]
+   },
+   "name": "Nergui"
+  },
+  {
+   "id": "bluedeep-cosy",
+   "map": "gl-bd-mouth",
+   "x": 11,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": [
+       "found.bluedeep.page1",
+       "found.bluedeep.page2",
+       "found.bluedeep.page3",
+       "found.bluedeep.page4"
+      ]
+     },
+     "then": [
+      {
+       "say": "bluedeep-nergui",
+       "text": "\"All four of her pages! You found all of them! Then you must have this. It's my second-best tea cosy. I'm told you know somebody who wears them.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"He'll never take it off.\""
+      },
+      {
+       "set": {
+        "hat.teacosy": true
+       }
+      },
+      {
+       "toast": "Hat found: Nergui's second-best tea cosy"
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "\"LEE. If you ever find all four of Sarnai's pages, there's a present in it for you. N. (No Name)\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "bluedeep.done",
+     "met.nergui"
+    ],
+    "not": "hat.teacosy"
+   },
+   "name": "A note for Lee"
+  },
+  {
    "id": "gurgle-w-shore1",
    "map": "gl-gg-shore",
    "x": 21,
@@ -18141,7 +21286,7 @@
   {
    "id": "wild-frostmoor",
    "map": "gl-frostmoor",
-   "x": 17,
+   "x": 13,
    "y": 11,
    "look": "glint",
    "talk": [
@@ -18237,8 +21382,8 @@
   {
    "id": "wild-gg-grotto",
    "map": "gl-gg-grotto",
-   "x": 28,
-   "y": 9,
+   "x": 10,
+   "y": 16,
    "look": "glint",
    "talk": [
     {
@@ -19499,8 +22644,8 @@
   {
    "id": "q-eagler-find",
    "map": "gl-frostmoor",
-   "x": 14,
-   "y": 11,
+   "x": 12,
+   "y": 14,
    "look": "glint",
    "talk": [
     {
@@ -19844,8 +22989,8 @@
   {
    "id": "q-solongo-fight",
    "map": "gl-frostmoor",
-   "x": 12,
-   "y": 15,
+   "x": 17,
+   "y": 11,
    "look": "glint",
    "talk": [
     {
@@ -20617,7 +23762,7 @@
    "id": "q-temur-12",
    "map": "gl-frostmoor",
    "x": 25,
-   "y": 11,
+   "y": 13,
    "look": "rc-temur",
    "talk": [
     {
@@ -27723,6 +30868,646 @@
    ]
   },
   {
+   "map": "gl-frostmoor",
+   "at": [
+    22,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g64",
+       "g65",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "not": "bluedeep.been"
+       },
+       "then": [
+        {
+         "set": {
+          "bluedeep.been": true,
+          "bluedeep.warm.gap": true,
+          "bluedeep.warm.bend": true,
+          "bluedeep.warm.lake": true,
+          "bluedeep.warm.fern": true,
+          "bluedeep.warm.one": true,
+          "bluedeep.warm.two": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-bd-mouth",
+        "x": 22,
+        "y": 26,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "The path up to the glacier. Not now. There are friends to look after here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-mouth",
+   "at": [
+    21,
+    27
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 22,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-mouth",
+   "at": [
+    22,
+    27
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 22,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-mouth",
+   "at": [
+    23,
+    27
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 22,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-mouth",
+   "at": [
+    22,
+    7
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "quest.bluedeep.1"
+     },
+     "then": [
+      {
+       "if": {
+        "not": "quest.bluedeep.2"
+       },
+       "then": [
+        {
+         "set": {
+          "quest.bluedeep.2": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-bd-halls",
+        "x": 22,
+        "y": 34,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A tall blue doorway in the ice. A deep, slow rumble comes out of it."
+      },
+      {
+       "say": "rhea",
+       "text": "\"I'd better find out what this is before I go in. That man looks as if he knows.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-mouth",
+   "at": [
+    23,
+    7
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "quest.bluedeep.1"
+     },
+     "then": [
+      {
+       "if": {
+        "not": "quest.bluedeep.2"
+       },
+       "then": [
+        {
+         "set": {
+          "quest.bluedeep.2": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-bd-halls",
+        "x": 22,
+        "y": 34,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A tall blue doorway in the ice. A deep, slow rumble comes out of it."
+      },
+      {
+       "say": "rhea",
+       "text": "\"I'd better find out what this is before I go in. That man looks as if he knows.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-halls",
+   "at": [
+    22,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-mouth",
+      "x": 22,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-halls",
+   "at": [
+    23,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-mouth",
+      "x": 22,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-halls",
+   "at": [
+    36,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.bluedeep.3"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.bluedeep.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-bd-drip",
+      "x": 12,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-halls",
+   "at": [
+    37,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.bluedeep.3"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.bluedeep.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-bd-drip",
+      "x": 12,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-drip",
+   "at": [
+    12,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-halls",
+      "x": 36,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-drip",
+   "at": [
+    13,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-halls",
+      "x": 36,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-drip",
+   "at": [
+    5,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.bluedeep.4"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.bluedeep.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-bd-garden",
+      "x": 8,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-drip",
+   "at": [
+    6,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.bluedeep.4"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.bluedeep.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-bd-garden",
+      "x": 8,
+      "y": 34,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-garden",
+   "at": [
+    8,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-drip",
+      "x": 5,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-garden",
+   "at": [
+    9,
+    37
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-drip",
+      "x": 5,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-garden",
+   "at": [
+    18,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.bluedeep.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.bluedeep.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-bd-grumble",
+      "x": 10,
+      "y": 42,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-garden",
+   "at": [
+    19,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.bluedeep.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.bluedeep.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-bd-grumble",
+      "x": 10,
+      "y": 42,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-garden",
+   "at": [
+    47,
+    8
+   ],
+   "when": {
+    "not": "bluedeep.fell.bd-garden.0"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.fell.bd-garden.0": true
+     }
+    },
+    {
+     "sfx": "splash"
+    },
+    {
+     "toast": "Crack! The thin ice breaks up behind him!"
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-garden",
+   "at": [
+    47,
+    7
+   ],
+   "when": {
+    "not": "bluedeep.fell.bd-garden.1"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.fell.bd-garden.1": true
+     }
+    },
+    {
+     "sfx": "splash"
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-garden",
+   "at": [
+    41,
+    6
+   ],
+   "do": [
+    {
+     "say": "rhea",
+     "text": "\"Down we go!\""
+    },
+    {
+     "hop": {
+      "x": 41,
+      "y": 10
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-grumble",
+   "at": [
+    10,
+    45
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-garden",
+      "x": 19,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-grumble",
+   "at": [
+    11,
+    45
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-garden",
+      "x": 19,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-grumble",
+   "at": [
+    39,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.bluedeep.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.bluedeep.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-bd-old",
+      "x": 8,
+      "y": 26,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-old",
+   "at": [
+    8,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-grumble",
+      "x": 39,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-old",
+   "at": [
+    9,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-bd-grumble",
+      "x": 39,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
    "map": "gl-harbour",
    "at": [
     33,
@@ -29186,6 +32971,462 @@
    "do": [
     {
      "run": "umbraxLast"
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-halls",
+   "area": [
+    21,
+    31,
+    24,
+    34
+   ],
+   "when": {
+    "not": "bluedeep.whizz"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.whizz": true
+     }
+    },
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Inside, the ice is blue. Not a bit blue. Blue all the way down, like the middle of a marble."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Ice soaks up the red part of the light first. In an ice cube you'd never notice. When it's as thick as a house, only the blue gets through.\""
+    },
+    {
+     "say": "",
+     "text": "WHOOSH! Nergui shoots past on his bottom, holding a cup of tea perfectly level."
+    },
+    {
+     "say": "bluedeep-nergui",
+     "text": "\"Good afternoon!\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Weren't you outside?\""
+    },
+    {
+     "say": "bluedeep-nergui",
+     "text": "\"I fell down a hole! It's much the quickest way!\""
+    },
+    {
+     "say": "",
+     "text": "His voice gets smaller and smaller. Far away there is a bump."
+    },
+    {
+     "say": "bluedeep-nergui",
+     "text": "\"Didn't spill a drop!\""
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-halls",
+   "area": [
+    23,
+    15,
+    34,
+    20
+   ],
+   "when": {
+    "not": "bluedeep.wings"
+   },
+   "do": [
+    {
+     "say": "",
+     "text": "Something flutters in the roof. Something else says a very rude word in Bird."
+    },
+    {
+     "say": "",
+     "text": "Three round shapes drop out of the icicles and puff themselves up in front of Lee."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's all right! We're only passing through!\""
+    },
+    {
+     "say": "",
+     "text": "They don't believe him."
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "battle": "gl-adv-bluedeep-rimewings-late",
+       "win": [
+        {
+         "set": {
+          "bluedeep.wings": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The biggest one coughs up a small icicle, looks embarrassed, and shuffles aside."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Friends? Friends.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-bluedeep-rimewings",
+       "win": [
+        {
+         "set": {
+          "bluedeep.wings": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The biggest one coughs up a small icicle, looks embarrassed, and shuffles aside."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Friends? Friends.\""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-drip",
+   "area": [
+    7,
+    27,
+    17,
+    32
+   ],
+   "when": {
+    "not": "bluedeep.drip"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.drip": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Drip. Drip. Drip-drip. Water runs down every wall. The passage ahead has turned into a pool."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Nergui's right. It's the middle of winter. All this should be frozen solid.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-drip",
+   "area": [
+    13,
+    16,
+    18,
+    18
+   ],
+   "when": {
+    "not": "bluedeep.curtain",
+    "flag": "bluedeep.drip"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.curtain": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A pillar of ice, as thick as a tree, fills the passage to the east."
+    },
+    {
+     "say": "rhea",
+     "text": "\"The cold froze the pool, and it froze this too. What's good for the pool is bad for the pillar. Hmm! There's another wheel in here.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-drip",
+   "area": [
+    36,
+    4,
+    45,
+    8
+   ],
+   "when": {
+    "not": "bluedeep.beetles"
+   },
+   "do": [
+    {
+     "say": "",
+     "text": "Sunlight! Far overhead there's a round hole in the ice, and meltwater comes tumbling down it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"The sun melts a bit of the top, and the water drills its own hole, right through the glacier. It's called a moulin. That means a mill, because it roars like one.\""
+    },
+    {
+     "say": "",
+     "text": "Two boulders beside the waterfall stand up. They have legs."
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "battle": "gl-adv-bluedeep-beetles-late",
+       "win": [
+        {
+         "set": {
+          "bluedeep.beetles": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The beetles bow politely, bump heads, and go back to being boulders."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-bluedeep-beetles",
+       "win": [
+        {
+         "set": {
+          "bluedeep.beetles": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The beetles bow politely, bump heads, and go back to being boulders."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-garden",
+   "area": [
+    30,
+    13,
+    44,
+    17
+   ],
+   "when": {
+    "not": "bluedeep.feathers"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.feathers": true
+     }
+    },
+    {
+     "mood": "wonder"
+    },
+    {
+     "say": "",
+     "text": "Lee stops. The whole cave is full of flowers. White ones, taller than he is, and every petal is a feather of ice."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Hoar frost. When the air's cold and still, the damp in it turns straight into ice, without ever being water. It grows like a plant, but it isn't one.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee holds his breath, in case he breaks it."
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-grumble",
+   "area": [
+    6,
+    35,
+    16,
+    41
+   ],
+   "when": {
+    "not": "bluedeep.rock"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.rock": true
+     }
+    },
+    {
+     "mood": "mystery"
+    },
+    {
+     "say": "",
+     "text": "The floor isn't ice any more. It's bare black rock, scratched with long lines, all going the same way."
+    },
+    {
+     "say": "rhea",
+     "text": "\"We're right underneath! The glacier drags stones along the bottom, and they scratch the ground. It's the biggest sheet of sandpaper in the world.\""
+    },
+    {
+     "say": "",
+     "text": "GRRRRRNNNNNNNK. The whole cave shakes. Little stones hop on the floor. Pheeeeeeew."
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-grumble",
+   "area": [
+    26,
+    4,
+    50,
+    16
+   ],
+   "when": {
+    "flag": [
+     "bluedeep.hatch.a",
+     "bluedeep.hatch.b",
+     "bluedeep.hatch.c"
+    ],
+    "not": [
+     "bluedeep.loose"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.loose": true,
+      "bluedeep.seen": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Warm air roars in from three sides. Drip. Drip. CRACK! A sheet of ice slides off the big critter and smashes on the floor."
+    },
+    {
+     "say": "",
+     "text": "The snoring stops."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Uh-oh.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-old",
+   "area": [
+    4,
+    19,
+    14,
+    26
+   ],
+   "when": {
+    "not": "bluedeep.ground"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.ground": true
+     }
+    },
+    {
+     "say": "",
+     "text": "The ice stops. Here the walls are earth: brown and grey, and hard as brick, with tiny roots still in it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"This isn't the glacier. It's the ground underneath. It's been frozen for thousands and thousands of years. It's called permafrost.\""
+    },
+    {
+     "say": "",
+     "text": "There's no wind, and no drip, and no rumble. Lee finds that he's whispering."
+    }
+   ]
+  },
+  {
+   "map": "gl-bd-old",
+   "area": [
+    15,
+    11,
+    28,
+    16
+   ],
+   "when": {
+    "not": "bluedeep.her"
+   },
+   "do": [
+    {
+     "set": {
+      "bluedeep.her": true
+     }
+    },
+    {
+     "mood": "wonder"
+    },
+    {
+     "say": "",
+     "text": "A wall of clear, dark ice, as tall as a house. Lee holds up his lamp."
+    },
+    {
+     "say": "",
+     "text": "There's a shape in it. It's bigger than a boulder. It's bigger than a ger."
+    },
+    {
+     "say": "",
+     "text": "Long brown hair, hanging down to the ground. A high, round head. Two great white tusks, curling like a ribbon."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Charlee. It's a mammoth.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee sits down. He doesn't make a sound."
+    },
+    {
+     "say": "",
+     "text": "She looks as if she's asleep. She isn't. She died a very, very long time ago. But the cold has kept every hair."
+    },
+    {
+     "say": "rhea",
+     "text": "\"She was never in the glacier. Glaciers are always moving. It would have carried her away. She must have lain down by a pond, one autumn, and the pond froze, and the mud covered it, and it never thawed again. Not once.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's who Sarnai found.\""
+    },
+    {
+     "say": "",
+     "text": "A drop of water runs down the ice, past her closed eye."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's still too warm in here. If she thaws, there'll be nothing left of her. Charlee, we've got to shut the warm air out!\""
+    },
+    {
+     "toast": "Turn the great wheel to COLD, at the far end."
     }
    ]
   },
@@ -46834,6 +51075,55 @@
     "text": "Lee backs out very slowly. Charlee goes first."
    }
   ],
+  "bd.finale": [
+   {
+    "mood": "funny"
+   },
+   {
+    "say": "",
+    "text": "The sledge shoots out of the ice, over the pool, and stops in a snowdrift with a FLUMP. Two floppy ears stick out of the top."
+   },
+   {
+    "say": "bluedeep-nergui",
+    "text": "\"What kept you?\""
+   },
+   {
+    "say": "",
+    "text": "Nergui is sitting beside the hole with a fresh cup of tea."
+   },
+   {
+    "say": "rhea",
+    "text": "\"You were BEHIND us!\""
+   },
+   {
+    "say": "bluedeep-nergui",
+    "text": "\"I fell UP a hole. Don't ask me how. I'm writing a paper about it.\""
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "say": "",
+    "text": "He looks up at the great blue wall. It creaks, very softly."
+   },
+   {
+    "say": "bluedeep-nergui",
+    "text": "\"Hear that? No more dripping. No more snoring. That's the sound of a happy glacier.\""
+   },
+   {
+    "say": "bluedeep-nergui",
+    "text": "\"Not everyone who finds a treasure knows to leave it where it is. She'd have liked you, my great-grandmother.\""
+   },
+   {
+    "mood": "triumph"
+   },
+   {
+    "toast": "The Bluedeep is finished! Go back whenever you like."
+   },
+   {
+    "sfx": "ding"
+   }
+  ],
   "gg.stuck": [
    {
     "if": {
@@ -55493,6 +59783,44 @@
     "else": [
      {
       "say": "moss",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.nergui": [
+   {
+    "say": "nergui",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.nergui"
+    },
+    "then": [
+     {
+      "say": "nergui",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "nergui",
       "text": "\"No worries. Pick me any time: Menu, then Party.\""
      }
     ]

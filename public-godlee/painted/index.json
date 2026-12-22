@@ -688,6 +688,10 @@
    "bodge": {
     "file": "bodge.webp",
     "h": 2.05
+   },
+   "bd-nergui": {
+    "file": "bd-nergui.webp",
+    "h": 1.98
    }
   }
  },

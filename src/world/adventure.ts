@@ -4,6 +4,7 @@
 //   lights   lamps that light up the dark, some only once lit;  dark: how dark it is, and how far Lee's own lamp reaches
 //   aims     what Lee is trying to do here, shown instead of the story's goal: the hint that is always on screen
 //   push     an actor Lee can shove along (its place is kept in flag at.<id>, until he leaves the map or it is set)
+//   ice      a kind of ground: Lee can't stop or turn on it, and slides on till something solid or rough stops him
 //   floods   (story hazards) water that chases him down a passage
 // Everything here is worked out from the flags, so a saved game always comes back the same.
 import { Container, Sprite, Texture } from "pixi.js";
@@ -27,10 +28,20 @@ export function placed(a: Actor, f: Flags): Actor {
 /** Pushed things go back to where they started when Lee leaves or comes back, unless they have done their job (flag set.<id>). */
 export function resetPushed(actors: Actor[], map: string, f: Flags): void { for (const a of actors) if (a.push && a.map === map && !f[`set.${a.id}`]) delete f[`at.${a.id}`]; }
 
-/** The tile a pushed thing would slide to, or null if something is in the way (or it would block a way out). */
-export function pushTo(map: WorldMap, full: (x: number, y: number) => boolean, x: number, y: number, dx: number, dy: number): [number, number] | null {
-  const nx = x + dx, ny = y + dy, k = map.kindAt(nx, ny);
-  return map.solidAt(nx, ny) || full(nx, ny) || k === "exit" || k === "door" || k === "steps" ? null : [nx, ny];
+type Full = (x: number, y: number) => boolean;
+/** Where somebody setting off from x, y in a straight line comes to rest: on the first tile that isn't ice, or on the last
+ *  one before something solid. The same tile back if he can't go that way at all. */
+export function slideTo(map: WorldMap, full: Full, x: number, y: number, dx: number, dy: number): [number, number] {
+  while (!map.solidAt(x + dx, y + dy) && !full(x + dx, y + dy)) { x += dx; y += dy; if (map.kindAt(x, y) !== "ice") break; }
+  return [x, y];
+}
+
+/** The tile a pushed thing would slide to, or null if something is in the way (or it would block a way out). On ice it keeps going. */
+export function pushTo(map: WorldMap, full: Full, x: number, y: number, dx: number, dy: number): [number, number] | null {
+  const can = (nx: number, ny: number): boolean => { const k = map.kindAt(nx, ny); return !(map.solidAt(nx, ny) || full(nx, ny) || k === "exit" || k === "door" || k === "steps"); };
+  if (!can(x + dx, y + dy)) return null;
+  do { x += dx; y += dy; } while (map.kindAt(x, y) === "ice" && can(x + dx, y + dy));
+  return [x, y];
 }
 
 /** How many steps each walkable tile is from the nearest source: the order in which a flood reaches them. */

@@ -14,6 +14,10 @@ HOW TO ADD AN ADVENTURE PLACE
        m.ledge(2, box...)          rock too high to climb unless the level is 2 or more (reach it by raft or boat)
        m.raft(x, y, 3)             a raft that is a bridge at level 2, and stuck on the bottom below that
        m.stones((x, y), ...)       stepping stones across a flood of 1: under water again at 2
+       m.ice(room/box...)          ice: Lee slides across it till something solid (m.prop) or rough (any other floor) stops him
+       m.pool("x.warm", box...)    ice that is open water while the flag is set       m.pillar("x.warm", (x, y)...)   a pillar of
+                                   ice that melts away while it is set. A.vent("v1", m, x, y, "x.warm") turns the air warm or cold.
+                                   A pushed block (A.shoved) shoots off across ice too. Every room is tried by the unit test.
      dark: 0..1; lamp: how many tiles round Lee are lit. m.light(x, y, r, colour="ffb45a", when=cond) lights a spot.
      outdoors: dark=None, open=True.
   4. The level itself is one number in a flag (A.level("gg.tide", ["low", "half", "high"])). Water by default; look="lava" or "sand"
@@ -55,6 +59,7 @@ import glob, importlib, json, math, os, random
 import cities
 from cities import City, District, DATA, HERE, LETTERS, MAPS, WALK
 
+WALK.add("ice")
 cond = lambda *cs: {k: v for c in cs if c for k, v in c.items()}
 
 
@@ -119,6 +124,16 @@ class Cave(District):
         if up: s.items.append(dict(pic="made/raftup", x=x - .05, y=y + w - 1, w=1.1, dy=.05, flat=True))
         else: s.items.append(dict(pic="made/raft", x=x, y=y, w=w, dy=.05, flat=True))
 
+    def ice(s, *where):
+        t = s._tiles(where)
+        for x, y in t: s.put(x, y, "i")
+        return t
+    def pool(s, warm, *where):
+        t = s.ice(*where); s.wet |= set(t); s.states.append(dict(when={"flag": warm}, kind="water", at=boxes(t), look="water")); return t
+    def pillar(s, warm, *at, pic="made/icepillar"):
+        s.states.append(dict(when={"not": warm}, kind="stonewall", at=[[x, y, x, y] for x, y in at]))
+        for x, y in at: s.items += [dict(pic=pic, x=x - .1, y=y, w=1.2, dy=.1, when={"not": warm}), dict(pic="made/icestump", x=x - .05, y=y, w=1.1, dy=.02, when={"flag": warm}, flat=True)]
+
     def show(s): return "   " + "".join(str(x % 10) for x in range(s.w)) + "\n" + "\n".join(f"{y:2d} " + "".join(" " if c == "R" else str(s.floods.get((x, y), c)) for x, c in enumerate(r)) for y, r in enumerate(s.g))
     def light(s, x, y, r, colour="ffb45a", when=None): s.lights.append({k: v for k, v in dict(x=x, y=y, r=r, color=int(colour, 16), when=when).items() if v is not None})
     def decal(s, pic, x, y, w): s.look["decals"].append([pic, x, y, w])
@@ -158,9 +173,9 @@ class Adventure(City):
     def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.quiet = music, None, None, []; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
     def cave(A, id, name, w, h, start, **kw): A.maps[id] = Cave(A, id, name, w, h, start, **kw); return A.maps[id]
     def do(A, *talk): return A.lines(None, list(talk))  # a scene: "*narration", "L:Lee", "C:Charlee", or story steps
-    def goal(A, flag, quiet=()):
+    def goal(A, flag, quiet=(), starts=None):
         """quiet: flags nothing else waits for (a friend made on the way), so the test needn't try everything twice over them."""
-        A.end, A.quiet = flag, list(quiet)
+        A.end, A.quiet, A.starts = flag, list(quiet), starts  # starts: [[name, flags]...]: the first and the last time Lee could come, for the test (else a place open from Part 1)
 
     # ---- the level
     def level(A, flag, names, look="water", up="The water is coming up!", down="The water is going down!"): A.lv, A.names, A.stuff, A.up, A.down = flag, names, look, up, down
@@ -177,6 +192,13 @@ class Adventure(City):
             for n in range(1, max(to) + 1): turn = [A.iff(A.higher(n), ask(n), turn)]
         if first: turn = [A.iff({"not": f"{A.pid}.turned"}, A.lines(None, list(first)) + [A.sett(**{f"{A.pid}.turned": True})]), *turn]
         if when: turn = [A.iff(when, turn, A.lines(None, need))]
+        return A.thing(id, m.id, x, y, name, turn)
+
+    def vent(A, id, m, x, y, warm, name="A draught wheel", first=(), up="Warm air whooshes in. Drip, drip, drip!", down="Freezing air whistles in. Crackle, crackle, CRACK!", also=()):
+        """A wheel that lets warm air or freezing air into the room: flag `warm`. first: said the first time he turns one."""
+        for on, c in (({"flag": warm}, "e2703a"), ({"not": warm}, "4aa8e0")): m.items.append(dict(pic="made/draught:" + c, x=x - .3, y=y, w=1.6, dy=.05, when=on))
+        m._cover(x, y, x, y, "L"); turn = [A.iff({"flag": warm}, [A.sett(**{warm: False}), A.toast(down)], [A.sett(**{warm: True}), A.toast(up)]), A.sfx("clank"), *A.lines(None, list(also))]
+        if first: turn = [A.iff({"not": f"{A.pid}.vented"}, A.lines(None, list(first)) + [A.sett(**{f"{A.pid}.vented": True})]), *turn]
         return A.thing(id, m.id, x, y, name, turn)
 
     def find(A, id, m, x, y, *a, **k):
@@ -248,7 +270,7 @@ class Adventure(City):
         """Saves the place (the city kit writes the maps and rooms), then its own list for the game."""
         A.folder = "adventures"; os.makedirs(os.path.join(DATA, "godlee", "adventures"), exist_ok=True); bad = [f"{m.id}: nothing can stand at {m.bad}\n{m.show()}" for m in A.maps.values() if m.bad]; assert not bad, "\n".join(bad)
         super().write(); p = os.path.join(DATA, "godlee", "cities", A.pid + ".json"); d = json.load(open(p)); os.remove(p)
-        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet)
+        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet, **({"starts": A.starts} if A.starts else {}))
         with open(os.path.join(DATA, "godlee", "adventures", A.pid + ".json"), "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
 
 

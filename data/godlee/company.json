@@ -1292,6 +1292,30 @@
   ]
  },
  {
+  "id": "nergui",
+  "name": "Nergui",
+  "role": "Glacier measurer",
+  "row": "back",
+  "skills": [
+   "r.frost",
+   "r.orders"
+  ],
+  "job": "scout",
+  "look": "bd-nergui",
+  "short": "Nergui",
+  "when": {
+   "flag": "met.nergui"
+  },
+  "arch": "scholar",
+  "up": [
+   "wits",
+   "grit"
+  ],
+  "down": [
+   "finesse"
+  ]
+ },
+ {
   "id": "plunge",
   "name": "Professor Plunge",
   "role": "Cave explorer",

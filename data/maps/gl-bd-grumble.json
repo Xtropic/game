@@ -1,0 +1,368 @@
+{
+ "id": "gl-bd-grumble",
+ "name": "The Grumble",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "i": "ice",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRLRRoRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiioRoooRiiiiiiiiRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiiRoooRiiiiiiiiRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiiiiiiiiiiiiiiiiRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiiiiiiiiiiiiiiiiRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRLoiiiiiiiiiiLiiiiiiiiiRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiiiiiiiiiiiiiiiiRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiiiiiiiiiiiiiiiiRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRiiLiiiiiiiiiiiiiiiiiioLRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRiiiiiiiiiiiiiiiiiiiiiiRRRRR",
+  "RRRRRRRRRRooooooooRRRRRRRRRRiiiiiiiiiiiiiiiiiiiiRRRRRR",
+  "RRRRRRRRoooooooooooLoRRRRRRRRiiiiiiiiiiiiiiiiiiRRRRRRR",
+  "RRRRRRRoLLLooooooooooooRRRRRRRRRRRRRRoRRRRRRRRRRRRRRRR",
+  "RRRRRRoooooooooooooooooRRRRRRRRRRRRRRoRRRRRRRRRRRRRRRR",
+  "RRRRRRRLoooooooooooooooRRRRRRRRRRRRRLoRRRRRRRRRRRRRRRR",
+  "RRRRRRRRoooooooooooooooooooooooooooooooRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRoooooRRRoooooooooooooooooooRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRiiiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRiiiiiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRLoiiiiiiiiiiiiiiiiiioLRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRiiiiiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRLiiiiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRiiiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRiiiiiiiiiiiiiiiiRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRooooLoRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRooooooooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRLooooooooooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRoooooooooooooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRooooooooooooLooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRoooooooooooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 10,
+   "y": 42
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "flag": "bluedeep.warm.one"
+   },
+   "kind": "water",
+   "at": [
+    [
+     11,
+     29,
+     11,
+     29
+    ],
+    [
+     18,
+     30,
+     18,
+     30
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "bluedeep.warm.one"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     9,
+     31,
+     9,
+     31
+    ],
+    [
+     21,
+     32,
+     21,
+     32
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "bluedeep.warm.two"
+   },
+   "kind": "water",
+   "at": [
+    [
+     17,
+     25,
+     17,
+     25
+    ],
+    [
+     12,
+     26,
+     12,
+     26
+    ],
+    [
+     16,
+     32,
+     16,
+     32
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "bluedeep.warm.two"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     23,
+     26,
+     23,
+     26
+    ],
+    [
+     22,
+     29,
+     22,
+     29
+    ],
+    [
+     12,
+     32,
+     12,
+     32
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "bluedeep.hatch.a"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     31,
+     14,
+     31,
+     14
+    ],
+    [
+     39,
+     15,
+     39,
+     15
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "bluedeep.hatch.b"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     37,
+     11,
+     37,
+     11
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "bluedeep.hatch.c"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     32,
+     5,
+     32,
+     5
+    ],
+    [
+     38,
+     7,
+     38,
+     7
+    ],
+    [
+     30,
+     12,
+     30,
+     12
+    ],
+    [
+     48,
+     13,
+     48,
+     13
+    ],
+    [
+     35,
+     14,
+     35,
+     14
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 12,
+   "y": 35,
+   "r": 2.4,
+   "color": 16766576
+  },
+  {
+   "x": 36,
+   "y": 18,
+   "r": 2.4,
+   "color": 16766576
+  },
+  {
+   "x": 9,
+   "y": 16,
+   "r": 4,
+   "color": 9433320
+  },
+  {
+   "x": 10,
+   "y": 42,
+   "r": 4,
+   "color": 13162751
+  },
+  {
+   "x": 12,
+   "y": 37,
+   "r": 5,
+   "color": 16767392
+  },
+  {
+   "x": 17,
+   "y": 28,
+   "r": 8,
+   "color": 10470634
+  },
+  {
+   "x": 17,
+   "y": 17,
+   "r": 6,
+   "color": 13162751
+  },
+  {
+   "x": 30,
+   "y": 19,
+   "r": 5,
+   "color": 13162751
+  },
+  {
+   "x": 38,
+   "y": 10,
+   "r": 11,
+   "color": 10470634
+  },
+  {
+   "x": 39,
+   "y": 4,
+   "r": 5,
+   "color": 14740735
+  },
+  {
+   "x": 36,
+   "y": 4,
+   "r": 4,
+   "color": 16751184,
+   "when": {
+    "flag": "bluedeep.hatch.a"
+   }
+  },
+  {
+   "x": 26,
+   "y": 9,
+   "r": 4,
+   "color": 16751184,
+   "when": {
+    "flag": "bluedeep.hatch.b"
+   }
+  },
+  {
+   "x": 49,
+   "y": 12,
+   "r": 4,
+   "color": 16751184,
+   "when": {
+    "flag": "bluedeep.hatch.c"
+   }
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "not": "bluedeep.seen"
+   },
+   "text": "Two wheels now, and two lots of ice. Find out what's making that noise!",
+   "at": [
+    22,
+    24
+   ]
+  },
+  {
+   "when": {
+    "not": "bluedeep.loose"
+   },
+   "text": "Open the three hatches round the hall, to thaw the sleeper out.",
+   "at": [
+    37,
+    16
+   ]
+  },
+  {
+   "when": {
+    "not": "bluedeep.beat"
+   },
+   "text": "He's awake. Talk to him. Carefully.",
+   "at": [
+    39,
+    5
+   ]
+  },
+  {
+   "text": "The cold is flowing again. Follow it north, down to the Old Ground.",
+   "at": [
+    39,
+    1
+   ]
+  }
+ ],
+ "dark": {
+  "alpha": 0.62,
+  "lamp": 5.4
+ }
+}

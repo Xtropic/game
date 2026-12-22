@@ -613,5 +613,45 @@
   "rig": "person",
   "h": 56,
   "still": true
+ },
+ "bd-rimewing": {
+  "file": "bd-rimewing.webp",
+  "rig": "beast",
+  "h": 30
+ },
+ "bd-rimebeetle": {
+  "file": "bd-rimebeetle.webp",
+  "rig": "beast",
+  "h": 24,
+  "left": true
+ },
+ "bd-frostmoth": {
+  "file": "bd-frostmoth.webp",
+  "rig": "beast",
+  "h": 30,
+  "left": true
+ },
+ "bd-grumble": {
+  "file": "bd-grumble.webp",
+  "rig": "beast",
+  "h": 66,
+  "left": true
+ },
+ "bd-grumbleice": {
+  "file": "bd-grumbleice.webp",
+  "rig": "beast",
+  "h": 66,
+  "left": true
+ },
+ "bd-mossroller": {
+  "file": "bd-mossroller.webp",
+  "rig": "beast",
+  "h": 22,
+  "left": true
+ },
+ "bd-nergui": {
+  "file": "bd-nergui.webp",
+  "rig": "person",
+  "h": 54
  }
 }

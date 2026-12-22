@@ -28,7 +28,7 @@ import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
 import { MAPS } from "./content";
-import { Floods, aimNow, distances, placed, pushTo, resetPushed, statesOn } from "./adventure";
+import { Floods, aimNow, distances, placed, pushTo, resetPushed, slideTo, statesOn } from "./adventure";
 
 /** Where a town's map stands on the world map (its place there shares the map's id, less any "town-"), for its 3D surroundings. */
 function aroundOf(id: string): Around | undefined {
@@ -141,8 +141,10 @@ export class ExploreScene implements Scene, StoryHost {
   /** An adventure place's water and dark, drawn over the painted ground (src/world/adventure.ts). */
   private floods = new Floods();
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
-  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number }[]; dx: number; dy: number; ride: boolean; done: () => void } | null = null;
+  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number }[]; dx: number; dy: number; ride: boolean; even?: boolean; done: () => void } | null = null;
   private shoving = 0;
+  /** After each slide on the ice, a breath before the next; which way the last one went; and when he last bumped. */
+  private iceRest = 0; private iceAcross = false; private iceBump = 0;
   /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
   private front: Map<string, number> | null = null;
   private people = new Container();
@@ -1434,10 +1436,28 @@ export class ExploreScene implements Scene, StoryHost {
     this.shoving += dt; if (this.shoving < 0.18) return;
     this.shoving = 0; const dx = Math.sign(ax), dy = Math.sign(ay), to = pushTo(this.map, (x, y) => this.shown.some(({ a }) => a !== s.a && a.x === x && a.y === y), s.a.x, s.a.y, dx, dy);
     if (!to) { sfx.bump(); this.shoving = -0.4; return; }
-    sfx.bump(); this.glide = { t: 0, dur: 0.26, arc: 0, who: [p, s.sprite].map((o) => ({ o, x: o.x, y: o.y })), dx: dx * TILE, dy: dy * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
+    const alone = this.map.kindAt(s.a.x + dx, s.a.y + dy) === "ice", far = Math.abs(to[0] - s.a.x) + Math.abs(to[1] - s.a.y); // on ice it shoots off by itself
+    sfx.bump(); this.glide = { t: 0, dur: alone ? 0.1 + far * 0.09 : 0.26, arc: 0, even: alone, who: (alone ? [s.sprite] : [p, s.sprite]).map((o) => ({ o, x: o.x, y: o.y })), dx: dx * (alone ? far : 1) * TILE, dy: dy * (alone ? far : 1) * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
+  }
+  /** Sets Lee sliding from ice tile x, y (he is on it, or has just stepped onto it), to come to rest exactly on a tile. */
+  private slide(x: number, y: number, dx: number, dy: number): boolean {
+    const p = this.player, [tx, ty] = slideTo(this.map, (u, v) => this.shown.some(({ a }) => !a.pickup && a.x === u && a.y === v), x, y, dx, dy), gx = tx * TILE + 2 - p.x, gy = ty * TILE - 2 - p.y, far = Math.hypot(gx, gy);
+    if (far < 1) return false;
+    if (far > TILE) sfx.swing();
+    this.iceAcross = dx !== 0; this.shoving = 0;
+    this.glide = { t: 0, dur: Math.max(0.06, far / 150), arc: 0, even: true, who: [{ o: p, x: p.x, y: p.y }], dx: gx, dy: gy, ride: false, done: () => { this.iceRest = 0.09; this.lastTile = ""; this.arrived(); } };
+    return true;
+  }
+  /** Standing on ice: a push off in one of four directions. */
+  private onIce(ax: number, ay: number, dt: number): void {
+    this.iceBump -= dt; if ((this.iceRest -= dt) > 0) return;
+    const [tx, ty] = this.feetTile(), ways: [number, number][] = [[Math.sign(ax), 0], [0, Math.sign(ay)]]; if (this.iceAcross) ways.reverse(); // both keys held: the one he isn't already going
+    for (const [dx, dy] of ways) if ((dx || dy) && this.slide(tx, ty, dx, dy)) { this.player.facing = dx ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up"; return; }
+    if (!ax !== !ay) this.shove(ax, ay, dt);
+    if (this.iceBump <= 0 && !this.glide) { sfx.bump(); this.iceBump = 0.5; }
   }
   private glideOn(dt: number): void {
-    const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
+    const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride || g.even ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
     for (const w of g.who) { w.o.x = w.x + g.dx * k; w.o.y = w.y + g.dy * k - g.arc * Math.sin(k * Math.PI); }
     if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
@@ -1550,6 +1570,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.player.moving = a.x !== 0 || a.y !== 0;
     if (!this.player.moving) return;
     if (a.x) this.player.facing = a.x > 0 ? "right" : "left"; else this.player.facing = a.y > 0 ? "down" : "up";
+    const [ix, iy] = this.feetTile(); if (this.map.kindAt(ix, iy) === "ice") { this.player.moving = false; this.onIce(a.x, a.y, dt); return; }
     const len = Math.hypot(a.x, a.y), sp = (inp.isHeld("run") ? RUN : WALK) * dt * (this.map.file.world ? WORLD_PACE : 1);
     const bx = this.player.x + BOX.ox, by = this.player.y + BOX.oy;
     const moved = this.map.move(bx, by, BOX.w, BOX.h, (a.x / len) * sp, (a.y / len) * sp);
@@ -1576,6 +1597,11 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.player.x !== was.x || this.player.y !== was.y) {
       this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
       if (this.trail.length > 200) this.trail.length = 200;
+    }
+    const [jx, jy] = this.feetTile();
+    if (this.map.kindAt(jx, jy) === "ice") { // stepped onto the ice: off he goes, the way he stepped
+      if (jx !== ix && jy !== iy) { this.player.x = was.x; this.player.y = was.y; return; }
+      if (this.slide(jx, jy, jx - ix, jy - iy)) return;
     }
     this.arrived();
   }

@@ -1,0 +1,102 @@
+{
+ "id": "gl-adv-bluedeep-rimewings",
+ "name": "The Rimewings",
+ "backdrop": "snow",
+ "intro": [
+  "Rimewings! They think this is their ice.",
+  "Birds hate a bang. What have you got that goes bang?"
+ ],
+ "won": "The Rimewings settle down",
+ "lost": "Flapped at from all sides",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Rimewing",
+   "look": "bd-rimewing",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "hp": 20,
+   "level": 2
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Rimewing",
+   "look": "bd-rimewing",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "hp": 20,
+   "level": 2
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Big Rimewing",
+   "look": "bd-rimewing",
+   "skills": [
+    "peck",
+    "c.dive"
+   ],
+   "hp": 26,
+   "level": 2
+  }
+ ]
+}
