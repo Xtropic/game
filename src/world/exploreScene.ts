@@ -6,7 +6,7 @@ import { capWorn, newCaps } from "../edition/caps";
 import { keyFor, padState, padWords } from "../core/input";
 import { device, say } from "../core/device";
 import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
-import { FUNNY, sfx, trackFor } from "../audio/music";
+import { FUNNY, newsSound, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
 import companions from "../../data/kith/companions.json";
@@ -378,6 +378,7 @@ export class ExploreScene implements Scene, StoryHost {
     return doors;
   }
 
+  private rungFor: string | null = null;
   /** Re-reads the story: who is on this map now, the objective, the light, the HUD. */
   refresh(): void {
     // God Lee: becoming God Lee is the wrench's story moment: it turns Golden, whatever upgrades Lee bought before
@@ -406,6 +407,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.player.sprite.parent) this.people.addChild(this.player.sprite);
     const stage = String(this.flags.stage ?? "");
     this.objective.text = this.objectiveFor(stage);
+    if (this.rungFor !== null && this.rungFor !== stage && this.objective.text) sfx.quest(); // a goal done, and a new one on the screen
+    this.rungFor = stage;
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
     if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - 16;
     this.atmos.setLight(String(this.flags.light ?? "day"));
@@ -631,7 +634,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.game.touch && t.startsWith("Walk with the arrow keys")) t = "Tilt or drag to walk. Tap A to talk. Follow the gold needle.";
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
-    this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
+    this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); newsSound(t); }
   changed(): void { if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
   /** Each time the story moves on: the rank's pay and what pacts and held nations send in. A promotion says what it opens. */
@@ -1456,8 +1459,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.dialog.open) {
       this.dialog.update(dt);
       if (this.dialog.choosing) {
-        if (inp.wasPressed("up") || inp.wasPressed("left")) this.dialog.move(-1);
-        if (inp.wasPressed("down") || inp.wasPressed("right")) this.dialog.move(1);
+        if (inp.wasPressed("up") || inp.wasPressed("left")) { this.dialog.move(-1); sfx.bump(); }
+        if (inp.wasPressed("down") || inp.wasPressed("right")) { this.dialog.move(1); sfx.bump(); }
         if (inp.wasPressed("confirm")) this.picked(this.dialog.pick());
         return;
       }
@@ -1502,8 +1505,10 @@ export class ExploreScene implements Scene, StoryHost {
     const was = { x: this.player.x, y: this.player.y };
     if (this.map.file.world && Math.abs(nx - bx) < 0.01 && Math.abs(ny - by) < 0.01) this.bumpBorder(a.x, a.y);
     this.player.x = nx - BOX.ox; this.player.y = ny - BOX.oy;
+    const strides = Math.floor(this.player.step / 2);
     this.player.step += dt * (inp.isHeld("run") ? 12 : 8);
     if (this.player.x !== was.x || this.player.y !== was.y) {
+      if (GODLEE && Math.floor(this.player.step / 2) !== strides) { const [tx, ty] = this.feetTile(); sfx.step(this.map.kindAt(tx, ty) ?? ""); }
       this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
       if (this.trail.length > 200) this.trail.length = 200;
     }
