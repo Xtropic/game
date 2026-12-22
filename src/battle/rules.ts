@@ -297,7 +297,7 @@ export const FOES = {
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
 /** `over`: each level a critter stands above Lee counts as this much of another critter, so League champions don't walk through his last battles. */
-export const TANDEM = { hp: 0.36, hit: 0.27, nerve: 0.31, over: 0.035 };
+export const TANDEM = { hp: 0.36, hit: 0.34, nerve: 0.31, over: 0.035 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 4.5; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
