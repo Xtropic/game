@@ -402,7 +402,8 @@ export class GameMenu {
     const t = ts[this.i];
     if (!t || this.focus === "tabs") {
       line("The Guide", fs + 6, "#fff4dc", true, 8);
-      line(`How every part of the game works: battles, wounds, levels, your company, Thornwick, kith, ranks, duels and armies. A page opens the first time you meet something new, and stays here. ${say(keyFor("guide"), "The Guide button")} opens the Guide from anywhere, even in the middle of a fight.`, fs - 1, "#d8ccb4");
+      if (GODLEE) line(`How everything works. A page opens the first time you meet something new, and stays here. ${padState.used ? "In a fight, press Menu to open it." : `${say(keyFor("guide"), "The Guide button")} opens it any time, even in a fight.`}`, fs - 1, "#d8ccb4");
+      else line(`How every part of the game works: battles, wounds, levels, your company, Thornwick, kith, ranks, duels and armies. A page opens the first time you meet something new, and stays here. ${say(keyFor("guide"), "The Guide button")} opens the Guide from anywhere, even in the middle of a fight.`, fs - 1, "#d8ccb4");
       return;
     }
     line(t.title, fs + 6, "#fff4dc", true, 8);

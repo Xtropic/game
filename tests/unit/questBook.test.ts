@@ -30,6 +30,15 @@ describe("the Quests page", () => {
     expect(questBook({ "chair.nan": true, metSam: true, stage: "g40" }, "gl-shed", F).lands[0]?.land).toBe("Clanghammer");
     expect(questBook({ "chair.nan": true, metSam: true, stage: "g41" }, "gl-shed", F).lands).toEqual([]);
   });
+  it("stays in order with 80 quests in ten lands: one row a land, every quest once, finished ones apart", () => {
+    const places = ["Puddlebrook", "Cloudspire", "Clanghammer", "Sunmarch", "Tidewhistle", "Emberglen", "Frostmoor", "Greyford", "The lighthouse", "Skyreef"];
+    const many: Record<string, { name: string; where: string; steps: string[]; city: boolean }> = {}, f: Record<string, unknown> = {};
+    for (let i = 0; i < 80; i++) { many[`q${i}`] = { name: `Friend ${i}`, where: places[i % 10], steps: ["Find it.", "Take it back."], city: true }; f[`quest.q${i}.1`] = true; if (i >= 60) f[`quest.q${i}.end`] = true; }
+    const b = questBook(f, "gl-clanghammer", many);
+    expect(b.lands.length).toBe(10); expect(b.lands[0].land).toBe("Clanghammer");
+    expect(b.lands.every((l) => l.quests.length === 6)).toBe(true); expect(b.done.length).toBe(20);
+    expect(new Set([...b.lands.flatMap((l) => l.quests), ...b.done].map((q) => q.name)).size).toBe(80);
+  });
   it("puts places in their land, and city and adventure places (by their prefix) too", () => {
     expect(landOf("gl-shed")).toBe("Puddlebrook"); expect(landOf("gl-gg-anything")).toBe("Puddlebrook"); expect(landOf("gl-in-ch-shop")).toBe("Clanghammer");
     // everyone who asks for something is somewhere the page can put in a land (else it shows under the place's own name)
