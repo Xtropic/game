@@ -185,7 +185,7 @@ class Cave(District):
             if n <= 0: break
             pic, w = r.choice(pics); x, y = r.uniform(-1, s.w - w + 1), r.randrange(1, s.h); h = math.ceil(s.look["tall"]) + low  # its foot stands well above the wall's lit face
             if not all(rock(a, b) for a in range(int(x) - 1, int(x + w) + 2) for b in range(y - math.ceil(w), y + h)) or any(abs(x + w / 2 - a) < gap + w / 2 and abs(y - b) < gap for a, b in put): continue
-            s.items.append(dict(pic=pic, x=round(x, 2), y=y, w=w, dy=0)); put.append((x + w / 2, y)); n -= 1
+            s.items.append(dict(pic=pic, x=round(x, 2), y=y, w=w, dy=0, **(dict(when={"not": "never"}, flat=True) if any(q in pic for q in ("crevasse", "peak")) else {}))); put.append((x + w / 2, y)); n -= 1
     def ice(s, *where):
         t = s._tiles(where)
         for x, y in t: s.put(x, y, "i")
@@ -219,7 +219,7 @@ class Cave(District):
             for x in range(s.w):
                 if s.g[y][x] == "o" and (x, y) not in s.pours: s.g[y][x] = pick(x, y)
     def show(s): return "   " + "".join(str(x % 10) for x in range(s.w)) + "\n" + "\n".join(f"{y:2d} " + "".join(" " if c == "R" else str(s.floods.get((x, y), s.pours.get((x, y), c) if c == "o" else c)) for x, c in enumerate(r)) for y, r in enumerate(s.g))
-    wide = None  # m.wide = 1.4: shows that much more at once, for a sight too big for the screen
+    wide = lift = None  # m.wide = 1.4: shows that much more at once, for a sight too big for the screen; m.lift = 2: the camera looks that many tiles further up
     def aurora(s, when): s.lights_ = when  # evening, and the northern lights, while this holds
     def light(s, x, y, r, colour="ffb45a", when=None): s.lights.append({k: v for k, v in dict(x=x, y=y, r=r, color=int(colour, 16), when=when).items() if v is not None})
     def shroud(s, x0, y0, x1, y1, until):
@@ -228,10 +228,11 @@ class Cave(District):
     def wind(s, x0, y0, x1, y1, way, when=None, wall=False):
         d = {"up": [0, -1], "down": [0, 1], "left": [-1, 0], "right": [1, 0]}[way]; s.winds.append({k: v for k, v in dict(at=[x0, y0, x1, y1], dir=d, when=when).items() if v is not None})
         if wall: s.states.append(dict(when=when, kind="stonewall", at=[[x0, y0, x1, y1]], late=True))
-    def slippery(s, *where, pic=None):
+    def slippery(s, *where, colour="cdeefa"):
         """Ice, wet leaves, polished stone: Lee slides straight on over it until something stops him or it ends. The test checks he can
-        always get back to wherever he slid from. Put rocks and logs on it to stop against: that is the puzzle."""
-        s.slips += s._tiles(where)
+        always get back to wherever he slid from. Put rocks and logs on it to stop against: that is the puzzle.
+        It is painted shiny in this colour (ice; "e0a050" for wet leaves), so he can see where it is."""
+        t = s._tiles(where); s.slips += t; s.look.setdefault("slick", []).append([boxes(t), [int(colour[i:i + 2], 16) for i in (0, 2, 4)]])
     def decal(s, pic, x, y, w): s.look["decals"].append([pic, x, y, w])
     def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12, when=None):
         """As in a city; when: it is only there (and only in the way) while this holds."""
@@ -253,8 +254,8 @@ class Cave(District):
         if s.wade: water.insert(0, dict(when=s.C.higher(1), kind=LETTERS[s.floor], at=boxes(s.wade), look=s.C.stuff))  # water round the stepping stones, that he can cross
         states = water + [{k: v for k, v in st.items() if k != "late"} for st in sorted(s.states, key=lambda q: q.get("late", False))]
         s.look.update(wet=boxes(sorted(s.wet)), ledges=s.ledges); s.art["cave"] = s.look; super().write()
-        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"winds": s.winds} if s.winds else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK]), "states": states} if s.slips else {}))
-        if s.wide: m["wide"] = s.wide
+        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"winds": s.winds} if s.winds else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK])} if s.slips else {}))
+        m.update({k: v for k, v in (("wide", s.wide), ("lift", s.lift)) if v})
         if getattr(s, "lights_", None): m["aurora"] = s.lights_
         if s.dark is not None: m["dark"] = dict(alpha=s.dark, lamp=s.lamp)
         with open(p, "w") as f: json.dump(m, f, indent=1, ensure_ascii=False); f.write("\n")

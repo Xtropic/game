@@ -64,6 +64,9 @@ def cave(im, raw, art, A, PX, rock, turf=None):
         w = cover(art["wet"]); m = np.clip(w * 5, 0, 1)[..., None]; deep = np.clip(near(w > 0) / 2.5, 0, 1)[..., None]
         bed = np.array(art.get("bed", (96, 104, 92)), np.float32) * (1 - .30 * deep) * (1 + .05 * grain[..., None] + .05 * big[..., None]); q = np.sin(X * .8 + Y * 5.4 + 1.3 * np.sin(X * .9 + big)) ; bed = bed * (1 + .07 * q[..., None])
         a = a * (1 - m * .82) + bed * m * .82; a *= 1 - .28 * np.exp(-(w / .05) ** 2)[..., None] * (w > -.2)[..., None]
+    for where, colour in art.get("slick", []):  # ice, wet leaves: smooth, with long shines across it
+        w = cover(where); w = np.where(field(lambda x, y: raw[y][x] in ROCK) > 0, 0, w); m = (np.clip(w * 8, 0, 1) * .72)[..., None]; q = np.sin((X * .9 + Y * 1.5) + .5 * np.sin(X * .7 - Y * .4)); shine = (np.clip(1 - np.abs(q) * 7, 0, 1) * .55 + np.clip(1 - np.abs(np.sin((X * .9 + Y * 1.5) * .5 + 1.1)) * 13, 0, 1) * .4)[..., None]
+        base = np.array(colour, np.float32) * (.94 + .03 * big[..., None]); a = a * (1 - m) + (base + (255 - base) * shine) * m; a = np.where((np.abs(w - .02) < .03)[..., None], a * .55 + 255 * .45, a)
     if art.get("ledges"):  # a shelf of rock standing up out of the water: its top is dry, its face is steep and slippery
         s = {(x, y) for x0, y0, x1, y1 in art["ledges"] for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; g = field(lambda x, y: (x, y) in s); up = g > 0; run = np.full(W, 1e6, np.float32); dep = np.zeros((H, W), np.float32)
         for y in range(H): run = np.where(up[y], 0, run + 1); dep[y] = run
@@ -83,6 +86,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     run = np.full(W, 1e6, np.float32); above = np.zeros((H, W), np.float32)
     for y in range(H): run = np.where(wall[y], run + 1, 0); above[y] = run
     tall = art.get("tall", 1.7) * PX * (1 + .07 * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
+    if art.get("cap"): face &= blur(face.astype(np.float32), PX * .34) > .46  # no dead straight cuts where a wall ends
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
     fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
     if art.get("columns"):  # stone columns, side by side, each lit on its left
@@ -92,7 +96,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
     if art.get("cap"):  # outdoors, high ground under snow: soft drifts in the colour of the light, with blue in the hollows
         drift = small((11, 16)); drift = drift / drift.std(); fine = small((2.4, 5)); fine = fine / fine.std(); hollow = np.clip(-drift * .5 - .1, 0, 1)[..., None] * .30; cap = np.array(art["top"], np.float32) * (1 + .035 * drift + .012 * fine)[..., None]; cap = cap * (1 - hollow) + cap * np.array(art["cap"], np.float32) / 255 * hollow
-        near_edge = np.exp(-np.maximum(0, dist) * 1.6)[..., None]; cap = cap * (1 + .05 * near_edge)
+        near_edge = np.exp(-np.maximum(0, dist) * 1.6)[..., None]; cap = cap * (1 + .05 * near_edge); k = np.clip(dist / .55, 0, 1)[..., None]; bank = np.array(art["cap"], np.float32) * .86; cap = bank + (cap - bank) * k ** .8; cap = np.where((np.abs(dist - .5) < .07)[..., None], np.minimum(255, cap * 1.12 + 10), cap)  # a snow bank all round: blue in its own shade, white along the top
     tp = cap if art.get("cap") else turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
     a = np.where(wall[..., None], np.where(face[..., None], fc, tp), a)
     rim = wall & (np.abs(below - tall) < PX * .05); lip = wall & ~face & (above < PX * .07); a = np.where((rim | lip)[..., None], np.minimum(255, np.array(art["face"], np.float32) * 1.42), a)

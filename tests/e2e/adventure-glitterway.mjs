@@ -7,8 +7,8 @@ const FM = "gl-frostmoor", MO = "gl-gw-mouth", HA = "gl-gw-halls", DR = "gl-gw-d
 const W = ["gap", "bend", "lake", "fern", "one", "two"].map((w) => f(`warm.${w}`));
 const parts = [
   async (a) => { // the glacier's foot
-    await a.shot("01-camp"); await a.use("tuya"); await a.through(22, 0, MO); await a.shot("02-foot"); await a.use("nergui"); await a.choose("We'll find out"); await a.has("Nergui has asked", q(1));
-    for (const t of ["cutter", "ger", "cores", "table", "stake", "berg", "micesign"]) await a.use(t);
+    await a.shot("01-camp"); await a.use("tuya"); await a.through(22, 0, MO); await a.shot("02-foot"); await a.use("nergui"); await a.choose("We'll find out"); await a.use("cutter"); await a.has("Nergui has asked", q(1));
+    for (const t of ["ger", "cores", "table", "stake", "berg", "micesign"]) await a.use(t);
     await a.to(22, 10); await a.shot("03-across"); await a.use("chutehole"); await a.through(22, 7, HA);
   },
   async (a) => { // the slides
@@ -31,8 +31,8 @@ const parts = [
     await a.to(11, 38); await a.shot("18-green"); await a.use("nergui5"); await a.wheel("double-1"); await a.wheel("double-2"); await a.use("spring"); await a.shot("19-spring"); await a.use("hair"); await a.use("find-page4"); await a.to(37, 17); await a.shot("20-sleeper"); for (const h of ["c", "a", "b"]) await a.use(`hatch-${h}`); await a.has("all three hatches", f("hatch.a"), f("hatch.b"), f("hatch.c"), f("loose")); await a.use("grumble2"); await a.shot("21-awake"); await a.choose("Ready, Charlee?"); await a.fight("gl-adv-glitterway-grumble-late"); await a.has("Old Grumble is properly awake", f("beat")); await a.shot("22-gate"); await a.through(39, 0, OL);
   },
   async (a) => { // the Clear Hall, and home under the lights
-    await a.to(9, 22); await a.to(21, 12); await a.has("he has seen her", f("her")); await a.shot("23-her"); for (const t of ["m-hair", "m-tummy", "m-ear", "m-tusk", "great"]) await a.use(t); await a.has("she is safe", f("cold")); await a.use("nergui6"); await a.shot("24-frost");
-    await a.use("chest"); await a.has("the treasure", f("chest"), "have.gl-bluecoat"); await a.shot("25-chest"); await a.use("chute"); await a.choose("Hold on tight!"); await a.has("the end", f("done"), f("evening")); await a.page.waitForTimeout(5000); await a.shot("26-aurora");
+    await a.to(9, 22); await a.shot("23-bank"); await a.to(17, 12); await a.has("he has seen her", f("her")); await a.shot("23-her"); for (const t of ["m-hair", "m-tummy", "m-ear", "m-tusk", "great"]) await a.use(t); await a.has("she is safe", f("cold")); await a.use("nergui6"); await a.shot("24-frost");
+    await a.use("chest"); await a.has("the treasure", f("chest"), "have.gl-bluecoat"); await a.shot("25-chest"); await a.use("chute"); await a.choose("Hold on tight!"); await a.has("the end", f("done"), f("evening")); await a.read(); await a.shot("26-aurora"); await a.use("grumble4"); await a.shot("28-cheese");
     await a.use("nergui7"); const s = await a.state(); if (s.choosing) await a.choose("Come with us!"); await a.read(); await a.shot("27-joined"); await a.through(22, 27, FM); if ((await a.state()).stage !== "g64") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
   },
 ];

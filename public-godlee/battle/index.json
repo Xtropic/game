@@ -741,12 +741,6 @@
   "h": 66,
   "left": true
  },
- "bd-grumbleice": {
-  "file": "bd-grumbleice.webp",
-  "rig": "beast",
-  "h": 66,
-  "left": true
- },
  "bd-mossroller": {
   "file": "bd-mossroller.webp",
   "rig": "beast",
