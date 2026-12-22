@@ -22,6 +22,13 @@ def add(G):
         "g50": "Hear both chiefs: Grimma (west) and Bolli (east).",
         "g51": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
         "g52": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
+        **{f"{g}?{k}": t for g in ("g51", "g52") for k, t in (
+            ("glOnlyHorn", "Call the debate: blow the old horn at the Speaking Rock (north)."),
+            ("glOnlyTansy", "Help Dr Tansy Panic with the sniffles (south)."),
+            ("glOnlyCave", "Prove where the heat comes from (the spring cave, north-west)."),
+            ("glDye", "Help Dr Tansy Panic with the sniffles (south), and call a debate (the horn, north)."),
+            ("chair.panic", "Prove where the heat comes from (the spring cave, north-west), and call a debate (the horn, north)."),
+            ("glDebateCalled", "Prove where the heat comes from (the spring cave, north-west), and help Dr Tansy Panic with the sniffles (south)."))},
         "g53": "The debate: the Speaking Rock (north).",
         "g54": "The great spring has gone cold. Find out why: the lava field (north-east).",
         "g55": "Something is glinting in the cooling lava.",
@@ -42,6 +49,8 @@ def add(G):
         mood("home"),
         n("A letter is waiting on the table, sealed with black wax that smells faintly of rotten eggs."),
         say("nan", "From Emberglen. Two clans, one hot spring, and they've been shouting across it for a month. And now the whole town's sneezing grey. They want the council's help."),
+        say("nan", "A hot spring... Oh. That was on my list, Lee. On the bit that got torn off."),
+        say(LEE, "Then the Armada's got it on theirs."),
         say("nan", "There's a tide road. A stone causeway over the sand. Twice a day the sea covers it."),
         say(LEE, "Then we cross at low water. The tide clock said low water's at noon."),
         iff({"flag": "chair.brakk"}, [
@@ -167,7 +176,8 @@ def add(G):
         iff({"atLeast": {"glEmber": 3}}, [
             say(LEE, "Proof, a cure, and a debate. Tonight, at the Speaking Rock."),
             stage("g53"),
-        ], [iff({"stage": "g51"}, [stage("g52")])]),
+        ], [iff({"stage": "g51"}, [stage("g52")]),
+            *[iff({"flag": [a, b]}, [sett(**{only: True})]) for only, a, b in (("glOnlyHorn", "glDye", "chair.panic"), ("glOnlyTansy", "glDye", "glDebateCalled"), ("glOnlyCave", "chair.panic", "glDebateCalled"))]]),  # the objective names what's left
     ]
 
     # ---------------- the Speaking Rock ----------------

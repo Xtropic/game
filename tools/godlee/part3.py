@@ -107,6 +107,7 @@ def add(G):
                 n("Lee pokes the island. Nothing happens. Charlee sniffs the water and sneezes."),
             ], [
                 n("The stone basin by the window. The tiny island. The one tiny tree. MAKE, says the rim."),
+                n("Nan says it's where every Lightkeeper has practised, since the lighthouse was built."),
                 n("This time Lee doesn't poke it. He lets a little of the Old Light run down his fingers into the water."),
                 mood("wonder"), n("The water shivers. The island rises a hair's breadth, and a tiny cloud forms over its tree."),
                 n("Under MAKE, in smaller letters Lee hadn't noticed before: WHAT YOU MAKE HERE KEEPS THE RULES OF THE WORLD. BE KIND TO IT."),
@@ -120,8 +121,10 @@ def add(G):
             mood("mystery"),
             n("The shelves are crammed with rolled-up maps: hundreds of them, brown and crackly, tied with faded ribbon."),
             n("Lee unrolls the torn page from Nan's journal next to them. In Nan's handwriting, it lists three places, each with a little star."),
+            n("Under the third one, the page stops. Somebody has ripped the bottom off."),
             say(LEE, "\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\""),
             say("nan", "Lightwells. Places where the Old Light pools, like rainwater in a dip. I wrote that list fifty years ago."),
+            say("nan", "There were more, further down. I was young, and I walked a long way."),
             say(LEE, "And they've got your journal. They're going down the list. Greyford was first."),
             n("Lee finds an old map of the mountains below Cloudspire. A road zig-zags down to a town built into a cliff, all chimneys: Clanghammer."),
             say(LEE, "Then Clanghammer's next. Kade, can your boat get there?"),
@@ -305,6 +308,7 @@ def add(G):
                        sett(glKeptLight=True),
                    ])),
             sett(glHettyDone=True),
+            say("kade", "That page has little stars on it, like places on a map. And there's a whole room full of maps at the top of your tower."),
             stage("g33"),
             mood(""),
         ], [
@@ -478,10 +482,7 @@ def add(G):
     ]
 
     # ---------------- Brakk's three trials ----------------
-    S["brakkLH"] = [
-        iff({"flag": "glBrakkFair", "not": "chair.brakk"}, [
-            mood("hope"),
-            say("brakk", "Lightbulb! I hear you need a guard captain. You beat me fair at the Clash. But the champion of Cloudspire doesn't follow just anybody."),
+    S["brakkTrials"] = [
             say("brakk", "Three trials. Beat me in two and I'm yours."),
             n("Trial one: arm-wrestling. Lee puts his elbow on the barrel. Brakk puts his elbow on the barrel. There is a short, sad thump."),
             say("brakk", "One to me. Trial two: move that boulder off the path. I can do it. Can you?"),
@@ -511,12 +512,24 @@ def add(G):
             chair("brakk"),
             toast("Brakk takes the guard captain's chair."),
             mood(""),
-        ], [
-            iff({"flag": "glBrakkTrick"}, [
+    ]
+    # fair at the Clash, or a trick there and a fair fight in Emberglen (glBrakkSoft): either way he'll come
+    S["brakkLH"] = [
+        iff({"flag": "chair.brakk"}, [say("brakk", "Nobody gets past me. Nobody. Unless they've got pulleys.")], [
+            iff({"flag": "glBrakkFair"}, [
+                mood("hope"),
+                say("brakk", "Lightbulb! I hear you need a guard captain. You beat me fair at the Clash. But the champion of Cloudspire doesn't follow just anybody."),
+                run("brakkTrials"),
+            ], [iff({"flag": "glBrakkSoft"}, [
+                mood("hope"),
+                say("brakk", "Lightbulb. I hear you need a guard captain. You tricked me at the Clash. But you beat me fair at the spring. And I gave you a bun, so that's that."),
+                say("brakk", "I'm still the champion of Cloudspire, though. I don't follow just anybody."),
+                run("brakkTrials"),
+            ], [
                 say("brakk", "You tricked me at the Clash, lightbulb. With a rope. In front of everyone."),
                 n("He folds his arms and looks out at the sea."),
                 say("brakk", "I'm not working for someone who wins like that. Not yet, anyway."),
-            ], [say("brakk", "Nobody gets past me. Nobody. Unless they've got pulleys.")]),
+            ])]),
         ]),
     ]
 
@@ -550,13 +563,14 @@ def add(G):
 
     S["bench"] = [
         n("A workbench full of spare mirrors and beam splitters from the lamp."),
+        n("There's a card propped against them, in Nan's handwriting: \"LIGHTKEEPER'S PRACTICE. IT'S HARDER THAN IT LOOKS.\""),
         say(LEE, "Light bounces off a mirror at the same angle it hits it. I can steer it anywhere with enough of these."),
         choose("Play with the mirrors?",
                opt("Play Light Bender", [{"minigame": "light"}]),
                opt("Not now", [])),
     ]
     S["curvedwall"] = [
-        n("The lamp throws big shadows of the clutter onto the curved white wall."),
+        n("The lamp throws big shadows of the clutter onto the curved white wall. Somebody has pencilled scores in the corner. Nan's is the highest."),
         say(LEE, "Like Nan's story about Plato's cave. People who only ever saw shadows, and thought the shadows were the real things."),
         say(LEE, "Bet I can tell what something is just from its shadow."),
         choose("Guess shapes from their shadows?",
@@ -575,7 +589,7 @@ def add(G):
         actor("mayor-lh", LH, 14, 8, "mayor", [say("mayor", "ANNOUNCING... the weather! It's nice!")], {"flag": "chair.mayor"}),
         actor("snooze-lh", LH, 19, 7, "snooze", [run("snoozeTalk")], {"flag": "chair.snooze"}),
         actor("marisol-lh", LH, 14, 19, "marisol", [say("marisol", "The sea's that way, mate. Probably.")], {"flag": "chair.marisol"}),
-        actor("brakk-lh", LH, 21, 9, "brakk", [run("brakkLH")], {"stage": ["g35", "g36"]}),
+        actor("brakk-lh", LH, 21, 9, "brakk", [run("brakkLH")], {"stage": ["g35", "g36", "g60"]}),
         # home
         actor("mum-v", PB, 13, 12, "mum", [say("mum", "Eat something green. I'll know if you don't.")], {"stage": "g31"}),
         actor("dad-v", PB, 19, 12, "dad", [say("dad", "Any giant eggs up there? Asking for a friend. The friend is me.")], {"stage": "g31"}),
@@ -638,7 +652,8 @@ def add(G):
     ]
     news = [say("mayor", "Hear ye, hear ye! I've put up a notice board. It's mostly notices about the notice board.")]
     for part, line in PART_NEWS:
-        news.append(iff({"stage": [f"g{part}{i}" for i in range(10)]}, [n(line)]))
+        news.append(iff({"stage": ["g34"] if part == 3 else [f"g{part}{i}" for i in range(10)]}, [n(line)]))
+    news.append(iff({"stage": ["g30", "g31", "g32", "g33", "g35", "g36"]}, [n("News from the herald: the lighthouse is lit, and the council still has empty chairs. Find people worth having.")]))  # not a word about Clanghammer before Lee has read the list (g33), nor once its engine runs
     news.append(iff({"stage": ["g108", "g109", "g110"]}, [n("News from the herald: Haloria is safe. Loughlan has been seen wearing a hat that belongs to the Mayor. The Mayor would like it back.")]))
     S["hqNews"] = news
     S["hqSpy"] = [

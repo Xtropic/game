@@ -273,7 +273,7 @@ def add(G):
             say("kade", "Ha! Buns are on you, lightbulb. But you were quick for a first go. Really quick."),
         ]),
         n("They sit on the dock with their legs over the clouds and eat buns till it gets dark. Kade's funny, and brave, and always slightly in trouble. By the last bun it feels like they've been friends for ever."),
-        say("kade", "Tomorrow, then? Same time. Pip insists. Pip's going to marry your dog."),
+        say("kade", "Tomorrow, then? Same time. Pip insists. Pip's going to marry your dog. Oh, and Nan Tilly wants you. Far end of the sky trail, she said."),
         sett(glRace=True),
         stage("g25"),
     ]

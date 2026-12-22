@@ -12,6 +12,10 @@ def add(G):
     FM, FL, SR, SL = "gl-frostmoor", "gl-frozenlake", "gl-skyreef", "gl-sunken"
     HERE = ["g64", "g65"] + [f"g{i}" for i in range(100, 111)]  # Lee is in Frostmoor before the ice gorge, or back by Ami's boat once the roads are safe
 
+    def with_kade(then, els):
+        """Kade is with Lee on the first visit (Part 6); from the last battle on, only if he came back (glKadeWith)."""
+        return [iff({"stage": ["g64", "g65"]}, then, [iff({"flag": "glKadeWith"}, then, els)])]
+
     cast.update({"haldis": "Haldis the ropewalker", "moss": "Moss"})
 
     # ---------------- Skyreef ----------------
@@ -26,7 +30,7 @@ def add(G):
             n("Right in front of his face, gulls hang in the air with their wings spread. Not flapping. Not falling. Just hanging there."),
             say(LEE, "The wind hits the cliff and has nowhere to go but up. That's ridge lift. The gulls are just sitting on it, like a chair."),
             n("Out past the edge, three flat-topped towers of rock poke up through the fog, bright in the sunshine. There are little huts on the middle one. And a thin line of smoke."),
-            say("kade", "Somebody lives up there? How do they even get home?"),
+            *with_kade([say("kade", "Somebody lives up there? How do they even get home?")], [n("Charlee looks at the huts. He looks at the gap. Then he looks at Lee, as if to say: no.")]),
             say(LEE, "With wind like this, you could fly a kite big enough to carry a person. People really did, about a hundred and twenty years ago: a train of big box kites, lifting a man up to look out over the hills."),
             choose("Build a kite big enough to lift Lee?",
                    opt("Build it", [run("kiteBuild")]),
@@ -36,7 +40,7 @@ def add(G):
     ]
     S["kiteBuild"] = [
         mood("heroic"),
-        n("Oyun lends an old felt cover and a bundle of birch poles. Lee and Kade lash together three box kites, one behind the other, on one long rope."),
+        n("Oyun lends an old felt cover and a bundle of birch poles. Lee lashes together three box kites, one behind the other, on one long rope."),
         say("oyun", "I hold the rope. When I pull twice, you come down. Two pulls. Say it."),
         say(LEE, "Two pulls."),
         n("The wind grabs the kites. The rope sings. Lee's boots leave the snow."),
@@ -136,9 +140,9 @@ def add(G):
     ]
     S["sunkBell"] = [
         mood("wonder"),
-        n("The camp's biggest cooking pot, turned upside down, weighted with stones, with a little bench lashed inside. Kade and Old Saran cut a big square hole in the ice and rig a tripod over it."),
+        n("The camp's biggest cooking pot, turned upside down, weighted with stones, with a little bench lashed inside. Lee and Old Saran cut a big square hole in the ice and rig a tripod over it."),
         say(LEE, "Push a cup upside down into water and the air stays trapped inside it. This is the same thing, only bigger. Edmond Halley, the comet man, built a diving bell more than three hundred years ago, and sent barrels of fresh air down to it."),
-        say("kade", "And if it all goes wrong?"),
+        *with_kade([say("kade", "And if it all goes wrong?")], [say("saran", "And if it all goes wrong?")]),
         say(LEE, "Then you pull me up. Fast. Three tugs."),
         n("Down goes the bell, with Lee on the bench and Charlee squashed in beside him, not at all happy about it. As they sink, the water creeps up inside, and their little pocket of air gets smaller."),
         say(LEE, "The water's squeezing our air smaller, the deeper we go. About ten metres down, it's squashed to half. That's Boyle's law."),
@@ -179,9 +183,9 @@ def add(G):
         sett(**{"hat.sunken": True}), toast("Hat for Loughlan: the librarian's hat!"),
     ]
     S["sunkUp"] = [
-        n("Three tugs on the rope. Up goes the bell, out of the blue, into the white, and Kade hauls them out onto the ice."),
-        say("kade", "You were down there ages! Was it worth it?"),
-        say(LEE, "Kade. It was a library. Under a lake."),
+        n("Three tugs on the rope. Up goes the bell, out of the blue, into the white, and strong arms haul them out onto the ice."),
+        *with_kade([say("kade", "You were down there ages! Was it worth it?"), say(LEE, "Kade. It was a library. Under a lake.")],
+                   [say("saran", "You were down there ages! Was it worth it?"), say(LEE, "It was a library. Under a lake.")]),
         goto(FL, 18, 13, "up"),
     ]
 
