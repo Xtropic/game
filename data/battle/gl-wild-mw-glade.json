@@ -51,7 +51,7 @@
   {
    "id": "w1",
    "name": "Whisperling",
-   "look": "gl-treeloper:#d8703a",
+   "look": "mw-critter",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -91,7 +91,7 @@
   {
    "id": "w3",
    "name": "Whisperling",
-   "look": "gl-treeloper:#d8703a",
+   "look": "mw-critter",
    "side": "foe",
    "row": "back",
    "skills": [

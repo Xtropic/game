@@ -48,7 +48,7 @@ KINDS = {  # the wild kinds Lee can find (tools/godlee/critters.py KINDS)
     "coin-delver": "A beetle as bright as a new penny. It polishes itself all day, and is very hard to argue with.",
     "crystal-brineback": "A crab with crystals growing all over its shell. It sits very still among real ones, and thinks nobody has noticed.",
     "saltwarden": "A small crab who lives in a large boot, and keeps it beautifully polished. Boot crabs love orders, marching, and marmalade.",
-    "courier-mistwing": "A loud pink puffwing from the Groaning Countess. It copies whatever it hears the most, so be careful what you say near one.",
+    "courier-mistwing": "A loud puffwing, all red and gold and blue, from the Groaning Countess. It copies whatever it hears the most, so be careful what you say near one.",
     "canal-wadeskin": "A pink hopper of the warm lagoons. It takes one bath a day, and the bath lasts all day.",
     "reedcat": "The thornpup of the meadows: quick, brave and a little bit grumpy until it knows you.",
     "market-reedcat": "A golden thornpup that grew up in town. It knows every market stall, and which baker drops the most crumbs.",
@@ -84,6 +84,8 @@ PERSONALITIES = {
 }
 
 NAMED = {  # what happened in the story, from the player's side (tools/godlee/part2.py ... part10.py)
+    "gl-bootle": "Bosun Bootle waited eleven years on a beach for one knock at a door. When it came, he marched forty crabs aboard the Groaning Countess, very nearly in step, and then asked Lee if the lighthouse needed a bosun.",
+    "gl-flicker": "Flicker was asleep in an old lamp, deep in the Hurtlestone Mine. It landed on the end of Lee's nose, folded its wings, and has gone wherever he goes ever since.",
     "gl-starter": "Wren the creature-keeper gave this critter to Lee in the creature garden, on the day he chose which kind of creature he'd understand best.",
     "gl-puffwing": "Puff was one of three cross puffwings on the sky trail. After the fight it stayed on a branch, looked at Lee with its head on one side, and hopped onto his cap for half a bun. It has been riding there ever since.",
     "gl-crab": "Pinch came out of the shell-crab scuffle at Tidewhistle and decided Lee was worth following. It still pinches, but only people it likes.",

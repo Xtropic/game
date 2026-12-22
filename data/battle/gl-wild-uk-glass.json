@@ -52,7 +52,7 @@
   {
    "id": "w1",
    "name": "Ember moth",
-   "look": "gl-gloamer:#ffa03c",
+   "look": "uk-moth",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -72,7 +72,7 @@
   {
    "id": "w2",
    "name": "Candle pup",
-   "look": "gl-hearthling:#ffc070",
+   "look": "uk-clinker",
    "side": "foe",
    "row": "front",
    "skills": [
@@ -92,7 +92,7 @@
   {
    "id": "w3",
    "name": "Ember moth",
-   "look": "gl-gloamer:#ffa03c",
+   "look": "uk-moth",
    "side": "foe",
    "row": "back",
    "skills": [

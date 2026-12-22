@@ -16,9 +16,9 @@ import critters, lore
 
 ST, TH, OR, FR, GL, HE, BB = "gl-uk-stair", "gl-uk-throat", "gl-uk-organ", "gl-uk-frost", "gl-uk-glass", "gl-uk-heart", "gl-blacksand"
 FOLK = {"uk-ketil": dict(of="rc-bjarki", hue=165, h=1.42), "uk-hrefna": dict(of="rc-hesketh", hue=150, battle=True),
-        "uk-grumhot": dict(src="tools/godlee/props/kettle/grum-hot.png", h=3.0, still=True, head=1), "uk-grum": dict(src="public-godlee/battle/uk-grum.webp", h=3.0, still=True, head=1),
-        "uk-clinker": dict(src="public-godlee/battle/gl-hearthling.webp", h=.95, still=True, hue=22, head=0, light=1.15), "uk-moth": dict(src="public-godlee/battle/gl-gloamer.webp", h=.8, still=True, hue=95, head=0, light=1.05),
-        "uk-clinkerback": dict(src="public-godlee/battle/kilnmole.webp", h=1.1, still=True, hue=-14, head=0, light=.62), "uk-timer": dict(of="rc-herder", hue=200), "uk-painter": dict(of="rc-peg", hue=175),
+        "uk-grumhot": dict(src="tools/godlee/props/kettle/uk-grumhot.webp", h=3.0, still=True, head=1), "uk-grum": dict(src="public-godlee/battle/uk-grum.webp", h=3.0, still=True, head=1),
+        "uk-clinker": dict(src="public-godlee/battle/uk-clinker.webp", h=.95, still=True, head=1), "uk-moth": dict(src="public-godlee/battle/uk-moth.webp", h=.8, still=True, head=1),
+        "uk-clinkerback": dict(src="public-godlee/battle/uk-clinkerback.webp", h=1.1, still=True, head=1), "uk-timer": dict(of="rc-herder", hue=200), "uk-painter": dict(of="rc-peg", hue=175),
         "uk-board": dict(made="board", h=1.5), "uk-lift": dict(made="steamlift", h=2.4),
         "uk-drum": dict(made="basaltdrum", h=1.15), "uk-hotstone": dict(made="hotstone", h=1.1)}
 Q = lambda k: f"quest.kettle.{k}"
@@ -59,8 +59,8 @@ def build(A):
     A.hat("woollykettle", "A hat knitted to fit a kettle", "The Rainbow Kettle, frozen into the Glacier's Toe"); A.hat("watcher", "A lava-watcher's leather cap", "The Rainbow Kettle, over the thin crust in the Painted Hills")
     A.charm("gl-heartglass", slot="charm", name="Heart of the Kettle", mods={"might": 2, "nerve": 2}, note="A drop of black volcanic glass, as smooth as water. Obsidian is thick, sticky lava that cooled before it could grow crystals.")
     late = {"stage": LATER}; fight = lambda *a, **k: A.fight(*a, backdrop="fire", late=5, kits=("gl-spar", "gl-spar6"), grown=late, **k)
-    clink = lambda nm, hp, lv, **k: dict(name=nm, look="kilnmole:#7a4a3a", skills=["nip", "c.plates"], hp=hp, level=lv, **k)
-    moth = lambda nm, hp, lv, **k: dict(name=nm, look="gl-gloamer:#ffa03c", skills=["nip", "c.glim"], hp=hp, level=lv, **k)
+    clink = lambda nm, hp, lv, **k: dict(name=nm, look="uk-clinkerback", skills=["nip", "c.plates"], hp=hp, level=lv, **k)
+    moth = lambda nm, hp, lv, **k: dict(name=nm, look="uk-moth", skills=["nip", "c.glim"], hp=hp, level=lv, **k)
     ketil = lambda m, x, y, talk, **k: A.person(f"ketil-{m[6:]}", m, x, y, "uk-ketil", "Ketil", talk, warm=True, **k)
     def says(who, *rungs):
         """(condition, lines) ...: the first that holds; the last is just its lines."""
@@ -241,7 +241,7 @@ def build(A):
         ["Three watchers' flags, on three hills. All three have to be up before the grille opens. Any order you like.", "I made tea with a sprig of something. I think it's tea. It's gone the same colour as the hills."]))
     over(m, (13, 31, 16, 34), "s5", "Down to the very heart of it.")
     lore.KINDS.update({"ember-gloamer": "A big orange moth of the warm hills above Emberglen. It suns itself on hot rock all day, and falls in love with anything shiny.", "candle-hearthling": "The smallest cinder pup there is, soft as wax, with one little flame on the end of its tail. When it's happy, the flame stands up straight."})
-    critters.KINDS["ember-gloamer"] = critters.K("ember-gloamer", "gloamer", "Ember moth", "#ffa03c", "proud"); critters.KINDS["candle-hearthling"] = critters.K("candle-hearthling", "hearthling", "Candle pup", "#ffc070", "gentle"); A.wild(GL, "fire", 11, ["ember-gloamer", "candle-hearthling"], "gl-spar", at=(38, 23))
+    critters.KINDS["ember-gloamer"] = critters.K("ember-gloamer", "gloamer", "Ember moth", "#ffa03c", "proud"); critters.OWN["ember-gloamer"] = "uk-moth"; critters.KINDS["candle-hearthling"] = critters.K("candle-hearthling", "hearthling", "Candle pup", "#ffc070", "gentle"); critters.OWN["candle-hearthling"] = "uk-clinker"; A.wild(GL, "fire", 11, ["ember-gloamer", "candle-hearthling"], "gl-spar", at=(38, 23))
     go = lambda f, t, at=None: A.aim(m, f, t, at); lit = lambda i: F(f"lamps.{i}")
     go({"not": [F("lamps"), lit(0)]}, "Raise the three watchers' flags. The first is along to the right.", (27, 6)); go({"not": [F("lamps"), lit(1)]}, "Find the next flagpole: right to the end, and down.", (42, 25)); go({"not": F("lamps")}, "One more flag: all the way left, then up.", (15, 13)); go({"not": F("done")}, "The grille is up. In you go, to the Kettle's Heart.", (14, 33))
 

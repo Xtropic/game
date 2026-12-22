@@ -67,10 +67,10 @@ def _ladder(im, k, h): [rope(im, [(x, 0), (x, h)], k, .07) for x in (.2, .9)]; [
 def ropeladderlow(im, d, k, _="1"): _ladder(im, k, 5.9)
 @thing(1.1, 2.6)
 def ropeladderhigh(im, d, k, _="1"): _ladder(im, k, 2.5)
-@thing(2.8, 3.8)
+@thing(3.4, 3.95)
 def palm(im, d, k, _="1"):
-    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((.85 * k, 3.45 * k, 2.1 * k, 3.8 * k), fill=(40, 30, 30, 105)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .07)))
-    P = [(1.4 + .35 * math.sin(t * 2.2), 3.7 - 2.6 * t) for t in np.linspace(0, 1, 14)]
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((1.0 * k, 3.5 * k, 2.25 * k, 3.8 * k), fill=(40, 30, 30, 105)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .07)))
+    P = [(1.55 + .35 * math.sin(t * 2.2), 3.7 - 2.6 * t) for t in np.linspace(0, 1, 14)]
     for a, b, i in zip(P, P[1:], range(20)): bar(im, a, b, .3 - .008 * i, (186, 138, 88) if i % 2 else (164, 116, 70), k)
     x, y = P[-1]
     for a in (-2.9, -2.35, -1.75, -1.2, -.55, -.05, .35, 3.4):
@@ -104,6 +104,37 @@ def sockline(im, d, k, _="1"):  # forty single socks, drying
 def deckchair(im, d, k, col="e8584e"): c = rgbof(col); [bar(im, a, b, .08, PALE, k) for a, b in (((.12, 1.02), (.8, .2)), ((.2, .55), (.88, 1.02)))]; [poly(im, [(x, .2), (x + .13, .2), (x + .06, .82), (x - .07, .82)], c if i % 2 else (252, 246, 230), k, .85, 1.1, 2) for i, x in enumerate((.28, .4, .52, .64))]
 @thing(1.4, 1.4)
 def mopbucket(im, d, k, _="1"): bar(im, (.5, .8), (1.2, .06), .09, PALE, k); poly(im, [(.15, .6), (.95, .6), (.85, 1.3), (.25, 1.3)], (96, 164, 190), k); disc(im, .55, .6, .4, (190, 232, 244), k, .12); [disc(im, x, .52, .09, (250, 252, 255), k) for x in (.35, .55, .72)]
+@thing(.9, 4)
+def boathook(im, d, k, _="1"): bar(im, (.45, 3.95), (.45, .5), .12, PALE, k); poly(im, [(.14, 2.05), (.76, 2.05), (.78, 2.95), (.12, 3.0)], (250, 244, 230), k, .88, 1.05, 3); [poly(im, [(.13, y), (.77, y), (.77, y + .12), (.13, y + .12)], (244, 130, 150), k, .9, 1.1, 1) for y in (2.2, 2.7)]; [bar(im, (.45, y), (.45, y + .3), .13, (232, 88, 78), k) for y in (1.0, 1.7)]; q = ImageDraw.Draw(im); q.arc((.42 * k, .08 * k, .82 * k, .6 * k), 180, 60, fill=INK, width=int(.15 * k)); q.arc((.44 * k, .1 * k, .8 * k, .58 * k), 184, 56, fill=GOLD, width=int(.1 * k)); poly(im, [(.36, .55), (.54, .55), (.45, .02)], GOLD, k)
+def _boots(im, k, spots):
+    P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee", "battle", "gl-bootcrab.webp"); crab = Image.open(P).convert("RGBA"); arr = np.asarray(crab).astype(np.float32); dyed = {}
+    for x, foot, h, hue, flip in spots:
+        if hue not in dyed: a = arr.copy(); a[..., :3] = a[..., :3] if hue is None else cityart._hue(a[..., :3], hue); dyed[hue] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+        q = dyed[hue].resize((int(crab.width * h * k / crab.height), int(h * k)), Image.LANCZOS); im.alpha_composite(q.transpose(Image.FLIP_LEFT_RIGHT) if flip else q, (int(x * k), int((foot - h) * k)))
+HUES = (150, 60, 220, 300, 100, 190, 260)
+@thing(17.2, 2.95)
+def march(im, d, k, _="1"):  # (bare at the left, because the view trails behind him) boot, boot, boot, boot: four rows of them, very nearly in step
+    _boots(im, k, [(5.05, 2.3, 1.15, None, False)] + [(6.3 + i * 1.0 + (j % 2) * .5, 1.35 + j * .5 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
+@thing(4.6, 2.3)
+def party(im, d, k, n="1"):  # a knot of dancers, facing every way
+    n = int(n); _boots(im, k, [(.05 + i * .85 + (j % 2) * .4, 1.4 + j * .8 - .14 * ((i + j + n) % 3), .86 + .06 * ((i + n) % 4), HUES[(i * 3 + j + n) % 7], (i + j + n) % 2) for j in range(2) for i in range(5)][:9])
+def _panel(im, k, n, w):  # the inside wall of a ship: upright boards, a rail and a skirting board
+    c, r = ((206, 150, 96), (150, 96, 58)) if n == "1" else ((190, 66, 84), GOLD); [box(im, i * .5 + .01, .15, (i + 1) * .5 - .01, 2.8, tuple(int(v * (1 - .06 * (i % 2))) for v in c), k, .02, .8, 1.12) for i in range(2 * w)]; box(im, 0, 0, w, .26, r, k, .03); box(im, 0, 1.85, w, 2.02, r, k, .02); box(im, 0, 2.7, w, 3, r, k, .03)
+@thing(2, 3)
+def panel(im, d, k, n="1"): _panel(im, k, n, 2)
+@thing(1, 3)
+def panelhalf(im, d, k, n="1"): _panel(im, k, n, 1)
+@thing(24, 2.4)
+def hullshadow(im, d, k, _="1"): g = Image.new("RGBA", im.size, (10, 50, 80, 0)); ImageDraw.Draw(g).ellipse((1 * k, .3 * k, 23 * k, 2.1 * k), fill=(10, 50, 80, 120)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .25)))
+@thing(6, 3)
+def ripples(im, d, k, n="1"):  # sunlight on a sea a long way down
+    r = np.random.default_rng(int(n)); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g)
+    for i in range(9): x, y, w = r.uniform(.2, 4.6), r.uniform(.3, 2.7), r.uniform(.5, 1.2); q.line([((x + w * t) * k, (y + .09 * math.sin(t * 9)) * k) for t in np.linspace(0, 1, 14)], fill=(236, 252, 255, 170), width=int(.05 * k), joint="curve")
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(2)))
+@thing(8, 5)
+def isle(im, d, k, _="1"):  # the beach, no bigger than a biscuit, and forty dots on it, all in rows
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g); q.ellipse((.2 * k, .5 * k, 7.8 * k, 4.6 * k), fill=(140, 226, 226, 200)); q.ellipse((.8 * k, .9 * k, 7.2 * k, 4.1 * k), fill=(252, 236, 200, 255)); [q.ellipse(((x - .32) * k, (y - .3) * k, (x + .32) * k, (y + .3) * k), fill=(84, 164, 92, 255)) for x, y in ((1.8, 1.8), (5.9, 1.7), (6.2, 3.1))]
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(5))); q = ImageDraw.Draw(im); [q.ellipse(((2.6 + i * .3 - .06) * k, (2.0 + j * .32 - .06) * k, (2.6 + i * .3 + .06) * k, (2.0 + j * .32 + .06) * k), fill=(206, 86, 66)) for i in range(10) for j in range(4)]
 @thing(8, 5)
 def rug(im, d, k, col="3f6fb0"):
     c = rgbof(col); q = ImageDraw.Draw(im)
@@ -125,11 +156,56 @@ def _house(im, k, w): box(im, .05, 1.0, w - .05, 2.75, (240, 226, 196), k, .04, 
 def deckhouse(im, d, k, _="1"): _house(im, k, 5.8)
 @thing(9.7, 2.8)
 def deckhouselong(im, d, k, _="1"): _house(im, k, 9.7)
-@thing(9, 9)
+@thing(19.2, 2.8)
+def deckhousewide(im, d, k, _="1"): _house(im, k, 19.2)
+@thing(3.2, 1.9)
+def hammock(im, d, k, _="1"):  # a stripy sock between two posts
+    for x in (.15, 3.05): bar(im, (x, 1.85), (x, .35), .14, WOOD, k)
+    rope(im, [(.15, .5), (.6, .8)], k, .05); rope(im, [(3.05, .5), (2.6, .8)], k, .05); P = lambda y0, dip: [(x, y0 + dip * math.sin((x - .6) / 2 * math.pi)) for x in np.linspace(.6, 2.6, 11)]; top, low = P(.8, .3), P(.85, .75)
+    for i in range(10): poly(im, [top[i], top[i + 1], low[i + 1], low[i]], (232, 88, 78) if i % 2 else (252, 246, 230), k, .85, 1.1, 2)
+@thing(1.6, 1.2)
+def gullnest(im, d, k, _="1"):
+    disc(im, .8, .72, .7, (176, 132, 82), k, .4); disc(im, .8, .62, .5, (112, 78, 50), k, .24); disc(im, .8, .46, .3, (206, 226, 214), k, .38, .8, 1.15); [disc(im, .8 + a, .46 + b, .035, (128, 112, 96), k) for a, b in ((-.12, -.1), (.1, -.18), (.14, .05), (-.05, .08), (-.17, .1))]
+    r = np.random.default_rng(4); [bar(im, (.8 + math.cos(a) * .62, .74 + math.sin(a) * .33), (.8 + math.cos(a + .5) * .7, .78 + math.sin(a + .5) * .38), .06, (206, 164, 104), k) for a in r.uniform(0, 3.14, 12)]
+@thing(1.9, 3.4)
+def doorway(im, d, k, n="1"):  # a golden door standing open, with the ballroom's lamps behind it
+    f = lambda m, a: (m.pieslice((a * k, a * k, (1.9 - a) * k, (1.9 - a) * k), 180, 360, fill=255), m.rectangle((a * k, .94 * k, (1.9 - a) * k, 3.34 * k), fill=255)); shade(im, (0, 0, 1.9 * k, 3.4 * k), GOLD, lambda m: f(m, .03), .75, 1.2, 5); shade(im, (0, 0, 1.9 * k, 3.4 * k), (168, 52, 72) if n == "1" else (96, 158, 78), lambda m: f(m, .28), .7, 1.3, 4)
+    glow(im, .95, 1.9, .75, (255, 224, 130), k, 170); disc(im, .95, .18, .13, (150, 214, 232), k)
+@thing(1.9, 2.6)
+def porthole(im, d, k, _="1"):  # a round window standing open, with a rope tied to it
+    disc(im, .95, .95, .9, BRASS, k); disc(im, .95, .95, .68, (120, 206, 232), k, None, .85, 1.3); [disc(im, .95 + .79 * math.cos(a), .95 + .79 * math.sin(a), .06, (150, 104, 48), k) for a in np.arange(0, 6.28, .785)]; q = ImageDraw.Draw(im); q.pieslice((.3 * k, .3 * k, 1.6 * k, 1.6 * k), 20, 160, fill=(250, 236, 200)); q = ImageDraw.Draw(im); [(q.ellipse(((.95 - r) * k, (2.2 - r * .42) * k, (.95 + r) * k, (2.2 + r * .42) * k), outline=INK, width=int(.15 * k)), q.ellipse(((.95 - r + .025) * k, (2.2 - r * .42 + .025) * k, (.95 + r - .025) * k, (2.2 + r * .42 - .025) * k), outline=(222, 188, 130), width=int(.1 * k))) for r in (.62, .46, .3)]
+def _beam(n, up): return lambda im, d, k, _="1": [box(im, *((.02, i - .05, .44, i + 1.05) if up else (i - .05, .02, i + 1.05, .44)), (150, 96, 58), k, .01, .75, 1.15) for i in range(n)]
+for _n in (2, 4, 5, 12): cityart.MADE[f"beamh{_n}"] = (_n, .46, _beam(_n, False))  # one long beam, along the edge of a pool
+for _n in (2, 4, 7, 9, 14): cityart.MADE[f"beamv{_n}"] = (.46, _n, _beam(_n, True))
+@thing(3, 3.4)
+def ziprope(im, d, k, _="1"):  # a post, and a rope going away down to the beach
+    P = [(2.62 - 2.5 * t, .5 + 2.7 * t + .35 * math.sin(t * math.pi)) for t in np.linspace(0, 1, 16)]; rope(im, P, k, .1); a = np.asarray(im).astype(np.float32).copy(); a[..., 3] *= np.clip((np.arange(a.shape[1]) / k - .1) / .9, 0, 1)[None, :]; im.paste(Image.fromarray(a.astype(np.uint8), "RGBA")); bar(im, (2.7, 1.35), (2.7, .2), .2, WOOD, k); disc(im, 2.7, .22, .15, GOLD, k); disc(im, 2.3, .82, .12, (206, 82, 66), k)
+@thing(2.6, 2.6)
+def tingull(im, d, k, _="1"):  # a gull the size of a pony, in a biscuit tin
+    [bar(im, (x, 2.5), (x, 2.05), .1, (240, 160, 110), k) for x in (1.3, 1.65)]; poly(im, [(1.9, 1.3), (2.55, 1.05), (2.45, 1.4), (1.95, 1.75)], (60, 64, 74), k); disc(im, 1.45, 1.55, .82, (250, 250, 248), k, .62, .82, 1.04); disc(im, 1.68, 1.5, .58, (176, 186, 198), k, .4); disc(im, .8, .95, .42, (250, 250, 248), k, .44, .85, 1.04)
+    poly(im, [(.5, .95), (.02, 1.08), (.5, 1.2)], (246, 190, 60), k); disc(im, .68, .92, .075, (40, 34, 40), k); bar(im, (.54, .78), (.82, .84), .05, (60, 50, 54), k); poly(im, [(.34, .12), (1.24, .12), (1.28, .72), (.3, .72)], (206, 82, 66), k); poly(im, [(.3, .36), (1.27, .36), (1.27, .54), (.3, .54)], CREAM, k, .9, 1.05, 2); disc(im, .79, .14, .46, (222, 226, 234), k, .1)
+@thing(3.4, 1.7)
+def lifeboat(im, d, k, _="1"):  # a little rowing boat on its chocks, with a blanket folded in it
+    [poly(im, [(x, 1.25), (x + .5, 1.25), (x + .6, 1.65), (x - .1, 1.65)], DARK, k) for x in (.75, 2.1)]; disc(im, 1.7, .62, 1.55, (120, 78, 50), k, .36); poly(im, [(1.1, .42), (2.2, .42), (2.3, .82), (1.0, .82)], (92, 144, 190), k, .9, 1.1, 3); poly(im, [(1.05, .6), (2.25, .6), (2.27, .7), (1.03, .7)], (250, 240, 220), k, .95, 1.05, 1)
+    L = [(1.7 - 1.62 * math.cos(t), .62 + .34 * math.sin(t)) for t in np.linspace(0, math.pi, 17)]; poly(im, L + [(2.9, 1.2), (2.3, 1.42), (1.1, 1.42), (.5, 1.2)], (250, 244, 228), k, .72, 1.05); rope(im, [(x, y + .1) for x, y in L], k, .12, (206, 82, 66))
+@thing(1.2, 1.5)
+def worldsign(im, d, k, _="1"): bar(im, (.6, 1.45), (.6, .8), .12, GOLD, k); box(im, .04, .06, 1.16, .9, CREAM, k, .06, .92, 1.04); disc(im, .6, .4, .22, (86, 164, 206), k); [poly(im, P, (122, 186, 92), k, .9, 1.1, 1) for P in ([(.46, .34), (.56, .26), (.62, .38), (.52, .46)], [(.62, .46), (.72, .4), (.74, .52), (.66, .56)])]; [bar(im, (.2, y), (1.0, y), .035, (120, 60, 60), k) for y in (.7, .78)]
+@thing(7, 1.3)
+def lamps(im, d, k, _="1"):  # a string of little glass lamps, all lit
+    dip = lambda x: .12 + .34 * abs(math.sin(x / 7 * math.pi * 2)); rope(im, [(x, dip(x)) for x in np.linspace(.05, 6.95, 40)], k, .045, GOLD)
+    for i in range(12): x = .6 + i * .527; y = dip(x) + .22; c = ((255, 214, 110), (255, 150, 130), (150, 214, 250), (190, 240, 150))[i % 4]; glow(im, x, y + .05, .36, c, k, 150); disc(im, x, y, .13, c, k, .16, .95, 1.1)
+@thing(1.4, 1.7)
+def emptypost(im, d, k, _="1"): bar(im, (.7, 1.65), (.7, .15), .16, WOOD, k); bar(im, (.35, .28), (1.05, .28), .12, WOOD, k); bar(im, (.7, .34), (.7, .48), .07, GOLD, k)
+@thing(1.4, 1.7)
+def handlepost(im, d, k, _="1"):  # the hatch handle, hung on its hook
+    bar(im, (.7, 1.65), (.7, .15), .16, WOOD, k); bar(im, (.35, .28), (1.05, .28), .12, WOOD, k); q = ImageDraw.Draw(im)
+    for w, c in ((.2, INK), (.13, GOLD)): o = (.2 - w) / 2; q.ellipse(((.34 + o) * k, (.34 + o) * k, (1.06 - o) * k, (1.06 - o) * k), outline=c, width=int(w * k))
+    bar(im, (.7, .98), (.7, 1.3), .16, BRASS, k); poly(im, [(.95, 1.0), (1.32, 1.08), (1.28, 1.34), (.91, 1.26)], CREAM, k, .92, 1.04, 2)
+@thing(9, 14)
 def mast(im, d, k, _="1"):
-    bar(im, (4.5, 8.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 8.65 * k, 5.4 * k, 8.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))
+    bar(im, (4.5, 13.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 13.65 * k, 5.4 * k, 13.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))
     for i in range(8): x0, x1 = .6 + i * w / 4, .6 + (i + 1) * w / 4; poly(im, [(x0, 1.1), (x1, 1.1), (x1, 1.75 + .12 * math.sin(i * 1.9)), (x0, 1.75 + .12 * math.sin((i - 1) * 1.9))], (232, 88, 78) if i % 2 else (252, 246, 230), k, .82, 1.1)
-    bar(im, (.3, 1.0), (8.7, 1.0), .24, WOOD, k); bar(im, (4.5, 1.2), (4.5, .3), .4, WOOD, k); disc(im, 4.5, .28, .22, GOLD, k); [rope(im, [(4.5 + s * 3.9, 1.1), (4.5 + s * .5, 8.4)], k, .04) for s in (-1, 1)]
+    bar(im, (.3, 1.0), (8.7, 1.0), .24, WOOD, k); bar(im, (4.5, 1.2), (4.5, .3), .4, WOOD, k); disc(im, 4.5, .28, .22, GOLD, k); [rope(im, [(4.5 + s * 3.9, 1.1), (4.5 + s * .5, 13.4)], k, .04) for s in (-1, 1)]
 def _fade(im, k, y0, y1): a = np.asarray(im).astype(np.float32).copy(); h = a.shape[0]; t = np.clip(1 - (np.arange(h) / k - y0) / (y1 - y0), 0, 1); a[..., 3] *= t[:, None]; im.paste(Image.fromarray(a.astype(np.uint8), "RGBA"))
 @thing(9, 8)
 def mastdown(im, d, k, n="1"):  # what holds a platform up: a thick edge, two braces, and the mast going down and down until the sea haze hides it
@@ -166,22 +242,22 @@ def orangetree(im, d, k, _="1"):
     bar(im, (1.3, 3.35), (1.3, 1.9), .28, (150, 104, 66), k); r = np.random.default_rng(6)
     for x, y, z in ((.75, 1.5, .62), (1.9, 1.5, .62), (1.3, .85, .72), (1.3, 1.65, .7)): disc(im, x, y, z, (72, 150, 74), k, z * .9)
     for i in range(16): a, q = r.uniform(0, 6.28), r.uniform(.1, .95); disc(im, 1.3 + math.cos(a) * q, 1.3 + math.sin(a) * q * .85, .13, (248, 152, 44), k)
-@thing(1.2, 1.1)
+@thing(1.4, 1.1)
 def wateringcan(im, d, k, _="1"): bar(im, (.75, .7), (1.12, .3), .11, (96, 164, 150), k); box(im, .2, .4, .8, 1.02, (112, 184, 168), k, .08); q = ImageDraw.Draw(im); q.arc((.05 * k, .1 * k, .7 * k, .75 * k), 150, 330, fill=INK, width=int(.09 * k)); disc(im, 1.12, .3, .1, (96, 164, 150), k)
 @thing(1.3, .9)
 def fallenoranges(im, d, k, _="1"): [disc(im, x, y, .12, c, k) for x, y, c in ((.3, .5, (248, 152, 44)), (.62, .66, (240, 130, 36)), (.95, .42, (250, 172, 66)))]; poly(im, [(.42, .3), (.6, .2), (.7, .32), (.52, .4)], (84, 160, 80), k, .8, 1.2, 2)
-@thing(1.5, 1.7)
-def globe(im, d, k, _="1"):  # the world in brass, in a ring
+@thing(1.5, 1.5)
+def globe(im, d, k, _="1"):  # the world, in a brass ring
     disc(im, .75, .75, .66, BRASS, k); disc(im, .75, .75, .55, (86, 164, 206), k); q = ImageDraw.Draw(im)
     for P in ([(.4, .5), (.6, .36), (.78, .48), (.7, .68), (.5, .72)], [(.82, .8), (1.0, .7), (1.12, .84), (1.0, 1.04), (.86, 1.0)], [(.5, .95), (.62, .88), (.68, 1.06), (.56, 1.14)]): q.polygon([(x * k, y * k) for x, y in P], fill=(122, 186, 92), outline=INK)
-    bar(im, (.12, 1.3), (1.38, .2), .05, GOLD, k); poly(im, [(.45, 1.4), (1.05, 1.4), (1.2, 1.66), (.3, 1.66)], DARK, k)
-@thing(18, 10.6)
+    bar(im, (.22, 1.2), (1.28, .3), .05, GOLD, k)
+@thing(18.4, 10.6)
 def globetrack(im, d, k, _="1"):  # a brass groove in the floor: right, down and back to the middle, on to the left, down, and right again into its hollow
     P = [(1.5, .9), (17.5, .9), (17.5, 4.9), (9.5, 4.9), (1.5, 4.9), (1.5, 8.9), (17.5, 8.9)]
     for w, c in ((.62, INK), (.5, GOLD), (.26, (112, 66, 44))): q = ImageDraw.Draw(im); q.line([(x * k, y * k) for x, y in P], fill=c, width=int(w * k), joint="curve")
     q = ImageDraw.Draw(im)
     for x, y, dx, dy in ((7, .9, 1, 0), (12, .9, 1, 0), (17.5, 3, 0, 1), (13.5, 4.9, -1, 0), (5, 4.9, -1, 0), (1.5, 7, 0, 1), (6, 8.9, 1, 0), (12, 8.9, 1, 0)): q.polygon([((x + dx * .5) * k, (y + dy * .5) * k), ((x - dx * .2 - dy * .32) * k, (y - dy * .2 + dx * .32) * k), ((x - dx * .2 + dy * .32) * k, (y - dy * .2 - dx * .32) * k)], fill=(252, 226, 130), outline=INK)
-    disc(im, 9.5, 4.9, .5, GOLD, k); disc(im, 9.5, 4.9, .34, (112, 66, 44), k); q.ellipse((16.7 * k, 8.1 * k, 17.98 * k, 9.7 * k), fill=(84, 46, 38), outline=GOLD, width=int(.12 * k))
+    disc(im, 9.5, 4.9, .5, GOLD, k); disc(im, 9.5, 4.9, .34, (112, 66, 44), k); q.ellipse((16.78 * k, 7.95 * k, 18.22 * k, 9.5 * k), fill=(84, 46, 38), outline=GOLD, width=int(.12 * k))
 @thing(2.6, 3.4)
 def glasswindow(im, d, k, col="e8584e"):  # coloured glass, with the sun behind it
     c = rgbof(col); shade(im, (0, 0, 2.6 * k, 3.4 * k), GOLD, lambda m: (m.pieslice((.1 * k, .1 * k, 2.5 * k, 2.6 * k), 180, 360, fill=255), m.rectangle((.1 * k, 1.35 * k, 2.5 * k, 3.3 * k), fill=255)), .8, 1.15); q = ImageDraw.Draw(im); r = np.random.default_rng(sum(c)); pal = [c, (252, 240, 196), tuple(min(255, int(v * .6 + 100)) for v in c), (250, 206, 96), (150, 214, 232)]
@@ -189,6 +265,19 @@ def glasswindow(im, d, k, col="e8584e"):  # coloured glass, with the sun behind 
     for i in range(6):
         for j in range(8): x, y = .3 + i * .35, .3 + j * .37; L.polygon([((x + .17) * k, y * k), ((x + .34) * k, (y + .18) * k), ((x + .17) * k, (y + .35) * k), (x * k, (y + .18) * k)], fill=pal[int(r.integers(5))] + (255,)); L.polygon([((x + .36) * k, (y + .2) * k), ((x + .5) * k, (y + .36) * k), ((x + .36) * k, (y + .52) * k), ((x + .2) * k, (y + .36) * k)], fill=pal[int(r.integers(5))] + (255,))
     im.paste(lay, (0, 0), m)
+@thing(2.2, 5)
+def rafttied(im, d, k, n="1"):  # hatch covers, lying along the bank with a rope round them
+    [box(im, i * .44, .05, (i + 1) * .44 - .02, 4.6, tuple(int(c * (1 - .07 * (i % 2))) for c in (206, 150, 92)), k, .03, .85, 1.12) for i in range(5)]; [rope(im, [(0, y), (2.2, y + .06)], k, .1) for y in (.6, 4.0)]
+    if n == "1": rope(im, [(1.9, 4.0), (2.05, 4.5), (1.7, 4.95)], k, .1, (226, 96, 74))
+@thing(3.6, 2)
+def farship(im, d, k, _="1"):  # the Countess from a long way off, hazy
+    q = made("hull"); q = q.resize((int(3.4 * k), int(q.height * 3.4 * k / q.width)), Image.LANCZOS); a = np.asarray(q).astype(np.float32).copy(); a[..., :3] = a[..., :3] * .62 + np.array([120, 196, 216]) * .38; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((.1 * k, 1.35 * k, 3.5 * k, 1.8 * k), fill=(230, 250, 252, 120)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .08))); im.alpha_composite(Image.fromarray(a.astype(np.uint8), "RGBA"), (int(.1 * k), int(.12 * k)))
+@thing(1.4, 1.6)
+def tinysign(im, d, k, _="1"): bar(im, (.7, 1.55), (.7, .8), .12, WOOD, k); box(im, .1, .1, 1.3, .95, CREAM, k, .05); poly(im, [(.35, .55), (.95, .55), (.85, .75), (.45, .75)], (206, 82, 66), k, .9, 1.1, 2); poly(im, [(.62, .2), (.62, .5), (.86, .5)], (64, 146, 208), k, .9, 1.1, 2); [disc(im, .25 + i * .15, .85, .025, INK, k) for i in range(7)]
+@thing(1, .46)
+def trimh(im, d, k, n="1"): box(im, -.05, .02, 1.05, .44, ((150, 96, 58), GOLD)[n == "2"], k, .01, .75, 1.15)
+@thing(.46, 1)
+def trimv(im, d, k, n="1"): box(im, .02, -.05, .44, 1.05, ((150, 96, 58), GOLD)[n == "2"], k, .01, .75, 1.15)
 @thing(4, 5)
 def glasslight(im, d, k, col="e8584e"):  # its colours, lying on the floor
     c = rgbof(col); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g)
@@ -201,7 +290,7 @@ def goldtable(im, d, k, _="1"): poly(im, [(.2, .7), (2.2, .7), (2.35, 1.8), (.05
 def piano(im, d, k, _="1"): box(im, .1, .2, 3.3, 1.5, (92, 44, 52), k, .08); box(im, .05, 1.4, 3.35, 1.85, (112, 54, 62), k); box(im, .3, 1.5, 3.1, 1.74, (250, 246, 236), k, .02, .95, 1.03); q = ImageDraw.Draw(im); [q.rectangle((x * k, 1.5 * k, (x + .09) * k, 1.65 * k), fill=(40, 30, 34)) for x in np.arange(.4, 3.0, .2)]; [bar(im, (x, 2.55), (x, 1.85), .16, (92, 44, 52), k) for x in (.3, 3.1)]; [disc(im, x, 2.25, .14, GOLD, k, .08) for x in (.9, 1.4, 1.9, 2.4)]
 @thing(5, 3)
 def chandelier(im, d, k, _="1"):
-    rope(im, [(2.5, 0), (2.5, .8)], k, .06, GOLD); q = ImageDraw.Draw(im); q.arc((.3 * k, -.6 * k, 4.7 * k, 2.1 * k), 0, 180, fill=INK, width=int(.17 * k)); q.arc((.33 * k, -.57 * k, 4.67 * k, 2.07 * k), 0, 180, fill=GOLD, width=int(.11 * k))
+    rope(im, [(2.5, 0), (2.5, 2.05)], k, .06, GOLD); [rope(im, [(2.5, .15), (x, 1.05)], k, .045, GOLD) for x in (.45, 4.55)]; q = ImageDraw.Draw(im); q.arc((.3 * k, -.6 * k, 4.7 * k, 2.1 * k), 0, 180, fill=INK, width=int(.17 * k)); q.arc((.33 * k, -.57 * k, 4.67 * k, 2.07 * k), 0, 180, fill=GOLD, width=int(.11 * k))
     for i in range(7): x = .5 + i * .667; y = .75 + 1.3 * math.sqrt(max(0, 1 - ((x - 2.5) / 2.2) ** 2)); glow(im, x, y - .3, .32, (255, 226, 140), k); disc(im, x, y - .28, .11, (255, 244, 196), k, .16, .95, 1.05); disc(im, x, y + .25, .1, (178, 226, 244), k, .2)
 @thing(.9, 4.4)
 def golddoor(im, d, k, _="1"): box(im, .08, .1, .82, 4.3, GOLD, k, .1); [box(im, .2, y, .7, y + .8, (206, 150, 58), k, .05) for y in (.4, 1.45, 2.5, 3.4 - .02)]; disc(im, .45, 2.35, .12, (150, 214, 232), k)
@@ -222,9 +311,10 @@ def critters():
     top = 268 - int(crab.height * .62); im.alpha_composite(crab, (92, top)); m = np.asarray(im).copy(); m[290:, :, 3] = 0; im = Image.fromarray(m, "RGBA"); im.alpha_composite(boot)  # he looks out over the top
     claw = crab.crop((0, int(crab.height * .5), int(w * .44), crab.height)); im.alpha_composite(claw, (92, top + int(crab.height * .5))); im = im.crop(im.getchannel("A").getbbox())
     out = {"gl-bootcrab": (im, "gl-reef-crab"), "gl-bossparrot": (dye(op("mistwing"), 165, 1.5, 1.05), "mistwing"), "gl-coralnewt": (dye(op("gl-tide-newt"), 150, 1.1, 1.12), "gl-tide-newt"), "gl-captaincrab": (Image.open(f"{P}/gl-captaincrab.webp").convert("RGBA"), None)}
+    out["gl-tingull"] = (made("tingull").resize((520, 520), Image.LANCZOS), None)
     for n, (q, like) in out.items():
         if os.path.exists(f"{P}/{n}.webp"): q = Image.open(f"{P}/{n}.webp").convert("RGBA")
-        q.save(f"{B}/{n}.webp", quality=88, method=4); idx[n] = {**(idx[like] if like else dict(rig="beast", h=80, left=True)), "file": n + ".webp"}
+        q.save(f"{B}/{n}.webp", quality=88, method=4); idx[n] = dict(file=n + ".webp", rig="beast", h={"gl-captaincrab": 80, "gl-tingull": 60, "gl-bossparrot": 28}.get(n, 26), left=True)
     json.dump(idx, open(f"{B}/index.json", "w"), indent=1)
 
 
