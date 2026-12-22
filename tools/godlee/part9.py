@@ -22,7 +22,7 @@ def add(G):
         "g95": "Into the grey keep (east).",
         "g99": "",
     })
-    goals.update({"g90": {GL: [10, 8]}, "g91": {HD: [13, 4]}, "g93": {GL: [20, 8]}, "g95": {GL: [30, 11]}})
+    goals.update({"g90": {GL: [10, 8]}, "g91": {GL: [10, 7], HD: [14, 4]}, "g93": {GL: [20, 8]}, "g95": {GL: [30, 11]}})
 
     # ---------------- the grey land ----------------
     S["toGloam"] = [

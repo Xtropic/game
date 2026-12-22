@@ -478,7 +478,6 @@ def add(G):
         toast("Lee can become Spark: a chosen form, stronger and steady."),
         n("Across the fire, Kade sits with his knees up and his face hidden."),
         say(LEE, "Kade. We'll find Pip. I promise. We'll get her back."),
-        n("Kade looks up. He doesn't quite look at Lee. He looks at the sand."),
         say("kade", "She's... she's all right. She's with our aunt. She ran to our aunt's. She does that."),
         say(LEE, "Oh! Oh, thank goodness. That's brilliant."),
         say("kade", "Yeah. Brilliant."),
