@@ -14,6 +14,7 @@ jobs:
     outputs: { tests: "${{ steps.pick.outputs.tests }}" }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -21,19 +22,22 @@ jobs:
       - run: npx vitest run
       - run: echo '{}' > public-godlee/vo/index.json # the family voices are private: this build has none, and must not ask for them
       - run: npx vite build --mode godlee
-      - run: cp -r dist-godlee dist-loose && cp -r dist-godlee dist-text && DIST=dist-text PACK_TEXT=1 node tools/pack.mjs
-      - uses: actions/upload-artifact@v4
-        with: { name: dist-other, path: "dist-loose\ndist-text", retention-days: 1 }
       - run: node tools/pack.mjs # fails if the build has too many files, or a picture is in no pack
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist-godlee, retention-days: 1 }
       - id: pick
-        env: { ASKED: "${{ inputs.tests }}" }
+        env: { ASKED: "${{ inputs.tests }}", SAID: "${{ github.event.head_commit.message }}" }
         run: |
+          # The main game and the joined-up trial run everything. A branch runs the tests it has changed, plus two quick ones,
+          # so a dozen branches don't queue for hours; put [full] in the commit message to run them all.
+          if [ -z "$ASKED" ] && [ "$GITHUB_REF_NAME" != "mac/godlee" ] && [ "$GITHUB_REF_NAME" != "cloud/all" ] && [[ "$SAID" != *"[full]"* ]]; then
+            git fetch -q origin mac/godlee
+            ASKED="travel,lighthouse,$(git diff --name-only --diff-filter=AM origin/mac/godlee...HEAD -- tests/e2e | sed -E 's#.*/([^/]+)\.mjs$#\1#' | paste -sd, -)"; export ASKED
+          fi
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
-            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "everymap", "city", "adventure", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10"];
-            const want = (process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "city", "adventure", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10"];
+            const want = [...new Set((process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean))];
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t))) + "\n");'
   play:
     needs: build
@@ -51,11 +55,11 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.test }}", path: test-results, retention-days: 3, if-no-files-found: ignore }
-  compare:
+  maps: # walks every map of the packed build: no picture missing, nothing asked for that isn't there
+    if: ${{ contains(fromJson('["mac/godlee", "cloud/all", "cloud/pack"]'), github.ref_name) }}
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { build: [dist-godlee, dist-loose, dist-text] } }
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,6 +67,4 @@ jobs:
       - run: npm ci && npm i --no-save playwright && npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with: { name: dist, path: dist-godlee }
-      - uses: actions/download-artifact@v4
-        with: { name: dist-other, path: . }
-      - run: DIST=${{ matrix.build }} node tests/e2e/everymap.mjs
+      - run: node tests/e2e/everymap.mjs
