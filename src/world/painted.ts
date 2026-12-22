@@ -32,7 +32,7 @@ interface RigInfo { w: number; h: number; crotch: number; knee: number; split: n
 
 /** The painted cast, shared by every place: look id -> painting (in people/), height in tiles; a dog walks on
  *  leg pairs, a still figure (the pram) doesn't walk. */
-interface PeopleDef { dir: string; rig: string; figs: Record<string, { file: string; h: number; dog?: boolean; still?: boolean }>; }
+interface PeopleDef { dir: string; rig: string; figs: Record<string, { file: string; /** a piece of a sheet of people (x, y, w, h); its legs are in the rig under its own name */ r?: [number, number, number, number]; h: number; dog?: boolean; still?: boolean }>; }
 let PEOPLE: PeopleDef = { dir: "people/", rig: "rig.json", figs: {} };
 let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
@@ -310,8 +310,9 @@ export class PaintedPlace {
 
   /** A painted figure for this look, or null (then the pixel sprite stays). */
   figure(look: string): Fig | null {
-    const f = PEOPLE.figs[look], tex = f && this.figTex[f.file]; if (!f || !tex) return null;
-    const rig = f.still ? undefined : this.rig[f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
+    const f = PEOPLE.figs[look], sheet = f && this.figTex[f.file]; if (!f || !sheet) return null;
+    const tex = f.r ? new Texture({ source: sheet.source, frame: new Rectangle(...f.r) }) : sheet;
+    const rig = f.still ? undefined : this.rig[f.r ? look : f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
     const px = f.h * 16, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
     const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set(px / (f.dog ? 40 : 90), px / (f.dog ? 90 : 180)); sh.alpha = 0.8;
     body.scale.set(scale); view.addChild(sh, body);

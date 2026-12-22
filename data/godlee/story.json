@@ -9974,7 +9974,7 @@
   {
    "id": "cloudspire-teakeep",
    "map": "gl-in-cloudspire-teahouse",
-   "x": 6,
+   "x": 5,
    "y": 2,
    "look": "cs-woman4",
    "talk": [
@@ -10266,7 +10266,7 @@
   {
    "id": "cloudspire-hatboy",
    "map": "gl-in-cloudspire-hats",
-   "x": 5,
+   "x": 4,
    "y": 2,
    "look": "cs-kid1",
    "talk": [
@@ -10386,7 +10386,7 @@
    "id": "cloudspire-cook",
    "map": "gl-in-cloudspire-dumplings",
    "x": 5,
-   "y": 2,
+   "y": 3,
    "look": "cs-smith",
    "talk": [
     {
@@ -11287,7 +11287,7 @@
   {
    "id": "cloudspire-singer",
    "map": "gl-in-cloudspire-looms",
-   "x": 8,
+   "x": 5,
    "y": 6,
    "look": "cs-girl2",
    "talk": [
@@ -11353,8 +11353,8 @@
   {
    "id": "cloudspire-toys",
    "map": "gl-in-cloudspire-toys",
-   "x": 4,
-   "y": 2,
+   "x": 2,
+   "y": 4,
    "look": "cs-elder",
    "talk": [
     {
@@ -12173,8 +12173,8 @@
   {
    "id": "cloudspire-sand",
    "map": "gl-in-cloudspire-greathall",
-   "x": 5,
-   "y": 4,
+   "x": 3,
+   "y": 5,
    "look": "cs-monk2",
    "talk": [
     {
@@ -12300,7 +12300,7 @@
   {
    "id": "cloudspire-cookm",
    "map": "gl-in-cloudspire-kitchen",
-   "x": 3,
+   "x": 5,
    "y": 2,
    "look": "cs-man2",
    "talk": [
@@ -13251,7 +13251,7 @@
   {
    "id": "cloudspire-tinker",
    "map": "gl-in-cloudspire-tinker",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "cs-woman3",
    "talk": [
@@ -14385,7 +14385,7 @@
    "id": "q-csbell-1-find",
    "map": "gl-in-cloudspire-bell",
    "x": 3,
-   "y": 2,
+   "y": 3,
    "look": "glint",
    "talk": [
     {
@@ -14432,7 +14432,7 @@
    "id": "q-csbell-3-find",
    "map": "gl-in-cloudspire-bell",
    "x": 3,
-   "y": 2,
+   "y": 3,
    "look": "glint",
    "talk": [
     {

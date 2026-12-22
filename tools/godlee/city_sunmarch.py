@@ -1,7 +1,9 @@
 """Sunmarch, the desert caravan city (Part 6, g60 on): the Grand Bazaar, the Lanes of the Wind Towers, the Observatory Quarter
 and the Caravan Gate, in a ring round the old square and the Garden of Four Streams. Drawn and wired by cities.py; its
 buildings, camels, palms and carpets are painted here too, in art()."""
-import math
+import json, math, os
+
+MAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "maps")
 
 SM, GD = "gl-sunmarch", "gl-garden"
 BZ, LN, OB, CG = "gl-sm-bazaar", "gl-sm-lanes", "gl-sm-stars", "gl-sm-gate"
@@ -427,9 +429,6 @@ def art(A):
         for i in range(15): [q.polygon([((.36 + i * .234) * k, (y - .055) * k), ((.42 + i * .234) * k, y * k), ((.36 + i * .234) * k, (y + .055) * k), ((.30 + i * .234) * k, y * k)], fill=pale) for y in (.295, 2.305)]
         for sx, sy, cc in ((1.02, .72, c2), (.84, .58, pale), (.64, .44, c3), (.36, .26, pale), (.18, .13, c2)): q.polygon([((2 + math.cos(a * math.pi / 8) * sx * (1 if a % 2 == 0 else .80)) * k, (1.3 + math.sin(a * math.pi / 8) * sy * (1 if a % 2 == 0 else .80)) * k) for a in range(16)], fill=cc)
         for x, y in ((.86, .72), (3.14, .72), (.86, 1.88), (3.14, 1.88)): q.ellipse(((x - .13) * k, (y - .13) * k, (x + .13) * k, (y + .13) * k), fill=c3, outline=pale, width=8)
-    for w_ in range(5, 10):  # warm lamplight over a room's stone floor
-        for h_ in range(4, 9): A.MADE[f"sm-warm{w_}x{h_}"] = (w_, h_, lambda im, d, k, _=None: d.rectangle((0, 0, *im.size), fill=(244, 170, 92, 78)))
-
     def tent(c1, c2):
         def fn(im, d, k, _="1"):
             shade(im, (0, .3 * k, 4.6 * k, 3.3 * k), (236, 218, 180), lambda m: m.polygon([(.35 * k, 1.5 * k), (4.25 * k, 1.5 * k), (4.45 * k, 3.2 * k), (.15 * k, 3.2 * k)], fill=255), .7, 1.05); q = ImageDraw.Draw(im); n = 14
@@ -504,7 +503,7 @@ def build(C):
     C.charm("gl-camelbell", slot="charm", name="Camel bell", mods={"nerve": 1, "presence": 1}, note="Clonk. Clonk. So a caravan can find its own tail in the dark.")
     C.charm("gl-bluetile", slot="charm", name="Turquoise tile", mods={"heart": 2}, note="Glaze is a thin skin of glass, melted on in a kiln. The blue comes from copper.")
     C.charm("gl-paperbird", slot="charm", name="Folded paper bird", mods={"finesse": 2}, note="Made from an old shirt. No, really: the best paper starts as rags.")
-    bazaar(C); lanes(C); stars(C); gate(C); ways(C); quests(C)
+    bazaar(C); lanes(C); stars(C); gate(C); ways(C); quests(C); furnish(C)
 
 
 def wet(C, who, yes, no):
@@ -890,15 +889,15 @@ ROOMART = {
     "teahouse": [("rug:3", 2.6, 4.4, 2.8), ("seat:1", .1, 2, 2.4), ("seat:0", 5.5, 2, 2.4), ("seat:5", .1, 4, 2.4), ("seat:3", 5.5, 4, 2.4)], "potter": [("rug:4", 1.7, 4.7, 3.6), ("jars", .9, 2, 2.2), ("jars", 0, 4, 1.4), ("jars", 5.6, 4, 1.4)],
     "bread": [("rug:2", 1.2, 4.8, 3.6)], "scales": [("rug:0", .7, 4.7, 3.6), ("copper", 1.2, 2, 2.6)], "coppers": [("rug:5", 1.5, 4.8, 4), ("copper", 1.7, 2, 2.6), ("copper", 5.4, 2, 1.6)],
     "cats": [("rug:3", 1.2, 4.7, 3.6), ("cat:6a6058", .1, -.1, .85), ("cat:e8dcc8", 5.1, -.1, .85), ("cat:d8a070", 1.05, 1.75, .9), ("cat:b0785a", 4.05, 1.8, .9)], "badgir": [("rug:1", 2.1, 4.7, 2.8), ("seat:6", -.1, 3, 2.2), ("seat:2", 4.9, 3, 2.2)],
-    "rose": [("rug:5", 1.3, 4.8, 3.6), ("jars", 0, 4, 1.3)], "granny": [("rug:0", 1.2, 4.8, 3.3), ("seat:3", .8, 2, 2.3)], "chess": [("rug:3", 1.9, 4.7, 2.2)], "poet": [("rug:5", .8, 4.6, 3.4)], "bath": [("pool", 1.55, 2.1, 3.9)], "music": [("rug:2", 1.1, 4.6, 3.8)],
+    "rose": [("rug:5", 1.3, 4.8, 3.6), ("jars", 0, 4, 1.3)], "granny": [("rug:0", 1.2, 4.8, 3.3), ("seat:3", .8, 2, 2.3)], "chess": [("rug:3", 1.9, 4.7, 2.2)], "poet": [("rug:5", .8, 4.6, 3.4)], "bath": [("pool", 1.55, 2, 3.9)], "music": [("rug:2", 1.1, 4.6, 3.8)],
     "observatory": [("rug:1", 2.3, 6.6, 4.4), ("rings", 1.7, 2, 1.6), ("rings", 5.7, 2, 1.6)], "library": [("rug:0", 2.4, 5.7, 4.2)], "school": [], "paper": [("rug:4", 1.6, 4.8, 3.8), ("paper", .8, 2, 2.4)], "lens": [("rug:1", 1.1, 4.7, 3.4)],
     "inn": [("rug:6", 2.4, 5.8, 4.2)], "stables": [("camel-sit", 0, 2, 3), ("camel-dark", 5, 4, 3)], "vet": [("rug:3", 1.3, 4.8, 3.6)], "cistern": [("trough", 1.8, .1, 3.4), ("jars", 0, 2, 1.4), ("jars", 5.6, 2, 1.4)], "letters": [("rug:6", .8, 4.6, 3.4)],
 }
-def rooms():
-    import json, os
+def furnish(C):
+    """Dresses the rooms: a warm floor, rugs laid flat, and the rest standing on the solid tiles of each room's plan."""
     for r, things in ROOMART.items():
-        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "maps", f"gl-in-sunmarch-{r}.json")
-        if not os.path.exists(p): continue  # before the first run of part1.py
-        d = json.load(open(p)); w, h = len(d["rows"][0]) - 2, len(d["rows"]) - 2
-        yield dict(mid=f"gl-in-sunmarch-{r}", ways=[], things=[(f"made/sm-warm{w}x{h}", 1, h + 1, w)] + [(p if p.startswith("made/") else "made/sm-" + p, x + 1, y + 2, w_) for p, x, y, w_ in things])
-JOIN += rooms()
+        mid, _ex, _h, region = C.rooms[r]; rows = json.load(open(os.path.join(MAPS, mid + ".json")))["rows"]; items, covered = [], []
+        for p, x, y, w in things:
+            items.append(dict(pic=p if p.startswith("made/") else "made/sm-" + p, x=x + 1, y=y + 1, w=w, dy=.1, **({"flat": True} if p.startswith("rug") else {})))
+            if not p.startswith(("rug", "cat")): covered += [[xx, yy] for yy in range(int(y) + 1, int(y) + 2) for xx in range(int(x + 1.3), int(x + w + .7) + 1) if xx < len(rows[0]) - 1 and rows[yy][xx] not in "_#"]
+        C.roomart[mid] = dict(region=region, px=96, grade={"cobble": ((224, 172, 116), .8, 1.12)}, covered=covered, items=items, inside=True)

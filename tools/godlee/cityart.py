@@ -304,6 +304,122 @@ def gatebeam(im, d, k, col="8a2f28"):  # the painted beam over a city gate
     q = ImageDraw.Draw(im); [q.ellipse(((.35 + i * .48) * k, .54 * k, (.6 + i * .48) * k, .78 * k), fill=FLAGS[i % 5], outline=(250, 226, 160), width=5) for i in range(12)]
 
 
+# ---- for rooms
+@thing(4, 3)
+def rug(im, d, k, col="a83a34"):  # a woven rug: lies flat
+    c = rgbof(col); pale = (238, 214, 160)
+    shade(im, (.1 * k, .1 * k, 3.9 * k, 2.9 * k), c, lambda m: m.rectangle((.2 * k, .2 * k, 3.8 * k, 2.8 * k), fill=255), .88, 1.08, 3); q = ImageDraw.Draw(im)
+    for x in np.arange(.24, 3.8, .11):
+        for y in (.06, 2.82): q.line((x * k, y * k, x * k, (y + .13) * k), fill=pale, width=7)
+    q.rectangle((.36 * k, .36 * k, 3.64 * k, 2.64 * k), outline=pale, width=12); q.rectangle((.5 * k, .5 * k, 3.5 * k, 2.5 * k), outline=tuple(int(v * .55) for v in c), width=16)
+    for i, r in enumerate((.82, .56, .3)): q.polygon([(2 * k, (1.5 - r) * k), ((2 + r * 1.35) * k, 1.5 * k), (2 * k, (1.5 + r) * k), ((2 - r * 1.35) * k, 1.5 * k)], fill=(pale, tuple(int(v * .55) for v in c), (66, 110, 150))[i])
+    for x in (.8, 3.2):
+        for y in (.8, 2.2): q.ellipse(((x - .14) * k, (y - .14) * k, (x + .14) * k, (y + .14) * k), fill=pale)
+
+
+@thing(3, 3.4)
+def bell(im, d, k, _="1"):  # a great bronze bell hung in a timber frame
+    wood = (138, 92, 54)
+    for x in (.12, 2.62): shade(im, (x * k - 8, .3 * k, (x + .3) * k, 3.35 * k), wood, lambda m: m.rectangle((x * k, .4 * k, (x + .24) * k, 3.3 * k), fill=255), .6, 1.2)
+    shade(im, (0, .1 * k, 3 * k, .6 * k), wood, lambda m: m.rounded_rectangle((.02 * k, .2 * k, 2.98 * k, .5 * k), 20, fill=255), .7, 1.25)
+    body = [(1.5 + sx * w, y) for sx, pts in ((-1, [(.34, .72), (.62, .86), (.74, 1.3), (.8, 2.1), (.98, 2.75)]), (1, [(.98, 2.75), (.8, 2.1), (.74, 1.3), (.62, .86), (.34, .72)])) for w, y in pts]
+    shade(im, (1.2 * k, .45 * k, 1.8 * k, .8 * k), (120, 84, 44), lambda m: m.ellipse((1.3 * k, .46 * k, 1.7 * k, .8 * k), fill=255))
+    shade(im, (.4 * k, .7 * k, 2.6 * k, 3 * k), (190, 134, 58), lambda m: (m.polygon([(x * k, y * k) for x, y in body], fill=255), m.ellipse((.52 * k, 2.58 * k, 2.48 * k, 2.96 * k), fill=255)), .42, 1.45, 6); q = ImageDraw.Draw(im)
+    q.ellipse((.66 * k, 2.68 * k, 2.34 * k, 2.92 * k), fill=(58, 36, 20))
+    for y, w in ((1.05, .68), (1.95, .79), (2.4, .88)): q.arc(((1.5 - w) * k, (y - .12) * k, (1.5 + w) * k, (y + .14) * k), 8, 172, fill=(112, 72, 28), width=11)
+    for i in range(5): x = 1.08 + i * .21; q.ellipse(((x - .06) * k, 1.48 * k, (x + .06) * k, 1.62 * k), fill=(236, 190, 96), outline=(112, 72, 28), width=4)
+    q.line((.95 * k, 1.0 * k, .84 * k, 2.2 * k), fill=(250, 220, 150), width=13)
+
+
+@thing(3, 2.4)
+def altar(im, d, k, _="1"):  # a painted table of butter lamps
+    shade(im, (0, 1.1 * k, 3 * k, 2.35 * k), (166, 52, 40), lambda m: m.rectangle((.1 * k, 1.2 * k, 2.9 * k, 2.28 * k), fill=255), .7, 1.15); q = ImageDraw.Draw(im)
+    for i in range(4): x = .3 + i * .64; q.rounded_rectangle((x * k, 1.5 * k, (x + .48) * k, 2.1 * k), 18, fill=(214, 164, 66), outline=INK, width=5); q.ellipse(((x + .12) * k, 1.62 * k, (x + .36) * k, 1.98 * k), fill=FLAGS[i])
+    shade(im, (0, 1.02 * k, 3 * k, 1.36 * k), (206, 158, 74), lambda m: m.rectangle((.02 * k, 1.1 * k, 2.98 * k, 1.28 * k), fill=255), .8, 1.2)
+    for i in range(7):
+        x = .32 + i * .39; g = Image.new("RGBA", im.size, (255, 200, 90, 0)); ImageDraw.Draw(g).ellipse(((x - .24) * k, .4 * k, (x + .24) * k, 1.0 * k), fill=(255, 200, 90, 80)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(12)))
+        shade(im, ((x - .16) * k, .85 * k, (x + .16) * k, 1.2 * k), (222, 172, 78), lambda m: m.pieslice(((x - .13) * k, .72 * k, (x + .13) * k, 1.12 * k), 0, 180, fill=255)); ImageDraw.Draw(im).polygon([(x * k, .6 * k), ((x + .055) * k, .84 * k), ((x - .055) * k, .84 * k)], fill=(255, 226, 120))
+
+
+@thing(3, 2)
+def scrolls(im, d, k, _="1"):  # shelves of cloth-wrapped books
+    shade(im, (0, 0, 3 * k, 2 * k), (124, 82, 50), lambda m: m.rectangle((.05 * k, .08 * k, 2.95 * k, 1.95 * k), fill=255), .7, 1.15); q = ImageDraw.Draw(im); r = np.random.default_rng(9)
+    for y in (.18, .76, 1.34):
+        q.rectangle((.16 * k, y * k, 2.84 * k, (y + .48) * k), fill=(58, 36, 24)); x = .2
+        while x < 2.6: w = r.uniform(.2, .34); c = ((206, 120, 44), (172, 52, 44), (224, 176, 72), (72, 104, 140))[int(r.integers(4))]; q.rounded_rectangle((x * k, (y + r.uniform(.06, .16)) * k, (x + w) * k, (y + .47) * k), 12, fill=c, outline=INK, width=4); q.rectangle(((x + w / 2 - .03) * k, (y + .24) * k, (x + w / 2 + .03) * k, (y + .4) * k), fill=(240, 226, 190)); x += w + .04
+
+
+@thing(3, 2)
+def stove(im, d, k, _="1"):  # a clay stove with steaming pots
+    shade(im, (0, .8 * k, 3 * k, 2 * k), (206, 176, 138), lambda m: m.rounded_rectangle((.06 * k, .92 * k, 2.94 * k, 1.92 * k), 40, fill=255), .7, 1.12); q = ImageDraw.Draw(im)
+    for x in (.45, 1.95): q.pieslice((x * k, 1.3 * k, (x + .6) * k, 2.3 * k), 180, 360, fill=(48, 26, 20)); q.polygon([((x + .16) * k, 1.8 * k), ((x + .3) * k, 1.42 * k), ((x + .45) * k, 1.8 * k)], fill=(250, 150, 50))
+    for x, c in ((.75, (108, 96, 92)), (2.25, (186, 116, 64))):
+        shade(im, ((x - .5) * k, .4 * k, (x + .5) * k, 1.1 * k), c, lambda m: m.rounded_rectangle(((x - .4) * k, .5 * k, (x + .4) * k, 1.02 * k), 40, fill=255)); shade(im, ((x - .5) * k, .38 * k, (x + .5) * k, .64 * k), tuple(min(255, v + 30) for v in c), lambda m: m.ellipse(((x - .42) * k, .42 * k, (x + .42) * k, .6 * k), fill=255))
+        g = Image.new("RGBA", im.size, (250, 250, 250, 0)); [ImageDraw.Draw(g).ellipse(((x - .16 + j * .04) * k, (.3 - j * .13) * k, (x + .18 + j * .04) * k, (.5 - j * .13) * k), fill=(250, 250, 250, 120 - j * 30)) for j in range(3)]; im.alpha_composite(g.filter(ImageFilter.GaussianBlur(9)))
+
+
+@thing(2, 1.8)
+def steamers(im, d, k, _="1"):  # towers of bamboo steamers
+    for x, n in ((.55, 4), (1.45, 3)):
+        for i in range(n): y = 1.45 - i * .27; shade(im, ((x - .46) * k, (y - .2) * k, (x + .46) * k, (y + .32) * k), (216, 180, 118), lambda m: (m.rectangle(((x - .4) * k, y * k, (x + .4) * k, (y + .18) * k), fill=255), m.ellipse(((x - .4) * k, (y + .08) * k, (x + .4) * k, (y + .28) * k), fill=255), m.ellipse(((x - .4) * k, (y - .1) * k, (x + .4) * k, (y + .1) * k), fill=255)), .75, 1.12, 3)
+
+
+@thing(2, 2)
+def hatstand(im, d, k, _="1"):
+    d.rectangle((.94 * k, .3 * k, 1.06 * k, 1.9 * k), fill=(118, 78, 46)); d.rectangle((.6 * k, 1.82 * k, 1.4 * k, 1.94 * k), fill=(118, 78, 46))
+    for x, y, c in ((.5, .5, 0), (1.5, .55, 1), (1.0, .28, 2), (.42, 1.12, 3), (1.56, 1.2, 5), (1.0, .95, 6)):
+        shade(im, ((x - .4) * k, (y - .3) * k, (x + .4) * k, (y + .36) * k), CLOTH[c], lambda m: (m.pieslice(((x - .28) * k, (y - .24) * k, (x + .28) * k, (y + .42) * k), 180, 360, fill=255), m.rounded_rectangle(((x - .34) * k, (y + .04) * k, (x + .34) * k, (y + .2) * k), 20, fill=255)), .75, 1.2); ImageDraw.Draw(im).ellipse(((x - .08) * k, (y - .33) * k, (x + .08) * k, (y - .17) * k), fill=(246, 238, 220), outline=INK, width=3)
+
+
+@thing(3, 2)
+def toyshelf(im, d, k, _="1"):  # kites, tops, and one wooden duck
+    for y in (.95, 1.8): shade(im, (0, (y - .1) * k, 3 * k, (y + .2) * k), (150, 104, 62), lambda m: m.rectangle((.05 * k, y * k, 2.95 * k, (y + .12) * k), fill=255))
+    for x, c in ((.4, 2), (1.2, 0)): shade(im, ((x - .4) * k, .05 * k, (x + .4) * k, .98 * k), CLOTH[c], lambda m: m.polygon([(x * k, .1 * k), ((x + .33) * k, .42 * k), (x * k, .92 * k), ((x - .33) * k, .42 * k)], fill=255), .8, 1.15); ImageDraw.Draw(im).line((x * k, .1 * k, x * k, .92 * k), fill=INK, width=5)
+    for x, c in ((.4, 1), (.95, 6), (1.5, 3)): shade(im, ((x - .25) * k, 1.25 * k, (x + .25) * k, 1.82 * k), CLOTH[c], lambda m: m.polygon([((x - .2) * k, 1.42 * k), ((x + .2) * k, 1.42 * k), (x * k, 1.78 * k)], fill=255)); ImageDraw.Draw(im).line((x * k, 1.24 * k, x * k, 1.44 * k), fill=INK, width=11)
+    shade(im, (1.75 * k, .3 * k, 2.95 * k, .98 * k), (206, 158, 74), lambda m: (m.ellipse((1.85 * k, .52 * k, 2.6 * k, .94 * k), fill=255), m.ellipse((2.35 * k, .32 * k, 2.72 * k, .66 * k), fill=255), m.polygon([(2.68 * k, .46 * k), (2.92 * k, .52 * k), (2.68 * k, .58 * k)], fill=255))); q = ImageDraw.Draw(im); q.ellipse((2.52 * k, .4 * k, 2.64 * k, .52 * k), fill=(250, 250, 250), outline=INK, width=4); q.ellipse((2.56 * k, .43 * k, 2.61 * k, .48 * k), fill=(20, 14, 12))
+    for i, x in enumerate((2.1, 2.45, 2.75)): shade(im, ((x - .17) * k, 1.4 * k, (x + .17) * k, 1.82 * k), CLOTH[(i * 2 + 1) % 7], lambda m: m.ellipse(((x - .14) * k, 1.48 * k, (x + .14) * k, 1.78 * k), fill=255))
+
+
+@thing(2, 1.4)
+def cushions(im, d, k, seed="1"):
+    r = np.random.default_rng(int(seed))
+    for x, y in ((.55, 1.0), (1.45, 1.02), (1.0, .72), (.6, .46), (1.35, .42)): c = CLOTH[int(r.integers(7))]; shade(im, ((x - .5) * k, (y - .3) * k, (x + .5) * k, (y + .36) * k), c, lambda m: m.rounded_rectangle(((x - .42) * k, (y - .2) * k, (x + .42) * k, (y + .26) * k), 60, fill=255), .72, 1.2); ImageDraw.Draw(im).ellipse(((x - .05) * k, (y - .02) * k, (x + .05) * k, (y + .08) * k), fill=(246, 226, 160), outline=INK, width=3)
+
+
+@thing(3, 2.6)
+def sandpicture(im, d, k, _="1"):  # a great round picture made of coloured sand, on a low table
+    shade(im, (0, 0, 3 * k, 2.6 * k), (96, 60, 44), lambda m: m.rounded_rectangle((.04 * k, .06 * k, 2.96 * k, 2.54 * k), 40, fill=255), .8, 1.15); q = ImageDraw.Draw(im); cx, cy = 1.5, 1.3
+    for r, c in ((1.16, (238, 226, 196)), (1.08, (60, 108, 168)), (.92, (238, 198, 72)), (.8, (190, 56, 48)), (.62, (74, 142, 86)), (.44, (240, 230, 208)), (.26, (222, 126, 58))): q.ellipse(((cx - r) * k, (cy - r * .95) * k, (cx + r) * k, (cy + r * .95) * k), fill=c, outline=INK, width=3)
+    for i in range(16): a = i / 16 * 2 * math.pi; [q.ellipse(((cx + math.cos(a) * R - z) * k, (cy + math.sin(a) * R * .95 - z) * k, (cx + math.cos(a) * R + z) * k, (cy + math.sin(a) * R * .95 + z) * k), fill=c) for R, z, c in ((1.0, .055, (246, 236, 210)), (.71, .05, (246, 204, 90)), (.53, .035, (250, 246, 230)))]
+    for i in range(4): a = i / 4 * 2 * math.pi; q.rectangle(((cx + math.cos(a) * .35 - .07) * k, (cy + math.sin(a) * .33 - .07) * k, (cx + math.cos(a) * .35 + .07) * k, (cy + math.sin(a) * .33 + .07) * k), fill=(190, 56, 48))
+
+
+@thing(5, 2.4)
+def boathull(im, d, k, _="1"):  # a sky-boat being built, on trestles
+    for x in (1.0, 3.6): d.line((x * k, 1.6 * k, (x - .3) * k, 2.3 * k), fill=INK, width=30); d.line((x * k, 1.6 * k, (x + .3) * k, 2.3 * k), fill=INK, width=30)
+    hull = [(.2 * k, .5 * k), (4.8 * k, .5 * k), (4.3 * k, 1.5 * k), (3.7 * k, 1.85 * k), (1.2 * k, 1.85 * k), (.6 * k, 1.5 * k)]
+    shade(im, (.1 * k, .4 * k, 4.9 * k, 1.95 * k), (184, 128, 74), lambda m: m.polygon(hull, fill=255), .6, 1.2, 6); q = ImageDraw.Draw(im)
+    for y in (.82, 1.14, 1.46): q.line(((.2 + (y - .5) * .4) * k, y * k, (4.8 - (y - .5) * .5) * k, y * k), fill=(104, 66, 36), width=8)
+    q.polygon([(3.0 * k, .5 * k), (4.8 * k, .5 * k), (4.52 * k, 1.05 * k), (3.0 * k, 1.05 * k)], fill=(44, 28, 20)); [q.line((x * k, .5 * k, x * k, 1.08 * k), fill=(196, 146, 88), width=18) for x in (3.3, 3.75, 4.2)]
+    shade(im, (.05 * k, .3 * k, 4.95 * k, .62 * k), (206, 154, 94), lambda m: m.rounded_rectangle((.1 * k, .38 * k, 4.9 * k, .56 * k), 20, fill=255))
+
+
+@thing(2, 1.6)
+def cheeses(im, d, k, _="1"):
+    for x, y, c in ((.55, 1.15, (232, 196, 110)), (1.45, 1.15, (214, 170, 92)), (1.0, .72, (240, 212, 136)), (1.5, .4, (226, 188, 110)), (.55, .36, (206, 160, 90))):
+        shade(im, ((x - .5) * k, (y - .26) * k, (x + .5) * k, (y + .42) * k), c, lambda m: (m.rectangle(((x - .42) * k, y * k, (x + .42) * k, (y + .2) * k), fill=255), m.ellipse(((x - .42) * k, (y + .06) * k, (x + .42) * k, (y + .34) * k), fill=255), m.ellipse(((x - .42) * k, (y - .16) * k, (x + .42) * k, (y + .14) * k), fill=255)), .7, 1.15); q = ImageDraw.Draw(im); q.arc(((x - .42) * k, (y - .16) * k, (x + .42) * k, (y + .14) * k), 0, 180, fill=(150, 108, 54), width=6)
+
+
+@thing(3, 1.8)
+def workbench(im, d, k, _="1"):  # cogs, springs and somebody else's screwdrivers
+    for x in (.2, 2.6): shade(im, (x * k - 6, 1.0 * k, (x + .25) * k, 1.78 * k), (124, 82, 48), lambda m: m.rectangle((x * k, 1.0 * k, (x + .2) * k, 1.74 * k), fill=255))
+    shade(im, (0, .7 * k, 3 * k, 1.2 * k), (166, 118, 72), lambda m: m.rectangle((.05 * k, .78 * k, 2.95 * k, 1.12 * k), fill=255), .75, 1.15); q = ImageDraw.Draw(im)
+    for x, y, r, c in ((.6, .66, .28, (196, 150, 72)), (1.1, .82, .18, (150, 156, 164)), (2.5, .6, .32, (176, 112, 62))):
+        for i in range(10): a = i / 10 * 2 * math.pi; q.ellipse(((x + math.cos(a) * r - .05) * k, (y + math.sin(a) * r - .05) * k, (x + math.cos(a) * r + .05) * k, (y + math.sin(a) * r + .05) * k), fill=c, outline=INK, width=3)
+        shade(im, ((x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k), c, lambda m: m.ellipse(((x - r * .9) * k, (y - r * .9) * k, (x + r * .9) * k, (y + r * .9) * k), fill=255), .7, 1.25, 3); ImageDraw.Draw(im).ellipse(((x - r * .3) * k, (y - r * .3) * k, (x + r * .3) * k, (y + r * .3) * k), fill=(70, 46, 30))
+    q = ImageDraw.Draw(im); [q.arc(((1.4 + i * .08) * k, .68 * k, (1.62 + i * .08) * k, .98 * k), 0, 360, fill=(170, 176, 184), width=6) for i in range(6)]
+
+
 def picture(spec): return made(spec[5:]) if spec.startswith("made/") else cut(spec)
 
 
@@ -373,25 +489,49 @@ def join(mid, ways, stairs=(), things=(), src=None):
 
 
 # ---------------------------------------------------------------- townsfolk
-def people(figs):
-    """Dresses painted figures in new colours and lists them in public-godlee/painted/index.json (and their legs in rig.json).
-    figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere)}."""
-    P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; rp = f"{P}/{pe['dir']}{pe['rig']}"; rig = json.load(open(rp))
+def pack(pics, width=2048, gap=2):
+    """Lays pictures {key: image} out on one sheet. Returns the sheet and where each one is."""
+    x = y = row = 0; at = {}
+    for key, q in sorted(pics.items(), key=lambda e: -e[1].height):
+        if x + q.width > width: x, y, row = 0, y + row + gap, 0
+        at[key] = [x, y, q.width, q.height]; x += q.width + gap; row = max(row, q.height)
+    sheet = Image.new("RGBA", (width, y + row), (0, 0, 0, 0))
+    for key, q in pics.items(): sheet.paste(q, tuple(at[key][:2]))
+    return sheet, at
+
+
+def people(figs, name="folk"):
+    """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
+    and lists them in public-godlee/painted/index.json (and their legs in rig.json).
+    figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
+    drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    keeps a picture of their own for the join card and the battle line)}."""
+    P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; D = f"{P}/{pe['dir']}"; rp = D + pe["rig"]; rig = json.load(open(rp)); pics = {}
     for look, o in figs.items():
-        if o.get("made"):  # a thing drawn here, standing in the world like a person (a chest)
-            f = look + ".webp"; made(o["made"]).save(f"{P}/{pe['dir']}{f}", quality=90, method=4); pe["figs"][look] = dict(file=f, h=o["h"], still=True); continue
-        old = pe["figs"].get(o.get("of")); src = os.path.expanduser(o["src"]) if o.get("src") else f"{P}/{pe['dir']}{old['file']}"
-        a = np.array(Image.open(src).convert("RGBA")).astype(np.float32); rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
-        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; skin = (r > 150) & (r > g) & (g > b) & (sat > .12) & (sat < .5) & (mx > o.get("skin", 175))
-        w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
-        w = ndi.gaussian_filter(w, .8)[..., None]
-        a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
-        f = look + ".webp"; Image.fromarray(a.astype(np.uint8), "RGBA").save(f"{P}/{pe['dir']}{f}", quality=88, method=4)
-        pe["figs"][look] = {**(old or {}), "file": f, **({"h": o["h"]} if "h" in o else {}), **({"still": True} if o.get("still") else {})}
-        if old and old["file"] in rig: rig[f] = rig[old["file"]]
+        old = pe["figs"].get(o.get("of")); f = look + ".webp"; entry = {k: v for k, v in (old or {}).items() if k != "r"}
+        if o.get("made"): im = made(o["made"]); entry = dict(h=o["h"], still=True)
+        else:
+            im = Image.open(os.path.expanduser(o["src"]) if o.get("src") else D + old["file"]).convert("RGBA")
+            if old and old.get("r"): x, y, w, h = old["r"]; im = im.crop((x, y, x + w, y + h))
+            a = np.array(im).astype(np.float32); rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
+            r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; skin = (r > 150) & (r > g) & (g > b) & (sat > .12) & (sat < .5) & (mx > o.get("skin", 175))
+            w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
+            w = ndi.gaussian_filter(w, .8)[..., None]
+            a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255); im = Image.fromarray(a.astype(np.uint8), "RGBA")
+        if "h" in o: entry["h"] = o["h"]
+        if o.get("still"): entry["still"] = True
+        legs = rig.get(o["of"] if old.get("r") else old["file"]) if old else None
         if o.get("battle"):  # a recruit fights in the same clothes
-            bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); Image.open(f"{P}/{pe['dir']}{f}").save(f"{bf}/{f}", quality=88, method=4)
-            bi[look] = {**bi.get(o["of"], {"rig": "person", "h": 54}), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1)
+            bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); im.save(D + f, quality=88, method=4); im.save(f"{bf}/{f}", quality=88, method=4)
+            bi[look] = {**bi.get(o["of"], {"rig": "person", "h": 54}), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
+            if legs: rig[f] = legs
+        else:
+            pics[look] = im; entry["file"] = name + "-folk.webp"
+            if legs: rig[look] = legs
+            if os.path.exists(D + f): os.remove(D + f); rig.pop(f, None)
+        pe["figs"][look] = entry
+    sheet, at = pack(pics); sheet.save(D + name + "-folk.webp", quality=88, method=4)
+    for look, r in at.items(): pe["figs"][look]["r"] = r
     json.dump(idx, open(f"{P}/index.json", "w"), indent=1); json.dump(rig, open(rp, "w"))
 
 
