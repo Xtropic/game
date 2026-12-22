@@ -491,6 +491,41 @@
     "file": "mw-critter.webp",
     "h": 0.8,
     "still": true
+   },
+   "gg-clonk": {
+    "file": "gg-clonk.webp",
+    "h": 4.0,
+    "still": true
+   },
+   "gl-captaincrab-happy": {
+    "file": "gl-captaincrab-happy.webp",
+    "h": 4.0,
+    "still": true
+   },
+   "uk-grumhot": {
+    "file": "uk-grumhot.webp",
+    "h": 3.0,
+    "still": true
+   },
+   "gl-bossparrot": {
+    "file": "gl-bossparrot.webp",
+    "h": 0.9,
+    "still": true
+   },
+   "uk-clinker": {
+    "file": "uk-clinker.webp",
+    "h": 0.95,
+    "still": true
+   },
+   "uk-clinkerback": {
+    "file": "uk-clinkerback.webp",
+    "h": 1.1,
+    "still": true
+   },
+   "gl-bootcrab": {
+    "file": "gl-bootcrab.webp",
+    "h": 0.9,
+    "still": true
    }
   }
  },

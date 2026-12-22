@@ -25,6 +25,13 @@ removes the single file. For a map-only picture, move the file from `painted/peo
 | `hd-hushwing` | `battle/hd-hushwing.webp`, `people/hd-hushwing.webp` | left, nearly front on | 0.9, 26 | A sleepy, grumpy lilac hushwing | the Humdrums |
 | `hd-beetle` | `battle/hd-beetle.webp` | left | 0.9, 26 | A sock beetle with its stripy sock | the Humdrums |
 | `mw-critter` | `battle/mw-critter.webp`, `people/mw-critter.webp` | left | 0.8, 24 | A whisperling with leaf ears | the Muddlewood |
+| `gg-clonk` | `battle/gg-clonk.webp`, `people/gg-clonk.webp` | the viewer | 4.0, 72 | Old Clonk, cross, under his bronze bell: the very same crab and face as `gg-clonk2` (4.0 tiles with the bell, so the crab himself matches `gg-clonk2` at 3.2) | the Gurgles |
+| `gl-captaincrab-happy` | `people/gl-captaincrab-happy.webp` | left | 4.0 | The same Captain, same pose, wide-eyed and beaming | the Groaning Countess |
+| `gl-bootcrab` | `battle/gl-bootcrab.webp`, `people/gl-bootcrab.webp` | left | 0.9, 26 | A boot crab saluting from an old brown boot | the Groaning Countess |
+| `gl-bossparrot` | `battle/gl-bossparrot.webp`, `people/gl-bossparrot.webp` | left | 0.9, 28 | A round, bossy parrot, mid-shout | the Groaning Countess |
+| `uk-grumhot` | `people/uk-grumhot.webp` | left | 3.0 | Grumblecrust in the same pose, asleep, every crack glowing (steam: draw it in the game) | the Rainbow Kettle |
+| `uk-clinker` | `battle/uk-clinker.webp`, `people/uk-clinker.webp` | left | 0.95, 26 | A candle pup with a flame on its tail | the Rainbow Kettle |
+| `uk-clinkerback` | `battle/uk-clinkerback.webp`, `people/uk-clinkerback.webp` | left | 1.1, 28 | A lava hedgehog | the Rainbow Kettle |
 
 ## Not painted
 - People: none, by Mathew's rule. That includes the repaints of Fizz, Nasrin, Tam and the grey sailor asked for in `pictures-wanted-look.md`.

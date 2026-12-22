@@ -668,5 +668,34 @@
   "rig": "beast",
   "h": 24,
   "left": true
+ },
+ "gg-clonk": {
+  "file": "gg-clonk.webp",
+  "rig": "beast",
+  "h": 72
+ },
+ "gl-bossparrot": {
+  "file": "gl-bossparrot.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "uk-clinker": {
+  "file": "uk-clinker.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "uk-clinkerback": {
+  "file": "uk-clinkerback.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "gl-bootcrab": {
+  "file": "gl-bootcrab.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
  }
 }
