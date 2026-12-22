@@ -16,11 +16,11 @@ import { foeTheme, sfx } from "../audio/music";
 import { openGuide, teach } from "../guide/guideScene";
 import { PEOPLE, type Attrs } from "../cast/attributes";
 import { KINDS, attackLimit, createArmy, give, live, orderDelay, planAhead, suggestOfficers, terrainAt, tick, type ArmyDef, type ArmyState, type Company, type Terrain } from "./army";
+import { LOOKS, PLAIN, type Look } from "./looks";
 
 export interface Officer { id: string; name: string; attrs: Attrs; }
 type Phase = "intro" | "council" | "field" | "over";
 const serif = (size: number, fill: string, bold = false) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
-const GROUND: Record<Terrain, number> = { open: 0x6f8a4a, road: 0xb09a6a, woods: 0x3d5a32, hill: 0x8c9a5a, water: 0x3a6a9a, ford: 0x6a9ab8, wall: 0x8a8478, gate: 0x7a5a3a, yard: 0x9a9284 };
 const OURS = 0x4a7ad0, THEIRS = 0xc04a3a;
 
 export class ArmyScene implements Scene {
@@ -218,20 +218,40 @@ export class ArmyScene implements Scene {
 
   // ---------------- drawing ----------------
   private drawGround(): void {
-    const d = this.s?.def ?? this.def, g = this.ground.clear(), c = this.cell, rows = d.terrain;
-    rows.forEach((r, y) => [...r].forEach((ch, x) => {
-      const k = d.legend[ch] ?? "open", n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
-      g.rect(x * c, y * c, c + 0.5, c + 0.5).fill({ color: k === "woods" ? GROUND.open : GROUND[k] });
-      if (k === "woods") for (let i = 0; i < 2; i++) { // round little trees on grass, not flat squares (round 6 audit)
-        const tx = x * c + c * (0.25 + 0.5 * ((n >> (i * 4)) & 1)), ty = y * c + c * (0.3 + 0.4 * ((n >> (i * 4 + 2)) & 1)), r = c * 0.3;
-        g.rect(tx - c * 0.04, ty, c * 0.08, r * 1.1).fill({ color: 0x5a3e22 }).circle(tx, ty, r).fill({ color: 0x2f5a2a }).circle(tx - r * 0.3, ty - r * 0.3, r * 0.45).fill({ color: 0x4a7a3a });
-      }
-      else if (k === "hill") g.rect(x * c, y * c + c * 0.45, c, 1).fill({ color: 0xa8b070, alpha: 0.6 });
-      else if (k === "wall") g.rect(x * c, y * c, c, c * 0.3).fill({ color: 0xa8a294 });
-      else if (k === "ford") g.rect(x * c, y * c + c * 0.4, c, c * 0.2).fill({ color: 0xc8b890, alpha: 0.6 });
-      else if (k === "open" && (n & 7) === 0) g.circle(x * c + (n % c), y * c + ((n >> 5) % c), 1).fill({ color: 0x8aa060 });
-    }));
+    const d = this.s?.def ?? this.def, g = this.ground.clear(), c = this.cell, rows = d.terrain, L = LOOKS[d.look ?? ""] ?? PLAIN, G = L.ground;
+    const at = (x: number, y: number): Terrain => d.legend[rows[y]?.[x]] ?? "open", hash = (x: number, y: number): number => ((x * 73856093) ^ (y * 19349663)) >>> 0;
+    const each = (fn: (k: Terrain, x: number, y: number, n: number) => void): void => rows.forEach((r, y) => [...r].forEach((_, x) => fn(at(x, y), x, y, hash(x, y))));
+    g.rect(0, 0, rows[0].length * c, rows.length * c).fill({ color: G.open });
+    each((k, x, y, n) => { if (k === "open" || k === "woods") { if ((n & 3) === 0) g.circle(x * c + (n % 97) / 97 * c, y * c + ((n >> 5) % 89) / 89 * c, c * 0.07).fill({ color: L.speck, alpha: 0.7 }); if ((n & 15) === 5) g.ellipse(x * c + c / 2, y * c + c / 2, c * 0.9, c * 0.35).fill({ color: L.speck, alpha: 0.12 }); } });
+    // soft-edged ground: each tile spills a little into the next, so shores and hills curve instead of stepping. The far end of a map edge stays covered
+    const soft = (kinds: Terrain[], grow: number, color: number): void => each((k, x, y) => { if (kinds.includes(k)) g.roundRect(x * c - c * grow, y * c - c * grow, c * (1 + 2 * grow), c * (1 + 2 * grow), c * 0.42).fill({ color }); });
+    soft(["hill"], 0.2, L.edge.hill); soft(["hill"], 0.08, G.hill);
+    each((k, x, y, n) => { if (k === "hill" && at(x, y - 1) === "hill") g.ellipse(x * c + c * (0.3 + 0.4 * ((n >> 3) & 1)), y * c + c * 0.5, c * 0.34, c * 0.09).fill({ color: L.edge.hill, alpha: 0.55 }); });
+    soft(["road"], 0.06, G.road);
+    soft(["water", "ford"], 0.17, L.edge.water); soft(["water", "ford"], 0.06, G.water);
+    each((k, x, y, n) => { if (k === "water" && (n & 3) === 1) g.ellipse(x * c + c / 2, y * c + c * (0.3 + 0.1 * (n % 5)), c * 0.32, c * 0.05).fill({ color: L.edge.water, alpha: 0.5 }); });
+    soft(["ford"], 0.02, G.ford);
+    each((k, x, y) => { if (k === "ford") g.rect(x * c + c * 0.12, y * c + c * 0.24, c * 0.76, c * 0.1).rect(x * c + c * 0.12, y * c + c * 0.62, c * 0.76, c * 0.1).fill({ color: L.edge.water, alpha: 0.35 }); });
+    each((k, x, y, n) => {
+      if (k === "yard") { g.rect(x * c, y * c, c + 0.5, c + 0.5).fill({ color: G.yard }); if (n & 1) g.rect(x * c + c * 0.1, y * c + c * 0.1, c * 0.8, c * 0.8).fill({ color: L.edge.wall, alpha: 0.12 }); }
+      else if (k === "gate") g.rect(x * c, y * c, c + 0.5, c + 0.5).fill({ color: G.gate }).rect(x * c, y * c + c * 0.45, c, c * 0.12).fill({ color: 0x3a2818 });
+      else if (k === "wall") g.rect(x * c, y * c, c + 0.5, c + 0.5).fill({ color: G.wall }).rect(x * c, y * c, c + 0.5, c * 0.34).fill({ color: L.edge.wall }).rect(x * c + c * (n & 1 ? 0.3 : 0.62), y * c + c * 0.34, c * 0.06, c * 0.66).fill({ color: 0x000000, alpha: 0.22 });
+    });
+    each((k, x, y, n) => { if (k === "woods") for (let i = 0; i < 2; i++) this.growth(g, L, x * c + c * (0.25 + 0.5 * ((n >> (i * 4)) & 1)), y * c + c * (0.35 + 0.35 * ((n >> (i * 4 + 2)) & 1)), c * 0.32); });
     if (this.s?.stakes) { const [x0, y0, x1, y1] = this.s.stakes; for (let x = x0; x <= x1; x += 0.7) for (let y = y0; y <= y1; y += 0.9) g.moveTo(x * c, y * c + 3).lineTo(x * c + 3, y * c - 2).stroke({ color: 0x5a3a20, width: 1.5 }); }
+  }
+
+  /** One tree, bush or whatever else gives cover on this ground, standing at x, y. */
+  private growth(g: Graphics, L: Look, x: number, y: number, r: number): void {
+    const leaf = L.leaf, trunk = 0x5a3e22, hi = 0xffffff;
+    if (L.tree === "pine") g.rect(x - r * 0.12, y + r * 0.5, r * 0.24, r * 0.6).fill({ color: trunk }).poly([x, y - r * 1.3, x + r * 0.9, y + r * 0.6, x - r * 0.9, y + r * 0.6]).fill({ color: leaf }).poly([x, y - r * 1.3, x + r * 0.35, y - r * 0.5, x - r * 0.35, y - r * 0.5]).fill({ color: hi, alpha: 0.35 });
+    else if (L.tree === "palm") { g.moveTo(x, y + r).lineTo(x + r * 0.2, y - r * 0.5).stroke({ color: 0x8a6438, width: r * 0.26 }); for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.3; g.moveTo(x + r * 0.2, y - r * 0.5).lineTo(x + r * 0.2 + Math.cos(a) * r * 1.15, y - r * 0.5 + Math.sin(a) * r * 0.75).stroke({ color: leaf, width: r * 0.32, cap: "round" }); } }
+    else if (L.tree === "mangrove") { for (const k of [-0.6, 0, 0.6]) g.moveTo(x, y).lineTo(x + k * r * 1.2, y + r * 1.1).stroke({ color: trunk, width: r * 0.16 }); g.ellipse(x, y - r * 0.2, r * 1.25, r * 0.8).fill({ color: leaf }).ellipse(x - r * 0.3, y - r * 0.4, r * 0.5, r * 0.28).fill({ color: hi, alpha: 0.18 }); }
+    else if (L.tree === "bramble") g.circle(x - r * 0.5, y + r * 0.2, r * 0.7).circle(x + r * 0.5, y + r * 0.2, r * 0.7).circle(x, y - r * 0.2, r * 0.75).fill({ color: leaf }).circle(x - r * 0.4, y, r * 0.14).circle(x + r * 0.45, y + r * 0.1, r * 0.14).circle(x + r * 0.05, y - r * 0.4, r * 0.14).fill({ color: L.speck });
+    else if (L.tree === "dead") for (const [dx, dy] of [[0, -1.3], [-0.7, -0.8], [0.75, -0.6]]) g.moveTo(x, y + r).lineTo(x, y - r * 0.1).lineTo(x + dx * r, y + dy * r).stroke({ color: leaf, width: r * 0.2, cap: "round" });
+    else if (L.tree === "scrap") g.rect(x - r * 0.8, y - r * 0.1, r * 1.3, r * 0.9).fill({ color: leaf }).rect(x - r * 0.8, y - r * 0.1, r * 1.3, r * 0.22).fill({ color: hi, alpha: 0.3 }).circle(x + r * 0.55, y - r * 0.1, r * 0.42).fill({ color: L.ground.wall }).circle(x + r * 0.55, y - r * 0.1, r * 0.16).fill({ color: L.ground.open });
+    else if (L.tree === "spike") g.poly([x - r * 0.7, y + r * 0.8, x - r * 0.3, y - r * 0.7, x + r * 0.05, y + r * 0.8]).poly([x - r * 0.1, y + r * 0.8, x + r * 0.35, y - r * 1.2, x + r * 0.8, y + r * 0.8]).fill({ color: leaf }).poly([x + r * 0.1, y + r * 0.8, x + r * 0.35, y - r * 1.2, x + r * 0.4, y + r * 0.8]).fill({ color: hi, alpha: 0.3 });
+    else g.rect(x - r * 0.13, y, r * 0.26, r * 1.1).fill({ color: trunk }).circle(x, y, r).fill({ color: leaf }).circle(x - r * 0.3, y - r * 0.3, r * 0.45).fill({ color: hi, alpha: 0.2 });
   }
 
   render(): void {

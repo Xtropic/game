@@ -396,6 +396,27 @@
     "file": "rc-yangchen.webp",
     "h": 1.85
    },
+   "haddock": {
+    "file": "haddock.webp",
+    "h": 1.8
+   },
+   "pasang": {
+    "file": "pasang.webp",
+    "h": 1.8
+   },
+   "farrokh": {
+    "file": "farrokh.webp",
+    "h": 1.9
+   },
+   "norbu": {
+    "file": "norbu.webp",
+    "h": 1.5,
+    "dog": true
+   },
+   "bodge": {
+    "file": "bodge.webp",
+    "h": 2.05
+   },
    "cs-monk1": {
     "file": "cloudspire-folk.webp",
     "h": 1.85,
@@ -6755,5 +6776,148 @@
     "k": 0.010417
    }
   ]
+ },
+ "gl-in-higglebridge-barge": {
+  "dir": "in-higglebridge-barge/",
+  "space": [
+   9,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-candles": {
+  "dir": "in-higglebridge-candles/",
+  "space": [
+   8,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-cheese": {
+  "dir": "in-higglebridge-cheese/",
+  "space": [
+   7,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-clock": {
+  "dir": "in-higglebridge-clock/",
+  "space": [
+   7,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-ducks": {
+  "dir": "in-higglebridge-ducks/",
+  "space": [
+   8,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-mill": {
+  "dir": "in-higglebridge-mill/",
+  "space": [
+   9,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-paint": {
+  "dir": "in-higglebridge-paint/",
+  "space": [
+   7,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-pies": {
+  "dir": "in-higglebridge-pies/",
+  "space": [
+   9,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-rope": {
+  "dir": "in-higglebridge-rope/",
+  "space": [
+   7,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-scrap": {
+  "dir": "in-higglebridge-scrap/",
+  "space": [
+   9,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-snails": {
+  "dir": "in-higglebridge-snails/",
+  "space": [
+   8,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-twins": {
+  "dir": "in-higglebridge-twins/",
+  "space": [
+   9,
+   7
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
+ },
+ "gl-in-higglebridge-weigh": {
+  "dir": "in-higglebridge-weigh/",
+  "space": [
+   11,
+   8
+  ],
+  "S": 1,
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
  }
 }
