@@ -19,7 +19,7 @@ const parts = [
   },
   async (a) => { // the lake: three settings
     await a.use("rest-lake"); await a.shot("08-lake"); await a.wheel("w-lake1", "Low tide"); await a.shot("09-lakebed"); await a.use("wreckbox"); await a.fight("gl-adv-gurgle-wreck"); await a.has("the bung", f("bung"));
-    await a.use("find-lakebed1"); await a.use("find-lakebed2"); await a.wheel("w-lake1", "Half tide"); await a.shot("10-stones"); await a.use("find-oars"); await a.has("the oars", f("oars"));
+    await a.use("find-lakebed1"); await a.use("find-lakebed2"); await a.wheel("w-lake1", "Half tide"); await a.shot("10-stones"); if (await a.route(26, 14, true) === null) a.fail("no way to the island at half tide"); await a.use("find-oars"); await a.has("the oars", f("oars"));
     await a.wheel("w-lake1", "High tide"); await a.use("boat"); await a.choose("Row across"); await a.shot("11-rowed"); await a.through(49, 14, GR);
   },
   async (a) => { // the grotto: the Moon grows
@@ -29,13 +29,13 @@ const parts = [
   },
   async (a) => { // the Soap Store: a crate floats, a crate slides
     await a.to(33, 15); await a.fight("gl-adv-gurgle-suds"); await a.shot("15-store"); if ((await a.flags())["gg.tide"]) await a.wheel("w-store"); await a.use("log");
-    await a.shove("crate", 0, -1, 1); await a.shove("crate", 1, 0, 8); await a.has("the crate is on the slab", "set.gurgle-crate"); await a.shot("16-crate");
+    await a.shove("crate", 0, 1, 1); await a.shove("crate", 1, 0, 5); await a.shove("crate", 0, -1, 2); await a.shove("crate", 1, 0, 3); await a.has("the crate is on the slab", "set.gurgle-crate"); await a.shot("16-crate");
     await a.to(12, 20); await a.to(6, 20); await a.use("find-suds"); await a.use("find-sudsbox"); await a.has("over the rotten planks", "hat.suds", "found.gurgle.sudsbox"); await a.shot("17-nook"); await a.to(3, 16);
     await a.use("find-shelf"); await a.through(0, 14, LK); await a.has("the short cut", f("latch")); await a.through(6, 0, ST); await a.through(16, 0, CK);
   },
   async (a) => { // the Tide Clock
     await a.shot("18-clock"); await a.to(22, 23); await a.has("met Old Clonk", f("clonkmet")); await a.shot("19-clonk"); await a.use("clock"); await a.has("it's ticking", f("running")); await a.shot("20-ticking");
-    await a.wheel("w-clock", "Low tide"); await a.use("clonk"); await a.choose("Ready"); await a.shot("21-fight"); await a.fight("gl-adv-gurgle-clonk"); await a.has("Clonk gives up", f("beat"));
+    if ((await a.flags())["gg.tide"]) await a.wheel("w-clock", "Low tide"); await a.use("clonk"); await a.choose("Ready"); await a.shot("21-fight"); await a.fight("gl-adv-gurgle-clonk"); await a.has("Clonk gives up", f("beat"));
     await a.wheel("w-clock", "High tide"); await a.has("Clonk has a new home and Button is free", f("housed")); await a.shot("22-housed");
     // caught by the wave on purpose the first time, then away
     await a.use("chest"); await a.has("the treasure", f("rush")); await a.page.waitForFunction(() => window.__lull.scene().front && window.__lull.scene().steamT > 4, null, { timeout: 60000 }); await a.shot("23-wave");

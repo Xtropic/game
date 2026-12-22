@@ -46,6 +46,7 @@ HOW TO ADD AN ADVENTURE PLACE
      docs/pictures-done.md: fetch and merge that branch every so often. Never wait for it.
 
   8. Traps for the next builder:
+       - Lee can use things one tile away, so a prize on a ledge goes at least one tile in from its edge, or he takes it from below.
        - m.shroud(x0, y0, x1, y1, until={"flag": "..."}) is thick dark that lifts. It only hides: put a gate where he mustn't go.
        - things only ever seen from a distance (a pup behind bars) go in A.goal(..., apart=["pup"]).
        - pushed blocks and fallen planks (A.crumble) are put right each time Lee comes in. Give every push room at least three

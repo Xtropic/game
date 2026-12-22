@@ -16069,7 +16069,7 @@
    "id": "gurgle-find-oars",
    "map": "gl-gg-lake",
    "x": 26,
-   "y": 13,
+   "y": 14,
    "look": "glint",
    "talk": [
     {

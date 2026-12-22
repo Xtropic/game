@@ -42,10 +42,10 @@ def litter(im, raw, A, PX, art):
     im = im.convert("RGBA"); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(.5))); return im.convert("RGB")
 
 
-def cave(im, raw, art, A, PX, rock):
+def cave(im, raw, art, A, PX, rock, turf=None):
     """im: the quilted ground so far. art: face, top (colours of the walls), tall (how high they stand, in tiles), open (True
     outdoors: the rock's top stays in daylight), bed (colour of the floor the water covers), wet, ledges, decals."""
-    th, tw = len(raw), len(raw[0]); a = np.asarray(litter(im, raw, A, PX, art)).astype(np.float32).copy(); H, W = a.shape[:2]; r = np.random.default_rng(8); turf = a.copy()
+    th, tw = len(raw), len(raw[0]); a = np.asarray(litter(im, raw, A, PX, art)).astype(np.float32).copy(); H, W = a.shape[:2]; r = np.random.default_rng(8); turf = a.copy() if turf is None else turf
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx + .5) / PX - A, (yy + .5) / PX - A; wob = wobble(X, Y)
     def field(fn):  # how far inside a set of tiles each pixel is, with the same rounded, wandering edge as the game's own water
         g = np.array([[1. if fn(min(max(x, 0), tw - 1), min(max(y, 0), th - 1)) else 0. for x in range(-A - 1, tw + A + 1)] for y in range(-A - 1, th + A + 1)], np.float32)
@@ -388,6 +388,35 @@ def plunge(im, d, k, _="1"):  # Professor Plunge: a tin hat with a candle on it,
     m_ = lambda s: [tuple(v * k for v in P(136 + s * x, 101 + y)) for x, y in ((0, -4), (10, -7), (24, 0), (36, 4), (48, -5), (46, 9), (34, 20), (16, 19), (0, 10))]
     for s in (-1, 1): shade(im, (0, (top + 88 * w) * k, 2 * k, (top + 126 * w) * k), (196, 190, 184), lambda m: m.polygon(m_(s), fill=255), .9, 1.12, 3)
     q = ImageDraw.Draw(im); [q.line([tuple(v * k for v in P(136 + s * x0, 101 + y0)), tuple(v * k for v in P(136 + s * x1, 101 + y1))], fill=(130, 122, 118), width=z(1.6)) for s in (-1, 1) for x0, y0, x1, y1 in ((8, 0, 30, 14), (10, 8, 24, 16), (20, 2, 40, 6))]
+
+
+@thing(3, 1.2)
+def driftwood(im, d, k, _="1"):  # a bleached old tree the sea has been playing with
+    for x0, y0, x1, y1, z in ((.15, .85, 2.75, .62, .17), (1.0, .75, 1.5, .18, .09), (2.0, .68, 2.55, .22, .07), (.6, .82, .35, .4, .06)):
+        n = 10; pts = [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + .03 * math.sin(i * 1.7)) for i in range(n + 1)]; dx, dy = x1 - x0, y1 - y0; l = math.hypot(dx, dy); px, py = -dy / l, dx / l
+        poly = [((x + px * z * (1 - .55 * i / n)) * k, (y + py * z * (1 - .55 * i / n)) * k) for i, (x, y) in enumerate(pts)] + [((x - px * z * (1 - .55 * i / n)) * k, (y - py * z * (1 - .55 * i / n)) * k) for i, (x, y) in reversed(list(enumerate(pts)))]; shade(im, (0, 0, 3 * k, 1.2 * k), (206, 190, 166), lambda m: m.polygon(poly, fill=255), .7, 1.15)
+    q = ImageDraw.Draw(im); [q.line(_p(k, (.4 + i * .1, .74 + i * .05), (2.2 - i * .2, .62 + i * .045)), fill=(150, 132, 110), width=int(.02 * k)) for i in range(4)]
+
+
+@thing(2.2, 2.2)
+def cog(im, d, k, col="b88a44"):  # a spare cog as tall as Lee, leaning on nothing much
+    c = rgbof(col); z = 1.0; shade(im, (0, 0, 2.2 * k, 2.2 * k), c, lambda m: ([m.polygon([((1.1 + math.cos(i * .5236 + e) * z * g) * k, (1.1 + math.sin(i * .5236 + e) * z * g) * k) for e, g in ((-.17, .78), (-.1, 1), (.1, 1), (.17, .78))], fill=255) for i in range(12)], m.ellipse((.28 * k, .28 * k, 1.92 * k, 1.92 * k), fill=255)), .5, 1.3); q = ImageDraw.Draw(im)
+    for i in range(5): an = i * 1.2566; x, y = 1.1 + math.cos(an) * .5, 1.1 + math.sin(an) * .5; q.ellipse(((x - .2) * k, (y - .2) * k, (x + .2) * k, (y + .2) * k), fill=(40, 34, 34), outline=INK, width=6)
+    shade(im, (.9 * k, .9 * k, 1.3 * k, 1.3 * k), IRON, lambda m: m.ellipse((.94 * k, .94 * k, 1.26 * k, 1.26 * k), fill=255))
+
+
+@thing(3, 2)
+def nets(im, d, k, _="1"):  # fishing nets hung up to dry, and never taken down
+    for x in (.2, 2.7): shade(im, ((x - .08) * k, .05 * k, (x + .12) * k, 1.95 * k), WOOD, lambda m: m.rectangle(((x - .04) * k, .08 * k, (x + .08) * k, 1.92 * k), fill=255))
+    q = ImageDraw.Draw(im); top = lambda t: .25 + .22 * math.sin(t * math.pi); bot = lambda t: 1.2 + .45 * math.sin(t * math.pi)
+    for i in range(23): t = i / 22; q.line(_p(k, (.22 + 2.5 * t, top(t)), (.22 + 2.5 * min(1, t + .14), bot(min(1, t + .14)))), fill=(120, 142, 116), width=int(.022 * k)); q.line(_p(k, (.22 + 2.5 * t, top(t)), (.22 + 2.5 * max(0, t - .14), bot(max(0, t - .14)))), fill=(96, 118, 96), width=int(.022 * k))
+    for i in range(6): t = (i + .5) / 6; shade(im, ((.12 + 2.5 * t) * k, (top(t) - .08) * k, (.34 + 2.5 * t) * k, (top(t) + .14) * k), ((214, 92, 60), (238, 224, 196))[i % 2], lambda m: m.ellipse(((.14 + 2.5 * t) * k, (top(t) - .06) * k, (.32 + 2.5 * t) * k, (top(t) + .12) * k), fill=255))
+
+
+@thing(1.1, 1.7)
+def lantern2(im, d, k, _="1"):  # a smuggler's lantern on an iron hook
+    _glow(im, k, .55, 1.0, .5, (255, 206, 110), 150); q = ImageDraw.Draw(im); q.arc((.3 * k, .22 * k, .8 * k, 1.1 * k), 180, 360, fill=INK, width=int(.07 * k)); shade(im, (.3 * k, .65 * k, .8 * k, 1.4 * k), (255, 224, 130), lambda m: m.rounded_rectangle((.33 * k, .7 * k, .77 * k, 1.32 * k), 20, fill=255), .85, 1.1)
+    for y in (.6, 1.28): shade(im, (.22 * k, y * k, .88 * k, (y + .18) * k), IRON, lambda m: m.rounded_rectangle((.26 * k, (y + .02) * k, .84 * k, (y + .15) * k), 14, fill=255))
 
 
 @thing(6, 4.2)

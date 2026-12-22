@@ -62,6 +62,9 @@ const hash = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.
 
 interface Mote { x: number; y: number; vx: number; vy: number; life: number; max: number; kind: "ember" | "steam" | "fly" | "snow" | "ash" | "dust" }
 
+/** How far a painting carries on past its map (its apron), in map pixels. */
+const EDGE = 4 * TILE;
+
 export class Atmosphere {
   /** Over the people, under the darkness: steam, snow, dust, ash and water glints. */
   readonly air = new Graphics();
@@ -152,12 +155,12 @@ export class Atmosphere {
   /** Each frame: the lamps flicker, the air moves, the darkness is redrawn around the camera. */
   update(dt: number, t: number, renderer: Renderer, hero: { x: number; y: number }, view: { x: number; y: number; w: number; h: number }): void {
     const map = this.map; if (!map) return;
-    const W = map.width * TILE, H = map.height * TILE, d = this.mode.dark;
+    const pad = map.file.dark ? EDGE : 0, W = map.width * TILE + 2 * pad, H = map.height * TILE + 2 * pad, d = this.mode.dark; // a cave's painting goes on past its edges, and so must the dark
     this.vignette.alpha = d ? 0.35 + d.alpha * 0.45 : this.mode.outdoor ? 0.22 : 0.4;
     // ---- the dark, with a hole for every lamp ----
     if (d) {
       if (!this.rt || this.rt.width !== W || this.rt.height !== H) { this.rt?.destroy(true); this.rt = RenderTexture.create({ width: W, height: H, resolution: 0.5 }); this.dark.texture = this.rt; }
-      this.shade.clear().rect(0, 0, W, H).fill({ color: d.color, alpha: d.alpha });
+      this.dark.position.set(-pad, -pad); this.cutter.position.set(pad, pad); this.shade.clear().rect(-pad, -pad, W, H).fill({ color: d.color, alpha: d.alpha });
       const all: (Lamp | null)[] = [...this.lamps, null];
       all.forEach((l, i) => {
         const cut = this.cuts[i], g = this.glows[i];
