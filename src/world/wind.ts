@@ -4,7 +4,7 @@ import { Container, Graphics } from "pixi.js";
 import type { Box } from "./adventure";
 import type { Cond } from "../story/story";
 
-export interface MapWind { at: Box; dir: [number, number]; when?: Cond }
+export interface MapWind { at: Box; dir: [number, number]; when?: Cond; /** Blankets, let go and flying: squares of knitting instead of streaks. */ wool?: boolean }
 const T = 16, WOOL = [0xd8503c, 0xf2c24e, 0x3f8f8a, 0xf4ead2, 0x8a5aa8];
 
 export class Winds {
@@ -31,6 +31,7 @@ export class Winds {
       const start = dir[0] > 0 ? at[0] : dir[0] < 0 ? at[2] + 1 : dir[1] > 0 ? at[1] : at[3] + 1, along = start + (dir[0] + dir[1]) * p, a = (dir[0] ? at[1] : at[0]) + s.across + sway;
       const x = (dir[0] ? along : a) * T, y = (dir[0] ? a : along) * T; if (x < seen.x - 20 || y < seen.y - 20 || x > seen.x + seen.w + 20 || y > seen.y + seen.h + 20) continue;
       const fade = Math.min(1, k * 5, (1 - k) * 5), back = Math.min(p, s.len * 1.6) * T, bx = x - dir[0] * back, by = y - dir[1] * back;
+      if (s.w.wool) { const r = t * (1.4 + s.off) + s.off * 9, z = 7 + s.len * 3, c = Math.cos(r) * z, d = Math.sin(r) * z, f = 0.55 + 0.45 * Math.sin(t * 5 + s.off * 30); g.poly([x + c, y + d * f, x - d, y + c * f, x - c, y - d * f, x + d, y - c * f]).fill({ color: WOOL[(s.across * 7 + s.off * 50) % 5 | 0], alpha: fade }).stroke({ color: 0xfff4dc, width: 1, alpha: fade }); continue; }
       if (s.leaf) { const r = t * 6 + s.off * 9; g.poly([x + Math.cos(r) * 2.4, y + Math.sin(r) * 2.4, x + Math.cos(r + 2) * 1.3, y + Math.sin(r + 2) * 1.3, x - Math.cos(r) * 2.4, y - Math.sin(r) * 2.4, x + Math.cos(r - 2) * 1.3, y + Math.sin(r - 2) * 1.3]).fill({ color: 0x9cc05a, alpha: fade }); continue; }
       const mx = (x + bx) / 2 + (dir[1] ? sway * 14 : 0), my = (y + by) / 2 + (dir[0] ? sway * 14 : 0);
       g.moveTo(bx, by + 0.7).quadraticCurveTo(mx, my + 0.7, x, y + 0.7).stroke({ color: 0x4a7fb0, width: 1.5, alpha: 0.4 * fade, cap: "round" }); // a blue edge, so it shows on pale ground too

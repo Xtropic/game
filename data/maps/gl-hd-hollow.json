@@ -28,7 +28,7 @@
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~oooooooooRRR",
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~oooooooooRRR",
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~ooooooooRRRR",
-  "RRRoooooooo~~~~~~ooooooooooo~~~~~~ooooooooRRRR",
+  "RRRoooooooo~~~~~~oooooooooLo~~~~~~ooooooooRRRR",
   "RRRRRRooooo~~~~~~~~~~~oo~~~~~~~~~~oooLoooRRRR~",
   "RRRRRRRooLo~~~~~~~~~~~oo~~~~~~~~~~ooooooRRRRR~",
   "~~~RRRRooooo~~~~~~~~~~oo~~~~~~~~~ooooooRRRRR~~",
@@ -204,6 +204,17 @@
   },
   {
    "when": {
+    "flag": "humdrum.isle",
+    "not": "humdrum.beat"
+   },
+   "text": "He's right there. Go and talk to him.",
+   "at": [
+    22,
+    15
+   ]
+  },
+  {
+   "when": {
     "flag": [
      "humdrum.sw",
      "humdrum.se"
@@ -240,12 +251,23 @@
   },
   {
    "when": {
+    "flag": "humdrum.clash",
     "not": "humdrum.beat"
    },
-   "text": "The roar is too strong to walk into. Two winds cross the gap, but they cancel out. Shut one.",
+   "text": "Two winds cancel each other out. What if there were only one?",
    "at": [
     5,
     13
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.beat"
+   },
+   "text": "The roar is too strong to walk into. Is there a wind that could carry him over?",
+   "at": [
+    10,
+    16
    ]
   }
  ],
@@ -316,6 +338,23 @@
    "when": {
     "not": "humdrum.beat"
    }
+  },
+  {
+   "at": [
+    6,
+    5,
+    38,
+    22
+   ],
+   "dir": [
+    0,
+    -1
+   ],
+   "when": {
+    "flag": "humdrum.hum",
+    "not": "humdrum.treasure"
+   },
+   "wool": true
   },
   {
    "at": [

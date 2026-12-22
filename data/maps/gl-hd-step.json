@@ -91,6 +91,16 @@
  "aims": [
   {
    "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
+  {
+   "when": {
     "flag": "humdrum.out",
     "not": "humdrum.done"
    },

@@ -11,13 +11,13 @@ const parts = [
     await a.use("vent"); await a.shot("03-vent"); await a.through(8, 6, PP);
   },
   async (a) => { // the peaks: two arrows and a windmill
-    await a.shot("04-peaks"); await a.use("v1"); await a.shot("05-arrow"); await fly(a, 33, 17, 33, 11); await a.shot("06-wrong-side"); await a.use("mill"); await ladder(a, "neback"); await a.use("v1");
+    await a.shot("04-peaks"); await fly(a, 33, 17, 33, 11); await a.shot("06-wrong-side"); await a.use("mill"); await ladder(a, "neback"); await a.use("v1"); await a.shot("05-arrow");
     await fly(a, 9, 17, 9, 11).catch(() => {}); await a.fight("gl-adv-humdrum-hushwings"); await a.read(); await a.has("the hushwings are back in bed", f("nw")); await a.shot("07-hushwings"); await a.use("v2"); await a.has("the windmill turns", f("mill")); await a.shot("08-mill");
     await fly(a, 18, 9, 26, 9); await a.use("find-eastend"); await fly(a, 26, 11, 23, 13); await a.shot("09-kites"); await a.use("find-islet"); await a.use("kites"); await ladder(a, "isletback"); await a.use("loose-pipenookway"); await a.use("find-pipenook");
     await fly(a, 9, 17, 9, 11); await fly(a, 18, 9, 26, 9); await a.to(36, 4); await a.has("the gate is wedged open", f("wedge")); await a.through(36, 0, EC);
   },
   async (a) => { // the caves: listen
-    await a.shot("10-caves"); await a.use("stone1"); await a.choose("Along the passage on the right"); await a.shot("11-shout"); await a.use("find-deadend1"); await a.to(20, 25); await a.use("stone2"); await a.choose("Down"); await a.use("find-teapot"); await a.has("a hat for Loughlan", "hat.hd-teapot"); await a.shot("12-moss");
+    await a.shot("10-caves"); await a.to(8, 25); await a.use("stone1"); await a.choose("Along the passage on the right"); await a.shot("11-shout"); await a.use("find-deadend1"); await a.to(20, 25); await a.use("stone2"); await a.choose("Down"); await a.use("find-teapot"); await a.has("a hat for Loughlan", "hat.hd-teapot"); await a.shot("12-moss");
     await a.use("stone2"); await a.choose("Right"); await a.to(36, 20); await a.fight("gl-adv-humdrum-rattlers"); await a.read(); await a.has("the rattle beetles have gone to be cross somewhere else", f("rattled")); await a.use("stone3"); await a.choose("Left"); await a.shot("13-stone3");
     await a.to(30, 13); await a.has("somebody small", f("seen")); await a.shot("14-seen"); await a.use("find-longway"); await fly(a, 9, 21, 9, 23); await a.to(15, 12); await a.through(14, 10, MO);
   },
@@ -31,7 +31,7 @@ const parts = [
     await a.use("wv"); await a.shot("22-curtain"); await a.use("pipe0"); await a.use("pardon"); await a.choose("Let him stay there"); await a.shot("23-pardon"); await a.use("pipe1"); await a.use("wv"); await a.use("pipe2"); await a.has("DOOOM, DAAA, DEEE", f("tune")); await a.shot("24-tune"); await a.use("loose-woolnookway"); await a.use("find-woolnook"); await a.through(20, 0, HO);
   },
   async (a) => { // the hollow: Thrum
-    await a.to(22, 27); await a.has("he's calling somebody", f("met")); await a.shot("25-hollow"); await a.to(9, 16); await a.has("two winds, nose to nose", f("clash")); await a.shot("26-clash"); await a.use("se"); await fly(a, 10, 15, 18, 15); await a.shot("27-island");
+    await a.to(22, 27); await a.has("he's calling somebody", f("met")); await a.shot("25-hollow"); await a.to(9, 16); await a.has("two winds, nose to nose", f("clash")); await a.shot("26-clash"); await a.use("se"); await fly(a, 10, 15, 18, 15); await a.shot("27-island"); await a.use("thrum"); await a.choose("Not yet"); await ladder(a, "islandback"); await fly(a, 10, 15, 18, 15);
     await a.use("thrum"); await a.choose("Ready, Charlee?"); await a.shot("28-fight"); await a.fight("gl-adv-humdrum-thrum"); await a.read(); await a.has("Thrum sits down", f("beat")); await a.shot("29-sad"); await a.use("sw"); await a.use("se"); await fly(a, 22, 12, 22, 3); await a.shot("30-shutter");
     await a.use("great"); await a.has("the mountain hums", f("hum")); await a.shot("31-hum"); await a.use("hullo2"); await a.use("treasure"); await a.has("the treasure", f("treasure")); await a.shot("32-treasure"); await a.use("ride"); await a.choose("Hold on tight, Charlee!");
     if ((await a.state()).map !== LD) a.fail("the ride didn't land on the ledge"); if (!(await a.flags())[f("done")]) await a.to(32, 10); await a.has("the end", f("done"), q("end")); await a.shot("33-end"); await a.through(41, 12, KM); await a.shot("34-home"); if ((await a.state()).stage !== "g21") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");

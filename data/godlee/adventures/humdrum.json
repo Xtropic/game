@@ -76,6 +76,13 @@
  "goal": "humdrum.done",
  "level": null,
  "quiet": [
+  "humdrum.call10",
+  "humdrum.call11",
+  "humdrum.call20",
+  "humdrum.call21",
+  "humdrum.call22",
+  "humdrum.call30",
+  "humdrum.call31",
   "humdrum.islet",
   "humdrum.vented",
   "humdrum.arrowed",

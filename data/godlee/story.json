@@ -19252,10 +19252,7 @@
            "g104",
            "g105",
            "g106",
-           "g107",
-           "g108",
-           "g109",
-           "g110"
+           "g107"
           ]
          },
          "then": [
@@ -19274,16 +19271,41 @@
          ],
          "else": [
           {
-           "say": "humdrum-zimba",
-           "text": "\"THREE NIGHTS AGO, IT STOPPED! NOT A PEEP! DOWN IN THE CITY THEY SAY THEY SAW A GREY SHIP, AND IT MUST HAVE BEEN THAT!\""
-          },
-          {
-           "say": "rhea",
-           "text": "\"Has anybody been up to look?\""
-          },
-          {
-           "say": "humdrum-zimba",
-           "text": "\"...NO. NOBODY'S BEEN UP TO LOOK.\""
+           "if": {
+            "stage": [
+             "g108",
+             "g109",
+             "g110"
+            ]
+           },
+           "then": [
+            {
+             "say": "humdrum-zimba",
+             "text": "\"THREE NIGHTS AGO, IT STOPPED! NOT A PEEP! AND EVERYBODY'S BEEN TOO BUSY CELEBRATING TO NOTICE!\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"Has anybody been up to look?\""
+            },
+            {
+             "say": "humdrum-zimba",
+             "text": "\"...NO. NOBODY'S BEEN UP TO LOOK.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "humdrum-zimba",
+             "text": "\"THREE NIGHTS AGO, IT STOPPED! NOT A PEEP! DOWN IN THE CITY THEY SAY THEY SAW A GREY SHIP, AND IT MUST HAVE BEEN THAT!\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"Has anybody been up to look?\""
+            },
+            {
+             "say": "humdrum-zimba",
+             "text": "\"...NO. NOBODY'S BEEN UP TO LOOK.\""
+            }
+           ]
           }
          ]
         },
@@ -19360,7 +19382,7 @@
    ],
    "when": {
     "not": [
-     "humdrum.out",
+     "quest.humdrum.4",
      "recruited.zimba"
     ]
    },
@@ -19522,6 +19544,20 @@
    "name": "A knitted flask cosy"
   },
   {
+   "id": "humdrum-post",
+   "map": "gl-kitemeadow",
+   "x": 4,
+   "y": 9,
+   "look": "hd-signpost",
+   "talk": [
+    {
+     "say": "",
+     "text": "An arrow, pointing west over the rope bridge. THE HUMDRUMS. MIND YOUR HAT."
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
    "id": "humdrum-v1",
    "map": "gl-hd-pipes",
    "x": 22,
@@ -19552,8 +19588,10 @@
     },
     {
      "if": {
-      "flag": "humdrum.v2",
-      "not": "humdrum.v1"
+      "flag": [
+       "humdrum.v1",
+       "humdrum.v2"
+      ]
      },
      "then": [
       {
@@ -19634,8 +19672,10 @@
     },
     {
      "if": {
-      "flag": "humdrum.v2",
-      "not": "humdrum.v1"
+      "flag": [
+       "humdrum.v1",
+       "humdrum.v2"
+      ]
      },
      "then": [
       {
@@ -19956,6 +19996,27 @@
    "name": "A giant kite"
   },
   {
+   "id": "humdrum-voicegate",
+   "map": "gl-hd-echo",
+   "x": 31,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Iron bars across the passage. The bolt is on the other side, much too far away to reach."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Unless there's somebody in there who could slide it for us.\""
+    }
+   ],
+   "when": {
+    "not": "humdrum.call32"
+   },
+   "name": "Bars, and a bolt on the far side"
+  },
+  {
    "id": "humdrum-stone1",
    "map": "gl-hd-echo",
    "x": 8,
@@ -20019,6 +20080,10 @@
         {
          "say": "",
          "text": "\"HELLO!\" ... ... hello ... ... hello ..."
+        },
+        {
+         "say": "",
+         "text": "Along the passage, one after another, the crystals hum and light up, and the dark rolls back as far as the shout can go."
         },
         {
          "say": "",
@@ -20239,6 +20304,10 @@
         {
          "say": "rhea",
          "text": "\"That's not an echo. Echoes only say what YOU say. There's SOMEBODY down there!\""
+        },
+        {
+         "say": "",
+         "text": "There's a scrabble, and a small grunt, and a clank. Somebody very short has just slid back a bolt."
         },
         {
          "set": {
@@ -20739,7 +20808,7 @@
        "else": [
         {
          "say": "humdrum-zimba",
-         "text": "\"TEA? I CAME IN THE BACK WAY! THERE'S A SHORT CUT, ON THE RIGHT! DID I NOT SAY?\""
+         "text": "\"TEA? I CAME ROUND BY THE SHORT CUT, ON THE RIGHT! I BOLTED IT BEHIND ME, FOR THE DRAUGHT! DID I NOT SAY THERE WAS A SHORT CUT?\""
         },
         {
          "say": "rhea",
@@ -20755,7 +20824,11 @@
     }
    ],
    "when": {
-    "not": "humdrum.out"
+    "flag": "quest.humdrum.4",
+    "not": [
+     "quest.humdrum.5",
+     "humdrum.out"
+    ]
    },
    "name": "Zimba"
   },
@@ -20784,8 +20857,8 @@
   {
    "id": "humdrum-blossom",
    "map": "gl-hd-green",
-   "x": 26,
-   "y": 23,
+   "x": 23,
+   "y": 26,
    "look": "glint",
    "talk": [
     {
@@ -21232,7 +21305,7 @@
      "else": [
       {
        "say": "",
-       "text": "A small hushwing, wound up so tightly in blue wool that only his ears stick out."
+       "text": "A small hushwing, wound up in blue wool from top to toe, with one eye and one wing sticking out."
       },
       {
        "say": "rhea",
@@ -21354,7 +21427,11 @@
     }
    ],
    "when": {
-    "not": "humdrum.beat"
+    "flag": "quest.humdrum.5",
+    "not": [
+     "quest.humdrum.6",
+     "humdrum.beat"
+    ]
    },
    "name": "Zimba"
   },
@@ -21541,6 +21618,44 @@
      ]
     }
    ],
+   "name": "A rope ladder"
+  },
+  {
+   "id": "humdrum-islandback",
+   "map": "gl-hd-hollow",
+   "x": 26,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "Swing back across to the path?",
+     "options": [
+      {
+       "label": "Yes",
+       "do": [
+        {
+         "set": {
+          "humdrum.isle": false
+         }
+        },
+        {
+         "hop": {
+          "x": 26,
+          "y": 24
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "humdrum.beat"
+   },
    "name": "A rope ladder"
   },
   {
@@ -21939,6 +22054,51 @@
            "text": "\"AROOOOOO!\""
           },
           {
+           "goto": {
+            "map": "gl-hd-wool",
+            "x": 6,
+            "y": 18,
+            "facing": "right"
+           }
+          },
+          {
+           "hop": {
+            "x": 34,
+            "y": 8,
+            "fly": true
+           }
+          },
+          {
+           "goto": {
+            "map": "gl-hd-green",
+            "x": 8,
+            "y": 22,
+            "facing": "right"
+           }
+          },
+          {
+           "hop": {
+            "x": 32,
+            "y": 9,
+            "fly": true
+           }
+          },
+          {
+           "goto": {
+            "map": "gl-hd-pipes",
+            "x": 38,
+            "y": 6,
+            "facing": "left"
+           }
+          },
+          {
+           "hop": {
+            "x": 8,
+            "y": 20,
+            "fly": true
+           }
+          },
+          {
            "fade": "Down, as softly as a feather."
           },
           {
@@ -21993,6 +22153,251 @@
       {
        "say": "humdrum-mender",
        "text": "\"I tried to tie a knot in time to it. Now I'm part of this kite.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "humdrum-mender",
+         "text": "\"Nothing up there today but birds and kites. I looked for an hour, just to enjoy it.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g32",
+           "g33",
+           "g34",
+           "g35",
+           "g36",
+           "g37",
+           "g38",
+           "g39",
+           "g40",
+           "g41",
+           "g42",
+           "g43",
+           "g44",
+           "g45",
+           "g46",
+           "g47",
+           "g48",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g56",
+           "g57",
+           "g58",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g63",
+           "g64",
+           "g65",
+           "g66",
+           "g67",
+           "g68",
+           "g69",
+           "g70",
+           "g71",
+           "g72",
+           "g73",
+           "g74",
+           "g75",
+           "g76",
+           "g77",
+           "g78",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g84",
+           "g85",
+           "g86",
+           "g87",
+           "g88",
+           "g89",
+           "g90",
+           "g91",
+           "g92",
+           "g93",
+           "g94",
+           "g95",
+           "g96",
+           "g97",
+           "g98",
+           "g99",
+           "g100",
+           "g101",
+           "g102",
+           "g103",
+           "g104",
+           "g105",
+           "g106",
+           "g107"
+          ]
+         },
+         "then": [
+          {
+           "say": "humdrum-mender",
+           "text": "\"The grey ships fly low now, in a line, always east. And they come back lower. Heavier. What do they carry that you can't see?\""
+          },
+          {
+           "say": "humdrum-mender",
+           "text": "\"I've painted this kite three shades brighter than usual. On purpose.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "stage": [
+             "g27",
+             "g28",
+             "g29",
+             "g30",
+             "g31",
+             "g32",
+             "g33",
+             "g34",
+             "g35",
+             "g36",
+             "g37",
+             "g38",
+             "g39",
+             "g40",
+             "g41",
+             "g42",
+             "g43",
+             "g44",
+             "g45",
+             "g46",
+             "g47",
+             "g48",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g56",
+             "g57",
+             "g58",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g63",
+             "g64",
+             "g65",
+             "g66",
+             "g67",
+             "g68",
+             "g69",
+             "g70",
+             "g71",
+             "g72",
+             "g73",
+             "g74",
+             "g75",
+             "g76",
+             "g77",
+             "g78",
+             "g79",
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g84",
+             "g85",
+             "g86",
+             "g87",
+             "g88",
+             "g89",
+             "g90",
+             "g91",
+             "g92",
+             "g93",
+             "g94",
+             "g95",
+             "g96",
+             "g97",
+             "g98",
+             "g99",
+             "g100",
+             "g101",
+             "g102",
+             "g103",
+             "g104",
+             "g105",
+             "g106",
+             "g107"
+            ]
+           },
+           "then": [
+            {
+             "say": "humdrum-mender",
+             "text": "\"The day of the Clash I counted the grey ships from this very rock. I stopped at eleven. My fingers were cold, and so was the rest of me.\""
+            },
+            {
+             "say": "humdrum-mender",
+             "text": "\"I've been mending kites ever since. It's something to do with your hands.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "humdrum-mender",
+             "text": "\"I can see for miles from up here. There was a ship last week, a grey one, no flag. It went round and round, as if it had lost something.\""
+            },
+            {
+             "say": "humdrum-mender",
+             "text": "\"Kites are better company. Kites never look at you like that.\""
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Norgay the kite-mender"
+  },
+  {
+   "id": "humdrum-geese",
+   "map": "gl-hd-step",
+   "x": 11,
+   "y": 13,
+   "look": "cs-girl2",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "say": "humdrum-geese",
+       "text": "\"Forty-two! All forty-two! They came back in a V, honking their heads off, and landed right in the west valley.\""
       }
      ],
      "else": [
@@ -22074,20 +22479,17 @@
          "g104",
          "g105",
          "g106",
-         "g107",
-         "g108",
-         "g109",
-         "g110"
+         "g107"
         ]
        },
        "then": [
         {
-         "say": "humdrum-mender",
-         "text": "\"The grey ships fly low now, in a line, always east. And they come back lower. Heavier. What do they carry that you can't see?\""
+         "say": "humdrum-geese",
+         "text": "\"The geese won't land in the west valley any more. They look down, and they keep going.\""
         },
         {
-         "say": "humdrum-mender",
-         "text": "\"I've painted this kite three shades brighter than usual. On purpose.\""
+         "say": "humdrum-geese",
+         "text": "\"They know something's wrong with it before we do. I write it all down, in case somebody needs it.\""
         }
        ],
        "else": [
@@ -22174,253 +22576,33 @@
            "g104",
            "g105",
            "g106",
-           "g107",
-           "g108",
-           "g109",
-           "g110"
+           "g107"
           ]
          },
          "then": [
           {
-           "say": "humdrum-mender",
-           "text": "\"The day of the Clash I counted the grey ships from this very rock. I stopped at eleven. My fingers were cold, and so was the rest of me.\""
+           "say": "humdrum-geese",
+           "text": "\"Thirty-nine. There were forty-two before the grey ships came to the Clash. I hope they're only late.\""
           },
           {
-           "say": "humdrum-mender",
-           "text": "\"I've been mending kites ever since. It's something to do with your hands.\""
+           "say": "rhea",
+           "text": "\"Geese look after each other. If one's too tired, others often drop down and wait with it.\""
           }
          ],
          "else": [
           {
-           "say": "humdrum-mender",
-           "text": "\"I can see for miles from up here. There was a ship last week, a grey one, no flag. It went round and round, as if it had lost something.\""
+           "say": "humdrum-geese",
+           "text": "\"Forty-one, forty-two... Bar-headed geese! They cross the highest mountains in the world.\""
           },
           {
-           "say": "humdrum-mender",
-           "text": "\"Kites are better company. Kites never look at you like that.\""
+           "say": "rhea",
+           "text": "\"How do they breathe up there?\""
+          },
+          {
+           "say": "humdrum-geese",
+           "text": "\"Big lungs, and special blood that grabs hold of the air. But yesterday they went the long way round. Something grey was in their road.\""
           }
          ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "name": "Norgay the kite-mender"
-  },
-  {
-   "id": "humdrum-geese",
-   "map": "gl-hd-step",
-   "x": 11,
-   "y": 13,
-   "look": "cs-girl2",
-   "talk": [
-    {
-     "if": {
-      "stage": [
-       "g32",
-       "g33",
-       "g34",
-       "g35",
-       "g36",
-       "g37",
-       "g38",
-       "g39",
-       "g40",
-       "g41",
-       "g42",
-       "g43",
-       "g44",
-       "g45",
-       "g46",
-       "g47",
-       "g48",
-       "g49",
-       "g50",
-       "g51",
-       "g52",
-       "g53",
-       "g54",
-       "g55",
-       "g56",
-       "g57",
-       "g58",
-       "g59",
-       "g60",
-       "g61",
-       "g62",
-       "g63",
-       "g64",
-       "g65",
-       "g66",
-       "g67",
-       "g68",
-       "g69",
-       "g70",
-       "g71",
-       "g72",
-       "g73",
-       "g74",
-       "g75",
-       "g76",
-       "g77",
-       "g78",
-       "g79",
-       "g80",
-       "g81",
-       "g82",
-       "g83",
-       "g84",
-       "g85",
-       "g86",
-       "g87",
-       "g88",
-       "g89",
-       "g90",
-       "g91",
-       "g92",
-       "g93",
-       "g94",
-       "g95",
-       "g96",
-       "g97",
-       "g98",
-       "g99",
-       "g100",
-       "g101",
-       "g102",
-       "g103",
-       "g104",
-       "g105",
-       "g106",
-       "g107",
-       "g108",
-       "g109",
-       "g110"
-      ]
-     },
-     "then": [
-      {
-       "say": "humdrum-geese",
-       "text": "\"The geese won't land in the west valley any more. They look down, and they keep going.\""
-      },
-      {
-       "say": "humdrum-geese",
-       "text": "\"They know something's wrong with it before we do. I write it all down, in case somebody needs it.\""
-      }
-     ],
-     "else": [
-      {
-       "if": {
-        "stage": [
-         "g27",
-         "g28",
-         "g29",
-         "g30",
-         "g31",
-         "g32",
-         "g33",
-         "g34",
-         "g35",
-         "g36",
-         "g37",
-         "g38",
-         "g39",
-         "g40",
-         "g41",
-         "g42",
-         "g43",
-         "g44",
-         "g45",
-         "g46",
-         "g47",
-         "g48",
-         "g49",
-         "g50",
-         "g51",
-         "g52",
-         "g53",
-         "g54",
-         "g55",
-         "g56",
-         "g57",
-         "g58",
-         "g59",
-         "g60",
-         "g61",
-         "g62",
-         "g63",
-         "g64",
-         "g65",
-         "g66",
-         "g67",
-         "g68",
-         "g69",
-         "g70",
-         "g71",
-         "g72",
-         "g73",
-         "g74",
-         "g75",
-         "g76",
-         "g77",
-         "g78",
-         "g79",
-         "g80",
-         "g81",
-         "g82",
-         "g83",
-         "g84",
-         "g85",
-         "g86",
-         "g87",
-         "g88",
-         "g89",
-         "g90",
-         "g91",
-         "g92",
-         "g93",
-         "g94",
-         "g95",
-         "g96",
-         "g97",
-         "g98",
-         "g99",
-         "g100",
-         "g101",
-         "g102",
-         "g103",
-         "g104",
-         "g105",
-         "g106",
-         "g107",
-         "g108",
-         "g109",
-         "g110"
-        ]
-       },
-       "then": [
-        {
-         "say": "humdrum-geese",
-         "text": "\"Thirty-nine. There were forty-two before the grey ships came to the Clash. I hope they're only late.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"Geese look after each other. If one's too tired, others often drop down and wait with it.\""
-        }
-       ],
-       "else": [
-        {
-         "say": "humdrum-geese",
-         "text": "\"Forty-one, forty-two... Bar-headed geese! They fly right over the highest mountains in the world.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"How do they breathe up there?\""
-        },
-        {
-         "say": "humdrum-geese",
-         "text": "\"Big lungs, and special blood that grabs hold of the air. But yesterday they went the long way round. Something grey was in their road.\""
         }
        ]
       }
@@ -22439,82 +22621,6 @@
     {
      "if": {
       "stage": [
-       "g32",
-       "g33",
-       "g34",
-       "g35",
-       "g36",
-       "g37",
-       "g38",
-       "g39",
-       "g40",
-       "g41",
-       "g42",
-       "g43",
-       "g44",
-       "g45",
-       "g46",
-       "g47",
-       "g48",
-       "g49",
-       "g50",
-       "g51",
-       "g52",
-       "g53",
-       "g54",
-       "g55",
-       "g56",
-       "g57",
-       "g58",
-       "g59",
-       "g60",
-       "g61",
-       "g62",
-       "g63",
-       "g64",
-       "g65",
-       "g66",
-       "g67",
-       "g68",
-       "g69",
-       "g70",
-       "g71",
-       "g72",
-       "g73",
-       "g74",
-       "g75",
-       "g76",
-       "g77",
-       "g78",
-       "g79",
-       "g80",
-       "g81",
-       "g82",
-       "g83",
-       "g84",
-       "g85",
-       "g86",
-       "g87",
-       "g88",
-       "g89",
-       "g90",
-       "g91",
-       "g92",
-       "g93",
-       "g94",
-       "g95",
-       "g96",
-       "g97",
-       "g98",
-       "g99",
-       "g100",
-       "g101",
-       "g102",
-       "g103",
-       "g104",
-       "g105",
-       "g106",
-       "g107",
        "g108",
        "g109",
        "g110"
@@ -22523,22 +22629,13 @@
      "then": [
       {
        "say": "humdrum-painter",
-       "text": "\"They say there are places now with no colour in them at all. Not even a bit.\""
-      },
-      {
-       "say": "humdrum-painter",
-       "text": "\"So I'm painting this one as carefully as I can. Somebody might need to copy it, one day.\""
+       "text": "\"Finished! All seven colours! It took a year. It rained the whole time, which is the point, I suppose.\""
       }
      ],
      "else": [
       {
        "if": {
         "stage": [
-         "g27",
-         "g28",
-         "g29",
-         "g30",
-         "g31",
          "g32",
          "g33",
          "g34",
@@ -22614,30 +22711,126 @@
          "g104",
          "g105",
          "g106",
-         "g107",
-         "g108",
-         "g109",
-         "g110"
+         "g107"
         ]
        },
        "then": [
         {
          "say": "humdrum-painter",
-         "text": "\"I used to paint portraits, down in the city. After the ships came, everybody looked so worried that I ran out of blue.\""
+         "text": "\"They say there are places now with no colour in them at all. Not even a bit.\""
         },
         {
          "say": "humdrum-painter",
-         "text": "\"So I came up here to paint something cheerful.\""
+         "text": "\"So I'm painting this one as carefully as I can. Somebody might need to copy it, one day.\""
         }
        ],
        "else": [
         {
-         "say": "humdrum-painter",
-         "text": "\"Don't talk to me, it'll go! Red, orange, yellow... bother. It's gone. No! It's back!\""
-        },
-        {
-         "say": "humdrum-painter",
-         "text": "\"I've been up here nine days. So far I've finished the red.\""
+         "if": {
+          "stage": [
+           "g27",
+           "g28",
+           "g29",
+           "g30",
+           "g31",
+           "g32",
+           "g33",
+           "g34",
+           "g35",
+           "g36",
+           "g37",
+           "g38",
+           "g39",
+           "g40",
+           "g41",
+           "g42",
+           "g43",
+           "g44",
+           "g45",
+           "g46",
+           "g47",
+           "g48",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g56",
+           "g57",
+           "g58",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g63",
+           "g64",
+           "g65",
+           "g66",
+           "g67",
+           "g68",
+           "g69",
+           "g70",
+           "g71",
+           "g72",
+           "g73",
+           "g74",
+           "g75",
+           "g76",
+           "g77",
+           "g78",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g84",
+           "g85",
+           "g86",
+           "g87",
+           "g88",
+           "g89",
+           "g90",
+           "g91",
+           "g92",
+           "g93",
+           "g94",
+           "g95",
+           "g96",
+           "g97",
+           "g98",
+           "g99",
+           "g100",
+           "g101",
+           "g102",
+           "g103",
+           "g104",
+           "g105",
+           "g106",
+           "g107"
+          ]
+         },
+         "then": [
+          {
+           "say": "humdrum-painter",
+           "text": "\"I used to paint portraits, down in the city. After the ships came, everybody looked so worried that I ran out of blue.\""
+          },
+          {
+           "say": "humdrum-painter",
+           "text": "\"So I came up here to paint something cheerful.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "humdrum-painter",
+           "text": "\"Don't talk to me, it'll go! Red, orange, yellow... bother. It's gone. No! It's back!\""
+          },
+          {
+           "say": "humdrum-painter",
+           "text": "\"I've been up here nine days. So far I've finished the red.\""
+          }
+         ]
         }
        ]
       }
@@ -26025,7 +26218,7 @@
   {
    "id": "wild-kitemeadow",
    "map": "gl-kitemeadow",
-   "x": 14,
+   "x": 16,
    "y": 9,
    "look": "glint",
    "talk": [
@@ -27467,8 +27660,8 @@
   {
    "id": "q-tashi-fight",
    "map": "gl-kitemeadow",
-   "x": 6,
-   "y": 8,
+   "x": 29,
+   "y": 11,
    "look": "glint",
    "talk": [
     {
@@ -27743,8 +27936,8 @@
   {
    "id": "q-sonam-find",
    "map": "gl-kitemeadow",
-   "x": 29,
-   "y": 11,
+   "x": 13,
+   "y": 8,
    "look": "glint",
    "talk": [
     {
@@ -37055,7 +37248,7 @@
     17
    ],
    "when": {
-    "not": "humdrum.v1"
+    "flag": "humdrum.v1"
    },
    "do": [
     {
@@ -37090,7 +37283,7 @@
     17
    ],
    "when": {
-    "not": "humdrum.v1"
+    "flag": "humdrum.v1"
    },
    "do": [
     {
@@ -37125,7 +37318,7 @@
     17
    ],
    "when": {
-    "flag": "humdrum.v1"
+    "not": "humdrum.v1"
    },
    "do": [
     {
@@ -37160,7 +37353,7 @@
     17
    ],
    "when": {
-    "flag": "humdrum.v1"
+    "not": "humdrum.v1"
    },
    "do": [
     {
@@ -39378,7 +39571,7 @@
     },
     {
      "say": "rhea",
-     "text": "\"We've been shouting for ten minutes. I think somebody's come to complain.\""
+     "text": "\"We've been making a lot of noise. I think somebody's come to complain.\""
     },
     {
      "if": {
@@ -39539,6 +39732,28 @@
     },
     {
      "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "area": [
+    17,
+    12,
+    27,
+    18
+   ],
+   "when": {
+    "not": [
+     "humdrum.beat",
+     "humdrum.isle"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.isle": true
+     }
     }
    ]
   },
