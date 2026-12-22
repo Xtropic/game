@@ -67,10 +67,10 @@ def _ladder(im, k, h): [rope(im, [(x, 0), (x, h)], k, .07) for x in (.2, .9)]; [
 def ropeladderlow(im, d, k, _="1"): _ladder(im, k, 5.9)
 @thing(1.1, 2.6)
 def ropeladderhigh(im, d, k, _="1"): _ladder(im, k, 2.5)
-@thing(2.8, 3.8)
+@thing(3.4, 3.95)
 def palm(im, d, k, _="1"):
-    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((.85 * k, 3.45 * k, 2.1 * k, 3.8 * k), fill=(40, 30, 30, 105)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .07)))
-    P = [(1.4 + .35 * math.sin(t * 2.2), 3.7 - 2.6 * t) for t in np.linspace(0, 1, 14)]
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((1.0 * k, 3.5 * k, 2.25 * k, 3.8 * k), fill=(40, 30, 30, 105)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .07)))
+    P = [(1.55 + .35 * math.sin(t * 2.2), 3.7 - 2.6 * t) for t in np.linspace(0, 1, 14)]
     for a, b, i in zip(P, P[1:], range(20)): bar(im, a, b, .3 - .008 * i, (186, 138, 88) if i % 2 else (164, 116, 70), k)
     x, y = P[-1]
     for a in (-2.9, -2.35, -1.75, -1.2, -.55, -.05, .35, 3.4):
@@ -104,6 +104,32 @@ def sockline(im, d, k, _="1"):  # forty single socks, drying
 def deckchair(im, d, k, col="e8584e"): c = rgbof(col); [bar(im, a, b, .08, PALE, k) for a, b in (((.12, 1.02), (.8, .2)), ((.2, .55), (.88, 1.02)))]; [poly(im, [(x, .2), (x + .13, .2), (x + .06, .82), (x - .07, .82)], c if i % 2 else (252, 246, 230), k, .85, 1.1, 2) for i, x in enumerate((.28, .4, .52, .64))]
 @thing(1.4, 1.4)
 def mopbucket(im, d, k, _="1"): bar(im, (.5, .8), (1.2, .06), .09, PALE, k); poly(im, [(.15, .6), (.95, .6), (.85, 1.3), (.25, 1.3)], (96, 164, 190), k); disc(im, .55, .6, .4, (190, 232, 244), k, .12); [disc(im, x, .52, .09, (250, 252, 255), k) for x in (.35, .55, .72)]
+@thing(.9, 4)
+def boathook(im, d, k, _="1"): bar(im, (.45, 3.95), (.45, .5), .12, PALE, k); [bar(im, (.45, y), (.45, y + .3), .13, (232, 88, 78), k) for y in (1.0, 1.7)]; q = ImageDraw.Draw(im); q.arc((.42 * k, .08 * k, .82 * k, .6 * k), 180, 60, fill=INK, width=int(.15 * k)); q.arc((.44 * k, .1 * k, .8 * k, .58 * k), 184, 56, fill=GOLD, width=int(.1 * k)); poly(im, [(.36, .55), (.54, .55), (.45, .02)], GOLD, k)
+@thing(9, 1.6)
+def march(im, d, k, _="1"):  # boot, boot, boot, boot: very nearly in step
+    P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public-godlee", "battle", "gl-bootcrab.webp"); crab = Image.open(P).convert("RGBA")
+    for i, (hue, h, up) in enumerate(((None, 1.3, .05), (150, 1.1, .2), (60, 1.2, 0), (150, 1.05, .12), (60, 1.1, .22), (None, 1.0, .02), (150, 1.15, .16), (60, 1.0, .06))):
+        q = crab.resize((int(crab.width * h * k / crab.height), int(h * k)), Image.LANCZOS)
+        if hue is not None: a = np.asarray(q).astype(np.float32).copy(); a[..., :3] = cityart._hue(a[..., :3], hue); q = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+        im.alpha_composite(q, (int((.05 + i * 1.1) * k), int((1.55 - h - up) * k)))
+def _panel(im, k, n, w):  # the inside wall of a ship: upright boards, a rail and a skirting board
+    c, r = ((206, 150, 96), (150, 96, 58)) if n == "1" else ((190, 66, 84), GOLD); [box(im, i * .5 + .01, .15, (i + 1) * .5 - .01, 2.8, tuple(int(v * (1 - .06 * (i % 2))) for v in c), k, .02, .8, 1.12) for i in range(2 * w)]; box(im, 0, 0, w, .26, r, k, .03); box(im, 0, 1.85, w, 2.02, r, k, .02); box(im, 0, 2.7, w, 3, r, k, .03)
+@thing(2, 3)
+def panel(im, d, k, n="1"): _panel(im, k, n, 2)
+@thing(1, 3)
+def panelhalf(im, d, k, n="1"): _panel(im, k, n, 1)
+@thing(24, 2.4)
+def hullshadow(im, d, k, _="1"): g = Image.new("RGBA", im.size, (10, 50, 80, 0)); ImageDraw.Draw(g).ellipse((1 * k, .3 * k, 23 * k, 2.1 * k), fill=(10, 50, 80, 120)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .25)))
+@thing(6, 3)
+def ripples(im, d, k, n="1"):  # sunlight on a sea a long way down
+    r = np.random.default_rng(int(n)); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g)
+    for i in range(9): x, y, w = r.uniform(.2, 4.6), r.uniform(.3, 2.7), r.uniform(.5, 1.2); q.line([((x + w * t) * k, (y + .09 * math.sin(t * 9)) * k) for t in np.linspace(0, 1, 14)], fill=(236, 252, 255, 170), width=int(.05 * k), joint="curve")
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(2)))
+@thing(8, 5)
+def isle(im, d, k, _="1"):  # the beach, no bigger than a biscuit, and forty dots on it, all in rows
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g); q.ellipse((.2 * k, .5 * k, 7.8 * k, 4.6 * k), fill=(140, 226, 226, 200)); q.ellipse((.8 * k, .9 * k, 7.2 * k, 4.1 * k), fill=(252, 236, 200, 255)); [q.ellipse(((x - .32) * k, (y - .3) * k, (x + .32) * k, (y + .3) * k), fill=(84, 164, 92, 255)) for x, y in ((1.8, 1.8), (5.9, 1.7), (6.2, 3.1))]
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(5))); q = ImageDraw.Draw(im); [q.ellipse(((2.6 + i * .3 - .06) * k, (2.0 + j * .32 - .06) * k, (2.6 + i * .3 + .06) * k, (2.0 + j * .32 + .06) * k), fill=(206, 86, 66)) for i in range(10) for j in range(4)]
 @thing(8, 5)
 def rug(im, d, k, col="3f6fb0"):
     c = rgbof(col); q = ImageDraw.Draw(im)
@@ -166,15 +192,15 @@ def orangetree(im, d, k, _="1"):
     bar(im, (1.3, 3.35), (1.3, 1.9), .28, (150, 104, 66), k); r = np.random.default_rng(6)
     for x, y, z in ((.75, 1.5, .62), (1.9, 1.5, .62), (1.3, .85, .72), (1.3, 1.65, .7)): disc(im, x, y, z, (72, 150, 74), k, z * .9)
     for i in range(16): a, q = r.uniform(0, 6.28), r.uniform(.1, .95); disc(im, 1.3 + math.cos(a) * q, 1.3 + math.sin(a) * q * .85, .13, (248, 152, 44), k)
-@thing(1.2, 1.1)
+@thing(1.4, 1.1)
 def wateringcan(im, d, k, _="1"): bar(im, (.75, .7), (1.12, .3), .11, (96, 164, 150), k); box(im, .2, .4, .8, 1.02, (112, 184, 168), k, .08); q = ImageDraw.Draw(im); q.arc((.05 * k, .1 * k, .7 * k, .75 * k), 150, 330, fill=INK, width=int(.09 * k)); disc(im, 1.12, .3, .1, (96, 164, 150), k)
 @thing(1.3, .9)
 def fallenoranges(im, d, k, _="1"): [disc(im, x, y, .12, c, k) for x, y, c in ((.3, .5, (248, 152, 44)), (.62, .66, (240, 130, 36)), (.95, .42, (250, 172, 66)))]; poly(im, [(.42, .3), (.6, .2), (.7, .32), (.52, .4)], (84, 160, 80), k, .8, 1.2, 2)
-@thing(1.5, 1.7)
-def globe(im, d, k, _="1"):  # the world in brass, in a ring
+@thing(1.5, 1.5)
+def globe(im, d, k, _="1"):  # the world, in a brass ring
     disc(im, .75, .75, .66, BRASS, k); disc(im, .75, .75, .55, (86, 164, 206), k); q = ImageDraw.Draw(im)
     for P in ([(.4, .5), (.6, .36), (.78, .48), (.7, .68), (.5, .72)], [(.82, .8), (1.0, .7), (1.12, .84), (1.0, 1.04), (.86, 1.0)], [(.5, .95), (.62, .88), (.68, 1.06), (.56, 1.14)]): q.polygon([(x * k, y * k) for x, y in P], fill=(122, 186, 92), outline=INK)
-    bar(im, (.12, 1.3), (1.38, .2), .05, GOLD, k); poly(im, [(.45, 1.4), (1.05, 1.4), (1.2, 1.66), (.3, 1.66)], DARK, k)
+    bar(im, (.22, 1.2), (1.28, .3), .05, GOLD, k)
 @thing(18, 10.6)
 def globetrack(im, d, k, _="1"):  # a brass groove in the floor: right, down and back to the middle, on to the left, down, and right again into its hollow
     P = [(1.5, .9), (17.5, .9), (17.5, 4.9), (9.5, 4.9), (1.5, 4.9), (1.5, 8.9), (17.5, 8.9)]
@@ -201,7 +227,7 @@ def goldtable(im, d, k, _="1"): poly(im, [(.2, .7), (2.2, .7), (2.35, 1.8), (.05
 def piano(im, d, k, _="1"): box(im, .1, .2, 3.3, 1.5, (92, 44, 52), k, .08); box(im, .05, 1.4, 3.35, 1.85, (112, 54, 62), k); box(im, .3, 1.5, 3.1, 1.74, (250, 246, 236), k, .02, .95, 1.03); q = ImageDraw.Draw(im); [q.rectangle((x * k, 1.5 * k, (x + .09) * k, 1.65 * k), fill=(40, 30, 34)) for x in np.arange(.4, 3.0, .2)]; [bar(im, (x, 2.55), (x, 1.85), .16, (92, 44, 52), k) for x in (.3, 3.1)]; [disc(im, x, 2.25, .14, GOLD, k, .08) for x in (.9, 1.4, 1.9, 2.4)]
 @thing(5, 3)
 def chandelier(im, d, k, _="1"):
-    rope(im, [(2.5, 0), (2.5, .8)], k, .06, GOLD); q = ImageDraw.Draw(im); q.arc((.3 * k, -.6 * k, 4.7 * k, 2.1 * k), 0, 180, fill=INK, width=int(.17 * k)); q.arc((.33 * k, -.57 * k, 4.67 * k, 2.07 * k), 0, 180, fill=GOLD, width=int(.11 * k))
+    rope(im, [(2.5, 0), (2.5, 2.05)], k, .06, GOLD); [rope(im, [(2.5, .15), (x, 1.05)], k, .045, GOLD) for x in (.45, 4.55)]; q = ImageDraw.Draw(im); q.arc((.3 * k, -.6 * k, 4.7 * k, 2.1 * k), 0, 180, fill=INK, width=int(.17 * k)); q.arc((.33 * k, -.57 * k, 4.67 * k, 2.07 * k), 0, 180, fill=GOLD, width=int(.11 * k))
     for i in range(7): x = .5 + i * .667; y = .75 + 1.3 * math.sqrt(max(0, 1 - ((x - 2.5) / 2.2) ** 2)); glow(im, x, y - .3, .32, (255, 226, 140), k); disc(im, x, y - .28, .11, (255, 244, 196), k, .16, .95, 1.05); disc(im, x, y + .25, .1, (178, 226, 244), k, .2)
 @thing(.9, 4.4)
 def golddoor(im, d, k, _="1"): box(im, .08, .1, .82, 4.3, GOLD, k, .1); [box(im, .2, y, .7, y + .8, (206, 150, 58), k, .05) for y in (.4, 1.45, 2.5, 3.4 - .02)]; disc(im, .45, 2.35, .12, (150, 214, 232), k)

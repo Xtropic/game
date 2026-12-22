@@ -148,6 +148,21 @@
    "when": {
     "flag": [
      "quest.countess.1",
+     "quest.countess.5",
+     "countess.untied"
+    ],
+    "not": "countess.done"
+   },
+   "text": "The raft has gone aground. Lean her left, and it'll float again.",
+   "at": [
+    4,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
      "countess.untied"
     ],
     "not": "countess.done"
