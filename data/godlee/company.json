@@ -1313,5 +1313,28 @@
   "down": [
    "might"
   ]
+ },
+ {
+  "id": "zimba",
+  "name": "Zimba",
+  "role": "Shutter-keeper",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.patch"
+  ],
+  "job": "craft",
+  "look": "hd-zimba",
+  "short": "Zimba",
+  "when": {
+   "flag": "met.zimba"
+  },
+  "arch": "scholar",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "finesse"
+  ]
  }
 ]

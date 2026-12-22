@@ -77,6 +77,10 @@
  "from": [
   "gl-harbour"
  ],
+ "first": {
+  "stage": "g8",
+  "glStar": true
+ },
  "music": "gl-mystery",
  "goal": "gurgle.done",
  "level": "gg.tide",

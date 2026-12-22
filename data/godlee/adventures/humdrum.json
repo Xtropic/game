@@ -1,0 +1,93 @@
+{
+ "id": "humdrum",
+ "name": "The Humdrums",
+ "land": "cloudspire",
+ "maps": [
+  "gl-hd-step",
+  "gl-hd-pipes",
+  "gl-hd-echo",
+  "gl-hd-green",
+  "gl-hd-wool",
+  "gl-hd-hollow"
+ ],
+ "rooms": [],
+ "hats": [
+  {
+   "id": "hd-nightcap",
+   "name": "A nightcap three metres long",
+   "from": "The Humdrums, on the ledge above the Green Shaft"
+  },
+  {
+   "id": "hd-teapot",
+   "name": "A knitted hat for a teapot, with a hole for the spout",
+   "from": "The Humdrums, where no echo comes back"
+  }
+ ],
+ "quests": [
+  {
+   "id": "humdrum",
+   "name": "The mountain that stopped humming",
+   "giver": "humdrum-zimba",
+   "steps": [
+    "Get past the wind on the Windy Step, west of the Kite Meadow, and go into the cave.",
+    "Send the wind to the windmill in the Pipe Gallery.",
+    "Find a way through the Say-Again Caves by shouting.",
+    "Stop the draught in the Green Shaft.",
+    "Play the three pipes in the Wool Rooms.",
+    "Find out what is roaring in the Great Hollow, and get the mountain humming."
+   ]
+  }
+ ],
+ "finds": [
+  "found.humdrum.stepnook",
+  "found.humdrum.lowstep",
+  "found.humdrum.pipenook",
+  "found.humdrum.eastend",
+  "found.humdrum.deadend1",
+  "found.humdrum.deadend2",
+  "found.humdrum.deadend3",
+  "hat.hd-teapot",
+  "found.humdrum.longway",
+  "hat.hd-nightcap",
+  "found.humdrum.ledgetin",
+  "found.humdrum.ferntin",
+  "found.humdrum.woolnook",
+  "found.humdrum.westjar"
+ ],
+ "people": [
+  "humdrum-zimba",
+  "humdrum-hullo1",
+  "humdrum-zimba2",
+  "humdrum-pardon",
+  "humdrum-zimba3",
+  "humdrum-thrum",
+  "humdrum-hullo2",
+  "humdrum-zimba4",
+  "humdrum-zimba5"
+ ],
+ "from": [
+  "gl-kitemeadow"
+ ],
+ "first": {
+  "stage": "g21"
+ },
+ "music": "gl-mystery",
+ "goal": "humdrum.done",
+ "level": null,
+ "quiet": [
+  "humdrum.vented",
+  "humdrum.blown",
+  "humdrum.arrowed",
+  "humdrum.flown",
+  "humdrum.gust",
+  "humdrum.upped",
+  "humdrum.curtain",
+  "humdrum.pardon",
+  "humdrum.pardonwaits",
+  "humdrum.clash",
+  "humdrum.stone1",
+  "humdrum.stone2",
+  "humdrum.stone3",
+  "humdrum.met"
+ ]
+}

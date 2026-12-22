@@ -165,9 +165,9 @@ class Adventure(City):
     def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.quiet = music, None, None, []; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
     def cave(A, id, name, w, h, start, **kw): A.maps[id] = Cave(A, id, name, w, h, start, **kw); return A.maps[id]
     def do(A, *talk): return A.lines(None, list(talk))  # a scene: "*narration", "L:Lee", "C:Charlee", or story steps
-    def goal(A, flag, quiet=()):
-        """quiet: flags nothing else waits for (a friend made on the way), so the test needn't try everything twice over them."""
-        A.end, A.quiet = flag, list(quiet)
+    def goal(A, flag, quiet=(), first=None):
+        """first: the flags Lee has the first time he could come here (default: the morning after the star). quiet: flags nothing else waits for (a friend made on the way), so the test needn't try everything twice over them."""
+        A.end, A.quiet = flag, list(quiet); A.first = first or {"stage": "g8", "glStar": True}
 
     # ---- the level
     def level(A, flag, names, look="water", up="The water is coming up!", down="The water is going down!"): A.lv, A.names, A.stuff, A.up, A.down = flag, names, look, up, down
@@ -262,7 +262,7 @@ class Adventure(City):
         """Saves the place (the city kit writes the maps and rooms), then its own list for the game."""
         A.folder = "adventures"; os.makedirs(os.path.join(DATA, "godlee", "adventures"), exist_ok=True); bad = [f"{m.id}: nothing can stand at {m.bad}\n{m.show()}" for m in A.maps.values() if m.bad]; assert not bad, "\n".join(bad)
         super().write(); p = os.path.join(DATA, "godlee", "cities", A.pid + ".json"); d = json.load(open(p)); os.remove(p)
-        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet)
+        d.update(first=A.first, music=A.music, goal=A.end, level=A.lv, quiet=A.quiet)
         with open(os.path.join(DATA, "godlee", "adventures", A.pid + ".json"), "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
 
 

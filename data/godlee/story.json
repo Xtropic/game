@@ -239,6 +239,17 @@
   "gurgle-prof5": "Professor Plunge",
   "plunge": "Professor Plunge",
   "gurgle-prof6": "Professor Plunge",
+  "humdrum-zimba": "Zimba, keeper of the shutters",
+  "humdrum-hullo": "Something small",
+  "humdrum-hullo1": "Something small",
+  "humdrum-zimba2": "Zimba",
+  "humdrum-pardon": "A hushwing in a knot",
+  "humdrum-zimba3": "Zimba",
+  "humdrum-thrum": "Thrum",
+  "humdrum-hullo2": "Hullo",
+  "humdrum-zimba4": "Zimba",
+  "zimba": "Zimba",
+  "humdrum-zimba5": "Zimba, keeper of the shutters",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -17835,6 +17846,2850 @@
    "name": "Professor Plunge"
   },
   {
+   "id": "humdrum-vent",
+   "map": "gl-hd-step",
+   "x": 20,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "sfx": "clank"
+    },
+    {
+     "if": {
+      "flag": "humdrum.vent"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.vent": false
+       }
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "humdrum.vent": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "not": "humdrum.vented"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.vented": true
+       }
+      },
+      {
+       "say": "",
+       "text": "The slats swing open. The wind comes whooshing out here instead, and the cave mouth goes quiet."
+      },
+      {
+       "say": "rhea",
+       "text": "\"The wind only wants to get out. Give it an easier way, and it takes that one!\""
+      },
+      {
+       "say": "",
+       "text": "Charlee stands in front of it with his mouth open, so his cheeks flap."
+      }
+     ]
+    }
+   ],
+   "name": "A shutter in the rock"
+  },
+  {
+   "id": "humdrum-stone0",
+   "map": "gl-hd-step",
+   "x": 14,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody has carved a wide open mouth in this stone. Lee can't help it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"HELLO!\""
+    },
+    {
+     "sfx": "echonone"
+    },
+    {
+     "say": "",
+     "text": "Nothing comes back. There's only sky out here, and sky is no good at echoes."
+    },
+    {
+     "say": "rhea",
+     "text": "\"An echo is a shout that hits something hard and bounces back. No wall, no echo.\""
+    }
+   ],
+   "name": "A stone with a mouth"
+  },
+  {
+   "id": "humdrum-sock",
+   "map": "gl-hd-step",
+   "x": 5,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.vent"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The sock hangs straight down. No wind here now."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "An enormous stripy sock on a pole, sticking straight out. Somebody has knitted a windsock, and made it an actual sock."
+      }
+     ]
+    }
+   ],
+   "name": "A very windy sock"
+  },
+  {
+   "id": "humdrum-zimba",
+   "map": "gl-hd-step",
+   "x": 29,
+   "y": 11,
+   "look": "hd-zimba",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "She has one hand on the rock. She's listening, and smiling."
+      },
+      {
+       "say": "humdrum-zimba",
+       "text": "\"Can you feel it? Right down in your socks.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"You're whispering!\""
+      },
+      {
+       "say": "humdrum-zimba",
+       "text": "\"DON'T TELL ANYONE!\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.humdrum.1"
+       },
+       "then": [
+        {
+         "say": "humdrum-zimba",
+         "text": "\"THE WIND'S LIKE MY OLD YAK! YOU CAN'T STOP IT! BUT YOU CAN OPEN A DIFFERENT GATE!\""
+        }
+       ],
+       "else": [
+        {
+         "mood": "funny"
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"HELLO! I SAID HELLO! OH GOOD, A BOY. AND A VERY LARGE EAR WITH A DOG ON IT.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Why are you shouting?\""
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"I'M NOT SHOUTING! THIS IS MY INDOOR VOICE!\""
+        },
+        {
+         "say": "",
+         "text": "Her name is Zimba. She has looked after the wind shutters for forty years, and it's rather noisy work."
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"THIS MOUNTAIN'S HOLLOW, LAD. FULL OF WIND. EVERY EVENING IT HUMS. ONE LOVELY LONG LOW NOTE, RIGHT DOWN IN YOUR SOCKS. THAT'S WHY IT'S CALLED THE HUMDRUMS!\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Because it's boring?\""
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"BECAUSE IT HUMS! AND IT DRUMS! BORING! THE CHEEK!\""
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"THREE NIGHTS AGO, IT STOPPED. NOT A PEEP. AND SOMETHING IN THERE HAS STARTED ROARING. I CAN'T FIND OUT WHAT. MY KNEES DON'T DO CAVES ANY MORE.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"We do caves. Don't we, Charlee?\""
+        },
+        {
+         "say": "ash",
+         "text": "\"Wuff!\""
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"THEN YOU'LL WANT THE FLAPPER! I KNITTED IT MYSELF!\""
+        },
+        {
+         "say": "",
+         "text": "It is a blanket in five colours, with a loop at each corner."
+        },
+        {
+         "say": "rhea",
+         "text": "\"What does it do?\""
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"WHEN THE WIND'S BEHIND YOU, HOLD ON TO THE LOOPS AND JUMP! IT'S HOW I GOT ABOUT, BEFORE THE KNEES!\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Like a flying squirrel. They can't really fly. They catch the air in a flap of skin, and glide.\""
+        },
+        {
+         "choose": "Go in and find out why the mountain stopped humming?",
+         "options": [
+          {
+           "label": "We'll find out",
+           "do": [
+            {
+             "set": {
+              "quest.humdrum.1": true
+             }
+            },
+            {
+             "toast": "Got the Flapper! With the wind behind him, Lee can sail over a gap."
+            },
+            {
+             "say": "humdrum-zimba",
+             "text": "\"ROUND THE CORNER TO THE CAVE! AND IF THE WIND WON'T LET YOU IN, FIND IT ANOTHER WAY OUT!\""
+            }
+           ]
+          },
+          {
+           "label": "Not yet",
+           "do": [
+            {
+             "say": "humdrum-zimba",
+             "text": "\"TAKE YOUR TIME! I'VE GOT A SLEEVE TO FINISH!\""
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "mood": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": [
+     "humdrum.out",
+     "recruited.zimba"
+    ]
+   },
+   "name": "Zimba, keeper of the shutters"
+  },
+  {
+   "id": "humdrum-loose-stepnook",
+   "map": "gl-hd-step",
+   "x": 2,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Loose stones, and a tail of red wool hanging out from between them."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Somebody's hidden something.\""
+    },
+    {
+     "set": {
+      "found.humdrum.stepnook": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.stepnook"
+   },
+   "name": "Loose stones"
+  },
+  {
+   "id": "humdrum-find-stepnook",
+   "map": "gl-hd-step",
+   "x": 1,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A biscuit tin. In the biscuit tin: no biscuits. But there is some money, wrapped in half a mitten."
+    },
+    {
+     "set": {
+      "found.humdrum.stepnook": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.stepnook"
+   },
+   "name": "A biscuit tin"
+  },
+  {
+   "id": "humdrum-lowdown",
+   "map": "gl-hd-step",
+   "x": 28,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "Climb down the rope ladder?",
+     "options": [
+      {
+       "label": "Yes",
+       "do": [
+        {
+         "hop": {
+          "x": 28,
+          "y": 17
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A rope ladder"
+  },
+  {
+   "id": "humdrum-lowup",
+   "map": "gl-hd-step",
+   "x": 30,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "Climb back up?",
+     "options": [
+      {
+       "label": "Yes",
+       "do": [
+        {
+         "hop": {
+          "x": 30,
+          "y": 13
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A rope ladder"
+  },
+  {
+   "id": "humdrum-find-lowstep",
+   "map": "gl-hd-step",
+   "x": 26,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Down here, right over the clouds, somebody has left a flask. It's still warm. It's butter tea."
+    },
+    {
+     "set": {
+      "found.humdrum.lowstep": true
+     }
+    },
+    {
+     "add": {
+      "have.buttertea": 1
+     }
+    },
+    {
+     "toast": "Found: Butter tea"
+    },
+    {
+     "pay": -10,
+     "then": []
+    },
+    {
+     "toast": "Found: 10 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.lowstep"
+   },
+   "name": "A knitted flask cosy"
+  },
+  {
+   "id": "humdrum-v1",
+   "map": "gl-hd-pipes",
+   "x": 22,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "sfx": "clank"
+    },
+    {
+     "if": {
+      "flag": "humdrum.v1"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.v1": false
+       }
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "humdrum.v1": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "humdrum.v2",
+      "not": "humdrum.v1"
+     },
+     "then": [
+      {
+       "if": {
+        "not": "humdrum.mill"
+       },
+       "then": [
+        {
+         "set": {
+          "humdrum.mill": true
+         }
+        },
+        {
+         "sfx": "clank"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "humdrum.mill": false
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "not": "humdrum.arrowed"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.arrowed": true
+       }
+      },
+      {
+       "say": "",
+       "text": "The arrow swings round with a creak. Under the floor, something heavy slides across, and the wind changes sides."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's like points on a railway! The wind goes where the arrow says.\""
+      }
+     ]
+    }
+   ],
+   "name": "A great wooden arrow"
+  },
+  {
+   "id": "humdrum-v2",
+   "map": "gl-hd-pipes",
+   "x": 13,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "sfx": "clank"
+    },
+    {
+     "if": {
+      "flag": "humdrum.v2"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.v2": false
+       }
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "humdrum.v2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "humdrum.v2",
+      "not": "humdrum.v1"
+     },
+     "then": [
+      {
+       "if": {
+        "not": "humdrum.mill"
+       },
+       "then": [
+        {
+         "set": {
+          "humdrum.mill": true
+         }
+        },
+        {
+         "sfx": "clank"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "humdrum.mill": false
+       }
+      }
+     ]
+    }
+   ],
+   "name": "A second arrow"
+  },
+  {
+   "id": "humdrum-nwback",
+   "map": "gl-hd-pipes",
+   "x": 12,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "Climb down and swing back across?",
+     "options": [
+      {
+       "label": "Yes",
+       "do": [
+        {
+         "hop": {
+          "x": 12,
+          "y": 17
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A rope ladder"
+  },
+  {
+   "id": "humdrum-neback",
+   "map": "gl-hd-pipes",
+   "x": 31,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "Climb down and swing back across?",
+     "options": [
+      {
+       "label": "Yes",
+       "do": [
+        {
+         "hop": {
+          "x": 31,
+          "y": 17
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A rope ladder"
+  },
+  {
+   "id": "humdrum-mill",
+   "map": "gl-hd-pipes",
+   "x": 31,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.mill"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Round and round it goes, winding a chain that holds up the gate."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Wind pushes the sails, the sails turn the chain, and the chain lifts the gate. No plugs!\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Four sails, and a chain that runs along the wall to the iron gate. It isn't turning."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It needs some wind. And the only wind in here is the wind we send.\""
+      }
+     ]
+    }
+   ],
+   "name": "A windmill, indoors"
+  },
+  {
+   "id": "humdrum-pipes",
+   "map": "gl-hd-pipes",
+   "x": 24,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "\"THESE PIPES WERE NOT MADE BY ANYONE. THE WIND BLEW SAND AT THE ROCK FOR AGES AND AGES. IT IS A VERY PATIENT CARPENTER. Z.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Wind really does carve rock, if it has sand to throw at it.\""
+    }
+   ],
+   "name": "Something scratched on the wall"
+  },
+  {
+   "id": "humdrum-loose-pipenook",
+   "map": "gl-hd-pipes",
+   "x": 13,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A thin little whistle comes from between these stones."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Wind! There's a space behind here.\""
+    },
+    {
+     "set": {
+      "found.humdrum.pipenook": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.pipenook"
+   },
+   "name": "Loose stones"
+  },
+  {
+   "id": "humdrum-find-pipenook",
+   "map": "gl-hd-pipes",
+   "x": 12,
+   "y": 27,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tiny cave with a nest of wool in it, and in the nest, a row of shiny things. Something has been collecting spoons."
+    },
+    {
+     "say": "rhea",
+     "text": "\"And money. Hushwings can't even spend money.\""
+    },
+    {
+     "set": {
+      "found.humdrum.pipenook": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.pipenook"
+   },
+   "name": "A nest of shiny things"
+  },
+  {
+   "id": "humdrum-find-eastend",
+   "map": "gl-hd-pipes",
+   "x": 28,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Tucked behind the windmill: a jar of honey salve with a label. FOR KNEES. Z."
+    },
+    {
+     "set": {
+      "found.humdrum.eastend": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.eastend"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "humdrum-stone1",
+   "map": "gl-hd-echo",
+   "x": 8,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "not": "humdrum.stone1"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone has a wide open mouth. Behind it, two passages go off into the dark."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It's a stone for shouting from! Sound flies off, hits a wall, and bounces back. The longer it takes, the further away the wall is.\""
+      },
+      {
+       "set": {
+        "humdrum.stone1": true
+       }
+      }
+     ]
+    },
+    {
+     "choose": "Shout which way?",
+     "options": [
+      {
+       "label": "Up the passage on the left",
+       "do": [
+        {
+         "sfx": "echoquick"
+        },
+        {
+         "say": "",
+         "text": "\"HELLO!\" -hello!"
+        },
+        {
+         "say": "",
+         "text": "It comes back almost before he's finished."
+        },
+        {
+         "say": "rhea",
+         "text": "\"That was quick. There's a wall just up there. Dead end.\""
+        },
+        {
+         "set": {
+          "humdrum.call10": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "Along the passage on the right",
+       "do": [
+        {
+         "sfx": "echoslow"
+        },
+        {
+         "say": "",
+         "text": "\"HELLO!\" ... ... hello ... ... hello ..."
+        },
+        {
+         "say": "",
+         "text": "It takes ages to come back, and when it does it's very small."
+        },
+        {
+         "say": "rhea",
+         "text": "\"That one goes a LONG way.\""
+        },
+        {
+         "set": {
+          "humdrum.call11": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "Stop shouting",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A stone with a mouth"
+  },
+  {
+   "id": "humdrum-stone2",
+   "map": "gl-hd-echo",
+   "x": 24,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "not": "humdrum.stone2"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Another stone with a mouth. Three ways on, all of them black."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Same again. Quick means a wall. Slow means a long way.\""
+      },
+      {
+       "set": {
+        "humdrum.stone2": true
+       }
+      }
+     ]
+    },
+    {
+     "choose": "Shout which way?",
+     "options": [
+      {
+       "label": "Up",
+       "do": [
+        {
+         "sfx": "echoquick"
+        },
+        {
+         "say": "",
+         "text": "\"BOO!\" -boo!"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Wall. Very close. It boo'd me right back.\""
+        },
+        {
+         "set": {
+          "humdrum.call20": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "Right",
+       "do": [
+        {
+         "sfx": "echoslow"
+        },
+        {
+         "say": "",
+         "text": "\"BOO!\" ... ... boo ... ... boo ..."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Slow. That's a long one.\""
+        },
+        {
+         "set": {
+          "humdrum.call21": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "Down",
+       "do": [
+        {
+         "sfx": "echonone"
+        },
+        {
+         "say": "",
+         "text": "\"BOO!\""
+        },
+        {
+         "say": "",
+         "text": "Nothing. Nothing at all comes back."
+        },
+        {
+         "say": "rhea",
+         "text": "\"That's odd. There must be something down there, or it'd be sky. Something SOFT. Soft, squashy things soak sound up, and hard ones bounce it.\""
+        },
+        {
+         "set": {
+          "humdrum.call22": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "Stop shouting",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A stone with a mouth"
+  },
+  {
+   "id": "humdrum-stone3",
+   "map": "gl-hd-echo",
+   "x": 36,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "not": "humdrum.stone3"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A third stone. This time there are three ways on, and a very faint rustling."
+      },
+      {
+       "set": {
+        "humdrum.stone3": true
+       }
+      }
+     ]
+    },
+    {
+     "choose": "Shout which way?",
+     "options": [
+      {
+       "label": "Right",
+       "do": [
+        {
+         "sfx": "echoquick"
+        },
+        {
+         "say": "",
+         "text": "\"HOW ARE YOU?\" -are you?"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Quick. Wall.\""
+        },
+        {
+         "set": {
+          "humdrum.call30": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "Up",
+       "do": [
+        {
+         "sfx": "echoslow"
+        },
+        {
+         "say": "",
+         "text": "\"HOW ARE YOU?\" ... ... are you ... ... you ..."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Slow. That goes on for miles.\""
+        },
+        {
+         "set": {
+          "humdrum.call31": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "Left",
+       "do": [
+        {
+         "sfx": "echoquick"
+        },
+        {
+         "say": "",
+         "text": "\"HOW ARE YOU?\""
+        },
+        {
+         "say": "humdrum-hullo",
+         "text": "\"...very well, fank you?\""
+        },
+        {
+         "say": "",
+         "text": "Lee and Charlee look at each other."
+        },
+        {
+         "say": "rhea",
+         "text": "\"That's not an echo. Echoes only say what YOU say. There's SOMEBODY down there!\""
+        },
+        {
+         "set": {
+          "humdrum.call32": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "Stop shouting",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A stone with a mouth"
+  },
+  {
+   "id": "humdrum-find-deadend1",
+   "map": "gl-hd-echo",
+   "x": 5,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A wall, just as the echo said. But at the foot of the wall there's a purse. Somebody else didn't listen, and dropped it in surprise."
+    },
+    {
+     "set": {
+      "found.humdrum.deadend1": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.deadend1"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "humdrum-find-deadend2",
+   "map": "gl-hd-echo",
+   "x": 22,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Dead end. A bit of knitting has been left on a rock, with a note: THIS IS A WALL. I COULD HAVE TOLD YOU THAT. Z. There's a steamed bun inside the knitting."
+    },
+    {
+     "set": {
+      "found.humdrum.deadend2": true
+     }
+    },
+    {
+     "add": {
+      "have.momo": 1
+     }
+    },
+    {
+     "toast": "Found: Steamed momo"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.deadend2"
+   },
+   "name": "Some knitting"
+  },
+  {
+   "id": "humdrum-find-deadend3",
+   "map": "gl-hd-echo",
+   "x": 42,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Another wall. This one has a crack in it, and the crack has coins in it."
+    },
+    {
+     "set": {
+      "found.humdrum.deadend3": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.deadend3"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "humdrum-moss",
+   "map": "gl-hd-echo",
+   "x": 37,
+   "y": 27,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little round cave, thick with moss, floor to ceiling. The toadstools glow a soft green."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Foxfire! It's a real thing. Some fungus makes its own light.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"And the moss is why nothing echoed. It's like shouting into a pillow.\""
+    }
+   ],
+   "name": "Moss and toadstools"
+  },
+  {
+   "id": "humdrum-find-teapot",
+   "map": "gl-hd-echo",
+   "x": 39,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something woolly, lying in the moss, with a hole in the side for the spout."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's a hat for a teapot. Who knits a hat for a teapot?\""
+    },
+    {
+     "say": "",
+     "text": "Loughlan won't mind the spout hole. He can keep an ear in it."
+    },
+    {
+     "set": {
+      "hat.hd-teapot": true
+     }
+    },
+    {
+     "set": {
+      "hat.hd-teapot": true
+     }
+    },
+    {
+     "toast": "Hat found: A knitted hat for a teapot, with a hole for the spout"
+    }
+   ],
+   "when": {
+    "not": "hat.hd-teapot"
+   },
+   "name": "Something woolly"
+  },
+  {
+   "id": "humdrum-find-longway",
+   "map": "gl-hd-echo",
+   "x": 22,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The long, long passage has a shelf in it, half way. On the shelf: a jar of salve, and a tally of how many times Zimba has walked this way by mistake. Nineteen."
+    },
+    {
+     "set": {
+      "found.humdrum.longway": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    },
+    {
+     "pay": -15,
+     "then": []
+    },
+    {
+     "toast": "Found: 15 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.longway"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "humdrum-hullo1",
+   "map": "gl-hd-echo",
+   "x": 21,
+   "y": 14,
+   "look": "hd-hullo",
+   "talk": [
+    {
+     "run": "hd.seen"
+    }
+   ],
+   "when": {
+    "not": "humdrum.seen"
+   },
+   "name": "Something small"
+  },
+  {
+   "id": "humdrum-boulder",
+   "map": "gl-hd-green",
+   "x": 21,
+   "y": 18,
+   "look": "hd-boulder",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.humdrum-boulder"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's just where it needs to be."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "It's as round as a ball. Walk into it and keep walking to roll it along."
+      },
+      {
+       "say": "",
+       "text": "If it gets stuck in a corner, leave and come back: it will be where it started."
+      }
+     ]
+    }
+   ],
+   "name": "A mossy boulder",
+   "push": [
+    {
+     "if": {
+      "eq": {
+       "at.humdrum-boulder": "12,12"
+      },
+      "not": "set.humdrum-boulder"
+     },
+     "then": [
+      {
+       "set": {
+        "set.humdrum-boulder": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "set": {
+        "humdrum.plug": true
+       }
+      },
+      {
+       "say": "",
+       "text": "The boulder rolls into the wind hole with a THUNK, and fits it like a cork."
+      },
+      {
+       "say": "",
+       "text": "The howling in the north passage drops to a sigh. And over by the ferns on the right, a second hole gives a cough, and starts to blow."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Wind needs a way in AND a way out. Block one end and the draught stops. Same as shutting a window!\""
+      },
+      {
+       "toast": "The north passage is calm now."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "humdrum-windhole",
+   "map": "gl-hd-green",
+   "x": 11,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.plug"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Corked. Not a breath."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "All the grass is lying flat, pointing at a round hole in the ground. The wind is being sucked down it like tea through a biscuit."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It rushes in from the north passage, across the garden, and out down here. If this hole was blocked...\""
+      }
+     ]
+    }
+   ],
+   "name": "A hole in the ground"
+  },
+  {
+   "id": "humdrum-ledgeback",
+   "map": "gl-hd-green",
+   "x": 34,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "Climb down to the garden?",
+     "options": [
+      {
+       "label": "Yes",
+       "do": [
+        {
+         "hop": {
+          "x": 31,
+          "y": 14
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A rope ladder"
+  },
+  {
+   "id": "humdrum-find-nightcap",
+   "map": "gl-hd-green",
+   "x": 36,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "On the ledge, folded into forty folds: a nightcap. Lee unrolls it. He keeps unrolling it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's three metres long! Who's got a head like that?\""
+    },
+    {
+     "say": "",
+     "text": "Loughlan can wear one end, and the rest of the family can queue up behind him."
+    },
+    {
+     "set": {
+      "hat.hd-nightcap": true
+     }
+    },
+    {
+     "set": {
+      "hat.hd-nightcap": true
+     }
+    },
+    {
+     "toast": "Hat found: A nightcap three metres long"
+    }
+   ],
+   "when": {
+    "not": "hat.hd-nightcap"
+   },
+   "name": "Something very long and woolly"
+  },
+  {
+   "id": "humdrum-find-ledgetin",
+   "map": "gl-hd-green",
+   "x": 33,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A money box shaped like a yak. It has been waiting a long time for somebody to fly up here."
+    },
+    {
+     "set": {
+      "found.humdrum.ledgetin": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.ledgetin"
+   },
+   "name": "A yak money box"
+  },
+  {
+   "id": "humdrum-find-ferntin",
+   "map": "gl-hd-green",
+   "x": 6,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the ferns, a frog is sitting on a pile of coins, as if it had laid them."
+    },
+    {
+     "set": {
+      "found.humdrum.ferntin": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.ferntin"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "humdrum-rest-green",
+   "map": "gl-hd-green",
+   "x": 24,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A ring of stones, a kettle, and a fire that somebody has just made up. Lee and Charlee warm their toes and their paws."
+    },
+    {
+     "heal": true
+    },
+    {
+     "toast": "Everyone feels better. Game saved."
+    }
+   ],
+   "name": "Rest by the fire"
+  },
+  {
+   "id": "humdrum-zimba2",
+   "map": "gl-hd-green",
+   "x": 26,
+   "y": 19,
+   "look": "hd-zimba",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.beat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "She doesn't shout. She just points up, at the north passage, and nods."
+      },
+      {
+       "say": "humdrum-zimba",
+       "text": "\"Go on, lad. Go and finish it.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "humdrum.plug"
+       },
+       "then": [
+        {
+         "say": "humdrum-zimba",
+         "text": "\"YOU CORKED IT! FORTY YEARS I'VE HAD THAT DRAUGHT ROUND MY ANKLES!\""
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"NORTH PASSAGE NEXT! IT GOES THROUGH MY WOOL STORE! WIPE YOUR FEET!\""
+        }
+       ],
+       "else": [
+        {
+         "say": "humdrum-zimba",
+         "text": "\"TEA? I CAME IN THE BACK WAY! THERE'S A SHORT CUT, ON THE RIGHT! DID I NOT SAY?\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"You did not say.\""
+        },
+        {
+         "say": "humdrum-zimba",
+         "text": "\"SEE HOW THE GRASS LIES FLAT? THAT'S THE WIND, GOING OUT DOWN THAT HOLE ON THE LEFT! YOU WANT TO PUT A CORK IN IT! SOMETHING BIG AND ROUND!\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "humdrum.out"
+   },
+   "name": "Zimba"
+  },
+  {
+   "id": "humdrum-shaft",
+   "map": "gl-hd-green",
+   "x": 16,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "High, high up there's a round hole, and a coin of blue sky. Everything green in here is leaning towards it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Plants bend to the light. The side in the shade grows faster, so the stem tips over towards the sun.\""
+    }
+   ],
+   "name": "A shaft of daylight"
+  },
+  {
+   "id": "humdrum-wv",
+   "map": "gl-hd-wool",
+   "x": 20,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "sfx": "clank"
+    },
+    {
+     "if": {
+      "flag": "humdrum.wv"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.wv": false
+       }
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "humdrum.wv": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "not": "humdrum.curtain"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.curtain": true
+       }
+      },
+      {
+       "say": "",
+       "text": "The wind swings round. On one side of the room a blanket flops down across its doorway. On the other side, one flies up."
+      }
+     ]
+    }
+   ],
+   "name": "A wooden arrow"
+  },
+  {
+   "id": "humdrum-curtain-west",
+   "map": "gl-hd-wool",
+   "x": 8,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Four hundred knitted squares, sewn to the rock at the bottom and as heavy as a wet yak. It won't lift."
+    },
+    {
+     "say": "rhea",
+     "text": "\"But the one on the other side is flapping like a flag. The wind's doing it!\""
+    }
+   ],
+   "when": {
+    "flag": "humdrum.wv"
+   },
+   "name": "A heavy blanket"
+  },
+  {
+   "id": "humdrum-curtain-east",
+   "map": "gl-hd-wool",
+   "x": 32,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Four hundred knitted squares, sewn to the rock at the bottom and as heavy as a wet yak. It won't lift."
+    },
+    {
+     "say": "rhea",
+     "text": "\"But the one on the other side is flapping like a flag. The wind's doing it!\""
+    }
+   ],
+   "when": {
+    "not": "humdrum.wv"
+   },
+   "name": "A heavy blanket"
+  },
+  {
+   "id": "humdrum-pipe0",
+   "map": "gl-hd-wool",
+   "x": 37,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.pipe.0"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It hums away to itself."
+      }
+     ],
+     "else": [
+      {
+       "sfx": "pipelow"
+      },
+      {
+       "if": {
+        "flag": []
+       },
+       "then": [
+        {
+         "set": {
+          "humdrum.pipe.0": true
+         }
+        },
+        {
+         "toast": "The pipe goes on humming. What comes next?"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "It clashes horribly. All the pipes stop, one after another, as if they were embarrassed."
+        },
+        {
+         "sfx": "burp"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Not that one yet. There's a knitted picture on the wall. Let's look at it properly.\""
+        },
+        {
+         "set": {
+          "humdrum.pipe.0": false,
+          "humdrum.pipe.1": false,
+          "humdrum.pipe.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The long pipe"
+  },
+  {
+   "id": "humdrum-pipe1",
+   "map": "gl-hd-wool",
+   "x": 26,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.pipe.1"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It hums away to itself."
+      }
+     ],
+     "else": [
+      {
+       "sfx": "pipemid"
+      },
+      {
+       "if": {
+        "flag": [
+         "humdrum.pipe.0"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "humdrum.pipe.1": true
+         }
+        },
+        {
+         "toast": "The pipe goes on humming. What comes next?"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "It clashes horribly. All the pipes stop, one after another, as if they were embarrassed."
+        },
+        {
+         "sfx": "burp"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Not that one yet. There's a knitted picture on the wall. Let's look at it properly.\""
+        },
+        {
+         "set": {
+          "humdrum.pipe.0": false,
+          "humdrum.pipe.1": false,
+          "humdrum.pipe.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The middle-sized pipe"
+  },
+  {
+   "id": "humdrum-pipe2",
+   "map": "gl-hd-wool",
+   "x": 4,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.pipe.2"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It hums away to itself."
+      }
+     ],
+     "else": [
+      {
+       "sfx": "pipehigh"
+      },
+      {
+       "if": {
+        "flag": [
+         "humdrum.pipe.0",
+         "humdrum.pipe.1"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "humdrum.pipe.2": true
+         }
+        },
+        {
+         "set": {
+          "humdrum.tune": true
+         }
+        },
+        {
+         "mood": "wonder"
+        },
+        {
+         "say": "",
+         "text": "Low. Middle. High. The three notes hang in the air together, and the whole room begins to buzz."
+        },
+        {
+         "say": "",
+         "text": "On the far side, the iron gate shivers. The pin that holds it dances in its hole, jumps out, and falls on the floor. Ting!"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Sound is just air shaking. Hit the right note, and other things shake too!\""
+        },
+        {
+         "toast": "The gate at the top is open!"
+        },
+        {
+         "mood": ""
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "It clashes horribly. All the pipes stop, one after another, as if they were embarrassed."
+        },
+        {
+         "sfx": "burp"
+        },
+        {
+         "say": "rhea",
+         "text": "\"Not that one yet. There's a knitted picture on the wall. Let's look at it properly.\""
+        },
+        {
+         "set": {
+          "humdrum.pipe.0": false,
+          "humdrum.pipe.1": false,
+          "humdrum.pipe.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The short pipe"
+  },
+  {
+   "id": "humdrum-sampler",
+   "map": "gl-hd-wool",
+   "x": 15,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Three pipes, knitted in wool. A long red one, then a middling green one, then a short purple one, with arrows in between."
+    },
+    {
+     "say": "",
+     "text": "Underneath, in very small stitches: \"DOOOM. DAAA. DEEE.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Long, middle, short. A long pipe makes a low note and a short one makes a high note. So it goes low, middle, high!\""
+    }
+   ],
+   "name": "A knitted picture"
+  },
+  {
+   "id": "humdrum-tunegate",
+   "map": "gl-hd-wool",
+   "x": 20,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A small steel pin holds the gate shut. It's much too stiff to pull. But when Lee talks, it trembles, very slightly."
+    }
+   ],
+   "when": {
+    "not": "humdrum.tune"
+   },
+   "name": "A gate with a pin in it"
+  },
+  {
+   "id": "humdrum-stone4",
+   "map": "gl-hd-wool",
+   "x": 23,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "rhea",
+     "text": "\"HELLO!\""
+    },
+    {
+     "sfx": "echonone"
+    },
+    {
+     "say": "",
+     "text": "Nothing. It's like shouting inside a jumper."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Of course! It's all this wool. Soft things soak up sound. You'd never get an echo in here.\""
+    }
+   ],
+   "name": "A stone with a mouth"
+  },
+  {
+   "id": "humdrum-pardon",
+   "map": "gl-hd-wool",
+   "x": 38,
+   "y": 15,
+   "look": "hd-pardon",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.pardonwaits"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "glKind"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "glKind"
+         },
+         "then": [
+          {
+           "kith": {
+            "species": "veil-mistwing",
+            "level": 5,
+            "id": "gl-pardon",
+            "name": "Pardon",
+            "temperament": "curious"
+           }
+          },
+          {
+           "set": {
+            "humdrum.pardon": true
+           }
+          },
+          {
+           "toast": "Pardon the hushwing joins! He waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee."
+          }
+         ],
+         "else": [
+          {
+           "set": {
+            "humdrum.pardonwaits": true
+           }
+          },
+          {
+           "say": "rhea",
+           "text": "\"I haven't got anywhere to keep a hushwing yet. But when I have, you're first.\""
+          },
+          {
+           "say": "",
+           "text": "Pardon? go his ears. But he's nodding."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "The little hushwing hangs from a loop of wool, swinging. He's waiting for Lee."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A small hushwing, wound up so tightly in blue wool that only his ears stick out."
+      },
+      {
+       "say": "rhea",
+       "text": "\"You poor thing. You've been flying about in here with no echo to steer by! It must be like walking round with your eyes shut.\""
+      },
+      {
+       "say": "",
+       "text": "Lee finds the end of the wool, and pulls. The hushwing spins like a top, faster and faster, and stops, facing the wrong way."
+      },
+      {
+       "say": "",
+       "text": "He turns round. He tilts one enormous ear. If he could talk, he would say: pardon?"
+      },
+      {
+       "choose": "He climbs up Lee's sleeve.",
+       "options": [
+        {
+         "label": "Let him stay there",
+         "do": [
+          {
+           "if": {
+            "flag": "glKind"
+           },
+           "then": [
+            {
+             "kith": {
+              "species": "veil-mistwing",
+              "level": 5,
+              "id": "gl-pardon",
+              "name": "Pardon",
+              "temperament": "curious"
+             }
+            },
+            {
+             "set": {
+              "humdrum.pardon": true
+             }
+            },
+            {
+             "toast": "Pardon the hushwing joins! He waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee."
+            }
+           ],
+           "else": [
+            {
+             "set": {
+              "humdrum.pardonwaits": true
+             }
+            },
+            {
+             "say": "rhea",
+             "text": "\"I haven't got anywhere to keep a hushwing yet. But when I have, you're first.\""
+            },
+            {
+             "say": "",
+             "text": "Pardon? go his ears. But he's nodding."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Put him down gently",
+         "do": [
+          {
+           "say": "",
+           "text": "He hangs himself on a loop of wool, and swings. He'll be here."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "humdrum.pardon"
+   },
+   "name": "A hushwing in a knot"
+  },
+  {
+   "id": "humdrum-zimba3",
+   "map": "gl-hd-wool",
+   "x": 18,
+   "y": 19,
+   "look": "hd-zimba",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.tune"
+     },
+     "then": [
+      {
+       "say": "humdrum-zimba",
+       "text": "\"THAT'S THE TUNE! DOOOM, DAAA, DEEE! NOW MIND HOW YOU GO UP THERE!\""
+      }
+     ],
+     "else": [
+      {
+       "say": "humdrum-zimba",
+       "text": "\"MY STORE! FORTY YEARS OF WINTERS, THAT IS! I DO A BLANKET A WEEK!\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"What are they all FOR?\""
+      },
+      {
+       "say": "humdrum-zimba",
+       "text": "\"DRAUGHTS! IT'S BITTER IN THAT GREAT BIG HOLLOW UP THERE! SO LAST WEEK I HUNG UP A FEW! WELL. TWO HUNDRED. NICE AND SNUG!\""
+      },
+      {
+       "say": "",
+       "text": "Charlee tips his head on one side, as if something had just occurred to him."
+      },
+      {
+       "say": "humdrum-zimba",
+       "text": "\"THE GATE OPENS TO THE TUNE! IT'S ON THE WALL! I KNITTED IT, SO I WOULDN'T FORGET IT!\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "humdrum.beat"
+   },
+   "name": "Zimba"
+  },
+  {
+   "id": "humdrum-loose-woolnook",
+   "map": "gl-hd-wool",
+   "x": 12,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under this heap of stones, something goes jingle."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Charlee, dig!\""
+    },
+    {
+     "set": {
+      "found.humdrum.woolnook": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.woolnook"
+   },
+   "name": "Loose stones"
+  },
+  {
+   "id": "humdrum-find-woolnook",
+   "map": "gl-hd-wool",
+   "x": 13,
+   "y": 22,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A sock. It's knotted at the top, and very, very heavy. Zimba must have been saving up, and forgotten which sock."
+    },
+    {
+     "set": {
+      "found.humdrum.woolnook": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.woolnook"
+   },
+   "name": "A heavy sock"
+  },
+  {
+   "id": "humdrum-find-westjar",
+   "map": "gl-hd-wool",
+   "x": 6,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A jar of humbugs. They're very old. The jar says HUMBUGS FOR THE HUMDRUMS."
+    },
+    {
+     "say": "",
+     "text": "The money underneath is still good."
+    },
+    {
+     "set": {
+      "found.humdrum.westjar": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.westjar"
+   },
+   "name": "A jar"
+  },
+  {
+   "id": "humdrum-sw",
+   "map": "gl-hd-hollow",
+   "x": 5,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "sfx": "clank"
+    },
+    {
+     "if": {
+      "flag": "humdrum.sw"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.sw": false
+       }
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "humdrum.sw": true
+       }
+      }
+     ]
+    }
+   ],
+   "name": "The west shutter"
+  },
+  {
+   "id": "humdrum-se",
+   "map": "gl-hd-hollow",
+   "x": 38,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "sfx": "clank"
+    },
+    {
+     "if": {
+      "flag": "humdrum.se"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.se": false
+       }
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "humdrum.se": true
+       }
+      }
+     ]
+    }
+   ],
+   "name": "The east shutter"
+  },
+  {
+   "id": "humdrum-shelfback",
+   "map": "gl-hd-hollow",
+   "x": 26,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "Climb down to the nest?",
+     "options": [
+      {
+       "label": "Yes",
+       "do": [
+        {
+         "hop": {
+          "x": 25,
+          "y": 13
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A rope ladder"
+  },
+  {
+   "id": "humdrum-thrum",
+   "map": "gl-hd-hollow",
+   "x": 22,
+   "y": 14,
+   "look": "hd-thrum",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.done"
+     },
+     "then": [
+      {
+       "sfx": "hum"
+      },
+      {
+       "say": "",
+       "text": "Mmmmmmmm, goes Thrum. Mmmmmm, goes the mountain. Mmm! goes something very small, a bit late."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "humdrum.hum"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Thrum rests his huge chin on the edge of the nest, and Hullo falls asleep on his nose."
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "humdrum.beat"
+         },
+         "then": [
+          {
+           "say": "",
+           "text": "He doesn't lift his head. Lee puts a hand on his nose. It's warm, and softer than anything."
+          },
+          {
+           "say": "rhea",
+           "text": "\"Hold on. We're going to find your friend.\""
+          }
+         ],
+         "else": [
+          {
+           "mood": "heroic"
+          },
+          {
+           "say": "",
+           "text": "Close up, he smells of thunder and warm bread. He's staring over Lee's head at the silent walls. He stamps, and the island shakes."
+          },
+          {
+           "choose": "Thrum lowers his horns.",
+           "options": [
+            {
+             "label": "Ready, Charlee?",
+             "do": [
+              {
+               "if": {
+                "flag": "chair.nan"
+               },
+               "then": [
+                {
+                 "battle": "gl-adv-humdrum-thrum-late",
+                 "win": [
+                  {
+                   "mood": "sad"
+                  },
+                  {
+                   "say": "",
+                   "text": "The big beast's legs fold up. He puts his chin on the ground. A tear the size of a bucket rolls down his nose."
+                  },
+                  {
+                   "say": "",
+                   "text": "Mmmmm? he goes, very quietly. And he listens. And nothing answers."
+                  },
+                  {
+                   "say": "rhea",
+                   "text": "\"He's the hum. It was him, all along. Every evening he hums, and every evening somebody hums back.\""
+                  },
+                  {
+                   "say": "rhea",
+                   "text": "\"Only it wasn't somebody. It was his own echo. And three nights ago, his friend stopped answering.\""
+                  },
+                  {
+                   "say": "",
+                   "text": "Lee looks round at the walls. Two hundred blankets, thick and soft, from the floor to the roof."
+                  },
+                  {
+                   "say": "",
+                   "text": "Zimba is standing at the edge of the gap. She must have followed them up. She isn't shouting."
+                  },
+                  {
+                   "say": "humdrum-zimba",
+                   "text": "\"It was me. I hung those up. I only wanted him to be warm.\""
+                  },
+                  {
+                   "say": "rhea",
+                   "text": "\"You were being kind. But soft things soak up sound. We need those blankets down.\""
+                  },
+                  {
+                   "say": "humdrum-zimba",
+                   "text": "\"The Great Shutter, up on that shelf. If all three are open at once, there's wind enough in this mountain to undress a yak.\""
+                  },
+                  {
+                   "set": {
+                    "humdrum.beat": true,
+                    "humdrum.sw": true,
+                    "humdrum.se": true
+                   }
+                  },
+                  {
+                   "toast": "Open the west and east shutters again, so that both winds blow. The path is clear now."
+                  },
+                  {
+                   "mood": ""
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "battle": "gl-adv-humdrum-thrum",
+                 "win": [
+                  {
+                   "mood": "sad"
+                  },
+                  {
+                   "say": "",
+                   "text": "The big beast's legs fold up. He puts his chin on the ground. A tear the size of a bucket rolls down his nose."
+                  },
+                  {
+                   "say": "",
+                   "text": "Mmmmm? he goes, very quietly. And he listens. And nothing answers."
+                  },
+                  {
+                   "say": "rhea",
+                   "text": "\"He's the hum. It was him, all along. Every evening he hums, and every evening somebody hums back.\""
+                  },
+                  {
+                   "say": "rhea",
+                   "text": "\"Only it wasn't somebody. It was his own echo. And three nights ago, his friend stopped answering.\""
+                  },
+                  {
+                   "say": "",
+                   "text": "Lee looks round at the walls. Two hundred blankets, thick and soft, from the floor to the roof."
+                  },
+                  {
+                   "say": "",
+                   "text": "Zimba is standing at the edge of the gap. She must have followed them up. She isn't shouting."
+                  },
+                  {
+                   "say": "humdrum-zimba",
+                   "text": "\"It was me. I hung those up. I only wanted him to be warm.\""
+                  },
+                  {
+                   "say": "rhea",
+                   "text": "\"You were being kind. But soft things soak up sound. We need those blankets down.\""
+                  },
+                  {
+                   "say": "humdrum-zimba",
+                   "text": "\"The Great Shutter, up on that shelf. If all three are open at once, there's wind enough in this mountain to undress a yak.\""
+                  },
+                  {
+                   "set": {
+                    "humdrum.beat": true,
+                    "humdrum.sw": true,
+                    "humdrum.se": true
+                   }
+                  },
+                  {
+                   "toast": "Open the west and east shutters again, so that both winds blow. The path is clear now."
+                  },
+                  {
+                   "mood": ""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Not yet",
+             "do": []
+            }
+           ]
+          },
+          {
+           "mood": ""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Thrum"
+  },
+  {
+   "id": "humdrum-great",
+   "map": "gl-hd-hollow",
+   "x": 22,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.hum"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Wide open, and singing in the wind."
+      }
+     ],
+     "else": [
+      {
+       "run": "hd.hum"
+      }
+     ]
+    }
+   ],
+   "name": "The Great Shutter"
+  },
+  {
+   "id": "humdrum-hullo2",
+   "map": "gl-hd-hollow",
+   "x": 24,
+   "y": 15,
+   "look": "hd-hullo",
+   "talk": [
+    {
+     "say": "humdrum-hullo",
+     "text": "\"Hullo! Hullo! HULLO!\""
+    },
+    {
+     "say": "",
+     "text": "It has a new word every day. Today's word is hullo."
+    }
+   ],
+   "when": {
+    "flag": "humdrum.hum"
+   },
+   "name": "Hullo"
+  },
+  {
+   "id": "humdrum-zimba4",
+   "map": "gl-hd-hollow",
+   "x": 26,
+   "y": 25,
+   "look": "hd-zimba",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.hum"
+     },
+     "then": [
+      {
+       "say": "humdrum-zimba",
+       "text": "\"Go on up with the wind, lad. It'll take you right out to my front door. I'll go round by the stairs, like a lady.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "humdrum-zimba",
+       "text": "\"Both side shutters, and then the wind will lift you to the big one. I'd do it myself. But the knees.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "humdrum.beat",
+    "not": "humdrum.out"
+   },
+   "name": "Zimba"
+  },
+  {
+   "id": "humdrum-treasure",
+   "map": "gl-hd-hollow",
+   "x": 19,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.treasure"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Empty now. Hullo has filled it with pebbles, and is guarding them."
+      }
+     ],
+     "else": [
+      {
+       "mood": "triumph"
+      },
+      {
+       "say": "",
+       "text": "Thrum lifts one corner of his nest with his nose, and pushes something out. It's an old wooden chest. He nudges it at Lee, and nudges it again."
+      },
+      {
+       "say": "",
+       "text": "A heap of silver bells. Forty years of lost knitting needles. And a round grey stone with a hole in it."
+      },
+      {
+       "say": "",
+       "text": "Lee blows across the hole. Mmmm, goes the stone. Behind him, somebody very big goes mmmm back."
+      },
+      {
+       "set": {
+        "humdrum.treasure": true
+       }
+      },
+      {
+       "pay": -90,
+       "then": []
+      },
+      {
+       "add": {
+        "have.gl-humstone": 1
+       }
+      },
+      {
+       "toast": "Found: 90 coin and the Humming stone (a charm)!"
+      },
+      {
+       "mood": ""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "humdrum.hum"
+   },
+   "name": "What was under the nest"
+  },
+  {
+   "id": "humdrum-ride",
+   "map": "gl-hd-hollow",
+   "x": 21,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "humdrum.treasure"
+     },
+     "then": [
+      {
+       "choose": "All the winds of the mountain are roaring up the shaft. Ride them out?",
+       "options": [
+        {
+         "label": "Hold on tight, Charlee!",
+         "do": [
+          {
+           "mood": "heroic"
+          },
+          {
+           "set": {
+            "humdrum.out": true
+           }
+          },
+          {
+           "say": "",
+           "text": "The Flapper snaps open like a sail. The floor drops away. Up past the shelf, up past the pipes, round and round and UP, with Charlee's ears streaming out behind like two flags."
+          },
+          {
+           "sfx": "wind"
+          },
+          {
+           "say": "rhea",
+           "text": "\"WOOOOO-HOOOOO!\""
+          },
+          {
+           "say": "ash",
+           "text": "\"AROOOOOO!\""
+          },
+          {
+           "fade": "Up, and up, and out."
+          },
+          {
+           "goto": {
+            "map": "gl-hd-step",
+            "x": 33,
+            "y": 9,
+            "facing": "down"
+           }
+          },
+          {
+           "mood": ""
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "It would take them all the way to the top. But Thrum is trying to show Lee something, under the nest."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "humdrum.hum"
+   },
+   "name": "The wind, going up"
+  },
+  {
+   "id": "humdrum-zimba5",
+   "map": "gl-hd-step",
+   "x": 31,
+   "y": 11,
+   "look": "hd-zimba",
+   "talk": [
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "zimba",
+         "text": "\"A LIGHTHOUSE? BY THE SEA? IS IT DRAUGHTY? ...IT IS? I'LL GET MY NEEDLES!\""
+        },
+        {
+         "set": {
+          "met.zimba": true
+         }
+        },
+        {
+         "toast": "Zimba joins the lighthouse! Menu > Party: choose who travels with Lee."
+        },
+        {
+         "if": {
+          "not": "tut.party"
+         },
+         "then": [
+          {
+           "run": "tutParty.zimba"
+          }
+         ]
+        },
+        {
+         "if": {
+          "not": "tut.party"
+         },
+         "then": [
+          {
+           "run": "tutParty.zimba"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "humdrum-zimba",
+         "text": "\"IF YOU EVER GET A PLACE OF YOUR OWN, LAD, AND IT'S GOT A DRAUGHT, YOU COME AND FETCH ME!\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "She has one hand on the rock. She's listening, and smiling."
+      },
+      {
+       "say": "humdrum-zimba",
+       "text": "\"Can you feel it? Right down in your socks.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"You're whispering!\""
+      },
+      {
+       "say": "humdrum-zimba",
+       "text": "\"DON'T TELL ANYONE!\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "humdrum.done",
+    "not": [
+     "met.zimba",
+     "recruited.zimba"
+    ]
+   },
+   "name": "Zimba, keeper of the shutters"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -17998,7 +20853,7 @@
    "id": "wild-kitemeadow",
    "map": "gl-kitemeadow",
    "x": 14,
-   "y": 8,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -18251,6 +21106,22 @@
    "name": "Something rustling"
   },
   {
+   "id": "wild-hd-green",
+   "map": "gl-hd-green",
+   "x": 10,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.hd-green"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
    "id": "ring-puddle-show",
    "map": "gl-puddlebrook",
    "x": 21,
@@ -18269,7 +21140,7 @@
   {
    "id": "ring-kite-fair",
    "map": "gl-kitemeadow",
-   "x": 14,
+   "x": 17,
    "y": 12,
    "look": "glint",
    "talk": [
@@ -19407,8 +22278,8 @@
   {
    "id": "q-tashi-fight",
    "map": "gl-kitemeadow",
-   "x": 16,
-   "y": 7,
+   "x": 6,
+   "y": 8,
    "look": "glint",
    "talk": [
     {
@@ -28712,6 +31583,1192 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-kitemeadow",
+   "at": [
+    0,
+    7
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g1",
+       "g2",
+       "g3",
+       "g4",
+       "g5",
+       "g6",
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The rope bridge is tied up for the winter."
+      }
+     ],
+     "else": [
+      {
+       "goto": {
+        "map": "gl-hd-step",
+        "x": 39,
+        "y": 12,
+        "facing": "left"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-step",
+   "at": [
+    41,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-kitemeadow",
+      "x": 2,
+      "y": 7,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-step",
+   "at": [
+    41,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-kitemeadow",
+      "x": 2,
+      "y": 7,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-step",
+   "at": [
+    8,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "quest.humdrum.1"
+     },
+     "then": [
+      {
+       "if": {
+        "not": "quest.humdrum.2"
+       },
+       "then": [
+        {
+         "set": {
+          "quest.humdrum.2": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-hd-pipes",
+        "x": 21,
+        "y": 27,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "It's black as a boot in there."
+      },
+      {
+       "say": "rhea",
+       "text": "\"I'd better find out what this place is first. Somebody's shouting, back there by the bridge.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-step",
+   "at": [
+    9,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "quest.humdrum.1"
+     },
+     "then": [
+      {
+       "if": {
+        "not": "quest.humdrum.2"
+       },
+       "then": [
+        {
+         "set": {
+          "quest.humdrum.2": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-hd-pipes",
+        "x": 21,
+        "y": 27,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "It's black as a boot in there."
+      },
+      {
+       "say": "rhea",
+       "text": "\"I'd better find out what this place is first. Somebody's shouting, back there by the bridge.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-step",
+   "at": [
+    32,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "humdrum.latch"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-hd-green",
+        "x": 36,
+        "y": 16,
+        "facing": "left"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A round door made of thick planks. It's bolted on the other side."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-step",
+   "at": [
+    33,
+    6
+   ],
+   "do": [
+    {
+     "if": {
+      "flag": "humdrum.latch"
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-hd-green",
+        "x": 36,
+        "y": 16,
+        "facing": "left"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A round door made of thick planks. It's bolted on the other side."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    21,
+    29
+   ],
+   "do": [
+    {
+     "set": {
+      "humdrum.v1": false,
+      "humdrum.v2": false,
+      "humdrum.mill": false
+     }
+    },
+    {
+     "goto": {
+      "map": "gl-hd-step",
+      "x": 8,
+      "y": 11,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    22,
+    29
+   ],
+   "do": [
+    {
+     "set": {
+      "humdrum.v1": false,
+      "humdrum.v2": false,
+      "humdrum.mill": false
+     }
+    },
+    {
+     "goto": {
+      "map": "gl-hd-step",
+      "x": 8,
+      "y": 11,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    8,
+    17
+   ],
+   "when": {
+    "not": "humdrum.v1"
+   },
+   "do": [
+    {
+     "if": {
+      "not": "humdrum.flown"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.flown": true
+       }
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hold on to my jumper, Charlee. One... two... THREE!\""
+      }
+     ]
+    },
+    {
+     "hop": {
+      "x": 8,
+      "y": 11,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    9,
+    17
+   ],
+   "when": {
+    "not": "humdrum.v1"
+   },
+   "do": [
+    {
+     "if": {
+      "not": "humdrum.flown"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.flown": true
+       }
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hold on to my jumper, Charlee. One... two... THREE!\""
+      }
+     ]
+    },
+    {
+     "hop": {
+      "x": 9,
+      "y": 11,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    33,
+    17
+   ],
+   "when": {
+    "flag": "humdrum.v1"
+   },
+   "do": [
+    {
+     "if": {
+      "not": "humdrum.flown"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.flown": true
+       }
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hold on to my jumper, Charlee. One... two... THREE!\""
+      }
+     ]
+    },
+    {
+     "hop": {
+      "x": 33,
+      "y": 11,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    34,
+    17
+   ],
+   "when": {
+    "flag": "humdrum.v1"
+   },
+   "do": [
+    {
+     "if": {
+      "not": "humdrum.flown"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.flown": true
+       }
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hold on to my jumper, Charlee. One... two... THREE!\""
+      }
+     ]
+    },
+    {
+     "hop": {
+      "x": 34,
+      "y": 11,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    18,
+    9
+   ],
+   "when": {
+    "flag": "humdrum.mill"
+   },
+   "do": [
+    {
+     "hop": {
+      "x": 26,
+      "y": 9,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    18,
+    10
+   ],
+   "when": {
+    "flag": "humdrum.mill"
+   },
+   "do": [
+    {
+     "hop": {
+      "x": 26,
+      "y": 10,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    36,
+    5
+   ],
+   "when": {
+    "not": "humdrum.wedge"
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.wedge": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Charlee noses a stone under the gate, so it can't come down again. Then he looks round to check everybody saw."
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    37,
+    5
+   ],
+   "when": {
+    "not": "humdrum.wedge"
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.wedge": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Charlee noses a stone under the gate, so it can't come down again. Then he looks round to check everybody saw."
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    36,
+    0
+   ],
+   "do": [
+    {
+     "set": {
+      "humdrum.v1": false,
+      "humdrum.v2": false,
+      "humdrum.mill": false
+     }
+    },
+    {
+     "if": {
+      "not": "quest.humdrum.3"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.humdrum.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-echo",
+      "x": 6,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
+    37,
+    0
+   ],
+   "do": [
+    {
+     "set": {
+      "humdrum.v1": false,
+      "humdrum.v2": false,
+      "humdrum.mill": false
+     }
+    },
+    {
+     "if": {
+      "not": "quest.humdrum.3"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.humdrum.3": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-echo",
+      "x": 6,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "at": [
+    6,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hd-pipes",
+      "x": 36,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "at": [
+    7,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hd-pipes",
+      "x": 36,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "at": [
+    14,
+    10
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.humdrum.4"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.humdrum.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-green",
+      "x": 9,
+      "y": 28,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "at": [
+    15,
+    10
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.humdrum.4"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.humdrum.4": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-green",
+      "x": 9,
+      "y": 28,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "at": [
+    9,
+    21
+   ],
+   "do": [
+    {
+     "hop": {
+      "x": 9,
+      "y": 23
+     }
+    },
+    {
+     "toast": "Whee! Back at the first cave."
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "at": [
+    10,
+    21
+   ],
+   "do": [
+    {
+     "hop": {
+      "x": 10,
+      "y": 23
+     }
+    },
+    {
+     "toast": "Whee! Back at the first cave."
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-green",
+   "at": [
+    9,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hd-echo",
+      "x": 14,
+      "y": 12,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-green",
+   "at": [
+    10,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hd-echo",
+      "x": 14,
+      "y": 12,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-green",
+   "at": [
+    39,
+    16
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "humdrum.latch"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A round door made of planks. Lee slides back the bolt. Cold air, and somebody shouting at a sleeve."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It comes out by Zimba's washing line!\""
+      },
+      {
+       "set": {
+        "humdrum.latch": true
+       }
+      },
+      {
+       "toast": "Short cut open: the Windy Step to the Green Shaft."
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-step",
+      "x": 32,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-green",
+   "at": [
+    39,
+    17
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "humdrum.latch"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "A round door made of planks. Lee slides back the bolt. Cold air, and somebody shouting at a sleeve."
+      },
+      {
+       "say": "rhea",
+       "text": "\"It comes out by Zimba's washing line!\""
+      },
+      {
+       "set": {
+        "humdrum.latch": true
+       }
+      },
+      {
+       "toast": "Short cut open: the Windy Step to the Green Shaft."
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-step",
+      "x": 32,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-green",
+   "at": [
+    19,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.humdrum.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.humdrum.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-wool",
+      "x": 20,
+      "y": 22,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-green",
+   "at": [
+    20,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.humdrum.5"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.humdrum.5": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-wool",
+      "x": 20,
+      "y": 22,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-green",
+   "at": [
+    29,
+    10
+   ],
+   "when": {
+    "flag": "humdrum.plug"
+   },
+   "do": [
+    {
+     "if": {
+      "not": "humdrum.upped"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.upped": true
+       }
+      },
+      {
+       "say": "",
+       "text": "The new wind gets under the Flapper, and up they go!"
+      }
+     ]
+    },
+    {
+     "hop": {
+      "x": 34,
+      "y": 7,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-wool",
+   "at": [
+    20,
+    25
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hd-green",
+      "x": 19,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-wool",
+   "at": [
+    21,
+    25
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hd-green",
+      "x": 19,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-wool",
+   "at": [
+    20,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.humdrum.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.humdrum.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-hollow",
+      "x": 22,
+      "y": 30,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-wool",
+   "at": [
+    21,
+    0
+   ],
+   "do": [
+    {
+     "if": {
+      "not": "quest.humdrum.6"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.humdrum.6": true
+       }
+      }
+     ]
+    },
+    {
+     "goto": {
+      "map": "gl-hd-hollow",
+      "x": 22,
+      "y": 30,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "at": [
+    22,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hd-wool",
+      "x": 20,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "at": [
+    23,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hd-wool",
+      "x": 20,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "at": [
+    10,
+    15
+   ],
+   "when": {
+    "not": [
+     "humdrum.sw",
+     "humdrum.beat"
+    ],
+    "flag": "humdrum.se"
+   },
+   "do": [
+    {
+     "hop": {
+      "x": 18,
+      "y": 15,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "at": [
+    10,
+    16
+   ],
+   "when": {
+    "not": [
+     "humdrum.sw",
+     "humdrum.beat"
+    ],
+    "flag": "humdrum.se"
+   },
+   "do": [
+    {
+     "hop": {
+      "x": 18,
+      "y": 16,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "at": [
+    34,
+    15
+   ],
+   "when": {
+    "not": [
+     "humdrum.se",
+     "humdrum.beat"
+    ],
+    "flag": "humdrum.sw"
+   },
+   "do": [
+    {
+     "hop": {
+      "x": 26,
+      "y": 15,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "at": [
+    34,
+    16
+   ],
+   "when": {
+    "not": [
+     "humdrum.se",
+     "humdrum.beat"
+    ],
+    "flag": "humdrum.sw"
+   },
+   "do": [
+    {
+     "hop": {
+      "x": 26,
+      "y": 16,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "at": [
+    22,
+    12
+   ],
+   "when": {
+    "flag": "humdrum.beat",
+    "not": [
+     "humdrum.sw",
+     "humdrum.se",
+     "humdrum.hum"
+    ]
+   },
+   "do": [
+    {
+     "say": "rhea",
+     "text": "\"They meet in the middle, and there's nowhere left to go but UP!\""
+    },
+    {
+     "hop": {
+      "x": 22,
+      "y": 3,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "at": [
+    23,
+    12
+   ],
+   "when": {
+    "flag": "humdrum.beat",
+    "not": [
+     "humdrum.sw",
+     "humdrum.se",
+     "humdrum.hum"
+    ]
+   },
+   "do": [
+    {
+     "say": "rhea",
+     "text": "\"They meet in the middle, and there's nowhere left to go but UP!\""
+    },
+    {
+     "hop": {
+      "x": 23,
+      "y": 3,
+      "fly": true
+     }
+    }
+   ]
   }
  ],
  "zones": [
@@ -29466,6 +33523,470 @@
    "do": [
     {
      "run": "gg.finale"
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-step",
+   "area": [
+    8,
+    11,
+    9,
+    12
+   ],
+   "when": {
+    "not": [
+     "humdrum.vent",
+     "humdrum.blown"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.blown": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A blast of wind comes howling out of the cave. Lee leans on it. It leans back."
+    },
+    {
+     "say": "rhea",
+     "text": "\"I can't walk into that! It's like pushing a bus.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"There's a wooden shutter in the rock, back along the path. I wonder what that does.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "area": [
+    4,
+    8,
+    18,
+    11
+   ],
+   "when": {
+    "not": "humdrum.nw"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Lee lands with a bump. Out of the biggest pipe come six round eyes, blinking."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Oh dear. I think it was bedtime.\""
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "battle": "gl-adv-humdrum-hushwings-late",
+       "win": [
+        {
+         "set": {
+          "humdrum.nw": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The biggest one gives Lee a hard stare, climbs back into its pipe, and pulls its own wing over its head."
+        },
+        {
+         "say": "rhea",
+         "text": "\"They hang up like bats. Bats find their way by shouting and listening for the echo. Mostly they shout too high for us to hear.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-humdrum-hushwings",
+       "win": [
+        {
+         "set": {
+          "humdrum.nw": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The biggest one gives Lee a hard stare, climbs back into its pipe, and pulls its own wing over its head."
+        },
+        {
+         "say": "rhea",
+         "text": "\"They hang up like bats. Bats find their way by shouting and listening for the echo. Mostly they shout too high for us to hear.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "area": [
+    20,
+    21,
+    28,
+    27
+   ],
+   "when": {
+    "not": "humdrum.ec2"
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.ec2": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "area": [
+    32,
+    10,
+    40,
+    15
+   ],
+   "when": {
+    "not": "humdrum.ec3"
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.ec3": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "area": [
+    36,
+    17,
+    37,
+    21
+   ],
+   "when": {
+    "not": "humdrum.rattled"
+   },
+   "do": [
+    {
+     "mood": "mystery"
+    },
+    {
+     "say": "",
+     "text": "Tick. Tick tick. Something is knocking on the rock, very fast, and coming closer."
+    },
+    {
+     "say": "rhea",
+     "text": "\"We've been shouting for ten minutes. I think somebody's come to complain.\""
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "battle": "gl-adv-humdrum-rattlers-late",
+       "win": [
+        {
+         "set": {
+          "humdrum.rattled": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The beetles fold up their feelers in a huff, and go off to be cross somewhere quieter."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-humdrum-rattlers",
+       "win": [
+        {
+         "set": {
+          "humdrum.rattled": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The beetles fold up their feelers in a huff, and go off to be cross somewhere quieter."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-echo",
+   "area": [
+    22,
+    10,
+    30,
+    16
+   ],
+   "when": {
+    "not": "humdrum.seen"
+   },
+   "do": [
+    {
+     "run": "hd.seen"
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-green",
+   "area": [
+    17,
+    8,
+    22,
+    9
+   ],
+   "when": {
+    "not": [
+     "humdrum.plug",
+     "humdrum.gust"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.gust": true
+     }
+    },
+    {
+     "say": "",
+     "text": "The wind comes screaming down the north passage and tries to take Charlee's ears off."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Too strong. It's going past us and away over there, to the left. Where does it get out?\""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-wool",
+   "area": [
+    10,
+    15,
+    31,
+    20
+   ],
+   "when": {
+    "not": "humdrum.nibbled"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Munch. Munch munch. The nearest pile of wool is getting smaller."
+    },
+    {
+     "say": "",
+     "text": "Three round beetles look up. One of them has half a sock hanging out of its mouth. It sucks it in, slowly, like spaghetti."
+    },
+    {
+     "if": {
+      "flag": "chair.nan"
+     },
+     "then": [
+      {
+       "battle": "gl-adv-humdrum-nibblers-late",
+       "win": [
+        {
+         "set": {
+          "humdrum.nibbled": true
+         }
+        },
+        {
+         "say": "rhea",
+         "text": "\"Real carpet beetles do that. The grubs eat wool. They're why your best jumper has holes.\""
+        },
+        {
+         "say": "",
+         "text": "Charlee checks his own feet. All four are still there."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-humdrum-nibblers",
+       "win": [
+        {
+         "set": {
+          "humdrum.nibbled": true
+         }
+        },
+        {
+         "say": "rhea",
+         "text": "\"Real carpet beetles do that. The grubs eat wool. They're why your best jumper has holes.\""
+        },
+        {
+         "say": "",
+         "text": "Charlee checks his own feet. All four are still there."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "area": [
+    18,
+    23,
+    27,
+    27
+   ],
+   "when": {
+    "not": "humdrum.met"
+   },
+   "do": [
+    {
+     "mood": "sad"
+    },
+    {
+     "set": {
+      "humdrum.met": true
+     }
+    },
+    {
+     "say": "",
+     "text": "The biggest cave Lee has ever stood in. Blankets hang all the way round the walls. In the middle, on an island of rock, lies something as big as a barn."
+    },
+    {
+     "say": "",
+     "text": "It lifts its head. It opens its mouth."
+    },
+    {
+     "sfx": "hum"
+    },
+    {
+     "say": "",
+     "text": "MMMMMMMMMM?"
+    },
+    {
+     "say": "",
+     "text": "It waits. It tips its great woolly head, and listens. Nothing comes back."
+    },
+    {
+     "say": "",
+     "text": "Then it roars, and the roar comes down the path like a gale, and Lee and Charlee slide backwards on their feet."
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's no monster. It's calling somebody. And nobody's answering.\""
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "area": [
+    9,
+    14,
+    10,
+    17
+   ],
+   "when": {
+    "not": [
+     "humdrum.sw",
+     "humdrum.se",
+     "humdrum.beat",
+     "humdrum.clash"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.clash": true
+     }
+    },
+    {
+     "say": "",
+     "text": "The wind rushes out over the gap from this side. Another wind rushes in from the other side. They meet over the island, bump noses, and go straight up."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Two winds, pushing just as hard as each other. They cancel out! I'd be stuck in the middle. One of them has to go.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-hollow",
+   "area": [
+    34,
+    14,
+    35,
+    17
+   ],
+   "when": {
+    "not": [
+     "humdrum.sw",
+     "humdrum.se",
+     "humdrum.beat",
+     "humdrum.clash"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "humdrum.clash": true
+     }
+    },
+    {
+     "say": "",
+     "text": "The wind rushes out over the gap from this side. Another wind rushes in from the other side. They meet over the island, bump noses, and go straight up."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Two winds, pushing just as hard as each other. They cancel out! I'd be stuck in the middle. One of them has to go.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-step",
+   "area": [
+    29,
+    7,
+    36,
+    13
+   ],
+   "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "do": [
+    {
+     "run": "hd.finale"
     }
    ]
   },
@@ -47109,6 +51630,262 @@
     "mood": ""
    }
   ],
+  "hd.seen": [
+   {
+    "mood": "wonder"
+   },
+   {
+    "say": "",
+    "text": "In the lamplight, for one second: two round eyes, two tiny horns, and a great deal of fluff."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Hello! We won't hurt you.\""
+   },
+   {
+    "say": "humdrum-hullo",
+    "text": "\"...hullo! We won't hurty you!\""
+   },
+   {
+    "say": "",
+    "text": "It squeaks, falls over its own feet, and gallops off down the passage. A small voice comes back out of the dark."
+   },
+   {
+    "sfx": "echoslow"
+   },
+   {
+    "say": "humdrum-hullo",
+    "text": "\"hullo... hullo... HULLO...\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"It was copying us! It thinks that's how you make friends.\""
+   },
+   {
+    "say": "ash",
+    "text": "\"Wuff.\""
+   },
+   {
+    "set": {
+     "humdrum.seen": true
+    }
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "hd.hum": [
+   {
+    "mood": "wonder"
+   },
+   {
+    "say": "",
+    "text": "It takes both of them, Lee pulling and Charlee pulling Lee. The Great Shutter groans, and swings, and opens."
+   },
+   {
+    "sfx": "wind"
+   },
+   {
+    "say": "",
+    "text": "Every wind in the mountain comes through at once. The blankets lift. They flap. And then, one after another, all two hundred of them let go of the wall and sail away up into the dark, like a flock of enormous parrots."
+   },
+   {
+    "set": {
+     "humdrum.hum": true,
+     "humdrum.sw": false,
+     "humdrum.se": false
+    }
+   },
+   {
+    "hop": {
+     "x": 24,
+     "y": 17,
+     "fly": true
+    }
+   },
+   {
+    "say": "",
+    "text": "Bare rock. Hard, clean, shining rock, all the way round."
+   },
+   {
+    "say": "",
+    "text": "It goes very quiet. Down in the nest, Thrum lifts his head. He doesn't look as if he dares."
+   },
+   {
+    "sfx": "hum"
+   },
+   {
+    "say": "",
+    "text": "Mmmmmmmmmm?"
+   },
+   {
+    "say": "",
+    "text": "One. Two. Three."
+   },
+   {
+    "sfx": "hum"
+   },
+   {
+    "say": "",
+    "text": "...MMMMMMMMMMMMM."
+   },
+   {
+    "say": "",
+    "text": "It comes back from every wall at once, warm and huge, and it goes right down into Lee's socks. Thrum's ears come up. His whole face changes."
+   },
+   {
+    "say": "rhea",
+    "text": "\"I should tell him it's only an echo...\""
+   },
+   {
+    "say": "",
+    "text": "And then there's another one. A much smaller one. It's late, and it's rather flat."
+   },
+   {
+    "say": "humdrum-hullo",
+    "text": "\"...mmm?\""
+   },
+   {
+    "say": "",
+    "text": "Out from behind a rock come two tiny horns, and a great deal of fluff."
+   },
+   {
+    "say": "rhea",
+    "text": "\"That's not an echo.\""
+   },
+   {
+    "say": "",
+    "text": "Thrum looks at the little one. The little one looks at Thrum. It takes a very deep breath."
+   },
+   {
+    "say": "humdrum-hullo",
+    "text": "\"HULLO!\""
+   },
+   {
+    "say": "",
+    "text": "Nobody has ever been hummed at so hard in their life."
+   },
+   {
+    "say": "",
+    "text": "Zimba blows her nose. It echoes for ages."
+   },
+   {
+    "say": "humdrum-zimba",
+    "text": "\"Three nights he's been in here on his own, calling. And that little scrap's been out there in the caves, too shy to answer. Until some boy went and taught it to say hullo.\""
+   },
+   {
+    "toast": "The mountain is humming again! Look: something is shining in Thrum's nest."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "hd.finale": [
+   {
+    "mood": "home"
+   },
+   {
+    "say": "",
+    "text": "Lee and Charlee shoot out of the mountain like a cork, hang in the air for one lovely moment, and come down in the washing."
+   },
+   {
+    "say": "",
+    "text": "Zimba is there already. She's puffing. She holds up one finger. Listen."
+   },
+   {
+    "sfx": "hum"
+   },
+   {
+    "say": "",
+    "text": "It comes up through the ledge, and through their boots. Mmmmmmmmmm. All down the mountain, windows open. In the city, somebody cheers."
+   },
+   {
+    "say": "humdrum-zimba",
+    "text": "\"There he is. There's my mountain.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"And there's two of him now.\""
+   },
+   {
+    "say": "",
+    "text": "From somewhere underneath, very faint, and late, and flat: mmm!"
+   },
+   {
+    "say": "",
+    "text": "Nobody says anything for a while."
+   },
+   {
+    "say": "humdrum-zimba",
+    "text": "\"RIGHT! THAT'S ENOUGH OF THAT! YOU'VE EARNED THIS! IT'S MY SAVINGS SOCK!\""
+   },
+   {
+    "pay": -50,
+    "then": []
+   },
+   {
+    "add": {
+     "have.buttertea": 2
+    }
+   },
+   {
+    "set": {
+     "humdrum.done": true,
+     "quest.humdrum.end": true
+    }
+   },
+   {
+    "toast": "THE HUMDRUMS: DONE! +50 coin, 2 butter teas. The round plank door is a quick way back in."
+   },
+   {
+    "if": {
+     "flag": "chair.nan"
+    },
+    "then": [
+     {
+      "say": "zimba",
+      "text": "\"A LIGHTHOUSE? BY THE SEA? IS IT DRAUGHTY? ...IT IS? I'LL GET MY NEEDLES!\""
+     },
+     {
+      "set": {
+       "met.zimba": true
+      }
+     },
+     {
+      "toast": "Zimba joins the lighthouse! Menu > Party: choose who travels with Lee."
+     },
+     {
+      "if": {
+       "not": "tut.party"
+      },
+      "then": [
+       {
+        "run": "tutParty.zimba"
+       }
+      ]
+     },
+     {
+      "if": {
+       "not": "tut.party"
+      },
+      "then": [
+       {
+        "run": "tutParty.zimba"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "say": "humdrum-zimba",
+      "text": "\"IF YOU EVER GET A PLACE OF YOUR OWN, LAD, AND IT'S GOT A DRAUGHT, YOU COME AND FETCH ME!\""
+     }
+    ]
+   },
+   {
+    "mood": ""
+   }
+  ],
   "find.tr-compass": [
    {
     "say": "",
@@ -47800,6 +52577,36 @@
       "do": [
        {
         "battle": "gl-wild-gg-grotto",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.hd-green": [
+   {
+    "say": "",
+    "text": "Something rustles. A hushwing? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-hd-green",
         "win": [],
         "lose": [
          {
@@ -54087,6 +58894,44 @@
     "else": [
      {
       "say": "plunge",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.zimba": [
+   {
+    "say": "zimba",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.zimba"
+    },
+    "then": [
+     {
+      "say": "zimba",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "zimba",
       "text": "\"No worries. Pick me any time: Menu, then Party.\""
      }
     ]

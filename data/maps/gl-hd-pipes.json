@@ -1,0 +1,268 @@
+{
+ "id": "gl-hd-pipes",
+ "name": "The Pipe Gallery",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor",
+  "~": "cloud"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
+  "RRRRoooooooooLooooo~~~~~~~ooooLLoooooooooRRR",
+  "RRRRooooooooooooooo~~~~~~~oooooooooooooooRRR",
+  "RRRRooooooooooooooo~~~~~~~oooooooooooooooRRR",
+  "RRRRooooooooLoooLoo~~~~~~~ooLLoLoooooooooRRR",
+  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
+  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
+  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
+  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
+  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
+  "RRRRooooooooooooooooooooooooooooooooooooRRRR",
+  "RRRRooooLLooooooooooooooooLLoooooLLoooooRRRR",
+  "RRRRRRRRRoooooooooooooooooooooooRRRRRRRRRRRR",
+  "RRRRRRRRooooooooooooooLooooooooooRRRRRRRRRRR",
+  "RRRRRRRoooooLoooooooooooooooooooooRRRRRRRRRR",
+  "RRRRRRRoooooooooooooooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRooooooooooooooooooooooLooRRRRRRRRRRR",
+  "RRRRRRRRRRooooooooooooooooooooooRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRooRRRRooooooooooRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRooooRRRRRRooRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRoooooooRRRRooRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRoooooRRRRRooRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 21,
+   "y": 27
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": [
+     "humdrum.mill",
+     "humdrum.wedge"
+    ]
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     36,
+     6,
+     37,
+     6
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "found.humdrum.pipenook"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     13,
+     25,
+     14,
+     25
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 21,
+   "y": 27,
+   "r": 3.4,
+   "color": 13624575
+  },
+  {
+   "x": 8,
+   "y": 14,
+   "r": 3,
+   "color": 11061480
+  },
+  {
+   "x": 33,
+   "y": 14,
+   "r": 3,
+   "color": 11061480
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "r": 3.4,
+   "color": 16762992
+  },
+  {
+   "x": 22,
+   "y": 20,
+   "r": 3.4,
+   "color": 16762992
+  },
+  {
+   "x": 31,
+   "y": 8,
+   "r": 3.6,
+   "color": 16767120
+  },
+  {
+   "x": 37,
+   "y": 9,
+   "r": 2.6,
+   "color": 16762992
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "r": 4,
+   "color": 14192736
+  },
+  {
+   "x": 16,
+   "y": 11,
+   "r": 2.2,
+   "color": 15773792
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "humdrum.mill",
+    "not": "humdrum.wedge"
+   },
+   "text": "The windmill is turning and the gate is up! Ride the wind across to the right.",
+   "at": [
+    18,
+    9
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.nw",
+    "not": [
+     "humdrum.wedge",
+     "humdrum.v1"
+    ]
+   },
+   "text": "Turn the second arrow, so the wind blows at the windmill.",
+   "at": [
+    13,
+    9
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.v1",
+    "not": "humdrum.wedge"
+   },
+   "text": "The windmill gets no wind this way. Point the big arrow left again.",
+   "at": [
+    22,
+    21
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.wedge"
+   },
+   "text": "Stand in front of the wind hole on the left, and let it carry him over.",
+   "at": [
+    8,
+    17
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.done"
+   },
+   "text": "Through the gate and on.",
+   "at": [
+    36,
+    1
+   ]
+  }
+ ],
+ "winds": [
+  {
+   "at": [
+    8,
+    11,
+    9,
+    17
+   ],
+   "dir": [
+    0,
+    -1
+   ],
+   "when": {
+    "not": "humdrum.v1"
+   }
+  },
+  {
+   "at": [
+    33,
+    11,
+    34,
+    17
+   ],
+   "dir": [
+    0,
+    -1
+   ],
+   "when": {
+    "flag": "humdrum.v1"
+   }
+  },
+  {
+   "at": [
+    4,
+    9,
+    9,
+    10
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "when": {
+    "not": [
+     "humdrum.v1",
+     "humdrum.v2"
+    ]
+   }
+  },
+  {
+   "at": [
+    10,
+    9,
+    30,
+    10
+   ],
+   "dir": [
+    1,
+    0
+   ],
+   "when": {
+    "flag": "humdrum.mill"
+   }
+  }
+ ],
+ "dark": {
+  "alpha": 0.52,
+  "lamp": 5
+ }
+}

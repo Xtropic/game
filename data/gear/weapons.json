@@ -1293,6 +1293,15 @@
     "nerve": 1
    },
    "note": "A little brass wheel from the tide clock. It turns once every 12 hours and 25 minutes: the time from one high tide to the next."
+  },
+  "gl-humstone": {
+   "slot": "charm",
+   "name": "Humming stone",
+   "mods": {
+    "presence": 2,
+    "nerve": 1
+   },
+   "note": "A hollow stone with one small hole. Blow across the hole and the air inside wobbles hundreds of times a second. That wobble is the hum."
   }
  }
 }

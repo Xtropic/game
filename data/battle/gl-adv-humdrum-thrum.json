@@ -1,0 +1,70 @@
+{
+ "id": "gl-adv-humdrum-thrum",
+ "name": "Thrum",
+ "backdrop": "scree",
+ "intro": [
+  "Thrum, the voice of the mountain. He's ten times Lee's size and he's having a very bad week.",
+  "He stamps slowly. Watch his feet, and block just as they land.",
+  "Wobble him, soak him, zap him. He only needs to stop and listen."
+ ],
+ "won": "Thrum sits down",
+ "lost": "Blown away",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    188,
+    106
+   ],
+   "kith": true,
+   "name": "Thrum",
+   "look": "hd-thrum",
+   "skills": [
+    "maul",
+    "c.boom",
+    "c.gust",
+    "nip"
+   ],
+   "hp": 128,
+   "level": 6
+  }
+ ],
+ "boss": true
+}
