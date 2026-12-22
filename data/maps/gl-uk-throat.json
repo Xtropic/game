@@ -7,6 +7,7 @@
   "-": "water",
   "L": "stall",
   "R": "rock",
+  "T": "tree",
   "e": "exit",
   "o": "cavefloor"
  },
@@ -35,14 +36,14 @@
   "RRRoooooooooooooooooooooRRR---RRRRRRRRoooRRR,,RRRR",
   "RRRRRRR,,,,,,,,,,,,,RRRRRRRRRRR--RRRRRoooRRR,,RRRR",
   "RRRRR,,,,,,,,,,,,,,,RRRRRRRRR-----RRRRoooRR,,,,RRR",
-  "RRRRL,,,,,,,,,,,,,,,RRRRRRRR-------RRRRRR,,,,,,,RR",
-  "RRR,,,,,,,,,,,,,,,,,,RRRRRR--------RRRRRR,,,,,,,RR",
-  "RRR,,,,,,,,,,,,,,,,,,RRRRRR--------RRRRR,,,,,,,,,R",
-  "RRR,,,,,,,,,,,,,,,L,,RRRRRRR-------RRRRR,,,,,,,,,R",
-  "RRR,,,,,,,,,,,,,,,,,,RR-------RRRRRRRRRRR,,,,,,,RR",
-  "RRRRR,,,,,,,,,,,,,,RRR----------RRRRRRRRRRRR,,,RRR",
-  "RRRRRRRR,,,,,RRRRRRRRRR--------RRRRRRRRRRRRR,,RRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRR"
+  "TTRRL,,,,,,,,,,,,,,,RRRRRRRR-------RRRRRR,,,,,,,RR",
+  "TTR,,,,,,,,,,,,,,,,,,RRRRRR--------RRRRRR,,,,,,,RR",
+  "TTR,,,,,,,,,,,,,,,,,,RRRRRR--------RRRRR,,,,,,,,,R",
+  "TTR,,,,,,,,,,,,,,,L,,RRRRRRR-------RRRRR,,,,,,,,,R",
+  "TTR,,,,,,,,,,,,,,,,,,RR-------RRRRRRRRRRR,,,,,,,RR",
+  "TTRRR,,,,,,,,,,,,,,RRR----------RRRRRRRRRRRR,,,RRR",
+  "TTTTRRRR,,,,,RRRRRRRRRR--------RRRRRRRRRRRRR,,RRRR",
+  "TTTTTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRR"
  ],
  "entities": [
   {
@@ -430,10 +431,21 @@
  "aims": [
   {
    "when": {
+    "flag": "kettle.thrown",
+    "not": "kettle.done"
+   },
+   "text": "Down the path, to the cliffs.",
+   "at": [
+    44,
+    30
+   ]
+  },
+  {
+   "when": {
     "flag": "kettle.s2",
     "not": "kettle.done"
    },
-   "text": "Let the geyser throw you over the pool, and go on.",
+   "text": "A geyser! Stand on it, and it will throw you over the pool.",
    "at": [
     45,
     17
@@ -456,7 +468,7 @@
    "when": {
     "not": "kettle.crank"
    },
-   "text": "The shutter needs a handle. Send the water west and look there.",
+   "text": "The shutter on the right has no handle. There's something down on the west side.",
    "at": [
     27,
     10
@@ -495,5 +507,24 @@
     10
    ]
   }
+ ],
+ "warm": true,
+ "vents": [
+  [
+   45,
+   17
+  ],
+  [
+   44,
+   21
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   11,
+   16
+  ]
  ]
 }

@@ -15,7 +15,7 @@ const parts = [
   async (a) => { // the Geyser Field: one spring, two streams; up in the air
     await a.shot("06-field"); await ride(a, 8, 11, "ArrowDown", 9, 16); await a.shot("07-nook"); await a.use("find-throatbox"); await a.has("the nook up the geyser", "found.kettle.throatbox"); await ride(a, 11, 16, "ArrowRight", 10, 11);
     await a.use("shutter"); await a.wheel("w3", "The west"); await a.shot("08-west"); await a.to(13, 25); await a.fight("gl-adv-kettle-clinkers"); await a.use("crank"); await a.has("the crank", f("crank"));
-    await a.use("shutter"); await a.has("the shutter is up", f("crankon")); await a.wheel("w3", "The east"); await a.to(43, 9); await a.has("over the great stream", f("s2")); await a.shot("09-east"); await ride(a, 45, 17, "ArrowDown", 45, 21); await a.shot("10-thrown"); await a.through(44, 31, OR);
+    await a.use("shutter"); await a.has("the shutter is up", f("crankon")); await a.wheel("w3", "The east"); await a.to(43, 9); await a.has("over the great stream", f("s2")); await a.shot("09-east"); await ride(a, 45, 17, "ArrowDown", 45, 23); await a.shot("10-thrown"); await a.through(44, 31, OR);
   },
   async (a) => { // the Organ Cliffs: long to short, then a leak
     await a.shot("11-cliffs"); await a.use("song-1"); await a.use("song-0"); if ((await a.flags())[f("song.1")]) a.fail("a wrong note didn't start the tune again");

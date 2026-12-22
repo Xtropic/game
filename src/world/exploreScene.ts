@@ -32,7 +32,7 @@ import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
 import { MAPS } from "./content";
-import { Aurora, Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slideTo, slippery, statesOn } from "./adventure";
+import { Aurora, Beams, Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slideTo, slippery, statesOn } from "./adventure";
 import { Winds } from "./wind";
 
 /** Where a town's map stands on the world map (its place there shares the map's id, less any "town-"), for its 3D surroundings. */
@@ -154,7 +154,7 @@ export class ExploreScene implements Scene, StoryHost {
   private floods = new Floods();
   private aurora = new Aurora();
   /** Wind you can see, and the blanket it carries Lee on (src/world/wind.ts). */
-  private winds = new Winds(); private windMap = "";
+  private beams = new Beams(); private winds = new Winds(); private windMap = "";
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; even?: boolean; done: () => void } | null = null;
   private shoving = 0; private landed: [number, number] | null = null; // which way a boat was going, till they are ashore
@@ -300,7 +300,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.game = game;
     this.runner = new StoryRunner(this.story, this);
     if (!this.flags.stage) this.beginStory();
-    this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.paws, this.people, this.floods.over, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
+    this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.paws, this.people, this.floods.over, this.beams.view, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.aurora.view, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
     this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
@@ -443,6 +443,7 @@ export class ExploreScene implements Scene, StoryHost {
   private restate(): void {
     const f = this.map.file, on = statesOn(f, this.where());
     this.map.apply(on); if (this.floods.show(this.map, on)) sfx.water();
+    if (this.beams.show((f.beams ?? []).filter((q) => holds(q.when, this.where())), f.id)) FUNNY.ding?.();
     if (this.winds.show((f.winds ?? []).filter((q) => holds(q.when, this.where())), this.windMap !== f.id)) FUNNY.wind(); this.windMap = f.id;
     this.painted?.setSome((c) => holds(c, this.where())); this.atmos.lit((f.lights ?? []).filter((l) => holds(l.when, this.where())));
     if (!f.states?.length) return;
@@ -1361,7 +1362,7 @@ export class ExploreScene implements Scene, StoryHost {
     const cx = this.player.x + BOX.ox + BOX.w / 2, cy = this.player.y + BOX.oy + BOX.h / 2;
     const d = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[this.player.facing];
     const fx = cx + d[0] * 10, fy = cy + d[1] * 10;
-    let best: Shown | undefined, bd = 20;
+    let best: Shown | undefined, bd = this.map.file.states ? 25 : 20; // in an adventure place, standing right beside a thing is enough, whichever way he faces
     for (const s of this.shown) { if (!s.a.talk) continue; const ax = s.a.x * TILE + 8, ay = s.a.y * TILE + 8, dist = Math.min(Math.hypot(ax - fx, ay - fy), Math.hypot(ax - cx, ay - cy) + 4); if (dist < bd) { bd = dist; best = s; } }
     return best;
   }
@@ -1545,6 +1546,9 @@ export class ExploreScene implements Scene, StoryHost {
     });
   }
 
+  /** The camera goes to look at something Lee has just set going, stays a moment, and comes back. */
+  private gazing: { x: number; y: number; t0: number; secs: number; done: () => void } | null = null;
+  gaze(x: number, y: number, secs: number, done: () => void): void { this.gazing = { x: x * TILE, y: y * TILE, t0: performance.now() / 1000, secs, done }; }
   /** Lee hops to a tile here, or rides there on an actor (the hop step). */
   hop(x: number, y: number, ride: string | undefined, done: () => void, fly = false, how?: "bounce" | "slide"): void {
     const p = this.player, dx = x * TILE + 2 - p.x, dy = y * TILE - 2 - p.y, far = Math.hypot(dx, dy), boat = this.shown.find((s) => s.a.id === ride);
@@ -1853,7 +1857,7 @@ export class ExploreScene implements Scene, StoryHost {
     // depth: things lower on screen draw in front
     const feetOf = (x: number, y: number): [number, number] => [x + BOX.ox + BOX.w / 2, y + BOX.oy + BOX.h];
     const depth: { o: Container; k: number }[] = [p.sprite, ...this.shown.map((n) => n.sprite), ...this.followers.map((f) => f.sprite)].map((o) => ({ o, k: o.y + o.height }));
-    this.winds.update(t, { x: -this.world.x / this.zoom, y: -this.world.y / this.zoom, w: this.game.width / this.zoom, h: this.game.height / this.zoom }); this.winds.carry(this.glide?.fly ? { x: p.x + BOX.ox + BOX.w / 2, y: p.y - 6 } : null, t);
+    this.beams.update(Math.max(0, Math.min(0.1, t - this.airAt)), t); this.winds.update(t, { x: -this.world.x / this.zoom, y: -this.world.y / this.zoom, w: this.game.width / this.zoom, h: this.game.height / this.zoom }); this.winds.carry(this.glide?.fly ? { x: p.x + BOX.ox + BOX.w / 2, y: p.y - 6 } : null, t);
     this.floods.update(Math.max(0, Math.min(0.1, t - this.airAt)), t);
     this.aurora.update(!!this.map.file.aurora && holds(this.map.file.aurora, this.where()), Math.max(0, Math.min(0.1, t - this.airAt)), t, this.screen.w, this.screen.h, p.x);
     if (this.painted?.ready) {
@@ -1899,7 +1903,11 @@ export class ExploreScene implements Scene, StoryHost {
     // a painting with an apron shows the land round the place: the camera may roam over it, never past it
     const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
-    const see = this.watch(p);
+    let see = this.watch(p);
+    if (this.gazing) {
+      const e = this.gazing, u = performance.now() / 1000 - e.t0, go = 0.7, ease = (k: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, k))), k = u < go + e.secs ? ease(u / go) : 1 - ease((u - go - e.secs) / go);
+      see = { x: see.x + (e.x - see.x) * k, y: see.y + (e.y - see.y) * k }; if (u > 2 * go + e.secs) { this.gazing = null; e.done(); }
+    }
     const rb = this.roomBox();
     const cx = rb && rb.w <= vw + 1 ? rb.x + (rb.w - vw) / 2 : (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
     const cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - (this.map.file.lift ?? 0) * TILE - vh / 2))) - ap.y;

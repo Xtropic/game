@@ -441,7 +441,7 @@
     "flag": "kettle.w4",
     "not": "set.kettle-drum"
    },
-   "text": "It leaks! Shut the water off, then push the stone drum into the gap.",
+   "text": "It leaks! What's round and heavy, and just the size of that gap? (Not while the water's running.)",
    "at": [
     13,
     19

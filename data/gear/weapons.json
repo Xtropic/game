@@ -1551,7 +1551,7 @@
     "might": 2,
     "nerve": 2
    },
-   "note": "A drop of black volcanic glass, as smooth as water. Obsidian is lava that cooled too fast to grow a single crystal."
+   "note": "A drop of black volcanic glass, as smooth as water. Obsidian is thick, sticky lava that cooled before it could grow crystals."
   },
   "gl-humstone": {
    "slot": "charm",
@@ -1570,6 +1570,15 @@
     "wits": 1
    },
    "note": "An acorn from the Grandfather Oak. One tree can live for a thousand years, and it starts out this size."
+  },
+  "gl-morningglass": {
+   "slot": "charm",
+   "name": "Morning glass",
+   "mods": {
+    "heart": 2,
+    "wits": 2
+   },
+   "note": "A little round mirror that has seen a thousand mornings. A mirror keeps none of the light it's given. It passes it all on."
   }
  }
 }

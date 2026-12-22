@@ -362,6 +362,24 @@ const GL: Record<string, Track> = {
     if (i === 0 || i === 3) v("drum", 0, t, e, i === 0 ? 0.3 : 0.18, o); if (i === 5 || i === 6) v("tick", 0, t, e, 0.04, o);
     if (i % 2 === 0) { const m = [55, 56, 59, 60][(b + i / 2) % 4]; v("pluck", m + 12, t, e * 0.5, 0.05, o); v("pluck", m + 12, t + e * 0.5, e * 0.5, 0.035, o); }
     if (b >= 4) { const nt = lee((b - 4) * 8 + i); if (nt) { v("flute", hijaz(nt[0]), t, nt[1] * e * 0.95, 0.12, o); if (nt[1] >= 2) v("flute", hijaz(nt[0]) + 1, t + e * 0.25, e * 0.2, 0.05, o); } } } },
+  // The Rainbow Kettle: a sunny walk up a mountain that burbles. A skipping bass, bubbles popping up a chord like a pan coming to
+  // the boil, a puff of steam, and Lee's theme on bells, then on flute, with a kettle's whistle at the very end.
+  "gl-kettle": { bpm: 116, vol: 0.5, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [[43, 55, 59, 62], [48, 55, 60, 64], [40, 55, 59, 64], [50, 54, 57, 62]][b % 4];
+    if (i === 0 || i === 3 || i === 6) v("bass", c[0] - (i === 3 ? 0 : 12), t, e * 1.2, 0.17, o); if (i % 2 === 1) v("tick", 0, t, e, 0.03, o); if (i === 4) v("drum", 0, t, e, 0.12, o);
+    v("pluck", c[1 + ((i * 2 + b) % 3)] + 12, t, e * 0.7, i % 2 ? 0.04 : 0.06, o); if (n % 64 === 40) v("crackle", 0, t, e * 3, 0.035, o);
+    const r = b % 16, nt = r < 4 ? lee(r * 8 + i) : r >= 8 && r < 12 ? lee((r - 8) * 8 + i) : undefined; if (nt) v(r < 4 ? "bell" : "flute", nt[0] + (r < 4 ? 12 : 0), t, nt[1] * e * 0.95, r < 4 ? 0.055 : 0.11, o);
+    if (n % 128 === 124) { v("flute", 91, t, e * 3, 0.035, o); v("flute", 92, t + e * 1.4, e * 2, 0.035, o); } } },
+  // The Kettle's Heart: the same tune, slow and glowing, over a deep warm hum.
+  "gl-kettle-heart": { bpm: 72, vol: 0.5, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [[31, 43, 50, 59], [36, 43, 52, 60]][b % 2];
+    if (i === 0) { v("pad", c[1], t, e * 8, 0.3, o); v("pad", c[3], t, e * 8, 0.12, o); v("bass", c[0], t, e * 6, 0.2, o); } if (i === 4) v("drum", 0, t, e, 0.1, o); if (n % 16 === 10) v("crackle", 0, t, e * 4, 0.05, o);
+    v("pluck", c[1 + ((i + b) % 3)] + 12, t, e * 1.4, 0.03, o); const nt = b % 8 < 4 ? lee((b % 4) * 8 + i) : undefined; if (nt) v("flute", nt[0] - 12, t, nt[1] * e * 0.95, 0.12, o); } },
+  // The House of a Thousand Mornings: light running from mirror to mirror. Quick hammered strings chase each other round a rising
+  // scale over a still drone, small bells answer, and Lee's theme comes in like the sun.
+  "gl-mornings": { bpm: 104, vol: 0.5, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, s = [55, 59, 60, 62, 66, 67, 71, 72], up = (b % 4 < 2 ? i : 7 - i);
+    if (n % 32 === 0) { v("pad", 43, t, e * 32, 0.24, o); v("pad", 50, t, e * 32, 0.16, o); v("bass", 31, t, e * 12, 0.14, o); }
+    v("pluck", s[up] + 12, t, e * 0.5, 0.055, o); v("pluck", s[(up + 2) % 8] + 12, t + e * 0.5, e * 0.5, 0.032, o); if (i === 0 || i === 3 || i === 6) v("drum", 0, t, e, i ? 0.09 : 0.17, o);
+    if (b % 4 === 3 && i % 2 === 0) v("bell", s[7 - i] + 24, t, e * 2, 0.03, o);
+    if (b % 16 >= 8) { const nt = lee((b % 4) * 8 + i); if (nt) v(b % 16 < 12 ? "flute" : "bell", nt[0] + (b % 16 < 12 ? 0 : 12), t, nt[1] * e * 0.95, b % 16 < 12 ? 0.12 : 0.06, o); } } },
   // Frostmoor: the steppe. A throat-singing drone with its overtones whistling a tune above it, a galloping drum, and
   // now and then an eagle's cry.
   "gl-frostmoor": { bpm: 66, vol: 0.55, play(n, t, o, e) { const b = bar(n, 8), i = n % 8;
@@ -495,7 +513,7 @@ const PLACE_OF: Record<string, string> = {};
 for (const [track, maps] of Object.entries(PLACES)) for (const m of maps) PLACE_OF[m] = track;
 /** A city's or town's districts play their land's theme, its rooms the soft one (data/godlee/cities/*.json). */
 function cityTheme(map: string): string | undefined {
-  const a = ADVENTURES.find((p) => p.maps.includes(map) || p.rooms.includes(map)); if (a) return a.music;
+  const a = ADVENTURES.find((p) => p.maps.includes(map) || p.rooms.includes(map)); if (a) return a.tracks?.[map] ?? a.music;
   const c = CITIES.find((c) => c.maps.includes(map) || c.rooms.includes(map));
   return c && (c.rooms.includes(map) ? `gl-${c.land}-soft` : `gl-${c.land}`);
 }

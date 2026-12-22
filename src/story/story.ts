@@ -79,6 +79,8 @@ export type Step =
   | { hop: { x: number; y: number; with?: string; /** Carried over on the wind, hanging from a blanket. */ fly?: boolean; /** bounce: high, off something springy; slide: flat along the ground, faster and faster. */ how?: "bounce" | "slide" } }
   /** The camera slides over to a tile for a moment, so Lee sees what he has just done, and comes back. */
   | { look: { x: number; y: number; secs?: number } }
+  /** The camera goes and looks at a tile on this map for a moment (what a wheel has just done), then comes back to Lee. */
+  | { gaze: [number, number]; secs?: number }
   /** An actor (a mine cart) runs along a list of tiles, with Lee aboard, or by itself (solo). It doesn't stay there: set the flag that says where it is now straight after. */
   | { ride: { who: string; path: [number, number][]; solo?: boolean; /** Where the track has a gap: the cart flies from one tile of the path to another (their places in the list). */ jump?: [number, number] } };
 
@@ -176,6 +178,7 @@ export interface StoryHost {
   hop?(x: number, y: number, ride: string | undefined, done: () => void, fly?: boolean, how?: "bounce" | "slide"): void;
   /** Shows a tile on this map for a moment. */
   lookAt?(x: number, y: number, secs: number, done: () => void): void;
+  gaze?(x: number, y: number, secs: number, done: () => void): void;
   /** Runs an actor along a path of tiles, with the hero aboard unless solo. */
   roll?(who: string, path: [number, number][], solo: boolean, done: () => void, jump?: [number, number]): void;
 }
@@ -253,6 +256,7 @@ export class StoryRunner {
     if ("kith" in st) { this.host.addKith?.(st.kith); f[`kith.${st.kith.id}`] = true; this.host.changed(); return; }
     if ("minigame" in st) { if (!this.host.minigame) return; this.block(); this.host.minigame(st.minigame, this.resume); return; }
     if ("look" in st) { if (!this.host.lookAt) return; this.block(); this.host.lookAt(st.look.x, st.look.y, st.look.secs ?? 1.6, this.resume); return; }
+    if ("gaze" in st) { if (!this.host.gaze) return; this.block(); this.host.gaze(st.gaze[0], st.gaze[1], st.secs ?? 1.6, this.resume); return; }
     if ("ride" in st) {
       const { who, path, solo, jump } = st.ride, end = path[path.length - 1];
       if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume, jump); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }

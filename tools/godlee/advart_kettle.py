@@ -142,7 +142,7 @@ def pump(im, d, k, _="1"):
 def grumbridge(im, d, k, _="1"):  # Grumblecrust from above, fast asleep across the gap: his shell is the bridge
     G = (92, 96, 92)
     for x, y in ((.75, 1.3), (4.45, 1.3), (.75, 3.4), (4.45, 3.4)): shade(im, ((x - .5) * k, (y - .42) * k, (x + .5) * k, (y + .42) * k), (118, 104, 84), lambda m: m.ellipse(((x - .45) * k, (y - .36) * k, (x + .45) * k, (y + .36) * k), fill=255))
-    shade(im, (1.95 * k, 3.7 * k, 3.25 * k, 4.7 * k), (130, 114, 90), lambda m: m.ellipse((2.02 * k, 3.72 * k, 3.18 * k, 4.62 * k), fill=255)); q = ImageDraw.Draw(im); [q.arc((x * k, 4.16 * k, (x + .24) * k, 4.34 * k), 10, 170, fill=INK, width=12) for x in (2.2, 2.76)]
+    shade(im, (1.95 * k, 3.7 * k, 3.25 * k, 4.7 * k), (130, 114, 90), lambda m: m.ellipse((2.02 * k, 3.72 * k, 3.18 * k, 4.62 * k), fill=255)); [poly(im, k, (70, 66, 64), [(x, 3.98), (x + s_ * .3, 4.12), (x + s_ * .42, 4.42), (x + s_ * .22, 4.24), (x + .02, 4.16)], .7, 1.2, 4) for x, s_ in ((2.12, -1), (3.08, 1))]; q = ImageDraw.Draw(im); [q.arc((x * k, 4.16 * k, (x + .24) * k, 4.34 * k), 10, 170, fill=INK, width=12) for x in (2.2, 2.76)]
     shade(im, (.6 * k, .05 * k, 4.6 * k, 4.15 * k), G, lambda m: m.ellipse((.68 * k, .1 * k, 4.52 * k, 4.08 * k), fill=255), .5, 1.35, 6); q = ImageDraw.Draw(im); s = .5
     for i in range(-3, 4):
         for j in range(-3, 4):
@@ -237,7 +237,7 @@ def bandrock(im, d, k, _="1"):
 
 
 @thing(1.6, 1.6)
-def geyser(im, d, k, _="1"):  # a geyser's mouth: a little round pool in a knobbly cup of pale stone
+def ukgeyser(im, d, k, _="1"):  # a geyser's mouth: a little round pool in a knobbly cup of pale stone
     for i in range(13): a = i * .483; x, y = .8 + math.cos(a) * .58, .8 + math.sin(a) * .5; shade(im, ((x - .2) * k, (y - .18) * k, (x + .2) * k, (y + .18) * k), (240, 222, 188) if i % 2 else (250, 200, 120), lambda m: m.ellipse(((x - .17) * k, (y - .14) * k, (x + .17) * k, (y + .14) * k), fill=255), .75, 1.12, 3)
     shade(im, (.28 * k, .34 * k, 1.32 * k, 1.26 * k), (70, 196, 214), lambda m: m.ellipse((.3 * k, .37 * k, 1.3 * k, 1.23 * k), fill=255), .65, 1.4, 3); q = ImageDraw.Draw(im); [q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(236, 252, 255, 220)) for x, y, z in ((.62, .7, .06), (.95, .66, .08), (.8, .95, .07), (1.05, .95, .05), (.6, .92, .04))]
 
@@ -247,3 +247,28 @@ def watchflag(im, d, k, arg="1"):  # one of the watchers' three flags: 1 red, 2 
     c = ((222, 62, 54), (246, 196, 48), (56, 120, 206))[int(arg[0]) - 1]; up = arg.endswith("l"); poly(im, k, STONE, [(.2, 2.95), (.3, 2.62), (.72, 2.62), (.82, 2.95)]); shade(im, (.42 * k, .1 * k, .62 * k, 2.8 * k), (226, 214, 196), lambda m: m.rectangle((.46 * k, .16 * k, .57 * k, 2.72 * k), fill=255)); shade(im, (.36 * k, .0, .68 * k, .28 * k), BRASS, lambda m: m.ellipse((.41 * k, .04 * k, .62 * k, .24 * k), fill=255), line=3)
     if up: poly(im, k, c, [(.58, .3), (.9, .22), (1.2, .36), (1.55, .26), (1.5, .74), (1.55, 1.12), (1.2, 1.2), (.9, 1.06), (.58, 1.16)], .72, 1.22); q = ImageDraw.Draw(im); q.ellipse((.86 * k, .5 * k, 1.22 * k, .86 * k), fill=(255, 250, 236)); q.pieslice((.92 * k, .56 * k, 1.16 * k, .84 * k), 0, 180, fill=c); q.rectangle((1.0 * k, .46 * k, 1.08 * k, .6 * k), fill=(255, 250, 236))
     else: shade(im, (.26 * k, 2.1 * k, .8 * k, 2.66 * k), c, lambda m: m.rounded_rectangle((.3 * k, 2.16 * k, .76 * k, 2.6 * k), 34, fill=255), .7, 1.15)
+
+
+@thing(3, 2)
+def snowstair(im, d, k, col="c4d4e0"):  # broad stone steps
+    c = rgbof(col); n = 5
+    for i in range(n): y = .06 + i * .38; w = .04 * (n - i); poly(im, k, tuple(v * (.86 + .05 * i) for v in c), [(w, y), (3 - w, y), (3 - w + .03, y + .24), (w - .03, y + .24)], .92, 1.1, 3); poly(im, k, tuple(v * .58 for v in c), [(w - .03, y + .24), (3 - w + .03, y + .24), (3 - w + .03, y + .37), (w - .03, y + .37)], .8, 1.1, 3)
+
+
+@thing(2.6, 5.4)
+def cliffstair(im, d, k, _="1"):  # steps cut in the black cliff, worn in the middle, with moss at the sides
+    n = 13; r = np.random.default_rng(4)
+    for i in range(n):
+        y = .08 + i * .4; x0, x1 = .42 - i * .02 + r.uniform(-.05, .05), 2.18 + i * .02 + r.uniform(-.05, .05); v = 112 + i * 3; poly(im, k, (v + 16, v + 10, v), [(x0, y), (1.3, y + .05), (x1, y), (x1 + .02, y + .24), (1.3, y + .29), (x0 - .02, y + .24)], .85, 1.15, 3); poly(im, k, (58, 54, 54), [(x0 - .02, y + .24), (1.3, y + .29), (x1 + .02, y + .24), (x1 + .02, y + .39), (1.3, y + .43), (x0 - .02, y + .39)], .8, 1.1, 3)
+    for i in range(26): s_ = -1 if i % 2 else 1; x, y, z = 1.3 + s_ * r.uniform(.9, 1.12), r.uniform(.2, 5.2), r.uniform(.06, .16); shade(im, ((x - z) * k - 3, (y - z) * k - 3, (x + z) * k + 3, (y + z) * k + 3), (122, 178, 74), lambda m: m.ellipse(((x - z) * k, (y - z * .6) * k, (x + z) * k, (y + z * .6) * k), fill=255), .7, 1.2, 2)
+
+
+@thing(3, 2.2)
+def farhill(im, d, k, _="1"):  # a striped hill, a long way off
+    out = [(0, 2.15), (.5, 1.3), (1.05, .5), (1.4, .12), (1.8, .42), (2.4, 1.2), (3, 2.15)]; poly(im, k, (244, 160, 146), out, .8, 1.15, 4); q = ImageDraw.Draw(im)
+    for y, c in ((.62, (250, 214, 126)), (.98, (252, 236, 204)), (1.34, (158, 206, 158)), (1.7, (224, 126, 106)), (2.0, (250, 206, 120))): f = (y - .12) / 2.03; x0, x1 = 1.4 - 1.34 * f, 1.4 + 1.54 * f; q.line(_p(k, (x0, y + .06), ((x0 + x1) / 2, y - .08), (x1, y + .07)), fill=c, width=int(.16 * k), joint="curve")
+
+
+@thing(3.2, 2.6)
+def snowpeak(im, d, k, _="1"):  # a snowy top, a long way up
+    poly(im, k, (120, 150, 178), [(0, 2.55), (.7, 1.2), (1.25, .5), (1.55, .1), (2.0, .7), (2.5, 1.4), (3.2, 2.55)], .7, 1.2, 4); poly(im, k, (244, 250, 255), [(.62, 1.35), (1.25, .5), (1.55, .1), (2.0, .7), (2.55, 1.5), (2.2, 1.36), (1.95, 1.7), (1.6, 1.3), (1.25, 1.72), (.95, 1.25)], .9, 1.05, 3)

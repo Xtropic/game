@@ -10,6 +10,6 @@ export interface City {
 const files = import.meta.glob<City>("../../data/godlee/cities/*.json", { eager: true, import: "default" });
 export const CITIES: City[] = Object.values(files);
 /** Adventure places (data/godlee/adventures/<id>.json, written by tools/godlee/adventures.py): caves, wrecks, mines. goal: the flag set once it's finished; level: the flag its water (or lava, or sand) level is kept in. */
-export interface Adventure extends City { music: string; goal: string; level: string; quiet: string[]; /** People and things seen but never reached (behind bars). */ apart?: string[]; /** The stage of the story it opens at, if not from the start: the test checks it is shut until then. */ opens?: string; /** The flags on the first day Lee can get in (for the unit test). */ first: Record<string, string | boolean | number> }
+export interface Adventure extends City { music: string; goal: string; level: string; /** a map with music of its own */ tracks?: Record<string, string>; quiet: string[]; /** People and things seen but never reached (behind bars). */ apart?: string[]; /** The stage of the story it opens at, if not from the start: the test checks it is shut until then. */ opens?: string; /** The flags on the first day Lee can get in (for the unit test). */ first: Record<string, string | boolean | number> }
 const places = import.meta.glob<Adventure>("../../data/godlee/adventures/*.json", { eager: true, import: "default" });
 export const ADVENTURES: Adventure[] = Object.values(places);
