@@ -92,7 +92,7 @@ class SettingsStore {
     const k = "godlee.save.settings", s = store();
     let mine: string | null = null; try { mine = s?.getItem(KEY) ?? null; } catch { /* blocked */ }
     const kept = kv.getItem(k); if (!mine && kept) this.value = parseSettings(kept, null);
-    this.onChange((v) => kv.setItem(k, JSON.stringify(v)));
+    this.onChange((v) => { try { kv.setItem(k, JSON.stringify(v)); } catch { /* nowhere to keep it */ } });
   }
   onChange(fn: (s: Settings) => void): void { this.listeners.push(fn); }
 }
