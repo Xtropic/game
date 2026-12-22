@@ -283,6 +283,11 @@ def art(A, T, plaster, archpts, tiles, zig):
         q = D(im); X, Y = .72 * k, 5.06 * k; q.polygon(archpts(X, Y, .74 * k, 1.2 * k), fill=dark(c, .62), outline=INK, width=5); q.polygon(archpts(X, Y, .56 * k, 1.02 * k), fill=(70, 132, 96), outline=INK, width=5); q.line((X, Y, X, 4.1 * k), fill=(40, 80, 58), width=6); q.polygon(archpts(1.62 * k, 4.6 * k, .34 * k, .5 * k), fill=(74, 48, 38), outline=INK, width=5)
         for x, y in ((.36, 1.56), (1.96, 1.54), (1.45, .24)): q.ellipse(((x - .12) * k, (y - .07) * k, (x + .1) * k, (y + .07) * k), fill=(238, 238, 242), outline=INK, width=3); q.ellipse(((x + .04) * k, (y - .15) * k, (x + .15) * k, (y - .04) * k), fill=(206, 212, 224), outline=INK, width=3)
 
+    @T(4, 1.7)
+    def sm_runner(im, d, k, _="1"):  # a length of red carpet laid down the road
+        shade(im, (0, 0, 4 * k, 1.7 * k), (190, 52, 46), lambda m: m.rectangle((0, .05 * k, 4 * k, 1.65 * k), fill=255), .92, 1.05, 2); q = D(im)
+        for y in (.16, 1.5): q.rectangle((0, y * k, 4 * k, (y + .07) * k), fill=GOLD); [q.polygon([((i * .4 + .2) * k, (y + (.22 if y < 1 else -.18)) * k), ((i * .4 + .28) * k, (y + (.3 if y < 1 else -.1)) * k), ((i * .4 + .2) * k, (y + (.38 if y < 1 else -.02)) * k), ((i * .4 + .12) * k, (y + (.3 if y < 1 else -.1)) * k)], fill=PALE) for i in range(10)]
+
     # ------------------------------------------------ back walls, one to a room, two tiles high
     def deco(im, what, x, k, col):  # x: pixels
         q = D(im); name, _, a = what.partition(":"); warm = (255, 232, 170)

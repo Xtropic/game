@@ -120,9 +120,12 @@ def add(G):
     S["azarGo"] = [
         mood("wonder"),
         iff({"stage": "g62"}, [
-            say("azar", "You fixed the qanat. Then you can ride with my caravan. Over the desert tonight, to the foot of the Frostmoor pass by morning."),
-            say("azar", "We travel at night. Cooler. And the stars show the way."),
-            run("crossing"),
+            iff({"flag": "sunmarch.done"}, [say("azar", "Every jar full, and old Behrooz down off his wall! I've been trying to get him down since the ships came. Now, then.")],
+                [say("azar", "The water's back. But the jars are still empty, all over the city. Everyone's afraid the grey ships will take it again. And the old water-master won't believe a word of it."),
+                 say("azar", "If you've got time, find Pouri, in the Grand Bazaar. Through the south-east arch. If you haven't, the city will still be here.")]),
+            say("azar", "You fixed the qanat. So you can ride with me. Over the desert tonight, to the foot of the Frostmoor pass by morning."),
+            choose("Ride with Azar?", opt("Ride tonight", [say("azar", "We travel at night. Cooler. And the stars show the way."), run("crossing")]),
+                   opt("Not yet", [say("azar", "Good. The camels haven't finished arguing.")])),
         ], [iff({"stage": "g61"}, [say("azar", "The well first. Then we talk.")], [say("azar", "We leave when the camels say so.")])]),
     ]
 

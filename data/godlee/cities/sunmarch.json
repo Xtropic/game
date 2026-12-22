@@ -49,15 +49,15 @@
  ],
  "quests": [
   {
-   "id": "smspoon",
-   "name": "One wooden spoon",
+   "id": "smjars",
+   "name": "Every jar in the city",
    "giver": "sunmarch-pouri",
    "steps": [
-    "Swap the wooden spoon. Somebody by the tents at the Caravan Gate feeds forty drivers, and they ate her ladle.",
-    "Swap the dates. The old paper maker (Observatory Quarter, bottom left) forgets to eat.",
-    "Swap the paper. Somebody in the Lanes of the Wind Towers has been writing on her walls.",
-    "Swap the cushion. A camel driver by the trough at the Caravan Gate has been sitting down for eleven days.",
-    "Swap the bell for a copper kettle. The coppersmith is in the Grand Bazaar, at the right-hand end of the covered lane."
+    "Find Behrooz, the old water-master. He's up on the south end of the city wall, at the Caravan Gate.",
+    "Fill a cup at the four-ways fountain, in the middle of the bottom of the Grand Bazaar.",
+    "Take the cup to Behrooz, up on the city wall (Caravan Gate, south end).",
+    "Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter).",
+    "Go and tell Behrooz it worked. He's still up on the wall, listening."
    ]
   },
   {
@@ -192,11 +192,16 @@
   "sunmarch-darya",
   "sunmarch-gatewatch",
   "sunmarch-wallman",
+  "sunmarch-mirab",
   "sunmarch-walkid",
   "sunmarch-rostam",
   "sunmarch-hamid",
   "sunmarch-pudding",
   "sunmarch-pudding2",
+  "sunmarch-fan1",
+  "sunmarch-fan2",
+  "sunmarch-fan3",
+  "sunmarch-rival",
   "sunmarch-judge",
   "sunmarch-camelA",
   "sunmarch-camelB",
