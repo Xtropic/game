@@ -1,7 +1,8 @@
 // Notes: every word the story has explained so far, so a player who skipped past a note can look it up (J).
 // God Lee's notebook has tabs (Notes, Big ideas, Combo Book, Hats, Ranks): left/right (or LB/RB) switch, up/down scroll.
 import FAVOURS from "../../data/godlee/favours.json";
-import { keyFor, type Input } from "../core/input";
+import { keyFor, padState, type Input } from "../core/input";
+import { readable, safe, sofa } from "./safe";
 import { device } from "../core/device";
 import { Assets, Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
 import { TERMS } from "../story/terms";
@@ -69,35 +70,36 @@ export class NotesPanel {
   private draw(): void {
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
     const { w, h } = this, tab = this.tabs[this.tab];
-    const W = Math.min(800, w - 32), x0 = (w - W) / 2, y0 = 20, H = h - 40;
+    const far = sofa() && w > h, m = safe(w, h), fs = far ? 18 : 15; // bigger words, clear of the edges, on a TV
+    const W = Math.min(far ? 1240 : 800, w - 2 * Math.max(16, m.x)), x0 = (w - W) / 2, y0 = Math.max(20, m.y), H = h - 2 * y0;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0x000000, alpha: 0.55 }); dim.eventMode = "static"; dim.on("pointertap", () => this.onTap?.());
     this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: 0x14100c, alpha: 0.96 }).roundRect(x0, y0, W, H, 10).stroke({ color: 0xe0c070, width: 2 }));
     const title = new Text({ text: GODLEE ? "Lee's notebook" : "Notes", style: { fontFamily: "Georgia, serif", fontSize: 24, fill: "#fff4dc", fontWeight: "bold" } }); title.x = x0 + 20; title.y = y0 + 14;
-    const keys = device.taps ? "Tap to close" : GODLEE ? `${keyFor("left")}/${keyFor("right")}: page · ${keyFor("up")}/${keyFor("down")}: scroll · ${keyFor("cancel")} to close` : `${keyFor("notes")} or ${keyFor("cancel")} to close`;
-    const hint = new Text({ text: keys, style: { fontFamily: "Georgia, serif", fontSize: 13, fill: "#a89a80" } }); hint.x = x0 + W - hint.width - 20; hint.y = y0 + 22;
+    const keys = device.taps ? "Tap to close" : GODLEE ? padState.used ? `D-pad: page and scroll   ·   ${keyFor("cancel")}: close` : `${keyFor("left")}/${keyFor("right")}: page · ${keyFor("up")}/${keyFor("down")}: scroll · ${keyFor("cancel")} to close` : `${keyFor("notes")} or ${keyFor("cancel")} to close`;
+    const hint = new Text({ text: keys, style: { fontFamily: "Georgia, serif", fontSize: readable(13), fill: "#a89a80" } }); hint.x = x0 + W - hint.width - 20; hint.y = y0 + 22;
     this.view.addChild(title, hint);
     let y = y0 + 56;
     if (this.tabs.length > 1) {
       let x = x0 + 20;
       this.tabs.forEach((t, i) => {
-        const on = i === this.tab, label = new Text({ text: t.name, style: { fontFamily: "Georgia, serif", fontSize: 15, fill: on ? "#1a1612" : "#e8dcc0", fontWeight: on ? "bold" : "normal" } });
+        const on = i === this.tab, label = new Text({ text: t.name, style: { fontFamily: "Georgia, serif", fontSize: far ? 17 : 15, fill: on ? "#1a1612" : "#e8dcc0", fontWeight: on ? "bold" : "normal" } });
         const bw = label.width + 18;
-        this.view.addChild(new Graphics().roundRect(x, y, bw, 24, 6).fill({ color: on ? 0xf2c94c : 0x2a241c }));
+        this.view.addChild(new Graphics().roundRect(x, y, bw, far ? 28 : 24, 6).fill({ color: on ? 0xf2c94c : 0x2a241c }));
         label.x = x + 9; label.y = y + 3; this.view.addChild(label); x += bw + 6;
       });
-      y += 36;
+      y += far ? 44 : 36;
     }
     if (tab.image) { this.drawImage(tab, x0 + 12, y, W - 24, y0 + H - y - 12); return; }
-    if (!tab.entries.length) { const e = new Text({ text: tab.empty, style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#a89a80", wordWrap: true, wordWrapWidth: W - 40 } }); e.x = x0 + 20; e.y = y; this.view.addChild(e); return; }
-    if (this.scroll > 0) { const more = new Text({ text: "▲ more above", style: { fontFamily: "Georgia, serif", fontSize: 12, fill: "#a89a80" } }); more.x = x0 + W - more.width - 20; more.y = y - 16; this.view.addChild(more); }
+    if (!tab.entries.length) { const e = new Text({ text: tab.empty, style: { fontFamily: "Georgia, serif", fontSize: fs, fill: "#a89a80", wordWrap: true, wordWrapWidth: W - 40 } }); e.x = x0 + 20; e.y = y; this.view.addChild(e); return; }
+    if (this.scroll > 0) { const more = new Text({ text: "▲ more above", style: { fontFamily: "Georgia, serif", fontSize: readable(12), fill: "#a89a80" } }); more.x = x0 + W - more.width - 20; more.y = y - 16; this.view.addChild(more); }
     let shown = this.scroll;
     for (const t of tab.entries.slice(this.scroll)) {
-      const line = new Text({ text: `${t.title}: ${t.text}`, style: { fontFamily: "Georgia, serif", fontSize: 15, fill: t.dim ? "#8a8070" : "#e8dcc0", wordWrap: true, wordWrapWidth: W - 40, lineHeight: 20 } });
+      const line = new Text({ text: `${t.title}: ${t.text}`, style: { fontFamily: "Georgia, serif", fontSize: fs, fill: t.dim ? "#8a8070" : "#e8dcc0", wordWrap: true, wordWrapWidth: W - 40, lineHeight: far ? 25 : 20 } });
       if (y + line.height > y0 + H - 24) { line.destroy(); break; }
       line.x = x0 + 20; line.y = y; this.view.addChild(line); y += line.height + 10; shown++;
     }
-    if (shown < tab.entries.length) { const more = new Text({ text: "▼ more below", style: { fontFamily: "Georgia, serif", fontSize: 12, fill: "#a89a80" } }); more.x = x0 + W - more.width - 20; more.y = y0 + H - 20; this.view.addChild(more); }
+    if (shown < tab.entries.length) { const more = new Text({ text: "▼ more below", style: { fontFamily: "Georgia, serif", fontSize: readable(12), fill: "#a89a80" } }); more.x = x0 + W - more.width - 20; more.y = y0 + H - 20; this.view.addChild(more); }
   }
 }
 
