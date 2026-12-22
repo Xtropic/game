@@ -69,6 +69,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
         return ndi.map_coordinates(g, [Y - .5 + A + 1, X - .5 + A + 1], order=1, mode="nearest") + wob - .5
     def cover(boxes): s = {(x, y) for x0, y0, x1, y1 in boxes for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}; return field(lambda x, y: (x, y) in s or raw[y][x] in ROCK)
     wall = field(lambda x, y: raw[y][x] in ROCK) > 0; tex = np.tile(rock, (H // rock.shape[0] + 1, W // rock.shape[1] + 1, 1))[:H, :W].mean(-1, keepdims=True); tex = tex / tex.mean()
+    if art.get("cap"): lum = rock.mean(-1); lum = lum / ndi.gaussian_filter(lum, PX * .2, mode="wrap"); tex = np.tile(lum, (H // rock.shape[0] + 1, W // rock.shape[1] + 1))[:H, :W, None]  # only the cracks: the patches' own light and dark makes a tartan on a coloured cliff
     small = lambda s, k=1.: np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 8)), s).astype(np.float32)).resize((W, H), Image.BICUBIC))
     streaks = lambda p: np.stack([np.interp((X * p[1] + Y * p[2] + .5 * big) % len(p[0]), np.arange(len(p[0]) + 1), [c[i] for c in p[0]] + [p[0][0][i]]) for i in range(3)], -1).astype(np.float32)
     grain = small((1.2, 1.2)); grain = grain / grain.std(); big = small((7, 7)); big = big / big.std()
@@ -132,10 +133,12 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     tall = art.get("tall", 1.7) * PX * (1 + (0 if art.get("plumb") else .07) * big); face = wall & (below < tall); t = np.clip(below / tall, 0, 1)
     if art.get("cap") and not art.get("plumb"): face &= blur(face.astype(np.float32), PX * .34) > .46  # no dead straight cuts where a wall ends
     streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 3)), (PX / 18, 1.4)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std()
-    fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
-    if art.get("crag"):  # weathered rock: lumps and hollows of every size, no stripes
+    fcol = np.array(art["face"], np.float32)
+    for (x0, y0, x1, y1), c in art.get("faces", []): m = np.clip(np.minimum(np.minimum(X - x0, x1 - X), np.minimum(Y - y0, y1 - Y)) / .5 + .12 * big, 0, 1)[..., None]; fcol = fcol * (1 - m) + np.array(c, np.float32) * m  # a stretch of the wall made of something else
+    fc = fcol * tex ** .8 * (.50 + .62 * t + (.0 if art.get("cap") else .055) * streak + (.018 if art.get("cap") else .07) * np.sin(below / PX * 13 + big * 1.6) + (.06 * big if art.get("cap") else 0))[..., None]
+    if art.get("crag") and not art.get("cap"):  # weathered rock: lumps and hollows of every size, no stripes
         sm = lambda s_, seed: np.array(Image.fromarray(ndi.gaussian_filter(np.random.default_rng(seed).standard_normal((H // 8, W // 8)), s_).astype(np.float32)).resize((W, H), Image.BICUBIC)); n = [q / q.std() for q in (sm((1.1, .8), 21), sm((2.6, 1.8), 22), sm((5, 6), 23))]
-        fc = np.array(art["face"], np.float32) * tex ** .7 * (.52 + .60 * t + .05 * n[0] + .07 * n[1] + .06 * n[2])[..., None]
+        fc = fcol * tex ** .7 * (.52 + .60 * t + .05 * n[0] + .07 * n[1] + .06 * n[2])[..., None]
     if art.get("arches"):  # a wall of the house: pointed niches in a row, and a band of tiles along the top. [niche, band, band's stars, how wide a niche is]
         nc, bc, st, z, *glint = art["arches"]; u = np.abs((X / z) % 1 - .5) * 2; top_ = .70 - .30 * np.clip(u / .62, 0, 1) ** 2.2; niche = (u < .62) & (t < top_) & (t > .04); edge_ = (np.abs(u - .62) < .05) & (t < .40) | (np.abs(t - top_) < .035) & (u < .64)
         fc = np.where(niche[..., None], np.array(nc, np.float32) * (.62 + .5 * t + .10 * u)[..., None], fc)

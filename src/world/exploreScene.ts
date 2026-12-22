@@ -160,7 +160,7 @@ export class ExploreScene implements Scene, StoryHost {
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; even?: boolean; done: () => void } | null = null;
   private shoving = 0; private landed: [number, number] | null = null; // which way a boat was going, till they are ashore
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
-  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; soft: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
   /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   /** How far the picture is tipped over just now (a map that leans). */
   private tilt = 0;
@@ -384,7 +384,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** God Lee: swap the baked tiles for the place's painting once its pictures have loaded. */
-  private setPainted(id: string): void {
+  private setPainted(id: string, again = 0): void {
     this.clearFigs();
     const def = GODLEE ? paintedMap(id) : undefined;
     if (this.painted?.ready && this.paintedId === id) return; // the same place again (caught by the wave, back to the start): its painting is still up
@@ -411,7 +411,7 @@ export class ExploreScene implements Scene, StoryHost {
       { const b = this.roomBox(); if (b) place.carryWalls(b); }
       if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
-    }).catch(() => { clearTimeout(giveUp); if (this.painted === place) { this.painted = null; this.world.renderable = true; } });
+    }).catch(() => { clearTimeout(giveUp); if (this.painted !== place) return; this.painted = null; if (again < 2) { setTimeout(() => { if (!this.painted && this.map.file.id === id) this.setPainted(id, again + 1); }, 400); return; } this.world.renderable = true; }); // a picture that failed gets another try before the old tiles are shown
   }
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
   private clearFigs(): void { for (const [sp, f] of this.figs) { f.view.destroy({ children: true }); sp.renderable = true; } this.figs.clear(); }
@@ -1148,7 +1148,7 @@ export class ExploreScene implements Scene, StoryHost {
       const extra = companyUnits(def, friends, critters, lee + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
-    if (def.units.some((u) => "states" in u)) def = { ...def, units: def.units.map((u) => structuredClone(u)) }; // foes that start wet or cold must start so on a retry too
+    if (def.units.some((u) => "states" in u)) def = { ...def, units: def.units.map((u) => { const c = structuredClone(u), st = (c as { states?: object }).states; return st ? Object.defineProperty(c, "states", { enumerable: true, get: () => ({ ...st }) }) : c; }) }; // foes that start wet or cold: a fresh copy each time the fight is set up, so a retry starts the same
     const id = def.id;
     this.game.scenes.push(new BattleScene(def, SKILLS, {
       levels: this.game.levels(),
@@ -1601,18 +1601,18 @@ export class ExploreScene implements Scene, StoryHost {
   /** The camera slides away to show Lee what he has just done, then comes back to him. */
   lookAt(x: number, y: number, secs: number, done: () => void, stay = false): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, stay, done }; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
-  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number]): void {
+  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number], soft = false): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, jump, done }; if (float) sfx.water(); else FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, soft, jump, done }; if (float) sfx.water(); else if (!soft) FUNNY.clank();
   }
   private rollOn(dt: number): void {
     if (this.painted && !this.painted.ready && this.world.renderable === false) return; // a ride on a new map waits for its picture
-    const r = this.rail!, end = r.len[r.len.length - 1], top = r.float ? 62 : 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
+    const r = this.rail!, end = r.len[r.len.length - 1], top = r.soft ? 44 : r.float ? 62 : 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
     let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
     const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); this.jolt = 0.45; }
-    if (!r.float && !air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
+    if (!r.float && !r.soft && !air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
     const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; /* looked up every time: everybody is made afresh when a late picture arrives */ if (cart) { cart.x = x; cart.y = y + sway; }
     if (r.solo) this.eye = { x, y, back: false };
     else {
@@ -1880,7 +1880,7 @@ export class ExploreScene implements Scene, StoryHost {
         poseFig(f, fx, fy, first || dist > 12 ? 0 : dist, moving && dist > 0.01, facing === "left" ? -1 : facing === "right" ? 1 : 0, dt);
         depth.push({ o: f.view, k: fy });
       };
-      const [px, py] = feetOf(p.x, p.y); place(p.sprite, this.hero(), px, py, p.facing, p.moving);
+      const deck = this.glide?.ride ? this.shown.find((s) => s.a.deck && Math.hypot(s.sprite.x - p.x, s.sprite.y - p.y) < 12)?.a.deck ?? 0 : 0; const [px, py0] = feetOf(p.x, p.y), py = py0 - deck; place(p.sprite, this.hero(), px, py, p.facing, p.moving);
       if (GODLEE) { // God Lee for good: a soft gold light round him wherever he walks
         const pf = this.figs.get(p.sprite) as (PaintFig & { glow?: Graphics }) | undefined, on = !!this.flags.glGodLee;
         if (pf && on && !pf.glow) { const g = new Graphics(), hp = pf.hpx ?? 24; for (let k = 6; k >= 1; k--) g.ellipse(0, -hp * 0.45, hp * 0.22 * k / 3, hp * 0.36 * k / 3).fill({ color: 0xffd860, alpha: 0.16 }); pf.glow = g; pf.view.addChildAt(g, 0); }
@@ -1900,7 +1900,7 @@ export class ExploreScene implements Scene, StoryHost {
       const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
       for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
         if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
-        place(n.sprite, n.a.look, fx, fy, "down", false); }
+        place(n.sprite, n.a.look, fx, fy, "down", false); if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
     }
     depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });

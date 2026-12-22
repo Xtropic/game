@@ -150,19 +150,31 @@
      11,
      2,
      29,
+     2
+    ],
+    [
+     11,
+     3,
+     18,
      8
     ],
     [
-     10,
+     22,
      3,
-     10,
+     30,
      7
     ],
     [
-     30,
-     3,
-     30,
-     7
+     19,
+     5,
+     21,
+     8
+    ],
+    [
+     22,
+     8,
+     29,
+     8
     ]
    ],
    "look": "water"
@@ -185,6 +197,12 @@
  ],
  "lights": [],
  "aims": [
+  {
+   "when": {
+    "flag": "glitterway.done"
+   },
+   "text": "Old Creaker is safe. Slide about as much as you like. The way back to camp is south."
+  },
   {
    "when": {
     "flag": "glitterway.warm.gap",
@@ -267,5 +285,6 @@
     2
    ]
   }
- ]
+ ],
+ "lift": 1.4
 }

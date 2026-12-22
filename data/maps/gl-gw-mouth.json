@@ -86,8 +86,8 @@
    ]
   }
  ],
- "wide": 1.2,
- "lift": 2.6,
+ "wide": 1.25,
+ "lift": 0.8,
  "aurora": {
   "flag": "glitterway.evening"
  }

@@ -62,12 +62,15 @@
   "glitterway-nergui5",
   "glitterway-nergui6",
   "glitterway-nergui7",
+  "glitterway-grumble5",
+  "glitterway-grumble6",
   "glitterway-grumble4"
  ],
  "from": [
   "gl-frostmoor"
  ],
  "music": "gl-glitterway",
+ "tunes": {},
  "goal": "glitterway.done",
  "level": "glitterway.none",
  "quiet": [
@@ -75,13 +78,15 @@
   "glitterway.rode",
   "glitterway.told",
   "glitterway.moths",
+  "glitterway.evening",
   "kith.gl-mossroller",
   "hat.teacosy",
   "met.nergui",
   "recruited.nergui"
  ],
  "apart": [
-  "glitterway-cosy"
+  "glitterway-cosy",
+  "glitterway-grumble5"
  ],
  "first": {
   "stage": "g64",

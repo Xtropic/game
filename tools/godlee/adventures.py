@@ -379,11 +379,11 @@ class Adventure(City):
             last = [A.sett(**{done: True}), *A.lines(None, then)]; on = [A.sett(**{f(i): True}), A.sfx(sfx)] + ([A.iff({"flag": [f(j) for j in range(len(at))]}, last, [A.toast(on_)])] if free else last if i == len(at) - 1 else [A.toast(on_)])
             A.thing(f"{id}-{i}", m.id, x, y, name, [A.iff({"flag": f(i)}, A.lines(None, [still]), [A.iff({"flag": [f(j) for j in range(i)]} if i and not free else {}, on, A.lines(None, wrong) + [A.sett(**{f(j): False for j in range(len(at))})])])])
         return done
-    def boat(A, id, m, look, at1, lee1, at2, lee2, when, need, name="A little rowing boat"):
+    def boat(A, id, m, look, at1, lee1, at2, lee2, when, need, name="A little rowing boat", deck=0):
         """A boat between two landings: at = where it floats, lee = the tile beside it he steps off onto. need: said while it can't go."""
         aid = f"{A.pid}-{id}"; hop = lambda p, **k: {"hop": dict(x=p[0], y=p[1], **k)}; go = lambda a, b, c: [hop(a), hop(b, **{"with": aid}), hop(c)]
         ride = A.iff({"eq": {f"at.{aid}": f"{at2[0]},{at2[1]}"}}, go(at2, at1, lee1), go(at1, at2, lee2))
-        a = A.thing(id, m.id, *at1, name, [A.iff(when, [A.choose("Row across?", A.opt("Row across", [ride]), A.opt("Not yet", []))], A.lines(None, need))], look=look); return a
+        a = A.thing(id, m.id, *at1, name, [A.iff(when, [A.choose("Row across?", A.opt("Row across", [ride]), A.opt("Not yet", []))], A.lines(None, need))], look=look); a.update({"deck": deck} if deck else {}); return a  # deck: he stands on top of it (a floe), this many pixels above its foot
     def drop(A, m, at, to, text=None, when=None):
         """A ledge he hops down. One way: make sure there is another way back up."""
         for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "do": A.lines(None, [text] if text else []) + [{"hop": {"x": to[0], "y": to[1]}}], **({"when": when} if when else {})})
@@ -406,11 +406,11 @@ class Adventure(City):
         """A slope he slides down: a leaf pile, a snowy bank, a polished root. One way: give him another way up."""
         for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "do": A.lines(None, [text] if text else []) + [{"hop": {"x": to[0], "y": to[1], "how": "slide"}}], **({"when": when} if when else {})})
     def look(A, x, y, secs=None): return {"look": dict(x=x, y=y, stay=True, **({"secs": secs} if secs else {}))}  # in a script: the camera goes there and stays while they talk, until the next look or the end
-    def ride(A, path, look, solo=False, then=(), float=False, jump=None):
+    def ride(A, path, look, solo=False, then=(), float=False, jump=None, soft=False):
         """Steps for a talk or a script: a cart (an actor's id) runs along a list of tiles with Lee and Charlee in it, or by itself (solo).
-        float: drifting or swimming, slow and quiet (a raft, a duck, a seal).
+        float: drifting or swimming, slow and quiet (a raft, a duck, a seal). soft: somebody walking.
         jump: (i, j): it flies over a gap in the track, from path[i] to path[j]."""
-        return [{"ride": dict(who=look, path=[list(p) for p in path], **({"solo": True} if solo else {}), **({"float": True} if float else {}), **({"jump": list(jump)} if jump else {}))}, *A.lines(None, list(then))]
+        return [{"ride": dict(who=look, path=[list(p) for p in path], **({"solo": True} if solo else {}), **({"float": True} if float else {}), **({"soft": True} if soft else {}), **({"jump": list(jump)} if jump else {}))}, *A.lines(None, list(then))]
     def ladder(A, id, m, at, to, ask="Climb down the rope ladder?", name="A rope ladder", pic="made/ropeladder", w=1.0, when=None):
         m.items.append(dict(pic=pic, x=at[0] + .5 - w / 2, y=at[1], w=w, dy=.1, **({"when": when} if when else {}))); m._cover(*at, *at, "L"); return A.thing(id, m.id, *at, name, [A.choose(ask, A.opt("Yes", [{"hop": {"x": to[0], "y": to[1]}}]), A.opt("Not yet", []))], when=when)
     def crumble(A, m, at, text="The plank drops away behind him!"):
