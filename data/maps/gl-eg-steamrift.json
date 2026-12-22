@@ -20,8 +20,7 @@
   "f": "fence",
   "h": "wall",
   "m": "flowers",
-  "o": "cavefloor",
-  "x": "crate"
+  "o": "cavefloor"
  },
  "rows": [
   "RRRRRRRRRRRRRRRRRRRRRR---RRRRRRRRRRRRRRRRRRRRRRR",
@@ -39,11 +38,11 @@
   "RRR.HHHH,HHH,.,HHHHH,---RR___________________RRR",
   "RRR.hhdh,hhd,.,hhdhhL---RR_L_________________RRR",
   "e::::::::::::.:::::::::bbb__%OOO__%OOO%OOO%__RRR",
-  "e::::::::::::::::::::::bbb__%OOO__%OOO%OOO%_xRRR",
+  "e::::::::::::::::::::::bbb__%OOO__%OOO%OOO%__RRR",
   "e:::::::LL:::::::::::::--R___________________RRR",
   "RRR.:::::::::::LL:::.----R___________________RRR",
   "RRR.:LL:LL::LL:::LL:.R---R%%__%OOO%OOO%__OO__RRR",
-  "RRR.::::::.:::::::::.R---R%x__%OOO%OOO%__OO__RRR",
+  "RRR.::::::.:::::::::.R---R%%__%OOO%OOO%__OO__RRR",
   "RRR.L,,,,,.,,,,,,,L,.R---R___________________RRR",
   "RRR.,OO,,T.,m,T,,,,,.R----___________________RRR",
   "RRR.HHHHH,.,HHHH,HHH.R----%%.%fffff,,fffff%..RRR",

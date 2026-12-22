@@ -68,7 +68,7 @@ async function play(id, part, only) {
   const talk = async (id) => { const p = await find(id); if (!p) { fail(`${id} isn't at ${(await ex()).map}`); return false; } if (!(await walk(p[0], p[1], true))) return false; const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
     await press(p[0] > fx ? "ArrowRight" : p[0] < fx ? "ArrowLeft" : p[1] > fy ? "ArrowDown" : "ArrowUp"); await press("Enter"); const d = await ex(); if (!d.dialog && !d.choosing && !d.busy) { fail(`${id} says nothing`); return false; } await read(); return true; };
   /** Says no thank you until the talking is over. */
-  const leave = async () => { for (let i = 0; i < 6 && (await ex()).choosing; i++) { const l = await labels(), k = l.findIndex((x) => ["Not now", "Leave them be", "Just chat"].includes(x)); await pick(k < 0 ? l.length - 1 : k); } };
+  const leave = async () => { for (let i = 0; i < 6 && (await ex()).choosing; i++) { const l = await labels(), k = l.findIndex((x) => ["Not now", "Leave them be", "Just chat", "I'm on it"].includes(x)); await pick(k < 0 ? l.length - 1 : k); } };
 
   if (part === "quests") for (const q of c.quests.filter((q) => q.id === only)) {
     const key = (k) => `quest.${q.id}.${k}`, giver = story.actors.find((a) => a.id === q.giver); await travel(giver.map); await talk(q.giver);
@@ -78,7 +78,7 @@ async function play(id, part, only) {
         const f = await flags(); const holds = (a) => { const w = a.when ?? {}, arr = (v) => [v ?? []].flat(); return arr(w.flag).every((x) => f[x]) && !arr(w.not).some((x) => f[x]) && (!w.stage || arr(w.stage).includes(f.stage)); };
         const wants = (a) => { const t = JSON.stringify(a.talk ?? []); return t.includes(`"${key(k + 1)}":true`) && !(t.includes(`"${key(k)}.`) && [...t.matchAll(new RegExp(`"(quest\\.${q.id}\\.${k}\\.\\d)":true`, "g"))].every((m) => f[m[1]])); };
         const a = story.actors.find((a) => c.maps.concat(c.rooms).includes(a.map) && holds(a) && wants(a)); if (!a) { fail(`${q.name} ${k}: nobody to talk to`); break; }
-        await travel(a.map); await talk(a.id); for (let i = 0; i < 4 && (await ex()).choosing; i++) { const l = await labels(); await pick(l.indexOf("Just chat") >= 0 && l.length < 4 ? l.indexOf("Just chat") : (tries + i) % l.length); }
+        await travel(a.map); await talk(a.id); for (let i = 0; i < 4 && (await ex()).choosing; i++) { const l = await labels(); if (l.includes("I'm on it")) { fail(`${q.name} ${k}: ${a.id} only reminds Lee of the job he has come to finish`); await pick(l.indexOf("Just chat")); continue; } await pick((tries + i) % l.length); }
       }
       if (!(await flags())[key(k + 1)]) { fail(`${q.name}: stuck at step ${k}, ${q.steps[k - 1]}`); break; }
     }

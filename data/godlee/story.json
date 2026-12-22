@@ -257,6 +257,61 @@
   "q-eggeyser-3-find": "Old Grumbler",
   "emberglen-runa2": "Granny Runa",
   "q-eggame-2-find": "A good shawl",
+  "frostmoor-gate": "Auntie Odval at the gate",
+  "frostmoor-tsend": "Tsend, who sells one of everything",
+  "frostmoor-teaman": "Oyuna the tea-seller",
+  "frostmoor-ice": "Ganaa, who slides",
+  "frostmoor-fur": "Dorj the boot-seller",
+  "frostmoor-cold": "An old man with ice in his beard",
+  "frostmoor-lama": "The lama with the broom",
+  "frostmoor-goat": "A goat who knows the way out",
+  "frostmoor-queue": "A lady behind the goat",
+  "frostmoor-crunch": "Zaya, who listens to snow",
+  "frostmoor-wool": "Sarnai the camel-hair seller",
+  "frostmoor-back": "Bold the carver",
+  "frostmoor-sukh": "Grandfather Sukh",
+  "frostmoor-cook": "Auntie Khulan",
+  "frostmoor-eater": "A herder with a very full mouth",
+  "frostmoor-throat": "Chuluun the throat singer",
+  "frostmoor-nomin": "Nomin the fiddle-player",
+  "frostmoor-bookkeep": "Madam Erdene of the Trading Hall",
+  "frostmoor-lost": "A girl on somebody's shoulders",
+  "frostmoor-bones": "Granny Tsetseg, the bone champion",
+  "frostmoor-batu": "Batu, who wants to ride",
+  "frostmoor-resting": "A post rider with her boots off",
+  "frostmoor-scarves": "Mrs Altan, who sells scarves",
+  "frostmoor-welcome": "Ochir, who watches the road",
+  "frostmoor-ringman": "Old Tömör by the fire",
+  "frostmoor-stones": "A lady with three stones",
+  "frostmoor-snouts": "Naran, who's counting",
+  "frostmoor-goatboy": "Tulga, who's in charge of the yaks",
+  "frostmoor-horses": "Enkhee, who looks after the horses",
+  "frostmoor-kidrider": "Maralaa, on a barrel",
+  "frostmoor-eagler": "Aisulu the eagle hunter",
+  "frostmoor-eagler2": "Erlan, Aisulu's uncle",
+  "frostmoor-sled": "Dolgor, who mends sledges",
+  "frostmoor-wood": "Ganbold the woodcutter",
+  "frostmoor-sleepy": "Granny Odval on the step",
+  "frostmoor-felter": "Mönkh the felt-maker",
+  "frostmoor-elder": "Elder Baatar",
+  "frostmoor-dulmaa": "Grandmother Dulmaa, the animal doctor",
+  "frostmoor-teacher": "Miss Uyanga, the teacher",
+  "frostmoor-pupil": "Saikhan, at the back",
+  "frostmoor-yak1": "A yak",
+  "frostmoor-yak2": "A yak",
+  "frostmoor-yak3": "A yak",
+  "frostmoor-yak4": "A yak",
+  "frostmoor-hush1": "A quiet neighbour",
+  "frostmoor-hush2": "A quiet herder",
+  "batu": "Batu",
+  "frostmoor-odval2": "Auntie Odval",
+  "q-fmsong-4-find": "A yak with her back turned",
+  "frostmoor-yakmum": "The mother yak",
+  "frostmoor-yakcalf": "The smallest yak in the world",
+  "frostmoor-dulmaa2": "Grandmother Dulmaa",
+  "frostmoor-loose1": "A goat on the loose",
+  "frostmoor-loose2": "A goat on the loose",
+  "frostmoor-loose3": "A goat on the loose",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -340,7 +395,7 @@
   "g60": "Build a water still, then find Speedy Azar's caravan (the jetty).",
   "g61": "Sunmarch's well is dry. Go down the qanat (south of the square).",
   "g62": "Water's back. Tell Speedy Azar at the caravanserai (north).",
-  "g64": "The sled-hounds are lost. Ask Grandmother Oyun (the fire), then find which way they went.",
+  "g64": "The sled-hounds are lost. Ask Grandmother Oyun (by the fire in her camp), then find which way they went.",
   "g65": "Follow Charlee's nose east, to the ice gorge.",
   "g67": "Back at camp. Talk to Kade.",
   "g69": "",
@@ -380,7 +435,8 @@
   "g52@gl-eg-tube": "Prove where the heat comes from (the spring cave, north-west), help Dr Tansy Panic with the sniffles (south), and call a debate.",
   "g53@gl-eg-tube": "The debate: the Speaking Rock (north).",
   "g54@gl-eg-tube": "The great spring has gone cold. Find out why: the lava field (north-east).",
-  "g55@gl-eg-tube": "Something is glinting in the cooling lava."
+  "g55@gl-eg-tube": "Something is glinting in the cooling lava.",
+  "g64?glOyun": "Which way did the blizzard blow? Look at the ger doors in Oyun's camp."
  },
  "goals": {
   "g1": {
@@ -789,6 +845,18 @@
    "gl-frostmoor": [
     16,
     9
+   ],
+   "gl-frostmoor?glOyun": [
+    11,
+    5
+   ],
+   "gl-fm-market": [
+    23,
+    32
+   ],
+   "gl-fm-ring": [
+    46,
+    20
    ]
   },
   "g65": {
@@ -799,6 +867,14 @@
    "gl-icegorge": [
     11,
     6
+   ],
+   "gl-fm-market": [
+    23,
+    32
+   ],
+   "gl-fm-ring": [
+    46,
+    20
    ]
   },
   "g67": {
@@ -3000,7 +3076,7 @@
    "map": "gl-frostmoor",
    "x": 7,
    "y": 14,
-   "look": "aslak",
+   "look": "fm-aslak",
    "talk": [
     {
      "say": "aslak",
@@ -15195,8 +15271,8 @@
   {
    "id": "emberglen-ledger",
    "map": "gl-eg-ashfell",
-   "x": 34,
-   "y": 10,
+   "x": 31,
+   "y": 11,
    "look": "eg-ledger",
    "talk": [
     {
@@ -18337,6 +18413,3662 @@
    "name": "A good shawl"
   },
   {
+   "id": "frostmoor-gate",
+   "map": "gl-fm-market",
+   "x": 25,
+   "y": 29,
+   "look": "fm-odval",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmletter.4",
+      "not": [
+       "quest.fmletter.5"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Ting, ting, ting!"
+      },
+      {
+       "say": "frostmoor-gate",
+       "text": "\"Slow down, slow down! What is it?\""
+      },
+      {
+       "say": "",
+       "text": "Lee tells her. All of it. The snow, and the soup, and the open door."
+      },
+      {
+       "say": "frostmoor-gate",
+       "text": "\"My father told me that story every night. The girl with the light on. He wrote to her, and he never heard back. He always wondered.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"She got it. She got it today.\""
+      },
+      {
+       "say": "",
+       "text": "Auntie Odval takes off her good blue scarf, and folds it over both her hands."
+      },
+      {
+       "say": "frostmoor-gate",
+       "text": "\"You give one of these with BOTH hands. It means all of me is saying it. I'm going to take it to her myself. Mind the gate for me!\""
+      },
+      {
+       "set": {
+        "quest.fmletter.5": true
+       }
+      },
+      {
+       "toast": "Go back to Batu, who wants to ride."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.frostmoor"
+       },
+       "then": [
+        {
+         "say": "frostmoor-gate",
+         "text": "\"Oh. It's you. We heard what you did.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-gate",
+         "text": "\"Welcome to the Winter Market! In summer, this is a river. In winter, it's the high street. We just move the shops.\""
+        },
+        {
+         "say": "frostmoor-gate",
+         "text": "\"Every morning we drill a hole, and measure the ice. It has to be thicker than my arm is long, or nobody goes on it. Never, ever go on ice until a grown-up has checked it.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "quest.fmletter.end"
+   },
+   "name": "Auntie Odval at the gate"
+  },
+  {
+   "id": "frostmoor-tsend",
+   "map": "gl-fm-market",
+   "x": 20,
+   "y": 19,
+   "look": "fm-tsend",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-tsend",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-tsend",
+       "text": "\"One boot! One mitten! One ear-flap! If you've lost ONE, I've got the other!\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Where do you find them?\""
+      },
+      {
+       "say": "frostmoor-tsend",
+       "text": "\"Everybody drops one. Nobody ever drops two.\""
+      }
+     ]
+    }
+   ],
+   "name": "Tsend, who sells one of everything"
+  },
+  {
+   "id": "frostmoor-teaman",
+   "map": "gl-fm-market",
+   "x": 11,
+   "y": 15,
+   "look": "fm-woman1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-teaman",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-teaman",
+       "text": "\"Tea! With milk! And SALT! Go on. Don't make that face till you've tried it.\""
+      },
+      {
+       "say": "",
+       "text": "Lee tries it. He makes the face. Then he finishes the cup."
+      },
+      {
+       "say": "frostmoor-teaman",
+       "text": "\"They always finish the cup.\""
+      }
+     ]
+    }
+   ],
+   "name": "Oyuna the tea-seller"
+  },
+  {
+   "id": "frostmoor-ice",
+   "map": "gl-fm-market",
+   "x": 33,
+   "y": 17,
+   "look": "fm-kid1",
+   "talk": [
+    {
+     "say": "frostmoor-ice",
+     "text": "\"Watch this! Wheeeeee...\""
+    },
+    {
+     "say": "",
+     "text": "He slides past."
+    },
+    {
+     "say": "frostmoor-ice",
+     "text": "\"...eeeeee! Ice is slippery because the very top of it is always a tiny bit runny!\""
+    },
+    {
+     "say": "",
+     "text": "He slides past the other way."
+    },
+    {
+     "say": "frostmoor-ice",
+     "text": "\"How do I STOP?\""
+    },
+    {
+     "choose": "Have a slide?",
+     "options": [
+      {
+       "label": "Wheeeeee!",
+       "do": [
+        {
+         "sfx": "squeal"
+        },
+        {
+         "goto": {
+          "map": "gl-fm-market",
+          "x": 7,
+          "y": 16,
+          "facing": "left"
+         }
+        },
+        {
+         "say": "",
+         "text": "WHEEEEEEEEEE! Past the pots! Past the tea! Past a very surprised lady!"
+        },
+        {
+         "say": "",
+         "text": "Lee stops. Charlee doesn't. Charlee goes past, sitting down, going round and round, looking delighted."
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Ganaa, who slides"
+  },
+  {
+   "id": "frostmoor-fur",
+   "map": "gl-fm-market",
+   "x": 39,
+   "y": 13,
+   "look": "fm-trader",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-fur",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-fur",
+       "text": "\"Boots! Felt inside, leather outside, and the toes turn up.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Why do the toes turn up?\""
+      },
+      {
+       "say": "frostmoor-fur",
+       "text": "\"Some say it's so you don't scratch the ground when you walk. I say it's because they're happy boots.\""
+      }
+     ]
+    }
+   ],
+   "name": "Dorj the boot-seller"
+  },
+  {
+   "id": "frostmoor-cold",
+   "map": "gl-fm-market",
+   "x": 30,
+   "y": 12,
+   "look": "fm-herder2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-cold",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-cold",
+       "text": "\"Cold? This isn't cold. When it's cold, your breath freezes and falls on your boots.\""
+      },
+      {
+       "say": "frostmoor-cold",
+       "text": "\"Do you know, when it's forty below, everyone agrees. Forty below is forty below on BOTH kinds of thermometer.\""
+      },
+      {
+       "say": "",
+       "text": "Charlee has stopped listening. Charlee is inside Lee's coat."
+      }
+     ]
+    }
+   ],
+   "name": "An old man with ice in his beard"
+  },
+  {
+   "id": "frostmoor-lama",
+   "map": "gl-fm-market",
+   "x": 21,
+   "y": 6,
+   "look": "fm-lama",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-lama",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-lama",
+       "text": "\"Walk round the white shrines the way the sun goes. It's a good place to put down your worries.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Do people come back for them?\""
+      },
+      {
+       "say": "frostmoor-lama",
+       "text": "\"Hardly ever. I sweep them up.\""
+      }
+     ]
+    }
+   ],
+   "name": "The lama with the broom"
+  },
+  {
+   "id": "frostmoor-goat",
+   "map": "gl-fm-market",
+   "x": 12,
+   "y": 21,
+   "look": "fm-goat",
+   "talk": [
+    {
+     "say": "",
+     "text": "The goat is waiting. It isn't clear what for. There are now four people waiting behind it."
+    }
+   ],
+   "name": "A goat in the queue"
+  },
+  {
+   "id": "frostmoor-queue",
+   "map": "gl-fm-market",
+   "x": 14,
+   "y": 21,
+   "look": "fm-granny1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-queue",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-queue",
+       "text": "\"I don't know what we're queueing for, dear. But the goat got here first, and the goat looks very sure.\""
+      }
+     ]
+    }
+   ],
+   "name": "A lady behind the goat"
+  },
+  {
+   "id": "frostmoor-crunch",
+   "map": "gl-fm-market",
+   "x": 18,
+   "y": 28,
+   "look": "fm-kid3",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "say": "frostmoor-crunch",
+       "text": "\"I've walked on every bit of snow there is. It ALL squeaks. I'm so tired.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107"
+        ]
+       },
+       "then": [
+        {
+         "say": "frostmoor-crunch",
+         "text": "\"There's a bit of quiet snow again. Out on the east side. I've put a stick in it, so nobody steps there.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "glHounds"
+         },
+         "then": [
+          {
+           "say": "frostmoor-crunch",
+           "text": "\"All the grey snow's gone. I've checked. I jumped on everything.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "frostmoor-crunch",
+           "text": "\"When the grey blizzard came, I went out to listen. I walked on the grey snow, and it didn't make ANY noise. Not a crump. Not a squeak. I ran home.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "frostmoor-crunch",
+     "text": "\"Walk on this bit. Hear that? When it's a bit cold, snow goes crump. When it's VERY cold, snow goes squeeeak.\""
+    },
+    {
+     "say": "frostmoor-crunch",
+     "text": "\"I can tell how many jumpers to wear with my eyes shut. Today is a three-jumper squeak.\""
+    }
+   ],
+   "name": "Zaya, who listens to snow"
+  },
+  {
+   "id": "frostmoor-wool",
+   "map": "gl-fm-market",
+   "x": 41,
+   "y": 28,
+   "look": "fm-woman2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-wool",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-wool",
+       "text": "\"Camels with two humps grow a great big winter coat. In spring it falls off all by itself, in lumps. We just walk along behind with a sack.\""
+      },
+      {
+       "say": "frostmoor-wool",
+       "text": "\"It's the only animal that undresses for you.\""
+      }
+     ]
+    }
+   ],
+   "name": "Sarnai the camel-hair seller"
+  },
+  {
+   "id": "frostmoor-back",
+   "map": "gl-fm-market",
+   "x": 7,
+   "y": 6,
+   "look": "fm-carver",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-back",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-back",
+       "text": "\"I'm carving a horse's head. It's for the top of a fiddle. Every fiddle here has a horse on it.\""
+      },
+      {
+       "say": "frostmoor-back",
+       "text": "\"This is the fourth one today. The first three came out as ducks.\""
+      }
+     ]
+    }
+   ],
+   "name": "Bold the carver"
+  },
+  {
+   "id": "frostmoor-sukh",
+   "map": "gl-in-frostmoor-sukh",
+   "x": 4,
+   "y": 2,
+   "look": "fm-sukh",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmletter.1",
+      "not": [
+       "quest.fmletter.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "frostmoor-sukh",
+       "text": "\"Batu told you, did he? Hmph. ...Well. Sit down.\""
+      },
+      {
+       "say": "frostmoor-sukh",
+       "text": "\"Fifty winters ago I had one letter left. The snow came down so thick that I couldn't see my own horse. She turned round and took me home. She was cleverer than me.\""
+      },
+      {
+       "say": "frostmoor-sukh",
+       "text": "\"Next day I went back. But a camp can move, on the steppe. They'd packed up their gers and gone. I looked for two winters.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"And nobody ever came to ask about it?\""
+      },
+      {
+       "say": "frostmoor-sukh",
+       "text": "\"Nobody knew. It's only a letter.\""
+      },
+      {
+       "say": "",
+       "text": "He holds the box very tightly."
+      },
+      {
+       "say": "frostmoor-sukh",
+       "text": "\"But somebody wrote it, and somebody never got it. And I'm too old to ride.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"I'm not.\""
+      },
+      {
+       "say": "",
+       "text": "He looks at Lee for a long time. Then he opens the box, and ties a little bell on Lee's coat."
+      },
+      {
+       "say": "frostmoor-sukh",
+       "text": "\"If you carry the post, you wear the bell. That way, they hear you coming. Ask Elder Baatar, in the Ring Camp. He never forgets a camp.\""
+      },
+      {
+       "set": {
+        "quest.fmletter.2": true
+       }
+      },
+      {
+       "toast": "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.frostmoor"
+       },
+       "then": [
+        {
+         "say": "frostmoor-sukh",
+         "text": "\"I've nothing to say to you today.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-sukh",
+         "text": "\"Come in, come in. Come and get warm. Mind the stove. It's always in the middle, so nobody's far from it.\""
+        },
+        {
+         "if": {
+          "flag": "quest.fmletter.end"
+         },
+         "then": [
+          {
+           "say": "frostmoor-sukh",
+           "text": "\"The box is empty.\""
+          },
+          {
+           "say": "",
+           "text": "He shows Lee. He's shown everybody."
+          },
+          {
+           "say": "frostmoor-sukh",
+           "text": "\"Fifty winters, and it's EMPTY.\""
+          },
+          {
+           "say": "frostmoor-sukh",
+           "text": "\"I keep dumplings in it now.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "frostmoor-sukh",
+           "text": "\"I was a post rider, you know. The fastest on the steppe. These days it takes me a while to get to the door.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Grandfather Sukh"
+  },
+  {
+   "id": "frostmoor-cook",
+   "map": "gl-in-frostmoor-kitchen",
+   "x": 5,
+   "y": 2,
+   "look": "fm-cook",
+   "talk": [
+    {
+     "choose": "Auntie Khulan sells milk tea and dried curds, and lucky bones she wins at games. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-buuz"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.frostmoor"
+         },
+         "then": [
+          {
+           "say": "frostmoor-cook",
+           "text": "\"You were our friend. That's the hard part.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "frostmoor-cook",
+           "text": "\"Buuz! Little steamed dumplings, full of meat and hot soup. Bite a tiny hole first and drink the soup, or it goes down your chin.\""
+          },
+          {
+           "say": "",
+           "text": "Lee has soup on his chin."
+          },
+          {
+           "say": "frostmoor-cook",
+           "text": "\"They never listen. It's fine. That's what chins are for.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Auntie Khulan",
+   "trader": true
+  },
+  {
+   "id": "frostmoor-eater",
+   "map": "gl-in-frostmoor-kitchen",
+   "x": 6,
+   "y": 4,
+   "look": "fm-herder1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-eater",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-eater",
+       "text": "\"Mmf mmf mmmf.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Pardon?\""
+      },
+      {
+       "say": "frostmoor-eater",
+       "text": "\"Mmf. MMMF.\""
+      },
+      {
+       "say": "",
+       "text": "He gives Lee a thumbs up. It seems to have been about dumplings."
+      }
+     ]
+    }
+   ],
+   "name": "A herder with a very full mouth"
+  },
+  {
+   "id": "frostmoor-throat",
+   "map": "gl-in-frostmoor-song",
+   "x": 3,
+   "y": 2,
+   "look": "fm-singer",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-throat",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "He takes a breath. Out comes a growl as low as a bear. Then, on top of it, a whistle as high as a bird. Both at once. Out of ONE man."
+      },
+      {
+       "say": "frostmoor-throat",
+       "text": "\"You sing the low note. Then you change the shape of your mouth, till one of the little high notes hiding inside it comes out to play.\""
+      },
+      {
+       "say": "frostmoor-throat",
+       "text": "\"My grandfather learned it from the wind. I learned it from my grandfather. He was easier to ask.\""
+      }
+     ]
+    }
+   ],
+   "name": "Chuluun the throat singer"
+  },
+  {
+   "id": "frostmoor-nomin",
+   "map": "gl-in-frostmoor-song",
+   "x": 5,
+   "y": 2,
+   "look": "fm-nomin",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmsong.end"
+     },
+     "then": [
+      {
+       "say": "frostmoor-nomin",
+       "text": "\"They've called the calf Lee. I hope you don't mind. It's a girl.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.fmsong.5"
+       },
+       "then": [
+        {
+         "say": "frostmoor-nomin",
+         "text": "\"Grandmother Dulmaa brought my fiddle back herself. She told me. She let it feed? She really did? Oh.\""
+        },
+        {
+         "say": "",
+         "text": "Nomin sits down, and doesn't say anything for a bit."
+        },
+        {
+         "say": "frostmoor-nomin",
+         "text": "\"I don't know why it works. My grandmother didn't know, either. Maybe everybody just needs somebody to say it to them enough times.\""
+        },
+        {
+         "say": "frostmoor-nomin",
+         "text": "\"This string's left over. You keep it.\""
+        },
+        {
+         "set": {
+          "quest.fmsong.end": true
+         }
+        },
+        {
+         "pay": -60,
+         "then": []
+        },
+        {
+         "toast": "Found: 60 coin"
+        },
+        {
+         "add": {
+          "have.gl-horsehair": 1
+         }
+        },
+        {
+         "toast": "Found: Horsehair bow string"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.fmsong.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.fmsong.4"
+           },
+           "then": [
+            {
+             "choose": "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "quest.fmsong.2",
+                  "not": [
+                   "quest.fmsong.3"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "say": "frostmoor-nomin",
+                   "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
+                  },
+                  {
+                   "choose": "\"So. Which one sings the low note?\"",
+                   "options": [
+                    {
+                     "label": "The one nearest the horse",
+                     "do": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                      }
+                     ]
+                    },
+                    {
+                     "label": "The fat one",
+                     "do": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
+                      },
+                      {
+                       "say": "",
+                       "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
+                      },
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
+                      },
+                      {
+                       "set": {
+                        "quest.fmsong.3": true
+                       }
+                      },
+                      {
+                       "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "The thin one",
+                     "do": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.frostmoor"
+                   },
+                   "then": [
+                    {
+                     "say": "frostmoor-nomin",
+                     "text": "\"I've nothing to say to you today.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "frostmoor-nomin",
+                     "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.fmsong.3"
+             },
+             "then": [
+              {
+               "choose": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "quest.fmsong.2",
+                    "not": [
+                     "quest.fmsong.3"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "say": "frostmoor-nomin",
+                     "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
+                    },
+                    {
+                     "choose": "\"So. Which one sings the low note?\"",
+                     "options": [
+                      {
+                       "label": "The one nearest the horse",
+                       "do": [
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                        }
+                       ]
+                      },
+                      {
+                       "label": "The fat one",
+                       "do": [
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
+                        },
+                        {
+                         "say": "",
+                         "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
+                        },
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
+                        },
+                        {
+                         "set": {
+                          "quest.fmsong.3": true
+                         }
+                        },
+                        {
+                         "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
+                        }
+                       ]
+                      },
+                      {
+                       "label": "The thin one",
+                       "do": [
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.frostmoor"
+                     },
+                     "then": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"I've nothing to say to you today.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.fmsong.2"
+               },
+               "then": [
+                {
+                 "if": {
+                  "flag": "quest.fmsong.2",
+                  "not": [
+                   "quest.fmsong.3"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "say": "frostmoor-nomin",
+                   "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
+                  },
+                  {
+                   "choose": "\"So. Which one sings the low note?\"",
+                   "options": [
+                    {
+                     "label": "The one nearest the horse",
+                     "do": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                      }
+                     ]
+                    },
+                    {
+                     "label": "The fat one",
+                     "do": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
+                      },
+                      {
+                       "say": "",
+                       "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
+                      },
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
+                      },
+                      {
+                       "set": {
+                        "quest.fmsong.3": true
+                       }
+                      },
+                      {
+                       "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "The thin one",
+                     "do": [
+                      {
+                       "say": "frostmoor-nomin",
+                       "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.frostmoor"
+                   },
+                   "then": [
+                    {
+                     "say": "frostmoor-nomin",
+                     "text": "\"I've nothing to say to you today.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "frostmoor-nomin",
+                     "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.fmsong.1"
+                 },
+                 "then": [
+                  {
+                   "choose": "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "quest.fmsong.2",
+                        "not": [
+                         "quest.fmsong.3"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "say": "frostmoor-nomin",
+                         "text": "\"Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one.\""
+                        },
+                        {
+                         "choose": "\"So. Which one sings the low note?\"",
+                         "options": [
+                          {
+                           "label": "The one nearest the horse",
+                           "do": [
+                            {
+                             "say": "frostmoor-nomin",
+                             "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                            }
+                           ]
+                          },
+                          {
+                           "label": "The fat one",
+                           "do": [
+                            {
+                             "say": "frostmoor-nomin",
+                             "text": "\"That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.\""
+                            },
+                            {
+                             "say": "",
+                             "text": "She tunes it. She plays one long, soft note, and everyone in the ger stops talking."
+                            },
+                            {
+                             "say": "frostmoor-nomin",
+                             "text": "\"Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly.\""
+                            },
+                            {
+                             "set": {
+                              "quest.fmsong.3": true
+                             }
+                            },
+                            {
+                             "toast": "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)"
+                            }
+                           ]
+                          },
+                          {
+                           "label": "The thin one",
+                           "do": [
+                            {
+                             "say": "frostmoor-nomin",
+                             "text": "\"Think of a big bell and a little bell. Which one goes DONG?\""
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ],
+                       "else": [
+                        {
+                         "if": {
+                          "flag": "kd.broken.frostmoor"
+                         },
+                         "then": [
+                          {
+                           "say": "frostmoor-nomin",
+                           "text": "\"I've nothing to say to you today.\""
+                          }
+                         ],
+                         "else": [
+                          {
+                           "say": "frostmoor-nomin",
+                           "text": "\"It's called a horse-head fiddle. Only two strings. You'd be surprised how much you can say with two.\""
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "frostmoor-nomin",
+           "text": "\"Listen.\""
+          },
+          {
+           "say": "",
+           "text": "She draws the bow. It goes: skrrrk."
+          },
+          {
+           "say": "frostmoor-nomin",
+           "text": "\"My strings have snapped, both of them. And today of all days.\""
+          },
+          {
+           "say": "frostmoor-nomin",
+           "text": "\"There's a yak at the Ring Camp who's had a calf, much too early, in all this cold. And she won't look at it. She won't let it feed.\""
+          },
+          {
+           "say": "frostmoor-nomin",
+           "text": "\"There's an old song for that. People sing it to a mother camel who won't look at her baby. I don't know if it works on yaks. But I can't even try it without strings. Will you help?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll get you some strings",
+             "do": [
+              {
+               "set": {
+                "quest.fmsong.1": true
+               }
+              },
+              {
+               "toast": "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Nomin the fiddle-player"
+  },
+  {
+   "id": "frostmoor-bookkeep",
+   "map": "gl-in-frostmoor-hall",
+   "x": 5,
+   "y": 2,
+   "look": "fm-woman2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-bookkeep",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-bookkeep",
+       "text": "\"People ride for ten days to get here. They bring wool, and they go home with tea.\""
+      },
+      {
+       "say": "frostmoor-bookkeep",
+       "text": "\"Long ago tea was pressed into hard bricks, and you could pay for a sheep with it. Then drink the change.\""
+      }
+     ]
+    }
+   ],
+   "name": "Madam Erdene of the Trading Hall"
+  },
+  {
+   "id": "frostmoor-lost",
+   "map": "gl-in-frostmoor-hall",
+   "x": 5,
+   "y": 6,
+   "look": "fm-kid4",
+   "talk": [
+    {
+     "say": "",
+     "text": "There's nobody under her. She's standing on a sack."
+    },
+    {
+     "say": "frostmoor-lost",
+     "text": "\"I'm being TALL. It's my turn. It's been my turn since Tuesday.\""
+    }
+   ],
+   "name": "A girl on somebody's shoulders"
+  },
+  {
+   "id": "frostmoor-bones",
+   "map": "gl-in-frostmoor-games",
+   "x": 4,
+   "y": 2,
+   "look": "fm-granny2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-bones",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-bones",
+       "text": "\"Sheep's ankle bones! Every one has four sides. Horse, camel, sheep, goat. You flick yours, and hit one that matches.\""
+      },
+      {
+       "say": "frostmoor-bones",
+       "text": "\"I've been champion for thirty years. My secret is, I'm very good at remembering. My other secret is, I'm sitting on the good ones.\""
+      }
+     ]
+    },
+    {
+     "choose": "Play the bones with Granny Tsetseg?",
+     "options": [
+      {
+       "label": "Let's play!",
+       "do": [
+        {
+         "run": "fmBones1"
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Granny Tsetseg, the bone champion"
+  },
+  {
+   "id": "frostmoor-batu",
+   "map": "gl-fm-market",
+   "x": 20,
+   "y": 28,
+   "look": "fm-batu",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmletter.end"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "batu",
+         "text": "\"I've been thinking. There are lots of people the grey ships have cut off. Nobody's bringing them any letters. A lighthouse could send some. If it had a rider.\""
+        },
+        {
+         "set": {
+          "met.batu": true
+         }
+        },
+        {
+         "toast": "Batu, who wants to ride joins the lighthouse! Menu > Party: choose who travels with Lee."
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-batu",
+         "text": "\"He's told that story every night this week. It's got a wolf in it now.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.fmletter.5"
+       },
+       "then": [
+        {
+         "say": "frostmoor-batu",
+         "text": "\"You DID it? It got there?\""
+        },
+        {
+         "say": "",
+         "text": "Batu runs all the way to his grandfather's ger. Lee hears the bell go ting. Then he doesn't hear anything for a while."
+        },
+        {
+         "say": "",
+         "text": "When Batu comes back, his nose is very red. He says it's the cold."
+        },
+        {
+         "say": "frostmoor-batu",
+         "text": "\"He's coming to the fire tonight. He wants to tell everybody the news. HIS news.\""
+        },
+        {
+         "say": "frostmoor-batu",
+         "text": "\"He says you're to keep the bell. And he says, that big lamp of yours: if you ever light it for us, we'll come. He says a rider can see a lamp from a very long way off.\""
+        },
+        {
+         "set": {
+          "frostmoor.done": true
+         }
+        },
+        {
+         "set": {
+          "quest.fmletter.end": true
+         }
+        },
+        {
+         "pay": -70,
+         "then": []
+        },
+        {
+         "toast": "Found: 70 coin"
+        },
+        {
+         "add": {
+          "have.gl-postbell": 1
+         }
+        },
+        {
+         "toast": "Found: The post rider's spare bell"
+        },
+        {
+         "if": {
+          "flag": "chair.nan"
+         },
+         "then": [
+          {
+           "say": "batu",
+           "text": "\"I've been thinking. There are lots of people the grey ships have cut off. Nobody's bringing them any letters. A lighthouse could send some. If it had a rider.\""
+          },
+          {
+           "set": {
+            "met.batu": true
+           }
+          },
+          {
+           "toast": "Batu, who wants to ride joins the lighthouse! Menu > Party: choose who travels with Lee."
+          }
+         ],
+         "else": [
+          {
+           "say": "frostmoor-batu",
+           "text": "\"If you ever need something carried, fast, you ring that bell. I'll hear it.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.fmletter.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.fmletter.4"
+           },
+           "then": [
+            {
+             "choose": "Run and tell the other Odval! She's at the south gate of the Winter Market.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.frostmoor"
+                 },
+                 "then": [
+                  {
+                   "say": "frostmoor-batu",
+                   "text": "\"Oh. It's you. We heard what you did.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "frostmoor-batu",
+                   "text": "\"Riders used to carry the post right across the steppe. A new horse at every camp, and off again! They could go further in a day than most people went in a week.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.fmletter.3"
+             },
+             "then": [
+              {
+               "choose": "Find the girl on the west side of the Ring Camp, who keeps her door open.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.frostmoor"
+                   },
+                   "then": [
+                    {
+                     "say": "frostmoor-batu",
+                     "text": "\"Oh. It's you. We heard what you did.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "frostmoor-batu",
+                     "text": "\"Riders used to carry the post right across the steppe. A new horse at every camp, and off again! They could go further in a day than most people went in a week.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.fmletter.2"
+               },
+               "then": [
+                {
+                 "choose": "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.frostmoor"
+                     },
+                     "then": [
+                      {
+                       "say": "frostmoor-batu",
+                       "text": "\"Oh. It's you. We heard what you did.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "frostmoor-batu",
+                       "text": "\"Riders used to carry the post right across the steppe. A new horse at every camp, and off again! They could go further in a day than most people went in a week.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "quest.fmletter.1"
+                 },
+                 "then": [
+                  {
+                   "choose": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "kd.broken.frostmoor"
+                       },
+                       "then": [
+                        {
+                         "say": "frostmoor-batu",
+                         "text": "\"Oh. It's you. We heard what you did.\""
+                        }
+                       ],
+                       "else": [
+                        {
+                         "say": "frostmoor-batu",
+                         "text": "\"Riders used to carry the post right across the steppe. A new horse at every camp, and off again! They could go further in a day than most people went in a week.\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Run and tell the other Odval! She's at the south gate of the Winter Market."
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "frostmoor-batu",
+           "text": "\"Can you keep a secret? It's my grandfather. Sukh. He was the best post rider there ever was.\""
+          },
+          {
+           "say": "frostmoor-batu",
+           "text": "\"He's got a little box, and he won't let me open it. He says there's one letter in there. ONE that never got delivered. In his whole life.\""
+          },
+          {
+           "say": "frostmoor-batu",
+           "text": "\"He used to come to the fire every night and tell everybody the news. Now he just sits and looks at the box. He won't talk to me about it. He might talk to you.\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll talk to him",
+             "do": [
+              {
+               "set": {
+                "quest.fmletter.1": true
+               }
+              },
+              {
+               "toast": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)"
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Batu, who wants to ride",
+   "when": {
+    "not": [
+     "recruited.batu",
+     "met.batu"
+    ]
+   }
+  },
+  {
+   "id": "frostmoor-resting",
+   "map": "gl-in-frostmoor-post",
+   "x": 6,
+   "y": 2,
+   "look": "fm-woman1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-resting",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-resting",
+       "text": "\"Shh. My feet are asleep. I'm just waiting for the rest of me.\""
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "",
+       "text": "Lee has a sit by the stove. Everyone feels a great deal better. Charlee is so close to it that he's steaming."
+      }
+     ]
+    }
+   ],
+   "name": "A post rider with her boots off"
+  },
+  {
+   "id": "frostmoor-scarves",
+   "map": "gl-in-frostmoor-scarf",
+   "x": 3,
+   "y": 2,
+   "look": "fm-granny1",
+   "talk": [
+    {
+     "choose": "Mrs Altan sells silk scarves the colour of the sky. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-khadag"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.frostmoor"
+         },
+         "then": [
+          {
+           "say": "frostmoor-scarves",
+           "text": "\"You were our friend. That's the hard part.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "frostmoor-scarves",
+           "text": "\"Blue silk, for the big blue sky. When you want to say thank you, or welcome, or I'm proud of you, you give one of these. With both hands. Never just one.\""
+          },
+          {
+           "say": "frostmoor-scarves",
+           "text": "\"It means: all of me is saying this, not just half.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Mrs Altan, who sells scarves",
+   "trader": true
+  },
+  {
+   "id": "frostmoor-board1",
+   "map": "gl-fm-market",
+   "x": 26,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "NOTICE: The river will be a river again in spring. Please move your shop BEFORE then. Yes, Tsend, this means you."
+    },
+    {
+     "say": "",
+     "text": "FOUND: one mitten. LOST: one mitten. (Somebody has drawn an arrow from one to the other.)"
+    },
+    {
+     "if": {
+      "flag": "glHounds"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "THANK YOU to whoever brought the sled-hounds home. The kennels are very noisy again. It's wonderful."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "MISSING: every sled-hound in Frostmoor. Big ones, small ones, and Birch. Please, please look out for them."
+      }
+     ]
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "frostmoor-fall",
+   "map": "gl-fm-market",
+   "x": 43,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Here the river tips over a ledge, and all of it has frozen on the way down. Some of the icicles are as thick as Lee."
+    },
+    {
+     "say": "",
+     "text": "If you put your ear close, you can hear water, still running, right inside."
+    }
+   ],
+   "name": "The frozen waterfall"
+  },
+  {
+   "id": "frostmoor-find-teahat",
+   "map": "gl-fm-market",
+   "x": 4,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the rolled-up carpets there's a tiny felt hat with a point on top like a tent. It's either for a baby, or for a teapot."
+    },
+    {
+     "set": {
+      "hat.fm-teapot": true
+     }
+    },
+    {
+     "set": {
+      "hat.fm-teapot": true
+     }
+    },
+    {
+     "toast": "Hat found: A tiny felt hat with a very pointy top"
+    }
+   ],
+   "when": {
+    "not": "hat.fm-teapot"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-woodpile",
+   "map": "gl-fm-market",
+   "x": 3,
+   "y": 30,
+   "look": "fm-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "At the end of the little lane, behind the woodpile, a chest. Somebody's written on it in the frost: YOU FOUND IT. BRRR."
+    },
+    {
+     "set": {
+      "found.frostmoor.woodpile": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.woodpile"
+   },
+   "name": "A frosty chest"
+  },
+  {
+   "id": "frostmoor-find-eastend",
+   "map": "gl-fm-market",
+   "x": 42,
+   "y": 31,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the last pine there's a purse, frozen as stiff as a biscuit. Lee warms it in his hands till it opens."
+    },
+    {
+     "set": {
+      "found.frostmoor.eastend": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.eastend"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-shrine",
+   "map": "gl-fm-market",
+   "x": 26,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the white shrine, somebody has left a honey salve and a note. FOR SORE KNEES. I HAVE BEEN WALKING ROUND THIS ALL DAY."
+    },
+    {
+     "set": {
+      "found.frostmoor.shrine": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.shrine"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-frozen",
+   "map": "gl-fm-market",
+   "x": 43,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Where the river goes over the edge, it has frozen solid, halfway through falling. There's something caught behind the icicles. It's a coil of copper wire."
+    },
+    {
+     "set": {
+      "found.frostmoor.frozen": true
+     }
+    },
+    {
+     "add": {
+      "have.gl-copper": 1
+     }
+    },
+    {
+     "toast": "Found: Copper coil"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.frozen"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-bones",
+   "map": "gl-in-frostmoor-games",
+   "x": 5,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the bench: a very small pile of coins. Granny Tsetseg looks the other way and whistles."
+    },
+    {
+     "set": {
+      "found.frostmoor.bones": true
+     }
+    },
+    {
+     "pay": -12,
+     "then": []
+    },
+    {
+     "toast": "Found: 12 coin"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.bones"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-hall",
+   "map": "gl-in-frostmoor-hall",
+   "x": 9,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind a tower of tea bricks: a tidy pile of coins, and a note. CHANGE. Nobody seems to know whose."
+    },
+    {
+     "set": {
+      "found.frostmoor.hall": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.hall"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-welcome",
+   "map": "gl-fm-ring",
+   "x": 40,
+   "y": 22,
+   "look": "fm-herder1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-welcome",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glHounds"
+       },
+       "then": [
+        {
+         "say": "frostmoor-welcome",
+         "text": "\"You're meant to shout \"HOLD YOUR DOG!\" when you visit somebody. And we can, now! Listen to them all!\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-welcome",
+         "text": "\"You're meant to shout \"hold your dog\" when you visit somebody. Nobody's shouted it for days. There aren't any dogs to hold.\""
+        }
+       ]
+      },
+      {
+       "say": "frostmoor-welcome",
+       "text": "\"Market's up the frozen river, past the big gers. Pens are on the right. Don't let the goats see your scarf.\""
+      }
+     ]
+    }
+   ],
+   "name": "Ochir, who watches the road"
+  },
+  {
+   "id": "frostmoor-ringman",
+   "map": "gl-fm-ring",
+   "x": 24,
+   "y": 22,
+   "look": "fm-herder2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-ringman",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "frostmoor-ringman",
+         "text": "\"I sat up all night to count grey ships. Not one. So I counted stars. It takes longer, but it's nicer.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103",
+           "g104",
+           "g105",
+           "g106",
+           "g107"
+          ]
+         },
+         "then": [
+          {
+           "say": "frostmoor-ringman",
+           "text": "\"Grey ships, every night, all going the same way. I stopped counting at forty. I didn't want to know the next number.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "glHounds"
+           },
+           "then": [
+            {
+             "say": "frostmoor-ringman",
+             "text": "\"They believe me about the ships now. They still don't believe me about the moons.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "frostmoor-ringman",
+             "text": "\"There were ships in that blizzard. Grey ones. I counted three. Nobody believes me, because I also counted nine moons once.\""
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "say": "frostmoor-ringman",
+       "text": "\"Long ago the whole camp would stand in a ring, like this. The chief in the middle, and everybody round the outside, looking after each other.\""
+      },
+      {
+       "say": "frostmoor-ringman",
+       "text": "\"It also means that whoever lost at cards has to go the long way round for the milk.\""
+      }
+     ]
+    }
+   ],
+   "name": "Old Tömör by the fire"
+  },
+  {
+   "id": "frostmoor-stones",
+   "map": "gl-fm-ring",
+   "x": 20,
+   "y": 24,
+   "look": "fm-granny1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-stones",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-stones",
+       "text": "\"This heap of stones is an ovoo. Travellers stop, and walk round it three times, the way the sun goes, and add a stone. It says thank you to the land.\""
+      },
+      {
+       "say": "",
+       "text": "Lee finds a stone. Charlee finds a stone. Charlee doesn't want to put his down. In the end, he does."
+      }
+     ]
+    }
+   ],
+   "name": "A lady with three stones"
+  },
+  {
+   "id": "frostmoor-snouts",
+   "map": "gl-fm-ring",
+   "x": 34,
+   "y": 14,
+   "look": "fm-kid1",
+   "talk": [
+    {
+     "say": "frostmoor-snouts",
+     "text": "\"There are five animals every herder should have. Horse, camel, sheep, goat, and cow. A yak counts as a cow.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"What about a dog?\""
+    },
+    {
+     "say": "frostmoor-snouts",
+     "text": "\"A dog isn't an animal. A dog is FAMILY.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee sits up very straight."
+    }
+   ],
+   "name": "Naran, who's counting"
+  },
+  {
+   "id": "frostmoor-goatboy",
+   "map": "gl-fm-ring",
+   "x": 37,
+   "y": 19,
+   "look": "fm-boy",
+   "talk": [
+    {
+     "if": {
+      "flag": "fm.goat.end"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "kd.broken.frostmoor"
+       },
+       "then": [
+        {
+         "say": "frostmoor-goatboy",
+         "text": "\"You were our friend. That's the hard part.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-goatboy",
+         "text": "\"I've got forty yaks and one shovel. You can work out the rest.\""
+        },
+        {
+         "say": "frostmoor-goatboy",
+         "text": "\"She's being very good, that goat. It's making me nervous.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "fm.goat.4"
+       },
+       "then": [
+        {
+         "say": "frostmoor-goatboy",
+         "text": "\"You CAUGHT her? Nobody's ever caught her! I've been standing here since breakfast!\""
+        },
+        {
+         "say": "frostmoor-goatboy",
+         "text": "\"Here. It's my goat money. I've been saving it for a day like this.\""
+        },
+        {
+         "set": {
+          "fm.goat.done": true
+         }
+        },
+        {
+         "set": {
+          "fm.goat.end": true
+         }
+        },
+        {
+         "pay": -30,
+         "then": []
+        },
+        {
+         "toast": "Found: 30 coin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "fm.goat.1"
+         },
+         "then": [
+          {
+           "say": "frostmoor-goatboy",
+           "text": "\"She's still in there. She's laughing at me. I can tell.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "frostmoor-goatboy",
+           "text": "\"I'm in charge of the yaks. And the goats. And there's one goat I can't catch. She's in the maze.\""
+          },
+          {
+           "say": "frostmoor-goatboy",
+           "text": "\"I built that maze so they couldn't get OUT. She just likes it.\""
+          },
+          {
+           "choose": "Catch the goat for Tulga?",
+           "options": [
+            {
+             "label": "I'll get her!",
+             "do": [
+              {
+               "set": {
+                "fm.goat.1": true
+               }
+              },
+              {
+               "toast": "Catch the goat in the pens."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Tulga, who's in charge of the yaks"
+  },
+  {
+   "id": "frostmoor-goat",
+   "map": "gl-fm-ring",
+   "x": 42,
+   "y": 19,
+   "look": "fm-goat",
+   "talk": [
+    {
+     "say": "",
+     "text": "This goat got out of the pens an hour ago. It has come back in, to watch everyone else try."
+    }
+   ],
+   "name": "A goat who knows the way out"
+  },
+  {
+   "id": "frostmoor-horses",
+   "map": "gl-fm-ring",
+   "x": 38,
+   "y": 25,
+   "look": "fm-horse",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmsong.1",
+      "not": [
+       "quest.fmsong.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "frostmoor-horses",
+       "text": "\"For Nomin's fiddle? I've got just the thing. When I comb their tails, I keep all the loose ones.\""
+      },
+      {
+       "say": "",
+       "text": "He pulls down a long, long bundle, tied with a bit of blue wool. There are hundreds and hundreds of hairs in it, and it shines like water."
+      },
+      {
+       "say": "frostmoor-horses",
+       "text": "\"That's from old Thunder. He's very proud of his tail. Tell her it's from him.\""
+      },
+      {
+       "set": {
+        "quest.fmsong.2": true
+       }
+      },
+      {
+       "toast": "Take the horsehair to Nomin, in the Song Ger."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.frostmoor"
+       },
+       "then": [
+        {
+         "say": "frostmoor-horses",
+         "text": "\"We're busy.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-horses",
+         "text": "\"They're all up on the hill, having breakfast. They scrape the snow away with their hooves, to get at the grass. They'll be back for the hay. They always are.\""
+        },
+        {
+         "say": "frostmoor-horses",
+         "text": "\"Steppe horses are small, but they'll run all day, and they grow a winter coat like a sofa. Don't call them ponies. They can hear you from there.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Enkhee, who looks after the horses"
+  },
+  {
+   "id": "frostmoor-kidrider",
+   "map": "gl-fm-ring",
+   "x": 41,
+   "y": 26,
+   "look": "fm-kid3",
+   "talk": [
+    {
+     "say": "frostmoor-kidrider",
+     "text": "\"This is my horse. He's called Lightning.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's a barrel.\""
+    },
+    {
+     "say": "frostmoor-kidrider",
+     "text": "\"He's very FAT Lightning.\""
+    },
+    {
+     "say": "frostmoor-kidrider",
+     "text": "\"I'm in the big race next summer. We ride for miles and miles. You have to be small and brave. I'm both.\""
+    }
+   ],
+   "name": "Maralaa, on a barrel"
+  },
+  {
+   "id": "frostmoor-eagler",
+   "map": "gl-fm-ring",
+   "x": 43,
+   "y": 2,
+   "look": "fm-eagler2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-eagler",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "frostmoor-eagler",
+         "text": "\"She flew east this morning, as far as I could see. There was nothing in the sky but her.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103",
+           "g104",
+           "g105",
+           "g106",
+           "g107"
+          ]
+         },
+         "then": [
+          {
+           "say": "frostmoor-eagler",
+           "text": "\"All the eagles are sitting on this rock, and they're all looking east. I've never seen that before.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "glHounds"
+           },
+           "then": [
+            {
+             "say": "frostmoor-eagler",
+             "text": "\"She's flying again. She goes up, and round, and she looks east for a long time. Then she comes back to me.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "frostmoor-eagler",
+             "text": "\"She won't fly today. Something grey went over the gorge in the night, with no lights on. She put her head under her wing, and she's kept it there.\""
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "say": "frostmoor-eagler",
+       "text": "\"My family came here from the high mountains in the west. My father taught me, and his mother taught him.\""
+      },
+      {
+       "say": "frostmoor-eagler",
+       "text": "\"The eagle I fly with is a she. The girls are bigger than the boys. She weighs as much as a fat pet cat, and she sits on my arm like a feather. Well. Like a fat pet cat.\""
+      },
+      {
+       "say": "frostmoor-eagler",
+       "text": "\"She isn't mine, not really. After some winters together, I'll take her up the mountain, and say thank you, and let her go.\""
+      }
+     ]
+    }
+   ],
+   "name": "Aisulu the eagle hunter"
+  },
+  {
+   "id": "frostmoor-eagler2",
+   "map": "gl-in-frostmoor-eagle",
+   "x": 4,
+   "y": 2,
+   "look": "fm-eagler1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-eagler2",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-eagler2",
+       "text": "\"She wears a little leather hood when she's resting. If she can't see, she stays calm. Off comes the hood, and whoosh.\""
+      },
+      {
+       "say": "frostmoor-eagler2",
+       "text": "\"I tried it on my nephew. It only works on eagles.\""
+      }
+     ]
+    }
+   ],
+   "name": "Erlan, Aisulu's uncle"
+  },
+  {
+   "id": "frostmoor-sled",
+   "map": "gl-fm-ring",
+   "x": 28,
+   "y": 22,
+   "look": "fm-sled",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-sled",
+       "text": "\"You were our friend. That's the hard part.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glHounds"
+       },
+       "then": [
+        {
+         "say": "frostmoor-sled",
+         "text": "\"Listen to that howling! Isn't it horrible? Isn't it LOVELY? I've mended every sledge twice, just to be near it.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-sled",
+         "text": "\"Nine sledges, all mended. And nobody to pull them.\""
+        },
+        {
+         "say": "frostmoor-sled",
+         "text": "\"They're clever dogs. They'll be trying to get home. I leave a lamp out.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Dolgor, who mends sledges"
+  },
+  {
+   "id": "frostmoor-wood",
+   "map": "gl-fm-ring",
+   "x": 11,
+   "y": 25,
+   "look": "fm-carver",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-wood",
+       "text": "\"We're busy.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-wood",
+       "text": "\"See that bare tree in the wood? It's not dead. It's a larch. It looks like a pine, but it drops all its needles in winter and grows new ones in spring.\""
+      },
+      {
+       "say": "frostmoor-wood",
+       "text": "\"It's the only one with any sense. Why hold up all that snow?\""
+      }
+     ]
+    }
+   ],
+   "name": "Ganbold the woodcutter"
+  },
+  {
+   "id": "frostmoor-sleepy",
+   "map": "gl-fm-ring",
+   "x": 6,
+   "y": 17,
+   "look": "fm-granny2",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmletter.3",
+      "not": [
+       "quest.fmletter.4"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Ting, ting. An old, old lady looks up from her step. Behind her, the door is wide open, and the light is on."
+      },
+      {
+       "say": "frostmoor-sleepy",
+       "text": "\"Post? For ME? Nobody writes to me, little one. Everyone I know lives in shouting distance.\""
+      },
+      {
+       "say": "",
+       "text": "She opens it. Her hands are shaking a bit, so Lee helps."
+      },
+      {
+       "say": "",
+       "text": "DEAR ODVAL. YOU DON'T KNOW MY NAME. I WAS THE MAN IN THE SNOW. I SAW YOUR LIGHT, AND YOUR DOOR WAS OPEN, AND YOU GAVE ME SOUP. I WENT BEFORE YOU WOKE UP. I NEVER SAID THANK YOU."
+      },
+      {
+       "say": "",
+       "text": "I HAVE A LITTLE GIRL NOW. I'VE CALLED HER ODVAL, AFTER YOU. SO THAT SHE'LL LEAVE HER DOOR OPEN TOO."
+      },
+      {
+       "say": "frostmoor-sleepy",
+       "text": "\"I thought he'd just gone. I thought he didn't like the soup.\""
+      },
+      {
+       "say": "",
+       "text": "She reads it again. Then she holds it against her coat."
+      },
+      {
+       "say": "frostmoor-sleepy",
+       "text": "\"There's a girl with my name. She'd be all grown up. I wonder where she is.\""
+      },
+      {
+       "choose": "Another Odval... Lee has heard that name before. Where?",
+       "options": [
+        {
+         "label": "The lady at the market gate!",
+         "do": [
+          {
+           "say": "frostmoor-sleepy",
+           "text": "\"You KNOW her? She's HERE? Oh, run! Run, post rider! Ring the bell!\""
+          },
+          {
+           "set": {
+            "quest.fmletter.4": true
+           }
+          },
+          {
+           "toast": "Run and tell the other Odval! She's at the south gate of the Winter Market."
+          }
+         ]
+        },
+        {
+         "label": "The boot-seller, on the ice",
+         "do": [
+          {
+           "say": "",
+           "text": "Lee thinks. No, that wasn't it. Somebody told him to keep to the bits with stalls on. Somebody by a gate..."
+          }
+         ]
+        },
+        {
+         "label": "The goat in the queue",
+         "do": [
+          {
+           "say": "",
+           "text": "Lee thinks. No, that wasn't it. Somebody told him to keep to the bits with stalls on. Somebody by a gate..."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.frostmoor"
+       },
+       "then": [
+        {
+         "say": "frostmoor-sleepy",
+         "text": "\"Oh. It's you. We heard what you did.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-sleepy",
+         "text": "\"I sit here with my door open. Every day, even in the cold. If somebody's lost in the snow, they'll see the light.\""
+        },
+        {
+         "say": "frostmoor-sleepy",
+         "text": "\"Nobody's been lost for years. I don't mind. It means they all know the way.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Granny Odval on the step"
+  },
+  {
+   "id": "frostmoor-felter",
+   "map": "gl-in-frostmoor-felt",
+   "x": 2,
+   "y": 4,
+   "look": "fm-felter",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-felter",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-felter",
+       "text": "\"You lay out the wool. You sprinkle water on it. You roll it up tight, and pull it round behind a horse for half a day.\""
+      },
+      {
+       "say": "frostmoor-felter",
+       "text": "\"When you unroll it, it isn't wool any more. It's a wall. The horse gets the credit.\""
+      }
+     ]
+    }
+   ],
+   "name": "Mönkh the felt-maker"
+  },
+  {
+   "id": "frostmoor-elder",
+   "map": "gl-in-frostmoor-elder",
+   "x": 4,
+   "y": 2,
+   "look": "fm-trader",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmletter.2",
+      "not": [
+       "quest.fmletter.3"
+      ]
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Ting, ting."
+      },
+      {
+       "say": "frostmoor-elder",
+       "text": "\"A post bell! I haven't heard one of those since I had hair.\""
+      },
+      {
+       "say": "",
+       "text": "He holds the letter up to the light. The snow has washed off the name. But under it, very small, there's one line."
+      },
+      {
+       "say": "",
+       "text": "TO THE GIRL IN THE LAST GER ON THE WEST SIDE, WHO KEEPS HER DOOR OPEN."
+      },
+      {
+       "say": "frostmoor-elder",
+       "text": "\"Hm! Families always put their gers in the same place in the ring. So she'd be on the west side still. Now then, post rider.\""
+      },
+      {
+       "choose": "\"The sun comes up in the east. If the morning sun is on your nose, where's the west?\"",
+       "options": [
+        {
+         "label": "Up",
+         "do": [
+          {
+           "say": "frostmoor-elder",
+           "text": "\"Ha! Then you'd ride straight into the sunrise. Where does the sun go to BED?\""
+          }
+         ]
+        },
+        {
+         "label": "Behind me",
+         "do": [
+          {
+           "say": "frostmoor-elder",
+           "text": "\"Behind you! Good. Then off you go, to the west side. And look for an open door.\""
+          },
+          {
+           "set": {
+            "quest.fmletter.3": true
+           }
+          },
+          {
+           "toast": "Find the girl on the west side of the Ring Camp, who keeps her door open."
+          }
+         ]
+        },
+        {
+         "label": "In front of me",
+         "do": [
+          {
+           "say": "frostmoor-elder",
+           "text": "\"Ha! Then you'd ride straight into the sunrise. Where does the sun go to BED?\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.frostmoor"
+       },
+       "then": [
+        {
+         "say": "frostmoor-elder",
+         "text": "\"You were our friend. That's the hard part.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-elder",
+         "text": "\"Sit, sit. The place at the back, facing the door, is the best one. It's for special guests. Yes, you. Yes, and him.\""
+        },
+        {
+         "say": "",
+         "text": "Charlee sits in the best seat in the camp. He looks as if he's been expecting this."
+        },
+        {
+         "say": "frostmoor-elder",
+         "text": "\"On the steppe, a traveller is always let in. Next time it's snowing, the traveller might be me.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Elder Baatar"
+  },
+  {
+   "id": "frostmoor-dulmaa",
+   "map": "gl-in-frostmoor-doctor",
+   "x": 4,
+   "y": 2,
+   "look": "fm-granny1",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmsong.3",
+      "not": [
+       "quest.fmsong.4"
+      ]
+     },
+     "then": [
+      {
+       "say": "frostmoor-dulmaa",
+       "text": "\"Ah. You've brought it. Good. Bring it to the pens, child, and stand by me. It isn't a loud song. It's hardly a song at all.\""
+      },
+      {
+       "say": "frostmoor-dulmaa",
+       "text": "\"It just says the same thing, over and over. This one's yours. This one's yours. This one's yours.\""
+      },
+      {
+       "set": {
+        "quest.fmsong.4": true
+       }
+      },
+      {
+       "toast": "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.frostmoor"
+       },
+       "then": [
+        {
+         "say": "frostmoor-dulmaa",
+         "text": "\"We're busy.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-dulmaa",
+         "text": "\"Sheep, goats, camels, yaks. They all come to me. They can't tell me where it hurts, so I have to listen very hard.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "quest.fmsong.4"
+   },
+   "name": "Grandmother Dulmaa, the animal doctor"
+  },
+  {
+   "id": "frostmoor-teacher",
+   "map": "gl-in-frostmoor-school",
+   "x": 4,
+   "y": 2,
+   "look": "fm-woman2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-teacher",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "frostmoor-teacher",
+       "text": "\"We move four times a year, and the school comes too. We fold it up and put it on a camel.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"You put the SCHOOL on a CAMEL?\""
+      },
+      {
+       "say": "frostmoor-teacher",
+       "text": "\"The children are always very sorry when the camel's late. So they say.\""
+      }
+     ]
+    }
+   ],
+   "name": "Miss Uyanga, the teacher"
+  },
+  {
+   "id": "frostmoor-pupil",
+   "map": "gl-in-frostmoor-school",
+   "x": 2,
+   "y": 5,
+   "look": "fm-kid2",
+   "talk": [
+    {
+     "say": "frostmoor-pupil",
+     "text": "\"Miss Uyanga asked me what seven eights are. I said, \"In summer, or in winter?\" She's still thinking about it.\""
+    }
+   ],
+   "name": "Saikhan, at the back"
+  },
+  {
+   "id": "frostmoor-yak1",
+   "map": "gl-fm-ring",
+   "x": 43,
+   "y": 23,
+   "look": "fm-yak2",
+   "talk": [
+    {
+     "say": "",
+     "text": "A yak as big as a shed. It breathes out, and Lee disappears for a moment."
+    }
+   ],
+   "name": "A yak"
+  },
+  {
+   "id": "frostmoor-yak2",
+   "map": "gl-fm-ring",
+   "x": 37,
+   "y": 27,
+   "look": "fm-yak3",
+   "talk": [
+    {
+     "say": "",
+     "text": "This yak has hay on its nose. Nobody has told it."
+    }
+   ],
+   "name": "A yak"
+  },
+  {
+   "id": "frostmoor-yak3",
+   "map": "gl-fm-ring",
+   "x": 34,
+   "y": 12,
+   "look": "fm-yak",
+   "talk": [
+    {
+     "say": "",
+     "text": "This one has stopped in the way. It isn't stuck. It's thinking."
+    }
+   ],
+   "name": "A yak"
+  },
+  {
+   "id": "frostmoor-yak4",
+   "map": "gl-fm-ring",
+   "x": 34,
+   "y": 24,
+   "look": "fm-yak2",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under all that hair there's a face. Probably."
+    }
+   ],
+   "name": "A yak"
+  },
+  {
+   "id": "frostmoor-board2",
+   "map": "gl-fm-ring",
+   "x": 24,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "CAMP LIST. Milk the yaks: Tulga. Feed the goats: Tulga. Catch the goats: everyone."
+    },
+    {
+     "say": "",
+     "text": "THE STARS ARE VERY GOOD TONIGHT. Bring a blanket and lie on your back. Meet at the ring fire."
+    },
+    {
+     "say": "",
+     "text": "WHO KEEPS PUTTING A HAT ON THE STONE HEAP? It's very kind, but please stop."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "frostmoor-find-ovoohat",
+   "map": "gl-fm-ring",
+   "x": 16,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "There's a woolly hat here, blown off the stone heap. The label says: IT LOOKED COLD."
+    },
+    {
+     "set": {
+      "hat.fm-ovoo": true
+     }
+    },
+    {
+     "set": {
+      "hat.fm-ovoo": true
+     }
+    },
+    {
+     "toast": "Hat found: The stone heap's woolly hat"
+    }
+   ],
+   "when": {
+    "not": "hat.fm-ovoo"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-wood",
+   "map": "gl-fm-ring",
+   "x": 3,
+   "y": 28,
+   "look": "fm-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little clearing in the snowy wood, so quiet you can hear the snow land. In the middle there's a chest with a cap of snow on it, like a cake."
+    },
+    {
+     "set": {
+      "found.frostmoor.wood": true
+     }
+    },
+    {
+     "pay": -55,
+     "then": []
+    },
+    {
+     "toast": "Found: 55 coin"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.wood"
+   },
+   "name": "A chest like a cake"
+  },
+  {
+   "id": "frostmoor-find-maze",
+   "map": "gl-fm-ring",
+   "x": 40,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The very last corner of the pens. There's a tin nailed to a post, and a note: WELL DONE. THE GOATS NEVER FIND THIS ONE."
+    },
+    {
+     "set": {
+      "found.frostmoor.maze": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.maze"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-rock",
+   "map": "gl-fm-ring",
+   "x": 39,
+   "y": 1,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The end of the eagles' rock. The whole white steppe is spread out down there, for ever and ever. And stuck in a crack, one long brown feather."
+    },
+    {
+     "set": {
+      "found.frostmoor.rock": true
+     }
+    },
+    {
+     "add": {
+      "have.gl-feather": 1
+     }
+    },
+    {
+     "toast": "Found: Mountain eagle feather"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.rock"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-behindbig",
+   "map": "gl-fm-ring",
+   "x": 27,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the gers, out of the wind, someone has buried a jar in the snow to keep it cold. It's dried curds. There's a note: TULGA, NO."
+    },
+    {
+     "set": {
+      "found.frostmoor.behindbig": true
+     }
+    },
+    {
+     "add": {
+      "have.aaruul": 1
+     }
+    },
+    {
+     "toast": "Found: Dried curds"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.behindbig"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-find-saddles",
+   "map": "gl-fm-ring",
+   "x": 44,
+   "y": 30,
+   "look": "fm-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "Round behind the saddle store, a chest. Inside there are coins, and one very small stirrup. Maralaa has written her name on it already."
+    },
+    {
+     "set": {
+      "found.frostmoor.saddles": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.saddles"
+   },
+   "name": "A chest behind the saddles"
+  },
+  {
+   "id": "frostmoor-find-westend",
+   "map": "gl-fm-ring",
+   "x": 2,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Tucked in the snow behind the last ger: a honey salve, in a tiny felt coat. Somebody was worried it would get chilly."
+    },
+    {
+     "set": {
+      "found.frostmoor.westend": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.frostmoor.westend"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "frostmoor-hush1",
+   "map": "gl-frostmoor",
+   "x": 15,
+   "y": 1,
+   "look": "fm-granny2",
+   "talk": [
+    {
+     "say": "frostmoor-hush1",
+     "text": "\"Not tonight, little one. Go and sit with your friend by the fire.\""
+    }
+   ],
+   "when": {
+    "stage": "g67"
+   },
+   "name": "A quiet neighbour"
+  },
+  {
+   "id": "frostmoor-hush2",
+   "map": "gl-frostmoor",
+   "x": 1,
+   "y": 19,
+   "look": "fm-herder2",
+   "talk": [
+    {
+     "say": "frostmoor-hush2",
+     "text": "\"Not tonight, little one. Go and sit with your friend by the fire.\""
+    }
+   ],
+   "when": {
+    "stage": "g67"
+   },
+   "name": "A quiet herder"
+  },
+  {
+   "id": "frostmoor-odval2",
+   "map": "gl-fm-ring",
+   "x": 4,
+   "y": 17,
+   "look": "fm-odval",
+   "talk": [
+    {
+     "say": "frostmoor-odval2",
+     "text": "\"She made me soup. The SAME soup. Dad always said it needed salt.\""
+    },
+    {
+     "say": "frostmoor-odval2",
+     "text": "\"It does. I'm not going to tell her.\""
+    }
+   ],
+   "when": {
+    "flag": "quest.fmletter.end"
+   },
+   "name": "Auntie Odval"
+  },
+  {
+   "id": "q-fmsong-4-find",
+   "map": "gl-fm-ring",
+   "x": 36,
+   "y": 17,
+   "look": "fm-yak",
+   "talk": [
+    {
+     "say": "",
+     "text": "The mother yak won't turn round. Close by, on very wobbly legs, is the smallest yak in the world. It's shivering."
+    },
+    {
+     "say": "",
+     "text": "Grandmother Dulmaa begins to play. She sings, very low. The same few notes, round and round. Snow comes down. Nobody moves."
+    },
+    {
+     "say": "",
+     "text": "Nothing happens for a long time."
+    },
+    {
+     "say": "",
+     "text": "Then one big ear turns."
+    },
+    {
+     "say": "",
+     "text": "The yak looks round. She looks for a good long while. And then she puts down her great heavy head, and starts to lick the snow off her calf."
+    },
+    {
+     "say": "",
+     "text": "Lee finds that he's holding Charlee quite tightly."
+    },
+    {
+     "set": {
+      "quest.fmsong.5": true
+     }
+    },
+    {
+     "toast": "Go back to Nomin the fiddle-player."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.fmsong.4"
+    ],
+    "not": [
+     "quest.fmsong.5",
+     "recruited.fmsong"
+    ]
+   },
+   "name": "A yak with her back turned"
+  },
+  {
+   "id": "frostmoor-yakmum",
+   "map": "gl-fm-ring",
+   "x": 36,
+   "y": 17,
+   "look": "fm-yak",
+   "talk": [
+    {
+     "say": "",
+     "text": "She looks at Lee. Then she moves, just a little, so that he can see the calf."
+    },
+    {
+     "say": "",
+     "text": "She's very proud. She'd like you to say so."
+    }
+   ],
+   "when": {
+    "flag": "quest.fmsong.5"
+   },
+   "name": "The mother yak"
+  },
+  {
+   "id": "frostmoor-yakcalf",
+   "map": "gl-fm-ring",
+   "x": 37,
+   "y": 16,
+   "look": "fm-calf",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.fmsong.5"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Meh."
+      },
+      {
+       "say": "",
+       "text": "She falls over. She gets up. She looks round, to check that everyone saw."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "It's shivering. It looks up at Lee. Then it looks at its mother's back."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "quest.fmsong.4"
+   },
+   "name": "The smallest yak in the world"
+  },
+  {
+   "id": "frostmoor-dulmaa2",
+   "map": "gl-fm-ring",
+   "x": 39,
+   "y": 19,
+   "look": "fm-granny1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.frostmoor"
+     },
+     "then": [
+      {
+       "say": "frostmoor-dulmaa2",
+       "text": "\"I've nothing to say to you today.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.fmsong.5"
+       },
+       "then": [
+        {
+         "say": "frostmoor-dulmaa2",
+         "text": "\"Look at the pair of them. I've been a doctor for fifty years, and I still don't know why that works.\""
+        },
+        {
+         "say": "frostmoor-dulmaa2",
+         "text": "\"I just know you mustn't stop too soon.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "frostmoor-dulmaa2",
+         "text": "\"Softly, now. Go to the mother, and stand still.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "quest.fmsong.4"
+   },
+   "name": "Grandmother Dulmaa"
+  },
+  {
+   "id": "frostmoor-loose1",
+   "map": "gl-fm-ring",
+   "x": 42,
+   "y": 15,
+   "look": "fm-goat2",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's Tulga's best climber. It looks at Lee. It looks at the fence. Hup!"
+    },
+    {
+     "say": "",
+     "text": "It lands on the other side, and trots off round the maze, waving its tail."
+    },
+    {
+     "set": {
+      "fm.goat.2": true
+     }
+    },
+    {
+     "toast": "It went further in! Follow that goat."
+    }
+   ],
+   "when": {
+    "flag": "fm.goat.1",
+    "not": "fm.goat.2"
+   },
+   "name": "A goat on the loose"
+  },
+  {
+   "id": "frostmoor-loose2",
+   "map": "gl-fm-ring",
+   "x": 40,
+   "y": 13,
+   "look": "fm-goat2",
+   "talk": [
+    {
+     "say": "",
+     "text": "It lets Lee get this close. THIS close. Hup!"
+    },
+    {
+     "say": "",
+     "text": "Over it goes. Charlee sits down and applauds."
+    },
+    {
+     "set": {
+      "fm.goat.3": true
+     }
+    },
+    {
+     "toast": "It went further in! Follow that goat."
+    }
+   ],
+   "when": {
+    "flag": "fm.goat.2",
+    "not": "fm.goat.3"
+   },
+   "name": "A goat on the loose"
+  },
+  {
+   "id": "frostmoor-loose3",
+   "map": "gl-fm-ring",
+   "x": 43,
+   "y": 13,
+   "look": "fm-goat2",
+   "talk": [
+    {
+     "say": "",
+     "text": "There's nowhere left to hop. Lee has half a biscuit, though. The goat thinks about that."
+    },
+    {
+     "say": "",
+     "text": "It sits down, and lets Lee tie a bit of string round its neck. It looks as if this was its plan all along."
+    },
+    {
+     "set": {
+      "fm.goat.4": true
+     }
+    },
+    {
+     "toast": "Got it! Tell Tulga, by the gate."
+    }
+   ],
+   "when": {
+    "flag": "fm.goat.3",
+    "not": "fm.goat.4"
+   },
+   "name": "A goat on the loose"
+  },
+  {
+   "id": "frostmoor-oyun",
+   "map": "gl-frostmoor",
+   "x": 16,
+   "y": 8,
+   "look": "oyun",
+   "talk": [
+    {
+     "if": {
+      "flag": "frostmoor.done"
+     },
+     "then": [
+      {
+       "say": "oyun",
+       "text": "\"Sukh was at the fire last night. He talked till the moon went down. I'd forgotten how much he talks.\""
+      },
+      {
+       "say": "oyun",
+       "text": "\"Somebody noticed him. That was well done, lightbulb.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "oyun",
+       "text": "\"Listen to those hounds. They won't stop telling each other about it.\""
+      },
+      {
+       "say": "oyun",
+       "text": "\"There's one voice missing at my fire, though. Old Sukh. He carried everybody's news for forty winters. Now nobody brings him any.\""
+      },
+      {
+       "say": "oyun",
+       "text": "\"With grey ships about, people stay in, and shut their doors. That's when you lose somebody, and don't notice.\""
+      },
+      {
+       "say": "oyun",
+       "text": "\"His grandson Batu is at the Winter Market, up the north path. Go and see what he needs.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "Grandmother Oyun"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -18643,7 +22375,7 @@
   {
    "id": "wild-frostmoor",
    "map": "gl-frostmoor",
-   "x": 2,
+   "x": 3,
    "y": 11,
    "look": "glint",
    "talk": [
@@ -18739,7 +22471,7 @@
   {
    "id": "wild-eg-ashfell",
    "map": "gl-eg-ashfell",
-   "x": 8,
+   "x": 9,
    "y": 15,
    "look": "glint",
    "talk": [
@@ -18761,6 +22493,38 @@
    "talk": [
     {
      "run": "wild.eg-steamrift"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-fm-market",
+   "map": "gl-fm-market",
+   "x": 42,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.fm-market"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-fm-ring",
+   "map": "gl-fm-ring",
+   "x": 29,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.fm-ring"
     }
    ],
    "when": {
@@ -18836,7 +22600,7 @@
    "id": "ring-frost-crown",
    "map": "gl-frostmoor",
    "x": 12,
-   "y": 15,
+   "y": 14,
    "look": "glint",
    "talk": [
     {
@@ -20017,8 +23781,8 @@
   {
    "id": "q-eagler-find",
    "map": "gl-frostmoor",
-   "x": 14,
-   "y": 10,
+   "x": 29,
+   "y": 13,
    "look": "glint",
    "talk": [
     {
@@ -20362,8 +24126,8 @@
   {
    "id": "q-solongo-fight",
    "map": "gl-frostmoor",
-   "x": 29,
-   "y": 13,
+   "x": 14,
+   "y": 10,
    "look": "glint",
    "talk": [
     {
@@ -21134,8 +24898,8 @@
   {
    "id": "q-temur-12",
    "map": "gl-frostmoor",
-   "x": 13,
-   "y": 8,
+   "x": 3,
+   "y": 18,
    "look": "rc-temur",
    "talk": [
     {
@@ -25372,12 +29136,25 @@
    ],
    "do": [
     {
-     "goto": {
-      "map": "gl-frozenlake",
-      "x": 32,
-      "y": 5,
-      "facing": "left"
-     }
+     "if": {
+      "stage": "g67"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The lake can wait. Lee's place is by the fire tonight."
+      }
+     ],
+     "else": [
+      {
+       "goto": {
+        "map": "gl-frozenlake",
+        "x": 32,
+        "y": 5,
+        "facing": "left"
+       }
+      }
+     ]
     }
    ]
   },
@@ -29216,6 +32993,857 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    0,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-ring",
+      "x": 9,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    0,
+    17
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-ring",
+      "x": 9,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    23,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 15,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    24,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 15,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    16,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "You don't knock at a ger. You shout. \"HOLD YOUR DOG!\" shouts Lee. \"We haven't got one!\" shouts somebody. \"Hold YOURS!\" Charlee has never been so proud."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    19,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A storehouse full of wool. Lee leans on the door, and it leans back."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    31,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Four floors of hats. Loughlan must never, ever hear about this place."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    7,
+    4
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Two people inside are playing a game with bones. \"HORSE!\" shouts one. \"That's a goat,\" says the other. \"It's a FAST goat.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    16,
+    4
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "It smells of milk and woodsmoke. Somebody is singing a baby to sleep. Lee tiptoes away. Charlee's claws go tik, tik, tik."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    30,
+    4
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A lady opens the door, puts a hot stone in each of Lee's pockets, and shuts it again. Oh, that's NICE."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    38,
+    4
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Nobody's in. There's a note on the door. GONE TO THE MARKET. IF YOU ARE THE GOAT, NO."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    9,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Dried meat and flour, up off the ground where the mice can't get it. A mouse on the step looks very cross about it."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    16,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A voice says, \"Come in, but mind the step!\" You must never tread on a ger's doorstep. Lee steps over it, bumps his head on the top, and decides to come back later."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    28,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody is beating a drum, or a carpet, or a drum with a carpet on it."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    33,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The candle store. No knocking. No smoking. No sneezing."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    43,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Six children in one bed look at Lee. \"We're not asleep,\" says one. \"We ARE,\" say the others."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    8,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 2,
+      "y": 16,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    9,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 2,
+      "y": 16,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    47,
+    20
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 2,
+      "y": 19,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    47,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-frostmoor",
+      "x": 2,
+      "y": 19,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    26,
+    6
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody inside is telling a very long joke. Lee waits for the end. It's about a camel. Nobody laughs. Then everybody does."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    5,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Lee pats the wall. It's felt: thick, squashed-up wool, two or three layers of it. Outside it's freezing. Inside, somebody is sweating and eating noodles."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    5,
+    23
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "It takes about an hour to put up a ger, and about an hour to take it down. The people in this one are having a row about which way round they're going."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    27,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A boy pokes his head out of the door. \"We're all in here,\" he says. \"All what?\" \"All of us.\" There seem to be about nineteen."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    11,
+    30
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody's asleep, and somebody's telling them they're not asleep, they're just resting."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    27,
+    30
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign with a picture of a bear on it. Under it: NOT REALLY. WE JUST LIKE THE QUIET."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    42,
+    29
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The saddle store. Every saddle has its owner's name on. One just says MINE."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    29,
+    12
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Hay to the ceiling. Something in the hay is having a lovely time."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    27,
+    20
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A travelling tinker's tent. Everything in it is hanging up, including the tinker, who is asleep in a hammock."
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    15,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 23,
+      "y": 32,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "at": [
+    0,
+    19
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-ring",
+      "x": 45,
+      "y": 20,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    5,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-sukh",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-sukh",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 5,
+      "y": 11,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    11,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-kitchen",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-kitchen",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 11,
+      "y": 11,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    27,
+    10
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-song",
+      "x": 4,
+      "y": 7,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-song",
+   "at": [
+    4,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 27,
+      "y": 11,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    40,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-hall",
+      "x": 5,
+      "y": 8,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-hall",
+   "at": [
+    5,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 40,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    5,
+    26
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-games",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-games",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 5,
+      "y": 27,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    20,
+    26
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-post",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-post",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 20,
+      "y": 27,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "at": [
+    38,
+    26
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-scarf",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-scarf",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-market",
+      "x": 38,
+      "y": 27,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    13,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-felt",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-felt",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-ring",
+      "x": 13,
+      "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    19,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-elder",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-elder",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-ring",
+      "x": 19,
+      "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    16,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-doctor",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-doctor",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-ring",
+      "x": 16,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    17,
+    30
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-school",
+      "x": 3,
+      "y": 7,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-school",
+   "at": [
+    3,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-ring",
+      "x": 17,
+      "y": 31,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "at": [
+    36,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-frostmoor-eagle",
+      "x": 3,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-frostmoor-eagle",
+   "at": [
+    3,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-fm-ring",
+      "x": 36,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
   }
  ],
  "zones": [
@@ -30245,6 +34873,46 @@
     {
      "say": "",
      "text": "Hay, cut in summer, for the sheep to eat in winter. It still smells of sunshine."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "tile": "campfire",
+   "do": [
+    {
+     "say": "",
+     "text": "The ring fire. It's dried dung, not wood. There aren't many trees on the steppe, but there are a LOT of yaks. It burns lovely and hot. Charlee keeps sniffing it, and looking at the yaks, and looking at it again."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-market",
+   "tile": "campfire",
+   "do": [
+    {
+     "say": "",
+     "text": "A little fire, for warming your hands on. Front, then back. Then Charlee's front, then Charlee's back."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "tile": "hay",
+   "do": [
+    {
+     "say": "",
+     "text": "Hay, saved from the summer. It smells like July."
+    }
+   ]
+  },
+  {
+   "map": "gl-fm-ring",
+   "tile": "fence",
+   "do": [
+    {
+     "say": "",
+     "text": "The pens. The walls keep the wind off the animals. The gates keep the animals out of the soup."
     }
    ]
   }
@@ -47110,6 +51778,178 @@
     ]
    }
   ],
+  "fmBones1": [
+   {
+    "say": "frostmoor-bones",
+    "text": "\"An easy one, to start.\""
+   },
+   {
+    "say": "",
+    "text": "She throws two bones. HORSE, then CAMEL."
+   },
+   {
+    "choose": "\"What was the FIRST one?\"",
+    "options": [
+     {
+      "label": "Camel",
+      "do": [
+       {
+        "say": "frostmoor-bones",
+        "text": "\"Ha! No. Look harder. Again!\""
+       },
+       {
+        "run": "fmBones1"
+       }
+      ]
+     },
+     {
+      "label": "Goat",
+      "do": [
+       {
+        "say": "frostmoor-bones",
+        "text": "\"Ha! No. Look harder. Again!\""
+       },
+       {
+        "run": "fmBones1"
+       }
+      ]
+     },
+     {
+      "label": "Horse",
+      "do": [
+       {
+        "run": "fmBones2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fmBones2": [
+   {
+    "say": "frostmoor-bones",
+    "text": "\"Not bad. Now three.\""
+   },
+   {
+    "say": "",
+    "text": "Click, click, click. GOAT, then SHEEP, then HORSE."
+   },
+   {
+    "choose": "\"What was in the MIDDLE?\"",
+    "options": [
+     {
+      "label": "Horse",
+      "do": [
+       {
+        "say": "frostmoor-bones",
+        "text": "\"Ha! No. Look harder. Again!\""
+       },
+       {
+        "run": "fmBones2"
+       }
+      ]
+     },
+     {
+      "label": "Sheep",
+      "do": [
+       {
+        "run": "fmBones3"
+       }
+      ]
+     },
+     {
+      "label": "Goat",
+      "do": [
+       {
+        "say": "frostmoor-bones",
+        "text": "\"Ha! No. Look harder. Again!\""
+       },
+       {
+        "run": "fmBones2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fmBones3": [
+   {
+    "say": "frostmoor-bones",
+    "text": "\"Hmm! Now a hard one. Watch my hands.\""
+   },
+   {
+    "say": "",
+    "text": "Four bones. CAMEL, GOAT, HORSE, GOAT. Then she sweeps ONE of them into her sleeve. Now there's a camel, a horse and a goat."
+   },
+   {
+    "choose": "\"Which one did I take?\"",
+    "options": [
+     {
+      "label": "Goat",
+      "do": [
+       {
+        "say": "frostmoor-bones",
+        "text": "\"...Well, I'll be jiggered. Thirty years, and I've been beaten by a boy with a dog.\""
+       },
+       {
+        "if": {
+         "flag": "fm.bones"
+        },
+        "then": [
+         {
+          "say": "frostmoor-bones",
+          "text": "\"Best of three hundred?\""
+         }
+        ],
+        "else": [
+         {
+          "say": "frostmoor-bones",
+          "text": "\"Take this one. It's my second-luckiest. It always lands on horse. Nearly.\""
+         },
+         {
+          "set": {
+           "fm.bones": true
+          }
+         },
+         {
+          "add": {
+           "have.gl-anklebone": 1
+          }
+         },
+         {
+          "toast": "Found: Lucky ankle bone"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Sheep",
+      "do": [
+       {
+        "say": "frostmoor-bones",
+        "text": "\"Ha! No. Look harder. Again!\""
+       },
+       {
+        "run": "fmBones3"
+       }
+      ]
+     },
+     {
+      "label": "Camel",
+      "do": [
+       {
+        "say": "frostmoor-bones",
+        "text": "\"Ha! No. Look harder. Again!\""
+       },
+       {
+        "run": "fmBones3"
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "find.tr-compass": [
    {
     "say": "",
@@ -47831,6 +52671,66 @@
       "do": [
        {
         "battle": "gl-wild-eg-steamrift",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.fm-market": [
+   {
+    "say": "",
+    "text": "Something rustles. A fog cat? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-fm-market",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.fm-ring": [
+   {
+    "say": "",
+    "text": "Something rustles. A snow strider? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-fm-ring",
         "win": [],
         "lose": [
          {

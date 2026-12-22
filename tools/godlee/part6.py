@@ -327,7 +327,7 @@ def add(G):
         actor("sm1", SM, 13, 12, "fisher", [say("sunfolk", "The towers catch the wind at the top and send it down into the house. Cool as a cave inside.")], {"stage": SUN}, "A Sunmarcher"),
         actor("sm2", SM, 18, 12, "kid", [say("sunfolk", "Want a carpet? It's magic. No it isn't. It's wool. Want one?")], {"stage": SUN}, "A Sunmarcher"),
         actor("oyun", FM, 16, 8, "oyun", [run("oyun")], {"stage": ["g64", "g65"]}),
-        actor("aslak", FM, 7, 14, "aslak", [say("aslak", "My hounds. All of them. Even old Birch, who's never run off in his life.")], {"stage": ["g64", "g65"]}),
+        actor("aslak", FM, 7, 14, "fm-aslak", [say("aslak", "My hounds. All of them. Even old Birch, who's never run off in his life.")], {"stage": ["g64", "g65"]}),
         actor("kade-fm", FM, 9, 12, "kade", [run("kadeHurt")], {"stage": "g67"}),
         actor("kade-fm2", FM, 16, 13, "kade", [say("kade", "Brr. Is your dog wearing a hat? Can I have a hat?")], {"stage": ["g64", "g65"]}),
         actor("fm1", FM, 21, 12, "fisher", [say("frostfolk", "In winter the reindeer's eyes turn from gold to blue. It helps them see in the long dark.")], {"stage": ["g64", "g65"]}, "A herder"),

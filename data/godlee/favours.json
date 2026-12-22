@@ -876,5 +876,27 @@
    "Take the shawl back to Granny Runa."
   ],
   "city": true
+ },
+ "fmletter": {
+  "name": "Batu, who wants to ride",
+  "where": "The Winter Market",
+  "steps": [
+   "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+   "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
+   "Find the girl on the west side of the Ring Camp, who keeps her door open.",
+   "Run and tell the other Odval! She's at the south gate of the Winter Market."
+  ],
+  "city": true
+ },
+ "fmsong": {
+  "name": "Nomin the fiddle-player",
+  "where": "The Song Ger",
+  "steps": [
+   "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
+   "Take the horsehair to Nomin, in the Song Ger.",
+   "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
+   "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)"
+  ],
+  "city": true
  }
 }

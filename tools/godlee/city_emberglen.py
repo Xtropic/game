@@ -11,14 +11,14 @@ BUNS, BASKET, POTS, COAL = "cloudspire/cut_teastall", "cloudspire/cut_basketstal
 
 FOLK = {k.replace("_", "-"): v for k, v in dict(  # one figure each: nobody here shares a face
     # Ashfell: greys, browns and dark reds
-    eg_gate=dict(of="rc-clem", hue=-40, light=.85), eg_teller=dict(of="rc-kaveh", hue=-15, light=.8), eg_smoke=dict(of="haddock", hue=150, light=.85), eg_cobble=dict(of="rc-pike", hue=180, light=.8, head=.34),
+    eg_gate=dict(of="rc-clem", hue=-40, light=.85), eg_teller=dict(of="rc-kaveh", hue=-15, light=.8), eg_smoke=dict(of="haddock", hue=150, light=.85), eg_cobble=dict(of="rc-pike", hue=180, light=.8, head=.36),
     eg_lava1=dict(of="rc-bramble", hue=-20, h=1.35), eg_lava2=dict(of="rc-beachkid", hue=-40, h=1.25), eg_moss=dict(of="hettymum", hue=-90, light=.85), eg_ledger=dict(of="fisher", hue=-35, light=.8),
     eg_drips=dict(of="rc-beachkid", hue=80, light=.9, h=1.35), eg_tubekid=dict(of="fen", hue=-30, light=.85, h=1.45), eg_shep=dict(of="rc-nell", hue=20), eg_backs=dict(of="doldrum", hue=20, light=.8), eg_chief=dict(of="rc-tam", hue=0, light=.85),
     eg_hallcook=dict(of="rc-hetty", hue=-40, light=.9, h=1.2), eg_wooler=dict(of="rc-sonam", hue=-25, light=.9), eg_smith=dict(of="rc-founder", hue=-15, light=.8), eg_ylva=dict(of="rc-hesketh", hue=-60, light=.85), eg_bunker=dict(of="rc-gale", hue=170, light=.9),
     # Steamrift: blues, greens and yellows
-    eg_una=dict(of="rc-moss", hue=150, hair="d8a048", long=.5, wear=[("wool", "3a86a8")], battle=True), eg_runa=dict(of="rc-lhamo", hue=190, light=1.2), eg_welcome=dict(of="rc-kaveh", hue=180, light=1.1), eg_rift=dict(of="greysailor", hue=-60), eg_bunstall=dict(of="tidewhistler1", hue=0, light=1.05),
-    eg_bunkid=dict(of="rc-mo", hue=60, h=1.1), eg_washer=dict(of="rc-herder", hue=190, hair="8a5a30"), eg_bather=dict(of="rc-tenzin", hue=160), eg_colours=dict(of="rc-peg", hue=60), eg_pipes=dict(of="riveter", hue=-30), eg_steamkid=dict(of="kid", hue=120, head=.42),
-    eg_lostash=dict(of="rc-clem", hue=20, light=.8, wear=[("basket", "b08a50")]), eg_mudder=dict(of="rc-oona", hue=-150), eg_bunner=dict(of="baker", hue=190), eg_bathkeep=dict(of="tidewhistler2", hue=0, light=1.05), eg_duckman=dict(of="fisher", hue=150, hair="5a86a8"), eg_green=dict(of="rc-roya", hue=110),
+    eg_una=dict(of="rc-moss", hue=150, hair="d8a048", long=.3, new=True, bare=True, wear=[("wool", "3a86a8")], battle=True), eg_runa=dict(of="rc-lhamo", hue=190, light=1.2), eg_welcome=dict(of="rc-kaveh", hue=180, light=1.1), eg_rift=dict(of="greysailor", hue=-60), eg_bunstall=dict(of="tidewhistler1", hue=0, light=1.05),
+    eg_bunkid=dict(of="rc-mo", hue=60, h=1.1), eg_washer=dict(of="rc-herder", hue=190, skin=150), eg_bather=dict(of="rc-tenzin", hue=160), eg_colours=dict(of="rc-peg", hue=60), eg_pipes=dict(of="riveter", hue=-30), eg_steamkid=dict(of="kid", hue=60, head=.42),
+    eg_lostash=dict(of="rc-clem", hue=20, light=.8, new=True, bare=True, wear=[("basket", "b08a50")]), eg_mudder=dict(of="rc-oona", hue=-150), eg_bunner=dict(of="baker", hue=190), eg_bathkeep=dict(of="tidewhistler2", hue=0, light=1.05), eg_duckman=dict(of="fisher", hue=150, new=True, bare=True, hair="5a86a8"), eg_green=dict(of="rc-roya", hue=110),
     eg_spout=dict(made="geyser", h=6.5), eg_ram=dict(of="cs-goat", hue=0, light=.7, head=0, h=1.2), eg_chest=dict(of="cs-chest")).items()}
 
 
@@ -119,7 +119,7 @@ def ashfell(C):
     # the long fire, seats and stalls round it
     m.rect(21, 15, 26, 15, "F"); m.covered += [[x, 15] for x in range(21, 27)]; m.flat("made/longfire", 20.7, 15, 6.6); m.prop(COAL + "|hue=-20", 27, 13, 2.1, solid=2); m.prop(POTS + "|hue=-15", 19, 18, 2.1, solid=2); m.prop("made/barrels", 27, 18, 1.8)
     # the sheepfold: a pen with one gate, and a hay heap
-    m.rect(4, 18, 10, 18, "f"); m.rect(10, 19, 10, 22, "f"); m.rect(4, 19, 4, 22, "f"); m.rect(5, 22, 6, 22, "f"); m.rect(8, 22, 9, 22, "f"); m.prop("made/haystack", 5, 19, 1.5, solid=1); m.prop("made/haystack", 9, 20, 1.5, solid=1); [m.prop("made/sheep:" + c, x, y, 1.2, solid=1) for x, y, c in ((8, 19, "f0ece0"), (5, 21, "6a5a4c"), (9, 22 - 1, "f0ece0"))]; m.rect(3, 17, 10, 17, "R")
+    m.rect(4, 18, 10, 18, "f"); m.rect(10, 19, 10, 22, "f"); m.rect(4, 19, 4, 22, "f"); m.rect(5, 22, 6, 22, "f"); m.rect(8, 22, 9, 22, "f"); m.prop("made/haystack", 5, 19, 1.5, solid=1); m.prop("made/haystack", 9, 20, 1.5, solid=1); [m.prop("made/sheep:" + c, x, y, 1.2, solid=1) for x, y, c in ((7, 19, "f0ece0"), (5, 21, "6a5a4c"), (9, 21, "f0ece0"))]; m.rect(3, 17, 10, 17, "R")
     # the smoke yard: fish racks and barrels, with a low wall round it
     m.rect(32, 19, 39, 19, "S"); m.rect(32, 20, 32, 23, "S"); m.prop("made/barrels", 34, 21, 1.8); m.prop("made/crates", 39, 22, 2); m.put(37, 21, "F"); m.hang("made/washing:21", 33, 22, 4.6, 1.8); m.prop("made/barrels", 33, 23, 1.8)
     for x, y in ((20, 13), (28, 17), (8, 16), (15, 9), (20, 25), (43, 30), (31, 15), (15, 26)): m.prop("made/lantern", x, y, 1)
@@ -127,11 +127,11 @@ def ashfell(C):
     m.dots("x", (13, 10)) if m.g[10][13] in ",." else None; m.prop("made/crates", 7, 26, 2) if m.g[26][7] in ",." else None
     m.dots("R", (17, 17), (30, 13), (35, 24), (20, 26))
 
-    C.room("hall", "Ashfell Clan Hall", ["k_kkk_kk", "________", "tt____tt", "tt_cc_tt", "tt_cc_tt", "________", "m______m", "________"])
-    C.room("wool", "The Wool Room", ["yy_yy", "_____", "_t__x", "_____", "k___m", "_____"])
-    C.room("ylva", "Granny Ylva's house", ["k_c_k", "_____", "__t__", "_____", "b___m", "_____"])
-    C.room("forge", "The Ashfell Forge", ["cc_kkk_", "_______", "_ss__x_", "_______", "x____xx", "w______"])
-    C.room("bunk", "The Shepherds' Bunkhouse", ["b_b_b_b", "_______", "_______", "c__t__k", "_______"], rest=True)
+    C.room("hall", "Ashfell Clan Hall", ["k_kkk_kk", "________", "t______t", "t______t", "t______t", "________", "m______m", "________"], tables=["mug", "pie", "lamp"], things=[("made/rug:7a3a34", 1.6, 6, 4.8), ("made/longfire", 2, 3, 4.2, 4)])
+    C.room("wool", "The Wool Room", ["_____", "_____", "_____", "_____", "k___m", "_____"], things=[("made/rug:6a5a4c", .7, 4, 3.6), ("made/wool:d8cdb8", 0, 0, 1.1, 1), ("made/wool:6a5a4c", 1, 0, 1.1, 1), ("made/wool:a8603c", 4, 0, 1.1, 1), ("made/loom", 0, 3, 2.9, 3)])
+    C.room("ylva", "Granny Ylva's house", ["k___k", "_____", "__t__", "_____", "b___m", "_____"], tables=["cog"], things=[("made/rug:7a3a5a", .8, 3, 3.4), ("made/firewood", 2, 0, 1.1, 1)])
+    C.room("forge", "The Ashfell Forge", ["___kkk_", "_______", "_______", "_______", "x____xx", "w______"], things=[("made/stove", 0, 0, 2.8, 3), ("made/workbench", 0, 3, 2.9, 3), ("made/firewood", 6, 0, 1.1, 1)])
+    C.room("bunk", "The Shepherds' Bunkhouse", ["b_b_b_b", "_______", "_______", "___t__k", "_______"], rest=True, tables=["mug"], things=[("made/rug:4a5a6a", 1.6, 2, 3.8), ("made/firewood", 0, 3, 1.1, 1)])
 
     P = C.person
     P("gate", AF, 43, 17, "eg-gate", "Orm, who guards the gate", [sw(C, "gate", ["Welcome to Ashfell! Steamrifts are allowed in now. I've been practising. \"Hello.\" See? Didn't hurt a bit."], ["Halt! Are you a Steamrift?", "L:No, I'm Lee.", "Good. I've got a list of what to do about Steamrifts. I've lost it. It just said FROWN."]),
@@ -144,7 +144,7 @@ def ashfell(C):
     P("lava2", AF, 4, 15, "eg-lava2", "Tinna", ["He says the floor is lava. But it's COLD lava. So I'm allowed to stand on it.", "I've explained this to him. He just jumps about."], warm=True)
     P("moss", AF, 16, 9, "eg-moss", "Solveig, who looks after the moss", [tide(C, "moss", ["Something big has been standing on my moss, up by the lava. Square feet. And grey dust in every footprint. I don't like it."], ["So it was that grey drill, all along! Look at the state of my moss. I've put up a little sign. It says SORRY, MOSS."], ["There's grey dust on the wind again. From the east. I've put a blanket over the moss."], ["Come and see! New moss, right on the edge of the old drill hole. It's as big as your thumbnail. It's not scared of ANYTHING."], "glVent"),
       "Mind the rest of it! It's one of the first things to grow on new lava. But it's slow. One footprint can take years and years to mend.", "*Charlee lifts up all his paws. He can only manage three."])
-    P("ledger", AF, 34, 10, "eg-ledger", "Uncle Thorbjorn", [sw(C, "ledger", ["I went to a Steamrift birthday party on Tuesday. They sang. I had cake. I'm keeping very calm about it."], ["I haven't spoken to my cousin for a month, because he's a Steamrift.", "He lives a long way off. Four minutes' walk.", "...I do miss his soup."])])
+    P("ledger", AF, 31, 11, "eg-ledger", "Uncle Thorbjorn", [sw(C, "ledger", ["I went to a Steamrift birthday party on Tuesday. They sang. I had cake. I'm keeping very calm about it."], ["I haven't spoken to my cousin for a month, because he's a Steamrift.", "He lives a long way off. Four minutes' walk.", "...I do miss his soup."])])
     P("tubekid", AF, 41, 31, "eg-tubekid", "Dag, who knows the tube", ["That's no ordinary cave. It's a lava TUBE. A river of lava went along here once, and its skin went hard, like the top of a custard.", "Then all the runny stuff drained away, and left a tunnel. It goes right under the town!", "Say something. It echoes.", "L:HELLO!", "*HELLO... Hello... hello... woof.", "*Charlee looks behind him."])
     P("shep", AF, 7, 24, "eg-shep", "Thora the shepherd", [now(C, "shep", ["Choo! Sorry. Grey sniffles. I'd take the lot of them up the hill, but I just want to sit down."], ["Biscuit won't come out from behind the hay. He KNOWS. Something's wrong with the ground."]), "Sheep like to follow. Goats like to go first. So I've got one goat, Biscuit, and he's in charge of ninety sheep.", "Where he goes, they all go. Last week he went to the bakery."])
     P("ram", AF, 7, 20, "eg-ram", "Biscuit", ["*Biscuit looks at Lee as if Lee is late.", "*He looks at the sky. He looks at Charlee. He sighs through his nose."], warm=True)
@@ -198,7 +198,7 @@ def steamrift(C):
     for x, y, w in ((29, 14, 3), (35, 14, 3), (39, 14, 3), (31, 18, 3), (35, 18, 3), (41, 18, 2)): pool(m, x, y, w)
     pool(m, 35, 2, 4); pool(m, 6, 8, 3); pool(m, 16, 8, 3, 1); pool(m, 5, 21, 2, 1)
     for x, y, w in ((30, 22, 5), (37, 22, 5)): m.rect(x, y, x + w - 1, y, "f")
-    m.dots("x", (27, 19), (44, 15)); 
+ 
     # bun square: ovens in the ground, stalls and barrels
     for x, y, p in ((5, 18, BUNS + "|hue=190"), (8, 18, BASKET + "|hue=150"), (12, 18, POTS + "|hue=200,flip=1"), (17, 18, BASKET + "|hue=60,flip=1")): m.prop(p, x, y, 2.1, solid=2)
     m.prop("made/vat:8a7a68", 15, 17, 1.8, solid=2); m.prop("made/barrels", 18, 7, 1.8); m.prop("made/crates", 5, 10, 2); 
@@ -210,10 +210,10 @@ def steamrift(C):
     for x, y in ((2, 13), (20, 13), (27, 13), (9, 27), (27, 24), (45, 13), (19, 27), (35, 6), (30, 29)): m.prop("made/lantern", x, y, 1) if m.g[y][x] in ",.:_" else None
     m.dots("T", (12, 8), (19, 10), (30, 7), (14, 21), (9, 21)); m.dots("m", (11, 9), (17, 10), (12, 21), (41, 7)); m.dots("R", (20, 8), (27, 3), (45, 8))
 
-    C.room("runa", "Granny Runa's house", ["m_c_k", "_____", "__t__", "_____", "m___b", "_____"])
-    C.room("buns", "The Bun Cellar", ["cc_ccc_", "_______", "_sss_t_", "_______", "x____xx", "_______"])
-    C.room("baths", "The Steamrift Bath House", ["w_w_w_w_k", "_________", "_www_www_", "_________", "m_______m", "_________"])
-    C.room("hut", "The Geyser Hut", ["kk_k", "____", "_t__", "____"])
+    C.room("runa", "Granny Runa's house", ["m___k", "_____", "__t__", "_____", "m___b", "_____"], tables=["cog"], things=[("made/rug:3a6a90", .8, 3, 3.4), ("made/jars:3a6a7a", 2, 0, 1.0, 1)])
+    C.room("buns", "The Bun Cellar", ["_______", "_______", "_sss_t_", "_______", "x____xx", "_______"], tables=["pie", "jar", "pie"], things=[("made/stove", 0, 0, 2.9, 3), ("made/stove", 3, 0, 2.9, 3), ("made/rug:3a6a90", 1.4, 5, 4)])
+    C.room("baths", "The Steamrift Bath House", ["________k", "_________", "_________", "_________", "m_______m", "_________"], things=[("made/hotspring32", 0, 3, 3.4, 3, 2), ("made/hotspring32", 6, 3, 3.2, 3, 2), ("made/jars:3a6a7a", 0, 0, 1.0, 1), ("made/jars:4a8a8a", 2, 0, 1.0, 1), ("made/rug:3a8a90", 2.4, 5, 4.2)])
+    C.room("hut", "The Geyser Hut", ["kk_k", "____", "_t__", "____"], tables=["book"], things=[("made/rug:3a6a90", .3, 3, 3.4)])
     C.room("green", "The Warm Garden", ["mm_mm_m", "_______", "mm_mm_m", "_______", "x_____w", "_______"])
 
     P = C.person
@@ -294,7 +294,7 @@ def art(A):
     def longfire(im, d, k, _="1"):
         shade(im, (0, 0, 6.6 * k, 1.5 * k), (126, 118, 112), lambda m: m.rounded_rectangle((.05 * k, .12 * k, 6.55 * k, 1.44 * k), int(.3 * k), fill=255)); q = ImageDraw.Draw(im); r = np.random.default_rng(3)
         for i in range(17):
-            for y in (.12, 1.18): x = .12 + i * .375; q.rounded_rectangle((x * k, y * k, (x + .34) * k, (y + .25) * k), 18, fill=tuple(int(v * r.uniform(.8, 1.15)) for v in (134, 126, 118)), outline=INK, width=4)
+            for y in (.12, 1.18): x = .12 + i * .375; q.rounded_rectangle((x * k, y * k, (x + .34) * k, (y + .25) * k), 18, fill=(lambda f: tuple(int(v * f) for v in (134, 126, 118)))(r.uniform(.8, 1.15)), outline=INK, width=4)
         q.rounded_rectangle((.34 * k, .38 * k, 6.26 * k, 1.17 * k), int(.2 * k), fill=(44, 32, 30)); glow = Image.new("RGBA", im.size, (255, 120, 30, 0)); ImageDraw.Draw(glow).rounded_rectangle((.5 * k, .55 * k, 6.1 * k, 1.08 * k), int(.2 * k), fill=(255, 110, 24, 210)); im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(k * .1))); q = ImageDraw.Draw(im)
         for i in range(8): x = .5 + i * .7; q.line((x * k, 1.04 * k, (x + .62) * k, .82 * k), fill=(70, 42, 28), width=int(.13 * k)); q.line((x * k, .8 * k, (x + .6) * k, 1.02 * k), fill=(92, 58, 36), width=int(.11 * k))
         for i in range(20):
@@ -332,7 +332,7 @@ def art(A):
     def geyser(im, d, k, _="1"):  # Old Grumbler, going off
         r = np.random.default_rng(12); lay = Image.new("RGBA", im.size, (236, 246, 250, 0)); q = ImageDraw.Draw(lay)
         for i in range(260): t = r.uniform(0, 1) ** .8; y, s = 6.3 - t * 5.4, .16 + t * .95; x = 2 + r.normal(0, .42) * s; z = r.uniform(.12, .34) * (.6 + t * 1.1); v = int(r.uniform(214, 255)); q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(v, min(255, v + 6), 255, 120))
-        im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .05))); q = ImageDraw.Draw(im); q.polygon([(1.82 * k, 6.4 * k), (1.9 * k, 1.9 * k), (2.0 * k, 1.1 * k), (2.12 * k, 1.9 * k), (2.2 * k, 6.4 * k)], fill=(255, 255, 255, 210))
+        im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .05))); core = Image.new('RGBA', im.size, (255, 255, 255, 0)); ImageDraw.Draw(core).polygon([(1.78 * k, 6.4 * k), (1.8 * k, 2.2 * k), (2.0 * k, .9 * k), (2.2 * k, 2.2 * k), (2.22 * k, 6.4 * k)], fill=(255, 255, 255, 235)); im.alpha_composite(core.filter(ImageFilter.GaussianBlur(k * .1))); q = ImageDraw.Draw(im)
         for i in range(90): a = r.uniform(-1.2, 1.2); t = r.uniform(.2, 1); x, y, z = 2 + a * t * 1.5, 1.2 + abs(a) * t * 2.4 + r.uniform(0, 1.6), r.uniform(.03, .08); q.ellipse(((x - z) * k, (y - z * 1.5) * k, (x + z) * k, (y + z * 1.5) * k), fill=(190, 226, 240, 235))
 
 

@@ -61,5 +61,17 @@
  "gl-in-emberglen-buns": "ember",
  "gl-in-emberglen-baths": "ember",
  "gl-in-emberglen-hut": "ember",
- "gl-in-emberglen-green": "ember"
+ "gl-in-emberglen-green": "ember",
+ "gl-in-frostmoor-sukh": "frost",
+ "gl-in-frostmoor-kitchen": "frost",
+ "gl-in-frostmoor-song": "frost",
+ "gl-in-frostmoor-hall": "frost",
+ "gl-in-frostmoor-games": "frost",
+ "gl-in-frostmoor-post": "frost",
+ "gl-in-frostmoor-scarf": "frost",
+ "gl-in-frostmoor-felt": "frost",
+ "gl-in-frostmoor-elder": "frost",
+ "gl-in-frostmoor-doctor": "frost",
+ "gl-in-frostmoor-school": "frost",
+ "gl-in-frostmoor-eagle": "frost"
 }

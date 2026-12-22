@@ -34,17 +34,14 @@
  ],
  "quests": [
   {
-   "id": "fmswap",
-   "name": "The very long swap",
+   "id": "fmletter",
+   "name": "The letter that never got there",
    "giver": "frostmoor-batu",
    "steps": [
-    "Ask Tsend about the bell. He's on the frozen river, by the pots.",
-    "Ask Mönkh the felt-maker for boots. (The Ring Camp, the blue-banded ger at the top left.)",
-    "Ask Tulga at the pens for a basket of dried yak dung. Yes, really.",
-    "Ask Auntie Khulan for six dumplings. (The Dumpling Pot, at the Winter Market.)",
-    "Take the dumplings to Tulga, at the pens.",
-    "Take the basket to Mönkh the felt-maker.",
-    "Take the boots to Tsend, on the ice."
+    "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+    "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
+    "Find the girl on the west side of the Ring Camp, who keeps her door open.",
+    "Run and tell the other Odval! She's at the south gate of the Winter Market."
    ]
   },
   {
@@ -55,7 +52,7 @@
     "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
     "Take the horsehair to Nomin, in the Song Ger.",
     "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
-    "Go to the yak and her calf, in the pens."
+    "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)"
    ]
   }
  ],
@@ -72,7 +69,9 @@
   "found.frostmoor.maze",
   "found.frostmoor.rock",
   "found.frostmoor.behindbig",
-  "found.frostmoor.westend"
+  "found.frostmoor.saddles",
+  "found.frostmoor.westend",
+  "fm.goat.done"
  ],
  "people": [
   "frostmoor-gate",
@@ -116,10 +115,19 @@
   "frostmoor-dulmaa",
   "frostmoor-teacher",
   "frostmoor-pupil",
+  "frostmoor-yak1",
+  "frostmoor-yak2",
+  "frostmoor-yak3",
+  "frostmoor-yak4",
   "frostmoor-hush1",
   "frostmoor-hush2",
+  "frostmoor-odval2",
   "frostmoor-yakmum",
-  "frostmoor-yakcalf"
+  "frostmoor-yakcalf",
+  "frostmoor-dulmaa2",
+  "frostmoor-loose1",
+  "frostmoor-loose2",
+  "frostmoor-loose3"
  ],
  "from": [
   "gl-frostmoor"
