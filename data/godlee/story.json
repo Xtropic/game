@@ -207,7 +207,15 @@
   "cloudspire-master": "Harbour-mistress Dechen",
   "cloudspire-tinker": "Granny Wangmo the tinker",
   "cloudspire-cheese": "Chogyal the cheese-keeper",
+  "q-csthief-1run0-find": "The thief",
+  "q-csthief-1run1-find": "The thief",
+  "q-csthief-1run2-find": "The thief",
+  "q-csthief-1run3-find": "The thief",
+  "q-csthief-1run4-find": "The thief",
+  "q-csthief-1run5-find": "The thief",
   "q-csthief-1-find": "The thief",
+  "q-csthief-2run0-find": "The thief",
+  "q-csthief-2run1-find": "The thief",
   "q-csthief-2-find": "The thief",
   "q-csthief-3-find": "The thief",
   "tsering": "Tsering",
@@ -15574,15 +15582,226 @@
    "name": "Something glinting"
   },
   {
-   "id": "q-csthief-1-find",
+   "id": "q-csthief-1run0-find",
    "map": "gl-cs-market",
    "x": 9,
    "y": 14,
    "look": "cs-thief",
    "talk": [
     {
+     "set": {
+      "quest.csthief.1.run1": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "It's seen Lee! It's off along the stalls!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1"
+    ],
+    "not": [
+     "quest.csthief.1.run1",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief"
+  },
+  {
+   "id": "q-csthief-1run1-find",
+   "map": "gl-cs-market",
+   "x": 17,
+   "y": 14,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run2": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Round the fountain!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run1"
+    ],
+    "not": [
+     "quest.csthief.1.run2",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    9,
+    14
+   ]
+  },
+  {
+   "id": "q-csthief-1run2-find",
+   "map": "gl-cs-market",
+   "x": 26,
+   "y": 16,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run3": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Under the bunting!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run2"
+    ],
+    "not": [
+     "quest.csthief.1.run3",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    17,
+    14
+   ]
+  },
+  {
+   "id": "q-csthief-1run3-find",
+   "map": "gl-cs-market",
+   "x": 33,
+   "y": 17,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run4": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Down the steps!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run3"
+    ],
+    "not": [
+     "quest.csthief.1.run4",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    26,
+    16
+   ]
+  },
+  {
+   "id": "q-csthief-1run4-find",
+   "map": "gl-cs-market",
+   "x": 36,
+   "y": 24,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run5": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Along the bottom street!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run4"
+    ],
+    "not": [
+     "quest.csthief.1.run5",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    33,
+    17
+   ]
+  },
+  {
+   "id": "q-csthief-1run5-find",
+   "map": "gl-cs-market",
+   "x": 29,
+   "y": 24,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run6": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "It's slowing down..."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run5"
+    ],
+    "not": [
+     "quest.csthief.1.run6",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    36,
+    24
+   ]
+  },
+  {
+   "id": "q-csthief-1-find",
+   "map": "gl-cs-market",
+   "x": 20,
+   "y": 26,
+   "look": "cs-thief",
+   "talk": [
+    {
      "say": "",
-     "text": "A treeloper is sitting by the stalls, wearing the hat, eating somebody's apricot. It looks at Lee. It looks at Charlee."
+     "text": "The treeloper stops to get its breath back. It is wearing the hat. It looks at Lee. It looks at Charlee."
     },
     {
      "say": "ash",
@@ -15603,14 +15822,86 @@
    ],
    "when": {
     "flag": [
-     "quest.csthief.1"
+     "quest.csthief.1",
+     "quest.csthief.1.run6"
     ],
     "not": [
      "quest.csthief.2",
      "recruited.csthief"
     ]
    },
+   "name": "The thief",
+   "from": [
+    29,
+    24
+   ]
+  },
+  {
+   "id": "q-csthief-2run0-find",
+   "map": "gl-cs-weavers",
+   "x": 25,
+   "y": 9,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.2.run1": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "There! Down the alley!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.2"
+    ],
+    "not": [
+     "quest.csthief.2.run1",
+     "quest.csthief.3",
+     "recruited.csthief"
+    ]
+   },
    "name": "The thief"
+  },
+  {
+   "id": "q-csthief-2run1-find",
+   "map": "gl-cs-weavers",
+   "x": 22,
+   "y": 14,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.2.run2": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Round the corner!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.2",
+     "quest.csthief.2.run1"
+    ],
+    "not": [
+     "quest.csthief.2.run2",
+     "quest.csthief.3",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    25,
+    9
+   ]
   },
   {
    "id": "q-csthief-2-find",
@@ -15674,14 +15965,19 @@
    ],
    "when": {
     "flag": [
-     "quest.csthief.2"
+     "quest.csthief.2",
+     "quest.csthief.2.run2"
     ],
     "not": [
      "quest.csthief.3",
      "recruited.csthief"
     ]
    },
-   "name": "The thief"
+   "name": "The thief",
+   "from": [
+    22,
+    14
+   ]
   },
   {
    "id": "q-csthief-3-find",
@@ -17555,7 +17851,7 @@
   {
    "id": "wild-cs-market",
    "map": "gl-cs-market",
-   "x": 33,
+   "x": 38,
    "y": 25,
    "look": "glint",
    "talk": [
@@ -17571,7 +17867,7 @@
   {
    "id": "wild-cs-weavers",
    "map": "gl-cs-weavers",
-   "x": 22,
+   "x": 21,
    "y": 8,
    "look": "glint",
    "talk": [
@@ -27545,6 +27841,268 @@
    "do": [
     {
      "run": "umbraxLast"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    7,
+    12,
+    11,
+    16
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1"
+    ],
+    "not": [
+     "quest.csthief.1.run1",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run1": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "It's seen Lee! It's off along the stalls!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    15,
+    12,
+    19,
+    16
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run1"
+    ],
+    "not": [
+     "quest.csthief.1.run2",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run2": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Round the fountain!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    24,
+    14,
+    28,
+    18
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run2"
+    ],
+    "not": [
+     "quest.csthief.1.run3",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run3": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Under the bunting!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    31,
+    15,
+    35,
+    19
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run3"
+    ],
+    "not": [
+     "quest.csthief.1.run4",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run4": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Down the steps!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    34,
+    22,
+    38,
+    26
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run4"
+    ],
+    "not": [
+     "quest.csthief.1.run5",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run5": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Along the bottom street!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    27,
+    22,
+    31,
+    26
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run5"
+    ],
+    "not": [
+     "quest.csthief.1.run6",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run6": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "It's slowing down..."
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-weavers",
+   "area": [
+    23,
+    7,
+    27,
+    11
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.2"
+    ],
+    "not": [
+     "quest.csthief.2.run1",
+     "quest.csthief.3",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.2.run1": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "There! Down the alley!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-weavers",
+   "area": [
+    20,
+    12,
+    24,
+    16
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.2",
+     "quest.csthief.2.run1"
+    ],
+    "not": [
+     "quest.csthief.2.run2",
+     "quest.csthief.3",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.2.run2": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Round the corner!"
     }
    ]
   },
