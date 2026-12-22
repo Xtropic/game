@@ -89,7 +89,8 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     near = lambda m: np.asarray(Image.fromarray((ndi.distance_transform_edt(m[::4, ::4]) * 4 / PX).astype(np.float32)).resize((W, H), Image.BILINEAR))
     if art.get("wet"):
         w = cover(art["wet"]); m = np.clip(w * 5, 0, 1)[..., None]; deep = np.clip(near(w > 0) / 2.5, 0, 1)[..., None]
-        bed = np.array(art.get("bed", (96, 104, 92)), np.float32) * (1 - .30 * deep) * (1 + .05 * grain[..., None] + .05 * big[..., None]); q = np.sin(X * .8 + Y * 5.4 + 1.3 * np.sin(X * .9 + big)) ; bed = bed * (1 + .07 * q[..., None])
+        ev = art.get("bedrough", 1)  # less than 1: a smoother, evener floor
+        bed = np.array(art.get("bed", (96, 104, 92)), np.float32) * (1 - .30 * deep * ev) * (1 + ev * (.05 * grain[..., None] + .05 * big[..., None])); q = np.sin(X * .8 + Y * 5.4 + 1.3 * np.sin(X * .9 + big)) ; bed = bed * (1 + .07 * ev * q[..., None])
         a = a * (1 - m * .82) + bed * m * .82; a *= 1 - .28 * np.exp(-(w / .05) ** 2)[..., None] * (w > -.2)[..., None]
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(lay)  # what the tide leaves behind: a few puddles, and ripples in the mud
         for x0, y0, x1, y1 in art["wet"]:

@@ -163,7 +163,7 @@ export class ExploreScene implements Scene, StoryHost {
   private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; soft: boolean; who: string; clack: number; jump?: [number, number]; turn?: boolean; done: () => void } | null = null;
   /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   /** How far the picture is tipped over just now (a map that leans). */
-  private tilt = 0; private tiltV = 0; private tiltTo = 0; private tiltMap = "";
+  private tilt = 0; private tiltV = 0; private tiltTo = 0; private tiltMap = ""; private tiltAt = 0;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** After each slide on the ice, a breath before the next; which way the last one went; and when he last bumped. */
   private iceRest = 0; private iceAcross = false; private iceBump = 0;
@@ -1926,7 +1926,8 @@ export class ExploreScene implements Scene, StoryHost {
     const leans = this.map.file.leans; // aboard a ship that leans, the picture tips with her, about the middle of the screen (and a touch bigger, so no corner shows)
     if (leans || this.tilt) {
       const to = leans ? (Number(this.flags[leans] ?? 0) - 1) * 0.04 : 0; if (this.tiltMap !== this.map.file.id) { this.tiltMap = this.map.file.id; this.tilt = this.tiltTo = to; this.tiltV = 0; } if (to !== this.tiltTo) { this.tiltTo = to; this.jolt = 0.5; }
-      if (!leans) this.tilt = this.tiltV = 0; else for (let left = Math.min(t - this.airAt, 0.25); left > 0; left -= 1 / 60) { this.tiltV += ((to - this.tilt) * 30 - this.tiltV * 5.5) / 60; this.tilt += this.tiltV / 60; } // over she goes, a little too far, and settles
+      if (!leans) this.tilt = this.tiltV = 0; else for (let left = Math.min(t - this.tiltAt, 0.25); left > 0; left -= 1 / 60) { this.tiltV += ((to - this.tilt) * 30 - this.tiltV * 5.5) / 60; this.tilt += this.tiltV / 60; } // over she goes, a little too far, and settles
+      this.tiltAt = t;
       const r = this.tilt, k = 1 + Math.abs(r) * 1.9, mx = this.game.width / 2, my = this.game.height / 2, dx = (this.world.x - mx) * k, dy = (this.world.y - my) * k;
       this.world.rotation = r; this.world.scale.set(this.zoom * k); this.world.position.set(mx + dx * Math.cos(r) - dy * Math.sin(r), my + dx * Math.sin(r) + dy * Math.cos(r));
     }
