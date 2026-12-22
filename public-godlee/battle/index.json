@@ -168,7 +168,8 @@
  "gl-tide-newt": {
   "file": "gl-tide-newt.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "gl-sootwing": {
   "file": "gl-sootwing.webp",
