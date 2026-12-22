@@ -94,7 +94,7 @@ def harvest():
             for x in range(tw):
                 if L.get(rows[y][x], "") in SOLID: block[max(0, y - 2):y + 3, max(0, x - 2):x + 3] = True
         if e.get("fronts"):
-            for f in e["fronts"] if isinstance(e["fronts"], list) else json.load(open(f"{OUT}/{e['dir']}{e['fronts']}")):
+            for f in e["fronts"] if isinstance(e["fronts"], list) else json.load(open(f"{OUT}/{e['dir']}{e['fronts']}")):  # the list itself, or the file it is in
                 block[max(0, int(f["y"]) - 1):int(f["base"]) + 2, max(0, int(f["x"]) - 1):min(tw, int(f["x"]) + 6)] = True
         for y in range(1, th - 1):
             for x in range(1, tw - 1):

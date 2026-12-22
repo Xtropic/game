@@ -83626,7 +83626,7 @@
    "id": "morning-note",
    "map": "gl-garden",
    "x": 13,
-   "y": 16,
+   "y": 15,
    "look": "mm-post",
    "talk": [
     {
@@ -83708,63 +83708,85 @@
      },
      "then": [
       {
-       "say": "morning-mahin",
-       "text": "\"Look along the road. There. You can see the light from the first well to the last hill.\""
-      },
-      {
-       "say": "morning-mahin",
-       "text": "\"Four caravans came in last night. Nobody was lost. Nobody was even cross.\""
-      },
-      {
        "if": {
-        "stage": [
-         "g108",
-         "g109",
-         "g110"
-        ]
+        "not": "morning.bells"
        },
        "then": [
         {
          "say": "morning-mahin",
-         "text": "\"Not one grey sail this month. I keep looking, out of habit. It's a lovely habit to be losing.\""
+         "text": "\"Listen. That's Azar, I think, ringing with both hands. They can see us. They can see where they ARE.\""
+        },
+        {
+         "say": "morning-mahin",
+         "text": "\"Sit down a minute. The tea's still hot. I've waited all my life to say that and have it be true.\""
+        },
+        {
+         "set": {
+          "morning.bells": true
+         }
         }
        ],
        "else": [
         {
+         "say": "morning-mahin",
+         "text": "\"Look along the road. There. You can see the light from the first well to the last hill.\""
+        },
+        {
+         "say": "morning-mahin",
+         "text": "\"Four caravans have come in by it already. Nobody was lost. Nobody was even cross.\""
+        },
+        {
          "if": {
           "stage": [
-           "g64",
-           "g65",
-           "g67",
-           "g69",
-           "g70",
-           "g72",
-           "g79",
-           "g80",
-           "g81",
-           "g82",
-           "g83",
-           "g85",
-           "g89",
-           "g90",
-           "g91",
-           "g93",
-           "g95",
-           "g99",
-           "g100",
-           "g103"
+           "g108",
+           "g109",
+           "g110"
           ]
          },
          "then": [
           {
            "say": "morning-mahin",
-           "text": "\"The grey ships go round us now. A wide way round. I think they don't care for mirrors. Perhaps they don't like what they see.\""
+           "text": "\"Not one grey sail this month. I keep looking, out of habit. It's a lovely habit to be losing.\""
           }
          ],
          "else": [
           {
-           "say": "morning-mahin",
-           "text": "\"There were grey ships over the dunes at dawn. They turned aside when the light touched them. I noticed that.\""
+           "if": {
+            "stage": [
+             "g64",
+             "g65",
+             "g67",
+             "g69",
+             "g70",
+             "g72",
+             "g79",
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g85",
+             "g89",
+             "g90",
+             "g91",
+             "g93",
+             "g95",
+             "g99",
+             "g100",
+             "g103"
+            ]
+           },
+           "then": [
+            {
+             "say": "morning-mahin",
+             "text": "\"The grey ships go round us now. A wide way round. I think they don't care for mirrors. Perhaps they don't like what they see.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "morning-mahin",
+             "text": "\"There were grey ships over the dunes at dawn. They turned aside when the light touched them. I noticed that.\""
+            }
+           ]
           }
          ]
         }
@@ -84227,10 +84249,16 @@
       {
        "say": "rhea",
        "text": "\"It's been in this spot every day for eight hundred years. It knew the way.\""
+      },
+      {
+       "run": "light.morning.o"
       }
      ]
     }
-   ]
+   ],
+   "when": {
+    "not": "set.morning-cart"
+   }
   },
   {
    "id": "morning-tap",
@@ -85280,7 +85308,7 @@
         },
         {
          "say": "",
-         "text": "She laughs. Then she stops, and looks at the ladder for a moment."
+         "text": "She laughs. Then she stops, and looks at the ladder propped against the wall."
         },
         {
          "say": "morning-parvaneh",
@@ -85406,7 +85434,11 @@
      "else": [
       {
        "say": "",
-       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+       "text": "A sun cut in the stone. There's another just like it across the hall, and a line of tiles joins the two."
+      },
+      {
+       "say": "rhea",
+       "text": "\"So they work as a pair. Both alight, or nothing.\""
       }
      ]
     }
@@ -85438,7 +85470,11 @@
      "else": [
       {
        "say": "",
-       "text": "A sun cut in the stone, with a dull glass middle. It's waiting for some light."
+       "text": "A sun cut in the stone. There's another just like it across the hall, and a line of tiles joins the two."
+      },
+      {
+       "say": "rhea",
+       "text": "\"So they work as a pair. Both alight, or nothing.\""
       }
      ]
     }
@@ -86168,6 +86204,7 @@
     }
    ],
    "when": {
+    "flag": "morning.met",
     "not": "morning.d.back"
    },
    "name": "A bird too bright to look at"
@@ -86503,7 +86540,7 @@
        "do": [
         {
          "say": "",
-         "text": "\"The kitten climbs up Lee's leg, over his belt, and into his pocket, and turns round until it fits.\""
+         "text": "The kitten climbs up Lee's leg, over his belt, and into his pocket, and turns round until it fits."
         },
         {
          "kith": {
@@ -86696,34 +86733,44 @@
    "look": "mm-lift",
    "talk": [
     {
-     "choose": "Ride the water-lift down to the Hall of Mornings?",
-     "options": [
+     "if": {
+      "flag": "morning.done"
+     },
+     "then": [
       {
-       "label": "Going down!",
-       "do": [
+       "choose": "Ride the water-lift down to the Hall of Mornings?",
+       "options": [
         {
-         "fade": "Down they go, past a hundred windows."
+         "label": "Going down!",
+         "do": [
+          {
+           "fade": "Down they go, past a hundred windows."
+          },
+          {
+           "goto": {
+            "map": "gl-mm-dawn",
+            "x": 25,
+            "y": 36,
+            "facing": "down"
+           }
+          }
+         ]
         },
         {
-         "goto": {
-          "map": "gl-mm-dawn",
-          "x": 25,
-          "y": 36,
-          "facing": "down"
-         }
+         "label": "Not now",
+         "do": []
         }
        ]
-      },
+      }
+     ],
+     "else": [
       {
-       "label": "Not now",
-       "do": []
+       "say": "",
+       "text": "A cage on a rope, going down into the dark. A sign: OUT OF ORDER. BURIED. SORRY. M."
       }
      ]
     }
    ],
-   "when": {
-    "flag": "morning.done"
-   },
    "name": "The water-lift"
   },
   {
@@ -120435,7 +120482,7 @@
     },
     {
      "say": "",
-     "text": "Something comes whirring round the corner. It's a silver beetle, going flat out. There's a cat on it. The cat is steering by the ears. Beetles haven't got ears."
+     "text": "Something comes whirring round the corner. It's a silver beetle, going flat out. There's a cat on it. The cat is steering by the ears. THIS beetle hasn't got ears."
     },
     {
      "if": {
@@ -120632,15 +120679,52 @@
      "look": {
       "x": 25,
       "y": 16,
-      "secs": 3.2
+      "secs": 1.4,
+      "stay": true
      }
     },
     {
      "say": "",
-     "text": "A breath of wind. They stir. They rise. They turn over in the air, tinkling, and find their places, one by one. A wing. A crest. A long, long tail."
+     "text": "A breath of wind. They stir."
+    },
+    {
+     "set": {
+      "morning.stir": true
+     }
     },
     {
      "sfx": "ding"
+    },
+    {
+     "look": {
+      "x": 25,
+      "y": 16,
+      "secs": 0.9,
+      "stay": true
+     }
+    },
+    {
+     "say": "",
+     "text": "They rise. They turn over in the air, tinkling, and find their places, one by one. A wing. A crest. A long, long tail."
+    },
+    {
+     "mood": "triumph"
+    },
+    {
+     "set": {
+      "morning.met": true
+     }
+    },
+    {
+     "sfx": "ding"
+    },
+    {
+     "look": {
+      "x": 25,
+      "y": 16,
+      "secs": 1.6,
+      "stay": true
+     }
     },
     {
      "say": "rhea",
@@ -120653,11 +120737,6 @@
     {
      "say": "morning-hodhod",
      "text": "\"That's the Simurgh. The oldest, wisest bird there ever was. She's in all the stories. She tests whoever wakes the hall.\""
-    },
-    {
-     "set": {
-      "morning.met": true
-     }
     },
     {
      "mood": ""
@@ -145246,11 +145325,11 @@
    {
     "if": {
      "flag": [
-      "morning.m.a",
       "morning.m.c",
       "morning.m.s"
      ],
      "not": [
+      "morning.m.a",
       "morning.m.e",
       "morning.m.d",
       "morning.m.twins"
@@ -145267,7 +145346,7 @@
      },
      {
       "set": {
-       "morning.m.a": true,
+       "morning.m.a": false,
        "morning.m.c": true,
        "morning.m.s": true,
        "morning.m.n": false,
@@ -145312,6 +145391,7 @@
    {
     "if": {
      "flag": [
+      "morning.met",
       "morning.d.one",
       "morning.hush",
       "morning.d.three"
@@ -145351,16 +145431,17 @@
     "look": {
      "x": 26,
      "y": 16,
-     "secs": 1.5
+     "secs": 1.5,
+     "stay": true
     }
    },
    {
     "say": "",
-    "text": "Down, along, up, and back: her own light goes all the way round the hall and falls on her own feathers."
+    "text": "Down, along, up, and back: her own light has gone all the way round the hall, and come home to her own feathers."
    },
    {
     "say": "",
-    "text": "She goes still. The blaze sinks, and sinks, until you can look straight at her. Every feather is a sliver of mirror. In every sliver there's a tiny Lee."
+    "text": "And the blaze has gone, as a lamp does when the morning comes. Now you can look straight at her. Every feather is a sliver of mirror. In every sliver there's a tiny Lee."
    },
    {
     "say": "rhea",
