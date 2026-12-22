@@ -12,7 +12,7 @@ Nothing here says why the valley's spring is fading (the story tells that at g54
 mats of tiny living things; geysers; basalt columns; obsidian; striped rhyolite hills (as at Landmannalaugar in Iceland); glaciers on
 volcanoes; Heimaey, 1973, where people cooled lava with sea water and saved their harbour."""
 import math, random
-import critters
+import critters, lore
 
 ST, TH, OR, FR, GL, HE, BB = "gl-uk-stair", "gl-uk-throat", "gl-uk-organ", "gl-uk-frost", "gl-uk-glass", "gl-uk-heart", "gl-blacksand"
 FOLK = {"uk-ketil": dict(of="rc-bjarki", hue=165, h=1.42), "uk-hrefna": dict(of="rc-hesketh", hue=150, battle=True),
@@ -240,6 +240,7 @@ def build(A):
     ketil(GL, 11, 8, says(K, ("lamps", ["Three flags! They pull a wire, and it rings a little bell in the hut. Gran'll know somebody's coming!", "She'll be pretending she isn't pleased."]),
         ["Three watchers' flags, on three hills. All three have to be up before the grille opens. Any order you like.", "I made tea with a sprig of something. I think it's tea. It's gone the same colour as the hills."]))
     over(m, (13, 31, 16, 34), "s5", "Down to the very heart of it.")
+    lore.KINDS.update({"ember-gloamer": "A big orange moth of the warm hills above Emberglen. It suns itself on hot rock all day, and falls in love with anything shiny.", "candle-hearthling": "The smallest cinder pup there is, soft as wax, with one little flame on the end of its tail. When it's happy, the flame stands up straight."})
     critters.KINDS["ember-gloamer"] = critters.K("ember-gloamer", "gloamer", "Ember moth", "#ffa03c", "proud"); critters.KINDS["candle-hearthling"] = critters.K("candle-hearthling", "hearthling", "Candle pup", "#ffc070", "gentle"); A.wild(GL, "fire", 11, ["ember-gloamer", "candle-hearthling"], "gl-spar", at=(38, 23))
     go = lambda f, t, at=None: A.aim(m, f, t, at); lit = lambda i: F(f"lamps.{i}")
     go({"not": [F("lamps"), lit(0)]}, "Raise the three watchers' flags. The first is along to the right.", (27, 6)); go({"not": [F("lamps"), lit(1)]}, "Find the next flagpole: right to the end, and down.", (42, 25)); go({"not": F("lamps")}, "One more flag: all the way left, then up.", (15, 13)); go({"not": F("done")}, "The grille is up. In you go, to the Kettle's Heart.", (14, 33))

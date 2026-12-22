@@ -12,7 +12,7 @@ The mirrors, beams and locks are advbeams.py. Finished puzzles stay finished (th
 Sunmarch's well is a different water: nothing here mends or explains it (the story does, at g61 to g62).
 True things: domed halls, wind towers, four-part gardens, star-and-cross tiles, coloured sash windows and mirror work are all really
 Persian; so is the Simurgh, and the poet Attar's story of the thirty birds; Ibn al-Haytham; al-Farisi and the rainbow."""
-import advbeams, critters
+import advbeams, critters, lore
 
 RF, CO, PO, WI, MI, DA, GD = "gl-mm-roofs", "gl-mm-oranges", "gl-mm-pools", "gl-mm-windows", "gl-mm-mirrors", "gl-mm-dawn", "gl-garden"
 FOLK = {"mm-mahin": dict(of="rc-nasrin", hue=170), "mm-parvaneh": dict(of="rc-shirin", hue=150, battle=True), "mm-gardener": dict(of="rc-roya", hue=95), "mm-digger": dict(of="rc-kaveh", hue=-25, light=1.1),
@@ -214,6 +214,7 @@ def build(A):
     go = lambda f, t, at=None: A.aim(m, f, t, at)
     go({"flag": F("dawn"), "not": F("done")}, "Talk to the Simurgh.", (25, 19)); go({"flag": "morning.d.back", "not": F("dawn")}, "You can look at her now. Go and meet the Simurgh.", (25, 18)); go({"not": "morning.d.one"}, "Turn her own light round and send it back. Start with the mirror below her.", (25, 27)); go({"not": quiet}, "The fountain is breaking up the beam. Turn its tap.", (32, 30)); go({"not": "morning.d.two"}, "Turn the right-hand mirror, to send the light up.", (40, 27)); go({"not": F("done")}, "Last mirror: send the light back to her.", (40, 15))
     G["actors"].append(G["actor"]("morning-lift-top", RF, 8, 18, "mm-lift", [choose("Ride the water-lift down to the Hall of Mornings?", opt("Going down!", [fade("Down they go, past a hundred windows."), goto(DA, 25, 36, "down")]), opt("Not now", []))], {"flag": F("done")}, "The water-lift"))
+    lore.KINDS.update({"lantern-cat": "A desert thornpup with enormous ears. It rolls in mirror dust until it sparkles, and then spends all day chasing the spots of light that come off its own back.", "coin-delver": "A click beetle with a back like a silver tray. It polishes itself on smooth tiles for hours, and can't bear fingerprints."})
     critters.KINDS["lantern-cat"] = critters.K("lantern-cat", "reedcat", "Glint cat", "#f4dca8", "curious"); critters.OWN["lantern-cat"] = "mm-glintcat"; critters.KINDS["coin-delver"] = critters.K("coin-delver", "delver", "Mirrorback", "#b8e4ea", "proud"); critters.OWN["coin-delver"] = "mm-mirrorback"; A.wild(CO, "sand", 13, ["lantern-cat", "coin-delver"], "gl-spar6", at=(19, 29))
     A.quests.append(dict(id="morning", name="A Thousand and One Mornings", giver=M, steps=["Turn the mirrors on the Rooftops, over the dunes east of the Garden of Four Streams.", "Send the beam round the Court of Oranges.", "Light both suns by the Still Pools.", "Match the colours in the Hall of Windows.", "Light two suns at once in the Mirror Hall.", "Meet the Simurgh in the Hall of Mornings."])); A.where = {"morning": ("Mahin", RF)}
     pick = {RF: ("%", {}), CO: (":", {}), PO: (":", {}), WI: (":", {}), MI: (":", {}), DA: (":", {})}
