@@ -7,6 +7,7 @@
     B.glass("pane", x, y, ["red", "blue"])          coloured glass in a frame: the button changes the pane
     B.prism(x, y, "/")                              splits a beam: one half goes straight on, the other turns
     B.block(x, y, ("mm.fountain", True))            in the way while that flag is so
+    B.stop(x, y)                                    always in the way
     B.lock("door", x, y, then=[...], colour=None)   a sun-lock: lit once, it stays open for good (flag mm.a.door)
     B.both("gate", ["left", "right"], then=[...])   the locks named (then=None) must be lit at the same moment
     B.finish(done="mm.a.door", leave={"one": True})     works out where the light can go for every way the mirrors can stand. When `done`
@@ -38,6 +39,7 @@ class Light:
     def glass(B, id, x, y, colours, name="A pane of coloured glass", pic="made/glasspane", say="The {} pane clicks into place."): B.at[(x, y)] = ("glass", B.f(id), colours, (id, name, say)); B._stand(x, y); [B.m.items.append(dict(pic=f"{pic}:{c}", x=x - .2, y=y, w=1.4, dy=.1, when={"eq": {B.f(id): i}} if i else {"not": B.f(id)})) for i, c in enumerate(colours)]
     def prism(B, x, y, kind, pic="made/prism"): B.at[(x, y)] = ("prism", kind); B.m.prop(pic, x - .1, y, 1.2, solid=0, dy=.1); B._stand(x, y)
     def block(B, x, y, when): B.at[(x, y)] = ("block", when)
+    def stop(B, x, y): B.at[(x, y)] = ("stop",)
     def lock(B, id, x, y, then=None, colour=None, pic="made/sunlock", name="A sun-lock", said=None, w=1.4):
         B.at[(x, y)] = ("lock", id); B.locks[id] = dict(then=then, colour=colour, lit=[], wrong=[]); tag = f":{colour or 'gold'}"; lit = B.f(id)
         B.m.items.append(dict(pic=pic + tag, x=x + .5 - w / 2, y=y, w=w, dy=.1, when={"not": lit})); B.m.items.append(dict(pic=pic + tag + "+", x=x + .5 - w / 2, y=y, w=w, dy=.1, when={"flag": lit})); B._stand(x, y)
@@ -83,6 +85,7 @@ class Light:
                 for v in split(it[1][0], [True, False]):
                     if v != it[1][1]: go(d, {**when, it[1][0]: v})
                 return
+            if it[0] == "stop": here(); return
             here(); L = B.locks[it[1]]; (L["lit"] if L["colour"] in (None, colour) else L["wrong"]).append(when); return
     @staticmethod
     def cond(when):
