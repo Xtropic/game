@@ -653,5 +653,21 @@
   "file": "bd-nergui.webp",
   "rig": "person",
   "h": 54
+ },
+ "gg-prof": {
+  "rig": "person",
+  "h": 58,
+  "file": "gg-prof.webp"
+ },
+ "gl-lampcrab": {
+  "rig": "beast",
+  "h": 30,
+  "left": true,
+  "file": "gl-lampcrab.webp"
+ },
+ "gg-clonk": {
+  "rig": "beast",
+  "h": 52,
+  "file": "gg-clonk.webp"
  }
 }

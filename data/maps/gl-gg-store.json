@@ -235,6 +235,14 @@
    ]
   }
  ],
+ "resets": [
+  "gurgle.fell.gg-store.0",
+  "gurgle.fell.gg-store.1",
+  "gurgle.fell.gg-store.2",
+  "gurgle.fell.gg-store.3",
+  "gurgle.fell.gg-store.4",
+  "gurgle.fell.gg-store.5"
+ ],
  "dark": {
   "alpha": 0.5,
   "lamp": 5.4

@@ -18431,7 +18431,7 @@
    "map": "gl-gg-gullet",
    "x": 5,
    "y": 17,
-   "look": "gg-lampcrab",
+   "look": "gl-lampcrab",
    "talk": [
     {
      "say": "",
@@ -18448,7 +18448,7 @@
    "map": "gl-gg-gullet",
    "x": 10,
    "y": 14,
-   "look": "gg-lampcrab",
+   "look": "gl-lampcrab",
    "talk": [
     {
      "say": "",
@@ -18469,7 +18469,7 @@
    "map": "gl-gg-gullet",
    "x": 11,
    "y": 17,
-   "look": "gg-lampcrab",
+   "look": "gl-lampcrab",
    "talk": [
     {
      "say": "",
@@ -19851,7 +19851,7 @@
    "map": "gl-gg-grotto",
    "x": 35,
    "y": 9,
-   "look": "gg-lampcrab",
+   "look": "gl-lampcrab",
    "talk": [
     {
      "if": {
@@ -31378,7 +31378,8 @@
     7
    ],
    "when": {
-    "not": "bluedeep.fell.bd-garden.1"
+    "not": "bluedeep.fell.bd-garden.1",
+    "flag": "bluedeep.fell.bd-garden.0"
    },
    "do": [
     {
@@ -32158,7 +32159,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.1"
+    "not": "gurgle.fell.gg-store.1",
+    "flag": "gurgle.fell.gg-store.0"
    },
    "do": [
     {
@@ -32178,7 +32180,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.2"
+    "not": "gurgle.fell.gg-store.2",
+    "flag": "gurgle.fell.gg-store.1"
    },
    "do": [
     {
@@ -32198,7 +32201,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.3"
+    "not": "gurgle.fell.gg-store.3",
+    "flag": "gurgle.fell.gg-store.2"
    },
    "do": [
     {
@@ -32218,7 +32222,8 @@
     20
    ],
    "when": {
-    "not": "gurgle.fell.gg-store.4"
+    "not": "gurgle.fell.gg-store.4",
+    "flag": "gurgle.fell.gg-store.3"
    },
    "do": [
     {

@@ -280,6 +280,11 @@
    ]
   }
  ],
+ "resets": [
+  "bluedeep.fell.bd-garden.0",
+  "bluedeep.fell.bd-garden.1",
+  "bluedeep.fell.bd-garden.2"
+ ],
  "dark": {
   "alpha": 0.36,
   "lamp": 6

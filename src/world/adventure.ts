@@ -25,8 +25,12 @@ export function placed(a: Actor, f: Flags): Actor {
   const at = f[`at.${a.id}`]; if (typeof at !== "string") return a;
   const [x, y] = at.split(",").map(Number); return { ...a, x, y };
 }
-/** Pushed things go back to where they started when Lee leaves or comes back, unless they have done their job (flag set.<id>). */
-export function resetPushed(actors: Actor[], map: string, f: Flags): void { for (const a of actors) if (a.push && a.map === map && !f[`set.${a.id}`]) delete f[`at.${a.id}`]; }
+/** Coming (back) to a place puts it right again: pushed things are where they started, unless they have done their job (flag
+ *  set.<id>), and whatever the map lists in resets (planks that fell) is mended. So nothing Lee does can spoil a puzzle. */
+export function resetPlace(file: MapFile, actors: Actor[], f: Flags): void {
+  for (const a of actors) if (a.push && a.map === file.id && !f[`set.${a.id}`]) delete f[`at.${a.id}`];
+  for (const k of file.resets ?? []) delete f[k];
+}
 
 type Full = (x: number, y: number) => boolean;
 /** Where somebody setting off from x, y in a straight line comes to rest: on the first tile that isn't ice, or on the last
