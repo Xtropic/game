@@ -296,9 +296,10 @@ export const FOES = {
   nerve: 80,
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-/** `press`: how much less a well-timed block keeps out for the second and third critter (more made full parties lose fights they timed well; a well-timed player would otherwise come out healthier for every critter). */
+/** Good timing is what critters reward (Mathew 22 Dec: "make it more than just slightly easier if they have good timing but keep harder with bad timing"):
+ *  `guard`: for each critter, a well-timed block lets this share less through. `cheer`: a critter joins in this much harder after its owner's well-timed attack. */
 /** `over`: each level a critter stands above Lee counts as this much of another critter, so League champions don't walk through his last battles. */
-export const TANDEM = { hp: 0.36, hit: 0.34, nerve: 0.31, over: 0.035, press: 0.05 };
+export const TANDEM = { hp: 0.36, hit: 0.34, nerve: 0.31, over: 0.035, guard: 0.06, cheer: 0.1 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 4.5; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
@@ -397,13 +398,14 @@ function rescue(s: BattleState, c: Unit, by: Unit, ev: BattleEvent[], rng: Rng):
 }
 /** God Lee: after its owner attacks (any attack: a swing, a gadget, the Light), each equipped critter joins in on the
  *  same foe (or the nearest one left) with its own first move that can reach it, at PET_FOLLOW. */
-function petJoin(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, ev: BattleEvent[], rng: Rng): void {
+function petJoin(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, grades: Grade[], ev: BattleEvent[], rng: Rng): void {
+  const cheer = 1 + TANDEM.cheer * (grades.filter(isGood).length / Math.max(1, grades.length)); // well-timed presses fire the critters up
   const sk = book[k]; if (!sk || t.side === u.side || sk.ally || !(sk.dmg || ["finisher", "art", "craft"].includes(sk.kind) || k.startsWith("god."))) return;
   for (const kin of kithsOf(s, u)) {
     if (!kin.species || kin.id === "ash" || s.phase === "won") continue;
     const foe = alive(t) ? t : sideOf(s, "foe").find((x) => alive(x) && !x.bonded); if (!foe) return;
     const mv = kin.skills.find((x) => book[x] && book[x].dmg && !book[x].ally && targetsFor(s, book, kin, x).includes(foe)) ?? "follow";
-    const f = damage(book, kin, mv, foe, "none", rng); f.amt = Math.round(f.amt * PET_FOLLOW * (u.id === "rhea" ? LEE_PET : 1)); // Lee's own critter, his closest friend after Charlee, hits harder
+    const f = damage(book, kin, mv, foe, "none", rng); f.amt = Math.round(f.amt * PET_FOLLOW * cheer * (u.id === "rhea" ? LEE_PET : 1)); // Lee's own critter, his closest friend after Charlee, hits harder
     ev.push({ t: "follow", by: kin.id, target: foe.id });
     hit(s, kin, foe, f.amt, [book[mv]?.name ?? "Follow-up", ...f.tags], ev, rng);
     const ap = book[mv]?.apply as SciState | undefined; if (ap && alive(foe)) addState(foe, ap, ev);
@@ -617,7 +619,7 @@ export function act(s: BattleState, book: SkillBook, actorId: string, k: string,
   }
   if (sp && sp.hero === u.id && god(k) && k === "god.wave" && sp.stage >= 4) sp.meter = 0;
   if (k.startsWith("pet.")) { const pet = kithsOf(s, u).find((x) => x.species && x.id !== "ash" && x.skills.includes(k.slice(4))); if (pet) { pet.ordered = true; perform(s, book, pet, k.slice(4), t, grades, rng, ev); pet.ordered = false; } } // the critter makes its own move with its owner's whole turn behind it (PET_ORDER)
-  else { perform(s, book, u, k, t, grades, rng, ev); if (GODLEE) petJoin(s, book, u, k, t, ev, rng); }
+  else { perform(s, book, u, k, t, grades, rng, ev); if (GODLEE) petJoin(s, book, u, k, t, grades, ev, rng); }
   if (sp && k === "god.mirror" && alive(u)) { u.mirror = true; s.log.push("Lee's light turns to a mirror. The next blow on him will bounce."); }
   if (sp && k === "god.spectrum") spectrum(s, u, ev, rng);
   if (sp && sp.hero === u.id && god(k) && sp.burst > 0) { sp.burst--; if (sp.burst === 0) { sp.dizzy = sp.stage <= 2; s.log.push(sp.dizzy ? "The light goes out of Lee all at once. He sways." : "The light settles back inside Lee."); } }
@@ -672,7 +674,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
           } else hit(s, kin, landed, f.amt, ["Follow-up", ...f.tags], ev, rng);
         }
       } else {
-        const brace = (isGood(g) ? Math.min(0.95, braceMult(g) + TANDEM.press * Math.min(2, Math.max(0, petCount(s.units) - 1))) : braceMult(g)) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
+        const brace = braceMult(g) * (isGood(g) ? 1 - TANDEM.guard * petCount(s.units) : 1) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
         const struck = hit(s, u, t, Math.max(1, Math.round(roll(rng, sk.dmg ?? [1, 1]) * brace * u.weapon * (s.foeDmg ?? 1) * party.power(statsOf(u), statsOf(t), sk.kind === "ranged" ? "ranged" : "melee"))), [], ev, rng, !!(s.spark && sk.pierce));
         if (s.spark && sk.wipe) { let any = false; for (const x of sideOf(s, u.side)) { if (x.states && Object.keys(x.states).length) any = true; delete x.states; x.brittle = 0; } if (any) { ev.push({ t: "reaction", target: u.id, name: "Grey Drain", note: "The grey soaks up the colour of everything Lee set up." }); s.log.push("The grey drains every trick Lee set up."); } }
         if (s.spark && g === "perfect" && alive(struck) && !struck.bonded && alive(u) && sk.kind !== "ranged") { // God Lee: a perfect block turns straight into a counter
