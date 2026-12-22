@@ -21,6 +21,9 @@ jobs:
       - run: npx vitest run
       - run: echo '{}' > public-godlee/vo/index.json # the family voices are private: this build has none, and must not ask for them
       - run: npx vite build --mode godlee
+      - run: cp -r dist-godlee dist-loose && cp -r dist-godlee dist-text && DIST=dist-text PACK_TEXT=1 node tools/pack.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: dist-other, path: "dist-loose\ndist-text", retention-days: 1 }
       - run: node tools/pack.mjs # fails if the build has too many files, or a picture is in no pack
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist-godlee, retention-days: 1 }
@@ -48,3 +51,18 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.test }}", path: test-results, retention-days: 3, if-no-files-found: ignore }
+  compare:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { build: [dist-godlee, dist-loose, dist-text] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm i --no-save playwright && npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist-godlee }
+      - uses: actions/download-artifact@v4
+        with: { name: dist-other, path: . }
+      - run: DIST=${{ matrix.build }} node tests/e2e/everymap.mjs
