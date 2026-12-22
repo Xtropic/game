@@ -20,12 +20,17 @@ names start `gl-`. They all grow out of two motifs, so the score sounds like one
 | `funny` | gl-funny | Silly moments. Oom-pah bounce, the theme hopped out staccato, with a wonky flat note on its "NAP!". |
 | `heroic` (and `hope`) | gl-heroic | Lee steps up. The theme bold on flute, doubled by bells the second time, over driving plucks and drums. |
 | `triumph` | gl-triumph | Victory. The theme lifted into D major as a fanfare, bells on top, drums on every beat. |
-| `tender` | gl-tender | Warm family and friend moments. The theme slow and soft on bells over G, B minor, C and D. |
+| `tender` | gl-tender | Warm family and friend moments. The theme slow and soft on bells over G, E minor, C and G. |
 | `sad` (and `grief`) | gl-sad | Sorry, loss, a broken friendship. The theme in G minor, low and slow, with gaps; no drums or clashes, and each round ends on a warm major chord so it never frightens. |
 | `tension` | gl-tension | Danger near. A ticking pulse; the Grey motif creeps in high while the head of Lee's theme can't finish. |
 | `menace` (and `dread`) | gl-menace | The Grey arrives. Drones a semitone apart, a slow heartbeat, the Grey motif sinking low. |
 | `mystery` | gl-mystery | Puzzles and secrets. Plinks round E minor and C augmented; the theme's first bar ends a semitone too high, like a question. |
 | fights (`battle`, `skirmish`) | gl-battle | The Grey motif as a driving bass riff in D; Lee's theme answers on flute in D dorian. |
+| the open road (`road`) | gl-road | Walking somewhere new. Two steady feet in the bass, a strummed offbeat, the theme whistled high. |
+| games, races, fairs (`town`) | gl-fair | A barrel organ: oom-pah-pah, and the theme spinning round as a quick waltz. |
+| practice (`drill`) | gl-drill | Pillow fights, sparring, the scarecrow drill. A small eager march that keeps having another go at the theme. |
+| duels (`duel`) | gl-duel | Two people circling: the Grey has two bars, Lee answers with two of his own. |
+| the camp (`camp`) | gl-camp | The night before the Spire: a fire, a low guitar picking out the theme, a held breath. |
 | boss fights (`boss`) | gl-boss | The Grey motif huge and low, a clashing pad, metal on the off-beat, and Lee's theme in minor fighting through on top. |
 
 
@@ -45,13 +50,32 @@ a stage's everyday place music (`town`, `road`...) gives way to the land's theme
 | Tidewhistle (village, mangroves; bell tower softly) | gl-tidewhistle | Stilt village. Rocking wave bass, the great tide bell every two bars, the theme on flute. |
 | Emberglen (valley, black sand) | gl-emberglen | Hot springs and two clans. One clan calls a bar of the theme low on flute, the other answers high; crackling ground. |
 | Sunmarch (town, garden) | gl-sunmarch | Desert caravan. A camel-gait drum, a drone, quick hammered-string repeats, the theme in Hijaz with a little turn. |
-| Frostmoor (camp, ice gorge; frozen lake and Skyreef softly) | gl-frostmoor | The steppe. A throat-singing drone with overtones whistling above it, a galloping drum, an eagle's cry. |
+| Frostmoor (camp, ice gorge; frozen lake softly) | gl-frostmoor | The steppe. A throat-singing drone with overtones whistling above it, a galloping drum, an eagle's cry. |
 | The Gloam (plain, keep, grey wall, Spire top; Hall of Doors softly) | gl-gloam | The Grey motif at its strongest, in octaves over semitone drones; once in a long while one far bell plays the head of Lee's theme. |
 | Captain Ami's ship | gl-ami | Her shanty (below). |
 | Grandad and Granny's cottage | gl-grans | Their theme (below). |
 | Lee's house | gl-family | The family theme (below). |
 
-Places not listed keep their own music (the shed, the cliff path, the quarry, roads, caves, the camp).
+| The cliff path, the ferry, the sky trail, the eastern road | gl-road | Above. |
+| Hidden realms (Skyreef, the Sunken Library, Underroot) | gl-hidden | A slow music box: the theme as a waltz on far bells. All three share it, so finding one feels like finding the others. |
+| The quarry | gl-mystery | Above. |
+| The camp under the Spire | gl-camp | Above. |
+| The shed | gl-home | Above. |
+| The spring cave, the qanat | their land's theme, softly | Emberglen and Sunmarch, underground. |
+
+The adventure places (their maps come with their own branches):
+
+| Place | Track | What it is |
+|---|---|---|
+| The Gurgles (sea caves) | gl-gurgle | Glug, glug: a bass that swallows, bubbles rising in pairs, the theme plonked out low. |
+| The Humdrums (hollow mountain) | gl-humdrum | It hums: one long breathing low note, the theme hummed, and its echo coming back. |
+| The Muddlewood (whispering forest) | gl-muddle | The wood moves the paths about, and the bars of the theme with them. |
+| The Underkettle | gl-kettle | Coming to the boil: bubbles simmering, a puff of steam, a kettle starting to sing. |
+| The Glitterway (sunny glacier) | gl-glitterway, on its branch | A skating waltz with sleigh bells. |
+| The Hurtlestone Mine | gl-hurtle, on its branch | Clickety-clack (see docs/audits/sound-notes.md). |
+| The Groaning Countess (tilting wreck) | gl-countess | A sea waltz leaning one way and then the other, with a groan in it. |
+
+Every God Lee map now has a theme from this score; tests/unit/score.test.ts fails if a new one doesn't.
 
 ## People
 
@@ -64,7 +88,8 @@ Scene moods named after a person play their theme at that person's big moments.
 | `jude` | gl-jude | A posh little lord's pompous mini-march: snare ticks, a stately bass, the theme in C major, short and grand, with a fussy trill. | `jude`, `judeCam`, `judeWhy`, `bsJude` |
 | `nan` | gl-nan | Warm and wise: the theme low and unhurried on flute, a kettle's soft bell. | `nanMeet`, `council10`, Nan's Stoic words in `spark` |
 | `ami` | gl-ami | Captain Ami's jaunty sea shanty: squeezebox chords, heave-ho bass, the theme in G dorian. | `fog` (her first arrival), `toTidewhistle`, `voyage`; her ship's map |
-| `kade` | gl-kade | The friend with a secret: a friendly tune on bells with one wrong note in it every time. | `kade`, `kadeEyes` |
+| `kade` | gl-kade | Lee's new friend: a friendly, easy-going tune on bells. Nothing in it may hint at what comes later. | `kade` |
+| `kadesad` | gl-kade-low | Kade alone: his bells slow and low, only the falling half of the tune. Only for after the player knows. | `kadeEyes` |
 | `family` | gl-family | Daddy and Orla: the theme sung in two parts a third apart over a rocking accompaniment. | `mum`, `ferryDad`, `homeVisit`, `homeLeave`, `orlaVisit`, `orlaWall`; Lee's house |
 | `grans` | gl-grans | Grandad and Granny: an old-time stride, the theme on a slightly out-of-tune bell. | `bsGrandad`, `bsGranny`; their cottage |
 
@@ -81,13 +106,45 @@ battles in tools/godlee/armies.py).
 | `armada` | gl-armada | The Grey Armada: war drums under the Grey motif on low brass-like pads. Scenes: `greyShip`, `raid`, `passPrep`, `lhRaid`, `bell`, `vent`, `qanat`, `gorge`. | gl-armada, gl-lhraid, gl-flood, the needle and sergeant fights (gl-greyford, gl-bell, gl-vent, gl-qanat, gl-gorge), the slab guardian (gl-wall, gl-wallc), and the army battles gl-headland, gl-pass, gl-defend, gl-assault |
 | `warden` | gl-warden | The Spire's warden, the last battle: the Grey motif in octaves with metal, and Lee's theme in major breaking through as every land fights together. | the army battle gl-spire |
 | `scouts` | gl-scouts | Grey scouts and Gloam guards, small and skulking: tiptoe plucks on the Grey motif, quiet ticks. Scenes: `patrol`, the alarm in `cages`. | gl-scouts, gl-road8, gl-road8c, gl-cages, gl-cages-k |
-| `bandits` | gl-bandits | Bandits and wild critters: a cheeky scrap, not scary, the Grey motif's shape in a bright bouncing minor. | gl-gulls, gl-crabs, gl-thornpups, gl-steamwings, gl-dunebeetles, gl-raiders, every gl-wild-* and gl-quest-* fight |
+| `bandits` | gl-bandits | Bandits and wild critters: a cheeky scrap, not scary, the Grey motif's shape in a bright bouncing minor. | gl-gulls, gl-crabs, gl-thornpups, gl-steamwings, gl-dunebeetles, gl-raiders, every gl-wild-* and gl-quest-* fight and adventure critters |
+| (fights only) | gl-guardian | An adventure's guardian: enormous, grumpy, not wicked. The theme stomped out in minor by something with very big feet. | the big creature at the end of each adventure place |
 
-Other God Lee fights (the Grand Clash, Brakk, the training ring) play gl-battle; duels keep `duel`.
+Practice fights (sparring, the pillow fight, Pinchy the crab, the scarecrow drill) play gl-drill. Other God Lee fights (the
+Grand Clash, Brakk) play gl-battle; duels play gl-duel.
 
-In the God Lee build the Lull's mood names (`tender`, `dread`, `tension`, `hope`, `grief`, `home`, `lull`) and its
-fight music (`battle`, `skirmish`, `boss`) play the God Lee tracks instead (`resolveTrack` in music.ts). Places keep
-their own music (town, road, caves...), and duels keep `duel` (army battles play the enemy's theme, `war` becomes gl-armada). The Lull build is unchanged.
+In the God Lee build every one of the Lull's mood, place and fight names (`tender`, `town`, `road`, `caves`, `duel`...)
+plays a God Lee track instead (`resolveTrack` in music.ts). The Lull keeps its own music.
+
+## How it changes from moment to moment
+
+- **Map, talk, fight and back.** Tracks fade into each other over about two seconds. A place's theme remembers where it
+  had got to and carries on from the start of that phrase; moods and fights always begin at their beginning.
+- **Through a door.** Indoors is the same tune, quieter; it doesn't stop or start again.
+- **The end of a fight.** Winning is Lee's "Bap ba-NAP!" in under two seconds; losing is three notes sinking home, gently.
+  The place's own theme comes back while the result is on the screen.
+- **Voices.** The music drops about 8 decibels (dB) under a recorded voice and comes back a second or so after it stops,
+  so it doesn't pump between one line and the next.
+- **The recruit fanfare** (`sfx.join`, about six seconds, the theme's opening in D) is only for someone joining, starting
+  the game and the very best training results. Everything smaller has a smaller sound.
+
+## Loudness
+
+Measured with `node tests/e2e/sound.mjs`, which renders every track and effect in a real browser and fails if one is out of
+line. LUFS is the broadcast measure of loudness; nearer 0 is louder. Recorded voices sit at about -18.
+
+| What | Loudness |
+|---|---|
+| Places, people and moods | -28.5 to -23.5, most near -26 |
+| Fights, and the bold moods (heroic, triumph) | -26 to -20.5 |
+| Indoors (`-soft`) | -34 to -28 |
+| Effects heard all the time (feet, menus, next line, doors) | well under the music |
+| Rewards and endings | about as loud as a fight, never louder than the voices |
+
+## Small sounds
+
+`step` (feet, by what's underfoot), `bump` (moving in a menu or a choice, or can't), `choose`, `next`, `door`, `pickup` (something found
+or paid), `quest` (a goal done, a new idea), `level`, `hit`, `swing`, `miss`, `good`, `heal`, `win`, `lose`, `join`. A line of
+news on the screen picks its own through `newsSound` in music.ts.
 
 ## How cues work
 
@@ -114,7 +171,7 @@ Branches are flattened: where a choice or a condition picks one of two paths, bo
 - `mayor`: funny
 - `fisher`: mystery
 - `pottle`: funny
-- `contest`: hope → tension
+- `contest`: hope → jude → sad (if Lee shouts) → heroic
 - `pathFight`: skirmish
 - `quarryEnter`: mystery
 - `star`: wonder → tender
@@ -199,7 +256,7 @@ Branches are flattened: where a choice or a condition picks one of two paths, bo
 - `arriveTW`: tension
 - `floatHouse`: mystery → triumph
 - `tideClock`: mystery
-- `clatterHunt`: mystery → funny
+- `clatterHunt`: mystery → funny → mystery → funny
 - `bell`: armada
 - `bellFreed`: triumph
 - `springTide`: tension → heroic
@@ -217,7 +274,7 @@ Branches are flattened: where a choice or a condition picks one of two paths, bo
 - `socratic`: hope
 - `vent`: armada → heroic
 - `ventWon`: triumph
-- `feast`: tender → funny
+- `feast`: tender → funny → tender
 - `page`: mystery → sad
 - `homeAgain`: sad
 
@@ -257,7 +314,7 @@ Branches are flattened: where a choice or a condition picks one of two paths, bo
 - `toLonely`: charlee → tender
 - `roadStart`: charlee
 - `patrol`: scouts
-- `kadeEyes`: kade
+- `kadeEyes`: kadesad
 - `mound`: mystery
 - `underroot`: wonder
 - `toWall`: dread
