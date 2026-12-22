@@ -32069,13 +32069,13 @@
      9
     ]
    ],
-   "spreadEvery": 0.21,
+   "spreadEvery": 0.22,
    "spreadBy": 0,
    "max": 0,
    "on": "",
    "burn": 0,
-   "wait": 3.2,
-   "heel": 7.5,
+   "wait": 3.5,
+   "heel": 0,
    "fail": [
     {
      "say": "",
