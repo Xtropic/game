@@ -46,11 +46,13 @@ try {
     for (let tries = 0; tries < 40; tries++) {
       const p = await route(x, y, beside); if (!p) { fail(`${map}: no way to ${x},${y}`); return false; }
       if (p.length === 1) return true;
-      let i = 0; await page.keyboard.down("Shift");
+      // Lee can stop a few pixels off a tile's middle and catch on somebody standing beside the way: tap back to the middle first, and walk after a run has failed
+      for (let n = 0; n < 12; n++) { const [ox, oy] = await page.evaluate(() => { const s = window.__lull.scene(), p = s.player, [x, y] = s.feetTile(); return [p.x - (x * 16 + 2), p.y - (y * 16 - 2)]; }); const nudge = Math.abs(ox) > 2.5 ? (ox > 0 ? "ArrowLeft" : "ArrowRight") : Math.abs(oy) > 2.5 ? (oy > 0 ? "ArrowUp" : "ArrowDown") : ""; if (!nudge) break; await page.keyboard.press(nudge, { delay: 25 }); await page.waitForTimeout(30); if ((await ex()).map !== map) return true; }
+      let i = 0; if (tries % 3 === 0) await page.keyboard.down("Shift");
       while (i < p.length - 1) {
         const dx = p[i + 1][0] - p[i][0], dy = p[i + 1][1] - p[i][1]; let j = i + 1; while (j + 1 < p.length && p[j + 1][0] - p[j][0] === dx && p[j + 1][1] - p[j][1] === dy) j++;
         const k = dx > 0 ? "ArrowRight" : dx < 0 ? "ArrowLeft" : dy > 0 ? "ArrowDown" : "ArrowUp"; walked += (j - i) / RUN; await page.keyboard.down(k);
-        const there = await page.waitForFunction(([m, x, y, dx, dy]) => { const s = window.__lull.scene(), p = s.player; if (s.map.file.id !== m || s.runner.busy) return "gone"; const ox = p.x - (x * 16 + 2), oy = p.y - (y * 16 - 2); return (dx ? ox * dx : oy * dy) >= -2 ? "there" : false; }, [map, p[j][0], p[j][1], dx, dy], { polling: "raf", timeout: 15000 + (j - i) * 4000 }).then((h) => h.jsonValue()).catch(() => "stuck");
+        const there = await page.waitForFunction(([m, x, y, dx, dy]) => { const s = window.__lull.scene(), p = s.player; if (s.map.file.id !== m || s.runner.busy) return "gone"; const ox = p.x - (x * 16 + 2), oy = p.y - (y * 16 - 2); return (dx ? ox * dx : oy * dy) >= -2 ? "there" : false; }, [map, p[j][0], p[j][1], dx, dy], { polling: "raf", timeout: 6000 + (j - i) * 3000 }).then((h) => h.jsonValue()).catch(() => "stuck");
         await page.keyboard.up(k); if (there === "stuck") break; if (there === "gone") { await page.keyboard.up("Shift"); await page.waitForTimeout(500); return (await read()).map !== map || !!(await read()); } i = j;
       }
       await page.keyboard.up("Shift"); const at = await page.evaluate(() => window.__lull.scene().feetTile()); if (at[0] === p.at(-1)[0] && at[1] === p.at(-1)[1]) return true;
