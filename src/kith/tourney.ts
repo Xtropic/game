@@ -55,7 +55,7 @@ export function entrants(f: Flags, kith: Record<string, Kith>, t: Tourney, away:
 
 /** Why this team can't go in, or null. */
 export function cannotEnter(f: Flags, coin: number, t: Tourney, team: Kith[]): string | null {
-  if (!team.length) return "Choose at least one kith to go into the ring.";
+  if (!team.length) return GODLEE ? "Choose at least one critter to go into the ring." : "Choose at least one kith to go into the ring.";
   if (team.length > t.size) return `${t.size} kith at most in this ring.`;
   const wrong = team.find((k) => kithRank(f, k.id) !== t.needs);
   if (wrong) return kithRank(f, wrong.id) > t.needs ? `${wrong.name} is ${rankName(kithRank(f, wrong.id))}-ranked: too high for this event.` : `${wrong.name} needs to be ${rankName(t.needs)}-ranked first.`;

@@ -143,7 +143,7 @@ export class BattleScene implements Scene {
     // after a loss the party falls back and binds its wounds: the retry starts as hurt as they came in, but never below half
     const back = Object.fromEntries(Object.entries(this.opts.health ?? {}).map(([k, v]) => [k, Math.max(RETRY_FLOOR, v)]));
     this.s = createBattle(this.def, this.book, this.rng, this.opts.levels, this.opts.gear, this.opts.kith, back, this.opts.pack); this.s.songBoost = this.opts.songBoost; if (this.opts.hq) Object.assign(this.s, this.opts.hq); this.light();
-    this.vis.clear(); this.fx = [];
+    this.vis.clear(); this.fx = []; this.rescueTip = false;
     for (const u of this.s.units) this.vis.set(u.id, { ox: u.side === "ally" ? -70 : 80, oy: 0, kx: 0, hop: 0, fall: 0, flash: 0, pose: "run", run: 0, flee: false, out: !!u.benched, fade: u.benched ? 0 : 1 }); // a benched Charlee isn't drawn
     this.mode = "busy"; this.choice = null; this.qte = null;
     this.co = this.flow();
@@ -815,7 +815,8 @@ export class BattleScene implements Scene {
         if (inp.wasPressed("cancel")) this.mode = "menu";
         else if (inp.wasPressed("confirm") && ts.length) this.choice = { skill: ks[this.cursor], target: ts[Math.min(this.tcursor, ts.length - 1)].id };
       }
-    } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); this.done(); return; }
+    } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); this.done();
+      this.addFx({ kind: "grade", x: CW / 2, y: 45, text: "Story fights are on: gentler from now", col: "#cfe8b0", dur: 3.4, size: 7 }); return; }
     else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
 
     // the battle speed setting hurries the animations along, but never a timing ring

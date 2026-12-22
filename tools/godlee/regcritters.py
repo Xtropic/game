@@ -17,7 +17,7 @@ SPECIES = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data/kith/spec
 # how tall each kind stands in battle (people are 54): heavy kinds bigger, small flyers smaller
 BIG = ("ironback", "bellower", "brineback", "loftbuck")
 # paintings that came out facing right despite the prompt (checked by eye): not flagged "left"
-RIGHT = {"dunehorn", "glowburrow", "marsh-bellow", "roarcat", "thunder-runner"}
+RIGHT = {"dune-leaper", "fen-lantern", "smugglers-ghost", "glowburrow", "marsh-bellow", "roarcat", "thunder-runner"}
 # paintings rejected by eye: not used until repainted
 REJECT = set()
 
