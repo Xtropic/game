@@ -689,11 +689,11 @@ def build(mid, pats):
             q = cityart.picture(it["pic"]); w = int(it["w"] * PX); q = q.resize((w, int(q.height * w / q.width)), Image.LANCZOS)
             if q.height < (it.get("deep", 0) - .3) * PX: print(f"  WARNING {mid}: {it['pic']} at {it['x']},{it['y']} is {q.height / PX:.1f} tiles tall but blocks {it['deep']}")
             X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
-            if not it.get("hang") and not it.get("when") and not it.get("flat"):
+            if not it.get("hang") and not it.get("leans") and not it.get("when") and not it.get("flat"):
                 m = int(PX * .5); sh = Image.new("RGBA", (w + 2 * m, int(PX * .6) + 2 * m), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((m + w * .03, m, m + w * .99, m + PX * .6), fill=(0, 0, 0, 100))
                 im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(PX * .15)), (max(0, X - m), int((it["y"] + 1 + A) * PX - PX * .38) - m))
-            if not it.get("when"): im.alpha_composite(q, (max(0, X), max(0, Y)))
-            fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, it.get("when"), it.get("spin")))  # flat: walked on, so always under his feet
+            if not it.get("when") and not it.get("leans"): im.alpha_composite(q, (max(0, X), max(0, Y)))
+            fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, it.get("when"), it.get("spin"), {k: it[k] for k in ("slide", "leans") if k in it}))  # flat: walked on, so always under his feet
         ops.append(((it["y"] + 1 + A) * PX + (PX * .5 if it.get("hang") else 0), len(ops), place))
     for _, _, f in sorted(ops, key=lambda o: (o[0], o[1])): f()
     # write
@@ -702,16 +702,16 @@ def build(mid, pats):
     for f in glob.glob(f"{OUT}/{dname}/front*.webp"): os.remove(f)
     entry = {"dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True}
     if city:  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files
-        SH = 96; seen = {}
+        SH = 96; seen = {}; SW = max([2048] + [round(q.width * SH / PX) + 2 for _, q, *_ in fronts])  # a picture wider than the sheet (a whole ship) makes a wider sheet
         for pic, q, *_ in fronts: seen.setdefault((pic, q.size), cityart.picture(pic).resize((round(q.width * SH / PX), round(q.height * SH / PX)), Image.LANCZOS))
         x = y = row = 0; at = {}
         for key, q in sorted(seen.items(), key=lambda e: -e[1].height):
-            if x + q.width > 2048: x, y, row = 0, y + row + 2, 0
+            if x + q.width > SW: x, y, row = 0, y + row + 2, 0
             at[key] = [x, y, q.width, q.height]; x += q.width + 2; row = max(row, q.height)
-        sheet = Image.new("RGBA", (2048, y + row), (0, 0, 0, 0))
+        sheet = Image.new("RGBA", (SW, y + row), (0, 0, 0, 0))
         for key, q in seen.items(): sheet.paste(q, tuple(at[key][:2]))
         if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=84, method=4)
-        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6), **({"when": when[0]} if when and when[0] else {}), **({"spin": when[1]} if len(when) > 1 and when[1] else {})} for pic, q, X, Y, foot, *when in fronts])
+        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6), **({"when": when[0]} if when and when[0] else {}), **({"spin": when[1]} if len(when) > 1 and when[1] else {}), **(when[2] if len(when) > 2 else {})} for pic, q, X, Y, foot, *when in fronts])
         if "cave" in city: entry["cave"] = True
     im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 74) if city else 82, method=4)
     if os.path.exists(f"{OUT}/{dname}/fronts.json"): os.remove(f"{OUT}/{dname}/fronts.json")

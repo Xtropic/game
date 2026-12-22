@@ -149,9 +149,9 @@ export class ExploreScene implements Scene, StoryHost {
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
   private shoving = 0;
   /** How far the picture is tipped over just now (a map that leans). */
-  private tilt = 0;
+  private tilt = 0; private tiltV = 0; private tiltTo = 0; private tiltMap = "";
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
-  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; who: string; clack: number; jump?: [number, number]; turn?: boolean; done: () => void } | null = null;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
   private front: Map<string, number> | null = null;
@@ -406,7 +406,7 @@ export class ExploreScene implements Scene, StoryHost {
     const f = this.map.file, on = statesOn(f, this.where());
     this.map.apply(on); if (this.floods.show(this.map, on)) sfx.water();
     if (this.winds.show((f.winds ?? []).filter((q) => holds(q.when, this.where())), this.windMap !== f.id)) FUNNY.wind(); this.windMap = f.id;
-    this.painted?.setSome((c) => holds(c, this.where())); this.atmos.lit((f.lights ?? []).filter((l) => holds(l.when, this.where())));
+    this.painted?.setSome((c) => holds(c, this.where()), (k) => Number(this.flags[k] ?? 0)); this.atmos.lit((f.lights ?? []).filter((l) => holds(l.when, this.where())));
     if (!f.states?.length) return;
     const p = this.player, stuck = (x: number, y: number) => this.map.boxBlocked(x + BOX.ox, y + BOX.oy, BOX.w, BOX.h) || this.blockedByActor(x + BOX.ox, y + BOX.oy);
     if (!stuck(p.x, p.y)) return;
@@ -1482,10 +1482,10 @@ export class ExploreScene implements Scene, StoryHost {
   /** The camera slides away to show Lee what he has just done, then comes back to him. */
   lookAt(x: number, y: number, secs: number, done: () => void, stay = false): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, stay, done }; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
-  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number]): void {
+  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number], turn = false): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, jump, done }; if (float) sfx.water(); else FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, jump, turn, done }; if (float) sfx.water(); else FUNNY.clank();
   }
   private rollOn(dt: number): void {
     if (this.painted && !this.painted.ready && this.world.renderable === false) return; // a ride on a new map waits for its picture
@@ -1494,7 +1494,7 @@ export class ExploreScene implements Scene, StoryHost {
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
     const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); this.jolt = 0.45; }
     if (!r.float && !air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
-    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; /* looked up every time: everybody is made afresh when a late picture arrives */ if (cart) { cart.x = x; cart.y = y + sway; }
+    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; /* looked up every time: everybody is made afresh when a late picture arrives */ if (cart) { cart.x = x; cart.y = y + sway; if (r.turn) { const h = cart.texture.height * Math.abs(cart.scale.y) / 2, a = (Math.abs(bx - ax) >= Math.abs(by - ay) ? Math.sign(bx - ax) || 1 : 1) * (r.at / h); cart.rotation = a; cart.x -= Math.sin(a) * h; cart.y += (Math.cos(a) - 1) * h; } }
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
@@ -1574,7 +1574,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.flags.opened && this.flags.stage === this.story.start.stage && this.story.scripts.opening && !this.runner.busy) { this.flags.opened = true; this.runner.run([{ run: "opening" }]); }
     const inp = this.game.input;
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
-    if (this.toastTime > 0) { this.toastTime -= dt; if (this.toastTime <= 0) this.toastLabel.text = ""; }
+    if (this.toastTime > 0) { this.toastTime -= dt; this.toastLabel.y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 12 : 56); if (this.toastTime <= 0) this.toastLabel.text = ""; }
     if (this.bannerTime > 0) { this.bannerTime -= dt; this.banner.alpha = Math.min(1, this.bannerTime / 0.6); if (this.bannerTime <= 0) this.banner.text = ""; }
     this.drawNeedle();
     this.player.moving = false;
@@ -1739,7 +1739,8 @@ export class ExploreScene implements Scene, StoryHost {
     this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom); if (this.jolt > 0) { this.jolt -= 1 / 60; this.world.y += Math.round(Math.sin(this.jolt * 70) * this.jolt * 14); }
     const leans = this.map.file.leans; // aboard a ship that leans, the picture tips with her, about the middle of the screen (and a touch bigger, so no corner shows)
     if (leans || this.tilt) {
-      const to = leans ? (Number(this.flags[leans] ?? 0) - 1) * 0.026 : 0; this.tilt = leans ? this.tilt + (to - this.tilt) * Math.min(1, 0.05) : 0;
+      const to = leans ? (Number(this.flags[leans] ?? 0) - 1) * 0.04 : 0; if (this.tiltMap !== this.map.file.id) { this.tiltMap = this.map.file.id; this.tilt = this.tiltTo = to; this.tiltV = 0; } if (to !== this.tiltTo) { this.tiltTo = to; this.jolt = 0.5; }
+      if (!leans) this.tilt = this.tiltV = 0; else for (let left = Math.min(t - this.airAt, 0.25); left > 0; left -= 1 / 60) { this.tiltV += ((to - this.tilt) * 30 - this.tiltV * 5.5) / 60; this.tilt += this.tiltV / 60; } // over she goes, a little too far, and settles
       const r = this.tilt, k = 1 + Math.abs(r) * 1.9, mx = this.game.width / 2, my = this.game.height / 2, dx = (this.world.x - mx) * k, dy = (this.world.y - my) * k;
       this.world.rotation = r; this.world.scale.set(this.zoom * k); this.world.position.set(mx + dx * Math.cos(r) - dy * Math.sin(r), my + dx * Math.sin(r) + dy * Math.cos(r));
     }

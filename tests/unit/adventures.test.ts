@@ -239,6 +239,14 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
 });
 
 describe("the kit's own steps", () => {
+  it("no picture runs off the edge of its sheet", async () => { // a ship once lost her stern this way
+    const { readFileSync } = await import("node:fs" as string) as { readFileSync: (f: string) => { toString(e: string, a: number, b: number): string; readUIntLE(at: number, n: number): number } };
+    for (const [id, m] of Object.entries(painted as unknown as Record<string, { dir: string; sheet?: string; fronts?: { r: number[] }[] }>)) {
+      if (!m.sheet || !Array.isArray(m.fronts)) continue;
+      const b = readFileSync(`public-godlee/painted/${m.dir}${m.sheet}`); if (b.toString("latin1", 12, 16) !== "VP8X") continue;
+      const w = 1 + b.readUIntLE(24, 3), h = 1 + b.readUIntLE(27, 3); for (const { r } of m.fronts) { expect(r[0] + r[2], id).toBeLessThanOrEqual(w); expect(r[1] + r[3], id).toBeLessThanOrEqual(h); }
+    }
+  });
   it("Lee slides over ice until something stops him, it ends, or there's a way out", () => {
     const ice = slippery({ slippery: [[2, 0, 8, 0]] } as never), all = () => true, no = () => false;
     expect(slideFrom(ice, all, no, 2, 0, 1, 0)).toEqual([9, 0]); expect(slideFrom(ice, (x) => x < 6, no, 2, 0, 1, 0)).toEqual([5, 0]);
