@@ -15,14 +15,14 @@ GER = lambda trim, size="ger": f"made/{size}:{trim}"  # its trim's colour
 TEA, BASKET, POTS, COAL = "cloudspire/cut_teastall", "cloudspire/cut_basketstall", "clanghammer/stall_pots", "clanghammer/stall_coal"
 
 FOLK = {k.replace("_", "-"): v for k, v in dict(  # everyone dressed for the cold
-    fm_batu=dict(of="rc-yangchen", hue=170, skin=140, battle=True), fm_nomin=dict(of="rc-solongo", hue=-25, light=.9), fm_tsend=dict(of="rc-saran", hue=0, light=.95, flip=1), fm_cook=dict(of="oyun", hue=-25),
-    fm_sukh=dict(of="pasang", hue=0, light=.9), fm_singer=dict(of="rc-yangchen", hue=110, skin=140, h=1.95), fm_carver=dict(of="rc-yangchen", hue=-30, h=1.85), fm_granny1=dict(of="oyun", hue=150, skin=140), fm_granny2=dict(of="oyun", hue=255, skin=140),
+    fm_batu=dict(of="rc-yangchen", hue=170, skin=140, battle=True, boots=("a8623a", .815)), fm_nomin=dict(of="rc-solongo", hue=-25, light=.9), fm_tsend=dict(of="rc-saran", hue=0, light=.95, flip=1), fm_cook=dict(of="oyun", hue=-25),
+    fm_sukh=dict(of="pasang", hue=0, light=.9), fm_singer=dict(of="rc-yangchen", hue=110, skin=140, h=1.95, boots=("7a5236", .815)), fm_carver=dict(of="rc-yangchen", hue=-30, h=1.85, boots=("8a6a4a", .815)), fm_granny1=dict(of="oyun", hue=150, skin=140), fm_granny2=dict(of="oyun", hue=255, skin=140),
     fm_woman1=dict(of="rc-haldis", hue=0), fm_woman2=dict(of="rc-solongo", hue=-60, h=1.8), fm_felter=dict(of="oyun", hue=60, skin=140), fm_trader=dict(of="pasang", hue=-40, skin=140), fm_lama=dict(of="rc-lungten", hue=0),
     fm_eagler1=dict(of="pasang", hue=25, light=.9), fm_eagler2=dict(of="rc-eagler", hue=-15, light=.9), fm_herder1=dict(of="rc-saran", hue=25, light=.9), fm_herder2=dict(of="pasang", hue=15, light=.8), fm_horse=dict(of="rc-yangchen", hue=20, light=.85, h=1.9),
     fm_kid1=dict(of="rc-yangchen", hue=-15, h=1.2), fm_kid2=dict(of="rc-yangchen", hue=-60, h=1.25), fm_kid3=dict(of="rc-flick", hue=-20, h=1.2), fm_kid4=dict(of="rc-beachkid", hue=20, h=1.25), fm_boy=dict(of="rc-yangchen", hue=60, h=1.5),
     fm_odval=dict(of="rc-saran", hue=0, light=1.15), fm_sled=dict(of="rc-haldis", hue=25), fm_aslak=dict(of="pasang", hue=-25, light=1.05),
-    fm_yak=dict(of="cs-yak", hue=-5, light=.75, head=0, h=1.6), fm_yak2=dict(of="cs-yak", hue=0, light=.5, head=0, h=1.65), fm_yak3=dict(of="cs-yak", hue=8, light=1.3, head=0, h=1.5), fm_calf=dict(of="cs-yak", hue=8, light=1.25, head=0, h=.8), fm_goat=dict(of="cs-goat", h=1.1), fm_goat2=dict(of="cs-goat", tint="6e4c34", light=.7, head=0, h=1.0), fm_chest=dict(of="cs-chest")).items()}
-for _v in FOLK.values(): _v.pop("erase", None); _v.pop("flip", None)
+    fm_yak=dict(of="cs-yak", hue=-5, light=.75, head=0, h=1.6), fm_yakback=dict(of="cs-yak", hue=-5, light=.75, head=0, h=1.6, flip=1), fm_yak2=dict(of="cs-yak", hue=0, light=.5, head=0, h=1.65), fm_yak3=dict(of="cs-yak", hue=8, light=1.3, head=0, h=1.5), fm_calf=dict(of="cs-yak", hue=8, light=1.25, head=0, h=.8), fm_goat=dict(of="cs-goat", h=1.1), fm_goat2=dict(of="cs-goat", tint="6e4c34", light=.7, head=0, h=1.0), fm_chest=dict(of="cs-chest")).items()}
+for _v in FOLK.values(): _v.pop("erase", None)
 
 
 def lane(m, c, w, *pts):
@@ -89,7 +89,7 @@ SNOW = {"cloud": ((236, 242, 250), .85, 1.06), "path": ((186, 170, 150), .6, 1.0
 
 
 def ways(C):
-    C.patch(FM, {(15, 0): "exit", **{(15, y): "trail" for y in range(1, 7)}, **{(14, y): "trail" for y in range(6, 10)}, (0, 19): "exit", **{(x, 19): "trail" for x in range(1, 13)}})
+    C.patch(FM, {**{(x, y): "snow" for x in (25, 26, 27) for y in (15, 16)}, **{(x, y): "stonewall" for x in (25, 26, 27) for y in (17, 18)}, (15, 0): "exit", **{(15, y): "trail" for y in range(1, 7)}, **{(14, y): "trail" for y in range(6, 10)}, (0, 19): "exit", **{(x, 19): "trail" for x in range(1, 13)}})
     camp(C); C.way(FM, 15, 0, MK, 23, 32, "up"); C.way(FM, 0, 19, RC, 45, 20, "left")
     # after the ice gorge, while somebody's hurt, nobody goes shopping: the ways out are kept, kindly, till the morning
     for id, x, y, look, name in (("hush1", 15, 1, "fm-granny2", "A quiet neighbour"), ("hush2", 1, 19, "fm-herder2", "A quiet herder")):
@@ -114,15 +114,15 @@ def market(C):
     m.exit([(23, 33), (24, 33)], FM, 15, 2, "down"); m.rect(21, 32, 22, 33, "T"); m.rect(25, 32, 26, 33, "T")
     h = houses(m)
     # north bank, by the river
-    h(GER("c8502e"), 3, 10, 4, deep=2, room="sukh"); h(FARM + "|roof=f4f8ff,wall=f0e4d0", 8, 10, 5, deep=4, room="kitchen"); h(GER("2e6ab0"), 14, 10, 4, deep=2, knock=["*You don't knock at a ger. You shout. \"HOLD YOUR DOG!\" shouts Lee. \"We haven't got one!\" shouts somebody. \"Hold YOURS!\" Charlee has never been so proud."])
+    h(GER("c8502e"), 3, 10, 4, deep=2, room="sukh"); h(FARM + "|snow=1,roof=f4f8ff,wall=f0e4d0", 8, 10, 5, deep=4, room="kitchen"); h(GER("2e6ab0"), 14, 10, 4, deep=2, knock=["*You don't knock at a ger. You shout. \"HOLD YOUR DOG!\" shouts Lee. \"We haven't got one!\" shouts somebody. \"Hold YOURS!\" Charlee has never been so proud."])
     h(STORE, 18, 10, 3, knock=["*A storehouse full of wool. Lee leans on the door, and it leans back."]); h(GER("3a8a5a", "bigger"), 24, 10, 6, deep=3, room="song"); h(STORE + "|hue=200,storey=1", 30, 10, 3, knock=["*Four floors of hats. Loughlan must never, ever hear about this place."])
-    h(BARN + "|wall=f0e8dc,roof=e8ecf4", 36, 9, 6, deep=4, room="hall")
+    h(BARN + "|snow=1,wall=f0e8dc,roof=e8ecf4", 36, 9, 6, deep=4, room="hall")
     # the lane behind
     h(GER("8a4a9a"), 5, 4, 4, deep=2, knock=["*Two people inside are playing a game with bones. \"HORSE!\" shouts one. \"That's a goat,\" says the other. \"It's a FAST goat.\""]); h(GER("d09a2c"), 14, 4, 4, deep=2, knock=["*It smells of milk and woodsmoke. Somebody is singing a baby to sleep. Lee tiptoes away. Charlee's claws go tik, tik, tik."])
     h(GER("2a8a94"), 28, 4, 4, deep=2, knock=["*A lady opens the door, puts a hot stone in each of Lee's pockets, and shuts it again. Oh, that's NICE."]); h(GER("b03a5a"), 36, 4, 4, deep=2, knock=["*Nobody's in. There's a note on the door. GONE TO THE MARKET. IF YOU ARE THE GOAT, NO."])
     # south bank
     h(GER("5a6ac0"), 3, 26, 4, deep=2, room="games"); h(STORE + "|hue=30", 8, 26, 3, knock=["*Dried meat and flour, up off the ground where the mice can't get it. A mouse on the step looks very cross about it."]); h(GER("c8502e"), 14, 26, 4, deep=2, knock=["*A voice says, \"Come in, but mind the step!\" You must never tread on a ger's doorstep. Lee steps over it, bumps his head on the top, and decides to come back later."])
-    h(FARM + "|roof=f4f8ff,wall=dce4ec", 18, 26, 4, room="post"); h(GER("2e6ab0"), 26, 26, 4, deep=2, knock=["*Somebody is beating a drum, or a carpet, or a drum with a carpet on it."]); h(STORE + "|hue=150", 32, 26, 3, knock=["*The candle store. No knocking. No smoking. No sneezing."]); h(GER("3a8a5a"), 36, 26, 4, deep=2, room="scarf"); h(GER("d09a2c"), 41, 26, 4, deep=2, knock=["*Six children in one bed look at Lee. \"We're not asleep,\" says one. \"We ARE,\" say the others."])
+    h(FARM + "|snow=1,roof=f4f8ff,wall=dce4ec", 18, 26, 4, room="post"); h(GER("2e6ab0"), 26, 26, 4, deep=2, knock=["*Somebody is beating a drum, or a carpet, or a drum with a carpet on it."]); h(STORE + "|hue=150", 32, 26, 3, knock=["*The candle store. No knocking. No smoking. No sneezing."]); h(GER("3a8a5a"), 36, 26, 4, deep=2, room="scarf"); h(GER("d09a2c"), 41, 26, 4, deep=2, knock=["*Six children in one bed look at Lee. \"We're not asleep,\" says one. \"We ARE,\" say the others."])
     # booths on the south bank by the river, and stalls standing on the ice
     m.prop("made/barrels", 7, 21, 1.8) if m.g[21][7] == "*" else None
     for x, y, p in ((10, 17, TEA + "|hue=200"), (13, 17, BASKET + "|hue=20"), (18, 18, POTS + "|hue=190"), (21, 18, COAL + "|hue=-10,flip=1"), (27, 18, BASKET + "|hue=210,flip=1"), (30, 17, TEA + "|hue=100"), (34, 16, POTS + "|flip=1"), (37, 16, BASKET + "|hue=130"), (40, 15, COAL + "|hue=220")): m.prop(p, x, y, 2.1, solid=2)
@@ -279,7 +279,7 @@ def quests(C):
     C.recruit("batu", "Batu", "Post rider", "front", ["r.dash", "r.orders"], "scout", "fm-batu", ("rider", ["finesse"], ["might"]))
     C.quest("fmletter", "The letter that never got there", "batu", ["Can you keep a secret? It's my grandfather. Sukh. He was the best post rider there ever was.", "He's got a little box, and he won't let me open it. He says there's one letter in there. ONE that never got delivered. In his whole life.",
         "He used to come to the fire every night and tell everybody the news. Now he just sits and looks at the box. He won't talk to me about it. He might talk to you."],
-        [dict(todo="Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)", who="sukh", talk=["Batu told you, did he? Hmph. ...Well. Sit down.", "Fifty winters ago I had one letter left. The snow came down so thick that I couldn't see my own horse. She turned round and took me home. She was cleverer than me.", "Next day I went back. But a camp can move, on the steppe. They'd packed up their gers and gone. I looked for two winters.",
+        [dict(todo="Talk to Grandfather Sukh about the box. (The Winter Market, the ger with the red band, right by the river, at the west end.)", who="sukh", talk=["Batu told you, did he? Hmph. ...Well. Sit down.", "Fifty winters ago I had one letter left. The snow came down so thick that I couldn't see my own horse. She turned round and took me home. She was cleverer than me.", "Next day I went back. But a camp can move, on the steppe. They'd packed up their gers and gone. I looked for two winters.",
                 "L:And nobody ever came to ask about it?", "Nobody knew. It's only a letter. *He holds the box very tightly.* But somebody wrote it, and somebody never got it. And I'm too old to ride.", "L:I'm not.",
                 "*He looks at Lee for a long time. Then he opens the box, and ties a little bell on Lee's coat.", "If you carry the post, you wear the bell. That way, they hear you coming. Ask Elder Baatar, in the Ring Camp. He never forgets a camp."]),
          dict(todo="Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)", who="elder", talk=["*Ting, ting.* A post bell! I haven't heard one of those since I had hair.", "*He holds the letter up to the light. The snow has washed off the name. But under it, very small, there's one line.", "*TO THE GIRL IN THE LAST GER ON THE WEST SIDE, WHO KEEPS HER DOOR OPEN.", "Hm! Families always put their gers in the same place in the ring. So she'd be on the west side still. Now then, post rider."],
@@ -287,7 +287,7 @@ def quests(C):
          dict(todo="Find the girl on the west side of the Ring Camp, who keeps her door open.", who="sleepy", talk=["*Ting, ting. An old, old lady looks up from her step. Behind her, the door is wide open, and the light is on.", "Post? For ME? Nobody writes to me, little one. Everyone I know lives in shouting distance.", "*She opens it. Her hands are shaking a bit, so Lee helps.",
                 "*DEAR ODVAL. YOU DON'T KNOW MY NAME. I WAS THE MAN IN THE SNOW. I SAW YOUR LIGHT, AND YOUR DOOR WAS OPEN, AND YOU GAVE ME SOUP. I WENT BEFORE YOU WOKE UP. I NEVER SAID THANK YOU.", "*I HAVE A LITTLE GIRL NOW. I'VE CALLED HER ODVAL, AFTER YOU. SO THAT SHE'LL LEAVE HER DOOR OPEN TOO.",
                 "I thought he'd just gone. I thought he didn't like the soup.", "*She reads it again. Then she holds it against her coat.", "There's a girl with my name. She'd be all grown up. I wonder where she is."],
-              ask=("Another Odval... Lee has heard that name before. Where?", "The lady at the market gate!", ["The boot-seller, on the ice", "The goat in the queue"], ["You KNOW her? She's HERE? Oh, run! Run, post rider! Ring the bell!"], "*Lee thinks. No, that wasn't it. Somebody told him to keep to the bits with stalls on. Somebody by a gate...")),
+              ask=("Another Odval... Lee has heard that name before. Where?", "The lady at the market gate!", ["The boot-seller, on the ice", "The goat in the queue"], ["You KNOW her? She's HERE? Oh, run! Run, post rider! Ring the bell!"], "*Lee thinks. No, that wasn't it. Somebody by a gate told him to mind the ice. Now, who was that?")),
          dict(todo="Run and tell the other Odval! She's at the south gate of the Winter Market.", who="gate", talk=["*Ting, ting, ting!", "Slow down, slow down! What is it?", "*Lee tells her. All of it. The snow, and the soup, and the open door.", "My father told me that story every night. The girl with the light on. He wrote to her, and he never heard back. He always wondered.", "L:She got it. She got it today.", "*Auntie Odval takes off her good blue scarf, and folds it over both her hands.",
                 "You give one of these with BOTH hands. It means all of me is saying it. I'm going to take it to her myself. Mind the gate for me!"])],
         ["You DID it? It got there?", "*Batu runs all the way to his grandfather's ger. Lee hears the bell go ting. Then he doesn't hear anything for a while.", "*When Batu comes back, his nose is very red. He says it's the cold.", "He's coming to the fire tonight. He wants to tell everybody the news. HIS news.", "He says you're to keep the bell. And he says, that big lamp of yours: if you ever light it for us, we'll come. He says a rider can see a lamp from a very long way off.", C.G["sett"](**{"frostmoor.done": True})], [70, "gl-postbell"],
@@ -302,7 +302,7 @@ def quests(C):
          dict(todo="Take the horsehair to Nomin, in the Song Ger.", who="nomin", talk=["Perfect. Each string isn't one hair, you see. It's more than a hundred, all lying side by side. One fat string, and one thin one."],
               ask=("\"So. Which one sings the low note?\"", "The fat one", ["The thin one", "The one nearest the horse"], ["That's right. A heavy string wobbles more slowly, and slow wobbles make low notes.", "*She tunes it. She plays one long, soft note, and everyone in the ger stops talking.", "Grandmother Dulmaa knows the words. Take her the fiddle. Her hands are better for this than mine. And walk softly."], "Think of a big bell and a little bell. Which one goes DONG?")),
          dict(todo="Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)", who="dulmaa", talk=["Ah. You've brought it. Good. Bring it to the pens, child, and stand by me. It isn't a loud song. It's hardly a song at all.", "It just says the same thing, over and over. This one's yours. This one's yours. This one's yours."]),
-         dict(todo="Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)", at=(RC, 36, 17), look="fm-yak", name="A yak with her back turned", talk=["*The mother yak won't turn round. Close by, on very wobbly legs, is the smallest yak in the world. It's shivering.", "*Grandmother Dulmaa begins to play. She sings, very low. The same few notes, round and round. Snow comes down. Nobody moves.", "*Nothing happens for a long time.", "*Then one big ear turns.", "*The yak looks round. She looks for a good long while. And then she puts down her great heavy head, and starts to lick the snow off her calf.", "*Lee finds that he's holding Charlee quite tightly."])],
+         dict(todo="Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)", at=(RC, 36, 17), look="fm-yakback", name="A yak with her back turned", talk=["*The mother yak won't turn round. Close by, on very wobbly legs, is the smallest yak in the world. It's shivering.", "*Grandmother Dulmaa begins to play. She sings, very low. The same few notes, round and round. Snow comes down. Nobody moves.", "*Nothing happens for a long time.", "*Then one big ear turns.", "*The yak looks round. She looks for a good long while. And then she puts down her great heavy head, and starts to lick the snow off her calf.", "*Lee finds that he's holding Charlee quite tightly."])],
         ["Grandmother Dulmaa brought my fiddle back herself. She told me. She let it feed? She really did? Oh.", "*Nomin sits down, and doesn't say anything for a bit.", "I don't know why it works. My grandmother didn't know, either. Maybe everybody just needs somebody to say it to them enough times.", "This string's left over. You keep it."], [60, "gl-horsehair"],
         ["They've called the calf Lee. I hope you don't mind. It's a girl."], yes="I'll get you some strings")
     C.person("yakmum", RC, 36, 17, "fm-yak", "The mother yak", ["*She looks at Lee. Then she moves, just a little, so that he can see the calf.", "*She's very proud. She'd like you to say so."], when={"flag": "quest.fmsong.5"}, warm=True)
@@ -353,9 +353,12 @@ def guide(C):
 
 def camp(C):
     """Oyun's old camp (maps.py), painted with the same gers as the rest of the town, a lake that's frozen, and its two storehouses."""
-    C.dress(FM, [("made/ger:c8502e", 4, 5, 3), ("made/ger:2e6ab0", 10, 4, 3), ("made/ger:3a8a5a", 18, 5, 3), ("made/ger:d09a2c", 5, 12, 3), ("made/ger:8a4a9a", 22, 11, 3), (STORE, 25, 4, 3), (STORE + "|hue=200", 25, 16, 3),
-        ("made/signpost", 13.6, 5, 1.2, 1), ("made/signpost", 2, 18, 1.2, 1), ("made/lantern", 17, 2, 1, 1), ("made/haystack", 7, 17, 1.5, "flat"), ("made/icelake", 13.6, 18, 7.9, "flat")],
-        cover=[(4, 3, 6, 5), (10, 2, 12, 4), (18, 3, 20, 5), (5, 10, 7, 12), (22, 9, 24, 11), (25, 3, 27, 4), (25, 15, 27, 16), (7, 17, 7, 17)], grade={**SNOW, "water": ((196, 220, 236), .9, 1.25), "path": ((186, 170, 150), .6, 1.0)})
+    awake = [f"g{i}" for i in (64, 65, *range(68, 111))]  # not in the sad scene, g67
+    C.thing("post1", FM, 14, 6, "The signpost", ["*UP: THE WINTER MARKET. HOT DUMPLINGS. LEFT: THE RING CAMP. MIND THE GOAT."], when={"stage": awake})
+    C.thing("post2", FM, 3, 20, "The signpost", ["*LEFT: THE RING CAMP. MIND THE GOAT. Something has eaten the corner of the sign."], when={"stage": awake})
+    C.dress(FM, [("made/ger:c8502e", 4, 5, 3), ("made/ger:2e6ab0", 10, 4, 3), ("made/ger:3a8a5a", 18, 5, 3), ("made/ger:d09a2c", 5, 12, 3), ("made/ger:8a4a9a", 22, 11, 3), (STORE, 25, 4, 3), (STORE + "|hue=200", 25, 18, 3),
+        ("made/signpost", 13.6, 5, 1.2, 1), ("made/signpost", 2, 18, 1.2, 1), ("made/lantern", 17, 2, 1, 1), ("made/haystack", 7, 17, 1.5, "flat"), ("made/icelake", 13.9, 20, 8.9, "flat")],
+        cover=[(4, 3, 6, 5), (10, 2, 12, 4), (18, 3, 20, 5), (5, 10, 7, 12), (22, 9, 24, 11), (25, 3, 27, 4), (25, 17, 27, 18), (7, 17, 7, 17)], grade={**SNOW, "water": ((196, 220, 236), .9, 1.25), "rock": ((176, 188, 208), .85, 1.12), "path": ((186, 170, 150), .6, 1.0)})
 
 
 def art(A):
@@ -391,16 +394,16 @@ def art(A):
     def soft(im, k, pts, blur):  # cuts a picture to a shape whose edge melts away
         m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon(pts, fill=255); m = m.filter(ImageFilter.GaussianBlur(k * blur)); a = np.array(im); a[..., 3] = (a[..., 3] * (np.asarray(m) / 255.)).astype(np.uint8); im.paste(Image.fromarray(a), (0, 0))
 
-    @thing(7.9, 5.9)
+    @thing(8.9, 7.4)
     def icelake(im, d, k, _="1"):  # frozen right across, with a few long cracks and some drifted snow
         d.rectangle((0, 0, im.width, im.height), fill=(186, 212, 228)); r = np.random.default_rng(5); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(lay)
-        for _i in range(26): x, y, z = r.uniform(0, 7.9) * k, r.uniform(0, 5.9) * k, r.uniform(.4, 1.1) * k; q.ellipse((x - z * 1.6, y - z * .5, x + z * 1.6, y + z * .5), fill=((226, 240, 248, 120), (156, 194, 216, 110))[_i % 2])
+        for _i in range(26): x, y, z = r.uniform(0, 8.9) * k, r.uniform(0, 7.4) * k, r.uniform(.4, 1.1) * k; q.ellipse((x - z * 1.6, y - z * .5, x + z * 1.6, y + z * .5), fill=((226, 240, 248, 120), (156, 194, 216, 110))[_i % 2])
         im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .25))); q = ImageDraw.Draw(im)
         for _i in range(9):
-            x, y, a = r.uniform(.8, 7), r.uniform(.8, 5), r.uniform(0, 6.28); p = [(x * k, y * k)]
+            x, y, a = r.uniform(.8, 7.4), r.uniform(.8, 6.4), r.uniform(0, 6.28); p = [(x * k, y * k)]
             for _j in range(6): a += r.uniform(-.5, .5); x += np.cos(a) * .38; y += np.sin(a) * .26; p.append((x * k, y * k))
             q.line(p, fill=(140, 176, 200, 255), width=6); q.line([(u + 4, v + 6) for u, v in p], fill=(244, 250, 254, 255), width=4)
-        soft(im, k, [((3.95 + np.cos(a) * 3.72 * (1 + .03 * np.sin(5 * a))) * k, (2.95 + np.sign(np.sin(a)) * abs(np.sin(a)) ** .7 * 2.75) * k) for a in np.linspace(0, 6.283, 80)], .07)
+        soft(im, k, [((4.45 + np.sign(np.cos(a)) * abs(np.cos(a)) ** .42 * 4.3 * (1 + .015 * np.sin(5 * a))) * k, (3.7 + np.sign(np.sin(a)) * abs(np.sin(a)) ** .42 * 3.5) * k) for a in np.linspace(0, 6.283, 80)], .07)
 
     @thing(4, 9)
     def icefall(im, d, k, _="1"):

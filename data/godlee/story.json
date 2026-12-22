@@ -10516,7 +10516,43 @@
        ],
        "else": [
         {
-         "toast": "That's one. Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
+         "if": {
+          "flag": "quest.csparcel.1.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.csparcel.1.2"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: ."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Brother Cook."
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.csparcel.1.2"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: Dolkar."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Dolkar and Brother Cook."
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -11475,7 +11511,43 @@
        ],
        "else": [
         {
-         "toast": "That's one. Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
+         "if": {
+          "flag": "quest.csparcel.1.0"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.csparcel.1.2"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: ."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Brother Cook."
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.csparcel.1.2"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: Mother Yeshi."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Mother Yeshi and Brother Cook."
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -12502,7 +12574,19 @@
        ],
        "else": [
         {
-         "toast": "That's one. Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall)."
+         "if": {
+          "flag": "quest.csbell.2.0"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: ."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Tandin the wind-watcher."
+          }
+         ]
         }
        ]
       }
@@ -12591,7 +12675,43 @@
        ],
        "else": [
         {
-         "toast": "That's one. Deliver three parcels: the inn (the market, top step), the Great Loom Hall (the Weavers' Quarter), and the monks' kitchen (Monastery Heights)."
+         "if": {
+          "flag": "quest.csparcel.1.0"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.csparcel.1.1"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: ."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Dolkar."
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.csparcel.1.1"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: Mother Yeshi."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Mother Yeshi and Dolkar."
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -13140,7 +13260,19 @@
        ],
        "else": [
         {
-         "toast": "That's one. Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall)."
+         "if": {
+          "flag": "quest.csbell.2.1"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: ."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Brother Thinley and his very long horn."
+          }
+         ]
         }
        ]
       }
@@ -14482,7 +14614,43 @@
      ],
      "else": [
       {
-       "toast": "That's one. Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks."
+       "if": {
+        "flag": "quest.csmap.1.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.csmap.1.2"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: ."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Something papery."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.csmap.1.2"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: Something papery."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Something papery and Something papery."
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -14535,7 +14703,43 @@
      ],
      "else": [
       {
-       "toast": "That's one. Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks."
+       "if": {
+        "flag": "quest.csmap.1.0"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.csmap.1.2"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: ."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Something papery."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.csmap.1.2"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: Something papery."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Something papery and Something papery."
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -14588,7 +14792,43 @@
      ],
      "else": [
       {
-       "toast": "That's one. Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks."
+       "if": {
+        "flag": "quest.csmap.1.0"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.csmap.1.1"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: ."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Something papery."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.csmap.1.1"
+         },
+         "then": [
+          {
+           "toast": "Good! Still to go: Something papery."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Good! Still to go: Something papery and Something papery."
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -15537,7 +15777,43 @@
        ],
        "else": [
         {
-         "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+         "if": {
+          "flag": "quest.eggeyser.1.0"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.eggeyser.1.2"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: ."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Big Helga the smith."
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.eggeyser.1.2"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: Leif."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Leif and Big Helga the smith."
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -15790,7 +16066,43 @@
        ],
        "else": [
         {
-         "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+         "if": {
+          "flag": "quest.eggeyser.1.0"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.eggeyser.1.1"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: ."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Thora the shepherd."
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.eggeyser.1.1"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: Leif."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Leif and Thora the shepherd."
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -16638,7 +16950,43 @@
        ],
        "else": [
         {
-         "toast": "That's one. Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell)."
+         "if": {
+          "flag": "quest.eggeyser.1.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.eggeyser.1.2"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: ."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Big Helga the smith."
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.eggeyser.1.2"
+           },
+           "then": [
+            {
+             "toast": "Good! Still to go: Thora the shepherd."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Good! Still to go: Thora the shepherd and Big Helga the smith."
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -20200,7 +20548,7 @@
                    },
                    "then": [
                     {
-                     "choose": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+                     "choose": "Talk to Grandfather Sukh about the box. (The Winter Market, the ger with the red band, right by the river, at the west end.)",
                      "options": [
                       {
                        "label": "I'm on it",
@@ -20269,7 +20617,7 @@
                  }
                 },
                 {
-                 "toast": "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)"
+                 "toast": "Talk to Grandfather Sukh about the box. (The Winter Market, the ger with the red band, right by the river, at the west end.)"
                 }
                ]
               },
@@ -21320,7 +21668,7 @@
          "do": [
           {
            "say": "",
-           "text": "Lee thinks. No, that wasn't it. Somebody told him to keep to the bits with stalls on. Somebody by a gate..."
+           "text": "Lee thinks. No, that wasn't it. Somebody by a gate told him to mind the ice. Now, who was that?"
           }
          ]
         },
@@ -21329,7 +21677,7 @@
          "do": [
           {
            "say": "",
-           "text": "Lee thinks. No, that wasn't it. Somebody told him to keep to the bits with stalls on. Somebody by a gate..."
+           "text": "Lee thinks. No, that wasn't it. Somebody by a gate told him to mind the ice. Now, who was that?"
           }
          ]
         }
@@ -21894,6 +22242,132 @@
    "name": "Something glinting"
   },
   {
+   "id": "frostmoor-post1",
+   "map": "gl-frostmoor",
+   "x": 14,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "UP: THE WINTER MARKET. HOT DUMPLINGS. LEFT: THE RING CAMP. MIND THE GOAT."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "The signpost"
+  },
+  {
+   "id": "frostmoor-post2",
+   "map": "gl-frostmoor",
+   "x": 3,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "LEFT: THE RING CAMP. MIND THE GOAT. Something has eaten the corner of the sign."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g64",
+     "g65",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "The signpost"
+  },
+  {
    "id": "frostmoor-hush1",
    "map": "gl-frostmoor",
    "x": 15,
@@ -21953,7 +22427,7 @@
    "map": "gl-fm-ring",
    "x": 36,
    "y": 17,
-   "look": "fm-yak",
+   "look": "fm-yakback",
    "talk": [
     {
      "say": "",
@@ -22558,7 +23032,7 @@
   {
    "id": "wild-frostmoor",
    "map": "gl-frostmoor",
-   "x": 3,
+   "x": 12,
    "y": 11,
    "look": "glint",
    "talk": [
@@ -22567,7 +23041,128 @@
     }
    ],
    "when": {
-    "flag": "glKind"
+    "flag": "glKind",
+    "stage": [
+     "g1",
+     "g2",
+     "g3",
+     "g4",
+     "g5",
+     "g6",
+     "g7",
+     "g8",
+     "g9",
+     "g10",
+     "g11",
+     "g12",
+     "g13",
+     "g14",
+     "g15",
+     "g16",
+     "g17",
+     "g18",
+     "g19",
+     "g20",
+     "g21",
+     "g22",
+     "g23",
+     "g24",
+     "g25",
+     "g26",
+     "g27",
+     "g28",
+     "g29",
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110",
+     "g111",
+     "g112",
+     "g113",
+     "g114",
+     "g115",
+     "g116",
+     "g117",
+     "g118",
+     "g119",
+     "g120"
+    ]
    },
    "name": "Something rustling"
   },
@@ -22783,7 +23378,7 @@
    "id": "ring-frost-crown",
    "map": "gl-frostmoor",
    "x": 12,
-   "y": 14,
+   "y": 15,
    "look": "glint",
    "talk": [
     {
@@ -22791,7 +23386,128 @@
     }
    ],
    "when": {
-    "flag": "glKind"
+    "flag": "glKind",
+    "stage": [
+     "g1",
+     "g2",
+     "g3",
+     "g4",
+     "g5",
+     "g6",
+     "g7",
+     "g8",
+     "g9",
+     "g10",
+     "g11",
+     "g12",
+     "g13",
+     "g14",
+     "g15",
+     "g16",
+     "g17",
+     "g18",
+     "g19",
+     "g20",
+     "g21",
+     "g22",
+     "g23",
+     "g24",
+     "g25",
+     "g26",
+     "g27",
+     "g28",
+     "g29",
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g68",
+     "g69",
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110",
+     "g111",
+     "g112",
+     "g113",
+     "g114",
+     "g115",
+     "g116",
+     "g117",
+     "g118",
+     "g119",
+     "g120"
+    ]
    },
    "name": "The Frostmoor Crown"
   },
@@ -23964,7 +24680,7 @@
   {
    "id": "q-eagler-find",
    "map": "gl-frostmoor",
-   "x": 29,
+   "x": 28,
    "y": 13,
    "look": "glint",
    "talk": [
@@ -24309,8 +25025,8 @@
   {
    "id": "q-solongo-fight",
    "map": "gl-frostmoor",
-   "x": 14,
-   "y": 10,
+   "x": 4,
+   "y": 11,
    "look": "glint",
    "talk": [
     {
@@ -25081,7 +25797,7 @@
   {
    "id": "q-temur-12",
    "map": "gl-frostmoor",
-   "x": 3,
+   "x": 6,
    "y": 18,
    "look": "rc-temur",
    "talk": [
@@ -25091,15 +25807,11 @@
    ],
    "when": {
     "flag": [
-     "glOyun",
+     "glHounds",
      "chair.nan"
     ],
     "not": "met.temur",
     "stage": [
-     "g64",
-     "g65",
-     "g66",
-     "g67",
      "g68",
      "g69",
      "g100",
@@ -44628,6 +45340,10 @@
       "text": "\"Who could tell? It was night. It was grey. There's no sun to steer by in a blizzard.\""
      },
      {
+      "say": "oyun",
+      "text": "\"And if you're cold, the Winter Market is up the north path. Hot dumplings. Somebody there may have heard something.\""
+     },
+     {
       "set": {
        "glOyun": true
       }
@@ -53896,7 +54612,7 @@
   "story.sigga.9": [
    {
     "say": "sigga",
-    "text": "\"Forty years our clans argued over that spring. You got them asking questions instead of shouting.\""
+    "text": "\"Our clans stopped speaking, all because of that spring. You got them asking questions instead of shouting.\""
    },
    {
     "say": "sigga",

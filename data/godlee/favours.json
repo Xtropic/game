@@ -730,12 +730,8 @@
  "temur": {
   "name": "Temur",
   "where": "Frostmoor",
-  "flag": "glOyun",
+  "flag": "glHounds",
   "stages": [
-   "g64",
-   "g65",
-   "g66",
-   "g67",
    "g68",
    "g69",
    "g100",
@@ -881,7 +877,7 @@
   "name": "Batu, who wants to ride",
   "where": "The Winter Market",
   "steps": [
-   "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+   "Talk to Grandfather Sukh about the box. (The Winter Market, the ger with the red band, right by the river, at the west end.)",
    "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
    "Find the girl on the west side of the Ring Camp, who keeps her door open.",
    "Run and tell the other Odval! She's at the south gate of the Winter Market."
