@@ -13,8 +13,8 @@ const parts = [
     await turn(a, "s-two", f("s.two")); await a.has("the stairs are open", f("s.stair")); await a.shot("05-square"); await a.use("find-roofcoins"); await a.use("hodhod-roofs"); await a.through(34, 29, CO);
   },
   async (a) => { // the Court of Oranges: a mirror on wheels, a fountain in the way
-    await a.shot("06-oranges"); await a.use("golnar"); await a.shot("07-golnar"); await turn(a, "o-one", f("o.one")); await a.to(30, 27); await a.fight("gl-adv-morning-glintcats"); await a.shove("cart", 0, -1, 2); await a.shove("cart", 1, 0, 5); await a.has("the mirror is in its place", "set.morning-cart"); await a.shot("08-cart");
-    await a.use("tap"); await a.has("the fountain is off", f("quiet")); await turn(a, "o-low", f("o.low")); await a.has("light all round the garden", f("o.court")); await a.shot("09-garden"); await a.use("find-orangebox"); await a.through(38, 35, PO);
+    await a.shot("06-oranges"); await a.use("golnar"); await a.shot("07-golnar"); await turn(a, "o-one", f("o.one")); await turn(a, "o-low", f("o.low")); await a.to(30, 27); await a.fight("gl-adv-morning-glintcats"); await a.use("tap"); await a.has("the fountain is off", f("quiet")); await a.shove("cart", 0, -1, 2); await a.shove("cart", 1, 0, 5); await a.has("the mirror is in its place", "set.morning-cart"); await a.shot("08-cart");
+     await a.has("light all round the garden", f("o.court")); await a.shot("09-garden"); await a.use("find-orangebox"); await a.through(38, 35, PO);
   },
   async (a) => { // the Still Pools: still water is a mirror
     await a.shot("10-pools"); await a.use("rest-pools"); await a.use("jets"); await a.has("the west pool is still", f("jet")); await a.shot("11-still"); await a.to(13, 23); await a.to(10, 25); await a.fight("gl-adv-morning-beetles"); await a.has("the west sun", f("p.left")); await a.shot("12-west");
@@ -26,7 +26,7 @@ const parts = [
     await a.to(38, 24, true); await a.fight("gl-adv-morning-mixed").catch(() => {}); await a.use("window"); await a.through(45, 15, MI);
   },
   async (a) => { // the Mirror Hall: one beam in two
-    await a.shot("19-mirrors"); await a.use("prism"); await a.use("hodhod-mirrors"); await turn(a, "m-a", f("m.a")); await turn(a, "m-c", f("m.c")); await a.shot("20-top"); await a.to(26, 18); await a.fight("gl-adv-morning-reflections"); await turn(a, "m-s", f("m.s")); await a.has("both at once", f("m.twins")); await a.shot("21-star");
+    await a.shot("19-mirrors"); await a.use("prism"); await a.use("hodhod-mirrors"); await turn(a, "m-c", f("m.c")); await a.shot("20-top"); await a.to(26, 18); await a.fight("gl-adv-morning-reflections"); await turn(a, "m-s", f("m.s")); await a.has("both at once", f("m.twins")); await a.shot("21-star");
     await a.use("loose-mirrornook"); await a.use("find-mirrorhat"); await a.has("another hat", "hat.teacosy2"); await a.through(38, 33, DA);
   },
   async (a) => { // the Hall of Mornings
@@ -35,6 +35,6 @@ const parts = [
   },
 ];
 const on = (...k) => Object.fromEntries(k.map((x) => [x, true]));
-const had = [on(q(1), q(2), f("r.one"), f("r.gate"), f("s.two"), f("s.stair"), f("mirror")), on(q(3), f("cats"), f("quiet"), f("o.one"), f("o.low"), f("o.court"), "set.morning-cart"), on(q(4), f("bugs"), f("still"), f("p.b"), f("p.left"), f("p.right"), f("p.both")), on(q(5), f("w.up"), f("w.side"), f("w.red"), f("w.blue"), f("w.gold"), f("w.all"), f("riders")), on(q(6), f("m.a"), f("m.c"), f("m.s"), f("m.north"), f("m.south"), f("m.twins"), f("lees"))];
+const had = [on(q(1), q(2), f("r.one"), f("r.gate"), f("s.two"), f("s.stair"), f("mirror")), on(q(3), f("cats"), f("quiet"), f("o.one"), f("o.low"), f("o.court"), "set.morning-cart"), on(q(4), f("bugs"), f("still"), f("p.b"), f("p.left"), f("p.right"), f("p.both")), on(q(5), f("w.up"), f("w.side"), f("w.red"), f("w.blue"), f("w.gold"), f("w.all"), f("riders")), on(q(6), f("m.c"), f("m.s"), f("m.north"), f("m.south"), f("m.twins"), f("lees"))];
 const from = [[GD, 14, 20], [CO, 8, 2], [PO, 22, 2], [WI, 3, 15], [MI, 3, 15], [DA, 25, 2]], only = Number(process.env.PART ?? 0), i = Math.max(0, only - 1);
 await adventure("morning", { map: from[i][0], x: from[i][1], y: from[i][2], flags: { stage: "g61", glStar: true, glKind: true, "chair.nan": true, ...Object.assign({}, ...had.slice(0, i)), ...(i > 1 ? { "at.morning-cart": "41,26" } : {}) }, xp: 1500 }, async (a) => { for (const part of only ? [parts[i]] : parts) await part(a); });
