@@ -181,7 +181,7 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
     expect(A.maps.reduce((n, m) => n + MAPS[m].rows.length * MAPS[m].rows[0].length, 0) / 144).toBeGreaterThanOrEqual(25);
     for (const h of A.hats) expect(HATS.some((x) => x.id === h.id)).toBe(true); expect(ways.length).toBeGreaterThan(0);
   });
-  it.each([["the day it opens", A.first], ["years later, with a lighthouse of his own", { ...A.first, stage: "g110", glStar: true, glKind: true, "chair.nan": true }]] as [string, Flags][])("can be finished, and can never trap him, whatever he does (%s)", (_w, first) => {
+  it.each([["the day it opens", A.first], ["years later, with a lighthouse of his own", { ...A.first, stage: "g110", glStar: true, glKind: true, "chair.nan": true }]] as [string, Flags][])("can be finished, and can never trap him, whatever he does (%s)", async (_w, first) => {
     const inStates = asked(parts.states), quiet = new Set(A.quiet), care = new Set<string>();
     for (const m of A.maps) for (const f of place(m).asks) if (!quiet.has(f) && (!/^(found|hat)\./.test(f) || inStates.has(f))) care.add(f);
     const keys = [...care].sort(), resets = new Map<string, string>(); // what is put right each time he comes in only matters while he is there
@@ -196,6 +196,7 @@ describe.each(ADVENTURES.filter((a) => !only || a.id === only).map((a) => [a.nam
     const way = ways[0], start = outcomes(way.do, { map: way.map, x: way.at[0], y: way.at[1], flags: first })[0]; id({ ...start, flags: { ...first, ...start.set } as Flags }, "in", -1);
     const OUT = -1; // out of the place altogether, by one of its ways out
     for (let i = 0; i < all.length && i < 60000; i++) {
+      if (i % 200 === 0) await new Promise((r) => setTimeout(r)); // lets the test runner hear from us: a minute of silence counts as an error
       const n = all[i], r = room(n, mild, care); if (n.flags[A.goal]) done.add(i);
       if (r.plan.nodes.length) { for (const a of r.plan.near) near.add(a); for (const f of r.plan.got) got.add(f); } // the finds and the friends are picked up whenever he likes: noted, not waited for
       const js = r.leads.map((t) => { if (!mine(t.map)) { out.add(i); return OUT; } const flags = { ...n.flags }; for (const [f, v] of Object.entries(t.set)) if (!care.has(f)) continue; else if (v === undefined) delete flags[f]; else flags[f] = v; return id({ map: t.map, x: t.x, y: t.y, flags }, t.why, i); });

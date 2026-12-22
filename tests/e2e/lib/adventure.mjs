@@ -24,7 +24,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
     for (let i = 0; i < todo.length; i++) {
       const [a, b] = todo[i], me = id(a, b); if (goal.has(me)) { const path = []; for (let k = me; k !== -1; k = from.get(k)) path.unshift([k % W, (k / W) | 0]); return path; }
       if (goes.has(me) && i) continue;
-      for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const c = a + dx, d = b + dy; if (!from.has(id(c, d)) && ok(c, d)) { from.set(id(c, d), me); todo.push([c, d]); } }
+      for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { let c = a + dx, d = b + dy; if (ok(c, d) && (m.kindAt(a, b) === "ice" || m.kindAt(c, d) === "ice")) while (m.kindAt(c, d) === "ice" && ok(c + dx, d + dy)) { c += dx; d += dy; } /* on ice he goes till something stops him */ if (!from.has(id(c, d)) && ok(c, d)) { from.set(id(c, d), me); todo.push([c, d]); } }
     }
     return null;
   }, [x, y, beside]);
@@ -50,7 +50,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
       if (path.length === 1) { const s = await state(); return s; }
       await frame(2); await page.keyboard.down("Shift"); let i = 0, stop = false, last = "";
       while (i < path.length - 1 && !stop) {
-        const dx = path[i + 1][0] - path[i][0], dy = path[i + 1][1] - path[i][1]; let j = i + 1; while (j + 1 < path.length && path[j + 1][0] - path[j][0] === dx && path[j + 1][1] - path[j][1] === dy) j++;
+        const dx = Math.sign(path[i + 1][0] - path[i][0]), dy = Math.sign(path[i + 1][1] - path[i][1]); let j = i + 1; while (j + 1 < path.length && path[j + 1][0] - path[j][0] === dx && path[j + 1][1] - path[j][1] === dy) j++;
         const off = await page.evaluate(([x, y, dx]) => { const p = window.__lull.scene().player; return dx ? p.y - (y * 16 - 2) : p.x - (x * 16 + 2); }, [path[i][0], path[i][1], dx]);
         if (Math.abs(off) > 3) { const d = -Math.sign(off); await leg(KEY[dx ? `0,${d}` : `${d},0`], path[i][0], path[i][1], dx ? 0 : d, dx ? d : 0); } // into the middle of the path first
         const what = await leg(KEY[`${dx},${dy}`], path[j][0], path[j][1], dx, dy); walked += j - i; last = what; if (what !== "there") stop = true; i = j;
