@@ -445,7 +445,7 @@ def clonk2(im, d, k, _="1"):  # Old Clonk in his new copper pot, with room to sp
 
 
 @thing(3.2, 2.6)
-def sealpup(im, d, k, _="1"): _figure(im, k, MINE + "pup.webp", .05, .03, 3.1)  # three weeks old, and still in his white fluff
+def sealpup(im, d, k, arg="right"): _figure(im, k, MINE + "pup.webp", .05, .03, 3.1, flip=arg == "left")  # three weeks old, and still in his white fluff
 
 
 @thing(3.2, 2.6)
@@ -523,14 +523,20 @@ def geyser(im, d, k, col="8fe0f0"):  # hot water going up like a fountain
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .025)))
 
 
+def _drown(im, k, dry=0):
+    """Seen down through deep water: blue, faint and soft. dry: how many tiles at the top still stick out."""
+    a = np.asarray(im).astype(np.float32).copy(); y = np.arange(a.shape[0])[:, None] / k; w = np.clip((y - dry) * 6, 0, 1); lum = a[..., :3].mean(-1, keepdims=True); a[..., :3] = a[..., :3] * (1 - .72 * w[..., None]) + (lum * .35 + np.array((16, 84, 118), np.float32)) * .72 * w[..., None]; a[..., 3] *= 1 - .45 * w; im.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
+
+
 @thing(3.6, 2.5)
 def coral(im, d, k, col="ff7a8c"):  # living coral: a whole town of tiny animals
-    c = rgbof(col); r = np.random.default_rng(sum(c)); lay = Image.new("L", im.size, 0); g = ImageDraw.Draw(lay)
+    sunk = col.endswith("-sunk"); c = rgbof(col[:6]); r = np.random.default_rng(sum(c)); lay = Image.new("L", im.size, 0); g = ImageDraw.Draw(lay)
     def branch(x, y, an, l, w):
         if l < .12: g.ellipse(((x - w * .8) * k, (y - w * .8) * k, (x + w * .8) * k, (y + w * .8) * k), fill=255); return
         x1, y1 = x + math.cos(an) * l, y + math.sin(an) * l; g.line(_p(k, (x, y), (x1, y1)), fill=255, width=int(w * 2 * k)); g.ellipse(((x1 - w) * k, (y1 - w) * k, (x1 + w) * k, (y1 + w) * k), fill=255); [branch(x1, y1, an + s * r.uniform(.3, .65), l * r.uniform(.6, .78), w * .8) for s in (-1, 1)]
     for x, an in ((1.45, -1.9), (1.8, -1.55), (2.15, -1.2)): branch(x, 2.38, an, .52, .085)
     shade(im, (0, 0, 3.6 * k, 2.5 * k), c, lambda m: m.bitmap((0, 0), lay, fill=255), .7, 1.25)
+    if sunk: _drown(im, k)
 
 
 @thing(1.3, 1.1)
@@ -540,7 +546,7 @@ def glowshell(im, d, k, col="ffd6f0"):  # a shell with a light in it
 
 
 @thing(6, 4.2)
-def wreck(im, d, k, _="1"):  # the Saucy Sprat, on her side in the mud
+def wreck(im, d, k, arg="dry"):  # the Saucy Sprat, on her side in the mud. "sunk": high tide, with only her mast showing
     q = ImageDraw.Draw(im); hull = _p(k, (.15, 1.75), (1.0, 1.55), (5.1, 1.95), (5.9, 1.35), (5.55, 2.85), (4.7, 3.75), (1.6, 3.95), (.65, 3.2)); q.line(_p(k, (2.9, 2.0), (1.75, .15)), fill=INK, width=int(.24 * k)); q.line(_p(k, (2.9, 2.0), (1.75, .15)), fill=(138, 100, 64), width=int(.16 * k)); q.line(_p(k, (1.35, .95), (2.95, .55)), fill=INK, width=int(.16 * k)); q.line(_p(k, (1.35, .95), (2.95, .55)), fill=(150, 110, 70), width=int(.1 * k))
     shade(im, (1.2 * k, .6 * k, 3.0 * k, 1.75 * k), (196, 186, 160), lambda m: m.polygon(_p(k, (1.42, 1.0), (2.9, .62), (2.75, 1.05), (2.95, 1.35), (2.5, 1.3), (2.3, 1.62), (2.05, 1.3), (1.75, 1.6)), fill=255), .7, 1.15)
     shade(im, (.1 * k, 1.3 * k, 5.95 * k, 4.0 * k), (136, 92, 56), lambda m: m.polygon(hull, fill=255), .5, 1.25, 6); q = ImageDraw.Draw(im); q.polygon(_p(k, (.55, 1.82), (1.05, 1.68), (4.95, 2.1), (5.5, 1.78), (4.9, 2.4), (1.1, 2.12)), fill=(58, 38, 26))
@@ -548,6 +554,7 @@ def wreck(im, d, k, _="1"):  # the Saucy Sprat, on her side in the mud
     q.line(_p(k, (.35, 2.2), (2.8, 2.55), (5.7, 2.1)), fill=(62, 124, 150), width=int(.15 * k), joint="curve"); q.polygon(_p(k, (2.95, 2.85), (3.5, 2.72), (3.95, 2.95), (3.8, 3.45), (3.3, 3.55), (2.9, 3.3)), fill=(30, 20, 18)); [q.line(_p(k, a, b), fill=(120, 82, 50), width=int(.07 * k)) for a, b in (((3.1, 2.75), (3.25, 3.05)), ((3.7, 2.8), (3.6, 3.1)), ((3.35, 3.55), (3.42, 3.25)))]
     for i, x in enumerate((1.0, 1.35, 4.5, 4.85)): q.ellipse(((x - .1) * k, (3.0 + .2 * (i % 2)) * k, (x + .1) * k, (3.18 + .2 * (i % 2)) * k), fill=(206, 196, 170), outline=INK, width=4)
     for x, y in ((.9, 3.6), (2.3, 3.95), (4.6, 3.75)): [q.line(_p(k, (x, y), (x + dx, y - .5)), fill=(76, 122, 60), width=int(.07 * k)) for dx in (-.16, 0, .18)]
+    if arg == "sunk": _drown(im, k, 1.25)
 
 # a place's own pictures live beside it, in advart_<id>.py
 import glob, importlib, os  # noqa: E402

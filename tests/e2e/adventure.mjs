@@ -43,6 +43,7 @@ const parts = [
     // this time he runs: the wave has to be close enough to see all the way, and never quite catch him
     await a.page.evaluate(() => { const s = window.__lull.scene(), g = (window.__gaps = []); const t = setInterval(() => { if (s.map.file.id !== "gl-gg-clock") return clearInterval(t); const hz = s.story.hazards.find((h) => h.map === "gl-gg-clock" && h.when.flag.includes?.("gurgle.washed")); if (s.front && hz) g.push([s.steamT, s.front.get(s.feetTile().join()) - (s.steamT - hz.wait) / hz.spreadEvery]); }, 100); });
     for (let i = 0; i < 4 && (await a.to(39, 20)).tile[1] < 22; i++) console.log("  caught again, and tries again"); await a.through(34, 31, SH); const gaps = (await a.page.evaluate(() => window.__gaps)).filter(([t]) => t > 5.5).map(([, g]) => g); console.log(`ok: ran for it, the wave ${Math.min(...gaps).toFixed(1)} to ${Math.max(...gaps).toFixed(1)} tiles behind`); await a.has("the end", f("done"), q("end")); await a.shot("25-end");
+    for (const k of [1, 2, 3]) { await a.use("button2"); await a.choose("Throw it"); } await a.has("Button fetched all three", f("present3")); await a.shot("26-button");
     await a.through(41, 6, CK); await a.through(21, 31, ST); await a.through(16, 0, CK); await a.through(34, 31, SH); await a.through(0, 12, HB); if ((await a.state()).stage !== "g8") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
   },
 ];
