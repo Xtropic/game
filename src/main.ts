@@ -77,7 +77,7 @@ async function boot(): Promise<void> {
   // screen size: bigger on a TV (Edge on Xbox) so words read from the sofa; the menu can change it
   const zoomNow = () => game.setZoom(settings.get("screenSize") || device.autoZoom(), settings.get("screenEdges"));
   zoomNow(); settings.onChange(zoomNow); window.addEventListener("resize", zoomNow);
-  setupTv(game, scene);
+  setupTv(game, scene, !!skip);
   // a controller picked up (or put down for the keyboard or a finger): redraw, so every prompt names the right buttons
   device.onChange(() => game.scenes.resize(game.width, game.height));
   audio.onChange((on) => { game.voices.muted = !on; if (!on) game.voices.stop(); scene.toast((on ? "Sound on" : "Sound off") + (padState.used ? "" : " (N)")); });

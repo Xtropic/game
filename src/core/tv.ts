@@ -10,7 +10,11 @@ import { padState } from "./input";
 
 interface BackHost { backOpensMenu(): boolean; }
 
-export function setupTv(game: Game, scene: BackHost): void {
+/** How long before the Xbox card shows if no button gets through, in ms. After New Game the page has just loaded itself afresh
+ *  on a press of A, so the pad was with the game a moment ago: the card waits, instead of covering the story's first lines. */
+export const cardWait = (fresh: boolean): number => (fresh ? 25000 : 1500);
+
+export function setupTv(game: Game, scene: BackHost, fresh = false): void {
   if (typeof window === "undefined") return;
   // Back -> B, while a controller is about or on a TV. Chromium skips history entries made without a real press, and after
   // each Back it won't count new ones until the next press, so a stack of them is made on each press, ready for several Backs.
@@ -50,7 +54,7 @@ export function setupTv(game: Game, scene: BackHost): void {
     Object.assign(d.style, { position: "fixed", left: "50%", bottom: "7%", transform: "translateX(-50%)", width: "max-content", maxWidth: "80vw", padding: "16px 24px", borderRadius: "14px", background: "rgba(20,16,12,0.95)", border: "3px solid #e0c070", color: "#fff4dc", font: `${Math.round(innerHeight / 40)}px Georgia, serif`, lineHeight: "1.4", textAlign: "center", zIndex: "70", pointerEvents: "none", transition: "opacity .5s" });
     let t = 0;
     const show = (ms: number) => { clearTimeout(t); t = window.setTimeout(() => { d.style.opacity = "1"; document.body.appendChild(d); }, ms); };
-    show(1500);
+    show(cardWait(fresh));
     game.pads.onPress.push(() => { clearTimeout(t); d.remove(); });
     window.addEventListener("pointerdown", (e) => { if (e.isTrusted) show(1500); }, true);
   }
