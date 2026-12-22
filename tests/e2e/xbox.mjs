@@ -65,7 +65,9 @@ try {
   check(await free(), "an old save whose spot is now a wall lands on open ground"); await g.shot("landed");
   await edit("(d) => { d.place.map = 'gl-gone'; }"); await g.reload(); await play(g); check((await g.ex()).map === "gl-puddlebrook" && (await coin(g)) === 42, "a place that's gone puts him in the village with everything he has");
   // New Game keeps the old one
-  await g.reload(); await g.btn(DOWN); await g.btn(A); await g.shot("newgame"); await g.btn(A); await g.btn(A); await g.wait(1500); await g.ready(); await g.settle();
+  await g.reload(); await g.btn(DOWN); await g.btn(A); await g.shot("newgame"); await g.btn(A);
+  await g.f.evaluate(() => { window.__before = true; }); await g.btn(A).catch(() => undefined); // the last A stores the old game and loads the page afresh, which can take a slow machine a good while
+  await g.f.waitForFunction(() => !window.__before && window.__lull?.explore, null, { timeout: 120000 }); await g.ready(); await g.settle();
   check((await g.ex()).stage === "g1" && (await coin(g)) === 0, "New Game starts afresh");
   check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "old")), "...and the old game is kept");
   await g.f.evaluate(() => window.__lull.menu()); await g.f.evaluate(() => window.__lull.scene().menu.host.load("old")); await g.wait(2500); await g.ready(); check(await g.f.evaluate(() => window.__lull.saves().some((s) => s.slot === "last" || s.slot === "old")), "the game a load replaced is kept"); await play(g); check((await coin(g)) === 42, "...and loads again from Menu > Save (and isn't saved over on the way out)");
