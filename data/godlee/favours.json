@@ -824,9 +824,9 @@
   "name": "Dema the bell-ringer",
   "where": "Monastery Heights",
   "steps": [
-   "Look inside the bell tower (top right of Monastery Heights).",
-   "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).",
-   "Go back to the great bell and work it out."
+   "Find out what people are waiting for: Tsomo at the Thousand Cups (the market), Old Penjor the toy-maker (the Weavers' Quarter) and Nima the boat-builder (the docks).",
+   "Go back to Dema at the bell tower and work it out.",
+   "Ring the great bell, inside the tower (top right of Monastery Heights)."
   ],
   "city": true
  },

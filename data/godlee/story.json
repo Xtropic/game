@@ -217,7 +217,6 @@
   "q-csmap-1c-find": "Something papery",
   "q-csmap-3-find": "X marks the spot",
   "dema": "Dema",
-  "q-csbell-1-find": "The great bell",
   "q-csbell-3-find": "The great bell",
   "cloudspire-pem": "Grandmother Pem",
   "q-csyak-3-find": "Dumpling the yak",
@@ -10076,20 +10075,174 @@
      ],
      "else": [
       {
-       "say": "cloudspire-deck",
-       "text": "\"Pull up a bit of floor. Best seat in the city. Look: nothing but cloud, all the way to the edge of the world.\""
-      },
-      {
-       "say": "cloudspire-deck",
-       "text": "\"Every cloud down there is only tiny drops of water. But one big puffy one weighs as much as a hundred elephants.\""
-      },
-      {
-       "say": "rhea",
-       "text": "\"So why doesn't it fall down?\""
-      },
-      {
-       "say": "cloudspire-deck",
-       "text": "\"The drops are so small the air can hold them up. Like dust in a sunbeam. Elephants should try it.\""
+       "if": {
+        "stage": [
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "cloudspire-deck",
+         "text": "\"Nothing but cloud, all the way to the edge of the world! Isn't it WONDERFULLY dull?\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103"
+          ]
+         },
+         "then": [
+          {
+           "say": "cloudspire-deck",
+           "text": "\"No grey ships for nine days. They've all gone east. That's not good news, is it?\""
+          },
+          {
+           "say": "",
+           "text": "She folds up the telescope, and puts it in Lee's hands for a moment. It's warm."
+          },
+          {
+           "say": "cloudspire-deck",
+           "text": "\"Have a look. That's what you're looking after.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "stage": [
+             "g36",
+             "g37",
+             "g38",
+             "g39",
+             "g40",
+             "g41",
+             "g42",
+             "g43",
+             "g44",
+             "g45",
+             "g46",
+             "g47",
+             "g48",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g56",
+             "g57",
+             "g58",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g63",
+             "g64",
+             "g65",
+             "g66",
+             "g67",
+             "g68",
+             "g69",
+             "g70",
+             "g71",
+             "g72",
+             "g73",
+             "g74",
+             "g75",
+             "g76",
+             "g77",
+             "g78",
+             "g79",
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g84",
+             "g85",
+             "g86",
+             "g87",
+             "g88",
+             "g89",
+             "g90",
+             "g91",
+             "g92",
+             "g93",
+             "g94",
+             "g95",
+             "g96",
+             "g97",
+             "g98",
+             "g99"
+            ]
+           },
+           "then": [
+            {
+             "say": "cloudspire-deck",
+             "text": "\"I've counted three grey ships this week, all going the other way. And do you know what else? There's a light down there at night, on the headland, right by the sea.\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"That's us. That's the lighthouse.\""
+            },
+            {
+             "say": "cloudspire-deck",
+             "text": "\"Is it? Then I'll wave. You won't see me. I'll wave anyway.\""
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "glClashDone"
+             },
+             "then": [
+              {
+               "say": "",
+               "text": "Her telescope is pointing at the sky. She doesn't look round."
+              },
+              {
+               "say": "cloudspire-deck",
+               "text": "\"Five grey ships. I watched them come. I thought they were weather.\""
+              },
+              {
+               "say": "cloudspire-deck",
+               "text": "\"I've looked out for this city for thirty years, and I never said a word till they were overhead. So now I look up AND down.\""
+              }
+             ],
+             "else": [
+              {
+               "say": "cloudspire-deck",
+               "text": "\"Pull up a bit of floor. Best seat in the city. Look: nothing but cloud, all the way to the edge of the world.\""
+              },
+              {
+               "say": "cloudspire-deck",
+               "text": "\"Every cloud down there is only tiny drops of water. But one big puffy one weighs as much as a hundred elephants.\""
+              },
+              {
+               "say": "rhea",
+               "text": "\"So why doesn't it fall down?\""
+              },
+              {
+               "say": "cloudspire-deck",
+               "text": "\"The drops are so small the air can hold them up. Like dust in a sunbeam. Elephants should try it.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -10113,14 +10266,104 @@
        "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
-     "else": [
+     "else": []
+    },
+    {
+     "if": {
+      "flag": "quest.csbell.1",
+      "not": [
+       "quest.csbell.2",
+       "quest.csbell.1.0"
+      ]
+     },
+     "then": [
       {
        "say": "cloudspire-teakeep",
-       "text": "\"Sit, sit. The tall jar is butter tea. The small jar is for people who are brave.\""
+       "text": "\"I was in the stands. I saw that little old lady put down her flask, and hold up the sky with her two hands.\""
       },
       {
        "say": "cloudspire-teakeep",
-       "text": "\"Up here water boils before it's as hot as it gets down by the sea. So we brew our tea for longer, and we never rush.\""
+       "text": "\"And I ran. I never went back to say thank you.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"She'd say you did the right thing. Then she'd ask for a cup of tea.\""
+      },
+      {
+       "say": "cloudspire-teakeep",
+       "text": "\"...I'd open the shop again. I would! But I'm not going to be the FIRST. If Nima came out, I'd come out.\""
+      },
+      {
+       "set": {
+        "quest.csbell.1.0": true
+       }
+      },
+      {
+       "if": {
+        "flag": "quest.csbell.1.1"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.csbell.1.2"
+         },
+         "then": [
+          {
+           "set": {
+            "quest.csbell.2": true
+           }
+          },
+          {
+           "toast": "Go back to Dema at the bell tower and work it out."
+          }
+         ],
+         "else": [
+          {
+           "toast": "One more to go: Nima the boat-builder (the docks)."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.csbell.1.2"
+         },
+         "then": [
+          {
+           "toast": "One more to go: Old Penjor the toy-maker (the Weavers' Quarter)."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Two more to go: Old Penjor the toy-maker (the Weavers' Quarter) and Nima the boat-builder (the docks)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.cloudspire"
+       },
+       "then": [
+        {
+         "say": "cloudspire-teakeep",
+         "text": "\"Oh. It's you. We heard what you did.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "cloudspire-teakeep",
+         "text": "\"Sit, sit. The tall jar is butter tea. The small jar is for people who are brave.\""
+        },
+        {
+         "say": "cloudspire-teakeep",
+         "text": "\"Up here water boils before it's as hot as it gets down by the sea. So we brew our tea for longer, and we never rush.\""
+        }
+       ]
       }
      ]
     }
@@ -10531,23 +10774,189 @@
        ],
        "else": [
         {
-         "say": "cloudspire-innkeep",
-         "text": "\"Four beds, clean sheets, and only one of them snores.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"The beds snore?\""
-        },
-        {
-         "say": "cloudspire-innkeep",
-         "text": "\"The one by the wall. We've stopped asking why.\""
-        },
-        {
-         "heal": true
-        },
-        {
-         "say": "",
-         "text": "Lee has a sit down and a biscuit. Everyone feels a great deal better."
+         "if": {
+          "stage": [
+           "g104",
+           "g105",
+           "g106",
+           "g107",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "cloudspire-innkeep",
+           "text": "\"Full house! Every bed! There's a man in the bath, and he says he's never slept better.\""
+          },
+          {
+           "heal": true
+          },
+          {
+           "say": "",
+           "text": "Lee has a sit down and a biscuit. Everyone feels a great deal better."
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "stage": [
+             "g100",
+             "g101",
+             "g102",
+             "g103"
+            ]
+           },
+           "then": [
+            {
+             "say": "cloudspire-innkeep",
+             "text": "\"Sit. Eat. I won't ask where you're off to. I've made it for eight, so nobody goes without.\""
+            },
+            {
+             "heal": true
+            },
+            {
+             "say": "",
+             "text": "Lee has a sit down and a very large lunch. Everyone feels a great deal better."
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "stage": [
+               "g36",
+               "g37",
+               "g38",
+               "g39",
+               "g40",
+               "g41",
+               "g42",
+               "g43",
+               "g44",
+               "g45",
+               "g46",
+               "g47",
+               "g48",
+               "g49",
+               "g50",
+               "g51",
+               "g52",
+               "g53",
+               "g54",
+               "g55",
+               "g56",
+               "g57",
+               "g58",
+               "g59",
+               "g60",
+               "g61",
+               "g62",
+               "g63",
+               "g64",
+               "g65",
+               "g66",
+               "g67",
+               "g68",
+               "g69",
+               "g70",
+               "g71",
+               "g72",
+               "g73",
+               "g74",
+               "g75",
+               "g76",
+               "g77",
+               "g78",
+               "g79",
+               "g80",
+               "g81",
+               "g82",
+               "g83",
+               "g84",
+               "g85",
+               "g86",
+               "g87",
+               "g88",
+               "g89",
+               "g90",
+               "g91",
+               "g92",
+               "g93",
+               "g94",
+               "g95",
+               "g96",
+               "g97",
+               "g98",
+               "g99"
+              ]
+             },
+             "then": [
+              {
+               "say": "cloudspire-innkeep",
+               "text": "\"They've come up out of the cellar, one at a time. Mostly when I was frying onions.\""
+              },
+              {
+               "say": "cloudspire-innkeep",
+               "text": "\"The bed's started snoring again. I nearly cried.\""
+              },
+              {
+               "heal": true
+              },
+              {
+               "say": "",
+               "text": "Lee has a sit down and a biscuit. Everyone feels a great deal better."
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "glClashDone"
+               },
+               "then": [
+                {
+                 "say": "cloudspire-innkeep",
+                 "text": "\"Shh. There's eleven people asleep in my cellar. They've been down there since the grey ships came. They say it's the food.\""
+                },
+                {
+                 "say": "cloudspire-innkeep",
+                 "text": "\"Upstairs I've got four empty beds. Even the one that snores has gone quiet.\""
+                },
+                {
+                 "heal": true
+                },
+                {
+                 "say": "",
+                 "text": "Lee has a sit down and a biscuit. Everyone feels a great deal better."
+                }
+               ],
+               "else": [
+                {
+                 "say": "cloudspire-innkeep",
+                 "text": "\"Four beds, clean sheets, and only one of them snores.\""
+                },
+                {
+                 "say": "rhea",
+                 "text": "\"The beds snore?\""
+                },
+                {
+                 "say": "cloudspire-innkeep",
+                 "text": "\"The one by the wall. We've stopped asking why.\""
+                },
+                {
+                 "heal": true
+                },
+                {
+                 "say": "",
+                 "text": "Lee has a sit down and a biscuit. Everyone feels a great deal better."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -12175,18 +12584,104 @@
        "text": "\"We're busy.\""
       }
      ],
-     "else": [
-      {
-       "say": "cloudspire-toys",
-       "text": "\"Watch this top. Standing still, it falls over. Spinning, it stays up. The faster it goes, the harder it is to tip.\""
-      },
-      {
-       "say": "cloudspire-toys",
-       "text": "\"I've made nine hundred tops, two hundred kites, and one wooden duck that frightens people. Don't look at the duck.\""
-      },
+     "else": []
+    },
+    {
+     "if": {
+      "flag": "quest.csbell.1",
+      "not": [
+       "quest.csbell.2",
+       "quest.csbell.1.1"
+      ]
+     },
+     "then": [
       {
        "say": "",
-       "text": "Lee looks at the duck. The duck is already looking at Lee."
+       "text": "The duck is at the window, keeping watch."
+      },
+      {
+       "say": "cloudspire-toys",
+       "text": "\"I've made a hundred new kites. It's no good flying one on your own, though. You just look silly.\""
+      },
+      {
+       "say": "cloudspire-toys",
+       "text": "\"If Tsomo opened up her tea house, I'd be out there like a shot. But somebody else has to go first.\""
+      },
+      {
+       "set": {
+        "quest.csbell.1.1": true
+       }
+      },
+      {
+       "if": {
+        "flag": "quest.csbell.1.0"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.csbell.1.2"
+         },
+         "then": [
+          {
+           "set": {
+            "quest.csbell.2": true
+           }
+          },
+          {
+           "toast": "Go back to Dema at the bell tower and work it out."
+          }
+         ],
+         "else": [
+          {
+           "toast": "One more to go: Nima the boat-builder (the docks)."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.csbell.1.2"
+         },
+         "then": [
+          {
+           "toast": "One more to go: Tsomo, at the Thousand Cups (the market)."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Two more to go: Tsomo, at the Thousand Cups (the market) and Nima the boat-builder (the docks)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.cloudspire"
+       },
+       "then": [
+        {
+         "say": "cloudspire-toys",
+         "text": "\"We're busy.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "cloudspire-toys",
+         "text": "\"Watch this top. Standing still, it falls over. Spinning, it stays up. The faster it goes, the harder it is to tip.\""
+        },
+        {
+         "say": "cloudspire-toys",
+         "text": "\"I've made nine hundred tops, two hundred kites, and one wooden duck that frightens people. Don't look at the duck.\""
+        },
+        {
+         "say": "",
+         "text": "Lee looks at the duck. The duck is already looking at Lee."
+        }
+       ]
       }
      ]
     }
@@ -12548,70 +13043,14 @@
     },
     {
      "if": {
-      "flag": "quest.csbell.end"
+      "flag": "glClashDone"
      },
      "then": [
       {
        "if": {
-        "flag": "chair.nan"
+        "flag": "quest.csbell.end"
        },
        "then": [
-        {
-         "say": "dema",
-         "text": "\"You need a bell for foggy nights, up at your lighthouse. And you need somebody who isn't afraid of the dark any more. That's me.\""
-        },
-        {
-         "set": {
-          "met.dema": true
-         }
-        },
-        {
-         "toast": "Dema the bell-ringer joins the lighthouse! Menu > Party: choose who travels with Lee."
-        }
-       ],
-       "else": [
-        {
-         "say": "cloudspire-dema",
-         "text": "\"The little monks come and listen every windy night now. We bring cushions.\""
-        }
-       ]
-      }
-     ],
-     "else": [
-      {
-       "if": {
-        "flag": "quest.csbell.4"
-       },
-       "then": [
-        {
-         "say": "cloudspire-dema",
-         "text": "\"It's the WIND? It's just my bell, singing along?\""
-        },
-        {
-         "say": "",
-         "text": "She goes right up to the tower, and puts both hands on the wall, and listens. She's smiling."
-        },
-        {
-         "say": "cloudspire-dema",
-         "text": "\"Don't block it up. I like it now. It was never a ghost. It was a duet.\""
-        },
-        {
-         "set": {
-          "quest.csbell.end": true
-         }
-        },
-        {
-         "pay": -70,
-         "then": []
-        },
-        {
-         "add": {
-          "have.gl-bellbead": 1
-         }
-        },
-        {
-         "toast": "Found: 70 coin and Little bronze bell"
-        },
         {
          "if": {
           "flag": "chair.nan"
@@ -12619,7 +13058,7 @@
          "then": [
           {
            "say": "dema",
-           "text": "\"You need a bell for foggy nights, up at your lighthouse. And you need somebody who isn't afraid of the dark any more. That's me.\""
+           "text": "\"Kuenga can ring it while I'm away. He has to jump. But a lighthouse that can only shine isn't much use in fog, is it? You need somebody to make a NOISE. That's me.\""
           },
           {
            "set": {
@@ -12633,7 +13072,7 @@
          "else": [
           {
            "say": "cloudspire-dema",
-           "text": "\"If you ever live somewhere with a bell, I'd like to come and ring it.\""
+           "text": "\"Morning, noon and sunset again. They open their doors before I've even finished ringing.\""
           }
          ]
         }
@@ -12641,54 +13080,90 @@
        "else": [
         {
          "if": {
-          "flag": "quest.csbell.1"
+          "flag": "quest.csbell.4"
          },
          "then": [
           {
+           "say": "cloudspire-dema",
+           "text": "\"They came out. They all came out. Did you see their faces? Every one of them thought they were the only one who was scared.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"I should have come back sooner, to see if you were all right. I'm sorry.\""
+          },
+          {
+           "say": "cloudspire-dema",
+           "text": "\"You came. That's the bit that counts.\""
+          },
+          {
+           "say": "",
+           "text": "She lays one hand flat on the bell. It's still humming."
+          },
+          {
+           "say": "cloudspire-dema",
+           "text": "\"Listen. That big lamp of yours. If you ever light it because you need somebody, I'll ring this till my arms drop off. And every sky-boat on the mountain will come.\""
+          },
+          {
+           "set": {
+            "quest.csbell.end": true
+           }
+          },
+          {
+           "pay": -70,
+           "then": []
+          },
+          {
+           "add": {
+            "have.gl-bellbead": 1
+           }
+          },
+          {
+           "set": {
+            "cloudspire.done": true
+           }
+          },
+          {
+           "toast": "Found: 70 coin and Little bronze bell"
+          },
+          {
            "if": {
-            "flag": "quest.csbell.3"
+            "flag": "chair.nan"
            },
            "then": [
             {
-             "choose": "Go back to the great bell and work it out.",
-             "options": [
-              {
-               "label": "I'm on it",
-               "do": []
-              },
-              {
-               "label": "Just chat",
-               "do": [
-                {
-                 "if": {
-                  "flag": "kd.broken.cloudspire"
-                 },
-                 "then": [
-                  {
-                   "say": "cloudspire-dema",
-                   "text": "\"We're busy.\""
-                  }
-                 ],
-                 "else": [
-                  {
-                   "say": "cloudspire-dema",
-                   "text": "\"Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault.\""
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
+             "say": "dema",
+             "text": "\"Kuenga can ring it while I'm away. He has to jump. But a lighthouse that can only shine isn't much use in fog, is it? You need somebody to make a NOISE. That's me.\""
+            },
+            {
+             "set": {
+              "met.dema": true
+             }
+            },
+            {
+             "toast": "Dema the bell-ringer joins the lighthouse! Menu > Party: choose who travels with Lee."
             }
            ],
            "else": [
             {
+             "say": "cloudspire-dema",
+             "text": "\"If you ever live somewhere with a bell, I'd like to come and ring it.\""
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.csbell.1"
+           },
+           "then": [
+            {
              "if": {
-              "flag": "quest.csbell.2"
+              "flag": "quest.csbell.3"
              },
              "then": [
               {
-               "choose": "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).",
+               "choose": "Ring the great bell, inside the tower (top right of Monastery Heights).",
                "options": [
                 {
                  "label": "I'm on it",
@@ -12699,42 +13174,78 @@
                  "do": [
                   {
                    "if": {
-                    "flag": "kd.broken.cloudspire"
+                    "flag": "quest.csbell.2",
+                    "not": [
+                     "quest.csbell.3"
+                    ]
                    },
                    "then": [
                     {
                      "say": "cloudspire-dema",
-                     "text": "\"We're busy.\""
+                     "text": "\"Well? What are they waiting for?\""
+                    },
+                    {
+                     "say": "rhea",
+                     "text": "\"Each other. Tsomo's waiting for Nima. Nima's waiting for Penjor. And Penjor's waiting for Tsomo.\""
+                    },
+                    {
+                     "say": "",
+                     "text": "Dema draws it with her finger on the dusty wall. It goes round, and round, and round."
+                    },
+                    {
+                     "say": "cloudspire-dema",
+                     "text": "\"Then it'll never happen! Everyone's going \"after you\", and nobody's ever first!\""
+                    },
+                    {
+                     "choose": "How can Lee get them all out?",
+                     "options": [
+                      {
+                       "label": "Tell them there's cake",
+                       "do": [
+                        {
+                         "say": "",
+                         "text": "Lee thinks about it. But whoever he asks will only say \"after you\" again. Is there a way that nobody has to be first?"
+                        }
+                       ]
+                      },
+                      {
+                       "label": "Make them all go first, at the very same moment",
+                       "do": [
+                        {
+                         "say": "rhea",
+                         "text": "\"Nobody has to be first if everybody goes together. They just need something that says NOW. Something the whole city can hear.\""
+                        },
+                        {
+                         "say": "",
+                         "text": "Lee looks at the tower. Dema looks at the tower."
+                        },
+                        {
+                         "say": "cloudspire-dema",
+                         "text": "\"...Oh! Oh, that's what it's FOR.\""
+                        },
+                        {
+                         "set": {
+                          "quest.csbell.3": true
+                         }
+                        },
+                        {
+                         "toast": "Ring the great bell, inside the tower (top right of Monastery Heights)."
+                        }
+                       ]
+                      },
+                      {
+                       "label": "Ask Tsomo again, but louder",
+                       "do": [
+                        {
+                         "say": "",
+                         "text": "Lee thinks about it. But whoever he asks will only say \"after you\" again. Is there a way that nobody has to be first?"
+                        }
+                       ]
+                      }
+                     ]
                     }
                    ],
                    "else": [
-                    {
-                     "say": "cloudspire-dema",
-                     "text": "\"Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault.\""
-                    }
-                   ]
-                  }
-                 ]
-                }
-               ]
-              }
-             ],
-             "else": [
-              {
-               "if": {
-                "flag": "quest.csbell.1"
-               },
-               "then": [
-                {
-                 "choose": "Look inside the bell tower (top right of Monastery Heights).",
-                 "options": [
-                  {
-                   "label": "I'm on it",
-                   "do": []
-                  },
-                  {
-                   "label": "Just chat",
-                   "do": [
                     {
                      "if": {
                       "flag": "kd.broken.cloudspire"
@@ -12749,8 +13260,118 @@
                       {
                        "say": "cloudspire-dema",
                        "text": "\"Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault.\""
+                      },
+                      {
+                       "say": "cloudspire-dema",
+                       "text": "\"One ring, and every door in the city opens. It's the best feeling in the world.\""
                       }
                      ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.csbell.2"
+               },
+               "then": [
+                {
+                 "if": {
+                  "flag": "quest.csbell.2",
+                  "not": [
+                   "quest.csbell.3"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "say": "cloudspire-dema",
+                   "text": "\"Well? What are they waiting for?\""
+                  },
+                  {
+                   "say": "rhea",
+                   "text": "\"Each other. Tsomo's waiting for Nima. Nima's waiting for Penjor. And Penjor's waiting for Tsomo.\""
+                  },
+                  {
+                   "say": "",
+                   "text": "Dema draws it with her finger on the dusty wall. It goes round, and round, and round."
+                  },
+                  {
+                   "say": "cloudspire-dema",
+                   "text": "\"Then it'll never happen! Everyone's going \"after you\", and nobody's ever first!\""
+                  },
+                  {
+                   "choose": "How can Lee get them all out?",
+                   "options": [
+                    {
+                     "label": "Tell them there's cake",
+                     "do": [
+                      {
+                       "say": "",
+                       "text": "Lee thinks about it. But whoever he asks will only say \"after you\" again. Is there a way that nobody has to be first?"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Make them all go first, at the very same moment",
+                     "do": [
+                      {
+                       "say": "rhea",
+                       "text": "\"Nobody has to be first if everybody goes together. They just need something that says NOW. Something the whole city can hear.\""
+                      },
+                      {
+                       "say": "",
+                       "text": "Lee looks at the tower. Dema looks at the tower."
+                      },
+                      {
+                       "say": "cloudspire-dema",
+                       "text": "\"...Oh! Oh, that's what it's FOR.\""
+                      },
+                      {
+                       "set": {
+                        "quest.csbell.3": true
+                       }
+                      },
+                      {
+                       "toast": "Ring the great bell, inside the tower (top right of Monastery Heights)."
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Ask Tsomo again, but louder",
+                     "do": [
+                      {
+                       "say": "",
+                       "text": "Lee thinks about it. But whoever he asks will only say \"after you\" again. Is there a way that nobody has to be first?"
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.cloudspire"
+                   },
+                   "then": [
+                    {
+                     "say": "cloudspire-dema",
+                     "text": "\"We're busy.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "cloudspire-dema",
+                     "text": "\"Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault.\""
+                    },
+                    {
+                     "say": "cloudspire-dema",
+                     "text": "\"One ring, and every door in the city opens. It's the best feeling in the world.\""
                     }
                    ]
                   }
@@ -12759,51 +13380,198 @@
                ],
                "else": [
                 {
-                 "toast": "Go back to the great bell and work it out."
+                 "if": {
+                  "flag": "quest.csbell.1"
+                 },
+                 "then": [
+                  {
+                   "choose": "Find out what people are waiting for: Tsomo at the Thousand Cups (the market), Old Penjor the toy-maker (the Weavers' Quarter) and Nima the boat-builder (the docks).",
+                   "options": [
+                    {
+                     "label": "I'm on it",
+                     "do": []
+                    },
+                    {
+                     "label": "Just chat",
+                     "do": [
+                      {
+                       "if": {
+                        "flag": "quest.csbell.2",
+                        "not": [
+                         "quest.csbell.3"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "say": "cloudspire-dema",
+                         "text": "\"Well? What are they waiting for?\""
+                        },
+                        {
+                         "say": "rhea",
+                         "text": "\"Each other. Tsomo's waiting for Nima. Nima's waiting for Penjor. And Penjor's waiting for Tsomo.\""
+                        },
+                        {
+                         "say": "",
+                         "text": "Dema draws it with her finger on the dusty wall. It goes round, and round, and round."
+                        },
+                        {
+                         "say": "cloudspire-dema",
+                         "text": "\"Then it'll never happen! Everyone's going \"after you\", and nobody's ever first!\""
+                        },
+                        {
+                         "choose": "How can Lee get them all out?",
+                         "options": [
+                          {
+                           "label": "Tell them there's cake",
+                           "do": [
+                            {
+                             "say": "",
+                             "text": "Lee thinks about it. But whoever he asks will only say \"after you\" again. Is there a way that nobody has to be first?"
+                            }
+                           ]
+                          },
+                          {
+                           "label": "Make them all go first, at the very same moment",
+                           "do": [
+                            {
+                             "say": "rhea",
+                             "text": "\"Nobody has to be first if everybody goes together. They just need something that says NOW. Something the whole city can hear.\""
+                            },
+                            {
+                             "say": "",
+                             "text": "Lee looks at the tower. Dema looks at the tower."
+                            },
+                            {
+                             "say": "cloudspire-dema",
+                             "text": "\"...Oh! Oh, that's what it's FOR.\""
+                            },
+                            {
+                             "set": {
+                              "quest.csbell.3": true
+                             }
+                            },
+                            {
+                             "toast": "Ring the great bell, inside the tower (top right of Monastery Heights)."
+                            }
+                           ]
+                          },
+                          {
+                           "label": "Ask Tsomo again, but louder",
+                           "do": [
+                            {
+                             "say": "",
+                             "text": "Lee thinks about it. But whoever he asks will only say \"after you\" again. Is there a way that nobody has to be first?"
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ],
+                       "else": [
+                        {
+                         "if": {
+                          "flag": "kd.broken.cloudspire"
+                         },
+                         "then": [
+                          {
+                           "say": "cloudspire-dema",
+                           "text": "\"We're busy.\""
+                          }
+                         ],
+                         "else": [
+                          {
+                           "say": "cloudspire-dema",
+                           "text": "\"Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault.\""
+                          },
+                          {
+                           "say": "cloudspire-dema",
+                           "text": "\"One ring, and every door in the city opens. It's the best feeling in the world.\""
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Ring the great bell, inside the tower (top right of Monastery Heights)."
+                  }
+                 ]
                 }
                ]
               }
              ]
             }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "cloudspire-dema",
-           "text": "\"Shh. Listen. I ring the bell three times a day. But lately it hums on its own. At night. With nobody there.\""
-          },
-          {
-           "say": "cloudspire-dema",
-           "text": "\"The little monks say it's a ghost. I'm not scared. I just don't go in any more. Or near it. Or look at it.\""
-          },
-          {
-           "say": "cloudspire-dema",
-           "text": "\"You like finding things out, don't you? Would you... look at it for me?\""
-          },
-          {
-           "choose": "Help?",
-           "options": [
+           ],
+           "else": [
             {
-             "label": "I'll go and look",
-             "do": [
-              {
-               "set": {
-                "quest.csbell.1": true
-               }
-              },
-              {
-               "toast": "Look inside the bell tower (top right of Monastery Heights)."
-              }
-             ]
+             "say": "cloudspire-dema",
+             "text": "\"I haven't rung it. Not since the grey ships. I rang it that day as a warning, you see, as hard as I could. So now when people hear it, they'll think...\""
             },
             {
-             "label": "Not now",
-             "do": []
+             "say": "",
+             "text": "She looks down at the city. All the curtains are shut."
+            },
+            {
+             "say": "cloudspire-dema",
+             "text": "\"They won't come out. I've stood here for days, watching. A door opens a crack. Then it shuts again.\""
+            },
+            {
+             "say": "cloudspire-dema",
+             "text": "\"Would you knock on a few? You were there. They saw you. Just find out what they're waiting for.\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll go and knock",
+               "do": [
+                {
+                 "set": {
+                  "quest.csbell.1": true
+                 }
+                },
+                {
+                 "toast": "Find out what people are waiting for: Tsomo at the Thousand Cups (the market), Old Penjor the toy-maker (the Weavers' Quarter) and Nima the boat-builder (the docks)."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
             }
            ]
           }
          ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.cloudspire"
+       },
+       "then": [
+        {
+         "say": "cloudspire-dema",
+         "text": "\"We're busy.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "cloudspire-dema",
+         "text": "\"Morning, noon and sunset. That's me. If you're ever late for dinner on this mountain, it's my fault.\""
+        },
+        {
+         "say": "cloudspire-dema",
+         "text": "\"One ring, and every door in the city opens. It's the best feeling in the world.\""
         }
        ]
       }
@@ -12886,12 +13654,158 @@
      ],
      "else": [
       {
-       "say": "cloudspire-flags",
-       "text": "\"Blue, white, red, green, yellow. Always in that order. Sky, air, fire, water, earth.\""
-      },
-      {
-       "say": "cloudspire-flags",
-       "text": "\"The wind wears them out, and we hang new ones. We don't mind. That's what they're for.\""
+       "if": {
+        "stage": [
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "cloudspire-flags",
+         "text": "\"Blue, white, red, green, yellow. And one with a dog on it. That one stays up for good.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103"
+          ]
+         },
+         "then": [
+          {
+           "say": "cloudspire-flags",
+           "text": "\"I've sewn one extra. It's got every colour on it, and a small brown splodge. That's the dog.\""
+          },
+          {
+           "say": "ash",
+           "text": "\"Wuff!\""
+          },
+          {
+           "say": "cloudspire-flags",
+           "text": "\"It'll be flying when you come back. Both of you. I'm not taking it down till then.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "stage": [
+             "g36",
+             "g37",
+             "g38",
+             "g39",
+             "g40",
+             "g41",
+             "g42",
+             "g43",
+             "g44",
+             "g45",
+             "g46",
+             "g47",
+             "g48",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g56",
+             "g57",
+             "g58",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g63",
+             "g64",
+             "g65",
+             "g66",
+             "g67",
+             "g68",
+             "g69",
+             "g70",
+             "g71",
+             "g72",
+             "g73",
+             "g74",
+             "g75",
+             "g76",
+             "g77",
+             "g78",
+             "g79",
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g84",
+             "g85",
+             "g86",
+             "g87",
+             "g88",
+             "g89",
+             "g90",
+             "g91",
+             "g92",
+             "g93",
+             "g94",
+             "g95",
+             "g96",
+             "g97",
+             "g98",
+             "g99"
+            ]
+           },
+           "then": [
+            {
+             "say": "cloudspire-flags",
+             "text": "\"The colour never came back into the old ones. So we sat up all night and sewed new ones. The wind doesn't care what colour they are. But we do.\""
+            },
+            {
+             "say": "cloudspire-flags",
+             "text": "\"That's what flags are for, I think. They're how you say you're still here.\""
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "glClashDone"
+             },
+             "then": [
+              {
+               "say": "cloudspire-flags",
+               "text": "\"See these? I didn't hang them grey. They WERE blue and white and red and green and yellow. Then a grey ship's shadow went over.\""
+              },
+              {
+               "say": "cloudspire-flags",
+               "text": "\"I can't make myself take them down. If I do, there'll be nothing up there at all.\""
+              }
+             ],
+             "else": [
+              {
+               "say": "cloudspire-flags",
+               "text": "\"Blue, white, red, green, yellow. Always in that order. Sky, air, fire, water, earth.\""
+              },
+              {
+               "say": "cloudspire-flags",
+               "text": "\"The wind wears them out, and we hang new ones. We don't mind. That's what they're for.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -13060,80 +13974,18 @@
        "text": "\"I've nothing to say to you today.\""
       }
      ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "quest.csbell.2",
-      "not": [
-       "quest.csbell.3",
-       "quest.csbell.2.1"
-      ]
-     },
-     "then": [
+     "else": [
       {
        "say": "cloudspire-horns",
-       "text": "\"Try something. I'll play one note, and you watch that little cup on the shelf.\""
+       "text": "\"It's longer than I am, twice. It folds up like a telescope. Long tubes make low notes. You feel it in your tummy before you hear it.\""
       },
       {
        "say": "",
-       "text": "BWOOOOM. All by itself, across the room, the cup begins to buzz."
+       "text": "BWOOOOOOOOOOM."
       },
       {
-       "say": "cloudspire-horns",
-       "text": "\"Everything has its own note. Play that note, even far away, and the thing will start to sing along. It can't help it.\""
-      },
-      {
-       "set": {
-        "quest.csbell.2.1": true
-       }
-      },
-      {
-       "if": {
-        "flag": "quest.csbell.2.0"
-       },
-       "then": [
-        {
-         "set": {
-          "quest.csbell.3": true
-         }
-        },
-        {
-         "toast": "Go back to the great bell and work it out."
-        }
-       ],
-       "else": [
-        {
-         "toast": "One more to go: ask the wind-watcher, on the last pier at the docks."
-        }
-       ]
-      }
-     ],
-     "else": [
-      {
-       "if": {
-        "flag": "kd.broken.cloudspire"
-       },
-       "then": [
-        {
-         "say": "cloudspire-horns",
-         "text": "\"I've nothing to say to you today.\""
-        }
-       ],
-       "else": [
-        {
-         "say": "cloudspire-horns",
-         "text": "\"It's longer than I am, twice. It folds up like a telescope. Long tubes make low notes. You feel it in your tummy before you hear it.\""
-        },
-        {
-         "say": "",
-         "text": "BWOOOOOOOOOOM."
-        },
-        {
-         "say": "",
-         "text": "Charlee answers. It goes on for some time."
-        }
-       ]
+       "say": "",
+       "text": "Charlee answers. It goes on for some time."
       }
      ]
     }
@@ -13816,74 +14668,154 @@
        "text": "\"We're busy.\""
       }
      ],
-     "else": []
-    },
-    {
-     "if": {
-      "flag": "quest.csbell.2",
-      "not": [
-       "quest.csbell.3",
-       "quest.csbell.2.0"
-      ]
-     },
-     "then": [
-      {
-       "say": "cloudspire-wind",
-       "text": "\"The nights the bell hummed? Let me look at my sock book. Tuesday: Aunt Yangki, from the east. Thursday: Aunt Yangki. Saturday: Aunt Yangki.\""
-      },
-      {
-       "say": "rhea",
-       "text": "\"So it only hums when the wind comes from the east.\""
-      },
-      {
-       "say": "cloudspire-wind",
-       "text": "\"She does like to be noticed.\""
-      },
-      {
-       "set": {
-        "quest.csbell.2.0": true
-       }
-      },
-      {
-       "if": {
-        "flag": "quest.csbell.2.1"
-       },
-       "then": [
-        {
-         "set": {
-          "quest.csbell.3": true
-         }
-        },
-        {
-         "toast": "Go back to the great bell and work it out."
-        }
-       ],
-       "else": [
-        {
-         "toast": "One more to go: ask the horn player, in the Great Hall."
-        }
-       ]
-      }
-     ],
      "else": [
       {
        "if": {
-        "flag": "kd.broken.cloudspire"
+        "stage": [
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ]
        },
        "then": [
         {
          "say": "cloudspire-wind",
-         "text": "\"We're busy.\""
+         "text": "\"Listen to that! Four winds, all talking at once, and not one ship in the way. I've missed the noise.\""
         }
        ],
        "else": [
         {
-         "say": "cloudspire-wind",
-         "text": "\"See the long sock on the pole? When it hangs down, no wind. When it stands straight out, stay in bed.\""
-        },
-        {
-         "say": "cloudspire-wind",
-         "text": "\"I name the winds. That one's Kevin. The cold one's Aunt Yangki. You don't argue with Aunt Yangki.\""
+         "if": {
+          "stage": [
+           "g100",
+           "g101",
+           "g102",
+           "g103"
+          ]
+         },
+         "then": [
+          {
+           "say": "cloudspire-wind",
+           "text": "\"All my winds have gone round to the east. Even Kevin. It's as if they want to see what happens.\""
+          },
+          {
+           "say": "cloudspire-wind",
+           "text": "\"If you're going that way, wrap up. Aunt Yangki's behind you. She'd never say so.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "stage": [
+             "g36",
+             "g37",
+             "g38",
+             "g39",
+             "g40",
+             "g41",
+             "g42",
+             "g43",
+             "g44",
+             "g45",
+             "g46",
+             "g47",
+             "g48",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g56",
+             "g57",
+             "g58",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g63",
+             "g64",
+             "g65",
+             "g66",
+             "g67",
+             "g68",
+             "g69",
+             "g70",
+             "g71",
+             "g72",
+             "g73",
+             "g74",
+             "g75",
+             "g76",
+             "g77",
+             "g78",
+             "g79",
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g84",
+             "g85",
+             "g86",
+             "g87",
+             "g88",
+             "g89",
+             "g90",
+             "g91",
+             "g92",
+             "g93",
+             "g94",
+             "g95",
+             "g96",
+             "g97",
+             "g98",
+             "g99"
+            ]
+           },
+           "then": [
+            {
+             "say": "cloudspire-wind",
+             "text": "\"I've got a new sock. It's yellow. If a grey ship comes, I turn it upside down, and every pilot on the pier can see it.\""
+            },
+            {
+             "say": "cloudspire-wind",
+             "text": "\"Kevin has been a great help. Aunt Yangki says she'd like a word with whoever flies those ships.\""
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "glClashDone"
+             },
+             "then": [
+              {
+               "say": "cloudspire-wind",
+               "text": "\"Those grey ships. I've watched the wind all my life, and I'll tell you what frightened me. The sock never moved.\""
+              },
+              {
+               "say": "cloudspire-wind",
+               "text": "\"Ships that size, right over our heads, and not a breath of wind. They don't ride the air. They just push it out of the way.\""
+              }
+             ],
+             "else": [
+              {
+               "say": "cloudspire-wind",
+               "text": "\"See the long sock on the pole? When it hangs down, no wind. When it stands straight out, stay in bed.\""
+              },
+              {
+               "say": "cloudspire-wind",
+               "text": "\"I name the winds. That one's Kevin. The cold one's Aunt Yangki. You don't argue with Aunt Yangki.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -14185,14 +15117,96 @@
        "text": "\"Oh. It's you. We heard what you did.\""
       }
      ],
-     "else": [
+     "else": []
+    },
+    {
+     "if": {
+      "flag": "quest.csbell.1",
+      "not": [
+       "quest.csbell.2",
+       "quest.csbell.1.2"
+      ]
+     },
+     "then": [
       {
        "say": "cloudspire-nima",
-       "text": "\"Every plank overlaps the next one, like the tiles on a roof. Keeps the weather out and the biscuits in.\""
+       "text": "\"The Second Try's all ready to fly. She's been ready for a week.\""
       },
       {
        "say": "cloudspire-nima",
-       "text": "\"This one's called the Second Try. Don't ask about the first one.\""
+       "text": "\"I'm not frightened! I'm just... sanding. If I saw old Penjor's kites go up, I'd know it was all right. Then I'd go. After him.\""
+      },
+      {
+       "set": {
+        "quest.csbell.1.2": true
+       }
+      },
+      {
+       "if": {
+        "flag": "quest.csbell.1.0"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "quest.csbell.1.1"
+         },
+         "then": [
+          {
+           "set": {
+            "quest.csbell.2": true
+           }
+          },
+          {
+           "toast": "Go back to Dema at the bell tower and work it out."
+          }
+         ],
+         "else": [
+          {
+           "toast": "One more to go: Old Penjor the toy-maker (the Weavers' Quarter)."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.csbell.1.1"
+         },
+         "then": [
+          {
+           "toast": "One more to go: Tsomo, at the Thousand Cups (the market)."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Two more to go: Tsomo, at the Thousand Cups (the market) and Old Penjor the toy-maker (the Weavers' Quarter)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.cloudspire"
+       },
+       "then": [
+        {
+         "say": "cloudspire-nima",
+         "text": "\"Oh. It's you. We heard what you did.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "cloudspire-nima",
+         "text": "\"Every plank overlaps the next one, like the tiles on a roof. Keeps the weather out and the biscuits in.\""
+        },
+        {
+         "say": "cloudspire-nima",
+         "text": "\"This one's called the Second Try. Don't ask about the first one.\""
+        }
+       ]
       }
      ]
     }
@@ -14747,7 +15761,7 @@
        "then": [
         {
          "say": "tsering",
-         "text": "\"A lighthouse full of people who go off the edge of the map? I've been waiting for that my whole life. Let me get my pens.\""
+         "text": "\"Will you take me with you? The edges of my maps are going grey, one by one, and I don't know what's under there any more. A lighthouse is the best place in the world to look from. Let me get my pens.\""
         },
         {
          "set": {
@@ -14808,7 +15822,7 @@
          "then": [
           {
            "say": "tsering",
-           "text": "\"A lighthouse full of people who go off the edge of the map? I've been waiting for that my whole life. Let me get my pens.\""
+           "text": "\"Will you take me with you? The edges of my maps are going grey, one by one, and I don't know what's under there any more. A lighthouse is the best place in the world to look from. Let me get my pens.\""
           },
           {
            "set": {
@@ -15432,53 +16446,6 @@
    "name": "X marks the spot"
   },
   {
-   "id": "q-csbell-1-find",
-   "map": "gl-in-cloudspire-bell",
-   "x": 3,
-   "y": 3,
-   "look": "glint",
-   "talk": [
-    {
-     "say": "",
-     "text": "The bell is taller than Lee. It's dark and still. Then, very quietly, with nobody touching it..."
-    },
-    {
-     "say": "",
-     "text": "Hhhmmmmmmmmmmmmm."
-    },
-    {
-     "say": "",
-     "text": "All the hairs stand up on Lee's arms. Charlee goes and stands behind Lee. Lee goes and stands behind Charlee."
-    },
-    {
-     "say": "rhea",
-     "text": "\"Right. Clues. There's a gap in the shutters. The bell isn't moving, but if I put my hand on it, it's buzzing.\""
-    },
-    {
-     "say": "rhea",
-     "text": "\"I need to know what the wind was doing. And I need to know about big low notes.\""
-    },
-    {
-     "set": {
-      "quest.csbell.2": true
-     }
-    },
-    {
-     "toast": "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall)."
-    }
-   ],
-   "when": {
-    "flag": [
-     "quest.csbell.1"
-    ],
-    "not": [
-     "quest.csbell.2",
-     "recruited.csbell"
-    ]
-   },
-   "name": "The great bell"
-  },
-  {
    "id": "q-csbell-3-find",
    "map": "gl-in-cloudspire-bell",
    "x": 3,
@@ -15487,59 +16454,31 @@
    "talk": [
     {
      "say": "",
-     "text": "Hhhmmmmm. An east wind whistles past the gap in the shutters."
+     "text": "It's a very big bell, and a very long rope. Lee takes hold. Charlee takes hold of Lee."
     },
     {
-     "choose": "What's the ghost?",
-     "options": [
-      {
-       "label": "Somebody hiding in the bell",
-       "do": [
-        {
-         "say": "",
-         "text": "Lee thinks about that. But it only happens when the wind's in the east. And the bell buzzes with nobody touching it. What else makes a low hooo?"
-        }
-       ]
-      },
-      {
-       "label": "The wind, blowing across the gap like a breath across a bottle",
-       "do": [
-        {
-         "say": "rhea",
-         "text": "\"Blow across the top of a bottle and it goes hooo. The wind's doing that to the whole TOWER.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"And the hooo is just the same note as the bell. So the bell sings along!\""
-        },
-        {
-         "say": "",
-         "text": "Lee stuffs his scarf into the gap. The humming stops. He takes it out. Hhhmmm. In. Nothing. Out. Hhhmmm."
-        },
-        {
-         "say": "",
-         "text": "He may do this for slightly longer than he needs to."
-        },
-        {
-         "set": {
-          "quest.csbell.4": true
-         }
-        },
-        {
-         "toast": "Go back to Dema the bell-ringer."
-        }
-       ]
-      },
-      {
-       "label": "A real ghost, with a cold",
-       "do": [
-        {
-         "say": "",
-         "text": "Lee thinks about that. But it only happens when the wind's in the east. And the bell buzzes with nobody touching it. What else makes a low hooo?"
-        }
-       ]
-      }
-     ]
+     "say": "",
+     "text": "BONNNNNNNNNNNNNNNNG."
+    },
+    {
+     "say": "",
+     "text": "It rolls down over the roofs, over the market, over the piers, and out across the clouds."
+    },
+    {
+     "say": "",
+     "text": "For a moment, nothing. Then a door. Then another. Then ALL the doors, all the way down the mountain, bang, bang, bang, like a round of applause."
+    },
+    {
+     "say": "",
+     "text": "A hundred kites go up. And out at the docks, one after another, the sky-boats lift their noses out of the mist and come sailing in."
+    },
+    {
+     "set": {
+      "quest.csbell.4": true
+     }
+    },
+    {
+     "toast": "Go back to Dema the bell-ringer."
     }
    ],
    "when": {
@@ -45308,6 +46247,14 @@
    {
     "say": "lhamo",
     "text": "\"She says you're her best pupil yet. I'm not jealous. I'm a little bit jealous.\""
+   },
+   {
+    "say": "lhamo",
+    "text": "\"Will you do something for her, and for me? Go down the new stair, into the rest of the city. Nobody there has opened their curtains since the grey ships.\""
+   },
+   {
+    "say": "lhamo",
+    "text": "\"They saw what Tilly did for them, and they don't know what to do about it. Look in on them. Start with Dema, who used to ring the bell. It's gone very quiet.\""
    },
    {
     "say": "lhamo",
