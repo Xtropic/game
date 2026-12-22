@@ -882,7 +882,8 @@
  "dune-leaper": {
   "file": "dune-leaper.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": true
  },
  "dusk-climber": {
   "file": "dusk-climber.webp",
