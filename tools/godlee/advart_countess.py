@@ -168,9 +168,12 @@ def gullnest(im, d, k, _="1"):
     disc(im, .8, .72, .7, (176, 132, 82), k, .4); disc(im, .8, .62, .5, (112, 78, 50), k, .24); disc(im, .8, .46, .3, (206, 226, 214), k, .38, .8, 1.15); [disc(im, .8 + a, .46 + b, .035, (128, 112, 96), k) for a, b in ((-.12, -.1), (.1, -.18), (.14, .05), (-.05, .08), (-.17, .1))]
     r = np.random.default_rng(4); [bar(im, (.8 + math.cos(a) * .62, .74 + math.sin(a) * .33), (.8 + math.cos(a + .5) * .7, .78 + math.sin(a + .5) * .38), .06, (206, 164, 104), k) for a in r.uniform(0, 3.14, 12)]
 @thing(1.9, 3.4)
-def doorway(im, d, k, _="1"):  # a golden door standing open, with the ballroom's lamps behind it
-    f = lambda m, a: (m.pieslice((a * k, a * k, (1.9 - a) * k, (1.9 - a) * k), 180, 360, fill=255), m.rectangle((a * k, .94 * k, (1.9 - a) * k, 3.34 * k), fill=255)); shade(im, (0, 0, 1.9 * k, 3.4 * k), GOLD, lambda m: f(m, .03), .75, 1.2, 5); shade(im, (0, 0, 1.9 * k, 3.4 * k), (168, 52, 72), lambda m: f(m, .28), .7, 1.3, 4)
+def doorway(im, d, k, n="1"):  # a golden door standing open, with the ballroom's lamps behind it
+    f = lambda m, a: (m.pieslice((a * k, a * k, (1.9 - a) * k, (1.9 - a) * k), 180, 360, fill=255), m.rectangle((a * k, .94 * k, (1.9 - a) * k, 3.34 * k), fill=255)); shade(im, (0, 0, 1.9 * k, 3.4 * k), GOLD, lambda m: f(m, .03), .75, 1.2, 5); shade(im, (0, 0, 1.9 * k, 3.4 * k), (168, 52, 72) if n == "1" else (96, 158, 78), lambda m: f(m, .28), .7, 1.3, 4)
     glow(im, .95, 1.9, .75, (255, 224, 130), k, 170); disc(im, .95, .18, .13, (150, 214, 232), k)
+@thing(1.9, 2.6)
+def porthole(im, d, k, _="1"):  # a round window standing open, with a rope tied to it
+    disc(im, .95, .95, .9, BRASS, k); disc(im, .95, .95, .68, (120, 206, 232), k, None, .85, 1.3); [disc(im, .95 + .79 * math.cos(a), .95 + .79 * math.sin(a), .06, (150, 104, 48), k) for a in np.arange(0, 6.28, .785)]; q = ImageDraw.Draw(im); q.pieslice((.3 * k, .3 * k, 1.6 * k, 1.6 * k), 20, 160, fill=(250, 236, 200)); rope(im, [(1.6, 1.4), (1.75, 1.9), (1.3, 2.2), (1.0, 2.45), (1.6, 2.5)], k, .09)
 @thing(9, 14)
 def mast(im, d, k, _="1"):
     bar(im, (4.5, 13.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 13.65 * k, 5.4 * k, 13.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))

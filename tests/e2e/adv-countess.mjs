@@ -5,7 +5,10 @@ import { adventure } from "./lib/adventure.mjs";
 
 const LG = "gl-gc-lagoon", DK = "gl-gc-deck", RG = "gl-gc-rigging", GD = "gl-gc-garden", BL = "gl-gc-ballroom", MG = "gl-mangroves", f = (n) => `countess.${n}`, q = (n) => `quest.countess.${n}`;
 const L = "Left", M = "Not at all: level", R = "Right";
-const lean = async (a, id, to) => { await a.use(id); if (to) await a.choose(to); await a.read(); }; // to: only where there are three settings
+const lean = async (a, id, to) => {
+  await a.use(id); if (to) await a.choose(to); await a.read();
+  await a.page.waitForFunction(() => { const s = window.__lull.scene(), to = s.map.file.leans ? (Number(s.flags["gc.lean"] ?? 0) - 1) * 0.04 : 0; return Math.abs(s.tilt - to) < 0.008; }, null, { timeout: 30000 }).catch(() => a.fail(`${id}: the picture doesn't tip with her`)); // once, a merge stopped it
+}; // to: only where there are three settings
 const again = async (a, what) => { await a.page.reload(); await a.page.waitForFunction(() => window.__lull?.explore); await a.wait(1500); await a.read(); await a.ready(); console.log("ok: saved, closed and opened again,", what); };
 const parts = [
   async (a) => { // the lagoon: lean her over

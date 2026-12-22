@@ -49987,8 +49987,8 @@
   {
    "id": "countess-gullnest",
    "map": "gl-gc-rigging",
-   "x": 37,
-   "y": 20,
+   "x": 36,
+   "y": 19,
    "look": "glint",
    "talk": [
     {
@@ -114895,6 +114895,47 @@
     },
     {
      "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-gc-rigging",
+   "area": [
+    18,
+    5,
+    34,
+    9
+   ],
+   "when": {
+    "not": "countess.top"
+   },
+   "do": [
+    {
+     "set": {
+      "countess.top": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gc-rigging",
+   "area": [
+    30,
+    15,
+    37,
+    20
+   ],
+   "when": {
+    "flag": [
+     "countess.top",
+     "countess.gulls"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "countess.top": false
+     }
     }
    ]
   },
