@@ -14,7 +14,8 @@ HOW TO ADD A CITY OR TOWN
        m.prop("made/crates", x, y, 2)   m.hang("made/washing:3", x, y, 5)   things that block, and things hung overhead
        m.exit([(x, y), ...], "gl-other", tx, ty, "down")    a way out (add the way back on the other map too)
      Pictures are named in cityart.py. Joining an existing map: C.patch("gl-clanghammer", {(x, y): "exit"}) then C.way(...).
-  4. C.room("bakery", "The bakery", [plan rows]) for each room (letters as in interiors.py), C.person(...), C.find(...),
+  4. C.room("bakery", "The bakery", [plan rows], things=[("made/stove", 5, 1, 3, 3), ("made/rug:3a6a90", 1, 4, 4)]) for each
+     room (letters as in interiors.py), C.person(...), C.find(...),
      C.board(...), C.wild(...), C.shop(...), C.quest(...), C.recruit(...), C.hat(...). Each says how below. FOLK
      lists its townsfolk's looks: {"cs-monk": dict(of="rc-lungten", hue=28), ...} (cityart.people).
      In people's lines, "text" is spoken by them, "*text" is narration, "L:text" is Lee, "C:text" is Charlee; a dict is a story step.
@@ -24,7 +25,7 @@ HOW TO ADD A CITY OR TOWN
      <venv>/python tools/godlee/cities.py join <id>     paints new paths and stairs onto a finished painting (the file's JOIN list);
                                                         a map marked "interim" in painted/index.json is just repainted with collage.py
      npx vitest run tests/unit/cities.test.ts           the same checks on what the game really loads
-     tests/e2e/city.mjs                                 walks it in a real browser (CITY=<id>)
+     CITY=<id> node tests/e2e/city.mjs                  walks it in a real browser (write its walk in city-<id>.mjs, like Cloudspire's)
 
 Rules: every fact true; nothing hints at what comes later; family never fight; no two houses alike side by side; what
 lies round the edge is what is really outside the place (fill="cloud" only for sky places, else "water", "sand"...).
@@ -75,13 +76,14 @@ class District:
                 assert LETTERS[s.g[y][x]] in WALK - {"door", "exit"}, (s.id, "something is already at", x, y, LETTERS[s.g[y][x]]); s.put(x, y, c); s.covered.append([x, y])
 
     def house(s, pic, x, y, w, door=.5, deep=3, room=None, knock=None, flip=False, wide=1.05, dy=.12):
-        """A building w tiles wide whose front row is y. door: where its door is painted, as a share of the width."""
+        """A building w tiles wide whose front row is y. door: where its door is painted, as a share of the width.
+        deep: rows it blocks (collage.py warns if its picture is too short to cover them, which would feel like an invisible wall)."""
         if flip: pic += ("," if "|" in pic else "|") + "flip=1"; door = 1 - door
         s._cover(x, y - deep + 1, x + w - 1, y, "H"); dx = min(x + w - 1, max(x, int(x + w * door)))
         for i in range(w): s.put(x + i, y, "h")
         near = [i for i in s.items if i.get("house") and abs(i["y"] - y) < 4 and abs((i["x"] + i["w"] / 2) - (x + w / 2)) < (i["w"] + w) / 2 + 4]
         assert all(i["pic"].split(",flip")[0] != pic.split(",flip")[0] for i in near), (s.id, "two houses alike side by side", x, y)
-        s.items.append(dict(pic=pic, x=round(x + w / 2 - w * wide / 2, 3), y=y, w=round(w * wide, 3), dy=dy, house=True))
+        s.items.append(dict(pic=pic, x=round(x + w / 2 - w * wide / 2, 3), y=y, w=round(w * wide, 3), dy=dy, deep=deep, house=True))
         assert room or knock, (s.id, "a house needs a room or a knock", x, y); s.put(dx, y, "d"); s.doors.append((dx, y))
         if room: s.C.doors[room] = (s.id, dx, y)
         else: s.C.G["steps"].append({"map": s.id, "at": [dx, y], "do": s.C.lines(None, knock)})
@@ -116,7 +118,7 @@ COLD = ["Oh. It's you. We heard what you did.", "I've nothing to say to you toda
 class City:
     def __init__(C, G, id):
         C.G, C.id = G, id; C.S, C.actors, C.steps, C.cast = (G[k] for k in ("S", "actors", "steps", "cast"))
-        C.maps, C.rooms, C.doors, C.hats, C.quests, C.finds, C.folkids, C.froms, C.cold = {}, {}, {}, [], [], [], [], [], 0
+        C.maps, C.rooms, C.roomart, C.doors, C.hats, C.quests, C.finds, C.folkids, C.froms, C.cold = {}, {}, {}, {}, [], [], [], [], [], 0
 
     def place(C, id, name, land, region, cold=None): C.pid, C.name, C.landid, C.region, C.coldlines = id, name, land, region, cold or COLD
     def district(C, id, name, w=48, h=34, start=(1, 1), **kw): C.maps[id] = District(C, id, name, w, h, start, **kw); return C.maps[id]
@@ -146,10 +148,19 @@ class City:
         if m not in C.froms: C.froms.append(m)
 
     # ---------------- rooms ----------------
-    def room(C, id, name, plan, region=None, rest=False):
-        """A room behind the door of m.house(room=id). Its people: C.person(id, "in:<room id>", x, y, ...), counted inside the walls."""
+    def room(C, id, name, plan, region=None, rest=False, things=()):
+        """A room behind the door of m.house(room=id). Its people: C.person(id, "in:<room id>", x, y, ...), counted inside the walls.
+        things: (picture, x, y, width) lies flat (a rug); (picture, x, y, width, across[, deep]) stands on, and blocks, that many
+        tiles with its foot on row y. Counted inside the walls too, so a room is more than a floor with shelves."""
+        plan = [list(r) for r in plan]; items, covered = [], []
+        for pic, x, y, w, *solid in things:
+            items.append(dict(pic=pic, x=x + 1, y=y + 1, w=w, dy=.1, **({} if solid else {"flat": True})))
+            for yy in range(y - (solid[1] if len(solid) > 1 else 1) + 1, y + 1) if solid else ():
+                for xx in range(int(x), int(x) + solid[0]): assert plan[yy][xx] == "_", (id, "something is already at", xx, yy); plan[yy][xx] = "s"; covered.append([xx + 1, yy + 1])
+        plan = ["".join(r) for r in plan]
         import interiors
         mid, ex, h = interiors.room(f"{C.pid}-{id}", name, region or C.region, plan, rest=rest); C.rooms[id] = (mid, ex, h, region or C.region)
+        if items: C.roomart[mid] = dict(region=region or C.region, px=96, grade={}, covered=covered, items=items, inside=True)
 
     def at(C, m, x, y): return (C.rooms[m[3:]][0], x + 1, y + 1) if m.startswith("in:") else (m, x, y)
 
@@ -252,7 +263,7 @@ class City:
             dm, dx, dy = C.doors[rid]; C.way(dm, dx, dy, mid, ex, h - 2, "up"); C.way(mid, ex, h - 1, dm, dx, dy + 1, "down")
         p = os.path.join(HERE, "interiors.json"); d = json.load(open(p)); d.update({mid: r for mid, _e, _h, r in C.rooms.values()})
         with open(p, "w") as f: json.dump(d, f, indent=1)
-        with open(os.path.join(HERE, "city_art", C.pid + ".json"), "w") as f: json.dump({m.id: m.art for m in C.maps.values()}, f); f.write("\n")
+        with open(os.path.join(HERE, "city_art", C.pid + ".json"), "w") as f: json.dump({**{m.id: m.art for m in C.maps.values()}, **C.roomart}, f); f.write("\n")
         C.check()
         meta = dict(id=C.pid, name=C.name, land=C.landid, maps=list(C.maps), rooms=[r[0] for r in C.rooms.values()], hats=C.hats, quests=C.quests, finds=C.finds, people=C.folkids, **{"from": C.froms})
         with open(os.path.join(DATA, "godlee", "cities", C.pid + ".json"), "w") as f: json.dump(meta, f, indent=1, ensure_ascii=False); f.write("\n")
@@ -276,7 +287,7 @@ class City:
             here = [a for a in C.actors if a["map"] == mid]; full = {(a["x"], a["y"]) for a in here}; live = [(a["x"], a["y"]) for a in here if not a["id"].startswith("q-") and "found" not in str(a.get("when"))]; assert len(live) == len(set(live)), (mid, "two at one spot", sorted(live))
             for st in C.steps:
                 g_ = next((d["goto"] for d in st["do"] if "goto" in d), None)
-                if g_ and g_["map"] == mid: assert (g_["x"], g_["y"]) not in full, (mid, "somebody stands where Lee arrives", g_)
+                if g_ and g_["map"] == mid: assert (g_["x"], g_["y"]) not in full and g[g_["y"]][g_["x"]] in WALK, (mid, "somebody or something is where Lee arrives", g_)
             ok = lambda x, y: 0 <= y < len(g) and 0 <= x < len(g[0]) and g[y][x] in WALK
             todo = [(x, y) for y in range(len(g)) for x in range(len(g[0])) if g[y][x] == "exit"][:1]; seen = set(); assert todo, (mid, "no way in")
             while todo:
@@ -316,4 +327,4 @@ if __name__ == "__main__" and sys.argv[1:2] == ["join"]:
     for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module("city_" + name).JOIN]
 if __name__ == "__main__" and sys.argv[1:2] == ["people"]:
     import cityart
-    for name in sys.argv[2:]: folk = importlib.import_module("city_" + name).FOLK; cityart.people(folk); print(name, len(folk), "figures")
+    for name in sys.argv[2:]: folk = importlib.import_module("city_" + name).FOLK; cityart.people(folk, name); print(name, len(folk), "figures")

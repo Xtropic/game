@@ -206,6 +206,7 @@
   "clanghammer-curator": "Doctor Almost, the curator",
   "clanghammer-visitor": "A visitor",
   "clanghammer-mushroomer": "Aunt Morel",
+  "clanghammer-den": "Old Cinder, who came down for a spanner",
   "clanghammer-dot": "Dot Sprocket, inventor (aged nine)",
   "q-chtrolley-1-find": "Trundle the tea trolley",
   "q-chtrolley-2-find": "Trundle the tea trolley",
@@ -9747,7 +9748,7 @@
    "id": "clanghammer-carter2",
    "map": "gl-ch-yards",
    "x": 32,
-   "y": 20,
+   "y": 21,
    "look": "ch-carter2",
    "talk": [
     {
@@ -9854,7 +9855,7 @@
   {
    "id": "clanghammer-edge",
    "map": "gl-ch-yards",
-   "x": 43,
+   "x": 42,
    "y": 24,
    "look": "ch-gran2",
    "talk": [
@@ -10345,7 +10346,7 @@
   {
    "id": "clanghammer-find-spareparts",
    "map": "gl-in-clanghammer-patterns",
-   "x": 7,
+   "x": 6,
    "y": 5,
    "look": "glint",
    "talk": [
@@ -11500,8 +11501,8 @@
   {
    "id": "clanghammer-find-woodlouse",
    "map": "gl-ch-market",
-   "x": 43,
-   "y": 27,
+   "x": 44,
+   "y": 28,
    "look": "glint",
    "talk": [
     {
@@ -12414,7 +12415,7 @@
   {
    "id": "clanghammer-find-beans",
    "map": "gl-ch-terraces",
-   "x": 44,
+   "x": 43,
    "y": 6,
    "look": "glint",
    "talk": [
@@ -12592,8 +12593,8 @@
   {
    "id": "clanghammer-miner",
    "map": "gl-ch-old",
-   "x": 21,
-   "y": 13,
+   "x": 22,
+   "y": 12,
    "look": "ch-miner",
    "talk": [
     {
@@ -12869,7 +12870,7 @@
   {
    "id": "clanghammer-visitor",
    "map": "gl-in-clanghammer-museum",
-   "x": 6,
+   "x": 7,
    "y": 6,
    "look": "ch-shopper",
    "talk": [
@@ -12927,6 +12928,45 @@
     }
    ],
    "name": "Aunt Morel"
+  },
+  {
+   "id": "clanghammer-den",
+   "map": "gl-in-clanghammer-tinker",
+   "x": 4,
+   "y": 2,
+   "look": "ch-pigeon",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-den",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-den",
+       "text": "\"I came down here to fetch a spanner. That was forty years ago. It was very quiet, and there was a chair.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Did you find the spanner?\""
+      },
+      {
+       "say": "",
+       "text": "He thinks for a long time. He looks under the cushion."
+      },
+      {
+       "say": "clanghammer-den",
+       "text": "\"...Well, I never.\""
+      }
+     ]
+    }
+   ],
+   "name": "Old Cinder, who came down for a spanner"
   },
   {
    "id": "clanghammer-board4",
@@ -13219,8 +13259,8 @@
   {
    "id": "clanghammer-find-boneyard",
    "map": "gl-ch-old",
-   "x": 32,
-   "y": 27,
+   "x": 33,
+   "y": 28,
    "look": "glint",
    "talk": [
     {
@@ -13278,7 +13318,7 @@
   {
    "id": "clanghammer-find-showcase",
    "map": "gl-in-clanghammer-museum",
-   "x": 2,
+   "x": 1,
    "y": 6,
    "look": "glint",
    "talk": [
@@ -13414,7 +13454,7 @@
                  "then": [
                   {
                    "say": "clanghammer-dot",
-                   "text": "\"We heard. We've nothing to say to you.\""
+                   "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
                   }
                  ],
                  "else": [
@@ -13452,7 +13492,7 @@
                    "then": [
                     {
                      "say": "clanghammer-dot",
-                     "text": "\"We heard. We've nothing to say to you.\""
+                     "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
                     }
                    ],
                    "else": [
@@ -13490,7 +13530,7 @@
                      "then": [
                       {
                        "say": "clanghammer-dot",
-                       "text": "\"We heard. We've nothing to say to you.\""
+                       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
                       }
                      ],
                      "else": [
@@ -13937,7 +13977,7 @@
                    "then": [
                     {
                      "say": "clanghammer-hob",
-                     "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+                     "text": "\"You ate at our table.\""
                     }
                    ],
                    "else": [
@@ -14047,7 +14087,7 @@
                      "then": [
                       {
                        "say": "clanghammer-hob",
-                       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+                       "text": "\"You ate at our table.\""
                       }
                      ],
                      "else": [
@@ -14314,7 +14354,7 @@
                  "then": [
                   {
                    "say": "clanghammer-wick",
-                   "text": "\"You ate at our table.\""
+                   "text": "\"We mend things here. You break them.\""
                   }
                  ],
                  "else": [
@@ -14352,7 +14392,7 @@
                    "then": [
                     {
                      "say": "clanghammer-wick",
-                     "text": "\"You ate at our table.\""
+                     "text": "\"We mend things here. You break them.\""
                     }
                    ],
                    "else": [
@@ -14601,7 +14641,7 @@
                  "then": [
                   {
                    "say": "clanghammer-foreman",
-                   "text": "\"We mend things here. You break them.\""
+                   "text": "\"We heard. We've nothing to say to you.\""
                   }
                  ],
                  "else": [
@@ -14639,7 +14679,7 @@
                    "then": [
                     {
                      "say": "clanghammer-foreman",
-                     "text": "\"We mend things here. You break them.\""
+                     "text": "\"We heard. We've nothing to say to you.\""
                     }
                    ],
                    "else": [
@@ -14677,7 +14717,7 @@
                      "then": [
                       {
                        "say": "clanghammer-foreman",
-                       "text": "\"We mend things here. You break them.\""
+                       "text": "\"We heard. We've nothing to say to you.\""
                       }
                      ],
                      "else": [
@@ -15263,7 +15303,7 @@
   {
    "id": "cloudspire-teakeep",
    "map": "gl-in-cloudspire-teahouse",
-   "x": 6,
+   "x": 5,
    "y": 2,
    "look": "cs-woman4",
    "talk": [
@@ -15555,7 +15595,7 @@
   {
    "id": "cloudspire-hatboy",
    "map": "gl-in-cloudspire-hats",
-   "x": 5,
+   "x": 4,
    "y": 2,
    "look": "cs-kid1",
    "talk": [
@@ -15675,7 +15715,7 @@
    "id": "cloudspire-cook",
    "map": "gl-in-cloudspire-dumplings",
    "x": 5,
-   "y": 2,
+   "y": 3,
    "look": "cs-smith",
    "talk": [
     {
@@ -15945,8 +15985,8 @@
   {
    "id": "cloudspire-jigme",
    "map": "gl-cs-weavers",
-   "x": 18,
-   "y": 11,
+   "x": 22,
+   "y": 13,
    "look": "cs-kid2",
    "talk": [
     {
@@ -15967,7 +16007,7 @@
   {
    "id": "cloudspire-post",
    "map": "gl-cs-weavers",
-   "x": 23,
+   "x": 27,
    "y": 10,
    "look": "cs-docker2",
    "talk": [
@@ -15998,8 +16038,8 @@
   {
    "id": "cloudspire-socks",
    "map": "gl-cs-weavers",
-   "x": 7,
-   "y": 18,
+   "x": 5,
+   "y": 17,
    "look": "cs-gran3",
    "talk": [
     {
@@ -16029,8 +16069,8 @@
   {
    "id": "cloudspire-wash",
    "map": "gl-cs-weavers",
-   "x": 14,
-   "y": 18,
+   "x": 16,
+   "y": 17,
    "look": "cs-woman1",
    "talk": [
     {
@@ -16399,7 +16439,7 @@
    "id": "cloudspire-silk",
    "map": "gl-cs-weavers",
    "x": 32,
-   "y": 23,
+   "y": 22,
    "look": "cs-woman4",
    "talk": [
     {
@@ -16433,8 +16473,8 @@
   {
    "id": "cloudspire-watchman",
    "map": "gl-cs-weavers",
-   "x": 6,
-   "y": 25,
+   "x": 4,
+   "y": 24,
    "look": "cs-man3",
    "talk": [
     {
@@ -16464,8 +16504,8 @@
   {
    "id": "cloudspire-balcony",
    "map": "gl-cs-weavers",
-   "x": 1,
-   "y": 18,
+   "x": 0,
+   "y": 16,
    "look": "cs-elder",
    "talk": [
     {
@@ -16576,7 +16616,7 @@
   {
    "id": "cloudspire-singer",
    "map": "gl-in-cloudspire-looms",
-   "x": 8,
+   "x": 5,
    "y": 6,
    "look": "cs-girl2",
    "talk": [
@@ -16642,8 +16682,8 @@
   {
    "id": "cloudspire-toys",
    "map": "gl-in-cloudspire-toys",
-   "x": 4,
-   "y": 2,
+   "x": 2,
+   "y": 4,
    "look": "cs-elder",
    "talk": [
     {
@@ -16708,7 +16748,7 @@
   {
    "id": "cloudspire-board2",
    "map": "gl-cs-weavers",
-   "x": 11,
+   "x": 10,
    "y": 10,
    "look": "glint",
    "talk": [
@@ -16730,8 +16770,8 @@
   {
    "id": "cloudspire-find-sock",
    "map": "gl-cs-weavers",
-   "x": 9,
-   "y": 11,
+   "x": 13,
+   "y": 13,
    "look": "glint",
    "talk": [
     {
@@ -16819,7 +16859,7 @@
    "id": "cloudspire-find-well",
    "map": "gl-cs-weavers",
    "x": 13,
-   "y": 13,
+   "y": 20,
    "look": "glint",
    "talk": [
     {
@@ -16849,7 +16889,7 @@
    "id": "cloudspire-find-dyepot",
    "map": "gl-cs-weavers",
    "x": 36,
-   "y": 12,
+   "y": 13,
    "look": "glint",
    "talk": [
     {
@@ -17462,8 +17502,8 @@
   {
    "id": "cloudspire-sand",
    "map": "gl-in-cloudspire-greathall",
-   "x": 5,
-   "y": 4,
+   "x": 3,
+   "y": 5,
    "look": "cs-monk2",
    "talk": [
     {
@@ -17589,7 +17629,7 @@
   {
    "id": "cloudspire-cookm",
    "map": "gl-in-cloudspire-kitchen",
-   "x": 3,
+   "x": 5,
    "y": 2,
    "look": "cs-man2",
    "talk": [
@@ -18540,7 +18580,7 @@
   {
    "id": "cloudspire-tinker",
    "map": "gl-in-cloudspire-tinker",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "cs-woman3",
    "talk": [
@@ -18895,8 +18935,8 @@
   {
    "id": "q-csthief-2-find",
    "map": "gl-cs-weavers",
-   "x": 11,
-   "y": 18,
+   "x": 12,
+   "y": 17,
    "look": "cs-thief",
    "talk": [
     {
@@ -19475,8 +19515,8 @@
   {
    "id": "q-csmap-1a-find",
    "map": "gl-cs-weavers",
-   "x": 36,
-   "y": 26,
+   "x": 33,
+   "y": 21,
    "look": "glint",
    "talk": [
     {
@@ -19674,7 +19714,7 @@
    "id": "q-csbell-1-find",
    "map": "gl-in-cloudspire-bell",
    "x": 3,
-   "y": 2,
+   "y": 3,
    "look": "glint",
    "talk": [
     {
@@ -19721,7 +19761,7 @@
    "id": "q-csbell-3-find",
    "map": "gl-in-cloudspire-bell",
    "x": 3,
-   "y": 2,
+   "y": 3,
    "look": "glint",
    "talk": [
     {
@@ -20500,8 +20540,8 @@
   {
    "id": "wild-cs-weavers",
    "map": "gl-cs-weavers",
-   "x": 26,
-   "y": 10,
+   "x": 8,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -20516,8 +20556,8 @@
   {
    "id": "wild-cs-heights",
    "map": "gl-cs-heights",
-   "x": 31,
-   "y": 22,
+   "x": 32,
+   "y": 21,
    "look": "glint",
    "talk": [
     {
@@ -30373,6 +30413,19 @@
   {
    "map": "gl-cs-weavers",
    "at": [
+    17,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A thin tower full of thread, all the way up. Pull one end and it all goes round."
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-weavers",
+   "at": [
     27,
     8
    ],
@@ -30451,7 +30504,7 @@
   {
    "map": "gl-cs-weavers",
    "at": [
-    20,
+    19,
     15
    ],
    "do": [
@@ -30516,20 +30569,20 @@
   {
    "map": "gl-cs-weavers",
    "at": [
-    41,
+    42,
     22
    ],
    "do": [
     {
      "say": "",
-     "text": "A thin tower full of thread, all the way up. Pull one end and it all goes round."
+     "text": "A dovecote. Everyone inside is saying \"coo\". One of them says it in a very deep voice."
     }
    ]
   },
   {
    "map": "gl-cs-weavers",
    "at": [
-    6,
+    5,
     29
    ],
    "do": [
@@ -30902,7 +30955,7 @@
   {
    "map": "gl-cs-docks",
    "at": [
-    10,
+    11,
     30
    ],
    "do": [
@@ -30928,7 +30981,7 @@
   {
    "map": "gl-cs-docks",
    "at": [
-    34,
+    35,
     26
    ],
    "do": [
