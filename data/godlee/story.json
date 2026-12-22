@@ -49304,7 +49304,7 @@
       },
       {
        "say": "countess-sentry",
-       "text": "\"The Captain's given us a new order. \"Come and go as you please.\" We're finding it very difficult.\""
+       "text": "\"I've been to the party, and I've come back, and I'm going again in a minute. The Captain's given us a new order. \"Come and go as you please.\" We're finding it very difficult.\""
       }
      ],
      "else": [
@@ -49334,7 +49334,11 @@
      "then": [
       {
        "say": "",
-       "text": "The crab salutes with both claws, and falls over. It's very happy."
+       "text": "He's back on the beach already. He's been down that rope four times."
+      },
+      {
+       "say": "countess-crew0",
+       "text": "\"WHEEEE, sir! ...Sorry, sir. Reporting for WHEEEE.\""
       }
      ],
      "else": [
@@ -49960,6 +49964,48 @@
     "flag": "countess.parrots"
    },
    "name": "A very bossy parrot"
+  },
+  {
+   "id": "countess-hammock",
+   "map": "gl-gc-rigging",
+   "x": 20,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.countess-hammock": true
+     }
+    },
+    {
+     "say": "",
+     "text": "It's a sock, tied up at both ends. It's the most comfortable hammock Lee has ever seen, and he can't fit a foot in it."
+    }
+   ],
+   "name": "A very small hammock"
+  },
+  {
+   "id": "countess-gullnest",
+   "map": "gl-gc-rigging",
+   "x": 37,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.countess-gullnest": true
+     }
+    },
+    {
+     "say": "",
+     "text": "One enormous speckled egg, still warm. Something inside it says, \"Biscuit.\""
+    },
+    {
+     "say": "",
+     "text": "Lee puts it back very, very carefully."
+    }
+   ],
+   "name": "A nest"
   },
   {
    "id": "countess-sail1",
@@ -51193,7 +51239,7 @@
      "else": [
       {
        "say": "",
-       "text": "A raft of old hatch covers. The rope goes down under it, and the knot's a long way down and very wet."
+       "text": "A raft of old hatch covers. It's just as long as the water is wide. You could walk right across it, to that golden door! But the rope goes down under it, and the knot's a long way down and very wet."
       },
       {
        "say": "rhea",
@@ -51830,6 +51876,9 @@
             }
            ],
            "else": [
+            {
+             "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+            },
             {
              "if": {
               "atLeast": {
@@ -52584,6 +52633,9 @@
               }
              ],
              "else": [
+              {
+               "toast": "She swings up level, but she's still rocking! Off rolls the globe..."
+              },
               {
                "if": {
                 "atLeast": {
@@ -114959,6 +115011,145 @@
    ]
   },
   {
+   "map": "gl-gc-garden",
+   "area": [
+    18,
+    23,
+    21,
+    25
+   ],
+   "when": {
+    "not": "countess.sawdoor"
+   },
+   "do": [
+    {
+     "set": {
+      "countess.sawdoor": true
+     }
+    },
+    {
+     "mood": "wonder"
+    },
+    {
+     "say": "",
+     "text": "Oranges! Right down here, in the bottom of a ship. Whole trees of them."
+    },
+    {
+     "look": {
+      "x": 4,
+      "y": 16,
+      "stay": true,
+      "secs": 1.4
+     }
+    },
+    {
+     "say": "",
+     "text": "And over on the far left, past a deep channel: a little golden door."
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's the way on. But how do I get across to it?\""
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-gc-garden",
+   "area": [
+    2,
+    12,
+    6,
+    20
+   ],
+   "when": {
+    "not": "countess.ledge"
+   },
+   "do": [
+    {
+     "set": {
+      "countess.ledge": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gc-garden",
+   "area": [
+    12,
+    10,
+    26,
+    22
+   ],
+   "when": {
+    "flag": "countess.ledge"
+   },
+   "do": [
+    {
+     "set": {
+      "countess.ledge": false
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-gc-ballroom",
+   "area": [
+    37,
+    14,
+    43,
+    18
+   ],
+   "when": {
+    "not": [
+     "countess.sawglobe",
+     "countess.home"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "countess.sawglobe": true
+     }
+    },
+    {
+     "mood": "wonder"
+    },
+    {
+     "say": "",
+     "text": "A ballroom! With coloured windows, and a floor so shiny that Charlee barks at the dog in it."
+    },
+    {
+     "look": {
+      "x": 21,
+      "y": 10,
+      "stay": true,
+      "secs": 1.6
+     }
+    },
+    {
+     "say": "",
+     "text": "And a great brass globe of the world, sitting at one end of a long groove."
+    },
+    {
+     "look": {
+      "x": 35,
+      "y": 18,
+      "stay": true,
+      "secs": 1.4
+     }
+    },
+    {
+     "say": "",
+     "text": "At the other end there's a hollow, just the same shape. And next to it there's a sign: PLEASE PUT THE WORLD BACK."
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
    "map": "gl-gw-halls",
    "area": [
     20,
@@ -138469,8 +138660,32 @@
     "toast": "Found: 40 coin"
    },
    {
+    "look": {
+     "x": 24,
+     "y": 13,
+     "stay": true,
+     "secs": 1.6
+    }
+   },
+   {
     "say": "",
-    "text": "Somebody opens the piano. Somebody else finds the marmalade. The Groaning Countess leans left, and right, and left again, and it takes Lee a while to see that she's dancing."
+    "text": "Somebody opens the piano. Somebody else finds the marmalade."
+   },
+   {
+    "look": {
+     "x": 29,
+     "y": 21,
+     "stay": true,
+     "secs": 1.6
+    }
+   },
+   {
+    "say": "",
+    "text": "The Groaning Countess leans left, and right, and left again, and it takes Lee a while to see that she's dancing."
+   },
+   {
+    "say": "rhea",
+    "text": "\"Charlee, what do you think would happen if I turned the ship's wheel NOW?\""
    },
    {
     "toast": "The Groaning Countess is finished! There's a quick way down to the beach by the golden doors."

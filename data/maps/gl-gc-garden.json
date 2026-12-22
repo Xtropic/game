@@ -147,6 +147,20 @@
    "when": {
     "flag": [
      "quest.countess.1",
+     "countess.ledge"
+    ],
+    "not": "countess.done"
+   },
+   "text": "There it is: the golden door, on the far left!",
+   "at": [
+    1,
+    16
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.countess.1",
      "countess.untied"
     ],
     "below": {
@@ -154,9 +168,9 @@
     },
     "not": "countess.done"
    },
-   "text": "The raft is floating! Walk across it.",
+   "text": "The raft is floating! Cross it, to the golden door on the far left.",
    "at": [
-    10,
+    1,
     16
    ]
   },
@@ -228,17 +242,6 @@
    "at": [
     19,
     18
-   ]
-  },
-  {
-   "when": {
-    "flag": "quest.countess.1",
-    "not": "countess.done"
-   },
-   "text": "There's a door on the far left, over the water. Find a way to use that raft.",
-   "at": [
-    12,
-    21
    ]
   }
  ],

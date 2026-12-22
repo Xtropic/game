@@ -734,7 +734,7 @@ def build(mid, pats):
             if q.height < (it.get("deep", 0) - .3) * PX: print(f"  WARNING {mid}: {it['pic']} at {it['x']},{it['y']} is {q.height / PX:.1f} tiles tall but blocks {it['deep']}")
             X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
             more = {k: it[k] for k in ("when", "flat", "spin", "slide", "leans") if it.get(k)}
-            if it.get("when"): return fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, more))  # there only at times, so never on the ground's own picture; flat: always under his feet
+            if it.get("when"): return fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") or it.get("low") else (it["y"] + 1 + A) * PX, more))  # (low: under his feet too, but on top of any water: a raft)  # there only at times, so never on the ground's own picture; flat: always under his feet
             if it.get("flat"): return im.alpha_composite(q, (max(0, X), max(0, Y)))  # on the ground: never in front of anyone
             if not it.get("hang") and not it.get("leans") and not it.get("noshadow"):
                 m = int(PX * .5); sh = Image.new("RGBA", (w + 2 * m, int(PX * .6) + 2 * m), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((m + w * .03, m, m + w * .99, m + PX * .6), fill=(0, 0, 0, 100))

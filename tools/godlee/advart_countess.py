@@ -112,7 +112,7 @@ def _boots(im, k, spots):
         if hue not in dyed: a = arr.copy(); a[..., :3] = cityart._hue(a[..., :3], hue); dyed[hue] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
         q = dyed[hue].resize((int(crab.width * h * k / crab.height), int(h * k)), Image.LANCZOS); im.alpha_composite(q.transpose(Image.FLIP_LEFT_RIGHT) if flip else q, (int(x * k), int((foot - h) * k)))
 HUES = (150, 60, 220, 300, 100, 190, 260)
-@thing(11.5, 3.6)
+@thing(12.4, 3.6)
 def march(im, d, k, _="1"):  # boot, boot, boot, boot: four rows of them, very nearly in step
     _boots(im, k, [(.05 + i * 1.12 + (j % 2) * .5, 1.35 + j * .72 - (.0, .16, .06, .22, .1)[(i * 3 + j) % 5], .86 + .07 * ((i * 5 + j * 3) % 4), HUES[(i * 3 + j * 2) % 7], False) for j in range(4) for i in range(10)])
 @thing(4.6, 2.3)
@@ -156,6 +156,21 @@ def _house(im, k, w): box(im, .05, 1.0, w - .05, 2.75, (240, 226, 196), k, .04, 
 def deckhouse(im, d, k, _="1"): _house(im, k, 5.8)
 @thing(9.7, 2.8)
 def deckhouselong(im, d, k, _="1"): _house(im, k, 9.7)
+@thing(19.2, 2.8)
+def deckhousewide(im, d, k, _="1"): _house(im, k, 19.2)
+@thing(3.2, 1.9)
+def hammock(im, d, k, _="1"):  # a stripy sock between two posts
+    for x in (.15, 3.05): bar(im, (x, 1.85), (x, .35), .14, WOOD, k)
+    rope(im, [(.15, .5), (.6, .8)], k, .05); rope(im, [(3.05, .5), (2.6, .8)], k, .05); P = lambda y0, dip: [(x, y0 + dip * math.sin((x - .6) / 2 * math.pi)) for x in np.linspace(.6, 2.6, 11)]; top, low = P(.8, .3), P(.85, .75)
+    for i in range(10): poly(im, [top[i], top[i + 1], low[i + 1], low[i]], (232, 88, 78) if i % 2 else (252, 246, 230), k, .85, 1.1, 2)
+@thing(1.6, 1.2)
+def gullnest(im, d, k, _="1"):
+    disc(im, .8, .72, .7, (176, 132, 82), k, .4); disc(im, .8, .62, .5, (112, 78, 50), k, .24); disc(im, .8, .46, .3, (206, 226, 214), k, .38, .8, 1.15); [disc(im, .8 + a, .46 + b, .035, (128, 112, 96), k) for a, b in ((-.12, -.1), (.1, -.18), (.14, .05), (-.05, .08), (-.17, .1))]
+    r = np.random.default_rng(4); [bar(im, (.8 + math.cos(a) * .62, .74 + math.sin(a) * .33), (.8 + math.cos(a + .5) * .7, .78 + math.sin(a + .5) * .38), .06, (206, 164, 104), k) for a in r.uniform(0, 3.14, 12)]
+@thing(1.9, 3.4)
+def doorway(im, d, k, _="1"):  # a golden door standing open, with the ballroom's lamps behind it
+    f = lambda m, a: (m.pieslice((a * k, a * k, (1.9 - a) * k, (1.9 - a) * k), 180, 360, fill=255), m.rectangle((a * k, .94 * k, (1.9 - a) * k, 3.34 * k), fill=255)); shade(im, (0, 0, 1.9 * k, 3.4 * k), GOLD, lambda m: f(m, .03), .75, 1.2, 5); shade(im, (0, 0, 1.9 * k, 3.4 * k), (168, 52, 72), lambda m: f(m, .28), .7, 1.3, 4)
+    glow(im, .95, 1.9, .75, (255, 224, 130), k, 170); disc(im, .95, .18, .13, (150, 214, 232), k)
 @thing(9, 14)
 def mast(im, d, k, _="1"):
     bar(im, (4.5, 13.95), (4.5, .3), .46, WOOD, k); w = 3.9; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((3.8 * k, 13.65 * k, 5.4 * k, 13.98 * k), fill=(40, 30, 30, 110)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .06)))
@@ -229,10 +244,10 @@ def farship(im, d, k, _="1"):  # the Countess from a long way off, hazy
     q = made("hull"); q = q.resize((int(3.4 * k), int(q.height * 3.4 * k / q.width)), Image.LANCZOS); a = np.asarray(q).astype(np.float32).copy(); a[..., :3] = a[..., :3] * .62 + np.array([120, 196, 216]) * .38; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((.1 * k, 1.35 * k, 3.5 * k, 1.8 * k), fill=(230, 250, 252, 120)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .08))); im.alpha_composite(Image.fromarray(a.astype(np.uint8), "RGBA"), (int(.1 * k), int(.12 * k)))
 @thing(1.4, 1.6)
 def tinysign(im, d, k, _="1"): bar(im, (.7, 1.55), (.7, .8), .12, WOOD, k); box(im, .1, .1, 1.3, .95, CREAM, k, .05); poly(im, [(.35, .55), (.95, .55), (.85, .75), (.45, .75)], (206, 82, 66), k, .9, 1.1, 2); poly(im, [(.62, .2), (.62, .5), (.86, .5)], (64, 146, 208), k, .9, 1.1, 2); [disc(im, .25 + i * .15, .85, .025, INK, k) for i in range(7)]
-@thing(1, .34)
-def trimh(im, d, k, n="1"): box(im, -.05, .02, 1.05, .32, ((150, 96, 58), GOLD)[n == "2"], k, .01, .75, 1.15)
-@thing(.34, 1)
-def trimv(im, d, k, n="1"): box(im, .02, -.05, .32, 1.05, ((150, 96, 58), GOLD)[n == "2"], k, .01, .75, 1.15)
+@thing(1, .46)
+def trimh(im, d, k, n="1"): box(im, -.05, .02, 1.05, .44, ((150, 96, 58), GOLD)[n == "2"], k, .01, .75, 1.15)
+@thing(.46, 1)
+def trimv(im, d, k, n="1"): box(im, .02, -.05, .44, 1.05, ((150, 96, 58), GOLD)[n == "2"], k, .01, .75, 1.15)
 @thing(4, 5)
 def glasslight(im, d, k, col="e8584e"):  # its colours, lying on the floor
     c = rgbof(col); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g)
