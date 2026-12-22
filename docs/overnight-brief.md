@@ -43,6 +43,11 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
 - No spoilers. Nothing may hint at what comes later in the story, above all that Kade lies.
 - Every fact must be true. Never recreate an existing game's names, characters, levels, look or signature puzzles.
 - Don't edit `src/battle/rules.ts` or `src/battle/battleScene.ts`: another session owns the battle code. Report faults there.
+- **One game, not a pile of parts (22 December):** it must not feel "disjointed or like there's nothing tying all this disparate
+  events, adventures and games together". So every place and big quest answers four questions in what people actually say:
+  who sends Lee, and why now; what it has to do with the main story; what he brings back that matters later; and who mentions it
+  afterwards. Write your four answers in `docs/threads/<place>.md`, with the ids of the lines that say them. The whole-game story
+  auditor (`.claude/agents/godlee-story-auditor.md`) checks them.
 - **Adventure places (22 December):** "Let's not go too heavy on just caves for adventures theyre very dark and can get boring,
   try to think of different vibrant places." So:
   - The Gurgles (sea caves) is the game's one real cave. In every other place at least two thirds of the screens are in the open
