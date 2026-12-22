@@ -89,7 +89,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     if art.get("bands"): fc = fc * .45 + streaks([art["bands"][0], .15, 1.7]) * tex ** .8 * (.45 + .5 * t)[..., None] * .55
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
-    tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.16 + .84 * np.exp(-np.maximum(0, dist - .35) * 1.15))[..., None]
+    tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
     a = np.where(wall[..., None], np.where(face[..., None], fc, tp), a)
     rim = wall & (np.abs(below - tall) < PX * .05); lip = wall & ~face & (above < PX * .07); a = np.where((rim | lip)[..., None], np.minimum(255, np.array(art["face"], np.float32) * 1.42), a)
     foot = wall & (below < PX * .12); a = np.where(foot[..., None], a * .62, a)
@@ -278,8 +278,9 @@ def soapbars(im, d, k, _="1"):  # a neat stack of posh soap
 
 
 @thing(3, 5)
-def lightshaft(im, d, k, _="1"):  # daylight down a crack in the roof
-    g = Image.new("RGBA", im.size, (255, 246, 206, 0)); q = ImageDraw.Draw(g); q.polygon(_p(k, (1.1, 0), (1.7, 0), (2.8, 4.8), (.3, 4.8)), fill=(255, 246, 206, 74)); q.polygon(_p(k, (1.25, 0), (1.55, 0), (2.1, 4.8), (1.0, 4.8)), fill=(255, 250, 226, 70)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .10)))
+def lightshaft(im, d, k, _="1"):  # daylight down a crack in the roof, melting into a soft pool where it lands
+    w, h = im.size; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); u, v = (xx / k - 1.45) , yy / k / 4.9; half = .28 + .95 * v; e = np.clip(1 - np.abs(u - .1 * v) / half, 0, 1); e = e * e * (3 - 2 * e)
+    al = 105 * e * np.clip(v * 7, 0, 1) * np.clip((1 - v) / .42, 0, 1); a = np.zeros((h, w, 4), np.float32); a[..., :3] = (255, 246, 206); a[..., 3] = al; im.alpha_composite(Image.fromarray(a.astype(np.uint8)))
 
 
 @thing(1.4, 1.2)
@@ -428,6 +429,37 @@ def lantern2(im, d, k, _="1"):  # a smuggler's lantern on an iron hook
     for y in (.6, 1.28): shade(im, (.22 * k, y * k, .88 * k, (y + .18) * k), IRON, lambda m: m.rounded_rectangle((.26 * k, (y + .02) * k, .84 * k, (y + .15) * k), 14, fill=255))
 
 
+@thing(2, 1.7)
+def mushroom(im, d, k, col="e8504a"):  # as springy as a trampoline
+    c = rgbof(col); shade(im, (.6 * k, .8 * k, 1.4 * k, 1.68 * k), (246, 232, 206), lambda m: m.polygon(_p(k, (.78, .8), (1.22, .8), (1.34, 1.62), (.66, 1.62)), fill=255), .75, 1.05); shade(im, (.06 * k, .1 * k, 1.94 * k, 1.15 * k), c, lambda m: (m.pieslice((.1 * k, .14 * k, 1.9 * k, 1.72 * k), 180, 360, fill=255), m.ellipse((.1 * k, .72 * k, 1.9 * k, 1.12 * k), fill=255)), .62, 1.3); q = ImageDraw.Draw(im)
+    for x, y, z in ((.55, .55, .13), (1.05, .36, .15), (1.5, .66, .12), (.95, .82, .1), (.32, .86, .08)): q.ellipse(((x - z) * k, (y - z * .7) * k, (x + z) * k, (y + z * .7) * k), fill=(255, 246, 228))
+    q.arc((.3 * k, .25 * k, 1.4 * k, 1.3 * k), 195, 250, fill=(255, 255, 255, 170), width=int(.06 * k))
+
+
+@thing(2, 3.4)
+def geyser(im, d, k, col="8fe0f0"):  # hot water going up like a fountain
+    c = rgbof(col); shade(im, (.2 * k, 2.8 * k, 1.8 * k, 3.36 * k), (196, 168, 138), lambda m: m.ellipse((.24 * k, 2.86 * k, 1.76 * k, 3.32 * k), fill=255), .7, 1.15); q = ImageDraw.Draw(im); q.ellipse((.55 * k, 2.95 * k, 1.45 * k, 3.2 * k), fill=(70, 160, 180)); lay = Image.new("RGBA", im.size, (*c, 0)); g = ImageDraw.Draw(lay); r = np.random.default_rng(6)
+    g.polygon(_p(k, (.72, 3.05), (.82, 1.0), (.5, .5), (1.0, .2), (1.5, .5), (1.18, 1.0), (1.28, 3.05)), fill=(*c, 225)); g.polygon(_p(k, (.88, 3.05), (.94, .9), (1.06, .9), (1.12, 3.05)), fill=(240, 254, 255, 235))
+    for _ in range(26): x, y, z = r.normal(1, .38), r.uniform(.1, 1.1), r.uniform(.05, .17); g.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(244, 254, 255, 215))
+    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .025)))
+
+
+@thing(2.4, 2)
+def coral(im, d, k, col="ff7a8c"):  # living coral: a whole town of tiny animals
+    c = rgbof(col); r = np.random.default_rng(sum(c)); lay = Image.new("L", im.size, 0); g = ImageDraw.Draw(lay)
+    def branch(x, y, an, l, w):
+        if l < .12: g.ellipse(((x - w * .8) * k, (y - w * .8) * k, (x + w * .8) * k, (y + w * .8) * k), fill=255); return
+        x1, y1 = x + math.cos(an) * l, y + math.sin(an) * l; g.line(_p(k, (x, y), (x1, y1)), fill=255, width=int(w * 2 * k)); g.ellipse(((x1 - w) * k, (y1 - w) * k, (x1 + w) * k, (y1 + w) * k), fill=255); [branch(x1, y1, an + s * r.uniform(.3, .65), l * r.uniform(.6, .78), w * .8) for s in (-1, 1)]
+    for x, an in ((.85, -1.9), (1.2, -1.55), (1.55, -1.2)): branch(x, 1.85, an, .52, .085)
+    shade(im, (0, 0, 2.4 * k, 2 * k), c, lambda m: m.bitmap((0, 0), lay, fill=255), .7, 1.25)
+
+
+@thing(1.3, 1.1)
+def glowshell(im, d, k, col="ffd6f0"):  # a shell with a light in it
+    c = rgbof(col); _glow(im, k, .65, .6, .5, c, 170); shade(im, (.12 * k, .1 * k, 1.18 * k, 1.05 * k), c, lambda m: m.polygon([(.65 * k, 1.0 * k)] + [((.65 + math.cos(a) * .48) * k, (.68 + math.sin(a) * .52) * k) for a in np.linspace(math.pi * 1.02, math.pi * 1.98, 22)], fill=255), .85, 1.1); q = ImageDraw.Draw(im)
+    for a in np.linspace(math.pi * 1.12, math.pi * 1.88, 6): q.line(_p(k, (.65, .98), (.65 + math.cos(a) * .45, .68 + math.sin(a) * .49)), fill=tuple(int(v * .78) for v in c), width=int(.025 * k))
+
+
 @thing(6, 4.2)
 def wreck(im, d, k, _="1"):  # the Saucy Sprat, on her side in the mud
     q = ImageDraw.Draw(im); hull = _p(k, (.15, 1.75), (1.0, 1.55), (5.1, 1.95), (5.9, 1.35), (5.55, 2.85), (4.7, 3.75), (1.6, 3.95), (.65, 3.2)); q.line(_p(k, (2.9, 2.0), (1.75, .15)), fill=INK, width=int(.24 * k)); q.line(_p(k, (2.9, 2.0), (1.75, .15)), fill=(138, 100, 64), width=int(.16 * k)); q.line(_p(k, (1.35, .95), (2.95, .55)), fill=INK, width=int(.16 * k)); q.line(_p(k, (1.35, .95), (2.95, .55)), fill=(150, 110, 70), width=int(.1 * k))
@@ -438,6 +470,10 @@ def wreck(im, d, k, _="1"):  # the Saucy Sprat, on her side in the mud
     for i, x in enumerate((1.0, 1.35, 4.5, 4.85)): q.ellipse(((x - .1) * k, (3.0 + .2 * (i % 2)) * k, (x + .1) * k, (3.18 + .2 * (i % 2)) * k), fill=(206, 196, 170), outline=INK, width=4)
     for x, y in ((.9, 3.6), (2.3, 3.95), (4.6, 3.75)): [q.line(_p(k, (x, y), (x + dx, y - .5)), fill=(76, 122, 60), width=int(.07 * k)) for dx in (-.16, 0, .18)]
 
+# a place's own pictures live beside it, in advart_<id>.py
+import glob, importlib, os  # noqa: E402
+sys.modules.setdefault("advart", sys.modules[__name__])
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
 
 
 import glob, importlib  # noqa: E402  (each place's own things: advart_<id>.py, found by its name)

@@ -76,7 +76,9 @@ export type Step =
   /** God Lee: play a minigame (src/edition/minigames.ts); the script waits until it's over. */
   | { minigame: string }
   /** Lee hops to a tile on this map (off a ledge, onto a stone); `with` an actor's id, he rides across on it (a boat), and it stays where it lands. */
-  | { hop: { x: number; y: number; with?: string; /** how high he flies, in pixels (a geyser throws him) */ high?: number } };
+  | { hop: { x: number; y: number; with?: string; /** Carried over on the wind, hanging from a blanket. */ fly?: boolean; /** bounce: high, off something springy; slide: flat along the ground, faster and faster. */ how?: "bounce" | "slide" } }
+  /** An actor (a mine cart) runs along a list of tiles, with Lee aboard, or by itself (solo). It doesn't stay there: set the flag that says where it is now straight after. */
+  | { ride: { who: string; path: [number, number][]; solo?: boolean } };
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
@@ -166,7 +168,9 @@ export interface StoryHost {
   /** Plays a minigame; done when it ends. */
   minigame?(id: string, done: () => void): void;
   /** Moves the hero to a tile on this map in one hop, or riding on an actor. */
-  hop?(x: number, y: number, ride: string | undefined, done: () => void, high?: number): void;
+  hop?(x: number, y: number, ride: string | undefined, done: () => void, fly?: boolean, how?: "bounce" | "slide"): void;
+  /** Runs an actor along a path of tiles, with the hero aboard unless solo. */
+  roll?(who: string, path: [number, number][], solo: boolean, done: () => void): void;
 }
 
 export class StoryRunner {
@@ -241,7 +245,12 @@ export class StoryRunner {
     if ("loseKith" in st) { this.host.loseKith?.(st.loseKith); f[`lost.${st.loseKith}`] = true; this.host.changed(); return; }
     if ("kith" in st) { this.host.addKith?.(st.kith); f[`kith.${st.kith.id}`] = true; this.host.changed(); return; }
     if ("minigame" in st) { if (!this.host.minigame) return; this.block(); this.host.minigame(st.minigame, this.resume); return; }
-    if ("hop" in st) { if (st.hop.with) f[`at.${st.hop.with}`] = `${st.hop.x},${st.hop.y}`; if (!this.host.hop) return; this.block(); this.host.hop(st.hop.x, st.hop.y, st.hop.with, this.resume, st.hop.high); return; }
+    if ("ride" in st) {
+      const { who, path, solo } = st.ride, end = path[path.length - 1];
+      if (this.host.roll) { this.block(); this.host.roll(who, path, !!solo, this.resume); } else if (!solo && this.host.hop) { this.block(); this.host.hop(end[0], end[1], undefined, this.resume); }
+      return;
+    }
+    if ("hop" in st) { if (st.hop.with) f[`at.${st.hop.with}`] = `${st.hop.x},${st.hop.y}`; if (!this.host.hop) return; this.block(); this.host.hop(st.hop.x, st.hop.y, st.hop.with, this.resume, st.hop.fly, st.hop.how); return; }
     if ("cut" in st) { if (!this.host.cutscene) return; this.block(); this.host.cutscene(st.cut, this.resume); return; }
     if ("set" in st || "add" in st) {
       for (const [k, v] of Object.entries(st.set ?? {})) f[k] = v;

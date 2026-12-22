@@ -38,7 +38,7 @@ const parts = [
     if ((await a.flags())["gg.tide"]) await a.wheel("w-clock", "Low tide"); await a.use("clonk"); await a.choose("Ready"); await a.shot("21-fight"); await a.fight("gl-adv-gurgle-clonk"); await a.has("Clonk gives up", f("beat"));
     await a.wheel("w-clock", "High tide"); await a.has("Clonk has a new home and Button is free", f("housed")); await a.shot("22-housed");
     // caught by the wave on purpose the first time, then away
-    await a.use("chest"); await a.has("the treasure", f("rush")); await a.page.waitForFunction(() => window.__lull.scene().front && window.__lull.scene().steamT > 4, null, { timeout: 60000 }); await a.shot("23-wave");
+    await a.use("chest"); await a.has("the treasure", f("rush")); await a.page.waitForFunction(() => window.__lull.scene().front && window.__lull.scene().steamT > 5.3, null, { timeout: 60000 }); await a.shot("23-wave");
     await a.page.waitForFunction(() => window.__lull.scene().dialog.open, null, { timeout: 60000 }).catch(() => a.fail("the wave never caught him standing still")); await a.read(); await a.ready(); await a.shot("24-washed");
     await a.through(34, 31, SH); await a.has("the end", f("done"), q("end")); await a.shot("25-end");
     await a.through(41, 6, CK); await a.through(34, 31, SH); await a.through(0, 12, HB); if ((await a.state()).stage !== "g8") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");

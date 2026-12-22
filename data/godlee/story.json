@@ -241,6 +241,8 @@
   "gurgle-prof6": "Professor Plunge",
   "kettle-ketil": "Ketil",
   "kettle-hrefna": "Hrefna",
+  "kettle-orri": "Orri, who times the geysers",
+  "kettle-unn": "Unn, who paints the hills",
   "kettle-ketil-stair": "Ketil",
   "kettle-clinker0": "A clinkerback",
   "kettle-clinker1": "A clinkerback",
@@ -18836,6 +18838,110 @@
    "name": "Ketil"
   },
   {
+   "id": "kettle-orri",
+   "map": "gl-uk-throat",
+   "x": 31,
+   "y": 12,
+   "look": "uk-timer",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.emberglen"
+     },
+     "then": [
+      {
+       "say": "kettle-orri",
+       "text": "\"Oh. It's you. We heard what you did.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "kettle-orri",
+       "text": "\"Shh! Four minutes and... thirty... NOW.\""
+      },
+      {
+       "say": "",
+       "text": "Nothing happens."
+      },
+      {
+       "say": "kettle-orri",
+       "text": "\"...NOW.\""
+      },
+      {
+       "say": "",
+       "text": "Behind him, a completely different geyser goes off. It gets him right in the hat."
+      },
+      {
+       "say": "kettle-orri",
+       "text": "\"Some of them you can set your watch by. That one sets its watch by me, and then does the opposite.\""
+      },
+      {
+       "if": {
+        "stage": [
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "kettle-orri",
+         "text": "\"I've got my sky back! Nothing up there all week but clouds. Proper ones. Wobbly ones.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g60",
+           "g61",
+           "g62",
+           "g64",
+           "g65",
+           "g67",
+           "g69",
+           "g70",
+           "g72",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g85",
+           "g89",
+           "g90",
+           "g91",
+           "g93",
+           "g95",
+           "g99",
+           "g100",
+           "g103",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "kettle-orri",
+           "text": "\"I used to count geysers. Now I count grey ships. I liked geysers better. Nobody ever hid under a table from a geyser.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "kettle-orri",
+           "text": "\"Funny sort of clouds lately. Long grey ones, with straight edges. They go over at night, and they don't drip.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Orri, who times the geysers"
+  },
+  {
    "id": "kettle-song-0",
    "map": "gl-uk-organ",
    "x": 29,
@@ -20352,6 +20458,93 @@
    "name": "An iron grille"
   },
   {
+   "id": "kettle-unn",
+   "map": "gl-uk-glass",
+   "x": 28,
+   "y": 9,
+   "look": "uk-painter",
+   "talk": [
+    {
+     "say": "kettle-unn",
+     "text": "\"I've been painting this hill for eleven years. I nearly had it, once. Then it rained, and all the colours got brighter, and I had to start again.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Can I see?\""
+    },
+    {
+     "say": "",
+     "text": "It's a picture of Charlee, asleep on a pink stripe. It's really very good."
+    },
+    {
+     "say": "kettle-unn",
+     "text": "\"He's much easier. He only comes in one colour.\""
+    },
+    {
+     "if": {
+      "stage": [
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "say": "kettle-unn",
+       "text": "\"Look. No grey left in the box at all. I gave it away. I don't think I'll need it.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g60",
+         "g61",
+         "g62",
+         "g64",
+         "g65",
+         "g67",
+         "g69",
+         "g70",
+         "g72",
+         "g79",
+         "g80",
+         "g81",
+         "g82",
+         "g83",
+         "g85",
+         "g89",
+         "g90",
+         "g91",
+         "g93",
+         "g95",
+         "g99",
+         "g100",
+         "g103",
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "kettle-unn",
+         "text": "\"They come over most days now. I paint them out, every time. It isn't much. But in MY picture, the sky's still blue.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "kettle-unn",
+         "text": "\"See that smudge up in the corner? I didn't paint that. It was in the sky. A great grey ship, going over ever so slowly. I ran out of blue, trying to cover it up.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Unn, who paints the hills"
+  },
+  {
    "id": "kettle-stripes",
    "map": "gl-uk-glass",
    "x": 40,
@@ -21229,6 +21422,67 @@
      "then": [
       {
        "if": {
+        "stage": [
+         "g108",
+         "g109",
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "say": "kettle-hrefna",
+         "text": "\"All's well. And do you know, for once I don't even have to check.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": [
+           "g60",
+           "g61",
+           "g62",
+           "g64",
+           "g65",
+           "g67",
+           "g69",
+           "g70",
+           "g72",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g85",
+           "g89",
+           "g90",
+           "g91",
+           "g93",
+           "g95",
+           "g99",
+           "g100",
+           "g103",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "kettle-hrefna",
+           "text": "\"More ships than birds, some mornings. So I ring her twice. Once for the valley, and once so THEY can hear it.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "kettle-hrefna",
+           "text": "\"I ring her every morning, and I look up while I do it. There's been grey ships over the valley. High up. They never ring back.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "if": {
         "flag": "chair.nan"
        },
        "then": [
@@ -21268,6 +21522,10 @@
        "else": [
         {
          "say": "kettle-hrefna",
+         "text": "\"All's well. For now.\""
+        },
+        {
+         "say": "kettle-hrefna",
          "text": "\"When you've a watch of your own that wants keeping, you come and find me.\""
         }
        ]
@@ -21300,6 +21558,18 @@
         {
          "say": "kettle-hrefna",
          "text": "\"Nine days. And nobody asked me where their socks were. It's been LOVELY.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Somebody should have come sooner, though. You shouldn't have had to sit here and wait.\""
+        },
+        {
+         "say": "",
+         "text": "She looks at him over her glasses. It's quite a long look."
+        },
+        {
+         "say": "kettle-hrefna",
+         "text": "\"...No. Well. You're here now.\""
         },
         {
          "say": "rhea",
@@ -32680,7 +32950,7 @@
      "hop": {
       "x": 45,
       "y": 21,
-      "high": 64
+      "how": "bounce"
      }
     }
    ]
@@ -32726,7 +32996,7 @@
      "hop": {
       "x": 44,
       "y": 16,
-      "high": 64
+      "how": "bounce"
      }
     }
    ]
@@ -32772,7 +33042,7 @@
      "hop": {
       "x": 9,
       "y": 16,
-      "high": 64
+      "how": "bounce"
      }
     }
    ]
@@ -32818,7 +33088,7 @@
      "hop": {
       "x": 10,
       "y": 11,
-      "high": 64
+      "how": "bounce"
      }
     }
    ]
@@ -35024,12 +35294,12 @@
      9
     ]
    ],
-   "spreadEvery": 0.34,
+   "spreadEvery": 0.36,
    "spreadBy": 0,
    "max": 0,
    "on": "",
    "burn": 0,
-   "wait": 3,
+   "wait": 5,
    "fail": [
     {
      "say": "",
@@ -52100,6 +52370,18 @@
     "text": "\"Halt! Who goes... oh! You're the lighthouse lot! Oh, brilliant. Hello. I'm Ketil. Assistant lava-watcher. It's an old word for KETTLE. My mum says it's because I'm always about to boil over.\""
    },
    {
+    "say": "kettle-ketil",
+    "text": "\"The chiefs sent you? Which one? ...BOTH? Grimma AND Bolli? At the same time? In the same ROOM?\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"They were shouting. But they were shouting the same thing.\""
+   },
+   {
+    "say": "",
+    "text": "Ketil has to sit down for a moment."
+   },
+   {
     "say": "rhea",
     "text": "\"What's a lava-watcher?\""
    },
@@ -52230,6 +52512,10 @@
    },
    {
     "say": "kettle-hrefna",
+    "text": "\"You've a lamp out on that headland, I hear. If the day ever comes when it's lit for the likes of us, I'll see it. And I'll come. I walk slowly, but I don't stop.\""
+   },
+   {
+    "say": "kettle-hrefna",
     "text": "\"This was the first thing I ever found down here. I was nine. I've been saving it for somebody who'd look after it.\""
    },
    {
@@ -52290,6 +52576,10 @@
      }
     ],
     "else": [
+     {
+      "say": "kettle-hrefna",
+      "text": "\"All's well. For now.\""
+     },
      {
       "say": "kettle-hrefna",
       "text": "\"When you've a watch of your own that wants keeping, you come and find me.\""
