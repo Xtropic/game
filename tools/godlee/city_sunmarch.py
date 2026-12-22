@@ -33,7 +33,7 @@ H = {
     "cushions": dict(w=4.2, H=2.6, wall=WHITE, roof="vault", door=BLUE, frame="tile", win="glass", rows=2, dp=.55),
     "nuts": dict(w=3.2, H=2.2, wall=CLAY, roof="dome", cap=TURQ, door=WOOD, frame=None, win="wood", rows=1, awn=SAFF),
     # the Lanes of the Wind Towers
-    "badgir": dict(w=5.2, H=2.7, wall=OCHRE, roof="step", door=BLUE, frame="tile", win="glass", rows=2, band="zig", tw=[(.32, .5, 2.7), (.8, .6, 2.0)]),
+    "badgir": dict(w=5.2, H=2.7, wall=OCHRE, roof="step", door=BLUE, frame="tile", win="glass", rows=2, band="zig", tw=[(.32, .5, 3.7), (.8, .6, 2.6)]),
     "poet": dict(w=4.2, H=2.6, wall=CREAM, roof="flat", door=TURQ, frame="tile", win="glass", rows=2, bal=1, tw=[(.75, .55, 1.7)]),
     "bath": dict(w=5.2, H=1.9, wall=HONEY, roof="stars", door=GREEN, frame="tile", win=None, rows=1, band="tile", dp=.5),
     "granny": dict(w=4.2, H=2.3, wall=SAND, roof="dome", cap=MUD, door=WOOD, frame="brick", win="wood", rows=1, tw=[(.2, .7, 2.1)]),
@@ -49,7 +49,7 @@ H = {
     "weaver": dict(w=4.2, H=2.7, wall=OCHRE, roof="flat", door=GREEN, frame="brick", win="wood", rows=2, bal=1, tw=[(.6, .55, 2.2)], dp=.32),
     "sleepers": dict(w=4.2, H=2.2, wall=WHITE, roof="step", door=BLUE, frame=None, win="slit", rows=1, tw=[(.4, .6, 2.0)], band="tile", dp=.62),
     # the Observatory Quarter
-    "library": dict(w=6.2, H=2.6, wall=WHITE, roof="dome", cap=TURQ, door=BLUE, frame="tile", win="glass", rows=2, band="tile", dp=.5),
+    "library": dict(w=6.2, H=3.4, wall=WHITE, roof="dome", cap=TURQ, door=BLUE, frame="tile", win="glass", rows=2, band="tile", dp=.5),
     "papermill": dict(w=5.2, H=2.0, wall=SAND, roof="vault", door=WOOD, frame="brick", win="wood", rows=1, band="zig", dp=.42),
     "school": dict(w=5.2, H=2.3, wall=CREAM, roof="domes", cap=TURQ, door=GREEN, frame="tile", win="glass", rows=1, band="tile", dp=.5),
     "lens": dict(w=4.2, H=2.6, wall=HONEY, roof="step", door=BLUE, frame="brick", win="glass", rows=2, bal=1),
@@ -562,9 +562,9 @@ def oldtown(C):
                *[I("rocks", x - .2, y, 1.4) for x, y in ((29, 17), (2, 18))], arch(7, 0, 4, "arch:turq=THE_LANES"), arch(23, 20, 4, "arch:turq=GRAND_BAZAAR"), I("sign:CARAVAN GATE>", 27.2, 17, 2.4, hang=True, dy=.05), I("sign:WATER GARDEN>", 26.5, 1, 2.4, hang=True, dy=.05), I("pennantpoles:1", 10.1, 7, 5, hang=True, dy=-.1), I("pennantpoles:3", 16.9, 7, 5, hang=True, dy=-.1)],
           grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((226, 190, 142), .85, 1.12), "path": ((226, 186, 130), .4, 1.05)})
     trees = [(7, 6), (11, 6), (19, 6), (23, 6), (7, 14), (11, 14), (19, 14), (23, 14)]; gd = json.load(open(os.path.join(MAPS, GD + ".json"))); assert all(gd["legend"][gd["rows"][y][x]] == "tree" for x, y in trees)
-    paint(GD, [*[I(f"wall:{1 + i % 3}", 4 + i * 4, 3, 4) for i in range(6)], *[I(f"wall:{1 + i % 3}", x, 18, w) for i, (x, w) in enumerate(((4, 5), (9, 5), (16, 4), (20, 4), (24, 4)))], I("yakhchal", 1.35, 10, 3.2), I("pigeontower", 27.8, 16, 2.4), *[I(f"{p}{s_}", *b, flat=fl, dy=dy, when=w_) for s_, w_ in ((":dry", {"not": "glQanat"}), ("", {"flag": "glQanat"})) for p, b, fl, dy in (("rill9", (5, 10, 9), True, .25), ("rill11", (16, 10, 11), True, .25), ("rillv6", (14.75, 9, 1.5), True, .1), ("rillv6", (14.75, 17, 1.5), True, .1), ("fountain", (14.55, 10, 1.9), False, .12))],
-               *[I("palm:%d" % (i % 3 + 1), x - .9, y, 2.8) if i in (0, 3, 5, 6) else I("pome:%d" % (i % 3 + 1), x - .6, y, 2.2) for i, (x, y) in enumerate(trees)], arch(21, 1, 4, "arch:turq=OBSERVATORY"), arch(13, 18, 4, "arch:white=OLD_SQUARE"), I("sign:<THE LANES", .6, 13, 2.4, hang=True, dy=.05)],
-          channels=True, keep={(x, y) for x in (4, 27) for y in range(4, 18)},
+    paint(GD, [*[I(f"wall:{1 + i % 3}", 4 + i * 4, 3, 4) for i in range(6)], I("yakhchal", 1.35, 10, 3.2), I("pigeontower", 27.8, 16, 2.4), *[I(f"{p}{s_}", *b, flat=fl, dy=dy, when=w_) for s_, w_ in ((":dry", {"not": "glQanat"}), ("", {"flag": "glQanat"})) for p, b, fl, dy in (("rill9", (5, 10, 9), True, .25), ("rill11", (16, 10, 11), True, .25), ("rillv6", (14.75, 9, 1.5), True, .1), ("rillv6", (14.75, 17, 1.5), True, .1), ("fountain", (14.55, 10, 1.9), False, .12))],
+               *[I("palm:%d" % (i % 3 + 1), x - .9, y, 2.8) if i in (0, 3, 5, 6) else I("pome:%d" % (i % 3 + 1), x - .6, y, 2.2) for i, (x, y) in enumerate(trees)], arch(21, 1, 4, "arch:turq=OBSERVATORY"), arch(13, 18, 4, "arch:white=OLD_SQUARE"), I("sign:<THE LANES", .6, 17, 2.4, hang=True, dy=.05)],
+          channels=True, keep={(x, y) for x in (4, 27) for y in range(4, 18)} | {(x, 18) for x in range(4, 28)},
           grade={"rock": ((216, 160, 96), 1, 1.0), "cobble": ((230, 208, 172), .85, 1.15), "path": ((226, 186, 130), .4, 1.05)})
 
 

@@ -35,7 +35,7 @@ export default async function sunmarch({ page, ex, flags, shot, read, pick, pain
   await through(23, 33, GD, "south into the Garden of Four Streams"); await shot("sm-13-garden"); await through(0, 14, LN, "west out of the garden to the Lanes"); await through(23, 33, SM, "through the arches to the old square"); await shot("sm-14-northgate");
   await through(25, 21, BZ, "down to the bazaar"); await house("coppers");
   // the water comes back, and has to be shared: the story's own thread (docs/threads/sunmarch.md)
-  await page.evaluate(() => { const g = window.__lull.game; g.flags.glQanat = true; g.scenes.top.changed(); }); await walk(24, 26); await shot("sm-15-fountain");
+  await page.evaluate(() => { const g = window.__lull.game; g.flags.glQanat = true; g.scenes.top.changed(); }); await page.waitForTimeout(600); await read(); /* Azar joins, with a card to press past */ await walk(24, 26); await shot("sm-15-fountain");
   await ask("sunmarch-pouri", "I'll find him"); await through(47, 17, CG, "to find the old water-master"); await talk("sunmarch-mirab"); await has("quest.smjars.2", "Behrooz wants to taste it"); await through(0, 24, BZ, "to the fountain"); await talk("q-smjars-2-find");
   await through(47, 17, CG, "back with a full cup"); await talk("sunmarch-mirab"); await pick("4"); await has("quest.smjars.4", "twelve bloops between three streets");
   await through(30, 0, OB, "to the gardener"); await shot("sm-16-channels"); await talk("sunmarch-gardener2"); await through(0, 8, LN, "to Bibi Gol"); await house("granny", async () => { await talk("sunmarch-bibigol"); }); await through(0, 20, BZ, "to the baker"); await house("bread", async () => { await talk("sunmarch-baker"); }); await has("quest.smjars.5", "three streets told");
