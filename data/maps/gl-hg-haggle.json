@@ -16,17 +16,18 @@
   "f": "fence",
   "h": "wall",
   "m": "flowers",
+  "x": "crate",
   "y": "hay"
  },
  "rows": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTT,,,,,,,,,TTTT,,,,,,,,TTTT,,,,,,,,,TTTTTT",
-  "TTTfffffffffff,,,,..........................,,TT",
-  "TTT,,,,,,,,,yf,,,,m,,,.,m,,T,,,.,,m,,T,,m,,,,TTT",
-  "TTT,,LLL,LLL,f,,THHHHH.HHHH,HHH.HHHHH,HHHHTHHTTT",
-  "TTT,,,,,m,,m,f,,,HHHHH.HHHH,HHH.HHHHH,HHHH,HHTTT",
-  "TTT,..........,,,hhhdh.hhdh,hdh.hdhhh,hhdh,dh,TT",
+  "TTTfffffffffff,,,,..........................,xTT",
+  "TTT,,,,,,,,,yf,,,,m,,,.,m,,T,,,.,,m,,T,,m,T,,TTT",
+  "TTT,,LLL,LLL,f,,THHHH,.HHHH,HHH.HHHHH,HHHH,HHTTT",
+  "TTT,,,,,m,,m,f,,,HHHH,.HHHH,HHH.HHHHH,HHHH,HHTTT",
+  "TTT,..........,,,hhdh,.hhdh,hdh.hdhhh,hhdh,dh,TT",
   "TTT,,,,,,,,,,.,..:::::.::::::::.:::::::::::::,TT",
   "TTTyLLLLL,LL,...:::::::::::L:::::::::::::L:::,TT",
   "TTT,,,,,,,,,,...L,,,,.LLLL,,,.,,,,.,LLL.,,L,..TT",
@@ -51,7 +52,7 @@
   "TT,,yy,,HHHH,,..,HHHH.HHHH.HHHH.HHHHH.HHHH,,..TT",
   "TT,,,y,,hhdh,ym.,hhdh.hhhd.hdhh.hhdhh.hhdh,L..TT",
   "TTTTTTm,,,,,,,...........L...................TTT",
-  "TTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..fffffffffffffffffffffffffffffTTT",
   "TTTTTTTTTTTTTTeeTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "entities": [

@@ -109,10 +109,10 @@ def snailrace(im, d, k, _="1"):  # three snails on a track, in no hurry
         for s in (.3, .38): d.line(((x + .3) * k, (y - .1) * k, (x + s) * k, (y - .3) * k), fill=INK, width=8)
 
 
-@thing(1, 3)
+@thing(1, 1)
 def chalkline(im, d, k, _="1"):  # a line painted down the middle of a house, flat on the floor
     r = np.random.default_rng(2)
-    for y in np.arange(.02, 2.98, .1): x = .5 + r.uniform(-.02, .02); d.rounded_rectangle(((x - .09) * k, y * k, (x + .09) * k, (y + .1) * k), 9, fill=(246, 240, 226, 235))
+    for y in np.arange(0, 1, .1): x = .5 + r.uniform(-.02, .02); d.rounded_rectangle(((x - .09) * k, y * k, (x + .09) * k, (y + .1) * k), 9, fill=(246, 240, 226, 235))
 
 
 @thing(1.4, 1.7)
@@ -192,3 +192,28 @@ def cat(im, d, k, _="1"):  # Biscuit-Paws, asleep on a ball of wool
     ell(im, k, .72, .78, .6, .28, (196, 90, 110)); ell(im, k, .72, .55, .5, .26, (232, 146, 62)); poly(im, k, [(.2, .32), (.24, .1), (.36, .26)], (232, 146, 62), line=3); poly(im, k, [(.42, .24), (.54, .06), (.58, .3)], (232, 146, 62), line=3); ell(im, k, .38, .4, .22, .18, (240, 160, 78)); d = ImageDraw.Draw(im)
     for x in (.3, .46): d.arc(((x - .05) * k, .36 * k, (x + .05) * k, .44 * k), 0, 180, fill=INK, width=8)
     for x in (.75, .9, 1.05): d.arc((x * k, .34 * k, (x + .12) * k, .66 * k), 200, 330, fill=(180, 96, 34), width=12)
+
+
+# ---- signs and doors ----
+@thing(1.5, 1.7)
+def signpost(im, d, k, _="1"):  # a fingerpost, pointing left
+    box(im, k, .68, .1, .84, 1.65, WOOD); poly(im, k, [(.04, .52), (.28, .28), (1.4, .28), (1.4, .76), (.28, .76)], (214, 172, 112)); d = ImageDraw.Draw(im)
+    for y, x1 in ((.44, 1.22), (.6, 1.0)): d.line((.4 * k, y * k, x1 * k, y * k), fill=DARK, width=14)
+
+
+@thing(1, 1.8)
+def loosedoor(im, d, k, _="1"):  # a door with no house
+    box(im, k, .08, .06, .92, 1.74, (70, 122, 118)); d = ImageDraw.Draw(im)
+    for x, y, a, b in ((.2, .2, .46, .8), (.54, .2, .8, .8), (.2, .98, .46, 1.58), (.54, .98, .8, 1.58)): d.rounded_rectangle((x * k, y * k, a * k, b * k), 10, outline=(40, 78, 76), width=9)
+    ell(im, k, .8, .9, .06, .06, BRASS, line=2)
+
+
+@thing(.4, 3.6)
+def pole(im, d, k, _="1"):  # what a washing line or a string of flags is tied to
+    box(im, k, .13, .1, .27, 3.55, WOOD); ell(im, k, .2, .1, .1, .08, (196, 72, 52), line=3)
+
+
+def strung(m, pic, x, y, w, up):
+    """A line hung over the way between two thin poles: people walk under it, and past the poles."""
+    m.hang(pic, x, y, w, up)
+    for px in (x - .15, x + w - .15): m.prop("made/pole", px, y, .33, solid=0)

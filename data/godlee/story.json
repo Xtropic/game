@@ -222,11 +222,11 @@
   "higglebridge-marrable": "Mrs Marrable",
   "higglebridge-goatherd": "Alby and his goat",
   "higglebridge-goat": "Duchess",
-  "higglebridge-gent": "A man on a bench",
+  "higglebridge-gent": "A man who has lost the time",
   "higglebridge-gran": "Granny Wattle",
   "higglebridge-twin1": "Ivy",
   "higglebridge-twin2": "Olive",
-  "higglebridge-lodger": "A man carrying a door",
+  "higglebridge-lodger": "A man with a new door",
   "higglebridge-pies": "Ma Crust",
   "higglebridge-snail": "Dilly, snail trainer",
   "higglebridge-weigher": "Miss Scruple of the Weigh House",
@@ -14818,15 +14818,15 @@
       },
       {
        "say": "higglebridge-mayor",
-       "text": "\"Watch. How much for that hat?\""
+       "text": "\"Watch. How much for that pot?\""
       },
       {
        "say": "",
-       "text": "\"Six coins!\" says the hat man. \"Never! I'll give you SEVEN!\" \"You villain! FIVE!\" \"TEN!\" \"Oh, just TAKE it!\""
+       "text": "\"Six coins!\" shouts somebody by the stalls. \"Never! I'll give you SEVEN!\" \"You villain! FIVE!\" \"TEN!\" \"Oh, just TAKE it!\""
       },
       {
        "say": "higglebridge-mayor",
-       "text": "\"You see? Everybody goes home feeling lovely.\""
+       "text": "\"You see? Everybody goes home feeling lovely. Try it yourself, with Ma Crust in the pie shop on Pudding Lane.\""
       }
      ]
     }
@@ -15554,7 +15554,7 @@
       },
       {
        "say": "",
-       "text": "Duchess looks at the new rope. She looks at the pudding shop. She sighs."
+       "text": "Duchess looks at the new rope. She looks at the pie shop. She sighs."
       },
       {
        "say": "higglebridge-goatherd",
@@ -15645,21 +15645,46 @@
      ],
      "else": [
       {
-       "say": "higglebridge-gent",
-       "text": "\"What's the time, lad?\""
-      },
-      {
-       "say": "rhea",
-       "text": "\"The clock says half past nine.\""
-      },
-      {
-       "say": "higglebridge-gent",
-       "text": "\"Ah. Then it's either ten to four or Thursday.\""
+       "if": {
+        "flag": "quest.hgswap.end"
+       },
+       "then": [
+        {
+         "say": "higglebridge-gent",
+         "text": "\"What's the time, lad?\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"It's exactly what the clock says.\""
+        },
+        {
+         "say": "",
+         "text": "He looks up. He checks his watch. He takes his watch off and throws it in the pond."
+        },
+        {
+         "say": "higglebridge-gent",
+         "text": "\"Won't be needing THAT.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "higglebridge-gent",
+         "text": "\"What's the time, lad?\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"The clock says twenty past ten.\""
+        },
+        {
+         "say": "higglebridge-gent",
+         "text": "\"Ah. Then it's either ten to four or Thursday.\""
+        }
+       ]
       }
      ]
     }
    ],
-   "name": "A man on a bench"
+   "name": "A man who has lost the time"
   },
   {
    "id": "higglebridge-gran",
@@ -15680,16 +15705,33 @@
      ],
      "else": [
       {
-       "say": "higglebridge-gran",
-       "text": "\"When I was a girl, that clock was only wrong twice a day.\""
-      },
-      {
-       "say": "rhea",
-       "text": "\"Stopped clocks are RIGHT twice a day.\""
-      },
-      {
-       "say": "higglebridge-gran",
-       "text": "\"Not that one, dear. It really tried.\""
+       "if": {
+        "flag": "quest.hgswap.end"
+       },
+       "then": [
+        {
+         "say": "higglebridge-gran",
+         "text": "\"Did you hear him? BONG! I dropped my knitting. I dropped my tea. I dropped my other knitting.\""
+        },
+        {
+         "say": "higglebridge-gran",
+         "text": "\"I've been on time for everything today. I don't care for it. You have to wait for all the others.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "higglebridge-gran",
+         "text": "\"When I was a girl, that clock was only wrong twice a day.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Stopped clocks are RIGHT twice a day.\""
+        },
+        {
+         "say": "higglebridge-gran",
+         "text": "\"Not that one, dear. It really tried.\""
+        }
+       ]
       }
      ]
     }
@@ -15774,11 +15816,25 @@
    "name": "Olive"
   },
   {
+   "id": "higglebridge-door",
+   "map": "gl-hg-haggle",
+   "x": 42,
+   "y": 29,
+   "look": "hg-door",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's a very nice door. Lee opens it. There's nothing behind it but more Higglebridge."
+    }
+   ],
+   "name": "A door"
+  },
+  {
    "id": "higglebridge-lodger",
    "map": "gl-hg-haggle",
-   "x": 36,
-   "y": 31,
-   "look": "hg-porter",
+   "x": 43,
+   "y": 29,
+   "look": "hg-doorman",
    "talk": [
     {
      "if": {
@@ -15806,7 +15862,7 @@
      ]
     }
    ],
-   "name": "A man carrying a door"
+   "name": "A man with a new door"
   },
   {
    "id": "higglebridge-pies",
@@ -15823,6 +15879,122 @@
        "do": [
         {
          "shop": "gl-higgle"
+        }
+       ]
+      },
+      {
+       "label": "Haggle backwards!",
+       "do": [
+        {
+         "if": {
+          "flag": "haggled.pie"
+         },
+         "then": [
+          {
+           "say": "higglebridge-pies",
+           "text": "\"Not again, dear, you'd clean me out. I'd be giving away the oven.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "higglebridge-pies",
+           "text": "\"Haggle with me? Oh, go on then! One pumpkin pie. That'll be fourteen coins.\""
+          },
+          {
+           "choose": "What does Lee say?",
+           "options": [
+            {
+             "label": "Never! I'll give you TWENTY!",
+             "do": [
+              {
+               "say": "higglebridge-pies",
+               "text": "\"Twenty?! I couldn't! I'd never sleep! TEN!\""
+              },
+              {
+               "choose": "What does Lee say?",
+               "options": [
+                {
+                 "label": "Ten? That's a fair price.",
+                 "do": [
+                  {
+                   "say": "",
+                   "text": "Ma Crust looks a tiny bit let down. \"You were doing so well! Try me again, and this time, don't be sensible.\""
+                  }
+                 ]
+                },
+                {
+                 "label": "THIRTY! And that's my LAST offer!",
+                 "do": [
+                  {
+                   "say": "higglebridge-pies",
+                   "text": "\"You villain! Think of my poor heart! FIVE, and I'll carry it home for you!\""
+                  },
+                  {
+                   "choose": "What does Lee say?",
+                   "options": [
+                    {
+                     "label": "FORTY! And you can keep the change!",
+                     "do": [
+                      {
+                       "say": "",
+                       "text": "Ma Crust throws both hands in the air. \"FORTY! For a PIE! Oh, you TERRIBLE boy, just TAKE it!\""
+                      },
+                      {
+                       "say": "",
+                       "text": "Everybody in the shop claps."
+                      },
+                      {
+                       "say": "rhea",
+                       "text": "\"That was brilliant. Did I win?\""
+                      },
+                      {
+                       "say": "higglebridge-pies",
+                       "text": "\"We both did, dear. That's the point of it.\""
+                      },
+                      {
+                       "set": {
+                        "haggled.pie": true
+                       }
+                      },
+                      {
+                       "add": {
+                        "have.pumpkinpie": 1
+                       }
+                      },
+                      {
+                       "toast": "Found: Pumpkin pie"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Five. Deal.",
+                     "do": [
+                      {
+                       "say": "higglebridge-pies",
+                       "text": "\"Other way round, dear! In this town YOU go up, and I go down. Have a think, and try me again.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Too much! I'll give you ten.",
+             "do": [
+              {
+               "say": "higglebridge-pies",
+               "text": "\"Other way round, dear! In this town YOU go up, and I go down. Have a think, and try me again.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -16002,6 +16174,255 @@
    "name": "Mr Rindle"
   },
   {
+   "id": "higglebridge-clockwork",
+   "map": "gl-in-higglebridge-clock",
+   "x": 3,
+   "y": 2,
+   "look": "hg-clockwork",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.hgswap.end"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "TICK. TOCK. TICK. TOCK. He sounds very pleased with himself."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A clock face, a heap of cogs, and a pendulum as tall as Lee. Tick... ... ...tock. Somebody has pinned up a note: BE PATIENT WITH HIM."
+      }
+     ]
+    }
+   ],
+   "name": "Old Backwards, from the inside"
+  },
+  {
+   "id": "higglebridge-bigscales",
+   "map": "gl-in-higglebridge-weigh",
+   "x": 6,
+   "y": 5,
+   "look": "hg-scales",
+   "talk": [
+    {
+     "say": "",
+     "text": "On one side, a sack of feathers as big as a cow. On the other side, a stone as big as a loaf. The pans are perfectly level."
+    },
+    {
+     "say": "ash",
+     "text": "\"Wuff?\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"I know. It's true, though.\""
+    }
+   ],
+   "name": "The big scales"
+  },
+  {
+   "id": "higglebridge-winner",
+   "map": "gl-in-higglebridge-weigh",
+   "x": 3,
+   "y": 5,
+   "look": "hg-winner",
+   "talk": [
+    {
+     "say": "",
+     "text": "FIRST PRIZE. BEST IN SHOW. (AND DUCKS). She looks even bigger indoors."
+    }
+   ],
+   "when": {
+    "flag": "quest.hgpumpkin.end"
+   },
+   "name": "Big Maureen"
+  },
+  {
+   "id": "higglebridge-home",
+   "map": "gl-hg-haggle",
+   "x": 6,
+   "y": 5,
+   "look": "hg-crew",
+   "talk": [
+    {
+     "say": "",
+     "text": "She's back. The ducks are back as well. They've brought luggage."
+    }
+   ],
+   "when": {
+    "flag": "quest.hgpumpkin.5",
+    "not": "quest.hgpumpkin.end"
+   },
+   "name": "Big Maureen, home again"
+  },
+  {
+   "id": "higglebridge-race",
+   "map": "gl-in-higglebridge-snails",
+   "x": 2,
+   "y": 5,
+   "look": "hg-snailrace",
+   "talk": [
+    {
+     "say": "",
+     "text": "The Snail Derby. It started on Monday. Kevin is winning, because Kevin is asleep and rolled."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Come ON, Lightning!\""
+    },
+    {
+     "say": "",
+     "text": "Lightning goes back inside to think about it."
+    }
+   ],
+   "name": "The Snail Derby"
+  },
+  {
+   "id": "higglebridge-bigcheese",
+   "map": "gl-in-higglebridge-cheese",
+   "x": 4,
+   "y": 4,
+   "look": "hg-bigcheese",
+   "talk": [
+    {
+     "say": "",
+     "text": "Lee leans in for a sniff. His eyebrows try to leave."
+    },
+    {
+     "say": "ash",
+     "text": "\"Wuff!\""
+    },
+    {
+     "say": "",
+     "text": "Charlee thinks it's the best thing that has ever happened."
+    }
+   ],
+   "name": "The whiffiest cheese of all"
+  },
+  {
+   "id": "higglebridge-candlerack",
+   "map": "gl-in-higglebridge-candles",
+   "x": 2,
+   "y": 5,
+   "look": "hg-candles",
+   "talk": [
+    {
+     "say": "",
+     "text": "Tall ones, short ones, and one shaped like Tallow Dip. It's a very good likeness. It's a bit drippy round the nose."
+    }
+   ],
+   "name": "A rack of candles"
+  },
+  {
+   "id": "higglebridge-line1",
+   "map": "gl-in-higglebridge-twins",
+   "x": 4,
+   "y": 2,
+   "look": "hg-chalk",
+   "talk": [
+    {
+     "say": "",
+     "text": "A white line, painted right down the middle of the house. One side has a sign: IVY'S. The other side has a sign: OLIVE'S."
+    },
+    {
+     "say": "",
+     "text": "There's one sock on each side. They match."
+    },
+    {
+     "say": "rhea",
+     "text": "\"They could just... swap.\""
+    },
+    {
+     "say": "",
+     "text": "On the floor, across the line, somebody has left a biscuit. There's a bite out of each end."
+    }
+   ],
+   "name": "The line down the middle"
+  },
+  {
+   "id": "higglebridge-line2",
+   "map": "gl-in-higglebridge-twins",
+   "x": 4,
+   "y": 3,
+   "look": "hg-chalk",
+   "talk": [
+    {
+     "say": "",
+     "text": "A white line, painted right down the middle of the house. One side has a sign: IVY'S. The other side has a sign: OLIVE'S."
+    },
+    {
+     "say": "",
+     "text": "There's one sock on each side. They match."
+    },
+    {
+     "say": "rhea",
+     "text": "\"They could just... swap.\""
+    },
+    {
+     "say": "",
+     "text": "On the floor, across the line, somebody has left a biscuit. There's a bite out of each end."
+    }
+   ],
+   "name": "The line down the middle"
+  },
+  {
+   "id": "higglebridge-line3",
+   "map": "gl-in-higglebridge-twins",
+   "x": 4,
+   "y": 4,
+   "look": "hg-chalk",
+   "talk": [
+    {
+     "say": "",
+     "text": "A white line, painted right down the middle of the house. One side has a sign: IVY'S. The other side has a sign: OLIVE'S."
+    },
+    {
+     "say": "",
+     "text": "There's one sock on each side. They match."
+    },
+    {
+     "say": "rhea",
+     "text": "\"They could just... swap.\""
+    },
+    {
+     "say": "",
+     "text": "On the floor, across the line, somebody has left a biscuit. There's a bite out of each end."
+    }
+   ],
+   "name": "The line down the middle"
+  },
+  {
+   "id": "higglebridge-find-sock",
+   "map": "gl-in-higglebridge-twins",
+   "x": 7,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the table on Olive's side, there's a jar marked FOR IVY'S BIRTHDAY. DON'T TELL HER. Next to it is a jar marked SPARE. TAKE SOME. Lee takes some."
+    },
+    {
+     "set": {
+      "found.higglebridge.sock": true
+     }
+    },
+    {
+     "pay": -15,
+     "then": []
+    },
+    {
+     "toast": "Found: 15 coin"
+    }
+   ],
+   "when": {
+    "not": "found.higglebridge.sock"
+   },
+   "name": "Something glinting"
+  },
+  {
    "id": "higglebridge-board",
    "map": "gl-hg-haggle",
    "x": 30,
@@ -16009,16 +16430,42 @@
    "look": "glint",
    "talk": [
     {
-     "say": "",
-     "text": "THE BIG VEG SHOW! Bring your biggest! No painting potatoes orange. We know it was you, Colin."
+     "if": {
+      "flag": "quest.hgpumpkin.end"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "VEG SHOW RESULTS. First: Big Maureen. Second: a leek. Third: Colin, who has said sorry."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "THE BIG VEG SHOW! Bring your biggest! No painting potatoes orange. We know it was you, Colin."
+      }
+     ]
     },
     {
      "say": "",
      "text": "FOR SALE: one trumpet. Will pay you to take it. Signed, the whole street."
     },
     {
-     "say": "",
-     "text": "THE TOWN CLOCK is running late. This notice was meant to go up last week."
+     "if": {
+      "flag": "quest.hgswap.end"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "THE TOWN CLOCK IS RIGHT. If you're early, that's your own fault now."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "THE TOWN CLOCK is running late. This notice was meant to go up last week."
+      }
+     ]
     }
    ],
    "name": "Notice board"
@@ -16028,11 +16475,11 @@
    "map": "gl-hg-haggle",
    "x": 13,
    "y": 17,
-   "look": "glint",
+   "look": "hg-post",
    "talk": [
     {
      "say": "",
-     "text": "TUMBLE LANE. Very steep. Down to Duckpaddle Wharf. PLEASE HOLD ON TO YOUR POTATOES."
+     "text": "TUMBLE LANE. Steeper than it looks. Down to Duckpaddle Wharf. PLEASE HOLD ON TO YOUR POTATOES."
     }
    ],
    "name": "A crooked signpost"
@@ -16058,8 +16505,8 @@
   {
    "id": "higglebridge-find-teapothat",
    "map": "gl-hg-haggle",
-   "x": 43,
-   "y": 4,
+   "x": 44,
+   "y": 3,
    "look": "glint",
    "talk": [
     {
@@ -16088,8 +16535,8 @@
   {
    "id": "higglebridge-find-garden",
    "map": "gl-hg-haggle",
-   "x": 18,
-   "y": 4,
+   "x": 21,
+   "y": 5,
    "look": "glint",
    "talk": [
     {
@@ -16340,7 +16787,7 @@
        "else": [
         {
          "say": "higglebridge-bargee",
-         "text": "\"That's my barge horse, Biscuit, having a lie-down. On a road he can pull a cart. On the river he can pull a whole boatload.\""
+         "text": "\"That's my barge ox, Biscuit, having a think. On a road he can pull a cart. On the river he can pull a whole boatload.\""
         },
         {
          "say": "higglebridge-bargee",
@@ -16357,7 +16804,7 @@
    "id": "higglebridge-bridge",
    "map": "gl-hg-wharf",
    "x": 23,
-   "y": 17,
+   "y": 16,
    "look": "hg-keeper",
    "talk": [
     {
@@ -16407,7 +16854,7 @@
         },
         {
          "say": "higglebridge-bridge",
-         "text": "\"It's the arch. Every stone leans on the next one. The more you put on top, the tighter they squeeze.\""
+         "text": "\"It's the arches, down underneath. Every stone leans on the next one. The more you put on top, the tighter they squeeze.\""
         },
         {
          "say": "rhea",
@@ -16502,9 +16949,9 @@
   {
    "id": "higglebridge-nan",
    "map": "gl-hg-wharf",
-   "x": 8,
+   "x": 4,
    "y": 26,
-   "look": "hg-gran",
+   "look": "hg-nan",
    "talk": [
     {
      "if": {
@@ -16523,7 +16970,7 @@
       },
       {
        "say": "higglebridge-nan",
-       "text": "\"And the last lowest place is always the sea.\""
+       "text": "\"And the last lowest place is nearly always the sea.\""
       }
      ]
     }
@@ -16566,7 +17013,7 @@
    "map": "gl-hg-wharf",
    "x": 9,
    "y": 20,
-   "look": "hg-twin1",
+   "look": "hg-stick",
    "talk": [
     {
      "say": "higglebridge-child",
@@ -16584,7 +17031,7 @@
    "map": "gl-hg-wharf",
    "x": 40,
    "y": 25,
-   "look": "hg-gent",
+   "look": "hg-swanman",
    "talk": [
     {
      "if": {
@@ -16654,7 +17101,7 @@
    "map": "gl-in-higglebridge-barge",
    "x": 6,
    "y": 4,
-   "look": "hg-snail",
+   "look": "hg-bargekid",
    "talk": [
     {
      "say": "higglebridge-bargekid",
@@ -16816,12 +17263,130 @@
       },
       {
        "say": "higglebridge-rope",
-       "text": "\"This knot's called a bowline. It never slips, and it always unties. I wish my shoes knew it.\""
+       "text": "\"This knot's called a bowline. It hardly ever slips, and it still unties easily. I wish my shoes knew it.\""
       }
      ]
     }
    ],
    "name": "Hitch and his knots"
+  },
+  {
+   "id": "higglebridge-ox",
+   "map": "gl-hg-wharf",
+   "x": 13,
+   "y": 10,
+   "look": "hg-ox",
+   "talk": [
+    {
+     "say": "",
+     "text": "Biscuit is chewing. Biscuit looks at the river. Biscuit looks at the boat. Biscuit thinks: not until Thursday."
+    }
+   ],
+   "name": "Biscuit the barge ox"
+  },
+  {
+   "id": "higglebridge-theswan",
+   "map": "gl-hg-wharf",
+   "x": 41,
+   "y": 25,
+   "look": "hg-swan",
+   "talk": [
+    {
+     "say": "",
+     "text": "The swan looks at Lee. The swan puts its head on one side. The swan did NOT ask for witnesses."
+    }
+   ],
+   "name": "The swan"
+  },
+  {
+   "id": "higglebridge-duckfamily",
+   "map": "gl-hg-wharf",
+   "x": 6,
+   "y": 12,
+   "look": "hg-duckfamily",
+   "talk": [
+    {
+     "say": "",
+     "text": "A duck goes past, very important, with three ducklings behind her. The last one stops to look at Charlee."
+    },
+    {
+     "say": "ash",
+     "text": "\"Wuff.\""
+    },
+    {
+     "say": "",
+     "text": "\"Peep,\" says the duckling. It runs to catch up."
+    }
+   ],
+   "name": "A duck and three ducklings"
+  },
+  {
+   "id": "higglebridge-millstone",
+   "map": "gl-in-higglebridge-mill",
+   "x": 4,
+   "y": 5,
+   "look": "hg-millstone",
+   "talk": [
+    {
+     "say": "",
+     "text": "One heavy stone sits still. Another one turns on top of it. Grain goes in at the middle, and flour comes out round the edge. The floor hums in Lee's feet."
+    }
+   ],
+   "name": "The millstones"
+  },
+  {
+   "id": "higglebridge-gladys",
+   "map": "gl-in-higglebridge-ducks",
+   "x": 5,
+   "y": 4,
+   "look": "hg-duck",
+   "talk": [
+    {
+     "say": "",
+     "text": "\"Quack. Hic. Quack. Hic.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Boo!\""
+    },
+    {
+     "say": "",
+     "text": "\"QUACK!\" Everybody waits."
+    },
+    {
+     "say": "",
+     "text": "\"...Hic.\""
+    }
+   ],
+   "name": "Gladys"
+  },
+  {
+   "id": "higglebridge-easel",
+   "map": "gl-in-higglebridge-paint",
+   "x": 4,
+   "y": 4,
+   "look": "hg-easel",
+   "talk": [
+    {
+     "say": "",
+     "text": "It says: WET PAINT. The paint is wet. Dab says it's his most honest work."
+    }
+   ],
+   "name": "A sign, still wet"
+  },
+  {
+   "id": "higglebridge-bigknot",
+   "map": "gl-in-higglebridge-rope",
+   "x": 4,
+   "y": 4,
+   "look": "hg-knot",
+   "talk": [
+    {
+     "say": "",
+     "text": "A knot as big as a dog. A label says: TIED BY HITCH, AGE 6. NOBODY KNOWS HOW. NOT EVEN HITCH."
+    }
+   ],
+   "name": "The Big Knot"
   },
   {
    "id": "higglebridge-board2",
@@ -16926,7 +17491,7 @@
    "talk": [
     {
      "say": "",
-     "text": "Behind the mill, in the roots of an old tree, there's a hole with a squirrel's savings in it. Lee leaves the nuts and takes the coins. Squirrels bury far more nuts than they ever find again. The rest grow into trees."
+     "text": "Behind the mill, in the roots of an old tree, there's a hole with a squirrel's savings in it. Lee leaves the nuts and takes the coins. Squirrels bury far more nuts than they ever find again. Some of the rest grow into trees."
     },
     {
      "set": {
@@ -17066,6 +17631,20 @@
    "name": "Something glinting"
   },
   {
+   "id": "higglebridge-fingerpost",
+   "map": "gl-brookside",
+   "x": 1,
+   "y": 7,
+   "look": "hg-post",
+   "talk": [
+    {
+     "say": "",
+     "text": "HIGGLEBRIDGE, THAT WAY. A market town. Bring your pocket money. We'll do our best not to take it."
+    }
+   ],
+   "name": "A fingerpost"
+  },
+  {
    "id": "q-hgpumpkin-1-find",
    "map": "gl-hg-haggle",
    "x": 12,
@@ -17188,11 +17767,11 @@
    "map": "gl-hg-wharf",
    "x": 43,
    "y": 12,
-   "look": "glint",
+   "look": "hg-crew",
    "talk": [
     {
      "say": "",
-     "text": "There she is, stuck in the reeds: Big Maureen, the biggest pumpkin in Haloria."
+     "text": "There she is, stuck fast on the bank: Big Maureen, the biggest pumpkin in Haloria."
     },
     {
      "say": "",
@@ -20044,8 +20623,8 @@
   {
    "id": "wild-hg-haggle",
    "map": "gl-hg-haggle",
-   "x": 33,
-   "y": 10,
+   "x": 12,
+   "y": 20,
    "look": "glint",
    "talk": [
     {
@@ -20060,7 +20639,7 @@
   {
    "id": "wild-hg-wharf",
    "map": "gl-hg-wharf",
-   "x": 26,
+   "x": 36,
    "y": 20,
    "look": "glint",
    "talk": [
@@ -21545,8 +22124,8 @@
   {
    "id": "q-dunn-fight",
    "map": "gl-brookside",
-   "x": 22,
-   "y": 9,
+   "x": 31,
+   "y": 7,
    "look": "glint",
    "talk": [
     {
@@ -21591,8 +22170,8 @@
   {
    "id": "q-peg-find",
    "map": "gl-brookside",
-   "x": 28,
-   "y": 7,
+   "x": 23,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -29564,7 +30143,7 @@
   {
    "map": "gl-hg-haggle",
    "at": [
-    20,
+    19,
     7
    ],
    "do": [
@@ -29931,7 +30510,7 @@
   {
    "map": "gl-hg-wharf",
    "at": [
-    6,
+    5,
     24
    ],
    "do": [
@@ -29944,13 +30523,13 @@
   {
    "map": "gl-hg-wharf",
    "at": [
-    15,
+    16,
     24
    ],
    "do": [
     {
      "say": "",
-     "text": "Five floors of sleepy bargees. The house itself seems to be rocking slightly."
+     "text": "Five bunks of sleepy bargees. The house itself seems to be rocking slightly."
     }
    ]
   },
@@ -29983,7 +30562,7 @@
   {
    "map": "gl-hg-wharf",
    "at": [
-    9,
+    10,
     30
    ],
    "do": [
@@ -30124,9 +30703,7 @@
      "g38",
      "g39",
      "g40",
-     "g41",
      "g42",
-     "g43",
      "g44",
      "g45",
      "g46",
@@ -30157,7 +30734,6 @@
      "g100",
      "g101",
      "g102",
-     "g103",
      "g104",
      "g105",
      "g106",

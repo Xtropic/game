@@ -2,6 +2,8 @@
 town of lanes round a clock that's always wrong, and Duckpaddle Wharf, on both banks of the river Paddle with shops on its bridge.
 Everybody here haggles backwards: buyers offer more, sellers ask for less. Woods and fields all round. Drawn and wired by cities.py."""
 
+from townart import strung
+
 BS, MK, WH = "gl-brookside", "gl-hg-haggle", "gl-hg-wharf"
 NET, SALT, FISH, WATER, FARM, STORE, LONG, MILL, HALL, TOWER = ("puddlebrook/netloft", "puddlebrook/salthut", "puddlebrook/fishmarket", "puddlebrook/watermill", "greyford/farmhouse", "frostmoor/storehouse",
                                                                 "emberglen/longhouse", "clanghammer/millhouse", "clanghammer/enginehall", "tidewhistle/belltower")
@@ -9,15 +11,24 @@ BARN, BRICK, COTTAGE = "greyford/barn", "clanghammer/brickhouse", "lighthouse/ke
 DOOR = {NET: .57, SALT: .38, "greyford/barn": .67, "clanghammer/brickhouse": .68, "lighthouse/keeper_cottage": .58, FISH: .78, WATER: .69, FARM: .66, STORE: .35, LONG: .53, MILL: .33, HALL: .70, TOWER: .32}
 TEA, BASKET, COAL, POTS = "cloudspire/cut_teastall", "cloudspire/cut_basketstall", "clanghammer/stall_coal", "clanghammer/stall_pots"
 
-FOLK = {"hg-" + k: v for k, v in dict(
-    tuppence=dict(of="rc-peg", hue=150, battle=True), marrable=dict(of="rc-hesketh", hue=100), mayor=dict(of="rc-clem", hue=200), clerk=dict(of="hettymum", hue=150), cheese=dict(of="rc-bramble", hue=170),
-    baker=dict(of="rc-crumb", hue=210), goatherd=dict(of="rc-pike", hue=140), goat=dict(src="public-godlee/battle/gl-loftbuck.webp", h=1.2, still=True), candle=dict(of="rc-sigga", hue=60), snail=dict(of="kid", hue=60, head=.42),
-    twin1=dict(of="hetty", hue=160), twin2=dict(of="hetty", hue=250), gran=dict(of="rc-saran", hue=40, light=1.35), gent=dict(of="fisher", hue=170), bargee=dict(of="rc-nell", hue=190), keeper=dict(of="rc-kaveh", hue=190),
-    scrap=dict(of="rc-founder", hue=170), angler=dict(of="rc-bjarki", hue=120, h=1.35), ducks=dict(of="rc-beachkid", hue=190, h=1.3), porter=dict(of="rc-tock", hue=160), miller=dict(of="rc-bramble", hue=-30, light=1.2),
-    painter=dict(of="rc-oona", hue=120), ropes=dict(of="rc-gale", hue=-120), chest=dict(made="chest", h=.95)).items()}
+# townspeople: painted figures in Higglebridge's greens, blues and rust; then animals and things (townart.py)
+FOLK = {"hg-" + k: v for k, v in {**dict(
+    tuppence=dict(of="haddock", hue=150, battle=True), marrable=dict(of="rc-hesketh", hue=-28), mayor=dict(of="rc-clem", hue=200), clerk=dict(of="hettymum", hue=150), cheese=dict(of="rc-bramble", hue=170),
+    baker=dict(of="rc-lhamo", hue=-14, light=1.15), goatherd=dict(of="rc-pike", hue=140, head=.46), goat=dict(src="public-godlee/battle/gl-loftbuck.webp", h=1.2, still=True), candle=dict(of="rc-sigga", hue=0, light=1.12), snail=dict(of="kid", hue=60, head=.42),
+    twin1=dict(of="rc-flick", hue=0), twin2=dict(of="rc-flick", hue=215), gran=dict(of="rc-saran", hue=40, light=1.35), gent=dict(of="fisher", hue=170), bargee=dict(of="rc-nell", hue=190), keeper=dict(of="rc-kaveh", hue=190),
+    scrap=dict(of="rc-founder", hue=170), angler=dict(of="rc-bjarki", hue=120, h=1.35), ducks=dict(of="rc-beachkid", hue=0, light=1.1, h=1.3), porter=dict(of="rc-tock", hue=160), miller=dict(of="bolli", hue=0, light=1.05),
+    painter=dict(of="rc-oona", hue=120), ropes=dict(of="rc-gale", hue=-120), nan=dict(of="oyun", hue=150), stick=dict(of="rc-yangchen", hue=130), swanman=dict(of="riveter", hue=170), bargekid=dict(of="rc-kiteboy", hue=0, light=1.2), doorman=dict(of="rc-herder", hue=100),
+    ox=dict(src="public-godlee/battle/gl-bellower.webp", h=1.5, still=True, hue=-8, light=.82, head=0)), **{k: dict(made=pic, h=h) for k, pic, h in (
+        ("chest", "chest", .95), ("crew", "pumpkin:1", 2.6), ("maureen", "pumpkin:0", 2.3), ("winner", "pumpkin:2", 2.3), ("swan", "swan", 1.25), ("duckfamily", "ducklings", .85), ("duck", "duck", .85), ("clockwork", "clockwork", 2.5), ("scales", "scales", 1.9),
+        ("millstone", "millstone", 1.5), ("snailrace", "snailrace", 1.2), ("chalk", "chalkline", 1.02), ("post", "signpost", 1.5), ("door", "loosedoor", 1.7), ("easel", "easel", 1.5), ("knot", "bigknot", 1.2), ("bigcheese", "cheese", 1.1), ("candles", "candles", 1.2))}}.items()}
 
 # when the lane from Brookside is open: never while Lee is chasing something or something is chasing him
-OPEN = ["g8", "g9", "g13", *[f"g{i}" for i in range(30, 71)], *[f"g{i}" for i in range(100, 108)], "g110"]
+OPEN = ["g8", "g9", "g13", *[f"g{i}" for i in range(30, 71) if i not in (41, 43)], *[f"g{i}" for i in (100, 101, 102, 104, 105, 106, 107)], "g110"]
+
+
+def after(C, flag, new, old, who=None):
+    """What somebody says once a thing has happened, and before."""
+    return [C.G["iff"]({"flag": flag}, C.lines(who, new), C.lines(who, old))]
 
 
 def door(p): d = DOOR[p.split("|")[0]]; return 1 - d if "flip=1" in p else d
@@ -42,6 +53,7 @@ def ways(C):
     """The lane past Grandad and Granny's cottage in Brookside."""
     C.patch(BS, {(0, 8): "exit"}); C.way(BS, 0, 8, MK, 45, 15, "left"); C.steps[-1]["when"] = {"stage": OPEN}
     C.steps.append({"map": BS, "at": [0, 8], "do": C.lines(None, ["*The market road goes on through the trees to Higglebridge.", "L:Not now, Charlee. Another day."])})
+    C.thing("fingerpost", BS, 1, 7, "A fingerpost", ["*HIGGLEBRIDGE, THAT WAY. A market town. Bring your pocket money. We'll do our best not to take it."], look="hg-post")
     goals = C.G["goals"]
     for g in ("g8", "g9", "g31"): goals.setdefault(g, {}).update({MK: [46, 15], WH: [14, 1], BS: [32, 8]})
 
@@ -55,7 +67,7 @@ def haggle(C):
     for x, y0, y1 in ((22, 4, 8), (31, 3, 8), (21, 10, 13), (29, 10, 13), (34, 10, 13), (39, 10, 13), (21, 20, 25), (26, 20, 25), (31, 20, 25), (21, 27, 31), (26, 27, 31), (31, 27, 31), (40, 17, 23), (37, 25, 31), (42, 25, 27)): R(x, y0, x, y1, ".")
     R(18, 3, 43, 3, "."); R(15, 8, 16, 8, "."); R(5, 25, 13, 25, ".")
     # Pudding Lane, facing south
-    h(FARM + "|wall=f2e2c0", 17, 7, 5, knock=["*Somebody inside is counting sheep out loud. \"Four hundred and nine... four hundred and... zzzzz.\""])
+    h(COTTAGE, 17, 7, 4, knock=["*Somebody inside is counting sheep out loud. \"Four hundred and nine... four hundred and... zzzzz.\""])
     h(NET + "|wall=f0d8c8", 23, 7, 4, room="pies"); h(STORE, 28, 7, 3, knock=["*The seed store. A sign says: PLEASE DON'T SNEEZE. WE HAD IT ALL SORTED."])
     h(SALT + "|wall=dfe8d0", 32, 7, 5, knock=["*\"Go away!\" shouts a voice. Then, in a hurry: \"No, wait, I got that backwards. Come in! No, I'm in the bath. Go away!\""])
     h(LONG + "|wall=f6e8d0", 38, 7, 4, room="snails"); h(MILL + "|hue=190", 43, 7, 2, knock=["*The thinnest house in Higglebridge. The man inside has to go outside to turn round."], wide=1.4)
@@ -69,7 +81,7 @@ def haggle(C):
     h(SALT + "|wall=eed8c0", 27, 24, 4, room="cheese"); h(FARM + "|wall=dce8d8", 35, 22, 5, knock=["*Upstairs, somebody is learning the tuba. So, whether they like it or not, is everyone else."]); h(FISH + "|wall=f4e4c0,flip=1", 41, 22, 4, knock=["*A wig shop. All the wigs turn to look at Lee. No. That one's a cat."])
     # Bottom Lane
     h(LONG + "|wall=e4d4c4", 17, 30, 4, knock=["*A very small voice says, \"Mum says she's not in.\" A bigger voice says, \"Well done, darling.\""]); h(FISH + "|wall=f0dcd0", 22, 30, 4, knock=["*A button shop. The door does up down the front, with eleven buttons."])
-    h(STORE + "|hue=205", 27, 30, 4, knock=["*The dovecote. One hundred doves and one very confused chicken."]); h(NET + "|wall=f4eccc", 32, 30, 5, room="twins"); h(SALT + "|wall=e6d6e4,flip=1", 38, 30, 4, knock=["*A sign: LOST PROPERTY OFFICE. Under it: WE'VE LOST THE KEY."])
+    h(COTTAGE + "|flip=1", 27, 30, 4, knock=["*The dovecote. One hundred doves and one very confused chicken."]); h(NET + "|wall=f4eccc", 32, 30, 5, room="twins"); h(SALT + "|wall=e6d6e4,flip=1", 38, 30, 4, knock=["*A sign: LOST PROPERTY OFFICE. Under it: WE'VE LOST THE KEY."])
     # Mrs Marrable's allotments, at the top of the hill
     R(2, 2, 2, 13, "T"); m.put(3, 2, "T"); R(3, 3, 12, 3, "f"); R(3, 10, 6, 10, "f"); R(9, 10, 12, 10, "f"); R(13, 3, 13, 7, "f"); R(3, 4, 12, 10, ","); R(13, 8, 13, 10, "."); R(4, 7, 13, 7, "."); m.dots("m", (8, 6), (11, 9), (11, 6)); m.dots("y", (12, 4), (3, 9))
     m.dots("m", (14, 11), (15, 13), (14, 17), (15, 20), (14, 22), (15, 28), (14, 30)); m.put(13, 7, "."); m.prop("made/barrels", 10, 9, 1.8)
@@ -80,12 +92,13 @@ def haggle(C):
     R(4, 27, 12, 27, "T"); R(7, 27, 7, 27, ","); h(BARN, 8, 30, 4, knock=["*The barn is full of hay. From deep inside, a voice says, \"Forty-eight, forty-nine, fifty! Coming, ready or not!\""]); m.dots("y", (4, 29), (5, 30), (5, 29), (12, 28), (13, 30)); m.dots("m", (6, 31), (4, 28))
     # the market
     for x, y, p in ((23, 17, BASKET), (26, 17, POTS), (29, 17, COAL), (23, 20, TEA + "|flip=1"), (28, 20, BASKET + "|hue=18,flip=1"), (36, 17, POTS), (42, 17, COAL + "|flip=1"), (17, 20, POTS + "|flip=1")): m.prop(p, x, y, 2.1, solid=2)
-    for x, y in ((22, 15), (27, 15), (35, 15), (18, 26), (27, 26)): m.hang("made/bunting:1", x, y, 5, 2.4)
+    for x, y in ((22, 15), (27, 15), (35, 15), (18, 26), (27, 26)): strung(m, "made/bunting:1", x, y, 5, 2.4)
     for x, y in ((21, 14), (33, 14), (34, 18), (44, 19), (24, 25), (30, 25), (16, 28), (16, 10), (41, 9), (27, 9), (34, 24), (43, 28), (25, 31)): m.prop("made/planter", x, y, 1)
     for x, y in ((22, 16), (32, 19), (39, 17), (16, 23), (33, 26), (42, 10), (22, 10), (43, 30)): m.prop("made/lantern", x, y, 1)
     m.prop("made/crates", 32, 17, 2); m.prop("made/barrels", 19, 18, 1.8); m.prop("made/crates", 36, 19, 2); m.prop("made/barrels", 28, 28, 1.8, solid=0); m.prop("made/crates", 42, 28, 1, solid=1); m.prop("made/flowerbed:e0607c", 36, 10, 3); m.prop("made/flowerbed:f2a82c", 41, 19, 3); m.prop("made/flowerbed:b070c8", 23, 10, 3)
-    m.hang("made/washing:4", 17.5, 28, 4.8, 1.8); m.hang("made/washing:9", 32, 11, 4.8, 1.8)
-    m.dots("T", (27, 4), (37, 4), (16, 5), (42, 5), (38, 19), (35, 27)); m.dots("T", (39, 26)); m.dots("m", (18, 4), (24, 4), (34, 4), (40, 4), (35, 25), (24, 27), (29, 27), (18, 27))
+    strung(m, "made/washing:4", 17.5, 28, 4.8, 1.8); strung(m, "made/washing:9", 32, 11, 4.8, 1.8)
+    m.dots("T", (27, 4), (37, 4), (16, 5), (42, 4), (38, 19), (35, 27)); m.dots("T", (39, 26)); m.dots("m", (18, 4), (24, 4), (34, 4), (40, 4), (35, 25), (24, 27), (29, 27), (18, 27))
+    R(16, 32, 44, 32, "f")  # a fence along the bottom of the town: the wood starts behind it
     m.exit([(47, 15), (47, 16)], BS, 1, 8, "right"); m.put(47, 14, "T"); m.put(46, 14, ","); m.exit([(14, 33), (15, 33)], WH, 14, 2, "down")
 
     C.room("pies", "The Pie Shop", ["kk_c_cx", "_______", "_ss_ss_", "_______", "m_____m"]); C.room("snails", "The Snail Stables", ["k_m_kk", "______", "_t__t_", "______", "x____m"])
@@ -93,36 +106,53 @@ def haggle(C):
     C.room("candles", "Dip and Daughter, Candles", ["kk_c_k", "______", "_t__t_", "______", "______"]); C.room("cheese", "The Whiffy Cellar", ["xk_kx", "_____", "x___x", "_____", "_____"]); C.room("twins", "The House with a Line Down the Middle", ["b_k_k_b", "_______", "_t___t_", "_______", "_______"])
 
     P = C.person
-    P("mayor", MK, 27, 14, "hg-mayor", "Mayor Lobb", ["Welcome to Higglebridge, the only town in Haloria that haggles BACKWARDS!", "L:Backwards?", "Watch. How much for that hat?", "*\"Six coins!\" says the hat man. \"Never! I'll give you SEVEN!\" \"You villain! FIVE!\" \"TEN!\" \"Oh, just TAKE it!\"", "You see? Everybody goes home feeling lovely."])
+    P("mayor", MK, 27, 14, "hg-mayor", "Mayor Lobb", ["Welcome to Higglebridge, the only town in Haloria that haggles BACKWARDS!", "L:Backwards?", "Watch. How much for that pot?", "*\"Six coins!\" shouts somebody by the stalls. \"Never! I'll give you SEVEN!\" \"You villain! FIVE!\" \"TEN!\" \"Oh, just TAKE it!\"", "You see? Everybody goes home feeling lovely. Try it yourself, with Ma Crust in the pie shop on Pudding Lane."])
     P("tuppence", MK, 25, 19, "hg-tuppence", "Tuppence", ["Morning! Want to swap something? I'll swap anything. I swapped my surname once. Got a very nice cake for it."])
     P("marrable", MK, 7, 8, "hg-marrable", "Mrs Marrable", ["Talk to your vegetables, that's my secret. Every morning I tell the carrots they're doing very well.", "It might be the talking. It might be the barrow of old manure. Plants can't eat it, but worms and tiny germs break it down into food for the roots."])
     P("goatherd", MK, 9, 16, "hg-goatherd", "Alby and his goat", ["This is Duchess. She's eaten my hat, my lunch, and the sign that said DO NOT FEED THE GOAT.", "A goat's got one stomach with four rooms in it. The food goes in, comes back up for another chew, and goes down again.", "L:So she gets to eat everything twice?", "And she STILL wants my sandwich."])
     P("goat", MK, 8, 16, "hg-goat", "Duchess", ["*Duchess looks at Lee. Duchess looks at Lee's sleeve. Duchess starts to lean.", "C:Wuff.", "*Duchess pretends she was only admiring it."], warm=True)
-    P("gent", MK, 34, 19, "hg-gent", "A man on a bench", ["What's the time, lad?", "L:The clock says half past nine.", "Ah. Then it's either ten to four or Thursday."])
-    P("gran", MK, 25, 26, "hg-gran", "Granny Wattle", ["When I was a girl, that clock was only wrong twice a day.", "L:Stopped clocks are RIGHT twice a day.", "Not that one, dear. It really tried."])
+    P("gent", MK, 34, 19, "hg-gent", "A man who has lost the time", after(C, "quest.hgswap.end", ["What's the time, lad?", "L:It's exactly what the clock says.", "*He looks up. He checks his watch. He takes his watch off and throws it in the pond.", "Won't be needing THAT."], ["What's the time, lad?", "L:The clock says twenty past ten.", "Ah. Then it's either ten to four or Thursday."], "higglebridge-gent"))
+    P("gran", MK, 25, 26, "hg-gran", "Granny Wattle", after(C, "quest.hgswap.end", ["Did you hear him? BONG! I dropped my knitting. I dropped my tea. I dropped my other knitting.", "I've been on time for everything today. I don't care for it. You have to wait for all the others."], ["When I was a girl, that clock was only wrong twice a day.", "L:Stopped clocks are RIGHT twice a day.", "Not that one, dear. It really tried."], "higglebridge-gran"))
     P("twin1", MK, 17, 26, "hg-twin1", "Ivy", ["My sister Olive and I aren't speaking. Tell her I said hello."], warm=True)
     P("twin2", MK, 42, 24, "hg-twin2", "Olive", ["My sister Ivy and I aren't speaking. Tell her I said hello BACK, and she's got my blue sock."], warm=True)
-    P("lodger", MK, 36, 31, "hg-porter", "A man carrying a door", ["Bought this door this morning. Lovely door.", "L:Where are you taking it?", "Home. I've got to be quick. Somebody might get in."])
+    C.thing("door", MK, 42, 29, "A door", ["*It's a very nice door. Lee opens it. There's nothing behind it but more Higglebridge."], look="hg-door")
+    P("lodger", MK, 43, 29, "hg-doorman", "A man with a new door", ["Bought this door this morning. Lovely door.", "L:Where are you taking it?", "Home. I've got to be quick. Somebody might get in."])
     P("pies", "in:pies", 3, 1, "hg-baker", "Ma Crust", ["Pumpkin pie! Leek pie! Surprise pie!", "L:What's in the surprise pie?", "I don't know. That's why it's MY favourite too."])
     P("snail", "in:snails", 3, 3, "hg-snail", "Dilly, snail trainer", ["This is Lightning. This is Thunder. That one's Kevin.", "A snail has thousands of teeth. Really! They're on its tongue, and they're so tiny you'd need a magnifying glass.", "Lightning set off for the shop on Monday. We're all very proud."], warm=True)
     P("weigher", "in:weigh", 4, 2, "hg-clerk", "Miss Scruple of the Weigh House", ["A pan on each side. When they hang level, both sides weigh the same. No springs, no tricks.", "Which is heavier, a sack of feathers or a sack of stones?", "L:The stones.", "And if there's a stone's weight in EACH sack?", "L:...Then they're the same. You tricked me!", "The feathers one is just much, MUCH bigger. We had to leave it outside."])
     P("candle", "in:candles", 2, 1, "hg-candle", "Tallow Dip", ["Everybody thinks it's the string that burns. Mostly it's the wax! The flame melts it, it creeps up the string, and it turns into a gas. THAT'S what's burning.", "Blow one out and you'll see a ribbon of white smoke. That's wax that missed its turn."])
     P("cheese", "in:cheese", 2, 1, "hg-cheese", "Mr Rindle", ["See the holes? Tiny living things in the cheese breathe out gas, and the gas makes bubbles. The cheese sets round them.", "L:So the holes are cheese burps.", "Young man, I have waited THIRTY YEARS for somebody to say that."])
-    C.shop("gl-higgle", "pies", "The Upside-Down Counter", "She asks for less, you offer more, and you meet in the middle. The prices here are the middle.", [["pumpkinpie", 14], ["picklejar", 8], ["salve", 15], ["bandage", 6], ["gl-abacus", 45], ["gl-spring", 30]], "Ma Crust sells hot pies, jars of pickles, and whatever people swapped for them.")
+    T = C.thing
+    T("clockwork", "in:clock", 2, 0 + 1, "Old Backwards, from the inside", after(C, "quest.hgswap.end", ["*TICK. TOCK. TICK. TOCK. He sounds very pleased with himself."], ["*A clock face, a heap of cogs, and a pendulum as tall as Lee. Tick... ... ...tock. Somebody has pinned up a note: BE PATIENT WITH HIM."]), look="hg-clockwork")
+    T("bigscales", "in:weigh", 5, 4, "The big scales", ["*On one side, a sack of feathers as big as a cow. On the other side, a stone as big as a loaf. The pans are perfectly level.", "C:Wuff?", "L:I know. It's true, though."], look="hg-scales")
+    T("winner", "in:weigh", 2, 4, "Big Maureen", ["*FIRST PRIZE. BEST IN SHOW. (AND DUCKS). She looks even bigger indoors."], look="hg-winner", when={"flag": "quest.hgpumpkin.end"})
+    T("home", MK, 6, 5, "Big Maureen, home again", ["*She's back. The ducks are back as well. They've brought luggage."], look="hg-crew", when={"flag": "quest.hgpumpkin.5", "not": "quest.hgpumpkin.end"})
+    T("race", "in:snails", 1, 4, "The Snail Derby", ["*The Snail Derby. It started on Monday. Kevin is winning, because Kevin is asleep and rolled.", "L:Come ON, Lightning!", "*Lightning goes back inside to think about it."], look="hg-snailrace")
+    T("bigcheese", "in:cheese", 3, 3, "The whiffiest cheese of all", ["*Lee leans in for a sniff. His eyebrows try to leave.", "C:Wuff!", "*Charlee thinks it's the best thing that has ever happened."], look="hg-bigcheese")
+    T("candlerack", "in:candles", 1, 4, "A rack of candles", ["*Tall ones, short ones, and one shaped like Tallow Dip. It's a very good likeness. It's a bit drippy round the nose."], look="hg-candles")
+    for i in (1, 2, 3): T(f"line{i}", "in:twins", 3, i, "The line down the middle", ["*A white line, painted right down the middle of the house. One side has a sign: IVY'S. The other side has a sign: OLIVE'S.", "*There's one sock on each side. They match.", "L:They could just... swap.", "*On the floor, across the line, somebody has left a biscuit. There's a bite out of each end."], look="hg-chalk")
+    C.find("sock", "in:twins", 6, 3, "*Behind the table on Olive's side, there's a jar marked FOR IVY'S BIRTHDAY. DON'T TELL HER. Next to it is a jar marked SPARE. TAKE SOME. Lee takes some.", 15)
+    C.shop("gl-higgle", "pies", "The Upside-Down Counter", "She asks for less, you offer more, and you meet in the middle. The prices here are the middle.", [["pumpkinpie", 14], ["picklejar", 4], ["salve", 15], ["bandage", 6], ["gl-abacus", 45], ["gl-spring", 30]], "Ma Crust sells hot pies, jars of pickles, and whatever people swapped for them.")
 
-    C.board("board", MK, 30, 19, ["*THE BIG VEG SHOW! Bring your biggest! No painting potatoes orange. We know it was you, Colin.", "*FOR SALE: one trumpet. Will pay you to take it. Signed, the whole street.", "*THE TOWN CLOCK is running late. This notice was meant to go up last week."])
-    C.thing("sign", MK, 13, 17, "A crooked signpost", ["*TUMBLE LANE. Very steep. Down to Duckpaddle Wharf. PLEASE HOLD ON TO YOUR POTATOES."])
+    # haggling backwards, with Ma Crust: Lee offers more, she asks for less
+    o, choose = C.G["opt"], C.G["choose"]; L = lambda *a: C.lines("higglebridge-pies", list(a)); oops = L("Other way round, dear! In this town YOU go up, and I go down. Have a think, and try me again.")
+    deal = L("*Ma Crust throws both hands in the air. \"FORTY! For a PIE! Oh, you TERRIBLE boy, just TAKE it!\"", "*Everybody in the shop claps.", "L:That was brilliant. Did I win?", "We both did, dear. That's the point of it.") + [C.G["sett"](**{"haggled.pie": True})] + C.gives("pumpkinpie")
+    game = L("Haggle with me? Oh, go on then! One pumpkin pie. That'll be fourteen coins.") + [choose("What does Lee say?", o("Never! I'll give you TWENTY!", L("Twenty?! I couldn't! I'd never sleep! TEN!") + [choose("What does Lee say?", o("Ten? That's a fair price.", L("*Ma Crust looks a tiny bit let down. \"You were doing so well! Try me again, and this time, don't be sensible.\"")), o("THIRTY! And that's my LAST offer!", L("You villain! Think of my poor heart! FIVE, and I'll carry it home for you!") + [choose("What does Lee say?", o("FORTY! And you can keep the change!", deal), o("Five. Deal.", oops))]))]), o("Too much! I'll give you ten.", oops))]
+    pies = next(a for a in C.actors if a["id"] == "higglebridge-pies"); menu = pies["talk"][0]; menu["options"].insert(1, o("Haggle backwards!", [C.G["iff"]({"flag": "haggled.pie"}, L("Not again, dear, you'd clean me out. I'd be giving away the oven."), game)]))
+    C.board("board", MK, 30, 19, [*after(C, "quest.hgpumpkin.end", ["*VEG SHOW RESULTS. First: Big Maureen. Second: a leek. Third: Colin, who has said sorry."], ["*THE BIG VEG SHOW! Bring your biggest! No painting potatoes orange. We know it was you, Colin."]), "*FOR SALE: one trumpet. Will pay you to take it. Signed, the whole street.",
+        *after(C, "quest.hgswap.end", ["*THE TOWN CLOCK IS RIGHT. If you're early, that's your own fault now."], ["*THE TOWN CLOCK is running late. This notice was meant to go up last week."])])
+    C.thing("sign", MK, 13, 17, "A crooked signpost", ["*TUMBLE LANE. Steeper than it looks. Down to Duckpaddle Wharf. PLEASE HOLD ON TO YOUR POTATOES."], look="hg-post")
     C.thing("duckpond", MK, 6, 22, "The duck pond", ["*There are no ducks on the duck pond. There's a tiny sign on a stick: GONE TO THE WHARF. BACK FOR BREAD.", "L:Ducks are better off with oats or peas, really. Bread fills them up, and there's not much goodness in it."])
     C.hat("hg-teapot", "A knitted teapot hat, with a spout", "Higglebridge, the Haggle, behind Pudding Lane")
-    C.find("teapothat", MK, 43, 4, "*On a fence post behind the thinnest house, somebody has hung a knitted hat shaped like a teapot. There's a tag: TO FIT A VERY SMALL TEAPOT, OR A BABY.", "hat.hg-teapot")
-    C.find("garden", MK, 18, 4, "*Behind the houses, in the long grass, a flowerpot is upside down. Under it: coins, and a snail with a number 7 painted on.", 25)
+    C.find("teapothat", MK, 44, 3, "*On a fence post behind the thinnest house, somebody has hung a knitted hat shaped like a teapot. There's a tag: TO FIT A VERY SMALL TEAPOT, OR A BABY.", "hat.hg-teapot")
+    C.find("garden", MK, 21, 5, "*Behind the houses, in the long grass, a flowerpot is upside down. Under it: coins, and a snail with a number 7 painted on.", 25)
     C.find("hedge", MK, 13, 31, "*Right at the back of the bottom field, behind the barn, there's an old chest. It's full of straw. Under the straw: coins. Under the coins: more straw.", 40, "hg-chest", "A chest in the hay")
     C.find("weed", MK, 4, 5, "*In between two rows of beans, a worm is having a stretch. Next to it is a lost purse. The worm didn't want it. Worms haven't got pockets. They haven't got lungs either. They breathe through their skin.", 20)
     C.find("alley", MK, 42, 27, "*A little dead end behind the wig shop. On the step is a honey salve with a note: FOR WHOEVER NEEDS IT. PLEASE HAGGLE WITH YOURSELF.", "salve")
     C.find("yard", MK, 34, 21, "*Behind the crates, somebody has dropped a jar of pickles. It isn't even cracked. It's had a very exciting day.", "picklejar")
     C.find("cellar", "in:cheese", 0, 4, "*Behind the whiffiest cheese of all, where nobody else has ever dared to look: fifteen coins.", 15)
     C.find("scales", "in:weigh", 1, 5, "*Under the big scales, where small things roll: eighteen coins. Miss Scruple says that's why they never quite balanced.", 18)
-    C.wild(MK, "meadow", 3, ["market-reedcat", "reedcat"])
+    C.wild(MK, "meadow", 3, ["market-reedcat", "reedcat"], at=(12, 20))
 
 
 def wharf(C):
@@ -147,51 +177,64 @@ def wharf(C):
     m.rect(38, 18, 38, 19, "_")
     # houses, north bank
     h(WATER, 3, 10, 6, room="mill"); h(COTTAGE, 9, 10, 3, knock=["*The miller's house. Everything in it has a fine coat of flour, and that includes the cat."]); h(SALT + "|wall=e8e0cc", 16, 7, 5, knock=["*A rope-maker's. The rope goes in at one end of the shed and, a long, long way off, comes out of the other."]); h(HALL + "|roof=a8b8c0,wall=e8eef0", 27, 7, 4, knock=["*Warehouse One. It's full of boxes. The boxes are full of smaller boxes. Nobody has found the end yet."], wide=1.25, deep=2)
-    h(NET + "|wall=f4dcc8", 22, 7, 4, room="barge"); h(FISH + "|wall=dce4e8", 32, 7, 4, knock=["*An eel-smoker's. A sign says: NO EELS TODAY. THEY WERE TOO SLIPPERY."]); h(STORE + "|hue=30", 37, 7, 4, room="scrap"); h(LONG + "|wall=f0e4d0", 42, 7, 2, knock=["*Somebody inside is telling a joke. Lee waits. \"...so the duck said, put it on my BILL!\" Eleven people groan."], wide=1.6)
+    h(NET + "|wall=f4dcc8", 22, 7, 4, room="barge"); h(FISH + "|wall=dce4e8", 32, 7, 4, knock=["*An eel-smoker's. A sign says: NO EELS TODAY. THEY WERE TOO SLIPPERY."]); h(STORE + "|hue=30", 37, 7, 3, room="scrap"); h(LONG + "|wall=f0e4d0", 42, 7, 2, knock=["*Somebody inside is telling a joke. Lee waits. \"...so the duck said, put it on my BILL!\" Eleven people groan."], wide=1.6)
     # south bank, Eel Street
-    h(FARM + "|wall=f4e8cc", 3, 24, 5, knock=["*\"Is that the plumber?\" shouts a voice. \"No!\" says Lee. \"Then who's been HOLDING this pipe?\""]); h(FISH + "|wall=f2d8c0", 9, 24, 4, room="ducks"); h(MILL + "|hue=210", 14, 24, 4, knock=["*Five floors of sleepy bargees. The house itself seems to be rocking slightly."])
+    h(LONG + "|wall=f4e8cc", 3, 24, 5, knock=["*\"Is that the plumber?\" shouts a voice. \"No!\" says Lee. \"Then who's been HOLDING this pipe?\""]); h(FISH + "|wall=f2d8c0", 9, 24, 4, room="ducks"); h(COTTAGE, 14, 24, 4, knock=["*Five bunks of sleepy bargees. The house itself seems to be rocking slightly."])
     h(SALT + "|wall=d8e8e0,flip=1", 19, 24, 4, room="paint"); h(LONG + "|wall=e8d0c0", 24, 24, 5, knock=["*A school for tying knots. The door handle has been tied to the other door handle. Top marks."])
     # Bobbin Lane
-    h(NET + "|wall=e8d8b8,flip=1", 3, 30, 4, knock=["*A tiny window opens. \"We gave at the office!\" The window shuts. It opens. \"What IS an office?\""]); h(STORE + "|hue=205", 8, 30, 4, knock=["*A pepper store. Lee sneezes. Charlee sneezes. The door sneezes."]); h(COTTAGE + "|flip=1", 14, 30, 4, knock=["*There's a queue of cats outside. They all look at Lee. There is, he now sees, a back of the queue."]); h(FISH + "|wall=f6ecd0,flip=1", 19, 30, 4, knock=["*Somebody has painted a door on the wall next to the door. Lee knocks on the wrong one. Twice."]); h(SALT + "|wall=f0dcdc", 24, 30, 5, knock=["*\"Come in!\" says a voice. The door's locked. \"Sorry! Come in LATER!\""])
+    h(NET + "|wall=e8d8b8,flip=1", 3, 30, 4, knock=["*A tiny window opens. \"We gave at the office!\" The window shuts. It opens. \"What IS an office?\""]); h(LONG + "|wall=e0e4d4", 8, 30, 4, knock=["*A pepper store. Lee sneezes. Charlee sneezes. The door sneezes."]); h(COTTAGE + "|flip=1", 14, 30, 4, knock=["*There's a queue of cats outside. They all look at Lee. There is, he now sees, a back of the queue."]); h(FISH + "|wall=f6ecd0,flip=1", 19, 30, 4, knock=["*Somebody has painted a door on the wall next to the door. Lee knocks on the wrong one. Twice."]); h(SALT + "|wall=f0dcdc", 24, 30, 5, knock=["*\"Come in!\" says a voice. The door's locked. \"Sorry! Come in LATER!\""])
     # the end of town, over the cut
     h(LONG + "|wall=f4ecd8,flip=1", 34, 23, 4, knock=["*The lock-up. It has one cell. In the cell is a goose. The goose knows what it did."]); h(NET + "|wall=dce8f0", 39, 23, 5, room="rope"); h(MILL + "|hue=110", 40, 30, 3, knock=["*The very last house. A sign says: END OF TOWN. On the back it says: START OF TOWN."])
     # wharf things
+    for col, x, y in (("3a7a8a", 10, 15), ("8a4a6a", 30.8, 16)): m.prop("made/barge:" + col, x, y, 5, solid=0)
+    for x, y in ((4, 15), (28.4, 14.4), (42.4, 14.6), (18.6, 17)): m.prop("made/ducklings", x, y, 2.1, solid=0)
+    for x, y in ((2, 16.5), (15.5, 17.6), (37, 13)): m.prop("made/duck:c8b088", x, y, 1, solid=0)
+    m.prop("made/bench", 4, 21, 1.9)
     m.prop("made/crane", 18, 11, 2.6, solid=2); m.prop("made/crane", 32, 10, 2.4, solid=2)
     for pic, x, y, w in (("made/crates", 12, 9, 2), ("made/barrels", 28, 11, 1.8), ("made/crates", 24, 9, 2), ("made/barrels", 34, 10, 1.8), ("made/crates", 40, 9, 2), ("made/barrels", 4, 19, 1.8), ("made/crates", 15, 20, 2), ("made/barrels", 30, 20, 1.8), ("made/crates", 25, 26, 2), ("made/barrels", 10, 26, 1.8), ("made/crates", 36, 27, 2), ("made/loom", 34, 29, 2.6)): m.prop(pic, x, y, w)
     for x, y in ((13, 11), (19, 20), (28, 20), (29, 9), (39, 10), (6, 20), (15, 26), (22, 26), (35, 25), (43, 25)): m.prop("made/lantern", x, y, 1)
     for x, y in ((20, 9), (30, 8), (12, 20), (24, 20), (5, 26), (27, 27), (19, 26), (39, 24), (36, 24)): m.prop("made/planter", x, y, 1)
-    for x, y, i in ((8.5, 28, 3), (13.6, 22, 7), (17.6, 27, 10), (28, 22, 5), (21.2, 5, 2)): m.hang(f"made/washing:{i}", x, y, 4.8, 1.9)
-    m.hang("made/bunting:1", 21.5, 14, 5, 2.2); m.hang("made/bunting:1", 21.5, 18, 5, 2.2)
+    for x, y, i in ((8.5, 28, 3), (13.6, 22, 7), (17.6, 27, 10), (28, 22, 5), (33.2, 5, 2)): strung(m, f"made/washing:{i}", x, y, 4.8, 1.9)
+    strung(m, "made/bunting:1", 21.5, 14, 5, 2.2); strung(m, "made/bunting:1", 21.5, 18, 5, 2.2)
     m.dots("T", (4, 4), (9, 3), (5, 7), (17, 2), (24, 2), (35, 2), (39, 2), (11, 7), (35, 20), (42, 20), (37, 29), (42, 27), (39, 28)); m.dots("m", (6, 4), (10, 6), (7, 3), (8, 7), (28, 2), (33, 2), (37, 20), (40, 20), (37, 28), (41, 26), (43, 28), (4, 21), (12, 28)); m.dots("R", (10, 13), (34, 12), (3, 17), (46, 20))
+    R(3, 32, 30, 32, "f")
     R(35, 18, 35, 18, "-"); m.exit([(14, 0), (15, 0)], MK, 14, 31, "up")
 
     C.room("mill", "The Paddle Mill", ["xx_k_xx", "_______", "x_tt___", "_______", "x_____k", "_______"]); C.room("barge", "The Barge House", ["k_kk_b_", "_______", "__tt___", "_______", "x_____m"]); C.room("scrap", "Rusk's Useful Rubbish", ["xkx_kxx", "_______", "x_tt__x", "_______", "xx____x", "_______"])
     C.room("ducks", "The Duck Hospital", ["w_k_yy", "______", "yy__t_", "______", "______"]); C.room("paint", "Dab the Sign-painter", ["kk_kk", "_____", "_t__x", "_____", "_____"]); C.room("rope", "The Knotty House", ["k_c_k", "_____", "b_t__", "_____", "_____"])
 
     P = C.person
-    P("bargee", WH, 16, 11, "hg-bargee", "Nettie Plank, bargee", ["That's my barge horse, Biscuit, having a lie-down. On a road he can pull a cart. On the river he can pull a whole boatload.", "Water holds the boat up for him, you see. It hardly rubs at all."])
-    P("bridge", WH, 23, 17, "hg-keeper", "Old Wilf, who minds the bridge", ["This bridge has stood three hundred years, and there's not a drop of glue in it.", "It's the arch. Every stone leans on the next one. The more you put on top, the tighter they squeeze.", "L:So it's held up by being squashed?", "Aren't we all, lad, on market day."])
+    P("bargee", WH, 16, 11, "hg-bargee", "Nettie Plank, bargee", ["That's my barge ox, Biscuit, having a think. On a road he can pull a cart. On the river he can pull a whole boatload.", "Water holds the boat up for him, you see. It hardly rubs at all."])
+    P("bridge", WH, 23, 16, "hg-keeper", "Old Wilf, who minds the bridge", ["This bridge has stood three hundred years, and there's not a drop of glue in it.", "It's the arches, down underneath. Every stone leans on the next one. The more you put on top, the tighter they squeeze.", "L:So it's held up by being squashed?", "Aren't we all, lad, on market day."])
     P("angler", WH, 30, 15, "hg-angler", "Perkin, who is fishing", ["Shh. I've nearly got one.", "*Lee looks. There's a carrot on the end of the line.", "I'm not fishing for FISH. I'm fishing for my rabbit."], warm=True)
-    P("nan", WH, 8, 26, "hg-gran", "Mrs Trickle", ["Every river's in a hurry to get downhill. It never stops to ask where downhill IS. It just feels for the lowest place.", "And the last lowest place is always the sea."])
+    P("nan", WH, 4, 26, "hg-nan", "Mrs Trickle", ["Every river's in a hurry to get downhill. It never stops to ask where downhill IS. It just feels for the lowest place.", "And the last lowest place is nearly always the sea."])
     P("porter", WH, 27, 10, "hg-porter", "Porter Stubb", ["Sixty barrels of apples today. Lift with your legs, not your back. That's the first rule.", "The second rule is, don't stand under the crane. The third rule used to be about apples. Then we ate the apples."])
-    P("child", WH, 9, 20, "hg-twin1", "A girl with a stick", ["You drop a stick off one side of the bridge, and run across, and wait for it to come out.", "I've been here since Wednesday. I think it's lost."], warm=True)
-    P("swan", WH, 40, 25, "hg-gent", "A man who is being followed", ["Don't look now. Is there a swan behind me?", "*There is a swan behind him.", "L:...No.", "Thank you. That's very kind."])
+    P("child", WH, 9, 20, "hg-stick", "A girl with a stick", ["You drop a stick off one side of the bridge, and run across, and wait for it to come out.", "I've been here since Wednesday. I think it's lost."], warm=True)
+    P("swan", WH, 40, 25, "hg-swanman", "A man who is being followed", ["Don't look now. Is there a swan behind me?", "*There is a swan behind him.", "L:...No.", "Thank you. That's very kind."])
     P("miller", "in:mill", 5, 1, "hg-miller", "Miller Grist", ["The river pushes the wheel. The wheel turns the shaft. The shaft turns the stones. I sit here and eat a bun.", "The big gear goes round once, and the little one goes round eight times. That's how you turn a slow river into a fast stone."])
-    P("bargekid", "in:barge", 5, 3, "hg-snail", "Nettie's little brother", ["I live on a boat, and I get seasick on LAND. It keeps on not moving."], warm=True)
+    P("bargekid", "in:barge", 5, 3, "hg-bargekid", "Nettie's little brother", ["I live on a boat, and I get seasick on LAND. It keeps on not moving."], warm=True)
     P("scrap", "in:scrap", 4, 1, "hg-scrap", "Miss Rusk", ["Rubbish? There's no such thing. There's only things that are waiting.", "Iron goes rusty when air and water get at it together. So I keep it dry, and give it a rub of oil. It says thank you by not falling to bits."])
     P("ducks", "in:ducks", 3, 1, "hg-ducks", "Dr Quill, duck doctor", ["Pull up a bucket. This is Gladys. She's got hiccups. Quack. Hic. Quack. Hic.", "Ducks don't get wet, you know. They comb oil into their feathers from a spot near their tail, and the water just rolls off.", "And they can sleep with one half of their brain, and keep one eye open for foxes. I tried it. I walked into a door."])
     P("paint", "in:paint", 2, 1, "hg-painter", "Dab", ["I paint all the signs. Everybody pays me by the letter, so I've stopped using short words.", "*The sign on Dab's door says: PRACTITIONER OF ORNAMENTAL LETTERING, KINDLY KNOCK ENTHUSIASTICALLY."])
-    P("rope", "in:rope", 1, 1, "hg-ropes", "Hitch and his knots", ["One thread snaps. Twist lots together and it's a string. Twist strings the OTHER way and it's a rope. The twists fight each other, so it can't come undone.", "This knot's called a bowline. It never slips, and it always unties. I wish my shoes knew it."])
+    P("rope", "in:rope", 1, 1, "hg-ropes", "Hitch and his knots", ["One thread snaps. Twist lots together and it's a string. Twist strings the OTHER way and it's a rope. The twists fight each other, so it can't come undone.", "This knot's called a bowline. It hardly ever slips, and it still unties easily. I wish my shoes knew it."])
+    T = C.thing
+    T("ox", WH, 13, 10, "Biscuit the barge ox", ["*Biscuit is chewing. Biscuit looks at the river. Biscuit looks at the boat. Biscuit thinks: not until Thursday."], look="hg-ox")
+    T("theswan", WH, 41, 25, "The swan", ["*The swan looks at Lee. The swan puts its head on one side. The swan did NOT ask for witnesses."], look="hg-swan")
+    T("duckfamily", WH, 6, 12, "A duck and three ducklings", ["*A duck goes past, very important, with three ducklings behind her. The last one stops to look at Charlee.", "C:Wuff.", "*\"Peep,\" says the duckling. It runs to catch up."], look="hg-duckfamily")
+    T("millstone", "in:mill", 3, 4, "The millstones", ["*One heavy stone sits still. Another one turns on top of it. Grain goes in at the middle, and flour comes out round the edge. The floor hums in Lee's feet."], look="hg-millstone")
+    T("gladys", "in:ducks", 4, 3, "Gladys", ["*\"Quack. Hic. Quack. Hic.\"", "L:Boo!", "*\"QUACK!\" Everybody waits.", "*\"...Hic.\""], look="hg-duck")
+    T("easel", "in:paint", 3, 3, "A sign, still wet", ["*It says: WET PAINT. The paint is wet. Dab says it's his most honest work."], look="hg-easel")
+    T("bigknot", "in:rope", 3, 3, "The Big Knot", ["*A knot as big as a dog. A label says: TIED BY HITCH, AGE 6. NOBODY KNOWS HOW. NOT EVEN HITCH."], look="hg-knot")
     C.board("board2", WH, 16, 9, ["*BOATS OUT: Nettie, Thursday, if Biscuit feels like it.", "*PLEASE don't haggle with the ducks. They always win.", "*FOUND: a stick. Came out from under the bridge. Belongs to somebody patient."])
     C.thing("goosesign", WH, 38, 21, "A stone duck", ["*A stone duck in a stone hat. The words underneath say: ADMIRAL PADDLE. FOUND A TOWN HERE BY SITTING DOWN."])
     C.find("jetty", WH, 17, 15, "*At the end of the jetty, a string goes down into the water. Lee pulls it up. A bottle! In the bottle: coins, and a note. WELL PULLED.", 25)
     C.find("island", WH, 40, 15, "*A tiny sandy island in the middle of the river. It's got one tree, one rock, and one chest. Somebody has planted a flag that says MINE. Then, under it: OH ALL RIGHT, YOURS.", 55, "hg-chest", "A chest on the island")
-    C.find("millrace", WH, 9, 4, "*Behind the mill, in the roots of an old tree, there's a hole with a squirrel's savings in it. Lee leaves the nuts and takes the coins. Squirrels bury far more nuts than they ever find again. The rest grow into trees.", 30)
+    C.find("millrace", WH, 9, 4, "*Behind the mill, in the roots of an old tree, there's a hole with a squirrel's savings in it. Lee leaves the nuts and takes the coins. Squirrels bury far more nuts than they ever find again. Some of the rest grow into trees.", 30)
     C.find("backgarden", WH, 34, 2, "*Up behind the warehouses, a pie is cooling on a wall. The note says: SPARE. MADE ONE TOO MANY. I ALWAYS DO.", "pumpkinpie")
     C.find("underbridge", WH, 11, 16, "*Down some slippery planks there's a place right by the water where nobody looks. In an old boot: a honey salve. In the other old boot: a frog. It's his boot.", "salve")
     C.find("lastlane", WH, 36, 30, "*The very end of town. A chest is hiding behind the loom. It's not very good at it.", 45, "hg-chest", "A chest behind the loom")
     C.find("scrapheap", "in:scrap", 1, 5, "*Under a heap of bent spoons: a coil spring, good as new. \"Told you,\" says Miss Rusk. \"It was waiting.\"", "gl-spring")
-    C.wild(WH, "marsh", 4, ["fen-wadeskin", "market-reedcat"])
+    C.wild(WH, "marsh", 4, ["fen-wadeskin", "market-reedcat"], at=(36, 20))
 
 
 def quests(C):
@@ -203,7 +246,7 @@ def quests(C):
              dict(who="angler", talk=["There was a massive SPLASH! All over my sandwiches!", "Then an orange island went past. It was going that way, with the river.", "I didn't tell anyone. Would YOU have believed me?"])]),
          dict(todo="Look at the end of Tumble Lane, where it meets the river, and work out what happened.", at=(WH, 14, 11), look="glint", name="An orange smear", talk=["*There's a scrape of orange on the edge of the quay. Lee looks back up the hill. He looks down at the water. He thinks about thunder, and an orange island."],
               ask=("Who took Big Maureen?", "Nobody. She rolled down the hill and floated away!", ["A very strong burglar", "The goat. It's always the goat"], ["L:Nobody took her! The stalk snapped. She rolled down the lane, and that was the thunder. Then, SPLASH.", "L:And pumpkins FLOAT! They're full of air in the middle. People even race in giant ones. So she's gone wherever the river goes.", "*Lee looks down the river. It goes past the bridge, and past the cranes, to the far end of the wharf."], "*Lee thinks. But there weren't any footprints. And what made the thunder? And the splash?")),
-         dict(todo="Follow the river to the far end of Duckpaddle Wharf. Look by the wobbly bridge.", at=(WH, 43, 12), look="glint", name="Something very big and orange", talk=["*There she is, stuck in the reeds: Big Maureen, the biggest pumpkin in Haloria.", "*And on top of her sits a duck, with six ducklings, all looking extremely comfortable.", "L:Um. Excuse me. That's a pumpkin.", "*The duck looks at Lee as if to say: this is a BOAT.", "*Nettie brings Biscuit and a long rope. One pull, and Big Maureen floats home up the river, with her crew on board."])],
+         dict(todo="Follow the river to the far end of Duckpaddle Wharf. Look by the wobbly bridge.", at=(WH, 43, 12), look="hg-crew", name="Something very big and orange", talk=["*There she is, stuck fast on the bank: Big Maureen, the biggest pumpkin in Haloria.", "*And on top of her sits a duck, with six ducklings, all looking extremely comfortable.", "L:Um. Excuse me. That's a pumpkin.", "*The duck looks at Lee as if to say: this is a BOAT.", "*Nettie brings Biscuit and a long rope. One pull, and Big Maureen floats home up the river, with her crew on board."])],
         ["Oh, MAUREEN! You daft lump! You went on a trip!", "*She's put on the big scales in the Weigh House. The ducks won't get off. So they weigh the ducks too.", "*The judge looks at Big Maureen for a long time. Then she writes: FIRST PRIZE. BEST IN SHOW. Then she writes: (AND DUCKS).", "This rosette's yours, my dear. Nobody pinched her at all, and I'd have gone on being cross with the whole town. Thank you for looking properly."], [60, "gl-rosette"],
         ["She's going to be soup for the whole town. And I've kept forty of her seeds. Forty Maureens! I'm going to need a gate that SHUTS."], yes="I'll find out")
 
@@ -211,7 +254,7 @@ def quests(C):
     C.recruit("tuppence", "Tuppence", "Swapper", "back", ["r.speech", "r.sling"], "trade", "hg-tuppence", ("talker", ["presence"], ["might"]))
     C.quest("hgswap", "A button for a clock", "tuppence", ["See our clock? Old Backwards. His hammer fell off, so he can't bong. And he's running slow, so nobody knows when it's lunch.", "Miss Rusk at the scrapyard has just the hammer. But she won't take money. She only swaps. And all I've got is this.", "*She holds out one shiny red button.", "I bet you can swap a button into a clock. I just can't leave my stall. Will you try?"],
         [dict(todo="Swap the button. Nettie Plank the bargee is on the quay at Duckpaddle Wharf, holding her trousers up.", who="bargee", talk=["Don't make me laugh, I'll have to let go! My button's popped off, and it's gone in the river.", "*Lee holds out the red button.", "You LIFE-saver! I'll give you this good long rope for it. No? Two ropes! All right, one rope, but it's a VERY good one."]),
-         dict(todo="Swap the rope. Alby's on the green in the Haggle, and his goat keeps wandering off.", who="goatherd", talk=["She's eaten her rope again. That's nine. Is that one going spare?", "*Duchess looks at the new rope. She looks at the pudding shop. She sighs.", "Here, have this cheese for it. It's from Mr Rindle's cellar. I'd hold it a long way away from you, if I was you."]),
+         dict(todo="Swap the rope. Alby's on the green in the Haggle, and his goat keeps wandering off.", who="goatherd", talk=["She's eaten her rope again. That's nine. Is that one going spare?", "*Duchess looks at the new rope. She looks at the pie shop. She sighs.", "Here, have this cheese for it. It's from Mr Rindle's cellar. I'd hold it a long way away from you, if I was you."]),
          dict(todo="Swap the cheese. Old Wilf minds the bridge at Duckpaddle Wharf, and he's missed his lunch.", who="bridge", talk=["Lunch? I haven't had lunch. How can I? The clock never says it's lunchtime!", "*His nose twitches. His whole face lights up.", "Is that a WHIFFY? Oh, you good lad. I've nothing to swap but my old boathook. It's a pole with a hook on, twice as long as you."]),
          dict(todo="Swap the boathook. Miss Rusk's scrapyard is on the north side of Duckpaddle Wharf, the round house with the thatched roof.", who="scrap", talk=["My best hat's been stuck on the crane since March. I've tried jumping. I've tried shouting.", "*Lee holds out the boathook. Miss Rusk goes very quiet. Then she goes outside. There's a clang, and a cheer.", "Got it! Right. Fair's fair. One clock hammer, solid brass. And a little spare pendulum, because I like your face."]),
          dict(todo="Take the hammer to the clock tower, in the square in the Haggle.", at=("in:clock", 2, 1), look="glint", name="Old Backwards", talk=["*Cogs, dust, and a pendulum as tall as Lee. Tick... ... ...tock. Lee hooks the hammer back on. Click!", "L:That's the bong done. But he's still slow. The pendulum's swinging too slowly.", "*There's a little nut under the weight. It can move the weight up or down."],
