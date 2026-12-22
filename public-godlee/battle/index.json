@@ -605,5 +605,10 @@
   "file": "cs-dema.webp",
   "rig": "person",
   "h": 54
+ },
+ "hg-tuppence": {
+  "file": "hg-tuppence.webp",
+  "rig": "person",
+  "h": 54
  }
 }

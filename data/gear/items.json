@@ -100,6 +100,18 @@
       "name": "Butter tea",
       "heal": 0.3,
       "text": "Tea, salt and yak butter. It tastes like soup in disguise, and warms you right down to your socks."
+    },
+    "pumpkinpie": {
+      "who": "one",
+      "name": "Pumpkin pie",
+      "heal": 0.4,
+      "text": "Still warm. A pumpkin has seeds inside, so really it's a fruit. So this is a fruit pie. So it's healthy."
+    },
+    "picklejar": {
+      "who": "one",
+      "name": "Jar of pickles",
+      "heal": 0.25,
+      "text": "Vinegar is too sour for the germs that make food go bad, so pickles keep for months. Eating one makes your ears wiggle."
     }
   }
 }

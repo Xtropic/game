@@ -222,15 +222,19 @@
  "where": {
   "reedcat": [
    "Puddlebrook",
-   "Greyford Orchards"
+   "Greyford Orchards",
+   "The Haggle"
   ],
   "fen-wadeskin": [
    "Puddlebrook",
-   "Brookside"
+   "Brookside",
+   "Duckpaddle Wharf"
   ],
   "market-reedcat": [
    "Brookside",
-   "Greyford Orchards"
+   "Greyford Orchards",
+   "The Haggle",
+   "Duckpaddle Wharf"
   ],
   "mistwing": [
    "Cloudspire",

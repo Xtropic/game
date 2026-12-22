@@ -856,5 +856,28 @@
    "Take the petals back to Master Phuntsho in the dye yard."
   ],
   "city": true
+ },
+ "hgpumpkin": {
+  "name": "Mrs Marrable",
+  "where": "The Haggle",
+  "steps": [
+   "Look for clues in Mrs Marrable's garden, at the top of Tumble Lane.",
+   "Ask who saw or heard something: Ivy, by Tumble Lane in Cobblers' Row, and Perkin, on the jetty past the bridge at Duckpaddle Wharf.",
+   "Look at the end of Tumble Lane, where it meets the river, and work out what happened.",
+   "Follow the river to the far end of Duckpaddle Wharf. Look by the wobbly bridge."
+  ],
+  "city": true
+ },
+ "hgswap": {
+  "name": "Tuppence",
+  "where": "The Haggle",
+  "steps": [
+   "Swap the button. Nettie Plank the bargee is on the quay at Duckpaddle Wharf, holding her trousers up.",
+   "Swap the rope. Alby's on the green in the Haggle, and his goat keeps wandering off.",
+   "Swap the cheese. Old Wilf minds the bridge at Duckpaddle Wharf, and he's missed his lunch.",
+   "Swap the boathook. Miss Rusk's scrapyard is on the north side of Duckpaddle Wharf, the round house with the thatched roof.",
+   "Take the hammer to the clock tower, in the square in the Haggle."
+  ],
+  "city": true
  }
 }

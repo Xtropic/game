@@ -480,6 +480,36 @@
      24
     ]
    ]
+  },
+  "gl-higgle": {
+   "name": "The Upside-Down Counter",
+   "note": "She asks for less, you offer more, and you meet in the middle. The prices here are the middle.",
+   "wares": [
+    [
+     "pumpkinpie",
+     14
+    ],
+    [
+     "picklejar",
+     8
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "bandage",
+     6
+    ],
+    [
+     "gl-abacus",
+     45
+    ],
+    [
+     "gl-spring",
+     30
+    ]
+   ]
   }
  }
 }

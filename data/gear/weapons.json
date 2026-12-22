@@ -1284,6 +1284,33 @@
     "heart": 2
    },
    "note": "Splashed by six dye pots at once. Nobody could do it again if they tried."
+  },
+  "gl-abacus": {
+   "slot": "charm",
+   "name": "Pocket abacus",
+   "mods": {
+    "wits": 1,
+    "presence": 1
+   },
+   "note": "Beads on wires, for doing sums by sliding. People were using counting frames long before there were calculators."
+  },
+  "gl-rosette": {
+   "slot": "charm",
+   "name": "Best in Show rosette",
+   "mods": {
+    "heart": 1,
+    "presence": 1
+   },
+   "note": "It says BEST IN SHOW. Somebody has added, in pencil: (AND DUCKS)."
+  },
+  "gl-bobweight": {
+   "slot": "charm",
+   "name": "Little brass pendulum",
+   "mods": {
+    "grit": 1,
+    "wits": 1
+   },
+   "note": "A short pendulum swings quickly and a long one swings slowly. Making it heavier hardly changes it at all."
   }
  }
 }

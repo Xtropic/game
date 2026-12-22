@@ -51,5 +51,18 @@
  "gl-in-cloudspire-boatshed": "cloud",
  "gl-in-cloudspire-harbour": "cloud",
  "gl-in-cloudspire-tinker": "cloud",
- "gl-in-cloudspire-cheese": "cloud"
+ "gl-in-cloudspire-cheese": "cloud",
+ "gl-in-higglebridge-pies": "puddle",
+ "gl-in-higglebridge-snails": "puddle",
+ "gl-in-higglebridge-clock": "puddle",
+ "gl-in-higglebridge-weigh": "puddle",
+ "gl-in-higglebridge-candles": "puddle",
+ "gl-in-higglebridge-cheese": "puddle",
+ "gl-in-higglebridge-twins": "puddle",
+ "gl-in-higglebridge-mill": "puddle",
+ "gl-in-higglebridge-barge": "puddle",
+ "gl-in-higglebridge-scrap": "puddle",
+ "gl-in-higglebridge-ducks": "puddle",
+ "gl-in-higglebridge-paint": "puddle",
+ "gl-in-higglebridge-rope": "puddle"
 }
