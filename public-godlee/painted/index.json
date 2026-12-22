@@ -397,92 +397,224 @@
     "h": 1.85
    },
    "cs-monk1": {
-    "file": "cs-monk1.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     0,
+     0,
+     193,
+     422
+    ]
    },
    "cs-monk2": {
-    "file": "cs-monk2.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     195,
+     0,
+     244,
+     422
+    ]
    },
    "cs-man1": {
-    "file": "cs-man1.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     441,
+     0,
+     151,
+     422
+    ]
    },
    "cs-man2": {
-    "file": "cs-man2.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     594,
+     0,
+     151,
+     422
+    ]
    },
    "cs-man3": {
-    "file": "cs-man3.webp",
-    "h": 1.8
+    "file": "cloudspire-folk.webp",
+    "h": 1.8,
+    "r": [
+     747,
+     0,
+     195,
+     422
+    ]
    },
    "cs-woman1": {
-    "file": "cs-woman1.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     944,
+     0,
+     241,
+     422
+    ]
    },
    "cs-woman2": {
-    "file": "cs-woman2.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     1187,
+     0,
+     199,
+     422
+    ]
    },
    "cs-woman3": {
-    "file": "cs-woman3.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     858,
+     848,
+     153,
+     320
+    ]
    },
    "cs-woman4": {
-    "file": "cs-woman4.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     1388,
+     0,
+     131,
+     422
+    ]
    },
    "cs-gran1": {
-    "file": "cs-gran1.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     1521,
+     0,
+     218,
+     422
+    ]
    },
    "cs-gran2": {
-    "file": "cs-gran2.webp",
-    "h": 1.75
+    "file": "cloudspire-folk.webp",
+    "h": 1.75,
+    "r": [
+     1741,
+     0,
+     153,
+     422
+    ]
    },
    "cs-gran3": {
-    "file": "cs-gran3.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     0,
+     424,
+     176,
+     422
+    ]
    },
    "cs-girl1": {
-    "file": "cs-girl1.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     178,
+     424,
+     205,
+     422
+    ]
    },
    "cs-girl2": {
-    "file": "cs-girl2.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     385,
+     424,
+     181,
+     422
+    ]
    },
    "cs-kid1": {
-    "file": "cs-kid1.webp",
-    "h": 1.15
+    "file": "cloudspire-folk.webp",
+    "h": 1.15,
+    "r": [
+     1013,
+     848,
+     162,
+     320
+    ]
    },
    "cs-kid2": {
-    "file": "cs-kid2.webp",
-    "h": 1.0
+    "file": "cloudspire-folk.webp",
+    "h": 1.0,
+    "r": [
+     1177,
+     848,
+     162,
+     320
+    ]
    },
    "cs-kid3": {
-    "file": "cs-kid3.webp",
-    "h": 1.35
+    "file": "cloudspire-folk.webp",
+    "h": 1.35,
+    "r": [
+     568,
+     424,
+     211,
+     422
+    ]
    },
    "cs-elder": {
-    "file": "cs-elder.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     781,
+     424,
+     185,
+     422
+    ]
    },
    "cs-docker1": {
-    "file": "cs-docker1.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     968,
+     424,
+     169,
+     422
+    ]
    },
    "cs-docker2": {
-    "file": "cs-docker2.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     1139,
+     424,
+     165,
+     422
+    ]
    },
    "cs-racer": {
-    "file": "cs-racer.webp",
-    "h": 1.4
+    "file": "cloudspire-folk.webp",
+    "h": 1.4,
+    "r": [
+     1306,
+     424,
+     245,
+     422
+    ]
    },
    "cs-smith": {
-    "file": "cs-smith.webp",
-    "h": 1.85
+    "file": "cloudspire-folk.webp",
+    "h": 1.85,
+    "r": [
+     1553,
+     424,
+     220,
+     422
+    ]
    },
    "cs-tash": {
     "file": "cs-tash.webp",
@@ -493,24 +625,48 @@
     "h": 1.85
    },
    "cs-goat": {
-    "file": "cs-goat.webp",
     "h": 1.25,
-    "still": true
+    "still": true,
+    "file": "cloudspire-folk.webp",
+    "r": [
+     0,
+     848,
+     369,
+     420
+    ]
    },
    "cs-thief": {
-    "file": "cs-thief.webp",
     "h": 1.0,
-    "still": true
+    "still": true,
+    "file": "cloudspire-folk.webp",
+    "r": [
+     371,
+     848,
+     485,
+     420
+    ]
    },
    "cs-chest": {
-    "file": "cs-chest.webp",
     "h": 0.95,
-    "still": true
+    "still": true,
+    "file": "cloudspire-folk.webp",
+    "r": [
+     1748,
+     848,
+     96,
+     96
+    ]
    },
    "cs-yak": {
-    "file": "cs-yak.webp",
     "h": 1.75,
-    "still": true
+    "still": true,
+    "file": "cloudspire-folk.webp",
+    "r": [
+     1341,
+     848,
+     405,
+     300
+    ]
    }
   }
  },

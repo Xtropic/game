@@ -360,25 +360,49 @@ def join(mid, ways, stairs=(), things=(), src=None):
 
 
 # ---------------------------------------------------------------- townsfolk
-def people(figs):
-    """Dresses painted figures in new colours and lists them in public-godlee/painted/index.json (and their legs in rig.json).
-    figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere)}."""
-    P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; rp = f"{P}/{pe['dir']}{pe['rig']}"; rig = json.load(open(rp))
+def pack(pics, width=2048, gap=2):
+    """Lays pictures {key: image} out on one sheet. Returns the sheet and where each one is."""
+    x = y = row = 0; at = {}
+    for key, q in sorted(pics.items(), key=lambda e: -e[1].height):
+        if x + q.width > width: x, y, row = 0, y + row + gap, 0
+        at[key] = [x, y, q.width, q.height]; x += q.width + gap; row = max(row, q.height)
+    sheet = Image.new("RGBA", (width, y + row), (0, 0, 0, 0))
+    for key, q in pics.items(): sheet.paste(q, tuple(at[key][:2]))
+    return sheet, at
+
+
+def people(figs, name="folk"):
+    """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
+    and lists them in public-godlee/painted/index.json (and their legs in rig.json).
+    figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
+    drawn here, head=share of the height left alone, skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    keeps a picture of their own for the join card and the battle line)}."""
+    P = "public-godlee/painted"; idx = json.load(open(f"{P}/index.json")); pe = idx["_people"]; D = f"{P}/{pe['dir']}"; rp = D + pe["rig"]; rig = json.load(open(rp)); pics = {}
     for look, o in figs.items():
-        if o.get("made"):  # a thing drawn here, standing in the world like a person (a chest)
-            f = look + ".webp"; made(o["made"]).save(f"{P}/{pe['dir']}{f}", quality=90, method=4); pe["figs"][look] = dict(file=f, h=o["h"], still=True); continue
-        old = pe["figs"].get(o.get("of")); src = os.path.expanduser(o["src"]) if o.get("src") else f"{P}/{pe['dir']}{old['file']}"
-        a = np.array(Image.open(src).convert("RGBA")).astype(np.float32); rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
-        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; skin = (r > 150) & (r > g) & (g > b) & (sat > .12) & (sat < .5) & (mx > o.get("skin", 175))
-        w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
-        w = ndi.gaussian_filter(w, .8)[..., None]
-        a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
-        f = look + ".webp"; Image.fromarray(a.astype(np.uint8), "RGBA").save(f"{P}/{pe['dir']}{f}", quality=88, method=4)
-        pe["figs"][look] = {**(old or {}), "file": f, **({"h": o["h"]} if "h" in o else {}), **({"still": True} if o.get("still") else {})}
-        if old and old["file"] in rig: rig[f] = rig[old["file"]]
+        old = pe["figs"].get(o.get("of")); f = look + ".webp"; entry = {k: v for k, v in (old or {}).items() if k != "r"}
+        if o.get("made"): im = made(o["made"]); entry = dict(h=o["h"], still=True)
+        else:
+            im = Image.open(os.path.expanduser(o["src"]) if o.get("src") else D + old["file"]).convert("RGBA")
+            if old and old.get("r"): x, y, w, h = old["r"]; im = im.crop((x, y, x + w, y + h))
+            a = np.array(im).astype(np.float32); rgb = a[..., :3]; mx, mn = rgb.max(-1), rgb.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
+            r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; skin = (r > 150) & (r > g) & (g > b) & (sat > .12) & (sat < .5) & (mx > o.get("skin", 175))
+            w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
+            w = ndi.gaussian_filter(w, .8)[..., None]
+            a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255); im = Image.fromarray(a.astype(np.uint8), "RGBA")
+        if "h" in o: entry["h"] = o["h"]
+        if o.get("still"): entry["still"] = True
+        legs = rig.get(o["of"] if old.get("r") else old["file"]) if old else None
         if o.get("battle"):  # a recruit fights in the same clothes
-            bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); Image.open(f"{P}/{pe['dir']}{f}").save(f"{bf}/{f}", quality=88, method=4)
-            bi[look] = {**bi.get(o["of"], {"rig": "person", "h": 54}), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1)
+            bf = "public-godlee/battle"; bi = json.load(open(f"{bf}/index.json")); im.save(D + f, quality=88, method=4); im.save(f"{bf}/{f}", quality=88, method=4)
+            bi[look] = {**bi.get(o["of"], {"rig": "person", "h": 54}), "file": f}; json.dump(bi, open(f"{bf}/index.json", "w"), indent=1); entry["file"] = f
+            if legs: rig[f] = legs
+        else:
+            pics[look] = im; entry["file"] = name + "-folk.webp"
+            if legs: rig[look] = legs
+            if os.path.exists(D + f): os.remove(D + f); rig.pop(f, None)
+        pe["figs"][look] = entry
+    sheet, at = pack(pics); sheet.save(D + name + "-folk.webp", quality=88, method=4)
+    for look, r in at.items(): pe["figs"][look]["r"] = r
     json.dump(idx, open(f"{P}/index.json", "w"), indent=1); json.dump(rig, open(rp, "w"))
 
 
