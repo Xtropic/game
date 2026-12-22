@@ -10,7 +10,8 @@ await play("godlee", async ({ page, fail, wait, shot, state, flags, tap, read, c
   // the isopod tanks: the Derby opens, plays a few seconds, and Esc leaves it
   await talk(3, 2, "up"); await choose(0);
   if ((await state()).top !== "derby") fail("the Isopod Derby didn't open"); else console.log("ok: Isopod Derby opens");
-  await tap("Enter", 3600); await tap("ArrowUp", 1500); await shot("derby");
+  await tap("Enter"); await page.waitForFunction(() => window.__lull.game.scenes.top.phase === "run", null, { timeout: 60000 }); // "3, 2, 1" takes longer on a slow machine
+  await tap("ArrowUp", 1500); await shot("derby");
   await tap("Escape", 400); await read();
   if ((await state()).top === "derby") fail("Esc didn't leave the Derby");
   // the notebook: tabs switch with left/right

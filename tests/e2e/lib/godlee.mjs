@@ -22,6 +22,10 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 /** The hands-on lessons Lee has had by the end of Part 3 (godlee.mjs and godlee3.mjs play them), for tests that start later. */
 export const LESSONS = { "tut.spar": true, "tut.ledger": true, "tut.drill": true };
 
+/** A family recording that is never in this public repository (.gitignore), so a build made from it can't have it: Big
+ *  Bertram's "nothing left". The game plays its own squeal instead (src/audio/music.ts). Any other missing file still fails. */
+const PRIVATE = ["/sfx/nothing-left.mp3"];
+
 /** For godlee-whole.mjs: while on, play() only collects the parts, to be played one after another in one game. */
 export const whole = { on: false, parts: [] };
 
@@ -39,7 +43,7 @@ export async function play(name, story) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && errors.push(m.text()));
-  page.on("response", (r) => r.status() >= 400 && !r.url().endsWith("/sfx/nothing-left.mp3") && errors.push(`${r.status()} ${new URL(r.url()).pathname}`)); // says which file is missing; the browser's own message doesn't. The one private sound is never on GitHub (.gitignore), so it isn't a fault
+  page.on("response", (r) => r.status() >= 400 && !PRIVATE.includes(new URL(r.url()).pathname) && errors.push(`${r.status()} ${new URL(r.url()).pathname}`)); // says which file is missing; the browser's own message doesn't
   const p = player(page, name);
   try {
     await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__lull?.explore);
