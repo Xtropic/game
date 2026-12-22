@@ -53,10 +53,12 @@ try {
   /** Walks there with the arrow keys held down (Shift to run). True once there, or once a door or a gate has taken Lee elsewhere. */
   const walk = async (x, y, beside = false) => {
     const map = (await ex()).map;
-    for (let tries = 0; tries < 12; tries++) {
+    for (let tries = 0; tries < 24; tries++) {
       const p = await route(x, y, beside); if (!p) { fail(`${map}: no way to ${x},${y}`); return false; }
       if (p.length === 1) return true;
-      let i = 0; await page.keyboard.down("Shift");
+      // Lee can stop a few pixels off a tile's middle and catch on somebody standing beside the way: tap back to the middle first, and walk after a run has failed
+      for (let n = 0; n < 12; n++) { const [ox, oy] = await page.evaluate(() => { const s = window.__lull.scene(), p = s.player, [x, y] = s.feetTile(); return [p.x - (x * 16 + 2), p.y - (y * 16 - 2)]; }); const nudge = Math.abs(ox) > 2.5 ? (ox > 0 ? "ArrowLeft" : "ArrowRight") : Math.abs(oy) > 2.5 ? (oy > 0 ? "ArrowUp" : "ArrowDown") : ""; if (!nudge) break; await page.keyboard.press(nudge, { delay: 25 }); await page.waitForTimeout(30); if ((await ex()).map !== map) return true; }
+      let i = 0; if (tries % 3 === 0) await page.keyboard.down("Shift");
       while (i < p.length - 1) {
         const dx = p[i + 1][0] - p[i][0], dy = p[i + 1][1] - p[i][1]; let j = i + 1; while (j + 1 < p.length && p[j + 1][0] - p[j][0] === dx && p[j + 1][1] - p[j][1] === dy) j++;
         const k = dx > 0 ? "ArrowRight" : dx < 0 ? "ArrowLeft" : dy > 0 ? "ArrowDown" : "ArrowUp"; walked += (j - i) / RUN; await page.keyboard.down(k);

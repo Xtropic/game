@@ -1,0 +1,84 @@
+{
+ "id": "gl-adv-gurgle-wreck",
+ "name": "Something in the wreck",
+ "backdrop": "scree",
+ "intro": [
+  "The wreck has lodgers. Barnacle Bill has lived in it longest, and he butts.",
+  "New idea: when their rings close, block just as they land and it hardly hurts."
+ ],
+ "won": "They wander off, grumbling",
+ "lost": "Chased round the wreck",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Lamp crab",
+   "look": "gl-lampcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 24,
+   "level": 2
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Barnacle Bill",
+   "look": "gg-bigcrab",
+   "skills": [
+    "c.horns",
+    "c.shell"
+   ],
+   "hp": 36,
+   "level": 2
+  }
+ ]
+}

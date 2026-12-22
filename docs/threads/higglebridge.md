@@ -9,8 +9,8 @@
    Once `higglebridge.done` is set:
    > "The flour came! By BOAT! Pulled by an ox!"
 2. **Said.** Lee, at the end of `hgswap`: "Everybody gave a bit more than they had to. That's how it got mended."
-3. **Given.** Nettie Plank (`higglebridge-bargee`), same scene: "If that lighthouse lamp is ever lit for help, I'll come. Biscuit too. With a full boat." (Biscuit is her barge ox.)
-4. **Paid.** At the Spire (story writer), behind `higglebridge.done`: the bargees bring the eight thousand eggs. Speaker: Nettie Plank.
+3. **Given.** Mabel Plank (`higglebridge-bargee`), same scene: "If that lighthouse lamp is ever lit for help, I'll come. Biscuit too. With a full boat." (Biscuit is her barge ox.)
+4. **Paid.** At the Spire (story writer), behind `higglebridge.done`: the bargees bring the eight thousand eggs. Speaker: Mabel Plank.
 
 **People who notice the grey ships**, with lines for g30s, g40 to g72, g100s and g110: `higglebridge-bargee`, `higglebridge-mayor` (from g40), `higglebridge-bridge` (Old Wilf), `higglebridge-miller`.
 

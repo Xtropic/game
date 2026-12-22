@@ -1,0 +1,94 @@
+{
+ "id": "countess",
+ "name": "The Groaning Countess",
+ "land": "tidewhistle",
+ "maps": [
+  "gl-gc-lagoon",
+  "gl-gc-deck",
+  "gl-gc-rigging",
+  "gl-gc-garden",
+  "gl-gc-ballroom"
+ ],
+ "rooms": [],
+ "hats": [
+  {
+   "id": "captainhat",
+   "name": "A captain's hat for a very small captain",
+   "from": "The Groaning Countess, in the secret crow's nest"
+  },
+  {
+   "id": "halforange",
+   "name": "Half an orange, hollowed out",
+   "from": "The Groaning Countess, in the Orange Garden"
+  }
+ ],
+ "quests": [
+  {
+   "id": "countess",
+   "name": "Knock, knock... knock",
+   "giver": "countess-bootle",
+   "steps": [
+    "Lean the ship towards the beach, and climb aboard.",
+    "Get across the Sunny Deck.",
+    "Find the hatch handle, up in the Rigging.",
+    "Cross the Orange Garden.",
+    "Roll the globe home, and talk to the Captain."
+   ]
+  }
+ ],
+ "finds": [
+  "found.countess.bottle",
+  "found.countess.sandchest",
+  "found.countess.lifeboat",
+  "found.countess.mastfoot",
+  "hat.captainhat",
+  "found.countess.yardpurse",
+  "hat.halforange",
+  "found.countess.mudcoins",
+  "found.countess.ledgesalve",
+  "found.countess.goldtable"
+ ],
+ "people": [
+  "countess-bootle-lagoon",
+  "countess-crew0",
+  "countess-crew1",
+  "countess-crew2",
+  "countess-dparrot",
+  "countess-nparrot",
+  "countess-captain",
+  "countess-bootle-ballroom",
+  "countess-party0",
+  "countess-party1",
+  "countess-party2",
+  "countess-party3",
+  "countess-party4",
+  "countess-captain2"
+ ],
+ "faraway": [],
+ "from": [
+  "gl-mangroves"
+ ],
+ "music": "gl-countess",
+ "tunes": {},
+ "goal": "countess.done",
+ "level": "gc.lean",
+ "quiet": [
+  "countess.been",
+  "countess.asked",
+  "countess.friend",
+  "countess.first.winch",
+  "countess.first.cap1",
+  "countess.first.sail1",
+  "countess.first.sail3",
+  "countess.first.ball1",
+  "countess.first.helm"
+ ],
+ "apart": [],
+ "first": {
+  "stage": "g41",
+  "glStar": true,
+  "glKind": true,
+  "chair.nan": true
+ },
+ "opens": "g41"
+}

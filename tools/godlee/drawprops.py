@@ -125,47 +125,9 @@ def launcher():
         ellipse(img, (x - r, y - r + 20, x + r, y + r + 20), (220, 220, 225, 150 - i * 30), ow=0)
     return finish(img, "launcher", 0.85)
 
-def crater(glow):
-    img = canvas(360, 200)
-    ellipse(img, (10, 60, 350, 190), (98, 86, 74, 255), ow=0)       # thrown-up rim
-    ellipse(img, (40, 78, 320, 176), (58, 48, 40, 255), ow=0)       # the hollow
-    ellipse(img, (60, 92, 300, 170), (44, 36, 30, 255), ow=0)
-    for i in range(18):
-        random.seed(100 + i); a = random.uniform(0, 6.28); import math
-        x = 180 + math.cos(a) * random.uniform(150, 175); y = 125 + math.sin(a) * random.uniform(55, 70)
-        ellipse(img, (x - 8, y - 6, x + 8, y + 6), (120, 108, 94, 255), ow=0)
-    if glow:
-        halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(halo).ellipse(S((80, 40, 280, 190)), fill=(255, 214, 90, 150))
-        halo = halo.filter(ImageFilter.GaussianBlur(28 * SS)); img = Image.alpha_composite(img, halo)
-        ellipse(img, (150, 96, 210, 146), (255, 216, 96, 255), outline=(150, 96, 30, 255), ow=2)
-        ellipse(img, (162, 104, 186, 122), (255, 248, 210, 255), ow=0)
-    else:
-        ellipse(img, (150, 96, 210, 146), (120, 116, 110, 255), outline=(50, 46, 42, 255), ow=2)
-        ellipse(img, (160, 104, 180, 116), (150, 146, 140, 255), ow=0)
-    return finish(img, "starcrater" if glow else "starcrater-grey", 0.65)
-
-def brokenwell():
-    """The old stone well after Lee's Burst: cracked down the middle, its little roof slid off into the street."""
-    img = canvas(300, 260)
-    STONE, STONE_D = (172, 164, 150), (112, 104, 94)
-    # left and right halves of the ring, split apart
-    shade_poly(img, [(40, 120), (128, 112), (120, 214), (44, 220)], STONE, STONE_D)
-    shade_poly(img, [(152, 116), (240, 124), (236, 222), (160, 214)], STONE, STONE_D)
-    for x0, x1 in ((44, 124), (156, 236)):
-        for y in (140, 168, 196): line(img, (x0, y), (x1, y + 2), (96, 88, 80, 255), 3)
-    line(img, (136, 108), (142, 222), (40, 34, 30, 255), 6)  # the crack, dark
-    # the slid-off roof, tilted on the ground
-    shade_poly(img, [(150, 214), (290, 196), (296, 236), (156, 254)], (176, 82, 56), (120, 52, 36))
-    line(img, (40, 120), (60, 40), WOOD_D + (255,), 9)  # one roof post still standing, leaning
-    # rubble
-    for i in range(16):
-        random.seed(300 + i); x = random.uniform(20, 280); y = random.uniform(222, 258)
-        ellipse(img, (x - 9, y - 6, x + 9, y + 6), (150, 142, 130, 255), ow=0)
-    return finish(img, "wellbroken", 1.3)
-
+# the star craters and the broken well are drawn by oldart.py --props
 if __name__ == "__main__":
-    made = [flourcart(), stepladder(), launcher(), crater(True), crater(False), brokenwell()]
+    made = [flourcart(), stepladder(), launcher()]
     idx = ROOT / "public-godlee/painted/index.json"
     d = json.loads(idx.read_text())
     for name, h in made:

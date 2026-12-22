@@ -3,7 +3,7 @@
 // the engine starts on the first key press, click or touch. N turns all sound (music, effects and voices) on and off.
 
 import { GODLEE } from "../edition/edition";
-import { CITIES } from "../edition/cities";
+import { ADVENTURES, CITIES } from "../edition/cities";
 
 type Out = AudioNode;
 type Kind = "pluck" | "bell" | "flute" | "pad" | "bass" | "drum" | "tick" | "step" | "metal" | "hiss" | "wind" | "crackle" | "whoosh";
@@ -233,6 +233,22 @@ const GL: Record<string, Track> = {
     if (i % 2 === 1) v("tick", 0, t, e, 0.03, o);
     if (n % 64 >= 32) { const p = (n % 64) - 32, nt = lee(p); if (nt) v("flute", nt[0] + (p === 15 ? -1 : 0), t, e * 0.5, 0.12, o); }
     if (n % 64 === 30) v("bell", 66, t, e, 0.04, o); } },
+  // the Groaning Countess: a sea waltz that leans one way, and then the other, with a knock, knock... knock at the end of every verse
+  "gl-countess": { bpm: 138, vol: 0.46, play(n, t, o, e) { const k = Math.floor(n / 6), i = n % 6, c = [[43, 50, 55, 59], [48, 55, 60, 64], [43, 50, 55, 59], [50, 57, 62, 66], [40, 47, 52, 55], [48, 55, 60, 64], [50, 57, 62, 66], [43, 50, 55, 59]][k % 8];
+    if (i === 0) v("bass", c[0] - (k % 2 ? 0 : 12), t, e * 2.6, 0.22, o);
+    if (i === 2 || i === 4) { v("pluck", c[1] + 12, t, e, 0.06, o); v("pluck", c[2] + 12, t, e, 0.05, o); }
+    const m = [[0, 71], [4, 74], [6, 76], [10, 74], [12, 71], [16, 67], [18, 69], [24, 71], [28, 74], [30, 79], [34, 78], [36, 76], [40, 74], [42, 71]], q = m.find((x) => x[0] === n % 48);
+    if (q && n % 192 >= 48) v("flute", q[1], t, e * 2.8, 0.1, o);
+    if ([42, 43, 46].includes(n % 48)) v("drum", 0, t, e, 0.14, o); } },
+  // the Hurtlestone Mine: clickety-clack, clickety-clack, with a tune that keeps nearly falling off the end of the rails
+  "gl-hurtle": { bpm: 120, vol: 0.46, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [[45, 52, 57, 60], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [45, 52, 57, 60], [48, 55, 60, 64], [41, 48, 53, 57], [40, 47, 52, 56]][b];
+    if (i % 4 === 0) v("drum", 0, t, e, i === 0 ? 0.17 : 0.11, o);
+    if (i % 4 === 0 || i % 4 === 1) v("tick", 0, t, e, i % 4 === 0 ? 0.05 : 0.03, o);
+    if (i === 0 || i === 3 || i === 6) v("bass", c[i === 3 ? 1 : 0] - 12, t, e * 1.5, 0.2, o);
+    if (i % 2 === 1) v("pluck", c[[1, 2, 3, 2][(i - 1) / 2]] + 12, t, e * 0.8, 0.055, o);
+    const m = [[0, 76], [3, 74], [4, 72], [8, 69], [16, 72], [19, 71], [20, 69], [24, 67], [32, 76], [35, 77], [36, 79], [40, 81], [44, 79], [48, 77], [51, 76], [52, 74], [56, 76]], q = m.find((x) => x[0] === n % 64);
+    if (q && n % 128 >= 32) v("flute", q[1], t, e * 2.2, 0.1, o);
+    if (n % 128 === 126) v("bell", 83, t, e * 4, 0.05, o); } },
   // heroic: Lee steps up. The theme bold on flute, doubled by bells the second time, over driving plucks and drums.
   "gl-heroic": { bpm: 100, vol: 0.55, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [G_CH[0], G_CH[1], G_CH[2], G_CH[0], G_CH[4], G_CH[1], G_CH[2], G_CH[2]][b];
     v("pluck", c[[1, 2, 3, 2][i % 4]] + 12, t, e, 0.06, o);
@@ -353,6 +369,24 @@ const GL: Record<string, Track> = {
     if (i === 0 || i === 3) v("drum", 0, t, e, i === 0 ? 0.3 : 0.18, o); if (i === 5 || i === 6) v("tick", 0, t, e, 0.04, o);
     if (i % 2 === 0) { const m = [55, 56, 59, 60][(b + i / 2) % 4]; v("pluck", m + 12, t, e * 0.5, 0.05, o); v("pluck", m + 12, t + e * 0.5, e * 0.5, 0.035, o); }
     if (b >= 4) { const nt = lee((b - 4) * 8 + i); if (nt) { v("flute", hijaz(nt[0]), t, nt[1] * e * 0.95, 0.12, o); if (nt[1] >= 2) v("flute", hijaz(nt[0]) + 1, t + e * 0.25, e * 0.2, 0.05, o); } } } },
+  // The Rainbow Kettle: a sunny walk up a mountain that burbles. A skipping bass, bubbles popping up a chord like a pan coming to
+  // the boil, a puff of steam, and Lee's theme on bells, then on flute, with a kettle's whistle at the very end.
+  "gl-kettle": { bpm: 116, vol: 0.5, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [[43, 55, 59, 62], [48, 55, 60, 64], [40, 55, 59, 64], [50, 54, 57, 62]][b % 4];
+    if (i === 0 || i === 3 || i === 6) v("bass", c[0] - (i === 3 ? 0 : 12), t, e * 1.2, 0.17, o); if (i % 2 === 1) v("tick", 0, t, e, 0.03, o); if (i === 4) v("drum", 0, t, e, 0.12, o);
+    v("pluck", c[1 + ((i * 2 + b) % 3)] + 12, t, e * 0.7, i % 2 ? 0.04 : 0.06, o); if (n % 64 === 40) v("crackle", 0, t, e * 3, 0.035, o);
+    const r = b % 16, nt = r < 4 ? lee(r * 8 + i) : r >= 8 && r < 12 ? lee((r - 8) * 8 + i) : undefined; if (nt) v(r < 4 ? "bell" : "flute", nt[0] + (r < 4 ? 12 : 0), t, nt[1] * e * 0.95, r < 4 ? 0.055 : 0.11, o);
+    if (n % 128 === 124) { v("flute", 91, t, e * 3, 0.035, o); v("flute", 92, t + e * 1.4, e * 2, 0.035, o); } } },
+  // The Kettle's Heart: the same tune, slow and glowing, over a deep warm hum.
+  "gl-kettle-heart": { bpm: 72, vol: 0.5, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [[31, 43, 50, 59], [36, 43, 52, 60]][b % 2];
+    if (i === 0) { v("pad", c[1], t, e * 8, 0.3, o); v("pad", c[3], t, e * 8, 0.12, o); v("bass", c[0], t, e * 6, 0.2, o); } if (i === 4) v("drum", 0, t, e, 0.1, o); if (n % 16 === 10) v("crackle", 0, t, e * 4, 0.05, o);
+    v("pluck", c[1 + ((i + b) % 3)] + 12, t, e * 1.4, 0.03, o); const nt = b % 8 < 4 ? lee((b % 4) * 8 + i) : undefined; if (nt) v("flute", nt[0] - 12, t, nt[1] * e * 0.95, 0.12, o); } },
+  // The House of a Thousand Mornings: light running from mirror to mirror. Quick hammered strings chase each other round a rising
+  // scale over a still drone, small bells answer, and Lee's theme comes in like the sun.
+  "gl-mornings": { bpm: 104, vol: 0.5, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, s = [55, 59, 60, 62, 66, 67, 71, 72], up = (b % 4 < 2 ? i : 7 - i);
+    if (n % 32 === 0) { v("pad", 43, t, e * 32, 0.24, o); v("pad", 50, t, e * 32, 0.16, o); v("bass", 31, t, e * 12, 0.14, o); }
+    v("pluck", s[up] + 12, t, e * 0.5, 0.055, o); v("pluck", s[(up + 2) % 8] + 12, t + e * 0.5, e * 0.5, 0.032, o); if (i === 0 || i === 3 || i === 6) v("drum", 0, t, e, i ? 0.09 : 0.17, o);
+    if (b % 4 === 3 && i % 2 === 0) v("bell", s[7 - i] + 24, t, e * 2, 0.03, o);
+    if (b % 16 >= 8) { const nt = lee((b % 4) * 8 + i); if (nt) v(b % 16 < 12 ? "flute" : "bell", nt[0] + (b % 16 < 12 ? 0 : 12), t, nt[1] * e * 0.95, b % 16 < 12 ? 0.12 : 0.06, o); } } },
   // Frostmoor: the steppe. A throat-singing drone with its overtones whistling a tune above it, a galloping drum, and
   // now and then an eagle's cry.
   "gl-frostmoor": { bpm: 66, vol: 0.55, play(n, t, o, e) { const b = bar(n, 8), i = n % 8;
@@ -361,6 +395,13 @@ const GL: Record<string, Track> = {
     if (i % 2 === 0) v("flute", [67, 71, 74, 71, 79, 74, 71, 74][(b * 4 + i / 2) % 8], t, e * 1.8, 0.05, o);
     if (b >= 4) { const nt = lee((b - 4) * 8 + i); if (nt) v("pluck", pent(nt[0]) - 12, t, e * 1.5, 0.07, o); }
     if (n % 128 === 100) v("flute", 91, t, e * 3, 0.04, o); } },
+  // The Glitterway: a skating waltz in sunshine. A swinging bass, sleigh ticks, glassy bells running up and down like someone
+  // sliding from boulder to boulder, and Lee's theme gliding over the top on the flute.
+  "gl-glitterway": { bpm: 104, vol: 0.5, play(n, t, o, e) { const i = n % 6, b = Math.floor(n / 6) % 16, c = [[43, 59, 62, 67], [48, 60, 64, 67], [45, 60, 64, 69], [50, 60, 66, 69]][Math.floor(b / 2) % 4];
+    if (i === 0) v("bass", c[0], t, e * 3, 0.14, o); if (i === 2 || i === 4) { v("pluck", c[1], t, e, 0.05, o); v("pluck", c[2], t, e, 0.05, o); }
+    if (i % 2 === 0) v("tick", 0, t, e, i ? 0.03 : 0.05, o); if (n % 48 === 0) v("pad", c[0] + 12, t, e * 46, 0.14, o);
+    if (b % 4 === 3) v("bell", c[1 + (i % 3)] + (i > 2 ? 24 : 12), t, e * 1.5, 0.035, o); if (n % 96 === 90) v("bell", 91, t, e * 4, 0.03, o);
+    if (b >= 4 && b < 14 && i % 2 === 0) { const nt = lee(Math.floor(((b - 4) * 6 + i) / 2)); if (nt) v("flute", nt[0], t, nt[1] * e * 1.9, 0.11, o); } } },
   // The Gloam and the Grey Spire: the Grey motif at its strongest, in octaves over semitone drones. Once in a long
   // while a single far bell plays the head of Lee's theme: hope, just about.
   "gl-gloam": { bpm: 58, vol: 0.6, play(n, t, o, e) { const i = n % 8;
@@ -479,6 +520,7 @@ const PLACE_OF: Record<string, string> = {};
 for (const [track, maps] of Object.entries(PLACES)) for (const m of maps) PLACE_OF[m] = track;
 /** A city's or town's districts play their land's theme, its rooms the soft one (data/godlee/cities/*.json). */
 function cityTheme(map: string): string | undefined {
+  const a = ADVENTURES.find((p) => p.maps.includes(map) || p.rooms.includes(map)); if (a) return a.tunes?.[map] ?? a.music;
   const c = CITIES.find((c) => c.maps.includes(map) || c.rooms.includes(map));
   return c && (c.rooms.includes(map) ? `gl-${c.land}-soft` : `gl-${c.land}`);
 }
@@ -688,6 +730,14 @@ export const sfx = {
     audio.voice("drum", 0, tt - 6 * e, 0.3, 0.45, out);
     [74, 78, 81, 86].forEach((m, i) => audio.voice("bell", m, tt + i * 0.06, 0.6, 0.06, out));
   },
+  /** Off a mushroom, up into the air. */
+  boing(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [48, 55, 62, 69, 74].forEach((m, i) => audio.voice("pluck", m, t + i * 0.045, 0.16, 0.2 - i * 0.025, audio.sfxBus)); },
+  /** Off your feet and away: one long slippery rush. */
+  slide(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("whoosh", 0, t, 0.7, 0.14, audio.sfxBus); [76, 72, 69, 64].forEach((m, i) => audio.voice("flute", m, t + i * 0.09, 0.12, 0.06, audio.sfxBus)); },
+  /** Cart wheels over a gap in the rails: clickety-clack, brighter the faster it goes. */
+  rail(k: number): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.07, 0.1 + 0.12 * k, audio.sfxBus); audio.voice("pluck", 50 + Math.round(5 * k), t + 0.075, 0.07, 0.04 + 0.05 * k, audio.sfxBus); },
+  /** Water rushing in or draining out: a long wash and a few drips. */
+  water(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [0, 0.25, 0.55].forEach((d) => audio.voice("whoosh", 0, t + d, 0.9, 0.12, audio.sfxBus)); [83, 78, 81, 74].forEach((m, i) => audio.voice("pluck", m, t + 0.7 + i * 0.13, 0.15, 0.03, audio.sfxBus)); },
   bump(): void { const a = audio.ctx; if (a) audio.voice("step", 300, a.currentTime, 0.05, 0.08, audio.sfxBus); },
   /** A miss in a training drill: a dull low thud and a falling pluck. */
   miss(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.2, 0.25, audio.sfxBus); audio.voice("pluck", 57, t + 0.03, 0.2, 0.06, audio.sfxBus); audio.voice("pluck", 52, t + 0.12, 0.3, 0.05, audio.sfxBus); },
@@ -711,6 +761,11 @@ const CLIP_FROM = 0, CLIP_TO = 0;
 let clipEl: HTMLAudioElement | undefined;
 const ring = (notes: [number, number][], dur: number, vel = 0.25): void => { const a = audio.ctx; if (a) for (const [m, wait] of notes) audio.voice("bell", m, a.currentTime + wait, dur, vel, audio.sfxBus); };
 export const FUNNY = {
+  /** One note on the steam organ: a breathy pipe with a little wobble. */
+  pipe(hz = 261.63): void {
+    const a = audio.ctx, out = audio.sfxBus; if (!a || !out) return; const t = a.currentTime, g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.04); g.gain.setValueAtTime(0.2, t + 0.32); g.gain.linearRampToValueAtTime(0, t + 0.55); g.connect(out);
+    for (const [m, v] of [[1, 1], [2, 0.42], [3, 0.2], [4, 0.1]]) { const o = a.createOscillator(), q = a.createGain(); o.type = "sine"; o.frequency.value = hz * m; q.gain.value = v; o.connect(q); q.connect(g); o.start(t); o.stop(t + 0.6); }
+  },
   nothingleft(): void {
     const a = audio.ctx; if (!a) return;
     try {
@@ -721,6 +776,11 @@ export const FUNNY = {
       el.play().catch(() => FUNNY.squeal());
     } catch { FUNNY.squeal(); }
   },
+  /** Boing, boing: something small bounding away. */
+  hop(): void {
+    const a = audio.ctx; if (!a) return;
+    for (let i = 0; i < 3; i++) { const t = a.currentTime + i * 0.16, o = a.createOscillator(), g = a.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(300 + i * 70, t); o.frequency.exponentialRampToValueAtTime(760 + i * 120, t + 0.1); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15); o.connect(g).connect(audio.sfxBus); o.start(t); o.stop(t + 0.17); }
+  },
   /** A big man's wobble ending in a long, high, wavering kettle squeal. */
   squeal(): void {
     const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();
@@ -729,6 +789,24 @@ export const FUNNY = {
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.12); g.gain.setValueAtTime(0.09, t + 1.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
     o.connect(g); g.connect(audio.sfxBus); o.start(t); v.start(t); o.stop(t + 1.75); v.stop(t + 1.75);
   },
+  /** Iron on iron: a gate, a latch, something heavy dropping into place. */
+  clank(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.2, 0.4, audio.sfxBus); audio.voice("bell", 52, t + 0.02, 0.25, 0.09, audio.sfxBus); audio.voice("bell", 59, t + 0.14, 0.3, 0.05, audio.sfxBus); },
+  /** A shutter opens and the wind gets up: one long rush of air, swelling and dying away. */
+  wind(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [[0, 0.09], [0.22, 0.15], [0.5, 0.1]].forEach(([d, v]) => audio.voice("whoosh", 0, t + d, 1.1, v, audio.sfxBus)); },
+  /** A shout, and the shout coming back off a wall: straight away, or after a long wait. */
+  echoquick(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [[0, 0.2], [0.16, 0.13]].forEach(([d, v]) => { audio.voice("flute", 69, t + d, 0.13, v, audio.sfxBus); audio.voice("flute", 65, t + d + 0.13, 0.2, v, audio.sfxBus); }); },
+  echoslow(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [[0, 0.2], [1.1, 0.09], [2.1, 0.045]].forEach(([d, v]) => { audio.voice("flute", 69, t + d, 0.13, v, audio.sfxBus); audio.voice("flute", 65, t + d + 0.13, 0.25, v, audio.sfxBus); }); },
+  echonone(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("flute", 69, t, 0.13, 0.2, audio.sfxBus); audio.voice("flute", 65, t + 0.13, 0.12, 0.12, audio.sfxBus); },
+  /** The mountain's own low hum. */
+  hum(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [38, 45, 50].forEach((m, i) => audio.voice("flute", m, t + i * 0.25, 2.6, 0.16, audio.sfxBus)); },
+  /** Three pipes, longest to shortest: the longer the pipe, the lower the note. */
+  pipelow(): void { sfx.note(50); }, pipemid(): void { sfx.note(57); }, pipehigh(): void { sfx.note(66); },
+  /** A woodpecker drumming, or somebody knocking on a hollow log. */
+  knock(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [0, 0.07, 0.14, 0.21, 0.28].forEach((d, i) => { audio.voice("tick", 0, t + d, 0.05, 0.22 - i * 0.02, audio.sfxBus); audio.voice("drum", 0, t + d, 0.05, 0.12, audio.sfxBus); }); },
+  /** A lamp catching light. */
+  ding(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [76, 83, 88].forEach((m, i) => audio.voice("bell", m, t + i * 0.08, 0.5, 0.07, audio.sfxBus)); },
+  /** Something dropping into water. */
+  splash(): void { sfx.water(); },
   /** The bells of the medium towns: Tidewhistle's three, every porch answering, and Higglebridge's town clock. */
   belllow(): void { ring([[50, 0]], 1.8); }, bellmid(): void { ring([[57, 0]], 1.4); }, bellhigh(): void { ring([[69, 0]], 0.9); },
   porchbells(): void { ring([[50, 0], [69, 0.7], [57, 1.4], [74, 2.1], [69, 2.35], [77, 2.6], [81, 2.85], [74, 3.1]], 1.4); },

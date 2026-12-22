@@ -1,0 +1,118 @@
+{
+ "id": "emberglen",
+ "name": "Emberglen",
+ "land": "emberglen",
+ "maps": [
+  "gl-eg-ashfell",
+  "gl-eg-steamrift",
+  "gl-eg-tube"
+ ],
+ "rooms": [
+  "gl-in-emberglen-hall",
+  "gl-in-emberglen-wool",
+  "gl-in-emberglen-ylva",
+  "gl-in-emberglen-forge",
+  "gl-in-emberglen-bunk",
+  "gl-in-emberglen-runa",
+  "gl-in-emberglen-buns",
+  "gl-in-emberglen-baths",
+  "gl-in-emberglen-hut",
+  "gl-in-emberglen-green"
+ ],
+ "hats": [
+  {
+   "id": "eg-sheep",
+   "name": "A woolly hat knitted for a very small sheep",
+   "from": "Emberglen, Ashfell Ledges, the sheepfold"
+  },
+  {
+   "id": "eg-shower",
+   "name": "A frilly bath cap with a duck on it",
+   "from": "Emberglen, Steamrift Pools, the bath house"
+  }
+ ],
+ "quests": [
+  {
+   "id": "eggeyser",
+   "name": "The geyser that couldn't tell the time",
+   "giver": "emberglen-una",
+   "steps": [
+    "Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell).",
+    "Tell Una the three times: one o'clock, half past two, four o'clock.",
+    "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+   ]
+  },
+  {
+   "id": "eggame",
+   "name": "The longest game in the world",
+   "giver": "emberglen-ylva",
+   "steps": [
+    "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)",
+    "Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom).",
+    "Take the shawl back to Granny Runa."
+   ]
+  }
+ ],
+ "finds": [
+  "hat.eg-sheep",
+  "found.emberglen.ledge",
+  "found.emberglen.crack",
+  "found.emberglen.backs",
+  "found.emberglen.obsidian",
+  "found.emberglen.smokeyard",
+  "found.emberglen.bunkbed",
+  "hat.eg-shower",
+  "found.emberglen.rocks",
+  "found.emberglen.nook",
+  "found.emberglen.behindbath",
+  "found.emberglen.terrace",
+  "found.emberglen.buried",
+  "found.emberglen.tomato",
+  "found.emberglen.hollow",
+  "found.emberglen.tubeend",
+  "found.emberglen.warmpool"
+ ],
+ "people": [
+  "emberglen-gate",
+  "emberglen-teller",
+  "emberglen-smoke",
+  "emberglen-cobble",
+  "emberglen-lava1",
+  "emberglen-lava2",
+  "emberglen-moss",
+  "emberglen-ledger",
+  "emberglen-tubekid",
+  "emberglen-shep",
+  "emberglen-ram",
+  "emberglen-backs",
+  "emberglen-chief",
+  "emberglen-hallcook",
+  "emberglen-wooler",
+  "emberglen-smith",
+  "emberglen-ylva",
+  "emberglen-bunker",
+  "emberglen-welcome",
+  "emberglen-rift",
+  "emberglen-bunstall",
+  "emberglen-bunkid",
+  "emberglen-washer",
+  "emberglen-bather",
+  "emberglen-colours",
+  "emberglen-pipes",
+  "emberglen-steamkid",
+  "emberglen-lostash",
+  "emberglen-mudder",
+  "emberglen-runa",
+  "emberglen-bunner",
+  "emberglen-bathkeep",
+  "emberglen-duckman",
+  "emberglen-green",
+  "emberglen-drips",
+  "emberglen-una",
+  "emberglen-runa2"
+ ],
+ "faraway": [],
+ "from": [
+  "gl-emberglen"
+ ]
+}

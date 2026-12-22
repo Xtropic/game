@@ -1,0 +1,37 @@
+{
+ "id": "gl-eg-tube",
+ "name": "The Lava Tube",
+ "music": "caves",
+ "legend": {
+  "L": "stall",
+  "O": "boiler",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRoooooooooRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRoRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRoooooLoooRRRRRRRRooooooLooooeR",
+  "ReooooooooooooooooRRLoooooooooooooeR",
+  "ReooooooooooooooooooooooooooooooooeR",
+  "ReoooooooRRRooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRooooooooRoRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRoRRooOOoRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRooooooooRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 8
+  }
+ ]
+}

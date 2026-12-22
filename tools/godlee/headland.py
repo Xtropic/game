@@ -1,0 +1,67 @@
+"""The lighthouse headland, made homely (Mathew, 22 December 2026: the lighthouse is his home, and it grows as the story goes on).
+
+    <venv>/python tools/godlee/headland.py
+
+Takes the finished painting (kept untouched in ~/code/god-lee-private/art/city-backup), paints out the bare squares, lays proper planks on the
+jetty, and puts everything that stands up on one sheet: the tower and cottage, the lighthouse works, and things that come with each friend who
+takes a chair on the council. Solid things stand only on solid tiles (maps.py: the bench, the washing line and the lamps were given theirs)."""
+import glob, json, os, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import cityart as A, oldart  # noqa: E401,F401
+D, KEEP, K = "public-godlee/painted/lighthouse/", os.path.expanduser("~/code/god-lee-private/art/city-backup/lighthouse/"), 128  # K: pixels to a tile
+if not os.path.exists(KEEP): os.makedirs(KEEP); [os.replace(f, KEEP + os.path.basename(f)) for f in glob.glob(D + "*")]
+im = Image.open(KEEP + "ground.webp").convert("RGB"); r = np.random.default_rng(3)
+
+# the bare squares: grass from beside them, with a soft ragged edge
+for x, y, dx, dy in ((19, 6, 2, 0), (23, 6, -2, 0), (20, 13, 2, 0), (24, 13, -2, 0), (9, 13, 2, 0), (18.1, 16.2, 2.2, -1.6)):
+    a = [int((v - .2) * K) for v in (x, y)]; s = int(1.42 * K); p = im.crop((a[0] + int(dx * K), a[1] + int(dy * K), a[0] + int(dx * K) + s, a[1] + int(dy * K) + s))
+    if y == 16.2: s = int(1.1 * K); p = p.crop((0, 0, s, int(.5 * K)))
+    m = Image.new("L", p.size, 0); ImageDraw.Draw(m).rounded_rectangle((12, 12, p.width - 12, p.height - 12), 30, fill=255); im.paste(p, tuple(a), m.filter(ImageFilter.GaussianBlur(7)))
+
+# the jetty: long boards, each its own colour, nailed to a beam, on posts in the water
+def boards(x0, y0, x1, y1, across):
+    lay = Image.new("RGB", (x1 - x0, y1 - y0)); d = ImageDraw.Draw(lay); n = (y1 - y0 if across else x1 - x0); step = 26
+    for i in range(0, (x1 - x0 if across else y1 - y0), step):
+        c = np.array([170, 122, 76]) * r.uniform(.86, 1.12); q = (i, 0, i + step - 2, n) if across else (0, i, n, i + step - 2); d.rectangle((0, 0, 0, 0)); d.rectangle(q, fill=tuple(int(v) for v in c)); e = (i, 0, i + 3, n) if across else (0, i, n, i + 3); d.rectangle(e, fill=tuple(int(min(255, v * 1.2)) for v in c))
+        g = (i + step - 3, 0, i + step, n) if across else (0, i + step - 3, n, i + step); d.rectangle(g, fill=(78, 50, 32)); [d.line(((i + int(o), 0), (i + int(o) + 2, n)) if across else ((0, i + int(o)), (n, i + int(o) + 2)), fill=tuple(int(v * .86) for v in c), width=1) for o in r.uniform(6, step - 6, 2)]
+        for v in ((14, n - 16) if n < 200 else (14, n // 2, n - 16)): d.ellipse((i + 10, v, i + 15, v + 5) if across else (v, i + 10, v + 5, i + 15), fill=(70, 48, 34))
+    im.paste(lay, (x0, y0)); d = ImageDraw.Draw(im); d.rectangle((x0 - 3, y0 - 3, x1 + 3, y1 + 3), outline=(66, 42, 28), width=6)
+sea = im.crop((300, 2436, 1400, 2816)); m = Image.new("L", sea.size, 0); ImageDraw.Draw(m).rectangle((16, 16, sea.width - 16, sea.height), fill=255); im.paste(sea, (1560, 2436), m.filter(ImageFilter.GaussianBlur(9)))  # the old jetty's edges go under the sea
+sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh); ds.rectangle((1662, 2440, 2580, 2742), fill=(10, 50, 70, 120)); ds.rectangle((2050, 2180, 2236, 2440), fill=(10, 50, 70, 110)); im = Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(14))).convert("RGB")
+boards(2048, 2090, 2222, 2432, False); boards(1650, 2428, 2572, 2700, True); d = ImageDraw.Draw(im)
+for x in range(1664, 2572, 148): d.rectangle((x, 2694, x + 26, 2738), fill=(92, 62, 42), outline=(50, 32, 22), width=4); d.rectangle((x - 2, 2684, x + 28, 2704), fill=(150, 106, 66), outline=(50, 32, 22), width=4)
+
+things = []  # (picture, x, foot row, width, extras): on the sheet, in front of whoever stands behind
+def put(pic, x, y, w, base=None, **e): q = A.picture(pic if "/" in pic else "made/" + pic) if isinstance(pic, str) else pic; things.append((q.resize((round(w * K), round(q.height * w * K / q.width)), Image.LANCZOS), x, y + 1.08, dict(e, base=base if base is not None else y + .75)))
+for f in json.load(open(KEEP + "fronts.json")): q = Image.open(KEEP + f["f"]).convert("RGBA"); things.append((q, f["x"], f["y"] + q.height / K, dict(base=f["base"])))
+for b in ("workshop", 25.5, 9, 3.6), ("kennel", 6.5, 13, 3.2), ("garden", 22.5, 4, 3.2), ("hall", 13.5, 14, 3.8): q = Image.open(KEEP + f"b-{b[0]}.webp").convert("RGBA"); w = b[3] * q.width / q.height; put(q, b[1] - w / 2, b[2] - 1.08, w, base=b[2], when=f"hq.{b[0]}1")
+put("lookout", 26.15, 4.1, 2.7, when="hq.tower1"); put("sailboat", 20.7, 19.4, 4.0, when="hq.dock1"); put("rowboat:c0563e", 9.6, 19.5, 2.9)
+# always there: his home
+put("washing:3", 15.3, 1.0, 3.4, base=1.8); [put("post", x, 1, .3) for x in (15.2, 18.5)]; put("bench", 18.0, 14, 1.9); [put("lamppost", x - .02, y, 1.05) for x, y in ((8, 7), (13, 6), (17, 14), (22, 11))]
+put("tree:2", 24.4, 3, 2.3); put("appletree:1", 26.3, 6, 2.3, until="hq.tower1"); put("bush:3-berry", 26.7, 6, 1.6, when="hq.tower1"); put("appletree:3", 2.4, 11, 2.2); put("rock:2", 21.8, 15, 1.4)
+# each friend who takes a chair changes something: boxes to begin with, then theirs
+for x, y, chair, pic, w in ((19, 6, "panic", "table1:jar", 1.05), (23, 6, "clatter", "table1:book", 1.05), (20, 13, "mayor", "board", 1.7), (24, 13, "brakk", "dummy", 1.25), (9, 13, "snooze", "barrel:apples", 1.0)):
+    put("crate:" + ("straw", "books", "veg")[x % 3], x, y, 1.0, until="chair." + chair); put(pic, x + .5 - w / 2, y, w, when="chair." + chair)
+put("rock:4", 9.8, 15, 1.4, until="chair.root"); put("tree:4", 9.4, 15, 2.2, when="chair.root")
+put("bunting", 7.3, 2.7, 3.6, base=30, when="chair.mayor"); put("pennant:e0b040", 11.35, .7, .8, base=5.9, when="chair.nan"); put("houseplant:1", 14.05, 5, .75, when="chair.panic")
+
+S, X, Y, row, at = [], 0, 0, 0, {}
+for i in sorted(range(len(things)), key=lambda i: -things[i][0].height):
+    q = things[i][0]
+    if X + q.width > 2048: X, Y, row = 0, Y + row + 2, 0
+    at[i] = [X, Y, q.width, q.height]; X += q.width + 2; row = max(row, q.height)
+sheet = Image.new("RGBA", (2048, Y + row), (0, 0, 0, 0)); [sheet.paste(things[i][0], tuple(at[i][:2])) for i in at]
+sheet.save(D + "sheet.webp", quality=86, method=6); im.save(D + "ground.webp", quality=84, method=6)
+idx = json.load(open("public-godlee/painted/index.json")); e = idx["gl-lighthouse"]; e.pop("builds", None)
+e.update(sheet="sheet.webp", fronts=[dict(r=at[i], x=round(x, 3), y=round(foot - q.height / K, 3), k=1 / K, **t) for i, (q, x, foot, t) in enumerate(things)])
+json.dump(idx, open("public-godlee/painted/index.json", "w"), indent=1)
+qc = im.convert("RGBA")
+for flags in ((), ("all",)):
+    c = qc.copy()
+    for i, (q, x, foot, t) in sorted(enumerate(things), key=lambda v: v[1][3]["base"]):
+        if (not t.get("when") or flags) and not (t.get("until") and flags): c.alpha_composite(q, (max(0, int(x * K)), max(0, int(foot * K) - q.height)))
+    c.convert("RGB").resize((1920, 1408)).save(os.path.join(os.environ.get("QC", "/tmp"), "headland%d.jpg" % len(flags)), quality=88)
+print(sheet.size, [os.path.getsize(D + f) // 1024 for f in ("sheet.webp", "ground.webp")])

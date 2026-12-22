@@ -672,7 +672,7 @@
   "story": true
  },
  "shirin": {
-  "name": "Caravan-master Shirin",
+  "name": "Camel-master Shirin",
   "where": "Sunmarch",
   "flag": "glQanat",
   "stages": [
@@ -800,19 +800,74 @@
   ],
   "story": true
  },
+ "chpies": {
+  "name": "Mr Crumble",
+  "where": "Pipe Alley and the Steam Market",
+  "steps": [
+   "Ask Ma Suds on the Cliff Terraces for something to keep the pies hot.",
+   "Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+  ],
+  "city": true
+ },
+ "chtrolley": {
+  "name": "Dot Sprocket, inventor (aged nine)",
+  "where": "The Hammer Yards",
+  "steps": [
+   "Catch Trundle the tea trolley, by the big hammer in the Hammer Yards. It's quick, but it runs out of puff.",
+   "Trundle is loose among the stalls in the Steam Market. Corner it!",
+   "Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge."
+  ],
+  "city": true
+ },
+ "chcrane": {
+  "name": "Hob the crane driver",
+  "where": "The Hammer Yards",
+  "steps": [
+   "Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Chester Nut, in the Steam Market).",
+   "Take everything back to Hob, by the cranes in the Hammer Yards."
+  ],
+  "city": true
+ },
+ "chknock": {
+  "name": "Wick the lamplighter",
+  "where": "The Old Workings",
+  "steps": [
+   "Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge).",
+   "Look at the tall pipes on the third ledge of the Cliff Terraces, on the right."
+  ],
+  "city": true
+ },
+ "chhen": {
+  "name": "Under-foreman Crisp",
+  "where": "The Hammer Yards",
+  "steps": [
+   "Look in the Whistle House, over the bridge from the big hammer.",
+   "Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces).",
+   "Tell Brenda. She's in the Whistle House, in the Hammer Yards."
+  ],
+  "city": true
+ },
+ "chcold": {
+  "name": "Forewoman Snooze",
+  "where": "The old lighthouse",
+  "steps": [
+   "Find out why the Old Workings are still cold. (Clanghammer: the gap in the rocks on the right, the Hammer Yards, then the stair at the bottom.)"
+  ],
+  "city": true
+ },
  "csthief": {
   "name": "Choden the hat-maker",
   "where": "The Market Steps",
   "steps": [
-   "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
-   "The monkey went over the roofs to the Weavers' Quarter. Look among the washing lines.",
-   "The monkey swung off to the Cloud Docks. Something's sitting by the cranes."
+   "Catch the hat thief! It's hopping about the market: first along the stalls on the middle step, then down on the bottom street.",
+   "The thief went over the roofs to the Weavers' Quarter. Look among the washing lines.",
+   "The thief swung off to the Cloud Docks. Something's sitting by the cranes."
   ],
   "city": true
  },
  "csmap": {
   "name": "Tsering the map-maker",
-  "where": "The Folded Map",
+  "where": "The Market Steps",
   "steps": [
    "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
    "Take the pieces to Tsering in the Folded Map (the market, middle step, on the right).",
@@ -824,9 +879,9 @@
   "name": "Dema the bell-ringer",
   "where": "Monastery Heights",
   "steps": [
-   "Look inside the bell tower (top right of Monastery Heights).",
-   "Ask about the wind (the wind-watcher, on the last pier at the docks) and about low notes (the horn player, in the Great Hall).",
-   "Go back to the great bell and work it out."
+   "Find out what people are waiting for: Tsomo at the Thousand Cups (the market), Old Penjor the toy-maker (the Weavers' Quarter) and Nima the boat-builder (the docks).",
+   "Go back to Dema at the bell tower and work it out.",
+   "Ring the great bell, inside the tower (top right of Monastery Heights)."
   ],
   "city": true
  },
@@ -857,6 +912,48 @@
   ],
   "city": true
  },
+ "eggeyser": {
+  "name": "Una the geyser-watcher",
+  "where": "Steamrift Pools",
+  "steps": [
+   "Ask who heard Old Grumbler today: Leif at the washing pool (Steamrift), Thora at the sheepfold, and Big Helga in the forge (Ashfell).",
+   "Tell Una the three times: one o'clock, half past two, four o'clock.",
+   "Quick! Go and watch Old Grumbler, by the big pool on the terrace."
+  ],
+  "city": true
+ },
+ "eggame": {
+  "name": "Granny Ylva",
+  "where": "Ashfell Ledges",
+  "steps": [
+   "Take Ylva's move to Granny Runa. She lives in Steamrift, by the west gate. (The lava tube is the fun way.)",
+   "Fetch Runa's good shawl from the washing line by the mud pots (Steamrift, in the hollow right at the bottom).",
+   "Take the shawl back to Granny Runa."
+  ],
+  "city": true
+ },
+ "fmletter": {
+  "name": "Batu, who wants to ride",
+  "where": "The Winter Market",
+  "steps": [
+   "Talk to Grandfather Sukh about the box. (The Winter Market, the first ger on the north bank, top left.)",
+   "Show the letter to Elder Baatar. (The Big Ger, at the top of the Ring Camp.)",
+   "Find the girl on the west side of the Ring Camp, who keeps her door open.",
+   "Run and tell the other Odval! She's at the south gate of the Winter Market."
+  ],
+  "city": true
+ },
+ "fmsong": {
+  "name": "Nomin the fiddle-player",
+  "where": "The Winter Market",
+  "steps": [
+   "Ask Enkhee for some horsehair. He's by the horse line, in the Ring Camp.",
+   "Take the horsehair to Nomin, in the Song Ger.",
+   "Carry the fiddle to Grandmother Dulmaa, the animal doctor. (The Ring Camp, the ger inside the ring, on the left.)",
+   "Go to the yak and her calf. (The pens in the Ring Camp, just inside the gate.)"
+  ],
+  "city": true
+ },
  "hgpumpkin": {
   "name": "Mrs Marrable",
   "where": "The Haggle",
@@ -872,11 +969,63 @@
   "name": "Tuppence",
   "where": "The Haggle",
   "steps": [
-   "Swap the button. Go past the clock tower and down Tumble Lane to the river. Nettie Plank is on the quay, holding her trousers up.",
+   "Swap the button. Go past the clock tower and down Tumble Lane to the river. Mabel Plank is on the quay, holding her trousers up.",
    "Swap the rope. Go back up Tumble Lane. Alby's on the green, on the left by the pond, and his goat keeps wandering off.",
    "Swap the cheese. Go down to the river and turn right for the big bridge. Old Wilf is on it, and he's missed his lunch.",
    "Swap the boathook. Miss Rusk's scrapyard is on this side of the river. It's the round house with the thatched roof.",
    "Take the hammer up Tumble Lane to the clock tower, by the market."
+  ],
+  "city": true
+ },
+ "smjars": {
+  "name": "Pouri the trader",
+  "where": "The Grand Bazaar",
+  "steps": [
+   "Find Behrooz, the old water-master. He's up on the south end of the city wall, at the Caravan Gate.",
+   "Fill a cup at the four-ways fountain, in the middle of the bottom of the Grand Bazaar.",
+   "Take the cup to Behrooz, up on the city wall (Caravan Gate, south end).",
+   "Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter).",
+   "Go and tell Behrooz it worked. He's still up on the wall, listening."
+  ],
+  "city": true
+ },
+ "smshadow": {
+  "name": "Mahvash, Mistress of the Stars",
+  "where": "The Observatory Quarter",
+  "steps": [
+   "Look for the riddle on the great sundial, outside the observatory.",
+   "Ask somebody who follows the shade all day long. He sits in the big courtyard, in the Lanes of the Wind Towers.",
+   "Start in the middle of the Grand Bazaar, where the four lanes meet. Go north, up to the gate, and look by the towers.",
+   "Take the box up to the star terrace (Observatory Quarter, top right)."
+  ],
+  "city": true
+ },
+ "smwater": {
+  "name": "Darya, who sells water",
+  "where": "The Caravan Gate",
+  "steps": [
+   "Look at the jars in the water house (the Caravan Gate, on the left, with two wind towers).",
+   "Ask three experts: the potter (Grand Bazaar, top right), the stable girl (Caravan Gate), and the lady under the great wind tower (the Lanes).",
+   "Go back to the jars in the water house, and work it out."
+  ],
+  "city": true
+ },
+ "smcamel": {
+  "name": "Hamid, the proudest boy in Sunmarch",
+  "where": "The Caravan Gate",
+  "steps": [
+   "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
+   "Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid.",
+   "Take Pudding to the camel judge, in front of the tents."
+  ],
+  "city": true
+ },
+ "smthing": {
+  "name": "Mistress Farzaneh, who teaches numbers",
+  "where": "The Observatory Quarter",
+  "steps": [
+   "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
+   "Take the three numbers, 5, 4 and 6, back to the school in the Observatory Quarter."
   ],
   "city": true
  },
@@ -896,6 +1045,112 @@
   "steps": [
    "Three parcels, three people. Finn Reedy the fiddler lives south of the market, under the yellow roof. Mrs Purl and Cook Dollop live on the Ridge, at the way in from the old square: she's on the left, and the Cook's on the right.",
    "One more thing fell out of the bag. Take it to the Wet Post Office, the blue roof north of the market, and dry out the label."
+  ],
+  "city": true
+ },
+ "countess": {
+  "name": "Bosun Bootle",
+  "where": "The Coral Lagoon",
+  "steps": [
+   "Lean the ship towards the beach, and climb aboard.",
+   "Get across the Sunny Deck.",
+   "Find the hatch handle, up in the Rigging.",
+   "Cross the Orange Garden.",
+   "Roll the globe home, and talk to the Captain."
+  ],
+  "city": true
+ },
+ "glitterway": {
+  "name": "Nergui",
+  "where": "The Glacier's Foot",
+  "steps": [
+   "Slide across the frozen pool to the Blue Door, north of Frostmoor's camp.",
+   "Bounce up over the Sunny Slides.",
+   "Use the steam wheels to get past the Frozen Falls.",
+   "Find a way through the Flower Field.",
+   "Find out what's making the rumbling.",
+   "Go up to the Clear Hall, and keep it cold.",
+   "Take the quick way out!"
+  ],
+  "city": true
+ },
+ "gurgle": {
+  "name": "Pearl",
+  "where": "Rock-Pool Shore",
+  "steps": [
+   "Cross the gully on the Rock-Pool Shore, east of the harbour, and go into the cave.",
+   "Find a way up through the Gullet.",
+   "Get the little boat across the Sleeping Lake.",
+   "Light the Moon lamps in the Glimmer Grotto.",
+   "Take the brass Moon up through the Soap Store.",
+   "Set the Tide Clock going and see to Old Clonk.",
+   "Get out with the treasure!"
+  ],
+  "city": true
+ },
+ "humdrum": {
+  "name": "Zimba",
+  "where": "The Windy Step",
+  "steps": [
+   "Get past the wind on the Windy Step, west of the Kite Meadow, and go through the archway.",
+   "Send the wind to the windmill on the Pipe Peaks.",
+   "Find a way through the Say-Again Caves by shouting.",
+   "Stop the draught in the Rainbow Cup.",
+   "Play the three pipes in the Wool Meadow.",
+   "Find out what is roaring in the Great Hollow, and get the mountain humming."
+  ],
+  "city": true
+ },
+ "hurtle": {
+  "name": "Winnie Wagstaff",
+  "where": "Hurtlestone Halt",
+  "steps": [
+   "Ride the cart up to the Hurtlestone Mine.",
+   "Get past the two sets of points in the Red Canyon.",
+   "Cross the gap at the Copper Falls, and open the gate.",
+   "Share out the river in Wheelwater Meadow.",
+   "Send Magnus into the hay at the Crystal Hollow.",
+   "Make a cart that weighs exactly eight, and see to the Weighmaster."
+  ],
+  "city": true
+ },
+ "kettle": {
+  "name": "Ketil",
+  "where": "The Rainbow Steps",
+  "steps": [
+   "Cross the Rainbow Steps, up the stair from the Black Sand Beach. Water turns lava to rock.",
+   "Get over both streams in the Geyser Field.",
+   "Make the Organ Cliffs sing, and mend the leak.",
+   "Get past the ice at the Glacier's Toe. Try heat.",
+   "Raise the watchers' three flags in the Painted Hills.",
+   "Reach the hut in the Kettle's Heart.",
+   "Ring the All's Well bell!"
+  ],
+  "city": true
+ },
+ "morning": {
+  "name": "Mahin",
+  "where": "The Rooftops",
+  "steps": [
+   "Turn the mirrors on the Rooftops, over the dunes east of the Garden of Four Streams.",
+   "Send the beam round the Court of Oranges.",
+   "Light both suns by the Still Pools.",
+   "Match the colours in the Hall of Windows.",
+   "Light two suns at once in the Mirror Hall.",
+   "Meet the Simurgh in the Hall of Mornings."
+  ],
+  "city": true
+ },
+ "muddlewood": {
+  "name": "Barnaby Twig",
+  "where": "The Amber Gate",
+  "steps": [
+   "Follow the whisperling tracks through the Amber Gate, east of the Greyford orchards.",
+   "Read Barnaby Twig's signs, and get through the Signpost Muddle.",
+   "Bounce across Toadstool Dell, towards the woodpecker.",
+   "Find the pulley handle in the Treetop Ropes.",
+   "Find the three whisperlings hiding in the Lantern Glade.",
+   "Help Bramblebeard to see."
   ],
   "city": true
  }

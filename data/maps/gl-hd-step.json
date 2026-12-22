@@ -1,0 +1,180 @@
+{
+ "id": "gl-hd-step",
+ "name": "The Windy Step",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  ".": "path",
+  "L": "stall",
+  "R": "rock",
+  "b": "bridge",
+  "e": "exit",
+  "~": "cloud"
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~RRRRRRRR~~~~~~~~~~~~~~~~RRRRRRRR~~~~~",
+  "~~RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~~",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~~",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~",
+  "RRRRRRRReeRRRRRRRRRRRRRRRRRRRRRReeRRRRRR~~",
+  "RRRRR,,,..,,RRR,,..,L,,,RRR,,,,,..,,R~~~~~",
+  "R.R,,,,,..,,,,,,,..,,,,,,,,,,,,,..,,R~~~~~",
+  "R..,L,,,..,,L,,,,..,,,,LL,,L,,,,..,,,~~~~~",
+  "R.R,,L,,..,,,,L,,,,,,,,,,,,,LL,,..,L,~~~~~",
+  "RRR,,................................~~~~~",
+  "RRR,,................................bbbbe",
+  "RRR,,.......................L........bbbbe",
+  "RRR~~~~,,,,,,,,,,,,,,,,,,~~~~~~,,,,,,~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~,,,,L~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~,,,,,~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 38,
+   "y": 12
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "humdrum.vent"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     8,
+     7,
+     9,
+     10
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "humdrum.vent"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     17,
+     7,
+     18,
+     10
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "found.humdrum.stepnookway"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     2,
+     9,
+     2,
+     9
+    ]
+   ]
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "humdrum.hum",
+    "not": [
+     "humdrum.out",
+     "humdrum.done"
+    ]
+   },
+   "text": "Thrum is waiting in the Great Hollow, and so is the ride home."
+  },
+  {
+   "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "text": "Zimba is running over!",
+   "at": [
+    32,
+    10
+   ]
+  },
+  {
+   "when": {
+    "not": "quest.humdrum.1"
+   },
+   "text": "Somebody on the ledge is shouting. Go and say hello.",
+   "at": [
+    29,
+    12
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.humdrum.1",
+    "not": [
+     "humdrum.vent",
+     "humdrum.done"
+    ]
+   },
+   "text": "The wind won't let Lee through. Open the shutter in the rock to give it another way out.",
+   "at": [
+    20,
+    8
+   ]
+  },
+  {
+   "when": {
+    "not": "humdrum.done"
+   },
+   "text": "The wind has gone quiet. Through the archway!",
+   "at": [
+    8,
+    7
+   ]
+  }
+ ],
+ "winds": [
+  {
+   "at": [
+    8,
+    7,
+    9,
+    10
+   ],
+   "dir": [
+    0,
+    1
+   ],
+   "when": {
+    "not": "humdrum.vent"
+   }
+  },
+  {
+   "at": [
+    17,
+    7,
+    18,
+    10
+   ],
+   "dir": [
+    0,
+    1
+   ],
+   "when": {
+    "flag": "humdrum.vent"
+   }
+  }
+ ]
+}

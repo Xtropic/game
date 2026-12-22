@@ -18,7 +18,9 @@ const cap = (w: string): string => w[0].toUpperCase() + w.slice(1);
 type Flags = Record<string, boolean | number | string>;
 export interface Expedition { id: string; name: string; land: string; days: number; test: Attr; hard: number; minLevel: number; text: string; goal: { trait?: string; fitting?: string; text: string };
   /** God Lee: the wild kinds of that land; now and then one follows the critter home. */
-  finds?: string[]; }
+  finds?: string[];
+  /** God Lee: a postcard line for each day away ({name} is the critter). */
+  cards?: string[]; }
 /** How often a critter comes home from a trip with a wild friend (God Lee). */
 export const FRIEND_CHANCE = 0.25;
 export const EXPEDITIONS = data.expeditions as Expedition[];
@@ -53,7 +55,10 @@ export function expeditionDay(f: Flags, kith: Record<string, Kith>, rng: () => n
   for (const id of awayIds(f)) {
     const a = away(f, id), k = kith[id];
     if (!a || !k) { delete f[`exp.${id}`]; continue; }
-    if (a.left > 1) { f[`exp.${id}`] = `${a.exp.id}:${a.left - 1}`; continue; }
+    if (a.left > 1) {
+      const card = a.exp.cards?.[a.exp.days - a.left]; if (card) out.push(`A postcard from ${a.exp.name.toLowerCase()}: ${card.replace("{name}", k.name)}`);
+      f[`exp.${id}`] = `${a.exp.id}:${a.left - 1}`; continue;
+    }
     delete f[`exp.${id}`];
     const e = a.exp, pass = rng() < odds(k, e), i = ATTRS.indexOf(e.test);
     if (k.trained[i] < trainCap(k.potential[i])) k.trained[i] += 1;
